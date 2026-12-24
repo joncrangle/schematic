@@ -1,0 +1,674 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 1350,
+  "lines": [
+    {
+      "id": "12447-3",
+      "name": "1 Norwich / New London via Rt 32",
+      "color": "#5568D9",
+      "points": [
+        {
+          "x": 760,
+          "y": 360
+        },
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 660,
+          "y": 570
+        },
+        {
+          "x": 660,
+          "y": 720
+        },
+        {
+          "x": 660,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "12448-3",
+      "name": "2 Norwich / New London via Groton",
+      "color": "#44A754",
+      "points": [
+        {
+          "x": 760,
+          "y": 360
+        },
+        {
+          "x": 940,
+          "y": 540
+        },
+        {
+          "x": 940,
+          "y": 760
+        },
+        {
+          "x": 940,
+          "y": 840
+        },
+        {
+          "x": 880,
+          "y": 900
+        },
+        {
+          "x": 660,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "12449-3",
+      "name": "3 New London - Niantic",
+      "color": "#CC7900",
+      "points": [
+        {
+          "x": 660,
+          "y": 900
+        },
+        {
+          "x": 340,
+          "y": 900
+        },
+        {
+          "x": 180,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "12450-3",
+      "name": "4 Norwich - Taftville",
+      "color": "#955EC8",
+      "points": [
+        {
+          "x": 760,
+          "y": 360
+        },
+        {
+          "x": 760,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "12452-3",
+      "name": "6 Norwich - Norwich Walmart",
+      "color": "#FF574A",
+      "points": [
+        {
+          "x": 760,
+          "y": 360
+        },
+        {
+          "x": 960,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "12454-3",
+      "name": "8 Lisbon Landing - Jewett City",
+      "color": "#1EAECD",
+      "points": [
+        {
+          "x": 760,
+          "y": 360
+        },
+        {
+          "x": 840,
+          "y": 360
+        },
+        {
+          "x": 1020,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "12458-3",
+      "name": "12 New London - Crystal Mall",
+      "color": "#3491E6",
+      "points": [
+        {
+          "x": 660,
+          "y": 900
+        },
+        {
+          "x": 500,
+          "y": 740
+        },
+        {
+          "x": 440,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "12462-3",
+      "name": "108 New London - Foxwoods",
+      "color": "#FF3C39",
+      "points": [
+        {
+          "x": 660,
+          "y": 900
+        },
+        {
+          "x": 880,
+          "y": 900
+        },
+        {
+          "x": 1060,
+          "y": 900
+        },
+        {
+          "x": 1060,
+          "y": 640
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "norwich",
+      "name": "Norwich Transportation Center",
+      "x": 760,
+      "y": 360,
+      "lines": ["12447-3", "12448-3", "12450-3", "12452-3", "12454-3"],
+      "label": {
+        "x": 732,
+        "y": 365,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lisbon",
+      "name": "Lisbon Landing",
+      "x": 1020,
+      "y": 180,
+      "lines": ["12454-3"],
+      "label": {
+        "x": 1048,
+        "y": 185,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "taftville",
+      "name": "Taftville",
+      "x": 760,
+      "y": 180,
+      "lines": ["12450-3"],
+      "label": {
+        "x": 732,
+        "y": 185,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "norwich-walmart",
+      "name": "Norwich Walmart",
+      "x": 960,
+      "y": 360,
+      "lines": ["12452-3"],
+      "label": {
+        "x": 988,
+        "y": 365,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mohegan-sun",
+      "name": "Mohegan Sun",
+      "x": 660,
+      "y": 460,
+      "lines": ["12447-3"],
+      "label": {
+        "x": 632,
+        "y": 465,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "montville",
+      "name": "Montville Commons",
+      "x": 660,
+      "y": 570,
+      "lines": ["12447-3"],
+      "label": {
+        "x": 632,
+        "y": 575,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "connecticut-college",
+      "name": "Connecticut College",
+      "x": 660,
+      "y": 720,
+      "lines": ["12447-3"],
+      "label": {
+        "x": 632,
+        "y": 725,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "new-london",
+      "name": "New London Union Station",
+      "x": 660,
+      "y": 900,
+      "lines": ["12447-3", "12448-3", "12449-3", "12458-3", "12462-3"],
+      "label": {
+        "x": 660,
+        "y": 942,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "groton",
+      "name": "Groton Square",
+      "x": 880,
+      "y": 900,
+      "lines": ["12448-3", "12462-3"],
+      "label": {
+        "x": 880,
+        "y": 942,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "subbase",
+      "name": "Crystal Lake Drive Subbase",
+      "x": 940,
+      "y": 760,
+      "lines": ["12448-3"],
+      "label": {
+        "x": 912,
+        "y": 765,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mystic-aquarium",
+      "name": "Mystic Aquarium",
+      "x": 1060,
+      "y": 900,
+      "lines": ["12462-3"],
+      "label": {
+        "x": 1060,
+        "y": 942,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "foxwoods",
+      "name": "Foxwoods Great Cedar",
+      "x": 1060,
+      "y": 640,
+      "lines": ["12462-3"],
+      "label": {
+        "x": 1088,
+        "y": 645,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "waterford",
+      "name": "Crossroads Walmart",
+      "x": 340,
+      "y": 900,
+      "lines": ["12449-3"],
+      "label": {
+        "x": 340,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "niantic",
+      "name": "Niantic",
+      "x": 180,
+      "y": 900,
+      "lines": ["12449-3"],
+      "label": {
+        "x": 180,
+        "y": 942,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "crystal-mall",
+      "name": "Crystal Mall",
+      "x": 440,
+      "y": 680,
+      "lines": ["12458-3"],
+      "label": {
+        "x": 412,
+        "y": 685,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nl-shopping",
+      "name": "New London Shopping Center",
+      "x": 500,
+      "y": 740,
+      "lines": ["12458-3"],
+      "label": {
+        "x": 472,
+        "y": 745,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "12447-3": ["norwich", "mohegan-sun", "montville", "connecticut-college", "new-london"],
+    "12448-3": ["norwich", "subbase", "groton", "new-london"],
+    "12449-3": ["new-london", "waterford", "niantic"],
+    "12450-3": ["norwich", "taftville"],
+    "12452-3": ["norwich", "norwich-walmart"],
+    "12454-3": ["norwich", "lisbon"],
+    "12458-3": ["new-london", "nl-shopping", "crystal-mall"],
+    "12462-3": ["new-london", "groton", "mystic-aquarium", "foxwoods"]
+  },
+  "stationAliases": {
+    "id:2508339": "norwich",
+    "id:2508545": "lisbon",
+    "id:2508903": "taftville",
+    "id:2508369": "norwich-walmart",
+    "id:2745424": "mohegan-sun",
+    "id:2508325": "montville",
+    "id:2508863": "connecticut-college",
+    "id:2508868": "connecticut-college",
+    "id:2508298": "new-london",
+    "id:2508625": "groton",
+    "id:2745465": "groton",
+    "id:2508648": "subbase",
+    "id:2508628": "subbase",
+    "id:2745403": "mystic-aquarium",
+    "id:2735377": "foxwoods",
+    "id:2508497": "waterford",
+    "id:2508485": "niantic",
+    "id:2508350": "crystal-mall",
+    "id:2508765": "nl-shopping"
+  },
+  "badges": [
+    {
+      "line": "12447-3",
+      "num": "1",
+      "x": 625,
+      "y": 630,
+      "color": "#5568D9",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12448-3",
+      "num": "2",
+      "x": 975,
+      "y": 680,
+      "color": "#44A754",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12449-3",
+      "num": "3",
+      "x": 260,
+      "y": 935,
+      "color": "#CC7900",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12450-3",
+      "num": "4",
+      "x": 725,
+      "y": 265,
+      "color": "#955EC8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12452-3",
+      "num": "6",
+      "x": 860,
+      "y": 395,
+      "color": "#FF574A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12454-3",
+      "num": "8",
+      "x": 955,
+      "y": 215,
+      "color": "#1EAECD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12458-3",
+      "num": "12",
+      "x": 545,
+      "y": 815,
+      "color": "#3491E6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12462-3",
+      "num": "108",
+      "x": 1095,
+      "y": 770,
+      "color": "#FF3C39",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1300,
+      "minY": 0,
+      "maxY": 1350
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -72.1963,
+    "refLonEast": -71.9542,
+    "refXWest": 180,
+    "refXEast": 1060,
+    "refLatNorth": 41.585,
+    "refLatSouth": 41.3227,
+    "refYNorth": 180,
+    "refYSouth": 900
+  },
+  "stationIndex": [
+    {
+      "id": "connecticut-college",
+      "schematicId": "connecticut-college",
+      "name": "Connecticut College",
+      "lat": 41.3784737,
+      "lon": -72.109057,
+      "lines": ["12447-3"],
+      "platformIds": ["2508863", "2508868"],
+      "departureRouteIds": ["12447-3"]
+    },
+    {
+      "id": "2508497",
+      "schematicId": "waterford",
+      "name": "Crossroads Walmart",
+      "lat": 41.37011,
+      "lon": -72.1547348,
+      "lines": ["12449-3"],
+      "platformIds": ["2508497"],
+      "departureRouteIds": ["12449-3"]
+    },
+    {
+      "id": "subbase",
+      "schematicId": "subbase",
+      "name": "Crystal Lake Drive Subbase",
+      "lat": 41.38776,
+      "lon": -72.079002,
+      "lines": ["12448-3"],
+      "platformIds": ["2508628", "2508648"],
+      "departureRouteIds": ["12448-3", "12465-3"]
+    },
+    {
+      "id": "2508350",
+      "schematicId": "crystal-mall",
+      "name": "Crystal Mall",
+      "lat": 41.3745853,
+      "lon": -72.1463662,
+      "lines": ["12458-3"],
+      "platformIds": ["2508350"],
+      "departureRouteIds": ["12458-3", "12461-3"]
+    },
+    {
+      "id": "2735377",
+      "schematicId": "foxwoods",
+      "name": "Foxwoods Great Cedar",
+      "lat": 41.4711259,
+      "lon": -71.9598478,
+      "lines": ["12462-3"],
+      "platformIds": ["2735377"],
+      "departureRouteIds": ["12462-3", "18971-3"]
+    },
+    {
+      "id": "groton",
+      "schematicId": "groton",
+      "name": "Groton Square",
+      "lat": 41.368741,
+      "lon": -72.067007,
+      "lines": ["12448-3", "12462-3"],
+      "platformIds": ["2508625", "2745465"],
+      "departureRouteIds": ["12448-3", "12466-3"]
+    },
+    {
+      "id": "2508545",
+      "schematicId": "lisbon",
+      "name": "Lisbon Landing",
+      "lat": 41.5834098,
+      "lon": -71.9904549,
+      "lines": ["12454-3"],
+      "platformIds": ["2508545"],
+      "departureRouteIds": ["12454-3", "12455-3"]
+    },
+    {
+      "id": "2745424",
+      "schematicId": "mohegan-sun",
+      "name": "Mohegan Sun",
+      "lat": 41.4915526,
+      "lon": -72.094588,
+      "lines": ["12447-3"],
+      "platformIds": ["2745424"],
+      "departureRouteIds": ["12447-3", "12453-3-0"]
+    },
+    {
+      "id": "2508325",
+      "schematicId": "montville",
+      "name": "Montville Commons",
+      "lat": 41.4796089,
+      "lon": -72.1042499,
+      "lines": ["12447-3"],
+      "platformIds": ["2508325"],
+      "departureRouteIds": ["12447-3"]
+    },
+    {
+      "id": "2745403",
+      "schematicId": "mystic-aquarium",
+      "name": "Mystic Aquarium",
+      "lat": 41.3724905,
+      "lon": -71.954151,
+      "lines": ["12462-3"],
+      "platformIds": ["2745403"],
+      "departureRouteIds": ["12462-3"]
+    },
+    {
+      "id": "2508765",
+      "schematicId": "nl-shopping",
+      "name": "New London Shopping Center",
+      "lat": 41.368894,
+      "lon": -72.119982,
+      "lines": ["12458-3"],
+      "platformIds": ["2508765"],
+      "departureRouteIds": ["12458-3", "12460-3", "12461-3"]
+    },
+    {
+      "id": "2508298",
+      "schematicId": "new-london",
+      "name": "New London Union Station",
+      "lat": 41.3554257,
+      "lon": -72.0932107,
+      "lines": ["12447-3", "12448-3", "12449-3", "12458-3", "12462-3"],
+      "platformIds": ["2508298"],
+      "departureRouteIds": [
+        "12447-3",
+        "12448-3",
+        "12449-3",
+        "12458-3",
+        "12459-3",
+        "12460-3",
+        "12461-3",
+        "12462-3"
+      ]
+    },
+    {
+      "id": "2508485",
+      "schematicId": "niantic",
+      "name": "Niantic",
+      "lat": 41.322722,
+      "lon": -72.196333,
+      "lines": ["12449-3"],
+      "platformIds": ["2508485"],
+      "departureRouteIds": ["12449-3"]
+    },
+    {
+      "id": "2508339",
+      "schematicId": "norwich",
+      "name": "Norwich Transportation Center",
+      "lat": 41.5244197,
+      "lon": -72.0821536,
+      "lines": ["12447-3", "12448-3", "12450-3", "12452-3", "12454-3"],
+      "platformIds": ["2508339"],
+      "departureRouteIds": [
+        "12447-3",
+        "12448-3",
+        "12450-3",
+        "12451-3",
+        "12452-3",
+        "12453-3-0",
+        "12455-3",
+        "12465-3",
+        "18971-3"
+      ]
+    },
+    {
+      "id": "2508369",
+      "schematicId": "norwich-walmart",
+      "name": "Norwich Walmart",
+      "lat": 41.5052931,
+      "lon": -72.122772,
+      "lines": ["12452-3"],
+      "platformIds": ["2508369"],
+      "departureRouteIds": ["12452-3"]
+    },
+    {
+      "id": "2508903",
+      "schematicId": "taftville",
+      "name": "Taftville",
+      "lat": 41.58502,
+      "lon": -72.047291,
+      "lines": ["12450-3"],
+      "platformIds": ["2508903"],
+      "departureRouteIds": ["12450-3"]
+    }
+  ]
+}

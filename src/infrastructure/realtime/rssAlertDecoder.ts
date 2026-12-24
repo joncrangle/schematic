@@ -27,6 +27,8 @@ export interface RssAlertDecoderOptions {
   readonly feedCapacity?: number;
   /** Preferred body field; an entry without it falls back to the standard order. */
   readonly descriptionField?: "content:encoded";
+  /** Social feeds have no item title: take one from the body instead of failing the read. */
+  readonly titleFromDescription?: boolean;
   readonly routeCategoryPrefix?: string;
   /** Opt in to numeric route/line lists explicitly named in the entry title. */
   readonly routeIdsFromTitle?: boolean;
@@ -54,6 +56,7 @@ export function decodeRssAlertFeed(
     routeCategoryPrefix,
     routeIdsFromTitle,
     descriptionField,
+    titleFromDescription,
     incidentIdentityPattern,
     incidentIdentityNamespace,
   }: RssAlertDecoderOptions,
@@ -83,13 +86,14 @@ export function decodeRssAlertFeed(
       : undefined;
   const alerts: GenericAlert[] = entries.flatMap((entry) => {
     const rawTitle = fieldText(entry, ["title"]);
-    const title = rawTitle ? stripHtml(rawTitle) || undefined : undefined;
-    if (!title) throw new Error("RSS entries require a visible non-empty title");
-
     const rawDescription =
       (descriptionField ? fieldText(entry, [descriptionField]) : undefined) ??
       fieldText(entry, ["description", "content:encoded", "summary", "content"]);
     const description = rawDescription ? stripHtml(rawDescription) || undefined : undefined;
+    const title =
+      (rawTitle ? stripHtml(rawTitle) : "") ||
+      (titleFromDescription && description ? titleFromBody(description) : "");
+    if (!title) throw new Error("RSS entries require a visible non-empty title");
     const link = fieldText(entry, ["link"]) ?? attributeValue(entry, "link", "href");
     const guid = fieldText(entry, ["guid", "id"]);
     const incidentIdentity =
@@ -192,6 +196,18 @@ export function decodeRssAlertFeed(
     // Counted before expiry and identity handling: the publisher's limit is on items.
     ...(feedCapacity !== undefined && entries.length >= feedCapacity ? { atCapacity: true } : {}),
   });
+}
+
+const BODY_TITLE_LIMIT = 120;
+
+/** The body on one line, cut at a word. A date stamped on its own line is not a headline. */
+function titleFromBody(description: string): string {
+  const lines = description.split("\n").map((line) => line.trim());
+  const headline = lines.filter((line) => !/^\d{1,2}\/\d{1,2}(?:\/\d{2,4})?$/u.test(line));
+  const text = (headline.some(Boolean) ? headline : lines).join(" ").replace(/\s+/gu, " ").trim();
+  if (text.length <= BODY_TITLE_LIMIT) return text;
+  const cut = text.slice(0, BODY_TITLE_LIMIT + 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ") > 0 ? cut.lastIndexOf(" ") : BODY_TITLE_LIMIT)}…`;
 }
 
 function extractIncidentIdentity(

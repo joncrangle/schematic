@@ -10,8 +10,8 @@ function rssItem(inner: string): string {
   return `<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><item><guid>alert-1</guid><pubDate>${PUBLISHED_AT}</pubDate>${inner}</item></channel></rss>`;
 }
 
-function decode(xml: string) {
-  return decodeRssAlertFeed(xml, { now: NOW, maxAgeMinutes: 60 });
+function decode(xml: string, options?: { titleFromDescription: boolean }) {
+  return decodeRssAlertFeed(xml, { now: NOW, maxAgeMinutes: 60, ...options });
 }
 
 describe("decodeRssAlertFeed HTML stripping", () => {
@@ -104,5 +104,14 @@ describe("decodeRssAlertFeed HTML stripping", () => {
         ),
       ),
     ).toThrow();
+  });
+
+  it("titles a title-less entry from its description only when the source asks", () => {
+    const feed = decode(
+      rssItem(`<description>12/22/26&#xA;All buses now meet at the Transit Center.</description>`),
+      { titleFromDescription: true },
+    );
+
+    expect(feed.alerts[0]?.title).toBe("All buses now meet at the Transit Center.");
   });
 });

@@ -464,6 +464,10 @@ active while published. An item's own expiry date wins under either policy.
 - **`descriptionField: "content:encoded"`** reads the full post where
   `description` is a cut excerpt, as in WordPress feeds. An entry without it
   keeps the standard fields.
+- **`titleFromDescription: true`** titles an item that has no `<title>` from its
+  description, leaving out a date on its own line. Social account feeds such as
+  Bluesky's need it. Without it a title-less item fails the whole read. The
+  forwarding proxy still requires titles, so use it only on a feed read directly.
 - **`routeCategoryPrefix`** (such as `"routes-"`) pulls route IDs from matching
   categories. The first ordinary category becomes `sourceFields.rssCategory`
   for interpretation rules.

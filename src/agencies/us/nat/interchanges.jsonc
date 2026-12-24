@@ -5560,7 +5560,7 @@
     ]
   },
   {
-    "id": "amtrak-river-valley-transit-newlondon",
+    "id": "amtrak-river-valley-transit-southeast-area-transit-newlondon",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -5573,8 +5573,30 @@
         "agencyId": "river-valley-transit",
         "stationName": "New London Train Station",
         "stationId": "new-london"
+      },
+      {
+        "agencyId": "southeast-area-transit",
+        "stationName": "New London Union Station",
+        "stationId": "new-london",
+        "feedStopIds": [
+          "2508298",
+          "2508603",
+          "2508779",
+          "2745423",
+          "2745533"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "southeast-area-transit": {
+        "dx": 55.65,
+        "dy": -28
+      },
+      "river-valley-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-route-130-connection-trenton",
