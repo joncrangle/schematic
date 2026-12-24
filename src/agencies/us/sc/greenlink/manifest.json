@@ -154,6 +154,11 @@
           "502",
           "506"
         ]
+      },
+      {
+        "date": "2027-01-18",
+        "text": "Greenlink service is not available on the following holidays: Martin Luther King, Jr. Day",
+        "url": "https://www.greenvillesc.gov/schedules"
       }
     ],
     "rules": [
