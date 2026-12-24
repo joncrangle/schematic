@@ -1055,6 +1055,8 @@ import suntranTucsonManifestRaw from "./us/az/suntran-tucson/manifest.json";
 import suntranTucsonSchematicRaw from "./us/az/suntran-tucson/schematic.json";
 import youngstownWrtaManifestRaw from "./us/oh/youngstown-wrta/manifest.json";
 import youngstownWrtaSchematicRaw from "./us/oh/youngstown-wrta/schematic.json";
+import townAndCountryTransitManifestRaw from "./us/pa/town-and-country-transit/manifest.json";
+import townAndCountryTransitSchematicRaw from "./us/pa/town-and-country-transit/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1616,4 +1618,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(longBeachTransitManifestRaw, longBeachTransitSchematicRaw),
   lazyDefinition(suntranTucsonManifestRaw, suntranTucsonSchematicRaw),
   lazyDefinition(youngstownWrtaManifestRaw, youngstownWrtaSchematicRaw),
+  lazyDefinition(townAndCountryTransitManifestRaw, townAndCountryTransitSchematicRaw),
 ];
