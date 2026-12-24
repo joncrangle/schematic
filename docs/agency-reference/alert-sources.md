@@ -912,6 +912,9 @@ states with the same wording and start, a matching end, and every listed route.
 The surviving copy keeps its structured effect and scope. Any difference keeps
 both, as does a copy that names only trips, is less severe, or is equally severe
 with another kind, so a page can back up a machine feed without hiding impact.
+A page notice with no time, routes or stops is dropped only while a copy with the
+same words is in force. It always stays when severe, and a copy bound to some
+routes or stops replaces it only when it is plain information.
 The surviving copy remembers the dropped ID, so push recovery still sees that
 notice as published.
 

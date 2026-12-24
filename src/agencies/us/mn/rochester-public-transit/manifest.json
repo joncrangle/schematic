@@ -908,6 +908,7 @@
     {
       "type": "web",
       "parser": "notice-list",
+      "omitRepublishedNotices": true,
       "url": "https://swiv.rpt.cadavl.com/SWIV/RPT/proxy/restWS/iv/message",
       "language": "en",
       "coverage": "partial",

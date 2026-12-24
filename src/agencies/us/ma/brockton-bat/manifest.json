@@ -150,6 +150,15 @@
     },
     "rules": [
       {
+        "priority": 560,
+        "match": {
+          "textPatterns": [
+            "^(?!.*\\b(?:detour\\w*|cancel\\w*|suspend\\w*|delay\\w*|relocat\\w*|routes?|bus(?:es)?|service|not)\\b).*\\bthe bat centre will be closed to passengers to accommodate renovations to the bathrooms\\b"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
         "priority": 700,
         "raisesOnly": true,
         "match": {
