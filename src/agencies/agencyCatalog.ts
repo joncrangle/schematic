@@ -999,10 +999,6 @@ import worcesterWrtaManifestRaw from "./us/ma/worcester-wrta/manifest.json";
 import worcesterWrtaSchematicRaw from "./us/ma/worcester-wrta/schematic.json";
 import suntranManifestRaw from "./us/ut/suntran/manifest.json";
 import suntranSchematicRaw from "./us/ut/suntran/schematic.json";
-import citilinkFortWayneManifestRaw from "./us/in/citilink-fort-wayne/manifest.json";
-import citilinkFortWayneSchematicRaw from "./us/in/citilink-fort-wayne/schematic.json";
-import centroManifestRaw from "./us/ny/centro/manifest.json";
-import centroSchematicRaw from "./us/ny/centro/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1533,9 +1529,4 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(theRideManifestRaw, theRideSchematicRaw),
   lazyDefinition(worcesterWrtaManifestRaw, worcesterWrtaSchematicRaw),
   lazyDefinition(suntranManifestRaw, suntranSchematicRaw),
-  lazyDefinition(citilinkFortWayneManifestRaw, citilinkFortWayneSchematicRaw),
-  lazyDefinition(startranManifestRaw, startranSchematicRaw),
-  lazyDefinition(omahaMetroManifestRaw, omahaMetroSchematicRaw),
-  lazyDefinition(cuTransitManifestRaw, cuTransitSchematicRaw),
-  lazyDefinition(centroManifestRaw, centroSchematicRaw),
 ];
