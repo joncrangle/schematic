@@ -61,6 +61,21 @@ function pollBoard(
       decodeTextBoard(new TextDecoder().decode(bytes), observedAt, feed.timeZone),
   );
 }
+/** The tracker's code for each timetable route, in both directions. */
+function routeCodes(feed: Feed, routeIds: Iterable<string>) {
+  const codes = new Map<string, string>(),
+    ids = new Map<string, string>();
+  for (const id of routeIds) {
+    const code =
+      "routeCodes" in feed && feed.routeCodes === "compact"
+        ? id.replace(/\s+/gu, "").toUpperCase()
+        : id;
+    if (ids.has(code)) throw new Error("BusTime route code is ambiguous");
+    codes.set(id, code);
+    ids.set(code, id);
+  }
+  return { code: (id: string) => codes.get(id) ?? id, routeId: (code: string) => ids.get(code) };
+}
 const COMPASS = [
   "N",
   "NNE",
@@ -87,14 +102,15 @@ async function vehicles(
 ): Promise<{ vehicles: LiveVehiclePosition[]; partial: boolean }> {
   const { document, observedAt } = await poll(feed, "getBusesForRouteAll.jsp?key=", options);
   if (document.buses === "") return { vehicles: [], partial: false };
-  const root = record(document.buses);
+  const root = record(document.buses),
+    codes = routeCodes(feed, allowed);
   if (root.error !== undefined) throw new Error("BusTime vehicle error");
   const rows = root.bus;
   if (!Array.isArray(rows)) throw new Error("Invalid BusTime vehicle array");
   const { items, partial } = readRows(rows, (value): LiveVehiclePosition | undefined => {
     const row = record(value),
-      routeId = text(row.rt);
-    if (!allowed.has(routeId)) return undefined;
+      routeId = codes.routeId(text(row.rt));
+    if (!routeId) return undefined;
     const vehicleId = text(row.id),
       latitude = Number(row.lat),
       longitude = Number(row.lon);
@@ -165,14 +181,20 @@ export async function fetchBusTimeArrivals(
     .filter((job) => job.routeIds.length);
   const budget = requestBudget(options.maxSubrequests);
   if (feed.format === "json") return fetchBusTimeJsonArrivals(feed, options, routes, jobs, budget);
-  const selected = jobs.slice(0, budget);
+  const selected = jobs.slice(0, budget),
+    codeOf = routeCodes(feed, scope.routeIds);
   const arrivals: ArrivalPrediction[] = [];
   let failed = 0,
     unreadable = false;
   for (let i = 0; i < selected.length; i += 4) {
     const results = await Promise.allSettled(
       selected.slice(i, i + 4).map(async ({ stopId, code, routeIds }) => {
-        const { document, observedAt } = await pollBoard(feed, code, routeIds, options);
+        const { document, observedAt } = await pollBoard(
+          feed,
+          code,
+          routeIds.map(codeOf.code),
+          options,
+        );
         const root = record(document.stop);
         if (root.error !== undefined || text(root.id) !== code)
           throw new Error("Invalid BusTime stop board");
@@ -189,11 +211,11 @@ export async function fetchBusTimeArrivals(
             due = label === "DUE" || label === "APPROACHING",
             // A delayed row carries no other time, so it cannot be shown as a departure.
             minutes = due ? 0 : Number(/^(\d+) MINS?$/u.exec(label)?.[1] ?? NaN);
-          const routeId = text(row.rn),
+          const routeId = codeOf.routeId(text(row.rn)),
             vehicleId = text(row.v);
           if (!Number.isFinite(minutes) || !vehicleId || vehicleId === "SCH")
             throw new Error("Invalid BusTime live countdown");
-          if (!routeIds.includes(routeId)) return undefined;
+          if (!routeId || !routeIds.includes(routeId)) return undefined;
           const candidates = routes.filter(
             (route) => route.routeId === routeId && route.stops.some((stop) => stop.id === stopId),
           );

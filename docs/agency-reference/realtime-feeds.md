@@ -1071,6 +1071,10 @@ observation, then expires. Vehicle positions use the document observation time b
 public format has no GPS fix timestamp. Native block IDs are not GTFS trip IDs;
 Core uses synthetic vehicle/route identities and topology-based directions.
 
+A tracker may code a route differently from its timetable, such as `SY54` for short name `Sy 54`.
+Declare `routeCodes: "compact"` there, which compares the route ID in capitals without spaces, and
+set `staticTopology.routeIdField` to `short_name`. Two routes with one code fail the read.
+
 ### BusTime text pages
 
 Declare `format: "html"`, the public `/bustime/wireless/html` base URL and `timeZone` for a tenant
