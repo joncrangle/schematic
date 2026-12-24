@@ -1,0 +1,207 @@
+{
+  "id": "nice",
+  "name": "Nassau Inter-County Express",
+  "shortName": "NICE Bus",
+  "serviceArea": "Nassau County, New York",
+  "brandColor": "#1C4F8C",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 40.575,
+      "maxLat": 40.87,
+      "minLon": -73.735,
+      "maxLon": -73.405
+    },
+    {
+      "minLat": 40.785,
+      "maxLat": 40.87,
+      "minLon": -73.77,
+      "maxLon": -73.7
+    },
+    {
+      "minLat": 40.585,
+      "maxLat": 40.79,
+      "minLon": -73.835,
+      "maxLon": -73.7
+    }
+  ],
+  "focus": {
+    "lat": 40.7114,
+    "lon": -73.6247
+  },
+  "cityPresets": [
+    {
+      "name": "Hempstead",
+      "lat": 40.711419,
+      "lon": -73.624697
+    },
+    {
+      "name": "Mineola",
+      "lat": 40.73992,
+      "lon": -73.64189
+    },
+    {
+      "name": "Hicksville",
+      "lat": 40.766785,
+      "lon": -73.527241
+    },
+    {
+      "name": "Great Neck",
+      "lat": 40.787478,
+      "lon": -73.726357
+    },
+    {
+      "name": "Freeport",
+      "lat": 40.657575,
+      "lon": -73.581052
+    },
+    {
+      "name": "Long Beach",
+      "lat": 40.589482,
+      "lon": -73.665527
+    }
+  ],
+  "popularSurfaceRoutes": ["n6", "n4", "n22", "n24", "n40", "n15", "n70", "n20G", "n35", "n16C"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "routeShortNames": {
+    "n31X": "n31X/M",
+    "sEF": "ELFX",
+    "sPW": "PWS"
+  },
+  "attribution": {
+    "name": "NICE Bus",
+    "url": "https://www.nicebus.com/Passenger-Information/App-showcase",
+    "license": "Schedule and real-time data: Nassau Inter-County Express (NICE Bus), offered to app developers. The terms its page mentions are not published there; attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "NICE Bus GTFS",
+        "url": "https://www.nicebus.com/NICE/media/nicebus-gtfs/NICE_GTFS.zip",
+        "cacheFileName": "nice.zip"
+      }
+    ],
+    "defaultColor": "#1C4F8C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "route_stop_etas",
+        "format": "json",
+        "url": "https://www.nicebus.com/NICECustomPages/getjsondata.aspx",
+        "timeZone": "America/New_York",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "lineIds": ["n22", "n24", "n6", "n15", "n40", "n4", "n20G", "n70"],
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "\\bno (bus |transit )?service\\b(?! (?:to|at|on|along)\\b)",
+            "\\b(service|buses|routes?)\\b[^.]{0,40}\\b(is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\b(service|buses|routes?)\\b[^.]{0,40}\\b(will not|won['’]t|is not|are not) (be )?(run|running|operate|operating)\\b(?! (?:to|at|on|along|via)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.nicebus.com/Service-Alerts",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": ".panel",
+        "title": ".panel-title > a > strong",
+        "body": ".panel-body",
+        "routes": ".color-orange"
+      },
+      "routeNames": {
+        "n1": ["n1"],
+        "n15": ["n15"],
+        "n16": ["n16"],
+        "n16C": ["n16C"],
+        "n19": ["n19"],
+        "n19X": ["n19X"],
+        "n20G": ["n20G"],
+        "n20H": ["n20H"],
+        "n20X": ["n20X"],
+        "n21": ["n21"],
+        "n22": ["n22"],
+        "n22X": ["n22X"],
+        "n23": ["n23"],
+        "n24": ["n24"],
+        "n25": ["n25"],
+        "n25/58": ["n25/58", "n25/58/58"],
+        "n26": ["n26"],
+        "n27": ["n27"],
+        "n31": ["n31"],
+        "n31X": ["n31X", "n31X/M"],
+        "n32": ["n32"],
+        "n33": ["n33"],
+        "n35": ["n35"],
+        "n4": ["n4"],
+        "n40": ["n40"],
+        "n40X": ["n40X"],
+        "n41": ["n41"],
+        "n43": ["n43"],
+        "n43X": ["n43X"],
+        "n48": ["n48"],
+        "n49": ["n49"],
+        "n4X": ["n4X"],
+        "n54": ["n54"],
+        "n55": ["n55"],
+        "n57": ["n57"],
+        "n58": ["n58"],
+        "n6": ["n6"],
+        "n6X": ["n6X"],
+        "n70": ["n70"],
+        "n71": ["n71"],
+        "n78": ["n78"],
+        "n79": ["n79"],
+        "n80": ["n80"],
+        "sEF": ["ELFX", "sEF"],
+        "sPW": ["PWS", "sPW"],
+        "Mini Mile": ["Mini Mile", "MINIMILE"]
+      }
+    }
+  ]
+}
