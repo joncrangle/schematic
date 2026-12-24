@@ -14,6 +14,11 @@ export interface TripSparkHttpOptions {
   readonly now?: () => number;
   readonly language?: string;
 }
+/** How one request's slowness is treated, where it isn't like the rest of the site's. */
+export interface TripSparkWait {
+  readonly timeoutMs?: number;
+  readonly timeoutHoldsHost?: boolean;
+}
 interface Session {
   readonly token: string;
   readonly cookie: string;
@@ -118,6 +123,7 @@ async function requestTripSparkDocument(
   options: TripSparkHttpOptions,
   body?: Record<string, unknown> | URLSearchParams,
   asText = false,
+  wait?: TripSparkWait,
 ): Promise<unknown> {
   const credentials = await session(feed, options),
     url = new URL(path, new URL(feed.url).origin).href;
@@ -135,7 +141,7 @@ async function requestTripSparkDocument(
   }
   const wireBody = body ? (form ? body.toString() : JSON.stringify(body)) : undefined;
   const polling = createFeedPollingFetch(
-    [{ ...feed, url, pollIntervalSeconds: feed.pollIntervalSeconds ?? 60 }],
+    [{ ...feed, ...wait, url, pollIntervalSeconds: feed.pollIntervalSeconds ?? 60 }],
     {
       now: options.now,
       fetch: (input, init) => options.fetch(input, { ...init, redirect: "manual" }),
@@ -159,7 +165,12 @@ async function requestTripSparkDocument(
           mapError: () => new Error("TripSpark document unavailable"),
         },
       ],
-      { fetch: polling, attempts: 1, timeoutMs: 8000, hostLimiter: options.hostLimiter },
+      {
+        fetch: polling,
+        attempts: 1,
+        timeoutMs: wait?.timeoutMs ?? 8000,
+        hostLimiter: options.hostLimiter,
+      },
     ),
   );
   if (!result.usable.length) {
@@ -176,8 +187,9 @@ export function requestTripSparkJson(
   path: string,
   options: TripSparkHttpOptions,
   body?: Record<string, unknown> | URLSearchParams,
+  wait?: TripSparkWait,
 ): Promise<unknown> {
-  return requestTripSparkDocument(feed, path, options, body);
+  return requestTripSparkDocument(feed, path, options, body, false, wait);
 }
 export async function requestTripSparkText(
   feed: TripSparkSessionConfig,
