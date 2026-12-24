@@ -717,6 +717,8 @@ import imperialValleyTransitManifestRaw from "./us/ca/imperial-valley-transit/ma
 import imperialValleyTransitSchematicRaw from "./us/ca/imperial-valley-transit/schematic.json";
 import turlockTransitManifestRaw from "./us/ca/turlock-transit/manifest.json";
 import turlockTransitSchematicRaw from "./us/ca/turlock-transit/schematic.json";
+import easternSierraTransitManifestRaw from "./us/ca/eastern-sierra-transit/manifest.json";
+import easternSierraTransitSchematicRaw from "./us/ca/eastern-sierra-transit/schematic.json";
 import tehamaTraxManifestRaw from "./us/ca/tehama-trax/manifest.json";
 import tehamaTraxSchematicRaw from "./us/ca/tehama-trax/schematic.json";
 import goldenEmpireTransitManifestRaw from "./us/ca/golden-empire-transit/manifest.json";
@@ -1295,6 +1297,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(goldCountryStageManifestRaw, goldCountryStageSchematicRaw),
   lazyDefinition(imperialValleyTransitManifestRaw, imperialValleyTransitSchematicRaw),
   lazyDefinition(turlockTransitManifestRaw, turlockTransitSchematicRaw),
+  lazyDefinition(easternSierraTransitManifestRaw, easternSierraTransitSchematicRaw),
   lazyDefinition(tehamaTraxManifestRaw, tehamaTraxSchematicRaw),
   lazyDefinition(maderaCountyConnectionManifestRaw, maderaCountyConnectionSchematicRaw),
   lazyDefinition(sartaManifestRaw, sartaSchematicRaw),
