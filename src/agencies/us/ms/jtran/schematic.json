@@ -1,0 +1,789 @@
+{
+  "viewBoxWidth": 1250,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "10",
+      "name": "10 N. State / Frontage",
+      "color": "#ED1A28",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 780,
+          "y": 420
+        },
+        {
+          "x": 960,
+          "y": 240
+        },
+        {
+          "x": 1000,
+          "y": 200
+        },
+        {
+          "x": 1000,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "15 N. State / Tougaloo",
+      "color": "#ED1A28",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 780,
+          "y": 420
+        },
+        {
+          "x": 780,
+          "y": 140
+        },
+        {
+          "x": 820,
+          "y": 100
+        },
+        {
+          "x": 860,
+          "y": 100
+        },
+        {
+          "x": 1000,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "20 Woodrow Wilson",
+      "color": "#00B27C",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 300
+        },
+        {
+          "x": 740,
+          "y": 340
+        },
+        {
+          "x": 940,
+          "y": 340
+        },
+        {
+          "x": 1040,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "25 Bailey",
+      "color": "#1FC3F3",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 300
+        },
+        {
+          "x": 760,
+          "y": 240
+        },
+        {
+          "x": 960,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "name": "35 Medgar Evers",
+      "color": "#F9A642",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 400,
+          "y": 200
+        },
+        {
+          "x": 300,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "40 Capitol / Queens",
+      "color": "#107BC0",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 460,
+          "y": 500
+        },
+        {
+          "x": 300,
+          "y": 340
+        },
+        {
+          "x": 300,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "50 Jackson State",
+      "color": "#002C61",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 660,
+          "y": 540
+        },
+        {
+          "x": 520,
+          "y": 540
+        },
+        {
+          "x": 260,
+          "y": 540
+        },
+        {
+          "x": 200,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "name": "55 Robinson",
+      "color": "#B1B246",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 640,
+          "y": 460
+        },
+        {
+          "x": 340,
+          "y": 460
+        },
+        {
+          "x": 200,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "name": "60 Raymond / McDowell",
+      "color": "#563B63",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 300,
+          "y": 700
+        },
+        {
+          "x": 200,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "65",
+      "name": "65 Terry / Cooper",
+      "color": "#D64297",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 700
+        },
+        {
+          "x": 680,
+          "y": 780
+        },
+        {
+          "x": 380,
+          "y": 780
+        },
+        {
+          "x": 200,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "name": "70 Ellis",
+      "color": "#F05A22",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 620,
+          "y": 580
+        },
+        {
+          "x": 620,
+          "y": 720
+        },
+        {
+          "x": 680,
+          "y": 780
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "x": 700,
+      "y": 500,
+      "lines": ["10", "15", "20", "25", "35", "40", "50", "55", "60", "65", "70"],
+      "label": {
+        "x": 736,
+        "y": 508,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ummc",
+      "name": "UM Medical Center",
+      "x": 780,
+      "y": 420,
+      "lines": ["10", "15"],
+      "label": {
+        "x": 806,
+        "y": 426,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ridgewood-court",
+      "name": "Ridgewood Court",
+      "x": 1000,
+      "y": 100,
+      "lines": ["10", "15"],
+      "label": {
+        "x": 1026,
+        "y": 104,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tougaloo",
+      "name": "Tougaloo College",
+      "x": 820,
+      "y": 100,
+      "lines": ["15"],
+      "label": {
+        "x": 820,
+        "y": 68,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kroger",
+      "name": "Frontage Road Kroger",
+      "x": 960,
+      "y": 240,
+      "lines": ["10", "25"],
+      "label": {
+        "x": 986,
+        "y": 244,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "medical-mall",
+      "name": "Jackson Medical Mall",
+      "x": 700,
+      "y": 300,
+      "lines": ["20", "25"],
+      "label": {
+        "x": 674,
+        "y": 304,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "va",
+      "name": "VA Medical Center",
+      "x": 900,
+      "y": 340,
+      "lines": ["20"],
+      "label": {
+        "x": 900,
+        "y": 376,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lelia",
+      "name": "Ridgewood & Lelia",
+      "x": 1040,
+      "y": 340,
+      "lines": ["20"],
+      "label": {
+        "x": 1040,
+        "y": 376,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hamer-library",
+      "name": "Fannie Lou Hamer Library",
+      "x": 520,
+      "y": 320,
+      "lines": ["35"],
+      "label": {
+        "x": 494,
+        "y": 326,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "northwest-junction",
+      "name": "Northwest Junction",
+      "x": 300,
+      "y": 200,
+      "lines": ["35", "40"],
+      "label": {
+        "x": 300,
+        "y": 168,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jackson-state",
+      "name": "Lynch & Wiggins",
+      "x": 520,
+      "y": 540,
+      "lines": ["50"],
+      "label": {
+        "x": 520,
+        "y": 576,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "metrocenter",
+      "name": "Metrocenter Mall",
+      "x": 340,
+      "y": 460,
+      "lines": ["55"],
+      "label": {
+        "x": 340,
+        "y": 428,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart Chadwick Drive",
+      "x": 200,
+      "y": 600,
+      "lines": ["50", "55", "60", "65"],
+      "label": {
+        "x": 174,
+        "y": 604,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "terry-mcdowell",
+      "name": "Terry & McDowell",
+      "x": 680,
+      "y": 780,
+      "lines": ["65", "70"],
+      "label": {
+        "x": 806,
+        "y": 788,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "10": ["union-station", "ummc", "kroger", "ridgewood-court"],
+    "15": ["union-station", "ummc", "tougaloo", "ridgewood-court"],
+    "20": ["union-station", "medical-mall", "va", "lelia"],
+    "25": ["union-station", "medical-mall", "kroger"],
+    "35": ["union-station", "hamer-library", "northwest-junction"],
+    "40": ["union-station", "northwest-junction"],
+    "50": ["union-station", "jackson-state", "walmart"],
+    "55": ["union-station", "metrocenter", "walmart"],
+    "60": ["union-station", "walmart"],
+    "65": ["union-station", "terry-mcdowell", "walmart"],
+    "70": ["union-station", "terry-mcdowell"]
+  },
+  "stationAliases": {
+    "id:147134": "union-station",
+    "id:147498": "union-station",
+    "id:147179": "union-station",
+    "id:147180": "union-station",
+    "id:147230": "union-station",
+    "id:147231": "union-station",
+    "id:147284": "union-station",
+    "id:147336": "union-station",
+    "id:147386": "union-station",
+    "id:147477": "union-station",
+    "id:188054": "ummc",
+    "id:188480": "ummc",
+    "id:160016": "ummc",
+    "id:160078": "ummc",
+    "id:160046": "ridgewood-court",
+    "id:188176": "tougaloo",
+    "id:188425": "tougaloo",
+    "id:160034": "kroger",
+    "id:160161": "medical-mall",
+    "id:160168": "va",
+    "id:160175": "lelia",
+    "id:188254": "hamer-library",
+    "id:188306": "hamer-library",
+    "id:160121": "northwest-junction",
+    "id:188155": "jackson-state",
+    "id:188164": "jackson-state",
+    "id:188005": "metrocenter",
+    "id:188202": "metrocenter",
+    "id:159797": "walmart",
+    "id:159950": "terry-mcdowell",
+    "id:159989": "terry-mcdowell",
+    "id:188033": "terry-mcdowell"
+  },
+  "badges": [
+    {
+      "line": "10",
+      "num": "10",
+      "x": 904,
+      "y": 296,
+      "color": "#ED1A28",
+      "textColor": "#000000"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 780,
+      "y": 260,
+      "color": "#ED1A28",
+      "textColor": "#000000"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 990,
+      "y": 340,
+      "color": "#00B27C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "25",
+      "num": "25",
+      "x": 728,
+      "y": 270,
+      "color": "#1FC3F3",
+      "textColor": "#000000"
+    },
+    {
+      "line": "35",
+      "num": "35",
+      "x": 440,
+      "y": 240,
+      "color": "#F9A642",
+      "textColor": "#000000"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 340,
+      "y": 380,
+      "color": "#107BC0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 420,
+      "y": 540,
+      "color": "#002C61",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "55",
+      "num": "55",
+      "x": 460,
+      "y": 460,
+      "color": "#B1B246",
+      "textColor": "#000000"
+    },
+    {
+      "line": "60",
+      "num": "60",
+      "x": 450,
+      "y": 700,
+      "color": "#563B63",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "65",
+      "num": "65",
+      "x": 540,
+      "y": 780,
+      "color": "#D64297",
+      "textColor": "#000000"
+    },
+    {
+      "line": "70",
+      "num": "70",
+      "x": 620,
+      "y": 650,
+      "color": "#F05A22",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1180,
+      "minY": 40,
+      "maxY": 880
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -90.267,
+    "refLonEast": -90.14,
+    "refXWest": 200,
+    "refXEast": 1040,
+    "refLatNorth": 32.398,
+    "refLatSouth": 32.268,
+    "refYNorth": 100,
+    "refYSouth": 780
+  },
+  "stationIndex": [
+    {
+      "id": "hamer-library",
+      "schematicId": "hamer-library",
+      "name": "Fannie Lou Hamer Library",
+      "lat": 32.3393839,
+      "lon": -90.2038057,
+      "lines": ["35"],
+      "platformIds": ["188254", "188306"],
+      "departureRouteIds": ["6033"]
+    },
+    {
+      "id": "160034",
+      "schematicId": "kroger",
+      "name": "Frontage Road Kroger",
+      "lat": 32.364107,
+      "lon": -90.1498278,
+      "lines": ["10", "25"],
+      "platformIds": ["160034"],
+      "departureRouteIds": ["6026", "6032"]
+    },
+    {
+      "id": "160161",
+      "schematicId": "medical-mall",
+      "name": "Jackson Medical Mall",
+      "lat": 32.3295789,
+      "lon": -90.1937195,
+      "lines": ["20", "25"],
+      "platformIds": ["160161"],
+      "departureRouteIds": ["6028", "6032"]
+    },
+    {
+      "id": "jackson-state",
+      "schematicId": "jackson-state",
+      "name": "Lynch & Wiggins",
+      "lat": 32.2977299,
+      "lon": -90.2178285,
+      "lines": ["50"],
+      "platformIds": ["188155", "188164"],
+      "departureRouteIds": ["6024"]
+    },
+    {
+      "id": "metrocenter",
+      "schematicId": "metrocenter",
+      "name": "Metrocenter Mall",
+      "lat": 32.3034121,
+      "lon": -90.2556008,
+      "lines": ["55"],
+      "platformIds": ["188005", "188202"],
+      "departureRouteIds": ["6023"]
+    },
+    {
+      "id": "160121",
+      "schematicId": "northwest-junction",
+      "name": "Northwest Junction",
+      "lat": 32.3561238,
+      "lon": -90.2289572,
+      "lines": ["35", "40"],
+      "platformIds": ["160121"],
+      "departureRouteIds": ["6029", "6033"]
+    },
+    {
+      "id": "160175",
+      "schematicId": "lelia",
+      "name": "Ridgewood & Lelia",
+      "lat": 32.3330978,
+      "lon": -90.141671,
+      "lines": ["20"],
+      "platformIds": ["160175"],
+      "departureRouteIds": ["6028"]
+    },
+    {
+      "id": "160046",
+      "schematicId": "ridgewood-court",
+      "name": "Ridgewood Court",
+      "lat": 32.3974801,
+      "lon": -90.137404,
+      "lines": ["10", "15"],
+      "platformIds": ["160046"],
+      "departureRouteIds": ["6026", "6031"]
+    },
+    {
+      "id": "terry-mcdowell",
+      "schematicId": "terry-mcdowell",
+      "name": "Terry & McDowell",
+      "lat": 32.267925261,
+      "lon": -90.218665587,
+      "lines": ["65", "70"],
+      "platformIds": ["159950", "159989", "188033"],
+      "departureRouteIds": ["6025", "6030"]
+    },
+    {
+      "id": "tougaloo",
+      "schematicId": "tougaloo",
+      "name": "Tougaloo College",
+      "lat": 32.4002851,
+      "lon": -90.1546047,
+      "lines": ["15"],
+      "platformIds": ["188176", "188425"],
+      "departureRouteIds": ["6031"]
+    },
+    {
+      "id": "ummc",
+      "schematicId": "ummc",
+      "name": "UM Medical Center",
+      "lat": 32.330220511,
+      "lon": -90.175417899,
+      "lines": ["10", "15"],
+      "platformIds": ["160016", "160078", "188054", "188480"],
+      "departureRouteIds": ["6026", "6031"]
+    },
+    {
+      "id": "union-station",
+      "schematicId": "union-station",
+      "name": "Union Station",
+      "lat": 32.301289314,
+      "lon": -90.19215511,
+      "lines": ["10", "15", "20", "25", "35", "40", "50", "55", "60", "65", "70"],
+      "platformIds": [
+        "147134",
+        "147179",
+        "147180",
+        "147230",
+        "147231",
+        "147284",
+        "147336",
+        "147386",
+        "147477",
+        "147498"
+      ],
+      "departureRouteIds": [
+        "6022",
+        "6023",
+        "6024",
+        "6025",
+        "6026",
+        "6028",
+        "6029",
+        "6030",
+        "6031",
+        "6032",
+        "6033"
+      ]
+    },
+    {
+      "id": "160168",
+      "schematicId": "va",
+      "name": "VA Medical Center",
+      "lat": 32.326997,
+      "lon": -90.1673591,
+      "lines": ["20"],
+      "platformIds": ["160168"],
+      "departureRouteIds": ["6028"]
+    },
+    {
+      "id": "159797",
+      "schematicId": "walmart",
+      "name": "Walmart Chadwick Drive",
+      "lat": 32.2876701,
+      "lon": -90.2669261,
+      "lines": ["50", "55", "60", "65"],
+      "platformIds": ["159797"],
+      "departureRouteIds": ["6022", "6023", "6024", "6025"]
+    }
+  ]
+}

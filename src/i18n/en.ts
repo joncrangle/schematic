@@ -299,6 +299,7 @@ export const en = {
   Wyoming: "Wyoming",
   "West Virginia": "West Virginia",
   Tennessee: "Tennessee",
+  Mississippi: "Mississippi",
   Virginia: "Virginia",
   Vermont: "Vermont",
   California: "California",

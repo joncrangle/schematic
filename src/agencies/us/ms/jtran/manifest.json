@@ -1,0 +1,147 @@
+{
+  "id": "jtran",
+  "name": "JTRAN",
+  "shortName": "JTRAN",
+  "serviceArea": "Jackson, Mississippi",
+  "brandColor": "#007FC5",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ms"
+  },
+  "bounds": [
+    {
+      "minLat": 32.25,
+      "maxLat": 32.42,
+      "minLon": -90.29,
+      "maxLon": -90.105
+    }
+  ],
+  "focus": {
+    "lat": 32.3013,
+    "lon": -90.1922
+  },
+  "cityPresets": [
+    {
+      "name": "Union Station",
+      "lat": 32.3013,
+      "lon": -90.1922
+    }
+  ],
+  "popularSurfaceRoutes": ["6026", "6032", "6029", "6023"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "JTRAN (City of Jackson) data via Passio Technologies",
+    "url": "https://ridejtran.com/",
+    "license": "Delivered through Passio GO. No data licence or reuse terms were found on ridejtran.com or in the feed.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "JTRAN GTFS",
+        "url": "https://passio3.com/jtran/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "jtran-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#007FC5",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/jtran/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "3363",
+        "timeZone": "America/Chicago",
+        "pollIntervalSeconds": 30,
+        "stopsPerRequest": 10
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/jtran/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://ridejtran.com/alerts/",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".accordion-item",
+        "title": ".accordion-title",
+        "body": ".accordion-content"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "cloudflareMaxCrawlPages": 1,
+      "runtimeUserAgent": true,
+      "language": "en",
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["10", "15", "20", "25", "35", "40", "50", "55", "60", "65", "70"],
+    "routeLineMap": {
+      "6026": "10",
+      "6031": "15",
+      "6028": "20",
+      "6032": "25",
+      "6033": "35",
+      "6029": "40",
+      "6024": "50",
+      "6023": "55",
+      "6022": "60",
+      "6025": "65",
+      "6030": "70"
+    },
+    "datedSentencesTimezone": "America/Chicago",
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "textIncludes": ["expect delays", "services will end at"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "ALL OF JTRAN’S SERVICES WILL BE CLOSED ON FRIDAY, DECEMBER 25, 2026 IN OBSERVANCE OF CHRISTMAS.",
+        "url": "https://ridejtran.com/alerts/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "JTRAN service is not available on Sundays, New Year’s Day, Memorial Day, Juneteenth, Independence Day, Labor Day, Thanksgiving Day and Christmas Day.",
+        "url": "https://ridejtran.com/"
+      }
+    ]
+  }
+}
