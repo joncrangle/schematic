@@ -5425,6 +5425,17 @@
       },
       "tripBuckets": 1
     },
+    "ycat": {
+      "sourceHash": "ddd364bf2513a48ca0efd1d4ffcacd09cb8ef01091dae06125b986b0a1203967",
+      "generation": "5fd299bdac53d7ccc68ffcc182b0111bb66e5fe58dd38b297188e1e46f4446f0",
+      "trips": {
+        "0": {
+          "hash": "8d82c8f9a39711f2695b4c4e3fb88062f0a71fa1a995002ed10c8d152bf440e7",
+          "bytes": 4227
+        }
+      },
+      "tripBuckets": 1
+    },
     "yolobus": {
       "sourceHash": "89a01a0501dc747b45da48573220ce9c34d781aa7af58ede4c5a0f40434b15fc",
       "generation": "9939f8775bac73b0f9dd2ed8b64205a03e5edc7a8e32715b79db674a1c4c1771",
