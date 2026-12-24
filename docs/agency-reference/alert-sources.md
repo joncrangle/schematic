@@ -1307,9 +1307,13 @@ RTA" and "some RTA service". A statement that gives a place after its date, or i
 alone at an agency with other modes, doesn't count either. Wording that names a route, stop,
 station, trip, detour, street or exception never matches. A sentence that only says the
 transit center is closed doesn't bound the statement, so "No service today. The transit center
-is closed." still matches. A stated day must include today in that zone, and
-`closedDaysRead` notices are left to their added day. Use it only for page readers, whose
-notices carry the time of the read as their update.
+is closed." still matches. "No buses will operate" may be followed only by days and a reason, so
+a street or an hour leaves it out. "Service has been cancelled for the rest of the day" matches
+only with a stated day, a title and earlier sentences of general words such as "Weather Alert",
+and no smaller service named after it. An agency name such as "Mountain Line", "Sun Metro" or
+"Fort St. John" is never read as a route, a weekday or the end of a sentence. A stated day must
+include today in that zone, and `closedDaysRead` notices are left to their added day. Use it
+only for page readers, whose notices carry the time of the read as their update.
 
 Core reads the same wording for every agency with a `timezone` and rates a network-scope notice
 severe on the days it states. There, wording without a date holds only on the day the notice was

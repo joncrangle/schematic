@@ -11,6 +11,7 @@ async function rate(
   text = "",
   now = "2026-12-23T17:00:00Z",
   modes: readonly ("bus" | "ferry")[] = ["bus"],
+  name = "Elm Transit",
 ) {
   const snapshot = await Effect.runPromise(
     fetchAgencyAlerts({
@@ -30,7 +31,7 @@ async function rate(
       now: () => Date.parse(now),
       timeZone,
       manifest: {
-        name: "Elm Transit",
+        name,
         shortName: "GoElm",
         modes: [...modes],
         alertInterpretation: {
@@ -116,6 +117,7 @@ it.each([
   ["December 25\nNo bus service"],
   ["All ETA service will be suspended on December 25"],
   ["There will be no ETA service on Friday"],
+  ["No buses will operate on Friday, December 25"],
 ])("closes only the stated day of %j", async (text) => {
   const days = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26"];
   const ratings = await Promise.all(
@@ -134,4 +136,40 @@ it.each([
   ["All ETA buses will be suspended on December 25"],
 ])("never reads %j as everything an agency with ferries runs", async (title) => {
   expect(await rate(title, "", "2026-12-25T17:00:00Z", ["bus", "ferry"])).toBe("degraded");
+});
+
+it.each([
+  [
+    "Service has been cancelled for the rest of the day due to road closures.",
+    [
+      ["Harbor Loop", "Service has been cancelled for the rest of the day."],
+      ["Weather alert", "Service has been cancelled today on Oak Street."],
+      ["Weather alert", "Saturday service has been cancelled today."],
+      ["Weather alert", "Service has been cancelled today. This affects the Harbor Loop."],
+    ],
+  ],
+  [
+    "No buses will operate today.",
+    [
+      ["Weather alert", "No buses will operate today on Oak Street."],
+      ["Weather alert", "No buses will operate after 6 pm."],
+      ["Weather alert", "No express buses will operate today."],
+    ],
+  ],
+])("reads %j as everything only when nothing smaller is named", async (text, smaller) => {
+  const notices = [["Weather alert", text], ...smaller] as const;
+  const ratings = await Promise.all(notices.map(([title, body]) => rate(title!, body)));
+  expect(ratings).toEqual(["severe", ...smaller.map(() => "degraded")]);
+});
+
+it.each([
+  ["Elm Line", "Oak Line is closed today."],
+  ["Sun Elm", "Sun Elm is closed on Sunday."],
+  ["Port St. Elm", "Port St. is closed today."],
+  ["Route 130", "No bus service today on Route 130."],
+])("never takes the agency name %j for a route, a day or a sentence", async (name, smaller) => {
+  const now = "2026-12-23T17:00:00Z";
+  const texts = [`${name} is closed today due to weather.`, smaller];
+  const ratings = texts.map((text) => rate("Weather alert", text, now, ["bus"], name));
+  expect(await Promise.all(ratings)).toEqual(["severe", "degraded"]);
 });
