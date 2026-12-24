@@ -7,6 +7,7 @@ import {
   createPassioRealtimeSource,
   fetchPassioArrivals,
 } from "../../src/infrastructure/realtime/passio/passioSource";
+import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
 const now = Date.parse("2026-11-12T15:00:00Z");
 const row = {
   busId: 8,
@@ -30,6 +31,40 @@ describe("Passio estimates", () => {
   it("fails an incomplete board", () => {
     expect(() => decodePassioEtas({ solidETAfailed: true }, {}, "America/Chicago", now)).toThrow();
   });
+});
+
+it("names where a bus's pattern goes, keeping its last call on the board", async () => {
+  const call = (position: number, tripId: string) => ({
+    ...row,
+    ...{ tripId, etaUtc: row.etaUtc + position * 600 },
+    theStop: { stopId: "s", position },
+  });
+  const source = createGenericStationsSource({
+    ...{ agencyId: "sample", routeType: "bus", now: () => now },
+    feeds: [
+      {
+        ...{ kind: "passio", format: "json", userId: "1", timeZone: "America/Chicago" },
+        url: "https://passio-ends.example.test/board",
+        routeMap: { pattern: "1", outbound: "1" },
+        stopRoutes: { s: ["pattern", "outbound"] },
+      },
+    ],
+    stations: [{ id: "hub", name: "Hub", lat: 45, lon: -90, lines: ["1"], platformIds: ["s"] }],
+    getTripTerminals: () =>
+      Effect.succeed(
+        new Map([
+          ["pattern", { stopId: "s", stopSequence: 5 }],
+          ["outbound", { stopId: "far", stopSequence: 9 }],
+        ]),
+      ),
+    getStopNames: () => Effect.succeed(new Map([["far", "Far Mall"]])),
+    fetch: (async () =>
+      Response.json({
+        ETAs: { s: [call(2, "a"), call(5, "b"), { ...call(3, "c"), routeId: "outbound" }] },
+      })) as typeof fetch,
+  });
+  const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+  expect(card!.arrivals.map(({ label }) => label)).toEqual(["Loop", "→ Far Mall", "→ Hub"]);
 });
 
 describe("Passio stop reads", () => {

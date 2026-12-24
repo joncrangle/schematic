@@ -27,6 +27,7 @@ import {
   staticTripFact,
   staticTripIdOf,
   terminatingPredictions,
+  type RouteTerminal,
   type TripTerminal,
   type TripTerminalLookup,
   type TripDirectionLookup,
@@ -103,6 +104,7 @@ export interface GenericStationsSourceOptions extends RouteNameSource {
   readonly getNetworkStopIds?: import("~/domain/surface/boarding").NetworkStopLookup;
   /** Names the end of an added trip when no station covers that stop. */
   readonly getStopNames?: import("~/domain/surface/boarding").StopNameLookup;
+  readonly getRouteTerminals?: import("~/domain/surface/boarding").RouteTerminalLookup;
   readonly agencyId: string;
   readonly stations: readonly SchematicStationIndexEntry[];
   readonly feeds: readonly RealtimeFeedConfig[];
@@ -1501,7 +1503,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     routeId,
     opts.lineMetadata?.find(({ id }) => id === routeId)?.name,
   ];
-  /** Whether a static sign gives no destination or bearing: it is blank, "Inbound" or a trip label. */
+  /** Whether a static sign gives no destination or bearing: it is blank or "*", "Inbound" or a trip label. */
   const isPlaceless = (
     { headsign: sign, routeShortName }: TripTerminal,
     routeId: string | undefined,
@@ -1509,7 +1511,8 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     const names = [routeShortName, ...routeNamesFor(routeId)];
     // "Fictional Exchange to Route 81" reads as bound for "Route 81".
     return (
-      !sign?.trim() ||
+      !sign ||
+      !/[\p{L}\p{N}]/u.test(sign) ||
       /^(?:in|out)bound$/i.test(scheduledHeadsignDirection(sign, routeId, routeShortName)) ||
       isTripLabel(sign, names) ||
       isTripLabel(parseHeadsign(sign).destination, names)
@@ -1552,6 +1555,41 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     isPlaceless(terminal, routeId) &&
     !stationByStop.has(terminal.stopId) &&
     !closesPattern(terminal);
+  /**
+   * Where a bus on a known pattern or single-ended route goes, for a row nothing else names.
+   * A call that may or may not be the last one here gives no answer, so the row stays blank.
+   */
+  const sharedEndFor = (
+    prediction: ArrivalPrediction,
+    terminals: ReadonlyMap<string, TripTerminal> | undefined,
+    routeTerminal: RouteTerminal | undefined,
+    station: SchematicStationIndexEntry,
+    routeId: string | undefined,
+    stopNames: ReadonlyMap<string, string>,
+  ): { readonly destination?: string; readonly loops?: true } => {
+    const { pattern } = prediction;
+    const end = pattern
+      ? terminals?.get(pattern.tripId)
+      : prediction.endsWithRoute
+        ? routeTerminal
+        : undefined;
+    if (!end) return {};
+    const isCircuit = !pattern && routeTerminal!.isCircuit && isPlaceless(end, routeId);
+    if (isCircuit || isUnsignedLoop(end, routeId)) return { loops: true };
+    if (!closesPattern(end) && stationByStop.get(end.stopId)?.id === station.id) {
+      const isAtEndStop = prediction.stopId === end.stopId;
+      const isLastCall = pattern
+        ? pattern.stopSequence === undefined
+          ? undefined
+          : pattern.stopSequence >= end.stopSequence
+        : isAtEndStop && routeTerminal!.callsAtEnd > 1
+          ? undefined
+          : isAtEndStop;
+      if (isLastCall === undefined) return {};
+      return isLastCall ? { destination: station.name } : { loops: true };
+    }
+    return { destination: scheduledDestinationFor(end, station, routeId, true, stopNames) };
+  };
   /** The added trip's last listed stop; naming this station says the trip goes no further. */
   const addedDestinationFor = (
     { addedTripEnd: end }: ArrivalPrediction,
@@ -1599,6 +1637,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       readonly terminalsByRoute: ReadonlyMap<string, ReadonlyMap<string, TripTerminal>>;
       readonly directionsByRoute: ReadonlyMap<string, ReadonlyMap<string, number>>;
       readonly stopNames: ReadonlyMap<string, string>;
+      readonly routeTerminals: ReadonlyMap<string, RouteTerminal>;
       readonly routeNumber: (routeId: string) => string | undefined;
       readonly staleStationIds: ReadonlySet<string>;
     },
@@ -1700,9 +1739,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             if (!routeId) continue;
             const ids = tripsByRoute.get(routeId) ?? new Set<string>();
             const tripId = staticTripIdOf(prediction);
-            if (tripId === undefined) continue;
-            ids.add(tripId);
-            tripsByRoute.set(routeId, ids);
+            if (prediction.pattern) ids.add(prediction.pattern.tripId);
+            if (tripId !== undefined) ids.add(tripId);
+            if (ids.size > 0) tripsByRoute.set(routeId, ids);
           }
         }
         yield* Effect.forEach(
@@ -1735,6 +1774,20 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           { concurrency: 4 },
         );
       }
+      const wholeRouteIds = new Set<string>();
+      for (const [stopId, predictions] of byStop)
+        if (wantedStops.has(stopId))
+          for (const prediction of predictions)
+            if (prediction.endsWithRoute) wholeRouteIds.add(staticRouteId(prediction.routeId));
+      // A failed read leaves these rows as the vendor named them.
+      const routeTerminals: ReadonlyMap<string, RouteTerminal> =
+        wholeRouteIds.size > 0 && opts.getRouteTerminals
+          ? yield* opts
+              .getRouteTerminals([...wholeRouteIds])
+              .pipe(Effect.orElseSucceed(() => new Map()))
+          : new Map();
+      for (const [routeId, terminal] of routeTerminals)
+        if (endsUnnamed(terminal, normalizeRouteId(routeId))) unnamedEnds.add(terminal.stopId);
       for (const [routeId, terminals] of terminalsByRoute)
         for (const terminal of terminals.values())
           if (endsUnnamed(terminal, normalizeRouteId(routeId))) unnamedEnds.add(terminal.stopId);
@@ -1749,6 +1802,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         terminalsByRoute,
         directionsByRoute,
         stopNames,
+        routeTerminals,
         routeNumber,
         staleStationIds,
       };
@@ -1780,6 +1834,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     terminalsByRoute: ReadonlyMap<string, ReadonlyMap<string, TripTerminal>>,
     directionsByRoute: ReadonlyMap<string, ReadonlyMap<string, number>>,
     stopNames: ReadonlyMap<string, string>,
+    routeTerminals: ReadonlyMap<string, RouteTerminal>,
     routeNumber: (routeId: string) => string | undefined,
     lineId?: string,
   ): NearbyStationArrival => {
@@ -2034,6 +2089,26 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         prediction.headsign && !isSignedByRoute && !liveDirection
           ? destinationName(prediction.headsign)
           : undefined;
+      const isKnownLoop =
+        isUnsignedLoop(terminal, targetRouteId) ||
+        rawDirection === "loop" ||
+        (!terminal &&
+          (isAddedLoop(prediction, station) ||
+            ((prediction.runsWholeLine === true || isSignedByRoute) &&
+              predLineId !== undefined &&
+              opts.ringLineIds?.has(predLineId) === true)));
+      const sharedEnd =
+        headsign || label || terminal || isKnownLoop || prediction.isOnwardTripUnknown
+          ? {}
+          : sharedEndFor(
+              prediction,
+              terminalsByRoute.get(staticRouteId(prediction.routeId)),
+              routeTerminals.get(staticRouteId(prediction.routeId)),
+              station,
+              targetRouteId,
+              stopNames,
+            );
+      const loops = isKnownLoop || sharedEnd.loops === true;
       // A rail trip can end beyond the simplified drawing or turn short.
       const scheduledDestination =
         headsign || (label && opts.routeType !== "rail")
@@ -2044,15 +2119,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
               ? station.name
               : terminal
                 ? undefined
-                : addedDestinationFor(prediction, station, stopNames)));
-      const loops =
-        isUnsignedLoop(terminal, targetRouteId) ||
-        rawDirection === "loop" ||
-        (!terminal &&
-          (isAddedLoop(prediction, station) ||
-            ((prediction.runsWholeLine === true || isSignedByRoute) &&
-              predLineId !== undefined &&
-              opts.ringLineIds?.has(predLineId) === true)));
+                : (addedDestinationFor(prediction, station, stopNames) ?? sharedEnd.destination)));
       const signedDirection =
         headsign || label || scheduledDestination || loops
           ? ""
@@ -2287,6 +2354,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           terminalsByRoute,
           directionsByRoute,
           stopNames,
+          routeTerminals,
           routeNumber,
           staleStationIds,
         }) =>
@@ -2304,6 +2372,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                 terminalsByRoute,
                 directionsByRoute,
                 stopNames,
+                routeTerminals,
                 routeNumber,
                 lineId,
               ),
@@ -2329,6 +2398,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             terminalsByRoute,
             directionsByRoute,
             stopNames,
+            routeTerminals,
             routeNumber,
             staleStationIds,
           }) =>
@@ -2347,6 +2417,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                     terminalsByRoute,
                     directionsByRoute,
                     stopNames,
+                    routeTerminals,
                     routeNumber,
                     lineId,
                   ),
@@ -2378,6 +2449,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             terminalsByRoute,
             directionsByRoute,
             stopNames,
+            routeTerminals,
             routeNumber,
             staleStationIds,
           }) =>
@@ -2396,6 +2468,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                     terminalsByRoute,
                     directionsByRoute,
                     stopNames,
+                    routeTerminals,
                     routeNumber,
                     lineId,
                   ),

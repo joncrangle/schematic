@@ -2,6 +2,7 @@ import {
   blockTripKey,
   type BlockTrip,
   type BlockTripRequest,
+  type RouteTerminal,
   type TripTerminal,
   type TripRoute,
 } from "~/domain/surface/boarding";
@@ -13,6 +14,7 @@ import type { RouteInterpretationConfig, SchematicStationIndexEntry } from "~/ag
 import { bboxFor, clampProximityRadius } from "~/domain/proximity";
 import {
   buildDirectionLabels,
+  isCircuitPattern,
   getRouteDirectionsForRoute,
   type GeneratedDirectionLabel,
 } from "~/domain/surface/direction";
@@ -347,6 +349,58 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
       return terminals;
     });
 
+  const readRouteTerminals = (routeIds: readonly string[]) =>
+    Effect.tryPromise(async () => {
+      const terminals = new Map<string, RouteTerminal>();
+      if (routeIds.length === 0) return terminals;
+      await ensureSurfaceSchema(db);
+      const res = await db
+        .prepare(`WITH ends AS (SELECT agency_id, route_id, route_id AS trip_id,
+            MIN(direction_id) AS direction_id, MIN(terminal_stop_id) AS terminal_stop_id,
+            MAX(terminal_stop_sequence) AS terminal_stop_sequence
+          FROM route_trip_terminals
+          WHERE agency_id = ? AND route_id IN (SELECT value FROM json_each(?))
+          GROUP BY agency_id, route_id
+          HAVING COUNT(DISTINCT terminal_stop_id) = 1 AND COUNT(DISTINCT direction_id) = 1)
+        SELECT ends.*, ${ROUTE_SHORT_NAME},
+          (SELECT CASE WHEN COUNT(DISTINCT h.headsign) = 1
+              AND SUM(json_array_length(h.trip_ids)) = (SELECT SUM(json_array_length(t.trip_ids))
+                FROM route_trip_terminals t
+                WHERE t.agency_id = ends.agency_id AND t.route_id = ends.route_id)
+              THEN MIN(h.headsign) END
+            FROM route_trip_headsigns h
+            WHERE h.agency_id = ends.agency_id AND h.route_id = ends.route_id) AS headsign
+        FROM ends`)
+        .bind(agencyId, JSON.stringify(routeIds))
+        .all<Omit<TripTerminalRow, "pattern_first_stop_id" | "pattern_last_stop_id">>();
+      const rows = res.results ?? [];
+      if (rows.length === 0) return terminals;
+      const patterns = new Map<string, { id: string; lat: number; lon: number }[]>();
+      // Only single-direction routes are asked for, so one route is one pattern.
+      const calls = await db
+        .prepare(`SELECT rs.route_id, s.id, s.lat, s.lon FROM route_stops rs
+          JOIN stops s ON s.agency_id = rs.agency_id AND s.id = rs.stop_id
+          WHERE rs.agency_id = ? AND rs.route_id IN (SELECT value FROM json_each(?))
+          ORDER BY rs.route_id, rs.stop_sequence`)
+        .bind(agencyId, JSON.stringify(rows.map((row) => row.trip_id)))
+        .all<{ route_id: string; id: string; lat: number; lon: number }>();
+      for (const { route_id, id, lat, lon } of calls.results ?? [])
+        patterns.set(route_id, [...(patterns.get(route_id) ?? []), { id, lat, lon }]);
+      for (const row of rows) {
+        const pattern = patterns.get(row.trip_id) ?? [];
+        terminals.set(row.trip_id, {
+          ...mapRowToTripTerminal({
+            ...row,
+            pattern_first_stop_id: pattern[0]?.id ?? null,
+            pattern_last_stop_id: pattern.at(-1)?.id ?? null,
+          }),
+          callsAtEnd: pattern.filter(({ id }) => id === row.terminal_stop_id).length,
+          isCircuit: isCircuitPattern(pattern),
+        });
+      }
+      return terminals;
+    });
+
   const readTripFactsForRoutes = (tripIdsByRoute: ReadonlyMap<string, readonly string[]>) =>
     Effect.tryPromise(async () => {
       const facts = new Map<
@@ -637,6 +691,7 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
     readDirectionsForTrips,
     readRoutesForTrips,
     readTripFactsForRoutes,
+    readRouteTerminals,
     readRouteTopologies,
     readCachedRouteDetails,
     readRouteRow,

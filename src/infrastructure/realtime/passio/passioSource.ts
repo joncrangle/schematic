@@ -196,7 +196,16 @@ function readEtas(
         const row = decodeEtaRow(value);
         const routeId = routeMap[String(row.routeId)];
         if (!routeId || row.error != null || staleRow(row, timeZone, now)) unusable++;
-        else if (row.etaUtc * 1000 >= now) arrivals.push(toArrival(row, routeId, stopId, 0));
+        else if (row.etaUtc * 1000 >= now) {
+          const position = Number(row.theStop.position ?? NaN);
+          arrivals.push({
+            ...toArrival(row, routeId, stopId, 0),
+            pattern: {
+              tripId: String(row.routeId),
+              ...(Number.isInteger(position) ? { stopSequence: position } : {}),
+            },
+          });
+        }
       } catch (error) {
         malformed++;
         cause = error;
