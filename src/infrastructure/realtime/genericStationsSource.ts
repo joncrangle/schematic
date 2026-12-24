@@ -1,5 +1,6 @@
 import { fetchSamsaraBoards } from "./samsara/samsaraBoards";
 import { fetchCitywayArrivals } from "./cityway/citywaySource";
+import { fetchBusWhere } from "./buswhere/buswhereSource";
 import { fetchPeakTransit } from "./peakTransit/peakTransitSource";
 import { fetchSwivArrivals } from "./cadavlSwiv/swivSource";
 import { fetchPassioArrivals, fetchPassioBoardArrivals } from "./passio/passioSource";
@@ -651,6 +652,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   const samsara = opts.feeds.find((feed) => feed.kind === "samsara_boards");
   const cityway = opts.feeds.find((feed) => feed.kind === "cityway");
   const peakTransit = opts.feeds.find((feed) => feed.kind === "peak_transit");
+  const buswhere = opts.feeds.find((feed) => feed.kind === "buswhere");
   const swiv = opts.feeds.find((feed) => feed.kind === "cadavl_swiv");
   const passio = opts.feeds.find((feed) => feed.kind === "passio");
   const passioBoards = opts.feeds.find((feed) => feed.kind === "passio_boards");
@@ -743,6 +745,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         connexionz !== undefined ||
         samsara !== undefined ||
         cityway !== undefined ||
+        buswhere !== undefined ||
         peakTransit !== undefined ||
         swiv !== undefined ||
         passio !== undefined ||
@@ -1262,6 +1265,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         tmix.length === 0 &&
         !samsara &&
         !cityway &&
+        !buswhere &&
         !peakTransit &&
         !swiv &&
         !passio &&
@@ -1299,6 +1303,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           if (
             samsara ||
             cityway ||
+            buswhere ||
             peakTransit ||
             swiv ||
             passio ||
@@ -1325,79 +1330,81 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
               ? fetchSamsaraBoards(samsara, arrivalOptions)
               : cityway
                 ? fetchCitywayArrivals(cityway, arrivalOptions)
-                : peakTransit
-                  ? fetchPeakTransit(peakTransit, arrivalOptions)
-                  : passio
-                    ? fetchPassioArrivals(passio, arrivalOptions)
-                    : passioBoards
-                      ? fetchPassioBoardArrivals(passioBoards, {
-                          ...arrivalOptions,
-                          stopIds: new Set(cardStopIds(station)),
-                          stationStopIds: opts.stations.map(cardStopIds),
-                          routesByStop: passioRoutesByStop,
-                          // Every card asks for the same stops, so they share one upstream read.
-                          requestStopIds: new Set([
-                            ...opts.stations.flatMap(cardStopIds),
-                            ...(passioBoards.collapseStackedCalls
-                              ? // Without the neighbours a stack stays visible; the cards still read.
-                                await networkStopIds(
-                                  opts.getNetworkStopIds,
-                                  opts.now ?? Date.now,
-                                ).catch(() => [])
-                              : []),
-                          ]),
-                        })
-                      : hubup
-                        ? fetchHubupArrivals(hubup, arrivalOptions)
-                        : tripspark
-                          ? fetchTripSparkArrivals(tripspark, arrivalOptions)
-                          : infoweb
-                            ? fetchInfoWebArrivals(infoweb, arrivalOptions)
-                            : bustime
-                              ? fetchBusTimeArrivals(bustime, arrivalOptions)
-                              : connexionz
-                                ? fetchConnexionzArrivals(connexionz, arrivalOptions)
-                                : connexionzBoards
-                                  ? fetchConnexionzBoardCalls(connexionzBoards, {
-                                      ...arrivalOptions,
-                                      stopIds: new Set(cardStopIds(station)),
-                                      listed: [
-                                        ...(await Effect.runPromise(getArrivals)).byStop.values(),
-                                      ].flat(),
-                                    })
-                                  : transloc
-                                    ? fetchTranslocArrivals(transloc, arrivalOptions)
-                                    : downtowner
-                                      ? fetchDowntownerArrivals(downtowner, {
-                                          ...arrivalOptions,
-                                          stopIds: new Set(cardStopIds(station)),
-                                        })
-                                      : etaspot
-                                        ? fetchEtaSpotArrivals(etaspot, {
+                : buswhere
+                  ? fetchBusWhere(buswhere, arrivalOptions)
+                  : peakTransit
+                    ? fetchPeakTransit(peakTransit, arrivalOptions)
+                    : passio
+                      ? fetchPassioArrivals(passio, arrivalOptions)
+                      : passioBoards
+                        ? fetchPassioBoardArrivals(passioBoards, {
+                            ...arrivalOptions,
+                            stopIds: new Set(cardStopIds(station)),
+                            stationStopIds: opts.stations.map(cardStopIds),
+                            routesByStop: passioRoutesByStop,
+                            // Every card asks for the same stops, so they share one upstream read.
+                            requestStopIds: new Set([
+                              ...opts.stations.flatMap(cardStopIds),
+                              ...(passioBoards.collapseStackedCalls
+                                ? // Without the neighbours a stack stays visible; the cards still read.
+                                  await networkStopIds(
+                                    opts.getNetworkStopIds,
+                                    opts.now ?? Date.now,
+                                  ).catch(() => [])
+                                : []),
+                            ]),
+                          })
+                        : hubup
+                          ? fetchHubupArrivals(hubup, arrivalOptions)
+                          : tripspark
+                            ? fetchTripSparkArrivals(tripspark, arrivalOptions)
+                            : infoweb
+                              ? fetchInfoWebArrivals(infoweb, arrivalOptions)
+                              : bustime
+                                ? fetchBusTimeArrivals(bustime, arrivalOptions)
+                                : connexionz
+                                  ? fetchConnexionzArrivals(connexionz, arrivalOptions)
+                                  : connexionzBoards
+                                    ? fetchConnexionzBoardCalls(connexionzBoards, {
+                                        ...arrivalOptions,
+                                        stopIds: new Set(cardStopIds(station)),
+                                        listed: [
+                                          ...(await Effect.runPromise(getArrivals)).byStop.values(),
+                                        ].flat(),
+                                      })
+                                    : transloc
+                                      ? fetchTranslocArrivals(transloc, arrivalOptions)
+                                      : downtowner
+                                        ? fetchDowntownerArrivals(downtowner, {
                                             ...arrivalOptions,
                                             stopIds: new Set(cardStopIds(station)),
                                           })
-                                        : etaspotBoards
-                                          ? fetchEtaSpotBoardCalls(etaspotBoards, {
+                                        : etaspot
+                                          ? fetchEtaSpotArrivals(etaspot, {
                                               ...arrivalOptions,
                                               stopIds: new Set(cardStopIds(station)),
-                                              requestStopIds: new Set(
-                                                opts.stations.flatMap(cardStopIds),
-                                              ),
-                                              listed: [
-                                                ...(
-                                                  await Effect.runPromise(getArrivals)
-                                                ).byStop.values(),
-                                              ].flat(),
                                             })
-                                          : openTripPlanner
-                                            ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                                          : etaspotBoards
+                                            ? fetchEtaSpotBoardCalls(etaspotBoards, {
                                                 ...arrivalOptions,
                                                 stopIds: new Set(cardStopIds(station)),
+                                                requestStopIds: new Set(
+                                                  opts.stations.flatMap(cardStopIds),
+                                                ),
+                                                listed: [
+                                                  ...(
+                                                    await Effect.runPromise(getArrivals)
+                                                  ).byStop.values(),
+                                                ].flat(),
                                               })
-                                            : swiv
-                                              ? fetchSwivArrivals(swiv, arrivalOptions)
-                                              : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
+                                            : openTripPlanner
+                                              ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                                                  ...arrivalOptions,
+                                                  stopIds: new Set(cardStopIds(station)),
+                                                })
+                                              : swiv
+                                                ? fetchSwivArrivals(swiv, arrivalOptions)
+                                                : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];

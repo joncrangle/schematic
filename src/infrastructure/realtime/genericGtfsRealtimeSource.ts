@@ -1,4 +1,5 @@
 import { createSamsaraRealtimeSource } from "./samsara/samsaraBoards";
+import { createBusWhereRealtimeSource } from "./buswhere/buswhereSource";
 import { createCitywayRealtimeSource } from "./cityway/citywaySource";
 import { createPeakTransitRealtimeSource } from "./peakTransit/peakTransitSource";
 import { createSwivRealtimeSource } from "./cadavlSwiv/swivSource";
@@ -214,6 +215,8 @@ export function createGenericGtfsRealtimeSource(
     return createCitywayRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "peak_transit")
     return createPeakTransitRealtimeSource({ ...opts, feed: networkFeed });
+  if (networkFeed?.kind === "buswhere")
+    return createBusWhereRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "cadavl_swiv")
     return createSwivRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "passio")
