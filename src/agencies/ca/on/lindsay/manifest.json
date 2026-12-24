@@ -53,6 +53,18 @@
   ],
   "popularSurfaceRoutes": ["4", "5", "6", "7"],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There is no service on statutory holidays, including: New Year's Day Family Day Good Friday Victoria Day Canada Day Civic Holiday Labour Day Thanksgiving Day Christmas Day",
+        "url": "https://www.kawarthalakes.ca/property-environment/transportation-and-transit/lindsay-transit/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There is no service on statutory holidays, including: New Year's Day Family Day Good Friday Victoria Day Canada Day Civic Holiday Labour Day Thanksgiving Day Christmas Day",
+        "url": "https://www.kawarthalakes.ca/property-environment/transportation-and-transit/lindsay-transit/"
+      }
+    ],
     "lineIds": ["4", "5", "6", "7"],
     "routeLineMap": {
       "Blue": "4",
