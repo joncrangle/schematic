@@ -119,7 +119,14 @@ describe("useAgencySnapshot freshness semantics", () => {
     },
   );
 
-  it("forces freshness STALE immediately on poll rejection while retaining the last snapshot, then recovers to live", async () => {
+  it.each([
+    ["the endpoint fails", () => new Response("outage", { status: 503 }), "503"],
+    [
+      "no alert source answers",
+      () => jsonResponse(goodSnapshot({ freshness: "unavailable" })),
+      "No alert source",
+    ],
+  ])("keeps the last snapshot, marked stale, while %s", async (_, outage, message) => {
     const transport = stubSnapshotFetch(() => goodSnapshot());
     vi.stubGlobal("fetch", transport);
     const api = mountSnapshotHook();
@@ -127,15 +134,14 @@ describe("useAgencySnapshot freshness semantics", () => {
     await waitFor(() => expect(api.snapshot()?.agencyId).toBe("sample"));
     expect(api.freshness().state).toBe("live");
 
-    // Feed outage: the endpoint now rejects every poll.
-    transport.mockImplementation(async () => new Response("outage", { status: 503 }));
+    transport.mockImplementation(async () => outage());
 
     // Stale immediately once the failed poll settles — not after the
     // 3-minute natural aging window.
     await waitFor(() => expect(api.freshness().state).toBe("stale"), { timeout: 5000 });
-    expect(api.error()).toContain("503");
+    expect(api.error()).toContain(message);
     // Last good snapshot retained (no fabricated reset).
-    expect(api.snapshot()?.agencyId).toBe("sample");
+    expect(api.snapshot()?.freshness).toBe("live");
 
     // Recovery: the port comes back → live again.
     transport.mockImplementation(async () => jsonResponse(goodSnapshot()));

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   decodeMappedStationDepartures,
   fetchMappedStationDepartures,
@@ -224,4 +224,45 @@ describe("a board that needs its public page's token", () => {
     expect(await read(fetcher, now + 120_000)).toHaveLength(1);
     expect(seen).toEqual({ token: 3, reads: 4 });
   });
+});
+
+it("waits once for a host that answers no stop, then asks again after half a minute", async () => {
+  vi.useFakeTimers();
+  try {
+    const upstream = vi.fn(
+      (_url: string, init?: RequestInit) =>
+        new Promise<Response>((_, reject) =>
+          init?.signal?.addEventListener("abort", () => reject(init.signal!.reason)),
+        ),
+    );
+    const read = (stopId: string) =>
+      fetchMappedStationDepartures(
+        { agencyId: "sample", fetch: upstream as unknown as typeof fetch, now: () => Date.now() },
+        {
+          kind: "station_departures",
+          format: "json",
+          url: "https://silent.test/stop?id={stopId}",
+          responseMapping: {
+            routesPath: "$",
+            routeIdField: "route",
+            departuresField: "$",
+            timeField: "at",
+          },
+        },
+        stopId,
+      );
+    const first = expect(read("one")).rejects.toThrow("Timed out");
+    await vi.advanceTimersByTimeAsync(8_000);
+    await first;
+    await expect(read("two")).rejects.toThrow("did not answer");
+    expect(upstream).toHaveBeenCalledTimes(1);
+
+    await vi.advanceTimersByTimeAsync(30_000);
+    const later = expect(read("three")).rejects.toThrow("Timed out");
+    await vi.advanceTimersByTimeAsync(8_000);
+    await later;
+    expect(upstream).toHaveBeenCalledTimes(2);
+  } finally {
+    vi.useRealTimers();
+  }
 });

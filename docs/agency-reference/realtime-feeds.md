@@ -428,6 +428,19 @@ missing, at most once every 12 seconds in each Worker instance. The five-minute 
 the stale mark still apply. To check a suspect, run `bunx wrangler tail` and
 compare the last three letters of `cf-ray` on failed and good reads.
 
+## Sources that don't answer
+
+A shared poll that times out after 7.5 seconds is remembered for 30 seconds in that
+Worker instance. Boards then answer at once, listing any kept calls and marked stale,
+instead of each rider waiting. The whole host is remembered only if it answered nothing
+else since the poll began, so one slow document never blocks the others. This applies to
+every feed with `pollIntervalSeconds`, so always declare it. Per-stop JSON boards remember
+a silent host the same way. AnyRide stop calls don't yet.
+
+An agency whose alert sources all fail answers its snapshot with HTTP 200,
+`freshness: "unavailable"` and no alerts. That is never an all-clear, and an open app keeps
+the notices it already shows, marked stale.
+
 ## JSON departure boards
 
 `station_departures` reads an agency JSON endpoint. Its URL or body template

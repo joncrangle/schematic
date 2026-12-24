@@ -142,12 +142,14 @@
       {
         "kind": "vehicle_positions",
         "url": "https://gtfs-rt-merge.prod.bt-cadavl.com/BramptonTransit/GTFS/merged_VehiclePosition.pb",
-        "format": "protobuf"
+        "format": "protobuf",
+        "pollIntervalSeconds": 12
       },
       {
         "kind": "trip_updates",
         "url": "https://gtfs-rt-merge.prod.bt-cadavl.com/BramptonTransit/GTFS/merged_TripUpdate.pb",
-        "format": "protobuf"
+        "format": "protobuf",
+        "pollIntervalSeconds": 12
       }
     ]
   },
