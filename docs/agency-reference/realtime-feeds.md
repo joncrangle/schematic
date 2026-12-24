@@ -1473,7 +1473,8 @@ fails the seed; reseed when either side renumbers.
   only for stops a caller names. A read with no stop allowlist never sweeps the
   network. Reads run sequentially, at most 13 per refresh: on Workers a cold
   read is a cache lookup, a fetch and a cache write, all counted against the 50
-  subrequests. A truncated read is partial, and so is one naming a stop or
+  subrequests. Each route's nearest stop is read before any route's second. A
+  truncated read is partial, and so is one naming a stop or
   returning a line that the seeded maps lack.
 - SWIV answers an unknown `idPointArret` with 200 and an empty board, so a stop
   renumbering reads as quiet until the nightly job or a seed rebuilds the maps.
