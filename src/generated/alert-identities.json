@@ -417,6 +417,17 @@
       },
       "tripBuckets": 1
     },
+    "brockton-bat": {
+      "sourceHash": "916256c52642973412af436e9dadc0a3bea958310ec8ec435cfaf3819366bbbe",
+      "generation": "b05788998183a393d75f69c6da9066de34f4d85934d80d94a78f7bf2d660d6fe",
+      "trips": {
+        "0": {
+          "hash": "085d5be4376766479a21ec24461868d405c242595cc142dbf406b57647279cd3",
+          "bytes": 18118
+        }
+      },
+      "tripBuckets": 1
+    },
     "broome-county-transit": {
       "sourceHash": "85a2450cf58366732865da2d75b4ed884ffe3db87d7b283ace3c932dc9686147",
       "generation": "df6e3a7c07ce40f72120976a39fcb4b69a604862626178e4294c0bc1626010eb",

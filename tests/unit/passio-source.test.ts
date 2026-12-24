@@ -297,7 +297,47 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
           },
         };
 
-  it("leaves a silent bus out without keeping any earlier time", async () => {
+  it("lists a bus gone quiet as delayed, without a time, until it is long silent", async () => {
+    vi.useFakeTimers({ now });
+    try {
+      const quiet = { created: "2026-11-12 09:55:00", error: ["No valid GPS from the bus"] };
+      let listed = [boardRow("a", market, 6, quiet), boardRow("b", market, 9, { busId: 9 })];
+      const { provider, fetch } = setup(() => ({ ETAs: { [market]: listed } }));
+      const source = provider.createStationsSource!({ fetch, now: Date.now });
+      const read = async () => {
+        const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["market"] }));
+        return {
+          stale: card!.arrivalsStale ?? false,
+          times: times(card!),
+          delayed: card!.arrivals.some((group) => group.hasDelayed),
+        };
+      };
+      expect(await read()).toEqual({ stale: false, times: [now + 9 * 60_000], delayed: true });
+
+      // Only the quiet bus is listed, which a frozen feed would look like too, so the card
+      // warns and keeps the other bus's last time.
+      vi.setSystemTime(now + 60_000);
+      listed = [boardRow("a", market, 7, quiet)];
+      expect(await read()).toEqual({ stale: true, times: [now + 9 * 60_000], delayed: true });
+
+      // It is silent past the limit: the delayed call kept from before expires too.
+      vi.setSystemTime(now + 7 * 60_000);
+      listed = [boardRow("a", market, 8, { created: "2026-11-12 09:40:00" })];
+      expect(await read()).toEqual({ stale: true, times: [now + 9 * 60_000], delayed: false });
+
+      // A quiet bus the board flags is left out.
+      vi.setSystemTime(now + 8 * 60_000);
+      listed = [
+        boardRow("c", market, 10, { created: "2026-11-12 10:02:00", busId: 10, outdated: 1 }),
+        boardRow("d", market, 12, { created: "2026-11-12 10:08:00", busId: 11 }),
+      ];
+      expect(await read()).toEqual({ stale: false, times: [now + 12 * 60_000], delayed: false });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("leaves a long-silent bus out without keeping any earlier time", async () => {
     vi.useFakeTimers({ now });
     try {
       let listed = [boardRow("a", market, 6), boardRow("b", market, 9, { busId: 9 })];

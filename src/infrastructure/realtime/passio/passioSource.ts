@@ -154,15 +154,12 @@ function routeBoardCost(
 const routeListSchema = Schema.Array(
   Schema.Struct({ myid: identity, groupId: optionalIdentity, outdated: optionalIdentity }),
 );
-/** A vehicle that stopped reporting. Its row is dropped, and the rest of the read is still whole. */
-function staleRow(row: EtaRow, timeZone: string, now: number): boolean {
-  const updated = parseWallClock(row.created, timeZone);
-  return (
-    Number(row.outdated) !== 0 ||
-    Number(row.OOS) !== 0 ||
-    now - updated > 180000 ||
-    updated > now + 60000
-  );
+/** `silent` is a bus still to be listed, without a time; `gone` is one to leave out. */
+function rowState(row: EtaRow, timeZone: string, now: number): "current" | "silent" | "gone" {
+  if (Number(row.outdated) !== 0 || Number(row.OOS) !== 0) return "gone";
+  const age = now - parseWallClock(row.created, timeZone);
+  if (age < -60_000 || age > SILENT_BUS_LIMIT_MS) return "gone";
+  return age > CURRENT_ROW_MS ? "silent" : "current";
 }
 function toArrival(
   row: EtaRow,
@@ -211,9 +208,14 @@ function readEtas(
       try {
         const row = decodeEtaRow(value);
         const routeId = routeMap[String(row.routeId)];
-        if (staleRow(row, timeZone, now)) silent++;
-        else if (!routeId || row.error != null) unusable++;
-        else if (row.etaUtc * 1000 >= now) {
+        const state = rowState(row, timeZone, now);
+        const quiet = state === "silent";
+        if (state !== "current") silent++;
+        if (state === "gone") continue;
+        // A quiet bus usually carries a GPS notice, and it is listed without a time anyway.
+        if (!routeId || (!quiet && row.error != null)) {
+          if (!quiet) unusable++;
+        } else if (row.etaUtc * 1000 >= (quiet ? now - 60_000 : now)) {
           const position = Number(row.theStop.position ?? NaN);
           arrivals.push({
             ...toArrival(row, routeId, stopId, 0, quiet ? now : undefined),
@@ -501,11 +503,11 @@ export async function fetchPassioBoardArrivals(
             if (group === null && !pattern) incomplete = true;
             continue;
           }
-          if (staleRow(row, feed.timeZone, now)) {
-            listedSilent ||= asksFor;
-            continue;
-          }
-          listedCurrent ||= asksFor;
+          const state = rowState(row, feed.timeZone, now);
+          if (state === "current") listedCurrent ||= asksFor;
+          else listedSilent ||= asksFor;
+          if (state === "gone") continue;
+          const quiet = state === "silent";
           // The pattern position tells a loop's first call from the arrival that ends it.
           const position = Number(row.theStop.position ?? NaN);
           if (asksFor && row.etaUtc * 1000 < now - interval) continue;

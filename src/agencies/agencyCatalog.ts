@@ -1043,6 +1043,8 @@ import citilinkFortWayneManifestRaw from "./us/in/citilink-fort-wayne/manifest.j
 import citilinkFortWayneSchematicRaw from "./us/in/citilink-fort-wayne/schematic.json";
 import centroManifestRaw from "./us/ny/centro/manifest.json";
 import centroSchematicRaw from "./us/ny/centro/schematic.json";
+import brocktonBatManifestRaw from "./us/ma/brockton-bat/manifest.json";
+import brocktonBatSchematicRaw from "./us/ma/brockton-bat/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1598,4 +1600,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(centroManifestRaw, centroSchematicRaw),
   lazyDefinition(oswegoCountyPublicTransitManifestRaw, oswegoCountyPublicTransitSchematicRaw),
   lazyDefinition(ctaManifestRaw, ctaSchematicRaw),
+  lazyDefinition(brocktonBatManifestRaw, brocktonBatSchematicRaw),
 ];

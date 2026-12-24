@@ -1,0 +1,652 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 1140,
+  "lines": [
+    {
+      "id": "12",
+      "name": "Route 12",
+      "color": "#C1AE38",
+      "points": [
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#2F86C1",
+      "points": [
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Route 14",
+      "color": "#C4812D",
+      "points": [
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 520,
+          "y": 620
+        },
+        {
+          "x": 380,
+          "y": 620
+        },
+        {
+          "x": 300,
+          "y": 540
+        },
+        {
+          "x": 300,
+          "y": 420
+        },
+        {
+          "x": 160,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#574FD8",
+      "points": [
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 340,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#B94AD0",
+      "points": [
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 440,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#743299",
+      "points": [
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 600,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Route 8",
+      "color": "#4E9A57",
+      "points": [
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 800
+        },
+        {
+          "x": 700,
+          "y": 840
+        },
+        {
+          "x": 860,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6",
+      "color": "#C2620F",
+      "points": [
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 760,
+          "y": 700
+        },
+        {
+          "x": 920,
+          "y": 700
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "bat-centre",
+      "name": "BAT Centre",
+      "x": 600,
+      "y": 700,
+      "lines": ["12", "1", "14", "4", "3", "2", "8", "6"],
+      "label": {
+        "x": 624,
+        "y": 682,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ashmont",
+      "name": "Ashmont Station",
+      "x": 600,
+      "y": 140,
+      "lines": ["12"],
+      "label": {
+        "x": 626,
+        "y": 145,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "randolph-highland",
+      "name": "Randolph Ave & Highland St",
+      "x": 600,
+      "y": 300,
+      "lines": ["12"],
+      "label": {
+        "x": 626,
+        "y": 305,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-frankton",
+      "name": "North Main & Frankton",
+      "x": 600,
+      "y": 480,
+      "lines": ["12"],
+      "label": {
+        "x": 574,
+        "y": 485,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "avon-walmart",
+      "name": "Avon Walmart",
+      "x": 800,
+      "y": 500,
+      "lines": ["1"],
+      "label": {
+        "x": 826,
+        "y": 505,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stoughton-center",
+      "name": "Stoughton Center",
+      "x": 300,
+      "y": 420,
+      "lines": ["14"],
+      "label": {
+        "x": 326,
+        "y": 425,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shaws-canton",
+      "name": "Shaws Canton",
+      "x": 160,
+      "y": 420,
+      "lines": ["14"],
+      "label": {
+        "x": 160,
+        "y": 392,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "westgate",
+      "name": "Westgate",
+      "x": 340,
+      "y": 700,
+      "lines": ["4"],
+      "label": {
+        "x": 314,
+        "y": 705,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "va-hospital",
+      "name": "VA Hospital",
+      "x": 440,
+      "y": 860,
+      "lines": ["3"],
+      "label": {
+        "x": 414,
+        "y": 865,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-chestnut",
+      "name": "Main & Chestnut",
+      "x": 600,
+      "y": 900,
+      "lines": ["2"],
+      "label": {
+        "x": 626,
+        "y": 905,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-bridgewater",
+      "name": "West Bridgewater Shopping Center",
+      "x": 600,
+      "y": 1060,
+      "lines": ["2"],
+      "label": {
+        "x": 600,
+        "y": 1100,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "campello-hi-rise",
+      "name": "Campello",
+      "x": 700,
+      "y": 840,
+      "lines": ["8"],
+      "label": {
+        "x": 726,
+        "y": 845,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-plain",
+      "name": "East St & Plain St",
+      "x": 860,
+      "y": 840,
+      "lines": ["8"],
+      "label": {
+        "x": 860,
+        "y": 880,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "crescent-perry",
+      "name": "Crescent & Perry",
+      "x": 760,
+      "y": 700,
+      "lines": ["6"],
+      "label": {
+        "x": 760,
+        "y": 672,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "massasoit",
+      "name": "Massasoit College",
+      "x": 920,
+      "y": 700,
+      "lines": ["6"],
+      "label": {
+        "x": 946,
+        "y": 705,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "12": ["bat-centre", "main-frankton", "randolph-highland", "ashmont"],
+    "1": ["bat-centre", "avon-walmart"],
+    "14": ["bat-centre", "stoughton-center", "shaws-canton"],
+    "4": ["bat-centre", "westgate"],
+    "3": ["bat-centre", "va-hospital"],
+    "2": ["bat-centre", "main-chestnut", "west-bridgewater"],
+    "8": ["bat-centre", "campello-hi-rise", "east-plain"],
+    "6": ["bat-centre", "crescent-perry", "massasoit"]
+  },
+  "stationAliases": {
+    "id:38962": "bat-centre",
+    "id:219533": "bat-centre",
+    "id:39545": "ashmont",
+    "id:39574": "randolph-highland",
+    "id:39520": "randolph-highland",
+    "id:38983": "main-frankton",
+    "id:38997": "main-frankton",
+    "id:38990": "avon-walmart",
+    "id:38984": "avon-walmart",
+    "id:40752": "avon-walmart",
+    "id:39782": "stoughton-center",
+    "id:39735": "stoughton-center",
+    "id:40926": "shaws-canton",
+    "id:144920": "shaws-canton",
+    "id:39133": "westgate",
+    "id:144903": "westgate",
+    "id:40807": "westgate",
+    "id:144907": "westgate",
+    "id:39085": "va-hospital",
+    "id:144908": "va-hospital",
+    "id:39054": "main-chestnut",
+    "id:39034": "main-chestnut",
+    "id:39818": "west-bridgewater",
+    "id:39277": "campello-hi-rise",
+    "id:39250": "campello-hi-rise",
+    "id:39265": "east-plain",
+    "id:39224": "crescent-perry",
+    "id:39209": "crescent-perry",
+    "id:39218": "massasoit"
+  },
+  "badges": [
+    {
+      "line": "12",
+      "num": "12",
+      "x": 634,
+      "y": 220,
+      "color": "#C1AE38",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 760,
+      "y": 586,
+      "color": "#2F86C1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 450,
+      "y": 586,
+      "color": "#C4812D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 440,
+      "y": 732,
+      "color": "#574FD8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 524,
+      "y": 812,
+      "color": "#B94AD0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 566,
+      "y": 980,
+      "color": "#743299",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 788,
+      "y": 808,
+      "color": "#4E9A57",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 840,
+      "y": 666,
+      "color": "#C2620F",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1100,
+      "minY": 0,
+      "maxY": 1140
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -71.1452,
+    "refLonEast": -70.9903,
+    "refXWest": 160,
+    "refXEast": 920,
+    "refLatNorth": 42.2843,
+    "refLatSouth": 42.0434,
+    "refYNorth": 140,
+    "refYSouth": 1060
+  },
+  "stationIndex": [
+    {
+      "id": "39545",
+      "schematicId": "ashmont",
+      "name": "Ashmont Station",
+      "lat": 42.284300129,
+      "lon": -71.063943007,
+      "lines": ["12"],
+      "platformIds": ["39545"],
+      "departureRouteIds": ["1622", "1716"]
+    },
+    {
+      "id": "avon-walmart",
+      "schematicId": "avon-walmart",
+      "name": "Avon Walmart",
+      "lat": 42.112534,
+      "lon": -71.033255,
+      "lines": ["1"],
+      "platformIds": ["38984", "38990", "40752"],
+      "departureRouteIds": ["1619", "1622"]
+    },
+    {
+      "id": "bat-centre",
+      "schematicId": "bat-centre",
+      "name": "BAT Centre",
+      "lat": 42.08473991,
+      "lon": -71.014572087,
+      "lines": ["1", "12", "14", "2", "3", "4", "6", "8"],
+      "platformIds": ["219533", "38962"],
+      "departureRouteIds": [
+        "1619",
+        "1620",
+        "1622",
+        "1623",
+        "1627",
+        "1630",
+        "1631",
+        "1632",
+        "1633",
+        "1634",
+        "1635",
+        "1636",
+        "1716",
+        "1717",
+        "8400",
+        "8954"
+      ]
+    },
+    {
+      "id": "campello-hi-rise",
+      "schematicId": "campello-hi-rise",
+      "name": "Campello",
+      "lat": 42.059525163,
+      "lon": -71.011620458,
+      "lines": ["8"],
+      "platformIds": ["39250", "39277"],
+      "departureRouteIds": ["1635"]
+    },
+    {
+      "id": "crescent-perry",
+      "schematicId": "crescent-perry",
+      "name": "Crescent & Perry",
+      "lat": 42.080232,
+      "lon": -71.00051,
+      "lines": ["6"],
+      "platformIds": ["39209", "39224"],
+      "departureRouteIds": ["1634"]
+    },
+    {
+      "id": "39265",
+      "schematicId": "east-plain",
+      "name": "East St & Plain St",
+      "lat": 42.05145,
+      "lon": -70.991402,
+      "lines": ["8"],
+      "platformIds": ["39265"],
+      "departureRouteIds": ["1635"]
+    },
+    {
+      "id": "main-chestnut",
+      "schematicId": "main-chestnut",
+      "name": "Main & Chestnut",
+      "lat": 42.064408,
+      "lon": -71.01585,
+      "lines": ["2"],
+      "platformIds": ["39034", "39054"],
+      "departureRouteIds": ["1620", "1622"]
+    },
+    {
+      "id": "39218",
+      "schematicId": "massasoit",
+      "name": "Massasoit College",
+      "lat": 42.074942386,
+      "lon": -70.990299354,
+      "lines": ["6"],
+      "platformIds": ["39218"],
+      "departureRouteIds": ["1634"]
+    },
+    {
+      "id": "main-frankton",
+      "schematicId": "main-frankton",
+      "name": "North Main & Frankton",
+      "lat": 42.111423793,
+      "lon": -71.032583941,
+      "lines": ["12"],
+      "platformIds": ["38983", "38997"],
+      "departureRouteIds": ["1619", "1622"]
+    },
+    {
+      "id": "randolph-highland",
+      "schematicId": "randolph-highland",
+      "name": "Randolph Ave & Highland St",
+      "lat": 42.240585,
+      "lon": -71.069359,
+      "lines": ["12"],
+      "platformIds": ["39520", "39574"],
+      "departureRouteIds": ["1622"]
+    },
+    {
+      "id": "shaws-canton",
+      "schematicId": "shaws-canton",
+      "name": "Shaws Canton",
+      "lat": 42.140052246,
+      "lon": -71.145159067,
+      "lines": ["14"],
+      "platformIds": ["144920", "40926"],
+      "departureRouteIds": ["1623"]
+    },
+    {
+      "id": "stoughton-center",
+      "schematicId": "stoughton-center",
+      "name": "Stoughton Center",
+      "lat": 42.124585217,
+      "lon": -71.101630427,
+      "lines": ["14"],
+      "platformIds": ["39735", "39782"],
+      "departureRouteIds": ["1623"]
+    },
+    {
+      "id": "va-hospital",
+      "schematicId": "va-hospital",
+      "name": "VA Hospital",
+      "lat": 42.063488619,
+      "lon": -71.053755831,
+      "lines": ["3"],
+      "platformIds": ["144908", "39085"],
+      "departureRouteIds": ["1630", "8400"]
+    },
+    {
+      "id": "39818",
+      "schematicId": "west-bridgewater",
+      "name": "West Bridgewater Shopping Center",
+      "lat": 42.043401761,
+      "lon": -71.011271088,
+      "lines": ["2"],
+      "platformIds": ["39818"],
+      "departureRouteIds": ["1620"]
+    },
+    {
+      "id": "westgate",
+      "schematicId": "westgate",
+      "name": "Westgate",
+      "lat": 42.099333723,
+      "lon": -71.052631241,
+      "lines": ["4"],
+      "platformIds": ["144903", "144907", "39133", "40807"],
+      "departureRouteIds": ["1623", "1631", "1632"]
+    }
+  ]
+}
