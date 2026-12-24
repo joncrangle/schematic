@@ -55,6 +55,28 @@ afterEach(() => {
 });
 
 describe("StationDeparturesSection", () => {
+  it("sets scheduled times apart from tracked ones", () => {
+    const [tracked, scheduled] = [Date.now() + 245_000, Date.now() + 605_000];
+    const card = (timetabledTimes?: number[]) => (
+      <UserPreferencesProvider storage={createMemoryPreferencesStorage()}>
+        <StationArrivalCard
+          station={{
+            ...emptyCard(),
+            arrivals: [
+              { directionId: 0, label: "North", times: [tracked, scheduled], timetabledTimes },
+            ],
+          }}
+        />
+      </UserPreferencesProvider>
+    );
+    render(() => card([scheduled]));
+    expect(screen.getByTestId("arrival-times").textContent).toMatch(/^4 min\s*Scheduled 10 min$/u);
+    expect(screen.getByText("Dashed times are scheduled, not tracked.")).toBeTruthy();
+    cleanup();
+    render(() => card());
+    expect(screen.queryByText("Dashed times are scheduled, not tracked.")).toBeNull();
+  });
+
   it("keeps an expanded nearby train card restricted to its lines when the station response includes buses", async () => {
     stubFetch([
       {
