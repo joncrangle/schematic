@@ -407,7 +407,7 @@
     }
   },
   {
-    "id": "ac-transit-bart-flixbus-us-soltrans-elcerritodelnortebart",
+    "id": "ac-transit-bart-flixbus-us-golden-gate-transit-soltrans-elcerritodelnortebart",
     "endpoints": [
       {
         "agencyId": "ac-transit",
@@ -442,6 +442,11 @@
         ]
       },
       {
+        "agencyId": "golden-gate-transit",
+        "stationName": "El Cerrito del Norte BART",
+        "stationId": "del-norte"
+      },
+      {
         "agencyId": "soltrans",
         "stationName": "El Cerrito del Norte",
         "stationId": "el-cerrito-del-norte"
@@ -449,17 +454,21 @@
     ],
     "badgeOffsets": {
       "bart": {
-        "dx": -129.25,
+        "dx": -190.75,
         "dy": 28
       },
-      "ac-transit": {
-        "dx": -69,
-        "dy": -36,
-        "layout": "vertical"
+      "golden-gate-transit": {
+        "dx": 28,
+        "dy": 28
       },
       "soltrans": {
         "dx": 0,
         "dy": 28
+      },
+      "ac-transit": {
+        "dx": -80,
+        "dy": -28,
+        "layout": "vertical"
       }
     }
   },
@@ -1044,13 +1053,40 @@
     ]
   },
   {
-    "id": "ac-transit-samtrans-sf-muni-marketst7thst",
+    "id": "ac-transit-golden-gate-transit-cuttingblvdharbourway",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Cutting Blvd & Harbour Way S",
+        "feedStopIds": [
+          "3925",
+          "3926",
+          "3927",
+          "4098"
+        ]
+      },
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Cutting Blvd & Harbour Way",
+        "stationId": "cutting-harbour"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-golden-gate-transit-samtrans-sf-muni-marketst7thst",
     "endpoints": [
       {
         "agencyId": "ac-transit",
         "stationName": "Market St & 7th St",
         "feedStopIds": [
           "4169"
+        ]
+      },
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Mission St & 7th St",
+        "feedStopIds": [
+          "42200"
         ]
       },
       {
@@ -1067,6 +1103,25 @@
         "feedStopIds": [
           "15650"
         ]
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-golden-gate-transit-tewksburyavecastrost",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Tewksbury Av & Castro St",
+        "feedStopIds": [
+          "4122",
+          "4123",
+          "4124"
+        ]
+      },
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Tewksbury Ave & Castro St",
+        "stationId": "tewksbury"
       }
     ]
   },
@@ -1844,6 +1899,11 @@
     "id": "bart-sf-muni-civiccenter",
     "endpoints": [
       {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Civic Center (Grove St)",
+        "stationId": "civic-center"
+      },
+      {
         "agencyId": "bart",
         "stationName": "Civic Center / UN Plaza",
         "stationId": "civic-center-un-plaza"
@@ -1856,14 +1916,17 @@
     ],
     "badgeOffsets": {
       "sf-muni": {
-        "dx": -60,
-        "dy": -44,
+        "dx": -86,
+        "dy": -56,
         "layout": "vertical"
       },
       "bart": {
-        "dx": -49,
-        "dy": -44,
-        "layout": "vertical"
+        "dx": -111.73,
+        "dy": 28
+      },
+      "golden-gate-transit": {
+        "dx": 82,
+        "dy": 0
       }
     }
   },
@@ -5304,6 +5367,760 @@
     ]
   },
   {
+    "id": "golden-gate-transit-petaluma-transit-smart-sonoma-county-transit-petalumacopelandsttransitmall",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Petaluma: Copeland St Transit Mall",
+        "stationId": "petaluma-transit-mall",
+        "feedStopIds": [
+          "41206",
+          "41209",
+          "44209"
+        ]
+      },
+      {
+        "agencyId": "petaluma-transit",
+        "stationName": "Copeland Street Transit Mall",
+        "stationId": "transit-mall",
+        "feedStopIds": [
+          "9207111",
+          "9207112",
+          "9207115",
+          "9207142",
+          "9207366"
+        ]
+      },
+      {
+        "agencyId": "smart",
+        "stationName": "Petaluma Downtown",
+        "stationId": "petaluma-downtown"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Petaluma Transit Mall",
+        "stationId": "petaluma-mall",
+        "feedStopIds": [
+          "11665846",
+          "11667218",
+          "11670305"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "petaluma-transit": {
+        "dx": 0,
+        "dy": 36
+      },
+      "sonoma-county-transit": {
+        "dx": 0,
+        "dy": 36
+      },
+      "golden-gate-transit": {
+        "dx": -69,
+        "dy": 0,
+        "layout": "vertical"
+      },
+      "smart": {
+        "dx": -80,
+        "dy": 48,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-presidio-go-sf-muni-lombardgate",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Richardson Ave & Lyon St",
+        "feedStopIds": [
+          "40035",
+          "40036"
+        ]
+      },
+      {
+        "agencyId": "presidio-go",
+        "stationName": "Lombard Gate",
+        "stationId": "lombard-gate"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Richardson Ave & Francisco St",
+        "feedStopIds": [
+          "13024",
+          "13075",
+          "15282",
+          "15283",
+          "15331",
+          "16181",
+          "16182",
+          "17028"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-presidio-go-sf-muni-vannessaveunionst",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Van Ness Ave & Union St",
+        "stationId": "van-ness-union",
+        "feedStopIds": [
+          "40031",
+          "40032",
+          "40078",
+          "40079"
+        ]
+      },
+      {
+        "agencyId": "presidio-go",
+        "stationName": "Van Ness & Union",
+        "stationId": "van-ness",
+        "feedStopIds": [
+          "41492",
+          "41520"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Van Ness Ave & Union St",
+        "feedStopIds": [
+          "15983",
+          "16003",
+          "16004",
+          "16756",
+          "16757",
+          "16766",
+          "16767",
+          "16779",
+          "16780",
+          "16786",
+          "16787",
+          "18095",
+          "18096",
+          "18097",
+          "18098"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "golden-gate-transit": {
+        "dx": 82.45,
+        "dy": 0
+      },
+      "presidio-go": {
+        "dx": -80.45,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-samtrans-sf-muni-marketsttaylorst",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Mission St & 5th St",
+        "feedStopIds": [
+          "42201",
+          "42209"
+        ]
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Mission St & 5th St",
+        "feedStopIds": [
+          "331419",
+          "331420"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Market St & Taylor St",
+        "feedStopIds": [
+          "15695"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-santa-rosa-citybus-pinerrdindustrialdr",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Piner Rd & Industrial Dr",
+        "stationId": "piner-industrial"
+      },
+      {
+        "agencyId": "santa-rosa-citybus",
+        "stationName": "Piner Rd & Industrial Dr",
+        "feedStopIds": [
+          "8815064",
+          "8815065",
+          "8815066"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-santa-rosa-citybus-sonoma-county-transit-santarosatransitmall",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Santa Rosa Transit Mall",
+        "stationId": "santa-rosa-transit-mall"
+      },
+      {
+        "agencyId": "santa-rosa-citybus",
+        "stationName": "Downtown Transit Mall",
+        "stationId": "transit-mall",
+        "feedStopIds": [
+          "10114325",
+          "10114326",
+          "8811575",
+          "8812336",
+          "8814117",
+          "9542042"
+        ]
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Santa Rosa Transit Mall",
+        "stationId": "santa-rosa-mall",
+        "feedStopIds": [
+          "11657311",
+          "11663448"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sonoma-county-transit": {
+        "dx": -86,
+        "dy": -28,
+        "layout": "vertical"
+      },
+      "santa-rosa-citybus": {
+        "dx": 86,
+        "dy": 28,
+        "layout": "vertical"
+      },
+      "golden-gate-transit": {
+        "dx": -65,
+        "dy": -28,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-batterystbroadway",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Battery St & Broadway",
+        "stationId": "battery-broadway"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Pacific Ave & Sansome St",
+        "feedStopIds": [
+          "15854"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-embarcadero",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "The Embarcadero & Bay St",
+        "feedStopIds": [
+          "40055"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Embarcadero & Bay",
+        "stationId": "embarcadero-bay"
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-embarcaderogreen",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Battery St & Green St",
+        "feedStopIds": [
+          "40058",
+          "42006"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Embarcadero & Green",
+        "stationId": "embarcadero-green"
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-goldengatebridgetollplaza",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Golden Gate Bridge Toll Plaza",
+        "stationId": "toll-plaza"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Golden Gate Br Tunnel/Merchant Rd",
+        "feedStopIds": [
+          "14773",
+          "14776"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-lombardstfillmorest",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Lombard St & Fillmore St",
+        "stationId": "lombard-fillmore",
+        "feedStopIds": [
+          "40033",
+          "40034"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Lombard St & Fillmore St",
+        "feedStopIds": [
+          "13941",
+          "13942",
+          "13952",
+          "13953",
+          "13958",
+          "13959",
+          "14603",
+          "14608",
+          "14609",
+          "14610",
+          "14626",
+          "14627",
+          "14643",
+          "15274",
+          "15275",
+          "15284",
+          "15285",
+          "16754",
+          "16755"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-marketstlarkinst",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Mission St & 8th St",
+        "feedStopIds": [
+          "42210"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Market St & Larkin St",
+        "feedStopIds": [
+          "15680"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-missionst2ndst",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Mission St & 2nd St",
+        "stationId": "mission-2nd"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Mission St & 2nd St",
+        "feedStopIds": [
+          "15529",
+          "15530"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-missionst4thst",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Mission St & 4th St",
+        "stationId": "mission-4th"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Mission St & 4th St / Moscone Center",
+        "feedStopIds": [
+          "15533",
+          "15534"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-northpointsthydest",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "North Point St & Hyde St",
+        "stationId": "north-point-hyde",
+        "feedStopIds": [
+          "40041",
+          "40042",
+          "40043",
+          "40044",
+          "40065"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Jones & Beach",
+        "stationId": "jones-beach",
+        "feedStopIds": [
+          "14100",
+          "14116",
+          "15063",
+          "15064",
+          "15080",
+          "15081",
+          "15184",
+          "15458",
+          "15459",
+          "15460",
+          "15461"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "golden-gate-transit": {
+        "dx": 0,
+        "dy": -62
+      },
+      "sf-muni": {
+        "dx": -80.45,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-northpointststocktonst",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "North Point St & Stockton St",
+        "stationId": "north-point-stockton",
+        "feedStopIds": [
+          "40045",
+          "40046"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Embarcadero & Stockton",
+        "stationId": "embarcadero-stockton",
+        "feedStopIds": [
+          "13031",
+          "13092",
+          "13095",
+          "14530",
+          "14823",
+          "15174",
+          "15175",
+          "15462",
+          "15466",
+          "15467",
+          "15470",
+          "15471",
+          "16045",
+          "16046",
+          "16055",
+          "16056",
+          "16065",
+          "16066",
+          "17038"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "golden-gate-transit": {
+        "dx": 0,
+        "dy": -62
+      },
+      "sf-muni": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-theembarcaderogreenwichst",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Battery St & Filbert St",
+        "feedStopIds": [
+          "40047",
+          "40048"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "The Embarcadero & Greenwich St",
+        "feedStopIds": [
+          "14516"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-theembarcaderosansomest",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Sansome St & Lombard St",
+        "feedStopIds": [
+          "40082"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "The Embarcadero & Sansome St",
+        "feedStopIds": [
+          "14529"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-vannessavechestnutst",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Van Ness Ave & Chestnut St",
+        "stationId": "van-ness-chestnut",
+        "feedStopIds": [
+          "40039",
+          "40063",
+          "41151"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Van Ness Ave & Chestnut St",
+        "feedStopIds": [
+          "13957",
+          "15472",
+          "15987",
+          "15988",
+          "15990",
+          "15991",
+          "16800",
+          "16801",
+          "16806",
+          "16819",
+          "16820",
+          "17476",
+          "17529",
+          "17787",
+          "17800",
+          "17856",
+          "17857"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-vannessaveclayst",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Van Ness Ave & Clay St",
+        "stationId": "van-ness-clay",
+        "feedStopIds": [
+          "40029",
+          "40030",
+          "42246"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Jackson St & Van Ness Ave",
+        "feedStopIds": [
+          "14016",
+          "14026",
+          "14031",
+          "15158",
+          "15165",
+          "15166",
+          "15850",
+          "15851",
+          "15859",
+          "15999",
+          "16000",
+          "16006",
+          "16007",
+          "16297",
+          "16311",
+          "16317",
+          "16921",
+          "17919",
+          "18093",
+          "18094",
+          "18099",
+          "18100"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-vannessavegearyblvd",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Van Ness Ave & Geary Blvd",
+        "stationId": "van-ness-geary",
+        "feedStopIds": [
+          "40025",
+          "40026",
+          "40027",
+          "40028",
+          "42243",
+          "42245"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Eddy St & Van Ness Ave",
+        "feedStopIds": [
+          "14489",
+          "14490",
+          "14494",
+          "14495",
+          "14768",
+          "14851",
+          "15818",
+          "15993",
+          "18090",
+          "18091",
+          "18102",
+          "18103"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-sf-muni-yerbabuena",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "4th St & Folsom St",
+        "stationId": "folsom-4th"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Yerba Buena/Moscone",
+        "stationId": "yerba-buena"
+      }
+    ],
+    "badgeOffsets": {
+      "golden-gate-transit": {
+        "dx": 0,
+        "dy": 44
+      },
+      "sf-muni": {
+        "dx": 80.45,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-smart-delongavepad",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "DeLong Ave Bus Pad",
+        "stationId": "delong"
+      },
+      {
+        "agencyId": "smart",
+        "stationName": "Novato Downtown",
+        "stationId": "novato-downtown"
+      }
+    ],
+    "badgeOffsets": {
+      "golden-gate-transit": {
+        "dx": -57.35,
+        "dy": -28
+      },
+      "smart": {
+        "dx": 80.45,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-smart-sanrafaeltransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "San Rafael Transit Center",
+        "stationId": "san-rafael-transit-center"
+      },
+      {
+        "agencyId": "smart",
+        "stationName": "San Rafael",
+        "stationId": "san-rafael"
+      }
+    ],
+    "badgeOffsets": {
+      "golden-gate-transit": {
+        "dx": -72,
+        "dy": -62
+      },
+      "smart": {
+        "dx": 80.45,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-sonoma-county-transit-rohnertparkexpypad",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Rohnert Park Expy Bus Pad",
+        "stationId": "rohnert-park"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "RP Expressway & Hwy 101",
+        "feedStopIds": [
+          "11667241",
+          "11667973"
+        ]
+      }
+    ]
+  },
+  {
     "id": "imperial-valley-transit-ycat-elcentroregionalmedicalcenter",
     "endpoints": [
       {
@@ -6970,54 +7787,6 @@
     ]
   },
   {
-    "id": "petaluma-transit-smart-sonoma-county-transit-copelandstreettransitmall",
-    "endpoints": [
-      {
-        "agencyId": "petaluma-transit",
-        "stationName": "Copeland Street Transit Mall",
-        "stationId": "transit-mall",
-        "feedStopIds": [
-          "9207111",
-          "9207112",
-          "9207115",
-          "9207142",
-          "9207366"
-        ]
-      },
-      {
-        "agencyId": "smart",
-        "stationName": "Petaluma Downtown",
-        "stationId": "petaluma-downtown"
-      },
-      {
-        "agencyId": "sonoma-county-transit",
-        "stationName": "Petaluma Transit Mall",
-        "stationId": "petaluma-mall",
-        "feedStopIds": [
-          "11665846",
-          "11667218",
-          "11670305"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "petaluma-transit": {
-        "dx": 59,
-        "dy": -48,
-        "layout": "vertical"
-      },
-      "sonoma-county-transit": {
-        "dx": 0,
-        "dy": 36
-      },
-      "smart": {
-        "dx": -69,
-        "dy": 28,
-        "layout": "vertical"
-      }
-    }
-  },
-  {
     "id": "petaluma-transit-smart-sonoma-county-transit-petalumanorth",
     "endpoints": [
       {
@@ -7232,31 +8001,6 @@
     ]
   },
   {
-    "id": "presidio-go-sf-muni-lombardgate",
-    "endpoints": [
-      {
-        "agencyId": "presidio-go",
-        "stationName": "Lombard Gate",
-        "stationId": "lombard-gate"
-      },
-      {
-        "agencyId": "sf-muni",
-        "stationName": "Lombard St & Lyon St",
-        "feedStopIds": [
-          "13024",
-          "15282",
-          "15283",
-          "15331",
-          "16181",
-          "16182",
-          "16745",
-          "16746",
-          "17028"
-        ]
-      }
-    ]
-  },
-  {
     "id": "presidio-go-sf-muni-presidiotransitcenter",
     "endpoints": [
       {
@@ -7276,54 +8020,6 @@
           "15020",
           "17027",
           "17383"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "presidio-go-sf-muni-vannessunion-3d30c891d9ba",
-    "endpoints": [
-      {
-        "agencyId": "presidio-go",
-        "stationName": "Van Ness & Union",
-        "stationId": "van-ness"
-      },
-      {
-        "agencyId": "sf-muni",
-        "stationName": "Van Ness Ave & Union St",
-        "feedStopIds": [
-          "15983",
-          "16003",
-          "16004",
-          "16766",
-          "16767",
-          "16779",
-          "16780",
-          "18095",
-          "18096",
-          "18098"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "presidio-go-sf-muni-vannessunion-d11053e29174",
-    "endpoints": [
-      {
-        "agencyId": "presidio-go",
-        "stationName": "Van Ness & Union",
-        "stationId": "van-ness"
-      },
-      {
-        "agencyId": "sf-muni",
-        "stationName": "Van Ness Ave & Union St",
-        "feedStopIds": [
-          "15991",
-          "16756",
-          "16757",
-          "16786",
-          "16787",
-          "18097"
         ]
       }
     ]
@@ -7618,26 +8314,6 @@
         "stationName": "Market St & 9th St",
         "feedStopIds": [
           "15652"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "samtrans-sf-muni-marketsttaylorst",
-    "endpoints": [
-      {
-        "agencyId": "samtrans",
-        "stationName": "Mission St & 5th St",
-        "feedStopIds": [
-          "331419",
-          "331420"
-        ]
-      },
-      {
-        "agencyId": "sf-muni",
-        "stationName": "Market St & Taylor St",
-        "feedStopIds": [
-          "15695"
         ]
       }
     ]
@@ -8114,43 +8790,6 @@
       "sonoma-county-transit": {
         "dx": 0,
         "dy": -44
-      }
-    }
-  },
-  {
-    "id": "santa-rosa-citybus-sonoma-county-transit-downtowntransitmall",
-    "endpoints": [
-      {
-        "agencyId": "santa-rosa-citybus",
-        "stationName": "Downtown Transit Mall",
-        "stationId": "transit-mall",
-        "feedStopIds": [
-          "10114325",
-          "10114326",
-          "8811575",
-          "8812336",
-          "8814117",
-          "9542042"
-        ]
-      },
-      {
-        "agencyId": "sonoma-county-transit",
-        "stationName": "Santa Rosa Transit Mall",
-        "stationId": "santa-rosa-mall",
-        "feedStopIds": [
-          "11657311",
-          "11663448"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "sonoma-county-transit": {
-        "dx": -71.05,
-        "dy": 0
-      },
-      "santa-rosa-citybus": {
-        "dx": -55.65,
-        "dy": -28
       }
     }
   },

@@ -1,0 +1,1716 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 2880,
+  "lines": [
+    {
+      "id": "114",
+      "name": "Mill Valley - San Francisco",
+      "color": "#CC3333",
+      "points": [
+        {
+          "x": 400,
+          "y": 1550
+        },
+        {
+          "x": 280,
+          "y": 1670
+        },
+        {
+          "x": 360,
+          "y": 1750
+        },
+        {
+          "x": 480,
+          "y": 1750
+        },
+        {
+          "x": 480,
+          "y": 1850
+        },
+        {
+          "x": 600,
+          "y": 1970
+        },
+        {
+          "x": 600,
+          "y": 2110
+        },
+        {
+          "x": 612,
+          "y": 2122
+        },
+        {
+          "x": 612,
+          "y": 2208
+        },
+        {
+          "x": 624,
+          "y": 2220
+        },
+        {
+          "x": 980,
+          "y": 2220
+        },
+        {
+          "x": 1020,
+          "y": 2260
+        },
+        {
+          "x": 1020,
+          "y": 2700
+        },
+        {
+          "x": 940,
+          "y": 2780
+        }
+      ]
+    },
+    {
+      "id": "132",
+      "name": "San Anselmo - San Francisco",
+      "color": "#CC3333",
+      "points": [
+        {
+          "x": 350,
+          "y": 1310
+        },
+        {
+          "x": 600,
+          "y": 1310
+        },
+        {
+          "x": 600,
+          "y": 2110
+        },
+        {
+          "x": 612,
+          "y": 2122
+        },
+        {
+          "x": 612,
+          "y": 2208
+        },
+        {
+          "x": 624,
+          "y": 2220
+        },
+        {
+          "x": 980,
+          "y": 2220
+        },
+        {
+          "x": 1020,
+          "y": 2260
+        },
+        {
+          "x": 1020,
+          "y": 2700
+        },
+        {
+          "x": 940,
+          "y": 2780
+        }
+      ]
+    },
+    {
+      "id": "154",
+      "name": "Novato - San Francisco",
+      "color": "#CC3333",
+      "points": [
+        {
+          "x": 600,
+          "y": 450
+        },
+        {
+          "x": 600,
+          "y": 530
+        },
+        {
+          "x": 720,
+          "y": 650
+        },
+        {
+          "x": 720,
+          "y": 1990
+        },
+        {
+          "x": 600,
+          "y": 2110
+        },
+        {
+          "x": 612,
+          "y": 2122
+        },
+        {
+          "x": 612,
+          "y": 2208
+        },
+        {
+          "x": 624,
+          "y": 2220
+        },
+        {
+          "x": 980,
+          "y": 2220
+        },
+        {
+          "x": 1020,
+          "y": 2260
+        },
+        {
+          "x": 1020,
+          "y": 2700
+        },
+        {
+          "x": 940,
+          "y": 2780
+        }
+      ]
+    },
+    {
+      "id": "172",
+      "name": "Santa Rosa - San Francisco",
+      "color": "#CC3333",
+      "points": [
+        {
+          "x": 700,
+          "y": 120
+        },
+        {
+          "x": 700,
+          "y": 1990
+        },
+        {
+          "x": 600,
+          "y": 2090
+        },
+        {
+          "x": 600,
+          "y": 2110
+        },
+        {
+          "x": 612,
+          "y": 2122
+        },
+        {
+          "x": 612,
+          "y": 2208
+        },
+        {
+          "x": 624,
+          "y": 2220
+        },
+        {
+          "x": 980,
+          "y": 2220
+        },
+        {
+          "x": 1020,
+          "y": 2260
+        },
+        {
+          "x": 1020,
+          "y": 2700
+        },
+        {
+          "x": 940,
+          "y": 2780
+        }
+      ]
+    },
+    {
+      "id": "120",
+      "name": "Strawberry - San Francisco",
+      "color": "#3366FF",
+      "points": [
+        {
+          "x": 800,
+          "y": 1630
+        },
+        {
+          "x": 600,
+          "y": 1630
+        },
+        {
+          "x": 480,
+          "y": 1750
+        },
+        {
+          "x": 480,
+          "y": 1850
+        },
+        {
+          "x": 800,
+          "y": 1850
+        },
+        {
+          "x": 860,
+          "y": 1910
+        },
+        {
+          "x": 860,
+          "y": 2050
+        },
+        {
+          "x": 800,
+          "y": 2110
+        },
+        {
+          "x": 600,
+          "y": 2110
+        },
+        {
+          "x": 600,
+          "y": 2590
+        },
+        {
+          "x": 660,
+          "y": 2650
+        },
+        {
+          "x": 1020,
+          "y": 2650
+        }
+      ]
+    },
+    {
+      "id": "101",
+      "name": "Novato - San Francisco",
+      "color": "#3366FF",
+      "points": [
+        {
+          "x": 600,
+          "y": 450
+        },
+        {
+          "x": 600,
+          "y": 1310
+        },
+        {
+          "x": 680,
+          "y": 1390
+        },
+        {
+          "x": 680,
+          "y": 1990
+        },
+        {
+          "x": 600,
+          "y": 2070
+        },
+        {
+          "x": 600,
+          "y": 2110
+        },
+        {
+          "x": 600,
+          "y": 2590
+        },
+        {
+          "x": 660,
+          "y": 2650
+        },
+        {
+          "x": 1020,
+          "y": 2650
+        }
+      ]
+    },
+    {
+      "id": "580",
+      "name": "Del Norte BART - San Rafael",
+      "color": "#3366FF",
+      "points": [
+        {
+          "x": 600,
+          "y": 1310
+        },
+        {
+          "x": 860,
+          "y": 1310
+        },
+        {
+          "x": 960,
+          "y": 1410
+        },
+        {
+          "x": 960,
+          "y": 1580
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "piner-industrial",
+      "name": "Piner Rd & Industrial Dr",
+      "x": 700,
+      "y": 120,
+      "lines": ["172"],
+      "label": {
+        "x": 728,
+        "y": 124,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "santa-rosa-transit-mall",
+      "name": "Santa Rosa Transit Mall",
+      "x": 700,
+      "y": 200,
+      "lines": ["172"],
+      "label": {
+        "x": 728,
+        "y": 204,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rohnert-park",
+      "name": "Rohnert Park Expy Bus Pad",
+      "x": 700,
+      "y": 280,
+      "lines": ["172"],
+      "label": {
+        "x": 728,
+        "y": 284,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "petaluma-transit-mall",
+      "name": "Petaluma: Copeland St Transit Mall",
+      "x": 700,
+      "y": 360,
+      "lines": ["172"],
+      "label": {
+        "x": 728,
+        "y": 364,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "golden-gate-railroad",
+      "name": "Golden Gate Pl & Railroad Ave, Novato",
+      "x": 600,
+      "y": 450,
+      "lines": ["101", "154"],
+      "label": {
+        "x": 572,
+        "y": 454,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "redwood-grant",
+      "name": "Redwood Blvd & Grant Ave",
+      "x": 600,
+      "y": 530,
+      "lines": ["101", "154"],
+      "label": {
+        "x": 572,
+        "y": 534,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "delong",
+      "name": "DeLong Ave Bus Pad",
+      "x": 600,
+      "y": 610,
+      "lines": ["101"],
+      "label": {
+        "x": 572,
+        "y": 614,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rowland",
+      "name": "Rowland Blvd Park & Ride",
+      "x": 720,
+      "y": 690,
+      "lines": ["154"],
+      "label": {
+        "x": 748,
+        "y": 694,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "s-novato-sunset",
+      "name": "S Novato Blvd & Sunset Pkwy",
+      "x": 720,
+      "y": 765,
+      "lines": ["154"],
+      "label": {
+        "x": 748,
+        "y": 769,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ignacio",
+      "name": "Ignacio",
+      "x": 720,
+      "y": 840,
+      "lines": ["154"],
+      "label": {
+        "x": 748,
+        "y": 844,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alameda-del-prado",
+      "name": "Alameda del Prado Bus Pad",
+      "x": 720,
+      "y": 915,
+      "lines": ["154"],
+      "label": {
+        "x": 748,
+        "y": 919,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "marinwood",
+      "name": "Marinwood Bus Pad",
+      "x": 720,
+      "y": 990,
+      "lines": ["154"],
+      "label": {
+        "x": 748,
+        "y": 994,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lucas-valley",
+      "name": "Lucas Valley Bus Pad",
+      "x": 720,
+      "y": 1065,
+      "lines": ["154"],
+      "label": {
+        "x": 748,
+        "y": 1069,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "terra-linda",
+      "name": "Terra Linda Bus Pad",
+      "x": 720,
+      "y": 1140,
+      "lines": ["154"],
+      "label": {
+        "x": 748,
+        "y": 1144,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "n-san-pedro",
+      "name": "N San Pedro Rd Bus Pad",
+      "x": 720,
+      "y": 1215,
+      "lines": ["154"],
+      "label": {
+        "x": 748,
+        "y": 1219,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "san-rafael-transit-center",
+      "name": "San Rafael Transit Center",
+      "x": 600,
+      "y": 1310,
+      "lines": ["101", "132", "580"],
+      "label": {
+        "x": 572,
+        "y": 1282,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fourth-c",
+      "name": "4th St & C St",
+      "x": 480,
+      "y": 1310,
+      "lines": ["132"],
+      "label": {
+        "x": 480,
+        "y": 1350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "san-anselmo-hub",
+      "name": "San Anselmo Hub",
+      "x": 350,
+      "y": 1310,
+      "lines": ["132"],
+      "label": {
+        "x": 350,
+        "y": 1278,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bellam",
+      "name": "Bellam Blvd & I-580",
+      "x": 830,
+      "y": 1310,
+      "lines": ["580"],
+      "label": {
+        "x": 830,
+        "y": 1278,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tewksbury",
+      "name": "Tewksbury Ave & Castro St",
+      "x": 960,
+      "y": 1410,
+      "lines": ["580"],
+      "label": {
+        "x": 988,
+        "y": 1414,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cutting-harbour",
+      "name": "Cutting Blvd & Harbour Way",
+      "x": 960,
+      "y": 1490,
+      "lines": ["580"],
+      "label": {
+        "x": 988,
+        "y": 1494,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "del-norte",
+      "name": "El Cerrito del Norte BART",
+      "x": 960,
+      "y": 1580,
+      "lines": ["580"],
+      "label": {
+        "x": 988,
+        "y": 1584,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lucky",
+      "name": "Lucky Dr Bus Pad",
+      "x": 600,
+      "y": 1400,
+      "lines": ["132"],
+      "label": {
+        "x": 572,
+        "y": 1404,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "paradise",
+      "name": "Paradise Dr Bus Pad",
+      "x": 600,
+      "y": 1475,
+      "lines": ["132"],
+      "label": {
+        "x": 572,
+        "y": 1479,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tiburon-wye",
+      "name": "Tiburon Wye Bus Pad",
+      "x": 600,
+      "y": 1550,
+      "lines": ["132"],
+      "label": {
+        "x": 572,
+        "y": 1554,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "seminary",
+      "name": "Seminary Dr Bus Pad",
+      "x": 600,
+      "y": 1630,
+      "lines": ["120", "132"],
+      "label": {
+        "x": 572,
+        "y": 1634,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "strawberry",
+      "name": "Reed Blvd & Belvedere Dr, Strawberry",
+      "x": 800,
+      "y": 1630,
+      "lines": ["120"],
+      "label": {
+        "x": 828,
+        "y": 1634,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "manzanita",
+      "name": "Manzanita Park & Ride",
+      "x": 480,
+      "y": 1750,
+      "lines": ["114", "120"],
+      "label": {
+        "x": 462,
+        "y": 1790,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mill-valley",
+      "name": "Miller Ave & Sunnyside Ave, Mill Valley",
+      "x": 280,
+      "y": 1670,
+      "lines": ["114"],
+      "label": {
+        "x": 252,
+        "y": 1674,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "blithedale-tower",
+      "name": "E Blithedale Ave & Tower Dr",
+      "x": 400,
+      "y": 1550,
+      "lines": ["114"],
+      "label": {
+        "x": 400,
+        "y": 1518,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "marin-city",
+      "name": "Marin City Hub",
+      "x": 480,
+      "y": 1850,
+      "lines": ["114", "120"],
+      "label": {
+        "x": 452,
+        "y": 1854,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "spencer",
+      "name": "Spencer Ave Bus Pad",
+      "x": 600,
+      "y": 1970,
+      "lines": ["114", "132"],
+      "label": {
+        "x": 572,
+        "y": 1974,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sausalito-nevada",
+      "name": "Bridgeway & Nevada St, Sausalito",
+      "x": 860,
+      "y": 1910,
+      "lines": ["120"],
+      "label": {
+        "x": 888,
+        "y": 1914,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sausalito-bay",
+      "name": "Bridgeway & Bay St, Sausalito",
+      "x": 860,
+      "y": 1980,
+      "lines": ["120"],
+      "label": {
+        "x": 888,
+        "y": 1984,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sausalito-main",
+      "name": "2nd St & Main St, Sausalito",
+      "x": 860,
+      "y": 2050,
+      "lines": ["120"],
+      "label": {
+        "x": 888,
+        "y": 2054,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "toll-plaza",
+      "name": "Golden Gate Bridge Toll Plaza",
+      "x": 600,
+      "y": 2110,
+      "lines": ["101", "120", "114", "132", "154", "172"],
+      "label": {
+        "x": 572,
+        "y": 2114,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lombard-fillmore",
+      "name": "Lombard St & Fillmore St",
+      "x": 600,
+      "y": 2220,
+      "lines": ["101", "120", "114", "132", "154", "172"],
+      "label": {
+        "x": 572,
+        "y": 2224,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "van-ness-union",
+      "name": "Van Ness Ave & Union St",
+      "x": 600,
+      "y": 2310,
+      "lines": ["101", "120"],
+      "label": {
+        "x": 572,
+        "y": 2314,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "van-ness-clay",
+      "name": "Van Ness Ave & Clay St",
+      "x": 600,
+      "y": 2390,
+      "lines": ["101", "120"],
+      "label": {
+        "x": 572,
+        "y": 2394,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "van-ness-geary",
+      "name": "Van Ness Ave & Geary Blvd",
+      "x": 600,
+      "y": 2470,
+      "lines": ["101", "120"],
+      "label": {
+        "x": 572,
+        "y": 2474,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "civic-center",
+      "name": "Civic Center (Grove St)",
+      "x": 600,
+      "y": 2550,
+      "lines": ["101", "120"],
+      "label": {
+        "x": 572,
+        "y": 2554,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mission-4th",
+      "name": "Mission St & 4th St",
+      "x": 760,
+      "y": 2650,
+      "lines": ["101", "120"],
+      "label": {
+        "x": 760,
+        "y": 2690,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mission-2nd",
+      "name": "Mission St & 2nd St",
+      "x": 890,
+      "y": 2650,
+      "lines": ["101", "120"],
+      "label": {
+        "x": 890,
+        "y": 2618,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "salesforce-transit-center",
+      "name": "Salesforce Transit Center",
+      "x": 1020,
+      "y": 2650,
+      "lines": ["101", "120", "114", "132", "154", "172"],
+      "label": {
+        "x": 1050,
+        "y": 2654,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-ness-chestnut",
+      "name": "Van Ness Ave & Chestnut St",
+      "x": 720,
+      "y": 2220,
+      "lines": ["114", "132", "154", "172"],
+      "label": {
+        "x": 720,
+        "y": 2188,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-point-hyde",
+      "name": "North Point St & Hyde St",
+      "x": 840,
+      "y": 2220,
+      "lines": ["114", "132", "154", "172"],
+      "label": {
+        "x": 840,
+        "y": 2260,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-point-stockton",
+      "name": "North Point St & Stockton St",
+      "x": 950,
+      "y": 2220,
+      "lines": ["114", "132", "154", "172"],
+      "label": {
+        "x": 950,
+        "y": 2188,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "battery-broadway",
+      "name": "Battery St & Broadway",
+      "x": 1020,
+      "y": 2370,
+      "lines": ["114", "132", "154", "172"],
+      "label": {
+        "x": 1048,
+        "y": 2374,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "battery-pine",
+      "name": "Battery St & Pine St",
+      "x": 1020,
+      "y": 2510,
+      "lines": ["114", "132", "154", "172"],
+      "label": {
+        "x": 1048,
+        "y": 2514,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "folsom-4th",
+      "name": "4th St & Folsom St",
+      "x": 940,
+      "y": 2780,
+      "lines": ["114", "132", "154", "172"],
+      "label": {
+        "x": 912,
+        "y": 2784,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "101": [
+      "golden-gate-railroad",
+      "redwood-grant",
+      "delong",
+      "san-rafael-transit-center",
+      "toll-plaza",
+      "lombard-fillmore",
+      "van-ness-union",
+      "van-ness-clay",
+      "van-ness-geary",
+      "civic-center",
+      "mission-4th",
+      "mission-2nd",
+      "salesforce-transit-center"
+    ],
+    "120": [
+      "strawberry",
+      "seminary",
+      "manzanita",
+      "marin-city",
+      "sausalito-nevada",
+      "sausalito-bay",
+      "sausalito-main",
+      "toll-plaza",
+      "lombard-fillmore",
+      "van-ness-union",
+      "van-ness-clay",
+      "van-ness-geary",
+      "civic-center",
+      "mission-4th",
+      "mission-2nd",
+      "salesforce-transit-center"
+    ],
+    "580": ["san-rafael-transit-center", "bellam", "tewksbury", "cutting-harbour", "del-norte"],
+    "114": [
+      "blithedale-tower",
+      "mill-valley",
+      "manzanita",
+      "marin-city",
+      "spencer",
+      "toll-plaza",
+      "lombard-fillmore",
+      "van-ness-chestnut",
+      "north-point-hyde",
+      "north-point-stockton",
+      "battery-broadway",
+      "battery-pine",
+      "salesforce-transit-center",
+      "folsom-4th"
+    ],
+    "132": [
+      "san-anselmo-hub",
+      "fourth-c",
+      "san-rafael-transit-center",
+      "lucky",
+      "paradise",
+      "tiburon-wye",
+      "seminary",
+      "spencer",
+      "toll-plaza",
+      "lombard-fillmore",
+      "van-ness-chestnut",
+      "north-point-hyde",
+      "north-point-stockton",
+      "battery-broadway",
+      "battery-pine",
+      "salesforce-transit-center",
+      "folsom-4th"
+    ],
+    "154": [
+      "golden-gate-railroad",
+      "redwood-grant",
+      "rowland",
+      "s-novato-sunset",
+      "ignacio",
+      "alameda-del-prado",
+      "marinwood",
+      "lucas-valley",
+      "terra-linda",
+      "n-san-pedro",
+      "toll-plaza",
+      "lombard-fillmore",
+      "van-ness-chestnut",
+      "north-point-hyde",
+      "north-point-stockton",
+      "battery-broadway",
+      "battery-pine",
+      "salesforce-transit-center",
+      "folsom-4th"
+    ],
+    "172": [
+      "piner-industrial",
+      "santa-rosa-transit-mall",
+      "rohnert-park",
+      "petaluma-transit-mall",
+      "toll-plaza",
+      "lombard-fillmore",
+      "van-ness-chestnut",
+      "north-point-hyde",
+      "north-point-stockton",
+      "battery-broadway",
+      "battery-pine",
+      "salesforce-transit-center",
+      "folsom-4th"
+    ]
+  },
+  "stationAliases": {
+    "id:ggt_3": "piner-industrial",
+    "id:srtm": "santa-rosa-transit-mall",
+    "id:rpxbus": "rohnert-park",
+    "id:rpxp&r": "rohnert-park",
+    "id:ptm": "petaluma-transit-mall",
+    "id:ggt_2": "golden-gate-railroad",
+    "id:redgra": "redwood-grant",
+    "id:delong": "delong",
+    "id:rowpnr": "rowland",
+    "id:snvsun": "s-novato-sunset",
+    "id:ignabp": "ignacio",
+    "id:enfsal": "ignacio",
+    "id:delpbp": "alameda-del-prado",
+    "id:mwbp": "marinwood",
+    "id:lvbp": "lucas-valley",
+    "id:tlbp": "terra-linda",
+    "id:nspBP": "n-san-pedro",
+    "id:srtc": "san-rafael-transit-center",
+    "id:40425": "fourth-c",
+    "id:40426": "fourth-c",
+    "id:sanhub": "san-anselmo-hub",
+    "id:SRPost": "bellam",
+    "id:MrnSqr": "bellam",
+    "id:tewks": "tewksbury",
+    "id:cuthar": "cutting-harbour",
+    "id:dnb": "del-norte",
+    "id:lucky": "lucky",
+    "id:pardbp": "paradise",
+    "id:tibwbp": "tiburon-wye",
+    "id:semnbp": "seminary",
+    "id:strawb": "strawberry",
+    "id:manp&r": "manzanita",
+    "id:milval": "mill-valley",
+    "id:eblkip": "blithedale-tower",
+    "id:towrdr": "blithedale-tower",
+    "id:donter": "marin-city",
+    "id:spenc": "spencer",
+    "id:40092": "sausalito-nevada",
+    "id:40093": "sausalito-nevada",
+    "id:saubay": "sausalito-bay",
+    "id:saupor": "sausalito-bay",
+    "id:40105": "sausalito-main",
+    "id:40104": "sausalito-main",
+    "id:toll": "toll-plaza",
+    "id:40034": "lombard-fillmore",
+    "id:40033": "lombard-fillmore",
+    "id:40032": "van-ness-union",
+    "id:40031": "van-ness-union",
+    "id:40030": "van-ness-clay",
+    "id:40029": "van-ness-clay",
+    "id:40026": "van-ness-geary",
+    "id:40025": "van-ness-geary",
+    "id:42253": "civic-center",
+    "id:40083": "civic-center",
+    "id:42199": "mission-4th",
+    "id:42202": "mission-4th",
+    "id:mis2nd": "mission-2nd",
+    "id:SFTC": "salesforce-transit-center",
+    "id:SFTCA": "salesforce-transit-center",
+    "id:40054": "salesforce-transit-center",
+    "id:fremar": "salesforce-transit-center",
+    "id:fremis": "salesforce-transit-center",
+    "id:40063": "van-ness-chestnut",
+    "id:40039": "van-ness-chestnut",
+    "id:40042": "north-point-hyde",
+    "id:40041": "north-point-hyde",
+    "id:40046": "north-point-stockton",
+    "id:40045": "north-point-stockton",
+    "id:40050": "battery-broadway",
+    "id:40066": "battery-broadway",
+    "id:40069": "battery-pine",
+    "id:42237": "battery-pine",
+    "id:PinBat": "battery-pine",
+    "id:4thFol": "folsom-4th",
+    "id:sflotP": "folsom-4th"
+  },
+  "badges": [
+    {
+      "line": "101",
+      "num": "101",
+      "x": 565,
+      "y": 1010,
+      "color": "#3366FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "120",
+      "num": "120",
+      "x": 820,
+      "y": 1945,
+      "color": "#3366FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "580",
+      "num": "580",
+      "x": 925,
+      "y": 1535,
+      "color": "#3366FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "114",
+      "num": "114",
+      "x": 400,
+      "y": 1715,
+      "color": "#CC3333",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "132",
+      "num": "132",
+      "x": 415,
+      "y": 1345,
+      "color": "#CC3333",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "154",
+      "num": "154",
+      "x": 755,
+      "y": 1262,
+      "color": "#CC3333",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "172",
+      "num": "172",
+      "x": 735,
+      "y": 420,
+      "color": "#CC3333",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1300,
+      "minY": 60,
+      "maxY": 2850
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.4752,
+    "refLonEast": -122.3171,
+    "refXWest": 600,
+    "refXEast": 960,
+    "refLatNorth": 38.4393,
+    "refLatSouth": 37.7896,
+    "refYNorth": 200,
+    "refYSouth": 2650
+  },
+  "stationIndex": [
+    {
+      "id": "sausalito-main",
+      "schematicId": "sausalito-main",
+      "name": "2nd St & Main St, Sausalito",
+      "lat": 37.848742,
+      "lon": -122.480829,
+      "lines": ["120"],
+      "platformIds": ["40104", "40105"],
+      "departureRouteIds": ["120"]
+    },
+    {
+      "id": "fourth-c",
+      "schematicId": "fourth-c",
+      "name": "4th St & C St",
+      "lat": 37.973509,
+      "lon": -122.530932,
+      "lines": ["132"],
+      "platformIds": ["40425", "40426"],
+      "departureRouteIds": ["132"]
+    },
+    {
+      "id": "4thFol",
+      "schematicId": "folsom-4th",
+      "name": "4th St & Folsom St",
+      "lat": 37.78203,
+      "lon": -122.401189,
+      "lines": ["114", "132", "154", "172"],
+      "platformIds": ["40012", "42213"],
+      "departureRouteIds": ["114", "132", "154", "172", "172X"]
+    },
+    {
+      "id": "delpbp",
+      "schematicId": "alameda-del-prado",
+      "name": "Alameda del Prado Bus Pad",
+      "lat": 38.049003,
+      "lon": -122.531894,
+      "lines": ["154"],
+      "platformIds": ["40773", "42011"],
+      "departureRouteIds": ["154"]
+    },
+    {
+      "id": "battery-broadway",
+      "schematicId": "battery-broadway",
+      "name": "Battery St & Broadway",
+      "lat": 37.797681,
+      "lon": -122.402013,
+      "lines": ["114", "132", "154", "172"],
+      "platformIds": ["40050", "40066"],
+      "departureRouteIds": ["114", "132", "154", "172", "172X"]
+    },
+    {
+      "id": "battery-pine",
+      "schematicId": "battery-pine",
+      "name": "Battery St & Pine St",
+      "lat": 37.792335,
+      "lon": -122.399676,
+      "lines": ["114", "132", "154", "172"],
+      "platformIds": ["40053", "40069", "42237"],
+      "departureRouteIds": ["114", "132", "154", "172", "172X"]
+    },
+    {
+      "id": "sausalito-nevada",
+      "schematicId": "sausalito-nevada",
+      "name": "Bridgeway & Nevada St, Sausalito",
+      "lat": 37.865472,
+      "lon": -122.499217,
+      "lines": ["120"],
+      "platformIds": ["40092", "40093"],
+      "departureRouteIds": ["120"]
+    },
+    {
+      "id": "civic-center",
+      "schematicId": "civic-center",
+      "name": "Civic Center (Grove St)",
+      "lat": 37.77915,
+      "lon": -122.415086,
+      "lines": ["101", "120"],
+      "platformIds": ["40083", "42253"],
+      "departureRouteIds": ["101", "120"]
+    },
+    {
+      "id": "cuthar",
+      "schematicId": "cutting-harbour",
+      "name": "Cutting Blvd & Harbour Way",
+      "lat": 37.925218,
+      "lon": -122.360066,
+      "lines": ["580"],
+      "platformIds": ["42154", "42155"],
+      "departureRouteIds": ["580", "580X"]
+    },
+    {
+      "id": "delong",
+      "schematicId": "delong",
+      "name": "DeLong Ave Bus Pad",
+      "lat": 38.104481,
+      "lon": -122.562041,
+      "lines": ["101"],
+      "platformIds": ["41098", "41099"],
+      "departureRouteIds": ["101"]
+    },
+    {
+      "id": "towrdr",
+      "schematicId": "blithedale-tower",
+      "name": "E Blithedale Ave & Tower Dr",
+      "lat": 37.903586,
+      "lon": -122.519331,
+      "lines": ["114"],
+      "platformIds": ["40129", "40130"],
+      "departureRouteIds": ["114"]
+    },
+    {
+      "id": "dnb",
+      "schematicId": "del-norte",
+      "name": "El Cerrito del Norte BART",
+      "lat": 37.925543,
+      "lon": -122.317498,
+      "lines": ["580"],
+      "platformIds": ["42151", "42183"],
+      "departureRouteIds": ["580", "580X", "704"]
+    },
+    {
+      "id": "toll",
+      "schematicId": "toll-plaza",
+      "name": "Golden Gate Bridge Toll Plaza",
+      "lat": 37.806568,
+      "lon": -122.474831,
+      "lines": ["101", "114", "120", "132", "154", "172"],
+      "platformIds": ["40037", "40038"],
+      "departureRouteIds": ["101", "114", "120", "132", "154", "172", "172X"]
+    },
+    {
+      "id": "lombard-fillmore",
+      "schematicId": "lombard-fillmore",
+      "name": "Lombard St & Fillmore St",
+      "lat": 37.799755,
+      "lon": -122.435827,
+      "lines": ["101", "114", "120", "132", "154", "172"],
+      "platformIds": ["40033", "40034"],
+      "departureRouteIds": ["101", "114", "120", "132", "154", "172", "172X"]
+    },
+    {
+      "id": "lvbp",
+      "schematicId": "lucas-valley",
+      "name": "Lucas Valley Bus Pad",
+      "lat": 38.020521,
+      "lon": -122.539136,
+      "lines": ["154"],
+      "platformIds": ["40606", "40607"],
+      "departureRouteIds": ["154"]
+    },
+    {
+      "id": "lucky",
+      "schematicId": "lucky",
+      "name": "Lucky Dr Bus Pad",
+      "lat": 37.938327,
+      "lon": -122.516511,
+      "lines": ["132"],
+      "platformIds": ["40267", "40268"],
+      "departureRouteIds": ["132"]
+    },
+    {
+      "id": "manp&r",
+      "schematicId": "manzanita",
+      "name": "Manzanita Park & Ride",
+      "lat": 37.879801,
+      "lon": -122.516573,
+      "lines": ["114", "120"],
+      "platformIds": ["40162"],
+      "departureRouteIds": ["114", "120"]
+    },
+    {
+      "id": "mwbp",
+      "schematicId": "marinwood",
+      "name": "Marinwood Bus Pad",
+      "lat": 38.033518,
+      "lon": -122.536823,
+      "lines": ["154"],
+      "platformIds": ["42032", "42113"],
+      "departureRouteIds": ["154"]
+    },
+    {
+      "id": "mission-4th",
+      "schematicId": "mission-4th",
+      "name": "Mission St & 4th St",
+      "lat": 37.784262,
+      "lon": -122.404689,
+      "lines": ["101", "120"],
+      "platformIds": ["42199", "42202"],
+      "departureRouteIds": ["101", "120"]
+    },
+    {
+      "id": "nspBP",
+      "schematicId": "n-san-pedro",
+      "name": "N San Pedro Rd Bus Pad",
+      "lat": 37.995708,
+      "lon": -122.533433,
+      "lines": ["154"],
+      "platformIds": ["40581", "40582"],
+      "departureRouteIds": ["154"]
+    },
+    {
+      "id": "north-point-hyde",
+      "schematicId": "north-point-hyde",
+      "name": "North Point St & Hyde St",
+      "lat": 37.805661,
+      "lon": -122.420474,
+      "lines": ["114", "132", "154", "172"],
+      "platformIds": ["40041", "40042"],
+      "departureRouteIds": ["114", "132", "154", "172", "172X"]
+    },
+    {
+      "id": "north-point-stockton",
+      "schematicId": "north-point-stockton",
+      "name": "North Point St & Stockton St",
+      "lat": 37.806907,
+      "lon": -122.41061,
+      "lines": ["114", "132", "154", "172"],
+      "platformIds": ["40045", "40046"],
+      "departureRouteIds": ["114", "132", "154", "172", "172X"]
+    },
+    {
+      "id": "pardbp",
+      "schematicId": "paradise",
+      "name": "Paradise Dr Bus Pad",
+      "lat": 37.925909,
+      "lon": -122.514585,
+      "lines": ["132"],
+      "platformIds": ["40295", "40296"],
+      "departureRouteIds": ["132"]
+    },
+    {
+      "id": "rowpnr",
+      "schematicId": "rowland",
+      "name": "Rowland Blvd Park & Ride",
+      "lat": 38.092523,
+      "lon": -122.557959,
+      "lines": ["154"],
+      "platformIds": ["42211"],
+      "departureRouteIds": ["154"]
+    },
+    {
+      "id": "snvsun",
+      "schematicId": "s-novato-sunset",
+      "name": "S Novato Blvd & Sunset Pkwy",
+      "lat": 38.085414,
+      "lon": -122.562006,
+      "lines": ["154"],
+      "platformIds": ["40710", "40711"],
+      "departureRouteIds": ["154"]
+    },
+    {
+      "id": "salesforce-transit-center",
+      "schematicId": "salesforce-transit-center",
+      "name": "Salesforce Transit Center",
+      "lat": 37.789622,
+      "lon": -122.397454,
+      "lines": ["101", "114", "120", "132", "154", "172"],
+      "platformIds": ["40003", "40054", "40057", "42204", "42233"],
+      "departureRouteIds": ["101", "114", "120", "132", "154", "172", "172X", "704"]
+    },
+    {
+      "id": "srtc",
+      "schematicId": "san-rafael-transit-center",
+      "name": "San Rafael Transit Center",
+      "lat": 37.971195,
+      "lon": -122.522396,
+      "lines": ["101", "132", "580"],
+      "platformIds": ["44001", "44002", "44003"],
+      "departureRouteIds": ["101", "132", "580", "580X"]
+    },
+    {
+      "id": "srtm",
+      "schematicId": "santa-rosa-transit-mall",
+      "name": "Santa Rosa Transit Mall",
+      "lat": 38.438829,
+      "lon": -122.713385,
+      "lines": ["172"],
+      "platformIds": ["42126", "44126"],
+      "departureRouteIds": ["172", "172X"]
+    },
+    {
+      "id": "semnbp",
+      "schematicId": "seminary",
+      "name": "Seminary Dr Bus Pad",
+      "lat": 37.889472,
+      "lon": -122.516784,
+      "lines": ["120", "132"],
+      "platformIds": ["40187", "40188"],
+      "departureRouteIds": ["120", "132"]
+    },
+    {
+      "id": "spenc",
+      "schematicId": "spencer",
+      "name": "Spencer Ave Bus Pad",
+      "lat": 37.852655,
+      "lon": -122.491851,
+      "lines": ["114", "132"],
+      "platformIds": ["40110", "40111"],
+      "departureRouteIds": ["114", "132"]
+    },
+    {
+      "id": "tlbp",
+      "schematicId": "terra-linda",
+      "name": "Terra Linda Bus Pad",
+      "lat": 38.006792,
+      "lon": -122.541201,
+      "lines": ["154"],
+      "platformIds": ["42027", "42112"],
+      "departureRouteIds": ["154"]
+    },
+    {
+      "id": "tibwbp",
+      "schematicId": "tiburon-wye",
+      "name": "Tiburon Wye Bus Pad",
+      "lat": 37.902377,
+      "lon": -122.515627,
+      "lines": ["132"],
+      "platformIds": ["40164", "40170"],
+      "departureRouteIds": ["132"]
+    },
+    {
+      "id": "van-ness-chestnut",
+      "schematicId": "van-ness-chestnut",
+      "name": "Van Ness Ave & Chestnut St",
+      "lat": 37.802453,
+      "lon": -122.424626,
+      "lines": ["114", "132", "154", "172"],
+      "platformIds": ["40039", "40063"],
+      "departureRouteIds": ["114", "132", "154", "172", "172X"]
+    },
+    {
+      "id": "van-ness-clay",
+      "schematicId": "van-ness-clay",
+      "name": "Van Ness Ave & Clay St",
+      "lat": 37.791358,
+      "lon": -122.422708,
+      "lines": ["101", "120"],
+      "platformIds": ["40029", "40030"],
+      "departureRouteIds": ["101", "120"]
+    },
+    {
+      "id": "van-ness-geary",
+      "schematicId": "van-ness-geary",
+      "name": "Van Ness Ave & Geary Blvd",
+      "lat": 37.784819,
+      "lon": -122.421389,
+      "lines": ["101", "120"],
+      "platformIds": ["40025", "40026"],
+      "departureRouteIds": ["101", "120"]
+    },
+    {
+      "id": "van-ness-union",
+      "schematicId": "van-ness-union",
+      "name": "Van Ness Ave & Union St",
+      "lat": 37.798632,
+      "lon": -122.424168,
+      "lines": ["101", "120"],
+      "platformIds": ["40031", "40032"],
+      "departureRouteIds": ["101", "120"]
+    },
+    {
+      "id": "bellam",
+      "schematicId": "bellam",
+      "name": "Bellam Blvd & I-580",
+      "lat": 37.959236,
+      "lon": -122.506683,
+      "lines": ["580"],
+      "platformIds": ["41036", "41037"],
+      "departureRouteIds": ["580", "580X"]
+    },
+    {
+      "id": "sausalito-bay",
+      "schematicId": "sausalito-bay",
+      "name": "Bridgeway & Bay St, Sausalito",
+      "lat": 37.856959,
+      "lon": -122.480444,
+      "lines": ["120"],
+      "platformIds": ["40101", "40102"],
+      "departureRouteIds": ["120"]
+    },
+    {
+      "id": "ggt_2",
+      "schematicId": "golden-gate-railroad",
+      "name": "Golden Gate Pl & Railroad Ave, Novato",
+      "lat": 38.1136,
+      "lon": -122.565331,
+      "lines": ["101", "154"],
+      "platformIds": ["41051"],
+      "departureRouteIds": ["101", "154"]
+    },
+    {
+      "id": "ignacio",
+      "schematicId": "ignacio",
+      "name": "Ignacio",
+      "lat": 38.068972,
+      "lon": -122.539029,
+      "lines": ["154"],
+      "platformIds": ["40746", "42114"],
+      "departureRouteIds": ["154"]
+    },
+    {
+      "id": "donter",
+      "schematicId": "marin-city",
+      "name": "Marin City Hub",
+      "lat": 37.872148,
+      "lon": -122.511586,
+      "lines": ["114", "120"],
+      "platformIds": ["40113", "44113"],
+      "departureRouteIds": ["114", "120"]
+    },
+    {
+      "id": "milval",
+      "schematicId": "mill-valley",
+      "name": "Miller Ave & Sunnyside Ave, Mill Valley",
+      "lat": 37.905537,
+      "lon": -122.547393,
+      "lines": ["114"],
+      "platformIds": ["40142", "40157"],
+      "departureRouteIds": ["114"]
+    },
+    {
+      "id": "mis2nd",
+      "schematicId": "mission-2nd",
+      "name": "Mission St & 2nd St",
+      "lat": 37.78801,
+      "lon": -122.39979,
+      "lines": ["101", "120"],
+      "platformIds": ["42203", "42207"],
+      "departureRouteIds": ["101", "120"]
+    },
+    {
+      "id": "ptm",
+      "schematicId": "petaluma-transit-mall",
+      "name": "Petaluma: Copeland St Transit Mall",
+      "lat": 38.236619,
+      "lon": -122.636426,
+      "lines": ["172"],
+      "platformIds": ["41209", "44209"],
+      "departureRouteIds": ["172"]
+    },
+    {
+      "id": "ggt_3",
+      "schematicId": "piner-industrial",
+      "name": "Piner Rd & Industrial Dr",
+      "lat": 38.471545,
+      "lon": -122.740281,
+      "lines": ["172"],
+      "platformIds": ["40949"],
+      "departureRouteIds": ["172", "172X"]
+    },
+    {
+      "id": "redgra",
+      "schematicId": "redwood-grant",
+      "name": "Redwood Blvd & Grant Ave",
+      "lat": 38.107247,
+      "lon": -122.570263,
+      "lines": ["101", "154"],
+      "platformIds": ["40696", "40697"],
+      "departureRouteIds": ["101", "154"]
+    },
+    {
+      "id": "strawb",
+      "schematicId": "strawberry",
+      "name": "Reed Blvd & Belvedere Dr, Strawberry",
+      "lat": 37.898749,
+      "lon": -122.513357,
+      "lines": ["120"],
+      "platformIds": ["41366"],
+      "departureRouteIds": ["120"]
+    },
+    {
+      "id": "rohnert-park",
+      "schematicId": "rohnert-park",
+      "name": "Rohnert Park Expy Bus Pad",
+      "lat": 38.350517,
+      "lon": -122.712637,
+      "lines": ["172"],
+      "platformIds": ["42039", "42119"],
+      "departureRouteIds": ["172", "172X"]
+    },
+    {
+      "id": "sanhub",
+      "schematicId": "san-anselmo-hub",
+      "name": "San Anselmo Hub",
+      "lat": 37.976644,
+      "lon": -122.562979,
+      "lines": ["132"],
+      "platformIds": ["40484"],
+      "departureRouteIds": ["132"]
+    },
+    {
+      "id": "tewks",
+      "schematicId": "tewksbury",
+      "name": "Tewksbury Ave & Castro St",
+      "lat": 37.928738,
+      "lon": -122.387155,
+      "lines": ["580"],
+      "platformIds": ["42159"],
+      "departureRouteIds": ["580"]
+    }
+  ]
+}

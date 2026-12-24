@@ -10020,6 +10020,18 @@
         ]
       },
       {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Salesforce Transit Center",
+        "stationId": "salesforce-transit-center",
+        "feedStopIds": [
+          "40003",
+          "40054",
+          "40057",
+          "42204",
+          "42233"
+        ]
+      },
+      {
         "agencyId": "ac-transit",
         "stationName": "Salesforce Transit Center",
         "stationId": "salesforce-transit-center",
@@ -10083,17 +10095,28 @@
     ],
     "badgeOffsets": {
       "presidio-go": {
-        "dx": 0,
+        "dx": -28,
         "dy": 28
       },
       "samtrans": {
-        "dx": -80,
-        "dy": 0,
+        "dx": 80,
+        "dy": 28,
         "layout": "vertical"
       },
       "ac-transit": {
-        "dx": 28,
-        "dy": 28
+        "dx": 0,
+        "dy": 60,
+        "layout": "vertical"
+      },
+      "sf-muni": {
+        "dx": 80,
+        "dy": 0,
+        "layout": "vertical"
+      },
+      "golden-gate-transit": {
+        "dx": 86,
+        "dy": -68,
+        "layout": "vertical"
       }
     }
   },
