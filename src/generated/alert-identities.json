@@ -1572,6 +1572,17 @@
       },
       "tripBuckets": 1
     },
+    "gatra": {
+      "sourceHash": "d4c951a11aacc525b4625fe7881c09c7e598f5ed3a3a6a44839ba769ec1d9823",
+      "generation": "7fc3a94af9f1af0484ed2c01fa8b79dbdfa624f26bf130e57beac7b508df8b57",
+      "trips": {
+        "0": {
+          "hash": "e3ddb4c9cb827a3587a05472574684b5d81acd80f524523867c8899571b7aca7",
+          "bytes": 38501
+        }
+      },
+      "tripBuckets": 1
+    },
     "gcrta": {
       "sourceHash": "e886ca5594adffe6a652cf54cdf848fc5b07e8e80484b3627cb0de08dedaeb4f",
       "generation": "d8a5338ae85577a4db8ab5b4e898b6d06ed1acfae7af3f3c64cee1465f4ed1c7",
