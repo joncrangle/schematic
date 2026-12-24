@@ -357,6 +357,9 @@ pub fn normalize(payload: Value, parser: &str) -> Result<Value, io::Error> {
     if parser == "bustime-service-bulletins" {
         return super::bustime_service_bulletins::normalize(&payload);
     }
+    if parser == "scored-service-alerts" {
+        return super::scored_service_alerts::normalize(&payload);
+    }
     if parser == "service-message-list" {
         return super::service_message_list::normalize(&payload);
     }

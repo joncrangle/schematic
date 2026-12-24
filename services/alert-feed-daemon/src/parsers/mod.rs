@@ -30,6 +30,7 @@ pub mod route_notices;
 pub mod route_station_advisories;
 pub mod route_status_table;
 pub mod rss;
+mod scored_service_alerts;
 pub mod service_announcements;
 mod service_message_list;
 mod stated_days;
