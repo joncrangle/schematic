@@ -1,0 +1,112 @@
+{
+  "id": "link-transit-burlington",
+  "name": "Link Transit",
+  "shortName": "Link Transit NC",
+  "serviceArea": "Burlington and Alamance County, North Carolina",
+  "brandColor": "#1F4E99",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nc"
+  },
+  "bounds": [
+    {
+      "minLat": 36.0514,
+      "maxLat": 36.124,
+      "minLon": -79.5539,
+      "maxLon": -79.265
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Data: Link Transit (City of Burlington) and GMV Syncromatics",
+    "url": "https://www.linktransit.org/Contact-Us",
+    "license": "Link Transit publishes its GTFS and GTFS-Realtime addresses on its contact page without a key. No licence or reuse terms for the feeds were found; the website's terms of service don't mention them.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Worth Street Hub",
+      "lat": 36.094661,
+      "lon": -79.436636
+    }
+  ],
+  "popularSurfaceRoutes": ["5867", "5881", "5882", "5883", "5884"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Link Transit GTFS",
+        "url": "https://mylinktransit.org/gtfs",
+        "cacheFileName": "link-transit-burlington-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E99",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "5867": "1",
+    "5881": "2",
+    "5882": "3",
+    "5883": "4",
+    "5884": "5"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mylinktransit.org/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mylinktransit.org/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://mylinktransit.org/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5"],
+    "routeLineMap": {
+      "5867": "1",
+      "5881": "2",
+      "5882": "3",
+      "5883": "4",
+      "5884": "5"
+    },
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Link Transit will not operate on the following holidays: New Year's Day Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.linktransit.org/Schedules-Maps/Holiday-Schedule"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Link Transit will not operate on the following holidays: New Year's Day Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.linktransit.org/Schedules-Maps/Holiday-Schedule"
+      }
+    ]
+  }
+}
