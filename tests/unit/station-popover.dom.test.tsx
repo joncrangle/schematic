@@ -84,6 +84,26 @@ describe("StationPopover accessibility alerts", () => {
   });
 });
 
+it("shows a recorded closure where the agency's notices aren't read", () => {
+  render(() => (
+    <UserPreferencesProvider storage={createMemoryPreferencesStorage()}>
+      <StationPopover
+        agencyId="sample"
+        station={station}
+        coords={{ x: 100, y: 100 }}
+        containerSize={{ width: 320, height: 640 }}
+        onClose={() => {}}
+        setRef={() => {}}
+        alerts={[{ ...notice, scope: "network", affectedStations: undefined }]}
+        alertsAvailable={false}
+        alertsFreshness="unavailable"
+        linesById={railMap.linesById}
+      />
+    </UserPreferencesProvider>
+  ));
+  expect(screen.getByText("No Service")).toBeTruthy();
+});
+
 const notice: AgencyAlert = {
   id: "notice",
   kind: "suspension",

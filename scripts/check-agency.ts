@@ -176,9 +176,6 @@ export function checkAgencyProvider(provider: AgencyProvider): AgencyCheckReport
   }
 
   const closures = provider.manifest.alertInterpretation?.statedClosures ?? [];
-  if (closures.length > 0 && !provider.alerts?.length) {
-    record("stated-closures", "statedClosures need an alert source to show beside");
-  }
   // A rider with a later commute window still needs an ended date for its all-clear.
   const removable = new Date(Date.now() - CLOSURE_KEPT_DAYS * 86_400_000).toLocaleDateString(
     "en-CA",
