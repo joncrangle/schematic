@@ -1,0 +1,1869 @@
+{
+  "viewBoxWidth": 1840,
+  "viewBoxHeight": 1990,
+  "lines": [
+    {
+      "id": "A",
+      "name": "Rapid A Line",
+      "color": "#C8102E",
+      "points": [
+        {
+          "x": 1020,
+          "y": 830
+        },
+        {
+          "x": 1020,
+          "y": 1285
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Donald Lee Hollowell / Ponce de Leon",
+      "color": "#0067A5",
+      "points": [
+        {
+          "x": 440,
+          "y": 660
+        },
+        {
+          "x": 520,
+          "y": 740
+        },
+        {
+          "x": 1190,
+          "y": 740
+        },
+        {
+          "x": 1250,
+          "y": 800
+        },
+        {
+          "x": 1300,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Clifton Road / Candler Road",
+      "color": "#9B3694",
+      "points": [
+        {
+          "x": 1120,
+          "y": 500
+        },
+        {
+          "x": 1320,
+          "y": 700
+        },
+        {
+          "x": 1480,
+          "y": 700
+        },
+        {
+          "x": 1540,
+          "y": 760
+        },
+        {
+          "x": 1540,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "name": "Buford Highway",
+      "color": "#1E7F4F",
+      "points": [
+        {
+          "x": 1120,
+          "y": 500
+        },
+        {
+          "x": 1190,
+          "y": 500
+        },
+        {
+          "x": 1580,
+          "y": 110
+        }
+      ]
+    },
+    {
+      "id": "73",
+      "name": "Fulton Industrial Boulevard",
+      "color": "#A85400",
+      "points": [
+        {
+          "x": 680,
+          "y": 870
+        },
+        {
+          "x": 360,
+          "y": 870
+        },
+        {
+          "x": 160,
+          "y": 1070
+        },
+        {
+          "x": 160,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "78",
+      "name": "Cleveland Avenue",
+      "color": "#00728A",
+      "points": [
+        {
+          "x": 760,
+          "y": 1400
+        },
+        {
+          "x": 1180,
+          "y": 1400
+        }
+      ]
+    },
+    {
+      "id": "83",
+      "name": "Campbellton Road",
+      "color": "#5B4B9A",
+      "points": [
+        {
+          "x": 880,
+          "y": 1010
+        },
+        {
+          "x": 840,
+          "y": 1010
+        },
+        {
+          "x": 570,
+          "y": 1280
+        },
+        {
+          "x": 440,
+          "y": 1280
+        }
+      ]
+    },
+    {
+      "id": "89",
+      "name": "Old National Highway",
+      "color": "#7A6200",
+      "points": [
+        {
+          "x": 640,
+          "y": 1480
+        },
+        {
+          "x": 580,
+          "y": 1540
+        },
+        {
+          "x": 580,
+          "y": 1720
+        },
+        {
+          "x": 240,
+          "y": 1720
+        },
+        {
+          "x": 580,
+          "y": 1720
+        },
+        {
+          "x": 580,
+          "y": 1840
+        },
+        {
+          "x": 620,
+          "y": 1880
+        },
+        {
+          "x": 900,
+          "y": 1880
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "five-points",
+      "name": "Five Points",
+      "x": 1020,
+      "y": 830,
+      "lines": ["A"],
+      "label": {
+        "x": 1046,
+        "y": 830,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "city-hall",
+      "name": "City Hall",
+      "x": 1020,
+      "y": 895,
+      "lines": ["A"],
+      "label": {
+        "x": 1046,
+        "y": 895,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "georgia-state",
+      "name": "Georgia State",
+      "x": 1020,
+      "y": 960,
+      "lines": ["A"],
+      "label": {
+        "x": 1046,
+        "y": 960,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "convocation-center",
+      "name": "Convocation Center",
+      "x": 1020,
+      "y": 1025,
+      "lines": ["A"],
+      "label": {
+        "x": 1046,
+        "y": 1025,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "summerhill",
+      "name": "Summerhill",
+      "x": 1020,
+      "y": 1090,
+      "lines": ["A"],
+      "label": {
+        "x": 1046,
+        "y": 1090,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ormond",
+      "name": "Ormond St",
+      "x": 1020,
+      "y": 1155,
+      "lines": ["A"],
+      "label": {
+        "x": 1046,
+        "y": 1155,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "peoplestown",
+      "name": "Peoplestown",
+      "x": 1020,
+      "y": 1220,
+      "lines": ["A"],
+      "label": {
+        "x": 1046,
+        "y": 1220,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "carver",
+      "name": "Carver",
+      "x": 1020,
+      "y": 1285,
+      "lines": ["A"],
+      "label": {
+        "x": 1046,
+        "y": 1285,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ups-distribution",
+      "name": "UPS Distribution Center",
+      "x": 440,
+      "y": 660,
+      "lines": ["2"],
+      "label": {
+        "x": 440,
+        "y": 630,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hollywood-rd",
+      "name": "Hollywood Rd",
+      "x": 620,
+      "y": 740,
+      "lines": ["2"],
+      "label": {
+        "x": 620,
+        "y": 772,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bankhead",
+      "name": "Bankhead",
+      "x": 760,
+      "y": 740,
+      "lines": ["2"],
+      "label": {
+        "x": 760,
+        "y": 710,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "georgia-tech",
+      "name": "Georgia Tech",
+      "x": 900,
+      "y": 740,
+      "lines": ["2"],
+      "label": {
+        "x": 900,
+        "y": 772,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-avenue",
+      "name": "North Ave",
+      "x": 1020,
+      "y": 740,
+      "lines": ["2"],
+      "label": {
+        "x": 1020,
+        "y": 772,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ponce-city-market",
+      "name": "Ponce City Market",
+      "x": 1140,
+      "y": 740,
+      "lines": ["2"],
+      "label": {
+        "x": 1140,
+        "y": 772,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "candler-park",
+      "name": "Edgewood-Candler Park",
+      "x": 1300,
+      "y": 800,
+      "lines": ["2"],
+      "label": {
+        "x": 1300,
+        "y": 832,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lindbergh",
+      "name": "Lindbergh Center",
+      "x": 1120,
+      "y": 500,
+      "lines": ["15", "39"],
+      "label": {
+        "x": 1094,
+        "y": 500,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lavista-briarcliff",
+      "name": "LaVista & Briarcliff",
+      "x": 1190,
+      "y": 570,
+      "lines": ["15"],
+      "label": {
+        "x": 1216,
+        "y": 570,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cdc",
+      "name": "CDC",
+      "x": 1255,
+      "y": 635,
+      "lines": ["15"],
+      "label": {
+        "x": 1281,
+        "y": 635,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "emory",
+      "name": "Emory University",
+      "x": 1340,
+      "y": 700,
+      "lines": ["15"],
+      "label": {
+        "x": 1340,
+        "y": 732,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clairmont-decatur",
+      "name": "N Decatur & Clairmont",
+      "x": 1450,
+      "y": 700,
+      "lines": ["15"],
+      "label": {
+        "x": 1450,
+        "y": 670,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "decatur",
+      "name": "Decatur",
+      "x": 1540,
+      "y": 780,
+      "lines": ["15"],
+      "label": {
+        "x": 1566,
+        "y": 780,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "candler-memorial",
+      "name": "Candler & Memorial",
+      "x": 1540,
+      "y": 870,
+      "lines": ["15"],
+      "label": {
+        "x": 1566,
+        "y": 870,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "candler-glenwood",
+      "name": "Candler & Glenwood",
+      "x": 1540,
+      "y": 960,
+      "lines": ["15"],
+      "label": {
+        "x": 1566,
+        "y": 960,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "candler-rainbow",
+      "name": "Candler & Rainbow",
+      "x": 1540,
+      "y": 1050,
+      "lines": ["15"],
+      "label": {
+        "x": 1566,
+        "y": 1050,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gsu-perimeter",
+      "name": "GSU Perimeter College",
+      "x": 1540,
+      "y": 1140,
+      "lines": ["15"],
+      "label": {
+        "x": 1514,
+        "y": 1140,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lenox-rd",
+      "name": "Buford Hwy & Lenox Rd",
+      "x": 1230,
+      "y": 460,
+      "lines": ["39"],
+      "label": {
+        "x": 1254,
+        "y": 474,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "n-druid-hills",
+      "name": "N Druid Hills Rd",
+      "x": 1300,
+      "y": 390,
+      "lines": ["39"],
+      "label": {
+        "x": 1324,
+        "y": 404,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "briarwood",
+      "name": "Briarwood Rd",
+      "x": 1370,
+      "y": 320,
+      "lines": ["39"],
+      "label": {
+        "x": 1394,
+        "y": 334,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clairmont-rd",
+      "name": "Clairmont Rd",
+      "x": 1440,
+      "y": 250,
+      "lines": ["39"],
+      "label": {
+        "x": 1464,
+        "y": 264,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chamblee-tucker",
+      "name": "Chamblee Tucker Rd",
+      "x": 1510,
+      "y": 180,
+      "lines": ["39"],
+      "label": {
+        "x": 1534,
+        "y": 194,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "doraville",
+      "name": "Doraville",
+      "x": 1580,
+      "y": 110,
+      "lines": ["39"],
+      "label": {
+        "x": 1606,
+        "y": 110,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "he-holmes",
+      "name": "Hamilton E. Holmes",
+      "x": 680,
+      "y": 870,
+      "lines": ["73"],
+      "label": {
+        "x": 706,
+        "y": 870,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lynhurst",
+      "name": "Lynhurst Dr",
+      "x": 580,
+      "y": 870,
+      "lines": ["73"],
+      "label": {
+        "x": 580,
+        "y": 902,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fairburn-rd",
+      "name": "Fairburn Rd",
+      "x": 480,
+      "y": 870,
+      "lines": ["73"],
+      "label": {
+        "x": 480,
+        "y": 840,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wendell",
+      "name": "Fulton Industrial & Wendell",
+      "x": 375,
+      "y": 870,
+      "lines": ["73"],
+      "label": {
+        "x": 351,
+        "y": 870,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bakers-ferry",
+      "name": "Bakers Ferry Rd",
+      "x": 290,
+      "y": 940,
+      "lines": ["73"],
+      "label": {
+        "x": 314,
+        "y": 954,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "villanova",
+      "name": "Villanova Dr",
+      "x": 220,
+      "y": 1010,
+      "lines": ["73"],
+      "label": {
+        "x": 244,
+        "y": 1024,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "boat-rock",
+      "name": "Boat Rock Transfer Point",
+      "x": 160,
+      "y": 1140,
+      "lines": ["73"],
+      "label": {
+        "x": 186,
+        "y": 1140,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "east-point",
+      "name": "East Point",
+      "x": 760,
+      "y": 1400,
+      "lines": ["78"],
+      "label": {
+        "x": 734,
+        "y": 1400,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sylvan-rd",
+      "name": "Sylvan Rd",
+      "x": 865,
+      "y": 1400,
+      "lines": ["78"],
+      "label": {
+        "x": 865,
+        "y": 1432,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "metropolitan-pkwy",
+      "name": "Metropolitan Pkwy",
+      "x": 970,
+      "y": 1400,
+      "lines": ["78"],
+      "label": {
+        "x": 970,
+        "y": 1370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "macon-dr",
+      "name": "Macon Dr",
+      "x": 1075,
+      "y": 1400,
+      "lines": ["78"],
+      "label": {
+        "x": 1075,
+        "y": 1432,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cleveland-jonesboro",
+      "name": "Cleveland & Jonesboro",
+      "x": 1180,
+      "y": 1400,
+      "lines": ["78"],
+      "label": {
+        "x": 1206,
+        "y": 1400,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "oakland-city",
+      "name": "Oakland City",
+      "x": 880,
+      "y": 1010,
+      "lines": ["83"],
+      "label": {
+        "x": 880,
+        "y": 980,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stanton-rd",
+      "name": "Stanton Rd",
+      "x": 780,
+      "y": 1070,
+      "lines": ["83"],
+      "label": {
+        "x": 804,
+        "y": 1084,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "delowe-dr",
+      "name": "Delowe Dr",
+      "x": 700,
+      "y": 1150,
+      "lines": ["83"],
+      "label": {
+        "x": 724,
+        "y": 1164,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "greenbriar",
+      "name": "Greenbriar",
+      "x": 620,
+      "y": 1230,
+      "lines": ["83"],
+      "label": {
+        "x": 644,
+        "y": 1244,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "barge-rd",
+      "name": "Barge Rd",
+      "x": 440,
+      "y": 1280,
+      "lines": ["83"],
+      "label": {
+        "x": 414,
+        "y": 1280,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "college-park",
+      "name": "College Park",
+      "x": 640,
+      "y": 1480,
+      "lines": ["89"],
+      "label": {
+        "x": 666,
+        "y": 1480,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "godby-rd",
+      "name": "Godby Rd",
+      "x": 580,
+      "y": 1560,
+      "lines": ["89"],
+      "label": {
+        "x": 606,
+        "y": 1560,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "burdett-rd",
+      "name": "Burdett Rd",
+      "x": 580,
+      "y": 1640,
+      "lines": ["89"],
+      "label": {
+        "x": 606,
+        "y": 1640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "old-national-flat-shoals",
+      "name": "Old National & Flat Shoals",
+      "x": 580,
+      "y": 1720,
+      "lines": ["89"],
+      "label": {
+        "x": 606,
+        "y": 1720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bethsaida-rd",
+      "name": "Bethsaida Rd",
+      "x": 580,
+      "y": 1800,
+      "lines": ["89"],
+      "label": {
+        "x": 606,
+        "y": 1800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hwy-138-85",
+      "name": "Hwy 138 & Hwy 85",
+      "x": 760,
+      "y": 1880,
+      "lines": ["89"],
+      "label": {
+        "x": 760,
+        "y": 1912,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "riverdale",
+      "name": "Riverdale Park & Ride",
+      "x": 900,
+      "y": 1880,
+      "lines": ["89"],
+      "label": {
+        "x": 926,
+        "y": 1880,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "buffington-rd",
+      "name": "Buffington Rd",
+      "x": 470,
+      "y": 1720,
+      "lines": ["89"],
+      "label": {
+        "x": 470,
+        "y": 1752,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mallory-rd",
+      "name": "Mallory Rd",
+      "x": 360,
+      "y": 1720,
+      "lines": ["89"],
+      "label": {
+        "x": 360,
+        "y": 1690,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-fulton",
+      "name": "South Fulton Transfer Point",
+      "x": 240,
+      "y": 1720,
+      "lines": ["89"],
+      "label": {
+        "x": 240,
+        "y": 1752,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "A": [
+      "five-points",
+      "city-hall",
+      "georgia-state",
+      "convocation-center",
+      "summerhill",
+      "ormond",
+      "peoplestown",
+      "carver"
+    ],
+    "2": [
+      "ups-distribution",
+      "hollywood-rd",
+      "bankhead",
+      "georgia-tech",
+      "north-avenue",
+      "ponce-city-market",
+      "candler-park"
+    ],
+    "15": [
+      "lindbergh",
+      "lavista-briarcliff",
+      "cdc",
+      "emory",
+      "clairmont-decatur",
+      "decatur",
+      "candler-memorial",
+      "candler-glenwood",
+      "candler-rainbow",
+      "gsu-perimeter"
+    ],
+    "39": [
+      "lindbergh",
+      "lenox-rd",
+      "n-druid-hills",
+      "briarwood",
+      "clairmont-rd",
+      "chamblee-tucker",
+      "doraville"
+    ],
+    "73": [
+      "he-holmes",
+      "lynhurst",
+      "fairburn-rd",
+      "wendell",
+      "bakers-ferry",
+      "villanova",
+      "boat-rock"
+    ],
+    "78": ["east-point", "sylvan-rd", "metropolitan-pkwy", "macon-dr", "cleveland-jonesboro"],
+    "83": ["oakland-city", "stanton-rd", "delowe-dr", "greenbriar", "barge-rd"],
+    "89": [
+      "college-park",
+      "godby-rd",
+      "burdett-rd",
+      "old-national-flat-shoals",
+      "bethsaida-rd",
+      "hwy-138-85",
+      "riverdale"
+    ]
+  },
+  "branchSequences": {
+    "89": [["old-national-flat-shoals", "buffington-rd", "mallory-rd", "south-fulton"]]
+  },
+  "stationAliases": {
+    "id:106084": "candler-memorial",
+    "id:106094": "candler-glenwood",
+    "id:106118": "candler-glenwood",
+    "id:106130": "candler-memorial",
+    "id:106212": "candler-glenwood",
+    "id:106216": "candler-glenwood",
+    "id:106218": "candler-glenwood",
+    "id:106238": "candler-glenwood",
+    "id:106433": "candler-memorial",
+    "id:122003": "delowe-dr",
+    "id:122005": "delowe-dr",
+    "id:122044": "stanton-rd",
+    "id:122054": "delowe-dr",
+    "id:122072": "stanton-rd",
+    "id:122084": "stanton-rd",
+    "id:122158": "stanton-rd",
+    "id:122380": "delowe-dr",
+    "id:130058": "candler-rainbow",
+    "id:130088": "candler-rainbow",
+    "id:130122": "candler-rainbow",
+    "id:130178": "candler-rainbow",
+    "id:137038": "metropolitan-pkwy",
+    "id:144006": "barge-rd",
+    "id:144008": "barge-rd",
+    "id:145026": "greenbriar",
+    "id:145028": "greenbriar",
+    "id:145056": "greenbriar",
+    "id:145114": "greenbriar",
+    "id:145334": "greenbriar",
+    "id:148016": "sylvan-rd",
+    "id:150069": "cleveland-jonesboro",
+    "id:150154": "cleveland-jonesboro",
+    "id:153028": "gsu-perimeter",
+    "id:153090": "gsu-perimeter",
+    "id:153126": "gsu-perimeter",
+    "id:158184": "metropolitan-pkwy",
+    "id:158248": "sylvan-rd",
+    "id:158310": "metropolitan-pkwy",
+    "id:158322": "metropolitan-pkwy",
+    "id:158404": "sylvan-rd",
+    "id:159296": "cleveland-jonesboro",
+    "id:159302": "macon-dr",
+    "id:159314": "macon-dr",
+    "id:176090": "godby-rd",
+    "id:176104": "godby-rd",
+    "id:183012": "buffington-rd",
+    "id:183016": "buffington-rd",
+    "id:183036": "buffington-rd",
+    "id:184014": "old-national-flat-shoals",
+    "id:184027": "burdett-rd",
+    "id:184034": "old-national-flat-shoals",
+    "id:184036": "old-national-flat-shoals",
+    "id:184038": "old-national-flat-shoals",
+    "id:184056": "old-national-flat-shoals",
+    "id:192008": "buffington-rd",
+    "id:192010": "buffington-rd",
+    "id:210814": "lynhurst",
+    "id:211049": "bethsaida-rd",
+    "id:211060": "bethsaida-rd",
+    "id:211077": "godby-rd",
+    "id:211213": "briarwood",
+    "id:212419": "hwy-138-85",
+    "id:212819": "greenbriar",
+    "id:213373": "south-fulton",
+    "id:213374": "south-fulton",
+    "id:213481": "mallory-rd",
+    "id:213482": "mallory-rd",
+    "id:213483": "mallory-rd",
+    "id:213486": "mallory-rd",
+    "id:213523": "ups-distribution",
+    "id:213526": "boat-rock",
+    "id:213861": "carver",
+    "id:213862": "georgia-state",
+    "id:213864": "city-hall",
+    "id:213905": "boat-rock",
+    "id:213918": "buffington-rd",
+    "id:213922": "buffington-rd",
+    "id:214340": "south-fulton",
+    "id:214387": "peoplestown",
+    "id:214388": "ormond",
+    "id:214389": "summerhill",
+    "id:214390": "convocation-center",
+    "id:214391": "five-points",
+    "id:214393": "convocation-center",
+    "id:214394": "summerhill",
+    "id:214395": "ormond",
+    "id:214396": "peoplestown",
+    "id:500119": "bankhead",
+    "id:500120": "bankhead",
+    "id:500121": "bankhead",
+    "id:500122": "bankhead",
+    "id:500151": "college-park",
+    "id:500152": "college-park",
+    "id:500153": "college-park",
+    "id:500154": "college-park",
+    "id:500155": "college-park",
+    "id:500157": "college-park",
+    "id:500158": "college-park",
+    "id:500159": "college-park",
+    "id:500160": "college-park",
+    "id:500162": "decatur",
+    "id:500163": "decatur",
+    "id:500164": "decatur",
+    "id:500165": "decatur",
+    "id:500169": "doraville",
+    "id:500170": "doraville",
+    "id:500171": "doraville",
+    "id:500172": "doraville",
+    "id:500185": "east-point",
+    "id:500186": "east-point",
+    "id:500188": "east-point",
+    "id:500190": "east-point",
+    "id:500191": "east-point",
+    "id:500192": "east-point",
+    "id:500194": "candler-park",
+    "id:500200": "five-points",
+    "id:500201": "five-points",
+    "id:500214": "he-holmes",
+    "id:500216": "he-holmes",
+    "id:500217": "he-holmes",
+    "id:500218": "he-holmes",
+    "id:500219": "he-holmes",
+    "id:500220": "he-holmes",
+    "id:500221": "he-holmes",
+    "id:500222": "he-holmes",
+    "id:500276": "lindbergh",
+    "id:500278": "lindbergh",
+    "id:500279": "lindbergh",
+    "id:500280": "lindbergh",
+    "id:500281": "lindbergh",
+    "id:500294": "north-avenue",
+    "id:500296": "north-avenue",
+    "id:500298": "north-avenue",
+    "id:500299": "north-avenue",
+    "id:500310": "oakland-city",
+    "id:500312": "oakland-city",
+    "id:500313": "oakland-city",
+    "id:500323": "riverdale",
+    "id:600026": "cdc",
+    "id:600037": "city-hall",
+    "id:900568": "lenox-rd",
+    "id:900604": "lenox-rd",
+    "id:900789": "bakers-ferry",
+    "id:900880": "lynhurst",
+    "id:901068": "bakers-ferry",
+    "id:901274": "lynhurst",
+    "id:901382": "villanova",
+    "id:901383": "villanova",
+    "id:901496": "cdc",
+    "id:901497": "cdc",
+    "id:901560": "emory",
+    "id:901561": "emory",
+    "id:901596": "lavista-briarcliff",
+    "id:901820": "lavista-briarcliff",
+    "id:901949": "cdc",
+    "id:901950": "emory",
+    "id:901952": "emory",
+    "id:902149": "n-druid-hills",
+    "id:902150": "n-druid-hills",
+    "id:902317": "n-druid-hills",
+    "id:902321": "n-druid-hills",
+    "id:903499": "clairmont-decatur",
+    "id:903667": "hollywood-rd",
+    "id:903750": "wendell",
+    "id:903754": "wendell",
+    "id:903784": "fairburn-rd",
+    "id:903960": "clairmont-decatur",
+    "id:904284": "georgia-tech",
+    "id:904308": "ponce-city-market",
+    "id:904512": "ponce-city-market",
+    "id:904553": "georgia-tech",
+    "id:904575": "hollywood-rd",
+    "id:904864": "hollywood-rd",
+    "id:904968": "georgia-tech",
+    "id:905159": "hollywood-rd",
+    "id:905257": "briarwood",
+    "id:905258": "briarwood",
+    "id:905259": "briarwood",
+    "id:905436": "clairmont-decatur",
+    "id:905540": "chamblee-tucker",
+    "id:905631": "chamblee-tucker",
+    "id:905855": "fairburn-rd",
+    "id:905913": "clairmont-decatur",
+    "id:906138": "clairmont-rd"
+  },
+  "badges": [
+    {
+      "line": "A",
+      "num": "A",
+      "x": 985,
+      "y": 1190,
+      "color": "#C8102E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 560,
+      "y": 706,
+      "color": "#0067A5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 1574,
+      "y": 1095,
+      "color": "#9B3694",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "39",
+      "num": "39",
+      "x": 1452,
+      "y": 192,
+      "color": "#1E7F4F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "73",
+      "num": "73",
+      "x": 530,
+      "y": 836,
+      "color": "#A85400",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "78",
+      "num": "78",
+      "x": 1022,
+      "y": 1434,
+      "color": "#00728A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "83",
+      "num": "83",
+      "x": 505,
+      "y": 1246,
+      "color": "#5B4B9A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "89",
+      "num": "89",
+      "x": 546,
+      "y": 1600,
+      "color": "#7A6200",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1840,
+      "minY": 0,
+      "maxY": 1990
+    },
+    "minZoom": 0.5,
+    "maxZoom": 3
+  },
+  "geoProjection": {
+    "refLonWest": -84.5845,
+    "refLonEast": -84.2804,
+    "refXWest": 160,
+    "refXEast": 1580,
+    "refLatNorth": 33.9027,
+    "refLatSouth": 33.5683,
+    "refYNorth": 110,
+    "refYSouth": 1880
+  },
+  "stationIndex": [
+    {
+      "id": "bakers-ferry",
+      "schematicId": "bakers-ferry",
+      "name": "Bakers Ferry Rd",
+      "lat": 33.750368,
+      "lon": -84.550913,
+      "lines": ["73"],
+      "platformIds": ["900789", "901068"],
+      "departureRouteIds": ["73"]
+    },
+    {
+      "id": "510004",
+      "schematicId": "bankhead",
+      "name": "Bankhead",
+      "lat": 33.77231,
+      "lon": -84.4289,
+      "lines": ["2"],
+      "platformIds": ["500119", "500120", "500121", "500122", "907960", "907961"],
+      "departureRouteIds": ["2", "26", "52"]
+    },
+    {
+      "id": "barge-rd",
+      "schematicId": "barge-rd",
+      "name": "Barge Rd",
+      "lat": 33.689084,
+      "lon": -84.506364,
+      "lines": ["83"],
+      "platformIds": ["144006", "144008"],
+      "departureRouteIds": ["80", "83"]
+    },
+    {
+      "id": "bethsaida-rd",
+      "schematicId": "bethsaida-rd",
+      "name": "Bethsaida Rd",
+      "lat": 33.563291,
+      "lon": -84.468731,
+      "lines": ["89"],
+      "platformIds": ["211049", "211060"],
+      "departureRouteIds": ["89"]
+    },
+    {
+      "id": "boat-rock",
+      "schematicId": "boat-rock",
+      "name": "Boat Rock Transfer Point",
+      "lat": 33.72576,
+      "lon": -84.58452,
+      "lines": ["73"],
+      "platformIds": ["213526", "213905"],
+      "departureRouteIds": ["71", "73", "80"]
+    },
+    {
+      "id": "briarwood",
+      "schematicId": "briarwood",
+      "name": "Briarwood Rd",
+      "lat": 33.844274,
+      "lon": -84.32629,
+      "lines": ["39"],
+      "platformIds": ["211213", "905257", "905258", "905259"],
+      "departureRouteIds": ["39", "46"]
+    },
+    {
+      "id": "buffington-rd",
+      "schematicId": "buffington-rd",
+      "name": "Buffington Rd",
+      "lat": 33.584013,
+      "lon": -84.51111,
+      "lines": ["89"],
+      "platformIds": ["183012", "183016", "183036", "192008", "192010", "213918", "213922"],
+      "departureRouteIds": ["184", "89"]
+    },
+    {
+      "id": "lenox-rd",
+      "schematicId": "lenox-rd",
+      "name": "Buford Hwy & Lenox Rd",
+      "lat": 33.825257,
+      "lon": -84.354299,
+      "lines": ["39"],
+      "platformIds": ["900568", "900604"],
+      "departureRouteIds": ["39"]
+    },
+    {
+      "id": "184027",
+      "schematicId": "burdett-rd",
+      "name": "Burdett Rd",
+      "lat": 33.597406,
+      "lon": -84.469785,
+      "lines": ["89"],
+      "platformIds": ["184027"],
+      "departureRouteIds": ["189", "89"]
+    },
+    {
+      "id": "candler-glenwood",
+      "schematicId": "candler-glenwood",
+      "name": "Candler & Glenwood",
+      "lat": 33.739097,
+      "lon": -84.288408,
+      "lines": ["15"],
+      "platformIds": ["106094", "106118", "106212", "106216", "106218", "106238"],
+      "departureRouteIds": ["15", "22"]
+    },
+    {
+      "id": "candler-memorial",
+      "schematicId": "candler-memorial",
+      "name": "Candler & Memorial",
+      "lat": 33.7475,
+      "lon": -84.29232,
+      "lines": ["15"],
+      "platformIds": ["106084", "106130", "106433"],
+      "departureRouteIds": ["15", "21"]
+    },
+    {
+      "id": "candler-rainbow",
+      "schematicId": "candler-rainbow",
+      "name": "Candler & Rainbow",
+      "lat": 33.709606,
+      "lon": -84.271962,
+      "lines": ["15"],
+      "platformIds": ["130058", "130088", "130122", "130178"],
+      "departureRouteIds": ["109", "111", "15", "20", "34", "74"]
+    },
+    {
+      "id": "213861",
+      "schematicId": "carver",
+      "name": "Carver",
+      "lat": 33.722287,
+      "lon": -84.388243,
+      "lines": ["A"],
+      "platformIds": ["213861"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "cdc",
+      "schematicId": "cdc",
+      "name": "CDC",
+      "lat": 33.800597,
+      "lon": -84.326975,
+      "lines": ["15"],
+      "platformIds": ["600026", "901496", "901497", "901949"],
+      "departureRouteIds": ["11", "15"]
+    },
+    {
+      "id": "chamblee-tucker",
+      "schematicId": "chamblee-tucker",
+      "name": "Chamblee Tucker Rd",
+      "lat": 33.884653,
+      "lon": -84.289001,
+      "lines": ["39"],
+      "platformIds": ["905540", "905631"],
+      "departureRouteIds": ["39"]
+    },
+    {
+      "id": "city-hall",
+      "schematicId": "city-hall",
+      "name": "City Hall",
+      "lat": 33.749451,
+      "lon": -84.390499,
+      "lines": ["A"],
+      "platformIds": ["213864", "600037"],
+      "departureRouteIds": ["21", "22", "A"]
+    },
+    {
+      "id": "906138",
+      "schematicId": "clairmont-rd",
+      "name": "Clairmont Rd",
+      "lat": 33.857492,
+      "lon": -84.312302,
+      "lines": ["39"],
+      "platformIds": ["906138"],
+      "departureRouteIds": ["39"]
+    },
+    {
+      "id": "cleveland-jonesboro",
+      "schematicId": "cleveland-jonesboro",
+      "name": "Cleveland & Jonesboro",
+      "lat": 33.680394,
+      "lon": -84.367349,
+      "lines": ["78"],
+      "platformIds": ["150069", "150154", "159296"],
+      "departureRouteIds": ["55", "78"]
+    },
+    {
+      "id": "510008",
+      "schematicId": "college-park",
+      "name": "College Park",
+      "lat": 33.65159,
+      "lon": -84.44878,
+      "lines": ["89"],
+      "platformIds": [
+        "500151",
+        "500152",
+        "500153",
+        "500154",
+        "500155",
+        "500157",
+        "500158",
+        "500159",
+        "500160",
+        "907844",
+        "908599"
+      ],
+      "departureRouteIds": ["165", "180", "182", "184", "187", "189", "195", "196", "89", "96"]
+    },
+    {
+      "id": "convocation-center",
+      "schematicId": "convocation-center",
+      "name": "Convocation Center",
+      "lat": 33.741411,
+      "lon": -84.387707,
+      "lines": ["A"],
+      "platformIds": ["214390", "214393"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "510009",
+      "schematicId": "decatur",
+      "name": "Decatur",
+      "lat": 33.77468,
+      "lon": -84.29553,
+      "lines": ["15"],
+      "platformIds": ["500162", "500163", "500164", "500165", "908475", "908700"],
+      "departureRouteIds": ["114", "120", "15"]
+    },
+    {
+      "id": "delowe-dr",
+      "schematicId": "delowe-dr",
+      "name": "Delowe Dr",
+      "lat": 33.705708,
+      "lon": -84.459275,
+      "lines": ["83"],
+      "platformIds": ["122003", "122005", "122054", "122380"],
+      "departureRouteIds": ["162", "81", "83"]
+    },
+    {
+      "id": "510010",
+      "schematicId": "doraville",
+      "name": "Doraville",
+      "lat": 33.90296,
+      "lon": -84.28026,
+      "lines": ["39"],
+      "platformIds": ["500169", "500170", "500171", "500172", "908845", "908862"],
+      "departureRouteIds": ["104", "121", "39", "88"]
+    },
+    {
+      "id": "510013",
+      "schematicId": "east-point",
+      "name": "East Point",
+      "lat": 33.67753,
+      "lon": -84.4405,
+      "lines": ["78"],
+      "platformIds": [
+        "500185",
+        "500186",
+        "500188",
+        "500190",
+        "500191",
+        "500192",
+        "908628",
+        "908707"
+      ],
+      "departureRouteIds": ["192", "193", "78", "80", "81", "84"]
+    },
+    {
+      "id": "510014",
+      "schematicId": "candler-park",
+      "name": "Edgewood-Candler Park",
+      "lat": 33.76193,
+      "lon": -84.33962,
+      "lines": ["2"],
+      "platformIds": ["500194", "908476", "908699"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "emory",
+      "schematicId": "emory",
+      "name": "Emory University",
+      "lat": 33.792911,
+      "lon": -84.320856,
+      "lines": ["15"],
+      "platformIds": ["901560", "901561", "901950", "901952"],
+      "departureRouteIds": ["11", "15"]
+    },
+    {
+      "id": "fairburn-rd",
+      "schematicId": "fairburn-rd",
+      "name": "Fairburn Rd",
+      "lat": 33.760157,
+      "lon": -84.506227,
+      "lines": ["73"],
+      "platformIds": ["903784", "905855"],
+      "departureRouteIds": ["3", "73"]
+    },
+    {
+      "id": "five-points",
+      "schematicId": "five-points",
+      "name": "Five Points",
+      "lat": 33.752653,
+      "lon": -84.392984,
+      "lines": ["A"],
+      "platformIds": ["214391", "500200", "500201", "908976", "908981", "908986", "908990"],
+      "departureRouteIds": ["10", "20", "21", "22", "3", "42", "A"]
+    },
+    {
+      "id": "wendell",
+      "schematicId": "wendell",
+      "name": "Fulton Industrial & Wendell",
+      "lat": 33.767638,
+      "lon": -84.52429,
+      "lines": ["73"],
+      "platformIds": ["903750", "903754"],
+      "departureRouteIds": ["73"]
+    },
+    {
+      "id": "georgia-state",
+      "schematicId": "georgia-state",
+      "name": "Georgia State",
+      "lat": 33.74914,
+      "lon": -84.386794,
+      "lines": ["A"],
+      "platformIds": ["213862", "500210", "500211", "500350", "500351", "908618", "908696"],
+      "departureRouteIds": ["20", "21", "22", "42", "49", "55", "A"]
+    },
+    {
+      "id": "georgia-tech",
+      "schematicId": "georgia-tech",
+      "name": "Georgia Tech",
+      "lat": 33.771246,
+      "lon": -84.392554,
+      "lines": ["2"],
+      "platformIds": ["904284", "904553", "904968"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "godby-rd",
+      "schematicId": "godby-rd",
+      "name": "Godby Rd",
+      "lat": 33.615688,
+      "lon": -84.47278,
+      "lines": ["89"],
+      "platformIds": ["176090", "176104", "211077"],
+      "departureRouteIds": ["187", "189", "195", "89"]
+    },
+    {
+      "id": "greenbriar",
+      "schematicId": "greenbriar",
+      "name": "Greenbriar",
+      "lat": 33.688251,
+      "lon": -84.489765,
+      "lines": ["83"],
+      "platformIds": ["145026", "145028", "145056", "145114", "145334", "212819"],
+      "departureRouteIds": ["165", "66", "80", "83"]
+    },
+    {
+      "id": "gsu-perimeter",
+      "schematicId": "gsu-perimeter",
+      "name": "GSU Perimeter College",
+      "lat": 33.689463,
+      "lon": -84.27276,
+      "lines": ["15"],
+      "platformIds": ["153028", "153090", "153126"],
+      "departureRouteIds": ["15", "74"]
+    },
+    {
+      "id": "510017",
+      "schematicId": "he-holmes",
+      "name": "Hamilton E. Holmes",
+      "lat": 33.75448,
+      "lon": -84.47003,
+      "lines": ["73"],
+      "platformIds": [
+        "500214",
+        "500216",
+        "500217",
+        "500218",
+        "500219",
+        "500220",
+        "500221",
+        "500222",
+        "907907",
+        "907933"
+      ],
+      "departureRouteIds": ["14", "165", "26", "3", "51", "66", "67", "73"]
+    },
+    {
+      "id": "hollywood-rd",
+      "schematicId": "hollywood-rd",
+      "name": "Hollywood Rd",
+      "lat": 33.776856,
+      "lon": -84.450471,
+      "lines": ["2"],
+      "platformIds": ["903667", "904575", "904864", "905159"],
+      "departureRouteIds": ["10", "2"]
+    },
+    {
+      "id": "212419",
+      "schematicId": "hwy-138-85",
+      "name": "Hwy 138 & Hwy 85",
+      "lat": 33.551249,
+      "lon": -84.414433,
+      "lines": ["89"],
+      "platformIds": ["212419"],
+      "departureRouteIds": ["191", "198", "89"]
+    },
+    {
+      "id": "lavista-briarcliff",
+      "schematicId": "lavista-briarcliff",
+      "name": "LaVista & Briarcliff",
+      "lat": 33.815604,
+      "lon": -84.33532,
+      "lines": ["15"],
+      "platformIds": ["901596", "901820"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "510024",
+      "schematicId": "lindbergh",
+      "name": "Lindbergh Center",
+      "lat": 33.82291,
+      "lon": -84.36947,
+      "lines": ["15", "39"],
+      "platformIds": [
+        "500276",
+        "500278",
+        "500279",
+        "500280",
+        "500281",
+        "907775",
+        "907823",
+        "908054",
+        "908055"
+      ],
+      "departureRouteIds": ["15", "39", "5", "7"]
+    },
+    {
+      "id": "lynhurst",
+      "schematicId": "lynhurst",
+      "name": "Lynhurst Dr",
+      "lat": 33.752587,
+      "lon": -84.486611,
+      "lines": ["73"],
+      "platformIds": ["210814", "900880", "901274"],
+      "departureRouteIds": ["165", "66", "73"]
+    },
+    {
+      "id": "macon-dr",
+      "schematicId": "macon-dr",
+      "name": "Macon Dr",
+      "lat": 33.68116,
+      "lon": -84.388657,
+      "lines": ["78"],
+      "platformIds": ["159302", "159314"],
+      "departureRouteIds": ["78"]
+    },
+    {
+      "id": "mallory-rd",
+      "schematicId": "mallory-rd",
+      "name": "Mallory Rd",
+      "lat": 33.586667,
+      "lon": -84.525089,
+      "lines": ["89"],
+      "platformIds": ["213481", "213482", "213483", "213486"],
+      "departureRouteIds": ["89"]
+    },
+    {
+      "id": "metropolitan-pkwy",
+      "schematicId": "metropolitan-pkwy",
+      "name": "Metropolitan Pkwy",
+      "lat": 33.681059,
+      "lon": -84.40758,
+      "lines": ["78"],
+      "platformIds": ["137038", "158184", "158310", "158322"],
+      "departureRouteIds": ["178", "78", "96"]
+    },
+    {
+      "id": "clairmont-decatur",
+      "schematicId": "clairmont-decatur",
+      "name": "N Decatur & Clairmont",
+      "lat": 33.7903,
+      "lon": -84.30672,
+      "lines": ["15"],
+      "platformIds": ["903499", "903960", "905436", "905913"],
+      "departureRouteIds": ["15", "17"]
+    },
+    {
+      "id": "n-druid-hills",
+      "schematicId": "n-druid-hills",
+      "name": "N Druid Hills Rd",
+      "lat": 33.834001,
+      "lon": -84.339963,
+      "lines": ["39"],
+      "platformIds": ["902149", "902150", "902317", "902321"],
+      "departureRouteIds": ["17", "39"]
+    },
+    {
+      "id": "510027",
+      "schematicId": "north-avenue",
+      "name": "North Ave",
+      "lat": 33.77179,
+      "lon": -84.38709,
+      "lines": ["2"],
+      "platformIds": ["500294", "500296", "500298", "500299", "907913", "907914"],
+      "departureRouteIds": ["2", "49"]
+    },
+    {
+      "id": "510029",
+      "schematicId": "oakland-city",
+      "name": "Oakland City",
+      "lat": 33.71716,
+      "lon": -84.42507,
+      "lines": ["83"],
+      "platformIds": ["500310", "500312", "500313", "908301", "908302"],
+      "departureRouteIds": ["162", "79", "83"]
+    },
+    {
+      "id": "old-national-flat-shoals",
+      "schematicId": "old-national-flat-shoals",
+      "name": "Old National & Flat Shoals",
+      "lat": 33.58889,
+      "lon": -84.471197,
+      "lines": ["89"],
+      "platformIds": ["184014", "184034", "184036", "184038", "184056"],
+      "departureRouteIds": ["189", "89"]
+    },
+    {
+      "id": "ormond",
+      "schematicId": "ormond",
+      "name": "Ormond St",
+      "lat": 33.731931,
+      "lon": -84.387853,
+      "lines": ["A"],
+      "platformIds": ["214388", "214395"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "peoplestown",
+      "schematicId": "peoplestown",
+      "name": "Peoplestown",
+      "lat": 33.726356,
+      "lon": -84.387953,
+      "lines": ["A"],
+      "platformIds": ["214387", "214396"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "ponce-city-market",
+      "schematicId": "ponce-city-market",
+      "name": "Ponce City Market",
+      "lat": 33.773254,
+      "lon": -84.365216,
+      "lines": ["2"],
+      "platformIds": ["904308", "904512"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "520004",
+      "schematicId": "riverdale",
+      "name": "Riverdale Park & Ride",
+      "lat": 33.56729,
+      "lon": -84.40376,
+      "lines": ["89"],
+      "platformIds": ["500323"],
+      "departureRouteIds": ["89"]
+    },
+    {
+      "id": "south-fulton",
+      "schematicId": "south-fulton",
+      "name": "South Fulton Transfer Point",
+      "lat": 33.570761,
+      "lon": -84.539411,
+      "lines": ["89"],
+      "platformIds": ["213373", "213374", "214340"],
+      "departureRouteIds": ["180", "182", "184", "189", "89"]
+    },
+    {
+      "id": "stanton-rd",
+      "schematicId": "stanton-rd",
+      "name": "Stanton Rd",
+      "lat": 33.711517,
+      "lon": -84.44446,
+      "lines": ["83"],
+      "platformIds": ["122044", "122072", "122084", "122158"],
+      "departureRouteIds": ["162", "83"]
+    },
+    {
+      "id": "summerhill",
+      "schematicId": "summerhill",
+      "name": "Summerhill",
+      "lat": 33.737295,
+      "lon": -84.387763,
+      "lines": ["A"],
+      "platformIds": ["214389", "214394"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "sylvan-rd",
+      "schematicId": "sylvan-rd",
+      "name": "Sylvan Rd",
+      "lat": 33.68124,
+      "lon": -84.417631,
+      "lines": ["78"],
+      "platformIds": ["148016", "158248", "158404"],
+      "departureRouteIds": ["78", "79"]
+    },
+    {
+      "id": "213523",
+      "schematicId": "ups-distribution",
+      "name": "UPS Distribution Center",
+      "lat": 33.788347,
+      "lon": -84.504233,
+      "lines": ["2"],
+      "platformIds": ["213523"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "villanova",
+      "schematicId": "villanova",
+      "name": "Villanova Dr",
+      "lat": 33.735771,
+      "lon": -84.566211,
+      "lines": ["73"],
+      "platformIds": ["901382", "901383"],
+      "departureRouteIds": ["73"]
+    }
+  ]
+}

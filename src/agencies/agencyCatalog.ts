@@ -944,6 +944,8 @@ import anchoragePeopleMoverManifestRaw from "./us/ak/anchorage-people-mover/mani
 import anchoragePeopleMoverSchematicRaw from "./us/ak/anchorage-people-mover/schematic.json";
 import marcManifestRaw from "./us/md/marc/manifest.json";
 import marcSchematicRaw from "./us/md/marc/schematic.json";
+import martaBusManifestRaw from "./us/ga/marta-bus/manifest.json";
+import martaBusSchematicRaw from "./us/ga/marta-bus/schematic.json";
 import martaRailManifestRaw from "./us/ga/marta-rail/manifest.json";
 import martaRailSchematicRaw from "./us/ga/marta-rail/schematic.json";
 import lewistonTransitManifestRaw from "./us/id/lewiston-transit/manifest.json";
@@ -1464,6 +1466,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(theJuleManifestRaw, theJuleSchematicRaw),
   lazyDefinition(anchoragePeopleMoverManifestRaw, anchoragePeopleMoverSchematicRaw),
   lazyDefinition(marcManifestRaw, marcSchematicRaw),
+  lazyDefinition(martaBusManifestRaw, martaBusSchematicRaw),
   lazyDefinition(martaRailManifestRaw, martaRailSchematicRaw),
   lazyDefinition(lewistonTransitManifestRaw, lewistonTransitSchematicRaw),
   lazyDefinition(lakeCharlesTransitManifestRaw, lakeCharlesTransitSchematicRaw),

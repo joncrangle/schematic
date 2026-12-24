@@ -8,7 +8,8 @@ import { readLiveStopUpdate, type PredictionIdentityOptions } from "./scheduledP
 
 interface NumberedCall {
   readonly stopId: string;
-  readonly sequence: number;
+  /** Absent when the feed doesn't state one, so only a known stop ID can place the call. */
+  readonly sequence?: number;
   /** Whether a rider could still catch the call, so leaving it out loses a departure. */
   readonly isAhead: boolean;
 }
@@ -47,12 +48,13 @@ export function joinStopsBySequence(
     const ownStops = new Set(stops.values());
     publishedStops.set(tripId, ownStops);
     const agrees = calls.every(({ stopId, sequence }) => {
+      if (sequence === undefined) return true;
       const published = stops.get(sequence);
       return published !== undefined && (!ownStops.has(stopId) || published === stopId);
     });
     for (const { stopId, sequence } of calls)
       if (ownStops.has(stopId)) place(stopId, stopId);
-      else if (agrees) place(stopId, stops.get(sequence)!);
+      else if (agrees && sequence !== undefined) place(stopId, stops.get(sequence)!);
   }
 
   const stopAliases = new Map<string, string>();
@@ -101,12 +103,12 @@ function readNumberedTrips(
     if (routeIds && !routeIds.has(trip.routeId)) return undefined;
     const calls = stops.flatMap((reader): NumberedCall[] => {
       const stop = readLiveStopUpdate(reader, options);
-      if (!stop.stopId || !stop.hasStopSequence) return [];
+      if (!stop.stopId) return [];
       const time = stop.departure?.predictedTime ?? stop.arrival?.predictedTime ?? 0;
       return [
         {
           stopId: stop.stopId,
-          sequence: stop.stopSequence,
+          ...(stop.hasStopSequence ? { sequence: stop.stopSequence } : {}),
           isAhead: stop.relationship === "SCHEDULED" && time >= now,
         },
       ];

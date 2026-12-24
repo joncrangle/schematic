@@ -4778,6 +4778,28 @@
     ]
   },
   {
+    "id": "amtrak-marta-bus-atlanta",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Atlanta",
+        "stationId": "atlanta"
+      },
+      {
+        "agencyId": "marta-bus",
+        "stationName": "PEACHTREE ST NE @ DEERING RD",
+        "feedStopIds": [
+          "901585",
+          "901586",
+          "902455",
+          "902548",
+          "902573",
+          "902574"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-metro-north-newhavenunion",
     "endpoints": [
       {
@@ -7398,6 +7420,18 @@
         "agencyId": "marta-rail",
         "stationName": "Civic Center",
         "stationId": "civic-center"
+      },
+      {
+        "agencyId": "marta-bus",
+        "stationName": "CIVIC CENTER STATION - IVAN ALLEN JR BLVD",
+        "feedStopIds": [
+          "213845",
+          "214113",
+          "214115",
+          "900689",
+          "900690",
+          "900723"
+        ]
       }
     ]
   },
@@ -7416,6 +7450,19 @@
         "agencyId": "marta-rail",
         "stationName": "Garnett",
         "stationId": "garnett"
+      },
+      {
+        "agencyId": "marta-bus",
+        "stationName": "TED TURNER DR @ BROTHERTON ST",
+        "feedStopIds": [
+          "101010",
+          "101126",
+          "102074",
+          "102078",
+          "102554",
+          "210568",
+          "211005"
+        ]
       }
     ],
     "badgeOffsets": {
