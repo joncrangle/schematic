@@ -8,11 +8,19 @@ export interface FeedIdentity {
   readonly idNamespace?: string;
   readonly stripIdPrefixPattern?: string;
   readonly stopIdRewrite?: StopIdRewrite;
+  /** Applies only to the ids live trips look up; the timetable keeps every variant. */
+  readonly stripTripIdSuffixPattern?: string;
 }
 
 export function namespaceFeedId(value: string, namespace?: string): string {
   const id = value.trim();
   return id && namespace ? `${namespace}:${id}` : id;
+}
+
+/** Drops the part of a trip id that names one export's variant of the same trip. */
+export function tripIdSuffixStripper(pattern: string): (tripId: string) => string {
+  const suffix = new RegExp(pattern, "u");
+  return (tripId) => tripId.replace(suffix, "") || tripId;
 }
 
 /** Foreign keys and primary keys share one transformation; public stop codes never change. */

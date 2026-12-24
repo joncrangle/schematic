@@ -98,6 +98,17 @@ The feed's ID still ties predictions to vehicles and cancellations, and
 `scheduleOnlyPredictions` still compares by it. Reseed after declaring it, because
 the seed publishes the timetable the join reads.
 
+**`requestTimeoutMs`** (up to 10,000) on a `trip_updates` feed too large to arrive within
+the default 2 seconds. Without it, stops in Nearby report no live departures whenever
+the feed is slow. Station boards already wait 8 seconds.
+
+**`stripTripIdSuffixPattern`** on a `trip_updates` feed whose trip IDs match the
+static ones apart from a suffix that changes with the calendar, such as `_M\d+$`.
+Core looks up each trip's destination without the suffix. Declare the same pattern on the
+[static feed](topology.md#multiple-feeds-and-versioned-identifiers) and reseed. It
+can't be combined with the other trip and stop joins, and the feed must state
+`route_id` and `direction_id` itself.
+
 **`stopJoin: "trip-sequence"`** on a `trip_updates` feed whose trip IDs and stop
 sequences are the static ones but whose stop IDs come from another export. Core
 reads each trip's published stop at the sequence the feed states. A detoured trip

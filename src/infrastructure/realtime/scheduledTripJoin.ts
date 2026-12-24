@@ -3,7 +3,8 @@ import type { TripRoute, TripRouteLookup } from "~/domain/surface/boarding";
 import type { ScheduledStopLookup, ScheduledTrip } from "~/domain/surface/scheduledStopTimes";
 import type { ProtobufReader } from "./ProtobufReader";
 import { walkFeedMessage } from "./feedMessageWalk";
-import { decodeTripDescriptor, resolveTripRoutes } from "./gtfsTripDescriptor";
+import { tripIdSuffixStripper } from "../gtfs/feedIdentity";
+import { decodeTripDescriptor, feedTripIds, resolveTripRoutes } from "./gtfsTripDescriptor";
 import {
   readLiveStopUpdate,
   readStopAliases,
@@ -205,6 +206,7 @@ export function resolveFeedTrips(
     readonly tripDirectionSource?: "static";
     readonly routeIdSource?: "trip";
     readonly tripJoin?: "stops-and-time";
+    readonly stripTripIdSuffixPattern?: string;
   },
   context: {
     readonly agencyId: string;
@@ -216,6 +218,16 @@ export function resolveFeedTrips(
     readonly routeIds?: ReadonlySet<string>;
   },
 ): Effect.Effect<FeedTripIdentities, unknown> {
+  const { stripTripIdSuffixPattern } = feed;
+  if (stripTripIdSuffixPattern)
+    return Effect.try(() => {
+      const withoutSuffix = tripIdSuffixStripper(stripTripIdSuffixPattern);
+      return {
+        staticTripIds: new Map(
+          feedTripIds(bytes, feed.idNamespace).map((id) => [id, withoutSuffix(id)] as const),
+        ),
+      };
+    });
   if (!feed.tripJoin)
     return resolveTripRoutes(
       bytes,

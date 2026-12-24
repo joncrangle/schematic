@@ -1044,6 +1044,33 @@
     ]
   },
   {
+    "id": "ac-transit-samtrans-sf-muni-marketst7thst",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Market St & 7th St",
+        "feedStopIds": [
+          "4169"
+        ]
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Mission St & 7th St",
+        "feedStopIds": [
+          "331418",
+          "331421"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Market St & 7th St",
+        "feedStopIds": [
+          "15650"
+        ]
+      }
+    ]
+  },
+  {
     "id": "ac-transit-samtrans-stanford-marguerite-quarryrdatpsychiatry",
     "endpoints": [
       {
@@ -1203,6 +1230,63 @@
         "agencyId": "sf-bay-ferry",
         "stationName": "Richmond",
         "stationId": "richmond"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-sf-muni-marketst4thst",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Market St & Powell St",
+        "feedStopIds": [
+          "4170"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Market St & 4th St",
+        "feedStopIds": [
+          "15643"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-sf-muni-marketstgoughst",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Market St & South Van Ness Av",
+        "feedStopIds": [
+          "4168"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Market St & Gough St",
+        "feedStopIds": [
+          "15672"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-sf-muni-marketstkearnyst",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Market St & 3rd St",
+        "feedStopIds": [
+          "4171"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Market St & Kearny St",
+        "feedStopIds": [
+          "15678"
+        ]
       }
     ]
   },
@@ -1381,6 +1465,42 @@
     ]
   },
   {
+    "id": "bart-presidio-go-sf-muni-embarcadero",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Embarcadero",
+        "stationId": "embarcadero"
+      },
+      {
+        "agencyId": "presidio-go",
+        "stationName": "Embarcadero BART",
+        "stationId": "embarcadero"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Embarcadero Station",
+        "stationId": "embarcadero"
+      }
+    ],
+    "badgeOffsets": {
+      "sf-muni": {
+        "dx": 86,
+        "dy": -28,
+        "layout": "vertical"
+      },
+      "bart": {
+        "dx": 86,
+        "dy": 56,
+        "layout": "vertical"
+      },
+      "presidio-go": {
+        "dx": 80,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "bart-samtrans-colma",
     "endpoints": [
       {
@@ -1415,39 +1535,6 @@
       "bart": {
         "dx": 70.9,
         "dy": 0
-      }
-    }
-  },
-  {
-    "id": "bart-samtrans-dalycity",
-    "endpoints": [
-      {
-        "agencyId": "bart",
-        "stationName": "Daly City",
-        "stationId": "daly-city"
-      },
-      {
-        "agencyId": "samtrans",
-        "stationName": "Daly City BART",
-        "stationId": "daly-city-bart",
-        "feedStopIds": [
-          "332014",
-          "332019",
-          "332021",
-          "332022",
-          "332202"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "bart": {
-        "dx": -75,
-        "dy": -44,
-        "layout": "vertical"
-      },
-      "samtrans": {
-        "dx": -55.5,
-        "dy": 28
       }
     }
   },
@@ -1565,6 +1652,50 @@
     }
   },
   {
+    "id": "bart-samtrans-sf-muni-dalycity",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Daly City",
+        "stationId": "daly-city"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Daly City BART",
+        "stationId": "daly-city-bart",
+        "feedStopIds": [
+          "332014",
+          "332019",
+          "332021",
+          "332022",
+          "332202"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Daly City BART Stop D4",
+        "feedStopIds": [
+          "14341",
+          "16485",
+          "17606",
+          "17842",
+          "17925"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -75,
+        "dy": -44,
+        "layout": "vertical"
+      },
+      "samtrans": {
+        "dx": -55.5,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "bart-samtrans-southsanfrancisco",
     "endpoints": [
       {
@@ -1597,6 +1728,239 @@
       "bart": {
         "dx": 70.9,
         "dy": 0
+      }
+    }
+  },
+  {
+    "id": "bart-sf-muni-16thstreetmission",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "16th Street / Mission",
+        "stationId": "16th-street-mission"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Mission St & 16th St",
+        "feedStopIds": [
+          "13291",
+          "13292",
+          "13293",
+          "13299",
+          "13300",
+          "13301",
+          "15548",
+          "15551",
+          "15552",
+          "15553"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bart-sf-muni-24thstreetmission",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "24th Street / Mission",
+        "stationId": "24th-street-mission"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Mission St & 24th St",
+        "feedStopIds": [
+          "13476",
+          "13477",
+          "13483",
+          "13484",
+          "13485",
+          "13486",
+          "15562",
+          "15565",
+          "15566",
+          "15567",
+          "16877",
+          "16879",
+          "17532"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bart-sf-muni-balboapark",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Balboa Park",
+        "stationId": "balboa-park"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Balboa Park",
+        "stationId": "balboa-park",
+        "feedStopIds": [
+          "14803",
+          "14805",
+          "14881",
+          "14882",
+          "15038",
+          "15040",
+          "15291",
+          "15292",
+          "15418",
+          "15781",
+          "15784",
+          "15785",
+          "15790",
+          "15791",
+          "15804",
+          "15805",
+          "16260",
+          "16262",
+          "16269",
+          "16274",
+          "16275",
+          "17164",
+          "17778",
+          "17804",
+          "18080"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -49,
+        "dy": -44,
+        "layout": "vertical"
+      },
+      "sf-muni": {
+        "dx": 56,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "bart-sf-muni-civiccenter",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Civic Center / UN Plaza",
+        "stationId": "civic-center-un-plaza"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Civic Center Station",
+        "stationId": "civic-center"
+      }
+    ],
+    "badgeOffsets": {
+      "sf-muni": {
+        "dx": -60,
+        "dy": -44,
+        "layout": "vertical"
+      },
+      "bart": {
+        "dx": -49,
+        "dy": -44,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "bart-sf-muni-glenpark",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Glen Park",
+        "stationId": "glen-park"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Glen Park",
+        "stationId": "glen-park",
+        "feedStopIds": [
+          "13695",
+          "13696",
+          "13698",
+          "13699",
+          "13704",
+          "13967",
+          "13973",
+          "14386",
+          "14387",
+          "14388",
+          "14389",
+          "14787",
+          "14788",
+          "15330",
+          "16509"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": 49,
+        "dy": 44,
+        "layout": "vertical"
+      },
+      "sf-muni": {
+        "dx": -53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "bart-sf-muni-montgomery",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Montgomery Street",
+        "stationId": "montgomery-street"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Montgomery Station",
+        "stationId": "montgomery"
+      }
+    ],
+    "badgeOffsets": {
+      "sf-muni": {
+        "dx": 60,
+        "dy": 44,
+        "layout": "vertical"
+      },
+      "bart": {
+        "dx": -49,
+        "dy": -44,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "bart-sf-muni-powell",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Powell Street",
+        "stationId": "powell-street"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Powell Station",
+        "stationId": "powell"
+      }
+    ],
+    "badgeOffsets": {
+      "sf-muni": {
+        "dx": -60,
+        "dy": -44,
+        "layout": "vertical"
+      },
+      "bart": {
+        "dx": -49,
+        "dy": -44,
+        "layout": "vertical"
       }
     }
   },
@@ -2179,6 +2543,73 @@
     ]
   },
   {
+    "id": "caltrain-flixbus-us-sf-muni-sanfrancisco",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "San Francisco",
+        "stationId": "san-francisco"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "San Francisco",
+        "stationId": "san-francisco"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "4th & King",
+        "stationId": "fourth-king",
+        "feedStopIds": [
+          "13156",
+          "13163",
+          "13164",
+          "15239",
+          "15240",
+          "16695",
+          "17166",
+          "17235",
+          "17366",
+          "17397",
+          "17405",
+          "17872",
+          "17879",
+          "17957",
+          "18109",
+          "18110"
+        ]
+      }
+    ],
+    "excludedPairs": [
+      {
+        "left": {
+          "agencyId": "caltrain",
+          "stationName": "San Francisco",
+          "stationId": "san-francisco"
+        },
+        "right": {
+          "agencyId": "flixbus-us",
+          "stationName": "San Francisco",
+          "stationId": "san-francisco"
+        }
+      }
+    ],
+    "badgeOffsets": {
+      "sf-muni": {
+        "dx": 71,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "caltrain": {
+        "dx": 0,
+        "dy": -36
+      },
+      "flixbus-us": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "caltrain-monterey-salinas-transit-gilroy",
     "endpoints": [
       {
@@ -2202,26 +2633,6 @@
         "dy": -28
       }
     }
-  },
-  {
-    "id": "caltrain-samtrans-bayshore",
-    "endpoints": [
-      {
-        "agencyId": "caltrain",
-        "stationName": "Bayshore",
-        "stationId": "bayshore"
-      },
-      {
-        "agencyId": "samtrans",
-        "stationName": "Bayshore Blvd & Visitation Ave",
-        "feedStopIds": [
-          "331537",
-          "331538",
-          "331545",
-          "331546"
-        ]
-      }
-    ]
   },
   {
     "id": "caltrain-samtrans-belmont",
@@ -2525,6 +2936,51 @@
     ]
   },
   {
+    "id": "caltrain-samtrans-sf-muni-bayshore",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Bayshore",
+        "stationId": "bayshore"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Bayshore Blvd & Sunnydale Ave",
+        "feedStopIds": [
+          "331537",
+          "331546"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Bayshore & Sunnydale",
+        "stationId": "sunnydale",
+        "feedStopIds": [
+          "13783",
+          "13793",
+          "16569",
+          "16847",
+          "17297",
+          "17329",
+          "17396",
+          "17398",
+          "17520",
+          "18040"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "caltrain": {
+        "dx": -42.5,
+        "dy": -28
+      },
+      "sf-muni": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "caltrain-samtrans-southsanfrancisco",
     "endpoints": [
       {
@@ -2538,6 +2994,30 @@
         "feedStopIds": [
           "334006",
           "334636"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caltrain-sf-muni-22ndstreet",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "22nd Street",
+        "stationId": "22nd-street"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "22nd St Caltrain Station/Iowa",
+        "feedStopIds": [
+          "13435",
+          "13436",
+          "13437",
+          "13439",
+          "17523",
+          "17527",
+          "17849",
+          "18046"
         ]
       }
     ]
@@ -6405,29 +6885,180 @@
     ]
   },
   {
-    "id": "presidio-go-soltrans-embarcaderobart",
+    "id": "presidio-go-sf-muni-25thave",
     "endpoints": [
       {
         "agencyId": "presidio-go",
-        "stationName": "Embarcadero BART",
-        "stationId": "embarcadero"
+        "stationName": "25th Ave",
+        "stationId": "twenty-fifth"
       },
       {
-        "agencyId": "soltrans",
-        "stationName": "SF Ferry Building",
-        "stationId": "sf-ferry-building"
+        "agencyId": "sf-muni",
+        "stationName": "Lincoln Blvd & Bowley St",
+        "feedStopIds": [
+          "13023",
+          "13497",
+          "13498",
+          "13705",
+          "15263"
+        ]
       }
-    ],
-    "badgeOffsets": {
-      "soltrans": {
-        "dx": -80.45,
-        "dy": 0
+    ]
+  },
+  {
+    "id": "presidio-go-sf-muni-bakerbeach",
+    "endpoints": [
+      {
+        "agencyId": "presidio-go",
+        "stationName": "Baker Beach",
+        "stationId": "baker-beach"
       },
-      "presidio-go": {
-        "dx": 68.9,
-        "dy": -28
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Lincoln Blvd & Pershing Dr",
+        "feedStopIds": [
+          "13706",
+          "15269"
+        ]
       }
-    }
+    ]
+  },
+  {
+    "id": "presidio-go-sf-muni-lettermandigitalartscenter-000554669bf6",
+    "endpoints": [
+      {
+        "agencyId": "presidio-go",
+        "stationName": "Letterman Digital Arts Center",
+        "stationId": "letterman"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "One Letterman",
+        "feedStopIds": [
+          "15293",
+          "15294",
+          "16104",
+          "16106",
+          "16107",
+          "17149",
+          "17783"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "presidio-go-sf-muni-lettermandigitalartscenter-f28fcbaf16b2",
+    "endpoints": [
+      {
+        "agencyId": "presidio-go",
+        "stationName": "Letterman Digital Arts Center",
+        "stationId": "letterman"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Lyon St & Union St",
+        "feedStopIds": [
+          "18012"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "presidio-go-sf-muni-lombardgate",
+    "endpoints": [
+      {
+        "agencyId": "presidio-go",
+        "stationName": "Lombard Gate",
+        "stationId": "lombard-gate"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Lombard St & Lyon St",
+        "feedStopIds": [
+          "13024",
+          "15282",
+          "15283",
+          "15331",
+          "16181",
+          "16182",
+          "16745",
+          "16746",
+          "17028"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "presidio-go-sf-muni-presidiotransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "presidio-go",
+        "stationName": "Presidio Transit Center",
+        "stationId": "transit-center",
+        "feedStopIds": [
+          "31734",
+          "31925",
+          "31986"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Lincoln Blvd & Girard Rd",
+        "feedStopIds": [
+          "15020",
+          "17027",
+          "17383"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "presidio-go-sf-muni-vannessunion-3d30c891d9ba",
+    "endpoints": [
+      {
+        "agencyId": "presidio-go",
+        "stationName": "Van Ness & Union",
+        "stationId": "van-ness"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Van Ness Ave & Union St",
+        "feedStopIds": [
+          "15983",
+          "16003",
+          "16004",
+          "16766",
+          "16767",
+          "16779",
+          "16780",
+          "18095",
+          "18096",
+          "18098"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "presidio-go-sf-muni-vannessunion-d11053e29174",
+    "endpoints": [
+      {
+        "agencyId": "presidio-go",
+        "stationName": "Van Ness & Union",
+        "stationId": "van-ness"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Van Ness Ave & Union St",
+        "feedStopIds": [
+          "15991",
+          "16756",
+          "16757",
+          "16786",
+          "16787",
+          "18097"
+        ]
+      }
+    ]
   },
   {
     "id": "redding-area-bus-authority-tehama-trax-andersonwalmart",
@@ -6618,6 +7249,127 @@
         "stationName": "Lincoln Park & Ride Lot",
         "feedStopIds": [
           "225710"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "samtrans-sf-muni-19thavewinstondr",
+    "endpoints": [
+      {
+        "agencyId": "samtrans",
+        "stationName": "19th Ave & Winston Dr",
+        "stationId": "sf-state"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Stonestown",
+        "stationId": "stonestown",
+        "feedStopIds": [
+          "13352",
+          "13402",
+          "13403",
+          "13408",
+          "13409",
+          "13797",
+          "13798",
+          "16950",
+          "16951",
+          "17211",
+          "17448",
+          "17449",
+          "18175"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sf-muni": {
+        "dx": -68.9,
+        "dy": -28
+      },
+      "samtrans": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "samtrans-sf-muni-brunswicktempleton",
+    "endpoints": [
+      {
+        "agencyId": "samtrans",
+        "stationName": "Brunswick & Templeton",
+        "stationId": "brunswick-templeton"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Mission St & Sickles Ave",
+        "feedStopIds": [
+          "15574",
+          "15585",
+          "15600",
+          "15619"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "samtrans-sf-muni-marketst3rdst",
+    "endpoints": [
+      {
+        "agencyId": "samtrans",
+        "stationName": "Mission St & 3rd St",
+        "feedStopIds": [
+          "331070",
+          "331071"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Market St & 3rd St",
+        "feedStopIds": [
+          "15640"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "samtrans-sf-muni-marketst9thst",
+    "endpoints": [
+      {
+        "agencyId": "samtrans",
+        "stationName": "Mission St & 9th St",
+        "feedStopIds": [
+          "331416",
+          "331422",
+          "331609"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Market St & 9th St",
+        "feedStopIds": [
+          "15652"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "samtrans-sf-muni-marketsttaylorst",
+    "endpoints": [
+      {
+        "agencyId": "samtrans",
+        "stationName": "Mission St & 5th St",
+        "feedStopIds": [
+          "331419",
+          "331420"
+        ]
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Market St & Taylor St",
+        "feedStopIds": [
+          "15695"
         ]
       }
     ]
@@ -7253,7 +8005,7 @@
     ]
   },
   {
-    "id": "sf-bay-ferry-soltrans-ferrybuilding",
+    "id": "sf-bay-ferry-sf-muni-soltrans-ferrybuilding",
     "endpoints": [
       {
         "agencyId": "sf-bay-ferry",
@@ -7261,20 +8013,40 @@
         "stationId": "downtown-sf"
       },
       {
+        "agencyId": "sf-muni",
+        "stationName": "Ferry Building",
+        "stationId": "ferry-building"
+      },
+      {
         "agencyId": "soltrans",
         "stationName": "SF Ferry Building",
         "stationId": "sf-ferry-building"
+      },
+      {
+        "agencyId": "presidio-go",
+        "stationName": "Embarcadero BART",
+        "stationId": "embarcadero"
       }
     ],
     "badgeOffsets": {
       "sf-bay-ferry": {
-        "dx": -75,
-        "dy": -44,
+        "dx": -86,
+        "dy": -68,
         "layout": "vertical"
       },
       "soltrans": {
-        "dx": 73.3,
+        "dx": 162.13,
         "dy": 0
+      },
+      "presidio-go": {
+        "dx": -73,
+        "dy": 48,
+        "layout": "vertical"
+      },
+      "sf-muni": {
+        "dx": -80,
+        "dy": -28,
+        "layout": "vertical"
       }
     }
   },

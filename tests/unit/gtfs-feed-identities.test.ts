@@ -1,6 +1,7 @@
-import { expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { gtfsZip } from "../helpers/gtfsArchive";
 import { deriveGtfsProjectionConfig } from "~/infrastructure/gtfs/config";
+import { compileGtfsSchedules } from "~/infrastructure/gtfs/schedules/compile";
 import { projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 
 import { decodeGtfsRealtimeSync } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
@@ -56,6 +57,54 @@ it("strips the MAI board prefix for every two-digit year without changing calend
     expect(transform("service_id", prefix + "DIM")).toBe(prefix + "DIM");
     expect(transform("stop_code", prefix + "123")).toBe(prefix + "123");
   }
+});
+
+describe("trips that differ only by a calendar suffix", () => {
+  const archive = gtfsZip({
+    "agency.txt": "agency_id,agency_name,agency_timezone\na,Sample,America/Toronto\n",
+    "routes.txt": "route_id,route_short_name,route_type\n7,7,3\n",
+    "calendar.txt":
+      "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\n" +
+      "wk,1,1,1,1,1,0,0,20260601,20260630\nsat,0,0,0,0,0,1,0,20260601,20260630\n",
+    "trips.txt":
+      "route_id,service_id,trip_id,trip_headsign,direction_id,shape_id\n" +
+      "7,wk,101,Pier,0,s1\n7,sat,101_M11,Pier,0,s1\n" +
+      "7,wk,202,Pier,0,s1\n7,sat,202_M11,Depot,0,s1\n",
+    "stops.txt": "stop_id,stop_name,stop_lat,stop_lon\na,A,45,-73\nb,B,45.01,-73\nc,C,45.02,-73\n",
+    "stop_times.txt":
+      "trip_id,stop_id,stop_sequence,arrival_time,departure_time\n" +
+      "101,a,1,08:00:00,08:00:00\n101,b,2,08:10:00,08:10:00\n" +
+      "101_M11,a,1,09:00:00,09:00:00\n101_M11,b,2,09:10:00,09:10:00\n" +
+      "202,a,1,10:00:00,10:00:00\n202,b,2,10:10:00,10:10:00\n" +
+      "202_M11,a,1,11:00:00,11:00:00\n202_M11,c,2,11:10:00,11:10:00\n",
+    "shapes.txt":
+      "shape_id,shape_pt_lat,shape_pt_lon,shape_pt_sequence\ns1,45,-73,1\ns1,45.02,-73,2\n",
+  });
+  const config = deriveGtfsProjectionConfig(
+    { id: "sample", modes: ["bus"] },
+    { feeds: [{ url: "https://sample.test/s.zip", stripTripIdSuffixPattern: "_M\\d+$" }] },
+  );
+
+  it("shares the facts variants agree on and leaves out the ones they don't", async () => {
+    const topology = await projectGtfsTopology([archive], config);
+    const ids = (table: string) =>
+      (topology[table] ?? []).flatMap((row) => JSON.parse(String(row.trip_ids)) as string[]);
+    expect(ids("route_direction_trips")).toEqual(["101", "202"]);
+    expect(ids("route_trip_terminals")).toEqual(["101"]);
+    expect(ids("route_trip_headsigns")).toEqual(["101"]);
+  });
+
+  it("keeps each variant's own service day and times in the timetable", async () => {
+    const compiled = await compileGtfsSchedules([archive], config.feedIdentities, config);
+    const route = compiled.get("7");
+    const service = (id: string) => {
+      const [variant] = route?.trips[id] ?? [];
+      return [route?.services[variant?.service ?? ""]?.days, variant?.calls[0]?.[3]];
+    };
+    expect(Object.keys(route?.trips ?? {}).sort()).toEqual(["101", "101_M11", "202", "202_M11"]);
+    expect(service("101")).toEqual(["1111100", 8 * 3600]);
+    expect(service("101_M11")).toEqual(["0000010", 9 * 3600]);
+  });
 });
 
 it("fails the seed when two platforms rewrite to one stop id", async () => {
