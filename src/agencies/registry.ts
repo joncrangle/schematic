@@ -14,7 +14,6 @@ import {
   type EffectiveAgencySnapshot,
   type ResolveEffectiveAgencyInput,
 } from "~/domain/location/EffectiveAgency";
-export { interchanges } from "./interchanges";
 export type { InterchangeHub, InterchangeEndpoint } from "~/domain/map/Interchange";
 
 interface RegistryEntry {

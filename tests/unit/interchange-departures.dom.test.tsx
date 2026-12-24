@@ -40,7 +40,7 @@ afterEach(() => {
 
 it("rejects unregistered interchange target interchange:unknown without looking up arbitrary feed stops", async () => {
   const getFeedStations = vi.fn(async () => []);
-  const getter = createStationDeparturesGetter(interchanges, async () => [], getFeedStations);
+  const getter = createStationDeparturesGetter(() => interchanges, async () => [], getFeedStations);
   const response = await handleDeparturesGet("regional", "interchange:unknown", getter);
   expect(response.status).toBe(404);
   expect(getFeedStations).not.toHaveBeenCalled();
@@ -90,7 +90,7 @@ it("combines overlapping boarding stops once and replaces the same station's can
   const getFeedStations = vi.fn(
     async (_input: Parameters<typeof fetchFeedStationDepartures>[0]) => [],
   );
-  const getter = createStationDeparturesGetter(dataset, getStations, getFeedStations, () => true);
+  const getter = createStationDeparturesGetter(() => dataset, getStations, getFeedStations, () => true);
   for (const section of sections) await getter(section);
   expect(getStations).toHaveBeenCalledExactlyOnceWith({
     agencyId: "regional",
