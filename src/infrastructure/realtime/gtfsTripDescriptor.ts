@@ -196,9 +196,7 @@ export function resolveTripRoutes(
         [4, 1],
       ],
       idNamespace,
-      everyTrip
-        ? undefined
-        : (descriptor) => scanTripDescriptor(descriptor).modified,
+      everyTrip ? undefined : (descriptor) => scanTripDescriptor(descriptor).modified,
     );
     const ids = new Set<string>();
     for (const descriptor of descriptors) {
@@ -223,7 +221,10 @@ export function resolveTripRoutes(
           Effect.map(
             (routes) =>
               new Map(
-                [...routes].map(([id, route]) => [id, { ...route, replacesFeedRoute: true as const }]),
+                [...routes].map(([id, route]) => [
+                  id,
+                  { ...route, replacesFeedRoute: true as const },
+                ]),
               ),
           ),
         );
