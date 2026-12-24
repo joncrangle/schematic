@@ -177,6 +177,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "There will be no service on New Years Day, January 1, 2027.",
+        "url": "https://www.gpmetro.org/route_alert/holiday-service-new-years-day/"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": [
       "1",

@@ -144,6 +144,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day Friday, January 1 No Service",
+        "url": "https://www.bctransit.com/quesnel/schedules-and-maps/holiday/"
+      }
+    ],
     "datedSentencesTimezone": "America/Vancouver",
     "lineIds": ["1-QUE", "2-QUE", "3-QUE"],
     "rules": [

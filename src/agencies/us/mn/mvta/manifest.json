@@ -189,6 +189,29 @@
           "480",
           "490"
         ]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "On Friday, January 1, only Route 436 and Route 495 will operate.",
+        "url": "https://www.mvta.com/news-items/reduced-service-planned-during-upcoming-holiday-weeks/",
+        "routeIds": [
+          "420",
+          "425",
+          "429",
+          "440",
+          "442",
+          "444",
+          "445",
+          "446",
+          "447",
+          "460",
+          "465",
+          "470",
+          "475",
+          "477",
+          "480",
+          "490"
+        ]
       }
     ],
     "lineIds": [

@@ -100,6 +100,11 @@
         "date": "2026-12-25",
         "text": "Christmas Day Friday, December 25 No service No buses run.",
         "url": "https://niagaratransit.ca/holiday-service-hours/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day Friday, January 1, 2027 No service No buses run.",
+        "url": "https://niagaratransit.ca/holiday-service-hours/"
       }
     ],
     "lineIds": [

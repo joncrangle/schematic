@@ -121,6 +121,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day Friday, January 1 No Service",
+        "url": "https://www.bctransit.com/williams-lake/schedules-and-maps/holiday/"
+      },
+      {
+        "date": "2027-01-02",
+        "text": "Wrestling Day Saturday, January 2 No Service",
+        "url": "https://www.bctransit.com/williams-lake/schedules-and-maps/holiday/"
+      }
+    ],
     "lineIds": ["1-WIL", "2-WIL", "3-WIL", "4-WIL"],
     "rules": [
       {

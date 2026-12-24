@@ -87,6 +87,35 @@
         "date": "2026-12-25",
         "text": "U1 Weyburn Monday through Friday (excluding holidays) … U2 Wilshire Monday through Friday (excluding holidays) … The U4 University Apartments service operates Monday through Friday except on the following holidays: … Winter Break, December 24–January 1 … U5 Evening/SafeRide Loop Monday to Friday (excluding holidays and summer)",
         "url": "https://transportation.ucla.edu/getting-around-campus/bruinbus"
+      },
+      {
+        "date": "2026-12-28",
+        "text": "The U4 University Apartments service operates Monday through Friday except on the following holidays: … Winter Break, December 24–January 1",
+        "url": "https://transportation.ucla.edu/getting-around-campus/bruinbus",
+        "routeIds": ["e24126d6-fbad-46b1-a498-75026e763636"]
+      },
+      {
+        "date": "2026-12-29",
+        "text": "The U4 University Apartments service operates Monday through Friday except on the following holidays: … Winter Break, December 24–January 1",
+        "url": "https://transportation.ucla.edu/getting-around-campus/bruinbus",
+        "routeIds": ["e24126d6-fbad-46b1-a498-75026e763636"]
+      },
+      {
+        "date": "2026-12-30",
+        "text": "The U4 University Apartments service operates Monday through Friday except on the following holidays: … Winter Break, December 24–January 1",
+        "url": "https://transportation.ucla.edu/getting-around-campus/bruinbus",
+        "routeIds": ["e24126d6-fbad-46b1-a498-75026e763636"]
+      },
+      {
+        "date": "2026-12-31",
+        "text": "The U4 University Apartments service operates Monday through Friday except on the following holidays: … Winter Break, December 24–January 1",
+        "url": "https://transportation.ucla.edu/getting-around-campus/bruinbus",
+        "routeIds": ["e24126d6-fbad-46b1-a498-75026e763636"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "U1 Weyburn Monday through Friday (excluding holidays) … U2 Wilshire Monday through Friday (excluding holidays) … The U4 University Apartments service operates Monday through Friday except on the following holidays: … Winter Break, December 24–January 1 … U5 Evening/SafeRide Loop Monday to Friday (excluding holidays and summer)",
+        "url": "https://transportation.ucla.edu/getting-around-campus/bruinbus"
       }
     ],
     "titleDateTimezone": "America/Los_Angeles",

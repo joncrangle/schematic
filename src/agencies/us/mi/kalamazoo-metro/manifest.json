@@ -113,6 +113,11 @@
         "date": "2026-12-25",
         "text": "no Metro buses or vans will be providing services on the following dates: Christmas Day | December 25",
         "url": "https://www.kmetro.com/plan-your-trip/service-hours"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "no Metro buses or vans will be providing services on the following dates: New Years Day | January 1",
+        "url": "https://www.kmetro.com/plan-your-trip/service-hours"
       }
     ],
     "lineIds": ["1", "2", "9", "11", "12", "13", "14", "16"],

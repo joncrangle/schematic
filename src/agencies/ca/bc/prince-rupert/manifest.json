@@ -155,6 +155,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day Friday, January 1 No Service",
+        "url": "https://www.bctransit.com/prince-rupert/schedules-and-maps/holiday/"
+      }
+    ],
     "datedSentencesTimezone": "America/Vancouver",
     "lineIds": ["51-PRR", "52-PRR", "53-PRR", "54-PRR", "57-PRR", "60-PRR"],
     "rules": [
