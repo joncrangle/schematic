@@ -1,0 +1,598 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "10",
+      "name": "10 Dracut/Tyngsboro",
+      "color": "#5151FE",
+      "points": [
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 320
+        },
+        {
+          "x": 460,
+          "y": 180
+        },
+        {
+          "x": 300,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 Belvidere",
+      "color": "#9A6FCE",
+      "points": [
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 860,
+          "y": 260
+        },
+        {
+          "x": 940,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Westford Street/Drum Hill",
+      "color": "#BC2026",
+      "points": [
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 200,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "15 Chelmsford/Westford via Rte. 129/110",
+      "color": "#8DC642",
+      "points": [
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 500,
+          "y": 520
+        },
+        {
+          "x": 180,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "14 Burlington Mall/Lahey Clinic",
+      "color": "#993E9B",
+      "points": [
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 760
+        },
+        {
+          "x": 700,
+          "y": 860
+        },
+        {
+          "x": 900,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 South Lowell",
+      "color": "#EB73AC",
+      "points": [
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 720,
+          "y": 540
+        },
+        {
+          "x": 720,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12 Tewksbury via Rte. 38/Wilmington Train Station",
+      "color": "#FBB03B",
+      "points": [
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 940,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "21 Wilmington Train Station/Burlington Mall",
+      "color": "#000000",
+      "points": [
+        {
+          "x": 940,
+          "y": 660
+        },
+        {
+          "x": 940,
+          "y": 720
+        },
+        {
+          "x": 800,
+          "y": 860
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "kennedy-center",
+      "name": "Kennedy Center",
+      "x": 600,
+      "y": 420,
+      "lines": ["10", "2", "5", "15", "14", "3", "12"],
+      "label": {
+        "x": 572,
+        "y": 385,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tyngsboro",
+      "name": "Tyngsboro & Locust",
+      "x": 500,
+      "y": 220,
+      "lines": ["10"],
+      "label": {
+        "x": 524,
+        "y": 210,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ayottes-market",
+      "name": "Ayotte's Market, Hudson",
+      "x": 300,
+      "y": 180,
+      "lines": ["10"],
+      "label": {
+        "x": 300,
+        "y": 148,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "river-trull",
+      "name": "River & Trull",
+      "x": 940,
+      "y": 260,
+      "lines": ["2"],
+      "label": {
+        "x": 940,
+        "y": 228,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "drum-hill",
+      "name": "Walmart Drum Hill",
+      "x": 200,
+      "y": 420,
+      "lines": ["5"],
+      "label": {
+        "x": 200,
+        "y": 388,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "chelmsford-center",
+      "name": "Chelmsford Center",
+      "x": 380,
+      "y": 520,
+      "lines": ["15"],
+      "label": {
+        "x": 380,
+        "y": 556,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nashoba-tech",
+      "name": "Nashoba Tech",
+      "x": 280,
+      "y": 520,
+      "lines": ["15"],
+      "label": {
+        "x": 280,
+        "y": 488,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ibm-westford",
+      "name": "IBM, Westford",
+      "x": 180,
+      "y": 520,
+      "lines": ["15"],
+      "label": {
+        "x": 180,
+        "y": 556,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-billerica",
+      "name": "North Billerica Commuter Rail",
+      "x": 720,
+      "y": 660,
+      "lines": ["3"],
+      "label": {
+        "x": 694,
+        "y": 664,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tewksbury-town-hall",
+      "name": "Tewksbury Town Hall",
+      "x": 820,
+      "y": 540,
+      "lines": ["12"],
+      "label": {
+        "x": 844,
+        "y": 530,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wilmington",
+      "name": "Wilmington Commuter Rail",
+      "x": 940,
+      "y": 660,
+      "lines": ["12", "21"],
+      "label": {
+        "x": 966,
+        "y": 664,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "burlington-mall",
+      "name": "Burlington Mall",
+      "x": 800,
+      "y": 860,
+      "lines": ["14", "21"],
+      "label": {
+        "x": 800,
+        "y": 896,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lahey-clinic",
+      "name": "Lahey Clinic",
+      "x": 900,
+      "y": 860,
+      "lines": ["14"],
+      "label": {
+        "x": 926,
+        "y": 864,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "10": ["kennedy-center", "tyngsboro", "ayottes-market"],
+    "2": ["kennedy-center", "river-trull"],
+    "5": ["kennedy-center", "drum-hill"],
+    "15": ["kennedy-center", "chelmsford-center", "nashoba-tech", "ibm-westford"],
+    "14": ["kennedy-center", "burlington-mall", "lahey-clinic"],
+    "3": ["kennedy-center", "north-billerica"],
+    "12": ["kennedy-center", "tewksbury-town-hall", "wilmington"],
+    "21": ["wilmington", "burlington-mall"]
+  },
+  "stationAliases": {
+    "id:1:939": "kennedy-center",
+    "id:1:259": "tyngsboro",
+    "id:1:640": "ayottes-market",
+    "id:1:928": "river-trull",
+    "id:1:710": "drum-hill",
+    "id:1:354": "chelmsford-center",
+    "id:1:14": "nashoba-tech",
+    "id:1:372": "ibm-westford",
+    "North Bill T.S.": "north-billerica",
+    "id:1:1015": "north-billerica",
+    "id:1:832": "north-billerica",
+    "id:1:947": "tewksbury-town-hall",
+    "Wilmington Tr.S.": "wilmington",
+    "id:1:918": "wilmington",
+    "id:1:694": "burlington-mall",
+    "id:1:759": "lahey-clinic"
+  },
+  "badges": [
+    {
+      "line": "10",
+      "num": "10",
+      "x": 390,
+      "y": 150,
+      "color": "#5151FE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 840,
+      "y": 250,
+      "color": "#9A6FCE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 400,
+      "y": 390,
+      "color": "#BC2026",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 450,
+      "y": 488,
+      "color": "#8DC642",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 570,
+      "y": 740,
+      "color": "#993E9B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 755,
+      "y": 600,
+      "color": "#EB73AC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 910,
+      "y": 590,
+      "color": "#FBB03B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 905,
+      "y": 800,
+      "color": "#000000",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1140,
+      "minY": 100,
+      "maxY": 940
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -71.468,
+    "refLonEast": -71.174,
+    "refXWest": 180,
+    "refXEast": 940,
+    "refLatNorth": 42.7,
+    "refLatSouth": 42.485,
+    "refYNorth": 180,
+    "refYSouth": 860
+  },
+  "stationIndex": [
+    {
+      "id": "1:640",
+      "schematicId": "ayottes-market",
+      "name": "Ayotte's Market, Hudson",
+      "lat": 42.699281,
+      "lon": -71.419706,
+      "lines": ["10"],
+      "platformIds": ["0:640"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "1:694",
+      "schematicId": "burlington-mall",
+      "name": "Burlington Mall",
+      "lat": 42.480542,
+      "lon": -71.21259,
+      "lines": ["14", "21"],
+      "platformIds": ["0:694"],
+      "departureRouteIds": ["14", "21"]
+    },
+    {
+      "id": "1:354",
+      "schematicId": "chelmsford-center",
+      "name": "Chelmsford Center",
+      "lat": 42.5982566,
+      "lon": -71.3469374,
+      "lines": ["15"],
+      "platformIds": ["0:354"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "1:372",
+      "schematicId": "ibm-westford",
+      "name": "IBM, Westford",
+      "lat": 42.5496475,
+      "lon": -71.467964,
+      "lines": ["15"],
+      "platformIds": ["0:372"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "1:939",
+      "schematicId": "kennedy-center",
+      "name": "Kennedy Center",
+      "lat": 42.63634,
+      "lon": -71.31445,
+      "lines": ["10", "12", "14", "15", "2", "3", "5"],
+      "platformIds": ["0:939"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "2",
+        "20",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "1:759",
+      "schematicId": "lahey-clinic",
+      "name": "Lahey Clinic",
+      "lat": 42.4851222,
+      "lon": -71.2044851,
+      "lines": ["14"],
+      "platformIds": ["0:759"],
+      "departureRouteIds": ["14", "21"]
+    },
+    {
+      "id": "nashoba-tech",
+      "schematicId": "nashoba-tech",
+      "name": "Nashoba Tech",
+      "lat": 42.5718166,
+      "lon": -71.4097502,
+      "lines": ["15"],
+      "platformIds": ["0:12", "0:14"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "north-billerica",
+      "schematicId": "north-billerica",
+      "name": "North Billerica Commuter Rail",
+      "lat": 42.5934182,
+      "lon": -71.2797624,
+      "lines": ["3"],
+      "platformIds": ["0:1015", "0:832"],
+      "departureRouteIds": ["13", "3"]
+    },
+    {
+      "id": "1:928",
+      "schematicId": "river-trull",
+      "name": "River & Trull",
+      "lat": 42.6538399,
+      "lon": -71.2773025,
+      "lines": ["2"],
+      "platformIds": ["0:928"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "1:947",
+      "schematicId": "tewksbury-town-hall",
+      "name": "Tewksbury Town Hall",
+      "lat": 42.612103,
+      "lon": -71.233593,
+      "lines": ["12"],
+      "platformIds": ["0:947"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "tyngsboro",
+      "schematicId": "tyngsboro",
+      "name": "Tyngsboro & Locust",
+      "lat": 42.6802406,
+      "lon": -71.3753975,
+      "lines": ["10"],
+      "platformIds": ["0:259", "0:884"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "1:710",
+      "schematicId": "drum-hill",
+      "name": "Walmart Drum Hill",
+      "lat": 42.623133,
+      "lon": -71.3611808,
+      "lines": ["5"],
+      "platformIds": ["0:710"],
+      "departureRouteIds": ["16", "17", "5"]
+    },
+    {
+      "id": "1:918",
+      "schematicId": "wilmington",
+      "name": "Wilmington Commuter Rail",
+      "lat": 42.5469395,
+      "lon": -71.1743894,
+      "lines": ["12", "21"],
+      "platformIds": ["0:918"],
+      "departureRouteIds": ["12", "21"]
+    }
+  ]
+}

@@ -1,6 +1,14 @@
 {
   "boardingIdentityAgencyIds": ["mbta"],
-  "hubs": [],
+  "hubs": [
+    {
+      "id": "lrta-mbta-lowell",
+      "endpoints": [
+        { "agencyId": "lrta", "stationId": "kennedy-center", "stationName": "Kennedy Center" },
+        { "agencyId": "mbta", "stationId": "lowell", "stationName": "Lowell" }
+      ]
+    }
+  ],
   "exclusions": [
     {
       "left": { "agencyId": "mbta", "stationId": "lowell", "stationName": "Lowell" },
