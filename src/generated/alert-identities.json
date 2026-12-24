@@ -4805,6 +4805,17 @@
       },
       "tripBuckets": 1
     },
+    "sioux-city-transit": {
+      "sourceHash": "073099a646da81550408d65d20d4657343f01a4bc9d6a5a15f0c0afe6b1c46a4",
+      "generation": "56a52e28cfff9f74df47fd84b17e85d4e20c5330a5615ff4dce0ced9bbd2723a",
+      "trips": {
+        "0": {
+          "hash": "c323e14cdf07a86948f0b66f7084c7e56daf0f2d9e19c8feec097b714af30562",
+          "bytes": 3353
+        }
+      },
+      "tripBuckets": 1
+    },
     "slo-rta": {
       "sourceHash": "ce01df5805b8ec21588fc20cd2c2f5ed647a066a28e107b76e00ec634d9ccc1e",
       "generation": "406c18c2dfbfaa7b8fcd6e50e56ffc17a4fe5b0576dbd0367e5f8b3b6cf548bb",
