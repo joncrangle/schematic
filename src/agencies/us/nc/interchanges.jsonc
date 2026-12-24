@@ -1047,6 +1047,38 @@
     ]
   },
   {
+    "id": "gotriangle-link-transit-burlington-orange-county-transit-mebaneparkride",
+    "endpoints": [
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Mebane Cone Health Park-and-Ride",
+        "feedStopIds": [
+          "11838"
+        ]
+      },
+      {
+        "agencyId": "link-transit-burlington",
+        "stationName": "Mebane Park & Ride",
+        "stationId": "mebane-park-ride"
+      },
+      {
+        "agencyId": "orange-county-transit",
+        "stationName": "Mebane Cone Health Park & Ride",
+        "stationId": "mebane-pr"
+      }
+    ],
+    "badgeOffsets": {
+      "link-transit-burlington": {
+        "dx": 0,
+        "dy": -28
+      },
+      "orange-county-transit": {
+        "dx": 95.85,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "gotriangle-orange-county-transit-churtonstpolice",
     "endpoints": [
       {
@@ -1145,23 +1177,6 @@
         "agencyId": "orange-county-transit",
         "stationName": "Mebane City Hall",
         "stationId": "mebane-city-hall"
-      }
-    ]
-  },
-  {
-    "id": "gotriangle-orange-county-transit-mebaneconehealthparkride",
-    "endpoints": [
-      {
-        "agencyId": "gotriangle",
-        "stationName": "Mebane Cone Health Park-and-Ride",
-        "feedStopIds": [
-          "11838"
-        ]
-      },
-      {
-        "agencyId": "orange-county-transit",
-        "stationName": "Mebane Cone Health Park & Ride",
-        "stationId": "mebane-pr"
       }
     ]
   },

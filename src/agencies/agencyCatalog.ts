@@ -1079,6 +1079,8 @@ import youngstownWrtaManifestRaw from "./us/oh/youngstown-wrta/manifest.json";
 import youngstownWrtaSchematicRaw from "./us/oh/youngstown-wrta/schematic.json";
 import townAndCountryTransitManifestRaw from "./us/pa/town-and-country-transit/manifest.json";
 import townAndCountryTransitSchematicRaw from "./us/pa/town-and-country-transit/schematic.json";
+import linkTransitBurlingtonManifestRaw from "./us/nc/link-transit-burlington/manifest.json";
+import linkTransitBurlingtonSchematicRaw from "./us/nc/link-transit-burlington/schematic.json";
 import theWaveMobileManifestRaw from "./us/al/the-wave-mobile/manifest.json";
 import theWaveMobileSchematicRaw from "./us/al/the-wave-mobile/schematic.json";
 
@@ -1655,4 +1657,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(youngstownWrtaManifestRaw, youngstownWrtaSchematicRaw),
   lazyDefinition(townAndCountryTransitManifestRaw, townAndCountryTransitSchematicRaw),
   lazyDefinition(theWaveMobileManifestRaw, theWaveMobileSchematicRaw),
+  lazyDefinition(linkTransitBurlingtonManifestRaw, linkTransitBurlingtonSchematicRaw),
 ];
