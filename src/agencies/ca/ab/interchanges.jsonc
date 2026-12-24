@@ -778,5 +778,30 @@
         "dy": 28
       }
     }
+  },
+  {
+    "id": "jasper-transit-via-thehub",
+    "endpoints": [
+      {
+        "agencyId": "jasper-transit",
+        "stationName": "The Hub",
+        "stationId": "the-hub"
+      },
+      {
+        "agencyId": "via",
+        "stationName": "Jasper",
+        "stationId": "jasper"
+      }
+    ],
+    "badgeOffsets": {
+      "jasper-transit": {
+        "dx": -51.65,
+        "dy": 28
+      },
+      "via": {
+        "dx": 63.2,
+        "dy": 28
+      }
+    }
   }
 ]
