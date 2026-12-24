@@ -868,8 +868,27 @@ before its day is over, even when the notice disappears or every source fails, s
 an agency that has only failed reads is still evaluated. The row also keeps, in
 `merged_alert_ids`, each closed day stated right after its own
 (`stated-closure#date-<date>`), so an unread page at midnight cannot end a run of
-closed days early. After the last of them the rider gets one all-clear, which says
-delays may remain when the read is partial.
+closed days early. After the last of them the rider gets one all-clear.
+
+The end of a closed day doesn't prove that service resumed, as the next day may have
+none. So this all-clear, also sent for a recorded closure of some routes, depends on
+the published timetable of the rider's line or route. A row for the whole agency counts
+every line, route and station the rider follows here, and one that runs is enough:
+
+| Timetable                                       | All-clear                                               |
+| ----------------------------------------------- | ------------------------------------------------------- |
+| Runs today                                      | Service resumed, or delays may remain on a partial read |
+| Doesn't run today, may within 3 days of closing | Waits for a day it runs                                 |
+| Doesn't run within 3 days of closing            | None; the row closes silently                           |
+| None published, or it doesn't cover today       | At once: the closure is over, check the schedule        |
+| Published, but can't be read                    | Tries each run, then says that on the third day         |
+
+`routeDays` reads the files under `public/generated/gtfs-schedules/`, which only some
+agencies have, and only while such an all-clear is due. It costs no D1 query, at most
+four asset reads per run, and none once an isolate holds them. A waiting row never
+holds back a new push. A warning `AlertEvaluator: service days not read` marks a failed
+read. An agency whose sources are all complete and that records no closures has no
+closed-day rows: its closures end as ordinary disruptions do.
 
 A notice corrected before its day pushes nothing. One withdrawn during its day sends
 nothing either: a removed page does not prove that service resumed, so the rider

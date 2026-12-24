@@ -21,6 +21,9 @@ export const recordedClosureIdentity = (date: string, routeIds?: readonly string
   value: [date, ...(routeIds ?? [])].join(" "),
 });
 
+/** The day an identity names, ahead of any routes. */
+export const recordedClosureDate = ({ value }: { readonly value: string }) => value.slice(0, 10);
+
 /** A closure a manifest records, or a closed day read as one, whose end the clock alone proves. */
 export const isRecordedClosure = (alert: Pick<GenericAlert, "incidentIdentity">) =>
   alert.incidentIdentity?.namespace === RECORDED_CLOSURE;

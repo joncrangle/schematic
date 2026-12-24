@@ -15,10 +15,12 @@ import {
   type UiLocale,
 } from "~/domain/locale";
 import { formatLocaleMessage, getLocaleMessages } from "~/domain/localeMessages";
+import { anyRunsOn, closedDayName, closureEnd, dayAfter } from "~/domain/alerts/closureEnd";
 import { isPartId } from "~/domain/alerts/datedSentences";
 import {
   closedDayId,
   isRecordedClosure,
+  recordedClosureDate,
   recordedClosureIdentity,
 } from "~/domain/alerts/manifestClosures";
 import { alertNamedRoutes, alertRunLines } from "~/domain/alerts/runLines";
@@ -92,6 +94,7 @@ import {
   RAISED_HOLD_MS,
   RAISED_INCIDENT_SUFFIX,
 } from "~/domain/notifications/raisedIncident";
+import type { RouteRunsOn, ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
 import { createPatternCache, matchAlertsForSubscribedRoute } from "~/domain/surface/surfaceAlerts";
 import { logger } from "~/infrastructure/logging/logger";
 
@@ -238,6 +241,8 @@ export interface EvaluationOptions {
   readonly closedDayToday?: string;
   /** Closures the manifest records whose day is over, which any read may clear. */
   readonly endedClosures?: readonly NonNullable<AgencyAlert["incidentIdentity"]>[];
+  /** The days each route runs, given where the agency's timetable is published. */
+  readonly routeDays?: ScheduledStopLookup["routeDays"];
   /** Wall-clock time after which this run no longer owns evaluation and starts nothing. */
   readonly deadline?: number;
   /**
@@ -432,9 +437,6 @@ function declaredIncidentKey(
   return `v2-${cyrb53(canonical).toString(16)}`;
 }
 
-const dayAfter = (date: string, days = 1) =>
-  new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);
-
 /** Which closed day a row was sent for, and whether the clock has ended it. */
 function closedDayRows(snapshot: AgencySnapshot, today: string | undefined) {
   let dates: Map<string, string> | undefined;
@@ -453,15 +455,21 @@ function closedDayRows(snapshot: AgencySnapshot, today: string | undefined) {
       isRecordedClosure(alert) ? [alert.incidentIdentity!.value] : [],
     ),
   );
+  /** The last of a row's own closed day and those known to follow it. */
+  const lastDateOf = (row: AlertDeliveryRecord) => {
+    let last = dateOf(row);
+    if (last === undefined) return undefined;
+    while (row.mergedAlertIds?.includes(closedDayId(dayAfter(last)))) last = dayAfter(last);
+    return last;
+  };
   return {
     dateOf,
+    lastDateOf,
     todayKey: today && declaredIncidentKey(snapshot.agencyId, recordedClosureIdentity(today)),
     /** Ended once its day, and each closed day known to follow it, is over. */
     isEnded: (row: AlertDeliveryRecord) => {
-      let last = dateOf(row);
-      if (last === undefined) return false;
-      while (row.mergedAlertIds?.includes(closedDayId(dayAfter(last)))) last = dayAfter(last);
-      return last < today!;
+      const last = lastDateOf(row);
+      return last !== undefined && last < today!;
     },
     /** Notes the closed days stated right after a row's own, as a later read may miss them. */
     withRun: <Row extends Pick<AlertDeliveryRecord, "incidentKey" | "mergedAlertIds">>(
@@ -1415,16 +1423,34 @@ export function createLiveAlertEvaluatorService(
               return summary;
             };
             const closedDays = closedDayRows(snapshot, evaluationOptions.closedDayToday);
-            const endedClosureKeys = new Set(
-              (evaluationOptions.endedClosures ?? []).map((incidentIdentity) =>
+            const endedClosureDates = new Map(
+              (evaluationOptions.endedClosures ?? []).map((incidentIdentity) => [
                 declaredIncidentKey(snapshot.agencyId, incidentIdentity),
-              ),
+                recordedClosureDate(incidentIdentity),
+              ]),
             );
             // A whole closed day also waits for the closed days known to follow it.
             const isEndedClosure = (row: AlertDeliveryRecord) =>
               closedDays.dateOf(row) === undefined
-                ? endedClosureKeys.has(row.incidentKey)
+                ? endedClosureDates.has(row.incidentKey)
                 : closedDays.isEnded(row);
+            // Read only once a closure's all-clear is due, and once for every recipient.
+            const { routeDays } = evaluationOptions;
+            const loadRouteDays = routeDays
+              ? yield* Effect.cached(
+                  Effect.suspend(routeDays).pipe(
+                    Effect.catch((cause) =>
+                      Effect.sync(() => {
+                        logger.warn("AlertEvaluator: service days not read", {
+                          agencyId: snapshot.agencyId,
+                          err: String(cause),
+                        });
+                        return "failed" as const;
+                      }),
+                    ),
+                  ),
+                )
+              : Effect.succeed("missing" as const);
             // An empty board from a source that must never be empty proves no end.
             const hasEmptySource = snapshot.emptyBoard === true && snapshot.freshness !== "live";
             const isEmptyBoard = hasEmptySource && snapshot.alerts.length === 0;
@@ -1865,6 +1891,31 @@ export function createLiveAlertEvaluatorService(
                 placement,
                 evaluationOptions.drawnLineNames,
               );
+            /** The days a row's line or route runs, or any favourite when it names neither. */
+            const runsOnFor = (
+              { lineId, routeId }: AlertDeliveryRecord,
+              sub: PushSubscriptionRecord,
+              days: ReadonlyMap<string, RouteRunsOn>,
+            ): RouteRunsOn => {
+              const naming = evaluationOptions.routeNaming;
+              const keyOf = (id: string) => normalizeIncidentId(canonicalAlertRouteId(id, naming));
+              const daysOf = (isWanted: (id: string) => boolean) =>
+                anyRunsOn([...days].flatMap(([id, runsOn]) => (isWanted(id) ? [runsOn] : [])));
+              const ofRoute = (wanted: string) =>
+                daysOf((id) => id === wanted || keyOf(id) === keyOf(wanted));
+              const target = lineId || routeId;
+              if (target) return ofRoute(target);
+              const here = <Favourite extends { readonly agencyId: string }>(
+                favourites: readonly Favourite[],
+              ) => favourites.filter(({ agencyId }) => agencyId === snapshot.agencyId);
+              return anyRunsOn([
+                ...here(sub.favouriteLines).map((favourite) => ofRoute(favourite.lineId)),
+                ...here(sub.favouriteSurfaceRoutes).map((favourite) => ofRoute(favourite.routeId)),
+                ...here(sub.favouriteStations).map(({ stationName }) =>
+                  daysOf((id) => placement().serves(stationName, id)),
+                ),
+              ]);
+            };
             // A route row may come from a followed station, so one on the route keeps it.
             const isStillFollowed = (row: AlertDeliveryRecord, sub: PushSubscriptionRecord) =>
               subscriptionStillFavouritesDeliveryTarget(
@@ -3155,6 +3206,15 @@ export function createLiveAlertEvaluatorService(
                   const activeDeliveries = clearableDeliveries
                     .filter((d) => d.status === "active_sent")
                     .sort((a, b) => rank(a) - rank(b));
+                  // A run of closed days is over with its last, whichever row speaks for it.
+                  const closedDateFor = (target: string) =>
+                    activeDeliveries
+                      .filter((row) => isEndedClosure(row) && deliveryTargetKey(row) === target)
+                      .map(
+                        (row) =>
+                          closedDays.lastDateOf(row) ?? endedClosureDates.get(row.incidentKey)!,
+                      )
+                      .reduce((latest, date) => (date > latest ? date : latest));
                   // One all-clear per incident: id churn can leave several rows
                   // for the same content hash behind (one per upstream id).
                   const attemptedRecoveryIncidentKeys = new Set<string>();
@@ -3456,6 +3516,21 @@ export function createLiveAlertEvaluatorService(
                         awaitingRaisedClear.get(target)?.push(prevDelivery);
                       continue;
                     }
+                    let closureOver: string | undefined;
+                    if (isClosure) {
+                      const closed = closedDateFor(target);
+                      const days = yield* loadRouteDays;
+                      const end = closureEnd(
+                        closed,
+                        evaluationOptions.closedDayToday ?? dayAfter(closed),
+                        typeof days === "string" ? days : runsOnFor(prevDelivery, sub, days),
+                      );
+                      if (end === "wait" || end === "drop") {
+                        (end === "wait" ? keepLapsed : closeSilently)(prevDelivery);
+                        continue;
+                      }
+                      if (end === "over") closureOver = closed;
+                    }
                     // A debt is paid by its own send alone, so it takes no other row's turn.
                     // A rule-raised row takes none either, and waits on none but its own kind.
                     if (isRaisedRow(prevDelivery)) attemptedRaisedTargets.add(target);
@@ -3495,7 +3570,7 @@ export function createLiveAlertEvaluatorService(
                           }))
                         : notificationCopy.recovery.genericTarget;
 
-                    const { title, body, qualifiedTitle, delaysRemainBody } =
+                    const { title, body, qualifiedTitle, delaysRemainBody, ...over } =
                       notificationCopy.recovery;
                     // A debt replaces its earlier alert's notification, never a live one.
                     const originKey = isTargetDebt(prevDelivery) ? debtOriginKey(prevDelivery) : "";
@@ -3508,12 +3583,19 @@ export function createLiveAlertEvaluatorService(
                         : prevDelivery.incidentKey;
                     // The day is over, but an incomplete read can't say service is normal.
                     const isGuarded = (isClosure && isPartialRead) || isQualified(true);
+                    const [titleCopy, bodyCopy] = closureOver
+                      ? [
+                          over.closureOverTitle,
+                          isUntargeted ? over.closureOverGenericBody : over.closureOverBody,
+                        ]
+                      : isGuarded
+                        ? [qualifiedTitle, delaysRemainBody]
+                        : [title, body];
                     const recoveryPayload: PushPayload = {
-                      title: formatLocaleMessage(isGuarded ? qualifiedTitle : title, {
+                      title: formatLocaleMessage(titleCopy, { target: targetLabel }),
+                      body: formatLocaleMessage(bodyCopy, {
                         target: targetLabel,
-                      }),
-                      body: formatLocaleMessage(isGuarded ? delaysRemainBody : body, {
-                        target: targetLabel,
+                        date: closureOver ? closedDayName(closureOver, subscriptionLocale) : "",
                       }),
                       tag: `transit-alert-${snapshot.agencyId}-${tagKey}`,
                       data: {

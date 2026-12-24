@@ -765,3 +765,30 @@ it("finds a call by its stop when the timetable skips the feed's sequence", asyn
   expect([...result.keys()]).toEqual([scheduledStopKey(hub)]);
   expect(result.get(scheduledStopKey(hub))?.departureTime).toBe(Date.parse("2026-10-26T05:15:00Z"));
 });
+
+it("tells the days each route runs, and nothing past its own calendar", async () => {
+  const weekdays = {
+    ...files,
+    "routes.txt": "route_id,route_type\nR,3\nQ,3\n",
+    "trips.txt": "route_id,service_id,trip_id\nR,S,T\nQ,W,U\n",
+    "stop_times.txt": `${files["stop_times.txt"]}U,P,1,08:00:00,08:00:00\n`,
+    "calendar.txt": `${files["calendar.txt"]}W,1,1,1,1,1,0,0,20260101,20261030\n`,
+  };
+  const { entry, readAsset } = packedAgency(
+    "sample",
+    await compileGtfsSchedules([gtfsZip(weekdays)]),
+  );
+  const lookup = createStaticScheduleResolver({
+    catalog: {
+      version: 2,
+      agencies: { sample: { ...entry, routeAliases: { "Route Q": ["Q"] } } },
+    },
+    cache: createVersionedAssetCache({ readAsset }),
+  })("sample", "America/Toronto", () => Date.parse("2026-10-24T12:00:00Z"));
+  const days = await Effect.runPromise(lookup.routeDays!());
+  const on = (route: string) =>
+    ["2026-10-23", "2026-10-24", "2026-10-26", "2026-11-02"].map((date) => days.get(route)!(date));
+
+  expect(on("R")).toEqual([true, true, false, true]);
+  expect(on("Route Q")).toEqual([true, false, true, undefined]);
+});
