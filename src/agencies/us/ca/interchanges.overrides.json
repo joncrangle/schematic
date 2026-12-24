@@ -1,6 +1,24 @@
 {
   "hubs": [
     {
+      "id": "ac-transit-bart-hayward",
+      "endpoints": [
+        { "agencyId": "ac-transit", "stationId": "hayward-bart", "stationName": "Hayward BART" },
+        { "agencyId": "bart", "stationId": "hayward", "stationName": "Hayward" }
+      ]
+    },
+    {
+      "id": "ac-transit-bart-downtown-berkeley",
+      "endpoints": [
+        {
+          "agencyId": "ac-transit",
+          "stationId": "downtown-berkeley",
+          "stationName": "Downtown Berkeley"
+        },
+        { "agencyId": "bart", "stationId": "downtown-berkeley", "stationName": "Downtown Berkeley" }
+      ]
+    },
+    {
       "id": "sf-bay-ferry-soltrans-ferrybuilding",
       "endpoints": [
         {

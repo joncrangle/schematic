@@ -9,6 +9,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Agency | Data source | Licence or acknowledgement |
 | --- | --- | --- |
 | BC Transit 100 Mile House | [BC Transit 100 Mile House](<https://www.bctransit.com/100-mile-house/>) | BC Transit Open Data Terms of Use |
+| AC Transit | [AC Transit](<https://www.actransit.org/data-terms-and-conditions>) | Data: AC Transit, CC BY 3.0. Provided “as is” and “as available”, without warranties of any kind. |
 | Akron METRO | [METRO RTA; Swiftly](<https://www.yourmetrobus.org/gtfs-and-shapefiles.aspx>) | Data: METRO RTA (Akron, Ohio). Live estimates are provided by Swiftly. |
 | Albany Transit and Linn-Benton Loop | [City of Albany, Albany Transit System and Linn-Benton Loop; Trillium Solutions, Inc.; live data via Swiftly](<https://albanyoregon.gov/transportation/albany-transit-system>) | No explicit licence or reuse terms were found for this operator's GTFS feed or its Swiftly estimates. Attribution is best effort. |
 | Alhambra Community Transit | [Alhambra Community Transit (City of Alhambra), data via Passio Technologies](<https://www.alhambraca.gov/293/Alhambra-Community-Transit-ACT>) | Published for Alhambra Community Transit through Passio GO. No explicit open-data licence or terms of reuse were found. |

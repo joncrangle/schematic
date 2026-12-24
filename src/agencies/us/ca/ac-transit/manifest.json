@@ -1,0 +1,405 @@
+{
+  "id": "ac-transit",
+  "name": "AC Transit",
+  "shortName": "AC Transit",
+  "serviceArea": "East Bay, California",
+  "brandColor": "#00795E",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.715,
+      "maxLat": 37.886,
+      "minLon": -122.34,
+      "maxLon": -122.12
+    },
+    {
+      "minLat": 37.885,
+      "maxLat": 38.02,
+      "minLon": -122.39,
+      "maxLon": -122.24
+    },
+    {
+      "minLat": 37.6,
+      "maxLat": 37.718,
+      "minLon": -122.215,
+      "maxLon": -122.01
+    },
+    {
+      "minLat": 37.49,
+      "maxLat": 37.601,
+      "minLon": -122.07,
+      "maxLon": -121.905
+    },
+    {
+      "minLat": 37.4,
+      "maxLat": 37.6,
+      "minLon": -121.95,
+      "maxLon": -121.885
+    },
+    {
+      "minLat": 37.42,
+      "maxLat": 37.6,
+      "minLon": -122.18,
+      "maxLon": -122
+    },
+    {
+      "minLat": 37.69,
+      "maxLat": 37.8,
+      "minLon": -122.4195,
+      "maxLon": -122.22
+    },
+    {
+      "minLat": 37.685,
+      "maxLat": 37.716,
+      "minLon": -122.085,
+      "maxLon": -121.885
+    },
+    {
+      "minLat": 37.912,
+      "maxLat": 38.018,
+      "minLon": -122.07,
+      "maxLon": -122.01
+    },
+    {
+      "minLat": 37.985,
+      "maxLat": 38.03,
+      "minLon": -121.955,
+      "maxLon": -121.77
+    }
+  ],
+  "focus": {
+    "lat": 37.8044,
+    "lon": -122.2712
+  },
+  "cityPresets": [
+    {
+      "name": "Uptown Transit Center",
+      "lat": 37.80908,
+      "lon": -122.2684
+    },
+    {
+      "name": "Downtown Berkeley",
+      "lat": 37.870194,
+      "lon": -122.26773
+    },
+    {
+      "name": "Fruitvale BART",
+      "lat": 37.775195,
+      "lon": -122.22489
+    },
+    {
+      "name": "Eastmont Transit Center",
+      "lat": 37.769193,
+      "lon": -122.174041
+    },
+    {
+      "name": "El Cerrito del Norte BART",
+      "lat": 37.924553,
+      "lon": -122.316573
+    },
+    {
+      "name": "Hayward BART",
+      "lat": 37.669627,
+      "lon": -122.086608
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "1T",
+    "51A",
+    "51B",
+    "6",
+    "40",
+    "57",
+    "72",
+    "18",
+    "9",
+    "52",
+    "NL",
+    "72M",
+    "O",
+    "F"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "AC Transit",
+    "url": "https://www.actransit.org/data-terms-and-conditions",
+    "license": "Data: AC Transit, CC BY 3.0. Provided “as is” and “as available”, without warranties of any kind.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "AC Transit GTFS",
+        "url": "https://api.actransit.org/transit/gtfs/download",
+        "cacheFileName": "ac-transit-gtfs.zip",
+        "auth": {
+          "type": "header",
+          "headerName": "token",
+          "secretName": "FEED_AC_TRANSIT_API_KEY"
+        }
+      }
+    ],
+    "defaultColor": "#2B589C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://api.actransit.org/transit/gtfsrt/vehicles",
+        "format": "protobuf",
+        "auth": {
+          "type": "header",
+          "headerName": "token",
+          "secretName": "FEED_AC_TRANSIT_API_KEY"
+        },
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://api.actransit.org/transit/gtfsrt/tripupdates",
+        "format": "protobuf",
+        "auth": {
+          "type": "header",
+          "headerName": "token",
+          "secretName": "FEED_AC_TRANSIT_API_KEY"
+        },
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://api.actransit.org/transit/gtfsrt/alerts",
+      "format": "protobuf",
+      "auth": {
+        "type": "header",
+        "headerName": "token",
+        "secretName": "FEED_AC_TRANSIT_API_KEY"
+      },
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "publisherRouteIds": [
+        "12",
+        "14",
+        "18",
+        "19",
+        "1T",
+        "200",
+        "210",
+        "211",
+        "216",
+        "22",
+        "231",
+        "239",
+        "251",
+        "27",
+        "28",
+        "281",
+        "30",
+        "31",
+        "34",
+        "35",
+        "36",
+        "40",
+        "41",
+        "45",
+        "46L",
+        "51A",
+        "51B",
+        "52",
+        "54",
+        "56",
+        "57",
+        "6",
+        "60",
+        "604",
+        "605",
+        "606",
+        "607",
+        "617",
+        "62",
+        "620",
+        "621",
+        "623",
+        "624",
+        "625",
+        "627",
+        "629",
+        "631",
+        "633",
+        "638",
+        "639",
+        "641",
+        "642",
+        "646",
+        "648",
+        "649",
+        "65",
+        "650",
+        "651",
+        "652",
+        "653",
+        "654",
+        "655",
+        "657",
+        "658",
+        "660",
+        "662",
+        "663",
+        "667",
+        "669",
+        "67",
+        "675",
+        "677",
+        "678",
+        "680",
+        "681",
+        "682",
+        "683",
+        "684",
+        "687",
+        "688",
+        "689",
+        "696",
+        "7",
+        "70",
+        "701",
+        "702",
+        "703",
+        "71",
+        "72",
+        "72L",
+        "72M",
+        "73",
+        "74",
+        "76",
+        "800",
+        "801",
+        "802",
+        "805",
+        "840",
+        "851",
+        "86",
+        "88",
+        "9",
+        "90",
+        "93",
+        "95",
+        "96",
+        "97",
+        "98",
+        "E",
+        "F",
+        "FS",
+        "G",
+        "J",
+        "L",
+        "NL",
+        "NX",
+        "NX3",
+        "O",
+        "P",
+        "U",
+        "V",
+        "W"
+      ],
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1T", "6", "9", "40", "51A", "51B", "72", "NL"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (bus |transbay |local )*service\\b(?!\\s+(to|at|from|after|before)\\b)",
+            "\\b(service|services|buses|lines?|routes?) (is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|discontinued)\\b",
+            "\\b(service|services|buses|lines?|routes?)\\b[^.]{0,40}\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 460,
+        "match": {
+          "titleIncludes": ["Sunday Schedules"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "textPatterns": [
+            "\\bstops?\\b[^.]{0,60}\\b(closed|closures?|relocated|mov(e|es|ed))\\b",
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing))\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR", "STOP_MOVED"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "ADDITIONAL_SERVICE",
+            "MODIFIED_SERVICE",
+            "OTHER_EFFECT",
+            "UNKNOWN_EFFECT"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

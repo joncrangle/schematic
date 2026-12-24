@@ -12,6 +12,29 @@
       },
       "tripBuckets": 1
     },
+    "ac-transit": {
+      "sourceHash": "d9559fc53979f7e3d2a9f20cfeae07f9cadedb0fb12efd49d259f07eb94c5b1b",
+      "generation": "527681cd975826066919ce2e736e52e8bb621a9a412373fbbdd13512af1c861a",
+      "trips": {
+        "0": {
+          "hash": "42cba11b185d481900a839d11985706c054317758ee7d728cd6693cf29f00180",
+          "bytes": 37294
+        },
+        "1": {
+          "hash": "74d1aa1c35cd09018e148a7a59551947b0105ae204191802c8754a7104d95d45",
+          "bytes": 37423
+        },
+        "2": {
+          "hash": "000fbbaaf0ed794ba1d69de54c6796fd691f64830bd0012c2ec8beb466a80c62",
+          "bytes": 37145
+        },
+        "3": {
+          "hash": "2250352f3b4df71adf1313b8c9efed1be0f8532268d3ce5f141116993643a6eb",
+          "bytes": 36462
+        }
+      },
+      "tripBuckets": 4
+    },
     "akron-metro": {
       "sourceHash": "c5aaf958392da8268068b66a57ac111889214ec80e5346cf1d273268ccab8a29",
       "generation": "175f455415d67cfadacb0aba4f6553fe5e7db4a8672c9c6107548ee0572ffab5",

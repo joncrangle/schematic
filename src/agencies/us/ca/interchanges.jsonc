@@ -4,6 +4,1209 @@
 
 [
   {
+    "id": "ac-transit-amtrak-bart-oaklandcoliseumairportamtrak",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "San Leandro St & Coliseum BART",
+        "feedStopIds": [
+          "2220",
+          "2222",
+          "3398",
+          "3402",
+          "3403",
+          "3404",
+          "3674",
+          "3675",
+          "3676",
+          "6450"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Oakland Coliseum/Airport Amtrak",
+        "feedStopIds": [
+          "OAC"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Coliseum",
+        "stationId": "coliseum"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-amtrak-bart-richmond",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Richmond BART",
+        "feedStopIds": [
+          "3865",
+          "4018",
+          "4162",
+          "4165",
+          "4166",
+          "5560",
+          "5561",
+          "5562",
+          "5563",
+          "5564",
+          "5565",
+          "5566",
+          "6327"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Richmond",
+        "feedStopIds": [
+          "RIC"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Richmond",
+        "stationId": "richmond"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-amtrak-berkeleyamtrak",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Berkeley Amtrak",
+        "stationId": "berkeley-amtrak",
+        "feedStopIds": [
+          "740",
+          "741",
+          "742",
+          "743",
+          "744"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Berkeley Amtrak",
+        "feedStopIds": [
+          "BKY"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-amtrak-emeryville",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Emeryville Amtrak",
+        "feedStopIds": [
+          "5641",
+          "5822",
+          "6011",
+          "6375",
+          "6428",
+          "6472",
+          "6514"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Emeryville",
+        "stationId": "emeryville"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-amtrak-haywardamtrak",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Meekland Av & A St",
+        "feedStopIds": [
+          "1447",
+          "1726",
+          "1849",
+          "4717",
+          "5193",
+          "6556"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Hayward Amtrak",
+        "feedStopIds": [
+          "HAY"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-amtrak-oakland",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "2nd St & Oakland Amtrak",
+        "feedStopIds": [
+          "2988",
+          "3700",
+          "3714",
+          "6452"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Oakland",
+        "feedStopIds": [
+          "OKJ"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-amtrak-stanford-marguerite-fremont",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Fremont Blvd & Baine Av",
+        "feedStopIds": [
+          "1049",
+          "1094",
+          "1391",
+          "6276"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Fremont",
+        "feedStopIds": [
+          "FMT"
+        ]
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "On Fremont Blvd @ ACE Station",
+        "feedStopIds": [
+          "171",
+          "172"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-bart-12thstoakland",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "12th St Oakland",
+        "stationId": "12th-street",
+        "feedStopIds": [
+          "2030",
+          "2033",
+          "2034",
+          "2036",
+          "2068",
+          "2069",
+          "2475",
+          "2476",
+          "2477",
+          "2485",
+          "3637",
+          "3658",
+          "5336",
+          "5338",
+          "5716",
+          "6036",
+          "6096",
+          "6098",
+          "6173",
+          "6174",
+          "6175",
+          "6176",
+          "6178",
+          "6187",
+          "6200",
+          "6295",
+          "6317",
+          "6553"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "12th Street / Oakland City Center",
+        "stationId": "12th-street-oakland-city-center"
+      }
+    ],
+    "badgeOffsets": {
+      "ac-transit": {
+        "dx": -59.5,
+        "dy": -28
+      },
+      "bart": {
+        "dx": 78.6,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-ashby",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Adeline St & Ashby BART",
+        "feedStopIds": [
+          "281",
+          "282",
+          "283",
+          "284",
+          "285",
+          "288",
+          "335",
+          "336",
+          "531",
+          "532",
+          "550",
+          "6517",
+          "6518",
+          "6519"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Ashby",
+        "stationId": "ashby"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-bart-castrovalley",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Castro Valley BART Station",
+        "feedStopIds": [
+          "4732",
+          "4733",
+          "4734",
+          "4934",
+          "4935",
+          "4936"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Castro Valley",
+        "stationId": "castro-valley"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-bart-downtown-berkeley",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Downtown Berkeley",
+        "stationId": "downtown-berkeley"
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Downtown Berkeley",
+        "stationId": "downtown-berkeley"
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -78.6,
+        "dy": -28
+      },
+      "ac-transit": {
+        "dx": 0,
+        "dy": 36
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-elcerritoplazabart",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "El Cerrito Plaza BART",
+        "stationId": "el-cerrito-plaza-bart",
+        "feedStopIds": [
+          "5937",
+          "5938",
+          "872",
+          "873",
+          "874",
+          "875",
+          "877",
+          "880",
+          "882",
+          "885"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "El Cerrito Plaza",
+        "stationId": "el-cerrito-plaza"
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -78.6,
+        "dy": -28
+      },
+      "ac-transit": {
+        "dx": -53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-fairbart",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Bay Fair BART",
+        "stationId": "bay-fair-bart",
+        "feedStopIds": [
+          "4221",
+          "4222",
+          "4224",
+          "4225",
+          "4226",
+          "4232",
+          "4322",
+          "4448",
+          "4449",
+          "4765",
+          "4792",
+          "5550",
+          "6093",
+          "6094"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Bay Fair",
+        "stationId": "bay-fair"
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -79,
+        "dy": 28,
+        "layout": "vertical"
+      },
+      "ac-transit": {
+        "dx": 55.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-flixbus-us-soltrans-elcerritodelnortebart",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "El Cerrito del Norte BART",
+        "stationId": "el-cerrito-del-norte-bart",
+        "feedStopIds": [
+          "6230",
+          "6231",
+          "6232",
+          "6334",
+          "862",
+          "866",
+          "867",
+          "869",
+          "870",
+          "876",
+          "920",
+          "921",
+          "924"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "El Cerrito del Norte",
+        "stationId": "el-cerrito-del-norte"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "El Cerrito del Norte BART",
+        "feedStopIds": [
+          "9b6af791-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "soltrans",
+        "stationName": "El Cerrito del Norte",
+        "stationId": "el-cerrito-del-norte"
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -129.25,
+        "dy": 28
+      },
+      "ac-transit": {
+        "dx": -69,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "soltrans": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-flixbus-us-westoakland",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "7th St & Mandela Pkwy (West Oakland BART)",
+        "feedStopIds": [
+          "5201",
+          "6564",
+          "6565",
+          "6566"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "West Oakland",
+        "stationId": "west-oakland"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Oakland (West Oakland Bart Station)",
+        "feedStopIds": [
+          "cf749715-93fe-4dc0-8762-7ad2a1cf8ff4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-bart-fruitvalebart",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Fruitvale BART",
+        "stationId": "fruitvale-bart",
+        "feedStopIds": [
+          "2143",
+          "2144",
+          "2145",
+          "2606",
+          "2822",
+          "2837",
+          "2838",
+          "2839",
+          "2840",
+          "2841",
+          "2842",
+          "2843",
+          "2844",
+          "6065",
+          "6100",
+          "6181",
+          "6182",
+          "6467"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Fruitvale",
+        "stationId": "fruitvale"
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -79,
+        "dy": 36,
+        "layout": "vertical"
+      },
+      "ac-transit": {
+        "dx": 55.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-hayward",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Hayward BART",
+        "stationId": "hayward-bart"
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Hayward",
+        "stationId": "hayward"
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -79,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "ac-transit": {
+        "dx": 53.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-lakemerritt",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Oak St & 8th St (Lake Merritt BART)",
+        "feedStopIds": [
+          "2022",
+          "2041",
+          "2249",
+          "2307",
+          "2309",
+          "2590",
+          "3316",
+          "3317",
+          "3636",
+          "6095",
+          "6169",
+          "6170",
+          "6451",
+          "6460"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Lake Merritt",
+        "stationId": "lake-merritt"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-bart-milpitas",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Milpitas BART VTA Bay 9",
+        "feedStopIds": [
+          "6047"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Milpitas",
+        "stationId": "milpitas"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-bart-northberkeley",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "North Berkeley BART",
+        "feedStopIds": [
+          "362",
+          "363",
+          "370",
+          "569",
+          "596",
+          "597",
+          "615",
+          "6299",
+          "794"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "North Berkeley",
+        "stationId": "north-berkeley"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-bart-oaklandairportoak",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Oakland International Airport",
+        "feedStopIds": [
+          "3708"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Oakland Airport (OAK)",
+        "stationId": "oakland-airport"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-bart-pittsburgpoint",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Pittsburg/Bay Point BART",
+        "feedStopIds": [
+          "5939"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Pittsburg / Bay Point",
+        "stationId": "pittsburg-bay-point"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-bart-pleasanthillcontracostacentre",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Pleasant Hill BART",
+        "feedStopIds": [
+          "5872"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Pleasant Hill / Contra Costa Centre",
+        "stationId": "pleasant-hill-contra-costa-centre"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-bart-rockridgebart",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Rockridge BART",
+        "stationId": "rockridge-bart",
+        "feedStopIds": [
+          "2543",
+          "2544",
+          "2547",
+          "2549",
+          "2550",
+          "2551",
+          "2552",
+          "3001",
+          "3681",
+          "3683",
+          "3720",
+          "5333",
+          "6263"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Rockridge",
+        "stationId": "rockridge"
+      }
+    ],
+    "badgeOffsets": {
+      "ac-transit": {
+        "dx": 55.5,
+        "dy": -28
+      },
+      "bart": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-san-joaquin-rtd-stanislaus-regional-transit-dublinpleasanton",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Dublin/Pleasanton BART Station",
+        "feedStopIds": [
+          "5886"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Dublin / Pleasanton",
+        "stationId": "dublin-pleasanton"
+      },
+      {
+        "agencyId": "san-joaquin-rtd",
+        "stationName": "Dublin/Pleasanton BART",
+        "feedStopIds": [
+          "7944"
+        ]
+      },
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "BART Dublin Station",
+        "feedStopIds": [
+          "802"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-bart-sanleandrobart",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "San Leandro BART",
+        "stationId": "san-leandro-bart",
+        "feedStopIds": [
+          "4233",
+          "4234",
+          "4367",
+          "4368",
+          "4369",
+          "4370",
+          "6164"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "San Leandro",
+        "stationId": "san-leandro"
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -79,
+        "dy": 36,
+        "layout": "vertical"
+      },
+      "ac-transit": {
+        "dx": 55.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-southhaywardbart",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "South Hayward BART",
+        "stationId": "south-hayward-bart",
+        "feedStopIds": [
+          "1701",
+          "1751",
+          "1752",
+          "1754",
+          "1755",
+          "1756",
+          "1757"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "South Hayward",
+        "stationId": "south-hayward"
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -79,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "ac-transit": {
+        "dx": 53.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-stanford-marguerite-fremont",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Fremont BART",
+        "feedStopIds": [
+          "1032",
+          "1033",
+          "1034",
+          "1035",
+          "5546",
+          "5547",
+          "5548",
+          "6034",
+          "6101",
+          "6102"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Fremont",
+        "stationId": "fremont"
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "Fremont BART (Line U Stop)",
+        "feedStopIds": [
+          "156"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-bart-telegraph40th",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Telegraph & 40th",
+        "stationId": "telegraph-40th",
+        "feedStopIds": [
+          "2172",
+          "2176",
+          "2177",
+          "2178",
+          "3222",
+          "3547",
+          "3548",
+          "3549",
+          "3615",
+          "3688"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "MacArthur",
+        "stationId": "macarthur"
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -78.6,
+        "dy": -28
+      },
+      "ac-transit": {
+        "dx": -53.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-unioncitybart",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Union City BART",
+        "stationId": "union-city-bart",
+        "feedStopIds": [
+          "4622",
+          "4628",
+          "4667",
+          "4668",
+          "4670",
+          "4671",
+          "6546",
+          "6547",
+          "6550"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Union City",
+        "stationId": "union-city"
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -79,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "ac-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-uptowntransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Uptown Transit Center",
+        "stationId": "uptown-transit-center",
+        "feedStopIds": [
+          "2094",
+          "2486",
+          "2487",
+          "2488",
+          "2489",
+          "3613",
+          "3677",
+          "3678",
+          "3679",
+          "3711",
+          "5224",
+          "6172"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "19th Street Oakland",
+        "stationId": "19th-street-oakland"
+      }
+    ],
+    "badgeOffsets": {
+      "ac-transit": {
+        "dx": -59.5,
+        "dy": -28
+      },
+      "bart": {
+        "dx": 78.6,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-warmspringssouthfremont",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Warm Springs BART",
+        "feedStopIds": [
+          "5606",
+          "5889",
+          "6340"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Warm Springs / South Fremont",
+        "stationId": "warm-springs-south-fremont"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-flixbus-us-downtownberkeley",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Downtown Berkeley",
+        "stationId": "downtown-berkeley"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Berkeley (Crescent Lawn - University of California, Berkeley)",
+        "feedStopIds": [
+          "378b90c1-c88e-4122-a685-7249b55caebc"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-flixbus-us-haywardbart",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Hayward BART",
+        "stationId": "hayward-bart",
+        "feedStopIds": [
+          "1443",
+          "1474",
+          "1530",
+          "1582",
+          "1583",
+          "1584",
+          "1585",
+          "1586",
+          "1589",
+          "1590",
+          "1594",
+          "1595",
+          "5256",
+          "5259",
+          "5603",
+          "6522"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Hayward",
+        "feedStopIds": [
+          "cd9e4a67-2944-4b76-b3e2-be39b27ed825"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-samtrans-stanford-marguerite-quarryrdatpsychiatry",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Quarry Rd & Vineyard Ln",
+        "feedStopIds": [
+          "4690",
+          "5301"
+        ]
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Quarry Rd & Vinyard Ln",
+        "feedStopIds": [
+          "347611",
+          "347612",
+          "347613",
+          "347614"
+        ]
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "Quarry Rd at Psychiatry",
+        "stationId": "psychiatry"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-samtrans-stanford-marguerite-stanfordoval",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Stanford Oval",
+        "feedStopIds": [
+          "4689"
+        ]
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Stanford Oval",
+        "stationId": "stanford-oval"
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "Campus Oval",
+        "stationId": "campus-oval",
+        "feedStopIds": [
+          "1",
+          "104",
+          "2",
+          "3",
+          "4",
+          "79",
+          "80",
+          "95",
+          "96"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "stanford-marguerite": {
+        "dx": 0,
+        "dy": 28
+      },
+      "samtrans": {
+        "dx": -76.6,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "ac-transit-sf-bay-ferry-boholcircle",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Mitchell Av & 5th St",
+        "feedStopIds": [
+          "5647",
+          "5648"
+        ]
+      },
+      {
+        "agencyId": "sf-bay-ferry",
+        "stationName": "Bohol Circle",
+        "stationId": "bohol-circle"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-sf-bay-ferry-harbor",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Harbor Bay Pkwy & Ferry Terminal",
+        "feedStopIds": [
+          "51",
+          "95",
+          "96"
+        ]
+      },
+      {
+        "agencyId": "sf-bay-ferry",
+        "stationName": "Harbor Bay",
+        "stationId": "harbor-bay"
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-sf-bay-ferry-jacklondonsquare",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Jack London Square",
+        "stationId": "jack-london-square",
+        "feedStopIds": [
+          "2494",
+          "2495",
+          "2506",
+          "2737",
+          "2738",
+          "2739",
+          "5556"
+        ]
+      },
+      {
+        "agencyId": "sf-bay-ferry",
+        "stationName": "Jack London Square",
+        "stationId": "jack-london-square",
+        "feedStopIds": [
+          "7209",
+          "7215"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "ac-transit": {
+        "dx": -73.3,
+        "dy": 0
+      },
+      "sf-bay-ferry": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ac-transit-sf-bay-ferry-richmond",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Harbour Way S & Ford Point",
+        "feedStopIds": [
+          "4157"
+        ]
+      },
+      {
+        "agencyId": "sf-bay-ferry",
+        "stationName": "Richmond",
+        "stationId": "richmond"
+      }
+    ]
+  },
+  {
     "id": "alhambra-community-transit-foothill-transit-montebello-bus-lines-monterey-park-spirit-bus-calstatelametrolink",
     "endpoints": [
       {
@@ -173,55 +1376,6 @@
         "feedStopIds": [
           "3034",
           "3095"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bart-flixbus-us-soltrans-elcerritodelnorte",
-    "endpoints": [
-      {
-        "agencyId": "bart",
-        "stationName": "El Cerrito del Norte",
-        "stationId": "el-cerrito-del-norte"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "El Cerrito del Norte BART",
-        "feedStopIds": [
-          "9b6af791-3ecb-11ea-8017-02437075395e"
-        ]
-      },
-      {
-        "agencyId": "soltrans",
-        "stationName": "El Cerrito del Norte",
-        "stationId": "el-cerrito-del-norte"
-      }
-    ],
-    "badgeOffsets": {
-      "bart": {
-        "dx": -70.9,
-        "dy": 28
-      },
-      "soltrans": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
-  },
-  {
-    "id": "bart-flixbus-us-westoakland",
-    "endpoints": [
-      {
-        "agencyId": "bart",
-        "stationName": "West Oakland",
-        "stationId": "west-oakland"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Oakland (West Oakland Bart Station)",
-        "feedStopIds": [
-          "cf749715-93fe-4dc0-8762-7ad2a1cf8ff4"
         ]
       }
     ]
@@ -447,30 +1601,6 @@
     }
   },
   {
-    "id": "bart-san-joaquin-rtd-stanislaus-regional-transit-dublinpleasanton",
-    "endpoints": [
-      {
-        "agencyId": "bart",
-        "stationName": "Dublin / Pleasanton",
-        "stationId": "dublin-pleasanton"
-      },
-      {
-        "agencyId": "san-joaquin-rtd",
-        "stationName": "Dublin/Pleasanton BART",
-        "feedStopIds": [
-          "7944"
-        ]
-      },
-      {
-        "agencyId": "stanislaus-regional-transit",
-        "stationName": "BART Dublin Station",
-        "feedStopIds": [
-          "802"
-        ]
-      }
-    ]
-  },
-  {
     "id": "bart-soltrans-concord",
     "endpoints": [
       {
@@ -508,23 +1638,6 @@
         "stationName": "North Concord Station",
         "feedStopIds": [
           "578"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bart-stanford-marguerite-fremont",
-    "endpoints": [
-      {
-        "agencyId": "bart",
-        "stationName": "Fremont",
-        "stationId": "fremont"
-      },
-      {
-        "agencyId": "stanford-marguerite",
-        "stationName": "Fremont BART (Line U Stop)",
-        "feedStopIds": [
-          "156"
         ]
       }
     ]
@@ -5508,61 +6621,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "samtrans-stanford-marguerite-quarryrdatpsychiatry",
-    "endpoints": [
-      {
-        "agencyId": "samtrans",
-        "stationName": "Quarry Rd & Vinyard Ln",
-        "feedStopIds": [
-          "347611",
-          "347612",
-          "347613",
-          "347614"
-        ]
-      },
-      {
-        "agencyId": "stanford-marguerite",
-        "stationName": "Quarry Rd at Psychiatry",
-        "stationId": "psychiatry"
-      }
-    ]
-  },
-  {
-    "id": "samtrans-stanford-marguerite-stanfordoval",
-    "endpoints": [
-      {
-        "agencyId": "samtrans",
-        "stationName": "Stanford Oval",
-        "stationId": "stanford-oval"
-      },
-      {
-        "agencyId": "stanford-marguerite",
-        "stationName": "Main Quad",
-        "stationId": "main-quad",
-        "feedStopIds": [
-          "1",
-          "2",
-          "3",
-          "4",
-          "79",
-          "80",
-          "95",
-          "96"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "stanford-marguerite": {
-        "dx": 28,
-        "dy": -28
-      },
-      "samtrans": {
-        "dx": -76.6,
-        "dy": 0
-      }
-    }
   },
   {
     "id": "san-joaquin-rtd-stanislaus-regional-transit-downtowntransitcenter",

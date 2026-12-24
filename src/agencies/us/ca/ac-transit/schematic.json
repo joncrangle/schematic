@@ -1,0 +1,1352 @@
+{
+  "viewBoxWidth": 1840,
+  "viewBoxHeight": 2140,
+  "lines": [
+    {
+      "id": "1T",
+      "name": "Tempo: Uptown Oakland - San Leandro BART",
+      "color": "#782B84",
+      "points": [
+        {
+          "x": 618,
+          "y": 900
+        },
+        {
+          "x": 618,
+          "y": 1000
+        },
+        {
+          "x": 1200,
+          "y": 1582
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Downtown Berkeley - Telegraph Ave - Downtown Oakland",
+      "color": "#A30D11",
+      "points": [
+        {
+          "x": 560,
+          "y": 514
+        },
+        {
+          "x": 666,
+          "y": 514
+        },
+        {
+          "x": 680,
+          "y": 528
+        },
+        {
+          "x": 680,
+          "y": 800
+        },
+        {
+          "x": 594,
+          "y": 886
+        },
+        {
+          "x": 594,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "San Leandro BART - Union City BART",
+      "color": "#008C95",
+      "points": [
+        {
+          "x": 1200,
+          "y": 1582
+        },
+        {
+          "x": 1660,
+          "y": 2042
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "Downtown Oakland - Foothill Blvd - Bay Fair BART",
+      "color": "#C79A00",
+      "points": [
+        {
+          "x": 600,
+          "y": 1000
+        },
+        {
+          "x": 800,
+          "y": 1000
+        },
+        {
+          "x": 1340,
+          "y": 1540
+        },
+        {
+          "x": 1340,
+          "y": 1722
+        }
+      ]
+    },
+    {
+      "id": "51A",
+      "name": "Rockridge BART - Alameda - Fruitvale BART",
+      "color": "#E87722",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 606,
+          "y": 894
+        },
+        {
+          "x": 606,
+          "y": 1220
+        },
+        {
+          "x": 706,
+          "y": 1320
+        },
+        {
+          "x": 782,
+          "y": 1320
+        },
+        {
+          "x": 860,
+          "y": 1242
+        }
+      ]
+    },
+    {
+      "id": "51B",
+      "name": "Berkeley Amtrak - UC Berkeley - Rockridge BART",
+      "color": "#2E8B57",
+      "points": [
+        {
+          "x": 200,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "72",
+      "name": "Contra Costa College - San Pablo Ave - Jack London Square",
+      "color": "#2B589C",
+      "points": [
+        {
+          "x": 360,
+          "y": 100
+        },
+        {
+          "x": 360,
+          "y": 660
+        },
+        {
+          "x": 582,
+          "y": 882
+        },
+        {
+          "x": 582,
+          "y": 1020
+        },
+        {
+          "x": 480,
+          "y": 1122
+        }
+      ]
+    },
+    {
+      "id": "NL",
+      "name": "Eastmont Transit Center - San Francisco",
+      "color": "#6A5ACD",
+      "points": [
+        {
+          "x": 120,
+          "y": 900
+        },
+        {
+          "x": 960,
+          "y": 900
+        },
+        {
+          "x": 1160,
+          "y": 1100
+        },
+        {
+          "x": 1160,
+          "y": 1360
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "contra-costa-college",
+      "name": "Contra Costa College",
+      "x": 360,
+      "y": 100,
+      "lines": ["72"],
+      "label": {
+        "x": 386,
+        "y": 96,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "el-cerrito-del-norte-bart",
+      "name": "El Cerrito del Norte BART",
+      "x": 360,
+      "y": 230,
+      "lines": ["72"],
+      "label": {
+        "x": 386,
+        "y": 230,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "el-cerrito-plaza-bart",
+      "name": "El Cerrito Plaza BART",
+      "x": 360,
+      "y": 350,
+      "lines": ["72"],
+      "label": {
+        "x": 386,
+        "y": 350,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "berkeley-amtrak",
+      "name": "Berkeley Amtrak",
+      "x": 200,
+      "y": 500,
+      "lines": ["51B"],
+      "label": {
+        "x": 200,
+        "y": 464,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "san-pablo-university",
+      "name": "San Pablo & University",
+      "x": 360,
+      "y": 500,
+      "lines": ["51B", "72"],
+      "label": {
+        "x": 386,
+        "y": 474,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "downtown-berkeley",
+      "name": "Downtown Berkeley",
+      "x": 560,
+      "y": 500,
+      "lines": ["6", "51B"],
+      "label": {
+        "x": 560,
+        "y": 556,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "telegraph-bancroft",
+      "name": "Telegraph & Bancroft",
+      "x": 680,
+      "y": 500,
+      "lines": ["6", "51B"],
+      "label": {
+        "x": 680,
+        "y": 464,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "college-ashby",
+      "name": "College & Ashby",
+      "x": 800,
+      "y": 600,
+      "lines": ["51B"],
+      "label": {
+        "x": 826,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rockridge-bart",
+      "name": "Rockridge BART",
+      "x": 800,
+      "y": 700,
+      "lines": ["51A", "51B"],
+      "label": {
+        "x": 826,
+        "y": 700,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "telegraph-ashby",
+      "name": "Telegraph & Ashby",
+      "x": 680,
+      "y": 610,
+      "lines": ["6"],
+      "label": {
+        "x": 654,
+        "y": 614,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "telegraph-40th",
+      "name": "Telegraph & 40th",
+      "x": 680,
+      "y": 730,
+      "lines": ["6"],
+      "label": {
+        "x": 654,
+        "y": 734,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-pablo-40th",
+      "name": "San Pablo & 40th",
+      "x": 360,
+      "y": 630,
+      "lines": ["72"],
+      "label": {
+        "x": 334,
+        "y": 634,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "salesforce-transit-center",
+      "name": "Salesforce Transit Center",
+      "x": 120,
+      "y": 900,
+      "lines": ["NL"],
+      "label": {
+        "x": 120,
+        "y": 864,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "uptown-transit-center",
+      "name": "Uptown Transit Center",
+      "x": 600,
+      "y": 900,
+      "lines": ["1T", "6", "51A", "72", "NL"],
+      "label": {
+        "x": 564,
+        "y": 936,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "12th-street",
+      "name": "12th St Oakland",
+      "x": 600,
+      "y": 1000,
+      "lines": ["1T", "6", "40", "51A", "72"],
+      "label": {
+        "x": 562,
+        "y": 1004,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jack-london-square",
+      "name": "Jack London Square",
+      "x": 480,
+      "y": 1122,
+      "lines": ["72"],
+      "label": {
+        "x": 480,
+        "y": 1160,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "webster-atlantic",
+      "name": "Webster & Atlantic",
+      "x": 606,
+      "y": 1180,
+      "lines": ["51A"],
+      "label": {
+        "x": 580,
+        "y": 1184,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "park-santa-clara",
+      "name": "Park & Santa Clara",
+      "x": 706,
+      "y": 1320,
+      "lines": ["51A"],
+      "label": {
+        "x": 706,
+        "y": 1358,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "14th-avenue",
+      "name": "14th Avenue",
+      "x": 700,
+      "y": 1082,
+      "lines": ["1T"],
+      "label": {
+        "x": 726,
+        "y": 1078,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fruitvale-bart",
+      "name": "Fruitvale BART",
+      "x": 860,
+      "y": 1242,
+      "lines": ["1T", "51A"],
+      "label": {
+        "x": 886,
+        "y": 1238,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "73rd-avenue",
+      "name": "73rd Avenue",
+      "x": 980,
+      "y": 1362,
+      "lines": ["1T"],
+      "label": {
+        "x": 1006,
+        "y": 1358,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "98th-avenue",
+      "name": "98th Avenue",
+      "x": 1080,
+      "y": 1462,
+      "lines": ["1T"],
+      "label": {
+        "x": 1106,
+        "y": 1458,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "san-leandro-bart",
+      "name": "San Leandro BART",
+      "x": 1200,
+      "y": 1582,
+      "lines": ["1T", "9"],
+      "label": {
+        "x": 1174,
+        "y": 1592,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "foothill-fruitvale",
+      "name": "Foothill & Fruitvale",
+      "x": 940,
+      "y": 1140,
+      "lines": ["40"],
+      "label": {
+        "x": 966,
+        "y": 1136,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "grand-lake",
+      "name": "Grand Lake",
+      "x": 800,
+      "y": 900,
+      "lines": ["NL"],
+      "label": {
+        "x": 800,
+        "y": 866,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dimond",
+      "name": "Dimond",
+      "x": 1040,
+      "y": 980,
+      "lines": ["NL"],
+      "label": {
+        "x": 1066,
+        "y": 976,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mills-college",
+      "name": "Mills College",
+      "x": 1160,
+      "y": 1180,
+      "lines": ["NL"],
+      "label": {
+        "x": 1186,
+        "y": 1180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eastmont-transit-center",
+      "name": "Eastmont Transit Center",
+      "x": 1160,
+      "y": 1360,
+      "lines": ["40", "NL"],
+      "label": {
+        "x": 1186,
+        "y": 1354,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bay-fair-bart",
+      "name": "Bay Fair BART",
+      "x": 1340,
+      "y": 1722,
+      "lines": ["9", "40"],
+      "label": {
+        "x": 1366,
+        "y": 1716,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hayward-bart",
+      "name": "Hayward BART",
+      "x": 1460,
+      "y": 1842,
+      "lines": ["9"],
+      "label": {
+        "x": 1486,
+        "y": 1838,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-hayward-bart",
+      "name": "South Hayward BART",
+      "x": 1560,
+      "y": 1942,
+      "lines": ["9"],
+      "label": {
+        "x": 1586,
+        "y": 1938,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "union-city-bart",
+      "name": "Union City BART",
+      "x": 1660,
+      "y": 2042,
+      "lines": ["9"],
+      "label": {
+        "x": 1634,
+        "y": 2050,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1T": [
+      "uptown-transit-center",
+      "12th-street",
+      "14th-avenue",
+      "fruitvale-bart",
+      "73rd-avenue",
+      "98th-avenue",
+      "san-leandro-bart"
+    ],
+    "6": [
+      "downtown-berkeley",
+      "telegraph-bancroft",
+      "telegraph-ashby",
+      "telegraph-40th",
+      "uptown-transit-center",
+      "12th-street"
+    ],
+    "9": [
+      "san-leandro-bart",
+      "bay-fair-bart",
+      "hayward-bart",
+      "south-hayward-bart",
+      "union-city-bart"
+    ],
+    "40": ["12th-street", "foothill-fruitvale", "eastmont-transit-center", "bay-fair-bart"],
+    "51A": [
+      "rockridge-bart",
+      "uptown-transit-center",
+      "12th-street",
+      "webster-atlantic",
+      "park-santa-clara",
+      "fruitvale-bart"
+    ],
+    "51B": [
+      "berkeley-amtrak",
+      "san-pablo-university",
+      "downtown-berkeley",
+      "telegraph-bancroft",
+      "college-ashby",
+      "rockridge-bart"
+    ],
+    "72": [
+      "contra-costa-college",
+      "el-cerrito-del-norte-bart",
+      "el-cerrito-plaza-bart",
+      "san-pablo-university",
+      "san-pablo-40th",
+      "uptown-transit-center",
+      "12th-street",
+      "jack-london-square"
+    ],
+    "NL": [
+      "salesforce-transit-center",
+      "uptown-transit-center",
+      "grand-lake",
+      "dimond",
+      "mills-college",
+      "eastmont-transit-center"
+    ]
+  },
+  "stationAliases": {
+    "code:58441": "contra-costa-college",
+    "code:50503": "contra-costa-college",
+    "code:56662": "contra-costa-college",
+    "code:55959": "contra-costa-college",
+    "code:55114": "contra-costa-college",
+    "code:53733": "contra-costa-college",
+    "code:55888": "contra-costa-college",
+    "code:54442": "contra-costa-college",
+    "code:56262": "contra-costa-college",
+    "code:58885": "el-cerrito-del-norte-bart",
+    "code:55524": "el-cerrito-del-norte-bart",
+    "code:59667": "el-cerrito-del-norte-bart",
+    "code:52942": "el-cerrito-del-norte-bart",
+    "code:52943": "el-cerrito-del-norte-bart",
+    "code:52949": "el-cerrito-del-norte-bart",
+    "code:50500": "el-cerrito-plaza-bart",
+    "code:57286": "el-cerrito-plaza-bart",
+    "code:51177": "el-cerrito-plaza-bart",
+    "code:57900": "el-cerrito-plaza-bart",
+    "code:57283": "el-cerrito-plaza-bart",
+    "code:51764": "el-cerrito-plaza-bart",
+    "code:58883": "berkeley-amtrak",
+    "code:55111": "san-pablo-university",
+    "code:55525": "san-pablo-university",
+    "code:55996": "san-pablo-university",
+    "code:52566": "san-pablo-university",
+    "code:53517": "downtown-berkeley",
+    "code:55555": "downtown-berkeley",
+    "code:55559": "downtown-berkeley",
+    "code:56888": "telegraph-bancroft",
+    "code:54455": "telegraph-bancroft",
+    "code:51579": "telegraph-bancroft",
+    "code:53524": "telegraph-bancroft",
+    "code:55991": "college-ashby",
+    "code:55955": "college-ashby",
+    "code:51188": "rockridge-bart",
+    "code:54327": "rockridge-bart",
+    "code:50484": "rockridge-bart",
+    "code:57050": "telegraph-ashby",
+    "code:55529": "telegraph-ashby",
+    "code:55575": "telegraph-40th",
+    "code:56665": "telegraph-40th",
+    "code:55505": "san-pablo-40th",
+    "code:55535": "san-pablo-40th",
+    "code:50006": "salesforce-transit-center",
+    "code:50010": "salesforce-transit-center",
+    "code:50012": "salesforce-transit-center",
+    "code:50017": "salesforce-transit-center",
+    "code:50018": "salesforce-transit-center",
+    "code:50019": "salesforce-transit-center",
+    "code:50020": "salesforce-transit-center",
+    "code:50024": "salesforce-transit-center",
+    "code:50025": "salesforce-transit-center",
+    "code:50028": "salesforce-transit-center",
+    "code:50030": "salesforce-transit-center",
+    "code:50032": "salesforce-transit-center",
+    "code:50033": "salesforce-transit-center",
+    "code:50035": "salesforce-transit-center",
+    "code:53888": "uptown-transit-center",
+    "code:55558": "uptown-transit-center",
+    "code:57999": "uptown-transit-center",
+    "code:56565": "uptown-transit-center",
+    "code:55777": "uptown-transit-center",
+    "code:52579": "uptown-transit-center",
+    "code:51155": "uptown-transit-center",
+    "code:54700": "uptown-transit-center",
+    "code:57111": "uptown-transit-center",
+    "code:50212": "12th-street",
+    "code:55222": "12th-street",
+    "code:51111": "12th-street",
+    "code:53108": "12th-street",
+    "code:52999": "12th-street",
+    "code:52586": "12th-street",
+    "code:52584": "12th-street",
+    "code:52728": "12th-street",
+    "code:55557": "12th-street",
+    "code:51632": "jack-london-square",
+    "code:59400": "webster-atlantic",
+    "code:57700": "webster-atlantic",
+    "code:59255": "park-santa-clara",
+    "code:55511": "park-santa-clara",
+    "code:52537": "14th-avenue",
+    "code:52536": "14th-avenue",
+    "code:53111": "fruitvale-bart",
+    "code:55355": "fruitvale-bart",
+    "code:55886": "fruitvale-bart",
+    "code:55522": "fruitvale-bart",
+    "code:55533": "fruitvale-bart",
+    "code:55550": "fruitvale-bart",
+    "code:59000": "fruitvale-bart",
+    "code:51333": "fruitvale-bart",
+    "code:52601": "fruitvale-bart",
+    "code:52597": "fruitvale-bart",
+    "code:52492": "73rd-avenue",
+    "code:52489": "73rd-avenue",
+    "code:52464": "98th-avenue",
+    "code:52462": "98th-avenue",
+    "code:55005": "san-leandro-bart",
+    "code:53999": "san-leandro-bart",
+    "code:53331": "san-leandro-bart",
+    "code:55504": "san-leandro-bart",
+    "code:52541": "san-leandro-bart",
+    "code:57222": "foothill-fruitvale",
+    "code:56660": "foothill-fruitvale",
+    "code:51067": "grand-lake",
+    "code:55576": "grand-lake",
+    "code:55000": "dimond",
+    "code:51267": "dimond",
+    "code:52277": "mills-college",
+    "code:51991": "mills-college",
+    "code:58555": "eastmont-transit-center",
+    "code:55175": "eastmont-transit-center",
+    "code:52000": "eastmont-transit-center",
+    "code:57000": "eastmont-transit-center",
+    "code:55599": "eastmont-transit-center",
+    "code:51666": "eastmont-transit-center",
+    "code:53449": "eastmont-transit-center",
+    "code:55566": "eastmont-transit-center",
+    "code:53333": "bay-fair-bart",
+    "code:59933": "bay-fair-bart",
+    "code:53332": "bay-fair-bart",
+    "code:50248": "bay-fair-bart",
+    "code:53684": "bay-fair-bart",
+    "code:53520": "bay-fair-bart",
+    "code:59713": "bay-fair-bart",
+    "code:55666": "bay-fair-bart",
+    "code:56000": "bay-fair-bart",
+    "code:55532": "hayward-bart",
+    "code:51588": "hayward-bart",
+    "code:50555": "hayward-bart",
+    "code:55500": "hayward-bart",
+    "code:55911": "hayward-bart",
+    "code:55665": "hayward-bart",
+    "code:53330": "hayward-bart",
+    "code:55055": "hayward-bart",
+    "code:55255": "hayward-bart",
+    "code:51209": "hayward-bart",
+    "code:55667": "hayward-bart",
+    "code:53798": "hayward-bart",
+    "code:55404": "south-hayward-bart",
+    "code:56677": "south-hayward-bart",
+    "code:57400": "south-hayward-bart",
+    "code:55661": "south-hayward-bart",
+    "code:58881": "south-hayward-bart",
+    "code:59577": "south-hayward-bart",
+    "code:50783": "union-city-bart",
+    "code:50784": "union-city-bart",
+    "code:50797": "union-city-bart",
+    "code:50798": "union-city-bart",
+    "code:53852": "union-city-bart",
+    "code:53857": "union-city-bart",
+    "code:53867": "union-city-bart"
+  },
+  "badges": [
+    {
+      "line": "1T",
+      "num": "1T",
+      "x": 893,
+      "y": 1329,
+      "color": "#782B84",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 714,
+      "y": 670,
+      "color": "#A30D11",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 1486,
+      "y": 1922,
+      "color": "#008C95",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 1027,
+      "y": 1281,
+      "color": "#C79A00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "51A",
+      "num": "51A",
+      "x": 768,
+      "y": 782,
+      "color": "#E87722",
+      "textColor": "#000000"
+    },
+    {
+      "line": "51B",
+      "num": "51B",
+      "x": 460,
+      "y": 534,
+      "color": "#2E8B57",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "72",
+      "num": "72",
+      "x": 326,
+      "y": 292,
+      "color": "#2B589C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "NL",
+      "num": "NL",
+      "x": 340,
+      "y": 934,
+      "color": "#6A5ACD",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1800,
+      "minY": 40,
+      "maxY": 2100
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.395854,
+    "refLonEast": -122.016645,
+    "refXWest": 120,
+    "refXEast": 1660,
+    "refLatNorth": 37.970847,
+    "refLatSouth": 37.589744,
+    "refYNorth": 100,
+    "refYSouth": 2042
+  },
+  "stationIndex": [
+    {
+      "id": "12th-street",
+      "schematicId": "12th-street",
+      "name": "12th St Oakland",
+      "lat": 37.803207,
+      "lon": -122.272489,
+      "lines": ["1T", "40", "51A", "6", "72"],
+      "platformIds": ["2036", "2475", "2476", "2477", "6036", "6098", "6175", "6176", "6295"],
+      "departureRouteIds": [
+        "12",
+        "19",
+        "1T",
+        "22",
+        "30",
+        "40",
+        "51A",
+        "6",
+        "651",
+        "72",
+        "72L",
+        "72M",
+        "800",
+        "851",
+        "88",
+        "96"
+      ]
+    },
+    {
+      "id": "14th-avenue",
+      "schematicId": "14th-avenue",
+      "name": "14th Avenue",
+      "lat": 37.789312,
+      "lon": -122.245784,
+      "lines": ["1T"],
+      "platformIds": ["6160", "6161"],
+      "departureRouteIds": ["1T"]
+    },
+    {
+      "id": "73rd-avenue",
+      "schematicId": "73rd-avenue",
+      "name": "73rd Avenue",
+      "lat": 37.7599,
+      "lon": -122.188523,
+      "lines": ["1T"],
+      "platformIds": ["6142", "6143"],
+      "departureRouteIds": ["1T"]
+    },
+    {
+      "id": "98th-avenue",
+      "schematicId": "98th-avenue",
+      "name": "98th Avenue",
+      "lat": 37.743437,
+      "lon": -122.169821,
+      "lines": ["1T"],
+      "platformIds": ["6130", "6131"],
+      "departureRouteIds": ["1T"]
+    },
+    {
+      "id": "bay-fair-bart",
+      "schematicId": "bay-fair-bart",
+      "name": "Bay Fair BART",
+      "lat": 37.696663,
+      "lon": -122.125971,
+      "lines": ["40", "9"],
+      "platformIds": ["4221", "4222", "4224", "4226", "4448", "4449", "5550", "6093", "6094"],
+      "departureRouteIds": ["28", "35", "40", "801", "9", "93", "97"]
+    },
+    {
+      "id": "740",
+      "schematicId": "berkeley-amtrak",
+      "name": "Berkeley Amtrak",
+      "lat": 37.867275,
+      "lon": -122.300677,
+      "lines": ["51B"],
+      "platformIds": ["740"],
+      "departureRouteIds": ["51B", "802"]
+    },
+    {
+      "id": "college-ashby",
+      "schematicId": "college-ashby",
+      "name": "College & Ashby",
+      "lat": 37.857287,
+      "lon": -122.252988,
+      "lines": ["51B"],
+      "platformIds": ["384", "385"],
+      "departureRouteIds": ["22", "27", "51B", "604", "605", "851"]
+    },
+    {
+      "id": "contra-costa-college",
+      "schematicId": "contra-costa-college",
+      "name": "Contra Costa College",
+      "lat": 37.970909,
+      "lon": -122.340413,
+      "lines": ["72"],
+      "platformIds": ["4502", "4503", "4504", "4505", "4506", "4507", "4508", "4509", "4510"],
+      "departureRouteIds": ["669", "689", "71", "72", "72L", "74", "76"]
+    },
+    {
+      "id": "dimond",
+      "schematicId": "dimond",
+      "name": "Dimond",
+      "lat": 37.800546,
+      "lon": -122.216622,
+      "lines": ["NL"],
+      "platformIds": ["3128", "5266"],
+      "departureRouteIds": ["57", "653", "657", "658", "680", "805", "96", "NL", "NX"]
+    },
+    {
+      "id": "downtown-berkeley",
+      "schematicId": "downtown-berkeley",
+      "name": "Downtown Berkeley",
+      "lat": 37.870194,
+      "lon": -122.26773,
+      "lines": ["51B", "6"],
+      "platformIds": ["6090", "6402", "649"],
+      "departureRouteIds": [
+        "18",
+        "22",
+        "27",
+        "51B",
+        "52",
+        "6",
+        "604",
+        "605",
+        "7",
+        "800",
+        "851",
+        "F"
+      ]
+    },
+    {
+      "id": "eastmont-transit-center",
+      "schematicId": "eastmont-transit-center",
+      "name": "Eastmont Transit Center",
+      "lat": 37.769296,
+      "lon": -122.174358,
+      "lines": ["40", "NL"],
+      "platformIds": ["2709", "2710", "2711", "2712", "2713", "2714", "2804", "2805"],
+      "departureRouteIds": [
+        "40",
+        "45",
+        "57",
+        "638",
+        "657",
+        "680",
+        "73",
+        "805",
+        "840",
+        "98",
+        "NL",
+        "NX3"
+      ]
+    },
+    {
+      "id": "el-cerrito-del-norte-bart",
+      "schematicId": "el-cerrito-del-norte-bart",
+      "name": "El Cerrito del Norte BART",
+      "lat": 37.92429,
+      "lon": -122.316396,
+      "lines": ["72"],
+      "platformIds": ["6230", "6231", "6232", "862", "866", "867"],
+      "departureRouteIds": ["667", "7", "70", "72", "72L", "72M", "76", "800"]
+    },
+    {
+      "id": "el-cerrito-plaza-bart",
+      "schematicId": "el-cerrito-plaza-bart",
+      "name": "El Cerrito Plaza BART",
+      "lat": 37.903153,
+      "lon": -122.299325,
+      "lines": ["72"],
+      "platformIds": ["5937", "5938", "872", "873", "874", "875"],
+      "departureRouteIds": ["27", "71", "72", "72M", "G"]
+    },
+    {
+      "id": "foothill-fruitvale",
+      "schematicId": "foothill-fruitvale",
+      "name": "Foothill & Fruitvale",
+      "lat": 37.783584,
+      "lon": -122.222515,
+      "lines": ["40"],
+      "platformIds": ["2806", "2807"],
+      "departureRouteIds": ["40", "840"]
+    },
+    {
+      "id": "fruitvale-bart",
+      "schematicId": "fruitvale-bart",
+      "name": "Fruitvale BART",
+      "lat": 37.775335,
+      "lon": -122.225369,
+      "lines": ["1T", "51A"],
+      "platformIds": [
+        "2837",
+        "2838",
+        "2839",
+        "2840",
+        "2841",
+        "2842",
+        "2843",
+        "2844",
+        "6181",
+        "6182"
+      ],
+      "departureRouteIds": [
+        "14",
+        "19",
+        "1T",
+        "30",
+        "31",
+        "51A",
+        "54",
+        "62",
+        "639",
+        "648",
+        "654",
+        "655",
+        "703",
+        "851",
+        "O"
+      ]
+    },
+    {
+      "id": "grand-lake",
+      "schematicId": "grand-lake",
+      "name": "Grand Lake",
+      "lat": 37.809706,
+      "lon": -122.247528,
+      "lines": ["NL"],
+      "platformIds": ["3134", "5241"],
+      "departureRouteIds": ["22", "57", "653", "657", "658", "680", "688", "805", "NL", "NX"]
+    },
+    {
+      "id": "hayward-bart",
+      "schematicId": "hayward-bart",
+      "name": "Hayward BART",
+      "lat": 37.670239,
+      "lon": -122.08718,
+      "lines": ["9"],
+      "platformIds": [
+        "1582",
+        "1583",
+        "1584",
+        "1585",
+        "1586",
+        "1589",
+        "1590",
+        "1594",
+        "1595",
+        "5259",
+        "5603",
+        "6522"
+      ],
+      "departureRouteIds": ["28", "34", "41", "56", "60", "801", "86", "9", "93", "95"]
+    },
+    {
+      "id": "5556",
+      "schematicId": "jack-london-square",
+      "name": "Jack London Square",
+      "lat": 37.796567,
+      "lon": -122.27785,
+      "lines": ["72"],
+      "platformIds": ["5556"],
+      "departureRouteIds": ["72", "72L", "72M"]
+    },
+    {
+      "id": "mills-college",
+      "schematicId": "mills-college",
+      "name": "Mills College",
+      "lat": 37.783232,
+      "lon": -122.188018,
+      "lines": ["NL"],
+      "platformIds": ["3145", "3639"],
+      "departureRouteIds": ["57", "638", "657", "680", "805", "NL", "NX", "NX3"]
+    },
+    {
+      "id": "park-santa-clara",
+      "schematicId": "park-santa-clara",
+      "name": "Park & Santa Clara",
+      "lat": 37.765284,
+      "lon": -122.241692,
+      "lines": ["51A"],
+      "platformIds": ["147", "148"],
+      "departureRouteIds": ["51A", "851", "O"]
+    },
+    {
+      "id": "rockridge-bart",
+      "schematicId": "rockridge-bart",
+      "name": "Rockridge BART",
+      "lat": 37.84455,
+      "lon": -122.251687,
+      "lines": ["51A", "51B"],
+      "platformIds": ["2551", "3683", "3720"],
+      "departureRouteIds": ["51A", "51B", "851"]
+    },
+    {
+      "id": "salesforce-transit-center",
+      "schematicId": "salesforce-transit-center",
+      "name": "Salesforce Transit Center",
+      "lat": 37.78818,
+      "lon": -122.397909,
+      "lines": ["NL"],
+      "platformIds": [
+        "5826",
+        "5828",
+        "5829",
+        "5832",
+        "5833",
+        "5834",
+        "5835",
+        "5839",
+        "5840",
+        "5842",
+        "5843",
+        "5844",
+        "5845",
+        "5847"
+      ],
+      "departureRouteIds": [
+        "701",
+        "702",
+        "703",
+        "E",
+        "F",
+        "FS",
+        "G",
+        "J",
+        "L",
+        "NL",
+        "NX",
+        "NX3",
+        "O",
+        "P",
+        "V",
+        "W"
+      ]
+    },
+    {
+      "id": "san-leandro-bart",
+      "schematicId": "san-leandro-bart",
+      "name": "San Leandro BART",
+      "lat": 37.721801,
+      "lon": -122.160511,
+      "lines": ["1T", "9"],
+      "platformIds": ["4367", "4368", "4369", "4370", "6164"],
+      "departureRouteIds": ["1T", "28", "34", "35", "801", "9"]
+    },
+    {
+      "id": "san-pablo-40th",
+      "schematicId": "san-pablo-40th",
+      "name": "San Pablo & 40th",
+      "lat": 37.830609,
+      "lon": -122.279851,
+      "lines": ["72"],
+      "platformIds": ["965", "969"],
+      "departureRouteIds": ["72", "72L", "72M", "802"]
+    },
+    {
+      "id": "san-pablo-university",
+      "schematicId": "san-pablo-university",
+      "name": "San Pablo & University",
+      "lat": 37.869064,
+      "lon": -122.291725,
+      "lines": ["51B", "72"],
+      "platformIds": ["643", "773", "774", "776"],
+      "departureRouteIds": ["51B", "72", "72L", "72M", "800", "802", "FS", "G"]
+    },
+    {
+      "id": "south-hayward-bart",
+      "schematicId": "south-hayward-bart",
+      "name": "South Hayward BART",
+      "lat": 37.634556,
+      "lon": -122.056834,
+      "lines": ["9"],
+      "platformIds": ["1751", "1752", "1754", "1755", "1756", "1757"],
+      "departureRouteIds": ["41", "60", "801", "86", "9"]
+    },
+    {
+      "id": "telegraph-40th",
+      "schematicId": "telegraph-40th",
+      "name": "Telegraph & 40th",
+      "lat": 37.829498,
+      "lon": -122.264507,
+      "lines": ["6"],
+      "platformIds": ["3548", "3549"],
+      "departureRouteIds": ["6", "800"]
+    },
+    {
+      "id": "telegraph-ashby",
+      "schematicId": "telegraph-ashby",
+      "name": "Telegraph & Ashby",
+      "lat": 37.855967,
+      "lon": -122.259599,
+      "lines": ["6"],
+      "platformIds": ["5545", "727"],
+      "departureRouteIds": ["6", "800"]
+    },
+    {
+      "id": "telegraph-bancroft",
+      "schematicId": "telegraph-bancroft",
+      "name": "Telegraph & Bancroft",
+      "lat": 37.867839,
+      "lon": -122.25864,
+      "lines": ["51B", "6"],
+      "platformIds": ["5348", "5597", "5598", "6405"],
+      "departureRouteIds": ["22", "27", "36", "51B", "52", "6", "604", "605", "851"]
+    },
+    {
+      "id": "union-city-bart",
+      "schematicId": "union-city-bart",
+      "name": "Union City BART",
+      "lat": 37.589894,
+      "lon": -122.01684,
+      "lines": ["9"],
+      "platformIds": ["4667", "4668", "4670", "4671", "6546", "6547", "6550"],
+      "departureRouteIds": ["200", "211", "216", "281", "801", "9", "97"]
+    },
+    {
+      "id": "uptown-transit-center",
+      "schematicId": "uptown-transit-center",
+      "name": "Uptown Transit Center",
+      "lat": 37.80908,
+      "lon": -122.2684,
+      "lines": ["1T", "51A", "6", "72", "NL"],
+      "platformIds": ["2094", "2487", "2488", "2489", "3613", "3677", "3678", "3679", "6172"],
+      "departureRouteIds": [
+        "12",
+        "18",
+        "1T",
+        "51A",
+        "6",
+        "633",
+        "651",
+        "72",
+        "72L",
+        "72M",
+        "800",
+        "802",
+        "805",
+        "851",
+        "88",
+        "NL"
+      ]
+    },
+    {
+      "id": "webster-atlantic",
+      "schematicId": "webster-atlantic",
+      "name": "Webster & Atlantic",
+      "lat": 37.779082,
+      "lon": -122.276692,
+      "lines": ["51A"],
+      "platformIds": ["166", "203"],
+      "departureRouteIds": ["19", "30", "51A", "851", "96", "O", "W"]
+    }
+  ]
+}
