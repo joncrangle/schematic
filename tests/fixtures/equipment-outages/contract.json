@@ -56,6 +56,38 @@
     "sentence": {
       "items": "root.bsa",
       "sentence": "description.#cdata-section"
+    },
+    "station": {
+      "elevators": "lifts",
+      "escalators": "stairs",
+      "id": "no",
+      "location": "where",
+      "status": "state",
+      "working": "working",
+      "stationIds": {
+        "A1": "elm",
+        "0B": "harbor"
+      },
+      "share": {
+        "prefix": ["0", "1"],
+        "keep": "others"
+      }
+    },
+    "stationRest": {
+      "elevators": "lifts",
+      "escalators": "stairs",
+      "id": "no",
+      "location": "where",
+      "status": "state",
+      "working": "working",
+      "stationIds": {
+        "A1": "elm",
+        "0B": "harbor"
+      },
+      "share": {
+        "prefix": ["0", "1"],
+        "keep": "matching"
+      }
     }
   },
   "valid": [
@@ -1019,6 +1051,178 @@
         ],
         "partial": true
       }
+    },
+    {
+      "name": "units keyed by station, out unless they say they work",
+      "list": "station",
+      "payload": {
+        "0B": {
+          "lifts": [
+            {
+              "no": "3",
+              "state": "investigating",
+              "where": "To Track 1"
+            }
+          ],
+          "stairs": []
+        },
+        "A1": {
+          "lifts": [
+            {
+              "no": "1",
+              "state": "Working",
+              "where": "To Track 2"
+            },
+            {
+              "no": "2",
+              "state": "Not Working",
+              "where": "To Track 3."
+            }
+          ],
+          "stairs": [
+            {
+              "no": "2",
+              "state": "long term outage",
+              "where": ""
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "equipment-outages:elevator:2",
+            "title": "Elevator out of service",
+            "description": "Elevator: To Track 3.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "elm"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "2",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "",
+                "rawText": "Elevator out of service. Elevator: To Track 3."
+              }
+            ]
+          },
+          {
+            "id": "equipment-outages:escalator:2",
+            "title": "Escalator out of service",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "elm"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "2",
+                "type": "escalator",
+                "equipment": "Escalator",
+                "location": "",
+                "rawText": "Escalator out of service"
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "the stations another agency leaves, by several prefixes",
+      "list": "stationRest",
+      "payload": {
+        "0B": {
+          "lifts": [
+            {
+              "no": "3",
+              "state": "investigating",
+              "where": "To Track 1"
+            }
+          ],
+          "stairs": []
+        },
+        "A1": {
+          "lifts": [
+            {
+              "no": "1",
+              "state": "Working",
+              "where": "To Track 2"
+            },
+            {
+              "no": "2",
+              "state": "Not Working",
+              "where": "To Track 3."
+            }
+          ],
+          "stairs": [
+            {
+              "no": "2",
+              "state": "long term outage",
+              "where": ""
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "equipment-outages:elevator:3",
+            "title": "Elevator out of service",
+            "description": "Elevator: To Track 1.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "harbor"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "3",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "",
+                "rawText": "Elevator out of service. Elevator: To Track 1."
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a unit without a status and a station without its lists",
+      "list": "station",
+      "payload": {
+        "A1": {
+          "lifts": [
+            {
+              "no": "1",
+              "state": null,
+              "where": "To Track 2"
+            },
+            {
+              "no": "2",
+              "state": "Working",
+              "where": "To Track 3"
+            }
+          ],
+          "stairs": []
+        },
+        "A2": {}
+      },
+      "expected": {
+        "alerts": [],
+        "partial": true
+      }
     }
   ],
   "invalid": [
@@ -1142,6 +1346,19 @@
           }
         }
       }
+    },
+    {
+      "name": "an error document in place of stations",
+      "list": "station",
+      "payload": {
+        "title": "Not Found",
+        "status": 404
+      }
+    },
+    {
+      "name": "no stations",
+      "list": "station",
+      "payload": {}
     }
   ]
 }

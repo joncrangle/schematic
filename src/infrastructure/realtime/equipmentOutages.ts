@@ -1,4 +1,4 @@
-import type { EquipmentFields, EquipmentList } from "~/agencies/types";
+import type { EquipmentByStation, EquipmentFields, EquipmentList } from "~/agencies/types";
 import { stripHtml } from "./stripHtml";
 
 type Fields = Readonly<Record<string, unknown>>;
@@ -59,7 +59,8 @@ function stationIds(value: unknown, list: EquipmentFields): readonly string[] | 
   ];
   if (list.share) {
     const { prefix, keep } = list.share;
-    const matching = published.filter((id) => id.startsWith(prefix));
+    const prefixes = typeof prefix === "string" ? [prefix] : prefix;
+    const matching = published.filter((id) => prefixes.some((own) => id.startsWith(own)));
     const isKept =
       keep === "matching"
         ? matching.length > 0
@@ -69,13 +70,15 @@ function stationIds(value: unknown, list: EquipmentFields): readonly string[] | 
   return published.map((id) => list.stationIds?.[id] ?? `${list.stationIdPrefix ?? ""}${id}`);
 }
 
-const SENTENCE_FIELDS: EquipmentFields = {
+/** Where records built here keep each fact. */
+const UNIT_FIELDS = {
   id: "unit",
+  type: "type",
   outWhen: "isOut",
   station: "code",
-  stationName: "name",
   location: "place",
 };
+const SENTENCE_FIELDS: EquipmentFields = { ...UNIT_FIELDS, type: undefined };
 const OUTAGES = /^There (?:is|are) ([0-9]+) elevators? out of service at this time: (.+)$/;
 const ALL_CLEAR =
   /^(?:(?:Attention passengers: )?All elevators are in service|There are no elevators out of service(?: at this time)?)\.?(?: Thank you\.?)?$/i;
@@ -96,17 +99,47 @@ function sentenceRecords(value: unknown): readonly unknown[] {
   return [isOutage ? { isOut: true, place: text } : undefined];
 }
 
+/** Every unit of a response keyed by station code. One without a status is unreadable. */
+function stationRecords(payload: unknown, list: EquipmentByStation): readonly unknown[] {
+  if (!isFields(payload)) return [];
+  return Object.entries(payload).flatMap(([code, station]) =>
+    (["elevators", "escalators"] as const).flatMap((kind) => {
+      const units = at(station, list[kind]);
+      if (!Array.isArray(units)) return [undefined];
+      return units.map((unit: unknown) => {
+        const status = token(at(unit, list.status)).toLowerCase();
+        return {
+          unit: at(unit, list.id),
+          type: kind.slice(0, -1),
+          isOut: status ? status !== list.working.toLowerCase() : undefined,
+          code,
+          place: at(unit, list.location),
+        };
+      });
+    }),
+  );
+}
+
 /**
  * Reads an operator's list of elevators and escalators, or of only those out of service. The
  * publisher's own type and station decide what an outage is and where, never its wording.
  */
 export function normalizeEquipmentOutages(payload: unknown, source: EquipmentList | undefined) {
   if (!source) throw new Error("Equipment outages need their field names");
-  const items = source.items ? at(payload, source.items) : payload;
+  const items =
+    "working" in source
+      ? stationRecords(payload, source)
+      : source.items
+        ? at(payload, source.items)
+        : payload;
   // Every operator always has a unit to list, so an empty answer is a broken one.
   if (!Array.isArray(items) || items.length === 0) throw new Error("No equipment list");
   const isSentence = "sentence" in source;
-  const list = isSentence ? SENTENCE_FIELDS : source;
+  const list: EquipmentFields = isSentence
+    ? SENTENCE_FIELDS
+    : "working" in source
+      ? { ...source, ...UNIT_FIELDS }
+      : source;
   const records = isSentence
     ? items.flatMap((item) => sentenceRecords(at(item, source.sentence)))
     : items;
@@ -132,7 +165,7 @@ export function normalizeEquipmentOutages(payload: unknown, source: EquipmentLis
     const where = sentences(at(record, list.location));
     const lines = list.stationLines ? token(at(record, list.stationLines)) : "";
     const withLines = (name: string) => (name && lines ? `${name} (${lines})` : name);
-    const station = withLines(sentences(at(record, list.stationName)));
+    const station = withLines(list.stationName ? sentences(at(record, list.stationName)) : "");
     const code = at(record, list.station);
     const listed = Array.isArray(code) ? code : withLines(token(code));
     if (!published || (!where && !station && listed.length === 0)) {

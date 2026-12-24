@@ -103,6 +103,8 @@ export interface FetchAgencyAlertsOptions {
    * riders: push evaluation never sets it.
    */
   readonly keepFailedPages?: boolean;
+  /** Reaches every data centre, for sources declaring `sharedLastGood`. */
+  readonly sharedReads?: import("~/domain/surface/sharedStationReads").SharedStationReads;
   /** Workers poll these types; other types reuse a recent observation or fetch on a miss. */
   readonly sourceTypes?: readonly AlertSource["type"][];
 }
@@ -770,6 +772,7 @@ function alertFeedContext(
     hostingTarget,
     sourceTypes: options.sourceTypes,
     keepFailedPages: options.keepFailedPages,
+    sharedReads: options.sharedReads,
     requestCache: options.requestCache,
     assembled: assembledFeeds(
       conditionalStore ??

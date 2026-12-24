@@ -680,6 +680,22 @@ const NoticeListSchema = Schema.Struct({
   detailsUrl: Schema.optional(HttpUrlSchema),
 });
 
+const equipmentPlaceFields = {
+  /** Our station ID for a published code, where adding `stationIdPrefix` doesn't give it. */
+  stationIds: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+  stationIdPrefix: Schema.optional(NonBlankStringSchema),
+  /**
+   * For a list several agencies share: whether this one shows the units whose station IDs start
+   * with a `prefix` or all the others. A unit without a station belongs to the others.
+   */
+  share: Schema.optional(
+    Schema.Struct({
+      prefix: Schema.Union([NonBlankStringSchema, NonEmptyStringArraySchema]),
+      keep: Schema.Literals(["matching", "others"]),
+    }),
+  ),
+};
+
 /** Where `equipment-outages` finds each fact in an operator's list of elevators and escalators. */
 const EquipmentFieldsSchema = Schema.Struct({
   /** Absent when the response is itself the list. */
@@ -693,12 +709,9 @@ const EquipmentFieldsSchema = Schema.Struct({
   plannedWhen: Schema.optional(FieldPathSchema),
   /** The station's code, or a list of its stop IDs. */
   station: FieldPathSchema,
-  stationName: FieldPathSchema,
+  stationName: Schema.optional(FieldPathSchema),
   /** The station's lines, added as `Elm (A/B)` to a name or code that several stations share. */
   stationLines: Schema.optional(FieldPathSchema),
-  /** Our station ID for a published code, where adding `stationIdPrefix` doesn't give it. */
-  stationIds: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
-  stationIdPrefix: Schema.optional(NonBlankStringSchema),
   /** Which unit at the station it is. */
   location: FieldPathSchema,
   /** What the outage cuts off, and any other way the operator gives. */
@@ -707,13 +720,7 @@ const EquipmentFieldsSchema = Schema.Struct({
   /** Local `YYYY-MM-DDTHH:MM:SS` or `MM/DD/YYYY hh:mm:ss AM` stamps. */
   since: Schema.optional(FieldPathSchema),
   returns: Schema.optional(FieldPathSchema),
-  /**
-   * For a list several agencies share: whether this one shows the units whose station IDs start
-   * with `prefix` or all the others. A unit without a station belongs to the others.
-   */
-  share: Schema.optional(
-    Schema.Struct({ prefix: NonBlankStringSchema, keep: Schema.Literals(["matching", "others"]) }),
-  ),
+  ...equipmentPlaceFields,
 });
 export type EquipmentFields = Schema.Schema.Type<typeof EquipmentFieldsSchema>;
 
@@ -723,7 +730,25 @@ const EquipmentSentenceSchema = Schema.Struct({
   /** `There are 2 elevators out of service at this time: ELM: Street; OAK: Platform`. */
   sentence: Schema.String.check(Schema.isPattern(/^[\w#-]+(?:\.[\w#-]+)*$/)),
 });
-const EquipmentListSchema = Schema.Union([EquipmentFieldsSchema, EquipmentSentenceSchema]);
+
+/** For a response keyed by station code, each holding a list of elevators and one of escalators. */
+const EquipmentByStationSchema = Schema.Struct({
+  elevators: FieldPathSchema,
+  escalators: FieldPathSchema,
+  id: FieldPathSchema,
+  location: FieldPathSchema,
+  status: FieldPathSchema,
+  /** The only status of a unit in service, in any case. A unit with any other is out. */
+  working: NonBlankStringSchema,
+  ...equipmentPlaceFields,
+});
+export type EquipmentByStation = Schema.Schema.Type<typeof EquipmentByStationSchema>;
+
+const EquipmentListSchema = Schema.Union([
+  EquipmentFieldsSchema,
+  EquipmentSentenceSchema,
+  EquipmentByStationSchema,
+]);
 export type EquipmentList = Schema.Schema.Type<typeof EquipmentListSchema>;
 
 /** A provider-selected upstream alert source. Core owns every adapter. */
@@ -792,6 +817,11 @@ export const AlertSourceSchema = Schema.Union([
     equipmentList: Schema.optional(EquipmentListSchema),
     /** The publisher answers some valid requests with HTTP 400, so a refused one is asked again. */
     retriesRefusals: Schema.optional(Schema.Literal(true)),
+    /**
+     * For an outage list whose publisher refuses some of Cloudflare's data centres: a failed read
+     * shows the last complete list any other one read, marked stale. Opt-in.
+     */
+    sharedLastGood: Schema.optional(Schema.Literal(true)),
     /** The Connexionz project (operator) whose notices this source reads. */
     projectTag: Schema.optional(Schema.Int),
     /** InfoWeb stops whose boards together list every line, for a planner with no notice list. */
@@ -825,6 +855,8 @@ export const AlertSourceSchema = Schema.Union([
           path: ["equipmentList"],
           issue: "is required by, and only for, equipment-outages",
         };
+      if (source.sharedLastGood && !isEquipment)
+        return { path: ["sharedLastGood"], issue: "is only for equipment-outages" };
       if ((source.partialOnFailure === true) !== isEquipment)
         return {
           path: ["partialOnFailure"],
@@ -3564,6 +3596,7 @@ export interface ProviderRuntimeContext {
   readonly requestCache?: RequestScopedEffectCache;
   readonly alertSourceTypes?: readonly AlertSource["type"][];
   readonly keepFailedAlertPages?: boolean;
+  readonly sharedStationReads?: import("~/domain/surface/sharedStationReads").SharedStationReads;
   readonly fetch: typeof fetch;
   readonly now: () => number;
   readonly locale?: UiLocale;

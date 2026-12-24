@@ -59,9 +59,25 @@ pub enum Keep {
 }
 
 #[derive(Clone, Debug, Deserialize)]
+#[serde(untagged)]
+pub enum Prefixes {
+    One(String),
+    Several(Vec<String>),
+}
+
+impl Prefixes {
+    fn as_slice(&self) -> &[String] {
+        match self {
+            Self::One(prefix) => std::slice::from_ref(prefix),
+            Self::Several(prefixes) => prefixes,
+        }
+    }
+}
+
+#[derive(Clone, Debug, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Share {
-    pub prefix: String,
+    pub prefix: Prefixes,
     pub keep: Keep,
 }
 
@@ -78,7 +94,7 @@ pub struct EquipmentFields {
     /// True or `Y` on an outage still to come, which is left out.
     pub planned_when: Option<String>,
     pub station: String,
-    pub station_name: String,
+    pub station_name: Option<String>,
     /// Added as `Elm (A/B)` to a name or code that several stations share.
     pub station_lines: Option<String>,
     #[serde(default)]
@@ -100,10 +116,70 @@ pub struct EquipmentSentence {
     pub sentence: String,
 }
 
+/// For a response keyed by station code, each holding a list of elevators and one of escalators.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct EquipmentByStation {
+    pub elevators: String,
+    pub escalators: String,
+    pub id: String,
+    pub location: String,
+    pub status: String,
+    /// The only status of a unit in service, in any case. A unit with any other is out.
+    pub working: String,
+    #[serde(default)]
+    pub station_ids: BTreeMap<String, String>,
+    pub station_id_prefix: Option<String>,
+    pub share: Option<Share>,
+}
+
+impl EquipmentByStation {
+    /// Where the records built from it keep each fact.
+    fn fields(&self) -> EquipmentFields {
+        EquipmentFields {
+            r#type: Some("type".into()),
+            station_name: None,
+            station_ids: self.station_ids.clone(),
+            station_id_prefix: self.station_id_prefix.clone(),
+            share: self.share.clone(),
+            ..SENTENCE_FIELDS.clone()
+        }
+    }
+
+    /// Every unit of the response. One without a status is unreadable.
+    fn records(&self, payload: &Value) -> Vec<Value> {
+        let working = self.working.to_lowercase();
+        let mut records = Vec::new();
+        for (code, station) in payload.as_object().into_iter().flatten() {
+            for (kind, path) in [
+                ("elevator", &self.elevators),
+                ("escalator", &self.escalators),
+            ] {
+                let Some(units) = at(station, path).as_array() else {
+                    records.push(Value::Null);
+                    continue;
+                };
+                records.extend(units.iter().map(|unit| {
+                    let status = text(at(unit, &self.status)).to_lowercase();
+                    json!({
+                        "unit": at(unit, &self.id),
+                        "type": kind,
+                        "isOut": (!status.is_empty()).then(|| status != working),
+                        "code": code,
+                        "place": at(unit, &self.location),
+                    })
+                }));
+            }
+        }
+        records
+    }
+}
+
 #[derive(Clone, Debug, Deserialize)]
 #[serde(untagged)]
 pub enum EquipmentList {
     Sentence(EquipmentSentence),
+    ByStation(Box<EquipmentByStation>),
     Fields(Box<EquipmentFields>),
 }
 
@@ -113,6 +189,18 @@ impl EquipmentList {
         match self {
             Self::Sentence(list) => {
                 PATH.is_match(&list.items) && SENTENCE_PATH.is_match(&list.sentence)
+            }
+            Self::ByStation(list) => {
+                let paths = [
+                    &list.elevators,
+                    &list.escalators,
+                    &list.id,
+                    &list.location,
+                    &list.status,
+                ];
+                paths.into_iter().all(|path| PATH.is_match(path))
+                    && !list.working.trim().is_empty()
+                    && list.fields().is_valid()
             }
             Self::Fields(list) => list.is_valid(),
         }
@@ -129,7 +217,7 @@ impl EquipmentFields {
             self.planned_when.as_ref(),
             self.station_lines.as_ref(),
             Some(&self.station),
-            Some(&self.station_name),
+            self.station_name.as_ref(),
             Some(&self.location),
             self.details.as_ref(),
             self.reason.as_ref(),
@@ -142,8 +230,12 @@ impl EquipmentFields {
                 .iter()
                 .flat_map(|(code, id)| [code, id])
                 .chain(self.station_id_prefix.as_ref())
-                .chain(self.share.as_ref().map(|share| &share.prefix))
+                .chain(self.share.iter().flat_map(|share| share.prefix.as_slice()))
                 .all(|name| !name.trim().is_empty())
+            && self
+                .share
+                .as_ref()
+                .is_none_or(|share| !share.prefix.as_slice().is_empty())
     }
 
     /// `None` for a unit another agency shows, from a list several of them share.
@@ -160,7 +252,7 @@ impl EquipmentFields {
         if let Some(Share { prefix, keep }) = &self.share {
             let matching = published
                 .iter()
-                .filter(|id| id.starts_with(prefix.as_str()))
+                .filter(|id| prefix.as_slice().iter().any(|own| id.starts_with(own)))
                 .count();
             let is_kept = match keep {
                 Keep::Matching => matching > 0,
@@ -188,7 +280,6 @@ static SENTENCE_FIELDS: LazyLock<EquipmentFields> = LazyLock::new(|| {
         "id": "unit",
         "outWhen": "isOut",
         "station": "code",
-        "stationName": "name",
         "location": "place",
     }))
     .unwrap()
@@ -288,6 +379,9 @@ fn sentence_records(value: &Value) -> Vec<Value> {
 pub fn normalize(payload: &Value, source: &EquipmentList) -> Result<Value, io::Error> {
     match source {
         EquipmentList::Fields(list) => normalize_records(payload, list),
+        EquipmentList::ByStation(source) => {
+            normalize_records(&Value::Array(source.records(payload)), &source.fields())
+        }
         EquipmentList::Sentence(source) => {
             let records = at(payload, &source.items)
                 .as_array()
@@ -349,7 +443,7 @@ fn normalize_records(payload: &Value, list: &EquipmentFields) -> Result<Value, i
                 format!("{name} ({lines})")
             }
         };
-        let station = with_lines(sentences(at(record, &list.station_name)));
+        let station = with_lines(sentences(field(record, list.station_name.as_ref())));
         let listed = match at(record, &list.station) {
             Value::Array(ids) => json!(ids),
             code => json!(with_lines(text(code))),

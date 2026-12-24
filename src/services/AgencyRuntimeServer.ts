@@ -7,6 +7,7 @@ import { upstreamFetch } from "~/infrastructure/http/upstreamFetch";
 import { getFeedSecret } from "~/infrastructure/env/ServerEnv";
 import { getDevRequestOrigin } from "./devRequestOrigin";
 import { getAlertIdentityLookups } from "./AlertIdentityServer";
+import { createSharedStationReads } from "./sharedStationReads";
 import { lazyAgencySurfaceStore } from "./surface/agencyStore";
 
 /** Owns server defaults for every capability, including snapshots requested by Nearby. */
@@ -30,6 +31,10 @@ export function createServerAgencyRuntime(
         Effect.flatMap((store) => store.getAllRoutes()),
         Effect.map((routes) => new Map(routes.map((route) => [route.id, route.shortName]))),
       ),
+    sharedStationReads: createSharedStationReads(
+      provider.manifest.id,
+      lazyAgencySurfaceStore(provider.manifest.id, provider.schematic?.stationIndex),
+    ),
     ...overrides,
   });
 }

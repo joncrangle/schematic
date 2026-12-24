@@ -240,6 +240,7 @@
         "secretName": "FEED_BART_API_KEY"
       },
       "retriesRefusals": true,
+      "sharedLastGood": true,
       "coverage": "partial",
       "partialOnFailure": true,
       "language": "en",
