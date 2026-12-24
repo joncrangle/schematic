@@ -347,6 +347,27 @@
       "language": "en",
       "coverage": "partial",
       "pollIntervalSeconds": 120
+    },
+    {
+      "type": "json",
+      "parser": "equipment-outages",
+      "url": "https://www3.septa.org/api/v2/elevators/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 900,
+      "equipmentList": {
+        "id": "elevator_id",
+        "outWhen": "is_out",
+        "station": "stops",
+        "stationName": "station_name",
+        "location": "elevator_name",
+        "details": "display_message",
+        "share": {
+          "prefix": "90",
+          "keep": "matching"
+        }
+      }
     }
   ],
   "alertInterpretation": {
