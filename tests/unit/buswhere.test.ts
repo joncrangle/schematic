@@ -27,9 +27,11 @@ describe("BusWhere", () => {
         },
       },
       now,
+      // The answer is 30 seconds old.
+      now - 30_000,
     );
     expect(
-      result.arrivals.map((a) => [a.stopId, (a.predictedTime - now) / 1000, a.isRealtime]),
+      result.arrivals.map((a) => [a.stopId, (a.predictedTime - now) / 1000 + 30, a.isRealtime]),
     ).toEqual([
       ["s1", 60, false],
       ["s1", 600, false],
