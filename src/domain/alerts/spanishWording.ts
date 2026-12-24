@@ -4,7 +4,7 @@ import { isSpanish } from "./riderWording";
 
 /** A first look every notice pays for, so it stays one small pattern. */
 const SPANISH_WORD =
-  /(?<![\p{L}\d])(?:servicios?|autob(?:ús|uses|úses)|rutas?|paradas?|hoy|desv[ií]os?|desviad[oa]s?|horarios?|l[ií]neas|ascensor(?:es)?|elevador(?:es)?|retrasos?|cerrad[oa]s?|suspendid[oa]s?|cancelad[oa]s?|debido)(?![\p{L}\d])/iu;
+  /(?<![\p{L}\d])(?:servicios?|autob(?:ús|uses|úses)|rutas?|paradas?|hoy|desv[ií]os?|desviad[oa]s?|horarios?|l[ií]neas|ascensor(?:es)?|elevador(?:es)?|retrasos?|cerrad[oa]s?|suspendid[oa]s?|cancelad[oa]s?|debido|tren(?:es)?)(?![\p{L}\d])/iu;
 
 const DAYS = "Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday".split("|");
 const SPANISH_DAYS = "domingo|lunes|martes|miercoles|jueves|viernes|sabado".split("|");
@@ -38,12 +38,23 @@ const phrase = (source: string) =>
 function compile() {
   const day = SPANISH_DAYS.join("|");
   const month = SPANISH_MONTHS.map((name) => `${name}|${name.slice(0, 3)}\\.?`).join("|");
-  const kind = "(?: de (autobus|autobuses|bus|transporte|transito)(?: publico)?)?";
+  const mode =
+    "autobus|autobuses|bus|transporte|transito|tren ligero|tren|trenes|metro|tranvias?|ferry|ferris|transbordador(?:es)?|barcos?";
+  const kind = `(?: de (${mode})(?: publico)?(?: (?:y|e|o|u|ni)(?: de)? (${mode}))?)?`;
+  const modeName = (word: string) => {
+    if (/ ligero$/iu.test(word)) return "light rail";
+    if (/^tranv/iu.test(word)) return "streetcar";
+    if (/^tr[aá]ns(?:p|it)/iu.test(word)) return "transit";
+    // An agency's metro may be its rail or its subway, and "train" is either.
+    if (/^(?:tren|metro)/iu.test(word)) return "train";
+    return /^(?:f|trans|barco)/iu.test(word) ? "ferry" : "bus";
+  };
   const what = `(?: (local|regular|expreso))?${kind}`;
-  const service = (kindOf?: string, quality?: string) =>
+  const service = (kindOf?: string, quality?: string, other?: string) =>
     [
       quality?.replace(/^expreso$/iu, "express"),
-      kindOf && (/^t/iu.test(kindOf) ? "transit" : "bus"),
+      kindOf && modeName(kindOf),
+      other && `or ${modeName(other)}`,
     ]
       .filter(Boolean)
       .concat("service")
@@ -52,7 +63,7 @@ function compile() {
   const run = "(?:oper|circul|funcion)";
   const being = "(?:esta|estan|se encuentran?|permanecen?|quedan?)(?: temporalmente)?";
   const willBe = "(?:estara|seran?|quedaran?|permanecera)n?(?: temporalmente)?";
-  const vehicles = "(?:autobuses|buses|rutas|trenes)";
+  const vehicles = "(?:autobuses|buses|rutas|trenes|tranvias|ferris|barcos)";
   const dayName = (name: string) =>
     DAYS[SPANISH_DAYS.indexOf(name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase())]!;
   const monthName = (name: string) =>
@@ -96,7 +107,7 @@ function compile() {
     ["ahora|actualmente|en este momento", "currently"],
     // Service that isn't there
     [
-      `no (?:hay|habra) servicios?(?: (local|regular))? de (?!autobus|bus|transporte|transito|ruta|linea|fin |el |la |las |los )([${LETTER}\ue000-\uf8ff\\d]+)(?: (?:ni|y|o)(?: de)? ([${LETTER}\ue000-\uf8ff\\d]+))?`,
+      `no (?:hay|habra) servicios?(?: (local|regular))? de (?!(?:${mode})\\b|ruta|linea|fin |el |la |las |los )([${LETTER}\ue000-\uf8ff\\d]+)(?: (?:ni|y|o)(?: de)? ([${LETTER}\ue000-\uf8ff\\d]+))?`,
       (whole, quality, operator, other) =>
         /^[\p{Lu}\p{Co}]/u.test(operator!) && (!other || /^[\p{Lu}\p{Co}]/u.test(other))
           ? `no ${quality ? `${quality} ` : ""}${operator}${other ? ` or ${other}` : ""} service`
@@ -104,22 +115,24 @@ function compile() {
     ],
     [
       `no (?:se )?(?:hay|habra|(?<=se )(?:prest|ofrec|proporcion|brind)(?:a|e|ara|era)) (?:ningun )?servicios?${what}`,
-      (_, quality, of) => `no ${service(of, quality)}`,
+      (_, quality, of, other) => `no ${service(of, quality, other)}`,
     ],
     [
       `no (?:(?:prest|ofrec|proporcion|brind)(?:amos|emos|aremos|eremos)|tenemos|tendremos) (?:ningun )?servicios?${what}`,
-      (_, quality, of) => `we will not provide ${service(of, quality)}`,
+      (_, quality, of, other) => `we will not provide ${service(of, quality, other)}`,
     ],
     [
       `no (?:(?:prest|ofrec|proporcion|brind)(?:an?|en?|aran?|eran?)|tiene|tendran?) (?:ningun )?servicios?${what}`,
-      (_, quality, of) => `will not provide ${service(of, quality)}`,
+      (_, quality, of, other) => `will not provide ${service(of, quality, other)}`,
     ],
-    [`sin servicios?${what}`, (_, quality, of) => `no ${service(of, quality)}`],
+    [`sin servicios?${what}`, (_, quality, of, other) => `no ${service(of, quality, other)}`],
     [`no (?:hay|habra) (?:ningun )?(?:autobus|autobuses|buses)`, "no buses"],
+    ["no (?:hay|habra) (?:ningun )?tren(?:es)?", "no trains"],
     [
       `no ${run}(?:a|an|ara|aran) (?:ningun|los|las) (?:autobus|autobuses|buses)`,
       "no buses will operate",
     ],
+    [`no ${run}(?:a|an|ara|aran) (?:(?:ningun|los) )?tren(?:es)?`, "no trains will operate"],
     [`(${vehicles}) no ${run}an`, (_, of) => `${of} are not operating`],
     [`no ${run}aran?|no estaran? (?:en servicio|operativ[oa]s?)`, "will not operate"],
     ["no (?:seran?|estaran?) atendid[oa]s?|no se atenderan?", "will not be served"],
@@ -171,12 +184,15 @@ function compile() {
     ["todas las rutas", "all routes"],
     ["todos los (?:autobuses|buses)", "all buses"],
     [
-      "(?:(el|los) )?servicios? de (?:autobus|autobuses|buses|(transporte|transito)(?: publico)?)",
-      (_, _the, transit) => (transit ? "transit service" : "bus service"),
+      `(?:(?:el|los) )?servicios? de (${mode})(?: publico)?(?: y(?: de)? (${mode}))?`,
+      (_, of, other) => `${modeName(of!)}${other ? ` and ${modeName(other)}` : ""} service`,
     ],
     ["(?:el )?servicio local", "local service"],
     ["(?:el |los )?servicios?", "service"],
     ["(?:los )?(?:autobuses|buses)", "buses"],
+    ["(?:los )?trenes", "trains"],
+    ["(?:los )?tranvias", "streetcars"],
+    ["(?:los )?(?:ferris|transbordadores|barcos)", "ferries"],
     ["(?:la )?rutas?(?= [\\d#])", "route"],
     ["(?:las )?rutas", "routes"],
     ["(?:la )?ruta", "route"],

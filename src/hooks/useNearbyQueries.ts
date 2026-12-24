@@ -1,4 +1,4 @@
-import { createMemo, type Accessor } from "solid-js";
+import { createMemo, createSignal, onCleanup, type Accessor } from "solid-js";
 import type { BrowserAgency } from "~/agencies/types";
 import { allProviders } from "~/agencies/browserRegistry";
 import type { EffectiveAgencySnapshot } from "~/domain/location/EffectiveAgency";
@@ -18,6 +18,7 @@ import { MAX_PROXIMITY_RADIUS_METERS } from "~/domain/proximity";
 import type { NearbyRouteArrival, NearbyStationArrival } from "~/domain/surface/types";
 import { useI18n } from "~/i18n/I18nContext";
 import { useStableQuery } from "~/hooks/useStableQuery";
+import { useAppClock } from "~/lib/appClock";
 import { queryClient } from "~/lib/queryClient";
 import { sameListItems } from "~/lib/stableList";
 import type { fetchNearbyStations, fetchSavedStations } from "~/services/StationsClient";
@@ -44,13 +45,24 @@ export interface NearbyQueriesDeps {
   readonly fetchSavedStations?: SavedStationsFetcher;
 }
 
+/** What a rider should be told didn't load. An agency that answered with nothing is never in it. */
+export type NearbyFailure =
+  /** The rider is offline, or none of several agencies answered. */
+  | { readonly kind: "connection" }
+  | {
+      readonly kind: "agencies";
+      readonly agencyIds: readonly string[];
+      /** True when one of them also answered something, so its cards aren't all missing. */
+      readonly isPartial: boolean;
+    };
+
 export interface NearbyQueriesResult {
   readonly mergedNearby: Accessor<readonly (NearbyRouteArrival | NearbyStationArrival)[]>;
   readonly savedArrivals: Accessor<readonly NearbyRouteArrival[]>;
   readonly savedStations: Accessor<readonly NearbyStationArrival[]>;
   readonly hasData: Accessor<boolean>;
   readonly isLoading: Accessor<boolean>;
-  readonly fetchError: Accessor<string | null>;
+  readonly failure: Accessor<NearbyFailure | null>;
   readonly isOutsideServiceArea: Accessor<boolean>;
   /**
    * Honest outside-everywhere flag: a real fix with zero fan-out ids, so no
@@ -85,24 +97,21 @@ interface NearbyProximityPolicy {
   readonly bucketMeters: number;
 }
 
-type NearbyQueryKind = "nearby-transit" | "nearby-stations" | "saved-transit" | "saved-stations";
-
-interface NearbyQueryError {
-  readonly kind: NearbyQueryKind;
-  readonly agencyId: string;
-  readonly error: unknown;
-}
-
-interface FanoutResult<T> {
+/** One kind of card from every agency asked for it. */
+interface NearbyFamily<T> {
+  /** Each agency's cards in the order asked, with a failed agency's last ones in its place. */
   readonly items: readonly T[];
-  readonly errors: readonly NearbyQueryError[];
-  readonly failed: boolean;
+  readonly agencyIds: readonly string[];
+  readonly failedIds: readonly string[];
+  /** When each agency last answered. */
+  readonly answeredAt: Readonly<Record<string, number>>;
 }
 
 interface QueryOptions<T> {
   readonly queryKey: readonly unknown[];
-  readonly queryFn: () => Promise<T[]>;
+  readonly queryFn: () => Promise<NearbyFamily<T>>;
   readonly enabled: boolean;
+  readonly agencyIds: readonly string[];
   readonly getKey: (item: T) => string;
   readonly isEqual: (a: T, b: T) => boolean;
 }
@@ -116,12 +125,21 @@ interface NearbyQueryOptions {
 
 const DEFAULT_RADIUS_METERS = MAX_PROXIMITY_RADIUS_METERS;
 const DEFAULT_BUCKET_METERS = 75;
+/** How long a failed agency's last cards stay, the limit the server puts on a last-known board. */
+const LAST_KNOWN_MAX_AGE_MS = 5 * 60_000;
+/** One agency that never answers must not hold back the others' cards. */
+const AGENCY_TIMEOUT_MS = 20_000;
 
 // Keep the station server-function implementations out of the nearby interaction
 // chunk. Cache the module promise so simultaneous queries share one load.
 let stationClients: Promise<typeof import("~/services/StationsClient")> | undefined;
 
-const getStationClients = () => (stationClients ??= import("~/services/StationsClient"));
+const getStationClients = () =>
+  (stationClients ??= import("~/services/StationsClient").catch((error: unknown) => {
+    // A failed download must not be remembered, or no later refresh could recover.
+    stationClients = undefined;
+    throw error;
+  }));
 
 let nearbyQueriesPreload: Promise<void> | undefined;
 
@@ -179,12 +197,6 @@ function buildNearbyContext(
   };
 }
 
-function errorMessage(error: unknown): string {
-  return error instanceof Error && error.message
-    ? error.message
-    : "Failed to load nearby transit data";
-}
-
 function hasStaleItems(
   items: readonly { readonly arrivalsStale?: boolean }[] | undefined,
 ): boolean {
@@ -212,30 +224,74 @@ function proximity(context: NearbyQueriesContext, agencyId: string): NearbyProxi
   return context.proximityByAgency[agencyId] ?? normalizeNearbyProximityPolicy(undefined);
 }
 
-async function fanOut<T>(
-  kind: NearbyQueryKind,
-  agencyIds: readonly string[],
-  fetch: (agencyId: string) => Promise<readonly T[]>,
-): Promise<FanoutResult<T>> {
-  if (agencyIds.length === 0) return { items: [], errors: [], failed: false };
+class AgencyTimeoutError extends Error {}
 
-  const settled = await Promise.allSettled(agencyIds.map((agencyId) => fetch(agencyId)));
-  const items: T[] = [];
-  const errors: NearbyQueryError[] = [];
-  settled.forEach((result, index) => {
-    const agencyId = agencyIds[index]!;
-    if (result.status === "fulfilled") {
-      items.push(...result.value);
-    } else {
-      errors.push({ kind, agencyId, error: result.reason });
-    }
+function withTimeout<T>(request: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new AgencyTimeoutError()), AGENCY_TIMEOUT_MS);
   });
-  return { items, errors, failed: errors.length === settled.length };
+  return Promise.race([request, timeout]).finally(() => clearTimeout(timer));
 }
 
-function queryItems<T>(result: FanoutResult<T>): T[] {
-  if (result.failed) throw result.errors[0]?.error;
-  return [...result.items];
+const isUnanswered = (family: NearbyFamily<unknown>): boolean =>
+  family.agencyIds.length > 0 && family.failedIds.length === family.agencyIds.length;
+
+/**
+ * Asks every agency at once. One agency's failure keeps its last cards and is recorded, so the
+ * others' answers are never lost and the panel can name it.
+ */
+async function loadFamily<T extends { readonly agencyId?: string }>(
+  queryKey: readonly unknown[],
+  agencyIds: readonly string[],
+  fetch: (agencyId: string) => Promise<readonly T[]>,
+): Promise<NearbyFamily<T>> {
+  const settled = await Promise.allSettled(agencyIds.map((id) => withTimeout(fetch(id))));
+  const errors = settled.flatMap((result) => (result.status === "rejected" ? [result.reason] : []));
+  // When nobody answers, the query's own single retry runs before the failure settles.
+  const isRetry = (queryClient.getQueryState(queryKey)?.fetchFailureCount ?? 0) > 0;
+  if (
+    errors.length > 0 &&
+    errors.length === agencyIds.length &&
+    !isRetry &&
+    !errors.some((error) => error instanceof AgencyTimeoutError)
+  )
+    throw errors[0];
+
+  const previous = queryClient.getQueryData<NearbyFamily<T>>(queryKey);
+  const answeredAt: Record<string, number> = {};
+  const failedIds: string[] = [];
+  const items = settled.flatMap((result, index) => {
+    const id = agencyIds[index]!;
+    if (result.status === "fulfilled") {
+      answeredAt[id] = Date.now();
+      return result.value;
+    }
+    failedIds.push(id);
+    const last = previous?.answeredAt[id];
+    if (last === undefined) return [];
+    answeredAt[id] = last;
+    return previous!.items.filter((item) => item.agencyId === id);
+  });
+  return { items, agencyIds, failedIds, answeredAt };
+}
+
+/** Whether the browser has a connection. The query client pauses every request without one. */
+function useIsOnline(): Accessor<boolean> {
+  const [isOnline, setIsOnline] = createSignal(
+    typeof navigator === "undefined" || navigator.onLine !== false,
+  );
+  if (typeof window !== "undefined") {
+    const goOnline = () => setIsOnline(true);
+    const goOffline = () => setIsOnline(false);
+    window.addEventListener("online", goOnline);
+    window.addEventListener("offline", goOffline);
+    onCleanup(() => {
+      window.removeEventListener("online", goOnline);
+      window.removeEventListener("offline", goOffline);
+    });
+  }
+  return isOnline;
 }
 
 export function useNearbyQueries(
@@ -263,12 +319,9 @@ export function useNearbyQueries(
     locale: locale(),
   });
 
-  const fetchNearby = async (
-    currentInput: ReturnType<typeof input>,
-    currentContext: NearbyQueriesContext,
-  ): Promise<FanoutResult<NearbyRouteArrival>> => {
-    if (!currentInput.location) return { items: [], errors: [], failed: false };
-    return fanOut("nearby-transit", currentContext.coveringIds, async (id) => {
+  const fetchNearby =
+    (currentInput: ReturnType<typeof input>, currentContext: NearbyQueriesContext) =>
+    async (id: string): Promise<readonly NearbyRouteArrival[]> => {
       const data = await fetchNearbyTransit({
         agencyId: id,
         lat: currentInput.location!.lat,
@@ -277,15 +330,11 @@ export function useNearbyQueries(
         locale: currentInput.locale,
       });
       return tagWithAgency((data || []) as NearbyRouteArrival[], id);
-    });
-  };
+    };
 
-  const fetchStations = async (
-    currentInput: ReturnType<typeof input>,
-    currentContext: NearbyQueriesContext,
-  ): Promise<FanoutResult<NearbyStationArrival>> => {
-    if (!currentInput.location) return { items: [], errors: [], failed: false };
-    return fanOut("nearby-stations", currentContext.stationCoveringIds, async (id) => {
+  const fetchStations =
+    (currentInput: ReturnType<typeof input>, currentContext: NearbyQueriesContext) =>
+    async (id: string): Promise<readonly NearbyStationArrival[]> => {
       const data = await fetchNearbyStations({
         agencyId: id,
         lat: currentInput.location!.lat,
@@ -294,42 +343,26 @@ export function useNearbyQueries(
         locale: currentInput.locale,
       });
       return tagWithAgency((data || []) as NearbyStationArrival[], id);
-    });
-  };
+    };
 
-  const fetchSavedRoutes = async (
-    currentInput: ReturnType<typeof input>,
-  ): Promise<FanoutResult<NearbyRouteArrival>> => {
-    const routesByAgency = new Map<string, string[]>();
-    for (const ref of currentInput.favouriteRouteRefs) {
-      const routes = routesByAgency.get(ref.agencyId) ?? [];
-      routes.push(ref.routeId);
-      routesByAgency.set(ref.agencyId, routes);
-    }
-    return fanOut("saved-transit", [...routesByAgency.keys()], async (id) => {
+  const fetchSavedRoutes =
+    (currentInput: ReturnType<typeof input>) =>
+    async (id: string): Promise<readonly NearbyRouteArrival[]> => {
       const data = await fetchSavedTransit({
         agencyId: id,
-        favouriteRoutes: routesByAgency.get(id)!,
+        favouriteRoutes: currentInput.favouriteRouteRefs
+          .filter((ref) => ref.agencyId === id)
+          .map((ref) => ref.routeId),
         lat: currentInput.location?.lat,
         lon: currentInput.location?.lon,
         locale: currentInput.locale,
       });
       return tagWithAgency((data || []) as NearbyRouteArrival[], id);
-    });
-  };
+    };
 
-  const fetchSavedStationArrivals = async (
-    currentInput: ReturnType<typeof input>,
-    currentContext: NearbyQueriesContext,
-  ): Promise<FanoutResult<NearbyStationArrival>> => {
-    if (currentInput.favouriteStationNames.length === 0) {
-      return { items: [], errors: [], failed: false };
-    }
-    // The names belong to the selected agency, so no other agency is asked for them.
-    const agencyIds = currentContext.stationProviderIds.filter(
-      (id) => id === currentInput.selectedAgencyId,
-    );
-    return fanOut("saved-stations", agencyIds, async (id) => {
+  const fetchSavedStationArrivals =
+    (currentInput: ReturnType<typeof input>) =>
+    async (id: string): Promise<readonly NearbyStationArrival[]> => {
       const data = await fetchSavedStations({
         agencyId: id,
         stationNames: [...currentInput.favouriteStationNames],
@@ -338,8 +371,7 @@ export function useNearbyQueries(
         locale: currentInput.locale,
       });
       return tagWithAgency((data || []) as NearbyStationArrival[], id);
-    });
-  };
+    };
 
   const mergeNearby = (
     nearby: readonly NearbyRouteArrival[],
@@ -402,8 +434,23 @@ export function useNearbyQueries(
     const currentContext = context();
     const locationKey = currentInput.location;
     const localeKey = [currentInput.locale];
+    const family = <T extends { readonly agencyId?: string }>(
+      options: Omit<QueryOptions<T>, "queryFn"> & {
+        readonly fetch: (agencyId: string) => Promise<readonly T[]>;
+      },
+    ): QueryOptions<T> => {
+      const { fetch, ...rest } = options;
+      return { ...rest, queryFn: () => loadFamily(rest.queryKey, rest.agencyIds, fetch) };
+    };
+    const savedRouteAgencyIds = [
+      ...new Set(currentInput.favouriteRouteRefs.map((ref) => ref.agencyId)),
+    ];
+    // The names belong to the selected agency, so no other agency is asked for them.
+    const savedStationAgencyIds = currentContext.stationProviderIds.filter(
+      (id) => id === currentInput.selectedAgencyId,
+    );
     return {
-      nearbyTransit: {
+      nearbyTransit: family<NearbyRouteArrival>({
         queryKey: [
           "nearby-transit",
           currentInput.selectedAgencyId,
@@ -411,12 +458,13 @@ export function useNearbyQueries(
           locationKey,
           currentContext.coveringIds,
         ],
-        queryFn: async () => queryItems(await fetchNearby(currentInput, currentContext)),
+        agencyIds: currentContext.coveringIds,
+        fetch: fetchNearby(currentInput, currentContext),
         enabled: currentInput.location !== null && currentContext.coveringIds.length > 0,
         getKey: (arrival) => `${arrival.agencyId}:${arrival.routeId}`,
         isEqual: routeArrivalEqual,
-      },
-      nearbyStations: {
+      }),
+      nearbyStations: family<NearbyStationArrival>({
         queryKey: [
           "nearby-stations",
           currentInput.selectedAgencyId,
@@ -424,12 +472,13 @@ export function useNearbyQueries(
           locationKey,
           currentContext.stationCoveringIds,
         ],
-        queryFn: async () => queryItems(await fetchStations(currentInput, currentContext)),
+        agencyIds: currentContext.stationCoveringIds,
+        fetch: fetchStations(currentInput, currentContext),
         enabled: currentInput.location !== null && currentContext.stationCoveringIds.length > 0,
         getKey: (station) => `${station.agencyId}:${station.id}`,
         isEqual: stationArrivalEqual,
-      },
-      savedTransit: {
+      }),
+      savedTransit: family<NearbyRouteArrival>({
         queryKey: [
           "saved-transit",
           currentInput.selectedAgencyId,
@@ -437,12 +486,13 @@ export function useNearbyQueries(
           locationKey,
           currentInput.favouriteRouteRefs,
         ],
-        queryFn: async () => queryItems(await fetchSavedRoutes(currentInput)),
+        agencyIds: savedRouteAgencyIds,
+        fetch: fetchSavedRoutes(currentInput),
         enabled: currentInput.favouriteRouteRefs.length > 0,
         getKey: (arrival) => `${arrival.agencyId}:${arrival.routeId}`,
         isEqual: routeArrivalEqual,
-      },
-      savedStations: {
+      }),
+      savedStations: family<NearbyStationArrival>({
         queryKey: [
           "saved-stations",
           currentInput.selectedAgencyId,
@@ -451,14 +501,14 @@ export function useNearbyQueries(
           locationKey,
           currentContext.stationProviderIds,
         ],
-        queryFn: async () =>
-          queryItems(await fetchSavedStationArrivals(currentInput, currentContext)),
+        agencyIds: savedStationAgencyIds,
+        fetch: fetchSavedStationArrivals(currentInput),
         enabled:
           currentInput.favouriteStationNames.length > 0 &&
           currentContext.stationProviderIds.length > 0,
         getKey: (station) => `${station.agencyId}:${station.id}`,
         isEqual: stationArrivalEqual,
-      },
+      }),
     };
   };
 
@@ -478,19 +528,35 @@ export function useNearbyQueries(
     // reads when TanStack invokes it. When enabled is false TanStack never
     // calls queryFn, so there is no empty-resolve branch.
     enabled: enabled() && options.enabled,
+    isUnusable: isUnanswered,
   });
 
-  const { query: nearbyQuery, items: nearbyItems } = useStableQuery<NearbyRouteArrival>(() =>
-    enabledQueryOptions(queryOptions().nearbyTransit),
-  );
-  const { query: stationsQuery, items: stationItems } = useStableQuery<NearbyStationArrival>(() =>
-    enabledQueryOptions(queryOptions().nearbyStations),
-  );
-  const { query: savedQuery, items: savedRouteItems } = useStableQuery<NearbyRouteArrival>(() =>
-    enabledQueryOptions(queryOptions().savedTransit),
-  );
-  const { query: savedStationsQuery, items: savedStationItems } =
-    useStableQuery<NearbyStationArrival>(() => enabledQueryOptions(queryOptions().savedStations));
+  const isOnline = useIsOnline();
+  const now = useAppClock();
+  /** A failed agency's cards as last known ones, until they are too old to show. */
+  const toItems = <T extends { readonly agencyId?: string }>(
+    family: NearbyFamily<T>,
+  ): readonly T[] => {
+    const failed = isOnline() ? family.failedIds : family.agencyIds;
+    if (failed.length === 0) return family.items;
+    return family.items.flatMap((item) => {
+      const id = item.agencyId ?? "";
+      if (!failed.includes(id)) return [item];
+      const isCurrent = now() - (family.answeredAt[id] ?? 0) < LAST_KNOWN_MAX_AGE_MS;
+      return isCurrent ? [{ ...item, arrivalsStale: true }] : [];
+    });
+  };
+
+  const useFamily = <T extends { readonly agencyId?: string }>(options: () => QueryOptions<T>) =>
+    useStableQuery<T, NearbyFamily<T>>(() => enabledQueryOptions(options()), toItems);
+  const nearbyFamily = useFamily(() => queryOptions().nearbyTransit);
+  const stationsFamily = useFamily(() => queryOptions().nearbyStations);
+  const savedFamily = useFamily(() => queryOptions().savedTransit);
+  const savedStationsFamily = useFamily(() => queryOptions().savedStations);
+  const { query: nearbyQuery, items: nearbyItems } = nearbyFamily;
+  const { query: stationsQuery, items: stationItems } = stationsFamily;
+  const { query: savedQuery, items: savedRouteItems } = savedFamily;
+  const { query: savedStationsQuery, items: savedStationItems } = savedStationsFamily;
 
   const mergedNearby = createMemo(
     () =>
@@ -538,60 +604,89 @@ export function useNearbyQueries(
   };
 
   const isLoading = () => {
-    if (hasData()) return false;
+    // Without a connection nothing is on its way.
+    if (hasData() || !isOnline()) return false;
     if (isOutsideCoverage()) {
       // Proximity can never land outside coverage, so the skeleton holds only
       // for in-flight favourites. Otherwise the generic empty state would
       // flash before saved cards arrive.
       return savedQuery.fetchStatus === "fetching" || savedStationsQuery.fetchStatus === "fetching";
     }
+    const isStationsAsked = context().stationCoveringIds.length > 0;
     return (
       nearbyQuery.isPending ||
       (nearbyQuery.fetchStatus === "fetching" && nearbyQuery.isPlaceholderData) ||
-      stationsQuery.isPending ||
+      // No agency here has stations to wait for when that query is off.
+      (isStationsAsked && stationsQuery.isPending) ||
       (stationsQuery.fetchStatus === "fetching" && stationsQuery.isPlaceholderData)
     );
   };
-  const fetchError = createMemo(() => {
-    const firstError =
-      nearbyQuery.error ?? stationsQuery.error ?? savedQuery.error ?? savedStationsQuery.error;
-    return firstError ? errorMessage(firstError) : null;
-  });
+  const failure = createMemo<NearbyFailure | null>(
+    () => {
+      if (!enabled()) return null;
+      if (!isOnline()) return { kind: "connection" };
+      if (isLoading()) return null;
+      const options = queryOptions();
+      const families = [
+        { asked: options.nearbyTransit, family: nearbyFamily.settled() },
+        { asked: options.nearbyStations, family: stationsFamily.settled() },
+        { asked: options.savedTransit, family: savedFamily.settled() },
+        { asked: options.savedStations, family: savedStationsFamily.settled() },
+      ].filter(({ asked }) => asked.enabled);
+      const askedIds = [...new Set(families.flatMap(({ asked }) => asked.agencyIds))];
+      const failedIds = askedIds.filter((id) =>
+        families.some(({ family }) => family?.failedIds.includes(id)),
+      );
+      if (failedIds.length === 0) return null;
+      // A kind of card still on its way may yet arrive, so it counts as answered.
+      const isPartial = failedIds.some((id) =>
+        families.some(
+          ({ asked, family }) => asked.agencyIds.includes(id) && !family?.failedIds.includes(id),
+        ),
+      );
+      if (askedIds.length > 1 && failedIds.length === askedIds.length && !isPartial)
+        return { kind: "connection" };
+      return { kind: "agencies", agencyIds: failedIds, isPartial };
+    },
+    { equals: (a, b) => JSON.stringify(a) === JSON.stringify(b) },
+  );
   const isOutsideServiceArea = createMemo(() => {
-    if (hasData() || fetchError()) return false;
+    if (hasData() || failure()) return false;
     // Explicit outside needs no proving fetch: fan-out is honestly empty.
     if (isOutsideCoverage()) return true;
-    return !isLoading() && nearbyQuery.isSuccess && stationsQuery.isSuccess;
+    return (
+      !isLoading() &&
+      nearbyQuery.isSuccess &&
+      (stationsQuery.isSuccess || context().stationCoveringIds.length === 0)
+    );
   });
 
   const retry = () => {
-    // Read the stabilized (suspension-safe) item lists: retry is a user
-    // gesture that may fire before first settle (offline first load), where
-    // raw query.data reads would suspend.
-    if (nearbyQuery.error || hasStaleItems(nearbyItems())) void nearbyQuery.refetch();
-    if (stationsQuery.error || hasStaleItems(stationItems())) void stationsQuery.refetch();
-    if (
-      favourites.favouriteSurfaceRoutes.length > 0 &&
-      (savedQuery.error || hasStaleItems(savedRouteItems()))
-    )
-      void savedQuery.refetch();
-    if (
-      favourites.favouriteStations.length > 0 &&
-      (savedStationsQuery.error || hasStaleItems(savedStationItems()))
-    )
-      void savedStationsQuery.refetch();
+    // Read the settled (suspension-safe) results: retry is a user gesture
+    // that may fire before first settle (offline first load), where raw
+    // query.data reads would suspend.
+    for (const { query, items, settled } of [
+      nearbyFamily,
+      stationsFamily,
+      savedFamily,
+      savedStationsFamily,
+    ]) {
+      if (settled()?.failedIds.length || hasStaleItems(items())) void query.refetch();
+    }
   };
 
   const prefetch = async (): Promise<void> => {
     const options = queryOptions();
-    const prefetchOption = <T>(option: QueryOptions<T>) =>
-      option.enabled
-        ? queryClient.prefetchQuery<T[]>({
-            // Same identity as the live queries (no activation segment).
-            queryKey: [...option.queryKey],
-            queryFn: option.queryFn,
-          })
-        : Promise.resolve();
+    const prefetchOption = async <T>(option: QueryOptions<T>) => {
+      if (!option.enabled) return;
+      // Same identity as the live queries (no activation segment).
+      const queryKey = [...option.queryKey];
+      await queryClient.prefetchQuery<NearbyFamily<T>>({ queryKey, queryFn: option.queryFn });
+      const warmed = queryClient.getQueryData<NearbyFamily<T>>(queryKey);
+      // A warm-up that reached nobody says nothing, so opening the panel starts afresh.
+      if (warmed && isUnanswered(warmed) && Object.keys(warmed.answeredAt).length === 0)
+        queryClient.removeQueries({ queryKey, exact: true, type: "inactive" });
+    };
 
     await Promise.allSettled([
       prefetchOption<NearbyRouteArrival>(options.nearbyTransit),
@@ -615,7 +710,7 @@ export function useNearbyQueries(
     savedStations,
     hasData,
     isLoading,
-    fetchError,
+    failure,
     isOutsideServiceArea,
     isOutsideCoverage,
     retry,

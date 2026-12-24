@@ -39,6 +39,14 @@ export function inferRouteType(
   routeId: string,
   policy?: RouteInterpretationConfig,
 ): SurfaceRouteType {
+  return declaredRouteType(routeId, policy) ?? "bus";
+}
+
+/** The mode a provider's own rules give a route, if any does. */
+export function declaredRouteType(
+  routeId: string,
+  policy?: RouteInterpretationConfig,
+): SurfaceRouteType | undefined {
   const numericId = Number(routeId);
   const rule = policy?.routeTypeRules?.find((candidate) => {
     if (candidate.routeIds?.includes(routeId)) return true;
@@ -47,7 +55,7 @@ export function inferRouteType(
     if (candidate.maxId !== undefined && numericId > candidate.maxId) return false;
     return candidate.minId !== undefined || candidate.maxId !== undefined;
   });
-  return rule?.routeType ?? "bus";
+  return rule?.routeType;
 }
 
 /** Name-contains-express check, generic modifier detection across agencies. */
@@ -255,6 +263,8 @@ export interface ArrivalPrediction {
    * before.
    */
   readonly headsign?: string;
+  /** The headsign is another system's wording, so it names the row only if the timetable can't. */
+  readonly isHeadsignFallback?: true;
   /**
    * Additive fusion marker: freshness of the source that served this
    * prediction. Absent (= live) when fetched from upstream in this call;

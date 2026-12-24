@@ -451,6 +451,10 @@ export const es: Record<TranslationKey, TranslationEntry> = {
     "Ocurrió un error al cargar las salidas cercanas.",
   "Showing destinations and any last-known times":
     "Se muestran los destinos y las últimas horas conocidas",
+  "Couldn't load {{agencies}}": "No se pudo cargar {{agencies}}",
+  "Couldn't load some departures from {{agencies}}":
+    "No se pudieron cargar algunas salidas de {{agencies}}",
+  "Network count": { one: "{{count}} red", other: "{{count}} redes" },
   "Showing last known departures": "Últimas salidas conocidas",
   "Unable to load nearby transit data": "No se pueden cargar los datos de transporte cercano",
   "Stop {{name}}": "Parada {{name}}",

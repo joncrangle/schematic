@@ -352,6 +352,7 @@ describe("NearbyTransit grouping (ported from the former arrival-assembly servic
     ["one place that isn't the direction's", ["Elm Falls"], [["Elm Falls", 1]]],
     ["the direction's place beside an unsigned departure", ["Steeles Ave", undefined], undefined],
     ["a longer name of the direction's place", ["Steeles Ave Loop"], undefined],
+    ["nowhere, because there are none", [], undefined],
   ])("groups one direction's departures signed for %s", async (_, signs, expected) => {
     const stop = makeStop("hub", 43.6709, ["97"]);
     const [route] = await getNearby([item(stop, 10)], {

@@ -549,13 +549,15 @@ function resolveDirectionLabels(
 
 /**
  * One direction's departures by the place each live sign names, soonest first, or undefined when
- * they all go where the direction does. An unsigned departure keeps the direction's own place.
+ * there are none or they all go where the direction does. An unsigned departure keeps the
+ * direction's own place.
  */
 function destinationArrivals(
   departures: readonly ArrivalPrediction[],
   directionDestination: string,
   routeShortName: string,
 ): NearbyDirectionInfo["destinations"] {
+  if (departures.length === 0) return undefined;
   const keyOf = (place: string) =>
     place
       .normalize("NFD")

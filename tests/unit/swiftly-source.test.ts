@@ -98,6 +98,17 @@ describe("Swiftly JSON through Core ports", () => {
     await Effect.runPromise(source.fetchRealtime(topology));
     expect(fetch).toHaveBeenCalledTimes(3);
   });
+  it("numbers directions as the schedule does when the feed reverses them", async () => {
+    const { options } = setup();
+    const feeds = options.feeds.map((feed) => ({ ...feed, directionsReversed: true as const }));
+    const result = await Effect.runPromise(
+      createGenericGtfsRealtimeSource({ ...options, feeds }).fetchRealtime(topology),
+    );
+    expect(result).toMatchObject({
+      arrivals: [{ directionId: 1, headsign: "Airport" }],
+      vehicles: [{ directionId: 1 }],
+    });
+  });
   it("reads every stop of a hub in one request, and each alone once one is refused", async () => {
     const { source, fetch } = setup([prediction], [{ id: "s2" }, { id: "s3" }]);
     const respond = fetch.getMockImplementation()!;

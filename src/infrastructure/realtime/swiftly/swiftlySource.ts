@@ -122,6 +122,11 @@ async function poll<T>(
   return result.usable[0];
 }
 
+/** The schedule's number for a direction the feed states. */
+function scheduledDirection(feed: SwiftlyFeed, stated: "0" | "1"): number {
+  return feed.directionsReversed ? 1 - Number(stated) : Number(stated);
+}
+
 function endpoint(feed: SwiftlyFeed, path: string): string {
   return `${feed.url.replace(/\/+$/, "")}/${path}`;
 }
@@ -198,7 +203,7 @@ export async function fetchSwiftlyArrivals(
                 routeId,
                 stopId,
                 vehicleId: p.vehicleId,
-                directionId: Number(directionId),
+                directionId: scheduledDirection(feed, directionId),
                 stopSequence: 0,
                 predictedTime: p.time * 1000,
                 delaySeconds: 0,
@@ -293,7 +298,9 @@ export function createSwiftlyRealtimeSource(
                     vehicleId: v.id,
                     routeId: v.routeId ?? "",
                     tripId: v.tripId,
-                    directionId: Number(v.directionId ?? 0),
+                    directionId: v.directionId
+                      ? scheduledDirection(options.feed, v.directionId)
+                      : 0,
                     latitude: v.loc.lat,
                     longitude: v.loc.lon,
                     timestamp: v.loc.time * 1000,

@@ -241,6 +241,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
             getRoutesForTrips: ctx.getRoutesForTrips,
             getSourceAgencyScope: ctx.getSourceAgencyScope,
             identityGeneration: ctx.identityGeneration,
+            getRouteNames: ctx.getRouteNames,
             sourceAgencyIds: staticTopology.sourceAgencyIds,
             includedRouteIds: staticTopology.includedRouteIds,
             excludedRouteIds: staticTopology.excludedRouteIds,

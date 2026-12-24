@@ -447,6 +447,10 @@ export const en = {
   Retry: "Retry",
   "An error occurred loading nearby departures.": "An error occurred loading nearby departures.",
   "Showing destinations and any last-known times": "Showing destinations and any last-known times",
+  "Couldn't load {{agencies}}": "Couldn't load {{agencies}}",
+  "Couldn't load some departures from {{agencies}}":
+    "Couldn't load some departures from {{agencies}}",
+  "Network count": { one: "{{count}} network", other: "{{count}} networks" },
   "Showing last known departures": "Showing last known departures",
   "Unable to load nearby transit data": "Unable to load nearby transit data",
   "Stop {{name}}": "Stop {{name}}",

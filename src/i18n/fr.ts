@@ -458,6 +458,10 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
     "Une erreur est survenue lors du chargement des prochains départs.",
   "Showing destinations and any last-known times":
     "Destinations et dernières heures connues affichées",
+  "Couldn't load {{agencies}}": "Impossible de charger {{agencies}}",
+  "Couldn't load some departures from {{agencies}}":
+    "Impossible de charger certains départs de {{agencies}}",
+  "Network count": { one: "{{count}} réseau", other: "{{count}} réseaux" },
   "Showing last known departures": "Derniers départs connus affichés",
   "Unable to load nearby transit data":
     "Impossible de charger les données du transport à proximité",
