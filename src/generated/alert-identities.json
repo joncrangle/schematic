@@ -4448,6 +4448,45 @@
       },
       "tripBuckets": 1
     },
+    "sf-muni": {
+      "sourceHash": "f2375df71432304e49545a732209acac557561d70ce2bdffeb70a7b653b96146",
+      "generation": "b85d900541ced5ccbb1e3b48d36d2ca1aaf63a88d5b5f89a7ac80da0ff271d02",
+      "trips": {
+        "0": {
+          "hash": "3c4989c92939b49d93351f5b8d9d39dc36f58138e2a8a52169ed6c2c569cd358",
+          "bytes": 36220
+        },
+        "1": {
+          "hash": "f2917f4df9f8892ce2b323dcaa3f171c1898670dc46816ed90dd5ecd77a3a92c",
+          "bytes": 36231
+        },
+        "2": {
+          "hash": "cfc7a97d78382c27e1651f90341fcf37b189ce17ca193c70678849d4f8c5aef4",
+          "bytes": 36198
+        },
+        "3": {
+          "hash": "a2209dde5d7b33edd902a9ea7f665ca96a3c27ee86a7970ad726b18ae395ac4b",
+          "bytes": 36141
+        },
+        "4": {
+          "hash": "32caa846765c5c4a8aa7962f8ab57555ca86df85111f4886876a5086f485e4f4",
+          "bytes": 36087
+        },
+        "5": {
+          "hash": "d95a392adb5a2ddc1b82707d09682b376ee62f074f192bbd8840d49c94652802",
+          "bytes": 36220
+        },
+        "6": {
+          "hash": "432daff9df85691d80a2ba9c1d93c2467724016213ed7321bb9f1c58e458f6d0",
+          "bytes": 36284
+        },
+        "7": {
+          "hash": "5700dc208a72de2011a3ed73d7813701690e23bab0236aa50384862cb4ef3225",
+          "bytes": 36089
+        }
+      },
+      "tripBuckets": 8
+    },
     "shenango-valley-shuttle": {
       "sourceHash": "1ce2534759e00b2ab84f90a0685d9675123ecf4dc43e91d926e7723d1d829a20",
       "generation": "1d457f1e5c4efd1fd9b52cf0f92d3fa6fa042ff5cc2f50664a7f2d694f5bca08",

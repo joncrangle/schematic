@@ -1,0 +1,374 @@
+{
+  "id": "sf-muni",
+  "name": "San Francisco Muni",
+  "shortName": "Muni",
+  "serviceArea": "San Francisco, California",
+  "brandColor": "#A6192E",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.7078,
+      "maxLat": 37.8125,
+      "minLon": -122.5165,
+      "maxLon": -122.4485
+    },
+    {
+      "minLat": 37.7665,
+      "maxLat": 37.8125,
+      "minLon": -122.4486,
+      "maxLon": -122.3645
+    },
+    {
+      "minLat": 37.7795,
+      "maxLat": 37.8125,
+      "minLon": -122.4165,
+      "maxLon": -122.385
+    },
+    {
+      "minLat": 37.7585,
+      "maxLat": 37.7757,
+      "minLon": -122.41,
+      "maxLon": -122.38
+    },
+    {
+      "minLat": 37.7115,
+      "maxLat": 37.756,
+      "minLon": -122.41,
+      "maxLon": -122.375
+    },
+    {
+      "minLat": 37.7345,
+      "maxLat": 37.7666,
+      "minLon": -122.4486,
+      "maxLon": -122.4205
+    },
+    {
+      "minLat": 37.7535,
+      "maxLat": 37.7666,
+      "minLon": -122.4175,
+      "maxLon": -122.396
+    },
+    {
+      "minLat": 37.7045,
+      "maxLat": 37.7515,
+      "minLon": -122.4325,
+      "maxLon": -122.396
+    },
+    {
+      "minLat": 37.7045,
+      "maxLat": 37.7315,
+      "minLon": -122.446,
+      "maxLon": -122.396
+    },
+    {
+      "minLat": 37.7215,
+      "maxLat": 37.7301,
+      "minLon": -122.487,
+      "maxLon": -122.4495
+    },
+    {
+      "minLat": 37.7,
+      "maxLat": 37.835,
+      "minLon": -122.5165,
+      "maxLon": -122.36
+    }
+  ],
+  "focus": {
+    "lat": 37.7793,
+    "lon": -122.4193
+  },
+  "cityPresets": [
+    {
+      "name": "Powell Station",
+      "lat": 37.7843,
+      "lon": -122.407822
+    },
+    {
+      "name": "Castro Station",
+      "lat": 37.762683,
+      "lon": -122.435289
+    },
+    {
+      "name": "West Portal Station",
+      "lat": 37.741391,
+      "lon": -122.46553
+    },
+    {
+      "name": "Chinatown - Rose Pak Station",
+      "lat": 37.794807,
+      "lon": -122.408078
+    },
+    {
+      "name": "Balboa Park",
+      "lat": 37.721809,
+      "lon": -122.447425
+    },
+    {
+      "name": "4th & King",
+      "lat": 37.776269,
+      "lon": -122.394082
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "N",
+    "T",
+    "J",
+    "K",
+    "L",
+    "M",
+    "F",
+    "38R",
+    "14R",
+    "49",
+    "22",
+    "5",
+    "1",
+    "30"
+  ],
+  "modes": ["streetcar", "bus"],
+  "stationService": {
+    "routeType": "streetcar"
+  },
+  "attribution": {
+    "name": "SFMTA and 511.org",
+    "url": "https://www.sfmta.com/reports/gtfs-transit-data",
+    "license": "Transit schedule data: reproduced with permission granted by the City and County of San Francisco. The information has been provided by means of a nonexclusive, limited, and revocable license granted by the City and County of San Francisco. The City and County of San Francisco does not guarantee the accuracy, adequacy, completeness or usefulness of any information. The City and County of San Francisco provides this information \"as is,\" without warranty of any kind, express or implied, including but not limited to warranties of merchantability or fitness for a particular purpose, and assumes no responsibility for anyone's use of the information. Live departures and service alerts: Data provided by 511.org.",
+    "licenseIsStatement": true,
+    "liveCredit": {
+      "text": "Data provided by 511.org",
+      "url": "http://www.511.org"
+    },
+    "translations": {
+      "fr": {
+        "name": "SFMTA et 511.org"
+      }
+    }
+  },
+  "staticTopology": {
+    "source": "seed",
+    "additionalRouteTypes": [5],
+    "feeds": [
+      {
+        "name": "SFMTA GTFS",
+        "url": "https://muni-gtfs.apps.sfmta.com/data/muni_gtfs-current.zip",
+        "cacheFileName": "sf-muni-gtfs.zip",
+        "stripTripIdSuffixPattern": "_M\\d+$",
+        "stopIdRewrite": {
+          "pattern": "^(?=\\d{4}$)",
+          "replacement": "1"
+        }
+      }
+    ],
+    "defaultColor": "#005B95",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "trip_updates",
+        "url": "https://api.511.org/transit/tripupdates?agency=SF",
+        "format": "protobuf",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "api_key",
+          "secretName": "FEED_511_API_KEY"
+        },
+        "stripTripIdSuffixPattern": "_M\\d+$",
+        "stopIdOverrides": {
+          "10390": "390",
+          "10913": "913"
+        },
+        "sharedLastGood": true,
+        "requestTimeoutMs": 7000,
+        "pollIntervalSeconds": 180
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://api.511.org/transit/servicealerts?agency=SF",
+      "format": "protobuf",
+      "auth": {
+        "type": "query_param",
+        "parameterName": "api_key",
+        "secretName": "FEED_511_API_KEY"
+      },
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "publisherRouteIds": [
+        "1",
+        "12",
+        "14",
+        "14R",
+        "15",
+        "18",
+        "19",
+        "1X",
+        "2",
+        "22",
+        "23",
+        "24",
+        "25",
+        "27",
+        "28",
+        "28R",
+        "29",
+        "30",
+        "30X",
+        "31",
+        "33",
+        "35",
+        "36",
+        "37",
+        "38",
+        "38R",
+        "39",
+        "43",
+        "44",
+        "45",
+        "48",
+        "49",
+        "5",
+        "52",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "5R",
+        "6",
+        "66",
+        "67",
+        "7",
+        "714",
+        "8",
+        "8AX",
+        "8BX",
+        "9",
+        "90",
+        "91",
+        "9R",
+        "CA",
+        "F",
+        "FBUS",
+        "J",
+        "K",
+        "KBUS",
+        "L",
+        "LOWL",
+        "M",
+        "N",
+        "NBUS",
+        "NOWL",
+        "PH",
+        "PM",
+        "T",
+        "TBUS",
+        "KLM",
+        "LBUS"
+      ],
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["N", "F", "L", "M", "K", "J", "T"],
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": ["\\belevators?\\b"]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "textPatterns": ["^for weather-related service impacts, visit\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (bus |transbay |local )*service\\b(?!\\s+(to|at|from|after|before)\\b)",
+            "\\b(service|services|buses|lines?|routes?) (is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|discontinued)\\b",
+            "\\b(service|services|buses|lines?|routes?)\\b[^.]{0,40}\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "textPatterns": [
+            "\\bstops?\\b[^.]{0,60}\\b(closed|closures?|relocated|mov(e|es|ed))\\b",
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing))\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR", "STOP_MOVED"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "ADDITIONAL_SERVICE",
+            "MODIFIED_SERVICE",
+            "OTHER_EFFECT",
+            "UNKNOWN_EFFECT"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

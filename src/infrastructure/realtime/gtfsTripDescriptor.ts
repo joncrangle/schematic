@@ -298,6 +298,10 @@ export function decodeStopTimeEvent(reader: ProtobufReader) {
   };
 }
 
+export function feedTripIds(bytes: Uint8Array, idNamespace?: string): readonly string[] {
+  return collectTripDescriptors(bytes, [[3, 1]], idNamespace).flatMap(({ tripId }) => tripId ?? []);
+}
+
 /** A cancellation wins across duplicate TripUpdate entities regardless of their order. */
 export function cancelledTripIds(bytes: Uint8Array, idNamespace?: string): ReadonlySet<string> {
   return new Set(

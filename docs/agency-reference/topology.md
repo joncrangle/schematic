@@ -315,7 +315,12 @@ requests accept either ID form through `requestStopIdPattern`
 Declare `stopIdRewrite` for a feed's changed stop-ID format rather than reseeding
 under new IDs. `routeDirectionIds` supplies explicit direction IDs
 for raw routes when the static feed has direction-specific routes but omits
-`direction_id` from trips. `additionalRouteTypes` admits published extended GTFS
+`direction_id` from trips. `stripTripIdSuffixPattern`
+(such as `_M\d+$`) files each trip's direction, final stop and headsign without that suffix,
+so a live trip carrying another suffix finds them. Trips that differ only by it stay
+separate in the timetable, with their own service days and times. A fact they disagree on
+is left out. Declare it on the [trip feed](realtime-feeds.md#gtfs-rt-quirks) too.
+`additionalRouteTypes` admits published extended GTFS
 route types alongside the agency's declared modes.
 
 ## Static schedule assets

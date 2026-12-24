@@ -1,0 +1,4436 @@
+{
+  "viewBoxWidth": 1840,
+  "viewBoxHeight": 2140,
+  "lines": [
+    {
+      "id": "N",
+      "name": "Judah",
+      "color": "#005B95",
+      "points": [
+        {
+          "x": 180,
+          "y": 860
+        },
+        {
+          "x": 1038,
+          "y": 860
+        },
+        {
+          "x": 1500,
+          "y": 398
+        },
+        {
+          "x": 1520,
+          "y": 378
+        },
+        {
+          "x": 1660,
+          "y": 378
+        },
+        {
+          "x": 1700,
+          "y": 418
+        },
+        {
+          "x": 1700,
+          "y": 740
+        },
+        {
+          "x": 1540,
+          "y": 900
+        },
+        {
+          "x": 1400,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "name": "Market & Wharves",
+      "color": "#B49A36",
+      "points": [
+        {
+          "x": 897,
+          "y": 1017
+        },
+        {
+          "x": 1520,
+          "y": 394
+        },
+        {
+          "x": 1560,
+          "y": 354
+        },
+        {
+          "x": 1560,
+          "y": 180
+        },
+        {
+          "x": 1480,
+          "y": 100
+        },
+        {
+          "x": 1140,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "L",
+      "name": "Taraval",
+      "color": "#942D83",
+      "points": [
+        {
+          "x": 180,
+          "y": 1480
+        },
+        {
+          "x": 180,
+          "y": 1340
+        },
+        {
+          "x": 200,
+          "y": 1320
+        },
+        {
+          "x": 612,
+          "y": 1320
+        },
+        {
+          "x": 1496,
+          "y": 436
+        }
+      ]
+    },
+    {
+      "id": "M",
+      "name": "Ocean View",
+      "color": "#008547",
+      "points": [
+        {
+          "x": 1100,
+          "y": 1780
+        },
+        {
+          "x": 1040,
+          "y": 1840
+        },
+        {
+          "x": 734,
+          "y": 1840
+        },
+        {
+          "x": 594,
+          "y": 1700
+        },
+        {
+          "x": 594,
+          "y": 1354
+        },
+        {
+          "x": 1504,
+          "y": 444
+        }
+      ]
+    },
+    {
+      "id": "K",
+      "name": "Ingleside",
+      "color": "#437C93",
+      "points": [
+        {
+          "x": 1088,
+          "y": 1780
+        },
+        {
+          "x": 1088,
+          "y": 1738
+        },
+        {
+          "x": 960,
+          "y": 1610
+        },
+        {
+          "x": 766,
+          "y": 1610
+        },
+        {
+          "x": 606,
+          "y": 1450
+        },
+        {
+          "x": 606,
+          "y": 1360
+        },
+        {
+          "x": 1513,
+          "y": 453
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "name": "Church",
+      "color": "#A96614",
+      "points": [
+        {
+          "x": 1100,
+          "y": 1780
+        },
+        {
+          "x": 1100,
+          "y": 882
+        },
+        {
+          "x": 1521,
+          "y": 461
+        }
+      ]
+    },
+    {
+      "id": "T",
+      "name": "Third",
+      "color": "#BF2B45",
+      "points": [
+        {
+          "x": 1340,
+          "y": 240
+        },
+        {
+          "x": 1340,
+          "y": 840
+        },
+        {
+          "x": 1440,
+          "y": 940
+        },
+        {
+          "x": 1440,
+          "y": 2040
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "jones-beach",
+      "name": "Jones & Beach",
+      "x": 1140,
+      "y": 100,
+      "lines": ["F"],
+      "label": {
+        "x": 1140,
+        "y": 70,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jefferson-taylor",
+      "name": "Jefferson & Taylor",
+      "x": 1240,
+      "y": 100,
+      "lines": ["F"],
+      "label": {
+        "x": 1240,
+        "y": 142,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "embarcadero-stockton",
+      "name": "Embarcadero & Stockton",
+      "x": 1350,
+      "y": 100,
+      "lines": ["F"],
+      "label": {
+        "x": 1350,
+        "y": 70,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "embarcadero-bay",
+      "name": "Embarcadero & Bay",
+      "x": 1460,
+      "y": 100,
+      "lines": ["F"],
+      "label": {
+        "x": 1450,
+        "y": 142,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "embarcadero-green",
+      "name": "Embarcadero & Green",
+      "x": 1560,
+      "y": 200,
+      "lines": ["F"],
+      "label": {
+        "x": 1586,
+        "y": 205,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "embarcadero-broadway",
+      "name": "Embarcadero & Broadway",
+      "x": 1560,
+      "y": 260,
+      "lines": ["F"],
+      "label": {
+        "x": 1586,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ferry-building",
+      "name": "Ferry Building",
+      "x": 1560,
+      "y": 325,
+      "lines": ["F"],
+      "label": {
+        "x": 1586,
+        "y": 330,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "embarcadero",
+      "name": "Embarcadero Station",
+      "x": 1500,
+      "y": 440,
+      "lines": ["F", "J", "K", "L", "M", "N"],
+      "label": {
+        "x": 1552,
+        "y": 454,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "montgomery",
+      "name": "Montgomery Station",
+      "x": 1410,
+      "y": 530,
+      "lines": ["F", "J", "K", "L", "M", "N"],
+      "label": {
+        "x": 1462,
+        "y": 544,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "powell",
+      "name": "Powell Station",
+      "x": 1320,
+      "y": 620,
+      "lines": ["F", "J", "K", "L", "M", "N"],
+      "label": {
+        "x": 1268,
+        "y": 616,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "civic-center",
+      "name": "Civic Center Station",
+      "x": 1230,
+      "y": 710,
+      "lines": ["F", "J", "K", "L", "M", "N"],
+      "label": {
+        "x": 1178,
+        "y": 706,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "van-ness",
+      "name": "Van Ness Station",
+      "x": 1140,
+      "y": 800,
+      "lines": ["F", "J", "K", "L", "M", "N"],
+      "label": {
+        "x": 1088,
+        "y": 796,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "church",
+      "name": "Church Station",
+      "x": 1000,
+      "y": 940,
+      "lines": ["F", "K", "L", "M"],
+      "label": {
+        "x": 948,
+        "y": 936,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "castro",
+      "name": "Castro Station",
+      "x": 910,
+      "y": 1030,
+      "lines": ["F", "K", "L", "M"],
+      "label": {
+        "x": 858,
+        "y": 1026,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "forest-hill",
+      "name": "Forest Hill Station",
+      "x": 750,
+      "y": 1190,
+      "lines": ["K", "L", "M"],
+      "label": {
+        "x": 698,
+        "y": 1186,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-portal",
+      "name": "West Portal Station",
+      "x": 640,
+      "y": 1300,
+      "lines": ["K", "L", "M"],
+      "label": {
+        "x": 692,
+        "y": 1314,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "folsom-embarcadero",
+      "name": "Embarcadero & Folsom",
+      "x": 1700,
+      "y": 520,
+      "lines": ["N"],
+      "label": {
+        "x": 1674,
+        "y": 525,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brannan-embarcadero",
+      "name": "Embarcadero & Brannan",
+      "x": 1700,
+      "y": 620,
+      "lines": ["N"],
+      "label": {
+        "x": 1674,
+        "y": 625,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "second-king",
+      "name": "2nd & King",
+      "x": 1700,
+      "y": 720,
+      "lines": ["N"],
+      "label": {
+        "x": 1674,
+        "y": 725,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fourth-king",
+      "name": "4th & King",
+      "x": 1400,
+      "y": 900,
+      "lines": ["N", "T"],
+      "label": {
+        "x": 1372,
+        "y": 926,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "church-duboce",
+      "name": "Church & Duboce",
+      "x": 985,
+      "y": 860,
+      "lines": ["N"],
+      "label": {
+        "x": 985,
+        "y": 830,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "duboce-park",
+      "name": "Duboce Park",
+      "x": 890,
+      "y": 860,
+      "lines": ["N"],
+      "label": {
+        "x": 890,
+        "y": 902,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "carl-cole",
+      "name": "Carl & Cole",
+      "x": 790,
+      "y": 860,
+      "lines": ["N"],
+      "label": {
+        "x": 790,
+        "y": 830,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "arguello-irving",
+      "name": "Irving & Arguello",
+      "x": 690,
+      "y": 860,
+      "lines": ["N"],
+      "label": {
+        "x": 690,
+        "y": 902,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ninth-irving",
+      "name": "9th & Irving",
+      "x": 590,
+      "y": 860,
+      "lines": ["N"],
+      "label": {
+        "x": 590,
+        "y": 830,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "judah-19th",
+      "name": "Judah & 19th",
+      "x": 490,
+      "y": 860,
+      "lines": ["N"],
+      "label": {
+        "x": 490,
+        "y": 902,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "judah-28th",
+      "name": "Judah & 28th",
+      "x": 390,
+      "y": 860,
+      "lines": ["N"],
+      "label": {
+        "x": 390,
+        "y": 830,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "judah-sunset",
+      "name": "Judah & Sunset",
+      "x": 290,
+      "y": 860,
+      "lines": ["N"],
+      "label": {
+        "x": 290,
+        "y": 902,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ocean-beach",
+      "name": "Ocean Beach",
+      "x": 180,
+      "y": 860,
+      "lines": ["N"],
+      "label": {
+        "x": 180,
+        "y": 830,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "taraval-19th",
+      "name": "Taraval & 19th",
+      "x": 520,
+      "y": 1320,
+      "lines": ["L"],
+      "label": {
+        "x": 520,
+        "y": 1290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "taraval-26th",
+      "name": "Taraval & 26th",
+      "x": 410,
+      "y": 1320,
+      "lines": ["L"],
+      "label": {
+        "x": 410,
+        "y": 1362,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "taraval-sunset",
+      "name": "Taraval & Sunset",
+      "x": 300,
+      "y": 1320,
+      "lines": ["L"],
+      "label": {
+        "x": 300,
+        "y": 1290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "taraval-46th",
+      "name": "Taraval & 46th",
+      "x": 180,
+      "y": 1360,
+      "lines": ["L"],
+      "label": {
+        "x": 206,
+        "y": 1369,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sf-zoo",
+      "name": "SF Zoo",
+      "x": 180,
+      "y": 1480,
+      "lines": ["L"],
+      "label": {
+        "x": 206,
+        "y": 1485,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "st-francis-circle",
+      "name": "St. Francis Circle",
+      "x": 600,
+      "y": 1420,
+      "lines": ["K", "M"],
+      "label": {
+        "x": 566,
+        "y": 1425,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "stonestown",
+      "name": "Stonestown",
+      "x": 594,
+      "y": 1500,
+      "lines": ["M"],
+      "label": {
+        "x": 568,
+        "y": 1505,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sf-state",
+      "name": "SF State",
+      "x": 594,
+      "y": 1580,
+      "lines": ["M"],
+      "label": {
+        "x": 568,
+        "y": 1585,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "randolph-19th",
+      "name": "19th & Randolph",
+      "x": 594,
+      "y": 1660,
+      "lines": ["M"],
+      "label": {
+        "x": 568,
+        "y": 1665,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "broad-plymouth",
+      "name": "Broad & Plymouth",
+      "x": 850,
+      "y": 1840,
+      "lines": ["M"],
+      "label": {
+        "x": 850,
+        "y": 1882,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ocean-aptos",
+      "name": "Ocean & Aptos",
+      "x": 686,
+      "y": 1530,
+      "lines": ["K"],
+      "label": {
+        "x": 712,
+        "y": 1525,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ocean-miramar",
+      "name": "Ocean & Miramar",
+      "x": 800,
+      "y": 1610,
+      "lines": ["K"],
+      "label": {
+        "x": 800,
+        "y": 1652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "city-college",
+      "name": "City College",
+      "x": 930,
+      "y": 1610,
+      "lines": ["K"],
+      "label": {
+        "x": 930,
+        "y": 1580,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "church-market",
+      "name": "Church & Market",
+      "x": 1100,
+      "y": 950,
+      "lines": ["J"],
+      "label": {
+        "x": 1126,
+        "y": 955,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "church-18th",
+      "name": "Church & 18th",
+      "x": 1100,
+      "y": 1040,
+      "lines": ["J"],
+      "label": {
+        "x": 1126,
+        "y": 1045,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "church-24th",
+      "name": "Church & 24th",
+      "x": 1100,
+      "y": 1140,
+      "lines": ["J"],
+      "label": {
+        "x": 1126,
+        "y": 1145,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dolores-30th",
+      "name": "30th & Dolores",
+      "x": 1100,
+      "y": 1240,
+      "lines": ["J"],
+      "label": {
+        "x": 1126,
+        "y": 1245,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "glen-park",
+      "name": "Glen Park",
+      "x": 1100,
+      "y": 1400,
+      "lines": ["J"],
+      "label": {
+        "x": 1126,
+        "y": 1405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "san-jose-santa-rosa",
+      "name": "San Jose & Santa Rosa",
+      "x": 1100,
+      "y": 1500,
+      "lines": ["J"],
+      "label": {
+        "x": 1126,
+        "y": 1505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "san-jose-ocean",
+      "name": "San Jose & Ocean",
+      "x": 1100,
+      "y": 1610,
+      "lines": ["J"],
+      "label": {
+        "x": 1126,
+        "y": 1615,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "balboa-park",
+      "name": "Balboa Park",
+      "x": 1094,
+      "y": 1780,
+      "lines": ["J", "K", "M"],
+      "label": {
+        "x": 1132,
+        "y": 1789,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "chinatown",
+      "name": "Chinatown - Rose Pak",
+      "x": 1340,
+      "y": 240,
+      "lines": ["T"],
+      "label": {
+        "x": 1314,
+        "y": 245,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "union-square",
+      "name": "Union Square/Market St",
+      "x": 1340,
+      "y": 375,
+      "lines": ["T"],
+      "label": {
+        "x": 1314,
+        "y": 380,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "yerba-buena",
+      "name": "Yerba Buena/Moscone",
+      "x": 1340,
+      "y": 700,
+      "lines": ["T"],
+      "label": {
+        "x": 1366,
+        "y": 705,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fourth-brannan",
+      "name": "4th & Brannan",
+      "x": 1340,
+      "y": 790,
+      "lines": ["T"],
+      "label": {
+        "x": 1366,
+        "y": 795,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mission-rock",
+      "name": "Mission Rock",
+      "x": 1440,
+      "y": 1000,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1005,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ucsf-chase-center",
+      "name": "UCSF/Chase Center",
+      "x": 1440,
+      "y": 1065,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1070,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ucsf-medical-center",
+      "name": "UCSF Medical Center",
+      "x": 1440,
+      "y": 1130,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1135,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "third-20th",
+      "name": "3rd & 20th",
+      "x": 1440,
+      "y": 1195,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "third-23rd",
+      "name": "3rd & 23rd",
+      "x": 1440,
+      "y": 1260,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "third-marin",
+      "name": "3rd & Marin",
+      "x": 1440,
+      "y": 1325,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1330,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "third-evans",
+      "name": "3rd & Evans",
+      "x": 1440,
+      "y": 1390,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1395,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hudson-innes",
+      "name": "Hudson/Innes",
+      "x": 1440,
+      "y": 1455,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1460,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kirkwood-la-salle",
+      "name": "Kirkwood/La Salle",
+      "x": 1440,
+      "y": 1520,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1525,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oakdale-palou",
+      "name": "Oakdale/Palou",
+      "x": 1440,
+      "y": 1585,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "revere-shafter",
+      "name": "Revere/Shafter",
+      "x": 1440,
+      "y": 1650,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1655,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "third-williams",
+      "name": "3rd & Williams",
+      "x": 1440,
+      "y": 1715,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "third-carroll",
+      "name": "3rd & Carroll",
+      "x": 1440,
+      "y": 1780,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1785,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gilman-paul",
+      "name": "Gilman/Paul",
+      "x": 1440,
+      "y": 1845,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "le-conte",
+      "name": "3rd & Le Conte",
+      "x": 1440,
+      "y": 1910,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1915,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arleta",
+      "name": "Bayshore & Arleta",
+      "x": 1440,
+      "y": 1975,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 1980,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sunnydale",
+      "name": "Bayshore & Sunnydale",
+      "x": 1440,
+      "y": 2040,
+      "lines": ["T"],
+      "label": {
+        "x": 1466,
+        "y": 2045,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "N": [
+      "ocean-beach",
+      "judah-sunset",
+      "judah-28th",
+      "judah-19th",
+      "ninth-irving",
+      "arguello-irving",
+      "carl-cole",
+      "duboce-park",
+      "church-duboce",
+      "van-ness",
+      "civic-center",
+      "powell",
+      "montgomery",
+      "embarcadero",
+      "folsom-embarcadero",
+      "brannan-embarcadero",
+      "second-king",
+      "fourth-king"
+    ],
+    "F": [
+      "castro",
+      "church",
+      "van-ness",
+      "civic-center",
+      "powell",
+      "montgomery",
+      "embarcadero",
+      "ferry-building",
+      "embarcadero-broadway",
+      "embarcadero-green",
+      "embarcadero-bay",
+      "embarcadero-stockton",
+      "jefferson-taylor",
+      "jones-beach"
+    ],
+    "L": [
+      "sf-zoo",
+      "taraval-46th",
+      "taraval-sunset",
+      "taraval-26th",
+      "taraval-19th",
+      "west-portal",
+      "forest-hill",
+      "castro",
+      "church",
+      "van-ness",
+      "civic-center",
+      "powell",
+      "montgomery",
+      "embarcadero"
+    ],
+    "M": [
+      "balboa-park",
+      "broad-plymouth",
+      "randolph-19th",
+      "sf-state",
+      "stonestown",
+      "st-francis-circle",
+      "west-portal",
+      "forest-hill",
+      "castro",
+      "church",
+      "van-ness",
+      "civic-center",
+      "powell",
+      "montgomery",
+      "embarcadero"
+    ],
+    "K": [
+      "balboa-park",
+      "city-college",
+      "ocean-miramar",
+      "ocean-aptos",
+      "st-francis-circle",
+      "west-portal",
+      "forest-hill",
+      "castro",
+      "church",
+      "van-ness",
+      "civic-center",
+      "powell",
+      "montgomery",
+      "embarcadero"
+    ],
+    "J": [
+      "balboa-park",
+      "san-jose-ocean",
+      "san-jose-santa-rosa",
+      "glen-park",
+      "dolores-30th",
+      "church-24th",
+      "church-18th",
+      "church-market",
+      "van-ness",
+      "civic-center",
+      "powell",
+      "montgomery",
+      "embarcadero"
+    ],
+    "T": [
+      "chinatown",
+      "union-square",
+      "yerba-buena",
+      "fourth-brannan",
+      "fourth-king",
+      "mission-rock",
+      "ucsf-chase-center",
+      "ucsf-medical-center",
+      "third-20th",
+      "third-23rd",
+      "third-marin",
+      "third-evans",
+      "hudson-innes",
+      "kirkwood-la-salle",
+      "oakdale-palou",
+      "revere-shafter",
+      "third-williams",
+      "third-carroll",
+      "gilman-paul",
+      "le-conte",
+      "arleta",
+      "sunnydale"
+    ]
+  },
+  "stationAliases": {
+    "code:15184": "jones-beach",
+    "code:15175": "jefferson-taylor",
+    "code:13092": "jefferson-taylor",
+    "code:14530": "embarcadero-stockton",
+    "code:13095": "embarcadero-stockton",
+    "code:14501": "embarcadero-bay",
+    "code:14502": "embarcadero-bay",
+    "code:14517": "embarcadero-green",
+    "code:14518": "embarcadero-green",
+    "code:14503": "embarcadero-broadway",
+    "code:14504": "embarcadero-broadway",
+    "code:14513": "ferry-building",
+    "code:17283": "ferry-building",
+    "code:17217": "embarcadero",
+    "code:16992": "embarcadero",
+    "code:15669": "embarcadero",
+    "code:15682": "embarcadero",
+    "code:16994": "montgomery",
+    "code:15731": "montgomery",
+    "code:15639": "montgomery",
+    "code:15685": "montgomery",
+    "code:16995": "powell",
+    "code:15417": "powell",
+    "code:15655": "powell",
+    "code:15645": "powell",
+    "code:16997": "civic-center",
+    "code:15727": "civic-center",
+    "code:15651": "civic-center",
+    "code:15676": "civic-center",
+    "code:16996": "van-ness",
+    "code:15419": "van-ness",
+    "code:15696": "van-ness",
+    "code:15692": "van-ness",
+    "code:16998": "church",
+    "code:15726": "church",
+    "code:15661": "church",
+    "code:15662": "church",
+    "code:16991": "castro",
+    "code:15728": "castro",
+    "code:13311": "castro",
+    "code:16993": "forest-hill",
+    "code:15730": "forest-hill",
+    "code:16739": "west-portal",
+    "code:16740": "west-portal",
+    "code:16738": "west-portal",
+    "code:16744": "west-portal",
+    "code:17976": "west-portal",
+    "code:14510": "folsom-embarcadero",
+    "code:14509": "folsom-embarcadero",
+    "code:17145": "brannan-embarcadero",
+    "code:14506": "brannan-embarcadero",
+    "code:15237": "second-king",
+    "code:15234": "second-king",
+    "code:15240": "fourth-king",
+    "code:15239": "fourth-king",
+    "code:17166": "fourth-king",
+    "code:17397": "fourth-king",
+    "code:14447": "church-duboce",
+    "code:14448": "church-duboce",
+    "code:17252": "duboce-park",
+    "code:17318": "duboce-park",
+    "code:13909": "carl-cole",
+    "code:13911": "carl-cole",
+    "code:15118": "arguello-irving",
+    "code:15124": "arguello-irving",
+    "code:17999": "ninth-irving",
+    "code:17996": "ninth-irving",
+    "code:15199": "judah-19th",
+    "code:15200": "judah-19th",
+    "code:15205": "judah-28th",
+    "code:15206": "judah-28th",
+    "code:15224": "judah-sunset",
+    "code:15225": "judah-sunset",
+    "code:17219": "ocean-beach",
+    "code:15223": "ocean-beach",
+    "code:16616": "taraval-19th",
+    "code:16617": "taraval-19th",
+    "code:16622": "taraval-26th",
+    "code:16623": "taraval-26th",
+    "code:16640": "taraval-sunset",
+    "code:16641": "taraval-sunset",
+    "code:16638": "taraval-46th",
+    "code:13599": "taraval-46th",
+    "code:17869": "sf-zoo",
+    "code:16932": "sf-zoo",
+    "code:16503": "st-francis-circle",
+    "code:17109": "st-francis-circle",
+    "code:13403": "stonestown",
+    "code:17449": "stonestown",
+    "code:13358": "sf-state",
+    "code:17065": "sf-state",
+    "code:13376": "randolph-19th",
+    "code:13387": "randolph-19th",
+    "code:13385": "randolph-19th",
+    "code:13719": "broad-plymouth",
+    "code:13718": "broad-plymouth",
+    "code:15780": "ocean-aptos",
+    "code:15779": "ocean-aptos",
+    "code:15798": "ocean-miramar",
+    "code:15797": "ocean-miramar",
+    "code:15785": "city-college",
+    "code:15784": "city-college",
+    "code:18059": "church-market",
+    "code:17073": "church-market",
+    "code:14006": "church-market",
+    "code:13987": "church-18th",
+    "code:16213": "church-18th",
+    "code:13995": "church-24th",
+    "code:13996": "church-24th",
+    "code:13538": "dolores-30th",
+    "code:13537": "dolores-30th",
+    "code:14788": "glen-park",
+    "code:14787": "glen-park",
+    "code:16285": "san-jose-santa-rosa",
+    "code:16284": "san-jose-santa-rosa",
+    "code:16274": "san-jose-ocean",
+    "code:16275": "san-jose-ocean",
+    "code:15418": "balboa-park",
+    "code:17778": "balboa-park",
+    "code:17164": "balboa-park",
+    "code:16262": "balboa-park",
+    "code:16269": "balboa-park",
+    "code:17876": "chinatown",
+    "code:17877": "union-square",
+    "code:17874": "union-square",
+    "code:17878": "yerba-buena",
+    "code:17873": "yerba-buena",
+    "code:17879": "fourth-brannan",
+    "code:17872": "fourth-brannan",
+    "code:17358": "mission-rock",
+    "code:17359": "mission-rock",
+    "code:17357": "ucsf-chase-center",
+    "code:17360": "ucsf-chase-center",
+    "code:17356": "ucsf-medical-center",
+    "code:17361": "ucsf-medical-center",
+    "code:17355": "third-20th",
+    "code:17362": "third-20th",
+    "code:17354": "third-23rd",
+    "code:17363": "third-23rd",
+    "code:17353": "third-marin",
+    "code:17364": "third-marin",
+    "code:17352": "third-evans",
+    "code:17365": "third-evans",
+    "code:17404": "hudson-innes",
+    "code:17390": "hudson-innes",
+    "code:17403": "kirkwood-la-salle",
+    "code:17391": "kirkwood-la-salle",
+    "code:17402": "oakdale-palou",
+    "code:17392": "oakdale-palou",
+    "code:17401": "revere-shafter",
+    "code:17393": "revere-shafter",
+    "code:17345": "third-williams",
+    "code:17346": "third-williams",
+    "code:17343": "third-carroll",
+    "code:17344": "third-carroll",
+    "code:17347": "gilman-paul",
+    "code:17342": "gilman-paul",
+    "code:17400": "le-conte",
+    "code:17394": "le-conte",
+    "code:17399": "arleta",
+    "code:17395": "arleta",
+    "code:17398": "sunnydale",
+    "code:17396": "sunnydale"
+  },
+  "badges": [
+    {
+      "line": "N",
+      "num": "N",
+      "x": 240,
+      "y": 860,
+      "color": "#005B95",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "F",
+      "num": "F",
+      "x": 1400,
+      "y": 100,
+      "color": "#B49A36",
+      "textColor": "#000000"
+    },
+    {
+      "line": "L",
+      "num": "L",
+      "x": 465,
+      "y": 1320,
+      "color": "#942D83",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "M",
+      "num": "M",
+      "x": 660,
+      "y": 1766,
+      "color": "#008547",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "K",
+      "num": "K",
+      "x": 870,
+      "y": 1610,
+      "color": "#437C93",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "J",
+      "num": "J",
+      "x": 1100,
+      "y": 1320,
+      "color": "#A96614",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "T",
+      "num": "T",
+      "x": 1340,
+      "y": 560,
+      "color": "#BF2B45",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1800,
+      "minY": 40,
+      "maxY": 2090
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.5093,
+    "refLonEast": -122.3882,
+    "refXWest": 180,
+    "refXEast": 1600,
+    "refLatNorth": 37.8073,
+    "refLatSouth": 37.709,
+    "refYNorth": 100,
+    "refYSouth": 2040
+  },
+  "stationIndex": [
+    {
+      "id": "randolph-19th",
+      "schematicId": "randolph-19th",
+      "name": "19th & Randolph",
+      "lat": 37.7162,
+      "lon": -122.47167,
+      "lines": ["M"],
+      "platformIds": ["13376", "13385", "13387"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "second-king",
+      "schematicId": "second-king",
+      "name": "2nd & King",
+      "lat": 37.77972,
+      "lon": -122.389872,
+      "lines": ["N"],
+      "platformIds": ["15234", "15237"],
+      "departureRouteIds": ["N"]
+    },
+    {
+      "id": "dolores-30th",
+      "schematicId": "dolores-30th",
+      "name": "30th & Dolores",
+      "lat": 37.742304,
+      "lon": -122.424026,
+      "lines": ["J"],
+      "platformIds": ["13537", "13538"],
+      "departureRouteIds": ["24", "36", "J"]
+    },
+    {
+      "id": "third-20th",
+      "schematicId": "third-20th",
+      "name": "3rd & 20th",
+      "lat": 37.760518,
+      "lon": -122.388558,
+      "lines": ["T"],
+      "platformIds": ["17355", "17362"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "third-23rd",
+      "schematicId": "third-23rd",
+      "name": "3rd & 23rd",
+      "lat": 37.755414,
+      "lon": -122.388001,
+      "lines": ["T"],
+      "platformIds": ["17354", "17363"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "third-carroll",
+      "schematicId": "third-carroll",
+      "name": "3rd & Carroll",
+      "lat": 37.725491,
+      "lon": -122.394222,
+      "lines": ["T"],
+      "platformIds": ["17343", "17344"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "third-evans",
+      "schematicId": "third-evans",
+      "name": "3rd & Evans",
+      "lat": 37.742726,
+      "lon": -122.38792,
+      "lines": ["T"],
+      "platformIds": ["17352", "17365"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "le-conte",
+      "schematicId": "le-conte",
+      "name": "3rd & Le Conte",
+      "lat": 37.71864,
+      "lon": -122.397697,
+      "lines": ["T"],
+      "platformIds": ["17394", "17400"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "third-marin",
+      "schematicId": "third-marin",
+      "name": "3rd & Marin",
+      "lat": 37.748999,
+      "lon": -122.387445,
+      "lines": ["T"],
+      "platformIds": ["17353", "17364"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "third-williams",
+      "schematicId": "third-williams",
+      "name": "3rd & Williams",
+      "lat": 37.729291,
+      "lon": -122.392604,
+      "lines": ["T"],
+      "platformIds": ["17345", "17346"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "fourth-brannan",
+      "schematicId": "fourth-brannan",
+      "name": "4th & Brannan",
+      "lat": 37.778341,
+      "lon": -122.396613,
+      "lines": ["T"],
+      "platformIds": ["17872", "17879"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "fourth-king",
+      "schematicId": "fourth-king",
+      "name": "4th & King",
+      "lat": 37.776269,
+      "lon": -122.394173,
+      "lines": ["N", "T"],
+      "platformIds": ["15239", "15240", "17166", "17397"],
+      "departureRouteIds": ["N", "T"]
+    },
+    {
+      "id": "ninth-irving",
+      "schematicId": "ninth-irving",
+      "name": "9th & Irving",
+      "lat": 37.764038,
+      "lon": -122.465428,
+      "lines": ["N"],
+      "platformIds": ["17996", "17999"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "balboa-park",
+      "schematicId": "balboa-park",
+      "name": "Balboa Park",
+      "lat": 37.721809,
+      "lon": -122.447425,
+      "lines": ["J", "K", "M"],
+      "platformIds": ["15418", "16262", "16269", "17164", "17778"],
+      "departureRouteIds": ["J", "K", "M"]
+    },
+    {
+      "id": "arleta",
+      "schematicId": "arleta",
+      "name": "Bayshore & Arleta",
+      "lat": 37.712253,
+      "lon": -122.402316,
+      "lines": ["T"],
+      "platformIds": ["17395", "17399"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "sunnydale",
+      "schematicId": "sunnydale",
+      "name": "Bayshore & Sunnydale",
+      "lat": 37.70897,
+      "lon": -122.405113,
+      "lines": ["T"],
+      "platformIds": ["17396", "17398"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "broad-plymouth",
+      "schematicId": "broad-plymouth",
+      "name": "Broad & Plymouth",
+      "lat": 37.713222,
+      "lon": -122.455927,
+      "lines": ["M"],
+      "platformIds": ["13718", "13719"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "carl-cole",
+      "schematicId": "carl-cole",
+      "name": "Carl & Cole",
+      "lat": 37.765863,
+      "lon": -122.449804,
+      "lines": ["N"],
+      "platformIds": ["13909", "13911"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "castro",
+      "schematicId": "castro",
+      "name": "Castro Station",
+      "lat": 37.762576,
+      "lon": -122.434979,
+      "lines": ["F", "K", "L", "M"],
+      "platformIds": ["13311", "15728", "16991"],
+      "departureRouteIds": ["F", "FBUS", "K", "L", "M"]
+    },
+    {
+      "id": "17876",
+      "schematicId": "chinatown",
+      "name": "Chinatown - Rose Pak",
+      "lat": 37.794807,
+      "lon": -122.408078,
+      "lines": ["T"],
+      "platformIds": ["17876"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "church-18th",
+      "schematicId": "church-18th",
+      "name": "Church & 18th",
+      "lat": 37.761467,
+      "lon": -122.428416,
+      "lines": ["J"],
+      "platformIds": ["13987", "16213"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "church-24th",
+      "schematicId": "church-24th",
+      "name": "Church & 24th",
+      "lat": 37.7518,
+      "lon": -122.427497,
+      "lines": ["J"],
+      "platformIds": ["13995", "13996"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "church-duboce",
+      "schematicId": "church-duboce",
+      "name": "Church & Duboce",
+      "lat": 37.769472,
+      "lon": -122.429408,
+      "lines": ["N"],
+      "platformIds": ["14447", "14448"],
+      "departureRouteIds": ["N", "NBUS"]
+    },
+    {
+      "id": "church-market",
+      "schematicId": "church-market",
+      "name": "Church & Market",
+      "lat": 37.769302,
+      "lon": -122.429087,
+      "lines": ["J"],
+      "platformIds": ["14006", "17073", "18059"],
+      "departureRouteIds": ["22", "J"]
+    },
+    {
+      "id": "church",
+      "schematicId": "church",
+      "name": "Church Station",
+      "lat": 37.767705,
+      "lon": -122.428778,
+      "lines": ["F", "K", "L", "M"],
+      "platformIds": ["15661", "15662", "15726", "16998"],
+      "departureRouteIds": ["F", "FBUS", "K", "KBUS", "L", "LOWL", "M"]
+    },
+    {
+      "id": "city-college",
+      "schematicId": "city-college",
+      "name": "City College",
+      "lat": 37.72304,
+      "lon": -122.451448,
+      "lines": ["K"],
+      "platformIds": ["15784", "15785"],
+      "departureRouteIds": ["K"]
+    },
+    {
+      "id": "civic-center",
+      "schematicId": "civic-center",
+      "name": "Civic Center Station",
+      "lat": 37.778606,
+      "lon": -122.414826,
+      "lines": ["F", "J", "K", "L", "M", "N"],
+      "platformIds": ["15651", "15676", "15727", "16997"],
+      "departureRouteIds": [
+        "7",
+        "9",
+        "9R",
+        "F",
+        "FBUS",
+        "J",
+        "K",
+        "KBUS",
+        "L",
+        "LOWL",
+        "M",
+        "N",
+        "NBUS",
+        "NOWL"
+      ]
+    },
+    {
+      "id": "duboce-park",
+      "schematicId": "duboce-park",
+      "name": "Duboce Park",
+      "lat": 37.769357,
+      "lon": -122.433557,
+      "lines": ["N"],
+      "platformIds": ["17252", "17318"],
+      "departureRouteIds": ["N"]
+    },
+    {
+      "id": "embarcadero-bay",
+      "schematicId": "embarcadero-bay",
+      "name": "Embarcadero & Bay",
+      "lat": 37.806945,
+      "lon": -122.406278,
+      "lines": ["F"],
+      "platformIds": ["14501", "14502"],
+      "departureRouteIds": ["F", "FBUS", "LOWL"]
+    },
+    {
+      "id": "brannan-embarcadero",
+      "schematicId": "brannan-embarcadero",
+      "name": "Embarcadero & Brannan",
+      "lat": 37.784359,
+      "lon": -122.388138,
+      "lines": ["N"],
+      "platformIds": ["14506", "17145"],
+      "departureRouteIds": ["N"]
+    },
+    {
+      "id": "embarcadero-broadway",
+      "schematicId": "embarcadero-broadway",
+      "name": "Embarcadero & Broadway",
+      "lat": 37.799552,
+      "lon": -122.397869,
+      "lines": ["F"],
+      "platformIds": ["14503", "14504"],
+      "departureRouteIds": ["F", "FBUS", "LOWL"]
+    },
+    {
+      "id": "folsom-embarcadero",
+      "schematicId": "folsom-embarcadero",
+      "name": "Embarcadero & Folsom",
+      "lat": 37.790481,
+      "lon": -122.389692,
+      "lines": ["N"],
+      "platformIds": ["14509", "14510"],
+      "departureRouteIds": ["K", "L", "M", "N"]
+    },
+    {
+      "id": "embarcadero-green",
+      "schematicId": "embarcadero-green",
+      "name": "Embarcadero & Green",
+      "lat": 37.801264,
+      "lon": -122.399369,
+      "lines": ["F"],
+      "platformIds": ["14517", "14518"],
+      "departureRouteIds": ["F", "FBUS", "LOWL"]
+    },
+    {
+      "id": "embarcadero-stockton",
+      "schematicId": "embarcadero-stockton",
+      "name": "Embarcadero & Stockton",
+      "lat": 37.807841,
+      "lon": -122.41081,
+      "lines": ["F"],
+      "platformIds": ["13095", "14530"],
+      "departureRouteIds": ["39", "F", "FBUS", "LOWL"]
+    },
+    {
+      "id": "embarcadero",
+      "schematicId": "embarcadero",
+      "name": "Embarcadero Station",
+      "lat": 37.793473,
+      "lon": -122.396178,
+      "lines": ["F", "J", "K", "L", "M", "N"],
+      "platformIds": ["15669", "15682", "16992", "17217"],
+      "departureRouteIds": [
+        "2",
+        "9",
+        "F",
+        "FBUS",
+        "J",
+        "K",
+        "KBUS",
+        "L",
+        "LOWL",
+        "M",
+        "N",
+        "NBUS",
+        "NOWL"
+      ]
+    },
+    {
+      "id": "ferry-building",
+      "schematicId": "ferry-building",
+      "name": "Ferry Building",
+      "lat": 37.79489,
+      "lon": -122.393552,
+      "lines": ["F"],
+      "platformIds": ["14513", "17283"],
+      "departureRouteIds": ["F", "FBUS", "LOWL"]
+    },
+    {
+      "id": "forest-hill",
+      "schematicId": "forest-hill",
+      "name": "Forest Hill Station",
+      "lat": 37.748351,
+      "lon": -122.458623,
+      "lines": ["K", "L", "M"],
+      "platformIds": ["15730", "16993"],
+      "departureRouteIds": ["K", "L", "M"]
+    },
+    {
+      "id": "gilman-paul",
+      "schematicId": "gilman-paul",
+      "name": "Gilman/Paul",
+      "lat": 37.722199,
+      "lon": -122.395782,
+      "lines": ["T"],
+      "platformIds": ["17342", "17347"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "glen-park",
+      "schematicId": "glen-park",
+      "name": "Glen Park",
+      "lat": 37.732525,
+      "lon": -122.433416,
+      "lines": ["J"],
+      "platformIds": ["14787", "14788"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "hudson-innes",
+      "schematicId": "hudson-innes",
+      "name": "Hudson/Innes",
+      "lat": 37.739934,
+      "lon": -122.38893,
+      "lines": ["T"],
+      "platformIds": ["17390", "17404"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "arguello-irving",
+      "schematicId": "arguello-irving",
+      "name": "Irving & Arguello",
+      "lat": 37.764441,
+      "lon": -122.458643,
+      "lines": ["N"],
+      "platformIds": ["15118", "15124"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "jefferson-taylor",
+      "schematicId": "jefferson-taylor",
+      "name": "Jefferson & Taylor",
+      "lat": 37.807407,
+      "lon": -122.414125,
+      "lines": ["F"],
+      "platformIds": ["13092", "15175"],
+      "departureRouteIds": ["F", "FBUS", "LOWL"]
+    },
+    {
+      "id": "15184",
+      "schematicId": "jones-beach",
+      "name": "Jones & Beach",
+      "lat": 37.807132,
+      "lon": -122.417324,
+      "lines": ["F"],
+      "platformIds": ["15184"],
+      "departureRouteIds": ["F", "FBUS", "LOWL"]
+    },
+    {
+      "id": "judah-19th",
+      "schematicId": "judah-19th",
+      "name": "Judah & 19th",
+      "lat": 37.761743,
+      "lon": -122.476921,
+      "lines": ["N"],
+      "platformIds": ["15199", "15200"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "judah-28th",
+      "schematicId": "judah-28th",
+      "name": "Judah & 28th",
+      "lat": 37.76131,
+      "lon": -122.48651,
+      "lines": ["N"],
+      "platformIds": ["15205", "15206"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "judah-sunset",
+      "schematicId": "judah-sunset",
+      "name": "Judah & Sunset",
+      "lat": 37.760917,
+      "lon": -122.495668,
+      "lines": ["N"],
+      "platformIds": ["15224", "15225"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "kirkwood-la-salle",
+      "schematicId": "kirkwood-la-salle",
+      "name": "Kirkwood/La Salle",
+      "lat": 37.73765,
+      "lon": -122.389734,
+      "lines": ["T"],
+      "platformIds": ["17391", "17403"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "mission-rock",
+      "schematicId": "mission-rock",
+      "name": "Mission Rock",
+      "lat": 37.772984,
+      "lon": -122.389683,
+      "lines": ["T"],
+      "platformIds": ["17358", "17359"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "montgomery",
+      "schematicId": "montgomery",
+      "name": "Montgomery Station",
+      "lat": 37.789353,
+      "lon": -122.401306,
+      "lines": ["F", "J", "K", "L", "M", "N"],
+      "platformIds": ["15639", "15685", "15731", "16994"],
+      "departureRouteIds": [
+        "7",
+        "9",
+        "9R",
+        "F",
+        "FBUS",
+        "J",
+        "K",
+        "KBUS",
+        "L",
+        "LOWL",
+        "M",
+        "N",
+        "NBUS",
+        "NOWL"
+      ]
+    },
+    {
+      "id": "oakdale-palou",
+      "schematicId": "oakdale-palou",
+      "name": "Oakdale/Palou",
+      "lat": 37.73435,
+      "lon": -122.390893,
+      "lines": ["T"],
+      "platformIds": ["17392", "17402"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "ocean-aptos",
+      "schematicId": "ocean-aptos",
+      "name": "Ocean & Aptos",
+      "lat": 37.728285,
+      "lon": -122.467561,
+      "lines": ["K"],
+      "platformIds": ["15779", "15780"],
+      "departureRouteIds": ["91", "K", "KBUS"]
+    },
+    {
+      "id": "ocean-miramar",
+      "schematicId": "ocean-miramar",
+      "name": "Ocean & Miramar",
+      "lat": 37.724387,
+      "lon": -122.458077,
+      "lines": ["K"],
+      "platformIds": ["15797", "15798"],
+      "departureRouteIds": ["91", "K", "KBUS"]
+    },
+    {
+      "id": "ocean-beach",
+      "schematicId": "ocean-beach",
+      "name": "Ocean Beach",
+      "lat": 37.760304,
+      "lon": -122.508181,
+      "lines": ["N"],
+      "platformIds": ["15223", "17219"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "powell",
+      "schematicId": "powell",
+      "name": "Powell Station",
+      "lat": 37.784653,
+      "lon": -122.407086,
+      "lines": ["F", "J", "K", "L", "M", "N"],
+      "platformIds": ["15417", "15645", "15655", "16995"],
+      "departureRouteIds": [
+        "7",
+        "9",
+        "9R",
+        "F",
+        "FBUS",
+        "J",
+        "K",
+        "KBUS",
+        "L",
+        "LOWL",
+        "M",
+        "N",
+        "NBUS",
+        "NOWL"
+      ]
+    },
+    {
+      "id": "revere-shafter",
+      "schematicId": "revere-shafter",
+      "name": "Revere/Shafter",
+      "lat": 37.732289,
+      "lon": -122.391605,
+      "lines": ["T"],
+      "platformIds": ["17393", "17401"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "san-jose-ocean",
+      "schematicId": "san-jose-ocean",
+      "name": "San Jose & Ocean",
+      "lat": 37.723085,
+      "lon": -122.444699,
+      "lines": ["J"],
+      "platformIds": ["16274", "16275"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "san-jose-santa-rosa",
+      "schematicId": "san-jose-santa-rosa",
+      "name": "San Jose & Santa Rosa",
+      "lat": 37.728991,
+      "lon": -122.439922,
+      "lines": ["J"],
+      "platformIds": ["16284", "16285"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "sf-state",
+      "schematicId": "sf-state",
+      "name": "SF State",
+      "lat": 37.721342,
+      "lon": -122.475245,
+      "lines": ["M"],
+      "platformIds": ["13358", "17065"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "sf-zoo",
+      "schematicId": "sf-zoo",
+      "name": "SF Zoo",
+      "lat": 37.736125,
+      "lon": -122.504351,
+      "lines": ["L"],
+      "platformIds": ["16932", "17869"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "st-francis-circle",
+      "schematicId": "st-francis-circle",
+      "name": "St. Francis Circle",
+      "lat": 37.734807,
+      "lon": -122.471618,
+      "lines": ["K", "M"],
+      "platformIds": ["16503", "17109"],
+      "departureRouteIds": ["91", "K", "KBUS", "M"]
+    },
+    {
+      "id": "stonestown",
+      "schematicId": "stonestown",
+      "name": "Stonestown",
+      "lat": 37.727017,
+      "lon": -122.474937,
+      "lines": ["M"],
+      "platformIds": ["13403", "17449"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "taraval-19th",
+      "schematicId": "taraval-19th",
+      "name": "Taraval & 19th",
+      "lat": 37.74311,
+      "lon": -122.475444,
+      "lines": ["L"],
+      "platformIds": ["16616", "16617"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "taraval-26th",
+      "schematicId": "taraval-26th",
+      "name": "Taraval & 26th",
+      "lat": 37.742777,
+      "lon": -122.483083,
+      "lines": ["L"],
+      "platformIds": ["16622", "16623"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "taraval-46th",
+      "schematicId": "taraval-46th",
+      "name": "Taraval & 46th",
+      "lat": 37.741685,
+      "lon": -122.504534,
+      "lines": ["L"],
+      "platformIds": ["13599", "16638"],
+      "departureRouteIds": ["18", "L", "LOWL"]
+    },
+    {
+      "id": "taraval-sunset",
+      "schematicId": "taraval-sunset",
+      "name": "Taraval & Sunset",
+      "lat": 37.742287,
+      "lon": -122.494361,
+      "lines": ["L"],
+      "platformIds": ["16640", "16641"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "ucsf-medical-center",
+      "schematicId": "ucsf-medical-center",
+      "name": "UCSF Medical Center",
+      "lat": 37.764391,
+      "lon": -122.388853,
+      "lines": ["T"],
+      "platformIds": ["17356", "17361"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "ucsf-chase-center",
+      "schematicId": "ucsf-chase-center",
+      "name": "UCSF/Chase Center",
+      "lat": 37.768504,
+      "lon": -122.389182,
+      "lines": ["T"],
+      "platformIds": ["17357", "17360"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "union-square",
+      "schematicId": "union-square",
+      "name": "Union Square/Market St",
+      "lat": 37.787133,
+      "lon": -122.406523,
+      "lines": ["T"],
+      "platformIds": ["17874", "17877"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "van-ness",
+      "schematicId": "van-ness",
+      "name": "Van Ness Station",
+      "lat": 37.775127,
+      "lon": -122.419252,
+      "lines": ["F", "J", "K", "L", "M", "N"],
+      "platformIds": ["15419", "15692", "15696", "16996"],
+      "departureRouteIds": [
+        "7",
+        "F",
+        "FBUS",
+        "J",
+        "K",
+        "KBUS",
+        "L",
+        "LOWL",
+        "M",
+        "N",
+        "NBUS",
+        "NOWL"
+      ]
+    },
+    {
+      "id": "west-portal",
+      "schematicId": "west-portal",
+      "name": "West Portal Station",
+      "lat": 37.741125,
+      "lon": -122.466155,
+      "lines": ["K", "L", "M"],
+      "platformIds": ["16738", "16739", "16740", "16744", "17976"],
+      "departureRouteIds": ["48", "57", "91", "K", "KBUS", "L", "LOWL", "M"]
+    },
+    {
+      "id": "yerba-buena",
+      "schematicId": "yerba-buena",
+      "name": "Yerba Buena/Moscone",
+      "lat": 37.78238,
+      "lon": -122.40173,
+      "lines": ["T"],
+      "platformIds": ["17873", "17878"],
+      "departureRouteIds": ["T"]
+    },
+    {
+      "id": "14726",
+      "name": "Don Chee Way/Steuart St",
+      "lat": 37.79398,
+      "lon": -122.393555,
+      "lines": ["F"],
+      "platformIds": ["14726"],
+      "departureRouteIds": ["F", "FBUS", "LOWL", "NOWL"]
+    },
+    {
+      "id": "14727",
+      "name": "Don Chee Way/Steuart St",
+      "lat": 37.793918,
+      "lon": -122.393438,
+      "lines": ["F"],
+      "platformIds": ["14727"],
+      "departureRouteIds": ["F", "FBUS", "LOWL"]
+    },
+    {
+      "id": "15059",
+      "name": "Hyde St & Bay St",
+      "lat": 37.804795,
+      "lon": -122.4201,
+      "lines": [],
+      "platformIds": ["15059"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15060",
+      "name": "Hyde St & Bay St",
+      "lat": 37.804777,
+      "lon": -122.420261,
+      "lines": [],
+      "platformIds": ["15060"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15061",
+      "name": "Hyde St & Broadway",
+      "lat": 37.796496,
+      "lon": -122.418578,
+      "lines": [],
+      "platformIds": ["15061"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15062",
+      "name": "Hyde St & Broadway",
+      "lat": 37.796345,
+      "lon": -122.418395,
+      "lines": [],
+      "platformIds": ["15062"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15063",
+      "name": "Hyde St & Beach St",
+      "lat": 37.806901,
+      "lon": -122.421066,
+      "lines": [],
+      "platformIds": ["15063"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15064",
+      "name": "Hyde St & Beach St",
+      "lat": 37.806642,
+      "lon": -122.420535,
+      "lines": [],
+      "platformIds": ["15064"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15066",
+      "name": "Hyde St & Chestnut St",
+      "lat": 37.80284,
+      "lon": -122.4197,
+      "lines": [],
+      "platformIds": ["15066"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15067",
+      "name": "Hyde St & Chestnut St",
+      "lat": 37.802912,
+      "lon": -122.419883,
+      "lines": [],
+      "platformIds": ["15067"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15069",
+      "name": "Hyde St & Filbert St",
+      "lat": 37.800173,
+      "lon": -122.419162,
+      "lines": [],
+      "platformIds": ["15069"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15070",
+      "name": "Hyde St & Filbert St",
+      "lat": 37.800208,
+      "lon": -122.419334,
+      "lines": [],
+      "platformIds": ["15070"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15072",
+      "name": "Hyde St & Greenwich St",
+      "lat": 37.801011,
+      "lon": -122.419494,
+      "lines": [],
+      "platformIds": ["15072"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15073",
+      "name": "Hyde St & Greenwich St",
+      "lat": 37.800993,
+      "lon": -122.419322,
+      "lines": [],
+      "platformIds": ["15073"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15074",
+      "name": "Hyde St & Green St",
+      "lat": 37.798308,
+      "lon": -122.418784,
+      "lines": [],
+      "platformIds": ["15074"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15075",
+      "name": "Hyde St & Green St",
+      "lat": 37.798343,
+      "lon": -122.418956,
+      "lines": [],
+      "platformIds": ["15075"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15076",
+      "name": "Hyde St & Jackson St",
+      "lat": 37.794542,
+      "lon": -122.418189,
+      "lines": [],
+      "platformIds": ["15076"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15077",
+      "name": "Hyde St & Lombard St",
+      "lat": 37.801912,
+      "lon": -122.419562,
+      "lines": [],
+      "platformIds": ["15077"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15078",
+      "name": "Hyde St & Lombard St",
+      "lat": 37.801859,
+      "lon": -122.419665,
+      "lines": [],
+      "platformIds": ["15078"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15080",
+      "name": "Hyde St & North Point St",
+      "lat": 37.805633,
+      "lon": -122.420272,
+      "lines": [],
+      "platformIds": ["15080"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15081",
+      "name": "Hyde St & North Point St",
+      "lat": 37.805705,
+      "lon": -122.420455,
+      "lines": [],
+      "platformIds": ["15081"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15082",
+      "name": "Hyde St & Pacific Ave",
+      "lat": 37.7954,
+      "lon": -122.4182,
+      "lines": [],
+      "platformIds": ["15082"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15083",
+      "name": "Hyde St & Pacific Ave",
+      "lat": 37.795354,
+      "lon": -122.418361,
+      "lines": [],
+      "platformIds": ["15083"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15088",
+      "name": "Hyde St & Union St",
+      "lat": 37.799236,
+      "lon": -122.418979,
+      "lines": [],
+      "platformIds": ["15088"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15089",
+      "name": "Hyde St & Union St",
+      "lat": 37.799182,
+      "lon": -122.419139,
+      "lines": [],
+      "platformIds": ["15089"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15090",
+      "name": "Hyde St & Vallejo St",
+      "lat": 37.79744,
+      "lon": -122.41863,
+      "lines": [],
+      "platformIds": ["15090"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15091",
+      "name": "Hyde St & Vallejo St",
+      "lat": 37.797406,
+      "lon": -122.418773,
+      "lines": [],
+      "platformIds": ["15091"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15150",
+      "name": "Jackson St & Hyde St",
+      "lat": 37.79464,
+      "lon": -122.417994,
+      "lines": [],
+      "platformIds": ["15150"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15152",
+      "name": "Jackson St & Jones St",
+      "lat": 37.795041,
+      "lon": -122.414842,
+      "lines": [],
+      "platformIds": ["15152"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15154",
+      "name": "Jackson St & Leavenworth St",
+      "lat": 37.794854,
+      "lon": -122.416366,
+      "lines": [],
+      "platformIds": ["15154"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15156",
+      "name": "Jackson St & Mason St  / Cable Car Museum",
+      "lat": 37.79545,
+      "lon": -122.411712,
+      "lines": [],
+      "platformIds": ["15156"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "15164",
+      "name": "Jackson St & Taylor St",
+      "lat": 37.795255,
+      "lon": -122.413202,
+      "lines": [],
+      "platformIds": ["15164"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "15174",
+      "name": "Jefferson St & Powell St",
+      "lat": 37.808594,
+      "lon": -122.413357,
+      "lines": ["F"],
+      "platformIds": ["15174"],
+      "departureRouteIds": ["F", "FBUS", "LOWL"]
+    },
+    {
+      "id": "15193",
+      "name": "Judah St & 9th Ave",
+      "lat": 37.762227,
+      "lon": -122.466688,
+      "lines": ["N"],
+      "platformIds": ["15193"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15194",
+      "name": "Judah St & 9th Ave",
+      "lat": 37.762139,
+      "lon": -122.466312,
+      "lines": ["N"],
+      "platformIds": ["15194"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15195",
+      "name": "Judah St & 12th Ave",
+      "lat": 37.762069,
+      "lon": -122.469324,
+      "lines": ["N"],
+      "platformIds": ["15195"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15196",
+      "name": "Judah St & 12th Ave",
+      "lat": 37.761988,
+      "lon": -122.469526,
+      "lines": ["N"],
+      "platformIds": ["15196"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15197",
+      "name": "Judah St & 15th Ave",
+      "lat": 37.761848,
+      "lon": -122.472777,
+      "lines": ["N"],
+      "platformIds": ["15197"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15198",
+      "name": "Judah St & 16th Ave",
+      "lat": 37.76194,
+      "lon": -122.473632,
+      "lines": ["N"],
+      "platformIds": ["15198"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15201",
+      "name": "Judah St & 22nd Ave",
+      "lat": 37.761534,
+      "lon": -122.479855,
+      "lines": ["N"],
+      "platformIds": ["15201"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15202",
+      "name": "Judah St & 23rd Ave",
+      "lat": 37.761547,
+      "lon": -122.481164,
+      "lines": ["N"],
+      "platformIds": ["15202"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15203",
+      "name": "Judah St & 25th Ave",
+      "lat": 37.761452,
+      "lon": -122.4833,
+      "lines": ["N"],
+      "platformIds": ["15203"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15204",
+      "name": "Judah St & 25th Ave",
+      "lat": 37.761373,
+      "lon": -122.48356,
+      "lines": ["N"],
+      "platformIds": ["15204"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15207",
+      "name": "Judah St & 31st Ave",
+      "lat": 37.761172,
+      "lon": -122.489719,
+      "lines": ["N"],
+      "platformIds": ["15207"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15208",
+      "name": "Judah St & 31st Ave",
+      "lat": 37.761105,
+      "lon": -122.4895,
+      "lines": ["N"],
+      "platformIds": ["15208"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15209",
+      "name": "Judah St & 34th Ave",
+      "lat": 37.761028,
+      "lon": -122.49293,
+      "lines": ["N"],
+      "platformIds": ["15209"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15210",
+      "name": "Judah St & 34th Ave",
+      "lat": 37.760955,
+      "lon": -122.493199,
+      "lines": ["N"],
+      "platformIds": ["15210"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15211",
+      "name": "Judah St & 40th Ave",
+      "lat": 37.760743,
+      "lon": -122.499359,
+      "lines": ["N"],
+      "platformIds": ["15211"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15212",
+      "name": "Judah St & 40th Ave",
+      "lat": 37.760679,
+      "lon": -122.499154,
+      "lines": ["N"],
+      "platformIds": ["15212"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15213",
+      "name": "Judah St & 43rd Ave",
+      "lat": 37.760598,
+      "lon": -122.502574,
+      "lines": ["N"],
+      "platformIds": ["15213"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15214",
+      "name": "Judah St & 43rd Ave",
+      "lat": 37.760518,
+      "lon": -122.502839,
+      "lines": ["N"],
+      "platformIds": ["15214"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15215",
+      "name": "Judah St & 46th Ave",
+      "lat": 37.760493,
+      "lon": -122.505832,
+      "lines": ["N"],
+      "platformIds": ["15215"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15216",
+      "name": "Judah St & 46th Ave",
+      "lat": 37.760392,
+      "lon": -122.506064,
+      "lines": ["N"],
+      "platformIds": ["15216"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15219",
+      "name": "Judah St & Funston Ave",
+      "lat": 37.762075,
+      "lon": -122.470329,
+      "lines": ["N"],
+      "platformIds": ["15219"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15220",
+      "name": "Judah St & Funston Ave",
+      "lat": 37.76195,
+      "lon": -122.470572,
+      "lines": ["N"],
+      "platformIds": ["15220"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15355",
+      "name": "Mason St & Broadway",
+      "lat": 37.797208,
+      "lon": -122.411825,
+      "lines": [],
+      "platformIds": ["15355"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15356",
+      "name": "Mason St & Broadway",
+      "lat": 37.797351,
+      "lon": -122.412009,
+      "lines": [],
+      "platformIds": ["15356"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15358",
+      "name": "Mason St & Filbert St",
+      "lat": 37.800965,
+      "lon": -122.41258,
+      "lines": [],
+      "platformIds": ["15358"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15359",
+      "name": "Mason St & Filbert St",
+      "lat": 37.800902,
+      "lon": -122.412729,
+      "lines": [],
+      "platformIds": ["15359"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15360",
+      "name": "Mason St & Greenwich St",
+      "lat": 37.801929,
+      "lon": -122.412775,
+      "lines": [],
+      "platformIds": ["15360"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15361",
+      "name": "Mason St & Greenwich St",
+      "lat": 37.80183,
+      "lon": -122.412924,
+      "lines": [],
+      "platformIds": ["15361"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15362",
+      "name": "Mason St & Green St",
+      "lat": 37.7991,
+      "lon": -122.412203,
+      "lines": [],
+      "platformIds": ["15362"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15363",
+      "name": "Mason St & Green St",
+      "lat": 37.79902,
+      "lon": -122.412352,
+      "lines": [],
+      "platformIds": ["15363"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15364",
+      "name": "Mason St & Jackson St / Cable Car Museum",
+      "lat": 37.795513,
+      "lon": -122.41154,
+      "lines": [],
+      "platformIds": ["15364"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15365",
+      "name": "Mason St & Jackson St",
+      "lat": 37.795602,
+      "lon": -122.411666,
+      "lines": [],
+      "platformIds": ["15365"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15366",
+      "name": "Mason St & Pacific Ave",
+      "lat": 37.7962,
+      "lon": -122.411619,
+      "lines": [],
+      "platformIds": ["15366"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15367",
+      "name": "Mason St & Pacific Ave",
+      "lat": 37.79612,
+      "lon": -122.411769,
+      "lines": [],
+      "platformIds": ["15367"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15368",
+      "name": "Mason St & Union St",
+      "lat": 37.800037,
+      "lon": -122.412397,
+      "lines": [],
+      "platformIds": ["15368"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15369",
+      "name": "Mason St & Union St",
+      "lat": 37.799974,
+      "lon": -122.412546,
+      "lines": [],
+      "platformIds": ["15369"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15370",
+      "name": "Mason St & Vallejo St",
+      "lat": 37.798199,
+      "lon": -122.41202,
+      "lines": [],
+      "platformIds": ["15370"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15371",
+      "name": "Mason St & Vallejo St",
+      "lat": 37.798243,
+      "lon": -122.412192,
+      "lines": [],
+      "platformIds": ["15371"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "15372",
+      "name": "Washington St & Mason St / Cable Car Museum",
+      "lat": 37.794487,
+      "lon": -122.411253,
+      "lines": [],
+      "platformIds": ["15372"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16615",
+      "name": "Taraval St & 17th Ave",
+      "lat": 37.743131,
+      "lon": -122.473306,
+      "lines": ["L"],
+      "platformIds": ["16615"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "16619",
+      "name": "Taraval St & 22nd Ave",
+      "lat": 37.74289,
+      "lon": -122.478426,
+      "lines": ["L"],
+      "platformIds": ["16619"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "16620",
+      "name": "Taraval St & 23rd Ave",
+      "lat": 37.742872,
+      "lon": -122.48045,
+      "lines": ["L"],
+      "platformIds": ["16620"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "16626",
+      "name": "Taraval St & 30th Ave",
+      "lat": 37.742588,
+      "lon": -122.487337,
+      "lines": ["L"],
+      "platformIds": ["16626"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "16627",
+      "name": "Taraval St & 30th Ave",
+      "lat": 37.742494,
+      "lon": -122.487681,
+      "lines": ["L"],
+      "platformIds": ["16627"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "16628",
+      "name": "Taraval St & 32nd Ave",
+      "lat": 37.742491,
+      "lon": -122.489505,
+      "lines": ["L"],
+      "platformIds": ["16628"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "16629",
+      "name": "Taraval St & 32nd Ave",
+      "lat": 37.742402,
+      "lon": -122.489801,
+      "lines": ["L"],
+      "platformIds": ["16629"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "16632",
+      "name": "Taraval St & 40th Ave",
+      "lat": 37.742124,
+      "lon": -122.498055,
+      "lines": ["L"],
+      "platformIds": ["16632"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "16633",
+      "name": "Taraval St & 40th Ave",
+      "lat": 37.74199,
+      "lon": -122.498316,
+      "lines": ["L"],
+      "platformIds": ["16633"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "16634",
+      "name": "Taraval St & 42nd Ave",
+      "lat": 37.742021,
+      "lon": -122.500202,
+      "lines": ["L"],
+      "platformIds": ["16634"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "16635",
+      "name": "Taraval St & 42nd Ave",
+      "lat": 37.7419,
+      "lon": -122.500461,
+      "lines": ["L"],
+      "platformIds": ["16635"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "16636",
+      "name": "Taraval St & 44th Ave",
+      "lat": 37.741924,
+      "lon": -122.502346,
+      "lines": ["L"],
+      "platformIds": ["16636"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "16637",
+      "name": "Taraval St & 44th Ave",
+      "lat": 37.741804,
+      "lon": -122.502606,
+      "lines": ["L"],
+      "platformIds": ["16637"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "16642",
+      "name": "Taylor St & Bay St",
+      "lat": 37.805231,
+      "lon": -122.415192,
+      "lines": [],
+      "platformIds": ["16642"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "16644",
+      "name": "Taylor St & Bay St",
+      "lat": 37.805257,
+      "lon": -122.415307,
+      "lines": [],
+      "platformIds": ["16644"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "16645",
+      "name": "Taylor St & Columbus Ave",
+      "lat": 37.803758,
+      "lon": -122.414998,
+      "lines": [],
+      "platformIds": ["16645"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "16646",
+      "name": "Taylor St & Francisco St",
+      "lat": 37.804383,
+      "lon": -122.414952,
+      "lines": [],
+      "platformIds": ["16646"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "16898",
+      "name": "West Portal Ave & 14th Ave",
+      "lat": 37.737859,
+      "lon": -122.469042,
+      "lines": ["K", "M"],
+      "platformIds": ["16898"],
+      "departureRouteIds": ["91", "K", "KBUS", "M"]
+    },
+    {
+      "id": "16920",
+      "name": "Washington St & Jones St",
+      "lat": 37.794042,
+      "lon": -122.414693,
+      "lines": [],
+      "platformIds": ["16920"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "16922",
+      "name": "Washington St & Leavenworth St",
+      "lat": 37.793828,
+      "lon": -122.416287,
+      "lines": [],
+      "platformIds": ["16922"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "16924",
+      "name": "Washington St & Mason St",
+      "lat": 37.79453,
+      "lon": -122.41136,
+      "lines": [],
+      "platformIds": ["16924"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "16927",
+      "name": "Washington St & Powell St/Chinatown",
+      "lat": 37.794629,
+      "lon": -122.410038,
+      "lines": [],
+      "platformIds": ["16927"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16929",
+      "name": "Washington St & Taylor St",
+      "lat": 37.794255,
+      "lon": -122.413008,
+      "lines": [],
+      "platformIds": ["16929"],
+      "departureRouteIds": ["PH"]
+    },
+    {
+      "id": "17113",
+      "name": "Junipero Serra Blvd & Ocean Ave",
+      "lat": 37.731628,
+      "lon": -122.471707,
+      "lines": ["K"],
+      "platformIds": ["17113"],
+      "departureRouteIds": ["K"]
+    },
+    {
+      "id": "17114",
+      "name": "Junipero Serra Blvd & Ocean Ave",
+      "lat": 37.731271,
+      "lon": -122.471818,
+      "lines": ["K"],
+      "platformIds": ["17114"],
+      "departureRouteIds": ["K"]
+    },
+    {
+      "id": "17123",
+      "name": "Market St & Sanchez St",
+      "lat": 37.765632,
+      "lon": -122.431216,
+      "lines": ["F"],
+      "platformIds": ["17123"],
+      "departureRouteIds": ["F"]
+    },
+    {
+      "id": "17125",
+      "name": "West Portal Ave & 14th Ave",
+      "lat": 37.738064,
+      "lon": -122.468984,
+      "lines": ["K", "M"],
+      "platformIds": ["17125"],
+      "departureRouteIds": ["91", "K", "KBUS", "M"]
+    },
+    {
+      "id": "17142",
+      "name": "California St & Van Ness Ave",
+      "lat": 37.790412,
+      "lon": -122.422238,
+      "lines": [],
+      "platformIds": ["17142"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13266",
+      "name": "15th Ave & Taraval St",
+      "lat": 37.743124,
+      "lon": -122.471297,
+      "lines": ["L"],
+      "platformIds": ["13266"],
+      "departureRouteIds": ["L", "LOWL"]
+    },
+    {
+      "id": "13318",
+      "name": "17th St & Noe St",
+      "lat": 37.762645,
+      "lon": -122.432991,
+      "lines": ["F"],
+      "platformIds": ["13318"],
+      "departureRouteIds": ["F"]
+    },
+    {
+      "id": "13361",
+      "name": "19th Ave & Junipero Serra Blvd",
+      "lat": 37.716889,
+      "lon": -122.472275,
+      "lines": ["M"],
+      "platformIds": ["13361"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "13600",
+      "name": "46th Ave & Ulloa St",
+      "lat": 37.739998,
+      "lon": -122.504579,
+      "lines": ["L"],
+      "platformIds": ["13600"],
+      "departureRouteIds": ["18", "L", "LOWL"]
+    },
+    {
+      "id": "13601",
+      "name": "46th Ave & Ulloa St",
+      "lat": 37.739829,
+      "lon": -122.504407,
+      "lines": ["L"],
+      "platformIds": ["13601"],
+      "departureRouteIds": ["18", "L", "LOWL"]
+    },
+    {
+      "id": "13602",
+      "name": "46th Ave & Vicente St",
+      "lat": 37.738142,
+      "lon": -122.50444,
+      "lines": ["L"],
+      "platformIds": ["13602"],
+      "departureRouteIds": ["18", "L", "LOWL"]
+    },
+    {
+      "id": "13603",
+      "name": "46th Ave & Vicente St",
+      "lat": 37.737973,
+      "lon": -122.504268,
+      "lines": ["L"],
+      "platformIds": ["13603"],
+      "departureRouteIds": ["18", "L", "LOWL"]
+    },
+    {
+      "id": "13715",
+      "name": "Broad St & Capitol Ave",
+      "lat": 37.713191,
+      "lon": -122.458921,
+      "lines": ["M"],
+      "platformIds": ["13715"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "13716",
+      "name": "Broad St & Capitol Ave",
+      "lat": 37.713152,
+      "lon": -122.459159,
+      "lines": ["M"],
+      "platformIds": ["13716"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "13717",
+      "name": "Broad St & Orizaba Ave",
+      "lat": 37.713178,
+      "lon": -122.462331,
+      "lines": ["M"],
+      "platformIds": ["13717"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "13849",
+      "name": "California St & Battery St",
+      "lat": 37.793296,
+      "lon": -122.399813,
+      "lines": [],
+      "platformIds": ["13849"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13855",
+      "name": "California St & Davis St",
+      "lat": 37.793589,
+      "lon": -122.397462,
+      "lines": [],
+      "platformIds": ["13855"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13857",
+      "name": "California St & Davis St",
+      "lat": 37.79342,
+      "lon": -122.397749,
+      "lines": [],
+      "platformIds": ["13857"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13860",
+      "name": "California St & Drumm St",
+      "lat": 37.793678,
+      "lon": -122.396373,
+      "lines": [],
+      "platformIds": ["13860"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13863",
+      "name": "California St & Front St",
+      "lat": 37.793438,
+      "lon": -122.398643,
+      "lines": [],
+      "platformIds": ["13863"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13864",
+      "name": "California St & Front St",
+      "lat": 37.79327,
+      "lon": -122.39892,
+      "lines": [],
+      "platformIds": ["13864"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13865",
+      "name": "California St & Grant Ave/Chinatown",
+      "lat": 37.792504,
+      "lon": -122.405958,
+      "lines": [],
+      "platformIds": ["13865"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13866",
+      "name": "California St & Grant Ave/Chinatown",
+      "lat": 37.792379,
+      "lon": -122.405935,
+      "lines": [],
+      "platformIds": ["13866"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13867",
+      "name": "California St & Hyde St",
+      "lat": 37.791018,
+      "lon": -122.41756,
+      "lines": [],
+      "platformIds": ["13867"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13868",
+      "name": "California St & Hyde St",
+      "lat": 37.790902,
+      "lon": -122.417537,
+      "lines": [],
+      "platformIds": ["13868"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13869",
+      "name": "California St & Jones St",
+      "lat": 37.791472,
+      "lon": -122.414121,
+      "lines": [],
+      "platformIds": ["13869"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13870",
+      "name": "California St & Jones St",
+      "lat": 37.791347,
+      "lon": -122.414098,
+      "lines": [],
+      "platformIds": ["13870"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13871",
+      "name": "California St & Kearny St",
+      "lat": 37.792718,
+      "lon": -122.404273,
+      "lines": [],
+      "platformIds": ["13871"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13872",
+      "name": "California St & Kearny St",
+      "lat": 37.792593,
+      "lon": -122.40425,
+      "lines": [],
+      "platformIds": ["13872"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13873",
+      "name": "California St & Larkin St",
+      "lat": 37.790866,
+      "lon": -122.41889,
+      "lines": [],
+      "platformIds": ["13873"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13874",
+      "name": "California St & Larkin St",
+      "lat": 37.7907,
+      "lon": -122.41916,
+      "lines": [],
+      "platformIds": ["13874"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13877",
+      "name": "California St & Leavenworth St",
+      "lat": 37.791285,
+      "lon": -122.415611,
+      "lines": [],
+      "platformIds": ["13877"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13878",
+      "name": "California St & Leavenworth St",
+      "lat": 37.791133,
+      "lon": -122.415749,
+      "lines": [],
+      "platformIds": ["13878"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13880",
+      "name": "California St & Mason St",
+      "lat": 37.791872,
+      "lon": -122.41098,
+      "lines": [],
+      "platformIds": ["13880"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13881",
+      "name": "California St & Mason St",
+      "lat": 37.791747,
+      "lon": -122.410957,
+      "lines": [],
+      "platformIds": ["13881"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13882",
+      "name": "California St & Montgomery St",
+      "lat": 37.792762,
+      "lon": -122.402908,
+      "lines": [],
+      "platformIds": ["13882"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13883",
+      "name": "California St & Montgomery St",
+      "lat": 37.792931,
+      "lon": -122.402622,
+      "lines": [],
+      "platformIds": ["13883"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13888",
+      "name": "California St & Polk St",
+      "lat": 37.790661,
+      "lon": -122.420541,
+      "lines": [],
+      "platformIds": ["13888"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13889",
+      "name": "California St & Polk St",
+      "lat": 37.790492,
+      "lon": -122.420828,
+      "lines": [],
+      "platformIds": ["13889"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13890",
+      "name": "California St & Powell St",
+      "lat": 37.792068,
+      "lon": -122.40942,
+      "lines": [],
+      "platformIds": ["13890"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13891",
+      "name": "California St & Powell St",
+      "lat": 37.791952,
+      "lon": -122.40934,
+      "lines": [],
+      "platformIds": ["13891"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13894",
+      "name": "California St & Sansome St",
+      "lat": 37.793145,
+      "lon": -122.400982,
+      "lines": [],
+      "platformIds": ["13894"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13895",
+      "name": "California St & Sansome St",
+      "lat": 37.792975,
+      "lon": -122.401269,
+      "lines": [],
+      "platformIds": ["13895"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13899",
+      "name": "California St & Stockton St",
+      "lat": 37.792308,
+      "lon": -122.407552,
+      "lines": [],
+      "platformIds": ["13899"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13900",
+      "name": "California St & Stockton St",
+      "lat": 37.792184,
+      "lon": -122.407529,
+      "lines": [],
+      "platformIds": ["13900"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13901",
+      "name": "California St & Taylor St",
+      "lat": 37.791712,
+      "lon": -122.412321,
+      "lines": [],
+      "platformIds": ["13901"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13902",
+      "name": "California St & Taylor St",
+      "lat": 37.791543,
+      "lon": -122.412608,
+      "lines": [],
+      "platformIds": ["13902"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "13912",
+      "name": "Carl St & Hillway Ave",
+      "lat": 37.765003,
+      "lon": -122.456561,
+      "lines": ["N"],
+      "platformIds": ["13912"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "13913",
+      "name": "Carl St & Hillway Ave",
+      "lat": 37.764932,
+      "lon": -122.456512,
+      "lines": ["N"],
+      "platformIds": ["13913"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "13914",
+      "name": "Carl St & Stanyan St",
+      "lat": 37.765495,
+      "lon": -122.45259,
+      "lines": ["N"],
+      "platformIds": ["13914"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "13915",
+      "name": "Carl St & Stanyan St",
+      "lat": 37.765371,
+      "lon": -122.452928,
+      "lines": ["N"],
+      "platformIds": ["13915"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "13984",
+      "name": "Church St & 16th St",
+      "lat": 37.764621,
+      "lon": -122.428722,
+      "lines": ["J"],
+      "platformIds": ["13984"],
+      "departureRouteIds": ["22", "J"]
+    },
+    {
+      "id": "13985",
+      "name": "Church St & 16th St",
+      "lat": 37.764382,
+      "lon": -122.428609,
+      "lines": ["J"],
+      "platformIds": ["13985"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "13994",
+      "name": "Church St & 22nd St",
+      "lat": 37.754741,
+      "lon": -122.427636,
+      "lines": ["J"],
+      "platformIds": ["13994"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "13999",
+      "name": "Church St & 29th St",
+      "lat": 37.743587,
+      "lon": -122.426585,
+      "lines": ["J"],
+      "platformIds": ["13999"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "14000",
+      "name": "Church St & 30th St",
+      "lat": 37.742222,
+      "lon": -122.426459,
+      "lines": ["J"],
+      "platformIds": ["14000"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "14004",
+      "name": "Church St & Day St",
+      "lat": 37.742811,
+      "lon": -122.426654,
+      "lines": ["J"],
+      "platformIds": ["14004"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "14104",
+      "name": "Columbus Ave & Chestnut St",
+      "lat": 37.80341,
+      "lon": -122.414586,
+      "lines": [],
+      "platformIds": ["14104"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "14113",
+      "name": "Columbus Ave & Lombard St",
+      "lat": 37.802687,
+      "lon": -122.413531,
+      "lines": [],
+      "platformIds": ["14113"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "14515",
+      "name": "The Embarcadero & Greenwich St",
+      "lat": 37.803263,
+      "lon": -122.401113,
+      "lines": ["F"],
+      "platformIds": ["14515"],
+      "departureRouteIds": ["F", "FBUS", "LOWL"]
+    },
+    {
+      "id": "14516",
+      "name": "The Embarcadero & Greenwich St",
+      "lat": 37.80296,
+      "lon": -122.401029,
+      "lines": ["F"],
+      "platformIds": ["14516"],
+      "departureRouteIds": ["F", "FBUS", "LOWL"]
+    },
+    {
+      "id": "14529",
+      "name": "The Embarcadero & Sansome St",
+      "lat": 37.805022,
+      "lon": -122.403314,
+      "lines": ["F"],
+      "platformIds": ["14529"],
+      "departureRouteIds": ["F", "FBUS", "LOWL"]
+    },
+    {
+      "id": "14532",
+      "name": "The Embarcadero & Washington St",
+      "lat": 37.797085,
+      "lon": -122.39567,
+      "lines": ["F"],
+      "platformIds": ["14532"],
+      "departureRouteIds": ["F", "FBUS", "LOWL"]
+    },
+    {
+      "id": "14534",
+      "name": "The Embarcadero & Washington St",
+      "lat": 37.796355,
+      "lon": -122.395181,
+      "lines": ["F"],
+      "platformIds": ["14534"],
+      "departureRouteIds": ["F", "FBUS", "LOWL"]
+    },
+    {
+      "id": "15640",
+      "name": "Market St & 3rd St",
+      "lat": 37.787525,
+      "lon": -122.403519,
+      "lines": ["F"],
+      "platformIds": ["15640"],
+      "departureRouteIds": ["9", "9R", "F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15643",
+      "name": "Market St & 4th St",
+      "lat": 37.785705,
+      "lon": -122.405847,
+      "lines": ["F"],
+      "platformIds": ["15643"],
+      "departureRouteIds": ["9", "9R", "F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15647",
+      "name": "Market St & 6th St",
+      "lat": 37.782102,
+      "lon": -122.4104,
+      "lines": ["F"],
+      "platformIds": ["15647"],
+      "departureRouteIds": ["9", "9R", "F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15650",
+      "name": "Market St & 7th St",
+      "lat": 37.780363,
+      "lon": -122.412613,
+      "lines": ["F"],
+      "platformIds": ["15650"],
+      "departureRouteIds": ["9", "9R", "F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15652",
+      "name": "Market St & 9th St",
+      "lat": 37.77741,
+      "lon": -122.41634,
+      "lines": ["F"],
+      "platformIds": ["15652"],
+      "departureRouteIds": ["7", "9", "9R", "F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15656",
+      "name": "Market St & 7th St",
+      "lat": 37.780568,
+      "lon": -122.412441,
+      "lines": ["F"],
+      "platformIds": ["15656"],
+      "departureRouteIds": ["7", "9", "9R", "F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15657",
+      "name": "Market St & Battery St",
+      "lat": 37.79111,
+      "lon": -122.399069,
+      "lines": ["F"],
+      "platformIds": ["15657"],
+      "departureRouteIds": ["7", "9", "9R", "F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15659",
+      "name": "Market St & Buchanan St",
+      "lat": 37.769786,
+      "lon": -122.426149,
+      "lines": ["F"],
+      "platformIds": ["15659"],
+      "departureRouteIds": ["F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15668",
+      "name": "Market St & Dolores St",
+      "lat": 37.76888,
+      "lon": -122.427103,
+      "lines": ["F"],
+      "platformIds": ["15668"],
+      "departureRouteIds": ["F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15672",
+      "name": "Market St & Gough St",
+      "lat": 37.773269,
+      "lon": -122.421768,
+      "lines": ["F"],
+      "platformIds": ["15672"],
+      "departureRouteIds": ["F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15673",
+      "name": "Market St & Gough St",
+      "lat": 37.772875,
+      "lon": -122.421991,
+      "lines": ["F"],
+      "platformIds": ["15673"],
+      "departureRouteIds": ["F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15675",
+      "name": "Market St & Guerrero St",
+      "lat": 37.77057,
+      "lon": -122.424971,
+      "lines": ["F"],
+      "platformIds": ["15675"],
+      "departureRouteIds": ["F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15678",
+      "name": "Market St & Kearny St",
+      "lat": 37.78773,
+      "lon": -122.40337,
+      "lines": ["F"],
+      "platformIds": ["15678"],
+      "departureRouteIds": ["7", "9", "9R", "F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15680",
+      "name": "Market St & Larkin St",
+      "lat": 37.777598,
+      "lon": -122.416236,
+      "lines": ["F"],
+      "platformIds": ["15680"],
+      "departureRouteIds": ["7", "9", "9R", "F", "FBUS", "KBUS", "LOWL", "NBUS"]
+    },
+    {
+      "id": "15681",
+      "name": "Market St & Laguna St",
+      "lat": 37.770953,
+      "lon": -122.424666,
+      "lines": ["F"],
+      "platformIds": ["15681"],
+      "departureRouteIds": ["F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15686",
+      "name": "Market St & Noe St",
+      "lat": 37.764489,
+      "lon": -122.432812,
+      "lines": ["F"],
+      "platformIds": ["15686"],
+      "departureRouteIds": ["F", "FBUS"]
+    },
+    {
+      "id": "15687",
+      "name": "Market St & Noe St",
+      "lat": 37.763958,
+      "lon": -122.433323,
+      "lines": ["F"],
+      "platformIds": ["15687"],
+      "departureRouteIds": ["37", "F", "FBUS", "KBUS", "LOWL"]
+    },
+    {
+      "id": "15690",
+      "name": "Market St & Sanchez St",
+      "lat": 37.766185,
+      "lon": -122.430707,
+      "lines": ["F"],
+      "platformIds": ["15690"],
+      "departureRouteIds": ["F", "FBUS", "KBUS", "LOWL"]
+    },
+    {
+      "id": "15694",
+      "name": "Market St & Stockton St",
+      "lat": 37.785777,
+      "lon": -122.405859,
+      "lines": ["F"],
+      "platformIds": ["15694"],
+      "departureRouteIds": ["7", "9", "9R", "F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15695",
+      "name": "Market St & Taylor St",
+      "lat": 37.782316,
+      "lon": -122.410228,
+      "lines": ["F"],
+      "platformIds": ["15695"],
+      "departureRouteIds": ["7", "9", "9R", "F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "15787",
+      "name": "Ocean Ave & Dorado Ter",
+      "lat": 37.724957,
+      "lon": -122.461059,
+      "lines": ["K"],
+      "platformIds": ["15787"],
+      "departureRouteIds": ["91", "K", "KBUS"]
+    },
+    {
+      "id": "15788",
+      "name": "Ocean Ave & Fairfield Way",
+      "lat": 37.726008,
+      "lon": -122.464072,
+      "lines": ["K"],
+      "platformIds": ["15788"],
+      "departureRouteIds": ["91", "K", "KBUS"]
+    },
+    {
+      "id": "15793",
+      "name": "Ocean Ave & Jules Ave",
+      "lat": 37.724955,
+      "lon": -122.46139,
+      "lines": ["K"],
+      "platformIds": ["15793"],
+      "departureRouteIds": ["91", "K", "KBUS"]
+    },
+    {
+      "id": "15794",
+      "name": "Ocean Ave & Lee St",
+      "lat": 37.723459,
+      "lon": -122.453999,
+      "lines": ["K"],
+      "platformIds": ["15794"],
+      "departureRouteIds": ["29", "91", "K", "KBUS"]
+    },
+    {
+      "id": "15795",
+      "name": "Ocean Ave & Lee St",
+      "lat": 37.723397,
+      "lon": -122.454423,
+      "lines": ["K"],
+      "platformIds": ["15795"],
+      "departureRouteIds": ["91", "K", "KBUS"]
+    },
+    {
+      "id": "15806",
+      "name": "Ocean Ave & San Leandro Way",
+      "lat": 37.729989,
+      "lon": -122.469097,
+      "lines": ["K"],
+      "platformIds": ["15806"],
+      "departureRouteIds": ["91", "K", "KBUS"]
+    },
+    {
+      "id": "15807",
+      "name": "Ocean Ave & San Leandro Way",
+      "lat": 37.729945,
+      "lon": -122.469475,
+      "lines": ["K"],
+      "platformIds": ["15807"],
+      "departureRouteIds": ["91", "K", "KBUS"]
+    },
+    {
+      "id": "15808",
+      "name": "Ocean Ave & Victoria St",
+      "lat": 37.726029,
+      "lon": -122.464337,
+      "lines": ["K"],
+      "platformIds": ["15808"],
+      "departureRouteIds": ["91", "K", "KBUS"]
+    },
+    {
+      "id": "15825",
+      "name": "Orizaba Ave & Broad St",
+      "lat": 37.713328,
+      "lon": -122.462585,
+      "lines": ["M"],
+      "platformIds": ["15825"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "16047",
+      "name": "Powell St & Bush St",
+      "lat": 37.790158,
+      "lon": -122.408711,
+      "lines": [],
+      "platformIds": ["16047"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16048",
+      "name": "Powell St & Bush St",
+      "lat": 37.790141,
+      "lon": -122.408871,
+      "lines": [],
+      "platformIds": ["16048"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16049",
+      "name": "Powell St & California St",
+      "lat": 37.7923,
+      "lon": -122.409145,
+      "lines": [],
+      "platformIds": ["16049"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16050",
+      "name": "Powell St & California St",
+      "lat": 37.792211,
+      "lon": -122.409294,
+      "lines": [],
+      "platformIds": ["16050"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16051",
+      "name": "Powell St & Clay St",
+      "lat": 37.793755,
+      "lon": -122.409465,
+      "lines": [],
+      "platformIds": ["16051"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16052",
+      "name": "Powell St & Clay St",
+      "lat": 37.793835,
+      "lon": -122.409626,
+      "lines": [],
+      "platformIds": ["16052"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16057",
+      "name": "Powell St & Geary St/Union Square",
+      "lat": 37.787464,
+      "lon": -122.408322,
+      "lines": [],
+      "platformIds": ["16057"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16058",
+      "name": "Powell St & Geary St/Union Square",
+      "lat": 37.787267,
+      "lon": -122.408128,
+      "lines": [],
+      "platformIds": ["16058"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16059",
+      "name": "Powell St & Jackson St / Chinatown",
+      "lat": 37.795138,
+      "lon": -122.40974,
+      "lines": [],
+      "platformIds": ["16059"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16063",
+      "name": "Powell St & Market St",
+      "lat": 37.784698,
+      "lon": -122.407682,
+      "lines": [],
+      "platformIds": ["16063"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16064",
+      "name": "Powell St & Market St",
+      "lat": 37.784635,
+      "lon": -122.407785,
+      "lines": [],
+      "platformIds": ["16064"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16067",
+      "name": "Powell St & O'Farrell St",
+      "lat": 37.786509,
+      "lon": -122.408139,
+      "lines": [],
+      "platformIds": ["16067"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16068",
+      "name": "Powell St & O'Farrell St",
+      "lat": 37.786322,
+      "lon": -122.407933,
+      "lines": [],
+      "platformIds": ["16068"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16069",
+      "name": "Powell St & Pine St",
+      "lat": 37.791095,
+      "lon": -122.408905,
+      "lines": [],
+      "platformIds": ["16069"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16070",
+      "name": "Powell St & Pine St",
+      "lat": 37.791078,
+      "lon": -122.409066,
+      "lines": [],
+      "platformIds": ["16070"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16071",
+      "name": "Powell St & Post St/Union Square",
+      "lat": 37.788392,
+      "lon": -122.408505,
+      "lines": [],
+      "platformIds": ["16071"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16072",
+      "name": "Powell St & Post St/Union Square",
+      "lat": 37.788195,
+      "lon": -122.408299,
+      "lines": [],
+      "platformIds": ["16072"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16073",
+      "name": "Powell St & Sacramento St",
+      "lat": 37.79288,
+      "lon": -122.409259,
+      "lines": [],
+      "platformIds": ["16073"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16074",
+      "name": "Powell St & Sacramento St",
+      "lat": 37.79296,
+      "lon": -122.409443,
+      "lines": [],
+      "platformIds": ["16074"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16075",
+      "name": "Powell St & Sutter St",
+      "lat": 37.789132,
+      "lon": -122.408493,
+      "lines": [],
+      "platformIds": ["16075"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16076",
+      "name": "Powell St & Sutter St",
+      "lat": 37.789061,
+      "lon": -122.408642,
+      "lines": [],
+      "platformIds": ["16076"],
+      "departureRouteIds": ["PH", "PM"]
+    },
+    {
+      "id": "16172",
+      "name": "Randolph St & Arch St",
+      "lat": 37.714342,
+      "lon": -122.466982,
+      "lines": ["M"],
+      "platformIds": ["16172"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "16173",
+      "name": "Randolph St & Arch St",
+      "lat": 37.714201,
+      "lon": -122.467218,
+      "lines": ["M"],
+      "platformIds": ["16173"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "16174",
+      "name": "Randolph St & Bright St",
+      "lat": 37.714348,
+      "lon": -122.463392,
+      "lines": ["M"],
+      "platformIds": ["16174"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "16175",
+      "name": "Randolph St & Bright St",
+      "lat": 37.71425,
+      "lon": -122.463675,
+      "lines": ["M"],
+      "platformIds": ["16175"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "16214",
+      "name": "Right Of Way/20th St",
+      "lat": 37.758264,
+      "lon": -122.427924,
+      "lines": ["J"],
+      "platformIds": ["16214"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "16215",
+      "name": "Right Of Way/20th St",
+      "lat": 37.758229,
+      "lon": -122.427795,
+      "lines": ["J"],
+      "platformIds": ["16215"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "16216",
+      "name": "Right Of Way/21st St",
+      "lat": 37.756643,
+      "lon": -122.426922,
+      "lines": ["J"],
+      "platformIds": ["16216"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "16217",
+      "name": "Right Of Way/21st St",
+      "lat": 37.756436,
+      "lon": -122.426822,
+      "lines": ["J"],
+      "platformIds": ["16217"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "16218",
+      "name": "Church St & 22nd St",
+      "lat": 37.754607,
+      "lon": -122.42775,
+      "lines": ["J"],
+      "platformIds": ["16218"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "16219",
+      "name": "Right Of Way/Eucalyptus Dr",
+      "lat": 37.73119,
+      "lon": -122.47435,
+      "lines": ["M"],
+      "platformIds": ["16219"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "16220",
+      "name": "Right Of Way/Eucalyptus Dr",
+      "lat": 37.730987,
+      "lon": -122.474366,
+      "lines": ["M"],
+      "platformIds": ["16220"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "16221",
+      "name": "Right Of Way/Liberty St",
+      "lat": 37.757451,
+      "lon": -122.426999,
+      "lines": ["J"],
+      "platformIds": ["16221"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "16222",
+      "name": "Right Of Way/Liberty St",
+      "lat": 37.757239,
+      "lon": -122.426867,
+      "lines": ["J"],
+      "platformIds": ["16222"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "16223",
+      "name": "Right Of Way/Ocean Ave",
+      "lat": 37.732022,
+      "lon": -122.473719,
+      "lines": ["M"],
+      "platformIds": ["16223"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "16224",
+      "name": "Right Of Way/Ocean Ave",
+      "lat": 37.731808,
+      "lon": -122.473815,
+      "lines": ["M"],
+      "platformIds": ["16224"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "16257",
+      "name": "San Jose Ave & Farallones St",
+      "lat": 37.714153,
+      "lon": -122.452148,
+      "lines": ["M"],
+      "platformIds": ["16257"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "16259",
+      "name": "San Jose Ave & Farallones St",
+      "lat": 37.713957,
+      "lon": -122.452281,
+      "lines": ["M"],
+      "platformIds": ["16259"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "16265",
+      "name": "San Jose Ave & Lakeview Ave",
+      "lat": 37.71633,
+      "lon": -122.450368,
+      "lines": ["M"],
+      "platformIds": ["16265"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "16266",
+      "name": "San Jose Ave & Lakeview Ave",
+      "lat": 37.716083,
+      "lon": -122.450435,
+      "lines": ["M"],
+      "platformIds": ["16266"],
+      "departureRouteIds": ["M"]
+    },
+    {
+      "id": "16277",
+      "name": "San Jose Ave & Randall St",
+      "lat": 37.739741,
+      "lon": -122.424157,
+      "lines": ["J"],
+      "platformIds": ["16277"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "16280",
+      "name": "San Jose Ave & Randall St",
+      "lat": 37.739385,
+      "lon": -122.42432,
+      "lines": ["J"],
+      "platformIds": ["16280"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "16287",
+      "name": "San Jose Ave & Santa Ynez Ave",
+      "lat": 37.725877,
+      "lon": -122.442359,
+      "lines": ["J"],
+      "platformIds": ["16287"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "16288",
+      "name": "San Jose Ave & Santa Ynez Ave",
+      "lat": 37.725681,
+      "lon": -122.442442,
+      "lines": ["J"],
+      "platformIds": ["16288"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "17181",
+      "name": "Columbus Ave & Lombard St",
+      "lat": 37.80283,
+      "lon": -122.413978,
+      "lines": [],
+      "platformIds": ["17181"],
+      "departureRouteIds": ["PM"]
+    },
+    {
+      "id": "17264",
+      "name": "Market St & 1st St",
+      "lat": 37.79094,
+      "lon": -122.399195,
+      "lines": ["F"],
+      "platformIds": ["17264"],
+      "departureRouteIds": ["2", "9", "9R", "F", "FBUS", "KBUS", "LOWL", "NBUS", "NOWL"]
+    },
+    {
+      "id": "17281",
+      "name": "Embarcadero & Sansome St",
+      "lat": 37.805146,
+      "lon": -122.403233,
+      "lines": ["F"],
+      "platformIds": ["17281"],
+      "departureRouteIds": ["F", "FBUS", "LOWL"]
+    },
+    {
+      "id": "17294",
+      "name": "California St & Davis St",
+      "lat": 37.793527,
+      "lon": -122.396797,
+      "lines": [],
+      "platformIds": ["17294"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "17444",
+      "name": "California St & Battery St",
+      "lat": 37.793127,
+      "lon": -122.400099,
+      "lines": [],
+      "platformIds": ["17444"],
+      "departureRouteIds": ["CA"]
+    },
+    {
+      "id": "18031",
+      "name": "Irving St & 5th Ave",
+      "lat": 37.764182,
+      "lon": -122.462139,
+      "lines": ["N"],
+      "platformIds": ["18031"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "18032",
+      "name": "Irving St & 6th Ave",
+      "lat": 37.764244,
+      "lon": -122.462987,
+      "lines": ["N"],
+      "platformIds": ["18032"],
+      "departureRouteIds": ["N", "NBUS", "NOWL"]
+    },
+    {
+      "id": "18136",
+      "name": "Ulloa St & 14th Ave",
+      "lat": 37.7415,
+      "lon": -122.469969,
+      "lines": ["L"],
+      "platformIds": ["18136"],
+      "departureRouteIds": ["L"]
+    },
+    {
+      "id": "18137",
+      "name": "Ulloa St & 14th Ave",
+      "lat": 37.741356,
+      "lon": -122.470211,
+      "lines": ["L"],
+      "platformIds": ["18137"],
+      "departureRouteIds": ["L"]
+    },
+    {
+      "id": "18155",
+      "name": "Church St & 26th St",
+      "lat": 37.748416,
+      "lon": -122.42706,
+      "lines": ["J"],
+      "platformIds": ["18155"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "18156",
+      "name": "Church St & 26th St",
+      "lat": 37.748603,
+      "lon": -122.427261,
+      "lines": ["J"],
+      "platformIds": ["18156"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "18157",
+      "name": "Church St & 28th St",
+      "lat": 37.745225,
+      "lon": -122.426737,
+      "lines": ["J"],
+      "platformIds": ["18157"],
+      "departureRouteIds": ["J"]
+    },
+    {
+      "id": "18158",
+      "name": "Church St & 28th St",
+      "lat": 37.745398,
+      "lon": -122.426955,
+      "lines": ["J"],
+      "platformIds": ["18158"],
+      "departureRouteIds": ["J"]
+    }
+  ]
+}

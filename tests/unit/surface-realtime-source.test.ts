@@ -391,3 +391,59 @@ it("serves a vehicle-only request without reading an unavailable departure feed"
   expect(fetcher).toHaveBeenCalledTimes(1);
   expect(String(fetcher.mock.calls[0]?.[0])).toContain("vehicles-only");
 });
+
+describe("an agency that publishes trip updates without vehicle positions", () => {
+  const source = (feed: Partial<RealtimeFeedConfig> = {}, delayMs = 0) =>
+    createGenericGtfsRealtimeSource({
+      agencyId: "sample",
+      feeds: [
+        {
+          kind: "trip_updates",
+          url: "https://sample.test/trips.pb",
+          format: "protobuf",
+          ...feed,
+        } as RealtimeFeedConfig,
+      ],
+      now: () => 1_700_000_000_000,
+      fetch: (async (_input, init) => {
+        await new Promise<void>((resolve, reject) => {
+          const timer = setTimeout(resolve, delayMs);
+          init?.signal?.addEventListener("abort", () => {
+            clearTimeout(timer);
+            reject(new Error("aborted"));
+          });
+        });
+        return new Response(buildTripFeedBytes().slice());
+      }) as typeof fetch,
+    });
+
+  it("lists its departures and has no vehicles to miss", async () => {
+    const board = await Effect.runPromise(
+      source().fetchRealtime(makeStaticSnapshot(), { stopIds: new Set(["stop-1"]) }),
+    );
+    expect(board.arrivals).toMatchObject([{ stopId: "stop-1", routeId: "501" }]);
+    expect(board.partial).toBeUndefined();
+
+    const vehicles = await Effect.runPromise(
+      source().fetchRealtime(makeStaticSnapshot(), { vehiclesOnly: true }),
+    );
+    expect(vehicles).toMatchObject({ vehicles: [], arrivals: [] });
+  });
+
+  it("waits as long as the feed declares", async () => {
+    vi.useFakeTimers();
+    try {
+      const read = (feed?: Partial<RealtimeFeedConfig>) =>
+        Effect.runPromiseExit(
+          source(feed, 5_000).fetchRealtime(makeStaticSnapshot(), {
+            stopIds: new Set(["stop-1"]),
+          }),
+        );
+      const reads = Promise.all([read(), read({ requestTimeoutMs: 7_000 })]);
+      await vi.advanceTimersByTimeAsync(7_000);
+      expect((await reads).map((exit) => exit._tag)).toEqual(["Failure", "Success"]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
