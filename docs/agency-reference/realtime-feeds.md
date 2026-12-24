@@ -135,6 +135,13 @@ descriptor values. Declare it on both feeds when they omit `route_id` too:
 otherwise Core joins only modified trips, so ordinary predictions and fixes have
 no route, and station cards stay empty while the feed is live.
 
+**`routeIdSource: "trip"`** for a feed whose `route_id` values belong to no
+published timetable while its trip IDs do. Core takes every route from the
+static trip, over the feed's own. Declare it on both feeds, and only after a
+live capture shows the trips' stops and times agree with the static trips they
+name: a reused trip ID would put a bus on another route. LYNX sends route IDs
+from an export it does not publish.
+
 **`skippedOriginIsPlaceholder: true`** on the `trip_updates` feed, for a feed
 that lists a trip not yet started with its first call `SKIPPED` and no times,
 while the next call carries a future time. Core otherwise hides the call as

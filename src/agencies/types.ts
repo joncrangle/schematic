@@ -1070,6 +1070,8 @@ const gtfsRtFeedFields = {
   accept: Schema.optional(FeedAcceptSchema),
   /** Resolve trip directions from static membership when vendor descriptors are unreliable. */
   tripDirectionSource: Schema.optional(Schema.Literal("static")),
+  /** Take each route from the static trip, for a feed whose `route_id` comes from another export. */
+  routeIdSource: Schema.optional(Schema.Literal("trip")),
   /** Collapse duplicate upstream vehicle fixes that report the same trip. Opt-in. */
   duplicateVehicleFixes: Schema.optional(DuplicateVehicleFixesSchema),
   /**

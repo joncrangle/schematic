@@ -64,14 +64,16 @@
         "url": "http://gtfsrt.golynx.com/gtfsrt/GTFS_VehiclePositions.pb",
         "format": "protobuf",
         "accept": "*/*",
-        "pollIntervalSeconds": 30
+        "pollIntervalSeconds": 30,
+        "routeIdSource": "trip"
       },
       {
         "kind": "trip_updates",
         "url": "http://gtfsrt.golynx.com/gtfsrt/GTFS_TripUpdates.pb",
         "format": "protobuf",
         "accept": "*/*",
-        "pollIntervalSeconds": 30
+        "pollIntervalSeconds": 30,
+        "routeIdSource": "trip"
       }
     ]
   },

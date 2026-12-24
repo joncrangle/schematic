@@ -68,7 +68,7 @@ export function decodeTripDescriptor(
   const joined = tripId ? tripRoutes?.get(tripId) : undefined;
   return {
     tripId,
-    routeId: routeId ?? joined?.routeId,
+    routeId: joined?.replacesFeedRoute ? joined.routeId : (routeId ?? joined?.routeId),
     directionId: joined?.directionId ?? directionId ?? extensionDirection,
     canceled,
     deleted,
@@ -175,14 +175,19 @@ function withoutContradictedTrips(
   return kept;
 }
 
-/** Resolve missing modified routes and explicitly requested static trip directions. */
+/**
+ * Resolve missing modified routes and explicitly requested static trip directions, or for
+ * `routeIdSource: "trip"` every trip's route.
+ */
 export function resolveTripRoutes(
   bytes: Uint8Array,
   lookup?: TripRouteLookup,
   tripDirectionSource?: "static",
   idNamespace?: string,
+  routeIdSource?: "trip",
 ): Effect.Effect<ReadonlyMap<string, TripRoute> | undefined, unknown> {
   if (!lookup) return Effect.succeed(undefined);
+  const everyTrip = tripDirectionSource === "static" || routeIdSource === "trip";
   return Effect.try(() => {
     const descriptors = collectTripDescriptors(
       bytes,
@@ -191,7 +196,7 @@ export function resolveTripRoutes(
         [4, 1],
       ],
       idNamespace,
-      tripDirectionSource === "static"
+      everyTrip
         ? undefined
         : (descriptor) => scanTripDescriptor(descriptor).modified,
     );
@@ -200,7 +205,7 @@ export function resolveTripRoutes(
       if (
         descriptor.tripId &&
         !descriptor.canceled &&
-        (tripDirectionSource === "static" || (descriptor.affectedTripId && !descriptor.routeId))
+        (everyTrip || (descriptor.affectedTripId && !descriptor.routeId))
       )
         ids.add(descriptor.tripId);
     }
@@ -210,6 +215,17 @@ export function resolveTripRoutes(
       if (ids.length === 0) {
         return Effect.succeed(
           tripDirectionSource === "static" ? new Map<string, TripRoute>() : undefined,
+        );
+      }
+      // The feed's route IDs are expected to differ, so they contradict nothing.
+      if (routeIdSource === "trip") {
+        return lookup(ids).pipe(
+          Effect.map(
+            (routes) =>
+              new Map(
+                [...routes].map(([id, route]) => [id, { ...route, replacesFeedRoute: true as const }]),
+              ),
+          ),
         );
       }
       return tripDirectionSource === "static"
