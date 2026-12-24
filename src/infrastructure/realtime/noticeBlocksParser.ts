@@ -14,7 +14,8 @@ type Parent = DefaultTreeAdapterTypes.ParentNode;
 /** A class or attribute, optionally narrowed to its direct children of one tag. */
 const BLOCK_SELECTOR = /^(?:\.([\w-]+)|\[([a-z-]+)(?:\^="([^"\\]+)")?\])((?: > [a-z][a-z0-9]*)*)$/;
 
-type SectionHeading = "h1" | "h2" | "h3" | "h4" | "strong";
+/** A tag, or a `.class` where the headings are plain boxes. */
+type SectionHeading = "h1" | "h2" | "h3" | "h4" | "strong" | `.${string}`;
 
 export interface NoticeBlocks {
   readonly block: string;
@@ -140,7 +141,9 @@ function sectioned(
   const headings: readonly string[] = typeof heading === "string" ? [heading] : heading;
   const isHeading = (node: Node) => {
     if (!("tagName" in node) || !plain(node)) return false;
-    if (headings.includes(node.tagName)) return true;
+    const classes = attr(node, "class").split(CLASS_SPACE);
+    if (headings.includes(node.tagName) || classes.some((name) => headings.includes(`.${name}`)))
+      return true;
     if (!headings.includes("strong")) return false;
     const [bold] = find(node, ({ tagName }) => tagName === "strong");
     return node.tagName === "p" && !!bold && plain(bold) === plain(node);
@@ -161,7 +164,11 @@ function sectioned(
   /** Editors nest pasted wording in boxes, so a box that holds a heading is opened up. */
   const contents = (node: Element): Node[] =>
     node.childNodes.flatMap((child) =>
-      "tagName" in child && child.tagName === "div" && !ends(child) && find(child, isHeading).length
+      "tagName" in child &&
+      child.tagName === "div" &&
+      !isHeading(child) &&
+      !ends(child) &&
+      find(child, isHeading).length
         ? contents(child)
         : [child],
     );
