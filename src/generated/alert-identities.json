@@ -4902,6 +4902,17 @@
       },
       "tripBuckets": 1
     },
+    "south-clackamas": {
+      "sourceHash": "f28d42a4fc868882a15e4d5e15b599baacb3f2fde4a71c411fdbb7118b6f0932",
+      "generation": "b6bfd96d0da7aecb90c6df29f5b9b1d557fc221701aee303f0267afaaa454436",
+      "trips": {
+        "0": {
+          "hash": "6054d594ea6f5f056aebc70415a9a67a06b9052ab07f4872e6435ab1cf9e653d",
+          "bytes": 1808
+        }
+      },
+      "tripBuckets": 1
+    },
     "south-okanagan-similkameen": {
       "sourceHash": "7910dc008ea8b9f46bdd730531c0fdcba5c23004327c8e29d26db7b44e40a02e",
       "generation": "2b278d3477206e95be1fbc5895dfe2ffdffb1962a87d86e84fb602b008be1a15",
