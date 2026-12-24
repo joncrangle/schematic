@@ -828,6 +828,38 @@
       ]
     },
     {
+      "name": "reads a heading nested in boxes as a notice of its own, wherever it stands in the list",
+      "noticeBlocks": {
+        "block": ".content",
+        "sections": {
+          "heading": "h3",
+          "until": "EXPIRED ALERTS"
+        },
+        "titleRoutes": true
+      },
+      "html": "<!doctype html><html><body><main><div class=\"content\"><div><div><div><h3>Route 4 detour</h3></div><div>Elm Street is closed.</div></div></div><h3>Route 7 detour</h3><p>Oak Street is closed.</p><div>Use Pine Street.</div><div><h3>Route 4 suspended</h3><p>No service.</p></div><div><h3>EXPIRED ALERTS</h3><h3>Route 7 closed</h3></div></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#route-4-detour",
+          "title": "Route 4 detour",
+          "description": "Elm Street is closed.\n[Details](https://example.test/notices)",
+          "routeIds": ["R4"]
+        },
+        {
+          "id": "https://example.test/notices#route-7-detour",
+          "title": "Route 7 detour",
+          "description": "Oak Street is closed.\nUse Pine Street.\n[Details](https://example.test/notices)",
+          "routeIds": ["R7"]
+        },
+        {
+          "id": "https://example.test/notices#route-4-suspended",
+          "title": "Route 4 suspended",
+          "description": "No service.\n[Details](https://example.test/notices)",
+          "routeIds": ["R4"]
+        }
+      ]
+    },
+    {
       "name": "lists no notice from a flat list with only its introduction",
       "noticeBlocks": {
         "block": ".content",

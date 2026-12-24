@@ -337,13 +337,22 @@ fn sectioned(document: &Html, block: &str, sections: &Sections, zone: Zone, now:
                     .is_some_and(|heading| heading == *until)
         })
     };
+    // Editors nest pasted wording in boxes, so a box that holds a heading is opened up.
+    let is_box = |element: ElementRef<'_>| {
+        element.value().name() == "div" && !ends(element) && !find(element, is_heading).is_empty()
+    };
     let mut wrapped: Vec<String> = Vec::new();
     for list in matching(document.root_element(), block) {
         let mut is_open = false;
-        for child in list.children() {
+        let mut pending: Vec<_> = list.children().rev().collect();
+        while let Some(child) = pending.pop() {
             let element = ElementRef::wrap(child);
             if element.is_some_and(ends) {
                 break;
+            }
+            if element.is_some_and(is_box) {
+                pending.extend(child.children().rev());
+                continue;
             }
             if element.is_some_and(is_heading) {
                 wrapped.push(String::new());
