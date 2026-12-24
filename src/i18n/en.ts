@@ -590,6 +590,8 @@ export const en = {
   " ({{note}})": " ({{note}})",
   "Only tracked departures appear. Check the operator's timetable for scheduled service.":
     "Only tracked departures appear. Check the operator's timetable for scheduled service.",
+  "Dashed times are scheduled, not tracked.": "Dashed times are scheduled, not tracked.",
+  Scheduled: "Scheduled",
   "Live departures unavailable": "Live departures unavailable",
   "No live predictions available": "No live predictions available",
   "No active departures": "No active departures",

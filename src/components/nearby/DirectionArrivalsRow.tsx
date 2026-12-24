@@ -1,4 +1,5 @@
 import { For, Show } from "solid-js";
+import { useI18n } from "~/i18n/I18nContext";
 import { cn } from "~/lib/utils";
 import { useLiveCountdown } from "~/hooks/useLiveCountdown";
 import { LineBadgeCircle } from "./LineBadgeCircle";
@@ -7,6 +8,8 @@ export interface DirectionArrivalsRowProps {
   /** Already presented in the rider's language. */
   readonly label?: string;
   readonly times: readonly number[];
+  /** Those of `times` that come from the timetable, not a tracked vehicle. */
+  readonly timetabledTimes?: readonly number[];
   readonly lineId?: string;
   readonly routeNumber?: string;
   readonly agencyId?: string;
@@ -23,6 +26,7 @@ export interface DirectionArrivalsRowProps {
  */
 export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
   const { formatCountdown } = useLiveCountdown();
+  const { t } = useI18n();
 
   return (
     <div
@@ -48,16 +52,22 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
           {(arrivalEpoch, index) => {
             const formatted = () => formatCountdown(arrivalEpoch);
             const isNext = () => index() === 0;
+            const isTimetabled = () => props.timetabledTimes?.includes(arrivalEpoch) ?? false;
 
             return (
               <span
                 class={cn(
                   "rounded-lg px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums transition-colors",
-                  isNext()
-                    ? "border border-live/40 bg-live/15 text-live-400"
-                    : "border border-border bg-accent text-white",
+                  isTimetabled()
+                    ? "border border-dashed border-muted-foreground/60 text-muted-foreground"
+                    : isNext()
+                      ? "border border-live/40 bg-live/15 text-live-400"
+                      : "border border-border bg-accent text-white",
                 )}
               >
+                <Show when={isTimetabled()}>
+                  <span class="sr-only">{t("Scheduled")} </span>
+                </Show>
                 {formatted()}
               </span>
             );
@@ -65,5 +75,19 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
         </For>
       </div>
     </div>
+  );
+}
+
+/** Tells riders what a dashed time means, wherever a card lists one. */
+export function TimetabledTimesNote(props: {
+  readonly rows: readonly { readonly timetabledTimes?: readonly number[] }[];
+}) {
+  const { t } = useI18n();
+  return (
+    <Show when={props.rows.some((row) => (row.timetabledTimes?.length ?? 0) > 0)}>
+      <span class="text-[11px] text-muted-foreground">
+        {t("Dashed times are scheduled, not tracked.")}
+      </span>
+    </Show>
   );
 }

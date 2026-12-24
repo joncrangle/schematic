@@ -602,6 +602,9 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
   " ({{note}})": " ({{note}})",
   "Only tracked departures appear. Check the operator's timetable for scheduled service.":
     "Seuls les départs suivis apparaissent. Consultez l’horaire de l’exploitant pour le service prévu.",
+  "Dashed times are scheduled, not tracked.":
+    "Les heures en pointillé sont prévues à l’horaire, sans suivi en direct.",
+  Scheduled: "Prévu",
   "Live departures unavailable": "Départs en direct indisponibles",
   "No live predictions available": "Aucune prévision en direct disponible",
   "No active departures": "Aucun départ actif",
