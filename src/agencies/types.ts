@@ -1281,6 +1281,8 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   directionField: Schema.optional(NonBlankStringSchema),
   directionPattern: Schema.optional(IncidentIdentityPatternSchema),
   headsignField: Schema.optional(NonBlankStringSchema),
+  /** Captures the destination from a sign that opens with the route's own number or name. */
+  headsignPattern: Schema.optional(IncidentIdentityPatternSchema),
   tripIdField: Schema.optional(NonBlankStringSchema),
   realtimeField: Schema.optional(NonBlankStringSchema),
   cancelledField: Schema.optional(NonBlankStringSchema),

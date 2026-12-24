@@ -283,6 +283,26 @@ it("reads numeric live flags and extended local departure times across midnight"
   ]);
 });
 
+it("drops the route from a sign that repeats it and keeps any other sign whole", () => {
+  const calls = ["7 To Harbor", "7  Hospital", "Harbor Shuttle"].map((destination, index) => ({
+    ...call,
+    trip: index,
+    destination,
+  }));
+  const arrivals = decodeMappedStationDepartures(
+    { board: { routes: [{ route: { key: "A1" }, calls }] } },
+    "s1",
+    { ...feed.responseMapping!, headsignPattern: "^7 +(?:To )?(.+)$" },
+    undefined,
+    now,
+  );
+  expect(arrivals.map(({ headsign }) => headsign)).toEqual([
+    "Harbor",
+    "Hospital",
+    "Harbor Shuttle",
+  ]);
+});
+
 it("reads vehicles beside stop boards only when a rider tracks a route", async () => {
   const position = encodeMessage(2, concatBuffers(encodeFloat(1, 40), encodeFloat(2, -90)));
   const vehicle = concatBuffers(

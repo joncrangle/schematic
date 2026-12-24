@@ -486,6 +486,8 @@ and marks only those holding it as live. Where a board fills the marker for untr
 `untrackedPattern` matches those values. A call with no `timeField` takes its
 `scheduledTimeField` time and is never live. `cancelledField` also drops the words `canceled`,
 `cancelled` and `skipped`.
+`headsignPattern` does the same for a sign that repeats its route, such as "44 To Harbor". A sign it
+doesn't match stays whole.
 
 Where one request can name several stops, declare `stopBatch`. `{stopId}` then takes up to
 `maxStops` comma-separated IDs, so a hub costs one request. The answer must be one flat list:
