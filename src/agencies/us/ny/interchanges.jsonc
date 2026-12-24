@@ -2792,7 +2792,13 @@
         "stationName": "SANFORD AV/162 ST",
         "feedStopIds": [
           "500861",
-          "500923",
+          "500923"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "NORTHERN BLVD/STATION RD",
+        "feedStopIds": [
           "501076"
         ]
       },
@@ -2849,10 +2855,16 @@
         "agencyId": "mta-bus",
         "stationName": "CENTRAL AV/VIRGINIA ST",
         "feedStopIds": [
-          "552456",
-          "552457",
           "552704",
           "552705"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "BAYVIEW AV /DOUGHTY BLVD",
+        "feedStopIds": [
+          "552456",
+          "552457"
         ]
       },
       {
@@ -2936,9 +2948,15 @@
         "agencyId": "mta-bus",
         "stationName": "JAMAICA AV/SPRINGFIELD BLVD",
         "feedStopIds": [
-          "500298",
           "501957",
           "503058"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "AMBOY LN/JAMAICA AV",
+        "feedStopIds": [
+          "500298"
         ]
       },
       {
@@ -3825,7 +3843,7 @@
       },
       {
         "agencyId": "nice",
-        "stationName": "Valley Stream Sta",
+        "stationName": "*Left on S Franklin Av*",
         "feedStopIds": [
           "229",
           "490",
@@ -11481,7 +11499,13 @@
         "agencyId": "mta-bus",
         "stationName": "MOTT AV /CENTRAL AV",
         "feedStopIds": [
-          "552445",
+          "552445"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MOTT AV/BEACH 22 ST",
+        "feedStopIds": [
           "553449"
         ]
       },
@@ -11564,11 +11588,17 @@
         "stationName": "Merrick Blvd / Archer Av",
         "stationId": "q44-sbs-merrick-blvd-archer-av",
         "feedStopIds": [
-          "501320",
           "503964",
-          "503984",
           "504529",
           "804061"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "HILLSIDE AV/168 PL",
+        "feedStopIds": [
+          "501320",
+          "503984"
         ]
       },
       {

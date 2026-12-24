@@ -4588,6 +4588,59 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-suntran-tucson-tucson",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Tucson",
+        "stationId": "tucson"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Tucson Downtown",
+        "feedStopIds": [
+          "9b6b7af4-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "Ronstadt Transit Center",
+        "stationId": "downtown",
+        "feedStopIds": [
+          "10860",
+          "129",
+          "14200",
+          "14201",
+          "14203",
+          "14204",
+          "14206",
+          "14210",
+          "14211",
+          "14212",
+          "14216",
+          "14217",
+          "14516",
+          "15933",
+          "16009",
+          "16181",
+          "25",
+          "28",
+          "42"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "suntran-tucson": {
+        "dx": -67.2,
+        "dy": 28
+      },
+      "amtrak": {
+        "dx": 57.9,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-tri-rail-fortlauderdale",
     "endpoints": [
       {
@@ -4750,23 +4803,6 @@
         "stationName": "Truckee (Chamber Of Commerce)",
         "feedStopIds": [
           "4d7fa57a-7df5-4352-8237-4578dfea3f46"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-tucson",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Tucson",
-        "stationId": "tucson"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Tucson Downtown",
-        "feedStopIds": [
-          "9b6b7af4-3ecb-11ea-8017-02437075395e"
         ]
       }
     ]
@@ -5992,7 +6028,7 @@
     ]
   },
   {
-    "id": "amtrak-mbta-boston-a554437fff7b",
+    "id": "amtrak-mbta-boston",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -6831,7 +6867,7 @@
     ]
   },
   {
-    "id": "amtrak-redding-area-bus-authority-roseville-transit-sacramento",
+    "id": "amtrak-redding-area-bus-authority-sacramento",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -6842,13 +6878,6 @@
         "agencyId": "redding-area-bus-authority",
         "stationName": "Sacramento Valley Station",
         "stationId": "sacramento"
-      },
-      {
-        "agencyId": "roseville-transit",
-        "stationName": "Amtrak",
-        "feedStopIds": [
-          "53343"
-        ]
       }
     ],
     "badgeOffsets": {
@@ -11563,6 +11592,47 @@
     ]
   },
   {
+    "id": "flixbus-us-suntran-tucson-laostransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Tucson Laos Transit Center",
+        "feedStopIds": [
+          "b04635c8-b0b6-4e55-8fab-98b461e58ce6"
+        ]
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "Laos Transit Center",
+        "stationId": "laos"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-suntran-tucson-tucson",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Tucson",
+        "stationId": "tucson"
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "Greyhound Bus Station",
+        "feedStopIds": [
+          "10862",
+          "10925",
+          "13429",
+          "13481",
+          "13604",
+          "14726",
+          "16364",
+          "16394"
+        ]
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-tank-covingtontransitcenter",
     "endpoints": [
       {
@@ -12261,6 +12331,23 @@
         "agencyId": "ycat",
         "stationName": "Yuma Palms Parkway",
         "stationId": "yuma-palms"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-youngstown-wrta-federal",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Youngstown Bus Stop",
+        "feedStopIds": [
+          "9471ab10-9126-4e11-bbd6-a68d819dd316"
+        ]
+      },
+      {
+        "agencyId": "youngstown-wrta",
+        "stationName": "Federal Station",
+        "stationId": "federal-station"
       }
     ]
   }
