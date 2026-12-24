@@ -159,6 +159,42 @@
     ]
   },
   {
+    "id": "madison-metro-transit-flixbus-us-dutch-mill",
+    "endpoints": [
+      {
+        "agencyId": "madison-metro-transit",
+        "stationName": "Dutch Mill at Park And Ride",
+        "feedStopIds": [
+          "896"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Madison (Dutch Mill Park & Ride)",
+        "feedStopIds": [
+          "c378ea15-a7b8-4941-8e8e-a46b20756b31"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "madison-metro-transit-flixbus-us-madison-campus",
+    "endpoints": [
+      {
+        "agencyId": "madison-metro-transit",
+        "stationName": "East Campus",
+        "stationId": "east-campus"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Madison (Madison Campus WI)",
+        "feedStopIds": [
+          "b4e1867f-f967-4064-9ec2-487d026d73f6"
+        ]
+      }
+    ]
+  },
+  {
     "id": "ryde-racine-amtrak-sturtevant",
     "endpoints": [
       {
