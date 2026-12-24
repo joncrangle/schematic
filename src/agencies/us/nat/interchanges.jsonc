@@ -3990,7 +3990,7 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-worcesterunion",
+    "id": "amtrak-flixbus-us-worcester-wrta-worcesterunion",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -4004,6 +4004,18 @@
         "stationName": "Worcester Union Station",
         "feedStopIds": [
           "f0220601-d819-4965-bc21-68d2b0141312"
+        ]
+      },
+      {
+        "agencyId": "worcester-wrta",
+        "stationName": "Central Hub",
+        "stationId": "central-hub",
+        "feedStopIds": [
+          "0_272",
+          "0_298",
+          "0_3130",
+          "0_3530",
+          "0_919"
         ]
       }
     ]
@@ -6942,6 +6954,23 @@
         "agencyId": "lower-anthracite-transit",
         "stationName": "Weis / YMCA",
         "stationId": "weis-ymca"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-madera-county-connection-maderaintermodalcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Madera Bus Stop",
+        "feedStopIds": [
+          "7d2e6c99-dc26-4de7-9095-f675fcf55339"
+        ]
+      },
+      {
+        "agencyId": "madera-county-connection",
+        "stationName": "Madera Intermodal Center",
+        "stationId": "madera"
       }
     ]
   },
