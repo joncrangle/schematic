@@ -439,7 +439,7 @@ export interface SchedulePreparationOptions extends PredictionIdentityOptions {
   readonly unstartedTrips?: "named-vehicle" | "all";
   readonly dropOutsideScheduleDates?: true;
   readonly tripDirectionExtension?: import("~/agencies/types").TripDirectionExtension;
-  readonly emptyTripUpdates?: "error";
+  readonly emptyTripUpdates?: "error" | "momentary";
   readonly timetableBeyondMinutes?: number;
   readonly tripRoutes?: ReadonlyMap<string, import("~/domain/surface/boarding").TripRoute>;
   readonly idNamespace?: string;
@@ -535,13 +535,19 @@ function withAssignedTrips(
   });
   return { trackedTripIds: tracked, unstartedTripIds };
 }
+/** A declared feed answered without a single trip. */
+export class EmptyTripFeedError extends Error {
+  constructor() {
+    super("Trip updates unavailable: upstream feed is empty");
+  }
+}
 /** Look up only the calls at requested stops that need the timetable to be judged. */
 export function prepareScheduledPredictions(
   bytes: Uint8Array,
   options: SchedulePreparationOptions,
 ): Effect.Effect<PredictionIdentityOptions, unknown> {
   return Effect.gen(function* () {
-    if (options.emptyTripUpdates === "error")
+    if (options.emptyTripUpdates)
       yield* Effect.try({
         try: () => {
           let found = false;
@@ -557,7 +563,7 @@ export function prepareScheduledPredictions(
               }
             },
           });
-          if (!found) throw new Error("Trip updates unavailable: upstream feed is empty");
+          if (!found) throw new EmptyTripFeedError();
         },
         catch: (cause) => cause,
       });

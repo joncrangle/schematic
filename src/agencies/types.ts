@@ -1241,7 +1241,12 @@ const gtfsRtFeedFields = {
   stopSequenceZero: Schema.optional(Schema.Literal("published")),
   vehicleTripSource: Schema.optional(Schema.Literal("entity-trip-update")),
   tripDirectionExtension: Schema.optional(TripDirectionExtensionSchema),
-  emptyTripUpdates: Schema.optional(Schema.Literal("error")),
+  /**
+   * A feed that lists no trip at all is a failed read. `momentary` is for a publisher whose file is
+   * empty for a second or two at a time: station boards then use a complete read under 45 seconds
+   * old, or without one ask once more, before they are marked stale.
+   */
+  emptyTripUpdates: Schema.optional(Schema.Literals(["error", "momentary"])),
   predictionTimeSource: Schema.optional(Schema.Literal("static-with-delay")),
   /**
    * The feed reports delays for trips its own calendar removed that day. A delayed trip with no

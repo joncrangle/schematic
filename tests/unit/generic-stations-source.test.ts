@@ -151,6 +151,62 @@ it.each([
   }
 });
 
+it("rides out a momentarily empty feed, but still marks one that stays empty", async () => {
+  vi.useFakeTimers();
+  try {
+    const now = 1_700_000_000_000;
+    vi.setSystemTime(now);
+    const good = buildTripFeedBytes();
+    const empty = encodeFeedHeader(1_700_000_000);
+    let answers: Uint8Array[] = [];
+    const fetched = vi.fn(async () => new Response(new Uint8Array(answers.shift() ?? empty)));
+    const source = createGenericStationsSource({
+      agencyId: "momentary-agency",
+      stations: [unionStation],
+      feeds: [
+        {
+          kind: "station_trip_updates",
+          url: "https://example.test/momentary",
+          format: "protobuf",
+          emptyTripUpdates: "momentary",
+        },
+      ],
+      fetch: fetched as unknown as typeof fetch,
+      now: Date.now,
+      routeType: "subway",
+    });
+    const read = async (...next: Uint8Array[]) => {
+      answers = next;
+      fetched.mockClear();
+      const result = Effect.runPromise(source.fetchByIds({ stationIds: [unionStation.id] }));
+      await vi.advanceTimersByTimeAsync(2_000);
+      const [card] = await result;
+      return { ...card!, requests: fetched.mock.calls.length };
+    };
+
+    const first = await read(empty, good);
+    expect(first).toMatchObject({ requests: 2, arrivals: [{ times: [expect.any(Number)] }] });
+    expect(first.arrivalsStale).toBeUndefined();
+
+    let elapsed = 0;
+    for (; elapsed < 36_000; elapsed += STATION_FEED_CACHE_TTL_MS + 2_000) {
+      await vi.advanceTimersByTimeAsync(STATION_FEED_CACHE_TTL_MS);
+      const during = await read(empty);
+      expect(during).toMatchObject({ requests: 1, arrivals: first.arrivals });
+      expect(during.arrivalsStale).toBeUndefined();
+    }
+
+    await vi.advanceTimersByTimeAsync(STATION_FEED_CACHE_TTL_MS);
+    expect(await read(empty, empty)).toMatchObject({
+      requests: 2,
+      arrivals: first.arrivals,
+      arrivalsStale: true,
+    });
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
 /**
  * The row check in clients released before loops had a label. One failing row
  * drops the whole board, so rows must keep passing it.
