@@ -804,6 +804,8 @@ import citylinkEdmondManifestRaw from "./us/ok/citylink-edmond/manifest.json";
 import citylinkEdmondSchematicRaw from "./us/ok/citylink-edmond/schematic.json";
 import harfordTransitLinkManifestRaw from "./us/md/harford-transit-link/manifest.json";
 import harfordTransitLinkSchematicRaw from "./us/md/harford-transit-link/schematic.json";
+import somersetCountyManifestRaw from "./us/nj/somerset-county-transportation/manifest.json";
+import somersetCountySchematicRaw from "./us/nj/somerset-county-transportation/schematic.json";
 import cecilTransitManifestRaw from "./us/md/cecil-transit/manifest.json";
 import cecilTransitSchematicRaw from "./us/md/cecil-transit/schematic.json";
 import greenBayMetroManifestRaw from "./us/wi/green-bay-metro/manifest.json";
@@ -1312,6 +1314,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(citylinkEdmondManifestRaw, citylinkEdmondSchematicRaw),
   lazyDefinition(harfordTransitLinkManifestRaw, harfordTransitLinkSchematicRaw),
   lazyDefinition(cecilTransitManifestRaw, cecilTransitSchematicRaw),
+  lazyDefinition(somersetCountyManifestRaw, somersetCountySchematicRaw),
   lazyDefinition(greenBayMetroManifestRaw, greenBayMetroSchematicRaw),
   lazyDefinition(williamsburgWataManifestRaw, williamsburgWataSchematicRaw),
   lazyDefinition(anneArundelTransitManifestRaw, anneArundelTransitSchematicRaw),

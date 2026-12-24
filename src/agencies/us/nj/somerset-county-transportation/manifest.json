@@ -1,0 +1,237 @@
+{
+  "id": "somerset-county-transportation",
+  "name": "Somerset County Transportation",
+  "shortName": "Somerset County",
+  "serviceArea": "Somerset County, New Jersey",
+  "brandColor": "#1F4E79",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nj"
+  },
+  "bounds": [
+    {
+      "minLat": 40.486711,
+      "maxLat": 40.516757,
+      "minLon": -74.514572,
+      "maxLon": -74.483614
+    },
+    {
+      "minLat": 40.61479,
+      "maxLat": 40.617513,
+      "minLon": -74.452462,
+      "maxLon": -74.447102
+    },
+    {
+      "minLat": 40.560563,
+      "maxLat": 40.577742,
+      "minLon": -74.559971,
+      "maxLon": -74.526479
+    },
+    {
+      "minLat": 40.533393,
+      "maxLat": 40.53494,
+      "minLon": -74.621141,
+      "maxLon": -74.610808
+    },
+    {
+      "minLat": 40.527199,
+      "maxLat": 40.553956,
+      "minLon": -74.548308,
+      "maxLon": -74.52283
+    },
+    {
+      "minLat": 40.624039,
+      "maxLat": 40.631281,
+      "minLon": -74.433929,
+      "maxLon": -74.427974
+    },
+    {
+      "minLat": 40.565424,
+      "maxLat": 40.599789,
+      "minLon": -74.639924,
+      "maxLon": -74.603527
+    },
+    {
+      "minLat": 40.49921802,
+      "maxLat": 40.518904,
+      "minLon": -74.67306164,
+      "maxLon": -74.642369
+    },
+    {
+      "minLat": 40.517559,
+      "maxLat": 40.517561,
+      "minLon": -74.626501,
+      "maxLon": -74.626499
+    },
+    {
+      "minLat": 40.541242,
+      "maxLat": 40.546531,
+      "minLon": -74.587592,
+      "maxLon": -74.584418
+    },
+    {
+      "minLat": 40.609321,
+      "maxLat": 40.609323,
+      "minLon": -74.688298,
+      "maxLon": -74.688296
+    },
+    {
+      "minLat": 40.499933,
+      "maxLat": 40.51267,
+      "minLon": -74.544612,
+      "maxLon": -74.534724
+    },
+    {
+      "minLat": 40.526595,
+      "maxLat": 40.535819,
+      "minLon": -74.519909,
+      "maxLon": -74.507369
+    },
+    {
+      "minLat": 40.56276,
+      "maxLat": 40.571107,
+      "minLon": -74.597226,
+      "maxLon": -74.575366
+    },
+    {
+      "minLat": 40.496444,
+      "maxLat": 40.49650075,
+      "minLon": -74.470899,
+      "maxLon": -74.444988
+    },
+    {
+      "minLat": 40.49654325,
+      "maxLat": 40.506624,
+      "minLon": -74.470899,
+      "maxLon": -74.444988
+    },
+    {
+      "minLat": 40.65287,
+      "maxLat": 40.652872,
+      "minLon": -74.640115,
+      "maxLon": -74.640113
+    }
+  ],
+  "focus": {
+    "lat": 40.566739,
+    "lon": -74.614299
+  },
+  "cityPresets": [
+    {
+      "name": "Somerville Train Station",
+      "lat": 40.566739,
+      "lon": -74.614299
+    },
+    {
+      "name": "Bound Brook Train Station",
+      "lat": 40.561451,
+      "lon": -74.530257
+    }
+  ],
+  "popularSurfaceRoutes": ["6659", "6663", "6664"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Somerset County Transportation (Somerset County TransitGo); data via Passio GO",
+    "url": "https://www.somersetcountynj.gov/government/public-works/transportation/county-shuttle-schedules",
+    "license": "Published by Somerset County and delivered through Passio GO. No explicit transit data licence or reuse refusal was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Somerset County Transportation GTFS",
+        "url": "https://passio3.com/somerset/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "somerset-county-transportation-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E79",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "6659": "CAT1R",
+    "6660": "CAT2R",
+    "6661": "851",
+    "6662": "852",
+    "6663": "860",
+    "6664": "SR1",
+    "6665": "SR2"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/somerset/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "5160",
+        "timeZone": "America/New_York",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/somerset/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["CAT1R", "CAT2R", "851", "852", "860", "SR1", "SR2"],
+    "routeLineMap": {
+      "6659": "CAT1R",
+      "6660": "CAT2R",
+      "6661": "851",
+      "6662": "852",
+      "6663": "860",
+      "6664": "SR1",
+      "6665": "SR2"
+    },
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus |transit )?services?\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
