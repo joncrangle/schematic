@@ -24,6 +24,7 @@ export const COMMIT_SUBJECT = "chore(schedules): refresh generated schedule asse
 const GENERATED_PATHS = [
   "src/generated/gtfs-schedules.json",
   "src/generated/alert-identities.json",
+  "src/generated/route-ids.json",
   STATION_DATA_CATALOG,
   "public/generated/gtfs-schedules/",
   "public/generated/alert-identities/",

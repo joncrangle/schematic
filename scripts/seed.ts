@@ -4,6 +4,7 @@ import { pruneObsoleteSchedules, publishSchedules } from "./lib/schedule-publica
 import { alertIdentityNeeds, generateAgencyAlertIdentities } from "./generate-alert-identities";
 import { formatJsonLikeFormatter } from "./lib/json-format";
 import { compileManifestIndexes, writesManifestIndexes } from "./lib/manifest-indexes";
+import { recordRouteIds } from "./lib/route-id-claims";
 import { minAlertTripBuckets } from "./lib/alert-identity-artifacts";
 import { readSeedFeedHash } from "./lib/gtfs-seeder-core";
 /**
@@ -401,6 +402,7 @@ async function seedAgencyTargets(
     if (source !== committed) writeFileSync(path, source);
   }
   await compileStaticStationIndex(config, zipBuffers, { topology });
+  await recordRouteIds(process.cwd(), config.id, zipBuffers, config, Date.now());
   const hiddenLoops = provider
     ? await findHiddenLoopOrigins(zipBuffers, provider).catch(() => undefined)
     : undefined;
