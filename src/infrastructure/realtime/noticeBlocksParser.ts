@@ -84,6 +84,11 @@ const ON_DAY = /(?:^|:|\bon) *([0-9]+(?:\/[0-9]+)+)( *[-–—])?/gim;
 const OTHER_TIME =
   /\b(?:through|thru|until|till|since|start(?:s|ed|ing)?|beg[ai]n(?:s|ning)?|continu(?:e|es|ing)|ongoing|current(?:ly)?|now|today|tonight|tomorrow|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? *[0-9])/i;
 const FRAGMENT_END = /<\/[a-z][a-z0-9]*\s*>\s*$/i;
+const NUMBERED_STOP_CLOSED =
+  /^(?:bus )?stop #?([0-9]+) (?:is )?(?:temporarily |permanently )?closed\.?$/i;
+/** The numbered stop's own place, or the closed street it stands on. Anything else may be wider. */
+const STOP_CLOSED_LINE =
+  /^(?:(?:(?:North|South|East|West|In|Out)bound )?[Ss]top (?:on|at) (?:[A-Z0-9][A-Za-z0-9'’-]*\.? (?:(?:and|at|&) )?){1,8}|(?:[A-Z0-9][A-Za-z0-9'’-]*\.? ){1,4}(?:St|Street|Ave?|Avenue|Rd|Road|Dr|Drive|Blvd|Boulevard|Ln|Lane|Ct|Court|Pl|Place|Pkwy|Parkway|Hwy|Highway)\.? )is (?:temporarily |permanently )?closed(?: (?:due to|for) (?:(?:road|street|utility|sidewalk|water main) )?(?:construction|repairs?|maintenance|work))?\.?$/;
 const MORE = / ?\b(?:learn|read) more ?\.?$/i;
 /** The icon text of an expand and collapse control, which says nothing about the notice. */
 const TOGGLE = /^\+ ?[-−–—]$/;
@@ -518,6 +523,12 @@ function scope(
   return [...routeIds].sort();
 }
 
+/** The public number of the one stop a notice closes, if every line says that and no more. */
+function closedStop(title: string, lines: readonly string[]): string | undefined {
+  const code = NUMBERED_STOP_CLOSED.exec(title)?.[1];
+  return lines.every((line) => line === title || STOP_CLOSED_LINE.test(line)) ? code : undefined;
+}
+
 /**
  * Reads repeated notice blocks, such as cards, slides, rows or a banner, that the
  * manifest names by selector. Every block is a notice, whatever its wording. The
@@ -646,6 +657,9 @@ export function decodeNoticeBlocks(
       : blocks.titleRoutes && !published.length
         ? namedRoutes(title, wording.join("\n"), routeNames)
         : scope(published, routeNames);
+    // A label or route the page states beside the stop keeps the notice as wide as it was.
+    const code = published.length || routeIds.length ? undefined : closedStop(title, lines);
+    const stop = `Stop ${code}`;
     const isUnrouted = blocks.titleRoutes && !routeIds.length;
     const suffix = archived ? "-archive" : isUnrouted ? "-unrouted" : "";
     const category = `${CATEGORY}${suffix}`;
@@ -667,7 +681,13 @@ export function decodeNoticeBlocks(
       category,
       sourceFields: { category },
       routeIds,
-      stopScoped: false,
+      ...(code
+        ? {
+            affectedStations: [stop],
+            targets: [{ stopId: stop, stopCode: code }],
+            stopScoped: true,
+          }
+        : { stopScoped: false }),
       startsAt: times.startsAt,
       ...(times.endsAt === undefined ? {} : { endsAt: times.endsAt }),
       // Dates without a year are read from it, so an old page never means this year's.
