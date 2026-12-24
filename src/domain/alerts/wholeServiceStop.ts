@@ -1,5 +1,6 @@
 import type { AgencyManifest } from "~/agencies/types";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
+import { detectHostingTarget } from "~/infrastructure/env/hostingTarget";
 import { key, localDate, MONTH, sentencesOf, WEEKDAY, WEEKDAYS } from "./datedSentences";
 import { DAY } from "./publishedImpactPeriod";
 import { RAISE_EXEMPT_CLAUSES } from "./rules";
@@ -88,11 +89,15 @@ interface Patterns {
   readonly bare: RegExp;
 }
 const patterns = new Map<string, Patterns>();
+/** Every agency's compiled patterns together overflow V8's code space, so a host that reads them all drops old ones. */
+const MAX_PATTERNS_OFF_WORKERS = 16;
 
 const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/gu, String.raw`\$&`);
 function patternsFor(names: string): Patterns {
   let found = patterns.get(names);
   if (!found) {
+    if (patterns.size >= MAX_PATTERNS_OFF_WORKERS && detectHostingTarget() !== "cloudflare")
+      patterns.clear();
     found = { whole: compiled!.whole(names), bare: compiled!.bare(names) };
     patterns.set(names, found);
   }
