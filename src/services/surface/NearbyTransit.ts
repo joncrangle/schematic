@@ -22,6 +22,7 @@ import {
   type VehicleFeedFreshness,
   inferRouteType,
 } from "~/domain/surface/types";
+import { DELAYED_CALL_MAX_AGE_MS } from "~/infrastructure/realtime/scheduledPredictions";
 import { isServed, type SurfaceStop } from "~/domain/surface/types";
 import { SurfaceDataStore, type RouteTripFacts } from "~/infrastructure/storage/SurfaceDataStore";
 import { clampProximityRadius, WALKING_METERS_PER_MINUTE } from "~/domain/proximity";
@@ -469,8 +470,6 @@ export const STOP_ARRIVALS_CONCURRENCY = "unbounded" as const;
 export const MAX_STOPS_PER_ROUTE = 3;
 export const ARRIVALS_PER_DIRECTION = 3;
 export const PREDICTION_FRESHNESS_WINDOW_MS = 60_000;
-/** How long a kept read may still call a vehicle delayed, as long as station boards keep one. */
-const DELAYED_CALL_MAX_AGE_MS = 5 * 60_000;
 
 const DIRECTION_IDS = [0, 1] as const;
 

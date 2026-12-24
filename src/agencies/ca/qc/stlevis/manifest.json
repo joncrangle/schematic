@@ -103,8 +103,8 @@
           "tripIdField": "trip_id",
           "stopSequenceField": "stop_sequence",
           "delaySecondsField": "delay",
-          "realtimeField": "realtime_available",
-          "realtimeOnly": true,
+          "realtimeMarkerField": "realtime_available",
+          "untrackedPattern": "^(0)$",
           "terminalField": "pickup_type"
         }
       }

@@ -2039,6 +2039,7 @@ describe("a metro terminal whose bulk feed lists only arriving trains", () => {
     board: string,
     calls: Uint8Array[],
     turnaroundLineIds?: [string],
+    platformIds = ["leave", "arrive"],
   ) => {
     const requests: string[] = [];
     const provider = createAgencyProvider({
@@ -2057,6 +2058,7 @@ describe("a metro terminal whose bulk feed lists only arriving trains", () => {
               format: "json",
               lineIds: ["1"],
               departurePlatformIds: ["leave"],
+              skippedStopIds: ["bus-bay"],
             },
           ],
         },
@@ -2064,7 +2066,7 @@ describe("a metro terminal whose bulk feed lists only arriving trains", () => {
       schematic: {
         ...schematic,
         stationIndex: schematic.stationIndex!.map((station, index) =>
-          index === 0 ? { ...station, platformIds: ["leave", "arrive"] } : station,
+          index === 0 ? { ...station, platformIds } : station,
         ),
       },
     });
@@ -2104,6 +2106,15 @@ describe("a metro terminal whose bulk feed lists only arriving trains", () => {
     const { rows, boards } = await read("stated", "subway", "0, 1, 9", arriving);
     expect(rows).toEqual([["Southbound", 0, 1, 9]]);
     expect(boards).toEqual(["https://stated.test/board/leave"]);
+  });
+
+  it("keeps the departures when the operator renumbers the leaving platform", async () => {
+    const { rows, boards } = await read("renumbered", "subway", "0, 1, 9", arriving, undefined, [
+      "leave-2",
+      "bus-bay",
+    ]);
+    expect(rows).toEqual([["Southbound", 0, 1, 9]]);
+    expect(boards).toEqual(["https://renumbered.test/board/leave-2"]);
   });
 
   it.each([
@@ -2287,6 +2298,83 @@ describe("a board that adds the trips a feed does not name yet", () => {
     ],
   ])("%s", async (_name, answers, times) => {
     expect(await read(answers)).toMatchObject({ times, stale: !("cancellations" in answers) });
+  });
+});
+
+describe("a train the trip feed has sent on while the board still lists it", () => {
+  const now = Date.parse("2026-12-24T17:00:00Z");
+  const stations = makeStationSchematic(["Hub", "Next"]).stationIndex!;
+  // [stop, minutes from now, or "skipped"]
+  type Call = readonly ["platform-hub" | "platform-next", number | "skipped"];
+  const tripFeed = (calls: readonly Call[]) => {
+    const stopTimes = calls.map(([stopId, minutes]) =>
+      encodeMessage(
+        2,
+        concatBuffers(
+          ...(minutes === "skipped"
+            ? [encodeVarintField(5, 1)]
+            : [encodeMessage(2, encodeVarintField(2, now / 1000 + minutes * 60))]),
+          encodeString(4, stopId),
+        ),
+      ),
+    );
+    const trip = concatBuffers(encodeString(1, "20261224-1-held"), encodeString(5, "1"));
+    const update = concatBuffers(encodeMessage(1, trip), ...stopTimes);
+    return encodeFeed(now / 1000, [
+      encodeMessage(2, concatBuffers(encodeString(1, "held"), encodeMessage(3, update))),
+    ]);
+  };
+  let hosts = 0;
+
+  it.each<[string, readonly Call[], number[]]>([
+    ["keeps it when the feed's call here is past", [["platform-hub", -1]], [2]],
+    ["keeps it when the feed dropped this stop", [["platform-next", 9]], [2]],
+    [
+      "drops it once a later stop is past too",
+      [
+        ["platform-hub", -3],
+        ["platform-next", -1],
+      ],
+      [],
+    ],
+    ["drops it when the feed skips this stop", [["platform-hub", "skipped"]], []],
+    ["lists the feed's time alone while that is still ahead", [["platform-hub", 4]], [4]],
+  ])("%s", async (_, calls, expected) => {
+    const host = `https://held-${++hosts}.test`;
+    const source = createGenericStationsSource({
+      agencyId: "sample",
+      stations: stations.map((station) => ({ ...station, lines: ["1"] })),
+      now: () => now,
+      routeType: "rail",
+      feeds: [
+        { kind: "trip_updates", url: `${host}/trips`, format: "protobuf" },
+        {
+          kind: "station_departures",
+          url: `${host}/board/{stopId}`,
+          format: "json",
+          lineIds: ["1"],
+          departurePlatformIds: ["platform-hub"],
+          addsToTripFeed: { tripId: "{date}-{routeId}-{tripId}", serviceDayStartHour: 3 },
+          responseMapping: {
+            routesPath: "Lines",
+            departuresField: "$",
+            routeIdField: "LineCode",
+            tripIdField: "TripNumber",
+            timeField: "Departs",
+            timeZone: "America/New_York",
+          },
+        },
+      ],
+      fetch: (async (input: RequestInfo | URL) =>
+        String(input).endsWith("/trips")
+          ? new Response(new Uint8Array(tripFeed(calls)))
+          : Response.json({
+              Lines: [{ LineCode: "1", TripNumber: "held", Departs: "2026-12-24 12:02:00" }],
+            })) as typeof fetch,
+    });
+    const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+    const listed = card!.arrivals.flatMap(({ times }) => times);
+    expect(listed.map((time) => (time - now) / 60_000)).toEqual(expected);
   });
 });
 

@@ -537,17 +537,25 @@ trains but not what leaves next. Core asks the board about those platforms alone
 request each, and hides the bulk feed's calls for the same line at that station while
 the board lists trains. If the board is empty or fails, the bulk feed stands. List
 only platforms where the line starts, since a through platform would lose its other
-direction.
+direction. If none of the platforms at the end of a line in `lineIds` is listed, the operator has
+renumbered it, so Core asks about every stop there until the list is corrected.
+
+Set `skippedStopIds` to the stops a board never lists, such as the bus bays at a train station, to
+save a request for each. Name the bays and not the platforms: a platform the operator renumbers is
+then still asked about. TTC's Lines 5 and 6 do this.
 
 Declare `addsToTripFeed` instead where the trip feed is right about every trip it names but
 names one only shortly before it starts. The board then adds the trips the feed doesn't name and
 hides nothing, so `departurePlatformIds` may list any station where trips start. `tripId` builds
 the feed's own trip ID from a row's `{date}`, `{routeId}` and `{tripId}`, and
-`serviceDayStartHour` puts a trip after midnight on the day before. A row disappears once the
-feed names its trip, even to cancel it. `cancellations` names the operator's list of cancelled
-trips and skipped stops; if that list can't be read, the rows stay and the station is marked
-partial. Mark untracked rows with `realtimeMarkerField` and `untrackedPattern`, so they are
-dashed. The timetable names each destination, and `headsignField` stands in for a trip it lacks.
+`serviceDayStartHour` puts a trip after midnight on the day before. Once the feed names a row's
+trip, the feed's call replaces the row. The row stays, until its own time, if the feed's call at
+that station is past or gone, since a rider may still catch the train. It goes if the feed
+cancels the trip or skips the station, or has a later stop past too. `cancellations` names the
+operator's list of cancelled trips and skipped stops; if that list can't be read, the rows stay
+and the station is marked partial. Mark untracked rows with `realtimeMarkerField` and
+`untrackedPattern`, so they are dashed. The timetable names each destination, and `headsignField`
+stands in for a trip it lacks.
 
 GO Transit needs this. Every train at Union starts or ends there, and in samples on 2026-12-24
 the feed named nearly all of them 13 minutes or less before they left, and one 38 minutes before.
@@ -578,7 +586,10 @@ JSON booleans and the strings `"true"` / `"false"`. `realtimePresenceField` requ
 a live marker such as an assigned bus ID; calls without it are excluded. An empty string counts as absent. Where the board is the only departure source, that
 hides timetable calls: name the marker in `realtimeMarkerField` instead, which keeps every call
 and marks only those holding it as live. Where a board fills the marker for untracked calls too,
-`untrackedPattern` matches those values, and station cards show their times dashed as scheduled. A call with no `timeField` takes its
+`untrackedPattern` matches those values, and station cards show their times dashed as scheduled.
+A marker that is `true` or `false` is matched as that word. A trip listed live at one kerb and
+untracked at another shows once, live: by its ID, or where the board names no trip, by pairing the
+closest calls of one route, direction and destination. A call with no `timeField` takes its
 `scheduledTimeField` time and is never live. `cancelledField` also drops the words `canceled`,
 `cancelled` and `skipped`.
 
@@ -733,10 +744,16 @@ static trip on the same route and stop position.
   configuration, no valid GPS). A row the board prints as `--` is skipped.
 - A bus still listed with a time under one poll interval away, or just past, is
   shown as due in one interval, so a dwelling bus doesn't drop off the card.
-- Out-of-service, outdated, and more than three-minute-old rows are a bus that
-  stopped reporting. Beside a current row they are dropped and leave the read
-  complete, so no earlier estimate is kept. When the wanted stops list only such
-  rows, the read is partial, since that can't be told from a frozen feed.
+- A row more than three minutes old is from a bus gone quiet. It is listed as
+  "Delayed" with no time until it is 15 minutes old, then dropped. On
+  2026-12-24, 13 of 18 quiet buses on five tenants reported again, after 6 to 23
+  minutes. Their estimates had not followed them (some slid with the clock, some
+  stayed put), and arrivals seen afterwards were a median 4 minutes later than
+  the board had said. Island Transit's boards dropped rows at about 10 minutes,
+  and none seen kept a row much past 15.
+- Out-of-service and outdated rows are dropped. A row dropped or delayed beside a
+  current one leaves the read complete. When the wanted stops list no current
+  row, the read is partial, since that can't be told from a frozen feed.
 - Malformed rows are dropped and mark the read partial.
 - A request that fails, returns something other than the board document (a
   challenge page, say) or holds no legible row for the asked stops is no read.
@@ -1605,10 +1622,11 @@ public route. The stop board omits a request `routeId` to read live assignments
 across those patterns; a pattern-specific board may contain only an old
 schedule fallback. Returned predictions are deduplicated after decoding.
 
-The adapter excludes GPS-error, outdated and out-of-service estimates, checks
-observation age, and marks an unusable nonempty board stale. A row from a bus
-that stopped reporting is left out without marking the read, unless no stop read
-has a current row. An invocation budget bounds per-stop reads. The network vehicle board is polled separately
+The adapter excludes GPS-error, outdated and out-of-service estimates, and marks
+an unusable nonempty board stale. A bus gone quiet is listed as "Delayed" or
+dropped by the same ages as on [stop boards](#passio-stop-boards), whatever GPS
+notice it carries. It leaves the read complete unless no stop read has a current
+row. An invocation budget bounds per-stop reads. The network vehicle board is polled separately
 and collapses duplicate physical buses.
 
 For an operator without static GTFS, declare `passio: { userId, timeZone }` on
