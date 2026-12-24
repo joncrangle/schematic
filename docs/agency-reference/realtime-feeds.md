@@ -1321,9 +1321,16 @@ Tracker. It must be the only realtime feed. Declare `url` as the tenant's
 `proxy/restWS` base, `timeZone`, and `pollIntervalSeconds`. The seed fills
 `stopMap` (static `stop_id` to SWIV `idPointArret`) and `lineMap` (SWIV
 `idLigne` to static `route_id`) from `/topo`, joining `stopCode` to `stop_code`
-and line `mnemo` to `route_id`. Declare both empty before the first seed. A SWIV
-stop or line with no single static match fails the seed; reseed when either
-side renumbers.
+and line `mnemo` to `route_id`, else to a unique `route_short_name`. Declare both
+empty before the first seed. A SWIV stop or line with no single static match
+fails the seed; reseed when either side renumbers.
+
+- A feed with no `stop_code` at all joins `stopCode` to `stop_id` instead. SWIV
+  stops the timetable does not list are left out, and the seed fails if more
+  than a tenth are.
+- `lineAliases` maps a `mnemo` that joins neither way to a `route_id`.
+  `unmappedLines` names lines the timetable does not publish: their departures
+  mark a board partial and their buses carry no route.
 
 - Vehicles come from one `topo/vehicules` read, which also answers the network
   snapshot. The document has no fix time, so the read time stands in, and a
