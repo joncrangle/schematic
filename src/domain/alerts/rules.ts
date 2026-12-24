@@ -525,6 +525,18 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
       },
     ],
   },
+  // Its ratings come from the wording restated in English; a badge reads what the rider is shown.
+  es: {
+    baselineRules: [],
+    equipmentKeywords: {},
+    stationSpanConnectors: [],
+    badgeWording: {
+      delay: /(?<!\b(?:no hay|sin) )\b(?:retras(?:os?|ad[oa]s?)|demoras?)\b/u,
+      detour: /\bdesv(?:ios?|iad[oa]s?|ia(?:n|ra|ran)?)\b(?! (?:ha |han )?(?:terminad|finalizad))/u,
+      otherChange:
+        /\b(?:paradas?|estacion(?:es)?|andenes)\b[^.]{0,80}\b(?:cerrad[oa]s?|se suspenderan?|no (?:sera|seran|estara|estaran) atendidas?)|\bhorario (?:de fin de semana|del? (?:sabado|domingo)|festivo|reducido)|\bcancelad[oa]s?\b/u,
+    },
+  },
 };
 
 /** Language catalog used when a feed does not identify its content language. */

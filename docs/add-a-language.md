@@ -125,6 +125,16 @@ language. Include terms needed by fallback feeds too. Unselected GTFS
 translations may supply internal classification evidence; the rider still sees
 only the selected operator text.
 
+### Spanish
+
+A notice with an English copy is read by that copy, so its Spanish needs no
+terms. A notice worded only in Spanish is restated in English by
+[spanishWording.ts](../src/domain/alerts/spanishWording.ts), then rated and dated
+by the English rules; riders still see the Spanish. Add wording there, from a
+notice an operator published. A text that also holds English or French words is
+left as it is. The Spanish catalog entry holds only badge wording, which is read
+from the text a rider is shown.
+
 ## Verify the addition
 
 Use fictional agencies and offline fixtures to test locale negotiation,

@@ -689,7 +689,7 @@ const NoticeListSchema = Schema.Struct({
 });
 
 /** Where `equipment-outages` finds each fact in an operator's list of elevators and escalators. */
-const EquipmentListSchema = Schema.Struct({
+const EquipmentFieldsSchema = Schema.Struct({
   /** Absent when the response is itself the list. */
   items: Schema.optional(FieldPathSchema),
   id: FieldPathSchema,
@@ -723,6 +723,15 @@ const EquipmentListSchema = Schema.Struct({
     Schema.Struct({ prefix: NonBlankStringSchema, keep: Schema.Literals(["matching", "others"]) }),
   ),
 });
+export type EquipmentFields = Schema.Schema.Type<typeof EquipmentFieldsSchema>;
+
+/** For an operator that names every elevator out of service in one sentence. */
+const EquipmentSentenceSchema = Schema.Struct({
+  items: FieldPathSchema,
+  /** `There are 2 elevators out of service at this time: ELM: Street; OAK: Platform`. */
+  sentence: Schema.String.check(Schema.isPattern(/^[\w#-]+(?:\.[\w#-]+)*$/)),
+});
+const EquipmentListSchema = Schema.Union([EquipmentFieldsSchema, EquipmentSentenceSchema]);
 export type EquipmentList = Schema.Schema.Type<typeof EquipmentListSchema>;
 
 /** A provider-selected upstream alert source. Core owns every adapter. */
@@ -791,6 +800,8 @@ export const AlertSourceSchema = Schema.Union([
     ...authoritativeField,
     ...partialOnFailureField,
     equipmentList: Schema.optional(EquipmentListSchema),
+    /** The publisher answers some valid requests with HTTP 400, so a refused one is asked again. */
+    retriesRefusals: Schema.optional(Schema.Literal(true)),
     /** The Connexionz project (operator) whose notices this source reads. */
     projectTag: Schema.optional(Schema.Int),
     /** InfoWeb stops whose boards together list every line, for a planner with no notice list. */
@@ -3305,6 +3316,13 @@ export const GenericAlertSchema = Schema.Struct({
       description: Schema.optional(NonBlankStringSchema),
     }),
   ),
+  /** The operator's Spanish, from a source that repeats a notice in it; shown but never read. */
+  spanishCopy: Schema.optional(
+    Schema.Struct({
+      title: NonBlankStringSchema,
+      description: Schema.optional(NonBlankStringSchema),
+    }),
+  ),
   startsAt: NonNegativeFiniteNumberSchema,
   endsAt: Schema.optional(NonNegativeFiniteNumberSchema),
   /** Exact non-contiguous windows for alerts that recur across separate periods. */
@@ -3554,6 +3572,11 @@ export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
   readonly copyIds?: readonly string[];
   /** The last day its notice covers, when it says that day has no service; surfaces drop it. */
   readonly closedDay?: string;
+  /**
+   * Set when its notice has a Spanish copy: the wording an English rider sees, which every
+   * language's copy is known and matched by; surfaces drop it.
+   */
+  readonly sharedText?: { readonly title: string; readonly description?: string };
 };
 
 /**

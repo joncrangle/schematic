@@ -80,20 +80,20 @@ fn clean(value: &Option<Value>) -> Result<String, io::Error> {
         _ => Err(invalid()),
     }
 }
-/// English wins; any other readable language keeps a notice from reading as blank.
-fn pick(items: &[Text]) -> String {
-    let readable = |t: &&Text| {
-        t.text
-            .as_deref()
-            .is_some_and(|s| !s.trim_matches(is_js_space).is_empty())
-    };
+fn readable(item: &Text) -> Option<&str> {
+    let text = item.text.as_deref()?.trim_matches(is_js_space);
+    (!text.is_empty()).then_some(text)
+}
+fn in_language<'a>(items: &'a [Text], language: &str) -> Option<&'a str> {
     items
         .iter()
-        .filter(readable)
-        .find(|t| t.language.as_deref() == Some("en"))
-        .or_else(|| items.iter().find(readable))
-        .and_then(|t| t.text.as_deref())
-        .map(|s| s.trim_matches(is_js_space).to_owned())
+        .filter(|t| t.language.as_deref() == Some(language))
+        .find_map(readable)
+}
+/// English wins; any other readable language keeps a notice from reading as blank.
+fn pick(items: &[Text]) -> &str {
+    in_language(items, "en")
+        .or_else(|| items.iter().find_map(readable))
         .unwrap_or_default()
 }
 fn instant(seconds: Option<i64>) -> Result<Option<String>, io::Error> {
@@ -149,11 +149,11 @@ pub fn normalize(payload: Value) -> Result<Value, io::Error> {
         if id.is_empty() || title.is_empty() {
             return Err(invalid());
         }
-        let description = notice
-            .description_text
-            .as_deref()
-            .map(pick)
-            .unwrap_or_default();
+        let descriptions = notice.description_text.as_deref().unwrap_or_default();
+        let description = pick(descriptions);
+        let spanish_title = in_language(&notice.header_text, "es").unwrap_or(title);
+        let spanish_description = in_language(descriptions, "es").unwrap_or(description);
+        let has_spanish = spanish_title != title || spanish_description != description;
         let mut entities = Vec::new();
         for entity in &notice.informed_entity {
             entities.push((
@@ -237,6 +237,12 @@ pub fn normalize(payload: Value) -> Result<Value, io::Error> {
             });
             if !description.is_empty() {
                 alert["description"] = json!(description);
+            }
+            if has_spanish {
+                alert["spanishCopy"] = json!({ "title": spanish_title });
+                if !spanish_description.is_empty() {
+                    alert["spanishCopy"]["description"] = json!(spanish_description);
+                }
             }
             if let Some(severity) = severity {
                 alert["severity"] = json!(severity);

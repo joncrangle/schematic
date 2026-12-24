@@ -282,6 +282,7 @@ export class AgencyTaskRunner {
             options?.routeIdNormalization ??
             provider.manifest.alertInterpretation?.routeIdNormalization,
           routeNaming: provider.manifest,
+          hasLanguageFeeds: provider.alerts?.some(({ languageGroup }) => languageGroup) === true,
           drawnLineNames: new Map(provider.schematic?.lines.map((line) => [line.id, line.name])),
           stationNetwork: provider.schematic,
         }),

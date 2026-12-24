@@ -124,6 +124,8 @@ type AlertFeedFetchRequest<T> = Omit<DecodedFeedRequest<T, AlertFetchError>, "ma
    * one attempt on Workers, three on self-hosted.
    */
   readonly attempts?: number | undefined;
+  /** Asks again after an HTTP 400, on Workers too. */
+  readonly retriesRefusals?: boolean | undefined;
   readonly timeoutMs?: number | undefined;
   readonly allowLegacyResponseHeaders?: boolean;
   readonly maxCacheAgeMs?: number;
@@ -848,6 +850,7 @@ const jsonAdapter = (
     validateCached: isJsonAlertDocument,
     onResponse: applyJsonResponse,
     onNotModified: reuseJsonResponse,
+    retriesRefusals: source.retriesRefusals,
     ...(source.parser === "equipment-outages" && ctx.keepFailedPages
       ? {
           keepWhenUnreadable: true,

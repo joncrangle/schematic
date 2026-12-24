@@ -348,6 +348,14 @@ It needs the same variable and secrets as the `assets` job. Both workflows share
 `concurrency:` group, which Forgejo honours, so two runs never plan against the
 same D1 state.
 
+`.forgejo/workflows/live-timetable-check.yml` looks for what those runs missed, once a day
+at 17:00 UTC, when every time zone is in service. For each agency it compares the live trips
+at its stations with the trips D1 holds. If D1 lacks most of them, it downloads that
+agency's published feed, and fails only when that feed has them. It writes nothing and
+takes about a minute on a laptop. It needs the `assets` job's feed, Cloudflare and
+`TOPOLOGY_WRANGLER_CONFIG` secrets. It skips feeds whose key it lacks and those matched by
+time rather than trip ID, and can't see trips missing from a feed that several agencies share.
+
 A manual `--db=remote` seed bypasses the date gate. If it loads a feed early,
 the next run finds D1 on that feed, regenerates the station data, and
 publishes its alert identities. Seed remotely only once a feed has taken
@@ -373,6 +381,7 @@ The job reports each of these and leaves the committed data in place.
 | An index cannot be built: ambiguous train numbers, or a vendor stop or line with no single match in the feed | A guess could attach live data to the wrong stop | Correct the manifest or the parser, then seed |
 | A feed or roster is unreadable for 21 days, or its calendar ended with nothing newer | The operator moved or stopped publishing it | Find the new address, or retire the agency |
 | D1 missed a write and the operator has already replaced that feed with a future one | The committed feed can no longer be downloaded | Nothing if the gap is acceptable, since the new feed applies on its first day; otherwise seed remotely |
+| The daytime check names an agency | The operator republished with new trip IDs after the morning runs | Run the `Apply station data for feeds that took effect` workflow, or leave it for the 04:00 UTC run |
 | A write exceeds `--d1-budget` | Only on Workers Free or the 40,000 default; the supplied workflows fit every agency | Seed remotely, or raise the budget on Workers Paid |
 | New assets fail a size budget or integrity check | Shipping them could exceed Worker limits | Fix the packing |
 | A new stop belongs on a hand-drawn line, or a station needs an alias or override | Map membership is editorial | Edit `schematic.json` or the overrides, then seed |
