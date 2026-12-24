@@ -3289,19 +3289,15 @@
       "tripBuckets": 1
     },
     "park-city-transit": {
-      "sourceHash": "60559c82c2ab26da47eaa4740f7d2577f872abe7122ad2af86393042d8792949",
-      "generation": "c16374a8e7d23414ac5023b48ccc9ad8fefdc93036f6cd970326757016450841",
+      "sourceHash": "c27d129f9ea62ae677d823690592e53bdc30f648978860f7a2c87706a053db46",
+      "generation": "35fd3a6353a2576ced53cda05e4a1c7af509a312216704f2409fe267f39d8349",
       "trips": {
         "0": {
-          "hash": "7df7b39b3e73379c169e62c99889087dea1cc1b937bd4ce38c9e061a22bbe891",
-          "bytes": 43711
-        },
-        "1": {
-          "hash": "4a4bd49948e3efabfb75bc5f06bd033b8ec05792f7d895d586350cfbe511ea07",
-          "bytes": 45141
+          "hash": "99f67ae686fa1ff1cb6c44d201b00f648a2898f83d9b17b574aca7df3f871bf9",
+          "bytes": 43943
         }
       },
-      "tripBuckets": 2
+      "tripBuckets": 1
     },
     "parta": {
       "sourceHash": "771db199ecc46e0563cf9a88fbd3b536178322f629ad11256bb72ac3b6a5e485",
