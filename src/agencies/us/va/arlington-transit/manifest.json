@@ -161,6 +161,20 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "On the following holidays, ART 41, 42, 45, 51, 55, and 87 will operate on Sunday Schedules. All other ART routes will not operate. Thanksgiving Day, November 26, 2026 Christmas Day, December 25, 2026 New Year’s Day, January 1, 2027",
+        "url": "https://www.arlingtontransit.com/maps-schedules/holiday-schedule/",
+        "routeIds": ["43", "52", "56", "72", "74", "75", "77", "84"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "On the following holidays, ART 41, 42, 45, 51, 55, and 87 will operate on Sunday Schedules. All other ART routes will not operate. Thanksgiving Day, November 26, 2026 Christmas Day, December 25, 2026 New Year’s Day, January 1, 2027",
+        "url": "https://www.arlingtontransit.com/maps-schedules/holiday-schedule/",
+        "routeIds": ["43", "52", "56", "72", "74", "75", "77", "84"]
+      }
+    ],
     "lineIds": ["41", "42", "45", "55", "75", "77", "87"],
     "rules": [
       {

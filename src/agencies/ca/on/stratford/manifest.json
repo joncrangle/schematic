@@ -48,6 +48,26 @@
   ],
   "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "6"],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Stratford Transit operates 7 days a week from the temporary transit hub at the Cooper Block on Downie Street across from Shakespeare Park, except on the following Public Holidays: New Year's Day Good Friday Victoria Day Family Day Canada Day Civic Holiday Labour Day Thanksgiving Christmas Day Boxing Day",
+        "url": "https://www.stratford.ca/live-here/transportation/transit/",
+        "routeIds": ["1", "2", "3", "4", "5", "6", "7", "8", "10"]
+      },
+      {
+        "date": "2026-12-26",
+        "text": "Stratford Transit operates 7 days a week from the temporary transit hub at the Cooper Block on Downie Street across from Shakespeare Park, except on the following Public Holidays: New Year's Day Good Friday Victoria Day Family Day Canada Day Civic Holiday Labour Day Thanksgiving Christmas Day Boxing Day",
+        "url": "https://www.stratford.ca/live-here/transportation/transit/",
+        "routeIds": ["1", "2", "3", "4", "5", "6", "7", "8", "10"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Stratford Transit operates 7 days a week from the temporary transit hub at the Cooper Block on Downie Street across from Shakespeare Park, except on the following Public Holidays: New Year's Day Good Friday Victoria Day Family Day Canada Day Civic Holiday Labour Day Thanksgiving Christmas Day Boxing Day",
+        "url": "https://www.stratford.ca/live-here/transportation/transit/",
+        "routeIds": ["1", "2", "3", "4", "5", "6", "7", "8", "10"]
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "5", "6"],
     "rules": [
       {

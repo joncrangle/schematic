@@ -115,6 +115,20 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Fixed Route buses do NOT Operate on the following holidays: New Year’s Day Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day The Anna Maria Island Trolley operates 365 days a year, including holidays.",
+        "url": "https://www.mymanatee.org/departments/mcat",
+        "routeIds": ["1", "2", "3", "4", "6", "8", "9", "12", "13", "16", "99", "201", "203", "304"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Fixed Route buses do NOT Operate on the following holidays: New Year’s Day Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day The Anna Maria Island Trolley operates 365 days a year, including holidays.",
+        "url": "https://www.mymanatee.org/departments/mcat",
+        "routeIds": ["1", "2", "3", "4", "6", "8", "9", "12", "13", "16", "99", "201", "203", "304"]
+      }
+    ],
     "lineIds": [
       "1",
       "2",

@@ -120,6 +120,18 @@
     "2566": "33"
   },
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There is no transit service on December 25 and January 1.",
+        "url": "https://www.peterborough.ca/living-in-peterborough/transit/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There is no transit service on December 25 and January 1.",
+        "url": "https://www.peterborough.ca/living-in-peterborough/transit/"
+      }
+    ],
     "lineIds": ["1423", "1424", "1425", "1427", "1428", "1429", "1430", "1426"],
     "routeIdNormalization": {
       "aliases": {

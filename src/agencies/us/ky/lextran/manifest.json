@@ -88,6 +88,14 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "The following Lextran routes will not operate on Christmas Day. Route 14 – UK Blue and White Routes Route 15 – Red Mile Route 16 – Southland Drive Route 17 – Northside Connector Route 18 – Centre Parkway Connector Route 22 – Mercer Road Route 24 – Old Frankfort Pike Route 27 – UK Yellow Route Route 51 – Night – Woodhill Drive Route 52 – Night – Georgetown Road Route 58 – Night – Versailles Road Route 59 – Night – Eastland",
+        "url": "https://lextran.com/christmas-day-schedule-2026",
+        "routeIds": ["15", "16", "17", "18", "22", "24", "51", "52", "58", "59"]
+      }
+    ],
     "lineIds": ["1", "2", "4", "5", "6", "8", "11", "13"],
     "rules": [
       {

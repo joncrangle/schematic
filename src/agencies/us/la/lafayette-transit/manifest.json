@@ -120,6 +120,48 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Regular fixed-route service does not operate on the following holidays: New Year's Day MLK Jr. Day Mardi Gras Good Friday Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Eve (PM) Christmas Day",
+        "url": "http://ridelts.com/",
+        "routeIds": [
+          "1661",
+          "1662",
+          "1728",
+          "1730",
+          "1731",
+          "2046",
+          "2050",
+          "2052",
+          "2056",
+          "2057",
+          "2058",
+          "2066",
+          "6926"
+        ]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Regular fixed-route service does not operate on the following holidays: New Year's Day MLK Jr. Day Mardi Gras Good Friday Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Eve (PM) Christmas Day",
+        "url": "http://ridelts.com/",
+        "routeIds": [
+          "1661",
+          "1662",
+          "1728",
+          "1730",
+          "1731",
+          "2046",
+          "2050",
+          "2052",
+          "2056",
+          "2057",
+          "2058",
+          "2066",
+          "6926"
+        ]
+      }
+    ],
     "lineIds": ["10", "15", "20", "25", "35", "45", "60", "70"],
     "routeLineMap": {
       "1728": "10",

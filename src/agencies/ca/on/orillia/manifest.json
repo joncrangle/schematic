@@ -279,6 +279,23 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Dec. 25 and Dec. 26: No service",
+        "url": "https://www.orillia.ca/news-and-notices/posts/city-services-and-facility-schedules-over-the-holidays/"
+      },
+      {
+        "date": "2026-12-26",
+        "text": "Dec. 25 and Dec. 26: No service",
+        "url": "https://www.orillia.ca/news-and-notices/posts/city-services-and-facility-schedules-over-the-holidays/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Jan. 1: No service",
+        "url": "https://www.orillia.ca/news-and-notices/posts/city-services-and-facility-schedules-over-the-holidays/"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "7", "8"],
     "routeLineMap": {
       "North": "1",
