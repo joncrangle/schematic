@@ -1421,11 +1421,17 @@ const stationDeparturesFeedSchema = Schema.Struct({
   requestStopIdPattern: Schema.optional(IncidentIdentityPatternSchema),
   /**
    * Terminal platforms that a line's trips leave from, the only ones this feed asks about. While
-   * one lists trips, the bulk feed's calls for that line at the station stay off the card.
+   * one lists trips, the bulk feed's calls for that line at the station stay off the card. The end
+   * of one of the feed's lines asks about every stop when none of its platforms is listed here.
    */
   departurePlatformIds: Schema.optional(
     Schema.Array(NonBlankStringSchema).check(Schema.isMinLength(1)),
   ),
+  /**
+   * Stops this feed never lists, such as the bus bays at a train station, so Core doesn't ask about
+   * them. A renumbered platform isn't here and is still asked about.
+   */
+  skippedStopIds: Schema.optional(Schema.Array(NonBlankStringSchema).check(Schema.isMinLength(1))),
   emptyBoardIsError: Schema.optional(Schema.Boolean),
   /**
    * For a trip feed that names a trip only shortly before it starts: the board adds the trips the
