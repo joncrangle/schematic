@@ -81,6 +81,20 @@
     "lineIds": ["4", "46", "51", "61", "93", "121", "173", "192"],
     "rules": [
       {
+        "priority": 700,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\ball (?:(?:bus|transit|fixed[- ]route|scheduled) )*(?:services?|routes|buses) (?:(?:is|are|has been|have been|will be) )?(?:suspended|cancell?ed)\\b(?!\\s+(?:on route|at|along|past|beyond|via|between)\\b)",
+            "^(?![\\s\\S]*(?:\\broutes?\\s*#?\\s*\\d|#\\s*\\d|\\bline \\d|\\btrips?\\b))[\\s\\S]*(?:\\bno (?:(?:bus|transit) )?(?:service|buses) (?:(?:will (?:operate|run)|is (?:being )?(?:operating|provided)) )?(?:today|tonight|until further notice)\\b(?!\\s+(?:on route|at|along|past|beyond|via|between)\\b)|\\bno buses (?:(?:will|are) )?(?:operat|run)\\w*\\b(?!\\s+(?:on|at|to|along|past|beyond|via|between)\\b)|(?<!\\b(?:paratransit|shuttle|trolley|flex|express|dial-a-ride|on-demand) )\\b(?:bus )?service (?:(?:has been|is|was|will be) )?(?:suspended|cancell?ed) (?:today\\b|tonight\\b|until further notice\\b|for the (?:rest|remainder) of\\b)(?!\\s+(?:on route|at|along|past|beyond|via|between)\\b)|\\b(?:long beach transit|lbt|we) (?:is|are|will be) closed (?:today\\b|tonight\\b|due to (?:the )?(?:weather|snow|ice)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
         "priority": 50,
         "match": {
           "excludeEffects": ["NO_SERVICE"],
