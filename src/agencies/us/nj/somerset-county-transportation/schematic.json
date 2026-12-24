@@ -1,0 +1,693 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "CAT1R",
+      "name": "Community Access Transit 1R",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 200,
+          "y": 320
+        },
+        {
+          "x": 400,
+          "y": 520
+        },
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 1240,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "CAT2R",
+      "name": "Community Access Transit 2R",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 1400,
+          "y": 160
+        },
+        {
+          "x": 700,
+          "y": 160
+        },
+        {
+          "x": 440,
+          "y": 420
+        },
+        {
+          "x": 300,
+          "y": 420
+        },
+        {
+          "x": 200,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "851",
+      "name": "Davidson Avenue Shuttle 851",
+      "color": "#9467BD",
+      "points": [
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 900,
+          "y": 560
+        },
+        {
+          "x": 1060,
+          "y": 720
+        },
+        {
+          "x": 1100,
+          "y": 720
+        },
+        {
+          "x": 1240,
+          "y": 860
+        },
+        {
+          "x": 1400,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "852",
+      "name": "Davidson Avenue Shuttle 852",
+      "color": "#17BECF",
+      "points": [
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 900,
+          "y": 560
+        },
+        {
+          "x": 1060,
+          "y": 720
+        },
+        {
+          "x": 1100,
+          "y": 720
+        },
+        {
+          "x": 1240,
+          "y": 860
+        },
+        {
+          "x": 1264,
+          "y": 884
+        },
+        {
+          "x": 1376,
+          "y": 884
+        },
+        {
+          "x": 1400,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "860",
+      "name": "860 Peak Schedule",
+      "color": "#7B4173",
+      "points": [
+        {
+          "x": 200,
+          "y": 860
+        },
+        {
+          "x": 520,
+          "y": 540
+        },
+        {
+          "x": 520,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "SR1",
+      "name": "SCOOT Regional One",
+      "color": "#393B79",
+      "points": [
+        {
+          "x": 520,
+          "y": 360
+        },
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 520,
+          "y": 540
+        },
+        {
+          "x": 200,
+          "y": 860
+        },
+        {
+          "x": 420,
+          "y": 860
+        },
+        {
+          "x": 520,
+          "y": 760
+        },
+        {
+          "x": 660,
+          "y": 620
+        },
+        {
+          "x": 800,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 740,
+          "y": 360
+        },
+        {
+          "x": 520,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "SR2",
+      "name": "SCOOT Regional Two",
+      "color": "#637939",
+      "points": [
+        {
+          "x": 520,
+          "y": 360
+        },
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 520,
+          "y": 540
+        },
+        {
+          "x": 200,
+          "y": 860
+        },
+        {
+          "x": 224,
+          "y": 884
+        },
+        {
+          "x": 396,
+          "y": 884
+        },
+        {
+          "x": 420,
+          "y": 860
+        },
+        {
+          "x": 520,
+          "y": 760
+        },
+        {
+          "x": 660,
+          "y": 620
+        },
+        {
+          "x": 800,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 740,
+          "y": 360
+        },
+        {
+          "x": 520,
+          "y": 360
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "redwood-square",
+      "name": "Redwood Square",
+      "x": 200,
+      "y": 860,
+      "lines": ["860", "SR1", "SR2"],
+      "label": {
+        "x": 200,
+        "y": 894,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sunnymeade",
+      "name": "Camplain Rd & Sunnymeade Rd",
+      "x": 400,
+      "y": 660,
+      "lines": ["860", "SR1", "SR2"],
+      "label": {
+        "x": 375,
+        "y": 660,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hillsborough-promenade",
+      "name": "Hillsborough Promenade",
+      "x": 520,
+      "y": 760,
+      "lines": ["SR1", "SR2"],
+      "label": {
+        "x": 545,
+        "y": 760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hills",
+      "name": "The Hills",
+      "x": 520,
+      "y": 120,
+      "lines": ["860"],
+      "label": {
+        "x": 545,
+        "y": 120,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bridgewater-commons",
+      "name": "Bridgewater Commons Mall",
+      "x": 520,
+      "y": 360,
+      "lines": ["860", "SR1", "SR2"],
+      "label": {
+        "x": 495,
+        "y": 335,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "somerville",
+      "name": "Somerville Train Station",
+      "x": 520,
+      "y": 520,
+      "lines": ["CAT1R", "860", "SR1", "SR2"],
+      "label": {
+        "x": 495,
+        "y": 555,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rvcc",
+      "name": "RVCC",
+      "x": 200,
+      "y": 320,
+      "lines": ["CAT1R", "CAT2R"],
+      "label": {
+        "x": 200,
+        "y": 285,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "somerville-circle",
+      "name": "Somerville Circle",
+      "x": 440,
+      "y": 420,
+      "lines": ["CAT2R"],
+      "label": {
+        "x": 440,
+        "y": 455,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-plainfield",
+      "name": "Mountain Ave & North Dr",
+      "x": 1400,
+      "y": 160,
+      "lines": ["CAT2R"],
+      "label": {
+        "x": 1400,
+        "y": 125,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bound-brook",
+      "name": "Bound Brook Train Station",
+      "x": 900,
+      "y": 520,
+      "lines": ["CAT1R", "851", "852", "SR1", "SR2"],
+      "label": {
+        "x": 900,
+        "y": 485,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "davidson",
+      "name": "270 Davidson Ave",
+      "x": 1020,
+      "y": 680,
+      "lines": ["851", "852"],
+      "label": {
+        "x": 995,
+        "y": 680,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "easton-north",
+      "name": "Easton North Apartments",
+      "x": 1100,
+      "y": 720,
+      "lines": ["CAT1R", "851", "852"],
+      "label": {
+        "x": 1125,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "george-st",
+      "name": "Somerset St & George St",
+      "x": 1240,
+      "y": 860,
+      "lines": ["CAT1R", "851", "852"],
+      "label": {
+        "x": 1215,
+        "y": 885,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "new-brunswick",
+      "name": "New Brunswick Train Station",
+      "x": 1400,
+      "y": 860,
+      "lines": ["851", "852"],
+      "label": {
+        "x": 1400,
+        "y": 825,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "CAT1R": ["rvcc", "somerville", "bound-brook", "easton-north", "george-st"],
+    "CAT2R": ["north-plainfield", "somerville-circle", "rvcc"],
+    "851": ["bound-brook", "davidson", "easton-north", "george-st", "new-brunswick"],
+    "852": ["bound-brook", "davidson", "easton-north", "george-st", "new-brunswick"],
+    "860": ["redwood-square", "sunnymeade", "somerville", "bridgewater-commons", "hills"],
+    "SR1": [
+      "bridgewater-commons",
+      "somerville",
+      "redwood-square",
+      "hillsborough-promenade",
+      "sunnymeade",
+      "bound-brook"
+    ],
+    "SR2": [
+      "bridgewater-commons",
+      "bound-brook",
+      "sunnymeade",
+      "hillsborough-promenade",
+      "redwood-square",
+      "somerville"
+    ]
+  },
+  "badges": [
+    {
+      "line": "CAT1R",
+      "num": "CAT1R",
+      "x": 300,
+      "y": 385,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "CAT2R",
+      "num": "CAT2R",
+      "x": 1000,
+      "y": 125,
+      "color": "#2CA02C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "851",
+      "num": "851",
+      "x": 1190,
+      "y": 770,
+      "color": "#9467BD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "852",
+      "num": "852",
+      "x": 1320,
+      "y": 915,
+      "color": "#17BECF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "860",
+      "num": "860",
+      "x": 555,
+      "y": 230,
+      "color": "#7B4173",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SR1",
+      "num": "SR1",
+      "x": 300,
+      "y": 835,
+      "color": "#393B79",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SR2",
+      "num": "SR2",
+      "x": 300,
+      "y": 915,
+      "color": "#637939",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1540,
+      "minY": 70,
+      "maxY": 960
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -74.688297,
+    "refLonEast": -74.44618,
+    "refXWest": 200,
+    "refXEast": 1400,
+    "refLatNorth": 40.652871,
+    "refLatSouth": 40.496475,
+    "refYNorth": 120,
+    "refYSouth": 860
+  },
+  "cornerInsertions": [],
+  "stationAliases": {
+    "id:177365": "redwood-square",
+    "id:177369": "sunnymeade",
+    "id:177455": "sunnymeade",
+    "id:177383": "hillsborough-promenade",
+    "id:177377": "hills",
+    "id:177374": "bridgewater-commons",
+    "id:177373": "somerville",
+    "id:177424": "rvcc",
+    "id:177446": "somerville-circle",
+    "id:177443": "somerville-circle",
+    "id:177435": "north-plainfield",
+    "id:177395": "bound-brook",
+    "id:177398": "davidson",
+    "id:177402": "easton-north",
+    "id:177431": "george-st",
+    "id:177405": "new-brunswick"
+  },
+  "stationIndex": [
+    {
+      "id": "177398",
+      "schematicId": "davidson",
+      "name": "270 Davidson Ave",
+      "lat": 40.534522,
+      "lon": -74.52641,
+      "lines": ["851", "852"],
+      "platformIds": ["177398"],
+      "departureRouteIds": ["6661", "6662"]
+    },
+    {
+      "id": "177395",
+      "schematicId": "bound-brook",
+      "name": "Bound Brook Train Station",
+      "lat": 40.561451,
+      "lon": -74.530257,
+      "lines": ["851", "852", "CAT1R", "SR1", "SR2"],
+      "platformIds": ["177395"],
+      "departureRouteIds": ["6659", "6661", "6662", "6664"]
+    },
+    {
+      "id": "177374",
+      "schematicId": "bridgewater-commons",
+      "name": "Bridgewater Commons Mall",
+      "lat": 40.58722,
+      "lon": -74.619629,
+      "lines": ["860", "SR1", "SR2"],
+      "platformIds": ["177374"],
+      "departureRouteIds": ["6663", "6664", "6665"]
+    },
+    {
+      "id": "sunnymeade",
+      "schematicId": "sunnymeade",
+      "name": "Camplain Rd & Sunnymeade Rd",
+      "lat": 40.534939,
+      "lon": -74.610809,
+      "lines": ["860", "SR1", "SR2"],
+      "platformIds": ["177369", "177455"],
+      "departureRouteIds": ["6663", "6664", "6665"]
+    },
+    {
+      "id": "177402",
+      "schematicId": "easton-north",
+      "name": "Easton North Apartments",
+      "lat": 40.516756,
+      "lon": -74.490043,
+      "lines": ["851", "852", "CAT1R"],
+      "platformIds": ["177402"],
+      "departureRouteIds": ["6659", "6661", "6662"]
+    },
+    {
+      "id": "177383",
+      "schematicId": "hillsborough-promenade",
+      "name": "Hillsborough Promenade",
+      "lat": 40.51756,
+      "lon": -74.6265,
+      "lines": ["SR1", "SR2"],
+      "platformIds": ["177383"],
+      "departureRouteIds": ["6664", "6665"]
+    },
+    {
+      "id": "177435",
+      "schematicId": "north-plainfield",
+      "name": "Mountain Ave & North Dr",
+      "lat": 40.630121,
+      "lon": -74.427975,
+      "lines": ["CAT2R"],
+      "platformIds": ["177435"],
+      "departureRouteIds": ["6660"]
+    },
+    {
+      "id": "177405",
+      "schematicId": "new-brunswick",
+      "name": "New Brunswick Train Station",
+      "lat": 40.496475,
+      "lon": -74.44618,
+      "lines": ["851", "852"],
+      "platformIds": ["177405"],
+      "departureRouteIds": ["6661", "6662"]
+    },
+    {
+      "id": "177365",
+      "schematicId": "redwood-square",
+      "name": "Redwood Square",
+      "lat": 40.499862,
+      "lon": -74.648371,
+      "lines": ["860", "SR1", "SR2"],
+      "platformIds": ["177365"],
+      "departureRouteIds": ["6663", "6664", "6665"]
+    },
+    {
+      "id": "177424",
+      "schematicId": "rvcc",
+      "name": "RVCC",
+      "lat": 40.609322,
+      "lon": -74.688297,
+      "lines": ["CAT1R", "CAT2R"],
+      "platformIds": ["177424"],
+      "departureRouteIds": ["6659", "6660"]
+    },
+    {
+      "id": "177431",
+      "schematicId": "george-st",
+      "name": "Somerset St & George St",
+      "lat": 40.498191,
+      "lon": -74.444989,
+      "lines": ["851", "852", "CAT1R"],
+      "platformIds": ["177431"],
+      "departureRouteIds": ["6659", "6661", "6662"]
+    },
+    {
+      "id": "somerville-circle",
+      "schematicId": "somerville-circle",
+      "name": "Somerville Circle",
+      "lat": 40.577085,
+      "lon": -74.631053,
+      "lines": ["CAT2R"],
+      "platformIds": ["177443", "177446"],
+      "departureRouteIds": ["6660"]
+    },
+    {
+      "id": "177373",
+      "schematicId": "somerville",
+      "name": "Somerville Train Station",
+      "lat": 40.566739,
+      "lon": -74.614299,
+      "lines": ["860", "CAT1R", "SR1", "SR2"],
+      "platformIds": ["177373"],
+      "departureRouteIds": ["6659", "6664", "6665"]
+    },
+    {
+      "id": "177377",
+      "schematicId": "hills",
+      "name": "The Hills",
+      "lat": 40.652871,
+      "lon": -74.640114,
+      "lines": ["860"],
+      "platformIds": ["177377"],
+      "departureRouteIds": ["6663"]
+    }
+  ]
+}
