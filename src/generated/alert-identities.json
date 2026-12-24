@@ -1717,6 +1717,21 @@
         "bytes": 11227
       }
     },
+    "greenlink": {
+      "sourceHash": "1de123e2d1f1d3086340e551df9bf5c1980c2f70ad4157d7201774e615f77aac",
+      "generation": "4f9195fccd4fcc4dc640b3755872ca3e58e22d87011a5820708074e553439591",
+      "trips": {
+        "0": {
+          "hash": "b632fbe4942223fa9f811225d1cd5810397579336592f9a3adc0780458f41f05",
+          "bytes": 34366
+        },
+        "1": {
+          "hash": "faa4fa92dc50247685af77717f9e995483ae941f4c61229f86550afff562ec6e",
+          "bytes": 32796
+        }
+      },
+      "tripBuckets": 2
+    },
     "greensboro-transit": {
       "sourceHash": "5fd3ba3b44cec26c516bb65d5d3c312101d8ea6d8ecc35e289b2ac397468e8cc",
       "generation": "b5e1a7b9ad59ec045cda59d3c294a3abd112727339e21db98a44c503df007527",
