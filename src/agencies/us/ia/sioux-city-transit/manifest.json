@@ -13,6 +13,12 @@
     "licenseIsStatement": true
   },
   "popularSurfaceRoutes": ["6396", "6392", "6403", "6400"],
+  "routeShortNames": {
+    "6361": "Airport",
+    "6390": "School",
+    "6398": "Marketplace",
+    "6399": "Pierce-Jackson"
+  },
   "staticTopology": {
     "source": "seed",
     "feeds": [
