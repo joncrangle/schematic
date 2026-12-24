@@ -7,6 +7,7 @@ import {
   placeUnlistedTrip,
   isScheduleOnlyTrip,
   staticTripField,
+  timetabledField,
   type PredictionIdentityOptions,
 } from "./scheduledPredictions";
 import { completeTripPattern } from "./completeTripPattern";
@@ -256,6 +257,7 @@ function decodeTripUpdate(
       ...(endStopId ? { addedTripEnd: { stopId: endStopId, isThisCall: index === endIndex } } : {}),
       scheduleRelationship: stop.relationship,
       ...prediction,
+      ...timetabledField(prediction, options),
       isRealtime: true,
       rawEntityId: entityId.trim() || undefined,
       ...(directionInferred ? { directionInferred: true } : {}),

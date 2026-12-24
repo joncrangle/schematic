@@ -239,7 +239,7 @@ export interface ArrivalPrediction {
   readonly delaySeconds: number;
   readonly scheduleRelationship: "SCHEDULED" | "ADDED" | "SKIPPED" | "NO_DATA";
   readonly isRealtime: boolean;
-  /** The board itself marks this call as a timetable time, so the row must say so. */
+  /** The source gives this call its timetable time, so the row must say so. */
   readonly isTimetabled?: boolean;
   /** The operator lists the vehicle as delayed with no time; `predictedTime` is when it said so. */
   readonly isDelayed?: boolean;
@@ -442,6 +442,8 @@ export interface NearbyDirectionInfo {
   readonly distanceMeters: number;
   readonly walkingMinutes: number;
   readonly arrivals: readonly number[]; // Next 3 arrival epoch ms timestamps
+  /** Those of `arrivals` that come from the timetable, shown apart from live ones. */
+  readonly timetabledTimes?: readonly number[];
   /** A tracked vehicle is also coming that the operator calls delayed and gives no time for. */
   readonly hasDelayed?: boolean;
   /** The same arrivals by where each goes, present only where live signs differ from `destination`. */
@@ -452,6 +454,7 @@ export interface NearbyDestinationArrivals {
   /** Empty when neither the departure's sign nor the static feed names a place. */
   readonly destination: string;
   readonly arrivals: readonly number[];
+  readonly timetabledTimes?: readonly number[];
   readonly hasDelayed?: boolean;
 }
 

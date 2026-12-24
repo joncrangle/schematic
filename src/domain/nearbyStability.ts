@@ -48,6 +48,7 @@ function directionInfoEqual(a: NearbyDirectionInfo, b: NearbyDirectionInfo): boo
     a.distanceMeters === b.distanceMeters &&
     a.walkingMinutes === b.walkingMinutes &&
     numberListEqual(a.arrivals, b.arrivals) &&
+    numberListEqual(a.timetabledTimes ?? [], b.timetabledTimes ?? []) &&
     a.hasDelayed === b.hasDelayed &&
     destinationsEqual(a.destinations, b.destinations)
   );
@@ -64,7 +65,8 @@ function destinationsEqual(
       (row, i) =>
         row.destination === b[i]!.destination &&
         row.hasDelayed === b[i]!.hasDelayed &&
-        numberListEqual(row.arrivals, b[i]!.arrivals),
+        numberListEqual(row.arrivals, b[i]!.arrivals) &&
+        numberListEqual(row.timetabledTimes ?? [], b[i]!.timetabledTimes ?? []),
     )
   );
 }

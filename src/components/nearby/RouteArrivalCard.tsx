@@ -13,7 +13,12 @@ import {
   surfaceAlertLabel,
 } from "~/domain/surface/surfaceAlerts";
 import { formatDistance } from "./nearbyHelpers";
-import { DelayedChip, DirectionArrivalsRow } from "./DirectionArrivalsRow";
+import {
+  arrivalTimeTone,
+  DelayedChip,
+  DirectionArrivalsRow,
+  TimetabledTimesNote,
+} from "./DirectionArrivalsRow";
 import { useLiveCountdown } from "~/hooks/useLiveCountdown";
 import {
   readCachedRouteTracking,
@@ -272,6 +277,9 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
 
   const stripTracking = createMemo(() => trackingData());
 
+  const isTimetabled = (time: number) =>
+    currentDirectionInfo()?.timetabledTimes?.includes(time) ?? false;
+
   const currentArrivals = createMemo(() => {
     if (!isDirectionAvailable(activeDirectionId())) return [];
 
@@ -320,19 +328,21 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
   const departureRows = (dir: NearbyDirectionInfo) => {
     const directionLabel = presentDirectionLabel(dir, props.arrival?.directions ?? [], t);
     return dir.destinations
-      ? dir.destinations.map(({ destination, arrivals, hasDelayed }) => ({
+      ? dir.destinations.map(({ destination, arrivals, timetabledTimes, hasDelayed }) => ({
           // The direction's compass word may be wrong for a place that isn't its own.
           label:
             destination === dir.destination
               ? collapsedDirectionLabel({ ...dir, headsign: "" }, directionLabel)
               : `→ ${destination}`,
           times: arrivals,
+          timetabledTimes,
           hasDelayed,
         }))
       : [
           {
             label: collapsedDirectionLabel(dir, directionLabel),
             times: dir.arrivals,
+            timetabledTimes: dir.timetabledTimes,
             hasDelayed: dir.hasDelayed,
           },
         ];
@@ -618,6 +628,7 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
               <DirectionArrivalsRow
                 label={row.label}
                 times={row.times}
+                timetabledTimes={row.timetabledTimes}
                 hasDelayed={row.hasDelayed}
               />
             )}
@@ -647,11 +658,12 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
                     <span
                       class={cn(
                         "rounded-lg px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums transition-colors",
-                        isNext()
-                          ? "border border-live/40 bg-live/15 text-live-400"
-                          : "border border-border bg-accent text-white",
+                        arrivalTimeTone(isNext(), isTimetabled(arrivalEpoch)),
                       )}
                     >
+                      <Show when={isTimetabled(arrivalEpoch)}>
+                        <span class="sr-only">{t("Scheduled")} </span>
+                      </Show>
                       {formatted()}
                     </span>
                   );
@@ -668,6 +680,9 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
             </Show>
           </div>
         </Show>
+        <TimetabledTimesNote
+          rows={collapsedDirections() ?? currentDestinationRows() ?? [currentDirectionInfo() ?? {}]}
+        />
       </div>
 
       {/* Inline Linear Stop Strip & Direction Switcher Accordion */}

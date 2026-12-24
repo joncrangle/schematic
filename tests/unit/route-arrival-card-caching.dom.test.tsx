@@ -310,6 +310,42 @@ describe("collapsed direction rows", () => {
   });
 
   it.each([false, true])(
+    "never shows a timetable time as live when expanded is %s",
+    (isExpanded) => {
+      const at = (minutes: number) => Date.now() + minutes * 60_000 + 5_000;
+      const arrivals = [at(35), at(50)];
+      const card = (timetabledTimes?: number[]) =>
+        renderCard({
+          arrival: {
+            ...mockArrival,
+            arrivals,
+            directions: [{ ...mockArrival.directions![0]!, arrivals, timetabledTimes }],
+          },
+          isExpanded,
+        });
+      const chip = (minutes: number) =>
+        screen.getByText(
+          (_, el) =>
+            el?.tagName === "SPAN" &&
+            el.textContent!.endsWith(`${minutes} min`) &&
+            !el.querySelector("span:not(.sr-only)"),
+        );
+
+      card(arrivals);
+      expect(chip(35).textContent).toMatch(/^Scheduled 35 min$/);
+      expect(chip(35).className).not.toContain("text-live");
+      expect(chip(50).textContent).toMatch(/^Scheduled 50 min$/);
+      expect(screen.getByText("Dashed times are scheduled, not tracked.")).toBeTruthy();
+      cleanup();
+
+      card([arrivals[1]!]);
+      expect(chip(35).textContent).toBe("35 min");
+      expect(chip(35).className).toContain("text-live");
+      expect(chip(50).textContent).toMatch(/^Scheduled/);
+    },
+  );
+
+  it.each([false, true])(
     "shows departures of one direction under their own places when expanded is %s",
     (isExpanded) => {
       const now = Date.now();

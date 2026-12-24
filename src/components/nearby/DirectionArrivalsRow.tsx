@@ -103,11 +103,7 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
               <span
                 class={cn(
                   "rounded-lg px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums transition-colors",
-                  isTimetabled()
-                    ? "border border-dashed border-muted-foreground/60 text-muted-foreground"
-                    : isNext()
-                      ? "border border-live/40 bg-live/15 text-live-400"
-                      : "border border-border bg-accent text-white",
+                  arrivalTimeTone(isNext(), isTimetabled()),
                 )}
               >
                 <Show when={isTimetabled()}>
@@ -148,6 +144,14 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
       )}
     </Show>
   );
+}
+
+/** Sets timetable times apart from live ones, the soonest of which stands out. */
+export function arrivalTimeTone(isNext: boolean, isTimetabled: boolean): string {
+  if (isTimetabled) return "border border-dashed border-muted-foreground/60 text-muted-foreground";
+  return isNext
+    ? "border border-live/40 bg-live/15 text-live-400"
+    : "border border-border bg-accent text-white";
 }
 
 /** Stands in for the time of a tracked vehicle its operator calls delayed. */
