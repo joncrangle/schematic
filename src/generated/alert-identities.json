@@ -12,6 +12,14 @@
       },
       "tripBuckets": 1
     },
+    "akron-metro": {
+      "sourceHash": "c5aaf958392da8268068b66a57ac111889214ec80e5346cf1d273268ccab8a29",
+      "generation": "175f455415d67cfadacb0aba4f6553fe5e7db4a8672c9c6107548ee0572ffab5",
+      "scope": {
+        "hash": "ba5a687b9f8617828de1a0a4dd8e1323b87c9608b397f90f4c7a9c319dd9756f",
+        "bytes": 26002
+      }
+    },
     "alhambra-community-transit": {
       "sourceHash": "96237ec6ad471065892c3212cca51e678b136b909eb24c51098b7f99778a0976",
       "generation": "6f315f5f475cb644487fcc8145474ea3695117764d3e38830d13e95aafd4d6dc",
