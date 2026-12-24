@@ -139,7 +139,8 @@
         "tripDirectionSource": "static",
         "loneCallJoin": {
           "by": "block",
-          "timeZone": "America/Los_Angeles"
+          "timeZone": "America/Los_Angeles",
+          "listsNextDepartures": true
         },
         "requestTimeoutMs": 5000,
         "pollIntervalSeconds": 30
