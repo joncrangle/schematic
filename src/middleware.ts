@@ -6,7 +6,7 @@ import {
   handleDeparturesGet,
   handleDeparturesHead,
 } from "~/services/StationDeparturesEndpoint";
-import { interchanges } from "~/agencies/interchanges";
+import { loadInterchanges } from "~/agencies/interchanges";
 import { logger } from "~/infrastructure/logging/logger";
 import {
   requestRateLimitKey,
@@ -15,7 +15,7 @@ import {
 } from "~/infrastructure/http/requestRateLimiter";
 import { runWithRequestQueryBudget } from "~/infrastructure/storage/requestQueryBudget";
 
-const getStationDepartures = createStationDeparturesGetter(interchanges);
+const getStationDepartures = createStationDeparturesGetter(loadInterchanges);
 
 // Edge cache policy, Worker-wide. Path scoping lives only in Cache-Control: each
 // API branch below returns the split browser/edge policy from its endpoint

@@ -17,7 +17,9 @@ import {
   isPointCovered as isPointCoveredByProviders,
   resolveEffectiveAgency,
 } from "~/domain/location/EffectiveAgency";
-export { interchanges } from "./interchanges";
+import { loadInterchanges } from "./interchanges";
+
+export const interchanges = loadInterchanges();
 
 /** A catalog entry whose manifest may already be trimmed by the client build. */
 export interface BrowserCatalogEntry {
