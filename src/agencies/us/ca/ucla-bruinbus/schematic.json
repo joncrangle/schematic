@@ -234,10 +234,7 @@
       "lon": -118.44099156509,
       "lines": ["U2"],
       "platformIds": ["f7999eb4-1e19-4837-9860-ba5b408c2e07"],
-      "departureRouteIds": [
-        "c4db64b5-a472-4c40-8772-5f5e7baab846",
-        "e24126d6-fbad-46b1-a498-75026e763636"
-      ]
+      "departureRouteIds": ["e24126d6-fbad-46b1-a498-75026e763636"]
     },
     {
       "id": "a6a019ea-0269-4a95-8114-c5f12cdef584",
@@ -246,8 +243,7 @@
       "lat": 34.069314,
       "lon": -118.445214,
       "lines": ["U1", "U5"],
-      "platformIds": ["a6a019ea-0269-4a95-8114-c5f12cdef584"],
-      "departureRouteIds": ["c4db64b5-a472-4c40-8772-5f5e7baab846"]
+      "platformIds": []
     },
     {
       "id": "b084b640-c54e-4a1f-982b-186e445f4035",
@@ -256,8 +252,7 @@
       "lat": 34.067081,
       "lon": -118.444264,
       "lines": ["U1", "U5"],
-      "platformIds": ["b084b640-c54e-4a1f-982b-186e445f4035"],
-      "departureRouteIds": ["c4db64b5-a472-4c40-8772-5f5e7baab846"]
+      "platformIds": []
     },
     {
       "id": "be0d9703-640b-47b3-97a4-d4f14d9ff1e7",
@@ -266,8 +261,7 @@
       "lat": 34.0655793270757,
       "lon": -118.445516620867,
       "lines": ["U1", "U5"],
-      "platformIds": ["be0d9703-640b-47b3-97a4-d4f14d9ff1e7"],
-      "departureRouteIds": ["c4db64b5-a472-4c40-8772-5f5e7baab846"]
+      "platformIds": []
     },
     {
       "id": "acfa886f-809a-4eb0-8fab-31683dbdcb99",
@@ -276,8 +270,7 @@
       "lat": 34.0680103225341,
       "lon": -118.440523233135,
       "lines": ["U1", "U5"],
-      "platformIds": ["acfa886f-809a-4eb0-8fab-31683dbdcb99"],
-      "departureRouteIds": ["c4db64b5-a472-4c40-8772-5f5e7baab846"]
+      "platformIds": []
     },
     {
       "id": "murphy-hall",
@@ -286,14 +279,8 @@
       "lat": 34.070848314517,
       "lon": -118.439573495701,
       "lines": ["U1", "U2", "U5"],
-      "platformIds": [
-        "0f993eda-623d-40b4-bf47-dc2cd04262f8",
-        "6014472c-c2d6-4dbf-bac7-bb846fabe783"
-      ],
-      "departureRouteIds": [
-        "c4db64b5-a472-4c40-8772-5f5e7baab846",
-        "e24126d6-fbad-46b1-a498-75026e763636"
-      ]
+      "platformIds": ["0f993eda-623d-40b4-bf47-dc2cd04262f8"],
+      "departureRouteIds": ["e24126d6-fbad-46b1-a498-75026e763636"]
     },
     {
       "id": "0e466c39-2ade-49f8-a79d-b929dde2cfe5",
@@ -303,10 +290,7 @@
       "lon": -118.440243341105,
       "lines": ["U2"],
       "platformIds": ["0e466c39-2ade-49f8-a79d-b929dde2cfe5"],
-      "departureRouteIds": [
-        "c4db64b5-a472-4c40-8772-5f5e7baab846",
-        "e24126d6-fbad-46b1-a498-75026e763636"
-      ]
+      "departureRouteIds": ["e24126d6-fbad-46b1-a498-75026e763636"]
     },
     {
       "id": "6acfeb83-4c43-41e8-baad-a94ffacbd73f",
@@ -316,10 +300,7 @@
       "lon": -118.445190116835,
       "lines": ["U2"],
       "platformIds": ["6acfeb83-4c43-41e8-baad-a94ffacbd73f"],
-      "departureRouteIds": [
-        "c4db64b5-a472-4c40-8772-5f5e7baab846",
-        "e24126d6-fbad-46b1-a498-75026e763636"
-      ]
+      "departureRouteIds": ["e24126d6-fbad-46b1-a498-75026e763636"]
     },
     {
       "id": "4d074e11-cda2-4b89-8d36-a49a308c4cde",
@@ -328,8 +309,7 @@
       "lat": 34.0610579409221,
       "lon": -118.445277342749,
       "lines": ["U2"],
-      "platformIds": ["4d074e11-cda2-4b89-8d36-a49a308c4cde"],
-      "departureRouteIds": ["c4db64b5-a472-4c40-8772-5f5e7baab846"]
+      "platformIds": []
     },
     {
       "id": "e0a4b7ff-e56c-46e1-9c14-74002b1ebe9a",
@@ -338,8 +318,7 @@
       "lat": 34.0618731857005,
       "lon": -118.449860491633,
       "lines": ["U1", "U5"],
-      "platformIds": ["e0a4b7ff-e56c-46e1-9c14-74002b1ebe9a"],
-      "departureRouteIds": ["c4db64b5-a472-4c40-8772-5f5e7baab846"]
+      "platformIds": []
     },
     {
       "id": "cdccc308-dac8-4270-bab3-cb9e22e0616a",
@@ -348,24 +327,17 @@
       "lat": 34.0576145557147,
       "lon": -118.445018131283,
       "lines": ["U2", "U5"],
-      "platformIds": ["cdccc308-dac8-4270-bab3-cb9e22e0616a"],
-      "departureRouteIds": ["c4db64b5-a472-4c40-8772-5f5e7baab846"]
+      "platformIds": []
     },
     {
       "id": "wyton",
       "schematicId": "wyton",
       "name": "Wyton",
-      "lat": 34.073661,
-      "lon": -118.438308,
+      "lat": 34.0737655944186,
+      "lon": -118.438212512016,
       "lines": ["U1", "U2", "U5"],
-      "platformIds": [
-        "d76d11fe-ed8f-4374-930d-5535e03f418a",
-        "f97a8499-c67f-412c-9dbc-b8fc8f8f2abb"
-      ],
-      "departureRouteIds": [
-        "c4db64b5-a472-4c40-8772-5f5e7baab846",
-        "e24126d6-fbad-46b1-a498-75026e763636"
-      ]
+      "platformIds": ["f97a8499-c67f-412c-9dbc-b8fc8f8f2abb"],
+      "departureRouteIds": ["e24126d6-fbad-46b1-a498-75026e763636"]
     }
   ]
 }
