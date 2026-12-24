@@ -147,6 +147,12 @@
         "url": "https://www.bctransit.com/powell-river/schedules-and-maps/holiday/"
       },
       {
+        "date": "2026-12-26",
+        "text": "Boxing Day Saturday, December 26 No service",
+        "url": "https://www.bctransit.com/powell-river/schedules-and-maps/holiday/",
+        "routeIds": ["12-POW", "13-POW", "14-POW"]
+      },
+      {
         "date": "2027-01-01",
         "text": "New Year’s Day Friday, January 1 No Service",
         "url": "https://www.bctransit.com/powell-river/schedules-and-maps/holiday/"

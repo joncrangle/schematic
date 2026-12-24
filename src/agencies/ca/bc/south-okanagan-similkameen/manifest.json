@@ -264,6 +264,14 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-26",
+        "text": "Sunday Service for Penticton local routes No Service for all other routes and handyDART",
+        "url": "https://www.bctransit.com/south-okanagan-similkameen/schedules-and-maps/holiday/",
+        "routeIds": ["10-SOS", "20-SOS", "21-SOS", "30-SOS", "40-SOS", "41-SOS", "50-SOS", "70-SOS"]
+      }
+    ],
     "datedSentencesTimezone": "America/Vancouver",
     "lineIds": ["1-SOS", "2-SOS", "3-SOS", "4-SOS", "5-SOS", "30-SOS", "70-SOS"],
     "rules": [

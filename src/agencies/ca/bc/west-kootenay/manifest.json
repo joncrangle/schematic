@@ -396,6 +396,20 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day Friday, Dec 25 No Service",
+        "url": "https://www.bctransit.com/west-kootenay/schedules-and-maps/holiday/",
+        "routeIds": ["48-WKT"]
+      },
+      {
+        "date": "2026-12-26",
+        "text": "Boxing Day Saturday, Dec 26 No Service",
+        "url": "https://www.bctransit.com/west-kootenay/schedules-and-maps/holiday/",
+        "routeIds": ["48-WKT"]
+      }
+    ],
     "lineIds": ["10-WKT", "20-WKT", "43-WKT", "46-WKT", "98-WKT", "99-WKT"],
     "routeLineMap": {
       "10X-WKT": "10-WKT",
