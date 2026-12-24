@@ -693,13 +693,17 @@ const EquipmentListSchema = Schema.Struct({
   /** Absent when the response is itself the list. */
   items: Schema.optional(FieldPathSchema),
   id: FieldPathSchema,
-  /** `ELEVATOR` or `ESCALATOR`. Absent when every unit is an elevator. */
+  /** `ELEVATOR` or `EL`, `ESCALATOR` or `ES`. Absent when every unit is an elevator. */
   type: Schema.optional(FieldPathSchema),
   /** True on a unit out of service, for a list that also holds the working ones. */
   outWhen: Schema.optional(FieldPathSchema),
+  /** True or `Y` on an outage still to come, which is left out. */
+  plannedWhen: Schema.optional(FieldPathSchema),
   /** The station's code, or a list of its stop IDs. */
   station: FieldPathSchema,
   stationName: FieldPathSchema,
+  /** The station's lines, added as `Elm (A/B)` to a name or code that several stations share. */
+  stationLines: Schema.optional(FieldPathSchema),
   /** Our station ID for a published code, where adding `stationIdPrefix` doesn't give it. */
   stationIds: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   stationIdPrefix: Schema.optional(NonBlankStringSchema),
@@ -708,7 +712,7 @@ const EquipmentListSchema = Schema.Struct({
   /** What the outage cuts off, and any other way the operator gives. */
   details: Schema.optional(FieldPathSchema),
   reason: Schema.optional(FieldPathSchema),
-  /** Local `YYYY-MM-DDTHH:MM:SS` stamps. */
+  /** Local `YYYY-MM-DDTHH:MM:SS` or `MM/DD/YYYY hh:mm:ss AM` stamps. */
   since: Schema.optional(FieldPathSchema),
   returns: Schema.optional(FieldPathSchema),
   /**

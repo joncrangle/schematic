@@ -38,6 +38,20 @@
         "prefix": "90",
         "keep": "matching"
       }
+    },
+    "lines": {
+      "id": "Unit",
+      "type": "Kind",
+      "plannedWhen": "Planned",
+      "station": "Name",
+      "stationName": "Name",
+      "stationLines": "Lines",
+      "stationIds": {
+        "Elm (A/B)": "ST_ELM"
+      },
+      "location": "Where",
+      "since": "Since",
+      "returns": "Back"
     }
   },
   "valid": [
@@ -263,7 +277,10 @@
         {
           "id": 10,
           "out": true,
-          "stops": ["90001", "90002"],
+          "stops": [
+            "90001",
+            "90002"
+          ],
           "name": "Mill Rail",
           "label": "Inbound Elevator",
           "message": null
@@ -271,7 +288,10 @@
         {
           "id": 11,
           "out": true,
-          "stops": ["201", "202"],
+          "stops": [
+            "201",
+            "202"
+          ],
           "name": "Mill",
           "label": "Street Level",
           "message": "<ul><li>No access to Line 1 &amp; Line 2.</li><li>Use the Oak Street elevator, or shuttle bus 9.</li></ul>"
@@ -279,7 +299,10 @@
         {
           "id": 12,
           "out": true,
-          "stops": ["90003", "203"],
+          "stops": [
+            "90003",
+            "203"
+          ],
           "name": "Harbor",
           "label": "Mezzanine Elevator",
           "message": ""
@@ -295,7 +318,9 @@
         {
           "id": 14,
           "out": false,
-          "stops": ["204"],
+          "stops": [
+            "204"
+          ],
           "name": "Park",
           "label": "Elevator",
           "message": ""
@@ -379,7 +404,10 @@
         {
           "id": 10,
           "out": true,
-          "stops": ["90001", "90002"],
+          "stops": [
+            "90001",
+            "90002"
+          ],
           "name": "Mill Rail",
           "label": "Inbound Elevator",
           "message": null
@@ -387,7 +415,10 @@
         {
           "id": 11,
           "out": true,
-          "stops": ["201", "202"],
+          "stops": [
+            "201",
+            "202"
+          ],
           "name": "Mill",
           "label": "Street Level",
           "message": "<ul><li>No access to Line 1 &amp; Line 2.</li><li>Use the Oak Street elevator, or shuttle bus 9.</li></ul>"
@@ -395,7 +426,10 @@
         {
           "id": 12,
           "out": true,
-          "stops": ["90003", "203"],
+          "stops": [
+            "90003",
+            "203"
+          ],
           "name": "Harbor",
           "label": "Mezzanine Elevator",
           "message": ""
@@ -411,7 +445,9 @@
         {
           "id": 14,
           "out": false,
-          "stops": ["204"],
+          "stops": [
+            "204"
+          ],
           "name": "Park",
           "label": "Elevator",
           "message": ""
@@ -478,10 +514,158 @@
         {
           "id": 14,
           "out": false,
-          "stops": ["204"],
+          "stops": [
+            "204"
+          ],
           "name": "Park",
           "label": "Elevator",
           "message": ""
+        }
+      ],
+      "expected": {
+        "alerts": [],
+        "partial": false
+      }
+    },
+    {
+      "name": "stations told apart by their lines, without outages still to come",
+      "list": "lines",
+      "payload": [
+        {
+          "Unit": "EL1",
+          "Kind": "EL",
+          "Name": "Elm",
+          "Lines": "A/B",
+          "Where": "mezzanine to platform",
+          "Planned": "N",
+          "Since": "12/24/2026 12:05:00 AM",
+          "Back": "01/06/2027 11:00:00 PM"
+        },
+        {
+          "Unit": "ES2",
+          "Kind": "ES",
+          "Name": "Elm",
+          "Lines": "C",
+          "Where": "mezzanine to platform",
+          "Planned": "N",
+          "Since": "12/23/2026 12:30:00 PM",
+          "Back": "13/06/2027 11:00:00 PM"
+        },
+        {
+          "Unit": "EL3",
+          "Kind": "EL",
+          "Name": "Elm",
+          "Lines": "A/B",
+          "Where": "mezzanine to platform",
+          "Planned": "Y",
+          "Since": "12/24/2026 12:05:00 AM",
+          "Back": "01/06/2027 11:00:00 PM"
+        },
+        {
+          "Unit": "EL4",
+          "Kind": "EL",
+          "Name": "Elm",
+          "Lines": "A/B",
+          "Where": "mezzanine to platform",
+          "Planned": "later",
+          "Since": "12/24/2026 12:05:00 AM",
+          "Back": "01/06/2027 11:00:00 PM"
+        },
+        {
+          "Unit": "EL5",
+          "Kind": "EL",
+          "Name": "Oak",
+          "Lines": "",
+          "Where": "mezzanine to platform",
+          "Planned": "N",
+          "Since": "24/12/2026",
+          "Back": ""
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "equipment-outages:elevator:EL1",
+            "title": "Elm (A/B): Elevator out of service",
+            "description": "Elevator: mezzanine to platform. Estimated return to service: January 6, 2027.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "ST_ELM"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "EL1",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "Elm (A/B)",
+                "rawText": "Elm (A/B): Elevator out of service. Elevator: mezzanine to platform. Estimated return to service: January 6, 2027."
+              }
+            ],
+            "start_time": "2026-12-24T00:05:00Z"
+          },
+          {
+            "id": "equipment-outages:escalator:ES2",
+            "title": "Elm (C): Escalator out of service",
+            "description": "Escalator: mezzanine to platform.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "Elm (C)"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "ES2",
+                "type": "escalator",
+                "equipment": "Escalator",
+                "location": "Elm (C)",
+                "rawText": "Elm (C): Escalator out of service. Escalator: mezzanine to platform."
+              }
+            ],
+            "start_time": "2026-12-23T12:30:00Z"
+          },
+          {
+            "id": "equipment-outages:elevator:EL5",
+            "title": "Oak: Elevator out of service",
+            "description": "Elevator: mezzanine to platform.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "Oak"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "EL5",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "Oak",
+                "rawText": "Oak: Elevator out of service. Elevator: mezzanine to platform."
+              }
+            ]
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "a list of only outages still to come as none out",
+      "list": "lines",
+      "payload": [
+        {
+          "Unit": "EL1",
+          "Kind": "EL",
+          "Name": "Elm",
+          "Lines": "A/B",
+          "Where": "mezzanine to platform",
+          "Planned": "Y",
+          "Since": "12/24/2026 12:05:00 AM",
+          "Back": "01/06/2027 11:00:00 PM"
         }
       ],
       "expected": {
@@ -521,7 +705,9 @@
           "id": 1,
           "name": "Mill",
           "label": "Elevator",
-          "stops": ["201"]
+          "stops": [
+            "201"
+          ]
         }
       ]
     }
