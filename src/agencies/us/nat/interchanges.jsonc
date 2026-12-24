@@ -11372,6 +11372,23 @@
     ]
   },
   {
+    "id": "flixbus-us-sioux-city-transit-mlktransportationcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Greater Sioux City Depot",
+        "feedStopIds": [
+          "90dfcb25-a800-401f-aca4-1400297937d2"
+        ]
+      },
+      {
+        "agencyId": "sioux-city-transit",
+        "stationName": "MLK Transportation Center",
+        "stationId": "mlk-transportation-center"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-slo-transit-santabarbaraathigh",
     "endpoints": [
       {
