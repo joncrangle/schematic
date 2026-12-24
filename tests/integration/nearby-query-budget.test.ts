@@ -175,7 +175,7 @@ describe.skipIf(!DatabaseSync)("batched surface reads", () => {
       insertRouteStop(sqlite, "one", 0, 1, "start-one");
       const reads = makeD1Reads(createSyncSqliteBinding(sqlite), { agencyId });
       const requested = new Map([
-        ["one", ["shared", "only-one", "unknown"]],
+        ["one", ["shared", "only-one", "only"]],
         ["two", ["shared"]],
       ]);
 
@@ -187,6 +187,11 @@ describe.skipIf(!DatabaseSync)("batched surface reads", () => {
           directions: await Effect.runPromise(reads.readDirectionsForTrips(routeId, tripIds)),
         });
       }
+      expect([...facts.get("one")!.directions.keys()].sort()).toEqual(["only-one", "shared"]);
+      // A request too large to search trip by trip gives the same facts.
+      const unknown = Array.from({ length: 101 }, (_, index) => `unknown-${index}`);
+      const large = new Map([...requested].map(([id, trips]) => [id, [...trips, ...unknown]]));
+      expect(await Effect.runPromise(reads.readTripFactsForRoutes(large))).toEqual(facts);
       expect(facts.get("one")?.terminals.get("shared")?.patternEnds).toEqual([
         "start-one",
         "middle",
