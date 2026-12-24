@@ -418,6 +418,7 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("service-announcement-board"),
   Schema.Literal("route-notice-index"),
   Schema.Literal("route-status-table"),
+  Schema.Literal("bustime-text-bulletins"),
   Schema.Literal("disruption-details-table"),
   Schema.Literal("stop-closure-table"),
   Schema.Literal("route-station-advisories"),
@@ -883,6 +884,11 @@ export const AlertSourceSchema = Schema.Union([
     noticeSectionWrappers: Schema.optional(Schema.Literal(true)),
     noticeBlocks: Schema.optional(NoticeBlocksSchema),
     noticeList: Schema.optional(NoticeListSchema),
+    /**
+     * For `bustime-text-bulletins`: each timetable route ID and one public stop on it, whose text
+     * board lists that route's bulletins.
+     */
+    routeStops: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
     /** The zone a notice parser's dates are in, when the publisher's differs from the agency's. */
     timeZone: Schema.optional(TimeZoneSchema),
     /**
