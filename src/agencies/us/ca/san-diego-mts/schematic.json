@@ -1,0 +1,1923 @@
+{
+  "viewBoxWidth": 2720,
+  "viewBoxHeight": 2920,
+  "lines": [
+    {
+      "id": "510",
+      "name": "Blue Line",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 820,
+          "y": 400
+        },
+        {
+          "x": 820,
+          "y": 280
+        },
+        {
+          "x": 720,
+          "y": 180
+        },
+        {
+          "x": 620,
+          "y": 180
+        },
+        {
+          "x": 493,
+          "y": 307
+        },
+        {
+          "x": 493,
+          "y": 1333
+        },
+        {
+          "x": 567,
+          "y": 1407
+        },
+        {
+          "x": 1117,
+          "y": 1407
+        },
+        {
+          "x": 1193,
+          "y": 1483
+        },
+        {
+          "x": 1193,
+          "y": 1800
+        },
+        {
+          "x": 1393,
+          "y": 2000
+        },
+        {
+          "x": 1393,
+          "y": 2680
+        },
+        {
+          "x": 1533,
+          "y": 2820
+        }
+      ]
+    },
+    {
+      "id": "520",
+      "name": "Orange Line",
+      "color": "#FF6600",
+      "points": [
+        {
+          "x": 740,
+          "y": 1333
+        },
+        {
+          "x": 800,
+          "y": 1393
+        },
+        {
+          "x": 1123,
+          "y": 1393
+        },
+        {
+          "x": 1207,
+          "y": 1477
+        },
+        {
+          "x": 1207,
+          "y": 1680
+        },
+        {
+          "x": 1860,
+          "y": 1680
+        },
+        {
+          "x": 2080,
+          "y": 1460
+        },
+        {
+          "x": 2080,
+          "y": 867
+        },
+        {
+          "x": 2140,
+          "y": 807
+        },
+        {
+          "x": 2363,
+          "y": 807
+        },
+        {
+          "x": 2467,
+          "y": 703
+        },
+        {
+          "x": 2467,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "530",
+      "name": "Green Line",
+      "color": "#009900",
+      "points": [
+        {
+          "x": 1200,
+          "y": 1680
+        },
+        {
+          "x": 627,
+          "y": 1680
+        },
+        {
+          "x": 507,
+          "y": 1560
+        },
+        {
+          "x": 507,
+          "y": 887
+        },
+        {
+          "x": 601,
+          "y": 793
+        },
+        {
+          "x": 2357,
+          "y": 793
+        },
+        {
+          "x": 2453,
+          "y": 697
+        },
+        {
+          "x": 2453,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "535",
+      "name": "Copper Line",
+      "color": "#B87333",
+      "points": [
+        {
+          "x": 2460,
+          "y": 680
+        },
+        {
+          "x": 2460,
+          "y": 380
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "utc",
+      "name": "UTC",
+      "x": 820,
+      "y": 400,
+      "lines": ["510"],
+      "label": {
+        "x": 846,
+        "y": 405,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "executive-drive",
+      "name": "Executive Drive",
+      "x": 820,
+      "y": 290,
+      "lines": ["510"],
+      "label": {
+        "x": 846,
+        "y": 295,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ucsd-health-la-jolla",
+      "name": "UCSD Health La Jolla",
+      "x": 670,
+      "y": 180,
+      "lines": ["510"],
+      "label": {
+        "x": 670,
+        "y": 150,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ucsd-central-campus",
+      "name": "UCSD Central Campus",
+      "x": 493,
+      "y": 310,
+      "lines": ["510"],
+      "label": {
+        "x": 467,
+        "y": 315,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "va-medical-center",
+      "name": "VA Medical Center",
+      "x": 493,
+      "y": 400,
+      "lines": ["510"],
+      "label": {
+        "x": 467,
+        "y": 405,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nobel-drive",
+      "name": "Nobel Drive",
+      "x": 493,
+      "y": 500,
+      "lines": ["510"],
+      "label": {
+        "x": 467,
+        "y": 505,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "balboa-avenue",
+      "name": "Balboa Avenue",
+      "x": 493,
+      "y": 600,
+      "lines": ["510"],
+      "label": {
+        "x": 467,
+        "y": 605,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "clairemont-drive",
+      "name": "Clairemont Drive",
+      "x": 493,
+      "y": 700,
+      "lines": ["510"],
+      "label": {
+        "x": 467,
+        "y": 705,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tecolote-road",
+      "name": "Tecolote Road",
+      "x": 493,
+      "y": 800,
+      "lines": ["510"],
+      "label": {
+        "x": 467,
+        "y": 805,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "old-town",
+      "name": "Old Town",
+      "x": 500,
+      "y": 900,
+      "lines": ["510", "530"],
+      "label": {
+        "x": 466,
+        "y": 905,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "washington-street",
+      "name": "Washington Street",
+      "x": 500,
+      "y": 1000,
+      "lines": ["510", "530"],
+      "label": {
+        "x": 466,
+        "y": 1005,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "middletown",
+      "name": "Middletown",
+      "x": 500,
+      "y": 1100,
+      "lines": ["510", "530"],
+      "label": {
+        "x": 466,
+        "y": 1105,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "county-center-little-italy",
+      "name": "County Center/Little Italy",
+      "x": 500,
+      "y": 1200,
+      "lines": ["510", "530"],
+      "label": {
+        "x": 466,
+        "y": 1205,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "santa-fe-depot",
+      "name": "Santa Fe Depot",
+      "x": 500,
+      "y": 1300,
+      "lines": ["510", "530"],
+      "label": {
+        "x": 466,
+        "y": 1305,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "america-plaza",
+      "name": "America Plaza",
+      "x": 640,
+      "y": 1407,
+      "lines": ["510"],
+      "label": {
+        "x": 640,
+        "y": 1449,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "courthouse",
+      "name": "Courthouse",
+      "x": 740,
+      "y": 1333,
+      "lines": ["520"],
+      "label": {
+        "x": 740,
+        "y": 1303,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "civic-center",
+      "name": "Civic Center",
+      "x": 860,
+      "y": 1400,
+      "lines": ["510", "520"],
+      "label": {
+        "x": 860,
+        "y": 1450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fifth-avenue",
+      "name": "5th Avenue",
+      "x": 980,
+      "y": 1400,
+      "lines": ["510", "520"],
+      "label": {
+        "x": 980,
+        "y": 1362,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "city-college",
+      "name": "City College",
+      "x": 1100,
+      "y": 1400,
+      "lines": ["510", "520"],
+      "label": {
+        "x": 1100,
+        "y": 1450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "park-and-market",
+      "name": "Park & Market",
+      "x": 1200,
+      "y": 1540,
+      "lines": ["510", "520"],
+      "label": {
+        "x": 1234,
+        "y": 1545,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "12th-and-imperial",
+      "name": "12th & Imperial",
+      "x": 1200,
+      "y": 1680,
+      "lines": ["510", "520", "530"],
+      "label": {
+        "x": 1166,
+        "y": 1726,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "seaport-village",
+      "name": "Seaport Village",
+      "x": 507,
+      "y": 1480,
+      "lines": ["530"],
+      "label": {
+        "x": 481,
+        "y": 1485,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "convention-center",
+      "name": "Convention Center",
+      "x": 740,
+      "y": 1680,
+      "lines": ["530"],
+      "label": {
+        "x": 740,
+        "y": 1722,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gaslamp-quarter",
+      "name": "Gaslamp Quarter",
+      "x": 930,
+      "y": 1680,
+      "lines": ["530"],
+      "label": {
+        "x": 930,
+        "y": 1650,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "barrio-logan",
+      "name": "Barrio Logan",
+      "x": 1193,
+      "y": 1790,
+      "lines": ["510"],
+      "label": {
+        "x": 1167,
+        "y": 1795,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "harborside",
+      "name": "Harborside",
+      "x": 1293,
+      "y": 1900,
+      "lines": ["510"],
+      "label": {
+        "x": 1267,
+        "y": 1905,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pacific-fleet",
+      "name": "Pacific Fleet",
+      "x": 1393,
+      "y": 2020,
+      "lines": ["510"],
+      "label": {
+        "x": 1367,
+        "y": 2025,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "8th-street",
+      "name": "8th Street",
+      "x": 1393,
+      "y": 2110,
+      "lines": ["510"],
+      "label": {
+        "x": 1367,
+        "y": 2115,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "24th-street",
+      "name": "24th Street",
+      "x": 1393,
+      "y": 2200,
+      "lines": ["510"],
+      "label": {
+        "x": 1367,
+        "y": 2205,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "e-street",
+      "name": "E Street",
+      "x": 1393,
+      "y": 2290,
+      "lines": ["510"],
+      "label": {
+        "x": 1367,
+        "y": 2295,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "h-street",
+      "name": "H Street",
+      "x": 1393,
+      "y": 2380,
+      "lines": ["510"],
+      "label": {
+        "x": 1367,
+        "y": 2385,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "palomar-street",
+      "name": "Palomar Street",
+      "x": 1393,
+      "y": 2470,
+      "lines": ["510"],
+      "label": {
+        "x": 1367,
+        "y": 2475,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "palm-avenue",
+      "name": "Palm Avenue",
+      "x": 1393,
+      "y": 2560,
+      "lines": ["510"],
+      "label": {
+        "x": 1367,
+        "y": 2565,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "iris-avenue",
+      "name": "Iris Avenue",
+      "x": 1393,
+      "y": 2650,
+      "lines": ["510"],
+      "label": {
+        "x": 1367,
+        "y": 2655,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beyer-blvd",
+      "name": "Beyer Blvd",
+      "x": 1453,
+      "y": 2740,
+      "lines": ["510"],
+      "label": {
+        "x": 1427,
+        "y": 2745,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-ysidro",
+      "name": "San Ysidro",
+      "x": 1533,
+      "y": 2820,
+      "lines": ["510"],
+      "label": {
+        "x": 1559,
+        "y": 2825,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "25th-and-commercial",
+      "name": "25th & Commercial",
+      "x": 1330,
+      "y": 1680,
+      "lines": ["520"],
+      "label": {
+        "x": 1330,
+        "y": 1650,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "32nd-and-commercial",
+      "name": "32nd & Commercial",
+      "x": 1450,
+      "y": 1680,
+      "lines": ["520"],
+      "label": {
+        "x": 1450,
+        "y": 1722,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "47th-street",
+      "name": "47th Street",
+      "x": 1570,
+      "y": 1680,
+      "lines": ["520"],
+      "label": {
+        "x": 1570,
+        "y": 1650,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "euclid-avenue",
+      "name": "Euclid Avenue",
+      "x": 1690,
+      "y": 1680,
+      "lines": ["520"],
+      "label": {
+        "x": 1690,
+        "y": 1722,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "encanto-62nd-street",
+      "name": "Encanto/62nd Street",
+      "x": 1810,
+      "y": 1680,
+      "lines": ["520"],
+      "label": {
+        "x": 1810,
+        "y": 1650,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "massachusetts-avenue",
+      "name": "Massachusetts Avenue",
+      "x": 1970,
+      "y": 1570,
+      "lines": ["520"],
+      "label": {
+        "x": 1996,
+        "y": 1575,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lemon-grove-depot",
+      "name": "Lemon Grove Depot",
+      "x": 2080,
+      "y": 1400,
+      "lines": ["520"],
+      "label": {
+        "x": 2106,
+        "y": 1405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "spring-street",
+      "name": "Spring Street",
+      "x": 2080,
+      "y": 1250,
+      "lines": ["520"],
+      "label": {
+        "x": 2106,
+        "y": 1255,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "la-mesa-blvd",
+      "name": "La Mesa Blvd",
+      "x": 2080,
+      "y": 1100,
+      "lines": ["520"],
+      "label": {
+        "x": 2106,
+        "y": 1105,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "morena-linda-vista",
+      "name": "Morena/Linda Vista",
+      "x": 650,
+      "y": 800,
+      "lines": ["530"],
+      "label": {
+        "x": 650,
+        "y": 842,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fashion-valley",
+      "name": "Fashion Valley",
+      "x": 770,
+      "y": 800,
+      "lines": ["530"],
+      "label": {
+        "x": 770,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hazard-center",
+      "name": "Hazard Center",
+      "x": 890,
+      "y": 800,
+      "lines": ["530"],
+      "label": {
+        "x": 890,
+        "y": 842,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mission-valley-center",
+      "name": "Mission Valley Center",
+      "x": 1010,
+      "y": 800,
+      "lines": ["530"],
+      "label": {
+        "x": 1010,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rio-vista",
+      "name": "Rio Vista",
+      "x": 1130,
+      "y": 800,
+      "lines": ["530"],
+      "label": {
+        "x": 1130,
+        "y": 842,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fenton-parkway",
+      "name": "Fenton Parkway",
+      "x": 1250,
+      "y": 800,
+      "lines": ["530"],
+      "label": {
+        "x": 1250,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stadium",
+      "name": "Stadium",
+      "x": 1370,
+      "y": 800,
+      "lines": ["530"],
+      "label": {
+        "x": 1370,
+        "y": 842,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mission-san-diego",
+      "name": "Mission San Diego",
+      "x": 1490,
+      "y": 800,
+      "lines": ["530"],
+      "label": {
+        "x": 1490,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grantville",
+      "name": "Grantville",
+      "x": 1610,
+      "y": 800,
+      "lines": ["530"],
+      "label": {
+        "x": 1610,
+        "y": 842,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sdsu",
+      "name": "SDSU",
+      "x": 1730,
+      "y": 800,
+      "lines": ["530"],
+      "label": {
+        "x": 1730,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ucsd-health-east",
+      "name": "UCSD Health East",
+      "x": 1850,
+      "y": 800,
+      "lines": ["530"],
+      "label": {
+        "x": 1850,
+        "y": 842,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "70th-street",
+      "name": "70th Street",
+      "x": 1970,
+      "y": 800,
+      "lines": ["530"],
+      "label": {
+        "x": 1970,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grossmont",
+      "name": "Grossmont",
+      "x": 2190,
+      "y": 800,
+      "lines": ["520", "530"],
+      "label": {
+        "x": 2190,
+        "y": 762,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "amaya-drive",
+      "name": "Amaya Drive",
+      "x": 2310,
+      "y": 800,
+      "lines": ["520", "530"],
+      "label": {
+        "x": 2310,
+        "y": 850,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "el-cajon",
+      "name": "El Cajon",
+      "x": 2460,
+      "y": 680,
+      "lines": ["520", "530", "535"],
+      "label": {
+        "x": 2494,
+        "y": 685,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "arnele-avenue",
+      "name": "Arnele Avenue",
+      "x": 2460,
+      "y": 580,
+      "lines": ["535"],
+      "label": {
+        "x": 2486,
+        "y": 585,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gillespie-field",
+      "name": "Gillespie Field",
+      "x": 2460,
+      "y": 480,
+      "lines": ["535"],
+      "label": {
+        "x": 2486,
+        "y": 485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "santee",
+      "name": "Santee",
+      "x": 2460,
+      "y": 380,
+      "lines": ["535"],
+      "label": {
+        "x": 2486,
+        "y": 385,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "510": [
+      "san-ysidro",
+      "beyer-blvd",
+      "iris-avenue",
+      "palm-avenue",
+      "palomar-street",
+      "h-street",
+      "e-street",
+      "24th-street",
+      "8th-street",
+      "pacific-fleet",
+      "harborside",
+      "barrio-logan",
+      "12th-and-imperial",
+      "park-and-market",
+      "city-college",
+      "fifth-avenue",
+      "civic-center",
+      "america-plaza",
+      "santa-fe-depot",
+      "county-center-little-italy",
+      "middletown",
+      "washington-street",
+      "old-town",
+      "tecolote-road",
+      "clairemont-drive",
+      "balboa-avenue",
+      "nobel-drive",
+      "va-medical-center",
+      "ucsd-central-campus",
+      "ucsd-health-la-jolla",
+      "executive-drive",
+      "utc"
+    ],
+    "520": [
+      "courthouse",
+      "civic-center",
+      "fifth-avenue",
+      "city-college",
+      "park-and-market",
+      "12th-and-imperial",
+      "25th-and-commercial",
+      "32nd-and-commercial",
+      "47th-street",
+      "euclid-avenue",
+      "encanto-62nd-street",
+      "massachusetts-avenue",
+      "lemon-grove-depot",
+      "spring-street",
+      "la-mesa-blvd",
+      "grossmont",
+      "amaya-drive",
+      "el-cajon"
+    ],
+    "530": [
+      "12th-and-imperial",
+      "gaslamp-quarter",
+      "convention-center",
+      "seaport-village",
+      "santa-fe-depot",
+      "county-center-little-italy",
+      "middletown",
+      "washington-street",
+      "old-town",
+      "morena-linda-vista",
+      "fashion-valley",
+      "hazard-center",
+      "mission-valley-center",
+      "rio-vista",
+      "fenton-parkway",
+      "stadium",
+      "mission-san-diego",
+      "grantville",
+      "sdsu",
+      "ucsd-health-east",
+      "70th-street",
+      "grossmont",
+      "amaya-drive",
+      "el-cajon"
+    ],
+    "535": ["el-cajon", "arnele-avenue", "gillespie-field", "santee"]
+  },
+  "stationAliases": {
+    "id:utcS": "utc",
+    "id:utc": "utc",
+    "id:exeS": "executive-drive",
+    "id:voiS": "ucsd-health-la-jolla",
+    "id:pepS": "ucsd-central-campus",
+    "id:peptc": "ucsd-central-campus",
+    "id:vahS": "va-medical-center",
+    "id:nobS": "nobel-drive",
+    "id:balS": "balboa-avenue",
+    "id:baltro": "balboa-avenue",
+    "id:claS": "clairemont-drive",
+    "id:tecS": "tecolote-road",
+    "id:oldS": "old-town",
+    "id:ottc_w": "old-town",
+    "id:ottc_e": "old-town",
+    "id:ottcw2": "old-town",
+    "id:wasS": "washington-street",
+    "id:midS": "middletown",
+    "id:cocS": "county-center-little-italy",
+    "id:sfdS": "santa-fe-depot",
+    "id:apzS": "america-plaza",
+    "id:amptro": "america-plaza",
+    "id:corsta": "courthouse",
+    "id:civS": "civic-center",
+    "id:5thS": "fifth-avenue",
+    "id:ccoS": "city-college",
+    "id:citcol": "city-college",
+    "id:marS": "park-and-market",
+    "id:marpar": "park-and-market",
+    "id:12tS": "12th-and-imperial",
+    "id:imtS": "12th-and-imperial",
+    "id:imp12": "12th-and-imperial",
+    "id:seaS": "seaport-village",
+    "id:conS": "convention-center",
+    "id:gasS": "gaslamp-quarter",
+    "id:barS": "barrio-logan",
+    "id:harS": "harborside",
+    "id:pacS": "pacific-fleet",
+    "id:8thS": "8th-street",
+    "id:8thtro": "8th-street",
+    "id:24tS": "24th-street",
+    "id:24tro": "24th-street",
+    "id:estS": "e-street",
+    "id:etro": "e-street",
+    "id:hstS": "h-street",
+    "id:htro": "h-street",
+    "id:palS": "palomar-street",
+    "id:paltro": "palomar-street",
+    "id:plmS": "palm-avenue",
+    "id:iriS": "iris-avenue",
+    "id:iritro": "iris-avenue",
+    "id:iritrW": "iris-avenue",
+    "id:beyS": "beyer-blvd",
+    "id:sayS": "san-ysidro",
+    "id:sytro": "san-ysidro",
+    "id:25tS": "25th-and-commercial",
+    "id:32nS": "32nd-and-commercial",
+    "id:47tS": "47th-street",
+    "id:eucS": "euclid-avenue",
+    "id:euctro": "euclid-avenue",
+    "id:62nS": "encanto-62nd-street",
+    "id:enctro": "encanto-62nd-street",
+    "id:masS": "massachusetts-avenue",
+    "id:broS": "lemon-grove-depot",
+    "id:sprS": "spring-street",
+    "id:sprtro": "spring-street",
+    "id:lamS": "la-mesa-blvd",
+    "id:morS": "morena-linda-vista",
+    "id:favS": "fashion-valley",
+    "id:fasvtc": "fashion-valley",
+    "id:hazS": "hazard-center",
+    "id:mivS": "mission-valley-center",
+    "id:rioS": "rio-vista",
+    "id:fenS": "fenton-parkway",
+    "id:quaS": "stadium",
+    "id:msdS": "mission-san-diego",
+    "id:frmS": "grantville",
+    "id:gratro": "grantville",
+    "id:sdsS": "sdsu",
+    "id:sdsutc": "sdsu",
+    "id:avlS": "ucsd-health-east",
+    "id:70tS": "70th-street",
+    "id:70tSta": "70th-street",
+    "id:groS": "grossmont",
+    "id:grotro": "grossmont",
+    "id:amaS": "amaya-drive",
+    "id:elcS": "el-cajon",
+    "id:ecajtc": "el-cajon",
+    "id:arnS": "arnele-avenue",
+    "id:welS": "gillespie-field",
+    "id:sanS": "santee",
+    "id:santtc": "santee"
+  },
+  "badges": [
+    {
+      "line": "510",
+      "num": "Blue",
+      "x": 1430,
+      "y": 2425,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "520",
+      "num": "Orange",
+      "x": 2118,
+      "y": 1325,
+      "color": "#FF6600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "530",
+      "num": "Green",
+      "x": 1310,
+      "y": 756,
+      "color": "#009900",
+      "textColor": "#000000"
+    },
+    {
+      "line": "535",
+      "num": "Copper",
+      "x": 2424,
+      "y": 530,
+      "color": "#B87333",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 200,
+      "maxX": 2690,
+      "minY": 90,
+      "maxY": 2880
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -117.1996,
+    "refLonEast": -116.9762,
+    "refXWest": 500,
+    "refXEast": 2460,
+    "refLatNorth": 32.8692,
+    "refLatSouth": 32.5445,
+    "refYNorth": 400,
+    "refYSouth": 2820
+  },
+  "stationIndex": [
+    {
+      "id": "12th-and-imperial",
+      "schematicId": "12th-and-imperial",
+      "name": "12th & Imperial",
+      "lat": 32.70600195,
+      "lon": -117.1533779,
+      "lines": ["510", "520", "530"],
+      "platformIds": ["70009", "75100", "75102", "75103", "88899", "89044", "91101", "91102"],
+      "departureRouteIds": ["12", "4", "510", "520", "530", "550", "901", "910", "929"]
+    },
+    {
+      "id": "24th-street",
+      "schematicId": "24th-street",
+      "name": "24th Street",
+      "lat": 32.66184386,
+      "lon": -117.10798312,
+      "lines": ["510"],
+      "platformIds": ["75014", "75015", "91136", "91138", "91139"],
+      "departureRouteIds": ["13", "510", "910", "961", "967"]
+    },
+    {
+      "id": "25tS",
+      "schematicId": "25th-and-commercial",
+      "name": "25th & Commercial",
+      "lat": 32.70530703,
+      "lon": -117.14019998,
+      "lines": ["520"],
+      "platformIds": ["75074", "75075"],
+      "departureRouteIds": ["520"]
+    },
+    {
+      "id": "32nS",
+      "schematicId": "32nd-and-commercial",
+      "name": "32nd & Commercial",
+      "lat": 32.70591999,
+      "lon": -117.1245601,
+      "lines": ["520"],
+      "platformIds": ["75072", "75073"],
+      "departureRouteIds": ["520"]
+    },
+    {
+      "id": "47tS",
+      "schematicId": "47th-street",
+      "name": "47th Street",
+      "lat": 32.7084541,
+      "lon": -117.09491415,
+      "lines": ["520"],
+      "platformIds": ["75070", "75071"],
+      "departureRouteIds": ["520"]
+    },
+    {
+      "id": "5thS",
+      "schematicId": "fifth-avenue",
+      "name": "5th Avenue",
+      "lat": 32.71676205,
+      "lon": -117.15970298,
+      "lines": ["510", "520"],
+      "platformIds": ["75088", "75089"],
+      "departureRouteIds": ["510", "520", "550"]
+    },
+    {
+      "id": "70th-street",
+      "schematicId": "70th-street",
+      "name": "70th Street",
+      "lat": 32.77224895,
+      "lon": -117.04247006,
+      "lines": ["530"],
+      "platformIds": ["75032", "75033", "99098"],
+      "departureRouteIds": ["14", "530"]
+    },
+    {
+      "id": "8th-street",
+      "schematicId": "8th-street",
+      "name": "8th Street",
+      "lat": 32.67487514,
+      "lon": -117.11308814,
+      "lines": ["510"],
+      "platformIds": ["70050", "70052", "70053", "70054", "70055", "75016", "75017"],
+      "departureRouteIds": ["510", "932", "955", "962", "963", "968"]
+    },
+    {
+      "id": "amaS",
+      "schematicId": "amaya-drive",
+      "name": "Amaya Drive",
+      "lat": 32.78542394,
+      "lon": -117.0017229,
+      "lines": ["520", "530"],
+      "platformIds": ["75028", "75029"],
+      "departureRouteIds": ["520", "530"]
+    },
+    {
+      "id": "america-plaza",
+      "schematicId": "america-plaza",
+      "name": "America Plaza",
+      "lat": 32.7170022,
+      "lon": -117.16835451,
+      "lines": ["510"],
+      "platformIds": ["75084", "75085", "99791"],
+      "departureRouteIds": ["215", "225", "235", "510", "520", "550", "83", "910"]
+    },
+    {
+      "id": "arnS",
+      "schematicId": "arnele-avenue",
+      "name": "Arnele Avenue",
+      "lat": 32.80461604,
+      "lon": -116.97572699,
+      "lines": ["535"],
+      "platformIds": ["75024", "75025"],
+      "departureRouteIds": ["535"]
+    },
+    {
+      "id": "balboa-avenue",
+      "schematicId": "balboa-avenue",
+      "name": "Balboa Avenue",
+      "lat": 32.80578303,
+      "lon": -117.21405352,
+      "lines": ["510"],
+      "platformIds": ["77774", "77775", "89000", "89001", "89002", "89004"],
+      "departureRouteIds": ["27", "43", "510", "8"]
+    },
+    {
+      "id": "barS",
+      "schematicId": "barrio-logan",
+      "name": "Barrio Logan",
+      "lat": 32.69802393,
+      "lon": -117.14658793,
+      "lines": ["510"],
+      "platformIds": ["75018", "75019"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "beyS",
+      "schematicId": "beyer-blvd",
+      "name": "Beyer Blvd",
+      "lat": 32.55757111,
+      "lon": -117.0469741,
+      "lines": ["510"],
+      "platformIds": ["75002", "75003"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "city-college",
+      "schematicId": "city-college",
+      "name": "City College",
+      "lat": 32.71630698,
+      "lon": -117.15423488,
+      "lines": ["510", "520"],
+      "platformIds": ["10109", "75090", "75091", "91107", "99342"],
+      "departureRouteIds": ["2", "215", "225", "235", "510", "520", "550", "7", "910", "923"]
+    },
+    {
+      "id": "civS",
+      "schematicId": "civic-center",
+      "name": "Civic Center",
+      "lat": 32.71674108,
+      "lon": -117.16246797,
+      "lines": ["510", "520"],
+      "platformIds": ["75086", "75087"],
+      "departureRouteIds": ["510", "520", "550"]
+    },
+    {
+      "id": "claS",
+      "schematicId": "clairemont-drive",
+      "name": "Clairemont Drive",
+      "lat": 32.7900193,
+      "lon": -117.20614883,
+      "lines": ["510"],
+      "platformIds": ["77772", "77773"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "conS",
+      "schematicId": "convention-center",
+      "name": "Convention Center",
+      "lat": 32.70893214,
+      "lon": -117.16345215,
+      "lines": ["530"],
+      "platformIds": ["75096", "75097"],
+      "departureRouteIds": ["510", "530", "550"]
+    },
+    {
+      "id": "cocS",
+      "schematicId": "county-center-little-italy",
+      "name": "County Center/Little Italy",
+      "lat": 32.72142393,
+      "lon": -117.16995087,
+      "lines": ["510", "530"],
+      "platformIds": ["75080", "75081"],
+      "departureRouteIds": ["510", "530"]
+    },
+    {
+      "id": "corsta",
+      "schematicId": "courthouse",
+      "name": "Courthouse",
+      "lat": 32.71664409,
+      "lon": -117.16605994,
+      "lines": ["520"],
+      "platformIds": ["75109"],
+      "departureRouteIds": ["520"]
+    },
+    {
+      "id": "e-street",
+      "schematicId": "e-street",
+      "name": "E Street",
+      "lat": 32.63900589,
+      "lon": -117.09908001,
+      "lines": ["510"],
+      "platformIds": ["70019", "75012", "75013", "91002", "91007"],
+      "departureRouteIds": ["510", "704", "705", "932"]
+    },
+    {
+      "id": "el-cajon",
+      "schematicId": "el-cajon",
+      "name": "El Cajon",
+      "lat": 32.79203225,
+      "lon": -116.97570594,
+      "lines": ["520", "530", "535"],
+      "platformIds": [
+        "70035",
+        "75026",
+        "75027",
+        "77790",
+        "91072",
+        "91073",
+        "91074",
+        "91075",
+        "91076",
+        "92208",
+        "92209",
+        "92210",
+        "92212"
+      ],
+      "departureRouteIds": [
+        "115",
+        "520",
+        "530",
+        "535",
+        "815",
+        "816",
+        "833",
+        "848",
+        "864",
+        "872",
+        "874",
+        "875",
+        "888",
+        "891",
+        "892",
+        "894"
+      ]
+    },
+    {
+      "id": "encanto-62nd-street",
+      "schematicId": "encanto-62nd-street",
+      "name": "Encanto/62nd Street",
+      "lat": 32.71011487,
+      "lon": -117.06321004,
+      "lines": ["520"],
+      "platformIds": ["75066", "75067", "99087", "99108"],
+      "departureRouteIds": ["520", "916", "917", "961"]
+    },
+    {
+      "id": "euclid-avenue",
+      "schematicId": "euclid-avenue",
+      "name": "Euclid Avenue",
+      "lat": 32.70954699,
+      "lon": -117.08594801,
+      "lines": ["520"],
+      "platformIds": [
+        "70024",
+        "75068",
+        "75069",
+        "91031",
+        "91032",
+        "91033",
+        "91035",
+        "91037",
+        "91038",
+        "91039",
+        "91041",
+        "94017"
+      ],
+      "departureRouteIds": ["13", "3", "4", "5", "520", "60", "916", "917", "955"]
+    },
+    {
+      "id": "exeS",
+      "schematicId": "executive-drive",
+      "name": "Executive Drive",
+      "lat": 32.87414782,
+      "lon": -117.21404501,
+      "lines": ["510"],
+      "platformIds": ["77785", "77786"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "fashion-valley",
+      "schematicId": "fashion-valley",
+      "name": "Fashion Valley",
+      "lat": 32.76561826,
+      "lon": -117.16942411,
+      "lines": ["530"],
+      "platformIds": [
+        "75046",
+        "75047",
+        "94036",
+        "94038",
+        "94039",
+        "94041",
+        "94042",
+        "94043",
+        "94044",
+        "94045",
+        "94048",
+        "94050"
+      ],
+      "departureRouteIds": ["1", "120", "20", "25", "41", "530", "6", "928"]
+    },
+    {
+      "id": "fenS",
+      "schematicId": "fenton-parkway",
+      "name": "Fenton Parkway",
+      "lat": 32.77829392,
+      "lon": -117.12716187,
+      "lines": ["530"],
+      "platformIds": ["75054", "75055"],
+      "departureRouteIds": ["530"]
+    },
+    {
+      "id": "gasS",
+      "schematicId": "gaslamp-quarter",
+      "name": "Gaslamp Quarter",
+      "lat": 32.70684448,
+      "lon": -117.15968093,
+      "lines": ["530"],
+      "platformIds": ["75098", "75099"],
+      "departureRouteIds": ["510", "530", "550"]
+    },
+    {
+      "id": "welS",
+      "schematicId": "gillespie-field",
+      "name": "Gillespie Field",
+      "lat": 32.82692192,
+      "lon": -116.98209886,
+      "lines": ["535"],
+      "platformIds": ["75022", "75023"],
+      "departureRouteIds": ["535"]
+    },
+    {
+      "id": "grantville",
+      "schematicId": "grantville",
+      "name": "Grantville",
+      "lat": 32.78049112,
+      "lon": -117.09749294,
+      "lines": ["530"],
+      "platformIds": ["75060", "75061", "99015", "99580", "99581", "99582"],
+      "departureRouteIds": ["13", "14", "18", "530"]
+    },
+    {
+      "id": "grossmont",
+      "schematicId": "grossmont",
+      "name": "Grossmont",
+      "lat": 32.78181594,
+      "lon": -117.01106192,
+      "lines": ["520", "530"],
+      "platformIds": ["75030", "75031", "94053", "94055"],
+      "departureRouteIds": ["520", "530", "852", "854"]
+    },
+    {
+      "id": "h-street",
+      "schematicId": "h-street",
+      "name": "H Street",
+      "lat": 32.63007394,
+      "lon": -117.09558911,
+      "lines": ["510"],
+      "platformIds": ["70039", "70041", "70042", "75010", "75011"],
+      "departureRouteIds": ["510", "701", "709"]
+    },
+    {
+      "id": "harS",
+      "schematicId": "harborside",
+      "name": "Harborside",
+      "lat": 32.69126696,
+      "lon": -117.13280415,
+      "lines": ["510"],
+      "platformIds": ["75104", "75105"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "hazS",
+      "schematicId": "hazard-center",
+      "name": "Hazard Center",
+      "lat": 32.77024996,
+      "lon": -117.15830309,
+      "lines": ["530"],
+      "platformIds": ["75048", "75049"],
+      "departureRouteIds": ["530"]
+    },
+    {
+      "id": "iris-avenue",
+      "schematicId": "iris-avenue",
+      "name": "Iris Avenue",
+      "lat": 32.56965611,
+      "lon": -117.06710507,
+      "lines": ["510"],
+      "platformIds": [
+        "70025",
+        "75004",
+        "75005",
+        "89028",
+        "89029",
+        "91011",
+        "91012",
+        "91013",
+        "91015",
+        "91016",
+        "91017",
+        "91018",
+        "91019",
+        "91021"
+      ],
+      "departureRouteIds": [
+        "227",
+        "510",
+        "901",
+        "905",
+        "906",
+        "907",
+        "910",
+        "929",
+        "932",
+        "933",
+        "934"
+      ]
+    },
+    {
+      "id": "lamS",
+      "schematicId": "la-mesa-blvd",
+      "name": "La Mesa Blvd",
+      "lat": 32.76501905,
+      "lon": -117.0205519,
+      "lines": ["520"],
+      "platformIds": ["75034", "75035"],
+      "departureRouteIds": ["520"]
+    },
+    {
+      "id": "broS",
+      "schematicId": "lemon-grove-depot",
+      "name": "Lemon Grove Depot",
+      "lat": 32.74338603,
+      "lon": -117.03073112,
+      "lines": ["520"],
+      "platformIds": ["75038", "75039"],
+      "departureRouteIds": ["520"]
+    },
+    {
+      "id": "masS",
+      "schematicId": "massachusetts-avenue",
+      "name": "Massachusetts Avenue",
+      "lat": 32.72352489,
+      "lon": -117.03958489,
+      "lines": ["520"],
+      "platformIds": ["75040", "75041"],
+      "departureRouteIds": ["520"]
+    },
+    {
+      "id": "midS",
+      "schematicId": "middletown",
+      "name": "Middletown",
+      "lat": 32.733609,
+      "lon": -117.17483104,
+      "lines": ["510", "530"],
+      "platformIds": ["75078", "75079"],
+      "departureRouteIds": ["510", "530"]
+    },
+    {
+      "id": "msdS",
+      "schematicId": "mission-san-diego",
+      "name": "Mission San Diego",
+      "lat": 32.78092701,
+      "lon": -117.11107808,
+      "lines": ["530"],
+      "platformIds": ["75058", "75059"],
+      "departureRouteIds": ["530"]
+    },
+    {
+      "id": "mivS",
+      "schematicId": "mission-valley-center",
+      "name": "Mission Valley Center",
+      "lat": 32.77109601,
+      "lon": -117.15000394,
+      "lines": ["530"],
+      "platformIds": ["75050", "75051"],
+      "departureRouteIds": ["530"]
+    },
+    {
+      "id": "morS",
+      "schematicId": "morena-linda-vista",
+      "name": "Morena/Linda Vista",
+      "lat": 32.76356109,
+      "lon": -117.19670997,
+      "lines": ["530"],
+      "platformIds": ["75044", "75045"],
+      "departureRouteIds": ["530"]
+    },
+    {
+      "id": "nobS",
+      "schematicId": "nobel-drive",
+      "name": "Nobel Drive",
+      "lat": 32.86690404,
+      "lon": -117.23042992,
+      "lines": ["510"],
+      "platformIds": ["77776", "77778"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "old-town",
+      "schematicId": "old-town",
+      "name": "Old Town",
+      "lat": 32.75473489,
+      "lon": -117.19958906,
+      "lines": ["510", "530"],
+      "platformIds": [
+        "75042",
+        "75043",
+        "89009",
+        "94019",
+        "94020",
+        "94024",
+        "94025",
+        "94027",
+        "94028",
+        "94030",
+        "94031",
+        "94034",
+        "96034"
+      ],
+      "departureRouteIds": [
+        "10",
+        "105",
+        "28",
+        "30",
+        "35",
+        "44",
+        "510",
+        "530",
+        "8",
+        "83",
+        "84",
+        "88",
+        "9"
+      ]
+    },
+    {
+      "id": "pacS",
+      "schematicId": "pacific-fleet",
+      "name": "Pacific Fleet",
+      "lat": 32.68600505,
+      "lon": -117.12472886,
+      "lines": ["510"],
+      "platformIds": ["75106", "75107"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "plmS",
+      "schematicId": "palm-avenue",
+      "name": "Palm Avenue",
+      "lat": 32.5846141,
+      "lon": -117.08379909,
+      "lines": ["510"],
+      "platformIds": ["75006", "75007"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "palomar-street",
+      "schematicId": "palomar-street",
+      "name": "Palomar Street",
+      "lat": 32.60315102,
+      "lon": -117.08508894,
+      "lines": ["510"],
+      "platformIds": ["75008", "75009", "91001", "91003", "96004"],
+      "departureRouteIds": ["510", "701", "704", "712", "910"]
+    },
+    {
+      "id": "park-and-market",
+      "schematicId": "park-and-market",
+      "name": "Park & Market",
+      "lat": 32.71153707,
+      "lon": -117.15399283,
+      "lines": ["510", "520"],
+      "platformIds": ["10108", "10858", "75092", "75093"],
+      "departureRouteIds": ["3", "5", "510", "520", "550"]
+    },
+    {
+      "id": "rioS",
+      "schematicId": "rio-vista",
+      "name": "Rio Vista",
+      "lat": 32.77365197,
+      "lon": -117.1418101,
+      "lines": ["530"],
+      "platformIds": ["75052", "75053"],
+      "departureRouteIds": ["530"]
+    },
+    {
+      "id": "san-ysidro",
+      "schematicId": "san-ysidro",
+      "name": "San Ysidro",
+      "lat": 32.54445997,
+      "lon": -117.02948196,
+      "lines": ["510"],
+      "platformIds": ["64001", "75000", "99347"],
+      "departureRouteIds": ["510", "906", "907", "910"]
+    },
+    {
+      "id": "sfdS",
+      "schematicId": "santa-fe-depot",
+      "name": "Santa Fe Depot",
+      "lat": 32.71763712,
+      "lon": -117.16982811,
+      "lines": ["510", "530"],
+      "platformIds": ["75082", "75083"],
+      "departureRouteIds": ["510", "530"]
+    },
+    {
+      "id": "santee",
+      "schematicId": "santee",
+      "name": "Santee",
+      "lat": 32.8417071,
+      "lon": -116.98098299,
+      "lines": ["535"],
+      "platformIds": ["75020", "91091", "91092", "96006"],
+      "departureRouteIds": ["535", "832", "833", "834"]
+    },
+    {
+      "id": "sdsu",
+      "schematicId": "sdsu",
+      "name": "SDSU",
+      "lat": 32.77327008,
+      "lon": -117.07059614,
+      "lines": ["530"],
+      "platformIds": ["75062", "75063", "99017", "99094", "99095", "99096"],
+      "departureRouteIds": ["11", "14", "215", "530", "856", "936", "955"]
+    },
+    {
+      "id": "seaS",
+      "schematicId": "seaport-village",
+      "name": "Seaport Village",
+      "lat": 32.71192306,
+      "lon": -117.16859712,
+      "lines": ["530"],
+      "platformIds": ["75094", "75095"],
+      "departureRouteIds": ["510", "530", "550"]
+    },
+    {
+      "id": "spring-street",
+      "schematicId": "spring-street",
+      "name": "Spring Street",
+      "lat": 32.75685196,
+      "lon": -117.01745805,
+      "lines": ["520"],
+      "platformIds": ["70031", "70032", "75036", "75037"],
+      "departureRouteIds": ["520", "851", "855"]
+    },
+    {
+      "id": "quaS",
+      "schematicId": "stadium",
+      "name": "Stadium",
+      "lat": 32.78096232,
+      "lon": -117.11909764,
+      "lines": ["530"],
+      "platformIds": ["75056", "75057"],
+      "departureRouteIds": ["530"]
+    },
+    {
+      "id": "tecS",
+      "schematicId": "tecolote-road",
+      "name": "Tecolote Road",
+      "lat": 32.76985468,
+      "lon": -117.20508997,
+      "lines": ["510"],
+      "platformIds": ["77770", "77771"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "ucsd-central-campus",
+      "schematicId": "ucsd-central-campus",
+      "name": "UCSD Central Campus",
+      "lat": 32.8783531,
+      "lon": -117.2318425,
+      "lines": ["510"],
+      "platformIds": ["77781", "77782", "88986"],
+      "departureRouteIds": ["510", "985"]
+    },
+    {
+      "id": "avlS",
+      "schematicId": "ucsd-health-east",
+      "name": "UCSD Health East",
+      "lat": 32.77736594,
+      "lon": -117.05683205,
+      "lines": ["530"],
+      "platformIds": ["75064", "75065"],
+      "departureRouteIds": ["530"]
+    },
+    {
+      "id": "voiS",
+      "schematicId": "ucsd-health-la-jolla",
+      "name": "UCSD Health La Jolla",
+      "lat": 32.88185154,
+      "lon": -117.22352634,
+      "lines": ["510"],
+      "platformIds": ["77783", "77784"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "utc",
+      "schematicId": "utc",
+      "name": "UTC",
+      "lat": 32.86888288,
+      "lon": -117.21275752,
+      "lines": ["510"],
+      "platformIds": [
+        "77787",
+        "95030",
+        "95031",
+        "95032",
+        "95033",
+        "95034",
+        "95037",
+        "95039",
+        "99186"
+      ],
+      "departureRouteIds": ["105", "201", "202", "204", "30", "31", "41", "510", "60", "921"]
+    },
+    {
+      "id": "vahS",
+      "schematicId": "va-medical-center",
+      "name": "VA Medical Center",
+      "lat": 32.87419577,
+      "lon": -117.22989037,
+      "lines": ["510"],
+      "platformIds": ["77779", "77780"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "wasS",
+      "schematicId": "washington-street",
+      "name": "Washington Street",
+      "lat": 32.74163494,
+      "lon": -117.18438892,
+      "lines": ["510", "530"],
+      "platformIds": ["75076", "75077"],
+      "departureRouteIds": ["510", "530"]
+    }
+  ]
+}

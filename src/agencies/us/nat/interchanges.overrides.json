@@ -1522,6 +1522,22 @@
           "feedStopIds": ["29187"]
         }
       ]
+    },
+    {
+      "id": "amtrak-san-diego-mts-santa-fe-depot",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationId": "san-diego", "stationName": "San Diego" },
+        {
+          "agencyId": "san-diego-mts",
+          "stationId": "santa-fe-depot",
+          "stationName": "Santa Fe Depot"
+        },
+        {
+          "agencyId": "san-diego-mts",
+          "stationId": "america-plaza",
+          "stationName": "America Plaza"
+        }
+      ]
     }
   ],
   "exclusions": [
