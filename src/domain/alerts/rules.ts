@@ -37,6 +37,16 @@ export interface AlertNetworkLossPattern {
   readonly denial: RegExp;
 }
 
+/** Matched against published wording in any case. */
+export interface AlertAddedServicePattern {
+  /** A sentence that says extra service runs. */
+  readonly added: RegExp;
+  /** Words in that sentence that withdraw the service, doubt it or make it a replacement. */
+  readonly unproven: RegExp;
+  /** The words that deny any more of it, removed before a loss is read; global. */
+  readonly denial: RegExp;
+}
+
 export interface AlertLanguageCatalog {
   readonly baselineRules: readonly AlertInterpretationRule[];
   readonly equipmentKeywords: Readonly<Record<string, readonly string[]>>;
@@ -52,6 +62,7 @@ export interface AlertLanguageCatalog {
   readonly stopClosurePatterns?: readonly AlertStopClosurePattern[];
   /** Matched against one lowercase, unaccented sentence, which needs both halves. */
   readonly networkLossPatterns?: readonly AlertNetworkLossPattern[];
+  readonly addedServicePatterns?: readonly AlertAddedServicePattern[];
   /** Optional operator prose patterns used to infer a directional advisory scope. */
   readonly directionalScopePatterns?: readonly AlertDirectionalScopePattern[];
   /** Lowercase, accent-free wording that tells a route badge what a notice says. */
@@ -185,6 +196,25 @@ const NETWORK_LOSS_EN: AlertNetworkLossPattern = {
   denial: DENIAL_EN,
 };
 
+// Regular service in the same phrase, or an open end, may be a loss of its own.
+const ADDED_SERVICE_EN: AlertAddedServicePattern = {
+  added:
+    /(?:\b(?:has|have|is|are|will|be)|['’]ve)\s+add(?:ed|ing)?(?:\s+[\p{L}\p{N}-]+){0,4}?\s+(?:services?|trains?|bus(?:es)?|trips?)\b|\b(?:special|extra|additional|added)(?:\s+[\p{L}\p{N}-]+){0,3}?\s+(?:services?|trains?|buses|trips?)\s+(?:(?:will|is|are|be)\s+){0,2}(?:runs?|running|departs?|departing|leaves?|leaving|operat(?:es?|ing)|provided|offered|available|added)\b/iu,
+  unproven:
+    /\b(?:no|not|never|without|cancel\p{L}*|suspen\p{L}*|shuttles?|replac\p{L}*|instead|may|might|if)\b|n['’]t\b/iu,
+  denial:
+    /\bno\s+(?:additional|extra|added)(?:\s+(?!(?:or|and|nor|regular|scheduled|normal)\b)[\p{L}\p{N}-]+){0,3}?\s+(?:services?|trains?|bus(?:es)?|trips?)\b(?!\s+(?:services?|trains?|bus(?:es)?|trips?)\b)(?!\s*,?\s*(?:(?:or|and|nor)\b|&|\/))(?![^.!?;\r\n]{0,80}?\buntil\s+further\s+notice\b)/giu,
+};
+
+const ADDED_SERVICE_FR: AlertAddedServicePattern = {
+  added:
+    /(?<!\p{L})(?:avons|a|ont|été|sera|seront)\s+ajout[ée]+s?(?:\s+[\p{L}\p{N}'’-]+){0,3}?\s+(?:services?|trains?|autobus|bus|trajets?|départs?)(?!\p{L})|(?<!\p{L})(?:services?|trains?|autobus|bus|trajets?|départs?)(?:\s+[\p{L}\p{N}'’-]+){0,3}?\s+(?:spécia(?:l|ux)|supplémentaires?|additionnels?)\s+(?:partent|partir(?:a|ont)|circulent|circuler(?:a|ont)|roulent|rouler(?:a|ont)|ser(?:a|ont)\s+(?:offerts?|assurés?|ajoutés?|en\s+service))(?!\p{L})/iu,
+  unproven:
+    /(?<!\p{L})(?:aucune?|pas|ne|sans|annul\p{L}*|suspen\p{L}*|navettes?|remplac\p{L}*|pourrai\p{L}*|si)(?!\p{L})|(?<!\p{L})n['’]/iu,
+  denial:
+    /(?<!\p{L})(?:aucun|pas\s+de)\s+(?:services?|trains?|autobus|bus|trajets?|départs?)(?:\s+(?:de\s+|d['’])(?:trains?|autobus|bus|transport))?\s+(?:supplémentaires?|additionnels?|ajoutés?)(?!\p{L})(?!\s*,?\s*(?:ni|ou|et)(?!\p{L}))(?![^.!?;\r\n]{0,80}?(?<!\p{L})(?:nouvel\s+(?:ordre|avis)|avis\s+contraire)(?!\p{L}))/giu,
+};
+
 const NETWORK_LOSS_FR: AlertNetworkLossPattern = {
   subject:
     /\b(?:tous les|toutes les)(?:\s+[\p{L}'’-]+){0,3}?\s+(?:circuits?|lignes?|parcours|trajets?|services?|autobus|bus|trains?|voyages?|departs?)\b|\b(?:ensemble|totalite) (?:du|des|de la) (?:reseau|service|circuits|lignes)\b|\btout le (?:reseau|service)\b|\bservices? de transport\b/u,
@@ -244,6 +274,7 @@ export function alertEffectName(effect: string | number | undefined): string | u
 export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatalog>> = {
   en: {
     networkLossPatterns: [NETWORK_LOSS_EN],
+    addedServicePatterns: [ADDED_SERVICE_EN],
     baselineRules: [
       {
         priority: 250,
@@ -381,6 +412,7 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
   },
   fr: {
     networkLossPatterns: [NETWORK_LOSS_FR],
+    addedServicePatterns: [ADDED_SERVICE_FR],
     baselineRules: [
       {
         priority: 250,

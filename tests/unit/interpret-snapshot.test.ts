@@ -201,6 +201,64 @@ describe("structured effect outranks prose", () => {
   });
 });
 
+describe("denials of more service", () => {
+  const read = (description: string) => {
+    const [alert] = interpretSnapshot(
+      feed([
+        {
+          id: "extra",
+          title: "Holiday service",
+          description,
+          routeIds: ["5"],
+          startsAt: NOW - 1_000,
+          updatedAt: NOW,
+        },
+      ]),
+      { agencyId: "sample", now: NOW, manifest: defaultManifest as unknown as AgencyManifest },
+    ).alerts;
+    return alert?.severity;
+  };
+
+  it("reads one as a loss unless the notice adds service", () => {
+    const added = "Nous avons ajouté un service de train spécial.";
+    expect({
+      besideAdded: read(`${added} Il n’y aura aucun service de train supplémentaire.`),
+      alone: read("Aucun service supplémentaire."),
+      openEnded: read(`${added} Aucun service supplémentaire jusqu’à nouvel ordre.`),
+      withRegular: read(`${added} Aucun service supplémentaire ni régulier.`),
+      withLoss: read(`${added} Aucun service, et aucun autobus supplémentaire.`),
+      besideReplacement: read(
+        "Nous avons ajouté des navettes en bus. Aucun service supplémentaire.",
+      ),
+    }).toEqual({
+      besideAdded: "normal",
+      alone: "severe",
+      openEnded: "severe",
+      withRegular: "severe",
+      withLoss: "severe",
+      besideReplacement: "severe",
+    });
+  });
+
+  it("keeps an English one on the stops it names", () => {
+    const [alert] = interpretSnapshot(
+      feed([
+        {
+          id: "extra",
+          title: "Holiday service",
+          description:
+            "Extra trains will run tonight. There will be no additional service on all lines.",
+          affectedStations: ["north"],
+          startsAt: NOW - 1_000,
+          updatedAt: NOW,
+        },
+      ]),
+      { agencyId: "sample", now: NOW, manifest: defaultManifest as unknown as AgencyManifest },
+    ).alerts;
+    expect(alert?.scope).toBe("station");
+  });
+});
+
 describe("French operator wording", () => {
   it("classifies explicit French service suspensions and resolves entre/et spans", () => {
     const snapshot = interpretSnapshot(
