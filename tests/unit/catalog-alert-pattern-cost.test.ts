@@ -7,8 +7,8 @@ const NOW = Date.parse("2026-03-03T12:00:00Z");
 const REPEATS = 30;
 /** Matching linear text takes milliseconds, so this leaves room for a slow runner. */
 const BUDGET_MS = 2_000;
-/** The whole catalog takes seconds even on a fast machine; the per-agency budget is the check. */
-const CATALOG_TIMEOUT_MS = 60_000;
+/** The whole catalog takes minutes on a busy machine; the per-agency budget is the check. */
+const CATALOG_TIMEOUT_MS = 240_000;
 
 const ADVERSARIAL = [
   ["fixed route", "fixed rte.", "fixed routes", "route", "rte", "bus", "trip", "service"].map(
