@@ -24,6 +24,7 @@ import { selectSeededTrips } from "./seededTripScope";
 import {
   decodeMappedStationDepartures,
   fetchAddedDepartures,
+  EmptyBoardError,
   fetchMappedStationDepartures,
   fetchMappedStopDepartures,
 } from "./mappedStationDepartures";
@@ -1561,9 +1562,16 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     const results = await settleWithConcurrency(requests, STATION_DEPARTURES_CONCURRENCY);
     const byStop = new Map<string, ArrivalPrediction[]>();
     const readStopIds = new Set(requestStopIds);
+    // A sibling stop that lists buses proves the service is up, so an empty board is a quiet stop.
+    const isAnswering = results.some((result) => result?.status === "fulfilled");
+    const quietStopIds: string[] = [];
     let failedRequests = 0;
     for (const [index, result] of results.entries()) {
       if (result?.status === "rejected") {
+        if (isAnswering && result.reason instanceof EmptyBoardError) {
+          quietStopIds.push(requestStopIds[index]!);
+          continue;
+        }
         failedRequests += 1;
         readStopIds.delete(requestStopIds[index]!);
         continue;
@@ -1572,6 +1580,14 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       const values = byStop.get(result.value.stopId) ?? [];
       values.push(...result.value.predictions);
       byStop.set(result.value.stopId, values);
+    }
+    // The publisher answers alike for a stop it renumbered, so the log is how one is found.
+    if (quietStopIds.length > 0) {
+      logger.info(`${opts.agencyId} stop boards are empty beside others that list buses`, {
+        agencyId: opts.agencyId,
+        stationId: station.id,
+        stopIds: quietStopIds,
+      });
     }
     if (failedRequests > 0) {
       logger.warn(`${opts.agencyId} station departures are partial`, {

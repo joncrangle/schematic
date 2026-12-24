@@ -2586,13 +2586,6 @@
               "lineId": "977",
               "routeId": "57",
               "direction": 2
-            },
-            {
-              "logicalStopId": "15322",
-              "physicalStopId": "19004",
-              "lineId": "991",
-              "routeId": "904",
-              "direction": 1
             }
           ],
           "226": [
@@ -12270,13 +12263,6 @@
               "lineId": "949",
               "routeId": "17",
               "direction": 2
-            },
-            {
-              "logicalStopId": "14877",
-              "physicalStopId": "19724",
-              "lineId": "966",
-              "routeId": "401",
-              "direction": 2
             }
           ],
           "976": [
@@ -14693,15 +14679,6 @@
               "direction": 2
             }
           ],
-          "1324": [
-            {
-              "logicalStopId": "14963",
-              "physicalStopId": "18451",
-              "lineId": "987",
-              "routeId": "7",
-              "direction": 2
-            }
-          ],
           "1326": [
             {
               "logicalStopId": "14964",
@@ -15178,13 +15155,6 @@
               "physicalStopId": "18478",
               "lineId": "951",
               "routeId": "19",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "14976",
-              "physicalStopId": "18478",
-              "lineId": "995",
-              "routeId": "913",
               "direction": 2
             }
           ],
@@ -17522,13 +17492,6 @@
               "lineId": "986",
               "routeId": "608",
               "direction": 2
-            },
-            {
-              "logicalStopId": "15593",
-              "physicalStopId": "18629",
-              "lineId": "999",
-              "routeId": "X800",
-              "direction": 1
             }
           ],
           "1632": [
@@ -18623,15 +18586,6 @@
               "direction": 1
             }
           ],
-          "1740": [
-            {
-              "logicalStopId": "15052",
-              "physicalStopId": "18734",
-              "lineId": "959",
-              "routeId": "26",
-              "direction": 2
-            }
-          ],
           "1741": [
             {
               "logicalStopId": "15627",
@@ -18996,62 +18950,6 @@
               "lineId": "947",
               "routeId": "15",
               "direction": 1
-            },
-            {
-              "logicalStopId": "14997",
-              "physicalStopId": "18765",
-              "lineId": "979",
-              "routeId": "601",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "14997",
-              "physicalStopId": "18765",
-              "lineId": "980",
-              "routeId": "602",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "14997",
-              "physicalStopId": "18765",
-              "lineId": "981",
-              "routeId": "603",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "14997",
-              "physicalStopId": "18765",
-              "lineId": "982",
-              "routeId": "604",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "14997",
-              "physicalStopId": "18765",
-              "lineId": "983",
-              "routeId": "605",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "14997",
-              "physicalStopId": "18765",
-              "lineId": "984",
-              "routeId": "606",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "14997",
-              "physicalStopId": "18765",
-              "lineId": "985",
-              "routeId": "607",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "14997",
-              "physicalStopId": "18765",
-              "lineId": "986",
-              "routeId": "608",
-              "direction": 2
             }
           ],
           "1779": [
@@ -20714,13 +20612,6 @@
             {
               "logicalStopId": "15588",
               "physicalStopId": "18905",
-              "lineId": "986",
-              "routeId": "608",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "15588",
-              "physicalStopId": "18905",
               "lineId": "991",
               "routeId": "904",
               "direction": 1
@@ -21250,15 +21141,6 @@
               "physicalStopId": "18936",
               "lineId": "997",
               "routeId": "918",
-              "direction": 2
-            }
-          ],
-          "2147": [
-            {
-              "logicalStopId": "15570",
-              "physicalStopId": "18937",
-              "lineId": "950",
-              "routeId": "18",
               "direction": 2
             }
           ],
@@ -22195,23 +22077,9 @@
             {
               "logicalStopId": "15322",
               "physicalStopId": "19019",
-              "lineId": "963",
-              "routeId": "3",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "15322",
-              "physicalStopId": "19019",
               "lineId": "958",
               "routeId": "25",
               "direction": 2
-            },
-            {
-              "logicalStopId": "15322",
-              "physicalStopId": "19019",
-              "lineId": "976",
-              "routeId": "55",
-              "direction": 1
             },
             {
               "logicalStopId": "15322",
@@ -22546,13 +22414,6 @@
               "lineId": "971",
               "routeId": "454",
               "direction": 2
-            },
-            {
-              "logicalStopId": "16624",
-              "physicalStopId": "19033",
-              "lineId": "982",
-              "routeId": "604",
-              "direction": 1
             },
             {
               "logicalStopId": "16624",
@@ -24678,113 +24539,6 @@
               "direction": 2
             }
           ],
-          "6000": [
-            {
-              "logicalStopId": "15269",
-              "physicalStopId": "19463",
-              "lineId": "952",
-              "routeId": "2",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "15269",
-              "physicalStopId": "19463",
-              "lineId": "972",
-              "routeId": "5",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "15269",
-              "physicalStopId": "19463",
-              "lineId": "944",
-              "routeId": "12",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "15269",
-              "physicalStopId": "19463",
-              "lineId": "946",
-              "routeId": "14",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "15269",
-              "physicalStopId": "19463",
-              "lineId": "949",
-              "routeId": "17",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "15269",
-              "physicalStopId": "19463",
-              "lineId": "951",
-              "routeId": "19",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "15269",
-              "physicalStopId": "19463",
-              "lineId": "953",
-              "routeId": "20",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "15269",
-              "physicalStopId": "19463",
-              "lineId": "974",
-              "routeId": "51",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "15269",
-              "physicalStopId": "19463",
-              "lineId": "980",
-              "routeId": "602",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "15269",
-              "physicalStopId": "19463",
-              "lineId": "990",
-              "routeId": "903",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "15269",
-              "physicalStopId": "19463",
-              "lineId": "991",
-              "routeId": "904",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "15269",
-              "physicalStopId": "19463",
-              "lineId": "993",
-              "routeId": "908",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "15269",
-              "physicalStopId": "19463",
-              "lineId": "994",
-              "routeId": "912",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "15269",
-              "physicalStopId": "19463",
-              "lineId": "996",
-              "routeId": "917",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "15269",
-              "physicalStopId": "19463",
-              "lineId": "998",
-              "routeId": "919",
-              "direction": 1
-            }
-          ],
           "6001": [
             {
               "logicalStopId": "15269",
@@ -24991,106 +24745,6 @@
               "direction": 1
             }
           ],
-          "7000": [
-            {
-              "logicalStopId": "15275",
-              "physicalStopId": "19532",
-              "lineId": "978",
-              "routeId": "6",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "15275",
-              "physicalStopId": "19532",
-              "lineId": "988",
-              "routeId": "8",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "15275",
-              "physicalStopId": "19532",
-              "lineId": "989",
-              "routeId": "9",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "15275",
-              "physicalStopId": "19532",
-              "lineId": "945",
-              "routeId": "13",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "15275",
-              "physicalStopId": "19532",
-              "lineId": "946",
-              "routeId": "14",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "15275",
-              "physicalStopId": "19532",
-              "lineId": "947",
-              "routeId": "15",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "15275",
-              "physicalStopId": "19532",
-              "lineId": "948",
-              "routeId": "16",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "15275",
-              "physicalStopId": "19532",
-              "lineId": "950",
-              "routeId": "18",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "15275",
-              "physicalStopId": "19532",
-              "lineId": "957",
-              "routeId": "24",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "15275",
-              "physicalStopId": "19532",
-              "lineId": "960",
-              "routeId": "27",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "15275",
-              "physicalStopId": "19532",
-              "lineId": "962",
-              "routeId": "29",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "15275",
-              "physicalStopId": "19532",
-              "lineId": "970",
-              "routeId": "453",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "15275",
-              "physicalStopId": "19532",
-              "lineId": "979",
-              "routeId": "601",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "15275",
-              "physicalStopId": "19532",
-              "lineId": "997",
-              "routeId": "918",
-              "direction": 1
-            }
-          ],
           "7001": [
             {
               "logicalStopId": "15275",
@@ -25206,92 +24860,6 @@
               "lineId": "970",
               "routeId": "453",
               "direction": 1
-            }
-          ],
-          "8000": [
-            {
-              "logicalStopId": "16618",
-              "physicalStopId": "19601",
-              "lineId": "942",
-              "routeId": "1",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "16618",
-              "physicalStopId": "19601",
-              "lineId": "963",
-              "routeId": "3",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "16618",
-              "physicalStopId": "19601",
-              "lineId": "965",
-              "routeId": "4",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "16618",
-              "physicalStopId": "19601",
-              "lineId": "944",
-              "routeId": "12",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "16618",
-              "physicalStopId": "19601",
-              "lineId": "959",
-              "routeId": "26",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "16618",
-              "physicalStopId": "19601",
-              "lineId": "964",
-              "routeId": "36",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "16618",
-              "physicalStopId": "19601",
-              "lineId": "973",
-              "routeId": "50",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "16618",
-              "physicalStopId": "19601",
-              "lineId": "977",
-              "routeId": "57",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "16618",
-              "physicalStopId": "19601",
-              "lineId": "967",
-              "routeId": "411",
-              "direction": 2
-            },
-            {
-              "logicalStopId": "16618",
-              "physicalStopId": "19601",
-              "lineId": "981",
-              "routeId": "603",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "16618",
-              "physicalStopId": "19601",
-              "lineId": "992",
-              "routeId": "907",
-              "direction": 1
-            },
-            {
-              "logicalStopId": "16618",
-              "physicalStopId": "19601",
-              "lineId": "994",
-              "routeId": "912",
-              "direction": 2
             }
           ],
           "8001": [

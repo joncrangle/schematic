@@ -1500,8 +1500,9 @@ A GET `station_departures` URL can substitute `{date}` as `yyyyMMdd` in
 `dateTimezone`. `requestStopIdPattern` extracts the request ID from the first
 capture group while keeping the seeded stop ID on returned predictions. Where it matches some of a
 station's platforms, only those are asked for, so a rail board leaves out the station's bus bays.
-`emptyBoardIsError` rejects an empty root array when that response means an
-unknown stop rather than a quiet board.
+Set `emptyBoardIsError` where an empty root array can mean an unknown stop as well as a quiet
+one. A station whose boards are all empty then counts as a failed read. When another of its stops
+lists buses, the empty ones are taken as quiet and logged, so a renumbered stop can be found.
 
 `responseMapping.timeFormat: "local-time"` reads `HH:mm:ss` in `timeZone`,
 including extended hours through `47:59:59`. It places the clock in the window
@@ -1552,8 +1553,9 @@ A `cityway` feed declares its API origin in `url`, the operator's schedules
 page in `riderPageUrl`, `networkId`, `timeZone`, and a seed-generated `stopMap`.
 The seeder walks the line/direction roster and joins public stop codes and
 boarding coordinates to GTFS stops. Nearby duplicate GTFS records for one code
-share the vendor boarding identity. Runtime queries use that index, never a
-network-wide roster crawl.
+share the vendor boarding identity. It leaves out a stop and route where every trip on the
+calendar ends, as each board costs a request; anything the static feed can't settle stays.
+Runtime queries use that index, never a network-wide roster crawl.
 
 The adapter discovers the public `apikey` from the rider iframe and caches it
 for an hour. Boards are requested by logical stop, line and direction, because
