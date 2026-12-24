@@ -299,6 +299,7 @@ export const es: Record<TranslationKey, TranslationEntry> = {
   Montana: "Montana",
   Wyoming: "Wyoming",
   "West Virginia": "Virginia Occidental",
+  Mississippi: "Misisipi",
   Tennessee: "Tennessee",
   Virginia: "Virginia",
   Vermont: "Vermont",
@@ -315,6 +316,7 @@ export const es: Record<TranslationKey, TranslationEntry> = {
   Oregon: "Oregón",
   Arizona: "Arizona",
   Alaska: "Alaska",
+  Alabama: "Alabama",
   Hawaii: "Hawái",
   Idaho: "Idaho",
   Washington: "Washington",
@@ -596,6 +598,9 @@ export const es: Record<TranslationKey, TranslationEntry> = {
   " ({{note}})": " ({{note}})",
   "Only tracked departures appear. Check the operator's timetable for scheduled service.":
     "Solo aparecen las salidas con seguimiento en vivo. Consulte el horario del operador para conocer el servicio programado.",
+  "Dashed times are scheduled, not tracked.":
+    "Las horas con borde punteado son del horario, sin seguimiento en vivo.",
+  Scheduled: "Programado",
   "Live departures unavailable": "Salidas en vivo no disponibles",
   "No live predictions available": "No hay predicciones en vivo disponibles",
   "No active departures": "No hay salidas activas",
