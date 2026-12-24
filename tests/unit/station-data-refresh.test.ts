@@ -12,6 +12,7 @@ import {
   createStationDataRefresher,
   mergeInterchangeChanges,
   PLAN_FILE,
+  readStationDataPlan,
   STATION_DATA_CATALOG,
   STATION_DATA_MAX_WRITES,
   type StationDataStore,
@@ -262,6 +263,77 @@ describe("createStationDataRefresher", () => {
     });
     expect(refresher.due?.(provider, Date.parse("2026-12-20T07:30:00Z"))).toBe(false);
     expect(refresher.due?.(provider, Date.parse("2026-12-20T08:30:00Z"))).toBe("pending");
+  });
+
+  it("queues only the D1 write when main already holds the feed", async () => {
+    commit(await sourceHash(), "20270102");
+    const before = catalogEntry();
+    const refresher = refresherFor({ estimateWrites: () => 5 });
+
+    const decision = await prepare("2026-12-21T12:00:00Z", {}, refresher);
+
+    if (decision.status !== "apply") throw new Error(decision.status);
+    expect(await decision.apply()).toBe(false);
+    decision.record();
+    expect(catalogEntry()).toEqual(before);
+    expect(readStationDataPlan(join(root, "work"))).toMatchObject([
+      { agencyId: "feed-applied", estimatedWrites: 5 },
+    ]);
+  });
+
+  it("finds a D1 behind main, and feeds republished since the nightly run", async () => {
+    const morning = "2026-12-21T07:00:00Z";
+    const dueAt = async (now: string, applied: string, server: typeof fetch) => {
+      commit("committed");
+      const refresher = refresherFor(
+        { readFeedHashes: async () => new Map([["feed-applied", applied]]) },
+        { fetch: server },
+      );
+      await refresher.findDue?.([provider], Date.parse(now));
+      return refresher.due?.(provider, Date.parse(now));
+    };
+    const dated = (date?: string) =>
+      vi.fn(async (_url: unknown, init?: RequestInit) =>
+        // BC Transit's servers refuse HEAD.
+        init?.method === "HEAD"
+          ? new Response(null, { status: 405 })
+          : new Response("zip", date ? { headers: { "last-modified": date } } : {}),
+      ) as unknown as typeof fetch;
+    const republished = "Mon, 21 Dec 2026 06:00:10 GMT";
+
+    expect(await dueAt(morning, "older", dated())).toBe("behind");
+    expect(await dueAt(morning, "committed", dated(republished))).toBe("republished");
+    expect(await dueAt(morning, "committed", dated("Mon, 21 Dec 2026 03:01:07 GMT"))).toBe(false);
+    expect(await dueAt(morning, "committed", dated())).toBe(false);
+    expect(await dueAt("2026-12-21T10:00:00Z", "committed", dated())).toBe("republished");
+  });
+
+  it("leaves a republished feed that changes no rows, or is not yet in effect, to the nightly run", async () => {
+    commit("applied");
+    const before = catalogEntry();
+    const morning = async (now: string, store: Partial<StationDataStore> = {}) => {
+      const archives = [Buffer.from(archive)];
+      return refresherFor(store).prepare({
+        provider,
+        config,
+        archives,
+        topology: await projectGtfsTopology(archives, config),
+        sourceHash: await sourceHash(),
+        now: Date.parse(now),
+        republished: true,
+      });
+    };
+    const topology = await projectGtfsTopology([Buffer.from(archive)], config);
+    const stored = async (table: string) =>
+      ((topology as unknown as Record<string, SeedRow[]>)[table] ?? []).map((row) => ({
+        ...row,
+        agency_id: config.id,
+      }));
+
+    expect((await morning("2026-12-19T12:00:00Z")).status).toBe("pending");
+    expect((await morning("2026-12-21T12:00:00Z", { readTable: stored })).status).toBe("current");
+    expect(catalogEntry()).toEqual(before);
+    expect((await morning("2026-12-21T12:00:00Z")).status).toBe("apply");
   });
 
   it("refuses to bootstrap an agency D1 has never stored", async () => {

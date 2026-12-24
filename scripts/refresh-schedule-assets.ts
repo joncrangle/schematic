@@ -12,7 +12,8 @@
  * run's D1 write budget, and a SQLite projection is left in --station-data for
  * scripts/apply-station-data.ts to write to D1 after the commit reaches main.
  * --station-data-only refreshes only agencies whose recorded pending feed has
- * taken effect. --seed-missing also seeds registered agencies D1 has never stored.
+ * taken effect, that D1 holds behind main, or whose feed was republished since
+ * the nightly run. --seed-missing also seeds registered agencies D1 has never stored.
  *
  * Usage:
  *   bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--seed-missing] [--d1-budget=<writes>] [--d1-daily-cap=<writes>]]
@@ -207,6 +208,16 @@ export async function refreshScheduleAssets(
     ? []
     : options.providers.filter(appliesStationDataOnRefresh).map((p) => p.manifest.id);
 
+  await options.stationData?.start?.();
+  if (options.stationDataOnly)
+    await options.stationData?.findDue?.(
+      options.providers.filter(
+        (provider) =>
+          owned(provider) &&
+          (!options.agencyIds || options.agencyIds.includes(provider.manifest.id)),
+      ),
+      now,
+    );
   const selected = options.providers.filter((provider) => {
     const { id } = provider.manifest;
     if (options.agencyIds && !options.agencyIds.includes(id)) return false;
@@ -219,7 +230,6 @@ export async function refreshScheduleAssets(
     const needs = alertIdentityNeeds(provider);
     return needs.scope || needs.trips || readsSchedules(id) || owned(provider);
   });
-  await options.stationData?.start?.();
   const lastDates = new Map<string, string>();
   const pending = new Map<string, string>();
   const deferred = new Map<string, string>();
@@ -236,6 +246,8 @@ export async function refreshScheduleAssets(
   // Tolerated only for a while: a feed with no calendar would otherwise warn forever.
   const holdBackPublisher = (provider: AgencyProvider, why: string) => {
     const { id } = provider.manifest;
+    // The nightly run keeps the count; a morning re-read must not commit one.
+    if (due.get(id) === "republished") return holdBack(id, why, true);
     const days = owned(provider) ? (options.stationData?.feedFailed?.(id, now) ?? 0) : 0;
     if (days < STATION_DATA_FEED_FAILURE_DAYS) return holdBack(id, why, true);
     holdBack(id, `${why}; unreadable for ${days} days`);
@@ -263,6 +275,8 @@ export async function refreshScheduleAssets(
   const ordered = [
     ...queued("pending"),
     ...queued("waiting"),
+    ...queued("behind"),
+    ...queued("republished"),
     ...rest.slice(offset),
     ...rest.slice(0, offset),
   ];
@@ -285,15 +299,16 @@ export async function refreshScheduleAssets(
   const refreshAgency = async (provider: AgencyProvider, previous: Promise<void>) => {
     const config = deriveAgencySeedConfig(provider);
     const needs = alertIdentityNeeds(provider);
+    const republished = due.get(config.id) === "republished";
     const late = () => options.deadline !== undefined && Date.now() > options.deadline;
     // Runs in this agency's turn, since it records into the station data catalog.
     const pastDeadline = () => {
       heldBack.set(config.id, {
         why: "the run reached its deadline before this agency; the next run takes it first",
         publisher: false,
-        late: { urgent: !!due.get(config.id) },
+        late: { urgent: !!due.get(config.id) && !republished },
       });
-      if (owned(provider)) options.stationData?.notReached?.(config.id, now);
+      if (owned(provider) && !republished) options.stationData?.notReached?.(config.id, now);
     };
     // An agency named on the command line is read whatever its cadence.
     const nextRead =
@@ -326,6 +341,7 @@ export async function refreshScheduleAssets(
       let parsed;
       try {
         const sourceHash = await hashGtfsArchives(buffers, config);
+        if (republished && (await options.stationData?.holds?.(config.id, sourceHash))) return;
         const topology =
           needs.scope || needs.trips || owned(provider)
             ? await projectGtfsTopology(buffers, config)
@@ -360,7 +376,7 @@ export async function refreshScheduleAssets(
         return holdBack(config.id, `route IDs: ${reason(error)}`);
       }
       const feedRead = () => {
-        if (owned(provider)) options.stationData?.feedRead?.(config.id);
+        if (owned(provider) && !republished) options.stationData?.feedRead?.(config.id);
       };
       let station: StationDataDecision | undefined;
       if (options.stationData?.owns(provider) && parsed.topology) {
@@ -372,6 +388,8 @@ export async function refreshScheduleAssets(
             topology: parsed.topology,
             sourceHash: parsed.sourceHash,
             now,
+            // Schedule packs hold times, which can change while no D1 row does.
+            republished: republished && !parsed.schedules,
           });
         } catch (error) {
           const why = `station data: ${reason(error)}`;

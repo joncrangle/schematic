@@ -89,13 +89,19 @@ export type StationDataDecision =
       readonly record: () => void;
     };
 
+export type DueKind = "pending" | "waiting" | "behind" | "republished";
+
 export interface StationDataRefresher {
   readonly owns: (provider: AgencyProvider) => boolean;
   /**
-   * Why main has this agency queued for the next run: a pending feed whose
-   * first service day has begun, which goes first, or a feed left waiting.
+   * Why this agency is due: main holds a pending feed whose first service day
+   * has begun, which goes first, or a feed left waiting; or findDue found it.
    */
-  readonly due?: (provider: AgencyProvider, now: number) => "pending" | "waiting" | false;
+  readonly due?: (provider: AgencyProvider, now: number) => DueKind | false;
+  /** Lets due() also find what main has not queued: a D1 behind main, or a feed republished since the nightly run. */
+  readonly findDue?: (providers: readonly AgencyProvider[], now: number) => Promise<void>;
+  /** True when main and D1 both already hold this feed. */
+  readonly holds?: (agencyId: string, sourceHash: string) => Promise<boolean>;
   /** Reads the day's D1 usage once and logs it, so every run shows whether the read works. */
   readonly start?: () => Promise<void>;
   /** The day (YYYY-MM-DD) a feed read on a cadence is next due, or undefined to read it now. */
@@ -115,6 +121,8 @@ export interface StationDataRefresher {
     readonly topology: GtfsTopology;
     readonly sourceHash: string;
     readonly now: number;
+    /** A morning re-read: a feed not yet in effect, or that changes no rows, is left for the nightly run. */
+    readonly republished?: boolean;
   }) => Promise<StationDataDecision>;
 }
 
@@ -231,6 +239,32 @@ const buildsArchive = (provider: AgencyProvider) =>
   (provider.staticTopology.feeds ?? []).some(
     (feed) => feed.stationTimetables || feed.zenbus || feed.passio || feed.samsaraStations,
   );
+
+/** The nightly run starts at 04:00 UTC, so a feed dated later may have missed it. */
+const NIGHTLY_START_MS = 4 * 60 * 60_000;
+
+/** From this UTC hour, runs also read the feeds whose server gives no date. */
+const UNDATED_READ_HOUR = 10;
+
+const PROBE_CONCURRENCY = 24;
+const PROBE_TIMEOUT_MS = 15_000;
+
+/** When a feed was last published by its Last-Modified header, or undefined when it can't be told. */
+export async function readFeedDate(url: string, get: typeof fetch): Promise<number | undefined> {
+  try {
+    for (const method of ["HEAD", "GET"]) {
+      const response = await get(url, { method, signal: AbortSignal.timeout(PROBE_TIMEOUT_MS) });
+      await response.body?.cancel();
+      // Some servers answer only GET, whose headers arrive before the archive does.
+      if (response.status === 405 && method === "HEAD") continue;
+      const date = Date.parse(response.headers.get("last-modified") ?? "");
+      return response.ok && Number.isFinite(date) ? date : undefined;
+    }
+  } catch {
+    // An unreachable server is the nightly run's finding.
+  }
+  return undefined;
+}
 
 const DAY_MS = 86_400_000;
 const isoDay = (now: number) => new Date(now).toISOString().slice(0, 10);
@@ -549,8 +583,9 @@ export function createStationDataRefresher(options: {
   let budget: Promise<number> | undefined;
   const peerTables = new Map<string, readonly SeedTableRows[] | null>();
 
-  /** D1's feed hash: undefined when unrecorded, null when the agency was never stored. */
-  const appliedHash = async (store: StationDataStore, agencyId: string) => {
+  const found = new Map<string, "behind" | "republished">();
+
+  const loadHashes = async (store: StationDataStore) => {
     if (appliedHashes === undefined)
       appliedHashes = store.readFeedHashes
         ? await store
@@ -564,9 +599,13 @@ export function createStationDataRefresher(options: {
               return null;
             })
         : null;
-    const hash = appliedHashes
-      ? appliedHashes.get(agencyId)
-      : (await store.readMeta(agencyId))?.feedHash;
+    return appliedHashes;
+  };
+
+  /** D1's feed hash: undefined when unrecorded, null when the agency was never stored. */
+  const appliedHash = async (store: StationDataStore, agencyId: string) => {
+    const hashes = await loadHashes(store);
+    const hash = hashes ? hashes.get(agencyId) : (await store.readMeta(agencyId))?.feedHash;
     if (hash !== undefined || (await store.hasTopology(agencyId))) return hash;
     if (!options.seedMissing)
       throw new Error("no stored topology; seed this agency manually first");
@@ -669,8 +708,52 @@ export function createStationDataRefresher(options: {
         entry.pending.effective <= currentServiceDay(now, provider.manifest.timezone)
       )
         return "pending";
-      return entry?.waiting ? "waiting" : false;
+      return entry?.waiting ? "waiting" : (found.get(provider.manifest.id) ?? false);
     },
+    findDue: async (providers, now) => {
+      const hashes = await loadHashes(options.store());
+      const entries = catalog();
+      const dayStart = Math.floor((now - NIGHTLY_START_MS) / DAY_MS) * DAY_MS;
+      const nightlyStart = dayStart + NIGHTLY_START_MS;
+      const readsUndated = new Date(now).getUTCHours() >= UNDATED_READ_HOUR;
+      const get = options.fetch ?? fetch;
+      const dates = new Map<string, Promise<number | undefined>>();
+      const dateOf = (url: string) => {
+        if (!dates.has(url)) dates.set(url, readFeedDate(url, get));
+        return dates.get(url)!;
+      };
+      const queue = providers.filter((provider) => {
+        const { id } = provider.manifest;
+        const committed = entries[id]?.feedHash;
+        const applied = hashes?.get(id);
+        // As after a skipped deploy or a failed D1 write, which nothing on main records.
+        if (committed && applied && applied !== committed) found.set(id, "behind");
+        return !found.has(id) && committed && !buildsArchive(provider);
+      });
+      const check = async (provider: AgencyProvider) => {
+        const published = await Promise.all(
+          (provider.staticTopology.feeds ?? []).map((feed) =>
+            // A key is sent only by the downloader.
+            feed.auth ? undefined : dateOf(feed.url),
+          ),
+        );
+        if (published.some((date) => (date === undefined ? readsUndated : date >= nightlyStart)))
+          found.set(provider.manifest.id, "republished");
+      };
+      let next = 0;
+      await Promise.all(
+        Array.from({ length: PROBE_CONCURRENCY }, async () => {
+          while (next < queue.length) await check(queue[next++]!);
+        }),
+      );
+      const count = (kind: string) => [...found.values()].filter((value) => value === kind).length;
+      log.log(
+        `[station-data] D1 behind main: ${count("behind")} agencies; feeds to re-read since the nightly run: ${count("republished")}`,
+      );
+    },
+    holds: async (agencyId, sourceHash) =>
+      catalog()[agencyId]?.feedHash === sourceHash &&
+      (await appliedHash(options.store(), agencyId)) === sourceHash,
     notReached: (agencyId, now) => {
       const entry = catalog()[agencyId] ?? {};
       // No feed was read, so the run count waits for one that is.
@@ -692,7 +775,7 @@ export function createStationDataRefresher(options: {
       const { failingSince: _cleared, ...rest } = entry;
       record(agencyId, rest);
     },
-    prepare: async ({ provider, config, archives, topology, sourceHash, now }) => {
+    prepare: async ({ provider, config, archives, topology, sourceHash, now, republished }) => {
       const store = options.store();
       const applied = await appliedHash(store, config.id);
       const committed = catalog()[config.id];
@@ -781,6 +864,12 @@ export function createStationDataRefresher(options: {
           throw new Error(
             `D1 is not on the committed feed and the published feed takes effect ${isoDate(window.from)}; run bun scripts/seed.ts --agency=${config.id} --db=remote`,
           );
+        if (republished)
+          return {
+            status: "pending",
+            effective: isoDate(window.from),
+            ...(committed?.lastServiceDate ? { lastServiceDate: committed.lastServiceDate } : {}),
+          };
         const estimatedWrites =
           pending?.feedHash === sourceHash && pending.estimatedWrites !== undefined
             ? pending.estimatedWrites
@@ -806,9 +895,10 @@ export function createStationDataRefresher(options: {
 
       const manifest = await compileManifest();
       const { tables, statements, estimatedWrites } = await plan();
-      // Boards list other departures every hour; only a changed network is worth a deploy.
+      // Boards list other departures every hour, and publishers re-zip the same
+      // timetable daily; only a changed network is worth a deploy.
       if (
-        buildsArchive(provider) &&
+        (buildsArchive(provider) || republished) &&
         committed?.feedHash === applied &&
         manifest === undefined &&
         !statements.some((statement) => changesNetwork(statement))
@@ -871,6 +961,9 @@ export function createStationDataRefresher(options: {
             ...(readsStationBoards(provider) ? { readOn: isoDay(now) } : {}),
           });
           if (manifest !== undefined) writeFileSync(manifestPath, manifest);
+          // Main was regenerated from this very feed, so only D1 has to catch up.
+          if (committed?.feedHash === sourceHash && manifest === undefined)
+            return files.some((file, index) => read(file) !== before[index]);
           await compileStaticStationIndex(config, archives, { topology, schematicPath });
           assertNotCollapsed({
             name: "stations with platforms",
