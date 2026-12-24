@@ -1998,22 +1998,26 @@ export const StaticGtfsFeedSchema = Schema.Struct({
       timeZone: TimeZoneSchema,
     }),
   ),
-  /** Credentials for the station board requests, or a header key for a published archive. */
+  /** Credentials for the station board requests, or a key for a published archive. */
   auth: Schema.optional(FeedAuthSchema),
 }).check(
   Schema.makeFilter((feed) =>
     feed.auth &&
     !feed.stationTimetables &&
-    // A key in a URL or curl's arguments could reach a log or process list.
-    (feed.auth.type !== "header" ||
+    // The key is added as the request is sent. In the declared URL or curl's arguments it
+    // could reach a log or process list.
+    ((feed.auth.type !== "header" && feed.auth.type !== "query_param") ||
       !feed.auth.secretName ||
+      (feed.auth.type === "query_param" &&
+        new URL(feed.url).searchParams.has(feed.auth.parameterName)) ||
       feed.requestProfile ||
       feed.zenbus ||
       feed.passio ||
       feed.samsaraStations)
       ? {
           path: ["auth"],
-          issue: "requires stationTimetables, or a header secret on a plain archive download",
+          issue:
+            "requires stationTimetables, or a header or query_param secret on a plain archive download",
         }
       : undefined,
   ),

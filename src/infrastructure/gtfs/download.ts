@@ -50,8 +50,14 @@ export function findFeedSourceError(
 export function rethrowAsDownloadError(error: unknown): never {
   const code = (error as { code?: unknown } | null)?.code;
   if (findFeedSourceError(error) || code === "ENOENT") throw error;
+  throw transportError(error);
+}
+
+/** Only the failure's code or name, as runtimes attach the requested URL to the error itself. */
+function transportError(error: unknown): GtfsDownloadError {
+  const code = (error as { code?: unknown } | null)?.code;
   const name = error instanceof Error ? error.name : "Error";
-  throw new GtfsDownloadError({
+  return new GtfsDownloadError({
     reason: `network request failed (${typeof code === "string" ? code : name})`,
   });
 }
@@ -193,18 +199,58 @@ function parseCurlResponse(bytes: Uint8Array): Response {
   }
 }
 
-/** Request options for a keyed download. Without its key it fails before any request. */
-export function staticGtfsAuthInit(
-  auth: FeedAuth | undefined,
-  getSecret: ((name: string) => string | undefined) | undefined,
-  headers: Readonly<Record<string, string>>,
-): RequestInit {
-  if (auth?.type !== "header") return { headers };
-  const { init } = applyFeedAuth("", auth, { getSecret, init: { headers } });
-  if (!new Headers(init.headers).has(auth.headerName))
+/** The response without its URL or redirect target, either of which may hold a key. */
+function withoutRequestUrl(response: Response): Response {
+  const headers = new Headers(response.headers);
+  headers.delete("location");
+  headers.delete("content-location");
+  const reader = response.body?.getReader();
+  const body = reader
+    ? new ReadableStream<Uint8Array>({
+        async pull(controller) {
+          try {
+            const chunk = await reader.read();
+            if (chunk.done) controller.close();
+            else controller.enqueue(chunk.value);
+          } catch (error) {
+            throw transportError(error);
+          }
+        },
+        cancel: (reason) => reader.cancel(reason),
+      })
+    : null;
+  return new Response(body, { status: response.status, headers });
+}
+
+/**
+ * Makes one archive request, adding a declared key only as it is sent. Without its key it fails
+ * before any request. The keyed URL stays in here: runtimes put it in network errors and in
+ * `Response.url`, so callers get neither.
+ */
+export async function requestStaticGtfs(
+  url: string,
+  {
+    auth,
+    getSecret,
+    fetch: fetchImpl,
+    ...init
+  }: RequestInit & {
+    readonly auth?: FeedAuth;
+    readonly getSecret?: (name: string) => string | undefined;
+    readonly fetch: typeof fetch;
+  },
+): Promise<Response> {
+  if (auth?.type !== "header" && auth?.type !== "query_param") return fetchImpl(url, init);
+  if (!auth.secretName || !getSecret?.(auth.secretName))
     throw new GtfsDownloadError({ reason: `${auth.secretName ?? "feed key"} is not set` });
-  // Following a redirect would forward the key to whatever host it names.
-  return { ...init, redirect: "manual" };
+  const keyed = applyFeedAuth(url, auth, { getSecret, init });
+  try {
+    // Following a redirect could forward the key to whatever host it names.
+    const response = await fetchImpl(keyed.url, { ...keyed.init, redirect: "manual" });
+    return withoutRequestUrl(response);
+  } catch (error) {
+    throw transportError(error);
+  }
 }
 
 /**
@@ -229,9 +275,12 @@ export async function fetchStaticGtfs(
   const fetchImpl = options.fetch ?? globalThis.fetch;
   const init = options.signal ? { signal: options.signal } : {};
   if (options.profile !== "browser-navigation")
-    return fetchImpl(url, {
+    return requestStaticGtfs(url, {
       ...init,
-      ...staticGtfsAuthInit(options.auth, options.getSecret, { Accept: options.accept }),
+      headers: { Accept: options.accept },
+      auth: options.auth,
+      getSecret: options.getSecret,
+      fetch: fetchImpl,
     });
   const bun = (globalThis as { Bun?: BunSpawner }).Bun;
   const curl = options.curl === undefined ? bun && bunCurl(bun) : options.curl;
