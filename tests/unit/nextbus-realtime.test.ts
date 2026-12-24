@@ -1,5 +1,6 @@
 import { Effect } from "effect";
 import { describe, expect, it, vi } from "vitest";
+import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
 import { parseNextBusPredictions, parseNextBusVehicles } from "~/domain/nextbus/parseRealtime";
 import type { StaticSnapshot } from "~/domain/surface/topologySource";
 import {
@@ -71,6 +72,18 @@ describe("NextBus public realtime", () => {
     expect(result.arrivalsAvailable).toBe(true);
   });
 
+  it("asks in the publisher's tags and answers in static IDs", async () => {
+    const asked: string[] = [];
+    const fetch = vi.fn(async (input: string | URL | Request) => {
+      asked.push(new URL(String(input)).search);
+      return json({ predictions: { prediction: { seconds: "30" } } });
+    });
+    const feed = { ...feeds[0], routeMap: { red: "R1" }, stopMap: { north: "S1" } };
+    const result = await Effect.runPromise(fetchNextBusRealtime(options(fetch, { feeds: [feed] })));
+    expect(asked).toEqual(["?command=predictions&s=north&r=red"]);
+    expect(result.arrivals).toMatchObject([{ routeId: "R1", stopId: "S1" }]);
+  });
+
   it("requires route or stop filters", async () => {
     await expect(
       Effect.runPromise(
@@ -84,6 +97,77 @@ describe("NextBus public realtime", () => {
         ),
       ),
     ).rejects.toThrow(/requires route or stop filters/);
+  });
+});
+
+describe("NextBus station cards", () => {
+  const read = async (
+    fetch: typeof globalThis.fetch,
+    stopMap: Record<string, string> = { north: "101", south: "102" },
+  ) => {
+    const source = createGenericStationsSource({
+      agencyId: "fictional",
+      routeType: "bus",
+      now: () => now,
+      stations: [
+        {
+          id: "hub",
+          name: "Hub",
+          lat: 1,
+          lon: 1,
+          lines: ["R1", "R2"],
+          departureRouteIds: ["R1", "R2"],
+          platformIds: ["101", "102"],
+        },
+      ],
+      feeds: [{ ...feeds[0], stopMap }],
+      fetch,
+    });
+    const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+    return card!;
+  };
+  // A route refuses a stop it does not call at; that is an answer, not a lost read.
+  const answer = (url: URL) =>
+    url.searchParams.get("r") === "R2" && url.searchParams.get("s") === "south"
+      ? json({ Error: { shouldRetry: "false", content: "stop is on none of the directions" } })
+      : json({
+          predictions: {
+            direction: { title: "North", prediction: { seconds: "60", dirTag: "n" } },
+          },
+        });
+
+  it("asks by the mapped tag and stays current when a route refuses one of the stops", async () => {
+    const fetch = vi.fn(async (input: string | URL | Request) => answer(new URL(String(input))));
+    const card = await read(fetch);
+    expect(card.arrivals.map((row) => row.lineId).sort()).toEqual(["R1", "R2"]);
+    expect(card.arrivalsStale).toBeUndefined();
+  });
+
+  it("asks every tag that shares a stop", async () => {
+    const asked = new Set<string | null>();
+    const fetch = vi.fn(async (input: string | URL | Request) => {
+      asked.add(new URL(String(input)).searchParams.get("s"));
+      return answer(new URL(String(input)));
+    });
+    await read(fetch, { north: "101", northbay: "101", south: "102" });
+    expect([...asked].sort()).toEqual(["north", "northbay", "south"]);
+  });
+
+  it("marks the card stale when every pair is refused", async () => {
+    const fetch = vi.fn(async () => json({ Error: { shouldRetry: "false", content: "unknown" } }));
+    const card = await read(fetch);
+    expect(card.arrivals).toEqual([]);
+    expect(card.arrivalsStale).toBe(true);
+  });
+
+  it("marks the card stale when one request is lost", async () => {
+    const fetch = vi.fn(async (input: string | URL | Request) => {
+      const url = new URL(String(input));
+      return url.searchParams.get("r") === "R1" ? json({}, 503) : answer(url);
+    });
+    const card = await read(fetch);
+    expect(card.arrivals.map((row) => row.lineId)).toEqual(["R2"]);
+    expect(card.arrivalsStale).toBe(true);
   });
 });
 
