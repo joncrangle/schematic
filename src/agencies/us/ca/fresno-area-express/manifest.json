@@ -83,6 +83,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day December 25th NS NS … NS = No Service FAX and Clovis Transit, No Service",
+        "url": "https://www.fresno.gov/transportation/fax/holiday-schedule/"
+      }
+    ],
     "lineIds": ["01", "03", "09", "22", "38"],
     "routeLineMap": {
       "4270": "01",

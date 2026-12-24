@@ -128,6 +128,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day Friday, Dec 25 No Service",
+        "url": "https://www.bctransit.com/port-alberni/schedules-and-maps/holiday/"
+      }
+    ],
     "lineIds": ["1-PTA", "2-PTA", "3-PTA", "4-PTA"],
     "rules": [
       {

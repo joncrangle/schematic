@@ -398,8 +398,8 @@
       "id": "porter-creek",
       "schematicId": "porter-creek",
       "name": "Porter Creek School",
-      "lat": 60.768971,
-      "lon": -135.11949,
+      "lat": 60.768853,
+      "lon": -135.119433,
       "lines": ["201"],
       "platformIds": ["TL-219", "TL-393", "TL-50"],
       "departureRouteIds": ["TL-48", "TL-51", "TL-63", "TL-64"]

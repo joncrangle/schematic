@@ -997,8 +997,8 @@
         },
         "directions": {
           "2114": {
-            "Seattle Bus Station": 1,
-            "Vancouver (Pacific Central Station)": 0
+            "Seattle Bus Station": 0,
+            "Vancouver (Pacific Central Station)": 1
           },
           "2526": {
             "Columbus (E Rich St)": 0,
@@ -1022,11 +1022,11 @@
             "Montreal (Gare d'autocars de Montreal)": 0
           },
           "2700": {
-            "Toronto Pearson Airport (Terminal 1)": 0,
-            "Toronto (Union Station Bus Terminal)": 0,
-            "Ottawa (Gloucester Centre)": 1,
-            "Ottawa (VIA Rail)": 1,
-            "Ottawa (St. Laurent)": 1
+            "Toronto Pearson Airport (Terminal 1)": 1,
+            "Toronto (Union Station Bus Terminal)": 1,
+            "Ottawa (Gloucester Centre)": 0,
+            "Ottawa (VIA Rail)": 0,
+            "Ottawa (St. Laurent)": 0
           },
           "2701": {
             "Detroit Bus Station": 0,
@@ -1077,13 +1077,13 @@
             "Toronto (Union Station Bus Terminal)": 1
           },
           "2720": {
-            "Edmonton (Downtown - Jasper Ave)": 1,
-            "Edmonton (Belvedere Transit Centre)": 1,
-            "Calgary (Downtown - 11 Ave SE)": 0,
-            "Medicine Hat (Petro-Canada)": 0,
-            "Calgary (Anderson)": 0,
-            "Lethbridge (Downtown)": 0,
-            "Calgary (Whitehorn)": 0
+            "Edmonton (Downtown - Jasper Ave)": 0,
+            "Edmonton (Belvedere Transit Centre)": 0,
+            "Calgary (Downtown - 11 Ave SE)": 1,
+            "Medicine Hat (Petro-Canada)": 1,
+            "Calgary (Anderson)": 1,
+            "Lethbridge (Downtown)": 1,
+            "Calgary (Whitehorn)": 1
           },
           "2721": {
             "Banff": 0,
@@ -1185,24 +1185,24 @@
             "Scarborough Centre": 1
           },
           "US0200": {
-            "New York Port Authority": 1,
-            "Montreal (Gare d'autocars de Montreal)": 0
+            "New York Port Authority": 0,
+            "Montreal (Gare d'autocars de Montreal)": 1
           },
           "US0200D": {
-            "New York Port Authority": 1,
-            "Montreal (Gare d'autocars de Montreal)": 0
+            "New York Port Authority": 0,
+            "Montreal (Gare d'autocars de Montreal)": 1
           },
           "US0215": {
             "New York Port Authority": 0,
             "Toronto (Union Station Bus Terminal)": 1
           },
           "US0260": {
-            "Boston (South Station)": 0,
-            "Montreal (Gare d'autocars de Montreal)": 1
+            "Boston (South Station)": 1,
+            "Montreal (Gare d'autocars de Montreal)": 0
           },
           "US0501": {
-            "Seattle Bus Station": 1,
-            "Vancouver (Pacific Central Station)": 0
+            "Seattle Bus Station": 0,
+            "Vancouver (Pacific Central Station)": 1
           }
         }
       }

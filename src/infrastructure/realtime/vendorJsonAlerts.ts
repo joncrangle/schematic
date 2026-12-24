@@ -5,6 +5,7 @@ import {
   normalizeIncidentMessages,
   normalizeComponentNotices,
 } from "./incidentMessageBoards";
+import { normalizeFlaggedServiceAlerts } from "./flaggedServiceAlerts";
 import { normalizeGtfsAlertList } from "./gtfsAlertList";
 import { normalizeHubupAlerts } from "./hubup/hubupAlerts";
 import { normalizeCmsCollapsibleNotices } from "./cmsCollapsibleNotices";
@@ -214,6 +215,7 @@ export function normalizeVendorJsonAlerts(
   if (parser === "rendered-advisory-board") return normalizeRenderedAdvisoryBoard(payload);
   if (parser === "hubup-service-alerts") return normalizeHubupAlerts(payload);
   if (parser === "gtfs-alert-list") return normalizeGtfsAlertList(payload);
+  if (parser === "flagged-service-alerts") return normalizeFlaggedServiceAlerts(payload);
   if (parser === "simplify-transit-alerts") return normalizeSimplifyTransitAlerts(payload);
   if (parser === "tripshot-rider-notices") return normalizeTripshotRiderNotices(payload);
   if (parser === "etaspot-announcements") return normalizeEtaSpotAnnouncements(payload);

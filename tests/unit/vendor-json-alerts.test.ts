@@ -36,6 +36,25 @@ describe("vendor JSON advisory contracts", () => {
       snapshot.alerts.filter((alert) => alert.severity === "severe" && alert.scope === "route"),
     ).toHaveLength(0);
   });
+  it("holds each flagged closure to its own route or stop, and never rates an elevator severe", async () => {
+    const now = Date.parse("2026-12-24T03:00:00Z");
+    const flagged = contract.valid.find(({ parser }) => parser === "flagged-service-alerts")!;
+    const { alerts } = normalizeVendorJsonAlerts(flagged.payload, "flagged-service-alerts");
+    const feed = await Effect.runPromise(decodeGenericJsonAlertFeed(alerts, now));
+    const read = Object.fromEntries(
+      interpretSnapshot(feed, { agencyId: "sample", now }).alerts.map(
+        ({ id, scope, kind, severity }) => [id, `${scope} ${kind} ${severity}`],
+      ),
+    );
+    expect(read).toMatchObject({
+      "1": "route suspension severe",
+      "1:others": "route information normal",
+      "2": "station suspension severe",
+      "3": "network accessibility normal",
+      "4": "route suspension severe",
+      "6": "network suspension severe",
+    });
+  });
   it("never reads a listed closure with entities undefined as a network suspension", async () => {
     const now = Date.parse("2026-10-24T00:00:00Z");
     const { alerts } = normalizeVendorJsonAlerts(

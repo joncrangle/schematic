@@ -143,6 +143,7 @@ describe("routeTrackingLifecycle", () => {
       expect(tracking.data()).toBeNull();
       expect(tracking.selectedDirectionId?.()).toBe(0);
       expect(tracking.selectedRouteId?.()).toBe("R1");
+      expect(tracking.selectedAgencyId?.()).toBe("beta");
       const beta = makeTransitionData("Beta route");
       queryClient.setQueryData(ROUTE_TRACKING_KEY("beta", "R1", 0), beta);
       flush();

@@ -119,6 +119,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There will be no service on Friday, Dec. 25 (Christmas Day).",
+        "url": "https://www.ridetherapid.org/holiday-service-schedule"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There will be no service on Friday, Jan. 1 (New Year's Day).",
+        "url": "https://www.ridetherapid.org/holiday-service-schedule"
+      }
+    ],
     "lineIds": ["90", "46", "2", "4", "9", "11", "28"],
     "rules": [
       {

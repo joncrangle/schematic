@@ -487,6 +487,18 @@ and marks only those holding it as live. Where a board fills the marker for untr
 `scheduledTimeField` time and is never live. `cancelledField` also drops the words `canceled`,
 `cancelled` and `skipped`.
 
+Where one request can name several stops, declare `stopBatch`. `{stopId}` then takes up to
+`maxStops` comma-separated IDs, so a hub costs one request. The answer must be one flat list:
+set `departuresField: "$"`, name each row's stop in `stopField`, and point `answeredPath` and
+`answeredField` at the publisher's list of the stops it answered for. A stop missing from that
+list counts as unread: its last board stays up as stale. An answer with no list at all is a
+refusal, which one unknown stop can cause. Core splits the request to find that stop, shows the
+rest, and leaves it out for an hour. The station stays stale meanwhile, so reseed or exclude
+stops the publisher doesn't know. Put `{stopId}` in the path; the edge cache only recognizes path
+placeholders.
+
+`timeFormat` accepts `epoch-seconds` and `epoch-milliseconds`.
+
 GET mappings also serve surface departures through requested stop allowlists.
 They never sweep an entire route or network. `requestsPerMinute` limits actual
 upstream requests to the feed origin in a sliding process-wide window, shared

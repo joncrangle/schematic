@@ -94,6 +94,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "No service on Sundays or the following holidays: Christmas Day",
+        "url": "https://www.tawcbus.com/167/About-TAWC-Services"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "No service on Sundays or the following holidays: New Years",
+        "url": "https://www.tawcbus.com/167/About-TAWC-Services"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["1", "2", "3"],
     "rules": [

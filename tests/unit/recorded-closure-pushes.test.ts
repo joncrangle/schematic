@@ -17,6 +17,7 @@ import {
   endedClosureIdentities,
   recordedClosureSnapshot,
 } from "~/services/notifications/recordedClosures";
+import type { RouteRunsOn } from "~/domain/surface/scheduledStopTimes";
 import { makeTestManifest } from "../helpers/agency-fixtures";
 
 const at = (iso: string) => Date.parse(iso);
@@ -71,6 +72,10 @@ const rider: PushSubscriptionRecord = {
   createdAt: at("2026-12-20T05:00:00Z"),
   updatedAt: at("2026-12-20T05:00:00Z"),
 };
+const stationNetwork = {
+  stations: [{ id: "hub", name: "Hub", x: 10, y: 10, lines: ["1", "2"] }],
+  stationIndex: [],
+};
 const NOTICE =
   '<div class="notice"><h2>Holiday closures</h2><p>There will be no services on December 24th, 25th and January 1st.</p></div>';
 
@@ -88,9 +93,11 @@ interface Read {
   /** The second page's HTML. */
   readonly board?: string;
   /** The notices of a JSON feed, in place of a page. */
-  readonly feed?: readonly object[];
+  readonly feed?: object;
   readonly isRejected?: boolean;
   readonly extra?: AgencyAlert;
+  /** The published timetable can't be loaded. */
+  readonly isTimetableDown?: boolean;
 }
 
 /** The [push, all-clear] counts of each read, and every payload sent. */
@@ -102,6 +109,8 @@ async function replay(
     manifest: agency = manifest,
     hasBoard = false,
     hasOldRow = false,
+    follows = {},
+    timetable,
   }: {
     start?: string;
     source?: AlertSource;
@@ -110,6 +119,9 @@ async function replay(
     hasBoard?: boolean;
     /** The rider got the first read's closure before closed days pushed by date. */
     hasOldRow?: boolean;
+    follows?: Partial<PushSubscriptionRecord>;
+    /** The weekdays each route runs, 0 for Sunday. */
+    timetable?: Readonly<Record<string, readonly number[]>>;
   } = {},
 ) {
   const sources = hasBoard ? [source, { ...board, coverage: undefined } as AlertSource] : [source];
@@ -130,6 +142,7 @@ async function replay(
     Effect.gen(function* () {
       yield* (yield* SubscriptionRepository).upsertSubscription({
         ...rider,
+        ...follows,
         commuteSchedules: rider.commuteSchedules.map((window) => ({ ...window, start })),
       });
       const evaluator = yield* AlertEvaluatorService;
@@ -177,6 +190,20 @@ async function replay(
           {
             closedDayToday: closedDayClock(agency, clock, sources),
             endedClosures: endedClosureIdentities(agency, clock),
+            stationNetwork,
+            routeDays:
+              timetable &&
+              (() =>
+                read.isTimetableDown
+                  ? Effect.fail(new Error("unread"))
+                  : Effect.succeed(
+                      new Map(
+                        Object.entries(timetable).map(([route, days]): [string, RouteRunsOn] => [
+                          route,
+                          (date) => days.includes(new Date(date).getUTCDay()),
+                        ]),
+                      ),
+                    )),
           },
         );
         sent.push([summary.activePushesSent, summary.clearedPushesSent]);
@@ -196,31 +223,30 @@ async function replay(
 it.each([
   ["a page that only leaves a gap", page],
   ["a source whose failure fails the read", { ...page, partialOnFailure: undefined }],
-] as const)(
-  "ends consecutive closed days with one guarded all-clear beside %s",
-  async (_, source) => {
-    const { sent, payloads } = await replay(
-      [
-        { now: "2026-12-23T17:00:00Z" },
-        { now: "2026-12-24T06:00:00Z" },
-        { now: "2026-12-24T17:00:00Z" },
-        { now: "2026-12-25T06:00:00Z" },
-        { now: "2026-12-26T06:00:00Z" },
-        { now: "2026-12-26T17:00:00Z" },
-      ],
-      { source: source as AlertSource },
-    );
-    expect(sent).toEqual([
-      [0, 0],
-      [1, 0],
-      [0, 0],
-      [1, 0],
-      [0, 1],
-      [0, 0],
-    ]);
-    expect(payloads.at(-1)!.body).toContain("has ended; delays may remain");
-  },
-);
+] as const)("ends consecutive closed days with one all-clear beside %s", async (_, source) => {
+  const { sent, payloads } = await replay(
+    [
+      { now: "2026-12-23T17:00:00Z" },
+      { now: "2026-12-24T06:00:00Z" },
+      { now: "2026-12-24T17:00:00Z" },
+      { now: "2026-12-25T06:00:00Z" },
+      { now: "2026-12-26T06:00:00Z" },
+      { now: "2026-12-26T17:00:00Z" },
+    ],
+    { source: source as AlertSource },
+  );
+  expect(sent).toEqual([
+    [0, 0],
+    [1, 0],
+    [0, 0],
+    [1, 0],
+    [0, 1],
+    [0, 0],
+  ]);
+  expect(payloads.at(-1)!.body).toBe(
+    "The closure for December 25 is over. Check the schedule for the next service.",
+  );
+});
 
 it("clears the last recorded date once while every source still fails", async () => {
   const { sent } = await replay([
@@ -351,7 +377,9 @@ describe("a closed day a partial source states", () => {
     );
     expect(sent.map(([pushes]) => pushes)).toEqual([0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]);
     expect(sent.map(([, clears]) => clears)).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]);
-    expect(payloads.at(-1)!.body).toContain("has ended; delays may remain");
+    expect(payloads.at(-1)!.body).toBe(
+      "The closure for December 25 is over. Check the schedule for the next service.",
+    );
   });
 
   it.each([
@@ -612,7 +640,111 @@ it("clears a closed day beside a delay across the whole network", async () => {
     [1, 0],
     [0, 1],
   ]);
-  expect(payloads.at(-1)!.body).toContain("has ended; delays may remain");
+  expect(payloads.at(-1)!.body).toBe(
+    "The closure for January 1 is over. Check the schedule for the next service.",
+  );
+});
+
+describe("a closed day's all-clear and the timetable", () => {
+  // December 25, 2026 is a Friday.
+  const closedFriday = {
+    ...manifest,
+    alertInterpretation: { statedClosures: [closure("2026-12-25")] },
+  };
+  const days = ["2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29"];
+  const read = (day: string): Read => ({ now: `${day}T06:00:00Z` });
+  const weekdays = [1, 2, 3, 4, 5];
+  const station = { agencyId: "fictional", stationName: "Hub" };
+  const RESUMED = "The severe disruption on Transit service has ended; delays may remain.";
+  const OVER = "The closure for December 25 is over. Check the schedule for the next service.";
+
+  it.each([
+    ["waits for a weekday line", { "1": weekdays }, {}, [0, 0, 0, 1, 0]],
+    ["is dropped when nothing returns for days", { "1": [2] }, {}, [0, 0, 0, 0, 0]],
+    [
+      "goes at once to a rider with another line that runs",
+      { "1": weekdays, "2": [6] },
+      { favouriteLines: ["1", "2"].map((lineId) => ({ agencyId: "fictional", lineId })) },
+      [0, 1, 0, 0, 0],
+    ],
+    [
+      "goes once any line at a saved station runs",
+      { "1": weekdays, "2": [0], "3": [6] },
+      { favouriteLines: [], favouriteStations: [station] },
+      [0, 0, 1, 0, 0],
+    ],
+  ] as const)("%s", async (_, timetable, follows, clears) => {
+    const { sent, payloads } = await replay(days.map(read), {
+      manifest: closedFriday,
+      timetable,
+      follows,
+    });
+    expect(sent).toEqual(clears.map((clear, index) => [index === 0 ? 1 : 0, clear]));
+    expect(payloads.slice(1).map(({ body }) => body)).toEqual(
+      clears.includes(1 as never) ? [RESUMED] : [],
+    );
+  });
+
+  it.each([
+    ["en-CA", OVER],
+    [
+      "fr-CA",
+      "La fermeture du 25 décembre est terminée. Consultez l’horaire pour connaître le prochain service.",
+    ],
+  ] as const)("says only that the closure is over without a timetable, in %s", async (locale, body) => {
+    const { sent, payloads } = await replay(days.map(read), {
+      manifest: closedFriday,
+      follows: { locale },
+    });
+    expect(sent.map(([, clears]) => clears)).toEqual([0, 1, 0, 0, 0]);
+    expect(payloads.at(-1)!.body).toBe(body);
+  });
+
+  it.each([
+    ["sends once a failed timetable loads", 1, [0, 0, 1, 0, 0], RESUMED],
+    ["falls back when the timetable never loads", 9, [0, 0, 0, 1, 0], OVER],
+  ])("%s", async (_, failures, clears, body) => {
+    const { sent, payloads } = await replay(
+      days.map((day, index) => ({
+        ...read(day),
+        isTimetableDown: index > 0 && index <= failures,
+      })),
+      { manifest: closedFriday, timetable: { "1": [0, 1, 2, 3, 4, 5, 6] } },
+    );
+    expect(sent.map(([, clear]) => clear)).toEqual(clears);
+    expect(payloads.at(-1)!.body).toBe(body);
+  });
+
+  it("names the line a route closure stopped, and still pushes a disruption meanwhile", async () => {
+    const extra: AgencyAlert = {
+      id: "washout",
+      kind: "suspension",
+      severity: "severe",
+      lifecycle: "active",
+      scope: "line",
+      title: "Line 1 washout",
+      affectedLineIds: ["1"],
+      startsAt: at("2026-12-26T05:00:00Z"),
+      updatedAt: at("2026-12-26T05:00:00Z"),
+    };
+    const agency = {
+      ...manifest,
+      alertInterpretation: { statedClosures: [{ ...closure("2026-12-25"), routeIds: ["1"] }] },
+    };
+    const follows = {
+      favouriteLines: [],
+      favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId: "1" }],
+    };
+    const { payloads } = await replay(days.map(read), { manifest: agency, follows });
+    expect(payloads.at(-1)!.body).toBe(
+      "The closure for December 25 is over. Check the schedule for the next service on Route 1.",
+    );
+    const held = await replay(
+      days.map((day, index) => ({ ...read(day), ...(index === 1 && { extra }) })),
+      { manifest: closedFriday, timetable: { "1": weekdays } },
+    );
+    expect(held.sent.map(([pushes]) => pushes)).toEqual([1, 1, 0, 0, 0]);
+  });
 });
 
 it("closes only the named routes, and ends them apart from a whole closure that day", () => {
@@ -673,5 +805,30 @@ it("keeps only closed days that may push from an outdated read", () => {
     ["complete", true, undefined],
     ["partial", true, "2026-12-26"],
     ["other", true, "7"],
+  ]);
+});
+
+it("pushes once for a notice whose flags split it into a line part and a stop part", async () => {
+  const alert = {
+    id: 1,
+    begin: at("2026-12-22T12:00:00Z"),
+    desc: "Line 1 service is suspended between Harbor and Summit stations.",
+    route: [{ id: 1 }],
+    location: [{ id: 31, no_service_flag: true }, { id: 32 }],
+  };
+  const other = { id: 2, begin: alert.begin, desc: "New fares are posted." };
+  const { sent } = await replay(
+    [
+      { now: "2026-12-22T17:00:00Z", feed: { resultSet: { alert: [alert] } } },
+      { now: "2026-12-22T17:05:00Z", feed: { resultSet: { alert: [other] } } },
+    ],
+    {
+      source: { type: "json", url, parser: "flagged-service-alerts" },
+      manifest: { ...unrecorded, alertInterpretation: { lineIds: ["1"] } },
+    },
+  );
+  expect(sent).toEqual([
+    [1, 0],
+    [0, 1],
   ]);
 });

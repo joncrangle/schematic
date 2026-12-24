@@ -46,6 +46,12 @@ import {
   decodeValidatedGtfsRealtimeJsonAlerts,
 } from "./gtfsRealtimeJsonDecoder";
 import { normalizeVendorJsonAlerts } from "./vendorJsonAlerts";
+import {
+  busTimeTextRecords,
+  parseBusTimeTextBoard,
+  parseBusTimeTextBulletin,
+  type BusTimeTextBulletin,
+} from "./bustimeTextBulletins";
 import { normalizeInfoPointPublicMessages } from "./infoPointPublicMessages";
 import { normalizeConnexionzServiceAlerts } from "./connexionzServiceAlerts";
 import { normalizeWordpressServiceChanges } from "./wordpressServiceChanges";
@@ -1130,12 +1136,122 @@ function decodeNoticeListPage(
  * ceiling is lower (`CLOUDFLARE_MAX_CRAWL_PAGES`); stopping early there reports
  * partial exactly like a failed subpage, so the honesty contract is unchanged.
  */
+const BUSTIME_BOARD_MAX_AGE_MS = 14 * 60_000;
+const BUSTIME_BULLETIN_MAX_AGE_MS = 6 * 60 * 60_000;
+const BUSTIME_CONCURRENCY = 4;
+
+/**
+ * BusTime's text pages list bulletins only on a stop's board, so a full read is one board per route,
+ * then one page per bulletin. Boards are reused for just under a quarter hour and bulletin pages for
+ * six hours. A route whose board fails keeps its last good list and leaves the read partial; more
+ * than half failing fails the source. The daemon's `scrape_bustime_text_bulletins` matches.
+ */
+const busTimeTextBulletinsAdapter = (
+  source: Extract<AlertSource, { type: "web" }>,
+  ctx: AlertFeedContext,
+  url: string,
+): Effect.Effect<DecodedFeed, AlertFetchError> =>
+  Effect.gen(function* () {
+    let failed = 0;
+    const page = <T>(
+      pageUrl: string,
+      maxCacheAgeMs: number,
+      decode: (html: string) => T,
+      validate: (value: unknown) => value is T,
+    ) =>
+      fetchOneAlertFeed<T>(ctx, {
+        url: pageUrl,
+        devProxyPrefix: source.devProxyPrefix,
+        attempts: 1,
+        maxCacheAgeMs,
+        validateCached: validate,
+        onReadFailure: (kept: T) => {
+          if (!ctx.keepFailedPages) return undefined;
+          failed += 1;
+          return kept;
+        },
+        decode: (bytes) => Effect.try(() => decode(decodeAlertText(bytes))),
+        source: url,
+      }).pipe(
+        Effect.catch(() =>
+          Effect.sync(() => {
+            failed += 1;
+            return undefined;
+          }),
+        ),
+      );
+    const routes = Object.entries(source.routeStops ?? {});
+    const routeCode = (routeId: string) => routeId.replace(/\s+/gu, "").toUpperCase();
+    const boards = yield* Effect.forEach(
+      routes,
+      ([routeId, stopId]) => {
+        const query = `route=${encodeURIComponent(routeCode(routeId))}&id=${encodeURIComponent(stopId)}`;
+        return page(
+          `${url}?${query}`,
+          BUSTIME_BOARD_MAX_AGE_MS,
+          (html) => ({ names: parseBusTimeTextBoard(html, stopId) }),
+          (value): value is { names: string[] } =>
+            Array.isArray((value as { names?: unknown }).names),
+        ).pipe(Effect.map((board) => ({ routeId, query, names: board?.names ?? [] })));
+      },
+      { concurrency: BUSTIME_CONCURRENCY },
+    );
+    if (!routes.length || failed * 2 > routes.length)
+      return yield* Effect.fail(alertError(ctx, url, "Most BusTime route boards were unreadable"));
+    const listed = new Map<string, string[]>(),
+      queries = new Map<string, string>();
+    for (const { routeId, query, names } of boards)
+      for (const name of names) {
+        listed.set(name, [...(listed.get(name) ?? []), routeId]);
+        if (!queries.has(name)) queries.set(name, query);
+      }
+    const bulletins = new Map<string, BusTimeTextBulletin>();
+    yield* Effect.forEach(
+      [...queries],
+      ([name, query]) =>
+        page(
+          `${new URL("servicebulletindetail.jsp", url)}?serviceBulletinName=${encodeURIComponent(name)}&${query}`,
+          BUSTIME_BULLETIN_MAX_AGE_MS,
+          parseBusTimeTextBulletin,
+          (value): value is BusTimeTextBulletin =>
+            typeof (value as { subject?: unknown }).subject === "string",
+        ).pipe(
+          Effect.map((bulletin) => {
+            if (bulletin) bulletins.set(name, bulletin);
+          }),
+        ),
+      { concurrency: BUSTIME_CONCURRENCY },
+    );
+    return yield* Effect.try(() =>
+      normalizeVendorJsonAlerts(
+        busTimeTextRecords(
+          listed,
+          bulletins,
+          new Map(routes.map(([routeId]) => [routeCode(routeId), routeId])),
+        ),
+        "bustime-service-bulletins",
+      ),
+    ).pipe(
+      Effect.flatMap((payload) =>
+        decodeGenericJsonAlertFeed(payload.alerts, ctx.now(), {
+          timeZone: ctx.timeZone,
+          language: source.language ?? ctx.agencyLocale ?? ctx.locale,
+          sourceScope: source.url,
+        }),
+      ),
+      Effect.map((feed) => ({ ...feed, partial: failed > 0 || undefined })),
+      Effect.mapError((cause) => alertError(ctx, url, "Invalid BusTime bulletins", cause)),
+    );
+  });
+
 const webAdapter = (
   source: AlertSource,
   context: AlertFeedContext,
   url: string,
 ): Effect.Effect<DecodedFeed, AlertFetchError> =>
   Effect.gen(function* () {
+    if (source.type === "web" && source.parser === "bustime-text-bulletins")
+      return yield* busTimeTextBulletinsAdapter(source, context, url);
     const ctx: AlertFeedContext =
       source.type === "web" &&
       (source.allowLegacyResponseHeaders || source.requestTimeoutMs !== undefined)

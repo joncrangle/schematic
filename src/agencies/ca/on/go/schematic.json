@@ -2020,7 +2020,7 @@
       "lon": -79.254722,
       "lines": ["LE"],
       "platformIds": ["SC"],
-      "departureRouteIds": ["LE", "ST"]
+      "departureRouteIds": ["LE"]
     },
     {
       "id": "ET",

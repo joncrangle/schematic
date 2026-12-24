@@ -78,6 +78,23 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There is no transit service on: Friday, December 25 - Christmas Day Saturday, December 26 - Boxing Day Friday, January 1 - New Year's Day",
+        "url": "https://www.medicinehat.ca/roads-parking-transportation/transit/"
+      },
+      {
+        "date": "2026-12-26",
+        "text": "There is no transit service on: Friday, December 25 - Christmas Day Saturday, December 26 - Boxing Day Friday, January 1 - New Year's Day",
+        "url": "https://www.medicinehat.ca/roads-parking-transportation/transit/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There is no transit service on: Friday, December 25 - Christmas Day Saturday, December 26 - Boxing Day Friday, January 1 - New Year's Day",
+        "url": "https://www.medicinehat.ca/roads-parking-transportation/transit/"
+      }
+    ],
     "lineIds": ["10", "11", "20", "21", "22", "30", "31"],
     "rules": [
       {

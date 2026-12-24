@@ -1582,7 +1582,7 @@
       "lon": -122.465887,
       "lines": [],
       "platformIds": ["09442cbb-6d1a-462a-a88c-1ba6129e8c9f"],
-      "departureRouteIds": ["2114", "US0502D"]
+      "departureRouteIds": ["2114"]
     },
     {
       "id": "PVT6",
@@ -5577,7 +5577,7 @@
       "lon": -122.19785,
       "lines": [],
       "platformIds": ["95907a34-10c9-410d-9195-5234cd0232b4"],
-      "departureRouteIds": ["2114", "NWL_736", "NWL_737", "US0501", "US0502D"]
+      "departureRouteIds": ["2114", "NWL_736", "NWL_737", "US0501"]
     },
     {
       "id": "MEC6",
@@ -6676,7 +6676,6 @@
         "US0136S",
         "US0600",
         "US0601",
-        "US0601D",
         "US0604",
         "US1000",
         "US1100",
@@ -7197,7 +7196,6 @@
         "US0135",
         "US0600",
         "US0601",
-        "US0601D",
         "US0610",
         "US1148S",
         "US1150s",
@@ -9267,16 +9265,7 @@
       "lon": -94.09948,
       "lines": [],
       "platformIds": ["01284e68-b526-4198-9881-a13c5c79f65d"],
-      "departureRouteIds": [
-        "2243",
-        "JL_113",
-        "JL_114",
-        "US0135",
-        "US0600",
-        "US0601",
-        "US0601D",
-        "US1152"
-      ]
+      "departureRouteIds": ["2243", "JL_113", "JL_114", "US0135", "US0600", "US0601", "US1152"]
     },
     {
       "id": "XB1",
@@ -10174,7 +10163,7 @@
       "lon": -88.775903,
       "lines": [],
       "platformIds": ["182335f4-920a-4722-8907-37010d066f2e"],
-      "departureRouteIds": ["US0135", "US0600", "US0601", "US0601D"]
+      "departureRouteIds": ["US0135", "US0600", "US0601"]
     },
     {
       "id": "WAP6",
@@ -10554,7 +10543,7 @@
       "lon": -95.637291,
       "lines": [],
       "platformIds": ["25745bae-9eed-4474-beac-b1427303bbb2"],
-      "departureRouteIds": ["2243", "US0135", "US0600", "US0601", "US0601D"]
+      "departureRouteIds": ["2243", "US0135", "US0600", "US0601"]
     },
     {
       "id": "RPT6",

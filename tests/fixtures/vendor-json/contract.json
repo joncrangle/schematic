@@ -1,6 +1,591 @@
 {
   "valid": [
     {
+      "name": "flagged alerts keep a closed route, closed stops, an elevator and a system notice apart",
+      "parser": "flagged-service-alerts",
+      "payload": {
+        "resultSet": {
+          "queryTime": 1798080000000,
+          "alert": [
+            {
+              "id": 1,
+              "begin": 1798080000000,
+              "end": null,
+              "header_text": "",
+              "desc": "Line 7 is not running. Expect crowding on Line 8.",
+              "system_wide_flag": false,
+              "info_link_url": null,
+              "route": [
+                {
+                  "id": 7,
+                  "desc": "Sample",
+                  "no_service_flag": true
+                },
+                {
+                  "id": 8,
+                  "desc": "Sample",
+                  "no_service_flag": false
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "begin": 1798080000000,
+              "end": null,
+              "header_text": "",
+              "desc": "No service to stops on Elm.\n",
+              "system_wide_flag": false,
+              "info_link_url": null,
+              "route": [
+                {
+                  "id": 9,
+                  "desc": "Sample",
+                  "no_service_flag": false
+                }
+              ],
+              "location": [
+                {
+                  "id": 11,
+                  "desc": "Sample",
+                  "no_service_flag": true
+                },
+                {
+                  "id": 12,
+                  "desc": "Sample",
+                  "no_service_flag": false
+                }
+              ]
+            },
+            {
+              "id": 3,
+              "begin": 1798080000000,
+              "end": null,
+              "header_text": "",
+              "desc": "One elevator at Harbor Station is out of service.",
+              "system_wide_flag": false,
+              "info_link_url": null
+            },
+            {
+              "id": 4,
+              "begin": 1798080000000,
+              "end": 1798083600000,
+              "header_text": "",
+              "desc": "Blue Line service is suspended between Harbor and Summit stations.",
+              "system_wide_flag": false,
+              "info_link_url": null,
+              "route": [
+                {
+                  "id": 100,
+                  "desc": "Sample",
+                  "no_service_flag": false
+                }
+              ],
+              "location": [
+                {
+                  "id": 21,
+                  "desc": "Sample",
+                  "no_service_flag": false
+                },
+                {
+                  "id": 22,
+                  "desc": "Sample",
+                  "no_service_flag": false
+                }
+              ]
+            },
+            {
+              "id": 5,
+              "begin": 1798080000000,
+              "end": null,
+              "header_text": "",
+              "desc": "No service to the stop at Oak (Stop ID 31).",
+              "system_wide_flag": false,
+              "info_link_url": null,
+              "route": [
+                {
+                  "id": 9,
+                  "desc": "Sample",
+                  "no_service_flag": false
+                }
+              ]
+            },
+            {
+              "id": 6,
+              "begin": 1798080000000,
+              "end": null,
+              "header_text": "",
+              "desc": "All service is suspended.",
+              "system_wide_flag": true,
+              "info_link_url": null,
+              "route": [
+                {
+                  "id": 9,
+                  "desc": "Sample",
+                  "no_service_flag": false
+                }
+              ]
+            },
+            {
+              "id": 7,
+              "begin": 1798080000000,
+              "end": null,
+              "header_text": "Office hours",
+              "desc": "Lost property office hours have changed.",
+              "system_wide_flag": false,
+              "info_link_url": null
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "1",
+            "title": "Line 7 is not running. Expect crowding on Line 8.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "1 Line 7 is not running. Expect crowding on Line 8."
+            },
+            "description": "Line 7 is not running. Expect crowding on Line 8.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "NO_SERVICE",
+            "category": "flagged-service-alerts-routes",
+            "routes": ["7"],
+            "targets": [
+              {
+                "routeId": "7"
+              }
+            ],
+            "stopScoped": false
+          },
+          {
+            "id": "1:others",
+            "title": "Line 7 is not running. Expect crowding on Line 8.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "1 Line 7 is not running. Expect crowding on Line 8."
+            },
+            "description": "Line 7 is not running. Expect crowding on Line 8.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "UNKNOWN_EFFECT",
+            "category": "flagged-service-alerts-routes",
+            "routes": ["8"],
+            "targets": [
+              {
+                "routeId": "8"
+              }
+            ]
+          },
+          {
+            "id": "2",
+            "title": "No service to stops on Elm.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "2 No service to stops on Elm."
+            },
+            "description": "No service to stops on Elm.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "NO_SERVICE",
+            "category": "flagged-service-alerts-stops",
+            "routes": ["9"],
+            "targets": [
+              {
+                "stopId": "11"
+              }
+            ]
+          },
+          {
+            "id": "2:others",
+            "title": "No service to stops on Elm.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "2 No service to stops on Elm."
+            },
+            "description": "No service to stops on Elm.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "UNKNOWN_EFFECT",
+            "category": "flagged-service-alerts-stops",
+            "routes": ["9"],
+            "targets": [
+              {
+                "stopId": "12"
+              }
+            ]
+          },
+          {
+            "id": "3",
+            "title": "One elevator at Harbor Station is out of service.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "3 One elevator at Harbor Station is out of service."
+            },
+            "description": "One elevator at Harbor Station is out of service.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "flagged-service-alerts-equipment",
+            "routes": [],
+            "targets": []
+          },
+          {
+            "id": "4",
+            "title": "Blue Line service is suspended between Harbor and Summit stations.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "4 Blue Line service is suspended between Harbor and Summit stations."
+            },
+            "description": "Blue Line service is suspended between Harbor and Summit stations.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z",
+              "end": "2026-12-24T03:40:00.000Z"
+            },
+            "effect": "UNKNOWN_EFFECT",
+            "category": "flagged-service-alerts-routes",
+            "routes": ["100"],
+            "targets": [
+              {
+                "routeId": "100"
+              },
+              {
+                "stopId": "21"
+              },
+              {
+                "stopId": "22"
+              }
+            ],
+            "stopScoped": false
+          },
+          {
+            "id": "5",
+            "title": "No service to the stop at Oak (Stop ID 31).",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "5 No service to the stop at Oak (Stop ID 31)."
+            },
+            "description": "No service to the stop at Oak (Stop ID 31).",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "UNKNOWN_EFFECT",
+            "category": "flagged-service-alerts-unlisted-stops",
+            "routes": ["9"],
+            "targets": [
+              {
+                "routeId": "9"
+              }
+            ]
+          },
+          {
+            "id": "6",
+            "title": "All service is suspended.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "6 All service is suspended."
+            },
+            "description": "All service is suspended.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "UNKNOWN_EFFECT",
+            "category": "flagged-service-alerts-system",
+            "routes": [],
+            "targets": [],
+            "agencyWide": true
+          },
+          {
+            "id": "7",
+            "title": "Office hours",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "7 Office hours"
+            },
+            "description": "Lost property office hours have changed.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "UNKNOWN_EFFECT",
+            "category": "flagged-service-alerts-unrouted",
+            "routes": [],
+            "targets": []
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "an unreadable flagged alert, selector or period marks the read partial",
+      "parser": "flagged-service-alerts",
+      "payload": {
+        "resultSet": {
+          "queryTime": 1798080000000,
+          "alert": [
+            {
+              "id": 1,
+              "begin": 1798080000000,
+              "end": null,
+              "header_text": "",
+              "desc": " ",
+              "system_wide_flag": false,
+              "info_link_url": null
+            },
+            {
+              "id": 2,
+              "begin": "soon",
+              "desc": "Line 7 is delayed.",
+              "route": [
+                {
+                  "id": 7
+                },
+                {
+                  "desc": "nameless"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "2",
+            "title": "Line 7 is delayed.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "2 Line 7 is delayed."
+            },
+            "description": "Line 7 is delayed.",
+            "activePeriod": {},
+            "effect": "UNKNOWN_EFFECT",
+            "category": "flagged-service-alerts-routes",
+            "routes": ["7"],
+            "targets": [
+              {
+                "routeId": "7"
+              }
+            ]
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "an empty flagged alert list cannot prove a quiet board",
+      "parser": "flagged-service-alerts",
+      "payload": {
+        "resultSet": {
+          "queryTime": 1798080000000,
+          "alert": []
+        }
+      },
+      "expected": {
+        "alerts": [],
+        "partial": true
+      }
+    },
+    {
+      "name": "a flagged stop stays closed beside wording that loses the line",
+      "parser": "flagged-service-alerts",
+      "payload": {
+        "resultSet": {
+          "queryTime": 1798080000000,
+          "alert": [
+            {
+              "id": 1,
+              "begin": 1798080000000,
+              "end": null,
+              "header_text": "",
+              "desc": "Harbor station is closed, shuttle buses are running.",
+              "system_wide_flag": false,
+              "route": [
+                {
+                  "id": 100,
+                  "desc": "Sample",
+                  "no_service_flag": false
+                }
+              ],
+              "location": [
+                {
+                  "id": 31,
+                  "desc": "Sample",
+                  "no_service_flag": true
+                },
+                {
+                  "id": 32,
+                  "desc": "Sample",
+                  "no_service_flag": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "1",
+            "title": "Harbor station is closed, shuttle buses are running.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "1 Harbor station is closed, shuttle buses are running."
+            },
+            "description": "Harbor station is closed, shuttle buses are running.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "UNKNOWN_EFFECT",
+            "category": "flagged-service-alerts-routes",
+            "routes": ["100"],
+            "targets": [
+              {
+                "routeId": "100"
+              },
+              {
+                "stopId": "31"
+              },
+              {
+                "stopId": "32"
+              }
+            ],
+            "stopScoped": false
+          },
+          {
+            "id": "1:stops",
+            "title": "Harbor station is closed, shuttle buses are running.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "1 Harbor station is closed, shuttle buses are running."
+            },
+            "description": "Harbor station is closed, shuttle buses are running.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "NO_SERVICE",
+            "category": "flagged-service-alerts-stops",
+            "routes": ["100"],
+            "targets": [
+              {
+                "stopId": "31"
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a flagged stop stays closed beside a flagged route",
+      "parser": "flagged-service-alerts",
+      "payload": {
+        "resultSet": {
+          "queryTime": 1798080000000,
+          "alert": [
+            {
+              "id": 1,
+              "begin": 1798080000000,
+              "end": null,
+              "header_text": "",
+              "desc": "Line 7 is not running and Oak stop is closed.",
+              "system_wide_flag": false,
+              "route": [
+                {
+                  "id": 7,
+                  "desc": "Sample",
+                  "no_service_flag": true
+                },
+                {
+                  "id": 8,
+                  "desc": "Sample",
+                  "no_service_flag": false
+                }
+              ],
+              "location": [
+                {
+                  "id": 31,
+                  "desc": "Sample",
+                  "no_service_flag": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "1",
+            "title": "Line 7 is not running and Oak stop is closed.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "1 Line 7 is not running and Oak stop is closed."
+            },
+            "description": "Line 7 is not running and Oak stop is closed.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "NO_SERVICE",
+            "category": "flagged-service-alerts-routes",
+            "routes": ["7"],
+            "targets": [
+              {
+                "routeId": "7"
+              }
+            ],
+            "stopScoped": false
+          },
+          {
+            "id": "1:others",
+            "title": "Line 7 is not running and Oak stop is closed.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "1 Line 7 is not running and Oak stop is closed."
+            },
+            "description": "Line 7 is not running and Oak stop is closed.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "UNKNOWN_EFFECT",
+            "category": "flagged-service-alerts-routes",
+            "routes": ["8"],
+            "targets": [
+              {
+                "routeId": "8"
+              }
+            ]
+          },
+          {
+            "id": "1:stops",
+            "title": "Line 7 is not running and Oak stop is closed.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "1 Line 7 is not running and Oak stop is closed."
+            },
+            "description": "Line 7 is not running and Oak stop is closed.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "NO_SERVICE",
+            "category": "flagged-service-alerts-stops",
+            "routes": ["7", "8"],
+            "targets": [
+              {
+                "stopId": "31"
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
       "name": "ETA SPOT announcements beside an unreadable time and group",
       "parser": "etaspot-announcements",
       "payload": {
@@ -3258,6 +3843,30 @@
     }
   ],
   "invalid": [
+    {
+      "name": "flagged alert request that was refused",
+      "parser": "flagged-service-alerts",
+      "payload": {
+        "resultSet": {
+          "errorMessage": {
+            "content": "Invalid request"
+          }
+        }
+      }
+    },
+    {
+      "name": "flagged alert list with nothing readable",
+      "parser": "flagged-service-alerts",
+      "payload": {
+        "resultSet": {
+          "alert": [
+            {
+              "id": 1
+            }
+          ]
+        }
+      }
+    },
     {
       "name": "ETA SPOT refusal in place of announcements",
       "parser": "etaspot-announcements",

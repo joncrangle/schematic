@@ -112,6 +112,23 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Owen Sound and Mobility Transit No service December 25, 26, or January 1.",
+        "url": "https://www.owensound.ca/news-and-public-notices/posts/2026-winter-holiday-season-what-s-open-closed-in-owen-sound/"
+      },
+      {
+        "date": "2026-12-26",
+        "text": "Owen Sound and Mobility Transit No service December 25, 26, or January 1.",
+        "url": "https://www.owensound.ca/news-and-public-notices/posts/2026-winter-holiday-season-what-s-open-closed-in-owen-sound/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Owen Sound and Mobility Transit No service December 25, 26, or January 1.",
+        "url": "https://www.owensound.ca/news-and-public-notices/posts/2026-winter-holiday-season-what-s-open-closed-in-owen-sound/"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4"],
     "rules": [
       {

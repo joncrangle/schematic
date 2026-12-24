@@ -90,6 +90,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "2027 Holiday Closures … New Years Day Friday, January 1st",
+        "url": "https://www.co.davidson.nc.us/258/Transportation"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["30", "31", "32", "33", "34"],
     "routeLineMap": {

@@ -6339,15 +6339,15 @@
       }
     },
     "santa-clarita-transit": {
-      "sourceHash": "9dfc3148f77a88fbc24dc190de603616e96e3cd87400f49c709d74e761d28184",
+      "sourceHash": "e68144f120445b0b2883d63dbcab9dcdbe0463ebabd83c67571da1c55be8c0b4",
       "serviceDates": {
         "from": "20261201",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "07e25ac89384af085f127ac96e4ba3198d3e1ac8f1214c67eda2b63abb3cf4e6",
-          "bytes": 137342
+          "hash": "6074f27a9c3c1375390e4487588a34743bee57b19bfc0812dc61410a53db2700",
+          "bytes": 139220
         }
       ],
       "routes": {
@@ -6722,14 +6722,14 @@
       }
     },
     "soltrans": {
-      "sourceHash": "07d936a6c0ed1f9bb16958a2a43f3c4c9bbfb91cd011aac3ae81e93a1d56c5fe",
+      "sourceHash": "d6101bcd90ec665d8071c86f9df8de180b459362daa3ed86c5e4eb9a90dc6194",
       "serviceDates": {
-        "from": "20260901",
+        "from": "20261222",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "1fe3a4f243d84677fdcfd5c5964ce79f8d1d7cb8e3a972b8ef0f5cb90b5eefe2",
+          "hash": "2fd5f73950394906eeedfd48b8a092e4abda39c66829d2273fe4d837643006d9",
           "bytes": 49784
         }
       ],

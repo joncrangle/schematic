@@ -234,6 +234,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "SunBus and SunDial operate every day of the year, except for Thanksgiving Day and Christmas Day.",
+        "url": "https://www.sunline.org/services/how-to-ride"
+      }
+    ],
     "lineIds": ["1", "11", "2", "3", "4", "5", "6", "7", "8", "9", "10", "14"],
     "routeLineMap": {
       "200": "2",

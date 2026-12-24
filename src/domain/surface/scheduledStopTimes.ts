@@ -48,6 +48,9 @@ export interface ScheduledTrip {
     readonly departure: number | null;
   }[];
 }
+/** Whether a route runs on a YYYY-MM-DD service day; undefined where its timetable doesn't say. */
+export type RouteRunsOn = (date: string) => boolean | undefined;
+
 export interface ScheduledStopLookup {
   (
     requests: readonly ScheduledStopRequest[],
@@ -83,6 +86,8 @@ export interface ScheduledStopLookup {
     startDate?: string,
     scheduledTime?: number,
   ) => boolean;
+  /** The days each published route runs, by every ID the timetable gives it. */
+  readonly routeDays?: () => Effect.Effect<ReadonlyMap<string, RouteRunsOn>, unknown>;
 }
 export function scheduledStopKey(request: ScheduledStopRequest): string {
   return JSON.stringify([

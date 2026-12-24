@@ -83,6 +83,13 @@
   ],
   "popularSurfaceRoutes": ["1N", "1S", "2", "3", "4", "10", "11", "12", "13", "14", "20", "101"],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Friday, December 25, 2026 Christmas Day No Service",
+        "url": "https://www.greatersudbury.ca/live/transit/2026-holiday-schedules/"
+      }
+    ],
     "lineIds": ["1N", "1S", "2", "11", "3", "4", "10", "12", "14", "13", "20"],
     "rules": [
       {

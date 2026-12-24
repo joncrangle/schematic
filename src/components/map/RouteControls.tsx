@@ -11,6 +11,7 @@ import {
 } from "~/domain/surface/direction";
 import { getSurfaceModeMeta } from "~/components/route/routeTrackingHelpers";
 import { RouteDisruptionPill } from "~/components/route/RouteAlertBanner";
+import { LiveDataCredit } from "~/components/legal/LiveDataCredit";
 import { useEscapeKey } from "~/lib/keyboard";
 import { routeBadgeStyle } from "~/components/nearby/nearbyHelpers";
 import { useI18n } from "~/i18n/I18nContext";
@@ -271,6 +272,10 @@ export function RouteControls(props: RouteControlsProps) {
           <Show when={props.alerts && props.alerts.length > 0}>
             <RouteDisruptionPill alerts={props.alerts ?? []} />
           </Show>
+          <LiveDataCredit
+            agencyIds={[props.agencyId]}
+            class="pointer-events-auto mt-1 w-fit rounded-md bg-card/90 px-1.5 py-0.5"
+          />
         </div>
 
         {/* Large Floating Direction Indicator on Right Under Header */}

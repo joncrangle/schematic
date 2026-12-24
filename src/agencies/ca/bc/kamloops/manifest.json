@@ -143,6 +143,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day Friday, Dec 25 No Service",
+        "url": "https://www.bctransit.com/kamloops/schedules-and-maps/holiday/"
+      }
+    ],
     "lineIds": ["1-KAM", "2-KAM", "3-KAM", "4-KAM", "5-KAM", "7-KAM", "10-KAM", "17-KAM"],
     "rules": [
       {

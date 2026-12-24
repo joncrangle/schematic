@@ -2,6 +2,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {
   scheduledStopKey,
+  type RouteRunsOn,
   type ScheduledCall,
   type ScheduledStopLookup,
   type ScheduledStopRequest,
@@ -15,9 +16,11 @@ import {
   scheduleBucket,
   gtfsSeconds,
   dateId,
+  publishedServiceDates,
   serviceDate,
   serviceRunsOn,
   type ScheduleCatalog,
+  type ServiceCalendar,
 } from "./artifacts";
 import { readSchedulePack, type PackCall, type PackTiming, type PackVariant } from "./pack";
 import type { VersionedAssetCache } from "../../staticAssets/versionedAssetCache";
@@ -53,6 +56,18 @@ function serviceEpoch(id: string, timezone: string): number {
 }
 /** A call this near its matched time belongs to that trip's service day, even past midnight. */
 const MATCHED_CALL_REACH_MS = 6 * 3600000;
+
+/** A cron run shares its subrequests, so an agency with more packs loads them over several runs. */
+const MAX_NEW_PACK_READS_FOR_DAYS = 4;
+
+function runsOnCalendars(calendars: readonly ServiceCalendar[]): RouteRunsOn {
+  const dates = publishedServiceDates(calendars);
+  return (date) => {
+    const id = date.replaceAll("-", "");
+    if (!dates || id < dates.from || id > dates.to) return undefined;
+    return calendars.some((calendar) => serviceRunsOn(calendar, id));
+  };
+}
 
 function localDateId(time: number, timezone: string): string {
   return new Intl.DateTimeFormat("en-CA", {
@@ -391,8 +406,33 @@ export function createStaticScheduleResolver(options: {
         }
         return stops;
       }).pipe(Effect.mapError((error) => (error.cause instanceof Error ? error.cause : error)));
+    const routeDays: ScheduledStopLookup["routeDays"] = () =>
+      Effect.tryPromise(async () => {
+        const agency = catalog.agencies[agencyId];
+        if (!agency) throw new Error("Static schedule generation missing");
+        const refs = agency.packs.map((ref) => ({
+          ref,
+          path: scheduleAssetPath(agencyId, ref.hash),
+        }));
+        const fresh = refs.filter(({ path }) => !options.cache.has(path));
+        const isPartial = fresh.length > MAX_NEW_PACK_READS_FOR_DAYS;
+        const packs = await Promise.all(
+          (isPartial ? fresh.slice(0, MAX_NEW_PACK_READS_FOR_DAYS) : refs).map(({ ref, path }) =>
+            options.cache.load(path, ref, (value) => readSchedulePack(value, agencyId)),
+          ),
+        );
+        if (isPartial) throw new Error("Static schedule packs are still loading");
+        const calendarsOf = (route: string) => packs.flatMap((pack) => pack.calendars(route));
+        return new Map(
+          [...Object.keys(agency.routes), ...Object.keys(agency.routeAliases ?? {})].map((id) => [
+            id,
+            runsOnCalendars(rawRouteIds(agency, id).flatMap(calendarsOf)),
+          ]),
+        );
+      }).pipe(Effect.mapError((error) => (error.cause instanceof Error ? error.cause : error)));
     return Object.assign(lookup, {
       callsAt,
+      routeDays,
       stopsByTrip,
       routeIdAliases: () =>
         Object.fromEntries(

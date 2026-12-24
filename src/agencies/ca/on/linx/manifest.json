@@ -222,6 +222,26 @@
   ],
   "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "6"],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "LINX Transit services are not in operation on December 25, 26, and January 1 (with the exception of Route 4).",
+        "url": "https://simcoe.ca/advisory/county-holiday-services-reminder-christmas-new-years-2/",
+        "routeIds": ["1", "2", "3", "5", "6"]
+      },
+      {
+        "date": "2026-12-26",
+        "text": "LINX Transit services are not in operation on December 25, 26, and January 1 (with the exception of Route 4).",
+        "url": "https://simcoe.ca/advisory/county-holiday-services-reminder-christmas-new-years-2/",
+        "routeIds": ["1", "2", "3", "5", "6"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "LINX Transit services are not in operation on December 25, 26, and January 1 (with the exception of Route 4).",
+        "url": "https://simcoe.ca/advisory/county-holiday-services-reminder-christmas-new-years-2/",
+        "routeIds": ["1", "2", "3", "5", "6"]
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "5", "6"],
     "rules": [
       {

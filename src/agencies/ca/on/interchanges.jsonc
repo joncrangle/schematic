@@ -4447,10 +4447,7 @@
       {
         "agencyId": "go",
         "stationName": "Stratford",
-        "stationId": "stratford",
-        "feedStopIds": [
-          "SF"
-        ]
+        "stationId": "stratford"
       },
       {
         "agencyId": "stratford",

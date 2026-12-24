@@ -102,6 +102,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Rider Transit fixed route and ADA Paratransit service does not operate on the following holidays: New Years Day Memorial Day July 4th Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://ckrider.com/about/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Rider Transit fixed route and ADA Paratransit service does not operate on the following holidays: New Years Day Memorial Day July 4th Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://ckrider.com/about/"
+      }
+    ],
     "lineIds": ["BLU", "BRN", "GRN", "ORG", "PUR", "RED", "YEL", "CCX"],
     "routeLineMap": {
       "6726": "BLU",

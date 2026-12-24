@@ -170,6 +170,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Friday, December 25 (Christmas Day): No service; main office closed",
+        "url": "https://mevatransit.com/alerts/christmas-eve-christmas-new-years-day-2/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Friday, January 1 (New Year’s Day): No service; main office closed",
+        "url": "https://mevatransit.com/alerts/christmas-eve-christmas-new-years-day-2/"
+      }
+    ],
     "lineIds": ["1", "2", "9", "10", "17", "20", "24", "28"],
     "routeLineMap": {
       "6168": "1",

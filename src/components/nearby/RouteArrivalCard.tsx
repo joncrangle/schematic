@@ -446,28 +446,27 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
         onKeyDown={handleActionKey(toggleExpanded)}
         class="cursor-pointer select-none"
       >
-        <div class="flex items-center justify-between gap-2 mb-1.5">
-          <div class="flex items-center gap-2 min-w-0">
-            <Show when={props.showAgencyBadge && props.arrival}>
-              <AgencyBadge agencyId={props.arrival?.agencyId ?? ""} />
-            </Show>
-            <span
-              class="shrink-0 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-bold shadow-xs"
-              style={routeBadgeClass()}
-            >
-              <span class="text-[10px] leading-none inline-flex items-center" aria-hidden="true">
-                {props.arrival
-                  ? getSurfaceModeMeta(props.arrival.routeType).icon({ size: 12 })
-                  : null}
-              </span>
-              <span>{props.arrival?.routeShortName}</span>
+        {/* Whatever doesn't fit beside the badges takes the next line, a long route badge included. */}
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 mb-1.5">
+          <Show when={props.showAgencyBadge && props.arrival}>
+            <AgencyBadge agencyId={props.arrival?.agencyId ?? ""} />
+          </Show>
+          <span
+            class="shrink-0 max-w-full inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-bold shadow-xs"
+            style={routeBadgeClass()}
+          >
+            <span class="text-[10px] leading-none inline-flex items-center" aria-hidden="true">
+              {props.arrival
+                ? getSurfaceModeMeta(props.arrival.routeType).icon({ size: 12 })
+                : null}
             </span>
-            <span class="truncate text-[13px] font-semibold text-foreground group-hover:text-white transition-colors">
-              {headerName()}
-            </span>
-          </div>
+            <span class="min-w-0 break-words">{props.arrival?.routeShortName}</span>
+          </span>
+          <span class="flex-1 basis-16 truncate text-[13px] font-semibold text-foreground group-hover:text-white transition-colors">
+            {headerName()}
+          </span>
 
-          <div class="flex items-center gap-1.5 shrink-0">
+          <div class="ml-auto flex flex-wrap items-center justify-end gap-1.5">
             {/* Feed-degraded indicator: countdowns keep
                 ticking from retained data; the chip says they're last known. */}
             <Show when={props.arrival?.arrivalsStale && hasKnownArrivals()}>
@@ -486,7 +485,7 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
               <span
                 role="status"
                 aria-label={t("{{line}} advisory, {{severity}} severity", {
-                  line: chipPresentation()!.label,
+                  line: t(chipPresentation()!.label),
                   severity: chipPresentation()!.severity,
                 })}
                 class={cn(
@@ -497,7 +496,7 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
                 )}
               >
                 <span aria-hidden="true">⚠️</span>
-                <span>{chipPresentation()!.label}</span>
+                <span>{t(chipPresentation()!.label)}</span>
               </span>
             </Show>
             <span class="text-[11px] text-muted-foreground flex items-center gap-1">

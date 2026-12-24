@@ -200,6 +200,28 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day Friday, Dec 25 No Service",
+        "url": "https://www.bctransit.com/comox-valley/schedules-and-maps/holiday/"
+      },
+      {
+        "date": "2026-12-26",
+        "text": "Boxing Day Saturday, Dec 26 No Service",
+        "url": "https://www.bctransit.com/comox-valley/schedules-and-maps/holiday/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day Friday, January 1 No Service",
+        "url": "https://www.bctransit.com/comox-valley/schedules-and-maps/holiday/"
+      },
+      {
+        "date": "2027-02-15",
+        "text": "Family Day Monday, February 15 No Service",
+        "url": "https://www.bctransit.com/comox-valley/schedules-and-maps/holiday/"
+      }
+    ],
     "lineIds": ["1-COM", "2-COM", "4-COM", "8-COM", "10-COM", "11-COM", "12-COM"],
     "rules": [
       {

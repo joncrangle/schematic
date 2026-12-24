@@ -401,6 +401,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("hubup-service-alerts"),
   Schema.Literal("simplify-transit-alerts"),
   Schema.Literal("gtfs-alert-list"),
+  Schema.Literal("flagged-service-alerts"),
   Schema.Literal("eum-search-advisories"),
   Schema.Literal("rendered-advisory-board"),
   Schema.Literal("attribute-advisories"),
@@ -420,6 +421,7 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("service-announcement-board"),
   Schema.Literal("route-notice-index"),
   Schema.Literal("route-status-table"),
+  Schema.Literal("bustime-text-bulletins"),
   Schema.Literal("disruption-details-table"),
   Schema.Literal("stop-closure-table"),
   Schema.Literal("route-station-advisories"),
@@ -895,6 +897,11 @@ export const AlertSourceSchema = Schema.Union([
     noticeSectionWrappers: Schema.optional(Schema.Literal(true)),
     noticeBlocks: Schema.optional(NoticeBlocksSchema),
     noticeList: Schema.optional(NoticeListSchema),
+    /**
+     * For `bustime-text-bulletins`: each timetable route ID and one public stop on it, whose text
+     * board lists that route's bulletins.
+     */
+    routeStops: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
     /** The zone a notice parser's dates are in, when the publisher's differs from the agency's. */
     timeZone: Schema.optional(TimeZoneSchema),
     /**
@@ -1242,7 +1249,13 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   routeAliases: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   directionAliases: Schema.optional(Schema.Record(NonBlankStringSchema, Schema.Literals([0, 1]))),
   timeFormat: Schema.optional(
-    Schema.Literals(["countdown-seconds", "local-time", "clock-12h", "epoch-seconds"]),
+    Schema.Literals([
+      "countdown-seconds",
+      "local-time",
+      "clock-12h",
+      "epoch-seconds",
+      "epoch-milliseconds",
+    ]),
   ),
   /**
    * The calendar day of a `clock-12h` time, as `yyyy-MM-dd` with or without a midnight clock.
@@ -1307,6 +1320,20 @@ const stationDeparturesFeedSchema = Schema.Struct({
     Schema.Array(NonBlankStringSchema).check(Schema.isMinLength(1)),
   ),
   emptyBoardIsError: Schema.optional(Schema.Boolean),
+  /**
+   * One request asks for several stops, comma-separated in `{stopId}`, and one flat list answers.
+   * A stop the answer doesn't name was not read, so its last board stays up as stale.
+   */
+  stopBatch: Schema.optional(
+    Schema.Struct({
+      maxStops: Schema.Int.check(Schema.isBetween({ minimum: 2, maximum: 200 })),
+      /** The field of each departure that names its stop. */
+      stopField: NonBlankStringSchema,
+      /** The list of stops the publisher answered for, and the field that names each. */
+      answeredPath: NonBlankStringSchema,
+      answeredField: NonBlankStringSchema,
+    }),
+  ),
   responseMapping: Schema.optional(StationDeparturesResponseMappingSchema),
   requestsPerMinute: Schema.optional(
     Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10000 })),
@@ -1318,6 +1345,13 @@ const stationDeparturesFeedSchema = Schema.Struct({
     }
     if (feed.requestsPerMinute && !feed.pollIntervalSeconds)
       return { path: ["requestsPerMinute"], issue: "requires pollIntervalSeconds" };
+    if (
+      feed.stopBatch &&
+      (feed.method === "POST" ||
+        feed.responseMapping?.departuresField !== "$" ||
+        feed.responseMapping.networkStations)
+    )
+      return { path: ["stopBatch"], issue: "requires GET and a flat responseMapping" };
     if (feed.pageToken && new URL(feed.pageToken.url).origin !== new URL(feed.url).origin)
       return { path: ["pageToken", "url"], issue: "must share the feed's origin" };
     if (feed.pageToken && !feed.responseMapping)
@@ -2270,11 +2304,18 @@ export type AlertInterpretationConfig = Schema.Schema.Type<typeof AlertInterpret
 const NonEmptyBoundsSchema = Schema.Array(BoundingBoxSchema).check(Schema.isMinLength(1));
 const NonEmptyTransitModesSchema = Schema.Array(TransitModeSchema).check(Schema.isMinLength(1));
 
+/** A source's required acknowledgement, linked beside its live times. */
+export const LiveCreditSchema = Schema.Struct({
+  text: NonBlankStringSchema,
+  url: HttpUrlSchema,
+});
+
 export const AttributionTranslationSchema = Schema.Struct({
   name: Schema.optional(NonBlankStringSchema),
   url: Schema.optional(HttpUrlSchema),
   license: Schema.optional(NonBlankStringSchema),
   licenseIsStatement: Schema.optional(Schema.Boolean),
+  liveCredit: Schema.optional(LiveCreditSchema),
 });
 export type AttributionTranslation = Schema.Schema.Type<typeof AttributionTranslationSchema>;
 
@@ -2285,6 +2326,8 @@ export const AttributionSchema = Schema.Struct({
   license: NonBlankStringSchema,
   /** Render a required acknowledgement verbatim instead of adding a licence prefix. */
   licenseIsStatement: Schema.optional(Schema.Boolean),
+  /** Shown on station cards, Nearby and the route map, where the source requires it. */
+  liveCredit: Schema.optional(LiveCreditSchema),
   translations: Schema.optional(Schema.Record(LocaleSchema, AttributionTranslationSchema)),
 });
 export type Attribution = Schema.Schema.Type<typeof AttributionSchema>;
@@ -2298,16 +2341,19 @@ export function resolveLocalizedAttribution(
   readonly url: string;
   readonly license: string;
   readonly licenseIsStatement?: boolean;
+  readonly liveCredit?: Attribution["liveCredit"];
 } {
   const translations = attribution.translations ?? {};
   const key = lookupLocaleTag(locale, Object.keys(translations));
   const variant = key === undefined ? undefined : translations[key];
   const licenseIsStatement = variant?.licenseIsStatement ?? attribution.licenseIsStatement;
+  const liveCredit = variant?.liveCredit ?? attribution.liveCredit;
   return {
     name: variant?.name ?? attribution.name,
     url: variant?.url ?? attribution.url,
     license: variant?.license ?? attribution.license,
     ...(licenseIsStatement === undefined ? {} : { licenseIsStatement }),
+    ...(liveCredit === undefined ? {} : { liveCredit }),
   };
 }
 

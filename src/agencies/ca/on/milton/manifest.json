@@ -88,6 +88,23 @@
   ],
   "popularSurfaceRoutes": ["1", "2", "3", "6", "7", "9A", "9B", "21"],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Milton Transit will not be operating on the following dates: Friday, Dec. 25, 2026 Saturday, Dec. 26, 2026 Friday, Jan. 1, 2027",
+        "url": "https://www.milton.ca/news/posts/holiday-closures/"
+      },
+      {
+        "date": "2026-12-26",
+        "text": "Milton Transit will not be operating on the following dates: Friday, Dec. 25, 2026 Saturday, Dec. 26, 2026 Friday, Jan. 1, 2027",
+        "url": "https://www.milton.ca/news/posts/holiday-closures/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Milton Transit will not be operating on the following dates: Friday, Dec. 25, 2026 Saturday, Dec. 26, 2026 Friday, Jan. 1, 2027",
+        "url": "https://www.milton.ca/news/posts/holiday-closures/"
+      }
+    ],
     "lineIds": ["1", "2", "3", "6", "7", "9", "21"],
     "routeLineMap": {
       "9A": "9",

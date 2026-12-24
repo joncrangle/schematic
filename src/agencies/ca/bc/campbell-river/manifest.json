@@ -158,6 +158,28 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day Friday, Dec 25 No service",
+        "url": "https://www.bctransit.com/campbell-river/schedules-and-maps/holiday/"
+      },
+      {
+        "date": "2026-12-26",
+        "text": "Boxing Day Saturday, Dec 26 No service",
+        "url": "https://www.bctransit.com/campbell-river/schedules-and-maps/holiday/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day Friday, January 1 No Service",
+        "url": "https://www.bctransit.com/campbell-river/schedules-and-maps/holiday/"
+      },
+      {
+        "date": "2027-02-15",
+        "text": "Family Day Monday, February 15 No Service",
+        "url": "https://www.bctransit.com/campbell-river/schedules-and-maps/holiday/"
+      }
+    ],
     "lineIds": ["1-CAM", "2-CAM", "3-CAM", "6-CAM", "8-CAM"],
     "rules": [
       {
