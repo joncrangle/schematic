@@ -868,6 +868,41 @@
     ]
   },
   {
+    "id": "amtrak-cta-flixbus-us-chicago",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Chicago",
+        "stationId": "chicago"
+      },
+      {
+        "agencyId": "cta",
+        "stationName": "Jackson & Clinton",
+        "feedStopIds": [
+          "12713",
+          "14461",
+          "14484",
+          "18250",
+          "18251",
+          "18252",
+          "18662",
+          "4992",
+          "6351",
+          "6361",
+          "67",
+          "84"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Chicago Train Station",
+        "feedStopIds": [
+          "35b86845-c364-4f30-8bcb-45fe201e4c3d"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-cttransit-berlinamtrak",
     "endpoints": [
       {
@@ -1722,23 +1757,6 @@
         "stationName": "Chemult Train Station",
         "feedStopIds": [
           "ce870a3e-6de2-4029-a59c-71a12c0471ac"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-chicago",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Chicago",
-        "stationId": "chicago"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Chicago Train Station",
-        "feedStopIds": [
-          "35b86845-c364-4f30-8bcb-45fe201e4c3d"
         ]
       }
     ]
