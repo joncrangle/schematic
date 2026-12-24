@@ -12,6 +12,7 @@ import {
   scheduledHeadsignDestination,
 } from "~/domain/surface/direction";
 import { inferDestination } from "~/domain/surface/direction/options";
+import { encodePolyline } from "~/domain/map/MapGeometry";
 
 describe("getRouteDirections", () => {
   it("does not mark an operator label just because it matches English fallback text", () => {
