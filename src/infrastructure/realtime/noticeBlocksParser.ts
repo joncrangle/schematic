@@ -498,14 +498,22 @@ function scope(
   labels: readonly string[],
   routeNames: Readonly<Record<string, readonly string[]>>,
 ): string[] {
-  const routeIds = new Set<string>();
-  for (const label of labels) {
-    const names = [label, label.split(":")[0]!.trim()].map((name) => name.toLowerCase());
-    const ids = Object.entries(routeNames)
+  const idsOf = (label: string) => {
+    const names = [label, label.split(":")[0]!].map((name) => name.trim().toLowerCase());
+    return Object.entries(routeNames)
       .filter(([, aliases]) => aliases.some((alias) => names.includes(alias.toLowerCase())))
       .map(([id]) => id);
-    if (!ids.length) return [];
-    for (const id of ids) routeIds.add(id);
+  };
+  const routeIds = new Set<string>();
+  for (const label of labels) {
+    const whole = idsOf(label);
+    // Some publishers list every route in one label, such as `4, 7`.
+    const parts = whole.length ? [whole] : label.split(",").map(idsOf);
+    if (parts.some((ids) => !ids.length)) return [];
+    // A list of every route is about the whole network, so a closure in it closes the network.
+    if (parts.length > 1 && new Set(parts.flat()).size === Object.keys(routeNames).length)
+      return [];
+    for (const id of parts.flat()) routeIds.add(id);
   }
   return [...routeIds].sort();
 }

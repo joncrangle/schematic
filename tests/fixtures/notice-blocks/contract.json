@@ -886,6 +886,34 @@
       ]
     },
     {
+      "name": "splits one label that lists its routes, and leaves a list of every route or with an unknown one systemwide",
+      "noticeBlocks": {
+        "block": ".card",
+        "routes": ".tag"
+      },
+      "html": "<!doctype html><html><body><main><div class=\"card\"><span class=\"tag\"> 7, Route 7 </span><h3>Delays</h3><p>Traffic</p></div><div class=\"card\"><span class=\"tag\">4, 9</span><h3>Storm</h3><p>Rain</p></div><div class=\"card\"><span class=\"tag\">4, 7</span><h3>Holiday</h3><p>Closed</p></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#delays",
+          "title": "Delays",
+          "description": "7, Route 7\nTraffic\n[Details](https://example.test/notices)",
+          "routeIds": [
+            "R7"
+          ]
+        },
+        {
+          "id": "https://example.test/notices#storm",
+          "title": "Storm",
+          "description": "4, 9\nRain\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#holiday",
+          "title": "Holiday",
+          "description": "4, 7\nClosed\n[Details](https://example.test/notices)"
+        }
+      ]
+    },
+    {
       "name": "lists no notice from a flat list with only its introduction",
       "noticeBlocks": {
         "block": ".content",
