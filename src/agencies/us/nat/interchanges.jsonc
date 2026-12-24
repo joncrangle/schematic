@@ -344,7 +344,7 @@
     ]
   },
   {
-    "id": "amtrak-caltrain-santaclaraamtrak",
+    "id": "amtrak-caltrain-santa-clara-vta-santaclaraamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -357,8 +357,37 @@
         "agencyId": "caltrain",
         "stationName": "Santa Clara",
         "stationId": "santa-clara"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Santa Clara Transit Center",
+        "stationId": "santa-clara-transit-center",
+        "feedStopIds": [
+          "1",
+          "1316",
+          "1474",
+          "2745",
+          "391",
+          "392",
+          "460",
+          "461",
+          "5228",
+          "5764",
+          "5843"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "caltrain": {
+        "dx": -41,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "santa-clara-vta": {
+        "dx": 68.9,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-camtran-flixbus-us-westmoreland-transit-johnstownamtrak",
@@ -3771,16 +3800,43 @@
           "867",
           "871"
         ]
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "San Jose Diridon",
+        "stationId": "diridon",
+        "feedStopIds": [
+          "2936",
+          "3025",
+          "3072",
+          "3139",
+          "3413",
+          "406",
+          "408",
+          "409",
+          "445",
+          "446",
+          "4514",
+          "5374",
+          "5381",
+          "5388",
+          "5389"
+        ]
       }
     ],
     "badgeOffsets": {
       "caltrain": {
-        "dx": -63.35,
+        "dx": -86,
         "dy": -28
       },
       "santa-cruz-metro": {
-        "dx": 28,
-        "dy": -28
+        "dx": 0,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "santa-clara-vta": {
+        "dx": 0,
+        "dy": -44
       }
     }
   },
@@ -6490,6 +6546,28 @@
         "stationName": "Amtrak Goleta",
         "feedStopIds": [
           "1175"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-santa-clara-vta-santaclaragreatamericaamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Santa Clara Great America Amtrak",
+        "feedStopIds": [
+          "GAC"
+        ]
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Lick Mill",
+        "stationId": "lick-mill",
+        "feedStopIds": [
+          "4692",
+          "4799",
+          "4808"
         ]
       }
     ]

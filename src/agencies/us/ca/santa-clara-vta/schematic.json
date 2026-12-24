@@ -1,0 +1,3584 @@
+{
+  "viewBoxWidth": 2440,
+  "viewBoxHeight": 2820,
+  "lines": [
+    {
+      "id": "Rapid 523",
+      "name": "Lockheed Martin - San Jose State",
+      "color": "#29588C",
+      "points": [
+        {
+          "x": 640,
+          "y": 220
+        },
+        {
+          "x": 640,
+          "y": 1000
+        },
+        {
+          "x": 420,
+          "y": 1220
+        },
+        {
+          "x": 490,
+          "y": 1290
+        },
+        {
+          "x": 1660,
+          "y": 1290
+        },
+        {
+          "x": 1660,
+          "y": 1110
+        },
+        {
+          "x": 1800,
+          "y": 1110
+        }
+      ]
+    },
+    {
+      "id": "Rapid 568",
+      "name": "San Jose Diridon - Gilroy",
+      "color": "#29588C",
+      "points": [
+        {
+          "x": 1440,
+          "y": 1110
+        },
+        {
+          "x": 1660,
+          "y": 1110
+        },
+        {
+          "x": 1660,
+          "y": 1200
+        },
+        {
+          "x": 1770,
+          "y": 1200
+        },
+        {
+          "x": 1860,
+          "y": 1290
+        },
+        {
+          "x": 1860,
+          "y": 2590
+        }
+      ]
+    },
+    {
+      "id": "Rapid 500",
+      "name": "San Jose Diridon - Berryessa BART",
+      "color": "#E4002B",
+      "points": [
+        {
+          "x": 1440,
+          "y": 1110
+        },
+        {
+          "x": 1800,
+          "y": 1110
+        },
+        {
+          "x": 1860,
+          "y": 1050
+        },
+        {
+          "x": 1860,
+          "y": 870
+        }
+      ]
+    },
+    {
+      "id": "Rapid 522",
+      "name": "Palo Alto - Eastridge",
+      "color": "#E4002B",
+      "points": [
+        {
+          "x": 210,
+          "y": 340
+        },
+        {
+          "x": 210,
+          "y": 710
+        },
+        {
+          "x": 310,
+          "y": 810
+        },
+        {
+          "x": 860,
+          "y": 810
+        },
+        {
+          "x": 1160,
+          "y": 1110
+        },
+        {
+          "x": 2300,
+          "y": 1110
+        },
+        {
+          "x": 2300,
+          "y": 1370
+        }
+      ]
+    },
+    {
+      "id": "Green Line",
+      "name": "Old Ironsides - Winchester",
+      "color": "#379400",
+      "points": [
+        {
+          "x": 1240,
+          "y": 220
+        },
+        {
+          "x": 1570,
+          "y": 220
+        },
+        {
+          "x": 1660,
+          "y": 310
+        },
+        {
+          "x": 1660,
+          "y": 1290
+        },
+        {
+          "x": 1620,
+          "y": 1290
+        },
+        {
+          "x": 1440,
+          "y": 1110
+        },
+        {
+          "x": 1400,
+          "y": 1150
+        },
+        {
+          "x": 1400,
+          "y": 1710
+        }
+      ]
+    },
+    {
+      "id": "Blue Line",
+      "name": "Baypointe - Santa Teresa",
+      "color": "#007ACC",
+      "points": [
+        {
+          "x": 1780,
+          "y": 220
+        },
+        {
+          "x": 1750,
+          "y": 220
+        },
+        {
+          "x": 1660,
+          "y": 310
+        },
+        {
+          "x": 1660,
+          "y": 2170
+        }
+      ]
+    },
+    {
+      "id": "Orange Line",
+      "name": "Mountain View - Alum Rock",
+      "color": "#CC6600",
+      "points": [
+        {
+          "x": 350,
+          "y": 550
+        },
+        {
+          "x": 350,
+          "y": 310
+        },
+        {
+          "x": 440,
+          "y": 220
+        },
+        {
+          "x": 2210,
+          "y": 220
+        },
+        {
+          "x": 2300,
+          "y": 310
+        },
+        {
+          "x": 2300,
+          "y": 1110
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "mountain-view",
+      "name": "Mountain View",
+      "x": 350,
+      "y": 550,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 378,
+        "y": 554,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "whisman",
+      "name": "Whisman",
+      "x": 350,
+      "y": 460,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 378,
+        "y": 464,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "middlefield",
+      "name": "Middlefield",
+      "x": 350,
+      "y": 370,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 378,
+        "y": 374,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bayshore-nasa",
+      "name": "Bayshore NASA",
+      "x": 440,
+      "y": 220,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 440,
+        "y": 192,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "moffett-park",
+      "name": "Moffett Park",
+      "x": 540,
+      "y": 220,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 540,
+        "y": 260,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lockheed-martin",
+      "name": "Lockheed Martin",
+      "x": 640,
+      "y": 220,
+      "lines": ["Orange Line", "Rapid 523"],
+      "label": {
+        "x": 640,
+        "y": 192,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "borregas",
+      "name": "Borregas",
+      "x": 740,
+      "y": 220,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 740,
+        "y": 260,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "crossman",
+      "name": "Crossman",
+      "x": 840,
+      "y": 220,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 840,
+        "y": 192,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fair-oaks",
+      "name": "Fair Oaks",
+      "x": 940,
+      "y": 220,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 940,
+        "y": 260,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "vienna",
+      "name": "Vienna",
+      "x": 1040,
+      "y": 220,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 1040,
+        "y": 192,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "reamwood",
+      "name": "Reamwood",
+      "x": 1140,
+      "y": 220,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 1140,
+        "y": 260,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "old-ironsides",
+      "name": "Old Ironsides",
+      "x": 1240,
+      "y": 220,
+      "lines": ["Orange Line", "Green Line"],
+      "label": {
+        "x": 1240,
+        "y": 192,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "great-america",
+      "name": "Great America",
+      "x": 1340,
+      "y": 220,
+      "lines": ["Orange Line", "Green Line"],
+      "label": {
+        "x": 1340,
+        "y": 260,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lick-mill",
+      "name": "Lick Mill",
+      "x": 1440,
+      "y": 220,
+      "lines": ["Orange Line", "Green Line"],
+      "label": {
+        "x": 1440,
+        "y": 192,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "champion",
+      "name": "Champion",
+      "x": 1540,
+      "y": 220,
+      "lines": ["Orange Line", "Green Line"],
+      "label": {
+        "x": 1540,
+        "y": 260,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "baypointe",
+      "name": "Baypointe",
+      "x": 1780,
+      "y": 220,
+      "lines": ["Orange Line", "Blue Line"],
+      "label": {
+        "x": 1780,
+        "y": 192,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cisco",
+      "name": "Cisco",
+      "x": 1900,
+      "y": 220,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 1900,
+        "y": 260,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alder",
+      "name": "Alder",
+      "x": 2010,
+      "y": 220,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 2010,
+        "y": 192,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "great-mall",
+      "name": "Great Mall",
+      "x": 2130,
+      "y": 220,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 2130,
+        "y": 260,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "milpitas",
+      "name": "Milpitas",
+      "x": 2300,
+      "y": 350,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 2328,
+        "y": 354,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cropley",
+      "name": "Cropley",
+      "x": 2300,
+      "y": 470,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 2328,
+        "y": 474,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hostetter",
+      "name": "Hostetter",
+      "x": 2300,
+      "y": 590,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 2328,
+        "y": 594,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "berryessa",
+      "name": "Berryessa",
+      "x": 2300,
+      "y": 710,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 2328,
+        "y": 714,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "penitencia-creek",
+      "name": "Penitencia Creek",
+      "x": 2300,
+      "y": 830,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 2328,
+        "y": 834,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mckee",
+      "name": "McKee",
+      "x": 2300,
+      "y": 950,
+      "lines": ["Orange Line"],
+      "label": {
+        "x": 2328,
+        "y": 954,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alum-rock",
+      "name": "Alum Rock",
+      "x": 2300,
+      "y": 1110,
+      "lines": ["Orange Line", "Rapid 522"],
+      "label": {
+        "x": 2328,
+        "y": 1114,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tasman",
+      "name": "Tasman",
+      "x": 1660,
+      "y": 310,
+      "lines": ["Blue Line", "Green Line"],
+      "label": {
+        "x": 1688,
+        "y": 314,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "river-oaks",
+      "name": "River Oaks",
+      "x": 1660,
+      "y": 380,
+      "lines": ["Blue Line", "Green Line"],
+      "label": {
+        "x": 1688,
+        "y": 384,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "orchard",
+      "name": "Orchard",
+      "x": 1660,
+      "y": 450,
+      "lines": ["Blue Line", "Green Line"],
+      "label": {
+        "x": 1688,
+        "y": 454,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bonaventura",
+      "name": "Bonaventura",
+      "x": 1660,
+      "y": 520,
+      "lines": ["Blue Line", "Green Line"],
+      "label": {
+        "x": 1688,
+        "y": 524,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "component",
+      "name": "Component",
+      "x": 1660,
+      "y": 590,
+      "lines": ["Blue Line", "Green Line"],
+      "label": {
+        "x": 1688,
+        "y": 594,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "karina",
+      "name": "Karina",
+      "x": 1660,
+      "y": 660,
+      "lines": ["Blue Line", "Green Line"],
+      "label": {
+        "x": 1688,
+        "y": 664,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "metro-airport",
+      "name": "Metro/Airport",
+      "x": 1660,
+      "y": 730,
+      "lines": ["Blue Line", "Green Line"],
+      "label": {
+        "x": 1688,
+        "y": 734,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gish",
+      "name": "Gish",
+      "x": 1660,
+      "y": 800,
+      "lines": ["Blue Line", "Green Line"],
+      "label": {
+        "x": 1688,
+        "y": 804,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "civic-center",
+      "name": "Civic Center",
+      "x": 1660,
+      "y": 870,
+      "lines": ["Blue Line", "Green Line"],
+      "label": {
+        "x": 1688,
+        "y": 874,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "japantown-ayer",
+      "name": "Japantown/Ayer",
+      "x": 1660,
+      "y": 940,
+      "lines": ["Blue Line", "Green Line"],
+      "label": {
+        "x": 1688,
+        "y": 944,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "saint-james",
+      "name": "Saint James",
+      "x": 1660,
+      "y": 1010,
+      "lines": ["Blue Line", "Green Line"],
+      "label": {
+        "x": 1688,
+        "y": 1014,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "santa-clara-station",
+      "name": "Santa Clara Station",
+      "x": 1660,
+      "y": 1110,
+      "lines": ["Blue Line", "Green Line", "Rapid 500", "Rapid 522", "Rapid 523", "Rapid 568"],
+      "label": {
+        "x": 1684,
+        "y": 1092,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "san-antonio",
+      "name": "San Antonio",
+      "x": 1660,
+      "y": 1200,
+      "lines": ["Blue Line", "Green Line", "Rapid 523", "Rapid 568"],
+      "label": {
+        "x": 1632,
+        "y": 1204,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "convention-center",
+      "name": "Convention Center",
+      "x": 1660,
+      "y": 1290,
+      "lines": ["Blue Line", "Green Line", "Rapid 523"],
+      "label": {
+        "x": 1688,
+        "y": 1294,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "childrens-discovery-museum",
+      "name": "Children's Discovery Museum",
+      "x": 1660,
+      "y": 1370,
+      "lines": ["Blue Line"],
+      "label": {
+        "x": 1632,
+        "y": 1374,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "virginia",
+      "name": "Virginia",
+      "x": 1660,
+      "y": 1450,
+      "lines": ["Blue Line"],
+      "label": {
+        "x": 1632,
+        "y": 1454,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tamien",
+      "name": "Tamien",
+      "x": 1660,
+      "y": 1530,
+      "lines": ["Blue Line"],
+      "label": {
+        "x": 1632,
+        "y": 1534,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "curtner",
+      "name": "Curtner",
+      "x": 1660,
+      "y": 1610,
+      "lines": ["Blue Line"],
+      "label": {
+        "x": 1632,
+        "y": 1614,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "capitol",
+      "name": "Capitol",
+      "x": 1660,
+      "y": 1690,
+      "lines": ["Blue Line"],
+      "label": {
+        "x": 1632,
+        "y": 1694,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "branham",
+      "name": "Branham",
+      "x": 1660,
+      "y": 1770,
+      "lines": ["Blue Line"],
+      "label": {
+        "x": 1632,
+        "y": 1774,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ohlone-chynoweth",
+      "name": "Ohlone-Chynoweth",
+      "x": 1660,
+      "y": 1850,
+      "lines": ["Blue Line"],
+      "label": {
+        "x": 1632,
+        "y": 1854,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "blossom-hill",
+      "name": "Blossom Hill",
+      "x": 1660,
+      "y": 1930,
+      "lines": ["Blue Line"],
+      "label": {
+        "x": 1632,
+        "y": 1934,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "snell",
+      "name": "Snell",
+      "x": 1660,
+      "y": 2010,
+      "lines": ["Blue Line"],
+      "label": {
+        "x": 1632,
+        "y": 2014,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cottle",
+      "name": "Cottle",
+      "x": 1660,
+      "y": 2090,
+      "lines": ["Blue Line"],
+      "label": {
+        "x": 1632,
+        "y": 2094,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "santa-teresa",
+      "name": "Santa Teresa",
+      "x": 1660,
+      "y": 2170,
+      "lines": ["Blue Line"],
+      "label": {
+        "x": 1632,
+        "y": 2174,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "san-fernando",
+      "name": "San Fernando",
+      "x": 1540,
+      "y": 1210,
+      "lines": ["Green Line"],
+      "label": {
+        "x": 1518,
+        "y": 1230,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "diridon",
+      "name": "San Jose Diridon",
+      "x": 1440,
+      "y": 1110,
+      "lines": ["Green Line", "Rapid 500", "Rapid 522", "Rapid 568"],
+      "label": {
+        "x": 1440,
+        "y": 1082,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "race",
+      "name": "Race",
+      "x": 1400,
+      "y": 1220,
+      "lines": ["Green Line"],
+      "label": {
+        "x": 1372,
+        "y": 1224,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fruitdale",
+      "name": "Fruitdale",
+      "x": 1400,
+      "y": 1390,
+      "lines": ["Green Line"],
+      "label": {
+        "x": 1372,
+        "y": 1394,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bascom",
+      "name": "Bascom",
+      "x": 1400,
+      "y": 1470,
+      "lines": ["Green Line"],
+      "label": {
+        "x": 1372,
+        "y": 1474,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hamilton",
+      "name": "Hamilton",
+      "x": 1400,
+      "y": 1550,
+      "lines": ["Green Line"],
+      "label": {
+        "x": 1372,
+        "y": 1554,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "campbell",
+      "name": "Campbell",
+      "x": 1400,
+      "y": 1630,
+      "lines": ["Green Line"],
+      "label": {
+        "x": 1372,
+        "y": 1634,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "winchester",
+      "name": "Winchester",
+      "x": 1400,
+      "y": 1710,
+      "lines": ["Green Line"],
+      "label": {
+        "x": 1372,
+        "y": 1714,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "palo-alto",
+      "name": "Palo Alto Transit Center",
+      "x": 210,
+      "y": 340,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 182,
+        "y": 344,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "galvez",
+      "name": "El Camino & Embarcadero",
+      "x": 210,
+      "y": 430,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 182,
+        "y": 434,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "california-ave",
+      "name": "El Camino & California",
+      "x": 210,
+      "y": 510,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 182,
+        "y": 514,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "page-mill",
+      "name": "El Camino & Page Mill",
+      "x": 210,
+      "y": 590,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 182,
+        "y": 594,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "arastradero",
+      "name": "El Camino & Arastradero",
+      "x": 210,
+      "y": 670,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 182,
+        "y": 674,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "showers",
+      "name": "El Camino & Showers",
+      "x": 310,
+      "y": 810,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 310,
+        "y": 850,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "castro",
+      "name": "El Camino & Castro",
+      "x": 390,
+      "y": 810,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 390,
+        "y": 782,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bernardo",
+      "name": "El Camino & Bernardo",
+      "x": 540,
+      "y": 810,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 540,
+        "y": 850,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sunnyvale-el-camino",
+      "name": "El Camino & Sunnyvale",
+      "x": 640,
+      "y": 810,
+      "lines": ["Rapid 522", "Rapid 523"],
+      "label": {
+        "x": 616,
+        "y": 790,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fair-oaks-el-camino",
+      "name": "El Camino & Fair Oaks",
+      "x": 720,
+      "y": 810,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 720,
+        "y": 782,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wolfe",
+      "name": "El Camino & Wolfe",
+      "x": 800,
+      "y": 810,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 800,
+        "y": 850,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lawrence",
+      "name": "El Camino & Lawrence",
+      "x": 900,
+      "y": 850,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 924,
+        "y": 846,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kiely",
+      "name": "El Camino & Kiely",
+      "x": 960,
+      "y": 910,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 984,
+        "y": 906,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "scott",
+      "name": "El Camino & Scott",
+      "x": 1020,
+      "y": 970,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 1044,
+        "y": 966,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "santa-clara-transit-center",
+      "name": "Santa Clara Transit Center",
+      "x": 1090,
+      "y": 1040,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 1114,
+        "y": 1036,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "naglee",
+      "name": "The Alameda & Naglee",
+      "x": 1190,
+      "y": 1110,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 1164,
+        "y": 1084,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hanchett",
+      "name": "The Alameda & Hanchett",
+      "x": 1310,
+      "y": 1110,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 1310,
+        "y": 1150,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "almaden",
+      "name": "Santa Clara & Almaden",
+      "x": 1570,
+      "y": 1110,
+      "lines": ["Rapid 500", "Rapid 522", "Rapid 568"],
+      "label": {
+        "x": 1570,
+        "y": 1150,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sixth",
+      "name": "San Jose State: Santa Clara & 6th",
+      "x": 1800,
+      "y": 1110,
+      "lines": ["Rapid 500", "Rapid 522", "Rapid 523"],
+      "label": {
+        "x": 1800,
+        "y": 1150,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "seventeenth",
+      "name": "Santa Clara & 17th",
+      "x": 1900,
+      "y": 1110,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 1900,
+        "y": 1082,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "twenty-fourth",
+      "name": "Santa Clara & 24th",
+      "x": 1990,
+      "y": 1110,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 1990,
+        "y": 1150,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "king",
+      "name": "Alum Rock & King",
+      "x": 2080,
+      "y": 1110,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 2080,
+        "y": 1082,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jackson",
+      "name": "Alum Rock & Jackson",
+      "x": 2190,
+      "y": 1110,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 2190,
+        "y": 1150,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "story",
+      "name": "Capitol & Story",
+      "x": 2300,
+      "y": 1200,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 2328,
+        "y": 1204,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ocala",
+      "name": "Capitol & Ocala",
+      "x": 2300,
+      "y": 1280,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 2328,
+        "y": 1284,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eastridge",
+      "name": "Eastridge Transit Center",
+      "x": 2300,
+      "y": 1370,
+      "lines": ["Rapid 522"],
+      "label": {
+        "x": 2328,
+        "y": 1374,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "taylor",
+      "name": "Taylor & 11th",
+      "x": 1860,
+      "y": 980,
+      "lines": ["Rapid 500"],
+      "label": {
+        "x": 1888,
+        "y": 984,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "berryessa-bart",
+      "name": "Berryessa BART",
+      "x": 1860,
+      "y": 870,
+      "lines": ["Rapid 500"],
+      "label": {
+        "x": 1888,
+        "y": 874,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "innovation",
+      "name": "Mathilda & Innovation",
+      "x": 640,
+      "y": 300,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 668,
+        "y": 304,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ross",
+      "name": "Mathilda & Ross",
+      "x": 640,
+      "y": 370,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 668,
+        "y": 374,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "almanor",
+      "name": "Mathilda & Almanor",
+      "x": 640,
+      "y": 440,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 668,
+        "y": 444,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "maude",
+      "name": "Mathilda & Maude",
+      "x": 640,
+      "y": 510,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 668,
+        "y": 514,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mathilda-california",
+      "name": "Mathilda & California",
+      "x": 640,
+      "y": 580,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 668,
+        "y": 584,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sunnyvale",
+      "name": "Sunnyvale Transit Center",
+      "x": 640,
+      "y": 670,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 668,
+        "y": 674,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fremont",
+      "name": "Sunnyvale-Saratoga & Fremont",
+      "x": 640,
+      "y": 900,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 668,
+        "y": 904,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "homestead",
+      "name": "Homestead & Sunnyvale-Saratoga",
+      "x": 640,
+      "y": 980,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 668,
+        "y": 984,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stelling-homestead",
+      "name": "Stelling & Homestead",
+      "x": 580,
+      "y": 1060,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 604,
+        "y": 1070,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "greenleaf",
+      "name": "Stelling & Greenleaf",
+      "x": 500,
+      "y": 1140,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 524,
+        "y": 1150,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "de-anza-college",
+      "name": "De Anza College",
+      "x": 420,
+      "y": 1220,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 392,
+        "y": 1224,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "de-anza",
+      "name": "Stevens Creek & De Anza",
+      "x": 510,
+      "y": 1290,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 510,
+        "y": 1330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "miller",
+      "name": "Stevens Creek & Miller",
+      "x": 595,
+      "y": 1290,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 595,
+        "y": 1262,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stern",
+      "name": "Stevens Creek & Stern",
+      "x": 675,
+      "y": 1290,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 675,
+        "y": 1330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "loma-linda",
+      "name": "Stevens Creek & Loma Linda",
+      "x": 765,
+      "y": 1290,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 765,
+        "y": 1262,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kiely-stevens-creek",
+      "name": "Stevens Creek & Kiely",
+      "x": 855,
+      "y": 1290,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 855,
+        "y": 1330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cypress",
+      "name": "Stevens Creek & Cypress",
+      "x": 945,
+      "y": 1290,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 945,
+        "y": 1262,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "winchester-stevens-creek",
+      "name": "Stevens Creek & Winchester",
+      "x": 1035,
+      "y": 1290,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 1035,
+        "y": 1330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "valley-fair",
+      "name": "Valley Fair / Santana Row",
+      "x": 1125,
+      "y": 1290,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 1125,
+        "y": 1262,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bascom-san-carlos",
+      "name": "San Carlos & Bascom",
+      "x": 1215,
+      "y": 1290,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 1215,
+        "y": 1330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meridian",
+      "name": "San Carlos & Meridian",
+      "x": 1300,
+      "y": 1290,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 1300,
+        "y": 1262,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "barack-obama",
+      "name": "San Carlos & Barack Obama",
+      "x": 1520,
+      "y": 1290,
+      "lines": ["Rapid 523"],
+      "label": {
+        "x": 1520,
+        "y": 1330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "keyes",
+      "name": "1st & Keyes",
+      "x": 1860,
+      "y": 1380,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 1384,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cottage-grove",
+      "name": "Monterey & Cottage Grove",
+      "x": 1860,
+      "y": 1460,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 1464,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tully",
+      "name": "Monterey & Tully",
+      "x": 1860,
+      "y": 1540,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 1544,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fehren",
+      "name": "Monterey & Fehren",
+      "x": 1860,
+      "y": 1620,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 1624,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "senter",
+      "name": "Monterey & Senter",
+      "x": 1860,
+      "y": 1700,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 1704,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "roeder",
+      "name": "Monterey & Chynoweth",
+      "x": 1860,
+      "y": 1780,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 1784,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "blossom-hill-caltrain",
+      "name": "Blossom Hill Caltrain",
+      "x": 1860,
+      "y": 1860,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 1864,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "flintwell",
+      "name": "Monterey & Flintwell",
+      "x": 1860,
+      "y": 1940,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 1944,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cochrane",
+      "name": "Monterey & Cochrane",
+      "x": 1860,
+      "y": 2020,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 2024,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "morgan-hill",
+      "name": "Downtown Morgan Hill",
+      "x": 1860,
+      "y": 2100,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 2104,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dunne",
+      "name": "Monterey & Dunne",
+      "x": 1860,
+      "y": 2180,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 2184,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tennant",
+      "name": "Monterey & Tennant",
+      "x": 1860,
+      "y": 2260,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 2264,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "san-martin",
+      "name": "Monterey & San Martin",
+      "x": 1860,
+      "y": 2340,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 2344,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "farrell",
+      "name": "Monterey & Farrell",
+      "x": 1860,
+      "y": 2420,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 2424,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "howson",
+      "name": "Monterey & Howson",
+      "x": 1860,
+      "y": 2500,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 2504,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gilroy",
+      "name": "Gilroy Transit Center",
+      "x": 1860,
+      "y": 2590,
+      "lines": ["Rapid 568"],
+      "label": {
+        "x": 1888,
+        "y": 2594,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "Orange Line": [
+      "mountain-view",
+      "whisman",
+      "middlefield",
+      "bayshore-nasa",
+      "moffett-park",
+      "lockheed-martin",
+      "borregas",
+      "crossman",
+      "fair-oaks",
+      "vienna",
+      "reamwood",
+      "old-ironsides",
+      "great-america",
+      "lick-mill",
+      "champion",
+      "baypointe",
+      "cisco",
+      "alder",
+      "great-mall",
+      "milpitas",
+      "cropley",
+      "hostetter",
+      "berryessa",
+      "penitencia-creek",
+      "mckee",
+      "alum-rock"
+    ],
+    "Blue Line": [
+      "baypointe",
+      "tasman",
+      "river-oaks",
+      "orchard",
+      "bonaventura",
+      "component",
+      "karina",
+      "metro-airport",
+      "gish",
+      "civic-center",
+      "japantown-ayer",
+      "saint-james",
+      "santa-clara-station",
+      "san-antonio",
+      "convention-center",
+      "childrens-discovery-museum",
+      "virginia",
+      "tamien",
+      "curtner",
+      "capitol",
+      "branham",
+      "ohlone-chynoweth",
+      "blossom-hill",
+      "snell",
+      "cottle",
+      "santa-teresa"
+    ],
+    "Green Line": [
+      "old-ironsides",
+      "great-america",
+      "lick-mill",
+      "champion",
+      "tasman",
+      "river-oaks",
+      "orchard",
+      "bonaventura",
+      "component",
+      "karina",
+      "metro-airport",
+      "gish",
+      "civic-center",
+      "japantown-ayer",
+      "saint-james",
+      "santa-clara-station",
+      "san-antonio",
+      "convention-center",
+      "san-fernando",
+      "diridon",
+      "race",
+      "fruitdale",
+      "bascom",
+      "hamilton",
+      "campbell",
+      "winchester"
+    ],
+    "Rapid 500": ["diridon", "almaden", "santa-clara-station", "sixth", "taylor", "berryessa-bart"],
+    "Rapid 522": [
+      "palo-alto",
+      "galvez",
+      "california-ave",
+      "page-mill",
+      "arastradero",
+      "showers",
+      "castro",
+      "bernardo",
+      "sunnyvale-el-camino",
+      "fair-oaks-el-camino",
+      "wolfe",
+      "lawrence",
+      "kiely",
+      "scott",
+      "santa-clara-transit-center",
+      "naglee",
+      "hanchett",
+      "diridon",
+      "almaden",
+      "santa-clara-station",
+      "sixth",
+      "seventeenth",
+      "twenty-fourth",
+      "king",
+      "jackson",
+      "alum-rock",
+      "story",
+      "ocala",
+      "eastridge"
+    ],
+    "Rapid 523": [
+      "lockheed-martin",
+      "innovation",
+      "ross",
+      "almanor",
+      "maude",
+      "mathilda-california",
+      "sunnyvale",
+      "sunnyvale-el-camino",
+      "fremont",
+      "homestead",
+      "stelling-homestead",
+      "greenleaf",
+      "de-anza-college",
+      "de-anza",
+      "miller",
+      "stern",
+      "loma-linda",
+      "kiely-stevens-creek",
+      "cypress",
+      "winchester-stevens-creek",
+      "valley-fair",
+      "bascom-san-carlos",
+      "meridian",
+      "barack-obama",
+      "convention-center",
+      "san-antonio",
+      "santa-clara-station",
+      "sixth"
+    ],
+    "Rapid 568": [
+      "diridon",
+      "almaden",
+      "santa-clara-station",
+      "san-antonio",
+      "keyes",
+      "cottage-grove",
+      "tully",
+      "fehren",
+      "senter",
+      "roeder",
+      "blossom-hill-caltrain",
+      "flintwell",
+      "cochrane",
+      "morgan-hill",
+      "dunne",
+      "tennant",
+      "san-martin",
+      "farrell",
+      "howson",
+      "gilroy"
+    ]
+  },
+  "stationAliases": {
+    "id:PS_MVTC": "mountain-view",
+    "id:PS_MVCT": "mountain-view",
+    "id:PS_WHIS": "whisman",
+    "id:PS_MIDD": "middlefield",
+    "id:PS_NASA": "bayshore-nasa",
+    "id:PS_MOFF": "moffett-park",
+    "id:PS_LOCK": "lockheed-martin",
+    "id:PS_LMTC": "lockheed-martin",
+    "id:PS_BORR": "borregas",
+    "id:PS_CRSS": "crossman",
+    "id:PS_FAIR": "fair-oaks",
+    "id:PS_VIEN": "vienna",
+    "id:PS_REAM": "reamwood",
+    "id:PS_OLDI": "old-ironsides",
+    "id:PS_GRAM": "great-america",
+    "id:PS_LICK": "lick-mill",
+    "id:PS_CHMP": "champion",
+    "id:PS_BAYP": "baypointe",
+    "id:PS_CISC": "cisco",
+    "id:PS_ALDR": "alder",
+    "id:PS_GRML": "great-mall",
+    "id:PS_MILP": "milpitas",
+    "id:PS_MBRT": "milpitas",
+    "id:PS_CROP": "cropley",
+    "id:PS_HOST": "hostetter",
+    "id:PS_BRRS": "berryessa",
+    "id:PS_PENC": "penitencia-creek",
+    "id:PS_MKEE": "mckee",
+    "id:PS_ALUM": "alum-rock",
+    "id:PS_ARTC": "alum-rock",
+    "id:PS_TASM": "tasman",
+    "id:PS_ROAK": "river-oaks",
+    "id:PS_ORCH": "orchard",
+    "id:PS_BONA": "bonaventura",
+    "id:PS_COMP": "component",
+    "id:PS_KRNA": "karina",
+    "id:PS_METR": "metro-airport",
+    "id:PS_GISH": "gish",
+    "id:PS_CIVC": "civic-center",
+    "id:PS_JAPN": "japantown-ayer",
+    "id:4749": "saint-james",
+    "id:4772": "saint-james",
+    "id:4748": "santa-clara-station",
+    "id:4773": "santa-clara-station",
+    "id:5850": "santa-clara-station",
+    "id:440": "santa-clara-station",
+    "id:616": "santa-clara-station",
+    "id:5514": "santa-clara-station",
+    "id:5513": "santa-clara-station",
+    "id:4747": "san-antonio",
+    "id:4774": "san-antonio",
+    "id:5459": "san-antonio",
+    "id:5461": "san-antonio",
+    "id:608": "san-antonio",
+    "id:617": "san-antonio",
+    "id:PS_CONV": "convention-center",
+    "id:607": "convention-center",
+    "id:619": "convention-center",
+    "id:PS_CDMS": "childrens-discovery-museum",
+    "id:PS_VIRG": "virginia",
+    "id:PS_TAMN": "tamien",
+    "id:PS_CURT": "curtner",
+    "id:PS_CULR": "curtner",
+    "id:PS_CPTL": "capitol",
+    "id:PS_CALR": "capitol",
+    "id:PS_BRNM": "branham",
+    "id:PS_OHLO": "ohlone-chynoweth",
+    "id:PS_OHLN": "ohlone-chynoweth",
+    "id:PS_BLSM": "blossom-hill",
+    "id:PS_SNLL": "snell",
+    "id:PS_SNLS": "snell",
+    "id:PS_CTTL": "cottle",
+    "id:PS_TRSA": "santa-teresa",
+    "id:PS_STLC": "santa-teresa",
+    "id:PS_SFND": "san-fernando",
+    "id:PS_DIRD": "diridon",
+    "id:PS_DRDN": "diridon",
+    "id:408": "diridon",
+    "id:445": "diridon",
+    "id:PS_RACE": "race",
+    "id:PS_FRTD": "fruitdale",
+    "id:PS_BASC": "bascom",
+    "id:PS_HAML": "hamilton",
+    "id:PS_CMBL": "campbell",
+    "id:PS_WINC": "winchester",
+    "id:PS_WITC": "winchester",
+    "id:PS_PATC": "palo-alto",
+    "id:330": "galvez",
+    "id:517": "galvez",
+    "id:335": "california-ave",
+    "id:512": "california-ave",
+    "id:336": "page-mill",
+    "id:511": "page-mill",
+    "id:343": "arastradero",
+    "id:504": "arastradero",
+    "id:347": "showers",
+    "id:500": "showers",
+    "id:355": "castro",
+    "id:494": "castro",
+    "id:361": "bernardo",
+    "id:489": "bernardo",
+    "id:366": "sunnyvale-el-camino",
+    "id:484": "sunnyvale-el-camino",
+    "id:5901": "sunnyvale-el-camino",
+    "id:5902": "sunnyvale-el-camino",
+    "id:368": "fair-oaks-el-camino",
+    "id:482": "fair-oaks-el-camino",
+    "id:370": "wolfe",
+    "id:480": "wolfe",
+    "id:373": "lawrence",
+    "id:477": "lawrence",
+    "id:378": "kiely",
+    "id:472": "kiely",
+    "id:382": "scott",
+    "id:468": "scott",
+    "id:PS_SCTC": "santa-clara-transit-center",
+    "id:400": "naglee",
+    "id:452": "naglee",
+    "id:403": "hanchett",
+    "id:449": "hanchett",
+    "id:410": "almaden",
+    "id:443": "almaden",
+    "id:413": "sixth",
+    "id:439": "sixth",
+    "id:2943": "sixth",
+    "id:418": "seventeenth",
+    "id:434": "seventeenth",
+    "id:420": "twenty-fourth",
+    "id:431": "twenty-fourth",
+    "id:5856": "king",
+    "id:5857": "king",
+    "id:5858": "jackson",
+    "id:5859": "jackson",
+    "id:4579": "story",
+    "id:3821": "story",
+    "id:1884": "ocala",
+    "id:4581": "ocala",
+    "id:PS_ERTC": "eastridge",
+    "id:4218": "taylor",
+    "id:4995": "taylor",
+    "id:PS_BERR": "berryessa-bart",
+    "id:5923": "innovation",
+    "id:2267": "innovation",
+    "id:2279": "ross",
+    "id:2266": "ross",
+    "id:2280": "almanor",
+    "id:2265": "almanor",
+    "id:2282": "maude",
+    "id:2264": "maude",
+    "id:2284": "mathilda-california",
+    "id:2262": "mathilda-california",
+    "id:1338": "sunnyvale",
+    "id:864": "sunnyvale",
+    "id:2394": "fremont",
+    "id:2321": "fremont",
+    "id:2059": "homestead",
+    "id:2317": "homestead",
+    "id:2212": "stelling-homestead",
+    "id:2126": "stelling-homestead",
+    "id:2214": "greenleaf",
+    "id:2165": "greenleaf",
+    "id:565": "de-anza-college",
+    "id:2162": "de-anza-college",
+    "id:567": "de-anza",
+    "id:660": "de-anza",
+    "id:571": "miller",
+    "id:656": "miller",
+    "id:574": "stern",
+    "id:653": "stern",
+    "id:576": "loma-linda",
+    "id:651": "loma-linda",
+    "id:582": "kiely-stevens-creek",
+    "id:646": "kiely-stevens-creek",
+    "id:586": "cypress",
+    "id:643": "cypress",
+    "id:4650": "winchester-stevens-creek",
+    "id:4696": "winchester-stevens-creek",
+    "id:5740": "valley-fair",
+    "id:5741": "valley-fair",
+    "id:594": "bascom-san-carlos",
+    "id:634": "bascom-san-carlos",
+    "id:600": "meridian",
+    "id:6001": "meridian",
+    "id:603": "barack-obama",
+    "id:624": "barack-obama",
+    "id:3207": "keyes",
+    "id:3271": "keyes",
+    "id:5822": "cottage-grove",
+    "id:3275": "cottage-grove",
+    "id:3202": "tully",
+    "id:3279": "tully",
+    "id:3196": "fehren",
+    "id:3285": "fehren",
+    "id:1716": "senter",
+    "id:1715": "senter",
+    "id:3410": "roeder",
+    "id:3417": "roeder",
+    "id:3704": "blossom-hill-caltrain",
+    "id:4672": "blossom-hill-caltrain",
+    "id:3702": "flintwell",
+    "id:4671": "flintwell",
+    "id:6060": "cochrane",
+    "id:6061": "cochrane",
+    "id:157": "morgan-hill",
+    "id:166": "morgan-hill",
+    "id:156": "dunne",
+    "id:3443": "dunne",
+    "id:3379": "tennant",
+    "id:3446": "tennant",
+    "id:3371": "san-martin",
+    "id:3456": "san-martin",
+    "id:3362": "farrell",
+    "id:278": "farrell",
+    "id:3358": "howson",
+    "id:3468": "howson",
+    "id:PS_GILR": "gilroy"
+  },
+  "badges": [
+    {
+      "line": "Orange Line",
+      "num": "Orange",
+      "x": 2390,
+      "y": 650,
+      "color": "#CC6600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Blue Line",
+      "num": "Blue",
+      "x": 1730,
+      "y": 1570,
+      "color": "#007ACC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Green Line",
+      "num": "Green",
+      "x": 1330,
+      "y": 1510,
+      "color": "#379400",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Rapid 500",
+      "num": "500",
+      "x": 1905,
+      "y": 925,
+      "color": "#E4002B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Rapid 522",
+      "num": "522",
+      "x": 940,
+      "y": 770,
+      "color": "#E4002B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Rapid 522",
+      "num": "522",
+      "x": 2370,
+      "y": 1240,
+      "color": "#E4002B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Rapid 523",
+      "num": "523",
+      "x": 360,
+      "y": 1160,
+      "color": "#29588C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Rapid 568",
+      "num": "568",
+      "x": 1795,
+      "y": 1660,
+      "color": "#29588C",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2440,
+      "minY": 100,
+      "maxY": 2720
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.1663,
+    "refLonEast": -121.8323,
+    "refXWest": 210,
+    "refXEast": 2300,
+    "refLatNorth": 37.4103,
+    "refLatSouth": 37.0037,
+    "refYNorth": 220,
+    "refYSouth": 2590
+  },
+  "stationIndex": [
+    {
+      "id": "keyes",
+      "schematicId": "keyes",
+      "name": "1st & Keyes",
+      "lat": 37.319838,
+      "lon": -121.877308,
+      "lines": ["Rapid 568"],
+      "platformIds": ["3207", "3271"],
+      "departureRouteIds": ["66", "68", "Rapid 568", "School 256"]
+    },
+    {
+      "id": "PS_ALDR",
+      "schematicId": "alder",
+      "name": "Alder",
+      "lat": 37.413572,
+      "lon": -121.917118,
+      "lines": ["Orange Line"],
+      "platformIds": ["4803", "4804"],
+      "departureRouteIds": ["Event-Orange", "Orange Line"]
+    },
+    {
+      "id": "alum-rock",
+      "schematicId": "alum-rock",
+      "name": "Alum Rock",
+      "lat": 37.358429,
+      "lon": -121.832325,
+      "lines": ["Orange Line", "Rapid 522"],
+      "platformIds": ["5047", "5242", "5243", "5320", "5846", "5847"],
+      "departureRouteIds": ["203", "23", "25", "Event-Orange", "Orange Line", "Rapid 522"]
+    },
+    {
+      "id": "jackson",
+      "schematicId": "jackson",
+      "name": "Alum Rock & Jackson",
+      "lat": 37.358717,
+      "lon": -121.842996,
+      "lines": ["Rapid 522"],
+      "platformIds": ["5858", "5859"],
+      "departureRouteIds": ["Rapid 522"]
+    },
+    {
+      "id": "king",
+      "schematicId": "king",
+      "name": "Alum Rock & King",
+      "lat": 37.353017,
+      "lon": -121.855042,
+      "lines": ["Rapid 522"],
+      "platformIds": ["5856", "5857"],
+      "departureRouteIds": ["Rapid 522"]
+    },
+    {
+      "id": "PS_BASC",
+      "schematicId": "bascom",
+      "name": "Bascom",
+      "lat": 37.299851,
+      "lon": -121.92983,
+      "lines": ["Green Line"],
+      "platformIds": ["5377", "5384"],
+      "departureRouteIds": ["Green Line"]
+    },
+    {
+      "id": "PS_BAYP",
+      "schematicId": "baypointe",
+      "name": "Baypointe",
+      "lat": 37.410438,
+      "lon": -121.942311,
+      "lines": ["Blue Line", "Orange Line"],
+      "platformIds": ["4760", "4761", "4801", "4806"],
+      "departureRouteIds": ["Blue Line", "Event-Orange", "Green Line", "Orange Line"]
+    },
+    {
+      "id": "PS_NASA",
+      "schematicId": "bayshore-nasa",
+      "name": "Bayshore NASA",
+      "lat": 37.404327,
+      "lon": -122.049167,
+      "lines": ["Orange Line"],
+      "platformIds": ["4790", "4817"],
+      "departureRouteIds": ["Event-Orange", "Event-Special", "Orange Line"]
+    },
+    {
+      "id": "PS_BRRS",
+      "schematicId": "berryessa",
+      "name": "Berryessa",
+      "lat": 37.388238,
+      "lon": -121.86231,
+      "lines": ["Orange Line"],
+      "platformIds": ["5239", "5246"],
+      "departureRouteIds": ["Event-Orange", "Orange Line"]
+    },
+    {
+      "id": "PS_BERR",
+      "schematicId": "berryessa-bart",
+      "name": "Berryessa BART",
+      "lat": 37.369628,
+      "lon": -121.874769,
+      "lines": ["Rapid 500"],
+      "platformIds": ["5868", "5869", "5870", "5871", "5872", "5873", "5874", "5875"],
+      "departureRouteIds": ["61", "70", "77", "Rapid 500"]
+    },
+    {
+      "id": "PS_BLSM",
+      "schematicId": "blossom-hill",
+      "name": "Blossom Hill",
+      "lat": 37.252793,
+      "lon": -121.841085,
+      "lines": ["Blue Line"],
+      "platformIds": ["4739", "4782"],
+      "departureRouteIds": ["Blue Line"]
+    },
+    {
+      "id": "blossom-hill-caltrain",
+      "schematicId": "blossom-hill-caltrain",
+      "name": "Blossom Hill Caltrain",
+      "lat": 37.252763,
+      "lon": -121.797256,
+      "lines": ["Rapid 568"],
+      "platformIds": ["3704", "4672"],
+      "departureRouteIds": ["Rapid 568"]
+    },
+    {
+      "id": "PS_BONA",
+      "schematicId": "bonaventura",
+      "name": "Bonaventura",
+      "lat": 37.388053,
+      "lon": -121.929303,
+      "lines": ["Blue Line", "Green Line"],
+      "platformIds": ["4756", "4765"],
+      "departureRouteIds": ["Blue Line", "Event-Green", "Event-Special", "Green Line"]
+    },
+    {
+      "id": "PS_BORR",
+      "schematicId": "borregas",
+      "name": "Borregas",
+      "lat": 37.411664,
+      "lon": -122.018027,
+      "lines": ["Orange Line"],
+      "platformIds": ["4792", "4815"],
+      "departureRouteIds": ["Event-Orange", "Event-Special", "Orange Line"]
+    },
+    {
+      "id": "PS_BRNM",
+      "schematicId": "branham",
+      "name": "Branham",
+      "lat": 37.266765,
+      "lon": -121.85926,
+      "lines": ["Blue Line"],
+      "platformIds": ["4740", "4781"],
+      "departureRouteIds": ["Blue Line"]
+    },
+    {
+      "id": "PS_CMBL",
+      "schematicId": "campbell",
+      "name": "Campbell",
+      "lat": 37.2859,
+      "lon": -121.94303,
+      "lines": ["Green Line"],
+      "platformIds": ["5379", "5386"],
+      "departureRouteIds": ["Green Line"]
+    },
+    {
+      "id": "capitol",
+      "schematicId": "capitol",
+      "name": "Capitol",
+      "lat": 37.274235,
+      "lon": -121.861801,
+      "lines": ["Blue Line"],
+      "platformIds": ["1711", "4741", "4780"],
+      "departureRouteIds": ["37", "Blue Line"]
+    },
+    {
+      "id": "ocala",
+      "schematicId": "ocala",
+      "name": "Capitol & Ocala",
+      "lat": 37.339971,
+      "lon": -121.819759,
+      "lines": ["Rapid 522"],
+      "platformIds": ["1884", "4581"],
+      "departureRouteIds": ["70", "Rapid 522"]
+    },
+    {
+      "id": "story",
+      "schematicId": "story",
+      "name": "Capitol & Story",
+      "lat": 37.351627,
+      "lon": -121.827088,
+      "lines": ["Rapid 522"],
+      "platformIds": ["3821", "4579"],
+      "departureRouteIds": ["Express 103", "Rapid 522"]
+    },
+    {
+      "id": "PS_CHMP",
+      "schematicId": "champion",
+      "name": "Champion",
+      "lat": 37.408898,
+      "lon": -121.951936,
+      "lines": ["Green Line", "Orange Line"],
+      "platformIds": ["4800", "4807"],
+      "departureRouteIds": [
+        "Event-Green",
+        "Event-Orange",
+        "Event-Special",
+        "Green Line",
+        "Orange Line"
+      ]
+    },
+    {
+      "id": "PS_CDMS",
+      "schematicId": "childrens-discovery-museum",
+      "name": "Children's Discovery Museum",
+      "lat": 37.327765,
+      "lon": -121.893665,
+      "lines": ["Blue Line"],
+      "platformIds": ["4745", "4776"],
+      "departureRouteIds": ["Blue Line"]
+    },
+    {
+      "id": "PS_CISC",
+      "schematicId": "cisco",
+      "name": "Cisco",
+      "lat": 37.412348,
+      "lon": -121.928312,
+      "lines": ["Orange Line"],
+      "platformIds": ["4802", "4805"],
+      "departureRouteIds": ["Event-Orange", "Orange Line"]
+    },
+    {
+      "id": "PS_CIVC",
+      "schematicId": "civic-center",
+      "name": "Civic Center",
+      "lat": 37.35138,
+      "lon": -121.901957,
+      "lines": ["Blue Line", "Green Line"],
+      "platformIds": ["4751", "4770"],
+      "departureRouteIds": ["Blue Line", "Event-Green", "Green Line", "Holly Trolley"]
+    },
+    {
+      "id": "PS_COMP",
+      "schematicId": "component",
+      "name": "Component",
+      "lat": 37.382779,
+      "lon": -121.925337,
+      "lines": ["Blue Line", "Green Line"],
+      "platformIds": ["4755", "4766"],
+      "departureRouteIds": ["Blue Line", "Event-Green", "Event-Special", "Green Line"]
+    },
+    {
+      "id": "convention-center",
+      "schematicId": "convention-center",
+      "name": "Convention Center",
+      "lat": 37.330346,
+      "lon": -121.889048,
+      "lines": ["Blue Line", "Green Line", "Rapid 523"],
+      "platformIds": ["4746", "4775", "607", "619"],
+      "departureRouteIds": [
+        "201",
+        "202",
+        "23",
+        "Blue Line",
+        "Event-Green",
+        "Green Line",
+        "Holly Trolley",
+        "Rapid 523"
+      ]
+    },
+    {
+      "id": "PS_CTTL",
+      "schematicId": "cottle",
+      "name": "Cottle",
+      "lat": 37.242678,
+      "lon": -121.802982,
+      "lines": ["Blue Line"],
+      "platformIds": ["4737", "4784"],
+      "departureRouteIds": ["Blue Line"]
+    },
+    {
+      "id": "PS_CROP",
+      "schematicId": "cropley",
+      "name": "Cropley",
+      "lat": 37.403327,
+      "lon": -121.882075,
+      "lines": ["Orange Line"],
+      "platformIds": ["5237", "5248"],
+      "departureRouteIds": ["Event-Orange", "Orange Line"]
+    },
+    {
+      "id": "PS_CRSS",
+      "schematicId": "crossman",
+      "name": "Crossman",
+      "lat": 37.408841,
+      "lon": -122.01118,
+      "lines": ["Orange Line"],
+      "platformIds": ["4793", "4814"],
+      "departureRouteIds": ["Event-Orange", "Event-Special", "Orange Line"]
+    },
+    {
+      "id": "curtner",
+      "schematicId": "curtner",
+      "name": "Curtner",
+      "lat": 37.292084,
+      "lon": -121.87256,
+      "lines": ["Blue Line"],
+      "platformIds": ["4742", "4779", "936", "958"],
+      "departureRouteIds": ["26", "Blue Line"]
+    },
+    {
+      "id": "de-anza-college",
+      "schematicId": "de-anza-college",
+      "name": "De Anza College",
+      "lat": 37.323878,
+      "lon": -122.041329,
+      "lines": ["Rapid 523"],
+      "platformIds": ["2162", "565"],
+      "departureRouteIds": ["23", "51", "Express 123", "Rapid 523"]
+    },
+    {
+      "id": "morgan-hill",
+      "schematicId": "morgan-hill",
+      "name": "Downtown Morgan Hill",
+      "lat": 37.127945,
+      "lon": -121.652256,
+      "lines": ["Rapid 568"],
+      "platformIds": ["157", "166"],
+      "departureRouteIds": ["68", "Rapid 568", "School 287"]
+    },
+    {
+      "id": "PS_ERTC",
+      "schematicId": "eastridge",
+      "name": "Eastridge Transit Center",
+      "lat": 37.327411,
+      "lon": -121.810911,
+      "lines": ["Rapid 522"],
+      "platformIds": ["5802", "5803", "5805", "5806", "5807", "5809", "5810", "5811", "5812"],
+      "departureRouteIds": ["22", "26", "31", "39", "70", "71", "77", "Express 103", "Rapid 522"]
+    },
+    {
+      "id": "arastradero",
+      "schematicId": "arastradero",
+      "name": "El Camino & Arastradero",
+      "lat": 37.409658,
+      "lon": -122.122914,
+      "lines": ["Rapid 522"],
+      "platformIds": ["343", "504"],
+      "departureRouteIds": ["22", "Rapid 522", "School 288L"]
+    },
+    {
+      "id": "bernardo",
+      "schematicId": "bernardo",
+      "name": "El Camino & Bernardo",
+      "lat": 37.37416,
+      "lon": -122.057514,
+      "lines": ["Rapid 522"],
+      "platformIds": ["361", "489"],
+      "departureRouteIds": ["22", "Rapid 522"]
+    },
+    {
+      "id": "california-ave",
+      "schematicId": "california-ave",
+      "name": "El Camino & California",
+      "lat": 37.424787,
+      "lon": -122.145651,
+      "lines": ["Rapid 522"],
+      "platformIds": ["335", "512"],
+      "departureRouteIds": ["22", "Rapid 522"]
+    },
+    {
+      "id": "castro",
+      "schematicId": "castro",
+      "name": "El Camino & Castro",
+      "lat": 37.385072,
+      "lon": -122.082921,
+      "lines": ["Rapid 522"],
+      "platformIds": ["355", "494"],
+      "departureRouteIds": ["22", "52", "Rapid 522"]
+    },
+    {
+      "id": "galvez",
+      "schematicId": "galvez",
+      "name": "El Camino & Embarcadero",
+      "lat": 37.436861,
+      "lon": -122.159821,
+      "lines": ["Rapid 522"],
+      "platformIds": ["330", "517"],
+      "departureRouteIds": ["22", "Rapid 522"]
+    },
+    {
+      "id": "fair-oaks-el-camino",
+      "schematicId": "fair-oaks-el-camino",
+      "name": "El Camino & Fair Oaks",
+      "lat": 37.361014,
+      "lon": -122.024322,
+      "lines": ["Rapid 522"],
+      "platformIds": ["368", "482"],
+      "departureRouteIds": ["22", "Rapid 522"]
+    },
+    {
+      "id": "kiely",
+      "schematicId": "kiely",
+      "name": "El Camino & Kiely",
+      "lat": 37.352199,
+      "lon": -121.976388,
+      "lines": ["Rapid 522"],
+      "platformIds": ["378", "472"],
+      "departureRouteIds": ["22", "Rapid 522"]
+    },
+    {
+      "id": "lawrence",
+      "schematicId": "lawrence",
+      "name": "El Camino & Lawrence",
+      "lat": 37.352122,
+      "lon": -121.998574,
+      "lines": ["Rapid 522"],
+      "platformIds": ["373", "477"],
+      "departureRouteIds": ["22", "Rapid 522"]
+    },
+    {
+      "id": "page-mill",
+      "schematicId": "page-mill",
+      "name": "El Camino & Page Mill",
+      "lat": 37.422206,
+      "lon": -122.140785,
+      "lines": ["Rapid 522"],
+      "platformIds": ["336", "511"],
+      "departureRouteIds": ["22", "Express 101", "Express 102", "Express 103", "Rapid 522"]
+    },
+    {
+      "id": "scott",
+      "schematicId": "scott",
+      "name": "El Camino & Scott",
+      "lat": 37.352226,
+      "lon": -121.960979,
+      "lines": ["Rapid 522"],
+      "platformIds": ["382", "468"],
+      "departureRouteIds": ["22", "Rapid 522"]
+    },
+    {
+      "id": "showers",
+      "schematicId": "showers",
+      "name": "El Camino & Showers",
+      "lat": 37.399331,
+      "lon": -122.11032,
+      "lines": ["Rapid 522"],
+      "platformIds": ["347", "500"],
+      "departureRouteIds": ["22", "Rapid 522"]
+    },
+    {
+      "id": "sunnyvale-el-camino",
+      "schematicId": "sunnyvale-el-camino",
+      "name": "El Camino & Sunnyvale",
+      "lat": 37.366802,
+      "lon": -122.03131,
+      "lines": ["Rapid 522", "Rapid 523"],
+      "platformIds": ["366", "484", "5901", "5902"],
+      "departureRouteIds": ["22", "55", "Rapid 522", "Rapid 523"]
+    },
+    {
+      "id": "wolfe",
+      "schematicId": "wolfe",
+      "name": "El Camino & Wolfe",
+      "lat": 37.352608,
+      "lon": -122.013399,
+      "lines": ["Rapid 522"],
+      "platformIds": ["370", "480"],
+      "departureRouteIds": ["22", "Rapid 522"]
+    },
+    {
+      "id": "PS_FAIR",
+      "schematicId": "fair-oaks",
+      "name": "Fair Oaks",
+      "lat": 37.402578,
+      "lon": -122.00864,
+      "lines": ["Orange Line"],
+      "platformIds": ["4794", "4813"],
+      "departureRouteIds": ["Event-Orange", "Event-Special", "Orange Line"]
+    },
+    {
+      "id": "PS_FRTD",
+      "schematicId": "fruitdale",
+      "name": "Fruitdale",
+      "lat": 37.310482,
+      "lon": -121.91802,
+      "lines": ["Green Line"],
+      "platformIds": ["5376", "5383"],
+      "departureRouteIds": ["Green Line"]
+    },
+    {
+      "id": "PS_GILR",
+      "schematicId": "gilroy",
+      "name": "Gilroy Transit Center",
+      "lat": 37.003703,
+      "lon": -121.566644,
+      "lines": ["Rapid 568"],
+      "platformIds": ["233", "256", "296", "3352", "4644"],
+      "departureRouteIds": ["68", "84", "85", "86", "Rapid 568"]
+    },
+    {
+      "id": "PS_GISH",
+      "schematicId": "gish",
+      "name": "Gish",
+      "lat": 37.361732,
+      "lon": -121.909638,
+      "lines": ["Blue Line", "Green Line"],
+      "platformIds": ["4752", "4769"],
+      "departureRouteIds": ["Blue Line", "Event-Green", "Event-Special", "Green Line"]
+    },
+    {
+      "id": "PS_GRAM",
+      "schematicId": "great-america",
+      "name": "Great America",
+      "lat": 37.403468,
+      "lon": -121.974908,
+      "lines": ["Green Line", "Orange Line"],
+      "platformIds": ["4798", "4809"],
+      "departureRouteIds": [
+        "Event-Green",
+        "Event-Orange",
+        "Event-Special",
+        "Green Line",
+        "Orange Line"
+      ]
+    },
+    {
+      "id": "PS_GRML",
+      "schematicId": "great-mall",
+      "name": "Great Mall",
+      "lat": 37.41439,
+      "lon": -121.902123,
+      "lines": ["Orange Line"],
+      "platformIds": ["5235", "5250"],
+      "departureRouteIds": ["Event-Orange", "Orange Line"]
+    },
+    {
+      "id": "PS_HAML",
+      "schematicId": "hamilton",
+      "name": "Hamilton",
+      "lat": 37.293691,
+      "lon": -121.936576,
+      "lines": ["Green Line"],
+      "platformIds": ["5378", "5385"],
+      "departureRouteIds": ["Green Line"]
+    },
+    {
+      "id": "homestead",
+      "schematicId": "homestead",
+      "name": "Homestead & Sunnyvale-Saratoga",
+      "lat": 37.337668,
+      "lon": -122.033192,
+      "lines": ["Rapid 523"],
+      "platformIds": ["2059", "2317"],
+      "departureRouteIds": ["53", "55", "Rapid 523"]
+    },
+    {
+      "id": "PS_HOST",
+      "schematicId": "hostetter",
+      "name": "Hostetter",
+      "lat": 37.395116,
+      "lon": -121.869629,
+      "lines": ["Orange Line"],
+      "platformIds": ["5238", "5247"],
+      "departureRouteIds": ["Event-Orange", "Orange Line"]
+    },
+    {
+      "id": "PS_JAPN",
+      "schematicId": "japantown-ayer",
+      "name": "Japantown/Ayer",
+      "lat": 37.344964,
+      "lon": -121.897116,
+      "lines": ["Blue Line", "Green Line"],
+      "platformIds": ["4750", "4771"],
+      "departureRouteIds": ["Blue Line", "Event-Green", "Green Line", "Holly Trolley"]
+    },
+    {
+      "id": "PS_KRNA",
+      "schematicId": "karina",
+      "name": "Karina",
+      "lat": 37.375423,
+      "lon": -121.919867,
+      "lines": ["Blue Line", "Green Line"],
+      "platformIds": ["4754", "4767"],
+      "departureRouteIds": ["Blue Line", "Event-Green", "Event-Special", "Green Line"]
+    },
+    {
+      "id": "PS_LICK",
+      "schematicId": "lick-mill",
+      "name": "Lick Mill",
+      "lat": 37.407795,
+      "lon": -121.962925,
+      "lines": ["Green Line", "Orange Line"],
+      "platformIds": ["4799", "4808"],
+      "departureRouteIds": [
+        "Event-Green",
+        "Event-Orange",
+        "Event-Special",
+        "Green Line",
+        "Orange Line"
+      ]
+    },
+    {
+      "id": "lockheed-martin",
+      "schematicId": "lockheed-martin",
+      "name": "Lockheed Martin",
+      "lat": 37.410351,
+      "lon": -122.027646,
+      "lines": ["Orange Line", "Rapid 523"],
+      "platformIds": ["4477", "4478", "4699", "4791", "4816"],
+      "departureRouteIds": [
+        "56",
+        "ACE Red",
+        "Event-Orange",
+        "Event-Special",
+        "Orange Line",
+        "Rapid 523"
+      ]
+    },
+    {
+      "id": "almanor",
+      "schematicId": "almanor",
+      "name": "Mathilda & Almanor",
+      "lat": 37.394217,
+      "lon": -122.028961,
+      "lines": ["Rapid 523"],
+      "platformIds": ["2265", "2280"],
+      "departureRouteIds": ["ACE Red", "Rapid 523"]
+    },
+    {
+      "id": "mathilda-california",
+      "schematicId": "mathilda-california",
+      "name": "Mathilda & California",
+      "lat": 37.382533,
+      "lon": -122.032398,
+      "lines": ["Rapid 523"],
+      "platformIds": ["2262", "2284"],
+      "departureRouteIds": ["21", "Rapid 523"]
+    },
+    {
+      "id": "innovation",
+      "schematicId": "innovation",
+      "name": "Mathilda & Innovation",
+      "lat": 37.406047,
+      "lon": -122.0259,
+      "lines": ["Rapid 523"],
+      "platformIds": ["2267", "5923"],
+      "departureRouteIds": ["Rapid 523"]
+    },
+    {
+      "id": "maude",
+      "schematicId": "maude",
+      "name": "Mathilda & Maude",
+      "lat": 37.390237,
+      "lon": -122.030229,
+      "lines": ["Rapid 523"],
+      "platformIds": ["2264", "2282"],
+      "departureRouteIds": ["21", "Rapid 523"]
+    },
+    {
+      "id": "ross",
+      "schematicId": "ross",
+      "name": "Mathilda & Ross",
+      "lat": 37.40062,
+      "lon": -122.02709,
+      "lines": ["Rapid 523"],
+      "platformIds": ["2266", "2279"],
+      "departureRouteIds": ["Rapid 523"]
+    },
+    {
+      "id": "PS_MKEE",
+      "schematicId": "mckee",
+      "name": "McKee",
+      "lat": 37.371854,
+      "lon": -121.844783,
+      "lines": ["Orange Line"],
+      "platformIds": ["5241", "5244"],
+      "departureRouteIds": ["Event-Orange", "Orange Line"]
+    },
+    {
+      "id": "PS_METR",
+      "schematicId": "metro-airport",
+      "name": "Metro/Airport",
+      "lat": 37.369515,
+      "lon": -121.915452,
+      "lines": ["Blue Line", "Green Line"],
+      "platformIds": ["4753", "4768"],
+      "departureRouteIds": ["Blue Line", "Event-Green", "Event-Special", "Green Line"]
+    },
+    {
+      "id": "PS_MIDD",
+      "schematicId": "middlefield",
+      "name": "Middlefield",
+      "lat": 37.395428,
+      "lon": -122.05221,
+      "lines": ["Orange Line"],
+      "platformIds": ["4789", "4818"],
+      "departureRouteIds": ["Event-Orange", "Event-Special", "Orange Line"]
+    },
+    {
+      "id": "milpitas",
+      "schematicId": "milpitas",
+      "name": "Milpitas",
+      "lat": 37.409955,
+      "lon": -121.891459,
+      "lines": ["Orange Line"],
+      "platformIds": [
+        "5236",
+        "5249",
+        "5876",
+        "5877",
+        "5878",
+        "5880",
+        "5882",
+        "5884",
+        "5886",
+        "5889",
+        "5890",
+        "5891"
+      ],
+      "departureRouteIds": [
+        "20",
+        "203",
+        "47",
+        "60",
+        "66",
+        "70",
+        "71",
+        "77",
+        "Event-Orange",
+        "Express 104",
+        "Orange Line"
+      ]
+    },
+    {
+      "id": "PS_MOFF",
+      "schematicId": "moffett-park",
+      "name": "Moffett Park",
+      "lat": 37.402367,
+      "lon": -122.03346,
+      "lines": ["Orange Line"],
+      "platformIds": ["5023", "5024"],
+      "departureRouteIds": ["Event-Orange", "Event-Special", "Orange Line"]
+    },
+    {
+      "id": "roeder",
+      "schematicId": "roeder",
+      "name": "Monterey & Chynoweth",
+      "lat": 37.260627,
+      "lon": -121.810379,
+      "lines": ["Rapid 568"],
+      "platformIds": ["3410", "3417"],
+      "departureRouteIds": ["42", "68", "Rapid 568"]
+    },
+    {
+      "id": "cochrane",
+      "schematicId": "cochrane",
+      "name": "Monterey & Cochrane",
+      "lat": 37.145606,
+      "lon": -121.665789,
+      "lines": ["Rapid 568"],
+      "platformIds": ["6060", "6061"],
+      "departureRouteIds": ["Rapid 568"]
+    },
+    {
+      "id": "cottage-grove",
+      "schematicId": "cottage-grove",
+      "name": "Monterey & Cottage Grove",
+      "lat": 37.313105,
+      "lon": -121.87085,
+      "lines": ["Rapid 568"],
+      "platformIds": ["3275", "5822"],
+      "departureRouteIds": ["56", "66", "68", "Rapid 568"]
+    },
+    {
+      "id": "dunne",
+      "schematicId": "dunne",
+      "name": "Monterey & Dunne",
+      "lat": 37.125961,
+      "lon": -121.650506,
+      "lines": ["Rapid 568"],
+      "platformIds": ["156", "3443"],
+      "departureRouteIds": ["68", "Rapid 568", "School 287"]
+    },
+    {
+      "id": "farrell",
+      "schematicId": "farrell",
+      "name": "Monterey & Farrell",
+      "lat": 37.031292,
+      "lon": -121.581088,
+      "lines": ["Rapid 568"],
+      "platformIds": ["278", "3362"],
+      "departureRouteIds": ["68", "Rapid 568"]
+    },
+    {
+      "id": "fehren",
+      "schematicId": "fehren",
+      "name": "Monterey & Fehren",
+      "lat": 37.284838,
+      "lon": -121.841967,
+      "lines": ["Rapid 568"],
+      "platformIds": ["3196", "3285"],
+      "departureRouteIds": ["66", "68", "Rapid 568"]
+    },
+    {
+      "id": "flintwell",
+      "schematicId": "flintwell",
+      "name": "Monterey & Flintwell",
+      "lat": 37.247892,
+      "lon": -121.78921,
+      "lines": ["Rapid 568"],
+      "platformIds": ["3702", "4671"],
+      "departureRouteIds": ["Rapid 568"]
+    },
+    {
+      "id": "howson",
+      "schematicId": "howson",
+      "name": "Monterey & Howson",
+      "lat": 37.01712,
+      "lon": -121.573566,
+      "lines": ["Rapid 568"],
+      "platformIds": ["3358", "3468"],
+      "departureRouteIds": ["68", "Rapid 568"]
+    },
+    {
+      "id": "san-martin",
+      "schematicId": "san-martin",
+      "name": "Monterey & San Martin",
+      "lat": 37.085301,
+      "lon": -121.610383,
+      "lines": ["Rapid 568"],
+      "platformIds": ["3371", "3456"],
+      "departureRouteIds": ["68", "Rapid 568", "School 287"]
+    },
+    {
+      "id": "senter",
+      "schematicId": "senter",
+      "name": "Monterey & Senter",
+      "lat": 37.277459,
+      "lon": -121.834917,
+      "lines": ["Rapid 568"],
+      "platformIds": ["1715", "1716"],
+      "departureRouteIds": ["42", "66", "68", "70", "72", "73", "Rapid 568"]
+    },
+    {
+      "id": "tennant",
+      "schematicId": "tennant",
+      "name": "Monterey & Tennant",
+      "lat": 37.113516,
+      "lon": -121.643074,
+      "lines": ["Rapid 568"],
+      "platformIds": ["3379", "3446"],
+      "departureRouteIds": ["68", "Rapid 568", "School 287"]
+    },
+    {
+      "id": "tully",
+      "schematicId": "tully",
+      "name": "Monterey & Tully",
+      "lat": 37.304085,
+      "lon": -121.861436,
+      "lines": ["Rapid 568"],
+      "platformIds": ["3202", "3279"],
+      "departureRouteIds": ["56", "66", "68", "Rapid 568"]
+    },
+    {
+      "id": "mountain-view",
+      "schematicId": "mountain-view",
+      "name": "Mountain View",
+      "lat": 37.394586,
+      "lon": -122.077032,
+      "lines": ["Orange Line"],
+      "platformIds": ["1427", "1532", "2035", "2137", "4786", "4821"],
+      "departureRouteIds": [
+        "200",
+        "21",
+        "40",
+        "51",
+        "52",
+        "Event-Orange",
+        "Event-Special",
+        "Orange Line"
+      ]
+    },
+    {
+      "id": "ohlone-chynoweth",
+      "schematicId": "ohlone-chynoweth",
+      "name": "Ohlone-Chynoweth",
+      "lat": 37.257883,
+      "lon": -121.860957,
+      "lines": ["Blue Line"],
+      "platformIds": ["111", "3332", "4731", "4733"],
+      "departureRouteIds": ["201", "64A", "83", "Blue Line"]
+    },
+    {
+      "id": "PS_OLDI",
+      "schematicId": "old-ironsides",
+      "name": "Old Ironsides",
+      "lat": 37.403334,
+      "lon": -121.979862,
+      "lines": ["Green Line", "Orange Line"],
+      "platformIds": ["4797", "4810"],
+      "departureRouteIds": [
+        "Event-Green",
+        "Event-Orange",
+        "Event-Special",
+        "Green Line",
+        "Orange Line"
+      ]
+    },
+    {
+      "id": "PS_ORCH",
+      "schematicId": "orchard",
+      "name": "Orchard",
+      "lat": 37.394908,
+      "lon": -121.934358,
+      "lines": ["Blue Line", "Green Line"],
+      "platformIds": ["4757", "4764"],
+      "departureRouteIds": ["Blue Line", "Event-Green", "Event-Special", "Green Line"]
+    },
+    {
+      "id": "PS_PATC",
+      "schematicId": "palo-alto",
+      "name": "Palo Alto Transit Center",
+      "lat": 37.443986,
+      "lon": -122.166286,
+      "lines": ["Rapid 522"],
+      "platformIds": ["1563", "328", "4836", "519"],
+      "departureRouteIds": ["21", "22", "Rapid 522"]
+    },
+    {
+      "id": "PS_PENC",
+      "schematicId": "penitencia-creek",
+      "name": "Penitencia Creek",
+      "lat": 37.381739,
+      "lon": -121.855221,
+      "lines": ["Orange Line"],
+      "platformIds": ["5240", "5245"],
+      "departureRouteIds": ["Event-Orange", "Orange Line"]
+    },
+    {
+      "id": "PS_RACE",
+      "schematicId": "race",
+      "name": "Race",
+      "lat": 37.317155,
+      "lon": -121.910753,
+      "lines": ["Green Line"],
+      "platformIds": ["5375", "5382"],
+      "departureRouteIds": ["Green Line"]
+    },
+    {
+      "id": "PS_REAM",
+      "schematicId": "reamwood",
+      "name": "Reamwood",
+      "lat": 37.403549,
+      "lon": -121.988555,
+      "lines": ["Orange Line"],
+      "platformIds": ["4796", "4811"],
+      "departureRouteIds": ["Event-Orange", "Event-Special", "Orange Line"]
+    },
+    {
+      "id": "PS_ROAK",
+      "schematicId": "river-oaks",
+      "name": "River Oaks",
+      "lat": 37.40201,
+      "lon": -121.939513,
+      "lines": ["Blue Line", "Green Line"],
+      "platformIds": ["4758", "4763"],
+      "departureRouteIds": ["Blue Line", "Event-Green", "Event-Special", "Green Line"]
+    },
+    {
+      "id": "saint-james",
+      "schematicId": "saint-james",
+      "name": "Saint James",
+      "lat": 37.338402,
+      "lon": -121.892183,
+      "lines": ["Blue Line", "Green Line"],
+      "platformIds": ["4749", "4772"],
+      "departureRouteIds": ["Blue Line", "Event-Green", "Green Line", "Holly Trolley"]
+    },
+    {
+      "id": "san-antonio",
+      "schematicId": "san-antonio",
+      "name": "San Antonio",
+      "lat": 37.332782,
+      "lon": -121.887979,
+      "lines": ["Blue Line", "Green Line", "Rapid 523", "Rapid 568"],
+      "platformIds": ["4747", "4774", "5459", "5461", "608", "617"],
+      "departureRouteIds": [
+        "201",
+        "202",
+        "66",
+        "68",
+        "Blue Line",
+        "Event-Green",
+        "Green Line",
+        "Holly Trolley",
+        "Rapid 523",
+        "Rapid 568"
+      ]
+    },
+    {
+      "id": "barack-obama",
+      "schematicId": "barack-obama",
+      "name": "San Carlos & Barack Obama",
+      "lat": 37.324858,
+      "lon": -121.899854,
+      "lines": ["Rapid 523"],
+      "platformIds": ["603", "624"],
+      "departureRouteIds": ["23", "Rapid 523"]
+    },
+    {
+      "id": "bascom-san-carlos",
+      "schematicId": "bascom-san-carlos",
+      "name": "San Carlos & Bascom",
+      "lat": 37.323286,
+      "lon": -121.931157,
+      "lines": ["Rapid 523"],
+      "platformIds": ["594", "634"],
+      "departureRouteIds": ["23", "Rapid 523"]
+    },
+    {
+      "id": "meridian",
+      "schematicId": "meridian",
+      "name": "San Carlos & Meridian",
+      "lat": 37.323367,
+      "lon": -121.912531,
+      "lines": ["Rapid 523"],
+      "platformIds": ["600", "6001"],
+      "departureRouteIds": ["23", "Rapid 523"]
+    },
+    {
+      "id": "PS_SFND",
+      "schematicId": "san-fernando",
+      "name": "San Fernando",
+      "lat": 37.330367,
+      "lon": -121.898116,
+      "lines": ["Green Line"],
+      "platformIds": ["5388", "5389"],
+      "departureRouteIds": ["Event-Green", "Green Line"]
+    },
+    {
+      "id": "diridon",
+      "schematicId": "diridon",
+      "name": "San Jose Diridon",
+      "lat": 37.331855,
+      "lon": -121.901624,
+      "lines": ["Green Line", "Rapid 500", "Rapid 522", "Rapid 568"],
+      "platformIds": ["2936", "3025", "3072", "3139", "3413", "408", "445", "4514", "5374", "5381"],
+      "departureRouteIds": [
+        "202",
+        "22",
+        "64A",
+        "64B",
+        "68",
+        "Event-Green",
+        "Green Line",
+        "Rapid 500",
+        "Rapid 522",
+        "Rapid 568"
+      ]
+    },
+    {
+      "id": "sixth",
+      "schematicId": "sixth",
+      "name": "San Jose State: Santa Clara & 6th",
+      "lat": 37.338455,
+      "lon": -121.883729,
+      "lines": ["Rapid 500", "Rapid 522", "Rapid 523"],
+      "platformIds": ["2943", "413", "439"],
+      "departureRouteIds": [
+        "22",
+        "23",
+        "64A",
+        "64B",
+        "66",
+        "72",
+        "73",
+        "Rapid 500",
+        "Rapid 522",
+        "Rapid 523"
+      ]
+    },
+    {
+      "id": "seventeenth",
+      "schematicId": "seventeenth",
+      "name": "Santa Clara & 17th",
+      "lat": 37.343704,
+      "lon": -121.874475,
+      "lines": ["Rapid 522"],
+      "platformIds": ["418", "434"],
+      "departureRouteIds": ["22", "23", "Rapid 522"]
+    },
+    {
+      "id": "twenty-fourth",
+      "schematicId": "twenty-fourth",
+      "name": "Santa Clara & 24th",
+      "lat": 37.346887,
+      "lon": -121.867862,
+      "lines": ["Rapid 522"],
+      "platformIds": ["420", "431"],
+      "departureRouteIds": ["22", "23", "Rapid 522"]
+    },
+    {
+      "id": "almaden",
+      "schematicId": "almaden",
+      "name": "Santa Clara & Almaden",
+      "lat": 37.33396,
+      "lon": -121.894948,
+      "lines": ["Rapid 500", "Rapid 522", "Rapid 568"],
+      "platformIds": ["410", "443"],
+      "departureRouteIds": ["22", "64A", "64B", "68", "Rapid 500", "Rapid 522", "Rapid 568"]
+    },
+    {
+      "id": "santa-clara-station",
+      "schematicId": "santa-clara-station",
+      "name": "Santa Clara Station",
+      "lat": 37.336438,
+      "lon": -121.890221,
+      "lines": ["Blue Line", "Green Line", "Rapid 500", "Rapid 522", "Rapid 523", "Rapid 568"],
+      "platformIds": ["440", "4748", "4773", "5513", "5514", "5850", "616"],
+      "departureRouteIds": [
+        "201",
+        "202",
+        "66",
+        "68",
+        "Blue Line",
+        "Event-Green",
+        "Green Line",
+        "Holly Trolley",
+        "Rapid 500",
+        "Rapid 522",
+        "Rapid 523",
+        "Rapid 568"
+      ]
+    },
+    {
+      "id": "PS_SCTC",
+      "schematicId": "santa-clara-transit-center",
+      "name": "Santa Clara Transit Center",
+      "lat": 37.352956,
+      "lon": -121.93735,
+      "lines": ["Rapid 522"],
+      "platformIds": ["1", "1316", "1474", "2745", "392", "460", "5228", "5764", "5843"],
+      "departureRouteIds": ["21", "22", "53", "59", "60", "Rapid 522"]
+    },
+    {
+      "id": "santa-teresa",
+      "schematicId": "santa-teresa",
+      "name": "Santa Teresa",
+      "lat": 37.236728,
+      "lon": -121.789288,
+      "lines": ["Blue Line"],
+      "platformIds": ["3406", "3418", "4736", "4785"],
+      "departureRouteIds": ["68", "Blue Line"]
+    },
+    {
+      "id": "snell",
+      "schematicId": "snell",
+      "name": "Snell",
+      "lat": 37.247852,
+      "lon": -121.830973,
+      "lines": ["Blue Line"],
+      "platformIds": ["3187", "3293", "4456", "4738", "4783"],
+      "departureRouteIds": ["201", "66", "Blue Line", "Express 102"]
+    },
+    {
+      "id": "greenleaf",
+      "schematicId": "greenleaf",
+      "name": "Stelling & Greenleaf",
+      "lat": 37.330937,
+      "lon": -122.041391,
+      "lines": ["Rapid 523"],
+      "platformIds": ["2165", "2214"],
+      "departureRouteIds": ["Rapid 523"]
+    },
+    {
+      "id": "stelling-homestead",
+      "schematicId": "stelling-homestead",
+      "name": "Stelling & Homestead",
+      "lat": 37.337417,
+      "lon": -122.040768,
+      "lines": ["Rapid 523"],
+      "platformIds": ["2126", "2212"],
+      "departureRouteIds": ["53", "Rapid 523"]
+    },
+    {
+      "id": "cypress",
+      "schematicId": "cypress",
+      "name": "Stevens Creek & Cypress",
+      "lat": 37.323139,
+      "lon": -121.959381,
+      "lines": ["Rapid 523"],
+      "platformIds": ["586", "643"],
+      "departureRouteIds": ["23", "Rapid 523"]
+    },
+    {
+      "id": "de-anza",
+      "schematicId": "de-anza",
+      "name": "Stevens Creek & De Anza",
+      "lat": 37.322734,
+      "lon": -122.031473,
+      "lines": ["Rapid 523"],
+      "platformIds": ["567", "660"],
+      "departureRouteIds": ["23", "25", "51", "55", "Rapid 523"]
+    },
+    {
+      "id": "kiely-stevens-creek",
+      "schematicId": "kiely-stevens-creek",
+      "name": "Stevens Creek & Kiely",
+      "lat": 37.323038,
+      "lon": -121.974324,
+      "lines": ["Rapid 523"],
+      "platformIds": ["582", "646"],
+      "departureRouteIds": ["23", "Rapid 523"]
+    },
+    {
+      "id": "loma-linda",
+      "schematicId": "loma-linda",
+      "name": "Stevens Creek & Loma Linda",
+      "lat": 37.322919,
+      "lon": -121.992759,
+      "lines": ["Rapid 523"],
+      "platformIds": ["576", "651"],
+      "departureRouteIds": ["23", "Rapid 523"]
+    },
+    {
+      "id": "miller",
+      "schematicId": "miller",
+      "name": "Stevens Creek & Miller",
+      "lat": 37.322809,
+      "lon": -122.013716,
+      "lines": ["Rapid 523"],
+      "platformIds": ["571", "656"],
+      "departureRouteIds": ["23", "Rapid 523"]
+    },
+    {
+      "id": "stern",
+      "schematicId": "stern",
+      "name": "Stevens Creek & Stern",
+      "lat": 37.322872,
+      "lon": -122.002992,
+      "lines": ["Rapid 523"],
+      "platformIds": ["574", "653"],
+      "departureRouteIds": ["23", "Express 101", "Rapid 523"]
+    },
+    {
+      "id": "winchester-stevens-creek",
+      "schematicId": "winchester-stevens-creek",
+      "name": "Stevens Creek & Winchester",
+      "lat": 37.323188,
+      "lon": -121.951087,
+      "lines": ["Rapid 523"],
+      "platformIds": ["4650", "4696"],
+      "departureRouteIds": ["23", "Rapid 523"]
+    },
+    {
+      "id": "sunnyvale",
+      "schematicId": "sunnyvale",
+      "name": "Sunnyvale Transit Center",
+      "lat": 37.377337,
+      "lon": -122.031172,
+      "lines": ["Rapid 523"],
+      "platformIds": ["1338", "864"],
+      "departureRouteIds": ["55", "Rapid 523"]
+    },
+    {
+      "id": "fremont",
+      "schematicId": "fremont",
+      "name": "Sunnyvale-Saratoga & Fremont",
+      "lat": 37.352621,
+      "lon": -122.032121,
+      "lines": ["Rapid 523"],
+      "platformIds": ["2321", "2394"],
+      "departureRouteIds": ["55", "Rapid 523", "School 255"]
+    },
+    {
+      "id": "PS_TAMN",
+      "schematicId": "tamien",
+      "name": "Tamien",
+      "lat": 37.311617,
+      "lon": -121.884585,
+      "lines": ["Blue Line"],
+      "platformIds": ["4743", "4778"],
+      "departureRouteIds": ["Blue Line"]
+    },
+    {
+      "id": "PS_TASM",
+      "schematicId": "tasman",
+      "name": "Tasman",
+      "lat": 37.408669,
+      "lon": -121.944463,
+      "lines": ["Blue Line", "Green Line"],
+      "platformIds": ["4759", "4762"],
+      "departureRouteIds": ["Blue Line", "Event-Green", "Event-Special", "Green Line"]
+    },
+    {
+      "id": "taylor",
+      "schematicId": "taylor",
+      "name": "Taylor & 11th",
+      "lat": 37.354229,
+      "lon": -121.889239,
+      "lines": ["Rapid 500"],
+      "platformIds": ["4218", "4995"],
+      "departureRouteIds": ["66", "Rapid 500"]
+    },
+    {
+      "id": "hanchett",
+      "schematicId": "hanchett",
+      "name": "The Alameda & Hanchett",
+      "lat": 37.332384,
+      "lon": -121.91316,
+      "lines": ["Rapid 522"],
+      "platformIds": ["403", "449"],
+      "departureRouteIds": ["22", "Rapid 522"]
+    },
+    {
+      "id": "naglee",
+      "schematicId": "naglee",
+      "name": "The Alameda & Naglee",
+      "lat": 37.337684,
+      "lon": -121.91957,
+      "lines": ["Rapid 522"],
+      "platformIds": ["400", "452"],
+      "departureRouteIds": ["22", "Rapid 522"]
+    },
+    {
+      "id": "valley-fair",
+      "schematicId": "valley-fair",
+      "name": "Valley Fair / Santana Row",
+      "lat": 37.323251,
+      "lon": -121.947317,
+      "lines": ["Rapid 523"],
+      "platformIds": ["5740", "5741"],
+      "departureRouteIds": ["23", "Rapid 523"]
+    },
+    {
+      "id": "PS_VIEN",
+      "schematicId": "vienna",
+      "name": "Vienna",
+      "lat": 37.403377,
+      "lon": -121.999589,
+      "lines": ["Orange Line"],
+      "platformIds": ["4795", "4812"],
+      "departureRouteIds": ["Event-Orange", "Event-Special", "Orange Line"]
+    },
+    {
+      "id": "PS_VIRG",
+      "schematicId": "virginia",
+      "name": "Virginia",
+      "lat": 37.319828,
+      "lon": -121.890104,
+      "lines": ["Blue Line"],
+      "platformIds": ["4744", "4777"],
+      "departureRouteIds": ["Blue Line"]
+    },
+    {
+      "id": "PS_WHIS",
+      "schematicId": "whisman",
+      "name": "Whisman",
+      "lat": 37.392205,
+      "lon": -122.05822,
+      "lines": ["Orange Line"],
+      "platformIds": ["4788", "4819"],
+      "departureRouteIds": ["Event-Orange", "Event-Special", "Orange Line"]
+    },
+    {
+      "id": "winchester",
+      "schematicId": "winchester",
+      "name": "Winchester",
+      "lat": 37.279614,
+      "lon": -121.947981,
+      "lines": ["Green Line"],
+      "platformIds": ["5380", "5387", "5396", "5397"],
+      "departureRouteIds": ["202", "27", "37", "60", "Express 101", "Green Line"]
+    }
+  ]
+}

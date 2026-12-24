@@ -1,0 +1,381 @@
+{
+  "id": "santa-clara-vta",
+  "name": "Santa Clara VTA",
+  "shortName": "VTA",
+  "serviceArea": "Santa Clara County, California",
+  "brandColor": "#0065B8",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 36.96,
+      "maxLat": 37.475,
+      "minLon": -122.2,
+      "maxLon": -121.535
+    }
+  ],
+  "focus": {
+    "lat": 37.3302,
+    "lon": -121.8898
+  },
+  "cityPresets": [
+    {
+      "name": "Santa Clara Station",
+      "lat": 37.335924,
+      "lon": -121.890354
+    },
+    {
+      "name": "San Jose Diridon",
+      "lat": 37.330656,
+      "lon": -121.902394
+    },
+    {
+      "name": "Milpitas",
+      "lat": 37.40876,
+      "lon": -121.891008
+    },
+    {
+      "name": "Mountain View",
+      "lat": 37.395111,
+      "lon": -122.077192
+    },
+    {
+      "name": "Palo Alto Transit Center",
+      "lat": 37.443986,
+      "lon": -122.166286
+    },
+    {
+      "name": "Eastridge Transit Center",
+      "lat": 37.327411,
+      "lon": -121.810911
+    },
+    {
+      "name": "Gilroy Transit Center",
+      "lat": 37.003703,
+      "lon": -121.566644
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "Blue Line",
+    "Green Line",
+    "Orange Line",
+    "Rapid 522",
+    "22",
+    "Rapid 523",
+    "23",
+    "Rapid 500",
+    "Rapid 568",
+    "25",
+    "26",
+    "66",
+    "68",
+    "70"
+  ],
+  "modes": ["streetcar", "bus"],
+  "stationService": [
+    {
+      "routeType": "streetcar"
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "attribution": {
+    "name": "Santa Clara Valley Transportation Authority (VTA) and 511.org",
+    "url": "https://gtfs.vta.org/",
+    "license": "Schedule data: VTA's developer page invites its use in applications and states no licence. Live departures and service alerts: Data provided by 511.org.",
+    "licenseIsStatement": true,
+    "liveCredit": {
+      "text": "Data provided by 511.org",
+      "url": "http://www.511.org"
+    },
+    "translations": {
+      "fr": {
+        "name": "Santa Clara Valley Transportation Authority (VTA) et 511.org"
+      }
+    }
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "VTA GTFS",
+        "url": "https://gtfs.vta.org/gtfs_vta.zip",
+        "cacheFileName": "santa-clara-vta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0065B8",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "trip_updates",
+        "url": "https://api.511.org/transit/tripupdates?agency=SC",
+        "format": "protobuf",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "api_key",
+          "secretName": "FEED_511_API_KEY"
+        },
+        "stopIdAliases": "static-code",
+        "tripDirectionSource": "static",
+        "sharedLastGood": true,
+        "requestTimeoutMs": 7000,
+        "pollIntervalSeconds": 180
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://api.511.org/transit/servicealerts?agency=SC",
+      "format": "protobuf",
+      "auth": {
+        "type": "query_param",
+        "parameterName": "api_key",
+        "secretName": "FEED_511_API_KEY"
+      },
+      "stopIdAliases": "static-code",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "publisherRouteIds": [
+        "Blue Line",
+        "Green Line",
+        "Orange Line",
+        "Rapid 500",
+        "Rapid 522",
+        "Rapid 523",
+        "Rapid 568",
+        "20",
+        "21",
+        "22",
+        "23",
+        "25",
+        "26",
+        "27",
+        "31",
+        "37",
+        "39",
+        "40",
+        "42",
+        "47",
+        "51",
+        "52",
+        "53",
+        "55",
+        "56",
+        "57",
+        "59",
+        "60",
+        "61",
+        "64A",
+        "64B",
+        "66",
+        "68",
+        "70",
+        "71",
+        "72",
+        "73",
+        "77",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "89",
+        "Express 101",
+        "Express 102",
+        "Express 103",
+        "Express 104",
+        "Express 123",
+        "200",
+        "201",
+        "202",
+        "203",
+        "School 246",
+        "School 247",
+        "School 255",
+        "School 256",
+        "School 287",
+        "School 288",
+        "School 288L",
+        "ACE Gray",
+        "ACE Green",
+        "ACE Orange",
+        "ACE Purple",
+        "ACE Red",
+        "ACE Yellow",
+        "ACE Brown",
+        "ACE Violet",
+        "Event-Special",
+        "Event-Orange",
+        "Event-Green",
+        "Holly Trolley"
+      ],
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "routeShortNames": {
+    "Blue Line": "Blue",
+    "Green Line": "Green",
+    "Orange Line": "Orange",
+    "Rapid 500": "500",
+    "Rapid 522": "522",
+    "Rapid 523": "523",
+    "Rapid 568": "568",
+    "Express 101": "101",
+    "Express 102": "102",
+    "Express 103": "103",
+    "Express 104": "104",
+    "Express 123": "123",
+    "School 246": "246",
+    "School 247": "247",
+    "School 255": "255",
+    "School 256": "256",
+    "School 287": "287",
+    "School 288": "288",
+    "School 288L": "288L"
+  },
+  "alertInterpretation": {
+    "lineIds": [
+      "Blue Line",
+      "Green Line",
+      "Orange Line",
+      "Rapid 500",
+      "Rapid 522",
+      "Rapid 523",
+      "Rapid 568"
+    ],
+    "rules": [
+      {
+        "priority": 670,
+        "match": {
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 598,
+        "match": {
+          "textPatterns": [
+            "\\bwill (operate|run)( on)?( a)? (regular )?(sunday|saturday|weekend|holiday|weekday)[^.]{0,20} schedule\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 597,
+        "match": {
+          "titleIncludes": ["free rides", "free fares"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 596,
+        "match": {
+          "outdatedTimezone": "America/Los_Angeles",
+          "excludeEffects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 599,
+        "match": {
+          "textPatterns": ["\\belevators?\\b"]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "(?<!\\bregular service\\.[^.]{0,60})\\bno (bus |light rail |rail |train )*service\\b(?!\\s+(to|at|from|after|before)\\b)",
+            "\\b(service|services|buses|trains|lines?|routes?) (is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|discontinued)\\b",
+            "\\b(service|services|buses|trains|lines?|routes?)\\b[^.]{0,40}\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "textPatterns": [
+            "\\bstops?\\b[^.]{0,60}\\b(closed|closures?|relocated|mov(e|es|ed))\\b",
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing))\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR", "STOP_MOVED"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "ADDITIONAL_SERVICE",
+            "MODIFIED_SERVICE",
+            "OTHER_EFFECT",
+            "UNKNOWN_EFFECT"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
