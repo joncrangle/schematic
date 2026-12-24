@@ -1023,7 +1023,8 @@ pub fn decode(
                 continue;
             };
             let label = plain(anchor).replace(['[', ']'], "");
-            let label = if label == title || label.is_empty() {
+            // A block that is itself the link already states its wording above.
+            let label = if anchor.id() == block.id() || label == title || label.is_empty() {
                 "Details"
             } else {
                 &label

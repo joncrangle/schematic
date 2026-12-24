@@ -15,6 +15,22 @@
   },
   "cases": [
     {
+      "name": "does not repeat a notice that is itself a link as the wording of its link",
+      "noticeBlocks": {
+        "block": "[href^=\"/notices/\"]",
+        "body": ".body"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><main><a href=\"/notices/7\"><span>Posted</span><h3>Elm St stop moved</h3><p class=\"body\">Board on Oak St.</p></a></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#elm-st-stop-moved",
+          "title": "Elm St stop moved",
+          "description": "Board on Oak St.\n[Details](https://example.test/notices/7)",
+          "startsAt": 0
+        }
+      ]
+    },
+    {
       "name": "reads cards with a stated period and declared routes, and leaves an unmapped label systemwide",
       "noticeBlocks": {
         "block": ".card",

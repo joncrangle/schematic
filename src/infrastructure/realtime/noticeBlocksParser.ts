@@ -578,7 +578,9 @@ export function decodeNoticeBlocks(
       if (labels.includes(anchor)) return [];
       const link = webLink(attr(anchor, "href"), source);
       const label = plain(anchor).replace(/[[\]]/g, "");
-      return link ? [`[${label === title || !label ? "Details" : label}](${link})`] : [];
+      return link
+        ? [`[${anchor === block || label === title || !label ? "Details" : label}](${link})`]
+        : [];
     });
     const bodyLines = isBody
       ? find(block, isBody)
