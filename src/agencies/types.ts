@@ -1483,6 +1483,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     readFirstCalls: Schema.optional(Schema.Boolean),
     /** Hides a call whose bus has the same time one stop earlier on its pattern. */
     collapseStackedCalls: Schema.optional(Schema.Boolean),
+    /** Reads each stop one route at a time, for a tenant whose plain board omits departures. */
+    readPatternBoards: Schema.optional(Schema.Boolean),
     /** Splits the board into small parallel requests, for a tenant whose boards answer slowly. */
     stopsPerRequest: Schema.optional(
       Schema.Int.check(Schema.isGreaterThan(0), Schema.isLessThanOrEqualTo(200)),
