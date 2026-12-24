@@ -1,6 +1,9 @@
 import * as Effect from "effect/Effect";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { buildSwivIndex } from "../../src/infrastructure/gtfs/swivIndex";
+import {
+  buildSwivIndex,
+  buildSwivIndexFromTopology,
+} from "../../src/infrastructure/gtfs/swivIndex";
 import {
   createSwivRealtimeSource,
   decodeSwivBoard,
@@ -218,5 +221,42 @@ describe("SWIV seed index", () => {
     await expect(
       buildSwivIndex(feed, [archive], async () => new Response(topology)),
     ).resolves.toEqual({ stopMap: { "stop-a": "101" }, lineMap: { "7": "R1" } });
+  });
+
+  const topology = (mnemos: string[], stopCodes: string[]) => ({
+    topo: [
+      {
+        ligne: mnemos.map((mnemo, i) => ({ idLigne: i + 1, mnemo })),
+        pointArret: stopCodes.map((stopCode, i) => ({ idPointArret: 100 + i, stopCode })),
+      },
+    ],
+  });
+  const ids = Array.from({ length: 10 }, (_, i) => `s${i}`);
+  const withoutCodes = {
+    stopsByCode: new Map<string, string[]>(),
+    stopIds: new Set(ids),
+    routes: new Map([
+      ["11", "1N"],
+      ["7A", "7A"],
+    ]),
+  };
+
+  it("joins a feed with no stop codes by stop id, and lines by short name or alias", () => {
+    expect(
+      buildSwivIndexFromTopology(
+        topology(["1N", "7ANT", "25HS"], [...ids, "unlisted"]),
+        withoutCodes,
+        { lineAliases: { "7ANT": "7A" }, unmappedLines: ["25HS"] },
+      ),
+    ).toMatchObject({ lineMap: { "1": "11", "2": "7A" }, stopMap: { s0: "100", s9: "109" } });
+  });
+
+  it("fails when stop codes are evidently not stop ids, or a line joins nothing", () => {
+    expect(() =>
+      buildSwivIndexFromTopology(topology(["1N"], ["s0", "x", "y"]), withoutCodes),
+    ).toThrow("do not match static stop ids");
+    expect(() => buildSwivIndexFromTopology(topology(["25HS"], ids), withoutCodes)).toThrow(
+      "missing from static feed",
+    );
   });
 });
