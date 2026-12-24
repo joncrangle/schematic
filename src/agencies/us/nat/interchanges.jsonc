@@ -9236,8 +9236,70 @@
         "agencyId": "meva",
         "stationName": "Kennedy Transfer Center, Lowell",
         "stationId": "lowell-transit"
+      },
+      {
+        "agencyId": "lrta",
+        "stationName": "Kennedy Center",
+        "stationId": "kennedy-center",
+        "feedStopIds": [
+          "0:329",
+          "0:491",
+          "0:740",
+          "0:906",
+          "0:934",
+          "0:939",
+          "0:952"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Lowell",
+        "stationId": "lowell"
       }
-    ]
+    ],
+    "excludedPairs": [
+      {
+        "left": {
+          "agencyId": "mbta",
+          "stationName": "Lowell",
+          "stationId": "lowell"
+        },
+        "right": {
+          "agencyId": "meva",
+          "stationName": "Kennedy Transfer Center, Lowell",
+          "stationId": "lowell-transit"
+        }
+      },
+      {
+        "left": {
+          "agencyId": "flixbus-us",
+          "stationName": "Robert B Kennedy Bus Transfer Center (Lowell, MA)",
+          "feedStopIds": [
+            "9b6afeb0-3ecb-11ea-8017-02437075395e"
+          ]
+        },
+        "right": {
+          "agencyId": "mbta",
+          "stationName": "Lowell",
+          "stationId": "lowell"
+        }
+      }
+    ],
+    "badgeOffsets": {
+      "lrta": {
+        "dx": 60,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "meva": {
+        "dx": -53.5,
+        "dy": 0
+      },
+      "mbta": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "flixbus-us-mountain-line-flagstaff-busstation",

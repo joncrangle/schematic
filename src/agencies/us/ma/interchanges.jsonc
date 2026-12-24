@@ -4,6 +4,77 @@
 
 [
   {
+    "id": "lrta-mbta-laheyclinic",
+    "endpoints": [
+      {
+        "agencyId": "lrta",
+        "stationName": "Lahey Clinic",
+        "stationId": "lahey-clinic"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Burlington Mall Rd @ Lahey Hospital & Medical Ctr",
+        "feedStopIds": [
+          "18246"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lrta-mbta-northbillericacommuter",
+    "endpoints": [
+      {
+        "agencyId": "lrta",
+        "stationName": "North Billerica Commuter Rail",
+        "stationId": "north-billerica",
+        "feedStopIds": [
+          "0:1015",
+          "0:832"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "North Billerica",
+        "stationId": "north-billerica"
+      }
+    ],
+    "badgeOffsets": {
+      "lrta": {
+        "dx": 0,
+        "dy": 28
+      },
+      "mbta": {
+        "dx": 53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "lrta-mbta-wilmingtoncommuter",
+    "endpoints": [
+      {
+        "agencyId": "lrta",
+        "stationName": "Wilmington Commuter Rail",
+        "stationId": "wilmington"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Wilmington",
+        "stationId": "wilmington"
+      }
+    ],
+    "badgeOffsets": {
+      "lrta": {
+        "dx": 55.5,
+        "dy": -28
+      },
+      "mbta": {
+        "dx": 53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "mbta-meva-andover",
     "endpoints": [
       {
