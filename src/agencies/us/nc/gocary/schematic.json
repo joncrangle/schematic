@@ -1,0 +1,541 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 860,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Crossroads",
+      "color": "#2D468E",
+      "points": [
+        {
+          "x": 860,
+          "y": 640
+        },
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 900,
+          "y": 560
+        },
+        {
+          "x": 860,
+          "y": 520
+        },
+        {
+          "x": 780,
+          "y": 520
+        },
+        {
+          "x": 780,
+          "y": 440
+        },
+        {
+          "x": 740,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Cary-West Raleigh",
+      "color": "#278953",
+      "points": [
+        {
+          "x": 1120,
+          "y": 240
+        },
+        {
+          "x": 800,
+          "y": 240
+        },
+        {
+          "x": 640,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Harrison",
+      "color": "#DC143C",
+      "points": [
+        {
+          "x": 720,
+          "y": 100
+        },
+        {
+          "x": 720,
+          "y": 160
+        },
+        {
+          "x": 640,
+          "y": 240
+        },
+        {
+          "x": 640,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "High House",
+      "color": "#5C3B86",
+      "points": [
+        {
+          "x": 80,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Kildaire Farm",
+      "color": "#E0831A",
+      "points": [
+        {
+          "x": 640,
+          "y": 760
+        },
+        {
+          "x": 640,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Buck Jones",
+      "color": "#E2217E",
+      "points": [
+        {
+          "x": 1120,
+          "y": 400
+        },
+        {
+          "x": 1060,
+          "y": 400
+        },
+        {
+          "x": 940,
+          "y": 520
+        },
+        {
+          "x": 780,
+          "y": 520
+        },
+        {
+          "x": 760,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Weston",
+      "color": "#00A4E7",
+      "points": [
+        {
+          "x": 720,
+          "y": 100
+        },
+        {
+          "x": 500,
+          "y": 100
+        },
+        {
+          "x": 480,
+          "y": 120
+        },
+        {
+          "x": 480,
+          "y": 240
+        },
+        {
+          "x": 640,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Apex-Cary",
+      "color": "#93430D",
+      "points": [
+        {
+          "x": 300,
+          "y": 760
+        },
+        {
+          "x": 300,
+          "y": 700
+        },
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 400
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "cary-depot",
+      "name": "Cary Depot",
+      "x": 640,
+      "y": 400,
+      "lines": ["1", "2", "3", "4", "5", "6", "7", "9"],
+      "label": {
+        "x": 678,
+        "y": 380,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "harrison-oaks",
+      "name": "Harrison Oaks Blvd",
+      "x": 720,
+      "y": 100,
+      "lines": ["3", "7"],
+      "label": {
+        "x": 742,
+        "y": 100,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "centennial",
+      "name": "Centennial Biomedical Campus",
+      "x": 1120,
+      "y": 240,
+      "lines": ["2"],
+      "label": {
+        "x": 1120,
+        "y": 214,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "western-blvd",
+      "name": "Western Blvd",
+      "x": 1120,
+      "y": 400,
+      "lines": ["6"],
+      "label": {
+        "x": 1120,
+        "y": 432,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cary-towne",
+      "name": "Cary Towne Center",
+      "x": 780,
+      "y": 520,
+      "lines": ["1", "6"],
+      "label": {
+        "x": 780,
+        "y": 552,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "crossroads-plaza",
+      "name": "Crossroads Plaza",
+      "x": 900,
+      "y": 580,
+      "lines": ["1"],
+      "label": {
+        "x": 924,
+        "y": 580,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tryon-manor",
+      "name": "Tryon Manor Dr",
+      "x": 860,
+      "y": 640,
+      "lines": ["1"],
+      "label": {
+        "x": 860,
+        "y": 672,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "crescent-commons",
+      "name": "Crescent Commons",
+      "x": 640,
+      "y": 760,
+      "lines": ["5"],
+      "label": {
+        "x": 664,
+        "y": 760,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "apex-town-hall",
+      "name": "Apex Town Hall",
+      "x": 300,
+      "y": 760,
+      "lines": ["9"],
+      "label": {
+        "x": 324,
+        "y": 760,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nc55-walmart",
+      "name": "NC 55 Walmart",
+      "x": 80,
+      "y": 400,
+      "lines": ["4"],
+      "label": {
+        "x": 80,
+        "y": 374,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["tryon-manor", "crossroads-plaza", "cary-towne", "cary-depot"],
+    "2": ["centennial", "cary-depot"],
+    "3": ["harrison-oaks", "cary-depot"],
+    "4": ["nc55-walmart", "cary-depot"],
+    "5": ["crescent-commons", "cary-depot"],
+    "6": ["western-blvd", "cary-towne", "cary-depot"],
+    "7": ["harrison-oaks", "cary-depot"],
+    "9": ["apex-town-hall", "cary-depot"]
+  },
+  "stationAliases": {
+    "code:1398": "cary-depot",
+    "code:11440": "cary-depot",
+    "code:11142": "harrison-oaks",
+    "code:101": "centennial",
+    "code:9322": "western-blvd",
+    "code:1587": "cary-towne",
+    "code:1375": "cary-towne",
+    "code:11734": "crossroads-plaza",
+    "code:11234": "crossroads-plaza",
+    "code:11437": "tryon-manor",
+    "code:11241": "crescent-commons",
+    "code:1452": "apex-town-hall",
+    "code:11161": "nc55-walmart"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 860,
+      "y": 500,
+      "color": "#2D468E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 880,
+      "y": 218,
+      "color": "#278953",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 664,
+      "y": 190,
+      "color": "#DC143C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 300,
+      "y": 378,
+      "color": "#5C3B86",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 618,
+      "y": 620,
+      "color": "#E0831A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1010,
+      "y": 470,
+      "color": "#E2217E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 456,
+      "y": 180,
+      "color": "#00A4E7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 420,
+      "y": 556,
+      "color": "#93430D",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1200,
+      "minY": 60,
+      "maxY": 800
+    },
+    "minZoom": 0.6,
+    "maxZoom": 3
+  },
+  "geoProjection": {
+    "refLonWest": -78.8698,
+    "refLonEast": -78.7052,
+    "refXWest": 80,
+    "refXEast": 1120,
+    "refLatNorth": 35.8306,
+    "refLatSouth": 35.7328,
+    "refYNorth": 100,
+    "refYSouth": 760
+  },
+  "stationIndex": [
+    {
+      "id": "1452",
+      "schematicId": "apex-town-hall",
+      "name": "Apex Town Hall",
+      "lat": 35.732839,
+      "lon": -78.845471,
+      "lines": ["9"],
+      "platformIds": ["1452"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "cary-depot",
+      "schematicId": "cary-depot",
+      "name": "Cary Depot",
+      "lat": 35.7882717721624,
+      "lon": -78.7822528947742,
+      "lines": ["1", "2", "3", "4", "5", "6", "7", "9"],
+      "platformIds": ["11440", "1398"],
+      "departureRouteIds": ["1", "2", "3", "4", "5", "6", "7", "9"]
+    },
+    {
+      "id": "cary-towne",
+      "schematicId": "cary-towne",
+      "name": "Cary Towne Center",
+      "lat": 35.770067,
+      "lon": -78.761534,
+      "lines": ["1", "6"],
+      "platformIds": ["1375", "1587"],
+      "departureRouteIds": ["1", "6"]
+    },
+    {
+      "id": "101",
+      "schematicId": "centennial",
+      "name": "Centennial Biomedical Campus",
+      "lat": 35.797477,
+      "lon": -78.705152,
+      "lines": ["2"],
+      "platformIds": ["101"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "11241",
+      "schematicId": "crescent-commons",
+      "name": "Crescent Commons",
+      "lat": 35.735432,
+      "lon": -78.782017,
+      "lines": ["5"],
+      "platformIds": ["11241"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "crossroads-plaza",
+      "schematicId": "crossroads-plaza",
+      "name": "Crossroads Plaza",
+      "lat": 35.760163,
+      "lon": -78.735827,
+      "lines": ["1"],
+      "platformIds": ["11234", "11734"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "11142",
+      "schematicId": "harrison-oaks",
+      "name": "Harrison Oaks Blvd",
+      "lat": 35.830585,
+      "lon": -78.767551,
+      "lines": ["3", "7"],
+      "platformIds": ["11142"],
+      "departureRouteIds": ["3", "7"]
+    },
+    {
+      "id": "11161",
+      "schematicId": "nc55-walmart",
+      "name": "NC 55 Walmart",
+      "lat": 35.786646,
+      "lon": -78.869821,
+      "lines": ["4"],
+      "platformIds": ["11161"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "11437",
+      "schematicId": "tryon-manor",
+      "name": "Tryon Manor Dr",
+      "lat": 35.751695,
+      "lon": -78.746263,
+      "lines": ["1"],
+      "platformIds": ["11437"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "9322",
+      "schematicId": "western-blvd",
+      "name": "Western Blvd",
+      "lat": 35.785207,
+      "lon": -78.720693,
+      "lines": ["6"],
+      "platformIds": ["9322"],
+      "departureRouteIds": ["6"]
+    }
+  ]
+}

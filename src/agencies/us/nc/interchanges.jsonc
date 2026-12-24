@@ -476,6 +476,43 @@
     ]
   },
   {
+    "id": "goapex-gocary-gotriangle-apextownhall",
+    "endpoints": [
+      {
+        "agencyId": "goapex",
+        "stationName": "Apex Town Hall",
+        "stationId": "apex-town-hall",
+        "feedStopIds": [
+          "1452",
+          "16093"
+        ]
+      },
+      {
+        "agencyId": "gocary",
+        "stationName": "Apex Town Hall",
+        "stationId": "apex-town-hall"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Mason St at Old Mill Village Dr (NB) Apex Town Hal",
+        "feedStopIds": [
+          "1584",
+          "1585"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "goapex": {
+        "dx": -61.2,
+        "dy": 0
+      },
+      "gocary": {
+        "dx": -61.2,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "goapex-gotriangle-apexparkride-7c9ca9909a34",
     "endpoints": [
       {
@@ -512,24 +549,6 @@
     ]
   },
   {
-    "id": "goapex-gotriangle-apextownhall",
-    "endpoints": [
-      {
-        "agencyId": "goapex",
-        "stationName": "Apex Town Hall",
-        "stationId": "apex-town-hall"
-      },
-      {
-        "agencyId": "gotriangle",
-        "stationName": "Mason St at Old Mill Village Dr (NB) Apex Town Hal",
-        "feedStopIds": [
-          "1584",
-          "1585"
-        ]
-      }
-    ]
-  },
-  {
     "id": "goapex-gotriangle-wwilliamshaddonhall-bd65ccacc733",
     "endpoints": [
       {
@@ -559,6 +578,108 @@
         "stationName": "Williams St (NC 55) at Beaver Creek Commons",
         "feedStopIds": [
           "1576"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gocary-goraleigh-gotriangle-centennialbiomedicalcampus",
+    "endpoints": [
+      {
+        "agencyId": "gocary",
+        "stationName": "Centennial Biomedical Campus",
+        "stationId": "centennial"
+      },
+      {
+        "agencyId": "goraleigh",
+        "stationName": "Blue Ridge Rd at Trinity Rd (NB)",
+        "feedStopIds": [
+          "249"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Blue Ridge Rd at Trinity Rd (NB)",
+        "feedStopIds": [
+          "12206",
+          "12656"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gocary-goraleigh-gotriangle-westernblvd",
+    "endpoints": [
+      {
+        "agencyId": "gocary",
+        "stationName": "Western Blvd",
+        "stationId": "western-blvd",
+        "feedStopIds": [
+          "1383",
+          "9062",
+          "9063",
+          "9322"
+        ]
+      },
+      {
+        "agencyId": "goraleigh",
+        "stationName": "Western Blvd & Jones Franklin",
+        "stationId": "western-jones-franklin",
+        "feedStopIds": [
+          "1072"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Western Blvd at Jones Franklin Rd",
+        "feedStopIds": [
+          "10952",
+          "11833"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "gocary": {
+        "dx": 0,
+        "dy": -28
+      },
+      "goraleigh": {
+        "dx": -61.2,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "gocary-gotriangle-crescentcommons",
+    "endpoints": [
+      {
+        "agencyId": "gocary",
+        "stationName": "Crescent Commons",
+        "stationId": "crescent-commons"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Tryon Rd at Kildaire Farm Rd (EB)",
+        "feedStopIds": [
+          "1610"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gocary-gotriangle-nc55walmart",
+    "endpoints": [
+      {
+        "agencyId": "gocary",
+        "stationName": "NC 55 Walmart",
+        "stationId": "nc55-walmart"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "NC 55 at High House Rd (NB)",
+        "feedStopIds": [
+          "1624",
+          "1625"
         ]
       }
     ]
@@ -921,24 +1042,6 @@
         "feedStopIds": [
           "11636",
           "1957"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "goraleigh-gotriangle-westernblvdjonesfranklin",
-    "endpoints": [
-      {
-        "agencyId": "goraleigh",
-        "stationName": "Western Blvd & Jones Franklin",
-        "stationId": "western-jones-franklin"
-      },
-      {
-        "agencyId": "gotriangle",
-        "stationName": "Western Blvd at Jones Franklin Rd",
-        "feedStopIds": [
-          "10952",
-          "11833"
         ]
       }
     ]
