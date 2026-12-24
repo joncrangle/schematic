@@ -1,4 +1,5 @@
 import "server-only";
+import * as Effect from "effect/Effect";
 import { getScheduledStopTimes } from "./ScheduleServer";
 import type { AgencyProvider } from "~/agencies/types";
 import { createAgencyRuntime, type AgencyRuntimeContext } from "./AgencyRuntime";
@@ -6,6 +7,7 @@ import { upstreamFetch } from "~/infrastructure/http/upstreamFetch";
 import { getFeedSecret } from "~/infrastructure/env/ServerEnv";
 import { getDevRequestOrigin } from "./devRequestOrigin";
 import { getAlertIdentityLookups } from "./AlertIdentityServer";
+import { lazyAgencySurfaceStore } from "./surface/agencyStore";
 
 /** Owns server defaults for every capability, including snapshots requested by Nearby. */
 export function createServerAgencyRuntime(
@@ -23,6 +25,11 @@ export function createServerAgencyRuntime(
       provider.manifest.timezone ?? "UTC",
       overrides.now ?? Date.now,
     ),
+    getRouteNames: () =>
+      lazyAgencySurfaceStore(provider.manifest.id).pipe(
+        Effect.flatMap((store) => store.getAllRoutes()),
+        Effect.map((routes) => new Map(routes.map((route) => [route.id, route.shortName]))),
+      ),
     ...overrides,
   });
 }

@@ -3529,6 +3529,7 @@ export interface ProviderRuntimeContext {
   /** Resolves a trip an alert names to its route, when the deployment has seeded trips. */
   readonly getRoutesForTrips?: TripRouteLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
+  readonly getRouteNames?: import("~/domain/surface/boarding").RouteNameLookup;
   readonly identityGeneration?: string;
   readonly alertConditionalCache?: Cache;
   /** Shares per-host alert request slots with other agencies polled in the same cycle. */

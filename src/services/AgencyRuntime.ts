@@ -123,6 +123,7 @@ export function createAgencyRuntime(
       getRoutesForTrips: context.getRoutesForTrips,
       getSourceAgencyScope: context.getSourceAgencyScope,
       identityGeneration: context.identityGeneration,
+      getRouteNames: context.getRouteNames,
       fetch: context.fetch,
       now: context.now,
       locale,

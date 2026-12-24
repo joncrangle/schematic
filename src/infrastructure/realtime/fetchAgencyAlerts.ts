@@ -1,6 +1,6 @@
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import type { SourceAgencyScopeLookup } from "~/domain/surface/boarding";
+import type { RouteNameLookup, SourceAgencyScopeLookup } from "~/domain/surface/boarding";
 import type { HostConcurrencyLimiter } from "~/infrastructure/http/hostConcurrency";
 
 import type {
@@ -31,6 +31,7 @@ import {
 import { omitRepublishedNotices } from "./republishedNotices";
 import { withSharedReading } from "~/domain/alerts/riderWording";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
+import { runModes, stoppedModes } from "~/domain/alerts/wholeServiceStop";
 import { isAlertSourceActive } from "./alertSourceActivity";
 import { selectAlertSourcesForLocale } from "./alertSourceSelection";
 import { DecodedFeedSchema, type DecodedFeed, type GenericAlert } from "./gtfsRealtimeDecoder";
@@ -63,13 +64,20 @@ export interface FetchAgencyAlertsOptions {
   readonly excludedRouteIds?: readonly string[];
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly identityGeneration?: string;
+  /** Every seeded route, read only when a notice stops one mode of several. */
+  readonly getRouteNames?: RouteNameLookup;
   readonly agencyId: string;
   readonly sources: readonly AlertSource[];
   readonly fetch: typeof fetch;
   readonly now: () => number;
   readonly timeZone: string;
   readonly manifest?: Pick<AgencyManifest, "alertInterpretation"> &
-    Partial<Pick<AgencyManifest, "locale" | "name" | "shortName" | "modes" | "jurisdiction">>;
+    Partial<
+      Pick<
+        AgencyManifest,
+        "locale" | "name" | "shortName" | "modes" | "jurisdiction" | "routeInterpretation"
+      >
+    >;
   /** Rider locale is validated at this public Core boundary. */
   readonly locale?: unknown;
   readonly stationIndex?: readonly SchematicStationIndexEntry[];
@@ -423,6 +431,17 @@ export function fetchAgencyAlerts(
         .getSourceAgencyScope()
         .pipe(Effect.catch(() => Effect.succeed(undefined)));
     }
+    const stopsBuses =
+      runModes(options.manifest?.modes).length > 1 &&
+      combined.alerts.some((alert) =>
+        stoppedModes(alert, options.timeZone, options.manifest, now).includes("bus"),
+      );
+    const seededRoutes =
+      stopsBuses && options.getRouteNames
+        ? yield* options
+            .getRouteNames()
+            .pipe(Effect.catch(() => Effect.succeed(new Map<string, string>())))
+        : undefined;
     const interpreted = interpretSnapshot(
       // Without a read there is no receipt time, which would hide the alerts as unavailable.
       isUnread ? { ...combined, header: { ...combined.header, timestamp: now } } : combined,
@@ -431,6 +450,7 @@ export function fetchAgencyAlerts(
         now,
         timeZone: options.timeZone,
         knownStopIds: staticScope?.stopIds,
+        knownRouteIds: seededRoutes && new Set(seededRoutes.keys()),
         manifest: options.manifest,
         locale,
         stationIndex: options.stationIndex,

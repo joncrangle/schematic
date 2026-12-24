@@ -109,6 +109,8 @@
   "popularSurfaceRoutes": ["504", "501", "506", "510", "91", "97"],
   "routeInterpretation": {
     "routeTypeRules": [
+      { "routeType": "subway", "routeIds": ["1", "2", "4", "5", "6"] },
+      { "routeType": "streetcar", "routeIds": ["301", "304", "305", "306", "310", "312"] },
       { "routeType": "streetcar", "minId": 500, "maxId": 514 },
       { "routeType": "express", "minId": 900, "maxId": 999 }
     ],
