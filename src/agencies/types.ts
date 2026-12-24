@@ -3139,6 +3139,13 @@ export const GenericAlertSchema = Schema.Struct({
   ),
   title: NonBlankStringSchema,
   description: Schema.optional(NonBlankStringSchema),
+  /** What the rider is shown, when the title and description hold another language to be read. */
+  riderWording: Schema.optional(
+    Schema.Struct({
+      title: NonBlankStringSchema,
+      description: Schema.optional(NonBlankStringSchema),
+    }),
+  ),
   startsAt: NonNegativeFiniteNumberSchema,
   endsAt: Schema.optional(NonNegativeFiniteNumberSchema),
   /** Exact non-contiguous windows for alerts that recur across separate periods. */

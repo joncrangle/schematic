@@ -34,6 +34,7 @@ import {
 import { datedNotices, defaultDatedNotices } from "~/domain/alerts/statedClosures";
 import { noticeClosedDay } from "~/domain/alerts/noticeClosedDay";
 import { isListedOutage, listedOutageAlert } from "~/domain/alerts/listedOutages";
+import { riderWordingRestorer } from "~/domain/alerts/riderWording";
 import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
 import { besideLaterLosses } from "~/domain/alerts/laterLosses";
@@ -1975,6 +1976,12 @@ export function interpretSnapshot(
   feed: DecodedFeed,
   options: InterpretSnapshotOptions,
 ): AgencySnapshot {
+  const snapshot = interpretReading(feed, options);
+  const restored = riderWordingRestorer(feed.alerts, readableAlertTitle);
+  return restored ? { ...snapshot, alerts: snapshot.alerts.map(restored) } : snapshot;
+}
+
+function interpretReading(feed: DecodedFeed, options: InterpretSnapshotOptions): AgencySnapshot {
   const now = typeof options.now === "function" ? options.now() : (options.now ?? Date.now());
   const outages = feed.alerts
     .filter(isListedOutage)
@@ -2226,7 +2233,7 @@ function unusedCopyId(alert: GenericAlert, used: ReadonlySet<string>): string {
   }
 }
 
-function readableAlertTitle(alert: GenericAlert): string {
+function readableAlertTitle(alert: Pick<GenericAlert, "title" | "description">): string {
   const headline = isPlaceholderTitle(alert.title, false)
     ? alert.description
         ?.split("\n")[0]
