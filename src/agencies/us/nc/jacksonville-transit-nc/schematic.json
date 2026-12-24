@@ -1,0 +1,685 @@
+{
+  "viewBoxWidth": 1332,
+  "viewBoxHeight": 990,
+  "lines": [
+    {
+      "id": "5082",
+      "name": "101 Purple",
+      "color": "#9467BD",
+      "points": [
+        {
+          "x": 190,
+          "y": 600
+        },
+        {
+          "x": 290,
+          "y": 600
+        },
+        {
+          "x": 490,
+          "y": 600
+        },
+        {
+          "x": 610,
+          "y": 480
+        },
+        {
+          "x": 610,
+          "y": 320
+        },
+        {
+          "x": 710,
+          "y": 220
+        },
+        {
+          "x": 730,
+          "y": 200
+        },
+        {
+          "x": 810,
+          "y": 200
+        },
+        {
+          "x": 960,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "5084",
+      "name": "102 Green",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 890,
+          "y": 250
+        },
+        {
+          "x": 890,
+          "y": 360
+        },
+        {
+          "x": 890,
+          "y": 450
+        },
+        {
+          "x": 890,
+          "y": 570
+        },
+        {
+          "x": 930,
+          "y": 610
+        },
+        {
+          "x": 960,
+          "y": 640
+        },
+        {
+          "x": 1060,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "5085",
+      "name": "103 Orange",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 290,
+          "y": 600
+        },
+        {
+          "x": 370,
+          "y": 680
+        },
+        {
+          "x": 410,
+          "y": 680
+        },
+        {
+          "x": 490,
+          "y": 600
+        },
+        {
+          "x": 610,
+          "y": 480
+        },
+        {
+          "x": 860,
+          "y": 480
+        },
+        {
+          "x": 890,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "5086",
+      "name": "104 Blue",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 930,
+          "y": 610
+        },
+        {
+          "x": 860,
+          "y": 540
+        },
+        {
+          "x": 670,
+          "y": 540
+        },
+        {
+          "x": 610,
+          "y": 480
+        },
+        {
+          "x": 490,
+          "y": 360
+        },
+        {
+          "x": 430,
+          "y": 300
+        },
+        {
+          "x": 430,
+          "y": 200
+        },
+        {
+          "x": 810,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "5087",
+      "name": "Scarlet Express",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 670,
+          "y": 900
+        },
+        {
+          "x": 770,
+          "y": 800
+        },
+        {
+          "x": 770,
+          "y": 570
+        },
+        {
+          "x": 890,
+          "y": 450
+        },
+        {
+          "x": 890,
+          "y": 250
+        },
+        {
+          "x": 840,
+          "y": 250
+        },
+        {
+          "x": 610,
+          "y": 480
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "jacksonville-station",
+      "name": "Jacksonville Station",
+      "x": 610,
+      "y": 480,
+      "lines": ["5082", "5085", "5086", "5087"],
+      "label": {
+        "x": 582,
+        "y": 485,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "jacksonville-mall",
+      "name": "Jacksonville Mall",
+      "x": 890,
+      "y": 450,
+      "lines": ["5084", "5085", "5087"],
+      "label": {
+        "x": 918,
+        "y": 455,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "commons",
+      "name": "Jacksonville Commons Park & Ride",
+      "x": 810,
+      "y": 200,
+      "lines": ["5082", "5086"],
+      "label": {
+        "x": 810,
+        "y": 170,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marine-center",
+      "name": "North Marine Center",
+      "x": 960,
+      "y": 200,
+      "lines": ["5082"],
+      "label": {
+        "x": 988,
+        "y": 205,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "henderson",
+      "name": "Henderson Dr. & New Market Square",
+      "x": 610,
+      "y": 320,
+      "lines": ["5082"],
+      "label": {
+        "x": 638,
+        "y": 325,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crestfield",
+      "name": "Crestfield Point Apartments",
+      "x": 190,
+      "y": 600,
+      "lines": ["5082"],
+      "label": {
+        "x": 190,
+        "y": 642,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "yopp",
+      "name": "Yopp Road",
+      "x": 290,
+      "y": 600,
+      "lines": ["5082", "5085"],
+      "label": {
+        "x": 290,
+        "y": 570,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downtown",
+      "name": "Downtown (New Bridge St.)",
+      "x": 490,
+      "y": 600,
+      "lines": ["5082", "5085"],
+      "label": {
+        "x": 518,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "georgetown",
+      "name": "Georgetown",
+      "x": 370,
+      "y": 680,
+      "lines": ["5085"],
+      "label": {
+        "x": 370,
+        "y": 722,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "coastal-carolina",
+      "name": "Coastal Carolina Community College",
+      "x": 890,
+      "y": 360,
+      "lines": ["5084"],
+      "label": {
+        "x": 918,
+        "y": 365,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mcdaniel",
+      "name": "McDaniel Dr. at Penny Ln.",
+      "x": 890,
+      "y": 250,
+      "lines": ["5084", "5087"],
+      "label": {
+        "x": 918,
+        "y": 255,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "village",
+      "name": "Village Drive",
+      "x": 930,
+      "y": 610,
+      "lines": ["5084", "5086"],
+      "label": {
+        "x": 958,
+        "y": 615,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "piney-green",
+      "name": "Piney Green Shopping Center",
+      "x": 1060,
+      "y": 740,
+      "lines": ["5084"],
+      "label": {
+        "x": 1060,
+        "y": 782,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "western-arlington",
+      "name": "Western Blvd. at Arlington West",
+      "x": 430,
+      "y": 200,
+      "lines": ["5086"],
+      "label": {
+        "x": 402,
+        "y": 205,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gum-branch",
+      "name": "Gum Branch Square",
+      "x": 490,
+      "y": 360,
+      "lines": ["5086"],
+      "label": {
+        "x": 462,
+        "y": 365,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lejeune-mcx",
+      "name": "Camp Lejeune Main Exchange",
+      "x": 770,
+      "y": 800,
+      "lines": ["5087"],
+      "label": {
+        "x": 798,
+        "y": 805,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "courthouse-bay",
+      "name": "Marine Mart, Courthouse Bay",
+      "x": 670,
+      "y": 900,
+      "lines": ["5087"],
+      "label": {
+        "x": 670,
+        "y": 942,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "5082": [
+      "crestfield",
+      "yopp",
+      "downtown",
+      "jacksonville-station",
+      "henderson",
+      "commons",
+      "marine-center"
+    ],
+    "5084": ["mcdaniel", "coastal-carolina", "jacksonville-mall", "village", "piney-green"],
+    "5085": ["yopp", "georgetown", "downtown", "jacksonville-station", "jacksonville-mall"],
+    "5086": ["village", "jacksonville-station", "gum-branch", "western-arlington", "commons"],
+    "5087": [
+      "courthouse-bay",
+      "lejeune-mcx",
+      "jacksonville-mall",
+      "mcdaniel",
+      "jacksonville-station"
+    ]
+  },
+  "badges": [
+    {
+      "line": "5082",
+      "num": "101",
+      "x": 240,
+      "y": 568,
+      "color": "#9467BD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5084",
+      "num": "102",
+      "x": 1000,
+      "y": 648,
+      "color": "#2CA02C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5085",
+      "num": "103",
+      "x": 750,
+      "y": 512,
+      "color": "#FF7F0E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5086",
+      "num": "104",
+      "x": 550,
+      "y": 168,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5087",
+      "num": "Express",
+      "x": 738,
+      "y": 710,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 11,
+      "maxX": 1332,
+      "minY": 120,
+      "maxY": 990
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -77.4723,
+    "refLonEast": -77.3769,
+    "refXWest": 190,
+    "refXEast": 960,
+    "refLatNorth": 34.7927,
+    "refLatSouth": 34.5873,
+    "refYNorth": 200,
+    "refYSouth": 900
+  },
+  "stationIndex": [
+    {
+      "id": "146044",
+      "schematicId": "lejeune-mcx",
+      "name": "Camp Lejeune Main Exchange",
+      "lat": 34.67457,
+      "lon": -77.339954167,
+      "lines": ["5087"],
+      "platformIds": ["146044"],
+      "departureRouteIds": ["5087"]
+    },
+    {
+      "id": "coastal-carolina",
+      "schematicId": "coastal-carolina",
+      "name": "Coastal Carolina Community College",
+      "lat": 34.77076183,
+      "lon": -77.38684183,
+      "lines": ["5084"],
+      "platformIds": ["145454", "145455"],
+      "departureRouteIds": ["5084"]
+    },
+    {
+      "id": "161546",
+      "schematicId": "crestfield",
+      "name": "Crestfield Point Apartments",
+      "lat": 34.747851,
+      "lon": -77.47233933,
+      "lines": ["5082"],
+      "platformIds": ["161546"],
+      "departureRouteIds": ["5082"]
+    },
+    {
+      "id": "downtown",
+      "schematicId": "downtown",
+      "name": "Downtown (New Bridge St.)",
+      "lat": 34.74929267,
+      "lon": -77.42014567,
+      "lines": ["5082", "5085"],
+      "platformIds": ["145413", "145414"],
+      "departureRouteIds": ["5082", "5085"]
+    },
+    {
+      "id": "georgetown",
+      "schematicId": "georgetown",
+      "name": "Georgetown",
+      "lat": 34.75117067,
+      "lon": -77.44631483,
+      "lines": ["5085"],
+      "platformIds": ["145368", "145369"],
+      "departureRouteIds": ["5085"]
+    },
+    {
+      "id": "gum-branch",
+      "schematicId": "gum-branch",
+      "name": "Gum Branch Square",
+      "lat": 34.7694875,
+      "lon": -77.40716233,
+      "lines": ["5086"],
+      "platformIds": ["145355", "145356"],
+      "departureRouteIds": ["5086"]
+    },
+    {
+      "id": "145385",
+      "schematicId": "henderson",
+      "name": "Henderson Dr. & New Market Square",
+      "lat": 34.7827365,
+      "lon": -77.4249515,
+      "lines": ["5082"],
+      "platformIds": ["145385"],
+      "departureRouteIds": ["5082"]
+    },
+    {
+      "id": "145434",
+      "schematicId": "commons",
+      "name": "Jacksonville Commons Park & Ride",
+      "lat": 34.79265133,
+      "lon": -77.39921583,
+      "lines": ["5082", "5086"],
+      "platformIds": ["145434"],
+      "departureRouteIds": ["5082", "5086"]
+    },
+    {
+      "id": "145351",
+      "schematicId": "jacksonville-mall",
+      "name": "Jacksonville Mall",
+      "lat": 34.7629025,
+      "lon": -77.3804385,
+      "lines": ["5084", "5085", "5087"],
+      "platformIds": ["145351"],
+      "departureRouteIds": ["5084", "5085", "5087"]
+    },
+    {
+      "id": "145401",
+      "schematicId": "jacksonville-station",
+      "name": "Jacksonville Station",
+      "lat": 34.76508667,
+      "lon": -77.40781867,
+      "lines": ["5082", "5085", "5086", "5087"],
+      "platformIds": ["145401"],
+      "departureRouteIds": ["5082", "5085", "5086", "5087"]
+    },
+    {
+      "id": "146043",
+      "schematicId": "courthouse-bay",
+      "name": "Marine Mart, Courthouse Bay",
+      "lat": 34.587338833,
+      "lon": -77.359629,
+      "lines": ["5087"],
+      "platformIds": ["146043"],
+      "departureRouteIds": ["5087"]
+    },
+    {
+      "id": "mcdaniel",
+      "schematicId": "mcdaniel",
+      "name": "McDaniel Dr. at Penny Ln.",
+      "lat": 34.7822545,
+      "lon": -77.389761833,
+      "lines": ["5084", "5087"],
+      "platformIds": ["145403", "145404"],
+      "departureRouteIds": ["5082", "5084", "5087"]
+    },
+    {
+      "id": "145415",
+      "schematicId": "marine-center",
+      "name": "North Marine Center",
+      "lat": 34.7872135,
+      "lon": -77.37690333,
+      "lines": ["5082"],
+      "platformIds": ["145415"],
+      "departureRouteIds": ["5082"]
+    },
+    {
+      "id": "145353",
+      "schematicId": "piney-green",
+      "name": "Piney Green Shopping Center",
+      "lat": 34.717100604,
+      "lon": -77.320563775,
+      "lines": ["5084"],
+      "platformIds": ["145353"],
+      "departureRouteIds": ["5084"]
+    },
+    {
+      "id": "village",
+      "schematicId": "village",
+      "name": "Village Drive",
+      "lat": 34.747283372,
+      "lon": -77.378480178,
+      "lines": ["5084", "5086"],
+      "platformIds": ["145439", "145440"],
+      "departureRouteIds": ["5084", "5086"]
+    },
+    {
+      "id": "western-arlington",
+      "schematicId": "western-arlington",
+      "name": "Western Blvd. at Arlington West",
+      "lat": 34.80079583,
+      "lon": -77.4291125,
+      "lines": ["5086"],
+      "platformIds": ["145458", "145459"],
+      "departureRouteIds": ["5086"]
+    },
+    {
+      "id": "yopp",
+      "schematicId": "yopp",
+      "name": "Yopp Road",
+      "lat": 34.75449617,
+      "lon": -77.46077833,
+      "lines": ["5082", "5085"],
+      "platformIds": ["145436", "145467"],
+      "departureRouteIds": ["5082", "5085"]
+    }
+  ],
+  "stationAliases": {
+    "id:145401": "jacksonville-station",
+    "id:145351": "jacksonville-mall",
+    "id:145434": "commons",
+    "id:145415": "marine-center",
+    "id:145385": "henderson",
+    "id:161546": "crestfield",
+    "id:145436": "yopp",
+    "id:145467": "yopp",
+    "id:145414": "downtown",
+    "id:145413": "downtown",
+    "id:145369": "georgetown",
+    "id:145368": "georgetown",
+    "id:145455": "coastal-carolina",
+    "id:145454": "coastal-carolina",
+    "id:145404": "mcdaniel",
+    "id:145403": "mcdaniel",
+    "id:145439": "village",
+    "id:145440": "village",
+    "id:145353": "piney-green",
+    "id:145458": "western-arlington",
+    "id:145459": "western-arlington",
+    "id:145356": "gum-branch",
+    "id:145355": "gum-branch",
+    "id:146044": "lejeune-mcx",
+    "id:146043": "courthouse-bay"
+  }
+}
