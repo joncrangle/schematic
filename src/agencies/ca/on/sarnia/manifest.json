@@ -73,6 +73,23 @@
     ]
   },
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day Friday, December 25 Office Closed No Bus Service",
+        "url": "https://www.sarnia.ca/2026-holiday-schedule/"
+      },
+      {
+        "date": "2026-12-26",
+        "text": "Boxing Day Saturday, December 26 Office Closed No Bus Service",
+        "url": "https://www.sarnia.ca/2026-holiday-schedule/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day Friday, January 1 2027 Office Closed No Bus Service",
+        "url": "https://www.sarnia.ca/2026-holiday-schedule/"
+      }
+    ],
     "lineIds": ["45", "64", "39", "24", "26", "38", "60", "63"],
     "routeLineMap": {
       "2 DEVINE": "24",
