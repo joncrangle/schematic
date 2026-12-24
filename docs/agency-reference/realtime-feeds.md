@@ -499,11 +499,14 @@ Declare `addsToTripFeed` instead where the trip feed is right about every trip i
 names one only shortly before it starts. The board then adds the trips the feed doesn't name and
 hides nothing, so `departurePlatformIds` may list any station where trips start. `tripId` builds
 the feed's own trip ID from a row's `{date}`, `{routeId}` and `{tripId}`, and
-`serviceDayStartHour` puts a trip after midnight on the day before. A row disappears once the
-feed names its trip, even to cancel it. `cancellations` names the operator's list of cancelled
-trips and skipped stops; if that list can't be read, the rows stay and the station is marked
-partial. Mark untracked rows with `realtimeMarkerField` and `untrackedPattern`, so they are
-dashed. The timetable names each destination, and `headsignField` stands in for a trip it lacks.
+`serviceDayStartHour` puts a trip after midnight on the day before. Once the feed names a row's
+trip, the feed's call replaces the row. The row stays, until its own time, if the feed's call at
+that station is past or gone, since a rider may still catch the train. It goes if the feed
+cancels the trip or skips the station, or has a later stop past too. `cancellations` names the
+operator's list of cancelled trips and skipped stops; if that list can't be read, the rows stay
+and the station is marked partial. Mark untracked rows with `realtimeMarkerField` and
+`untrackedPattern`, so they are dashed. The timetable names each destination, and `headsignField`
+stands in for a trip it lacks.
 
 GO Transit needs this. Every train at Union starts or ends there, and in samples on 2026-12-24
 the feed named nearly all of them 13 minutes or less before they left, and one 38 minutes before.
