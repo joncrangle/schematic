@@ -1,0 +1,577 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "A",
+      "name": "Route A",
+      "color": "#1864AC",
+      "points": [
+        {
+          "x": 700,
+          "y": 450
+        },
+        {
+          "x": 700,
+          "y": 260
+        },
+        {
+          "x": 640,
+          "y": 200
+        },
+        {
+          "x": 250,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Route B",
+      "color": "#40AC54",
+      "points": [
+        {
+          "x": 700,
+          "y": 450
+        },
+        {
+          "x": 610,
+          "y": 360
+        },
+        {
+          "x": 330,
+          "y": 360
+        },
+        {
+          "x": 250,
+          "y": 280
+        },
+        {
+          "x": 250,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Route C",
+      "color": "#E8144C",
+      "points": [
+        {
+          "x": 700,
+          "y": 450
+        },
+        {
+          "x": 860,
+          "y": 610
+        },
+        {
+          "x": 780,
+          "y": 690
+        },
+        {
+          "x": 520,
+          "y": 690
+        },
+        {
+          "x": 360,
+          "y": 530
+        },
+        {
+          "x": 360,
+          "y": 450
+        },
+        {
+          "x": 700,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "5599",
+      "name": "Route I",
+      "color": "#A70DCE",
+      "points": [
+        {
+          "x": 250,
+          "y": 860
+        },
+        {
+          "x": 360,
+          "y": 750
+        },
+        {
+          "x": 360,
+          "y": 200
+        },
+        {
+          "x": 250,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "5600",
+      "name": "Route J",
+      "color": "#8E1B2B",
+      "points": [
+        {
+          "x": 520,
+          "y": 830
+        },
+        {
+          "x": 520,
+          "y": 110
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "tracy-transit-station",
+      "name": "Tracy Transit Station",
+      "x": 700,
+      "y": 450,
+      "lines": ["A", "B", "C"],
+      "label": {
+        "x": 730,
+        "y": 450,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "east-grant-line",
+      "name": "East St & Grant Line Rd",
+      "x": 700,
+      "y": 270,
+      "lines": ["A"],
+      "label": {
+        "x": 730,
+        "y": 270,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tracy-blvd-grant-line",
+      "name": "Tracy Blvd & Grant Line Rd",
+      "x": 520,
+      "y": 200,
+      "lines": ["A", "5600"],
+      "label": {
+        "x": 500,
+        "y": 170,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "clover-road",
+      "name": "Clover Rd & Tracy Blvd",
+      "x": 520,
+      "y": 110,
+      "lines": ["5600"],
+      "label": {
+        "x": 550,
+        "y": 110,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "corral-hollow-grant-line",
+      "name": "Grant Line Rd & Corral Hollow Rd",
+      "x": 360,
+      "y": 200,
+      "lines": ["A", "5599"],
+      "label": {
+        "x": 360,
+        "y": 234,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-valley-mall",
+      "name": "West Valley Mall",
+      "x": 250,
+      "y": 200,
+      "lines": ["A", "B", "5599"],
+      "label": {
+        "x": 220,
+        "y": 200,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lowell-corral-hollow",
+      "name": "Lowell Ave & Corral Hollow Rd",
+      "x": 360,
+      "y": 360,
+      "lines": ["B", "5599"],
+      "label": {
+        "x": 332,
+        "y": 360,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sutter-hospital",
+      "name": "Sutter Tracy Hospital",
+      "x": 520,
+      "y": 360,
+      "lines": ["B", "5600"],
+      "label": {
+        "x": 500,
+        "y": 332,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "library",
+      "name": "Holly Dr Library",
+      "x": 620,
+      "y": 370,
+      "lines": ["B"],
+      "label": {
+        "x": 644,
+        "y": 350,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "corral-hollow-krohn",
+      "name": "Corral Hollow Rd & Krohn Rd",
+      "x": 360,
+      "y": 470,
+      "lines": ["C", "5599"],
+      "label": {
+        "x": 332,
+        "y": 470,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "eastlake",
+      "name": "Eastlake Circle",
+      "x": 860,
+      "y": 610,
+      "lines": ["C"],
+      "label": {
+        "x": 890,
+        "y": 610,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tracy-blvd-valpico",
+      "name": "Tracy Blvd & Valpico Rd",
+      "x": 520,
+      "y": 690,
+      "lines": ["C", "5600"],
+      "label": {
+        "x": 544,
+        "y": 720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "adams-park",
+      "name": "Adams Park",
+      "x": 520,
+      "y": 830,
+      "lines": ["5600"],
+      "label": {
+        "x": 550,
+        "y": 830,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tracy-hills",
+      "name": "Coriander St & Tracker Pl",
+      "x": 250,
+      "y": 860,
+      "lines": ["5599"],
+      "label": {
+        "x": 280,
+        "y": 860,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "A": [
+      "tracy-transit-station",
+      "east-grant-line",
+      "tracy-blvd-grant-line",
+      "corral-hollow-grant-line",
+      "west-valley-mall"
+    ],
+    "B": [
+      "tracy-transit-station",
+      "library",
+      "sutter-hospital",
+      "lowell-corral-hollow",
+      "west-valley-mall"
+    ],
+    "C": ["tracy-transit-station", "eastlake", "tracy-blvd-valpico", "corral-hollow-krohn"],
+    "5599": [
+      "tracy-hills",
+      "corral-hollow-krohn",
+      "lowell-corral-hollow",
+      "corral-hollow-grant-line",
+      "west-valley-mall"
+    ],
+    "5600": [
+      "adams-park",
+      "tracy-blvd-valpico",
+      "sutter-hospital",
+      "tracy-blvd-grant-line",
+      "clover-road"
+    ]
+  },
+  "stationAliases": {
+    "id:112691": "tracy-transit-station",
+    "id:112697": "east-grant-line",
+    "id:475": "east-grant-line",
+    "id:112701": "tracy-blvd-grant-line",
+    "id:112707": "tracy-blvd-grant-line",
+    "id:112705": "clover-road",
+    "id:112704": "clover-road",
+    "id:112706": "clover-road",
+    "id:112711": "corral-hollow-grant-line",
+    "id:112823": "corral-hollow-grant-line",
+    "id:112714": "west-valley-mall",
+    "id:112713": "west-valley-mall",
+    "id:112722": "lowell-corral-hollow",
+    "id:112731": "lowell-corral-hollow",
+    "id:112719": "sutter-hospital",
+    "id:112734": "sutter-hospital",
+    "id:112716": "library",
+    "id:112737": "library",
+    "id:112748": "corral-hollow-krohn",
+    "id:112764": "eastlake",
+    "id:112792": "tracy-blvd-valpico",
+    "id:112769": "tracy-blvd-valpico",
+    "id:112795": "adams-park",
+    "id:152872": "tracy-hills"
+  },
+  "badges": [
+    {
+      "line": "A",
+      "num": "A",
+      "x": 610,
+      "y": 168,
+      "color": "#1864AC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "B",
+      "num": "B",
+      "x": 440,
+      "y": 392,
+      "color": "#40AC54",
+      "textColor": "#000000"
+    },
+    {
+      "line": "C",
+      "num": "C",
+      "x": 660,
+      "y": 660,
+      "color": "#E8144C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5599",
+      "num": "I",
+      "x": 392,
+      "y": 620,
+      "color": "#A70DCE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5600",
+      "num": "J",
+      "x": 552,
+      "y": 560,
+      "color": "#8E1B2B",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 50,
+      "maxX": 1050,
+      "minY": 60,
+      "maxY": 910
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -121.47,
+    "refLonEast": -121.41,
+    "refXWest": 250,
+    "refXEast": 860,
+    "refLatNorth": 37.761,
+    "refLatSouth": 37.679,
+    "refYNorth": 110,
+    "refYSouth": 860
+  },
+  "stationIndex": [
+    {
+      "id": "112795",
+      "schematicId": "adams-park",
+      "name": "Adams Park",
+      "lat": 37.70058822631836,
+      "lon": -121.439453125,
+      "lines": ["5600"],
+      "platformIds": ["112795"],
+      "departureRouteIds": ["5600", "5602", "G"]
+    },
+    {
+      "id": "clover-road",
+      "schematicId": "clover-road",
+      "name": "Clover Rd & Tracy Blvd",
+      "lat": 37.76149368286133,
+      "lon": -121.43142700195312,
+      "lines": ["5600"],
+      "platformIds": ["112704", "112705", "112706"],
+      "departureRouteIds": ["5600", "A"]
+    },
+    {
+      "id": "152872",
+      "schematicId": "tracy-hills",
+      "name": "Coriander St & Tracker Pl",
+      "lat": 37.67901611328125,
+      "lon": -121.45633697509766,
+      "lines": ["5599"],
+      "platformIds": ["152872"],
+      "departureRouteIds": ["5599", "H-AM", "H-PM"]
+    },
+    {
+      "id": "112748",
+      "schematicId": "corral-hollow-krohn",
+      "name": "Corral Hollow Rd & Krohn Rd",
+      "lat": 37.7374267578125,
+      "lon": -121.45331573486328,
+      "lines": ["5599", "C"],
+      "platformIds": ["112748"],
+      "departureRouteIds": ["5599", "C"]
+    },
+    {
+      "id": "east-grant-line",
+      "schematicId": "east-grant-line",
+      "name": "East St & Grant Line Rd",
+      "lat": 37.753543853759766,
+      "lon": -121.4211196899414,
+      "lines": ["A"],
+      "platformIds": ["112697", "475"],
+      "departureRouteIds": ["A", "E-AM", "E-PM"]
+    },
+    {
+      "id": "112764",
+      "schematicId": "eastlake",
+      "name": "Eastlake Circle",
+      "lat": 37.714256286621094,
+      "lon": -121.40929412841797,
+      "lines": ["C"],
+      "platformIds": ["112764"],
+      "departureRouteIds": ["C"]
+    },
+    {
+      "id": "corral-hollow-grant-line",
+      "schematicId": "corral-hollow-grant-line",
+      "name": "Grant Line Rd & Corral Hollow Rd",
+      "lat": 37.75429153442383,
+      "lon": -121.45159149169922,
+      "lines": ["5599", "A"],
+      "platformIds": ["112711", "112823"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "library",
+      "schematicId": "library",
+      "name": "Holly Dr Library",
+      "lat": 37.74311065673828,
+      "lon": -121.42564392089844,
+      "lines": ["B"],
+      "platformIds": ["112716", "112737"],
+      "departureRouteIds": ["5602", "B", "E-AM", "E-PM", "F-AM", "F-PM", "G"]
+    },
+    {
+      "id": "lowell-corral-hollow",
+      "schematicId": "lowell-corral-hollow",
+      "name": "Lowell Ave & Corral Hollow Rd",
+      "lat": 37.74737548828125,
+      "lon": -121.45292663574219,
+      "lines": ["5599", "B"],
+      "platformIds": ["112722", "112731"],
+      "departureRouteIds": ["5599", "5602", "B", "E-AM"]
+    },
+    {
+      "id": "sutter-hospital",
+      "schematicId": "sutter-hospital",
+      "name": "Sutter Tracy Hospital",
+      "lat": 37.74531555175781,
+      "lon": -121.43487548828125,
+      "lines": ["5600", "B"],
+      "platformIds": ["112719", "112734"],
+      "departureRouteIds": ["5600", "5602", "B", "E-AM", "E-PM", "G"]
+    },
+    {
+      "id": "tracy-blvd-grant-line",
+      "schematicId": "tracy-blvd-grant-line",
+      "name": "Tracy Blvd & Grant Line Rd",
+      "lat": 37.755470275878906,
+      "lon": -121.43492126464844,
+      "lines": ["5600", "A"],
+      "platformIds": ["112701", "112707"],
+      "departureRouteIds": ["5600", "A"]
+    },
+    {
+      "id": "tracy-blvd-valpico",
+      "schematicId": "tracy-blvd-valpico",
+      "name": "Tracy Blvd & Valpico Rd",
+      "lat": 37.71133804321289,
+      "lon": -121.43444061279297,
+      "lines": ["5600", "C"],
+      "platformIds": ["112769", "112792"],
+      "departureRouteIds": ["5600", "5602", "C", "F-AM", "F-PM", "G", "H-PM"]
+    },
+    {
+      "id": "7850",
+      "schematicId": "tracy-transit-station",
+      "name": "Tracy Transit Station",
+      "lat": 37.73429489135742,
+      "lon": -121.42499542236328,
+      "lines": ["A", "B", "C"],
+      "platformIds": ["112691"],
+      "departureRouteIds": [
+        "5602",
+        "A",
+        "B",
+        "C",
+        "E-AM",
+        "E-PM",
+        "F-AM",
+        "F-PM",
+        "G",
+        "H-AM",
+        "H-PM"
+      ]
+    },
+    {
+      "id": "west-valley-mall",
+      "schematicId": "west-valley-mall",
+      "name": "West Valley Mall",
+      "lat": 37.757755279541016,
+      "lon": -121.45852661132812,
+      "lines": ["5599", "A", "B"],
+      "platformIds": ["112713", "112714"],
+      "departureRouteIds": ["5599", "A", "B"]
+    }
+  ]
+}
