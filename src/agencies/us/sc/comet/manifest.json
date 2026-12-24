@@ -435,6 +435,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "No service is provided on Thanksgiving Day and Christmas Day.",
+        "url": "https://catchthecometsc.gov/wp-content/uploads/2026/08/comet-route-booklet-A5-2026July.pdf"
+      }
+    ],
     "lineIds": ["2842", "2827", "2825", "2853", "2814", "2851", "2846"],
     "rules": [
       {

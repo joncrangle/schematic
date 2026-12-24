@@ -53,6 +53,18 @@
   ],
   "popularSurfaceRoutes": ["5", "9", "16", "31", "32", "37", "38", "222"],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day – Friday, December 25, 2026 - No Transit Service",
+        "url": "https://www.timmins.ca/our_services/timmins_transit/maps_schedules"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day – Friday, January 1, 2027 – No Transit Service",
+        "url": "https://www.timmins.ca/our_services/timmins_transit/maps_schedules"
+      }
+    ],
     "lineIds": ["222", "5", "9", "16", "31", "32", "37", "38"],
     "rules": [
       {

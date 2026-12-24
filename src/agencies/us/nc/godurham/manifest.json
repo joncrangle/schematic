@@ -159,6 +159,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Holiday service is available on most routes, with the exception of Christmas Day (December 25).",
+        "url": "https://godurhamtransit.org/hours/"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "5", "10", "11", "12"],
     "rules": [
       {

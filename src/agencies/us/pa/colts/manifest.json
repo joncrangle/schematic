@@ -143,6 +143,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "COLTS buses do not operate on New Year’s Day, Memorial Day, July 4, Labor Day, Thanksgiving Day and Christmas Day.",
+        "url": "https://coltsbus.com/holiday-service/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "COLTS buses do not operate on New Year’s Day, Memorial Day, July 4, Labor Day, Thanksgiving Day and Christmas Day.",
+        "url": "https://coltsbus.com/holiday-service/"
+      }
+    ],
     "lineIds": ["12", "18", "25", "28", "31", "52", "54", "55"],
     "rules": [
       {

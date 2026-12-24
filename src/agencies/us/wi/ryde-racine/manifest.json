@@ -137,6 +137,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "RYDE Racine does not run on major holidays: New Years Day, Memorial Day, 4th of July, Labor Day, Thanksgiving Day, and Christmas Day.",
+        "url": "https://www.ryderacine.com/resources-faq/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "RYDE Racine does not run on major holidays: New Years Day, Memorial Day, 4th of July, Labor Day, Thanksgiving Day, and Christmas Day.",
+        "url": "https://www.ryderacine.com/resources-faq/"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "5", "7", "20", "27", "30", "86"],
     "rules": [
       {

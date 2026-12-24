@@ -107,6 +107,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Brantford Transit and Brantford Lift will not operate on Christmas Day",
+        "url": "https://www.brantford.ca/news/posts/city-of-brantford-holiday-season-schedule-changes-2026-27/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Brantford Transit and Brantford Lift will not operate on New Year’s Day",
+        "url": "https://www.brantford.ca/news/posts/city-of-brantford-holiday-season-schedule-changes-2026-27/"
+      }
+    ],
     "lineIds": ["3080", "3173", "3076", "3181", "3172", "3171", "3079", "3073"],
     "routeIdNormalization": {
       "aliases": {

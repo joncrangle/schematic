@@ -86,6 +86,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day (Friday, December 25, 2026): No Bus Service will be provided",
+        "url": "https://www.pascocountyfl.net/services/gopasco/about/bus_schedules_and_maps.php"
+      }
+    ],
     "lineIds": [
       "14",
       "16",

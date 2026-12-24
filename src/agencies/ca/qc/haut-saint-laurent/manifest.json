@@ -82,6 +82,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Le service sera interrompu les 24 et 25 décembre 2026 et le 1er janvier 2027",
+        "url": "https://mrchsl.com/services/transport"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Le service sera interrompu les 24 et 25 décembre 2026 et le 1er janvier 2027",
+        "url": "https://mrchsl.com/services/transport"
+      }
+    ],
     "lineIds": ["Hu-Mer", "Orm-Hu", "StA-Fr"]
   },
   "alerts": [

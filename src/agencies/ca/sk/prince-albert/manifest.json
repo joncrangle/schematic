@@ -43,6 +43,13 @@
   ],
   "popularSurfaceRoutes": ["2", "3", "4", "5", "6", "1", "8"],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There will be no transit on December 25 - Christmas Day.",
+        "url": "https://www.citypa.ca/news/posts/december-2026-transit-update/"
+      }
+    ],
     "lineIds": ["2", "3", "4", "5", "6"],
     "routeNames": {
       "1": ["Rush Hour"],

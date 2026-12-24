@@ -120,6 +120,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "On the following holidays Beloit Transit will not operate: New Year’s Day Memorial Day 4 th of July Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.beloittransit.com/holiday-service/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "On the following holidays Beloit Transit will not operate: New Year’s Day Memorial Day 4 th of July Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.beloittransit.com/holiday-service/"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "5", "6", "BJE"],
     "routeLineMap": {
       "5112": "1",

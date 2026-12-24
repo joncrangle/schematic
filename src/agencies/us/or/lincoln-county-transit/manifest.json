@@ -157,6 +157,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Lincoln County Transit does not run on the following Holidays. *New Years Day *Thanksgiving Day *Christmas Day*",
+        "url": "https://www.co.lincoln.or.us/361/Transit"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Lincoln County Transit does not run on the following Holidays. *New Years Day *Thanksgiving Day *Christmas Day*",
+        "url": "https://www.co.lincoln.or.us/361/Transit"
+      }
+    ],
     "lineIds": ["491", "492", "495", "497", "493", "32451", "12173"],
     "rules": [
       {

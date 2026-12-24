@@ -99,6 +99,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Transit does not operate on the following holidays: New Year's Day Good Friday Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.highpointnc.gov/FAQ.aspx?TID=24"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Transit does not operate on the following holidays: New Year's Day Good Friday Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.highpointnc.gov/FAQ.aspx?TID=24"
+      }
+    ],
     "lineIds": ["10", "11", "13", "25", "14", "19", "20", "17"],
     "routeLineMap": {
       "6607": "10",
