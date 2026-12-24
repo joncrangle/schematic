@@ -4974,6 +4974,17 @@
       },
       "tripBuckets": 1
     },
+    "suntran-tucson": {
+      "sourceHash": "78e234127c52af18e915888e91d3c07b8d8a54f0a6a6c59b2fa3f0baf0069a07",
+      "generation": "23a5ce6cd0d2bcd7526a2f7a1915dbc9a32858c15045a225e438ddbd3515bba0",
+      "trips": {
+        "0": {
+          "hash": "39467a28f13c44887f4aaf6483afd4673620a282e653e26ce1bcd00b43fbc630",
+          "bytes": 51473
+        }
+      },
+      "tripBuckets": 1
+    },
     "tacl-inter": {
       "sourceHash": "826137100e354102514edae42abf3900ccc556fca951af5118f6fb1d8b402cf6",
       "generation": "fe39b4b8ab4fa322b8775868ce335deb29c71ccaed6f842c2348735b061f960c",
