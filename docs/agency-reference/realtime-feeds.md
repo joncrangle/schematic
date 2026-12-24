@@ -953,6 +953,12 @@ An explicit `departure: true` preserves boarding at a loop's origin even when
 that platform also ends the trip. Estimated times stay as published. Vehicle
 fixes older than five minutes are omitted.
 
+Some tenants give the timetable back as the estimate wherever a trip waits to depart. Declare
+`originEstimates: "timetable"` once each such time (`departure: true`) matches `stop_times.txt`,
+and station cards show it dashed, as scheduled. LA Metro's trains do: on
+2026-12-24, 878 of 892 origin estimates equalled the timetable to the second and the rest were only
+pushed later as they fell due. Times at the stops after an origin stay live.
+
 ## Fleet Integrations
 
 `fleet_integrations` reads the public fleet tracker JSON document at its declared

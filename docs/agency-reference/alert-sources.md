@@ -2312,6 +2312,11 @@ name the staff who wrote a notice. The daemon has the same parser and forwards
 the original document, staff fields included, so read a public source directly
 where you can.
 
+On a list that several of our agencies share, `routeIdPattern` holds this one's route IDs, such as
+`^8\d\d$` for LA Metro's trains. A notice naming only other routes is left out, and other routes
+are dropped from the rest. A selector without a route stays. Use a pattern wide enough for a route
+the operator may add, because a route it misses is never shown.
+
 ## Flagged service alerts
 
 The `flagged-service-alerts` JSON parser reads a `resultSet` whose `alert` list names routes

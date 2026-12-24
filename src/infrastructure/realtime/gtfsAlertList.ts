@@ -43,16 +43,17 @@ function instant(value: unknown): number | undefined {
  * ISO or epoch-second times instead of its JSON mapping. Only rider facts leave this function,
  * because such lists can also name the staff who wrote each notice.
  */
-export function normalizeGtfsAlertList(payload: unknown) {
+export function normalizeGtfsAlertList(payload: unknown, routeIdPattern?: string) {
   if (!Array.isArray(payload)) throw new Error("Unrecognized alert list");
   // Nothing in the format tells a quiet board from a broken export.
   let isPartial = payload.length === 0;
   const alerts: Record<string, unknown>[] = [];
-  let withdrawn = 0;
+  const ownRoute = routeIdPattern ? new RegExp(routeIdPattern, "u") : undefined;
+  let left = 0;
   for (const entry of payload as readonly unknown[]) {
     const item = fields(entry);
     if (item.deletedAt !== undefined && item.deletedAt !== null) {
-      withdrawn += 1;
+      left += 1;
       continue;
     }
     const description = text(item.descriptionText);
@@ -62,10 +63,18 @@ export function normalizeGtfsAlertList(payload: unknown) {
       isPartial = true;
       continue;
     }
-    const entities = list(item.informedEntities).map((entity) => ({
+    const published = list(item.informedEntities).map((entity) => ({
       routeId: text(fields(entity).routeId),
       stopId: text(fields(entity).stopId),
     }));
+    // A selector without a route may still be about this agency, so it stays.
+    const entities = published.filter(
+      ({ routeId }) => !routeId || (ownRoute?.test(routeId) ?? true),
+    );
+    if (published.length && !entities.length) {
+      left += 1;
+      continue;
+    }
     // A selector naming neither covers the whole operator, whatever sits beside it.
     const isOperatorWide = entities.some(({ routeId, stopId }) => !routeId && !stopId);
     const targets = (isOperatorWide ? [] : entities).map(({ routeId, stopId }) => ({
@@ -84,8 +93,8 @@ export function normalizeGtfsAlertList(payload: unknown) {
       : stops
         ? undefined
         : `${CATEGORY}-routes`;
-    const published = list(item.activePeriods);
-    const periods = published.length ? published : [item.activePeriod ?? {}];
+    const windows = list(item.activePeriods);
+    const periods = windows.length ? windows : [item.activePeriod ?? {}];
     periods.forEach((period, index) => {
       const bounds = fields(period);
       const start = instant(bounds.start);
@@ -120,6 +129,6 @@ export function normalizeGtfsAlertList(payload: unknown) {
       });
     });
   }
-  if (!alerts.length && withdrawn < payload.length) throw new Error("No readable alert in list");
+  if (!alerts.length && left < payload.length) throw new Error("No readable alert in list");
   return { alerts, partial: isPartial };
 }
