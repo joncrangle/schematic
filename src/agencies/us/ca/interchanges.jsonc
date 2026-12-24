@@ -5367,6 +5367,839 @@
     ]
   },
   {
+    "id": "golden-gate-transit-marin-transit-4thstcst",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "4th St & C St",
+        "stationId": "fourth-c",
+        "feedStopIds": [
+          "40423",
+          "40424",
+          "40425",
+          "40426",
+          "40427",
+          "40428"
+        ]
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "4th St & C St",
+        "stationId": "fourth-c",
+        "feedStopIds": [
+          "40423",
+          "40424",
+          "40425",
+          "40426",
+          "40427",
+          "40428"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "marin-transit": {
+        "dx": 0,
+        "dy": -62
+      },
+      "golden-gate-transit": {
+        "dx": -20,
+        "dy": 66
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-alamedadelpradopad",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Alameda del Prado Bus Pad",
+        "stationId": "alameda-del-prado"
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Alameda del Prado",
+        "stationId": "alameda-del-prado",
+        "feedStopIds": [
+          "40764",
+          "40765",
+          "40766",
+          "40771",
+          "40772",
+          "40773",
+          "42011"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "golden-gate-transit": {
+        "dx": 88.15,
+        "dy": -28
+      },
+      "marin-transit": {
+        "dx": -82.45,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-bellamblvdi580",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Bellam Blvd & I-580",
+        "stationId": "bellam"
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Bellam Blvd & Francisco Blvd E",
+        "feedStopIds": [
+          "40466",
+          "40467"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-bridgewaynevadastsausalito",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Bridgeway & Nevada St, Sausalito",
+        "stationId": "sausalito-nevada",
+        "feedStopIds": [
+          "40092",
+          "40093",
+          "42103"
+        ]
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Bridgeway & Nevada St, Sausalito",
+        "stationId": "sausalito-nevada",
+        "feedStopIds": [
+          "40092",
+          "40093",
+          "42103"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "marin-transit": {
+        "dx": -80.45,
+        "dy": 0
+      },
+      "golden-gate-transit": {
+        "dx": 88.15,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-bridgewaystsausalito",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Bridgeway & Bay St, Sausalito",
+        "stationId": "sausalito-bay",
+        "feedStopIds": [
+          "40100",
+          "40101",
+          "40102"
+        ]
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Bridgeway & Bay St, Sausalito",
+        "stationId": "sausalito-bay",
+        "feedStopIds": [
+          "40100",
+          "40103"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "golden-gate-transit": {
+        "dx": 88.15,
+        "dy": -28
+      },
+      "marin-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-eblithedaleavetowerdr",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "E Blithedale Ave & Tower Dr",
+        "stationId": "blithedale-tower",
+        "feedStopIds": [
+          "40129",
+          "40130",
+          "40164",
+          "40170"
+        ]
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "E Blithedale Ave & Tower Dr",
+        "stationId": "blithedale-tower",
+        "feedStopIds": [
+          "40129",
+          "40130",
+          "40164",
+          "40170",
+          "40172"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "golden-gate-transit": {
+        "dx": -30,
+        "dy": -62
+      },
+      "marin-transit": {
+        "dx": -80.45,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-goldengateplrailroadavenovato",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Golden Gate Pl & Railroad Ave, Novato",
+        "stationId": "golden-gate-railroad"
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Redwood Blvd & Rush Creek Place",
+        "feedStopIds": [
+          "41046",
+          "41047"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-ignacio",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Ignacio",
+        "stationId": "ignacio",
+        "feedStopIds": [
+          "40746",
+          "42114"
+        ]
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Ignacio",
+        "stationId": "ignacio",
+        "feedStopIds": [
+          "40746",
+          "40768",
+          "42012",
+          "42114"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "marin-transit": {
+        "dx": -82.45,
+        "dy": 28
+      },
+      "golden-gate-transit": {
+        "dx": 88.15,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-lucasvalleypad",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Lucas Valley Bus Pad",
+        "stationId": "lucas-valley"
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Lucas Valley Bus Pad",
+        "stationId": "lucas-valley",
+        "feedStopIds": [
+          "40606",
+          "40607"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "marin-transit": {
+        "dx": -82.45,
+        "dy": -28
+      },
+      "golden-gate-transit": {
+        "dx": 88.15,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-luckydrpad",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Lucky Dr Bus Pad",
+        "stationId": "lucky"
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Lucky Dr Bus Pad",
+        "stationId": "lucky",
+        "feedStopIds": [
+          "40267",
+          "40268",
+          "40269",
+          "40270"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "marin-transit": {
+        "dx": 82.45,
+        "dy": -28
+      },
+      "golden-gate-transit": {
+        "dx": -88,
+        "dy": 30
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-manzanitaparkride",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Manzanita Park & Ride",
+        "stationId": "manzanita",
+        "feedStopIds": [
+          "40162",
+          "40169"
+        ]
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Manzanita Park & Ride",
+        "stationId": "manzanita",
+        "feedStopIds": [
+          "40162",
+          "40169"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "marin-transit": {
+        "dx": -75,
+        "dy": 46
+      },
+      "golden-gate-transit": {
+        "dx": -80,
+        "dy": -65
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-marincityhub",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Marin City Hub",
+        "stationId": "marin-city"
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Marin City Hub",
+        "stationId": "marin-city",
+        "feedStopIds": [
+          "40113",
+          "40119",
+          "40125",
+          "41005",
+          "44113"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "marin-transit": {
+        "dx": 86.45,
+        "dy": -28
+      },
+      "golden-gate-transit": {
+        "dx": -90.15,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-marinwoodpad",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Marinwood Bus Pad",
+        "stationId": "marinwood"
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Marinwood Bus Pad",
+        "stationId": "marinwood",
+        "feedStopIds": [
+          "42032",
+          "42113"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "marin-transit": {
+        "dx": -82.45,
+        "dy": 0
+      },
+      "golden-gate-transit": {
+        "dx": 88.15,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-milleravecaminoalto",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Miller Ave & Camino Alto",
+        "feedStopIds": [
+          "40149",
+          "40150"
+        ]
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Miller Ave & Camino Alto",
+        "stationId": "miller-camino-alto",
+        "feedStopIds": [
+          "40149",
+          "40150"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-milleravesunnysideavemillvalley",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Miller Ave & Sunnyside Ave, Mill Valley",
+        "stationId": "mill-valley",
+        "feedStopIds": [
+          "40139",
+          "40141",
+          "40142",
+          "40157"
+        ]
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Mill Valley Depot",
+        "stationId": "mill-valley-depot",
+        "feedStopIds": [
+          "40139",
+          "40141",
+          "40142",
+          "40157"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "golden-gate-transit": {
+        "dx": -88.15,
+        "dy": -28
+      },
+      "marin-transit": {
+        "dx": -80.45,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-nsanpedrordpad",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "N San Pedro Rd Bus Pad",
+        "stationId": "n-san-pedro"
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "N San Pedro Rd Bus Pad",
+        "stationId": "n-san-pedro",
+        "feedStopIds": [
+          "40578",
+          "40579",
+          "40580",
+          "40581",
+          "40582"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "golden-gate-transit": {
+        "dx": 88.15,
+        "dy": -28
+      },
+      "marin-transit": {
+        "dx": 80.45,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-paradisedrpad",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Paradise Dr Bus Pad",
+        "stationId": "paradise"
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Paradise Dr & Tamalpais Dr Bus Pads",
+        "stationId": "paradise",
+        "feedStopIds": [
+          "40280",
+          "40281",
+          "40295",
+          "40296",
+          "42010"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "marin-transit": {
+        "dx": 82.45,
+        "dy": -28
+      },
+      "golden-gate-transit": {
+        "dx": -80,
+        "dy": -24
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-redwoodblvdgrantave",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Redwood Blvd & Grant Ave",
+        "stationId": "redwood-grant",
+        "feedStopIds": [
+          "40696",
+          "40697",
+          "40700",
+          "40701"
+        ]
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Downtown Novato: Redwood & Grant",
+        "stationId": "redwood-grant",
+        "feedStopIds": [
+          "40692",
+          "40693",
+          "40696",
+          "40697",
+          "40700",
+          "40701"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "golden-gate-transit": {
+        "dx": -90.15,
+        "dy": -28
+      },
+      "marin-transit": {
+        "dx": 82.45,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-reedblvdbelvederedrstrawberry",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Reed Blvd & Belvedere Dr, Strawberry",
+        "stationId": "strawberry"
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Reed Blvd & Belvedere Dr, Strawberry",
+        "stationId": "strawberry",
+        "feedStopIds": [
+          "40158",
+          "41366",
+          "42130"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "golden-gate-transit": {
+        "dx": 28,
+        "dy": 28
+      },
+      "marin-transit": {
+        "dx": 80.45,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-rowlandblvdparkride",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Rowland Blvd Park & Ride",
+        "stationId": "rowland"
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Rowland Blvd  & Rowland Way",
+        "feedStopIds": [
+          "41308",
+          "41310",
+          "41311"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-sananselmohub",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "San Anselmo Hub",
+        "stationId": "san-anselmo-hub"
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "San Anselmo Hub",
+        "stationId": "san-anselmo-hub",
+        "feedStopIds": [
+          "40482",
+          "40483",
+          "40484",
+          "41360",
+          "41361"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "marin-transit": {
+        "dx": 0,
+        "dy": -62
+      },
+      "golden-gate-transit": {
+        "dx": -88.15,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-seminarydrpad",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Seminary Dr Bus Pad",
+        "stationId": "seminary",
+        "feedStopIds": [
+          "40184",
+          "40186",
+          "40187",
+          "40188"
+        ]
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Seminary Dr Bus Pad",
+        "stationId": "seminary",
+        "feedStopIds": [
+          "40184",
+          "40186",
+          "40187",
+          "40188"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "marin-transit": {
+        "dx": -82.45,
+        "dy": 0
+      },
+      "golden-gate-transit": {
+        "dx": -90.15,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-smart-sanrafaeltransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "San Rafael Transit Center",
+        "stationId": "san-rafael-transit-center"
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "San Rafael Transit Center",
+        "stationId": "san-rafael-transit-center",
+        "feedStopIds": [
+          "40414",
+          "40429",
+          "44001",
+          "44002",
+          "44003",
+          "44005",
+          "44006"
+        ]
+      },
+      {
+        "agencyId": "smart",
+        "stationName": "San Rafael",
+        "stationId": "san-rafael"
+      }
+    ],
+    "badgeOffsets": {
+      "marin-transit": {
+        "dx": 112,
+        "dy": 92
+      },
+      "golden-gate-transit": {
+        "dx": -72,
+        "dy": -62
+      },
+      "smart": {
+        "dx": -88,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-snovatoblvdarthurst",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "S Novato Blvd & Arthur St",
+        "feedStopIds": [
+          "40706",
+          "40707"
+        ]
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "S Novato Blvd & Arthur St",
+        "stationId": "s-novato-arthur",
+        "feedStopIds": [
+          "40706",
+          "40707"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-snovatoblvdsunsetpkwy",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "S Novato Blvd & Sunset Pkwy",
+        "stationId": "s-novato-sunset"
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "S Novato Blvd & Sunset Pkwy",
+        "stationId": "s-novato-sunset",
+        "feedStopIds": [
+          "40710",
+          "40711",
+          "40718",
+          "40719"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "marin-transit": {
+        "dx": -82.45,
+        "dy": -28
+      },
+      "golden-gate-transit": {
+        "dx": 88.15,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-tamjunction",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Shoreline Hwy & Almonte Blvd",
+        "feedStopIds": [
+          "40155",
+          "40156"
+        ]
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Tam Junction",
+        "stationId": "tam-junction"
+      }
+    ]
+  },
+  {
+    "id": "golden-gate-transit-marin-transit-terralindapad",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Terra Linda Bus Pad",
+        "stationId": "terra-linda"
+      },
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Terra Linda Bus Pad",
+        "stationId": "terra-linda",
+        "feedStopIds": [
+          "40564",
+          "40565",
+          "42027",
+          "42112"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "golden-gate-transit": {
+        "dx": 88.15,
+        "dy": -28
+      },
+      "marin-transit": {
+        "dx": 80.45,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "golden-gate-transit-petaluma-transit-smart-sonoma-county-transit-petalumacopelandsttransitmall",
     "endpoints": [
       {
@@ -6074,31 +6907,6 @@
       "smart": {
         "dx": 80.45,
         "dy": -28
-      }
-    }
-  },
-  {
-    "id": "golden-gate-transit-smart-sanrafaeltransitcenter",
-    "endpoints": [
-      {
-        "agencyId": "golden-gate-transit",
-        "stationName": "San Rafael Transit Center",
-        "stationId": "san-rafael-transit-center"
-      },
-      {
-        "agencyId": "smart",
-        "stationName": "San Rafael",
-        "stationId": "san-rafael"
-      }
-    ],
-    "badgeOffsets": {
-      "golden-gate-transit": {
-        "dx": -72,
-        "dy": -62
-      },
-      "smart": {
-        "dx": 80.45,
-        "dy": 0
       }
     }
   },
@@ -7359,6 +8167,102 @@
         ]
       }
     ]
+  },
+  {
+    "id": "marin-transit-smart-civiccentersmart",
+    "endpoints": [
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Civic Center SMART",
+        "stationId": "civic-center-smart",
+        "feedStopIds": [
+          "40587",
+          "40589"
+        ]
+      },
+      {
+        "agencyId": "smart",
+        "stationName": "Marin Civic Center",
+        "stationId": "marin-civic-center"
+      }
+    ],
+    "badgeOffsets": {
+      "marin-transit": {
+        "dx": 0,
+        "dy": -62
+      },
+      "smart": {
+        "dx": 88.15,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "marin-transit-smart-larkspur",
+    "endpoints": [
+      {
+        "agencyId": "marin-transit",
+        "stationName": "600 Larkspur Landing Circle",
+        "feedStopIds": [
+          "40471",
+          "41334"
+        ]
+      },
+      {
+        "agencyId": "smart",
+        "stationName": "Larkspur",
+        "stationId": "larkspur"
+      }
+    ]
+  },
+  {
+    "id": "marin-transit-smart-novatohamilton",
+    "endpoints": [
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Hamilton Pkwy & Chapel Hill Rd",
+        "feedStopIds": [
+          "41315"
+        ]
+      },
+      {
+        "agencyId": "smart",
+        "stationName": "Novato Hamilton",
+        "stationId": "novato-hamilton"
+      }
+    ]
+  },
+  {
+    "id": "marin-transit-smart-novatosanmarinsmart",
+    "endpoints": [
+      {
+        "agencyId": "marin-transit",
+        "stationName": "Novato San Marin SMART",
+        "stationId": "san-marin-smart",
+        "feedStopIds": [
+          "40655",
+          "40656",
+          "41048",
+          "41049",
+          "42147"
+        ]
+      },
+      {
+        "agencyId": "smart",
+        "stationName": "Novato San Marin",
+        "stationId": "novato-san-marin"
+      }
+    ],
+    "badgeOffsets": {
+      "marin-transit": {
+        "dx": 0,
+        "dy": -36
+      },
+      "smart": {
+        "dx": 88.15,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "merced-the-bus-stanislaus-regional-transit-turlock-transit-montevistacrossings",
