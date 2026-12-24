@@ -598,6 +598,8 @@ import cttransitManifestRaw from "./us/ct/cttransit/manifest.json";
 import cttransitSchematicRaw from "./us/ct/cttransit/schematic.json";
 import hartManifestRaw from "./us/fl/hart/manifest.json";
 import hartSchematicRaw from "./us/fl/hart/schematic.json";
+import pvtaManifestRaw from "./us/ma/pvta/manifest.json";
+import pvtaSchematicRaw from "./us/ma/pvta/schematic.json";
 import torranceTransitManifestRaw from "./us/ca/torrance-transit/manifest.json";
 import torranceTransitSchematicRaw from "./us/ca/torrance-transit/schematic.json";
 import metrolinkTulsaManifestRaw from "./us/ok/metrolink-tulsa/manifest.json";
@@ -1210,6 +1212,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(rtcSouthernNevadaManifestRaw, rtcSouthernNevadaSchematicRaw),
   lazyDefinition(cttransitManifestRaw, cttransitSchematicRaw),
   lazyDefinition(hartManifestRaw, hartSchematicRaw),
+  lazyDefinition(pvtaManifestRaw, pvtaSchematicRaw),
   lazyDefinition(torranceTransitManifestRaw, torranceTransitSchematicRaw),
   lazyDefinition(fairfaxConnectorManifestRaw, fairfaxConnectorSchematicRaw),
   lazyDefinition(arlingtonTransitManifestRaw, arlingtonTransitSchematicRaw),
