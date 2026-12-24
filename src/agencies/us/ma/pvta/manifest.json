@@ -1,0 +1,320 @@
+{
+  "id": "pvta",
+  "name": "Pioneer Valley Transit Authority",
+  "shortName": "PVTA",
+  "serviceArea": "Springfield, Holyoke, Northampton, Amherst and the Pioneer Valley, Massachusetts",
+  "brandColor": "#00467E",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ma"
+  },
+  "bounds": [
+    {
+      "minLat": 42.04,
+      "maxLat": 42.22,
+      "minLon": -72.87,
+      "maxLon": -72.4
+    },
+    {
+      "minLat": 42.22,
+      "maxLat": 42.48,
+      "minLon": -72.75,
+      "maxLon": -72.42
+    },
+    {
+      "minLat": 42.01,
+      "maxLat": 42.04,
+      "minLon": -72.6,
+      "maxLon": -72.57
+    },
+    {
+      "minLat": 42.15,
+      "maxLat": 42.31,
+      "minLon": -72.42,
+      "maxLon": -72.22
+    },
+    {
+      "minLat": 42.48,
+      "maxLat": 42.6,
+      "minLon": -72.64,
+      "maxLon": -72.54
+    },
+    {
+      "minLat": 42.02,
+      "maxLat": 42.04,
+      "minLon": -72.8,
+      "maxLon": -72.77
+    },
+    {
+      "minLat": 42.21,
+      "maxLat": 42.25,
+      "minLon": -72.15,
+      "maxLon": -71.9
+    }
+  ],
+  "focus": {
+    "lat": 42.1062,
+    "lon": -72.5945
+  },
+  "cityPresets": [
+    {
+      "name": "Springfield Union Station",
+      "lat": 42.106129,
+      "lon": -72.594575
+    },
+    {
+      "name": "Holyoke Transportation Center",
+      "lat": 42.208226,
+      "lon": -72.607576
+    },
+    {
+      "name": "Northampton",
+      "lat": 42.317703,
+      "lon": -72.63316
+    },
+    {
+      "name": "Amherst Center",
+      "lat": 42.374578,
+      "lon": -72.519759
+    },
+    {
+      "name": "UMass Amherst",
+      "lat": 42.387151,
+      "lon": -72.526402
+    },
+    {
+      "name": "Westfield",
+      "lat": 42.122785,
+      "lon": -72.749324
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "G101",
+    "G102",
+    "G2",
+    "B7",
+    "G3",
+    "B6",
+    "P20",
+    "P21",
+    "B43",
+    "31",
+    "30",
+    "38",
+    "R10",
+    "R29",
+    "B48"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Pioneer Valley Transit Authority (PVTA); Swiftly",
+    "url": "https://www.pvta.com/bus_service/real_time_data.php",
+    "license": "Data: Pioneer Valley Transit Authority (PVTA), used under its Real-time Usage Agreement. Live estimates are provided by Swiftly.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["PVTA"],
+    "feeds": [
+      {
+        "name": "PVTA GTFS",
+        "url": "https://www.pvta.com/g_trans/google_transit.zip",
+        "cacheFileName": "pvta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00467E",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/pioneer-valley-pvta",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://pvta.us/swiftly/RevizeAlerts2.php",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "runtimeUserAgent": "named",
+      "requestTimeoutMs": 5000,
+      "noticeBlocks": {
+        "block": ".alert-card",
+        "title": ".alert-title",
+        "body": ".alert-description",
+        "routes": ".route-badge"
+      },
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600,
+      "routeNames": {
+        "30": ["30"],
+        "31": ["31"],
+        "33": ["33"],
+        "34": ["34"],
+        "35": ["35"],
+        "38": ["38"],
+        "39": ["39"],
+        "45": ["45"],
+        "46": ["46"],
+        "666": ["666", "UMG"],
+        "801": ["801", "T1"],
+        "802": ["802", "T2"],
+        "803": ["803", "T3"],
+        "804": ["804", "T4"],
+        "805": ["805", "T5"],
+        "806": ["806", "T6"],
+        "820": ["820", "T20"],
+        "821": ["821", "T21"],
+        "823": ["823", "T23"],
+        "824": ["824", "T24"],
+        "892": ["892", "T92"],
+        "921": ["921", "P21E"],
+        "938": ["38NS", "938"],
+        "939": ["39E", "939"],
+        "943": ["943", "B43E"],
+        "AG": ["AG", "PG"],
+        "B12": ["B12"],
+        "B17": ["B17"],
+        "B23": ["B23"],
+        "B4": ["B4"],
+        "B43": ["B43"],
+        "B48": ["B48"],
+        "B49": ["B49"],
+        "B6": ["B6"],
+        "B7": ["B7"],
+        "B79": ["B79"],
+        "G101": ["G1", "G101"],
+        "G102": ["G1", "G102"],
+        "G19": ["G19"],
+        "G2": ["G2"],
+        "G3": ["G3"],
+        "G47": ["G47"],
+        "G5": ["G5"],
+        "G73": ["G73", "G73E"],
+        "NE60": ["NE", "NE60"],
+        "P11": ["P11"],
+        "P20": ["P20"],
+        "P21": ["P21"],
+        "PV61": ["PS", "PV61"],
+        "R10": ["R10"],
+        "R14": ["R14"],
+        "R22": ["R22"],
+        "R24": ["R24"],
+        "R29": ["R29"],
+        "R41": ["R41"],
+        "R42": ["R42"],
+        "R44": ["R44"],
+        "WS62": ["WS", "WS62"],
+        "X90": ["X90"],
+        "X92": ["X92"],
+        "X94": ["X94"]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Routes 30, 31, 45, & 46: No Service on 12/25/26 & 1/1/27",
+        "url": "https://pvta.us/swiftly/RevizeAlerts2.php",
+        "routeIds": ["30", "31", "45", "46"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Route 38NS (No School) operates in place of Route 38: No Service on 12/25/26 & 1/1/27",
+        "url": "https://pvta.us/swiftly/RevizeAlerts2.php",
+        "routeIds": ["938"]
+      }
+    ],
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["G1", "G2", "B7", "R10", "P20", "P21", "B48", "B43", "38", "31", "30"],
+    "routeLineMap": {
+      "30": "30",
+      "31": "31",
+      "38": "38",
+      "938": "38",
+      "B43": "B43",
+      "B48": "B48",
+      "B7": "B7",
+      "G101": "G1",
+      "G102": "G1",
+      "G2": "G2",
+      "P20": "P20",
+      "P21": "P21",
+      "R10": "R10"
+    },
+    "rules": [
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "wholeServiceStopTimezone": "America/New_York"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bPVTA (does|will) not (be )?(operat|run)",
+            "\\bno service (?!on (\\d|(mon|tues|wednes|thurs|fri|satur|sun)days?\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "textPatterns": [
+            "\\bstops?\\b[^.]{0,80}\\b(closed|relocated|moved|not be served)\\b",
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

@@ -3470,6 +3470,14 @@
       },
       "tripBuckets": 1
     },
+    "pvta": {
+      "sourceHash": "3d0ca8955a00af5ce3bee48803a8ea4cee32628afbfbc906a7c3c21c3eadb9d4",
+      "generation": "053e71ade49a1f137993ebc91c852ef260b55bc001c6b3ccc8fc7e4a29d89376",
+      "scope": {
+        "hash": "925819c3e81c34664f20bc316743e23660e8dc5f7d4fe57d55bbd6700d18c1be",
+        "bytes": 30715
+      }
+    },
     "quesnel": {
       "sourceHash": "48a928cc4272a02baccc9ebde2fc15a6e49b3faec033cf8b0abb31ac2ad064bf",
       "generation": "2405298d61082c29535c1d0fb6fed67e937522f89fad673f22ed47d6d729dd8e",

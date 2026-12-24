@@ -1947,25 +1947,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-greenfieldamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Greenfield Amtrak Station",
-        "feedStopIds": [
-          "GFD"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Greenfield John Olver Transit Ctr",
-        "feedStopIds": [
-          "44f6332a-c04e-4fc0-a1d8-a77121aacdcb"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-greensboro-transit-galyon-depot",
     "endpoints": [
       {
@@ -3021,6 +3002,120 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-pvta-greenfieldamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Greenfield Amtrak Station",
+        "feedStopIds": [
+          "GFD"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Greenfield John Olver Transit Ctr",
+        "feedStopIds": [
+          "44f6332a-c04e-4fc0-a1d8-a77121aacdcb"
+        ]
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "John W. Olver Transit Center",
+        "feedStopIds": [
+          "8032"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-pvta-springfield",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Springfield",
+        "feedStopIds": [
+          "SPG"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Springfield Union Station",
+        "feedStopIds": [
+          "49c0149b-fe6e-46c1-8c73-d3f9c997c507"
+        ]
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "1416",
+          "1466",
+          "1467",
+          "1913",
+          "1914",
+          "1922",
+          "5101",
+          "5102",
+          "5103",
+          "5104",
+          "5105",
+          "5106",
+          "5107",
+          "5108",
+          "5109",
+          "5110",
+          "5111",
+          "5112",
+          "5113",
+          "5114",
+          "5115",
+          "5116",
+          "5117",
+          "6411"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-pvta-worcester-wrta-worcesterunion",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Worcester Union Station",
+        "feedStopIds": [
+          "WOR"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Worcester Union Station",
+        "feedStopIds": [
+          "f0220601-d819-4965-bc21-68d2b0141312"
+        ]
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "Union Station Garage - Worcester",
+        "feedStopIds": [
+          "7912"
+        ]
+      },
+      {
+        "agencyId": "worcester-wrta",
+        "stationName": "Central Hub",
+        "stationId": "central-hub",
+        "feedStopIds": [
+          "0_272",
+          "0_298",
+          "0_3130",
+          "0_3530",
+          "0_919"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-raton",
     "endpoints": [
       {
@@ -3395,25 +3490,6 @@
         "dy": 28
       }
     }
-  },
-  {
-    "id": "amtrak-flixbus-us-springfield",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Springfield",
-        "feedStopIds": [
-          "SPG"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Springfield Union Station",
-        "feedStopIds": [
-          "49c0149b-fe6e-46c1-8c73-d3f9c997c507"
-        ]
-      }
-    ]
   },
   {
     "id": "amtrak-flixbus-us-st-express-everettamtrak",
@@ -3985,37 +4061,6 @@
         "stationName": "Wilson Bus Stop",
         "feedStopIds": [
           "de3e90c2-abad-4730-ad34-376d1b74bcf5"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-worcester-wrta-worcesterunion",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Worcester Union Station",
-        "feedStopIds": [
-          "WOR"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Worcester Union Station",
-        "feedStopIds": [
-          "f0220601-d819-4965-bc21-68d2b0141312"
-        ]
-      },
-      {
-        "agencyId": "worcester-wrta",
-        "stationName": "Central Hub",
-        "stationId": "central-hub",
-        "feedStopIds": [
-          "0_272",
-          "0_298",
-          "0_3130",
-          "0_3530",
-          "0_919"
         ]
       }
     ]
@@ -5086,6 +5131,54 @@
         "dy": 40
       }
     }
+  },
+  {
+    "id": "amtrak-pvta-holyokeamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Holyoke Amtrak",
+        "feedStopIds": [
+          "HLK"
+        ]
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "Holyoke Train Station (Amtrak)",
+        "feedStopIds": [
+          "406",
+          "417",
+          "4371",
+          "438",
+          "445",
+          "6811"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-pvta-northampton",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Northampton",
+        "feedStopIds": [
+          "NHT"
+        ]
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "Northampton",
+        "stationId": "northampton",
+        "feedStopIds": [
+          "249",
+          "251",
+          "254",
+          "259",
+          "6260"
+        ]
+      }
+    ]
   },
   {
     "id": "amtrak-red-rose-transit-elizabethtownamtrak",
@@ -7861,6 +7954,40 @@
         "agencyId": "pueblo-transit",
         "stationName": "Transit Center",
         "stationId": "transit-center"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-pvta-northampton",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Northampton (Northampton Market)",
+        "feedStopIds": [
+          "e419039e-fa95-4484-8b64-80aed2e5e8fc"
+        ]
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "Northampton",
+        "stationId": "northampton"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-pvta-umass",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "University of Massachusetts Amherst",
+        "feedStopIds": [
+          "9b6af8a7-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "UMass",
+        "stationId": "umass"
       }
     ]
   },
