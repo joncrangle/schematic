@@ -2356,6 +2356,14 @@
         "bytes": 8675
       }
     },
+    "lextran": {
+      "sourceHash": "35f0468771a8317188f8e49fd364bda6248ddd77e4c4016a71a489a0a8d0c3ee",
+      "generation": "60ab41fa14b9a0800bfa084871bc76e47afba391ce1fedca81301642ef72ad69",
+      "scope": {
+        "hash": "002d7ae17bafb133341b5054f8fd93bd487459556bbee664b1d2bc25e407d4de",
+        "bytes": 13272
+      }
+    },
     "lincoln-county-transit": {
       "sourceHash": "aebebe42fafa32fd0fd5982a44351a590d3ddf28f005a62c8f1e063210be5878",
       "generation": "324cbf65af7c0913dcc8dc65639e812fb887c2c89e539798ac2695b00ca0618e",
