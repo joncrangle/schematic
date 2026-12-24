@@ -407,6 +407,40 @@ describe("generic stations source", () => {
     }
   });
 
+  it("keeps known trips and marks the board stale when a feed is cut off mid-entity", async () => {
+    const whole = concatBuffers(
+      buildTripFeedBytes("first", 1_700_000_300, "trip-1"),
+      buildTripFeedBytes("second", 1_700_000_600, "trip-2"),
+    );
+    let body = whole;
+    const fetch = vi.fn(async () => new Response(new Uint8Array(body)));
+    vi.useFakeTimers();
+    vi.setSystemTime(1_700_000_000_000);
+    try {
+      const source = createGenericStationsSource({
+        agencyId: "cut-agency",
+        stations: [unionStation],
+        feeds: [
+          { kind: "station_trip_updates", url: "https://example.test/cut", format: "protobuf" },
+        ],
+        fetch: fetch as unknown as typeof globalThis.fetch,
+        now: () => Date.now(),
+      });
+      const read = async () => {
+        const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["UN"] }));
+        return { times: card!.arrivals.flatMap((row) => row.times), stale: card!.arrivalsStale };
+      };
+      const both = [1_700_000_300_000, 1_700_000_600_000];
+      expect(await read()).toEqual({ times: both, stale: undefined });
+
+      body = whole.subarray(0, whole.length - 5);
+      vi.advanceTimersByTime(STATION_FEED_CACHE_TTL_MS + 1);
+      expect(await read()).toEqual({ times: both, stale: true });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   describe("a new isolate whose read is refused", () => {
     const start = 1_700_000_000_000;
     const departsAt = start + 200_000;

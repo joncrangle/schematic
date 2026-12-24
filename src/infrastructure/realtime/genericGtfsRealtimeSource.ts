@@ -41,6 +41,7 @@ import {
 import { departureGraceMs, withDepartureHold } from "~/domain/surface/departureHold";
 import { redactFeedUrl } from "./feedAuth";
 import { fetchDecodedFeeds, TransportFailure } from "./fetchDecodedFeeds";
+import { isCutShort } from "./feedMessageWalk";
 import {
   RealtimeError,
   type RealtimeFetchOptions,
@@ -405,6 +406,7 @@ export function createGenericGtfsRealtimeSource(
                   ),
                   Effect.map((decoded) => ({
                     ...decoded,
+                    cutShort: isCutShort(bytes),
                     hasUnplacedCalls: [...(predictionOptions.unplacedStopIds ?? [])].some(
                       (stopId) => !options?.stopIds?.size || options.stopIds.has(stopId),
                     ),
@@ -442,6 +444,7 @@ export function createGenericGtfsRealtimeSource(
           ),
         ),
       ),
+    isCutShort: (decoded: { readonly cutShort: boolean }) => decoded.cutShort,
     mapError: mapError(feed, label),
   });
 
@@ -716,6 +719,7 @@ export function createGenericGtfsRealtimeSource(
           ...(vehicleReadFailed ||
           (needsArrivals && tripError !== undefined) ||
           (needsArrivals && hasUnplacedCalls) ||
+          [...vehicleFeedsDecoded, ...tripFeedsDecoded].some((feed) => feed.cutShort) ||
           nextBusExit?._tag === "Failure" ||
           tmixExit?._tag === "Failure" ||
           boardIncomplete ||
@@ -738,6 +742,9 @@ export function createGenericGtfsRealtimeSource(
             vehicleFeedsFailed: vehicleReadFailed,
             tripFeedsFailed: needsArrivals && tripError !== undefined,
             hasUnplacedCalls,
+            feedCutShort: [...vehicleFeedsDecoded, ...tripFeedsDecoded].some(
+              (feed) => feed.cutShort,
+            ),
             nextBusFailed: nextBusExit?._tag === "Failure",
             tmixFailed: tmixExit?._tag === "Failure",
             tmixPartial: tmixSnapshot?.partial === true,

@@ -217,6 +217,8 @@ export interface DecodedFeedRequest<T, E> {
   readonly onNotModified?: ((cached: T, reusedAt: number) => T) | undefined;
   /** Offers the last good value, at most a day old, when nothing loads; undefined fails as usual. */
   readonly onReadFailure?: ((cached: T) => T | undefined) | undefined;
+  /** Whether the value came from a cut-off body, which is returned but never cached. */
+  readonly isCutShort?: ((decoded: T) => boolean) | undefined;
 }
 
 /**
@@ -606,14 +608,20 @@ export function fetchDecodedFeeds<T, E>(
                   if (!isNotModified(outcome)) {
                     return feed.decode(outcome).pipe(
                       Effect.flatMap(applyResponse),
-                      Effect.tap(() =>
-                        Effect.promise(() => acceptPolledResponse(receivedResponse)),
+                      Effect.tap((decoded) =>
+                        Effect.promise(() =>
+                          feed.isCutShort?.(decoded)
+                            ? rejectPolledResponse(receivedResponse)
+                            : acceptPolledResponse(receivedResponse),
+                        ),
                       ),
                       Effect.tapError(() =>
                         Effect.promise(() => rejectPolledResponse(receivedResponse)),
                       ),
                       Effect.tap((decoded) =>
-                        activeStore !== undefined && cached !== undefined
+                        activeStore !== undefined &&
+                        cached !== undefined &&
+                        !feed.isCutShort?.(decoded)
                           ? Effect.promise(() =>
                               storeConditionalEntry(
                                 activeStore,

@@ -124,6 +124,34 @@ describe("RealtimeSource (Core seam, D1)", () => {
     warn.mockRestore();
   });
 
+  it("marks a snapshot partial when a feed is cut off, keeping the rows before the cut", async () => {
+    const whole = buildTripFeedBytes();
+    // A second entity that promises more bytes than the body holds.
+    const cut = concatBuffers(whole, new Uint8Array([0x12, 0x40, 0x0a]));
+    const source = createGenericGtfsRealtimeSource({
+      agencyId: "sample",
+      feeds: [
+        { kind: "vehicle_positions", url: "https://example.test/cut-vehicles", format: "protobuf" },
+        { kind: "trip_updates", url: "https://example.test/cut-trips", format: "protobuf" },
+      ],
+      fetch: vi.fn(async (input) =>
+        Promise.resolve(
+          new Response(
+            new Uint8Array(String(input).endsWith("trips") ? cut : buildVehicleFeedBytes()),
+          ),
+        ),
+      ) as typeof fetch,
+      now: () => 12_345,
+    });
+    const warn = vi.spyOn(logger, "warn").mockImplementation(() => undefined);
+
+    const snapshot = await Effect.runPromise(source.fetchRealtime(makeStaticSnapshot()));
+
+    expect(snapshot.partial).toBe(true);
+    expect(snapshot.arrivals).toHaveLength(1);
+    warn.mockRestore();
+  });
+
   it("keeps feed credentials and protobuf negotiation when using the dev proxy", async () => {
     const vehicleBytes = buildVehicleFeedBytes();
     const tripBytes = buildTripFeedBytes();
