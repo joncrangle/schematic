@@ -634,6 +634,8 @@ function interpretationConfig(options: InterpretSnapshotOptions): AlertInterpret
   return {
     stopIdPattern:
       options.interpretation?.stopIdPattern ?? options.manifest?.alertInterpretation?.stopIdPattern,
+    inferSpans:
+      options.interpretation?.inferSpans ?? options.manifest?.alertInterpretation?.inferSpans,
     openEndedEndTimestamp:
       options.interpretation?.openEndedEndTimestamp ??
       options.manifest?.alertInterpretation?.openEndedEndTimestamp,
@@ -1211,6 +1213,7 @@ function toAgencyAlert(
     widerThanStops ? { ...source, affectedStations: undefined, targets: undefined } : source;
   const evidence = scopeEvidence(alert);
   const inferredStationSpan =
+    config.inferSpans !== false &&
     evidence.stopScoped !== false &&
     !evidence.fromStationId &&
     !evidence.toStationId &&

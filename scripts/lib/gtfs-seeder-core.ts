@@ -23,7 +23,12 @@ import { deriveGtfsProjectionConfig } from "~/infrastructure/gtfs/config";
 import type { GtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 import { assertGtfsArchiveSize, readGtfsArchiveResponse } from "~/infrastructure/gtfs/archive";
 import { buildStationTimetableArchive } from "~/infrastructure/gtfs/stationTimetableArchive";
-import { fetchStaticGtfs } from "~/infrastructure/gtfs/download";
+import { getFeedSecret } from "~/infrastructure/env/ServerEnv";
+import {
+  fetchStaticGtfs,
+  GtfsDownloadError,
+  staticGtfsAuthInit,
+} from "~/infrastructure/gtfs/download";
 import type { StaticGtfsFeed } from "~/agencies/types";
 import { createRemoteSeedSyncStore } from "./remote-seed-store";
 export { modesToGtfsRouteTypes, deriveDirectionLabel } from "~/infrastructure/gtfs/staticTopology";
@@ -307,6 +312,7 @@ function readCachedArchiveIfValid(path: string): Buffer | undefined {
 
 /** Error name only. Feed URLs can carry credentials, and transport messages quote the URL. */
 function describeFailure(error: unknown): string {
+  if (error instanceof GtfsDownloadError) return error.reason;
   return error instanceof Error ? error.name : typeof error;
 }
 
@@ -408,7 +414,7 @@ export async function fetchFeedArchive(
         feed: { ...feed, stationTimetables },
         fetch,
         now: Date.now(),
-        getSecret: (name) => process.env[name]?.trim() || undefined,
+        getSecret: getFeedSecret,
       });
     } catch (err) {
       return cachedArchiveOrSkip(agencyId, feed, localCachePath, describeFailure(err));
@@ -438,7 +444,7 @@ export async function fetchFeedArchive(
 
       const headRes = await fetch(feed.url, {
         method: "HEAD",
-        headers: reqHeaders,
+        ...staticGtfsAuthInit(feed.auth, getFeedSecret, reqHeaders),
         signal: AbortSignal.timeout(8000),
       });
 
@@ -510,7 +516,12 @@ export async function fetchFeedArchive(
   // size guard is a different failure and keeps throwing.
   let res: Response;
   try {
-    res = await fetchStaticGtfs(feed.url, { profile: feed.requestProfile, accept: "*/*" });
+    res = await fetchStaticGtfs(feed.url, {
+      profile: feed.requestProfile,
+      accept: "*/*",
+      auth: feed.auth,
+      getSecret: getFeedSecret,
+    });
   } catch (err) {
     return cachedArchiveOrSkip(
       agencyId,

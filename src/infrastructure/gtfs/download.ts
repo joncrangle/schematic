@@ -1,4 +1,6 @@
 import * as Data from "effect/Data";
+import type { FeedAuth } from "~/agencies/types";
+import { applyFeedAuth } from "~/infrastructure/realtime/feedAuth";
 import { EmptyGtfsEntryError, GTFS_MAX_ARCHIVE_BYTES, GtfsArchiveError } from "./archive";
 
 export type StaticGtfsRequestProfile = "browser-navigation";
@@ -191,6 +193,20 @@ function parseCurlResponse(bytes: Uint8Array): Response {
   }
 }
 
+/** Request options for a keyed download. Without its key it fails before any request. */
+export function staticGtfsAuthInit(
+  auth: FeedAuth | undefined,
+  getSecret: ((name: string) => string | undefined) | undefined,
+  headers: Readonly<Record<string, string>>,
+): RequestInit {
+  if (auth?.type !== "header") return { headers };
+  const { init } = applyFeedAuth("", auth, { getSecret, init: { headers } });
+  if (!new Headers(init.headers).has(auth.headerName))
+    throw new GtfsDownloadError({ reason: `${auth.secretName ?? "feed key"} is not set` });
+  // Following a redirect would forward the key to whatever host it names.
+  return { ...init, redirect: "manual" };
+}
+
 /**
  * Downloads a published static GTFS archive; callers check `response.ok`. The
  * `browser-navigation` profile goes through curl under Bun, because bot detection
@@ -202,6 +218,8 @@ export async function fetchStaticGtfs(
     readonly profile?: StaticGtfsRequestProfile;
     /** `Accept` for a download without a profile. */
     readonly accept: string;
+    readonly auth?: FeedAuth;
+    readonly getSecret?: (name: string) => string | undefined;
     readonly signal?: AbortSignal;
     readonly fetch?: typeof fetch;
     /** `null` forces fetch; omitted, curl is used when running under Bun. */
@@ -211,7 +229,10 @@ export async function fetchStaticGtfs(
   const fetchImpl = options.fetch ?? globalThis.fetch;
   const init = options.signal ? { signal: options.signal } : {};
   if (options.profile !== "browser-navigation")
-    return fetchImpl(url, { ...init, headers: { Accept: options.accept } });
+    return fetchImpl(url, {
+      ...init,
+      ...staticGtfsAuthInit(options.auth, options.getSecret, { Accept: options.accept }),
+    });
   const bun = (globalThis as { Bun?: BunSpawner }).Bun;
   const curl = options.curl === undefined ? bun && bunCurl(bun) : options.curl;
   if (!curl) return fetchImpl(url, { ...init, headers: { ...BROWSER_NAVIGATION_HEADERS } });

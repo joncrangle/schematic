@@ -1479,6 +1479,10 @@ These run after decoding, for direct and daemon sources alike:
   without being listed as affected, so the notice stays wide. While that card
   reads "No Service" with a severe notice on it, the notice also pushes to that
   station's favourite.
+- **`inferSpans: false`** is for a feed that selects whole routes while its prose
+  names several stretches. Wording then never bounds a notice to one of them, so
+  it stays on every station its routes serve. Published span endpoints still
+  give segment scope.
 - **A detour naming only unknown stops** has no card or dot to land on, so it
   takes the scope of the routes it names instead and reaches every station they
   serve. Temporary stops are the usual case. One known stop beside them, a

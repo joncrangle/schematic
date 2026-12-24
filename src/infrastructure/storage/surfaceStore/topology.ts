@@ -179,6 +179,8 @@ export function createD1TopologySource(opts: D1TopologySourceOptions): TopologyS
                   const response = await fetchStaticGtfs(feed.url, {
                     profile: feed.requestProfile,
                     accept: "application/zip",
+                    auth: feed.auth,
+                    getSecret: opts.getSecret,
                     signal: AbortSignal.timeout(60_000),
                     fetch: fetchFn,
                   }).catch(rethrowAsDownloadError);

@@ -1903,12 +1903,23 @@ export const StaticGtfsFeedSchema = Schema.Struct({
       timeZone: TimeZoneSchema,
     }),
   ),
-  /** Credentials for the station board requests; no other static source reads them. */
+  /** Credentials for the station board requests, or a header key for a published archive. */
   auth: Schema.optional(FeedAuthSchema),
 }).check(
   Schema.makeFilter((feed) =>
-    feed.auth && !feed.stationTimetables
-      ? { path: ["auth"], issue: "requires stationTimetables" }
+    feed.auth &&
+    !feed.stationTimetables &&
+    // A key in a URL or curl's arguments could reach a log or process list.
+    (feed.auth.type !== "header" ||
+      !feed.auth.secretName ||
+      feed.requestProfile ||
+      feed.zenbus ||
+      feed.passio ||
+      feed.samsaraStations)
+      ? {
+          path: ["auth"],
+          issue: "requires stationTimetables, or a header secret on a plain archive download",
+        }
       : undefined,
   ),
 );
@@ -2240,6 +2251,8 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
    */
   standingNotices: Schema.optional(NonEmptyStringArraySchema),
   routeIdNormalization: Schema.optional(RouteIdNormalizationSchema),
+  /** Notices naming several stretches in prose keep every route they select. Opt-in. */
+  inferSpans: Schema.optional(Schema.Literal(false)),
   /** Ignore a leading `Line N:` segment when comparing duplicate alert titles. */
   stripLinePrefixFromTitle: Schema.optional(Schema.Boolean),
   equipmentKeywords: Schema.optional(

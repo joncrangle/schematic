@@ -1,4 +1,6 @@
 import { allProviders, type AgencyProvider } from "~/agencies";
+import type { FeedAuth } from "~/agencies/types";
+import { getFeedSecret } from "~/infrastructure/env/ServerEnv";
 import { TRANSIT_BINDING_NAME } from "~/infrastructure/storage/RuntimeBindings";
 import { SURFACE_SCHEMA_STATEMENTS } from "~/infrastructure/storage/surfaceStore/schema";
 import {
@@ -30,6 +32,7 @@ export interface RemoteTopologyRefreshOptions {
     url: string,
     signal: AbortSignal,
     profile?: StaticGtfsRequestProfile,
+    auth?: FeedAuth,
   ) => Promise<Uint8Array>;
   readonly commandRunner?: RemoteSeedCommandRunner;
   readonly log?: TopologyRefreshLog;
@@ -43,9 +46,16 @@ export async function refreshRemoteScheduledTopologies(options: RemoteTopologyRe
   const log = options.log ?? logger;
   const fetchArchive =
     options.fetchArchive ??
-    (async (url: string, signal: AbortSignal, profile?: StaticGtfsRequestProfile) => {
+    (async (
+      url: string,
+      signal: AbortSignal,
+      profile?: StaticGtfsRequestProfile,
+      auth?: FeedAuth,
+    ) => {
       const response = await fetchStaticGtfs(url, {
         profile,
+        auth,
+        getSecret: getFeedSecret,
         // Some feed hosts refuse a bare application/zip with 406; the seeder sends */* too.
         accept: "application/zip, application/octet-stream;q=0.9, */*;q=0.1",
         signal,
@@ -85,6 +95,7 @@ export async function refreshRemoteScheduledTopologies(options: RemoteTopologyRe
                 feed.url,
                 AbortSignal.timeout(60_000),
                 feed.requestProfile,
+                feed.auth,
               ).catch(rethrowAsDownloadError),
             );
           return archives;
