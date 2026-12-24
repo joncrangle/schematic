@@ -693,6 +693,8 @@ import goldenGateTransitManifestRaw from "./us/ca/golden-gate-transit/manifest.j
 import goldenGateTransitSchematicRaw from "./us/ca/golden-gate-transit/schematic.json";
 import marinTransitManifestRaw from "./us/ca/marin-transit/manifest.json";
 import marinTransitSchematicRaw from "./us/ca/marin-transit/schematic.json";
+import metrolinkManifestRaw from "./us/ca/metrolink/manifest.json";
+import metrolinkSchematicRaw from "./us/ca/metrolink/schematic.json";
 import santaClaraVtaManifestRaw from "./us/ca/santa-clara-vta/manifest.json";
 import santaClaraVtaSchematicRaw from "./us/ca/santa-clara-vta/schematic.json";
 import bartManifestRaw from "./us/ca/bart/manifest.json";
@@ -1381,6 +1383,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(sfMuniManifestRaw, sfMuniSchematicRaw),
   lazyDefinition(goldenGateTransitManifestRaw, goldenGateTransitSchematicRaw),
   lazyDefinition(marinTransitManifestRaw, marinTransitSchematicRaw),
+  lazyDefinition(metrolinkManifestRaw, metrolinkSchematicRaw),
   lazyDefinition(santaClaraVtaManifestRaw, santaClaraVtaSchematicRaw),
   lazyDefinition(bartManifestRaw, bartSchematicRaw),
   lazyDefinition(caltrainManifestRaw, caltrainSchematicRaw),

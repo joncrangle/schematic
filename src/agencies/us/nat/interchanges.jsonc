@@ -282,7 +282,7 @@
     }
   },
   {
-    "id": "amtrak-burbank-bus-burbankamtrak",
+    "id": "amtrak-burbank-bus-metrolink-burbankamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -295,11 +295,26 @@
         "agencyId": "burbank-bus",
         "stationName": "Hollywood Burbank Airport",
         "stationId": "airport"
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Burbank Airport - South",
+        "stationId": "burbank-airport-south"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "burbank-bus": {
+        "dx": -72.75,
+        "dy": 0
+      },
+      "metrolink": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
-    "id": "amtrak-burbank-bus-santa-clarita-transit-burbank",
+    "id": "amtrak-burbank-bus-metrolink-santa-clarita-transit-burbank",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -314,13 +329,28 @@
         "stationId": "metrolink"
       },
       {
+        "agencyId": "metrolink",
+        "stationName": "Burbank - Downtown",
+        "stationId": "burbank-downtown"
+      },
+      {
         "agencyId": "santa-clarita-transit",
         "stationName": "Nth Front St & West Magnolia Blvd",
         "feedStopIds": [
           "61"
         ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": 82.45,
+        "dy": -28
+      },
+      "burbank-bus": {
+        "dx": -80,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "amtrak-butte-b-line-chicoamtrak",
@@ -1945,7 +1975,7 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-foothill-transit-ladot-santa-clarita-transit-torrance-transit-losangeles",
+    "id": "amtrak-flixbus-us-foothill-transit-ladot-metrolink-santa-clarita-transit-torrance-transit-losangeles",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -1990,6 +2020,11 @@
         ]
       },
       {
+        "agencyId": "metrolink",
+        "stationName": "L.A. Union Station",
+        "stationId": "la-union-station"
+      },
+      {
         "agencyId": "santa-clarita-transit",
         "stationName": "Gateway Plz",
         "feedStopIds": [
@@ -2011,27 +2046,32 @@
     "badgeOffsets": {
       "amtrak": {
         "dx": 106,
-        "dy": -80,
+        "dy": -88,
         "layout": "vertical"
       },
       "flixbus-us": {
         "dx": -106,
-        "dy": -80,
+        "dy": -88,
+        "layout": "vertical"
+      },
+      "metrolink": {
+        "dx": -106,
+        "dy": -88,
         "layout": "vertical"
       },
       "foothill-transit": {
         "dx": 0,
-        "dy": -60,
+        "dy": -92,
         "layout": "vertical"
       },
       "ladot": {
         "dx": 102,
-        "dy": -68,
+        "dy": -80,
         "layout": "vertical"
       },
       "torrance-transit": {
-        "dx": 69,
-        "dy": 60,
+        "dx": -73,
+        "dy": -72,
         "layout": "vertical"
       }
     }
@@ -2978,6 +3018,127 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-metrolink-mountain-transit-victor-valley-transit-sanbernardino",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "San Bernardino",
+        "feedStopIds": [
+          "SNB"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "San Bernardino Depot",
+        "feedStopIds": [
+          "d66ff6ec-3e78-4d55-be80-05c303d33105"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "San Bernardino Depot",
+        "stationId": "san-bernardino-depot"
+      },
+      {
+        "agencyId": "mountain-transit",
+        "stationName": "Santa Fe Depot",
+        "stationId": "santa-fe-depot"
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "San Bernardino Transit Center",
+        "stationId": "sb-transit"
+      }
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": 0,
+        "dy": -70,
+        "layout": "vertical"
+      },
+      "mountain-transit": {
+        "dx": 0,
+        "dy": 48,
+        "layout": "vertical"
+      },
+      "victor-valley-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "amtrak-flixbus-us-metrolink-oceanside",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Oceanside",
+        "feedStopIds": [
+          "OSD"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Oceanside Transportation Center",
+        "feedStopIds": [
+          "6f4171eb-cd41-4bc9-b9bd-50fa794cb9db"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Oceanside",
+        "stationId": "oceanside"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-metrolink-octa-anaheim",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Anaheim",
+        "feedStopIds": [
+          "ANA"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Anaheim Regional Transportation Intermodal Center",
+        "feedStopIds": [
+          "522211a4-f03a-47cf-b6e5-2808ceb25828"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Anaheim - ARTIC",
+        "stationId": "anaheim-artic"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "ARTIC",
+        "stationId": "artic",
+        "feedStopIds": [
+          "8361",
+          "8362",
+          "8363",
+          "8364",
+          "8365",
+          "8366"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "octa": {
+        "dx": 0,
+        "dy": -36
+      },
+      "metrolink": {
+        "dx": -53.5,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-milwaukee",
     "endpoints": [
       {
@@ -3142,45 +3303,6 @@
     }
   },
   {
-    "id": "amtrak-flixbus-us-mountain-transit-victor-valley-transit-sanbernardino",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "San Bernardino",
-        "feedStopIds": [
-          "SNB"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "San Bernardino Depot",
-        "feedStopIds": [
-          "d66ff6ec-3e78-4d55-be80-05c303d33105"
-        ]
-      },
-      {
-        "agencyId": "mountain-transit",
-        "stationName": "Santa Fe Depot",
-        "stationId": "santa-fe-depot"
-      },
-      {
-        "agencyId": "victor-valley-transit",
-        "stationName": "San Bernardino Transit Center",
-        "stationId": "sb-transit"
-      }
-    ],
-    "badgeOffsets": {
-      "mountain-transit": {
-        "dx": 0,
-        "dy": 36
-      },
-      "victor-valley-transit": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
-  },
-  {
     "id": "amtrak-flixbus-us-newton",
     "endpoints": [
       {
@@ -3246,57 +3368,6 @@
         "dy": -28
       }
     }
-  },
-  {
-    "id": "amtrak-flixbus-us-oceanside",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Oceanside",
-        "feedStopIds": [
-          "OSD"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Oceanside Transportation Center",
-        "feedStopIds": [
-          "6f4171eb-cd41-4bc9-b9bd-50fa794cb9db"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-octa-anaheim",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Anaheim",
-        "feedStopIds": [
-          "ANA"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Anaheim Regional Transportation Intermodal Center",
-        "feedStopIds": [
-          "522211a4-f03a-47cf-b6e5-2808ceb25828"
-        ]
-      },
-      {
-        "agencyId": "octa",
-        "stationName": "ARTIC",
-        "stationId": "artic",
-        "feedStopIds": [
-          "8361",
-          "8362",
-          "8363",
-          "8364",
-          "8365",
-          "8366"
-        ]
-      }
-    ]
   },
   {
     "id": "amtrak-flixbus-us-oklahomacity",
@@ -4749,7 +4820,7 @@
     ]
   },
   {
-    "id": "amtrak-foothill-transit-pomonaamtrak",
+    "id": "amtrak-foothill-transit-metrolink-pomonaamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -4772,8 +4843,23 @@
           "2158-a1",
           "2158-a2"
         ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Pomona - Downtown",
+        "stationId": "pomona-downtown"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "foothill-transit": {
+        "dx": -74.75,
+        "dy": -28
+      },
+      "metrolink": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "amtrak-gocary-gotriangle-cary",
@@ -5066,7 +5152,7 @@
     ]
   },
   {
-    "id": "amtrak-irvine-connect-octa-irvine",
+    "id": "amtrak-irvine-connect-metrolink-octa-irvine",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -5085,6 +5171,11 @@
         ]
       },
       {
+        "agencyId": "metrolink",
+        "stationName": "Irvine Station",
+        "stationId": "irvine"
+      },
+      {
         "agencyId": "octa",
         "stationName": "ADA-BARRANCA",
         "feedStopIds": [
@@ -5094,7 +5185,17 @@
           "3701"
         ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": 67.05,
+        "dy": 0
+      },
+      "irvine-connect": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-jta-jacksonville",
@@ -5161,7 +5262,7 @@
     }
   },
   {
-    "id": "amtrak-ladot-northridge",
+    "id": "amtrak-ladot-metrolink-northridge",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -5177,11 +5278,16 @@
           "391332",
           "391333"
         ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Northridge",
+        "stationId": "northridge"
       }
     ]
   },
   {
-    "id": "amtrak-ladot-santa-clarita-transit-simi-valley-transit-chatsworth",
+    "id": "amtrak-ladot-metrolink-santa-clarita-transit-simi-valley-transit-chatsworth",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -5199,6 +5305,11 @@
         ]
       },
       {
+        "agencyId": "metrolink",
+        "stationName": "Chatsworth Station",
+        "stationId": "chatsworth"
+      },
+      {
         "agencyId": "santa-clarita-transit",
         "stationName": "Old Depot Plaza Rd & Lassen St",
         "feedStopIds": [
@@ -5211,10 +5322,20 @@
         "stationName": "Chatsworth Station",
         "stationId": "chatsworth-station"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": 0,
+        "dy": -50
+      },
+      "simi-valley-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
-    "id": "amtrak-ladot-vannuys",
+    "id": "amtrak-ladot-metrolink-vannuys",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -5231,6 +5352,11 @@
           "392316",
           "393485"
         ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Van Nuys",
+        "stationId": "van-nuys"
       }
     ]
   },
@@ -5903,6 +6029,306 @@
     ]
   },
   {
+    "id": "amtrak-metrolink-glendaleamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Glendale Amtrak",
+        "feedStopIds": [
+          "GDL"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Glendale",
+        "stationId": "glendale"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-metrolink-octa-fullertonamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Fullerton Amtrak Station",
+        "feedStopIds": [
+          "FUL"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Fullerton",
+        "stationId": "fullerton"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "Fullerton Transit Center",
+        "stationId": "fullerton-tc",
+        "feedStopIds": [
+          "1717",
+          "1718",
+          "1808",
+          "1833",
+          "1844",
+          "1848",
+          "1958",
+          "1960",
+          "1961",
+          "1962",
+          "1963",
+          "7983",
+          "8442"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": -55.5,
+        "dy": -28
+      },
+      "octa": {
+        "dx": -72.75,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "amtrak-metrolink-octa-sanjuancapistranoamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "San Juan Capistrano Amtrak Station",
+        "feedStopIds": [
+          "SNC"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "San Juan Capistrano",
+        "stationId": "san-juan-capistrano"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "CAMINO CAPISTRANO-OLD MISSION",
+        "feedStopIds": [
+          "7042",
+          "7054",
+          "7055",
+          "7056"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-metrolink-octa-santaana",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Santa Ana",
+        "feedStopIds": [
+          "SNA"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Santa Ana",
+        "stationId": "santa-ana"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "Santa Ana Depot",
+        "stationId": "santa-ana-depot",
+        "feedStopIds": [
+          "6676",
+          "6677",
+          "6681",
+          "6800",
+          "6802",
+          "6803",
+          "6804",
+          "8018",
+          "8020"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": 55.5,
+        "dy": 0
+      },
+      "octa": {
+        "dx": 72.75,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "amtrak-metrolink-riverside",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Riverside",
+        "feedStopIds": [
+          "RIV"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Riverside - Downtown",
+        "stationId": "riverside-downtown"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-metrolink-sanclementepieramtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "San Clemente Pier Amtrak",
+        "feedStopIds": [
+          "SNP"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "San Clemente Pier",
+        "stationId": "san-clemente-pier"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-metrolink-simi-valley-transit-vctc-intercity-simivalleyamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Simi Valley Amtrak",
+        "feedStopIds": [
+          "SIM"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Simi Valley Station",
+        "stationId": "simi-valley"
+      },
+      {
+        "agencyId": "simi-valley-transit",
+        "stationName": "Simi Valley Station",
+        "stationId": "simi-valley-station",
+        "feedStopIds": [
+          "3733267",
+          "3737153"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Simi Valley Metrolink",
+        "stationId": "simi-valley"
+      }
+    ],
+    "badgeOffsets": {
+      "vctc-intercity": {
+        "dx": 80,
+        "dy": 0,
+        "layout": "vertical"
+      },
+      "metrolink": {
+        "dx": 0,
+        "dy": 68,
+        "layout": "vertical"
+      },
+      "simi-valley-transit": {
+        "dx": -73,
+        "dy": -28,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "amtrak-metrolink-valley-express-vctc-intercity-moorparkamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Moorpark Amtrak",
+        "feedStopIds": [
+          "MPK"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Moorpark Station",
+        "stationId": "moorpark"
+      },
+      {
+        "agencyId": "valley-express",
+        "stationName": "Moorpark Metrolink",
+        "stationId": "moorpark-metrolink",
+        "feedStopIds": [
+          "9764632",
+          "9765205"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Moorpark Station",
+        "stationId": "moorpark",
+        "feedStopIds": [
+          "4466117",
+          "4466920"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "vctc-intercity": {
+        "dx": -94,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "metrolink": {
+        "dx": 0,
+        "dy": -68,
+        "layout": "vertical"
+      },
+      "valley-express": {
+        "dx": 0,
+        "dy": 68,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "amtrak-metrolink-vctc-intercity-camarilloamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Camarillo Amtrak",
+        "feedStopIds": [
+          "CML"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Camarillo",
+        "stationId": "camarillo"
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Camarillo Metrolink",
+        "stationId": "camarillo"
+      }
+    ],
+    "badgeOffsets": {
+      "vctc-intercity": {
+        "dx": 0,
+        "dy": -36
+      },
+      "metrolink": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "amtrak-mta-bus-mta-subway-via-newyork",
     "endpoints": [
       {
@@ -6005,87 +6431,6 @@
         "agencyId": "ncrtd",
         "stationName": "Las Vegas Transportation Center",
         "stationId": "las-vegas"
-      }
-    ]
-  },
-  {
-    "id": "amtrak-octa-fullertonamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Fullerton Amtrak Station",
-        "feedStopIds": [
-          "FUL"
-        ]
-      },
-      {
-        "agencyId": "octa",
-        "stationName": "Fullerton Transit Center",
-        "stationId": "fullerton-tc",
-        "feedStopIds": [
-          "1717",
-          "1718",
-          "1808",
-          "1833",
-          "1848",
-          "1958",
-          "1960",
-          "1961",
-          "1962",
-          "1963",
-          "7983",
-          "8442"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-octa-sanjuancapistranoamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "San Juan Capistrano Amtrak Station",
-        "feedStopIds": [
-          "SNC"
-        ]
-      },
-      {
-        "agencyId": "octa",
-        "stationName": "CAMINO CAPISTRANO-OLD MISSION",
-        "feedStopIds": [
-          "7042",
-          "7054",
-          "7055",
-          "7056"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-octa-santaana",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Santa Ana",
-        "feedStopIds": [
-          "SNA"
-        ]
-      },
-      {
-        "agencyId": "octa",
-        "stationName": "Santa Ana Depot",
-        "stationId": "santa-ana-depot",
-        "feedStopIds": [
-          "6676",
-          "6677",
-          "6681",
-          "6800",
-          "6802",
-          "6803",
-          "6804",
-          "8018",
-          "8020"
-        ]
       }
     ]
   },
@@ -6817,42 +7162,6 @@
     ]
   },
   {
-    "id": "amtrak-simi-valley-transit-vctc-intercity-simivalleyamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Simi Valley Amtrak",
-        "feedStopIds": [
-          "SIM"
-        ]
-      },
-      {
-        "agencyId": "simi-valley-transit",
-        "stationName": "Simi Valley Station",
-        "stationId": "simi-valley-station",
-        "feedStopIds": [
-          "3733267",
-          "3737153"
-        ]
-      },
-      {
-        "agencyId": "vctc-intercity",
-        "stationName": "Simi Valley Metrolink",
-        "stationId": "simi-valley"
-      }
-    ],
-    "badgeOffsets": {
-      "simi-valley-transit": {
-        "dx": -53.5,
-        "dy": -28
-      },
-      "vctc-intercity": {
-        "dx": 80.45,
-        "dy": 0
-      }
-    }
-  },
-  {
     "id": "amtrak-south-bend-transpo-elkhartamtrak",
     "endpoints": [
       {
@@ -7154,46 +7463,6 @@
     ]
   },
   {
-    "id": "amtrak-valley-express-vctc-intercity-moorparkamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Moorpark Amtrak",
-        "feedStopIds": [
-          "MPK"
-        ]
-      },
-      {
-        "agencyId": "valley-express",
-        "stationName": "Moorpark Metrolink",
-        "stationId": "moorpark-metrolink",
-        "feedStopIds": [
-          "9764632",
-          "9765205"
-        ]
-      },
-      {
-        "agencyId": "vctc-intercity",
-        "stationName": "Moorpark Station",
-        "stationId": "moorpark",
-        "feedStopIds": [
-          "4466117",
-          "4466920"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "vctc-intercity": {
-        "dx": -94,
-        "dy": -28
-      },
-      "valley-express": {
-        "dx": 53.5,
-        "dy": 28
-      }
-    }
-  },
-  {
     "id": "amtrak-valley-metro-roanoke-roanoke",
     "endpoints": [
       {
@@ -7216,23 +7485,6 @@
           "5696410",
           "7631928"
         ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-vctc-intercity-camarilloamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Camarillo Amtrak",
-        "feedStopIds": [
-          "CML"
-        ]
-      },
-      {
-        "agencyId": "vctc-intercity",
-        "stationName": "Camarillo Metrolink",
-        "stationId": "camarillo"
       }
     ]
   },
@@ -7573,7 +7825,7 @@
     }
   },
   {
-    "id": "flixbus-us-foothill-transit-claremonttransitcenter",
+    "id": "flixbus-us-foothill-transit-metrolink-claremonttransitcenter",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -7592,11 +7844,26 @@
           "982-a1",
           "982-a2"
         ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Claremont",
+        "stationId": "claremont"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "foothill-transit": {
+        "dx": -72.75,
+        "dy": 28
+      },
+      "metrolink": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
-    "id": "flixbus-us-foothill-transit-montclairtransitcenter",
+    "id": "flixbus-us-foothill-transit-metrolink-montclairtransitcenter",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -7608,9 +7875,28 @@
       {
         "agencyId": "foothill-transit",
         "stationName": "Montclair Transit Center",
+        "stationId": "montclair",
+        "feedStopIds": [
+          "2028-a1",
+          "2028-a2"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Montclair",
         "stationId": "montclair"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "foothill-transit": {
+        "dx": 74.75,
+        "dy": 0
+      },
+      "metrolink": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "flixbus-us-foothill-transit-norwalk-transit-system-ca-elmonte",
@@ -9489,6 +9775,59 @@
     ]
   },
   {
+    "id": "flixbus-us-metrolink-mountain-transit-sunline-transit-victor-valley-transit-sanbernardinodowntown",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "San Bernardino Downtown Transit Center",
+        "feedStopIds": [
+          "211dd3c5-6b7b-4fec-9d51-ca64cadecb59"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "San Bernardino - Downtown",
+        "stationId": "san-bernardino-downtown"
+      },
+      {
+        "agencyId": "mountain-transit",
+        "stationName": "SB Transit Center",
+        "stationId": "sb-transit-center"
+      },
+      {
+        "agencyId": "sunline-transit",
+        "stationName": "San Bernardino Transit Center",
+        "stationId": "san-bernardino"
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "San Bernardino Transit Center",
+        "stationId": "sb-transit"
+      }
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": 0,
+        "dy": 90,
+        "layout": "vertical"
+      },
+      "mountain-transit": {
+        "dx": 0,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "sunline-transit": {
+        "dx": 0,
+        "dy": 48,
+        "layout": "vertical"
+      },
+      "victor-valley-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "flixbus-us-meva-robert-b-kennedy-transfer-center",
     "endpoints": [
       {
@@ -9620,48 +9959,6 @@
         "stationId": "baldy-view-circle"
       }
     ]
-  },
-  {
-    "id": "flixbus-us-mountain-transit-sunline-transit-victor-valley-transit-sbtransitcenter",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "San Bernardino Downtown Transit Center",
-        "feedStopIds": [
-          "211dd3c5-6b7b-4fec-9d51-ca64cadecb59"
-        ]
-      },
-      {
-        "agencyId": "mountain-transit",
-        "stationName": "SB Transit Center",
-        "stationId": "sb-transit-center"
-      },
-      {
-        "agencyId": "sunline-transit",
-        "stationName": "San Bernardino Transit Center",
-        "stationId": "san-bernardino"
-      },
-      {
-        "agencyId": "victor-valley-transit",
-        "stationName": "San Bernardino Transit Center",
-        "stationId": "sb-transit"
-      }
-    ],
-    "badgeOffsets": {
-      "mountain-transit": {
-        "dx": 0,
-        "dy": -48,
-        "layout": "vertical"
-      },
-      "sunline-transit": {
-        "dx": -28,
-        "dy": 28
-      },
-      "victor-valley-transit": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
   },
   {
     "id": "flixbus-us-mta-bus-mta-subway-175st",
