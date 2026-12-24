@@ -1,0 +1,498 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1180,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Titusville / Viera",
+      "color": "#E69F00",
+      "points": [
+        {
+          "x": 360,
+          "y": 120
+        },
+        {
+          "x": 360,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "520 Connector",
+      "color": "#F0E442",
+      "points": [
+        {
+          "x": 360,
+          "y": 480
+        },
+        {
+          "x": 860,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Cape Canaveral / Cocoa Beach",
+      "color": "#8DD3C7",
+      "points": [
+        {
+          "x": 860,
+          "y": 360
+        },
+        {
+          "x": 860,
+          "y": 610
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "name": "Melbourne / Viera",
+      "color": "#7570B3",
+      "points": [
+        {
+          "x": 360,
+          "y": 660
+        },
+        {
+          "x": 500,
+          "y": 800
+        },
+        {
+          "x": 500,
+          "y": 840
+        },
+        {
+          "x": 580,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Downtown Melbourne",
+      "color": "#80B1D3",
+      "points": [
+        {
+          "x": 400,
+          "y": 920
+        },
+        {
+          "x": 740,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "Melbourne / Palm Bay",
+      "color": "#66A61E",
+      "points": [
+        {
+          "x": 400,
+          "y": 920
+        },
+        {
+          "x": 400,
+          "y": 1080
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "titus-landing",
+      "name": "Titus Landing",
+      "x": 360,
+      "y": 120,
+      "lines": ["1"],
+      "label": {
+        "x": 390,
+        "y": 120,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "port-st-john",
+      "name": "Port St John",
+      "x": 360,
+      "y": 300,
+      "lines": ["1"],
+      "label": {
+        "x": 390,
+        "y": 300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cocoa-transit-center",
+      "name": "Cocoa Transit Center",
+      "x": 360,
+      "y": 480,
+      "lines": ["1", "4"],
+      "label": {
+        "x": 328,
+        "y": 450,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "merritt-square",
+      "name": "Merritt Square Mall",
+      "x": 580,
+      "y": 480,
+      "lines": ["4"],
+      "label": {
+        "x": 580,
+        "y": 448,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shepard-park",
+      "name": "Shepard Park",
+      "x": 860,
+      "y": 480,
+      "lines": ["4", "9"],
+      "label": {
+        "x": 890,
+        "y": 456,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "port-canaveral",
+      "name": "Port Canaveral",
+      "x": 860,
+      "y": 360,
+      "lines": ["9"],
+      "label": {
+        "x": 890,
+        "y": 360,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cocoa-beach-city-hall",
+      "name": "Cocoa Beach City Hall",
+      "x": 860,
+      "y": 610,
+      "lines": ["9"],
+      "label": {
+        "x": 890,
+        "y": 610,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "viera-government-center",
+      "name": "Viera Government Center",
+      "x": 360,
+      "y": 660,
+      "lines": ["1", "29"],
+      "label": {
+        "x": 330,
+        "y": 660,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "eastern-florida-state",
+      "name": "Eastern Florida State College",
+      "x": 500,
+      "y": 800,
+      "lines": ["29"],
+      "label": {
+        "x": 530,
+        "y": 800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "melbourne-airport",
+      "name": "Melbourne Airport",
+      "x": 580,
+      "y": 920,
+      "lines": ["29", "21"],
+      "label": {
+        "x": 610,
+        "y": 900,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "downtown-melbourne",
+      "name": "Downtown Melbourne",
+      "x": 740,
+      "y": 920,
+      "lines": ["21"],
+      "label": {
+        "x": 740,
+        "y": 956,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "melbourne-square-mall",
+      "name": "Melbourne Square Mall",
+      "x": 400,
+      "y": 920,
+      "lines": ["21", "25"],
+      "label": {
+        "x": 370,
+        "y": 920,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hammock-landing",
+      "name": "Hammock Landing",
+      "x": 400,
+      "y": 1080,
+      "lines": ["25"],
+      "label": {
+        "x": 430,
+        "y": 1080,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["titus-landing", "port-st-john", "cocoa-transit-center", "viera-government-center"],
+    "4": ["cocoa-transit-center", "merritt-square", "shepard-park"],
+    "9": ["port-canaveral", "shepard-park", "cocoa-beach-city-hall"],
+    "29": ["viera-government-center", "eastern-florida-state", "melbourne-airport"],
+    "21": ["melbourne-square-mall", "melbourne-airport", "downtown-melbourne"],
+    "25": ["melbourne-square-mall", "hammock-landing"]
+  },
+  "stationAliases": {
+    "id:2444449": "titus-landing",
+    "id:11202": "port-st-john",
+    "id:10731": "cocoa-transit-center",
+    "id:2559322": "cocoa-transit-center",
+    "id:11018": "merritt-square",
+    "id:11039": "merritt-square",
+    "id:11306": "shepard-park",
+    "id:11262": "port-canaveral",
+    "id:10787": "cocoa-beach-city-hall",
+    "id:10797": "cocoa-beach-city-hall",
+    "id:11259": "viera-government-center",
+    "id:11007": "eastern-florida-state",
+    "id:10827": "melbourne-airport",
+    "id:10940": "downtown-melbourne",
+    "id:10841": "melbourne-square-mall",
+    "id:2320133": "melbourne-square-mall",
+    "id:11452": "hammock-landing"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 326,
+      "y": 210,
+      "color": "#E69F00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 470,
+      "y": 514,
+      "color": "#F0E442",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 826,
+      "y": 420,
+      "color": "#8DD3C7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "29",
+      "num": "29",
+      "x": 388,
+      "y": 740,
+      "color": "#7570B3",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 490,
+      "y": 954,
+      "color": "#80B1D3",
+      "textColor": "#000000"
+    },
+    {
+      "line": "25",
+      "num": "25",
+      "x": 366,
+      "y": 1000,
+      "color": "#66A61E",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1140,
+      "minY": 60,
+      "maxY": 1130
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.81,
+    "refLonEast": -80.6,
+    "refXWest": 360,
+    "refXEast": 860,
+    "refLatNorth": 28.59,
+    "refLatSouth": 28.04,
+    "refYNorth": 120,
+    "refYSouth": 1080
+  },
+  "stationIndex": [
+    {
+      "id": "cocoa-beach-city-hall",
+      "schematicId": "cocoa-beach-city-hall",
+      "name": "Cocoa Beach City Hall",
+      "lat": 28.317626953125,
+      "lon": -80.61019134521484,
+      "lines": ["9"],
+      "platformIds": ["10787", "10797"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "cocoa-transit-center",
+      "schematicId": "cocoa-transit-center",
+      "name": "Cocoa Transit Center",
+      "lat": 28.3547306060791,
+      "lon": -80.74452209472656,
+      "lines": ["1", "4"],
+      "platformIds": ["10731", "2559322"],
+      "departureRouteIds": ["1", "4", "6", "8"]
+    },
+    {
+      "id": "10940",
+      "schematicId": "downtown-melbourne",
+      "name": "Downtown Melbourne",
+      "lat": 28.076335906982422,
+      "lon": -80.6080551147461,
+      "lines": ["21"],
+      "platformIds": ["10940"],
+      "departureRouteIds": ["21", "40"]
+    },
+    {
+      "id": "11007",
+      "schematicId": "eastern-florida-state",
+      "name": "Eastern Florida State College",
+      "lat": 28.17195701599121,
+      "lon": -80.66878509521484,
+      "lines": ["29"],
+      "platformIds": ["11007"],
+      "departureRouteIds": ["28", "29"]
+    },
+    {
+      "id": "11452",
+      "schematicId": "hammock-landing",
+      "name": "Hammock Landing",
+      "lat": 28.036888122558594,
+      "lon": -80.66325378417969,
+      "lines": ["25"],
+      "platformIds": ["11452"],
+      "departureRouteIds": ["20", "22", "23", "25", "27", "40"]
+    },
+    {
+      "id": "10827",
+      "schematicId": "melbourne-airport",
+      "name": "Melbourne Airport",
+      "lat": 28.097257614135742,
+      "lon": -80.63075256347656,
+      "lines": ["21", "29"],
+      "platformIds": ["10827"],
+      "departureRouteIds": ["21", "29", "30"]
+    },
+    {
+      "id": "melbourne-square-mall",
+      "schematicId": "melbourne-square-mall",
+      "name": "Melbourne Square Mall",
+      "lat": 28.0811767578125,
+      "lon": -80.65338134765625,
+      "lines": ["21", "25"],
+      "platformIds": ["10841", "2320133"],
+      "departureRouteIds": ["20", "21", "24", "25", "28", "40"]
+    },
+    {
+      "id": "merritt-square",
+      "schematicId": "merritt-square",
+      "name": "Merritt Square Mall",
+      "lat": 28.356935501098633,
+      "lon": -80.68946075439453,
+      "lines": ["4"],
+      "platformIds": ["11018", "11039"],
+      "departureRouteIds": ["3", "4"]
+    },
+    {
+      "id": "11262",
+      "schematicId": "port-canaveral",
+      "name": "Port Canaveral",
+      "lat": 28.405122756958008,
+      "lon": -80.61392211914062,
+      "lines": ["9"],
+      "platformIds": ["11262"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "11202",
+      "schematicId": "port-st-john",
+      "name": "Port St John",
+      "lat": 28.47233009338379,
+      "lon": -80.76702117919922,
+      "lines": ["1"],
+      "platformIds": ["11202"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "11306",
+      "schematicId": "shepard-park",
+      "name": "Shepard Park",
+      "lat": 28.35814666748047,
+      "lon": -80.60679626464844,
+      "lines": ["4", "9"],
+      "platformIds": ["11306"],
+      "departureRouteIds": ["4", "9"]
+    },
+    {
+      "id": "2444449",
+      "schematicId": "titus-landing",
+      "name": "Titus Landing",
+      "lat": 28.586145401000977,
+      "lon": -80.80596160888672,
+      "lines": ["1"],
+      "platformIds": ["2444449"],
+      "departureRouteIds": ["1", "10", "2", "5"]
+    },
+    {
+      "id": "11259",
+      "schematicId": "viera-government-center",
+      "name": "Viera Government Center",
+      "lat": 28.246227264404297,
+      "lon": -80.73751831054688,
+      "lines": ["1", "29"],
+      "platformIds": ["11259"],
+      "departureRouteIds": ["1", "29"]
+    }
+  ]
+}
