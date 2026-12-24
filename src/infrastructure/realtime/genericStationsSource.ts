@@ -1246,7 +1246,10 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                 devProxyPrefix: feed.devProxyPrefix,
                 format: "json",
                 method: feed.method ?? "GET",
-                ...(requestBody ? { body: requestBody } : {}),
+                // A string body defaults to text/plain, which some servers answer with an empty board.
+                ...(requestBody
+                  ? { body: requestBody, headers: { "Content-Type": "application/json" } }
+                  : {}),
                 decode: (bytes) =>
                   Effect.try({
                     try: () => {

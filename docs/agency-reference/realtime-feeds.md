@@ -447,6 +447,10 @@ the notices it already shows, marked stale.
 must contain the literal `{stopId}`. It may declare `lineIds` to scope
 departures to particular schematic lines.
 
+A complete answer here replaces the trip feed's calls at that stop, so compare the two
+before adding one. Barrie Transit's `GetStopEstimates` left out a third of the
+departures its trip feed listed, and the buses ran, so Barrie uses the trip feed alone.
+
 Set `departurePlatformIds` where the bulk trip feed lists a terminal's arriving
 trains but not what leaves next. Core asks the board about those platforms alone, one
 request each, and hides the bulk feed's calls for the same line at that station while
