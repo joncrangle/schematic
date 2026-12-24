@@ -1,0 +1,508 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "Town",
+      "name": "Town Loop",
+      "color": "#9467BD",
+      "points": [
+        {
+          "x": 500,
+          "y": 600
+        },
+        {
+          "x": 400,
+          "y": 500
+        },
+        {
+          "x": 300,
+          "y": 600
+        },
+        {
+          "x": 160,
+          "y": 740
+        },
+        {
+          "x": 220,
+          "y": 800
+        },
+        {
+          "x": 440,
+          "y": 800
+        },
+        {
+          "x": 500,
+          "y": 740
+        },
+        {
+          "x": 500,
+          "y": 440
+        },
+        {
+          "x": 560,
+          "y": 380
+        },
+        {
+          "x": 640,
+          "y": 460
+        },
+        {
+          "x": 640,
+          "y": 480
+        },
+        {
+          "x": 520,
+          "y": 600
+        },
+        {
+          "x": 500,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "Lodge",
+      "name": "Lodge Loop",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 500,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 540
+        },
+        {
+          "x": 760,
+          "y": 300
+        },
+        {
+          "x": 1000,
+          "y": 300
+        },
+        {
+          "x": 940,
+          "y": 240
+        },
+        {
+          "x": 700,
+          "y": 240
+        },
+        {
+          "x": 640,
+          "y": 300
+        },
+        {
+          "x": 640,
+          "y": 480
+        },
+        {
+          "x": 520,
+          "y": 600
+        },
+        {
+          "x": 500,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "Pyramid",
+      "name": "Pyramid Loop",
+      "color": "#FD8D3C",
+      "points": [
+        {
+          "x": 500,
+          "y": 600
+        },
+        {
+          "x": 400,
+          "y": 500
+        },
+        {
+          "x": 400,
+          "y": 120
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "the-hub",
+      "name": "The Hub",
+      "x": 500,
+      "y": 600,
+      "lines": ["Town", "Lodge", "Pyramid"],
+      "label": {
+        "x": 528,
+        "y": 642,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "museum",
+      "name": "Museum",
+      "x": 400,
+      "y": 500,
+      "lines": ["Town", "Pyramid"],
+      "label": {
+        "x": 372,
+        "y": 506,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pyramid-lake",
+      "name": "Pyramid Lake",
+      "x": 400,
+      "y": 120,
+      "lines": ["Pyramid"],
+      "terminal": true,
+      "label": {
+        "x": 428,
+        "y": 126,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "maligne",
+      "name": "Maligne",
+      "x": 300,
+      "y": 600,
+      "lines": ["Town"],
+      "label": {
+        "x": 276,
+        "y": 590,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "stone-mountain",
+      "name": "Stone Mountain",
+      "x": 160,
+      "y": 740,
+      "lines": ["Town"],
+      "label": {
+        "x": 160,
+        "y": 710,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hazel-south",
+      "name": "Hazel South",
+      "x": 400,
+      "y": 800,
+      "lines": ["Town"],
+      "label": {
+        "x": 400,
+        "y": 840,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "juniper-south",
+      "name": "Juniper South",
+      "x": 560,
+      "y": 380,
+      "lines": ["Town"],
+      "label": {
+        "x": 540,
+        "y": 366,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "balsam-north",
+      "name": "Balsam North",
+      "x": 640,
+      "y": 480,
+      "lines": ["Town", "Lodge"],
+      "label": {
+        "x": 668,
+        "y": 486,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "balsam-south",
+      "name": "Balsam South",
+      "x": 680,
+      "y": 600,
+      "lines": ["Lodge"],
+      "label": {
+        "x": 680,
+        "y": 642,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cavell-south",
+      "name": "Cavell South",
+      "x": 760,
+      "y": 400,
+      "lines": ["Lodge"],
+      "label": {
+        "x": 788,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mildred",
+      "name": "Mildred",
+      "x": 860,
+      "y": 300,
+      "lines": ["Lodge"],
+      "label": {
+        "x": 860,
+        "y": 342,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "beauvert",
+      "name": "Beauvert",
+      "x": 970,
+      "y": 300,
+      "lines": ["Lodge"],
+      "label": {
+        "x": 970,
+        "y": 342,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cavell-north",
+      "name": "Cavell North",
+      "x": 760,
+      "y": 240,
+      "lines": ["Lodge"],
+      "label": {
+        "x": 760,
+        "y": 206,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "Town": [
+      "the-hub",
+      "museum",
+      "maligne",
+      "stone-mountain",
+      "hazel-south",
+      "juniper-south",
+      "balsam-north"
+    ],
+    "Lodge": [
+      "the-hub",
+      "balsam-south",
+      "cavell-south",
+      "mildred",
+      "beauvert",
+      "cavell-north",
+      "balsam-north"
+    ],
+    "Pyramid": ["the-hub", "museum", "pyramid-lake"]
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1060,
+      "minY": 60,
+      "maxY": 880
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.1012,
+    "refLonEast": -118.0534,
+    "refXWest": 160,
+    "refXEast": 970,
+    "refLatNorth": 52.916,
+    "refLatSouth": 52.8681,
+    "refYNorth": 120,
+    "refYSouth": 800
+  },
+  "badges": [
+    {
+      "line": "Town",
+      "num": "Town",
+      "x": 220,
+      "y": 720,
+      "color": "#9467BD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Lodge",
+      "num": "Lodge",
+      "x": 840,
+      "y": 205,
+      "color": "#2CA02C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Pyramid",
+      "num": "Pyramid",
+      "x": 365,
+      "y": 300,
+      "color": "#FD8D3C",
+      "textColor": "#000000"
+    }
+  ],
+  "stationAliases": {
+    "id:156448": "the-hub",
+    "id:156438": "museum",
+    "id:156437": "pyramid-lake",
+    "id:156819": "maligne",
+    "id:156822": "stone-mountain",
+    "id:156436": "hazel-south",
+    "id:220622": "juniper-south",
+    "id:156445": "balsam-north",
+    "id:156439": "balsam-south",
+    "id:156440": "cavell-south",
+    "id:156442": "mildred",
+    "id:156443": "beauvert",
+    "id:156444": "cavell-north"
+  },
+  "stationIndex": [
+    {
+      "id": "156445",
+      "schematicId": "balsam-north",
+      "name": "Balsam North",
+      "lat": 52.88167,
+      "lon": -118.0786,
+      "lines": ["Lodge", "Town"],
+      "platformIds": ["156445"],
+      "departureRouteIds": ["5842", "9546"]
+    },
+    {
+      "id": "156439",
+      "schematicId": "balsam-south",
+      "name": "Balsam South",
+      "lat": 52.88079,
+      "lon": -118.07855,
+      "lines": ["Lodge"],
+      "platformIds": ["156439"],
+      "departureRouteIds": ["5842"]
+    },
+    {
+      "id": "156443",
+      "schematicId": "beauvert",
+      "name": "Beauvert",
+      "lat": 52.887181297,
+      "lon": -118.053429477,
+      "lines": ["Lodge"],
+      "platformIds": ["156443"],
+      "departureRouteIds": ["5842"]
+    },
+    {
+      "id": "156444",
+      "schematicId": "cavell-north",
+      "name": "Cavell North",
+      "lat": 52.888829687,
+      "lon": -118.076688014,
+      "lines": ["Lodge"],
+      "platformIds": ["156444"],
+      "departureRouteIds": ["5842"]
+    },
+    {
+      "id": "156440",
+      "schematicId": "cavell-south",
+      "name": "Cavell South",
+      "lat": 52.887696397,
+      "lon": -118.076684643,
+      "lines": ["Lodge"],
+      "platformIds": ["156440"],
+      "departureRouteIds": ["5842"]
+    },
+    {
+      "id": "156436",
+      "schematicId": "hazel-south",
+      "name": "Hazel South",
+      "lat": 52.872921488,
+      "lon": -118.082433768,
+      "lines": ["Town"],
+      "platformIds": ["156436"],
+      "departureRouteIds": ["9546"]
+    },
+    {
+      "id": "220622",
+      "schematicId": "juniper-south",
+      "name": "Juniper South",
+      "lat": 52.88555,
+      "lon": -118.08,
+      "lines": ["Town"],
+      "platformIds": ["220622"],
+      "departureRouteIds": ["9546"]
+    },
+    {
+      "id": "156819",
+      "schematicId": "maligne",
+      "name": "Maligne",
+      "lat": 52.875521725,
+      "lon": -118.09073182,
+      "lines": ["Town"],
+      "platformIds": ["156819"],
+      "departureRouteIds": ["9546"]
+    },
+    {
+      "id": "156442",
+      "schematicId": "mildred",
+      "name": "Mildred",
+      "lat": 52.88807,
+      "lon": -118.05671,
+      "lines": ["Lodge"],
+      "platformIds": ["156442"],
+      "departureRouteIds": ["5842"]
+    },
+    {
+      "id": "156438",
+      "schematicId": "museum",
+      "name": "Museum",
+      "lat": 52.87928118,
+      "lon": -118.085946603,
+      "lines": ["Pyramid", "Town"],
+      "platformIds": ["156438"],
+      "departureRouteIds": ["5841", "9546"]
+    },
+    {
+      "id": "156437",
+      "schematicId": "pyramid-lake",
+      "name": "Pyramid Lake",
+      "lat": 52.915975176,
+      "lon": -118.089108931,
+      "lines": ["Pyramid"],
+      "platformIds": ["156437"],
+      "departureRouteIds": ["5841"]
+    },
+    {
+      "id": "156822",
+      "schematicId": "stone-mountain",
+      "name": "Stone Mountain",
+      "lat": 52.868081467,
+      "lon": -118.101244959,
+      "lines": ["Town"],
+      "platformIds": ["156822"],
+      "departureRouteIds": ["9546"]
+    },
+    {
+      "id": "156448",
+      "schematicId": "the-hub",
+      "name": "The Hub",
+      "lat": 52.877586,
+      "lon": -118.080954,
+      "lines": ["Lodge", "Pyramid", "Town"],
+      "platformIds": ["156448"],
+      "departureRouteIds": ["5841", "5842", "9546"]
+    }
+  ]
+}
