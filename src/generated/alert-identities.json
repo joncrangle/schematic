@@ -1667,6 +1667,14 @@
       },
       "tripBuckets": 4
     },
+    "green-mountain-transit": {
+      "sourceHash": "6ada82509674d5064bb1ec7c0301fd8e3229e73c1839c1e198bc41c8f7e8ebde",
+      "generation": "6d15066222eacaaaebfc3928e895ec2a16dc13d8ce746df55c3a0b4bc4c23591",
+      "scope": {
+        "hash": "9b1c36c7b18fe0a07881d461eedce4170c5580e23e4c500d99dc680d6d678ca7",
+        "bytes": 11227
+      }
+    },
     "greensboro-transit": {
       "sourceHash": "5fd3ba3b44cec26c516bb65d5d3c312101d8ea6d8ecc35e289b2ac397468e8cc",
       "generation": "b5e1a7b9ad59ec045cda59d3c294a3abd112727339e21db98a44c503df007527",
