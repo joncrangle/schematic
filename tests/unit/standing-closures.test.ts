@@ -101,6 +101,29 @@ describe("a holiday that closes some of the operator's areas", () => {
   });
 });
 
+describe("a notice that stops one route on a day the rest run", () => {
+  it("is severe for that route alone, titled with what stops", () => {
+    const { datedSentencesTimezone: _, ...undated } = interpretation;
+    const manifest = { ...agency, timezone: "America/New_York", alertInterpretation: undated };
+    const notice = {
+      title: "Modified Service",
+      description:
+        "Friday, December 25, 2026, buses will operate on Sunday Service Schedule (routes 1-2), and there is no service for route 9.",
+    };
+    const clock = "2026-12-25T17:00:00Z";
+    const [whole, stopped, ...rest] = activeAt(clock, notice, manifest);
+
+    expect(rest).toEqual([]);
+    expect(whole).toMatchObject({ severity: "degraded" });
+    expect(stopped).toMatchObject({
+      title: "Friday, December 25, 2026: there is no service for route 9.",
+      severity: "severe",
+      scope: "line",
+      affectedLineIds: ["9"],
+    });
+  });
+});
+
 describe("holidays that leave one route running", () => {
   const EXCEPT = "Christmas Day (Fri Dec 25) and New Year's Day (Fri Jan 1): no service except 9.";
 

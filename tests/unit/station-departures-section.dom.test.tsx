@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@solidjs/testing-library";
 import { queryClient } from "~/lib/queryClient";
+import { LineBadgeCircle } from "~/components/nearby/LineBadgeCircle";
 import { StationArrivalCard } from "~/components/nearby/StationArrivalCard";
 import { UserPreferencesProvider } from "~/context/UserPreferencesContext";
 import { createMemoryPreferencesStorage } from "~/infrastructure/storage/PreferencesStorage";
@@ -125,6 +126,19 @@ describe("StationDeparturesSection", () => {
     expect(await screen.findByText("Train destination")).toBeDefined();
     expect(screen.queryByText("Bus destination")).toBeNull();
     expect(screen.queryByLabelText("Line 42")).toBeNull();
+  });
+});
+
+describe("station badges", () => {
+  it("shows the public number of an undrawn route that the board holds by its feed ID", async () => {
+    const catalog = [{ id: "16-KAM", shortName: "16", longName: "", routeType: "bus" }];
+    stubBrowserFetch(
+      vi.fn(async () => ({ ok: true, json: async () => catalog }) as unknown as Response),
+    );
+
+    render(() => <LineBadgeCircle lineIds={["16-KAM"]} agencyId="kamloops" />);
+
+    expect(await screen.findByText("16")).toBeDefined();
   });
 });
 

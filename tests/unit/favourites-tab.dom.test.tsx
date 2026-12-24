@@ -106,6 +106,48 @@ describe("FavouritesTab Management Component", () => {
     ).toBeDefined();
   });
 
+  it("shows a saved route by its short name, not the ID it was saved under", async () => {
+    fetchRoutesMetadata.mockResolvedValue([
+      { id: "16413", shortName: "A", longName: "", routeType: "bus" },
+    ]);
+    function TestWrapper() {
+      const { toggleFavouriteSurfaceRoute } = useUserPreferences();
+
+      return (
+        <div>
+          <button type="button" onClick={() => toggleFavouriteSurfaceRoute("sample", "16413")}>
+            Add route
+          </button>
+          <FavouritesTab />
+        </div>
+      );
+    }
+    fetchAllRoutesCatalog.mockResolvedValue([
+      { id: "16413", shortName: "A", longName: "", routeType: "bus" },
+    ]);
+
+    renderWithProviders(() => <TestWrapper />);
+    await fireEvent.click(screen.getByText("Add route"));
+
+    expect(await screen.findByLabelText("Remove Route A from favourites")).toBeDefined();
+    expect(screen.queryByText("16413")).toBeNull();
+  });
+
+  it("names a searched route by its long name where short names are only feed IDs", async () => {
+    const manifest = getAgencyById("sample")!.manifest as { internalRouteNumbers?: boolean };
+    manifest.internalRouteNumbers = true;
+    onTestFinished(() => void delete manifest.internalRouteNumbers);
+    fetchAllRoutesCatalog.mockResolvedValue([
+      { id: "36921", shortName: "36921", longName: "Empire Service", routeType: "rail" },
+    ]);
+    renderWithProviders(() => <FavouritesTab />);
+
+    await fireEvent.input(screen.getByRole("textbox"), { target: { value: "empire" } });
+
+    expect(await screen.findByLabelText("Add Empire Service to favourites")).toBeDefined();
+    expect(screen.queryByText(/36921/)).toBeNull();
+  });
+
   it("renders a genuine error state when the route catalog rejects — never the empty message", async () => {
     fetchAllRoutesCatalog.mockRejectedValue(new Error("catalog down"));
 

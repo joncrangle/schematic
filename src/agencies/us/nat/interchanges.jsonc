@@ -3002,31 +3002,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-pascoamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Pasco Amtrak Station",
-        "feedStopIds": [
-          "PSC"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Pasco Transit Center",
-        "feedStopIds": [
-          "38d4ba95-db96-4de5-b38b-0d060f0a9fb7",
-          "d1f398e6-34e1-4e0f-98f7-f23551ed8d81"
-        ]
-      },
-      {
-        "agencyId": "ben-franklin-transit",
-        "stationName": "1st Ave at Nixon",
-        "stationId": "pasco-first-nixon"
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-pasoroblesamtrak",
     "endpoints": [
       {
@@ -4280,6 +4255,37 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-worcester-wrta-worcesterunion",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Worcester Union Station",
+        "feedStopIds": [
+          "WOR"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Worcester Union Station",
+        "feedStopIds": [
+          "f0220601-d819-4965-bc21-68d2b0141312"
+        ]
+      },
+      {
+        "agencyId": "worcester-wrta",
+        "stationName": "Central Hub",
+        "stationId": "central-hub",
+        "feedStopIds": [
+          "0_272",
+          "0_298",
+          "0_3130",
+          "0_3530",
+          "0_919"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-foothill-transit-pomonaamtrak",
     "endpoints": [
       {
@@ -4410,6 +4416,32 @@
     ]
   },
   {
+    "id": "amtrak-green-mountain-transit-burlington",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Burlington",
+        "feedStopIds": [
+          "BTN"
+        ]
+      },
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "Battery Street at Main Street",
+        "feedStopIds": [
+          "4261912",
+          "805536",
+          "805537",
+          "805667",
+          "805668",
+          "805878",
+          "806003",
+          "849122"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-green-mountain-transit-essexjunctionburlingtonamtrak",
     "endpoints": [
       {
@@ -4432,39 +4464,7 @@
     ]
   },
   {
-    "id": "amtrak-green-mountain-transit-tri-valley-transit-burlington",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Burlington",
-        "feedStopIds": [
-          "BTN"
-        ]
-      },
-      {
-        "agencyId": "green-mountain-transit",
-        "stationName": "College Street at Pine Street",
-        "feedStopIds": [
-          "4261912",
-          "805536",
-          "805537",
-          "805668",
-          "805878",
-          "806003",
-          "849122"
-        ]
-      },
-      {
-        "agencyId": "tri-valley-transit",
-        "stationName": "College Street at Pine Street",
-        "feedStopIds": [
-          "2750486"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-green-mountain-transit-tri-valley-transit-waterburystoweamtrak",
+    "id": "amtrak-green-mountain-transit-waterburystoweamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -4478,38 +4478,6 @@
         "stationName": "Waterbury Main Street Opposite Park Row",
         "feedStopIds": [
           "811192"
-        ]
-      },
-      {
-        "agencyId": "tri-valley-transit",
-        "stationName": "S Main Street at Waterbury Dentistry",
-        "feedStopIds": [
-          "4260914",
-          "4261284",
-          "4261285",
-          "4261286"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-greenlink-greenvilleamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Greenville Amtrak Station",
-        "feedStopIds": [
-          "GRV"
-        ]
-      },
-      {
-        "agencyId": "greenlink",
-        "stationName": "W Washington St & Shirley St",
-        "feedStopIds": [
-          "0_1037",
-          "0_1045",
-          "0_1136",
-          "0_1141"
         ]
       }
     ]
@@ -5333,28 +5301,6 @@
     ]
   },
   {
-    "id": "amtrak-octa-irvine",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Irvine",
-        "feedStopIds": [
-          "IRV"
-        ]
-      },
-      {
-        "agencyId": "octa",
-        "stationName": "IRVINE STATION-DOCK 5",
-        "feedStopIds": [
-          "3111",
-          "3209",
-          "3697",
-          "3701"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-octa-sanjuancapistranoamtrak",
     "endpoints": [
       {
@@ -5730,6 +5676,45 @@
         ]
       }
     ]
+  },
+  {
+    "id": "amtrak-river-valley-transit-southeast-area-transit-newlondon",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "New London",
+        "feedStopIds": [
+          "NLC"
+        ]
+      },
+      {
+        "agencyId": "river-valley-transit",
+        "stationName": "New London Train Station",
+        "stationId": "new-london"
+      },
+      {
+        "agencyId": "southeast-area-transit",
+        "stationName": "New London Union Station",
+        "stationId": "new-london",
+        "feedStopIds": [
+          "2508298",
+          "2508603",
+          "2508779",
+          "2745423",
+          "2745533"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "southeast-area-transit": {
+        "dx": 55.65,
+        "dy": -28
+      },
+      "river-valley-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-route-130-connection-trenton",
@@ -6952,6 +6937,113 @@
         "stationId": "transit-center"
       }
     ]
+  },
+  {
+    "id": "flixbus-us-green-mountain-transit-montpeliertransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Montpelier Transit Center",
+        "feedStopIds": [
+          "b9b9bfcd-5e7d-4513-b8c5-23ce5b85730e"
+        ]
+      },
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "Montpelier Transit Center",
+        "stationId": "montpelier"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-green-mountain-transit-vermont-translines-burlington",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Burlington",
+        "stationId": "burlington"
+      },
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "Downtown Transit Center",
+        "stationId": "downtown",
+        "feedStopIds": [
+          "2562322",
+          "2562331",
+          "2562335",
+          "2562336",
+          "2562338",
+          "2562340",
+          "2734696",
+          "4254428",
+          "4259993",
+          "805484",
+          "805607",
+          "805608",
+          "805609",
+          "805645",
+          "805647",
+          "805722",
+          "805954",
+          "806011",
+          "806065",
+          "815362"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Burlington Downtown Transit Center",
+        "stationId": "burlington-downtown"
+      }
+    ],
+    "badgeOffsets": {
+      "green-mountain-transit": {
+        "dx": -83,
+        "dy": -28,
+        "layout": "vertical"
+      },
+      "flixbus-us": {
+        "dx": 0,
+        "dy": -28
+      },
+      "vermont-translines": {
+        "dx": -65,
+        "dy": -28,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-green-mountain-transit-vermont-translines-chimneycorners",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Colchester (VT Park & Ride)",
+        "feedStopIds": [
+          "9a85fa95-2773-4a6d-b887-6fd6cc881172"
+        ]
+      },
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "Chimney Corners",
+        "stationId": "chimney-corners"
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Colchester Park & Ride",
+        "stationId": "colchester-park-and-ride"
+      }
+    ],
+    "badgeOffsets": {
+      "green-mountain-transit": {
+        "dx": -76.6,
+        "dy": 0
+      },
+      "vermont-translines": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "flixbus-us-hart-psta-mariontransitcenter",
@@ -9933,6 +10025,23 @@
     ]
   },
   {
+    "id": "flixbus-us-vermont-translines-brandon",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Brandon, VT Bus Stop",
+        "feedStopIds": [
+          "1922df7b-74d6-45f8-b46f-c195071972be"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Brandon",
+        "stationId": "brandon"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-vermont-translines-burlingtoninternationalairport",
     "endpoints": [
       {
@@ -9946,6 +10055,74 @@
         "agencyId": "vermont-translines",
         "stationName": "Burlington International Airport",
         "stationId": "burlington-airport"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-vermont-translines-ferrisburghparkride",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Vergennes Ferrisburgh Park & Ride",
+        "feedStopIds": [
+          "fb5df068-f0c4-4af1-8204-55af7068fdbe"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Ferrisburgh Park & Ride",
+        "stationId": "ferrisburgh-park-and-ride"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-vermont-translines-manchester",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Manchester Bus Stop",
+        "feedStopIds": [
+          "c47f0747-d9fc-45b3-a9fa-2c074af6dfd1"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Manchester",
+        "stationId": "manchester"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-vermont-translines-middlebury",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Middlebury (Middlebury Bus Stop)",
+        "feedStopIds": [
+          "49f63af9-aca1-4ac7-bf15-5b89c877f07d"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Middlebury",
+        "stationId": "middlebury"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-vermont-translines-wallingford",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Wallingford (Cumberland Farms)",
+        "feedStopIds": [
+          "e2033a7b-a8e4-4821-8fbe-8d07a2cfddaa"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Wallingford",
+        "stationId": "wallingford"
       }
     ]
   },

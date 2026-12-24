@@ -132,5 +132,5 @@ export async function buildSwivIndex(
     });
   }
   const body = await readTopology(`${feed.url.replace(/\/+$/u, "")}/topo`, fetch);
-  return buildSwivIndexFromTopology(body, stopsByCode, routeIds);
+  return buildSwivIndexFromTopology(body, { stopsByCode, stopIds, routes }, feed);
 }

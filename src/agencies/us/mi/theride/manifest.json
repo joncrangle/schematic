@@ -90,6 +90,30 @@
     "lineIds": ["3", "4", "5", "6", "23", "25", "30", "32", "42", "43"],
     "statedClosures": [
       {
+        "date": "2026-12-28",
+        "text": "Routes 33, 34, 63, 64, 68 & 104 will have no service",
+        "url": "https://www.theride.org/rider-alerts",
+        "routeIds": ["33", "34", "63", "64", "68", "104"]
+      },
+      {
+        "date": "2026-12-29",
+        "text": "Routes 33, 34, 63, 64, 68 & 104 will have no service",
+        "url": "https://www.theride.org/rider-alerts",
+        "routeIds": ["33", "34", "63", "64", "68", "104"]
+      },
+      {
+        "date": "2026-12-30",
+        "text": "Routes 33, 34, 63, 64, 68 & 104 will have no service",
+        "url": "https://www.theride.org/rider-alerts",
+        "routeIds": ["33", "34", "63", "64", "68", "104"]
+      },
+      {
+        "date": "2026-12-31",
+        "text": "Routes 33, 34, 63, 64, 68 & 104 will have no service",
+        "url": "https://www.theride.org/rider-alerts",
+        "routeIds": ["33", "34", "63", "64", "68", "104"]
+      },
+      {
         "date": "2026-12-25",
         "text": "TheRide will not operate Fixed-Route bus service, FlexRide East or A-Ride services on Friday, December 25",
         "url": "https://www.theride.org/about/news/theride-announces-2026-2027-holiday-transit-schedule"

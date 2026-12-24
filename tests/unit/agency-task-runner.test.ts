@@ -1,4 +1,4 @@
-import type { PushSubscriptionRecord } from "~/domain/notifications/types";
+import type { PushPayload, PushSubscriptionRecord } from "~/domain/notifications/types";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Effect, Layer } from "effect";
 import type { AgencyProvider, AgencySnapshot } from "~/agencies/types";
