@@ -1384,6 +1384,10 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     stopMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
     /** Seed-generated: SWIV `idLigne` to static route_id. */
     lineMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** SWIV `mnemo` to static route_id, for a line that neither id nor short name joins. */
+    lineAliases: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+    /** SWIV `mnemo`s the timetable does not publish; the seed leaves them unmapped. */
+    unmappedLines: Schema.optional(Schema.Array(NonBlankStringSchema)),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
