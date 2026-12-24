@@ -1975,8 +1975,10 @@
     "endpoints": [
       {
         "agencyId": "eastern-sierra-transit",
-        "stationName": "Mojave",
-        "stationId": "mojave"
+        "stationName": "Mojave - Carl's Jr., 44812 Sierra Highway",
+        "feedStopIds": [
+          "20251"
+        ]
       },
       {
         "agencyId": "flixbus-us",
@@ -1990,155 +1992,22 @@
         "stationName": "Mojave",
         "stationId": "mojave"
       }
-    ],
-    "badgeOffsets": {
-      "eastern-sierra-transit": {
-        "dx": -84.3,
-        "dy": 0
-      },
-      "kern-transit": {
-        "dx": -53.5,
-        "dy": 28
-      }
-    }
-  },
-  {
-    "id": "eastern-sierra-transit-flixbus-us-rtc-washoe-renocentennialplaza",
-    "endpoints": [
-      {
-        "agencyId": "eastern-sierra-transit",
-        "stationName": "Reno Centennial Plaza",
-        "stationId": "reno"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Sparks Transit Center",
-        "feedStopIds": [
-          "e7016cff-3d3f-4d91-ac0a-b62495bef7a6"
-        ]
-      },
-      {
-        "agencyId": "rtc-washoe",
-        "stationName": "Centennial Plaza",
-        "stationId": "centennial-plaza",
-        "feedStopIds": [
-          "1919",
-          "1920",
-          "1921",
-          "1925",
-          "1926",
-          "1927",
-          "1929",
-          "526",
-          "556"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "rtc-washoe": {
-        "dx": 55.5,
-        "dy": -28
-      },
-      "eastern-sierra-transit": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
-  },
-  {
-    "id": "eastern-sierra-transit-jump-around-carson-carsoncity",
-    "endpoints": [
-      {
-        "agencyId": "eastern-sierra-transit",
-        "stationName": "Carson City",
-        "stationId": "carson"
-      },
-      {
-        "agencyId": "jump-around-carson",
-        "stationName": "Hot Springs & Retail",
-        "stationId": "hot-springs",
-        "feedStopIds": [
-          "TL-100",
-          "TL-12",
-          "TL-124",
-          "TL-13",
-          "TL-27",
-          "TL-28",
-          "TL-30",
-          "TL-45",
-          "TL-46",
-          "TL-47"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "jump-around-carson": {
-        "dx": -55.5,
-        "dy": 28
-      },
-      "eastern-sierra-transit": {
-        "dx": -51.65,
-        "dy": 0
-      }
-    }
-  },
-  {
-    "id": "eastern-sierra-transit-kern-transit-inyokernridgecresthub",
-    "endpoints": [
-      {
-        "agencyId": "eastern-sierra-transit",
-        "stationName": "Inyokern (Ridgecrest Hub)",
-        "stationId": "ridgecrest"
-      },
-      {
-        "agencyId": "kern-transit",
-        "stationName": "Transit Center/3rd Street",
-        "feedStopIds": [
-          "11895532"
-        ]
-      }
     ]
   },
   {
-    "id": "eastern-sierra-transit-kern-transit-lancastermetrolink",
+    "id": "eastern-sierra-transit-kern-transit-lancaster",
     "endpoints": [
       {
         "agencyId": "eastern-sierra-transit",
-        "stationName": "Lancaster Metrolink",
-        "stationId": "lancaster"
+        "stationName": "Lancaster - Metrolink Station, 44812 Sierra Highway",
+        "feedStopIds": [
+          "20250"
+        ]
       },
       {
         "agencyId": "kern-transit",
         "stationName": "Lancaster",
         "stationId": "lancaster"
-      }
-    ],
-    "badgeOffsets": {
-      "kern-transit": {
-        "dx": 0,
-        "dy": 36
-      },
-      "eastern-sierra-transit": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
-  },
-  {
-    "id": "eastern-sierra-transit-rtc-washoe-renoairport",
-    "endpoints": [
-      {
-        "agencyId": "eastern-sierra-transit",
-        "stationName": "Reno Airport",
-        "stationId": "reno-airport"
-      },
-      {
-        "agencyId": "rtc-washoe",
-        "stationName": "Terminal Way and Villanova Drive",
-        "feedStopIds": [
-          "1945",
-          "2025"
-        ]
       }
     ]
   },
