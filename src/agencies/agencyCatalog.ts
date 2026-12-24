@@ -1059,6 +1059,8 @@ import communityConnectorManifestRaw from "./us/me/community-connector/manifest.
 import communityConnectorSchematicRaw from "./us/me/community-connector/schematic.json";
 import jtranManifestRaw from "./us/ms/jtran/manifest.json";
 import jtranSchematicRaw from "./us/ms/jtran/schematic.json";
+import southClackamasManifestRaw from "./us/or/south-clackamas/manifest.json";
+import southClackamasSchematicRaw from "./us/or/south-clackamas/schematic.json";
 import gatraManifestRaw from "./us/ma/gatra/manifest.json";
 import gatraSchematicRaw from "./us/ma/gatra/schematic.json";
 import rochesterPublicTransitManifestRaw from "./us/mn/rochester-public-transit/manifest.json";
@@ -1644,6 +1646,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(communityConnectorManifestRaw, communityConnectorSchematicRaw),
   lazyDefinition(jtranManifestRaw, jtranSchematicRaw),
   lazyDefinition(gatraManifestRaw, gatraSchematicRaw),
+  lazyDefinition(southClackamasManifestRaw, southClackamasSchematicRaw),
   lazyDefinition(rochesterPublicTransitManifestRaw, rochesterPublicTransitSchematicRaw),
   lazyDefinition(worcesterWrtaManifestRaw, worcesterWrtaSchematicRaw),
   lazyDefinition(suntranManifestRaw, suntranSchematicRaw),
