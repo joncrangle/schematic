@@ -105,6 +105,14 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-31",
+        "text": "The 100X Commuter Route WILL NOT BE IN SERVICE.",
+        "url": "https://www.edmondok.gov/205/Citylink-Edmond",
+        "routeIds": ["6053"]
+      }
+    ],
     "datedSentencesTimezone": "America/Chicago",
     "lineIds": ["1", "2", "3", "4", "5", "6", "100X"],
     "routeLineMap": {

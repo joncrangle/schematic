@@ -138,6 +138,30 @@
     "datedSentencesTimezone": "America/New_York",
     "statedClosures": [
       {
+        "date": "2026-12-28",
+        "text": "The Snow Bowl shuttle bus will not run 12/21/2026 through 1/2/2027.",
+        "url": "https://www.trivalleytransit.org/rider-alerts/",
+        "routeIds": ["1437"]
+      },
+      {
+        "date": "2026-12-29",
+        "text": "The Snow Bowl shuttle bus will not run 12/21/2026 through 1/2/2027.",
+        "url": "https://www.trivalleytransit.org/rider-alerts/",
+        "routeIds": ["1437"]
+      },
+      {
+        "date": "2026-12-30",
+        "text": "The Snow Bowl shuttle bus will not run 12/21/2026 through 1/2/2027.",
+        "url": "https://www.trivalleytransit.org/rider-alerts/",
+        "routeIds": ["1437"]
+      },
+      {
+        "date": "2026-12-31",
+        "text": "The Snow Bowl shuttle bus will not run 12/21/2026 through 1/2/2027.",
+        "url": "https://www.trivalleytransit.org/rider-alerts/",
+        "routeIds": ["1437"]
+      },
+      {
         "date": "2026-12-25",
         "text": "No Bus Service & Offices Are Closed",
         "url": "https://www.trivalleytransit.org/holiday-schedule/",
