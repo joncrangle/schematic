@@ -1,0 +1,1679 @@
+{
+  "viewBoxWidth": 1640,
+  "viewBoxHeight": 1400,
+  "lines": [
+    {
+      "id": "30",
+      "name": "Kennedy – Town 'N Country",
+      "color": "#7A5195",
+      "points": [
+        {
+          "x": 100,
+          "y": 280
+        },
+        {
+          "x": 220,
+          "y": 400
+        },
+        {
+          "x": 220,
+          "y": 620
+        },
+        {
+          "x": 300,
+          "y": 700
+        },
+        {
+          "x": 300,
+          "y": 800
+        },
+        {
+          "x": 360,
+          "y": 860
+        },
+        {
+          "x": 640,
+          "y": 860
+        },
+        {
+          "x": 700,
+          "y": 800
+        },
+        {
+          "x": 700,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "name": "Hillsborough Avenue",
+      "color": "#0072BC",
+      "points": [
+        {
+          "x": 1160,
+          "y": 460
+        },
+        {
+          "x": 160,
+          "y": 460
+        },
+        {
+          "x": 100,
+          "y": 400
+        },
+        {
+          "x": 100,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "name": "Busch Boulevard",
+      "color": "#00A3AD",
+      "points": [
+        {
+          "x": 100,
+          "y": 280
+        },
+        {
+          "x": 100,
+          "y": 160
+        },
+        {
+          "x": 160,
+          "y": 100
+        },
+        {
+          "x": 340,
+          "y": 100
+        },
+        {
+          "x": 520,
+          "y": 280
+        },
+        {
+          "x": 1114,
+          "y": 280
+        },
+        {
+          "x": 1174,
+          "y": 340
+        },
+        {
+          "x": 1174,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "name": "Dr. Martin Luther King Jr. Boulevard",
+      "color": "#8C6D1F",
+      "points": [
+        {
+          "x": 1146,
+          "y": 460
+        },
+        {
+          "x": 1146,
+          "y": 500
+        },
+        {
+          "x": 1086,
+          "y": 560
+        },
+        {
+          "x": 440,
+          "y": 560
+        },
+        {
+          "x": 300,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "56th Street",
+      "color": "#D1495B",
+      "points": [
+        {
+          "x": 920,
+          "y": 100
+        },
+        {
+          "x": 1100,
+          "y": 100
+        },
+        {
+          "x": 1160,
+          "y": 160
+        },
+        {
+          "x": 1160,
+          "y": 590
+        },
+        {
+          "x": 1100,
+          "y": 650
+        },
+        {
+          "x": 700,
+          "y": 650
+        },
+        {
+          "x": 686,
+          "y": 664
+        },
+        {
+          "x": 686,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "South Tampa",
+      "color": "#3A7D44",
+      "points": [
+        {
+          "x": 714,
+          "y": 760
+        },
+        {
+          "x": 714,
+          "y": 900
+        },
+        {
+          "x": 654,
+          "y": 960
+        },
+        {
+          "x": 520,
+          "y": 960
+        },
+        {
+          "x": 460,
+          "y": 1020
+        },
+        {
+          "x": 460,
+          "y": 1180
+        },
+        {
+          "x": 340,
+          "y": 1300
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Progress Village – Brandon",
+      "color": "#E07A1F",
+      "points": [
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 1140,
+          "y": 760
+        },
+        {
+          "x": 1240,
+          "y": 860
+        },
+        {
+          "x": 1240,
+          "y": 1040
+        },
+        {
+          "x": 1300,
+          "y": 1100
+        },
+        {
+          "x": 1420,
+          "y": 1100
+        },
+        {
+          "x": 1480,
+          "y": 1040
+        },
+        {
+          "x": 1480,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "800",
+      "name": "TECO Line Streetcar",
+      "color": "#F2C200",
+      "points": [
+        {
+          "x": 800,
+          "y": 840
+        },
+        {
+          "x": 800,
+          "y": 920
+        },
+        {
+          "x": 840,
+          "y": 960
+        },
+        {
+          "x": 960,
+          "y": 960
+        },
+        {
+          "x": 1000,
+          "y": 920
+        },
+        {
+          "x": 1000,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Florida Avenue",
+      "color": "#09346D",
+      "points": [
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 700,
+          "y": 160
+        },
+        {
+          "x": 760,
+          "y": 100
+        },
+        {
+          "x": 920,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "400",
+      "name": "MetroRapid Nebraska Avenue",
+      "color": "#5BA829",
+      "points": [
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 728,
+          "y": 760
+        },
+        {
+          "x": 780,
+          "y": 708
+        },
+        {
+          "x": 780,
+          "y": 180
+        },
+        {
+          "x": 846,
+          "y": 114
+        },
+        {
+          "x": 920,
+          "y": 114
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "uatc",
+      "name": "University Area Transit Center",
+      "x": 920,
+      "y": 107,
+      "lines": ["1", "400", "6"],
+      "label": {
+        "x": 920,
+        "y": 67,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mtc",
+      "name": "Marion Transit Center",
+      "x": 700,
+      "y": 760,
+      "lines": ["1", "400", "6", "30", "19", "8"],
+      "label": {
+        "x": 672,
+        "y": 760,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nwtc",
+      "name": "Northwest Transfer Center",
+      "x": 100,
+      "y": 280,
+      "lines": ["34", "39", "30"],
+      "label": {
+        "x": 128,
+        "y": 280,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "netpark",
+      "name": "Netpark Transfer Center",
+      "x": 1160,
+      "y": 460,
+      "lines": ["6", "34", "39", "32"],
+      "label": {
+        "x": 1194,
+        "y": 460,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "florida-busch",
+      "name": "Florida & Busch",
+      "x": 700,
+      "y": 280,
+      "lines": ["1", "39"],
+      "label": {
+        "x": 674,
+        "y": 260,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nebraska-busch",
+      "name": "Nebraska & Busch",
+      "x": 780,
+      "y": 280,
+      "lines": ["400", "39"],
+      "label": {
+        "x": 806,
+        "y": 260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "busch-30th",
+      "name": "Busch & 30th",
+      "x": 920,
+      "y": 280,
+      "lines": ["39"],
+      "label": {
+        "x": 920,
+        "y": 320,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "busch-56th",
+      "name": "Busch & 56th",
+      "x": 1166,
+      "y": 332,
+      "lines": ["6", "39"],
+      "label": {
+        "x": 1194,
+        "y": 332,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "citrus-park",
+      "name": "Citrus Park Mall",
+      "x": 250,
+      "y": 100,
+      "lines": ["39"],
+      "label": {
+        "x": 250,
+        "y": 68,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "usf",
+      "name": "Fletcher & USF",
+      "x": 1040,
+      "y": 100,
+      "lines": ["6"],
+      "label": {
+        "x": 1060,
+        "y": 134,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "florida-hillsborough",
+      "name": "Florida & Hillsborough",
+      "x": 700,
+      "y": 460,
+      "lines": ["1", "34"],
+      "label": {
+        "x": 674,
+        "y": 440,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nebraska-hillsborough",
+      "name": "Nebraska & Hillsborough",
+      "x": 780,
+      "y": 460,
+      "lines": ["400", "34"],
+      "label": {
+        "x": 806,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hillsborough-22nd",
+      "name": "Hillsborough & 22nd",
+      "x": 920,
+      "y": 460,
+      "lines": ["34"],
+      "label": {
+        "x": 920,
+        "y": 500,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hillsborough-armenia",
+      "name": "Hillsborough & Armenia",
+      "x": 560,
+      "y": 460,
+      "lines": ["34"],
+      "label": {
+        "x": 560,
+        "y": 500,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hillsborough-dale-mabry",
+      "name": "Hillsborough & Dale Mabry",
+      "x": 370,
+      "y": 460,
+      "lines": ["34"],
+      "label": {
+        "x": 370,
+        "y": 428,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hillsborough-hanley",
+      "name": "Hillsborough & Hanley",
+      "x": 220,
+      "y": 460,
+      "lines": ["34", "30"],
+      "label": {
+        "x": 246,
+        "y": 486,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "florida-mlk",
+      "name": "Florida & MLK",
+      "x": 700,
+      "y": 560,
+      "lines": ["1", "32"],
+      "label": {
+        "x": 674,
+        "y": 540,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nebraska-mlk",
+      "name": "Nebraska & MLK",
+      "x": 780,
+      "y": 560,
+      "lines": ["400", "32"],
+      "label": {
+        "x": 806,
+        "y": 540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mlk-22nd",
+      "name": "MLK & 22nd",
+      "x": 920,
+      "y": 560,
+      "lines": ["32"],
+      "label": {
+        "x": 920,
+        "y": 600,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mlk-armenia",
+      "name": "MLK & Armenia",
+      "x": 560,
+      "y": 560,
+      "lines": ["32"],
+      "label": {
+        "x": 560,
+        "y": 600,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Tampa Airport",
+      "x": 300,
+      "y": 700,
+      "lines": ["32", "30"],
+      "label": {
+        "x": 272,
+        "y": 700,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "florida-floribraska",
+      "name": "Florida & Floribraska",
+      "x": 700,
+      "y": 650,
+      "lines": ["1", "6"],
+      "label": {
+        "x": 666,
+        "y": 650,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nebraska-floribraska",
+      "name": "Nebraska & Floribraska",
+      "x": 780,
+      "y": 650,
+      "lines": ["400", "6"],
+      "label": {
+        "x": 806,
+        "y": 630,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "21st-22nd",
+      "name": "21st Ave & 22nd St",
+      "x": 940,
+      "y": 650,
+      "lines": ["6"],
+      "label": {
+        "x": 940,
+        "y": 690,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "x": 780,
+      "y": 706,
+      "lines": ["400"],
+      "label": {
+        "x": 808,
+        "y": 706,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westshore",
+      "name": "Westshore Plaza",
+      "x": 300,
+      "y": 800,
+      "lines": ["30"],
+      "label": {
+        "x": 272,
+        "y": 800,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kennedy-dale-mabry",
+      "name": "Kennedy & Dale Mabry",
+      "x": 440,
+      "y": 860,
+      "lines": ["30"],
+      "label": {
+        "x": 440,
+        "y": 828,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-tampa",
+      "name": "University of Tampa",
+      "x": 600,
+      "y": 860,
+      "lines": ["30"],
+      "label": {
+        "x": 600,
+        "y": 900,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "swann-howard",
+      "name": "Hyde Park",
+      "x": 590,
+      "y": 960,
+      "lines": ["19"],
+      "label": {
+        "x": 590,
+        "y": 1000,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dale-mabry-henderson",
+      "name": "Swann & Henderson",
+      "x": 460,
+      "y": 1020,
+      "lines": ["19"],
+      "label": {
+        "x": 432,
+        "y": 1020,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "britton-plaza",
+      "name": "Britton Plaza",
+      "x": 460,
+      "y": 1140,
+      "lines": ["19"],
+      "label": {
+        "x": 488,
+        "y": 1140,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "port-tampa",
+      "name": "Port Tampa",
+      "x": 340,
+      "y": 1300,
+      "lines": ["19"],
+      "label": {
+        "x": 368,
+        "y": 1300,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "centennial-park",
+      "name": "Centennial Park",
+      "x": 1000,
+      "y": 760,
+      "lines": ["8", "800"],
+      "label": {
+        "x": 1000,
+        "y": 728,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "centro-ybor",
+      "name": "Centro Ybor",
+      "x": 1000,
+      "y": 830,
+      "lines": ["800"],
+      "label": {
+        "x": 1028,
+        "y": 830,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aquarium",
+      "name": "The Florida Aquarium",
+      "x": 1000,
+      "y": 900,
+      "lines": ["800"],
+      "label": {
+        "x": 1028,
+        "y": 900,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "water-street",
+      "name": "Water Street",
+      "x": 900,
+      "y": 960,
+      "lines": ["800"],
+      "label": {
+        "x": 900,
+        "y": 1000,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dick-greco",
+      "name": "Dick Greco Plaza",
+      "x": 800,
+      "y": 905,
+      "lines": ["800"],
+      "label": {
+        "x": 828,
+        "y": 905,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hattricks",
+      "name": "Hattricks",
+      "x": 800,
+      "y": 840,
+      "lines": ["800"],
+      "label": {
+        "x": 828,
+        "y": 840,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "palm-river-78th",
+      "name": "Palm River & 78th",
+      "x": 1240,
+      "y": 960,
+      "lines": ["8"],
+      "label": {
+        "x": 1268,
+        "y": 960,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "progress-village",
+      "name": "Progress Village",
+      "x": 1360,
+      "y": 1100,
+      "lines": ["8"],
+      "label": {
+        "x": 1360,
+        "y": 1140,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "brandon-mall",
+      "name": "Brandon Mall",
+      "x": 1480,
+      "y": 900,
+      "lines": ["8"],
+      "label": {
+        "x": 1480,
+        "y": 868,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": [
+      "mtc",
+      "florida-floribraska",
+      "florida-mlk",
+      "florida-hillsborough",
+      "florida-busch",
+      "uatc"
+    ],
+    "400": [
+      "mtc",
+      "union-station",
+      "nebraska-floribraska",
+      "nebraska-mlk",
+      "nebraska-hillsborough",
+      "nebraska-busch",
+      "uatc"
+    ],
+    "6": [
+      "uatc",
+      "usf",
+      "busch-56th",
+      "netpark",
+      "21st-22nd",
+      "nebraska-floribraska",
+      "florida-floribraska",
+      "mtc"
+    ],
+    "34": [
+      "netpark",
+      "hillsborough-22nd",
+      "nebraska-hillsborough",
+      "florida-hillsborough",
+      "hillsborough-armenia",
+      "hillsborough-dale-mabry",
+      "hillsborough-hanley",
+      "nwtc"
+    ],
+    "39": [
+      "nwtc",
+      "citrus-park",
+      "florida-busch",
+      "nebraska-busch",
+      "busch-30th",
+      "busch-56th",
+      "netpark"
+    ],
+    "32": ["netpark", "mlk-22nd", "nebraska-mlk", "florida-mlk", "mlk-armenia", "airport"],
+    "30": [
+      "nwtc",
+      "hillsborough-hanley",
+      "airport",
+      "westshore",
+      "kennedy-dale-mabry",
+      "university-tampa",
+      "mtc"
+    ],
+    "19": ["mtc", "swann-howard", "dale-mabry-henderson", "britton-plaza", "port-tampa"],
+    "8": ["mtc", "centennial-park", "palm-river-78th", "progress-village", "brandon-mall"],
+    "800": ["hattricks", "dick-greco", "water-street", "aquarium", "centro-ybor", "centennial-park"]
+  },
+  "stationAliases": {
+    "id:403": "union-station",
+    "id:404": "union-station",
+    "id:424": "nebraska-mlk",
+    "id:453": "nebraska-busch",
+    "id:495": "nebraska-busch",
+    "id:524": "nebraska-mlk",
+    "id:526": "nebraska-mlk",
+    "id:546": "union-station",
+    "id:556": "florida-floribraska",
+    "id:558": "florida-floribraska",
+    "id:562": "florida-mlk",
+    "id:563": "florida-mlk",
+    "id:564": "florida-mlk",
+    "id:572": "florida-hillsborough",
+    "id:590": "florida-busch",
+    "id:591": "florida-busch",
+    "id:656": "florida-hillsborough",
+    "id:657": "florida-hillsborough",
+    "id:859": "florida-busch",
+    "id:862": "nebraska-busch",
+    "id:869": "busch-30th",
+    "id:938": "uatc",
+    "id:1114": "mlk-22nd",
+    "id:1116": "mlk-22nd",
+    "id:1122": "nebraska-mlk",
+    "id:1124": "florida-mlk",
+    "id:1125": "florida-mlk",
+    "id:1129": "florida-mlk",
+    "id:1140": "mlk-armenia",
+    "id:1150": "mlk-armenia",
+    "id:1152": "mlk-armenia",
+    "id:1153": "mlk-armenia",
+    "id:1154": "mlk-armenia",
+    "id:1161": "florida-mlk",
+    "id:1163": "florida-mlk",
+    "id:1165": "florida-mlk",
+    "id:1166": "nebraska-mlk",
+    "id:1167": "nebraska-mlk",
+    "id:1212": "hillsborough-22nd",
+    "id:1214": "hillsborough-22nd",
+    "id:1217": "nebraska-hillsborough",
+    "id:1219": "florida-hillsborough",
+    "id:1220": "florida-hillsborough",
+    "id:1225": "hillsborough-armenia",
+    "id:1246": "hillsborough-hanley",
+    "id:1248": "hillsborough-hanley",
+    "id:1249": "hillsborough-hanley",
+    "id:1259": "hillsborough-hanley",
+    "id:1261": "hillsborough-hanley",
+    "id:1282": "hillsborough-armenia",
+    "id:1283": "hillsborough-armenia",
+    "id:1284": "hillsborough-armenia",
+    "id:1289": "florida-hillsborough",
+    "id:1290": "florida-hillsborough",
+    "id:1291": "nebraska-hillsborough",
+    "id:1295": "hillsborough-22nd",
+    "id:1297": "hillsborough-22nd",
+    "id:1360": "westshore",
+    "id:1370": "westshore",
+    "id:1839": "university-tampa",
+    "id:1841": "university-tampa",
+    "id:1842": "university-tampa",
+    "id:1859": "kennedy-dale-mabry",
+    "id:1860": "kennedy-dale-mabry",
+    "id:1861": "kennedy-dale-mabry",
+    "id:1868": "westshore",
+    "id:1869": "westshore",
+    "id:1870": "westshore",
+    "id:1871": "westshore",
+    "id:1878": "kennedy-dale-mabry",
+    "id:1879": "kennedy-dale-mabry",
+    "id:1880": "kennedy-dale-mabry",
+    "id:1897": "university-tampa",
+    "id:1898": "university-tampa",
+    "id:1899": "university-tampa",
+    "id:1908": "swann-howard",
+    "id:1913": "dale-mabry-henderson",
+    "id:1915": "dale-mabry-henderson",
+    "id:1916": "dale-mabry-henderson",
+    "id:1917": "dale-mabry-henderson",
+    "id:1922": "swann-howard",
+    "id:1923": "swann-howard",
+    "id:2021": "busch-56th",
+    "id:2272": "port-tampa",
+    "id:2276": "port-tampa",
+    "id:2279": "dale-mabry-henderson",
+    "id:2281": "dale-mabry-henderson",
+    "id:2297": "swann-howard",
+    "id:2394": "21st-22nd",
+    "id:2397": "21st-22nd",
+    "id:2406": "nebraska-floribraska",
+    "id:2412": "21st-22nd",
+    "id:2414": "21st-22nd",
+    "id:2713": "palm-river-78th",
+    "id:2730": "palm-river-78th",
+    "id:2732": "palm-river-78th",
+    "id:2733": "palm-river-78th",
+    "id:2759": "progress-village",
+    "id:2760": "progress-village",
+    "id:3169": "hillsborough-hanley",
+    "id:3192": "hillsborough-hanley",
+    "id:3200": "hillsborough-hanley",
+    "id:3201": "hillsborough-hanley",
+    "id:3224": "palm-river-78th",
+    "id:3303": "swann-howard",
+    "id:3305": "swann-howard",
+    "id:3808": "swann-howard",
+    "id:3810": "swann-howard",
+    "id:3987": "busch-56th",
+    "id:4009": "florida-floribraska",
+    "id:4047": "busch-30th",
+    "id:4254": "britton-plaza",
+    "id:4284": "brandon-mall",
+    "id:4340": "airport",
+    "id:4347": "mlk-22nd",
+    "id:4348": "mlk-22nd",
+    "id:4350": "florida-mlk",
+    "id:4352": "mlk-armenia",
+    "id:4360": "hillsborough-hanley",
+    "id:4441": "florida-mlk",
+    "id:4456": "florida-busch",
+    "id:4581": "netpark",
+    "id:4592": "busch-56th",
+    "id:4607": "usf",
+    "id:4646": "nebraska-floribraska",
+    "id:4656": "usf",
+    "id:4781": "palm-river-78th",
+    "id:4782": "palm-river-78th",
+    "id:4880": "westshore",
+    "id:4906": "florida-busch",
+    "id:4959": "university-tampa",
+    "id:4993": "kennedy-dale-mabry",
+    "id:5014": "westshore",
+    "id:5045": "florida-mlk",
+    "id:5046": "mlk-armenia",
+    "id:5051": "mlk-22nd",
+    "id:5052": "mlk-22nd",
+    "id:5284": "hillsborough-22nd",
+    "id:5285": "nebraska-hillsborough",
+    "id:5292": "hillsborough-armenia",
+    "id:5295": "hillsborough-dale-mabry",
+    "id:5296": "hillsborough-dale-mabry",
+    "id:5324": "nwtc",
+    "id:5371": "hillsborough-dale-mabry",
+    "id:5372": "hillsborough-dale-mabry",
+    "id:5380": "nebraska-hillsborough",
+    "id:5382": "hillsborough-22nd",
+    "id:5554": "busch-30th",
+    "id:5765": "nwtc",
+    "id:5863": "centennial-park",
+    "id:5864": "centennial-park",
+    "id:6007": "centennial-park",
+    "id:6497": "uatc",
+    "id:6690": "dick-greco",
+    "id:6692": "water-street",
+    "id:6693": "aquarium",
+    "id:6700": "centro-ybor",
+    "id:6701": "centennial-park",
+    "id:6763": "citrus-park",
+    "id:6764": "citrus-park",
+    "id:6918": "florida-hillsborough",
+    "id:6968": "mtc",
+    "id:7072": "mlk-22nd",
+    "id:7095": "port-tampa",
+    "id:7111": "citrus-park",
+    "id:7179": "centennial-park",
+    "id:7230": "progress-village",
+    "id:7231": "progress-village",
+    "id:7248": "progress-village",
+    "id:7434": "usf",
+    "id:7482": "nebraska-mlk",
+    "id:7532": "hillsborough-dale-mabry",
+    "id:7536": "progress-village",
+    "id:7547": "hillsborough-armenia",
+    "id:7561": "nebraska-floribraska",
+    "id:7562": "nebraska-floribraska",
+    "id:7563": "florida-floribraska",
+    "id:7564": "florida-floribraska",
+    "id:7565": "nebraska-floribraska",
+    "id:7576": "nwtc",
+    "id:7581": "usf",
+    "id:7587": "netpark",
+    "id:7679": "busch-30th",
+    "id:7684": "university-tampa",
+    "id:7713": "hattricks",
+    "id:7766": "busch-56th",
+    "id:7789": "progress-village",
+    "id:7792": "nebraska-floribraska",
+    "id:7796": "nebraska-busch",
+    "id:7805": "nebraska-busch",
+    "id:7808": "union-station",
+    "id:7829": "nebraska-floribraska",
+    "id:7832": "nebraska-mlk",
+    "id:7833": "nebraska-hillsborough",
+    "id:7834": "nebraska-hillsborough",
+    "id:7949": "florida-hillsborough",
+    "id:7996": "florida-busch",
+    "id:7997": "florida-busch",
+    "id:7998": "nebraska-busch",
+    "id:7999": "nebraska-busch"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 664,
+      "y": 390,
+      "color": "#09346D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "400",
+      "num": "400",
+      "x": 816,
+      "y": 220,
+      "color": "#5BA829",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1124,
+      "y": 560,
+      "color": "#D1495B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "34",
+      "num": "34",
+      "x": 1080,
+      "y": 430,
+      "color": "#0072BC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "39",
+      "num": "39",
+      "x": 600,
+      "y": 310,
+      "color": "#00A3AD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "32",
+      "num": "32",
+      "x": 1030,
+      "y": 590,
+      "color": "#8C6D1F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 390,
+      "y": 890,
+      "color": "#7A5195",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "19",
+      "num": "19",
+      "x": 424,
+      "y": 1080,
+      "color": "#3A7D44",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 1120,
+      "y": 790,
+      "color": "#E07A1F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "800",
+      "num": "800",
+      "x": 1032,
+      "y": 945,
+      "color": "#F2C200",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1640,
+      "minY": 0,
+      "maxY": 1400
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -82.584559,
+    "refLonEast": -82.391445,
+    "refXWest": 100,
+    "refXEast": 1160,
+    "refLatNorth": 28.066524,
+    "refLatSouth": 27.955086,
+    "refYNorth": 107,
+    "refYSouth": 760
+  },
+  "stationIndex": [
+    {
+      "id": "21st-22nd",
+      "schematicId": "21st-22nd",
+      "name": "21st Ave & 22nd St",
+      "lat": 27.970558,
+      "lon": -82.435329,
+      "lines": ["6"],
+      "platformIds": ["2394", "2397", "2412", "2414"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "4284",
+      "schematicId": "brandon-mall",
+      "name": "Brandon Mall",
+      "lat": 27.932047,
+      "lon": -82.324894,
+      "lines": ["8"],
+      "platformIds": ["4284"],
+      "departureRouteIds": ["31", "37", "38", "46", "8"]
+    },
+    {
+      "id": "4254",
+      "schematicId": "britton-plaza",
+      "name": "Britton Plaza",
+      "lat": 27.906724,
+      "lon": -82.5042,
+      "lines": ["19"],
+      "platformIds": ["4254"],
+      "departureRouteIds": ["14", "19", "36", "360LX"]
+    },
+    {
+      "id": "busch-30th",
+      "schematicId": "busch-30th",
+      "name": "Busch & 30th",
+      "lat": 28.032725,
+      "lon": -82.427219,
+      "lines": ["39"],
+      "platformIds": ["4047", "5554", "7679", "869"],
+      "departureRouteIds": ["39"]
+    },
+    {
+      "id": "busch-56th",
+      "schematicId": "busch-56th",
+      "name": "Busch & 56th",
+      "lat": 28.033036,
+      "lon": -82.393585,
+      "lines": ["39", "6"],
+      "platformIds": ["2021", "3987", "4592", "7766"],
+      "departureRouteIds": ["39", "6"]
+    },
+    {
+      "id": "centennial-park",
+      "schematicId": "centennial-park",
+      "name": "Centennial Park",
+      "lat": 27.958355,
+      "lon": -82.435599,
+      "lines": ["8", "800"],
+      "platformIds": ["5863", "5864", "6007", "6701", "7179"],
+      "departureRouteIds": ["8", "800"]
+    },
+    {
+      "id": "6700",
+      "schematicId": "centro-ybor",
+      "name": "Centro Ybor",
+      "lat": 27.961063,
+      "lon": -82.441234,
+      "lines": ["800"],
+      "platformIds": ["6700"],
+      "departureRouteIds": ["800"]
+    },
+    {
+      "id": "citrus-park",
+      "schematicId": "citrus-park",
+      "name": "Citrus Park Mall",
+      "lat": 28.066288,
+      "lon": -82.576936,
+      "lines": ["39"],
+      "platformIds": ["6763", "6764", "7111"],
+      "departureRouteIds": ["39"]
+    },
+    {
+      "id": "6690",
+      "schematicId": "dick-greco",
+      "name": "Dick Greco Plaza",
+      "lat": 27.941498,
+      "lon": -82.454879,
+      "lines": ["800"],
+      "platformIds": ["6690"],
+      "departureRouteIds": ["800"]
+    },
+    {
+      "id": "usf",
+      "schematicId": "usf",
+      "name": "Fletcher & USF",
+      "lat": 28.069018,
+      "lon": -82.423062,
+      "lines": ["6"],
+      "platformIds": ["4607", "4656", "7434", "7581"],
+      "departureRouteIds": ["576", "6"]
+    },
+    {
+      "id": "florida-busch",
+      "schematicId": "florida-busch",
+      "name": "Florida & Busch",
+      "lat": 28.035346,
+      "lon": -82.459304,
+      "lines": ["1", "39"],
+      "platformIds": ["4456", "4906", "590", "591", "7996", "7997", "859"],
+      "departureRouteIds": ["1", "14", "16", "39", "45"]
+    },
+    {
+      "id": "florida-floribraska",
+      "schematicId": "florida-floribraska",
+      "name": "Florida & Floribraska",
+      "lat": 27.9699,
+      "lon": -82.460999,
+      "lines": ["1", "6"],
+      "platformIds": ["4009", "556", "558", "7563", "7564"],
+      "departureRouteIds": ["1", "6"]
+    },
+    {
+      "id": "florida-hillsborough",
+      "schematicId": "florida-hillsborough",
+      "name": "Florida & Hillsborough",
+      "lat": 27.996307,
+      "lon": -82.455904,
+      "lines": ["1", "34"],
+      "platformIds": ["1219", "1220", "1289", "1290", "572", "656", "657", "6918", "7949"],
+      "departureRouteIds": ["1", "34"]
+    },
+    {
+      "id": "florida-mlk",
+      "schematicId": "florida-mlk",
+      "name": "Florida & MLK",
+      "lat": 27.981628,
+      "lon": -82.455757,
+      "lines": ["1", "32"],
+      "platformIds": [
+        "1124",
+        "1125",
+        "1129",
+        "1161",
+        "1163",
+        "1165",
+        "4350",
+        "4441",
+        "5045",
+        "562",
+        "563",
+        "564"
+      ],
+      "departureRouteIds": ["1", "32"]
+    },
+    {
+      "id": "7713",
+      "schematicId": "hattricks",
+      "name": "Hattricks",
+      "lat": 27.945365,
+      "lon": -82.456804,
+      "lines": ["800"],
+      "platformIds": ["7713"],
+      "departureRouteIds": ["800"]
+    },
+    {
+      "id": "hillsborough-22nd",
+      "schematicId": "hillsborough-22nd",
+      "name": "Hillsborough & 22nd",
+      "lat": 27.9962,
+      "lon": -82.434439,
+      "lines": ["34"],
+      "platformIds": ["1212", "1214", "1295", "1297", "5284", "5382"],
+      "departureRouteIds": ["34", "9"]
+    },
+    {
+      "id": "hillsborough-armenia",
+      "schematicId": "hillsborough-armenia",
+      "name": "Hillsborough & Armenia",
+      "lat": 27.996374,
+      "lon": -82.487957,
+      "lines": ["34"],
+      "platformIds": ["1225", "1282", "1283", "1284", "5292", "7547"],
+      "departureRouteIds": ["34"]
+    },
+    {
+      "id": "hillsborough-dale-mabry",
+      "schematicId": "hillsborough-dale-mabry",
+      "name": "Hillsborough & Dale Mabry",
+      "lat": 27.996243,
+      "lon": -82.507827,
+      "lines": ["34"],
+      "platformIds": ["5295", "5296", "5371", "5372", "7532"],
+      "departureRouteIds": ["34"]
+    },
+    {
+      "id": "hillsborough-hanley",
+      "schematicId": "hillsborough-hanley",
+      "name": "Hillsborough & Hanley",
+      "lat": 27.996731,
+      "lon": -82.563736,
+      "lines": ["30", "34"],
+      "platformIds": [
+        "1246",
+        "1248",
+        "1249",
+        "1259",
+        "1261",
+        "3169",
+        "3192",
+        "3200",
+        "3201",
+        "4360"
+      ],
+      "departureRouteIds": ["30", "34"]
+    },
+    {
+      "id": "swann-howard",
+      "schematicId": "swann-howard",
+      "name": "Hyde Park",
+      "lat": 27.937485,
+      "lon": -82.487001,
+      "lines": ["19"],
+      "platformIds": ["1908", "1922", "1923", "2297", "3303", "3305", "3808", "3810"],
+      "departureRouteIds": ["14", "19"]
+    },
+    {
+      "id": "kennedy-dale-mabry",
+      "schematicId": "kennedy-dale-mabry",
+      "name": "Kennedy & Dale Mabry",
+      "lat": 27.944944,
+      "lon": -82.501345,
+      "lines": ["30"],
+      "platformIds": ["1859", "1860", "1861", "1878", "1879", "1880", "4993"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "6968",
+      "schematicId": "mtc",
+      "name": "Marion Transit Center",
+      "lat": 27.955086,
+      "lon": -82.45843,
+      "lines": ["1", "19", "30", "400", "6", "8"],
+      "platformIds": ["6968"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "12",
+        "19",
+        "275LX",
+        "30",
+        "360LX",
+        "400",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "mlk-22nd",
+      "schematicId": "mlk-22nd",
+      "name": "MLK & 22nd",
+      "lat": 27.981587,
+      "lon": -82.432628,
+      "lines": ["32"],
+      "platformIds": ["1114", "1116", "4347", "4348", "5051", "5052", "7072"],
+      "departureRouteIds": ["32"]
+    },
+    {
+      "id": "mlk-armenia",
+      "schematicId": "mlk-armenia",
+      "name": "MLK & Armenia",
+      "lat": 27.98139,
+      "lon": -82.486348,
+      "lines": ["32"],
+      "platformIds": ["1140", "1150", "1152", "1153", "1154", "4352", "5046"],
+      "departureRouteIds": ["32", "45", "7"]
+    },
+    {
+      "id": "nebraska-busch",
+      "schematicId": "nebraska-busch",
+      "name": "Nebraska & Busch",
+      "lat": 28.029164,
+      "lon": -82.451198,
+      "lines": ["39", "400"],
+      "platformIds": ["453", "495", "7796", "7805", "7998", "7999", "862"],
+      "departureRouteIds": ["39", "400"]
+    },
+    {
+      "id": "nebraska-floribraska",
+      "schematicId": "nebraska-floribraska",
+      "name": "Nebraska & Floribraska",
+      "lat": 27.970544,
+      "lon": -82.448009,
+      "lines": ["400", "6"],
+      "platformIds": ["2406", "4646", "7561", "7562", "7565", "7792", "7829"],
+      "departureRouteIds": ["400", "6"]
+    },
+    {
+      "id": "nebraska-hillsborough",
+      "schematicId": "nebraska-hillsborough",
+      "name": "Nebraska & Hillsborough",
+      "lat": 27.996218,
+      "lon": -82.447273,
+      "lines": ["34", "400"],
+      "platformIds": ["1217", "1291", "5285", "5380", "7833", "7834"],
+      "departureRouteIds": ["34", "400"]
+    },
+    {
+      "id": "nebraska-mlk",
+      "schematicId": "nebraska-mlk",
+      "name": "Nebraska & MLK",
+      "lat": 27.981574,
+      "lon": -82.44896,
+      "lines": ["32", "400"],
+      "platformIds": ["1122", "1166", "1167", "424", "524", "526", "7482", "7832"],
+      "departureRouteIds": ["32", "400"]
+    },
+    {
+      "id": "netpark",
+      "schematicId": "netpark",
+      "name": "Netpark Transfer Center",
+      "lat": 27.99304,
+      "lon": -82.393361,
+      "lines": ["32", "34", "39", "6"],
+      "platformIds": ["4581", "7587"],
+      "departureRouteIds": ["15", "32", "34", "37", "38", "39", "48", "6"]
+    },
+    {
+      "id": "nwtc",
+      "schematicId": "nwtc",
+      "name": "Northwest Transfer Center",
+      "lat": 28.026603,
+      "lon": -82.582899,
+      "lines": ["30", "34", "39"],
+      "platformIds": ["5324", "5765", "7576"],
+      "departureRouteIds": ["16", "30", "34", "39"]
+    },
+    {
+      "id": "palm-river-78th",
+      "schematicId": "palm-river-78th",
+      "name": "Palm River & 78th",
+      "lat": 27.941178,
+      "lon": -82.369518,
+      "lines": ["8"],
+      "platformIds": ["2713", "2730", "2732", "2733", "3224", "4781", "4782"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "port-tampa",
+      "schematicId": "port-tampa",
+      "name": "Port Tampa",
+      "lat": 27.859675,
+      "lon": -82.528563,
+      "lines": ["19"],
+      "platformIds": ["2272", "2276", "7095"],
+      "departureRouteIds": ["19"]
+    },
+    {
+      "id": "progress-village",
+      "schematicId": "progress-village",
+      "name": "Progress Village",
+      "lat": 27.899257,
+      "lon": -82.362922,
+      "lines": ["8"],
+      "platformIds": ["2759", "2760", "7230", "7231", "7248", "7536", "7789"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "dale-mabry-henderson",
+      "schematicId": "dale-mabry-henderson",
+      "name": "Swann & Henderson",
+      "lat": 27.937545,
+      "lon": -82.49778,
+      "lines": ["19"],
+      "platformIds": ["1913", "1915", "1916", "1917", "2279", "2281"],
+      "departureRouteIds": ["19"]
+    },
+    {
+      "id": "4340",
+      "schematicId": "airport",
+      "name": "Tampa Airport",
+      "lat": 27.962434,
+      "lon": -82.535856,
+      "lines": ["30", "32"],
+      "platformIds": ["4340"],
+      "departureRouteIds": ["10", "30", "32"]
+    },
+    {
+      "id": "6693",
+      "schematicId": "aquarium",
+      "name": "The Florida Aquarium",
+      "lat": 27.945992,
+      "lon": -82.445597,
+      "lines": ["800"],
+      "platformIds": ["6693"],
+      "departureRouteIds": ["800"]
+    },
+    {
+      "id": "union-station",
+      "schematicId": "union-station",
+      "name": "Union Station",
+      "lat": 27.951675,
+      "lon": -82.450865,
+      "lines": ["400"],
+      "platformIds": ["403", "404", "546", "7808"],
+      "departureRouteIds": ["400"]
+    },
+    {
+      "id": "uatc",
+      "schematicId": "uatc",
+      "name": "University Area Transit Center",
+      "lat": 28.066524,
+      "lon": -82.42963,
+      "lines": ["1", "400", "6"],
+      "platformIds": ["6497", "938"],
+      "departureRouteIds": [
+        "1",
+        "12",
+        "275LX",
+        "33",
+        "400",
+        "42",
+        "44",
+        "45",
+        "48",
+        "5",
+        "576",
+        "6",
+        "9"
+      ]
+    },
+    {
+      "id": "university-tampa",
+      "schematicId": "university-tampa",
+      "name": "University of Tampa",
+      "lat": 27.945782,
+      "lon": -82.463567,
+      "lines": ["30"],
+      "platformIds": ["1839", "1841", "1842", "1897", "1898", "1899", "4959", "7684"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "6692",
+      "schematicId": "water-street",
+      "name": "Water Street",
+      "lat": 27.943419,
+      "lon": -82.448532,
+      "lines": ["800"],
+      "platformIds": ["6692"],
+      "departureRouteIds": ["800"]
+    },
+    {
+      "id": "westshore",
+      "schematicId": "westshore",
+      "name": "Westshore Plaza",
+      "lat": 27.948872,
+      "lon": -82.524091,
+      "lines": ["30"],
+      "platformIds": [
+        "1360",
+        "1370",
+        "1868",
+        "1869",
+        "1870",
+        "1871",
+        "4341",
+        "4880",
+        "5014",
+        "7335"
+      ],
+      "departureRouteIds": ["15", "30", "45"]
+    }
+  ]
+}
