@@ -3124,6 +3124,7 @@
     "lat": 40.750327,
     "lon": -73.994459
   },
+  "internalRouteNumbers": true,
   "modes": ["rail"],
   "proximity": {
     "radiusMeters": 1500,

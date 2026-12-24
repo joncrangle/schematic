@@ -3,13 +3,14 @@ vi.mock("~/agencies/agencyCatalog", async () => {
   return { agencyCatalog: testAgencyCatalog };
 });
 // @vitest-environment happy-dom
-import { describe, expect, it, afterEach, beforeEach, vi } from "vitest";
+import { describe, expect, it, afterEach, beforeEach, onTestFinished, vi } from "vitest";
 import { render, screen, cleanup, fireEvent, waitFor } from "@solidjs/testing-library";
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query";
 import { FavouritesTab } from "~/components/settings/FavouritesTab";
 import { UserPreferencesProvider, useUserPreferences } from "~/context/UserPreferencesContext";
 import { AgencySessionProvider } from "~/context/AgencySessionContext";
 import { createMockAgencySession } from "../helpers/mockAgencySession";
+import { getAgencyById } from "~/agencies/browserRegistry";
 
 /**
  * The catalog RPC is mocked so rejection semantics are observable in
@@ -130,6 +131,21 @@ describe("FavouritesTab Management Component", () => {
 
     expect(await screen.findByLabelText("Remove Route A from favourites")).toBeDefined();
     expect(screen.queryByText("16413")).toBeNull();
+  });
+
+  it("names a searched route by its long name where short names are only feed IDs", async () => {
+    const manifest = getAgencyById("sample")!.manifest as { internalRouteNumbers?: boolean };
+    manifest.internalRouteNumbers = true;
+    onTestFinished(() => void delete manifest.internalRouteNumbers);
+    fetchAllRoutesCatalog.mockResolvedValue([
+      { id: "36921", shortName: "36921", longName: "Empire Service", routeType: "rail" },
+    ]);
+    renderWithProviders(() => <FavouritesTab />);
+
+    await fireEvent.input(screen.getByRole("textbox"), { target: { value: "empire" } });
+
+    expect(await screen.findByLabelText("Add Empire Service to favourites")).toBeDefined();
+    expect(screen.queryByText(/36921/)).toBeNull();
   });
 
   it("renders a genuine error state when the route catalog rejects — never the empty message", async () => {

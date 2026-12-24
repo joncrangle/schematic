@@ -16,6 +16,7 @@ import {
   type SurfaceRouteType,
 } from "~/domain/surface/types";
 import { getAgencyById } from "~/agencies/browserRegistry";
+import { riderRouteNumber } from "~/domain/riderNames";
 import { contrastTextColorForLine } from "~/domain/lineColors";
 import { SearchInput } from "~/components/common/SearchInput";
 import { compareSearchRank } from "~/lib/searchRanking";
@@ -44,11 +45,13 @@ const [routeMetaCache, setRouteMetaCache] = createStore<Record<string, Record<st
 function RouteBadge(props: { readonly shortName: string; readonly routeType: SurfaceRouteType }) {
   const modeMeta = () => getSurfaceModeMeta(props.routeType);
   return (
-    <span
-      class={`flex h-4.5 min-w-4.5 px-1 items-center justify-center rounded-sm text-[10px] font-black shrink-0 ${modeMeta().badgeBg} ${modeMeta().badgeText}`}
-    >
-      {props.shortName}
-    </span>
+    <Show when={props.shortName}>
+      <span
+        class={`flex h-4.5 min-w-4.5 px-1 items-center justify-center rounded-sm text-[10px] font-black shrink-0 ${modeMeta().badgeBg} ${modeMeta().badgeText}`}
+      >
+        {props.shortName}
+      </span>
+    </Show>
   );
 }
 
@@ -115,6 +118,10 @@ function NetworkFavourites() {
     return map;
   });
 
+  const agencyManifest = () => getAgencyById(agencyId())?.manifest;
+  const routeNumber = (route: RouteMeta) => riderRouteNumber(agencyManifest(), route);
+  const routeText = (route: RouteMeta) => `${routeNumber(route)} ${route.longName}`.trim();
+
   const filteredRoutes = createMemo(() => {
     const query = searchQuery().trim().toLowerCase();
     if (!query || routesCatalogQuery.isError) return [];
@@ -126,26 +133,28 @@ function NetworkFavourites() {
       catalog.length > 0 ? catalog : Object.values(routeMetaCache[agencyId()] ?? {});
 
     const matches = sourceList.filter((r: RouteMeta) => {
-      const shortLower = r.shortName.toLowerCase();
+      const shortLower = routeNumber(r).toLowerCase();
       const longLower = r.longName.toLowerCase();
       const idLower = r.id.toLowerCase();
       return idLower === query || shortLower.includes(query) || longLower.includes(query);
     });
 
     matches.sort((a: RouteMeta, b: RouteMeta) => {
+      const aName = routeNumber(a) || a.longName;
+      const bName = routeNumber(b) || b.longName;
       const rank = compareSearchRank(
         query,
-        { exact: [a.shortName], prefix: [a.shortName] },
-        { exact: [b.shortName], prefix: [b.shortName] },
+        { exact: [aName], prefix: [aName] },
+        { exact: [bName], prefix: [bName] },
       );
       if (rank !== 0) return rank;
 
-      const aNum = parseInt(a.shortName, 10);
-      const bNum = parseInt(b.shortName, 10);
+      const aNum = parseInt(aName, 10);
+      const bNum = parseInt(bName, 10);
       if (!isNaN(aNum) && !isNaN(bNum)) return aNum - bNum;
       return locale() !== DEFAULT_UI_LOCALE
-        ? a.shortName.localeCompare(b.shortName, locale())
-        : a.shortName.localeCompare(b.shortName);
+        ? aName.localeCompare(bName, locale())
+        : aName.localeCompare(bName);
     });
 
     return matches;
@@ -202,14 +211,21 @@ function NetworkFavourites() {
     routesMap().get(routeId) || routeMetaCache[agencyId()]?.[routeId];
 
   // Favourites are saved by route ID, which riders may never have seen.
-  const getShortName = (routeId: string) => getRouteMeta(routeId)?.shortName || routeId;
+  const getShortName = (routeId: string) => {
+    const meta = getRouteMeta(routeId);
+    if (meta) return routeNumber(meta);
+    // Unloaded metadata must not surface an ID riders never see.
+    return agencyManifest()?.internalRouteNumbers ? "" : routeId;
+  };
 
   const getRouteLabel = (routeId: string) => {
     const meta = getRouteMeta(routeId);
     if (meta?.longName) {
-      return t("{{route}} {{name}}", { route: meta.shortName, name: meta.longName });
+      const route = routeNumber(meta);
+      return route ? t("{{route}} {{name}}", { route, name: meta.longName }) : meta.longName;
     }
-    return t("Route {{id}}", { id: getShortName(routeId) });
+    const id = getShortName(routeId);
+    return id ? t("Route {{id}}", { id }) : "…";
   };
 
   const getRouteType = (routeId: string): SurfaceRouteType => {
@@ -474,10 +490,8 @@ function NetworkFavourites() {
                         }`}
                       >
                         <div class="flex items-center gap-2 min-w-0">
-                          <RouteBadge shortName={route.shortName} routeType={type()} />
-                          <span class="font-medium truncate">
-                            {route.shortName} {route.longName}
-                          </span>
+                          <RouteBadge shortName={routeNumber(route)} routeType={type()} />
+                          <span class="font-medium truncate">{routeText(route)}</span>
                         </div>
 
                         <button
@@ -486,10 +500,10 @@ function NetworkFavourites() {
                           aria-label={
                             isSelected()
                               ? t("Remove {{name}} from favourites", {
-                                  name: `${route.shortName} ${route.longName}`,
+                                  name: routeText(route),
                                 })
                               : t("Add {{name}} to favourites", {
-                                  name: `${route.shortName} ${route.longName}`,
+                                  name: routeText(route),
                                 })
                           }
                           class={`flex h-6 px-2 cursor-pointer items-center justify-center gap-1 rounded text-xs font-semibold transition-colors shrink-0 ${
