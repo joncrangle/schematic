@@ -1,0 +1,768 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1280,
+  "lines": [
+    {
+      "id": "51",
+      "name": "Line 51",
+      "color": "#D62028",
+      "points": [
+        {
+          "x": 520,
+          "y": 140
+        },
+        {
+          "x": 600,
+          "y": 220
+        },
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "name": "Line 61",
+      "color": "#1565C0",
+      "points": [
+        {
+          "x": 520,
+          "y": 140
+        },
+        {
+          "x": 640,
+          "y": 140
+        },
+        {
+          "x": 720,
+          "y": 220
+        },
+        {
+          "x": 720,
+          "y": 480
+        },
+        {
+          "x": 720,
+          "y": 940
+        },
+        {
+          "x": 720,
+          "y": 1000
+        },
+        {
+          "x": 600,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "name": "Line 46",
+      "color": "#2E7D32",
+      "points": [
+        {
+          "x": 600,
+          "y": 1120
+        },
+        {
+          "x": 720,
+          "y": 1000
+        },
+        {
+          "x": 720,
+          "y": 940
+        },
+        {
+          "x": 960,
+          "y": 940
+        },
+        {
+          "x": 1060,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "93",
+      "name": "Line 93",
+      "color": "#6A1B9A",
+      "points": [
+        {
+          "x": 600,
+          "y": 1120
+        },
+        {
+          "x": 680,
+          "y": 1040
+        },
+        {
+          "x": 1060,
+          "y": 1040
+        },
+        {
+          "x": 1000,
+          "y": 980
+        },
+        {
+          "x": 1000,
+          "y": 260
+        },
+        {
+          "x": 1060,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "121",
+      "name": "Line 121",
+      "color": "#00838F",
+      "points": [
+        {
+          "x": 600,
+          "y": 1120
+        },
+        {
+          "x": 640,
+          "y": 1160
+        },
+        {
+          "x": 860,
+          "y": 1160
+        },
+        {
+          "x": 940,
+          "y": 1160
+        },
+        {
+          "x": 1060,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "173",
+      "name": "Line 173",
+      "color": "#E65100",
+      "points": [
+        {
+          "x": 600,
+          "y": 1120
+        },
+        {
+          "x": 720,
+          "y": 1000
+        },
+        {
+          "x": 720,
+          "y": 860
+        },
+        {
+          "x": 860,
+          "y": 860
+        },
+        {
+          "x": 1180,
+          "y": 860
+        },
+        {
+          "x": 1180,
+          "y": 600
+        },
+        {
+          "x": 1180,
+          "y": 360
+        },
+        {
+          "x": 1180,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "192",
+      "name": "Line 192",
+      "color": "#795548",
+      "points": [
+        {
+          "x": 600,
+          "y": 1120
+        },
+        {
+          "x": 440,
+          "y": 960
+        },
+        {
+          "x": 440,
+          "y": 480
+        },
+        {
+          "x": 440,
+          "y": 360
+        },
+        {
+          "x": 1180,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Line 4",
+      "color": "#C2185B",
+      "points": [
+        {
+          "x": 440,
+          "y": 480
+        },
+        {
+          "x": 300,
+          "y": 620
+        },
+        {
+          "x": 260,
+          "y": 620
+        },
+        {
+          "x": 100,
+          "y": 620
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "artesia-station",
+      "name": "Artesia Station",
+      "x": 520,
+      "y": 140,
+      "lines": ["51", "61"],
+      "label": {
+        "x": 494,
+        "y": 145,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "atlantic-del-amo",
+      "name": "Atlantic & Del Amo",
+      "x": 720,
+      "y": 480,
+      "lines": ["61"],
+      "label": {
+        "x": 746,
+        "y": 485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wardlow",
+      "name": "Long Beach Blvd & Wardlow",
+      "x": 600,
+      "y": 620,
+      "lines": ["51"],
+      "label": {
+        "x": 574,
+        "y": 625,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "atlantic-anaheim",
+      "name": "Atlantic & Anaheim",
+      "x": 720,
+      "y": 940,
+      "lines": ["61", "46"],
+      "label": {
+        "x": 720,
+        "y": 912,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downtown-long-beach",
+      "name": "Downtown Long Beach",
+      "x": 600,
+      "y": 1120,
+      "lines": ["51", "61", "46", "93", "121", "173", "192"],
+      "label": {
+        "x": 574,
+        "y": 1125,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "7th-channel",
+      "name": "7th & Channel",
+      "x": 1060,
+      "y": 1040,
+      "lines": ["46", "93", "121"],
+      "label": {
+        "x": 1086,
+        "y": 1045,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "belmont-shore",
+      "name": "Belmont Shore",
+      "x": 860,
+      "y": 1160,
+      "lines": ["121"],
+      "label": {
+        "x": 860,
+        "y": 1200,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alondra-woodruff",
+      "name": "Alondra & Woodruff",
+      "x": 1060,
+      "y": 200,
+      "lines": ["93"],
+      "label": {
+        "x": 1034,
+        "y": 205,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pch-orange",
+      "name": "PCH & Orange",
+      "x": 860,
+      "y": 860,
+      "lines": ["173"],
+      "label": {
+        "x": 860,
+        "y": 832,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lb-towne-center",
+      "name": "LB Towne Center",
+      "x": 1180,
+      "y": 600,
+      "lines": ["173"],
+      "label": {
+        "x": 1206,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cerritos-center",
+      "name": "Los Cerritos Center",
+      "x": 1180,
+      "y": 360,
+      "lines": ["173", "192"],
+      "label": {
+        "x": 1206,
+        "y": 365,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "norwalk-station",
+      "name": "Norwalk Station",
+      "x": 1180,
+      "y": 140,
+      "lines": ["173"],
+      "label": {
+        "x": 1206,
+        "y": 145,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "del-amo-station",
+      "name": "Del Amo Station",
+      "x": 440,
+      "y": 480,
+      "lines": ["192", "4"],
+      "label": {
+        "x": 414,
+        "y": 485,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "carson-avalon",
+      "name": "Carson & Avalon",
+      "x": 260,
+      "y": 620,
+      "lines": ["4"],
+      "label": {
+        "x": 260,
+        "y": 592,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "harbor-ucla",
+      "name": "Harbor-UCLA",
+      "x": 100,
+      "y": 620,
+      "lines": ["4"],
+      "label": {
+        "x": 100,
+        "y": 660,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "51": ["artesia-station", "wardlow", "downtown-long-beach"],
+    "61": ["artesia-station", "atlantic-del-amo", "atlantic-anaheim", "downtown-long-beach"],
+    "46": ["downtown-long-beach", "atlantic-anaheim", "7th-channel"],
+    "93": ["downtown-long-beach", "7th-channel", "alondra-woodruff"],
+    "121": ["downtown-long-beach", "belmont-shore", "7th-channel"],
+    "173": [
+      "downtown-long-beach",
+      "pch-orange",
+      "lb-towne-center",
+      "cerritos-center",
+      "norwalk-station"
+    ],
+    "192": ["downtown-long-beach", "del-amo-station", "cerritos-center"],
+    "4": ["del-amo-station", "carson-avalon", "harbor-ucla"]
+  },
+  "stationAliases": {
+    "id:4135": "artesia-station",
+    "id:4136": "artesia-station",
+    "id:0745": "atlantic-del-amo",
+    "id:0780": "atlantic-del-amo",
+    "id:1552": "atlantic-del-amo",
+    "id:1593": "atlantic-del-amo",
+    "id:0558": "wardlow",
+    "id:0606": "wardlow",
+    "id:2450": "wardlow",
+    "id:2510": "wardlow",
+    "id:0351": "atlantic-anaheim",
+    "id:0464": "atlantic-anaheim",
+    "id:0465": "atlantic-anaheim",
+    "id:0513": "atlantic-anaheim",
+    "id:0719": "atlantic-anaheim",
+    "id:2448": "downtown-long-beach",
+    "id:4002": "downtown-long-beach",
+    "id:4003": "downtown-long-beach",
+    "id:4008": "downtown-long-beach",
+    "id:4011": "downtown-long-beach",
+    "id:4012": "downtown-long-beach",
+    "id:4004": "downtown-long-beach",
+    "id:4009": "downtown-long-beach",
+    "id:0374": "downtown-long-beach",
+    "id:4068": "downtown-long-beach",
+    "id:0520": "7th-channel",
+    "id:1469": "7th-channel",
+    "id:4073": "7th-channel",
+    "id:1464": "belmont-shore",
+    "id:1474": "belmont-shore",
+    "id:1196": "alondra-woodruff",
+    "id:3062": "alondra-woodruff",
+    "id:4146": "alondra-woodruff",
+    "id:0814": "pch-orange",
+    "id:0904": "pch-orange",
+    "id:1667": "pch-orange",
+    "id:1693": "pch-orange",
+    "id:1972": "lb-towne-center",
+    "id:2032": "lb-towne-center",
+    "id:1272": "lb-towne-center",
+    "id:1799": "lb-towne-center",
+    "id:1634": "cerritos-center",
+    "id:1912": "cerritos-center",
+    "id:1996": "cerritos-center",
+    "id:4113": "norwalk-station",
+    "id:4129": "del-amo-station",
+    "id:4130": "del-amo-station",
+    "id:4131": "del-amo-station",
+    "id:4132": "del-amo-station",
+    "id:1500": "carson-avalon",
+    "id:2047": "carson-avalon",
+    "id:2048": "carson-avalon",
+    "id:2062": "harbor-ucla",
+    "id:2071": "harbor-ucla"
+  },
+  "badges": [
+    {
+      "line": "51",
+      "num": "51",
+      "x": 566,
+      "y": 400,
+      "color": "#D62028",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "61",
+      "num": "61",
+      "x": 754,
+      "y": 420,
+      "color": "#1565C0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "46",
+      "num": "46",
+      "x": 840,
+      "y": 908,
+      "color": "#2E7D32",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "93",
+      "num": "93",
+      "x": 966,
+      "y": 520,
+      "color": "#6A1B9A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "121",
+      "num": "121",
+      "x": 760,
+      "y": 1194,
+      "color": "#00838F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "173",
+      "num": "173",
+      "x": 1214,
+      "y": 760,
+      "color": "#E65100",
+      "textColor": "#000000"
+    },
+    {
+      "line": "192",
+      "num": "192",
+      "x": 880,
+      "y": 326,
+      "color": "#795548",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 404,
+      "y": 556,
+      "color": "#C2185B",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 0,
+      "maxY": 1280
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.29,
+    "refLonEast": -118.1,
+    "refXWest": 100,
+    "refXEast": 1180,
+    "refLatNorth": 33.9127,
+    "refLatSouth": 33.768,
+    "refYNorth": 140,
+    "refYSouth": 1120
+  },
+  "stationIndex": [
+    {
+      "id": "7th-channel",
+      "schematicId": "7th-channel",
+      "name": "7th & Channel",
+      "lat": 33.775156,
+      "lon": -118.118211,
+      "lines": ["121", "46", "93"],
+      "platformIds": ["0520", "1469", "4073"],
+      "departureRouteIds": ["121", "171", "175", "41", "46", "91", "92", "93", "94"]
+    },
+    {
+      "id": "alondra-woodruff",
+      "schematicId": "alondra-woodruff",
+      "name": "Alondra & Woodruff",
+      "lat": 33.889297,
+      "lon": -118.117038,
+      "lines": ["93"],
+      "platformIds": ["1196", "3062", "4146"],
+      "departureRouteIds": ["91", "92", "93"]
+    },
+    {
+      "id": "artesia-station",
+      "schematicId": "artesia-station",
+      "name": "Artesia Station",
+      "lat": 33.875786,
+      "lon": -118.222748,
+      "lines": ["51", "61"],
+      "platformIds": ["4135", "4136"],
+      "departureRouteIds": ["141", "51", "61"]
+    },
+    {
+      "id": "atlantic-anaheim",
+      "schematicId": "atlantic-anaheim",
+      "name": "Atlantic & Anaheim",
+      "lat": 33.782262,
+      "lon": -118.185147,
+      "lines": ["46", "61"],
+      "platformIds": ["0351", "0464", "0465", "0513", "0719"],
+      "departureRouteIds": ["41", "46", "61", "71"]
+    },
+    {
+      "id": "atlantic-del-amo",
+      "schematicId": "atlantic-del-amo",
+      "name": "Atlantic & Del Amo",
+      "lat": 33.845623,
+      "lon": -118.184807,
+      "lines": ["61"],
+      "platformIds": ["0745", "0780", "1552", "1593"],
+      "departureRouteIds": ["191", "61"]
+    },
+    {
+      "id": "belmont-shore",
+      "schematicId": "belmont-shore",
+      "name": "Belmont Shore",
+      "lat": 33.761605,
+      "lon": -118.141333,
+      "lines": ["121"],
+      "platformIds": ["1464", "1474"],
+      "departureRouteIds": ["121", "131"]
+    },
+    {
+      "id": "carson-avalon",
+      "schematicId": "carson-avalon",
+      "name": "Carson & Avalon",
+      "lat": 33.831357,
+      "lon": -118.263802,
+      "lines": ["4"],
+      "platformIds": ["1500", "2047", "2048"],
+      "departureRouteIds": ["2", "4"]
+    },
+    {
+      "id": "del-amo-station",
+      "schematicId": "del-amo-station",
+      "name": "Del Amo Station",
+      "lat": 33.848423,
+      "lon": -118.211367,
+      "lines": ["192", "4"],
+      "platformIds": ["4129", "4130", "4131", "4132"],
+      "departureRouteIds": ["1", "191", "192", "4"]
+    },
+    {
+      "id": "downtown-long-beach",
+      "schematicId": "downtown-long-beach",
+      "name": "Downtown Long Beach",
+      "lat": 33.767883,
+      "lon": -118.189291,
+      "lines": ["121", "173", "192", "46", "51", "61", "93"],
+      "platformIds": [
+        "0374",
+        "2448",
+        "4002",
+        "4003",
+        "4004",
+        "4008",
+        "4009",
+        "4011",
+        "4012",
+        "4068"
+      ],
+      "departureRouteIds": [
+        "111",
+        "112",
+        "121",
+        "151",
+        "172",
+        "173",
+        "174",
+        "181",
+        "182",
+        "191",
+        "192",
+        "21",
+        "22",
+        "37",
+        "46",
+        "51",
+        "61",
+        "71",
+        "91",
+        "92",
+        "93",
+        "94"
+      ]
+    },
+    {
+      "id": "harbor-ucla",
+      "schematicId": "harbor-ucla",
+      "name": "Harbor-UCLA",
+      "lat": 33.83155,
+      "lon": -118.290045,
+      "lines": ["4"],
+      "platformIds": ["2062", "2071"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "lb-towne-center",
+      "schematicId": "lb-towne-center",
+      "name": "LB Towne Center",
+      "lat": 33.83159,
+      "lon": -118.088352,
+      "lines": ["173"],
+      "platformIds": ["1272", "1799", "1972", "2032"],
+      "departureRouteIds": ["101", "173"]
+    },
+    {
+      "id": "wardlow",
+      "schematicId": "wardlow",
+      "name": "Long Beach Blvd & Wardlow",
+      "lat": 33.819279,
+      "lon": -118.189199,
+      "lines": ["51"],
+      "platformIds": ["0558", "0606", "2450", "2510"],
+      "departureRouteIds": ["131", "51"]
+    },
+    {
+      "id": "cerritos-center",
+      "schematicId": "cerritos-center",
+      "name": "Los Cerritos Center",
+      "lat": 33.865552,
+      "lon": -118.09439,
+      "lines": ["173", "192"],
+      "platformIds": ["1634", "1912", "1996"],
+      "departureRouteIds": ["141", "172", "173", "192"]
+    },
+    {
+      "id": "4113",
+      "schematicId": "norwalk-station",
+      "name": "Norwalk Station",
+      "lat": 33.912703,
+      "lon": -118.103845,
+      "lines": ["173"],
+      "platformIds": ["4113"],
+      "departureRouteIds": ["172", "173"]
+    },
+    {
+      "id": "pch-orange",
+      "schematicId": "pch-orange",
+      "name": "PCH & Orange",
+      "lat": 33.790107,
+      "lon": -118.176225,
+      "lines": ["173"],
+      "platformIds": ["0814", "0904", "1667", "1693"],
+      "departureRouteIds": ["171", "172", "173", "174", "175", "71"]
+    }
+  ]
+}
