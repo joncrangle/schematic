@@ -686,7 +686,11 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
       return route ? routeBoard(route) : { ETAs: {} };
     };
     const card = async (board: unknown, drawing = twoRoutes) => {
-      const { provider, fetch, boardRequests } = setup(board, { readPatternBoards: true }, drawing);
+      const { provider, fetch, boardRequests } = setup(
+        board,
+        { readPatternBoards: true },
+        drawing,
+      );
       const source = provider.createStationsSource!({ fetch, now: () => now });
       const [station] = await Effect.runPromise(source.fetchByIds({ stationIds: ["loop-depot"] }));
       const asked = boardRequests()
