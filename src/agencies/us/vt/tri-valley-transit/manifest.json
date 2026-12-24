@@ -90,6 +90,7 @@
     {
       "type": "web",
       "parser": "notice-blocks",
+      "requestTimeoutMs": 8000,
       "url": "https://www.trivalleytransit.org/rider-alerts/",
       "coverage": "partial",
       "partialOnFailure": true,
