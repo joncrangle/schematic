@@ -4203,6 +4203,17 @@
       },
       "tripBuckets": 1
     },
+    "sf-bay-ferry": {
+      "sourceHash": "bd353235254abac0f4e0fd2ab96eee5f4295873ce15e8a0ebb7ce0347d6ea923",
+      "generation": "8d59dba8e205317adbd944a121fe0655c718795ff12119541a4e3688b8a33199",
+      "trips": {
+        "0": {
+          "hash": "9daeac59e79a4e50010b9c1278286619a378e07300080fa32f82b5e11a068739",
+          "bytes": 11717
+        }
+      },
+      "tripBuckets": 1
+    },
     "shenango-valley-shuttle": {
       "sourceHash": "1ce2534759e00b2ab84f90a0685d9675123ecf4dc43e91d926e7723d1d829a20",
       "generation": "1d457f1e5c4efd1fd9b52cf0f92d3fa6fa042ff5cc2f50664a7f2d694f5bca08",

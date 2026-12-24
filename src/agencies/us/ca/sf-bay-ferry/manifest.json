@@ -1,0 +1,278 @@
+{
+  "id": "sf-bay-ferry",
+  "name": "San Francisco Bay Ferry",
+  "shortName": "SF Bay Ferry",
+  "serviceArea": "San Francisco Bay Area",
+  "brandColor": "#004576",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.793906,
+      "maxLat": 37.796306,
+      "minLon": -122.393112,
+      "maxLon": -122.390112
+    },
+    {
+      "minLat": 37.79319,
+      "maxLat": 37.79559,
+      "minLon": -122.39243,
+      "maxLon": -122.38943
+    },
+    {
+      "minLat": 37.79356,
+      "maxLat": 37.79596,
+      "minLon": -122.39275,
+      "maxLon": -122.38975
+    },
+    {
+      "minLat": 37.661476,
+      "maxLat": 37.663876,
+      "minLon": -122.378745,
+      "maxLon": -122.375745
+    },
+    {
+      "minLat": 37.7354,
+      "maxLat": 37.7378,
+      "minLon": -122.25842,
+      "maxLon": -122.25542
+    },
+    {
+      "minLat": 37.77597,
+      "maxLat": 37.77837,
+      "minLon": -122.29982,
+      "maxLon": -122.29682
+    },
+    {
+      "minLat": 37.78956,
+      "maxLat": 37.79196,
+      "minLon": -122.29548,
+      "maxLon": -122.29248
+    },
+    {
+      "minLat": 37.79389,
+      "maxLat": 37.79629,
+      "minLon": -122.28126,
+      "maxLon": -122.27826
+    },
+    {
+      "minLat": 37.90831,
+      "maxLat": 37.91071,
+      "minLon": -122.36075,
+      "maxLon": -122.35775
+    },
+    {
+      "minLat": 38.09892,
+      "maxLat": 38.10132,
+      "minLon": -122.26413,
+      "maxLon": -122.26113
+    },
+    {
+      "minLat": 38.10007,
+      "maxLat": 38.10247,
+      "minLon": -122.27099,
+      "maxLon": -122.26799
+    },
+    {
+      "minLat": 37.79297,
+      "maxLat": 37.79537,
+      "minLon": -122.27923,
+      "maxLon": -122.27623
+    },
+    {
+      "minLat": 37.79075,
+      "maxLat": 37.79315,
+      "minLon": -122.27995,
+      "maxLon": -122.27695
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Downtown San Francisco Ferry Terminal",
+      "lat": 37.79476,
+      "lon": -122.39125
+    },
+    {
+      "name": "Oakland Ferry Terminal",
+      "lat": 37.79509,
+      "lon": -122.27976
+    },
+    {
+      "name": "Vallejo Ferry Terminal",
+      "lat": 38.10012,
+      "lon": -122.26263
+    },
+    {
+      "name": "Richmond Ferry Terminal",
+      "lat": 37.90951,
+      "lon": -122.35925
+    }
+  ],
+  "popularSurfaceRoutes": ["OA", "VJO", "RCH", "SEA", "HB", "SSF", "OAS"],
+  "modes": ["ferry"],
+  "stationService": {
+    "routeType": "ferry"
+  },
+  "attribution": {
+    "name": "San Francisco Bay Ferry and 511.org",
+    "url": "https://sfbayferry.com",
+    "license": "Schedule data published by San Francisco Bay Ferry under the Open Data Commons Attribution License 1.0. Live departures and service alerts: Data provided by 511.org.",
+    "licenseIsStatement": true,
+    "liveCredit": {
+      "text": "Data provided by 511.org",
+      "url": "http://www.511.org"
+    },
+    "translations": {
+      "fr": {
+        "name": "San Francisco Bay Ferry et 511.org",
+        "license": "Horaires publiés par San Francisco Bay Ferry sous la licence Open Data Commons Attribution 1.0. Départs en direct et avis de service : Data provided by 511.org."
+      }
+    }
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "San Francisco Bay Ferry GTFS",
+        "url": "https://gtfs.sfbayferry.com/gtfs.zip",
+        "cacheFileName": "sf-bay-ferry-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#004576",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "trip_updates",
+        "url": "https://api.511.org/transit/tripupdates?agency=SB",
+        "format": "protobuf",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "api_key",
+          "secretName": "FEED_511_API_KEY"
+        },
+        "tripDirectionSource": "static",
+        "sharedLastGood": true,
+        "pollIntervalSeconds": 180
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://api.511.org/transit/servicealerts?agency=SB",
+      "format": "protobuf",
+      "auth": {
+        "type": "query_param",
+        "parameterName": "api_key",
+        "secretName": "FEED_511_API_KEY"
+      },
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "publisherRouteIds": ["OA", "HB", "SEA", "SSF", "RCH", "VJO", "OAS"],
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "closureNames": ["ferry"],
+    "lineIds": ["OA", "HB", "SEA", "SSF", "RCH", "VJO", "OAS"],
+    "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\bno (ferry )?service\\b(?!\\s+(to|at|from|after|before)\\b)",
+            "\\bsuspen(d|ded|ds|sion)\\b",
+            "\\b(trips?|departures?|sailings?|ferry|ferries|service|routes?|runs?)\\b[^.]{0,60}\\bcancel(l?ed|lations?)\\b",
+            "\\bcancel(l?ed|lations?)\\b[^.]{0,60}\\b(trips?|departures?|sailings?|ferry|ferries|service|routes?|runs?)\\b",
+            "\\b(will not|won['’]?t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 510,
+        "match": {
+          "textPatterns": ["^rider feedback needed\\b", "^pedestrian access restricted\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
