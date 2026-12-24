@@ -35,6 +35,12 @@ const ROUTE_BOARD_BACKOFF_MS = 5 * 60_000;
 const ROUTE_BOARD_INTERVAL_SECONDS = 60;
 /** Distinct single-route boards one agency asks for in that time, however many cards want them. */
 const ROUTE_BOARD_BUDGET = 12;
+/** Stop-and-route boards one read asks a `readPatternBoards` feed for; the listing makes seven. */
+const PATTERN_BOARD_READ_MAX = 6;
+/** Uncached stop-and-route boards for one host in the burst window; the eighth is refused. */
+const PATTERN_BOARD_BURST = 6;
+/** Distinct stop-and-route boards one agency asks for in a minute. */
+const PATTERN_BOARD_BUDGET = 24;
 /** A route's row this close to a listed one repeats it under another trip id. */
 const SAME_CALL_SECONDS = 120;
 /** Which reads' rows are added after which: a later rank only fills what the earlier ones lack. */
@@ -124,6 +130,7 @@ function routeBoardCost(
   read: string,
   now: number,
   mayAsk: boolean,
+  limits = { burst: ROUTE_BOARD_BURST, budget: ROUTE_BOARD_BUDGET },
 ): "cached" | "new" | "over" {
   for (const [key, at] of Object.entries(ledger.sent))
     if (now - at >= ROUTE_BOARD_INTERVAL_SECONDS * 1000 || now < at) delete ledger.sent[key];
@@ -132,7 +139,7 @@ function routeBoardCost(
   const sent = Object.entries(ledger.sent);
   const burst = sent.filter(([, at]) => now - at < ROUTE_BOARD_BURST_MS).length;
   const ours = sent.filter(([other]) => other.startsWith(`${tenant}|`)).length;
-  if (!mayAsk || ours >= ROUTE_BOARD_BUDGET || burst >= ROUTE_BOARD_BURST) return "over";
+  if (!mayAsk || ours >= limits.budget || burst >= limits.burst) return "over";
   ledger.sent[key] = now;
   return "new";
 }
@@ -370,11 +377,29 @@ export async function fetchPassioBoardArrivals(
     chunks = cut(size);
   }
   const holdingWanted = chunks.filter(holdsWanted);
-  const read = (stops: string[], firstCalls: boolean, pattern?: string) => ({
+  /** A `primary` read is the card's board itself; a route board only adds to one. */
+  const read = (stops: string[], firstCalls: boolean, pattern?: string, primary = !pattern) => ({
     stops,
     firstCalls,
     pattern,
+    primary,
   });
+  // One stop and route a request, for every route that calls there.
+  const pairs = [...wanted].sort().map((stopId) => ({
+    stopId,
+    routeIds: [...(options.routesByStop?.get(stopId) ?? options.routeIds ?? [])]
+      .filter((routeId) => !options.routeIds?.size || options.routeIds.has(routeId))
+      .sort(),
+  }));
+  const patternPairs = pairs.flatMap(({ stopId, routeIds }) =>
+    routeIds.map((routeId) => ({ stopId, routeId })),
+  );
+  const readsPatterns =
+    feed.readPatternBoards === true &&
+    patternPairs.length > 0 &&
+    pairs.every(({ routeIds }) => routeIds.length > 0) &&
+    patternPairs.length <=
+      Math.min(PATTERN_BOARD_READ_MAX, Math.floor(options.maxSubrequests ?? 40) - 1);
   // A stack shows only beside its neighbour's row, which can sit in a chunk no card asked for.
   // Those chunks come last, so a refusal there cannot cost the cards their own board.
   const neighbours =
@@ -387,7 +412,7 @@ export async function fetchPassioBoardArrivals(
     neighbours.map((stops) => read(stops, false)),
   ];
   const reads = phases.flat();
-  const selected = reads.slice(0, Math.max(0, Math.floor(options.maxSubrequests ?? 40)));
+  let selected = reads.slice(0, Math.max(0, Math.floor(options.maxSubrequests ?? 40)));
   const interval = (feed.pollIntervalSeconds ?? 30) * 1000;
   const clock = options.now ?? Date.now;
   const callsByRead = new Map<(typeof reads)[number], BoardCall[]>();
@@ -398,12 +423,14 @@ export async function fetchPassioBoardArrivals(
     boardsRead = 0,
     incomplete = selected.length < reads.length,
     cause: unknown;
+  // Too many stops and routes for one read: the plain boards are read, which may omit departures.
+  if (feed.readPatternBoards && !readsPatterns && wanted.size > 0) incomplete = true;
   const refused = () => {
     const refusedAt = refusedBoards.get(feed);
     return refusedAt !== undefined && clock() >= refusedAt && clock() - refusedAt < interval;
   };
   const readBoard = async (selectedRead: (typeof reads)[number]) => {
-    const { stops, firstCalls, pattern } = selectedRead;
+    const { stops, firstCalls, pattern, primary } = selectedRead;
     const full: string[] = [];
     const calls: BoardCall[] = [];
     callsByRead.set(selectedRead, calls);
@@ -429,6 +456,7 @@ export async function fetchPassioBoardArrivals(
       if (pattern) {
         incomplete = true;
         routeFailed = true;
+        if (primary) cause = error;
         return full;
       }
       cause = error;
@@ -499,9 +527,9 @@ export async function fetchPassioBoardArrivals(
         }
       }
     }
-    if (malformed > 0 && !pattern) incomplete = true;
+    if (malformed > 0 && primary) incomplete = true;
     // A response with nothing legible for these stops is no read at all.
-    if (!pattern && (rows === 0 || malformed < rows)) {
+    if (primary && (rows === 0 || malformed < rows)) {
       reached++;
       if (!firstCalls) boardsRead++;
     }
@@ -602,11 +630,69 @@ export async function fetchPassioBoardArrivals(
     }
     return sent;
   };
+  /**
+   * Departures as the operator's own stop popup asks for them: one stop and route at a time. The
+   * plain board can leave a whole stop out.
+   */
+  const readPatternBoards = async (): Promise<(typeof reads)[number][] | undefined> => {
+    if (refused()) return undefined;
+    const host = new URL(feed.url).host;
+    const ledger = await loadRouteLedger(host);
+    const failedAt = ledger.refused[feed.userId];
+    if (
+      failedAt !== undefined &&
+      clock() >= failedAt &&
+      clock() - failedAt < ROUTE_BOARD_BACKOFF_MS
+    )
+      return undefined;
+    const pause = async () => {
+      ledger.refused[feed.userId] = clock();
+      await saveRouteLedger(host, ledger);
+    };
+    let listing: Awaited<ReturnType<typeof listedPatterns>>;
+    try {
+      listing = await listedPatterns(feed, options);
+    } catch {
+      await pause();
+      return undefined;
+    }
+    const sent: (typeof reads)[number][] = [];
+    for (const { stopId, routeId } of patternPairs) {
+      // Any pattern of a route filters its board to that route.
+      const pattern = listing.toPattern.get(routeId);
+      const next = pattern ? read([stopId], false, pattern, true) : undefined;
+      const cost =
+        next &&
+        routeBoardCost(ledger, feed.userId, JSON.stringify(next), clock(), true, {
+          burst: PATTERN_BOARD_BURST,
+          budget: PATTERN_BOARD_BUDGET,
+        });
+      // A board left unasked is a departure list this read lacks.
+      if (!next || cost === "over") {
+        incomplete = true;
+        continue;
+      }
+      if (cost === "new") await saveRouteLedger(host, ledger);
+      sent.push(next);
+      await readBoard(next);
+      if (routeFailed) {
+        incomplete = true;
+        await pause();
+        break;
+      }
+    }
+    return sent;
+  };
+  const patternReads = readsPatterns ? await readPatternBoards() : undefined;
+  if (patternReads) {
+    for (const phase of phases) phase.length = 0;
+    selected = [];
+  } else if (readsPatterns) incomplete = true;
   const concurrency = feed.stopsPerRequest ? SPLIT_BOARD_CONCURRENCY : 1;
   let routeReads: (typeof reads)[number][] = [];
   for (const [index, phase] of phases.entries()) {
     // Full boards are known once the cards' own reads are in; neighbours come after.
-    if (index === 2 && boardsRead > 0) routeReads = await readRouteBoards();
+    if (index === 2 && boardsRead > 0 && !patternReads) routeReads = await readRouteBoards();
     const queue = phase.filter((candidate) => selected.includes(candidate));
     // A refusal stops every read not yet sent.
     const work = async () => {
@@ -615,7 +701,7 @@ export async function fetchPassioBoardArrivals(
     await Promise.all(Array.from({ length: Math.min(concurrency, queue.length) }, work));
   }
   // Reads can finish in any order; the rows keep the order they were asked in.
-  const calls = [...selected, ...routeReads].flatMap(
+  const calls = [...selected, ...(patternReads ?? []), ...routeReads].flatMap(
     (selectedRead) => callsByRead.get(selectedRead) ?? [],
   );
   if (holdingWanted.length > 0 && boardsRead === 0)
