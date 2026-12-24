@@ -1700,6 +1700,22 @@ export const RealtimeFeedConfigSchema = Schema.Union([
       }),
     ),
     /**
+     * Trips the feed lists with no route under IDs the timetable lacks, told by where they
+     * call. A trip whose listed calls are exactly a pattern's last ones, the next within
+     * `withinMinutes`, runs on that route to `endStopId`. Read by station boards only.
+     */
+    unlistedTripPatterns: Schema.optional(
+      Schema.NonEmptyArray(
+        Schema.Struct({
+          stopIds: Schema.NonEmptyArray(Schema.String),
+          routeId: Schema.String,
+          directionId: Schema.Literals([0, 1]),
+          endStopId: Schema.String,
+          withinMinutes: Schema.Number.check(Schema.isInt(), Schema.isGreaterThan(0)),
+        }),
+      ),
+    ),
+    /**
      * For a feed that under-reports small delays: a call past its predicted time stays listed
      * until a vehicle position clears the stop, or this long without one. Opt-in.
      */

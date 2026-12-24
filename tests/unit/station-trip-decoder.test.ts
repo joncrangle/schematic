@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { decodeStationTripUpdates } from "~/infrastructure/realtime/stationTripDecoder";
-import { encodeFeed, encodeSubwayTripUpdateEntity } from "../helpers/gtfs-rt-binary";
+import {
+  concatBuffers,
+  encodeFeed,
+  encodeMessage,
+  encodeString,
+  encodeSubwayTripUpdateEntity,
+  encodeVarintField,
+} from "../helpers/gtfs-rt-binary";
 
 describe("station trip decoder", () => {
   it("filters decoded stop updates to the declared station platform ids", () => {
@@ -54,10 +61,55 @@ describe("station trip decoder", () => {
   });
 });
 
+describe("trips the timetable lacks", () => {
+  const now = 1_700_000_000;
+  const pattern = {
+    stopIds: ["TERMINUS", "MIDDLE"],
+    routeId: "1",
+    directionId: 1,
+    endStopId: "TRANSFER",
+    withinMinutes: 30,
+  };
+  const placedCalls = (stops: readonly string[], minutes: number) => {
+    const calls = stops.map((stopId, index) =>
+      encodeMessage(
+        2,
+        concatBuffers(
+          encodeMessage(3, encodeVarintField(2, now + (minutes + index * 5) * 60)),
+          encodeString(4, stopId),
+        ),
+      ),
+    );
+    const update = concatBuffers(encodeMessage(1, encodeString(1, "687")), ...calls);
+    const entity = concatBuffers(encodeString(1, "687"), encodeMessage(3, update));
+    const bytes = encodeFeed(now, [encodeMessage(2, entity)]);
+    return decodeStationTripUpdates(bytes, undefined, undefined, {
+      dropUndelayedTrips: true,
+      unlistedTripPatterns: [pattern],
+      readAt: now * 1000,
+    }).map((call) => [call.stopId, call.routeId, call.directionId, call.addedTripEnd?.stopId]);
+  };
+
+  it("places a trip whose calls are the pattern's last ones", () => {
+    expect(placedCalls(["TERMINUS", "MIDDLE"], 10)).toEqual([
+      ["TERMINUS", "1", 1, "TRANSFER"],
+      ["MIDDLE", "1", 1, "TRANSFER"],
+    ]);
+    expect(placedCalls(["MIDDLE"], 10)).toEqual([["MIDDLE", "1", 1, "TRANSFER"]]);
+  });
+
+  it.each([
+    { why: "calls only where trains also arrive", stops: ["TERMINUS"], minutes: 10 },
+    { why: "runs the other way", stops: ["MIDDLE", "TERMINUS"], minutes: 10 },
+    { why: "goes on to a stop outside it", stops: ["MIDDLE", "BEYOND"], minutes: 10 },
+    { why: "leaves later than declared", stops: ["TERMINUS", "MIDDLE"], minutes: 31 },
+  ])("leaves a trip unplaced that $why", ({ stops, minutes }) => {
+    expect(placedCalls(stops, minutes)).toEqual([]);
+  });
+});
+
 describe("duplicate trip cancellations", () => {
   it("a cancellation removes repeated predictions in either entity order: false", async () => {
-    const { concatBuffers, encodeMessage, encodeString, encodeVarintField } =
-      await import("../helpers/gtfs-rt-binary");
     const { decodeGtfsRealtimeSync } =
       await import("~/infrastructure/realtime/gtfsRealtimeDecoder");
     const scheduled = encodeSubwayTripUpdateEntity({

@@ -47,9 +47,17 @@ export interface PredictionIdentityOptions {
   /** Trips kept while still at their first stop: every one, or those whose update names a vehicle. */
   readonly unstartedTripIds?: ReadonlySet<string> | "all";
   readonly undelayedOrigins?: UndelayedOrigins;
+  readonly unlistedTripPatterns?: readonly UnlistedTripPattern[];
 }
 interface UndelayedOrigins {
   readonly stopIds: readonly string[];
+  readonly withinMinutes: number;
+}
+interface UnlistedTripPattern {
+  readonly stopIds: readonly string[];
+  readonly routeId: string;
+  readonly directionId: number;
+  readonly endStopId: string;
   readonly withinMinutes: number;
 }
 /** Producers round an echoed timetable time, so exact equality would miss some. */
@@ -235,6 +243,24 @@ function startsSoon(
     leaves <= readAt + undelayedOrigins.withinMinutes * 60_000 &&
     undelayedOrigins.stopIds.includes(origin.stopId)
   );
+}
+/**
+ * The declared pattern whose last calls are exactly this trip's, once the trip is about to run.
+ * A trip that lists any other call stays unplaced, since a wrong line is worse than none.
+ */
+export function placeUnlistedTrip(
+  stops: readonly ReturnType<typeof readLiveStopUpdate>[],
+  { unlistedTripPatterns, readAt }: PredictionIdentityOptions,
+): UnlistedTripPattern | undefined {
+  const next = stops[0] && absoluteEvent(stops[0])?.predictedTime;
+  if (!unlistedTripPatterns || readAt === undefined || next === undefined) return undefined;
+  const matches = unlistedTripPatterns.filter(
+    ({ stopIds, withinMinutes }) =>
+      next <= readAt + withinMinutes * 60_000 &&
+      stops.length <= stopIds.length &&
+      stops.every(({ stopId }, index) => stopId === stopIds.at(index - stops.length)),
+  );
+  return matches.length === 1 ? matches[0] : undefined;
 }
 /** Judged over the whole update, so no board loses a call of a kept trip and skips the next bus. */
 export function isScheduleOnlyTrip(
@@ -489,6 +515,7 @@ export function prepareScheduledPredictions(
       unstartedTripIds,
       readAt: options.readAt,
       scheduleEchoLateSeconds: options.scheduleEchoLateSeconds,
+      unlistedTripPatterns: options.unlistedTripPatterns,
       coversServiceDate: options.dropOutsideScheduleDates
         ? options.getScheduledStopTimes?.coversServiceDate
         : undefined,
