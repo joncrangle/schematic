@@ -5077,7 +5077,7 @@
     ]
   },
   {
-    "id": "amtrak-marc-ride-on-wmata-rail-rockvilleamtrak",
+    "id": "amtrak-marc-ride-on-rockvilleamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -5119,28 +5119,17 @@
           "8214",
           "8216"
         ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Rockville",
-        "stationId": "rockville"
       }
     ],
     "badgeOffsets": {
       "ride-on": {
-        "dx": -79,
-        "dy": 28,
+        "dx": -60,
+        "dy": 44,
         "layout": "vertical"
       },
       "marc": {
-        "dx": 73,
-        "dy": -36,
-        "layout": "vertical"
-      },
-      "wmata-rail": {
-        "dx": -65,
-        "dy": 28,
-        "layout": "vertical"
+        "dx": -65.05,
+        "dy": 28
       }
     }
   },
