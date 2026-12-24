@@ -31,6 +31,7 @@ export interface AgencyRuntimeContext {
   readonly getTripTerminals?: TripTerminalLookup;
   readonly getRouteTerminals?: import("~/domain/surface/boarding").RouteTerminalLookup;
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
+  readonly getBlockRuns?: import("~/domain/surface/boarding").BlockRunLookup;
   readonly getDirectionsForTrips?: TripDirectionLookup;
   readonly warmTripFacts?: import("~/domain/surface/boarding").TripFactsWarmer;
   readonly alertConditionalCache?: Cache;
@@ -161,6 +162,7 @@ export function createAgencyRuntime(
     }
     realtime = provider.createRealtimeSource!({
       getTripsByBlockStart: context.getTripsByBlockStart,
+      getBlockRuns: context.getBlockRuns,
       getScheduledStopTimes: context.getScheduledStopTimes,
       getSourceAgencyScope: context.getSourceAgencyScope,
       getRoutesForTrips: context.getRoutesForTrips,
@@ -185,6 +187,7 @@ export function createAgencyRuntime(
       sharedStationReads: context.sharedStationReads,
       getRouteNames: context.getRouteNames,
       getTripsByBlockStart: context.getTripsByBlockStart,
+      getBlockRuns: context.getBlockRuns,
       getScheduledStopTimes: context.getScheduledStopTimes,
       getSourceAgencyScope: context.getSourceAgencyScope,
       getRoutesForTrips: context.getRoutesForTrips,

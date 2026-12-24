@@ -75,6 +75,7 @@ export interface GenericGtfsRealtimeSourceOptions {
   readonly getRoutesForTrips?: TripRouteLookup;
   readonly getTripTerminals?: import("~/domain/surface/boarding").TripTerminalLookup;
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
+  readonly getBlockRuns?: import("~/domain/surface/boarding").BlockRunLookup;
   readonly agencyId: string;
   readonly feeds: readonly RealtimeFeedConfig[];
   readonly fetch: typeof fetch;
@@ -359,6 +360,7 @@ export function createGenericGtfsRealtimeSource(
           ...opts,
           now,
           routeIds: expandRouteFilter(options?.routeIds, opts.routeLineMap),
+          stopIds: options?.stopIds,
         }).pipe(
           Effect.bind("tracked", () =>
             trackedTrips && dropsScheduleOnlyPredictions(feed)

@@ -26,6 +26,8 @@ export interface GtfsProjectionConfig {
   readonly vehicleOnlyRoutes?: StaticTopologySource["vehicleOnlyRoutes"];
   /** Index trips by block and first departure for a realtime feed that joins on them. */
   readonly tripBlocks?: boolean;
+  /** Also file each block entry's first stop, for a feed that joins lone calls to it. */
+  readonly tripBlockNext?: boolean;
 }
 
 /** Shared projection policy for runtime refreshes and manual seeds. */
@@ -94,6 +96,9 @@ export function deriveGtfsProjectionConfig(
         (feed.kind === "bustime" && "tripJoin" in feed),
     )
       ? { tripBlocks: true }
+      : {}),
+    ...(realtimeFeeds.some((feed) => feed.kind === "trip_updates" && feed.loneCallJoin)
+      ? { tripBlocks: true, tripBlockNext: true }
       : {}),
   } satisfies GtfsProjectionConfig;
 }
