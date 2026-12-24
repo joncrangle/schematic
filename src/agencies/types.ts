@@ -1543,6 +1543,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     format: Schema.Literal("html"),
     /** Zone of the page's times. */
     timeZone: TimeZoneSchema,
+    /** `bus-listing` for pages that list tracked buses without naming their trips. */
+    layout: Schema.optional(Schema.Literal("bus-listing")),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
