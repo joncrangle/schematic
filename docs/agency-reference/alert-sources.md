@@ -2301,16 +2301,16 @@ inside a longer period. A row that can't be read leaves the read partial, a list
 with no readable row fails, and an empty list is quiet. The daemon has the same
 parser.
 
-## OpenTripPlanner subway alerts
+## OpenTripPlanner alerts
 
-The `opentripplanner-subway-alerts` JSON parser reads an OpenTripPlanner GraphQL
-`alerts` query, posted with `method: "POST"` and a `body` holding the `query`. It
-is for a subway operator whose planner also carries its buses. A row is dropped
-only when every entity positively names another mode: a route, pattern, trip or
-route type of a known non-subway mode, or a single non-subway stop. A station's
-`vehicleMode` comes from all its bays and never drops a row. A subway route
-covers its line and stops alone stay on those stops. Anything else, such as an
-agency or an unknown entity or no entity, is network-wide.
+The `opentripplanner-subway-alerts` and `opentripplanner-bus-alerts` JSON parsers
+read an OpenTripPlanner GraphQL `alerts` query, posted with `method: "POST"` and a
+`body` holding the `query`. Each is for an agency that covers one mode of a planner
+carrying several. A row is dropped only when every entity positively names another
+mode: a route, pattern, trip or route type of a known other mode, or a single stop
+of one. A station's `vehicleMode` comes from all its bays and never drops a row. A
+covered route covers its line and stops alone stay on those stops. Anything else,
+such as an agency or an unknown entity or no entity, is network-wide.
 
 The query must ask for `id`, `alertHeaderText`, `alertDescriptionText`,
 `alertEffect`, `effectiveStartDate`, `effectiveEndDate` and `entities` with
