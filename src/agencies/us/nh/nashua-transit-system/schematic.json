@@ -1,0 +1,1206 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "N",
+      "name": "North Route",
+      "color": "#D63F95",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 380
+        },
+        {
+          "x": 600,
+          "y": 280
+        },
+        {
+          "x": 520,
+          "y": 280
+        },
+        {
+          "x": 460,
+          "y": 340
+        },
+        {
+          "x": 460,
+          "y": 460
+        },
+        {
+          "x": 340,
+          "y": 340
+        },
+        {
+          "x": 340,
+          "y": 420
+        },
+        {
+          "x": 420,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "S",
+      "name": "South Route",
+      "color": "#F59221",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 960
+        },
+        {
+          "x": 680,
+          "y": 1040
+        },
+        {
+          "x": 840,
+          "y": 1040
+        },
+        {
+          "x": 840,
+          "y": 840
+        },
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "French Hill / Greeley Park",
+      "color": "#C0272E",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 380
+        },
+        {
+          "x": 600,
+          "y": 280
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Amherst St / Dartmouth / Westside Plaza",
+      "color": "#193965",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 460,
+          "y": 460
+        },
+        {
+          "x": 340,
+          "y": 340
+        },
+        {
+          "x": 340,
+          "y": 420
+        },
+        {
+          "x": 420,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "2A",
+      "name": "Amherst St / Walmart / Westside Plaza",
+      "color": "#3FABE2",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 460,
+          "y": 460
+        },
+        {
+          "x": 340,
+          "y": 340
+        },
+        {
+          "x": 140,
+          "y": 340
+        },
+        {
+          "x": 220,
+          "y": 420
+        },
+        {
+          "x": 340,
+          "y": 420
+        },
+        {
+          "x": 420,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Canal St / Marketplace Plaza",
+      "color": "#67E1AE",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 740,
+          "y": 600
+        },
+        {
+          "x": 880,
+          "y": 600
+        },
+        {
+          "x": 880,
+          "y": 680
+        },
+        {
+          "x": 680,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Crown Hill / Spring St",
+      "color": "#4B1167",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 840,
+          "y": 500
+        },
+        {
+          "x": 880,
+          "y": 540
+        },
+        {
+          "x": 880,
+          "y": 600
+        },
+        {
+          "x": 880,
+          "y": 680
+        },
+        {
+          "x": 680,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Nashua Mall / Pine Hill",
+      "color": "#F15A24",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 440,
+          "y": 600
+        },
+        {
+          "x": 360,
+          "y": 520
+        },
+        {
+          "x": 240,
+          "y": 520
+        },
+        {
+          "x": 240,
+          "y": 640
+        },
+        {
+          "x": 320,
+          "y": 720
+        },
+        {
+          "x": 440,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Lake St / Northeastern Blvd",
+      "color": "#D233A5",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 680
+        },
+        {
+          "x": 440,
+          "y": 760
+        },
+        {
+          "x": 440,
+          "y": 880
+        },
+        {
+          "x": 520,
+          "y": 800
+        },
+        {
+          "x": 520,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Lake St / Harris Rd",
+      "color": "#F9C836",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 680
+        },
+        {
+          "x": 440,
+          "y": 760
+        },
+        {
+          "x": 440,
+          "y": 880
+        },
+        {
+          "x": 240,
+          "y": 880
+        },
+        {
+          "x": 240,
+          "y": 760
+        },
+        {
+          "x": 360,
+          "y": 640
+        },
+        {
+          "x": 480,
+          "y": 640
+        },
+        {
+          "x": 520,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "South End / Pheasant Lane Mall",
+      "color": "#246D38",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 960
+        },
+        {
+          "x": 680,
+          "y": 1040
+        },
+        {
+          "x": 840,
+          "y": 1040
+        },
+        {
+          "x": 840,
+          "y": 840
+        },
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "6A",
+      "name": "South End / Pheasant Lane Mall",
+      "color": "#7DC142",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 960
+        },
+        {
+          "x": 680,
+          "y": 1040
+        },
+        {
+          "x": 840,
+          "y": 1040
+        },
+        {
+          "x": 760,
+          "y": 960
+        },
+        {
+          "x": 600,
+          "y": 960
+        },
+        {
+          "x": 520,
+          "y": 880
+        },
+        {
+          "x": 520,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown",
+      "name": "Transit Center",
+      "x": 600,
+      "y": 600,
+      "lines": ["N", "S", "1", "2", "2A", "3", "7", "9", "5", "12", "6", "6A"],
+      "label": {
+        "x": 632,
+        "y": 586,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "senior-center",
+      "name": "Senior Center",
+      "x": 700,
+      "y": 500,
+      "lines": ["N", "1", "7"],
+      "label": {
+        "x": 714,
+        "y": 542,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chandler-lock",
+      "name": "Chandler & Lock",
+      "x": 700,
+      "y": 380,
+      "lines": ["N", "1"],
+      "label": {
+        "x": 728,
+        "y": 385,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "greeley-park",
+      "name": "Greeley Park",
+      "x": 600,
+      "y": 280,
+      "lines": ["N", "1"],
+      "label": {
+        "x": 600,
+        "y": 248,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "somerset",
+      "name": "Somerset Plaza",
+      "x": 460,
+      "y": 460,
+      "lines": ["N", "2", "2A"],
+      "label": {
+        "x": 488,
+        "y": 465,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ncc",
+      "name": "Nashua Community College",
+      "x": 340,
+      "y": 340,
+      "lines": ["N", "2", "2A"],
+      "label": {
+        "x": 340,
+        "y": 308,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-side",
+      "name": "West Side Plaza",
+      "x": 340,
+      "y": 420,
+      "lines": ["N", "2", "2A"],
+      "label": {
+        "x": 340,
+        "y": 462,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart Amherst",
+      "x": 140,
+      "y": 340,
+      "lines": ["2A"],
+      "label": {
+        "x": 140,
+        "y": 308,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "canal",
+      "name": "Canal St",
+      "x": 740,
+      "y": 600,
+      "lines": ["3"],
+      "label": {
+        "x": 740,
+        "y": 568,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "e-hollis",
+      "name": "E Hollis St",
+      "x": 880,
+      "y": 600,
+      "lines": ["3", "7"],
+      "label": {
+        "x": 908,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arlington",
+      "name": "Arlington & Underhill",
+      "x": 880,
+      "y": 680,
+      "lines": ["3", "7"],
+      "label": {
+        "x": 908,
+        "y": 685,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "marketplace",
+      "name": "Marketplace",
+      "x": 680,
+      "y": 680,
+      "lines": ["3", "7"],
+      "label": {
+        "x": 696,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hannaford",
+      "name": "Hannaford",
+      "x": 440,
+      "y": 600,
+      "lines": ["9"],
+      "label": {
+        "x": 450,
+        "y": 576,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pine-hill",
+      "name": "Pine Hill Gardens",
+      "x": 360,
+      "y": 520,
+      "lines": ["9"],
+      "label": {
+        "x": 360,
+        "y": 488,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hollis-crossing",
+      "name": "Hollis Crossing",
+      "x": 240,
+      "y": 640,
+      "lines": ["9"],
+      "label": {
+        "x": 212,
+        "y": 645,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "arel",
+      "name": "Arel Shelter",
+      "x": 520,
+      "y": 680,
+      "lines": ["5", "12"],
+      "label": {
+        "x": 492,
+        "y": 685,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fairgrounds",
+      "name": "Fairgrounds School",
+      "x": 440,
+      "y": 760,
+      "lines": ["5", "12"],
+      "label": {
+        "x": 412,
+        "y": 765,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "harris",
+      "name": "Harris & E Dunstable",
+      "x": 440,
+      "y": 880,
+      "lines": ["5", "12"],
+      "label": {
+        "x": 422,
+        "y": 864,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ridgefield",
+      "name": "W Hollis & Ridgefield",
+      "x": 240,
+      "y": 880,
+      "lines": ["12"],
+      "label": {
+        "x": 212,
+        "y": 885,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "riverside",
+      "name": "Riverside St",
+      "x": 600,
+      "y": 800,
+      "lines": ["S", "6", "6A"],
+      "label": {
+        "x": 628,
+        "y": 805,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "spit-brook",
+      "name": "Spit Brook Rd",
+      "x": 600,
+      "y": 960,
+      "lines": ["S", "6", "6A"],
+      "label": {
+        "x": 572,
+        "y": 965,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "royal-ridge",
+      "name": "Royal Ridge Center",
+      "x": 680,
+      "y": 1040,
+      "lines": ["S", "6", "6A"],
+      "label": {
+        "x": 680,
+        "y": 1082,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pheasant-lane",
+      "name": "Pheasant Lane Mall",
+      "x": 840,
+      "y": 1040,
+      "lines": ["S", "6", "6A"],
+      "label": {
+        "x": 868,
+        "y": 1045,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rivier",
+      "name": "Rivier University",
+      "x": 760,
+      "y": 760,
+      "lines": ["S", "6", "6A"],
+      "label": {
+        "x": 788,
+        "y": 765,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "e-dunstable",
+      "name": "E Dunstable & Timberline",
+      "x": 520,
+      "y": 880,
+      "lines": ["6A"],
+      "label": {
+        "x": 508,
+        "y": 914,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "N": [
+      "downtown",
+      "senior-center",
+      "chandler-lock",
+      "greeley-park",
+      "somerset",
+      "ncc",
+      "west-side"
+    ],
+    "S": ["downtown", "riverside", "spit-brook", "royal-ridge", "pheasant-lane", "rivier"],
+    "1": ["downtown", "senior-center", "chandler-lock", "greeley-park"],
+    "2": ["downtown", "somerset", "ncc", "west-side"],
+    "2A": ["downtown", "somerset", "ncc", "walmart", "west-side"],
+    "3": ["downtown", "canal", "e-hollis", "arlington", "marketplace"],
+    "7": ["downtown", "senior-center", "e-hollis", "arlington", "marketplace"],
+    "9": ["downtown", "hannaford", "pine-hill", "hollis-crossing"],
+    "5": ["downtown", "arel", "fairgrounds", "harris"],
+    "12": ["downtown", "arel", "fairgrounds", "harris", "ridgefield"],
+    "6": ["downtown", "riverside", "spit-brook", "royal-ridge", "pheasant-lane", "rivier"],
+    "6A": [
+      "downtown",
+      "rivier",
+      "royal-ridge",
+      "pheasant-lane",
+      "spit-brook",
+      "e-dunstable",
+      "riverside"
+    ]
+  },
+  "stationAliases": {
+    "id:1500": "downtown",
+    "id:1694": "senior-center",
+    "id:1724": "chandler-lock",
+    "id:1558": "greeley-park",
+    "id:1517": "somerset",
+    "id:1526": "ncc",
+    "id:1531": "west-side",
+    "id:1987": "walmart",
+    "id:1951": "canal",
+    "id:1960": "e-hollis",
+    "id:1705": "arlington",
+    "id:1714": "marketplace",
+    "id:1578": "hannaford",
+    "id:1767": "pine-hill",
+    "id:1790": "hollis-crossing",
+    "id:1601": "arel",
+    "id:1608": "fairgrounds",
+    "id:1614": "harris",
+    "id:1754": "ridgefield",
+    "id:1737": "riverside",
+    "id:1661": "spit-brook",
+    "id:1907": "spit-brook",
+    "id:1663": "royal-ridge",
+    "id:1666": "pheasant-lane",
+    "id:1682": "rivier",
+    "id:1891": "rivier",
+    "id:1919": "e-dunstable"
+  },
+  "badges": [
+    {
+      "line": "N",
+      "num": "N",
+      "x": 500,
+      "y": 250,
+      "color": "#D63F95",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "S",
+      "num": "S",
+      "x": 640,
+      "y": 720,
+      "color": "#F59221",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 660,
+      "y": 300,
+      "color": "#C0272E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 420,
+      "y": 370,
+      "color": "#193965",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2A",
+      "num": "2A",
+      "x": 140,
+      "y": 400,
+      "color": "#3FABE2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 810,
+      "y": 570,
+      "color": "#67E1AE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 840,
+      "y": 460,
+      "color": "#4B1167",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 200,
+      "y": 520,
+      "color": "#F15A24",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 540,
+      "y": 740,
+      "color": "#D233A5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 240,
+      "y": 940,
+      "color": "#F9C836",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 560,
+      "y": 860,
+      "color": "#246D38",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6A",
+      "num": "6A",
+      "x": 800,
+      "y": 900,
+      "color": "#7DC142",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1100,
+      "minY": 0,
+      "maxY": 1200
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -71.5796,
+    "refLonEast": -71.436,
+    "refXWest": 140,
+    "refXEast": 840,
+    "refLatNorth": 42.8106,
+    "refLatSouth": 42.7012,
+    "refYNorth": 340,
+    "refYSouth": 1040
+  },
+  "stationIndex": [
+    {
+      "id": "1601",
+      "schematicId": "arel",
+      "name": "Arel Shelter",
+      "lat": 42.75027,
+      "lon": -71.468867,
+      "lines": ["12", "5"],
+      "platformIds": ["1601"],
+      "departureRouteIds": ["12", "5"]
+    },
+    {
+      "id": "1705",
+      "schematicId": "arlington",
+      "name": "Arlington & Underhill",
+      "lat": 42.753509,
+      "lon": -71.445856,
+      "lines": ["3", "7"],
+      "platformIds": ["1705"],
+      "departureRouteIds": ["3", "7"]
+    },
+    {
+      "id": "1951",
+      "schematicId": "canal",
+      "name": "Canal St",
+      "lat": 42.764063,
+      "lon": -71.460108,
+      "lines": ["3"],
+      "platformIds": ["1951"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "1724",
+      "schematicId": "chandler-lock",
+      "name": "Chandler & Lock",
+      "lat": 42.767152,
+      "lon": -71.458046,
+      "lines": ["1", "N"],
+      "platformIds": ["1724"],
+      "departureRouteIds": ["1", "N"]
+    },
+    {
+      "id": "1919",
+      "schematicId": "e-dunstable",
+      "name": "E Dunstable & Timberline",
+      "lat": 42.730889,
+      "lon": -71.471172,
+      "lines": ["6A"],
+      "platformIds": ["1919"],
+      "departureRouteIds": ["6A"]
+    },
+    {
+      "id": "1960",
+      "schematicId": "e-hollis",
+      "name": "E Hollis St",
+      "lat": 42.762439,
+      "lon": -71.447133,
+      "lines": ["3", "7"],
+      "platformIds": ["1960"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "1608",
+      "schematicId": "fairgrounds",
+      "name": "Fairgrounds School",
+      "lat": 42.743842,
+      "lon": -71.477062,
+      "lines": ["12", "5"],
+      "platformIds": ["1608"],
+      "departureRouteIds": ["12", "5"]
+    },
+    {
+      "id": "1558",
+      "schematicId": "greeley-park",
+      "name": "Greeley Park",
+      "lat": 42.779816,
+      "lon": -71.465699,
+      "lines": ["1", "N"],
+      "platformIds": ["1558"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "1578",
+      "schematicId": "hannaford",
+      "name": "Hannaford",
+      "lat": 42.760876,
+      "lon": -71.49915,
+      "lines": ["9"],
+      "platformIds": ["1578"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "1614",
+      "schematicId": "harris",
+      "name": "Harris & E Dunstable",
+      "lat": 42.73191,
+      "lon": -71.473844,
+      "lines": ["12", "5"],
+      "platformIds": ["1614"],
+      "departureRouteIds": ["12", "5"]
+    },
+    {
+      "id": "1790",
+      "schematicId": "hollis-crossing",
+      "name": "Hollis Crossing",
+      "lat": 42.746512,
+      "lon": -71.526034,
+      "lines": ["9"],
+      "platformIds": ["1790"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "1714",
+      "schematicId": "marketplace",
+      "name": "Marketplace",
+      "lat": 42.753892,
+      "lon": -71.459707,
+      "lines": ["3", "7"],
+      "platformIds": ["1714"],
+      "departureRouteIds": ["3", "7"]
+    },
+    {
+      "id": "1526",
+      "schematicId": "ncc",
+      "name": "Nashua Community College",
+      "lat": 42.794055,
+      "lon": -71.52471,
+      "lines": ["2", "2A", "N"],
+      "platformIds": ["1526"],
+      "departureRouteIds": ["2", "2A", "N"]
+    },
+    {
+      "id": "1666",
+      "schematicId": "pheasant-lane",
+      "name": "Pheasant Lane Mall",
+      "lat": 42.701174,
+      "lon": -71.43602,
+      "lines": ["6", "6A", "S"],
+      "platformIds": ["1666"],
+      "departureRouteIds": ["6", "6A", "S"]
+    },
+    {
+      "id": "1767",
+      "schematicId": "pine-hill",
+      "name": "Pine Hill Gardens",
+      "lat": 42.77195,
+      "lon": -71.495778,
+      "lines": ["9"],
+      "platformIds": ["1767"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "1737",
+      "schematicId": "riverside",
+      "name": "Riverside St",
+      "lat": 42.7492828961761,
+      "lon": -71.4972878129526,
+      "lines": ["6", "6A", "S"],
+      "platformIds": ["1737"],
+      "departureRouteIds": ["6", "S"]
+    },
+    {
+      "id": "rivier",
+      "schematicId": "rivier",
+      "name": "Rivier University",
+      "lat": 42.738243,
+      "lon": -71.454778,
+      "lines": ["6", "6A", "S"],
+      "platformIds": ["1682", "1891"],
+      "departureRouteIds": ["6", "6A", "S"]
+    },
+    {
+      "id": "1663",
+      "schematicId": "royal-ridge",
+      "name": "Royal Ridge Center",
+      "lat": 42.711894,
+      "lon": -71.445492,
+      "lines": ["6", "6A", "S"],
+      "platformIds": ["1663"],
+      "departureRouteIds": ["6", "6A", "S"]
+    },
+    {
+      "id": "1694",
+      "schematicId": "senior-center",
+      "name": "Senior Center",
+      "lat": 42.761864,
+      "lon": -71.460079,
+      "lines": ["1", "7", "N"],
+      "platformIds": ["1694"],
+      "departureRouteIds": ["1", "7", "N"]
+    },
+    {
+      "id": "1517",
+      "schematicId": "somerset",
+      "name": "Somerset Plaza",
+      "lat": 42.785047,
+      "lon": -71.506114,
+      "lines": ["2", "2A", "N"],
+      "platformIds": ["1517"],
+      "departureRouteIds": ["2", "2A", "N"]
+    },
+    {
+      "id": "spit-brook",
+      "schematicId": "spit-brook",
+      "name": "Spit Brook Rd",
+      "lat": 42.707799,
+      "lon": -71.454073,
+      "lines": ["6", "6A", "S"],
+      "platformIds": ["1661", "1907"],
+      "departureRouteIds": ["6", "6A", "S"]
+    },
+    {
+      "id": "1500",
+      "schematicId": "downtown",
+      "name": "Transit Center",
+      "lat": 42.758355,
+      "lon": -71.465528,
+      "lines": ["1", "12", "2", "2A", "3", "5", "6", "6A", "7", "9", "N", "S"],
+      "platformIds": ["1500"],
+      "departureRouteIds": ["1", "12", "2", "2A", "3", "5", "6", "6A", "7", "9", "N", "S"]
+    },
+    {
+      "id": "1754",
+      "schematicId": "ridgefield",
+      "name": "W Hollis & Ridgefield",
+      "lat": 42.726576,
+      "lon": -71.529863,
+      "lines": ["12"],
+      "platformIds": ["1754"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "1987",
+      "schematicId": "walmart",
+      "name": "Walmart Amherst",
+      "lat": 42.810573,
+      "lon": -71.579629,
+      "lines": ["2A"],
+      "platformIds": ["1987"],
+      "departureRouteIds": ["2A"]
+    },
+    {
+      "id": "1531",
+      "schematicId": "west-side",
+      "name": "West Side Plaza",
+      "lat": 42.8000506354433,
+      "lon": -71.5413392084137,
+      "lines": ["2", "2A", "N"],
+      "platformIds": ["1531"],
+      "departureRouteIds": ["2", "2A", "N"]
+    }
+  ]
+}
