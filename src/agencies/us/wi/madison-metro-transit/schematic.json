@@ -1,0 +1,894 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "D",
+      "name": "Route D",
+      "color": "#333366",
+      "points": [
+        {
+          "x": 160,
+          "y": 520
+        },
+        {
+          "x": 360,
+          "y": 720
+        },
+        {
+          "x": 520,
+          "y": 720
+        },
+        {
+          "x": 400,
+          "y": 840
+        },
+        {
+          "x": 280,
+          "y": 840
+        },
+        {
+          "x": 160,
+          "y": 840
+        },
+        {
+          "x": 280,
+          "y": 840
+        },
+        {
+          "x": 400,
+          "y": 840
+        },
+        {
+          "x": 520,
+          "y": 720
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 440
+        },
+        {
+          "x": 1000,
+          "y": 440
+        },
+        {
+          "x": 1000,
+          "y": 240
+        },
+        {
+          "x": 1120,
+          "y": 120
+        },
+        {
+          "x": 1000,
+          "y": 240
+        },
+        {
+          "x": 1000,
+          "y": 440
+        },
+        {
+          "x": 1080,
+          "y": 520
+        },
+        {
+          "x": 1240,
+          "y": 520
+        },
+        {
+          "x": 1360,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Route C",
+      "color": "#333366",
+      "points": [
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 1000,
+          "y": 600
+        },
+        {
+          "x": 1040,
+          "y": 640
+        },
+        {
+          "x": 1120,
+          "y": 640
+        },
+        {
+          "x": 1360,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "name": "Route F",
+      "color": "#333366",
+      "points": [
+        {
+          "x": 160,
+          "y": 520
+        },
+        {
+          "x": 160,
+          "y": 400
+        },
+        {
+          "x": 240,
+          "y": 320
+        },
+        {
+          "x": 320,
+          "y": 320
+        },
+        {
+          "x": 440,
+          "y": 440
+        },
+        {
+          "x": 440,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 880,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Route E",
+      "color": "#2272B5",
+      "points": [
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 880,
+          "y": 640
+        },
+        {
+          "x": 840,
+          "y": 680
+        },
+        {
+          "x": 400,
+          "y": 680
+        },
+        {
+          "x": 360,
+          "y": 720
+        },
+        {
+          "x": 280,
+          "y": 800
+        },
+        {
+          "x": 280,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Route B",
+      "color": "#80BC00",
+      "points": [
+        {
+          "x": 880,
+          "y": 120
+        },
+        {
+          "x": 1000,
+          "y": 240
+        },
+        {
+          "x": 1080,
+          "y": 320
+        },
+        {
+          "x": 1080,
+          "y": 520
+        },
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 760
+        },
+        {
+          "x": 720,
+          "y": 800
+        },
+        {
+          "x": 640,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "A",
+      "name": "Rapid Route A",
+      "color": "#EE3325",
+      "points": [
+        {
+          "x": 160,
+          "y": 520
+        },
+        {
+          "x": 440,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 1080,
+          "y": 520
+        },
+        {
+          "x": 1240,
+          "y": 360
+        },
+        {
+          "x": 1240,
+          "y": 200
+        },
+        {
+          "x": 1240,
+          "y": 360
+        },
+        {
+          "x": 1400,
+          "y": 200
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "junction",
+      "name": "Junction",
+      "x": 160,
+      "y": 520,
+      "lines": ["A", "D", "F"],
+      "label": {
+        "x": 134,
+        "y": 524,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "middleton",
+      "name": "Middleton",
+      "x": 320,
+      "y": 320,
+      "lines": ["F"],
+      "label": {
+        "x": 320,
+        "y": 290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eau-claire",
+      "name": "Eau Claire",
+      "x": 440,
+      "y": 520,
+      "lines": ["A", "F"],
+      "label": {
+        "x": 440,
+        "y": 556,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "uw-hospital",
+      "name": "UW Hospital",
+      "x": 600,
+      "y": 440,
+      "lines": ["C"],
+      "label": {
+        "x": 574,
+        "y": 444,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "east-campus",
+      "name": "East Campus",
+      "x": 720,
+      "y": 520,
+      "lines": ["A", "B", "C", "D", "F"],
+      "label": {
+        "x": 720,
+        "y": 462,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "capitol-square",
+      "name": "Capitol Square",
+      "x": 880,
+      "y": 520,
+      "lines": ["A", "B", "E", "F"],
+      "label": {
+        "x": 892,
+        "y": 494,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "milwaukee-north",
+      "name": "Milwaukee & North",
+      "x": 1080,
+      "y": 520,
+      "lines": ["A", "B", "D"],
+      "label": {
+        "x": 1100,
+        "y": 556,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-springs",
+      "name": "East Springs",
+      "x": 1240,
+      "y": 360,
+      "lines": ["A"],
+      "label": {
+        "x": 1268,
+        "y": 372,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sun-prairie",
+      "name": "Sun Prairie Park & Ride",
+      "x": 1400,
+      "y": 200,
+      "lines": ["A"],
+      "label": {
+        "x": 1400,
+        "y": 166,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "american-center",
+      "name": "American Center",
+      "x": 1240,
+      "y": 200,
+      "lines": ["A"],
+      "label": {
+        "x": 1214,
+        "y": 188,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "northport-sherman",
+      "name": "Northport & Sherman",
+      "x": 1000,
+      "y": 240,
+      "lines": ["B", "D"],
+      "label": {
+        "x": 974,
+        "y": 244,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kennedy",
+      "name": "Kennedy",
+      "x": 880,
+      "y": 120,
+      "lines": ["B"],
+      "label": {
+        "x": 854,
+        "y": 124,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "airport",
+      "name": "Dane County Airport",
+      "x": 1120,
+      "y": 120,
+      "lines": ["D"],
+      "label": {
+        "x": 1146,
+        "y": 124,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "atwood",
+      "name": "Atwood & Cottage Grove",
+      "x": 1120,
+      "y": 640,
+      "lines": ["C"],
+      "label": {
+        "x": 1110,
+        "y": 674,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sprecher",
+      "name": "Sprecher & Cottage Grove",
+      "x": 1360,
+      "y": 640,
+      "lines": ["C", "D"],
+      "label": {
+        "x": 1360,
+        "y": 674,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "whitney-tokay",
+      "name": "Whitney & Tokay",
+      "x": 360,
+      "y": 720,
+      "lines": ["D", "E"],
+      "label": {
+        "x": 330,
+        "y": 716,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mckee-maple-grove",
+      "name": "McKee & Maple Grove",
+      "x": 280,
+      "y": 840,
+      "lines": ["D", "E"],
+      "label": {
+        "x": 280,
+        "y": 874,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "epic",
+      "name": "Epic",
+      "x": 160,
+      "y": 840,
+      "lines": ["D"],
+      "label": {
+        "x": 134,
+        "y": 844,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hughes-park",
+      "name": "Hughes & Park",
+      "x": 720,
+      "y": 760,
+      "lines": ["B"],
+      "label": {
+        "x": 746,
+        "y": 764,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "caddis",
+      "name": "Caddis",
+      "x": 640,
+      "y": 880,
+      "lines": ["B"],
+      "label": {
+        "x": 614,
+        "y": 884,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "stationAliases": {
+    "id:2892": "junction",
+    "id:2893": "junction",
+    "id:1547": "middleton",
+    "id:1457": "middleton",
+    "id:628": "uw-hospital",
+    "id:616": "uw-hospital",
+    "id:784": "uw-hospital",
+    "id:709": "uw-hospital",
+    "id:828": "uw-hospital",
+    "id:747": "uw-hospital",
+    "id:2842": "east-campus",
+    "id:2843": "east-campus",
+    "id:2844": "east-campus",
+    "id:2863": "east-campus",
+    "id:2866": "east-campus",
+    "id:2847": "capitol-square",
+    "id:2848": "capitol-square",
+    "id:17": "capitol-square",
+    "id:18": "capitol-square",
+    "id:2859": "milwaukee-north",
+    "id:2860": "milwaukee-north",
+    "id:239": "milwaukee-north",
+    "id:185": "milwaukee-north",
+    "id:183": "milwaukee-north",
+    "id:276": "milwaukee-north",
+    "id:2067": "sun-prairie",
+    "id:2660": "american-center",
+    "id:2833": "american-center",
+    "id:2521": "northport-sherman",
+    "id:1272": "northport-sherman",
+    "id:2544": "northport-sherman",
+    "id:1239": "northport-sherman",
+    "id:2099": "airport",
+    "id:1695": "atwood",
+    "id:2599": "atwood",
+    "id:2595": "sprecher",
+    "id:1793": "sprecher",
+    "id:2467": "whitney-tokay",
+    "id:2472": "whitney-tokay",
+    "id:2623": "mckee-maple-grove",
+    "id:2642": "mckee-maple-grove",
+    "id:1061": "epic",
+    "id:2909": "east-springs",
+    "id:2910": "east-springs",
+    "id:3003": "kennedy",
+    "id:2993": "hughes-park",
+    "id:2994": "hughes-park",
+    "id:2989": "hughes-park",
+    "id:2991": "hughes-park",
+    "id:2511": "caddis",
+    "id:2515": "caddis",
+    "id:1129": "caddis"
+  },
+  "sequences": {
+    "A": [
+      "junction",
+      "eau-claire",
+      "east-campus",
+      "capitol-square",
+      "milwaukee-north",
+      "east-springs",
+      "sun-prairie"
+    ],
+    "B": [
+      "kennedy",
+      "northport-sherman",
+      "milwaukee-north",
+      "capitol-square",
+      "east-campus",
+      "hughes-park",
+      "caddis"
+    ],
+    "C": ["uw-hospital", "east-campus", "atwood", "sprecher"],
+    "D": ["junction", "whitney-tokay", "east-campus", "milwaukee-north", "sprecher"],
+    "E": ["capitol-square", "whitney-tokay", "mckee-maple-grove"],
+    "F": ["junction", "middleton", "eau-claire", "east-campus", "capitol-square"]
+  },
+  "branchSequences": {
+    "A": [["east-springs", "american-center"]],
+    "D": [["epic", "mckee-maple-grove", "east-campus", "northport-sherman", "airport"]]
+  },
+  "badges": [
+    {
+      "line": "A",
+      "num": "A",
+      "x": 1350,
+      "y": 290,
+      "color": "#EE3325",
+      "textColor": "#000000"
+    },
+    {
+      "line": "B",
+      "num": "B",
+      "x": 906,
+      "y": 188,
+      "color": "#80BC00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "C",
+      "num": "C",
+      "x": 940,
+      "y": 566,
+      "color": "#333366",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "D",
+      "num": "D",
+      "x": 1180,
+      "y": 486,
+      "color": "#333366",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "E",
+      "num": "E",
+      "x": 640,
+      "y": 714,
+      "color": "#2272B5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "F",
+      "num": "F",
+      "x": 170,
+      "y": 338,
+      "color": "#333366",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1500,
+      "minY": 80,
+      "maxY": 920
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -89.528,
+    "refLonEast": -89.27,
+    "refXWest": 160,
+    "refXEast": 1360,
+    "refLatNorth": 43.14,
+    "refLatSouth": 43.02,
+    "refYNorth": 120,
+    "refYSouth": 880
+  },
+  "stationIndex": [
+    {
+      "id": "american-center",
+      "schematicId": "american-center",
+      "name": "American Center",
+      "lat": 43.147754,
+      "lon": -89.290526,
+      "lines": ["A"],
+      "platformIds": ["2660", "2833"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "atwood",
+      "schematicId": "atwood",
+      "name": "Atwood & Cottage Grove",
+      "lat": 43.08409,
+      "lon": -89.325022,
+      "lines": ["C"],
+      "platformIds": ["1695", "2599"],
+      "departureRouteIds": ["38", "61", "C", "L"]
+    },
+    {
+      "id": "caddis",
+      "schematicId": "caddis",
+      "name": "Caddis",
+      "lat": 43.019436,
+      "lon": -89.418898,
+      "lines": ["B"],
+      "platformIds": ["1129", "2511", "2515"],
+      "departureRouteIds": ["62", "75", "B"]
+    },
+    {
+      "id": "capitol-square",
+      "schematicId": "capitol-square",
+      "name": "Capitol Square",
+      "lat": 43.076028,
+      "lon": -89.384661,
+      "lines": ["A", "B", "E", "F"],
+      "platformIds": ["17", "18", "2847", "2848"],
+      "departureRouteIds": ["75", "A", "B", "E", "F", "R"]
+    },
+    {
+      "id": "2099",
+      "schematicId": "airport",
+      "name": "Dane County Airport",
+      "lat": 43.137305,
+      "lon": -89.346446,
+      "lines": ["D"],
+      "platformIds": ["2099"],
+      "departureRouteIds": ["D"]
+    },
+    {
+      "id": "east-campus",
+      "schematicId": "east-campus",
+      "name": "East Campus",
+      "lat": 43.073363,
+      "lon": -89.399414,
+      "lines": ["A", "B", "C", "D", "F"],
+      "platformIds": ["2842", "2843", "2844", "2863", "2866"],
+      "departureRouteIds": ["28", "38", "65", "81", "A", "B", "C", "D", "F", "R"]
+    },
+    {
+      "id": "east-springs",
+      "schematicId": "east-springs",
+      "name": "East Springs",
+      "lat": 43.131489,
+      "lon": -89.303617,
+      "lines": ["A"],
+      "platformIds": ["2909", "2910"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "110040",
+      "schematicId": "eau-claire",
+      "name": "Eau Claire",
+      "lat": 43.072974,
+      "lon": -89.463749,
+      "lines": ["A", "F"],
+      "platformIds": ["2876", "2877"],
+      "departureRouteIds": ["A", "F"]
+    },
+    {
+      "id": "1061",
+      "schematicId": "epic",
+      "name": "Epic",
+      "lat": 42.996855,
+      "lon": -89.563863,
+      "lines": ["D"],
+      "platformIds": ["1061"],
+      "departureRouteIds": ["55", "75", "D"]
+    },
+    {
+      "id": "hughes-park",
+      "schematicId": "hughes-park",
+      "name": "Hughes & Park",
+      "lat": 43.039942,
+      "lon": -89.394675,
+      "lines": ["B"],
+      "platformIds": ["2989", "2991", "2993", "2994"],
+      "departureRouteIds": ["61", "63", "64", "B", "G", "H", "O"]
+    },
+    {
+      "id": "junction",
+      "schematicId": "junction",
+      "name": "Junction",
+      "lat": 43.057846,
+      "lon": -89.528334,
+      "lines": ["A", "D", "F"],
+      "platformIds": ["2892", "2893"],
+      "departureRouteIds": ["55", "A", "D", "F", "R"]
+    },
+    {
+      "id": "3003",
+      "schematicId": "kennedy",
+      "name": "Kennedy",
+      "lat": 43.140314,
+      "lon": -89.388875,
+      "lines": ["B"],
+      "platformIds": ["3003"],
+      "departureRouteIds": ["60", "B"]
+    },
+    {
+      "id": "mckee-maple-grove",
+      "schematicId": "mckee-maple-grove",
+      "name": "McKee & Maple Grove",
+      "lat": 43.015574,
+      "lon": -89.498479,
+      "lines": ["D", "E"],
+      "platformIds": ["2623", "2642"],
+      "departureRouteIds": ["62", "75", "D", "E"]
+    },
+    {
+      "id": "middleton",
+      "schematicId": "middleton",
+      "name": "Middleton",
+      "lat": 43.100929,
+      "lon": -89.511565,
+      "lines": ["F"],
+      "platformIds": ["1457", "1547"],
+      "departureRouteIds": ["F"]
+    },
+    {
+      "id": "milwaukee-north",
+      "schematicId": "milwaukee-north",
+      "name": "Milwaukee & North",
+      "lat": 43.100087,
+      "lon": -89.348302,
+      "lines": ["A", "B", "D"],
+      "platformIds": ["183", "185", "239", "276", "2859", "2860"],
+      "departureRouteIds": ["A", "B", "D"]
+    },
+    {
+      "id": "northport-sherman",
+      "schematicId": "northport-sherman",
+      "name": "Northport & Sherman",
+      "lat": 43.130277,
+      "lon": -89.363664,
+      "lines": ["B", "D"],
+      "platformIds": ["1239", "1272", "2521", "2544"],
+      "departureRouteIds": ["60", "B", "D", "L"]
+    },
+    {
+      "id": "sprecher",
+      "schematicId": "sprecher",
+      "name": "Sprecher & Cottage Grove",
+      "lat": 43.085305,
+      "lon": -89.266607,
+      "lines": ["C", "D"],
+      "platformIds": ["1793", "2595"],
+      "departureRouteIds": ["61", "C", "D"]
+    },
+    {
+      "id": "2067",
+      "schematicId": "sun-prairie",
+      "name": "Sun Prairie Park & Ride",
+      "lat": 43.156799,
+      "lon": -89.266988,
+      "lines": ["A"],
+      "platformIds": ["2067"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "uw-hospital",
+      "schematicId": "uw-hospital",
+      "name": "UW Hospital",
+      "lat": 43.076973,
+      "lon": -89.428499,
+      "lines": ["C"],
+      "platformIds": ["616", "628", "709", "747", "784", "828"],
+      "departureRouteIds": ["28", "38", "65", "80", "84", "C", "J", "R"]
+    },
+    {
+      "id": "whitney-tokay",
+      "schematicId": "whitney-tokay",
+      "name": "Whitney & Tokay",
+      "lat": 43.053346,
+      "lon": -89.47374,
+      "lines": ["D", "E"],
+      "platformIds": ["2467", "2472"],
+      "departureRouteIds": ["63", "D", "E", "J"]
+    }
+  ]
+}

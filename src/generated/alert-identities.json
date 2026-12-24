@@ -2663,6 +2663,29 @@
       },
       "tripBuckets": 1
     },
+    "madison-metro-transit": {
+      "sourceHash": "85bd6397d5ad50decd4a568ff1339efb4f83d23406e365c1064d43ac285e9135",
+      "generation": "1c3b6a0094aca642ed68f3d696840ce067b7a43aaad8671ad5f88bdd6330b74f",
+      "trips": {
+        "0": {
+          "hash": "eee69e8ab5f3cea2451cd754b5511ba2ea39b414031f2d1a62400506799bdaf2",
+          "bytes": 41251
+        },
+        "1": {
+          "hash": "f7a669d20032e2293d2f310f86059e61dd24207896a6df7ad0c6bf342a96eb21",
+          "bytes": 42358
+        },
+        "2": {
+          "hash": "21110513ee0e75697be4ece559e4abcde667e8c3920046a27bc0410448cc74ec",
+          "bytes": 42569
+        },
+        "3": {
+          "hash": "c677238e6a6031d6919c9a4d6b7f0a46403a374dce6f532d8dd9984e7deec373",
+          "bytes": 41821
+        }
+      },
+      "tripBuckets": 4
+    },
     "manteca-transit": {
       "sourceHash": "03c4c29985d9783db1f1b1ef2534dc69377bfad19343b9211cf8bd144146bb8b",
       "generation": "6718a0571901faba0c5da9a456bce1cb8e56c94a93ed7500e1565e33c0295a99",

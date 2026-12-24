@@ -1,0 +1,271 @@
+{
+  "id": "madison-metro-transit",
+  "name": "Madison Metro Transit",
+  "shortName": "Madison Metro",
+  "serviceArea": "Madison, Wisconsin",
+  "brandColor": "#333366",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wi"
+  },
+  "bounds": [
+    {
+      "minLat": 42.975,
+      "maxLat": 43.19,
+      "minLon": -89.575,
+      "maxLon": -89.225
+    }
+  ],
+  "focus": {
+    "lat": 43.07466,
+    "lon": -89.38424
+  },
+  "cityPresets": [
+    {
+      "name": "Capitol Square",
+      "lat": 43.07466,
+      "lon": -89.38424
+    },
+    {
+      "name": "UW Hospital",
+      "lat": 43.07676,
+      "lon": -89.43146
+    },
+    {
+      "name": "Dane County Airport",
+      "lat": 43.1373,
+      "lon": -89.34645
+    }
+  ],
+  "popularSurfaceRoutes": ["A", "B", "C", "D", "E", "F", "G", "H"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Madison, WI, Metro Transit",
+    "url": "https://www.cityofmadison.com/metro/business/information-for-developers",
+    "license": "Data provided under license granted by City of Madison, WI, Metro Transit. Used under the City's Developer License Agreement and Terms of Use: https://www.cityofmadison.com/metro/business/information-for-developers/developer-license-agreement-and-terms-of-use",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Madison Metro Transit GTFS",
+        "url": "https://transitdata.cityofmadison.com/GTFS/mmt_gtfs.zip",
+        "cacheFileName": "madison-metro-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#333366",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://metromap.cityofmadison.com/gtfsrt/vehicles",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://metromap.cityofmadison.com/gtfsrt/trips",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://metromap.cityofmadison.com/gtfsrt/alerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.cityofmadison.com/metro",
+      "noticeBlocks": {
+        "block": ".alert-container",
+        "wholePage": true,
+        "title": ".alert-title",
+        "pageMarker": ".section--title"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.cityofmadison.com/metro/detours",
+      "noticeBlocks": {
+        "block": ".list-icon-item",
+        "titleRoutes": true,
+        "pageMarker": ".content-detour-current"
+      },
+      "routeNames": {
+        "28": ["28"],
+        "38": ["38"],
+        "55": ["55"],
+        "60": ["60"],
+        "61": ["61"],
+        "62": ["62"],
+        "63": ["63"],
+        "64": ["64"],
+        "65": ["65"],
+        "75": ["75"],
+        "80": ["80"],
+        "81": ["81"],
+        "82": ["82"],
+        "84": ["84"],
+        "A": ["A"],
+        "B": ["B"],
+        "C": ["C"],
+        "D": ["D"],
+        "E": ["E"],
+        "F": ["F"],
+        "G": ["G"],
+        "H": ["H"],
+        "J": ["J"],
+        "L": ["L"],
+        "O": ["O"],
+        "P": ["P"],
+        "R": ["R"],
+        "S": ["S"],
+        "W": ["W"]
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "closureNames": ["Metro Transit", "Metro"],
+    "lineIds": [
+      "28",
+      "38",
+      "55",
+      "60",
+      "61",
+      "62",
+      "63",
+      "64",
+      "65",
+      "75",
+      "80",
+      "81",
+      "82",
+      "84",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "J",
+      "L",
+      "O",
+      "P",
+      "R",
+      "S",
+      "W"
+    ],
+    "rules": [
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "wholeServiceStopTimezone": "America/Chicago"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 261,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "America/Chicago"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"],
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(routes?|service|trips?|buses)( [a-z0-9]{1,4})? (is |are )?(cancell?ed)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b(?! (via|on|along|to|through)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 99,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 90,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
