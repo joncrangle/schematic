@@ -120,4 +120,69 @@ describe("republished page notices", () => {
     const { alerts } = await snapshot([feedCopy("a", detour)], { rules });
     expect(alerts.filter((alert) => alert.description === detour!.description)).toHaveLength(2);
   });
+
+  it.each<[string, string, { ends?: number; routes?: string[] }, number]>([
+    ["shows one copy of an untimed notice", "Expect delays downtown.", {}, 1],
+    ["keeps an untimed notice whose copy has ended", "Expect delays downtown.", { ends: -60 }, 2],
+    ["keeps one whose copy reaches fewer routes", "Expect delays downtown.", { routes: ["7"] }, 2],
+    ["keeps a severe one", "All service is suspended.", {}, 2],
+  ])("%s", async (_, text, { ends, routes = [] }, shown) => {
+    const { alerts } = await Effect.runPromise(
+      fetchAgencyAlerts({
+        agencyId: "sample",
+        sources: [
+          { type: "gtfs-rt", url: "https://sample.test/alerts.json", format: "json" },
+          {
+            type: "web",
+            parser: "notice-blocks",
+            url: "https://sample.test/alerts",
+            noticeBlocks: { block: ".notice", title: ".title", body: ".body" },
+            omitRepublishedNotices: true,
+            coverage: "partial",
+          },
+        ],
+        manifest: {
+          alertInterpretation: {
+            rules: [
+              {
+                match: { textIncludes: ["expect delays"] },
+                result: { kind: "delay", severity: "degraded" },
+              },
+              {
+                match: { textIncludes: ["suspended"] },
+                result: { kind: "suspension", severity: "severe" },
+              },
+            ],
+          },
+        },
+        fetch: (async (url: string | URL) =>
+          String(url).endsWith(".json")
+            ? Response.json({
+                header: { gtfs_realtime_version: "2.0", timestamp: now / 1000 },
+                entity: [
+                  {
+                    id: "a",
+                    alert: {
+                      active_period: [
+                        {
+                          start: now / 1000 - 3_600,
+                          ...(ends === undefined ? {} : { end: now / 1000 + ends }),
+                        },
+                      ],
+                      informed_entity: routes.map((route_id) => ({ route_id })),
+                      header_text: { translation: [{ text: "Notice" }] },
+                      description_text: { translation: [{ text }] },
+                    },
+                  },
+                ],
+              })
+            : new Response(
+                `<html><body><div class="notice"><h2 class="title">Notice</h2><div class="body">Updated: Dec 23 2026 @ 1:06 PM ${text}</div></div></body></html>`,
+              )) as typeof fetch,
+        now: () => now,
+        timeZone: contract.timeZone,
+      }),
+    );
+    expect(alerts).toHaveLength(shown);
+  });
 });
