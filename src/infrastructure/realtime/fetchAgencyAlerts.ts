@@ -443,9 +443,15 @@ export function fetchAgencyAlerts(
 /** The manifest alone decides this, whatever the upstream document claims. */
 function markSourceCoverage(feed: DecodedFeed, source: AlertSource, now: number): DecodedFeed {
   const routeIds = publisherRouteIds(source);
+  // Every BusTime bulletin names its own routes, and `routeStops` lists the routes that were read.
+  const readRouteIds =
+    source.type === "web" && source.parser === "bustime-text-bulletins" && source.routeStops
+      ? Object.keys(source.routeStops)
+      : undefined;
   const notices = advisoryBoardNotices(feed.alerts, source, now);
-  if (routeIds && source.type === "gtfs-rt")
-    return { ...feed, alerts: notices.map((alert) => asSelectedRoutes(alert, routeIds)) };
+  const selected = source.type === "gtfs-rt" ? routeIds : readRouteIds;
+  if (selected)
+    return { ...feed, alerts: notices.map((alert) => asSelectedRoutes(alert, selected)) };
   const partialSourceOnly = source.coverage === "partial" && !routeIds ? true : undefined;
   return {
     ...feed,

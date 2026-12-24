@@ -2346,6 +2346,9 @@ leaves the read partial; more than half failing fails the source. A bulletin sco
 or direction may not show on the declared stop, so declare `coverage: "partial"`. The daemon has the
 same parser and keeps no last good page.
 
+Its notices push although the source is partial: each pushes to the routes it names, among those in
+`routeStops`, and a system-wide one to every route.
+
 ## Peak Transit notices
 
 The `peak-transit-notices` JSON parser reads two answers of the Peak rider API: the notifications
