@@ -1105,8 +1105,8 @@ pairs a hub reaches in one read before adding an agency, as each is a fetch.
 
 The service ignores direction and lists buses that end at the stop too. A live time is compared with
 the published calls it could be, from 30 minutes before it to 10 after. When all of them only end there
-it is dropped. When some do, or they go to different places, the bus shows without a destination.
-Otherwise it takes the nearest trip. An answer must name the stop it was asked for. No fleet
+it is dropped. When some do, or they go to different places, the bus names each destination it may have, such as
+`Depot or Mall`. Otherwise it takes the nearest trip. An answer must name the stop it was asked for. No fleet
 positions are published.
 
 ## Clever Devices BusTime

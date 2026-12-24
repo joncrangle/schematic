@@ -90,6 +90,13 @@ async function readPair(feed: Feed, options: Options, pair: Pair): Promise<numbe
   return document.sort((a, b) => a - b);
 }
 
+/** Names every destination a bus may have, such as `Bay, Depot or Mall`. */
+function either(signs: ReadonlySet<string | undefined>): string {
+  const names = [...signs].sort();
+  const last = names.pop()!;
+  return names.length ? `${names.join(", ")} or ${last}` : last;
+}
+
 function toArrivals(
   { routeId, stopId, calls }: Pair,
   times: readonly number[],
@@ -101,7 +108,7 @@ function toArrivals(
       .filter((call) => call.time <= time + MAX_EARLY_MS && call.time >= time - MAX_LATE_MS)
       .sort((a, b) => Math.abs(a.time - time) - Math.abs(b.time - time));
     if (near.length && !near.some((call) => call.boardable)) return [];
-    // Buses that end here or go another way are listed alike, so either leaves this one unnamed.
+    // Buses that end here or go another way are listed alike, so a bus may be any of these.
     const possible = near.length ? near : calls;
     const signs = new Set(possible.map((call) => signOf(call.tripId)));
     const isNamed =
@@ -124,7 +131,10 @@ function toArrivals(
           ? {}
           : isNamed
             ? { pattern: { tripId: possible[0]!.tripId } }
-            : { isOnwardTripUnknown: true }),
+            : {
+                isOnwardTripUnknown: true,
+                ...(signs.has(undefined) ? {} : { headsign: either(signs) }),
+              }),
       },
     ];
   });

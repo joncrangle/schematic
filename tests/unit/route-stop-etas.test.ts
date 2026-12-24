@@ -68,13 +68,13 @@ it("joins live times to their trips and leaves the timetable's own out", async (
   ]);
 });
 
-it("shows a bus without a destination when the timetable leaves it in doubt", async () => {
-  const doubt = [{ isRealtime: true, isOnwardTripUnknown: true }];
+it("names every destination a bus may have when the timetable leaves it in doubt", async () => {
   const twoWays = await read([call("Mall-1", 6), call("Depot-1", 9)], ["8 mins|R"]);
-  expect(twoWays.arrivals).toMatchObject(doubt);
-  const ends = call("Mall-2", 8, { boardable: false });
+  const doubt = { isRealtime: true, isOnwardTripUnknown: true, headsign: "Depot or Mall" };
+  expect(twoWays.arrivals).toMatchObject([doubt]);
+  const ends = call("Depot-2", 8, { boardable: false });
   const mayEnd = await read([call("Mall-1", 6), ends], ["8 mins|R"]);
-  expect(mayEnd.arrivals).toMatchObject(doubt);
+  expect(mayEnd.arrivals).toMatchObject([doubt]);
   const doesEnd = await read([call("Mall-1", 60), ends], ["8 mins|R"]);
   expect(doesEnd.arrivals).toEqual([]);
 });
