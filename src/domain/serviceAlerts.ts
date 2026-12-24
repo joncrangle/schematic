@@ -6,8 +6,8 @@ import { PLACEHOLDER_ALERT_TITLE } from "./alerts/placeholderTitle";
 import { lineColorFor } from "./lineColors";
 import {
   canonicalAlertRouteId,
-  riderLineName,
   riderRouteName,
+  stationBadgeName,
   riderStationName,
   riderStationNames,
   type RouteNaming,
@@ -200,8 +200,8 @@ function lineBadge(
   const line = schematic?.lines.find((candidate) => candidate.id === drawnId);
   let name = line?.name;
   if (!name && isDrawnLine) {
-    // Seeded names load for route-only notices, so a line label must not depend on them.
-    const shortName = riderLineName(id, routeNaming);
+    // Shows the ID until the seeded names load.
+    const shortName = stationBadgeName(id, routeNaming, seededShortName);
     name = lineLabel?.(shortName) ?? shortName;
   }
   return {
