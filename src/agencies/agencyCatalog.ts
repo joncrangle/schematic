@@ -544,6 +544,8 @@ import chapelHillTransitManifestRaw from "./us/nc/chapel-hill-transit/manifest.j
 import chapelHillTransitSchematicRaw from "./us/nc/chapel-hill-transit/schematic.json";
 import goapexManifestRaw from "./us/nc/goapex/manifest.json";
 import goapexSchematicRaw from "./us/nc/goapex/schematic.json";
+import gocaryManifestRaw from "./us/nc/gocary/manifest.json";
+import gocarySchematicRaw from "./us/nc/gocary/schematic.json";
 import godurhamManifestRaw from "./us/nc/godurham/manifest.json";
 import godurhamSchematicRaw from "./us/nc/godurham/schematic.json";
 import laCrosseMtuManifestRaw from "./us/wi/lacrosse-mtu/manifest.json";
@@ -1245,6 +1247,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(rvtdManifestRaw, rvtdSchematicRaw),
   lazyDefinition(cherriotsManifestRaw, cherriotsSchematicRaw),
   lazyDefinition(goapexManifestRaw, goapexSchematicRaw),
+  lazyDefinition(gocaryManifestRaw, gocarySchematicRaw),
   lazyDefinition(godurhamManifestRaw, godurhamSchematicRaw),
   lazyDefinition(laCrosseMtuManifestRaw, laCrosseMtuSchematicRaw),
   lazyDefinition(goraleighManifestRaw, goraleighSchematicRaw),

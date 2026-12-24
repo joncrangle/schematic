@@ -1527,6 +1527,17 @@
         "bytes": 983
       }
     },
+    "gocary": {
+      "sourceHash": "0773e7dd65e22eba2cc2267584de4d60c3eca3ca0f1f24703c6268181805ef7d",
+      "generation": "8784b0054c31f928edf2250a7317917de9ff8091bcef6d93191888a0d6b63b90",
+      "trips": {
+        "0": {
+          "hash": "e0dcedab8d4f37928bfe22ed81cab2d434b8d7c870f49ff0729b1faf68be5018",
+          "bytes": 61680
+        }
+      },
+      "tripBuckets": 1
+    },
     "godurham": {
       "sourceHash": "6c86f9307a855d5022bfa1f0018b75067c3cce70dca07447c758a4b384ed76b0",
       "generation": "61db53c1833f9e854ea8144cfe30424cbd44ebf0b6c5c28685f6b329f7027133",

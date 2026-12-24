@@ -1,0 +1,291 @@
+{
+  "id": "gocary",
+  "name": "GoCary",
+  "shortName": "GoCary",
+  "serviceArea": "Cary, North Carolina",
+  "brandColor": "#2D468E",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nc"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "bounds": [
+    {
+      "minLat": 35.731,
+      "maxLat": 35.833,
+      "minLon": -78.872,
+      "maxLon": -78.704
+    }
+  ],
+  "focus": {
+    "lat": 35.7882,
+    "lon": -78.7822
+  },
+  "cityPresets": [
+    {
+      "name": "Cary Depot",
+      "lat": 35.7882,
+      "lon": -78.7822
+    },
+    {
+      "name": "Crossroads Plaza",
+      "lat": 35.75,
+      "lon": -78.7412
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "5", "6"],
+  "attribution": {
+    "name": "GoCary / Town of Cary; live data via GoCary Live",
+    "url": "https://gocary.org/",
+    "license": "Published by GoCary and its GoCary Live service. No explicit terms for reuse of the GTFS or real-time feeds were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "excludedRouteIds": ["GA1"],
+    "feeds": [
+      {
+        "name": "GoCary GTFS",
+        "url": "https://www.gocary.org/_GTFS",
+        "cacheFileName": "gocary-network-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#2D468E",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://www.gocarylive.org/gtfs/Realtime/GTFS_VehiclePositions.pb",
+        "format": "protobuf",
+        "accept": "application/octet-stream",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://www.gocarylive.org/gtfs/Realtime/GTFS_TripUpdates.pb",
+        "format": "protobuf",
+        "accept": "application/octet-stream",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://www.gocarylive.org/gtfs/Realtime/GTFS_ServiceAlerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "accept": "application/octet-stream"
+    },
+    {
+      "type": "web",
+      "parser": "notice-list",
+      "url": "https://gocary.org/rider-alerts/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "noticeList": {
+        "request": {
+          "variable": "GTA",
+          "action": "gta_get_alerts"
+        },
+        "items": "data",
+        "id": "id",
+        "title": "title",
+        "description": "description",
+        "routes": {
+          "items": "routes",
+          "label": "shortName",
+          "operator": {
+            "field": "agencyId",
+            "ids": ["gc"]
+          }
+        },
+        "range": "range",
+        "effect": "effectLabel",
+        "link": "url",
+        "omitPrefixes": [
+          "For a complete list of active service alerts",
+          "For trips to the airport after 7:00pm every day, please use Route 100",
+          "Stop #8908 Wilmington St at Davie Street:\nGoTriangle Routes 300 and 305",
+          "Due to construction,\nStop ID 1327 McCrimmon Pkwy",
+          "Beginning Saturday, December 19, 2026, GoDurham buses"
+        ],
+        "omitLinkHosts": ["chapelhillnc.gov"]
+      },
+      "routeNames": {
+        "1": ["1"],
+        "2": ["2"],
+        "3": ["3"],
+        "4": ["4"],
+        "5": ["5"],
+        "6": ["6"],
+        "7": ["7"],
+        "9": ["9"]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7", "9"],
+    "rules": [
+      {
+        "priority": 310,
+        "match": {
+          "titleIncludes": ["gocary app is here"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "titleIncludes": ["all service alerts"],
+          "textIncludes": ["for a complete list of active service alerts"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-list-unrouted",
+          "wholeServiceStopTimezone": "America/New_York"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-list-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?!.*\\b(?:suspen\\w+|cancel\\w*|not|cannot|clos\\w+)\\b)(?!.*n['\u2019]t\\b)(?!.*\\bno (?:bus )?service\\b(?! (?:on )?(?:[a-z]+day,? )?(?:december|january) \\d)).*\\bno service\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "datedSentencesTimezone": "America/New_York",
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day CLOSED",
+        "url": "https://gocary.org/service-hours-holidays/"
+      }
+    ]
+  }
+}
