@@ -968,6 +968,121 @@ describe("generic stations source", () => {
     ]);
   });
 
+  it("reads a hub's stops in one request and keeps the last board of any stop left unread", async () => {
+    vi.useFakeTimers();
+    const start = Date.parse("2026-10-15T12:00:00Z");
+    vi.setSystemTime(start);
+    type Row = { stop: number; trip: string; status: string; estimated?: number };
+    const row = (
+      stop: number,
+      trip: string,
+      minutes: number,
+      live = true,
+    ): Row & { due: number } => ({
+      stop,
+      trip,
+      status: live ? "estimated" : "scheduled",
+      due: start + minutes * 60_000,
+      ...(live ? { estimated: start + minutes * 60_000 } : {}),
+    });
+    let rows: Row[] = [];
+    let unnamed: number[] = [];
+    let cut = false;
+    let knows9 = true;
+    let edge: Response | undefined;
+    vi.stubGlobal("caches", {
+      default: {
+        match: async () => edge?.clone(),
+        put: async (_key: Request, copy: Response) => void (edge = copy),
+      },
+    });
+    const asked: string[] = [];
+    const fetch = vi.fn(async (input: string | URL | Request) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      const ids = decodeURIComponent(url.split("/").at(-1)!).split(",").map(Number);
+      asked.push(ids.join());
+      // The publisher refuses a whole request that names one stop it doesn't know.
+      if (ids.includes(9) && !knows9) return Response.json({ set: { error: "Unknown stop 9" } });
+      const body = JSON.stringify({
+        set: {
+          stops: ids.filter((id) => !unnamed.includes(id)).map((id) => ({ id })),
+          calls: rows
+            .filter(({ stop }) => ids.includes(stop))
+            .map((call) => ({ ...call, route: "R1", direction: call.stop === 9 ? 1 : 0 })),
+        },
+      });
+      return new Response(cut ? body.slice(0, -20) : body);
+    });
+    const station = { id: "hub", name: "Hub", lat: 43.7, lon: -79.4, lines: ["R1"] };
+    const newIsolate = () =>
+      createGenericStationsSource({
+        agencyId: "sample",
+        stations: [{ ...station, platformIds: ["1", "2", "9"] }],
+        feeds: [
+          {
+            kind: "station_departures",
+            url: "https://feeds.example.test/calls/{stopId}",
+            format: "json",
+            stopBatch: {
+              maxStops: 50,
+              stopField: "stop",
+              answeredPath: "set.stops",
+              answeredField: "id",
+            },
+            responseMapping: {
+              routesPath: "set.calls",
+              departuresField: "$",
+              routeIdField: "route",
+              timeField: "estimated",
+              scheduledTimeField: "due",
+              timeFormat: "epoch-milliseconds",
+              realtimeMarkerField: "estimated",
+              cancelledField: "status",
+              directionField: "direction",
+              tripIdField: "trip",
+            },
+          },
+        ],
+        fetch: ((input: string | URL | Request) => fetch(input)) as typeof globalThis.fetch,
+        now: () => Date.now(),
+        routeType: "bus",
+      });
+    const minute = (time: number) => (time - start) / 60_000;
+    const read = async (source: ReturnType<typeof newIsolate>) => {
+      const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+      vi.setSystemTime(Date.now() + 13_000);
+      return {
+        times: card!.arrivals.flatMap((group) => group.times.map(minute)).sort((a, b) => a - b),
+        stale: card!.arrivalsStale,
+      };
+    };
+    try {
+      rows = [row(1, "a", 5), { ...row(1, "b", 7), status: "canceled" }, row(2, "added", 9)];
+      rows.push(row(2, "later", 40, false), row(9, "c", 20));
+      expect(await read(newIsolate())).toEqual({ times: [5, 9, 20, 40], stale: undefined });
+
+      const source = newIsolate();
+      asked.length = 0;
+      knows9 = false;
+      // Stop 9 is found and left out, and the edge copy stands in for it.
+      expect(await read(source)).toEqual({ times: [5, 9, 20, 40], stale: true });
+      expect(asked).toEqual(["1,2,9", "1,2", "9"]);
+
+      // Stop 1 is read again and its trip was cancelled; stop 2 is missing from the answer.
+      rows = [{ ...row(1, "a", 5), status: "canceled" }];
+      unnamed = [2];
+      expect(await read(source)).toEqual({ times: [9, 20, 40], stale: true });
+      expect(asked.slice(3)).toEqual(["1,2"]);
+
+      // The older edge copy still holds that cancelled trip.
+      cut = true;
+      expect(await read(source)).toEqual({ times: [9, 20, 40], stale: true });
+    } finally {
+      vi.unstubAllGlobals();
+      vi.useRealTimers();
+    }
+  });
+
   it("settles platform failures, keeps successful departures, and bounds station fanout", async () => {
     const platformIds = Array.from({ length: 12 }, (_, index) => `platform-${index}`);
     const station = {

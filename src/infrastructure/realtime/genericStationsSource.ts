@@ -23,6 +23,7 @@ import { selectSeededTrips } from "./seededTripScope";
 import {
   decodeMappedStationDepartures,
   fetchMappedStationDepartures,
+  fetchMappedStopDepartures,
 } from "./mappedStationDepartures";
 import { resolveFeedTrips } from "./scheduledTripJoin";
 import { knownRouteTest, unknownRoutes } from "./unknownRoutes";
@@ -758,6 +759,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     readonly retains?: (prediction: ArrivalPrediction) => boolean;
     /** A partial read that is a whole board itself, so an earlier one isn't added to it. */
     readonly replaces?: boolean;
+    /** Stops a partial read answered in full, so nothing from an earlier read is added there. */
+    readonly readStopIds?: ReadonlySet<string>;
     /** The only feeds a partial read lacks, so stations none of them covers stay current. */
     readonly unreadFeeds?: readonly (typeof tripFeeds)[number][];
   };
@@ -1234,8 +1237,13 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     station: SchematicStationIndexEntry,
     feeds: readonly Extract<RealtimeFeedConfig, { kind: "station_departures" }>[],
   ): Promise<StationArrivalsResult> => {
-    const requests = feeds.flatMap((feed) =>
-      requestedPlatformIds(feed, station).map((stopId) => async () => {
+    const requests = feeds.flatMap((feed) => {
+      const stopIds = requestedPlatformIds(feed, station);
+      const batch = feed.stopBatch && fetchMappedStopDepartures(opts, feed, stopIds);
+      return stopIds.map((stopId) => async () => {
+        const batched = (await batch)?.get(stopId);
+        if (batched?.status === "rejected") throw batched.reason;
+        if (batched) return { stopId, predictions: batched.value };
         if (feed.responseMapping && feed.method !== "POST")
           return { stopId, predictions: await fetchMappedStationDepartures(opts, feed, stopId) };
         const templateUrl = feed.url;
@@ -1326,14 +1334,17 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           throw firstError ?? new Error("Station departures response was not usable");
         }
         return departure;
-      }),
-    );
+      });
+    });
+    const requestStopIds = feeds.flatMap((feed) => requestedPlatformIds(feed, station));
     const results = await settleWithConcurrency(requests, STATION_DEPARTURES_CONCURRENCY);
     const byStop = new Map<string, ArrivalPrediction[]>();
+    const readStopIds = new Set(requestStopIds);
     let failedRequests = 0;
-    for (const result of results) {
+    for (const [index, result] of results.entries()) {
       if (result?.status === "rejected") {
         failedRequests += 1;
+        readStopIds.delete(requestStopIds[index]!);
         continue;
       }
       if (result?.status !== "fulfilled") continue;
@@ -1348,7 +1359,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         totalRequests: requests.length,
       });
     }
-    return { byStop, stale: failedRequests > 0 };
+    return { byStop, stale: failedRequests > 0, readStopIds };
   };
 
   const getStationArrivals = (
@@ -1387,6 +1398,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     const cacheKey = `${station.id}:${[...feeds, ...tmix].map((feed) => feed.url).join("|")}`;
     let cache = stationDepartureCaches.get(cacheKey);
     if (!cache) {
+      const ownReads = new Set<string>();
       cache = createSwrFeedCache<StationArrivalsState>({
         label: `${opts.agencyId} station departures ${station.id}`,
         ttlMs: STATION_FEED_CACHE_TTL_MS,
@@ -1395,7 +1407,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         onRefreshFailure: "throw",
         failureTtlMs: STATION_FEED_FAILURE_TTL_MS,
         refresh: async () => {
-          const previous = cache!.peek().byStop;
+          let previous = cache!.peek().byStop;
           let refreshed: StationArrivalsResult;
           if (
             samsara ||
@@ -1552,7 +1564,32 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             refreshed = await fetchTmixStationCalls(station, tmix);
           } else {
             refreshed = await fetchStationDepartures(station, feeds);
+            const batched = feeds.filter((feed) => feed.stopBatch);
+            if (batched.length === feeds.length) {
+              const stopIds = new Set(station.platformIds);
+              if (!refreshed.stale)
+                await writeEdgeCachedArrivals(opts.agencyId, batched, stopIds, {
+                  calls: JSON.stringify([...refreshed.byStop]),
+                  readAt: Date.now(),
+                }).catch(() => undefined);
+              else {
+                // The edge copy can be older than this isolate's own read of a stop, even an empty
+                // one, so it only stands in at stops never read here.
+                const shared = await readEdgeCachedArrivals(
+                  opts.agencyId,
+                  batched,
+                  stopIds,
+                  STATION_LAST_GOOD_TTL_MS,
+                ).catch(() => undefined);
+                const unseen = [...(shared ?? [])].filter(([stopId]) => !ownReads.has(stopId));
+                previous = new Map([...previous, ...unseen]);
+              }
+            }
           }
+          const { readStopIds } = refreshed;
+          for (const stopId of readStopIds ?? []) ownReads.add(stopId);
+          if (readStopIds)
+            previous = new Map([...previous].filter(([stopId]) => !readStopIds.has(stopId)));
           return {
             // Keep the last complete platform predictions when this refresh lost a request.
             byStop:

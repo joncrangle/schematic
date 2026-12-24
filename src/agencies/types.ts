@@ -1232,7 +1232,13 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   routeAliases: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   directionAliases: Schema.optional(Schema.Record(NonBlankStringSchema, Schema.Literals([0, 1]))),
   timeFormat: Schema.optional(
-    Schema.Literals(["countdown-seconds", "local-time", "clock-12h", "epoch-seconds"]),
+    Schema.Literals([
+      "countdown-seconds",
+      "local-time",
+      "clock-12h",
+      "epoch-seconds",
+      "epoch-milliseconds",
+    ]),
   ),
   /**
    * The calendar day of a `clock-12h` time, as `yyyy-MM-dd` with or without a midnight clock.
@@ -1297,6 +1303,20 @@ const stationDeparturesFeedSchema = Schema.Struct({
     Schema.Array(NonBlankStringSchema).check(Schema.isMinLength(1)),
   ),
   emptyBoardIsError: Schema.optional(Schema.Boolean),
+  /**
+   * One request asks for several stops, comma-separated in `{stopId}`, and one flat list answers.
+   * A stop the answer doesn't name was not read, so its last board stays up as stale.
+   */
+  stopBatch: Schema.optional(
+    Schema.Struct({
+      maxStops: Schema.Int.check(Schema.isBetween({ minimum: 2, maximum: 200 })),
+      /** The field of each departure that names its stop. */
+      stopField: NonBlankStringSchema,
+      /** The list of stops the publisher answered for, and the field that names each. */
+      answeredPath: NonBlankStringSchema,
+      answeredField: NonBlankStringSchema,
+    }),
+  ),
   responseMapping: Schema.optional(StationDeparturesResponseMappingSchema),
   requestsPerMinute: Schema.optional(
     Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10000 })),
@@ -1308,6 +1328,13 @@ const stationDeparturesFeedSchema = Schema.Struct({
     }
     if (feed.requestsPerMinute && !feed.pollIntervalSeconds)
       return { path: ["requestsPerMinute"], issue: "requires pollIntervalSeconds" };
+    if (
+      feed.stopBatch &&
+      (feed.method === "POST" ||
+        feed.responseMapping?.departuresField !== "$" ||
+        feed.responseMapping.networkStations)
+    )
+      return { path: ["stopBatch"], issue: "requires GET and a flat responseMapping" };
     if (feed.pageToken && new URL(feed.pageToken.url).origin !== new URL(feed.url).origin)
       return { path: ["pageToken", "url"], issue: "must share the feed's origin" };
     if (feed.pageToken && !feed.responseMapping)

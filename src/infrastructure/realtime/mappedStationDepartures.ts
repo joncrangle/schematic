@@ -64,8 +64,12 @@ function clockTime(clock: unknown, timeZone: string, now: number, date?: unknown
   if (!day) throw new Error("Invalid departure clock date");
   return parseWallClock(`${day} ${time}`, timeZone);
 }
-function epochSeconds(value: unknown): number {
-  return typeof value === "number" && value > 0 ? value * 1000 : NaN;
+const EPOCH_UNIT_MS: Partial<Record<string, number>> = {
+  "epoch-seconds": 1000,
+  "epoch-milliseconds": 1,
+};
+function epochTime(value: unknown, unitMs: number): number {
+  return typeof value === "number" && value > 0 ? value * unitMs : NaN;
 }
 function isCancelled(value: unknown): boolean {
   return mappedFlag(value) || /^(?:cancell?ed|skipped)$/i.test(String(value));
@@ -155,6 +159,7 @@ export function decodeMappedStationDepartures(
   const routes = mappedField(body, mapping.routesPath);
   if (!Array.isArray(routes)) throw new Error("Station departures routes were not an array");
   const arrivals: ArrivalPrediction[] = [];
+  const epochUnitMs = EPOCH_UNIT_MS[mapping.timeFormat ?? ""];
   for (const [routeIndex, route] of routes.entries()) {
     const rawRoute = trimmedString(mappedField(route, mapping.routeIdField));
     const routeId = mapping.routeAliases && rawRoute ? mapping.routeAliases[rawRoute] : rawRoute;
@@ -216,8 +221,8 @@ export function decodeMappedStationDepartures(
       const rawScheduled = mappedField(departure, mapping.scheduledTimeField);
       const scheduled = !mapping.scheduledTimeField
         ? undefined
-        : mapping.timeFormat === "epoch-seconds"
-          ? epochSeconds(rawScheduled)
+        : epochUnitMs
+          ? epochTime(rawScheduled, epochUnitMs)
           : departureTime(
               String(rawScheduled),
               mapping.timeZone,
@@ -235,8 +240,8 @@ export function decodeMappedStationDepartures(
             updatedAt !== undefined
             ? updatedAt + time * 1000
             : NaN
-          : mapping.timeFormat === "epoch-seconds"
-            ? epochSeconds(rawTime)
+          : epochUnitMs
+            ? epochTime(rawTime, epochUnitMs)
             : mapping.timeFormat === "clock-12h"
               ? clockTime(
                   rawTime,
@@ -357,18 +362,133 @@ async function withPageToken<Value>(
   return value;
 }
 
+function requestedStopId(feed: MappedFeed, stopId: string): string {
+  const id = feed.requestStopIdPattern
+    ? new RegExp(feed.requestStopIdPattern, "u").exec(stopId)?.[1]
+    : stopId;
+  if (!id) throw new Error("Stop does not match request identity pattern");
+  return id;
+}
+
 /** Station and surface callers share one bounded read for each stop and credential. */
-export function fetchMappedStationDepartures(
+export async function fetchMappedStationDepartures(
   opts: Options,
   feed: MappedFeed,
   stopId: string,
 ): Promise<readonly ArrivalPrediction[]> {
+  return decodeMappedStationDepartures(
+    await readDocument(opts, feed, [requestedStopId(feed, stopId)]),
+    stopId,
+    feed.responseMapping!,
+    feed.lineIds,
+    (opts.now ?? Date.now)(),
+  );
+}
+
+/** One unknown stop can refuse a whole request, so it is left out for this long once found. */
+const REFUSED_STOP_MS = 60 * 60_000;
+/** Further requests one read may spend finding the stops a publisher refuses. */
+const MAX_SPLIT_REQUESTS = 8;
+const refusedStops = new WeakMap<typeof fetch, Map<string, number>>();
+
+/** The publisher answered without the stop list, which is how it refuses a request. */
+class RefusedStops extends Error {}
+
+/**
+ * Reads many stops with as few requests as the feed allows. Each stop settles alone: one the
+ * answer leaves out, or whose rows can't be read, rejects without losing the others.
+ */
+export async function fetchMappedStopDepartures(
+  opts: Options,
+  feed: MappedFeed,
+  stopIds: readonly string[],
+): Promise<ReadonlyMap<string, PromiseSettledResult<readonly ArrivalPrediction[]>>> {
+  const batch = feed.stopBatch!;
   const now = (opts.now ?? Date.now)();
-  const requestedId = feed.requestStopIdPattern
-    ? new RegExp(feed.requestStopIdPattern, "u").exec(stopId)?.[1]
-    : stopId;
-  if (!requestedId)
-    return Promise.reject(new Error("Stop does not match request identity pattern"));
+  const refused = refusedStops.get(opts.fetch) ?? new Map<string, number>();
+  refusedStops.set(opts.fetch, refused);
+  const settled = new Map<string, PromiseSettledResult<readonly ArrivalPrediction[]>>();
+  const refusalKey = (id: string) => JSON.stringify([opts.agencyId, feed.url, id]);
+  const requestedIds = new Map<string, string>();
+  const reject = (stops: readonly string[], reason: unknown) => {
+    for (const stop of stops) settled.set(stop, { status: "rejected", reason });
+  };
+  for (const stopId of new Set(stopIds)) {
+    try {
+      const id = requestedStopId(feed, stopId);
+      if ((refused.get(refusalKey(id)) ?? 0) > now) throw new RefusedStops("Stop refused");
+      requestedIds.set(stopId, id);
+    } catch (reason) {
+      reject([stopId], reason);
+    }
+  }
+  const newlyRefused: string[] = [];
+  let splitsLeft = MAX_SPLIT_REQUESTS;
+  const read = async (stops: readonly string[]): Promise<void> => {
+    try {
+      const body = await readDocument(
+        opts,
+        feed,
+        stops.map((stop) => requestedIds.get(stop)!),
+      );
+      const answers = mappedField(body, batch.answeredPath);
+      if (!Array.isArray(answers)) throw new RefusedStops("Departure answer names no stops");
+      const answered = new Set(
+        answers.map((answer) => trimmedString(mappedField(answer, batch.answeredField))),
+      );
+      // A publisher with nothing due at any stop may leave the list out.
+      const rows = mappedField(body, feed.responseMapping!.routesPath) ?? [];
+      if (!Array.isArray(rows)) throw new Error("Station departures were not an array");
+      const rowsByStop = new Map<string | undefined, unknown[]>();
+      for (const row of rows) {
+        const id = trimmedString(mappedField(row, batch.stopField));
+        const stopRows = rowsByStop.get(id);
+        if (stopRows) stopRows.push(row);
+        else rowsByStop.set(id, [row]);
+      }
+      for (const stop of stops) {
+        const id = requestedIds.get(stop)!;
+        try {
+          if (!answered.has(id)) throw new Error("Departure answer leaves out this stop");
+          settled.set(stop, {
+            status: "fulfilled",
+            value: decodeMappedStationDepartures(
+              rowsByStop.get(id) ?? [],
+              stop,
+              { ...feed.responseMapping!, routesPath: "$" },
+              feed.lineIds,
+              (opts.now ?? Date.now)(),
+            ),
+          });
+        } catch (reason) {
+          reject([stop], reason);
+        }
+      }
+    } catch (reason) {
+      if (!(reason instanceof RefusedStops)) return reject(stops, reason);
+      if (stops.length === 1) newlyRefused.push(requestedIds.get(stops[0]!)!);
+      if (stops.length === 1 || splitsLeft < 2) return reject(stops, reason);
+      splitsLeft -= 2;
+      const middle = Math.ceil(stops.length / 2);
+      await Promise.all([read(stops.slice(0, middle)), read(stops.slice(middle))]);
+    }
+  };
+  // One order gives one address, so callers after the same stops share the answer.
+  const wanted = [...requestedIds.keys()].sort();
+  for (let i = 0; i < wanted.length; i += batch.maxStops)
+    await read(wanted.slice(i, i + batch.maxStops));
+  // An outage can refuse every stop alike, which says nothing against any one of them.
+  if ([...settled.values()].some(({ status }) => status === "fulfilled"))
+    for (const id of newlyRefused) refused.set(refusalKey(id), now + REFUSED_STOP_MS);
+  return settled;
+}
+
+function readDocument(
+  opts: Options,
+  feed: MappedFeed,
+  requestedIds: readonly string[],
+): Promise<unknown> {
+  const now = (opts.now ?? Date.now)();
   const date = new Intl.DateTimeFormat("en-CA", {
     timeZone: feed.dateTimezone ?? "UTC",
     year: "numeric",
@@ -378,7 +498,7 @@ export function fetchMappedStationDepartures(
     .format(now)
     .replaceAll("-", "");
   const url = feed.url
-    .replaceAll("{stopId}", encodeURIComponent(requestedId))
+    .replaceAll("{stopId}", requestedIds.map(encodeURIComponent).join(","))
     .replaceAll("{date}", date)
     .replaceAll(
       "{timestamp}",
@@ -408,15 +528,7 @@ export function fetchMappedStationDepartures(
     reads.set(opts.fetch, cache);
   }
   const cached = cache.get(key);
-  const decode = async (value: Promise<unknown>) =>
-    decodeMappedStationDepartures(
-      await value,
-      stopId,
-      feed.responseMapping!,
-      feed.lineIds,
-      (opts.now ?? Date.now)(),
-    );
-  if (cached && cached.expiresAt > now) return decode(cached.value);
+  if (cached && cached.expiresAt > now) return cached.value;
   const known = hosts.get(opts.fetch) ?? new Map();
   hosts.set(opts.fetch, known);
   const { origin, host } = new URL(url);
@@ -468,7 +580,7 @@ export function fetchMappedStationDepartures(
     value,
     expiresAt: now + Math.max(12000, (feed.pollIntervalSeconds ?? 12) * 1000),
   });
-  return decode(value);
+  return value;
 }
 
 /** Per-stop APIs only fetch requested nearby stops, never every stop on a route. */
@@ -507,17 +619,38 @@ export function createMappedDeparturesSource(
               )
               .map((feed) => ({ stopId, routeIds, feed })),
           );
-          const selected = jobs.slice(0, Math.max(0, Math.min(40, filter.maxSubrequests ?? 40)));
+          const batches = new Map(
+            feeds
+              .filter((feed) => feed.stopBatch)
+              .map((feed) => [
+                feed,
+                fetchMappedStopDepartures(
+                  opts,
+                  feed,
+                  jobs.filter((job) => job.feed === feed).map(({ stopId }) => stopId),
+                ),
+              ]),
+          );
+          const limit = Math.max(0, Math.min(40, filter.maxSubrequests ?? 40) - batches.size);
+          const selected = [
+            ...jobs.filter(({ feed }) => feed.stopBatch),
+            ...jobs.filter(({ feed }) => !feed.stopBatch).slice(0, limit),
+          ];
+          const readJob = async ({ stopId, feed }: (typeof jobs)[number]) => {
+            const batch = batches.get(feed);
+            if (!batch) return fetchMappedStationDepartures(opts, feed, stopId);
+            const result = (await batch).get(stopId)!;
+            if (result.status === "rejected") throw result.reason;
+            return result.value;
+          };
           const results: PromiseSettledResult<readonly ArrivalPrediction[]>[] = [];
           for (let i = 0; i < selected.length; i += 4)
             results.push(
               ...(await Promise.allSettled(
                 selected
                   .slice(i, i + 4)
-                  .map(async ({ stopId, routeIds, feed }) =>
-                    (await fetchMappedStationDepartures(opts, feed, stopId)).filter((arrival) =>
-                      routeIds.has(arrival.routeId),
-                    ),
+                  .map(async (job) =>
+                    (await readJob(job)).filter((arrival) => job.routeIds.has(arrival.routeId)),
                   ),
               )),
             );
