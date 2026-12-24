@@ -1,0 +1,263 @@
+{
+  "id": "sound-transit-rail",
+  "name": "Sound Transit Link and Sounder",
+  "shortName": "ST Rail",
+  "serviceArea": "Seattle, Bellevue, Redmond, Everett and Tacoma",
+  "brandColor": "#003A70",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 47.28,
+      "maxLat": 47.99,
+      "minLon": -122.42,
+      "maxLon": -122.09
+    },
+    {
+      "minLat": 47.14,
+      "maxLat": 47.5,
+      "minLon": -122.52,
+      "maxLon": -122.2
+    }
+  ],
+  "focus": {
+    "lat": 47.5984,
+    "lon": -122.328
+  },
+  "cityPresets": [
+    {
+      "name": "Westlake Station",
+      "lat": 47.611572,
+      "lon": -122.33672
+    },
+    {
+      "name": "King Street Station",
+      "lat": 47.597702,
+      "lon": -122.329456
+    },
+    {
+      "name": "SeaTac/Airport Station",
+      "lat": 47.445381,
+      "lon": -122.296898
+    },
+    {
+      "name": "Bellevue Downtown Station",
+      "lat": 47.615223,
+      "lon": -122.192084
+    },
+    {
+      "name": "Tacoma Dome Station",
+      "lat": 47.239571,
+      "lon": -122.427024
+    }
+  ],
+  "popularSurfaceRoutes": ["100479", "2LINE", "TLINE", "SNDR_TL", "SNDR_EV"],
+  "routeShortNames": {
+    "100479": "1 Line",
+    "2LINE": "2 Line",
+    "TLINE": "T Line",
+    "SNDR_EV": "N Line",
+    "SNDR_TL": "S Line",
+    "1-SHUTTLE": "1 Line Shuttle",
+    "2-SHUTTLE": "2 Line Shuttle"
+  },
+  "modes": ["rail", "bus"],
+  "stationService": {
+    "routeType": "rail",
+    "livePredictions": false
+  },
+  "attribution": {
+    "name": "Sound Transit",
+    "url": "https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd/transit-data-terms-use",
+    "license": "Provided \"AS IS\" by Sound Transit under the Sound Transit Transit Data Terms of Use.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Sound Transit Rail GTFS",
+        "url": "https://www.soundtransit.org/GTFS-rail/40_gtfs.zip",
+        "cacheFileName": "sound-transit-rail-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#003A70",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://feeds.soundtransit.org/vehicle_positions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "duplicateTripIdSuffixPattern": "\\.\\d+$",
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://feeds.soundtransit.org/trip_updates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "duplicateTripIdSuffixPattern": "\\.\\d+$",
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/st-service-alerts-prod/alerts.pb",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["100479", "2LINE", "TLINE", "SNDR_TL", "SNDR_EV"],
+    "routeLineMap": {
+      "1-SHUTTLE": "100479",
+      "2-SHUTTLE": "2LINE"
+    },
+    "rules": [
+      {
+        "priority": 800,
+        "match": {
+          "textPatterns": [
+            "^(?:sound transit services will operate on a modified schedule thursday, december (?:24|31),? and friday, (?:december 25|january 1),? due to [\\w'’ ]+ holiday\\.?\\s+){0,2}(?:december (?:24|31) - [\\w'’ ]+? sounder trains will run on a (?:reduced )?(?:weekday|saturday|sunday) schedule\\. (?:december 25 - christmas day|january 1 - new year['’]s day) sounder trains will have no service\\.\\s*){1,2}$"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 700,
+        "match": {
+          "textPatterns": [
+            "^(?:(?:n|s) line|sounder)?[^.]{0,120}\\btrain (?:#|no\\.? ?)?\\d{4}\\b[^.]{0,120}\\b(?:is|are|has been|will be) cancell?ed\\b(?![\\s\\S]*\\b(?:suspen\\w+|all (?:trains|service|trips))\\b)"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\bsuspen(?:d|ds|ded|ding|sion|sions)\\b",
+            "^(?!(?:sound transit services will operate on a modified schedule thursday, december (?:24|31),? and friday, (?:december 25|january 1),? due to [\\w'’ ]+ holiday\\.?\\s+){0,2}(?:december (?:24|31) - [\\w'’ ]+? sounder trains will run on a (?:reduced )?(?:weekday|saturday|sunday) schedule\\. (?:december 25 - christmas day|january 1 - new year['’]s day) sounder trains will have no service\\.\\s*){1,2}$)[\\s\\S]*\\bno (?:(?:1|2|t|n|s)[- ]line |link |light rail |sounder |rail |train |passenger )*(?:service|trains)\\b(?! (?:changes?|disruptions?|interruptions?|impacts?|delays?))",
+            "\\b(?:will not|won['’]t|not|aren['’]t|isn['’]t|can(?:not|['’]t)|unable to) (?:be )?(?:run|running|operate|operating|serve|serving|stop(?:ping)? at|in service)\\b",
+            "\\b(?:all|every|both) (?:[\\w-]+ ){0,4}(?:trains?|trips?|service|lines?) (?:is|are|has been|have been|will be)? ?(?:cancell?ed|halted|stopped|shut ?down)\\b",
+            "\\b(?:(?:1|2|t|n|s)[- ]lines?|link(?: light rail)?|light rail|sounder|trains?|rail|service) (?:is|are|has been|have been|will be) (?:temporarily |currently )?(?:halted|stopped|shut ?down|cancell?ed until|out of service|unavailable)\\b",
+            "\\b(?<!(?:parking|garage|lot|entrance|elevator|escalator|office)[^.]{0,60})stations? (?:(?:is|are|will be|has been|have been) )?(?:currently |temporarily )?clos(?:ed|ures?|ing)\\b",
+            "\\b(?:trains|link|sounder)\\b[^.]{0,40}\\b(?:bypass(?:ing)?|skip(?:ping)?|not stopping)\\b",
+            "\\b(?:shuttle|bus(?:es)?|bus bridge)\\b[^.]{0,60}\\b(?:replac(?:e|es|ed|ing)|instead of|in place of|in lieu of|between)\\b",
+            "\\breplac(?:ed|ing) (?:by|with) (?:free |link )*(?:shuttle|bus)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 210,
+        "match": {
+          "titleIncludes": ["elevator", "escalator"]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 150,
+        "match": {
+          "textIncludes": [
+            "single track",
+            "single-track",
+            "single tracking",
+            "single-tracking",
+            "platform change",
+            "opposite platform",
+            "one platform",
+            "same platform",
+            "delay",
+            "delays",
+            "delayed",
+            "reduced service",
+            "less frequent",
+            "every 20 minutes",
+            "every 30 minutes",
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "modified schedule",
+            "reduced schedule",
+            "reduced weekday schedule"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "titleIncludes": ["parking"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 1,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "December 25 - Christmas Day: Sounder trains will have no service.",
+        "url": "https://www.soundtransit.org/ride-with-us/know-before-you-go/holiday-service",
+        "routeIds": ["SNDR_TL", "SNDR_EV"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year's Day, Friday, Jan. 1, 2027 - Sounder: No service",
+        "url": "https://www.soundtransit.org/ride-with-us/know-before-you-go/holiday-service",
+        "routeIds": ["SNDR_TL", "SNDR_EV"]
+      }
+    ]
+  }
+}

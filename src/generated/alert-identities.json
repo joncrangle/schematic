@@ -4712,6 +4712,77 @@
       },
       "tripBuckets": 2
     },
+    "sound-transit-rail": {
+      "sourceHash": "94da2e3ed7cddaa3b5a0756073f3b6c354b1f458f9c1031d76642862366f570e",
+      "generation": "3a15f524584892f9e6f9da500c5c0a6c52ae7b1a619c99b7b1048491bd9169d9",
+      "trips": {
+        "0": {
+          "hash": "45a36c23e0f6bb2e1095a0ed6988d46d853174a4fca6a82f949d6e279fa38660",
+          "bytes": 36397
+        },
+        "1": {
+          "hash": "5cc1a40ab6315180db2e7646b1771a7b1207550d012eb839d0d46edb6882072c",
+          "bytes": 35852
+        },
+        "2": {
+          "hash": "031f9a873a4e3af572e97c05ff7d0db85cf5913f7ac3ad1e060663ff10e85ac7",
+          "bytes": 36426
+        },
+        "3": {
+          "hash": "691ba982d317c2983cf4f6ba240298a5a3976f0f561bacb2e7a1b66c47b3b000",
+          "bytes": 36602
+        },
+        "4": {
+          "hash": "c29fe1c298c7f6a38595f4de201912a5c617ae54adf4da7bec9c2d98949360d8",
+          "bytes": 36433
+        },
+        "5": {
+          "hash": "af80dacc2ab474aba5de3ab723f8bac05395fd43c5a567d96413186ea480157c",
+          "bytes": 35826
+        },
+        "6": {
+          "hash": "99d99e0ab24fded93f35db9b1fb0981d7c7f52968dac65d787a9a0dff94923f2",
+          "bytes": 37277
+        },
+        "7": {
+          "hash": "5770a02e67f387a99ad0c4b0b4769d5fc19da4c0358cbd4e91ecccbea824015b",
+          "bytes": 36004
+        },
+        "8": {
+          "hash": "aea158b76e41a58d314fd624b81e78fa12eeb5c6d80b45daaa553edfecd3cb83",
+          "bytes": 35745
+        },
+        "9": {
+          "hash": "107a8d7d1eb3ecd4d3cdb7077f1684ff722dfbd2fde06e0cb34c8435e17a3abb",
+          "bytes": 37442
+        },
+        "10": {
+          "hash": "7f184d4497dad80a9df519a37673b130aa452c14ce64ecbaa72f7c43a56aa73b",
+          "bytes": 36098
+        },
+        "11": {
+          "hash": "6a4e6643d518418f0d1bc3f675412244c9bc0bf565b69a09c6cffc60a3d9e2d7",
+          "bytes": 35557
+        },
+        "12": {
+          "hash": "6303b302513735d97e72bd4c7661e0a72ed4fe6140f8a067e004cfb1f9fcc47c",
+          "bytes": 36454
+        },
+        "13": {
+          "hash": "5ffcc6eb8e54097bc81bddfa17eeb30ce4169bc278768602c4abc4ab3b03cfe5",
+          "bytes": 35847
+        },
+        "14": {
+          "hash": "5d83631485bbae3724b1f11d66393009991c6eaeba8aa80171d24b2b146ec021",
+          "bytes": 35426
+        },
+        "15": {
+          "hash": "560c7e320e1c7b8d98b73ca9c452289745ce4e1f566c415fba26558ca486d049",
+          "bytes": 36597
+        }
+      },
+      "tripBuckets": 16
+    },
     "south-bend-transpo": {
       "sourceHash": "64353a288aed783a3352463b2f485358bd265b95fccd8d3fb56558d7d6a54dbc",
       "generation": "ec5d96607f69443d0b9dddc772d9a2249285ee57b9cbe8a020619be3818014e7",
