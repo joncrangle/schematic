@@ -39,7 +39,9 @@ export function listedOutageAlert(
   const code = alert.targets?.find(({ stopId }) => stopId)?.stopId;
   // A listed station we don't draw can share its name with one we do.
   const named = code
-    ? { stationName: published || code }
+    ? {
+        stationName: published || resolveAgencyStationReference(code, options)?.stationName || code,
+      }
     : resolveAgencyStationReference(published, options);
   const places = stations.length > 0 ? stations : named && (published || code) ? [named] : [];
   // The operator can leave a station's name out while still giving its code.
