@@ -68,6 +68,7 @@ it.each([
   ["All GoElm service except paratransit is suspended"],
   ["All service is suspended Wednesday, December 23 and Thursday, December 24 due to snow"],
   ["All service is suspended from Tuesday through Friday"],
+  ["No service today", "The transit center is closed."],
 ])("rates %s %s as a network suspension", async (title, text?: string) => {
   expect(await rate(title, text)).toBe("severe");
 });
