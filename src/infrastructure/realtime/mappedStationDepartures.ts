@@ -46,7 +46,7 @@ function departureTime(value: string, timeZone?: string, localTimeNow?: number):
     }
     return result;
   }
-  if (timeZone && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?$/.test(value))
+  if (timeZone && /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?$/.test(value))
     return parseWallClock(value.slice(0, 19).replace("T", " "), timeZone);
   if (!/(Z|[+-]\d{2}:\d{2})$/.test(value))
     throw new Error("Departure timestamp requires an offset or declared time zone");
@@ -156,6 +156,9 @@ export function decodeMappedStationDepartures(
       rawEntityId: undefined,
     }));
   }
+  const { emptyAnswer } = mapping;
+  if (emptyAnswer && trimmedString(mappedField(body, emptyAnswer.field)) === emptyAnswer.value)
+    return [];
   const routes = mappedField(body, mapping.routesPath);
   if (!Array.isArray(routes)) throw new Error("Station departures routes were not an array");
   const arrivals: ArrivalPrediction[] = [];
@@ -261,8 +264,11 @@ export function decodeMappedStationDepartures(
       if (!Number.isFinite(predictedTime))
         throw new Error("Invalid absolute station departure timestamp");
       const scheduledTime = scheduled ?? predictedTime;
+      const sign = trimmedString(mappedField(departure, mapping.headsignField)) ?? headsign;
       const departureHeadsign =
-        trimmedString(mappedField(departure, mapping.headsignField)) ?? headsign;
+        sign && mapping.headsignPattern
+          ? (new RegExp(mapping.headsignPattern, "u").exec(sign)?.[1] ?? sign)
+          : sign;
       const marker = trimmedString(mappedField(departure, mapping.realtimeMarkerField));
       const isTimetabled =
         marker !== undefined &&
@@ -385,6 +391,73 @@ export async function fetchMappedStationDepartures(
     feed.responseMapping!,
     feed.lineIds,
     (opts.now ?? Date.now)(),
+  );
+}
+
+/**
+ * One stop's rows under the trip feed's own trip IDs, less those the operator has cancelled.
+ * `partial` means its cancellations could not be read, so a row may be cancelled.
+ */
+export async function fetchAddedDepartures(
+  opts: Options,
+  feed: MappedFeed,
+  stopId: string,
+): Promise<{ readonly predictions: readonly ArrivalPrediction[]; readonly partial: boolean }> {
+  const { tripId: template, serviceDayStartHour, cancellations } = feed.addsToTripFeed!;
+  const [rows, withdrawn] = await Promise.all([
+    fetchMappedStationDepartures(opts, feed, stopId),
+    cancellations
+      ? readDocument(opts, { ...feed, url: cancellations.url }, [])
+          .then((body) => withdrawnTripIds(body, requestedStopId(feed, stopId), cancellations))
+          .catch(() => undefined)
+      : new Set<string>(),
+  ]);
+  const serviceDay = new Intl.DateTimeFormat("en-CA", { timeZone: feed.responseMapping!.timeZone });
+  return {
+    partial: withdrawn === undefined,
+    predictions: rows
+      .filter(({ tripId }) => !withdrawn?.has(tripId))
+      .map((row) => {
+        const scheduled = row.predictedTime - row.delaySeconds * 1000;
+        const date = serviceDay
+          .format(scheduled - serviceDayStartHour * 3_600_000)
+          .replaceAll("-", "");
+        const fields: Record<string, string> = { date, routeId: row.routeId, tripId: row.tripId };
+        return {
+          ...row,
+          // The board lists departures alone, so none of its rows is a trip ending here.
+          isTerminalCall: false,
+          ...(row.headsign ? { isHeadsignFallback: true as const } : {}),
+          tripId: template.replace(/\{(date|routeId|tripId)\}/g, (_, field) => fields[field]!),
+        };
+      }),
+  };
+}
+
+/** The trips an operator lists as cancelled, or as no longer serving this stop. */
+function withdrawnTripIds(
+  body: unknown,
+  stopId: string,
+  source: NonNullable<NonNullable<MappedFeed["addsToTripFeed"]>["cancellations"]>,
+): ReadonlySet<string> {
+  const trips = mappedField(body, source.tripsPath);
+  if (!Array.isArray(trips)) throw new Error("Cancelled trips were not an array");
+  const { stops } = source;
+  const isFalse = (value: unknown) => value != null && !mappedFlag(value);
+  return new Set(
+    trips.flatMap((trip) => {
+      const calls = stops && mappedField(trip, stops.path);
+      const isWithdrawn =
+        isCancelled(mappedField(trip, source.cancelledField)) ||
+        (Array.isArray(calls) &&
+          calls.some(
+            (call) =>
+              trimmedString(mappedField(call, stops!.stopIdField)) === stopId &&
+              (isCancelled(mappedField(call, stops!.cancelledField)) ||
+                isFalse(mappedField(call, stops!.servedField))),
+          ));
+      return isWithdrawn ? (trimmedString(mappedField(trip, source.tripIdField)) ?? []) : [];
+    }),
   );
 }
 

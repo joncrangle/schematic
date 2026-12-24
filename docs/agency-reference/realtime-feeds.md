@@ -464,6 +464,20 @@ the board lists trains. If the board is empty or fails, the bulk feed stands. Li
 only platforms where the line starts, since a through platform would lose its other
 direction.
 
+Declare `addsToTripFeed` instead where the trip feed is right about every trip it names but
+names one only shortly before it starts. The board then adds the trips the feed doesn't name and
+hides nothing, so `departurePlatformIds` may list any station where trips start. `tripId` builds
+the feed's own trip ID from a row's `{date}`, `{routeId}` and `{tripId}`, and
+`serviceDayStartHour` puts a trip after midnight on the day before. A row disappears once the
+feed names its trip, even to cancel it. `cancellations` names the operator's list of cancelled
+trips and skipped stops; if that list can't be read, the rows stay and the station is marked
+partial. Mark untracked rows with `realtimeMarkerField` and `untrackedPattern`, so they are
+dashed. The timetable names each destination, and `headsignField` stands in for a trip it lacks.
+
+GO Transit needs this. Every train at Union starts or ends there, and in samples on 2026-12-24
+the feed named one at most 13 minutes before it left. `Stop/NextService` listed every start in
+the next hour at Union and nine other stops. It has no UP Express trains.
+
 For POST, declare `method: "POST"` and a `bodyTemplate` object whose string
 values substitute `{stopId}` and `{date}`. `dateTimezone` picks the local date
 (default UTC). A body requires POST.
@@ -522,7 +536,8 @@ Workers limitation with dated evidence in the agency's issue.
 
 - Closed stops and cancelled, terminal, and off-route calls are excluded.
 - Missing route arrays, departure arrays, or bad timestamps fail the read
-  rather than returning an empty board.
+  rather than returning an empty board. `emptyAnswer` names the field and value of
+  an answer that has no array because nothing leaves soon.
 - A decoded nested board, empty or not, overrides bulk trip predictions for its
   stops and declared routes.
 - Without a mapping, the flat `line` / `directionText` / relative-minute

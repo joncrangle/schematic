@@ -1377,12 +1377,18 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   directionField: Schema.optional(NonBlankStringSchema),
   directionPattern: Schema.optional(IncidentIdentityPatternSchema),
   headsignField: Schema.optional(NonBlankStringSchema),
+  /** Its capture group is the destination, where a sign also carries the line. */
+  headsignPattern: Schema.optional(IncidentIdentityPatternSchema),
   tripIdField: Schema.optional(NonBlankStringSchema),
   realtimeField: Schema.optional(NonBlankStringSchema),
   cancelledField: Schema.optional(NonBlankStringSchema),
   offRouteField: Schema.optional(NonBlankStringSchema),
   stopClosedField: Schema.optional(NonBlankStringSchema),
   terminalField: Schema.optional(NonBlankStringSchema),
+  /** The field and value of an answer that says nothing leaves soon and so has no `routesPath`. */
+  emptyAnswer: Schema.optional(
+    Schema.Struct({ field: NonBlankStringSchema, value: NonBlankStringSchema }),
+  ),
 });
 export type StationDeparturesResponseMapping = Schema.Schema.Type<
   typeof StationDeparturesResponseMappingSchema
@@ -1416,6 +1422,39 @@ const stationDeparturesFeedSchema = Schema.Struct({
     Schema.Array(NonBlankStringSchema).check(Schema.isMinLength(1)),
   ),
   emptyBoardIsError: Schema.optional(Schema.Boolean),
+  /**
+   * For a trip feed that names a trip only shortly before it starts: the board adds the trips the
+   * feed doesn't name, and the feed's own calls all stay.
+   */
+  addsToTripFeed: Schema.optional(
+    Schema.Struct({
+      /** The trip feed's ID for a row, from its `{date}` (service day), `{routeId}` and `{tripId}`. */
+      tripId: NonBlankStringSchema,
+      /** Local hour that starts the service day; an earlier trip belongs to the day before. */
+      serviceDayStartHour: Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 12 })),
+      /**
+       * The operator's list of cancelled trips, by the row's own trip ID, read with the feed's
+       * credential. If it can't be read the rows stay, and the station is marked partial.
+       */
+      cancellations: Schema.optional(
+        Schema.Struct({
+          url: HttpUrlSchema,
+          tripsPath: NonBlankStringSchema,
+          tripIdField: NonBlankStringSchema,
+          cancelledField: NonBlankStringSchema,
+          /** Stops the trip no longer serves, though the rest of it runs. */
+          stops: Schema.optional(
+            Schema.Struct({
+              path: NonBlankStringSchema,
+              stopIdField: NonBlankStringSchema,
+              cancelledField: NonBlankStringSchema,
+              servedField: NonBlankStringSchema,
+            }),
+          ),
+        }),
+      ),
+    }),
+  ),
   /**
    * One request asks for several stops, comma-separated in `{stopId}`, and one flat list answers.
    * A stop the answer doesn't name was not read, so its last board stays up as stale.
@@ -1453,6 +1492,20 @@ const stationDeparturesFeedSchema = Schema.Struct({
     if (feed.pageToken && !feed.responseMapping)
       return { path: ["pageToken"], issue: "requires responseMapping" };
     const { timeFormat, timeZone, dateField } = feed.responseMapping ?? {};
+    if (
+      feed.addsToTripFeed &&
+      (feed.method === "POST" || !timeZone || !feed.responseMapping?.tripIdField)
+    )
+      return {
+        path: ["addsToTripFeed"],
+        issue: "requires GET and a responseMapping with timeZone and tripIdField",
+      };
+    const { cancellations } = feed.addsToTripFeed ?? {};
+    if (cancellations && new URL(cancellations.url).origin !== new URL(feed.url).origin)
+      return {
+        path: ["addsToTripFeed", "cancellations", "url"],
+        issue: "must share the feed's origin",
+      };
     if (feed.responseMapping?.untrackedPattern && !feed.responseMapping.realtimeMarkerField)
       return {
         path: ["responseMapping", "untrackedPattern"],

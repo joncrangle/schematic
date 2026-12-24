@@ -255,6 +255,8 @@ export interface ArrivalPrediction {
    * before.
    */
   readonly headsign?: string;
+  /** The headsign is another system's wording, so it names the row only if the timetable can't. */
+  readonly isHeadsignFallback?: true;
   /**
    * Additive fusion marker: freshness of the source that served this
    * prediction. Absent (= live) when fetched from upstream in this call;
