@@ -17,6 +17,9 @@ export interface LocaleMessages {
       readonly body: string;
       readonly qualifiedTitle: string;
       readonly delaysRemainBody: string;
+      readonly closureOverTitle: string;
+      readonly closureOverBody: string;
+      readonly closureOverGenericBody: string;
     };
   };
 }
@@ -40,6 +43,11 @@ export const LOCALE_MESSAGES = {
         body: "Normal service has resumed on {target}.",
         qualifiedTitle: "⚠️ Service Update: {target}",
         delaysRemainBody: "The severe disruption on {target} has ended; delays may remain.",
+        closureOverTitle: "ℹ️ Closure Over: {target}",
+        closureOverBody:
+          "The closure for {date} is over. Check the schedule for the next service on {target}.",
+        closureOverGenericBody:
+          "The closure for {date} is over. Check the schedule for the next service.",
       },
     },
   },
@@ -61,6 +69,11 @@ export const LOCALE_MESSAGES = {
         qualifiedTitle: "⚠️ Mise à jour du service : {target}",
         delaysRemainBody:
           "{target} : la perturbation majeure est terminée, mais des retards sont encore possibles.",
+        closureOverTitle: "ℹ️ Fermeture terminée : {target}",
+        closureOverBody:
+          "La fermeture du {date} est terminée. Consultez l’horaire pour connaître le prochain service : {target}.",
+        closureOverGenericBody:
+          "La fermeture du {date} est terminée. Consultez l’horaire pour connaître le prochain service.",
       },
     },
   },
