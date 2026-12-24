@@ -1,5 +1,9 @@
 import * as Effect from "effect/Effect";
-import type { SourceAgencyScopeLookup } from "~/domain/surface/boarding";
+import type {
+  SourceAgencyScopeLookup,
+  TripFactsWarmer,
+  TripTerminalLookup,
+} from "~/domain/surface/boarding";
 import {
   RealtimeError,
   type RealtimeFetchOptions,
@@ -13,6 +17,8 @@ export interface StopBoardOptions extends VendorOptions {
   readonly agencyId: string;
   readonly getScheduledStopTimes?: ScheduledStopLookup;
   readonly getSourceAgencyScope?: SourceAgencyScopeLookup;
+  readonly getTripTerminals?: TripTerminalLookup;
+  readonly warmTripFacts?: TripFactsWarmer;
 }
 
 const CONCURRENCY = 4;
@@ -20,19 +26,23 @@ const CONCURRENCY = 4;
 const MAX_BOARDS_PER_READ = 14;
 /** Timetables print whole minutes, while boards may keep the seconds. */
 const SAME_CALL_MS = 60_000;
+/** The published calls a row may be when its board names no trip. */
+const MAX_EARLY_MS = 15 * 60_000;
+const MAX_LATE_MS = 90 * 60_000;
 
 export interface BoardNames {
   readonly routesByShortName?: ReadonlyMap<string, readonly string[]>;
   readonly stopsByCode?: ReadonlyMap<string, readonly string[]>;
 }
 
-/** One live row of a stop's board, with the scheduled time it is running to. */
+/** One live row of a stop's board. */
 export interface BoardEstimate {
   readonly stopId: string;
   /** Every static route with the row's short name. */
   readonly routeIds: readonly string[];
-  readonly tripId: string;
-  readonly scheduled: number;
+  /** Absent, as is the time it is running to, where the board names no trip. */
+  readonly tripId?: string;
+  readonly scheduled?: number;
   readonly predicted: number;
   readonly vehicleId?: string;
   readonly destination?: string;
@@ -55,11 +65,13 @@ function callOf(
   estimate: BoardEstimate,
   calls: readonly ScheduledCall[],
 ): ScheduledCall | undefined {
+  const { scheduled } = estimate;
+  if (scheduled === undefined) return undefined;
   const same = calls.filter(
     (call) =>
       call.stopId === estimate.stopId &&
       estimate.routeIds.includes(call.routeId) &&
-      Math.abs(call.time - estimate.scheduled) < SAME_CALL_MS,
+      Math.abs(call.time - scheduled) < SAME_CALL_MS,
   );
   return (
     same.find((call) => call.tripId === estimate.tripId) ??
@@ -67,6 +79,53 @@ function callOf(
     same.find((call) => call.boardable) ??
     same[0]
   );
+}
+
+/**
+ * Rows without a trip that only end at their stop. A row is one only when every published call it
+ * could be is a last call, so a bus that may leave again stays listed.
+ */
+async function endingRows(
+  rows: readonly BoardEstimate[],
+  calls: readonly ScheduledCall[],
+  options: StopBoardOptions,
+): Promise<ReadonlySet<BoardEstimate>> {
+  const ending = new Set<BoardEstimate>();
+  const unsure: { row: BoardEstimate; near: ScheduledCall[] }[] = [];
+  const byRoute = new Map<string, Set<string>>();
+  for (const row of rows) {
+    const here = calls.filter(
+      (call) => call.stopId === row.stopId && row.routeIds.includes(call.routeId),
+    );
+    if (!here.some((call) => !call.boardable)) continue;
+    if (!here.some((call) => call.boardable)) {
+      ending.add(row);
+      continue;
+    }
+    const near = here.filter(
+      (call) =>
+        call.time <= row.predicted + MAX_EARLY_MS && call.time >= row.predicted - MAX_LATE_MS,
+    );
+    unsure.push({ row, near });
+    for (const { routeId, tripId } of near)
+      byRoute.set(routeId, (byRoute.get(routeId) ?? new Set()).add(tripId));
+  }
+  if (!byRoute.size || !options.getTripTerminals) return ending;
+  const trips = new Map([...byRoute].map(([routeId, ids]) => [routeId, [...ids]]));
+  if (options.warmTripFacts) await Effect.runPromise(options.warmTripFacts(trips));
+  const signs = new Map<string, string | undefined>();
+  for (const [routeId, ids] of trips)
+    for (const [tripId, { headsign }] of await Effect.runPromise(
+      options.getTripTerminals(routeId, ids),
+    ))
+      signs.set(tripId, headsign?.trim().toLowerCase());
+  for (const { row, near } of unsure) {
+    const destination = row.destination?.toLowerCase();
+    if (!destination || near.some((call) => !signs.get(call.tripId))) continue;
+    const same = near.filter((call) => signs.get(call.tripId)!.endsWith(destination));
+    if (same.length && same.every((call) => !call.boardable)) ending.add(row);
+  }
+  return ending;
 }
 
 /** Reads each wanted stop's board and joins its live rows to the published timetable. */
@@ -123,15 +182,24 @@ export async function fetchStopBoardArrivals(
     routeIds.some((routeId) => isWanted(routeId, stopId)),
   );
   if (!wanted.length) return { arrivals: [], partial };
-  const calls = await Effect.runPromise(
-    lookup(
-      [...new Set(wanted.flatMap(({ routeIds }) => routeIds))],
-      new Set(wanted.map(({ stopId }) => stopId)),
-    ),
+  const untripped = wanted.filter(({ tripId }) => tripId === undefined);
+  const readCalls = lookup(
+    [...new Set(wanted.flatMap(({ routeIds }) => routeIds))],
+    new Set(wanted.map(({ stopId }) => stopId)),
   );
+  let calls: readonly ScheduledCall[] = [];
+  let ending: ReadonlySet<BoardEstimate> = new Set();
+  try {
+    calls = await Effect.runPromise(readCalls);
+    ending = await endingRows(untripped, calls, options);
+  } catch (error) {
+    // Rows without a trip read whole on their own, so a missing timetable hides none of them.
+    if (untripped.length < wanted.length) throw error;
+    partial = true;
+  }
   const arrivals = wanted.flatMap((estimate): ArrivalPrediction[] => {
     const call = callOf(estimate, calls);
-    if (call && !call.boardable) return [];
+    if ((call && !call.boardable) || ending.has(estimate)) return [];
     const { stopId, routeIds } = estimate;
     // An unmatched bus on a shared short name goes to a route that serves the stop.
     const routeId =
@@ -141,9 +209,12 @@ export async function fetchStopBoardArrivals(
       ) ??
       routeIds.find((id) => isWanted(id, stopId))!;
     if (!isWanted(routeId, stopId)) return [];
+    // Stops of one station share the ID, so a bus passing both is listed once.
+    const run =
+      estimate.tripId ?? `${routeId}:${estimate.vehicleId ?? ""}:${estimate.destination ?? ""}`;
     return [
       {
-        tripId: call?.tripId ?? `${vendor.kind}:${estimate.tripId}`,
+        tripId: call?.tripId ?? `${vendor.kind}:${run}`,
         routeId,
         stopId,
         directionId: 0,
@@ -151,9 +222,11 @@ export async function fetchStopBoardArrivals(
         ...(estimate.vehicleId ? { vehicleId: estimate.vehicleId } : {}),
         stopSequence: call?.stopSequence ?? 0,
         predictedTime: estimate.predicted,
-        delaySeconds: (estimate.predicted - estimate.scheduled) / 1000,
+        delaySeconds:
+          estimate.scheduled === undefined ? 0 : (estimate.predicted - estimate.scheduled) / 1000,
         scheduleRelationship: "SCHEDULED",
         isRealtime: true,
+        ...(estimate.tripId === undefined ? { isTerminalCall: false } : {}),
         // Without a trip to name the destination, the bus's own sign does.
         ...(call || !estimate.destination ? {} : { headsign: estimate.destination }),
       },

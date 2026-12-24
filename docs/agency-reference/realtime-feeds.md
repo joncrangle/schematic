@@ -1133,6 +1133,21 @@ the same reason. Times are whole minutes, so a bus still listed stays due for on
 say "No current prediction", so check that `stop_id`s still match after a static release. No fleet
 positions are published.
 
+### Bus listings
+
+Add `"layout": "bus-listing"` for a page that lists upcoming buses by number and names no trip, asked
+for as `?s=<stop_id>`. Each row's link states the route's `route_short_name` in `r`.
+
+- `Bus 310 · 11:55 AM`, `arriving in 3 minutes`, `Arriving` and `Departing` are live. A
+  `scheduled` or `scheduled (no GPS signal)` row has no bus, so it is the timetable's and never live.
+  `Departed` is dropped. Any other wording marks the read partial.
+- Minutes count from the page's own `last update` clock. A page over five minutes old fails.
+- Rows are never joined to a trip. Each shows the sign the page gives it.
+- The timetable is read only to drop a bus that ends here, and only when every published call it could
+  be is a last call with that sign. Without the timetable, every bus stays and the read is partial.
+- The page lists the next 25 rows at a stop, timetable rows included, so at a busy hub a tracked bus
+  further ahead isn't listed yet.
+
 ## Route and stop estimates
 
 Declare `kind: "route_stop_etas"` for an operator's own service that answers for one route at one stop
