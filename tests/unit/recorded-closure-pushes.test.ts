@@ -114,7 +114,8 @@ async function replay(
     timetable,
   }: {
     start?: string;
-    source?: AlertSource;
+    /** Null for an agency with no alert source. */
+    source?: AlertSource | null;
     manifest?: AgencyManifest;
     /** Adds a second page, which is read in full. */
     hasBoard?: boolean;
@@ -125,7 +126,10 @@ async function replay(
     timetable?: Readonly<Record<string, readonly number[]>>;
   } = {},
 ) {
-  const sources = hasBoard ? [source, { ...board, coverage: undefined } as AlertSource] : [source];
+  const sources: AlertSource[] = [
+    ...(source ? [source] : []),
+    ...(hasBoard ? [{ ...board, coverage: undefined } as AlertSource] : []),
+  ];
   let clock = 0;
   let isRejected = false;
   const payloads: PushPayload[] = [];
@@ -248,6 +252,46 @@ it.each([
   expect(payloads.at(-1)!.body).toBe(
     "The closure for December 25 is over. Check the schedule for the next service.",
   );
+});
+
+it("pushes and clears each run of recorded days once at an agency with no alert source", async () => {
+  const { sent } = await replay(
+    [
+      { now: "2026-12-23T17:00:00Z" },
+      { now: "2026-12-24T06:00:00Z" },
+      { now: "2026-12-24T17:00:00Z" },
+      { now: "2026-12-25T06:00:00Z" },
+      { now: "2026-12-26T06:00:00Z" },
+      { now: "2026-12-26T17:00:00Z" },
+    ],
+    { source: null },
+  );
+  expect(sent).toEqual([
+    [0, 0],
+    [1, 0],
+    [0, 0],
+    [1, 0],
+    [0, 1],
+    [0, 0],
+  ]);
+});
+
+it("shows a recorded closure without claiming that notices were read", async () => {
+  const now = at("2026-12-24T17:00:00Z");
+  const snapshot = await Effect.runPromise(
+    fetchAgencyAlerts({
+      agencyId: "fictional",
+      sources: [],
+      fetch,
+      now: () => now,
+      timeZone: manifest.timezone,
+      manifest,
+    }),
+  );
+  expect(snapshot.freshness).toBe("unavailable");
+  expect(
+    snapshot.alerts.filter(({ lifecycle }) => lifecycle === "active").map(({ title }) => title),
+  ).toEqual(["No service on December 24, 2026."]);
 });
 
 it("clears the last recorded date once while every source still fails", async () => {

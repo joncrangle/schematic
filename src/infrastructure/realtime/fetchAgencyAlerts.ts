@@ -149,11 +149,19 @@ export function fetchAgencyAlerts(
   });
 
   if (activeSources.length === 0) {
+    const now = options.now();
     return validateAgencySnapshot(options, {
       agencyId: options.agencyId,
-      generatedAt: options.now(),
+      generatedAt: now,
+      // No notice was read, so a closure the manifest records shows beside "unavailable".
       freshness: "unavailable",
-      alerts: [],
+      alerts: interpretSnapshot(combineAlertFeeds([]), {
+        agencyId: options.agencyId,
+        now,
+        timeZone: options.timeZone,
+        manifest: options.manifest,
+        locale,
+      }).alerts,
     });
   }
 

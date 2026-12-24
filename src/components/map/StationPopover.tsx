@@ -88,10 +88,7 @@ export function StationPopover(props: StationPopoverProps) {
   const linkedCards = useLinkedStationCards(linkedStations, () => userPrefs.preferences.locale);
 
   const reportedStatus = (): StationStatusDisplay => {
-    const own: StationStatusDisplay =
-      props.alertsAvailable === false
-        ? { text: "Normal Service", color: "text-live-400" }
-        : card().status;
+    const own: StationStatusDisplay = card().status;
     // A closure at a linked board leaves this station running, so it reads at most a delay.
     const linked = linkedCards().reduce<StationStatusDisplay["text"]>(
       (worst, { status }) => worseStatus(worst, status === "No Service" ? "Service Delay" : status),

@@ -103,7 +103,7 @@ derives lifecycle and severity, and marks a partial result stale. "Partial"
 includes a source read only in part: the `web` adapter fetches each page
 separately, so one bad page loses that page's advisories and flags the feed
 `partial`. If every source fails, the request fails. With no alert source, Core
-returns an unavailable empty snapshot.
+returns an unavailable snapshot that holds only the closures the manifest records.
 
 Mapless agencies use this snapshot as their whole product. Map-bearing bus
 agencies draw their lines from the same alert attribution as rail agencies.

@@ -1929,7 +1929,8 @@ These run after decoding, for direct and daemon sources alike:
   operator states, with a definite date or named holiday, on a page production
   can't read or in wording the reader can't parse. Each entry has a `date` (`YYYY-MM-DD`), the operator's exact
   `text` and the page's `url`. It shows as upcoming, then as a severe closure on
-  its local day, even when every source fails. Boards drop that service day's
+  its local day, even when every source fails or the agency has none, in which case
+  the app still says live alerts are unavailable. Boards drop that service day's
   timetable calls, but never one with a live estimate. It only adds to the alerts: the
   page still counts as unread, so alerts stay marked as possibly out of date.
   When a source reports the same closure, that alert is shown instead. Each

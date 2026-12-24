@@ -416,6 +416,23 @@
     ]
   },
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "T3 City Transit and Rural Transit will not be operating on Christmas Day (25th December, 2026) and Boxing Day (26th December, 2026).",
+        "url": "https://www.t3transit.ca/"
+      },
+      {
+        "date": "2026-12-26",
+        "text": "T3 City Transit and Rural Transit will not be operating on Christmas Day (25th December, 2026) and Boxing Day (26th December, 2026).",
+        "url": "https://www.t3transit.ca/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "T3 City Transit and Rural Transit will not be operating on New Year's Day (January 1st, 2027)",
+        "url": "https://www.t3transit.ca/"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "9", "11", "12"],
     "routeLineMap": {
       "74361": "1",
