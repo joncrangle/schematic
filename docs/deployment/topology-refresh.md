@@ -160,6 +160,7 @@ workflow files, not these settings.
 | Secret | `DEPLOY_WRANGLER_CONFIG` | Asset job: your whole private `wrangler.jsonc`, as used by `bun run deploy`. Update it whenever that file changes |
 | Secret | `GH_DEPLOY_KEY` | Asset job: the private half of an ed25519 SSH deploy key with write access to the GitHub repository |
 | Secret | `FEED_FLIXBUS_API_KEY` | Asset job: the key in [`.env.example`](../../.env.example), to rebuild both FlixBus schedules. Without it they are reported as failed feeds and keep their stored data |
+| Secret | `FEED_AC_TRANSIT_API_KEY` | Asset job: the key in [`.env.example`](../../.env.example), sent as a header to download AC Transit's timetable. Without it AC Transit is reported as a failed feed and keeps its stored data |
 | Secret | `FEED_WMATA_API_KEY` | Asset job: a WMATA developer key, sent as a header to download its timetables. Without it WMATA is reported as a failed feed and keeps its stored data; other agencies are unaffected |
 | Secret | `PUSH_TOKEN_FORGEJO` | Optional: a `write:repository` token, only if the automatic job token cannot push to Forgejo `main` |
 
