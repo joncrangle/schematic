@@ -1721,6 +1721,15 @@ These run after decoding, for direct and daemon sources alike:
   for that area's lines, and "(Lake Route 5 does not run on holidays)" adds Route 5. An unknown
   area or route, or another line that may be about service that day, leaves the notice unread.
 
+  Any agency's notice may also stop part of its network in a sentence of its own: "Hill Transit
+  will not be operating on the following days:" above a list of full dates, "Christmas Day
+  (Friday, December 25, 2026): No local METRO service", or "Friday, December 25, 2026, ... and
+  there is no service for route 90". The first two need the area in `serviceAreas`, and any
+  service named beside it in `separateServices`. A route must be one line in `lineIds` or
+  `serviceAreas`. List an area's routes by feed id, including those the map doesn't draw. Each day
+  adds a severe part for those routes alone, the notice keeps its own rating, and another
+  sentence about the same area or route that day leaves the day unread.
+
   A notice whose parts each start with a numeric day, such as "12/24 - Buses run
   as normal. 12/25 - Buses do not run.", also adds its closed day. Its title must
   name exactly the same days, as in "Dec. 24 & 25", "12/24-25, 2026" or "New
