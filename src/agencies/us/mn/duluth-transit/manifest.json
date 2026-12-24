@@ -162,6 +162,15 @@
   "alertInterpretation": {
     "rules": [
       {
+        "priority": 616,
+        "match": {
+          "textPatterns": [
+            "^\\W*cancelled evening bus service\\W+scheduled service ends at \\d{1,2}(?::\\d\\d)? ?pm\\. emergency mainline service to run\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 630,
         "match": {
           "sourceField": "category",
