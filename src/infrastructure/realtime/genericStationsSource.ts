@@ -1721,7 +1721,15 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                                                   })
                                                 : swiv
                                                   ? fetchSwivArrivals(swiv, arrivalOptions)
-                                                  : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
+                                                  : routeStopEtas
+                                                    ? fetchRouteStopEtas(
+                                                        routeStopEtas,
+                                                        arrivalOptions,
+                                                      )
+                                                    : fetchSwiftlyArrivals(
+                                                        swiftly!,
+                                                        arrivalOptions,
+                                                      ));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];

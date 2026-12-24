@@ -146,10 +146,11 @@
       "cloudflareMaxCrawlPages": 1,
       "pollIntervalSeconds": 600,
       "noticeBlocks": {
-        "block": ".mb-5 > div",
+        "block": ".mb-5",
         "sections": {
-          "heading": ".bg-secondary"
+          "heading": [".title", ".bg-secondary"]
         },
+        "emptyTexts": ["Ride On Delays and Interruption."],
         "routes": ".bg-secondary",
         "labelledDates": true
       },
