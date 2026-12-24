@@ -259,6 +259,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Please be advised that services are not available on the following holidays: Christmas Day",
+        "url": "https://connect-transit.com/routes/holiday-service"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Please be advised that services are not available on the following holidays: New Year's Day",
+        "url": "https://connect-transit.com/routes/holiday-service"
+      }
+    ],
     "lineIds": ["GN", "LM", "SPH", "RD", "PK", "YW", "BL", "AQ"],
     "routeLineMap": {
       "1885": "GN",

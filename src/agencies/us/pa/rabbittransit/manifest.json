@@ -106,6 +106,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "FRIDAY, DECEMBER 25, CHRISTMAS DAY: No service. Closed in observance of holiday.",
+        "url": "https://www.rabbittransit.org/2026-holiday-service-hours-and-procedures/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "FRIDAY, JANUARY 1, NEW YEAR’S DAY: No service. Closed in observance of holiday.",
+        "url": "https://www.rabbittransit.org/2026-holiday-service-hours-and-procedures/"
+      }
+    ],
     "lineIds": ["100", "101", "200", "300", "501", "800", "1000", "1600", "8300"],
     "rules": [
       {
