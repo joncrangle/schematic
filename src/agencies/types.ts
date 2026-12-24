@@ -1140,6 +1140,13 @@ const gtfsRtFeedFields = {
   tripDirectionSource: Schema.optional(Schema.Literal("static")),
   /** Take each route from the static trip, for a feed whose `route_id` comes from another export. */
   routeIdSource: Schema.optional(Schema.Literal("trip")),
+  /**
+   * For a feed that lists an extra run, or its cancellation, under the scheduled trip's ID and
+   * gives its own ID, the same one plus this suffix, only in `trip_properties`. Core lists each
+   * run under its own ID and finds its static facts without the suffix. Opt-in, declared on
+   * both feeds.
+   */
+  duplicateTripIdSuffixPattern: Schema.optional(TripIdSuffixPatternSchema),
   /** Collapse duplicate upstream vehicle fixes that report the same trip. Opt-in. */
   duplicateVehicleFixes: Schema.optional(DuplicateVehicleFixesSchema),
   /**
@@ -1968,6 +1975,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
         return {
           path: ["stripTripIdSuffixPattern"],
           issue: "can't be combined with tripJoin, stopJoin, tripDirectionSource or routeIdSource",
+        };
+      if (feed.duplicateTripIdSuffixPattern && (feed.tripJoin || feed.stripTripIdSuffixPattern))
+        return {
+          path: ["duplicateTripIdSuffixPattern"],
+          issue: "can't be combined with tripJoin or stripTripIdSuffixPattern",
         };
       if (
         feed.unstartedTrips &&
