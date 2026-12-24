@@ -19,6 +19,7 @@ import { normalizeSimplifyTransitAlerts } from "./simplifyTransitAlerts";
 import { normalizeTripshotRiderNotices } from "./tripshotRiderNotices";
 import { normalizeDowntownerAnnouncements } from "./downtowner/downtownerAnnouncements";
 import { normalizeEtaSpotAnnouncements } from "./etaspot/etaspotAnnouncements";
+import { normalizeScoredServiceAlerts } from "./scoredServiceAlerts";
 import { normalizeServiceMessageList } from "./serviceMessageList";
 import { normalizeOpenTripPlannerAlerts } from "./openTripPlannerAlerts";
 import * as Schema from "effect/Schema";
@@ -225,6 +226,7 @@ export function normalizeVendorJsonAlerts(
   if (parser === "downtowner-announcements") return normalizeDowntownerAnnouncements(payload);
   if (parser === "peak-transit-notices") return normalizePeakTransitNotices(payload);
   if (parser === "bustime-service-bulletins") return normalizeBusTimeServiceBulletins(payload);
+  if (parser === "scored-service-alerts") return normalizeScoredServiceAlerts(payload);
   if (parser === "service-message-list") return normalizeServiceMessageList(payload);
   if (parser === "opentripplanner-subway-alerts")
     return normalizeOpenTripPlannerAlerts(payload, "subway");
