@@ -320,6 +320,59 @@ export function splitDatedSentences(alert: GenericAlert, timeZone: string): read
   return parts ?? [alert];
 }
 
+/** Built on first use, as module evaluation must stay cheap. */
+function compileHolidays() {
+  // "Christmas" is the day itself only where nothing after it, such as "week", makes it more or less.
+  const bare = String.raw`(?:the )?(?<name>christmas|x-?mas|new year['\u2019]?s|new year(?= holidays?\b))(?: day)?(?: holidays?)?(?=\s*(?:$|[,:;!)/&]|[-\u2013\u2014] )| (?:and|or|due|so|because|as|while|but)\b)`;
+  const observed = String.raw`(?:for|during|observing|to observe|in (?:observance|recognition|celebration|honou?r) of)`;
+  const day = String.raw`(?:Christmas|New Year's) Day\b`;
+  return {
+    states: /\b(?:no|not|closed|suspen\w+|cancell?ed)\b|n['\u2019]t\b/iu,
+    otherDay: new RegExp(
+      String.raw`\b(?:${WEEKDAY}|${MONTH}\.? \d{1,2}|\d{1,2}(?:st|nd|rd|th)|\d{1,2}/\d{1,2})\b`,
+      "iu",
+    ),
+    ownDate: new RegExp(
+      String.raw`\b(christmas|new year['\u2019]?s)(?=,? \(?(?:${WEEKDAY},? )?(?:dec(?:ember|\.)? 25|jan(?:uary|\.)? 1)\b)`,
+      "giu",
+    ),
+    bare: new RegExp(
+      String.raw`(?<=^\s*|[,:;/&] ?|\b(?:on|for|and|or|this|observe|observing|of|during|through|until|closed|services?|run|operate) )${bare}`,
+      "giu",
+    ),
+    observed: new RegExp(
+      String.raw`(?<=\b(?:closed|cancell?ed|suspended|services?|buses|run|running|operate|operating) )${observed} (?=${day})`,
+      "gu",
+    ),
+    joined: new RegExp(String.raw`(?<=${day}) ?/ ?(?=${day})`, "gu"),
+    label: new RegExp(
+      String.raw`^(?<day>${day}) ?[-:\u2013\u2014] ?(?<loss>no (?:[a-z]+ )?service)(?=[.!]?$)`,
+      "iu",
+    ),
+  };
+}
+let holidays: ReturnType<typeof compileHolidays> | undefined;
+const NAMES_HOLIDAY = /christmas|x-?mas|new year/iu;
+
+/** Gives a holiday its full name where a sentence says nothing runs "on Christmas" and no date. */
+export function withHolidayNames(text: string): string {
+  if (!NAMES_HOLIDAY.test(text)) return text;
+  holidays ??= compileHolidays();
+  const { states, otherDay, ownDate, bare, observed, joined, label } = holidays;
+  return text
+    .replace(/[^.!\n]+/gu, (sentence) => {
+      if (!NAMES_HOLIDAY.test(sentence) || !states.test(sentence)) return sentence;
+      if (otherDay.test(sentence)) return sentence.replace(ownDate, "$1 Day");
+      return sentence
+        .replace(bare, (_, name: string) =>
+          /^n/iu.test(name) ? "New Year's Day" : "Christmas Day",
+        )
+        .replace(joined, " and ")
+        .replace(observed, "on ");
+    })
+    .replace(label, "$<loss> on $<day>");
+}
+
 let joinedYear: RegExp | undefined;
 /** Spells out dates that operators run together. */
 export const withPlainDates = (text: string): string =>
@@ -360,7 +413,7 @@ export function readableText(
     alert.sourceTranslations?.some((translation) => !known.has(key(translation.text)))
   )
     return undefined;
-  return withPlainDates(alert.description?.trim() || alert.title);
+  return withHolidayNames(withPlainDates(alert.description?.trim() || alert.title));
 }
 
 /** True when a title only labels a holiday notice, so it says nothing of its own. */
@@ -415,9 +468,10 @@ function readableParts(alert: GenericAlert, timeZone: string): readonly DatedPar
     return undefined;
 
   // Some boards cut the text short to make the title.
-  const titleIsText = key(text).startsWith(key(alert.title));
+  const heading = withHolidayNames(alert.title);
+  const titleIsText = key(text).startsWith(key(heading));
   if (!titleIsText && !isHolidayLabel(alert.title)) {
-    const title = readSentence(plain(alert.title), publication);
+    const title = readSentence(plain(heading), publication);
     const isRestated =
       typeof title === "object" &&
       title.kind === "loss" &&

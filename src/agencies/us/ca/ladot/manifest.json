@@ -169,6 +169,24 @@
     "statedClosures": [
       {
         "date": "2026-12-25",
+        "text": "Commuter Express Union Station/Bunker Hill Shuttle will not operate",
+        "url": "https://ladotbus.com/alerts",
+        "routeIds": ["Union Station/Bunker Hill Shuttle"]
+      },
+      {
+        "date": "2026-12-31",
+        "text": "Commuter Express Union Station/Bunker Hill Shuttle will not operate",
+        "url": "https://ladotbus.com/alerts",
+        "routeIds": ["Union Station/Bunker Hill Shuttle"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Commuter Express Union Station/Bunker Hill Shuttle will not operate",
+        "url": "https://ladotbus.com/alerts",
+        "routeIds": ["Union Station/Bunker Hill Shuttle"]
+      },
+      {
+        "date": "2026-12-25",
         "text": "Commuter Express routes 431, 437, 438, 439, 448 and 534 will not operate on Friday, December 25, 2026 or Friday, January 1, 2027",
         "url": "https://ladotbus.com/alerts",
         "routeIds": ["431", "431B", "437A", "437B", "438", "438B", "439", "448", "534"]

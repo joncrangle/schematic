@@ -20,6 +20,7 @@ import {
   splitDatedSentences,
   WEEKDAY,
   WEEKDAYS,
+  withHolidayNames,
   withPlainDates,
 } from "./datedSentences";
 import {
@@ -225,7 +226,7 @@ function compile() {
     agencyHeading: /^(?<subject>.+) will (?:operate|run) ?:$/iu,
     /** A caption of the days a notice is posted for. */
     postedRange: /^(\d{1,2}\/\d{1,2}\/\d{2}) ?[-\u2013\u2014] ?(\d{1,2}\/\d{1,2}\/\d{2})$/u,
-    allOf: /^all (?<name>.+?) (?:services?|routes|buses)$/iu,
+    allOf: /^all (?<name>.+?)(?: fixed(?:[- ]route)?)? (?:services?|routes|buses)$/iu,
     /** A named holiday set off by a dash from its own weekday and date. */
     dashedHoliday: new GatedPattern(
       / (?:eve|day) [-\u2013\u2014] /iu,
@@ -370,7 +371,7 @@ function compile() {
     subject:
       /^(?<subject>.+) will not (?:(?:be )?(?:operate|run|operating|running)|(?:operate|provide) (?:(?:bus|transit|public) )?service)$/iu,
     everything:
-      /^(?:we|(?:the )?buses|(?:all )?(?:bus|transit) services?|all (?:(?:bus|transit) )?(?:routes|services?|buses))$/iu,
+      /^(?:we|(?:the )?buses|(?:all )?(?:bus|transit) services?|all (?:(?:bus|transit|fixed[- ]route) )?(?:routes|services?|buses)|all fixed routes)$/iu,
     /** A time that bounds only its own day, as in "no trips after 8 p.m. on December 24". */
     dayTime: new RegExp(
       String.raw`\b(?:after|before) (?:about )?(?:\d{1,2}(?::\d{2})? ?[ap](?:\.m\.|m\b)|noon\b)(?= (?:on )?(?:(?:${WEEKDAY}|${MONTH}|${HOLIDAY})\b|\d{1,2}/\d))`,
@@ -1326,7 +1327,7 @@ function sentenceClosures(
   // A title that says more than the text is read as another sentence.
   const title = withoutSpanishTitle(
     withoutOwnLabel(
-      withPlainDates(withoutEmoji(alert.title)).replace(
+      withHolidayNames(withPlainDates(withoutEmoji(alert.title))).replace(
         / ?\/ ?alerta de servicio\b| (?:&|and) fare-free (?:travel|service|rides)$/iu,
         "",
       ),
@@ -1756,7 +1757,7 @@ const mayCloseDay = ({ title, description = "" }: GenericAlert): boolean => {
     /\b(?:no\b[^.!\n]{0,60}\b(?:services?|buses)|not (?:be )?(?:operat|run|provid|in service)|closed|suspend)/iu.test(
       text,
     ) &&
-    /christmas|new year|holiday|\d\/\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\p{L}*\.? \d/iu.test(
+    /christmas|x-?mas|new year|holiday|\d\/\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\p{L}*\.? \d/iu.test(
       text,
     )
   );

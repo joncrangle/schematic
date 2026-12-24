@@ -2,7 +2,15 @@ import type { AgencyManifest, TransitMode } from "~/agencies/types";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { detectHostingTarget } from "~/infrastructure/env/hostingTarget";
 import { statesAddedService } from "./addedService";
-import { key, localDate, MONTH, sentencesOf, WEEKDAY, WEEKDAYS } from "./datedSentences";
+import {
+  key,
+  localDate,
+  MONTH,
+  sentencesOf,
+  WEEKDAY,
+  WEEKDAYS,
+  withHolidayNames,
+} from "./datedSentences";
 import { DAY } from "./publishedImpactPeriod";
 import { RAISE_EXEMPT_CLAUSES } from "./rules";
 
@@ -24,7 +32,7 @@ function compile() {
   const free = String.raw`(?<!\b(?:by|of|on|for|with|to|from|at|near|some|other|offices?) )\b`;
   // Buses in general, not some kind of them.
   const start = String.raw`(?:^|[^a-z ] ?|\b(?:the|our|and|today|so|is|are|snow|ice|weather|conditions) )`;
-  const noun = String.raw`(?:services?|routes|buses|bus|transit|operations|transportation|system|network)`;
+  const noun = String.raw`(?:services?|(?:fixed[- ])?routes|buses|bus|transit|operations|transportation|system|network)`;
   const mode = String.raw`(?:(?:the|our|its|of|bus|transit|public|city|fixed[- ]routes?|scheduled|remaining|regular|(?:and|&) (?:paratransit|shuttle|trolley|rail)|(?:paratransit|shuttle|trolley|rail) (?:and|&)) )*`;
   // The days a statement covers, and what may follow them. A place never may.
   const days = String.raw`(?:,? (?:(?:and|or|&|-|through) )?(?:(?:on )?${DATE}(?:,? \d{4})?|\d{1,2}(?:st|nd|rd|th)?|today|tomorrow|for (?:the )?(?:(?:rest|remainder) of (?:the day|today)|(?:(?:entire|whole) )?day)))`;
@@ -432,9 +440,11 @@ function readNotice(
   const plainly = (text: string) =>
     key(text.replace(/\[([^\]]*)\]\([^)]*\)/gu, "")).replace(DASHES, "-");
   const full = [
-    plainly(names.unconfused(alert.title ?? "")),
+    plainly(names.unconfused(withHolidayNames(alert.title ?? ""))),
     ...sentencesOf(
-      names.unconfused(alert.description ?? "").replace(/^\[[^\]]*\]\([^)]*\)$/gmu, ""),
+      names
+        .unconfused(withHolidayNames(alert.description ?? ""))
+        .replace(/^\[[^\]]*\]\([^)]*\)$/gmu, ""),
     ).map(plainly),
   ];
   const lines = within ? full.map((line) => line.replace(WITHIN[within], "")) : full;
