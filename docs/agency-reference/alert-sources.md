@@ -205,8 +205,9 @@ structured notices from prose. The daemon preserves the original JSON.
 these alerts twice, once as an unstated effect (so `defaultEffect` still applies)
 and once as the stated effect, and keeps the worse severity. Rules naming them
 can therefore raise a protobuf alert's severity but never lower it. Neither
-reading moves an alert into or out of the `accessibility` kind, so it stays on
-the route rows and station cards its unstated reading gives it.
+effect moves an alert into or out of the `accessibility` kind, so it stays on
+the route rows and station cards its unstated reading gives it. Its wording can,
+when it is [only about an elevator or escalator](#interpretation).
 
 **Trip scope.** An alert whose every informed entity names a trip gets
 `scope: "trip"`. A stop in the same entity limits the affected part of that
@@ -1332,6 +1333,14 @@ or with a year or season still ahead, doesn't match. Give it an information resu
 board's severe rule. Core still rates a whole-service stop severe while its wording holds, however
 old the notice. Use it only for page readers, whose notices carry the time of the read as their
 update.
+
+A notice only about an elevator, escalator or lift is a normal-severity `accessibility` notice for
+every agency, whatever its manifest rules or the platforms it lists would rate it. Its headline must
+say the equipment is out, closed or being worked on. It keeps its own rating when any copy or
+translation has wording that may close a stop or change service, such as `skip`, `closed`, `delay` or
+`detour` about anything else, when its effect states an impact, or when a text is neither English nor
+French. Being the only way to a platform doesn't change that. A manifest rule that already rates it
+`accessibility` keeps its severity, so new agencies need no elevator rule.
 
 `plainImpact` matches an English notice that plainly states one thing, for an agency whose other
 notices all rate severe:
