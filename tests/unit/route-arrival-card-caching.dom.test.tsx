@@ -308,4 +308,27 @@ describe("collapsed direction rows", () => {
     const rows = screen.getAllByTestId("direction-arrivals-row").map((el) => el.textContent);
     expect(rows.map((text) => text?.match(/\d+ min/)?.[0])).toEqual(["20 min", "90 min", "50 min"]);
   });
+
+  it.each([false, true])(
+    "shows departures of one direction under their own places when expanded is %s",
+    (isExpanded) => {
+      const now = Date.now();
+      const at = (minutes: number) => now + minutes * 60_000 + 5_000;
+      const direction = {
+        ...mockArrival.directions![0]!,
+        arrivals: [at(20), at(50)],
+        destinations: [
+          { destination: "Elm Falls", arrivals: [at(20)] },
+          { destination: "Broadview Station", arrivals: [at(50)] },
+        ],
+      };
+      renderCard({ arrival: { ...mockArrival, directions: [direction] }, isExpanded });
+
+      const rows = screen.getAllByTestId("direction-arrivals-row").map((el) => el.textContent);
+      expect(rows).toEqual([
+        expect.stringMatching(/^→ Elm Falls20 min/),
+        expect.stringMatching(/^Eastbound → Broadview Station50 min/),
+      ]);
+    },
+  );
 });

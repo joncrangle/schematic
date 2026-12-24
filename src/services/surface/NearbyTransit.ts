@@ -34,6 +34,7 @@ import {
   getRouteDirectionsForRoute,
   inferRouteHeadsign,
   isNorthSouthDirectionIdsInverted,
+  isTripLabel,
   resolveDirectionAxis,
 } from "~/domain/surface/direction";
 import { orderStopsAlongCorridor } from "~/domain/surface/corridor/index";
@@ -540,6 +541,45 @@ function resolveDirectionLabels(
   { label: string; destination: string; generatedLabel?: NearbyDirectionInfo["generatedLabel"] }
 > {
   return buildDirectionLabels(detailsByDir, routeShortName);
+}
+
+/**
+ * One direction's departures by the place each live sign names, soonest first, or undefined when
+ * they all go where the direction does. An unsigned departure keeps the direction's own place.
+ */
+function destinationArrivals(
+  departures: readonly ArrivalPrediction[],
+  directionDestination: string,
+  routeShortName: string,
+): NearbyDirectionInfo["destinations"] {
+  const keyOf = (place: string) =>
+    place
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim();
+  // A route named for a place opens the sign of that place, so only a number is dropped.
+  const number = /\d/u.test(routeShortName) ? routeShortName : undefined;
+  const own = keyOf(directionDestination);
+  const rows = new Map<string, { destination: string; arrivals: number[] }>();
+  for (const { headsign, predictedTime } of departures) {
+    const sign = headsign?.trim() ?? "";
+    const signed =
+      sign && !isTripLabel(sign, [routeShortName])
+        ? buildDirectionLabels(new Map([[0, { shape: { headsign: sign } }]]), number)[0]!
+            .destination
+        : "";
+    const destination = !signed || keyOf(signed) === own ? directionDestination : signed;
+    const row = rows.get(keyOf(destination)) ?? { destination, arrivals: [] };
+    row.arrivals.push(predictedTime);
+    rows.set(keyOf(destination), row);
+  }
+  if (rows.size > 1) return [...rows.values()];
+  // "Grand Central Terminal" for "Grand Central" is no other place.
+  const [only = ""] = rows.keys();
+  const isSamePlace = `${only} `.startsWith(`${own} `) || `${own} `.startsWith(`${only} `);
+  return !own || isSamePlace ? undefined : [...rows.values()];
 }
 
 /**
@@ -1128,9 +1168,8 @@ export const NearbyTransitLive = Layer.effect(
                 const boardable = directionPredictions.filter((p) => !terminating.has(p));
                 const endsHere =
                   directionPredictions.length > 0 ? boardable.length === 0 : topologyEndsHere;
-                const routePredictions = boardable
-                  .map((p) => p.predictedTime)
-                  .slice(0, ARRIVALS_PER_DIRECTION);
+                const shown = boardable.slice(0, ARRIVALS_PER_DIRECTION);
+                const routePredictions = shown.map((p) => p.predictedTime);
 
                 const liveConfig = liveConfigByDir.get(directionId);
                 // A live headsign outranks the compass word, but only from this
@@ -1161,6 +1200,7 @@ export const NearbyTransitLive = Layer.effect(
                   ? liveConfig.generatedLabel
                   : fallbackDirection?.generatedLabel;
                 const destination = liveConfig?.destination ?? "";
+                const destinations = destinationArrivals(shown, destination, shortName);
                 const existing = directionMap.get(directionId);
 
                 const shouldReplace =
@@ -1191,6 +1231,7 @@ export const NearbyTransitLive = Layer.effect(
                     distanceMeters: item.distanceMeters,
                     walkingMinutes: item.walkingMinutes,
                     arrivals: routePredictions,
+                    ...(destinations ? { destinations } : {}),
                   });
                   if (endsHere) {
                     terminatingDirectionKeys.add(`${directionId}:${stop.id}`);
