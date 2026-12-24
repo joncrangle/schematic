@@ -399,6 +399,14 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Both water taxi routes will not be operating on Friday, December 25th (Christmas Day).",
+        "url": "https://kingcounty.gov/en/dept/metro/travel-options/water-taxi",
+        "routeIds": ["100336", "100337"]
+      }
+    ],
     "lineIds": ["100512", "102548", "102576", "102581", "102615", "102619", "102745", "102736"],
     "rules": [
       {

@@ -739,6 +739,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There will be no service Friday, December 25.",
+        "url": "https://goraleigh.org/rider-alerts/"
+      }
+    ],
     "lineIds": ["1", "2", "4", "6", "9", "11", "15"],
     "rules": [
       {

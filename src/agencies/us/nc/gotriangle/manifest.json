@@ -160,6 +160,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "NO SERVICE on December 25, 2026",
+        "url": "https://gotriangle.org/rider-alerts/"
+      }
+    ],
     "lineIds": [
       "3629",
       "3630",

@@ -107,6 +107,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There is no service",
+        "url": "https://www.kenoshatransit.com/"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "5", "31", "35", "SC"],
     "routeLineMap": {
       "6037": "1",
