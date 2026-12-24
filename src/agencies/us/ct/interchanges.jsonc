@@ -566,6 +566,64 @@
     ]
   },
   {
+    "id": "cttransit-river-valley-transit-downtown",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Main St @ opp Trinity Church",
+        "feedStopIds": [
+          "1482",
+          "1511",
+          "1512",
+          "8685",
+          "8686",
+          "8688"
+        ]
+      },
+      {
+        "agencyId": "river-valley-transit",
+        "stationName": "Downtown Terminal",
+        "stationId": "downtown"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-river-valley-transit-scrantongazebomadison",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Samson Rock Dr @ Scranton Gazebo",
+        "feedStopIds": [
+          "12111",
+          "12112",
+          "9661"
+        ]
+      },
+      {
+        "agencyId": "river-valley-transit",
+        "stationName": "Scranton Gazebo Madison",
+        "stationId": "madison"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-river-valley-transit-shopritecromwell",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "West St @ Berlin Rd",
+        "feedStopIds": [
+          "8425"
+        ]
+      },
+      {
+        "agencyId": "river-valley-transit",
+        "stationName": "ShopRite Cromwell",
+        "stationId": "shoprite-cromwell"
+      }
+    ]
+  },
+  {
     "id": "cttransit-windham-region-transit-ecsuhighst",
     "endpoints": [
       {

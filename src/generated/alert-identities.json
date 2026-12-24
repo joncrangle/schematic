@@ -20,6 +20,21 @@
         "bytes": 26002
       }
     },
+    "albany-transit": {
+      "sourceHash": "adbfda873b8c2d4835f570893a3c45afc453777d5a04b6cf3d7fba2dffe7efda",
+      "generation": "3cfbf8a155d70bd2d479a6d6e4c33c01b914a13ce0ac55e4c9cb50378702928f",
+      "scope": {
+        "hash": "ae0de88598db2aeac92f9868a6a4b154073289c0dc98e21a54922ba060dc1c3f",
+        "bytes": 2260
+      },
+      "trips": {
+        "0": {
+          "hash": "9eaa54eb0d4a463e913adf987e1e2551d5073fb2614481cb2612760dbe62b2d6",
+          "bytes": 5492
+        }
+      },
+      "tripBuckets": 1
+    },
     "alhambra-community-transit": {
       "sourceHash": "96237ec6ad471065892c3212cca51e678b136b909eb24c51098b7f99778a0976",
       "generation": "6f315f5f475cb644487fcc8145474ea3695117764d3e38830d13e95aafd4d6dc",
@@ -1043,6 +1058,14 @@
       },
       "tripBuckets": 4
     },
+    "cu-transit": {
+      "sourceHash": "7a73cf80d01deaff28435ffbd204dbedbc55f11b74649e4df24541de478f3f59",
+      "generation": "e4d9611377a7502df15a8167d0bd7840ad8144422a35146c56b93cc1e35622a7",
+      "scope": {
+        "hash": "bffd3a93c978000e58dd42a323ce944b9734c23ca3a0c794906ce5952c6cc09f",
+        "bytes": 9777
+      }
+    },
     "culver-citybus": {
       "sourceHash": "130ae0ac7d4b15fe4d57a33c232289cb40fb55cf158be616427cfd5efac66081",
       "generation": "a7ad3144e61014f8a810f556f70ab9df758da5ccb7fa80b86d4a4883caeed02a",
@@ -1697,6 +1720,21 @@
         "hash": "9b1c36c7b18fe0a07881d461eedce4170c5580e23e4c500d99dc680d6d678ca7",
         "bytes": 11227
       }
+    },
+    "greenlink": {
+      "sourceHash": "1de123e2d1f1d3086340e551df9bf5c1980c2f70ad4157d7201774e615f77aac",
+      "generation": "4f9195fccd4fcc4dc640b3755872ca3e58e22d87011a5820708074e553439591",
+      "trips": {
+        "0": {
+          "hash": "b632fbe4942223fa9f811225d1cd5810397579336592f9a3adc0780458f41f05",
+          "bytes": 34366
+        },
+        "1": {
+          "hash": "faa4fa92dc50247685af77717f9e995483ae941f4c61229f86550afff562ec6e",
+          "bytes": 32796
+        }
+      },
+      "tripBuckets": 2
     },
     "greensboro-transit": {
       "sourceHash": "5fd3ba3b44cec26c516bb65d5d3c312101d8ea6d8ecc35e289b2ac397468e8cc",
@@ -2483,17 +2521,6 @@
     "madera-county-connection": {
       "sourceHash": "51b8db3e71d1a719c753f57216058b6a81bdf46b70ad7528539b485801358761",
       "generation": "9cd56944373e6eee83dabcd1980c9a6a51dfc89947364681a5d074146af2ec15",
-      "trips": {
-        "0": {
-          "hash": "f60193f115be99e6c4fa2bb26bfb1005b6ba8184a6e5bcc426682aa26c966094",
-          "bytes": 2804
-        }
-      },
-      "tripBuckets": 1
-    },
-    "madison-county-transit": {
-      "sourceHash": "6f43f576a8f5a4526622df0c49f83480fcf215ae3e5126231773351c9460f661",
-      "generation": "2940ae73306709c6bc745b04d7b4009ef7333211155b41573cd0853477a270a4",
       "trips": {
         "0": {
           "hash": "f60193f115be99e6c4fa2bb26bfb1005b6ba8184a6e5bcc426682aa26c966094",

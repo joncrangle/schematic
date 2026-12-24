@@ -112,6 +112,7 @@
     "license": "Data: Hillsborough Area Regional Transit Authority (HART). Live estimates are provided by Swiftly.",
     "licenseIsStatement": true
   },
+  "routeInterpretation": { "routeTypeRules": [{ "routeType": "streetcar", "routeIds": ["800"] }] },
   "staticTopology": {
     "source": "seed",
     "sourceAgencyIds": ["1"],
