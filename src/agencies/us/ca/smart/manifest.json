@@ -102,6 +102,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "New Year's Day: Friday, January 1, 2027 | No Service",
+        "url": "https://www.sonomamarintrain.org/schedules-fares/holidays"
+      }
+    ],
     "datedSentencesTimezone": "America/Los_Angeles",
     "closureNames": ["SMART trains and shuttles"],
     "lineIds": ["14603"],
