@@ -208,6 +208,19 @@ export function checkAgencyProvider(provider: AgencyProvider): AgencyCheckReport
     );
   }
 
+  const indexed = new Set(
+    provider.schematic?.stationIndex?.flatMap(({ id, schematicId }) => [id, schematicId]),
+  );
+  const unindexed = indexed.size
+    ? (provider.schematic?.stations ?? []).filter((station) => !indexed.has(station.id))
+    : [];
+  if (unindexed.length > 0) {
+    record(
+      "station-index",
+      `drawn stations with no stationIndex entry, so no board: ${unindexed.map(({ id }) => id).join(", ")}; alias their stops in stationAliases and reseed`,
+    );
+  }
+
   const overlaps = provider.schematic ? findOverlappingLines(provider.schematic) : [];
   if (overlaps.length > 0) {
     const shown = overlaps

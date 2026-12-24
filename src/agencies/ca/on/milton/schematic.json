@@ -677,6 +677,11 @@
     "21": ["milton-go", "drew-centre-at-thompson", "steeles-at-trafalgar", "lisgar-go"]
   },
   "stationAliases": {
+    "id:MI2333": "highway-401-park-and-ride",
+    "id:MI2001": "milton-crossroads",
+    "id:MI2002": "milton-crossroads",
+    "id:MI2078": "milton-crossroads",
+    "id:MI4014": "steeles-at-trafalgar",
     "id:MI2390": "louis-st-laurent-at-regional-road-25",
     "id:MI2394": "louis-st-laurent-at-regional-road-25"
   },
@@ -844,6 +849,36 @@
       "lines": ["9"],
       "platformIds": ["MI2479"],
       "departureRouteIds": ["54", "9B"]
+    },
+    {
+      "id": "MI2333",
+      "schematicId": "highway-401-park-and-ride",
+      "name": "Highway 401 Park & Ride",
+      "lat": 43.52748,
+      "lon": -79.90382,
+      "lines": ["1"],
+      "platformIds": ["MI2333"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "milton-crossroads",
+      "schematicId": "milton-crossroads",
+      "name": "Milton Crossroads",
+      "lat": 43.54196,
+      "lon": -79.86692,
+      "lines": ["2"],
+      "platformIds": ["MI2001", "MI2002", "MI2078"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "MI4014",
+      "schematicId": "steeles-at-trafalgar",
+      "name": "Steeles at Trafalgar",
+      "lat": 43.57706,
+      "lon": -79.83195,
+      "lines": ["21"],
+      "platformIds": ["MI4014"],
+      "departureRouteIds": ["21"]
     }
   ]
 }
