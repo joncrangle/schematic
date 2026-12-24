@@ -89,6 +89,7 @@
       "type": "web",
       "url": "https://ridejtran.com/alerts/",
       "parser": "notice-blocks",
+      "omitRepublishedNotices": true,
       "noticeBlocks": {
         "block": ".accordion-item",
         "title": ".accordion-title",
