@@ -4970,6 +4970,17 @@
         "bytes": 13731
       }
     },
+    "spot-bus": {
+      "sourceHash": "0ab4760fdae2c752a83beba6cb91e1758a4ec4ea57c8beb5af9931a1adff18be",
+      "generation": "d7d1dc49b288f4e5dc9416020b22eb276814dd6375905529b7c281f8740eeecb",
+      "trips": {
+        "0": {
+          "hash": "e6b6d3d2395615f5060568a00ff6b24cc391963b2dc78c92b896870ec9783512",
+          "bytes": 312
+        }
+      },
+      "tripBuckets": 1
+    },
     "spruce-grove-transit": {
       "sourceHash": "fdedab770380d3569c31ef9b6bae6f4e6847b0fd33c0c80a8266c7f6f6971d13",
       "generation": "0de531914cc37b2586ca8792a10a75031d6a1891eb2faf46b822d330725545c9",
