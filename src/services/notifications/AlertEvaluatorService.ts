@@ -245,6 +245,8 @@ export interface EvaluationOptions {
   readonly localDate?: string;
   /** The days each route runs, given where the agency's timetable is published. */
   readonly routeDays?: ScheduledStopLookup["routeDays"];
+  /** Each language reads a feed of its own, so one may lack a notice another still lists. */
+  readonly hasLanguageFeeds?: boolean;
   /** Wall-clock time after which this run no longer owns evaluation and starts nothing. */
   readonly deadline?: number;
   /**
@@ -430,6 +432,9 @@ const raisedSuffix = (alert: AgencyAlert) => (alert.raisedFrom ? RAISED_INCIDENT
  * A rule-raised notice never shares a key with one that is severe without the
  * rule, which would otherwise be read as already sent. Its content key also
  * covers the description, since the wording is what rated it.
+ *
+ * A notice with a Spanish copy is keyed by its `sharedText`, so its key is the same in
+ * every language.
  */
 function declaredIncidentKey(
   agencyId: string,
@@ -519,6 +524,7 @@ export function incidentKeyForAlert(agencyId: string, alert: AgencyAlert): strin
         : normalizeIncidentId(t.routeId ?? ""),
     ),
   ].sort();
+  const wording = alert.sharedText ?? alert;
   const canonical = JSON.stringify([
     agencyId.trim(),
     alert.kind,
@@ -526,8 +532,8 @@ export function incidentKeyForAlert(agencyId: string, alert: AgencyAlert): strin
     lines,
     routes,
     stations,
-    normalizeIncidentText(alert.title),
-    ...(alert.raisedFrom ? [normalizeIncidentText(alert.description)] : []),
+    normalizeIncidentText(wording.title),
+    ...(alert.raisedFrom ? [normalizeIncidentText(wording.description)] : []),
   ]);
   return `v1-${cyrb53(canonical).toString(16)}${raisedSuffix(alert)}${tripSuffix(alert)}`;
 }
@@ -572,13 +578,15 @@ const stationPattern = createPatternCache((key) => {
  * Checks if an alert matches a user's subscription preferences.
  */
 export function doesAlertMatchSubscription(
-  alert: AgencyAlert,
+  published: AgencyAlert,
   sub: PushSubscriptionRecord,
   agencyId: string,
   routeIdNormalization?: RouteIdNormalization,
   naming?: RouteNaming,
   drawnLineNames?: ReadonlyMap<string, string>,
 ): AlertMatchResult {
+  // Every language's copy reaches the same riders.
+  const alert = published.sharedText ? { ...published, ...published.sharedText } : published;
   const lineId = alertRunLines(alert).find((id) =>
     sub.favouriteLines.some(
       (favourite) => favourite.agencyId === agencyId && favourite.lineId === id,
@@ -2028,7 +2036,7 @@ export function createLiveAlertEvaluatorService(
             let isTripRunOver = false;
             const declaredIncidentKeys = new Set(
               severeAlerts
-                .filter((alert) => alert.incidentIdentity !== undefined)
+                .filter((alert) => alert.incidentIdentity ?? alert.sharedText)
                 .flatMap((alert) => {
                   const key = incidentKeyForAlert(snapshot.agencyId, alert);
                   return [key, titleIncidentKey(key)];
@@ -2451,6 +2459,9 @@ export function createLiveAlertEvaluatorService(
                   settledDeliveries.add(delivery);
                   saveLater({ ...delivery, status: "cleared_silent" });
                 };
+                /** Lets the rider's new language send the all-clear, once the incident ends. */
+                const followLocale = (delivery: AlertDeliveryRecord) =>
+                  saveLater({ ...delivery, locale: subscriptionLocale });
                 // A row whose notice this language still lists can send its all-clear here.
                 const moveToLocale = (delivery: AlertDeliveryRecord) =>
                   saveLater({
@@ -2519,7 +2530,14 @@ export function createLiveAlertEvaluatorService(
                       matchRider(alert, sub),
                     )
                   ) {
-                    (isSevereById(delivery) ? moveToLocale : closeSilently)(delivery);
+                    // Where every language reads one feed, a missing notice has ended.
+                    const canAllClear =
+                      isSevereById(delivery) || !evaluationOptions.hasLanguageFeeds;
+                    if (currentSevereIncidentKeys.has(delivery.incidentKey)) followLocale(delivery);
+                    else (canAllClear ? moveToLocale : closeSilently)(delivery);
+                  } else if (declaredIncidentKeys.has(delivery.incidentKey)) {
+                    // The same incident in every language, so its push isn't repeated.
+                    followLocale(delivery);
                   } else if (!isStillSevere(delivery)) {
                     // Kept for its target, but an ended incident must be able to return.
                     keepLapsed(delivery);

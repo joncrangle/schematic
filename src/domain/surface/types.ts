@@ -436,6 +436,14 @@ export interface NearbyDirectionInfo {
   readonly distanceMeters: number;
   readonly walkingMinutes: number;
   readonly arrivals: readonly number[]; // Next 3 arrival epoch ms timestamps
+  /** The same arrivals by where each goes, present only where live signs differ from `destination`. */
+  readonly destinations?: readonly NearbyDestinationArrivals[];
+}
+
+export interface NearbyDestinationArrivals {
+  /** Empty when neither the departure's sign nor the static feed names a place. */
+  readonly destination: string;
+  readonly arrivals: readonly number[];
 }
 
 /**

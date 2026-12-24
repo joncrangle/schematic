@@ -220,6 +220,13 @@ describe("a stop of one mode", () => {
   it.each<[string, readonly TransitMode[], string, string, string?]>([
     ["the only mode", ["rail"], "No train service today.", "network"],
     ["one mode of several", ["rail", "bus"], "There is no train service today.", "line", "R"],
+    ["a mode named in Spanish", ["rail", "bus"], "No habrá servicio de tren hoy.", "line", "R"],
+    [
+      "modes joined in Spanish",
+      ["rail", "bus"],
+      "No habrá servicio de autobús ni de tren hoy.",
+      "network",
+    ],
     ["an undrawn mode", ["rail", "bus"], "No bus service today.", "line", "5 12"],
     ["every mode together", ["rail", "bus"], "No bus or rail service today.", "network"],
     ["every mode apart", ["rail", "bus"], "No bus service today. No trains today.", "network"],
@@ -260,6 +267,7 @@ describe("a stop of one mode", () => {
     [["rail"], "No train service changes today."],
     [["rail"], "No train service today on Oak Street."],
     [["rail"], "No train service today after 8 pm."],
+    [["rail"], "No habrá servicio de tren hoy en la calle Oak."],
     [["bus"], "No train service today."],
     [["bus"], "No bus service today at Oak Street stop.", { routeIds: ["5"] }],
     [["bus"], "Buses run hourly. No additional service until further notice."],

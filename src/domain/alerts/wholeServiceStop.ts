@@ -92,7 +92,7 @@ function compile() {
     ),
     /** One street or stop named after the day, which bounds a statement as much as one before it. */
     dayThenPlace:
-      /\b(?:today|tonight),? (?:on|at|along|near) (?!(?:all|any|every|most|many)\b)(?:[a-z\d'&-]+ ){1,4}(?:street|avenue|road|boulevard|drive|bridge|st|ave|rd|blvd|stop)\b/u,
+      /\b(?:today|tonight),? (?:on|at|along|near) (?!(?:all|any|every|most|many)\b)(?:(?:[a-z\d'&-]+ ){1,4}(?:street|avenue|road|boulevard|drive|bridge|st|ave|rd|blvd|stop)\b|(?:street|avenida) [a-z\d])/u,
     anyDate: new RegExp(String.raw`\b${DATE}`, "gu"),
     dateAlone: new RegExp(String.raw`^(?:on )?${DATE}(?:,? \d{4})?:?$`, "u"),
     /** A label or remark of these words alone names nothing the agency runs. */

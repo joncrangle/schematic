@@ -681,7 +681,7 @@ const NoticeListSchema = Schema.Struct({
 });
 
 /** Where `equipment-outages` finds each fact in an operator's list of elevators and escalators. */
-const EquipmentListSchema = Schema.Struct({
+const EquipmentFieldsSchema = Schema.Struct({
   /** Absent when the response is itself the list. */
   items: Schema.optional(FieldPathSchema),
   id: FieldPathSchema,
@@ -715,6 +715,15 @@ const EquipmentListSchema = Schema.Struct({
     Schema.Struct({ prefix: NonBlankStringSchema, keep: Schema.Literals(["matching", "others"]) }),
   ),
 });
+export type EquipmentFields = Schema.Schema.Type<typeof EquipmentFieldsSchema>;
+
+/** For an operator that names every elevator out of service in one sentence. */
+const EquipmentSentenceSchema = Schema.Struct({
+  items: FieldPathSchema,
+  /** `There are 2 elevators out of service at this time: ELM: Street; OAK: Platform`. */
+  sentence: Schema.String.check(Schema.isPattern(/^[\w#-]+(?:\.[\w#-]+)*$/)),
+});
+const EquipmentListSchema = Schema.Union([EquipmentFieldsSchema, EquipmentSentenceSchema]);
 export type EquipmentList = Schema.Schema.Type<typeof EquipmentListSchema>;
 
 /** A provider-selected upstream alert source. Core owns every adapter. */
@@ -781,6 +790,8 @@ export const AlertSourceSchema = Schema.Union([
     ...authoritativeField,
     ...partialOnFailureField,
     equipmentList: Schema.optional(EquipmentListSchema),
+    /** The publisher answers some valid requests with HTTP 400, so a refused one is asked again. */
+    retriesRefusals: Schema.optional(Schema.Literal(true)),
     /** The Connexionz project (operator) whose notices this source reads. */
     projectTag: Schema.optional(Schema.Int),
     /** InfoWeb stops whose boards together list every line, for a planner with no notice list. */
@@ -1998,22 +2009,26 @@ export const StaticGtfsFeedSchema = Schema.Struct({
       timeZone: TimeZoneSchema,
     }),
   ),
-  /** Credentials for the station board requests, or a header key for a published archive. */
+  /** Credentials for the station board requests, or a key for a published archive. */
   auth: Schema.optional(FeedAuthSchema),
 }).check(
   Schema.makeFilter((feed) =>
     feed.auth &&
     !feed.stationTimetables &&
-    // A key in a URL or curl's arguments could reach a log or process list.
-    (feed.auth.type !== "header" ||
+    // The key is added as the request is sent. In the declared URL or curl's arguments it
+    // could reach a log or process list.
+    ((feed.auth.type !== "header" && feed.auth.type !== "query_param") ||
       !feed.auth.secretName ||
+      (feed.auth.type === "query_param" &&
+        new URL(feed.url).searchParams.has(feed.auth.parameterName)) ||
       feed.requestProfile ||
       feed.zenbus ||
       feed.passio ||
       feed.samsaraStations)
       ? {
           path: ["auth"],
-          issue: "requires stationTimetables, or a header secret on a plain archive download",
+          issue:
+            "requires stationTimetables, or a header or query_param secret on a plain archive download",
         }
       : undefined,
   ),
@@ -3146,6 +3161,13 @@ export const GenericAlertSchema = Schema.Struct({
       description: Schema.optional(NonBlankStringSchema),
     }),
   ),
+  /** The operator's Spanish, from a source that repeats a notice in it; shown but never read. */
+  spanishCopy: Schema.optional(
+    Schema.Struct({
+      title: NonBlankStringSchema,
+      description: Schema.optional(NonBlankStringSchema),
+    }),
+  ),
   startsAt: NonNegativeFiniteNumberSchema,
   endsAt: Schema.optional(NonNegativeFiniteNumberSchema),
   /** Exact non-contiguous windows for alerts that recur across separate periods. */
@@ -3395,6 +3417,11 @@ export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
   readonly copyIds?: readonly string[];
   /** The last day its notice covers, when it says that day has no service; surfaces drop it. */
   readonly closedDay?: string;
+  /**
+   * Set when its notice has a Spanish copy: the wording an English rider sees, which every
+   * language's copy is known and matched by; surfaces drop it.
+   */
+  readonly sharedText?: { readonly title: string; readonly description?: string };
 };
 
 /**

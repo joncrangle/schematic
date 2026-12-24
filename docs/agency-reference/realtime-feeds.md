@@ -602,6 +602,11 @@ trip prediction was stacked in some read, and the boards listed 19 of those buse
 at that stop. Boards can still give neighbouring stops one time, but much less
 often.
 
+Declare it too when trip updates leave out buses the boards list. On 2026-12-24
+Boulder HOP's trip updates lacked 9 of 32 upcoming buses, counted against
+arrivals seen in its vehicle positions; the boards listed all of them, a few
+minutes early on average.
+
 The feed declares the board `url`, the tenant's `userId` (the GTFS `agency_id`
 on the tenants checked) and `timeZone`. No pattern map is needed: each row's
 `routeGroupId` is the static `route_id`, and its `tripId` joins static trips.

@@ -32,6 +32,8 @@ describe("surfaceAlertLabel", () => {
     ["Delay", { kind: "information", title: "All buses are running with delays" }],
     ["Service alert", { kind: "information", title: "Stop moved, no delays expected" }],
     ["Delay", { kind: "information", title: "Retards sur la ligne" }],
+    ["Delay", { kind: "information", title: "Retrasos en la línea" }],
+    ["Service alert", { kind: "delay", title: "La parada estará cerrada" }],
   ] as const)("reads %s from %o", (label, overrides) => {
     expect(surfaceAlertLabel(makeAlert({ description: undefined, ...overrides }))).toBe(label);
   });

@@ -29,6 +29,18 @@ const MONTHS: [&str; 12] = [
 ];
 static PATH: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*$").unwrap());
+static SENTENCE_PATH: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^[A-Za-z0-9_#-]+(?:\.[A-Za-z0-9_#-]+)*$").unwrap());
+static OUTAGES: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("^There (?:is|are) ([0-9]+) elevators? out of service at this time: (.+)$").unwrap()
+});
+static ALL_CLEAR: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^(?i-u:(?:Attention passengers: )?All elevators are in service|There are no elevators out of service(?: at this time)?)\.?(?i-u: Thank you\.?)?$").unwrap()
+});
+static UNIT: LazyLock<Regex> = LazyLock::new(|| Regex::new("^([A-Z0-9]{4}): (.+)$").unwrap());
+static OUT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i-u)\bout of service\b").unwrap());
+static DENIAL: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i-u)\b(?:0|zero|no|none|not)\b").unwrap());
 static US_STAMP: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new("^([0-9]{2})/([0-9]{2})/([0-9]{4}) (0[1-9]|1[0-2]):([0-9]{2}):([0-9]{2}) ([AP])M$")
         .unwrap()
@@ -56,7 +68,7 @@ pub struct Share {
 /// Where an operator's list keeps each fact. Every path is a field name or a dotted path.
 #[derive(Clone, Debug, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct EquipmentList {
+pub struct EquipmentFields {
     /// Absent when the response is itself the list.
     pub items: Option<String>,
     pub id: String,
@@ -80,9 +92,35 @@ pub struct EquipmentList {
     pub share: Option<Share>,
 }
 
+/// For an operator that names every elevator out of service in one sentence.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct EquipmentSentence {
+    pub items: String,
+    pub sentence: String,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(untagged)]
+pub enum EquipmentList {
+    Sentence(EquipmentSentence),
+    Fields(Box<EquipmentFields>),
+}
+
 impl EquipmentList {
     /// Rejects names the TypeScript manifest schema would reject.
     pub fn is_valid(&self) -> bool {
+        match self {
+            Self::Sentence(list) => {
+                PATH.is_match(&list.items) && SENTENCE_PATH.is_match(&list.sentence)
+            }
+            Self::Fields(list) => list.is_valid(),
+        }
+    }
+}
+
+impl EquipmentFields {
+    fn is_valid(&self) -> bool {
         let paths = [
             self.items.as_ref(),
             Some(&self.id),
@@ -145,6 +183,17 @@ impl EquipmentList {
     }
 }
 
+static SENTENCE_FIELDS: LazyLock<EquipmentFields> = LazyLock::new(|| {
+    serde_json::from_value(json!({
+        "id": "unit",
+        "outWhen": "isOut",
+        "station": "code",
+        "stationName": "name",
+        "location": "place",
+    }))
+    .unwrap()
+});
+
 fn at<'a>(value: &'a Value, path: &str) -> &'a Value {
     path.split('.').fold(value, |node, key| &node[key])
 }
@@ -202,7 +251,56 @@ fn day_in_words(value: &Value) -> Option<String> {
         .then(|| format!("{month} {day}, {}", &parts[1]))
 }
 
-pub fn normalize(payload: &Value, list: &EquipmentList) -> Result<Value, io::Error> {
+/// The outages one sentence names, as records. Outage wording that can't be split is kept whole,
+/// without a station. Any other wording is unreadable, never an all-clear.
+fn sentence_records(value: &Value) -> Vec<Value> {
+    let text = strip_html(value.as_str().unwrap_or_default())
+        .split(is_js_space)
+        .filter(|word| !word.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ");
+    if ALL_CLEAR.is_match(&text) {
+        return vec![json!({ "isOut": false, "place": text })];
+    }
+    if let Some(found) = OUTAGES.captures(&text) {
+        let units = found[2]
+            .split(';')
+            .map(|unit| UNIT.captures(unit.trim_matches(is_js_space)))
+            .collect::<Option<Vec<_>>>();
+        if let Some(units) = units
+            && found[1].parse() == Ok(units.len())
+        {
+            return units
+                .iter()
+                .map(|unit| {
+                    json!({ "isOut": true, "unit": &unit[0], "code": &unit[1], "place": &unit[2] })
+                })
+                .collect();
+        }
+    }
+    if OUT.is_match(&text) && !DENIAL.is_match(&text) {
+        vec![json!({ "isOut": true, "place": text })]
+    } else {
+        vec![Value::Null]
+    }
+}
+
+pub fn normalize(payload: &Value, source: &EquipmentList) -> Result<Value, io::Error> {
+    match source {
+        EquipmentList::Fields(list) => normalize_records(payload, list),
+        EquipmentList::Sentence(source) => {
+            let records = at(payload, &source.items)
+                .as_array()
+                .into_iter()
+                .flatten()
+                .flat_map(|item| sentence_records(at(item, &source.sentence)))
+                .collect();
+            normalize_records(&Value::Array(records), &SENTENCE_FIELDS)
+        }
+    }
+}
+
+fn normalize_records(payload: &Value, list: &EquipmentFields) -> Result<Value, io::Error> {
     // Every operator always has a unit to list, so an empty answer is a broken one.
     let records = list
         .items

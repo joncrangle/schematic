@@ -80,10 +80,11 @@
         "pollIntervalSeconds": 30
       },
       {
-        "kind": "trip_updates",
-        "url": "https://passio3.com/viaboulder/passioTransit/gtfs/realtime/tripUpdates",
-        "format": "protobuf",
-        "tripDirectionSource": "static",
+        "kind": "passio_boards",
+        "format": "json",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "userId": "4729",
+        "timeZone": "America/Denver",
         "pollIntervalSeconds": 30
       }
     ]

@@ -11,6 +11,11 @@ export class PascalGtfsRealtimeError extends Data.TaggedError("PascalGtfsRealtim
   readonly cause?: unknown;
 }> {}
 
+/** Even a quiet feed carries a header, so no bytes means the read failed, as with a refused key. */
+export class EmptyFeedBodyError extends Data.TaggedError("EmptyFeedBodyError")<{
+  readonly message: string;
+}> {}
+
 type Fields = Readonly<Record<string, unknown>>;
 
 /** Repeated fields are published under either their protobuf or a pluralized name. */
@@ -202,7 +207,9 @@ function encodeFeed(bytes: Uint8Array): Uint8Array {
 export function gtfsRealtimeBytes(
   feed: { readonly jsonKeys?: "pascal-case" | undefined },
   bytes: Uint8Array,
-): Effect.Effect<Uint8Array, PascalGtfsRealtimeError> {
+): Effect.Effect<Uint8Array, PascalGtfsRealtimeError | EmptyFeedBodyError> {
+  if (bytes.byteLength === 0)
+    return Effect.fail(new EmptyFeedBodyError({ message: "Empty GTFS-RT feed body" }));
   if (!feed.jsonKeys) return Effect.succeed(bytes);
   return Effect.try({
     try: () => encodeFeed(bytes),

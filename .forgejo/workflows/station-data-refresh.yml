@@ -3,7 +3,8 @@ name: Apply station data for feeds that took effect
 # The nightly run lands before midnight in the Americas, after a whole service
 # day on a feed that took effect that morning. These hourly runs apply a due
 # pending feed, or one a run deferred, soon after 03:00 local time from
-# Atlantic (07:00 UTC) to Pacific (11:00 UTC). With nothing due they download nothing.
+# Atlantic (07:00 UTC) to Pacific (11:00 UTC). They also repair a D1 left behind
+# main, and re-read feeds republished since the nightly run.
 on:
   schedule:
     - cron: "0 7-11 * * *"
@@ -51,6 +52,9 @@ jobs:
         env:
           FEED_FLIXBUS_API_KEY: ${{ secrets.FEED_FLIXBUS_API_KEY }}
           FEED_WMATA_API_KEY: ${{ secrets.FEED_WMATA_API_KEY }}
+          FEED_RMWB_API_KEY: ${{ secrets.FEED_RMWB_API_KEY }}
+          FEED_RIDE_CK_API_TOKEN: ${{ secrets.FEED_RIDE_CK_API_TOKEN }}
+          FEED_MID_PEN_API_TOKEN: ${{ secrets.FEED_MID_PEN_API_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           TOPOLOGY_WRANGLER_CONFIG: ${{ secrets.TOPOLOGY_WRANGLER_CONFIG }}

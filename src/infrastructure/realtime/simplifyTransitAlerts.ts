@@ -47,14 +47,15 @@ const EFFECTS = [
 const LAST_SECOND = 253_402_300_799;
 
 const clean = (value: string | number | null | undefined) => String(value ?? "").trim();
+type Texts =
+  | readonly { readonly text?: string | null; readonly language?: string | null }[]
+  | null
+  | undefined;
+const inLanguage = (items: Texts, language: string) =>
+  items?.find((item) => item.language === language && item.text?.trim())?.text?.trim();
 /** English wins; any other readable language keeps a notice from reading as blank. */
-const pick = (
-  items: readonly { text?: string | null; language?: string | null }[] | null | undefined,
-) =>
-  (
-    items?.find((item) => item.language === "en" && item.text?.trim()) ??
-    items?.find((item) => item.text?.trim())
-  )?.text?.trim() ?? "";
+const pick = (items: Texts) =>
+  inLanguage(items, "en") ?? items?.find((item) => item.text?.trim())?.text?.trim() ?? "";
 
 function instant(seconds: number | null | undefined): string | undefined {
   if (seconds == null) return undefined;
@@ -72,6 +73,9 @@ export function normalizeSimplifyTransitAlerts(payload: unknown) {
     const title = pick(notice.header_text);
     if (!id || !title) throw new Error("Unreadable advisory");
     const description = pick(notice.description_text);
+    const spanishTitle = inLanguage(notice.header_text, "es") ?? title;
+    const spanishDescription = inLanguage(notice.description_text, "es") ?? description;
+    const hasSpanish = spanishTitle !== title || spanishDescription !== description;
     const published = notice.informed_entity.map((entity) => ({
       routeId: clean(entity.route_id),
       stopId: clean(entity.stop_id),
@@ -111,6 +115,14 @@ export function normalizeSimplifyTransitAlerts(payload: unknown) {
         id: periods.length > 1 ? `${id}:${index}` : id,
         title,
         ...(description ? { description } : {}),
+        ...(hasSpanish
+          ? {
+              spanishCopy: {
+                title: spanishTitle,
+                ...(spanishDescription ? { description: spanishDescription } : {}),
+              },
+            }
+          : {}),
         routes,
         targets,
         tripIds,

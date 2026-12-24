@@ -31,6 +31,7 @@ import {
 import { omitRepublishedNotices } from "./republishedNotices";
 import { withSharedReading } from "~/domain/alerts/riderWording";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
+import { restatedInEnglish } from "~/domain/alerts/spanishWording";
 import { runModes, stoppedModes } from "~/domain/alerts/wholeServiceStop";
 import { isAlertSourceActive } from "./alertSourceActivity";
 import { selectAlertSourcesForLocale } from "./alertSourceSelection";
@@ -38,6 +39,7 @@ import { DecodedFeedSchema, type DecodedFeed, type GenericAlert } from "./gtfsRe
 import {
   DEFAULT_FETCH_ATTEMPTS,
   DEFAULT_FETCH_RETRY_DELAY_MS,
+  isRetryableFeedStatus,
   fetchDecodedFeeds,
   type ConditionalGetStore,
   conditionalCacheKey,
@@ -169,7 +171,7 @@ export function fetchAgencyAlerts(
             value: markSourceCoverage(
               {
                 ...feed,
-                alerts: feed.alerts.map((alert) => withSharedReading(alert, agencyLocale)),
+                alerts: feed.alerts.map((alert) => withSharedReading(alert, agencyLocale, locale)),
               },
               source,
               options.now(),
@@ -431,10 +433,18 @@ export function fetchAgencyAlerts(
         .getSourceAgencyScope()
         .pipe(Effect.catch(() => Effect.succeed(undefined)));
     }
+    const names = [options.manifest?.name, options.manifest?.shortName].filter(
+      (own) => own !== undefined,
+    );
     const stopsBuses =
       runModes(options.manifest?.modes).length > 1 &&
       combined.alerts.some((alert) =>
-        stoppedModes(alert, options.timeZone, options.manifest, now).includes("bus"),
+        stoppedModes(
+          restatedInEnglish(alert, names) ?? alert,
+          options.timeZone,
+          options.manifest,
+          now,
+        ).includes("bus"),
       );
     const seededRoutes =
       stopsBuses && options.getRouteNames
@@ -769,8 +779,14 @@ function alertFeedContext(
       // `attempts` is adapter transport policy, not kernel input: resolve it
       // into the kernel option and keep the request itself kernel-shaped.
       // `onNotModified` stays on the request; the kernel owns reuse.
-      const { attempts, maxCacheAgeMs, timeoutMs, allowLegacyResponseHeaders, ...kernelRequest } =
-        request;
+      const {
+        attempts,
+        retriesRefusals,
+        maxCacheAgeMs,
+        timeoutMs,
+        allowLegacyResponseHeaders,
+        ...kernelRequest
+      } = request;
       // Self-hosted keeps pages only to outlast a failure, so it still reads each one in full.
       const keptPages =
         hostingTarget === "self-hosted" && conditionalStore === undefined && request.onReadFailure
@@ -806,7 +822,13 @@ function alertFeedContext(
               : options.fetch,
           getSecret: options.getSecret,
           devProxyOrigin: options.devProxyOrigin,
-          attempts: hostingTarget === "cloudflare" ? 1 : (attempts ?? DEFAULT_FETCH_ATTEMPTS),
+          attempts:
+            hostingTarget === "cloudflare" && !retriesRefusals
+              ? 1
+              : (attempts ?? DEFAULT_FETCH_ATTEMPTS),
+          ...(retriesRefusals
+            ? { isRetryable: (status) => status === 400 || isRetryableFeedStatus(status) }
+            : {}),
           maxCacheAgeMs,
           retryDelayMs: DEFAULT_FETCH_RETRY_DELAY_MS,
           ...(timeoutMs !== undefined ? { timeoutMs } : {}),

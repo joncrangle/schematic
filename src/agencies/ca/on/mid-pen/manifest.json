@@ -105,7 +105,12 @@
     "feeds": [
       {
         "name": "Mid-Pen Transit GTFS",
-        "url": "https://midland.usetransit.com/api/1/public/gtfs/2/gtfs.zip?token=64186b9ee7bea60d7638268206162c0c9c1a3f49e",
+        "url": "https://midland.usetransit.com/api/1/public/gtfs/2/gtfs.zip",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "token",
+          "secretName": "FEED_MID_PEN_API_TOKEN"
+        },
         "cacheFileName": "mid-pen-gtfs.zip"
       }
     ]
@@ -114,14 +119,24 @@
     "feeds": [
       {
         "kind": "vehicle_positions",
-        "url": "https://midland.usetransit.com/api/1/public/gtfs/2/VehiclePositions.pb?token=64186b9ee7bea60d7638268206162c0c9c1a3f49e",
+        "url": "https://midland.usetransit.com/api/1/public/gtfs/2/VehiclePositions.pb",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "token",
+          "secretName": "FEED_MID_PEN_API_TOKEN"
+        },
         "format": "protobuf",
         "pollIntervalSeconds": 60,
         "tripDirectionSource": "static"
       },
       {
         "kind": "trip_updates",
-        "url": "https://midland.usetransit.com/api/1/public/gtfs/2/TripUpdates.pb?token=64186b9ee7bea60d7638268206162c0c9c1a3f49e",
+        "url": "https://midland.usetransit.com/api/1/public/gtfs/2/TripUpdates.pb",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "token",
+          "secretName": "FEED_MID_PEN_API_TOKEN"
+        },
         "format": "protobuf",
         "pollIntervalSeconds": 60,
         "tripDirectionSource": "static"

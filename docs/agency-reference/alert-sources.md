@@ -205,8 +205,9 @@ structured notices from prose. The daemon preserves the original JSON.
 these alerts twice, once as an unstated effect (so `defaultEffect` still applies)
 and once as the stated effect, and keeps the worse severity. Rules naming them
 can therefore raise a protobuf alert's severity but never lower it. Neither
-reading moves an alert into or out of the `accessibility` kind, so it stays on
-the route rows and station cards its unstated reading gives it.
+effect moves an alert into or out of the `accessibility` kind, so it stays on
+the route rows and station cards its unstated reading gives it. Its wording can,
+when it is [only about an elevator or escalator](#interpretation).
 
 **Trip scope.** An alert whose every informed entity names a trip gets
 `scope: "trip"`. A stop in the same entity limits the affected part of that
@@ -1333,6 +1334,14 @@ board's severe rule. Core still rates a whole-service stop severe while its word
 old the notice. Use it only for page readers, whose notices carry the time of the read as their
 update.
 
+A notice only about an elevator, escalator or lift is a normal-severity `accessibility` notice for
+every agency, whatever its manifest rules or the platforms it lists would rate it. Its headline must
+say the equipment is out, closed or being worked on. It keeps its own rating when any copy or
+translation has wording that may close a stop or change service, such as `skip`, `closed`, `delay` or
+`detour` about anything else, when its effect states an impact, or when a text is neither English nor
+French. Being the only way to a platform doesn't change that. A manifest rule that already rates it
+`accessibility` keeps its severity, so new agencies need no elevator rule.
+
 `plainImpact` matches an English notice that plainly states one thing, for an agency whose other
 notices all rate severe:
 
@@ -2366,6 +2375,26 @@ The `equipment-outages` JSON parser reads an operator's list of elevators and es
 }
 ```
 
+For an operator that names every elevator out of service in one sentence, give `items` and
+`sentence`, the path to its text:
+
+```json
+"equipmentList": { "items": "root.bsa", "sentence": "description.#cdata-section" }
+```
+
+It reads `There are 2 elevators out of service at this time: ELM: Street; OAK: Platform`, where each
+four-character code is a station ID. If the count and the units don't match, or a unit has no code,
+the operator's whole sentence shows as one notice without a station. Only a sentence that says all
+elevators are in service, or that none are out, is an all-clear. Any other wording fails the read.
+
+Set `retriesRefusals: true` on a JSON source whose publisher answers some valid requests with HTTP
+400. A refused read is then tried up to three times, on Workers too, and the refusal isn't held for
+the poll interval. BART's `cmd=elev` needs it: it rejected about half of the requests made with a
+valid key. That command lists elevators only, so BART's escalators show only from its notices.
+
+An operator's own notice that an elevator or escalator is out of service at a station joins the
+list's outage there, if each has exactly one. The card keeps both wordings.
+
 An outage is always a normal-severity accessibility notice at its station. Its type and station come
 from the list, never from its wording, and interpretation rules don't apply. A station missing from
 the station index shows by name only, because a drawn station can share that name. If one does, it
@@ -2376,8 +2405,8 @@ elevator out.
 while it reads: an agency whose other sources read in full stays live and keeps its all-clears. When
 none of the other sources load, the list doesn't stand in for them. Only rider reads request the list, never
 push evaluation. An empty list, one without readable units, or any failed read keeps the last good
-list for up to a day, marked as possibly out of date. Only a list with `outWhen` can say that nothing
-is out. A bad record is skipped and marks the read partial. While a read fails, each snapshot refresh
+list for up to a day, marked as possibly out of date. Only a list with `outWhen` or `sentence` can say
+that nothing is out. A bad record is skipped and marks the read partial. While a read fails, each snapshot refresh
 asks again, so the poll interval bounds requests only while the list reads.
 
 ## TripShot rider notices

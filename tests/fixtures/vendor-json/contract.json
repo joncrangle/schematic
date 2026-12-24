@@ -3358,7 +3358,7 @@
       }
     },
     {
-      "name": "Simplify stop closure prefers English and keeps an open period",
+      "name": "Simplify stop closure reads its English, keeps its Spanish and an open period",
       "parser": "simplify-transit-alerts",
       "payload": [
         {
@@ -3434,6 +3434,10 @@
             "id": "00000000-0000-4000-8000-000000000001",
             "title": "Route 7 stops closed due to construction",
             "description": "The following stops are closed:\n- Stop 11\n- Stop 12",
+            "spanishCopy": {
+              "title": "Paradas cerradas",
+              "description": "Paradas cerradas:\n- Parada 11"
+            },
             "routes": [],
             "targets": [
               {

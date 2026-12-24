@@ -313,6 +313,21 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
     (props.arrival?.arrivals?.length ?? 0) > 0 ||
     (props.arrival?.directions?.some((direction) => direction.arrivals.length > 0) ?? false);
 
+  // Departures of one direction that go to different places each get their own label.
+  const departureRows = (dir: NearbyDirectionInfo) => {
+    const directionLabel = presentDirectionLabel(dir, props.arrival?.directions ?? [], t);
+    return dir.destinations
+      ? dir.destinations.map(({ destination, arrivals }) => ({
+          // The direction's compass word may be wrong for a place that isn't its own.
+          label:
+            destination === dir.destination
+              ? collapsedDirectionLabel({ ...dir, headsign: "" }, directionLabel)
+              : `→ ${destination}`,
+          times: arrivals,
+        }))
+      : [{ label: collapsedDirectionLabel(dir, directionLabel), times: dir.arrivals }];
+  };
+
   // Collapsed card: both directions' due times when the server payload
   // carries per-direction data. Null (expanded, or no directions data)
   // falls back to the active-direction row below.
@@ -320,13 +335,7 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
     if (isExpanded()) return null;
     const dirs = props.arrival?.directions?.filter((d) => d.arrivals.length > 0) ?? [];
     if (dirs.length === 0) return null;
-    const rows = dirs.map((dir) => ({
-      label: collapsedDirectionLabel(
-        dir,
-        presentDirectionLabel(dir, props.arrival?.directions ?? [], t),
-      ),
-      times: dir.arrivals,
-    }));
+    const rows = dirs.flatMap(departureRows);
     // Nothing else tells rows of one label apart, so they take their places soonest first.
     return rows.map(({ label }, index) => {
       const place = rows.slice(0, index).filter((row) => row.label === label).length;
@@ -390,7 +399,15 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
     });
   });
 
+  const currentDestinationRows = createMemo(() => {
+    const direction = currentDirectionInfo();
+    return isExpanded() && direction?.destinations ? departureRows(direction) : null;
+  });
+
   const currentHeadsign = createMemo(() => {
+    // The header names one place, so it takes the next departure's.
+    const direction = currentDirectionInfo();
+    if (direction?.destinations) return departureRows(direction)[0]!.label;
     const option = directionOptions().find((d) => d.directionId === activeDirectionId());
     if (!option) return props.arrival?.headsign ?? "";
     return collapsedDirectionLabel(
@@ -585,12 +602,12 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
           shows BOTH directions when per-direction data exists, otherwise/
           expanded: active direction */}
       <div class="flex flex-col gap-1.5">
-        <Show when={collapsedDirections()}>
-          <For each={collapsedDirections() ?? []}>
+        <Show when={collapsedDirections() ?? currentDestinationRows()}>
+          <For each={collapsedDirections() ?? currentDestinationRows() ?? []}>
             {(row) => <DirectionArrivalsRow label={row.label} times={row.times} />}
           </For>
         </Show>
-        <Show when={!collapsedDirections()}>
+        <Show when={!collapsedDirections() && !currentDestinationRows()}>
           <div class="flex items-center gap-1.5">
             <Show
               when={currentArrivals().length > 0}

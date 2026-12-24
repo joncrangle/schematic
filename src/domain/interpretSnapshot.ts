@@ -34,8 +34,15 @@ import {
 } from "~/domain/alerts/manifestClosures";
 import { datedNotices, defaultDatedNotices } from "~/domain/alerts/statedClosures";
 import { noticeClosedDay } from "~/domain/alerts/noticeClosedDay";
-import { isListedOutage, listedOutageAlert } from "~/domain/alerts/listedOutages";
+import { isEquipmentNotice } from "~/domain/alerts/equipmentNotice";
+import { isPartId } from "~/domain/alerts/datedSentences";
+import {
+  isListedOutage,
+  listedOutageAlert,
+  withListedOutages,
+} from "~/domain/alerts/listedOutages";
 import { riderWordingRestorer } from "~/domain/alerts/riderWording";
+import { restatedInEnglish } from "~/domain/alerts/spanishWording";
 import {
   runModes,
   statesWholeServiceStop,
@@ -417,6 +424,7 @@ function classifyAlert(
   rules: readonly AlertInterpretationRule[],
 ): AlertClassification {
   const evidence = classifyEvidence(alert, options, baselineRules, rules);
+  if (evidence.kind !== "accessibility" && isOnlyAboutEquipment(alert)) return ACCESSIBILITY;
   const plainImpact = winningRule(alert, rules, options)?.match.plainImpact;
   // Its place is bounded, but riders there have no service.
   const isLost =
@@ -429,6 +437,26 @@ function classifyAlert(
   return reading.severity === "severe" && ratesClosedDays(alert, options, rules)
     ? closedDaysRating(alert)
     : reading;
+}
+
+const ACCESSIBILITY: AlertClassification = { kind: "accessibility", severity: "normal" };
+
+/** An elevator or escalator is a station's accessibility, whatever its agency's rules rate it. */
+function isOnlyAboutEquipment(alert: PreparedAlert): boolean {
+  if (alert.statedClosure) return false;
+  const copies = [alert, ...(alert.sourceCopies ?? [])];
+  return isEquipmentNotice({
+    heading: readableAlertTitle(alert),
+    texts: [
+      ...[...wordingOf(alert), ...copies].flatMap(({ title, description }) => [
+        { field: "title" as const, text: isPlaceholderTitle(title, false) ? "" : title },
+        { field: "description" as const, text: description ?? "" },
+      ]),
+      ...copies.flatMap((copy) => copy.sourceTranslations ?? []),
+    ],
+    effects: copies.flatMap((copy) => [copy.effect, ...(copy.raisingEffects ?? [])]),
+    category: alert.category,
+  });
 }
 
 function classifyEvidence(
@@ -2067,9 +2095,44 @@ export function interpretSnapshot(
   feed: DecodedFeed,
   options: InterpretSnapshotOptions,
 ): AgencySnapshot {
-  const snapshot = interpretReading(feed, options);
-  const restored = riderWordingRestorer(feed.alerts, readableAlertTitle);
-  return restored ? { ...snapshot, alerts: snapshot.alerts.map(restored) } : snapshot;
+  const { name, shortName } = options.manifest ?? {};
+  const names = [name, shortName].filter((own) => own !== undefined);
+  const restated = new Set<GenericAlert>();
+  const alerts = feed.alerts.map((alert) => {
+    const read = restatedInEnglish(alert, names);
+    if (read) restated.add(read);
+    return read ?? alert;
+  });
+  // Copies that read alike fold into the first, which keeps the operator's English.
+  const read =
+    restated.size > 0
+      ? { ...feed, alerts: [...alerts.filter((alert) => !restated.has(alert)), ...restated] }
+      : feed;
+  const snapshot = interpretReading(read, options);
+  const restored = riderWordingRestorer(alerts, restated, readableAlertTitle);
+  if (!restored) return snapshot;
+  const shown = withoutRepeatedDays(snapshot.alerts, new Set([...restated].map(({ id }) => id)));
+  return { ...snapshot, alerts: shown.map(restored) };
+}
+
+/** Drops a Spanish notice's dated part when the operator's English notice has that day too. */
+function withoutRepeatedDays(
+  alerts: readonly AgencyAlert[],
+  restatedIds: ReadonlySet<string>,
+): readonly AgencyAlert[] {
+  const partOf = ({ id, severity, scope, lifecycle }: AgencyAlert) => {
+    if (scope !== "network" || !isPartId(id)) return undefined;
+    const mark = id.lastIndexOf("#");
+    return { notice: id.slice(0, mark), day: [id.slice(mark), severity, lifecycle].join() };
+  };
+  if (restatedIds.size === 0) return alerts;
+  const isRestated = (notice: string) => restatedIds.has(notice);
+  const parts = alerts.flatMap((alert) => partOf(alert) ?? []);
+  const days = new Set(parts.flatMap(({ notice, day }) => (isRestated(notice) ? [] : [day])));
+  return alerts.filter((alert) => {
+    const part = partOf(alert);
+    return !part || !isRestated(part.notice) || !days.has(part.day);
+  });
 }
 
 function interpretReading(feed: DecodedFeed, options: InterpretSnapshotOptions): AgencySnapshot {
@@ -2146,12 +2209,14 @@ function interpretReading(feed: DecodedFeed, options: InterpretSnapshotOptions):
     sourceUpdatedAt: feed.header.timestamp,
     generatedAt: now,
     freshness: freshnessFromReceipt(feed.header.timestamp, options.feedIsStale),
-    alerts: [
-      ...(interpretationConfig(options).reconcilePublishedRestorations
+    alerts: withListedOutages(
+      interpretationConfig(options).reconcilePublishedRestorations
         ? reconcilePublishedRestorations(interpretedAlerts, now, keptOpen)
-        : interpretedAlerts),
-      ...outages,
-    ],
+        : interpretedAlerts,
+      outages,
+      now,
+      stationResolutionOptions(options),
+    ),
   };
 }
 

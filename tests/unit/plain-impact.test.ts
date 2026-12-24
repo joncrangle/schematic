@@ -134,7 +134,7 @@ describe("a notice that is plainly harmless", () => {
     ["New fares", "New fares start January 1. More info: elm.example.com/fares."],
     ["Holiday parking", "Parking is free on Christmas Day."],
     ["We're hiring", "Now hiring. Join our team at the career fair."],
-    ["Elevator out of service at Orchard Station", "Can't enter station: Take the east elevator."],
+    ["Entrance closed at Orchard Station", "Can't enter station: Take the east elevator."],
     ["New stop", "Stops 12 & 14 at Vine St are open for service by Route 5."],
     ["Transit Alert", "Train 103 bathroom out of service."],
   ])("reads as information: %s", async (title, text) => {

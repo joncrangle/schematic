@@ -229,6 +229,25 @@
       "partialOnFailure": true,
       "language": "en",
       "pollIntervalSeconds": 300
+    },
+    {
+      "type": "json",
+      "parser": "equipment-outages",
+      "url": "https://api.bart.gov/api/bsa.aspx?cmd=elev&json=y",
+      "auth": {
+        "type": "query_param",
+        "parameterName": "key",
+        "secretName": "FEED_BART_API_KEY"
+      },
+      "retriesRefusals": true,
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 900,
+      "equipmentList": {
+        "items": "root.bsa",
+        "sentence": "description.#cdata-section"
+      }
     }
   ]
 }
