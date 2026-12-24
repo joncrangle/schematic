@@ -299,5 +299,140 @@
         "pollIntervalSeconds": 30
       }
     ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "url": "https://bus-time.centro.org/bustime/wireless/html/eta.jsp",
+      "parser": "bustime-text-bulletins",
+      "routeStops": {
+        "Aub 1": "12493",
+        "Aub 2": "12493",
+        "Aub 3": "12493",
+        "Aub 4": "12493",
+        "Aub 6": "18032",
+        "Aub38": "12493",
+        "Cor 1": "18390",
+        "Cor 2": "18390",
+        "Cor 3": "18390",
+        "Cor 4": "18390",
+        "Cor 5": "18390",
+        "Cor 6": "18390",
+        "Cor11": "18390",
+        "Ful14": "15537",
+        "Ful15": "15547",
+        "Mex16": "18253",
+        "Osw09": "15998",
+        "Osw10": "15521",
+        "Osw11": "15521",
+        "Osw17": "9614",
+        "Osw18": "18253",
+        "Osw19": "18253",
+        "Osw46": "18253",
+        "Rome2": "14055",
+        "Rome5": "14055",
+        "Rome6": "14055",
+        "SU 43": "1683",
+        "SU 44": "1683",
+        "SU244": "1683",
+        "SU343": "1683",
+        "SU344": "1683",
+        "SU345": "1683",
+        "SU443": "1683",
+        "SU444": "1683",
+        "Sy 10": "3640",
+        "Sy 16": "47",
+        "Sy 20": "7888",
+        "Sy 26": "3710",
+        "Sy 30": "17640",
+        "Sy 36": "3761",
+        "Sy 40": "17657",
+        "Sy 46": "8721",
+        "Sy 48": "8796",
+        "Sy 50": "7755",
+        "Sy 52": "3675",
+        "Sy 54": "1272",
+        "Sy 58": "3692",
+        "Sy 62": "17203",
+        "Sy 64": "3772",
+        "Sy 68": "7888",
+        "Sy 72": "3779",
+        "Sy 74": "18023",
+        "Sy 76": "8149",
+        "Sy 80": "3675",
+        "Sy 82": "17659",
+        "Sy 84": "7881",
+        "Sy 86": "7845",
+        "Sy 88": "7892",
+        "Sy 90": "16246",
+        "Sy 92": "12711",
+        "Sy510": "18523",
+        "Sy582": "18041",
+        "Sy782": "18287",
+        "Sy901": "18106",
+        "Sy907": "18104",
+        "Sy909": "18103",
+        "Sy910": "18534",
+        "Sy921": "18337",
+        "Sy926": "7630",
+        "Sy930": "7628",
+        "Sy936": "9926",
+        "Sy942": "7629",
+        "Sy966": "7681",
+        "Sy972": "17992",
+        "Sy974": "7644",
+        "Ut 11": "13762",
+        "Ut 12": "17693",
+        "Ut 14": "12884",
+        "Ut 15": "12884",
+        "Ut 20": "12893",
+        "Ut 22": "12902",
+        "Ut 24": "12915",
+        "Ut 28": "13332",
+        "Ut 29": "12911",
+        "Ut 30": "13978",
+        "Ut 31": "17688",
+        "Ut 33": "14055",
+        "Ut111": "12915"
+      },
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "wholeServiceStopTimezone": "America/New_York",
+    "lineIds": ["Sy 10", "Sy 16", "Sy 26", "Sy 54", "Sy 68", "Sy 72"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service\\b",
+            "\\bwill not (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|deviat\\w*|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|moved|delays?|temporary stop)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
   }
 }
