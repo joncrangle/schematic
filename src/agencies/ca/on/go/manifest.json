@@ -280,6 +280,10 @@
         "kind": "trip_updates",
         "url": "https://api.openmetrolinx.com/OpenDataAPI/api/V1/UP/Gtfs/Feed/TripUpdates",
         "format": "protobuf",
+        "nextBlockDepartures": {
+          "timeZone": "America/Toronto",
+          "routeIds": ["UP"]
+        },
         "devProxyPrefix": "/__dev/upstream/metrolinx",
         "auth": {
           "type": "query_param",

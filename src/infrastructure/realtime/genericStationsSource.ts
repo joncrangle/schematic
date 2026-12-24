@@ -627,9 +627,9 @@ const STATION_DEPARTURES_TIMEOUT_MS = 8_000;
 
 /** The time zone of a feed whose boards also list the block's next timetabled departures. */
 function nextDeparturesZone(feed: RealtimeFeedConfig): string | undefined {
-  return feed.kind === "trip_updates" && feed.loneCallJoin?.listsNextDepartures
-    ? feed.loneCallJoin.timeZone
-    : undefined;
+  if (feed.kind !== "trip_updates") return undefined;
+  if (feed.nextBlockDepartures) return feed.nextBlockDepartures.timeZone;
+  return feed.loneCallJoin?.listsNextDepartures ? feed.loneCallJoin.timeZone : undefined;
 }
 
 function trimmedString(value: unknown): string | undefined {
@@ -1125,6 +1125,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         now(),
         trackedFixMaxAgeMs(tripFeeds),
       );
+      const blockRouteIds =
+        feed.kind === "trip_updates" ? feed.nextBlockDepartures?.routeIds : undefined;
       const departures = yield* nextBlockDepartures({
         // A trolley can drop its position while its trip still names it and predicts its calls.
         running: new Map(
@@ -1132,7 +1134,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             ...(vehicleRead?.vehicles ?? []).filter(({ tripId }) => tripId && tracked.has(tripId)),
             ...arrivals.filter(({ vehicleId }) => vehicleId),
           ].flatMap(({ tripId, routeId }) =>
-            tripId && routeId ? [[tripId, routeId] as const] : [],
+            tripId && routeId && (!blockRouteIds || blockRouteIds.includes(routeId))
+              ? [[tripId, routeId] as const]
+              : [],
           ),
         ),
         listed: listedTripIds,

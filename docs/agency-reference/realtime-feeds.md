@@ -118,6 +118,16 @@ within the hour; the blocks added 352. Most of the 49 others had a vehicle the f
 yet; 13 were trolleys. It needs a `vehicle_positions` feed. Nearby's route cards
 don't use it.
 
+**`nextBlockDepartures: { "timeZone": "America/Toronto", "routeIds": ["UP"] }`** on a
+`trip_updates` feed lists the same departures where every call already belongs to the trip that
+names it. Use it instead of `loneCallJoin`, which would read a train that arrives after its next
+trip was due to leave as that trip's departure. The feed's trip IDs must be the timetable's, and
+its route IDs the seeded ones. The seed files the blocks of `routeIds` alone, so reseed after
+declaring it. GO Transit uses it for UP Express, whose trains turn round in 4 to 11 minutes. In
+eleven samples on 2026-12-24 the feed named at most one of the four trains leaving Union in the
+next hour, and the blocks supplied the rest in ten. A trip already due out and not yet named by
+the feed isn't listed.
+
 **`requestTimeoutMs`** (up to 10,000) on a `trip_updates` feed too large to arrive within
 the default 2 seconds. Without it, stops in Nearby report no live departures whenever
 the feed is slow. Station boards already wait 8 seconds.
@@ -516,7 +526,7 @@ dashed. The timetable names each destination, and `headsignField` stands in for 
 GO Transit needs this. Every train at Union starts or ends there, and in samples on 2026-12-24
 the feed named nearly all of them 13 minutes or less before they left, and one 38 minutes before.
 `Stop/NextService` listed every start in the next hour at Union and nine other stops. It has no
-UP Express trains.
+UP Express trains, which `nextBlockDepartures` adds.
 
 For POST, declare `method: "POST"` and a `bodyTemplate` object whose string
 values substitute `{stopId}` and `{date}`. `dateTimezone` picks the local date
