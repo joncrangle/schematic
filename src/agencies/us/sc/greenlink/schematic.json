@@ -1,0 +1,1095 @@
+{
+  "viewBoxWidth": 1000,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "503",
+      "name": "Poinsett",
+      "color": "#4E0963",
+      "points": [
+        {
+          "x": 470,
+          "y": 520
+        },
+        {
+          "x": 350,
+          "y": 320
+        },
+        {
+          "x": 330,
+          "y": 130
+        }
+      ]
+    },
+    {
+      "id": "505",
+      "name": "Rutherford",
+      "color": "#2BD8F7",
+      "points": [
+        {
+          "x": 470,
+          "y": 520
+        },
+        {
+          "x": 470,
+          "y": 280
+        },
+        {
+          "x": 690,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "id": "508",
+      "name": "Wade Hampton",
+      "color": "#F72BAC",
+      "points": [
+        {
+          "x": 470,
+          "y": 520
+        },
+        {
+          "x": 600,
+          "y": 360
+        },
+        {
+          "x": 690,
+          "y": 190
+        },
+        {
+          "x": 830,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "509",
+      "name": "E North",
+      "color": "#AAF442",
+      "points": [
+        {
+          "x": 470,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 450
+        },
+        {
+          "x": 820,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "501",
+      "name": "Pleasantburg",
+      "color": "#AD0101",
+      "points": [
+        {
+          "x": 470,
+          "y": 520
+        },
+        {
+          "x": 580,
+          "y": 590
+        },
+        {
+          "x": 700,
+          "y": 590
+        }
+      ]
+    },
+    {
+      "id": "602",
+      "name": "Woodruff Connector",
+      "color": "#B502FC",
+      "points": [
+        {
+          "x": 820,
+          "y": 450
+        },
+        {
+          "x": 820,
+          "y": 580
+        },
+        {
+          "x": 820,
+          "y": 710
+        }
+      ]
+    },
+    {
+      "id": "510",
+      "name": "Laurens",
+      "color": "#F78B2C",
+      "points": [
+        {
+          "x": 470,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 690
+        },
+        {
+          "x": 730,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "601",
+      "name": "Simpsonville Connector",
+      "color": "#9E2D4D",
+      "points": [
+        {
+          "x": 730,
+          "y": 780
+        },
+        {
+          "x": 780,
+          "y": 880
+        },
+        {
+          "x": 850,
+          "y": 990
+        }
+      ]
+    },
+    {
+      "id": "507",
+      "name": "Augusta",
+      "color": "#7A7A7A",
+      "points": [
+        {
+          "x": 470,
+          "y": 520
+        },
+        {
+          "x": 470,
+          "y": 730
+        },
+        {
+          "x": 470,
+          "y": 890
+        }
+      ]
+    },
+    {
+      "id": "504",
+      "name": "Anderson",
+      "color": "#46C8C2",
+      "points": [
+        {
+          "x": 470,
+          "y": 520
+        },
+        {
+          "x": 320,
+          "y": 700
+        },
+        {
+          "x": 230,
+          "y": 830
+        }
+      ]
+    },
+    {
+      "id": "910",
+      "name": "Main Street",
+      "color": "#F89C0E",
+      "points": [
+        {
+          "x": 470,
+          "y": 520
+        },
+        {
+          "x": 420,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "502",
+      "name": "White Horse",
+      "color": "#0D7215",
+      "points": [
+        {
+          "x": 470,
+          "y": 520
+        },
+        {
+          "x": 310,
+          "y": 590
+        },
+        {
+          "x": 180,
+          "y": 470
+        },
+        {
+          "x": 180,
+          "y": 310
+        }
+      ]
+    },
+    {
+      "id": "506",
+      "name": "Woodside",
+      "color": "#06048F",
+      "points": [
+        {
+          "x": 470,
+          "y": 520
+        },
+        {
+          "x": 290,
+          "y": 440
+        },
+        {
+          "x": 180,
+          "y": 310
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 470,
+      "y": 520,
+      "lines": ["503", "505", "508", "509", "501", "510", "507", "504", "910", "502", "506"],
+      "label": {
+        "x": 535,
+        "y": 525,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "furman",
+      "name": "Furman University",
+      "x": 330,
+      "y": 130,
+      "lines": ["503"],
+      "label": {
+        "x": 306,
+        "y": 135,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "poinsett-cathey",
+      "name": "Poinsett & Cathey",
+      "x": 470,
+      "y": 280,
+      "lines": ["505"],
+      "label": {
+        "x": 494,
+        "y": 285,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rutherford-road",
+      "name": "Rutherford Road",
+      "x": 350,
+      "y": 320,
+      "lines": ["503"],
+      "label": {
+        "x": 326,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wade-hampton-tappan",
+      "name": "Wade Hampton & Tappan",
+      "x": 690,
+      "y": 190,
+      "lines": ["505", "508"],
+      "label": {
+        "x": 714,
+        "y": 195,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "taylors",
+      "name": "Taylors",
+      "x": 830,
+      "y": 100,
+      "lines": ["508"],
+      "label": {
+        "x": 854,
+        "y": 105,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wade-hampton-pleasantburg",
+      "name": "Wade Hampton & Pleasantburg",
+      "x": 600,
+      "y": 360,
+      "lines": ["508"],
+      "label": {
+        "x": 624,
+        "y": 365,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "e-north-pleasantburg",
+      "name": "E North & Pleasantburg",
+      "x": 640,
+      "y": 450,
+      "lines": ["509"],
+      "label": {
+        "x": 640,
+        "y": 420,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "haywood-mall",
+      "name": "Haywood Mall",
+      "x": 820,
+      "y": 450,
+      "lines": ["509", "602"],
+      "label": {
+        "x": 844,
+        "y": 455,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "greenville-tech",
+      "name": "Greenville Tech",
+      "x": 580,
+      "y": 590,
+      "lines": ["501"],
+      "label": {
+        "x": 590,
+        "y": 568,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university-center",
+      "name": "University Center",
+      "x": 700,
+      "y": 590,
+      "lines": ["501"],
+      "label": {
+        "x": 700,
+        "y": 622,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "woodruff-road",
+      "name": "Woodruff Road",
+      "x": 820,
+      "y": 580,
+      "lines": ["602"],
+      "label": {
+        "x": 844,
+        "y": 585,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cu-icar",
+      "name": "CU-ICAR",
+      "x": 820,
+      "y": 710,
+      "lines": ["602"],
+      "label": {
+        "x": 844,
+        "y": 715,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "laurens-woodruff",
+      "name": "Laurens & Woodruff Rd",
+      "x": 640,
+      "y": 690,
+      "lines": ["510"],
+      "label": {
+        "x": 616,
+        "y": 695,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "connection-510-601",
+      "name": "510 & 601 Connection",
+      "x": 730,
+      "y": 780,
+      "lines": ["510", "601"],
+      "label": {
+        "x": 754,
+        "y": 785,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mauldin",
+      "name": "Mauldin",
+      "x": 780,
+      "y": 880,
+      "lines": ["601"],
+      "label": {
+        "x": 804,
+        "y": 885,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "simpsonville",
+      "name": "Simpsonville",
+      "x": 850,
+      "y": 990,
+      "lines": ["601"],
+      "label": {
+        "x": 874,
+        "y": 995,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "augusta-street",
+      "name": "Augusta Street",
+      "x": 470,
+      "y": 730,
+      "lines": ["507"],
+      "label": {
+        "x": 494,
+        "y": 735,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crestfield",
+      "name": "Crestfield Road",
+      "x": 470,
+      "y": 890,
+      "lines": ["507"],
+      "label": {
+        "x": 494,
+        "y": 895,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "prisma",
+      "name": "PRISMA Health",
+      "x": 320,
+      "y": 700,
+      "lines": ["504"],
+      "label": {
+        "x": 296,
+        "y": 705,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "anderson-commerce",
+      "name": "Anderson & Commerce",
+      "x": 230,
+      "y": 830,
+      "lines": ["504"],
+      "label": {
+        "x": 206,
+        "y": 835,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fluor-field",
+      "name": "Fluor Field",
+      "x": 420,
+      "y": 640,
+      "lines": ["910"],
+      "label": {
+        "x": 420,
+        "y": 672,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "easley-bridge",
+      "name": "Easley Bridge Road",
+      "x": 310,
+      "y": 590,
+      "lines": ["502"],
+      "label": {
+        "x": 286,
+        "y": 595,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "berea",
+      "name": "Berea High School",
+      "x": 180,
+      "y": 470,
+      "lines": ["502"],
+      "label": {
+        "x": 156,
+        "y": 475,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "farrs-bridge",
+      "name": "Farrs Bridge Road",
+      "x": 180,
+      "y": 310,
+      "lines": ["502", "506"],
+      "label": {
+        "x": 156,
+        "y": 315,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "woodside",
+      "name": "Woodside Avenue",
+      "x": 290,
+      "y": 440,
+      "lines": ["506"],
+      "label": {
+        "x": 266,
+        "y": 445,
+        "anchor": "end"
+      }
+    }
+  ],
+  "departureStopAliases": {
+    "id:0_3012": "transit-center"
+  },
+  "badges": [
+    {
+      "line": "503",
+      "num": "503",
+      "x": 338,
+      "y": 230,
+      "color": "#4E0963",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "505",
+      "num": "505",
+      "x": 580,
+      "y": 235,
+      "color": "#2BD8F7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "508",
+      "num": "508",
+      "x": 760,
+      "y": 145,
+      "color": "#F72BAC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "509",
+      "num": "509",
+      "x": 730,
+      "y": 450,
+      "color": "#AAF442",
+      "textColor": "#000000"
+    },
+    {
+      "line": "501",
+      "num": "501",
+      "x": 640,
+      "y": 590,
+      "color": "#AD0101",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "602",
+      "num": "602",
+      "x": 820,
+      "y": 515,
+      "color": "#B502FC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "510",
+      "num": "510",
+      "x": 685,
+      "y": 735,
+      "color": "#F78B2C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "601",
+      "num": "601",
+      "x": 815,
+      "y": 935,
+      "color": "#9E2D4D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "507",
+      "num": "507",
+      "x": 470,
+      "y": 810,
+      "color": "#7A7A7A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "504",
+      "num": "504",
+      "x": 275,
+      "y": 765,
+      "color": "#46C8C2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "910",
+      "num": "910",
+      "x": 443,
+      "y": 585,
+      "color": "#F89C0E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "502",
+      "num": "502",
+      "x": 180,
+      "y": 390,
+      "color": "#0D7215",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "506",
+      "num": "506",
+      "x": 235,
+      "y": 375,
+      "color": "#06048F",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "503": ["transit-center", "rutherford-road", "furman"],
+    "505": ["transit-center", "poinsett-cathey", "wade-hampton-tappan"],
+    "508": ["transit-center", "wade-hampton-pleasantburg", "wade-hampton-tappan", "taylors"],
+    "509": ["transit-center", "e-north-pleasantburg", "haywood-mall"],
+    "501": ["transit-center", "greenville-tech", "university-center"],
+    "602": ["haywood-mall", "woodruff-road", "cu-icar"],
+    "510": ["transit-center", "laurens-woodruff", "connection-510-601"],
+    "601": ["connection-510-601", "mauldin", "simpsonville"],
+    "507": ["transit-center", "augusta-street", "crestfield"],
+    "504": ["transit-center", "prisma", "anderson-commerce"],
+    "910": ["transit-center", "fluor-field"],
+    "502": ["transit-center", "easley-bridge", "berea", "farrs-bridge"],
+    "506": ["transit-center", "woodside", "farrs-bridge"]
+  },
+  "stationAliases": {
+    "id:0_3000": "transit-center",
+    "id:0_3076": "transit-center",
+    "id:0_3072": "transit-center",
+    "id:0_3077": "transit-center",
+    "id:0_4002": "transit-center",
+    "id:0_1000": "transit-center",
+    "id:1_3077": "transit-center",
+    "id:1_4002": "transit-center",
+    "id:1_3072": "transit-center",
+    "id:1_3076": "transit-center",
+    "id:1_3000": "transit-center",
+    "id:1_1000": "transit-center",
+    "id:0_1059": "furman",
+    "id:1_1059": "furman",
+    "id:0_1065": "poinsett-cathey",
+    "id:0_1419": "poinsett-cathey",
+    "id:0_1539": "poinsett-cathey",
+    "id:1_1539": "poinsett-cathey",
+    "id:1_1419": "poinsett-cathey",
+    "id:1_1065": "poinsett-cathey",
+    "id:0_1057": "rutherford-road",
+    "id:0_1326": "rutherford-road",
+    "id:1_1326": "rutherford-road",
+    "id:1_1057": "rutherford-road",
+    "id:0_1193": "wade-hampton-tappan",
+    "id:0_1229": "wade-hampton-tappan",
+    "id:0_1410": "wade-hampton-tappan",
+    "id:1_1193": "wade-hampton-tappan",
+    "id:1_1229": "wade-hampton-tappan",
+    "id:1_1410": "wade-hampton-tappan",
+    "id:0_1227": "wade-hampton-tappan",
+    "id:1_1227": "wade-hampton-tappan",
+    "id:0_1197": "taylors",
+    "id:1_1197": "taylors",
+    "id:0_1222": "wade-hampton-pleasantburg",
+    "id:1_1222": "wade-hampton-pleasantburg",
+    "id:0_1241": "e-north-pleasantburg",
+    "id:0_1234": "e-north-pleasantburg",
+    "id:1_1234": "e-north-pleasantburg",
+    "id:1_1241": "e-north-pleasantburg",
+    "id:0_1112": "haywood-mall",
+    "id:1_1112": "haywood-mall",
+    "id:0_1006": "greenville-tech",
+    "id:1_1006": "greenville-tech",
+    "id:0_1016": "university-center",
+    "id:0_1318": "university-center",
+    "id:1_1318": "university-center",
+    "id:1_1016": "university-center",
+    "id:0_1296": "woodruff-road",
+    "id:1_1296": "woodruff-road",
+    "id:0_1297": "cu-icar",
+    "id:1_1297": "cu-icar",
+    "id:0_1269": "laurens-woodruff",
+    "id:0_1129": "laurens-woodruff",
+    "id:1_1269": "laurens-woodruff",
+    "id:1_1129": "laurens-woodruff",
+    "id:0_1500": "connection-510-601",
+    "id:1_1500": "connection-510-601",
+    "id:0_1418": "mauldin",
+    "id:1_1418": "mauldin",
+    "id:0_1261": "simpsonville",
+    "id:1_1261": "simpsonville",
+    "id:0_1154": "augusta-street",
+    "id:0_1163": "augusta-street",
+    "id:1_1154": "augusta-street",
+    "id:1_1163": "augusta-street",
+    "id:0_1172": "crestfield",
+    "id:1_1172": "crestfield",
+    "id:0_1078": "prisma",
+    "id:0_1448": "prisma",
+    "id:1_1448": "prisma",
+    "id:1_1078": "prisma",
+    "id:0_1088": "anderson-commerce",
+    "id:1_1088": "anderson-commerce",
+    "id:0_3042": "fluor-field",
+    "id:0_6100": "fluor-field",
+    "id:0_3020": "fluor-field",
+    "id:1_6100": "fluor-field",
+    "id:1_3042": "fluor-field",
+    "id:1_3020": "fluor-field",
+    "id:0_1032": "easley-bridge",
+    "id:1_1032": "easley-bridge",
+    "id:0_1027": "berea",
+    "id:0_1358": "berea",
+    "id:1_1358": "berea",
+    "id:1_1027": "berea",
+    "id:0_1356": "farrs-bridge",
+    "id:1_1356": "farrs-bridge",
+    "id:0_1147": "woodside",
+    "id:1_1147": "woodside"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 46,
+      "maxX": 984,
+      "minY": 40,
+      "maxY": 1055
+    },
+    "minZoom": 0.7,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -82.4621,
+    "refLonEast": -82.2496,
+    "refXWest": 198,
+    "refXEast": 1010,
+    "refLatNorth": 34.9252,
+    "refLatSouth": 34.7131,
+    "refYNorth": 137,
+    "refYSouth": 1183
+  },
+  "stationIndex": [
+    {
+      "id": "1_1500",
+      "schematicId": "connection-510-601",
+      "name": "510 & 601 Connection",
+      "lat": 34.7973536,
+      "lon": -82.3119769,
+      "lines": ["510", "601"],
+      "platformIds": ["0_1500"],
+      "departureRouteIds": ["510", "601"]
+    },
+    {
+      "id": "1_1088",
+      "schematicId": "anderson-commerce",
+      "name": "Anderson & Commerce",
+      "lat": 34.8163943,
+      "lon": -82.4400334,
+      "lines": ["504"],
+      "platformIds": ["0_1088"],
+      "departureRouteIds": ["504"]
+    },
+    {
+      "id": "augusta-street",
+      "schematicId": "augusta-street",
+      "name": "Augusta Street",
+      "lat": 34.8234333,
+      "lon": -82.3925774,
+      "lines": ["507"],
+      "platformIds": ["0_1154", "0_1163"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "berea",
+      "schematicId": "berea",
+      "name": "Berea High School",
+      "lat": 34.8758193,
+      "lon": -82.4619384,
+      "lines": ["502"],
+      "platformIds": ["0_1027", "0_1358"],
+      "departureRouteIds": ["502"]
+    },
+    {
+      "id": "1_1172",
+      "schematicId": "crestfield",
+      "name": "Crestfield Road",
+      "lat": 34.7800928,
+      "lon": -82.3951761,
+      "lines": ["507"],
+      "platformIds": ["0_1172"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "1_1297",
+      "schematicId": "cu-icar",
+      "name": "CU-ICAR",
+      "lat": 34.8145393,
+      "lon": -82.3262805,
+      "lines": ["602"],
+      "platformIds": ["0_1297"],
+      "departureRouteIds": ["602"]
+    },
+    {
+      "id": "e-north-pleasantburg",
+      "schematicId": "e-north-pleasantburg",
+      "name": "E North & Pleasantburg",
+      "lat": 34.8684131,
+      "lon": -82.3591159,
+      "lines": ["509"],
+      "platformIds": ["0_1234", "0_1241"],
+      "departureRouteIds": ["509"]
+    },
+    {
+      "id": "1_1032",
+      "schematicId": "easley-bridge",
+      "name": "Easley Bridge Road",
+      "lat": 34.8435152,
+      "lon": -82.4215806,
+      "lines": ["502"],
+      "platformIds": ["0_1032"],
+      "departureRouteIds": ["502"]
+    },
+    {
+      "id": "1_1356",
+      "schematicId": "farrs-bridge",
+      "name": "Farrs Bridge Road",
+      "lat": 34.8837099,
+      "lon": -82.4572667,
+      "lines": ["502", "506"],
+      "platformIds": ["0_1356"],
+      "departureRouteIds": ["502", "506"]
+    },
+    {
+      "id": "fluor-field",
+      "schematicId": "fluor-field",
+      "name": "Fluor Field",
+      "lat": 34.8434361,
+      "lon": -82.408271,
+      "lines": ["910"],
+      "platformIds": ["0_3020", "0_3042", "0_6100"],
+      "departureRouteIds": ["910"]
+    },
+    {
+      "id": "1_1059",
+      "schematicId": "furman",
+      "name": "Furman University",
+      "lat": 34.9251542,
+      "lon": -82.4346903,
+      "lines": ["503"],
+      "platformIds": ["0_1059"],
+      "departureRouteIds": ["503"]
+    },
+    {
+      "id": "1_1006",
+      "schematicId": "greenville-tech",
+      "name": "Greenville Tech",
+      "lat": 34.8258263,
+      "lon": -82.3706154,
+      "lines": ["501"],
+      "platformIds": ["0_1006"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "1_1112",
+      "schematicId": "haywood-mall",
+      "name": "Haywood Mall",
+      "lat": 34.8483593,
+      "lon": -82.3318745,
+      "lines": ["509", "602"],
+      "platformIds": ["0_1112"],
+      "departureRouteIds": ["509", "602"]
+    },
+    {
+      "id": "laurens-woodruff",
+      "schematicId": "laurens-woodruff",
+      "name": "Laurens & Woodruff Rd",
+      "lat": 34.8285613,
+      "lon": -82.3469095,
+      "lines": ["510"],
+      "platformIds": ["0_1129", "0_1269"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "1_1418",
+      "schematicId": "mauldin",
+      "name": "Mauldin",
+      "lat": 34.7799428,
+      "lon": -82.3075243,
+      "lines": ["601"],
+      "platformIds": ["0_1418"],
+      "departureRouteIds": ["601"]
+    },
+    {
+      "id": "poinsett-cathey",
+      "schematicId": "poinsett-cathey",
+      "name": "Poinsett & Cathey",
+      "lat": 34.8691953,
+      "lon": -82.4032404,
+      "lines": ["505"],
+      "platformIds": ["0_1065", "0_1419", "0_1539"],
+      "departureRouteIds": ["503", "505"]
+    },
+    {
+      "id": "prisma",
+      "schematicId": "prisma",
+      "name": "PRISMA Health",
+      "lat": 34.8168613,
+      "lon": -82.4143614,
+      "lines": ["504"],
+      "platformIds": ["0_1078", "0_1448"],
+      "departureRouteIds": ["504"]
+    },
+    {
+      "id": "rutherford-road",
+      "schematicId": "rutherford-road",
+      "name": "Rutherford Road",
+      "lat": 34.8770683,
+      "lon": -82.3934044,
+      "lines": ["503"],
+      "platformIds": ["0_1057", "0_1326"],
+      "departureRouteIds": ["503"]
+    },
+    {
+      "id": "1_1261",
+      "schematicId": "simpsonville",
+      "name": "Simpsonville",
+      "lat": 34.7130767,
+      "lon": -82.2495522,
+      "lines": ["601"],
+      "platformIds": ["0_1261"],
+      "departureRouteIds": ["601"]
+    },
+    {
+      "id": "1_1197",
+      "schematicId": "taylors",
+      "name": "Taylors",
+      "lat": 34.9167583,
+      "lon": -82.2883965,
+      "lines": ["508"],
+      "platformIds": ["0_1197"],
+      "departureRouteIds": ["508"]
+    },
+    {
+      "id": "transit-center",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 34.8505199,
+      "lon": -82.4006116,
+      "lines": ["501", "502", "503", "504", "505", "506", "507", "508", "509", "510", "910"],
+      "platformIds": ["0_1000", "0_3000", "0_3072", "0_3076", "0_3077", "0_4002"],
+      "departureRouteIds": [
+        "501",
+        "502",
+        "503",
+        "504",
+        "505",
+        "506",
+        "507",
+        "508",
+        "509",
+        "510",
+        "910"
+      ],
+      "departureStopIds": ["0_3012"]
+    },
+    {
+      "id": "university-center",
+      "schematicId": "university-center",
+      "name": "University Center",
+      "lat": 34.8380503,
+      "lon": -82.3655474,
+      "lines": ["501"],
+      "platformIds": ["0_1016", "0_1318"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "1_1222",
+      "schematicId": "wade-hampton-pleasantburg",
+      "name": "Wade Hampton & Pleasantburg",
+      "lat": 34.8776593,
+      "lon": -82.3626584,
+      "lines": ["508"],
+      "platformIds": ["0_1222"],
+      "departureRouteIds": ["508"]
+    },
+    {
+      "id": "wade-hampton-tappan",
+      "schematicId": "wade-hampton-tappan",
+      "name": "Wade Hampton & Tappan",
+      "lat": 34.9067372,
+      "lon": -82.3295835,
+      "lines": ["505", "508"],
+      "platformIds": ["0_1193", "0_1227", "0_1229", "0_1410"],
+      "departureRouteIds": ["505", "508"]
+    },
+    {
+      "id": "1_1296",
+      "schematicId": "woodruff-road",
+      "name": "Woodruff Road",
+      "lat": 34.8303103,
+      "lon": -82.3052575,
+      "lines": ["602"],
+      "platformIds": ["0_1296"],
+      "departureRouteIds": ["602"]
+    },
+    {
+      "id": "1_1147",
+      "schematicId": "woodside",
+      "name": "Woodside Avenue",
+      "lat": 34.8534001,
+      "lon": -82.4294871,
+      "lines": ["506"],
+      "platformIds": ["0_1147"],
+      "departureRouteIds": ["506"]
+    }
+  ]
+}
