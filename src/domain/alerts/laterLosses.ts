@@ -9,6 +9,7 @@ import {
   sentencesOf,
   WEEKDAY,
   WEEKDAYS,
+  withHolidayNames,
 } from "./datedSentences";
 import { holidayDate } from "./closureWording";
 
@@ -269,7 +270,7 @@ export function besideLaterLosses(
       : [title, description ?? ""],
   );
   texts.push(...(alert.sourceTranslations ?? []).map(({ text }) => text));
-  const whole = [...new Set(texts)].join("\n");
+  const whole = withHolidayNames([...new Set(texts)].join("\n"));
   if (present.test(key(whole)) || !loss.test(key(whole))) return undefined;
 
   const today = localDate(now, timeZone);

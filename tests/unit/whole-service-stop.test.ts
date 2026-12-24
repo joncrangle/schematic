@@ -118,6 +118,7 @@ it.each([
 it.each([
   ["GoElm will not operate on Friday, December 25, 2026."],
   ["December 25\nNo bus service"],
+  ["No bus service on Christmas."],
   ["All ETA service will be suspended on December 25"],
   ["There will be no ETA service on Friday"],
   ["No buses will operate on Friday, December 25"],

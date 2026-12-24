@@ -360,5 +360,7 @@
     "country": "us",
     "title": "No service on 1/2/2027.",
     "beside": ""
-  }
+  },
+  { "now": "2026-12-23", "country": "us", "title": "No service on Christmas.", "beside": "" },
+  { "now": "2026-12-23", "country": "us", "title": "No service around Christmas.", "beside": null }
 ]
