@@ -46,6 +46,7 @@ import {
   compileRouteAliases,
   pruneEndedService,
 } from "~/infrastructure/gtfs/schedules/compile";
+import { recordRouteIds } from "./lib/route-id-claims";
 import { lastServiceDate, serviceExpiry } from "~/infrastructure/gtfs/serviceExpiry";
 import { alertIdentityNeeds, verifyAlertIdentityAgency } from "./generate-alert-identities";
 import { minAlertTripBuckets } from "./lib/alert-identity-artifacts";
@@ -351,6 +352,12 @@ export async function refreshScheduleAssets(
         if (findFeedSourceError(error)) holdBackPublisher(provider, why);
         else holdBack(config.id, why);
         return;
+      }
+      // Recorded before a pending feed is set aside: the live feed may switch first.
+      try {
+        await recordRouteIds(options.root, config.id, buffers, config, now);
+      } catch (error) {
+        return holdBack(config.id, `route IDs: ${reason(error)}`);
       }
       const feedRead = () => {
         if (owned(provider)) options.stationData?.feedRead?.(config.id);

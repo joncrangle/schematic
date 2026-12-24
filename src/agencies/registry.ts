@@ -3,9 +3,11 @@
  * Size-optimized bbox selection for the agency picker.
  */
 import type { AgencyProvider } from "./types";
+import type { RouteIdClaims } from "~/domain/surface/seededRouteIds";
 import { validateProvider } from "./validateProvider";
 import { createAgencyProvider } from "./createAgencyProvider";
 import { agencyCatalog } from "./agencyCatalog";
+import routeIds from "~/generated/route-ids.json";
 import {
   isPointCovered as isPointCoveredByProviders,
   resolveEffectiveAgency,
@@ -25,8 +27,11 @@ let mutableProviders: AgencyProvider[] | undefined;
 
 function registeredProviders(): AgencyProvider[] {
   if (mutableProviders) return mutableProviders;
+  const claims: Readonly<Record<string, RouteIdClaims>> = routeIds.agencies;
   baselineProviders ??= Object.freeze(
-    agencyCatalog.map((definition) => createAgencyProvider(definition)),
+    agencyCatalog.map((definition) =>
+      createAgencyProvider({ ...definition, routeIdClaims: claims[definition.manifest.id] }),
+    ),
   );
   for (const provider of baselineProviders) {
     validateProvider(provider);
