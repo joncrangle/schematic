@@ -820,10 +820,9 @@ fn web_link(href: &str, source: &str) -> Option<String> {
 
 /// One label no route is declared for may be the wider half of the scope, so it goes systemwide.
 fn scope(labels: &[String], route_names: &RouteNames) -> Vec<String> {
-    let mut routes = BTreeSet::new();
-    for label in labels {
+    let ids_of = |label: &str| -> Vec<String> {
         let names = [
-            label.to_lowercase(),
+            label.trim().to_lowercase(),
             label
                 .split(':')
                 .next()
@@ -831,19 +830,35 @@ fn scope(labels: &[String], route_names: &RouteNames) -> Vec<String> {
                 .trim()
                 .to_lowercase(),
         ];
-        let ids: Vec<&String> = route_names
+        route_names
             .iter()
             .filter(|(_, aliases)| {
                 aliases
                     .iter()
                     .any(|alias| names.contains(&alias.to_lowercase()))
             })
-            .map(|(id, _)| id)
-            .collect();
-        if ids.is_empty() {
+            .map(|(id, _)| id.clone())
+            .collect()
+    };
+    let mut routes = BTreeSet::new();
+    for label in labels {
+        let whole = ids_of(label);
+        // Some publishers list every route in one label, such as `4, 7`.
+        let parts: Vec<Vec<String>> = if whole.is_empty() {
+            label.split(',').map(ids_of).collect()
+        } else {
+            vec![whole]
+        };
+        if parts.iter().any(Vec::is_empty) {
             return Vec::new();
         }
-        routes.extend(ids.into_iter().cloned());
+        // A list of every route is about the whole network, so a closure in it closes the network.
+        let is_list = parts.len() > 1;
+        let ids: BTreeSet<String> = parts.into_iter().flatten().collect();
+        if is_list && ids.len() == route_names.len() {
+            return Vec::new();
+        }
+        routes.extend(ids);
     }
     routes.into_iter().collect()
 }

@@ -317,6 +317,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("infoweb"),
   /** One HTML arrivals page per stop, joined to published schedules. */
   Schema.Literal("arrival_pages"),
+  /** Live countdowns asked for one route at one stop, joined to published schedules. */
+  Schema.Literal("route_stop_etas"),
   Schema.Literal("fleet_integrations"),
   /** Per-terminal ferry sailing boards keyed by operator terminal codes. */
   Schema.Literal("ferry_sailing_boards"),
@@ -1496,6 +1498,14 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     kind: Schema.Literal("arrival_pages"),
     format: Schema.Literal("html"),
     /** Zone of the page's times. */
+    timeZone: TimeZoneSchema,
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("route_stop_etas"),
+    format: Schema.Literal("json"),
+    /** Zone of the service's clock times. */
     timeZone: TimeZoneSchema,
   }),
   Schema.Struct({

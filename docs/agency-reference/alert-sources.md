@@ -1115,7 +1115,9 @@ as in `.description > ul > li`, go deeper.
   `["There are no current alerts at this time."]`. A block saying only that is not listed,
   and a page with no other notice reads as partial with none instead of failing.
 - **`routes`** holds published route labels, one per link when it has links. The whole
-  label, or its part before a colon, must be a name in `routeNames`. One unknown label
+  label, or its part before a colon, must be a name in `routeNames`. A label such as `4, 7` is
+  otherwise read as a list, in which every part must be one. A list of every route is
+  systemwide. One unknown label
   makes the notice systemwide. A link with no text, picture or accessible name is skipped,
   and a notice left with no label stays systemwide. Declare it only where the operator's tags are
   complete: Humboldt's news tags name fewer routes than the text does, so its notices stay

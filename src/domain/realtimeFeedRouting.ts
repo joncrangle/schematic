@@ -24,7 +24,8 @@ export type NetworkDocumentFeed = Extract<
       | "connexionz"
       | "tripspark"
       | "infoweb"
-      | "arrival_pages";
+      | "arrival_pages"
+      | "route_stop_etas";
   }
 >;
 
@@ -61,6 +62,7 @@ export function networkDocumentFeed(feed: RealtimeFeedConfig): NetworkDocumentFe
     case "tripspark":
     case "infoweb":
     case "arrival_pages":
+    case "route_stop_etas":
     case "ferry_sailing_boards":
       return feed;
     case "vehicle_positions":

@@ -26,6 +26,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `connexionz_boards`    | Connexionz stop countdowns beside GTFS-RT; see [boards beside GTFS-RT](#connexionz-boards-beside-gtfs-rt)              |
 | `infoweb`              | TripSpark (Trapeze) InfoWeb stop boards; see [InfoWeb planners](#tripspark-infoweb-planners)                           |
 | `arrival_pages`        | One HTML arrivals page per stop; see [arrival pages](#arrival-pages)                                                   |
+| `route_stop_etas`      | One JSON estimate per route and stop; see [route and stop estimates](#route-and-stop-estimates)                        |
 | `swiftly`              | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                                                    |
 | `tsimobile`            | Network-wide JSON train tracking; see [TSI mobile](#tsi-mobile)                                                        |
 | `train_map`            | Encrypted network-wide train map; see [train map](#train-map)                                                          |
@@ -1077,6 +1078,36 @@ A read costs one request per stop, at most 14. A row is live when its icon says 
 published calls as [InfoWeb](#tripspark-infoweb-planners) rows do, and need a current static feed for
 the same reason. Times are whole minutes, so a bus still listed stays due for one more poll interval. A page must name the stop it was asked for, but an unknown stop and a quiet one both
 say "No current prediction", so check that `stop_id`s still match after a static release. No fleet
+positions are published.
+
+## Route and stop estimates
+
+Declare `kind: "route_stop_etas"` for an operator's own service that answers for one route at one stop
+with the next few times and no trip:
+
+```json
+{
+  "kind": "route_stop_etas",
+  "format": "json",
+  "url": "https://bus.example.org/getjsondata.aspx",
+  "timeZone": "America/New_York",
+  "pollIntervalSeconds": 30
+}
+```
+
+Core asks `<url>?getData=getETA&route_id=…&stop_id=…` with static IDs. An entry reads `8 mins|R`,
+`DUE|R` or `8:22 PM|R` when it is live. `S` marks a timetable time, which is left to the timetable.
+
+A read costs one request per route and stop, so only pairs with a published call from 90 minutes ago to
+75 minutes ahead are asked for, nearest first, at most 28. A read that leaves any out is partial. The
+feed therefore needs a current static feed, and a bus over 90 minutes late may be missed. Check the most
+pairs a hub reaches in one read before adding an agency, as each is a fetch.
+
+The service ignores direction and lists buses that end at the stop too. A live time is compared with
+the published calls it could be, from 30 minutes before it to 10 after. When all of them only end there
+it is dropped, but each of those calls explains one bus only. Any further live time is kept, as it may
+be a very late departure. When some do, or they go to different places, the bus names each destination it may have, such as
+`Depot or Mall`. Otherwise it takes the nearest trip. An answer must name the stop it was asked for. No fleet
 positions are published.
 
 ## Clever Devices BusTime
