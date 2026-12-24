@@ -83,6 +83,7 @@ export function makeD1SurfaceDataStoreService(
   return SurfaceDataStore.of({
     getRoutesForTrips: reads.readRoutesForTrips,
     getTripsByBlockStart: reads.readTripsByBlockStart,
+    getBlockRuns: reads.readBlockRuns,
     preloadRoutes: topologyCache.preloadRoutes,
     getTripFactsForRoutes: reads.readTripFactsForRoutes,
     getRouteTerminals: reads.readRouteTerminals,

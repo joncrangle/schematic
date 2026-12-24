@@ -7,6 +7,9 @@ export function completeTripPattern(
   routeId: string,
   options: PredictionIdentityOptions,
 ) {
+  // The static trip already gives direction and destination; only the order of calls is needed.
+  if (options.loneCallJoin)
+    return stops.length > 1 ? { headsign: undefined, directionId: undefined } : undefined;
   if (!options.completeTripUpdates || stops.length === 0) return undefined;
   const first = stops[0]!.stopId;
   const last = stops.at(-1)!.stopId;

@@ -120,6 +120,7 @@ export function makeLiveSurfaceTransitLayer(
                 ),
               // Static trips avoid D1's agency-wide trip expansion when the deployment carries them.
               getTripsByBlockStart: tripLookups.getTripsByBlockStart,
+              getBlockRuns: tripLookups.getBlockRuns,
               getTripTerminals: tripLookups.getTripTerminals,
               getRoutesForTrips:
                 identities.hasTripIdentities || store.getRoutesForTrips

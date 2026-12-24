@@ -1,4 +1,5 @@
 import type {
+  BlockRunLookup,
   BlockTripLookup,
   RouteTerminalLookup,
   TripRouteLookup,
@@ -40,6 +41,8 @@ export interface SurfaceDataStoreService {
   readonly getRoutesForTrips?: TripRouteLookup;
   /** Resolve trips that a realtime feed names only by block and first departure. */
   readonly getTripsByBlockStart?: BlockTripLookup;
+  /** The other trips of the blocks these trips belong to. */
+  readonly getBlockRuns?: BlockRunLookup;
   /** Warms per-route reads with set-based queries so requests stay within their budget. */
   readonly preloadRoutes?: (routeIds: readonly string[]) => Effect.Effect<void, unknown>;
   /** Set-based equivalent of `getTripTerminals` and `getDirectionsForTrips`. */

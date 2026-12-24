@@ -87,6 +87,7 @@ export async function hashGtfsArchives(
         ...(config.ignoreFeedRouteColors ? { ignoreFeedRouteColors: true } : {}),
         ...(config.useParentStationNames ? { useParentStationNames: true } : {}),
         ...(config.tripBlocks ? { tripBlocks: true } : {}),
+        ...(config.tripBlockNext ? { tripBlockNext: true } : {}),
         ...(config.excludedRouteIds?.length
           ? { excludedRouteIds: [...new Set(config.excludedRouteIds)].sort() }
           : {}),
@@ -206,33 +207,45 @@ async function projectTripBlocks(
 ): Promise<GtfsRow[]> {
   const groups = new Map<
     string,
-    { routeId: string; serviceId: string; calendar: string; trips: [string, string, number][] }
+    { routeId: string; serviceId: string; calendar: string; trips: unknown[][] }
   >();
   for (const [source, archive] of sources.entries()) {
     const scoped = (id: string) => JSON.stringify([source, id]);
     const serviceKey = (id: string) => `${source}:${id}`;
     const calendars = await readServiceCalendars(archive, serviceKey);
-    const starts = new Map<string, { sequence: number; seconds: number | undefined }>();
+    const starts = new Map<
+      string,
+      { sequence: number; seconds: number | undefined; stopId: string }
+    >();
+    const ends = new Map<string, { sequence: number; stopId: string }>();
     await processArchiveCsv(
       archive,
       "stop_times.txt",
-      ["trip_id", "stop_sequence", "departure_time"],
+      ["trip_id", "stop_sequence", "departure_time", "stop_id"],
       (get) => {
         const tripKey = scoped(get("trip_id"));
         if (!trips.has(tripKey)) return;
         const sequence = Number.parseInt(get("stop_sequence"), 10);
         const first = starts.get(tripKey);
         if (!first || sequence < first.sequence)
-          starts.set(tripKey, { sequence, seconds: gtfsSeconds(get("departure_time")) });
+          starts.set(tripKey, {
+            sequence,
+            seconds: gtfsSeconds(get("departure_time")),
+            stopId: get("stop_id"),
+          });
+        if (config.tripBlockNext && sequence > (ends.get(tripKey)?.sequence ?? -Infinity))
+          ends.set(tripKey, { sequence, stopId: get("stop_id") });
       },
     );
+    const blocks = new Map<string, { start: number; entry: unknown[]; run: unknown[] }[]>();
     await processArchiveCsv(archive, "trips.txt", ["trip_id", "service_id"], (get) => {
       const tripId = get("trip_id"),
         tripKey = scoped(tripId),
         routeId = trips.get(tripKey),
         group = groupFor(tripKey),
         blockId = get("block_id"),
-        start = starts.get(tripKey)?.seconds,
+        first = starts.get(tripKey),
+        start = first?.seconds,
         serviceId = serviceKey(get("service_id")),
         calendar = calendars[serviceId];
       if (!routeId || !group || !blockId || start === undefined || !calendar) return;
@@ -243,13 +256,28 @@ async function projectTripBlocks(
         calendar: JSON.stringify(calendar),
         trips: [],
       };
-      row.trips.push([`${blockId}|${start}`, tripId, group.directionId]);
+      const entry: unknown[] = [`${blockId}|${start}`, tripId, group.directionId];
+      row.trips.push(entry);
       groups.set(key, row);
+      if (!config.tripBlockNext) return;
+      const { stopId } = first!;
+      entry.push(stopId, ends.get(tripKey)!.stopId);
+      const block = JSON.stringify([serviceId, blockId]);
+      const runs = blocks.get(block) ?? [];
+      runs.push({ start, entry, run: [tripId, routeId, group.directionId, start, stopId] });
+      blocks.set(block, runs);
     });
+    for (const runs of blocks.values()) {
+      runs.sort((a, b) => a.start - b.start);
+      for (const [index, { entry }] of runs.entries()) {
+        const next = runs[index + 1];
+        if (next) entry.push(next.run);
+      }
+    }
   }
   const rows: GtfsRow[] = [];
   for (const group of groups.values()) {
-    const entries = group.trips.sort(([, a], [, b]) => a.localeCompare(b));
+    const entries = group.trips.sort(([, a], [, b]) => String(a).localeCompare(String(b)));
     for (let offset = 0, part = 0; offset < entries.length; offset += TRIP_BLOCKS_PER_PART, part++)
       rows.push({
         agency_id: config.id,

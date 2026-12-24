@@ -1,6 +1,8 @@
 import * as Effect from "effect/Effect";
 import {
   blockTripKey,
+  type BlockRunPair,
+  type BlockRunLookup,
   type BlockTrip,
   type BlockTripLookup,
   type RouteTerminal,
@@ -28,6 +30,7 @@ type StationTripStore = Pick<
   | "getRouteTerminals"
   | "getTripFactsForRoutes"
   | "getTripsByBlockStart"
+  | "getBlockRuns"
 >;
 
 const MEMO_TTL_MS = 60 * 60 * 1000;
@@ -72,6 +75,7 @@ const directionMemo = new TripMemo<number>();
 const terminalMemo = new TripMemo<TripTerminal>();
 const routeTerminalMemo = new TripMemo<RouteTerminal>();
 const blockMemo = new TripMemo<BlockTrip>();
+const blockRunMemo = new TripMemo<BlockRunPair>();
 
 // Repeat polls query D1 only for trip ids it has not answered within the TTL.
 function memoizedLookup<V>(
@@ -136,6 +140,7 @@ export function selectStationTripLookups(
 ): {
   readonly getRoutesForTrips: TripRouteLookup;
   readonly getTripsByBlockStart: BlockTripLookup;
+  readonly getBlockRuns: BlockRunLookup;
   readonly getDirectionsForTrips: TripDirectionLookup;
   readonly getTripTerminals: TripTerminalLookup;
   readonly getRouteTerminals: RouteTerminalLookup;
@@ -274,8 +279,20 @@ export function selectStationTripLookups(
     );
   };
 
+  const getBlockRuns: BlockRunLookup = (routeByTrip) =>
+    memoizedLookup(blockRunMemo, agencyId, [...routeByTrip.keys()], (uncached) =>
+      getStore.pipe(
+        Effect.flatMap(
+          (db) =>
+            db.getBlockRuns?.(new Map(uncached.map((id) => [id, routeByTrip.get(id)!]))) ??
+            Effect.succeed(new Map<string, BlockRunPair>()),
+        ),
+      ),
+    );
+
   return {
     getTripsByBlockStart,
+    getBlockRuns,
     getTripFactsForRoutes,
     warmTripFacts,
     getRouteTerminals: (routeIds) =>

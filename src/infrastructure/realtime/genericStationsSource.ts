@@ -106,6 +106,7 @@ export interface GenericStationsSourceOptions extends RouteNameSource {
   readonly restrictToSeededTrips?: boolean;
   readonly getRoutesForTrips?: TripRouteLookup;
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
+  readonly getBlockRuns?: import("~/domain/surface/boarding").BlockRunLookup;
   readonly getTripTerminals?: TripTerminalLookup;
   readonly getDirectionsForTrips?: TripDirectionLookup;
   readonly warmTripFacts?: import("~/domain/surface/boarding").TripFactsWarmer;
@@ -903,7 +904,11 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
               accept: tripFeed.accept,
               decode: (body: Uint8Array) =>
                 Effect.flatMap(gtfsRealtimeBytes(tripFeed, body), (bytes) =>
-                  resolveFeedTrips(bytes, tripFeed, { ...opts, now }).pipe(
+                  resolveFeedTrips(bytes, tripFeed, {
+                    ...opts,
+                    now,
+                    stopIds: relevantStopIds,
+                  }).pipe(
                     // A feed with no decodable entities throws; keep that a typed
                     // feed failure rather than a defect that aborts every feed.
                     Effect.bind("trackedTripIds", () =>
