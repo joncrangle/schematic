@@ -32,7 +32,11 @@ const unit = (fields: object) => ({
   where: "Elevator between street and platform",
   ...fields,
 });
-const reader = (options: { keepFailedPages?: boolean } = { keepFailedPages: true }) => {
+const reader = (
+  options: { keepFailedPages?: boolean; stationIndex?: typeof stationIndex } = {
+    keepFailedPages: true,
+  },
+) => {
   const origin = `https://sample.test/${++serial}`;
   const sources: AlertSource[] = [
     { type: "gtfs-rt", url: `${origin}/alerts` },
@@ -124,6 +128,18 @@ describe("equipment outages", () => {
     for (const outage of outages) {
       expect(outage).toMatchObject({ kind: "accessibility", severity: "normal" });
     }
+  });
+
+  it("names a station that is listed by code alone and isn't drawn", async () => {
+    const undrawn = { ...stationIndex![0]!, id: "116", name: "Quarry", platformIds: ["116"] };
+    const { alerts } = await reader({
+      keepFailedPages: true,
+      stationIndex: [...stationIndex!, { ...undrawn, schematicId: undefined }],
+    }).read(units(unit({ code: "116", name: null })));
+    expect(alerts.find(({ equipmentOutages }) => equipmentOutages)).toMatchObject({
+      title: "Quarry: Elevator out of service",
+      targets: [{ station: { stationName: "Quarry" } }],
+    });
   });
 
   it("marks a station for an elevator but not for an escalator", async () => {
@@ -456,6 +472,25 @@ describe("equipment outages", () => {
       wait(6 * 3_600_000);
       await denver(says("All elevators are in service."));
       expect(writes()).toBe(3);
+    });
+
+    it("puts a list back within about an hour of another instance storing a different one", async () => {
+      const { instance } = network();
+      const [toronto, denver] = [await instance(dataCentre()), await instance(dataCentre())];
+      const first = out("ELMS: Street", "OAKS: Platform");
+      const readRefused = async () => (await instance(dataCentre()))(refuse);
+      await toronto(first);
+      wait(16 * 60_000);
+      await toronto(first);
+      await denver(says("All elevators are in service."));
+      expect(await readRefused()).toEqual([]);
+
+      // Four more polls take Toronto past an hour since it last read the row.
+      for (let poll = 0; poll < 4; poll += 1) {
+        wait(16 * 60_000);
+        await toronto(first);
+      }
+      expect(await readRefused()).toEqual(["ELMS", "OAKS"]);
     });
 
     it("asks a publisher that keeps refusing three times a minute at most", async () => {

@@ -7,8 +7,11 @@ const MAX_AGE_MS = 24 * 3_600_000;
 /** An unchanged list is stored again this often, so it can't expire while it still reads. */
 const RENEW_MS = 6 * 3_600_000;
 
-/** What this instance last saw stored, so an unchanged list costs no query. */
-const seen = new Map<string, StationRead>();
+/** Another instance may have stored a different list since, so the row is read again this often. */
+const RECHECK_MS = 3_600_000;
+
+/** What this instance last saw stored, and when, so an unchanged list seldom costs a query. */
+const seen = new Map<string, { readonly at: number; readonly read: StationRead }>();
 
 const Alerts = Schema.fromJsonString(Schema.Array(Schema.Record(Schema.String, Schema.Unknown)));
 
@@ -47,9 +50,10 @@ export function sharedOutageList(agencyId: string, url: string, reads: SharedSta
         (read.readAt >= readAt || (read.calls === calls && readAt - read.readAt < RENEW_MS));
       return quietly(
         Effect.gen(function* () {
-          if (isStored(seen.get(memoKey))) return;
+          const last = seen.get(memoKey);
+          if (last && readAt - last.at < RECHECK_MS && isStored(last.read)) return;
           const read = yield* reads.read(key);
-          if (read) seen.set(memoKey, read);
+          if (read) seen.set(memoKey, { at: readAt, read });
           if (!isStored(read)) yield* reads.write(key, { readAt, calls });
         }),
       );
