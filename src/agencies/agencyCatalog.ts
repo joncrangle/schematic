@@ -770,6 +770,8 @@ import grantCountyPeopleMoverManifestRaw from "./us/or/grant-county-people-mover
 import grantCountyPeopleMoverSchematicRaw from "./us/or/grant-county-people-mover/schematic.json";
 import lincolnCountyTransitManifestRaw from "./us/or/lincoln-county-transit/manifest.json";
 import lincolnCountyTransitSchematicRaw from "./us/or/lincoln-county-transit/schematic.json";
+import ketchikanTheBusManifestRaw from "./us/ak/ketchikan-the-bus/manifest.json";
+import ketchikanTheBusSchematicRaw from "./us/ak/ketchikan-the-bus/schematic.json";
 import albanyTransitManifestRaw from "./us/or/albany-transit/manifest.json";
 import albanyTransitSchematicRaw from "./us/or/albany-transit/schematic.json";
 import linnShuttleManifestRaw from "./us/or/linn-shuttle/manifest.json";
@@ -1318,6 +1320,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(bentonAreaTransitManifestRaw, bentonAreaTransitSchematicRaw),
   lazyDefinition(linnShuttleManifestRaw, linnShuttleSchematicRaw),
   lazyDefinition(albanyTransitManifestRaw, albanyTransitSchematicRaw),
+  lazyDefinition(ketchikanTheBusManifestRaw, ketchikanTheBusSchematicRaw),
   lazyDefinition(lincolnCountyTransitManifestRaw, lincolnCountyTransitSchematicRaw),
   lazyDefinition(mtaFlintManifestRaw, mtaFlintSchematicRaw),
   lazyDefinition(theRapidManifestRaw, theRapidSchematicRaw),

@@ -1,0 +1,460 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 600,
+  "lines": [
+    {
+      "id": "4520",
+      "name": "Silver Line",
+      "color": "#3F53B1",
+      "points": [
+        {
+          "x": 120,
+          "y": 250
+        },
+        {
+          "x": 220,
+          "y": 350
+        },
+        {
+          "x": 1460,
+          "y": 350
+        }
+      ]
+    },
+    {
+      "id": "4519",
+      "name": "Green Line",
+      "color": "#23AF23",
+      "points": [
+        {
+          "x": 580,
+          "y": 350
+        },
+        {
+          "x": 1080,
+          "y": 350
+        },
+        {
+          "x": 1080,
+          "y": 230
+        },
+        {
+          "x": 1180,
+          "y": 130
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "clover-pass",
+      "name": "Clover Pass",
+      "x": 120,
+      "y": 250,
+      "lines": ["4520"],
+      "label": {
+        "x": 120,
+        "y": 218,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pond-reef",
+      "name": "Pond Reef",
+      "x": 220,
+      "y": 350,
+      "lines": ["4520"],
+      "label": {
+        "x": 220,
+        "y": 386,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "totem-bight",
+      "name": "Totem Bight",
+      "x": 340,
+      "y": 350,
+      "lines": ["4520"],
+      "label": {
+        "x": 340,
+        "y": 318,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ward-cove",
+      "name": "Ward Cove",
+      "x": 460,
+      "y": 350,
+      "lines": ["4520"],
+      "label": {
+        "x": 460,
+        "y": 386,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 580,
+      "y": 350,
+      "lines": ["4520", "4519"],
+      "label": {
+        "x": 580,
+        "y": 318,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "airport-ferry",
+      "name": "Airport Ferry Parking",
+      "x": 700,
+      "y": 350,
+      "lines": ["4520", "4519"],
+      "label": {
+        "x": 700,
+        "y": 386,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "peacehealth",
+      "name": "PeaceHealth",
+      "x": 820,
+      "y": 350,
+      "lines": ["4520", "4519"],
+      "label": {
+        "x": 820,
+        "y": 318,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "plaza-mall",
+      "name": "Plaza Mall",
+      "x": 940,
+      "y": 350,
+      "lines": ["4520", "4519"],
+      "label": {
+        "x": 940,
+        "y": 386,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downtown",
+      "name": "Berth 2",
+      "x": 1080,
+      "y": 350,
+      "lines": ["4520", "4519"],
+      "label": {
+        "x": 1080,
+        "y": 386,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "deermount",
+      "name": "Stedman & Deermount",
+      "x": 1220,
+      "y": 350,
+      "lines": ["4520"],
+      "label": {
+        "x": 1220,
+        "y": 318,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "saxman",
+      "name": "Saxman",
+      "x": 1340,
+      "y": 350,
+      "lines": ["4520"],
+      "label": {
+        "x": 1340,
+        "y": 386,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fawn-mountain",
+      "name": "Fawn Mountain School",
+      "x": 1460,
+      "y": 350,
+      "lines": ["4520"],
+      "label": {
+        "x": 1460,
+        "y": 318,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "schoenbar",
+      "name": "Schoenbar Middle School",
+      "x": 1080,
+      "y": 230,
+      "lines": ["4519"],
+      "label": {
+        "x": 1056,
+        "y": 236,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bus-barn",
+      "name": "Borough Bus Barn",
+      "x": 1180,
+      "y": 130,
+      "lines": ["4519"],
+      "label": {
+        "x": 1204,
+        "y": 136,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "4520": [
+      "clover-pass",
+      "pond-reef",
+      "totem-bight",
+      "ward-cove",
+      "walmart",
+      "airport-ferry",
+      "peacehealth",
+      "plaza-mall",
+      "downtown",
+      "deermount",
+      "saxman",
+      "fawn-mountain"
+    ],
+    "4519": [
+      "walmart",
+      "airport-ferry",
+      "peacehealth",
+      "plaza-mall",
+      "downtown",
+      "schoenbar",
+      "bus-barn"
+    ]
+  },
+  "stationAliases": {
+    "id:832085": "clover-pass",
+    "id:832071": "clover-pass",
+    "id:832084": "clover-pass",
+    "id:4210880": "clover-pass",
+    "id:4210879": "clover-pass",
+    "id:4245252": "clover-pass",
+    "id:3446954": "pond-reef",
+    "id:4210877": "pond-reef",
+    "id:4210876": "pond-reef",
+    "id:4210875": "pond-reef",
+    "id:4210878": "pond-reef",
+    "id:832008": "totem-bight",
+    "id:832001": "ward-cove",
+    "id:832002": "ward-cove",
+    "id:832016": "ward-cove",
+    "id:4212604": "ward-cove",
+    "id:831994": "walmart",
+    "id:831990": "airport-ferry",
+    "id:832088": "airport-ferry",
+    "id:831986": "peacehealth",
+    "id:832027": "plaza-mall",
+    "id:831983": "plaza-mall",
+    "id:831977": "downtown",
+    "id:832097": "downtown",
+    "id:831974": "deermount",
+    "id:832035": "deermount",
+    "id:832059": "saxman",
+    "id:832094": "saxman",
+    "id:831962": "fawn-mountain",
+    "id:832043": "schoenbar",
+    "id:832062": "bus-barn"
+  },
+  "badges": [
+    {
+      "line": "4520",
+      "num": "S",
+      "x": 400,
+      "y": 316,
+      "color": "#3F53B1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4519",
+      "num": "G",
+      "x": 1112,
+      "y": 290,
+      "color": "#23AF23",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1560,
+      "minY": 60,
+      "maxY": 460
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -131.82,
+    "refLonEast": -131.569,
+    "refXWest": 120,
+    "refXEast": 1460,
+    "refLatNorth": 55.467,
+    "refLatSouth": 55.307,
+    "refYNorth": 130,
+    "refYSouth": 450
+  },
+  "stationIndex": [
+    {
+      "id": "airport-ferry",
+      "schematicId": "airport-ferry",
+      "name": "Airport Ferry Parking",
+      "lat": 55.3595047963742,
+      "lon": -131.700731589739,
+      "lines": ["4519", "4520"],
+      "platformIds": ["831990", "832088"],
+      "departureRouteIds": ["4519", "4520"]
+    },
+    {
+      "id": "downtown",
+      "schematicId": "downtown",
+      "name": "Berth 2",
+      "lat": 55.34197592,
+      "lon": -131.6475979,
+      "lines": ["4519", "4520"],
+      "platformIds": ["831977", "832097"],
+      "departureRouteIds": ["4505", "4519", "4520"]
+    },
+    {
+      "id": "832062",
+      "schematicId": "bus-barn",
+      "name": "Borough Bus Barn",
+      "lat": 55.35050731,
+      "lon": -131.651941,
+      "lines": ["4519"],
+      "platformIds": ["832062"],
+      "departureRouteIds": ["4519"]
+    },
+    {
+      "id": "clover-pass",
+      "schematicId": "clover-pass",
+      "name": "Clover Pass",
+      "lat": 55.444677,
+      "lon": -131.808299,
+      "lines": ["4520"],
+      "platformIds": ["4210879", "4210880", "4245252", "832071", "832084", "832085"],
+      "departureRouteIds": ["4520"]
+    },
+    {
+      "id": "831962",
+      "schematicId": "fawn-mountain",
+      "name": "Fawn Mountain School",
+      "lat": 55.31133784,
+      "lon": -131.5691139,
+      "lines": ["4520"],
+      "platformIds": ["831962"],
+      "departureRouteIds": ["4520"]
+    },
+    {
+      "id": "831986",
+      "schematicId": "peacehealth",
+      "name": "PeaceHealth",
+      "lat": 55.3533305243324,
+      "lon": -131.687705013555,
+      "lines": ["4519", "4520"],
+      "platformIds": ["831986"],
+      "departureRouteIds": ["4519", "4520"]
+    },
+    {
+      "id": "plaza-mall",
+      "schematicId": "plaza-mall",
+      "name": "Plaza Mall",
+      "lat": 55.34940388,
+      "lon": -131.6719282,
+      "lines": ["4519", "4520"],
+      "platformIds": ["831983", "832027"],
+      "departureRouteIds": ["4505", "4519", "4520"]
+    },
+    {
+      "id": "pond-reef",
+      "schematicId": "pond-reef",
+      "name": "Pond Reef",
+      "lat": 55.442805391141,
+      "lon": -131.800958381643,
+      "lines": ["4520"],
+      "platformIds": ["3446954", "4210875", "4210876", "4210877", "4210878"],
+      "departureRouteIds": ["4520"]
+    },
+    {
+      "id": "saxman",
+      "schematicId": "saxman",
+      "name": "Saxman",
+      "lat": 55.31807385,
+      "lon": -131.5954776,
+      "lines": ["4520"],
+      "platformIds": ["832059", "832094"],
+      "departureRouteIds": ["4520"]
+    },
+    {
+      "id": "832043",
+      "schematicId": "schoenbar",
+      "name": "Schoenbar Middle School",
+      "lat": 55.34584994,
+      "lon": -131.6374332,
+      "lines": ["4519"],
+      "platformIds": ["832043"],
+      "departureRouteIds": ["4519"]
+    },
+    {
+      "id": "deermount",
+      "schematicId": "deermount",
+      "name": "Stedman & Deermount",
+      "lat": 55.33940766,
+      "lon": -131.6371538,
+      "lines": ["4520"],
+      "platformIds": ["831974", "832035"],
+      "departureRouteIds": ["4505", "4519", "4520"]
+    },
+    {
+      "id": "832008",
+      "schematicId": "totem-bight",
+      "name": "Totem Bight",
+      "lat": 55.421461539954635,
+      "lon": -131.7719008762701,
+      "lines": ["4520"],
+      "platformIds": ["832008"],
+      "departureRouteIds": ["4520"]
+    },
+    {
+      "id": "831994",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 55.37579197,
+      "lon": -131.7210577,
+      "lines": ["4519", "4520"],
+      "platformIds": ["831994"],
+      "departureRouteIds": ["4519", "4520"]
+    },
+    {
+      "id": "ward-cove",
+      "schematicId": "ward-cove",
+      "name": "Ward Cove",
+      "lat": 55.4069370653324,
+      "lon": -131.726982804154,
+      "lines": ["4520"],
+      "platformIds": ["4212604", "832001", "832002", "832016"],
+      "departureRouteIds": ["4520"]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "ketchikan-the-bus",
+  "name": "Ketchikan The Bus",
+  "shortName": "The Bus",
+  "serviceArea": "Ketchikan Gateway Borough, Alaska",
+  "locale": "en-US",
+  "timezone": "America/Juneau",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ak"
+  },
+  "bounds": [
+    {
+      "minLat": 55.29,
+      "maxLat": 55.47,
+      "minLon": -131.83,
+      "maxLon": -131.52
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Downtown Berth 2",
+      "lat": 55.34185,
+      "lon": -131.64793
+    },
+    {
+      "name": "Walmart",
+      "lat": 55.376,
+      "lon": -131.721
+    },
+    {
+      "name": "Fawn Mountain Elementary",
+      "lat": 55.311,
+      "lon": -131.569
+    }
+  ],
+  "popularSurfaceRoutes": ["4520", "4519"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Ketchikan Gateway Borough, The Bus; Trillium Solutions, Inc.; live data via Swiftly",
+    "url": "https://www.kgbak.us/Transit",
+    "license": "No explicit licence or reuse terms were found for the borough's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "4519": "Green",
+    "4520": "Silver",
+    "4505": "Shuttle"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["553"],
+    "feeds": [
+      {
+        "name": "Ketchikan The Bus GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/kgb-ak-us/kgb-ak-us.zip",
+        "cacheFileName": "ketchikan-the-bus-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/ketchikan",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "rss",
+      "url": "https://www.kgbak.us/RSSFeed.aspx?ModID=63&CID=Bus-Alerts-4",
+      "coverage": "partial",
+      "language": "en",
+      "requestTimeoutMs": 6000,
+      "maxAgeMinutes": 129600
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["4519", "4520", "4505"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "BUS DOES NOT OPERATE NEW YEAR\u2019S DAY, THANKSGIVING & CHRISTMAS DAY",
+        "url": "https://www.kgbak.us/856/Bus-Schedule-PDF"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "BUS DOES NOT OPERATE NEW YEAR\u2019S DAY, THANKSGIVING & CHRISTMAS DAY",
+        "url": "https://www.kgbak.us/856/Bus-Schedule-PDF"
+      }
+    ]
+  }
+}
