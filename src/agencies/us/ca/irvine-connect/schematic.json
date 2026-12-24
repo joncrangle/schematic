@@ -1,0 +1,474 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1120,
+  "lines": [
+    {
+      "id": "5956",
+      "name": "Yale-Barranca",
+      "color": "#00ABD6",
+      "points": [
+        {
+          "x": 1180,
+          "y": 940
+        },
+        {
+          "x": 1040,
+          "y": 940
+        },
+        {
+          "x": 900,
+          "y": 940
+        },
+        {
+          "x": 760,
+          "y": 940
+        },
+        {
+          "x": 640,
+          "y": 940
+        },
+        {
+          "x": 500,
+          "y": 800
+        },
+        {
+          "x": 320,
+          "y": 800
+        },
+        {
+          "x": 200,
+          "y": 680
+        },
+        {
+          "x": 320,
+          "y": 560
+        },
+        {
+          "x": 440,
+          "y": 440
+        },
+        {
+          "x": 560,
+          "y": 320
+        },
+        {
+          "x": 640,
+          "y": 240
+        },
+        {
+          "x": 800,
+          "y": 240
+        },
+        {
+          "x": 880,
+          "y": 160
+        },
+        {
+          "x": 800,
+          "y": 80
+        },
+        {
+          "x": 640,
+          "y": 80
+        },
+        {
+          "x": 640,
+          "y": 240
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "irvine-station",
+      "name": "Irvine Station",
+      "x": 1180,
+      "y": 940,
+      "lines": ["5956"],
+      "label": {
+        "x": 1180,
+        "y": 976,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "spectrum-center",
+      "name": "Irvine Spectrum",
+      "x": 1040,
+      "y": 940,
+      "lines": ["5956"],
+      "label": {
+        "x": 1040,
+        "y": 914,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alton-pacifica",
+      "name": "Alton & Pacifica",
+      "x": 900,
+      "y": 940,
+      "lines": ["5956"],
+      "label": {
+        "x": 900,
+        "y": 976,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alton-laguna-canyon",
+      "name": "Alton & Laguna Canyon",
+      "x": 760,
+      "y": 940,
+      "lines": ["5956"],
+      "label": {
+        "x": 760,
+        "y": 914,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hoag-hospital",
+      "name": "Hoag Hospital Irvine",
+      "x": 640,
+      "y": 940,
+      "lines": ["5956"],
+      "label": {
+        "x": 640,
+        "y": 976,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "barranca-jeffrey",
+      "name": "Barranca & Jeffrey",
+      "x": 500,
+      "y": 800,
+      "lines": ["5956"],
+      "label": {
+        "x": 524,
+        "y": 794,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodbridge-village",
+      "name": "Woodbridge Village Center",
+      "x": 320,
+      "y": 800,
+      "lines": ["5956"],
+      "label": {
+        "x": 320,
+        "y": 836,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-yale-loop",
+      "name": "W Yale Loop & Warner",
+      "x": 200,
+      "y": 680,
+      "lines": ["5956"],
+      "label": {
+        "x": 176,
+        "y": 686,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "yale-irvine-center",
+      "name": "Yale & Irvine Center",
+      "x": 320,
+      "y": 560,
+      "lines": ["5956"],
+      "label": {
+        "x": 296,
+        "y": 566,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "yale-walnut",
+      "name": "Yale & Walnut",
+      "x": 440,
+      "y": 440,
+      "lines": ["5956"],
+      "label": {
+        "x": 416,
+        "y": 446,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "yale-bryan",
+      "name": "Yale & Bryan",
+      "x": 560,
+      "y": 320,
+      "lines": ["5956"],
+      "label": {
+        "x": 536,
+        "y": 326,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "yale-irvine-blvd",
+      "name": "Yale & Irvine Blvd",
+      "x": 640,
+      "y": 240,
+      "lines": ["5956"],
+      "label": {
+        "x": 668,
+        "y": 270,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "portola-jeffrey",
+      "name": "Portola & Jeffrey",
+      "x": 880,
+      "y": 160,
+      "lines": ["5956"],
+      "label": {
+        "x": 906,
+        "y": 166,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "culver-portola",
+      "name": "Culver & Portola",
+      "x": 640,
+      "y": 80,
+      "lines": ["5956"],
+      "label": {
+        "x": 616,
+        "y": 86,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "5956": [
+      "irvine-station",
+      "spectrum-center",
+      "alton-pacifica",
+      "alton-laguna-canyon",
+      "hoag-hospital",
+      "barranca-jeffrey",
+      "woodbridge-village",
+      "west-yale-loop",
+      "yale-irvine-center",
+      "yale-walnut",
+      "yale-bryan",
+      "yale-irvine-blvd",
+      "portola-jeffrey",
+      "culver-portola"
+    ]
+  },
+  "stationAliases": {
+    "id:157583": "irvine-station",
+    "id:157638": "spectrum-center",
+    "id:157637": "spectrum-center",
+    "id:157586": "spectrum-center",
+    "id:157587": "spectrum-center",
+    "id:157589": "alton-pacifica",
+    "id:157635": "alton-pacifica",
+    "id:157633": "alton-laguna-canyon",
+    "id:157592": "alton-laguna-canyon",
+    "id:157680": "hoag-hospital",
+    "id:157641": "hoag-hospital",
+    "id:157593": "hoag-hospital",
+    "id:157631": "hoag-hospital",
+    "id:157632": "hoag-hospital",
+    "id:157678": "barranca-jeffrey",
+    "id:157643": "barranca-jeffrey",
+    "id:157630": "woodbridge-village",
+    "id:157600": "woodbridge-village",
+    "id:157650": "west-yale-loop",
+    "id:157671": "west-yale-loop",
+    "id:157653": "yale-irvine-center",
+    "id:157668": "yale-irvine-center",
+    "id:157657": "yale-walnut",
+    "id:157664": "yale-walnut",
+    "id:198349": "yale-bryan",
+    "id:157627": "yale-bryan",
+    "id:157625": "yale-irvine-blvd",
+    "id:198252": "yale-irvine-blvd",
+    "id:198257": "portola-jeffrey",
+    "id:198260": "culver-portola"
+  },
+  "badges": [
+    {
+      "line": "5956",
+      "num": "C",
+      "x": 420,
+      "y": 800,
+      "color": "#00ABD6",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 30,
+      "maxY": 1100
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -117.8092,
+    "refLonEast": -117.7329,
+    "refXWest": 200,
+    "refXEast": 1180,
+    "refLatNorth": 33.7319,
+    "refLatSouth": 33.6529,
+    "refYNorth": 80,
+    "refYSouth": 940
+  },
+  "stationIndex": [
+    {
+      "id": "alton-laguna-canyon",
+      "schematicId": "alton-laguna-canyon",
+      "name": "Alton & Laguna Canyon",
+      "lat": 33.656661946,
+      "lon": -117.767996031,
+      "lines": ["5956"],
+      "platformIds": ["157592", "157633"],
+      "departureRouteIds": ["5956"]
+    },
+    {
+      "id": "alton-pacifica",
+      "schematicId": "alton-pacifica",
+      "name": "Alton & Pacifica",
+      "lat": 33.655798389,
+      "lon": -117.755073257,
+      "lines": ["5956"],
+      "platformIds": ["157589", "157635"],
+      "departureRouteIds": ["5956"]
+    },
+    {
+      "id": "barranca-jeffrey",
+      "schematicId": "barranca-jeffrey",
+      "name": "Barranca & Jeffrey",
+      "lat": 33.67325,
+      "lon": -117.784546,
+      "lines": ["5956"],
+      "platformIds": ["157643", "157678"],
+      "departureRouteIds": ["5956"]
+    },
+    {
+      "id": "198260",
+      "schematicId": "culver-portola",
+      "name": "Culver & Portola",
+      "lat": 33.731875,
+      "lon": -117.760805,
+      "lines": ["5956"],
+      "platformIds": ["198260"],
+      "departureRouteIds": ["5956"]
+    },
+    {
+      "id": "hoag-hospital",
+      "schematicId": "hoag-hospital",
+      "name": "Hoag Hospital Irvine",
+      "lat": 33.6592,
+      "lon": -117.77342,
+      "lines": ["5956"],
+      "platformIds": ["157593", "157631", "157632", "157641", "157680"],
+      "departureRouteIds": ["5956"]
+    },
+    {
+      "id": "spectrum-center",
+      "schematicId": "spectrum-center",
+      "name": "Irvine Spectrum",
+      "lat": 33.65261,
+      "lon": -117.74697,
+      "lines": ["5956"],
+      "platformIds": ["157586", "157587", "157637", "157638"],
+      "departureRouteIds": ["5956"]
+    },
+    {
+      "id": "157583",
+      "schematicId": "irvine-station",
+      "name": "Irvine Station",
+      "lat": 33.656831556,
+      "lon": -117.732860708,
+      "lines": ["5956"],
+      "platformIds": ["157583"],
+      "departureRouteIds": ["5956"]
+    },
+    {
+      "id": "198257",
+      "schematicId": "portola-jeffrey",
+      "name": "Portola & Jeffrey",
+      "lat": 33.717854,
+      "lon": -117.73989,
+      "lines": ["5956"],
+      "platformIds": ["198257"],
+      "departureRouteIds": ["5956"]
+    },
+    {
+      "id": "west-yale-loop",
+      "schematicId": "west-yale-loop",
+      "name": "W Yale Loop & Warner",
+      "lat": 33.687169,
+      "lon": -117.801816,
+      "lines": ["5956"],
+      "platformIds": ["157650", "157671"],
+      "departureRouteIds": ["5956"]
+    },
+    {
+      "id": "woodbridge-village",
+      "schematicId": "woodbridge-village",
+      "name": "Woodbridge Village Center",
+      "lat": 33.678319,
+      "lon": -117.799402,
+      "lines": ["5956"],
+      "platformIds": ["157600", "157630"],
+      "departureRouteIds": ["5956"]
+    },
+    {
+      "id": "yale-bryan",
+      "schematicId": "yale-bryan",
+      "name": "Yale & Bryan",
+      "lat": 33.710366,
+      "lon": -117.767126,
+      "lines": ["5956"],
+      "platformIds": ["157627", "198349"],
+      "departureRouteIds": ["5956"]
+    },
+    {
+      "id": "yale-irvine-blvd",
+      "schematicId": "yale-irvine-blvd",
+      "name": "Yale & Irvine Blvd",
+      "lat": 33.714097,
+      "lon": -117.7615,
+      "lines": ["5956"],
+      "platformIds": ["157625", "198252"],
+      "departureRouteIds": ["5956"]
+    },
+    {
+      "id": "yale-irvine-center",
+      "schematicId": "yale-irvine-center",
+      "name": "Yale & Irvine Center",
+      "lat": 33.686491444,
+      "lon": -117.787815173,
+      "lines": ["5956"],
+      "platformIds": ["157653", "157668"],
+      "departureRouteIds": ["5956"]
+    },
+    {
+      "id": "yale-walnut",
+      "schematicId": "yale-walnut",
+      "name": "Yale & Walnut",
+      "lat": 33.698408,
+      "lon": -117.777878,
+      "lines": ["5956"],
+      "platformIds": ["157657", "157664"],
+      "departureRouteIds": ["5956"]
+    }
+  ]
+}
