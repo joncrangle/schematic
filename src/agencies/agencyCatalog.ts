@@ -733,6 +733,8 @@ import easternSierraTransitManifestRaw from "./us/ca/eastern-sierra-transit/mani
 import easternSierraTransitSchematicRaw from "./us/ca/eastern-sierra-transit/schematic.json";
 import cottonwoodTransitManifestRaw from "./us/az/cottonwood-transit/manifest.json";
 import cottonwoodTransitSchematicRaw from "./us/az/cottonwood-transit/schematic.json";
+import lewisCountyTransitManifestRaw from "./us/wa/lewis-county-transit/manifest.json";
+import lewisCountyTransitSchematicRaw from "./us/wa/lewis-county-transit/schematic.json";
 import tehamaTraxManifestRaw from "./us/ca/tehama-trax/manifest.json";
 import tehamaTraxSchematicRaw from "./us/ca/tehama-trax/schematic.json";
 import goldenEmpireTransitManifestRaw from "./us/ca/golden-empire-transit/manifest.json";
@@ -1318,6 +1320,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(turlockTransitManifestRaw, turlockTransitSchematicRaw),
   lazyDefinition(easternSierraTransitManifestRaw, easternSierraTransitSchematicRaw),
   lazyDefinition(cottonwoodTransitManifestRaw, cottonwoodTransitSchematicRaw),
+  lazyDefinition(lewisCountyTransitManifestRaw, lewisCountyTransitSchematicRaw),
   lazyDefinition(tehamaTraxManifestRaw, tehamaTraxSchematicRaw),
   lazyDefinition(maderaCountyConnectionManifestRaw, maderaCountyConnectionSchematicRaw),
   lazyDefinition(sartaManifestRaw, sartaSchematicRaw),
