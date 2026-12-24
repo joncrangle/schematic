@@ -402,9 +402,18 @@
   ],
   "alertInterpretation": {
     "datedSentencesTimezone": "America/New_York",
-    "wholeServiceStopTimezone": "America/New_York",
     "lineIds": ["Sy 10", "Sy 16", "Sy 26", "Sy 54", "Sy 68", "Sy 72"],
     "rules": [
+      {
+        "priority": 610,
+        "match": {
+          "wholeServiceStopTimezone": "America/New_York"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
       {
         "priority": 600,
         "raisesOnly": true,
