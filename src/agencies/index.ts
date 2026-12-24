@@ -34,10 +34,12 @@ export type {
   GenericAlertTarget,
 } from "./types";
 export {
+  allAgencyIds,
   allProviders,
   getActiveAgency,
   getAgencyById,
   getAgenciesForPoint,
   isPointCovered,
+  isRegisteredAgency,
   resolveAgencyAtPoint,
 } from "./registry";

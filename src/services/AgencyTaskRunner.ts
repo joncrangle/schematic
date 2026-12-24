@@ -3,7 +3,7 @@ import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
-import { allProviders } from "~/agencies";
+import { allAgencyIds, getAgencyById } from "~/agencies";
 import type { AgencyProvider, AgencySnapshot } from "~/agencies";
 import { getVapidConfig } from "~/infrastructure/env/ServerEnv";
 import {
@@ -64,12 +64,24 @@ export interface AgencyJobDescriptor {
   readonly concurrency?: number | "unbounded";
   /** Rotate bounded jobs so repeated resource exhaustion cannot starve the registry tail. */
   readonly providerOffset?: number;
+  /** Run only for these agencies, so the others are never built. Absent runs for all of them. */
+  readonly agencyIds?: ReadonlySet<string>;
   /** Give the cursor's first agency its budget turn before starting concurrent work. */
   readonly runFirstProviderAlone?: boolean;
 }
 
 export interface AgencyJobResult {
   readonly failedIds: readonly string[];
+}
+
+/** An agency a job may run for; its provider is built when the job reaches it. */
+interface RunnableAgency {
+  readonly id: string;
+  readonly provider: () => AgencyProvider;
+}
+
+function registeredAgencies(): readonly RunnableAgency[] {
+  return allAgencyIds().map((id) => ({ id, provider: () => getAgencyById(id)! }));
 }
 
 interface CachedEvaluationStack {
@@ -119,7 +131,7 @@ function defaultBuildStack(
  * callers share one build. Rejected builds are evicted and can be retried.
  */
 export class AgencyTaskRunner {
-  private readonly providers: () => readonly AgencyProvider[];
+  private readonly agencies: () => readonly RunnableAgency[];
   private readonly buildStack: AgencyTaskStackBuilder;
   private readonly readVapidConfig: typeof getVapidConfig;
   private readonly stacks = new Map<string, CachedEvaluationStack>();
@@ -127,7 +139,11 @@ export class AgencyTaskRunner {
   private lastVapidInvalidationAt = Number.NEGATIVE_INFINITY;
 
   constructor(options: AgencyTaskRunnerOptions = {}) {
-    this.providers = options.providers ?? allProviders;
+    const { providers } = options;
+    this.agencies = providers
+      ? () =>
+          providers().map((provider) => ({ id: provider.manifest.id, provider: () => provider }))
+      : registeredAgencies;
     this.readVapidConfig = options.vapidConfig ?? options.getVapidConfig ?? getVapidConfig;
     this.buildStack =
       options.buildStack ??
@@ -289,14 +305,19 @@ export class AgencyTaskRunner {
     descriptor: AgencyJobDescriptor,
     policyOverride?: AgencyJobAggregatePolicy,
   ): Effect.Effect<AgencyJobResult, AgencyTaskRunnerError> {
-    const registered = this.providers();
+    const registered = this.agencies();
     const offset =
       registered.length === 0 ? 0 : (descriptor.providerOffset ?? 0) % registered.length;
-    const providers = [...registered.slice(offset), ...registered.slice(0, offset)];
+    const rotated = [...registered.slice(offset), ...registered.slice(0, offset)];
+    const { agencyIds } = descriptor;
+    const agencies = agencyIds ? rotated.filter(({ id }) => agencyIds.has(id)) : rotated;
+    // Only the cursor's own agency earns the turn alone, not whichever the filter left first.
+    const runsFirstAlone =
+      descriptor.runFirstProviderAlone && agencies.length > 0 && agencies[0] === rotated[0];
     const policy = policyOverride ?? descriptor.onAggregate;
-    const runProvider = (provider: AgencyProvider) => {
+    const runAgency = ({ id, provider }: RunnableAgency) => {
       const effect = Effect.try({
-        try: () => descriptor.run(provider),
+        try: () => descriptor.run(provider()),
         catch: (cause) => cause,
       }).pipe(Effect.flatMap((job) => job));
 
@@ -305,29 +326,28 @@ export class AgencyTaskRunner {
       return Effect.exit(effect).pipe(
         Effect.flatMap((exit) => {
           if (Exit.isSuccess(exit)) {
-            return Effect.succeed({ id: provider.manifest.id, failed: false });
+            return Effect.succeed({ id, failed: false });
           }
           return Effect.sync(() => {
             logger.error("AgencyTaskRunner: agency job failed", {
               job: descriptor.name,
-              agencyId: provider.manifest.id,
+              agencyId: id,
               err: String(exit.cause),
             });
-            return { id: provider.manifest.id, failed: true };
+            return { id, failed: true };
           });
         }),
       );
     };
-    const runConcurrent = (batch: readonly AgencyProvider[]) =>
-      Effect.forEach(batch, runProvider, { concurrency: descriptor.concurrency ?? 1 });
-    const outcomes =
-      descriptor.runFirstProviderAlone && providers.length > 0
-        ? runProvider(providers[0]!).pipe(
-            Effect.flatMap((first) =>
-              runConcurrent(providers.slice(1)).pipe(Effect.map((rest) => [first, ...rest])),
-            ),
-          )
-        : runConcurrent(providers);
+    const runConcurrent = (batch: readonly RunnableAgency[]) =>
+      Effect.forEach(batch, runAgency, { concurrency: descriptor.concurrency ?? 1 });
+    const outcomes = runsFirstAlone
+      ? runAgency(agencies[0]!).pipe(
+          Effect.flatMap((first) =>
+            runConcurrent(agencies.slice(1)).pipe(Effect.map((rest) => [first, ...rest])),
+          ),
+        )
+      : runConcurrent(agencies);
 
     return outcomes.pipe(
       Effect.flatMap((results) => {

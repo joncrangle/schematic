@@ -1,4 +1,4 @@
-import { getAgencyById } from "~/agencies";
+import { getAgencyById, isRegisteredAgency } from "~/agencies";
 
 /**
  * Shared HTTP composition for agency-scoped GET endpoints.
@@ -41,7 +41,7 @@ export function noStoreJson(status: number, body: unknown): Response {
 
 /** Returns true for agency ids the registry declares. */
 export function isKnownAgency(agencyId: string): boolean {
-  return getAgencyById(agencyId) !== undefined;
+  return isRegisteredAgency(agencyId);
 }
 
 /** True when the agency's station index lists the id as a schematic or index station. */
