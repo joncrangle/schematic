@@ -29,6 +29,12 @@ hard requirement.
 **Not blockers.**
 
 - An unconfirmed licence: attribute best-effort.
+- Website or app terms that don't name the data feeds. We process the data and
+  display it in another form, so limits on copying, mirroring or commercially
+  using a site don't reach a feed the operator publishes separately. Use the
+  feed and leave the site's own text, logos and maps alone. A refusal counts
+  when it names the data or feed itself. Ask the owner about any agreement that
+  must be accepted or that puts a duty on them, such as an indemnity.
 - A public key: a key the operator publishes or its rider page sends in the
   clear. Agents may read it from that page and use it. Keep it only in a
   deployment secret and in the gitignored local `.env` and `.dev.vars`, named
