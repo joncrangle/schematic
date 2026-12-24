@@ -473,7 +473,11 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
           <div class="ml-auto flex flex-wrap items-center justify-end gap-1.5">
             {/* Feed-degraded indicator: countdowns keep
                 ticking from retained data; the chip says they're last known. */}
-            <Show when={props.arrival?.arrivalsStale && hasKnownArrivals()}>
+            <Show
+              when={
+                props.arrival?.arrivalsStale && (hasKnownArrivals() || currentArrivals().length > 0)
+              }
+            >
               <span
                 role="status"
                 aria-label={t("Showing last known arrivals; live feed unavailable")}

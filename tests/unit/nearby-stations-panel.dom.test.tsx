@@ -270,6 +270,23 @@ describe("NearbyPanel subway stations section", () => {
     expect(screen.getByText("Live departures unavailable")).toBeDefined();
     expect(screen.queryByText("No active departures")).toBeNull();
   });
+
+  it("marks only the delayed cards when other cards are current", async () => {
+    const times = { arrivals: [Date.now() + 240_000] };
+    setPanelData({
+      mergedNearby: [
+        { ...routeFixture("97", "97", "Yonge Stop", 120), ...times },
+        { ...routeFixture("N1", "N1", "Coach Stop", 150), ...times, arrivalsStale: true },
+      ],
+    });
+
+    const panel = await import("~/components/nearby/NearbyPanel");
+    getLocationLadder().applySpoof({ latitude: 43.6709, longitude: -79.3857, accuracyMeters: 10 });
+    renderInProvider(() => <panel.NearbyPanel />);
+
+    await waitFor(() => expect(screen.getAllByText("Last known")).toHaveLength(1));
+    expect(screen.queryByText("Live departure data delayed")).toBeNull();
+  });
 });
 
 describe("NearbyPanel failure semantics", () => {
