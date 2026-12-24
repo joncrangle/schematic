@@ -57,7 +57,8 @@
   },
   "stationService": [
     {
-      "routeType": "rail"
+      "routeType": "rail",
+      "livePredictions": false
     },
     {
       "routeType": "bus"

@@ -33,6 +33,7 @@
   "stationService": [
     {
       "routeType": "rail",
+      "livePredictions": false,
       "splitByLine": true
     },
     {

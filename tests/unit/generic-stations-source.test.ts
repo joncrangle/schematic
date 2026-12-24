@@ -10,7 +10,15 @@ import { logger } from "~/infrastructure/logging/logger";
 import { makeStationSchematic, makeTestManifest } from "../helpers/agency-fixtures";
 import { createAgencyProvider } from "~/agencies/createAgencyProvider";
 import type { TripTerminal } from "~/domain/surface/boarding";
+import { createSharedStationReads } from "~/services/sharedStationReads";
+import { makeD1SurfaceDataStoreService } from "~/infrastructure/storage/d1SurfaceDataStore";
+import {
+  createSyncSqliteBinding,
+  type SqliteDatabaseLike,
+} from "~/infrastructure/storage/RuntimeBindings";
+import { loadDatabaseSync } from "../helpers/sqlite-fixture";
 const railSchematic = makeStationSchematic(["North Terminal", "Middle", "South Terminal"], "rail");
+const DatabaseSync = await loadDatabaseSync();
 const middle = railSchematic.stationIndex![1]!;
 import {
   concatBuffers,
@@ -404,10 +412,11 @@ describe("generic stations source", () => {
     const departsAt = start + 200_000;
     let feed: "good" | "empty" | "refused";
     let match: ReturnType<typeof vi.fn>;
+    const stored = new Map<string, Response>();
 
     beforeEach(() => {
       feed = "good";
-      const stored = new Map<string, Response>();
+      stored.clear();
       match = vi.fn(async (key: Request) => stored.get(key.url)?.clone());
       vi.stubGlobal("caches", {
         default: {
@@ -423,7 +432,10 @@ describe("generic stations source", () => {
       vi.unstubAllGlobals();
     });
 
-    const readFromNewIsolate = async (otherFeeds: readonly string[] = []) => {
+    const readFromNewIsolate = async (
+      otherFeeds: readonly string[] = [],
+      shared?: ReturnType<typeof createSharedStationReads>,
+    ) => {
       const source = createGenericStationsSource({
         agencyId: "refusing-agency",
         stations: [unionStation],
@@ -432,7 +444,9 @@ describe("generic stations source", () => {
           url,
           format: "protobuf" as const,
           departureGraceSeconds: 600,
+          ...(shared && { sharedLastGood: true as const }),
         })),
+        sharedReads: shared,
         fetch: vi.fn(async (input) => {
           if (feed === "empty" || String(input).endsWith("/other"))
             return new Response(new Uint8Array(encodeFeedHeader(start / 1_000)));
@@ -461,6 +475,39 @@ describe("generic stations source", () => {
       vi.setSystemTime(departsAt + 1);
       expect(await readFromNewIsolate(others)).toEqual({ times: [], stale: true });
     });
+
+    it.skipIf(!DatabaseSync)(
+      "lists calls read in another data centre when this one has always been refused",
+      async () => {
+        const binding = createSyncSqliteBinding(
+          new DatabaseSync!(":memory:") as unknown as SqliteDatabaseLike,
+        );
+        const queries: string[] = [];
+        const store = makeD1SurfaceDataStoreService(
+          { ...binding, prepare: (sql) => (queries.push(sql), binding.prepare(sql)) },
+          { agencyId: "refusing-agency" },
+        );
+        const shared = createSharedStationReads("refusing-agency", Effect.succeed(store));
+        const writes = () => queries.filter((sql) => sql.startsWith("INSERT")).length;
+        // The Cache API is local to a data centre, so nothing stored there reaches the next one.
+        const readInNewDataCentre = () => {
+          stored.clear();
+          return readFromNewIsolate([], shared);
+        };
+
+        expect(await readInNewDataCentre()).toEqual({ times: [departsAt], stale: undefined });
+        vi.setSystemTime(start + 30_000);
+        await readInNewDataCentre();
+        expect(writes()).toBe(1);
+
+        feed = "refused";
+        vi.setSystemTime(start + 60_000);
+        expect(await readInNewDataCentre()).toEqual({ times: [departsAt], stale: true });
+
+        vi.setSystemTime(departsAt + 1);
+        expect(await readInNewDataCentre()).toEqual({ times: [], stale: true });
+      },
+    );
 
     it("lists nothing after a complete read that was empty", async () => {
       await readFromNewIsolate();

@@ -263,12 +263,8 @@
         "id": "line",
         "title": "Alert line",
         "stopScoped": false,
-        "routes": [
-          "Green"
-        ],
-        "stops": [
-          "Central"
-        ]
+        "routes": ["Green"],
+        "stops": ["Central"]
       },
       {
         "description": "Trains are short-turning.",
@@ -278,9 +274,7 @@
         "id": "lift",
         "title": "Alert lift",
         "expires_at": "2026-12-23T06:00:00.000Z",
-        "stops": [
-          "Central"
-        ],
+        "stops": ["Central"],
         "targets": [
           {
             "stopId": "100"
@@ -295,9 +289,7 @@
         "start_time": "2026-12-23T05:00:00.000Z",
         "id": "station-reporting-bus",
         "title": "Alert station-reporting-bus",
-        "stops": [
-          "Central"
-        ],
+        "stops": ["Central"],
         "targets": [
           {
             "stopId": "100"
@@ -312,9 +304,7 @@
         "start_time": "2026-12-23T05:00:00.000Z",
         "id": "null-mode",
         "title": "Alert null-mode",
-        "stops": [
-          "Central"
-        ],
+        "stops": ["Central"],
         "targets": [
           {
             "stopId": "100"
@@ -366,9 +356,7 @@
         "id": "trip",
         "title": "Alert trip",
         "stopScoped": false,
-        "routes": [
-          "Gold"
-        ]
+        "routes": ["Gold"]
       },
       {
         "description": "Trains are short-turning.",
@@ -389,5 +377,160 @@
         "stopScoped": false
       }
     ]
+  },
+  "busOutput": {
+    "alerts": [
+      {
+        "id": "line",
+        "title": "Alert line",
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "stops": ["Central"],
+        "targets": [
+          {
+            "stopId": "100"
+          }
+        ],
+        "stopScoped": true
+      },
+      {
+        "id": "lift",
+        "title": "Alert lift",
+        "description": "Trains are short-turning.",
+        "category": "accessibility",
+        "effect": "ACCESSIBILITY_ISSUE",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "expires_at": "2026-12-23T06:00:00.000Z",
+        "stops": ["Central"],
+        "targets": [
+          {
+            "stopId": "100"
+          }
+        ],
+        "stopScoped": true
+      },
+      {
+        "id": "station-reporting-bus",
+        "title": "Alert station-reporting-bus",
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "stops": ["Central"],
+        "targets": [
+          {
+            "stopId": "100"
+          }
+        ],
+        "stopScoped": true
+      },
+      {
+        "id": "null-mode",
+        "title": "Alert null-mode",
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "stops": ["Central"],
+        "targets": [
+          {
+            "stopId": "100"
+          }
+        ],
+        "stopScoped": true
+      },
+      {
+        "id": "agency",
+        "title": "Alert agency",
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "stopScoped": false
+      },
+      {
+        "id": "unknown",
+        "title": "Alert unknown",
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "stopScoped": false
+      },
+      {
+        "id": "none",
+        "title": "Alert none",
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "stopScoped": false
+      },
+      {
+        "id": "mixed",
+        "title": "Alert mixed",
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "stopScoped": false
+      },
+      {
+        "id": "headline",
+        "title": "Alert headline",
+        "description": "Alert headline",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "stopScoped": false
+      },
+      {
+        "id": "bus-route",
+        "title": "Alert bus-route",
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "routes": ["2"],
+        "stopScoped": false
+      },
+      {
+        "id": "bus-stop",
+        "title": "Alert bus-stop",
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "stops": ["Central"],
+        "targets": [
+          {
+            "stopId": "100"
+          }
+        ],
+        "stopScoped": true
+      },
+      {
+        "id": "bus-type",
+        "title": "Alert bus-type",
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "stopScoped": false
+      },
+      {
+        "id": "bus-pattern",
+        "title": "Alert bus-pattern",
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "routes": ["2"],
+        "stopScoped": false
+      }
+    ],
+    "partial": true
   }
 }
