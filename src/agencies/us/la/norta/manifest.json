@@ -68,6 +68,12 @@
     "license": "Schedule and real-time data: New Orleans Regional Transit Authority. The schedule file is the RTA's own export, hosted by the Mobility Database. Used under the RTA's Data License Agreement, which runs for one year from signing and excludes its logos and maps.",
     "licenseIsStatement": true
   },
+  "routeInterpretation": {
+    "routeTypeRules": [
+      { "routeType": "streetcar", "routeIds": ["12", "46", "47", "48", "49"] },
+      { "routeType": "ferry", "routeIds": ["1", "4"] }
+    ]
+  },
   "staticTopology": {
     "source": "seed",
     "excludedRouteIds": ["9999"],

@@ -1,4 +1,5 @@
 import "server-only";
+import * as Effect from "effect/Effect";
 import { getScheduledStopTimes } from "./ScheduleServer";
 import type { AgencyProvider } from "~/agencies/types";
 import { createAgencyRuntime, type AgencyRuntimeContext } from "./AgencyRuntime";
@@ -25,6 +26,11 @@ export function createServerAgencyRuntime(
       provider.manifest.timezone ?? "UTC",
       overrides.now ?? Date.now,
     ),
+    getRouteNames: () =>
+      lazyAgencySurfaceStore(provider.manifest.id).pipe(
+        Effect.flatMap((store) => store.getAllRoutes()),
+        Effect.map((routes) => new Map(routes.map((route) => [route.id, route.shortName]))),
+      ),
     sharedStationReads: createSharedStationReads(
       provider.manifest.id,
       lazyAgencySurfaceStore(provider.manifest.id, provider.schematic?.stationIndex),
