@@ -475,8 +475,9 @@ partial. Mark untracked rows with `realtimeMarkerField` and `untrackedPattern`, 
 dashed. The timetable names each destination, and `headsignField` stands in for a trip it lacks.
 
 GO Transit needs this. Every train at Union starts or ends there, and in samples on 2026-12-24
-the feed named one at most 13 minutes before it left. `Stop/NextService` listed every start in
-the next hour at Union and nine other stops. It has no UP Express trains.
+the feed named nearly all of them 13 minutes or less before they left, and one 38 minutes before.
+`Stop/NextService` listed every start in the next hour at Union and nine other stops. It has no
+UP Express trains.
 
 For POST, declare `method: "POST"` and a `bodyTemplate` object whose string
 values substitute `{stopId}` and `{date}`. `dateTimezone` picks the local date
