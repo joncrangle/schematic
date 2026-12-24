@@ -7,11 +7,20 @@
  *   bun run agency:check -- ttc          # check one agency
  *   bun run agency:check -- --agency go  # equivalent flag form
  */
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { Schema } from "effect";
 import { buildMapModel } from "~/core/map";
 import { allProviders as browserProviders } from "~/agencies/browserRegistry";
 import { agencyCatalog } from "~/agencies/agencyCatalog";
 import { allProviders as serverProviders } from "~/agencies/registry";
-import type { AgencyProvider, BrowserAgency, FeedAuth } from "~/agencies/types";
+import {
+  AgencyManifestConfigSchema,
+  type AgencyProvider,
+  type BrowserAgency,
+  type FeedAuth,
+} from "~/agencies/types";
+import { agencyStoragePath } from "~/domain/agencyStoragePath";
 import { validateProvider } from "~/agencies/validateProvider";
 import { TRANSIT_BINDING_NAME } from "~/infrastructure/storage/RuntimeBindings";
 import { isFeedSecretName } from "~/infrastructure/env/feedSecretName";
@@ -103,6 +112,19 @@ export function parseAgencyCheckArgs(args: readonly string[]): ParsedAgencyCheck
   return { agencyIds: checkAll ? [] : normalizedIds, isHelp: false };
 }
 
+/** Fields the manifest schema doesn't know, which decoding drops without a word. */
+export function unknownManifestFields(raw: unknown): string | undefined {
+  try {
+    Schema.decodeUnknownSync(AgencyManifestConfigSchema)(raw, {
+      onExcessProperty: "error",
+      errors: "all",
+    });
+    return undefined;
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
+  }
+}
+
 export function checkAgencyProvider(provider: AgencyProvider): AgencyCheckReport {
   const agencyId = provider.manifest.id;
   const issues: AgencyCheckIssue[] = [];
@@ -115,6 +137,17 @@ export function checkAgencyProvider(provider: AgencyProvider): AgencyCheckReport
   } catch (error) {
     record("contract-validation", String(error));
   }
+
+  const manifestPath = resolve(
+    import.meta.dirname,
+    "../src/agencies",
+    agencyStoragePath(provider.manifest),
+    "manifest.json",
+  );
+  const unknownFields = existsSync(manifestPath)
+    ? unknownManifestFields(JSON.parse(readFileSync(manifestPath, "utf8")))
+    : undefined;
+  if (unknownFields) record("manifest-fields", unknownFields);
 
   if (typeof provider.snapshot?.get !== "function") {
     record("snapshot-port", "alert-centric snapshot.get is not implemented");

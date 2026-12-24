@@ -87,7 +87,6 @@
       "type": "web",
       "parser": "notice-blocks",
       "url": "https://www.watertown-ny.gov/departments/citibus/CitiBusFAQs",
-      "format": "html",
       "language": "en",
       "coverage": "partial",
       "partialOnFailure": true,
