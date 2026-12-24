@@ -79,6 +79,19 @@ it("names every destination a bus may have when the timetable leaves it in doubt
   expect(doesEnd.arrivals).toEqual([]);
 });
 
+it("lets each trip ending here explain one bus, and keeps a late departure beside it", async () => {
+  const calls = [call("Mall-1", -50), call("Depot-2", 8, { boardable: false })];
+  const { arrivals } = await read(calls, ["2 mins|R", "8 mins|R"]);
+  expect(arrivals).toMatchObject([
+    {
+      predictedTime: NOW + 2 * MINUTE,
+      isOnwardTripUnknown: true,
+      headsign: "Depot or Mall",
+    },
+  ]);
+  expect(arrivals).toHaveLength(1);
+});
+
 it("asks only for route and stop pairs with a boardable call near", async () => {
   const { asked } = await read(
     [

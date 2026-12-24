@@ -1098,14 +1098,15 @@ with the next few times and no trip:
 Core asks `<url>?getData=getETA&route_id=…&stop_id=…` with static IDs. An entry reads `8 mins|R`,
 `DUE|R` or `8:22 PM|R` when it is live. `S` marks a timetable time, which is left to the timetable.
 
-A read costs one request per route and stop, so only pairs with a published call from an hour ago to
+A read costs one request per route and stop, so only pairs with a published call from 90 minutes ago to
 75 minutes ahead are asked for, nearest first, at most 28. A read that leaves any out is partial. The
-feed therefore needs a current static feed, and a bus over an hour late may be missed. Check the most
+feed therefore needs a current static feed, and a bus over 90 minutes late may be missed. Check the most
 pairs a hub reaches in one read before adding an agency, as each is a fetch.
 
 The service ignores direction and lists buses that end at the stop too. A live time is compared with
 the published calls it could be, from 30 minutes before it to 10 after. When all of them only end there
-it is dropped. When some do, or they go to different places, the bus names each destination it may have, such as
+it is dropped, but each of those calls explains one bus only. Any further live time is kept, as it may
+be a very late departure. When some do, or they go to different places, the bus names each destination it may have, such as
 `Depot or Mall`. Otherwise it takes the nearest trip. An answer must name the stop it was asked for. No fleet
 positions are published.
 

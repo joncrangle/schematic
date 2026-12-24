@@ -26,7 +26,7 @@ const CONCURRENCY = 6;
 /** One fetch each, without the shared edge copy, so a large hub fits a request's budget. */
 const MAX_REQUESTS_PER_READ = 28;
 /** A route is asked about only while the timetable has it near the stop, however late it runs. */
-const ASK_BEHIND_MS = 60 * MINUTE;
+const ASK_BEHIND_MS = 90 * MINUTE;
 const ASK_AHEAD_MS = 75 * MINUTE;
 /** The published calls that a live time may be, as it names no trip. */
 const MAX_EARLY_MS = 10 * MINUTE;
@@ -97,19 +97,45 @@ function either(signs: ReadonlySet<string | undefined>): string {
   return names.length ? `${names.join(", ")} or ${last}` : last;
 }
 
+const callsNear = (calls: readonly ScheduledCall[], time: number) =>
+  calls
+    .filter((call) => call.time <= time + MAX_EARLY_MS && call.time >= time - MAX_LATE_MS)
+    .sort((a, b) => Math.abs(a.time - time) - Math.abs(b.time - time));
+
+/**
+ * The live times of buses that only end here, closest matches first. Each ending call explains one
+ * bus, so any more are kept: one may be a very late departure.
+ */
+function endingTimes(calls: readonly ScheduledCall[], times: readonly number[]): Set<number> {
+  const matches = [...times.entries()]
+    .map(([index, time]) => ({ index, time, near: callsNear(calls, time) }))
+    .filter(({ near }) => !near.some((call) => call.boardable))
+    .flatMap(({ index, time, near }) =>
+      near.map((call) => ({ index, call, apart: Math.abs(call.time - time) })),
+    )
+    .sort((a, b) => a.apart - b.apart);
+  const ending = new Set<number>();
+  const explained = new Set<ScheduledCall>();
+  for (const { index, call } of matches) {
+    if (ending.has(index) || explained.has(call)) continue;
+    ending.add(index);
+    explained.add(call);
+  }
+  return ending;
+}
+
 function toArrivals(
   { routeId, stopId, calls }: Pair,
   times: readonly number[],
   signOf: (tripId: string) => string | undefined,
 ): ArrivalPrediction[] {
   const taken = new Set<ScheduledCall>();
-  return times.flatMap((time): ArrivalPrediction[] => {
-    const near = calls
-      .filter((call) => call.time <= time + MAX_EARLY_MS && call.time >= time - MAX_LATE_MS)
-      .sort((a, b) => Math.abs(a.time - time) - Math.abs(b.time - time));
-    if (near.length && !near.some((call) => call.boardable)) return [];
+  const ending = endingTimes(calls, times);
+  return times.flatMap((time, index): ArrivalPrediction[] => {
+    if (ending.has(index)) return [];
+    const near = callsNear(calls, time);
     // Buses that end here or go another way are listed alike, so a bus may be any of these.
-    const possible = near.length ? near : calls;
+    const possible = near.some((call) => call.boardable) ? near : calls;
     const signs = new Set(possible.map((call) => signOf(call.tripId)));
     const isNamed =
       possible.every((call) => call.boardable) && signs.size === 1 && !signs.has(undefined);
