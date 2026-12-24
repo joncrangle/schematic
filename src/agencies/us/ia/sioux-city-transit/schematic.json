@@ -1,0 +1,909 @@
+{
+  "viewBoxWidth": 1000,
+  "viewBoxHeight": 940,
+  "lines": [
+    {
+      "id": "Council",
+      "name": "Council Oaks",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 360,
+          "y": 480
+        },
+        {
+          "x": 240,
+          "y": 480
+        },
+        {
+          "x": 160,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "Indian",
+      "name": "Indian Hills",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 640,
+          "y": 320
+        },
+        {
+          "x": 640,
+          "y": 240
+        },
+        {
+          "x": 640,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "Leeds",
+      "name": "Leeds",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 640,
+          "y": 320
+        },
+        {
+          "x": 640,
+          "y": 240
+        },
+        {
+          "x": 720,
+          "y": 160
+        },
+        {
+          "x": 800,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "Mall",
+      "name": "Mall-Commons",
+      "color": "#9467BD",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 720,
+          "y": 720
+        },
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 840
+        },
+        {
+          "x": 840,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "Riverside",
+      "name": "Riverside",
+      "color": "#17BECF",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 200,
+          "y": 200
+        },
+        {
+          "x": 160,
+          "y": 200
+        },
+        {
+          "x": 240,
+          "y": 280
+        },
+        {
+          "x": 400,
+          "y": 280
+        },
+        {
+          "x": 320,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "Singing",
+      "name": "Singing Hills",
+      "color": "#98DF8A",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 880,
+          "y": 880
+        },
+        {
+          "x": 880,
+          "y": 920
+        },
+        {
+          "x": 640,
+          "y": 680
+        },
+        {
+          "x": 640,
+          "y": 640
+        },
+        {
+          "x": 560,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "SSC",
+      "name": "South Sioux City",
+      "color": "#F7B6D2",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 360,
+          "y": 600
+        },
+        {
+          "x": 360,
+          "y": 720
+        },
+        {
+          "x": 360,
+          "y": 800
+        },
+        {
+          "x": 400,
+          "y": 760
+        },
+        {
+          "x": 480,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "Sunny",
+      "name": "Sunnybrook",
+      "color": "#637939",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 640,
+          "y": 640
+        },
+        {
+          "x": 800,
+          "y": 640
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 560,
+          "y": 560
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "mlk-transportation-center",
+      "name": "MLK Transportation Center",
+      "x": 480,
+      "y": 480,
+      "lines": ["Council", "Indian", "Leeds", "Mall", "Riverside", "Singing", "SSC", "Sunny"],
+      "terminal": true,
+      "label": {
+        "x": 504,
+        "y": 486,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-4th-west-st",
+      "name": "W 4th & West",
+      "x": 360,
+      "y": 480,
+      "lines": ["Council"],
+      "label": {
+        "x": 360,
+        "y": 514,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fieldcrest-dr-and-ascot-st",
+      "name": "Fieldcrest & Ascot",
+      "x": 240,
+      "y": 480,
+      "lines": ["Council"],
+      "label": {
+        "x": 240,
+        "y": 514,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "paul-ave-nash-st",
+      "name": "Paul & Nash",
+      "x": 160,
+      "y": 400,
+      "lines": ["Council"],
+      "terminal": true,
+      "label": {
+        "x": 160,
+        "y": 376,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "telco-triad-mcdonalds",
+      "name": "Telco Triad",
+      "x": 640,
+      "y": 240,
+      "lines": ["Indian", "Leeds"],
+      "label": {
+        "x": 616,
+        "y": 246,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "indian-hills-dr-outer-dr",
+      "name": "Indian Hills & Outer Dr",
+      "x": 640,
+      "y": 160,
+      "lines": ["Indian", "Leeds"],
+      "terminal": true,
+      "label": {
+        "x": 616,
+        "y": 166,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "floyd-blvd-41st-st-dollar-general-store",
+      "name": "Floyd & 41st St",
+      "x": 720,
+      "y": 160,
+      "lines": ["Leeds"],
+      "label": {
+        "x": 744,
+        "y": 166,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "grant-st-floyd-blvd",
+      "name": "Grant & Floyd",
+      "x": 800,
+      "y": 80,
+      "lines": ["Leeds"],
+      "terminal": true,
+      "label": {
+        "x": 824,
+        "y": 86,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southern-hills-dr-sergeant-rd",
+      "name": "Southern Hills Dr. & Sergeant Rd",
+      "x": 720,
+      "y": 720,
+      "lines": ["Mall"],
+      "label": {
+        "x": 744,
+        "y": 726,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wells-fargo-southern-hills-mall",
+      "name": "Wells Fargo/Southern Hills Mall",
+      "x": 760,
+      "y": 800,
+      "lines": ["Mall"],
+      "label": {
+        "x": 736,
+        "y": 806,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sergeant-road-and-panera-bread",
+      "name": "Sergeant Road and Panera Bread",
+      "x": 840,
+      "y": 840,
+      "lines": ["Mall"],
+      "terminal": true,
+      "label": {
+        "x": 864,
+        "y": 846,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wright-ave-mckinley-st",
+      "name": "Wright & McKinley",
+      "x": 160,
+      "y": 200,
+      "lines": ["Riverside"],
+      "label": {
+        "x": 136,
+        "y": 206,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ross-west-17th-st",
+      "name": "Ross & W 17th",
+      "x": 400,
+      "y": 280,
+      "lines": ["Riverside"],
+      "label": {
+        "x": 424,
+        "y": 286,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-7th-pearl-st",
+      "name": "W 7th & Pearl",
+      "x": 320,
+      "y": 200,
+      "lines": ["Riverside"],
+      "terminal": true,
+      "label": {
+        "x": 296,
+        "y": 206,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lincoln-way-sergeant-rd",
+      "name": "Lincoln Way & Sergeant Rd",
+      "x": 880,
+      "y": 920,
+      "lines": ["Singing"],
+      "label": {
+        "x": 904,
+        "y": 926,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "transit-ave-gibson-st",
+      "name": "Transit & Gibson",
+      "x": 640,
+      "y": 640,
+      "lines": ["Singing"],
+      "label": {
+        "x": 616,
+        "y": 646,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "3rd-jackson-st",
+      "name": "3rd & Jackson St",
+      "x": 560,
+      "y": 560,
+      "lines": ["Singing", "Sunny"],
+      "terminal": true,
+      "label": {
+        "x": 536,
+        "y": 566,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "daniels-ln-futures-dr",
+      "name": "Daniels Ln. & Futures Dr",
+      "x": 360,
+      "y": 720,
+      "lines": ["SSC"],
+      "label": {
+        "x": 336,
+        "y": 726,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-29th-st-and-broadmoor-dr",
+      "name": "West 29th St. and Broadmoor Dr",
+      "x": 360,
+      "y": 800,
+      "lines": ["SSC"],
+      "label": {
+        "x": 336,
+        "y": 806,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "east-39th-st-dakota-ave",
+      "name": "East 39th St. & Dakota Ave",
+      "x": 480,
+      "y": 760,
+      "lines": ["SSC"],
+      "terminal": true,
+      "label": {
+        "x": 504,
+        "y": 766,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "morningside-ave-south-oleander-ave",
+      "name": "Morningside & Oleander",
+      "x": 800,
+      "y": 640,
+      "lines": ["Sunny"],
+      "label": {
+        "x": 824,
+        "y": 646,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "western-iowa-tech-campus-loop",
+      "name": "Western Iowa Tech campus loop",
+      "x": 760,
+      "y": 560,
+      "lines": ["Sunny"],
+      "label": {
+        "x": 784,
+        "y": 566,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "Council": [
+      "mlk-transportation-center",
+      "west-4th-west-st",
+      "fieldcrest-dr-and-ascot-st",
+      "paul-ave-nash-st"
+    ],
+    "Indian": ["mlk-transportation-center", "telco-triad-mcdonalds", "indian-hills-dr-outer-dr"],
+    "Leeds": [
+      "mlk-transportation-center",
+      "telco-triad-mcdonalds",
+      "floyd-blvd-41st-st-dollar-general-store",
+      "grant-st-floyd-blvd"
+    ],
+    "Mall": [
+      "mlk-transportation-center",
+      "southern-hills-dr-sergeant-rd",
+      "wells-fargo-southern-hills-mall",
+      "sergeant-road-and-panera-bread"
+    ],
+    "Riverside": [
+      "mlk-transportation-center",
+      "wright-ave-mckinley-st",
+      "ross-west-17th-st",
+      "west-7th-pearl-st"
+    ],
+    "Singing": [
+      "mlk-transportation-center",
+      "lincoln-way-sergeant-rd",
+      "transit-ave-gibson-st",
+      "3rd-jackson-st"
+    ],
+    "SSC": [
+      "mlk-transportation-center",
+      "daniels-ln-futures-dr",
+      "west-29th-st-and-broadmoor-dr",
+      "east-39th-st-dakota-ave"
+    ],
+    "Sunny": [
+      "mlk-transportation-center",
+      "morningside-ave-south-oleander-ave",
+      "western-iowa-tech-campus-loop",
+      "3rd-jackson-st"
+    ]
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1000,
+      "minY": 0,
+      "maxY": 940
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -96.4802,
+    "refLonEast": -96.3353,
+    "refXWest": 160,
+    "refXEast": 800,
+    "refLatNorth": 42.5441,
+    "refLatSouth": 42.4457,
+    "refYNorth": 80,
+    "refYSouth": 840
+  },
+  "badges": [
+    {
+      "line": "Council",
+      "num": "Council",
+      "x": 110,
+      "y": 400,
+      "color": "#FF7F0E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Indian",
+      "num": "Indian",
+      "x": 640,
+      "y": 120,
+      "color": "#2CA02C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Leeds",
+      "num": "Leeds",
+      "x": 800,
+      "y": 40,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Mall",
+      "num": "Mall",
+      "x": 840,
+      "y": 880,
+      "color": "#9467BD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Riverside",
+      "num": "Riverside",
+      "x": 160,
+      "y": 160,
+      "color": "#17BECF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Singing",
+      "num": "Singing",
+      "x": 560,
+      "y": 600,
+      "color": "#98DF8A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "SSC",
+      "num": "SSC",
+      "x": 480,
+      "y": 800,
+      "color": "#F7B6D2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Sunny",
+      "num": "Sunny",
+      "x": 560,
+      "y": 600,
+      "color": "#637939",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "stationAliases": {
+    "id:168676": "mlk-transportation-center",
+    "id:168967": "west-4th-west-st",
+    "id:181271": "fieldcrest-dr-and-ascot-st",
+    "id:168954": "paul-ave-nash-st",
+    "id:213484": "telco-triad-mcdonalds",
+    "id:168703": "indian-hills-dr-outer-dr",
+    "id:168801": "indian-hills-dr-outer-dr",
+    "id:168826": "indian-hills-dr-outer-dr",
+    "id:169001": "indian-hills-dr-outer-dr",
+    "id:169003": "indian-hills-dr-outer-dr",
+    "id:168809": "floyd-blvd-41st-st-dollar-general-store",
+    "id:168814": "floyd-blvd-41st-st-dollar-general-store",
+    "id:168808": "grant-st-floyd-blvd",
+    "id:168816": "grant-st-floyd-blvd",
+    "id:168646": "southern-hills-dr-sergeant-rd",
+    "id:181493": "wells-fargo-southern-hills-mall",
+    "id:168642": "sergeant-road-and-panera-bread",
+    "id:168883": "wright-ave-mckinley-st",
+    "id:168856": "ross-west-17th-st",
+    "id:168893": "ross-west-17th-st",
+    "id:168776": "west-7th-pearl-st",
+    "id:168902": "west-7th-pearl-st",
+    "id:168932": "lincoln-way-sergeant-rd",
+    "id:168908": "transit-ave-gibson-st",
+    "id:168941": "transit-ave-gibson-st",
+    "id:168949": "3rd-jackson-st",
+    "id:169054": "daniels-ln-futures-dr",
+    "id:169058": "west-29th-st-and-broadmoor-dr",
+    "id:169063": "east-39th-st-dakota-ave",
+    "id:169102": "morningside-ave-south-oleander-ave",
+    "id:169115": "morningside-ave-south-oleander-ave",
+    "id:169094": "western-iowa-tech-campus-loop",
+    "id:169124": "western-iowa-tech-campus-loop"
+  },
+  "stationIndex": [
+    {
+      "id": "168676",
+      "schematicId": "mlk-transportation-center",
+      "name": "MLK Transportation Center",
+      "lat": 42.495776226,
+      "lon": -96.403872488,
+      "lines": ["Council", "Indian", "Leeds", "Mall", "Riverside", "Singing", "SSC", "Sunny"],
+      "platformIds": ["168676"],
+      "departureRouteIds": [
+        "6361",
+        "6390",
+        "6391",
+        "6392",
+        "6396",
+        "6397",
+        "6398",
+        "6399",
+        "6400",
+        "6401",
+        "6402",
+        "6403"
+      ]
+    },
+    {
+      "id": "168967",
+      "schematicId": "west-4th-west-st",
+      "name": "W 4th & West",
+      "lat": 42.500338,
+      "lon": -96.429992,
+      "lines": ["Council"],
+      "platformIds": ["168967"],
+      "departureRouteIds": ["6391"]
+    },
+    {
+      "id": "181271",
+      "schematicId": "fieldcrest-dr-and-ascot-st",
+      "name": "Fieldcrest & Ascot",
+      "lat": 42.501,
+      "lon": -96.457163,
+      "lines": ["Council"],
+      "platformIds": ["181271"],
+      "departureRouteIds": ["6391"]
+    },
+    {
+      "id": "168954",
+      "schematicId": "paul-ave-nash-st",
+      "name": "Paul & Nash",
+      "lat": 42.514891,
+      "lon": -96.475923,
+      "lines": ["Council"],
+      "platformIds": ["168954"],
+      "departureRouteIds": ["6391"]
+    },
+    {
+      "id": "213484",
+      "schematicId": "telco-triad-mcdonalds",
+      "name": "Telco Triad",
+      "lat": 42.530096,
+      "lon": -96.372716,
+      "lines": ["Indian", "Leeds"],
+      "platformIds": ["213484"],
+      "departureRouteIds": ["6392"]
+    },
+    {
+      "id": "indian-hills-dr-outer-dr",
+      "schematicId": "indian-hills-dr-outer-dr",
+      "name": "Indian Hills & Outer Dr",
+      "lat": 42.5366712,
+      "lon": -96.3743624,
+      "lines": ["Indian", "Leeds"],
+      "platformIds": ["168703", "168801", "168826", "169001", "169003"],
+      "departureRouteIds": ["6392", "6396", "6399"]
+    },
+    {
+      "id": "floyd-blvd-41st-st-dollar-general-store",
+      "schematicId": "floyd-blvd-41st-st-dollar-general-store",
+      "name": "Floyd & 41st St",
+      "lat": 42.5405245,
+      "lon": -96.360721,
+      "lines": ["Leeds"],
+      "platformIds": ["168809", "168814"],
+      "departureRouteIds": ["6396"]
+    },
+    {
+      "id": "grant-st-floyd-blvd",
+      "schematicId": "grant-st-floyd-blvd",
+      "name": "Grant & Floyd",
+      "lat": 42.544296,
+      "lon": -96.3552655,
+      "lines": ["Leeds"],
+      "platformIds": ["168808", "168816"],
+      "departureRouteIds": ["6396"]
+    },
+    {
+      "id": "168646",
+      "schematicId": "southern-hills-dr-sergeant-rd",
+      "name": "Southern Hills Dr. & Sergeant Rd",
+      "lat": 42.450045,
+      "lon": -96.355031,
+      "lines": ["Mall"],
+      "platformIds": ["168646"],
+      "departureRouteIds": ["6397"]
+    },
+    {
+      "id": "181493",
+      "schematicId": "wells-fargo-southern-hills-mall",
+      "name": "Wells Fargo/Southern Hills Mall",
+      "lat": 42.447509,
+      "lon": -96.35108,
+      "lines": ["Mall"],
+      "platformIds": ["181493"],
+      "departureRouteIds": ["6397"]
+    },
+    {
+      "id": "168642",
+      "schematicId": "sergeant-road-and-panera-bread",
+      "name": "Sergeant Road and Panera Bread",
+      "lat": 42.445695918,
+      "lon": -96.340040178,
+      "lines": ["Mall"],
+      "platformIds": ["168642"],
+      "departureRouteIds": ["6397"]
+    },
+    {
+      "id": "168883",
+      "schematicId": "wright-ave-mckinley-st",
+      "name": "Wright & McKinley",
+      "lat": 42.51615748,
+      "lon": -96.48023452,
+      "lines": ["Riverside"],
+      "platformIds": ["168883"],
+      "departureRouteIds": ["6390", "6400"]
+    },
+    {
+      "id": "ross-west-17th-st",
+      "schematicId": "ross-west-17th-st",
+      "name": "Ross & W 17th",
+      "lat": 42.508267,
+      "lon": -96.428528,
+      "lines": ["Riverside"],
+      "platformIds": ["168856", "168893"],
+      "departureRouteIds": ["6400"]
+    },
+    {
+      "id": "west-7th-pearl-st",
+      "schematicId": "west-7th-pearl-st",
+      "name": "W 7th & Pearl",
+      "lat": 42.497668915,
+      "lon": -96.40799958,
+      "lines": ["Riverside"],
+      "platformIds": ["168776", "168902"],
+      "departureRouteIds": ["6398", "6400"]
+    },
+    {
+      "id": "168932",
+      "schematicId": "lincoln-way-sergeant-rd",
+      "name": "Lincoln Way & Sergeant Rd",
+      "lat": 42.456289,
+      "lon": -96.358323,
+      "lines": ["Singing"],
+      "platformIds": ["168932"],
+      "departureRouteIds": ["6401"]
+    },
+    {
+      "id": "transit-ave-gibson-st",
+      "schematicId": "transit-ave-gibson-st",
+      "name": "Transit & Gibson",
+      "lat": 42.475914,
+      "lon": -96.3782925,
+      "lines": ["Singing"],
+      "platformIds": ["168908", "168941"],
+      "departureRouteIds": ["6401"]
+    },
+    {
+      "id": "168949",
+      "schematicId": "3rd-jackson-st",
+      "name": "3rd & Jackson St",
+      "lat": 42.493108,
+      "lon": -96.401884,
+      "lines": ["Singing", "Sunny"],
+      "platformIds": ["168949"],
+      "departureRouteIds": ["6401"]
+    },
+    {
+      "id": "169054",
+      "schematicId": "daniels-ln-futures-dr",
+      "name": "Daniels Ln. & Futures Dr",
+      "lat": 42.459983,
+      "lon": -96.433963,
+      "lines": ["SSC"],
+      "platformIds": ["169054"],
+      "departureRouteIds": ["6402"]
+    },
+    {
+      "id": "169058",
+      "schematicId": "west-29th-st-and-broadmoor-dr",
+      "name": "West 29th St. and Broadmoor Dr",
+      "lat": 42.462498,
+      "lon": -96.424051,
+      "lines": ["SSC"],
+      "platformIds": ["169058"],
+      "departureRouteIds": ["6402"]
+    },
+    {
+      "id": "169063",
+      "schematicId": "east-39th-st-dakota-ave",
+      "name": "East 39th St. & Dakota Ave",
+      "lat": 42.451675,
+      "lon": -96.412143,
+      "lines": ["SSC"],
+      "platformIds": ["169063"],
+      "departureRouteIds": ["6402"]
+    },
+    {
+      "id": "morningside-ave-south-oleander-ave",
+      "schematicId": "morningside-ave-south-oleander-ave",
+      "name": "Morningside & Oleander",
+      "lat": 42.468213,
+      "lon": -96.3353465,
+      "lines": ["Sunny"],
+      "platformIds": ["169102", "169115"],
+      "departureRouteIds": ["6403"]
+    },
+    {
+      "id": "western-iowa-tech-campus-loop",
+      "schematicId": "western-iowa-tech-campus-loop",
+      "name": "Western Iowa Tech campus loop",
+      "lat": 42.48446,
+      "lon": -96.349443,
+      "lines": ["Sunny"],
+      "platformIds": ["169094", "169124"],
+      "departureRouteIds": ["6403"]
+    }
+  ]
+}

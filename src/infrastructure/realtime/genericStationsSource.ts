@@ -102,6 +102,7 @@ import {
 } from "./trackedTrips";
 import { feedTripIds } from "./gtfsTripDescriptor";
 import { nextBlockDepartures } from "./nextBlockDepartures";
+import { SAME_VISIT_MS, timetabledCopies } from "./timetabledCopies";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
 import type { SharedStationReads, StationRead } from "~/domain/surface/sharedStationReads";
 import { readSharedLineNumbers, type RouteNameSource } from "./routeNames";
@@ -224,10 +225,12 @@ type StationArrivalsResult = {
   /** The only feeds a partial read lacks, so stations none of them covers stay current. */
   readonly unreadFeeds?: readonly StationTripFeed[];
   readonly namedTripIds?: KeptArrivals["namedTripIds"];
+  readonly withdrawn?: KeptArrivals["withdrawn"];
 };
 type StationArrivalsState = {
   readonly byStop: StationArrivals;
   readonly namedTripIds?: KeptArrivals["namedTripIds"];
+  readonly withdrawn?: KeptArrivals["withdrawn"];
   readonly unplacedStopIds?: ReadonlySet<string>;
   readonly generatedAt: number;
   readonly stale?: boolean;
@@ -1367,6 +1370,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             : refreshed.byStop,
           unplacedStopIds: refreshed.unplacedStopIds,
           namedTripIds: refreshed.namedTripIds,
+          withdrawn: refreshed.withdrawn,
           generatedAt: Date.now(),
           stale: refreshed.stale,
           unreadFeeds: refreshed.unreadFeeds,
@@ -1407,14 +1411,22 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     feed: Extract<RealtimeFeedConfig, { kind: "station_departures" }>,
     station: SchematicStationIndexEntry,
   ): readonly string[] => {
-    const wanted = feed.departurePlatformIds
-      ? station.platformIds.filter((id) => feed.departurePlatformIds!.includes(id))
-      : station.platformIds;
-    if (!feed.requestStopIdPattern) return wanted;
+    const { departurePlatformIds, skippedStopIds, requestStopIdPattern } = feed;
+    const stopIds = station.platformIds.filter((id) => !skippedStopIds?.includes(id));
     // A rail feed has no ID for the bus bays of a shared station.
-    const pattern = new RegExp(feed.requestStopIdPattern, "u");
-    const known = wanted.filter((id) => pattern.test(id));
-    return known.length > 0 ? known : wanted;
+    const known = (wanted: readonly string[]) => {
+      if (!requestStopIdPattern) return wanted;
+      const pattern = new RegExp(requestStopIdPattern, "u");
+      const matching = wanted.filter((id) => pattern.test(id));
+      return matching.length > 0 ? matching : wanted;
+    };
+    if (!departurePlatformIds) return known(stopIds);
+    const listed = stopIds.filter((id) => departurePlatformIds.includes(id));
+    if (listed.length > 0 || feed.addsToTripFeed) return known(listed);
+    // The end of a line with no listed platform had its platform renumbered, so ask everywhere.
+    return feed.lineIds?.some((id) => lineEndingAt(station, id, opts.lineSequences))
+      ? known(stopIds)
+      : [];
   };
 
   const feedsForStation = (
