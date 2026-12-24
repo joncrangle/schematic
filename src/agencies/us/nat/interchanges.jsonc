@@ -5559,6 +5559,45 @@
     }
   },
   {
+    "id": "amtrak-kanawha-valley-rta-charleston",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Charleston",
+        "feedStopIds": [
+          "CHW"
+        ]
+      },
+      {
+        "agencyId": "kanawha-valley-rta",
+        "stationName": "Mac & Train Station",
+        "feedStopIds": [
+          "0_0_K4135"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-kanawha-valley-rta-montgomeryamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Montgomery Amtrak",
+        "feedStopIds": [
+          "MNG"
+        ]
+      },
+      {
+        "agencyId": "kanawha-valley-rta",
+        "stationName": "Montgomery",
+        "feedStopIds": [
+          "0_K2145",
+          "0_K2296"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-king-county-metro-tukwila",
     "endpoints": [
       {
@@ -9109,6 +9148,23 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "flixbus-us-kanawha-valley-rta-citycenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Charleston KRT Transit Mall",
+        "feedStopIds": [
+          "deb5dd4a-e995-42bb-8806-c059ea24f20d"
+        ]
+      },
+      {
+        "agencyId": "kanawha-valley-rta",
+        "stationName": "City Center",
+        "stationId": "city-center"
+      }
+    ]
   },
   {
     "id": "flixbus-us-kern-transit-tehachapiparkride",
