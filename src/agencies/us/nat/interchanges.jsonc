@@ -9923,24 +9923,6 @@
     ]
   },
   {
-    "id": "flixbus-us-valley-metro-phoenix",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Phoenix",
-        "stationId": "phoenix"
-      },
-      {
-        "agencyId": "valley-metro",
-        "stationName": "Buckeye Rd & 24th St",
-        "feedStopIds": [
-          "223",
-          "5511"
-        ]
-      }
-    ]
-  },
-  {
     "id": "flixbus-us-valley-metro-rgv-brownsvillemetroterminals",
     "endpoints": [
       {

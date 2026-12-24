@@ -1441,6 +1441,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(beeLineManifestRaw, beeLineSchematicRaw),
   lazyDefinition(mountainLineFlagstaffManifestRaw, mountainLineFlagstaffSchematicRaw),
   lazyDefinition(ycatManifestRaw, ycatSchematicRaw),
+  lazyDefinition(valleyMetroManifestRaw, valleyMetroSchematicRaw),
   lazyDefinition(rvtaManifestRaw, rvtaSchematicRaw),
   lazyDefinition(emtaManifestRaw, emtaSchematicRaw),
   lazyDefinition(suffolkCountyTransitManifestRaw, suffolkCountyTransitSchematicRaw),
