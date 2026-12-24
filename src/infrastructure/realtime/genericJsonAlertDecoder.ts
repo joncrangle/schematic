@@ -3,7 +3,11 @@ import { translationEvidence } from "./translatedString";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { GenericAlertTargetSchema, type JsonAlertTimestampMode } from "~/agencies/types";
+import {
+  GenericAlertSchema,
+  GenericAlertTargetSchema,
+  type JsonAlertTimestampMode,
+} from "~/agencies/types";
 import { DecodedFeedSchema, type DecodedFeed, type GenericAlert } from "./gtfsRealtimeDecoder";
 import { stableAlertFallbackId } from "~/domain/alerts/stableAlertId";
 
@@ -19,6 +23,7 @@ const RawAlertSchema = Schema.Struct({
   unresolvedTrips: Schema.optional(Schema.Boolean),
   stopScoped: Schema.optional(Schema.Boolean),
   agencyWide: Schema.optional(Schema.Boolean),
+  incidentIdentity: GenericAlertSchema.fields.incidentIdentity,
   targets: Schema.optional(Schema.NullOr(Schema.Array(GenericAlertTargetSchema))),
   id: Schema.optional(Schema.NullOr(Schema.Union([Schema.String, Schema.Number]))),
   newsId: Schema.optional(Schema.NullOr(Schema.Union([Schema.String, Schema.Number]))),
@@ -341,6 +346,7 @@ export function decodeGenericJsonAlertFeed(
           unresolvedTrips: raw.unresolvedTrips === true ? true : undefined,
           stopScoped: raw.stopScoped,
           agencyWide: raw.agencyWide === true ? true : undefined,
+          incidentIdentity: raw.incidentIdentity,
           title,
           description,
           sourceTranslations: options.language

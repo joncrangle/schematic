@@ -2258,6 +2258,34 @@ name the staff who wrote a notice. The daemon has the same parser and forwards
 the original document, staff fields included, so read a public source directly
 where you can.
 
+## Flagged service alerts
+
+The `flagged-service-alerts` JSON parser reads a `resultSet` whose `alert` list names routes
+(`route`) and stops (`location`) apart, each with a `no_service_flag`. `begin` and `end` are
+epoch milliseconds, and `desc` is the text.
+
+- A flagged route is `NO_SERVICE` on that route alone. Any other listed route keeps the notice
+  without that effect.
+- A flagged stop is `NO_SERVICE` at that stop alone. Publishers don't flag every closed stop, so
+  the wording still rates the others.
+- A flagged stop keeps that part whatever else the notice says, even beside a flagged route. The
+  parts share one incident, so a rider reached by several gets one push.
+- Listed stops bound a notice only when its wording is about stops, stations or platforms.
+  Wording such as `suspended`, `shuttle` or `no train service` keeps it on its routes.
+- A notice about an elevator or escalator is `ACCESSIBILITY_ISSUE`, unless its wording also loses
+  service or it flags a route or stop.
+- `system_wide_flag` covers the whole agency.
+
+The category says what the notice named: `flagged-service-alerts-` and then `routes`, `stops`,
+`unlisted-stops`, `equipment`, `system` or `unrouted`. `unlisted-stops` is a stop notice that
+lists only its route. Rate it below a route suspension, since Core can't tell which stop it is.
+`unrouted` names nothing, so rate it as [bare alert lists](#bare-alert-lists) do, or wording such
+as `suspended` reads as the whole network shut.
+
+A record without text is skipped. A selector without an ID is dropped, and a period that can't be
+read is left open. Each marks the read partial, as does an empty list. An answer without the list,
+or with no readable record, fails.
+
 ## TripShot rider notices
 
 The `tripshot-rider-notices` JSON parser reads `/u/riderNotices` on a tenant's
