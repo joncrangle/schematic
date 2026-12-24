@@ -89,8 +89,11 @@ import {
   trackedVehicleIds,
   keepsSkippedOrigin,
   trackedFixMaxAgeMs,
+  trackedTripIds,
   vehicleStopSequences,
 } from "./trackedTrips";
+import { feedTripIds } from "./gtfsTripDescriptor";
+import { nextBlockDepartures } from "./nextBlockDepartures";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
 import type { SharedStationReads, StationRead } from "~/domain/surface/sharedStationReads";
 import { readSharedLineNumbers, type RouteNameSource } from "./routeNames";
@@ -600,6 +603,13 @@ function resolveStationDirection(
 const STATION_DEPARTURES_STOP_PLACEHOLDER = "{stopId}";
 const STATION_DEPARTURES_TIMEOUT_MS = 8_000;
 
+/** The time zone of a feed whose boards also list the block's next timetabled departures. */
+function nextDeparturesZone(feed: RealtimeFeedConfig): string | undefined {
+  return feed.kind === "trip_updates" && feed.loneCallJoin?.listsNextDepartures
+    ? feed.loneCallJoin.timeZone
+    : undefined;
+}
+
 function trimmedString(value: unknown): string | undefined {
   if (typeof value !== "string" && typeof value !== "number") return undefined;
   const result = String(value).trim();
@@ -981,6 +991,12 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                               );
                               return {
                                 cutShort: isCutShort(bytes),
+                                listedTripIds: nextDeparturesZone(tripFeed)
+                                  ? new Set([
+                                      ...feedTripIds(bytes),
+                                      ...(staticTripIds?.values() ?? []),
+                                    ])
+                                  : undefined,
                                 arrivals: opts.restrictToSeededTrips
                                   ? selectSeededTrips(arrivals, tripRoutes)
                                   : arrivals,
@@ -1034,7 +1050,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           (feed) =>
             dropsScheduleOnlyPredictions(feed) ||
             departureGraceMs(feed) !== undefined ||
-            keepsSkippedOrigin(feed),
+            keepsSkippedOrigin(feed) ||
+            nextDeparturesZone(feed) !== undefined,
         )
           ? trackedTrips
           : Effect.succeed(undefined),
@@ -1063,6 +1080,45 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         values.push(prediction);
         byStop.set(prediction.stopId, values);
       }
+    }
+    for (const { feed, arrivals, listedTripIds, cutShort } of usable) {
+      const timeZone = nextDeparturesZone(feed);
+      // Trips past a cut could be listed twice, once from each source.
+      if (!timeZone || !listedTripIds || !opts.getBlockRuns || cutShort) continue;
+      const tracked = trackedTripIds(
+        vehicleRead?.vehicles ?? [],
+        now(),
+        trackedFixMaxAgeMs(tripFeeds),
+      );
+      const departures = yield* nextBlockDepartures({
+        // A trolley can drop its position while its trip still names it and predicts its calls.
+        running: new Map(
+          [
+            ...(vehicleRead?.vehicles ?? []).filter(({ tripId }) => tripId && tracked.has(tripId)),
+            ...arrivals.filter(({ vehicleId }) => vehicleId),
+          ].flatMap(({ tripId, routeId }) =>
+            tripId && routeId ? [[tripId, routeId] as const] : [],
+          ),
+        ),
+        listed: listedTripIds,
+        lookup: opts.getBlockRuns,
+        timeZone,
+        stopIds: declaredPlatformIds,
+        now: now(),
+      }).pipe(
+        // The board keeps the feed's own departures.
+        Effect.catchCause((cause) =>
+          Effect.sync(() => {
+            logger.warn(`${opts.agencyId} next block departures could not be read`, {
+              agencyId: opts.agencyId,
+              cause: String(cause),
+            });
+            return [];
+          }),
+        ),
+      );
+      for (const departure of dropCancelledTrips(departures, cancelledTripIds))
+        byStop.set(departure.stopId!, [...(byStop.get(departure.stopId!) ?? []), departure]);
     }
     // Without positions a held call falls back to its grace window, so only dropping needs them.
     const vehiclesFailed =
