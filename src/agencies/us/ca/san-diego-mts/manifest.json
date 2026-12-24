@@ -1,0 +1,290 @@
+{
+  "id": "san-diego-mts",
+  "name": "San Diego MTS",
+  "shortName": "MTS",
+  "serviceArea": "San Diego, California",
+  "brandColor": "#CC0000",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 32.53,
+      "maxLat": 32.96,
+      "minLon": -117.29,
+      "maxLon": -116.9
+    },
+    {
+      "minLat": 32.92,
+      "maxLat": 33.14,
+      "minLon": -117.14,
+      "maxLon": -117.0
+    },
+    {
+      "minLat": 32.53,
+      "maxLat": 32.92,
+      "minLon": -116.92,
+      "maxLon": -116.1
+    },
+    {
+      "minLat": 32.92,
+      "maxLat": 33.29,
+      "minLon": -117.02,
+      "maxLon": -116.28
+    }
+  ],
+  "focus": {
+    "lat": 32.7157,
+    "lon": -117.1611
+  },
+  "cityPresets": [
+    {
+      "name": "12th & Imperial",
+      "lat": 32.706002,
+      "lon": -117.153378
+    },
+    {
+      "name": "Old Town",
+      "lat": 32.754735,
+      "lon": -117.19959
+    },
+    {
+      "name": "Santa Fe Depot",
+      "lat": 32.717637,
+      "lon": -117.169828
+    },
+    {
+      "name": "Fashion Valley",
+      "lat": 32.765482,
+      "lon": -117.169063
+    },
+    {
+      "name": "San Ysidro",
+      "lat": 32.544459,
+      "lon": -117.029481
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "510",
+    "530",
+    "520",
+    "535",
+    "215",
+    "235",
+    "225",
+    "7",
+    "10",
+    "201",
+    "1",
+    "992"
+  ],
+  "modes": ["streetcar", "bus"],
+  "stationService": [
+    {
+      "routeType": "streetcar",
+      "livePredictions": false
+    },
+    {
+      "routeType": "bus",
+      "livePredictions": false
+    }
+  ],
+  "attribution": {
+    "name": "San Diego Metropolitan Transit System",
+    "url": "https://www.sdmts.com/business-center/app-developers/terms-and-conditions",
+    "license": "MTS Developer License Agreement: data provided as is and as available, without warranty. MTS keeps title to the data; its trademarks may not be used in association with it.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "excludedRouteIds": ["AIR"],
+    "feeds": [
+      {
+        "name": "San Diego MTS GTFS",
+        "url": "https://www.sdmts.com/google_transit_files/google_transit.zip",
+        "cacheFileName": "san-diego-mts-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#000099",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://realtime.sdmts.com/api/api/gtfs_realtime/vehicle-positions-for-agency/MTS.pb",
+        "format": "protobuf",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "key",
+          "secretName": "FEED_SDMTS_OBA_API_KEY"
+        },
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://realtime.sdmts.com/api/api/gtfs_realtime/trip-updates-for-agency/MTS.pb",
+        "format": "protobuf",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "key",
+          "secretName": "FEED_SDMTS_OBA_API_KEY"
+        },
+        "tripDirectionSource": "static",
+        "loneCallJoin": {
+          "by": "block",
+          "timeZone": "America/Los_Angeles"
+        },
+        "requestTimeoutMs": 5000,
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://mna.mecatran.com/utw/ws/gtfsfeed/alerts/sdmts",
+      "format": "protobuf",
+      "auth": {
+        "type": "query_param",
+        "parameterName": "apiKey",
+        "secretName": "FEED_SDMTS_ALERTS_API_KEY"
+      },
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "routeShortNames": {
+    "510": "Blue",
+    "520": "Orange",
+    "530": "Green",
+    "535": "Copper"
+  },
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeIds": ["510", "520", "530", "535"],
+        "routeType": "streetcar"
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Rapid Express Route 280/290 will not run. Rural Route 888 will not run on Friday, 12/25 and will instead run on Thursday, 12/24. Rural Route 891 will not run on Friday, 12/25 and will instead run on Monday, 12/28. Rural Routes 894 will not run.",
+        "url": "https://www.sdmts.com/getting-around/holiday-services",
+        "routeIds": ["280", "290", "888", "891", "894"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Rapid Express Route 280/290 will not run – Friday, 01/01. Rural Route 888 will not run Friday, 01/01 and will instead run on Thursday, 12/31. Rural Route 891 will not run Friday, 01/01 and will instead run on Monday, 01/04. Rural Routes 894 will not run Friday, 01/01.",
+        "url": "https://www.sdmts.com/getting-around/holiday-services",
+        "routeIds": ["280", "290", "888", "891", "894"]
+      }
+    ],
+    "lineIds": ["510", "520", "530", "535"],
+    "stopIdPattern": "\\bStop Clos(?:ure|ed)\\b[^\\n#]*#(\\d{5})\\b",
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": ["^[^\\n]*\\belevators?\\b"]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "effects": ["NO_EFFECT"],
+          "textPatterns": ["\\ball scheduled service is running\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (bus |trolley |rapid )*service\\b(?!\\s+(to|at|from|after|before)\\b)",
+            "\\b(service|services|buses|trolleys|lines?|routes?) (is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|discontinued)\\b",
+            "\\b(service|buses|trolleys|(lines?|routes?)( \\w+)?) (will not|won['’]t|is not|are not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "textPatterns": [
+            "\\bstops?\\b[^.]{0,250}\\b(closed|closures?|missed|relocated|mov(e|es|ed))\\b",
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing))\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 445,
+        "match": {
+          "effects": ["DETOUR", "STOP_MOVED"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 440,
+        "match": {
+          "textPatterns": ["\\btrips?\\b[^.]{0,20}\\bwill not run\\b", "\\bevery \\d+ minutes?\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 430,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      }
+    ]
+  }
+}

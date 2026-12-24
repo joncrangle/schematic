@@ -4298,6 +4298,45 @@
       },
       "tripBuckets": 1
     },
+    "san-diego-mts": {
+      "sourceHash": "bf46a7debd153a8d774f35d402d835c071c022b4e6e20d94fd599d2a3fd11dfe",
+      "generation": "3c1ac18a1912968b0a29b1c09de267609bd13e778c27e985b635df6862730bdb",
+      "trips": {
+        "0": {
+          "hash": "f947fdb721c09024d1b57c15eb131cc67cb064cf8aa2d02b3097af8b4ff4b4ce",
+          "bytes": 36885
+        },
+        "1": {
+          "hash": "353218606b8f242f389224f53af3021946e425d361d6da3556a324818f137e86",
+          "bytes": 36884
+        },
+        "2": {
+          "hash": "3c7dca24356e735cd45ba25da30ca6c1c569a21553cf8ffc7cf6985845c83c2a",
+          "bytes": 36927
+        },
+        "3": {
+          "hash": "cd13509f069b0bb00837d1eeb0d2288f9a2a64caaeb086b356e5e5bd33ee596b",
+          "bytes": 36784
+        },
+        "4": {
+          "hash": "689b72a37a8d921d6b62499017f5bc8a02bf784fe2e2d862886adf6073d87aea",
+          "bytes": 36950
+        },
+        "5": {
+          "hash": "5c39dd0ae397e13bd1a5ec1a273d11400f448156427040674997131a70345d0d",
+          "bytes": 36949
+        },
+        "6": {
+          "hash": "b4ad8de6ddf37656a8a715c22d2603a16650771cd60b9a3ecfc861b38bef581b",
+          "bytes": 36830
+        },
+        "7": {
+          "hash": "71c2b5407a44718aecae9b1e130b4b1a9c94b78c868b3eb94ae32fe52bbb498f",
+          "bytes": 36874
+        }
+      },
+      "tripBuckets": 8
+    },
     "sandy-area-metro": {
       "sourceHash": "d6831ecbf6362c295e7fbdf37c48a9576cf6404e2eb578b3176b053751a7d5b9",
       "generation": "34a74460819d21dba8490f37d9fd47bfa385ed809e6aabae764c5450d71ecd6c",

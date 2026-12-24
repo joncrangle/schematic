@@ -3663,7 +3663,7 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-sandiegooldtowntransportationcenter",
+    "id": "amtrak-flixbus-us-san-diego-mts-sandiegooldtowntransportationcenter",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -3678,6 +3678,27 @@
         "feedStopIds": [
           "d200897e-d57d-4ab4-b818-4d1097e7db64",
           "e65ea33a-215d-4182-a42e-4eca4da6cbf0"
+        ]
+      },
+      {
+        "agencyId": "san-diego-mts",
+        "stationName": "Old Town",
+        "stationId": "old-town",
+        "feedStopIds": [
+          "11584",
+          "12689",
+          "75042",
+          "75043",
+          "89009",
+          "94019",
+          "94020",
+          "94024",
+          "94025",
+          "94027",
+          "94028",
+          "94030",
+          "94034",
+          "96034"
         ]
       }
     ]
@@ -6322,6 +6343,51 @@
         ]
       }
     ]
+  },
+  {
+    "id": "amtrak-san-diego-mts-santa-fe-depot",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "San Diego",
+        "stationId": "san-diego"
+      },
+      {
+        "agencyId": "san-diego-mts",
+        "stationName": "Santa Fe Depot",
+        "stationId": "santa-fe-depot"
+      },
+      {
+        "agencyId": "san-diego-mts",
+        "stationName": "America Plaza",
+        "stationId": "america-plaza",
+        "feedStopIds": [
+          "10086",
+          "10454",
+          "10828",
+          "10833",
+          "10836",
+          "75082",
+          "75083",
+          "75084",
+          "75085",
+          "75109",
+          "99025",
+          "99026",
+          "99791"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "san-diego-mts": {
+        "dx": 63.2,
+        "dy": 0
+      },
+      "amtrak": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "amtrak-santa-barbara-mtd-goletaamtrak",
@@ -10096,6 +10162,88 @@
         "dy": 28
       }
     }
+  },
+  {
+    "id": "flixbus-us-san-diego-mts-elcajon",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "El Cajon Transit Center",
+        "feedStopIds": [
+          "2ac11039-1986-4642-8465-dc56a209c3fc"
+        ]
+      },
+      {
+        "agencyId": "san-diego-mts",
+        "stationName": "El Cajon",
+        "stationId": "el-cajon"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-san-diego-mts-sandiego",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "San Diego",
+        "stationId": "san-diego"
+      },
+      {
+        "agencyId": "san-diego-mts",
+        "stationName": "Seaport Village",
+        "stationId": "seaport-village"
+      }
+    ],
+    "badgeOffsets": {
+      "flixbus-us": {
+        "dx": 0,
+        "dy": 28
+      },
+      "san-diego-mts": {
+        "dx": 65.05,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-san-diego-mts-sanysidro",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "San Ysidro",
+        "feedStopIds": [
+          "64a5eb8a-6de1-4b83-a751-a8069ef9564c",
+          "edef9c30-9aa2-4279-ba5e-c6479b1bf937"
+        ]
+      },
+      {
+        "agencyId": "san-diego-mts",
+        "stationName": "San Ysidro",
+        "stationId": "san-ysidro",
+        "feedStopIds": [
+          "64001",
+          "75000",
+          "99347"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-san-diego-mts-ucsdhealthlajolla",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "San Diego (La Jolla - UC San Diego)",
+        "feedStopIds": [
+          "2a147f1b-c065-4b7e-a1e9-844cdae919ff"
+        ]
+      },
+      {
+        "agencyId": "san-diego-mts",
+        "stationName": "UCSD Health La Jolla",
+        "stationId": "ucsd-health-la-jolla"
+      }
+    ]
   },
   {
     "id": "flixbus-us-san-joaquin-rtd-loditransit",
