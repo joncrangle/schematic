@@ -8,40 +8,6 @@
           "dy": 24
         }
       }
-    },
-    {
-      "id": "fort-saskatchewan-transit-strathcona-county-transit-betheltransit",
-      "endpoints": [
-        {
-          "agencyId": "fort-saskatchewan-transit",
-          "stationName": "Bethel Transit Terminal",
-          "stationId": "bethel"
-        },
-        {
-          "agencyId": "strathcona-county-transit",
-          "stationName": "Bethel Transit Terminal",
-          "stationId": "bethel",
-          "feedStopIds": [
-            "S8009",
-            "S8010",
-            "S8200",
-            "S8201",
-            "S8202",
-            "S8205",
-            "S8206",
-            "S8207",
-            "S8208",
-            "S8210",
-            "S8211",
-            "S8212",
-            "S8213",
-            "S8214",
-            "S8216",
-            "S8217",
-            "S8218"
-          ]
-        }
-      ]
     }
   ],
   "exclusions": []
