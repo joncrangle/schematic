@@ -4,6 +4,420 @@
 
 [
   {
+    "id": "akron-metro-flixbus-us-parta-sarta-rkptransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "akron-metro",
+        "stationName": "RKP Transit Center",
+        "stationId": "rkp",
+        "feedStopIds": [
+          "0001",
+          "0262",
+          "0264",
+          "0265",
+          "2683",
+          "2699"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Akron Bus Station",
+        "feedStopIds": [
+          "b5504d1a-efcf-47d6-8363-e52fd67da03c"
+        ]
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "Akron METRO Transit Center",
+        "stationId": "akron-metro-transit-center",
+        "feedStopIds": [
+          "138649",
+          "150034"
+        ]
+      },
+      {
+        "agencyId": "sarta",
+        "stationName": "Akron METRO Transit Center",
+        "stationId": "akron-metro-tc"
+      }
+    ],
+    "badgeOffsets": {
+      "akron-metro": {
+        "dx": -63,
+        "dy": 56,
+        "layout": "vertical"
+      },
+      "parta": {
+        "dx": -57,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "sarta": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "akron-metro-gcrta-laketran-e9th",
+    "endpoints": [
+      {
+        "agencyId": "akron-metro",
+        "stationName": "Superior Ave & E. 9th St",
+        "feedStopIds": [
+          "1998"
+        ]
+      },
+      {
+        "agencyId": "gcrta",
+        "stationName": "E 9th",
+        "stationId": "euclid-e-9"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "SUPERIOR AVE. & E. 9TH ST. (SW CORNER)",
+        "feedStopIds": [
+          "937",
+          "938",
+          "939",
+          "944",
+          "945"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "akron-metro-gcrta-laketran-northcoast",
+    "endpoints": [
+      {
+        "agencyId": "akron-metro",
+        "stationName": "Lakeside Ave & E. 9th St",
+        "feedStopIds": [
+          "2000"
+        ]
+      },
+      {
+        "agencyId": "gcrta",
+        "stationName": "NORTH COAST STATION",
+        "feedStopIds": [
+          "08983"
+        ]
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "LAKESIDE AVE. -FEDERAL BUILDING",
+        "feedStopIds": [
+          "922",
+          "923",
+          "924",
+          "925",
+          "928",
+          "929"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "akron-metro-gcrta-laketran-parta-clevelandclinice93rd",
+    "endpoints": [
+      {
+        "agencyId": "akron-metro",
+        "stationName": "Euclid Ave  & E. 100th St @ Cleveland Clinic",
+        "feedStopIds": [
+          "2350",
+          "2351"
+        ]
+      },
+      {
+        "agencyId": "gcrta",
+        "stationName": "Cleveland Clinic–E 93rd",
+        "stationId": "cleveland-clinic"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "EUCLID AVE, & 93RD. ST.",
+        "feedStopIds": [
+          "971",
+          "972"
+        ]
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "1060 - EUCLID AND 100TH EB",
+        "feedStopIds": [
+          "138531"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "akron-metro-gcrta-laketran-parta-clevelandlouisstokesva",
+    "endpoints": [
+      {
+        "agencyId": "akron-metro",
+        "stationName": "Magnolia Dr @ Wade Park VA Clinic",
+        "feedStopIds": [
+          "2348"
+        ]
+      },
+      {
+        "agencyId": "gcrta",
+        "stationName": "E 105TH ST & MAGNOLIA DR",
+        "feedStopIds": [
+          "00362",
+          "03589"
+        ]
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "VA HOSPITAL & EAST BLVD.",
+        "feedStopIds": [
+          "966",
+          "967"
+        ]
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "Cleveland Louis Stokes VA",
+        "stationId": "cleveland-va"
+      }
+    ]
+  },
+  {
+    "id": "akron-metro-gcrta-laketran-parta-e19th",
+    "endpoints": [
+      {
+        "agencyId": "akron-metro",
+        "stationName": "Euclid Ave  & E. 21st St @ Cleveland State",
+        "feedStopIds": [
+          "2349",
+          "2352"
+        ]
+      },
+      {
+        "agencyId": "gcrta",
+        "stationName": "E 19th",
+        "stationId": "euclid-e-19"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "CHESTER AVE. & E. 21ST. ST. (CSU SW CORNER)",
+        "feedStopIds": [
+          "957",
+          "958"
+        ]
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "582 - CSU on E. 21st",
+        "feedStopIds": [
+          "152280"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "akron-metro-gcrta-laketran-parta-publicsquare",
+    "endpoints": [
+      {
+        "agencyId": "akron-metro",
+        "stationName": "W. Prospect Ave  & Superior Ave",
+        "feedStopIds": [
+          "2001"
+        ]
+      },
+      {
+        "agencyId": "gcrta",
+        "stationName": "Public Square",
+        "stationId": "public-square"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "W. 6TH ST. & SUPERIOR AVE.",
+        "feedStopIds": [
+          "906"
+        ]
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "581 - W 6TH & SUPERIOR",
+        "feedStopIds": [
+          "138527"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "akron-metro-gcrta-laketran-w3rdst",
+    "endpoints": [
+      {
+        "agencyId": "akron-metro",
+        "stationName": "Lakeside Ave & Ontario St",
+        "feedStopIds": [
+          "2693"
+        ]
+      },
+      {
+        "agencyId": "gcrta",
+        "stationName": "W 3RD ST STATION",
+        "feedStopIds": [
+          "28981"
+        ]
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "LAKESIDE AVE. & ONTARIO ST.",
+        "feedStopIds": [
+          "912",
+          "913",
+          "915",
+          "916"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "akron-metro-gcrta-parta-southgatetransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "akron-metro",
+        "stationName": "Southgate Transit Center",
+        "stationId": "southgate",
+        "feedStopIds": [
+          "2958",
+          "2959",
+          "4002"
+        ]
+      },
+      {
+        "agencyId": "gcrta",
+        "stationName": "SOUTHGATE TRANSIT CENTER STOP #2",
+        "feedStopIds": [
+          "11598"
+        ]
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "Southgate Transit Center",
+        "stationId": "southgate-transit-center"
+      }
+    ],
+    "badgeOffsets": {
+      "parta": {
+        "dx": -57.35,
+        "dy": 28
+      },
+      "akron-metro": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "akron-metro-gcrta-publicsquare",
+    "endpoints": [
+      {
+        "agencyId": "akron-metro",
+        "stationName": "Superior Ave & E. 3rd St",
+        "feedStopIds": [
+          "1997"
+        ]
+      },
+      {
+        "agencyId": "gcrta",
+        "stationName": "Public Square",
+        "stationId": "public-square"
+      }
+    ]
+  },
+  {
+    "id": "akron-metro-parta-akroncityhospital",
+    "endpoints": [
+      {
+        "agencyId": "akron-metro",
+        "stationName": "Akron City Hospital",
+        "stationId": "city-hospital"
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "567 - MARKET & SUMMA CITY HOSPITAL",
+        "feedStopIds": [
+          "149803"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "akron-metro-parta-marketgoodyear",
+    "endpoints": [
+      {
+        "agencyId": "akron-metro",
+        "stationName": "Market & Goodyear",
+        "stationId": "goodyear"
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "887 - MARKET & GOODYEAR WB",
+        "feedStopIds": [
+          "149802"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "akron-metro-parta-stowtarget",
+    "endpoints": [
+      {
+        "agencyId": "akron-metro",
+        "stationName": "Kent Rd @ Target Plaza",
+        "feedStopIds": [
+          "1816"
+        ]
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "Stow Target",
+        "stationId": "stow-target"
+      }
+    ]
+  },
+  {
+    "id": "akron-metro-sarta-arlingtonroad",
+    "endpoints": [
+      {
+        "agencyId": "akron-metro",
+        "stationName": "Arlington Road",
+        "stationId": "arlington-home-depot",
+        "feedStopIds": [
+          "0182",
+          "0183",
+          "0184",
+          "0186",
+          "0187",
+          "0188",
+          "0189",
+          "0225",
+          "3149"
+        ]
+      },
+      {
+        "agencyId": "sarta",
+        "stationName": "Arlington Road",
+        "stationId": "arlington-rd-akron"
+      }
+    ],
+    "badgeOffsets": {
+      "akron-metro": {
+        "dx": -57.35,
+        "dy": 0
+      },
+      "sarta": {
+        "dx": -57.35,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "amtrak-sorta-cincinnati-union-terminal",
     "endpoints": [
       {
@@ -62,27 +476,6 @@
           "954",
           "955",
           "956"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "gcrta-laketran-e9th-0f01ff6d0bad",
-    "endpoints": [
-      {
-        "agencyId": "gcrta",
-        "stationName": "E 9th",
-        "stationId": "euclid-e-9"
-      },
-      {
-        "agencyId": "laketran",
-        "stationName": "CHESTER AVE. & E. 9TH ST. (NE CORNER)",
-        "feedStopIds": [
-          "937",
-          "938",
-          "939",
-          "944",
-          "945"
         ]
       }
     ]
@@ -163,106 +556,6 @@
     ]
   },
   {
-    "id": "gcrta-laketran-northcoast-873809fb6646",
-    "endpoints": [
-      {
-        "agencyId": "gcrta",
-        "stationName": "NORTH COAST STATION",
-        "feedStopIds": [
-          "08983"
-        ]
-      },
-      {
-        "agencyId": "laketran",
-        "stationName": "LAKESIDE AVE. -FEDERAL BUILDING",
-        "feedStopIds": [
-          "922",
-          "923",
-          "924",
-          "925",
-          "928",
-          "929"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "gcrta-laketran-parta-clevelandclinice93rd",
-    "endpoints": [
-      {
-        "agencyId": "gcrta",
-        "stationName": "Cleveland Clinic–E 93rd",
-        "stationId": "cleveland-clinic"
-      },
-      {
-        "agencyId": "laketran",
-        "stationName": "EUCLID AVE, & 93RD. ST.",
-        "feedStopIds": [
-          "971",
-          "972"
-        ]
-      },
-      {
-        "agencyId": "parta",
-        "stationName": "1060 - EUCLID AND 100TH EB",
-        "feedStopIds": [
-          "138531"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "gcrta-laketran-parta-clevelandlouisstokesva",
-    "endpoints": [
-      {
-        "agencyId": "gcrta",
-        "stationName": "E 105TH ST & MAGNOLIA DR",
-        "feedStopIds": [
-          "00362",
-          "03589"
-        ]
-      },
-      {
-        "agencyId": "laketran",
-        "stationName": "VA HOSPITAL & EAST BLVD.",
-        "feedStopIds": [
-          "966",
-          "967"
-        ]
-      },
-      {
-        "agencyId": "parta",
-        "stationName": "Cleveland Louis Stokes VA",
-        "stationId": "cleveland-va"
-      }
-    ]
-  },
-  {
-    "id": "gcrta-laketran-parta-e19th",
-    "endpoints": [
-      {
-        "agencyId": "gcrta",
-        "stationName": "E 19th",
-        "stationId": "euclid-e-19"
-      },
-      {
-        "agencyId": "laketran",
-        "stationName": "CHESTER AVE. & E. 21ST. ST. (CSU SW CORNER)",
-        "feedStopIds": [
-          "957",
-          "958"
-        ]
-      },
-      {
-        "agencyId": "parta",
-        "stationName": "582 - CSU on E. 21st",
-        "feedStopIds": [
-          "152280"
-        ]
-      }
-    ]
-  },
-  {
     "id": "gcrta-laketran-parta-playhousesquaree14th",
     "endpoints": [
       {
@@ -284,30 +577,6 @@
         "stationName": "1034 - CHESTER AT GREYHOUND EB",
         "feedStopIds": [
           "138529"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "gcrta-laketran-parta-publicsquare",
-    "endpoints": [
-      {
-        "agencyId": "gcrta",
-        "stationName": "Public Square",
-        "stationId": "public-square"
-      },
-      {
-        "agencyId": "laketran",
-        "stationName": "W. 6TH ST. & SUPERIOR AVE.",
-        "feedStopIds": [
-          "906"
-        ]
-      },
-      {
-        "agencyId": "parta",
-        "stationName": "581 - W 6TH & SUPERIOR",
-        "feedStopIds": [
-          "138527"
         ]
       }
     ]
@@ -467,45 +736,6 @@
         "feedStopIds": [
           "914"
         ]
-      }
-    ]
-  },
-  {
-    "id": "gcrta-laketran-w3rdst-d7c61be6abce",
-    "endpoints": [
-      {
-        "agencyId": "gcrta",
-        "stationName": "W 3RD ST STATION",
-        "feedStopIds": [
-          "28981"
-        ]
-      },
-      {
-        "agencyId": "laketran",
-        "stationName": "LAKESIDE AVE. & W. 3RD ST. (SW CORNER)",
-        "feedStopIds": [
-          "912",
-          "913",
-          "915",
-          "916"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "gcrta-parta-southgatetransitcenter",
-    "endpoints": [
-      {
-        "agencyId": "gcrta",
-        "stationName": "SOUTHGATE TRANSIT CENTER STOP #2",
-        "feedStopIds": [
-          "11598"
-        ]
-      },
-      {
-        "agencyId": "parta",
-        "stationName": "Southgate Transit Center",
-        "stationId": "southgate-transit-center"
       }
     ]
   },
