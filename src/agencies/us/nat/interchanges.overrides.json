@@ -339,6 +339,11 @@
           "agencyId": "st-express",
           "stationName": "Everett Station",
           "stationId": "everett-station"
+        },
+        {
+          "agencyId": "sound-transit-rail",
+          "stationId": "everett",
+          "stationName": "Everett Station"
         }
       ]
     },
@@ -1190,6 +1195,11 @@
           "agencyId": "king-county-metro",
           "stationName": "4th Ave S & S Jackson St",
           "feedStopIds": ["390", "619", "620", "844", "1471", "1530"]
+        },
+        {
+          "agencyId": "sound-transit-rail",
+          "stationId": "king-street",
+          "stationName": "King Street Station"
         }
       ]
     },
@@ -1209,6 +1219,16 @@
             "pierce:1920",
             "pierce:195"
           ]
+        },
+        {
+          "agencyId": "sound-transit-rail",
+          "stationId": "tacoma-dome",
+          "stationName": "Tacoma Dome Station"
+        },
+        {
+          "agencyId": "pierce-transit",
+          "stationId": "tacoma-dome",
+          "stationName": "Tacoma Dome Station"
         }
       ]
     },
@@ -1322,6 +1342,11 @@
           "agencyId": "king-county-metro",
           "stationId": "tukwila-station",
           "stationName": "Tukwila Station"
+        },
+        {
+          "agencyId": "sound-transit-rail",
+          "stationId": "tukwila",
+          "stationName": "Tukwila Sounder Station"
         }
       ]
     },
@@ -1715,6 +1740,18 @@
         "agencyId": "flixbus-us",
         "stationId": "minneapolis",
         "stationName": "Minneapolis"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "kitsap-transit",
+        "stationId": "pier-50",
+        "stationName": "Seattle Pier 50"
+      },
+      "right": {
+        "agencyId": "sound-transit-rail",
+        "stationId": "king-street",
+        "stationName": "King Street Station"
       }
     },
     {

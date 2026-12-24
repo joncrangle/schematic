@@ -1,0 +1,1864 @@
+{
+  "viewBoxWidth": 2080,
+  "viewBoxHeight": 3360,
+  "lines": [
+    {
+      "id": "SNDR_EV",
+      "name": "N Line",
+      "color": "#9AB6D3",
+      "points": [
+        {
+          "x": 1140,
+          "y": 140
+        },
+        {
+          "x": 1000,
+          "y": 140
+        },
+        {
+          "x": 900,
+          "y": 240
+        },
+        {
+          "x": 900,
+          "y": 380
+        },
+        {
+          "x": 780,
+          "y": 500
+        },
+        {
+          "x": 780,
+          "y": 1580
+        }
+      ]
+    },
+    {
+      "id": "SNDR_TL",
+      "name": "S Line",
+      "color": "#9AB6D3",
+      "points": [
+        {
+          "x": 780,
+          "y": 1580
+        },
+        {
+          "x": 780,
+          "y": 1960
+        },
+        {
+          "x": 1240,
+          "y": 2420
+        },
+        {
+          "x": 1240,
+          "y": 2990
+        },
+        {
+          "x": 1200,
+          "y": 3030
+        },
+        {
+          "x": 700,
+          "y": 3030
+        },
+        {
+          "x": 480,
+          "y": 3250
+        }
+      ]
+    },
+    {
+      "id": "TLINE",
+      "name": "T Line",
+      "color": "#F38B00",
+      "points": [
+        {
+          "x": 760,
+          "y": 3030
+        },
+        {
+          "x": 760,
+          "y": 2970
+        },
+        {
+          "x": 440,
+          "y": 2650
+        },
+        {
+          "x": 320,
+          "y": 2770
+        },
+        {
+          "x": 500,
+          "y": 2950
+        }
+      ]
+    },
+    {
+      "id": "2LINE",
+      "name": "2 Line",
+      "color": "#007CAD",
+      "points": [
+        {
+          "x": 1134,
+          "y": 440
+        },
+        {
+          "x": 954,
+          "y": 620
+        },
+        {
+          "x": 954,
+          "y": 1040
+        },
+        {
+          "x": 1074,
+          "y": 1160
+        },
+        {
+          "x": 954,
+          "y": 1280
+        },
+        {
+          "x": 954,
+          "y": 1580
+        },
+        {
+          "x": 1460,
+          "y": 1580
+        },
+        {
+          "x": 1460,
+          "y": 1290
+        },
+        {
+          "x": 1820,
+          "y": 930
+        },
+        {
+          "x": 1820,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "100479",
+      "name": "1 Line",
+      "color": "#28813F",
+      "points": [
+        {
+          "x": 1120,
+          "y": 440
+        },
+        {
+          "x": 940,
+          "y": 620
+        },
+        {
+          "x": 940,
+          "y": 1040
+        },
+        {
+          "x": 1060,
+          "y": 1160
+        },
+        {
+          "x": 940,
+          "y": 1280
+        },
+        {
+          "x": 940,
+          "y": 1810
+        },
+        {
+          "x": 980,
+          "y": 1850
+        },
+        {
+          "x": 1080,
+          "y": 1850
+        },
+        {
+          "x": 1120,
+          "y": 1890
+        },
+        {
+          "x": 1120,
+          "y": 2240
+        },
+        {
+          "x": 1040,
+          "y": 2320
+        },
+        {
+          "x": 1040,
+          "y": 2800
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "lynnwood-city-center",
+      "name": "Lynnwood City Center Station",
+      "x": 1127.0,
+      "y": 440,
+      "lines": ["100479", "2LINE"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 1161.0,
+        "y": 446,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mountlake-terrace",
+      "name": "Mountlake Terrace",
+      "x": 1037.0,
+      "y": 530,
+      "lines": ["100479", "2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 1071.0,
+        "y": 536,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shoreline-north-185th",
+      "name": "Shoreline North/185th Station",
+      "x": 947.0,
+      "y": 650,
+      "lines": ["100479", "2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 981.0,
+        "y": 656,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shoreline-south-148th",
+      "name": "Shoreline South/148th Station",
+      "x": 947.0,
+      "y": 740,
+      "lines": ["100479", "2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 981.0,
+        "y": 746,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pinehurst",
+      "name": "Pinehurst",
+      "x": 947.0,
+      "y": 830,
+      "lines": ["100479", "2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 981.0,
+        "y": 836,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "northgate",
+      "name": "Northgate",
+      "x": 947.0,
+      "y": 920,
+      "lines": ["100479", "2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 981.0,
+        "y": 926,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "roosevelt",
+      "name": "Roosevelt",
+      "x": 947.0,
+      "y": 1010,
+      "lines": ["100479", "2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 981.0,
+        "y": 1016,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "u-district",
+      "name": "U District",
+      "x": 1007.0,
+      "y": 1100,
+      "lines": ["100479", "2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 1041.0,
+        "y": 1100,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university-of-washington",
+      "name": "Univ of Washington",
+      "x": 1067.0,
+      "y": 1160,
+      "lines": ["100479", "2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 1103.0,
+        "y": 1166,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "capitol-hill",
+      "name": "Capitol Hill",
+      "x": 1007.0,
+      "y": 1220,
+      "lines": ["100479", "2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 1041.0,
+        "y": 1234,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westlake",
+      "name": "Westlake",
+      "x": 947.0,
+      "y": 1310,
+      "lines": ["100479", "2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 981.0,
+        "y": 1316,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "symphony",
+      "name": "Symphony",
+      "x": 947.0,
+      "y": 1400,
+      "lines": ["100479", "2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 981.0,
+        "y": 1406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pioneer-square",
+      "name": "Pioneer Square",
+      "x": 947.0,
+      "y": 1490,
+      "lines": ["100479", "2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 981.0,
+        "y": 1496,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "international-district-chinatown",
+      "name": "Int'l Dist/Chinatown",
+      "x": 947.0,
+      "y": 1580,
+      "lines": ["100479", "2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 981.0,
+        "y": 1554,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stadium",
+      "name": "Stadium",
+      "x": 940,
+      "y": 1680,
+      "lines": ["100479"],
+      "accessible": true,
+      "label": {
+        "x": 968,
+        "y": 1686,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sodo",
+      "name": "SODO",
+      "x": 940,
+      "y": 1765,
+      "lines": ["100479"],
+      "accessible": true,
+      "label": {
+        "x": 968,
+        "y": 1771,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beacon-hill",
+      "name": "Beacon Hill",
+      "x": 1030,
+      "y": 1850,
+      "lines": ["100479"],
+      "accessible": true,
+      "label": {
+        "x": 1030,
+        "y": 1894,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mount-baker",
+      "name": "Mount Baker",
+      "x": 1120,
+      "y": 1930,
+      "lines": ["100479"],
+      "accessible": true,
+      "label": {
+        "x": 1148,
+        "y": 1936,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "columbia-city",
+      "name": "Columbia City",
+      "x": 1120,
+      "y": 2020,
+      "lines": ["100479"],
+      "accessible": true,
+      "label": {
+        "x": 1148,
+        "y": 2026,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "othello",
+      "name": "Othello",
+      "x": 1120,
+      "y": 2110,
+      "lines": ["100479"],
+      "accessible": true,
+      "label": {
+        "x": 1148,
+        "y": 2116,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rainier-beach",
+      "name": "Rainier Beach",
+      "x": 1120,
+      "y": 2200,
+      "lines": ["100479"],
+      "accessible": true,
+      "label": {
+        "x": 1148,
+        "y": 2206,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tukwila-international-blvd",
+      "name": "Tukwila Int'l Blvd",
+      "x": 1040,
+      "y": 2350,
+      "lines": ["100479"],
+      "accessible": true,
+      "label": {
+        "x": 1012,
+        "y": 2356,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "seatac-airport",
+      "name": "SeaTac/Airport",
+      "x": 1040,
+      "y": 2440,
+      "lines": ["100479"],
+      "accessible": true,
+      "label": {
+        "x": 1012,
+        "y": 2446,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "angle-lake",
+      "name": "Angle Lake",
+      "x": 1040,
+      "y": 2530,
+      "lines": ["100479"],
+      "accessible": true,
+      "label": {
+        "x": 1012,
+        "y": 2536,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kent-des-moines",
+      "name": "Kent Des Moines Station",
+      "x": 1040,
+      "y": 2620,
+      "lines": ["100479"],
+      "accessible": true,
+      "label": {
+        "x": 1012,
+        "y": 2626,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "star-lake",
+      "name": "Star Lake",
+      "x": 1040,
+      "y": 2710,
+      "lines": ["100479"],
+      "accessible": true,
+      "label": {
+        "x": 1012,
+        "y": 2716,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "federal-way-downtown",
+      "name": "Federal Way Downtown Station",
+      "x": 1040,
+      "y": 2800,
+      "lines": ["100479"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 1012,
+        "y": 2806,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "judkins-park",
+      "name": "Judkins Park",
+      "x": 1125,
+      "y": 1580,
+      "lines": ["2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 1125,
+        "y": 1622,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mercer-island",
+      "name": "Mercer Island",
+      "x": 1305,
+      "y": 1580,
+      "lines": ["2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 1305,
+        "y": 1622,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-bellevue",
+      "name": "South Bellevue Station",
+      "x": 1460,
+      "y": 1500,
+      "lines": ["2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 1488,
+        "y": 1506,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-main",
+      "name": "East Main",
+      "x": 1460,
+      "y": 1410,
+      "lines": ["2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 1488,
+        "y": 1416,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bellevue-downtown",
+      "name": "Bellevue Downtown",
+      "x": 1460,
+      "y": 1320,
+      "lines": ["2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 1488,
+        "y": 1326,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wilburton",
+      "name": "Wilburton",
+      "x": 1510,
+      "y": 1240,
+      "lines": ["2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 1538,
+        "y": 1252,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "spring-district",
+      "name": "Spring District",
+      "x": 1575,
+      "y": 1175,
+      "lines": ["2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 1603,
+        "y": 1187,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "belred",
+      "name": "BelRed",
+      "x": 1640,
+      "y": 1110,
+      "lines": ["2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 1668,
+        "y": 1122,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "overlake-village",
+      "name": "Overlake Village",
+      "x": 1705,
+      "y": 1045,
+      "lines": ["2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 1733,
+        "y": 1057,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "redmond-technology",
+      "name": "Redmond Technology Station",
+      "x": 1770,
+      "y": 980,
+      "lines": ["2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 1798,
+        "y": 992,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "marymoor-village",
+      "name": "Marymoor Village",
+      "x": 1820,
+      "y": 890,
+      "lines": ["2LINE"],
+      "accessible": true,
+      "label": {
+        "x": 1848,
+        "y": 896,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "downtown-redmond",
+      "name": "Downtown Redmond Station",
+      "x": 1820,
+      "y": 800,
+      "lines": ["2LINE"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 1848,
+        "y": 806,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "everett",
+      "name": "Everett Station",
+      "x": 1140,
+      "y": 140,
+      "lines": ["SNDR_EV"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 1168,
+        "y": 146,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mukilteo",
+      "name": "Mukilteo Station",
+      "x": 900,
+      "y": 270,
+      "lines": ["SNDR_EV"],
+      "accessible": true,
+      "label": {
+        "x": 872,
+        "y": 276,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "edmonds",
+      "name": "Edmonds Station",
+      "x": 780,
+      "y": 530,
+      "lines": ["SNDR_EV"],
+      "accessible": true,
+      "label": {
+        "x": 752,
+        "y": 536,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "king-street",
+      "name": "King Street Station",
+      "x": 780,
+      "y": 1580,
+      "lines": ["SNDR_EV", "SNDR_TL"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 752,
+        "y": 1586,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tukwila",
+      "name": "Tukwila Sounder Station",
+      "x": 1240,
+      "y": 2450,
+      "lines": ["SNDR_TL"],
+      "accessible": true,
+      "label": {
+        "x": 1268,
+        "y": 2456,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kent",
+      "name": "Kent Sounder Station",
+      "x": 1240,
+      "y": 2560,
+      "lines": ["SNDR_TL"],
+      "accessible": true,
+      "label": {
+        "x": 1268,
+        "y": 2566,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "auburn",
+      "name": "Auburn Station",
+      "x": 1240,
+      "y": 2700,
+      "lines": ["SNDR_TL"],
+      "accessible": true,
+      "label": {
+        "x": 1268,
+        "y": 2706,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sumner",
+      "name": "Sumner Station",
+      "x": 1240,
+      "y": 2900,
+      "lines": ["SNDR_TL"],
+      "accessible": true,
+      "label": {
+        "x": 1268,
+        "y": 2906,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "puyallup",
+      "name": "Puyallup Station",
+      "x": 1070,
+      "y": 3030,
+      "lines": ["SNDR_TL"],
+      "accessible": true,
+      "label": {
+        "x": 1070,
+        "y": 3072,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tacoma-dome",
+      "name": "Tacoma Dome Station",
+      "x": 760,
+      "y": 3030,
+      "lines": ["TLINE", "SNDR_TL"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 760,
+        "y": 3072,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-tacoma",
+      "name": "South Tacoma Station",
+      "x": 600,
+      "y": 3130,
+      "lines": ["SNDR_TL"],
+      "accessible": true,
+      "label": {
+        "x": 572,
+        "y": 3136,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lakewood",
+      "name": "Lakewood Station",
+      "x": 480,
+      "y": 3250,
+      "lines": ["SNDR_TL"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 452,
+        "y": 3256,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "s-25th",
+      "name": "S 25th",
+      "x": 730,
+      "y": 2940,
+      "lines": ["TLINE"],
+      "accessible": true,
+      "label": {
+        "x": 758,
+        "y": 2940,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "x": 670,
+      "y": 2880,
+      "lines": ["TLINE"],
+      "accessible": true,
+      "label": {
+        "x": 698,
+        "y": 2880,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "convention-center",
+      "name": "Convention Center",
+      "x": 610,
+      "y": 2820,
+      "lines": ["TLINE"],
+      "accessible": true,
+      "label": {
+        "x": 638,
+        "y": 2820,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "theater-district",
+      "name": "Theater District",
+      "x": 550,
+      "y": 2760,
+      "lines": ["TLINE"],
+      "accessible": true,
+      "label": {
+        "x": 578,
+        "y": 2760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "old-city-hall",
+      "name": "Old City Hall",
+      "x": 490,
+      "y": 2700,
+      "lines": ["TLINE"],
+      "accessible": true,
+      "label": {
+        "x": 518,
+        "y": 2700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "s-4th",
+      "name": "S 4th",
+      "x": 440,
+      "y": 2650,
+      "lines": ["TLINE"],
+      "accessible": true,
+      "label": {
+        "x": 440,
+        "y": 2620,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stadium-district",
+      "name": "Stadium District",
+      "x": 380,
+      "y": 2710,
+      "lines": ["TLINE"],
+      "accessible": true,
+      "label": {
+        "x": 352,
+        "y": 2710,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tacoma-general",
+      "name": "Tacoma General",
+      "x": 320,
+      "y": 2770,
+      "lines": ["TLINE"],
+      "accessible": true,
+      "label": {
+        "x": 292,
+        "y": 2776,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "6th-ave",
+      "name": "6th Ave",
+      "x": 380,
+      "y": 2830,
+      "lines": ["TLINE"],
+      "accessible": true,
+      "label": {
+        "x": 352,
+        "y": 2844,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hilltop-district",
+      "name": "Hilltop District",
+      "x": 440,
+      "y": 2890,
+      "lines": ["TLINE"],
+      "accessible": true,
+      "label": {
+        "x": 412,
+        "y": 2904,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "st-joseph",
+      "name": "St Joseph",
+      "x": 500,
+      "y": 2950,
+      "lines": ["TLINE"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 472,
+        "y": 2964,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "100479": [
+      "federal-way-downtown",
+      "star-lake",
+      "kent-des-moines",
+      "angle-lake",
+      "seatac-airport",
+      "tukwila-international-blvd",
+      "rainier-beach",
+      "othello",
+      "columbia-city",
+      "mount-baker",
+      "beacon-hill",
+      "sodo",
+      "stadium",
+      "international-district-chinatown",
+      "pioneer-square",
+      "symphony",
+      "westlake",
+      "capitol-hill",
+      "university-of-washington",
+      "u-district",
+      "roosevelt",
+      "northgate",
+      "pinehurst",
+      "shoreline-south-148th",
+      "shoreline-north-185th",
+      "mountlake-terrace",
+      "lynnwood-city-center"
+    ],
+    "2LINE": [
+      "downtown-redmond",
+      "marymoor-village",
+      "redmond-technology",
+      "overlake-village",
+      "belred",
+      "spring-district",
+      "wilburton",
+      "bellevue-downtown",
+      "east-main",
+      "south-bellevue",
+      "mercer-island",
+      "judkins-park",
+      "international-district-chinatown",
+      "pioneer-square",
+      "symphony",
+      "westlake",
+      "capitol-hill",
+      "university-of-washington",
+      "u-district",
+      "roosevelt",
+      "northgate",
+      "pinehurst",
+      "shoreline-south-148th",
+      "shoreline-north-185th",
+      "mountlake-terrace",
+      "lynnwood-city-center"
+    ],
+    "TLINE": [
+      "tacoma-dome",
+      "s-25th",
+      "union-station",
+      "convention-center",
+      "theater-district",
+      "old-city-hall",
+      "s-4th",
+      "stadium-district",
+      "tacoma-general",
+      "6th-ave",
+      "hilltop-district",
+      "st-joseph"
+    ],
+    "SNDR_EV": ["everett", "mukilteo", "edmonds", "king-street"],
+    "SNDR_TL": [
+      "lakewood",
+      "south-tacoma",
+      "tacoma-dome",
+      "puyallup",
+      "sumner",
+      "auburn",
+      "kent",
+      "tukwila",
+      "king-street"
+    ]
+  },
+  "stationAliases": {
+    "id:C03": "westlake",
+    "id:C05": "symphony",
+    "id:C07": "pioneer-square",
+    "id:C09": "international-district-chinatown",
+    "id:C13": "stadium",
+    "id:C15": "sodo",
+    "id:C19": "beacon-hill",
+    "id:C23": "mount-baker",
+    "id:C25": "columbia-city",
+    "id:C27": "othello",
+    "id:C29": "rainier-beach",
+    "id:C35": "tukwila-international-blvd",
+    "id:C37": "seatac-airport",
+    "id:E01": "judkins-park",
+    "id:E07": "mercer-island",
+    "id:E09": "south-bellevue",
+    "id:E11": "east-main",
+    "id:E15": "bellevue-downtown",
+    "id:E19": "wilburton",
+    "id:E21": "spring-district",
+    "id:E23": "belred",
+    "id:E25": "overlake-village",
+    "id:E27": "redmond-technology",
+    "id:E29": "marymoor-village",
+    "id:E31": "downtown-redmond",
+    "id:N03": "capitol-hill",
+    "id:N05": "university-of-washington",
+    "id:N07": "u-district",
+    "id:N09": "roosevelt",
+    "id:N11": "northgate",
+    "id:N13": "pinehurst",
+    "id:N15": "shoreline-south-148th",
+    "id:N17": "shoreline-north-185th",
+    "id:N19": "mountlake-terrace",
+    "id:N23": "lynnwood-city-center",
+    "id:S01": "angle-lake",
+    "id:S03": "kent-des-moines",
+    "id:S05": "star-lake",
+    "id:S07": "federal-way-downtown",
+    "id:SN02": "edmonds",
+    "id:SN03": "mukilteo",
+    "id:SN04": "everett",
+    "id:SS01": "king-street",
+    "id:SS02": "tukwila",
+    "id:SS03": "kent",
+    "id:SS04": "auburn",
+    "id:SS05": "sumner",
+    "id:SS06": "puyallup",
+    "id:SS07": "tacoma-dome",
+    "id:SS08": "south-tacoma",
+    "id:SS09": "lakewood",
+    "id:T01": "tacoma-dome",
+    "id:T03": "s-25th",
+    "id:T05": "union-station",
+    "id:T07": "convention-center",
+    "id:T09": "theater-district",
+    "id:T13": "old-city-hall",
+    "id:T15": "s-4th",
+    "id:T17": "stadium-district",
+    "id:T19": "tacoma-general",
+    "id:T21": "6th-ave",
+    "id:T23": "hilltop-district",
+    "id:T25": "st-joseph"
+  },
+  "departureStopAliases": {
+    "id:LS_C13_T1": "stadium",
+    "id:LS_C13_T2": "stadium",
+    "id:LS_C15_T1": "sodo",
+    "id:LS_C15_T2": "sodo",
+    "id:LS_C19_T1": "beacon-hill",
+    "id:LS_C19_T2": "beacon-hill",
+    "id:LS_C23_T2": "mount-baker"
+  },
+  "badges": [
+    {
+      "line": "100479",
+      "num": "1",
+      "x": 1080,
+      "y": 2575,
+      "color": "#28813F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2LINE",
+      "num": "2",
+      "x": 1380,
+      "y": 1545,
+      "color": "#007CAD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TLINE",
+      "num": "T",
+      "x": 795,
+      "y": 2985,
+      "color": "#F38B00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "SNDR_EV",
+      "num": "N",
+      "x": 745,
+      "y": 1000,
+      "color": "#9AB6D3",
+      "textColor": "#000000"
+    },
+    {
+      "line": "SNDR_TL",
+      "num": "S",
+      "x": 745,
+      "y": 1800,
+      "color": "#9AB6D3",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2080,
+      "minY": 60,
+      "maxY": 3340
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.499,
+    "refLonEast": -122.118,
+    "refXWest": 480,
+    "refXEast": 1820,
+    "refLatNorth": 47.975,
+    "refLatSouth": 47.153,
+    "refYNorth": 140,
+    "refYSouth": 3250
+  },
+  "stationIndex": [
+    {
+      "id": "T21",
+      "schematicId": "6th-ave",
+      "name": "6th Ave",
+      "lat": 47.256925,
+      "lon": -122.452848,
+      "lines": ["TLINE"],
+      "platformIds": ["T21-T1", "T21-T2"],
+      "departureRouteIds": ["TLINE"]
+    },
+    {
+      "id": "S01",
+      "schematicId": "angle-lake",
+      "name": "Angle Lake",
+      "lat": 47.422703,
+      "lon": -122.297714,
+      "lines": ["100479"],
+      "platformIds": ["99913", "99914"],
+      "departureRouteIds": ["100479"]
+    },
+    {
+      "id": "SS04",
+      "schematicId": "auburn",
+      "name": "Auburn Station",
+      "lat": 47.306411,
+      "lon": -122.232257,
+      "lines": ["SNDR_TL"],
+      "platformIds": ["S_AU_NB", "S_AU_SB"],
+      "departureRouteIds": ["SNDR_TL"]
+    },
+    {
+      "id": "C19",
+      "schematicId": "beacon-hill",
+      "name": "Beacon Hill",
+      "lat": 47.579328,
+      "lon": -122.311533,
+      "lines": ["100479"],
+      "platformIds": ["99121", "99240"],
+      "departureRouteIds": ["1-SHUTTLE", "100479"],
+      "departureStopIds": ["LS_C19_T1", "LS_C19_T2"]
+    },
+    {
+      "id": "E15",
+      "schematicId": "bellevue-downtown",
+      "name": "Bellevue Downtown",
+      "lat": 47.615223,
+      "lon": -122.192084,
+      "lines": ["2LINE"],
+      "platformIds": ["E15-T1", "E15-T2"],
+      "departureRouteIds": ["2LINE"]
+    },
+    {
+      "id": "E23",
+      "schematicId": "belred",
+      "name": "BelRed",
+      "lat": 47.624448,
+      "lon": -122.16564,
+      "lines": ["2LINE"],
+      "platformIds": ["E23-T1", "E23-T2"],
+      "departureRouteIds": ["2LINE"]
+    },
+    {
+      "id": "N03",
+      "schematicId": "capitol-hill",
+      "name": "Capitol Hill",
+      "lat": 47.61906,
+      "lon": -122.320195,
+      "lines": ["100479", "2LINE"],
+      "platformIds": ["99603", "99610"],
+      "departureRouteIds": ["100479", "2LINE"]
+    },
+    {
+      "id": "C25",
+      "schematicId": "columbia-city",
+      "name": "Columbia City",
+      "lat": 47.559733,
+      "lon": -122.292692,
+      "lines": ["100479"],
+      "platformIds": ["55778", "56039"],
+      "departureRouteIds": ["100479"]
+    },
+    {
+      "id": "T07",
+      "schematicId": "convention-center",
+      "name": "Convention Center",
+      "lat": 47.249496,
+      "lon": -122.438552,
+      "lines": ["TLINE"],
+      "platformIds": ["T07-T1", "T07-T2"],
+      "departureRouteIds": ["TLINE"]
+    },
+    {
+      "id": "E31",
+      "schematicId": "downtown-redmond",
+      "name": "Downtown Redmond",
+      "lat": 47.671645,
+      "lon": -122.11848,
+      "lines": ["2LINE"],
+      "platformIds": ["E31-T1", "E31-T2"],
+      "departureRouteIds": ["2LINE"]
+    },
+    {
+      "id": "E11",
+      "schematicId": "east-main",
+      "name": "East Main",
+      "lat": 47.608188,
+      "lon": -122.191147,
+      "lines": ["2LINE"],
+      "platformIds": ["E11-T1", "E11-T2"],
+      "departureRouteIds": ["2LINE"]
+    },
+    {
+      "id": "SN02",
+      "schematicId": "edmonds",
+      "name": "Edmonds Station",
+      "lat": 47.811152,
+      "lon": -122.384373,
+      "lines": ["SNDR_EV"],
+      "platformIds": ["S_ED"],
+      "departureRouteIds": ["SNDR_EV"]
+    },
+    {
+      "id": "SN04",
+      "schematicId": "everett",
+      "name": "Everett Station",
+      "lat": 47.974947,
+      "lon": -122.197257,
+      "lines": ["SNDR_EV"],
+      "platformIds": ["S_EV"],
+      "departureRouteIds": ["SNDR_EV"]
+    },
+    {
+      "id": "S07",
+      "schematicId": "federal-way-downtown",
+      "name": "Federal Way Downtown",
+      "lat": 47.315903,
+      "lon": -122.303829,
+      "lines": ["100479"],
+      "platformIds": ["S07-T1", "S07-T2"],
+      "departureRouteIds": ["100479"]
+    },
+    {
+      "id": "T23",
+      "schematicId": "hilltop-district",
+      "name": "Hilltop District",
+      "lat": 47.251758,
+      "lon": -122.451665,
+      "lines": ["TLINE"],
+      "platformIds": ["T23-T1", "T23-T2"],
+      "departureRouteIds": ["TLINE"]
+    },
+    {
+      "id": "C09",
+      "schematicId": "international-district-chinatown",
+      "name": "Int'l Dist/Chinatown",
+      "lat": 47.598355,
+      "lon": -122.327992,
+      "lines": ["100479", "2LINE"],
+      "platformIds": ["621", "623"],
+      "departureRouteIds": ["100479", "2LINE"]
+    },
+    {
+      "id": "E01",
+      "schematicId": "judkins-park",
+      "name": "Judkins Park",
+      "lat": 47.590299,
+      "lon": -122.304508,
+      "lines": ["2LINE"],
+      "platformIds": ["E01-T1", "E01-T2"],
+      "departureRouteIds": ["2LINE"]
+    },
+    {
+      "id": "S03",
+      "schematicId": "kent-des-moines",
+      "name": "Kent Des Moines",
+      "lat": 47.389552,
+      "lon": -122.294399,
+      "lines": ["100479"],
+      "platformIds": ["S03-T1", "S03-T2"],
+      "departureRouteIds": ["100479"]
+    },
+    {
+      "id": "SS03",
+      "schematicId": "kent",
+      "name": "Kent Sounder Station",
+      "lat": 47.384154,
+      "lon": -122.233033,
+      "lines": ["SNDR_TL"],
+      "platformIds": ["S_KE_NB", "S_KE_SB"],
+      "departureRouteIds": ["SNDR_TL"]
+    },
+    {
+      "id": "SS01",
+      "schematicId": "king-street",
+      "name": "King Street Station",
+      "lat": 47.597702,
+      "lon": -122.329456,
+      "lines": ["SNDR_EV", "SNDR_TL"],
+      "platformIds": ["S_KS", "S_KS_T3", "S_KS_T9"],
+      "departureRouteIds": ["SNDR_EV", "SNDR_TL"]
+    },
+    {
+      "id": "SS09",
+      "schematicId": "lakewood",
+      "name": "Lakewood Station",
+      "lat": 47.153189,
+      "lon": -122.499103,
+      "lines": ["SNDR_TL"],
+      "platformIds": ["S_LW"],
+      "departureRouteIds": ["SNDR_TL"]
+    },
+    {
+      "id": "N23",
+      "schematicId": "lynnwood-city-center",
+      "name": "Lynnwood City Center",
+      "lat": 47.815637,
+      "lon": -122.294779,
+      "lines": ["100479", "2LINE"],
+      "platformIds": ["N23-T1", "N23-T2"],
+      "departureRouteIds": ["100479", "2LINE"]
+    },
+    {
+      "id": "E29",
+      "schematicId": "marymoor-village",
+      "name": "Marymoor Village",
+      "lat": 47.667263,
+      "lon": -122.1098,
+      "lines": ["2LINE"],
+      "platformIds": ["E29-T1", "E29-T2"],
+      "departureRouteIds": ["2LINE"]
+    },
+    {
+      "id": "E07",
+      "schematicId": "mercer-island",
+      "name": "Mercer Island",
+      "lat": 47.588198,
+      "lon": -122.233232,
+      "lines": ["2LINE"],
+      "platformIds": ["E07-T1", "E07-T2"],
+      "departureRouteIds": ["2LINE"]
+    },
+    {
+      "id": "C23",
+      "schematicId": "mount-baker",
+      "name": "Mount Baker",
+      "lat": 47.57655,
+      "lon": -122.297679,
+      "lines": ["100479"],
+      "platformIds": ["55860", "55949"],
+      "departureRouteIds": ["1-SHUTTLE", "100479"],
+      "departureStopIds": ["LS_C23_T2"]
+    },
+    {
+      "id": "N19",
+      "schematicId": "mountlake-terrace",
+      "name": "Mountlake Terrace",
+      "lat": 47.785057,
+      "lon": -122.314788,
+      "lines": ["100479", "2LINE"],
+      "platformIds": ["N19-T1", "N19-T2"],
+      "departureRouteIds": ["100479", "2LINE"]
+    },
+    {
+      "id": "SN03",
+      "schematicId": "mukilteo",
+      "name": "Mukilteo Station",
+      "lat": 47.94837,
+      "lon": -122.301052,
+      "lines": ["SNDR_EV"],
+      "platformIds": ["S_MU", "S_MU_T2"],
+      "departureRouteIds": ["SNDR_EV"]
+    },
+    {
+      "id": "N11",
+      "schematicId": "northgate",
+      "name": "Northgate",
+      "lat": 47.703028,
+      "lon": -122.32829,
+      "lines": ["100479", "2LINE"],
+      "platformIds": ["990005", "990006"],
+      "departureRouteIds": ["100479", "2LINE"]
+    },
+    {
+      "id": "T13",
+      "schematicId": "old-city-hall",
+      "name": "Old City Hall",
+      "lat": 47.257746,
+      "lon": -122.440421,
+      "lines": ["TLINE"],
+      "platformIds": ["T13-T1", "T13-T2"],
+      "departureRouteIds": ["TLINE"]
+    },
+    {
+      "id": "C27",
+      "schematicId": "othello",
+      "name": "Othello",
+      "lat": 47.537987,
+      "lon": -122.281563,
+      "lines": ["100479"],
+      "platformIds": ["55656", "56159"],
+      "departureRouteIds": ["100479"]
+    },
+    {
+      "id": "E25",
+      "schematicId": "overlake-village",
+      "name": "Overlake Village",
+      "lat": 47.63631,
+      "lon": -122.13892,
+      "lines": ["2LINE"],
+      "platformIds": ["E25-T1", "E25-T2"],
+      "departureRouteIds": ["2LINE"]
+    },
+    {
+      "id": "N13",
+      "schematicId": "pinehurst",
+      "name": "Pinehurst",
+      "lat": 47.724043,
+      "lon": -122.323851,
+      "lines": ["100479", "2LINE"],
+      "platformIds": ["N13-T1", "N13-T2"],
+      "departureRouteIds": ["100479", "2LINE"]
+    },
+    {
+      "id": "C07",
+      "schematicId": "pioneer-square",
+      "name": "Pioneer Square",
+      "lat": 47.60256,
+      "lon": -122.331216,
+      "lines": ["100479", "2LINE"],
+      "platformIds": ["501", "532"],
+      "departureRouteIds": ["100479", "2LINE"]
+    },
+    {
+      "id": "SS06",
+      "schematicId": "puyallup",
+      "name": "Puyallup Station",
+      "lat": 47.192717,
+      "lon": -122.295675,
+      "lines": ["SNDR_TL"],
+      "platformIds": ["S_PU_NB", "S_PU_SB"],
+      "departureRouteIds": ["SNDR_TL"]
+    },
+    {
+      "id": "C29",
+      "schematicId": "rainier-beach",
+      "name": "Rainier Beach",
+      "lat": 47.522394,
+      "lon": -122.279391,
+      "lines": ["100479"],
+      "platformIds": ["55578", "56173"],
+      "departureRouteIds": ["100479"]
+    },
+    {
+      "id": "E27",
+      "schematicId": "redmond-technology",
+      "name": "Redmond Technology",
+      "lat": 47.644842,
+      "lon": -122.133628,
+      "lines": ["2LINE"],
+      "platformIds": ["E27-T1", "E27-T2"],
+      "departureRouteIds": ["2LINE"]
+    },
+    {
+      "id": "N09",
+      "schematicId": "roosevelt",
+      "name": "Roosevelt",
+      "lat": 47.676595,
+      "lon": -122.315976,
+      "lines": ["100479", "2LINE"],
+      "platformIds": ["990003", "990004"],
+      "departureRouteIds": ["100479", "2LINE"]
+    },
+    {
+      "id": "T03",
+      "schematicId": "s-25th",
+      "name": "S 25th",
+      "lat": 47.239081,
+      "lon": -122.434202,
+      "lines": ["TLINE"],
+      "platformIds": ["T03"],
+      "departureRouteIds": ["TLINE"]
+    },
+    {
+      "id": "T15",
+      "schematicId": "s-4th",
+      "name": "S 4th",
+      "lat": 47.261319,
+      "lon": -122.442723,
+      "lines": ["TLINE"],
+      "platformIds": ["T15-T1", "T15-T2"],
+      "departureRouteIds": ["TLINE"]
+    },
+    {
+      "id": "C37",
+      "schematicId": "seatac-airport",
+      "name": "SeaTac/Airport",
+      "lat": 47.445381,
+      "lon": -122.296898,
+      "lines": ["100479"],
+      "platformIds": ["99903", "99904"],
+      "departureRouteIds": ["100479"]
+    },
+    {
+      "id": "N17",
+      "schematicId": "shoreline-north-185th",
+      "name": "Shoreline North/185th",
+      "lat": 47.764067,
+      "lon": -122.322889,
+      "lines": ["100479", "2LINE"],
+      "platformIds": ["N17-T1", "N17-T2"],
+      "departureRouteIds": ["100479", "2LINE"]
+    },
+    {
+      "id": "N15",
+      "schematicId": "shoreline-south-148th",
+      "name": "Shoreline South/148th",
+      "lat": 47.736095,
+      "lon": -122.325227,
+      "lines": ["100479", "2LINE"],
+      "platformIds": ["N15-T1", "N15-T2"],
+      "departureRouteIds": ["100479", "2LINE"]
+    },
+    {
+      "id": "C15",
+      "schematicId": "sodo",
+      "name": "SODO",
+      "lat": 47.581074,
+      "lon": -122.32739,
+      "lines": ["100479"],
+      "platformIds": ["99111", "99256"],
+      "departureRouteIds": ["1-SHUTTLE", "100479"],
+      "departureStopIds": ["LS_C15_T1", "LS_C15_T2"]
+    },
+    {
+      "id": "E09",
+      "schematicId": "south-bellevue",
+      "name": "South Bellevue",
+      "lat": 47.586556,
+      "lon": -122.190396,
+      "lines": ["2LINE"],
+      "platformIds": ["E09-T1", "E09-T2"],
+      "departureRouteIds": ["2LINE"]
+    },
+    {
+      "id": "SS08",
+      "schematicId": "south-tacoma",
+      "name": "South Tacoma Station",
+      "lat": 47.203491,
+      "lon": -122.485552,
+      "lines": ["SNDR_TL"],
+      "platformIds": ["S_ST"],
+      "departureRouteIds": ["SNDR_TL"]
+    },
+    {
+      "id": "E21",
+      "schematicId": "spring-district",
+      "name": "Spring District",
+      "lat": 47.623773,
+      "lon": -122.178573,
+      "lines": ["2LINE"],
+      "platformIds": ["E21-T1", "E21-T2"],
+      "departureRouteIds": ["2LINE"]
+    },
+    {
+      "id": "T25",
+      "schematicId": "st-joseph",
+      "name": "St Joseph",
+      "lat": 47.24528,
+      "lon": -122.450187,
+      "lines": ["TLINE"],
+      "platformIds": ["T25-T1", "T25-T2"],
+      "departureRouteIds": ["TLINE"]
+    },
+    {
+      "id": "C13",
+      "schematicId": "stadium",
+      "name": "Stadium",
+      "lat": 47.591108,
+      "lon": -122.327172,
+      "lines": ["100479"],
+      "platformIds": ["99101", "99260"],
+      "departureRouteIds": ["1-SHUTTLE", "100479"],
+      "departureStopIds": ["LS_C13_T1", "LS_C13_T2"]
+    },
+    {
+      "id": "T17",
+      "schematicId": "stadium-district",
+      "name": "Stadium District",
+      "lat": 47.263869,
+      "lon": -122.448999,
+      "lines": ["TLINE"],
+      "platformIds": ["T17-T1", "T17-T2"],
+      "departureRouteIds": ["TLINE"]
+    },
+    {
+      "id": "S05",
+      "schematicId": "star-lake",
+      "name": "Star Lake",
+      "lat": 47.359388,
+      "lon": -122.297391,
+      "lines": ["100479"],
+      "platformIds": ["S05-T1", "S05-T2"],
+      "departureRouteIds": ["100479"]
+    },
+    {
+      "id": "SS05",
+      "schematicId": "sumner",
+      "name": "Sumner Station",
+      "lat": 47.201287,
+      "lon": -122.244813,
+      "lines": ["SNDR_TL"],
+      "platformIds": ["S_SU_NB", "S_SU_SB"],
+      "departureRouteIds": ["SNDR_TL"]
+    },
+    {
+      "id": "C05",
+      "schematicId": "symphony",
+      "name": "Symphony",
+      "lat": 47.60781,
+      "lon": -122.33602,
+      "lines": ["100479", "2LINE"],
+      "platformIds": ["455", "565"],
+      "departureRouteIds": ["100479", "2LINE"]
+    },
+    {
+      "id": "tacoma-dome",
+      "schematicId": "tacoma-dome",
+      "name": "Tacoma Dome",
+      "lat": 47.239571,
+      "lon": -122.427024,
+      "lines": ["SNDR_TL", "TLINE"],
+      "platformIds": ["S_TD", "S_TD_T2", "T01"],
+      "departureRouteIds": ["SNDR_TL", "TLINE"]
+    },
+    {
+      "id": "T19",
+      "schematicId": "tacoma-general",
+      "name": "Tacoma General",
+      "lat": 47.260083,
+      "lon": -122.453564,
+      "lines": ["TLINE"],
+      "platformIds": ["T19-T1", "T19-T2"],
+      "departureRouteIds": ["TLINE"]
+    },
+    {
+      "id": "T09",
+      "schematicId": "theater-district",
+      "name": "Theater District",
+      "lat": 47.252534,
+      "lon": -122.439239,
+      "lines": ["TLINE"],
+      "platformIds": ["T09-T1", "T09-T2"],
+      "departureRouteIds": ["TLINE"]
+    },
+    {
+      "id": "C35",
+      "schematicId": "tukwila-international-blvd",
+      "name": "Tukwila Int'l Blvd",
+      "lat": 47.464031,
+      "lon": -122.287996,
+      "lines": ["100479"],
+      "platformIds": ["99900", "99905"],
+      "departureRouteIds": ["100479"]
+    },
+    {
+      "id": "SS02",
+      "schematicId": "tukwila",
+      "name": "Tukwila Sounder Station",
+      "lat": 47.460199,
+      "lon": -122.24043,
+      "lines": ["SNDR_TL"],
+      "platformIds": ["S_TK_NB", "S_TK_SB"],
+      "departureRouteIds": ["SNDR_TL"]
+    },
+    {
+      "id": "N07",
+      "schematicId": "u-district",
+      "name": "U District",
+      "lat": 47.660301,
+      "lon": -122.314132,
+      "lines": ["100479", "2LINE"],
+      "platformIds": ["990001", "990002"],
+      "departureRouteIds": ["100479", "2LINE"]
+    },
+    {
+      "id": "T05",
+      "schematicId": "union-station",
+      "name": "Union Station",
+      "lat": 47.244865,
+      "lon": -122.436623,
+      "lines": ["TLINE"],
+      "platformIds": ["T05-T1", "T05-T2"],
+      "departureRouteIds": ["TLINE"]
+    },
+    {
+      "id": "N05",
+      "schematicId": "university-of-washington",
+      "name": "Univ of Washington",
+      "lat": 47.649815,
+      "lon": -122.303763,
+      "lines": ["100479", "2LINE"],
+      "platformIds": ["99604", "99605"],
+      "departureRouteIds": ["100479", "2LINE"]
+    },
+    {
+      "id": "C03",
+      "schematicId": "westlake",
+      "name": "Westlake",
+      "lat": 47.611572,
+      "lon": -122.33672,
+      "lines": ["100479", "2LINE"],
+      "platformIds": ["1108", "1121"],
+      "departureRouteIds": ["100479", "2LINE"]
+    },
+    {
+      "id": "E19",
+      "schematicId": "wilburton",
+      "name": "Wilburton",
+      "lat": 47.617967,
+      "lon": -122.183762,
+      "lines": ["2LINE"],
+      "platformIds": ["E19-T1", "E19-T2"],
+      "departureRouteIds": ["2LINE"]
+    }
+  ]
+}

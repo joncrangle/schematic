@@ -810,7 +810,7 @@
     ]
   },
   {
-    "id": "amtrak-community-transit-flixbus-us-edmonds",
+    "id": "amtrak-community-transit-flixbus-us-sound-transit-rail-edmonds",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -843,8 +843,23 @@
           "5abcc6f6-d74a-4e00-a590-8c1a9be54c77",
           "60306df2-9d98-446d-af38-8687b8624275"
         ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Edmonds Station",
+        "stationId": "edmonds"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "sound-transit-rail": {
+        "dx": 45.8,
+        "dy": 0
+      },
+      "community-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-connect-transit-bloomingtonnormal",
@@ -4035,6 +4050,11 @@
         "stationId": "everett-station"
       },
       {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Everett Station",
+        "stationId": "everett"
+      },
+      {
         "agencyId": "community-transit",
         "stationName": "Everett Station",
         "stationId": "everett"
@@ -4048,7 +4068,8 @@
     "badgeOffsets": {
       "everett-transit": {
         "dx": 0,
-        "dy": -44
+        "dy": -80,
+        "layout": "vertical"
       },
       "st-express": {
         "dx": 0,
@@ -4063,6 +4084,10 @@
         "dx": 77,
         "dy": -28,
         "layout": "vertical"
+      },
+      "sound-transit-rail": {
+        "dx": 0,
+        "dy": -28
       }
     }
   },
@@ -4106,6 +4131,11 @@
         ]
       },
       {
+        "agencyId": "sound-transit-rail",
+        "stationName": "King Street Station",
+        "stationId": "king-street"
+      },
+      {
         "agencyId": "kitsap-transit",
         "stationName": "Seattle Pier 50",
         "stationId": "pier-50"
@@ -4123,6 +4153,18 @@
       }
     ],
     "excludedPairs": [
+      {
+        "left": {
+          "agencyId": "kitsap-transit",
+          "stationName": "Seattle Pier 50",
+          "stationId": "pier-50"
+        },
+        "right": {
+          "agencyId": "sound-transit-rail",
+          "stationName": "King Street Station",
+          "stationId": "king-street"
+        }
+      },
       {
         "left": {
           "agencyId": "kitsap-transit",
@@ -4208,20 +4250,27 @@
     ],
     "badgeOffsets": {
       "st-express": {
-        "dx": -107.73,
-        "dy": -28
+        "dx": -67,
+        "dy": -56,
+        "layout": "vertical"
       },
       "amtrak": {
-        "dx": -122.43,
-        "dy": -28
+        "dx": -79,
+        "dy": 56,
+        "layout": "vertical"
       },
       "seattle-streetcar": {
-        "dx": 0,
+        "dx": -28,
         "dy": -28
       },
       "kitsap-transit": {
         "dx": -79,
         "dy": -28,
+        "layout": "vertical"
+      },
+      "sound-transit-rail": {
+        "dx": -79,
+        "dy": -56,
         "layout": "vertical"
       }
     }
@@ -5015,8 +5064,23 @@
           "59881",
           "59882"
         ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Tukwila Sounder Station",
+        "stationId": "tukwila"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "king-county-metro": {
+        "dx": 0,
+        "dy": 28
+      },
+      "sound-transit-rail": {
+        "dx": -57.35,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "amtrak-ladot-northridge",
@@ -6753,11 +6817,9 @@
         ]
       },
       {
-        "agencyId": "flixbus-us",
-        "stationName": "Tacoma (G St & Puyallup Ave)",
-        "feedStopIds": [
-          "a7137a16-4794-48ce-84b9-0b4bd47dd62b"
-        ]
+        "agencyId": "sound-transit-rail",
+        "stationName": "Tacoma Dome Station",
+        "stationId": "tacoma-dome"
       },
       {
         "agencyId": "pierce-transit",
@@ -6773,17 +6835,29 @@
           "2456",
           "808"
         ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Tacoma (G St & Puyallup Ave)",
+        "feedStopIds": [
+          "a7137a16-4794-48ce-84b9-0b4bd47dd62b"
+        ]
       }
     ],
     "badgeOffsets": {
       "st-express": {
-        "dx": 94,
-        "dy": 28
+        "dx": 0,
+        "dy": 48,
+        "layout": "vertical"
       },
       "pierce-transit": {
         "dx": 79,
         "dy": -36,
         "layout": "vertical"
+      },
+      "sound-transit-rail": {
+        "dx": -151.3,
+        "dy": -28
       }
     }
   },
