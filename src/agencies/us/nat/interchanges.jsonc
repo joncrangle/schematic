@@ -5991,7 +5991,7 @@
     ]
   },
   {
-    "id": "amtrak-redding-area-bus-authority-sacramento",
+    "id": "amtrak-redding-area-bus-authority-roseville-transit-sacramento",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -6002,6 +6002,13 @@
         "agencyId": "redding-area-bus-authority",
         "stationName": "Sacramento Valley Station",
         "stationId": "sacramento"
+      },
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "Amtrak",
+        "feedStopIds": [
+          "53343"
+        ]
       }
     ],
     "badgeOffsets": {

@@ -407,7 +407,7 @@
       "lat": 38.79699835,
       "lon": -77.18403051,
       "lines": ["4"],
-      "platformIds": ["F94650F367DD4D28AB4648C95746AFA6", "F97647CBCBB9473BA0AA6A1F3690AC40"],
+      "platformIds": ["F94650F367DD4D28AB4648C95746AFA6"],
       "departureRouteIds": ["4"]
     },
     {
@@ -417,7 +417,7 @@
       "lat": 38.7305795497431,
       "lon": -77.5242039871194,
       "lines": ["4"],
-      "platformIds": ["1555D7C62D784D6B9F2AD871999E0098", "5BDF306E0863449AA3D02CF2C406BD05"],
+      "platformIds": ["1555D7C62D784D6B9F2AD871999E0098"],
       "departureRouteIds": ["4"]
     },
     {
@@ -427,7 +427,7 @@
       "lat": 38.38725593,
       "lon": -77.38126745,
       "lines": ["2"],
-      "platformIds": ["27D4B760CFDB475FAE6E66C760D64442", "5E1E78E6CA654F5AA0E2FE485DA71495"],
+      "platformIds": ["5E1E78E6CA654F5AA0E2FE485DA71495"],
       "departureRouteIds": ["2"]
     },
     {
@@ -437,7 +437,7 @@
       "lat": 38.79742959,
       "lon": -77.29895523,
       "lines": ["4"],
-      "platformIds": ["9500D42D80744F9499D42D654CA522E6", "AB34353A4B534F0A947855570C20511D"],
+      "platformIds": ["9500D42D80744F9499D42D654CA522E6"],
       "departureRouteIds": ["4"]
     },
     {
@@ -447,11 +447,7 @@
       "lat": 38.85969201,
       "lon": -77.0481407,
       "lines": ["2", "4"],
-      "platformIds": [
-        "4D1AD5D9903F4836984FF58680D1E950",
-        "8E0AECA660E44BA39BDF374FF1D09F96",
-        "96903F54359A47858D9D2F20F7AC4142"
-      ],
+      "platformIds": ["8E0AECA660E44BA39BDF374FF1D09F96"],
       "departureRouteIds": ["2", "4"]
     },
     {
@@ -461,7 +457,7 @@
       "lat": 38.76614954,
       "lon": -77.1681807,
       "lines": ["2"],
-      "platformIds": ["97C6F255492446709194E799A5740CF5", "B0B4F69638D547C988E9A71DB08D3BBC"],
+      "platformIds": ["B0B4F69638D547C988E9A71DB08D3BBC"],
       "departureRouteIds": ["2"]
     },
     {
@@ -471,7 +467,7 @@
       "lat": 38.2982593,
       "lon": -77.4568154,
       "lines": ["2"],
-      "platformIds": ["4B775E26C3324833BF59FB8A7ADE413D", "62E201E23B5148898D8B3B73B9395B4B"],
+      "platformIds": ["62E201E23B5148898D8B3B73B9395B4B"],
       "departureRouteIds": ["2"]
     },
     {
@@ -481,11 +477,7 @@
       "lat": 38.88538466,
       "lon": -77.02509815,
       "lines": ["2", "4"],
-      "platformIds": [
-        "BC30329248DF4E6E8A114C0822124408",
-        "BDF2C51AB16C4FF8A80F7D9566B983E2",
-        "C6034C15ACE1455F9E34995B6B30B6C5"
-      ],
+      "platformIds": ["BC30329248DF4E6E8A114C0822124408"],
       "departureRouteIds": ["2", "4"]
     },
     {
@@ -495,7 +487,7 @@
       "lat": 38.34709318,
       "lon": -77.43773427,
       "lines": ["2"],
-      "platformIds": ["3DF85DC91869485ABF7092EDF02ACB01", "E67A53B0B9AB4E619C21D7C16C034501"],
+      "platformIds": ["E67A53B0B9AB4E619C21D7C16C034501"],
       "departureRouteIds": ["2"]
     },
     {
@@ -505,7 +497,7 @@
       "lat": 38.71554569,
       "lon": -77.21406125,
       "lines": ["2"],
-      "platformIds": ["86470B019FB24F4E9102A97F07848105", "D683386639434BF7BBC2D41403B3001D"],
+      "platformIds": ["86470B019FB24F4E9102A97F07848105"],
       "departureRouteIds": ["2"]
     },
     {
@@ -515,7 +507,7 @@
       "lat": 38.75024521,
       "lon": -77.47253977,
       "lines": ["4"],
-      "platformIds": ["09598BFBF81A44E595DA4F1E71BFD7E1", "64C983C0E74E491488B298F46879C65A"],
+      "platformIds": ["64C983C0E74E491488B298F46879C65A"],
       "departureRouteIds": ["4"]
     },
     {
@@ -525,7 +517,7 @@
       "lat": 38.76580369,
       "lon": -77.44052796,
       "lines": ["4"],
-      "platformIds": ["1D840A897ECF4C77BA7E9886A0AC589F", "A0F9D1776F1A485A9E1A06A3C1261782"],
+      "platformIds": ["A0F9D1776F1A485A9E1A06A3C1261782"],
       "departureRouteIds": ["4"]
     },
     {
@@ -535,11 +527,7 @@
       "lat": 38.52181249,
       "lon": -77.29314047,
       "lines": ["2"],
-      "platformIds": [
-        "34EA179D31FE4CA5A9A5A42D9CCE8156",
-        "63707409C20540DBACC2808A7306AE61",
-        "9B185FE9D08F4766A8CC6B76F2679FC0"
-      ],
+      "platformIds": ["9B185FE9D08F4766A8CC6B76F2679FC0"],
       "departureRouteIds": ["2"]
     },
     {
@@ -549,7 +537,7 @@
       "lat": 38.61233603,
       "lon": -77.25350339,
       "lines": ["2"],
-      "platformIds": ["0F47F802F2004EF384F10B91F1615E35", "BD92F07447C74C9DA620D889725EF244"],
+      "platformIds": ["BD92F07447C74C9DA620D889725EF244"],
       "departureRouteIds": ["2"]
     },
     {
@@ -559,7 +547,7 @@
       "lat": 38.79481278,
       "lon": -77.25791283,
       "lines": ["4"],
-      "platformIds": ["6D12B7A7A44D4306AEC820AE68D7D775", "7E1B4F506A5B47B7A2C858934721BE5A"],
+      "platformIds": ["7E1B4F506A5B47B7A2C858934721BE5A"],
       "departureRouteIds": ["4"]
     },
     {
@@ -569,7 +557,7 @@
       "lat": 38.22086691,
       "lon": -77.44082842,
       "lines": ["2"],
-      "platformIds": ["078CADB54DE04AA996C133AEDEE8BB5F", "888D000A2C144719ADBAD01EBDE23428"],
+      "platformIds": ["078CADB54DE04AA996C133AEDEE8BB5F"],
       "departureRouteIds": ["2"]
     },
     {
@@ -579,16 +567,7 @@
       "lat": 38.8969782120156,
       "lon": -77.0056344887447,
       "lines": ["2", "4"],
-      "platformIds": [
-        "3C34A3D06AB2428FA788DF48D0E1B2EB",
-        "4018AAE5BB1149EE86028B65709402D7",
-        "61B844E260F84E6491D36828C23BF315",
-        "9C3AF7FD9F3843009D8FA87B696ACD1C",
-        "BE7E92139CCE44D0B490765E8234AF12",
-        "C021E5A6B55443808121B5A69912A97B",
-        "C845754982F24984973E6058D0E71E36",
-        "C9C9EEB6CE1A46C3BD0901F3F225933E"
-      ],
+      "platformIds": ["C9C9EEB6CE1A46C3BD0901F3F225933E"],
       "departureRouteIds": ["2", "4"]
     },
     {
@@ -598,7 +577,7 @@
       "lat": 38.65917872,
       "lon": -77.24812971,
       "lines": ["2"],
-      "platformIds": ["16A7F4BA1723417DA6545F754F79F729", "7113724B905946399163A4CB5AAB66A1"],
+      "platformIds": ["7113724B905946399163A4CB5AAB66A1"],
       "departureRouteIds": ["2"]
     }
   ]
