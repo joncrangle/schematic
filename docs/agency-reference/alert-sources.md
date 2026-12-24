@@ -928,6 +928,7 @@ Reads any page backed by a JSON list of notices, from field names the manifest d
 ```
 
 Prefer it to a new parser for one operator's JSON. A field is a name or a dotted path.
+Leave out `items` when the response is itself the list.
 
 - **`script`** is the ID of the page's script element that holds the JSON. Without it, the
   response is the JSON.
@@ -1150,6 +1151,16 @@ as in `.description > ul > li`, go deeper.
   `notice-blocks-unrouted`. Add a rule on that category above any rule that raises wording
   such as `suspended`, so it never reads as a network-wide suspension. Above that one, add
   a severe rule with [`wholeServiceStopTimezone`](#interpretation) for real shutdowns.
+- **`labelledDates: true`** times a notice by its own `Start Date:` and `End Date:` lines,
+  with or without `& Time`, and by nothing else. Dates read as `December 18, 2026` or
+  `10/19/2026`, with an optional `at 5:00 PM`. An end without a time lasts through its day.
+  A missing, repeated, reversed or unreadable date leaves that side open, as do
+  `Estimated End Date:` and wording such as `until further notice`, so a notice ends only
+  when it says so.
+- **`routeLine: true`** reads route names from the lines between the title and `Start Date:`,
+  leaving out a `Date:` line. They split at `&`, commas and `and`, and drop `#` and anything
+  in parentheses. Every part must be a name in `routeNames`, or the notice stays systemwide.
+  It needs `labelledDates`.
 - **`fragment: true`** reads a bare HTML fragment, such as a Drupal `site_alert`
   response. Its leading `<!-- start | served | end -->` comment, in Unix seconds, sets the
   period.

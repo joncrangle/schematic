@@ -1,5 +1,5 @@
 //! Twin of `noticeBlocksParser.ts` for repeated notice blocks named by selector.
-use super::named_routes::named_routes;
+use super::named_routes::{named_routes, routes_of_labels};
 use super::news_flash_notices::{is_complete, rfc3339};
 use super::stated_days::{captioned_days, stated_days};
 use super::strip_html::{collapse_line, strip_html};
@@ -20,6 +20,9 @@ use std::{
 
 const CATEGORY: &str = "notice-blocks";
 const TITLE_LIMIT: usize = 120;
+const MONTHS: [&str; 12] = [
+    "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
+];
 /// Matches the ten pages that a self-hosted reader allows, one of them the listing.
 const MAX_DETAIL_PAGES: usize = 9;
 
@@ -32,6 +35,21 @@ static SELECTOR: LazyLock<Regex> = LazyLock::new(|| {
 static PUBLISHED: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)^Published:?\s+(.+)$").unwrap());
 static POSTED: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^posted(?: on)?:? ").unwrap());
+static START_DATE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)^start date(?: & time)?:").unwrap());
+/// `Estimated End Date:` is left out, because an estimate doesn't end a notice.
+static END_DATE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)^end date(?: & time)?:").unwrap());
+/// `December 18, 2026` or `10/19/2026`, with an optional `at 5:00 PM`.
+static LABELLED_DATE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^(?:([a-z]{3,9})\.? ([0-9]{1,2}), ([0-9]{4})|([0-9]{1,2})/([0-9]{1,2})/([0-9]{4}))(?:,? at ([0-9]{1,2}):([0-9]{2}) ?([ap])\.?m)?\.?$").unwrap()
+});
+static OPEN_ENDED: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)(?-u:\b)until further notice(?-u:\b)").unwrap());
+static POSTED_LINE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^date:").unwrap());
+static PARENTHESES: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\([^()]*\)").unwrap());
+static LABEL_SPLIT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)&|,| and ").unwrap());
+static SLASH: LazyLock<Regex> = LazyLock::new(|| Regex::new(r" ?/ ?").unwrap());
 static EFFECTIVE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)^Effective:?\s+([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})$").unwrap()
 });
@@ -164,6 +182,12 @@ pub struct NoticeBlocks {
     pub routes: Option<String>,
     #[serde(default)]
     pub title_routes: bool,
+    /// Times a notice from its own `Start Date:` and `End Date:` lines, and nothing else.
+    #[serde(default)]
+    pub labelled_dates: bool,
+    /// Reads route names from the lines above `Start Date:`.
+    #[serde(default)]
+    pub route_line: bool,
     #[serde(default)]
     pub fragment: bool,
     pub archive_after_minutes: Option<u32>,
@@ -632,6 +656,87 @@ fn period(lines: &[&str], zone: Zone, now: i64) -> Period {
     }
 }
 
+/// A date without a time starts its day, or lasts through it as an end.
+fn labelled_instant(value: &str, is_end: bool, zone: Zone) -> Option<i64> {
+    let parts = LABELLED_DATE.captures(value)?;
+    let number = |index: usize| parts.get(index)?.as_str().parse::<u32>().ok();
+    let month = match parts.get(1) {
+        Some(name) => {
+            let short = name.as_str().get(..3)?.to_ascii_lowercase();
+            MONTHS.iter().position(|month| *month == short)? as u32 + 1
+        }
+        None => number(4)?,
+    };
+    let year = number(3).or_else(|| number(6))? as i32;
+    let date = NaiveDate::from_ymd_opt(year, month, number(2).or_else(|| number(5))?)?;
+    let Some(hour) = number(7) else {
+        let date = if is_end { date.succ_opt()? } else { date };
+        return local(date, 0, 0, zone);
+    };
+    if !(1..=12).contains(&hour) {
+        return None;
+    }
+    let afternoon = if parts[9].eq_ignore_ascii_case("p") {
+        12
+    } else {
+        0
+    };
+    local(date, hour % 12 + afternoon, number(8)?, zone)
+}
+
+/// The period the labelled lines state. A missing, repeated, reversed or unreadable date leaves
+/// that bound open, so a notice only ends when it says so.
+fn labelled_period(lines: &[&str], zone: Zone) -> Period {
+    let read = |label: &Regex, is_end: bool| {
+        let mut found = lines.iter().filter(|line| label.is_match(line));
+        let (Some(line), None) = (found.next(), found.next()) else {
+            return None;
+        };
+        labelled_instant(label.replace(line, "").trim(), is_end, zone)
+    };
+    let starts_at = read(&START_DATE, false).unwrap_or(0);
+    let ends_at = if lines.iter().any(|line| OPEN_ENDED.is_match(line)) {
+        None
+    } else {
+        read(&END_DATE, true)
+    };
+    let (starts_at, ends_at) = match ends_at {
+        Some(end) if end <= starts_at => (0, None),
+        other => (starts_at, other),
+    };
+    Period {
+        starts_at,
+        ends_at,
+        published_at: None,
+    }
+}
+
+/// The routes named on the lines above `Start Date:`, such as `4 Wells/Ludwig & 4 Parkview`.
+fn header_routes(lines: &[&str], title: &str, route_names: &RouteNames) -> Vec<String> {
+    let start = lines
+        .iter()
+        .position(|line| START_DATE.is_match(line))
+        .unwrap_or(0);
+    let labels: Vec<String> = lines[..start]
+        .iter()
+        .filter(|line| **line != title && !POSTED_LINE.is_match(line))
+        .flat_map(|line| {
+            let line = PARENTHESES.replace_all(line, " ").replace('#', " ");
+            LABEL_SPLIT
+                .split(&line)
+                .map(|label| collapse_line(&SLASH.replace_all(label, "/")))
+                .collect::<Vec<_>>()
+        })
+        .filter(|label| !label.is_empty())
+        .collect();
+    if labels.is_empty() {
+        return Vec::new();
+    }
+    routes_of_labels(labels.iter().map(String::as_str), route_names)
+        .into_iter()
+        .collect()
+}
+
 /// The one day a notice is about: its title names the day it expires, and
 /// nothing in it names another time. Any doubt leaves the notice open.
 fn single_day(title: &str, lines: &[&str], zone: Zone) -> Option<(i64, i64)> {
@@ -893,6 +998,7 @@ pub fn decode(
                 ends_at: Some(end),
                 published_at: None,
             },
+            None if blocks.labelled_dates => labelled_period(&lines, zone),
             None => period(&lines, zone, now),
         };
         if posted.is_some() {
@@ -908,8 +1014,11 @@ pub fn decode(
             times.starts_at = from;
             times.ends_at = Some(until);
         }
+        // Labelled dates are the only ones such a page's notices are timed by.
         let is_open = |times: &Period| {
-            times.starts_at == times.published_at.unwrap_or(0) && times.ends_at.is_none()
+            !blocks.labelled_dates
+                && times.starts_at == times.published_at.unwrap_or(0)
+                && times.ends_at.is_none()
         };
         let unpublished: Vec<&str> = lines
             .iter()
@@ -925,7 +1034,8 @@ pub fn decode(
             times.starts_at = start;
             times.ends_at = Some(end);
         }
-        if times.starts_at == 0
+        if !blocks.labelled_dates
+            && times.starts_at == 0
             && times.ends_at.is_none()
             && let Some((start, end)) = single_day(&title, &lines, zone)
         {
@@ -983,7 +1093,9 @@ pub fn decode(
             .filter(|label| !is_blank(*label))
             .map(plain)
             .collect();
-        let routes = if blocks.title_routes && labels.is_empty() {
+        let routes = if blocks.route_line {
+            header_routes(&lines, &title, route_names)
+        } else if blocks.title_routes && labels.is_empty() {
             named_routes(&title, &wording.join("\n"), route_names)
                 .into_iter()
                 .collect()

@@ -92,7 +92,8 @@ pub enum DefaultEffect {
 pub struct NoticeList {
     pub script: Option<String>,
     pub request: Option<ListRequest>,
-    pub items: String,
+    /// Absent when the response is itself the list.
+    pub items: Option<String>,
     pub id: String,
     pub title: String,
     pub description: Option<String>,
@@ -115,7 +116,7 @@ impl NoticeList {
     pub fn is_valid(&self) -> bool {
         let routes = self.routes.as_ref();
         let paths = [
-            Some(&self.items),
+            self.items.as_ref(),
             Some(&self.id),
             Some(&self.title),
             self.description.as_ref(),
@@ -345,7 +346,11 @@ pub fn decode(
             .as_str(),
     };
     let root: Value = serde_json::from_str(json).map_err(|_| invalid("Malformed notice list"))?;
-    let items = at(&root, &list.items)
+    let items = match &list.items {
+        None => Some(&root),
+        Some(path) => at(&root, path),
+    };
+    let items = items
         .and_then(Value::as_array)
         .ok_or_else(|| invalid("Unrecognized notice list"))?;
     let mut ids = BTreeSet::new();

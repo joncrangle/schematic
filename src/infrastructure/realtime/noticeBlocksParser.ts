@@ -1,5 +1,5 @@
 import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
-import { namedRoutes } from "./namedRoutes";
+import { namedRoutes, routesOfLabels } from "./namedRoutes";
 import { plainText } from "./stripHtml";
 import { parseWallClock } from "./wallClock";
 import { captionedDays, statedDays } from "./statedDays";
@@ -38,6 +38,10 @@ export interface NoticeBlocks {
   readonly emptyTexts?: readonly string[];
   readonly routes?: string;
   readonly titleRoutes?: true;
+  /** Times a notice from its own `Start Date:` and `End Date:` lines, and nothing else. */
+  readonly labelledDates?: true;
+  /** Reads route names from the lines above `Start Date:`. */
+  readonly routeLine?: true;
   readonly fragment?: true;
   readonly archiveAfterMinutes?: number;
   /** Holds the date the page's one notice was posted, such as `Posted on November 9, 2026`. */
@@ -61,6 +65,14 @@ const STAMP =
 const ISO_STAMP = /^[0-9]{4}(?:-[0-9]{2}){2}T[0-9]{2}(?::[0-9]{2}){2}(?:Z|[+-][0-9]{2}:[0-9]{2})$/;
 /** Fragments state `start | served | end` in Unix seconds ahead of their markup. */
 const FRAGMENT_PERIOD = /^\s*<!--\s*([0-9]{1,11})\s*\|\s*[0-9]+\s*\|\s*([0-9]{1,11})\s*-->/;
+const START_DATE = /^start date(?: & time)?:/i;
+/** `Estimated End Date:` is left out, because an estimate doesn't end a notice. */
+const END_DATE = /^end date(?: & time)?:/i;
+/** `December 18, 2026` or `10/19/2026`, with an optional `at 5:00 PM`. */
+const LABELLED_DATE =
+  /^(?:([a-z]{3,9})\.? ([0-9]{1,2}), ([0-9]{4})|([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4}))(?:,? at ([0-9]{1,2}):([0-9]{2}) ?([ap])\.?m)?\.?$/i;
+const OPEN_ENDED = /\buntil further notice\b/i;
+const POSTED_LINE = /^date:/i;
 const EXPIRES = /^Expires:?\s+([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4})$/gim;
 const SLASH_DATE = /[0-9]+(?:\/[0-9]+)+/g;
 /** A date stated as the day itself, after `on`, a colon or nothing. */
@@ -370,6 +382,66 @@ function period(lines: readonly string[], timeZone: string, now: number): Period
   return { ...base, startsAt: publishedAt ?? 0 };
 }
 
+/** A date without a time starts its day, or lasts through it as an end. */
+function labelledInstant(value: string, isEnd: boolean, timeZone: string): number | undefined {
+  const match = LABELLED_DATE.exec(value);
+  if (!match) return undefined;
+  const [, name, day, year, slashMonth, slashDay, slashYear, hour, minute, half] = match;
+  const month = name ? MONTHS.indexOf(name.slice(0, 3).toLowerCase()) + 1 : Number(slashMonth);
+  const date = [year ?? slashYear!, month, day ?? slashDay!] as const;
+  const start = local(date[0], date[1], date[2], timeZone);
+  if (start === undefined) return undefined;
+  if (hour === undefined)
+    return isEnd
+      ? midnight(Date.UTC(Number(date[0]), month - 1, Number(date[2])) + DAY, timeZone)
+      : start;
+  if (Number(hour) < 1 || Number(hour) > 12) return undefined;
+  const afternoon = half!.toLowerCase() === "p" ? 12 : 0;
+  return local(date[0], date[1], date[2], timeZone, (Number(hour) % 12) + afternoon, minute);
+}
+
+/**
+ * The period the labelled lines state. A missing, repeated, reversed or unreadable date leaves
+ * that bound open, so a notice only ends when it says so.
+ */
+function labelledPeriod(lines: readonly string[], timeZone: string): Period {
+  const read = (label: RegExp, isEnd: boolean) => {
+    const [line, ...others] = lines.filter((entry) => label.test(entry));
+    if (line === undefined || others.length) return undefined;
+    return labelledInstant(line.replace(label, "").trim(), isEnd, timeZone);
+  };
+  const startsAt = read(START_DATE, false) ?? 0;
+  const endsAt = lines.some((line) => OPEN_ENDED.test(line)) ? undefined : read(END_DATE, true);
+  if (endsAt === undefined) return { startsAt };
+  return endsAt > startsAt ? { startsAt, endsAt } : { startsAt: 0 };
+}
+
+/** The routes named on the lines above `Start Date:`, such as `4 Wells/Ludwig & 4 Parkview`. */
+function headerRoutes(
+  lines: readonly string[],
+  title: string,
+  routeNames: Readonly<Record<string, readonly string[]>>,
+): string[] {
+  const start = lines.findIndex((line) => START_DATE.test(line));
+  const labels = lines
+    .slice(0, Math.max(0, start))
+    .filter((line) => line !== title && !POSTED_LINE.test(line))
+    .flatMap((line) =>
+      line
+        .replace(/\([^()]*\)/g, " ")
+        .replace(/#/g, " ")
+        .split(/&|,| and /i),
+    )
+    .map((label) =>
+      label
+        .replace(/ ?\/ ?/g, "/")
+        .replace(/\s+/g, " ")
+        .trim(),
+    )
+    .filter(Boolean);
+  return labels.length ? routesOfLabels(labels, routeNames) : [];
+}
+
 /**
  * The one day a notice is about: its title names the day it expires, and
  * nothing in it names another time. Any doubt leaves the notice open.
@@ -498,7 +570,9 @@ export function decodeNoticeBlocks(
       : [];
     const wording = bodyLines.length ? bodyLines : lines;
     const listed = isListed ? linePeriod(lines[0] ?? "", timeZone) : undefined;
-    const times: Period = listed ?? period(lines, timeZone, now);
+    const times: Period =
+      listed ??
+      (blocks.labelledDates ? labelledPeriod(lines, timeZone) : period(lines, timeZone, now));
     if (posted !== undefined) {
       if (times.startsAt === (times.publishedAt ?? 0)) times.startsAt = posted;
       times.publishedAt = posted;
@@ -508,7 +582,11 @@ export function decodeNoticeBlocks(
       times.startsAt = from;
       times.endsAt = until;
     }
-    const isOpen = () => times.startsAt === (times.publishedAt ?? 0) && times.endsAt === undefined;
+    // Labelled dates are the only ones such a page's notices are timed by.
+    const isOpen = () =>
+      !blocks.labelledDates &&
+      times.startsAt === (times.publishedAt ?? 0) &&
+      times.endsAt === undefined;
     if (isOpen()) {
       const unpublished = lines.filter((line) => !PUBLISHED.test(line));
       const days = captionedDays(title, unpublished, now, timeZone);
@@ -517,7 +595,7 @@ export function decodeNoticeBlocks(
       if (startsAt !== undefined && endsAt !== undefined && endsAt > startsAt)
         Object.assign(times, { startsAt, endsAt });
     }
-    if (times.startsAt === 0 && times.endsAt === undefined)
+    if (!blocks.labelledDates && times.startsAt === 0 && times.endsAt === undefined)
       Object.assign(times, singleDay(title, lines, timeZone));
     // An `Effective` day only starts a notice. One that says when service resumes also ends.
     if (
@@ -546,8 +624,9 @@ export function decodeNoticeBlocks(
       times.publishedAt !== undefined &&
       now - times.publishedAt > blocks.archiveAfterMinutes * 60_000;
     const published = labels.filter((label) => !isBlank(label)).map(plain);
-    const routeIds =
-      blocks.titleRoutes && !published.length
+    const routeIds = blocks.routeLine
+      ? headerRoutes(lines, title, routeNames)
+      : blocks.titleRoutes && !published.length
         ? namedRoutes(title, wording.join("\n"), routeNames)
         : scope(published, routeNames);
     const isUnrouted = blocks.titleRoutes && !routeIds.length;
