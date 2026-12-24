@@ -60,6 +60,19 @@ function readLoneCalls(bytes: Uint8Array, stopIds: ReadonlySet<string> | undefin
   return calls;
 }
 
+/** Reads a time as GTFS seconds, counted from whichever service day puts it nearest a reference. */
+export function serviceDaySeconds(time: number, timeZone: string): (reference: number) => number {
+  const localDay = new Intl.DateTimeFormat("en-CA", { timeZone });
+  // A trip past midnight still belongs to the service day before.
+  const [today, yesterday] = [0, DAY_MS].map((back) => {
+    // GTFS counts from twelve hours before noon, which is not midnight when clocks change.
+    const noon = parseWallClock(`${localDay.format(time - back)} 12:00:00`, timeZone);
+    return (time - noon + DAY_MS / 2) / 1000;
+  });
+  return (reference) =>
+    Math.abs(today! - reference) <= Math.abs(yesterday! - reference) ? today! : yesterday!;
+}
+
 /** The trip that leaves from the call's stop around its time, or none when the call is an arrival. */
 function departingRun(
   call: LoneCall,
@@ -68,15 +81,7 @@ function departingRun(
 ): BlockRun | undefined {
   // Away from the trip's own last stop, the vehicle can only be waiting to start its next one.
   if (next?.firstStopId === call.stopId && call.stopId !== lastStopId) return next;
-  const localDay = new Intl.DateTimeFormat("en-CA", { timeZone });
-  // A trip past midnight still belongs to the service day before.
-  const [today, yesterday] = [0, DAY_MS].map((back) => {
-    // GTFS counts from twelve hours before noon, which is not midnight when clocks change.
-    const noon = parseWallClock(`${localDay.format(call.time - back)} 12:00:00`, timeZone);
-    return (call.time - noon + DAY_MS / 2) / 1000;
-  });
-  const distance = (seconds: number) => Math.abs(seconds - own.startSeconds);
-  const seconds = distance(today!) <= distance(yesterday!) ? today! : yesterday!;
+  const seconds = serviceDaySeconds(call.time, timeZone)(own.startSeconds);
   const leaves = (run: BlockRun) =>
     run.firstStopId === call.stopId && seconds >= run.startSeconds - MAX_EARLY_SECONDS;
   if (next && leaves(next)) return next;

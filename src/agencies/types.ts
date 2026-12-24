@@ -1994,7 +1994,15 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      * Opt-in; reseed after declaring it.
      */
     loneCallJoin: Schema.optional(
-      Schema.Struct({ by: Schema.Literal("block"), timeZone: TimeZoneSchema }),
+      Schema.Struct({
+        by: Schema.Literal("block"),
+        timeZone: TimeZoneSchema,
+        /**
+         * Station boards also list the block's next departures while the vehicle is still on an
+         * earlier trip, marked as timetable times. Needs a `vehicle_positions` feed.
+         */
+        listsNextDepartures: Schema.optional(Schema.Literal(true)),
+      }),
     ),
     /**
      * With `drop`, a trip outside the published schedule dates needs a tracked vehicle, a
