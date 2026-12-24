@@ -319,7 +319,21 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
   const collapsedDirections = createMemo(() => {
     if (isExpanded()) return null;
     const dirs = props.arrival?.directions?.filter((d) => d.arrivals.length > 0) ?? [];
-    return dirs.length > 0 ? dirs : null;
+    if (dirs.length === 0) return null;
+    const rows = dirs.map((dir) => ({
+      label: collapsedDirectionLabel(
+        dir,
+        presentDirectionLabel(dir, props.arrival?.directions ?? [], t),
+      ),
+      times: dir.arrivals,
+    }));
+    // Nothing else tells rows of one label apart, so they take their places soonest first.
+    return rows.map(({ label }, index) => {
+      const place = rows.slice(0, index).filter((row) => row.label === label).length;
+      return rows.filter((row) => row.label === label).sort((a, b) => a.times[0]! - b.times[0]!)[
+        place
+      ]!;
+    });
   });
 
   // Per-direction options use the same domain helper as RouteControls and the
@@ -494,7 +508,7 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
                 role="status"
                 aria-label={t("{{line}} advisory, {{severity}} severity", {
                   line: t(chipPresentation()!.label),
-                  severity: chipPresentation()!.severity,
+                  severity: t(chipPresentation()!.severity === "severe" ? "Severe" : "Degraded"),
                 })}
                 class={cn(
                   "inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-bold",
@@ -573,15 +587,7 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
       <div class="flex flex-col gap-1.5">
         <Show when={collapsedDirections()}>
           <For each={collapsedDirections() ?? []}>
-            {(dir) => (
-              <DirectionArrivalsRow
-                label={collapsedDirectionLabel(
-                  dir,
-                  presentDirectionLabel(dir, props.arrival?.directions ?? [], t),
-                )}
-                times={dir.arrivals}
-              />
-            )}
+            {(row) => <DirectionArrivalsRow label={row.label} times={row.times} />}
           </For>
         </Show>
         <Show when={!collapsedDirections()}>

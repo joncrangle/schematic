@@ -77,6 +77,32 @@ export const LOCALE_MESSAGES = {
       },
     },
   },
+  "es-US": {
+    notifications: {
+      active: {
+        lineTarget: "Línea {id}",
+        genericTarget: "Transporte",
+        title: "🚨 {target}: {alert}",
+        fallbackTitle: "Alerta de transporte",
+        fallbackBody: "Alerta del servicio de transporte",
+      },
+      recovery: {
+        lineTarget: "Línea {id}",
+        routeTarget: "Ruta {id}",
+        genericTarget: "Servicio de transporte",
+        title: "✅ Servicio restablecido: {target}",
+        body: "{target}: se restableció el servicio normal.",
+        qualifiedTitle: "⚠️ Actualización del servicio: {target}",
+        delaysRemainBody:
+          "{target}: la interrupción grave terminó, pero es posible que continúen los retrasos.",
+        closureOverTitle: "ℹ️ Cierre terminado: {target}",
+        closureOverBody:
+          "El cierre del {date} terminó. Consulte el horario para conocer el próximo servicio: {target}.",
+        closureOverGenericBody:
+          "El cierre del {date} terminó. Consulte el horario para conocer el próximo servicio.",
+      },
+    },
+  },
 } satisfies Record<UiLocale, LocaleMessages>;
 
 export function getLocaleMessages(locale: UiLocale): LocaleMessages {

@@ -14,7 +14,7 @@ Add metadata to `SUPPORTED_UI_LOCALES` in
 language, the language's own name, and document direction. For example:
 
 ```ts
-{ tag: "es-MX", language: "es", nativeName: "Español", direction: "ltr" }
+{ tag: "pt-BR", language: "pt", nativeName: "Português", direction: "ltr" }
 ```
 
 The language picker and validation derive from this registry. Saved preferences

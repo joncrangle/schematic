@@ -5,6 +5,7 @@
 export const SUPPORTED_UI_LOCALES = [
   { tag: "en-CA", language: "en", nativeName: "English", direction: "ltr" },
   { tag: "fr-CA", language: "fr", nativeName: "Français", direction: "ltr" },
+  { tag: "es-US", language: "es", nativeName: "Español", direction: "ltr" },
 ] as const;
 
 export type UiLocale = (typeof SUPPORTED_UI_LOCALES)[number]["tag"];
