@@ -4130,8 +4130,8 @@
       "tripBuckets": 4
     },
     "santa-clarita-transit": {
-      "sourceHash": "9dfc3148f77a88fbc24dc190de603616e96e3cd87400f49c709d74e761d28184",
-      "generation": "ab650337cde5ef4d41e5641304507b8ca58b64094cb4d1cc08f78829ee37df3c",
+      "sourceHash": "e68144f120445b0b2883d63dbcab9dcdbe0463ebabd83c67571da1c55be8c0b4",
+      "generation": "749cdcaea9c7622cfba07f0650704a99c4edf31817ede0f44da94632dedd3d9d",
       "trips": {
         "0": {
           "hash": "715973e2683fd300105395d1ce036cb9ec4a24d2c726c7c3b5857780b713be1b",
@@ -5592,45 +5592,6 @@
         }
       },
       "tripBuckets": 2
-    },
-    "wmata-rail": {
-      "sourceHash": "a227bab0e2c069735d39832d56fc081b57b6dbea33b28f7e48f218e067453c03",
-      "generation": "e92aafb76d98963e883e93b2153ac79a881f18a948d5ca66a352bfc6b7b37317",
-      "trips": {
-        "0": {
-          "hash": "f5e955945fbb6c79e1b031cfbc9b35efbb3e2705d316195a33320dbafbb91373",
-          "bytes": 36370
-        },
-        "1": {
-          "hash": "063cc9e73419ca9f3de0e69646173952b5d26d606a53c93d3fd67f191306ba5d",
-          "bytes": 36455
-        },
-        "2": {
-          "hash": "44858f65ee3ed052f16ab7c2e00598f011a09a8491ebab6acf8defcb51caad14",
-          "bytes": 36370
-        },
-        "3": {
-          "hash": "3389625ac9d0879b6804a26398a807e565d89dba8936ce3edf4bfc3c104db51e",
-          "bytes": 36132
-        },
-        "4": {
-          "hash": "a93f26b170c642def35e9802d5088271573d57b0ce8fc915962cc3187cffd033",
-          "bytes": 36302
-        },
-        "5": {
-          "hash": "0287afbcfd822d4b19a21a4432b2dacd728eca1e92e432dd515ee9726e7a2b21",
-          "bytes": 35860
-        },
-        "6": {
-          "hash": "207c9e3ed61e840e4e5426cd6a21177bbdfa2132734708762c3bf6251ba2ec7b",
-          "bytes": 35979
-        },
-        "7": {
-          "hash": "5d67086dcb45918b08c4419cc8597c3b315197903e7df3e5513fccd9eeb2000f",
-          "bytes": 36200
-        }
-      },
-      "tripBuckets": 8
     },
     "wmata-rail": {
       "sourceHash": "a227bab0e2c069735d39832d56fc081b57b6dbea33b28f7e48f218e067453c03",
