@@ -72,6 +72,21 @@ export function riderRouteName(
   );
 }
 
+/**
+ * The name push text gives a route. Seeded names stand in only where the manifest
+ * would leave the ID, so no other wording changes.
+ */
+export function pushRouteName(
+  routeId: string,
+  naming?: RouteNaming,
+  seeded?: SeededShortName,
+): string {
+  const named = riderRouteName(routeId, naming);
+  return named === normalizeRouteId(routeId, naming?.alertInterpretation?.routeIdNormalization)
+    ? stationBadgeName(named, naming, seeded)
+    : named;
+}
+
 /** The station's public name, or undefined when all the alert holds is a feed stop ID. */
 export function riderStationName(station: AgencyStationReference | undefined): string | undefined {
   return station?.unresolvedStopId ? undefined : station?.stationName;
