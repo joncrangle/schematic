@@ -2372,6 +2372,17 @@
       },
       "tripBuckets": 1
     },
+    "madera-county-connection": {
+      "sourceHash": "51b8db3e71d1a719c753f57216058b6a81bdf46b70ad7528539b485801358761",
+      "generation": "9cd56944373e6eee83dabcd1980c9a6a51dfc89947364681a5d074146af2ec15",
+      "trips": {
+        "0": {
+          "hash": "f60193f115be99e6c4fa2bb26bfb1005b6ba8184a6e5bcc426682aa26c966094",
+          "bytes": 2804
+        }
+      },
+      "tripBuckets": 1
+    },
     "madison-county-transit": {
       "sourceHash": "6f43f576a8f5a4526622df0c49f83480fcf215ae3e5126231773351c9460f661",
       "generation": "2940ae73306709c6bc745b04d7b4009ef7333211155b41573cd0853477a270a4",
