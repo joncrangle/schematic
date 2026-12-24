@@ -157,6 +157,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "there will be no Island Transit bus service, and our offices will be closed on Christmas Day, Friday, December 25.",
+        "url": "https://www.islandtransit.org/Rider-Alert-Simplify-Transit"
+      }
+    ],
     "lineIds": ["9404", "7918", "7922", "7923", "7919", "7913", "7915", "7916"],
     "rules": [
       {
