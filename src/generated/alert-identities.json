@@ -1054,6 +1054,14 @@
       },
       "tripBuckets": 4
     },
+    "cu-transit": {
+      "sourceHash": "7a73cf80d01deaff28435ffbd204dbedbc55f11b74649e4df24541de478f3f59",
+      "generation": "e4d9611377a7502df15a8167d0bd7840ad8144422a35146c56b93cc1e35622a7",
+      "scope": {
+        "hash": "bffd3a93c978000e58dd42a323ce944b9734c23ca3a0c794906ce5952c6cc09f",
+        "bytes": 9777
+      }
+    },
     "culver-citybus": {
       "sourceHash": "130ae0ac7d4b15fe4d57a33c232289cb40fb55cf158be616427cfd5efac66081",
       "generation": "a7ad3144e61014f8a810f556f70ab9df758da5ccb7fa80b86d4a4883caeed02a",
