@@ -2133,6 +2133,12 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     skippedOriginIsPlaceholder: Schema.optional(Schema.Literal(true)),
     /**
+     * For a feed whose NO_DATA calls are those the operator's own tracker calls delayed: a trip
+     * that names its vehicle lists them as "Delayed", without a time. Opt-in, since elsewhere
+     * NO_DATA marks a stop already passed, a cancelled trip or a bus nobody tracks.
+     */
+    noDataIsDelayed: Schema.optional(Schema.Literal(true)),
+    /**
      * For a feed whose trip IDs come from another export than the static feed: names each
      * trip's static counterpart by route, stop order and time, and ignores ID matches. Opt-in.
      */
@@ -3326,6 +3332,7 @@ export const GenericArrivalPredictionSchema = Schema.Struct({
     Schema.Literal("NO_DATA"),
   ]),
   isRealtime: Schema.Boolean,
+  isDelayed: Schema.optional(Schema.Boolean),
   /**
    * Destination display from the stop update (`stop_headsign`): the terminal
    * the trip is travelling to. Absent when the feed omits it. Optional and

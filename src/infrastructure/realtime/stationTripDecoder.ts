@@ -1,4 +1,5 @@
 import {
+  delayedCall,
   readLiveStopUpdate,
   liveStopPrediction,
   placeholderOrigin,
@@ -202,7 +203,8 @@ function decodeTripUpdate(
     if (calls) onUnrouted?.(normalizedTripId);
     return;
   }
-  if (!descriptor || (!placed && isScheduleOnlyTrip(stopUpdates, descriptor, options))) return;
+  if (!descriptor) return;
+  const isScheduleOnly = !placed && isScheduleOnlyTrip(stopUpdates, descriptor, options);
 
   const complete = completeTripPattern(stopUpdates, normalizedRouteId, options);
   const resolvedDirectionId = placed?.directionId ?? directionId ?? complete?.directionId ?? 0;
@@ -226,8 +228,13 @@ function decodeTripUpdate(
 
   for (const [index, stop] of stopUpdates.entries()) {
     const prediction =
-      liveStopPrediction(stop, descriptor, options) ??
-      (index === 0 ? placeholderOriginPrediction(stopUpdates, descriptor, options) : undefined);
+      delayedCall(stop, index, vehicleId, options) ??
+      (isScheduleOnly
+        ? undefined
+        : (liveStopPrediction(stop, descriptor, options) ??
+          (index === 0
+            ? placeholderOriginPrediction(stopUpdates, descriptor, options)
+            : undefined)));
     if (
       !prediction ||
       (relevantStopIds && (!prediction.stopId || !relevantStopIds.has(prediction.stopId)))

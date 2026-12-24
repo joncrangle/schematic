@@ -604,6 +604,7 @@ export const en = {
   Cancelled: "Cancelled",
   "(due out {{time}})": "(due out {{time}})",
   "Dashed times are scheduled, not tracked.": "Dashed times are scheduled, not tracked.",
+  Delayed: "Delayed",
   Scheduled: "Scheduled",
   "Live departures unavailable": "Live departures unavailable",
   "No live predictions available": "No live predictions available",

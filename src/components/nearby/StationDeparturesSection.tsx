@@ -158,6 +158,7 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
                         times={row.times}
                         timetabledTimes={row.timetabledTimes}
                         sailing={row.sailing}
+                        hasDelayed={row.hasDelayed}
                         lineId={
                           showGroupHeader() &&
                           !row.routeNumber &&

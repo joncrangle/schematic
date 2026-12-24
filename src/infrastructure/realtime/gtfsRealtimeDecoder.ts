@@ -1,6 +1,7 @@
 import { admitsAlertSelector } from "./alertSelectorScope";
 import {
   readLiveStopUpdate,
+  delayedCall,
   liveStopPrediction,
   placeholderOriginPrediction,
   isScheduleOnlyTrip,
@@ -417,15 +418,17 @@ function decodeTripUpdate(
   const complete = completeTripPattern(stopUpdates, normalizedRouteId, options);
   const resolvedDirectionId = directionId ?? complete?.directionId ?? 0;
 
-  const shown =
-    tripDescriptor && !isScheduleOnlyTrip(stopUpdates, tripDescriptor, options) ? stopUpdates : [];
-  for (const [index, su] of shown.entries()) {
+  const isShown =
+    tripDescriptor !== undefined && !isScheduleOnlyTrip(stopUpdates, tripDescriptor, options);
+  for (const [index, su] of stopUpdates.entries()) {
     const prediction =
-      tripDescriptor &&
-      (liveStopPrediction(su, tripDescriptor, options) ??
-        (index === 0
-          ? placeholderOriginPrediction(stopUpdates, tripDescriptor, options)
-          : undefined));
+      delayedCall(su, index, normalizedVehicleId, options) ??
+      (tripDescriptor && isShown
+        ? (liveStopPrediction(su, tripDescriptor, options) ??
+          (index === 0
+            ? placeholderOriginPrediction(stopUpdates, tripDescriptor, options)
+            : undefined))
+        : undefined);
     if (
       prediction &&
       (!options.stopIds || (prediction.stopId && options.stopIds.has(prediction.stopId)))

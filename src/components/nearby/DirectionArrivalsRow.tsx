@@ -13,6 +13,8 @@ export interface DirectionArrivalsRowProps {
   readonly times: readonly number[];
   /** Those of `times` that come from the timetable, not a tracked vehicle. */
   readonly timetabledTimes?: readonly number[];
+  /** A tracked vehicle is also coming that its operator gives no time for. */
+  readonly hasDelayed?: boolean;
   readonly lineId?: string;
   readonly routeNumber?: string;
   readonly agencyId?: string;
@@ -107,6 +109,9 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
             );
           }}
         </For>
+        <Show when={props.hasDelayed}>
+          <DelayedChip />
+        </Show>
       </div>
     </div>
   );
@@ -133,6 +138,16 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
         </div>
       )}
     </Show>
+  );
+}
+
+/** Stands in for the time of a tracked vehicle its operator calls delayed. */
+export function DelayedChip() {
+  const { t } = useI18n();
+  return (
+    <span class="rounded-lg border border-warning/30 bg-warning/6 px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-warning-400">
+      {t("Delayed")}
+    </span>
   );
 }
 

@@ -77,6 +77,20 @@ describe("StationDeparturesSection", () => {
     expect(screen.queryByText("Dashed times are scheduled, not tracked.")).toBeNull();
   });
 
+  it("lists a row whose only bus is delayed without a time", () => {
+    render(() => (
+      <UserPreferencesProvider storage={createMemoryPreferencesStorage()}>
+        <StationArrivalCard
+          station={{
+            ...emptyCard(),
+            arrivals: [{ directionId: 0, label: "North", times: [], hasDelayed: true }],
+          }}
+        />
+      </UserPreferencesProvider>
+    ));
+    expect(screen.getByTestId("arrival-times").textContent).toBe("Delayed");
+  });
+
   it("keeps an expanded nearby train card restricted to its lines when the station response includes buses", async () => {
     stubFetch([
       {

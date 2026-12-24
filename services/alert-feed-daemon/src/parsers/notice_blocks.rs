@@ -50,6 +50,14 @@ static POSTED_LINE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^date:")
 static PARENTHESES: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\([^()]*\)").unwrap());
 static LABEL_SPLIT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)&|,| and ").unwrap());
 static SLASH: LazyLock<Regex> = LazyLock::new(|| Regex::new(r" ?/ ?").unwrap());
+static NUMBERED_STOP_CLOSED: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i-u)^(?:bus )?stop #?([0-9]+) (?:is )?(?:temporarily |permanently )?closed\.?$")
+        .unwrap()
+});
+/// The numbered stop's own place, or the closed street it stands on. Anything else may be wider.
+static STOP_CLOSED_LINE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^(?:(?:(?:North|South|East|West|In|Out)bound )?[Ss]top (?:on|at) (?:[A-Z0-9][A-Za-z0-9'’-]*\.? (?:(?:and|at|&) )?){1,8}|(?:[A-Z0-9][A-Za-z0-9'’-]*\.? ){1,4}(?:St|Street|Ave?|Avenue|Rd|Road|Dr|Drive|Blvd|Boulevard|Ln|Lane|Ct|Court|Pl|Place|Pkwy|Parkway|Hwy|Highway)\.? )is (?:temporarily |permanently )?closed(?: (?:due to|for) (?:(?:road|street|utility|sidewalk|water main) )?(?:construction|repairs?|maintenance|work))?\.?$").unwrap()
+});
 static EFFECTIVE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)^Effective:?\s+([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})$").unwrap()
 });
@@ -794,6 +802,15 @@ fn listed_routes<'a>(
         .collect()
 }
 
+/// The public number of the one stop a notice closes, if every line says that and no more.
+fn closed_stop(title: &str, lines: &[&str]) -> Option<String> {
+    let code = NUMBERED_STOP_CLOSED.captures(title)?[1].to_owned();
+    lines
+        .iter()
+        .all(|line| *line == title || STOP_CLOSED_LINE.is_match(line))
+        .then_some(code)
+}
+
 /// The one day a notice is about: its title names the day it expires, and
 /// nothing in it names another time. Any doubt leaves the notice open.
 fn single_day(title: &str, lines: &[&str], zone: Zone) -> Option<(i64, i64)> {
@@ -1189,6 +1206,12 @@ pub fn decode(
         } else {
             ""
         };
+        // A label or route the page states beside the stop keeps the notice as wide as it was.
+        let code = if labels.is_empty() && routes.is_empty() {
+            closed_stop(&title, &lines)
+        } else {
+            None
+        };
         let mut alert = json!({
             "id": id,
             "title": title,
@@ -1196,9 +1219,14 @@ pub fn decode(
             "effect": "UNKNOWN_EFFECT",
             "category": format!("{CATEGORY}{suffix}"),
             "routes": routes,
-            "stopScoped": false,
+            "stopScoped": code.is_some(),
             "start_time": rfc3339(times.starts_at),
         });
+        if let Some(code) = code {
+            let stop = format!("Stop {code}");
+            alert["stops"] = json!([stop]);
+            alert["targets"] = json!([{ "stopId": stop, "stopCode": code }]);
+        }
         if let Some(end) = times.ends_at {
             alert["expires_at"] = json!(rfc3339(end));
         }
@@ -1295,9 +1323,13 @@ mod tests {
                         "effect": shared["effect"],
                         "category": notice.get("category").unwrap_or(&shared["category"]),
                         "routes": notice.get("routeIds").unwrap_or(&shared["routeIds"]),
-                        "stopScoped": shared["stopScoped"],
+                        "stopScoped": notice.get("stopScoped").unwrap_or(&shared["stopScoped"]),
                         "start_time": super::rfc3339(notice.get("startsAt").unwrap_or(&shared["startsAt"]).as_i64().unwrap()),
                     });
+                    if let Some(stops) = notice.get("affectedStations") {
+                        alert["stops"] = stops.clone();
+                        alert["targets"] = notice["targets"].clone();
+                    }
                     if let Some(end) = notice.get("endsAt") {
                         alert["expires_at"] = json!(super::rfc3339(end.as_i64().unwrap()));
                     }

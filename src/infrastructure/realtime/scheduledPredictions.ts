@@ -18,6 +18,8 @@ export interface PredictionIdentityOptions {
   readonly stopSequenceZero?: "published";
   /** Present only for a feed whose unstarted trips mark a first call SKIPPED as a placeholder. */
   readonly skippedOriginIsPlaceholder?: true;
+  /** Present only for a feed whose NO_DATA calls are a held-up vehicle's. */
+  readonly noDataIsDelayed?: true;
   /** Newest stop sequence of each vehicle on a trip; unset where the vehicle states none. */
   readonly vehicleStopSequences?: ReadonlyMap<string, number | undefined>;
   readonly stopLocations?: ReadonlyMap<
@@ -339,6 +341,26 @@ export function placeholderOriginPrediction(
     ...statedZeroOrigin(origin, options),
   };
 }
+/**
+ * A call the operator lists as delayed, with no time to give. It carries when the feed was read,
+ * a millisecond apart along the trip, so it sorts and expires without passing for a prediction.
+ */
+export function delayedCall(
+  stop: ReturnType<typeof readLiveStopUpdate>,
+  index: number,
+  vehicleId: string | undefined,
+  { noDataIsDelayed, readAt }: PredictionIdentityOptions,
+) {
+  // Without a named vehicle, NO_DATA only says that nothing tracks the trip.
+  if (!noDataIsDelayed || readAt === undefined || !vehicleId) return undefined;
+  if (stop.relationship !== "NO_DATA" || absoluteEvent(stop)) return undefined;
+  return {
+    predictedTime: readAt + index,
+    delaySeconds: 0,
+    stopId: stop.stopId,
+    isDelayed: true as const,
+  };
+}
 export function liveStopPrediction(
   stop: ReturnType<typeof readLiveStopUpdate>,
   trip: ReturnType<typeof decodeTripDescriptor>,
@@ -510,6 +532,7 @@ export function prepareScheduledPredictions(
       loneCallJoin: options.loneCallJoin,
       stopSequenceZero: options.stopSequenceZero,
       skippedOriginIsPlaceholder: options.skippedOriginIsPlaceholder,
+      noDataIsDelayed: options.noDataIsDelayed,
       vehicleStopSequences: options.vehicleStopSequences,
       stopLocations: options.stopLocations,
       routeInterpretation: options.routeInterpretation,

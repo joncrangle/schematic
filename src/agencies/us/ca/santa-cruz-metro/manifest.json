@@ -92,6 +92,7 @@
       {
         "kind": "trip_updates",
         "url": "https://rt.scmetro.org/gtfsrt/trips",
+        "noDataIsDelayed": true,
         "format": "protobuf",
         "pollIntervalSeconds": 15
       }

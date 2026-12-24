@@ -178,6 +178,7 @@
       {
         "kind": "trip_updates",
         "url": "http://68.71.24.110/gtfsrt/trips",
+        "noDataIsDelayed": true,
         "format": "protobuf",
         "pollIntervalSeconds": 30
       }

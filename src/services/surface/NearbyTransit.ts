@@ -22,7 +22,7 @@ import {
   type VehicleFeedFreshness,
   inferRouteType,
 } from "~/domain/surface/types";
-import type { SurfaceStop } from "~/domain/surface/types";
+import { isServed, type SurfaceStop } from "~/domain/surface/types";
 import { SurfaceDataStore, type RouteTripFacts } from "~/infrastructure/storage/SurfaceDataStore";
 import { clampProximityRadius, WALKING_METERS_PER_MINUTE } from "~/domain/proximity";
 import { getAgencyById } from "~/agencies";
@@ -469,6 +469,8 @@ export const STOP_ARRIVALS_CONCURRENCY = "unbounded" as const;
 export const MAX_STOPS_PER_ROUTE = 3;
 export const ARRIVALS_PER_DIRECTION = 3;
 export const PREDICTION_FRESHNESS_WINDOW_MS = 60_000;
+/** How long a kept read may still call a vehicle delayed, as long as station boards keep one. */
+const DELAYED_CALL_MAX_AGE_MS = 5 * 60_000;
 
 const DIRECTION_IDS = [0, 1] as const;
 
@@ -568,8 +570,8 @@ function destinationArrivals(
   // A route named for a place opens the sign of that place, so only a number is dropped.
   const number = /\d/u.test(routeShortName) ? routeShortName : undefined;
   const own = keyOf(directionDestination);
-  const rows = new Map<string, { destination: string; arrivals: number[] }>();
-  for (const { headsign, predictedTime } of departures) {
+  const rows = new Map<string, { destination: string; arrivals: number[]; hasDelayed?: true }>();
+  for (const { headsign, predictedTime, isDelayed } of departures) {
     const sign = headsign?.trim() ?? "";
     const signed =
       sign && !isTripLabel(sign, [routeShortName])
@@ -578,7 +580,8 @@ function destinationArrivals(
         : "";
     const destination = !signed || keyOf(signed) === own ? directionDestination : signed;
     const row = rows.get(keyOf(destination)) ?? { destination, arrivals: [] };
-    row.arrivals.push(predictedTime);
+    if (isDelayed) row.hasDelayed = true;
+    else row.arrivals.push(predictedTime);
     rows.set(keyOf(destination), row);
   }
   if (rows.size > 1) return [...rows.values()];
@@ -836,7 +839,9 @@ export const NearbyTransitLive = Layer.effect(
           realtimeSnapshotPartial;
 
         const isStillDue = (prediction: ArrivalPrediction, stop: SurfaceStop): boolean =>
-          prediction.predictedTime >= now - PREDICTION_FRESHNESS_WINDOW_MS ||
+          prediction.predictedTime >=
+            now -
+              (prediction.isDelayed ? DELAYED_CALL_MAX_AGE_MS : PREDICTION_FRESHNESS_WINDOW_MS) ||
           awaitsDeparture(prediction, stop, now);
         const isBoardablePrediction = (
           prediction: ArrivalPrediction,
@@ -1181,8 +1186,12 @@ export const NearbyTransitLive = Layer.effect(
                 const boardable = directionPredictions.filter((p) => !terminating.has(p));
                 const endsHere =
                   directionPredictions.length > 0 ? boardable.length === 0 : topologyEndsHere;
-                const shown = boardable.slice(0, ARRIVALS_PER_DIRECTION);
-                const routePredictions = shown.map((p) => p.predictedTime);
+                const timed = boardable
+                  .filter((p) => !p.isDelayed)
+                  .slice(0, ARRIVALS_PER_DIRECTION);
+                const shown = [...timed, ...boardable.filter((p) => p.isDelayed)];
+                const routePredictions = timed.map((p) => p.predictedTime);
+                const hasDelayed = shown.length > timed.length;
 
                 const liveConfig = liveConfigByDir.get(directionId);
                 // A live headsign outranks the compass word, but only from this
@@ -1218,9 +1227,9 @@ export const NearbyTransitLive = Layer.effect(
 
                 const shouldReplace =
                   !existing ||
-                  (routePredictions.length > 0 && existing.arrivals.length === 0) ||
+                  (shown.length > 0 && !isServed(existing)) ||
                   (item.distanceMeters < existing.distanceMeters &&
-                    (routePredictions.length > 0 || existing.arrivals.length === 0));
+                    (shown.length > 0 || !isServed(existing)));
 
                 if (shouldReplace) {
                   const previous = directionMap.get(directionId);
@@ -1244,6 +1253,7 @@ export const NearbyTransitLive = Layer.effect(
                     distanceMeters: item.distanceMeters,
                     walkingMinutes: item.walkingMinutes,
                     arrivals: routePredictions,
+                    ...(hasDelayed ? { hasDelayed: true as const } : {}),
                     ...(destinations ? { destinations } : {}),
                   });
                   if (endsHere) {
@@ -1259,7 +1269,8 @@ export const NearbyTransitLive = Layer.effect(
               const isTerminatingAtAnchoredStop = dirInfo
                 ? terminatingDirectionKeys.has(`${directionId}:${dirInfo.stopId}`)
                 : false;
-              if (dirInfo && dirInfo.arrivals.length === 0 && !isTerminatingAtAnchoredStop) {
+              // An ETA worked out from a held-up vehicle's position would contradict its operator.
+              if (dirInfo && !isServed(dirInfo) && !isTerminatingAtAnchoredStop) {
                 const detailsOpt = liveConfigByDirectionId.get(directionId);
                 if (detailsOpt && detailsOpt.stops.length > 0) {
                   const vehicleExit = yield* Effect.exit(
@@ -1322,11 +1333,11 @@ export const NearbyTransitLive = Layer.effect(
             // the stop where it ends, so its direction stays.
             const visibleDirs = dirs.filter(
               (direction) =>
-                direction.arrivals.length > 0 ||
+                isServed(direction) ||
                 direction.generatedLabel === "loop" ||
                 !terminatingDirectionKeys.has(`${direction.directionId}:${direction.stopId}`),
             );
-            const withArrivals = visibleDirs.filter((d) => d.arrivals.length > 0);
+            const withArrivals = visibleDirs.filter(isServed);
             const primary =
               withArrivals.length > 0
                 ? withArrivals.sort((a, b) => a.distanceMeters - b.distanceMeters)[0]

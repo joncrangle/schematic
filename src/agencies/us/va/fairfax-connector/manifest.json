@@ -138,6 +138,7 @@
       {
         "kind": "trip_updates",
         "url": "https://www.fairfaxcounty.gov/gtfsrt/trips",
+        "noDataIsDelayed": true,
         "format": "protobuf",
         "scheduleOnlyPredictions": "drop",
         "unstartedTrips": "named-vehicle",

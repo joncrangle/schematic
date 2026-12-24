@@ -15,6 +15,7 @@ import {
   type UiLocale,
 } from "~/domain/locale";
 import { formatLocaleMessage, getLocaleMessages } from "~/domain/localeMessages";
+import { pushAgencyName, type PushAgency } from "~/domain/notifications/pushAgency";
 import { anyRunsOn, closedDayName, closureEnd, dayAfter } from "~/domain/alerts/closureEnd";
 import { isPartId } from "~/domain/alerts/datedSentences";
 import {
@@ -233,6 +234,8 @@ export interface EvaluationOptions {
   readonly routeIdNormalization?: RouteIdNormalization;
   /** Rider-facing route labels, resolved as the service sheet resolves them. */
   readonly routeNaming?: RouteNaming;
+  /** Names agencies in push text only; it never throws, and an unknown one goes unnamed. */
+  readonly agencyNaming?: (agencyId: string) => PushAgency | undefined;
   /** The map's line names by ID; a drawn name is the whole push target. */
   readonly drawnLineNames?: ReadonlyMap<string, string>;
   /** Places stations on lines and routes. Without it, every followed station counts. */
@@ -2269,6 +2272,22 @@ export function createLiveAlertEvaluatorService(
               recipientLoop: for (const sub of orderedSubscriptions) {
                 const subscriptionLocale = normalizeLocale(sub.locale, DEFAULT_UI_LOCALE);
                 const notificationCopy = getLocaleMessages(subscriptionLocale).notifications;
+                // Read only when a push is built. Its text feeds no tag, claim or stored row.
+                const agencyName = () => {
+                  const { agencyNaming } = evaluationOptions;
+                  const agency = agencyNaming?.(snapshot.agencyId);
+                  if (!agencyNaming || !agency) return undefined;
+                  const followedIds = new Set(
+                    [sub.favouriteLines, sub.favouriteStations, sub.favouriteSurfaceRoutes].flatMap(
+                      (refs) => refs.map(({ agencyId }) => agencyId),
+                    ),
+                  );
+                  const followed = [...followedIds].flatMap((id) => agencyNaming(id) ?? []);
+                  return pushAgencyName(agency, followed, subscriptionLocale);
+                };
+                // The body's start shows on a lock screen and survives the payload limit.
+                const withAgency = (agency: string | undefined, body: string) =>
+                  agency ? `${agency} · ${body}` : body;
                 const acceptedIncidentKeys = new Set<string>();
                 acceptedByRecipient.set(sub.id, acceptedIncidentKeys);
                 const acceptedAlertIds = new Set<string>();
@@ -2893,7 +2912,8 @@ export function createLiveAlertEvaluatorService(
                   // whitespace-only feed values must never produce a blank notification
                   const alertTitle = (alert?.title ?? "").trim();
                   const { routeNaming, drawnLineNames } = evaluationOptions;
-                  const targetLabel = match.lineId
+                  const agency = agencyName();
+                  const namedTarget = match.lineId
                     ? (drawnLineNames?.get(match.lineId) ??
                       formatLocaleMessage(notificationCopy.active.lineTarget, {
                         id: riderLineName(match.lineId, routeNaming),
@@ -2903,17 +2923,17 @@ export function createLiveAlertEvaluatorService(
                         formatLocaleMessage(notificationCopy.recovery.routeTarget, {
                           id: riderRouteName(match.routeId, routeNaming),
                         }))
-                      : notificationCopy.active.genericTarget;
+                      : undefined;
                   const alertBody =
                     (alert?.description ?? "").trim() ||
                     alertTitle ||
                     notificationCopy.active.fallbackBody;
                   const payload: PushPayload = {
                     title: formatLocaleMessage(notificationCopy.active.title, {
-                      target: targetLabel,
+                      target: namedTarget ?? agency ?? notificationCopy.active.genericTarget,
                       alert: alertTitle || notificationCopy.active.fallbackTitle,
                     }),
-                    body: alertBody,
+                    body: namedTarget ? withAgency(agency, alertBody) : alertBody,
                     tag: `transit-alert-${snapshot.agencyId}-${incidentKey}`,
                     data: {
                       url: alert
@@ -3640,10 +3660,14 @@ export function createLiveAlertEvaluatorService(
                         : [title, body];
                     const recoveryPayload: PushPayload = {
                       title: formatLocaleMessage(titleCopy, { target: targetLabel }),
-                      body: formatLocaleMessage(bodyCopy, {
-                        target: targetLabel,
-                        date: closureOver ? closedDayName(closureOver, subscriptionLocale) : "",
-                      }),
+                      // Never the title's target, which would claim the whole agency is back.
+                      body: withAgency(
+                        agencyName(),
+                        formatLocaleMessage(bodyCopy, {
+                          target: targetLabel,
+                          date: closureOver ? closedDayName(closureOver, subscriptionLocale) : "",
+                        }),
+                      ),
                       tag: `transit-alert-${snapshot.agencyId}-${tagKey}`,
                       data: {
                         url: prevDelivery.lineId
