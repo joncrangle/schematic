@@ -1984,7 +1984,7 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-foothill-transit-ladot-metrolink-santa-clarita-transit-torrance-transit-losangeles",
+    "id": "amtrak-flixbus-us-foothill-transit-la-metro-rail-ladot-metrolink-santa-clarita-transit-torrance-transit-losangeles",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -2010,6 +2010,11 @@
           "2818-a1",
           "2818-a2"
         ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Union Station",
+        "stationId": "union"
       },
       {
         "agencyId": "ladot",
@@ -2055,32 +2060,37 @@
     "badgeOffsets": {
       "amtrak": {
         "dx": 106,
-        "dy": -88,
-        "layout": "vertical"
-      },
-      "flixbus-us": {
-        "dx": -106,
-        "dy": -88,
-        "layout": "vertical"
-      },
-      "metrolink": {
-        "dx": -106,
-        "dy": -88,
+        "dy": -100,
         "layout": "vertical"
       },
       "foothill-transit": {
         "dx": 0,
-        "dy": -92,
+        "dy": -80,
+        "layout": "vertical"
+      },
+      "flixbus-us": {
+        "dx": -106,
+        "dy": -100,
+        "layout": "vertical"
+      },
+      "metrolink": {
+        "dx": -106,
+        "dy": -100,
         "layout": "vertical"
       },
       "ladot": {
         "dx": 102,
-        "dy": -80,
+        "dy": -92,
+        "layout": "vertical"
+      },
+      "la-metro-rail": {
+        "dx": -102,
+        "dy": -92,
         "layout": "vertical"
       },
       "torrance-transit": {
-        "dx": -73,
-        "dy": -72,
+        "dx": -77,
+        "dy": -80,
         "layout": "vertical"
       }
     }
@@ -8909,31 +8919,6 @@
         "agencyId": "lacrosse-mtu",
         "stationName": "Grand River Station",
         "stationId": "grand-river-station"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-ladot-torrance-transit-downtownlongbeach",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Long Beach Downtown Transit Gallery",
-        "feedStopIds": [
-          "260858b9-d592-474f-97c6-6dc9a5ea789a"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Long Beach Transit Mall",
-        "feedStopIds": [
-          "431168",
-          "448445"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Downtown Long Beach Station",
-        "stationId": "long-beach"
       }
     ]
   },

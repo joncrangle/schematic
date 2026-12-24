@@ -1,0 +1,139 @@
+{
+  "id": "la-metro-rail",
+  "name": "LA Metro Rail",
+  "shortName": "Metro Rail",
+  "serviceArea": "Los Angeles County, California",
+  "brandColor": "#0072BC",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 33.74,
+      "maxLat": 34.2,
+      "minLon": -118.52,
+      "maxLon": -117.72
+    }
+  ],
+  "focus": {
+    "lat": 34.0561,
+    "lon": -118.2346
+  },
+  "cityPresets": [
+    {
+      "name": "Union Station",
+      "lat": 34.0561,
+      "lon": -118.2346
+    },
+    {
+      "name": "7th Street / Metro Center",
+      "lat": 34.04861,
+      "lon": -118.258822
+    },
+    {
+      "name": "LAX / Metro Transit Center",
+      "lat": 33.950075,
+      "lon": -118.37866
+    },
+    {
+      "name": "Willowbrook / Rosa Parks",
+      "lat": 33.928048,
+      "lon": -118.237555
+    }
+  ],
+  "popularSurfaceRoutes": ["801", "802", "803", "804", "805", "807"],
+  "modes": ["subway", "streetcar"],
+  "stationService": {
+    "routeType": "subway"
+  },
+  "attribution": {
+    "name": "Los Angeles County Metropolitan Transportation Authority",
+    "url": "https://developer.metro.net/",
+    "license": "Data provided by the Los Angeles County Metropolitan Transportation Authority. Live estimates are supplied through Swiftly. Schematic is not affiliated with or endorsed by the Authority.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "LA Metro Rail GTFS",
+        "url": "https://gitlab.com/LACMTA/gtfs_rail/-/raw/master/gtfs_rail.zip",
+        "cacheFileName": "la-metro-rail-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0072BC",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/lametro-rail",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable"
+      }
+    ]
+  },
+  "routeShortNames": {
+    "801": "A",
+    "802": "B",
+    "803": "C",
+    "804": "E",
+    "805": "D",
+    "807": "K"
+  },
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "subway",
+        "routeIds": ["802", "805"]
+      },
+      {
+        "routeType": "streetcar",
+        "routeIds": ["801", "803", "804", "807"]
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "gtfs-alert-list",
+      "url": "https://go.metro.net/api/alerts",
+      "routeIdPattern": "^8\\d\\d$",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["801", "802", "803", "804", "805", "807"],
+    "rules": [
+      {
+        "priority": 260,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (?:metro )?(?:metro rail|train|rail|subway|light rail)(?: (?:or|and|/) \\w+)? service\\b(?! (?:changes?|disruptions?|interruptions?|delays?|impacts?|advisor\\w*|alerts?|issues?)\\b)",
+            "\\bno (?:additional )?service (?:today|tonight|until further notice)\\b",
+            "\\b(?:trains?|lines?|metro rail|rail service)\\b[^.]{0,40}\\b(?:is|are|has been|have been|will be) (?:currently |temporarily )?(?:suspended|cancell?ed)\\b",
+            "\\b(?:trains|metro rail)\\b[^.]{0,30}\\b(?:will not|won['’]t|not|aren['’]t) (?:be )?(?:run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      }
+    ]
+  }
+}
