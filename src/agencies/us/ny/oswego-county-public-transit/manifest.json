@@ -117,6 +117,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Service is available Monday – Friday, Excluding New Years, Memorial Day, Fourth of July, Labor Day, Thanksgiving and Christmas",
+        "url": "https://www.oco.org/services/transportation/full-transportation-schedule/"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["10", "11", "12", "13"],
     "rules": [
