@@ -146,16 +146,27 @@ export async function fetchSwiftlyArrivals(
   const routesByStop = new Map<string, Set<string>>();
   // Swiftly takes a stop id or code here, and some agencies publish no codes.
   const askedAs = new Set<string>();
+  const listed = new Map(
+    directory.routes.flatMap(({ directions }) =>
+      directions.flatMap((entry) => entry.stops.map((stop) => [stop.id, stop] as const)),
+    ),
+  );
+  const ask = (routeId: string, stop: { readonly id: string; readonly code?: unknown }) => {
+    const wanted = options.stopIdsByRoute?.get(routeId) ?? options.stopIds;
+    if (!wanted.has(stop.id)) return;
+    const routes = routesByStop.get(stop.id) ?? new Set();
+    routesByStop.set(stop.id, routes.add(routeId));
+    askedAs.add(String(stop.code ?? stop.id));
+  };
   for (const route of directory.routes) {
     if (options.routeIds?.size && !options.routeIds.has(route.id)) continue;
-    const wanted = options.stopIdsByRoute?.get(route.id) ?? options.stopIds;
-    for (const stop of route.directions.flatMap((entry) => entry.stops)) {
-      if (!wanted.has(stop.id)) continue;
-      const routes = routesByStop.get(stop.id) ?? new Set();
-      routesByStop.set(stop.id, routes.add(route.id));
-      askedAs.add(String(stop.code ?? stop.id));
-    }
+    for (const { stops } of route.directions) for (const stop of stops) ask(route.id, stop);
   }
+  // The directory keeps one of two routes that share a name, but predictions carry both. A stop
+  // it lists for no route is left out, because the vendor refuses a request that names one.
+  const listedRoutes = new Set(directory.routes.map(({ id }) => id));
+  for (const routeId of options.routeIds ?? [])
+    if (!listedRoutes.has(routeId)) for (const stop of listed.values()) ask(routeId, stop);
   const stops = [...askedAs].sort();
   const batches = Array.from({ length: Math.ceil(stops.length / STOPS_PER_REQUEST) }, (_, index) =>
     stops.slice(index * STOPS_PER_REQUEST, (index + 1) * STOPS_PER_REQUEST),
