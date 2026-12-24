@@ -192,6 +192,8 @@ import hautSaintLaurentSchematicRaw from "./ca/qc/haut-saint-laurent/schematic.j
 import yellowknifeSchematicRaw from "./ca/nt/yellowknife/schematic.json";
 import presidioGoManifestRaw from "./us/ca/presidio-go/manifest.json";
 import presidioGoSchematicRaw from "./us/ca/presidio-go/schematic.json";
+import poconoPonyManifestRaw from "./us/pa/pocono-pony/manifest.json";
+import poconoPonySchematicRaw from "./us/pa/pocono-pony/schematic.json";
 import pottstownManifestRaw from "./us/pa/pottstown-area-rapid-transit/manifest.json";
 import pottstownSchematicRaw from "./us/pa/pottstown-area-rapid-transit/schematic.json";
 import ruraltransitThurstonManifestRaw from "./us/wa/ruraltransit-thurston/manifest.json";
@@ -1048,6 +1050,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(yellowknifeManifestRaw, yellowknifeSchematicRaw),
   lazyDefinition(presidioGoManifestRaw, presidioGoSchematicRaw),
   lazyDefinition(pottstownManifestRaw, pottstownSchematicRaw),
+  lazyDefinition(poconoPonyManifestRaw, poconoPonySchematicRaw),
   lazyDefinition(ruraltransitThurstonManifestRaw, ruraltransitThurstonSchematicRaw),
   lazyDefinition(hautSaintLaurentManifestRaw, hautSaintLaurentSchematicRaw),
   lazyDefinition(rouynNorandaManifestRaw, rouynNorandaSchematicRaw),

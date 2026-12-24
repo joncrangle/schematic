@@ -1,0 +1,127 @@
+{
+  "id": "pocono-pony",
+  "name": "MCTA Pocono Pony",
+  "shortName": "Pocono Pony",
+  "serviceArea": "Monroe County, Pennsylvania",
+  "brandColor": "#1F4E99",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 40.978,
+      "maxLat": 41.224,
+      "minLon": -75.421,
+      "maxLon": -75.033
+    }
+  ],
+  "focus": {
+    "lat": 41.00104,
+    "lon": -75.27261
+  },
+  "cityPresets": [
+    {
+      "name": "Bartonsville Giant",
+      "lat": 41.00104,
+      "lon": -75.27261
+    },
+    {
+      "name": "Mt. Pocono Walmart",
+      "lat": 41.1255,
+      "lon": -75.37336
+    }
+  ],
+  "popularSurfaceRoutes": ["101", "102", "103", "104", "202", "402"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Transit scheduling, geographic, and real-time data provided by permission of Monroe County Transportation Authority. Monroe County Transportation Authority assumes no responsibility for the accuracy or the currency of the data used.",
+    "url": "https://www.gomcta.com/developerapi.php",
+    "license": "Monroe County Transportation Authority Transit Data Developer Terms of Use."
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "MCTA Pocono Pony GTFS",
+        "url": "https://ponytracker.availtec.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "pocono-pony-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E99",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ponytracker.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://ponytracker.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://ponytracker.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=Alert",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.gomcta.com/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "noticeBlocks": {
+        "block": ".holiday-eve-card"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["101", "102", "103", "104", "202", "402"],
+    "rules": [
+      {
+        "priority": 200,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "All Pocono Pony services closed Christmas Day & New Year’s Day (Fri., Dec. 25 & Fri., Jan. 1)",
+        "url": "https://www.gomcta.com/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "All Pocono Pony services closed Christmas Day & New Year’s Day (Fri., Dec. 25 & Fri., Jan. 1)",
+        "url": "https://www.gomcta.com/"
+      }
+    ]
+  }
+}
