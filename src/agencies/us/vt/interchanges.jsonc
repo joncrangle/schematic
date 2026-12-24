@@ -70,5 +70,115 @@
         ]
       }
     ]
+  },
+  {
+    "id": "marble-valley-regional-transit-tri-valley-transit-brandon",
+    "endpoints": [
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Brandon",
+        "stationId": "brandon"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Brandon",
+        "stationId": "brandon"
+      }
+    ],
+    "badgeOffsets": {
+      "marble-valley-regional-transit": {
+        "dx": 49.65,
+        "dy": -28
+      },
+      "tri-valley-transit": {
+        "dx": 65.05,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "marble-valley-regional-transit-tri-valley-transit-middleburycentreplaza",
+    "endpoints": [
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Hannaford",
+        "feedStopIds": [
+          "840290"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Middlebury Centre Plaza",
+        "stationId": "centre-plaza"
+      }
+    ]
+  },
+  {
+    "id": "marble-valley-regional-transit-tri-valley-transit-pittsford-629163664828",
+    "endpoints": [
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Pittsford",
+        "stationId": "pittsford",
+        "feedStopIds": [
+          "769879",
+          "769935",
+          "771162"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Pittsford",
+        "stationId": "pittsford",
+        "feedStopIds": [
+          "844539",
+          "844540"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "tri-valley-transit": {
+        "dx": 65.05,
+        "dy": 0
+      },
+      "marble-valley-regional-transit": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "marble-valley-regional-transit-tri-valley-transit-pittsford-b9051c7b3bfd",
+    "endpoints": [
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Pittsford",
+        "stationId": "pittsford"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Pittsford St. Alphonsus Lot",
+        "feedStopIds": [
+          "771343"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marble-valley-regional-transit-tri-valley-transit-salisburyparkride",
+    "endpoints": [
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Salisbury Park & Ride",
+        "stationId": "salisbury"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Salisbury Maple Street",
+        "feedStopIds": [
+          "771350"
+        ]
+      }
+    ]
   }
 ]

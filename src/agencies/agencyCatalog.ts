@@ -698,6 +698,8 @@ import lovelandTransitManifestRaw from "./us/co/loveland-transit/manifest.json";
 import lovelandTransitSchematicRaw from "./us/co/loveland-transit/schematic.json";
 import vermontTranslinesManifestRaw from "./us/vt/vermont-translines/manifest.json";
 import vermontTranslinesSchematicRaw from "./us/vt/vermont-translines/schematic.json";
+import marbleValleyTransitManifestRaw from "./us/vt/marble-valley-regional-transit/manifest.json";
+import marbleValleyTransitSchematicRaw from "./us/vt/marble-valley-regional-transit/schematic.json";
 import triValleyTransitManifestRaw from "./us/vt/tri-valley-transit/manifest.json";
 import triValleyTransitSchematicRaw from "./us/vt/tri-valley-transit/schematic.json";
 import nashuaTransitSystemManifestRaw from "./us/nh/nashua-transit-system/manifest.json";
@@ -1393,6 +1395,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(linkWenatcheeManifestRaw, linkWenatcheeSchematicRaw),
   lazyDefinition(sunLineManifestRaw, sunLineSchematicRaw),
   lazyDefinition(vermontTranslinesManifestRaw, vermontTranslinesSchematicRaw),
+  lazyDefinition(marbleValleyTransitManifestRaw, marbleValleyTransitSchematicRaw),
   lazyDefinition(triValleyTransitManifestRaw, triValleyTransitSchematicRaw),
   lazyDefinition(nashuaTransitSystemManifestRaw, nashuaTransitSystemSchematicRaw),
   lazyDefinition(riverValleyTransitManifestRaw, riverValleyTransitSchematicRaw),
