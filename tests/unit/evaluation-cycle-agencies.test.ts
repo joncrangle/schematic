@@ -14,7 +14,7 @@ import type { UiLocale } from "~/domain/locale";
 
 /**
  * Multi-agency background evaluation (ADR-0007): the cron evaluation
- * cycle iterates allProviders() and evaluates each agency's snapshot through
+ * cycle iterates the registered agencies and evaluates each agency's snapshot through
  * the generic port with the shared notification store and VAPID stack — adding a
  * registered agency requires zero cron changes to be evaluated.
  */
@@ -50,7 +50,10 @@ vi.mock("~/agencies/registry", async (importOriginal) => {
   const actual = await importOriginal<typeof import("~/agencies/registry")>();
   return {
     ...actual,
-    allProviders: () => fixtures.providers,
+    allAgencyIds: () => fixtures.providers.map(({ manifest }) => manifest.id),
+    getAgencyById: (id: string) => fixtures.providers.find(({ manifest }) => manifest.id === id),
+    isRegisteredAgency: (id: string) =>
+      fixtures.providers.some(({ manifest }) => manifest.id === id),
   };
 });
 

@@ -970,6 +970,8 @@ import citilinkFortWayneManifestRaw from "./us/in/citilink-fort-wayne/manifest.j
 import citilinkFortWayneSchematicRaw from "./us/in/citilink-fort-wayne/schematic.json";
 
 export interface AgencyDefinition {
+  /** The manifest's id, readable without decoding the manifest. */
+  readonly id?: string;
   readonly manifest: AgencyManifestConfig;
   /** Omit this file for a mapless agency. */
   readonly schematic?: Schematic;
@@ -1002,6 +1004,7 @@ function lazyDefinition(manifestRaw: unknown, schematicRaw: unknown): AgencyDefi
   let manifest: AgencyManifestConfig | undefined;
   let schematic: { readonly value: Schematic | undefined } | undefined;
   return {
+    id: (manifestRaw as { readonly id?: string }).id,
     get manifest() {
       return (manifest ??= decodeManifest(manifestRaw));
     },

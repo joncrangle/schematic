@@ -4,7 +4,7 @@ import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
-import { allProviders } from "~/agencies";
+import { allAgencyIds, getAgencyById, isRegisteredAgency } from "~/agencies";
 import {
   createCloudflareInvocationIo,
   createInvocationBudget,
@@ -254,17 +254,14 @@ function evaluationJob(
     // a 49-operation budget; exhausted work remains stale or undelivered.
     concurrency: EVALUATION_CONCURRENCY,
     providerOffset: selection.notificationWork?.providerOffset ?? workerRotation ?? 0,
+    agencyIds:
+      selection.notificationWork &&
+      new Set(selection.notificationWork.subscriptionsByAgency.keys()),
     runFirstProviderAlone:
       selection.notificationWork !== undefined &&
       selection.notificationWork.recipientOrder.size > 0,
     run: (provider) => {
       if (generation !== undefined && generation !== schedulerGeneration) {
-        return Effect.succeed(undefined);
-      }
-      if (
-        selection.notificationWork !== undefined &&
-        !selection.notificationWork.subscriptionsByAgency.has(provider.manifest.id)
-      ) {
         return Effect.succeed(undefined);
       }
       if (
@@ -691,13 +688,10 @@ function runEvaluationCycleEffect(
               addTarget(favourite.agencyId, subscription.id);
           }
         }
-        const providers = allProviders();
-        const providersById = new Map(
-          providers.map((provider) => [provider.manifest.id, provider]),
-        );
+        const agencyIds = allAgencyIds();
         const candidates = [...targetIds]
           .flatMap(([agencyId, ids]) => {
-            const provider = providersById.get(agencyId);
+            const provider = getAgencyById(agencyId);
             if (provider === undefined) return [];
             if (
               options.presenceTypes !== undefined &&
@@ -763,13 +757,10 @@ function runEvaluationCycleEffect(
         const firstRecipientAgency = page[0]?.agencyId;
         const providerOffset =
           firstRecipientAgency === undefined
-            ? providers.length === 0
+            ? agencyIds.length === 0
               ? 0
-              : cadenceOrdinal % providers.length
-            : Math.max(
-                0,
-                providers.findIndex((provider) => provider.manifest.id === firstRecipientAgency),
-              );
+              : cadenceOrdinal % agencyIds.length
+            : Math.max(0, agencyIds.indexOf(firstRecipientAgency));
         // With every follower's window closed and no row held, a read could change nothing.
         const leadMs =
           options.cron === SLOW_ALERT_EVALUATION_CRON ? SLOW_POLL_LEAD_MS : FAST_POLL_LEAD_MS;
@@ -791,7 +782,7 @@ function runEvaluationCycleEffect(
             ),
         ]);
         const pollAgencyIds = [...targetIds.keys()].filter(
-          (agencyId) => providersById.has(agencyId) && polledAgencies.has(agencyId),
+          (agencyId) => isRegisteredAgency(agencyId) && polledAgencies.has(agencyId),
         );
         const subscriptionsByAgency = new Map<string, readonly PushSubscriptionRecord[]>(
           pollAgencyIds.map((agencyId) => [agencyId, []]),
@@ -812,11 +803,11 @@ function runEvaluationCycleEffect(
         );
         const debtOnly = debtOnlyTargets.flatMap(({ agencyId, subscriptionId }) => {
           const subscription = subscriptionsById.get(subscriptionId);
-          return subscription && providersById.has(agencyId) ? [{ agencyId, subscription }] : [];
+          return subscription && isRegisteredAgency(agencyId) ? [{ agencyId, subscription }] : [];
         });
         const raisedOnly = raisedOnlyTargets.flatMap(({ agencyId, subscriptionId }) => {
           const subscription = subscriptionsById.get(subscriptionId);
-          return subscription && providersById.has(agencyId) ? [{ agencyId, subscription }] : [];
+          return subscription && isRegisteredAgency(agencyId) ? [{ agencyId, subscription }] : [];
         });
         return {
           debtOnly,
