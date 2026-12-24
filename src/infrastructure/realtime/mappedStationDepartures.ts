@@ -211,8 +211,20 @@ export function decodeMappedStationDepartures(
         /^\d+(?:\.\d+)?$/.test(rawTime)
           ? Number(rawTime)
           : rawTime;
+      const rawMarker = mappedField(departure, mapping.realtimeMarkerField);
+      // A board may state tracking as true or false rather than as a bus ID.
+      const marker = trimmedString(typeof rawMarker === "boolean" ? String(rawMarker) : rawMarker);
+      const isTimetabled =
+        marker !== undefined &&
+        mapping.untrackedPattern !== undefined &&
+        new RegExp(mapping.untrackedPattern, "u").test(marker);
+      const isTracked = marker !== undefined && !isTimetabled;
+      const rawUpdatedAt = mappedField(departure, mapping.updatedAtField);
+      // A countdown to a trip no bus is assigned to yet may not say when it was counted from.
+      if (mapping.updatedAtField && mapping.realtimeMarkerField && !isTracked && !rawUpdatedAt)
+        continue;
       const updatedAt = mapping.updatedAtField
-        ? departureTime(String(mappedField(departure, mapping.updatedAtField)), mapping.timeZone)
+        ? departureTime(String(rawUpdatedAt), mapping.timeZone)
         : undefined;
       if (
         updatedAt !== undefined &&
@@ -269,12 +281,6 @@ export function decodeMappedStationDepartures(
         sign && mapping.headsignPattern
           ? (new RegExp(mapping.headsignPattern, "u").exec(sign)?.[1] ?? sign)
           : sign;
-      const marker = trimmedString(mappedField(departure, mapping.realtimeMarkerField));
-      const isTimetabled =
-        marker !== undefined &&
-        mapping.untrackedPattern !== undefined &&
-        new RegExp(mapping.untrackedPattern, "u").test(marker);
-      const isTracked = marker !== undefined && !isTimetabled;
       arrivals.push({
         tripId:
           trimmedString(mappedField(departure, mapping.tripIdField)) ??

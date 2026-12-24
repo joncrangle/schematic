@@ -529,7 +529,10 @@ JSON booleans and the strings `"true"` / `"false"`. `realtimePresenceField` requ
 a live marker such as an assigned bus ID; calls without it are excluded. An empty string counts as absent. Where the board is the only departure source, that
 hides timetable calls: name the marker in `realtimeMarkerField` instead, which keeps every call
 and marks only those holding it as live. Where a board fills the marker for untracked calls too,
-`untrackedPattern` matches those values, and station cards show their times dashed as scheduled. A call with no `timeField` takes its
+`untrackedPattern` matches those values, and station cards show their times dashed as scheduled.
+A marker that is `true` or `false` is matched as that word. A trip listed live at one kerb and
+untracked at another shows once, live: by its ID, or where the board names no trip, by pairing the
+closest calls of one route, direction and destination. A call with no `timeField` takes its
 `scheduledTimeField` time and is never live. `cancelledField` also drops the words `canceled`,
 `cancelled` and `skipped`.
 
