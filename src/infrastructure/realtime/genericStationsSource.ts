@@ -14,6 +14,7 @@ import { fetchDowntownerArrivals } from "./downtowner/downtownerSource";
 import { fetchEtaSpotArrivals, fetchEtaSpotBoardCalls } from "./etaspot/etaspotSource";
 import { fetchOpenTripPlannerArrivals } from "./opentripplanner/opentripplannerSource";
 import { fetchSwiftlyArrivals } from "./swiftly/swiftlySource";
+import { fetchNextBusStationArrivals } from "./nextBusRealtimeSource";
 import { feedMatchesScope } from "./feedScope";
 import { prepareScheduledPredictions } from "./scheduledPredictions";
 import { joinsStops, withPublishedRouteIds } from "./tripSequenceStopJoin";
@@ -716,6 +717,11 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           (feed): feed is Extract<RealtimeFeedConfig, { kind: "trip_updates" }> =>
             feed.kind === "trip_updates",
         );
+  // NextBus beside another arrival feed only backs up the surface read.
+  const nextbus =
+    tripFeeds.length === 0 && stationDepartureFeeds.length === 0
+      ? opts.feeds.find((feed) => feed.kind === "nextbus")
+      : undefined;
   const declaredPlatformIds = new Set(
     opts.stations.flatMap((station) => [
       station.id,
@@ -802,6 +808,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         transloc !== undefined ||
         downtowner !== undefined ||
         etaspot !== undefined ||
+        nextbus !== undefined ||
         openTripPlanner !== undefined
       ) {
         return {
@@ -1334,6 +1341,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         !downtowner &&
         !etaspot &&
         !etaspotBoards &&
+        !nextbus &&
         !openTripPlanner &&
         !bustime &&
         !connexionz &&
@@ -1371,6 +1379,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             downtowner ||
             etaspot ||
             etaspotBoards ||
+            nextbus ||
             openTripPlanner ||
             bustime ||
             connexionz ||
@@ -1452,14 +1461,19 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                                                 ).byStop.values(),
                                               ].flat(),
                                             })
-                                          : openTripPlanner
-                                            ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                                          : nextbus
+                                            ? fetchNextBusStationArrivals(nextbus, {
                                                 ...arrivalOptions,
                                                 stopIds: new Set(cardStopIds(station)),
                                               })
-                                            : swiv
-                                              ? fetchSwivArrivals(swiv, arrivalOptions)
-                                              : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
+                                            : openTripPlanner
+                                              ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                                                  ...arrivalOptions,
+                                                  stopIds: new Set(cardStopIds(station)),
+                                                })
+                                              : swiv
+                                                ? fetchSwivArrivals(swiv, arrivalOptions)
+                                                : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];
