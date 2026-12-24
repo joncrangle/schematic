@@ -2169,6 +2169,17 @@
       },
       "tripBuckets": 1
     },
+    "jasper-transit": {
+      "sourceHash": "87a028d0170bead5d0ff15de173674f482651acc9c7d5d0845d5a3830adccc66",
+      "generation": "f12fb0c33067e7c6f133f488c1c037a65f6f96fcc006349cdf5815b8ae9bc7b1",
+      "trips": {
+        "0": {
+          "hash": "e3c36166d34e3ac3deb4a24e5e38ad7f34cd849db585008490ff4f87ec36c5e9",
+          "bytes": 297
+        }
+      },
+      "tripBuckets": 1
+    },
     "jta": {
       "sourceHash": "535707e3c99b0be44423821312cf8ff5190cc02be2a535af109a774cf4924624",
       "generation": "4e8b0354b31bc5f9fdcdf78e59ae0e785dbcc3a4d723abd1b9dd9681878292af",
