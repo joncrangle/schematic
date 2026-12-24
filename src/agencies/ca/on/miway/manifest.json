@@ -104,13 +104,15 @@
         "kind": "vehicle_positions",
         "url": "https://www.miapp.ca/GTFS_RT/Vehicle/VehiclePositions.pb",
         "format": "protobuf",
-        "accept": "application/protocol-buffer"
+        "accept": "application/protocol-buffer",
+        "pollIntervalSeconds": 12
       },
       {
         "kind": "trip_updates",
         "url": "https://www.miapp.ca/GTFS_RT/TripUpdate/TripUpdates.pb",
         "format": "protobuf",
-        "accept": "application/protocol-buffer"
+        "accept": "application/protocol-buffer",
+        "pollIntervalSeconds": 12
       }
     ]
   },

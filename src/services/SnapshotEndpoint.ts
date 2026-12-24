@@ -28,7 +28,8 @@ import { normalizeLocale, findSupportedLocale, type UiLocale } from "~/domain/lo
  * stale up to 15 seconds while revalidating, and serves stale up to 60
  * seconds on origin error. `s-maxage` would switch off both stale windows
  * (RFC 9111), so the edge half rides `cloudflare-cdn-cache-control`.
- * Errors (400/404/503) stay `no-store` and are never negatively cached.
+ * Errors (400/404/503) stay `no-store` and are never negatively cached. So does
+ * the 200 with `freshness: "unavailable"` sent when no alert source answers.
  * No `X-Schematic-*` diagnostics. Frozen into an edge entry they would
  * contradict `CF-Cache-Status` on every later HIT.
  */
@@ -42,8 +43,9 @@ export const SNAPSHOT_EDGE_CACHE =
 
 /**
  * Core GET logic returning a Response. Unknown agencies are explicit 404s and
- * are never negatively cached; malformed ids are 400; cold refresh failures
- * are 503. All three errors are `no-store`. Successful 200 responses carry
+ * are never negatively cached; malformed ids are 400. A cold refresh that no
+ * alert source answers is a 200 marked unavailable; any other failure is 503.
+ * All four are `no-store`. Successful 200 responses carry
  * the split browser/edge cache policy.
  */
 export async function handleSnapshotGet(
@@ -84,8 +86,22 @@ export async function handleSnapshotGet(
     if (error instanceof UnknownAgencyError) {
       return noStoreJson(404, { error: error.message });
     }
+    // Silent operators are an answer riders can use; anything else is our own fault.
+    if (isUnansweredBySources(error)) {
+      const body: AgencySnapshot = {
+        agencyId,
+        generatedAt: Date.now(),
+        freshness: "unavailable",
+        alerts: [],
+      };
+      return noStoreJson(200, body);
+    }
     return noStoreJson(503, { error: endpointErrorMessage(error, "Snapshot unavailable") });
   }
+}
+
+function isUnansweredBySources(error: unknown): boolean {
+  return error instanceof Error && "_tag" in error && error._tag === "AlertFetchError";
 }
 
 /** HEAD mirrors GET status/headers with no response body. */

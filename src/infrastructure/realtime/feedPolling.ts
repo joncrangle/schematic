@@ -28,10 +28,28 @@ interface PollingOptions {
 }
 
 const documents = new Map<string, PollEntry>();
+
+interface SourceSilence {
+  /** When each silent document or host may be asked again. */
+  readonly until: Map<string, number>;
+  readonly hostAnsweredAt: Map<string, number>;
+}
+const silences = new WeakMap<Map<string, PollEntry>, SourceSilence>();
+function silenceFor(memory: Map<string, PollEntry>): SourceSilence {
+  let silence = silences.get(memory);
+  if (!silence) {
+    silence = { until: new Map(), hostAnsweredAt: new Map() };
+    silences.set(memory, silence);
+  }
+  return silence;
+}
 const requestBudgets = new WeakMap<typeof fetch, Map<string, number[]>>();
 const OBSERVED_AT = "x-schematic-feed-observed-at";
 const LOCAL_BUDGET_EXHAUSTED = "Local feed request budget exhausted";
-const POLL_TIMEOUT_MS = 8_000;
+/** Ends before the 8-second station reads that wait on it, so the reader learns why. */
+const POLL_TIMEOUT_MS = 7_500;
+/** Riders get the unavailable answer at once for this long after a source fails to answer. */
+const UNANSWERED_COOLDOWN_MS = 30_000;
 const MAX_CACHE_BYTES = 32 * 1024 * 1024;
 const MAX_CACHE_ENTRIES = 128;
 
@@ -89,6 +107,14 @@ export function createFeedPollingFetch(
   const now = options.now ?? Date.now;
   const memory = options.memory ?? documents;
   const cache = options.edgeCache === undefined ? edgeCache() : (options.edgeCache ?? undefined);
+  const silence = silenceFor(memory);
+  const isSilent = (source: string): boolean => {
+    const until = silence.until.get(source);
+    if (until === undefined) return false;
+    if (now() < until) return true;
+    silence.until.delete(source);
+    return false;
+  };
   const rules = feeds
     .filter((feed) => feed.pollIntervalSeconds !== undefined)
     .map((feed) => {
@@ -179,6 +205,8 @@ export function createFeedPollingFetch(
             };
           recent.push(timestamp);
         }
+        if (isSilent(key) || isSilent(url.origin))
+          throw new Error(`${url.host} did not answer moments ago`);
         const upstream = await options.fetch(request.url, {
           ...init,
           method: request.method,
@@ -186,6 +214,7 @@ export function createFeedPollingFetch(
           headers: sharedHeaders,
           signal: AbortSignal.timeout(POLL_TIMEOUT_MS),
         });
+        silence.hostAnsweredAt.set(url.origin, now());
         const document = {
           bytes: await readResponseBody(upstream, "polled feed", undefined),
           status: upstream.status,
@@ -212,9 +241,18 @@ export function createFeedPollingFetch(
           current.document = document;
           trim(memory);
         },
-        () => {
+        (cause) => {
           // A thrown read produced no upstream document, so the next caller retries.
           if (memory.get(key) === current) memory.delete(key);
+          // Unless it timed out: asking again only makes the next rider wait as long.
+          if (!(cause instanceof Error) || cause.name !== "TimeoutError") return;
+          for (const [source, ended] of silence.until)
+            if (ended <= now()) silence.until.delete(source);
+          const until = now() + UNANSWERED_COOLDOWN_MS;
+          silence.until.set(key, until);
+          // One slow document says nothing of a host that answered another meanwhile.
+          if ((silence.hostAnsweredAt.get(url.origin) ?? -Infinity) < startedAt)
+            silence.until.set(url.origin, until);
         },
       );
     }

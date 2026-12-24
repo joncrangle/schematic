@@ -106,7 +106,14 @@ export function useAgencySnapshot(
       const queryKey = ["snapshot", id, currentLocale] as const;
       return {
         queryKey,
-        queryFn: () => fetchSnapshotViaHttp(id!, currentLocale, fetchSnapshotRequest),
+        queryFn: async () => {
+          const next = await fetchSnapshotViaHttp(id!, currentLocale, fetchSnapshotRequest);
+          const shown = queryClient.getQueryData<AgencySnapshot>(queryKey);
+          // Failing the poll keeps the notices already on screen and marks them stale.
+          if (next.freshness === "unavailable" && shown && shown.freshness !== "unavailable")
+            throw new Error("No alert source answered");
+          return next;
+        },
         enabled,
         // Alerts are supporting evidence, not a hydration dependency. A
         // failed feed should wait for the next poll instead of immediately
