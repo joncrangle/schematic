@@ -407,8 +407,8 @@ sorted stop IDs the source decodes, because the cached value holds only those
 stops. Full-network station boards request the same set, so they still share one
 entry. An interchange board gets its own entry and never answers for another
 board. Entries aren't split per stop, which would cost one cache call per
-platform. Partial reads and feeds that need the static timetable or stop-code
-aliases skip the cache.
+platform. Partial reads skip the cache. Feeds that need the static timetable or
+stop-code aliases store an entry only for the refused reads described below.
 
 The entry stays for five minutes. After 12 seconds it no longer counts as
 fresh, but a Worker instance whose own read is refused lists it, marked stale,
@@ -427,6 +427,10 @@ each set of stops. It is read only when a trip read is refused and the local ent
 missing, at most once every 12 seconds in each Worker instance. The five-minute limit and
 the stale mark still apply. To check a suspect, run `bunx wrangler tail` and
 compare the last three letters of `cf-ray` on failed and good reads.
+
+**Several feeds.** When some of an agency's trip feeds fail, `idNamespace` limits the
+stale mark to stations a failed feed covers. exo reads four sectors with one shared
+key, and a 429 on a bus sector says nothing of a station that has only trains.
 
 ## Sources that don't answer
 

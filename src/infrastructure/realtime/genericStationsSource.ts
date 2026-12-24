@@ -187,6 +187,14 @@ const READ_AT_HEADER = "x-schematic-read-at";
 
 type StationArrivals = ReadonlyMap<string, readonly ArrivalPrediction[]>;
 
+function feedsCover(
+  feeds: readonly Parameters<typeof feedMatchesScope>[0][],
+  stopIds: Iterable<string>,
+): boolean {
+  const scope = { stopIds: new Set(stopIds) };
+  return feeds.some((feed) => feedMatchesScope(feed, scope));
+}
+
 function filterStationArrivals(
   arrivals: StationArrivals,
   keep: (prediction: ArrivalPrediction) => boolean,
@@ -742,12 +750,15 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     readonly unplacedStopIds?: ReadonlySet<string>;
     /** Whether a partial read allows an earlier read's call to stay. */
     readonly retains?: (prediction: ArrivalPrediction) => boolean;
+    /** The only feeds a partial read lacks, so stations none of them covers stay current. */
+    readonly unreadFeeds?: readonly (typeof tripFeeds)[number][];
   };
   type StationArrivalsState = {
     readonly byStop: StationArrivals;
     readonly unplacedStopIds?: ReadonlySet<string>;
     readonly generatedAt: number;
     readonly stale?: boolean;
+    readonly unreadFeeds?: StationArrivalsResult["unreadFeeds"];
   };
 
   const sharedReads = tripFeeds.some(
@@ -942,6 +953,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                                   ? selectSeededTrips(arrivals, tripRoutes)
                                   : arrivals,
                                 unplacedStopIds: predictionOptions.unplacedStopIds,
+                                feed: tripFeed,
                                 graceMs: departureGraceMs(tripFeed),
                                 // Deferred: only a partial read needs a second walk of the feed.
                                 callStatus: () =>
@@ -1023,6 +1035,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     const vehiclesFailed =
       vehicleRead?.failed === true && tripFeeds.some(dropsScheduleOnlyPredictions);
     const partial = firstError !== undefined || vehiclesFailed;
+    const unreadFeeds = tripFeeds.filter(
+      (tripFeed) => !usable.some(({ feed }) => feed === tripFeed),
+    );
     let retains: StationArrivalsResult["retains"];
     if (partial) {
       let statuses: ReturnType<typeof readStationCallStatus>[] | undefined;
@@ -1033,11 +1048,12 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         return (
           !statuses.some((status) => status.withdraws(call)) &&
           // An unlisted trip is gone only when no unread trip feed could still list it.
-          (firstError !== undefined || statuses.some((status) => status.lists(call)))
+          (feedsCover(unreadFeeds, call.stopId ? [call.stopId] : []) ||
+            statuses.some((status) => status.lists(call)))
         );
       };
     }
-    if (!partial && !usesStaticPredictions) {
+    if (!partial) {
       const read = { calls: JSON.stringify([...byStop]), readAt: Date.now() };
       yield* Effect.promise(() =>
         Promise.all([
@@ -1058,6 +1074,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       stale: partial,
       unplacedStopIds: new Set(usable.flatMap((feed) => [...(feed.unplacedStopIds ?? [])])),
       retains,
+      unreadFeeds: vehiclesFailed ? undefined : unreadFeeds,
     } satisfies StationArrivalsResult;
   });
 
@@ -1101,6 +1118,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         unplacedStopIds: refreshed.unplacedStopIds,
         generatedAt: Date.now(),
         stale: refreshed.stale,
+        unreadFeeds: refreshed.unreadFeeds,
       };
     },
   });
@@ -1109,10 +1127,12 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     try: () => arrivalsCache.get(),
     catch: (cause) => cause,
   }).pipe(
-    Effect.map(
-      ({ byStop, stale, unplacedStopIds }) =>
-        ({ byStop, stale: stale === true, unplacedStopIds }) satisfies StationArrivalsResult,
-    ),
+    Effect.map(({ byStop, stale, unplacedStopIds, unreadFeeds }): StationArrivalsResult => ({
+      byStop,
+      stale: stale === true,
+      unplacedStopIds,
+      unreadFeeds,
+    })),
     // Station identity is useful even when a provider's live feed is not
     // configured. Keep the last good predictions, or an empty map on the
     // first request, and mark the card honestly.
@@ -1741,7 +1761,10 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       const byStop = new Map<string, ArrivalPrediction[]>();
       const staleStationIds = new Set<string>();
       if (tripArrivals.stale) {
-        for (const station of stations) staleStationIds.add(station.id);
+        for (const station of stations) {
+          const unread = tripArrivals.unreadFeeds;
+          if (!unread || feedsCover(unread, cardStopIds(station))) staleStationIds.add(station.id);
+        }
       }
       for (const station of stations)
         if (cardStopIds(station).some((stopId) => tripArrivals.unplacedStopIds?.has(stopId)))
