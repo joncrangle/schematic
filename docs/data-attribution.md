@@ -102,6 +102,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit Cowichan Valley | [BC Transit Cowichan Valley](<https://www.bctransit.com/cowichan-valley/>) | BC Transit Open Data Terms of Use |
 | Crawford Area Transportation Authority | [Crawford Area Transportation Authority](<https://www.catabus.org/>) | Schedule and real-time data: Crawford Area Transportation Authority (CATA), via its rider feed at catabus.rideralerts.com. No explicit licence or reuse terms were found on its feeds. |
 | BC Transit Creston Valley | [BC Transit Creston Valley](<https://www.bctransit.com/creston-valley/>) | BC Transit Open Data Terms of Use |
+| CTtransit | [CTtransit, Connecticut Department of Transportation](<https://www.cttransit.com/about/developers>) | Data owned by CTtransit and used under its GTFS Data Terms of Use. |
 | Culver CityBus | [Culver CityBus (City of Culver City)](<https://www.culvercity.gov/City-Hall/City-Departments/IT/Download-GIS-Data>) | No explicit licence or reuse terms were found for these keyless feeds. |
 | CyRide | [Data: CyRide (Ames Transit Agency)](<https://www.cyride.com/about-us/rider-alerts-what-s-new/rider-alerts>) | Published by CyRide through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds. |
 | Danville Mass Transit | [Danville Mass Transit (City of Danville)](<https://www.ridedmt.org/>) | Published by Danville Mass Transit (City of Danville). No explicit terms of reuse were found. |
