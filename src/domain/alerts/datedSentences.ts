@@ -326,8 +326,16 @@ export const withPlainDates = (text: string): string =>
       (joinedYear ??= new RegExp(String.raw`\b(${MONTH}\.? \d{1,2}),(?=20\d{2}\b)`, "giu")),
       "$1, ",
     )
-    // "Christmas & New Year's Days"
-    .replace(/\b(christmas) (and|&) (new year['\u2019]?s) (day|eve)s\b/giu, "$1 $4 $2 $3 $4");
+    // "Christmas & New Year's Days", and "Day" too, as only the eve would leave Christmas unclear
+    .replace(
+      /\b(christmas) (and|&) (new year['\u2019]?s) (?:(day|eve)s|(day))\b/giu,
+      "$1 $4$5 $2 $3 $4$5",
+    )
+    // "the Eves of Christmas & New Year's"
+    .replace(
+      /\b(?:the )?eves of (christmas) (and|&) (new year['\u2019]?s)\b(?! (?:day|eve))/giu,
+      "$1 Eve $2 $3 Eve",
+    );
 
 /** The notice's text, undefined when it states its own impact or more than the text read here. */
 export function readableText(

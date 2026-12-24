@@ -117,7 +117,7 @@ function compile() {
     ),
     /** Advice, page furniture and moved stops, which state nothing about a closed day. */
     advice: new GatedPattern(
-      /trip|adjusted|early closure|vanpools|questions|appeared first|patience|alerts|dialysis|noted above|own schedules|routes: \(all\)|our staff|we hope|upcoming holidays|holiday hours|fare-free|we wish|wishes|as follows|office hours|more information|hiring|all other holidays|holiday falls|relocating/iu,
+      /trip|adjusted|early closure|vanpools|questions|appeared first|patience|alerts|dialysis|noted above|own schedules|routes: \(all\)|our staff|we hope|upcoming holidays|holiday hours|fare-free|fare payment|we wish|wishes|as follows|office hours|more information|hiring|all other holidays|holiday falls|relocating/iu,
       [
         String.raw`plan your trip`,
         String.raw`(?:please be advised: )?due to the holidays, service will be (?:significantly )?adjusted`,
@@ -138,6 +138,7 @@ function compile() {
         String.raw`due to the upcoming holidays,? we have (?:two|three|four) stats`,
         String.raw`transit holiday hours:`,
         String.raw`(?:on ${day}, )?fare-free service all day(?: on [\p{L}\d ,-]+)?`,
+        String.raw`no fare payment (?:is )?required`,
         String.raw`(?:from all of us at [\p{L} -]+, )?we wish you and your family a [\p{L} ]+`,
         String.raw`[\p{L} ]+ wishes everyone a [\p{L} ]+`,
         String.raw`the schedule is as follows:`,
@@ -334,7 +335,7 @@ export function withPlainDays(text: string, title: string): string {
 }
 
 const LEAD_IN =
-  /^(?:attention (?:passengers|riders|customers), |please (?:be advised|note) that |please note: )/iu;
+  /^(?:attention (?:passengers|riders|customers), |please (?:be advised|note|remember) that |please note: |heads up: )/iu;
 const withoutDeskNote = (words: string) =>
   words.replace(/(?<=\bno service) \(customer service closed\)(?=[.!]?$)/iu, "");
 
