@@ -33,6 +33,8 @@ export function decodeStationTripUpdates(
   options: PredictionIdentityOptions = {},
   /** Receives each running trip that calls at these stops but has no route to show it under. */
   onUnrouted?: (tripId: string) => void,
+  /** Receives each cancelled or deleted trip ID, and `tripId\0stopId` for each skipped stop. */
+  onWithdrawn?: (key: string) => void,
 ): readonly ArrivalPrediction[] {
   const arrivals: ArrivalPrediction[] = [];
 
@@ -40,12 +42,21 @@ export function decodeStationTripUpdates(
     onEntity: (entity) => {
       // Commit only a fully parsed entity, so a malformed one adds no arrivals.
       const entityArrivals: ArrivalPrediction[] = [];
-      decodeEntity(entity, entityArrivals, relevantStopIds, tripRoutes, options, onUnrouted);
+      decodeEntity(
+        entity,
+        entityArrivals,
+        relevantStopIds,
+        tripRoutes,
+        options,
+        onUnrouted,
+        onWithdrawn,
+      );
       arrivals.push(...entityArrivals);
     },
   });
 
   const cancelled = cancelledTripIds(bytes, options.idNamespace);
+  if (onWithdrawn) cancelled.forEach(onWithdrawn);
   return arrivals.filter((arrival) => !cancelled.has(arrival.tripId));
 }
 
@@ -120,10 +131,20 @@ function decodeEntity(
   tripRoutes?: ReadonlyMap<string, TripRoute>,
   options: PredictionIdentityOptions = {},
   onUnrouted?: (tripId: string) => void,
+  onWithdrawn?: (key: string) => void,
 ): void {
   const { entityId, updates } = readEntity(reader, options);
   for (const update of updates)
-    decodeTripUpdate(update, entityId, arrivals, relevantStopIds, tripRoutes, options, onUnrouted);
+    decodeTripUpdate(
+      update,
+      entityId,
+      arrivals,
+      relevantStopIds,
+      tripRoutes,
+      options,
+      onUnrouted,
+      onWithdrawn,
+    );
 }
 
 function readVehicleId(reader: ProtobufReader, options: PredictionIdentityOptions) {
@@ -188,11 +209,17 @@ function decodeTripUpdate(
   tripRoutes?: ReadonlyMap<string, TripRoute>,
   options: PredictionIdentityOptions = {},
   onUnrouted?: (tripId: string) => void,
+  onWithdrawn?: (key: string) => void,
 ): void {
   const { tripId, routeId, vehicleId, directionId, canceled, stopUpdates, descriptor } =
     readTripUpdate(reader, entityId, tripRoutes, options);
 
   const normalizedTripId = tripId.trim();
+  if (onWithdrawn) {
+    if (descriptor?.deleted) onWithdrawn(normalizedTripId);
+    for (const { stopId, relationship } of stopUpdates)
+      if (relationship === "SKIPPED") onWithdrawn(`${normalizedTripId}\u0000${stopId}`);
+  }
   const placed = routeId.trim() ? undefined : placeUnlistedTrip(stopUpdates, options);
   const normalizedRouteId = placed?.routeId ?? routeId.trim();
   if (canceled || !normalizedTripId) return;
