@@ -1317,6 +1317,17 @@
       },
       "tripBuckets": 1
     },
+    "ecat": {
+      "sourceHash": "290bac80ccf40bd185040532cbd0f4e9f78b35fda6b7cf8b6ebf021dabadeaec",
+      "generation": "729ee2ce372c126adab90c813f9243bcb25ad7fccb0adc4489d2586093b8219b",
+      "trips": {
+        "0": {
+          "hash": "edfe2677a3f64426204cfa6f776a722a935362958db15d02f979255cada91dde",
+          "bytes": 10716
+        }
+      },
+      "tripBuckets": 1
+    },
     "el-paso-eta": {
       "sourceHash": "dfe67d2514483bf533fc687e4b0db4d7dd0ec8b5ebc413bd0759f046b86a3082",
       "generation": "d8f08dd96ec0a13d63a7d1d6ae84fff862781bf1f82a00f9ed267df0f46c22ff",
