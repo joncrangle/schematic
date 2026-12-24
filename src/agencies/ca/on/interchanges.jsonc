@@ -1183,9 +1183,10 @@
       },
       {
         "agencyId": "miway",
-        "stationName": "Finch Ave At Hwy 27",
+        "stationName": "Finch Ave At Westmore Dr",
         "feedStopIds": [
           "3456",
+          "9131",
           "9132"
         ]
       },
@@ -1387,7 +1388,7 @@
     "endpoints": [
       {
         "agencyId": "brampton",
-        "stationName": "Westwood Mall Terminal Route 5 Stop",
+        "stationName": "Westwood Mall Terminal Route 14 Stop",
         "feedStopIds": [
           "00002816",
           "00002817",
@@ -1687,6 +1688,8 @@
         "stationName": "Appleby GO",
         "stationId": "appleby-go",
         "feedStopIds": [
+          "1532",
+          "1535",
           "1541",
           "1542",
           "1543"
@@ -2855,8 +2858,13 @@
         "stationName": "University of Waterloo Station",
         "stationId": "university-waterloo",
         "feedStopIds": [
+          "1078",
           "1093",
           "1123",
+          "1223",
+          "1260",
+          "1262",
+          "1264",
           "3887",
           "3889",
           "6004",

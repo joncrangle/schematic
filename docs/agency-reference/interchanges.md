@@ -77,6 +77,13 @@ excluding one stop only lets discovery pair the next. Name the station as an
 exclusion endpoint would. It joins no discovered hub, though an override hub can
 still declare it.
 
+**Lost connections.** A compile writes nothing when it would drop a committed
+connection, or drop some of its stops from a hub, and names each one. Pin a real
+one with a hub override. List one that should go under `removed`, as a
+`left`/`right` pair with a `reason`; give an endpoint `feedStopIds` to let those
+stops leave a hub that stays. An agency, station or stop that no longer exists
+needs no entry. The nightly station refresh keeps the committed hub and logs it.
+
 **Names.** Normalization strips English and French direction and platform
 suffixes, keeps non-Latin letters, and never translates. Use overrides and
 schematic aliases for real naming differences. Light rail, subway, and rail

@@ -835,6 +835,90 @@
           "stationId": "brookfield-place"
         }
       ]
+    },
+    {
+      "id": "lirr-mta-bus-nice-broadway",
+      "endpoints": [
+        { "agencyId": "lirr", "stationName": "Broadway", "feedStopIds": ["11"] },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "SANFORD AV/162 ST",
+          "feedStopIds": ["500861", "500923"]
+        },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "NORTHERN BLVD/STATION RD",
+          "feedStopIds": ["501076"]
+        },
+        { "agencyId": "nice", "stationName": "162 St / Sanford", "feedStopIds": ["1508", "4695"] }
+      ]
+    },
+    {
+      "id": "lirr-mta-bus-nice-inwood",
+      "endpoints": [
+        { "agencyId": "lirr", "stationName": "Inwood", "feedStopIds": ["101"] },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "CENTRAL AV/VIRGINIA ST",
+          "feedStopIds": ["552704", "552705"]
+        },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "BAYVIEW AV /DOUGHTY BLVD",
+          "feedStopIds": ["552456", "552457"]
+        }
+      ]
+    },
+    {
+      "id": "lirr-mta-bus-nice-queensvillage",
+      "endpoints": [
+        { "agencyId": "lirr", "stationName": "Queens Village", "feedStopIds": ["175"] },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "JAMAICA AV/SPRINGFIELD BLVD",
+          "feedStopIds": ["501957", "503058"]
+        },
+        { "agencyId": "mta-bus", "stationName": "AMBOY LN/JAMAICA AV", "feedStopIds": ["500298"] },
+        {
+          "agencyId": "nice",
+          "stationName": "Springfield & Jamaica",
+          "stationId": "springfield-jamaica"
+        }
+      ]
+    },
+    {
+      "id": "mta-bus-mta-subway-nice-farrockawaymottav",
+      "endpoints": [
+        { "agencyId": "mta-bus", "stationName": "MOTT AV /CENTRAL AV", "feedStopIds": ["552445"] },
+        { "agencyId": "mta-bus", "stationName": "MOTT AV/BEACH 22 ST", "feedStopIds": ["553449"] },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Far Rockaway-Mott Av",
+          "stationId": "far-rockaway"
+        },
+        { "agencyId": "nice", "stationName": "Mott Av / Central", "feedStopIds": ["1003", "1004"] }
+      ]
+    },
+    {
+      "id": "mta-bus-mta-subway-nice-merrickblvdarcherav",
+      "endpoints": [
+        {
+          "agencyId": "mta-bus",
+          "stationName": "Merrick Blvd / Archer Av",
+          "stationId": "q44-sbs-merrick-blvd-archer-av"
+        },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "HILLSIDE AV/168 PL",
+          "feedStopIds": ["501320", "503984"]
+        },
+        { "agencyId": "mta-subway", "stationName": "169 St", "feedStopIds": ["F02N", "F02S"] },
+        {
+          "agencyId": "nice",
+          "stationName": "Jamaica Bus Terminal",
+          "stationId": "jamaica-bus-terminal"
+        }
+      ]
     }
   ],
   "exclusions": [],

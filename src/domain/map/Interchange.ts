@@ -116,5 +116,14 @@ export const InterchangeOverridesSchema = Schema.Struct({
   boardingIdentityAgencyIds: Schema.optional(Schema.Array(Schema.NonEmptyString)),
   /** Stations kept out of discovery entirely, when no nearby stop is a documented transfer. */
   isolated: Schema.optional(Schema.Array(InterchangeEndpointSchema)),
+  /**
+   * Committed connections a compile may drop. An endpoint's `feedStopIds` also lets those stops
+   * leave a hub that stays.
+   */
+  removed: Schema.optional(
+    Schema.Array(
+      Schema.Struct({ ...InterchangeExclusionSchema.fields, reason: Schema.NonEmptyString }),
+    ),
+  ),
 });
 export type InterchangeOverrides = Schema.Schema.Type<typeof InterchangeOverridesSchema>;

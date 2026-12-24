@@ -6,6 +6,7 @@ import * as registry from "~/agencies/registry";
 import type { InterchangeDataset, InterchangeOverrides } from "~/domain/map/Interchange";
 import * as seedCore from "../../scripts/lib/gtfs-seeder-core";
 import type { SeedTableRows } from "../../scripts/lib/gtfs-seeder-core";
+import { keepLostHubs } from "../../scripts/lib/interchange-losses";
 import { updateAgencyInterchanges } from "../../scripts/lib/station-data-refresh";
 import {
   compileRegionalInterchanges,
@@ -127,4 +128,51 @@ it("leaves a region the agency does not reach byte for byte, though its peers dr
   expect(await update([first, second], applied, station("Northfield", 50))).toEqual(["ca/first"]);
   expect(agenciesOf(first)).toEqual([["alpha", "delta"]]);
   expect(artifact(second)).toBe(untouched);
+});
+
+it("keeps a committed connection a new feed drops unless its stop is gone or it is removed", async () => {
+  const committed = {
+    alpha: station("Northfield", 50),
+    delta: station("Northfield", 50),
+    beta: station("Central", 45),
+    gamma: station("Central", 45),
+  };
+  const hubs = committedHubs(committed);
+  const refreshed = async (
+    tables: readonly SeedTableRows[],
+    overrides: Partial<InterchangeOverrides> = {},
+  ) => {
+    const first = region("ca/first", hubs("ca/first"), overrides);
+    await update([first, region("ca/second", hubs("ca/second"))], committed, tables);
+    return agenciesOf(first);
+  };
+  // The same stop, now too far off to be found again.
+  const moved = station("Northfield", 40);
+  const endpoint = (agencyId: string) => ({ agencyId, stationName: "Northfield" });
+  const removed = [{ left: endpoint("alpha"), right: endpoint("delta"), reason: "moved away" }];
+
+  expect(await refreshed(moved)).toEqual([["alpha", "delta"]]);
+  expect(await refreshed(moved, { removed })).toEqual([]);
+  expect(await refreshed(station("Northfield", 40, "northfield-2"))).toEqual([]);
+});
+
+it("keeps the other hubs of a station whose lost connection is restored", () => {
+  const hub = (id: string, ...stations: string[]) => ({
+    id,
+    endpoints: stations.map((stationId) => ({ agencyId: stationId, stationId, stationName: "" })),
+  });
+  const lost = hub("lost", "a", "b");
+  const same = hub("same", "a", "c");
+  const committed = new Map([["ca/first", [hub("changed", "a", "d"), lost, same]]]);
+  const compiled = new Map([
+    ["ca/first", [hub("changed", "a", "d", "e"), hub("new", "x", "y"), hub("same", "a", "c")]],
+  ]);
+  const losses = [{ hub: lost, left: lost.endpoints[0], stopIds: [] }];
+
+  expect(keepLostHubs(compiled, committed, losses).get("ca/first")).toEqual([
+    hub("changed", "a", "d"),
+    lost,
+    hub("new", "x", "y"),
+    same,
+  ]);
 });

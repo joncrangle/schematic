@@ -1359,6 +1359,93 @@
     ]
   },
   {
+    "id": "rabbittransit-towson-loop-ejoppardatblackdecker-52156b27d51b",
+    "endpoints": [
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "Joppa Rd. just past Black Decker",
+        "feedStopIds": [
+          "362"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "E. Joppa Rd at Black & Decker",
+        "stationId": "black-decker"
+      }
+    ]
+  },
+  {
+    "id": "rabbittransit-towson-loop-ejoppardatblackdecker-5c7e3c2c96f7",
+    "endpoints": [
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "701 E. Joppa Rd.  Black and Decker",
+        "feedStopIds": [
+          "783",
+          "999"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "E. Joppa Rd at Black & Decker",
+        "stationId": "black-decker"
+      }
+    ]
+  },
+  {
+    "id": "rabbittransit-towson-loop-towsontowncenter",
+    "endpoints": [
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "Fairmount Rd. at Dulaney Valley Rd.",
+        "feedStopIds": [
+          "1028"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "Towson Town Center",
+        "stationId": "town-center"
+      }
+    ]
+  },
+  {
+    "id": "rabbittransit-towson-loop-yorkrdatpennsylvaniaave-855e7a593161",
+    "endpoints": [
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "111 Chesapeake Ave.",
+        "feedStopIds": [
+          "244"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "York Rd at Pennsylvania Ave",
+        "stationId": "penn-york"
+      }
+    ]
+  },
+  {
+    "id": "rabbittransit-towson-loop-yorkrdatpennsylvaniaave-b7086bfec604",
+    "endpoints": [
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "York Rd. at W Pennsylvania Ave.",
+        "feedStopIds": [
+          "243",
+          "874"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "York Rd at Pennsylvania Ave",
+        "stationId": "penn-york"
+      }
+    ]
+  },
+  {
     "id": "rvta-flixbus-us-williamsport",
     "endpoints": [
       {
