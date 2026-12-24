@@ -816,7 +816,7 @@ function compileDayList() {
     ),
     list: new GatedPattern(
       /(?:\bservices?|\bclosed|\boperat(?:e|ing)|\brun(?:ning)?)\b.*\d/iu,
-      String.raw`^(?:as a reminder, |in observance of (?:the )?(?:${holiday}|holidays?)(?: holiday)?, )?(?<loss>${noService}|[^.;:()\d]{1,80}? (?:closed|will not (?:be )?(?:operate|run|operating|running)))(?: \(no (?<services>[^()]{1,100}) services?\))?(?: on|:)?(?: (?<weekly>${WEEKDAY})s (?:and|or))?(?<from> from)? (?<days>${dayList})(?:,? (?:per the holiday schedule|(?:for|in observance of) the holidays?))?[.!]?$`,
+      String.raw`^(?:as a reminder, |in observance of (?:the )?(?:${holiday}|holidays?)(?: holiday)?, )?(?<loss>${noService}|[^.;:()\d]{1,80}? (?:closed|will not (?:be )?(?:operate|run|operating|running)))(?: \(no (?<services>[^()]{1,100}) services?\))?(?: on|:| ?[-\u2013\u2014])?(?: (?<weekly>${WEEKDAY})s (?:and|or))?(?<from> from)? (?<days>${dayList})(?:,? (?:per the holiday schedule|(?:for|in observance of) (?:the holidays?|${holiday}(?: holiday)?)))?[.!]?$`,
       "iu",
     ),
     day: new RegExp(`(?<join>${joins})?${day((name, words) => `(?<${name}>${words})`)}`, "giu"),
