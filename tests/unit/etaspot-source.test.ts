@@ -89,7 +89,11 @@ function read(board: unknown, vehicles: unknown, maxSubrequests?: number) {
         Effect.succeed({
           routeIds: new Set(["R5"]),
           stopIds: new Set(["11", "12", "13"]),
-          stopsByCode: new Map([["200", ["12"]]]),
+          stopsByCode: new Map([
+            ["200", ["12"]],
+            ["13", ["13"]],
+            ["11", ["12"]],
+          ]),
         }),
       feeds: [
         {
@@ -107,7 +111,13 @@ function read(board: unknown, vehicles: unknown, maxSubrequests?: number) {
           get_stop_etas: board,
           get_vehicles: vehicles,
           get_routes: { get_routes: [{ id: 6, abbr: "6N " }] },
-          get_stops: { get_stops: [{ id: 8, extID: "200" }] },
+          get_stops: {
+            get_stops: [
+              { id: 8, extID: "200" },
+              { id: 10, extID: "13" },
+              { id: 14, extID: "11" },
+            ],
+          },
         }[service.get("service")!];
         return Response.json(body, { headers: { Date: new Date(now).toUTCString() } });
       }) as typeof fetch,
@@ -159,6 +169,11 @@ it("keeps readable rows beside a malformed one and rejects a board or refusal wi
       arrivals: [],
     });
   await expect(read({ errors: [] }, { errors: [] })).rejects.toThrow();
+});
+
+it("matches a stop whose code is its own ID, but not a code that is another stop's ID", async () => {
+  const { arrivals } = await read(board(row(10, "late"), row(14, "late")), fleet(bus("late")));
+  expect(arrivals.map(({ stopId }) => stopId)).toEqual(["13", "etaspot:14"]);
 });
 
 it("names a running route the manifest does not number", async () => {
