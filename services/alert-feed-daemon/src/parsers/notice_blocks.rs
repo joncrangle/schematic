@@ -211,6 +211,8 @@ pub struct NoticeBlocks {
     /// Reads route names from the lines above `Start Date:`.
     #[serde(default)]
     pub route_line: bool,
+    /// Starts the line that lists a notice's routes, such as `Route(s) 4, 7.`
+    pub route_label: Option<String>,
     #[serde(default)]
     pub fragment: bool,
     pub archive_after_minutes: Option<u32>,
@@ -746,9 +748,35 @@ fn header_routes(lines: &[&str], title: &str, route_names: &RouteNames) -> Vec<S
         .iter()
         .position(|line| START_DATE.is_match(line))
         .unwrap_or(0);
-    let labels: Vec<String> = lines[..start]
+    let named = lines[..start]
         .iter()
-        .filter(|line| **line != title && !POSTED_LINE.is_match(line))
+        .copied()
+        .filter(|line| *line != title && !POSTED_LINE.is_match(line));
+    listed_routes(named, route_names)
+}
+
+/// The routes on the lines that start with the publisher's own label, such as `Route(s) 4, 7.`
+fn labelled_routes(lines: &[&str], label: &str, route_names: &RouteNames) -> Vec<String> {
+    let named = lines.iter().filter_map(|line| {
+        let head = line.get(..label.len())?;
+        if !head.eq_ignore_ascii_case(label) {
+            return None;
+        }
+        let rest = &line[label.len()..];
+        let rest = rest
+            .strip_prefix(" :")
+            .or_else(|| rest.strip_prefix(':'))
+            .unwrap_or(rest);
+        Some(rest.strip_suffix('.').unwrap_or(rest))
+    });
+    listed_routes(named, route_names)
+}
+
+fn listed_routes<'a>(
+    lines: impl Iterator<Item = &'a str>,
+    route_names: &RouteNames,
+) -> Vec<String> {
+    let labels: Vec<String> = lines
         .flat_map(|line| {
             let line = PARENTHESES.replace_all(line, " ").replace('#', " ");
             LABEL_SPLIT
@@ -1143,7 +1171,9 @@ pub fn decode(
             .filter(|label| !is_blank(*label))
             .map(plain)
             .collect();
-        let routes = if blocks.route_line {
+        let routes = if let Some(label) = &blocks.route_label {
+            labelled_routes(&lines, label, route_names)
+        } else if blocks.route_line {
             header_routes(&lines, &title, route_names)
         } else if blocks.title_routes && labels.is_empty() {
             named_routes(&title, &wording.join("\n"), route_names)
@@ -1154,7 +1184,7 @@ pub fn decode(
         };
         let suffix = if archived {
             "-archive"
-        } else if blocks.title_routes && routes.is_empty() {
+        } else if (blocks.title_routes || blocks.route_label.is_some()) && routes.is_empty() {
             "-unrouted"
         } else {
             ""

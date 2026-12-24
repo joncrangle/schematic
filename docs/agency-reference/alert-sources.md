@@ -1178,6 +1178,9 @@ as in `.description > ul > li`, go deeper.
   leaving out a `Date:` line. They split at `&`, commas and `and`, and drop `#` and anything
   in parentheses. Every part must be a name in `routeNames`, or the notice stays systemwide.
   It needs `labelledDates`.
+- **`routeLabel`** gives the words that start the line listing a notice's routes, such as
+  `"Route(s)"` for `Route(s) 4, 7.` The line splits like a `routeLine` one. A missing line or
+  an unknown name makes the notice systemwide, with the category `notice-blocks-unrouted`.
 - **`fragment: true`** reads a bare HTML fragment, such as a Drupal `site_alert`
   response. Its leading `<!-- start | served | end -->` comment, in Unix seconds, sets the
   period.
