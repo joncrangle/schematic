@@ -1,6 +1,40 @@
 {
   "hubs": [
     {
+      "id": "golden-gate-transit-marin-transit-eblithedaleavetowerdr",
+      "badgeOffsets": { "golden-gate-transit": { "dx": -30, "dy": -62 } }
+    },
+    {
+      "id": "golden-gate-transit-marin-transit-paradisedrpad",
+      "badgeOffsets": { "golden-gate-transit": { "dx": -80, "dy": -24 } }
+    },
+    {
+      "id": "golden-gate-transit-marin-transit-luckydrpad",
+      "badgeOffsets": { "golden-gate-transit": { "dx": -88, "dy": 30 } }
+    },
+    {
+      "id": "marin-transit-smart-civiccentersmart",
+      "badgeOffsets": { "marin-transit": { "dx": 0, "dy": -62 } }
+    },
+    {
+      "id": "golden-gate-transit-marin-transit-4thstcst",
+      "badgeOffsets": {
+        "golden-gate-transit": { "dx": -20, "dy": 66 },
+        "marin-transit": { "dx": 0, "dy": -62 }
+      }
+    },
+    {
+      "id": "golden-gate-transit-marin-transit-sananselmohub",
+      "badgeOffsets": { "marin-transit": { "dx": 0, "dy": -62 } }
+    },
+    {
+      "id": "golden-gate-transit-marin-transit-manzanitaparkride",
+      "badgeOffsets": {
+        "golden-gate-transit": { "dx": -80, "dy": -65 },
+        "marin-transit": { "dx": -75, "dy": 46 }
+      }
+    },
+    {
       "id": "ac-transit-bart-hayward",
       "endpoints": [
         { "agencyId": "ac-transit", "stationId": "hayward-bart", "stationName": "Hayward BART" },
@@ -85,8 +119,11 @@
       "badgeOffsets": { "golden-gate-transit": { "dx": 0, "dy": -62 } }
     },
     {
-      "id": "golden-gate-transit-smart-sanrafaeltransitcenter",
-      "badgeOffsets": { "golden-gate-transit": { "dx": -72, "dy": -62 } }
+      "id": "golden-gate-transit-marin-transit-smart-sanrafaeltransitcenter",
+      "badgeOffsets": {
+        "marin-transit": { "dx": 112, "dy": 92 },
+        "golden-gate-transit": { "dx": -72, "dy": -62 }
+      }
     },
     {
       "id": "golden-gate-transit-sf-muni-missionst4thst",
@@ -498,6 +535,17 @@
     }
   ],
   "exclusions": [
+    {
+      "left": {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Almonte Blvd & Rosemont Ave"
+      },
+      "right": {
+        "agencyId": "marin-transit",
+        "stationId": "tam-junction",
+        "stationName": "Tam Junction"
+      }
+    },
     {
       "left": {
         "agencyId": "petaluma-transit",

@@ -1,0 +1,359 @@
+{
+  "id": "marin-transit",
+  "name": "Marin Transit",
+  "shortName": "Marin Transit",
+  "serviceArea": "Marin County, California",
+  "brandColor": "#1B65AC",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.815,
+      "maxLat": 38.325,
+      "minLon": -123.03,
+      "maxLon": -122.41
+    },
+    {
+      "minLat": 37.845,
+      "maxLat": 38.13,
+      "minLon": -122.98,
+      "maxLon": -122.605
+    }
+  ],
+  "focus": {
+    "lat": 37.9713,
+    "lon": -122.5228
+  },
+  "cityPresets": [
+    {
+      "name": "San Rafael Transit Center",
+      "lat": 37.971195,
+      "lon": -122.522396
+    },
+    {
+      "name": "Marin City Hub",
+      "lat": 37.872148,
+      "lon": -122.511586
+    },
+    {
+      "name": "Novato: Redwood & Grant",
+      "lat": 38.106571,
+      "lon": -122.570611
+    },
+    {
+      "name": "San Anselmo Hub",
+      "lat": 37.976546,
+      "lon": -122.562841
+    },
+    {
+      "name": "Mill Valley Depot",
+      "lat": 37.905523,
+      "lon": -122.547359
+    },
+    {
+      "name": "Point Reyes Station",
+      "lat": 38.067871,
+      "lon": -122.805611
+    }
+  ],
+  "popularSurfaceRoutes": ["35", "36", "71", "17", "49", "22", "30", "23", "228", "57"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Marin Transit",
+    "url": "https://marintransit.gov/developers",
+    "license": "Open Data Commons Attribution License 1.0"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Marin Transit GTFS",
+        "url": "https://marintransit.gov/data/google_transit.zip",
+        "cacheFileName": "marin-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1B65AC",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfsrt.marintransit.cadavl.com/ProfilGtfsRt2_0RSProducer-MT/VehiclePosition.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfsrt.marintransit.cadavl.com/ProfilGtfsRt2_0RSProducer-MT/TripUpdate.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfsrt.marintransit.cadavl.com/ProfilGtfsRt2_0RSProducer-MT/Alert.pb",
+      "format": "protobuf",
+      "ignoredStopIds": ["1876665"],
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://marintransit.gov/news",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".views-row",
+        "titleRoutes": true
+      },
+      "routeNames": {
+        "17": ["17"],
+        "22": ["22"],
+        "23": ["23"],
+        "30": ["30"],
+        "35": ["35"],
+        "36": ["36"],
+        "49": ["49"],
+        "57": ["57"],
+        "61": ["61"],
+        "68": ["68"],
+        "71": ["71"],
+        "219": ["219"],
+        "228": ["228"],
+        "233": ["233"],
+        "245": ["245"],
+        "613": ["613"],
+        "619": ["619"],
+        "625": ["625"],
+        "629": ["629"],
+        "654": ["654"]
+      },
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["17", "22", "35", "36", "49", "57", "68", "71"],
+    "rules": [
+      {
+        "priority": 670,
+        "match": {
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 660,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "textPatterns": ["\\bexpected to impact marin transit local bus service the week of\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 659,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "outdatedTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 658,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "outdatedTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 657,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "titleIncludes": ["service change"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 600,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\broutes? [0-9]+X?\\b(?:(?!\\btrips?\\b)[^.]){0,60}\\b(is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|not (running|operating|in service))\\b",
+            "\\bno (bus )?service (today|until further notice|on routes?)\\b",
+            "\\broutes? [0-9]+X?\\b[^.]{0,60}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 595,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bdetours?\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moved|relocated|closed)\\b",
+            "\\bmoved to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 594,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "textPatterns": [
+            "\\bdetours?\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moved|relocated|closed)\\b",
+            "\\bmoved to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 590,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*|cancel\\w*|suspend\\w*|suspension)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|impacts?)\\b",
+            "\\breduced (holiday )?(schedule|service)\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moving|moved|(not|be) (be )?serv\\w+)\\b",
+            "\\bmoved to\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating|in service)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 589,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*|cancel\\w*|suspend\\w*|suspension)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|impacts?)\\b",
+            "\\breduced (holiday )?(schedule|service)\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moving|moved|(not|be) (be )?serv\\w+)\\b",
+            "\\bmoved to\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating|in service)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 585,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 584,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 101,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 99,
+        "match": {
+          "effects": ["MODIFIED_SERVICE", "STOP_MOVED"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

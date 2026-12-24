@@ -2682,6 +2682,17 @@
       },
       "tripBuckets": 1
     },
+    "marin-transit": {
+      "sourceHash": "cc00e260a51c12072c2da81ef9160aaa07ce49ba8c8b5234e779395a6b98485a",
+      "generation": "5fef7c93dca5eb477baf692aa32b3f6f194d7276b21b2bce03fd1ad49625996a",
+      "trips": {
+        "0": {
+          "hash": "b0271b4d7f49cf93e793dc3d1e0b6829ed16b86395716e8bee21c3d6b360138a",
+          "bytes": 13789
+        }
+      },
+      "tripBuckets": 1
+    },
     "maui-bus": {
       "sourceHash": "3c48f1a79b65cb3a1185173a1632f11f03404c1be731c36e40a7a2c0a5cfd62a",
       "generation": "de174d007f65299400d374a4693ac19d2dcd5cd1808bd6743bc9fdd364b07fee",
