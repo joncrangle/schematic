@@ -189,6 +189,8 @@ this requirement.
   departure.
 - `splitByLine: true` gives a station one card per line (as GO does). The
   default is one combined card.
+- `nearbyCards: true` lists the mode's stations in Nearby and Saved instead of its routes. Use it
+  when the station board says what a route card can't, such as a cancelled sailing.
 - `boardFeed: "station_departures"` makes the mode's cards read that feed alone. Use it
   where the agency's bulk trip feed names wrong destinations for the mode, or costs far
   more to read. A failed read then keeps the last board as stale instead of falling back.

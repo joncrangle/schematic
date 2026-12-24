@@ -116,7 +116,7 @@
     ]
   },
   {
-    "id": "community-transit-everett-transit-sound-transit-rail-mukilteo",
+    "id": "community-transit-everett-transit-sound-transit-rail-washington-state-ferries-mukilteo",
     "endpoints": [
       {
         "agencyId": "community-transit",
@@ -141,16 +141,26 @@
         "agencyId": "sound-transit-rail",
         "stationName": "Mukilteo Station",
         "stationId": "mukilteo"
+      },
+      {
+        "agencyId": "washington-state-ferries",
+        "stationName": "Mukilteo",
+        "stationId": "mukilteo"
       }
     ],
     "badgeOffsets": {
       "everett-transit": {
-        "dx": -65.05,
-        "dy": 0
+        "dx": -65,
+        "dy": 0,
+        "layout": "vertical"
       },
       "sound-transit-rail": {
-        "dx": 45.8,
+        "dx": 68.97,
         "dy": 0
+      },
+      "washington-state-ferries": {
+        "dx": 0,
+        "dy": -28
       }
     }
   },
@@ -1086,6 +1096,56 @@
         "dx": 0,
         "dy": 48,
         "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "island-transit-washington-state-ferries-clintonferry",
+    "endpoints": [
+      {
+        "agencyId": "island-transit",
+        "stationName": "Clinton Ferry",
+        "stationId": "clinton-ferry"
+      },
+      {
+        "agencyId": "washington-state-ferries",
+        "stationName": "Clinton",
+        "stationId": "clinton"
+      }
+    ],
+    "badgeOffsets": {
+      "island-transit": {
+        "dx": -40.65,
+        "dy": -28
+      },
+      "washington-state-ferries": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "island-transit-washington-state-ferries-coupevilleferry",
+    "endpoints": [
+      {
+        "agencyId": "island-transit",
+        "stationName": "Coupeville Ferry",
+        "stationId": "coupeville-ferry"
+      },
+      {
+        "agencyId": "washington-state-ferries",
+        "stationName": "Coupeville",
+        "stationId": "coupeville"
+      }
+    ],
+    "badgeOffsets": {
+      "island-transit": {
+        "dx": -38.65,
+        "dy": 0
+      },
+      "washington-state-ferries": {
+        "dx": 0,
+        "dy": -28
       }
     }
   },
@@ -3116,6 +3176,181 @@
     ]
   },
   {
+    "id": "king-county-metro-washington-state-ferries-fauntleroybarton",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Fauntleroy & Barton",
+        "stationId": "fauntleroy-barton",
+        "feedStopIds": [
+          "19670",
+          "20250"
+        ]
+      },
+      {
+        "agencyId": "washington-state-ferries",
+        "stationName": "Fauntleroy",
+        "stationId": "fauntleroy"
+      }
+    ],
+    "badgeOffsets": {
+      "king-county-metro": {
+        "dx": 38.65,
+        "dy": 0
+      },
+      "washington-state-ferries": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "king-county-metro-washington-state-ferries-seattle",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Alaskan Way & Columbia St",
+        "feedStopIds": [
+          "1559"
+        ]
+      },
+      {
+        "agencyId": "washington-state-ferries",
+        "stationName": "Seattle",
+        "stationId": "seattle"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-washington-state-ferries-tahlequah",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "SW Tahlequah Rd & Sr 163",
+        "feedStopIds": [
+          "47255"
+        ]
+      },
+      {
+        "agencyId": "washington-state-ferries",
+        "stationName": "Tahlequah",
+        "stationId": "tahlequah"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-washington-state-ferries-vashonisland",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Vashon Ferry Dock & 103rd Ave SW",
+        "feedStopIds": [
+          "46766",
+          "46769"
+        ]
+      },
+      {
+        "agencyId": "washington-state-ferries",
+        "stationName": "Vashon Island",
+        "stationId": "vashon-island"
+      }
+    ]
+  },
+  {
+    "id": "kitsap-transit-washington-state-ferries-bainbridgeislandtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "kitsap-transit",
+        "stationName": "Bainbridge Island Transit Center",
+        "stationId": "bainbridge-tc",
+        "feedStopIds": [
+          "1017",
+          "1478",
+          "573"
+        ]
+      },
+      {
+        "agencyId": "washington-state-ferries",
+        "stationName": "Bainbridge Island",
+        "stationId": "bainbridge-island"
+      }
+    ],
+    "badgeOffsets": {
+      "kitsap-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "washington-state-ferries": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "kitsap-transit-washington-state-ferries-bremertontransportationcenter",
+    "endpoints": [
+      {
+        "agencyId": "kitsap-transit",
+        "stationName": "Bremerton Transportation Center",
+        "stationId": "bremerton-tc",
+        "feedStopIds": [
+          "1",
+          "1239",
+          "1246",
+          "230",
+          "241",
+          "477",
+          "547",
+          "82"
+        ]
+      },
+      {
+        "agencyId": "washington-state-ferries",
+        "stationName": "Bremerton",
+        "stationId": "bremerton"
+      }
+    ],
+    "badgeOffsets": {
+      "kitsap-transit": {
+        "dx": -44.65,
+        "dy": -28
+      },
+      "washington-state-ferries": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "kitsap-transit-washington-state-ferries-southworthferrydock",
+    "endpoints": [
+      {
+        "agencyId": "kitsap-transit",
+        "stationName": "Southworth Ferry Dock",
+        "stationId": "southworth",
+        "feedStopIds": [
+          "259",
+          "969"
+        ]
+      },
+      {
+        "agencyId": "washington-state-ferries",
+        "stationName": "Southworth",
+        "stationId": "southworth"
+      }
+    ],
+    "badgeOffsets": {
+      "kitsap-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "washington-state-ferries": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "lewis-county-transit-amtrak-centralia",
     "endpoints": [
       {
@@ -3709,6 +3944,23 @@
         "feedStopIds": [
           "pierce:1850"
         ]
+      }
+    ]
+  },
+  {
+    "id": "pierce-transit-washington-state-ferries-pointdefiance",
+    "endpoints": [
+      {
+        "agencyId": "pierce-transit",
+        "stationName": "Pt Defiance Ferry Terminal",
+        "feedStopIds": [
+          "2289"
+        ]
+      },
+      {
+        "agencyId": "washington-state-ferries",
+        "stationName": "Point Defiance",
+        "stationId": "point-defiance"
       }
     ]
   },

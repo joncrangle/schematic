@@ -669,6 +669,8 @@ import sunMetroManifestRaw from "./us/tx/sun-metro/manifest.json";
 import sunMetroSchematicRaw from "./us/tx/sun-metro/schematic.json";
 import riptaManifestRaw from "./us/ri/ripta/manifest.json";
 import riptaSchematicRaw from "./us/ri/ripta/schematic.json";
+import washingtonStateFerriesManifestRaw from "./us/wa/washington-state-ferries/manifest.json";
+import washingtonStateFerriesSchematicRaw from "./us/wa/washington-state-ferries/schematic.json";
 import yakimaTransitManifestRaw from "./us/wa/yakima-transit/manifest.json";
 import yakimaTransitSchematicRaw from "./us/wa/yakima-transit/schematic.json";
 import soundTransitRailManifestRaw from "./us/wa/sound-transit-rail/manifest.json";
@@ -1484,6 +1486,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(pierceTransitManifestRaw, pierceTransitSchematicRaw),
   lazyDefinition(sunMetroManifestRaw, sunMetroSchematicRaw),
   lazyDefinition(riptaManifestRaw, riptaSchematicRaw),
+  lazyDefinition(washingtonStateFerriesManifestRaw, washingtonStateFerriesSchematicRaw),
   lazyDefinition(yakimaTransitManifestRaw, yakimaTransitSchematicRaw),
   lazyDefinition(metrolinkTulsaManifestRaw, metrolinkTulsaSchematicRaw),
   lazyDefinition(intercityTransitManifestRaw, intercityTransitSchematicRaw),

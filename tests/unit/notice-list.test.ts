@@ -1,9 +1,11 @@
+import * as Effect from "effect/Effect";
 import { describe, expect, it } from "vitest";
 import {
   decodeNoticeList,
   type NoticeList,
   noticeListRequest,
 } from "~/infrastructure/realtime/noticeListParser";
+import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import contract from "../fixtures/notice-list/contract.json";
 
 const { source, now, timeZone, routeNames, notice: shared, request } = contract;
@@ -51,4 +53,29 @@ describe("notice list", () => {
   it.each(contract.requests.slice(1))("requests no list from $html", ({ html }) => {
     expect(() => noticeListRequest(html, source, request)).toThrow();
   });
+});
+
+it("asks a JSON list for JSON, because some APIs answer a browser's request with XML", async () => {
+  const accepts: string[] = [];
+  await Effect.runPromise(
+    fetchAgencyAlerts({
+      agencyId: "fixture-json-list",
+      sources: [
+        {
+          type: "web",
+          parser: "notice-list",
+          url: "https://example.test/alerts",
+          coverage: "partial",
+          noticeList: { id: "id", title: "title" },
+        },
+      ],
+      now: () => now,
+      timeZone,
+      fetch: async (_input, init) => {
+        accepts.push(new Headers(init?.headers).get("Accept") ?? "");
+        return new Response(JSON.stringify([{ id: 1, title: "Notice" }]));
+      },
+    }),
+  );
+  expect(accepts[0]).toMatch(/^application\/json/);
 });

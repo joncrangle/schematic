@@ -100,3 +100,16 @@ it("signs a UTC minute with private feed secrets and redacts both query credenti
     applyFeedAuthRequest("https://example.test/feed", auth, { getSecret: () => undefined }),
   ).rejects.toThrow("Missing signed feed credentials");
 });
+
+it("drops the request URL a runtime attaches to its network error", async () => {
+  const { redactFeedCause } = await import("~/infrastructure/realtime/feedAuth");
+  const auth: FeedAuth = { type: "query_param", parameterName: "code", secretName: "FEED_CODE" };
+  const url = "https://example.test/feed?code=sample-code";
+  const cause = redactFeedCause(
+    Object.assign(new TypeError(`Unable to connect to ${url}`), { code: "ENOTFOUND", path: url }),
+    auth,
+  );
+  expect(cause).toMatchObject({ name: "TypeError", code: "ENOTFOUND" });
+  expect(cause).not.toHaveProperty("path");
+  expect(String(cause)).not.toContain("sample-code");
+});

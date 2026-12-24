@@ -941,6 +941,7 @@ Reads any page backed by a JSON list of notices, from field names the manifest d
 
 Prefer it to a new parser for one operator's JSON. A field is a name or a dotted path.
 Leave out `items` when the response is itself the list.
+A source without `script` or `request` is asked for JSON, since some APIs send a browser XML.
 
 - **`script`** is the ID of the page's script element that holds the JSON. Without it, the
   response is the JSON.

@@ -77,6 +77,21 @@
       ]
     },
     {
+      "id": "king-county-metro-washington-state-ferries-seattle",
+      "endpoints": [
+        {
+          "agencyId": "king-county-metro",
+          "stationName": "Alaskan Way & Columbia St",
+          "feedStopIds": ["1559"]
+        },
+        {
+          "agencyId": "washington-state-ferries",
+          "stationId": "seattle",
+          "stationName": "Seattle"
+        }
+      ]
+    },
+    {
       "id": "intercity-transit-st-express-lakewood-station",
       "endpoints": [
         {
