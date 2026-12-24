@@ -121,6 +121,22 @@ describe("agency:check", () => {
     expect(checks(provider)).not.toContain("station-index");
   });
 
+  it("rejects a drawn station the station index leaves out", () => {
+    const provider = getAgencyById("milton")!;
+    const unindexed = {
+      ...provider,
+      schematic: {
+        ...provider.schematic!,
+        stationIndex: provider.schematic!.stationIndex!.slice(1),
+      },
+    };
+
+    expect(checkAgencyProvider(unindexed).issues.map(({ check }) => check)).toContain(
+      "station-index",
+    );
+    expect(checkAgencyProvider(provider).issues).toEqual([]);
+  });
+
   it("reports an unknown agency id", () => {
     const result = checkRegisteredAgencies(["not-registered"]);
 
