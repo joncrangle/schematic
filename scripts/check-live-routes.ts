@@ -31,7 +31,11 @@ async function checkAgency(provider: AgencyProvider): Promise<readonly string[] 
   const lookups = selectStationTripLookups(
     id,
     identities(id),
-    Effect.succeed({ getRoutesForTrips: () => Effect.succeed(new Map()) }),
+    Effect.succeed({
+      getRoutesForTrips: () => Effect.succeed(new Map()),
+      getTripTerminals: () => Effect.succeed(new Map()),
+      getDirectionsForTrips: () => Effect.succeed(new Map()),
+    }),
   );
   const calls = [];
   for (const feed of provider.realtime?.feeds ?? []) {
