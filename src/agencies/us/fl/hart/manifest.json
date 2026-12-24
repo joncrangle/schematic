@@ -1,0 +1,335 @@
+{
+  "id": "hart",
+  "name": "Hillsborough Area Regional Transit Authority",
+  "shortName": "HART",
+  "serviceArea": "Tampa and Hillsborough County, Florida",
+  "brandColor": "#09346D",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 27.89,
+      "maxLat": 28.1,
+      "minLon": -82.6,
+      "maxLon": -82.2
+    },
+    {
+      "minLat": 28.1,
+      "maxLat": 28.2,
+      "minLon": -82.45,
+      "maxLon": -82.28
+    },
+    {
+      "minLat": 28.1,
+      "maxLat": 28.135,
+      "minLon": -82.52,
+      "maxLon": -82.49
+    },
+    {
+      "minLat": 27.845,
+      "maxLat": 27.89,
+      "minLon": -82.56,
+      "maxLon": -82.28
+    },
+    {
+      "minLat": 27.7,
+      "maxLat": 27.845,
+      "minLon": -82.46,
+      "maxLon": -82.36
+    }
+  ],
+  "focus": {
+    "lat": 27.955,
+    "lon": -82.458
+  },
+  "cityPresets": [
+    {
+      "name": "Marion Transit Center",
+      "lat": 27.955086,
+      "lon": -82.45843
+    },
+    {
+      "name": "Centro Ybor",
+      "lat": 27.961063,
+      "lon": -82.441234
+    },
+    {
+      "name": "University Area Transit Center",
+      "lat": 28.066524,
+      "lon": -82.42963
+    },
+    {
+      "name": "Netpark Transfer Center",
+      "lat": 27.989772,
+      "lon": -82.391445
+    },
+    {
+      "name": "Tampa Airport",
+      "lat": 27.962434,
+      "lon": -82.535856
+    },
+    {
+      "name": "Brandon Mall",
+      "lat": 27.932047,
+      "lon": -82.324894
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "1",
+    "400",
+    "800",
+    "6",
+    "34",
+    "12",
+    "16",
+    "39",
+    "45",
+    "5",
+    "32",
+    "38",
+    "30",
+    "360LX",
+    "275LX"
+  ],
+  "modes": ["bus", "streetcar"],
+  "stationService": [
+    {
+      "routeType": "bus"
+    },
+    {
+      "routeType": "streetcar"
+    }
+  ],
+  "attribution": {
+    "name": "Hillsborough Area Regional Transit Authority (HART); TECO Line Streetcar; Swiftly",
+    "url": "https://www.gohart.org/",
+    "license": "Data: Hillsborough Area Regional Transit Authority (HART). Live estimates are provided by Swiftly.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["1"],
+    "feeds": [
+      {
+        "name": "HART GTFS",
+        "url": "http://www.gohart.org/google/google_transit.zip",
+        "cacheFileName": "hart-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#09346D",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/tampa",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.gohart.org/Pages/maps-alerts-detours.aspx",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "runtimeUserAgent": "named",
+      "noticeBlocks": {
+        "block": ".detour-row",
+        "titleRoutes": true
+      },
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600,
+      "routeNames": {
+        "1": ["1"],
+        "5": ["5"],
+        "6": ["6"],
+        "7": ["7"],
+        "8": ["8"],
+        "9": ["9"],
+        "10": ["10"],
+        "12": ["12"],
+        "14": ["14"],
+        "15": ["15"],
+        "16": ["16"],
+        "19": ["19"],
+        "30": ["30"],
+        "31": ["31"],
+        "32": ["32"],
+        "33": ["33"],
+        "34": ["34"],
+        "36": ["36"],
+        "37": ["37"],
+        "38": ["38"],
+        "39": ["39"],
+        "42": ["42"],
+        "44": ["44"],
+        "45": ["45"],
+        "46": ["46"],
+        "48": ["48"],
+        "275LX": ["275LX"],
+        "360LX": ["360LX"],
+        "400": ["400"],
+        "576": ["576"],
+        "800": ["800"]
+      }
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.gohart.org/Pages/maps-alerts-detours.aspx",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "runtimeUserAgent": "named",
+      "noticeBlocks": {
+        "block": "[id^=\"rssFeed\"]",
+        "titleRoutes": true
+      },
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600,
+      "routeNames": {
+        "1": ["1"],
+        "5": ["5"],
+        "6": ["6"],
+        "7": ["7"],
+        "8": ["8"],
+        "9": ["9"],
+        "10": ["10"],
+        "12": ["12"],
+        "14": ["14"],
+        "15": ["15"],
+        "16": ["16"],
+        "19": ["19"],
+        "30": ["30"],
+        "31": ["31"],
+        "32": ["32"],
+        "33": ["33"],
+        "34": ["34"],
+        "36": ["36"],
+        "37": ["37"],
+        "38": ["38"],
+        "39": ["39"],
+        "42": ["42"],
+        "44": ["44"],
+        "45": ["45"],
+        "46": ["46"],
+        "48": ["48"],
+        "275LX": ["275LX"],
+        "360LX": ["360LX"],
+        "400": ["400"],
+        "576": ["576"],
+        "800": ["800"]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "400", "800", "6", "34", "39", "32", "30", "19", "8"],
+    "rules": [
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "America/New_York"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 255,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "outdatedTimezone": "America/New_York"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 254,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "titleIncludes": ["event detour", "event detours"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(route|routes|service|buses|streetcar)\\b[^.]{0,40}\\b(is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|discontinued)\\b",
+            "\\bno (bus |streetcar )?service\\b",
+            "\\b(route|routes|service|buses|streetcars?)\\b[^.]{0,40}\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(closed|relocated|moved)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
