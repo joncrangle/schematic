@@ -1,0 +1,319 @@
+{
+  "id": "rtc-washoe",
+  "name": "RTC Washoe",
+  "shortName": "RTC",
+  "serviceArea": "Reno, Sparks and Washoe County, Nevada",
+  "brandColor": "#00558C",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nv"
+  },
+  "bounds": [
+    {
+      "minLat": 39.450389,
+      "maxLat": 39.499906,
+      "minLon": -119.799333,
+      "maxLon": -119.750823
+    },
+    {
+      "minLat": 39.512984,
+      "maxLat": 39.53835,
+      "minLon": -119.896722,
+      "maxLon": -119.851737
+    },
+    {
+      "minLat": 39.550101,
+      "maxLat": 39.59662,
+      "minLon": -119.79873,
+      "maxLon": -119.751731
+    },
+    {
+      "minLat": 39.500667,
+      "maxLat": 39.549752,
+      "minLon": -119.799951,
+      "maxLon": -119.750228
+    },
+    {
+      "minLat": 39.603492,
+      "maxLat": 39.649877,
+      "minLon": -119.897019,
+      "maxLon": -119.851157
+    },
+    {
+      "minLat": 39.157416,
+      "maxLat": 39.198762,
+      "minLon": -119.777841,
+      "maxLon": -119.763381
+    },
+    {
+      "minLat": 39.501609,
+      "maxLat": 39.528511,
+      "minLon": -119.849748,
+      "maxLon": -119.800254
+    },
+    {
+      "minLat": 39.528531,
+      "maxLat": 39.548341,
+      "minLon": -119.849748,
+      "maxLon": -119.800254
+    },
+    {
+      "minLat": 39.400702,
+      "maxLat": 39.449742,
+      "minLon": -119.773576,
+      "maxLon": -119.750899
+    },
+    {
+      "minLat": 39.552646,
+      "maxLat": 39.599877,
+      "minLon": -119.843843,
+      "maxLon": -119.82434
+    },
+    {
+      "minLat": 39.541057,
+      "maxLat": 39.542592,
+      "minLon": -119.698998,
+      "maxLon": -119.69789
+    },
+    {
+      "minLat": 39.6002,
+      "maxLat": 39.620832,
+      "minLon": -119.780755,
+      "maxLon": -119.763312
+    },
+    {
+      "minLat": 39.505694,
+      "maxLat": 39.547933,
+      "minLon": -119.74962,
+      "maxLon": -119.700843
+    },
+    {
+      "minLat": 39.486018,
+      "maxLat": 39.499253,
+      "minLon": -119.749482,
+      "maxLon": -119.747832
+    },
+    {
+      "minLat": 39.487716,
+      "maxLat": 39.499314,
+      "minLon": -119.812745,
+      "maxLon": -119.800025
+    },
+    {
+      "minLat": 39.441623,
+      "maxLat": 39.448743,
+      "minLon": -119.749177,
+      "maxLon": -119.746192
+    },
+    {
+      "minLat": 39.550239,
+      "maxLat": 39.552842,
+      "minLon": -119.748727,
+      "maxLon": -119.748107
+    },
+    {
+      "minLat": 39.600295,
+      "maxLat": 39.613374,
+      "minLon": -119.849687,
+      "maxLon": -119.84439
+    },
+    {
+      "minLat": 39.651481,
+      "maxLat": 39.654771,
+      "minLon": -119.896981,
+      "maxLon": -119.876693
+    }
+  ],
+  "focus": {
+    "lat": 39.52996,
+    "lon": -119.81081
+  },
+  "cityPresets": [
+    {
+      "name": "4th Street Station",
+      "lat": 39.52996,
+      "lon": -119.81081
+    },
+    {
+      "name": "Centennial Plaza",
+      "lat": 39.53453,
+      "lon": -119.76161
+    },
+    {
+      "name": "Meadowood Mall Transfer Center",
+      "lat": 39.47184,
+      "lon": -119.78297
+    }
+  ],
+  "popularSurfaceRoutes": ["VRGN", "LNCN", "1", "2", "7", "9", "12", "56"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "RTC Washoe",
+    "url": "https://rtcwashoe.com/terms-of-use/",
+    "license": "RTC Washoe publishes its timetable and realtime feeds without a key or sign-in. No explicit open-data licence or reuse refusal for them was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "RTC Washoe GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/rtc-nv-us/rtc-nv-us.zip",
+        "cacheFileName": "rtc-washoe-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00558C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfs-rt.rtcwashoe.vontascloud.com/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfs-rt.rtcwashoe.vontascloud.com/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfs-rt.rtcwashoe.vontascloud.com/TMGTFSRealTimeWebService/Alert/Alerts.pb",
+      "language": "en",
+      "coverage": "partial",
+      "format": "protobuf"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://rtcwashoe.com/alerts/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "noticeBlocks": {
+        "block": ".card-NO",
+        "title": ".card-title",
+        "body": ".card-text",
+        "titleRoutes": true
+      },
+      "routeNames": {
+        "1": ["Route 1", "1"],
+        "2": ["Route 2", "2"],
+        "4": ["Route 4", "4"],
+        "5": ["Route 5", "5"],
+        "6": ["Route 6", "6"],
+        "7": ["Route 7", "7"],
+        "9": ["Route 9", "9"],
+        "11": ["Route 11", "11"],
+        "12": ["Route 12", "12"],
+        "13": ["Route 13", "13"],
+        "14": ["Route 14", "14"],
+        "15": ["Route 15", "15"],
+        "16": ["Route 16", "16"],
+        "18": ["Route 18", "18"],
+        "21": ["Route 21", "21"],
+        "54": ["Route 54", "54"],
+        "56": ["Route 56", "56"],
+        "CRSN": ["Route CRSN", "Regional Connector"],
+        "LNCN": [
+          "Route LNCN",
+          "Route LNCL",
+          "Lincoln Line",
+          "Rapid Lincoln Line",
+          "Route Rapid Lincoln Line"
+        ],
+        "VRGN": ["Route VRGN", "Virginia Line", "Rapid Virginia Line", "Route Rapid Virginia Line"]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "6",
+      "7",
+      "9",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "18",
+      "21",
+      "54",
+      "56",
+      "CRSN",
+      "LNCN",
+      "VRGN"
+    ],
+    "rules": [
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": ["\\bclos(?:ed|ure|ures)\\b", "\\bwill not be serviced\\b", "\\bdetour"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
