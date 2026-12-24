@@ -158,6 +158,8 @@ import coastRtaManifestRaw from "./us/sc/coast-rta/manifest.json";
 import coastRtaSchematicRaw from "./us/sc/coast-rta/schematic.json";
 import siouxAreaMetroManifestRaw from "./us/sd/sioux-area-metro/manifest.json";
 import siouxAreaMetroSchematicRaw from "./us/sd/sioux-area-metro/schematic.json";
+import ycatManifestRaw from "./us/az/ycat/manifest.json";
+import ycatSchematicRaw from "./us/az/ycat/schematic.json";
 import mountainLineFlagstaffManifestRaw from "./us/az/mountain-line-flagstaff/manifest.json";
 import mountainLineFlagstaffSchematicRaw from "./us/az/mountain-line-flagstaff/schematic.json";
 import harrisonburgTransitManifestRaw from "./us/va/harrisonburg-transit/manifest.json";
@@ -1388,6 +1390,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(nycFerryManifestRaw, nycFerrySchematicRaw),
   lazyDefinition(beeLineManifestRaw, beeLineSchematicRaw),
   lazyDefinition(mountainLineFlagstaffManifestRaw, mountainLineFlagstaffSchematicRaw),
+  lazyDefinition(ycatManifestRaw, ycatSchematicRaw),
   lazyDefinition(rvtaManifestRaw, rvtaSchematicRaw),
   lazyDefinition(emtaManifestRaw, emtaSchematicRaw),
   lazyDefinition(suffolkCountyTransitManifestRaw, suffolkCountyTransitSchematicRaw),

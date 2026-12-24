@@ -6252,6 +6252,31 @@
     ]
   },
   {
+    "id": "amtrak-ycat-yumaamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Yuma Amtrak",
+        "feedStopIds": [
+          "YUM"
+        ]
+      },
+      {
+        "agencyId": "ycat",
+        "stationName": "Downtown Transit Center",
+        "stationId": "downtown",
+        "feedStopIds": [
+          "37",
+          "38",
+          "411",
+          "419",
+          "616",
+          "657"
+        ]
+      }
+    ]
+  },
+  {
     "id": "camtran-flixbus-us-ebensburg",
     "endpoints": [
       {
@@ -6900,7 +6925,7 @@
     ]
   },
   {
-    "id": "flixbus-us-imperial-valley-transit-statestreet7thelcentro",
+    "id": "flixbus-us-imperial-valley-transit-ycat-statestreet7thelcentro",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -6912,9 +6937,32 @@
       {
         "agencyId": "imperial-valley-transit",
         "stationName": "State Street & 7th, El Centro",
+        "stationId": "el-centro",
+        "feedStopIds": [
+          "112",
+          "113",
+          "114",
+          "115",
+          "117",
+          "70"
+        ]
+      },
+      {
+        "agencyId": "ycat",
+        "stationName": "El Centro, 7th & State",
         "stationId": "el-centro"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "imperial-valley-transit": {
+        "dx": 59.5,
+        "dy": 28
+      },
+      "ycat": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "flixbus-us-indygo-indianapolisairport",
@@ -9772,6 +9820,23 @@
         "agencyId": "yamhill-county-transit",
         "stationName": "Spirit Mountain Casino",
         "stationId": "spirit-mountain-casino"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-ycat-yumapalmsparkway",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Yuma County Area Transit",
+        "feedStopIds": [
+          "af46fdfc-3041-465c-a8be-a6a11670dfa8"
+        ]
+      },
+      {
+        "agencyId": "ycat",
+        "stationName": "Yuma Palms Parkway",
+        "stationId": "yuma-palms"
       }
     ]
   }
