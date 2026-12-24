@@ -83,6 +83,12 @@
         "url": "https://www.chatham-kent.ca/transit/serviceupdates/Pages/Holiday-Hours.aspx"
       },
       {
+        "date": "2026-12-26",
+        "text": "Ride CK does not operate on the below holidays: Boxing Day",
+        "url": "https://www.chatham-kent.ca/transit/serviceupdates/Pages/Holiday-Hours.aspx",
+        "routeIds": ["1", "2", "3", "4", "5"]
+      },
+      {
         "date": "2027-01-01",
         "text": "Ride CK does not operate on the below holidays: New Year's Day",
         "url": "https://www.chatham-kent.ca/transit/serviceupdates/Pages/Holiday-Hours.aspx"

@@ -218,6 +218,12 @@
   "alertInterpretation": {
     "statedClosures": [
       {
+        "date": "2026-12-24",
+        "text": "Christmas Eve: Thursday, December 24th, 2026. NO service will be provided for the Route 6c, 9c, 11, 15, and 16.",
+        "url": "https://www.westmorelandtransit.com/holiday-fixedroute-schedules/",
+        "routeIds": ["11", "15", "16"]
+      },
+      {
         "date": "2026-12-25",
         "text": "Westmoreland Transit does not provide service on the following holidays: Christmas Day",
         "url": "https://www.westmorelandtransit.com/schedules/"
