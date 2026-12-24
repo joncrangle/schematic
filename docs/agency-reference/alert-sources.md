@@ -1835,6 +1835,12 @@ These run after decoding, for direct and daemon sources alike:
   are suspended Christmas Day" close each listed day. An exception, a time or a
   range leaves the sentence unread.
 
+  A day may head its own suspension, as in "Monday, January 18th - FT service will
+  be suspended in honor of Martin Luther King Jr.'s birthday". The weekday must
+  match the date, and only a holiday may follow as the reason. A title naming
+  just a holiday and the stop, as in "MLK Day: Service suspended", casts no doubt
+  when that holiday is one of the days the text closes.
+
   A notice whose every stated closed day was read carries
   `sourceFields.closedDaysRead: true`. When
   its own wording rates as a suspension on every day, match that field in a rule
