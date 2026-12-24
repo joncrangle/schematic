@@ -2158,6 +2158,17 @@
       },
       "tripBuckets": 1
     },
+    "jtran": {
+      "sourceHash": "2725deed7f3e699dfbff67546e83f440d25deed826316e701cb4f7f71b953a1b",
+      "generation": "fcc5aa9debe100c1c4ebc1352446dbebc59c029e62a42e8c31c889a6d53aaf99",
+      "trips": {
+        "0": {
+          "hash": "804857ece14687111878c1fba84cfd46262f244bf1497c317e1384c12d8a31b0",
+          "bytes": 5723
+        }
+      },
+      "tripBuckets": 1
+    },
     "kalamazoo-metro": {
       "sourceHash": "c7798647cac28123aa86489bd219c01e035078a436622beef1c151825919eafb",
       "generation": "31baea2d2f6ca2750a6efb7f89a0c302c6f69c35357ea7436154656a588dc360",

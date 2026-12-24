@@ -2339,7 +2339,7 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-jacksonms",
+    "id": "amtrak-flixbus-us-jtran-jacksonms",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -2352,8 +2352,30 @@
         "feedStopIds": [
           "87a9cec7-53a2-4aef-b94b-a43b1b1d9ffa"
         ]
+      },
+      {
+        "agencyId": "jtran",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "147134",
+          "147498",
+          "188129",
+          "188384",
+          "188497"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "jtran": {
+        "dx": 67.2,
+        "dy": 28
+      },
+      "amtrak": {
+        "dx": -57.35,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-kalamazoo-metro-kalamazoo-transit-center",
