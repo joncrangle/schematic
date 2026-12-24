@@ -1427,16 +1427,16 @@
       }
     },
     "fort-saskatchewan-transit": {
-      "sourceHash": "552eb8d6a0063570895a42bb66ede482b85b1622cb006ea1a1986ae995758ce5",
-      "generation": "2330a17d01db868eb4a0dacfbecedebeada76ef8879da0f7d967983239a09616",
+      "sourceHash": "50b76c6b8292b4f5cb703782dab402c030da365e84802210047665b843e98b09",
+      "generation": "e1a03a00522a05a1615329f26cf0a635f87d6915d67d4144e15658caf98e9279",
       "scope": {
-        "hash": "c6b886f922745f1c21279e8a769627114f9aa53ab8dd16a5d18180e55bb96444",
-        "bytes": 1225
+        "hash": "4d09be36cae653e26032ae0b3007c951451ec7958701e1089aba8dd3dc88f8e8",
+        "bytes": 1291
       },
       "trips": {
         "0": {
-          "hash": "b49d064af42215306b1ba2d660684e903c2d3c23f1d18333d381dc7459620a12",
-          "bytes": 2796
+          "hash": "2549965a3c777be49467200acf41ffdc195e867721245e323988d576ce5f67c3",
+          "bytes": 4142
         }
       },
       "tripBuckets": 1
