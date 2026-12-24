@@ -250,6 +250,17 @@ export class AgencyTaskRunner {
     return Effect.runPromise(this.evaluateSnapshotEffect(provider, snapshot, options));
   }
 
+  /** A followed agency's manifest. One that cannot be built must not cost another's push. */
+  private manifestOf(agencyId: string): AgencyProvider["manifest"] | undefined {
+    try {
+      return this.agencies()
+        .find(({ id }) => id === agencyId)
+        ?.provider().manifest;
+    } catch {
+      return undefined;
+    }
+  }
+
   private evaluateSnapshotEffect(
     provider: AgencyProvider,
     snapshot: AgencySnapshot,
@@ -282,6 +293,8 @@ export class AgencyTaskRunner {
             options?.routeIdNormalization ??
             provider.manifest.alertInterpretation?.routeIdNormalization,
           routeNaming: provider.manifest,
+          agencyNaming: (id) =>
+            id === provider.manifest.id ? provider.manifest : this.manifestOf(id),
           hasLanguageFeeds: provider.alerts?.some(({ languageGroup }) => languageGroup) === true,
           drawnLineNames: new Map(provider.schematic?.lines.map((line) => [line.id, line.name])),
           stationNetwork: provider.schematic,

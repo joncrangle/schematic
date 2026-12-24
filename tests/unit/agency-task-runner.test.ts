@@ -1,7 +1,7 @@
-import type { PushSubscriptionRecord } from "~/domain/notifications/types";
+import type { PushPayload, PushSubscriptionRecord } from "~/domain/notifications/types";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Effect, Layer } from "effect";
-import type { AgencyProvider } from "~/agencies/types";
+import type { AgencyProvider, AgencySnapshot } from "~/agencies/types";
 import { AgencyTaskRunner, type AgencyTaskStack } from "~/services/AgencyTaskRunner";
 import {
   AlertEvaluatorService,
@@ -204,6 +204,144 @@ describe("AgencyTaskRunner public seams", () => {
     ]);
 
     expect(titles).toHaveLength(1);
+  });
+
+  describe("push text names the agency", () => {
+    const metro = (id: string, shortName: string, serviceArea: string) =>
+      makeTestProvider({ id, name: `${id} Transit`, shortName, serviceArea });
+    const agencies = [
+      metro("omaha", "Metro", "Omaha"),
+      metro("seattle", "METRO", "Seattle and King County, Washington"),
+      metro("columbus-oh", "COTA", "Columbus, Ohio"),
+      metro("columbus-ga", "Cota", "Columbus, Georgia"),
+      metro("solo", "Solo", "Elsewhere, Ohio"),
+    ];
+
+    async function harness(followed: readonly string[], locale?: PushSubscriptionRecord["locale"]) {
+      const now = Date.now();
+      const pushes: PushPayload[] = [];
+      const dependencies = Layer.merge(
+        createMemorySubscriptionRepository(),
+        createMockVapidClient(async (_subscription, payload) => {
+          pushes.push(payload);
+          return { success: true, statusCode: 201, expired: false };
+        }),
+      );
+      const evaluator = await Effect.runPromise(
+        Effect.gen(function* () {
+          yield* (yield* SubscriptionRepository).upsertSubscription({
+            id: "sub",
+            endpoint: "https://push.example.com/sub",
+            p256dh: "key",
+            auth: "auth",
+            locale,
+            favouriteLines: followed.map((agencyId) => ({ agencyId, lineId: "2" })),
+            favouriteStations: [],
+            favouriteSurfaceRoutes: [],
+            commuteSchedules: [
+              {
+                id: "always",
+                label: "Always",
+                enabled: true,
+                days: [0, 1, 2, 3, 4, 5, 6],
+                start: "00:00",
+                end: "23:59",
+              },
+            ],
+            timezone: "UTC",
+            createdAt: now,
+            updatedAt: now,
+          });
+          return yield* AlertEvaluatorService;
+        }).pipe(
+          Effect.provide(
+            Layer.merge(createLiveAlertEvaluatorService(), dependencies).pipe(
+              Layer.provide(dependencies),
+            ),
+          ),
+        ),
+      );
+      const runner = new AgencyTaskRunner({
+        providers: () => agencies,
+        buildStack: async () => ({ evaluator }),
+        vapidConfig: () => ({ publicKey: "public", privateKey: "private", subject: "mailto:test" }),
+      });
+      const snapshot = (agencyId: string, alerts: AgencySnapshot["alerts"]): AgencySnapshot => ({
+        agencyId,
+        generatedAt: now,
+        freshness: "live",
+        alerts,
+      });
+      return {
+        pushes,
+        read: (agencyId: string, alerts: AgencySnapshot["alerts"]) =>
+          runner.evaluateSnapshot(
+            agencies.find(({ manifest }) => manifest.id === agencyId)!,
+            snapshot(agencyId, alerts),
+            { locale },
+          ),
+        /** An evaluation by a build whose text named no agency. */
+        readBefore: (agencyId: string, alerts: AgencySnapshot["alerts"]) =>
+          Effect.runPromise(evaluator.evaluateAndDispatch(snapshot(agencyId, alerts), now)),
+      };
+    }
+
+    const lineNotice = makeAgencyAlert({
+      severity: "severe",
+      scope: "line",
+      affectedLineIds: ["2"],
+      title: "No service at Main St",
+      description: "Use shuttle buses.",
+    });
+    const networkNotice = makeAgencyAlert({
+      id: "storm",
+      kind: "suspension",
+      severity: "severe",
+      scope: "network",
+      title: "All service suspended",
+      description: "Severe weather.",
+    });
+
+    it("without pushing again or stranding the notification an earlier build sent", async () => {
+      const { pushes, read, readBefore } = await harness(["solo"]);
+      await readBefore("solo", [lineNotice, networkNotice]);
+      const sentBefore = pushes.splice(0);
+      expect(sentBefore.map(({ body }) => body).sort()).toEqual([
+        "Severe weather.",
+        "Use shuttle buses.",
+      ]);
+
+      await read("solo", [lineNotice, networkNotice]);
+      expect(pushes).toEqual([]);
+
+      await read("solo", []);
+      expect(pushes.map(({ tag }) => tag).sort()).toEqual(sentBefore.map(({ tag }) => tag).sort());
+      expect(pushes.map(({ title, body }) => `${title} / ${body}`).sort()).toEqual([
+        "✅ Service Resumed: Line 2 / Solo · Normal service has resumed on Line 2.",
+        "✅ Service Resumed: Transit service / Solo · Normal service has resumed on Transit service.",
+      ]);
+    });
+
+    it("beside the line, or in the title when no line is named", async () => {
+      const { pushes, read } = await harness(["solo"], "fr-CA");
+      await read("solo", [lineNotice, networkNotice]);
+      expect(pushes.map(({ title, body }) => `${title} / ${body}`).sort()).toEqual([
+        "🚨 Ligne 2 : No service at Main St / Solo · Use shuttle buses.",
+        "🚨 Solo : All service suspended / Severe weather.",
+      ]);
+    });
+
+    it.each([
+      { followed: ["omaha"], name: "Metro" },
+      { followed: ["omaha", "seattle"], name: "Metro (Omaha)" },
+      { followed: ["seattle", "omaha"], name: "METRO (Seattle and King County)" },
+      { followed: ["columbus-oh", "columbus-ga"], name: "COTA (Columbus, Ohio)" },
+      { followed: ["omaha", "withdrawn"], name: "Metro" },
+    ])("as $name to a rider following $followed", async ({ followed, name }) => {
+      const { pushes, read } = await harness(followed);
+      await read(followed[0]!, [lineNotice]);
+      expect(pushes.map(({ body }) => body)).toEqual([`${name} · Use shuttle buses.`]);
+    });
   });
 
   it("debounces repeated credential rejection invalidations across scheduler ticks", async () => {
