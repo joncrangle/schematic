@@ -2268,6 +2268,8 @@ epoch milliseconds, and `desc` is the text.
   without that effect.
 - A flagged stop is `NO_SERVICE` at that stop alone. Publishers don't flag every closed stop, so
   the wording still rates the others.
+- A flagged stop keeps that part whatever else the notice says, even beside a flagged route. The
+  parts share one incident, so a rider reached by several gets one push.
 - Listed stops bound a notice only when its wording is about stops, stations or platforms.
   Wording such as `suspended`, `shuttle` or `no train service` keeps it on its routes.
 - A notice about an elevator or escalator is `ACCESSIBILITY_ISSUE`, unless its wording also loses

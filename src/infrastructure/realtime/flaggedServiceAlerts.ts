@@ -86,6 +86,8 @@ export function normalizeFlaggedServiceAlerts(payload: unknown) {
     const id = text(item.id);
     const common = {
       title,
+      // One notice can become several parts, and a rider reached by two gets one push.
+      ...(id ? { incidentIdentity: { namespace: CATEGORY, value: `${id} ${title}` } } : {}),
       ...(description ? { description } : {}),
       activePeriod: isUnreadable ? {} : { ...(start ? { start } : {}), ...(end ? { end } : {}) },
     };
@@ -113,6 +115,8 @@ export function normalizeFlaggedServiceAlerts(payload: unknown) {
         ...(part.stopScoped === false ? { stopScoped: false } : {}),
         ...(part.agencyWide ? { agencyWide: true } : {}),
       });
+    const isBoundToStops = isAboutStops && stops.all.length > 0;
+    const closesOwnStops = isBoundToStops && !isSystemWide && !routes.closed.length;
     if (isSystemWide) {
       add({ effect: "UNKNOWN_EFFECT", kind: "system", agencyWide: true });
     } else if (isEquipment) {
@@ -132,7 +136,7 @@ export function normalizeFlaggedServiceAlerts(payload: unknown) {
       const others = routes.all.filter((routeId) => !routes.closed.includes(routeId));
       if (others.length)
         add({ suffix: "others", effect: "UNKNOWN_EFFECT", kind: "routes", routeIds: others });
-    } else if (isAboutStops && stops.all.length) {
+    } else if (isBoundToStops) {
       const others = stops.all.filter((stopId) => !stops.closed.includes(stopId));
       if (stops.closed.length)
         add({
@@ -164,6 +168,15 @@ export function normalizeFlaggedServiceAlerts(payload: unknown) {
         ...(stops.all.length ? { stopScoped: false as const } : {}),
       });
     }
+    // A flagged stop is shut whatever else the notice says, and other routes may serve it.
+    if (stops.closed.length && !closesOwnStops)
+      add({
+        suffix: "stops",
+        effect: "NO_SERVICE",
+        kind: "stops",
+        routeIds: routes.all,
+        stopIds: stops.closed,
+      });
   }
   if (!alerts.length && listed.length) throw new Error("No readable flagged alert");
   return { alerts, partial: isPartial };

@@ -142,6 +142,10 @@
           {
             "id": "1",
             "title": "Line 7 is not running. Expect crowding on Line 8.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "1 Line 7 is not running. Expect crowding on Line 8."
+            },
             "description": "Line 7 is not running. Expect crowding on Line 8.",
             "activePeriod": {
               "start": "2026-12-24T02:40:00.000Z"
@@ -159,6 +163,10 @@
           {
             "id": "1:others",
             "title": "Line 7 is not running. Expect crowding on Line 8.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "1 Line 7 is not running. Expect crowding on Line 8."
+            },
             "description": "Line 7 is not running. Expect crowding on Line 8.",
             "activePeriod": {
               "start": "2026-12-24T02:40:00.000Z"
@@ -175,6 +183,10 @@
           {
             "id": "2",
             "title": "No service to stops on Elm.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "2 No service to stops on Elm."
+            },
             "description": "No service to stops on Elm.",
             "activePeriod": {
               "start": "2026-12-24T02:40:00.000Z"
@@ -191,6 +203,10 @@
           {
             "id": "2:others",
             "title": "No service to stops on Elm.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "2 No service to stops on Elm."
+            },
             "description": "No service to stops on Elm.",
             "activePeriod": {
               "start": "2026-12-24T02:40:00.000Z"
@@ -207,6 +223,10 @@
           {
             "id": "3",
             "title": "One elevator at Harbor Station is out of service.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "3 One elevator at Harbor Station is out of service."
+            },
             "description": "One elevator at Harbor Station is out of service.",
             "activePeriod": {
               "start": "2026-12-24T02:40:00.000Z"
@@ -219,6 +239,10 @@
           {
             "id": "4",
             "title": "Blue Line service is suspended between Harbor and Summit stations.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "4 Blue Line service is suspended between Harbor and Summit stations."
+            },
             "description": "Blue Line service is suspended between Harbor and Summit stations.",
             "activePeriod": {
               "start": "2026-12-24T02:40:00.000Z",
@@ -243,6 +267,10 @@
           {
             "id": "5",
             "title": "No service to the stop at Oak (Stop ID 31).",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "5 No service to the stop at Oak (Stop ID 31)."
+            },
             "description": "No service to the stop at Oak (Stop ID 31).",
             "activePeriod": {
               "start": "2026-12-24T02:40:00.000Z"
@@ -259,6 +287,10 @@
           {
             "id": "6",
             "title": "All service is suspended.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "6 All service is suspended."
+            },
             "description": "All service is suspended.",
             "activePeriod": {
               "start": "2026-12-24T02:40:00.000Z"
@@ -272,6 +304,10 @@
           {
             "id": "7",
             "title": "Office hours",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "7 Office hours"
+            },
             "description": "Lost property office hours have changed.",
             "activePeriod": {
               "start": "2026-12-24T02:40:00.000Z"
@@ -322,6 +358,10 @@
           {
             "id": "2",
             "title": "Line 7 is delayed.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "2 Line 7 is delayed."
+            },
             "description": "Line 7 is delayed.",
             "activePeriod": {},
             "effect": "UNKNOWN_EFFECT",
@@ -349,6 +389,200 @@
       "expected": {
         "alerts": [],
         "partial": true
+      }
+    },
+    {
+      "name": "a flagged stop stays closed beside wording that loses the line",
+      "parser": "flagged-service-alerts",
+      "payload": {
+        "resultSet": {
+          "queryTime": 1798080000000,
+          "alert": [
+            {
+              "id": 1,
+              "begin": 1798080000000,
+              "end": null,
+              "header_text": "",
+              "desc": "Harbor station is closed, shuttle buses are running.",
+              "system_wide_flag": false,
+              "route": [
+                {
+                  "id": 100,
+                  "desc": "Sample",
+                  "no_service_flag": false
+                }
+              ],
+              "location": [
+                {
+                  "id": 31,
+                  "desc": "Sample",
+                  "no_service_flag": true
+                },
+                {
+                  "id": 32,
+                  "desc": "Sample",
+                  "no_service_flag": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "1",
+            "title": "Harbor station is closed, shuttle buses are running.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "1 Harbor station is closed, shuttle buses are running."
+            },
+            "description": "Harbor station is closed, shuttle buses are running.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "UNKNOWN_EFFECT",
+            "category": "flagged-service-alerts-routes",
+            "routes": ["100"],
+            "targets": [
+              {
+                "routeId": "100"
+              },
+              {
+                "stopId": "31"
+              },
+              {
+                "stopId": "32"
+              }
+            ],
+            "stopScoped": false
+          },
+          {
+            "id": "1:stops",
+            "title": "Harbor station is closed, shuttle buses are running.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "1 Harbor station is closed, shuttle buses are running."
+            },
+            "description": "Harbor station is closed, shuttle buses are running.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "NO_SERVICE",
+            "category": "flagged-service-alerts-stops",
+            "routes": ["100"],
+            "targets": [
+              {
+                "stopId": "31"
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a flagged stop stays closed beside a flagged route",
+      "parser": "flagged-service-alerts",
+      "payload": {
+        "resultSet": {
+          "queryTime": 1798080000000,
+          "alert": [
+            {
+              "id": 1,
+              "begin": 1798080000000,
+              "end": null,
+              "header_text": "",
+              "desc": "Line 7 is not running and Oak stop is closed.",
+              "system_wide_flag": false,
+              "route": [
+                {
+                  "id": 7,
+                  "desc": "Sample",
+                  "no_service_flag": true
+                },
+                {
+                  "id": 8,
+                  "desc": "Sample",
+                  "no_service_flag": false
+                }
+              ],
+              "location": [
+                {
+                  "id": 31,
+                  "desc": "Sample",
+                  "no_service_flag": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "1",
+            "title": "Line 7 is not running and Oak stop is closed.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "1 Line 7 is not running and Oak stop is closed."
+            },
+            "description": "Line 7 is not running and Oak stop is closed.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "NO_SERVICE",
+            "category": "flagged-service-alerts-routes",
+            "routes": ["7"],
+            "targets": [
+              {
+                "routeId": "7"
+              }
+            ],
+            "stopScoped": false
+          },
+          {
+            "id": "1:others",
+            "title": "Line 7 is not running and Oak stop is closed.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "1 Line 7 is not running and Oak stop is closed."
+            },
+            "description": "Line 7 is not running and Oak stop is closed.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "UNKNOWN_EFFECT",
+            "category": "flagged-service-alerts-routes",
+            "routes": ["8"],
+            "targets": [
+              {
+                "routeId": "8"
+              }
+            ]
+          },
+          {
+            "id": "1:stops",
+            "title": "Line 7 is not running and Oak stop is closed.",
+            "incidentIdentity": {
+              "namespace": "flagged-service-alerts",
+              "value": "1 Line 7 is not running and Oak stop is closed."
+            },
+            "description": "Line 7 is not running and Oak stop is closed.",
+            "activePeriod": {
+              "start": "2026-12-24T02:40:00.000Z"
+            },
+            "effect": "NO_SERVICE",
+            "category": "flagged-service-alerts-stops",
+            "routes": ["7", "8"],
+            "targets": [
+              {
+                "stopId": "31"
+              }
+            ]
+          }
+        ],
+        "partial": false
       }
     },
     {

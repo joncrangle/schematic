@@ -154,6 +154,9 @@ pub fn normalize(payload: &Value) -> Result<Value, io::Error> {
             });
             if !id.is_empty() {
                 alert["id"] = json!(format!("{id}{}", part.suffix));
+                // One notice can become several parts, and a rider reached by two gets one push.
+                alert["incidentIdentity"] =
+                    json!({ "namespace": CATEGORY, "value": format!("{id} {title}") });
             }
             if !description.is_empty() {
                 alert["description"] = json!(description);
@@ -174,6 +177,8 @@ pub fn normalize(payload: &Value) -> Result<Value, io::Error> {
             stops: &stops.all,
             route_wide: false,
         };
+        let bound_to_stops = about_stops && !stops.all.is_empty();
+        let closes_own_stops = bound_to_stops && !system_wide && routes.closed.is_empty();
         if system_wide {
             add(Part {
                 kind: "system",
@@ -204,7 +209,7 @@ pub fn normalize(payload: &Value) -> Result<Value, io::Error> {
                     ..whole
                 });
             }
-        } else if about_stops && !stops.all.is_empty() {
+        } else if bound_to_stops {
             let others = stops.others();
             if !stops.closed.is_empty() {
                 add(Part {
@@ -237,6 +242,16 @@ pub fn normalize(payload: &Value) -> Result<Value, io::Error> {
                     "routes"
                 },
                 route_wide: !stops.all.is_empty(),
+                ..whole
+            });
+        }
+        // A flagged stop is shut whatever else the notice says, and other routes may serve it.
+        if !stops.closed.is_empty() && !closes_own_stops {
+            add(Part {
+                suffix: ":stops",
+                effect: "NO_SERVICE",
+                kind: "stops",
+                stops: &stops.closed,
                 ..whole
             });
         }
