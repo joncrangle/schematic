@@ -170,6 +170,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=3&alertTypeId=3",
+      "systemRouteIds": ["161-PRG"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -177,6 +178,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=3&alertTypeId=4",
+      "systemRouteIds": ["161-PRG"],
       "language": "en",
       "requiredForCompleteness": true
     }
@@ -184,6 +186,15 @@
   "alertInterpretation": {
     "lineIds": ["5-PRG", "10-PRG", "15-PRG", "88-PRG", "89-PRG", "161-PRG"],
     "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "^(?:no service )+(?:please be advised that due to the [^,.]+ holiday, route 162 burns lake/smithers will not be operating on [a-z]+ [a-z]+ \\d{1,2}, \\d{4}\\. regular transit service will resume on [a-z]+ [a-z]+ \\d{1,2}, \\d{4}\\. bc transit thanks you for your patience and apologizes for any inconvenience this may cause\\. for more information on schedules and to sign up for alerts, please visit \\S+ )+noservice$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 100,
         "match": {

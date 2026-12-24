@@ -219,6 +219,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/routealert?id=43",
+      "systemRouteIds": ["41-TSK", "42-TSK", "43-TSK", "44-TSK", "45-TSK", "46-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -226,6 +227,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/routealert?id=24",
+      "systemRouteIds": ["1A-TSK", "1B-TSK", "2-TSK", "3-TSK", "4-TSK", "99-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -233,6 +235,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/routealert?id=19",
+      "systemRouteIds": ["31-TSK", "32-TSK", "163-TSK", "164-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -240,6 +243,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/routealert?id=53",
+      "systemRouteIds": ["11-TSK", "12-TSK", "13-TSK", "14-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -247,6 +251,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/stopalertbysystem?transitid=43",
+      "systemRouteIds": ["41-TSK", "42-TSK", "43-TSK", "44-TSK", "45-TSK", "46-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -254,6 +259,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/stopalertbysystem?transitid=24",
+      "systemRouteIds": ["1A-TSK", "1B-TSK", "2-TSK", "3-TSK", "4-TSK", "99-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -261,6 +267,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/stopalertbysystem?transitid=19",
+      "systemRouteIds": ["31-TSK", "32-TSK", "163-TSK", "164-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -268,6 +275,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/stopalertbysystem?transitid=53",
+      "systemRouteIds": ["11-TSK", "12-TSK", "13-TSK", "14-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -275,6 +283,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=43&alertTypeId=3",
+      "systemRouteIds": ["41-TSK", "42-TSK", "43-TSK", "44-TSK", "45-TSK", "46-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -282,6 +291,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=43&alertTypeId=4",
+      "systemRouteIds": ["41-TSK", "42-TSK", "43-TSK", "44-TSK", "45-TSK", "46-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -289,6 +299,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=24&alertTypeId=3",
+      "systemRouteIds": ["1A-TSK", "1B-TSK", "2-TSK", "3-TSK", "4-TSK", "99-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -296,6 +307,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=24&alertTypeId=4",
+      "systemRouteIds": ["1A-TSK", "1B-TSK", "2-TSK", "3-TSK", "4-TSK", "99-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -303,6 +315,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=19&alertTypeId=3",
+      "systemRouteIds": ["31-TSK", "32-TSK", "163-TSK", "164-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -310,6 +323,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=19&alertTypeId=4",
+      "systemRouteIds": ["31-TSK", "32-TSK", "163-TSK", "164-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -317,6 +331,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=53&alertTypeId=3",
+      "systemRouteIds": ["11-TSK", "12-TSK", "13-TSK", "14-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -324,11 +339,26 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=53&alertTypeId=4",
+      "systemRouteIds": ["11-TSK", "12-TSK", "13-TSK", "14-TSK"],
       "language": "en",
       "requiredForCompleteness": true
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day Friday, Dec 25 No Service",
+        "url": "https://www.bctransit.com/skeena/schedules-and-maps/holiday/",
+        "routeIds": ["11-TSK", "12-TSK", "13-TSK", "14-TSK"]
+      },
+      {
+        "date": "2026-12-26",
+        "text": "Boxing Day Saturday, Dec 26 No Service",
+        "url": "https://www.bctransit.com/skeena/schedules-and-maps/holiday/",
+        "routeIds": ["11-TSK", "12-TSK", "13-TSK", "14-TSK"]
+      }
+    ],
     "datedSentencesTimezone": "America/Vancouver",
     "lineIds": ["41-TSK", "42-TSK", "43-TSK", "45-TSK", "11-TSK", "1A-TSK", "2-TSK", "3-TSK"],
     "routeLineMap": {

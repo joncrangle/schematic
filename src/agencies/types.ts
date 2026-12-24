@@ -853,6 +853,11 @@ export const AlertSourceSchema = Schema.Union([
     sharedLastGood: Schema.optional(Schema.Literal(true)),
     /** The Connexionz project (operator) whose notices this source reads. */
     projectTag: Schema.optional(Schema.Int),
+    /**
+     * The routes of the one system this board covers, in an agency made of several. A notice
+     * naming no route, stop or trip reaches these instead of the whole agency.
+     */
+    systemRouteIds: Schema.optional(NonEmptyStringArraySchema),
     /** InfoWeb stops whose boards together list every line, for a planner with no notice list. */
     boardStopIds: Schema.optional(NonEmptyStringArraySchema),
     /** Station aliases read from notice headlines, keyed by feed stop ID. */
