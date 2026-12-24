@@ -156,7 +156,7 @@
   "attribution": {
     "name": "Metropolitan Transportation Authority",
     "url": "https://www.mta.info/developers",
-    "license": "MTA Developer Data Terms and Conditions",
+    "license": "MTA Developer Data Terms and Conditions. Elevator and escalator outages can be up to 15 minutes old.",
     "licenseIsStatement": true
   },
   "staticTopology": {
