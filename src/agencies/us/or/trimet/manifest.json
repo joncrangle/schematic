@@ -472,6 +472,76 @@
           "serviceChange": "detour"
         }
       }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "WES: No service",
+        "url": "https://trimet.org/schedules/holidays.htm",
+        "routeIds": ["203"]
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Bus lines that normally do not run on Sundays will not be in service.",
+        "url": "https://trimet.org/schedules/holidays.htm",
+        "routeIds": [
+          "1",
+          "10",
+          "11",
+          "16",
+          "18",
+          "23",
+          "26",
+          "29",
+          "34",
+          "45",
+          "46",
+          "47",
+          "51",
+          "53",
+          "55",
+          "59",
+          "84",
+          "96",
+          "97",
+          "156",
+          "288"
+        ]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "WES: No service",
+        "url": "https://trimet.org/schedules/holidays.htm",
+        "routeIds": ["203"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Bus lines that normally do not run on Sundays will not be in service.",
+        "url": "https://trimet.org/schedules/holidays.htm",
+        "routeIds": [
+          "1",
+          "10",
+          "11",
+          "16",
+          "18",
+          "23",
+          "26",
+          "29",
+          "34",
+          "45",
+          "46",
+          "47",
+          "51",
+          "53",
+          "55",
+          "59",
+          "84",
+          "96",
+          "97",
+          "156",
+          "288"
+        ]
+      }
     ]
   }
 }
