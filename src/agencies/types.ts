@@ -175,6 +175,11 @@ export const StationServiceConfigSchema = Schema.Struct({
    * in for a departure while the line lists none.
    */
   turnaroundLineIds: Schema.optional(Schema.NonEmptyArray(Schema.String)),
+  /**
+   * The one feed kind this mode's boards read, where the agency's other arrival feeds would answer
+   * wrongly or cost more. Those still serve routes and Nearby.
+   */
+  boardFeed: Schema.optional(Schema.Literal("station_departures")),
 });
 export type StationServiceConfig = Schema.Schema.Type<typeof StationServiceConfigSchema>;
 

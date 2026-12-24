@@ -361,7 +361,9 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       warmTripFacts: ctx.warmTripFacts,
                       staticRouteIdField: staticTopology.routeIdField,
                       stations: schematic?.stationIndex ?? [],
-                      feeds: realtimeFeeds,
+                      feeds: service.boardFeed
+                        ? realtimeFeeds.filter(({ kind }) => kind === service.boardFeed)
+                        : realtimeFeeds,
                       fetch: pollingFetch(ctx, ctx.fetch ?? globalThis.fetch),
                       now: ctx.now,
                       directionLiterals: manifest.directionLiterals,
@@ -379,9 +381,10 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       // Multi-mode agencies partition departures by mode so a
                       // rail panel never renders bus departures with rail
                       // labels (and vice versa). Single-service agencies keep
-                      // the unfiltered behaviour they already had.
+                      // the unfiltered behaviour they already had, unless their
+                      // board feed knows nothing of the other mode's lines.
                       predictionFilter:
-                        stationServices.length > 1
+                        stationServices.length > 1 || service.boardFeed
                           ? (routeId: string) =>
                               inferRouteType(routeId, manifest.routeInterpretation) ===
                               service.routeType
