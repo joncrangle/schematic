@@ -1,4 +1,4 @@
-import type { EquipmentList } from "~/agencies/types";
+import type { EquipmentFields, EquipmentList } from "~/agencies/types";
 import { stripHtml } from "./stripHtml";
 
 type Fields = Readonly<Record<string, unknown>>;
@@ -53,7 +53,7 @@ function dayInWords(value: unknown): string | undefined {
 }
 
 /** `undefined` for a unit another agency shows, from a list several of them share. */
-function stationIds(value: unknown, list: EquipmentList): readonly string[] | undefined {
+function stationIds(value: unknown, list: EquipmentFields): readonly string[] | undefined {
   const published = [
     ...new Set((Array.isArray(value) ? value : [value]).map(token).filter(Boolean)),
   ];
@@ -69,15 +69,47 @@ function stationIds(value: unknown, list: EquipmentList): readonly string[] | un
   return published.map((id) => list.stationIds?.[id] ?? `${list.stationIdPrefix ?? ""}${id}`);
 }
 
+const SENTENCE_FIELDS: EquipmentFields = {
+  id: "unit",
+  outWhen: "isOut",
+  station: "code",
+  stationName: "name",
+  location: "place",
+};
+const OUTAGES = /^There (?:is|are) ([0-9]+) elevators? out of service at this time: (.+)$/;
+const ALL_CLEAR =
+  /^(?:(?:Attention passengers: )?All elevators are in service|There are no elevators out of service(?: at this time)?)\.?(?: Thank you\.?)?$/i;
+const UNIT = /^([A-Z0-9]{4}): (.+)$/;
+
+/**
+ * The outages one sentence names, as records. Outage wording that can't be split is kept whole,
+ * without a station. Any other wording is unreadable, never an all-clear.
+ */
+function sentenceRecords(value: unknown): readonly unknown[] {
+  const text = typeof value === "string" ? stripHtml(value).replace(/\s+/g, " ").trim() : "";
+  if (ALL_CLEAR.test(text)) return [{ isOut: false, place: text }];
+  const [, count, listed = ""] = OUTAGES.exec(text) ?? [];
+  const units = listed.split(";").map((unit) => UNIT.exec(unit.trim()));
+  if (count && units.length === Number(count) && units.every((unit) => unit !== null))
+    return units.map(([unit, code, place]) => ({ isOut: true, unit, code, place }));
+  const isOutage = /\bout of service\b/i.test(text) && !/\b(?:0|zero|no|none|not)\b/i.test(text);
+  return [isOutage ? { isOut: true, place: text } : undefined];
+}
+
 /**
  * Reads an operator's list of elevators and escalators, or of only those out of service. The
  * publisher's own type and station decide what an outage is and where, never its wording.
  */
-export function normalizeEquipmentOutages(payload: unknown, list: EquipmentList | undefined) {
-  if (!list) throw new Error("Equipment outages need their field names");
-  const records = list.items ? at(payload, list.items) : payload;
+export function normalizeEquipmentOutages(payload: unknown, source: EquipmentList | undefined) {
+  if (!source) throw new Error("Equipment outages need their field names");
+  const items = source.items ? at(payload, source.items) : payload;
   // Every operator always has a unit to list, so an empty answer is a broken one.
-  if (!Array.isArray(records) || records.length === 0) throw new Error("No equipment list");
+  if (!Array.isArray(items) || items.length === 0) throw new Error("No equipment list");
+  const isSentence = "sentence" in source;
+  const list = isSentence ? SENTENCE_FIELDS : source;
+  const records = isSentence
+    ? items.flatMap((item) => sentenceRecords(at(item, source.sentence)))
+    : items;
   let isPartial = false;
   let readable = 0;
   const uses = new Map<string, number>();

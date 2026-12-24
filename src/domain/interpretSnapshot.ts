@@ -34,7 +34,11 @@ import {
 import { datedNotices, defaultDatedNotices } from "~/domain/alerts/statedClosures";
 import { noticeClosedDay } from "~/domain/alerts/noticeClosedDay";
 import { isEquipmentNotice } from "~/domain/alerts/equipmentNotice";
-import { isListedOutage, listedOutageAlert } from "~/domain/alerts/listedOutages";
+import {
+  isListedOutage,
+  listedOutageAlert,
+  withListedOutages,
+} from "~/domain/alerts/listedOutages";
 import { riderWordingRestorer } from "~/domain/alerts/riderWording";
 import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
@@ -2077,12 +2081,14 @@ function interpretReading(feed: DecodedFeed, options: InterpretSnapshotOptions):
     sourceUpdatedAt: feed.header.timestamp,
     generatedAt: now,
     freshness: freshnessFromReceipt(feed.header.timestamp, options.feedIsStale),
-    alerts: [
-      ...(interpretationConfig(options).reconcilePublishedRestorations
+    alerts: withListedOutages(
+      interpretationConfig(options).reconcilePublishedRestorations
         ? reconcilePublishedRestorations(interpretedAlerts, now, keptOpen)
-        : interpretedAlerts),
-      ...outages,
-    ],
+        : interpretedAlerts,
+      outages,
+      now,
+      stationResolutionOptions(options),
+    ),
   };
 }
 
