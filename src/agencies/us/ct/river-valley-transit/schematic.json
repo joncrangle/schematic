@@ -1,0 +1,824 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 1350,
+  "lines": [
+    {
+      "id": "19488",
+      "name": "590 Meriden - Middletown Flyer",
+      "color": "#321555",
+      "points": [
+        {
+          "x": 140,
+          "y": 540
+        },
+        {
+          "x": 560,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "19482",
+      "name": "583 Washington Street",
+      "color": "#FFE72B",
+      "points": [
+        {
+          "x": 420,
+          "y": 420
+        },
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 540,
+          "y": 540
+        },
+        {
+          "x": 560,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "19483",
+      "name": "584 Newfield Street",
+      "color": "#EC2029",
+      "points": [
+        {
+          "x": 560,
+          "y": 540
+        },
+        {
+          "x": 560,
+          "y": 330
+        },
+        {
+          "x": 560,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "id": "19491",
+      "name": "586 Portland / East Hampton",
+      "color": "#CE35E4",
+      "points": [
+        {
+          "x": 560,
+          "y": 540
+        },
+        {
+          "x": 700,
+          "y": 400
+        },
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 1040,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "19480",
+      "name": "581 Saybrook Road",
+      "color": "#092883",
+      "points": [
+        {
+          "x": 560,
+          "y": 540
+        },
+        {
+          "x": 560,
+          "y": 660
+        },
+        {
+          "x": 430,
+          "y": 790
+        }
+      ]
+    },
+    {
+      "id": "11126",
+      "name": "645 Madison - Middletown",
+      "color": "#CEC104",
+      "points": [
+        {
+          "x": 560,
+          "y": 540
+        },
+        {
+          "x": 680,
+          "y": 660
+        },
+        {
+          "x": 680,
+          "y": 850
+        },
+        {
+          "x": 680,
+          "y": 980
+        },
+        {
+          "x": 680,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "5240",
+      "name": "644 Old Saybrook - Middletown",
+      "color": "#552664",
+      "points": [
+        {
+          "x": 560,
+          "y": 540
+        },
+        {
+          "x": 680,
+          "y": 660
+        },
+        {
+          "x": 840,
+          "y": 820
+        },
+        {
+          "x": 840,
+          "y": 940
+        },
+        {
+          "x": 840,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "5238",
+      "name": "642 Old Saybrook - Chester",
+      "color": "#142456",
+      "points": [
+        {
+          "x": 940,
+          "y": 720
+        },
+        {
+          "x": 840,
+          "y": 820
+        },
+        {
+          "x": 840,
+          "y": 940
+        },
+        {
+          "x": 840,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "5239",
+      "name": "643 Old Saybrook - New London",
+      "color": "#AE202C",
+      "points": [
+        {
+          "x": 840,
+          "y": 1140
+        },
+        {
+          "x": 980,
+          "y": 1140
+        },
+        {
+          "x": 1180,
+          "y": 1140
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown",
+      "name": "Downtown Terminal",
+      "x": 560,
+      "y": 540,
+      "lines": ["19488", "19482", "19483", "19491", "19480", "11126", "5240"],
+      "label": {
+        "x": 588,
+        "y": 545,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "meriden",
+      "name": "Meriden Train Station",
+      "x": 140,
+      "y": 540,
+      "lines": ["19488"],
+      "label": {
+        "x": 140,
+        "y": 582,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sagamore-hills",
+      "name": "Sagamore Hills",
+      "x": 420,
+      "y": 420,
+      "lines": ["19482"],
+      "label": {
+        "x": 392,
+        "y": 425,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "santangelo-circle",
+      "name": "Santangelo Circle",
+      "x": 500,
+      "y": 500,
+      "lines": ["19482"],
+      "label": {
+        "x": 472,
+        "y": 505,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "newfield-towers",
+      "name": "Newfield Towers",
+      "x": 560,
+      "y": 330,
+      "lines": ["19483"],
+      "label": {
+        "x": 532,
+        "y": 335,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "shoprite-cromwell",
+      "name": "ShopRite Cromwell",
+      "x": 560,
+      "y": 190,
+      "lines": ["19483"],
+      "label": {
+        "x": 532,
+        "y": 195,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "portland",
+      "name": "Portland",
+      "x": 700,
+      "y": 400,
+      "lines": ["19491"],
+      "label": {
+        "x": 690,
+        "y": 385,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "east-hampton",
+      "name": "East Hampton",
+      "x": 900,
+      "y": 400,
+      "lines": ["19491"],
+      "label": {
+        "x": 900,
+        "y": 442,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "brightpath",
+      "name": "Brightpath Early Learning Center",
+      "x": 1040,
+      "y": 400,
+      "lines": ["19491"],
+      "label": {
+        "x": 1040,
+        "y": 368,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "medical-center",
+      "name": "530 Saybrook Road Medical Center",
+      "x": 560,
+      "y": 660,
+      "lines": ["19480"],
+      "label": {
+        "x": 532,
+        "y": 665,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "summerhill",
+      "name": "Summerhill Apartments",
+      "x": 430,
+      "y": 790,
+      "lines": ["19480"],
+      "label": {
+        "x": 402,
+        "y": 795,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "higganum",
+      "name": "Higganum",
+      "x": 680,
+      "y": 660,
+      "lines": ["11126", "5240"],
+      "label": {
+        "x": 708,
+        "y": 665,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "killingworth",
+      "name": "Killingworth",
+      "x": 680,
+      "y": 850,
+      "lines": ["11126"],
+      "label": {
+        "x": 652,
+        "y": 855,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "clinton-crossing",
+      "name": "Clinton Crossings",
+      "x": 680,
+      "y": 980,
+      "lines": ["11126"],
+      "label": {
+        "x": 652,
+        "y": 985,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "madison",
+      "name": "Scranton Gazebo Madison",
+      "x": 680,
+      "y": 1140,
+      "lines": ["11126"],
+      "label": {
+        "x": 680,
+        "y": 1182,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "chester",
+      "name": "Chester Center",
+      "x": 840,
+      "y": 820,
+      "lines": ["5240", "5238"],
+      "label": {
+        "x": 868,
+        "y": 825,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kirtland-commons",
+      "name": "Kirtland Commons",
+      "x": 940,
+      "y": 720,
+      "lines": ["5238"],
+      "label": {
+        "x": 968,
+        "y": 725,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "essex",
+      "name": "Essex Center",
+      "x": 840,
+      "y": 940,
+      "lines": ["5240", "5238"],
+      "label": {
+        "x": 868,
+        "y": 945,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "old-saybrook",
+      "name": "Old Saybrook Train Station",
+      "x": 840,
+      "y": 1140,
+      "lines": ["5240", "5238", "5239"],
+      "label": {
+        "x": 840,
+        "y": 1182,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "old-lyme",
+      "name": "Old Lyme Marketplace",
+      "x": 980,
+      "y": 1140,
+      "lines": ["5239"],
+      "label": {
+        "x": 980,
+        "y": 1108,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "new-london",
+      "name": "New London Train Station",
+      "x": 1180,
+      "y": 1140,
+      "lines": ["5239"],
+      "label": {
+        "x": 1180,
+        "y": 1182,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "19488": ["meriden", "downtown"],
+    "19482": ["sagamore-hills", "santangelo-circle", "downtown"],
+    "19483": ["downtown", "newfield-towers", "shoprite-cromwell"],
+    "19491": ["downtown", "portland", "east-hampton", "brightpath"],
+    "19480": ["downtown", "medical-center", "summerhill"],
+    "11126": ["downtown", "higganum", "killingworth", "clinton-crossing", "madison"],
+    "5240": ["downtown", "higganum", "chester", "essex", "old-saybrook"],
+    "5238": ["kirtland-commons", "chester", "essex", "old-saybrook"],
+    "5239": ["old-saybrook", "old-lyme", "new-london"]
+  },
+  "stationAliases": {
+    "id:2750874": "downtown",
+    "id:4263213": "meriden",
+    "id:4262256": "sagamore-hills",
+    "id:4262233": "santangelo-circle",
+    "id:4262283": "newfield-towers",
+    "id:4262284": "newfield-towers",
+    "id:4262310": "shoprite-cromwell",
+    "id:4262390": "portland",
+    "id:4262414": "east-hampton",
+    "id:4262708": "brightpath",
+    "id:4262155": "medical-center",
+    "id:4262153": "medical-center",
+    "id:4262163": "summerhill",
+    "id:848634": "higganum",
+    "id:848563": "higganum",
+    "id:848562": "higganum",
+    "id:2483578": "higganum",
+    "id:2483885": "higganum",
+    "id:2456331": "killingworth",
+    "id:2456326": "killingworth",
+    "id:848345": "clinton-crossing",
+    "id:848325": "madison",
+    "id:848609": "chester",
+    "id:4253817": "kirtland-commons",
+    "id:848451": "essex",
+    "id:848159": "old-saybrook",
+    "id:848152": "old-lyme",
+    "id:848104": "new-london"
+  },
+  "badges": [
+    {
+      "line": "19488",
+      "num": "590",
+      "x": 300,
+      "y": 575,
+      "color": "#321555",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "19482",
+      "num": "583",
+      "x": 430,
+      "y": 475,
+      "color": "#FFE72B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "19483",
+      "num": "584",
+      "x": 595,
+      "y": 260,
+      "color": "#EC2029",
+      "textColor": "#000000"
+    },
+    {
+      "line": "19491",
+      "num": "586",
+      "x": 800,
+      "y": 365,
+      "color": "#CE35E4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "19480",
+      "num": "581",
+      "x": 470,
+      "y": 710,
+      "color": "#092883",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11126",
+      "num": "645",
+      "x": 645,
+      "y": 1060,
+      "color": "#CEC104",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5240",
+      "num": "644",
+      "x": 875,
+      "y": 1040,
+      "color": "#552664",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5238",
+      "num": "642",
+      "x": 860,
+      "y": 745,
+      "color": "#142456",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5239",
+      "num": "643",
+      "x": 1080,
+      "y": 1105,
+      "color": "#AE202C",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1300,
+      "minY": 0,
+      "maxY": 1350
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -72.8005,
+    "refLonEast": -72.0935,
+    "refXWest": 140,
+    "refXEast": 1180,
+    "refLatNorth": 41.6052,
+    "refLatSouth": 41.2786,
+    "refYNorth": 190,
+    "refYSouth": 1140
+  },
+  "stationIndex": [
+    {
+      "id": "medical-center",
+      "schematicId": "medical-center",
+      "name": "530 Saybrook Road Medical Center",
+      "lat": 41.543719742,
+      "lon": -72.627227514,
+      "lines": ["19480"],
+      "platformIds": ["4262153", "4262155"],
+      "departureRouteIds": ["19480"]
+    },
+    {
+      "id": "4262708",
+      "schematicId": "brightpath",
+      "name": "Brightpath Early Learning Center",
+      "lat": 41.592887168,
+      "lon": -72.488401102,
+      "lines": ["19491"],
+      "platformIds": ["4262708"],
+      "departureRouteIds": ["19491"]
+    },
+    {
+      "id": "848609",
+      "schematicId": "chester",
+      "name": "Chester Center",
+      "lat": 41.403754,
+      "lon": -72.4495216,
+      "lines": ["5238", "5240"],
+      "platformIds": ["848609"],
+      "departureRouteIds": ["5240"]
+    },
+    {
+      "id": "848345",
+      "schematicId": "clinton-crossing",
+      "name": "Clinton Crossings",
+      "lat": 41.2927736,
+      "lon": -72.5338757,
+      "lines": ["11126"],
+      "platformIds": ["848345"],
+      "departureRouteIds": ["11126", "77162"]
+    },
+    {
+      "id": "2750874",
+      "schematicId": "downtown",
+      "name": "Downtown Terminal",
+      "lat": 41.561341,
+      "lon": -72.649125,
+      "lines": ["11126", "19480", "19482", "19483", "19488", "19491", "5240"],
+      "platformIds": ["2750874"],
+      "departureRouteIds": [
+        "11126",
+        "19480",
+        "19481",
+        "19482",
+        "19483",
+        "19484",
+        "19486",
+        "19488",
+        "19491",
+        "5240",
+        "76876"
+      ]
+    },
+    {
+      "id": "4262414",
+      "schematicId": "east-hampton",
+      "name": "East Hampton",
+      "lat": 41.57271112836162,
+      "lon": -72.50098958624875,
+      "lines": ["19491"],
+      "platformIds": ["4262414"],
+      "departureRouteIds": ["19491"]
+    },
+    {
+      "id": "848451",
+      "schematicId": "essex",
+      "name": "Essex Center",
+      "lat": 41.3532002,
+      "lon": -72.3909614,
+      "lines": ["5238", "5240"],
+      "platformIds": ["848451"],
+      "departureRouteIds": ["5238"]
+    },
+    {
+      "id": "higganum",
+      "schematicId": "higganum",
+      "name": "Higganum",
+      "lat": 41.4960561672777,
+      "lon": -72.5585830808845,
+      "lines": ["11126", "5240"],
+      "platformIds": ["2483578", "2483885", "848562", "848563", "848634"],
+      "departureRouteIds": ["11126", "5240"]
+    },
+    {
+      "id": "killingworth",
+      "schematicId": "killingworth",
+      "name": "Killingworth",
+      "lat": 41.35071116591541,
+      "lon": -72.56115853904949,
+      "lines": ["11126"],
+      "platformIds": ["2456326", "2456331"],
+      "departureRouteIds": ["11126"]
+    },
+    {
+      "id": "4253817",
+      "schematicId": "kirtland-commons",
+      "name": "Kirtland Commons",
+      "lat": 41.3917830781287,
+      "lon": -72.43883357866397,
+      "lines": ["5238"],
+      "platformIds": ["4253817"],
+      "departureRouteIds": ["5238"]
+    },
+    {
+      "id": "4263213",
+      "schematicId": "meriden",
+      "name": "Meriden Train Station",
+      "lat": 41.53934435567183,
+      "lon": -72.80047768618813,
+      "lines": ["19488"],
+      "platformIds": ["4263213"],
+      "departureRouteIds": ["19488"]
+    },
+    {
+      "id": "848104",
+      "schematicId": "new-london",
+      "name": "New London Train Station",
+      "lat": 41.3557128,
+      "lon": -72.0934518,
+      "lines": ["5239"],
+      "platformIds": ["848104"],
+      "departureRouteIds": ["5239"]
+    },
+    {
+      "id": "newfield-towers",
+      "schematicId": "newfield-towers",
+      "name": "Newfield Towers",
+      "lat": 41.566253965,
+      "lon": -72.67049023,
+      "lines": ["19483"],
+      "platformIds": ["4262283", "4262284"],
+      "departureRouteIds": ["19483", "19486"]
+    },
+    {
+      "id": "848152",
+      "schematicId": "old-lyme",
+      "name": "Old Lyme Marketplace",
+      "lat": 41.3224282,
+      "lon": -72.3376773,
+      "lines": ["5239"],
+      "platformIds": ["848152"],
+      "departureRouteIds": ["5239"]
+    },
+    {
+      "id": "848159",
+      "schematicId": "old-saybrook",
+      "name": "Old Saybrook Train Station",
+      "lat": 41.299729062806335,
+      "lon": -72.37811089959581,
+      "lines": ["5238", "5239", "5240"],
+      "platformIds": ["848159"],
+      "departureRouteIds": ["5238", "5239", "5240", "76432", "77162", "77164"]
+    },
+    {
+      "id": "4262390",
+      "schematicId": "portland",
+      "name": "Portland",
+      "lat": 41.573571225,
+      "lon": -72.61325026,
+      "lines": ["19491"],
+      "platformIds": ["4262390"],
+      "departureRouteIds": ["19491"]
+    },
+    {
+      "id": "4262256",
+      "schematicId": "sagamore-hills",
+      "name": "Sagamore Hills",
+      "lat": 41.549719952,
+      "lon": -72.691607139,
+      "lines": ["19482"],
+      "platformIds": ["4262256"],
+      "departureRouteIds": ["19482"]
+    },
+    {
+      "id": "4262233",
+      "schematicId": "santangelo-circle",
+      "name": "Santangelo Circle",
+      "lat": 41.54113422,
+      "lon": -72.666253923,
+      "lines": ["19482"],
+      "platformIds": ["4262233"],
+      "departureRouteIds": ["19482"]
+    },
+    {
+      "id": "848325",
+      "schematicId": "madison",
+      "name": "Scranton Gazebo Madison",
+      "lat": 41.2786167,
+      "lon": -72.5953136,
+      "lines": ["11126"],
+      "platformIds": ["848325"],
+      "departureRouteIds": ["11126", "77162", "77164"]
+    },
+    {
+      "id": "4262310",
+      "schematicId": "shoprite-cromwell",
+      "name": "ShopRite Cromwell",
+      "lat": 41.60523318,
+      "lon": -72.67795076,
+      "lines": ["19483"],
+      "platformIds": ["4262310"],
+      "departureRouteIds": ["19483", "19486"]
+    },
+    {
+      "id": "4262163",
+      "schematicId": "summerhill",
+      "name": "Summerhill Apartments",
+      "lat": 41.528907683,
+      "lon": -72.611557733,
+      "lines": ["19480"],
+      "platformIds": ["4262163"],
+      "departureRouteIds": ["19480", "76876"]
+    }
+  ]
+}
