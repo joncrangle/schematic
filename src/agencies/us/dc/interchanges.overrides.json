@@ -1,0 +1,117 @@
+{
+  "hubs": [
+    {
+      "id": "wmata-bus-wmata-rail-farragutnorth",
+      "endpoints": [
+        {
+          "agencyId": "wmata-bus",
+          "stationId": "farragut-sq",
+          "stationName": "Farragut Sq",
+          "feedStopIds": [
+            "1001183",
+            "1001192",
+            "1001193",
+            "1001210",
+            "1001212",
+            "1001214",
+            "1001226",
+            "1001229",
+            "1001236",
+            "1001241",
+            "1001242",
+            "1001276",
+            "1001295",
+            "1001326",
+            "1001343",
+            "1002911"
+          ]
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationId": "farragut-north",
+          "stationName": "Farragut North"
+        }
+      ]
+    },
+    {
+      "id": "wmata-bus-wmata-rail-georgiaavfloridaav",
+      "endpoints": [
+        {
+          "agencyId": "wmata-bus",
+          "stationId": "florida-georgia",
+          "stationName": "Georgia Av & Florida Av",
+          "feedStopIds": [
+            "1001534",
+            "1001539",
+            "1001568",
+            "1001602",
+            "1001606",
+            "1001625",
+            "1001632",
+            "1001640",
+            "1001653",
+            "1001655",
+            "1003615",
+            "1003654"
+          ]
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationId": "shaw-howard-u",
+          "stationName": "Shaw-Howard U"
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "left": {
+        "agencyId": "wmata-bus",
+        "stationId": "farragut-sq",
+        "stationName": "Farragut Sq",
+        "feedStopIds": ["1001148", "1001174", "1001181"]
+      },
+      "right": {
+        "agencyId": "wmata-rail",
+        "stationId": "farragut-north",
+        "stationName": "Farragut North"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "wmata-bus",
+        "stationId": "farragut-sq",
+        "stationName": "Farragut Sq"
+      },
+      "right": {
+        "agencyId": "wmata-rail",
+        "stationId": "mcpherson-sq",
+        "stationName": "McPherson Sq"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "wmata-bus",
+        "stationId": "federal-triangle",
+        "stationName": "Federal Triangle"
+      },
+      "right": {
+        "agencyId": "wmata-rail",
+        "stationId": "archives",
+        "stationName": "Archives"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "wmata-bus",
+        "stationId": "mcpherson-sq",
+        "stationName": "McPherson Sq"
+      },
+      "right": {
+        "agencyId": "wmata-rail",
+        "stationId": "metro-center",
+        "stationName": "Metro Center"
+      }
+    }
+  ]
+}

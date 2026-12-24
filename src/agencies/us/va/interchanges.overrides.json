@@ -69,6 +69,315 @@
           "stationId": "medical-center"
         }
       ]
+    },
+    {
+      "id": "arlington-transit-fairfax-connector-vre-wmata-bus-wmata-rail-crystalcity",
+      "endpoints": [
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "EADS ST S @ 18TH ST S",
+          "feedStopIds": ["2278"]
+        },
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "18TH ST @ CRYSTAL CITY METRO",
+          "feedStopIds": ["2834"]
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationId": "crystal-city",
+          "stationName": "Crystal City"
+        }
+      ]
+    },
+    {
+      "id": "arlington-transit-wmata-bus-wmata-rail-courthousemetro",
+      "endpoints": [
+        {
+          "agencyId": "arlington-transit",
+          "stationId": "court-house",
+          "stationName": "Court House Metro",
+          "feedStopIds": ["238", "239", "245", "246", "248", "249", "434", "532", "703", "723"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "Clarendon Bl+N Barton St",
+          "feedStopIds": ["6000639"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "N Barton St+Clarendon Bl",
+          "feedStopIds": ["6000640", "6000641"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "Clarendon Bl+N Wayne St",
+          "feedStopIds": ["6000651"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "Wilson Bl+N Barton St",
+          "feedStopIds": ["6000652"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "Clarendon Bl+Court House",
+          "feedStopIds": ["6000658"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "Wilson Bl+N Veitch St",
+          "feedStopIds": ["6000659"]
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationId": "court-house",
+          "stationName": "Court House"
+        }
+      ]
+    },
+    {
+      "id": "dash-alexandria-wmata-bus-wmata-rail-eisenhowerav",
+      "endpoints": [
+        {
+          "agencyId": "dash-alexandria",
+          "stationName": "Eisenhower Av + Hoffman St",
+          "feedStopIds": ["280"]
+        },
+        {
+          "agencyId": "dash-alexandria",
+          "stationName": "Eisenhower Av + Swamp Fox Rd",
+          "feedStopIds": ["786"]
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationId": "eisenhower-av",
+          "stationName": "Eisenhower Av"
+        }
+      ]
+    },
+    {
+      "id": "dash-alexandria-wmata-bus-wmata-rail-potomacyardcenter",
+      "endpoints": [
+        {
+          "agencyId": "dash-alexandria",
+          "stationId": "potomac-yard",
+          "stationName": "Potomac Yard Center",
+          "feedStopIds": ["263", "917"]
+        },
+        {
+          "agencyId": "dash-alexandria",
+          "stationName": "E Glebe Rd + Potomac Av",
+          "feedStopIds": ["804", "915"]
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationId": "potomac-yard",
+          "stationName": "Potomac Yard"
+        }
+      ]
+    },
+    {
+      "id": "fairfax-connector-fairfax-cue-wmata-bus-georgemasonuniversity",
+      "endpoints": [
+        {
+          "agencyId": "fairfax-connector",
+          "stationId": "george-mason-university",
+          "stationName": "George Mason University",
+          "feedStopIds": ["1706"]
+        },
+        {
+          "agencyId": "fairfax-cue",
+          "stationId": "chain-bridge-school",
+          "stationName": "Chain Bridge & School",
+          "feedStopIds": ["TL-30", "TL-32", "TL-33", "TL-80", "TL-81", "TL-82"]
+        }
+      ]
+    },
+    {
+      "id": "fairfax-connector-fairfax-cue-wmata-bus-judicialdrcourthouse",
+      "endpoints": [
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "CHAIN BRIDGE RD @ ARMSTRONG ST",
+          "feedStopIds": ["293"]
+        },
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "JUDICIAL DR @ JONES ST",
+          "feedStopIds": ["3947"]
+        },
+        {
+          "agencyId": "fairfax-cue",
+          "stationId": "judicial-courthouse",
+          "stationName": "Judicial Dr & Court House",
+          "feedStopIds": ["TL-124", "TL-185", "TL-186", "TL-36", "TL-37", "TL-76", "TL-77", "TL-78"]
+        }
+      ]
+    },
+    {
+      "id": "fairfax-connector-vre-wmata-bus-wmata-rail-lenfant",
+      "endpoints": [
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "D STREET @ 9TH ST SW",
+          "feedStopIds": ["3283"]
+        },
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "12ST ST & D ST SW",
+          "feedStopIds": ["3951"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "7 St SW+E St SW",
+          "feedStopIds": ["1000644", "1000648"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "12 St SW+C St SW",
+          "feedStopIds": ["1000679"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "7 St SW+Maryland Av SW",
+          "feedStopIds": ["1000694"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "D St SW+6 St SW",
+          "feedStopIds": ["1003599", "1003962"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "D St SW+7 St SW",
+          "feedStopIds": ["1003665"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "E St SW+7 St SW",
+          "feedStopIds": ["1003666"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "12 St SW+D St SW",
+          "feedStopIds": ["1003916"]
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationId": "lenfant-plaza",
+          "stationName": "L'Enfant Plaza"
+        }
+      ]
+    },
+    {
+      "id": "fairfax-connector-wmata-bus-wmata-rail-federaltriangle",
+      "endpoints": [
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "CONSTITUTION AVE @ 12TH ST SW",
+          "feedStopIds": ["3288"]
+        },
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "CONSTITUTION AVE @ 12TH ST",
+          "feedStopIds": ["3289"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationId": "federal-triangle",
+          "stationName": "Federal Triangle",
+          "feedStopIds": [
+            "1000901",
+            "1000910",
+            "1000944",
+            "1000948",
+            "1000976",
+            "1000981",
+            "1003287",
+            "1003288",
+            "1003570",
+            "1003691"
+          ]
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationId": "federal-triangle",
+          "stationName": "Federal Triangle"
+        }
+      ]
+    },
+    {
+      "id": "fairfax-connector-wmata-bus-wmata-rail-farragutsq",
+      "endpoints": [
+        {
+          "agencyId": "wmata-bus",
+          "stationId": "farragut-sq",
+          "stationName": "Farragut Sq",
+          "feedStopIds": [
+            "1001091",
+            "1001148",
+            "1001171",
+            "1001174",
+            "1001181",
+            "1001183",
+            "1001192",
+            "1001193",
+            "1001210",
+            "1001212",
+            "1001214",
+            "1001229",
+            "1001236",
+            "1001241",
+            "1003702"
+          ]
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationId": "farragut-west",
+          "stationName": "Farragut West"
+        }
+      ]
+    },
+    {
+      "id": "fairfax-connector-wmata-bus-wmata-rail-mclean",
+      "endpoints": [
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "DOLLEY MADISON BLVD @ OLD MEADOW RD",
+          "feedStopIds": ["2149"]
+        },
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "MCLEAN METRO BAY C",
+          "feedStopIds": ["2354"]
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationId": "mclean",
+          "stationName": "McLean"
+        }
+      ]
+    },
+    {
+      "id": "fairfax-connector-wmata-bus-wmata-rail-springhill",
+      "endpoints": [
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "SPRING HILL METRO STATION",
+          "feedStopIds": ["3205"]
+        },
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "SPRING HILL METRO STATION BAY D",
+          "feedStopIds": ["3206"]
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationId": "spring-hill",
+          "stationName": "Spring Hill"
+        }
+      ]
     }
   ],
   "exclusions": [

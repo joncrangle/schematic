@@ -364,7 +364,42 @@
           "stationId": "king-st",
           "stationName": "King St-Old Town Station"
         },
-        { "agencyId": "vre", "stationId": "alexandria", "stationName": "Alexandria" }
+        { "agencyId": "vre", "stationId": "alexandria", "stationName": "Alexandria" },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "King St+Sunset Dr",
+          "feedStopIds": ["4000040"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "Dulany St+Duke St",
+          "feedStopIds": ["4000481", "4001019"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "King St-Old Town+Bay A",
+          "feedStopIds": ["4001118"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "King Street-Old Town+Bay B",
+          "feedStopIds": ["4001119"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "King Street-Old Town+Bay C",
+          "feedStopIds": ["4001120"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "King St-Old Town+Bay J",
+          "feedStopIds": ["4001126"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "King St-Old Town+Bay K",
+          "feedStopIds": ["4001127"]
+        }
       ]
     },
     {
