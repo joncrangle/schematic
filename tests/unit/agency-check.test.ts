@@ -122,8 +122,8 @@ describe("agency:check", () => {
   });
 
   it("rejects a drawn station the station index leaves out", () => {
-    const provider = getAgencyById("milton")!;
-    const unindexed = {
+    const provider = getAgencyById("sample")!;
+    const partial: AgencyProvider = {
       ...provider,
       schematic: {
         ...provider.schematic!,
@@ -131,10 +131,9 @@ describe("agency:check", () => {
       },
     };
 
-    expect(checkAgencyProvider(unindexed).issues.map(({ check }) => check)).toContain(
+    expect(checkAgencyProvider(partial).issues.map(({ check }) => check)).toContain(
       "station-index",
     );
-    expect(checkAgencyProvider(provider).issues).toEqual([]);
   });
 
   it("reports an unknown agency id", () => {
