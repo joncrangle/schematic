@@ -177,6 +177,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Buses do not operate on the following holidays or the day they are observed: … Christmas Day",
+        "url": "https://www.trpc.org/DocumentCenter/View/13137/Rider-Guide-Route-2_2025-03-01-ENGLISH"
+      }
+    ],
     "lineIds": ["2", "3", "4"],
     "titleDateTimezone": "America/Los_Angeles",
     "datedSentencesTimezone": "America/Los_Angeles",

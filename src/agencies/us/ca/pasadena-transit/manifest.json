@@ -121,6 +121,14 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "NO PASADENA TRANSIT SERVICE ON THE FOLLOWING HOLIDAYS (EXCEPT ROUTE 33)*: Christmas Day … *Route 33 will run a Sunday schedule on these holidays, all other routes will not run.",
+        "url": "https://www.cityofpasadena.net/pasadena-transit/news/rose-parade-rose-bowl-and-holiday-service-2026/",
+        "routeIds": ["10", "20cc", "20cw", "31", "32", "40", "51", "51s", "52", "53", "60"]
+      }
+    ],
     "lineIds": ["10", "20cw", "20cc", "31", "32", "33", "40", "51"],
     "routeLineMap": { "51s": "51" },
     "rules": [

@@ -82,6 +82,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "U1 Weyburn Monday through Friday (excluding holidays) … U2 Wilshire Monday through Friday (excluding holidays) … The U4 University Apartments service operates Monday through Friday except on the following holidays: … Winter Break, December 24–January 1 … U5 Evening/SafeRide Loop Monday to Friday (excluding holidays and summer)",
+        "url": "https://transportation.ucla.edu/getting-around-campus/bruinbus"
+      }
+    ],
     "titleDateTimezone": "America/Los_Angeles",
     "lineIds": ["U1", "U2", "U5"],
     "routeLineMap": {

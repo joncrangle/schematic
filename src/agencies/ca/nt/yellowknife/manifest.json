@@ -226,6 +226,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Note: there is no transit service on Sundays or Statutory Holidays.",
+        "url": "https://www.yellowknife.ca/transit/routes-and-schedules"
+      }
+    ],
     "lineIds": ["1", "2", "3"],
     "rules": [
       {
