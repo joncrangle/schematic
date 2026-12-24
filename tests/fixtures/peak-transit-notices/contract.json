@@ -1,0 +1,104 @@
+[
+  {
+    "input": {
+      "success": true,
+      "fcm_notifications": [
+        {
+          "id": 1,
+          "agency_id": 196,
+          "topic": "alerts",
+          "title": "One bus until noon",
+          "body": "Only one bus runs until noon today.",
+          "created": 1798063200,
+          "display_start": null,
+          "display_end": null
+        },
+        {
+          "id": 2,
+          "agency_id": 196,
+          "topic": "alerts",
+          "title": "Survey",
+          "body": "Take our survey.",
+          "created": 1796000000,
+          "display_start": null,
+          "display_end": 1797663540
+        },
+        {
+          "id": 3,
+          "agency_id": 196,
+          "topic": "alerts",
+          "title": "",
+          "body": "Detour on Main.",
+          "created": 1798063200,
+          "display_start": null,
+          "display_end": null
+        },
+        {
+          "id": 4
+        }
+      ]
+    },
+    "output": {
+      "alerts": [
+        {
+          "id": "1",
+          "title": "One bus until noon",
+          "description": "Only one bus runs until noon today.",
+          "effect": "UNKNOWN_EFFECT",
+          "activePeriod": {
+            "start": "2026-12-23T22:00:00.000Z",
+            "end": "2027-03-25T22:00:00.000Z"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Survey",
+          "description": "Take our survey.",
+          "effect": "UNKNOWN_EFFECT",
+          "activePeriod": {
+            "start": "2026-11-30T00:53:20.000Z",
+            "end": "2026-12-19T06:59:00.000Z"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Detour on Main.",
+          "description": "Detour on Main.",
+          "effect": "UNKNOWN_EFFECT",
+          "activePeriod": {
+            "start": "2026-12-23T22:00:00.000Z",
+            "end": "2027-03-25T22:00:00.000Z"
+          }
+        }
+      ],
+      "partial": true
+    }
+  },
+  {
+    "input": {
+      "success": true,
+      "details": [
+        {
+          "agencyName": "Sample",
+          "bannerMessage": "No service December 25.",
+          "bannerStatus": 1
+        },
+        {
+          "bannerMessage": "Old message",
+          "bannerStatus": 0
+        }
+      ]
+    },
+    "output": {
+      "alerts": [
+        {
+          "id": "banner",
+          "title": "No service December 25.",
+          "description": "No service December 25.",
+          "effect": "UNKNOWN_EFFECT"
+        }
+      ],
+      "partial": false
+    }
+  }
+]

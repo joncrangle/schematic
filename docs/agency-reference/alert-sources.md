@@ -2256,6 +2256,16 @@ A row that can't be read leaves the read partial. A bulletin is identified by it
 edit keeps the same incident; a name listed twice also takes its routes. The daemon has the same
 parser.
 
+## Peak Transit notices
+
+The `peak-transit-notices` JSON parser reads two answers of the Peak rider API: the notifications
+(`controller=Fcm_notifications&action=since&agency_id=<id>&topic=alerts&error=null&created=0`) and
+the banner (`controller=Agency&action=bannerDetails&agencyID=<id>`). List each as its own source,
+with the same query key as the realtime feed. The banner counts only while `bannerStatus` is 1.
+
+Most notifications carry no display window. One without an end stays listed for 92 days after it was
+posted, which is how far back the rider page asks.
+
 ## Service message lists
 
 The `service-message-list` JSON parser reads a bare array of messages with

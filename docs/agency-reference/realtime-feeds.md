@@ -33,6 +33,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `ferry_sailing_boards` | Per-terminal JSON sailing boards; see [ferry sailing boards](#ferry-sailing-boards)                                    |
 | `passio_boards`        | PassioGo per-stop boards beside GTFS-RT vehicles; see [Passio stop boards](#passio-stop-boards)                        |
 | `cadavl_swiv`          | Cadavl SWIV rider JSON: one vehicle document and per-stop boards; see [Cadavl SWIV](#cadavl-swiv)                      |
+| `peak_transit`         | Peak Transit rider JSON: ETA pairs and vehicle positions; see [Peak Transit](#peak-transit-rider-json)                 |
 
 `pollIntervalSeconds` records the publisher's intended cadence. It never
 permits polling faster than the publisher allows. `unreliableVehicleFields`
@@ -1220,6 +1221,33 @@ Use a sparse `pollIntervalSeconds`, normally 60. Stop-board requests are
 sequential, capped by the invocation budget and a 60-request-per-minute host
 limit. Truncation or a failed board is partial, never a complete empty result.
 This feed serves departures only; SignalR vehicle tracking is not declared.
+
+## Peak Transit rider JSON
+
+The `peak_transit` feed kind reads the API behind a Peak Transit rider page, for an operator whose
+GTFS-Realtime export is not published. An operator that does publish
+`data.peaktransit.com/gtfsrt/<id>/` uses the ordinary protobuf feeds instead.
+
+```json
+{
+  "kind": "peak_transit",
+  "format": "json",
+  "url": "https://api.peaktransit.com/v5/index.php?app_id=_RIDER",
+  "auth": { "type": "query_param", "parameterName": "key", "secretName": "FEED_PEAK_TRANSIT_KEY" },
+  "operatorId": 196,
+  "routes": { "<peak routeID>": "<static route_id>" },
+  "stops": { "<peak stopID>": "<static stop_id>" }
+}
+```
+
+The key is the public one in the rider page's own script. The reader calls `eta`, `route2` and
+`vehicles2`, and maps Peak IDs with the two tables; build them from `route2` and `stop` against the
+static feed. An unmapped route or stop with a coming estimate makes the board partial.
+
+`eta` states two times for each route and stop and names no trip. It goes on restating the timetable
+for a route whose buses have stopped reporting, so an estimate is marked live only while a bus on its
+route has reported within three minutes. A route whose `LastETACalc` is over five minutes old gives
+no estimates.
 
 ## Passio stop boards
 
