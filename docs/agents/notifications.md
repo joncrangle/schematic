@@ -393,6 +393,13 @@ it, while such a notice is severe at a followed station, and counts a current on
 for its all-clear's wording. Rows with a line or route do not wait for another
 line's or route's notice at a followed station.
 
+**Every push names its agency.** The body opens with the agency's short name. A push with
+no line or route to name carries it in the title instead. An all-clear always carries it in
+the body, because "Service Resumed" beside an agency's name would claim its whole network.
+When two agencies a rider follows share a short name, each adds its first listed place, or
+its whole service area if that is shared too. Push text feeds no tag, claim or stored row,
+so rewording it neither repeats a push nor strands an earlier notification.
+
 **A closed card holds the all-clear.** While the card of a followed station a row
 speaks for reads "No Service", whatever notices close it, the row waits. It
 speaks for every followed station, unless its line or route is itself a
