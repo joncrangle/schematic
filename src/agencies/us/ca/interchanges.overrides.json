@@ -1,6 +1,47 @@
 {
   "hubs": [
     {
+      "id": "sf-bay-ferry-soltrans-ferrybuilding",
+      "endpoints": [
+        {
+          "agencyId": "sf-bay-ferry",
+          "stationId": "downtown-sf",
+          "stationName": "Downtown San Francisco"
+        },
+        {
+          "agencyId": "soltrans",
+          "stationId": "sf-ferry-building",
+          "stationName": "SF Ferry Building"
+        }
+      ]
+    },
+    {
+      "id": "sf-bay-ferry-bart-embarcadero",
+      "endpoints": [
+        {
+          "agencyId": "sf-bay-ferry",
+          "stationId": "downtown-sf",
+          "stationName": "Downtown San Francisco"
+        },
+        { "agencyId": "bart", "stationId": "embarcadero", "stationName": "Embarcadero" }
+      ]
+    },
+    {
+      "id": "sf-bay-ferry-samtrans-oysterpoint",
+      "endpoints": [
+        {
+          "agencyId": "sf-bay-ferry",
+          "stationId": "south-san-francisco",
+          "stationName": "South San Francisco"
+        },
+        {
+          "agencyId": "samtrans",
+          "stationName": "Oyster Point Terminal",
+          "feedStopIds": ["334097"]
+        }
+      ]
+    },
+    {
       "id": "gold-country-stage-amtrak-auburn",
       "endpoints": [
         {

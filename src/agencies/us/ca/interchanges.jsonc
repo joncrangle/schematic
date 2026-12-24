@@ -6153,6 +6153,74 @@
     }
   },
   {
+    "id": "sf-bay-ferry-bart-embarcadero",
+    "endpoints": [
+      {
+        "agencyId": "sf-bay-ferry",
+        "stationName": "Downtown San Francisco",
+        "stationId": "downtown-sf"
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Embarcadero",
+        "stationId": "embarcadero"
+      }
+    ],
+    "badgeOffsets": {
+      "sf-bay-ferry": {
+        "dx": 0,
+        "dy": 44
+      },
+      "bart": {
+        "dx": 0,
+        "dy": -44
+      }
+    }
+  },
+  {
+    "id": "sf-bay-ferry-samtrans-oysterpoint",
+    "endpoints": [
+      {
+        "agencyId": "sf-bay-ferry",
+        "stationName": "South San Francisco",
+        "stationId": "south-san-francisco"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Oyster Point Terminal",
+        "feedStopIds": [
+          "334097"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sf-bay-ferry-soltrans-ferrybuilding",
+    "endpoints": [
+      {
+        "agencyId": "sf-bay-ferry",
+        "stationName": "Downtown San Francisco",
+        "stationId": "downtown-sf"
+      },
+      {
+        "agencyId": "soltrans",
+        "stationName": "SF Ferry Building",
+        "stationId": "sf-ferry-building"
+      }
+    ],
+    "badgeOffsets": {
+      "sf-bay-ferry": {
+        "dx": -75,
+        "dy": -44,
+        "layout": "vertical"
+      },
+      "soltrans": {
+        "dx": 73.3,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "simi-valley-transit-valley-express-vctc-intercity-moorparkcollege",
     "endpoints": [
       {
