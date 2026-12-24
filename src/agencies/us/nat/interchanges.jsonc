@@ -4170,6 +4170,38 @@
     ]
   },
   {
+    "id": "amtrak-gocary-gotriangle-cary",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Cary",
+        "feedStopIds": [
+          "CYN"
+        ]
+      },
+      {
+        "agencyId": "gocary",
+        "stationName": "Cary Depot",
+        "stationId": "cary-depot"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Cary Depot",
+        "stationId": "cary"
+      }
+    ],
+    "badgeOffsets": {
+      "gocary": {
+        "dx": -82.6,
+        "dy": -28
+      },
+      "gotriangle": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "amtrak-goraleigh-raleigh-union-station",
     "endpoints": [
       {
@@ -4211,23 +4243,6 @@
         "dy": -28
       }
     }
-  },
-  {
-    "id": "amtrak-gotriangle-cary",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Cary",
-        "feedStopIds": [
-          "CYN"
-        ]
-      },
-      {
-        "agencyId": "gotriangle",
-        "stationName": "Cary Depot",
-        "stationId": "cary"
-      }
-    ]
   },
   {
     "id": "amtrak-grand-valley-transit-grandjunctionamtrak",
