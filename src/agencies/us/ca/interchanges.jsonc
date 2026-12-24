@@ -447,6 +447,30 @@
     }
   },
   {
+    "id": "bart-san-joaquin-rtd-stanislaus-regional-transit-dublinpleasanton",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Dublin / Pleasanton",
+        "stationId": "dublin-pleasanton"
+      },
+      {
+        "agencyId": "san-joaquin-rtd",
+        "stationName": "Dublin/Pleasanton BART",
+        "feedStopIds": [
+          "7944"
+        ]
+      },
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "BART Dublin Station",
+        "feedStopIds": [
+          "802"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bart-soltrans-concord",
     "endpoints": [
       {
@@ -501,23 +525,6 @@
         "stationName": "Fremont BART (Line U Stop)",
         "feedStopIds": [
           "156"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bart-stanislaus-regional-transit-dublinpleasanton",
-    "endpoints": [
-      {
-        "agencyId": "bart",
-        "stationName": "Dublin / Pleasanton",
-        "stationId": "dublin-pleasanton"
-      },
-      {
-        "agencyId": "stanislaus-regional-transit",
-        "stationName": "BART Dublin Station",
-        "feedStopIds": [
-          "802"
         ]
       }
     ]
@@ -4135,6 +4142,48 @@
     ]
   },
   {
+    "id": "manteca-transit-san-joaquin-rtd-missionridge",
+    "endpoints": [
+      {
+        "agencyId": "manteca-transit",
+        "stationName": "Mission Ridge",
+        "stationId": "mission-ridge"
+      },
+      {
+        "agencyId": "san-joaquin-rtd",
+        "stationName": "Manteca Wal-Mart",
+        "feedStopIds": [
+          "7199",
+          "7221"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "manteca-transit-san-joaquin-rtd-stanislaus-regional-transit-transitcenter",
+    "endpoints": [
+      {
+        "agencyId": "manteca-transit",
+        "stationName": "Transit Center",
+        "stationId": "transit-center"
+      },
+      {
+        "agencyId": "san-joaquin-rtd",
+        "stationName": "Manteca Transit Center",
+        "feedStopIds": [
+          "7950"
+        ]
+      },
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "Manteca Transit Center",
+        "feedStopIds": [
+          "905"
+        ]
+      }
+    ]
+  },
+  {
     "id": "manteca-transit-stanislaus-regional-transit-lathropace",
     "endpoints": [
       {
@@ -4147,23 +4196,6 @@
         "stationName": "ACE Lathrop Station",
         "feedStopIds": [
           "803"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "manteca-transit-stanislaus-regional-transit-transitcenter",
-    "endpoints": [
-      {
-        "agencyId": "manteca-transit",
-        "stationName": "Transit Center",
-        "stationId": "transit-center"
-      },
-      {
-        "agencyId": "stanislaus-regional-transit",
-        "stationName": "Manteca Transit Center",
-        "feedStopIds": [
-          "905"
         ]
       }
     ]
@@ -4946,7 +4978,7 @@
     }
   },
   {
-    "id": "roseville-transit-yolobus-downtownsacramento-aa94eb0342cb",
+    "id": "roseville-transit-san-joaquin-rtd-yolobus-downtownsacramento-b66be94cb0fc",
     "endpoints": [
       {
         "agencyId": "roseville-transit",
@@ -4957,6 +4989,13 @@
         ]
       },
       {
+        "agencyId": "san-joaquin-rtd",
+        "stationName": "8Th & O Northbound",
+        "feedStopIds": [
+          "9925"
+        ]
+      },
+      {
         "agencyId": "yolobus",
         "stationName": "Downtown Sacramento",
         "stationId": "downtown-sacramento"
@@ -4964,7 +5003,7 @@
     ]
   },
   {
-    "id": "roseville-transit-yolobus-downtownsacramento-d304498f099e",
+    "id": "roseville-transit-san-joaquin-rtd-yolobus-downtownsacramento-d9f11f56dee5",
     "endpoints": [
       {
         "agencyId": "roseville-transit",
@@ -4972,6 +5011,13 @@
         "feedStopIds": [
           "53020",
           "53021"
+        ]
+      },
+      {
+        "agencyId": "san-joaquin-rtd",
+        "stationName": "8Th & K Northbound",
+        "feedStopIds": [
+          "9926"
         ]
       },
       {
@@ -5052,6 +5098,40 @@
         "dy": 0
       }
     }
+  },
+  {
+    "id": "san-joaquin-rtd-stanislaus-regional-transit-downtowntransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "san-joaquin-rtd",
+        "stationName": "Downtown Transit Center",
+        "stationId": "downtown"
+      },
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "Stockton Transit Center",
+        "feedStopIds": [
+          "906"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "san-joaquin-rtd-yolobus-downtownsacramento",
+    "endpoints": [
+      {
+        "agencyId": "san-joaquin-rtd",
+        "stationName": "N & 10Th Eastbound",
+        "feedStopIds": [
+          "9927"
+        ]
+      },
+      {
+        "agencyId": "yolobus",
+        "stationName": "Downtown Sacramento",
+        "stationId": "downtown-sacramento"
+      }
+    ]
   },
   {
     "id": "santa-maria-regional-transit-slo-rta-marianregionalmedicalcenter-7c81862bc9d1",
@@ -5405,8 +5485,8 @@
         "dy": -36
       },
       "valley-express": {
-        "dx": 53.5,
-        "dy": 0
+        "dx": 0,
+        "dy": -28
       },
       "simi-valley-transit": {
         "dx": 0,
