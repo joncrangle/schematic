@@ -1,0 +1,229 @@
+{
+  "id": "startran",
+  "name": "StarTran",
+  "shortName": "StarTran",
+  "serviceArea": "Lincoln, Nebraska",
+  "brandColor": "#1B4F8F",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ne"
+  },
+  "bounds": [
+    {
+      "minLat": 40.72,
+      "maxLat": 40.885,
+      "minLon": -96.795,
+      "maxLon": -96.588
+    }
+  ],
+  "focus": {
+    "lat": 40.8104,
+    "lon": -96.7055
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Lincoln",
+      "lat": 40.810436,
+      "lon": -96.705705
+    },
+    {
+      "name": "University Place",
+      "lat": 40.842615,
+      "lon": -96.651342
+    },
+    {
+      "name": "Havelock",
+      "lat": 40.85709,
+      "lon": -96.633427
+    },
+    {
+      "name": "SouthPointe",
+      "lat": 40.741761,
+      "lon": -96.678114
+    }
+  ],
+  "popularSurfaceRoutes": ["24", "25", "27", "13", "44", "41", "46", "53", "40", "49"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "StarTran, City of Lincoln",
+    "url": "https://www.lincoln.ne.gov/City/Departments/LTU/StarTran",
+    "license": "Schedule and real-time data: StarTran, City of Lincoln, delivered through Connexionz. No open-data licence was found; attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "StarTran GTFS",
+        "url": "https://startran.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "startran-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1B4F8F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://startran.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://startran.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30,
+        "scheduleOnlyPredictions": "drop"
+      },
+      {
+        "kind": "connexionz_boards",
+        "format": "json",
+        "url": "https://startran.connexionz.net/rtt/public/api/transit",
+        "projectTag": 1,
+        "timeZone": "America/Chicago",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "lineIds": ["13", "27", "40", "41", "44", "46", "49", "53"],
+    "rules": [
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "delay"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "detour"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": [
+            "DETOUR",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE",
+            "STOP_MOVED"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://startran.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "coverage": "partial",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://startran.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "routeNames": {
+        "13": ["13"],
+        "22": ["22"],
+        "24": ["24"],
+        "25": ["25"],
+        "27": ["27"],
+        "40": ["40"],
+        "41": ["41"],
+        "42": ["42"],
+        "44": ["44"],
+        "46": ["46"],
+        "48": ["48"],
+        "49": ["49"],
+        "51": ["51"],
+        "52": ["52"],
+        "53": ["53"],
+        "54": ["54"],
+        "55": ["55"],
+        "56": ["56"]
+      },
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "coverage": "partial",
+      "pollIntervalSeconds": 300
+    }
+  ]
+}
