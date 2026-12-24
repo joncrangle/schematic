@@ -1262,7 +1262,14 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         if (batched?.status === "rejected") throw batched.reason;
         if (batched) return { stopId, predictions: batched.value };
         if (feed.responseMapping && feed.method !== "POST")
-          return { stopId, predictions: await fetchMappedStationDepartures(opts, feed, stopId) };
+          return {
+            stopId,
+            predictions: await fetchMappedStationDepartures(opts, feed, stopId, (id) =>
+              opts.stations
+                .filter((entry) => entry.platformIds.includes(id))
+                .flatMap(departureLines),
+            ),
+          };
         const templateUrl = feed.url;
         const requestUrl = templateUrl.replaceAll(
           STATION_DEPARTURES_STOP_PLACEHOLDER,
