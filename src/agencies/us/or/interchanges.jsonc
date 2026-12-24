@@ -4,6 +4,179 @@
 
 [
   {
+    "id": "albany-transit-amtrak-benton-area-transit-lincoln-county-transit-linn-shuttle-albanyamtrak",
+    "endpoints": [
+      {
+        "agencyId": "albany-transit",
+        "stationName": "Albany Amtrak Station",
+        "stationId": "amtrak"
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Albany Amtrak Station",
+        "feedStopIds": [
+          "ALY"
+        ]
+      },
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "Albany Amtrak Station",
+        "stationId": "albany-amtrak-station"
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Albany Amtrak Station",
+        "stationId": "albany-amtrak-station"
+      },
+      {
+        "agencyId": "linn-shuttle",
+        "stationName": "Albany Amtrak Station",
+        "stationId": "albany-amtrak-station"
+      }
+    ],
+    "badgeOffsets": {
+      "albany-transit": {
+        "dx": -90,
+        "dy": -68,
+        "layout": "vertical"
+      },
+      "benton-area-transit": {
+        "dx": -28,
+        "dy": -28
+      },
+      "lincoln-county-transit": {
+        "dx": -28,
+        "dy": -28
+      },
+      "linn-shuttle": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "albany-transit-benton-area-transit-lincoln-county-transit-northalbanyparkride",
+    "endpoints": [
+      {
+        "agencyId": "albany-transit",
+        "stationName": "North Albany Park & Ride",
+        "stationId": "north-albany",
+        "feedStopIds": [
+          "2736337",
+          "805272"
+        ]
+      },
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "North Albany Park & Ride",
+        "feedStopIds": [
+          "2615536"
+        ]
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "North Albany Park & Ride",
+        "feedStopIds": [
+          "4245229"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "albany-transit-corvallis-transit-hewlettpackard",
+    "endpoints": [
+      {
+        "agencyId": "albany-transit",
+        "stationName": "Hewlett-Packard",
+        "feedStopIds": [
+          "802034"
+        ]
+      },
+      {
+        "agencyId": "corvallis-transit",
+        "stationName": "Hewlett-Packard",
+        "stationId": "hewlett-packard"
+      }
+    ]
+  },
+  {
+    "id": "albany-transit-linn-shuttle-costco",
+    "endpoints": [
+      {
+        "agencyId": "albany-transit",
+        "stationName": "Costco",
+        "stationId": "costco"
+      },
+      {
+        "agencyId": "linn-shuttle",
+        "stationName": "WinCo & Kohl's (Killdeer Ave Se)",
+        "feedStopIds": [
+          "2559176"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "albany-transit-linn-shuttle-heritagemall",
+    "endpoints": [
+      {
+        "agencyId": "albany-transit",
+        "stationName": "Heritage Mall",
+        "stationId": "heritage-mall",
+        "feedStopIds": [
+          "4212197",
+          "4212211",
+          "4212212",
+          "4226616",
+          "801494",
+          "801677",
+          "801924"
+        ]
+      },
+      {
+        "agencyId": "linn-shuttle",
+        "stationName": "Heritage Mall",
+        "stationId": "heritage-mall"
+      }
+    ],
+    "badgeOffsets": {
+      "albany-transit": {
+        "dx": -90,
+        "dy": -44,
+        "layout": "vertical"
+      },
+      "linn-shuttle": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "albany-transit-linn-shuttle-linnbentoncommunitycollege",
+    "endpoints": [
+      {
+        "agencyId": "albany-transit",
+        "stationName": "Linn-Benton Community College",
+        "stationId": "lbcc"
+      },
+      {
+        "agencyId": "linn-shuttle",
+        "stationName": "LBCC Albany Campus",
+        "stationId": "lbcc-albany"
+      }
+    ],
+    "badgeOffsets": {
+      "albany-transit": {
+        "dx": -86.3,
+        "dy": -28
+      },
+      "linn-shuttle": {
+        "dx": 0,
+        "dy": 36
+      }
+    }
+  },
+  {
     "id": "amtrak-cherriots-salem",
     "endpoints": [
       {
@@ -45,8 +218,15 @@
     }
   },
   {
-    "id": "benton-area-transit-corvallis-transit-9thstbuchananave",
+    "id": "albany-transit-benton-area-transit-corvallis-transit-9thstbuchananave",
     "endpoints": [
+      {
+        "agencyId": "albany-transit",
+        "stationName": "9th & Fremont Ave - Avery Square",
+        "feedStopIds": [
+          "802010"
+        ]
+      },
       {
         "agencyId": "benton-area-transit",
         "stationName": "NW 9th St & NW Buchanan Ave",
@@ -63,8 +243,17 @@
     ]
   },
   {
-    "id": "benton-area-transit-corvallis-transit-circleblvd",
+    "id": "albany-transit-benton-area-transit-corvallis-transit-9thcircle",
     "endpoints": [
+      {
+        "agencyId": "albany-transit",
+        "stationName": "9th & Circle",
+        "stationId": "circle-9th",
+        "feedStopIds": [
+          "801609",
+          "802221"
+        ]
+      },
       {
         "agencyId": "benton-area-transit",
         "stationName": "Circle Blvd",
@@ -87,18 +276,30 @@
     ],
     "badgeOffsets": {
       "corvallis-transit": {
-        "dx": 51.65,
-        "dy": -28
+        "dx": 52,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "albany-transit": {
+        "dx": 50,
+        "dy": 28,
+        "layout": "vertical"
       },
       "benton-area-transit": {
-        "dx": 49.65,
-        "dy": 0
+        "dx": -50,
+        "dy": -36,
+        "layout": "vertical"
       }
     }
   },
   {
-    "id": "benton-area-transit-corvallis-transit-lincoln-county-transit-philomath-connection-osumcnaryhall",
+    "id": "albany-transit-benton-area-transit-corvallis-transit-lincoln-county-transit-philomath-connection-osu",
     "endpoints": [
+      {
+        "agencyId": "albany-transit",
+        "stationName": "OSU",
+        "stationId": "osu"
+      },
       {
         "agencyId": "benton-area-transit",
         "stationName": "OSU McNary Hall",
@@ -123,22 +324,31 @@
       {
         "agencyId": "philomath-connection",
         "stationName": "OSU · 15th St",
-        "stationId": "osu-15th-st"
+        "stationId": "osu-15th-st",
+        "feedStopIds": [
+          "193"
+        ]
       }
     ],
     "badgeOffsets": {
-      "corvallis-transit": {
+      "benton-area-transit": {
         "dx": 0,
         "dy": -48,
         "layout": "vertical"
       },
-      "benton-area-transit": {
+      "corvallis-transit": {
         "dx": 0,
-        "dy": -28
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "albany-transit": {
+        "dx": -75,
+        "dy": -56,
+        "layout": "vertical"
       },
       "philomath-connection": {
         "dx": -50,
-        "dy": -36,
+        "dy": 0,
         "layout": "vertical"
       }
     }
@@ -893,6 +1103,17 @@
         "stationId": "corvallis-downtown-transit-center"
       },
       {
+        "agencyId": "albany-transit",
+        "stationName": "Downtown Corvallis Transit Center",
+        "stationId": "corvallis-dtc",
+        "feedStopIds": [
+          "801812",
+          "802005",
+          "802032",
+          "802054"
+        ]
+      },
+      {
         "agencyId": "flixbus-us",
         "stationName": "Corvallis (DTC)",
         "feedStopIds": [
@@ -903,11 +1124,11 @@
     "badgeOffsets": {
       "corvallis-transit": {
         "dx": 79,
-        "dy": 56,
+        "dy": 80,
         "layout": "vertical"
       },
       "philomath-connection": {
-        "dx": 0,
+        "dx": 28,
         "dy": 28
       },
       "lincoln-county-transit": {
@@ -917,6 +1138,11 @@
       "benton-area-transit": {
         "dx": 0,
         "dy": 60
+      },
+      "albany-transit": {
+        "dx": 75,
+        "dy": 28,
+        "layout": "vertical"
       }
     }
   },
