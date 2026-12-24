@@ -69,7 +69,8 @@
         "format": "json",
         "userId": "4631",
         "timeZone": "America/New_York",
-        "pollIntervalSeconds": 30
+        "pollIntervalSeconds": 30,
+        "stopsPerRequest": 10
       }
     ]
   },
