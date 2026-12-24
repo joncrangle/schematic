@@ -835,9 +835,34 @@
         "block": ".wpb_wrapper",
         "sections": {
           "heading": "h1"
-        }
+        },
+        "emptyTexts": ["Rider Alert- Detour", "Rider Alert-Detour"],
+        "labelledDates": true,
+        "routeLine": true
       },
-      "requestTimeoutMs": 9000
+      "requestTimeoutMs": 9000,
+      "routeNames": {
+        "81": ["8 Glenbrook/Northrop"],
+        "82": ["8 Calhoun/Southtown", "8 Calhoun/Tillman"],
+        "41": ["4 Wells/Ludwig", "4 Wells Ludwig"],
+        "42": ["4 Parkview"],
+        "11": ["1 Northcrest"],
+        "12": ["1 Waynedale"],
+        "11A": ["1 River Cove"],
+        "12A": ["1 Social Security"],
+        "32": ["3 Village Woods", "3 Villagewoods"],
+        "31": ["3 Canterbury", "3 Canterbury via PFW"],
+        "61": ["6 Franke Park"],
+        "62": ["6 Southeast"],
+        "7A": ["7 Anthony"],
+        "22": ["2 Time Corners"],
+        "2E": ["2 Georgetown"],
+        "92": ["9 Brooklyn/Taylor"],
+        "91": ["9 St. Francis/Gateway"],
+        "10": ["10 New Haven"],
+        "15": ["21 MedLink"],
+        "221": ["22 West Jefferson", "22 West Jefferson/Lutheran Hospital"]
+      }
     },
     {
       "type": "web",
@@ -855,6 +880,22 @@
         "archiveAfterMinutes": 20160
       },
       "requestTimeoutMs": 9000
+    },
+    {
+      "type": "web",
+      "parser": "notice-list",
+      "url": "https://swiv.citilink.cadavl.com/SWIV/CITILINK/proxy/restWS/iv/message",
+      "format": "json",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 300,
+      "noticeList": {
+        "id": "message",
+        "title": "message",
+        "detailsUrl": "https://fwcitilink.com/rideralerts/"
+      }
     }
   ],
   "alertInterpretation": {

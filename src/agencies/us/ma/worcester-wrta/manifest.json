@@ -1308,6 +1308,22 @@
       "coverage": "partial",
       "language": "en",
       "pollIntervalSeconds": 300
+    },
+    {
+      "type": "web",
+      "parser": "notice-list",
+      "url": "https://swiv.wrta.cadavl.com/SWIV/WRTA/proxy/restWS/iv/message",
+      "format": "json",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 300,
+      "noticeList": {
+        "id": "message",
+        "title": "message",
+        "detailsUrl": "https://therta.com/"
+      }
     }
   ],
   "alertInterpretation": {
@@ -1341,6 +1357,18 @@
       "12"
     ],
     "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-list-unrouted",
+          "textPatterns": ["\\bsaturday schedule\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
       {
         "priority": 200,
         "match": {
