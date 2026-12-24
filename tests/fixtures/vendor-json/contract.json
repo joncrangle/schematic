@@ -187,6 +187,45 @@
       }
     },
     {
+      "name": "a listed alert can state one period in epoch seconds, and an unreadable one applies now",
+      "parser": "gtfs-alert-list",
+      "payload": [
+        {
+          "headerText": "Work next week",
+          "effect": "DETOUR",
+          "activePeriod": { "start": 1800000000, "end": null },
+          "informedEntities": [{ "routeId": "1" }]
+        },
+        {
+          "headerText": "Milliseconds",
+          "effect": "DETOUR",
+          "activePeriod": { "start": 1800000000000, "end": 1800003600 },
+          "informedEntities": [{ "routeId": "1" }]
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "title": "Work next week",
+            "effect": "DETOUR",
+            "category": "gtfs-alert-list-routes",
+            "routes": ["1"],
+            "targets": [{ "routeId": "1" }],
+            "activePeriod": { "start": "2027-01-15T08:00:00.000Z" }
+          },
+          {
+            "title": "Milliseconds",
+            "effect": "DETOUR",
+            "category": "gtfs-alert-list-routes",
+            "routes": ["1"],
+            "targets": [{ "routeId": "1" }],
+            "activePeriod": {}
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
       "name": "listed stop closure keeps its route and stop pairs and drops staff details",
       "parser": "gtfs-alert-list",
       "payload": [

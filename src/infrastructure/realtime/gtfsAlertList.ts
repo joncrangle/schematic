@@ -23,9 +23,14 @@ const list = (value: unknown): readonly unknown[] => (Array.isArray(value) ? val
 const text = (value: unknown): string =>
   typeof value === "string" ? value.trim() : typeof value === "number" ? String(value) : "";
 
+/** Whole epoch seconds from 2001 to 2286, so a millisecond or placeholder value is refused. */
+const isEpochSeconds = (value: unknown): value is number =>
+  Number.isInteger(value) && Number(value) >= 1e9 && Number(value) < 1e10;
+
 /** Epoch of a published bound, `undefined` when unstated and NaN when unreadable. */
 function instant(value: unknown): number | undefined {
   if (value === undefined || value === null || value === "") return undefined;
+  if (isEpochSeconds(value)) return value * 1000;
   if (typeof value !== "string" || !INSTANT.test(value)) return Number.NaN;
   const epoch = Date.parse(value);
   const isReal =
@@ -35,8 +40,8 @@ function instant(value: unknown): number | undefined {
 
 /**
  * Reads a bare list of alerts that use GTFS-RT's camelCase field names with plain text and
- * ISO times instead of its JSON mapping. Only rider facts leave this function, because such
- * lists can also name the staff who wrote each notice.
+ * ISO or epoch-second times instead of its JSON mapping. Only rider facts leave this function,
+ * because such lists can also name the staff who wrote each notice.
  */
 export function normalizeGtfsAlertList(payload: unknown) {
   if (!Array.isArray(payload)) throw new Error("Unrecognized alert list");
@@ -79,17 +84,25 @@ export function normalizeGtfsAlertList(payload: unknown) {
       : stops
         ? undefined
         : `${CATEGORY}-routes`;
-    const periods = list(item.activePeriods);
-    (periods.length ? periods : [{}]).forEach((period, index) => {
-      const start = instant(fields(period).start);
-      const end = instant(fields(period).end);
+    const published = list(item.activePeriods);
+    const periods = published.length ? published : [item.activePeriod ?? {}];
+    periods.forEach((period, index) => {
+      const bounds = fields(period);
+      const start = instant(bounds.start);
+      const end = instant(bounds.end);
       const isUnreadable =
         Number.isNaN(start) ||
         Number.isNaN(end) ||
         (start !== undefined && end !== undefined && end <= start);
       // A period this reader can't trust is left open, so the notice applies now.
       if (isUnreadable) isPartial = true;
-      const bounds = isUnreadable ? {} : fields(period);
+      const iso = (bound: unknown) =>
+        isUnreadable || !bound
+          ? undefined
+          : isEpochSeconds(bound)
+            ? new Date(bound * 1000).toISOString()
+            : bound;
+      const [from, until] = [iso(bounds.start), iso(bounds.end)];
       alerts.push({
         ...(id ? { id: periods.length > 1 ? `${id}:${index}` : id } : {}),
         title,
@@ -101,8 +114,8 @@ export function normalizeGtfsAlertList(payload: unknown) {
         // A route selector beside the stops keeps the notice route-wide.
         ...(stops && stops < targets.length ? { stopScoped: false } : {}),
         activePeriod: {
-          ...(bounds.start ? { start: bounds.start } : {}),
-          ...(bounds.end ? { end: bounds.end } : {}),
+          ...(from ? { start: from } : {}),
+          ...(until ? { end: until } : {}),
         },
       });
     });
