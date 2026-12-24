@@ -7990,6 +7990,23 @@
     ]
   },
   {
+    "id": "flixbus-us-omaha-metro-16thjackson",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Omaha, NE",
+        "feedStopIds": [
+          "fc587db1-8a24-4a73-a825-91da7d2e3081"
+        ]
+      },
+      {
+        "agencyId": "omaha-metro",
+        "stationId": "16th-jackson",
+        "stationName": "16th & Jackson"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-palm-tran-port-st-lucie-park-and-ride",
     "endpoints": [
       {
