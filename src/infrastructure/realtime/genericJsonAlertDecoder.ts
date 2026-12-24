@@ -24,6 +24,7 @@ const RawAlertSchema = Schema.Struct({
   stopScoped: Schema.optional(Schema.Boolean),
   agencyWide: Schema.optional(Schema.Boolean),
   incidentIdentity: GenericAlertSchema.fields.incidentIdentity,
+  spanishCopy: GenericAlertSchema.fields.spanishCopy,
   equipmentOutages: GenericAlertSchema.fields.equipmentOutages,
   targets: Schema.optional(Schema.NullOr(Schema.Array(GenericAlertTargetSchema))),
   id: Schema.optional(Schema.NullOr(Schema.Union([Schema.String, Schema.Number]))),
