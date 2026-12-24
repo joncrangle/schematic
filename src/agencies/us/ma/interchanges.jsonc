@@ -4,6 +4,215 @@
 
 [
   {
+    "id": "brockton-bat-mbta-ashmont",
+    "endpoints": [
+      {
+        "agencyId": "brockton-bat",
+        "stationName": "Ashmont Station",
+        "stationId": "ashmont",
+        "feedStopIds": [
+          "39543",
+          "39544",
+          "39545",
+          "39546",
+          "39547",
+          "39548"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Ashmont",
+        "stationId": "ashmont",
+        "feedStopIds": [
+          "334",
+          "70093",
+          "70094",
+          "70261"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mbta": {
+        "dx": 51.65,
+        "dy": 0
+      },
+      "brockton-bat": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "brockton-bat-mbta-batcentre",
+    "endpoints": [
+      {
+        "agencyId": "brockton-bat",
+        "stationName": "BAT Centre",
+        "stationId": "bat-centre",
+        "feedStopIds": [
+          "219533",
+          "38962",
+          "39017",
+          "39018",
+          "39112",
+          "39167",
+          "40911",
+          "72903"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Brockton",
+        "stationId": "brockton"
+      }
+    ],
+    "badgeOffsets": {
+      "brockton-bat": {
+        "dx": -59.5,
+        "dy": -28
+      },
+      "mbta": {
+        "dx": 49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "brockton-bat-mbta-campello",
+    "endpoints": [
+      {
+        "agencyId": "brockton-bat",
+        "stationName": "Campello MBTA Station",
+        "feedStopIds": [
+          "144918",
+          "144925",
+          "39036",
+          "39037",
+          "39039",
+          "39052",
+          "39249",
+          "39250",
+          "39277",
+          "39278",
+          "40765",
+          "40865"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Campello",
+        "stationId": "campello"
+      }
+    ]
+  },
+  {
+    "id": "brockton-bat-mbta-centralavenue",
+    "endpoints": [
+      {
+        "agencyId": "brockton-bat",
+        "stationName": "Central Ave and Eliot St",
+        "feedStopIds": [
+          "39534",
+          "39535",
+          "39536",
+          "39537",
+          "39556",
+          "39557",
+          "39558",
+          "39559"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Central Avenue",
+        "stationId": "central-avenue"
+      }
+    ]
+  },
+  {
+    "id": "brockton-bat-mbta-milton",
+    "endpoints": [
+      {
+        "agencyId": "brockton-bat",
+        "stationName": "Dorchester Ave and Washington St",
+        "feedStopIds": [
+          "39538",
+          "39554"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Milton",
+        "stationId": "milton"
+      }
+    ]
+  },
+  {
+    "id": "brockton-bat-mbta-montello",
+    "endpoints": [
+      {
+        "agencyId": "brockton-bat",
+        "stationName": "Spark St and Sylvan St",
+        "feedStopIds": [
+          "39376",
+          "39377",
+          "39378",
+          "39379",
+          "39380",
+          "40743"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Montello",
+        "stationId": "montello"
+      }
+    ]
+  },
+  {
+    "id": "brockton-bat-mbta-randolphavehighlandst",
+    "endpoints": [
+      {
+        "agencyId": "brockton-bat",
+        "stationName": "Randolph Ave and Highland St IB",
+        "feedStopIds": [
+          "39519",
+          "39520",
+          "39521",
+          "39573",
+          "39574",
+          "39575"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Randolph Ave & Highland St",
+        "feedStopIds": [
+          "4156"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "brockton-bat-mbta-stoughton",
+    "endpoints": [
+      {
+        "agencyId": "brockton-bat",
+        "stationName": "Stoughton Center IB",
+        "feedStopIds": [
+          "39735",
+          "39782",
+          "39783"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Stoughton",
+        "stationId": "stoughton"
+      }
+    ]
+  },
+  {
     "id": "lrta-mbta-laheyclinic",
     "endpoints": [
       {

@@ -1,0 +1,217 @@
+{
+  "id": "brockton-bat",
+  "name": "Brockton Area Transit",
+  "shortName": "BAT",
+  "serviceArea": "Brockton, Massachusetts",
+  "brandColor": "#00386D",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ma"
+  },
+  "bounds": [
+    {
+      "minLat": 41.69,
+      "maxLat": 42.29,
+      "minLon": -71.16,
+      "maxLon": -70.96
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "BAT Centre",
+      "lat": 42.0837,
+      "lon": -71.0185
+    }
+  ],
+  "routeShortNames": {
+    "1622": "12",
+    "1716": "12X",
+    "1625": "BSU 2",
+    "1633": "5",
+    "8400": "GL",
+    "8954": "GLX",
+    "1628": "BSU 3",
+    "1624": "BSU 1",
+    "1717": "10/11",
+    "1634": "6",
+    "1619": "1",
+    "1636": "9",
+    "1626": "BSU 12",
+    "1627": "BSU 28",
+    "1620": "2",
+    "1635": "8",
+    "1623": "14",
+    "1630": "3",
+    "1632": "4A",
+    "1631": "4"
+  },
+  "popularSurfaceRoutes": ["1622", "1619", "1620", "1630", "1631", "1634", "1635", "1623"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Brockton Area Transit Authority (feeds published through Passio)",
+    "url": "https://ridebat.com/",
+    "license": "Published for Brockton Area Transit through Passio GO. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Brockton Area Transit GTFS (Passio)",
+        "url": "https://passio3.com/brockton/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "brockton-bat-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00386D",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/brockton/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/brockton/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/brockton/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": [
+      "1",
+      "10/11",
+      "12",
+      "12X",
+      "14",
+      "2",
+      "3",
+      "4",
+      "4A",
+      "5",
+      "6",
+      "8",
+      "9",
+      "BSU 1",
+      "BSU 12",
+      "BSU 2",
+      "BSU 28",
+      "BSU 3",
+      "GL",
+      "GLX"
+    ],
+    "routeLineMap": {
+      "1622": "12",
+      "1716": "12X",
+      "1625": "BSU 2",
+      "1633": "5",
+      "8400": "GL",
+      "8954": "GLX",
+      "1628": "BSU 3",
+      "1624": "BSU 1",
+      "1717": "10/11",
+      "1634": "6",
+      "1619": "1",
+      "1636": "9",
+      "1626": "BSU 12",
+      "1627": "BSU 28",
+      "1620": "2",
+      "1635": "8",
+      "1623": "14",
+      "1630": "3",
+      "1632": "4A",
+      "1631": "4"
+    },
+    "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(no (bus )?service|not be in service|not in service|will not (run|operate)|not operating|not running|suspended)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 550,
+        "match": {
+          "textPatterns": ["\\bservice is free\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "BAT will not operate bus or Dial-A-BAT services on Christmas Day.",
+        "url": "https://ridebat.com/holiday-schedule/"
+      }
+    ]
+  }
+}
