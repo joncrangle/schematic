@@ -30,9 +30,32 @@
     "metro-stl",
     "santa-maria-regional-transit",
     "citrus-connection",
-    "somerset-county-transportation"
+    "somerset-county-transportation",
+    "mbta"
   ],
   "hubs": [
+    {
+      "id": "amtrak-mbta-haverhill",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Haverhill Amtrak", "feedStopIds": ["HHL"] },
+        { "agencyId": "mbta", "stationId": "haverhill", "stationName": "Haverhill" }
+      ]
+    },
+    {
+      "id": "flixbus-us-mbta-coolidge-corner-bus",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Brookline",
+          "feedStopIds": ["9b6c1745-3ecb-11ea-8017-02437075395e"]
+        },
+        {
+          "agencyId": "mbta",
+          "stationName": "Harvard St @ Beacon St",
+          "feedStopIds": ["1308"]
+        }
+      ]
+    },
     {
       "id": "flixbus-us-valley-metro-44th-washington",
       "endpoints": [
@@ -1386,6 +1409,46 @@
     }
   ],
   "exclusions": [
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Brookline",
+        "feedStopIds": ["9b6c1745-3ecb-11ea-8017-02437075395e"]
+      },
+      "right": {
+        "agencyId": "mbta",
+        "stationId": "coolidge-corner",
+        "stationName": "Coolidge Corner"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Robert B Kennedy Bus Transfer Center (Lowell, MA)",
+        "feedStopIds": ["9b6afeb0-3ecb-11ea-8017-02437075395e"]
+      },
+      "right": { "agencyId": "mbta", "stationId": "lowell", "stationName": "Lowell" }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Brookline",
+        "feedStopIds": ["9b6c1745-3ecb-11ea-8017-02437075395e"]
+      },
+      "right": { "agencyId": "mbta", "stationId": "summit-avenue", "stationName": "Summit Avenue" }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Brookline",
+        "feedStopIds": ["9b6c1745-3ecb-11ea-8017-02437075395e"]
+      },
+      "right": {
+        "agencyId": "mbta",
+        "stationId": "saint-paul-street",
+        "stationName": "Saint Paul Street"
+      }
+    },
     {
       "left": { "agencyId": "flixbus-us", "stationId": "phoenix", "stationName": "Phoenix" },
       "right": {

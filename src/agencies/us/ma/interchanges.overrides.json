@@ -1,0 +1,15 @@
+{
+  "boardingIdentityAgencyIds": ["mbta"],
+  "hubs": [],
+  "exclusions": [
+    {
+      "left": { "agencyId": "mbta", "stationId": "lowell", "stationName": "Lowell" },
+      "right": {
+        "agencyId": "meva",
+        "stationId": "lowell-transit",
+        "stationName": "Kennedy Transfer Center, Lowell"
+      }
+    }
+  ],
+  "isolated": [{ "agencyId": "mbta", "stationId": "haverhill", "stationName": "Haverhill" }]
+}

@@ -1,0 +1,380 @@
+{
+  "id": "mbta",
+  "name": "Massachusetts Bay Transportation Authority",
+  "shortName": "MBTA",
+  "serviceArea": "Boston and eastern Massachusetts, with commuter rail to Worcester, Providence and New Bedford",
+  "brandColor": "#003DA5",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ma"
+  },
+  "bounds": [
+    {
+      "minLat": 42.2,
+      "maxLat": 42.52,
+      "minLon": -71.29,
+      "maxLon": -70.9
+    },
+    {
+      "minLat": 42.36,
+      "maxLat": 42.6,
+      "minLon": -71.86,
+      "maxLon": -71.25
+    },
+    {
+      "minLat": 42.2,
+      "maxLat": 42.32,
+      "minLon": -71.82,
+      "maxLon": -71.25
+    },
+    {
+      "minLat": 42.5,
+      "maxLat": 42.8,
+      "minLon": -71.34,
+      "maxLon": -71.06
+    },
+    {
+      "minLat": 42.44,
+      "maxLat": 42.83,
+      "minLon": -70.98,
+      "maxLon": -70.58
+    },
+    {
+      "minLat": 42.05,
+      "maxLat": 42.22,
+      "minLon": -71.46,
+      "maxLon": -71.03
+    },
+    {
+      "minLat": 41.87,
+      "maxLat": 42.22,
+      "minLon": -71.42,
+      "maxLon": -71.1
+    },
+    {
+      "minLat": 41.57,
+      "maxLat": 41.9,
+      "minLon": -71.56,
+      "maxLon": -71.3
+    },
+    {
+      "minLat": 41.93,
+      "maxLat": 42.32,
+      "minLon": -71.05,
+      "maxLon": -70.66
+    },
+    {
+      "minLat": 41.61,
+      "maxLat": 42.1,
+      "minLon": -71.16,
+      "maxLon": -70.88
+    },
+    {
+      "minLat": 41.73,
+      "maxLat": 41.78,
+      "minLon": -70.73,
+      "maxLon": -70.57
+    },
+    {
+      "minLat": 41.65,
+      "maxLat": 41.67,
+      "minLon": -70.29,
+      "maxLon": -70.26
+    }
+  ],
+  "focus": {
+    "lat": 42.3564,
+    "lon": -71.0624
+  },
+  "cityPresets": [
+    {
+      "name": "Park Street",
+      "lat": 42.356395,
+      "lon": -71.062424
+    },
+    {
+      "name": "South Station",
+      "lat": 42.352271,
+      "lon": -71.055242
+    },
+    {
+      "name": "North Station",
+      "lat": 42.365577,
+      "lon": -71.06129
+    },
+    {
+      "name": "Harvard",
+      "lat": 42.373362,
+      "lon": -71.118956
+    },
+    {
+      "name": "Kenmore",
+      "lat": 42.348949,
+      "lon": -71.095169
+    },
+    {
+      "name": "Forest Hills",
+      "lat": 42.300523,
+      "lon": -71.113686
+    },
+    {
+      "name": "Quincy Center",
+      "lat": 42.251809,
+      "lon": -71.005409
+    },
+    {
+      "name": "Worcester",
+      "lat": 42.261835,
+      "lon": -71.791806
+    },
+    {
+      "name": "Providence",
+      "lat": 41.829293,
+      "lon": -71.413301
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "1",
+    "15",
+    "22",
+    "23",
+    "28",
+    "32",
+    "39",
+    "57",
+    "66",
+    "77",
+    "111",
+    "116",
+    "741",
+    "743",
+    "749",
+    "751"
+  ],
+  "modes": ["subway", "streetcar", "rail", "ferry", "bus"],
+  "stationService": [
+    {
+      "routeType": "subway"
+    },
+    {
+      "routeType": "streetcar"
+    },
+    {
+      "routeType": "rail",
+      "livePredictions": false
+    },
+    {
+      "routeType": "ferry"
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "attribution": {
+    "name": "MassDOT / MBTA",
+    "url": "https://www.mbta.com/developers",
+    "license": "MassDOT Developers License Agreement"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "useParentStationNames": false,
+    "feeds": [
+      {
+        "name": "MBTA GTFS",
+        "url": "https://cdn.mbta.com/MBTA_GTFS.zip",
+        "cacheFileName": "mbta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#FFC72C",
+    "defaultTextColor": "#000000"
+  },
+  "routeShortNames": {
+    "741": "SL1",
+    "742": "SL2",
+    "743": "SL3",
+    "746": "SLW",
+    "749": "SL5",
+    "751": "SL4",
+    "708": "CT3",
+    "8993": "89/93",
+    "441442": "441/442",
+    "CapeFlyer": "CapeFLYER",
+    "CR-Fairmount": "Fairmount",
+    "CR-Fitchburg": "Fitchburg",
+    "CR-Greenbush": "Greenbush",
+    "CR-Haverhill": "Haverhill",
+    "CR-Kingston": "Kingston",
+    "CR-Lowell": "Lowell",
+    "CR-Needham": "Needham",
+    "CR-Franklin": "Franklin/Foxboro",
+    "CR-Foxboro": "Foxboro Event",
+    "CR-NewBedford": "Fall River/New Bedford",
+    "CR-Newburyport": "Newburyport/Rockport",
+    "CR-Providence": "Providence/Stoughton",
+    "CR-Worcester": "Framingham/Worcester",
+    "Boat-EastBoston": "East Boston Ferry",
+    "Boat-F1": "Hingham Ferry",
+    "Boat-F10": "Harbor Loop Ferry",
+    "Boat-F2H": "Hingham/Hull Ferry",
+    "Boat-F4": "Charlestown Ferry",
+    "Boat-F6": "Winthrop Ferry",
+    "Boat-F7": "Quincy Ferry",
+    "Boat-F8": "Winthrop/Quincy Ferry",
+    "Boat-Lynn": "Lynn Ferry"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://cdn.mbta.com/realtime/VehiclePositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://cdn.mbta.com/realtime/TripUpdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://cdn.mbta.com/realtime/Alerts.pb",
+      "format": "protobuf",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "Blue",
+      "CR-Fairmount",
+      "CR-Fitchburg",
+      "CR-Franklin",
+      "CR-Greenbush",
+      "CR-Haverhill",
+      "CR-Kingston",
+      "CR-Lowell",
+      "CR-Needham",
+      "CR-NewBedford",
+      "CR-Newburyport",
+      "CR-Providence",
+      "CR-Worcester",
+      "Green-B",
+      "Green-C",
+      "Green-D",
+      "Green-E",
+      "Mattapan",
+      "Orange",
+      "Red"
+    ],
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "titleIncludes": ["are now boarding in"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 90,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"],
+          "titleIncludes": ["there will be no service at"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 80,
+        "match": {
+          "effects": ["OTHER_EFFECT"],
+          "titleIncludes": [
+            "experiencing delays",
+            "delays of about",
+            "delays of up to",
+            "behind schedule"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 70,
+        "match": {
+          "excludeEffects": [
+            "NO_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "DETOUR",
+            "MODIFIED_SERVICE"
+          ],
+          "titleIncludes": ["elevator", "elevators", "escalator", "escalators"],
+          "textPatterns": ["\\b(?:elevators?|escalators?) \\d+ [^.]*\\bunavailable\\b"]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      }
+    ]
+  },
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "subway",
+        "routeIds": ["Red", "Orange", "Blue"]
+      },
+      {
+        "routeType": "streetcar",
+        "routeIds": ["Mattapan", "Green-B", "Green-C", "Green-D", "Green-E"]
+      },
+      {
+        "routeType": "rail",
+        "routeIds": [
+          "CR-Fairmount",
+          "CR-NewBedford",
+          "CR-Fitchburg",
+          "CR-Worcester",
+          "CR-Franklin",
+          "CR-Greenbush",
+          "CR-Haverhill",
+          "CR-Kingston",
+          "CR-Lowell",
+          "CR-Needham",
+          "CR-Newburyport",
+          "CR-Providence",
+          "CR-Foxboro",
+          "CapeFlyer"
+        ]
+      },
+      {
+        "routeType": "ferry",
+        "routeIds": [
+          "Boat-F4",
+          "Boat-F1",
+          "Boat-F2H",
+          "Boat-EastBoston",
+          "Boat-Lynn",
+          "Boat-F6",
+          "Boat-F7",
+          "Boat-F8",
+          "Boat-F10"
+        ]
+      }
+    ]
+  }
+}
