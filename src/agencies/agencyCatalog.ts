@@ -1049,6 +1049,8 @@ import brocktonBatManifestRaw from "./us/ma/brockton-bat/manifest.json";
 import brocktonBatSchematicRaw from "./us/ma/brockton-bat/schematic.json";
 import longBeachTransitManifestRaw from "./us/ca/long-beach-transit/manifest.json";
 import longBeachTransitSchematicRaw from "./us/ca/long-beach-transit/schematic.json";
+import suntranTucsonManifestRaw from "./us/az/suntran-tucson/manifest.json";
+import suntranTucsonSchematicRaw from "./us/az/suntran-tucson/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1607,4 +1609,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(ctaManifestRaw, ctaSchematicRaw),
   lazyDefinition(brocktonBatManifestRaw, brocktonBatSchematicRaw),
   lazyDefinition(longBeachTransitManifestRaw, longBeachTransitSchematicRaw),
+  lazyDefinition(suntranTucsonManifestRaw, suntranTucsonSchematicRaw),
 ];

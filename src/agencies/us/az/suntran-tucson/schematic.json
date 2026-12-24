@@ -1,0 +1,1007 @@
+{
+  "viewBoxWidth": 1520,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "16",
+      "name": "Line 16",
+      "color": "#00808F",
+      "points": [
+        {
+          "x": 400,
+          "y": 140
+        },
+        {
+          "x": 400,
+          "y": 240
+        },
+        {
+          "x": 400,
+          "y": 320
+        },
+        {
+          "x": 400,
+          "y": 540
+        },
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 500,
+          "y": 960
+        },
+        {
+          "x": 500,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Line 11",
+      "color": "#7C5C36",
+      "points": [
+        {
+          "x": 920,
+          "y": 180
+        },
+        {
+          "x": 920,
+          "y": 360
+        },
+        {
+          "x": 920,
+          "y": 420
+        },
+        {
+          "x": 920,
+          "y": 640
+        },
+        {
+          "x": 920,
+          "y": 760
+        },
+        {
+          "x": 920,
+          "y": 940
+        },
+        {
+          "x": 900,
+          "y": 960
+        },
+        {
+          "x": 500,
+          "y": 960
+        },
+        {
+          "x": 300,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Line 4",
+      "color": "#0072B2",
+      "points": [
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 440,
+          "y": 580
+        },
+        {
+          "x": 440,
+          "y": 420
+        },
+        {
+          "x": 660,
+          "y": 420
+        },
+        {
+          "x": 920,
+          "y": 420
+        },
+        {
+          "x": 1240,
+          "y": 420
+        },
+        {
+          "x": 1340,
+          "y": 520
+        },
+        {
+          "x": 1340,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Line 8",
+      "color": "#CE1141",
+      "points": [
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 920,
+          "y": 640
+        },
+        {
+          "x": 1080,
+          "y": 640
+        },
+        {
+          "x": 1200,
+          "y": 640
+        },
+        {
+          "x": 1340,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Line 7",
+      "color": "#008066",
+      "points": [
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 620,
+          "y": 760
+        },
+        {
+          "x": 920,
+          "y": 760
+        },
+        {
+          "x": 1220,
+          "y": 760
+        },
+        {
+          "x": 1340,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Line 6",
+      "color": "#6B8E23",
+      "points": [
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 660,
+          "y": 480
+        },
+        {
+          "x": 660,
+          "y": 420
+        },
+        {
+          "x": 660,
+          "y": 220
+        },
+        {
+          "x": 580,
+          "y": 140
+        },
+        {
+          "x": 400,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "name": "Line 34",
+      "color": "#D9731A",
+      "points": [
+        {
+          "x": 1080,
+          "y": 880
+        },
+        {
+          "x": 1080,
+          "y": 640
+        },
+        {
+          "x": 1080,
+          "y": 340
+        },
+        {
+          "x": 1000,
+          "y": 260
+        },
+        {
+          "x": 480,
+          "y": 260
+        },
+        {
+          "x": 400,
+          "y": 180
+        },
+        {
+          "x": 400,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "700",
+      "name": "Sun Link",
+      "color": "#1F3FBF",
+      "points": [
+        {
+          "x": 220,
+          "y": 640
+        },
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 580,
+          "y": 560
+        },
+        {
+          "x": 580,
+          "y": 500
+        },
+        {
+          "x": 720,
+          "y": 360
+        },
+        {
+          "x": 870,
+          "y": 360
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "tohono",
+      "name": "Tohono Transit Center",
+      "x": 400,
+      "y": 140,
+      "lines": ["16", "6", "34"],
+      "label": {
+        "x": 374,
+        "y": 145,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oracle-glenn",
+      "name": "Oracle & Glenn",
+      "x": 400,
+      "y": 320,
+      "lines": ["16"],
+      "label": {
+        "x": 374,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "downtown",
+      "name": "Ronstadt Transit Center",
+      "x": 500,
+      "y": 640,
+      "lines": ["16", "4", "8", "7", "6", "700"],
+      "label": {
+        "x": 476,
+        "y": 682,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ajo-6th",
+      "name": "Ajo & 6th Av",
+      "x": 500,
+      "y": 960,
+      "lines": ["16", "11"],
+      "label": {
+        "x": 524,
+        "y": 936,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "laos",
+      "name": "Laos Transit Center",
+      "x": 500,
+      "y": 1080,
+      "lines": ["16"],
+      "label": {
+        "x": 526,
+        "y": 1085,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ajo-mission",
+      "name": "Ajo & Mission",
+      "x": 300,
+      "y": 960,
+      "lines": ["11"],
+      "label": {
+        "x": 300,
+        "y": 1000,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dodge-river",
+      "name": "Dodge & River",
+      "x": 920,
+      "y": 180,
+      "lines": ["11"],
+      "label": {
+        "x": 946,
+        "y": 185,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "speedway-euclid",
+      "name": "Euclid & Speedway",
+      "x": 660,
+      "y": 420,
+      "lines": ["4", "6"],
+      "label": {
+        "x": 674,
+        "y": 396,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "speedway-alvernon",
+      "name": "Speedway & Alvernon",
+      "x": 920,
+      "y": 420,
+      "lines": ["11", "4"],
+      "label": {
+        "x": 934,
+        "y": 396,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broadway-alvernon",
+      "name": "Broadway & Alvernon",
+      "x": 920,
+      "y": 640,
+      "lines": ["11", "8"],
+      "label": {
+        "x": 934,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "22nd-alvernon",
+      "name": "22nd St & Alvernon",
+      "x": 920,
+      "y": 760,
+      "lines": ["11", "7"],
+      "label": {
+        "x": 934,
+        "y": 790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fort-lowell-swan",
+      "name": "Fort Lowell & Swan",
+      "x": 1000,
+      "y": 260,
+      "lines": ["34"],
+      "label": {
+        "x": 1000,
+        "y": 232,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broadway-craycroft",
+      "name": "Broadway & Craycroft",
+      "x": 1080,
+      "y": 640,
+      "lines": ["8", "34"],
+      "label": {
+        "x": 1094,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "craycroft-29th",
+      "name": "Craycroft & 29th St",
+      "x": 1080,
+      "y": 880,
+      "lines": ["34"],
+      "label": {
+        "x": 1106,
+        "y": 885,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "broadway-kolb",
+      "name": "Broadway & Kolb",
+      "x": 1200,
+      "y": 640,
+      "lines": ["8"],
+      "label": {
+        "x": 1200,
+        "y": 680,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "speedway-pantano",
+      "name": "Speedway & Pantano",
+      "x": 1240,
+      "y": 420,
+      "lines": ["4"],
+      "label": {
+        "x": 1240,
+        "y": 392,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "houghton",
+      "name": "Houghton Park & Ride",
+      "x": 1340,
+      "y": 640,
+      "lines": ["4", "8", "7"],
+      "label": {
+        "x": 1340,
+        "y": 680,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "convento",
+      "name": "Av del Convento",
+      "x": 220,
+      "y": 640,
+      "lines": ["700"],
+      "label": {
+        "x": 220,
+        "y": 612,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fourth-avenue",
+      "name": "4th Avenue",
+      "x": 580,
+      "y": 560,
+      "lines": ["700"],
+      "label": {
+        "x": 596,
+        "y": 570,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university",
+      "name": "University of Arizona",
+      "x": 720,
+      "y": 360,
+      "lines": ["700"],
+      "label": {
+        "x": 720,
+        "y": 332,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "helen-warren",
+      "name": "Helen & Warren",
+      "x": 870,
+      "y": 360,
+      "lines": ["700"],
+      "label": {
+        "x": 870,
+        "y": 332,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "16": ["tohono", "oracle-glenn", "downtown", "ajo-6th", "laos"],
+    "11": [
+      "dodge-river",
+      "speedway-alvernon",
+      "broadway-alvernon",
+      "22nd-alvernon",
+      "ajo-6th",
+      "ajo-mission"
+    ],
+    "4": ["downtown", "speedway-euclid", "speedway-alvernon", "speedway-pantano", "houghton"],
+    "8": ["downtown", "broadway-alvernon", "broadway-craycroft", "broadway-kolb", "houghton"],
+    "7": ["downtown", "22nd-alvernon", "houghton"],
+    "6": ["downtown", "speedway-euclid", "tohono"],
+    "34": ["craycroft-29th", "broadway-craycroft", "fort-lowell-swan", "tohono"],
+    "700": ["convento", "downtown", "fourth-avenue", "university", "helen-warren"]
+  },
+  "stationAliases": {
+    "id:14235": "tohono",
+    "id:14236": "tohono",
+    "id:14237": "tohono",
+    "id:14240": "tohono",
+    "id:14241": "tohono",
+    "id:14754": "tohono",
+    "id:14756": "tohono",
+    "id:16013": "tohono",
+    "id:11383": "oracle-glenn",
+    "id:11414": "oracle-glenn",
+    "id:25": "downtown",
+    "id:28": "downtown",
+    "id:42": "downtown",
+    "id:129": "downtown",
+    "id:14200": "downtown",
+    "id:14201": "downtown",
+    "id:14203": "downtown",
+    "id:14204": "downtown",
+    "id:14206": "downtown",
+    "id:14210": "downtown",
+    "id:14211": "downtown",
+    "id:14212": "downtown",
+    "id:14216": "downtown",
+    "id:14217": "downtown",
+    "id:14516": "downtown",
+    "id:15933": "downtown",
+    "id:16009": "downtown",
+    "id:10860": "downtown",
+    "id:10932": "ajo-6th",
+    "id:11060": "ajo-6th",
+    "id:11561": "ajo-6th",
+    "id:11689": "ajo-6th",
+    "id:14218": "laos",
+    "id:14219": "laos",
+    "id:14223": "laos",
+    "id:14225": "laos",
+    "id:14227": "laos",
+    "id:14228": "laos",
+    "id:14229": "laos",
+    "id:14293": "laos",
+    "id:14294": "laos",
+    "id:14755": "laos",
+    "id:15973": "laos",
+    "id:268": "ajo-mission",
+    "id:122": "dodge-river",
+    "id:11163": "speedway-euclid",
+    "id:12921": "speedway-euclid",
+    "id:13082": "speedway-euclid",
+    "id:46": "speedway-alvernon",
+    "id:10981": "speedway-alvernon",
+    "id:11610": "speedway-alvernon",
+    "id:40": "speedway-alvernon",
+    "id:120": "broadway-alvernon",
+    "id:125": "broadway-alvernon",
+    "id:11008": "broadway-alvernon",
+    "id:14336": "broadway-alvernon",
+    "id:71": "22nd-alvernon",
+    "id:74": "22nd-alvernon",
+    "id:139": "22nd-alvernon",
+    "id:136": "22nd-alvernon",
+    "id:246": "fort-lowell-swan",
+    "id:14603": "fort-lowell-swan",
+    "id:261": "broadway-craycroft",
+    "id:13409": "broadway-craycroft",
+    "id:13501": "broadway-craycroft",
+    "id:14307": "broadway-craycroft",
+    "id:134": "craycroft-29th",
+    "id:12779": "craycroft-29th",
+    "id:14344": "craycroft-29th",
+    "id:11129": "broadway-kolb",
+    "id:11214": "broadway-kolb",
+    "id:13390": "broadway-kolb",
+    "id:13530": "broadway-kolb",
+    "id:11076": "speedway-pantano",
+    "id:11232": "speedway-pantano",
+    "id:13124": "speedway-pantano",
+    "id:13142": "speedway-pantano",
+    "id:15027": "houghton",
+    "id:16270": "houghton",
+    "id:11727": "convento",
+    "id:12466": "convento",
+    "id:12467": "convento",
+    "id:16173": "convento",
+    "id:16182": "fourth-avenue",
+    "id:16186": "university",
+    "id:15101": "helen-warren"
+  },
+  "badges": [
+    {
+      "line": "16",
+      "num": "16",
+      "x": 366,
+      "y": 460,
+      "color": "#00808F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 954,
+      "y": 280,
+      "color": "#7C5C36",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 474,
+      "y": 460,
+      "color": "#0072B2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 800,
+      "y": 606,
+      "color": "#CE1141",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 800,
+      "y": 794,
+      "color": "#008066",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 694,
+      "y": 300,
+      "color": "#6B8E23",
+      "textColor": "#000000"
+    },
+    {
+      "line": "34",
+      "num": "34",
+      "x": 760,
+      "y": 226,
+      "color": "#D9731A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "700",
+      "num": "SL",
+      "x": 280,
+      "y": 674,
+      "color": "#1F3FBF",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1520,
+      "minY": 0,
+      "maxY": 1200
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -111.0027,
+    "refLonEast": -110.7735,
+    "refXWest": 220,
+    "refXEast": 1340,
+    "refLatNorth": 32.2885,
+    "refLatSouth": 32.1628,
+    "refYNorth": 140,
+    "refYSouth": 1080
+  },
+  "stationIndex": [
+    {
+      "id": "22nd-alvernon",
+      "schematicId": "22nd-alvernon",
+      "name": "22nd St & Alvernon",
+      "lat": 32.206401,
+      "lon": -110.909716,
+      "lines": ["11", "7"],
+      "platformIds": ["136", "139", "71", "74"],
+      "departureRouteIds": ["11", "7"]
+    },
+    {
+      "id": "16182",
+      "schematicId": "fourth-avenue",
+      "name": "4th Avenue",
+      "lat": 32.226715,
+      "lon": -110.965579,
+      "lines": ["700"],
+      "platformIds": ["16182"],
+      "departureRouteIds": ["700"]
+    },
+    {
+      "id": "ajo-6th",
+      "schematicId": "ajo-6th",
+      "name": "Ajo & 6th Av",
+      "lat": 32.177805,
+      "lon": -110.967818,
+      "lines": ["11", "16"],
+      "platformIds": ["10932", "11060", "11561", "11689"],
+      "departureRouteIds": ["11", "16"]
+    },
+    {
+      "id": "268",
+      "schematicId": "ajo-mission",
+      "name": "Ajo & Mission",
+      "lat": 32.177788,
+      "lon": -111.002689,
+      "lines": ["11"],
+      "platformIds": ["268"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "convento",
+      "schematicId": "convento",
+      "name": "Av del Convento",
+      "lat": 32.220389,
+      "lon": -110.98443,
+      "lines": ["700"],
+      "platformIds": ["11727", "12466", "12467", "16173"],
+      "departureRouteIds": ["21", "700", "790"]
+    },
+    {
+      "id": "broadway-alvernon",
+      "schematicId": "broadway-alvernon",
+      "name": "Broadway & Alvernon",
+      "lat": 32.221436,
+      "lon": -110.909156,
+      "lines": ["11", "8"],
+      "platformIds": ["11008", "120", "125", "14336"],
+      "departureRouteIds": ["11", "8"]
+    },
+    {
+      "id": "broadway-craycroft",
+      "schematicId": "broadway-craycroft",
+      "name": "Broadway & Craycroft",
+      "lat": 32.221809,
+      "lon": -110.87568,
+      "lines": ["34", "8"],
+      "platformIds": ["13409", "13501", "14307", "261"],
+      "departureRouteIds": ["34", "8"]
+    },
+    {
+      "id": "broadway-kolb",
+      "schematicId": "broadway-kolb",
+      "name": "Broadway & Kolb",
+      "lat": 32.221488,
+      "lon": -110.840889,
+      "lines": ["8"],
+      "platformIds": ["11129", "11214", "13390", "13530"],
+      "departureRouteIds": ["8", "9"]
+    },
+    {
+      "id": "craycroft-29th",
+      "schematicId": "craycroft-29th",
+      "name": "Craycroft & 29th St",
+      "lat": 32.199589,
+      "lon": -110.874629,
+      "lines": ["34"],
+      "platformIds": ["12779", "134", "14344"],
+      "departureRouteIds": ["17", "34"]
+    },
+    {
+      "id": "122",
+      "schematicId": "dodge-river",
+      "name": "Dodge & River",
+      "lat": 32.273456,
+      "lon": -110.914055,
+      "lines": ["11"],
+      "platformIds": ["122"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "speedway-euclid",
+      "schematicId": "speedway-euclid",
+      "name": "Euclid & Speedway",
+      "lat": 32.236064,
+      "lon": -110.960191,
+      "lines": ["4", "6"],
+      "platformIds": ["11163", "12921", "13082"],
+      "departureRouteIds": ["1", "4", "5", "6"]
+    },
+    {
+      "id": "fort-lowell-swan",
+      "schematicId": "fort-lowell-swan",
+      "name": "Fort Lowell & Swan",
+      "lat": 32.261752,
+      "lon": -110.892348,
+      "lines": ["34"],
+      "platformIds": ["14603", "246"],
+      "departureRouteIds": ["34"]
+    },
+    {
+      "id": "15101",
+      "schematicId": "helen-warren",
+      "name": "Helen & Warren",
+      "lat": 32.237243,
+      "lon": -110.946483,
+      "lines": ["700"],
+      "platformIds": ["15101"],
+      "departureRouteIds": ["700", "790"]
+    },
+    {
+      "id": "houghton",
+      "schematicId": "houghton",
+      "name": "Houghton Park & Ride",
+      "lat": 32.222205,
+      "lon": -110.773465,
+      "lines": ["4", "7", "8"],
+      "platformIds": ["15027", "16270"],
+      "departureRouteIds": ["17", "4", "7", "8"]
+    },
+    {
+      "id": "laos",
+      "schematicId": "laos",
+      "name": "Laos Transit Center",
+      "lat": 32.162892,
+      "lon": -110.97125,
+      "lines": ["16"],
+      "platformIds": [
+        "14218",
+        "14219",
+        "14223",
+        "14225",
+        "14227",
+        "14228",
+        "14229",
+        "14293",
+        "14294",
+        "14755",
+        "15973"
+      ],
+      "departureRouteIds": [
+        "12",
+        "16",
+        "203X",
+        "204X",
+        "23",
+        "26",
+        "27",
+        "29",
+        "421X",
+        "430",
+        "440",
+        "486"
+      ]
+    },
+    {
+      "id": "oracle-glenn",
+      "schematicId": "oracle-glenn",
+      "name": "Oracle & Glenn",
+      "lat": 32.257383,
+      "lon": -110.978256,
+      "lines": ["16"],
+      "platformIds": ["11383", "11414"],
+      "departureRouteIds": ["10", "16"]
+    },
+    {
+      "id": "downtown",
+      "schematicId": "downtown",
+      "name": "Ronstadt Transit Center",
+      "lat": 32.221149,
+      "lon": -110.968347,
+      "lines": ["16", "4", "6", "7", "700", "8"],
+      "platformIds": [
+        "10860",
+        "129",
+        "14200",
+        "14201",
+        "14203",
+        "14204",
+        "14206",
+        "14210",
+        "14211",
+        "14212",
+        "14216",
+        "14217",
+        "14516",
+        "15933",
+        "16009",
+        "25",
+        "28",
+        "42"
+      ],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "101X",
+        "103X",
+        "105X",
+        "107X",
+        "109X",
+        "110X",
+        "12",
+        "124X",
+        "16",
+        "19",
+        "2",
+        "21",
+        "23",
+        "25",
+        "3",
+        "4",
+        "421X",
+        "6",
+        "7",
+        "700",
+        "790",
+        "8"
+      ]
+    },
+    {
+      "id": "speedway-alvernon",
+      "schematicId": "speedway-alvernon",
+      "name": "Speedway & Alvernon",
+      "lat": 32.236453,
+      "lon": -110.909602,
+      "lines": ["11", "4"],
+      "platformIds": ["10981", "11610", "40", "46"],
+      "departureRouteIds": ["105X", "11", "4"]
+    },
+    {
+      "id": "speedway-pantano",
+      "schematicId": "speedway-pantano",
+      "name": "Speedway & Pantano",
+      "lat": 32.235669,
+      "lon": -110.824278,
+      "lines": ["4"],
+      "platformIds": ["11076", "11232", "13124", "13142"],
+      "departureRouteIds": ["37", "4"]
+    },
+    {
+      "id": "tohono",
+      "schematicId": "tohono",
+      "name": "Tohono Transit Center",
+      "lat": 32.288938,
+      "lon": -110.968145,
+      "lines": ["16", "34", "6"],
+      "platformIds": ["14235", "14236", "14237", "14240", "14241", "14754", "14756", "16013"],
+      "departureRouteIds": ["15", "16", "17", "19", "412", "6", "61", "62"]
+    },
+    {
+      "id": "16186",
+      "schematicId": "university",
+      "name": "University of Arizona",
+      "lat": 32.233792,
+      "lon": -110.951195,
+      "lines": ["700"],
+      "platformIds": ["16186"],
+      "departureRouteIds": ["700", "790"]
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "id": "suntran-tucson",
+  "name": "Sun Tran",
+  "shortName": "Sun Tran",
+  "serviceArea": "Tucson, Arizona",
+  "brandColor": "#00569C",
+  "locale": "en-US",
+  "timezone": "America/Phoenix",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "az"
+  },
+  "bounds": [
+    {
+      "minLat": 32.06,
+      "maxLat": 32.36,
+      "minLon": -111.08,
+      "maxLon": -110.75
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Ronstadt Transit Center",
+      "lat": 32.2225,
+      "lon": -110.968
+    }
+  ],
+  "popularSurfaceRoutes": ["16", "8", "4", "11", "7", "6", "700"],
+  "modes": ["bus", "streetcar"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Sun Tran GTFS",
+    "url": "https://www.suntran.com/",
+    "license": "Sun Tran links these timetable and real-time feeds publicly on its website. No open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "Sun Tran GTFS",
+        "url": "https://www.suntran.com/wp-content/uploads/SunTranGTFS.zip",
+        "cacheFileName": "suntran-tucson-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00569C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://GTFS-RT.suntran.com/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://GTFS-RT.suntran.com/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://GTFS-RT.suntran.com/TMGTFSRealTimeWebService/Alert/Alerts.pb",
+      "format": "protobuf",
+      "coverage": "partial",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.suntran.com/routes-services/alerts-detours/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".route-details-list > li",
+        "title": ".routeh4",
+        "titleRoutes": true
+      },
+      "routeNames": {
+        "1": ["1"],
+        "10": ["10"],
+        "101X": ["101X"],
+        "103X": ["103X"],
+        "105X": ["105X"],
+        "107X": ["107X"],
+        "109X": ["109X"],
+        "11": ["11"],
+        "110X": ["110X"],
+        "12": ["12"],
+        "124X": ["124X"],
+        "15": ["15"],
+        "16": ["16"],
+        "17": ["17"],
+        "19": ["19"],
+        "2": ["2"],
+        "203X": ["203X"],
+        "204X": ["204X"],
+        "21": ["21"],
+        "23": ["23"],
+        "25": ["25"],
+        "26": ["26"],
+        "27": ["27"],
+        "29": ["29"],
+        "3": ["3"],
+        "34": ["34"],
+        "37": ["37"],
+        "4": ["4"],
+        "401": ["401"],
+        "412": ["412"],
+        "413": ["413"],
+        "421X": ["421X"],
+        "430": ["430"],
+        "440": ["440"],
+        "450": ["450"],
+        "486": ["486"],
+        "5": ["5"],
+        "6": ["6"],
+        "61": ["61"],
+        "62": ["62"],
+        "7": ["7"],
+        "700": ["700"],
+        "790": ["790"],
+        "8": ["8"],
+        "9": ["9"]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "1",
+      "10",
+      "101X",
+      "103X",
+      "105X",
+      "107X",
+      "109X",
+      "11",
+      "110X",
+      "12",
+      "124X",
+      "15",
+      "16",
+      "17",
+      "19",
+      "2",
+      "203X",
+      "204X",
+      "21",
+      "23",
+      "25",
+      "26",
+      "27",
+      "29",
+      "3",
+      "34",
+      "37",
+      "4",
+      "401",
+      "412",
+      "413",
+      "421X",
+      "430",
+      "440",
+      "450",
+      "486",
+      "5",
+      "6",
+      "61",
+      "62",
+      "7",
+      "700",
+      "790",
+      "8",
+      "9"
+    ],
+    "routeLineMap": {
+      "23372": "1",
+      "23373": "10",
+      "23374": "101X",
+      "23375": "103X",
+      "23376": "105X",
+      "23377": "107X",
+      "23378": "109X",
+      "23379": "11",
+      "23380": "110X",
+      "23381": "12",
+      "23382": "124X",
+      "23383": "15",
+      "23384": "16",
+      "23385": "17",
+      "23386": "19",
+      "23387": "2",
+      "23388": "203X",
+      "23389": "204X",
+      "23390": "21",
+      "23391": "23",
+      "23392": "25",
+      "23393": "26",
+      "23394": "27",
+      "23395": "29",
+      "23396": "3",
+      "23397": "34",
+      "23398": "37",
+      "23399": "4",
+      "23400": "401",
+      "23401": "412",
+      "23402": "413",
+      "23403": "421X",
+      "23404": "430",
+      "23405": "440",
+      "23406": "450",
+      "23407": "486",
+      "23408": "5",
+      "23409": "6",
+      "23410": "61",
+      "23411": "62",
+      "23412": "7",
+      "23413": "700",
+      "23418": "790",
+      "23415": "8",
+      "23416": "9"
+    },
+    "rules": [
+      {
+        "priority": 700,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\ball (?:(?:bus|transit|fixed[- ]route|scheduled) )*(?:services?|routes|buses) (?:(?:is|are|has been|have been|will be) )?(?:suspended|cancell?ed)\\b(?!\\s+(?:on route|at|along|past|beyond|via|between)\\b)",
+            "^(?![\\s\\S]*(?:\\broutes?\\s*#?\\s*\\d|#\\s*\\d|\\bline \\d|\\btrips?\\b))[\\s\\S]*(?:\\bno (?:(?:bus|transit) )?(?:service|buses) (?:(?:will (?:operate|run)|is (?:being )?(?:operating|provided)) )?(?:today|tonight|until further notice)\\b(?!\\s+(?:on route|at|along|past|beyond|via|between)\\b)|\\bno buses (?:(?:will|are) )?(?:operat|run)\\w*\\b(?!\\s+(?:on|at|to|along|past|beyond|via|between)\\b)|(?<!\\b(?:paratransit|shuttle|trolley|flex|express|dial-a-ride|on-demand) )\\b(?:bus )?service (?:(?:has been|is|was|will be) )?(?:suspended|cancell?ed) (?:today\\b|tonight\\b|until further notice\\b|for the (?:rest|remainder) of\\b)(?!\\s+(?:on route|at|along|past|beyond|via|between)\\b)|\\b(?:sun ?tran|we) (?:is|are|will be) closed (?:today\\b|tonight\\b|due to (?:the )?(?:weather|snow|ice)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|delays?|will not be serviced)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
