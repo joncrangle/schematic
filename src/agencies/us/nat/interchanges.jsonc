@@ -9510,6 +9510,23 @@
     ]
   },
   {
+    "id": "flixbus-us-valley-metro-44th-washington",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Phoenix Sky Harbor Airport/44th Street Station",
+        "feedStopIds": [
+          "50707e2e-100c-4b1e-bdee-946217f16d9f"
+        ]
+      },
+      {
+        "agencyId": "valley-metro",
+        "stationName": "44th St & Washington (PHX Sky Train)",
+        "stationId": "44th-washington"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-valley-metro-rgv-brownsvillemetroterminals",
     "endpoints": [
       {
@@ -9608,6 +9625,26 @@
         "agencyId": "valley-metro-roanoke",
         "stationName": "3rd Street Station",
         "stationId": "third-street-station"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-valley-metro-universitydrruralrd",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Tempe (University Dr/Rural Rd)",
+        "feedStopIds": [
+          "10949a97-d95d-4f8a-b501-8effe98e178f"
+        ]
+      },
+      {
+        "agencyId": "valley-metro",
+        "stationName": "University Dr/Rural Rd",
+        "feedStopIds": [
+          "9025",
+          "9052"
+        ]
       }
     ]
   },

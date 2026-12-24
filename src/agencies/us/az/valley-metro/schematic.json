@@ -1,0 +1,738 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 980,
+  "lines": [
+    {
+      "id": "A",
+      "name": "A Line",
+      "color": "#1E8ECD",
+      "points": [
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 1240,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "B Line",
+      "color": "#B76912",
+      "points": [
+        {
+          "x": 320,
+          "y": 250
+        },
+        {
+          "x": 420,
+          "y": 250
+        },
+        {
+          "x": 420,
+          "y": 390
+        },
+        {
+          "x": 450,
+          "y": 420
+        },
+        {
+          "x": 560,
+          "y": 420
+        },
+        {
+          "x": 560,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "S",
+      "name": "Streetcar",
+      "color": "#6D8932",
+      "points": [
+        {
+          "x": 990,
+          "y": 660
+        },
+        {
+          "x": 900,
+          "y": 660
+        },
+        {
+          "x": 880,
+          "y": 640
+        },
+        {
+          "x": 870,
+          "y": 620
+        },
+        {
+          "x": 870,
+          "y": 560
+        },
+        {
+          "x": 930,
+          "y": 500
+        },
+        {
+          "x": 970,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "13 Buckeye Rd",
+      "color": "#8E5AA0",
+      "points": [
+        {
+          "x": 80,
+          "y": 730
+        },
+        {
+          "x": 700,
+          "y": 730
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "19 19th Av",
+      "color": "#9C27B0",
+      "points": [
+        {
+          "x": 320,
+          "y": 80
+        },
+        {
+          "x": 400,
+          "y": 160
+        },
+        {
+          "x": 400,
+          "y": 820
+        },
+        {
+          "x": 320,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "name": "35 35th Av",
+      "color": "#C2559A",
+      "points": [
+        {
+          "x": 320,
+          "y": 80
+        },
+        {
+          "x": 240,
+          "y": 160
+        },
+        {
+          "x": 240,
+          "y": 820
+        },
+        {
+          "x": 320,
+          "y": 900
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "happy-valley",
+      "name": "Happy Valley Rd & 23rd Av",
+      "x": 320,
+      "y": 80,
+      "lines": ["19", "35"],
+      "label": {
+        "x": 348,
+        "y": 80,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "metro-pkwy",
+      "name": "Metro Parkway",
+      "x": 320,
+      "y": 250,
+      "lines": ["B"],
+      "label": {
+        "x": 320,
+        "y": 226,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "glendale-19th",
+      "name": "19th Av & Glendale Av",
+      "x": 410,
+      "y": 330,
+      "lines": ["B", "19"],
+      "label": {
+        "x": 434,
+        "y": 330,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "19th-camelback",
+      "name": "19th Av & Camelback Rd",
+      "x": 410,
+      "y": 420,
+      "lines": ["B", "19"],
+      "label": {
+        "x": 388,
+        "y": 402,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "central-camelback",
+      "name": "Central Av & Camelback Rd",
+      "x": 560,
+      "y": 420,
+      "lines": ["B"],
+      "label": {
+        "x": 584,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "central-mcdowell",
+      "name": "Central Av & McDowell Rd",
+      "x": 560,
+      "y": 540,
+      "lines": ["B"],
+      "label": {
+        "x": 584,
+        "y": 540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "downtown-phoenix",
+      "name": "Downtown Phoenix Hub",
+      "x": 560,
+      "y": 640,
+      "lines": ["A", "B"],
+      "label": {
+        "x": 536,
+        "y": 618,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "baseline-central",
+      "name": "Baseline Rd & Central Av",
+      "x": 560,
+      "y": 880,
+      "lines": ["B"],
+      "label": {
+        "x": 588,
+        "y": 880,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "24th-washington",
+      "name": "24th St & Washington",
+      "x": 700,
+      "y": 640,
+      "lines": ["A"],
+      "label": {
+        "x": 700,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "44th-washington",
+      "name": "44th St & Washington (PHX Sky Train)",
+      "x": 800,
+      "y": 640,
+      "lines": ["A"],
+      "label": {
+        "x": 800,
+        "y": 666,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tempe-mill",
+      "name": "Mill Av, Tempe",
+      "x": 880,
+      "y": 640,
+      "lines": ["A", "S"],
+      "label": {
+        "x": 876,
+        "y": 614,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dorsey-apache",
+      "name": "Dorsey Ln & Apache Blvd",
+      "x": 990,
+      "y": 650,
+      "lines": ["A", "S"],
+      "label": {
+        "x": 1002,
+        "y": 680,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "marina-heights",
+      "name": "Marina Heights",
+      "x": 970,
+      "y": 500,
+      "lines": ["S"],
+      "label": {
+        "x": 994,
+        "y": 500,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "country-club-main",
+      "name": "Country Club Dr & Main St",
+      "x": 1120,
+      "y": 640,
+      "lines": ["A"],
+      "label": {
+        "x": 1120,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gilbert-main",
+      "name": "Gilbert Rd & Main St",
+      "x": 1240,
+      "y": 640,
+      "lines": ["A"],
+      "label": {
+        "x": 1240,
+        "y": 668,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "75th-buckeye",
+      "name": "Buckeye Rd & 75th Av",
+      "x": 80,
+      "y": 730,
+      "lines": ["13"],
+      "label": {
+        "x": 80,
+        "y": 758,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "35th-buckeye",
+      "name": "35th Av & Buckeye Rd",
+      "x": 240,
+      "y": 730,
+      "lines": ["13", "35"],
+      "label": {
+        "x": 222,
+        "y": 710,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "19th-buckeye",
+      "name": "19th Av & Buckeye Rd",
+      "x": 400,
+      "y": 730,
+      "lines": ["13", "19"],
+      "label": {
+        "x": 418,
+        "y": 710,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "24th-sky-train",
+      "name": "24th St PHX Sky Train",
+      "x": 700,
+      "y": 730,
+      "lines": ["13"],
+      "label": {
+        "x": 700,
+        "y": 758,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "baseline-27th",
+      "name": "Baseline Rd & 27th Av",
+      "x": 320,
+      "y": 900,
+      "lines": ["19", "35"],
+      "label": {
+        "x": 320,
+        "y": 930,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "A": [
+      "downtown-phoenix",
+      "24th-washington",
+      "44th-washington",
+      "tempe-mill",
+      "dorsey-apache",
+      "country-club-main",
+      "gilbert-main"
+    ],
+    "B": [
+      "metro-pkwy",
+      "glendale-19th",
+      "19th-camelback",
+      "central-camelback",
+      "central-mcdowell",
+      "downtown-phoenix",
+      "baseline-central"
+    ],
+    "S": ["dorsey-apache", "tempe-mill", "marina-heights"],
+    "13": ["75th-buckeye", "35th-buckeye", "19th-buckeye", "24th-sky-train"],
+    "19": ["happy-valley", "glendale-19th", "19th-camelback", "19th-buckeye", "baseline-27th"],
+    "35": ["happy-valley", "35th-buckeye", "baseline-27th"]
+  },
+  "stationAliases": {
+    "id:20126": "happy-valley",
+    "id:8154": "happy-valley",
+    "id:place_LRMECE": "metro-pkwy",
+    "id:1315": "glendale-19th",
+    "id:2015": "glendale-19th",
+    "id:3741": "glendale-19th",
+    "id:6607": "glendale-19th",
+    "id:place_GL19": "glendale-19th",
+    "id:1166": "19th-camelback",
+    "id:2000": "19th-camelback",
+    "id:3731": "19th-camelback",
+    "id:6442": "19th-camelback",
+    "id:place_LR19CA": "19th-camelback",
+    "id:place_LRCECA": "central-camelback",
+    "id:place_LRCEMD": "central-mcdowell",
+    "id:9055": "downtown-phoenix",
+    "id:9793": "downtown-phoenix",
+    "id:9794": "downtown-phoenix",
+    "id:place_LRCEBA": "baseline-central",
+    "id:9002": "24th-washington",
+    "id:9030": "24th-washington",
+    "id:place_LR44WA": "44th-washington",
+    "id:9290": "44th-washington",
+    "id:place_MI3S": "tempe-mill",
+    "id:9734": "tempe-mill",
+    "id:place_APDO": "dorsey-apache",
+    "id:9694": "dorsey-apache",
+    "id:9766": "marina-heights",
+    "id:place_LRCCMA": "country-club-main",
+    "id:place_LRMAGI": "gilbert-main",
+    "id:9174": "75th-buckeye",
+    "id:9196": "75th-buckeye",
+    "id:3212": "35th-buckeye",
+    "id:4906": "35th-buckeye",
+    "id:1127": "35th-buckeye",
+    "id:6402": "35th-buckeye",
+    "id:1119": "19th-buckeye",
+    "id:7488": "19th-buckeye",
+    "id:7492": "19th-buckeye",
+    "id:6393": "19th-buckeye",
+    "id:9798": "24th-sky-train",
+    "id:place_BA27": "baseline-27th"
+  },
+  "badges": [
+    {
+      "line": "A",
+      "num": "A",
+      "x": 1285,
+      "y": 640,
+      "color": "#1E8ECD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "B",
+      "num": "B",
+      "x": 590,
+      "y": 800,
+      "color": "#B76912",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "S",
+      "num": "S",
+      "x": 840,
+      "y": 530,
+      "color": "#6D8932",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 160,
+      "y": 770,
+      "color": "#8E5AA0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "19",
+      "num": "19",
+      "x": 430,
+      "y": 500,
+      "color": "#9C27B0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "35",
+      "num": "35",
+      "x": 210,
+      "y": 500,
+      "color": "#C2559A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 40,
+      "maxY": 940
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -112.134,
+    "refLonEast": -111.79,
+    "refXWest": 240,
+    "refXEast": 1240,
+    "refLatNorth": 33.711,
+    "refLatSouth": 33.378,
+    "refYNorth": 80,
+    "refYSouth": 880
+  },
+  "stationIndex": [
+    {
+      "id": "19th-buckeye",
+      "schematicId": "19th-buckeye",
+      "name": "19th Av & Buckeye Rd",
+      "lat": 33.436643,
+      "lon": -112.099485,
+      "lines": ["13", "19"],
+      "platformIds": ["1119", "6393", "7488", "7492"],
+      "departureRouteIds": ["13", "19", "SMW"]
+    },
+    {
+      "id": "19th-camelback",
+      "schematicId": "19th-camelback",
+      "name": "19th Av & Camelback Rd",
+      "lat": 33.50934,
+      "lon": -112.099068,
+      "lines": ["19", "B"],
+      "platformIds": ["1166", "2000", "3731", "6442", "9001", "9029"],
+      "departureRouteIds": ["19", "50", "B"]
+    },
+    {
+      "id": "glendale-19th",
+      "schematicId": "glendale-19th",
+      "name": "19th Av & Glendale Av",
+      "lat": 33.538445,
+      "lon": -112.098667,
+      "lines": ["19", "B"],
+      "platformIds": ["1315", "2015", "3741", "6607", "6655", "6656"],
+      "departureRouteIds": ["19", "70", "B"]
+    },
+    {
+      "id": "24th-washington",
+      "schematicId": "24th-washington",
+      "name": "24th St & Washington",
+      "lat": 33.447229,
+      "lon": -112.029262,
+      "lines": ["A"],
+      "platformIds": ["9002", "9030"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "9798",
+      "schematicId": "24th-sky-train",
+      "name": "24th St PHX Sky Train",
+      "lat": 33.435375,
+      "lon": -112.032748,
+      "lines": ["13"],
+      "platformIds": ["9798"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "35th-buckeye",
+      "schematicId": "35th-buckeye",
+      "name": "35th Av & Buckeye Rd",
+      "lat": 33.436784,
+      "lon": -112.134136,
+      "lines": ["13", "35"],
+      "platformIds": ["1127", "3212", "4906", "6402"],
+      "departureRouteIds": ["13", "35"]
+    },
+    {
+      "id": "44th-washington",
+      "schematicId": "44th-washington",
+      "name": "44th St & Washington (PHX Sky Train)",
+      "lat": 33.447193,
+      "lon": -111.990026,
+      "lines": ["A"],
+      "platformIds": ["9005", "9033", "9290"],
+      "departureRouteIds": ["44", "A"]
+    },
+    {
+      "id": "place_BA27",
+      "schematicId": "baseline-27th",
+      "name": "Baseline Rd & 27th Av",
+      "lat": 33.37727,
+      "lon": -112.11801,
+      "lines": ["19", "35"],
+      "platformIds": ["10", "1009", "7760", "9115"],
+      "departureRouteIds": ["19", "35", "77", "SMW"]
+    },
+    {
+      "id": "place_LRCEBA",
+      "schematicId": "baseline-central",
+      "name": "Baseline Rd & Central Av",
+      "lat": 33.378556,
+      "lon": -112.073268,
+      "lines": ["B"],
+      "platformIds": ["9780", "9781"],
+      "departureRouteIds": ["B"]
+    },
+    {
+      "id": "75th-buckeye",
+      "schematicId": "75th-buckeye",
+      "name": "Buckeye Rd & 75th Av",
+      "lat": 33.437287,
+      "lon": -112.221681,
+      "lines": ["13"],
+      "platformIds": ["9174", "9196"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "place_LRCECA",
+      "schematicId": "central-camelback",
+      "name": "Central Av & Camelback Rd",
+      "lat": 33.508663,
+      "lon": -112.075299,
+      "lines": ["B"],
+      "platformIds": ["9009", "9037"],
+      "departureRouteIds": ["B"]
+    },
+    {
+      "id": "place_LRCEMD",
+      "schematicId": "central-mcdowell",
+      "name": "Central Av & McDowell Rd",
+      "lat": 33.464703,
+      "lon": -112.073811,
+      "lines": ["B"],
+      "platformIds": ["9015", "9042"],
+      "departureRouteIds": ["B"]
+    },
+    {
+      "id": "place_LRCCMA",
+      "schematicId": "country-club-main",
+      "name": "Country Club Dr & Main St",
+      "lat": 33.415103,
+      "lon": -111.839073,
+      "lines": ["A"],
+      "platformIds": ["9347", "9353"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "dorsey-apache",
+      "schematicId": "dorsey-apache",
+      "name": "Dorsey Ln & Apache Blvd",
+      "lat": 33.414653,
+      "lon": -111.916981,
+      "lines": ["A", "S"],
+      "platformIds": ["9010", "9038", "9694"],
+      "departureRouteIds": ["A", "S"]
+    },
+    {
+      "id": "downtown-phoenix",
+      "schematicId": "downtown-phoenix",
+      "name": "Downtown Phoenix Hub",
+      "lat": 33.44889,
+      "lon": -112.073866,
+      "lines": ["A", "B"],
+      "platformIds": ["9055", "9793", "9794"],
+      "departureRouteIds": ["A", "B"]
+    },
+    {
+      "id": "place_LRMAGI",
+      "schematicId": "gilbert-main",
+      "name": "Gilbert Rd & Main St",
+      "lat": 33.415331,
+      "lon": -111.790741,
+      "lines": ["A"],
+      "platformIds": ["9762", "9763"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "happy-valley",
+      "schematicId": "happy-valley",
+      "name": "Happy Valley Rd & 23rd Av",
+      "lat": 33.712252,
+      "lon": -112.108964,
+      "lines": ["19", "35"],
+      "platformIds": ["20126", "8154"],
+      "departureRouteIds": ["19", "35"]
+    },
+    {
+      "id": "9766",
+      "schematicId": "marina-heights",
+      "name": "Marina Heights",
+      "lat": 33.429352,
+      "lon": -111.932684,
+      "lines": ["S"],
+      "platformIds": ["9766"],
+      "departureRouteIds": ["S"]
+    },
+    {
+      "id": "place_LRMECE",
+      "schematicId": "metro-pkwy",
+      "name": "Metro Parkway",
+      "lat": 33.575092,
+      "lon": -112.118471,
+      "lines": ["B"],
+      "platformIds": ["9773", "9774"],
+      "departureRouteIds": ["B"]
+    },
+    {
+      "id": "tempe-mill",
+      "schematicId": "tempe-mill",
+      "name": "Mill Av, Tempe",
+      "lat": 33.427936,
+      "lon": -111.939928,
+      "lines": ["A", "S"],
+      "platformIds": ["9016", "9043", "9734"],
+      "departureRouteIds": ["A", "S"]
+    }
+  ]
+}
