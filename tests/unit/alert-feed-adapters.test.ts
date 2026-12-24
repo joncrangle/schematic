@@ -105,6 +105,31 @@ describe("alertFeedAdapters", () => {
     expect(own?.title).toBe("Message board closed");
   });
 
+  it("reads a notice on a made-up systemwide route as network-wide", async () => {
+    const url = "https://feeds.example.test/alerts";
+    const entity = (id: string, routeId: string) => ({
+      id,
+      alert: {
+        header_text: { translation: [{ text: "High winds", language: "en" }] },
+        informed_entity: [{ route_id: routeId }],
+      },
+    });
+    const body = JSON.stringify({
+      header: { gtfs_realtime_version: "2.0", timestamp: NOW / 1_000 },
+      entity: [entity("system", "ALL-ROUTES"), entity("route", "7")],
+    });
+
+    const { alerts } = await Effect.runPromise(
+      alertFeedAdapters["gtfs-rt"](
+        { type: "gtfs-rt", format: "json", url, networkRouteIds: ["ALL-ROUTES"] },
+        passThroughCtx({ [url]: body }),
+      ),
+    );
+
+    expect(alerts.map(({ routeIds }) => routeIds)).toEqual([[], ["7"]]);
+    expect(alerts[0]?.targets).toEqual([]);
+  });
+
   it("threads maxAgeMinutes into rss expiry", async () => {
     const publishedAt = "Sat, 29 Aug 2026 10:00:00 GMT";
     const ctx = passThroughCtx({
