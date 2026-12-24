@@ -210,7 +210,11 @@ describe("a stop of one mode", () => {
           timezone: timeZone,
           modes: [...modes],
           alertInterpretation: { lineIds: ["R", "5"] },
-          routeInterpretation: { routeTypeRules: [{ routeType: "rail", routeIds: ["R"] }] },
+          routeInterpretation: {
+            routeTypeRules: [
+              { routeType: modes.includes("subway") ? "subway" : "rail", routeIds: ["R"] },
+            ],
+          },
         },
         knownRouteIds: seeded ? new Set(["R", "5", "12"]) : undefined,
       },
@@ -226,6 +230,19 @@ describe("a stop of one mode", () => {
       "modes joined in Spanish",
       ["rail", "bus"],
       "No habrá servicio de autobús ni de tren hoy.",
+      "network",
+    ],
+    [
+      "a métro stop in French",
+      ["subway", "bus"],
+      "Aucun service de métro aujourd’hui.",
+      "line",
+      "R",
+    ],
+    [
+      "a French métro stop beside a lost bus",
+      ["subway", "bus"],
+      "Aucun service de métro aujourd’hui. Il n’y a pas d’autobus.",
       "network",
     ],
     ["an undrawn mode", ["rail", "bus"], "No bus service today.", "line", "5 12"],
