@@ -1971,6 +1971,47 @@
     ]
   },
   {
+    "id": "eastern-sierra-transit-flixbus-us-kern-transit-mojave",
+    "endpoints": [
+      {
+        "agencyId": "eastern-sierra-transit",
+        "stationName": "Mojave - Carl's Jr., 44812 Sierra Highway",
+        "feedStopIds": [
+          "20251"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Mojave (Carl's Jr.)",
+        "feedStopIds": [
+          "17510f41-25ea-4f88-98d9-2d76b6440ae0"
+        ]
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Mojave",
+        "stationId": "mojave"
+      }
+    ]
+  },
+  {
+    "id": "eastern-sierra-transit-kern-transit-lancaster",
+    "endpoints": [
+      {
+        "agencyId": "eastern-sierra-transit",
+        "stationName": "Lancaster - Metrolink Station, 44812 Sierra Highway",
+        "feedStopIds": [
+          "20250"
+        ]
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Lancaster",
+        "stationId": "lancaster"
+      }
+    ]
+  },
+  {
     "id": "flixbus-stanislaus-modesto",
     "endpoints": [
       {

@@ -1,0 +1,1672 @@
+{
+  "viewBoxWidth": 1240,
+  "viewBoxHeight": 1800,
+  "lines": [
+    {
+      "id": "765",
+      "name": "Red Line",
+      "color": "#DB1818",
+      "points": [
+        {
+          "x": 600,
+          "y": 1060
+        },
+        {
+          "x": 600,
+          "y": 960
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 440,
+          "y": 800
+        },
+        {
+          "x": 300,
+          "y": 800
+        },
+        {
+          "x": 140,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "764",
+      "name": "Green Line",
+      "color": "#11C43D",
+      "points": [
+        {
+          "x": 300,
+          "y": 1060
+        },
+        {
+          "x": 400,
+          "y": 960
+        },
+        {
+          "x": 480,
+          "y": 960
+        },
+        {
+          "x": 600,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "766",
+      "name": "Blue Line",
+      "color": "#0071CA",
+      "points": [
+        {
+          "x": 300,
+          "y": 800
+        },
+        {
+          "x": 140,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "768",
+      "name": "Orange Line",
+      "color": "#F19611",
+      "points": [
+        {
+          "x": 300,
+          "y": 800
+        },
+        {
+          "x": 140,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "767",
+      "name": "Yellow Line",
+      "color": "#F6F92A",
+      "points": [
+        {
+          "x": 300,
+          "y": 1060
+        },
+        {
+          "x": 300,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "6178",
+      "name": "Evening Trolley",
+      "color": "#8C1943",
+      "points": [
+        {
+          "x": 300,
+          "y": 1060
+        },
+        {
+          "x": 400,
+          "y": 960
+        },
+        {
+          "x": 480,
+          "y": 960
+        },
+        {
+          "x": 600,
+          "y": 960
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 440,
+          "y": 800
+        },
+        {
+          "x": 300,
+          "y": 800
+        },
+        {
+          "x": 140,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "76755",
+      "name": "Purple Line",
+      "color": "#8142E3",
+      "points": [
+        {
+          "x": 300,
+          "y": 800
+        },
+        {
+          "x": 440,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 860
+        },
+        {
+          "x": 640,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "76756",
+      "name": "Teal Line",
+      "color": "#15A4DA",
+      "points": [
+        {
+          "x": 300,
+          "y": 800
+        },
+        {
+          "x": 440,
+          "y": 800
+        },
+        {
+          "x": 480,
+          "y": 840
+        },
+        {
+          "x": 480,
+          "y": 960
+        },
+        {
+          "x": 600,
+          "y": 960
+        },
+        {
+          "x": 660,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 660,
+          "y": 900
+        },
+        {
+          "x": 600,
+          "y": 960
+        },
+        {
+          "x": 600,
+          "y": 1060
+        },
+        {
+          "x": 600,
+          "y": 1160
+        }
+      ]
+    },
+    {
+      "id": "76991",
+      "name": "Late Night Trolley",
+      "color": "#5B1010",
+      "points": [
+        {
+          "x": 300,
+          "y": 800
+        },
+        {
+          "x": 440,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 960
+        },
+        {
+          "x": 600,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "id": "76998",
+      "name": "MMH Airport Flyer",
+      "color": "#000000",
+      "points": [
+        {
+          "x": 300,
+          "y": 800
+        },
+        {
+          "x": 440,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 860
+        },
+        {
+          "x": 640,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 840,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "76999",
+      "name": "BIH Airport Flyer",
+      "color": "#D00DDA",
+      "points": [
+        {
+          "x": 300,
+          "y": 800
+        },
+        {
+          "x": 440,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 860
+        },
+        {
+          "x": 640,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 900,
+          "y": 1100
+        },
+        {
+          "x": 900,
+          "y": 1100
+        },
+        {
+          "x": 900,
+          "y": 1170
+        },
+        {
+          "x": 900,
+          "y": 1260
+        },
+        {
+          "x": 1020,
+          "y": 1260
+        }
+      ]
+    },
+    {
+      "id": "561-1",
+      "name": "Reno 395 North",
+      "color": "#841767",
+      "points": [
+        {
+          "x": 900,
+          "y": 80
+        },
+        {
+          "x": 900,
+          "y": 160
+        },
+        {
+          "x": 900,
+          "y": 240
+        },
+        {
+          "x": 900,
+          "y": 320
+        },
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 900,
+          "y": 480
+        },
+        {
+          "x": 900,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 630
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 900,
+          "y": 1100
+        },
+        {
+          "x": 900,
+          "y": 1100
+        },
+        {
+          "x": 900,
+          "y": 1170
+        },
+        {
+          "x": 900,
+          "y": 1260
+        },
+        {
+          "x": 900,
+          "y": 1340
+        },
+        {
+          "x": 900,
+          "y": 1420
+        },
+        {
+          "x": 900,
+          "y": 1500
+        }
+      ]
+    },
+    {
+      "id": "562-1",
+      "name": "Lancaster 395 South",
+      "color": "#405D8E",
+      "points": [
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 900,
+          "y": 1100
+        },
+        {
+          "x": 900,
+          "y": 1100
+        },
+        {
+          "x": 900,
+          "y": 1170
+        },
+        {
+          "x": 900,
+          "y": 1260
+        },
+        {
+          "x": 900,
+          "y": 1340
+        },
+        {
+          "x": 900,
+          "y": 1420
+        },
+        {
+          "x": 900,
+          "y": 1500
+        },
+        {
+          "x": 900,
+          "y": 1580
+        },
+        {
+          "x": 900,
+          "y": 1650
+        },
+        {
+          "x": 900,
+          "y": 1720
+        }
+      ]
+    },
+    {
+      "id": "563",
+      "name": "Mammoth Express",
+      "color": "#405D8E",
+      "points": [
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 900,
+          "y": 1100
+        },
+        {
+          "x": 900,
+          "y": 1100
+        },
+        {
+          "x": 900,
+          "y": 1170
+        },
+        {
+          "x": 900,
+          "y": 1260
+        },
+        {
+          "x": 1020,
+          "y": 1260
+        }
+      ]
+    },
+    {
+      "id": "564",
+      "name": "Lone Pine Express",
+      "color": "#841767",
+      "points": [
+        {
+          "x": 900,
+          "y": 1500
+        },
+        {
+          "x": 900,
+          "y": 1420
+        },
+        {
+          "x": 900,
+          "y": 1340
+        },
+        {
+          "x": 900,
+          "y": 1260
+        },
+        {
+          "x": 1020,
+          "y": 1260
+        }
+      ]
+    },
+    {
+      "id": "565",
+      "name": "Benton - Bishop",
+      "color": "#918C9B",
+      "points": [
+        {
+          "x": 900,
+          "y": 1260
+        },
+        {
+          "x": 1100,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "id": "566",
+      "name": "Bridgeport - Carson City",
+      "color": "#53372B",
+      "points": [
+        {
+          "x": 900,
+          "y": 240
+        },
+        {
+          "x": 900,
+          "y": 320
+        },
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 900,
+          "y": 480
+        },
+        {
+          "x": 900,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "77000",
+      "name": "Walker - Mammoth",
+      "color": "#5C839D",
+      "points": [
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 900,
+          "y": 630
+        },
+        {
+          "x": 900,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 480
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "village",
+      "name": "The Village",
+      "x": 300,
+      "y": 800,
+      "lines": ["765", "766", "768", "767", "6178", "76755", "76756", "76991", "76998", "76999"],
+      "label": {
+        "x": 280,
+        "y": 782,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "main-lodge",
+      "name": "Main Lodge",
+      "x": 140,
+      "y": 640,
+      "lines": ["765"],
+      "label": {
+        "x": 140,
+        "y": 612,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "canyon-lodge",
+      "name": "Canyon Lodge",
+      "x": 140,
+      "y": 800,
+      "lines": ["766", "6178"],
+      "label": {
+        "x": 112,
+        "y": 804,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tamarack",
+      "name": "Tamarack Lodge",
+      "x": 140,
+      "y": 960,
+      "lines": ["768"],
+      "label": {
+        "x": 140,
+        "y": 1000,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-joaquin",
+      "name": "Main St & Joaquin Rd",
+      "x": 440,
+      "y": 800,
+      "lines": ["765", "6178", "76755", "76756", "76991", "76998", "76999"],
+      "label": {
+        "x": 440,
+        "y": 772,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "main-old-mammoth",
+      "name": "Old Mammoth Rd & Main St",
+      "x": 600,
+      "y": 800,
+      "lines": ["765", "6178", "76755", "76991", "76998", "76999"],
+      "label": {
+        "x": 600,
+        "y": 772,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "om-meridian",
+      "name": "Old Mammoth Rd & Meridian",
+      "x": 600,
+      "y": 960,
+      "lines": ["765", "764", "6178", "76756", "76991"],
+      "label": {
+        "x": 620,
+        "y": 990,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meridian-manzanita",
+      "name": "Meridian & Manzanita",
+      "x": 480,
+      "y": 960,
+      "lines": ["764", "6178", "76756"],
+      "label": {
+        "x": 480,
+        "y": 1000,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eagle-lodge",
+      "name": "Eagle Lodge",
+      "x": 300,
+      "y": 1060,
+      "lines": ["764", "767", "6178"],
+      "label": {
+        "x": 300,
+        "y": 1100,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rec-center",
+      "name": "Rec Center & Ice Rink",
+      "x": 600,
+      "y": 1060,
+      "lines": ["765", "76756", "76991"],
+      "label": {
+        "x": 572,
+        "y": 1064,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "woodmen",
+      "name": "Old Mammoth Rd & Woodmen St",
+      "x": 600,
+      "y": 1160,
+      "lines": ["76756"],
+      "label": {
+        "x": 600,
+        "y": 1200,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "park-ride",
+      "name": "Tavern Rd Park & Ride",
+      "x": 700,
+      "y": 900,
+      "lines": ["76755", "76756", "76998", "76999", "561-1", "562-1", "563", "77000"],
+      "label": {
+        "x": 680,
+        "y": 882,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cerro-coso",
+      "name": "Cerro Coso College",
+      "x": 700,
+      "y": 1000,
+      "lines": ["76755"],
+      "label": {
+        "x": 700,
+        "y": 1040,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mammoth-airport",
+      "name": "Mammoth Airport",
+      "x": 840,
+      "y": 900,
+      "lines": ["76998"],
+      "label": {
+        "x": 868,
+        "y": 904,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "reno",
+      "name": "Reno Centennial Plaza",
+      "x": 900,
+      "y": 80,
+      "lines": ["561-1"],
+      "label": {
+        "x": 928,
+        "y": 84,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "reno-airport",
+      "name": "Reno Airport",
+      "x": 900,
+      "y": 160,
+      "lines": ["561-1"],
+      "label": {
+        "x": 928,
+        "y": 164,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "carson",
+      "name": "Carson City",
+      "x": 900,
+      "y": 240,
+      "lines": ["561-1", "566"],
+      "label": {
+        "x": 928,
+        "y": 244,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gardnerville",
+      "name": "Gardnerville",
+      "x": 900,
+      "y": 320,
+      "lines": ["561-1", "566"],
+      "label": {
+        "x": 928,
+        "y": 324,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "coleville",
+      "name": "Coleville",
+      "x": 900,
+      "y": 400,
+      "lines": ["561-1", "566"],
+      "label": {
+        "x": 928,
+        "y": 404,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walker",
+      "name": "Walker",
+      "x": 900,
+      "y": 480,
+      "lines": ["561-1", "566", "77000"],
+      "label": {
+        "x": 928,
+        "y": 484,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bridgeport",
+      "name": "Bridgeport",
+      "x": 900,
+      "y": 560,
+      "lines": ["561-1", "566", "77000"],
+      "label": {
+        "x": 928,
+        "y": 564,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lee-vining",
+      "name": "Lee Vining",
+      "x": 900,
+      "y": 630,
+      "lines": ["561-1", "77000"],
+      "label": {
+        "x": 928,
+        "y": 634,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "june-lake",
+      "name": "June Lake Junction",
+      "x": 900,
+      "y": 700,
+      "lines": ["561-1", "77000"],
+      "label": {
+        "x": 928,
+        "y": 704,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crowley",
+      "name": "Crowley Lake",
+      "x": 900,
+      "y": 1100,
+      "lines": ["76999", "561-1", "562-1", "563"],
+      "label": {
+        "x": 928,
+        "y": 1104,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "toms-place",
+      "name": "Tom's Place",
+      "x": 900,
+      "y": 1170,
+      "lines": ["76999", "561-1", "562-1", "563"],
+      "label": {
+        "x": 928,
+        "y": 1174,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bishop",
+      "name": "Bishop",
+      "x": 900,
+      "y": 1260,
+      "lines": ["76999", "561-1", "562-1", "563", "564", "565"],
+      "label": {
+        "x": 872,
+        "y": 1264,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bishop-airport",
+      "name": "Bishop Airport",
+      "x": 1020,
+      "y": 1260,
+      "lines": ["76999", "563", "564"],
+      "label": {
+        "x": 1048,
+        "y": 1264,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "benton",
+      "name": "Benton",
+      "x": 1100,
+      "y": 1060,
+      "lines": ["565"],
+      "label": {
+        "x": 1100,
+        "y": 1032,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "big-pine",
+      "name": "Big Pine",
+      "x": 900,
+      "y": 1340,
+      "lines": ["561-1", "562-1", "564"],
+      "label": {
+        "x": 928,
+        "y": 1344,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "independence",
+      "name": "Independence",
+      "x": 900,
+      "y": 1420,
+      "lines": ["561-1", "562-1", "564"],
+      "label": {
+        "x": 928,
+        "y": 1424,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lone-pine",
+      "name": "Lone Pine",
+      "x": 900,
+      "y": 1500,
+      "lines": ["561-1", "562-1", "564"],
+      "label": {
+        "x": 928,
+        "y": 1504,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ridgecrest",
+      "name": "Inyokern (Ridgecrest Hub)",
+      "x": 900,
+      "y": 1580,
+      "lines": ["562-1"],
+      "label": {
+        "x": 928,
+        "y": 1584,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mojave",
+      "name": "Mojave",
+      "x": 900,
+      "y": 1650,
+      "lines": ["562-1"],
+      "label": {
+        "x": 928,
+        "y": 1654,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lancaster",
+      "name": "Lancaster Metrolink",
+      "x": 900,
+      "y": 1720,
+      "lines": ["562-1"],
+      "label": {
+        "x": 928,
+        "y": 1724,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "765": [
+      "rec-center",
+      "om-meridian",
+      "main-old-mammoth",
+      "main-joaquin",
+      "village",
+      "main-lodge"
+    ],
+    "764": ["eagle-lodge", "meridian-manzanita", "om-meridian"],
+    "766": ["village", "canyon-lodge"],
+    "768": ["village", "tamarack"],
+    "767": ["eagle-lodge", "village"],
+    "6178": [
+      "eagle-lodge",
+      "meridian-manzanita",
+      "om-meridian",
+      "main-old-mammoth",
+      "main-joaquin",
+      "village",
+      "canyon-lodge"
+    ],
+    "76755": ["village", "main-joaquin", "main-old-mammoth", "park-ride", "cerro-coso"],
+    "76756": [
+      "village",
+      "main-joaquin",
+      "meridian-manzanita",
+      "om-meridian",
+      "park-ride",
+      "rec-center",
+      "woodmen"
+    ],
+    "76991": ["village", "main-joaquin", "main-old-mammoth", "om-meridian", "rec-center"],
+    "76998": ["village", "main-joaquin", "main-old-mammoth", "park-ride", "mammoth-airport"],
+    "76999": [
+      "village",
+      "main-joaquin",
+      "main-old-mammoth",
+      "park-ride",
+      "crowley",
+      "toms-place",
+      "bishop",
+      "bishop-airport"
+    ],
+    "561-1": [
+      "reno",
+      "reno-airport",
+      "carson",
+      "gardnerville",
+      "coleville",
+      "walker",
+      "bridgeport",
+      "lee-vining",
+      "june-lake",
+      "park-ride",
+      "crowley",
+      "toms-place",
+      "bishop",
+      "big-pine",
+      "independence",
+      "lone-pine"
+    ],
+    "562-1": [
+      "park-ride",
+      "crowley",
+      "toms-place",
+      "bishop",
+      "big-pine",
+      "independence",
+      "lone-pine",
+      "ridgecrest",
+      "mojave",
+      "lancaster"
+    ],
+    "563": ["park-ride", "crowley", "toms-place", "bishop", "bishop-airport"],
+    "564": ["lone-pine", "independence", "big-pine", "bishop", "bishop-airport"],
+    "565": ["bishop", "benton"],
+    "566": ["carson", "gardnerville", "coleville", "walker", "bridgeport"],
+    "77000": ["park-ride", "june-lake", "lee-vining", "bridgeport", "walker"]
+  },
+  "stationAliases": {
+    "id:20308": "village",
+    "id:20293": "village",
+    "id:20382": "village",
+    "id:21054": "main-lodge",
+    "id:20298": "canyon-lodge",
+    "id:20388": "tamarack",
+    "id:20311": "main-joaquin",
+    "id:20315": "main-old-mammoth",
+    "id:20286": "main-old-mammoth",
+    "id:20317": "om-meridian",
+    "id:20318": "om-meridian",
+    "id:20283": "om-meridian",
+    "id:20284": "om-meridian",
+    "id:20356": "meridian-manzanita",
+    "id:20355": "meridian-manzanita",
+    "id:20367": "eagle-lodge",
+    "id:4230553": "rec-center",
+    "id:4230549": "woodmen",
+    "id:4230557": "park-ride",
+    "id:20374": "cerro-coso",
+    "id:20264": "mammoth-airport",
+    "id:2506783": "reno",
+    "id:20276": "reno-airport",
+    "id:2436326": "carson",
+    "id:20274": "gardnerville",
+    "id:20271": "coleville",
+    "id:20270": "walker",
+    "id:4250852": "walker",
+    "id:20269": "bridgeport",
+    "id:20500": "lee-vining",
+    "id:20267": "lee-vining",
+    "id:20266": "june-lake",
+    "id:20263": "crowley",
+    "id:20262": "toms-place",
+    "id:20260": "bishop",
+    "id:3463341": "bishop-airport",
+    "id:20511": "benton",
+    "id:20508": "benton",
+    "id:20259": "big-pine",
+    "id:20258": "big-pine",
+    "id:20257": "independence",
+    "id:20256": "independence",
+    "id:20255": "lone-pine",
+    "id:2501531": "ridgecrest",
+    "id:20251": "mojave",
+    "id:20250": "lancaster"
+  },
+  "badges": [
+    {
+      "line": "765",
+      "num": "Red",
+      "x": 200,
+      "y": 665,
+      "color": "#DB1818",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "764",
+      "num": "Grn",
+      "x": 330,
+      "y": 1000,
+      "color": "#11C43D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "766",
+      "num": "Blue",
+      "x": 210,
+      "y": 775,
+      "color": "#0071CA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "768",
+      "num": "Org",
+      "x": 185,
+      "y": 880,
+      "color": "#F19611",
+      "textColor": "#000000"
+    },
+    {
+      "line": "767",
+      "num": "Yel",
+      "x": 265,
+      "y": 930,
+      "color": "#F6F92A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6178",
+      "num": "Eve",
+      "x": 400,
+      "y": 1040,
+      "color": "#8C1943",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "76755",
+      "num": "Pur",
+      "x": 740,
+      "y": 960,
+      "color": "#8142E3",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "76756",
+      "num": "Teal",
+      "x": 520,
+      "y": 900,
+      "color": "#15A4DA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "76991",
+      "num": "Late",
+      "x": 560,
+      "y": 1010,
+      "color": "#5B1010",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "76998",
+      "num": "MMH",
+      "x": 800,
+      "y": 940,
+      "color": "#000000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "76999",
+      "num": "BIH",
+      "x": 850,
+      "y": 1010,
+      "color": "#D00DDA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "561-1",
+      "num": "395N",
+      "x": 860,
+      "y": 120,
+      "color": "#841767",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "562-1",
+      "num": "395S",
+      "x": 860,
+      "y": 1610,
+      "color": "#405D8E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "563",
+      "num": "MMX",
+      "x": 790,
+      "y": 1040,
+      "color": "#405D8E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "564",
+      "num": "LPX",
+      "x": 960,
+      "y": 1300,
+      "color": "#841767",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "565",
+      "num": "B-B",
+      "x": 1030,
+      "y": 1090,
+      "color": "#918C9B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "566",
+      "num": "B-C",
+      "x": 860,
+      "y": 280,
+      "color": "#53372B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77000",
+      "num": "W-M",
+      "x": 860,
+      "y": 520,
+      "color": "#5C839D",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1240,
+      "minY": 0,
+      "maxY": 1800
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -119.0376,
+    "refLonEast": -118.5227,
+    "refXWest": 140,
+    "refXEast": 1100,
+    "refLatNorth": 39.5349,
+    "refLatSouth": 34.6962,
+    "refYNorth": 80,
+    "refYSouth": 1720
+  },
+  "stationIndex": [
+    {
+      "id": "benton",
+      "schematicId": "benton",
+      "name": "Benton",
+      "lat": 37.818672,
+      "lon": -118.477654,
+      "lines": ["565"],
+      "platformIds": ["20508", "20511"],
+      "departureRouteIds": ["565"]
+    },
+    {
+      "id": "big-pine",
+      "schematicId": "big-pine",
+      "name": "Big Pine",
+      "lat": 37.164223,
+      "lon": -118.289413,
+      "lines": ["561-1", "562-1", "564"],
+      "platformIds": ["20258", "20259"],
+      "departureRouteIds": ["561-1", "562-1", "564"]
+    },
+    {
+      "id": "20260",
+      "schematicId": "bishop",
+      "name": "Bishop",
+      "lat": 37.373909,
+      "lon": -118.391945,
+      "lines": ["561-1", "562-1", "563", "564", "565", "76999"],
+      "platformIds": ["20260"],
+      "departureRouteIds": ["561-1", "562-1", "563", "564", "565", "76999"]
+    },
+    {
+      "id": "3463341",
+      "schematicId": "bishop-airport",
+      "name": "Bishop Airport",
+      "lat": 37.3706923,
+      "lon": -118.3661597,
+      "lines": ["563", "564", "76999"],
+      "platformIds": ["3463341"],
+      "departureRouteIds": ["563", "564", "76999"]
+    },
+    {
+      "id": "20269",
+      "schematicId": "bridgeport",
+      "name": "Bridgeport",
+      "lat": 38.257361,
+      "lon": -119.2302643,
+      "lines": ["561-1", "566", "77000"],
+      "platformIds": ["20269"],
+      "departureRouteIds": ["561-1", "566", "77000"]
+    },
+    {
+      "id": "20298",
+      "schematicId": "canyon-lodge",
+      "name": "Canyon Lodge",
+      "lat": 37.645244,
+      "lon": -119.0013257,
+      "lines": ["6178", "766"],
+      "platformIds": ["20298"],
+      "departureRouteIds": ["6178", "766"]
+    },
+    {
+      "id": "2436326",
+      "schematicId": "carson",
+      "name": "Carson City",
+      "lat": 39.18762,
+      "lon": -119.7592798,
+      "lines": ["561-1", "566"],
+      "platformIds": ["2436326"],
+      "departureRouteIds": ["561-1", "566"]
+    },
+    {
+      "id": "20374",
+      "schematicId": "cerro-coso",
+      "name": "Cerro Coso College",
+      "lat": 37.6391508,
+      "lon": -118.9586623,
+      "lines": ["76755"],
+      "platformIds": ["20374"],
+      "departureRouteIds": ["76755"]
+    },
+    {
+      "id": "20271",
+      "schematicId": "coleville",
+      "name": "Coleville",
+      "lat": 38.566719,
+      "lon": -119.507828,
+      "lines": ["561-1", "566"],
+      "platformIds": ["20271"],
+      "departureRouteIds": ["561-1", "566"]
+    },
+    {
+      "id": "20263",
+      "schematicId": "crowley",
+      "name": "Crowley Lake",
+      "lat": 37.5668043,
+      "lon": -118.7413087,
+      "lines": ["561-1", "562-1", "563", "76999"],
+      "platformIds": ["20263"],
+      "departureRouteIds": ["561-1", "562-1", "563", "76999"]
+    },
+    {
+      "id": "20367",
+      "schematicId": "eagle-lodge",
+      "name": "Eagle Lodge",
+      "lat": 37.6360865,
+      "lon": -118.9894303,
+      "lines": ["6178", "764", "767"],
+      "platformIds": ["20367"],
+      "departureRouteIds": ["6178", "764", "767"]
+    },
+    {
+      "id": "20274",
+      "schematicId": "gardnerville",
+      "name": "Gardnerville",
+      "lat": 38.935322,
+      "lon": -119.738922,
+      "lines": ["561-1", "566"],
+      "platformIds": ["20274"],
+      "departureRouteIds": ["561-1", "566"]
+    },
+    {
+      "id": "independence",
+      "schematicId": "independence",
+      "name": "Independence",
+      "lat": 36.802979,
+      "lon": -118.199821,
+      "lines": ["561-1", "562-1", "564"],
+      "platformIds": ["20256", "20257"],
+      "departureRouteIds": ["561-1", "562-1", "564"]
+    },
+    {
+      "id": "2501531",
+      "schematicId": "ridgecrest",
+      "name": "Inyokern (Ridgecrest Hub)",
+      "lat": 35.6473573,
+      "lon": -117.8168317,
+      "lines": ["562-1"],
+      "platformIds": ["2501531"],
+      "departureRouteIds": ["562-1"]
+    },
+    {
+      "id": "20266",
+      "schematicId": "june-lake",
+      "name": "June Lake Junction",
+      "lat": 37.812729,
+      "lon": -119.05397,
+      "lines": ["561-1", "77000"],
+      "platformIds": ["20266"],
+      "departureRouteIds": ["561-1", "77000"]
+    },
+    {
+      "id": "20250",
+      "schematicId": "lancaster",
+      "name": "Lancaster Metrolink",
+      "lat": 34.696209,
+      "lon": -118.136436,
+      "lines": ["562-1"],
+      "platformIds": ["20250"],
+      "departureRouteIds": ["562-1"]
+    },
+    {
+      "id": "lee-vining",
+      "schematicId": "lee-vining",
+      "name": "Lee Vining",
+      "lat": 37.959019,
+      "lon": -119.120857,
+      "lines": ["561-1", "77000"],
+      "platformIds": ["20267", "20500"],
+      "departureRouteIds": ["561-1", "77000"]
+    },
+    {
+      "id": "20255",
+      "schematicId": "lone-pine",
+      "name": "Lone Pine",
+      "lat": 36.602517,
+      "lon": -118.0624825,
+      "lines": ["561-1", "562-1", "564"],
+      "platformIds": ["20255"],
+      "departureRouteIds": ["561-1", "562-1", "564"]
+    },
+    {
+      "id": "21054",
+      "schematicId": "main-lodge",
+      "name": "Main Lodge",
+      "lat": 37.6508572,
+      "lon": -119.0375733,
+      "lines": ["765"],
+      "platformIds": ["21054"],
+      "departureRouteIds": ["765"]
+    },
+    {
+      "id": "20311",
+      "schematicId": "main-joaquin",
+      "name": "Main St & Joaquin Rd",
+      "lat": 37.6487124,
+      "lon": -118.9769677,
+      "lines": ["6178", "765", "76755", "76756", "76991", "76998", "76999"],
+      "platformIds": ["20311"],
+      "departureRouteIds": ["6178", "765", "76755", "76756", "76991"]
+    },
+    {
+      "id": "20264",
+      "schematicId": "mammoth-airport",
+      "name": "Mammoth Airport",
+      "lat": 37.627421,
+      "lon": -118.841563,
+      "lines": ["76998"],
+      "platformIds": ["20264"],
+      "departureRouteIds": ["76998"]
+    },
+    {
+      "id": "meridian-manzanita",
+      "schematicId": "meridian-manzanita",
+      "name": "Meridian & Manzanita",
+      "lat": 37.6402547,
+      "lon": -118.972344,
+      "lines": ["6178", "764", "76756"],
+      "platformIds": ["20355", "20356"],
+      "departureRouteIds": ["6178", "764", "76756"]
+    },
+    {
+      "id": "20251",
+      "schematicId": "mojave",
+      "name": "Mojave",
+      "lat": 35.052559,
+      "lon": -118.172852,
+      "lines": ["562-1"],
+      "platformIds": ["20251"],
+      "departureRouteIds": ["562-1"]
+    },
+    {
+      "id": "main-old-mammoth",
+      "schematicId": "main-old-mammoth",
+      "name": "Old Mammoth Rd & Main St",
+      "lat": 37.6458089,
+      "lon": -118.9659782,
+      "lines": ["6178", "765", "76755", "76991", "76998", "76999"],
+      "platformIds": ["20286", "20315"],
+      "departureRouteIds": ["6178", "765", "76991"]
+    },
+    {
+      "id": "om-meridian",
+      "schematicId": "om-meridian",
+      "name": "Old Mammoth Rd & Meridian",
+      "lat": 37.639389,
+      "lon": -118.966621,
+      "lines": ["6178", "764", "765", "76756", "76991"],
+      "platformIds": ["20283", "20284", "20317", "20318"],
+      "departureRouteIds": ["6178", "764", "765", "76756", "76991"]
+    },
+    {
+      "id": "4230549",
+      "schematicId": "woodmen",
+      "name": "Old Mammoth Rd & Woodmen St",
+      "lat": 37.6283512,
+      "lon": -118.9875808,
+      "lines": ["76756"],
+      "platformIds": ["4230549"],
+      "departureRouteIds": ["6178", "76756", "76991"]
+    },
+    {
+      "id": "4230553",
+      "schematicId": "rec-center",
+      "name": "Rec Center & Ice Rink",
+      "lat": 37.6357403,
+      "lon": -118.9666213,
+      "lines": ["765", "76756", "76991"],
+      "platformIds": ["4230553"],
+      "departureRouteIds": ["6178", "765", "76756", "76991"]
+    },
+    {
+      "id": "20276",
+      "schematicId": "reno-airport",
+      "name": "Reno Airport",
+      "lat": 39.5077697,
+      "lon": -119.7755792,
+      "lines": ["561-1"],
+      "platformIds": ["20276"],
+      "departureRouteIds": ["561-1"]
+    },
+    {
+      "id": "2506783",
+      "schematicId": "reno",
+      "name": "Reno Centennial Plaza",
+      "lat": 39.5348679,
+      "lon": -119.7621684,
+      "lines": ["561-1"],
+      "platformIds": ["2506783"],
+      "departureRouteIds": ["561-1"]
+    },
+    {
+      "id": "20388",
+      "schematicId": "tamarack",
+      "name": "Tamarack Lodge",
+      "lat": 37.6195688,
+      "lon": -119.0069752,
+      "lines": ["768"],
+      "platformIds": ["20388"],
+      "departureRouteIds": ["768"]
+    },
+    {
+      "id": "4230557",
+      "schematicId": "park-ride",
+      "name": "Tavern Rd Park & Ride",
+      "lat": 37.6448052,
+      "lon": -118.9656035,
+      "lines": ["561-1", "562-1", "563", "76755", "76756", "76998", "76999", "77000"],
+      "platformIds": ["4230557"],
+      "departureRouteIds": ["561-1", "562-1", "563", "76755", "76756", "76998", "76999", "77000"]
+    },
+    {
+      "id": "village",
+      "schematicId": "village",
+      "name": "The Village",
+      "lat": 37.6497913,
+      "lon": -118.9852279,
+      "lines": ["6178", "765", "766", "767", "76755", "76756", "768", "76991", "76998", "76999"],
+      "platformIds": ["20293", "20308", "20382"],
+      "departureRouteIds": [
+        "6178",
+        "765",
+        "766",
+        "767",
+        "76755",
+        "76756",
+        "768",
+        "76991",
+        "76998",
+        "76999"
+      ]
+    },
+    {
+      "id": "20262",
+      "schematicId": "toms-place",
+      "name": "Tom's Place",
+      "lat": 37.5612816,
+      "lon": -118.6811727,
+      "lines": ["561-1", "562-1", "563", "76999"],
+      "platformIds": ["20262"],
+      "departureRouteIds": ["561-1", "562-1", "563"]
+    },
+    {
+      "id": "walker",
+      "schematicId": "walker",
+      "name": "Walker",
+      "lat": 38.517096,
+      "lon": -119.4812218,
+      "lines": ["561-1", "566", "77000"],
+      "platformIds": ["20270", "4250852"],
+      "departureRouteIds": ["561-1", "566", "77000"]
+    }
+  ]
+}
