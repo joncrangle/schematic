@@ -6,6 +6,7 @@ import * as registry from "~/agencies/registry";
 import type { InterchangeDataset, InterchangeOverrides } from "~/domain/map/Interchange";
 import * as seedCore from "../../scripts/lib/gtfs-seeder-core";
 import type { SeedTableRows } from "../../scripts/lib/gtfs-seeder-core";
+import { keepLostHubs } from "../../scripts/lib/interchange-losses";
 import { updateAgencyInterchanges } from "../../scripts/lib/station-data-refresh";
 import {
   compileRegionalInterchanges,
@@ -153,4 +154,25 @@ it("keeps a committed connection a new feed drops unless its stop is gone or it 
   expect(await refreshed(moved)).toEqual([["alpha", "delta"]]);
   expect(await refreshed(moved, { removed })).toEqual([]);
   expect(await refreshed(station("Northfield", 40, "northfield-2"))).toEqual([]);
+});
+
+it("keeps the other hubs of a station whose lost connection is restored", () => {
+  const hub = (id: string, ...stations: string[]) => ({
+    id,
+    endpoints: stations.map((stationId) => ({ agencyId: stationId, stationId, stationName: "" })),
+  });
+  const lost = hub("lost", "a", "b");
+  const same = hub("same", "a", "c");
+  const committed = new Map([["ca/first", [hub("changed", "a", "d"), lost, same]]]);
+  const compiled = new Map([
+    ["ca/first", [hub("changed", "a", "d", "e"), hub("new", "x", "y"), hub("same", "a", "c")]],
+  ]);
+  const losses = [{ hub: lost, left: lost.endpoints[0], stopIds: [] }];
+
+  expect(keepLostHubs(compiled, committed, losses).get("ca/first")).toEqual([
+    hub("changed", "a", "d"),
+    lost,
+    hub("new", "x", "y"),
+    same,
+  ]);
 });

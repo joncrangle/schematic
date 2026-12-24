@@ -132,31 +132,40 @@ export const describeInterchangeLoss = ({ hub, left, right, stopIds }: Interchan
     : `${describeEndpoint(left)} stops ${stopIds.join(", ")} (hub ${hub.id})`;
 
 /**
- * Keeps each hub that would lose something as it was committed, in place of any compiled hub
- * that shares one of its endpoints.
+ * Keeps each hub that would lose something as it was committed, in place of any changed hub that
+ * shares one of its endpoints. The committed version of a replaced hub comes back too, and a hub
+ * the compile left alone stays.
  */
 export function keepLostHubs(
   regions: ReadonlyMap<string, readonly InterchangeHub[]>,
   previous: ReadonlyMap<string, readonly InterchangeHub[]>,
   losses: readonly InterchangeLoss[],
 ): ReadonlyMap<string, readonly InterchangeHub[]> {
-  const lost = new Set(losses.map(({ hub }) => hub));
-  const held = new Set(
-    [...lost].flatMap((hub) =>
-      hub.endpoints.map((e) => JSON.stringify([e.agencyId, e.stationId ?? e.stationName])),
-    ),
+  const compiled = new Set([...regions.values()].flat().map((hub) => JSON.stringify(hub)));
+  const committed = [...regions.keys()].flatMap((path) => previous.get(path) ?? []);
+  const unchanged = new Set(
+    committed.map((hub) => JSON.stringify(hub)).filter((hub) => compiled.has(hub)),
   );
+  const endpointKeys = (hub: InterchangeHub) =>
+    hub.endpoints.map((e) => JSON.stringify([e.agencyId, e.stationId ?? e.stationName]));
+  const kept = new Set(losses.map(({ hub }) => hub));
+  const held = new Set([...kept].flatMap(endpointKeys));
+  const isReplaced = (hub: InterchangeHub) =>
+    !unchanged.has(JSON.stringify(hub)) && endpointKeys(hub).some((key) => held.has(key));
+  for (let size = -1; size !== kept.size;) {
+    size = kept.size;
+    for (const hub of committed) {
+      if (kept.has(hub) || !isReplaced(hub)) continue;
+      kept.add(hub);
+      for (const key of endpointKeys(hub)) held.add(key);
+    }
+  }
   return new Map(
     [...regions].map(([path, hubs]) => [
       path,
       [
-        ...hubs.filter(
-          (hub) =>
-            !hub.endpoints.some((e) =>
-              held.has(JSON.stringify([e.agencyId, e.stationId ?? e.stationName])),
-            ),
-        ),
-        ...(previous.get(path) ?? []).filter((hub) => lost.has(hub)),
+        ...hubs.filter((hub) => !isReplaced(hub)),
+        ...(previous.get(path) ?? []).filter((hub) => kept.has(hub)),
       ].sort((first, second) => first.id.localeCompare(second.id)),
     ]),
   );
