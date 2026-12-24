@@ -990,6 +990,12 @@
       "stationId": "rohnert-park",
       "stationName": "Rohnert Park Expy Bus Pad"
     },
+    {
+      "agencyId": "mvgo",
+      "stationName": "San Antonio & California (NB)",
+      "feedStopIds": ["61266"]
+    },
+    { "agencyId": "mvgo", "stationId": "san-antonio", "stationName": "San Antonio at Miller" },
     { "agencyId": "smart", "stationId": "santa-rosa-north", "stationName": "Santa Rosa North" },
     {
       "agencyId": "santa-rosa-citybus",
