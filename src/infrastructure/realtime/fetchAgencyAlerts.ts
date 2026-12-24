@@ -26,12 +26,13 @@ import { omitRepublishedNotices } from "./republishedNotices";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
 import { isAlertSourceActive } from "./alertSourceActivity";
 import { selectAlertSourcesForLocale } from "./alertSourceSelection";
-import type { GenericAlert, DecodedFeed } from "./gtfsRealtimeDecoder";
+import { DecodedFeedSchema, type DecodedFeed, type GenericAlert } from "./gtfsRealtimeDecoder";
 import {
   DEFAULT_FETCH_ATTEMPTS,
   DEFAULT_FETCH_RETRY_DELAY_MS,
   fetchDecodedFeeds,
   type ConditionalGetStore,
+  conditionalCacheKey,
 } from "./fetchDecodedFeeds";
 import {
   alertError,
@@ -442,9 +443,15 @@ export function fetchAgencyAlerts(
 /** The manifest alone decides this, whatever the upstream document claims. */
 function markSourceCoverage(feed: DecodedFeed, source: AlertSource, now: number): DecodedFeed {
   const routeIds = publisherRouteIds(source);
+  // Every BusTime bulletin names its own routes, and `routeStops` lists the routes that were read.
+  const readRouteIds =
+    source.type === "web" && source.parser === "bustime-text-bulletins" && source.routeStops
+      ? Object.keys(source.routeStops)
+      : undefined;
   const notices = advisoryBoardNotices(feed.alerts, source, now);
-  if (routeIds && source.type === "gtfs-rt")
-    return { ...feed, alerts: notices.map((alert) => asSelectedRoutes(alert, routeIds)) };
+  const selected = source.type === "gtfs-rt" ? routeIds : readRouteIds;
+  if (selected)
+    return { ...feed, alerts: notices.map((alert) => asSelectedRoutes(alert, selected)) };
   const partialSourceOnly = source.coverage === "partial" && !routeIds ? true : undefined;
   return {
     ...feed,
@@ -689,6 +696,10 @@ function alertFeedContext(
     sourceTypes: options.sourceTypes,
     keepFailedPages: options.keepFailedPages,
     requestCache: options.requestCache,
+    assembled: assembledFeeds(
+      conditionalStore ??
+        (hostingTarget === "self-hosted" ? { cache: processPages, now: options.now } : undefined),
+    ),
     fetchDecoded: (request) => {
       // `attempts` is adapter transport policy, not kernel input: resolve it
       // into the kernel option and keep the request itself kernel-shaped.
@@ -758,6 +769,45 @@ const processPages = {
     if (pageBodies.size > MAX_PROCESS_PAGES) pageBodies.delete(pageBodies.keys().next().value!);
   },
 } as unknown as Cache;
+
+/** Assembled source results in the same store as the pages. A failed read or write is a miss. */
+function assembledFeeds(store: ConditionalGetStore | undefined): AlertFeedContext["assembled"] {
+  if (!store) return undefined;
+  const key = (identity: string) => conditionalCacheKey("assembled", new Headers(), identity);
+  return {
+    read: async (identity) => {
+      try {
+        const hit = await store.cache.match(await key(identity));
+        if (!hit) return undefined;
+        const { at, maxAgeMs, feed } = (await hit.json()) as {
+          at: number;
+          maxAgeMs: number;
+          feed: unknown;
+        };
+        const age = store.now() - at;
+        if (!(age >= 0 && age <= maxAgeMs)) return undefined;
+        return Schema.decodeUnknownSync(DecodedFeedSchema)(feed);
+      } catch {
+        return undefined;
+      }
+    },
+    write: async (identity, feed, maxAgeMs) => {
+      try {
+        await store.cache.put(
+          await key(identity),
+          new Response(JSON.stringify({ at: store.now(), maxAgeMs, feed }), {
+            headers: {
+              "Content-Type": "application/json",
+              "Cache-Control": "public, max-age=900",
+            },
+          }),
+        );
+      } catch {
+        // The next read assembles it again.
+      }
+    },
+  };
+}
 
 /**
  * Resolves the conditional-fetch store. Cloudflare persists validators plus

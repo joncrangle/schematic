@@ -712,6 +712,14 @@
       },
       "tripBuckets": 1
     },
+    "centro": {
+      "sourceHash": "bb7e2ec29fefda4056d41e28106e040d41c2a22334d9909357d708c43a21fd56",
+      "generation": "7c3e772899dda2214f2d2866f33366059c77270babe830362295c35eb0a7a396",
+      "scope": {
+        "hash": "0b9945cd3dfae3797621a5a67f57a522aadc821659c54e10788ae3ea5d16cbb8",
+        "bytes": 95645
+      }
+    },
     "champaign-urbana-mtd": {
       "sourceHash": "d94f0f6df51f4179ce946c8efb47dea69206b3d711192633e5f13b058f6261ee",
       "generation": "179dfa353eaa42a9f181f8efce22c0a0044717733ad7e116182bae37d7279cf5",

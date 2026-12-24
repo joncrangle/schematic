@@ -84,6 +84,30 @@ describe("BusTime text bulletins", () => {
     expect(feed.freshness).toBe("stale");
     expect(feed.alerts.map((alert) => alert.title)).toEqual(["DETOUR Lodi"]);
   });
+  it("reuses the assembled result without reading a page until a board is due", async () => {
+    const origin = "https://sample.test/reused";
+    const boards = {
+      SY84: board("1", ["DETOUR Lodi"]),
+      SY16: board("2", []),
+      SY10: board("3", []),
+    };
+    await read(boards, origin);
+    clock += 10 * 60_000;
+    const feed = await read({}, origin);
+    expect(feed.alerts.map((alert) => alert.title)).toEqual(["DETOUR Lodi"]);
+    clock += 5 * 60_000;
+    await expect(read({ ...boards, SY84: undefined }, origin)).resolves.toMatchObject({
+      freshness: "stale",
+    });
+    // A partial result is soon read again, so a failed board can't hide a new bulletin for long.
+    const added = { ...boards, SY84: board("1", ["DETOUR Lodi", "Holiday"]) };
+    clock += 60_000;
+    await expect(read(added, origin)).resolves.toMatchObject({ freshness: "stale" });
+    clock += 2 * 60_000;
+    const retried = await read(added, origin);
+    expect(retried.freshness).not.toBe("stale");
+    expect(retried.alerts.map((alert) => alert.title)).toEqual(["DETOUR Lodi", "Holiday"]);
+  });
   it("fails when most boards are unreadable", async () => {
     await expect(read({ SY84: board("1", []) })).rejects.toThrow();
   });
