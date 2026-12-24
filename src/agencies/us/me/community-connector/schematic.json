@@ -1,0 +1,758 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 860,
+  "lines": [
+    {
+      "id": "A",
+      "name": "A Capehart",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 540,
+          "y": 500
+        },
+        {
+          "x": 360,
+          "y": 320
+        },
+        {
+          "x": 260,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "B Center St.",
+      "color": "#FF82CF",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 340
+        },
+        {
+          "x": 600,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "E Mt. Hope",
+      "color": "#0019E6",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 780,
+          "y": 320
+        },
+        {
+          "x": 860,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "name": "H Hampden",
+      "color": "#7037CD",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 380,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "M",
+      "name": "M Mall Hopper",
+      "color": "#D6616B",
+      "points": [
+        {
+          "x": 360,
+          "y": 320
+        },
+        {
+          "x": 360,
+          "y": 200
+        },
+        {
+          "x": 600,
+          "y": 200
+        },
+        {
+          "x": 660,
+          "y": 200
+        },
+        {
+          "x": 780,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "N",
+      "name": "N Brewer North",
+      "color": "#438318",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 820,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "S",
+      "name": "S Brewer South",
+      "color": "#DE6008",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 640
+        },
+        {
+          "x": 680,
+          "y": 720
+        },
+        {
+          "x": 820,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "U",
+      "name": "U Hammond St",
+      "color": "#6A4921",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 200,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "V",
+      "name": "V Old Town",
+      "color": "#99FF00",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 800,
+          "y": 500
+        },
+        {
+          "x": 1000,
+          "y": 300
+        },
+        {
+          "x": 1000,
+          "y": 200
+        },
+        {
+          "x": 1000,
+          "y": 80
+        },
+        {
+          "x": 860,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "W",
+      "name": "W Stillwater Avenue",
+      "color": "#FFE030",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 460
+        },
+        {
+          "x": 660,
+          "y": 400
+        },
+        {
+          "x": 700,
+          "y": 400
+        },
+        {
+          "x": 780,
+          "y": 320
+        },
+        {
+          "x": 860,
+          "y": 240
+        },
+        {
+          "x": 860,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "O",
+      "name": "O Black Bear Orono Express",
+      "color": "#80CFF7",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 920,
+          "y": 500
+        },
+        {
+          "x": 1080,
+          "y": 340
+        },
+        {
+          "x": 1080,
+          "y": 280
+        },
+        {
+          "x": 1000,
+          "y": 200
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 600,
+      "y": 500,
+      "lines": ["A", "B", "E", "H", "N", "O", "S", "U", "V", "W"],
+      "label": {
+        "x": 590,
+        "y": 450,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "capehart",
+      "name": "Capehart",
+      "x": 260,
+      "y": 220,
+      "lines": ["A"],
+      "label": {
+        "x": 260,
+        "y": 188,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "airport-mall",
+      "name": "Airport Mall",
+      "x": 360,
+      "y": 320,
+      "lines": ["A", "M"],
+      "label": {
+        "x": 334,
+        "y": 324,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "st-joseph",
+      "name": "St. Joseph Hospital",
+      "x": 600,
+      "y": 340,
+      "lines": ["B"],
+      "label": {
+        "x": 576,
+        "y": 344,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "broadway",
+      "name": "Broadway Shopping Center",
+      "x": 600,
+      "y": 200,
+      "lines": ["B", "M"],
+      "label": {
+        "x": 600,
+        "y": 166,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bangor-mall",
+      "name": "Bangor Mall",
+      "x": 780,
+      "y": 320,
+      "lines": ["E", "M", "W"],
+      "label": {
+        "x": 752,
+        "y": 312,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart, Bangor",
+      "x": 860,
+      "y": 240,
+      "lines": ["E", "W"],
+      "label": {
+        "x": 886,
+        "y": 244,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "target",
+      "name": "Target",
+      "x": 860,
+      "y": 160,
+      "lines": ["W"],
+      "label": {
+        "x": 836,
+        "y": 164,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hampden",
+      "name": "Downtown Hampden",
+      "x": 380,
+      "y": 720,
+      "lines": ["H"],
+      "label": {
+        "x": 380,
+        "y": 756,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "brewer-walmart",
+      "name": "Walmart, Brewer",
+      "x": 820,
+      "y": 720,
+      "lines": ["N", "S"],
+      "label": {
+        "x": 846,
+        "y": 724,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hammond",
+      "name": "Hammond Street",
+      "x": 200,
+      "y": 500,
+      "lines": ["U"],
+      "label": {
+        "x": 200,
+        "y": 468,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "orono-library",
+      "name": "Orono Library",
+      "x": 1080,
+      "y": 340,
+      "lines": ["O"],
+      "label": {
+        "x": 1104,
+        "y": 344,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "umaine",
+      "name": "UMaine Union",
+      "x": 1000,
+      "y": 200,
+      "lines": ["V", "O"],
+      "label": {
+        "x": 1026,
+        "y": 204,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "old-town",
+      "name": "Old Town Plaza",
+      "x": 1000,
+      "y": 80,
+      "lines": ["V"],
+      "label": {
+        "x": 1026,
+        "y": 84,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university-mall",
+      "name": "University Mall",
+      "x": 860,
+      "y": 80,
+      "lines": ["V"],
+      "label": {
+        "x": 860,
+        "y": 48,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "A": ["transit-center", "airport-mall", "capehart"],
+    "B": ["transit-center", "st-joseph", "broadway"],
+    "E": ["transit-center", "bangor-mall", "walmart"],
+    "H": ["transit-center", "hampden"],
+    "M": ["airport-mall", "broadway", "bangor-mall"],
+    "N": ["transit-center", "brewer-walmart"],
+    "S": ["transit-center", "brewer-walmart"],
+    "U": ["transit-center", "hammond"],
+    "V": ["transit-center", "umaine", "old-town", "university-mall"],
+    "W": ["transit-center", "bangor-mall", "walmart", "target"],
+    "O": ["transit-center", "orono-library", "umaine"]
+  },
+  "stationAliases": {
+    "id:161043": "transit-center",
+    "id:161058": "capehart",
+    "id:161054": "airport-mall",
+    "id:169854": "airport-mall",
+    "id:227527": "airport-mall",
+    "id:161090": "st-joseph",
+    "id:161096": "broadway",
+    "id:161097": "broadway",
+    "id:161098": "broadway",
+    "id:169860": "broadway",
+    "id:161125": "bangor-mall",
+    "id:161380": "bangor-mall",
+    "id:161122": "walmart",
+    "id:161121": "walmart",
+    "id:161373": "target",
+    "id:161154": "hampden",
+    "id:161208": "brewer-walmart",
+    "id:161278": "hammond",
+    "id:161241": "orono-library",
+    "id:161224": "orono-library",
+    "id:161312": "umaine",
+    "id:161237": "umaine",
+    "id:161326": "old-town",
+    "id:161331": "university-mall"
+  },
+  "badges": [
+    {
+      "line": "A",
+      "num": "A",
+      "x": 286,
+      "y": 286,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "B",
+      "num": "B",
+      "x": 636,
+      "y": 270,
+      "color": "#FF82CF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "E",
+      "num": "E",
+      "x": 712,
+      "y": 352,
+      "color": "#0019E6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "H",
+      "num": "H",
+      "x": 470,
+      "y": 645,
+      "color": "#7037CD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "M",
+      "num": "M",
+      "x": 360,
+      "y": 180,
+      "color": "#D6616B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "N",
+      "num": "N",
+      "x": 690,
+      "y": 570,
+      "color": "#438318",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "S",
+      "num": "S",
+      "x": 600,
+      "y": 690,
+      "color": "#DE6008",
+      "textColor": "#000000"
+    },
+    {
+      "line": "U",
+      "num": "U",
+      "x": 330,
+      "y": 500,
+      "color": "#6A4921",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "V",
+      "num": "V",
+      "x": 900,
+      "y": 436,
+      "color": "#99FF00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "W",
+      "num": "W",
+      "x": 668,
+      "y": 434,
+      "color": "#FFE030",
+      "textColor": "#000000"
+    },
+    {
+      "line": "O",
+      "num": "O",
+      "x": 1042,
+      "y": 416,
+      "color": "#80CFF7",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 100,
+      "maxX": 1220,
+      "minY": 40,
+      "maxY": 800
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -68.86,
+    "refLonEast": -68.65,
+    "refXWest": 200,
+    "refXEast": 1000,
+    "refLatNorth": 44.94,
+    "refLatSouth": 44.73,
+    "refYNorth": 80,
+    "refYSouth": 720
+  },
+  "stationIndex": [
+    {
+      "id": "airport-mall",
+      "schematicId": "airport-mall",
+      "name": "Airport Mall",
+      "lat": 44.819018598,
+      "lon": -68.811679411,
+      "lines": ["A", "M"],
+      "platformIds": ["161054", "169854", "227527"],
+      "departureRouteIds": ["6113", "6118"]
+    },
+    {
+      "id": "bangor-mall",
+      "schematicId": "bangor-mall",
+      "name": "Bangor Mall",
+      "lat": 44.83523733,
+      "lon": -68.744614205,
+      "lines": ["E", "M", "W"],
+      "platformIds": ["161125", "161380"],
+      "departureRouteIds": ["6115", "6118", "6124"]
+    },
+    {
+      "id": "broadway",
+      "schematicId": "broadway",
+      "name": "Broadway Shopping Center",
+      "lat": 44.82358474,
+      "lon": -68.776455867,
+      "lines": ["B", "M"],
+      "platformIds": ["161096", "161097", "161098", "169860"],
+      "departureRouteIds": ["6114", "6118"]
+    },
+    {
+      "id": "161058",
+      "schematicId": "capehart",
+      "name": "Capehart",
+      "lat": 44.828388636,
+      "lon": -68.833411718,
+      "lines": ["A"],
+      "platformIds": ["161058"],
+      "departureRouteIds": ["6113"]
+    },
+    {
+      "id": "161154",
+      "schematicId": "hampden",
+      "name": "Downtown Hampden",
+      "lat": 44.731783844,
+      "lon": -68.858647218,
+      "lines": ["H"],
+      "platformIds": ["161154"],
+      "departureRouteIds": ["6116"]
+    },
+    {
+      "id": "161278",
+      "schematicId": "hammond",
+      "name": "Hammond Street",
+      "lat": 44.79949391,
+      "lon": -68.80726167,
+      "lines": ["U"],
+      "platformIds": ["161278"],
+      "departureRouteIds": ["6122"]
+    },
+    {
+      "id": "161326",
+      "schematicId": "old-town",
+      "name": "Old Town Plaza",
+      "lat": 44.92655459,
+      "lon": -68.66589807,
+      "lines": ["V"],
+      "platformIds": ["161326"],
+      "departureRouteIds": ["6123"]
+    },
+    {
+      "id": "orono-library",
+      "schematicId": "orono-library",
+      "name": "Orono Library",
+      "lat": 44.881876633,
+      "lon": -68.670328077,
+      "lines": ["O"],
+      "platformIds": ["161224", "161241"],
+      "departureRouteIds": ["6120"]
+    },
+    {
+      "id": "161090",
+      "schematicId": "st-joseph",
+      "name": "St. Joseph Hospital",
+      "lat": 44.81411759,
+      "lon": -68.77312291,
+      "lines": ["B"],
+      "platformIds": ["161090"],
+      "departureRouteIds": ["6114"]
+    },
+    {
+      "id": "161373",
+      "schematicId": "target",
+      "name": "Target",
+      "lat": 44.842625924,
+      "lon": -68.741121552,
+      "lines": ["W"],
+      "platformIds": ["161373"],
+      "departureRouteIds": ["6124"]
+    },
+    {
+      "id": "161043",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 44.799750202,
+      "lon": -68.770863499,
+      "lines": ["A", "B", "E", "H", "N", "O", "S", "U", "V", "W"],
+      "platformIds": ["161043"],
+      "departureRouteIds": [
+        "6113",
+        "6114",
+        "6115",
+        "6116",
+        "6119",
+        "6120",
+        "6121",
+        "6122",
+        "6123",
+        "6124"
+      ]
+    },
+    {
+      "id": "umaine",
+      "schematicId": "umaine",
+      "name": "UMaine Union",
+      "lat": 44.89940108,
+      "lon": -68.66757468,
+      "lines": ["O", "V"],
+      "platformIds": ["161237", "161312"],
+      "departureRouteIds": ["6120", "6123"]
+    },
+    {
+      "id": "161331",
+      "schematicId": "university-mall",
+      "name": "University Mall",
+      "lat": 44.90562315,
+      "lon": -68.69075719,
+      "lines": ["V"],
+      "platformIds": ["161331"],
+      "departureRouteIds": ["6123"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart, Bangor",
+      "lat": 44.839538072,
+      "lon": -68.743310881,
+      "lines": ["E", "W"],
+      "platformIds": ["161121", "161122"],
+      "departureRouteIds": ["6115", "6124"]
+    },
+    {
+      "id": "161208",
+      "schematicId": "brewer-walmart",
+      "name": "Walmart, Brewer",
+      "lat": 44.77341527,
+      "lon": -68.72802473,
+      "lines": ["N", "S"],
+      "platformIds": ["161208"],
+      "departureRouteIds": ["6119", "6121"]
+    }
+  ]
+}

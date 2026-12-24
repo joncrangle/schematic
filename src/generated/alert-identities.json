@@ -942,6 +942,17 @@
       },
       "tripBuckets": 1
     },
+    "community-connector": {
+      "sourceHash": "b37483770a3dc2677aaa2bddc0944c17553e1a5827b74063a3f26443b49915ac",
+      "generation": "2c055af10e764612b2af0a190f94177e3d9eb3193e28d4e74b663b6a169c1696",
+      "trips": {
+        "0": {
+          "hash": "f18b4c408d59a403f70c68953ef46f7d4759260f6c511905f2c44cafb5bef28c",
+          "bytes": 3416
+        }
+      },
+      "tripBuckets": 1
+    },
     "community-transit": {
       "sourceHash": "57837be85279424574cd5b69b6de5fede486fafc333f9462cbbe4fbb3bf7aee6",
       "generation": "d6789de32105e68150d001accf9437506e3f0a58ae68f8dcbefb213de86f26a5",
