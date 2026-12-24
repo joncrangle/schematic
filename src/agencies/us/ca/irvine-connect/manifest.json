@@ -1,0 +1,128 @@
+{
+  "id": "irvine-connect",
+  "name": "Irvine CONNECT",
+  "shortName": "CONNECT",
+  "serviceArea": "Irvine, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 33.649,
+      "maxLat": 33.695,
+      "minLon": -117.812,
+      "maxLon": -117.729
+    },
+    {
+      "minLat": 33.695,
+      "maxLat": 33.735,
+      "minLon": -117.785,
+      "maxLon": -117.735
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Irvine Station",
+      "lat": 33.6568,
+      "lon": -117.7329
+    },
+    {
+      "name": "Yale Ave & Irvine Blvd",
+      "lat": 33.7141,
+      "lon": -117.7615
+    },
+    {
+      "name": "Woodbridge Village Center",
+      "lat": 33.6778,
+      "lon": -117.7992
+    }
+  ],
+  "routeShortNames": {
+    "5956": "C"
+  },
+  "popularSurfaceRoutes": ["5956"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Irvine CONNECT (City of Irvine), data via Passio Technologies",
+    "url": "https://www.cityofirvine.gov/transportation/irvine-connect",
+    "license": "Published for the City of Irvine through Passio GO. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Irvine CONNECT GTFS (Passio)",
+        "url": "https://passio3.com/irvine/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "irvine-connect-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00ABD6",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/irvine/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/irvine/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/irvine/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["5956"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Shuttle service is not available on holidays listed below: Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day, New Year's Day",
+        "url": "https://www.cityofirvine.gov/transportation/irvine-connect"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Shuttle service is not available on holidays listed below: Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day, New Year's Day",
+        "url": "https://www.cityofirvine.gov/transportation/irvine-connect"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 600,
+        "match": {
+          "titleIncludes": ["last departures"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}

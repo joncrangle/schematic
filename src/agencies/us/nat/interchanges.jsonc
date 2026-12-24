@@ -4251,32 +4251,6 @@
     ]
   },
   {
-    "id": "amtrak-green-mountain-transit-burlington",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Burlington",
-        "feedStopIds": [
-          "BTN"
-        ]
-      },
-      {
-        "agencyId": "green-mountain-transit",
-        "stationName": "Battery Street at Main Street",
-        "feedStopIds": [
-          "4261912",
-          "805536",
-          "805537",
-          "805667",
-          "805668",
-          "805878",
-          "806003",
-          "849122"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-green-mountain-transit-essexjunctionburlingtonamtrak",
     "endpoints": [
       {
@@ -4438,6 +4412,36 @@
         "agencyId": "intercity-transit",
         "stationName": "Amtrak Centennial Station",
         "stationId": "amtrak-station"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-irvine-connect-octa-irvine",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Irvine Station",
+        "feedStopIds": [
+          "IRV"
+        ]
+      },
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "Ada @ Barranca Pkwy",
+        "feedStopIds": [
+          "157583",
+          "157584"
+        ]
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "ADA-BARRANCA",
+        "feedStopIds": [
+          "3111",
+          "3209",
+          "3697",
+          "3701"
+        ]
       }
     ]
   },
@@ -5156,28 +5160,6 @@
           "1963",
           "7983",
           "8442"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-octa-irvine",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Irvine",
-        "feedStopIds": [
-          "IRV"
-        ]
-      },
-      {
-        "agencyId": "octa",
-        "stationName": "IRVINE STATION-DOCK 5",
-        "feedStopIds": [
-          "3111",
-          "3209",
-          "3697",
-          "3701"
         ]
       }
     ]
@@ -7144,23 +7126,6 @@
     }
   },
   {
-    "id": "flixbus-us-kern-transit-mojave",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Mojave (Carl's Jr.)",
-        "feedStopIds": [
-          "17510f41-25ea-4f88-98d9-2d76b6440ae0"
-        ]
-      },
-      {
-        "agencyId": "kern-transit",
-        "stationName": "Mojave",
-        "stationId": "mojave"
-      }
-    ]
-  },
-  {
     "id": "flixbus-us-kern-transit-tehachapiparkride",
     "endpoints": [
       {
@@ -8479,8 +8444,8 @@
       },
       {
         "agencyId": "omaha-metro",
-        "stationId": "16th-jackson",
-        "stationName": "16th & Jackson"
+        "stationName": "16th & Jackson",
+        "stationId": "16th-jackson"
       }
     ]
   },
