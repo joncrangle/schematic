@@ -824,40 +824,6 @@
     }
   },
   {
-    "id": "amtrak-cttransit-meriden",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Meriden",
-        "feedStopIds": [
-          "MDN"
-        ]
-      },
-      {
-        "agencyId": "cttransit",
-        "stationName": "Meriden Transit Center",
-        "stationId": "meriden",
-        "feedStopIds": [
-          "12202",
-          "12203",
-          "12204",
-          "12206",
-          "12207",
-          "12800",
-          "12801",
-          "12802",
-          "12834",
-          "12835",
-          "12837",
-          "12924",
-          "12994",
-          "13290",
-          "13317"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-cttransit-metro-north-newhaven",
     "endpoints": [
       {
@@ -959,7 +925,60 @@
     }
   },
   {
-    "id": "amtrak-cttransit-oldsaybrookamtrak",
+    "id": "amtrak-cttransit-river-valley-transit-meriden",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Meriden",
+        "feedStopIds": [
+          "MDN"
+        ]
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "Meriden Transit Center",
+        "stationId": "meriden",
+        "feedStopIds": [
+          "12202",
+          "12203",
+          "12204",
+          "12206",
+          "12207",
+          "12800",
+          "12801",
+          "12802",
+          "12834",
+          "12835",
+          "12837",
+          "12924",
+          "12994",
+          "13290",
+          "13317"
+        ]
+      },
+      {
+        "agencyId": "river-valley-transit",
+        "stationName": "Meriden Train Station",
+        "stationId": "meriden",
+        "feedStopIds": [
+          "4263213",
+          "4263214"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "cttransit": {
+        "dx": 0,
+        "dy": -36
+      },
+      "river-valley-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "amtrak-cttransit-river-valley-transit-oldsaybrookamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -974,6 +993,20 @@
         "feedStopIds": [
           "10691",
           "13289"
+        ]
+      },
+      {
+        "agencyId": "river-valley-transit",
+        "stationName": "Old Saybrook Train Station",
+        "stationId": "old-saybrook",
+        "feedStopIds": [
+          "4212477",
+          "848159",
+          "848224",
+          "848412",
+          "848413",
+          "848467",
+          "848599"
         ]
       }
     ]
@@ -5379,6 +5412,23 @@
           "20",
           "25"
         ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-river-valley-transit-newlondon",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "New London",
+        "feedStopIds": [
+          "NLC"
+        ]
+      },
+      {
+        "agencyId": "river-valley-transit",
+        "stationName": "New London Train Station",
+        "stationId": "new-london"
       }
     ]
   },
