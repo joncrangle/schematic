@@ -53,7 +53,7 @@ import type { StaticSnapshot } from "~/domain/surface/topologySource";
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import type { RouteInterpretationConfig } from "~/agencies";
 import { canonicalRouteId, routeIdMatcher, translateRawRouteId } from "~/domain/surface/routeIds";
-import { fetchNextBusRealtime } from "./nextBusRealtimeSource";
+import { fetchNextBusRealtime, timeUntimedCalls } from "./nextBusRealtimeSource";
 import { fetchTmixRealtime, inferTmixCallDirection } from "./tmix/tmixRealtimeSource";
 import { inferDirectionFromBearing } from "~/domain/surface/types";
 import { createTsimobileRealtimeSource } from "./tsimobile/tsimobileSource";
@@ -93,6 +93,9 @@ export interface GenericGtfsRealtimeSourceOptions {
 }
 
 type GenericGtfsFeed = Extract<RealtimeFeedConfig, { kind: "vehicle_positions" | "trip_updates" }>;
+
+const timesNoData = (feed: GenericGtfsFeed): boolean =>
+  feed.kind === "trip_updates" && feed.noDataTimes !== undefined;
 
 function findFeeds<K extends RealtimeFeedConfig["kind"]>(
   feeds: readonly RealtimeFeedConfig[],
@@ -373,6 +376,7 @@ export function createGenericGtfsRealtimeSource(
           Effect.flatMap(({ tripRoutes, staticTripIds, tracked, vehicleSequencesRead }) =>
             prepareScheduledPredictions(bytes, {
               ...feed,
+              ...(timesNoData(feed) ? { noDataIsDelayed: true as const } : {}),
               trackedTripIds: tracked?.tripIds,
               trackedVehicleIds: tracked?.vehicleIds,
               vehicleStopSequences: vehicleSequencesRead,
@@ -434,7 +438,16 @@ export function createGenericGtfsRealtimeSource(
               ),
             ),
           ),
-          Effect.map((decoded) => ({ ...decoded, departureGraceMs: departureGraceMs(feed) })),
+          Effect.map((decoded) => ({
+            ...decoded,
+            tripUpdates: timesNoData(feed)
+              ? decoded.tripUpdates.filter((call) => !call.isDelayed)
+              : decoded.tripUpdates,
+            untimedCalls: timesNoData(feed)
+              ? decoded.tripUpdates.filter((call) => call.isDelayed)
+              : [],
+            departureGraceMs: departureGraceMs(feed),
+          })),
           Effect.tap((decoded) =>
             Effect.sync(() => {
               if (decoded.droppedEntities !== undefined) {
@@ -658,6 +671,22 @@ export function createGenericGtfsRealtimeSource(
           ...boards.flatMap((board) => board.arrivals),
         ];
 
+        const untimedCalls = tripFeedsDecoded
+          .flatMap((feed) => feed.untimedCalls)
+          .filter((call) => {
+            const stops = options?.stopIdsByRoute?.get(call.routeId);
+            return !cancelledTripIds.has(call.tripId) && (!stops || stops.has(call.stopId ?? ""));
+          });
+        const [nextBusFeed] = nextBusFeeds;
+        const timedCalls =
+          needsArrivals && nextBusFeed && untimedCalls.length > 0
+            ? yield* timeUntimedCalls(nextBusFeed, untimedCalls, {
+                ...opts,
+                now,
+                timed: tripUpdates,
+              })
+            : undefined;
+
         const hasUnplacedCalls = tripFeedsDecoded.some((feed) => feed.hasUnplacedCalls);
 
         const vehiclesAvailable =
@@ -727,6 +756,7 @@ export function createGenericGtfsRealtimeSource(
           tmixExit?._tag === "Failure" ||
           boardIncomplete ||
           boardCallsIncomplete ||
+          timedCalls?.partial === true ||
           tmixSnapshot?.partial === true
             ? { partial: true as const }
             : {}),
@@ -734,7 +764,11 @@ export function createGenericGtfsRealtimeSource(
             ...vehicle,
             routeId: normalizeRealtimeRouteId(vehicle.routeId, topology, opts),
           })),
-          arrivals: [...tripUpdates, ...(boardCalls?.arrivals ?? [])].map((arrival) => ({
+          arrivals: [
+            ...tripUpdates,
+            ...(timedCalls?.arrivals ?? []),
+            ...(boardCalls?.arrivals ?? []),
+          ].map((arrival) => ({
             ...arrival,
             routeId: normalizeRealtimeRouteId(arrival.routeId, topology, opts),
           })),
@@ -748,7 +782,7 @@ export function createGenericGtfsRealtimeSource(
             feedCutShort: [...vehicleFeedsDecoded, ...tripFeedsDecoded].some(
               (feed) => feed.cutShort,
             ),
-            nextBusFailed: nextBusExit?._tag === "Failure",
+            nextBusFailed: nextBusExit?._tag === "Failure" || timedCalls?.partial === true,
             tmixFailed: tmixExit?._tag === "Failure",
             tmixPartial: tmixSnapshot?.partial === true,
             boardIncomplete: boardIncomplete || boardCallsIncomplete,

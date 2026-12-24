@@ -10,6 +10,10 @@ import { classifyNextBusInBandError } from "~/domain/nextbus/parseRouteConfig";
 import { fetchDecodedFeeds } from "./fetchDecodedFeeds";
 
 const NEXTBUS_QUERY_CONCURRENCY = 8;
+/** Above the most route and stop pairs one Nearby read was seen to need. */
+const MAX_UNTIMED_QUERIES = 20;
+/** How far two sources' times for one vehicle's same call may differ. */
+const SAME_CALL_MS = 10 * 60_000;
 
 export interface NextBusRealtimeSnapshot {
   readonly arrivals: readonly ArrivalPrediction[];
@@ -147,6 +151,89 @@ export async function fetchNextBusStationArrivals(
     arrivals: answers.flat(),
     partial: failed.length > 0,
   };
+}
+
+/**
+ * Times the calls a trip feed lists without one, from the publisher's predictions for the same
+ * vehicle at the same stop. A call it has no prediction for is left out.
+ */
+export function timeUntimedCalls(
+  feed: NextBusFeed,
+  untimed: readonly ArrivalPrediction[],
+  options: Pick<
+    NextBusRealtimeOptions,
+    "fetch" | "getSecret" | "devProxyOrigin" | "routeInterpretation" | "now"
+  > & {
+    /** Calls the trip feed does time, so a vehicle's current trip isn't counted twice. */
+    readonly timed: readonly ArrivalPrediction[];
+  },
+): Effect.Effect<{ readonly arrivals: readonly ArrivalPrediction[]; readonly partial: boolean }> {
+  const groups = new Map<string, ArrivalPrediction[]>();
+  for (const call of untimed) {
+    if (!call.stopId) continue;
+    const key = JSON.stringify([call.routeId, call.stopId]);
+    groups.set(key, [...(groups.get(key) ?? []), call]);
+  }
+  const asked = [...groups.values()].slice(0, MAX_UNTIMED_QUERIES);
+  return Effect.all(
+    asked.map((calls) => {
+      const { routeId, stopId = "" } = calls[0]!;
+      return Effect.all(
+        predictionParams(feed, routeId, stopId).map((params) =>
+          fetchNextBusJson(
+            [feed],
+            "predictions",
+            params,
+            (payload) =>
+              // A final refusal means the publisher doesn't know the stop, not that it failed.
+              classifyNextBusInBandError(payload)?.retryable === false
+                ? []
+                : parseNextBusPredictions(payload, { routeId, stopId, now: options.now() }),
+            options,
+          ),
+        ),
+      ).pipe(
+        Effect.map((results) => {
+          const predicted = results
+            .flatMap((result) => result.usable.flat())
+            .sort((left, right) => left.predictedTime - right.predictedTime);
+          const arrivals = [...new Set(calls.map((call) => call.vehicleId))].flatMap(
+            (vehicleId) => {
+              const times = predicted.filter((row) => row.vehicleId === vehicleId);
+              for (const call of options.timed) {
+                if (call.vehicleId !== vehicleId || call.stopId !== stopId) continue;
+                const gaps = times.map((row) => Math.abs(row.predictedTime - call.predictedTime));
+                const nearest = Math.min(...gaps);
+                if (nearest <= SAME_CALL_MS) times.splice(gaps.indexOf(nearest), 1);
+              }
+              return calls
+                .filter((call) => call.vehicleId === vehicleId)
+                .flatMap((call, index) => {
+                  const predictedTime = times[index]?.predictedTime;
+                  return predictedTime === undefined
+                    ? []
+                    : [
+                        {
+                          ...call,
+                          isDelayed: undefined,
+                          predictedTime,
+                          scheduleRelationship: "SCHEDULED" as const,
+                        },
+                      ];
+                });
+            },
+          );
+          return { arrivals, failed: results.some((result) => result.usable.length === 0) };
+        }),
+      );
+    }),
+    { concurrency: NEXTBUS_QUERY_CONCURRENCY },
+  ).pipe(
+    Effect.map((answers) => ({
+      arrivals: answers.flatMap((answer) => answer.arrivals),
+      partial: groups.size > asked.length || answers.some((answer) => answer.failed),
+    })),
+  );
 }
 
 function routeIdsFor(
