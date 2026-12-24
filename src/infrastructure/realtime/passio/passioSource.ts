@@ -140,6 +140,7 @@ function routeBoardCost(
 const routeListSchema = Schema.Array(
   Schema.Struct({ myid: identity, groupId: optionalIdentity, outdated: optionalIdentity }),
 );
+/** A vehicle that stopped reporting. Its row is dropped, and the rest of the read is still whole. */
 function staleRow(row: EtaRow, timeZone: string, now: number): boolean {
   const updated = parseWallClock(row.created, timeZone);
   return (
@@ -183,11 +184,12 @@ function readEtas(
   routeMap: Readonly<Record<string, string>>,
   timeZone: string,
   now: number,
-): { arrivals: ArrivalPrediction[]; unusable: number } {
+): { arrivals: ArrivalPrediction[]; unusable: number; silent: number } {
   const arrivals: ArrivalPrediction[] = [];
   let rows = 0,
     malformed = 0,
     unusable = 0,
+    silent = 0,
     cause: unknown;
   for (const [stopId, listed] of Object.entries(Schema.decodeUnknownSync(boardSchema)(body).ETAs))
     for (const value of Array.isArray(listed) ? listed : [listed]) {
@@ -195,7 +197,8 @@ function readEtas(
       try {
         const row = decodeEtaRow(value);
         const routeId = routeMap[String(row.routeId)];
-        if (!routeId || row.error != null || staleRow(row, timeZone, now)) unusable++;
+        if (staleRow(row, timeZone, now)) silent++;
+        else if (!routeId || row.error != null) unusable++;
         else if (row.etaUtc * 1000 >= now) {
           const position = Number(row.theStop.position ?? NaN);
           arrivals.push({
@@ -212,7 +215,7 @@ function readEtas(
       }
     }
   if (rows > 0 && malformed === rows) throw new Error("Passio board unreadable", { cause });
-  return { arrivals: distinctArrivals(arrivals), unusable: unusable + malformed };
+  return { arrivals: distinctArrivals(arrivals), unusable: unusable + malformed, silent };
 }
 export function decodePassioEtas(
   body: unknown,
@@ -459,10 +462,7 @@ export async function fetchPassioBoardArrivals(
             if (group === null && !pattern) incomplete = true;
             continue;
           }
-          if (staleRow(row, feed.timeZone, now)) {
-            if (asksFor && !pattern) incomplete = true;
-            continue;
-          }
+          if (staleRow(row, feed.timeZone, now)) continue;
           // The pattern position tells a loop's first call from the arrival that ends it.
           const position = Number(row.theStop.position ?? NaN);
           if (asksFor && row.etaUtc * 1000 < now - interval) continue;
@@ -661,7 +661,8 @@ export async function fetchPassioArrivals(
     .map(([stopId]) => stopId);
   const selected = requests.slice(0, Math.max(0, Math.floor(options.maxSubrequests ?? 40)));
   const arrivals: ArrivalPrediction[] = [];
-  let failed = 0;
+  let failed = 0,
+    silent = 0;
   for (const request of selected) {
     try {
       const url = new URL(feed.url);
@@ -683,6 +684,7 @@ export async function fetchPassioArrivals(
       const now = (options.now ?? Date.now)();
       const read = readEtas(data, feed.routeMap, feed.timeZone, now);
       if (read.unusable > 0) failed++;
+      silent += read.silent;
       arrivals.push(
         ...read.arrivals.filter(
           (a) =>
@@ -696,7 +698,8 @@ export async function fetchPassioArrivals(
       failed++;
     }
   }
-  if (selected.length && failed === selected.length && arrivals.length === 0)
+  // With nothing current at any stop, a silent board can't be told from a frozen one.
+  if (selected.length && arrivals.length === 0 && (failed === selected.length || silent > 0))
     throw new Error("Passio departure boards unavailable");
   return {
     arrivals: distinctArrivals(arrivals),
