@@ -501,7 +501,11 @@ export async function fetchPassioBoardArrivals(
             if (group === null && !pattern) incomplete = true;
             continue;
           }
-          if (staleRow(row, feed.timeZone, now)) continue;
+          if (staleRow(row, feed.timeZone, now)) {
+            listedSilent ||= asksFor;
+            continue;
+          }
+          listedCurrent ||= asksFor;
           // The pattern position tells a loop's first call from the arrival that ends it.
           const position = Number(row.theStop.position ?? NaN);
           if (asksFor && row.etaUtc * 1000 < now - interval) continue;

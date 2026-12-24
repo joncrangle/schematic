@@ -316,6 +316,11 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
         boardRow("c", market, 12, { busId: 10 }),
       ];
       expect(await read()).toEqual([false, [now + 12 * 60_000]]);
+
+      // Every listed bus is silent, as on a frozen feed: the card warns instead of emptying.
+      vi.setSystemTime(now + 120_000);
+      listed = [boardRow("c", market, 12, { busId: 10, created: "2026-11-12 09:00:00" })];
+      expect(await read()).toEqual([true, [now + 12 * 60_000]]);
     } finally {
       vi.useRealTimers();
     }
@@ -686,11 +691,7 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
       return route ? routeBoard(route) : { ETAs: {} };
     };
     const card = async (board: unknown, drawing = twoRoutes) => {
-      const { provider, fetch, boardRequests } = setup(
-        board,
-        { readPatternBoards: true },
-        drawing,
-      );
+      const { provider, fetch, boardRequests } = setup(board, { readPatternBoards: true }, drawing);
       const source = provider.createStationsSource!({ fetch, now: () => now });
       const [station] = await Effect.runPromise(source.fetchByIds({ stationIds: ["loop-depot"] }));
       const asked = boardRequests()
