@@ -1,0 +1,117 @@
+{
+  "id": "cottonwood-transit",
+  "name": "Cottonwood Area Transit",
+  "shortName": "CAT",
+  "serviceArea": "Cottonwood, Clarkdale and Sedona, Arizona",
+  "locale": "en-US",
+  "timezone": "America/Phoenix",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "az"
+  },
+  "bounds": [
+    {
+      "minLat": 34.68,
+      "maxLat": 34.78,
+      "minLon": -112.08,
+      "maxLon": -111.97
+    },
+    {
+      "minLat": 34.79,
+      "maxLat": 34.89,
+      "minLon": -111.84,
+      "maxLon": -111.75
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Cottonwood Library",
+      "lat": 34.7372,
+      "lon": -112.0229
+    },
+    {
+      "name": "Walmart",
+      "lat": 34.7144,
+      "lon": -111.9994
+    },
+    {
+      "name": "Sedona Municipal Parking",
+      "lat": 34.8728,
+      "lon": -111.7601
+    }
+  ],
+  "popularSurfaceRoutes": ["304", "1148", "1149", "719", "720"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Cottonwood Area Transit and Verde Shuttle (City of Cottonwood); Trillium Solutions, Inc.; live data via Swiftly",
+    "url": "https://cottonwoodaz.gov/161/Cottonwood-Area-Transit-CAT",
+    "license": "No explicit licence or reuse terms were found for this operator's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Cottonwood Area Transit GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/cottonwood-az-us/cottonwood-az-us.zip",
+        "cacheFileName": "cottonwood-transit-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/cottonwood",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "rss",
+      "url": "https://cottonwoodaz.gov/RSSFeed.aspx?ModID=63&CID=Cottonwood-Area-Transit-CAT-Alerts-7",
+      "coverage": "partial",
+      "language": "en",
+      "expiryPolicy": "feed-presence",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "On Friday, December 25, Cottonwood Area Transit (CAT) and Verde Shuttle will not be in service, and the office will be closed.",
+        "url": "https://cottonwoodaz.gov/CivicAlerts.aspx?AID=1081"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "On January 1, Cottonwood Area Transit (CAT) and Verde Shuttle will not be in service, and the office will be closed.",
+        "url": "https://cottonwoodaz.gov/CivicAlerts.aspx?AID=1085"
+      },
+      {
+        "date": "2026-12-24",
+        "text": "There will be no Cottonwood Area Transit (CAT) service and the office will be closed on Thursday, December 24.",
+        "url": "https://cottonwoodaz.gov/CivicAlerts.aspx?AID=1081",
+        "routeIds": ["719", "720", "1148", "1149"]
+      },
+      {
+        "date": "2026-12-31",
+        "text": "Cottonwood Area Transit (CAT) will not be in service and the office will remain closed on Thursday, December 31.",
+        "url": "https://cottonwoodaz.gov/CivicAlerts.aspx?AID=1085",
+        "routeIds": ["719", "720", "1148", "1149"]
+      }
+    ]
+  }
+}
