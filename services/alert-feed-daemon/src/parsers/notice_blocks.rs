@@ -123,14 +123,35 @@ static DAY_LINE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]{0,6}\.? [0-9]{1,2}(?:[^0-9:][^:]*)?: \S").unwrap()
 });
 
-#[derive(Clone, Copy, Debug, Deserialize)]
-#[serde(rename_all = "lowercase")]
+#[derive(Clone, Debug, Deserialize)]
+#[serde(try_from = "String")]
 pub enum SectionHeading {
-    H1,
-    H2,
-    H3,
-    H4,
+    /// `h1` to `h4`.
+    Tag(String),
     Strong,
+    /// For a page whose headings are plain boxes, written as `.name`.
+    Class(String),
+}
+
+impl TryFrom<String> for SectionHeading {
+    type Error = &'static str;
+
+    fn try_from(value: String) -> Result<Self, Self::Error> {
+        match value.as_str() {
+            "h1" | "h2" | "h3" | "h4" => Ok(Self::Tag(value)),
+            "strong" => Ok(Self::Strong),
+            _ => value
+                .strip_prefix('.')
+                .filter(|name| {
+                    !name.is_empty()
+                        && name
+                            .chars()
+                            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '-'))
+                })
+                .map(|name| Self::Class(name.to_owned()))
+                .ok_or("unsupported section heading"),
+        }
+    }
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -233,18 +254,22 @@ fn invalid(message: &'static str) -> io::Error {
     io::Error::other(message)
 }
 
+fn has_class(element: ElementRef<'_>, name: &str) -> bool {
+    element
+        .value()
+        .attr("class")
+        .unwrap_or_default()
+        .split(['\t', '\n', '\u{0C}', '\r', ' '])
+        .any(|class| class == name)
+}
+
 /// The root and its descendants the selector names, in document order.
 fn matching<'a>(root: ElementRef<'a>, selector: &str) -> Vec<ElementRef<'a>> {
     let Some(parts) = SELECTOR.captures(selector) else {
         return Vec::new();
     };
     let is_named = |element: ElementRef<'a>| match (parts.get(1), parts.get(2)) {
-        (Some(name), _) => element
-            .value()
-            .attr("class")
-            .unwrap_or_default()
-            .split(['\t', '\n', '\u{0C}', '\r', ' '])
-            .any(|class| class == name.as_str()),
+        (Some(name), _) => has_class(element, name.as_str()),
         (None, Some(attribute)) => element
             .value()
             .attr(attribute.as_str())
@@ -342,10 +367,8 @@ fn sectioned(document: &Html, block: &str, sections: &Sections, zone: Zone, now:
                 .as_slice()
                 .iter()
                 .any(|heading| match heading {
-                    SectionHeading::H1 => name == "h1",
-                    SectionHeading::H2 => name == "h2",
-                    SectionHeading::H3 => name == "h3",
-                    SectionHeading::H4 => name == "h4",
+                    SectionHeading::Tag(tag) => name == tag,
+                    SectionHeading::Class(class) => has_class(element, class),
                     SectionHeading::Strong => {
                         name == "p"
                             && find(element, |inner| inner.value().name() == "strong")
@@ -366,7 +389,10 @@ fn sectioned(document: &Html, block: &str, sections: &Sections, zone: Zone, now:
     };
     // Editors nest pasted wording in boxes, so a box that holds a heading is opened up.
     let is_box = |element: ElementRef<'_>| {
-        element.value().name() == "div" && !ends(element) && !find(element, is_heading).is_empty()
+        element.value().name() == "div"
+            && !is_heading(element)
+            && !ends(element)
+            && !find(element, is_heading).is_empty()
     };
     let mut wrapped: Vec<String> = Vec::new();
     for list in matching(document.root_element(), block) {

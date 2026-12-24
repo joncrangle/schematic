@@ -860,6 +860,32 @@
       ]
     },
     {
+      "name": "reads boxes named by class as headings, with bold captions inside their notices",
+      "noticeBlocks": {
+        "block": ".list",
+        "sections": {
+          "heading": ".head"
+        },
+        "routes": ".head"
+      },
+      "html": "<!doctype html><html><body><main><div class=\"list\"><div class=\"p-2 head\"><strong>Route 4: Main St</strong></div><div><strong>Description:</strong> Detour</div><div><strong>Stops:</strong> <div>Stop 12</div></div><div class=\"head\"><strong>Other: Oak St</strong></div><div><strong>Description:</strong> Closed</div></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#route-4-main-st",
+          "title": "Route 4: Main St",
+          "description": "Description: Detour\nStops:\nStop 12\n[Details](https://example.test/notices)",
+          "routeIds": [
+            "R4"
+          ]
+        },
+        {
+          "id": "https://example.test/notices#other-oak-st",
+          "title": "Other: Oak St",
+          "description": "Description: Closed\n[Details](https://example.test/notices)"
+        }
+      ]
+    },
+    {
       "name": "lists no notice from a flat list with only its introduction",
       "noticeBlocks": {
         "block": ".content",

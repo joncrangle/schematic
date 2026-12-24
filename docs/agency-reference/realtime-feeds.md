@@ -25,6 +25,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `connexionz`           | Trapeze Connexionz stop countdowns and route positions; see [Connexionz](#connexionz)                                  |
 | `connexionz_boards`    | Connexionz stop countdowns beside GTFS-RT; see [boards beside GTFS-RT](#connexionz-boards-beside-gtfs-rt)              |
 | `infoweb`              | TripSpark (Trapeze) InfoWeb stop boards; see [InfoWeb planners](#tripspark-infoweb-planners)                           |
+| `arrival_pages`        | One HTML arrivals page per stop; see [arrival pages](#arrival-pages)                                                   |
 | `swiftly`              | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                                                    |
 | `tsimobile`            | Network-wide JSON train tracking; see [TSI mobile](#tsi-mobile)                                                        |
 | `train_map`            | Encrypted network-wide train map; see [train map](#train-map)                                                          |
@@ -1059,6 +1060,29 @@ ones, map them with `stopIds`. `GetLines` and then `GetLineDirectionDetails`, bo
 shows its timetable only. No fleet positions are published.
 
 For its notices, see [InfoWeb notices](alert-sources.md#infoweb-notices).
+
+## Arrival pages
+
+Declare `kind: "arrival_pages"` for a rider site that serves one HTML page of arrivals per stop, with
+a trip ID and scheduled time in each row's title. `url` is the page and `timeZone` the zone of its
+times. Stops are asked for by their static `stop_id`:
+
+```json
+{
+  "kind": "arrival_pages",
+  "format": "html",
+  "url": "https://bus.example.org/busstop",
+  "timeZone": "America/New_York",
+  "pollIntervalSeconds": 30
+}
+```
+
+A read costs one request per stop, at most 14. A row is live when its icon says "Bus is reporting".
+"Bus is not reporting" marks a timetable time, which is left to the timetable. Live rows join
+published calls as [InfoWeb](#tripspark-infoweb-planners) rows do, and need a current static feed for
+the same reason. Times are whole minutes, so a bus still listed stays due for one more poll interval. A page must name the stop it was asked for, but an unknown stop and a quiet one both
+say "No current prediction", so check that `stop_id`s still match after a static release. No fleet
+positions are published.
 
 ## Clever Devices BusTime
 

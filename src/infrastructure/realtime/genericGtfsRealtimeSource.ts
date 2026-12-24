@@ -5,6 +5,7 @@ import { createSwivRealtimeSource } from "./cadavlSwiv/swivSource";
 import { createPassioRealtimeSource, fetchPassioBoardArrivals } from "./passio/passioSource";
 import { createHubupRealtimeSource } from "./hubup/hubupSource";
 import { createZenbusRealtimeSource } from "./zenbus/zenbusSource";
+import { createArrivalPagesRealtimeSource } from "./arrivalPages";
 import { createInfoWebRealtimeSource } from "./infoweb/infowebSource";
 import { createTripSparkRealtimeSource } from "./tripspark/tripsparkSource";
 import { createBusTimeRealtimeSource } from "./bustime/bustimeSource";
@@ -226,6 +227,8 @@ export function createGenericGtfsRealtimeSource(
     return createTripSparkRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "infoweb")
     return createInfoWebRealtimeSource({ ...opts, feed: networkFeed });
+  if (networkFeed?.kind === "arrival_pages")
+    return createArrivalPagesRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "bustime")
     return createBusTimeRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "connexionz")

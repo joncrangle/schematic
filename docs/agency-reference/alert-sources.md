@@ -1127,8 +1127,8 @@ as in `.description > ul > li`, go deeper.
   systemwide.
 - **`sections`** reads a page that lays its notices out as one flat run of headings and
   paragraphs. `block` is then the element that holds the run, and each child that is a
-  `heading` (`h1`, `h2`, `h3`, `h4`, or `strong` for a paragraph that is wholly bold) starts a
-  notice that lasts until the next one. A `div` that holds such a heading counts as its
+  `heading` (`h1`, `h2`, `h3`, `h4`, `strong` for a paragraph that is wholly bold, or a `.class`
+  for a page whose headings are plain boxes) starts a notice that lasts until the next one. A `div` that holds such a heading counts as its
   own children, at any depth. Reading stops at the child worded `until`, or whose
   first heading is, such as `EXPIRED SERVICE ALERTS`. Nothing before the first heading is
   read. Put a heading that only introduces the notices in `emptyTexts`. `heading` may list

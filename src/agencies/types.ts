@@ -315,6 +315,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("tripspark"),
   /** Per-stop boards of a TripSpark (Trapeze) InfoWeb trip planner, joined to published schedules. */
   Schema.Literal("infoweb"),
+  /** One HTML arrivals page per stop, joined to published schedules. */
+  Schema.Literal("arrival_pages"),
   Schema.Literal("fleet_integrations"),
   /** Per-terminal ferry sailing boards keyed by operator terminal codes. */
   Schema.Literal("ferry_sailing_boards"),
@@ -575,7 +577,10 @@ const authoritativeIssue = (source: {
     ? { path: ["authoritative"], issue: "excludes partial coverage" }
     : undefined;
 
-const SectionHeadingSchema = Schema.Literals(["h1", "h2", "h3", "h4", "strong"]);
+const SectionHeadingSchema = Schema.Union([
+  Schema.Literals(["h1", "h2", "h3", "h4", "strong"]),
+  Schema.TemplateLiteral([".", Schema.String]).check(Schema.isPattern(/^\.[\w-]+$/)),
+]);
 /** Where `notice-blocks` finds each notice: `.class`, `[attribute]` or `[attribute^="prefix"]`, then any number of ` > tag` steps. */
 const BlockSelectorSchema = Schema.String.check(
   Schema.isPattern(/^(?:\.[\w-]+|\[[a-z-]+(?:\^="[^"\\]+")?\])(?: > [a-z][a-z0-9]*)*$/),
@@ -1486,6 +1491,14 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      * listed stops have a board.
      */
     stopIds: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("arrival_pages"),
+    format: Schema.Literal("html"),
+    /** Zone of the page's times. */
+    timeZone: TimeZoneSchema,
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
