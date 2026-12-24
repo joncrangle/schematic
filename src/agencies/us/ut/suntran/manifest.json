@@ -1,0 +1,187 @@
+{
+  "id": "suntran",
+  "name": "SunTran",
+  "shortName": "SunTran",
+  "serviceArea": "St. George, Utah and Zion",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ut"
+  },
+  "bounds": [
+    {
+      "minLat": 37.06,
+      "maxLat": 37.1721,
+      "minLon": -113.691,
+      "maxLon": -113.488
+    },
+    {
+      "minLat": 37.135,
+      "maxLat": 37.142,
+      "minLon": -113.518,
+      "maxLon": -113.511
+    },
+    {
+      "minLat": 37.164,
+      "maxLat": 37.18,
+      "minLon": -113.414,
+      "maxLon": -113.298
+    },
+    {
+      "minLat": 37.204,
+      "maxLat": 37.21,
+      "minLon": -113.276,
+      "maxLon": -113.268
+    },
+    {
+      "minLat": 37.198,
+      "maxLat": 37.206,
+      "minLon": -113.199,
+      "maxLon": -113.167
+    },
+    {
+      "minLat": 37.181,
+      "maxLat": 37.198,
+      "minLon": -113.009,
+      "maxLon": -112.99
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "St. George",
+      "lat": 37.1065756,
+      "lon": -113.5627127
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus",
+    "livePredictions": false
+  },
+  "routeShortNames": {
+    "12538": "1",
+    "12540": "1",
+    "12543": "2",
+    "12539": "3",
+    "12541": "3",
+    "12542": "4",
+    "12545": "5",
+    "12544": "6",
+    "12546": "7",
+    "12547": "Zion"
+  },
+  "attribution": {
+    "name": "City of St. George SunTran, data via Peak Transit",
+    "url": "https://sgcityutah.gov/services/suntran_bus_system/index.php",
+    "license": "No explicit reuse licence or refusal found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "SunTran GTFS",
+        "url": "https://data.peaktransit.com/staticgtfs/164/gtfs.zip",
+        "cacheFileName": "suntran-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#595959",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://data.peaktransit.com/gtfsrt/164/VehiclePosition.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://data.peaktransit.com/gtfsrt/164/TripUpdate.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://data.peaktransit.com/gtfsrt/164/ServiceAlert.pb",
+      "format": "protobuf",
+      "language": "en",
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "json",
+      "url": "https://api.peaktransit.com/v5/index.php?app_id=_RIDER&controller=Fcm_notifications&action=since&agency_id=164&topic=alerts&error=null&created=0",
+      "parser": "peak-transit-notices",
+      "auth": {
+        "type": "query_param",
+        "parameterName": "key",
+        "secretName": "FEED_PEAK_TRANSIT_KEY"
+      },
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "json",
+      "url": "https://api.peaktransit.com/v5/index.php?app_id=_RIDER&controller=Agency&action=bannerDetails&agencyID=164",
+      "parser": "peak-transit-notices",
+      "auth": {
+        "type": "query_param",
+        "parameterName": "key",
+        "secretName": "FEED_PEAK_TRANSIT_KEY"
+      },
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7", "Zion"],
+    "routeLineMap": {
+      "12538": "1",
+      "12540": "1",
+      "12543": "2",
+      "12539": "3",
+      "12541": "3",
+      "12542": "4",
+      "12545": "5",
+      "12544": "6",
+      "12546": "7",
+      "12547": "Zion"
+    },
+    "rules": [
+      {
+        "priority": 50,
+        "match": {
+          "textPatterns": ["\\b(?:no buses|will not (?:serve|turn)|stops not served|detour)"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There will be NO bus service on Sunday or on the following Holidays: December 25, 2026 Christmas Day",
+        "url": "https://apps.sgcityutah.gov/nosuntran/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There will be NO bus service on Sunday or on the following Holidays: January 1, 2027 New Year's Day",
+        "url": "https://apps.sgcityutah.gov/nosuntran/"
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["12540", "12543", "12539", "12542", "12545", "12544", "12546", "12547"]
+}

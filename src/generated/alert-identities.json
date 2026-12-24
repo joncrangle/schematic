@@ -4475,6 +4475,17 @@
       },
       "tripBuckets": 1
     },
+    "suntran": {
+      "sourceHash": "a832ed8c99ccffaa18f54d8079532e22bdd2a22c2024fe84163f133ea4c62ac3",
+      "generation": "14bb57b0884e79b95283f20794929dc88c546221ab66558563275e717f59452b",
+      "trips": {
+        "0": {
+          "hash": "970f916b4fcc15aea46bcc7d4056cfc9df0ca9003d4aacc5cdcc07dcb406111b",
+          "bytes": 2218
+        }
+      },
+      "tripBuckets": 1
+    },
     "tacl-inter": {
       "sourceHash": "826137100e354102514edae42abf3900ccc556fca951af5118f6fb1d8b402cf6",
       "generation": "fe39b4b8ab4fa322b8775868ce335deb29c71ccaed6f842c2348735b061f960c",

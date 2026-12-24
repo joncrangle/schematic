@@ -1,0 +1,969 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Red Cliffs",
+      "color": "#F20C0C",
+      "points": [
+        {
+          "x": 560,
+          "y": 520
+        },
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 680,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 560
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 680,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 560,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Riverside",
+      "color": "#6000DE",
+      "points": [
+        {
+          "x": 560,
+          "y": 520
+        },
+        {
+          "x": 500,
+          "y": 520
+        },
+        {
+          "x": 420,
+          "y": 520
+        },
+        {
+          "x": 420,
+          "y": 580
+        },
+        {
+          "x": 420,
+          "y": 640
+        },
+        {
+          "x": 460,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 680
+        },
+        {
+          "x": 640,
+          "y": 640
+        },
+        {
+          "x": 640,
+          "y": 620
+        },
+        {
+          "x": 620,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "West Side Connector",
+      "color": "#0E8C53",
+      "points": [
+        {
+          "x": 560,
+          "y": 520
+        },
+        {
+          "x": 480,
+          "y": 440
+        },
+        {
+          "x": 400,
+          "y": 360
+        },
+        {
+          "x": 360,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Sunset",
+      "color": "#D9A302",
+      "points": [
+        {
+          "x": 360,
+          "y": 360
+        },
+        {
+          "x": 280,
+          "y": 360
+        },
+        {
+          "x": 140,
+          "y": 360
+        },
+        {
+          "x": 140,
+          "y": 420
+        },
+        {
+          "x": 180,
+          "y": 460
+        },
+        {
+          "x": 260,
+          "y": 460
+        },
+        {
+          "x": 360,
+          "y": 460
+        },
+        {
+          "x": 360,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Ivins",
+      "color": "#0EAEE8",
+      "points": [
+        {
+          "x": 360,
+          "y": 360
+        },
+        {
+          "x": 280,
+          "y": 360
+        },
+        {
+          "x": 180,
+          "y": 360
+        },
+        {
+          "x": 120,
+          "y": 300
+        },
+        {
+          "x": 120,
+          "y": 120
+        },
+        {
+          "x": 240,
+          "y": 120
+        },
+        {
+          "x": 300,
+          "y": 180
+        },
+        {
+          "x": 360,
+          "y": 240
+        },
+        {
+          "x": 360,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Dixie Dr South",
+      "color": "#964607",
+      "points": [
+        {
+          "x": 360,
+          "y": 360
+        },
+        {
+          "x": 360,
+          "y": 460
+        },
+        {
+          "x": 260,
+          "y": 460
+        },
+        {
+          "x": 200,
+          "y": 520
+        },
+        {
+          "x": 200,
+          "y": 680
+        },
+        {
+          "x": 260,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Washington",
+      "color": "#203999",
+      "points": [
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 400
+        },
+        {
+          "x": 760,
+          "y": 340
+        },
+        {
+          "x": 820,
+          "y": 340
+        },
+        {
+          "x": 880,
+          "y": 340
+        },
+        {
+          "x": 880,
+          "y": 400
+        },
+        {
+          "x": 840,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "Zion",
+      "name": "Zion Route",
+      "color": "#532013",
+      "points": [
+        {
+          "x": 560,
+          "y": 800
+        },
+        {
+          "x": 680,
+          "y": 680
+        },
+        {
+          "x": 680,
+          "y": 500
+        },
+        {
+          "x": 800,
+          "y": 380
+        },
+        {
+          "x": 800,
+          "y": 260
+        },
+        {
+          "x": 880,
+          "y": 180
+        },
+        {
+          "x": 940,
+          "y": 120
+        },
+        {
+          "x": 1040,
+          "y": 120
+        },
+        {
+          "x": 1120,
+          "y": 200
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 560,
+      "y": 520,
+      "lines": ["1", "2", "3"],
+      "label": {
+        "x": 574,
+        "y": 508,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sunset-corner",
+      "name": "Sunset Corner",
+      "x": 360,
+      "y": 360,
+      "lines": ["3", "4", "5", "6"],
+      "label": {
+        "x": 374,
+        "y": 348,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "burns-arena",
+      "name": "Burns Arena",
+      "x": 560,
+      "y": 600,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 574,
+        "y": 604,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "millcreek",
+      "name": "Millcreek High",
+      "x": 720,
+      "y": 560,
+      "lines": ["1"],
+      "label": {
+        "x": 734,
+        "y": 566,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "red-cliffs-mall-dr",
+      "name": "Red Cliffs Dr & Mall Dr",
+      "x": 640,
+      "y": 400,
+      "lines": ["1"],
+      "label": {
+        "x": 640,
+        "y": 382,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "deseret",
+      "name": "Deseret Industries",
+      "x": 720,
+      "y": 440,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 734,
+        "y": 446,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington-library",
+      "name": "Washington Library",
+      "x": 820,
+      "y": 340,
+      "lines": ["7"],
+      "label": {
+        "x": 820,
+        "y": 322,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "opera-house",
+      "name": "Opera House",
+      "x": 480,
+      "y": 440,
+      "lines": ["3"],
+      "label": {
+        "x": 492,
+        "y": 434,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "x": 420,
+      "y": 580,
+      "lines": ["2"],
+      "label": {
+        "x": 406,
+        "y": 584,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ihc",
+      "name": "IHC Flood St",
+      "x": 600,
+      "y": 680,
+      "lines": ["2"],
+      "label": {
+        "x": 614,
+        "y": 684,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lins-market",
+      "name": "Lin's Market",
+      "x": 280,
+      "y": 360,
+      "lines": ["4", "5"],
+      "label": {
+        "x": 280,
+        "y": 346,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "green-valley",
+      "name": "Green Valley Mall",
+      "x": 260,
+      "y": 460,
+      "lines": ["4", "6"],
+      "label": {
+        "x": 268,
+        "y": 492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "paradise",
+      "name": "Paradise Elementary",
+      "x": 140,
+      "y": 360,
+      "lines": ["4"],
+      "label": {
+        "x": 124,
+        "y": 356,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ivins",
+      "name": "Ivins",
+      "x": 120,
+      "y": 120,
+      "lines": ["5"],
+      "label": {
+        "x": 120,
+        "y": 104,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "snow-canyon",
+      "name": "Snow Canyon Pkwy",
+      "x": 300,
+      "y": 180,
+      "lines": ["5"],
+      "label": {
+        "x": 314,
+        "y": 180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-2710",
+      "name": "Walmart 2710 S",
+      "x": 260,
+      "y": 740,
+      "lines": ["6"],
+      "label": {
+        "x": 260,
+        "y": 768,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dixie-center",
+      "name": "Dixie Center",
+      "x": 560,
+      "y": 800,
+      "lines": ["Zion"],
+      "label": {
+        "x": 574,
+        "y": 804,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "red-cliffs-barnes",
+      "name": "Red Cliffs Mall",
+      "x": 680,
+      "y": 500,
+      "lines": ["Zion"],
+      "label": {
+        "x": 694,
+        "y": 514,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington-boiler",
+      "name": "Washington Boiler Park",
+      "x": 800,
+      "y": 260,
+      "lines": ["Zion"],
+      "label": {
+        "x": 786,
+        "y": 260,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hurricane",
+      "name": "Hurricane Walmart",
+      "x": 880,
+      "y": 180,
+      "lines": ["Zion"],
+      "label": {
+        "x": 866,
+        "y": 180,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "la-verkin",
+      "name": "La Verkin",
+      "x": 940,
+      "y": 120,
+      "lines": ["Zion"],
+      "label": {
+        "x": 932,
+        "y": 108,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "virgin",
+      "name": "Virgin",
+      "x": 1040,
+      "y": 120,
+      "lines": ["Zion"],
+      "label": {
+        "x": 1040,
+        "y": 148,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "springdale",
+      "name": "Springdale",
+      "x": 1120,
+      "y": 200,
+      "lines": ["Zion"],
+      "label": {
+        "x": 1106,
+        "y": 206,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["transit-center", "burns-arena", "millcreek", "deseret", "red-cliffs-mall-dr"],
+    "2": ["transit-center", "library", "ihc", "burns-arena"],
+    "3": ["transit-center", "opera-house", "sunset-corner"],
+    "4": ["sunset-corner", "lins-market", "paradise", "green-valley"],
+    "5": ["sunset-corner", "lins-market", "ivins", "snow-canyon"],
+    "6": ["sunset-corner", "green-valley", "walmart-2710"],
+    "7": ["deseret", "washington-library"],
+    "Zion": [
+      "dixie-center",
+      "red-cliffs-barnes",
+      "washington-boiler",
+      "hurricane",
+      "la-verkin",
+      "virgin",
+      "springdale"
+    ]
+  },
+  "stationAliases": {
+    "id:143526": "transit-center",
+    "id:143533": "sunset-corner",
+    "id:143654": "burns-arena",
+    "id:143519": "millcreek",
+    "id:143642": "red-cliffs-mall-dr",
+    "id:143573": "deseret",
+    "id:143627": "washington-library",
+    "id:143600": "opera-house",
+    "id:143532": "library",
+    "id:143545": "ihc",
+    "id:143512": "lins-market",
+    "id:143584": "green-valley",
+    "id:143630": "paradise",
+    "id:143535": "ivins",
+    "id:143581": "snow-canyon",
+    "id:143602": "walmart-2710",
+    "id:143641": "dixie-center",
+    "id:143606": "red-cliffs-barnes",
+    "id:144637": "washington-boiler",
+    "id:143589": "hurricane",
+    "id:143576": "la-verkin",
+    "id:143488": "virgin",
+    "id:143541": "springdale"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 720,
+      "y": 620,
+      "color": "#F20C0C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 420,
+      "y": 660,
+      "color": "#6000DE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 440,
+      "y": 400,
+      "color": "#0E8C53",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 140,
+      "y": 440,
+      "color": "#D9A302",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 200,
+      "y": 120,
+      "color": "#0EAEE8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 200,
+      "y": 600,
+      "color": "#964607",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 880,
+      "y": 370,
+      "color": "#203999",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Zion",
+      "num": "Zion",
+      "x": 980,
+      "y": 120,
+      "color": "#532013",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1160,
+      "minY": 60,
+      "maxY": 850
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -113.69,
+    "refLonEast": -112.99,
+    "refXWest": 120,
+    "refXEast": 1120,
+    "refLatNorth": 37.21,
+    "refLatSouth": 37.06,
+    "refYNorth": 120,
+    "refYSouth": 800
+  },
+  "stationIndex": [
+    {
+      "id": "143654",
+      "schematicId": "burns-arena",
+      "name": "Burns Arena",
+      "lat": 37.1027409,
+      "lon": -113.5686399,
+      "lines": ["1", "2"],
+      "platformIds": ["143654"],
+      "departureRouteIds": ["12540", "12543"]
+    },
+    {
+      "id": "143573",
+      "schematicId": "deseret",
+      "name": "Deseret Industries",
+      "lat": 37.1231824,
+      "lon": -113.5319334,
+      "lines": ["1", "7"],
+      "platformIds": ["143573"],
+      "departureRouteIds": ["12540", "12546"]
+    },
+    {
+      "id": "143641",
+      "schematicId": "dixie-center",
+      "name": "Dixie Center",
+      "lat": 37.07932,
+      "lon": -113.580964,
+      "lines": ["Zion"],
+      "platformIds": ["143641"],
+      "departureRouteIds": ["12547"]
+    },
+    {
+      "id": "143584",
+      "schematicId": "green-valley",
+      "name": "Green Valley Mall",
+      "lat": 37.0984198,
+      "lon": -113.6193488,
+      "lines": ["4", "6"],
+      "platformIds": ["143584"],
+      "departureRouteIds": ["12542", "12544"]
+    },
+    {
+      "id": "143589",
+      "schematicId": "hurricane",
+      "name": "Hurricane Walmart",
+      "lat": 37.172668,
+      "lon": -113.366789,
+      "lines": ["Zion"],
+      "platformIds": ["143589"],
+      "departureRouteIds": ["12547"]
+    },
+    {
+      "id": "143545",
+      "schematicId": "ihc",
+      "name": "IHC Flood St",
+      "lat": 37.0998778,
+      "lon": -113.5747229,
+      "lines": ["2"],
+      "platformIds": ["143545"],
+      "departureRouteIds": ["12543"]
+    },
+    {
+      "id": "143535",
+      "schematicId": "ivins",
+      "name": "Ivins",
+      "lat": 37.1700958,
+      "lon": -113.6776405,
+      "lines": ["5"],
+      "platformIds": ["143535"],
+      "departureRouteIds": ["12545"]
+    },
+    {
+      "id": "143576",
+      "schematicId": "la-verkin",
+      "name": "La Verkin",
+      "lat": 37.207006,
+      "lon": -113.27175,
+      "lines": ["Zion"],
+      "platformIds": ["143576"],
+      "departureRouteIds": ["12547"]
+    },
+    {
+      "id": "143532",
+      "schematicId": "library",
+      "name": "Library",
+      "lat": 37.1065839,
+      "lon": -113.5852403,
+      "lines": ["2"],
+      "platformIds": ["143532"],
+      "departureRouteIds": ["12543"]
+    },
+    {
+      "id": "143512",
+      "schematicId": "lins-market",
+      "name": "Lin's Market",
+      "lat": 37.1232423,
+      "lon": -113.6253674,
+      "lines": ["4", "5"],
+      "platformIds": ["143512"],
+      "departureRouteIds": ["12542", "12545"]
+    },
+    {
+      "id": "143519",
+      "schematicId": "millcreek",
+      "name": "Millcreek High",
+      "lat": 37.104703,
+      "lon": -113.530929,
+      "lines": ["1"],
+      "platformIds": ["143519"],
+      "departureRouteIds": ["12540"]
+    },
+    {
+      "id": "143600",
+      "schematicId": "opera-house",
+      "name": "Opera House",
+      "lat": 37.1116561,
+      "lon": -113.5829695,
+      "lines": ["3"],
+      "platformIds": ["143600"],
+      "departureRouteIds": ["12539"]
+    },
+    {
+      "id": "143630",
+      "schematicId": "paradise",
+      "name": "Paradise Elementary",
+      "lat": 37.1293208,
+      "lon": -113.6229579,
+      "lines": ["4"],
+      "platformIds": ["143630"],
+      "departureRouteIds": ["12542"]
+    },
+    {
+      "id": "143642",
+      "schematicId": "red-cliffs-mall-dr",
+      "name": "Red Cliffs Dr & Mall Dr",
+      "lat": 37.119171,
+      "lon": -113.543021,
+      "lines": ["1"],
+      "platformIds": ["143642"],
+      "departureRouteIds": ["12540"]
+    },
+    {
+      "id": "143606",
+      "schematicId": "red-cliffs-barnes",
+      "name": "Red Cliffs Mall",
+      "lat": 37.115301,
+      "lon": -113.546731,
+      "lines": ["Zion"],
+      "platformIds": ["143606"],
+      "departureRouteIds": ["12547"]
+    },
+    {
+      "id": "143581",
+      "schematicId": "snow-canyon",
+      "name": "Snow Canyon Pkwy",
+      "lat": 37.1685253,
+      "lon": -113.6530459,
+      "lines": ["5"],
+      "platformIds": ["143581"],
+      "departureRouteIds": ["12545"]
+    },
+    {
+      "id": "143541",
+      "schematicId": "springdale",
+      "name": "Springdale",
+      "lat": 37.193903,
+      "lon": -112.994175,
+      "lines": ["Zion"],
+      "platformIds": ["143541"],
+      "departureRouteIds": ["12547"]
+    },
+    {
+      "id": "143533",
+      "schematicId": "sunset-corner",
+      "name": "Sunset Corner",
+      "lat": 37.128068,
+      "lon": -113.6021617,
+      "lines": ["3", "4", "5", "6"],
+      "platformIds": ["143533"],
+      "departureRouteIds": ["12539", "12541", "12542", "12544", "12545"]
+    },
+    {
+      "id": "143526",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 37.1065756,
+      "lon": -113.5627127,
+      "lines": ["1", "2", "3"],
+      "platformIds": ["143526"],
+      "departureRouteIds": ["12539", "12540", "12541", "12543"]
+    },
+    {
+      "id": "143488",
+      "schematicId": "virgin",
+      "name": "Virgin",
+      "lat": 37.200874,
+      "lon": -113.17202,
+      "lines": ["Zion"],
+      "platformIds": ["143488"],
+      "departureRouteIds": ["12547"]
+    },
+    {
+      "id": "143602",
+      "schematicId": "walmart-2710",
+      "name": "Walmart 2710 S",
+      "lat": 37.0620235,
+      "lon": -113.5870553,
+      "lines": ["6"],
+      "platformIds": ["143602"],
+      "departureRouteIds": ["12544"]
+    },
+    {
+      "id": "144637",
+      "schematicId": "washington-boiler",
+      "name": "Washington Boiler Park",
+      "lat": 37.13866,
+      "lon": -113.514219,
+      "lines": ["Zion"],
+      "platformIds": ["144637"],
+      "departureRouteIds": ["12547"]
+    },
+    {
+      "id": "143627",
+      "schematicId": "washington-library",
+      "name": "Washington Library",
+      "lat": 37.1344659,
+      "lon": -113.5047502,
+      "lines": ["7"],
+      "platformIds": ["143627"],
+      "departureRouteIds": ["12546"]
+    }
+  ]
+}
