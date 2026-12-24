@@ -2003,7 +2003,7 @@
     }
   },
   {
-    "id": "eastern-sierra-transit-flixbus-us-renocentennialplaza",
+    "id": "eastern-sierra-transit-flixbus-us-rtc-washoe-renocentennialplaza",
     "endpoints": [
       {
         "agencyId": "eastern-sierra-transit",
@@ -2016,8 +2016,34 @@
         "feedStopIds": [
           "e7016cff-3d3f-4d91-ac0a-b62495bef7a6"
         ]
+      },
+      {
+        "agencyId": "rtc-washoe",
+        "stationName": "Centennial Plaza",
+        "stationId": "centennial-plaza",
+        "feedStopIds": [
+          "1919",
+          "1920",
+          "1921",
+          "1925",
+          "1926",
+          "1927",
+          "1929",
+          "526",
+          "556"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "rtc-washoe": {
+        "dx": 55.5,
+        "dy": -28
+      },
+      "eastern-sierra-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "eastern-sierra-transit-jump-around-carson-carsoncity",
@@ -2097,6 +2123,24 @@
         "dy": 28
       }
     }
+  },
+  {
+    "id": "eastern-sierra-transit-rtc-washoe-renoairport",
+    "endpoints": [
+      {
+        "agencyId": "eastern-sierra-transit",
+        "stationName": "Reno Airport",
+        "stationId": "reno-airport"
+      },
+      {
+        "agencyId": "rtc-washoe",
+        "stationName": "Terminal Way and Villanova Drive",
+        "feedStopIds": [
+          "1945",
+          "2025"
+        ]
+      }
+    ]
   },
   {
     "id": "flixbus-stanislaus-modesto",
@@ -3649,31 +3693,14 @@
     ]
   },
   {
-    "id": "irvine-connect-octa-altonlagunacanyon-8cabd402775e",
+    "id": "irvine-connect-octa-altonlagunacanyon",
     "endpoints": [
       {
         "agencyId": "irvine-connect",
-        "stationName": "Alton Pkwy & Laguna Canyon Rd IB",
-        "feedStopIds": [
-          "157592"
-        ]
-      },
-      {
-        "agencyId": "octa",
         "stationName": "Alton & Laguna Canyon",
+        "stationId": "alton-laguna-canyon",
         "feedStopIds": [
-          "3135"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "irvine-connect-octa-altonlagunacanyon-c4213db120bc",
-    "endpoints": [
-      {
-        "agencyId": "irvine-connect",
-        "stationName": "Alton Pkwy @ Laguna Canyon Rd OB",
-        "feedStopIds": [
+          "157592",
           "157633"
         ]
       },
@@ -3681,6 +3708,7 @@
         "agencyId": "octa",
         "stationName": "Alton & Laguna Canyon",
         "feedStopIds": [
+          "3135",
           "3162"
         ]
       }
@@ -3691,7 +3719,8 @@
     "endpoints": [
       {
         "agencyId": "irvine-connect",
-        "stationName": "Alton Pkwy @ Pacifica IB",
+        "stationName": "Alton & Pacifica",
+        "stationId": "alton-pacifica",
         "feedStopIds": [
           "157589",
           "157635"
@@ -3701,7 +3730,222 @@
         "agencyId": "octa",
         "stationName": "Alton & Pacifica",
         "feedStopIds": [
-          "3137"
+          "3137",
+          "3159"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irvine-connect-octa-hoaghospitalirvine-2d810d355394",
+    "endpoints": [
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "Hoag Hospital Irvine",
+        "stationId": "hoag-hospital"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "ALTON-HOSPITAL",
+        "feedStopIds": [
+          "3163"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irvine-connect-octa-hoaghospitalirvine-79c605a27800",
+    "endpoints": [
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "Hoag Hospital Irvine",
+        "stationId": "hoag-hospital"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "ALTON-SAND CANYON",
+        "feedStopIds": [
+          "3133",
+          "3164"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irvine-connect-octa-hoaghospitalirvine-dff45e88bc48",
+    "endpoints": [
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "Hoag Hospital Irvine",
+        "stationId": "hoag-hospital"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "ALTON-KAISER PERMANENTE",
+        "feedStopIds": [
+          "3134"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irvine-connect-octa-irvinespectrum-87aab61f187a",
+    "endpoints": [
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "Irvine Spectrum",
+        "stationId": "spectrum-center"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "IRVINE CENTER-PACIFICA",
+        "feedStopIds": [
+          "3392"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irvine-connect-octa-irvinespectrum-c96347dd4c4d",
+    "endpoints": [
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "Irvine Spectrum",
+        "stationId": "spectrum-center"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "IRVINE CENTER-SPECTRUM",
+        "feedStopIds": [
+          "3138",
+          "3158",
+          "3377",
+          "3378",
+          "3393"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irvine-connect-octa-wyaleloopwarner",
+    "endpoints": [
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "W Yale Loop & Warner",
+        "stationId": "west-yale-loop"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "CULVER-WARNER",
+        "feedStopIds": [
+          "3272",
+          "3292"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irvine-connect-octa-yaleirvineblvd-7302db4993c9",
+    "endpoints": [
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "Yale & Irvine Blvd",
+        "stationId": "yale-irvine-blvd"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "IRVINE-YALE",
+        "feedStopIds": [
+          "3360"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irvine-connect-octa-yaleirvineblvd-ade9e6c74b77",
+    "endpoints": [
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "Yale & Irvine Blvd",
+        "stationId": "yale-irvine-blvd"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "IRVINE-YALE",
+        "feedStopIds": [
+          "3352",
+          "3353",
+          "3359"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irvine-connect-octa-yaleirvinecenter-a6d614702324",
+    "endpoints": [
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "Yale & Irvine Center",
+        "stationId": "yale-irvine-center"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "IRVINE CENTER-YALE",
+        "feedStopIds": [
+          "3367"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irvine-connect-octa-yaleirvinecenter-dac8148fb51f",
+    "endpoints": [
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "Yale & Irvine Center",
+        "stationId": "yale-irvine-center"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "IRVINE CENTER-YALE",
+        "feedStopIds": [
+          "3405"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irvine-connect-octa-yalewalnut-19005becd211",
+    "endpoints": [
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "Yale & Walnut",
+        "stationId": "yale-walnut"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "WALNUT-YALE",
+        "feedStopIds": [
+          "3643",
+          "3644",
+          "3651"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irvine-connect-octa-yalewalnut-75b4c5186177",
+    "endpoints": [
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "Yale & Walnut",
+        "stationId": "yale-walnut"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "WALNUT-YALE",
+        "feedStopIds": [
+          "3652"
         ]
       }
     ]
@@ -5388,6 +5632,198 @@
         "stationId": "downtown-sacramento"
       }
     ]
+  },
+  {
+    "id": "santa-barbara-mtd-vctc-intercity-airport-661239a50734",
+    "endpoints": [
+      {
+        "agencyId": "santa-barbara-mtd",
+        "stationName": "Airport",
+        "stationId": "airport"
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "SB Airport SB",
+        "feedStopIds": [
+          "11375331"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santa-barbara-mtd-vctc-intercity-airport-bff73f8d9354",
+    "endpoints": [
+      {
+        "agencyId": "santa-barbara-mtd",
+        "stationName": "Airport",
+        "stationId": "airport"
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "SB Airport NB",
+        "feedStopIds": [
+          "11375330"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santa-barbara-mtd-vctc-intercity-caminoreal",
+    "endpoints": [
+      {
+        "agencyId": "santa-barbara-mtd",
+        "stationName": "Camino Real",
+        "stationId": "camino-real"
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Cortona at Castilian",
+        "feedStopIds": [
+          "4498157"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santa-barbara-mtd-vctc-intercity-carpinteria",
+    "endpoints": [
+      {
+        "agencyId": "santa-barbara-mtd",
+        "stationName": "Carpinteria",
+        "stationId": "carpinteria",
+        "feedStopIds": [
+          "311",
+          "323",
+          "464",
+          "465",
+          "661",
+          "662",
+          "8"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Carpinteria",
+        "stationId": "carpinteria",
+        "feedStopIds": [
+          "4480428",
+          "4481679"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "vctc-intercity": {
+        "dx": 0,
+        "dy": 28
+      },
+      "santa-barbara-mtd": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "santa-barbara-mtd-vctc-intercity-cottagehospital",
+    "endpoints": [
+      {
+        "agencyId": "santa-barbara-mtd",
+        "stationName": "Cottage Hospital",
+        "stationId": "cottage-hospital",
+        "feedStopIds": [
+          "1183",
+          "1191",
+          "202",
+          "438",
+          "439"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Cottage Hospital",
+        "stationId": "cottage-hospital"
+      }
+    ],
+    "badgeOffsets": {
+      "santa-barbara-mtd": {
+        "dx": -53.5,
+        "dy": 0
+      },
+      "vctc-intercity": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "santa-barbara-mtd-vctc-intercity-goletaoldtown",
+    "endpoints": [
+      {
+        "agencyId": "santa-barbara-mtd",
+        "stationName": "Goleta Old Town",
+        "stationId": "goleta-old-town",
+        "feedStopIds": [
+          "128",
+          "147",
+          "148",
+          "624",
+          "800"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Goleta",
+        "stationId": "goleta",
+        "feedStopIds": [
+          "4498153",
+          "4499372"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "santa-barbara-mtd": {
+        "dx": -53.5,
+        "dy": 28
+      },
+      "vctc-intercity": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "santa-barbara-mtd-vctc-intercity-transitcenter",
+    "endpoints": [
+      {
+        "agencyId": "santa-barbara-mtd",
+        "stationName": "Transit Center",
+        "stationId": "transit-center",
+        "feedStopIds": [
+          "1182",
+          "216",
+          "262",
+          "272",
+          "639",
+          "64",
+          "84",
+          "93"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Santa Barbara Transit Center",
+        "stationId": "santa-barbara"
+      }
+    ],
+    "badgeOffsets": {
+      "santa-barbara-mtd": {
+        "dx": -59.5,
+        "dy": -28
+      },
+      "vctc-intercity": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "santa-maria-regional-transit-slo-rta-marianregionalmedicalcenter-7c81862bc9d1",
