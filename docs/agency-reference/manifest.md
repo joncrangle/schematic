@@ -276,6 +276,9 @@ operator running `12A` and `12B` on one corridor drawn as line `12` declares:
   unmapped id attributes to no line, silently, so a half-written map leaves half
   a route's alerts lineless.
 - Keys can be route ids, short names, or branch-suffixed ids.
+- When most of a board's live trips are on routes neither the station index nor
+  this map names, Core marks the board partial, and the nightly job's
+  `scripts/check-live-routes.ts` names the agency.
 - With `routeIdField: "short_name"`, station departures map each raw realtime
   `route_id` to its canonical route through this map. The seed and the nightly
   refresh record the timetable's raw ids in `src/generated/route-ids.json`, and
