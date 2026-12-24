@@ -838,6 +838,8 @@ import anneArundelTransitManifestRaw from "./us/md/anne-arundel-transit/manifest
 import anneArundelTransitSchematicRaw from "./us/md/anne-arundel-transit/schematic.json";
 import shoreTransitManifestRaw from "./us/md/shore-transit/manifest.json";
 import shoreTransitSchematicRaw from "./us/md/shore-transit/schematic.json";
+import rideOnManifestRaw from "./us/md/ride-on/manifest.json";
+import rideOnSchematicRaw from "./us/md/ride-on/schematic.json";
 import rtaCentralMarylandManifestRaw from "./us/md/rta-central-maryland/manifest.json";
 import rtaCentralMarylandSchematicRaw from "./us/md/rta-central-maryland/schematic.json";
 import pierceCountyFerryManifestRaw from "./us/wa/pierce-county-ferry/manifest.json";
@@ -1351,6 +1353,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(williamsburgWataManifestRaw, williamsburgWataSchematicRaw),
   lazyDefinition(anneArundelTransitManifestRaw, anneArundelTransitSchematicRaw),
   lazyDefinition(shoreTransitManifestRaw, shoreTransitSchematicRaw),
+  lazyDefinition(rideOnManifestRaw, rideOnSchematicRaw),
   lazyDefinition(rtaCentralMarylandManifestRaw, rtaCentralMarylandSchematicRaw),
   lazyDefinition(lasCrucesRoadrunnerManifestRaw, lasCrucesRoadrunnerSchematicRaw),
   lazyDefinition(parkCityTransitManifestRaw, parkCityTransitSchematicRaw),

@@ -261,6 +261,238 @@
     }
   },
   {
+    "id": "marc-ride-on-gaithersburg-208fc818fed7",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Gaithersburg",
+        "stationId": "gaithersburg"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "E DIAMOND AVE & PARK AVE",
+        "feedStopIds": [
+          "17550",
+          "1822",
+          "5690",
+          "5724"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-gaithersburg-2f18a029ed4d",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Gaithersburg",
+        "stationId": "gaithersburg"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "E DIAMOND AVE & SUMMIT AVE",
+        "feedStopIds": [
+          "17053",
+          "1810"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-garrettpark",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Garrett Park",
+        "stationId": "garrett-park"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "SCHUYLKILL RD & GARRETT PARK RD",
+        "feedStopIds": [
+          "5800",
+          "5802",
+          "5808",
+          "5810"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-germantown-62dae5a07942",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Germantown",
+        "stationId": "germantown"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "GERMANTOWN MARC STATION & MATENY HILL RD",
+        "feedStopIds": [
+          "17446",
+          "30099"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-germantown-a3de01244759",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Germantown",
+        "stationId": "germantown"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "GERMANTOWN MARC STATION & PARKING LOT",
+        "feedStopIds": [
+          "2880",
+          "2908",
+          "2916",
+          "7424"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-kensington-696cc52887f9",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Kensington",
+        "stationId": "kensington"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "MONTGOMERY AVE & KENSINGTON PKWY",
+        "feedStopIds": [
+          "3312",
+          "3314",
+          "3316",
+          "3318",
+          "3320",
+          "3456",
+          "3460"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-kensington-a12fb28b5574",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Kensington",
+        "stationId": "kensington"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "METROPOLITAN AVE & ST PAUL ST",
+        "feedStopIds": [
+          "4026",
+          "4028",
+          "4034",
+          "4036",
+          "4038",
+          "4964",
+          "4984"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-metropolitangrove",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Metropolitan Grove",
+        "stationId": "metropolitan-grove"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "METROPOLITAN GROVE MARC & METROPOLITAN CT",
+        "feedStopIds": [
+          "30112",
+          "4040"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-silverspring",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Silver Spring",
+        "stationId": "silver-spring",
+        "feedStopIds": [
+          "11957",
+          "11959"
+        ]
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "Silver Spring Station",
+        "stationId": "silver-spring",
+        "feedStopIds": [
+          "15572",
+          "17479",
+          "17480",
+          "17481",
+          "17484",
+          "17485",
+          "17486",
+          "17487",
+          "17490",
+          "17604",
+          "17605",
+          "17607",
+          "17609",
+          "1916",
+          "30120",
+          "5814",
+          "5852",
+          "8082",
+          "9748",
+          "9750"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "ride-on": {
+        "dx": -55.5,
+        "dy": 28
+      },
+      "marc": {
+        "dx": -65.05,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "marc-ride-on-washingtongrove",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Washington Grove",
+        "stationId": "washington-grove"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "RAILROAD ST & GROVE AVE",
+        "feedStopIds": [
+          "10029",
+          "10030",
+          "10032",
+          "10033",
+          "16031"
+        ]
+      }
+    ]
+  },
+  {
     "id": "marc-rta-central-maryland-dorsey",
     "endpoints": [
       {
@@ -385,6 +617,23 @@
         "feedStopIds": [
           "2560905"
         ]
+      }
+    ]
+  },
+  {
+    "id": "ride-on-rta-central-maryland-mallincolumbia",
+    "endpoints": [
+      {
+        "agencyId": "ride-on",
+        "stationName": "Little Patuxent Pkwy & Corporate Center Way",
+        "feedStopIds": [
+          "30308"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Mall in Columbia",
+        "stationId": "mall"
       }
     ]
   }
