@@ -198,6 +198,73 @@
         "pollIntervalSeconds": 15
       },
       {
+        "kind": "station_departures",
+        "url": "https://api.openmetrolinx.com/OpenDataAPI/api/V1/Stop/NextService/{stopId}",
+        "format": "json",
+        "devProxyPrefix": "/__dev/upstream/metrolinx",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "key",
+          "secretName": "FEED_METROLINX_API_KEY"
+        },
+        "pollIntervalSeconds": 30,
+        "lineIds": ["LW", "LE", "KI", "GT", "MI", "BR", "RH", "ST"],
+        "departurePlatformIds": [
+          "UN",
+          "OS",
+          "AL",
+          "BE",
+          "WR",
+          "MO",
+          "KI",
+          "ML",
+          "MJ",
+          "AD",
+          "AU",
+          "LI",
+          "CF",
+          "AP",
+          "HA",
+          "BM",
+          "WH",
+          "NI",
+          "GE",
+          "UI",
+          "SF",
+          "BD"
+        ],
+        "addsToTripFeed": {
+          "tripId": "{date}-{routeId}-{tripId}",
+          "serviceDayStartHour": 3,
+          "cancellations": {
+            "url": "https://api.openmetrolinx.com/OpenDataAPI/api/V1/ServiceUpdate/Exceptions/Train",
+            "tripsPath": "Trip",
+            "tripIdField": "TripNumber",
+            "cancelledField": "IsCancelled",
+            "stops": {
+              "path": "Stop",
+              "stopIdField": "Code",
+              "cancelledField": "IsCancelled",
+              "servedField": "IsStopping"
+            }
+          }
+        },
+        "responseMapping": {
+          "emptyAnswer": { "field": "Metadata.ErrorCode", "value": "204" },
+          "routesPath": "NextService.Lines",
+          "departuresField": "$",
+          "routeIdField": "LineCode",
+          "tripIdField": "TripNumber",
+          "timeField": "ComputedDepartureTime",
+          "scheduledTimeField": "ScheduledDepartureTime",
+          "timeZone": "America/Toronto",
+          "headsignField": "DirectionName",
+          "headsignPattern": "^\\S+\\s+-\\s+(.+)$",
+          "realtimeMarkerField": "Status",
+          "untrackedPattern": "^(S)$"
+        }
+      },
+      {
         "kind": "vehicle_positions",
         "url": "https://api.openmetrolinx.com/OpenDataAPI/api/V1/UP/Gtfs/Feed/VehiclePosition",
         "format": "protobuf",

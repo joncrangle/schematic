@@ -1,6 +1,6 @@
 import { createMemo, For, Show } from "solid-js";
 import { cn } from "~/lib/utils";
-import { DirectionArrivalsRow } from "./DirectionArrivalsRow";
+import { DirectionArrivalsRow, TimetabledTimesNote } from "./DirectionArrivalsRow";
 import { presentDirectionLabel } from "~/components/route/directionPresentation";
 import { LineBadgeCircle } from "./LineBadgeCircle";
 import { useStationDepartures } from "~/hooks/useStationDepartures";
@@ -157,6 +157,7 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
                           t,
                         )}
                         times={row.times}
+                        timetabledTimes={row.timetabledTimes}
                         lineId={
                           showGroupHeader() &&
                           !row.routeNumber &&
@@ -174,6 +175,7 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
               );
             }}
           </For>
+          <TimetabledTimesNote rows={listedGroups().flatMap((group) => group.arrivals)} />
         </Show>
       </Show>
       <Show when={livePredictionsOnly()}>

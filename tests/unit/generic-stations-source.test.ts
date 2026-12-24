@@ -1929,6 +1929,173 @@ describe("a metro terminal whose bulk feed lists only arriving trains", () => {
   });
 });
 
+describe("a board that adds the trips a feed does not name yet", () => {
+  // 00:10 local, so a 23:50 train and a 00:20 train share the service day before.
+  const now = Date.parse("2026-12-25T00:10:00-05:00");
+  const row = (TripNumber: string, clock: string) => ({
+    LineCode: "1",
+    DirectionName: "1 - Board Sign",
+    TripNumber,
+    ComputedDepartureTime: `2026-12-25 ${clock}`,
+    ScheduledDepartureTime: `2026-12-25 ${clock}`,
+    Status: "S",
+  });
+  const rows = [
+    row("listed", "00:20:00"),
+    row("cancelled-in-feed", "00:25:00"),
+    row("cancelled", "00:30:00"),
+    row("skips-hub", "00:35:00"),
+    row("late", "00:40:00"),
+    row("early", "03:30:00"),
+  ];
+  const feedCalls = [
+    encodeSubwayTripUpdateEntity({
+      entityId: "20261224-1-listed",
+      routeId: "1",
+      stopId: "platform-hub",
+      stopSequence: 1,
+      arrivalTimeSec: now / 1000 + 12 * 60,
+    }),
+    encodeMessage(
+      2,
+      concatBuffers(
+        encodeString(1, "gone"),
+        encodeMessage(
+          3,
+          encodeMessage(
+            1,
+            concatBuffers(encodeString(1, "20261224-1-cancelled-in-feed"), encodeVarintField(4, 3)),
+          ),
+        ),
+      ),
+    ),
+  ];
+  const cancellations = {
+    Trip: [
+      { TripNumber: "cancelled", IsCancelled: "1", Stop: [] },
+      {
+        TripNumber: "skips-hub",
+        IsCancelled: "0",
+        Stop: [{ Code: "platform-hub", IsCancelled: "0", IsStopping: "0" }],
+      },
+      {
+        TripNumber: "late",
+        IsCancelled: "0",
+        Stop: [{ Code: "elsewhere", IsCancelled: "1", IsStopping: "0" }],
+      },
+    ],
+  };
+  const read = async (answers: { board?: unknown; cancellations?: unknown; trips?: boolean }) => {
+    const source = createGenericStationsSource({
+      agencyId: "sample",
+      stations: [{ ...makeStationSchematic(["Hub"]).stationIndex![0]!, lines: ["1"] }],
+      now: () => now,
+      routeType: "rail",
+      feeds: [
+        { kind: "trip_updates", url: "https://adds.test/trips", format: "protobuf" },
+        {
+          kind: "station_departures",
+          url: "https://adds.test/board/{stopId}",
+          format: "json",
+          lineIds: ["1"],
+          departurePlatformIds: ["platform-hub"],
+          addsToTripFeed: {
+            tripId: "{date}-{routeId}-{tripId}",
+            serviceDayStartHour: 3,
+            cancellations: {
+              url: "https://adds.test/cancellations",
+              tripsPath: "Trip",
+              tripIdField: "TripNumber",
+              cancelledField: "IsCancelled",
+              stops: {
+                path: "Stop",
+                stopIdField: "Code",
+                cancelledField: "IsCancelled",
+                servedField: "IsStopping",
+              },
+            },
+          },
+          responseMapping: {
+            emptyAnswer: { field: "Code", value: "204" },
+            routesPath: "Lines",
+            departuresField: "$",
+            routeIdField: "LineCode",
+            tripIdField: "TripNumber",
+            headsignField: "DirectionName",
+            headsignPattern: "^\\S+ - (.+)$",
+            timeField: "ComputedDepartureTime",
+            scheduledTimeField: "ScheduledDepartureTime",
+            timeZone: "America/New_York",
+            realtimeMarkerField: "Status",
+            untrackedPattern: "^(S)$",
+          },
+        },
+      ],
+      fetch: (async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.endsWith("/trips")) {
+          if (answers.trips === false) throw new Error("must come from the edge cache");
+          return new Response(new Uint8Array(encodeFeed(now / 1000, feedCalls)));
+        }
+        const answer = url.endsWith("/cancellations") ? answers.cancellations : answers.board;
+        return answer === undefined ? new Response("down", { status: 503 }) : Response.json(answer);
+      }) as typeof fetch,
+      getTripTerminals: (_routeId, tripIds) => {
+        lookedUp.push(...tripIds);
+        const known = { stopId: "end", stopSequence: 9, headsign: "Timetable Name" };
+        return Effect.succeed(new Map([["20261224-1-late", known]]));
+      },
+    });
+    const lookedUp: string[] = [];
+    const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+    const minutes = (times: readonly number[] = []) => times.map((time) => (time - now) / 60_000);
+    return {
+      times: card!.arrivals.flatMap(({ times }) => minutes(times)),
+      labels: card!.arrivals.map(({ label }) => label),
+      dashed: card!.arrivals.flatMap(({ timetabledTimes }) => minutes(timetabledTimes)),
+      stale: card!.arrivalsStale === true,
+      lookedUp: lookedUp.sort(),
+    };
+  };
+
+  it("shows each once as scheduled, without those either source withdraws", async () => {
+    const expected = {
+      times: [12, 30, 200],
+      labels: ["Outbound", "→ Timetable Name", "→ Board Sign"],
+      dashed: [30, 200],
+      stale: false,
+      lookedUp: ["20261224-1-late", "20261224-1-listed", "20261225-1-early"],
+    };
+    const kept = new Map<string, Response>();
+    vi.stubGlobal("caches", {
+      default: {
+        match: async (key: Request) => kept.get(key.url)?.clone(),
+        put: async (key: Request, value: Response) => void kept.set(key.url, value),
+      },
+    });
+    vi.spyOn(Date, "now").mockReturnValue(now);
+    try {
+      expect(await read({ board: { Lines: rows }, cancellations })).toEqual(expected);
+      // Another isolate knows the feed's cancelled trip from the shared copy alone.
+      expect(await read({ board: { Lines: rows }, cancellations, trips: false })).toEqual(expected);
+    } finally {
+      vi.restoreAllMocks();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it.each([
+    ["trusts an answer that nothing leaves soon", { board: { Code: 204 }, cancellations }, [12]],
+    [
+      "keeps rows but marks them partial when cancellations fail",
+      { board: { Lines: [rows[4]] } },
+      [12, 30],
+    ],
+  ])("%s", async (_name, answers, times) => {
+    expect(await read(answers)).toMatchObject({ times, stale: !("cancellations" in answers) });
+  });
+});
+
 it("names trips the feed numbers its own way by their last listed call", async () => {
   const lookedUp: string[] = [];
   const rows = await townRows(

@@ -239,6 +239,8 @@ export interface ArrivalPrediction {
   readonly delaySeconds: number;
   readonly scheduleRelationship: "SCHEDULED" | "ADDED" | "SKIPPED" | "NO_DATA";
   readonly isRealtime: boolean;
+  /** The board itself marks this call as a timetable time, so the row must say so. */
+  readonly isTimetabled?: boolean;
   /** The upstream explicitly confirms boarding at this call, including a loop origin. */
   readonly departureConfirmed?: boolean;
   /** Set only for a feed declaring a departure grace; see `awaitsDeparture`. */
@@ -261,6 +263,8 @@ export interface ArrivalPrediction {
    * before.
    */
   readonly headsign?: string;
+  /** The headsign is another system's wording, so it names the row only if the timetable can't. */
+  readonly isHeadsignFallback?: true;
   /**
    * Additive fusion marker: freshness of the source that served this
    * prediction. Absent (= live) when fetched from upstream in this call;
@@ -490,6 +494,8 @@ export interface NearbyStationArrivalGroup {
   readonly isLoop?: boolean;
   /** Up to three next arrival epoch-ms timestamps, ascending. */
   readonly times: readonly number[];
+  /** Those of `times` the board marks as timetable times, shown apart from live ones. */
+  readonly timetabledTimes?: readonly number[];
   /** Optional line ID representing this direction's service (e.g. "1", "2"). */
   readonly lineId?: string;
   /** These buses' public number, when several numbers share the drawn line. */

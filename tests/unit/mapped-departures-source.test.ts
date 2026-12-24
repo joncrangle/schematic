@@ -66,6 +66,7 @@ it("keeps a call whose marker names no tracked vehicle, but not as live", () => 
     now,
   );
   expect(arrivals.map((arrival) => arrival.isRealtime)).toEqual([true, false]);
+  expect(arrivals.map((arrival) => arrival.isTimetabled)).toEqual([undefined, true]);
 });
 
 function makeSource(calls: unknown[] = [call]) {
