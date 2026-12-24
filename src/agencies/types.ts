@@ -469,6 +469,18 @@ export const JsonAlertTimestampModeSchema = Schema.Union([
 export type JsonAlertTimestampMode = Schema.Schema.Type<typeof JsonAlertTimestampModeSchema>;
 
 const RssMaxAgeMinutesSchema = Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 525_600 }));
+/** Anchored at both ends, so a pattern for `801` never takes `1801`. */
+const RouteIdPatternSchema = Schema.String.check(
+  Schema.makeFilter((pattern) => {
+    try {
+      new RegExp(pattern, "u");
+    } catch {
+      return "must be a valid regular expression";
+    }
+    return /^\^.+\$$/.test(pattern) ? undefined : "must start with ^ and end with $";
+  }),
+);
+
 const IncidentIdentityPatternSchema = Schema.String.check(
   Schema.makeFilter((pattern) => {
     if (pattern.length > 256) {
@@ -849,6 +861,8 @@ export const AlertSourceSchema = Schema.Union([
       Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 8 })),
     ),
     excludedNewsIds: Schema.optional(NonEmptyStringArraySchema),
+    /** This agency's route IDs in a list several agencies share. A notice only about others is left out. */
+    routeIdPattern: Schema.optional(RouteIdPatternSchema),
     /** Standing location notices represented by static topology, not live disruptions. */
     excludedDescriptionPrefixes: Schema.optional(NonEmptyStringArraySchema),
     /** Drop stop-list summaries only when detailed notices cover their scope and period. */
@@ -886,6 +900,9 @@ export const AlertSourceSchema = Schema.Union([
         source.parser !== "tripspark-advisories"
       )
         return { path: ["parser"], issue: "TripSpark options require tripspark-advisories" };
+      if (source.routeIdPattern !== undefined && source.parser !== "gtfs-alert-list") {
+        return { path: ["routeIdPattern"], issue: "requires gtfs-alert-list" };
+      }
       if (
         (source.excludedDescriptionPrefixes || source.redundantSummaryPrefixes) &&
         source.parser !== "i3-service-status"
@@ -1945,6 +1962,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...unsupportedAcceptField,
     kind: Schema.Literal("swiftly"),
     format: Schema.Literal("json"),
+    /**
+     * The vendor repeats the timetable as its estimate wherever a trip waits to depart, so those
+     * calls are marked as timetable times. Opt-in.
+     */
+    originEstimates: Schema.optional(Schema.Literal("timetable")),
   }),
   ferrySailingBoardsFeedSchema,
   ferryVesselSailingsFeedSchema,

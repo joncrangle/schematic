@@ -129,6 +129,7 @@ export function normalizeVendorJsonAlerts(
   parser: JsonAlertParser,
   stopNames?: Readonly<Record<string, readonly string[]>>,
   equipmentList?: EquipmentList,
+  routeIdPattern?: string,
 ): {
   alerts: unknown;
   partial: boolean;
@@ -217,7 +218,7 @@ export function normalizeVendorJsonAlerts(
   }
   if (parser === "rendered-advisory-board") return normalizeRenderedAdvisoryBoard(payload);
   if (parser === "hubup-service-alerts") return normalizeHubupAlerts(payload);
-  if (parser === "gtfs-alert-list") return normalizeGtfsAlertList(payload);
+  if (parser === "gtfs-alert-list") return normalizeGtfsAlertList(payload, routeIdPattern);
   if (parser === "equipment-outages") return normalizeEquipmentOutages(payload, equipmentList);
   if (parser === "flagged-service-alerts") return normalizeFlaggedServiceAlerts(payload);
   if (parser === "simplify-transit-alerts") return normalizeSimplifyTransitAlerts(payload);

@@ -192,6 +192,7 @@ export async function fetchSwiftlyArrivals(
               )
                 continue;
               if (!Number.isFinite(p.time) || p.time * 1000 < now) continue;
+              const isTimetabled = feed.originEstimates === "timetable" && p.departure === true;
               arrivals.push({
                 tripId: p.tripId,
                 routeId,
@@ -202,7 +203,8 @@ export async function fetchSwiftlyArrivals(
                 predictedTime: p.time * 1000,
                 delaySeconds: 0,
                 scheduleRelationship: "SCHEDULED",
-                isRealtime: true,
+                isRealtime: !isTimetabled,
+                ...(isTimetabled ? { isTimetabled } : {}),
                 departureConfirmed: p.departure === true,
                 headsign,
                 directionAuthoritative: true,

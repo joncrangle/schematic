@@ -28,12 +28,14 @@ const prediction = { time: now / 1000 + 120, vehicleId: "12", tripId: "t1", depa
 function setup(
   rows: readonly unknown[] = [prediction],
   otherStops: readonly { id: string; code?: number }[] = [],
+  feedOptions: { readonly originEstimates?: "timetable" } = {},
 ) {
   const feed: RealtimeFeedConfig = {
     kind: "swiftly",
     url: `https://vendor.example/real-time/${crypto.randomUUID()}`,
     format: "json",
     pollIntervalSeconds: 10,
+    ...feedOptions,
   };
   const fetch = vi.fn<typeof globalThis.fetch>(async (input) => {
     const url = String(input);
@@ -182,6 +184,30 @@ describe("Swiftly JSON through Core ports", () => {
     });
     const cards = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
     expect(cards[0].arrivals.flatMap((arrival) => arrival.times)).toContain(prediction.time * 1000);
+  });
+
+  it("marks an origin time scheduled where the vendor repeats the timetable, and no other", async () => {
+    const enRoute = { ...prediction, time: prediction.time + 60, tripId: "t2", departure: undefined };
+    const { options } = setup([prediction, enRoute], [], { originEstimates: "timetable" });
+    const source = createGenericStationsSource({
+      ...options,
+      routeType: "bus",
+      stations: [
+        {
+          id: "hub",
+          name: "Hub",
+          lat: 45,
+          lon: -63,
+          lines: ["r1"],
+          platformIds: ["s1"],
+          departureRouteIds: ["r1"],
+        },
+      ],
+    });
+    const cards = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+    const [row] = cards[0].arrivals;
+    expect(row.times).toEqual([prediction.time * 1000, enRoute.time * 1000]);
+    expect(row.timetabledTimes).toEqual([prediction.time * 1000]);
   });
 
   it("respects a subrequest budget of 0", async () => {
