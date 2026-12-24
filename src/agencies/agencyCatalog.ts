@@ -956,6 +956,8 @@ import worcesterWrtaManifestRaw from "./us/ma/worcester-wrta/manifest.json";
 import worcesterWrtaSchematicRaw from "./us/ma/worcester-wrta/schematic.json";
 import suntranManifestRaw from "./us/ut/suntran/manifest.json";
 import suntranSchematicRaw from "./us/ut/suntran/schematic.json";
+import citilinkFortWayneManifestRaw from "./us/in/citilink-fort-wayne/manifest.json";
+import citilinkFortWayneSchematicRaw from "./us/in/citilink-fort-wayne/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1465,4 +1467,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(theRideManifestRaw, theRideSchematicRaw),
   lazyDefinition(worcesterWrtaManifestRaw, worcesterWrtaSchematicRaw),
   lazyDefinition(suntranManifestRaw, suntranSchematicRaw),
+  lazyDefinition(citilinkFortWayneManifestRaw, citilinkFortWayneSchematicRaw),
 ];
