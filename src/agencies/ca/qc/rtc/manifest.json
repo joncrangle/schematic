@@ -13,7 +13,8 @@
   },
   "modes": ["bus"],
   "stationService": {
-    "routeType": "bus"
+    "routeType": "bus",
+    "livePredictions": false
   },
   "bounds": [
     {

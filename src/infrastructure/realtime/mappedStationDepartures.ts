@@ -379,6 +379,13 @@ function requestedStopId(feed: MappedFeed, stopId: string): string {
   return id;
 }
 
+/** A board that reads the same for a stop with no buses left and for one the publisher dropped. */
+export class EmptyBoardError extends Error {
+  constructor() {
+    super("Empty departure board cannot establish service");
+  }
+}
+
 /** Station and surface callers share one bounded read for each stop and credential. */
 export async function fetchMappedStationDepartures(
   opts: Options,
@@ -627,7 +634,7 @@ function readDocument(
                 try: () => {
                   const payload: unknown = JSON.parse(new TextDecoder().decode(bytes));
                   if (feed.emptyBoardIsError && Array.isArray(payload) && payload.length === 0)
-                    throw new Error("Empty departure board cannot establish service");
+                    throw new EmptyBoardError();
                   return payload;
                 },
                 catch: (cause) => cause,

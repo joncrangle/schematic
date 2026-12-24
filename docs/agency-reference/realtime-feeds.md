@@ -1378,8 +1378,9 @@ skip trip updates and their cancellation source.
 A GET `station_departures` URL can substitute `{date}` as `yyyyMMdd` in
 `dateTimezone`. `requestStopIdPattern` extracts the request ID from the first
 capture group while keeping the seeded stop ID on returned predictions.
-`emptyBoardIsError` rejects an empty root array when that response means an
-unknown stop rather than a quiet board.
+Set `emptyBoardIsError` where an empty root array can mean an unknown stop as well as a quiet
+one. A station whose boards are all empty then counts as a failed read. When another of its stops
+lists buses, the empty ones are taken as quiet and logged, so a renumbered stop can be found.
 
 `responseMapping.timeFormat: "local-time"` reads `HH:mm:ss` in `timeZone`,
 including extended hours through `47:59:59`. It places the clock in the window

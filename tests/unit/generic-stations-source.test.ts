@@ -1610,6 +1610,48 @@ describe("nested station departures", () => {
     },
   );
 
+  it.each([
+    ["takes an empty board as quiet beside one that lists buses", [[], "bus"], false, [5]],
+    ["counts a station's boards as failed when all are empty", [[], []], true, []],
+    ["still counts a refused board as failed beside an empty one", [[], "bus", 500], true, [5]],
+    ["does not take an empty board as quiet when the others fail", [[], 500], true, []],
+  ] as const)("%s", async (name, answers, isStale, minutes) => {
+    const now = Date.parse("2026-10-14T01:00:00Z");
+    const source = createGenericStationsSource({
+      agencyId: "fictional",
+      stations: [{ ...middle, platformIds: answers.map((_, index) => String(index)) }],
+      now: () => now,
+      feeds: [
+        {
+          kind: "station_departures",
+          format: "json",
+          url: `https://${name.replaceAll(/\W/g, "-")}.test/{stopId}`,
+          emptyBoardIsError: true,
+          responseMapping: {
+            routesPath: "$",
+            routeIdField: "route",
+            departuresField: "calls",
+            timeField: "at",
+          },
+        },
+      ],
+      fetch: async (url) => {
+        const answer = answers[Number(String(url).at(-1))]!;
+        if (answer === 500) return new Response("", { status: 500 });
+        return Response.json(
+          answer === "bus"
+            ? [{ route: middle.lines[0], calls: [{ at: "2026-10-14T01:05:00Z" }] }]
+            : answer,
+        );
+      },
+    });
+    const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: [middle.id] }));
+    expect(card!.arrivalsStale === true).toBe(isStale);
+    expect(
+      card!.arrivals.flatMap(({ times }) => times.map((time) => (time - now) / 60_000)),
+    ).toEqual(minutes);
+  });
+
   it("marks changed nested wire formats stale instead of fresh empty", async () => {
     const payload = {};
 
