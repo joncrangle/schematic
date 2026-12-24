@@ -883,14 +883,16 @@ export async function compileStaticStationIndex(
   const feedRouteIds: string[] = [];
   const selectsRoute = gtfsRouteSelection(config);
   for (const [index, buffer] of zipBuffers.entries()) {
-    const archive = readGtfsArchive(buffer, config.feedIdentities?.[index]);
+    const identity = config.feedIdentities?.[index];
+    const archive = readGtfsArchive(buffer, identity);
+    const archiveRows: GtfsStopRow[] = [];
     await processArchiveCsv(
       archive,
       "stops.txt",
       ["stop_id", "stop_name", "stop_lat", "stop_lon"],
       (get) => {
         const locationType = get("location_type");
-        rows.push({
+        archiveRows.push({
           stopId: get("stop_id"),
           stopCode: get("stop_code") || undefined,
           stopName: get("stop_name"),
@@ -900,6 +902,12 @@ export async function compileStaticStationIndex(
           parentStation: get("parent_station") || null,
         });
       },
+    );
+    // The topology projection has checked that rows a rewrite joins are one stop.
+    rows.push(
+      ...(identity?.stopIdRewrite
+        ? new Map(archiveRows.map((row) => [row.stopId, row])).values()
+        : archiveRows),
     );
     await processArchiveCsv(archive, "routes.txt", ["route_id"], (get) => {
       if (!selectsRoute(get)) return;

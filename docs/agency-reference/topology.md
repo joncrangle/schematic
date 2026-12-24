@@ -304,10 +304,12 @@ only stop IDs and parent stations at ingest, so an operator renumbering such as
 `0:1005` for `1-1005` keeps the stored IDs, station index and interchanges stable
 without a full reseed. It runs after prefix stripping and namespacing, replaces
 the first match only, and never touches `stop_code`. A seed fails when two
-platforms rewrite to one ID, and a parent station that rewrites to its own
+platforms rewrite to one ID, unless both rows have the same `stop_code` and name: the operator then
+published one stop twice, the seed keeps one stop at the later row's position, and it lists the
+routes of both. Broward's timetable adds `_Merged_2` to IDs its trip feed states without it. A parent station that rewrites to its own
 platform's ID is stored as no parent. Realtime stop IDs are not rewritten, so
-use it only for agencies without trip-updates feeds, or pair it with
-`stopIdOverrides`. RTC has no trip-updates feed, so its station-departure
+use it only for agencies without trip-updates feeds, to reach the IDs a trip-updates feed
+already states, or paired with `stopIdOverrides`. RTC has no trip-updates feed, so its station-departure
 requests accept either ID form through `requestStopIdPattern`
 ([local-time and stop-code boards](realtime-feeds.md#local-time-and-stop-code-boards)).
 Declare `stopIdRewrite` for a feed's changed stop-ID format rather than reseeding

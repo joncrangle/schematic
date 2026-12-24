@@ -657,7 +657,7 @@ export async function projectGtfsTopology(
   const stops = new Map<string, GtfsRow>();
   for (const [source, archive] of sources.entries()) {
     const rewritten = Boolean(config.feedIdentities?.[source]?.stopIdRewrite);
-    const seenInArchive = new Set<string>();
+    const seenInArchive = new Map<string, string>();
     const stationNames = new Map<string, string>();
     if (config.useParentStationNames)
       await processArchiveCsv(archive, "stops.txt", ["stop_id", "stop_name"], (get) => {
@@ -673,8 +673,14 @@ export async function projectGtfsTopology(
         const locationType = get("location_type") ? Number.parseInt(get("location_type"), 10) : 0;
         if (Number.isFinite(locationType) && locationType !== 0) return;
         if (rewritten) {
-          if (seenInArchive.has(id)) throw new Error(`GTFS stop ids collide after rewrite: ${id}`);
-          seenInArchive.add(id);
+          // Rows with one public code and name are one stop published twice; the later row counts.
+          const published =
+            get("stop_code") && JSON.stringify([get("stop_code"), get("stop_name")]);
+          const seen = seenInArchive.get(id);
+          if (seen !== undefined && (!published || seen !== published))
+            throw new Error(`GTFS stop ids collide after rewrite: ${id}`);
+          seenInArchive.set(id, published);
+          if (seen !== undefined) stops.delete(id);
         }
         if (stops.has(id)) return;
         const lat = Number.parseFloat(get("stop_lat")),
