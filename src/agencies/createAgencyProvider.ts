@@ -339,10 +339,12 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
           createStationsSource: (ctx: StationsSourceContext): StationsSource => {
             const getSources = createLazySource(() =>
               import("~/infrastructure/realtime/genericStationsSource").then(
-                ({ createGenericStationsSource }) =>
-                  stationServices.map((service) =>
+                ({ createGenericStationsSource }) => {
+                  const sharedArrivals = {};
+                  return stationServices.map((service) =>
                     createGenericStationsSource({
                       agencyId: manifest.id,
+                      sharedArrivals,
                       restrictToSeededTrips,
                       getRoutesForTrips: ctx.getRoutesForTrips,
                       getTripsByBlockStart: ctx.getTripsByBlockStart,
@@ -386,7 +388,8 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                           : undefined,
                       isClosedDayCall,
                     }),
-                  ),
+                  );
+                },
               ),
             );
 
