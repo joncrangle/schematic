@@ -602,23 +602,6 @@
     ]
   },
   {
-    "id": "ac-transit-bart-milpitas",
-    "endpoints": [
-      {
-        "agencyId": "ac-transit",
-        "stationName": "Milpitas BART VTA Bay 9",
-        "feedStopIds": [
-          "6047"
-        ]
-      },
-      {
-        "agencyId": "bart",
-        "stationName": "Milpitas",
-        "stationId": "milpitas"
-      }
-    ]
-  },
-  {
     "id": "ac-transit-bart-northberkeley",
     "endpoints": [
       {
@@ -797,6 +780,53 @@
       "ac-transit": {
         "dx": 55.5,
         "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-santa-clara-vta-milpitas",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Milpitas BART VTA Bay 9",
+        "feedStopIds": [
+          "6047"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Milpitas",
+        "stationId": "milpitas"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Milpitas",
+        "stationId": "milpitas",
+        "feedStopIds": [
+          "5236",
+          "5249",
+          "5876",
+          "5877",
+          "5878",
+          "5880",
+          "5882",
+          "5884",
+          "5886",
+          "5889",
+          "5890",
+          "5891"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -41,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "santa-clara-vta": {
+        "dx": -53.5,
+        "dy": 0
       }
     }
   },
@@ -1787,6 +1817,31 @@
     }
   },
   {
+    "id": "bart-santa-clara-vta-berryessanorthsanjose",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Berryessa / North San José",
+        "stationId": "berryessa-north-san-jose"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Berryessa BART",
+        "stationId": "berryessa-bart"
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": 0,
+        "dy": 36
+      },
+      "santa-clara-vta": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "bart-sf-muni-16thstreetmission",
     "endpoints": [
       {
@@ -2684,6 +2739,20 @@
         "agencyId": "monterey-salinas-transit",
         "stationName": "Gilroy Train Station",
         "stationId": "gilroy"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Gilroy Transit Center",
+        "stationId": "gilroy",
+        "feedStopIds": [
+          "233",
+          "256",
+          "296",
+          "3351",
+          "3352",
+          "3475",
+          "4644"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -2694,6 +2763,10 @@
       "monterey-salinas-transit": {
         "dx": 0,
         "dy": -28
+      },
+      "santa-clara-vta": {
+        "dx": 0,
+        "dy": 28
       }
     }
   },
@@ -2860,6 +2933,18 @@
         ]
       },
       {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Palo Alto Transit Center",
+        "stationId": "palo-alto",
+        "feedStopIds": [
+          "1563",
+          "327",
+          "328",
+          "4836",
+          "519"
+        ]
+      },
+      {
         "agencyId": "stanford-marguerite",
         "stationName": "Palo Alto Transit Center",
         "stationId": "palo-alto-transit-center",
@@ -2875,7 +2960,7 @@
     ],
     "badgeOffsets": {
       "caltrain": {
-        "dx": 80,
+        "dx": 165,
         "dy": 0
       },
       "samtrans": {
@@ -2886,6 +2971,11 @@
       "stanford-marguerite": {
         "dx": 0,
         "dy": -44
+      },
+      "santa-clara-vta": {
+        "dx": 0,
+        "dy": -48,
+        "layout": "vertical"
       }
     }
   },
@@ -3062,6 +3152,297 @@
     ]
   },
   {
+    "id": "caltrain-santa-clara-vta-blossomhill",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Blossom Hill",
+        "stationId": "blossom-hill"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Blossom Hill Caltrain",
+        "stationId": "blossom-hill-caltrain",
+        "feedStopIds": [
+          "3704",
+          "4672"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "caltrain": {
+        "dx": 38.65,
+        "dy": 0
+      },
+      "santa-clara-vta": {
+        "dx": -68.9,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "caltrain-santa-clara-vta-capitol",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Capitol",
+        "stationId": "capitol"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Monterey & Fehren",
+        "stationId": "fehren",
+        "feedStopIds": [
+          "3195",
+          "3196",
+          "3285"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "caltrain": {
+        "dx": 38.65,
+        "dy": 0
+      },
+      "santa-clara-vta": {
+        "dx": -68.9,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "caltrain-santa-clara-vta-collegepark",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "College Park",
+        "stationId": "college-park"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Taylor & Stockton",
+        "feedStopIds": [
+          "1625",
+          "1659",
+          "1660"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caltrain-santa-clara-vta-morganhill",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Morgan Hill",
+        "stationId": "morgan-hill"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Downtown Morgan Hill",
+        "stationId": "morgan-hill",
+        "feedStopIds": [
+          "157",
+          "166"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "caltrain": {
+        "dx": 38.65,
+        "dy": 0
+      },
+      "santa-clara-vta": {
+        "dx": -68.9,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "caltrain-santa-clara-vta-mountainview",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Mountain View",
+        "stationId": "mountain-view"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Mountain View",
+        "stationId": "mountain-view",
+        "feedStopIds": [
+          "1426",
+          "1427",
+          "1522",
+          "1532",
+          "2035",
+          "2037",
+          "2107",
+          "2137",
+          "4786",
+          "4821",
+          "4877",
+          "4884"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "caltrain": {
+        "dx": 40.65,
+        "dy": 0
+      },
+      "santa-clara-vta": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "caltrain-santa-clara-vta-sanmartin",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "San Martin",
+        "stationId": "san-martin"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Monterey & San Martin",
+        "stationId": "san-martin",
+        "feedStopIds": [
+          "3371",
+          "3455",
+          "3456"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "caltrain": {
+        "dx": 38.65,
+        "dy": 0
+      },
+      "santa-clara-vta": {
+        "dx": -68.9,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "caltrain-santa-clara-vta-stanford-marguerite-californiaavenue",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "California Avenue",
+        "stationId": "california-avenue"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "California Ave Caltrain",
+        "feedStopIds": [
+          "4958"
+        ]
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "California Avenue Caltrain",
+        "feedStopIds": [
+          "327"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caltrain-santa-clara-vta-stanford-marguerite-sanantonio",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "San Antonio",
+        "stationId": "san-antonio"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Showers & Pachetti",
+        "feedStopIds": [
+          "1266",
+          "1365",
+          "5405",
+          "693"
+        ]
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "On California Street @ Pacchetti Way",
+        "feedStopIds": [
+          "223"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caltrain-santa-clara-vta-sunnyvale",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Sunnyvale",
+        "stationId": "sunnyvale"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Sunnyvale Transit Center",
+        "stationId": "sunnyvale",
+        "feedStopIds": [
+          "1338",
+          "2191",
+          "2335",
+          "2383",
+          "5472",
+          "864"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "caltrain": {
+        "dx": 40.65,
+        "dy": 0
+      },
+      "santa-clara-vta": {
+        "dx": -68.9,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "caltrain-santa-clara-vta-tamien",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Tamien",
+        "stationId": "tamien"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Tamien",
+        "stationId": "tamien",
+        "feedStopIds": [
+          "4128",
+          "4170",
+          "4743",
+          "4778"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "caltrain": {
+        "dx": -40.65,
+        "dy": 28
+      },
+      "santa-clara-vta": {
+        "dx": 68.9,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "caltrain-sf-muni-22ndstreet",
     "endpoints": [
       {
@@ -3081,40 +3462,6 @@
           "17527",
           "17849",
           "18046"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "caltrain-stanford-marguerite-californiaavenue",
-    "endpoints": [
-      {
-        "agencyId": "caltrain",
-        "stationName": "California Avenue",
-        "stationId": "california-avenue"
-      },
-      {
-        "agencyId": "stanford-marguerite",
-        "stationName": "California Avenue Caltrain",
-        "feedStopIds": [
-          "327"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "caltrain-stanford-marguerite-sanantonio",
-    "endpoints": [
-      {
-        "agencyId": "caltrain",
-        "stationName": "San Antonio",
-        "stationId": "san-antonio"
-      },
-      {
-        "agencyId": "stanford-marguerite",
-        "stationName": "On California Street @ Pacchetti Way",
-        "feedStopIds": [
-          "223"
         ]
       }
     ]
@@ -9482,6 +9829,367 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "santa-clara-vta-santa-cruz-metro-sancarlosbarackobama",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "San Carlos & Barack Obama",
+        "stationId": "barack-obama"
+      },
+      {
+        "agencyId": "santa-cruz-metro",
+        "stationName": "Barack Obama Blvd & W San Carlos",
+        "feedStopIds": [
+          "864",
+          "865",
+          "873",
+          "876"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santa-clara-vta-santa-cruz-metro-sanjosestatesantaclara6th",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "San Jose State: Santa Clara & 6th",
+        "stationId": "sixth",
+        "feedStopIds": [
+          "2943",
+          "2944",
+          "3141",
+          "3735",
+          "413",
+          "438",
+          "439",
+          "5840"
+        ]
+      },
+      {
+        "agencyId": "santa-cruz-metro",
+        "stationName": "San Jose State University",
+        "stationId": "san-jose-state",
+        "feedStopIds": [
+          "872",
+          "877",
+          "878"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "santa-clara-vta": {
+        "dx": 0,
+        "dy": 64
+      },
+      "santa-cruz-metro": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "santa-clara-vta-santa-cruz-metro-santaclara-3837f19f66ff",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Santa Clara Station",
+        "stationId": "santa-clara-station"
+      },
+      {
+        "agencyId": "santa-cruz-metro",
+        "stationName": "W Santa Clara & S Market",
+        "feedStopIds": [
+          "870"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santa-clara-vta-santa-cruz-metro-santaclara-b5244ffa2f01",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Santa Clara Station",
+        "stationId": "santa-clara-station"
+      },
+      {
+        "agencyId": "santa-cruz-metro",
+        "stationName": "E Santa Clara & S 1st",
+        "feedStopIds": [
+          "869"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santa-clara-vta-santa-cruz-metro-santaclaraalmaden-6bd4a5e5b143",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Santa Clara & Almaden",
+        "stationId": "almaden"
+      },
+      {
+        "agencyId": "santa-cruz-metro",
+        "stationName": "W Santa Clara & Almaden Blvd",
+        "feedStopIds": [
+          "868"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santa-clara-vta-santa-cruz-metro-santaclaraalmaden-d7314d850bab",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Santa Clara & Almaden",
+        "stationId": "almaden"
+      },
+      {
+        "agencyId": "santa-cruz-metro",
+        "stationName": "W Santa Clara & Almaden Blvd",
+        "feedStopIds": [
+          "875"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santa-clara-vta-stanford-marguerite-deercreekroad",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Deer Creek & Arastradero",
+        "feedStopIds": [
+          "4434",
+          "4435",
+          "4436",
+          "4449",
+          "4450",
+          "4451"
+        ]
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "Deer Creek Road",
+        "stationId": "deer-creek"
+      }
+    ]
+  },
+  {
+    "id": "santa-clara-vta-stanford-marguerite-elcaminoarastradero",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "El Camino & Arastradero",
+        "stationId": "arastradero"
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "On El Camino Real SB @ Maybell Avenue",
+        "feedStopIds": [
+          "221",
+          "222"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santa-clara-vta-stanford-marguerite-elcaminocalifornia",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "El Camino & California",
+        "stationId": "california-ave",
+        "feedStopIds": [
+          "334",
+          "335",
+          "512"
+        ]
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "El Camino at California Ave",
+        "stationId": "california-ave",
+        "feedStopIds": [
+          "126",
+          "127"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "stanford-marguerite": {
+        "dx": -30,
+        "dy": -36
+      },
+      "santa-clara-vta": {
+        "dx": -76.6,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "santa-clara-vta-stanford-marguerite-elcaminoembarcadero",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "El Camino & Embarcadero",
+        "stationId": "galvez",
+        "feedStopIds": [
+          "329",
+          "330",
+          "517",
+          "518"
+        ]
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "El Camino Real at PAMF",
+        "stationId": "pamf",
+        "feedStopIds": [
+          "63",
+          "64",
+          "65"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "stanford-marguerite": {
+        "dx": 41,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "santa-clara-vta": {
+        "dx": -76.6,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "santa-clara-vta-stanford-marguerite-elcaminopagemill-48635f8c949b",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "El Camino & Page Mill",
+        "stationId": "page-mill"
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "On El Camino Real NB @ Oregon Expressway",
+        "feedStopIds": [
+          "183",
+          "218"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santa-clara-vta-stanford-marguerite-elcaminopagemill-fc4d900e0784",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "El Camino & Page Mill",
+        "stationId": "page-mill"
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "On El Camino Real SB @ Page Mill Road",
+        "feedStopIds": [
+          "217",
+          "220"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santa-clara-vta-stanford-marguerite-elcaminoshowers",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "El Camino & Showers",
+        "stationId": "showers",
+        "feedStopIds": [
+          "347",
+          "348",
+          "4957",
+          "500",
+          "524",
+          "5540",
+          "5541"
+        ]
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "San Antonio Shopping Center",
+        "stationId": "san-antonio"
+      }
+    ],
+    "badgeOffsets": {
+      "santa-clara-vta": {
+        "dx": 0,
+        "dy": 64
+      },
+      "stanford-marguerite": {
+        "dx": 38.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "santa-clara-vta-stanford-marguerite-olmstedroad-1443238ec789",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "El Camino & Serra",
+        "feedStopIds": [
+          "333",
+          "514"
+        ]
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "Olmsted Road",
+        "stationId": "olmsted"
+      }
+    ]
+  },
+  {
+    "id": "santa-clara-vta-stanford-marguerite-olmstedroad-ef5e6fc052f5",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "El Camino & Stanford",
+        "feedStopIds": [
+          "513"
+        ]
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "Olmsted Road",
+        "stationId": "olmsted"
+      }
+    ]
+  },
+  {
+    "id": "santa-clara-vta-stanford-marguerite-viatpaloalto",
+    "endpoints": [
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Arboretum & Sand Hill",
+        "feedStopIds": [
+          "1564"
+        ]
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "Vi at Palo Alto",
+        "stationId": "vi-palo-alto"
+      }
+    ]
   },
   {
     "id": "santa-maria-regional-transit-slo-rta-marianregionalmedicalcenter-7c81862bc9d1",

@@ -1,6 +1,18 @@
 {
   "hubs": [
     {
+      "id": "santa-clara-vta-stanford-marguerite-elcaminoshowers",
+      "badgeOffsets": { "santa-clara-vta": { "dx": 0, "dy": 64 } }
+    },
+    {
+      "id": "santa-clara-vta-santa-cruz-metro-sanjosestatesantaclara6th",
+      "badgeOffsets": { "santa-clara-vta": { "dx": 0, "dy": 64 } }
+    },
+    {
+      "id": "santa-clara-vta-stanford-marguerite-elcaminocalifornia",
+      "badgeOffsets": { "stanford-marguerite": { "dx": -30, "dy": -36 } }
+    },
+    {
       "id": "golden-gate-transit-marin-transit-eblithedaleavetowerdr",
       "badgeOffsets": { "golden-gate-transit": { "dx": -30, "dy": -62 } }
     },
@@ -400,10 +412,7 @@
     {
       "id": "caltrain-samtrans-paloalto",
       "badgeOffsets": {
-        "caltrain": {
-          "dx": 80,
-          "dy": 0
-        }
+        "caltrain": { "dx": 165, "dy": 0 }
       }
     },
     {
