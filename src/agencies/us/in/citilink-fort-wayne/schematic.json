@@ -1,0 +1,673 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1500,
+  "lines": [
+    {
+      "id": "81",
+      "name": "8GN Glenbrook / Northrop",
+      "color": "#3D6FB6",
+      "points": [
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 700,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "82",
+      "name": "8C Calhoun / Southtown",
+      "color": "#172e53",
+      "points": [
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 700,
+          "y": 1220
+        }
+      ]
+    },
+    {
+      "id": "7A",
+      "name": "7A Anthony",
+      "color": "#1b89ca",
+      "points": [
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 700,
+          "y": 880
+        },
+        {
+          "x": 780,
+          "y": 960
+        },
+        {
+          "x": 780,
+          "y": 1140
+        },
+        {
+          "x": 700,
+          "y": 1220
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "name": "4WL Wells / Ludwig",
+      "color": "#f2581d",
+      "points": [
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 740,
+          "y": 540
+        },
+        {
+          "x": 560,
+          "y": 540
+        },
+        {
+          "x": 480,
+          "y": 460
+        },
+        {
+          "x": 480,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "name": "4P Parkview",
+      "color": "#f2581d",
+      "points": [
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 820
+        },
+        {
+          "x": 1000,
+          "y": 820
+        },
+        {
+          "x": 1100,
+          "y": 720
+        },
+        {
+          "x": 1100,
+          "y": 620
+        },
+        {
+          "x": 1280,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "62",
+      "name": "6S Southeast",
+      "color": "#aa8100",
+      "points": [
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 960,
+          "y": 760
+        },
+        {
+          "x": 1240,
+          "y": 1040
+        },
+        {
+          "x": 1240,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "1N Northcrest",
+      "color": "#db225d",
+      "points": [
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 1000,
+          "y": 600
+        },
+        {
+          "x": 1000,
+          "y": 240
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "central-station",
+      "name": "Central Station (Bays A–H)",
+      "x": 700,
+      "y": 760,
+      "lines": ["81", "82", "7A", "42"],
+      "label": {
+        "x": 560,
+        "y": 780,
+        "anchor": "end",
+        "leader": true
+      }
+    },
+    {
+      "id": "central-station-west",
+      "name": "Central Station (Bays I–Q)",
+      "x": 900,
+      "y": 760,
+      "lines": ["41", "62", "11"],
+      "label": {
+        "x": 940,
+        "y": 720,
+        "anchor": "start",
+        "leader": true
+      }
+    },
+    {
+      "id": "glenbrook-square",
+      "name": "Glenbrook Square",
+      "x": 700,
+      "y": 420,
+      "lines": ["81"],
+      "label": {
+        "x": 672,
+        "y": 420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "westfield",
+      "name": "Westfield",
+      "x": 700,
+      "y": 200,
+      "lines": ["81"],
+      "label": {
+        "x": 672,
+        "y": 200,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wells-street",
+      "name": "Wells at Spring St",
+      "x": 640,
+      "y": 540,
+      "lines": ["41"],
+      "label": {
+        "x": 640,
+        "y": 576,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "washington-center",
+      "name": "Washington Center",
+      "x": 480,
+      "y": 300,
+      "lines": ["41"],
+      "label": {
+        "x": 452,
+        "y": 300,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "parnell-california",
+      "name": "Parnell at California",
+      "x": 1000,
+      "y": 480,
+      "lines": ["11"],
+      "label": {
+        "x": 1028,
+        "y": 484,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "colony-campus",
+      "name": "Colony and Campus",
+      "x": 1000,
+      "y": 240,
+      "lines": ["11"],
+      "label": {
+        "x": 1028,
+        "y": 244,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-randallia",
+      "name": "Lake at Randallia",
+      "x": 1100,
+      "y": 660,
+      "lines": ["42"],
+      "label": {
+        "x": 1128,
+        "y": 672,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harshman-hall",
+      "name": "Harshman Hall",
+      "x": 1280,
+      "y": 440,
+      "lines": ["42"],
+      "label": {
+        "x": 1280,
+        "y": 400,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hessen-cassel",
+      "name": "Hessen Cassel at Maple Grove",
+      "x": 1140,
+      "y": 940,
+      "lines": ["62"],
+      "label": {
+        "x": 1168,
+        "y": 940,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wayne-trace",
+      "name": "Wayne Trace at Wayne Park",
+      "x": 1240,
+      "y": 1120,
+      "lines": ["62"],
+      "label": {
+        "x": 1240,
+        "y": 1164,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "calhoun-pettit",
+      "name": "Calhoun at Pettit",
+      "x": 700,
+      "y": 1040,
+      "lines": ["82"],
+      "label": {
+        "x": 672,
+        "y": 1044,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "anthony-eckert",
+      "name": "Anthony at Eckert",
+      "x": 780,
+      "y": 1040,
+      "lines": ["7A"],
+      "label": {
+        "x": 808,
+        "y": 1044,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southtown-centre",
+      "name": "Southtown Centre",
+      "x": 700,
+      "y": 1220,
+      "lines": ["82", "7A"],
+      "label": {
+        "x": 700,
+        "y": 1266,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "81": ["central-station", "glenbrook-square", "westfield"],
+    "41": ["central-station-west", "wells-street", "washington-center"],
+    "11": ["central-station-west", "parnell-california", "colony-campus"],
+    "42": ["central-station", "lake-randallia", "harshman-hall"],
+    "62": ["central-station-west", "hessen-cassel", "wayne-trace"],
+    "82": ["central-station", "calhoun-pettit", "southtown-centre"],
+    "7A": ["central-station", "anthony-eckert", "southtown-centre"]
+  },
+  "stationAliases": {
+    "id:17": "glenbrook-square",
+    "id:66": "westfield",
+    "id:825": "wells-street",
+    "id:90": "washington-center",
+    "id:288": "parnell-california",
+    "id:417": "colony-campus",
+    "id:137": "lake-randallia",
+    "id:553": "harshman-hall",
+    "id:630": "hessen-cassel",
+    "id:1194": "wayne-trace",
+    "id:829": "calhoun-pettit",
+    "id:1090": "anthony-eckert",
+    "id:1372": "southtown-centre",
+    "id:central-bay-A": "central-station",
+    "id:central-bay-B": "central-station",
+    "id:central-bay-C": "central-station",
+    "id:central-bay-D": "central-station",
+    "id:central-bay-E": "central-station",
+    "id:central-bay-F": "central-station",
+    "id:central-bay-G": "central-station",
+    "id:central-bay-H": "central-station",
+    "id:central-bay-I": "central-station-west",
+    "id:central-bay-J": "central-station-west",
+    "id:central-bay-K": "central-station-west",
+    "id:central-bay-M": "central-station-west",
+    "id:central-bay-N": "central-station-west",
+    "id:central-bay-O": "central-station-west",
+    "id:central-bay-P": "central-station-west",
+    "id:central-bay-q": "central-station-west"
+  },
+  "badges": [
+    {
+      "line": "81",
+      "num": "8GN",
+      "x": 700,
+      "y": 310,
+      "color": "#3D6FB6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "41",
+      "num": "4WL",
+      "x": 480,
+      "y": 380,
+      "color": "#f2581d",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "1N",
+      "x": 1000,
+      "y": 360,
+      "color": "#db225d",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "42",
+      "num": "4P",
+      "x": 1190,
+      "y": 530,
+      "color": "#f2581d",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "62",
+      "num": "6S",
+      "x": 1210,
+      "y": 1010,
+      "color": "#aa8100",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "82",
+      "num": "8C",
+      "x": 700,
+      "y": 940,
+      "color": "#172e53",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7A",
+      "num": "7A",
+      "x": 780,
+      "y": 1100,
+      "color": "#1b89ca",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 260,
+      "maxX": 1460,
+      "minY": 140,
+      "maxY": 1330
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -85.2,
+    "refLonEast": -85.07,
+    "refXWest": 400,
+    "refXEast": 1300,
+    "refLatNorth": 41.15,
+    "refLatSouth": 41.01,
+    "refYNorth": 200,
+    "refYSouth": 1220
+  },
+  "stationIndex": [
+    {
+      "id": "1090",
+      "schematicId": "anthony-eckert",
+      "name": "Anthony at Eckert",
+      "lat": 41.056674,
+      "lon": -85.113863,
+      "lines": ["7A"],
+      "platformIds": ["1090"],
+      "departureRouteIds": ["7A"]
+    },
+    {
+      "id": "829",
+      "schematicId": "calhoun-pettit",
+      "name": "Calhoun at Pettit",
+      "lat": 41.0385116,
+      "lon": -85.136727,
+      "lines": ["82"],
+      "platformIds": ["829"],
+      "departureRouteIds": ["82"]
+    },
+    {
+      "id": "central-station",
+      "schematicId": "central-station",
+      "name": "Central Station (Bays A–H)",
+      "lat": 41.07219,
+      "lon": -85.13954,
+      "lines": ["42", "7A", "81", "82"],
+      "platformIds": [
+        "central-bay-A",
+        "central-bay-B",
+        "central-bay-C",
+        "central-bay-D",
+        "central-bay-E",
+        "central-bay-F",
+        "central-bay-G",
+        "central-bay-H"
+      ],
+      "departureRouteIds": [
+        "10",
+        "11",
+        "11A",
+        "12",
+        "12A",
+        "31",
+        "32",
+        "41",
+        "42",
+        "61",
+        "62",
+        "7A",
+        "81",
+        "82"
+      ]
+    },
+    {
+      "id": "central-station-west",
+      "schematicId": "central-station-west",
+      "name": "Central Station (Bays I–Q)",
+      "lat": 41.07207,
+      "lon": -85.13883,
+      "lines": ["11", "41", "62"],
+      "platformIds": [
+        "central-bay-I",
+        "central-bay-J",
+        "central-bay-K",
+        "central-bay-M",
+        "central-bay-N",
+        "central-bay-O",
+        "central-bay-P",
+        "central-bay-q"
+      ],
+      "departureRouteIds": [
+        "11",
+        "11A",
+        "12",
+        "12A",
+        "22",
+        "2E",
+        "31",
+        "32",
+        "41",
+        "42",
+        "61",
+        "62",
+        "91",
+        "92"
+      ]
+    },
+    {
+      "id": "417",
+      "schematicId": "colony-campus",
+      "name": "Colony and Campus",
+      "lat": 41.133765,
+      "lon": -85.113455,
+      "lines": ["11"],
+      "platformIds": ["417"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "17",
+      "schematicId": "glenbrook-square",
+      "name": "Glenbrook Square",
+      "lat": 41.113754,
+      "lon": -85.140148,
+      "lines": ["81"],
+      "platformIds": ["17"],
+      "departureRouteIds": ["211", "81"]
+    },
+    {
+      "id": "553",
+      "schematicId": "harshman-hall",
+      "name": "Harshman Hall",
+      "lat": 41.123728,
+      "lon": -85.096884,
+      "lines": ["42"],
+      "platformIds": ["553"],
+      "departureRouteIds": ["42"]
+    },
+    {
+      "id": "630",
+      "schematicId": "hessen-cassel",
+      "name": "Hessen Cassel at Maple Grove",
+      "lat": 41.040112,
+      "lon": -85.09623,
+      "lines": ["62"],
+      "platformIds": ["630"],
+      "departureRouteIds": ["32", "62"]
+    },
+    {
+      "id": "137",
+      "schematicId": "lake-randallia",
+      "name": "Lake at Randallia",
+      "lat": 41.089682,
+      "lon": -85.111384,
+      "lines": ["42"],
+      "platformIds": ["137"],
+      "departureRouteIds": ["15", "2E", "42"]
+    },
+    {
+      "id": "288",
+      "schematicId": "parnell-california",
+      "name": "Parnell at California",
+      "lat": 41.1184592,
+      "lon": -85.1256046,
+      "lines": ["11"],
+      "platformIds": ["288"],
+      "departureRouteIds": ["11", "11A", "15"]
+    },
+    {
+      "id": "1372",
+      "schematicId": "southtown-centre",
+      "name": "Southtown Centre",
+      "lat": 41.013604,
+      "lon": -85.118937,
+      "lines": ["7A", "82"],
+      "platformIds": ["1372"],
+      "departureRouteIds": ["7A", "82"]
+    },
+    {
+      "id": "90",
+      "schematicId": "washington-center",
+      "name": "Washington Center",
+      "lat": 41.1320363,
+      "lon": -85.1926012,
+      "lines": ["41"],
+      "platformIds": ["90"],
+      "departureRouteIds": ["41"]
+    },
+    {
+      "id": "1194",
+      "schematicId": "wayne-trace",
+      "name": "Wayne Trace at Wayne Park",
+      "lat": 41.02021,
+      "lon": -85.074354,
+      "lines": ["62"],
+      "platformIds": ["1194"],
+      "departureRouteIds": ["62"]
+    },
+    {
+      "id": "825",
+      "schematicId": "wells-street",
+      "name": "Wells at Spring St",
+      "lat": 41.089213,
+      "lon": -85.145765,
+      "lines": ["41"],
+      "platformIds": ["825"],
+      "departureRouteIds": ["41"]
+    },
+    {
+      "id": "66",
+      "schematicId": "westfield",
+      "name": "Westfield",
+      "lat": 41.149822,
+      "lon": -85.138081,
+      "lines": ["81"],
+      "platformIds": ["66"],
+      "departureRouteIds": ["81"]
+    }
+  ]
+}
