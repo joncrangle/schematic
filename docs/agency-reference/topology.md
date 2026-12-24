@@ -277,6 +277,10 @@ and compare it with `rows_written_24h` from
 seeds run through `wrangler d1 execute --file`, so they don't appear in
 `wrangler d1 insights`.
 
+A remote seed refuses an agency whose estimate is over 100,000 writes and
+submits nothing. On Workers Paid, pass `--d1-budget=<writes>` for that agency
+once the month's allowance has room.
+
 ## Multiple feeds and versioned identifiers
 
 Use a static feed's `idNamespace` when its IDs can collide with another feed
