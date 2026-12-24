@@ -714,6 +714,127 @@
         { "agencyId": "metro-north", "stationId": "ossining", "stationName": "Ossining" },
         { "agencyId": "ny-waterway", "stationId": "ossining", "stationName": "Ossining" }
       ]
+    },
+    {
+      "id": "mta-bus-mta-subway-brooklynbridgecityhall",
+      "endpoints": [
+        {
+          "agencyId": "mta-bus",
+          "stationName": "CENTRE ST/CHAMBERS ST",
+          "feedStopIds": ["401808"]
+        },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Brooklyn Bridge-City Hall",
+          "stationId": "brooklyn-bridge"
+        }
+      ]
+    },
+    {
+      "id": "mta-bus-mta-subway-chambersst",
+      "endpoints": [
+        {
+          "agencyId": "mta-bus",
+          "stationName": "WORTH ST/CENTRE ST",
+          "feedStopIds": ["401806"]
+        },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Chambers St",
+          "feedStopIds": ["M21N", "M21S"]
+        }
+      ]
+    },
+    {
+      "id": "mta-bus-mta-subway-chambersstwestbroadway",
+      "endpoints": [
+        {
+          "agencyId": "mta-bus",
+          "stationName": "CHURCH ST/WARREN ST",
+          "feedStopIds": ["405279"]
+        },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Chambers St / West Broadway",
+          "stationId": "chambers-broadway",
+          "feedStopIds": ["137N", "137S"]
+        }
+      ]
+    },
+    {
+      "id": "mta-bus-mta-subway-fultonst-a30a6fa8b0c4",
+      "endpoints": [
+        {
+          "agencyId": "mta-bus",
+          "stationName": "PARK ROW/ANN ST",
+          "feedStopIds": ["404230", "903098"]
+        },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Fulton St",
+          "stationId": "fulton-center"
+        }
+      ]
+    },
+    {
+      "id": "mta-bus-mta-subway-rectorst-3bab9120e150",
+      "endpoints": [
+        {
+          "agencyId": "mta-bus",
+          "stationName": "BROADWAY/EXCHANGE ALLEY",
+          "feedStopIds": ["404222"]
+        },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Rector St",
+          "feedStopIds": ["R26N", "R26S"]
+        }
+      ]
+    },
+    {
+      "id": "mta-bus-mta-subway-rectorst-4d0ab340e6b0",
+      "endpoints": [
+        {
+          "agencyId": "mta-bus",
+          "stationName": "hugh carey tunnel/west st.non-public",
+          "feedStopIds": ["803221"]
+        },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Rector St",
+          "feedStopIds": ["139N", "139S"]
+        }
+      ]
+    },
+    {
+      "id": "mta-bus-mta-subway-wallst-d4588b77dad3",
+      "endpoints": [
+        {
+          "agencyId": "mta-bus",
+          "stationName": "WATER ST / PINE ST",
+          "feedStopIds": ["405220", "405318"]
+        },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Wall St",
+          "feedStopIds": ["230N", "230S"]
+        }
+      ]
+    },
+    {
+      "id": "mta-bus-ny-waterway-brookfieldplace",
+      "endpoints": [
+        {
+          "agencyId": "mta-bus",
+          "stationName": "VESEY ST/NORTH END AV",
+          "feedStopIds": ["403878", "405054", "803094"]
+        },
+        {
+          "agencyId": "ny-waterway",
+          "stationName": "Brookfield Place",
+          "stationId": "brookfield-place"
+        }
+      ]
     }
   ],
   "exclusions": [],

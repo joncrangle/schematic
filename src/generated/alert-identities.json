@@ -1245,6 +1245,17 @@
         "bytes": 3978
       }
     },
+    "downtown-connection": {
+      "sourceHash": "68deffacbd86191a9f27048d83b94598c7375126a3fafaa8c71a79b29c4c879b",
+      "generation": "e09bab60548c6f5782bf1ea0f76ec7be023a84965609d57bf6e6d3db95eaddc8",
+      "trips": {
+        "0": {
+          "hash": "3d8d590b5481803a627e4a5afee9532aa59c7900b3670fc7a5bdebe6aecb14e4",
+          "bytes": 92
+        }
+      },
+      "tripBuckets": 1
+    },
     "drt": {
       "sourceHash": "b912a4b60c1f745dc469833ba32fc1c885da34643ca7125d460feb82c20453ed",
       "generation": "f20e67f4731d231a98b612226879c1964f5a830b704e612a02a46ac62596b666",
