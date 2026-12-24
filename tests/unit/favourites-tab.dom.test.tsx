@@ -105,6 +105,33 @@ describe("FavouritesTab Management Component", () => {
     ).toBeDefined();
   });
 
+  it("shows a saved route by its short name, not the ID it was saved under", async () => {
+    fetchRoutesMetadata.mockResolvedValue([
+      { id: "16413", shortName: "A", longName: "", routeType: "bus" },
+    ]);
+    function TestWrapper() {
+      const { toggleFavouriteSurfaceRoute } = useUserPreferences();
+
+      return (
+        <div>
+          <button type="button" onClick={() => toggleFavouriteSurfaceRoute("sample", "16413")}>
+            Add route
+          </button>
+          <FavouritesTab />
+        </div>
+      );
+    }
+    fetchAllRoutesCatalog.mockResolvedValue([
+      { id: "16413", shortName: "A", longName: "", routeType: "bus" },
+    ]);
+
+    renderWithProviders(() => <TestWrapper />);
+    await fireEvent.click(screen.getByText("Add route"));
+
+    expect(await screen.findByLabelText("Remove Route A from favourites")).toBeDefined();
+    expect(screen.queryByText("16413")).toBeNull();
+  });
+
   it("renders a genuine error state when the route catalog rejects — never the empty message", async () => {
     fetchAllRoutesCatalog.mockRejectedValue(new Error("catalog down"));
 

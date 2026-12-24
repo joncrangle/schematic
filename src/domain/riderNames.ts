@@ -32,19 +32,21 @@ export function isRiderLineId(lineId: string, naming?: RouteNaming, lineName?: s
 
 /**
  * A station badge's name. Boards can hold a route under the feed's own ID, so the
- * seeded short name stands in for an ID riders don't use.
+ * seeded short name stands in for an ID riders don't use. A drawn line takes the
+ * map's badge instead, unless that is another route's ID.
  */
 export function stationBadgeName(
   lineId: string,
   naming?: RouteNaming,
   seeded?: SeededShortName,
-  lineName?: string,
+  line?: { readonly name: string; readonly badge?: string },
 ): string {
-  if (isRiderLineId(lineId, naming, lineName)) return naming?.routeShortNames?.[lineId] ?? lineId;
+  if (isRiderLineId(lineId, naming, line?.name)) return naming?.routeShortNames?.[lineId] ?? lineId;
   const published = seeded?.(lineId);
   // `1` stays `1` where the feed pads it to `001`.
   const unpadded = (name: string) => name.replace(/^0+(?=\d)/, "");
-  return published && unpadded(published) !== unpadded(lineId) ? published : lineId;
+  if (!published || unpadded(published) === unpadded(lineId)) return lineId;
+  return line?.badge && !seeded?.(line.badge) ? line.badge : published;
 }
 
 /** The canonical route behind a feed route ID, or the ID itself when nothing maps it. */
