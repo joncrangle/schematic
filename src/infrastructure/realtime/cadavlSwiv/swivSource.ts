@@ -232,6 +232,26 @@ async function assertFleetMoving(
   if (now - mark.since >= FROZEN_FLEET_MS) throw new Error("SWIV vehicle positions are frozen");
 }
 
+/**
+ * The requested stops in reading order: each route's nearest, then each route's
+ * next. A cap taken route by route leaves the later routes with no board read.
+ */
+function boardOrder(
+  requested: ReadonlySet<string>,
+  stopIdsByRoute: ReadonlyMap<string, ReadonlySet<string>> | undefined,
+): string[] {
+  const routes = [...(stopIdsByRoute?.values() ?? [])].map((ids) => [...ids]);
+  const deepest = Math.max(0, ...routes.map((ids) => ids.length));
+  const ordered = new Set<string>();
+  for (let rank = 0; rank < deepest; rank++) {
+    for (const ids of routes) {
+      const stopId = ids[rank];
+      if (stopId !== undefined && requested.has(stopId)) ordered.add(stopId);
+    }
+  }
+  return [...new Set([...ordered, ...requested])];
+}
+
 export async function fetchSwivArrivals(
   feed: Feed,
   options: VendorOptions & RealtimeFetchOptions,
@@ -241,7 +261,9 @@ export async function fetchSwivArrivals(
     new Set([...(options.stopIdsByRoute?.values() ?? [])].flatMap((ids) => [...ids]));
   // Without a stop allowlist there is no board to read; never sweep the network.
   if (!requested.size) return { arrivals: [], partial: false };
-  const wanted = [...requested].filter((stopId) => feed.stopMap[stopId] !== undefined);
+  const wanted = boardOrder(requested, options.stopIdsByRoute).filter(
+    (stopId) => feed.stopMap[stopId] !== undefined,
+  );
   const budget = Math.max(
     0,
     Math.min(MAX_BOARD_REQUESTS, Math.floor(options.maxSubrequests ?? MAX_BOARD_REQUESTS)),

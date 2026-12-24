@@ -102,6 +102,25 @@ describe("SWIV fetches", () => {
     });
   });
 
+  it("reads every route's nearest stop before any route's second when the budget is short", async () => {
+    const { fetch, urls } = serve(() => json(board([row(at(14, 12))])));
+    const result = await fetchSwivArrivals(
+      { ...feed, url: "https://swiv-short-budget.example.test/restWS" },
+      {
+        fetch,
+        now: () => now,
+        maxSubrequests: 2,
+        stopIds: new Set(["stop-a", "stop-b", "stop-c"]),
+        stopIdsByRoute: new Map([
+          ["R1", new Set(["stop-a", "stop-b"])],
+          ["R2", new Set(["stop-c"])],
+        ]),
+      },
+    );
+    expect(result.partial).toBe(true);
+    expect(urls.map((url) => url.split("/").at(-1))).toEqual(["101", "103"]);
+  });
+
   it("marks the read partial when every stop has no seeded board", async () => {
     const stopIds = ["stop-new"];
 
