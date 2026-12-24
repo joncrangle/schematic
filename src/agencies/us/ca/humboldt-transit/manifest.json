@@ -146,6 +146,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day 12/25/2026 12/25/2027 No Service No Service",
+        "url": "https://hta.org/how-to-ride/holidays"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year's Day 01/01/2026 01/01/2027 No Service No Service",
+        "url": "https://hta.org/how-to-ride/holidays"
+      }
+    ],
     "lineIds": ["NSE299", "A Gold", "E Red", "NSE101", "SHI", "RTS"],
     "rules": [
       {

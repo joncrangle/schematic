@@ -93,6 +93,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Friday, December 25th (Christmas Day): all services will be CLOSED for the day",
+        "url": "https://www.apexnc.org/CivicAlerts.aspx?AID=1286"
+      }
+    ],
     "lineIds": ["GA1"],
     "routeNames": {
       "GA1": ["GoApex Route 1"]

@@ -82,6 +82,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "No Service: Christmas Day New Year’s Day",
+        "url": "https://etaelpaso.gov/holiday-closure/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "No Service: Christmas Day New Year’s Day",
+        "url": "https://etaelpaso.gov/holiday-closure/"
+      }
+    ],
     "lineIds": ["10", "20", "31", "32", "40", "50"],
     "routeLineMap": {
       "12929": "10",

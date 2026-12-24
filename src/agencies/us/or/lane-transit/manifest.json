@@ -293,6 +293,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day Bus Services: No Service",
+        "url": "https://www.ltd.org/riders-guide/customer-service/"
+      }
+    ],
     "lineIds": ["103", "11", "12", "24", "28", "36", "41", "66"],
     "routeLineMap": {
       "67": "66"

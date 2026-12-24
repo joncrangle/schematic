@@ -100,6 +100,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Holidays when CityBus and Santa Rosa Paratransit do not operate: New Year’s Day (January 1) Easter Sunday (Changes annually) Memorial Day (Last Monday of May) Independence Day (July 4) Labor Day (First Monday in September) Thanksgiving Day (Fourth Thursday in November) Christmas Day (December 25)",
+        "url": "https://srcitybus.org/holidays/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Holidays when CityBus and Santa Rosa Paratransit do not operate: New Year’s Day (January 1) Easter Sunday (Changes annually) Memorial Day (Last Monday of May) Independence Day (July 4) Labor Day (First Monday in September) Thanksgiving Day (Fourth Thursday in November) Christmas Day (December 25)",
+        "url": "https://srcitybus.org/holidays/"
+      }
+    ],
     "lineIds": ["1", "2", "2B", "3", "4", "4B", "5", "6", "8", "9", "10", "12", "15", "16", "18"]
   }
 }

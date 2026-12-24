@@ -102,6 +102,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "TRAX/ParaTRAX are closed and no services are provided on the following holidays: New Year’s Day, 4th of July, Thanksgiving, and Christmas Day.",
+        "url": "https://taketrax.com/wp-content/uploads/2026/06/trax-riders-guide.pdf"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "TRAX/ParaTRAX are closed and no services are provided on the following holidays: New Year’s Day, 4th of July, Thanksgiving, and Christmas Day.",
+        "url": "https://taketrax.com/wp-content/uploads/2026/06/trax-riders-guide.pdf"
+      }
+    ],
     "lineIds": ["144", "145", "140", "76904", "143", "139", "74218", "12874", "1292"]
   }
 }
