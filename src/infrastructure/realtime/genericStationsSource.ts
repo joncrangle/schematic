@@ -1398,6 +1398,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     const cacheKey = `${station.id}:${[...feeds, ...tmix].map((feed) => feed.url).join("|")}`;
     let cache = stationDepartureCaches.get(cacheKey);
     if (!cache) {
+      const ownReads = new Set<string>();
       cache = createSwrFeedCache<StationArrivalsState>({
         label: `${opts.agencyId} station departures ${station.id}`,
         ttlMs: STATION_FEED_CACHE_TTL_MS,
@@ -1571,18 +1572,22 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                   calls: JSON.stringify([...refreshed.byStop]),
                   readAt: Date.now(),
                 }).catch(() => undefined);
-              // A new isolate has no board of its own, and another's may be newer than this one's.
-              else
-                previous =
-                  (await readEdgeCachedArrivals(
-                    opts.agencyId,
-                    batched,
-                    stopIds,
-                    STATION_LAST_GOOD_TTL_MS,
-                  ).catch(() => undefined)) ?? previous;
+              else {
+                // The edge copy can be older than this isolate's own read of a stop, even an empty
+                // one, so it only stands in at stops never read here.
+                const shared = await readEdgeCachedArrivals(
+                  opts.agencyId,
+                  batched,
+                  stopIds,
+                  STATION_LAST_GOOD_TTL_MS,
+                ).catch(() => undefined);
+                const unseen = [...(shared ?? [])].filter(([stopId]) => !ownReads.has(stopId));
+                previous = new Map([...previous, ...unseen]);
+              }
             }
           }
           const { readStopIds } = refreshed;
+          for (const stopId of readStopIds ?? []) ownReads.add(stopId);
           if (readStopIds)
             previous = new Map([...previous].filter(([stopId]) => !readStopIds.has(stopId)));
           return {
