@@ -109,13 +109,13 @@
     {
       "type": "web",
       "url": "https://mountainrides.org/",
+      "format": "html",
       "parser": "notice-blocks",
       "noticeBlocks": {
         "block": ".awb-marquee-left",
         "title": ".awb-marquee-content",
         "body": ".awb-marquee-content",
-        "wholePage": true,
-        "pageMarker": ".fusion-tb-header"
+        "wholePage": true
       },
       "coverage": "partial",
       "partialOnFailure": true,
