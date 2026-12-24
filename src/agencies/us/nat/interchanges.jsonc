@@ -1557,31 +1557,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-bostonsouth",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Boston South Station",
-        "stationId": "boston"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Boston",
-        "stationId": "boston"
-      }
-    ],
-    "badgeOffsets": {
-      "flixbus-us": {
-        "dx": -63.2,
-        "dy": -28
-      },
-      "amtrak": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
-  },
-  {
     "id": "amtrak-flixbus-us-carbondale",
     "endpoints": [
       {
@@ -1973,25 +1948,6 @@
         "stationName": "Fort Worth Downtown",
         "feedStopIds": [
           "6b7c6c28-7b65-43bf-8fe1-ae6c7e87ec62"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-framinghamamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Framingham Amtrak",
-        "feedStopIds": [
-          "FRA"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Framingham (Framingham Intermodal)",
-        "feedStopIds": [
-          "ba3eeb98-f7c2-4f64-8187-96e0386524e1"
         ]
       }
     ]
@@ -2617,6 +2573,130 @@
       "vre": {
         "dx": 0,
         "dy": -36
+      }
+    }
+  },
+  {
+    "id": "amtrak-flixbus-us-mbta-bostonsouth",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Boston South Station",
+        "stationId": "boston"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Boston",
+        "stationId": "boston"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "South Station",
+        "stationId": "south-station",
+        "feedStopIds": [
+          "70079",
+          "70080",
+          "74611",
+          "74617",
+          "84611",
+          "NEC-2287",
+          "NEC-2287-B",
+          "NEC-2287-B36",
+          "NEC-2287-B37"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mbta": {
+        "dx": 71,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "flixbus-us": {
+        "dx": -63,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "amtrak": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "amtrak-flixbus-us-mbta-framinghamamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Framingham Amtrak",
+        "feedStopIds": [
+          "FRA"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Framingham (Framingham Intermodal)",
+        "feedStopIds": [
+          "ba3eeb98-f7c2-4f64-8187-96e0386524e1"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Framingham",
+        "stationId": "framingham"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-mbta-pvta-worcester-wrta-worcesterunion",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Worcester Union Station",
+        "feedStopIds": [
+          "WOR"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Worcester Union Station",
+        "feedStopIds": [
+          "f0220601-d819-4965-bc21-68d2b0141312"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Worcester",
+        "stationId": "worcester"
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "Union Station Garage - Worcester",
+        "feedStopIds": [
+          "7912"
+        ]
+      },
+      {
+        "agencyId": "worcester-wrta",
+        "stationName": "Central Hub",
+        "stationId": "central-hub",
+        "feedStopIds": [
+          "0_272",
+          "0_298",
+          "0_3130",
+          "0_3530",
+          "0_919"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "worcester-wrta": {
+        "dx": -59.5,
+        "dy": -28
+      },
+      "mbta": {
+        "dx": 28,
+        "dy": 28
       }
     }
   },
@@ -3340,44 +3420,6 @@
           "5116",
           "5117",
           "6411"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-pvta-worcester-wrta-worcesterunion",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Worcester Union Station",
-        "feedStopIds": [
-          "WOR"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Worcester Union Station",
-        "feedStopIds": [
-          "f0220601-d819-4965-bc21-68d2b0141312"
-        ]
-      },
-      {
-        "agencyId": "pvta",
-        "stationName": "Union Station Garage - Worcester",
-        "feedStopIds": [
-          "7912"
-        ]
-      },
-      {
-        "agencyId": "worcester-wrta",
-        "stationName": "Central Hub",
-        "stationId": "central-hub",
-        "feedStopIds": [
-          "0_272",
-          "0_298",
-          "0_3130",
-          "0_3530",
-          "0_919"
         ]
       }
     ]
@@ -5303,6 +5345,168 @@
     ]
   },
   {
+    "id": "amtrak-mbta-boston-a554437fff7b",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Boston",
+        "feedStopIds": [
+          "BBY"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Back Bay",
+        "stationId": "back-bay",
+        "feedStopIds": [
+          "23391",
+          "70014",
+          "70015",
+          "NEC-2276",
+          "NEC-2276-01",
+          "NEC-2276-02",
+          "NEC-2276-03",
+          "NEC-2276-B",
+          "WML-0012-05",
+          "WML-0012-07"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-mbta-boston-f9f56918e211",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Boston",
+        "feedStopIds": [
+          "BON"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "North Station",
+        "stationId": "north-station",
+        "feedStopIds": [
+          "70026",
+          "70027",
+          "70205",
+          "70206",
+          "BNT-0000",
+          "BNT-0000-B1",
+          "BNT-0000-B2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-mbta-haverhill",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Haverhill Amtrak",
+        "feedStopIds": [
+          "HHL"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Haverhill",
+        "stationId": "haverhill"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-mbta-ripta-providence",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Providence",
+        "stationId": "providence"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Providence",
+        "stationId": "providence"
+      },
+      {
+        "agencyId": "ripta",
+        "stationName": "Providence Station",
+        "stationId": "providence-station",
+        "feedStopIds": [
+          "16775",
+          "16900",
+          "16940",
+          "17040",
+          "17265",
+          "17266",
+          "17270",
+          "17280",
+          "17400",
+          "17460",
+          "17490",
+          "17560",
+          "30",
+          "51165",
+          "72010",
+          "72015",
+          "72020",
+          "73110"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "ripta": {
+        "dx": -99.85,
+        "dy": 28
+      },
+      "amtrak": {
+        "dx": 57,
+        "dy": 36,
+        "layout": "vertical"
+      },
+      "mbta": {
+        "dx": 61,
+        "dy": -28,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "amtrak-mbta-route128amtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Route 128 Amtrak Station",
+        "feedStopIds": [
+          "RTE"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Route 128",
+        "stationId": "route-128"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-mbta-woburnamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Woburn Amtrak Station",
+        "feedStopIds": [
+          "WOB"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Anderson/Woburn",
+        "stationId": "anderson-woburn"
+      }
+    ]
+  },
+  {
     "id": "amtrak-metro-north-newhavenunion",
     "endpoints": [
       {
@@ -5852,51 +6056,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "amtrak-ripta-providence",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Providence",
-        "stationId": "providence"
-      },
-      {
-        "agencyId": "ripta",
-        "stationName": "Providence Station",
-        "stationId": "providence-station",
-        "feedStopIds": [
-          "16775",
-          "16900",
-          "16940",
-          "17040",
-          "17265",
-          "17266",
-          "17270",
-          "17280",
-          "17400",
-          "17460",
-          "17490",
-          "17560",
-          "30",
-          "51165",
-          "72010",
-          "72015",
-          "72020",
-          "73110"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "ripta": {
-        "dx": -63.2,
-        "dy": 28
-      },
-      "amtrak": {
-        "dx": 57.35,
-        "dy": 28
-      }
-    }
   },
   {
     "id": "amtrak-ripta-westerlyamtrak",
@@ -8349,6 +8508,76 @@
         "dy": 0
       }
     }
+  },
+  {
+    "id": "flixbus-us-mbta-alewife",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Cambridge (MA)",
+        "feedStopIds": [
+          "9b6c1714-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Alewife",
+        "stationId": "alewife"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-mbta-ayer",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ayer MA",
+        "feedStopIds": [
+          "d6831e42-8bcf-45b4-8631-dd92177f90dd"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Ayer",
+        "stationId": "ayer"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-mbta-coolidge-corner-bus",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Brookline",
+        "feedStopIds": [
+          "9b6c1745-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Harvard St @ Beacon St",
+        "feedStopIds": [
+          "1308"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-mbta-fitchburg",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Fitchburg MA",
+        "feedStopIds": [
+          "ac0eec03-6c53-491e-9527-c5a688cff604"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Fitchburg",
+        "stationId": "fitchburg"
+      }
+    ]
   },
   {
     "id": "flixbus-us-merced-the-bus-mercedtranspo",
