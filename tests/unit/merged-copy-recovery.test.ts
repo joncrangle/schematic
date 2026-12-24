@@ -219,15 +219,18 @@ describe("an all-clear beside a merged notice with a severe copy", () => {
     expect(released).toHaveLength(1);
   });
 
-  it("keeps severe copies off the snapshot wire", () => {
+  it("keeps severe copies and closed days off the snapshot wire", () => {
     const snapshot = snapshotOf(hiddenRoute, START);
+    const { severeCopies, ...alert } = snapshot.alerts[0]!;
+    const closed = { ...snapshot, alerts: [{ ...alert, closedDay: "2026-12-25" }] };
 
-    expect(snapshot.alerts[0]?.severeCopies).toHaveLength(2);
-    expect(() =>
-      Schema.decodeUnknownSync(PreviousSnapshotSchema)(
-        JSON.parse(JSON.stringify(toWireSnapshot(snapshot))),
-      ),
-    ).not.toThrow();
+    expect(severeCopies).toHaveLength(2);
+    for (const sent of [snapshot, closed])
+      expect(() =>
+        Schema.decodeUnknownSync(PreviousSnapshotSchema)(
+          JSON.parse(JSON.stringify(toWireSnapshot(sent))),
+        ),
+      ).not.toThrow();
   });
 
   it.each([["an equipment copy", equipmentCopy, "All service suspended"]])(

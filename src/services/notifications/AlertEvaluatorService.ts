@@ -241,6 +241,8 @@ export interface EvaluationOptions {
   readonly closedDayToday?: string;
   /** Closures the manifest records whose day is over, which any read may clear. */
   readonly endedClosures?: readonly NonNullable<AgencyAlert["incidentIdentity"]>[];
+  /** The agency's date, which times the all-clear of a closed day its notices state. */
+  readonly localDate?: string;
   /** The days each route runs, given where the agency's timetable is published. */
   readonly routeDays?: ScheduledStopLookup["routeDays"];
   /** Wall-clock time after which this run no longer owns evaluation and starts nothing. */
@@ -1199,14 +1201,27 @@ function withListedAlertIds<
   // Listed copies matter most. A list left full holds on any ongoing notice.
   if (merged.length > MERGED_ALERT_ID_LIMIT) {
     merged = [
-      ...merged.filter((id) => listed.has(id)),
-      ...merged.filter((id) => !listed.has(id)),
+      ...merged.filter((id) => isClosedDayMark(id) || listed.has(id)),
+      ...merged.filter((id) => !isClosedDayMark(id) && !listed.has(id)),
     ].slice(0, MERGED_ALERT_ID_LIMIT);
     const current = new Set(delivery.mergedAlertIds);
     if (merged.length === current.size && merged.every((id) => current.has(id))) return delivery;
   }
   return { ...delivery, mergedAlertIds: merged };
 }
+
+/** Kept among a row's merged IDs: the closed day its notice stated, for its all-clear to name. */
+const CLOSED_DAY_MARK = "closed-day:";
+const isClosedDayMark = (id: string) => id.startsWith(CLOSED_DAY_MARK);
+const markedClosedDay = ({ mergedAlertIds }: AlertDeliveryRecord) =>
+  mergedAlertIds?.find(isClosedDayMark)?.slice(CLOSED_DAY_MARK.length);
+const withClosedDayMark = (
+  row: AlertDeliveryClaimOutcome,
+  closedDay: string | undefined,
+): AlertDeliveryClaimOutcome =>
+  closedDay
+    ? { ...row, mergedAlertIds: [`${CLOSED_DAY_MARK}${closedDay}`, ...(row.mergedAlertIds ?? [])] }
+    : row;
 
 const hasFullIdList = ({ mergedAlertIds }: AlertDeliveryRecord) =>
   (mergedAlertIds?.length ?? 0) >= MERGED_ALERT_ID_LIMIT;
@@ -1230,6 +1245,7 @@ function trackMergedIds(
   const nextMarks: Record<string, number> = {};
   let isChanged = false;
   const kept = ids.filter((id) => {
+    if (isClosedDayMark(id)) return true;
     const marked = marks[id];
     if (listed.has(id)) {
       isChanged ||= marked !== undefined;
@@ -2942,7 +2958,7 @@ export function createLiveAlertEvaluatorService(
                                 seenIncidentKeys.add(incidentKey);
                                 acceptedIncidentKeys.add(incidentKey);
                                 acceptedAlertIds.add(rowId);
-                                const sent: AlertDeliveryClaimOutcome = {
+                                const row: AlertDeliveryClaimOutcome = {
                                   id: `del_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`,
                                   agencyId: snapshot.agencyId,
                                   alertId: rowId,
@@ -2955,6 +2971,7 @@ export function createLiveAlertEvaluatorService(
                                   deliveredAt: now,
                                   lapsedSince,
                                 };
+                                const sent = withClosedDayMark(row, alert?.closedDay);
                                 // Every copy listed now, even when the text names none.
                                 const closedDate = closedDays.dateOf(sent);
                                 const delivery = closedDate
@@ -3064,18 +3081,21 @@ export function createLiveAlertEvaluatorService(
                   if (closure) {
                     answeredByClosure.push({
                       closureKey: incidentKeyForAlert(snapshot.agencyId, closure),
-                      row: {
-                        id: `del_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`,
-                        agencyId: snapshot.agencyId,
-                        alertId: `${alert.raisedFrom ? RAISED_ROW_PREFIX : ""}${alert.id}`,
-                        incidentKey,
-                        subscriptionId: sub.id,
-                        locale: subscriptionLocale,
-                        lineId: match.lineId,
-                        routeId: match.routeId,
-                        status: "active_sent",
-                        deliveredAt: now,
-                      },
+                      row: withClosedDayMark(
+                        {
+                          id: `del_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`,
+                          agencyId: snapshot.agencyId,
+                          alertId: `${alert.raisedFrom ? RAISED_ROW_PREFIX : ""}${alert.id}`,
+                          incidentKey,
+                          subscriptionId: sub.id,
+                          locale: subscriptionLocale,
+                          lineId: match.lineId,
+                          routeId: match.routeId,
+                          status: "active_sent",
+                          deliveredAt: now,
+                        },
+                        closure.closedDay,
+                      ),
                     });
                     continue;
                   }
@@ -3205,16 +3225,23 @@ export function createLiveAlertEvaluatorService(
                             : 0;
                   const activeDeliveries = clearableDeliveries
                     .filter((d) => d.status === "active_sent")
-                    .sort((a, b) => rank(a) - rank(b));
+                    .sort(
+                      (a, b) =>
+                        rank(a) - rank(b) ||
+                        // A closed day speaks for whatever else ends with it on its target.
+                        Number(!markedClosedDay(a)) - Number(!markedClosedDay(b)),
+                    );
                   // A run of closed days is over with its last, whichever row speaks for it.
                   const closedDateFor = (target: string) =>
                     activeDeliveries
-                      .filter((row) => isEndedClosure(row) && deliveryTargetKey(row) === target)
-                      .map(
+                      .filter((row) => deliveryTargetKey(row) === target)
+                      .flatMap(
                         (row) =>
-                          closedDays.lastDateOf(row) ?? endedClosureDates.get(row.incidentKey)!,
+                          (isEndedClosure(row)
+                            ? (closedDays.lastDateOf(row) ?? endedClosureDates.get(row.incidentKey))
+                            : markedClosedDay(row)) ?? [],
                       )
-                      .reduce((latest, date) => (date > latest ? date : latest));
+                      .reduce((latest, date) => (date > latest ? date : latest), "");
                   // One all-clear per incident: id churn can leave several rows
                   // for the same content hash behind (one per upstream id).
                   const attemptedRecoveryIncidentKeys = new Set<string>();
@@ -3517,12 +3544,14 @@ export function createLiveAlertEvaluatorService(
                       continue;
                     }
                     let closureOver: string | undefined;
-                    if (isClosure) {
+                    if (isClosure || markedClosedDay(prevDelivery)) {
                       const closed = closedDateFor(target);
                       const days = yield* loadRouteDays;
                       const end = closureEnd(
                         closed,
-                        evaluationOptions.closedDayToday ?? dayAfter(closed),
+                        evaluationOptions.closedDayToday ??
+                          evaluationOptions.localDate ??
+                          dayAfter(closed),
                         typeof days === "string" ? days : runsOnFor(prevDelivery, sub, days),
                       );
                       if (end === "wait" || end === "drop") {
