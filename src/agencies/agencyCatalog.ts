@@ -692,6 +692,8 @@ import vermontTranslinesManifestRaw from "./us/vt/vermont-translines/manifest.js
 import vermontTranslinesSchematicRaw from "./us/vt/vermont-translines/schematic.json";
 import triValleyTransitManifestRaw from "./us/vt/tri-valley-transit/manifest.json";
 import triValleyTransitSchematicRaw from "./us/vt/tri-valley-transit/schematic.json";
+import nashuaTransitSystemManifestRaw from "./us/nh/nashua-transit-system/manifest.json";
+import nashuaTransitSystemSchematicRaw from "./us/nh/nashua-transit-system/schematic.json";
 import riverValleyTransitManifestRaw from "./us/ct/river-valley-transit/manifest.json";
 import riverValleyTransitSchematicRaw from "./us/ct/river-valley-transit/schematic.json";
 import greenMountainManifestRaw from "./us/vt/green-mountain-transit/manifest.json";
@@ -1376,6 +1378,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(sunLineManifestRaw, sunLineSchematicRaw),
   lazyDefinition(vermontTranslinesManifestRaw, vermontTranslinesSchematicRaw),
   lazyDefinition(triValleyTransitManifestRaw, triValleyTransitSchematicRaw),
+  lazyDefinition(nashuaTransitSystemManifestRaw, nashuaTransitSystemSchematicRaw),
   lazyDefinition(riverValleyTransitManifestRaw, riverValleyTransitSchematicRaw),
   lazyDefinition(greenMountainManifestRaw, greenMountainSchematicRaw),
   lazyDefinition(sonomaCountyTransitManifestRaw, sonomaCountyTransitSchematicRaw),
