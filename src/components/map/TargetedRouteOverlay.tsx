@@ -426,7 +426,7 @@ export function TargetedRouteOverlay(props: TargetedRouteOverlayProps) {
             <title>
               {i18n.t("Transfer to {{lines}} at {{station}}", {
                 lines: i18n.t(station.lines.length > 1 ? "Lines {{lines}}" : "Line {{lines}}", {
-                  lines: station.lines.join(", "),
+                  lines: station.lineNames.join(", "),
                 }),
                 station: station.name,
               })}
