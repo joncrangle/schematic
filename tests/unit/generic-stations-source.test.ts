@@ -1537,11 +1537,12 @@ describe("a metro terminal whose bulk feed lists only arriving trains", () => {
     routeType: "subway" | "rail",
     board: string,
     calls: Uint8Array[],
+    turnaroundLineIds?: [string],
   ) => {
     const requests: string[] = [];
     const provider = createAgencyProvider({
       manifest: makeTestManifest({
-        stationService: { routeType },
+        stationService: { routeType, turnaroundLineIds },
         realtime: {
           feeds: [
             {
@@ -1608,8 +1609,15 @@ describe("a metro terminal whose bulk feed lists only arriving trains", () => {
     ["turns arriving metro trains around", "subway", arriving, [["Eastbound", 3, 8]]],
     ["keeps a listed departure alone", "subway", [...arriving, call("out", 5, 1)], [["", 5]]],
     ["claims no departure for a commuter train", "rail", arriving, []],
-  ] as const)("%s when the board is empty", async (name, routeType, calls, expected) => {
-    const { rows } = await read(name.replaceAll(" ", "-"), routeType, "", [...calls]);
+    ["turns a declared light rail line around", "rail", arriving, [["→ South End", 3, 8]], ["1"]],
+  ] as const)("%s when the board is empty", async (name, routeType, calls, expected, lines?) => {
+    const { rows } = await read(
+      name.replaceAll(" ", "-"),
+      routeType,
+      "",
+      [...calls],
+      lines && [...lines],
+    );
     expect(rows).toEqual(expected);
   });
 });

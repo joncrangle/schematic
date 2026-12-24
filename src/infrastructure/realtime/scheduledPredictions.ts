@@ -43,6 +43,11 @@ export interface PredictionIdentityOptions {
   readonly dropUndelayedTrips?: true;
   /** Trips kept while still at their first stop: every one, or those whose update names a vehicle. */
   readonly unstartedTripIds?: ReadonlySet<string> | "all";
+  readonly undelayedOrigins?: UndelayedOrigins;
+}
+interface UndelayedOrigins {
+  readonly stopIds: readonly string[];
+  readonly withinMinutes: number;
 }
 /** Producers round an echoed timetable time, so exact equality would miss some. */
 const SCHEDULE_ECHO_TOLERANCE_MS = 30_000;
@@ -212,13 +217,29 @@ function compareWithTimetable(
   if (scheduledTime === undefined) return "unknown";
   return repeatsTime(event.predictedTime!, scheduledTime, options) ? "repeats" : "moved";
 }
+/** A trip waiting at a declared terminal has no delay to state until it leaves. */
+function startsSoon(
+  stops: readonly ReturnType<typeof readLiveStopUpdate>[],
+  { undelayedOrigins, readAt }: PredictionIdentityOptions,
+): boolean {
+  const [origin] = stops;
+  // A lone call is the end of a trip, not its start.
+  if (!undelayedOrigins || readAt === undefined || !origin?.stopId || stops.length < 2)
+    return false;
+  const leaves = absoluteEvent(origin)?.predictedTime;
+  return (
+    leaves !== undefined &&
+    leaves <= readAt + undelayedOrigins.withinMinutes * 60_000 &&
+    undelayedOrigins.stopIds.includes(origin.stopId)
+  );
+}
 /** Judged over the whole update, so no board loses a call of a kept trip and skips the next bus. */
 export function isScheduleOnlyTrip(
   stops: readonly ReturnType<typeof readLiveStopUpdate>[],
   trip: ReturnType<typeof decodeTripDescriptor>,
   options: PredictionIdentityOptions,
 ): boolean {
-  if (options.dropUndelayedTrips) return !stops.some(statesDelay);
+  if (options.dropUndelayedTrips) return !stops.some(statesDelay) && !startsSoon(stops, options);
   if (options.trackedTripIds === undefined) return false;
   if (
     stops.some((stop) => statesLiveEvidence(stop, options)) ||
@@ -463,7 +484,7 @@ export function prepareScheduledPredictions(
         ? options.getScheduledStopTimes?.coversServiceDate
         : undefined,
       ...(options.scheduleOnlyPredictions === "drop-undelayed-trips"
-        ? { dropUndelayedTrips: true as const }
+        ? { dropUndelayedTrips: true as const, undelayedOrigins: options.undelayedOrigins }
         : {}),
       ...(options.scheduleOnlyPredictions === "drop-untracked"
         ? { dropUntrackedCalls: true as const }

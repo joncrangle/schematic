@@ -179,6 +179,7 @@ interface Scenario {
   readonly optIn?: boolean;
   readonly mode?: "drop" | "drop-untracked" | "drop-undelayed-trips";
   readonly unstartedTrips?: "named-vehicle" | "all";
+  readonly undelayedOrigins?: { readonly stopIds: [string]; readonly withinMinutes: number };
   readonly dropOutsideScheduleDates?: true;
   readonly scheduleEchoLateSeconds?: number;
   readonly vehicles?: "fresh" | "stale" | "unavailable" | "flaky";
@@ -207,6 +208,7 @@ function setup(scenario: Scenario) {
         : { scheduleOnlyPredictions: scenario.mode ?? ("drop" as const) }),
       ...(scenario.staticWithDelay ? { predictionTimeSource: "static-with-delay" as const } : {}),
       ...(scenario.unstartedTrips ? { unstartedTrips: scenario.unstartedTrips } : {}),
+      ...(scenario.undelayedOrigins ? { undelayedOrigins: scenario.undelayedOrigins } : {}),
       ...(scenario.dropOutsideScheduleDates ? { dropOutsideScheduleDates: true as const } : {}),
       ...(scenario.scheduleEchoLateSeconds
         ? { scheduleEchoLateSeconds: scenario.scheduleEchoLateSeconds }
@@ -491,6 +493,22 @@ describe.each(Object.entries(paths))("undelayed trips in %s", (_path, departures
     const result = await departures({ calls, mode: "drop-undelayed-trips", lookup: "absent" });
     expect(result.trips).toEqual(["early", "late", "moved", "near"]);
     expect(result.stale).toBe(false);
+  });
+
+  it.each([
+    { why: "about to leave a declared terminal", origin: STOP, withinMinutes: 16, kept: true },
+    { why: "leaving it later than declared", origin: STOP, withinMinutes: 15, kept: false },
+    { why: "first listed anywhere else", origin: "elsewhere", withinMinutes: 16, kept: false },
+  ])("judges a trip $why", async ({ origin, withinMinutes, kept }) => {
+    const { trips } = await departures({
+      calls,
+      mode: "drop-undelayed-trips",
+      undelayedOrigins: { stopIds: [origin], withinMinutes },
+      lookup: "absent",
+    });
+    expect(trips.includes("unlisted")).toBe(kept);
+    // "echo" lists one call, so it ends here.
+    expect(trips).not.toContain("echo");
   });
 });
 

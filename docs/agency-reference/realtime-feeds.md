@@ -309,6 +309,15 @@ appear, and an empty one says "No live predictions available" instead of "No
 active departures". To check, compare delay-free times across reads and against
 trips that have not started.
 
+A train waiting at its first station has no delay to state, so the rule empties
+every terminal. Where sampled trips do go on to run, `undelayedOrigins` lists
+the platforms trips start from and a horizon in `withinMinutes`: a trip whose
+first listed call is at one of them within that time stays, with all its calls.
+Follow each trip from the terminal until it states a delay or passes later stops
+before declaring it. At five BART terminals on
+2026-12-23, all 77 zero-delay trips seen 20 to 30 minutes ahead whose outcome
+showed later stated a delay.
+
 RTD Denver sometimes stops refreshing a light rail fix mid-trip, so after five
 minutes Core drops that trip too, unless it shows live evidence of its own. In
 samples from 10:36 to 11:53 UTC on 2026-11-30, 10 of 30 observations of started
