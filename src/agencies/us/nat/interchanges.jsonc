@@ -224,6 +224,64 @@
     ]
   },
   {
+    "id": "amtrak-broward-county-transit-tri-rail-deerfieldbeachamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Deerfield Beach Amtrak Station",
+        "feedStopIds": [
+          "DFB"
+        ]
+      },
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Hillsboro Boulevard/Southwest 12th Avenue",
+        "feedStopIds": [
+          "2283",
+          "2306",
+          "4129"
+        ]
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Deerfield Beach",
+        "stationId": "deerfield-beach"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-broward-county-transit-tri-rail-hollywoodamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Hollywood Amtrak Station",
+        "feedStopIds": [
+          "HOL"
+        ]
+      },
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Hollywood Tri-Rail",
+        "stationId": "hollywood-tri-rail"
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Hollywood",
+        "stationId": "hollywood"
+      }
+    ],
+    "badgeOffsets": {
+      "broward-county-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "tri-rail": {
+        "dx": 49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "amtrak-burbank-bus-burbankamtrak",
     "endpoints": [
       {
@@ -3995,8 +4053,30 @@
         "agencyId": "tri-rail",
         "stationName": "Fort Lauderdale",
         "stationId": "fort-lauderdale"
+      },
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Fort Lauderdale Tri-Rail",
+        "stationId": "fort-lauderdale-tri-rail",
+        "feedStopIds": [
+          "3732",
+          "5321",
+          "5322",
+          "5323",
+          "5399"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "broward-county-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "tri-rail": {
+        "dx": 49.65,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-tri-rail-westpalmbeach",
@@ -6194,40 +6274,6 @@
           "373",
           "406"
         ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-tri-rail-deerfieldbeachamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Deerfield Beach Amtrak Station",
-        "feedStopIds": [
-          "DFB"
-        ]
-      },
-      {
-        "agencyId": "tri-rail",
-        "stationName": "Deerfield Beach",
-        "stationId": "deerfield-beach"
-      }
-    ]
-  },
-  {
-    "id": "amtrak-tri-rail-hollywoodamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Hollywood Amtrak Station",
-        "feedStopIds": [
-          "HOL"
-        ]
-      },
-      {
-        "agencyId": "tri-rail",
-        "stationName": "Hollywood",
-        "stationId": "hollywood"
       }
     ]
   },
@@ -9873,65 +9919,6 @@
         "agencyId": "transfort",
         "stationName": "Harmony Transfer Center",
         "stationId": "harmony-tc"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-tri-rail-goldenglades",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Miami Golden Glades",
-        "feedStopIds": [
-          "c4af8af3-217c-4519-a45e-a64b607e846b"
-        ]
-      },
-      {
-        "agencyId": "tri-rail",
-        "stationName": "Golden Glades",
-        "stationId": "golden-glades"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-tri-rail-miami",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Miami",
-        "stationId": "miami"
-      },
-      {
-        "agencyId": "tri-rail",
-        "stationName": "Miami Airport",
-        "stationId": "miami-airport"
-      }
-    ],
-    "badgeOffsets": {
-      "flixbus-us": {
-        "dx": 0,
-        "dy": 36
-      },
-      "tri-rail": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
-  },
-  {
-    "id": "flixbus-us-tri-rail-sheridanstreet",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Hollywood Sheridan Trirail Station",
-        "feedStopIds": [
-          "2fa5ee0c-2d3f-4adb-9d53-266dc7d3b471"
-        ]
-      },
-      {
-        "agencyId": "tri-rail",
-        "stationName": "Sheridan Street",
-        "stationId": "sheridan-street"
       }
     ]
   },
