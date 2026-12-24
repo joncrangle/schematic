@@ -55,3 +55,4 @@ export {
 } from "./options";
 export { COLLAPSED_TRACKING_MAX_AGE_MS, deriveApproachingVehicleEtas } from "./eta";
 export { getDirectionCompassMeta } from "./compassMeta";
+export { isCircuitPattern } from "./loop";

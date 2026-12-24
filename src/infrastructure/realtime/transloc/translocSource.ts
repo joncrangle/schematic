@@ -155,6 +155,7 @@ export async function fetchTranslocArrivals(
       directionId: 0,
       directionInferred: true,
       runsWholeLine: true,
+      endsWithRoute: true,
       stopSequence: 0,
       predictedTime,
       delaySeconds: 0,

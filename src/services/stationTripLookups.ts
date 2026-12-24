@@ -3,6 +3,8 @@ import {
   blockTripKey,
   type BlockTrip,
   type BlockTripLookup,
+  type RouteTerminal,
+  type RouteTerminalLookup,
   type StopNameLookup,
   type TripDirectionLookup,
   type TripRoute,
@@ -22,6 +24,7 @@ type StationTripStore = Pick<
   | "getRoutesForTrips"
   | "getDirectionsForTrips"
   | "getTripTerminals"
+  | "getRouteTerminals"
   | "getTripFactsForRoutes"
   | "getTripsByBlockStart"
 >;
@@ -64,6 +67,7 @@ class TripMemo<V> {
 const routeMemo = new TripMemo<TripRoute>();
 const directionMemo = new TripMemo<number>();
 const terminalMemo = new TripMemo<TripTerminal>();
+const routeTerminalMemo = new TripMemo<RouteTerminal>();
 const blockMemo = new TripMemo<BlockTrip>();
 
 // Repeat polls query D1 only for trip ids it has not answered within the TTL.
@@ -131,6 +135,7 @@ export function selectStationTripLookups(
   readonly getTripsByBlockStart: BlockTripLookup;
   readonly getDirectionsForTrips: TripDirectionLookup;
   readonly getTripTerminals: TripTerminalLookup;
+  readonly getRouteTerminals: RouteTerminalLookup;
   readonly getTripFactsForRoutes: (
     tripIdsByRoute: ReadonlyMap<string, readonly string[]>,
   ) => Effect.Effect<ReadonlyMap<string, RouteTripFacts>, unknown>;
@@ -255,6 +260,15 @@ export function selectStationTripLookups(
   return {
     getTripsByBlockStart,
     getTripFactsForRoutes,
+    getRouteTerminals: (routeIds) =>
+      memoizedLookup(routeTerminalMemo, agencyId, routeIds, (uncached) =>
+        getStore.pipe(
+          Effect.flatMap(
+            (db) =>
+              db.getRouteTerminals?.(uncached) ?? Effect.succeed(new Map<string, RouteTerminal>()),
+          ),
+        ),
+      ),
     getRoutesForTrips: (tripIds) => resolveTrips(tripIds, (trip) => trip, databaseRoutes),
     getDirectionsForTrips: (routeId, tripIds) => {
       // Trip ids can move between feed versions, so loaded D1 terminals outrank the index.

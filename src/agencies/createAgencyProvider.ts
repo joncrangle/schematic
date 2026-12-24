@@ -316,6 +316,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       getScheduledStopTimes: ctx.getScheduledStopTimes,
                       getSourceAgencyScope: ctx.getSourceAgencyScope,
                       getTripTerminals: ctx.getTripTerminals,
+                      getRouteTerminals: ctx.getRouteTerminals,
                       getNetworkStopIds: ctx.getNetworkStopIds,
                       getStopNames: ctx.getStopNames,
                       getRouteNames: ctx.getRouteNames,
