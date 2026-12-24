@@ -22,7 +22,7 @@ function compile() {
     present:
       /\b(?:today|tonight|tomorrow|now|current(?:ly)?|at this time|this (?:morning|afternoon|evening|week|weekend|month|moment)|further notice|indefinite\w*|immediate\w*|ongoing|permanent\w*|discontinu\w*|still|emergenc\w*|strikes?|striking|walk-?outs?|lock-?outs?|picket\w*|labou?r (?:action|dispute)|job action|storm\w*|\w+storms?|snow\w*|sleet|hail|rain\w*|freez\w*|frost|cold|cyclones?|typhoons?|avalanches?|\w*slides?|ice|icy|blizzards?|weather|hurricanes?|tornado\w*|tropical|flood\w*|fires?|wildfires?|smoke|outages?|evacuat\w*|earthquakes?|heat|winds?|police|cyber\w*|shortages?|staffing|accidents?|crash\w*|collisions?|incidents?|unsafe|hazard\w*|safety|covid\w*|pandemic|outbreaks?|illness\w*|disasters?|urgent\w*|protests?|demonstrations?|union|stoppages?|leaks?|explosions?|shootings?|security|threat\w*|aujourd|maintenant|jusqu|gr[eè]ves?|temp[eê]tes?|neige|verglas|urgence|hoy|ahora|huelgas?|tormentas?|nieve|emergencia|power|mechanical|conditions)\b/u,
     /** Any wording that may state a loss, in each language a feed may repeat it in. */
-    loss: /\b(?:no|not|never|none|without|cannot|cant|wont|\w+n't|unable|clos\w*|suspen\w*|cancel\w*|ceas\w*|halt\w*|paus\w*|shut\w*|stopp\w*|(?:will|to|must|services?|buses|routes|transit|we|and) stops?|end(?:s|ed|ing)?|unavailable|out of service|down|offline|off the roads?|on hold|grounded|withdr\w*|impassable|only|lose[sd]?|losing|lost|stranded|interrupt\w*|disrupt\w*|aucune?|pas|annul\w*|interromp\w*|ferm[eé]\w*|sin|cerrad\w*|cerrar\w*)(?![\p{L}\p{N}])/u,
+    loss: /\b(?:no|not|never|none|without|cannot|cant|wont|\w+n't|unable|clos\w*|suspen\w*|cancel\w*|ceas\w*|halt\w*|paus\w*|shut\w*|stopp\w*|(?:will|to|must|services?|buses|routes|transit|we|and) stops?|end(?:s|ed|ing)?|done|unavailable|out of service|down|offline|off the roads?|on hold|grounded|withdr\w*|impassable|only|lose[sd]?|losing|lost|stranded|interrupt\w*|disrupt\w*|aucune?|pas|annul\w*|interromp\w*|ferm[eé]\w*|sin|cerrad\w*|cerrar\w*)(?![\p{L}\p{N}])/u,
     condition:
       /\b(?:if|unless|when\w*|whether|may|might|could|would|should|possib\w*|pending|tentative\w*|except\w*|exclud\w*|other than|besides|apart|outside|but|these|those|this|that|same|every|each|all days|daily|days?|weeks?|weekends?|weekdays?|months?|seasons?)\b/u,
     /** Wording between a loss and a day that ties the day to something else, or only bounds it. */
@@ -196,6 +196,10 @@ function withDays(text: string, today: number, isMonthFirst: boolean): DatedText
   merge(list, both);
   return isBackwards ? undefined : { text: read, days };
 }
+
+/** True for wording of a loss that may already be here, such as weather, a strike or "today". */
+export const mayBeInForce = (sentence: string): boolean =>
+  (compiled ??= compile()).present.test(key(sentence));
 
 const COUNTS = ["two", "three", "four", "five"];
 
