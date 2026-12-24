@@ -84,7 +84,17 @@
   "alertInterpretation": {
     "statedClosures": [
       {
+        "date": "2026-12-24",
+        "text": "Shared ride taxi will operate in the City and Village when fixed route buses do not operate from 12:00 pm to 6:30 pm on Christmas Eve, Christmas Day, New Years Eve and New Years Day.",
+        "url": "https://www.fdl.wi.gov/transit/shared-ride-taxi-service/"
+      },
+      {
         "date": "2026-12-25",
+        "text": "Shared ride taxi will operate in the City and Village when fixed route buses do not operate from 12:00 pm to 6:30 pm on Christmas Eve, Christmas Day, New Years Eve and New Years Day.",
+        "url": "https://www.fdl.wi.gov/transit/shared-ride-taxi-service/"
+      },
+      {
+        "date": "2026-12-31",
         "text": "Shared ride taxi will operate in the City and Village when fixed route buses do not operate from 12:00 pm to 6:30 pm on Christmas Eve, Christmas Day, New Years Eve and New Years Day.",
         "url": "https://www.fdl.wi.gov/transit/shared-ride-taxi-service/"
       },
