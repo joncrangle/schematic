@@ -1,7 +1,8 @@
 import { createMemo, type Accessor } from "solid-js";
 import { useQuery } from "@tanstack/solid-query";
+import { getAgencyById } from "~/agencies/browserRegistry";
 import type { AgencyAlert } from "~/agencies/types";
-import type { SeededShortName } from "~/domain/riderNames";
+import { riderRouteNumber, type SeededShortName } from "~/domain/riderNames";
 import { useSettledQueryData } from "~/hooks/useSettledQueryData";
 import { queryClient } from "~/lib/queryClient";
 import { fetchAllRoutesCatalogViaHttp, type RouteMeta } from "~/services/surface/SurfaceClient";
@@ -42,7 +43,10 @@ export function useRouteCatalogNames(
   const catalog = useSettledQueryData<readonly RouteMeta[]>(queryKey);
 
   return createMemo(() => {
-    const names = new Map(catalog()?.map((route) => [route.id, route.shortName]));
+    const agency = getAgencyById(agencyId() ?? "")?.manifest;
+    const names = new Map(
+      catalog()?.map((route) => [route.id, riderRouteNumber(agency, route) || route.longName]),
+    );
     return (routeId: string) => names.get(routeId) || undefined;
   });
 }

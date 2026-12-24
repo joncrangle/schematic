@@ -29,6 +29,7 @@ import { useAgencySession } from "~/context/AgencySessionContext";
 import { LinearStopStrip } from "~/components/route/LinearStopStrip";
 import { RouteAlertBanner, surfaceAlertTone } from "~/components/route/RouteAlertBanner";
 import { getAgencyById } from "~/agencies/browserRegistry";
+import { riderRouteNumber } from "~/domain/riderNames";
 import {
   buildDirectionOptions,
   deriveApproachingVehicleEtas,
@@ -453,6 +454,15 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
     chipPresentation() ? surfaceAlertTone(chipPresentation()!.severity) : null,
   );
 
+  const routeNumber = () =>
+    riderRouteNumber(getAgencyById(cardAgencyId())?.manifest, {
+      id: props.arrival?.routeId ?? "",
+      shortName: props.arrival?.routeShortName ?? "",
+      longName: props.arrival?.routeLongName,
+    });
+  const routeLabel = () =>
+    routeNumber() ? t("Route {{id}}", { id: routeNumber() }) : (props.arrival?.routeLongName ?? "");
+
   const routeBadgeClass = createMemo(() => {
     // Background and text colour come from the same source, so the feed's
     // pair is never split across the arrival and the tracking fallback.
@@ -515,7 +525,7 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
                 ? getSurfaceModeMeta(props.arrival.routeType).icon({ size: 12 })
                 : null}
             </span>
-            <span class="min-w-0 break-words">{props.arrival?.routeShortName}</span>
+            <span class="min-w-0 break-words">{routeNumber() || props.arrival?.routeLongName}</span>
           </span>
           <span class="flex-1 basis-16 truncate text-[13px] font-semibold text-foreground group-hover:text-white transition-colors">
             {headerName()}
@@ -573,10 +583,10 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
               aria-label={
                 isFavourited()
                   ? t("Remove {{name}} from favourites", {
-                      name: t("Route {{id}}", { id: props.arrival?.routeShortName ?? "" }),
+                      name: routeLabel(),
                     })
                   : t("Add {{name}} to favourites", {
-                      name: t("Route {{id}}", { id: props.arrival?.routeShortName ?? "" }),
+                      name: routeLabel(),
                     })
               }
               class={cn(

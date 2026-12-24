@@ -1,5 +1,7 @@
 import { createMemo, createSignal, onCleanup } from "solid-js";
 import type { Accessor } from "solid-js";
+import { getAgencyById } from "~/agencies/browserRegistry";
+import { riderRouteNumber } from "~/domain/riderNames";
 import { queryClient } from "~/lib/queryClient";
 import { fetchRouteTracking } from "~/services/surface/SurfaceClient";
 import type { RouteTrackingData } from "~/domain/surface/types";
@@ -122,7 +124,10 @@ const createTrackingQueryFn = (target: AgencyRouteDirection, locale: UiLocale) =
       `Route tracking unavailable for route ${target.routeId} direction ${target.directionId}`,
     );
   }
-  return data;
+  // Every tracking surface prints this short name, so it is made rider-facing once.
+  const agency = getAgencyById(target.agencyId)?.manifest;
+  const shortName = riderRouteNumber(agency, data.route);
+  return { ...data, route: { ...data.route, shortName } };
 };
 
 const renewRouteTracking = (key: RouteTrackingKey): void => {

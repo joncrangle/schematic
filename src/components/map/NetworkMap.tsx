@@ -356,7 +356,8 @@ function TargetedRouteControls(props: {
     <RouteControls
       tracking={props.tracking}
       routeId={data()?.route.id ?? props.tracking.selectedRouteId?.() ?? ""}
-      routeShortName={data()?.route.shortName ?? props.tracking.selectedRouteId?.() ?? ""}
+      // Empty while loading: the selected ID is not a name riders know.
+      routeShortName={data()?.route.shortName ?? ""}
       routeLongName={data()?.route.longName ?? ""}
       routeType={data()?.route.routeType ?? "bus"}
       routeColor={data()?.route.color ?? DEFAULT_SURFACE_ROUTE_COLOR}

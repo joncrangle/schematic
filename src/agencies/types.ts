@@ -2586,6 +2586,8 @@ const agencyManifestFields = {
   directionLiterals: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   /** Public route designators for chips whose canonical feed IDs differ from their short names. */
   routeShortNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+  /** The feed's short names are its own route IDs, so screens name routes by long name. Display only. */
+  internalRouteNumbers: Schema.optional(Schema.Boolean),
   routeInterpretation: Schema.optional(RouteInterpretationConfigSchema),
   alertInterpretation: Schema.optional(AlertInterpretationConfigSchema),
 } as const;
