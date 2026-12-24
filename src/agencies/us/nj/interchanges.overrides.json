@@ -1,0 +1,14 @@
+{
+  "boardingIdentityAgencyIds": ["hoboken-hop"],
+  "hubs": [
+    {
+      "id": "hoboken-hop-path-hoboken",
+      "endpoints": [
+        { "agencyId": "hoboken-hop", "stationId": "path-station", "stationName": "PATH Station" },
+        { "agencyId": "path", "stationId": "hoboken", "stationName": "Hoboken" }
+      ]
+    }
+  ],
+  "exclusions": [],
+  "isolated": []
+}
