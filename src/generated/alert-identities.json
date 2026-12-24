@@ -3415,6 +3415,17 @@
       },
       "tripBuckets": 1
     },
+    "pocono-pony": {
+      "sourceHash": "d11f62e1274c3912a1e24177c650c2b29cd34422bc3c343fe3cb2ff1f5cc464e",
+      "generation": "13670b5912ba2821c708ebe063ac2cb4165e675122974d5be93a406a2236c3af",
+      "trips": {
+        "0": {
+          "hash": "d1228b03bc0dd08c1505d1f933982aa6bf880736a079a8784b7c5078d79506f9",
+          "bytes": 7311
+        }
+      },
+      "tripBuckets": 1
+    },
     "port-alberni": {
       "sourceHash": "f3b535ef736ea6f29e905d95b0e97117acf71af47e5cb0067dbac2cb405fd0b2",
       "generation": "33d7b5609fa1f1a35d85267204aef06c35800fa1562fabe275ced6159f596ff5",
