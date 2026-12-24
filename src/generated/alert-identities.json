@@ -5091,6 +5091,14 @@
       },
       "tripBuckets": 2
     },
+    "the-wave-mobile": {
+      "sourceHash": "db0f289b0d309eec1b626704b2577ca059055976c0d98e6ccedd87ba9da6f895",
+      "generation": "f43c9fed01cbd8c2be67ac930c7a1da365f69118e71abd74171dedbd10c94c51",
+      "scope": {
+        "hash": "8f7750fb0cd2de96c05f7b407a75dce3153dc5c80690985565ef31390bc063c8",
+        "bytes": 10191
+      }
+    },
     "thebus-oahu": {
       "sourceHash": "ee713d2018d919c30950f7a54763743cdde5d38df0dc0b9d74865720f712b42b",
       "generation": "9545ef6676b87c3ac86d17f7664414ab7f3940c22661d5dcd2b4d3231d1157e5",

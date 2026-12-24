@@ -6801,6 +6801,32 @@
     ]
   },
   {
+    "id": "amtrak-the-wave-mobile-mobileamtraksta",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Mobile Amtrak Sta",
+        "feedStopIds": [
+          "MOE"
+        ]
+      },
+      {
+        "agencyId": "the-wave-mobile",
+        "stationName": "Water & Government",
+        "stationId": "water-government",
+        "feedStopIds": [
+          "1003",
+          "1004",
+          "1118",
+          "1119",
+          "1991",
+          "2043",
+          "5061"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-theride-annarboramtrak",
     "endpoints": [
       {
