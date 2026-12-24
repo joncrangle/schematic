@@ -35,7 +35,14 @@
   ],
   "popularSurfaceRoutes": ["17", "43", "33", "4", "78", "21", "49", "100"],
   "modes": ["bus", "streetcar"],
-  "stationService": [{ "routeType": "bus" }, { "routeType": "streetcar" }],
+  "stationService": [
+    {
+      "routeType": "bus"
+    },
+    {
+      "routeType": "streetcar"
+    }
+  ],
   "attribution": {
     "name": "Southwest Ohio Regional Transit Authority (SORTA) / Metro",
     "url": "https://www.go-metro.com/about/developer-data/",
@@ -43,8 +50,12 @@
     "licenseIsStatement": true
   },
   "routeInterpretation": {
-    "routeTypeRules": [{ "routeIds": ["100"], "routeType": "streetcar" }],
-    "defaultRouteType": "bus"
+    "routeTypeRules": [
+      {
+        "routeIds": ["100"],
+        "routeType": "streetcar"
+      }
+    ]
   },
   "staticTopology": {
     "source": "seed",

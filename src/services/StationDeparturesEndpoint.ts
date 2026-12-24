@@ -76,7 +76,7 @@ function toDepartureGroup(card: BoardStationArrival): StationDepartureGroup {
 }
 
 export function createStationDeparturesGetter(
-  dataset: InterchangeDataset,
+  loadDataset: () => InterchangeDataset,
   getStations = handleFetchStationDepartures,
   getFeedStations = handleFetchFeedStationDepartures,
   knowsStation: (agencyId: string, stationId: string) => boolean = isKnownStation,
@@ -84,6 +84,7 @@ export function createStationDeparturesGetter(
   return async ({ agencyId, stationId, locale }) => {
     const hubIds = interchangeDepartureHubIds(stationId);
     if (hubIds !== null) {
+      const dataset = loadDataset();
       const endpoints = hubIds.map((hubId) =>
         dataset
           .find((hub) => hub.id === hubId)
@@ -108,7 +109,7 @@ export function createStationDeparturesGetter(
   };
 }
 
-const defaultDeparturesGetter = createStationDeparturesGetter([]);
+const defaultDeparturesGetter = createStationDeparturesGetter(() => []);
 
 /**
  * Core GET logic returning a Response. Unknown agencies and unknown stations

@@ -87,7 +87,6 @@
       "type": "web",
       "parser": "notice-blocks",
       "url": "https://www.columbus.in.gov/columbus-transit/",
-      "format": "html",
       "language": "en",
       "coverage": "partial",
       "partialOnFailure": true,

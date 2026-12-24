@@ -402,6 +402,7 @@ import temiskamingSchematicRaw from "./ca/on/temiskaming/schematic.json";
  */
 import * as Schema from "effect/Schema";
 import { isBrowserManifest } from "./browserManifest";
+import { agencyHeader, unpackJson, type AgencyHeader } from "./packedJson";
 import {
   AgencyManifestConfigSchema,
   SchematicSchema,
@@ -1020,6 +1021,8 @@ import centroManifestRaw from "./us/ny/centro/manifest.json";
 import centroSchematicRaw from "./us/ny/centro/schematic.json";
 
 export interface AgencyDefinition {
+  /** The manifest's id and status, readable without decoding the manifest. */
+  readonly header?: AgencyHeader;
   readonly manifest: AgencyManifestConfig;
   /** Omit this file for a mapless agency. */
   readonly schematic?: Schematic;
@@ -1030,7 +1033,7 @@ function decodeManifest(raw: unknown): AgencyManifestConfig {
   // scripts/lib/agency-schematics-vite-plugin.ts) that only the browser
   // registry reads, and it validates their browser fields itself.
   if (isBrowserManifest(raw)) return raw as AgencyManifestConfig;
-  return Schema.decodeUnknownSync(AgencyManifestConfigSchema)(raw);
+  return Schema.decodeUnknownSync(AgencyManifestConfigSchema)(unpackJson(raw));
 }
 
 function decodeSchematic(raw: unknown): Schematic | undefined {
@@ -1038,7 +1041,7 @@ function decodeSchematic(raw: unknown): Schematic | undefined {
   // scripts/lib/agency-schematics-vite-plugin.ts); the browser loads
   // schematics lazily through `loadSchematic`.
   if (raw === undefined) return undefined;
-  return Schema.decodeUnknownSync(SchematicSchema)(raw);
+  return Schema.decodeUnknownSync(SchematicSchema)(unpackJson(raw));
 }
 
 /**
@@ -1052,6 +1055,7 @@ function lazyDefinition(manifestRaw: unknown, schematicRaw: unknown): AgencyDefi
   let manifest: AgencyManifestConfig | undefined;
   let schematic: { readonly value: Schematic | undefined } | undefined;
   return {
+    header: agencyHeader(manifestRaw),
     get manifest() {
       return (manifest ??= decodeManifest(manifestRaw));
     },

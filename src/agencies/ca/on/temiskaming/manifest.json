@@ -2,7 +2,9 @@
   "id": "temiskaming",
   "name": "Temiskaming Transit",
   "serviceArea": "Temiskaming Shores & Cobalt",
-  "serviceAreaTranslations": { "fr": "Temiskaming Shores et Cobalt" },
+  "serviceAreaTranslations": {
+    "fr": "Temiskaming Shores et Cobalt"
+  },
   "shortName": "Temiskaming",
   "locale": "en-CA",
   "timezone": "America/Toronto",
@@ -114,10 +116,6 @@
         "cacheFileName": "temiskaming-gtfs.zip"
       }
     ],
-    "routeShortNames": {
-      "1": "1",
-      "2": "2"
-    },
     "ignoreFeedRouteColors": true,
     "defaultColor": "#F28C00",
     "defaultTextColor": "#000000"

@@ -76,7 +76,7 @@ describe("GET /api/departures/:agencyId/:stationId", () => {
 
   it("answers unknown station IDs without reading departures", async () => {
     const getStations = vi.fn(async () => []);
-    const getter = createStationDeparturesGetter([], getStations, vi.fn(), () => false);
+    const getter = createStationDeparturesGetter(() => [], getStations, vi.fn(), () => false);
 
     const response = await handleDeparturesGet("sample", "no-such-station", getter);
 

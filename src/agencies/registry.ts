@@ -14,51 +14,96 @@ import {
   type EffectiveAgencySnapshot,
   type ResolveEffectiveAgencyInput,
 } from "~/domain/location/EffectiveAgency";
-export { interchanges } from "./interchanges";
 export type { InterchangeHub, InterchangeEndpoint } from "~/domain/map/Interchange";
 
-// Building and validating every provider is most of the Worker's startup CPU,
-// and Cloudflare rejects a deploy whose module evaluation runs too long. The
-// first registry read in an isolate builds them instead. A malformed provider
-// still throws before anything serves it: that first read fails loudly, and
-// the registry tests and `agency:check` read every provider.
-let baselineProviders: readonly AgencyProvider[] | undefined;
-let mutableProviders: AgencyProvider[] | undefined;
+interface RegistryEntry {
+  readonly id: string;
+  readonly status: string;
+  readonly provider: () => AgencyProvider;
+}
 
-function registeredProviders(): AgencyProvider[] {
-  if (mutableProviders) return mutableProviders;
+function registryEntry(
+  { id, status }: Pick<AgencyProvider["manifest"], "id"> & { readonly status: string },
+  build: () => AgencyProvider,
+): RegistryEntry {
+  let provider: AgencyProvider | undefined;
+  return {
+    id,
+    status,
+    provider: () => {
+      if (provider) return provider;
+      const built = build();
+      validateProvider(built);
+      return (provider = built);
+    },
+  };
+}
+
+// Building and validating every provider costs a new isolate most of a second,
+// and most requests name one agency, so each provider is built on its first
+// read. A malformed agency still throws before anything serves it, and the
+// registry tests and `agency:check` read every provider before a deploy.
+let baselineEntries: readonly RegistryEntry[] | undefined;
+let entries: RegistryEntry[] | undefined;
+let entriesById = new Map<string, RegistryEntry>();
+let builtProviders: readonly AgencyProvider[] | undefined;
+
+function setEntries(next: readonly RegistryEntry[]): RegistryEntry[] {
+  entries = [...next];
+  entriesById = new Map(entries.map((entry) => [entry.id, entry]));
+  builtProviders = undefined;
+  return entries;
+}
+
+function registeredEntries(): readonly RegistryEntry[] {
+  if (entries) return entries;
   const claims: Readonly<Record<string, RouteIdClaims>> = routeIds.agencies;
-  baselineProviders ??= Object.freeze(
-    agencyCatalog.map((definition) =>
-      createAgencyProvider({ ...definition, routeIdClaims: claims[definition.manifest.id] }),
-    ),
-  );
-  for (const provider of baselineProviders) {
-    validateProvider(provider);
-  }
-  mutableProviders = [...baselineProviders];
-  return mutableProviders;
+  baselineEntries ??= agencyCatalog.map((definition) => {
+    const id = definition.header?.id ?? definition.manifest.id;
+    const status = definition.header?.status ?? definition.manifest.status;
+    return registryEntry({ id, status }, () =>
+      createAgencyProvider({
+        manifest: definition.manifest,
+        schematic: definition.schematic,
+        routeIdClaims: claims[id],
+      }),
+    );
+  });
+  return setEntries(baselineEntries);
 }
 
 export function dangerouslyRegisterProvider(provider: AgencyProvider): void {
   validateProvider(provider);
-  const providers = registeredProviders();
-  if (!providers.some((p) => p.manifest.id === provider.manifest.id)) {
-    providers.push(provider);
+  const registered = registeredEntries();
+  if (!entriesById.has(provider.manifest.id)) {
+    setEntries([...registered, registryEntry(provider.manifest, () => provider)]);
   }
 }
 
 export function dangerouslyResetProviders(): void {
-  const providers = registeredProviders();
-  providers.splice(0, providers.length, ...(baselineProviders ?? []));
+  registeredEntries();
+  setEntries(baselineEntries ?? []);
 }
 
+/** Every registered id in registry order, without building a provider. */
+export function allAgencyIds(): readonly string[] {
+  return registeredEntries().map(({ id }) => id);
+}
+
+export function isRegisteredAgency(id: string): boolean {
+  registeredEntries();
+  return entriesById.has(id);
+}
+
+/** Builds every provider. Read one agency through `getAgencyById` instead where that is enough. */
 export function allProviders(): readonly AgencyProvider[] {
-  return registeredProviders();
+  const registered = registeredEntries();
+  return (builtProviders ??= registered.map((entry) => entry.provider()));
 }
 
 export function getAgencyById(id: string): AgencyProvider | undefined {
-  return registeredProviders().find((p) => p.manifest.id === id);
+  registeredEntries();
+  return entriesById.get(id)?.provider();
 }
 
 type RegisteredResolutionInput = Omit<ResolveEffectiveAgencyInput, "providers">;
@@ -115,8 +160,8 @@ export function getActiveAgency(point?: { lat: number; lon: number }): AgencyPro
     const id = resolveAgencyAtPoint(point).automaticAgencyId;
     return id ? getAgencyById(id) : undefined;
   }
-  const providers = registeredProviders();
-  const active = providers.find((p) => p.manifest.status === "active") ?? providers[0];
+  const registered = registeredEntries();
+  const active = registered.find(({ status }) => status === "active") ?? registered[0];
   if (!active) throw new Error("No agency providers registered");
-  return active;
+  return active.provider();
 }

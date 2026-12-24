@@ -232,7 +232,6 @@
       "language": "en",
       "coverage": "partial",
       "maxAgeMinutes": 20160,
-      "runtimeUserAgent": "named",
       "pollIntervalSeconds": 300
     },
     {

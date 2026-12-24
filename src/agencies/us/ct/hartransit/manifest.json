@@ -126,7 +126,6 @@
     {
       "type": "web",
       "url": "https://www.hartransit.com/alerts/all",
-      "format": "html",
       "parser": "notice-blocks",
       "noticeBlocks": {
         "block": ".views-row",

@@ -20,6 +20,7 @@ import {
   checkAgencyProvider,
   checkRegisteredAgencies,
   parseAgencyCheckArgs,
+  unknownManifestFields,
 } from "../../scripts/check-agency";
 
 describe("agency:check", () => {
@@ -44,6 +45,14 @@ describe("agency:check", () => {
       sqlitePath: "transit.db",
       issues: [],
     });
+  });
+
+  it("names a manifest field the app would ignore", () => {
+    const { manifest } = getAgencyById("sample")!;
+    expect(unknownManifestFields({ ...manifest, alertInterpretation: {} })).not.toContain("excess");
+    expect(
+      unknownManifestFields({ ...manifest, alertInterpretation: { notAField: true } }),
+    ).toContain("notAField");
   });
 
   it("rejects malformed or repeated stated closures and warns once all are past", () => {
