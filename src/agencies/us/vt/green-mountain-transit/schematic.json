@@ -1,0 +1,932 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 1350,
+  "lines": [
+    {
+      "id": "19137",
+      "name": "1 Williston",
+      "color": "#F4432E",
+      "points": [
+        {
+          "x": 460,
+          "y": 720
+        },
+        {
+          "x": 660,
+          "y": 720
+        },
+        {
+          "x": 800,
+          "y": 720
+        },
+        {
+          "x": 940,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "19139",
+      "name": "2 Essex Junction",
+      "color": "#2F4FC7",
+      "points": [
+        {
+          "x": 460,
+          "y": 720
+        },
+        {
+          "x": 540,
+          "y": 640
+        },
+        {
+          "x": 620,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "19140",
+      "name": "6 Shelburne Road",
+      "color": "#1E88E5",
+      "points": [
+        {
+          "x": 460,
+          "y": 720
+        },
+        {
+          "x": 460,
+          "y": 960
+        },
+        {
+          "x": 460,
+          "y": 1100
+        },
+        {
+          "x": 460,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "19138",
+      "name": "7 North Avenue",
+      "color": "#E53963",
+      "points": [
+        {
+          "x": 460,
+          "y": 720
+        },
+        {
+          "x": 320,
+          "y": 580
+        },
+        {
+          "x": 320,
+          "y": 460
+        },
+        {
+          "x": 320,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "19142",
+      "name": "9 Winooski",
+      "color": "#0F8A5F",
+      "points": [
+        {
+          "x": 460,
+          "y": 720
+        },
+        {
+          "x": 460,
+          "y": 620
+        },
+        {
+          "x": 520,
+          "y": 560
+        },
+        {
+          "x": 620,
+          "y": 560
+        },
+        {
+          "x": 720,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "19141",
+      "name": "5 Pine Street",
+      "color": "#17A65A",
+      "points": [
+        {
+          "x": 460,
+          "y": 720
+        },
+        {
+          "x": 360,
+          "y": 820
+        },
+        {
+          "x": 360,
+          "y": 900
+        },
+        {
+          "x": 360,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "3167",
+      "name": "86 Montpelier LINK Express",
+      "color": "#6F7A82",
+      "points": [
+        {
+          "x": 460,
+          "y": 720
+        },
+        {
+          "x": 540,
+          "y": 640
+        },
+        {
+          "x": 580,
+          "y": 680
+        },
+        {
+          "x": 580,
+          "y": 780
+        },
+        {
+          "x": 680,
+          "y": 880
+        },
+        {
+          "x": 900,
+          "y": 880
+        },
+        {
+          "x": 960,
+          "y": 940
+        },
+        {
+          "x": 1040,
+          "y": 1020
+        }
+      ]
+    },
+    {
+      "id": "3168",
+      "name": "96 Franklin County Commuter",
+      "color": "#5F7350",
+      "points": [
+        {
+          "x": 460,
+          "y": 720
+        },
+        {
+          "x": 540,
+          "y": 640
+        },
+        {
+          "x": 620,
+          "y": 560
+        },
+        {
+          "x": 620,
+          "y": 360
+        },
+        {
+          "x": 620,
+          "y": 270
+        },
+        {
+          "x": 620,
+          "y": 180
+        },
+        {
+          "x": 620,
+          "y": 90
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown",
+      "name": "Downtown Transit Center",
+      "x": 460,
+      "y": 720,
+      "lines": ["19137", "19139", "19140", "19138", "19142", "19141", "3167", "3168"],
+      "label": {
+        "x": 432,
+        "y": 725,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "uvm-medical",
+      "name": "UVM Medical Center",
+      "x": 540,
+      "y": 640,
+      "lines": ["19139", "3167", "3168"],
+      "label": {
+        "x": 568,
+        "y": 645,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "winooski",
+      "name": "Winooski Falls",
+      "x": 620,
+      "y": 560,
+      "lines": ["19139", "19142", "3168"],
+      "label": {
+        "x": 598,
+        "y": 540,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mountain-view",
+      "name": "Mountain View Drive",
+      "x": 720,
+      "y": 460,
+      "lines": ["19142"],
+      "label": {
+        "x": 748,
+        "y": 465,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "chimney-corners",
+      "name": "Chimney Corners",
+      "x": 620,
+      "y": 360,
+      "lines": ["3168"],
+      "label": {
+        "x": 648,
+        "y": 365,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "milton",
+      "name": "Milton",
+      "x": 620,
+      "y": 270,
+      "lines": ["3168"],
+      "label": {
+        "x": 648,
+        "y": 275,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "georgia",
+      "name": "Georgia",
+      "x": 620,
+      "y": 180,
+      "lines": ["3168"],
+      "label": {
+        "x": 648,
+        "y": 185,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-albans",
+      "name": "St. Albans Park & Ride",
+      "x": 620,
+      "y": 90,
+      "lines": ["3168"],
+      "label": {
+        "x": 648,
+        "y": 95,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "saint-michaels",
+      "name": "Saint Michael's College",
+      "x": 760,
+      "y": 560,
+      "lines": ["19139"],
+      "label": {
+        "x": 760,
+        "y": 528,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "essex-junction",
+      "name": "Essex Junction Amtrak",
+      "x": 900,
+      "y": 560,
+      "lines": ["19139"],
+      "label": {
+        "x": 928,
+        "y": 565,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university-mall",
+      "name": "University Mall",
+      "x": 660,
+      "y": 720,
+      "lines": ["19137"],
+      "label": {
+        "x": 660,
+        "y": 688,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-burlington",
+      "name": "South Burlington City Center",
+      "x": 800,
+      "y": 720,
+      "lines": ["19137"],
+      "label": {
+        "x": 800,
+        "y": 762,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart Williston",
+      "x": 940,
+      "y": 720,
+      "lines": ["19137"],
+      "label": {
+        "x": 940,
+        "y": 688,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "richmond",
+      "name": "Richmond Park & Ride",
+      "x": 900,
+      "y": 880,
+      "lines": ["3167"],
+      "label": {
+        "x": 928,
+        "y": 885,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "waterbury",
+      "name": "Waterbury Park & Ride",
+      "x": 960,
+      "y": 940,
+      "lines": ["3167"],
+      "label": {
+        "x": 988,
+        "y": 945,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "montpelier",
+      "name": "Montpelier Transit Center",
+      "x": 1040,
+      "y": 1020,
+      "lines": ["3167"],
+      "label": {
+        "x": 1040,
+        "y": 1062,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "howard-center",
+      "name": "Howard Center",
+      "x": 360,
+      "y": 900,
+      "lines": ["19141"],
+      "label": {
+        "x": 332,
+        "y": 905,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "champlain-parkway",
+      "name": "Champlain Parkway at Home Ave",
+      "x": 360,
+      "y": 1000,
+      "lines": ["19141"],
+      "label": {
+        "x": 332,
+        "y": 1005,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shelburne-home-ave",
+      "name": "Shelburne Road at Home Ave",
+      "x": 460,
+      "y": 960,
+      "lines": ["19140"],
+      "label": {
+        "x": 488,
+        "y": 965,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "allen-road",
+      "name": "Allen Road",
+      "x": 460,
+      "y": 1100,
+      "lines": ["19140"],
+      "label": {
+        "x": 488,
+        "y": 1105,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shelburne-museum",
+      "name": "Shelburne Museum",
+      "x": 460,
+      "y": 1240,
+      "lines": ["19140"],
+      "label": {
+        "x": 488,
+        "y": 1245,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "burlington-high",
+      "name": "Burlington High School",
+      "x": 320,
+      "y": 580,
+      "lines": ["19138"],
+      "label": {
+        "x": 292,
+        "y": 585,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ethan-allen",
+      "name": "Ethan Allen Shopping Center",
+      "x": 320,
+      "y": 460,
+      "lines": ["19138"],
+      "label": {
+        "x": 292,
+        "y": 465,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "northgate",
+      "name": "North Avenue at Northgate Road",
+      "x": 320,
+      "y": 340,
+      "lines": ["19138"],
+      "label": {
+        "x": 292,
+        "y": 345,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "19137": ["downtown", "university-mall", "south-burlington", "walmart"],
+    "19139": ["downtown", "uvm-medical", "winooski", "saint-michaels", "essex-junction"],
+    "19140": ["downtown", "shelburne-home-ave", "allen-road", "shelburne-museum"],
+    "19138": ["downtown", "burlington-high", "ethan-allen", "northgate"],
+    "19142": ["downtown", "winooski", "mountain-view"],
+    "19141": ["downtown", "howard-center", "champlain-parkway"],
+    "3167": ["downtown", "uvm-medical", "richmond", "waterbury", "montpelier"],
+    "3168": [
+      "downtown",
+      "uvm-medical",
+      "winooski",
+      "chimney-corners",
+      "milton",
+      "georgia",
+      "st-albans"
+    ]
+  },
+  "stationAliases": {
+    "id:2562322": "downtown",
+    "id:2562331": "downtown",
+    "id:2562335": "downtown",
+    "id:2562336": "downtown",
+    "id:2562338": "downtown",
+    "id:2562340": "downtown",
+    "id:805757": "uvm-medical",
+    "id:805763": "winooski",
+    "id:805819": "winooski",
+    "id:806167": "mountain-view",
+    "id:806052": "chimney-corners",
+    "id:806127": "milton",
+    "id:806053": "georgia",
+    "id:4255696": "st-albans",
+    "id:805814": "saint-michaels",
+    "id:805766": "saint-michaels",
+    "id:805792": "essex-junction",
+    "id:805493": "university-mall",
+    "id:805943": "university-mall",
+    "id:4259370": "south-burlington",
+    "id:4255578": "south-burlington",
+    "id:805974": "walmart",
+    "id:806021": "richmond",
+    "id:806022": "waterbury",
+    "id:4262063": "montpelier",
+    "id:805731": "howard-center",
+    "id:4251888": "champlain-parkway",
+    "id:805550": "shelburne-home-ave",
+    "id:805595": "shelburne-home-ave",
+    "id:805557": "allen-road",
+    "id:805587": "allen-road",
+    "id:805569": "shelburne-museum",
+    "id:805677": "burlington-high",
+    "id:805711": "burlington-high",
+    "id:805682": "ethan-allen",
+    "id:805706": "ethan-allen",
+    "id:805695": "northgate"
+  },
+  "badges": [
+    {
+      "line": "19137",
+      "num": "1",
+      "x": 900,
+      "y": 752,
+      "color": "#F4432E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "19139",
+      "num": "2",
+      "x": 830,
+      "y": 595,
+      "color": "#2F4FC7",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "19140",
+      "num": "6",
+      "x": 495,
+      "y": 1170,
+      "color": "#1E88E5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "19138",
+      "num": "7",
+      "x": 355,
+      "y": 400,
+      "color": "#E53963",
+      "textColor": "#000000"
+    },
+    {
+      "line": "19142",
+      "num": "9",
+      "x": 425,
+      "y": 640,
+      "color": "#0F8A5F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "19141",
+      "num": "5",
+      "x": 325,
+      "y": 955,
+      "color": "#17A65A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3167",
+      "num": "86",
+      "x": 775,
+      "y": 830,
+      "color": "#6F7A82",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3168",
+      "num": "96",
+      "x": 585,
+      "y": 225,
+      "color": "#5F7350",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1300,
+      "minY": 0,
+      "maxY": 1350
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -73.2634,
+    "refLonEast": -72.5798,
+    "refXWest": 320,
+    "refXEast": 1040,
+    "refLatNorth": 44.8049,
+    "refLatSouth": 44.2601,
+    "refYNorth": 90,
+    "refYSouth": 1020
+  },
+  "stationIndex": [
+    {
+      "id": "allen-road",
+      "schematicId": "allen-road",
+      "name": "Allen Road",
+      "lat": 44.42202,
+      "lon": -73.21215,
+      "lines": ["19140"],
+      "platformIds": ["805557", "805587"],
+      "departureRouteIds": ["19140"]
+    },
+    {
+      "id": "burlington-high",
+      "schematicId": "burlington-high",
+      "name": "Burlington High School",
+      "lat": 44.497347,
+      "lon": -73.232414,
+      "lines": ["19138"],
+      "platformIds": ["805677", "805711"],
+      "departureRouteIds": ["19138", "77475", "77866"]
+    },
+    {
+      "id": "4251888",
+      "schematicId": "champlain-parkway",
+      "name": "Champlain Parkway at Home Ave",
+      "lat": 44.45162405,
+      "lon": -73.217689578,
+      "lines": ["19141"],
+      "platformIds": ["4251888"],
+      "departureRouteIds": ["19141"]
+    },
+    {
+      "id": "806052",
+      "schematicId": "chimney-corners",
+      "name": "Chimney Corners",
+      "lat": 44.595,
+      "lon": -73.16538,
+      "lines": ["3168"],
+      "platformIds": ["806052"],
+      "departureRouteIds": ["3168"]
+    },
+    {
+      "id": "806137",
+      "schematicId": "downtown",
+      "name": "Downtown Transit Center",
+      "lat": 44.47984128668787,
+      "lon": -73.21432637586692,
+      "lines": ["19137", "19138", "19139", "19140", "19141", "19142", "3167", "3168"],
+      "platformIds": ["2562322", "2562331", "2562335", "2562336", "2562338", "2562340"],
+      "departureRouteIds": [
+        "19137",
+        "19138",
+        "19139",
+        "19140",
+        "19141",
+        "19142",
+        "19143",
+        "19145",
+        "3167",
+        "3168",
+        "74409",
+        "74410",
+        "74412",
+        "74413",
+        "74415",
+        "74416",
+        "74417",
+        "74419",
+        "77474",
+        "77475",
+        "77866"
+      ]
+    },
+    {
+      "id": "805792",
+      "schematicId": "essex-junction",
+      "name": "Essex Junction Amtrak",
+      "lat": 44.492655,
+      "lon": -73.110355,
+      "lines": ["19139"],
+      "platformIds": ["805792"],
+      "departureRouteIds": ["19139", "77476"]
+    },
+    {
+      "id": "ethan-allen",
+      "schematicId": "ethan-allen",
+      "name": "Ethan Allen Shopping Center",
+      "lat": 44.50669307103158,
+      "lon": -73.24436667857378,
+      "lines": ["19138"],
+      "platformIds": ["805682", "805706"],
+      "departureRouteIds": ["19138", "77475", "77866"]
+    },
+    {
+      "id": "806053",
+      "schematicId": "georgia",
+      "name": "Georgia",
+      "lat": 44.6988434,
+      "lon": -73.1056939,
+      "lines": ["3168"],
+      "platformIds": ["806053"],
+      "departureRouteIds": ["3168"]
+    },
+    {
+      "id": "805731",
+      "schematicId": "howard-center",
+      "name": "Howard Center",
+      "lat": 44.45587805178482,
+      "lon": -73.21433236507835,
+      "lines": ["19141"],
+      "platformIds": ["805731"],
+      "departureRouteIds": ["19141", "77474"]
+    },
+    {
+      "id": "806127",
+      "schematicId": "milton",
+      "name": "Milton",
+      "lat": 44.618332,
+      "lon": -73.124948,
+      "lines": ["3168"],
+      "platformIds": ["806127"],
+      "departureRouteIds": ["3168"]
+    },
+    {
+      "id": "4262063",
+      "schematicId": "montpelier",
+      "name": "Montpelier Transit Center",
+      "lat": 44.260141,
+      "lon": -72.579795,
+      "lines": ["3167"],
+      "platformIds": ["4262063"],
+      "departureRouteIds": ["3167"]
+    },
+    {
+      "id": "806167",
+      "schematicId": "mountain-view",
+      "name": "Mountain View Drive",
+      "lat": 44.507582,
+      "lon": -73.182115,
+      "lines": ["19142"],
+      "platformIds": ["806167"],
+      "departureRouteIds": ["19142"]
+    },
+    {
+      "id": "805695",
+      "schematicId": "northgate",
+      "name": "North Avenue at Northgate Road",
+      "lat": 44.52059866074774,
+      "lon": -73.26343139125463,
+      "lines": ["19138"],
+      "platformIds": ["805695"],
+      "departureRouteIds": ["19138", "77475"]
+    },
+    {
+      "id": "806021",
+      "schematicId": "richmond",
+      "name": "Richmond Park & Ride",
+      "lat": 44.42328,
+      "lon": -73.008347,
+      "lines": ["3167"],
+      "platformIds": ["806021"],
+      "departureRouteIds": ["3167"]
+    },
+    {
+      "id": "saint-michaels",
+      "schematicId": "saint-michaels",
+      "name": "Saint Michael's College",
+      "lat": 44.493011,
+      "lon": -73.167889,
+      "lines": ["19139"],
+      "platformIds": ["805766", "805814"],
+      "departureRouteIds": ["19139"]
+    },
+    {
+      "id": "805569",
+      "schematicId": "shelburne-museum",
+      "name": "Shelburne Museum",
+      "lat": 44.37672,
+      "lon": -73.22913,
+      "lines": ["19140"],
+      "platformIds": ["805569"],
+      "departureRouteIds": ["19140"]
+    },
+    {
+      "id": "shelburne-home-ave",
+      "schematicId": "shelburne-home-ave",
+      "name": "Shelburne Road at Home Ave",
+      "lat": 44.450357,
+      "lon": -73.209121,
+      "lines": ["19140"],
+      "platformIds": ["805550", "805595"],
+      "departureRouteIds": ["19140", "3167", "77474"]
+    },
+    {
+      "id": "south-burlington",
+      "schematicId": "south-burlington",
+      "name": "South Burlington City Center",
+      "lat": 44.465916,
+      "lon": -73.178304,
+      "lines": ["19137"],
+      "platformIds": ["4255578", "4259370"],
+      "departureRouteIds": ["13496", "19137", "19145"]
+    },
+    {
+      "id": "4255696",
+      "schematicId": "st-albans",
+      "name": "St. Albans Park & Ride",
+      "lat": 44.804924,
+      "lon": -73.069639,
+      "lines": ["3168"],
+      "platformIds": ["4255696"],
+      "departureRouteIds": ["3168"]
+    },
+    {
+      "id": "university-mall",
+      "schematicId": "university-mall",
+      "name": "University Mall",
+      "lat": 44.464155,
+      "lon": -73.183593,
+      "lines": ["19137"],
+      "platformIds": ["805493", "805943"],
+      "departureRouteIds": ["13496", "19137"]
+    },
+    {
+      "id": "805757",
+      "schematicId": "uvm-medical",
+      "name": "UVM Medical Center",
+      "lat": 44.4786566641105,
+      "lon": -73.1939696441803,
+      "lines": ["19139", "3167", "3168"],
+      "platformIds": ["805757"],
+      "departureRouteIds": ["19139", "3167", "3168"]
+    },
+    {
+      "id": "805974",
+      "schematicId": "walmart",
+      "name": "Walmart Williston",
+      "lat": 44.442322707648174,
+      "lon": -73.12123792821498,
+      "lines": ["19137"],
+      "platformIds": ["805974"],
+      "departureRouteIds": ["19137"]
+    },
+    {
+      "id": "806022",
+      "schematicId": "waterbury",
+      "name": "Waterbury Park & Ride",
+      "lat": 44.345122,
+      "lon": -72.74333,
+      "lines": ["3167"],
+      "platformIds": ["806022"],
+      "departureRouteIds": ["3167"]
+    },
+    {
+      "id": "winooski",
+      "schematicId": "winooski",
+      "name": "Winooski Falls",
+      "lat": 44.490191,
+      "lon": -73.184595,
+      "lines": ["19139", "19142", "3168"],
+      "platformIds": ["805763", "805819"],
+      "departureRouteIds": ["19139", "19142", "3168"]
+    }
+  ]
+}
