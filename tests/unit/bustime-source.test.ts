@@ -64,6 +64,14 @@ describe("BusTime XML", () => {
       vehicles: [{ vehicleId: "BUS", routeId: "R7", latitude: 52, longitude: -113 }],
     });
   });
+  it("reads a stop with no service scheduled as quiet, not unread", async () => {
+    const result = await Effect.runPromise(
+      source(
+        "<stop><id>0042</id><noPredictionMessage>No service scheduled</noPredictionMessage></stop>",
+      ).fetchRealtime(topology, { stopIds: new Set(["P"]), routeIds: new Set(["R7"]) }),
+    );
+    expect(result).toMatchObject({ partial: false, arrivals: [] });
+  });
   it("keeps failed predictions partial instead of claiming a complete empty result", async () => {
     const result = await Effect.runPromise(
       source("<html>error</html>").fetchRealtime(topology, {
