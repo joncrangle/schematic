@@ -497,6 +497,9 @@ rest, and leaves it out for an hour. The station stays stale meanwhile, so resee
 stops the publisher doesn't know. Put `{stopId}` in the path; the edge cache only recognizes path
 placeholders.
 
+A `vehicle_positions` feed can stand beside GET boards with a `responseMapping`, without a trip
+feed. Core reads it only while a rider tracks a route, so a board never waits for it.
+
 `timeFormat` accepts `epoch-seconds` and `epoch-milliseconds`.
 
 GET mappings also serve surface departures through requested stop allowlists.
