@@ -189,6 +189,9 @@ this requirement.
   departure.
 - `splitByLine: true` gives a station one card per line (as GO does). The
   default is one combined card.
+- `boardFeed: "station_departures"` makes the mode's cards read that feed alone. Use it
+  where the agency's bulk trip feed names wrong destinations for the mode, or costs far
+  more to read. A failed read then keeps the last board as stale instead of falling back.
 - An agency running more than one mode into the same station, as GRT does with
   ION light rail and its bus terminals, declares an array. It must be non-empty
   with unique route types. Don't use an array to give one mode two cards; that's

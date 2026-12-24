@@ -182,4 +182,37 @@ describe("multi-mode stationService", () => {
       expect(fetch).toHaveBeenCalledTimes(1);
     },
   );
+
+  it("reads a mode's boards from its declared feed alone", async () => {
+    const provider = createAgencyProvider({
+      manifest: {
+        ...manifest,
+        stationService: { routeType: "rail", boardFeed: "station_departures" },
+        realtime: {
+          feeds: [
+            ...manifest.realtime.feeds,
+            {
+              kind: "station_departures",
+              url: "https://board.test/{stopId}",
+              format: "json",
+              // The bus bay 6123 is not one of the board's stops.
+              requestStopIdPattern: "^(60\\d\\d)$",
+            },
+          ],
+        },
+      },
+      schematic,
+    });
+    const fetch = vi.fn(async (_input: RequestInfo | URL) => new Response("", { status: 404 }));
+    const source = provider.createStationsSource!({
+      fetch: fetch as unknown as typeof globalThis.fetch,
+      now: () => 1_700_000_000_000,
+    });
+    const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["campus"] }));
+    expect(card).toMatchObject({ lineIds: ["R1"], arrivals: [], arrivalsStale: true });
+    const asked = fetch.mock.calls.map(([input]) =>
+      input instanceof Request ? input.url : String(input),
+    );
+    expect(asked.sort()).toEqual(["https://board.test/6001"]);
+  });
 });
