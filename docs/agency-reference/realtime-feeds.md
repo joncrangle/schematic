@@ -33,6 +33,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `ferry_sailing_boards` | Per-terminal JSON sailing boards; see [ferry sailing boards](#ferry-sailing-boards)                                    |
 | `passio_boards`        | PassioGo per-stop boards beside GTFS-RT vehicles; see [Passio stop boards](#passio-stop-boards)                        |
 | `cadavl_swiv`          | Cadavl SWIV rider JSON: one vehicle document and per-stop boards; see [Cadavl SWIV](#cadavl-swiv)                      |
+| `peak_transit`         | Peak Transit rider JSON: ETA pairs and vehicle positions; see [Peak Transit](#peak-transit-rider-json)                 |
 
 `pollIntervalSeconds` records the publisher's intended cadence. It never
 permits polling faster than the publisher allows. `unreliableVehicleFields`
@@ -537,12 +538,14 @@ static trip on the same route and stop position.
 - The publisher answers a burst with HTTP 403: it refused the eighth request of a
   read every time. So route boards go one at a time and are reused for a minute.
   A read that asks for them sends at most 6 requests in all, which leaves 3 route
-  boards, or 2 where first calls are also read. One isolate sends the publisher at
-  most 3 uncached ones in 10 seconds, and at most 12 distinct ones a minute for
-  each agency. Routes with no row at the full stop go first, then those with
-  fewest, and a later read asks for the rest. After a failed one they are left
-  alone for five minutes, while the plain boards are still read. A route left
-  unasked for any of these reasons marks the read partial.
+  boards, or 2 where first calls are also read. The edge is sent at most 3
+  uncached ones in 10 seconds, and at most 12 distinct ones a minute for each
+  agency. Routes with no row at the full stop go first, then those with fewest,
+  and a later read asks for the rest. The count of what was asked is kept in the
+  edge cache beside the boards, so isolates share it.
+- A route board that fails or is refused marks that read partial and stops route
+  boards for five minutes, while the plain boards are still read. A route that is
+  only left unasked marks nothing: the boards' own listing is as it was.
 - Recovery is not complete. A route's board is capped at three rows too, a route
   with no bus on it yet is not asked, and a stop whose rows are all without a
   time shows no departures.
@@ -726,7 +729,9 @@ the `FEED_SWIFTLY_PUBLIC_TOKEN` deployment secret. Never
 commit the credential or put it in a browser variable.
 
 Core reads `/info/<agency-key>/routes?verbose=true` hourly to join route IDs
-and stop codes. Keep static route IDs as the canonical IDs. One predictions
+and stop codes. Keep static route IDs as the canonical IDs. When two static routes
+share a name, the directory can leave one out. Core still reads it, at the stops
+the directory lists for other routes. One predictions
 request names up to 50 stops and returns every route at them, because the
 agencies share one key. Swiftly refuses a whole request with HTTP 400 for one
 stop it no longer knows, so those stops are then asked for one at a time. Wire
@@ -1218,6 +1223,33 @@ Use a sparse `pollIntervalSeconds`, normally 60. Stop-board requests are
 sequential, capped by the invocation budget and a 60-request-per-minute host
 limit. Truncation or a failed board is partial, never a complete empty result.
 This feed serves departures only; SignalR vehicle tracking is not declared.
+
+## Peak Transit rider JSON
+
+The `peak_transit` feed kind reads the API behind a Peak Transit rider page, for an operator whose
+GTFS-Realtime export is not published. An operator that does publish
+`data.peaktransit.com/gtfsrt/<id>/` uses the ordinary protobuf feeds instead.
+
+```json
+{
+  "kind": "peak_transit",
+  "format": "json",
+  "url": "https://api.peaktransit.com/v5/index.php?app_id=_RIDER",
+  "auth": { "type": "query_param", "parameterName": "key", "secretName": "FEED_PEAK_TRANSIT_KEY" },
+  "operatorId": 196,
+  "routes": { "<peak routeID>": "<static route_id>" },
+  "stops": { "<peak stopID>": "<static stop_id>" }
+}
+```
+
+The key is the public one in the rider page's own script. The reader calls `eta`, `route2` and
+`vehicles2`, and maps Peak IDs with the two tables; build them from `route2` and `stop` against the
+static feed. An unmapped route or stop with a coming estimate makes the board partial.
+
+`eta` states two times for each route and stop and names no trip. It goes on restating the timetable
+for a route whose buses have stopped reporting, so an estimate is marked live only while a bus on its
+route has reported within three minutes. A route whose `LastETACalc` is over five minutes old gives
+no estimates.
 
 ## Passio stop boards
 

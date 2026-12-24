@@ -119,6 +119,36 @@ describe("Swiftly JSON through Core ports", () => {
     expect(await read()).toMatchObject({ partial: true });
     expect((await read()).arrivals.map((arrival) => arrival.stopId)).toContain("s1");
   });
+  it("reads a route the directory leaves out, at the stops it lists for other routes", async () => {
+    const { options, fetch } = setup();
+    const vendor = fetch.getMockImplementation()!;
+    fetch.mockImplementation(async (input) => {
+      const response = await vendor(input);
+      if (!String(input).includes("predictions")) return response;
+      const body = await response.json();
+      body.data.predictionsData.push({ ...body.data.predictionsData[0], routeId: "r2" });
+      return Response.json(body);
+    });
+    const [route] = topology.routes;
+    const unlisted = {
+      ...route!,
+      routeId: "r2",
+      stops: [...route!.stops, { id: "s9", name: "Unknown", lat: 45, lon: -63 }],
+    };
+    const result = await Effect.runPromise(
+      createGenericGtfsRealtimeSource(options).fetchRealtime({
+        ...topology,
+        routes: [route!, unlisted],
+      }),
+    );
+    expect(result.arrivals.map(({ routeId, stopId }) => [routeId, stopId])).toEqual([
+      ["r1", "s1"],
+      ["r2", "s1"],
+    ]);
+    expect(
+      fetch.mock.calls.map(([url]) => String(url)).filter((url) => url.includes("stop=")),
+    ).toEqual([expect.stringMatching(/stop=123$/)]);
+  });
   it("excludes schedule-only and final arrival calls", async () => {
     const { source } = setup([
       { ...prediction, scheduleBased: true },

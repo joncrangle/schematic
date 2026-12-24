@@ -294,6 +294,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("opentripplanner"),
   Schema.Literal("samsara_boards"),
   Schema.Literal("cityway"),
+  /** Peak Transit rider JSON, for an operator that publishes no GTFS-Realtime export. */
+  Schema.Literal("peak_transit"),
   /** Cadavl SWIV rider JSON: one vehicle document and per-stop boards. */
   Schema.Literal("cadavl_swiv"),
   Schema.Literal("passio"),
@@ -381,6 +383,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("tripshot-rider-notices"),
   Schema.Literal("service-message-list"),
   Schema.Literal("bustime-service-bulletins"),
+  Schema.Literal("peak-transit-notices"),
   Schema.Literal("etaspot-announcements"),
   Schema.Literal("downtowner-announcements"),
   Schema.Literal("opentripplanner-subway-alerts"),
@@ -1358,6 +1361,18 @@ export const RealtimeFeedConfigSchema = Schema.Union([
         }),
       ),
     ),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("peak_transit"),
+    format: Schema.Literal("json"),
+    /** Peak's number for the operator. */
+    operatorId: Schema.Int,
+    /** Peak route ID to static route ID. */
+    routes: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** Peak stop ID to static stop ID. */
+    stops: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
