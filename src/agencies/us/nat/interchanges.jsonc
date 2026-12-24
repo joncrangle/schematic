@@ -6946,6 +6946,23 @@
     ]
   },
   {
+    "id": "flixbus-us-madera-county-connection-maderaintermodalcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Madera Bus Stop",
+        "feedStopIds": [
+          "7d2e6c99-dc26-4de7-9095-f675fcf55339"
+        ]
+      },
+      {
+        "agencyId": "madera-county-connection",
+        "stationName": "Madera Intermodal Center",
+        "stationId": "madera"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-maple-grove-transit-maplegrovetransit",
     "endpoints": [
       {
