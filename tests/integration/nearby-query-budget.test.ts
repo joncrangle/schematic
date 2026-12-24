@@ -20,6 +20,9 @@ import {
   SurfaceAgencyDefaults,
   createRealtimeCacheLayer,
 } from "~/services/surface/NearbyTransit";
+import { fetchFeedStationDepartures } from "~/services/FeedStationDepartures";
+import { makeTestProvider } from "../helpers/agency-fixtures";
+import { encodeFeed, encodeSubwayTripUpdateEntity } from "../helpers/gtfs-rt-binary";
 import { loadDatabaseSync } from "../helpers/sqlite-fixture";
 
 const DatabaseSync = await loadDatabaseSync();
@@ -290,6 +293,88 @@ describe.skipIf(!DatabaseSync)("batched surface reads", () => {
         budget,
       );
       expect(budget.remaining).toBe(beforeRepeatRead);
+    } finally {
+      sqlite.close();
+    }
+  });
+
+  it("answers a many-route hub board within the budget, and repeats it without queries", async () => {
+    const sqlite = openDatabase();
+    try {
+      const routeIds = Array.from({ length: 60 }, (_, index) => `${index + 1}`);
+      insertStop(sqlite, "hub", routeIds);
+      insertStop(sqlite, "end", routeIds);
+      for (const routeId of routeIds) {
+        insertRoute(sqlite, routeId);
+        insertDirectionTrips(sqlite, routeId, 1, [`${routeId}-trip`]);
+        insert(sqlite, "route_trip_terminals", {
+          agency_id: agencyId,
+          route_id: routeId,
+          direction_id: 1,
+          terminal_stop_id: "end",
+          terminal_stop_sequence: 9,
+          trip_ids: JSON.stringify([`${routeId}-trip`]),
+        });
+      }
+      const feed = encodeFeed(
+        Math.floor(now / 1000),
+        routeIds.map((routeId) =>
+          encodeSubwayTripUpdateEntity({
+            entityId: routeId,
+            tripId: `${routeId}-trip`,
+            routeId,
+            stopId: "hub",
+            stopSequence: 1,
+            arrivalTimeSec: Math.floor(now / 1000) + 300,
+          }),
+        ),
+      );
+      const store = makeD1SurfaceDataStoreService(createSyncSqliteBinding(sqlite), { agencyId });
+      const readBoard = async () => {
+        const budget = createInvocationBudget(REQUEST_QUERY_BUDGET);
+        const cards = await runWithRequestQueryBudget(
+          () =>
+            Effect.runPromise(
+              fetchFeedStationDepartures(
+                { agencyId, stationId: "hub", stationName: "Hub", stopIds: ["hub"] },
+                {
+                  provider: makeTestProvider({
+                    id: agencyId,
+                    realtime: {
+                      feeds: [
+                        {
+                          kind: "trip_updates",
+                          url: "https://example.test/trips.pb",
+                          format: "protobuf",
+                        },
+                      ],
+                    },
+                  }),
+                  store,
+                  identities: {
+                    hasTripIdentities: false,
+                    getRoutesForTrips: () => Effect.succeed(new Map()),
+                  },
+                  fetch: async () => new Response(feed.slice()),
+                  now: () => now,
+                },
+              ),
+            ),
+          budget,
+        );
+        return {
+          labels: cards.flatMap((card) => card.arrivals.map((arrival) => arrival.label)),
+          queries: REQUEST_QUERY_BUDGET - budget.remaining,
+        };
+      };
+
+      const cold = await readBoard();
+      const warm = await readBoard();
+
+      expect(cold.labels).toHaveLength(routeIds.length);
+      expect(new Set(cold.labels)).toEqual(new Set(["\u2192 Stop end"]));
+      expect(cold.queries).toBeLessThanOrEqual(8);
+      expect(warm).toEqual({ labels: cold.labels, queries: 0 });
     } finally {
       sqlite.close();
     }

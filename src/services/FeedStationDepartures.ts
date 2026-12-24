@@ -49,7 +49,15 @@ export function fetchFeedStationDepartures(
       );
     }
     const routeIds = [...new Set(stops.flatMap((stop) => stop.routes))];
-    const routeResults = yield* Effect.all(routeIds.map((id) => store.getRoute(id)));
+    // One read for all of them, which the board's line names share.
+    const known = new Map((yield* store.getAllRoutes()).map((route) => [route.id, route]));
+    const routeResults = yield* Effect.all(
+      routeIds.map((id) => {
+        const route = known.get(id);
+        // The store may still hold the list from before a reseed added this route.
+        return route ? Effect.succeed(Option.some(route)) : store.getRoute(id);
+      }),
+    );
     if (routeResults.some(Option.isNone)) {
       return yield* Effect.fail(
         new StationsError({
