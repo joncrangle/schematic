@@ -544,17 +544,6 @@
       },
       "tripBuckets": 1
     },
-    "cache-valley-transit": {
-      "sourceHash": "ecfce9d7880208ba6735e1d47a187bc4d9fd27c59995aed4841389b67c680378",
-      "generation": "2f0f1775315326c7d97b0588d88292e977cafcef427c304df81285e955e4286d",
-      "trips": {
-        "0": {
-          "hash": "0d76644dd9156c8f1b941f5a61b901513a98fb314c29e50c3b2f7c41cc4d3d92",
-          "bytes": 30919
-        }
-      },
-      "tripBuckets": 1
-    },
     "calgary-transit": {
       "sourceHash": "c3b2162687821063be6ed1242e595a32d8a46503ab46a235b9d2f52e049a612d",
       "generation": "59ada6cbed77f26fee56d2ec5eabdb4b22e590f6f84d7cf07a1c6bb95320ffb7",
