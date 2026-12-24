@@ -98,6 +98,16 @@ The feed's ID still ties predictions to vehicles and cancellations, and
 `scheduleOnlyPredictions` still compares by it. Reseed after declaring it, because
 the seed publishes the timetable the join reads.
 
+**`loneCallJoin: { "by": "block", "timeZone": "America/Los_Angeles" }`** on a `trip_updates`
+feed that keeps a vehicle's finished trip listed until its next one starts, with that next
+departure as its only call. San Diego MTS does: 165 of 168 such calls were the first stop of the
+block's next trip, one or two hours after the listed trip's own time there. Core gives the call
+the next trip's route, direction and destination, and leaves a call before that trip's start as
+the arrival it is. Every other update must run to its trip's end, since Core takes the last of
+several calls as the arrival. The static feed needs `block_id`, and its trip IDs must match the
+live ones. Reseed after declaring it, because the seed files each trip's next one in
+`route_trip_blocks`. It can't be combined with `tripJoin` or `completeTripUpdates`.
+
 **`requestTimeoutMs`** (up to 10,000) on a `trip_updates` feed too large to arrive within
 the default 2 seconds. Without it, stops in Nearby report no live departures whenever
 the feed is slow. Station boards already wait 8 seconds.

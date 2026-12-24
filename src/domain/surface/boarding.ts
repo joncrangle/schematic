@@ -89,6 +89,25 @@ export interface BlockTrip {
 export type BlockTripLookup = (
   requests: readonly BlockTripRequest[],
 ) => Effect.Effect<ReadonlyMap<string, BlockTrip>, unknown>;
+/** One trip of a vehicle block, with where and when it first departs. */
+export interface BlockRun {
+  readonly tripId: string;
+  readonly routeId: string;
+  readonly directionId: number;
+  /** Seconds after the service day's start, as `stop_times.txt` counts them. */
+  readonly startSeconds: number;
+  readonly firstStopId: string;
+}
+/** A trip and the one its vehicle runs next, if any. */
+export interface BlockRunPair {
+  readonly own: BlockRun;
+  readonly lastStopId: string;
+  readonly next?: BlockRun;
+}
+/** Keyed by trip ID. Each request names the trip's static route, which keeps the read indexed. */
+export type BlockRunLookup = (
+  routeByTrip: ReadonlyMap<string, string>,
+) => Effect.Effect<ReadonlyMap<string, BlockRunPair>, unknown>;
 export function blockTripKey(request: BlockTripRequest): string {
   return JSON.stringify([
     request.routeId,

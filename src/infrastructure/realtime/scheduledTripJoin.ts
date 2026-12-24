@@ -1,5 +1,5 @@
 import * as Effect from "effect/Effect";
-import type { TripRoute, TripRouteLookup } from "~/domain/surface/boarding";
+import type { BlockRunLookup, TripRoute, TripRouteLookup } from "~/domain/surface/boarding";
 import type { ScheduledStopLookup, ScheduledTrip } from "~/domain/surface/scheduledStopTimes";
 import type { ProtobufReader } from "./ProtobufReader";
 import { walkFeedMessage } from "./feedMessageWalk";
@@ -11,6 +11,7 @@ import {
   type PredictionIdentityOptions,
   type SchedulePreparationOptions,
 } from "./scheduledPredictions";
+import { joinLoneCalls } from "./loneCallJoin";
 import { logger } from "~/infrastructure/logging/logger";
 
 /** How far ahead of or behind its timetable a bus may run and still be named by it. */
@@ -206,6 +207,7 @@ export function resolveFeedTrips(
     readonly tripDirectionSource?: "static";
     readonly routeIdSource?: "trip";
     readonly tripJoin?: "stops-and-time";
+    readonly loneCallJoin?: { readonly timeZone: string };
     readonly stripTripIdSuffixPattern?: string;
   },
   context: {
@@ -216,6 +218,9 @@ export function resolveFeedTrips(
     readonly getScheduledStopTimes?: ScheduledStopLookup;
     readonly getSourceAgencyScope?: SchedulePreparationOptions["getSourceAgencyScope"];
     readonly routeIds?: ReadonlySet<string>;
+    readonly getBlockRuns?: BlockRunLookup;
+    /** The only stops this read needs, when it needs no others. */
+    readonly stopIds?: ReadonlySet<string>;
   },
 ): Effect.Effect<FeedTripIdentities, unknown> {
   const { stripTripIdSuffixPattern } = feed;
@@ -235,7 +240,30 @@ export function resolveFeedTrips(
       context.restrictToSeededTrips ? "static" : feed.tripDirectionSource,
       feed.idNamespace,
       feed.routeIdSource,
-    ).pipe(Effect.map((tripRoutes) => ({ tripRoutes })));
+    ).pipe(
+      Effect.flatMap((tripRoutes): Effect.Effect<FeedTripIdentities, unknown> => {
+        const { getBlockRuns, agencyId, stopIds } = context;
+        if (!feed.loneCallJoin || !getBlockRuns) return Effect.succeed({ tripRoutes });
+        return joinLoneCalls(
+          bytes,
+          feed.loneCallJoin.timeZone,
+          tripRoutes,
+          getBlockRuns,
+          stopIds,
+        ).pipe(
+          // The call stays listed under the finished trip rather than failing the board.
+          Effect.catchCause((cause) =>
+            Effect.sync(() => {
+              logger.warn(`${agencyId} vehicle blocks could not be read`, {
+                agencyId,
+                cause: String(cause),
+              });
+              return { tripRoutes };
+            }),
+          ),
+        );
+      }),
+    );
   return Effect.gen(function* () {
     const stopAliases = yield* readStopAliases({ ...feed, ...context });
     const live = yield* Effect.try(() =>

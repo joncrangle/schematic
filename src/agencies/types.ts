@@ -2109,6 +2109,14 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     stopJoin: Schema.optional(Schema.Literal("trip-sequence")),
     /**
+     * For a feed that lists each trip to its end, but reports a vehicle between trips as one
+     * lone call under the trip it finished: names that call by the trip its block starts there.
+     * Opt-in; reseed after declaring it.
+     */
+    loneCallJoin: Schema.optional(
+      Schema.Struct({ by: Schema.Literal("block"), timeZone: TimeZoneSchema }),
+    ),
+    /**
      * With `drop`, a trip outside the published schedule dates needs a tracked vehicle, a
      * stated delay or a feed-published offset. It hides unproven live trips too. Opt-in.
      */
@@ -2124,6 +2132,18 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     Schema.makeFilter((feed) => {
       if (feed.stopJoin && (feed.tripJoin || feed.stopIdAliases))
         return { path: ["stopJoin"], issue: "can't be combined with tripJoin or stopIdAliases" };
+      if (
+        feed.loneCallJoin &&
+        (feed.tripJoin ||
+          feed.stopJoin ||
+          feed.stripTripIdSuffixPattern ||
+          feed.completeTripUpdates ||
+          feed.idNamespace)
+      )
+        return {
+          path: ["loneCallJoin"],
+          issue: "can't be combined with another join, completeTripUpdates or idNamespace",
+        };
       if (
         feed.stripTripIdSuffixPattern &&
         (feed.tripJoin || feed.stopJoin || feed.tripDirectionSource || feed.routeIdSource)
@@ -3760,6 +3780,7 @@ export interface TopologySourceContext {
 export interface RealtimeSourceContext {
   readonly getNetworkStopIds?: import("~/domain/surface/boarding").NetworkStopLookup;
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
+  readonly getBlockRuns?: import("~/domain/surface/boarding").BlockRunLookup;
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly getRoutesForTrips?: TripRouteLookup;
@@ -3780,6 +3801,7 @@ export interface StationsSourceContext {
   readonly getStopNames?: import("~/domain/surface/boarding").StopNameLookup;
   readonly getRouteNames?: import("~/domain/surface/boarding").RouteNameLookup;
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
+  readonly getBlockRuns?: import("~/domain/surface/boarding").BlockRunLookup;
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly getRoutesForTrips?: TripRouteLookup;

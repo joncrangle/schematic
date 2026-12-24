@@ -1,5 +1,6 @@
 import {
   blockTripKey,
+  type BlockRunPair,
   type BlockTrip,
   type BlockTripRequest,
   type RouteTerminal,
@@ -350,26 +351,49 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
       return trips;
     });
 
-  /** The end of each trip, by route. */
-  const readTerminals = async (tripIdsByRoute: ReadonlyMap<string, readonly string[]>) => {
-    const { wanted, tripRows } = wantedTrips(tripIdsByRoute);
-    const terminals = new Map<string, Map<string, TripTerminal>>();
-    const result = await db
-      .prepare(`WITH ${WANTED_TRIPS},
-      ends AS (${tripRows("route_trip_terminals", "r.agency_id, r.direction_id, r.terminal_stop_id, r.terminal_stop_sequence")}),
-      signs AS (${tripRows("route_trip_headsigns", "r.headsign")})
-      SELECT ends.route_id, ends.trip_id, ends.direction_id, ends.terminal_stop_id,
-        ends.terminal_stop_sequence, signs.headsign, ${ROUTE_SHORT_NAME}, ${PATTERN_ENDS}
-      FROM ends LEFT JOIN signs
-        ON signs.route_id = ends.route_id AND signs.trip_id = ends.trip_id`)
-      .bind(wanted, agencyId, agencyId)
-      .all<TripTerminalRow & { route_id: string }>();
-    for (const row of result.results ?? []) {
-      const route = terminals.get(row.route_id) ?? new Map<string, TripTerminal>();
-      terminals.set(row.route_id, route.set(row.trip_id, mapRowToTripTerminal(row)));
-    }
-    return terminals;
-  };
+  const readBlockRuns = (routeByTrip: ReadonlyMap<string, string>) =>
+    Effect.tryPromise(async () => {
+      const found = new Map<string, BlockRunPair>();
+      if (routeByTrip.size === 0) return found;
+      await ensureSurfaceSchema(db);
+      const result = await db
+        .prepare(`SELECT r.route_id, j.value AS run
+        FROM route_trip_blocks r, json_each(r.trips) j
+        WHERE r.agency_id = ? AND r.route_id IN (SELECT value FROM json_each(?))
+          AND json_extract(j.value, '$[1]') IN (SELECT value FROM json_each(?))`)
+        .bind(
+          agencyId,
+          JSON.stringify([...new Set(routeByTrip.values())]),
+          JSON.stringify([...routeByTrip.keys()]),
+        )
+        .all<{ route_id: string; run: string }>();
+      for (const row of result.results ?? []) {
+        const [blockStart, tripId, directionId, firstStopId, lastStopId, next] = JSON.parse(
+          row.run,
+        ) as [string, string, number, string?, string?, [string, string, number, number, string]?];
+        if (!firstStopId || !lastStopId) continue;
+        found.set(tripId, {
+          lastStopId,
+          own: {
+            tripId,
+            routeId: row.route_id,
+            directionId,
+            startSeconds: Number(blockStart.slice(blockStart.lastIndexOf("|") + 1)),
+            firstStopId,
+          },
+          ...(next && {
+            next: {
+              tripId: next[0],
+              routeId: next[1],
+              directionId: next[2],
+              startSeconds: next[3],
+              firstStopId: next[4],
+            },
+          }),
+        });
+      }
+      return found;
+    });
 
   const readTripTerminals = (routeId: string, tripIds: readonly string[]) =>
     Effect.tryPromise(async () => {
@@ -688,6 +712,7 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
     readNearbyCandidates,
     readRouteDirectionIds,
     readTripsByBlockStart,
+    readBlockRuns,
     readTripTerminals,
     readDirectionsForTrips,
     readRoutesForTrips,

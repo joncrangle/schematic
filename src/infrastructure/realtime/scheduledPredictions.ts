@@ -36,6 +36,8 @@ export interface PredictionIdentityOptions {
   readonly unplacedStopIds?: ReadonlySet<string>;
   /** Static trip by feed trip ID, present only for a feed declaring `tripJoin`. */
   readonly staticTripIds?: ReadonlyMap<string, string>;
+  /** Updates run to the trip's end, and `staticTripIds` holds only lone calls that are departures. */
+  readonly loneCallJoin?: { readonly timeZone: string };
   readonly scheduledStops?: ReadonlyMap<string, ScheduledStopTime>;
   /** Present only for a feed that drops unproven trips absent from this set. */
   readonly trackedTripIds?: ReadonlySet<string>;
@@ -73,7 +75,10 @@ export function statesDelay(stop: ReturnType<typeof readLiveStopUpdate>): boolea
 }
 /** Marks a joined feed's trip with its static counterpart, or with null when none fits. */
 export function staticTripField(tripId: string, options: PredictionIdentityOptions) {
-  return options.staticTripIds ? { staticTripId: options.staticTripIds.get(tripId) ?? null } : {};
+  const staticTripId = options.staticTripIds?.get(tripId);
+  // A joined lone call leaves its stop, even where a loop also ends there.
+  if (options.loneCallJoin) return staticTripId ? { staticTripId, departureConfirmed: true } : {};
+  return options.staticTripIds ? { staticTripId: staticTripId ?? null } : {};
 }
 export function canonicalFeedStopId(value: string, options: PredictionIdentityOptions): string {
   const id = namespaceFeedId(value, options.idNamespace);
@@ -577,6 +582,7 @@ export function prepareScheduledPredictions(
     );
     const identity = {
       completeTripUpdates: options.completeTripUpdates,
+      loneCallJoin: options.loneCallJoin,
       stopSequenceZero: options.stopSequenceZero,
       skippedOriginIsPlaceholder: options.skippedOriginIsPlaceholder,
       noDataIsDelayed: options.noDataIsDelayed,
