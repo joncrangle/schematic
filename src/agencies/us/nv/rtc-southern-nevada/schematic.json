@@ -1,0 +1,1714 @@
+{
+  "viewBoxWidth": 1960,
+  "viewBoxHeight": 1460,
+  "lines": [
+    {
+      "id": "201",
+      "name": "Tropicana",
+      "color": "#00ADF1",
+      "points": [
+        {
+          "x": 200,
+          "y": 920
+        },
+        {
+          "x": 1440,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "202",
+      "name": "Flamingo",
+      "color": "#F69223",
+      "points": [
+        {
+          "x": 200,
+          "y": 800
+        },
+        {
+          "x": 1430,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "SX",
+      "name": "Sahara Express",
+      "color": "#F7C600",
+      "points": [
+        {
+          "x": 80,
+          "y": 500
+        },
+        {
+          "x": 80,
+          "y": 540
+        },
+        {
+          "x": 160,
+          "y": 620
+        },
+        {
+          "x": 1200,
+          "y": 620
+        },
+        {
+          "x": 1280,
+          "y": 700
+        },
+        {
+          "x": 1320,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "206",
+      "name": "Charleston",
+      "color": "#9B4F96",
+      "points": [
+        {
+          "x": 80,
+          "y": 500
+        },
+        {
+          "x": 740,
+          "y": 500
+        },
+        {
+          "x": 800,
+          "y": 440
+        },
+        {
+          "x": 822,
+          "y": 440
+        },
+        {
+          "x": 882,
+          "y": 500
+        },
+        {
+          "x": 1440,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "115",
+      "name": "Nellis – Stephanie",
+      "color": "#6B6E75",
+      "points": [
+        {
+          "x": 1320,
+          "y": 80
+        },
+        {
+          "x": 1320,
+          "y": 1360
+        }
+      ]
+    },
+    {
+      "id": "113",
+      "name": "Las Vegas Blvd North",
+      "color": "#00913E",
+      "points": [
+        {
+          "x": 820,
+          "y": 420
+        },
+        {
+          "x": 1160,
+          "y": 80
+        },
+        {
+          "x": 1320,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "BHX",
+      "name": "Boulder Highway Express",
+      "color": "#0067B1",
+      "points": [
+        {
+          "x": 800,
+          "y": 414
+        },
+        {
+          "x": 934,
+          "y": 414
+        },
+        {
+          "x": 1840,
+          "y": 1320
+        }
+      ]
+    },
+    {
+      "id": "RED LINE",
+      "name": "Red Line – Maryland Pkwy",
+      "color": "#EE1D23",
+      "points": [
+        {
+          "x": 620,
+          "y": 427
+        },
+        {
+          "x": 880,
+          "y": 427
+        },
+        {
+          "x": 880,
+          "y": 1080
+        },
+        {
+          "x": 800,
+          "y": 1160
+        },
+        {
+          "x": 700,
+          "y": 1160
+        }
+      ]
+    },
+    {
+      "id": "DEUCE",
+      "name": "The Deuce on the Strip",
+      "color": "#F69223",
+      "points": [
+        {
+          "x": 700,
+          "y": 1160
+        },
+        {
+          "x": 640,
+          "y": 1100
+        },
+        {
+          "x": 640,
+          "y": 580
+        },
+        {
+          "x": 880,
+          "y": 340
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "summerlin",
+      "name": "Downtown Summerlin",
+      "x": 80,
+      "y": 500,
+      "lines": ["SX", "206"],
+      "label": {
+        "x": 80,
+        "y": 470,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "charleston-rainbow",
+      "name": "Charleston & Rainbow",
+      "x": 340,
+      "y": 500,
+      "lines": ["206"],
+      "label": {
+        "x": 340,
+        "y": 470,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "charleston-decatur",
+      "name": "Charleston & Decatur",
+      "x": 500,
+      "y": 500,
+      "lines": ["206"],
+      "label": {
+        "x": 500,
+        "y": 540,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sahara-rainbow",
+      "name": "Sahara & Rainbow",
+      "x": 340,
+      "y": 620,
+      "lines": ["SX"],
+      "label": {
+        "x": 340,
+        "y": 590,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sahara-decatur",
+      "name": "Sahara & Decatur",
+      "x": 500,
+      "y": 620,
+      "lines": ["SX"],
+      "label": {
+        "x": 500,
+        "y": 660,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sahara-strip",
+      "name": "Sahara & Strip",
+      "x": 640,
+      "y": 620,
+      "lines": ["SX", "DEUCE"],
+      "label": {
+        "x": 666,
+        "y": 646,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sahara-maryland",
+      "name": "Sahara & Maryland",
+      "x": 880,
+      "y": 620,
+      "lines": ["SX", "RED LINE"],
+      "label": {
+        "x": 906,
+        "y": 646,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sahara-boulder",
+      "name": "Sahara & Boulder Hwy",
+      "x": 1140,
+      "y": 620,
+      "lines": ["SX", "BHX"],
+      "label": {
+        "x": 1166,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "flamingo-west",
+      "name": "Grand Canyon & Flamingo",
+      "x": 200,
+      "y": 800,
+      "lines": ["202"],
+      "label": {
+        "x": 200,
+        "y": 770,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "flamingo-rainbow",
+      "name": "Flamingo & Rainbow",
+      "x": 340,
+      "y": 800,
+      "lines": ["202"],
+      "label": {
+        "x": 340,
+        "y": 840,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "flamingo-decatur",
+      "name": "Flamingo & Decatur",
+      "x": 500,
+      "y": 800,
+      "lines": ["202"],
+      "label": {
+        "x": 500,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "flamingo-strip",
+      "name": "Flamingo & Strip",
+      "x": 640,
+      "y": 800,
+      "lines": ["202", "DEUCE"],
+      "label": {
+        "x": 666,
+        "y": 826,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "flamingo-maryland",
+      "name": "Flamingo & Maryland",
+      "x": 880,
+      "y": 800,
+      "lines": ["202", "RED LINE"],
+      "label": {
+        "x": 906,
+        "y": 826,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "flamingo-boulder",
+      "name": "Flamingo & Nellis",
+      "x": 1320,
+      "y": 800,
+      "lines": ["202", "115", "BHX"],
+      "label": {
+        "x": 1294,
+        "y": 780,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "harmon-boulder",
+      "name": "Harmon & Boulder Hwy",
+      "x": 1430,
+      "y": 800,
+      "lines": ["202"],
+      "label": {
+        "x": 1458,
+        "y": 800,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tropicana-west",
+      "name": "Tropicana & Fort Apache",
+      "x": 200,
+      "y": 920,
+      "lines": ["201"],
+      "label": {
+        "x": 200,
+        "y": 960,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tropicana-rainbow",
+      "name": "Tropicana & Rainbow",
+      "x": 340,
+      "y": 920,
+      "lines": ["201"],
+      "label": {
+        "x": 340,
+        "y": 890,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tropicana-decatur",
+      "name": "Tropicana & Decatur",
+      "x": 500,
+      "y": 920,
+      "lines": ["201"],
+      "label": {
+        "x": 500,
+        "y": 960,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tropicana-strip",
+      "name": "Tropicana & Strip",
+      "x": 640,
+      "y": 920,
+      "lines": ["201", "DEUCE"],
+      "label": {
+        "x": 666,
+        "y": 946,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tropicana-maryland",
+      "name": "Tropicana & Maryland",
+      "x": 880,
+      "y": 920,
+      "lines": ["201", "RED LINE"],
+      "label": {
+        "x": 906,
+        "y": 946,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tropicana-nellis",
+      "name": "Tropicana & Nellis",
+      "x": 1320,
+      "y": 920,
+      "lines": ["201", "115"],
+      "label": {
+        "x": 1294,
+        "y": 960,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tropicana-boulder",
+      "name": "Tropicana & Boulder Hwy",
+      "x": 1440,
+      "y": 920,
+      "lines": ["201", "BHX"],
+      "label": {
+        "x": 1468,
+        "y": 920,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "btc",
+      "name": "Bonneville Transit Center",
+      "x": 810,
+      "y": 427,
+      "lines": ["206", "113", "BHX", "RED LINE", "DEUCE"],
+      "label": {
+        "x": 740,
+        "y": 393,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fremont",
+      "name": "Fremont Street",
+      "x": 888,
+      "y": 346,
+      "lines": ["113", "DEUCE"],
+      "label": {
+        "x": 862,
+        "y": 332,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "medical",
+      "name": "Medical District",
+      "x": 620,
+      "y": 427,
+      "lines": ["RED LINE"],
+      "label": {
+        "x": 592,
+        "y": 427,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "carson-maryland",
+      "name": "Carson & Maryland",
+      "x": 880,
+      "y": 420,
+      "lines": ["BHX", "RED LINE"],
+      "label": {
+        "x": 910,
+        "y": 410,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "charleston-maryland",
+      "name": "Charleston & Maryland",
+      "x": 880,
+      "y": 500,
+      "lines": ["206", "RED LINE"],
+      "label": {
+        "x": 854,
+        "y": 538,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "charleston-eastern",
+      "name": "Charleston & Fremont",
+      "x": 1020,
+      "y": 500,
+      "lines": ["206", "BHX"],
+      "label": {
+        "x": 1046,
+        "y": 480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "charleston-nellis",
+      "name": "Charleston & Nellis",
+      "x": 1320,
+      "y": 500,
+      "lines": ["206", "115"],
+      "label": {
+        "x": 1294,
+        "y": 538,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "charleston-sloan",
+      "name": "Charleston & Sloan",
+      "x": 1440,
+      "y": 500,
+      "lines": ["206"],
+      "label": {
+        "x": 1464,
+        "y": 500,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sunrise",
+      "name": "Sunrise Hospital",
+      "x": 880,
+      "y": 710,
+      "lines": ["RED LINE"],
+      "label": {
+        "x": 908,
+        "y": 710,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "unlv",
+      "name": "UNLV",
+      "x": 880,
+      "y": 860,
+      "lines": ["RED LINE"],
+      "label": {
+        "x": 908,
+        "y": 860,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Harry Reid Airport",
+      "x": 880,
+      "y": 1030,
+      "lines": ["RED LINE"],
+      "label": {
+        "x": 908,
+        "y": 1030,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sstt",
+      "name": "South Strip Transit Terminal",
+      "x": 700,
+      "y": 1160,
+      "lines": ["RED LINE", "DEUCE"],
+      "label": {
+        "x": 700,
+        "y": 1204,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "convention",
+      "name": "Wynn & Fashion Show",
+      "x": 640,
+      "y": 710,
+      "lines": ["DEUCE"],
+      "label": {
+        "x": 612,
+        "y": 710,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mandalay",
+      "name": "Mandalay Bay",
+      "x": 640,
+      "y": 1030,
+      "lines": ["DEUCE"],
+      "label": {
+        "x": 612,
+        "y": 1030,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cashman",
+      "name": "Cashman Center",
+      "x": 954,
+      "y": 286,
+      "lines": ["113"],
+      "label": {
+        "x": 926,
+        "y": 286,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "civic-center",
+      "name": "Civic Center",
+      "x": 1040,
+      "y": 200,
+      "lines": ["113"],
+      "label": {
+        "x": 1012,
+        "y": 200,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cheyenne-lvb",
+      "name": "Cheyenne & Las Vegas Blvd",
+      "x": 1100,
+      "y": 140,
+      "lines": ["113"],
+      "label": {
+        "x": 1072,
+        "y": 140,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "craig-lvb",
+      "name": "Craig & Las Vegas Blvd",
+      "x": 1320,
+      "y": 80,
+      "lines": ["115", "113"],
+      "label": {
+        "x": 1348,
+        "y": 80,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nellis-cheyenne",
+      "name": "Nellis & Cheyenne",
+      "x": 1320,
+      "y": 220,
+      "lines": ["115"],
+      "label": {
+        "x": 1348,
+        "y": 220,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nellis-owens",
+      "name": "Nellis & Owens",
+      "x": 1320,
+      "y": 360,
+      "lines": ["115"],
+      "label": {
+        "x": 1348,
+        "y": 360,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nellis-di",
+      "name": "Nellis & Desert Inn",
+      "x": 1320,
+      "y": 700,
+      "lines": ["SX", "115"],
+      "label": {
+        "x": 1348,
+        "y": 700,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sunset-stephanie",
+      "name": "Sunset & Stephanie",
+      "x": 1320,
+      "y": 1120,
+      "lines": ["115"],
+      "label": {
+        "x": 1292,
+        "y": 1120,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "horizon-ridge",
+      "name": "Stephanie & Horizon Ridge",
+      "x": 1320,
+      "y": 1360,
+      "lines": ["115"],
+      "label": {
+        "x": 1292,
+        "y": 1360,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "galleria",
+      "name": "Sunset & Boulder Hwy",
+      "x": 1600,
+      "y": 1080,
+      "lines": ["BHX"],
+      "label": {
+        "x": 1626,
+        "y": 1060,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "henderson",
+      "name": "Downtown Henderson",
+      "x": 1720,
+      "y": 1200,
+      "lines": ["BHX"],
+      "label": {
+        "x": 1746,
+        "y": 1180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "csn",
+      "name": "CSN Henderson",
+      "x": 1840,
+      "y": 1320,
+      "lines": ["BHX"],
+      "label": {
+        "x": 1812,
+        "y": 1332,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "201": [
+      "tropicana-west",
+      "tropicana-rainbow",
+      "tropicana-decatur",
+      "tropicana-strip",
+      "tropicana-maryland",
+      "tropicana-nellis",
+      "tropicana-boulder"
+    ],
+    "202": [
+      "flamingo-west",
+      "flamingo-rainbow",
+      "flamingo-decatur",
+      "flamingo-strip",
+      "flamingo-maryland",
+      "flamingo-boulder",
+      "harmon-boulder"
+    ],
+    "SX": [
+      "summerlin",
+      "sahara-rainbow",
+      "sahara-decatur",
+      "sahara-strip",
+      "sahara-maryland",
+      "sahara-boulder",
+      "nellis-di"
+    ],
+    "206": [
+      "summerlin",
+      "charleston-rainbow",
+      "charleston-decatur",
+      "btc",
+      "charleston-maryland",
+      "charleston-eastern",
+      "charleston-nellis",
+      "charleston-sloan"
+    ],
+    "115": [
+      "craig-lvb",
+      "nellis-cheyenne",
+      "nellis-owens",
+      "charleston-nellis",
+      "nellis-di",
+      "flamingo-boulder",
+      "tropicana-nellis",
+      "sunset-stephanie",
+      "horizon-ridge"
+    ],
+    "113": ["btc", "fremont", "cashman", "civic-center", "cheyenne-lvb", "craig-lvb"],
+    "BHX": [
+      "btc",
+      "carson-maryland",
+      "charleston-eastern",
+      "sahara-boulder",
+      "flamingo-boulder",
+      "tropicana-boulder",
+      "galleria",
+      "henderson",
+      "csn"
+    ],
+    "RED LINE": [
+      "medical",
+      "btc",
+      "carson-maryland",
+      "charleston-maryland",
+      "sahara-maryland",
+      "sunrise",
+      "flamingo-maryland",
+      "unlv",
+      "tropicana-maryland",
+      "airport",
+      "sstt"
+    ],
+    "DEUCE": [
+      "sstt",
+      "mandalay",
+      "tropicana-strip",
+      "flamingo-strip",
+      "convention",
+      "sahara-strip",
+      "btc",
+      "fremont"
+    ]
+  },
+  "stationAliases": {
+    "id:34": "fremont",
+    "id:259": "flamingo-boulder",
+    "id:260": "flamingo-boulder",
+    "id:270": "harmon-boulder",
+    "id:314": "tropicana-boulder",
+    "id:452": "charleston-eastern",
+    "id:461": "charleston-decatur",
+    "id:462": "charleston-decatur",
+    "id:473": "charleston-decatur",
+    "id:474": "charleston-decatur",
+    "id:479": "charleston-eastern",
+    "id:497": "charleston-maryland",
+    "id:503": "charleston-nellis",
+    "id:504": "charleston-nellis",
+    "id:515": "charleston-rainbow",
+    "id:516": "charleston-rainbow",
+    "id:519": "charleston-rainbow",
+    "id:529": "charleston-sloan",
+    "id:677": "craig-lvb",
+    "id:679": "craig-lvb",
+    "id:917": "flamingo-maryland",
+    "id:923": "flamingo-boulder",
+    "id:928": "flamingo-decatur",
+    "id:933": "flamingo-decatur",
+    "id:934": "flamingo-decatur",
+    "id:957": "flamingo-strip",
+    "id:958": "flamingo-strip",
+    "id:961": "flamingo-maryland",
+    "id:962": "flamingo-maryland",
+    "id:965": "flamingo-boulder",
+    "id:978": "flamingo-rainbow",
+    "id:980": "flamingo-rainbow",
+    "id:985": "flamingo-boulder",
+    "id:989": "flamingo-rainbow",
+    "id:1017": "charleston-eastern",
+    "id:1024": "charleston-eastern",
+    "id:1031": "sahara-boulder",
+    "id:1078": "harmon-boulder",
+    "id:1136": "csn",
+    "id:1137": "csn",
+    "id:1273": "cashman",
+    "id:1274": "cashman",
+    "id:1281": "craig-lvb",
+    "id:1332": "flamingo-strip",
+    "id:1339": "flamingo-strip",
+    "id:1348": "mandalay",
+    "id:1351": "tropicana-strip",
+    "id:1353": "convention",
+    "id:1354": "convention",
+    "id:1358": "fremont",
+    "id:1363": "mandalay",
+    "id:1364": "mandalay",
+    "id:1371": "tropicana-strip",
+    "id:1375": "mandalay",
+    "id:1378": "tropicana-strip",
+    "id:1391": "sahara-strip",
+    "id:1392": "sahara-strip",
+    "id:1407": "sahara-strip",
+    "id:1726": "charleston-maryland",
+    "id:1727": "charleston-maryland",
+    "id:1733": "flamingo-maryland",
+    "id:1735": "flamingo-maryland",
+    "id:1739": "carson-maryland",
+    "id:1742": "unlv",
+    "id:1749": "sahara-maryland",
+    "id:1758": "tropicana-maryland",
+    "id:1759": "tropicana-maryland",
+    "id:1763": "sahara-maryland",
+    "id:1764": "sahara-maryland",
+    "id:1772": "sunrise",
+    "id:1773": "sunrise",
+    "id:1774": "tropicana-maryland",
+    "id:1775": "tropicana-maryland",
+    "id:1778": "unlv",
+    "id:1779": "unlv",
+    "id:1785": "airport",
+    "id:1819": "tropicana-boulder",
+    "id:1849": "flamingo-boulder",
+    "id:1855": "nellis-cheyenne",
+    "id:1856": "nellis-cheyenne",
+    "id:1857": "charleston-nellis",
+    "id:1858": "charleston-nellis",
+    "id:1859": "nellis-cheyenne",
+    "id:1860": "nellis-cheyenne",
+    "id:1862": "nellis-di",
+    "id:1863": "nellis-di",
+    "id:1869": "flamingo-boulder",
+    "id:1873": "nellis-di",
+    "id:1887": "nellis-cheyenne",
+    "id:1888": "nellis-cheyenne",
+    "id:1890": "nellis-owens",
+    "id:1891": "nellis-owens",
+    "id:1898": "charleston-nellis",
+    "id:1902": "tropicana-nellis",
+    "id:1903": "tropicana-nellis",
+    "id:2245": "tropicana-rainbow",
+    "id:2401": "sahara-decatur",
+    "id:2402": "sahara-decatur",
+    "id:2404": "sahara-decatur",
+    "id:2417": "sahara-boulder",
+    "id:2419": "sahara-boulder",
+    "id:2426": "sahara-strip",
+    "id:2439": "sahara-maryland",
+    "id:2441": "sahara-maryland",
+    "id:2444": "sahara-boulder",
+    "id:2454": "sahara-strip",
+    "id:2456": "sahara-rainbow",
+    "id:2457": "sahara-rainbow",
+    "id:2604": "sunset-stephanie",
+    "id:2605": "sunset-stephanie",
+    "id:2606": "sunset-stephanie",
+    "id:2787": "tropicana-boulder",
+    "id:2792": "tropicana-decatur",
+    "id:2793": "tropicana-decatur",
+    "id:2795": "tropicana-decatur",
+    "id:2796": "tropicana-boulder",
+    "id:2813": "tropicana-strip",
+    "id:2815": "tropicana-maryland",
+    "id:2816": "tropicana-maryland",
+    "id:2827": "tropicana-nellis",
+    "id:2828": "tropicana-nellis",
+    "id:2838": "tropicana-rainbow",
+    "id:2839": "tropicana-rainbow",
+    "id:2864": "tropicana-rainbow",
+    "id:3217": "tropicana-rainbow",
+    "id:3692": "charleston-sloan",
+    "id:4280": "civic-center",
+    "id:4281": "civic-center",
+    "id:4284": "cheyenne-lvb",
+    "id:4288": "craig-lvb",
+    "id:4292": "cheyenne-lvb",
+    "id:4296": "civic-center",
+    "id:4297": "civic-center",
+    "id:5283": "horizon-ridge",
+    "id:5439": "craig-lvb",
+    "id:5464": "btc",
+    "id:5465": "btc",
+    "id:5713": "medical",
+    "id:5730": "flamingo-west",
+    "id:5745": "tropicana-west",
+    "id:5756": "tropicana-west",
+    "id:5854": "csn",
+    "id:5877": "tropicana-boulder",
+    "id:6026": "sstt",
+    "id:6027": "sstt",
+    "id:6028": "sstt",
+    "id:6029": "sstt",
+    "id:6031": "sstt",
+    "id:6034": "sstt",
+    "id:6036": "sstt",
+    "id:6038": "sstt",
+    "id:6039": "sstt",
+    "id:6040": "sstt",
+    "id:6042": "sstt",
+    "id:6043": "sstt",
+    "id:6154": "fremont",
+    "id:6157": "btc",
+    "id:6158": "btc",
+    "id:6159": "btc",
+    "id:6185": "cheyenne-lvb",
+    "id:6193": "charleston-maryland",
+    "id:6199": "fremont",
+    "id:6201": "fremont",
+    "id:6213": "btc",
+    "id:6214": "btc",
+    "id:6215": "btc",
+    "id:6216": "btc",
+    "id:6218": "btc",
+    "id:6220": "btc",
+    "id:6222": "btc",
+    "id:6223": "btc",
+    "id:6224": "btc",
+    "id:6226": "btc",
+    "id:6228": "btc",
+    "id:6241": "charleston-eastern",
+    "id:6242": "sahara-boulder",
+    "id:6245": "tropicana-boulder",
+    "id:6246": "galleria",
+    "id:6247": "henderson",
+    "id:6251": "henderson",
+    "id:6252": "galleria",
+    "id:6253": "henderson",
+    "id:6283": "charleston-eastern",
+    "id:6296": "fremont",
+    "id:6298": "sahara-strip",
+    "id:6393": "charleston-maryland",
+    "id:6456": "tropicana-west",
+    "id:6479": "summerlin",
+    "id:6480": "summerlin",
+    "id:6533": "sahara-strip",
+    "id:6649": "flamingo-strip",
+    "id:6687": "flamingo-strip",
+    "id:6689": "tropicana-west",
+    "id:6808": "btc",
+    "id:6841": "carson-maryland",
+    "id:6842": "carson-maryland",
+    "id:7219": "charleston-eastern",
+    "id:7236": "craig-lvb",
+    "id:7372": "flamingo-strip",
+    "id:7373": "tropicana-strip",
+    "id:7384": "mandalay",
+    "id:7393": "tropicana-strip",
+    "id:7435": "unlv",
+    "id:7437": "carson-maryland",
+    "id:7438": "carson-maryland",
+    "id:7440": "btc",
+    "id:7441": "btc",
+    "id:7442": "medical",
+    "id:7457": "charleston-maryland"
+  },
+  "badges": [
+    {
+      "line": "201",
+      "num": "201",
+      "x": 1080,
+      "y": 950,
+      "color": "#00ADF1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "202",
+      "num": "202",
+      "x": 1080,
+      "y": 830,
+      "color": "#F69223",
+      "textColor": "#000000"
+    },
+    {
+      "line": "SX",
+      "num": "SX",
+      "x": 230,
+      "y": 650,
+      "color": "#F7C600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "206",
+      "num": "206",
+      "x": 210,
+      "y": 530,
+      "color": "#9B4F96",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "115",
+      "num": "115",
+      "x": 1350,
+      "y": 1240,
+      "color": "#6B6E75",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "113",
+      "num": "113",
+      "x": 1230,
+      "y": 110,
+      "color": "#00913E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "BHX",
+      "num": "BHX",
+      "x": 1530,
+      "y": 980,
+      "color": "#0067B1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "RED LINE",
+      "num": "RED",
+      "x": 710,
+      "y": 455,
+      "color": "#EE1D23",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "DEUCE",
+      "num": "DEUCE",
+      "x": 608,
+      "y": 560,
+      "color": "#F69223",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1960,
+      "minY": 0,
+      "maxY": 1460
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -115.242915,
+    "refLonEast": -115.06486,
+    "refXWest": 340,
+    "refXEast": 1320,
+    "refLatNorth": 36.239355,
+    "refLatSouth": 36.100388,
+    "refYNorth": 80,
+    "refYSouth": 920
+  },
+  "stationIndex": [
+    {
+      "id": "btc",
+      "schematicId": "btc",
+      "name": "Bonneville Transit Center",
+      "lat": 36.163565,
+      "lon": -115.148728,
+      "lines": ["113", "206", "BHX", "DEUCE", "RED LINE"],
+      "platformIds": [
+        "5464",
+        "5465",
+        "6157",
+        "6158",
+        "6159",
+        "6213",
+        "6214",
+        "6215",
+        "6216",
+        "6218",
+        "6220",
+        "6222",
+        "6223",
+        "6224",
+        "6226",
+        "6228",
+        "6808",
+        "7440",
+        "7441"
+      ],
+      "departureRouteIds": [
+        "105",
+        "106",
+        "108",
+        "113",
+        "206",
+        "207",
+        "208",
+        "214",
+        "215",
+        "401",
+        "BHX",
+        "CX",
+        "DEUCE",
+        "DVX",
+        "RED LINE"
+      ]
+    },
+    {
+      "id": "carson-maryland",
+      "schematicId": "carson-maryland",
+      "name": "Carson & Maryland",
+      "lat": 36.165129,
+      "lon": -115.133206,
+      "lines": ["BHX", "RED LINE"],
+      "platformIds": ["1739", "6841", "6842", "7437", "7438"],
+      "departureRouteIds": ["208", "BHX", "RED LINE"]
+    },
+    {
+      "id": "cashman",
+      "schematicId": "cashman",
+      "name": "Cashman Center",
+      "lat": 36.178181,
+      "lon": -115.135317,
+      "lines": ["113"],
+      "platformIds": ["1273", "1274"],
+      "departureRouteIds": ["113"]
+    },
+    {
+      "id": "charleston-decatur",
+      "schematicId": "charleston-decatur",
+      "name": "Charleston & Decatur",
+      "lat": 36.159224,
+      "lon": -115.210909,
+      "lines": ["206"],
+      "platformIds": ["461", "462", "473", "474"],
+      "departureRouteIds": ["206"]
+    },
+    {
+      "id": "charleston-eastern",
+      "schematicId": "charleston-eastern",
+      "name": "Charleston & Fremont",
+      "lat": 36.155321,
+      "lon": -115.111989,
+      "lines": ["206", "BHX"],
+      "platformIds": ["1017", "1024", "452", "479", "6241", "6283", "7219"],
+      "departureRouteIds": ["206", "BHX"]
+    },
+    {
+      "id": "charleston-maryland",
+      "schematicId": "charleston-maryland",
+      "name": "Charleston & Maryland",
+      "lat": 36.158577,
+      "lon": -115.136788,
+      "lines": ["206", "RED LINE"],
+      "platformIds": ["1726", "1727", "497", "6193", "6393", "7457"],
+      "departureRouteIds": ["206", "208", "RED LINE"]
+    },
+    {
+      "id": "charleston-nellis",
+      "schematicId": "charleston-nellis",
+      "name": "Charleston & Nellis",
+      "lat": 36.15952,
+      "lon": -115.062163,
+      "lines": ["115", "206"],
+      "platformIds": ["1857", "1858", "1898", "503", "504"],
+      "departureRouteIds": ["115", "206"]
+    },
+    {
+      "id": "charleston-rainbow",
+      "schematicId": "charleston-rainbow",
+      "name": "Charleston & Rainbow",
+      "lat": 36.158991,
+      "lon": -115.244627,
+      "lines": ["206"],
+      "platformIds": ["515", "516", "519"],
+      "departureRouteIds": ["206"]
+    },
+    {
+      "id": "charleston-sloan",
+      "schematicId": "charleston-sloan",
+      "name": "Charleston & Sloan",
+      "lat": 36.159313,
+      "lon": -115.045216,
+      "lines": ["206"],
+      "platformIds": ["3692", "529"],
+      "departureRouteIds": ["206"]
+    },
+    {
+      "id": "cheyenne-lvb",
+      "schematicId": "cheyenne-lvb",
+      "name": "Cheyenne & Las Vegas Blvd",
+      "lat": 36.217236,
+      "lon": -115.093926,
+      "lines": ["113"],
+      "platformIds": ["4284", "4292", "6185"],
+      "departureRouteIds": ["113"]
+    },
+    {
+      "id": "civic-center",
+      "schematicId": "civic-center",
+      "name": "Civic Center",
+      "lat": 36.201298,
+      "lon": -115.121136,
+      "lines": ["113"],
+      "platformIds": ["4280", "4281", "4296", "4297"],
+      "departureRouteIds": ["113"]
+    },
+    {
+      "id": "craig-lvb",
+      "schematicId": "craig-lvb",
+      "name": "Craig & Las Vegas Blvd",
+      "lat": 36.238269,
+      "lon": -115.05852,
+      "lines": ["113", "115"],
+      "platformIds": ["1281", "4288", "5439", "677", "679", "7236"],
+      "departureRouteIds": ["113", "115", "219"]
+    },
+    {
+      "id": "csn",
+      "schematicId": "csn",
+      "name": "CSN Henderson",
+      "lat": 36.012528,
+      "lon": -114.962088,
+      "lines": ["BHX"],
+      "platformIds": ["1136", "1137", "5854"],
+      "departureRouteIds": ["221", "BHX"]
+    },
+    {
+      "id": "henderson",
+      "schematicId": "henderson",
+      "name": "Downtown Henderson",
+      "lat": 36.035906,
+      "lon": -114.986496,
+      "lines": ["BHX"],
+      "platformIds": ["6247", "6251", "6253"],
+      "departureRouteIds": ["BHX"]
+    },
+    {
+      "id": "summerlin",
+      "schematicId": "summerlin",
+      "name": "Downtown Summerlin",
+      "lat": 36.153043,
+      "lon": -115.330926,
+      "lines": ["206", "SX"],
+      "platformIds": ["6479", "6480"],
+      "departureRouteIds": ["206", "SX"]
+    },
+    {
+      "id": "flamingo-decatur",
+      "schematicId": "flamingo-decatur",
+      "name": "Flamingo & Decatur",
+      "lat": 36.115658,
+      "lon": -115.204247,
+      "lines": ["202"],
+      "platformIds": ["928", "933", "934"],
+      "departureRouteIds": ["202"]
+    },
+    {
+      "id": "flamingo-maryland",
+      "schematicId": "flamingo-maryland",
+      "name": "Flamingo & Maryland",
+      "lat": 36.114925,
+      "lon": -115.137706,
+      "lines": ["202", "RED LINE"],
+      "platformIds": ["1733", "1735", "917", "961", "962"],
+      "departureRouteIds": ["202", "RED LINE"]
+    },
+    {
+      "id": "flamingo-boulder",
+      "schematicId": "flamingo-boulder",
+      "name": "Flamingo & Nellis",
+      "lat": 36.114277,
+      "lon": -115.064527,
+      "lines": ["115", "202", "BHX"],
+      "platformIds": ["1849", "1869", "259", "260", "923", "965", "985"],
+      "departureRouteIds": ["115", "202", "BHX"]
+    },
+    {
+      "id": "flamingo-rainbow",
+      "schematicId": "flamingo-rainbow",
+      "name": "Flamingo & Rainbow",
+      "lat": 36.114381,
+      "lon": -115.242402,
+      "lines": ["202"],
+      "platformIds": ["978", "980", "989"],
+      "departureRouteIds": ["202"]
+    },
+    {
+      "id": "flamingo-strip",
+      "schematicId": "flamingo-strip",
+      "name": "Flamingo & Strip",
+      "lat": 36.112511,
+      "lon": -115.172729,
+      "lines": ["202", "DEUCE"],
+      "platformIds": ["1332", "1339", "6649", "6687", "7372", "957", "958"],
+      "departureRouteIds": ["202", "DEUCE"]
+    },
+    {
+      "id": "fremont",
+      "schematicId": "fremont",
+      "name": "Fremont Street",
+      "lat": 36.16953,
+      "lon": -115.140609,
+      "lines": ["113", "DEUCE"],
+      "platformIds": ["1358", "34", "6154", "6199", "6201", "6296"],
+      "departureRouteIds": ["113", "207", "215", "DEUCE"]
+    },
+    {
+      "id": "5730",
+      "schematicId": "flamingo-west",
+      "name": "Grand Canyon & Flamingo",
+      "lat": 36.111881,
+      "lon": -115.305951,
+      "lines": ["202"],
+      "platformIds": ["5730"],
+      "departureRouteIds": ["202"]
+    },
+    {
+      "id": "harmon-boulder",
+      "schematicId": "harmon-boulder",
+      "name": "Harmon & Boulder Hwy",
+      "lat": 36.108748,
+      "lon": -115.05807,
+      "lines": ["202"],
+      "platformIds": ["1078", "270"],
+      "departureRouteIds": ["202", "BHX"]
+    },
+    {
+      "id": "1785",
+      "schematicId": "airport",
+      "name": "Harry Reid Airport",
+      "lat": 36.085359,
+      "lon": -115.147959,
+      "lines": ["RED LINE"],
+      "platformIds": ["1785"],
+      "departureRouteIds": ["108", "RED LINE"]
+    },
+    {
+      "id": "mandalay",
+      "schematicId": "mandalay",
+      "name": "Mandalay Bay",
+      "lat": 36.090364,
+      "lon": -115.172673,
+      "lines": ["DEUCE"],
+      "platformIds": ["1348", "1363", "1364", "1375", "7384"],
+      "departureRouteIds": ["119", "DEUCE"]
+    },
+    {
+      "id": "medical",
+      "schematicId": "medical",
+      "name": "Medical District",
+      "lat": 36.163905,
+      "lon": -115.165358,
+      "lines": ["RED LINE"],
+      "platformIds": ["5713", "7442"],
+      "departureRouteIds": ["206", "RED LINE"]
+    },
+    {
+      "id": "nellis-cheyenne",
+      "schematicId": "nellis-cheyenne",
+      "name": "Nellis & Cheyenne",
+      "lat": 36.21489,
+      "lon": -115.06205,
+      "lines": ["115"],
+      "platformIds": ["1855", "1856", "1859", "1860", "1887", "1888"],
+      "departureRouteIds": ["115", "218"]
+    },
+    {
+      "id": "nellis-di",
+      "schematicId": "nellis-di",
+      "name": "Nellis & Desert Inn",
+      "lat": 36.130407,
+      "lon": -115.065199,
+      "lines": ["115", "SX"],
+      "platformIds": ["1862", "1863", "1873"],
+      "departureRouteIds": ["115", "SX"]
+    },
+    {
+      "id": "nellis-owens",
+      "schematicId": "nellis-owens",
+      "name": "Nellis & Owens",
+      "lat": 36.189591,
+      "lon": -115.062055,
+      "lines": ["115"],
+      "platformIds": ["1890", "1891"],
+      "departureRouteIds": ["115", "209"]
+    },
+    {
+      "id": "sahara-boulder",
+      "schematicId": "sahara-boulder",
+      "name": "Sahara & Boulder Hwy",
+      "lat": 36.146203,
+      "lon": -115.101677,
+      "lines": ["BHX", "SX"],
+      "platformIds": ["1031", "2417", "2419", "2444", "6242"],
+      "departureRouteIds": ["BHX", "SX"]
+    },
+    {
+      "id": "sahara-decatur",
+      "schematicId": "sahara-decatur",
+      "name": "Sahara & Decatur",
+      "lat": 36.144668,
+      "lon": -115.204711,
+      "lines": ["SX"],
+      "platformIds": ["2401", "2402", "2404"],
+      "departureRouteIds": ["SX"]
+    },
+    {
+      "id": "sahara-maryland",
+      "schematicId": "sahara-maryland",
+      "name": "Sahara & Maryland",
+      "lat": 36.14141,
+      "lon": -115.136761,
+      "lines": ["RED LINE", "SX"],
+      "platformIds": ["1749", "1763", "1764", "2439", "2441"],
+      "departureRouteIds": ["RED LINE", "SX"]
+    },
+    {
+      "id": "sahara-rainbow",
+      "schematicId": "sahara-rainbow",
+      "name": "Sahara & Rainbow",
+      "lat": 36.143995,
+      "lon": -115.241914,
+      "lines": ["SX"],
+      "platformIds": ["2456", "2457"],
+      "departureRouteIds": ["SX"]
+    },
+    {
+      "id": "sahara-strip",
+      "schematicId": "sahara-strip",
+      "name": "Sahara & Strip",
+      "lat": 36.144327,
+      "lon": -115.156746,
+      "lines": ["DEUCE", "SX"],
+      "platformIds": ["1391", "1392", "1407", "2426", "2454", "6298", "6533"],
+      "departureRouteIds": ["DEUCE", "SX"]
+    },
+    {
+      "id": "sstt",
+      "schematicId": "sstt",
+      "name": "South Strip Transit Terminal",
+      "lat": 36.068293,
+      "lon": -115.164349,
+      "lines": ["DEUCE", "RED LINE"],
+      "platformIds": [
+        "6026",
+        "6027",
+        "6028",
+        "6029",
+        "6031",
+        "6034",
+        "6036",
+        "6038",
+        "6039",
+        "6040",
+        "6042",
+        "6043"
+      ],
+      "departureRouteIds": ["104", "117", "122", "212", "217", "CX", "DEUCE", "RED LINE"]
+    },
+    {
+      "id": "5283",
+      "schematicId": "horizon-ridge",
+      "name": "Stephanie & Horizon Ridge",
+      "lat": 36.022358,
+      "lon": -115.047123,
+      "lines": ["115"],
+      "platformIds": ["5283"],
+      "departureRouteIds": ["115"]
+    },
+    {
+      "id": "sunrise",
+      "schematicId": "sunrise",
+      "name": "Sunrise Hospital",
+      "lat": 36.13338,
+      "lon": -115.137006,
+      "lines": ["RED LINE"],
+      "platformIds": ["1772", "1773"],
+      "departureRouteIds": ["RED LINE"]
+    },
+    {
+      "id": "galleria",
+      "schematicId": "galleria",
+      "name": "Sunset & Boulder Hwy",
+      "lat": 36.065282,
+      "lon": -115.011283,
+      "lines": ["BHX"],
+      "platformIds": ["6246", "6252"],
+      "departureRouteIds": ["212", "BHX"]
+    },
+    {
+      "id": "sunset-stephanie",
+      "schematicId": "sunset-stephanie",
+      "name": "Sunset & Stephanie",
+      "lat": 36.064903,
+      "lon": -115.046295,
+      "lines": ["115"],
+      "platformIds": ["2604", "2605", "2606"],
+      "departureRouteIds": ["115"]
+    },
+    {
+      "id": "tropicana-boulder",
+      "schematicId": "tropicana-boulder",
+      "name": "Tropicana & Boulder Hwy",
+      "lat": 36.100609,
+      "lon": -115.054369,
+      "lines": ["201", "BHX"],
+      "platformIds": ["1819", "2787", "2796", "314", "5877", "6245"],
+      "departureRouteIds": ["201", "BHX"]
+    },
+    {
+      "id": "tropicana-decatur",
+      "schematicId": "tropicana-decatur",
+      "name": "Tropicana & Decatur",
+      "lat": 36.101048,
+      "lon": -115.205317,
+      "lines": ["201"],
+      "platformIds": ["2792", "2793", "2795"],
+      "departureRouteIds": ["201"]
+    },
+    {
+      "id": "tropicana-west",
+      "schematicId": "tropicana-west",
+      "name": "Tropicana & Fort Apache",
+      "lat": 36.100182,
+      "lon": -115.298009,
+      "lines": ["201"],
+      "platformIds": ["5745", "5756", "6456", "6689"],
+      "departureRouteIds": ["120", "201"]
+    },
+    {
+      "id": "tropicana-maryland",
+      "schematicId": "tropicana-maryland",
+      "name": "Tropicana & Maryland",
+      "lat": 36.097862,
+      "lon": -115.136757,
+      "lines": ["201", "RED LINE"],
+      "platformIds": ["1758", "1759", "1774", "1775", "2815", "2816"],
+      "departureRouteIds": ["201", "RED LINE"]
+    },
+    {
+      "id": "tropicana-nellis",
+      "schematicId": "tropicana-nellis",
+      "name": "Tropicana & Nellis",
+      "lat": 36.101108,
+      "lon": -115.063848,
+      "lines": ["115", "201"],
+      "platformIds": ["1902", "1903", "2827", "2828"],
+      "departureRouteIds": ["115", "201"]
+    },
+    {
+      "id": "tropicana-rainbow",
+      "schematicId": "tropicana-rainbow",
+      "name": "Tropicana & Rainbow",
+      "lat": 36.098852,
+      "lon": -115.243239,
+      "lines": ["201"],
+      "platformIds": ["2245", "2838", "2839", "2864", "3217"],
+      "departureRouteIds": ["101", "201"]
+    },
+    {
+      "id": "tropicana-strip",
+      "schematicId": "tropicana-strip",
+      "name": "Tropicana & Strip",
+      "lat": 36.099836,
+      "lon": -115.173216,
+      "lines": ["201", "DEUCE"],
+      "platformIds": ["1351", "1371", "1378", "2813", "7373", "7393"],
+      "departureRouteIds": ["201", "202", "DEUCE"]
+    },
+    {
+      "id": "unlv",
+      "schematicId": "unlv",
+      "name": "UNLV",
+      "lat": 36.109814,
+      "lon": -115.137411,
+      "lines": ["RED LINE"],
+      "platformIds": ["1742", "1778", "1779", "7435"],
+      "departureRouteIds": ["RED LINE"]
+    },
+    {
+      "id": "convention",
+      "schematicId": "convention",
+      "name": "Wynn & Fashion Show",
+      "lat": 36.126887,
+      "lon": -115.168166,
+      "lines": ["DEUCE"],
+      "platformIds": ["1353", "1354"],
+      "departureRouteIds": ["DEUCE"]
+    }
+  ]
+}
