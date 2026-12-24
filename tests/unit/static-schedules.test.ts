@@ -589,6 +589,24 @@ it("lists the trips running between two instants, whichever service day they bel
     ["P", at("00:50")],
     ["Q", at("01:20")],
   ]);
+  expect(
+    await Effect.runPromise(
+      lookup.stopsByTrip!([
+        { tripId: "overnight", routeId: "R" },
+        { tripId: "unknown", routeId: "R" },
+      ]),
+    ),
+  ).toEqual(
+    new Map([
+      [
+        "overnight",
+        new Map([
+          [1, "P"],
+          [2, "Q"],
+        ]),
+      ],
+    ]),
+  );
   // A feed can keep running trips its calendar removed that day.
   const holiday = await lookupFor(route, "2026-10-26T12:00:00Z");
   const removed = (ignore?: true) => {

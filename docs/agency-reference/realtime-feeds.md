@@ -96,6 +96,18 @@ The feed's ID still ties predictions to vehicles and cancellations, and
 `scheduleOnlyPredictions` still compares by it. Reseed after declaring it, because
 the seed publishes the timetable the join reads.
 
+**`stopJoin: "trip-sequence"`** on a `trip_updates` feed whose trip IDs and stop
+sequences are the static ones but whose stop IDs come from another export. Core
+reads each trip's published stop at the sequence the feed states. A detoured trip
+can run on renumbered stops: it states a sequence the timetable lacks, or a stop the
+timetable has at another one. Core learns nothing from such a trip. It leaves out a
+call it can't place and marks the boards that call may belong to partial. Before
+declaring it, check on a live capture that the feed's scheduled times match the
+timetable at the joined stops. The joined feed's raw route IDs also resolve through the
+timetable, so an agency keyed on short names needs no `routeLineMap` for them.
+Reseed after declaring it, because the seed publishes the timetable the join reads.
+The join reads those static files, not the database.
+
 **`stopIdOverrides`** maps a stop ID a trip feed publishes to the static stop it
 serves, for a stop the static feed omits. Declare one only after a live capture
 shows the stop on trips whose static call at the same sequence, and whose

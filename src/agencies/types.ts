@@ -1716,6 +1716,12 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     tripJoin: Schema.optional(Schema.Literal("stops-and-time")),
     /**
+     * For a feed whose trip IDs and stop sequences are the static ones but whose stop IDs come
+     * from another export: places a call by its trip's published stop at that sequence. A call
+     * it can't place is left out and marks the boards it may belong to partial. Opt-in.
+     */
+    stopJoin: Schema.optional(Schema.Literal("trip-sequence")),
+    /**
      * With `drop`, a trip outside the published schedule dates needs a tracked vehicle, a
      * stated delay or a feed-published offset. It hides unproven live trips too. Opt-in.
      */
@@ -1729,6 +1735,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ),
   }).check(
     Schema.makeFilter((feed) => {
+      if (feed.stopJoin && (feed.tripJoin || feed.stopIdAliases))
+        return { path: ["stopJoin"], issue: "can't be combined with tripJoin or stopIdAliases" };
       if (
         feed.unstartedTrips &&
         feed.scheduleOnlyPredictions !== "drop" &&
