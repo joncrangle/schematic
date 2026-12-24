@@ -157,9 +157,12 @@ function compile() {
     cityIntro: /\bservice (?:adjustments|changes) will be in effect:$/iu,
     transitWord:
       /\b(?:bus(?:es)?|transit|routes?|lines?|shuttles?|trolleys?|trains?|rail|rid(?:es?|ers?|ing)|passengers?|paratransit|dial-a-ride|services?|stops?|fares?|trips?)\b/u,
-    /** A salutation to the agency's own riders. */
+    /** A salutation to the agency's own riders, with any "please be aware that" after it. */
     greeting:
-      /^(?:attn|attention):? (?:all )?(?<owner>(?:[\p{L}&'-]+ ){0,6}?)(?:passengers|riders|customers)[:,] +/iu,
+      /^(?:(?:attn|attention):? (?:all )?|dear (?:all )?)(?<owner>(?:[\p{L}&'-]+ ){0,6}?)(?:passengers|riders|customers)[:,] +(?:please be (?:aware|advised) that +)?/iu,
+    /** A holiday named over the salutation of the notice that dates it. */
+    greetingHeading:
+      /^holiday schedule: (?:christmas(?: eve| day)?|new year['\u2019]?s(?: eve| day)?)[ \t]*\r?\n(?=dear )/imu,
     joined:
       /(?:\b(?:from|to|through|thru|until|till|and|or|after|before|by)|[&,\u2013\u2014-])\s*$/iu,
     titleDays: new RegExp(
@@ -570,6 +573,7 @@ function withServiceNames(text: string, { alertInterpretation }: Agency): string
 /** Drops a salutation, unless it is to the riders of a route or of another agency. */
 const withoutGreeting = (text: string, agency: Agency): string =>
   text
+    .replace(compiled!.greetingHeading, "")
     .split(/\r?\n/u)
     .map((line) =>
       line.replace(compiled!.greeting, (greeting, ...match) => {

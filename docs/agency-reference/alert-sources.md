@@ -1703,7 +1703,9 @@ These run after decoding, for direct and daemon sources alike:
   "Christmas Day (Fri Dec 25): no service except 991." adds a severe part for every line in
   `lineIds` but 991, and never one for the network. The route left running must be one of
   `lineIds`, and no other sentence may name the day. A greeting such as "Attn All FAT
-  Passengers:" is passed over, unless it is to a route's or another agency's riders.
+  Passengers:" or "Dear Riders, please be aware that" is passed over, unless it is to a route's
+  or another agency's riders. So is a "Holiday Schedule: Christmas Day" line right above a
+  "Dear" salutation.
 
   A stated loss may list up to eight days or ranges, each written in words or as "12/24/2026",
   with its weekday and with its holiday before or after it. "FAT will be closed 12/24/2026 -
