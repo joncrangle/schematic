@@ -487,6 +487,21 @@ and marks only those holding it as live. Where a board fills the marker for untr
 `scheduledTimeField` time and is never live. `cancelledField` also drops the words `canceled`,
 `cancelled` and `skipped`.
 
+Some boards need more than paths:
+
+- `requestStopNames`, on the feed, maps each static stop ID to the station name the publisher asks
+  for in `{stopId}`. A stop missing from it counts as unread. Stops given the same name share a
+  board.
+- `keyedGroups: true` reads an answer whose one key changes, such as a title with the time, and
+  holds a list of direction groups. Set `routesPath` and `departuresField` to `$`.
+- `delayStatus` adds a delay given in words (`On Time`, `5 min`) to `timeField`. A call at
+  `cancelledMinutes` is excluded, for a publisher that writes a cancellation as `999 min`.
+- `routeFallbackFields` lists the fields to try, in order, when the route in `routeIdField` doesn't
+  serve the stop. A through train is often listed under the line it came from, so its destination
+  names the right one. All the values go in `routeAliases`. When none of them serves the stop, the
+  train goes on a line that does, because the board proves it calls there. On a shared board, a
+  train whose route serves only the other stop is listed there instead.
+
 Where one request can name several stops, declare `stopBatch`. `{stopId}` then takes up to
 `maxStops` comma-separated IDs, so a hub costs one request. The answer must be one flat list:
 set `departuresField: "$"`, name each row's stop in `stopField`, and point `answeredPath` and

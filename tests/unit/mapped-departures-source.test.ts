@@ -275,3 +275,84 @@ it("reads numeric live flags and extended local departure times across midnight"
     }),
   ]);
 });
+
+it("reads a board asked for by name that lists through trains under the line they came from", async () => {
+  const row = {
+    path: "N",
+    depart_time: "2026-10-28 16:05:00.000",
+    sched: "2026-10-28 16:04:00.000",
+  };
+  const answer = {
+    "Hub Departures: October 28, 2026, 4:00 pm": [
+      {
+        Northbound: [
+          { ...row, id: "own", line: "Trunk Line", to: "East", status: "On Time", next: "Next" },
+          { ...row, id: "through", line: "Coast Line", to: "East", status: "7 min", next: null },
+          {
+            ...row,
+            id: "elsewhere",
+            line: "Coast Line",
+            to: "Uptown",
+            status: "On Time",
+            next: "N",
+          },
+          { ...row, id: "beside", line: "Side Line", to: "West", status: "On Time", next: "N" },
+          { ...row, id: "unnamed", line: null, to: "Elsewhere", status: "Boarding", next: null },
+          { ...row, id: "cancelled", line: "Trunk Line", to: "East", status: "999 min" },
+        ],
+      },
+      { Southbound: [] },
+    ],
+  };
+  const fetch = vi.fn(async (input: RequestInfo | URL) =>
+    String(input).endsWith("Hub%20TC") ? Response.json(answer) : new Response("", { status: 400 }),
+  );
+  const source = createGenericGtfsRealtimeSource({
+    agencyId: "named-board",
+    fetch: fetch as unknown as typeof globalThis.fetch,
+    now: () => now,
+    feeds: [
+      {
+        kind: "station_departures",
+        format: "json",
+        url: "https://named.test/board?station={stopId}",
+        requestStopNames: { s1: "Hub TC", s9: "Hub TC" },
+        responseMapping: {
+          keyedGroups: true,
+          routesPath: "$",
+          departuresField: "$",
+          routeIdField: "line",
+          routeFallbackFields: ["to"],
+          routeAliases: { "Trunk Line": "A1", "Coast Line": "C3", "Side Line": "S9", East: "A1" },
+          directionField: "path",
+          tripIdField: "id",
+          headsignField: "to",
+          timeField: "depart_time",
+          scheduledTimeField: "sched",
+          timeZone: "America/Chicago",
+          delayStatus: { field: "status", cancelledMinutes: 999 },
+          realtimeMarkerField: "next",
+        },
+      },
+    ],
+  });
+  const [trunk] = topology.routes;
+  const shared = {
+    ...topology,
+    routes: [trunk, { ...trunk, routeId: "S9", stops: [{ ...trunk.stops[0], id: "s9" }] }],
+  };
+  const read = (stopId: string) =>
+    Effect.runPromise(source.fetchRealtime(shared, { stopIds: new Set([stopId]) }));
+  const { arrivals } = await read("s1");
+  const due = Date.parse("2026-10-28T21:05:00Z");
+  expect(arrivals).toMatchObject([
+    { tripId: "own", routeId: "A1", predictedTime: due, delaySeconds: 60, isRealtime: true },
+    { tripId: "through", routeId: "A1", predictedTime: due + 420_000, isRealtime: false },
+    { tripId: "elsewhere", routeId: "A1", headsign: "Uptown", predictedTime: due },
+    { tripId: "unnamed", routeId: "A1", predictedTime: due },
+  ]);
+  expect(arrivals).toHaveLength(4);
+  // The other stop on the same board lists its own train, and any that neither stop's line names.
+  const { arrivals: beside } = await read("s9");
+  expect(beside.map(({ tripId }) => tripId)).toEqual(["elsewhere", "beside", "unnamed"]);
+});

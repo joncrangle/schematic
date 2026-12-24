@@ -1272,6 +1272,26 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   realtimePresenceField: Schema.optional(NonBlankStringSchema),
   /** A call is live only when this field holds something; the others stay as timetable calls. */
   realtimeMarkerField: Schema.optional(NonBlankStringSchema),
+  /**
+   * A delay in words, for a board whose `timeField` leaves the delay out: "On Time" or "5 min".
+   * A call at `cancelledMinutes` is cancelled.
+   */
+  delayStatus: Schema.optional(
+    Schema.Struct({
+      field: NonBlankStringSchema,
+      cancelledMinutes: Schema.optional(PositiveFiniteNumberSchema),
+    }),
+  ),
+  /**
+   * Fields read after `routeIdField`, in order, when its route doesn't serve the stop. For a board
+   * that names a through train by the line it came from. Requires `routeAliases`.
+   */
+  routeFallbackFields: Schema.optional(NonEmptyStringArraySchema),
+  /**
+   * The answer is one object with a single, changing key that holds a list of groups, each an
+   * object of departure lists. Every departure is read as one flat list.
+   */
+  keyedGroups: Schema.optional(Schema.Literal(true)),
   /** Marker values that name no tracked vehicle; a call holding one is a timetable call too. */
   untrackedPattern: Schema.optional(IncidentIdentityPatternSchema),
   routesPath: NonBlankStringSchema,
@@ -1312,6 +1332,8 @@ const stationDeparturesFeedSchema = Schema.Struct({
   bodyTemplate: Schema.optional(Schema.Record(NonBlankStringSchema, Schema.String)),
   dateTimezone: Schema.optional(TimeZoneSchema),
   requestStopIdPattern: Schema.optional(IncidentIdentityPatternSchema),
+  /** Static stop ID to the station name the publisher asks for, in place of the ID in `{stopId}`. */
+  requestStopNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   /**
    * Terminal platforms that a line's trips leave from, the only ones this feed asks about. While
    * one lists trips, the bulk feed's calls for that line at the station stay off the card.
@@ -1356,6 +1378,24 @@ const stationDeparturesFeedSchema = Schema.Struct({
       return { path: ["pageToken", "url"], issue: "must share the feed's origin" };
     if (feed.pageToken && !feed.responseMapping)
       return { path: ["pageToken"], issue: "requires responseMapping" };
+    if (feed.requestStopNames && (feed.requestStopIdPattern || !feed.responseMapping))
+      return {
+        path: ["requestStopNames"],
+        issue: "requires responseMapping, without requestStopIdPattern",
+      };
+    if (feed.responseMapping?.routeFallbackFields && !feed.responseMapping.routeAliases)
+      return {
+        path: ["responseMapping", "routeFallbackFields"],
+        issue: "requires routeAliases",
+      };
+    if (
+      feed.responseMapping?.keyedGroups &&
+      (feed.responseMapping.routesPath !== "$" || feed.responseMapping.departuresField !== "$")
+    )
+      return {
+        path: ["responseMapping", "keyedGroups"],
+        issue: "requires routesPath and departuresField to be $",
+      };
     const { timeFormat, timeZone, dateField } = feed.responseMapping ?? {};
     if (feed.responseMapping?.untrackedPattern && !feed.responseMapping.realtimeMarkerField)
       return {
