@@ -3566,12 +3566,12 @@
       }
     },
     "pullman-transit": {
-      "sourceHash": "438b249f64912784f996de85ecb078af4d71f5621aa096ef683c5b3e753e324b",
-      "generation": "6361959fd508869b1c63c50ff78335656ba15d624c81cb40c109fe510b63f24a",
+      "sourceHash": "80e983186930cc0d7f359a1f685de4012a4f39210ebda3c462fc331d72e05c97",
+      "generation": "9f686147e63d1cc2f14c3943d6e2043e18f0e62861fb78e4371452535b136e49",
       "trips": {
         "0": {
-          "hash": "cc481c743319ceed024b63a9a09a2dbbce8f2a95ef6cf35b9602560dd894b3ad",
-          "bytes": 1351
+          "hash": "668cc363642bc0d761355e7d5fa08149780142b442b9feaa964c27156509dac7",
+          "bytes": 4475
         }
       },
       "tripBuckets": 1

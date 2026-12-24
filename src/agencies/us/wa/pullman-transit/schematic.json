@@ -664,7 +664,7 @@
       "lon": -117.147749,
       "lines": ["CSE", "Wheat"],
       "platformIds": ["3053442", "3053990"],
-      "departureRouteIds": ["3545", "3989"]
+      "departureRouteIds": ["3139", "3545", "3989"]
     },
     {
       "id": "terre-view",
@@ -684,7 +684,7 @@
       "lon": -117.159189,
       "lines": ["Blue", "CSE", "Lentil", "Loop", "Paradise", "Silver", "Wheat"],
       "platformIds": ["12426807", "12899566", "9766759", "9767756"],
-      "departureRouteIds": ["3135", "3137", "3138", "3544", "3545", "3549", "3989"]
+      "departureRouteIds": ["3135", "3137", "3138", "3139", "3544", "3545", "3549", "3989", "5328"]
     },
     {
       "id": "3052770",
@@ -734,7 +734,7 @@
       "lon": -117.165812,
       "lines": ["CSE", "Silver", "Wheat"],
       "platformIds": ["3052128"],
-      "departureRouteIds": ["3137", "3545", "3989"]
+      "departureRouteIds": ["3137", "3545", "3989", "5328"]
     },
     {
       "id": "3052090",
