@@ -138,43 +138,8 @@
     "statedClosures": [
       {
         "date": "2026-12-25",
-        "text": "For Friday, 12/25/2026, we will not be offering any services due to Christmas.",
+        "text": "Also, be advised that for Friday, 12/25/2026, we will not be offering any services due to Christmas.",
         "url": "https://valleymetro.transloc.com/routes"
-      },
-      {
-        "date": "2027-01-01",
-        "text": "Valley Metro's published timetable feed runs no service on this date.",
-        "url": "https://www.lrgvdc.org/valleymetro.html"
-      },
-      {
-        "date": "2027-03-26",
-        "text": "Valley Metro's published timetable feed runs no service on this date.",
-        "url": "https://www.lrgvdc.org/valleymetro.html"
-      },
-      {
-        "date": "2027-05-31",
-        "text": "Valley Metro's published timetable feed runs no service on this date.",
-        "url": "https://www.lrgvdc.org/valleymetro.html"
-      },
-      {
-        "date": "2027-09-06",
-        "text": "Valley Metro's published timetable feed runs no service on this date.",
-        "url": "https://www.lrgvdc.org/valleymetro.html"
-      },
-      {
-        "date": "2027-11-11",
-        "text": "Valley Metro's published timetable feed runs no service on this date.",
-        "url": "https://www.lrgvdc.org/valleymetro.html"
-      },
-      {
-        "date": "2027-11-25",
-        "text": "Valley Metro's published timetable feed runs no service on this date.",
-        "url": "https://www.lrgvdc.org/valleymetro.html"
-      },
-      {
-        "date": "2027-12-25",
-        "text": "Valley Metro's published timetable feed runs no service on this date.",
-        "url": "https://www.lrgvdc.org/valleymetro.html"
       }
     ],
     "datedSentencesTimezone": "America/Chicago",
