@@ -193,6 +193,18 @@
         }
       },
       {
+        "priority": 615,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": ["\\bcancell?ed\\b[^.\\n]{0,30}\\bservices?\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "severe"
+        }
+      },
+      {
         "priority": 610,
         "match": {
           "sourceField": "category",
