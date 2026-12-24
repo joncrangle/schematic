@@ -2139,6 +2139,12 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     noDataIsDelayed: Schema.optional(Schema.Literal(true)),
     /**
+     * For a feed whose NO_DATA calls are a named vehicle waiting to start its trip: takes each
+     * one's time from the operator's NextBus prediction for that vehicle. Without one the call
+     * stays hidden. Read by route cards only. Opt-in.
+     */
+    noDataTimes: Schema.optional(Schema.Literal("nextbus")),
+    /**
      * For a feed whose trip IDs come from another export than the static feed: names each
      * trip's static counterpart by route, stop order and time, and ignores ID matches. Opt-in.
      */

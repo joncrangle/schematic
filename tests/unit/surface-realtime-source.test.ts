@@ -315,6 +315,74 @@ describe("RealtimeSource (Core seam, D1)", () => {
   });
 });
 
+it("times a waiting vehicle's next trip from its own NextBus prediction", async () => {
+  const now = 1_700_000_000_000;
+  const seconds = now / 1000;
+  const trip = (id: string, vehicle: string, dueAt?: number) =>
+    encodeMessage(
+      2,
+      concatBuffers(
+        encodeString(1, id),
+        encodeMessage(
+          3,
+          concatBuffers(
+            encodeMessage(1, concatBuffers(encodeString(1, id), encodeString(5, "R1"))),
+            encodeMessage(
+              2,
+              concatBuffers(
+                encodeVarintField(1, 1),
+                ...(dueAt ? [encodeMessage(2, encodeVarintField(2, dueAt))] : []),
+                encodeString(4, "S1"),
+                ...(dueAt ? [] : [encodeVarintField(5, 2)]),
+              ),
+            ),
+            encodeMessage(3, encodeString(1, vehicle)),
+          ),
+        ),
+      ),
+    );
+  const trips = concatBuffers(
+    encodeFeedHeader(seconds),
+    trip("current", "7", seconds + 120),
+    trip("waiting", "7"),
+    trip("unpredicted", "8"),
+  );
+  const at = (vehicle: string, after: number) => ({ vehicle, epochTime: `${now + after * 1000}` });
+  const source = createGenericGtfsRealtimeSource({
+    agencyId: "sample",
+    feeds: [
+      {
+        kind: "trip_updates",
+        url: "https://example.test/waiting-trips",
+        format: "protobuf",
+        noDataTimes: "nextbus",
+      },
+      { kind: "nextbus", url: "https://example.test/nextbus", format: "json" },
+    ],
+    fetch: (async (input: RequestInfo | URL) =>
+      String(input).includes("nextbus")
+        ? new Response(
+            JSON.stringify({
+              predictions: {
+                direction: { prediction: [at("7", 150), at("9", 300), at("7", 1500)] },
+              },
+            }),
+          )
+        : new Response(new Uint8Array(trips))) as typeof globalThis.fetch,
+    now: () => now,
+  });
+
+  const snapshot = await Effect.runPromise(
+    source.fetchRealtime(makeStaticSnapshot(), { stopIds: new Set(["S1"]) }),
+  );
+
+  // Vehicle 7's 150-second prediction is its current trip, and no feed times vehicle 8.
+  expect(snapshot.arrivals.map((call) => [call.tripId, call.predictedTime - now])).toEqual([
+    ["current", 120_000],
+    ["waiting", 1_500_000],
+  ]);
+});
+
 it("keeps a selected operator's live vehicle and departures", async () => {
   const source = createGenericGtfsRealtimeSource({
     agencyId: "sample",

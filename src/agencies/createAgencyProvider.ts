@@ -193,6 +193,13 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
   }
 
   if (
+    realtimeFeeds.some((feed) => feed.kind === "trip_updates" && feed.noDataTimes) &&
+    !realtimeFeeds.some((feed) => feed.kind === "nextbus")
+  ) {
+    throw new Error(`Agency "${manifest.id}": noDataTimes needs a nextbus feed`);
+  }
+
+  if (
     realtimeFeeds.some((feed) => feed.kind === "connexionz_boards") &&
     !realtimeFeeds.some((feed) => feed.kind === "trip_updates")
   ) {

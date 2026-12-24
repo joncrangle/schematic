@@ -225,6 +225,13 @@ qualifies. Declare it after comparing the feed with the tracker: elsewhere
 `NO_DATA` marks a stop already passed, a cancelled trip or a bus nobody tracks,
 and Core keeps those hidden. It reads nothing from the timetable.
 
+**`noDataTimes: "nextbus"`** on the `trip_updates` feed, for a feed whose
+`NO_DATA` calls belong to a vehicle waiting at a terminal to start its next trip.
+Nearby route cards then ask the agency's `nextbus` feed for that vehicle at that
+stop and list the operator's own time; a call it has no prediction for stays
+hidden. A read asks once per affected route and stop, at most 20 times. Station
+cards don't read it. Compare the two feeds by vehicle ID before declaring it.
+
 **`departureGraceSeconds`** on the `trip_updates` feed, for a feed that
 under-reports small delays: it keeps predicting the timetable while a vehicle
 runs a few minutes late, so the departure would leave the card before the vehicle
@@ -628,7 +635,8 @@ Workers limitation with dated evidence in the agency's issue.
 
 An agency with a NextBus/UmoIQ-compatible provider may add
 `{ "kind": "nextbus", "url": "…", "format": "json" }` beside its GTFS-RT feeds.
-Core uses it only when the GTFS-RT vehicle or arrival feed is unavailable. The
+Core uses it only when the GTFS-RT vehicle or arrival feed is unavailable, or for
+the calls [`noDataTimes`](#gtfs-rt-quirks) names. The
 declaration is the only place for the upstream URL and agency query parameters.
 
 With no GTFS-RT or `station_departures` feed, station cards read it too, one

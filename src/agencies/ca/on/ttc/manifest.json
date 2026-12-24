@@ -147,6 +147,7 @@
         "kind": "trip_updates",
         "url": "https://gtfsrt.ttc.ca/trips/update?format=binary",
         "format": "protobuf",
+        "noDataTimes": "nextbus",
         "pollIntervalSeconds": 15
       },
       {

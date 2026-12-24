@@ -50,9 +50,18 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
   const row = () => (
     <div
       data-testid="direction-arrivals-row"
-      class="flex min-w-0 items-center gap-2 overflow-hidden"
+      class={cn(
+        "flex min-w-0 items-center gap-x-2 gap-y-1 overflow-hidden",
+        props.hasDelayed && "flex-wrap",
+      )}
     >
-      <div class="flex min-w-0 items-center gap-1.5">
+      {/* Three times and "Delayed" outgrow a station card, so they drop below a label this short. */}
+      <div
+        class={cn(
+          "flex min-w-0 items-center gap-1.5",
+          props.hasDelayed && "max-w-max grow basis-24",
+        )}
+      >
         <Show when={props.lineId}>
           <LineBadgeCircle
             lineIds={[props.lineId!]}
