@@ -71,6 +71,23 @@
   ],
   "popularSurfaceRoutes": ["1", "2", "3", "4", "8"],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day – Dec. 25 Transit closed Parabus only.",
+        "url": "https://saultstemarie.ca/wp-content/uploads/2025/09/Yearly-holiday-Transit-schedule.pdf"
+      },
+      {
+        "date": "2026-12-26",
+        "text": "Boxing Day – Dec. 26 Transit closed Parabus only",
+        "url": "https://saultstemarie.ca/wp-content/uploads/2025/09/Yearly-holiday-Transit-schedule.pdf"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day – Jan. 1 Transit closed",
+        "url": "https://saultstemarie.ca/wp-content/uploads/2025/09/Yearly-holiday-Transit-schedule.pdf"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "8"],
     "rules": [
       {

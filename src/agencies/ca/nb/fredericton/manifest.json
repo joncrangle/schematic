@@ -92,6 +92,23 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "December 25&26 - No Service",
+        "url": "https://www.fredericton.ca/city-government/news/city-fredericton-holiday-hours-and-schedules-2026"
+      },
+      {
+        "date": "2026-12-26",
+        "text": "December 25&26 - No Service",
+        "url": "https://www.fredericton.ca/city-government/news/city-fredericton-holiday-hours-and-schedules-2026"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "January 1 – No Service",
+        "url": "https://www.fredericton.ca/city-government/news/city-fredericton-holiday-hours-and-schedules-2026"
+      }
+    ],
     "lineIds": ["10N", "12N", "14N", "16N", "300", "11S", "13S", "17S"]
   },
   "cityPresets": [

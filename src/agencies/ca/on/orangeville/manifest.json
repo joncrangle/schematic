@@ -143,6 +143,23 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Friday, Dec. 25 – no service",
+        "url": "https://www.orangeville.ca/news-releases/town-of-orangeville-2026-christmas-holiday-and-new-years-hours"
+      },
+      {
+        "date": "2026-12-26",
+        "text": "Saturday, Dec. 26 – no service",
+        "url": "https://www.orangeville.ca/news-releases/town-of-orangeville-2026-christmas-holiday-and-new-years-hours"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Friday, Jan. 1 – no service",
+        "url": "https://www.orangeville.ca/news-releases/town-of-orangeville-2026-christmas-holiday-and-new-years-hours"
+      }
+    ],
     "lineIds": ["Blue", "Orange"],
     "rules": [
       {

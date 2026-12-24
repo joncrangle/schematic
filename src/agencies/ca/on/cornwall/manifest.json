@@ -63,6 +63,23 @@
     ]
   },
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There will be no bus service on December 25, December 26, and January 1.",
+        "url": "https://www.cornwall.ca/en/news/posts/city-of-cornwall-holiday-closures-and-service-schedules-2026/"
+      },
+      {
+        "date": "2026-12-26",
+        "text": "There will be no bus service on December 25, December 26, and January 1.",
+        "url": "https://www.cornwall.ca/en/news/posts/city-of-cornwall-holiday-closures-and-service-schedules-2026/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There will be no bus service on December 25, December 26, and January 1.",
+        "url": "https://www.cornwall.ca/en/news/posts/city-of-cornwall-holiday-closures-and-service-schedules-2026/"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "5", "6", "7"],
     "routeLineMap": {
       "PITT": "1",

@@ -119,6 +119,23 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "We will be offering a limited On Demand service that will operate from approximately 12:00p - 8:00p on December 25th, 26th and January 1st. Rides are available within the St. John's service area and must be pre-booked (reserved) using our On Demand app or by calling (709) 722-9400. Our regular fixed routes will not be operating on these days.",
+        "url": "https://www.metrobus.com/Christmas/christmas.asp"
+      },
+      {
+        "date": "2026-12-26",
+        "text": "We will be offering a limited On Demand service that will operate from approximately 12:00p - 8:00p on December 25th, 26th and January 1st. Rides are available within the St. John's service area and must be pre-booked (reserved) using our On Demand app or by calling (709) 722-9400. Our regular fixed routes will not be operating on these days.",
+        "url": "https://www.metrobus.com/Christmas/christmas.asp"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "We will be offering a limited On Demand service that will operate from approximately 12:00p - 8:00p on December 25th, 26th and January 1st. Rides are available within the St. John's service area and must be pre-booked (reserved) using our On Demand app or by calling (709) 722-9400. Our regular fixed routes will not be operating on these days.",
+        "url": "https://www.metrobus.com/Christmas/christmas.asp"
+      }
+    ],
     "lineIds": ["1", "2", "3", "10", "11"],
     "rules": [
       {
