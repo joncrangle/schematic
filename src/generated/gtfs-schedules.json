@@ -6295,6 +6295,60 @@
         ]
       }
     },
+    "tracer": {
+      "sourceHash": "dc490ddcda5216b464827052c46308e89fe6ddd668f563b0b149cb04f8a02f1f",
+      "serviceDates": {
+        "from": "20250630",
+        "to": "20271215"
+      },
+      "packs": [
+        {
+          "hash": "f0888bc1c74b5e09999a72b4df1753eccd430107a771ef75ede89e4fbdb3440f",
+          "bytes": 19211
+        }
+      ],
+      "routes": {
+        "5599": [
+          0
+        ],
+        "5600": [
+          0
+        ],
+        "5602": [
+          0
+        ],
+        "A": [
+          0
+        ],
+        "B": [
+          0
+        ],
+        "C": [
+          0
+        ],
+        "E-AM": [
+          0
+        ],
+        "E-PM": [
+          0
+        ],
+        "F-AM": [
+          0
+        ],
+        "F-PM": [
+          0
+        ],
+        "G": [
+          0
+        ],
+        "H-AM": [
+          0
+        ],
+        "H-PM": [
+          0
+        ]
+      }
+    },
     "tri-rail": {
       "sourceHash": "bb4c84498eb8dd525982d0939939db39c5f21fbd373f7bb3ac48675e1b3e8559",
       "serviceDates": {
