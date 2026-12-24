@@ -1,0 +1,428 @@
+{
+  "id": "broward-county-transit",
+  "name": "Broward County Transit",
+  "shortName": "BCT",
+  "serviceArea": "Broward County, Florida",
+  "brandColor": "#00467F",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 25.957,
+      "maxLat": 26.01151,
+      "minLon": -80.44,
+      "maxLon": -80.07
+    },
+    {
+      "minLat": 26.01151,
+      "maxLat": 26.01331,
+      "minLon": -80.44,
+      "maxLon": -80.16856
+    },
+    {
+      "minLat": 26.01151,
+      "maxLat": 26.01331,
+      "minLon": -80.16676,
+      "maxLon": -80.07
+    },
+    {
+      "minLat": 26.01331,
+      "maxLat": 26.03192,
+      "minLon": -80.44,
+      "maxLon": -80.07
+    },
+    {
+      "minLat": 26.03192,
+      "maxLat": 26.03252,
+      "minLon": -80.44,
+      "maxLon": -80.16838
+    },
+    {
+      "minLat": 26.03192,
+      "maxLat": 26.03252,
+      "minLon": -80.16778,
+      "maxLon": -80.07
+    },
+    {
+      "minLat": 26.03252,
+      "maxLat": 26.11904,
+      "minLon": -80.44,
+      "maxLon": -80.07
+    },
+    {
+      "minLat": 26.11904,
+      "maxLat": 26.12084,
+      "minLon": -80.44,
+      "maxLon": -80.17071
+    },
+    {
+      "minLat": 26.11904,
+      "maxLat": 26.12084,
+      "minLon": -80.16891,
+      "maxLon": -80.07
+    },
+    {
+      "minLat": 26.12084,
+      "maxLat": 26.20029,
+      "minLon": -80.44,
+      "maxLon": -80.07
+    },
+    {
+      "minLat": 26.20029,
+      "maxLat": 26.20209,
+      "minLon": -80.44,
+      "maxLon": -80.15127
+    },
+    {
+      "minLat": 26.20029,
+      "maxLat": 26.20209,
+      "minLon": -80.14947,
+      "maxLon": -80.07
+    },
+    {
+      "minLat": 26.20209,
+      "maxLat": 26.31596,
+      "minLon": -80.44,
+      "maxLon": -80.07
+    },
+    {
+      "minLat": 26.31596,
+      "maxLat": 26.31776,
+      "minLon": -80.44,
+      "maxLon": -80.12345
+    },
+    {
+      "minLat": 26.31596,
+      "maxLat": 26.31776,
+      "minLon": -80.12165,
+      "maxLon": -80.07
+    },
+    {
+      "minLat": 26.31776,
+      "maxLat": 26.325,
+      "minLon": -80.44,
+      "maxLon": -80.07
+    },
+    {
+      "minLat": 25.755,
+      "maxLat": 26.36,
+      "minLon": -80.44,
+      "maxLon": -80.07
+    }
+  ],
+  "focus": {
+    "lat": 26.1233,
+    "lon": -80.145
+  },
+  "cityPresets": [
+    {
+      "name": "Broward Central Terminal",
+      "lat": 26.1233,
+      "lon": -80.145
+    },
+    {
+      "name": "Lauderhill Transit Center",
+      "lat": 26.1433,
+      "lon": -80.2035
+    },
+    {
+      "name": "Northeast Transit Center, Pompano Beach",
+      "lat": 26.2336,
+      "lon": -80.1266
+    },
+    {
+      "name": "West Terminal, Plantation",
+      "lat": 26.12308,
+      "lon": -80.26218
+    },
+    {
+      "name": "Young Circle, Hollywood",
+      "lat": 26.0119,
+      "lon": -80.1416
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "BCT72",
+    "BCT18",
+    "BCT19",
+    "BCT01",
+    "BCT02",
+    "BCT07",
+    "BCT22",
+    "BCT36",
+    "BCT10",
+    "BCT40",
+    "BCT441",
+    "BCT101"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Broward County Transit",
+    "url": "https://www.broward.org/BCT",
+    "license": "Data provided by Broward County Transit. No published data licence or developer terms were found.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "BCT01": "1",
+    "BCT02": "2",
+    "BCT04": "4",
+    "BCT05": "5",
+    "BCT06": "6",
+    "BCT07": "7",
+    "BCT08": "8",
+    "BCT09": "9"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Broward County Transit GTFS",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/acd9791dc1fd49a8aaeaab261dd61b89/data",
+        "cacheFileName": "broward-county-transit-gtfs.zip",
+        "stopIdRewrite": {
+          "pattern": "^(.+)_Merged_\\d+$",
+          "replacement": "$1"
+        }
+      }
+    ],
+    "defaultColor": "#00467F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://myride2.broward.org/gtfsrealtime/api/vehiclepositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://myride2.broward.org/gtfsrealtime/api/trips",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://myride2.broward.org/gtfsrealtime/api/alerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.broward.org/BCT",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "runtimeUserAgent": "named",
+      "noticeBlocks": {
+        "block": ".ease-in-out > div > div",
+        "titleRoutes": true,
+        "wholePage": true
+      },
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900,
+      "routeNames": {
+        "BCT01": ["1"],
+        "BCT02": ["2"],
+        "BCT04": ["4"],
+        "BCT05": ["5"],
+        "BCT06": ["6"],
+        "BCT07": ["7"],
+        "BCT08": ["8"],
+        "BCT09": ["9"],
+        "BCT10": ["10"],
+        "BCT11": ["11"],
+        "BCT12": ["12"],
+        "BCT14": ["14"],
+        "BCT15": ["15"],
+        "BCT16": ["16"],
+        "BCT18": ["18"],
+        "BCT19": ["19"],
+        "BCT20": ["20"],
+        "BCT22": ["22"],
+        "BCT23": ["23"],
+        "BCT28": ["28"],
+        "BCT30": ["30"],
+        "BCT31": ["31"],
+        "BCT34": ["34"],
+        "BCT36": ["36"],
+        "BCT40": ["40"],
+        "BCT42": ["42"],
+        "BCT48": ["48"],
+        "BCT50": ["50"],
+        "BCT55": ["55"],
+        "BCT56": ["56"],
+        "BCT60": ["60"],
+        "BCT62": ["62"],
+        "BCT72": ["72"],
+        "BCT81": ["81"],
+        "BCT83": ["83"],
+        "BCT88": ["88"],
+        "BCT101": ["101"],
+        "BCT106": ["106"],
+        "BCT108": ["108"],
+        "BCT109": ["109"],
+        "BCT110": ["110"],
+        "BCT114": ["114"],
+        "BCT115": ["115"],
+        "BCT441": ["441"]
+      }
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.broward.org/BCT",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "runtimeUserAgent": "named",
+      "noticeBlocks": {
+        "block": "[aria-roledescription^=\"slide\"]",
+        "pageMarker": "[aria-label^=\"Card slider\"]",
+        "wholePage": true
+      },
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["BCT01", "BCT02", "BCT07", "BCT10", "BCT22", "BCT72", "BCT101", "BCT441"],
+    "rules": [
+      {
+        "priority": 260,
+        "match": {
+          "wholeServiceStopTimezone": "America/New_York"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "textPatterns": [
+            "\\b(route|routes|service|buses)\\b[^.]{0,40}\\b(is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|discontinued)\\b",
+            "\\b(route|routes|service|buses)\\b[^.]{0,40}\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        },
+        "raisesOnly": true
+      },
+      {
+        "priority": 60,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": ["\\b(sunday|saturday|holiday|reduced|modified) (service|schedule)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(closures?|closed|relocat\\w*|construction|traffic signal)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 20,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "titleIncludes": ["route"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 15,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "On both holidays, there will be no Express or Breeze Bus service.",
+        "url": "https://www.broward.org/BCT",
+        "routeIds": ["BCT101", "BCT106", "BCT108", "BCT109", "BCT110", "BCT114", "BCT115", "BCT441"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "On both holidays, there will be no Express or Breeze Bus service.",
+        "url": "https://www.broward.org/BCT",
+        "routeIds": ["BCT101", "BCT106", "BCT108", "BCT109", "BCT110", "BCT114", "BCT115", "BCT441"]
+      }
+    ]
+  }
+}

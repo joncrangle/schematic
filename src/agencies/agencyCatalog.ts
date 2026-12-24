@@ -176,6 +176,8 @@ import gopascoManifestRaw from "./us/fl/gopasco/manifest.json";
 import gopascoSchematicRaw from "./us/fl/gopasco/schematic.json";
 import hernandoCountyThebusManifestRaw from "./us/fl/hernando-county-thebus/manifest.json";
 import hernandoCountyThebusSchematicRaw from "./us/fl/hernando-county-thebus/schematic.json";
+import browardCountyTransitManifestRaw from "./us/fl/broward-county-transit/manifest.json";
+import browardCountyTransitSchematicRaw from "./us/fl/broward-county-transit/schematic.json";
 import palmTranManifestRaw from "./us/fl/palm-tran/manifest.json";
 import palmTranSchematicRaw from "./us/fl/palm-tran/schematic.json";
 import foothillTransitManifestRaw from "./us/ca/foothill-transit/manifest.json";
@@ -1249,6 +1251,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(mapleGroveTransitManifestRaw, mapleGroveTransitSchematicRaw),
   lazyDefinition(sunrailManifestRaw, sunrailSchematicRaw),
   lazyDefinition(triRailManifestRaw, triRailSchematicRaw),
+  lazyDefinition(browardCountyTransitManifestRaw, browardCountyTransitSchematicRaw),
   lazyDefinition(palmTranManifestRaw, palmTranSchematicRaw),
   lazyDefinition(cobblincManifestRaw, cobblincSchematicRaw),
   lazyDefinition(metraColumbusManifestRaw, metraColumbusSchematicRaw),

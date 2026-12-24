@@ -4,6 +4,226 @@
 
 [
   {
+    "id": "broward-county-transit-flixbus-us-airportrentalcarcenter",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Airport Rental Car Center",
+        "stationId": "airport-rental-car-center"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Fort Lauderdale International Airport",
+        "feedStopIds": [
+          "9b6b246c-3ecb-11ea-8017-02437075395e"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-flixbus-us-tri-rail-goldenglades",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Golden Glades",
+        "stationId": "golden-glades"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Miami Golden Glades",
+        "feedStopIds": [
+          "c4af8af3-217c-4519-a45e-a64b607e846b"
+        ]
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Golden Glades",
+        "stationId": "golden-glades"
+      }
+    ],
+    "badgeOffsets": {
+      "broward-county-transit": {
+        "dx": -68.9,
+        "dy": 0
+      },
+      "tri-rail": {
+        "dx": 49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "broward-county-transit-flixbus-us-tri-rail-miamiairport",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Miami Airport",
+        "feedStopIds": [
+          "6096"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Miami",
+        "stationId": "miami"
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Miami Airport",
+        "stationId": "miami-airport"
+      }
+    ],
+    "badgeOffsets": {
+      "flixbus-us": {
+        "dx": 0,
+        "dy": 36
+      },
+      "tri-rail": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "broward-county-transit-flixbus-us-tri-rail-sheridanstreet",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Sheridan Street/Tri-Rail Park & Ride",
+        "feedStopIds": [
+          "3787",
+          "3788",
+          "4877",
+          "4902"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Hollywood Sheridan Trirail Station",
+        "feedStopIds": [
+          "2fa5ee0c-2d3f-4adb-9d53-266dc7d3b471"
+        ]
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Sheridan Street",
+        "stationId": "sheridan-street"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-palm-tran-caminorealatus1",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Camino Real at US 1",
+        "stationId": "camino-real",
+        "feedStopIds": [
+          "3099",
+          "4201",
+          "4975"
+        ]
+      },
+      {
+        "agencyId": "palm-tran",
+        "stationName": "Camino Real at Dixie Hwy",
+        "stationId": "camino-real",
+        "feedStopIds": [
+          "251"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "broward-county-transit": {
+        "dx": -72.75,
+        "dy": 0
+      },
+      "palm-tran": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "broward-county-transit-tri-rail-cypresscreek",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Powerline Road/Northwest 58th Court - (Cypress Creek Tri-Rail)",
+        "feedStopIds": [
+          "1180",
+          "3625",
+          "3628",
+          "6036"
+        ]
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Cypress Creek",
+        "stationId": "cypress-creek"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-tri-rail-fortlauderdaleairport",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Fort Lauderdale-Hollywood International Airport Griffin Road/Tri-Rail Station",
+        "feedStopIds": [
+          "0445",
+          "4884",
+          "4968",
+          "5391"
+        ]
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Fort Lauderdale Airport",
+        "stationId": "fort-lauderdale-airport"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-tri-rail-miamicentral",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Northwest 8th Street/Northwest 1st Avenue - (Overtown Metrorail Station)",
+        "feedStopIds": [
+          "5631",
+          "6089",
+          "6255"
+        ]
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "MiamiCentral",
+        "stationId": "miami-central"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-tri-rail-pompanobeach",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Pompano Beach Tri-Rail Station",
+        "feedStopIds": [
+          "2310",
+          "3805",
+          "4123",
+          "4490"
+        ]
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Pompano Beach",
+        "stationId": "pompano-beach"
+      }
+    ]
+  },
+  {
     "id": "citrus-connection-flixbus-us-fortmeade",
     "endpoints": [
       {

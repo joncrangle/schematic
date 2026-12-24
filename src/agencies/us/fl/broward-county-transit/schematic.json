@@ -1,0 +1,866 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1320,
+  "lines": [
+    {
+      "id": "BCT02",
+      "name": "University Dr",
+      "color": "#DDA68A",
+      "points": [
+        {
+          "x": 480,
+          "y": 180
+        },
+        {
+          "x": 480,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "BCT441",
+      "name": "SR 7 Breeze",
+      "color": "#00467F",
+      "points": [
+        {
+          "x": 700,
+          "y": 250
+        },
+        {
+          "x": 700,
+          "y": 1220
+        }
+      ]
+    },
+    {
+      "id": "BCT72",
+      "name": "Oakland Park Blvd",
+      "color": "#B95915",
+      "points": [
+        {
+          "x": 250,
+          "y": 560
+        },
+        {
+          "x": 330,
+          "y": 480
+        },
+        {
+          "x": 1150,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "BCT22",
+      "name": "Broward Blvd",
+      "color": "#BF83B9",
+      "points": [
+        {
+          "x": 250,
+          "y": 560
+        },
+        {
+          "x": 330,
+          "y": 640
+        },
+        {
+          "x": 1000,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "BCT07",
+      "name": "Hollywood/Pines Blvd",
+      "color": "#B06010",
+      "points": [
+        {
+          "x": 130,
+          "y": 940
+        },
+        {
+          "x": 1000,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "BCT10",
+      "name": "Federal Hwy",
+      "color": "#EF4135",
+      "points": [
+        {
+          "x": 1000,
+          "y": 640
+        },
+        {
+          "x": 1000,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "BCT01",
+      "name": "US 1",
+      "color": "#E35335",
+      "points": [
+        {
+          "x": 1000,
+          "y": 640
+        },
+        {
+          "x": 1080,
+          "y": 720
+        },
+        {
+          "x": 1080,
+          "y": 860
+        },
+        {
+          "x": 1000,
+          "y": 940
+        },
+        {
+          "x": 1000,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "BCT101",
+      "name": "US 1 Breeze",
+      "color": "#00467F",
+      "points": [
+        {
+          "x": 1000,
+          "y": 640
+        },
+        {
+          "x": 1000,
+          "y": 940
+        },
+        {
+          "x": 1000,
+          "y": 1120
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "westview-university",
+      "name": "Westview at University",
+      "x": 480,
+      "y": 180,
+      "lines": ["BCT02"],
+      "label": {
+        "x": 480,
+        "y": 148,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university-oakland-park",
+      "name": "University at Oakland Park",
+      "x": 480,
+      "y": 480,
+      "lines": ["BCT02", "BCT72"],
+      "label": {
+        "x": 456,
+        "y": 456,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-terminal",
+      "name": "West Terminal",
+      "x": 480,
+      "y": 640,
+      "lines": ["BCT02", "BCT22"],
+      "label": {
+        "x": 456,
+        "y": 678,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "university-pines",
+      "name": "University at Pines",
+      "x": 480,
+      "y": 940,
+      "lines": ["BCT02", "BCT07"],
+      "label": {
+        "x": 456,
+        "y": 978,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nw-207-university",
+      "name": "NW 207 St at University",
+      "x": 480,
+      "y": 1100,
+      "lines": ["BCT02"],
+      "label": {
+        "x": 480,
+        "y": 1140,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "turtle-creek",
+      "name": "Turtle Creek Dr",
+      "x": 700,
+      "y": 250,
+      "lines": ["BCT441"],
+      "label": {
+        "x": 700,
+        "y": 218,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "441-oakland-park",
+      "name": "US 441 at Oakland Park",
+      "x": 700,
+      "y": 480,
+      "lines": ["BCT441", "BCT72"],
+      "label": {
+        "x": 724,
+        "y": 456,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "441-broward",
+      "name": "US 441 at Broward",
+      "x": 700,
+      "y": 640,
+      "lines": ["BCT441", "BCT22"],
+      "label": {
+        "x": 676,
+        "y": 678,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "441-hollywood",
+      "name": "US 441 at Hollywood",
+      "x": 700,
+      "y": 940,
+      "lines": ["BCT441", "BCT07"],
+      "label": {
+        "x": 676,
+        "y": 978,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "golden-glades",
+      "name": "Golden Glades",
+      "x": 700,
+      "y": 1220,
+      "lines": ["BCT441"],
+      "label": {
+        "x": 700,
+        "y": 1260,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sawgrass-mills",
+      "name": "Sawgrass Mills",
+      "x": 250,
+      "y": 560,
+      "lines": ["BCT72", "BCT22"],
+      "label": {
+        "x": 222,
+        "y": 565,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "federal-oakland-park",
+      "name": "US 1 at Oakland Park",
+      "x": 1000,
+      "y": 480,
+      "lines": ["BCT72", "BCT10"],
+      "label": {
+        "x": 1024,
+        "y": 456,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "galt-mile",
+      "name": "Galt Mile",
+      "x": 1150,
+      "y": 480,
+      "lines": ["BCT72"],
+      "label": {
+        "x": 1178,
+        "y": 485,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fort-lauderdale-tri-rail",
+      "name": "Fort Lauderdale Tri-Rail",
+      "x": 850,
+      "y": 640,
+      "lines": ["BCT22"],
+      "label": {
+        "x": 850,
+        "y": 608,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "central-terminal",
+      "name": "Broward Central Terminal",
+      "x": 1000,
+      "y": 640,
+      "lines": ["BCT22", "BCT10", "BCT01", "BCT101"],
+      "label": {
+        "x": 1028,
+        "y": 645,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pines-196",
+      "name": "Pines at SW 196 Ave",
+      "x": 130,
+      "y": 940,
+      "lines": ["BCT07"],
+      "label": {
+        "x": 130,
+        "y": 908,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pembroke-lakes-mall",
+      "name": "Pembroke Lakes Mall",
+      "x": 290,
+      "y": 940,
+      "lines": ["BCT07"],
+      "label": {
+        "x": 290,
+        "y": 908,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hollywood-tri-rail",
+      "name": "Hollywood Tri-Rail",
+      "x": 850,
+      "y": 940,
+      "lines": ["BCT07"],
+      "label": {
+        "x": 850,
+        "y": 908,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "young-circle",
+      "name": "Young Circle",
+      "x": 1000,
+      "y": 940,
+      "lines": ["BCT07", "BCT01", "BCT101"],
+      "label": {
+        "x": 1028,
+        "y": 945,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "airport-rental-car-center",
+      "name": "Airport Rental Car Center",
+      "x": 1080,
+      "y": 790,
+      "lines": ["BCT01"],
+      "label": {
+        "x": 1108,
+        "y": 795,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aventura-mall",
+      "name": "Aventura Mall",
+      "x": 1000,
+      "y": 1120,
+      "lines": ["BCT01", "BCT101"],
+      "label": {
+        "x": 1000,
+        "y": 1160,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "federal-copans",
+      "name": "US 1 at Copans",
+      "x": 1000,
+      "y": 330,
+      "lines": ["BCT10"],
+      "label": {
+        "x": 1028,
+        "y": 335,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "camino-real",
+      "name": "Camino Real at US 1",
+      "x": 1000,
+      "y": 120,
+      "lines": ["BCT10"],
+      "label": {
+        "x": 1000,
+        "y": 88,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "BCT02",
+      "num": "2",
+      "x": 480,
+      "y": 330,
+      "color": "#DDA68A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "BCT441",
+      "num": "441",
+      "x": 700,
+      "y": 360,
+      "color": "#00467F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "BCT72",
+      "num": "72",
+      "x": 590,
+      "y": 480,
+      "color": "#B95915",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "BCT22",
+      "num": "22",
+      "x": 590,
+      "y": 640,
+      "color": "#BF83B9",
+      "textColor": "#000000"
+    },
+    {
+      "line": "BCT07",
+      "num": "7",
+      "x": 380,
+      "y": 940,
+      "color": "#B06010",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "BCT10",
+      "num": "10",
+      "x": 1000,
+      "y": 220,
+      "color": "#EF4135",
+      "textColor": "#000000"
+    },
+    {
+      "line": "BCT01",
+      "num": "1",
+      "x": 1080,
+      "y": 745,
+      "color": "#E35335",
+      "textColor": "#000000"
+    },
+    {
+      "line": "BCT101",
+      "num": "101",
+      "x": 1000,
+      "y": 790,
+      "color": "#00467F",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "BCT02": [
+      "westview-university",
+      "university-oakland-park",
+      "west-terminal",
+      "university-pines",
+      "nw-207-university"
+    ],
+    "BCT441": ["turtle-creek", "441-oakland-park", "441-broward", "441-hollywood", "golden-glades"],
+    "BCT72": [
+      "sawgrass-mills",
+      "university-oakland-park",
+      "441-oakland-park",
+      "federal-oakland-park",
+      "galt-mile"
+    ],
+    "BCT22": [
+      "sawgrass-mills",
+      "west-terminal",
+      "441-broward",
+      "fort-lauderdale-tri-rail",
+      "central-terminal"
+    ],
+    "BCT07": [
+      "pines-196",
+      "pembroke-lakes-mall",
+      "university-pines",
+      "441-hollywood",
+      "hollywood-tri-rail",
+      "young-circle"
+    ],
+    "BCT10": ["central-terminal", "federal-oakland-park", "federal-copans", "camino-real"],
+    "BCT01": ["central-terminal", "airport-rental-car-center", "young-circle", "aventura-mall"],
+    "BCT101": ["central-terminal", "young-circle", "aventura-mall"]
+  },
+  "stationAliases": {
+    "id:place_wvuni": "westview-university",
+    "id:place_o&u": "university-oakland-park",
+    "code:0260": "university-oakland-park",
+    "code:0184": "university-oakland-park",
+    "code:3910": "university-oakland-park",
+    "id:place_wt": "west-terminal",
+    "id:place_pn&u": "university-pines",
+    "code:5382": "university-pines",
+    "code:4769": "university-pines",
+    "code:5398": "university-pines",
+    "id:place_207u": "nw-207-university",
+    "id:place_tck441": "turtle-creek",
+    "id:place_o441": "441-oakland-park",
+    "code:2145": "441-oakland-park",
+    "code:3617": "441-oakland-park",
+    "id:place_b&441": "441-broward",
+    "code:0749": "441-broward",
+    "code:2438": "441-broward",
+    "id:place_hw441": "441-hollywood",
+    "code:4583": "441-hollywood",
+    "code:2384": "441-hollywood",
+    "code:3666": "441-hollywood",
+    "id:place_gg": "golden-glades",
+    "id:place_sawm": "sawgrass-mills",
+    "id:place_u1&o": "federal-oakland-park",
+    "code:0871": "federal-oakland-park",
+    "code:2396": "galt-mile",
+    "id:place_rrf": "fort-lauderdale-tri-rail",
+    "id:place_bt": "central-terminal",
+    "code:5018": "pines-196",
+    "id:place_pmlm": "pembroke-lakes-mall",
+    "id:place_rrhol": "hollywood-tri-rail",
+    "id:place_yc": "young-circle",
+    "code:6040": "airport-rental-car-center",
+    "id:place_aven": "aventura-mall",
+    "id:place_u1cp": "federal-copans",
+    "code:4975": "camino-real"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 0,
+      "maxY": 1320
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.325,
+    "refLonEast": -80.143,
+    "refXWest": 250,
+    "refXEast": 1000,
+    "refLatNorth": 26.342,
+    "refLatSouth": 25.9584,
+    "refYNorth": 120,
+    "refYSouth": 1120
+  },
+  "stationIndex": [
+    {
+      "id": "6040",
+      "schematicId": "airport-rental-car-center",
+      "name": "Airport Rental Car Center",
+      "lat": 26.071982,
+      "lon": -80.139526,
+      "lines": ["BCT01"],
+      "platformIds": ["6040"],
+      "departureRouteIds": ["BCT01"]
+    },
+    {
+      "id": "place_aven",
+      "schematicId": "aventura-mall",
+      "name": "Aventura Mall",
+      "lat": 25.957889,
+      "lon": -80.142635,
+      "lines": ["BCT01", "BCT101"],
+      "platformIds": ["2347"],
+      "departureRouteIds": ["BCT01", "BCT101", "BCT28"]
+    },
+    {
+      "id": "place_bt",
+      "schematicId": "central-terminal",
+      "name": "Broward Central Terminal",
+      "lat": 26.123306,
+      "lon": -80.144985,
+      "lines": ["BCT01", "BCT10", "BCT101", "BCT22"],
+      "platformIds": [
+        "20011",
+        "20012",
+        "20013",
+        "20015",
+        "20016",
+        "20021",
+        "20022",
+        "20023",
+        "20024",
+        "20025",
+        "20026",
+        "20031",
+        "20032",
+        "20033",
+        "20034",
+        "20035",
+        "20036"
+      ],
+      "departureRouteIds": [
+        "BCT01",
+        "BCT06",
+        "BCT09",
+        "BCT10",
+        "BCT101",
+        "BCT11",
+        "BCT14",
+        "BCT20",
+        "BCT22",
+        "BCT30",
+        "BCT31",
+        "BCT40",
+        "BCT50",
+        "BCT60",
+        "BCT81"
+      ]
+    },
+    {
+      "id": "4975",
+      "schematicId": "camino-real",
+      "name": "Camino Real at US 1",
+      "lat": 26.340724,
+      "lon": -80.087436,
+      "lines": ["BCT10"],
+      "platformIds": ["4975"],
+      "departureRouteIds": ["BCT10"]
+    },
+    {
+      "id": "place_rrf",
+      "schematicId": "fort-lauderdale-tri-rail",
+      "name": "Fort Lauderdale Tri-Rail",
+      "lat": 26.119102,
+      "lon": -80.17007,
+      "lines": ["BCT22"],
+      "platformIds": ["3732"],
+      "departureRouteIds": ["BCT22"]
+    },
+    {
+      "id": "2396",
+      "schematicId": "galt-mile",
+      "name": "Galt Mile",
+      "lat": 26.173385,
+      "lon": -80.099527,
+      "lines": ["BCT72"],
+      "platformIds": ["2396"],
+      "departureRouteIds": ["BCT55", "BCT72"]
+    },
+    {
+      "id": "place_pmlm",
+      "schematicId": "pembroke-lakes-mall",
+      "name": "Pembroke Lakes Mall",
+      "lat": 26.010314,
+      "lon": -80.307291,
+      "lines": ["BCT07"],
+      "platformIds": ["3517"],
+      "departureRouteIds": ["BCT05", "BCT07", "BCT08", "BCT16", "BCT23"]
+    },
+    {
+      "id": "5018",
+      "schematicId": "pines-196",
+      "name": "Pines at SW 196 Ave",
+      "lat": 26.007571,
+      "lon": -80.408002,
+      "lines": ["BCT07"],
+      "platformIds": ["5018"],
+      "departureRouteIds": ["BCT07"]
+    },
+    {
+      "id": "university-oakland-park",
+      "schematicId": "university-oakland-park",
+      "name": "University at Oakland Park",
+      "lat": 26.165439,
+      "lon": -80.256553,
+      "lines": ["BCT02", "BCT72"],
+      "platformIds": ["0184", "0185", "0260", "0261", "2177", "2178", "2610", "3910"],
+      "departureRouteIds": ["BCT02", "BCT72"]
+    },
+    {
+      "id": "university-pines",
+      "schematicId": "university-pines",
+      "name": "University at Pines",
+      "lat": 26.008972,
+      "lon": -80.249887,
+      "lines": ["BCT02", "BCT07"],
+      "platformIds": ["0300", "1540", "3075", "4566", "4769", "5382", "5398"],
+      "departureRouteIds": ["BCT02", "BCT07"]
+    },
+    {
+      "id": "0871",
+      "schematicId": "federal-oakland-park",
+      "name": "US 1 at Oakland Park",
+      "lat": 26.166054,
+      "lon": -80.116452,
+      "lines": ["BCT10", "BCT72"],
+      "platformIds": ["0871", "3630", "4419", "4421", "4422", "4426"],
+      "departureRouteIds": ["BCT10", "BCT20", "BCT72"]
+    },
+    {
+      "id": "441-broward",
+      "schematicId": "441-broward",
+      "name": "US 441 at Broward",
+      "lat": 26.12082,
+      "lon": -80.203403,
+      "lines": ["BCT22", "BCT441"],
+      "platformIds": ["0626", "0715", "0749", "0893", "1387", "2438"],
+      "departureRouteIds": ["BCT18", "BCT22", "BCT441"]
+    },
+    {
+      "id": "441-hollywood",
+      "schematicId": "441-hollywood",
+      "name": "US 441 at Hollywood",
+      "lat": 26.007699,
+      "lon": -80.207244,
+      "lines": ["BCT07", "BCT441"],
+      "platformIds": ["0340", "0344", "2384", "3666", "4249", "4583", "4621", "4743"],
+      "departureRouteIds": ["BCT07", "BCT18", "BCT441"]
+    },
+    {
+      "id": "441-oakland-park",
+      "schematicId": "441-oakland-park",
+      "name": "US 441 at Oakland Park",
+      "lat": 26.165189,
+      "lon": -80.201035,
+      "lines": ["BCT441", "BCT72"],
+      "platformIds": ["1277", "1398", "2145", "3085", "3617", "3916"],
+      "departureRouteIds": ["BCT19", "BCT441", "BCT72"]
+    },
+    {
+      "id": "place_gg",
+      "schematicId": "golden-glades",
+      "name": "Golden Glades",
+      "lat": 25.921009,
+      "lon": -80.21539,
+      "lines": ["BCT441"],
+      "platformIds": ["1345"],
+      "departureRouteIds": ["BCT18", "BCT441"]
+    },
+    {
+      "id": "place_rrhol",
+      "schematicId": "hollywood-tri-rail",
+      "name": "Hollywood Tri-Rail",
+      "lat": 26.011736,
+      "lon": -80.167796,
+      "lines": ["BCT07"],
+      "platformIds": ["0552", "3812"],
+      "departureRouteIds": ["BCT07"]
+    },
+    {
+      "id": "place_207u",
+      "schematicId": "nw-207-university",
+      "name": "NW 207 St at University",
+      "lat": 25.964493,
+      "lon": -80.246663,
+      "lines": ["BCT02"],
+      "platformIds": ["4553"],
+      "departureRouteIds": ["BCT02"]
+    },
+    {
+      "id": "place_sawm",
+      "schematicId": "sawgrass-mills",
+      "name": "Sawgrass Mills",
+      "lat": 26.149972,
+      "lon": -80.325169,
+      "lines": ["BCT22", "BCT72"],
+      "platformIds": ["3269"],
+      "departureRouteIds": ["BCT22", "BCT23", "BCT36", "BCT72"]
+    },
+    {
+      "id": "place_tck441",
+      "schematicId": "turtle-creek",
+      "name": "Turtle Creek Dr",
+      "lat": 26.282139,
+      "lon": -80.201975,
+      "lines": ["BCT441"],
+      "platformIds": ["5038", "6038"],
+      "departureRouteIds": ["BCT19", "BCT441"]
+    },
+    {
+      "id": "place_u1cp",
+      "schematicId": "federal-copans",
+      "name": "US 1 at Copans",
+      "lat": 26.258156,
+      "lon": -80.099851,
+      "lines": ["BCT10"],
+      "platformIds": ["2738", "4468"],
+      "departureRouteIds": ["BCT10", "BCT11", "BCT83"]
+    },
+    {
+      "id": "place_wt",
+      "schematicId": "west-terminal",
+      "name": "West Terminal",
+      "lat": 26.123437,
+      "lon": -80.262451,
+      "lines": ["BCT02", "BCT22"],
+      "platformIds": ["3558", "3566"],
+      "departureRouteIds": ["BCT02", "BCT12", "BCT22", "BCT30", "BCT81", "BCT88"]
+    },
+    {
+      "id": "place_wvuni",
+      "schematicId": "westview-university",
+      "name": "Westview at University",
+      "lat": 26.298196,
+      "lon": -80.250324,
+      "lines": ["BCT02"],
+      "platformIds": ["2855", "5531"],
+      "departureRouteIds": ["BCT02", "BCT62"]
+    },
+    {
+      "id": "place_yc",
+      "schematicId": "young-circle",
+      "name": "Young Circle",
+      "lat": 26.011658,
+      "lon": -80.141616,
+      "lines": ["BCT01", "BCT07", "BCT101"],
+      "platformIds": ["0034", "0555", "0607", "0608", "3018", "6063"],
+      "departureRouteIds": ["BCT01", "BCT04", "BCT07", "BCT08", "BCT09", "BCT101"]
+    }
+  ]
+}
