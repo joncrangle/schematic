@@ -1011,6 +1011,15 @@ describe("an agency that declares no dating", () => {
       [[], day, []],
     ],
     [
+      "a heading and a salutation before the closed day",
+      {
+        title: "Service Alert: Christmas Day",
+        description:
+          "Holiday Schedule: Christmas Day\nDear Riders, please be aware that we will not operate on December 25, 2026 (Christmas Day).",
+      },
+      [[], day, []],
+    ],
+    [
       "an early finish the day before a day that is closed twice over",
       {
         title: "Christmas Eve and Christmas Day Schedule",
