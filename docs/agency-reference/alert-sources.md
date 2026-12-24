@@ -2080,7 +2080,9 @@ scope rather than extracting a route number from arbitrary prose.
 
 GTFS-RT alert sources may declare `ignoredStopIds` for a documented route-wide
 marker such as `all`. The marker is removed from stop scope while any published
-route, trip, or other stop selectors remain. `idNamespace` applies the static
+route, trip, or other stop selectors remain. `networkRouteIds` lists made-up route
+IDs that stand for the whole system, such as `SYS`, so a notice naming one reaches
+every rider. `idNamespace` applies the static
 feed's namespace to JSON and protobuf alert identities equally.
 
 ## TransLoc messages

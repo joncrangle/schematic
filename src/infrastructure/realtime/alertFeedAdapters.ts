@@ -532,6 +532,7 @@ const gtfsRtAdapter = (
                     ignoredStopIds: source.ignoredStopIds?.map((id) =>
                       source.format === "json" ? id : namespaceFeedId(id, source.idNamespace),
                     ),
+                    networkRouteIds: source.networkRouteIds,
                   },
                 ),
               ),
