@@ -1,0 +1,177 @@
+{
+  "id": "hoboken-hop",
+  "name": "Hoboken HOP",
+  "shortName": "Hoboken HOP",
+  "serviceArea": "Hoboken, New Jersey",
+  "brandColor": "#1F4E79",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nj"
+  },
+  "bounds": [
+    {
+      "minLat": 40.73597495,
+      "maxLat": 40.75268155,
+      "minLon": -74.03628,
+      "maxLon": -74.02640126
+    },
+    {
+      "minLat": 40.74325001,
+      "maxLat": 40.74325201,
+      "minLon": -74.04079884,
+      "maxLon": -74.04079684
+    }
+  ],
+  "focus": {
+    "lat": 40.744,
+    "lon": -74.032
+  },
+  "cityPresets": [
+    {
+      "name": "Hoboken Terminal",
+      "lat": 40.735976,
+      "lon": -74.029247
+    }
+  ],
+  "popularSurfaceRoutes": ["6091", "6092", "6094"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Hoboken, Hoboken HOP; data via Passio GO",
+    "url": "https://www.hobokennj.gov/resources/the-hop",
+    "license": "Published by the City of Hoboken and delivered through Passio GO. No explicit transit data licence or reuse refusal was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Hoboken HOP GTFS",
+        "url": "https://passio3.com/hoboken/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "hoboken-hop-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E79",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "6091": "Blue",
+    "6092": "Green",
+    "6094": "Red",
+    "6093": "Holiday",
+    "6095": "Senior"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/hoboken/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "466",
+        "timeZone": "America/New_York",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/hoboken/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://www.hobokennj.gov/resources/the-hop",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".w-col-7 > div"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "closureNames": ["Hop"],
+    "lineIds": ["Blue", "Green", "Red"],
+    "routeLineMap": {
+      "6091": "Blue",
+      "6092": "Green",
+      "6094": "Red"
+    },
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-24",
+        "text": "December 24th 25th - We are taking a little break to celebrate the holiday season. We look forward to serving you again when normal service resumes Monday, December 28th.",
+        "url": "https://hoboken.passiogo.com/"
+      },
+      {
+        "date": "2026-12-25",
+        "text": "December 24th 25th - We are taking a little break to celebrate the holiday season. We look forward to serving you again when normal service resumes Monday, December 28th.",
+        "url": "https://hoboken.passiogo.com/"
+      },
+      {
+        "date": "2027-01-18",
+        "text": "Monday, January 18th - Hop service will be suspended in honor of Martin Luther King Jr.'s birthday.",
+        "url": "https://hoboken.passiogo.com/"
+      },
+      {
+        "date": "2027-02-15",
+        "text": "Monday, February 15th - Hop service is suspended in honor of Presidents' Day.",
+        "url": "https://hoboken.passiogo.com/"
+      },
+      {
+        "date": "2027-05-31",
+        "text": "Monday, May 31st - Hop service is suspended in honor of Memorial Day.",
+        "url": "https://hoboken.passiogo.com/"
+      },
+      {
+        "date": "2027-09-06",
+        "text": "Monday, September 6th - Hop service is suspended in observance on Labor Day.",
+        "url": "https://hoboken.passiogo.com/"
+      },
+      {
+        "date": "2027-11-25",
+        "text": "November 25th 26th - We are taking a little break to celebrate the Thanksgiving holiday.",
+        "url": "https://hoboken.passiogo.com/"
+      },
+      {
+        "date": "2027-11-26",
+        "text": "November 25th 26th - We are taking a little break to celebrate the Thanksgiving holiday.",
+        "url": "https://hoboken.passiogo.com/"
+      }
+    ]
+  }
+}
