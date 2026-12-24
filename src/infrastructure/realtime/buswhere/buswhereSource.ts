@@ -55,6 +55,8 @@ export function decodeBusWhereRoute(
   route: Route,
   body: unknown,
   now: number,
+  /** When the operator answered; a cached answer's seconds count from then. */
+  fetchedAt = now,
 ): { arrivals: Arrival[]; vehicles: Vehicle[]; partial: boolean } {
   const document = decodeDocument(body);
   const vehicles = document.devices.flatMap((device): Vehicle[] => {
@@ -107,7 +109,7 @@ export function decodeBusWhereRoute(
               directionAuthoritative: false,
               directionInferred: true,
               stopSequence: 0,
-              predictedTime: now + eta * 1000,
+              predictedTime: fetchedAt + eta * 1000,
               delaySeconds: 0,
               scheduleRelationship: "SCHEDULED",
               isRealtime: false,
@@ -133,17 +135,27 @@ export async function fetchBusWhere(
   });
   const reads = await Promise.allSettled(
     routes.map(async (route) => {
+      let fetchedAt = Number.NaN;
       const text = String(
         await readVendorDocument(options, `${feed.url}/routes/${route.slug}.json`, {
           interval: feed.pollIntervalSeconds ?? 30,
           text: true,
           // Asked for JSON, the redirect below would answer with the other route's document.
           headers: { Accept: "*/*" },
+          observeResponse: (response) => {
+            fetchedAt = Date.parse(response.headers.get("Date") ?? "");
+          },
         }),
       );
       // A route that is not running redirects to another route's page.
       if (text.trimStart().startsWith("<")) return { arrivals: [], vehicles: [], partial: false };
-      return decodeBusWhereRoute(route, JSON.parse(text), (options.now ?? Date.now)());
+      const now = (options.now ?? Date.now)();
+      return decodeBusWhereRoute(
+        route,
+        JSON.parse(text),
+        now,
+        Number.isFinite(fetchedAt) ? fetchedAt : now,
+      );
     }),
   );
   const usable = reads.flatMap((read) => (read.status === "fulfilled" ? [read.value] : []));
