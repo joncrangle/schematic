@@ -4594,8 +4594,7 @@
       },
       {
         "agencyId": "irvine-connect",
-        "stationName": "Irvine Station",
-        "stationId": "irvine-station",
+        "stationName": "Ada @ Barranca Pkwy",
         "feedStopIds": [
           "157583",
           "157584"
@@ -8772,8 +8771,8 @@
       },
       {
         "agencyId": "omaha-metro",
-        "stationId": "16th-jackson",
-        "stationName": "16th & Jackson"
+        "stationName": "16th & Jackson",
+        "stationId": "16th-jackson"
       }
     ]
   },

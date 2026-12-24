@@ -1975,10 +1975,8 @@
     "endpoints": [
       {
         "agencyId": "eastern-sierra-transit",
-        "stationName": "Mojave - Carl's Jr., 44812 Sierra Highway",
-        "feedStopIds": [
-          "20251"
-        ]
+        "stationName": "Mojave",
+        "stationId": "mojave"
       },
       {
         "agencyId": "flixbus-us",
@@ -1992,24 +1990,113 @@
         "stationName": "Mojave",
         "stationId": "mojave"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "eastern-sierra-transit": {
+        "dx": -84.3,
+        "dy": 0
+      },
+      "kern-transit": {
+        "dx": -53.5,
+        "dy": 28
+      }
+    }
   },
   {
-    "id": "eastern-sierra-transit-kern-transit-lancaster",
+    "id": "eastern-sierra-transit-flixbus-us-renocentennialplaza",
     "endpoints": [
       {
         "agencyId": "eastern-sierra-transit",
-        "stationName": "Lancaster - Metrolink Station, 44812 Sierra Highway",
+        "stationName": "Reno Centennial Plaza",
+        "stationId": "reno"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Sparks Transit Center",
         "feedStopIds": [
-          "20250"
+          "e7016cff-3d3f-4d91-ac0a-b62495bef7a6"
         ]
+      }
+    ]
+  },
+  {
+    "id": "eastern-sierra-transit-jump-around-carson-carsoncity",
+    "endpoints": [
+      {
+        "agencyId": "eastern-sierra-transit",
+        "stationName": "Carson City",
+        "stationId": "carson"
+      },
+      {
+        "agencyId": "jump-around-carson",
+        "stationName": "Hot Springs & Retail",
+        "stationId": "hot-springs",
+        "feedStopIds": [
+          "TL-100",
+          "TL-12",
+          "TL-124",
+          "TL-13",
+          "TL-27",
+          "TL-28",
+          "TL-30",
+          "TL-45",
+          "TL-46",
+          "TL-47"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "jump-around-carson": {
+        "dx": -55.5,
+        "dy": 28
+      },
+      "eastern-sierra-transit": {
+        "dx": -51.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "eastern-sierra-transit-kern-transit-inyokernridgecresthub",
+    "endpoints": [
+      {
+        "agencyId": "eastern-sierra-transit",
+        "stationName": "Inyokern (Ridgecrest Hub)",
+        "stationId": "ridgecrest"
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Transit Center/3rd Street",
+        "feedStopIds": [
+          "11895532"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eastern-sierra-transit-kern-transit-lancastermetrolink",
+    "endpoints": [
+      {
+        "agencyId": "eastern-sierra-transit",
+        "stationName": "Lancaster Metrolink",
+        "stationId": "lancaster"
       },
       {
         "agencyId": "kern-transit",
         "stationName": "Lancaster",
         "stationId": "lancaster"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "kern-transit": {
+        "dx": 0,
+        "dy": 36
+      },
+      "eastern-sierra-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "flixbus-stanislaus-modesto",
@@ -3557,6 +3644,64 @@
         "stationName": "Imperial Avenue @ Pepper Drive",
         "feedStopIds": [
           "498"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irvine-connect-octa-altonlagunacanyon-8cabd402775e",
+    "endpoints": [
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "Alton Pkwy & Laguna Canyon Rd IB",
+        "feedStopIds": [
+          "157592"
+        ]
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "Alton & Laguna Canyon",
+        "feedStopIds": [
+          "3135"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irvine-connect-octa-altonlagunacanyon-c4213db120bc",
+    "endpoints": [
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "Alton Pkwy @ Laguna Canyon Rd OB",
+        "feedStopIds": [
+          "157633"
+        ]
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "Alton & Laguna Canyon",
+        "feedStopIds": [
+          "3162"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irvine-connect-octa-altonpacifica",
+    "endpoints": [
+      {
+        "agencyId": "irvine-connect",
+        "stationName": "Alton Pkwy @ Pacifica IB",
+        "feedStopIds": [
+          "157589",
+          "157635"
+        ]
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "Alton & Pacifica",
+        "feedStopIds": [
+          "3137"
         ]
       }
     ]
