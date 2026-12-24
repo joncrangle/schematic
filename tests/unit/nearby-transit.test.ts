@@ -323,6 +323,23 @@ const item = (stop: SurfaceStop, distanceMeters: number): ProximateStopItem => (
 });
 
 describe("NearbyTransit grouping (ported from the former arrival-assembly service)", () => {
+  it("names each direction by its own departures, not the route's soonest", async () => {
+    const stop = makeStop("hub", 43.6709, ["97"]);
+    const [route] = await getNearby([item(stop, 10)], {
+      arrivals: new Map([
+        [
+          "hub",
+          [
+            makePrediction("hub", 1, NOW + 20 * 60_000, undefined, "Baltimore"),
+            makePrediction("hub", 0, NOW + 130 * 60_000, undefined, "New York"),
+          ],
+        ],
+      ]),
+    });
+
+    expect(route?.directions?.map(({ headsign }) => headsign)).toEqual(["New York", "Baltimore"]);
+  });
+
   it("drops a bus route's terminating direction while keeping the turnaround departure", async () => {
     const terminal = makeStop("terminal", 43.6709, ["97"]);
     const adjacent = makeStop("adjacent", 43.6719, ["97"]);

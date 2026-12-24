@@ -989,12 +989,11 @@ export const NearbyTransitLive = Layer.effect(
             // rather than fanned across every group.
             const routeAllInferred =
               allRoutePreds.length > 0 && allRoutePreds.every((p) => p.directionInferred === true);
-            // Route-wide RT headsign in time order: an operator stop_headsign
-            // present at any stop for this route outranks an absent one.
-            const routeWideHeadsign = [...allRoutePreds]
-              .sort((a, b) => a.predictedTime - b.predictedTime)
-              .map((p) => p.headsign?.trim())
-              .find((headsign) => headsign && headsign.length > 0);
+            const allRoutePredsByTime = [...allRoutePreds].sort(
+              (a, b) => a.predictedTime - b.predictedTime,
+            );
+            const firstHeadsign = (predictions: readonly ArrivalPrediction[]) =>
+              predictions.map((p) => p.headsign?.trim()).find(Boolean);
 
             // Axis-aware labels for feeds that publish no direction, where the
             // canonical routeType pair can be the wrong axis entirely. It only
@@ -1134,14 +1133,19 @@ export const NearbyTransitLive = Layer.effect(
                   .slice(0, ARRIVALS_PER_DIRECTION);
 
                 const liveConfig = liveConfigByDir.get(directionId);
-                // Headsign outranks the compass word: first live RT headsign
-                // (stop_headsign) in time order route-wide, else per-stop
-                // fallback, else the static raw headsign, else "". Never coerce
-                // empty to compass.
-                const perStopHeadsign = matchingPreds
-                  .map((p) => p.headsign?.trim())
-                  .find((headsign) => headsign && headsign.length > 0);
-                const inferredHeadsign = routeWideHeadsign ?? perStopHeadsign;
+                // A live headsign outranks the compass word, but only from this
+                // direction: another's names a place these departures don't go.
+                // Else the static raw headsign, else "". Never coerce empty to
+                // compass.
+                const inferredHeadsign =
+                  firstHeadsign(boardable) ??
+                  firstHeadsign(
+                    allRoutePredsByTime.filter(
+                      (p) =>
+                        (staticTripFact(routeTripFacts?.directions, p) ?? p.directionId ?? 0) ===
+                        directionId,
+                    ),
+                  );
                 const headsign =
                   inferredHeadsign ??
                   liveConfig?.headsign ??
