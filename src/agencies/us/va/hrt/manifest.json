@@ -267,6 +267,7 @@
     {
       "type": "rss",
       "url": "https://gohrt.com/alert/feed/",
+      "requestTimeoutMs": 6000,
       "expiryPolicy": "feed-presence",
       "language": "en",
       "pollIntervalSeconds": 900
@@ -274,6 +275,7 @@
     {
       "type": "rss",
       "url": "https://gohrt.com/alert/feed/?paged=2",
+      "requestTimeoutMs": 6000,
       "expiryPolicy": "feed-presence",
       "coverage": "partial",
       "partialOnFailure": true,

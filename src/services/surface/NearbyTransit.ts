@@ -40,6 +40,7 @@ import { orderStopsAlongCorridor } from "~/domain/surface/corridor/index";
 import { matchAlertsForRoute } from "~/domain/surface/surfaceAlerts";
 import { isEquivalentNearbyStop } from "~/domain/surface/revalidation";
 import { awaitsDeparture } from "~/domain/surface/departureHold";
+import { resolveKeepAlive } from "~/infrastructure/http/afterResponse";
 import { logger } from "~/infrastructure/logging/logger";
 import { calculateHaversineMeters, decodePolyline, encodePolyline } from "~/domain/map/MapGeometry";
 import { routeIdMatcher, routeIdsMatch } from "~/domain/surface/routeIds";
@@ -142,6 +143,10 @@ export const MAX_RESOLVED_REALTIME_SNAPSHOTS = 128;
 // requests share this resolved snapshot data so alert feed parsing is not
 // repeated for every 15-second panel refresh.
 export const AGENCY_SNAPSHOT_CACHE_TTL_MS = 30_000;
+/** How long after that departures may show the last alerts read, while a new read runs. */
+const ALERT_REUSE_MS = 60_000;
+/** With no such alerts, how long departures that are ready wait before saying alerts are unread. */
+export const ALERT_GRACE_MS = 1_000;
 
 /** Keeps a stop's attribution independent of trips loaded for its route's other stops. */
 function pickTripFacts<T>(
@@ -539,15 +544,15 @@ function resolveDirectionLabels(
 
 /**
  * Single-homed arrivalsStale fold (C1): feedDegraded || predictionsStale ||
- * snapshotFailed. Every nearby card routes through here, the tracking path
+ * alertsUnread. Every nearby card routes through here, the tracking path
  * degrades alerts only (no arrivalsStale), nearby retains stale.
  */
 function foldArrivalsStale(
   feedDegraded: boolean,
   predictionsStale: boolean,
-  snapshotFailed: boolean,
+  alertsUnread: boolean,
 ): true | undefined {
-  return feedDegraded || predictionsStale || snapshotFailed ? true : undefined;
+  return feedDegraded || predictionsStale || alertsUnread ? true : undefined;
 }
 
 /**
@@ -623,6 +628,26 @@ export const NearbyTransitLive = Layer.effect(
             }),
           ),
         );
+      });
+    /** The alert read's outcome, or undefined once `graceMs` passes without one. */
+    const settleAlerts = (
+      locale: UiLocale,
+      read: Promise<Exit.Exit<AgencySnapshot, unknown>>,
+      graceMs: number | undefined,
+    ): Effect.Effect<Exit.Exit<AgencySnapshot, unknown> | undefined> =>
+      Effect.gen(function* () {
+        const finished = Effect.promise(() => read);
+        const keepAlive = yield* Effect.promise(resolveKeepAlive);
+        const last = cachedSnapshots.get(locale);
+        const recent =
+          last && last.expiresAt + ALERT_REUSE_MS > Date.now()
+            ? Exit.succeed(last.snapshot)
+            : undefined;
+        const waitMs = recent ? 0 : graceMs;
+        if (!keepAlive || waitMs === undefined) return yield* finished;
+        // The next request then finds the read done instead of starting it again.
+        keepAlive(read);
+        return yield* Effect.race(finished, Effect.sleep(waitMs).pipe(Effect.as(recent)));
       });
     const realtimeOptionsDuringAlertFetch = (
       locale: UiLocale,
@@ -737,12 +762,11 @@ export const NearbyTransitLive = Layer.effect(
         // realtime cache entry has a zero TTL by design, so passing the cache
         // effect directly to every stop would retry the same outage for each
         // stop and vehicle fallback.
-        const [snapshotExit, realtimeSnapshotExit] = yield* Effect.all(
-          [Effect.exit(getSnapshot), Effect.exit(realtimeSnapshot)],
-          { concurrency: 2 },
-        );
+        const alertRead = Effect.runPromise(Effect.exit(getSnapshot));
+        const realtimeSnapshotExit = yield* Effect.exit(realtimeSnapshot);
+        const snapshotExit = yield* settleAlerts(input.locale, alertRead, ALERT_GRACE_MS);
         const snapshot =
-          snapshotExit._tag === "Success"
+          snapshotExit?._tag === "Success"
             ? snapshotExit.value
             : {
                 agencyId,
@@ -751,7 +775,7 @@ export const NearbyTransitLive = Layer.effect(
                 lines: [],
                 alerts: [],
               };
-        const snapshotFailed = snapshotExit._tag === "Failure";
+        const alertsUnread = snapshotExit?._tag !== "Success";
         const realtimeSnapshotFailed = realtimeSnapshotExit._tag === "Failure";
         const realtimeSnapshotPartial =
           realtimeSnapshotExit._tag === "Success" && realtimeSnapshotExit.value.partial === true;
@@ -1274,7 +1298,7 @@ export const NearbyTransitLive = Layer.effect(
               arrivalsStale: foldArrivalsStale(
                 feedDegraded,
                 predictionsStale || predictionsFailed || vehicleLookupFailed,
-                snapshotFailed,
+                alertsUnread,
               ),
             };
 
@@ -1436,8 +1460,13 @@ export const NearbyTransitLive = Layer.effect(
             },
           );
           const getSnapshot = Cache.get(snapshotCache, locale);
-          const snapshotExit = yield* Effect.exit(getSnapshot);
-          const snapshotAlerts = snapshotExit._tag === "Success" ? snapshotExit.value.alerts : [];
+          // This view cannot say alerts are unread, so without recent ones it waits for the read.
+          const snapshotExit = yield* settleAlerts(
+            locale,
+            Effect.runPromise(Effect.exit(getSnapshot)),
+            undefined,
+          );
+          const snapshotAlerts = snapshotExit?._tag === "Success" ? snapshotExit.value.alerts : [];
           const alerts = matchAlertsForRoute(
             routeId,
             snapshotAlerts,
