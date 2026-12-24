@@ -2491,6 +2491,29 @@
       },
       "tripBuckets": 1
     },
+    "long-beach-transit": {
+      "sourceHash": "476ecd28f3204bdbc0c6e441c882889caacf00b1d69412cfb4dfe14f5e3252d6",
+      "generation": "495e69752b2ce205b2614a30550d1bcc989e4834a318251a4206db65e8a2e242",
+      "trips": {
+        "0": {
+          "hash": "eaefacef37c40f691789bbd37ef97e7c5e0dcd007fe34c90f421468e40e86f5b",
+          "bytes": 48707
+        },
+        "1": {
+          "hash": "ae4c155177700973ef38e0e8dd92aa3424b9cc0ebcfca2bf1202cf6123bc9bfe",
+          "bytes": 48883
+        },
+        "2": {
+          "hash": "ddf661163f9d79d25f14b2dec77030815965a1636b393e6a89f0a4a344ecc89c",
+          "bytes": 48828
+        },
+        "3": {
+          "hash": "99ad63fa00b29d5523b49de8930a97785fea87f050f36bf613ae4fa1df8533a0",
+          "bytes": 48707
+        }
+      },
+      "tripBuckets": 4
+    },
     "lower-anthracite-transit": {
       "sourceHash": "0903e043ad3a44f38037cc2048c939df709c7ad258daabd26e81ffa1c92beb15",
       "generation": "f614203ff291f4f14d7ebdd5b74a2eb0a85aabcaefe817be3ae67e8ba4c5a928",
