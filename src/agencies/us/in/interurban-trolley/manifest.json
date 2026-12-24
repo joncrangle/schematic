@@ -1,0 +1,115 @@
+{
+  "id": "interurban-trolley",
+  "name": "Interurban Trolley",
+  "shortName": "Interurban Trolley",
+  "serviceArea": "Elkhart, Goshen and Mishawaka, Indiana",
+  "brandColor": "#006798",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "in"
+  },
+  "bounds": [
+    {
+      "minLat": 41.645,
+      "maxLat": 41.745,
+      "minLon": -86.06,
+      "maxLon": -85.88
+    },
+    {
+      "minLat": 41.55,
+      "maxLat": 41.645,
+      "minLon": -85.945,
+      "maxLon": -85.78
+    }
+  ],
+  "focus": {
+    "lat": 41.68127,
+    "lon": -85.97204
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Data: Michiana Area Council of Governments (MACOG) and Passio Technologies",
+    "url": "https://www.interurbantrolley.com/",
+    "license": "MACOG publishes the Interurban Trolley GTFS and GTFS-Realtime feeds through Passio without a key. No licence or reuse terms for the feeds were found; the website's terms of use don't name them.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Elkhart Transit Center",
+      "lat": 41.68127,
+      "lon": -85.97204
+    }
+  ],
+  "popularSurfaceRoutes": ["7925", "5390", "5393", "7926", "5964"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Interurban Trolley GTFS",
+        "url": "https://passio3.com/macog/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "interurban-trolley-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#006798",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/macog/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 60
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/macog/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 60
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/macog/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["30", "32", "33", "35", "50"],
+    "routeLineMap": {
+      "7925": "30",
+      "5390": "32",
+      "5393": "33",
+      "7926": "35",
+      "5964": "50"
+    },
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "The Interurban Trolley fixed route in Elkhart and Goshen will not operate on Friday, December 25, 2026 (Christmas Day), or Friday, January 1, 2027 (New Year s Day).",
+        "url": "https://www.interurbantrolley.com/news/no-trolley-service-on-christmas-or-new-years-26"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "The Interurban Trolley fixed route in Elkhart and Goshen will not operate on Friday, December 25, 2026 (Christmas Day), or Friday, January 1, 2027 (New Year s Day).",
+        "url": "https://www.interurbantrolley.com/news/no-trolley-service-on-christmas-or-new-years-26"
+      }
+    ],
+    "closureNames": ["The Interurban Trolley fixed route in Elkhart and Goshen"]
+  }
+}

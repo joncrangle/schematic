@@ -1,0 +1,949 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1060,
+  "lines": [
+    {
+      "id": "30",
+      "name": "30 South Bend / Mishawaka / Elkhart",
+      "color": "#AC8200",
+      "points": [
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 160,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "name": "32 Green West",
+      "color": "#339846",
+      "points": [
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 780,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 860,
+          "y": 440
+        },
+        {
+          "x": 860,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 660
+        },
+        {
+          "x": 960,
+          "y": 600
+        },
+        {
+          "x": 960,
+          "y": 540
+        },
+        {
+          "x": 900,
+          "y": 480
+        },
+        {
+          "x": 900,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "name": "33 Blue North Pointe",
+      "color": "#006798",
+      "points": [
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 960,
+          "y": 340
+        },
+        {
+          "x": 1040,
+          "y": 260
+        },
+        {
+          "x": 1040,
+          "y": 140
+        },
+        {
+          "x": 900,
+          "y": 140
+        },
+        {
+          "x": 900,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "name": "35 Elkhart East",
+      "color": "#E05200",
+      "points": [
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 960,
+          "y": 460
+        },
+        {
+          "x": 960,
+          "y": 620
+        },
+        {
+          "x": 1020,
+          "y": 680
+        },
+        {
+          "x": 1300,
+          "y": 680
+        },
+        {
+          "x": 1300,
+          "y": 520
+        },
+        {
+          "x": 1180,
+          "y": 400
+        },
+        {
+          "x": 900,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "50 Red Elkhart / Goshen",
+      "color": "#A90E17",
+      "points": [
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 1040,
+          "y": 540
+        },
+        {
+          "x": 1040,
+          "y": 760
+        },
+        {
+          "x": 1160,
+          "y": 880
+        },
+        {
+          "x": 1260,
+          "y": 880
+        },
+        {
+          "x": 1340,
+          "y": 960
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "elkhart-transit-center",
+      "name": "Elkhart Transit Center",
+      "x": 900,
+      "y": 400,
+      "lines": ["30", "32", "33", "35", "50"],
+      "label": {
+        "x": 940,
+        "y": 382,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "elkhart-general-hospital",
+      "name": "Elkhart General Hospital",
+      "x": 800,
+      "y": 400,
+      "lines": ["30"],
+      "label": {
+        "x": 800,
+        "y": 372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-on-ash",
+      "name": "Walmart on Ash",
+      "x": 610,
+      "y": 400,
+      "lines": ["30"],
+      "label": {
+        "x": 610,
+        "y": 372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mishawaka-transfer-station",
+      "name": "Mishawaka Transfer Station",
+      "x": 500,
+      "y": 400,
+      "lines": ["30"],
+      "label": {
+        "x": 500,
+        "y": 438,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "iu-south-bend",
+      "name": "IU South Bend",
+      "x": 380,
+      "y": 400,
+      "lines": ["30"],
+      "label": {
+        "x": 380,
+        "y": 372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jefferson-eddy",
+      "name": "Jefferson & Eddy",
+      "x": 280,
+      "y": 400,
+      "lines": ["30"],
+      "label": {
+        "x": 280,
+        "y": 438,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-street-station",
+      "name": "South Street Station",
+      "x": 160,
+      "y": 400,
+      "lines": ["30"],
+      "label": {
+        "x": 160,
+        "y": 372,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lincoln-center",
+      "name": "Lincoln Center",
+      "x": 780,
+      "y": 520,
+      "lines": ["32"],
+      "label": {
+        "x": 780,
+        "y": 558,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "holiday-village",
+      "name": "Holiday Village",
+      "x": 700,
+      "y": 300,
+      "lines": ["32"],
+      "label": {
+        "x": 700,
+        "y": 272,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "michigan-bristol",
+      "name": "Michigan & Bristol",
+      "x": 800,
+      "y": 300,
+      "lines": ["32"],
+      "label": {
+        "x": 800,
+        "y": 272,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "old-farm-apartments",
+      "name": "Old Farm Apartments",
+      "x": 860,
+      "y": 620,
+      "lines": ["32"],
+      "label": {
+        "x": 834,
+        "y": 625,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kroger",
+      "name": "Kroger",
+      "x": 960,
+      "y": 600,
+      "lines": ["32", "35"],
+      "label": {
+        "x": 986,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rosedale-apartments",
+      "name": "Rosedale Apartments",
+      "x": 860,
+      "y": 575,
+      "lines": ["32"],
+      "label": {
+        "x": 834,
+        "y": 580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bristol-johnson",
+      "name": "Bristol & Johnson",
+      "x": 960,
+      "y": 340,
+      "lines": ["33"],
+      "label": {
+        "x": 986,
+        "y": 345,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "maple-lane-apartments",
+      "name": "Maple Lane Apartments",
+      "x": 1040,
+      "y": 260,
+      "lines": ["33"],
+      "label": {
+        "x": 1066,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "menards-windsor",
+      "name": "Menards on Windsor",
+      "x": 1040,
+      "y": 140,
+      "lines": ["33"],
+      "label": {
+        "x": 1066,
+        "y": 145,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "martins-north-pointe",
+      "name": "Martin's at North Pointe",
+      "x": 900,
+      "y": 140,
+      "lines": ["33"],
+      "label": {
+        "x": 874,
+        "y": 145,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "meijer-elkhart",
+      "name": "Meijer in Elkhart",
+      "x": 900,
+      "y": 260,
+      "lines": ["33"],
+      "label": {
+        "x": 926,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dunlap-library",
+      "name": "Elkhart Library Dunlap",
+      "x": 1120,
+      "y": 680,
+      "lines": ["35"],
+      "label": {
+        "x": 1120,
+        "y": 718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ivy-tech",
+      "name": "Ivy Tech",
+      "x": 1300,
+      "y": 680,
+      "lines": ["35"],
+      "label": {
+        "x": 1300,
+        "y": 718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eastland-verdant",
+      "name": "Eastland & Verdant",
+      "x": 1300,
+      "y": 540,
+      "lines": ["35"],
+      "label": {
+        "x": 1326,
+        "y": 545,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "middlebury-middleton",
+      "name": "Middlebury & Middleton Run",
+      "x": 1180,
+      "y": 400,
+      "lines": ["35"],
+      "label": {
+        "x": 1180,
+        "y": 372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "concord-mall",
+      "name": "Concord Mall",
+      "x": 1040,
+      "y": 600,
+      "lines": ["50"],
+      "label": {
+        "x": 1066,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meijer-dunlap",
+      "name": "Meijer in Dunlap",
+      "x": 1040,
+      "y": 760,
+      "lines": ["50"],
+      "label": {
+        "x": 1014,
+        "y": 765,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "county-courts",
+      "name": "Elkhart County Courts",
+      "x": 1100,
+      "y": 820,
+      "lines": ["50"],
+      "label": {
+        "x": 1074,
+        "y": 825,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "goshen-library",
+      "name": "Goshen Library",
+      "x": 1160,
+      "y": 880,
+      "lines": ["50"],
+      "label": {
+        "x": 1160,
+        "y": 918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "greencroft",
+      "name": "Greencroft",
+      "x": 1260,
+      "y": 880,
+      "lines": ["50"],
+      "label": {
+        "x": 1260,
+        "y": 852,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-goshen",
+      "name": "Walmart Goshen",
+      "x": 1340,
+      "y": 960,
+      "lines": ["50"],
+      "label": {
+        "x": 1340,
+        "y": 998,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "30": [
+      "elkhart-transit-center",
+      "elkhart-general-hospital",
+      "walmart-on-ash",
+      "mishawaka-transfer-station",
+      "iu-south-bend",
+      "jefferson-eddy",
+      "south-street-station"
+    ],
+    "32": [
+      "elkhart-transit-center",
+      "lincoln-center",
+      "holiday-village",
+      "michigan-bristol",
+      "old-farm-apartments",
+      "kroger",
+      "rosedale-apartments"
+    ],
+    "33": [
+      "elkhart-transit-center",
+      "bristol-johnson",
+      "maple-lane-apartments",
+      "menards-windsor",
+      "martins-north-pointe",
+      "meijer-elkhart"
+    ],
+    "35": [
+      "elkhart-transit-center",
+      "kroger",
+      "dunlap-library",
+      "ivy-tech",
+      "eastland-verdant",
+      "middlebury-middleton"
+    ],
+    "50": [
+      "elkhart-transit-center",
+      "concord-mall",
+      "meijer-dunlap",
+      "county-courts",
+      "goshen-library",
+      "greencroft",
+      "walmart-goshen"
+    ]
+  },
+  "badges": [
+    {
+      "line": "30",
+      "num": "30",
+      "x": 220,
+      "y": 433,
+      "color": "#AC8200",
+      "textColor": "#000000"
+    },
+    {
+      "line": "32",
+      "num": "32",
+      "x": 668,
+      "y": 460,
+      "color": "#339846",
+      "textColor": "#000000"
+    },
+    {
+      "line": "33",
+      "num": "33",
+      "x": 1075,
+      "y": 190,
+      "color": "#006798",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "35",
+      "num": "35",
+      "x": 1220,
+      "y": 712,
+      "color": "#E05200",
+      "textColor": "#000000"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 1335,
+      "y": 900,
+      "color": "#A90E17",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1500,
+      "minY": 80,
+      "maxY": 1020
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -86.2511,
+    "refLonEast": -85.7891,
+    "refXWest": 160,
+    "refXEast": 1340,
+    "refLatNorth": 41.74,
+    "refLatSouth": 41.5545,
+    "refYNorth": 140,
+    "refYSouth": 960
+  },
+  "stationIndex": [
+    {
+      "id": "151585",
+      "schematicId": "bristol-johnson",
+      "name": "Bristol & Johnson",
+      "lat": 41.702521,
+      "lon": -85.965574,
+      "lines": ["33"],
+      "platformIds": ["151585"],
+      "departureRouteIds": ["5393"]
+    },
+    {
+      "id": "concord-mall",
+      "schematicId": "concord-mall",
+      "name": "Concord Mall",
+      "lat": 41.641198107,
+      "lon": -85.93027637,
+      "lines": ["50"],
+      "platformIds": ["151383", "151553"],
+      "departureRouteIds": ["5964"]
+    },
+    {
+      "id": "197294",
+      "schematicId": "eastland-verdant",
+      "name": "Eastland & Verdant",
+      "lat": 41.6791636,
+      "lon": -85.8948889,
+      "lines": ["35"],
+      "platformIds": ["197294"],
+      "departureRouteIds": ["7926"]
+    },
+    {
+      "id": "207309",
+      "schematicId": "county-courts",
+      "name": "Elkhart County Courts",
+      "lat": 41.61228,
+      "lon": -85.88866,
+      "lines": ["50"],
+      "platformIds": ["207309"],
+      "departureRouteIds": ["5964"]
+    },
+    {
+      "id": "elkhart-general-hospital",
+      "schematicId": "elkhart-general-hospital",
+      "name": "Elkhart General Hospital",
+      "lat": 41.678174,
+      "lon": -85.993165,
+      "lines": ["30"],
+      "platformIds": ["171846", "171847"],
+      "departureRouteIds": ["7925"]
+    },
+    {
+      "id": "151555",
+      "schematicId": "dunlap-library",
+      "name": "Elkhart Library Dunlap",
+      "lat": 41.645508,
+      "lon": -85.92153,
+      "lines": ["35"],
+      "platformIds": ["151555"],
+      "departureRouteIds": ["7926"]
+    },
+    {
+      "id": "216255",
+      "schematicId": "elkhart-transit-center",
+      "name": "Elkhart Transit Center",
+      "lat": 41.68127,
+      "lon": -85.97204,
+      "lines": ["30", "32", "33", "35", "50"],
+      "platformIds": ["216255"],
+      "departureRouteIds": ["5390", "5393", "5964", "7925", "7926"]
+    },
+    {
+      "id": "goshen-library",
+      "schematicId": "goshen-library",
+      "name": "Goshen Library",
+      "lat": 41.579507,
+      "lon": -85.833657,
+      "lines": ["50"],
+      "platformIds": ["171852", "171853"],
+      "departureRouteIds": ["5964"]
+    },
+    {
+      "id": "greencroft",
+      "schematicId": "greencroft",
+      "name": "Greencroft",
+      "lat": 41.561172,
+      "lon": -85.817537,
+      "lines": ["50"],
+      "platformIds": ["151414", "151428"],
+      "departureRouteIds": ["5964"]
+    },
+    {
+      "id": "151488",
+      "schematicId": "holiday-village",
+      "name": "Holiday Village",
+      "lat": 41.703466,
+      "lon": -86.017906,
+      "lines": ["32"],
+      "platformIds": ["151488"],
+      "departureRouteIds": ["5390"]
+    },
+    {
+      "id": "iu-south-bend",
+      "schematicId": "iu-south-bend",
+      "name": "IU South Bend",
+      "lat": 41.665892,
+      "lon": -86.220574,
+      "lines": ["30"],
+      "platformIds": ["197302", "197339"],
+      "departureRouteIds": ["7925"]
+    },
+    {
+      "id": "151559",
+      "schematicId": "ivy-tech",
+      "name": "Ivy Tech",
+      "lat": 41.660973,
+      "lon": -85.895394,
+      "lines": ["35"],
+      "platformIds": ["151559"],
+      "departureRouteIds": ["7926"]
+    },
+    {
+      "id": "jefferson-eddy",
+      "schematicId": "jefferson-eddy",
+      "name": "Jefferson & Eddy",
+      "lat": 41.675089,
+      "lon": -86.235351,
+      "lines": ["30"],
+      "platformIds": ["197340", "197346"],
+      "departureRouteIds": ["7925"]
+    },
+    {
+      "id": "151520",
+      "schematicId": "kroger",
+      "name": "Kroger",
+      "lat": 41.661421,
+      "lon": -85.965825,
+      "lines": ["32", "35"],
+      "platformIds": ["151520"],
+      "departureRouteIds": ["5390", "7926"]
+    },
+    {
+      "id": "151506",
+      "schematicId": "lincoln-center",
+      "name": "Lincoln Center",
+      "lat": 41.677111,
+      "lon": -85.98498,
+      "lines": ["32"],
+      "platformIds": ["151506"],
+      "departureRouteIds": ["5390"]
+    },
+    {
+      "id": "151600",
+      "schematicId": "maple-lane-apartments",
+      "name": "Maple Lane Apartments",
+      "lat": 41.711372,
+      "lon": -85.946647,
+      "lines": ["33"],
+      "platformIds": ["151600"],
+      "departureRouteIds": ["5393"]
+    },
+    {
+      "id": "151618",
+      "schematicId": "martins-north-pointe",
+      "name": "Martin's at North Pointe",
+      "lat": 41.73996431,
+      "lon": -85.97470684,
+      "lines": ["33"],
+      "platformIds": ["151618"],
+      "departureRouteIds": ["5393"]
+    },
+    {
+      "id": "meijer-dunlap",
+      "schematicId": "meijer-dunlap",
+      "name": "Meijer in Dunlap",
+      "lat": 41.625416,
+      "lon": -85.91095,
+      "lines": ["50"],
+      "platformIds": ["151389", "171823"],
+      "departureRouteIds": ["5964"]
+    },
+    {
+      "id": "151709",
+      "schematicId": "meijer-elkhart",
+      "name": "Meijer in Elkhart",
+      "lat": 41.72080547,
+      "lon": -85.97117531,
+      "lines": ["33"],
+      "platformIds": ["151709"],
+      "departureRouteIds": ["5393"]
+    },
+    {
+      "id": "151590",
+      "schematicId": "menards-windsor",
+      "name": "Menards on Windsor",
+      "lat": 41.727744,
+      "lon": -85.970789,
+      "lines": ["33"],
+      "platformIds": ["151590"],
+      "departureRouteIds": ["5393"]
+    },
+    {
+      "id": "151495",
+      "schematicId": "michigan-bristol",
+      "name": "Michigan & Bristol",
+      "lat": 41.702193,
+      "lon": -85.985712,
+      "lines": ["32"],
+      "platformIds": ["151495"],
+      "departureRouteIds": ["5390"]
+    },
+    {
+      "id": "151566",
+      "schematicId": "middlebury-middleton",
+      "name": "Middlebury & Middleton Run",
+      "lat": 41.6814804,
+      "lon": -85.91997,
+      "lines": ["35"],
+      "platformIds": ["151566"],
+      "departureRouteIds": ["7926"]
+    },
+    {
+      "id": "151661",
+      "schematicId": "mishawaka-transfer-station",
+      "name": "Mishawaka Transfer Station",
+      "lat": 41.658289,
+      "lon": -86.179881,
+      "lines": ["30"],
+      "platformIds": ["151661"],
+      "departureRouteIds": ["7925"]
+    },
+    {
+      "id": "151516",
+      "schematicId": "old-farm-apartments",
+      "name": "Old Farm Apartments",
+      "lat": 41.650641,
+      "lon": -85.975315,
+      "lines": ["32"],
+      "platformIds": ["151516"],
+      "departureRouteIds": ["5390"]
+    },
+    {
+      "id": "151526",
+      "schematicId": "rosedale-apartments",
+      "name": "Rosedale Apartments",
+      "lat": 41.673904,
+      "lon": -85.975128,
+      "lines": ["32"],
+      "platformIds": ["151526"],
+      "departureRouteIds": ["5390"]
+    },
+    {
+      "id": "197327",
+      "schematicId": "south-street-station",
+      "name": "South Street Station",
+      "lat": 41.669205,
+      "lon": -86.251147,
+      "lines": ["30"],
+      "platformIds": ["197327"],
+      "departureRouteIds": ["7925"]
+    },
+    {
+      "id": "151421",
+      "schematicId": "walmart-goshen",
+      "name": "Walmart Goshen",
+      "lat": 41.557286,
+      "lon": -85.789122,
+      "lines": ["50"],
+      "platformIds": ["151421"],
+      "departureRouteIds": ["5964"]
+    },
+    {
+      "id": "walmart-on-ash",
+      "schematicId": "walmart-on-ash",
+      "name": "Walmart on Ash",
+      "lat": 41.687245,
+      "lon": -86.058784,
+      "lines": ["30"],
+      "platformIds": ["171956", "171957"],
+      "departureRouteIds": ["7925"]
+    }
+  ],
+  "stationAliases": {
+    "id:216255": "elkhart-transit-center",
+    "id:171846": "elkhart-general-hospital",
+    "id:171847": "elkhart-general-hospital",
+    "id:171956": "walmart-on-ash",
+    "id:171957": "walmart-on-ash",
+    "id:151661": "mishawaka-transfer-station",
+    "id:197339": "iu-south-bend",
+    "id:197302": "iu-south-bend",
+    "id:197340": "jefferson-eddy",
+    "id:197346": "jefferson-eddy",
+    "id:197327": "south-street-station",
+    "id:151506": "lincoln-center",
+    "id:151488": "holiday-village",
+    "id:151495": "michigan-bristol",
+    "id:151516": "old-farm-apartments",
+    "id:151520": "kroger",
+    "id:151526": "rosedale-apartments",
+    "id:151585": "bristol-johnson",
+    "id:151600": "maple-lane-apartments",
+    "id:151590": "menards-windsor",
+    "id:151618": "martins-north-pointe",
+    "id:151709": "meijer-elkhart",
+    "id:151555": "dunlap-library",
+    "id:151559": "ivy-tech",
+    "id:197294": "eastland-verdant",
+    "id:151566": "middlebury-middleton",
+    "id:151553": "concord-mall",
+    "id:151383": "concord-mall",
+    "id:171823": "meijer-dunlap",
+    "id:151389": "meijer-dunlap",
+    "id:207309": "county-courts",
+    "id:171852": "goshen-library",
+    "id:171853": "goshen-library",
+    "id:151428": "greencroft",
+    "id:151414": "greencroft",
+    "id:151421": "walmart-goshen"
+  }
+}

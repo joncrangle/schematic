@@ -2129,6 +2129,17 @@
       },
       "tripBuckets": 8
     },
+    "interurban-trolley": {
+      "sourceHash": "32701fa9d928878f8a450113b4fa3e263e3943bddb03f28446755bba57ef28e8",
+      "generation": "d4fbb63635da65714d8acf80b41b1762b6bb24a6278bfed451014dc49b70e319",
+      "trips": {
+        "0": {
+          "hash": "bfcec109d2df8660f181ab6a808d78ca4e5a3829606e44b5aeb2145f5cd606f6",
+          "bytes": 2511
+        }
+      },
+      "tripBuckets": 1
+    },
     "iowa-city-transit": {
       "sourceHash": "6a8190c179d24eb2f3a6f18ee9a1f0ca60ae4f8b20ad26403d9e5a8f40eb693b",
       "generation": "cdf1456fb24b9fbb270c0d1b26612a873182d81c71db6066f1c9fd6aace46a99",
