@@ -1,0 +1,144 @@
+{
+  "id": "downtown-connection",
+  "name": "Downtown Connection",
+  "shortName": "Downtown Connection",
+  "serviceArea": "Lower Manhattan, New York",
+  "brandColor": "#FF0000",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 40.7015,
+      "maxLat": 40.718,
+      "minLon": -74.019,
+      "maxLon": -74.001
+    }
+  ],
+  "focus": {
+    "lat": 40.7096,
+    "lon": -74.0118
+  },
+  "cityPresets": [
+    {
+      "name": "South End Ave & Gateway Plaza",
+      "lat": 40.71081,
+      "lon": -74.01621
+    },
+    {
+      "name": "Fulton St & Pearl St",
+      "lat": 40.70763,
+      "lon": -74.00372
+    }
+  ],
+  "routeShortNames": {
+    "8616": "DC"
+  },
+  "popularSurfaceRoutes": ["8616"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Alliance for Downtown New York data via Passio Technologies",
+    "url": "https://downtownny.com/about-us/services/downtown-connection-bus/",
+    "license": "Delivered through Passio GO. No data licence or reuse terms covering the feeds were found; the website's own terms cover its contents only.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Downtown Connection GTFS (Passio)",
+        "url": "https://passio3.com/downtownny/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "downtown-connection-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#FF0000",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/downtownny/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "7073",
+        "timeZone": "America/New_York",
+        "pollIntervalSeconds": 30,
+        "readFirstCalls": true
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/downtownny/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["DC"],
+    "routeLineMap": {
+      "8616": "DC"
+    },
+    "datedSentencesTimezone": "America/New_York",
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?|shuttles?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (\\w+ )?(bus |shuttle )?service\\b",
+            "\\bwill not (be )?(run(ning)?|operat(e|ing))\\b(?! (via|on (\\w+ ){0,3}(street|st|avenue|ave|road|rd|drive|dr)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|discontinued|reduced (holiday )?(schedule|service)|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

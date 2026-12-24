@@ -1,0 +1,357 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 760,
+  "lines": [
+    {
+      "id": "DC",
+      "name": "Downtown Connection",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 900,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 620
+        },
+        {
+          "x": 480,
+          "y": 620
+        },
+        {
+          "x": 380,
+          "y": 520
+        },
+        {
+          "x": 380,
+          "y": 213
+        },
+        {
+          "x": 710,
+          "y": 213
+        },
+        {
+          "x": 710,
+          "y": 227
+        },
+        {
+          "x": 380,
+          "y": 227
+        },
+        {
+          "x": 380,
+          "y": 520
+        },
+        {
+          "x": 480,
+          "y": 620
+        },
+        {
+          "x": 640,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 360
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "peck-slip",
+      "name": "Peck Slip",
+      "x": 900,
+      "y": 360,
+      "lines": ["DC"],
+      "label": {
+        "x": 900,
+        "y": 330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fulton-st",
+      "name": "Fulton St",
+      "x": 820,
+      "y": 440,
+      "lines": ["DC"],
+      "label": {
+        "x": 850,
+        "y": 458,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wall-st",
+      "name": "Wall St",
+      "x": 730,
+      "y": 530,
+      "lines": ["DC"],
+      "label": {
+        "x": 760,
+        "y": 548,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "state-whitehall",
+      "name": "State & Whitehall",
+      "x": 640,
+      "y": 620,
+      "lines": ["DC"],
+      "label": {
+        "x": 650,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "battery-third-pl",
+      "name": "Battery Pl & Third Pl",
+      "x": 430,
+      "y": 570,
+      "lines": ["DC"],
+      "label": {
+        "x": 400,
+        "y": 602,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rector-place",
+      "name": "Rector Place",
+      "x": 380,
+      "y": 470,
+      "lines": ["DC"],
+      "label": {
+        "x": 352,
+        "y": 475,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gateway-plaza",
+      "name": "Gateway Plaza",
+      "x": 380,
+      "y": 370,
+      "lines": ["DC"],
+      "label": {
+        "x": 352,
+        "y": 375,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "vesey-north-end",
+      "name": "North End Ave",
+      "x": 380,
+      "y": 220,
+      "lines": ["DC"],
+      "label": {
+        "x": 352,
+        "y": 210,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "warren-greenwich",
+      "name": "Greenwich St",
+      "x": 540,
+      "y": 220,
+      "lines": ["DC"],
+      "label": {
+        "x": 540,
+        "y": 188,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broadway-murray",
+      "name": "Broadway",
+      "x": 700,
+      "y": 220,
+      "lines": ["DC"],
+      "label": {
+        "x": 700,
+        "y": 188,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "DC": [
+      "fulton-st",
+      "state-whitehall",
+      "battery-third-pl",
+      "rector-place",
+      "gateway-plaza",
+      "vesey-north-end",
+      "warren-greenwich",
+      "broadway-murray",
+      "wall-st",
+      "peck-slip"
+    ]
+  },
+  "stationAliases": {
+    "id:208873": "peck-slip",
+    "id:208859": "fulton-st",
+    "id:208886": "fulton-st",
+    "id:208860": "wall-st",
+    "id:208884": "wall-st",
+    "id:208883": "wall-st",
+    "id:208885": "wall-st",
+    "id:208863": "state-whitehall",
+    "id:208882": "state-whitehall",
+    "id:208867": "battery-third-pl",
+    "id:209000": "battery-third-pl",
+    "id:208868": "rector-place",
+    "id:208869": "rector-place",
+    "id:208999": "rector-place",
+    "id:208995": "rector-place",
+    "id:208870": "gateway-plaza",
+    "id:208881": "gateway-plaza",
+    "id:208880": "vesey-north-end",
+    "id:208879": "vesey-north-end",
+    "id:208871": "vesey-north-end",
+    "id:208872": "vesey-north-end",
+    "id:208874": "vesey-north-end",
+    "id:208875": "warren-greenwich",
+    "id:223157": "warren-greenwich",
+    "id:208876": "broadway-murray",
+    "id:208877": "broadway-murray"
+  },
+  "badges": [
+    {
+      "line": "DC",
+      "num": "DC",
+      "x": 560,
+      "y": 650,
+      "color": "#FF0000",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 180,
+      "maxX": 1000,
+      "minY": 140,
+      "maxY": 700
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -74.0174,
+    "refLonEast": -74.002,
+    "refXWest": 380,
+    "refXEast": 900,
+    "refLatNorth": 40.7172,
+    "refLatSouth": 40.7024,
+    "refYNorth": 220,
+    "refYSouth": 620
+  },
+  "stationIndex": [
+    {
+      "id": "battery-third-pl",
+      "schematicId": "battery-third-pl",
+      "name": "Battery Pl & Third Pl",
+      "lat": 40.707749991,
+      "lon": -74.01682079,
+      "lines": ["DC"],
+      "platformIds": ["208867", "209000"],
+      "departureRouteIds": ["8616"]
+    },
+    {
+      "id": "broadway-murray",
+      "schematicId": "broadway-murray",
+      "name": "Broadway",
+      "lat": 40.71417463,
+      "lon": -74.007997041,
+      "lines": ["DC"],
+      "platformIds": ["208876", "208877"],
+      "departureRouteIds": ["8616"]
+    },
+    {
+      "id": "fulton-st",
+      "schematicId": "fulton-st",
+      "name": "Fulton St",
+      "lat": 40.707299952,
+      "lon": -74.004463701,
+      "lines": ["DC"],
+      "platformIds": ["208859", "208886"],
+      "departureRouteIds": ["8616"]
+    },
+    {
+      "id": "gateway-plaza",
+      "schematicId": "gateway-plaza",
+      "name": "Gateway Plaza",
+      "lat": 40.710709725,
+      "lon": -74.016008528,
+      "lines": ["DC"],
+      "platformIds": ["208870", "208881"],
+      "departureRouteIds": ["8616"]
+    },
+    {
+      "id": "warren-greenwich",
+      "schematicId": "warren-greenwich",
+      "name": "Greenwich St",
+      "lat": 40.715690176,
+      "lon": -74.01135972,
+      "lines": ["DC"],
+      "platformIds": ["208875", "223157"],
+      "departureRouteIds": ["8616"]
+    },
+    {
+      "id": "vesey-north-end",
+      "schematicId": "vesey-north-end",
+      "name": "North End Ave",
+      "lat": 40.715785175,
+      "lon": -74.015111309,
+      "lines": ["DC"],
+      "platformIds": ["208871", "208872", "208874", "208879", "208880"],
+      "departureRouteIds": ["8616"]
+    },
+    {
+      "id": "208873",
+      "schematicId": "peck-slip",
+      "name": "Peck Slip",
+      "lat": 40.707183,
+      "lon": -74.001689,
+      "lines": ["DC"],
+      "platformIds": ["208873"],
+      "departureRouteIds": ["8616"]
+    },
+    {
+      "id": "rector-place",
+      "schematicId": "rector-place",
+      "name": "Rector Place",
+      "lat": 40.708454671,
+      "lon": -74.017184575,
+      "lines": ["DC"],
+      "platformIds": ["208868", "208869", "208995", "208999"],
+      "departureRouteIds": ["8616"]
+    },
+    {
+      "id": "state-whitehall",
+      "schematicId": "state-whitehall",
+      "name": "State & Whitehall",
+      "lat": 40.7024211,
+      "lon": -74.0135356,
+      "lines": ["DC"],
+      "platformIds": ["208863", "208882"],
+      "departureRouteIds": ["8616"]
+    },
+    {
+      "id": "wall-st",
+      "schematicId": "wall-st",
+      "name": "Wall St",
+      "lat": 40.705782272,
+      "lon": -74.006751842,
+      "lines": ["DC"],
+      "platformIds": ["208860", "208883", "208884", "208885"],
+      "departureRouteIds": ["8616"]
+    }
+  ]
+}
