@@ -77,8 +77,80 @@
       ]
     },
     {
+      "id": "golden-gate-transit-sf-muni-northpointsthydest",
+      "badgeOffsets": { "golden-gate-transit": { "dx": 0, "dy": -62 } }
+    },
+    {
+      "id": "golden-gate-transit-sf-muni-northpointststocktonst",
+      "badgeOffsets": { "golden-gate-transit": { "dx": 0, "dy": -62 } }
+    },
+    {
+      "id": "golden-gate-transit-smart-sanrafaeltransitcenter",
+      "badgeOffsets": { "golden-gate-transit": { "dx": -72, "dy": -62 } }
+    },
+    {
+      "id": "golden-gate-transit-sf-muni-missionst4thst",
+      "endpoints": [
+        {
+          "agencyId": "golden-gate-transit",
+          "stationId": "mission-4th",
+          "stationName": "Mission St & 4th St"
+        },
+        { "agencyId": "sf-muni", "stationName": "Mission St & 4th St / Moscone Center" }
+      ]
+    },
+    {
+      "id": "golden-gate-transit-sf-muni-missionst2ndst",
+      "endpoints": [
+        {
+          "agencyId": "golden-gate-transit",
+          "stationId": "mission-2nd",
+          "stationName": "Mission St & 2nd St"
+        },
+        { "agencyId": "sf-muni", "stationName": "Mission St & 2nd St" }
+      ]
+    },
+    {
+      "id": "golden-gate-transit-sf-muni-batterystbroadway",
+      "endpoints": [
+        {
+          "agencyId": "golden-gate-transit",
+          "stationId": "battery-broadway",
+          "stationName": "Battery St & Broadway"
+        },
+        { "agencyId": "sf-muni", "stationName": "Pacific Ave & Sansome St" }
+      ]
+    },
+    {
+      "id": "golden-gate-transit-sf-muni-yerbabuena",
+      "endpoints": [
+        {
+          "agencyId": "golden-gate-transit",
+          "stationId": "folsom-4th",
+          "stationName": "4th St & Folsom St"
+        },
+        { "agencyId": "sf-muni", "stationId": "yerba-buena", "stationName": "Yerba Buena/Moscone" }
+      ]
+    },
+    {
+      "id": "golden-gate-transit-sonoma-county-transit-rohnertparkexpypad",
+      "endpoints": [
+        {
+          "agencyId": "golden-gate-transit",
+          "stationId": "rohnert-park",
+          "stationName": "Rohnert Park Expy Bus Pad"
+        },
+        { "agencyId": "sonoma-county-transit", "stationName": "RP Expressway & Hwy 101" }
+      ]
+    },
+    {
       "id": "bart-sf-muni-civiccenter",
       "endpoints": [
+        {
+          "agencyId": "golden-gate-transit",
+          "stationId": "civic-center",
+          "stationName": "Civic Center (Grove St)"
+        },
         {
           "agencyId": "bart",
           "stationId": "civic-center-un-plaza",
@@ -503,6 +575,41 @@
     }
   ],
   "isolated": [
+    { "agencyId": "golden-gate-transit", "stationName": "Mission St & 1st St" },
+    { "agencyId": "golden-gate-transit", "stationName": "Fremont St btwn Folsom St & Howard St" },
+    { "agencyId": "golden-gate-transit", "stationName": "Folsom St & 2nd St" },
+    { "agencyId": "golden-gate-transit", "stationName": "Howard St & 2nd St" },
+    {
+      "agencyId": "golden-gate-transit",
+      "stationId": "mission-4th",
+      "stationName": "Mission St & 4th St"
+    },
+    { "agencyId": "golden-gate-transit", "stationName": "Mission St & 3rd St" },
+    {
+      "agencyId": "golden-gate-transit",
+      "stationId": "mission-2nd",
+      "stationName": "Mission St & 2nd St"
+    },
+    {
+      "agencyId": "golden-gate-transit",
+      "stationId": "battery-broadway",
+      "stationName": "Battery St & Broadway"
+    },
+    {
+      "agencyId": "golden-gate-transit",
+      "stationId": "folsom-4th",
+      "stationName": "4th St & Folsom St"
+    },
+    {
+      "agencyId": "golden-gate-transit",
+      "stationId": "civic-center",
+      "stationName": "Civic Center (Grove St)"
+    },
+    {
+      "agencyId": "golden-gate-transit",
+      "stationId": "rohnert-park",
+      "stationName": "Rohnert Park Expy Bus Pad"
+    },
     { "agencyId": "smart", "stationId": "santa-rosa-north", "stationName": "Santa Rosa North" },
     {
       "agencyId": "santa-rosa-citybus",
