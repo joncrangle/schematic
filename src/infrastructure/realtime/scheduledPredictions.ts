@@ -11,6 +11,7 @@ import { namespaceFeedId } from "../gtfs/feedIdentity";
 import { ProtobufReader } from "./ProtobufReader";
 import { walkFeedMessage } from "./feedMessageWalk";
 import { decodeTripDescriptor, decodeStopTimeEvent } from "./gtfsTripDescriptor";
+import { resolveStopJoin } from "./tripSequenceStopJoin";
 
 export interface PredictionIdentityOptions {
   readonly completeTripUpdates?: true;
@@ -27,6 +28,8 @@ export interface PredictionIdentityOptions {
   readonly tripDirectionExtension?: import("~/agencies/types").TripDirectionExtension;
   readonly idNamespace?: string;
   readonly stopAliases?: ReadonlyMap<string, string>;
+  /** Static stops a `stopJoin` feed may serve with a call it couldn't place. */
+  readonly unplacedStopIds?: ReadonlySet<string>;
   /** Static trip by feed trip ID, present only for a feed declaring `tripJoin`. */
   readonly staticTripIds?: ReadonlyMap<string, string>;
   readonly scheduledStops?: ReadonlyMap<string, ScheduledStopTime>;
@@ -44,9 +47,17 @@ export interface PredictionIdentityOptions {
   /** Trips kept while still at their first stop: every one, or those whose update names a vehicle. */
   readonly unstartedTripIds?: ReadonlySet<string> | "all";
   readonly undelayedOrigins?: UndelayedOrigins;
+  readonly unlistedTripPatterns?: readonly UnlistedTripPattern[];
 }
 interface UndelayedOrigins {
   readonly stopIds: readonly string[];
+  readonly withinMinutes: number;
+}
+interface UnlistedTripPattern {
+  readonly stopIds: readonly string[];
+  readonly routeId: string;
+  readonly directionId: number;
+  readonly endStopId: string;
   readonly withinMinutes: number;
 }
 /** Producers round an echoed timetable time, so exact equality would miss some. */
@@ -233,6 +244,24 @@ function startsSoon(
     undelayedOrigins.stopIds.includes(origin.stopId)
   );
 }
+/**
+ * The declared pattern whose last calls are exactly this trip's, once the trip is about to run.
+ * A trip that lists any other call stays unplaced, since a wrong line is worse than none.
+ */
+export function placeUnlistedTrip(
+  stops: readonly ReturnType<typeof readLiveStopUpdate>[],
+  { unlistedTripPatterns, readAt }: PredictionIdentityOptions,
+): UnlistedTripPattern | undefined {
+  const next = stops[0] && absoluteEvent(stops[0])?.predictedTime;
+  if (!unlistedTripPatterns || readAt === undefined || next === undefined) return undefined;
+  const matches = unlistedTripPatterns.filter(
+    ({ stopIds, withinMinutes }) =>
+      next <= readAt + withinMinutes * 60_000 &&
+      stops.length <= stopIds.length &&
+      stops.every(({ stopId }, index) => stopId === stopIds.at(index - stops.length)),
+  );
+  return matches.length === 1 ? matches[0] : undefined;
+}
 /** Judged over the whole update, so no board loses a call of a kept trip and skips the next bus. */
 export function isScheduleOnlyTrip(
   stops: readonly ReturnType<typeof readLiveStopUpdate>[],
@@ -348,6 +377,7 @@ export interface SchedulePreparationOptions extends PredictionIdentityOptions {
   readonly predictionTimeSource?: "static-with-delay";
   readonly ignoreCalendarRemovals?: true;
   readonly stopIdAliases?: "static-code";
+  readonly stopJoin?: "trip-sequence";
   readonly stopIdOverrides?: Readonly<Record<string, string>>;
   /** Vehicles with a current fix. A trip that names one is tracked before the fix names the trip. */
   readonly trackedVehicleIds?: ReadonlySet<string>;
@@ -461,7 +491,11 @@ export function prepareScheduledPredictions(
         },
         catch: (cause) => cause,
       });
-    const stopAliases = yield* readStopAliases(options);
+    const joined = options.stopJoin ? yield* resolveStopJoin(bytes, options) : undefined;
+    const stopAliases = new Map([
+      ...(joined?.stopAliases ?? []),
+      ...(yield* readStopAliases(options)),
+    ]);
     const { trackedTripIds, unstartedTripIds } = yield* Effect.try(() =>
       withAssignedTrips(bytes, options),
     );
@@ -474,12 +508,14 @@ export function prepareScheduledPredictions(
       routeInterpretation: options.routeInterpretation,
       idNamespace: options.idNamespace,
       stopAliases,
+      unplacedStopIds: joined?.unplacedStopIds,
       staticTripIds: options.staticTripIds,
       tripDirectionExtension: options.tripDirectionExtension,
       trackedTripIds,
       unstartedTripIds,
       readAt: options.readAt,
       scheduleEchoLateSeconds: options.scheduleEchoLateSeconds,
+      unlistedTripPatterns: options.unlistedTripPatterns,
       coversServiceDate: options.dropOutsideScheduleDates
         ? options.getScheduledStopTimes?.coversServiceDate
         : undefined,

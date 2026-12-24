@@ -65,6 +65,15 @@ export interface ScheduledStopLookup {
     /** Also lists trips the calendar removed that day, marked `isRemoved`. */
     ignoreCalendarRemovals?: true,
   ) => Effect.Effect<readonly ScheduledTrip[], unknown>;
+  /** Raw feed route ID → the agency's own, for each route the timetable publishes under both. */
+  readonly routeIdAliases?: () => Readonly<Record<string, string>>;
+  /**
+   * Each trip's stop at every sequence its published variants agree on, whatever day it runs.
+   * Trips the timetable lacks are left out.
+   */
+  readonly stopsByTrip?: (
+    trips: readonly { readonly tripId: string; readonly routeId: string }[],
+  ) => Effect.Effect<ReadonlyMap<string, ReadonlyMap<number, string>>, unknown>;
   /**
    * False once no published calendar reaches a call's service date. Without a start date, the
    * matched scheduled time places an after-midnight call on its trip's service day.

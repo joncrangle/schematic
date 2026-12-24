@@ -96,6 +96,18 @@ The feed's ID still ties predictions to vehicles and cancellations, and
 `scheduleOnlyPredictions` still compares by it. Reseed after declaring it, because
 the seed publishes the timetable the join reads.
 
+**`stopJoin: "trip-sequence"`** on a `trip_updates` feed whose trip IDs and stop
+sequences are the static ones but whose stop IDs come from another export. Core
+reads each trip's published stop at the sequence the feed states. A detoured trip
+can run on renumbered stops: it states a sequence the timetable lacks, or a stop the
+timetable has at another one. Core learns nothing from such a trip. It leaves out a
+call it can't place and marks the boards that call may belong to partial. Before
+declaring it, check on a live capture that the feed's scheduled times match the
+timetable at the joined stops. The joined feed's raw route IDs also resolve through the
+timetable, so an agency keyed on short names needs no `routeLineMap` for them.
+Reseed after declaring it, because the seed publishes the timetable the join reads.
+The join reads those static files, not the database.
+
 **`stopIdOverrides`** maps a stop ID a trip feed publishes to the static stop it
 serves, for a stop the static feed omits. Declare one only after a live capture
 shows the stop on trips whose static call at the same sequence, and whose
@@ -134,6 +146,13 @@ arrival filtering. Known static directions win; unknown trips keep their
 descriptor values. Declare it on both feeds when they omit `route_id` too:
 otherwise Core joins only modified trips, so ordinary predictions and fixes have
 no route, and station cards stay empty while the feed is live.
+
+**`routeIdSource: "trip"`** for a feed whose `route_id` values belong to no
+published timetable while its trip IDs do. Core takes every route from the
+static trip, over the feed's own. Declare it on both feeds, and only after a
+live capture shows the trips' stops and times agree with the static trips they
+name: a reused trip ID would put a bus on another route. LYNX sends route IDs
+from an export it does not publish.
 
 **`skippedOriginIsPlaceholder: true`** on the `trip_updates` feed, for a feed
 that lists a trip not yet started with its first call `SKIPPED` and no times,
@@ -318,6 +337,18 @@ before declaring it. At five BART terminals on
 2026-12-23, all 77 zero-delay trips seen 20 to 30 minutes ahead whose outcome
 showed later stated a delay.
 
+A feed can also run part of a line as separate trips whose IDs the timetable
+lacks and which state no route, so nothing tells a board their line.
+`unlistedTripPatterns` places them by where they call. Each pattern lists
+`stopIds` in order, the `routeId` and `directionId` they run on, the `endStopId`
+the train goes on to, and a horizon in `withinMinutes`. A trip is placed only when
+its listed calls are exactly the pattern's last ones, so list only platforms that
+trains use in that one direction, and start a pattern at a shared terminal
+platform only when a later call follows it. A trip with any other call stays
+hidden. BART's Antioch shuttle needs it: Antioch platform 2 sees arrivals and
+departures, so a lone call there is never placed. Check the platforms again when
+the timetable changes.
+
 RTD Denver sometimes stops refreshing a light rail fix mid-trip, so after five
 minutes Core drops that trip too, unless it shows live evidence of its own. In
 samples from 10:36 to 11:53 UTC on 2026-11-30, 10 of 30 observations of started
@@ -396,6 +427,19 @@ each set of stops. It is read only when a trip read is refused and the local ent
 missing, at most once every 12 seconds in each Worker instance. The five-minute limit and
 the stale mark still apply. To check a suspect, run `bunx wrangler tail` and
 compare the last three letters of `cf-ray` on failed and good reads.
+
+## Sources that don't answer
+
+A shared poll that times out after 7.5 seconds is remembered for 30 seconds in that
+Worker instance. Boards then answer at once, listing any kept calls and marked stale,
+instead of each rider waiting. The whole host is remembered only if it answered nothing
+else since the poll began, so one slow document never blocks the others. This applies to
+every feed with `pollIntervalSeconds`, so always declare it. Per-stop JSON boards remember
+a silent host the same way. AnyRide stop calls don't yet.
+
+An agency whose alert sources all fail answers its snapshot with HTTP 200,
+`freshness: "unavailable"` and no alerts. That is never an all-clear, and an open app keeps
+the notices it already shows, marked stale.
 
 ## JSON departure boards
 

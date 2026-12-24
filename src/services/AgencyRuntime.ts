@@ -32,6 +32,7 @@ export interface AgencyRuntimeContext {
   readonly getRouteTerminals?: import("~/domain/surface/boarding").RouteTerminalLookup;
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly getDirectionsForTrips?: TripDirectionLookup;
+  readonly warmTripFacts?: import("~/domain/surface/boarding").TripFactsWarmer;
   readonly alertConditionalCache?: Cache;
   readonly alertHostLimiter?: import("~/infrastructure/http/hostConcurrency").HostConcurrencyLimiter;
   readonly requestCache?: RequestScopedEffectCache;
@@ -190,6 +191,7 @@ export function createAgencyRuntime(
       getTripTerminals: context.getTripTerminals,
       getRouteTerminals: context.getRouteTerminals,
       getDirectionsForTrips: context.getDirectionsForTrips,
+      warmTripFacts: context.warmTripFacts,
       locale: resolveContentLocale(context.locale, provider.manifest.locale),
       fetch: context.fetch,
       now: context.now,

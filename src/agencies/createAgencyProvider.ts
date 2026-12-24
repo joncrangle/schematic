@@ -4,11 +4,13 @@ import {
   normalizeStationServices,
   SchematicSchema,
   type AgencyProvider,
+  type Schematic,
   type StationRouteType,
   type StationsSourceContext,
   type TopologySourceContext,
 } from "./types";
 import * as Schema from "effect/Schema";
+import { withSeededRouteIds, type RouteIdClaims } from "~/domain/surface/seededRouteIds";
 import * as Effect from "effect/Effect";
 import { manifestFallbackBounds } from "~/domain/location/EffectiveAgency";
 import { closedDayCallTest } from "~/domain/surface/closedDays";
@@ -23,6 +25,8 @@ import { networkDocumentFeed } from "~/domain/realtimeFeedRouting";
 export interface CreateAgencyProviderConfig {
   readonly manifest: unknown;
   readonly schematic?: unknown;
+  /** Raw `route_id` claims the seed recorded, for an agency filing routes by short name. */
+  readonly routeIdClaims?: RouteIdClaims;
 }
 
 /**
@@ -50,6 +54,31 @@ export function createLazySource<T>(load: () => Promise<T>): () => Promise<T> {
 /** Services whose stations list in Nearby and Saved; other modes rely on route cards there. */
 const STATION_CARD_ROUTE_TYPES: readonly StationRouteType[] = ["rail", "streetcar", "subway"];
 
+/** Every reader of `routeLineMap` then knows the timetable's raw route IDs too. */
+function withRouteIds(
+  manifest: AgencyProvider["manifest"],
+  schematic: Schematic | undefined,
+  claims: RouteIdClaims | undefined,
+): AgencyProvider["manifest"] {
+  if (!claims) return manifest;
+  const { alertInterpretation } = manifest;
+  const routeLineMap = withSeededRouteIds(claims, {
+    routeLineMap: alertInterpretation?.routeLineMap,
+    routeShortNames: manifest.routeShortNames,
+    routeNames: [
+      ...(alertInterpretation?.lineIds ?? []),
+      ...(schematic?.lines.map(({ id }) => id) ?? []),
+      ...(schematic?.stationIndex?.flatMap(({ lines, departureRouteIds = [] }) => [
+        ...lines,
+        ...departureRouteIds,
+      ]) ?? []),
+    ],
+  });
+  return routeLineMap
+    ? { ...manifest, alertInterpretation: { ...alertInterpretation, routeLineMap } }
+    : manifest;
+}
+
 /**
  * Instantiates an agency from its declarative files.
  *
@@ -58,11 +87,13 @@ const STATION_CARD_ROUTE_TYPES: readonly StationRouteType[] = ["rail", "streetca
  * imports while an agency author only supplies JSON data.
  */
 export function createAgencyProvider(config: CreateAgencyProviderConfig): AgencyProvider {
-  const { manifest, staticTopology, realtime, alerts } = parseAgencyManifestConfig(config.manifest);
+  const parsed = parseAgencyManifestConfig(config.manifest);
+  const { staticTopology, realtime, alerts } = parsed;
   const schematic =
     config.schematic === undefined
       ? undefined
       : Schema.decodeUnknownSync(SchematicSchema)(config.schematic);
+  const manifest = withRouteIds(parsed.manifest, schematic, config.routeIdClaims);
   const realtimeFeeds = realtime?.feeds ?? [];
   const pollingFeeds = [
     ...realtimeFeeds.filter(
@@ -323,6 +354,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       getRouteNames: ctx.getRouteNames,
                       routeShortNames: manifest.routeShortNames,
                       getDirectionsForTrips: ctx.getDirectionsForTrips,
+                      warmTripFacts: ctx.warmTripFacts,
                       staticRouteIdField: staticTopology.routeIdField,
                       stations: schematic?.stationIndex ?? [],
                       feeds: realtimeFeeds,

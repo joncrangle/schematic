@@ -125,12 +125,14 @@
       {
         "kind": "vehicle_positions",
         "url": "https://busfinder.oakvilletransit.ca/gtfsrt/vehicles",
-        "format": "protobuf"
+        "format": "protobuf",
+        "pollIntervalSeconds": 12
       },
       {
         "kind": "trip_updates",
         "url": "https://busfinder.oakvilletransit.ca/gtfsrt/trips",
-        "format": "protobuf"
+        "format": "protobuf",
+        "pollIntervalSeconds": 12
       }
     ]
   },

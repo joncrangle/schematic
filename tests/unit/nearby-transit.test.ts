@@ -3,6 +3,7 @@ import { Effect, Layer, Option } from "effect";
 import {
   NearbyTransit,
   NearbyTransitLive,
+  ALERT_GRACE_MS,
   NearbySnapshotSource,
   SurfaceAgencyDefaults,
   createRealtimeCacheLayer,
@@ -583,6 +584,45 @@ describe("NearbyTransit feed-degradation threading (single arrivalsStale fold)",
     expect(results[0].routeId).toBe("97");
     expect(results[0].arrivalsStale).toBe(true);
     expect(results[0].alerts).toEqual([]);
+  });
+});
+
+describe("NearbyTransit with a slow alert read", () => {
+  it("shows departures as unread for alerts, then the alerts once the same read ends", async () => {
+    const stop = makeStop("s-near", 43.6709, ["97"]);
+    let finish!: (snapshot: AgencySnapshot) => void;
+    const slow = new Promise<AgencySnapshot>((resolve) => {
+      finish = resolve;
+    });
+    const snapshotGetter = vi.fn(() => Effect.promise(() => slow));
+    const layer = Layer.provide(
+      NearbyTransitLive,
+      makeLayers({
+        routes: new Map([["97", route97]]),
+        nearbyStops: [item(stop, 100)],
+        snapshotGetter,
+      }),
+    );
+    const reads = Effect.runPromise(
+      Effect.gen(function* () {
+        const service = yield* NearbyTransit;
+        const read = service.getNearbyTransit({ agencyId: "ttc", lat: 43.6709, lon: -79.3857 });
+        const beforeAlerts = yield* read;
+        finish({
+          ...emptySnapshot,
+          alerts: [makeAgencyAlert({ id: "closed", title: "97 Yonge" })],
+        });
+        yield* Effect.sleep(1);
+        return [beforeAlerts, yield* read] as const;
+      }).pipe(Effect.provide(layer)),
+    );
+    await vi.advanceTimersByTimeAsync(ALERT_GRACE_MS + 1);
+    const [first, second] = await reads;
+
+    expect(first[0]).toMatchObject({ routeId: "97", alerts: [], arrivalsStale: true });
+    expect(second[0]?.alerts).toHaveLength(1);
+    expect(second[0]?.arrivalsStale).toBeUndefined();
+    expect(snapshotGetter).toHaveBeenCalledTimes(1);
   });
 });
 

@@ -45,6 +45,7 @@ import { PreviousSnapshotSchema } from "../helpers/previous-snapshot-schema";
 import { createFakeConditionalCache } from "../helpers/fake-conditional-cache";
 import { encodeAlertEntity, encodeFeed } from "../helpers/gtfs-rt-binary";
 import { getAgencyById } from "~/agencies";
+import { AlertFetchError } from "~/infrastructure/realtime/alertFeedAdapters";
 import { resetHostingTargetProbeForTesting } from "~/infrastructure/env/hostingTarget";
 import { createServerAgencyRuntime } from "~/services/AgencyRuntimeServer";
 import { resetSnapshotCachesForTests } from "~/services/SnapshotClient";
@@ -115,6 +116,16 @@ describe("GET /api/snapshot/:agencyId", () => {
     const body = (await response.json()) as Record<string, unknown>;
     expect(body.error).toBeTruthy();
     expect(body.alerts).toBeUndefined();
+  });
+
+  it("answers that alerts are unavailable when no source responds", async () => {
+    const response = await handleSnapshotGet("sample", async () => {
+      throw new AlertFetchError({ agencyId: "sample", source: "alerts", message: "Timed out" });
+    });
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    expect(await response.json()).toMatchObject({ freshness: "unavailable", alerts: [] });
   });
 
   it("failed warm refresh keeps serving the last valid snapshot, never empty", async () => {

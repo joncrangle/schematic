@@ -228,3 +228,79 @@ describe("trips joined to the timetable by stops and time", () => {
     expect(arrivals).toMatchObject([{ tripId: "902", staticTripId: "back", directionId: 1 }]);
   });
 });
+
+describe("stops joined to the timetable by trip and sequence", () => {
+  /** The board of a feed that names its route 7 differently from the agency, which calls it Blue. */
+  async function blueBoard(live: readonly LiveTrip[]) {
+    const { feeds, getScheduledStopTimes, ...options } = setup(live, timetable);
+    const stations = makeStationSchematic(["Hub", "Park", "Mid"]).stationIndex!;
+    const source = createGenericStationsSource({
+      ...options,
+      feeds: feeds.map((feed) =>
+        feed.kind === "trip_updates"
+          ? { ...feed, tripJoin: undefined, stopJoin: "trip-sequence" as const }
+          : feed,
+      ),
+      stations: stations.map((station) => ({
+        ...station,
+        platformIds: [station.id.replace("feed-", "")],
+        lines: ["Blue"],
+        departureRouteIds: ["Blue"],
+      })),
+      getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), getScheduledStopTimes, {
+        routeIdAliases: () => ({ "7": "Blue" }),
+        stopsByTrip: () =>
+          Effect.succeed(
+            new Map(
+              timetable.map(({ tripId, calls }) => [
+                tripId,
+                new Map(calls.map(({ sequence, stopId }) => [sequence, stopId])),
+              ]),
+            ),
+          ),
+      }),
+    });
+    const cards = await Effect.runPromise(
+      source.fetchByIds({ stationIds: ["hub", "park", "mid"] }),
+    );
+    return Object.fromEntries(
+      cards.map((card) => [
+        card.stationName,
+        [
+          card.arrivals.flatMap(({ times }) => times.map((time) => (time - NOW) / MINUTE)),
+          card.arrivalsStale ? "partial" : "complete",
+        ],
+      ]),
+    );
+  }
+
+  it("places the feed's own stop IDs by the calls their trips publish", async () => {
+    expect(
+      await blueBoard([
+        {
+          id: "out",
+          calls: [
+            ["9003", 7, 3],
+            ["9004", 12, 4],
+          ],
+        },
+      ]),
+    ).toEqual({ Hub: [[7], "complete"], Park: [[12], "complete"], Mid: [[], "complete"] });
+  });
+
+  it("leaves out a renumbered trip's unknown stop and marks only its possible boards partial", async () => {
+    expect(
+      await blueBoard([
+        {
+          id: "out",
+          // A detour dropped "west", so every later call sits one place early.
+          calls: [
+            ["mid", 2, 1],
+            ["9003", 7, 2],
+            ["park", 12, 3],
+          ],
+        },
+      ]),
+    ).toEqual({ Hub: [[], "partial"], Park: [[12], "complete"], Mid: [[2], "complete"] });
+  });
+});

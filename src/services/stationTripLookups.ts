@@ -5,6 +5,7 @@ import {
   type BlockTripLookup,
   type RouteTerminal,
   type RouteTerminalLookup,
+  type TripFactsWarmer,
   type StopNameLookup,
   type TripDirectionLookup,
   type TripRoute,
@@ -33,6 +34,8 @@ const MEMO_TTL_MS = 60 * 60 * 1000;
 // A trip D1 does not know yet may appear on the next refresh, so misses expire quickly.
 const MISS_TTL_MS = 120 * 1000;
 const MEMO_MAX_ENTRIES = 20_000;
+// The batch costs two queries, so fewer routes than this are cheaper one by one.
+const MIN_BATCHED_ROUTES = 3;
 const INDEX_WARN_INTERVAL_MS = 10 * 60 * 1000;
 
 // Per-isolate memo of D1 trip answers, `null` meaning D1 knows no such trip; Map order gives LRU eviction.
@@ -139,6 +142,7 @@ export function selectStationTripLookups(
   readonly getTripFactsForRoutes: (
     tripIdsByRoute: ReadonlyMap<string, readonly string[]>,
   ) => Effect.Effect<ReadonlyMap<string, RouteTripFacts>, unknown>;
+  readonly warmTripFacts: TripFactsWarmer;
 } {
   const databaseRoutes = (ids: readonly string[]) =>
     memoizedLookup(routeMemo, agencyId, ids, (uncached) =>
@@ -244,6 +248,19 @@ export function selectStationTripLookups(
       return facts;
     });
 
+  const warmTripFacts: TripFactsWarmer = (tripIdsByRoute) =>
+    Effect.suspend(() => {
+      const unread = new Map<string, readonly string[]>();
+      for (const [routeId, tripIds] of tripIdsByRoute) {
+        const missing = tripIds.filter(
+          (tripId) => !terminalMemo.get(`${agencyId}\u0000${routeId}\u0000${tripId}`),
+        );
+        if (missing.length > 0) unread.set(routeId, missing);
+      }
+      if (unread.size < MIN_BATCHED_ROUTES) return Effect.void;
+      return Effect.asVoid(getTripFactsForRoutes(unread));
+    });
+
   const getTripsByBlockStart: BlockTripLookup = (requests) => {
     const byKey = new Map(requests.map((request) => [blockTripKey(request), request]));
     return memoizedLookup(blockMemo, agencyId, [...byKey.keys()], (uncached) =>
@@ -260,6 +277,7 @@ export function selectStationTripLookups(
   return {
     getTripsByBlockStart,
     getTripFactsForRoutes,
+    warmTripFacts,
     getRouteTerminals: (routeIds) =>
       memoizedLookup(routeTerminalMemo, agencyId, routeIds, (uncached) =>
         getStore.pipe(

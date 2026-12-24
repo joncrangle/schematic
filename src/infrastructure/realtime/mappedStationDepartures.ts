@@ -4,7 +4,7 @@ import type { ArrivalPrediction } from "~/domain/surface/types";
 import { directionIdForLabel, directionLabelFor } from "~/domain/surface/direction";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
 import { parseWallClock } from "./wallClock";
-import { fetchDecodedFeeds } from "./fetchDecodedFeeds";
+import { fetchDecodedFeeds, TransportFailure } from "./fetchDecodedFeeds";
 import { RealtimeError, type RealtimeSource } from "~/domain/surface/realtimeSource";
 import type { GenericGtfsRealtimeSourceOptions } from "./genericGtfsRealtimeSource";
 
@@ -305,6 +305,13 @@ interface CachedRead {
 }
 const reads = new WeakMap<typeof fetch, Map<string, CachedRead>>();
 
+/** A board asks for many stops, so a host that answers none is waited on once, not per batch. */
+const HOST_SILENCE_MS = 30_000;
+const hosts = new WeakMap<
+  typeof fetch,
+  Map<string, { readonly answeredAt: number; readonly silentUntil: number }>
+>();
+
 /** WordPress nonces last at least twelve hours, so an hour-old one still works. */
 const PAGE_TOKEN_MS = 60 * 60 * 1000;
 /** Held in memory alone and never logged. */
@@ -410,6 +417,12 @@ export function fetchMappedStationDepartures(
       (opts.now ?? Date.now)(),
     );
   if (cached && cached.expiresAt > now) return decode(cached.value);
+  const known = hosts.get(opts.fetch) ?? new Map();
+  hosts.set(opts.fetch, known);
+  const { origin, host } = new URL(url);
+  const clock = opts.now ?? Date.now;
+  if (now < (known.get(origin)?.silentUntil ?? 0))
+    return Promise.reject(new Error(`${host} did not answer moments ago`));
   if (cache.size >= 512) cache.delete(cache.keys().next().value!);
   const value = withPageToken(opts, feed, async (headers) => {
     const result = await Effect.runPromise(
@@ -443,6 +456,11 @@ export function fetchMappedStationDepartures(
         },
       ),
     );
+    const answeredAt = known.get(origin)?.answeredAt ?? -Infinity;
+    if (!(result.firstError instanceof TransportFailure && result.firstError.timedOut))
+      known.set(origin, { answeredAt: clock(), silentUntil: 0 });
+    else if (answeredAt < now)
+      known.set(origin, { answeredAt, silentUntil: clock() + HOST_SILENCE_MS });
     if (!result.usable.length) throw result.firstError ?? new Error("Departure read failed");
     return result.usable[0]!;
   });

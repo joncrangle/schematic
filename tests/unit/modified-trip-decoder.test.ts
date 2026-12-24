@@ -146,6 +146,38 @@ describe("trip route lookup", () => {
     expect([...(trips?.keys() ?? [])]).toEqual(["other", "both"]);
   });
 
+  it("takes every route from the static trip for a feed with foreign route IDs", async () => {
+    const update = encodeMessage(
+      2,
+      concatBuffers(
+        encodeString(1, "e1"),
+        encodeMessage(
+          3,
+          concatBuffers(
+            encodeMessage(1, concatBuffers(encodeString(1, "t"), encodeString(5, "17639"))),
+            encodeMessage(
+              2,
+              concatBuffers(
+                encodeMessage(2, encodeVarintField(2, 1_800_000_600)),
+                encodeString(4, "hub-platform"),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    const bytes = encodeFeed(1_800_000_000, [update]);
+    const lookup = () => Effect.succeed(new Map([["t", { routeId: "08", directionId: 1 }]]));
+
+    const tripRoutes = await Effect.runPromise(
+      resolveTripRoutes(bytes, lookup, undefined, undefined, "trip"),
+    );
+
+    expect(decodeStationTripUpdates(bytes, new Set(["hub-platform"]), tripRoutes)).toMatchObject([
+      { routeId: "08", directionId: 1 },
+    ]);
+  });
+
   it("asks for every running trip for static directions", async () => {
     const expected = ["t1", "trip-modified"];
 

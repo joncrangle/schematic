@@ -93,7 +93,8 @@ export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
       (feed.predictionTimeSource === "static-with-delay" ||
         feed.scheduleOnlyPredictions === "drop" ||
         feed.skippedOriginIsPlaceholder === true ||
-        feed.tripJoin !== undefined))
+        feed.tripJoin !== undefined ||
+        feed.stopJoin !== undefined))
   );
 }
 export type SchedulePackData = Schema.Schema.Type<typeof SchedulePackSchema>;

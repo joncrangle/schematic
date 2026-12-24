@@ -149,6 +149,30 @@ describe("batched route trip facts", () => {
     expect(first.get("s")?.terminals.get("b")?.stopId).toBe("end-b");
   });
 
+  it("warms per-route lookups together only when that takes fewer queries", async () => {
+    const { store } = fakes(false, {}, { a: trip("r"), b: trip("s"), c: trip("t") }, { a: "end" });
+    const getTripFactsForRoutes = vi.fn(lookupFacts(store));
+    const lookups = selectStationTripLookups(
+      `agency-${++agencySeq}`,
+      { hasTripIdentities: false, getRoutesForTrips: () => Effect.succeed(new Map()) },
+      Effect.succeed({ ...store, getTripFactsForRoutes }),
+    );
+    const two = new Map([
+      ["r", ["a"]],
+      ["s", ["b"]],
+    ]);
+
+    await Effect.runPromise(lookups.warmTripFacts(two));
+    expect(getTripFactsForRoutes).not.toHaveBeenCalled();
+
+    await Effect.runPromise(lookups.warmTripFacts(new Map([...two, ["t", ["c"]]])));
+    store.getTripTerminals.mockClear();
+    const terminals = await Effect.runPromise(lookups.getTripTerminals("r", ["a"]));
+    expect(getTripFactsForRoutes).toHaveBeenCalledTimes(1);
+    expect(terminals.get("a")?.stopId).toBe("end");
+    expect(store.getTripTerminals).not.toHaveBeenCalled();
+  });
+
   it("uses database facts instead of a static index entry from another feed version", async () => {
     const { store, staticRoutes } = fakes(true, { a: trip("other", 1) }, { a: trip("r", 0) });
     const batched = selectStationTripLookups(

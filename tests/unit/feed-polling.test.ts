@@ -39,6 +39,57 @@ describe("declared feed polling", () => {
     expect(upstream).toHaveBeenCalledTimes(2);
   });
 
+  it("answers at once after a source times out, and asks again after half a minute", async () => {
+    let now = 0;
+    const positions = "https://polling.example.test/positions";
+    const pending: { url: string; time: () => void; answer: () => void }[] = [];
+    const upstream = vi.fn(
+      (url: string) =>
+        new Promise<Response>((answer, reject) => {
+          pending.push({
+            url,
+            time: () => reject(new DOMException("timed out", "TimeoutError")),
+            answer: () => answer(new Response("answered")),
+          });
+        }),
+    );
+    const poll = createFeedPollingFetch([...feeds, { url: positions, pollIntervalSeconds: 5 }], {
+      fetch: upstream as unknown as typeof globalThis.fetch,
+      now: () => now,
+      memory: new Map(),
+    });
+    const start = async (url: string) => {
+      const asked = pending.length;
+      const outcome = poll(url).then(
+        (response) => response.text(),
+        (error: Error) => error.message,
+      );
+      await vi.waitFor(() => expect(pending).toHaveLength(asked + 1));
+      return { outcome, request: pending[asked]! };
+    };
+    const refusedAtOnce = (url: string) => expect(poll(url)).rejects.toThrow("did not answer");
+
+    const first = await start(feeds[0].url);
+    now = 7_500;
+    first.request.time();
+    expect(await first.outcome).toBe("timed out");
+    await refusedAtOnce(feeds[0].url);
+    await refusedAtOnce(positions);
+
+    now = 37_500;
+    const second = await start(feeds[0].url);
+    now = 38_000;
+    const other = await start(positions);
+    other.request.answer();
+    expect(await other.outcome).toBe("answered");
+    now = 45_000;
+    second.request.time();
+    expect(await second.outcome).toBe("timed out");
+    // The host answered another document meanwhile, so only the silent one waits.
+    await refusedAtOnce(feeds[0].url);
+    (await start(positions)).request.answer();
+  });
+
   it("matches authenticated dev-proxy and per-stop URLs without caching other hosts", async () => {
     const upstream = vi.fn(async () => new Response("document"));
     const fetch = createFeedPollingFetch(

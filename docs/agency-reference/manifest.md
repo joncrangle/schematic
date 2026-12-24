@@ -277,9 +277,12 @@ operator running `12A` and `12B` on one corridor drawn as line `12` declares:
   a route's alerts lineless.
 - Keys can be route ids, short names, or branch-suffixed ids.
 - With `routeIdField: "short_name"`, station departures map each raw realtime
-  `route_id` to its canonical route through this map. Declare every raw id,
-  even beside `routeIdNormalization.aliases`, which covers alerts only. A
-  missing key leaves station cards empty while the feed is live.
+  `route_id` to its canonical route through this map. The seed and the nightly
+  refresh record the timetable's raw ids in `src/generated/route-ids.json`, and
+  Core adds them under the manifest's map, so a renumbering with a new timetable
+  needs no edit. It keeps a timetable's ids until that timetable ends, and drops
+  an id that two of them give to different routes or that is also a route's name.
+  Declare the ids the published timetable doesn't carry.
 - Always declare `lineIds` beside the map. It's an allowlist: Core drops a mapped
   value outside it, so a typo can't invent a line, and a value naming an undrawn
   line is dropped on purpose.

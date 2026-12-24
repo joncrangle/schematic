@@ -203,6 +203,7 @@ export function resolveFeedTrips(
   bytes: Uint8Array,
   feed: Pick<SchedulePreparationOptions, "idNamespace" | "stopIdAliases" | "stopIdOverrides"> & {
     readonly tripDirectionSource?: "static";
+    readonly routeIdSource?: "trip";
     readonly tripJoin?: "stops-and-time";
   },
   context: {
@@ -221,6 +222,7 @@ export function resolveFeedTrips(
       context.getRoutesForTrips,
       context.restrictToSeededTrips ? "static" : feed.tripDirectionSource,
       feed.idNamespace,
+      feed.routeIdSource,
     ).pipe(Effect.map((tripRoutes) => ({ tripRoutes })));
   return Effect.gen(function* () {
     const stopAliases = yield* readStopAliases({ ...feed, ...context });

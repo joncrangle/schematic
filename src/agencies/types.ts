@@ -1071,6 +1071,8 @@ const gtfsRtFeedFields = {
   accept: Schema.optional(FeedAcceptSchema),
   /** Resolve trip directions from static membership when vendor descriptors are unreliable. */
   tripDirectionSource: Schema.optional(Schema.Literal("static")),
+  /** Take each route from the static trip, for a feed whose `route_id` comes from another export. */
+  routeIdSource: Schema.optional(Schema.Literal("trip")),
   /** Collapse duplicate upstream vehicle fixes that report the same trip. Opt-in. */
   duplicateVehicleFixes: Schema.optional(DuplicateVehicleFixesSchema),
   /**
@@ -1698,6 +1700,22 @@ export const RealtimeFeedConfigSchema = Schema.Union([
       }),
     ),
     /**
+     * Trips the feed lists with no route under IDs the timetable lacks, told by where they
+     * call. A trip whose listed calls are exactly a pattern's last ones, the next within
+     * `withinMinutes`, runs on that route to `endStopId`. Read by station boards only.
+     */
+    unlistedTripPatterns: Schema.optional(
+      Schema.NonEmptyArray(
+        Schema.Struct({
+          stopIds: Schema.NonEmptyArray(Schema.String),
+          routeId: Schema.String,
+          directionId: Schema.Literals([0, 1]),
+          endStopId: Schema.String,
+          withinMinutes: Schema.Number.check(Schema.isInt(), Schema.isGreaterThan(0)),
+        }),
+      ),
+    ),
+    /**
      * For a feed that under-reports small delays: a call past its predicted time stays listed
      * until a vehicle position clears the stop, or this long without one. Opt-in.
      */
@@ -1716,6 +1734,12 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     tripJoin: Schema.optional(Schema.Literal("stops-and-time")),
     /**
+     * For a feed whose trip IDs and stop sequences are the static ones but whose stop IDs come
+     * from another export: places a call by its trip's published stop at that sequence. A call
+     * it can't place is left out and marks the boards it may belong to partial. Opt-in.
+     */
+    stopJoin: Schema.optional(Schema.Literal("trip-sequence")),
+    /**
      * With `drop`, a trip outside the published schedule dates needs a tracked vehicle, a
      * stated delay or a feed-published offset. It hides unproven live trips too. Opt-in.
      */
@@ -1729,6 +1753,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ),
   }).check(
     Schema.makeFilter((feed) => {
+      if (feed.stopJoin && (feed.tripJoin || feed.stopIdAliases))
+        return { path: ["stopJoin"], issue: "can't be combined with tripJoin or stopIdAliases" };
       if (
         feed.unstartedTrips &&
         feed.scheduleOnlyPredictions !== "drop" &&
@@ -3313,6 +3339,7 @@ export interface StationsSourceContext {
   readonly getTripTerminals?: TripTerminalLookup;
   readonly getRouteTerminals?: import("~/domain/surface/boarding").RouteTerminalLookup;
   readonly getDirectionsForTrips?: TripDirectionLookup;
+  readonly warmTripFacts?: import("~/domain/surface/boarding").TripFactsWarmer;
   readonly locale?: UiLocale;
   readonly now?: () => number;
   readonly fetch?: typeof fetch;

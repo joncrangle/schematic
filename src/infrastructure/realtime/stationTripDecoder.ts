@@ -3,6 +3,7 @@ import {
   liveStopPrediction,
   placeholderOrigin,
   placeholderOriginPrediction,
+  placeUnlistedTrip,
   isScheduleOnlyTrip,
   staticTripField,
   type PredictionIdentityOptions,
@@ -186,19 +187,20 @@ function decodeTripUpdate(
     readTripUpdate(reader, entityId, tripRoutes, options);
 
   const normalizedTripId = tripId.trim();
-  const normalizedRouteId = routeId.trim();
+  const placed = routeId.trim() ? undefined : placeUnlistedTrip(stopUpdates, options);
+  const normalizedRouteId = placed?.routeId ?? routeId.trim();
   if (canceled || !normalizedTripId || !normalizedRouteId) return;
-  if (!descriptor || isScheduleOnlyTrip(stopUpdates, descriptor, options)) return;
+  if (!descriptor || (!placed && isScheduleOnlyTrip(stopUpdates, descriptor, options))) return;
 
   const complete = completeTripPattern(stopUpdates, normalizedRouteId, options);
-  const resolvedDirectionId = directionId ?? complete?.directionId ?? 0;
+  const resolvedDirectionId = placed?.directionId ?? directionId ?? complete?.directionId ?? 0;
   const rawDirection = entityId.split("|").at(-1)?.trim().toLowerCase();
   const hasEntityDirection =
     rawDirection === "north" ||
     rawDirection === "south" ||
     rawDirection === "east" ||
     rawDirection === "west";
-  const directionInferred = directionId === undefined && !hasEntityDirection;
+  const directionInferred = !placed && directionId === undefined && !hasEntityDirection;
 
   // A feed with its own direction enum also numbers trips its own way and lists each to its end.
   const listsOwnTrips = options.tripDirectionExtension !== undefined;
@@ -208,7 +210,7 @@ function decodeTripUpdate(
   );
   const endIndex =
     (descriptor.added || listsOwnTrips) && servedIndexes.length > 1 ? servedIndexes.at(-1)! : -1;
-  const endStopId = stopUpdates[endIndex]?.stopId;
+  const endStopId = placed?.endStopId ?? stopUpdates[endIndex]?.stopId;
 
   for (const [index, stop] of stopUpdates.entries()) {
     const prediction =
@@ -221,12 +223,17 @@ function decodeTripUpdate(
       continue;
     arrivals.push({
       tripId: normalizedTripId,
-      ...(listsOwnTrips ? { staticTripId: null } : staticTripField(normalizedTripId, options)),
+      // The timetable lacks a placed trip, so a lookup would only miss.
+      ...(listsOwnTrips || placed
+        ? { staticTripId: null }
+        : staticTripField(normalizedTripId, options)),
       routeId: normalizedRouteId,
       ...(vehicleId ? { vehicleId } : {}),
       directionId: resolvedDirectionId,
       stopSequence: stop.stopSequence || (complete ? index + 1 : 0),
-      ...(complete ? { isTerminalCall: index === stopUpdates.length - 1 } : {}),
+      ...(complete || placed
+        ? { isTerminalCall: !placed && index === stopUpdates.length - 1 }
+        : {}),
       ...(endStopId ? { addedTripEnd: { stopId: endStopId, isThisCall: index === endIndex } } : {}),
       scheduleRelationship: stop.relationship,
       ...prediction,

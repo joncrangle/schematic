@@ -49,6 +49,7 @@ export class TransportFailure extends Data.TaggedError("TransportFailure")<{
   readonly message: string;
   readonly cause?: unknown;
   readonly retryable?: boolean;
+  readonly timedOut?: boolean;
 }> {}
 
 /** True when nothing arrived, including from a request the decoder made for the page's own data. */
@@ -429,6 +430,7 @@ export function fetchDecodedFeeds<T, E>(
                   ? new TransportFailure({
                       message: `Timed out after ${timeoutMs}ms fetching ${redactFeedUrl(requestUrl, auth)}`,
                       cause,
+                      timedOut: true,
                     })
                   : cause;
               } finally {

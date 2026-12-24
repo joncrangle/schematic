@@ -151,13 +151,15 @@
         "kind": "vehicle_positions",
         "url": "https://opendata.burlington.ca/gtfs-rt/GTFS_VehiclePositions.pb",
         "format": "protobuf",
-        "accept": "text/plain"
+        "accept": "text/plain",
+        "pollIntervalSeconds": 12
       },
       {
         "kind": "trip_updates",
         "url": "https://opendata.burlington.ca/gtfs-rt/GTFS_TripUpdates.pb",
         "format": "protobuf",
-        "accept": "text/plain"
+        "accept": "text/plain",
+        "pollIntervalSeconds": 12
       }
     ]
   },
