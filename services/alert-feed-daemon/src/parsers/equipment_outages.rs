@@ -29,6 +29,10 @@ const MONTHS: [&str; 12] = [
 ];
 static PATH: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*$").unwrap());
+static US_STAMP: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("^([0-9]{2})/([0-9]{2})/([0-9]{4}) (0[1-9]|1[0-2]):([0-9]{2}):([0-9]{2}) ([AP])M$")
+        .unwrap()
+});
 static DAY: LazyLock<Regex> =
     LazyLock::new(|| Regex::new("^([0-9]{4})-([0-9]{2})-([0-9]{2})T").unwrap());
 static STAMP: LazyLock<Regex> = LazyLock::new(|| {
@@ -59,8 +63,12 @@ pub struct EquipmentList {
     /// Absent when every unit is an elevator.
     pub r#type: Option<String>,
     pub out_when: Option<String>,
+    /// True or `Y` on an outage still to come, which is left out.
+    pub planned_when: Option<String>,
     pub station: String,
     pub station_name: String,
+    /// Added as `Elm (A/B)` to a name or code that several stations share.
+    pub station_lines: Option<String>,
     #[serde(default)]
     pub station_ids: BTreeMap<String, String>,
     pub station_id_prefix: Option<String>,
@@ -80,6 +88,8 @@ impl EquipmentList {
             Some(&self.id),
             self.r#type.as_ref(),
             self.out_when.as_ref(),
+            self.planned_when.as_ref(),
+            self.station_lines.as_ref(),
             Some(&self.station),
             Some(&self.station_name),
             Some(&self.location),
@@ -157,9 +167,33 @@ fn sentences(value: &Value) -> String {
         .collect::<Vec<_>>()
         .join(". ")
 }
-/// A local `YYYY-MM-DDTHH:MM:SS` stamp's day in words.
-fn day_in_words(value: &Value) -> Option<String> {
+fn flag(value: &Value) -> Option<bool> {
+    match value {
+        Value::Bool(flag) => Some(*flag),
+        Value::String(text) if text == "Y" => Some(true),
+        Value::String(text) if text == "N" => Some(false),
+        _ => None,
+    }
+}
+/// A local time as `YYYY-MM-DDTHH:MM:SS`, or nothing in another format.
+fn local_stamp(value: &Value) -> String {
     let stamp = text(value);
+    let Some(us) = US_STAMP.captures(&stamp) else {
+        return if STAMP.is_match(&stamp) {
+            stamp
+        } else {
+            String::new()
+        };
+    };
+    let hour = us[4].parse::<u32>().unwrap_or_default() % 12 + if &us[7] == "P" { 12 } else { 0 };
+    format!(
+        "{}-{}-{}T{hour:02}:{}:{}",
+        &us[3], &us[1], &us[2], &us[5], &us[6]
+    )
+}
+/// The day of a local stamp in words.
+fn day_in_words(value: &Value) -> Option<String> {
+    let stamp = local_stamp(value);
     let parts = DAY.captures(&stamp)?;
     let month = MONTHS.get(parts[2].parse::<usize>().ok()?.checked_sub(1)?)?;
     let day = parts[3].parse::<u32>().ok()?;
@@ -186,28 +220,44 @@ pub fn normalize(payload: &Value, list: &EquipmentList) -> Result<Value, io::Err
             Some(path) => at(record, path).as_bool(),
             None => Some(true),
         };
+        let planned = match &list.planned_when {
+            Some(path) => flag(at(record, path)),
+            None => Some(false),
+        };
         // One bad record must not hide the others.
-        let Some(is_out) = is_out.filter(|_| record.is_object()) else {
+        let (Some(is_out), Some(planned), true) = (is_out, planned, record.is_object()) else {
             partial = true;
             continue;
         };
+        if planned {
+            readable += 1;
+            continue;
+        }
         let published = match &list.r#type {
             Some(path) => text(at(record, path)),
             None => "Elevator".into(),
         };
         let (kind, label) = match published.to_lowercase().as_str() {
-            "elevator" => ("elevator", "Elevator"),
-            "escalator" => ("escalator", "Escalator"),
+            "elevator" | "el" => ("elevator", "Elevator"),
+            "escalator" | "es" => ("escalator", "Escalator"),
             _ => ("other", published.as_str()),
         };
         let place = sentences(at(record, &list.location));
-        let station = sentences(at(record, &list.station_name));
-        let listed = at(record, &list.station);
+        let lines = text(field(record, list.station_lines.as_ref()));
+        let with_lines = |name: String| {
+            if name.is_empty() || lines.is_empty() {
+                name
+            } else {
+                format!("{name} ({lines})")
+            }
+        };
+        let station = with_lines(sentences(at(record, &list.station_name)));
+        let listed = match at(record, &list.station) {
+            Value::Array(ids) => json!(ids),
+            code => json!(with_lines(text(code))),
+        };
         if label.is_empty()
-            || (place.is_empty()
-                && station.is_empty()
-                && text(listed).is_empty()
-                && !listed.is_array())
+            || (place.is_empty() && station.is_empty() && (listed == "" || listed == json!([])))
         {
             partial = true;
             continue;
@@ -216,7 +266,7 @@ pub fn normalize(payload: &Value, list: &EquipmentList) -> Result<Value, io::Err
         if !is_out {
             continue;
         }
-        let Some(stations) = list.station_ids(listed) else {
+        let Some(stations) = list.station_ids(&listed) else {
             continue;
         };
         let mut parts = Vec::new();
@@ -247,7 +297,12 @@ pub fn normalize(payload: &Value, list: &EquipmentList) -> Result<Value, io::Err
         let description = (!parts.is_empty()).then(|| format!("{}.", parts.join(". ")));
         let unit = text(at(record, &list.id));
         // One unit number can name both an elevator and an escalator.
-        let key = format!("{CATEGORY}:{}:{unit}", published.to_lowercase());
+        let name = if kind == "other" {
+            published.to_lowercase()
+        } else {
+            kind.to_owned()
+        };
+        let key = format!("{CATEGORY}:{name}:{unit}");
         let times = uses.entry(key.clone()).or_default();
         *times += 1;
         let mut alert = json!({
@@ -275,8 +330,8 @@ pub fn normalize(payload: &Value, list: &EquipmentList) -> Result<Value, io::Err
         if let Some(description) = description {
             alert["description"] = json!(description);
         }
-        let since = text(field(record, list.since.as_ref()));
-        if STAMP.is_match(&since) {
+        let since = local_stamp(field(record, list.since.as_ref()));
+        if !since.is_empty() {
             alert["start_time"] = json!(format!("{since}Z"));
         }
         alerts.push(alert);

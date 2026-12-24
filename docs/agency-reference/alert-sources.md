@@ -2329,14 +2329,18 @@ The `equipment-outages` JSON parser reads an operator's list of elevators and es
 
 - `items`: the list, when it isn't the whole response.
 - `id`, `location`: the unit, and which one it is at the station.
-- `type`: `ELEVATOR` or `ESCALATOR`. Leave it out when every unit is an elevator.
+- `type`: `ELEVATOR` or `EL`, `ESCALATOR` or `ES`. Leave it out when every unit is an elevator.
 - `outWhen`: true on a unit out of service, for a list that also holds the working ones.
+- `plannedWhen`: true or `Y` on an outage still to come, which is left out until its flag changes.
 - `station`, `stationName`: the station's code or list of stop IDs, and its name.
   `stationIdPrefix` turns a code into our station ID, and `stationIds` gives the ID where that
   doesn't, such as a station with a code for each level.
+- `stationLines`: the station's lines, for a list whose station names repeat. `125 St` becomes
+  `125 St (4/5/6)`, both for riders and as a key in `stationIds`.
 - `details`: what the outage cuts off and any way round, such as another elevator or a shuttle.
-- `reason`, `since`, `returns`: the cause, the start, and the estimated return. Times are local, so
-  set `timestampMode: "agency-local-wall-clock"`. An estimate shows as words and ends nothing.
+- `reason`, `since`, `returns`: the cause, the start, and the estimated return. Times are local, as
+  `2026-12-24T09:00:00` or `12/24/2026 09:00:00 AM`, so set
+  `timestampMode: "agency-local-wall-clock"`. An estimate shows as words and ends nothing.
 - `share`: for a list two agencies split. `{ "prefix": "90", "keep": "matching" }` shows the units
   with a stop ID starting `90`, and `keep: "others"` shows the rest, including units without a stop.
 
@@ -2361,10 +2365,13 @@ The `equipment-outages` JSON parser reads an operator's list of elevators and es
 
 An outage is always a normal-severity accessibility notice at its station. Its type and station come
 from the list, never from its wording, and interpretation rules don't apply. A station missing from
-the station index shows by name and logs a warning. An escalator never marks a station as having an
+the station index shows by name only, because a drawn station can share that name. If one does, it
+logs a warning, since the list's code may need a `stationIds` entry. An escalator never marks a station as having an
 elevator out.
 
-`coverage: "partial"` and `partialOnFailure` are required. Only rider reads request the list, never
+`coverage: "partial"` and `partialOnFailure` are required, but the list never makes an agency partial
+while it reads: an agency whose other sources read in full stays live and keeps its all-clears. When
+none of the other sources load, the list doesn't stand in for them. Only rider reads request the list, never
 push evaluation. An empty list, one without readable units, or any failed read keeps the last good
 list for up to a day, marked as possibly out of date. Only a list with `outWhen` can say that nothing
 is out. A bad record is skipped and marks the read partial. While a read fails, each snapshot refresh

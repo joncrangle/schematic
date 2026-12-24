@@ -5,12 +5,12 @@ import {
   manifestClosures,
   recordedClosureIdentity,
 } from "~/domain/alerts/manifestClosures";
+import { readsPartly } from "~/domain/alerts/listedOutages";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
 
 /** Whether an agency's closed days push by their date: it records some, or reads a partial source. */
 const pushesClosedDays = (manifest: AgencyManifest, sources: readonly AlertSource[] = []) =>
-  manifest.alertInterpretation?.statedClosures !== undefined ||
-  sources.some((source) => source.coverage === "partial");
+  manifest.alertInterpretation?.statedClosures !== undefined || sources.some(readsPartly);
 
 /**
  * What push evaluation reads for an agency whose closed days push by their date. The clock ends
