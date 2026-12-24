@@ -775,11 +775,15 @@ function assembledFeeds(store: ConditionalGetStore | undefined): AlertFeedContex
   if (!store) return undefined;
   const key = (identity: string) => conditionalCacheKey("assembled", new Headers(), identity);
   return {
-    read: async (identity, maxAgeMs) => {
+    read: async (identity) => {
       try {
         const hit = await store.cache.match(await key(identity));
         if (!hit) return undefined;
-        const { at, feed } = (await hit.json()) as { at: number; feed: unknown };
+        const { at, maxAgeMs, feed } = (await hit.json()) as {
+          at: number;
+          maxAgeMs: number;
+          feed: unknown;
+        };
         const age = store.now() - at;
         if (!(age >= 0 && age <= maxAgeMs)) return undefined;
         return Schema.decodeUnknownSync(DecodedFeedSchema)(feed);
@@ -787,11 +791,11 @@ function assembledFeeds(store: ConditionalGetStore | undefined): AlertFeedContex
         return undefined;
       }
     },
-    write: async (identity, feed) => {
+    write: async (identity, feed, maxAgeMs) => {
       try {
         await store.cache.put(
           await key(identity),
-          new Response(JSON.stringify({ at: store.now(), feed }), {
+          new Response(JSON.stringify({ at: store.now(), maxAgeMs, feed }), {
             headers: {
               "Content-Type": "application/json",
               "Cache-Control": "public, max-age=900",

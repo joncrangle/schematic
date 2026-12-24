@@ -166,8 +166,8 @@ export interface AlertFeedContext {
    * decoding even their cached copies each read costs too much.
    */
   readonly assembled?: {
-    readonly read: (identity: string, maxAgeMs: number) => Promise<DecodedFeed | undefined>;
-    readonly write: (identity: string, feed: DecodedFeed) => Promise<void>;
+    readonly read: (identity: string) => Promise<DecodedFeed | undefined>;
+    readonly write: (identity: string, feed: DecodedFeed, maxAgeMs: number) => Promise<void>;
   };
   readonly requestCache?: RequestScopedEffectCache;
   /** Per-invocation AnyRide stop-poll allowance assigned to this source. */
@@ -1145,6 +1145,7 @@ function decodeNoticeListPage(
  * partial exactly like a failed subpage, so the honesty contract is unchanged.
  */
 const BUSTIME_BOARD_MAX_AGE_MS = 14 * 60_000;
+const BUSTIME_PARTIAL_MAX_AGE_MS = 2 * 60_000;
 const BUSTIME_BULLETIN_MAX_AGE_MS = 6 * 60 * 60_000;
 const BUSTIME_CONCURRENCY = 4;
 
@@ -1153,7 +1154,8 @@ const BUSTIME_CONCURRENCY = 4;
  * then one page per bulletin. Boards are reused for just under a quarter hour and bulletin pages for
  * six hours. A route whose board fails keeps its last good list and leaves the read partial; more
  * than half failing fails the source. The assembled result is reused for as long as a board is, so
- * reads in between decode no page. The daemon's `scrape_bustime_text_bulletins` matches the parsing.
+ * reads in between decode no page. A partial one is reused only briefly, so a failed page is soon
+ * tried again. The daemon's `scrape_bustime_text_bulletins` matches the parsing.
  */
 const busTimeTextBulletinsAdapter = (
   source: Extract<AlertSource, { type: "web" }>,
@@ -1171,7 +1173,7 @@ const busTimeTextBulletinsAdapter = (
       source,
     ]);
     const reused = yield* Effect.promise(
-      async () => await ctx.assembled?.read(identity, BUSTIME_BOARD_MAX_AGE_MS),
+      async () => await ctx.assembled?.read(identity),
     );
     if (reused) return reused;
     let failed = 0;
@@ -1262,7 +1264,16 @@ const busTimeTextBulletinsAdapter = (
         }),
       ),
       Effect.map((feed) => ({ ...feed, partial: failed > 0 || undefined })),
-      Effect.tap((feed) => Effect.promise(async () => await ctx.assembled?.write(identity, feed))),
+      Effect.tap((feed) =>
+        Effect.promise(
+          async () =>
+            await ctx.assembled?.write(
+              identity,
+              feed,
+              feed.partial ? BUSTIME_PARTIAL_MAX_AGE_MS : BUSTIME_BOARD_MAX_AGE_MS,
+            ),
+        ),
+      ),
       Effect.mapError((cause) => alertError(ctx, url, "Invalid BusTime bulletins", cause)),
     );
   });

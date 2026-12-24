@@ -2338,7 +2338,7 @@ only on its text pages. Declare the `eta.jsp` URL and `routeStops`, one public s
 route ID; the route's code is that ID in capitals without spaces. A read takes each route's board,
 then each listed bulletin's page, four requests at a time. Boards are reused for just under 15
 minutes and bulletin pages for six hours. The assembled result is reused for as long as a board is,
-so reads in between decode no page.
+so reads in between decode no page. A partial one is reused for two minutes.
 
 A bulletin takes the routes its page names, or else the routes whose boards list it. `System-Wide`
 is network-wide. A route whose board fails, or no longer names its stop, keeps its last good list and
