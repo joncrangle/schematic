@@ -1,0 +1,265 @@
+{
+  "id": "rtc-southern-nevada",
+  "name": "Regional Transportation Commission of Southern Nevada",
+  "shortName": "RTC",
+  "serviceArea": "Las Vegas, Henderson, North Las Vegas and Boulder City, Nevada",
+  "brandColor": "#0067B1",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nv"
+  },
+  "bounds": [
+    {
+      "minLat": 35.995,
+      "maxLat": 36.33,
+      "minLon": -115.345,
+      "maxLon": -115.0
+    },
+    {
+      "minLat": 35.995,
+      "maxLat": 36.13,
+      "minLon": -115.0,
+      "maxLon": -114.93
+    },
+    {
+      "minLat": 35.955,
+      "maxLat": 35.995,
+      "minLon": -115.18,
+      "maxLon": -115.1
+    },
+    {
+      "minLat": 35.96,
+      "maxLat": 36.005,
+      "minLon": -114.97,
+      "maxLon": -114.81
+    }
+  ],
+  "focus": {
+    "lat": 36.1145,
+    "lon": -115.171
+  },
+  "cityPresets": [
+    {
+      "name": "Bonneville Transit Center",
+      "lat": 36.164295,
+      "lon": -115.148513
+    },
+    {
+      "name": "The Strip",
+      "lat": 36.112511,
+      "lon": -115.172729
+    },
+    {
+      "name": "Fremont Street",
+      "lat": 36.169247,
+      "lon": -115.141989
+    },
+    {
+      "name": "UNLV",
+      "lat": 36.104918,
+      "lon": -115.137035
+    },
+    {
+      "name": "Harry Reid Airport",
+      "lat": 36.085359,
+      "lon": -115.147959
+    },
+    {
+      "name": "Downtown Henderson",
+      "lat": 36.036431,
+      "lon": -114.986684
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "DEUCE",
+    "RED LINE",
+    "202",
+    "203",
+    "201",
+    "BHX",
+    "206",
+    "SX",
+    "113",
+    "115",
+    "119",
+    "110",
+    "210",
+    "105",
+    "103"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Regional Transportation Commission of Southern Nevada; Swiftly",
+    "url": "https://www.rtcsnv.com/ways-to-travel/transit-services/for-developers/",
+    "license": "Data: Regional Transportation Commission of Southern Nevada. Live estimates are provided by Swiftly.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "RTC Southern Nevada GTFS",
+        "url": "https://developer.rtcsnv.com/transitData/google_transit.zip",
+        "cacheFileName": "rtc-southern-nevada-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0067B1",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://api.goswift.ly/real-time/las-vegas-rtc/gtfs-rt-vehicle-positions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_RTC_SNV_SWIFTLY_TOKEN"
+        }
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://api.goswift.ly/real-time/las-vegas-rtc/gtfs-rt-trip-updates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_RTC_SNV_SWIFTLY_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://api.goswift.ly/real-time/las-vegas-rtc/gtfs-rt-alerts",
+      "format": "protobuf",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 60,
+      "auth": {
+        "type": "header",
+        "headerName": "Authorization",
+        "secretName": "FEED_RTC_SNV_SWIFTLY_TOKEN"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "101",
+      "105",
+      "106",
+      "113",
+      "115",
+      "208",
+      "214",
+      "215",
+      "219",
+      "102",
+      "103",
+      "104",
+      "117",
+      "122",
+      "217",
+      "BHX",
+      "DVX",
+      "CX",
+      "108",
+      "RED LINE",
+      "110",
+      "212",
+      "111",
+      "203",
+      "119",
+      "120",
+      "121",
+      "201",
+      "202",
+      "206",
+      "SX",
+      "207",
+      "209",
+      "210",
+      "218",
+      "220",
+      "221",
+      "DEUCE",
+      "401"
+    ],
+    "routeLineMap": {
+      "4741": "101",
+      "4742": "105",
+      "4743": "106",
+      "4744": "113",
+      "4745": "115",
+      "4746": "208",
+      "4747": "214",
+      "4748": "215",
+      "4749": "219",
+      "4750": "102",
+      "4751": "103",
+      "4752": "104",
+      "4753": "117",
+      "4754": "122",
+      "4755": "217",
+      "4756": "BHX",
+      "4757": "DVX",
+      "4758": "CX",
+      "4759": "108",
+      "4760": "RED LINE",
+      "4761": "110",
+      "4762": "212",
+      "4763": "111",
+      "4764": "203",
+      "4765": "119",
+      "4766": "120",
+      "4767": "121",
+      "4768": "201",
+      "4769": "202",
+      "4770": "206",
+      "4771": "SX",
+      "4772": "207",
+      "4773": "209",
+      "4774": "210",
+      "4775": "218",
+      "4776": "220",
+      "4777": "221",
+      "4778": "DEUCE",
+      "4779": "401"
+    },
+    "rules": [
+      {
+        "priority": 20,
+        "match": {
+          "textIncludes": ["Expect delays on"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
