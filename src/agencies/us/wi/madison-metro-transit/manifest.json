@@ -50,7 +50,11 @@
     "name": "City of Madison, WI, Metro Transit",
     "url": "https://www.cityofmadison.com/metro/business/information-for-developers",
     "license": "Data provided under license granted by City of Madison, WI, Metro Transit. Used under the City's Developer License Agreement and Terms of Use: https://www.cityofmadison.com/metro/business/information-for-developers/developer-license-agreement-and-terms-of-use",
-    "licenseIsStatement": true
+    "licenseIsStatement": true,
+    "liveCredit": {
+      "text": "Data provided under license granted by City of Madison, WI, Metro Transit.",
+      "url": "https://www.cityofmadison.com/metro/business/information-for-developers"
+    }
   },
   "staticTopology": {
     "source": "seed",
