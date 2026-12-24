@@ -1,0 +1,408 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 720,
+  "lines": [
+    {
+      "id": "PM",
+      "name": "Evening Shuttle",
+      "color": "#91268E",
+      "points": [
+        {
+          "x": 140.0,
+          "y": 526.0
+        },
+        {
+          "x": 314.2,
+          "y": 526.0
+        },
+        {
+          "x": 494.2,
+          "y": 346.0
+        },
+        {
+          "x": 654.2,
+          "y": 346.0
+        },
+        {
+          "x": 746.0,
+          "y": 254.2
+        },
+        {
+          "x": 746.0,
+          "y": 126.2
+        },
+        {
+          "x": 929.9,
+          "y": 310.1
+        },
+        {
+          "x": 746.0,
+          "y": 126.2
+        },
+        {
+          "x": 746.0,
+          "y": 254.2
+        },
+        {
+          "x": 654.2,
+          "y": 346.0
+        },
+        {
+          "x": 494.2,
+          "y": 346.0
+        },
+        {
+          "x": 314.2,
+          "y": 526.0
+        },
+        {
+          "x": 140.0,
+          "y": 526.0
+        }
+      ]
+    },
+    {
+      "id": "AM",
+      "name": "Morning Shuttle",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 140,
+          "y": 540
+        },
+        {
+          "x": 320,
+          "y": 540
+        },
+        {
+          "x": 500,
+          "y": 360
+        },
+        {
+          "x": 660,
+          "y": 360
+        },
+        {
+          "x": 760,
+          "y": 260
+        },
+        {
+          "x": 760,
+          "y": 160
+        },
+        {
+          "x": 920,
+          "y": 320
+        },
+        {
+          "x": 760,
+          "y": 160
+        },
+        {
+          "x": 760,
+          "y": 260
+        },
+        {
+          "x": 660,
+          "y": 360
+        },
+        {
+          "x": 500,
+          "y": 360
+        },
+        {
+          "x": 320,
+          "y": 540
+        },
+        {
+          "x": 140,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "WKND",
+      "name": "Weekend Service",
+      "color": "#6BAED6",
+      "points": [
+        {
+          "x": 500.0,
+          "y": 374.0
+        },
+        {
+          "x": 665.8,
+          "y": 374.0
+        },
+        {
+          "x": 774.0,
+          "y": 265.8
+        },
+        {
+          "x": 774.0,
+          "y": 160.0
+        },
+        {
+          "x": 774.0,
+          "y": 265.8
+        },
+        {
+          "x": 665.8,
+          "y": 374.0
+        },
+        {
+          "x": 500.0,
+          "y": 374.0
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "north-station",
+      "name": "North Station",
+      "x": 920,
+      "y": 320,
+      "lines": ["PM", "AM"],
+      "label": {
+        "x": 920,
+        "y": 360,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lechmere",
+      "name": "Lechmere",
+      "x": 760,
+      "y": 160,
+      "lines": ["PM", "AM", "WKND"],
+      "label": {
+        "x": 760,
+        "y": 122,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cambridgeside",
+      "name": "CambridgeSide",
+      "x": 760,
+      "y": 260,
+      "lines": ["PM", "AM", "WKND"],
+      "label": {
+        "x": 724,
+        "y": 248,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "binney-street",
+      "name": "Binney St",
+      "x": 660,
+      "y": 360,
+      "lines": ["PM", "AM", "WKND"],
+      "label": {
+        "x": 686,
+        "y": 394,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kendall-square",
+      "name": "Kendall Square",
+      "x": 500,
+      "y": 360,
+      "lines": ["PM", "AM", "WKND"],
+      "label": {
+        "x": 480,
+        "y": 332,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mass-ave-mit",
+      "name": "Mass Ave / MIT",
+      "x": 320,
+      "y": 540,
+      "lines": ["PM", "AM"],
+      "label": {
+        "x": 320,
+        "y": 590,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cambridgeport",
+      "name": "Cambridgeport",
+      "x": 140,
+      "y": 540,
+      "lines": ["PM", "AM"],
+      "label": {
+        "x": 140,
+        "y": 590,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "PM": [
+      "north-station",
+      "lechmere",
+      "cambridgeside",
+      "binney-street",
+      "kendall-square",
+      "mass-ave-mit",
+      "cambridgeport"
+    ],
+    "AM": [
+      "north-station",
+      "lechmere",
+      "cambridgeside",
+      "binney-street",
+      "kendall-square",
+      "mass-ave-mit",
+      "cambridgeport"
+    ],
+    "WKND": ["lechmere", "cambridgeside", "binney-street", "kendall-square"]
+  },
+  "stationAliases": {
+    "id:170099": "north-station",
+    "id:207672": "lechmere",
+    "id:170094": "lechmere",
+    "id:181459": "lechmere",
+    "id:207926": "lechmere",
+    "id:207927": "cambridgeside",
+    "id:194606": "cambridgeside",
+    "id:170086": "binney-street",
+    "id:181456": "binney-street",
+    "id:170102": "binney-street",
+    "id:181455": "binney-street",
+    "id:170091": "kendall-square",
+    "id:186598": "kendall-square",
+    "id:170087": "kendall-square",
+    "id:170096": "mass-ave-mit",
+    "id:170097": "mass-ave-mit",
+    "id:193719": "mass-ave-mit",
+    "id:196977": "mass-ave-mit",
+    "id:170103": "mass-ave-mit",
+    "id:207928": "mass-ave-mit",
+    "id:170088": "cambridgeport",
+    "id:170089": "cambridgeport"
+  },
+  "badges": [
+    {
+      "line": "PM",
+      "num": "PM",
+      "x": 370,
+      "y": 450,
+      "color": "#91268E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "AM",
+      "num": "AM",
+      "x": 440,
+      "y": 490,
+      "color": "#2CA02C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "WKND",
+      "num": "WKND",
+      "x": 570,
+      "y": 420,
+      "color": "#6BAED6",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1040,
+      "minY": 80,
+      "maxY": 640
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -71.106,
+    "refLonEast": -71.0642,
+    "refXWest": 140,
+    "refXEast": 920,
+    "refLatNorth": 42.3716,
+    "refLatSouth": 42.3586,
+    "refYNorth": 160,
+    "refYSouth": 540
+  },
+  "stationIndex": [
+    {
+      "id": "binney-street",
+      "schematicId": "binney-street",
+      "name": "Binney St",
+      "lat": 42.365485271,
+      "lon": -71.080090271,
+      "lines": ["AM", "PM", "WKND"],
+      "platformIds": ["170086", "170102", "181455", "181456"],
+      "departureRouteIds": ["6448", "6518", "7722"]
+    },
+    {
+      "id": "cambridgeport",
+      "schematicId": "cambridgeport",
+      "name": "Cambridgeport",
+      "lat": 42.359216,
+      "lon": -71.106009,
+      "lines": ["AM", "PM"],
+      "platformIds": ["170088", "170089"],
+      "departureRouteIds": ["6448", "6518"]
+    },
+    {
+      "id": "cambridgeside",
+      "schematicId": "cambridgeside",
+      "name": "CambridgeSide",
+      "lat": 42.369380389,
+      "lon": -71.077147203,
+      "lines": ["AM", "PM", "WKND"],
+      "platformIds": ["194606", "207927"],
+      "departureRouteIds": ["6448", "6518", "7722"]
+    },
+    {
+      "id": "kendall-square",
+      "schematicId": "kendall-square",
+      "name": "Kendall Square",
+      "lat": 42.365326186,
+      "lon": -71.089137199,
+      "lines": ["AM", "PM", "WKND"],
+      "platformIds": ["170087", "170091", "186598"],
+      "departureRouteIds": ["6448", "6518", "7722"]
+    },
+    {
+      "id": "lechmere",
+      "schematicId": "lechmere",
+      "name": "Lechmere",
+      "lat": 42.371623,
+      "lon": -71.076178,
+      "lines": ["AM", "PM", "WKND"],
+      "platformIds": ["170094", "181459", "207672", "207926"],
+      "departureRouteIds": ["6448", "6518", "7722"]
+    },
+    {
+      "id": "mass-ave-mit",
+      "schematicId": "mass-ave-mit",
+      "name": "Mass Ave / MIT",
+      "lat": 42.359132,
+      "lon": -71.093588,
+      "lines": ["AM", "PM"],
+      "platformIds": ["170096", "170097", "170103", "193719", "196977", "207928"],
+      "departureRouteIds": ["6448", "6518"]
+    },
+    {
+      "id": "170099",
+      "schematicId": "north-station",
+      "name": "North Station",
+      "lat": 42.366541,
+      "lon": -71.0642,
+      "lines": ["AM", "PM"],
+      "platformIds": ["170099"],
+      "departureRouteIds": ["6448", "6518"]
+    }
+  ]
+}
