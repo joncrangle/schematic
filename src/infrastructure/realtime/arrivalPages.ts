@@ -1,6 +1,7 @@
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import type { RealtimeFetchOptions } from "~/domain/surface/realtimeSource";
 import { nearestInstant } from "./boardClock";
+import { readBusListing } from "./busListings";
 import {
   createStopBoardRealtimeSource,
   fetchStopBoardArrivals,
@@ -92,7 +93,8 @@ async function readBoard(
 
 const vendor = (feed: Feed, options: StopBoardOptions): StopBoardVendor => ({
   kind: feed.kind,
-  readBoard: (stopId, _vendorStopId, names) => readBoard(feed, options, stopId, names),
+  readBoard: (stopId, _vendorStopId, names) =>
+    (feed.layout === "bus-listing" ? readBusListing : readBoard)(feed, options, stopId, names),
 });
 
 export const fetchArrivalPages = (feed: Feed, options: StopBoardOptions & RealtimeFetchOptions) =>
