@@ -41,6 +41,8 @@ export type TripDirectionLookup = (
 export interface TripRoute {
   readonly routeId: string;
   readonly directionId: number;
+  /** Outranks the feed's own `route_id`, for a feed declaring `routeIdSource: "trip"`. */
+  readonly replacesFeedRoute?: true;
 }
 export type TripRouteLookup = (
   tripIds: readonly string[],

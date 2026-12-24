@@ -113,6 +113,7 @@ export function fetchTrackedTripIds(
             options.getRoutesForTrips,
             options.restrictToSeededTrips ? "static" : feed.tripDirectionSource,
             feed.idNamespace,
+            feed.routeIdSource,
           ).pipe(
             Effect.flatMap((tripRoutes) =>
               decodeGtfsRealtimeFeed(bytes, {
