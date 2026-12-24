@@ -29,6 +29,8 @@ export function decodeStationTripUpdates(
   relevantStopIds?: ReadonlySet<string>,
   tripRoutes?: ReadonlyMap<string, TripRoute>,
   options: PredictionIdentityOptions = {},
+  /** Receives each running trip that calls at these stops but has no route to show it under. */
+  onUnrouted?: (tripId: string) => void,
 ): readonly ArrivalPrediction[] {
   const arrivals: ArrivalPrediction[] = [];
 
@@ -36,7 +38,7 @@ export function decodeStationTripUpdates(
     onEntity: (entity) => {
       // Commit only a fully parsed entity, so a malformed one adds no arrivals.
       const entityArrivals: ArrivalPrediction[] = [];
-      decodeEntity(entity, entityArrivals, relevantStopIds, tripRoutes, options);
+      decodeEntity(entity, entityArrivals, relevantStopIds, tripRoutes, options, onUnrouted);
       arrivals.push(...entityArrivals);
     },
   });
@@ -115,10 +117,11 @@ function decodeEntity(
   relevantStopIds: ReadonlySet<string> | undefined,
   tripRoutes?: ReadonlyMap<string, TripRoute>,
   options: PredictionIdentityOptions = {},
+  onUnrouted?: (tripId: string) => void,
 ): void {
   const { entityId, updates } = readEntity(reader, options);
   for (const update of updates)
-    decodeTripUpdate(update, entityId, arrivals, relevantStopIds, tripRoutes, options);
+    decodeTripUpdate(update, entityId, arrivals, relevantStopIds, tripRoutes, options, onUnrouted);
 }
 
 function readVehicleId(reader: ProtobufReader, options: PredictionIdentityOptions) {
@@ -182,6 +185,7 @@ function decodeTripUpdate(
   relevantStopIds: ReadonlySet<string> | undefined,
   tripRoutes?: ReadonlyMap<string, TripRoute>,
   options: PredictionIdentityOptions = {},
+  onUnrouted?: (tripId: string) => void,
 ): void {
   const { tripId, routeId, vehicleId, directionId, canceled, stopUpdates, descriptor } =
     readTripUpdate(reader, entityId, tripRoutes, options);
@@ -189,7 +193,15 @@ function decodeTripUpdate(
   const normalizedTripId = tripId.trim();
   const placed = routeId.trim() ? undefined : placeUnlistedTrip(stopUpdates, options);
   const normalizedRouteId = placed?.routeId ?? routeId.trim();
-  if (canceled || !normalizedTripId || !normalizedRouteId) return;
+  if (canceled || !normalizedTripId) return;
+  if (!normalizedRouteId) {
+    const calls = stopUpdates.some(
+      ({ stopId, relationship }) =>
+        relationship !== "SKIPPED" && stopId && (!relevantStopIds || relevantStopIds.has(stopId)),
+    );
+    if (calls) onUnrouted?.(normalizedTripId);
+    return;
+  }
   if (!descriptor || (!placed && isScheduleOnlyTrip(stopUpdates, descriptor, options))) return;
 
   const complete = completeTripPattern(stopUpdates, normalizedRouteId, options);

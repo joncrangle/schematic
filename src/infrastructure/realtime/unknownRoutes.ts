@@ -22,6 +22,18 @@ export function unknownRoutes(
   return unknown.length * 2 > trips.size ? [...new Set(unknown)] : undefined;
 }
 
+/**
+ * Whether most live trips at the agency's stops have no route to show them under: the feed names
+ * none, and the stored timetable, which would, lacks the trips. The operator has republished it.
+ */
+export function mostlyUnrouted(
+  routed: ReadonlySet<string>,
+  unrouted: ReadonlySet<string>,
+): boolean {
+  const total = routed.size + unrouted.size;
+  return total >= MIN_TRIPS && unrouted.size * 2 > total;
+}
+
 /** Whether a feed's route ID is one the station index or the route map names. */
 export function knownRouteTest(
   stations: readonly SchematicStationIndexEntry[],
