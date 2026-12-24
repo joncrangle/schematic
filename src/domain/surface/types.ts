@@ -239,8 +239,10 @@ export interface ArrivalPrediction {
   readonly delaySeconds: number;
   readonly scheduleRelationship: "SCHEDULED" | "ADDED" | "SKIPPED" | "NO_DATA";
   readonly isRealtime: boolean;
-  /** The board itself marks this call as a timetable time, so the row must say so. */
+  /** The source gives this call its timetable time, so the row must say so. */
   readonly isTimetabled?: boolean;
+  /** The operator lists the vehicle as delayed with no time; `predictedTime` is when it said so. */
+  readonly isDelayed?: boolean;
   /** The upstream explicitly confirms boarding at this call, including a loop origin. */
   readonly departureConfirmed?: boolean;
   /** Set only for a feed declaring a departure grace; see `awaitsDeparture`. */
@@ -521,6 +523,8 @@ export interface NearbyStationArrivalGroup {
   readonly times: readonly number[];
   /** Those of `times` the board marks as timetable times, shown apart from live ones. */
   readonly timetabledTimes?: readonly number[];
+  /** A tracked vehicle is also coming that the operator calls delayed and gives no time for. */
+  readonly hasDelayed?: boolean;
   /** Optional line ID representing this direction's service (e.g. "1", "2"). */
   readonly lineId?: string;
   /** These buses' public number, when several numbers share the drawn line. */

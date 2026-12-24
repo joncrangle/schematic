@@ -89,6 +89,7 @@ export async function hashGtfsArchives(
         ...(config.useParentStationNames ? { useParentStationNames: true } : {}),
         ...(config.tripBlocks ? { tripBlocks: true } : {}),
         ...(config.tripBlockNext ? { tripBlockNext: true } : {}),
+        ...(config.tripBlockRouteIds ? { tripBlockRouteIds: config.tripBlockRouteIds } : {}),
         ...(config.excludedRouteIds?.length
           ? { excludedRouteIds: [...new Set(config.excludedRouteIds)].sort() }
           : {}),
@@ -250,6 +251,7 @@ async function projectTripBlocks(
         serviceId = serviceKey(get("service_id")),
         calendar = calendars[serviceId];
       if (!routeId || !group || !blockId || start === undefined || !calendar) return;
+      if (config.tripBlockRouteIds && !config.tripBlockRouteIds.includes(routeId)) return;
       const key = JSON.stringify([routeId, serviceId]);
       const row = groups.get(key) ?? {
         routeId,

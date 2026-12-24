@@ -69,6 +69,56 @@ it("keeps a call whose marker names no tracked vehicle, but not as live", () => 
   expect(arrivals.map((arrival) => arrival.isTimetabled)).toEqual([undefined, true]);
 });
 
+it("reads a marker stated as true or false", () => {
+  const { realtimePresenceField: _, ...mapping } = feed.responseMapping!;
+  const calls = [true, false].map((tracked) => ({ ...call, tracked }));
+  const arrivals = decodeMappedStationDepartures(
+    { board: { routes: [{ route: { key: "A1" }, calls }] } },
+    "s1",
+    { ...mapping, realtimeMarkerField: "tracked", untrackedPattern: "^(false)$" },
+    undefined,
+    now,
+  );
+  expect(arrivals.map(({ isRealtime, isTimetabled }) => [isRealtime, isTimetabled])).toEqual([
+    [true, undefined],
+    [false, true],
+  ]);
+});
+
+it("skips an untracked countdown that states no reading time, but fails a live one", () => {
+  const row = { route: "A1", countdown: 90, updated: "2026-10-28T16:00:00" };
+  const decode = (calls: unknown[]) =>
+    decodeMappedStationDepartures(
+      calls,
+      "s1",
+      {
+        routesPath: "$",
+        departuresField: "$",
+        routeIdField: "route",
+        timeField: "countdown",
+        timeFormat: "countdown-seconds",
+        updatedAtField: "updated",
+        timeZone: "America/Chicago",
+        realtimeMarkerField: "source",
+        untrackedPattern: "^(scheduled)$",
+      },
+      undefined,
+      Date.parse("2026-10-28T21:00:30Z"),
+    ).map(({ isRealtime, isTimetabled }) => [isRealtime, isTimetabled]);
+  const rows = [
+    { ...row, source: "realtime" },
+    { ...row, source: "scheduled" },
+    { ...row, source: "", updated: null },
+  ];
+  expect(decode(rows)).toEqual([
+    [true, undefined],
+    [false, true],
+  ]);
+  expect(() => decode([{ ...row, source: "realtime", updated: null }])).toThrow(
+    "Departure timestamp",
+  );
+});
+
 function makeSource(calls: unknown[] = [call]) {
   const fetcher = vi.fn(async (_url: RequestInfo | URL) =>
     Response.json({ board: { routes: [{ route: { key: "A1" }, calls }] } }),

@@ -206,6 +206,9 @@ export function decodeMappedStationDepartures(
       rawEntityId: undefined,
     }));
   }
+  const { emptyAnswer } = mapping;
+  if (emptyAnswer && trimmedString(mappedField(body, emptyAnswer.field)) === emptyAnswer.value)
+    return [];
   const routes = mapping.keyedGroups ? keyedGroupRows(body) : mappedField(body, mapping.routesPath);
   if (!Array.isArray(routes)) throw new Error("Station departures routes were not an array");
   const arrivals: ArrivalPrediction[] = [];
@@ -329,8 +332,11 @@ export function decodeMappedStationDepartures(
       if (!Number.isFinite(predictedTime))
         throw new Error("Invalid absolute station departure timestamp");
       const scheduledTime = scheduled ?? publishedTime;
+      const sign = trimmedString(mappedField(departure, mapping.headsignField)) ?? headsign;
       const departureHeadsign =
-        trimmedString(mappedField(departure, mapping.headsignField)) ?? headsign;
+        sign && mapping.headsignPattern
+          ? (new RegExp(mapping.headsignPattern, "u").exec(sign)?.[1] ?? sign)
+          : sign;
       const endsHere =
         (mapping.terminalPattern !== undefined &&
           new RegExp(mapping.terminalPattern, "u").test(

@@ -1,5 +1,6 @@
 import { createMemo, For, Show } from "solid-js";
 import { cn } from "~/lib/utils";
+import { hasDepartures } from "~/domain/surface/types";
 import { DirectionArrivalsRow, TimetabledTimesNote } from "./DirectionArrivalsRow";
 import { presentDirectionLabel } from "~/components/route/directionPresentation";
 import { LineBadgeCircle } from "./LineBadgeCircle";

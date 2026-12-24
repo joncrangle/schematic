@@ -612,6 +612,7 @@ export const es: Record<TranslationKey, TranslationEntry> = {
   "(due out {{time}})": "(salida prevista a las {{time}})",
   "Dashed times are scheduled, not tracked.":
     "Las horas con borde punteado son del horario, sin seguimiento en vivo.",
+  Delayed: "Retrasado",
   Scheduled: "Programado",
   "Live departures unavailable": "Salidas en vivo no disponibles",
   "No live predictions available": "No hay predicciones en vivo disponibles",

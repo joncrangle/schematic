@@ -13,6 +13,8 @@ export interface DirectionArrivalsRowProps {
   readonly times: readonly number[];
   /** Those of `times` that come from the timetable, not a tracked vehicle. */
   readonly timetabledTimes?: readonly number[];
+  /** A tracked vehicle is also coming that its operator gives no time for. */
+  readonly hasDelayed?: boolean;
   readonly lineId?: string;
   readonly routeNumber?: string;
   readonly agencyId?: string;
@@ -101,11 +103,7 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
               <span
                 class={cn(
                   "rounded-lg px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums transition-colors",
-                  isTimetabled()
-                    ? "border border-dashed border-muted-foreground/60 text-muted-foreground"
-                    : isNext()
-                      ? "border border-live/40 bg-live/15 text-live-400"
-                      : "border border-border bg-accent text-white",
+                  arrivalTimeTone(isNext(), isTimetabled()),
                 )}
               >
                 <Show when={isTimetabled()}>
@@ -144,20 +142,6 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
           </span>
         </div>
       )}
-    </Show>
-  );
-}
-
-/** Tells riders what a dashed time means, wherever a card lists one. */
-export function TimetabledTimesNote(props: {
-  readonly rows: readonly { readonly timetabledTimes?: readonly number[] }[];
-}) {
-  const { t } = useI18n();
-  return (
-    <Show when={props.rows.some((row) => (row.timetabledTimes?.length ?? 0) > 0)}>
-      <span class="text-[11px] text-muted-foreground">
-        {t("Dashed times are scheduled, not tracked.")}
-      </span>
     </Show>
   );
 }
