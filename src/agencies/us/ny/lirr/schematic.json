@@ -1446,9 +1446,9 @@
       "name": "Mattituck",
       "lat": 40.99179354,
       "lon": -72.53606243,
-      "lines": ["4"],
+      "lines": [],
       "platformIds": ["126"],
-      "departureRouteIds": ["13", "4"]
+      "departureRouteIds": ["13"]
     },
     {
       "id": "127",
@@ -1464,9 +1464,9 @@
       "name": "Medford",
       "lat": 40.81739665,
       "lon": -72.99890946,
-      "lines": ["4"],
+      "lines": [],
       "platformIds": ["129"],
-      "departureRouteIds": ["13", "4"]
+      "departureRouteIds": ["13"]
     },
     {
       "id": "13",
@@ -1626,9 +1626,9 @@
       "name": "Riverhead",
       "lat": 40.91983928,
       "lon": -72.66691054,
-      "lines": ["4"],
+      "lines": [],
       "platformIds": ["176"],
-      "departureRouteIds": ["13", "4"]
+      "departureRouteIds": ["13"]
     },
     {
       "id": "180",
@@ -1680,9 +1680,9 @@
       "name": "Southold",
       "lat": 41.06632089,
       "lon": -72.4278803,
-      "lines": ["4"],
+      "lines": [],
       "platformIds": ["190"],
-      "departureRouteIds": ["13", "4"]
+      "departureRouteIds": ["13"]
     },
     {
       "id": "193",
@@ -1824,9 +1824,9 @@
       "name": "Yaphank-BNL",
       "lat": 40.849270453967,
       "lon": -72.864465900794,
-      "lines": ["4"],
+      "lines": [],
       "platformIds": ["223"],
-      "departureRouteIds": ["13", "4"]
+      "departureRouteIds": ["13"]
     },
     {
       "id": "225",
@@ -2040,9 +2040,9 @@
       "name": "Greenport",
       "lat": 41.09970991,
       "lon": -72.36310396,
-      "lines": ["4"],
+      "lines": [],
       "platformIds": ["73"],
-      "departureRouteIds": ["13", "4"]
+      "departureRouteIds": ["13"]
     },
     {
       "id": "74",

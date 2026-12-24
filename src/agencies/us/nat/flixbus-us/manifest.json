@@ -10419,10 +10419,7 @@
             "95907a34-10c9-410d-9195-5234cd0232b4"
           ],
           "US0502": ["0d74e7b5-0a07-4274-a95b-3d4838e59ddc"],
-          "US0502D": [
-            "0d74e7b5-0a07-4274-a95b-3d4838e59ddc",
-            "95907a34-10c9-410d-9195-5234cd0232b4"
-          ],
+          "US0502D": ["0d74e7b5-0a07-4274-a95b-3d4838e59ddc"],
           "US0550": [
             "9265d168-44de-4ce1-a8bf-04b39acd77df",
             "1e6e4e25-e311-47fd-92cf-c4829424d136"
@@ -10433,7 +10430,6 @@
             "631ed69e-5a61-4b60-8348-51c326304e96"
           ],
           "US0601": ["01284e68-b526-4198-9881-a13c5c79f65d"],
-          "US0601D": ["01284e68-b526-4198-9881-a13c5c79f65d"],
           "US0602": ["e80ba957-91be-44cc-91ac-0bb14cf79ab4"],
           "US0604": ["7aa2a4ad-52f3-4560-97d4-aa69edfe58b7"],
           "US0610": ["489c7fe5-16c2-4659-b0c8-addac8a8ec08"],
@@ -10492,8 +10488,8 @@
           "US0900D": ["10f66ac1-7146-4a73-96d1-85f2fcf57a91"],
           "US0901": ["522211a4-f03a-47cf-b6e5-2808ceb25828"],
           "US1000": [
-            "69bcd6de-a4a5-4af5-9eea-919f9e30dcb9",
-            "39b34e1b-39b3-4ac0-ae48-b68307e41c47"
+            "f2e73050-5a4f-4d71-a81d-9f8aab514b66",
+            "69bcd6de-a4a5-4af5-9eea-919f9e30dcb9"
           ],
           "US1001": [
             "69bcd6de-a4a5-4af5-9eea-919f9e30dcb9",
@@ -10579,8 +10575,8 @@
             "Los Angeles Union Station": 1
           },
           "2006": {
-            "Fresno Bus Station": 1,
-            "San Ysidro Bus Terminal": 0
+            "Fresno Bus Station": 0,
+            "San Ysidro Bus Terminal": 1
           },
           "2007": {
             "Sacramento Bus Station": 0,
@@ -10591,8 +10587,8 @@
             "Los Angeles Downtown (FlixBus Lot)": 1
           },
           "2017": {
-            "Los Angeles Union Station": 1,
-            "San Ysidro Bus Terminal": 0
+            "Los Angeles Union Station": 0,
+            "San Ysidro Bus Terminal": 1
           },
           "2030": {
             "Anaheim Regional Transportation Intermodal Center": 0,
@@ -10603,8 +10599,8 @@
             "Los Angeles (Lankershim/Magnolia - North Hollywood)": 0
           },
           "2037": {
-            "Las Vegas Strip (Las Vegas Blvd)": 1,
-            "San Ysidro Bus Terminal": 0
+            "Las Vegas Strip (Las Vegas Blvd)": 0,
+            "San Ysidro Bus Terminal": 1
           },
           "2038": {
             "Las Vegas Strip (Las Vegas Blvd)": 0,
@@ -10735,8 +10731,8 @@
             "Chicago Bus Station": 1
           },
           "2511": {
-            "Columbus (E Rich St)": 1,
-            "Milwaukee Intermodal Station": 0
+            "Columbus (E Rich St)": 0,
+            "Milwaukee Intermodal Station": 1
           },
           "2512": {
             "Chicago Bus Station": 0,
@@ -10783,19 +10779,19 @@
           },
           "2602": {
             "New York Midtown (31st St & 8th Ave)": 0,
-            "New York (Hudson Yards)": 1,
-            "Philadelphia Bus Station": 0,
+            "New York (Hudson Yards)": 0,
+            "Philadelphia Bus Station": 1,
             "Malvern": 0
           },
           "2605": {
-            "New York Midtown (31st St & 8th Ave)": 1,
-            "Washington Union Station": 1,
-            "Norfolk": 0,
-            "Richmond (E Grace St & Crane St)": 0,
-            "New York City Chinatown (28 Allen St)": 1,
-            "Richmond North (McDonalds Mechanicsville Tpk)": 0,
-            "Charlotte Bus Station": 0,
-            "Richmond (Main St Station Plaza)": 0
+            "New York Midtown (31st St & 8th Ave)": 0,
+            "Washington Union Station": 0,
+            "Norfolk": 1,
+            "Richmond (E Grace St & Crane St)": 1,
+            "New York City Chinatown (28 Allen St)": 0,
+            "Richmond North (McDonalds Mechanicsville Tpk)": 1,
+            "Charlotte Bus Station": 1,
+            "Richmond (Main St Station Plaza)": 1
           },
           "2608": {
             "Virginia Beach (Circle D Food Mart)": 0,
@@ -10897,8 +10893,8 @@
             "Boston (South Station)": 1
           },
           "2701": {
-            "Scarborough Centre": 1,
             "Ottawa (St. Laurent)": 1,
+            "Scarborough Centre": 1,
             "Detroit Bus Station": 0
           },
           "2687A": {
@@ -12372,12 +12368,12 @@
             "Walla Walla Valley Transit Center": 0
           },
           "US0100": {
-            "Chicago Bus Station": 1,
-            "Atlanta Bus Station": 0
+            "Chicago Bus Station": 0,
+            "Atlanta Bus Station": 1
           },
           "US0105": {
-            "Cleveland Bus Station (Brook Park)": 1,
-            "Atlanta Bus Station": 0
+            "Cleveland Bus Station (Brook Park)": 0,
+            "Atlanta Bus Station": 1
           },
           "US0110": {
             "Detroit Bus Station": 0,
@@ -12406,8 +12402,8 @@
           "US0135": {
             "Detroit Bus Station": 0,
             "Atlanta Bus Station": 0,
-            "Nashville Bus Station": 1,
-            "Dallas Bus Station": 0
+            "Nashville Bus Station": 0,
+            "Dallas Bus Station": 1
           },
           "US0136S": {
             "Dallas Bus Station": 0,
@@ -12440,16 +12436,16 @@
             "Chicago Bus Station": 1
           },
           "US0156": {
-            "Minneapolis Bus Station": 1,
-            "Kansas City Bus Station": 0
+            "Minneapolis Bus Station": 0,
+            "Kansas City Bus Station": 1
           },
           "US0157S": {
             "Des Moines": 0,
             "Indianapolis Bus Station": 1
           },
           "US0160": {
-            "Chicago Bus Station": 1,
-            "Detroit Bus Station": 0
+            "Chicago Bus Station": 0,
+            "Detroit Bus Station": 1
           },
           "US0164": {
             "Chicago Bus Station": 0,
@@ -12480,12 +12476,12 @@
             "Atlanta Bus Station": 1
           },
           "US0200": {
-            "New York Port Authority": 1,
-            "Montreal (Gare d'autocars de Montreal)": 0
+            "New York Port Authority": 0,
+            "Montreal (Gare d'autocars de Montreal)": 1
           },
           "US0200D": {
-            "New York Port Authority": 1,
-            "Montreal (Gare d'autocars de Montreal)": 0
+            "New York Port Authority": 0,
+            "Montreal (Gare d'autocars de Montreal)": 1
           },
           "US0201": {
             "Albany Bus Terminal, NY": 0,
@@ -12515,8 +12511,8 @@
             "Washington Union Station": 1
           },
           "US0236S": {
-            "New York Port Authority": 1,
-            "Keene (Corner News)": 0
+            "New York Port Authority": 0,
+            "Keene (Corner News)": 1
           },
           "US0240": {
             "New York Port Authority": 0,
@@ -12560,9 +12556,9 @@
             "Baltimore Greyhound Garage": 1
           },
           "US0310": {
-            "New York Port Authority": 1,
-            "Baltimore Greyhound Garage": 0,
-            "Washington Union Station": 0
+            "New York Port Authority": 0,
+            "Baltimore Greyhound Garage": 1,
+            "Washington Union Station": 1
           },
           "US0310D": {
             "Baltimore Greyhound Garage": 0,
@@ -12594,13 +12590,13 @@
             "Philadelphia Bus Station": 1
           },
           "US0410": {
-            "New York Port Authority": 1,
-            "Pittsburgh Intermodal Station": 0
+            "New York Port Authority": 0,
+            "Pittsburgh Intermodal Station": 1
           },
           "US0420": {
-            "New York Port Authority": 1,
-            "Pittsburgh Intermodal Station": 1,
-            "Detroit Bus Station": 0
+            "New York Port Authority": 0,
+            "Pittsburgh Intermodal Station": 0,
+            "Detroit Bus Station": 1
           },
           "US0421": {
             "New York Port Authority": 0,
@@ -12629,9 +12625,7 @@
             "Portland Curbside Bus Stop": 1
           },
           "US0502D": {
-            "Corvallis (DTC)": 0,
-            "Seattle Bus Station": 1,
-            "Bellingham (WWU - Lincoln Creek Park & Ride)": 1
+            "Seattle Bus Station": 0
           },
           "US0550": {
             "Seattle Bus Station": 0,
@@ -12650,16 +12644,13 @@
             "Nashville Bus Station": 0,
             "Dallas Bus Station": 1
           },
-          "US0601D": {
-            "Dallas Bus Station": 0
-          },
           "US0602": {
             "Houston Bus Station (Greyhound)": 0,
             "Atlanta Bus Station": 1
           },
           "US0604": {
-            "Dallas Bus Station": 1,
-            "Atlanta Bus Station": 0
+            "Dallas Bus Station": 0,
+            "Atlanta Bus Station": 1
           },
           "US0610": {
             "Memphis Bus Station": 0,
@@ -12675,7 +12666,7 @@
           },
           "US0630": {
             "Orlando Bus Station": 0,
-            "Atlanta Bus Station": 0,
+            "Atlanta Bus Station": 1,
             "Miami Intermodal Center": 0
           },
           "US0636s": {
@@ -12736,17 +12727,17 @@
             "Wilmington Cape Fear Public Transit": 1
           },
           "US0670": {
-            "New York Port Authority": 1,
-            "Raleigh Bus Station": 0,
-            "Atlanta Bus Station": 0
+            "New York Port Authority": 0,
+            "Raleigh Bus Station": 1,
+            "Atlanta Bus Station": 1
           },
           "US0670d": {
-            "Atlanta Bus Station": 0,
+            "Atlanta Bus Station": 1,
             "Fayetteville Bus Station": 0
           },
           "US0700": {
-            "New York Port Authority": 1,
-            "Charlotte Bus Station": 0
+            "New York Port Authority": 0,
+            "Charlotte Bus Station": 1
           },
           "US0710s": {
             "Jacksonville (Downtown)": 0,
@@ -12766,8 +12757,8 @@
             "Mobile Bus Station": 0
           },
           "US0761S": {
-            "Miami Intermodal Center": 1,
-            "Tallahassee (CK Steele Bus Plaza)": 0
+            "Miami Intermodal Center": 0,
+            "Tallahassee (CK Steele Bus Plaza)": 1
           },
           "US0770S": {
             "Tampa Bus Station": 0,
@@ -12791,17 +12782,17 @@
             "Los Angeles Union Station": 1
           },
           "US0830": {
-            "Tijuana - Plaza El Mexicano": 0,
-            "San Ysidro Bus Terminal": 1
+            "Tijuana - Plaza El Mexicano": 1,
+            "San Ysidro Bus Terminal": 0
           },
           "US0831": {
-            "San Ysidro Bus Terminal": 0,
-            "Sacramento Bus Station": 1,
-            "San Francisco Bus Station": 1
+            "San Ysidro Bus Terminal": 1,
+            "Sacramento Bus Station": 0,
+            "San Francisco Bus Station": 0
           },
           "US0832": {
-            "Tijuana - Plaza El Mexicano": 0,
-            "San Ysidro Bus Terminal": 1
+            "Tijuana - Plaza El Mexicano": 1,
+            "San Ysidro Bus Terminal": 0
           },
           "US0850": {
             "Yuma County Area Transit": 0,
@@ -12817,8 +12808,8 @@
             "San Francisco Bus Station": 1
           },
           "US0900": {
-            "Los Angeles Union Station": 1,
-            "Las Vegas Bus Terminal": 0
+            "Los Angeles Union Station": 0,
+            "Las Vegas Bus Terminal": 1
           },
           "US0900D": {
             "Los Angeles Union Station": 0
@@ -12828,22 +12819,22 @@
             "Las Vegas Bus Terminal": 1
           },
           "US1000": {
-            "Los Angeles Union Station": 1,
-            "Dallas Bus Station": 0,
+            "Los Angeles Union Station": 0,
+            "Dallas Bus Station": 1,
             "El Paso Bus Station (W San Antonio St)": 0
           },
           "US1001": {
             "El Paso Bus Station (W San Antonio St)": 0,
             "Houston Bus Station (Greyhound)": 0,
-            "Los Angeles Union Station": 1
+            "Los Angeles Union Station": 0
           },
           "US1002D": {
             "Los Angeles Union Station": 0,
             "Phoenix Bus Station": 1
           },
           "US1020S": {
-            "Los Angeles Union Station": 1,
-            "Phoenix Bus Station": 0
+            "Los Angeles Union Station": 0,
+            "Phoenix Bus Station": 1
           },
           "US1030s": {
             "El Paso Bus Station (W San Antonio St)": 0,
@@ -12914,12 +12905,12 @@
             "Albuquerque Bus Station": 1
           },
           "US1142": {
-            "Dallas Bus Station": 1,
-            "Kansas City Bus Station": 0
+            "Dallas Bus Station": 0,
+            "Kansas City Bus Station": 1
           },
           "US1142s": {
-            "Oklahoma City Bus Station": 1,
-            "Dallas Bus Station": 0
+            "Oklahoma City Bus Station": 0,
+            "Dallas Bus Station": 1
           },
           "US1144": {
             "Dallas Bus Station": 0,
@@ -12950,12 +12941,12 @@
             "Monterrey (Escobedo Greyhound)": 1
           },
           "US1161": {
-            "Dallas Bus Station": 1,
-            "Laredo Bus Station": 0
+            "Dallas Bus Station": 0,
+            "Laredo Bus Station": 1
           },
           "US1164": {
-            "Dallas Bus Station": 1,
-            "Brownsville Bus Station": 0
+            "Dallas Bus Station": 0,
+            "Brownsville Bus Station": 1
           },
           "US1166": {
             "Dallas Bus Station": 0,
@@ -12976,8 +12967,8 @@
             "New Orleans Bus Station": 1
           },
           "US1173": {
-            "Baton Rouge Bus Station": 1,
-            "St Louis Bus Station": 0
+            "Baton Rouge Bus Station": 0,
+            "St Louis Bus Station": 1
           },
           "US1182s": {
             "Del Rio (Stripes)": 0,
@@ -13005,9 +12996,9 @@
             "Las Vegas Bus Terminal": 1
           },
           "US1210": {
-            "Phoenix Bus Station": 1,
-            "Los Angeles Union Station": 1,
-            "St Louis Bus Station": 0
+            "Phoenix Bus Station": 0,
+            "Los Angeles Union Station": 0,
+            "St Louis Bus Station": 1
           },
           "WHT_1E": {
             "Spokane Station": 0
