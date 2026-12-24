@@ -23,6 +23,7 @@ import { StationArrivalCard } from "./StationArrivalCard";
 import { NearbyEmptyState } from "./NearbyEmptyState";
 import { NearbyLocationGate } from "./NearbyLocationGate";
 import { NearbyLoadingSkeleton } from "./NearbyLoadingSkeleton";
+import { LiveDataCredit } from "~/components/legal/LiveDataCredit";
 import { StarIcon } from "~/components/icons/StarIcon";
 import type { RouteEnlargeRequest } from "~/lib/routeTrackingLifecycle";
 import { useI18n } from "~/i18n/I18nContext";
@@ -280,7 +281,7 @@ export function NearbyPanel(props: NearbyPanelProps) {
     };
   });
 
-  const hasMultipleAgencies = createMemo(() => {
+  const shownAgencyIds = createMemo(() => {
     const all = [
       ...(mergedNearby() as readonly { agencyId?: string }[]),
       ...(savedStations() as readonly { agencyId?: string }[]),
@@ -288,8 +289,9 @@ export function NearbyPanel(props: NearbyPanelProps) {
     ];
     const ids = new Set(all.map((i) => i.agencyId ?? ""));
     ids.delete("");
-    return ids.size > 1;
+    return [...ids];
   });
+  const hasMultipleAgencies = () => shownAgencyIds().length > 1;
 
   const keyedMergedNearby = createMemo(() =>
     keyListById(mergedNearby() as readonly (NearbyRouteArrival | NearbyStationArrival)[], (item) =>
@@ -599,6 +601,12 @@ export function NearbyPanel(props: NearbyPanelProps) {
               </For>
             </div>
           </Show>
+
+          {/* Pinned to the scroller's edge, so the credit stays beside the times. */}
+          <LiveDataCredit
+            agencyIds={shownAgencyIds()}
+            class="sticky -bottom-3 -mx-3 -mb-3 border-t border-border bg-card px-4 py-1"
+          />
         </Show>
       </div>
     </Errored>

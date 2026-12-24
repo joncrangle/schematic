@@ -294,6 +294,8 @@ export interface TargetedRouteTracking {
   readonly selectedDirectionId?: Accessor<number | undefined>;
   /** Requested route identity, available before its first tracking response. */
   readonly selectedRouteId?: Accessor<string | undefined>;
+  /** The route's own agency, which need not be the one whose map it is drawn over. */
+  readonly selectedAgencyId?: Accessor<string | undefined>;
 }
 
 export function useTargetedRouteTracking(
@@ -463,5 +465,6 @@ export function useTargetedRouteTracking(
     selectDirection,
     selectedDirectionId,
     selectedRouteId: () => target()?.routeId,
+    selectedAgencyId: () => target()?.agencyId,
   };
 }
