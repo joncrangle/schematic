@@ -71,6 +71,7 @@ import {
   withoutWasteLines,
 } from "./closureWording";
 import { GatedPattern } from "./gatedPattern";
+import { partClosures } from "./partClosures";
 import { periodsForAlert } from "./periods";
 import { PLACEHOLDER_ALERT_TITLE } from "./placeholderTitle";
 import { calendarCaption, DAY, readableDate } from "./publishedImpactPeriod";
@@ -1724,8 +1725,11 @@ export function defaultDatedNotices(
   const read = addedClosures(dated, timeZone, agency, now, true);
   const first = Math.min(...read.added.map((part) => part.startsAt));
   // The first day keeps the notice's title, so a push sent before its days were read covers it.
+  // One that stops only some routes says which, as "Modified Service" would not.
   const added = read.added.map((part) =>
-    part.startsAt === first && alert.title !== PLACEHOLDER_ALERT_TITLE
+    part.startsAt === first &&
+    alert.title !== PLACEHOLDER_ALERT_TITLE &&
+    (part.agencyWide || namesRoutes(alert))
       ? { ...part, title: alert.title }
       : part,
   );
@@ -1773,8 +1777,12 @@ export function addedClosures(
   /** The closed days are certain, near and in the feed's period, and nothing else is lost. */
   readonly isOnlyLoss: boolean;
 } {
-  const text = isAboutPart(alert, agency) ? undefined : closureText(alert);
-  if (text === undefined) return { added: [], isEveryDayRead: false, isOnlyLoss: false };
+  const unread = { added: [], isEveryDayRead: false, isOnlyLoss: false };
+  if (isAboutPart(alert, agency)) return unread;
+  const readable = closureText(alert);
+  // Unread translations leave the notice as a whole in doubt, but not one sentence about a part.
+  const text = readable ?? readableText(alert, true);
+  if (text === undefined) return unread;
   compiled ??= compile();
   const publication = withinFeedPeriod(
     alert,
@@ -1782,7 +1790,10 @@ export function addedClosures(
     timeZone,
   );
   const hasRoutes = namesRoutes(alert);
-  const table = fixedRouteTable(plain(alert.title), text, now, agency.jurisdiction?.country);
+  const table =
+    readable === undefined
+      ? undefined
+      : fixedRouteTable(plain(alert.title), text, now, agency.jurisdiction?.country);
   const { updated: today } = publicationOf({ ...alert, updatedAt: now }, timeZone);
   // A standing table lists the whole year, so only its near days are stated.
   const tabled = (days: readonly number[], what: string) =>
@@ -1802,20 +1813,39 @@ export function addedClosures(
         isDoubted: false,
         isOnlyLoss: false,
       }
-    : sentenceClosures(alert, text, publication, agency, now, isUndeclared);
+    : readable === undefined
+      ? { closures: new Map<number, string>(), isDoubted: true, isOnlyLoss: false }
+      : sentenceClosures(alert, text, publication, agency, now, isUndeclared);
   const heading = withoutOwnName(titledDays(alert.title).heading, agency);
   const labelled =
-    isUndeclared && heading && !isHolidayLabel(heading) && !namesAgency(heading, agency)
+    readable === undefined ||
+    (isUndeclared && heading && !isHolidayLabel(heading) && !namesAgency(heading, agency))
       ? { closures: new Map<number, string>(), isDoubted: false }
       : labelledClosures(alert, text, publication, agency);
-  const partial = new Map([
-    ...closuresExcept(alert, text, publication, agency),
-    ...areaClosures(alert, text, publication, agency),
-  ]);
-  const listed = new Map([
-    ...cityListClosures(alert.title, text, publication, agency),
-    ...exceptedClosures(text, publication, agency),
-  ]);
+  // A sentence about a part never settles what the rest of the notice says.
+  const named = hasRoutes
+    ? new Map<number, { sentence: string; routeIds: readonly string[] }>()
+    : new Map(
+        [...partClosures(text, publication, agency.alertInterpretation ?? {})].map(
+          ([day, { sentence, lines }]) =>
+            [day, { sentence, routeIds: feedRouteIds(lines, agency.alertInterpretation) }] as const,
+        ),
+      );
+  const settled =
+    readable === undefined
+      ? new Map<number, { sentence: string; routeIds: readonly string[] }>()
+      : new Map([
+          ...closuresExcept(alert, text, publication, agency),
+          ...areaClosures(alert, text, publication, agency),
+        ]);
+  const partial = new Map([...named, ...settled]);
+  const listed =
+    readable === undefined
+      ? new Map<number, string>()
+      : new Map([
+          ...cityListClosures(alert.title, text, publication, agency),
+          ...exceptedClosures(text, publication, agency),
+        ]);
   const closures = new Map([
     ...listed,
     ...[...partial].map(([day, { sentence }]) => [day, sentence] as const),
@@ -1865,11 +1895,11 @@ export function addedClosures(
   });
   if (table) return { added, isEveryDayRead: true, isOnlyLoss: false };
   const isEveryDayRead =
-    closures.size > 0 &&
+    [stated.closures, labelled.closures, listed, settled].some(({ size }) => size > 0) &&
     !stated.isDoubted &&
     !labelled.isDoubted &&
     // Other closed days don't settle one that leaves some routes running.
-    (partial.size > 0 || !sentencesOf(text).some(lossExcept)) &&
+    (settled.size > 0 || !sentencesOf(text).some(lossExcept)) &&
     !mayBeObserved(text, closures.keys(), today);
   const isOnlyLoss =
     isEveryDayRead &&

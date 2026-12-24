@@ -509,6 +509,65 @@ describe("generic stations source", () => {
       },
     );
 
+    it("marks only the stations a refused feed covers, and keeps timetable-timed calls", async () => {
+      const refused = new Set<string>();
+      const at = (id: string) => ({
+        ...unionStation,
+        id,
+        lines: [`${id}:LW`],
+        platformIds: [`${id}:UN`],
+      });
+      let listed = departsAt;
+      const newIsolate = async () => {
+        const source = createGenericStationsSource({
+          agencyId: "sectors",
+          stations: [at("trains"), at("buses")],
+          feeds: ["trains", "buses"].map((idNamespace) => ({
+            kind: "trip_updates" as const,
+            url: `https://sectors.test/${idNamespace}`,
+            format: "protobuf" as const,
+            idNamespace,
+            predictionTimeSource: "static-with-delay" as const,
+          })),
+          getScheduledStopTimes: () => Effect.succeed(new Map()),
+          fetch: vi.fn(async (input) =>
+            refused.has(String(input).split("/").at(-1)!)
+              ? new Response("slow down", { status: 429 })
+              : new Response(
+                  new Uint8Array(buildTripFeedBytes("trip", listed / 1_000, `${listed}`)),
+                ),
+          ) as typeof fetch,
+          now: Date.now,
+        });
+        const cards = await Effect.runPromise(
+          source.fetchByIds({ stationIds: ["trains", "buses"] }),
+        );
+        return cards.map((card) => [
+          card.id,
+          card.arrivals.flatMap((row) => row.times),
+          card.arrivalsStale,
+        ]);
+      };
+
+      expect(await newIsolate()).toEqual([
+        ["trains", [departsAt], undefined],
+        ["buses", [departsAt], undefined],
+      ]);
+      vi.setSystemTime(start + 30_000);
+      refused.add("buses");
+      listed = departsAt + 60_000;
+      expect(await newIsolate()).toEqual([
+        ["trains", [listed], undefined],
+        ["buses", [departsAt], true],
+      ]);
+      vi.setSystemTime(start + 60_000);
+      refused.add("trains");
+      expect(await newIsolate()).toEqual([
+        ["trains", [departsAt], true],
+        ["buses", [departsAt], true],
+      ]);
+    });
+
     it("lists nothing after a complete read that was empty", async () => {
       await readFromNewIsolate();
       feed = "empty";
@@ -1381,6 +1440,8 @@ describe("nested station departures", () => {
         body: JSON.stringify({ stopCode: middle.platformIds[0], date: "2026-10-13" }),
       }),
     ]);
+    const { headers } = fetch.mock.calls[0]![1] as RequestInit;
+    expect(new Headers(headers).get("Content-Type")).toBe("application/json");
   });
 });
 

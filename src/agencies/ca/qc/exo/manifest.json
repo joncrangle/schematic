@@ -898,6 +898,7 @@
           "headerName": "Ocp-Apim-Subscription-Key",
           "secretName": "FEED_CHRONO_API_KEY"
         },
+        "sharedLastGood": true,
         "pollIntervalSeconds": 30,
         "idNamespace": "trains",
         "predictionTimeSource": "static-with-delay"

@@ -330,13 +330,20 @@ export const withPlainDates = (text: string): string =>
     .replace(/\b(christmas) (and|&) (new year['\u2019]?s) (day|eve)s\b/giu, "$1 $4 $2 $3 $4");
 
 /** The notice's text, undefined when it states its own impact or more than the text read here. */
-export function readableText(alert: GenericAlert): string | undefined {
+export function readableText(
+  alert: GenericAlert,
+  /** For a reader of one sentence alone, which no other language's copy can widen. */
+  ignoresTranslations = false,
+): string | undefined {
   const effect = alertEffectName(alert.effect);
   if (alert.impactPeriods?.length || alert.raisingEffects?.length) return undefined;
   if (effect && !SPLIT_EFFECTS.has(effect)) return undefined;
   // Another language or a spoken copy may say more than the sentences read here.
   const known = new Set([key(alert.title), key(alert.description)]);
-  if (alert.sourceTranslations?.some((translation) => !known.has(key(translation.text))))
+  if (
+    !ignoresTranslations &&
+    alert.sourceTranslations?.some((translation) => !known.has(key(translation.text)))
+  )
     return undefined;
   return withPlainDates(alert.description?.trim() || alert.title);
 }

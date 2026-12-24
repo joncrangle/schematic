@@ -324,6 +324,39 @@
       "name": "Fictional Transit Authority",
       "shortName": "Fictional",
       "modes": ["bus"]
+    },
+    "two-systems": {
+      "name": "Fictional Valley Transit",
+      "modes": ["bus"],
+      "jurisdiction": {
+        "country": "ca"
+      },
+      "alertInterpretation": {
+        "lineIds": ["1-VER", "9-VER", "90-VER"],
+        "serviceAreas": {
+          "Shuswap Regional Transit": ["21-VER", "41-VER"]
+        },
+        "separateServices": ["handyDART"]
+      }
+    },
+    "local-and-express": {
+      "name": "Fictional METRO",
+      "shortName": "METRO",
+      "modes": ["bus"],
+      "jurisdiction": {
+        "country": "us"
+      },
+      "alertInterpretation": {
+        "lineIds": ["2", "17"],
+        "routeLineMap": {
+          "2": "2",
+          "2N": "2"
+        },
+        "serviceAreas": {
+          "local METRO": ["2", "72"]
+        },
+        "separateServices": ["ParaCruz"]
+      }
     }
   },
   "notices": [
@@ -3089,6 +3122,72 @@
       "now": "2026-12-22T12:00",
       "title": "12/25/2026 Christmas Day - No Service",
       "reads": ["notice read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "two-systems",
+      "now": "2026-12-23T12:00",
+      "title": "No Service",
+      "description": "Please be advised that due to the Christmas Holiday Season starting December 24, 2026, Shuswap Regional Transit and handyDART will not be operating on the following days:\nFriday, December 25, 2026,\nSaturday, December 26, 2026,\nFriday, January 1, 2027.\nShuswap Regional Transit will resume to Regular Transit Service on Saturday, January 2, 2027, and handyDART will be back to regular service on January 4, 2027.",
+      "effect": "NO_SERVICE",
+      "reads": [
+        "notice NO_SERVICE",
+        "2026-12-25 closed routes 21-VER,41-VER NO_SERVICE",
+        "2026-12-26 closed routes 21-VER,41-VER NO_SERVICE",
+        "2027-01-01 closed routes 21-VER,41-VER NO_SERVICE"
+      ]
+    },
+    {
+      "agency": "two-systems",
+      "now": "2026-12-23T12:00",
+      "title": "No Service",
+      "description": "Please be advised that due to the Christmas Holiday Season starting December 24, 2026, Shuswap Regional Transit and handyDART will not be operating on the following days:\nFriday, December 25, 2026,\nSaturday, December 26, 2026,\nFriday, January 1, 2027.\nShuswap Regional Transit will resume to Regular Transit Service on Saturday, January 2, 2027, and handyDART will be back to regular service on January 4, 2027.\nRoute 21 will run a limited service on Saturday, December 26, 2026.",
+      "effect": "NO_SERVICE",
+      "reads": [
+        "notice NO_SERVICE",
+        "2026-12-25 closed routes 21-VER,41-VER NO_SERVICE",
+        "2027-01-01 closed routes 21-VER,41-VER NO_SERVICE"
+      ]
+    },
+    {
+      "agency": "two-systems",
+      "now": "2026-12-23T12:00",
+      "title": "Modified Service",
+      "description": "Thursday, December 24, 2026, Vernon Regional Transit will operate on Regular Service Schedule, including HandyDART.\nFriday, December 25, 2026, Vernon Regional Transit will operate on Sunday Service Schedule (routes 1-9) including HandyDART, and there is no service for route 90.\nSaturday, December 26, 2026, Vernon Regional Transit will operate on Sunday Service Schedule (routes 1-9) including HandyDART, and there is no service for route 90.\nSunday, December 27, 2026, through to Thursday, December 31, 2026, Vernon Regional Transit will operate on Regular Service Schedule, including HandyDART.\nFriday, January 1, 2027, Vernon Regional Transit will operate on Sunday Service Schedule (routes 1-9) including HandyDART, and there is no service for route 90.",
+      "effect": "MODIFIED_SERVICE",
+      "reads": [
+        "notice MODIFIED_SERVICE",
+        "2026-12-25 closed routes 90-VER NO_SERVICE",
+        "2026-12-26 closed routes 90-VER NO_SERVICE",
+        "2027-01-01 closed routes 90-VER NO_SERVICE"
+      ]
+    },
+    {
+      "agency": "two-systems",
+      "now": "2026-12-23T12:00",
+      "title": "Modified Service",
+      "description": "Friday, December 25, 2026, buses will operate until 6 pm, and there is no service for route 90.",
+      "effect": "MODIFIED_SERVICE",
+      "reads": ["notice MODIFIED_SERVICE"]
+    },
+    {
+      "agency": "local-and-express",
+      "now": "2026-12-23T12:00",
+      "title": "Christmas Eve & Day Holiday",
+      "description": "Holiday Service Reminder:\nChristmas Eve (Thursday, December 24, 2026): Last departures are at 8pm, except Highway 17 Express.\nChristmas Day (Friday, December 25, 2026): No local METRO or ParaCruz service. Highway 17 Express will run on a weekend schedule. Customer Service will be closed.",
+      "effect": "REDUCED_SERVICE",
+      "sourceTranslations": [
+        {
+          "field": "description",
+          "text": "Holiday Service Reminder:\nChristmas Eve (Thursday, December 24, 2026): Last departures are at 8pm, except Highway 17 Express.\nChristmas Day (Friday, December 25, 2026): No local METRO or ParaCruz service. Highway 17 Express will run on a weekend schedule. Customer Service will be closed.",
+          "language": "en"
+        },
+        {
+          "field": "description",
+          "text": "Navidad (viernes 25 de diciembre de 2026): No habrá servicio local de METRO ni de ParaCruz. Highway 17 Express operará con horario de fin de semana.",
+          "language": "es"
+        }
+      ],
+      "reads": ["notice REDUCED_SERVICE", "2026-12-25 closed routes 2,2N,72 NO_SERVICE"]
     }
   ]
 }

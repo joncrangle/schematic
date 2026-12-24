@@ -55,7 +55,7 @@ function activeAt(
         },
       ],
     },
-    { agencyId: "fictional", now: clock, interpretation, manifest },
+    { agencyId: "fictional", now: clock, interpretation: manifest.alertInterpretation, manifest },
   ).alerts.filter(({ lifecycle }) => lifecycle === "active");
 }
 const closuresAt = (...args: Parameters<typeof activeAt>) =>
@@ -98,6 +98,29 @@ describe("a holiday that closes some of the operator's areas", () => {
 
   it("closes the area's lines and the routes named, on the day alone", () => {
     expect(closed(NOTICE)).toEqual([["2026-12-25", "severe", ["2", "4", "6", "5"]]]);
+  });
+});
+
+describe("a notice that stops one route on a day the rest run", () => {
+  it("is severe for that route alone, titled with what stops", () => {
+    const { datedSentencesTimezone: _, ...undated } = interpretation;
+    const manifest = { ...agency, timezone: "America/New_York", alertInterpretation: undated };
+    const notice = {
+      title: "Modified Service",
+      description:
+        "Friday, December 25, 2026, buses will operate on Sunday Service Schedule (routes 1-2), and there is no service for route 9.",
+    };
+    const clock = "2026-12-25T17:00:00Z";
+    const [whole, stopped, ...rest] = activeAt(clock, notice, manifest);
+
+    expect(rest).toEqual([]);
+    expect(whole).toMatchObject({ severity: "degraded" });
+    expect(stopped).toMatchObject({
+      title: "Friday, December 25, 2026: there is no service for route 9.",
+      severity: "severe",
+      scope: "line",
+      affectedLineIds: ["9"],
+    });
   });
 });
 

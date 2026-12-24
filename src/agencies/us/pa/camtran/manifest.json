@@ -159,6 +159,18 @@
   ],
   "alertInterpretation": {
     "lineIds": ["1", "11", "12", "13", "14", "15", "16", "17"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "CamTran Buses will NOT be operating on Christmas Day and New Years Day.",
+        "url": "https://www.camtranbus.com/wp-content/uploads/CamTran-Holiday-Schedule-2026.pdf"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "CamTran Buses will NOT be operating on Christmas Day and New Years Day.",
+        "url": "https://www.camtranbus.com/wp-content/uploads/CamTran-Holiday-Schedule-2026.pdf"
+      }
+    ],
     "rules": [
       {
         "priority": 620,

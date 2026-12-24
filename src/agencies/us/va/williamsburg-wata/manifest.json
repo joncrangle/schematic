@@ -109,6 +109,18 @@
   ],
   "alertInterpretation": {
     "lineIds": ["1", "2", "3", "4", "5", "6", "7", "9", "11", "12", "15"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day & New Year's Day (December 25 & January 1) No transit service.",
+        "url": "https://www.gowata.org/AlertCenter.aspx?AID=Holiday-Hours-Christmas-and-New-Years-65"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Christmas Day & New Year's Day (December 25 & January 1) No transit service.",
+        "url": "https://www.gowata.org/AlertCenter.aspx?AID=Holiday-Hours-Christmas-and-New-Years-65"
+      }
+    ],
     "rules": [
       {
         "priority": 100,

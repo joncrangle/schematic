@@ -285,6 +285,86 @@
   ],
   "alertInterpretation": {
     "lineIds": ["800", "961", "960", "020", "112", "114", "015", "045"],
+    "statedClosures": [
+      {
+        "date": "2026-12-24",
+        "text": "the Routes 405, 430, 966, 967 and 972 will not operate Thursday, December 24, 2026, through Sunday, January 3, 2027.",
+        "url": "https://gohrt.com/alert/christmas-holiday-service-8/",
+        "routeIds": ["405", "430", "966", "967", "972"]
+      },
+      {
+        "date": "2026-12-25",
+        "text": "the Routes 405, 430, 966, 967 and 972 will not operate Thursday, December 24, 2026, through Sunday, January 3, 2027.",
+        "url": "https://gohrt.com/alert/christmas-holiday-service-8/",
+        "routeIds": ["405", "430", "966", "967", "972"]
+      },
+      {
+        "date": "2026-12-25",
+        "text": "The ferry will not operate.",
+        "url": "https://gohrt.com/alert/christmas-holiday-service-8/",
+        "routeIds": ["090"]
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Also, the Route 960 will not operate.",
+        "url": "https://gohrt.com/alert/christmas-holiday-service-8/",
+        "routeIds": ["960"]
+      },
+      {
+        "date": "2026-12-26",
+        "text": "the Routes 405, 430, 966, 967 and 972 will not operate Thursday, December 24, 2026, through Sunday, January 3, 2027.",
+        "url": "https://gohrt.com/alert/christmas-holiday-service-8/",
+        "routeIds": ["405", "430", "966", "967", "972"]
+      },
+      {
+        "date": "2026-12-27",
+        "text": "the Routes 405, 430, 966, 967 and 972 will not operate Thursday, December 24, 2026, through Sunday, January 3, 2027.",
+        "url": "https://gohrt.com/alert/christmas-holiday-service-8/",
+        "routeIds": ["405", "430", "966", "967", "972"]
+      },
+      {
+        "date": "2026-12-28",
+        "text": "the Routes 405, 430, 966, 967 and 972 will not operate Thursday, December 24, 2026, through Sunday, January 3, 2027.",
+        "url": "https://gohrt.com/alert/christmas-holiday-service-8/",
+        "routeIds": ["405", "430", "966", "967", "972"]
+      },
+      {
+        "date": "2026-12-29",
+        "text": "the Routes 405, 430, 966, 967 and 972 will not operate Thursday, December 24, 2026, through Sunday, January 3, 2027.",
+        "url": "https://gohrt.com/alert/christmas-holiday-service-8/",
+        "routeIds": ["405", "430", "966", "967", "972"]
+      },
+      {
+        "date": "2026-12-30",
+        "text": "the Routes 405, 430, 966, 967 and 972 will not operate Thursday, December 24, 2026, through Sunday, January 3, 2027.",
+        "url": "https://gohrt.com/alert/christmas-holiday-service-8/",
+        "routeIds": ["405", "430", "966", "967", "972"]
+      },
+      {
+        "date": "2026-12-31",
+        "text": "the Routes 405, 430, 966, 967 and 972 will not operate Thursday, December 24, 2026, through Sunday, January 3, 2027.",
+        "url": "https://gohrt.com/alert/christmas-holiday-service-8/",
+        "routeIds": ["405", "430", "966", "967", "972"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "the Routes 405, 430, 966, 967 and 972 will not operate Thursday, December 24, 2026, through Sunday, January 3, 2027.",
+        "url": "https://gohrt.com/alert/christmas-holiday-service-8/",
+        "routeIds": ["405", "430", "966", "967", "972"]
+      },
+      {
+        "date": "2027-01-02",
+        "text": "the Routes 405, 430, 966, 967 and 972 will not operate Thursday, December 24, 2026, through Sunday, January 3, 2027.",
+        "url": "https://gohrt.com/alert/christmas-holiday-service-8/",
+        "routeIds": ["405", "430", "966", "967", "972"]
+      },
+      {
+        "date": "2027-01-03",
+        "text": "the Routes 405, 430, 966, 967 and 972 will not operate Thursday, December 24, 2026, through Sunday, January 3, 2027.",
+        "url": "https://gohrt.com/alert/christmas-holiday-service-8/",
+        "routeIds": ["405", "430", "966", "967", "972"]
+      }
+    ],
     "rules": [
       {
         "priority": 200,
