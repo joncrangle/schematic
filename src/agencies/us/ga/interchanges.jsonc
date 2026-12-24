@@ -21,7 +21,28 @@
     ]
   },
   {
-    "id": "cobblinc-marta-rail-martaartscenter",
+    "id": "cobblinc-marta-bus-cumberlandtransfercenter",
+    "endpoints": [
+      {
+        "agencyId": "cobblinc",
+        "stationName": "Cumberland Transfer Center",
+        "stationId": "cumberland-transfer-center",
+        "feedStopIds": [
+          "920004",
+          "921035"
+        ]
+      },
+      {
+        "agencyId": "marta-bus",
+        "stationName": "Cumberland Transfer Center",
+        "feedStopIds": [
+          "900079"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cobblinc-marta-bus-marta-rail-martaartscenter",
     "endpoints": [
       {
         "agencyId": "cobblinc",
@@ -30,6 +51,19 @@
         "feedStopIds": [
           "901789",
           "920907"
+        ]
+      },
+      {
+        "agencyId": "marta-bus",
+        "stationName": "ARTS CENTER STATION - BAY I",
+        "feedStopIds": [
+          "213110",
+          "500108",
+          "500109",
+          "902485",
+          "902489",
+          "902514",
+          "902516"
         ]
       },
       {
@@ -51,7 +85,7 @@
     }
   },
   {
-    "id": "cobblinc-marta-rail-martaheholmes",
+    "id": "cobblinc-marta-bus-marta-rail-martaheholmes",
     "endpoints": [
       {
         "agencyId": "cobblinc",
@@ -62,6 +96,31 @@
           "600034",
           "600038",
           "901140"
+        ]
+      },
+      {
+        "agencyId": "marta-bus",
+        "stationName": "Hamilton E. Holmes",
+        "stationId": "he-holmes",
+        "feedStopIds": [
+          "500214",
+          "500216",
+          "500217",
+          "500218",
+          "500219",
+          "500220",
+          "500221",
+          "500222",
+          "600023",
+          "600034",
+          "600038",
+          "901011",
+          "901142",
+          "901189",
+          "903261",
+          "903296",
+          "903448",
+          "903941"
         ]
       },
       {
@@ -76,9 +135,859 @@
         "dy": 36
       },
       "marta-rail": {
+        "dx": -28,
+        "dy": -28
+      },
+      "marta-bus": {
         "dx": 0,
         "dy": -28
       }
     }
+  },
+  {
+    "id": "marta-bus-marta-rail-ashby",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "ASHBY STATION - BAY A",
+        "feedStopIds": [
+          "100048",
+          "100137",
+          "100142",
+          "101069",
+          "101133",
+          "101139",
+          "101466",
+          "500110",
+          "500111",
+          "904628",
+          "904629"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Ashby",
+        "stationId": "ashby"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-avondale",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "AVONDALE STATION - E PONCE DE LEON AVE",
+        "feedStopIds": [
+          "214033",
+          "214034",
+          "214043",
+          "500112",
+          "500113",
+          "500114",
+          "500115",
+          "500117",
+          "904820",
+          "904940",
+          "905079"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Avondale",
+        "stationId": "avondale"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-bankhead",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "Bankhead",
+        "stationId": "bankhead",
+        "feedStopIds": [
+          "210208",
+          "500119",
+          "500120",
+          "500121",
+          "500122",
+          "903601",
+          "904605",
+          "904624",
+          "904659",
+          "904999"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Bankhead",
+        "stationId": "bankhead"
+      }
+    ],
+    "badgeOffsets": {
+      "marta-rail": {
+        "dx": -72.75,
+        "dy": 0
+      },
+      "marta-bus": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "marta-bus-marta-rail-brookhavenoglethorpe",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "BROOKHAVEN STATION - BAY B",
+        "feedStopIds": [
+          "500126",
+          "500127",
+          "500128",
+          "906255"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Brookhaven-Oglethorpe",
+        "stationId": "brookhaven"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-buckhead",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "BUCKHEAD STATION - BAY A",
+        "feedStopIds": [
+          "210562",
+          "500132",
+          "500133",
+          "905887",
+          "905888",
+          "906006"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Buckhead",
+        "stationId": "buckhead"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-chamblee",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "CHAMBLEE STATION - BAY B",
+        "feedStopIds": [
+          "500137",
+          "500138",
+          "500139",
+          "500140",
+          "500141"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Chamblee",
+        "stationId": "chamblee"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-collegepark",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "College Park",
+        "stationId": "college-park",
+        "feedStopIds": [
+          "166042",
+          "212948",
+          "500151",
+          "500152",
+          "500153",
+          "500154",
+          "500155",
+          "500157",
+          "500158",
+          "500159",
+          "500160"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "College Park",
+        "stationId": "college-park"
+      }
+    ],
+    "badgeOffsets": {
+      "marta-rail": {
+        "dx": -75,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "marta-bus": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "marta-bus-marta-rail-decatur",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "Decatur",
+        "stationId": "decatur",
+        "feedStopIds": [
+          "212977",
+          "500162",
+          "500163",
+          "500164",
+          "500165",
+          "904385",
+          "904988"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Decatur",
+        "stationId": "decatur"
+      }
+    ],
+    "badgeOffsets": {
+      "marta-bus": {
+        "dx": -76.6,
+        "dy": 0
+      },
+      "marta-rail": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "marta-bus-marta-rail-doraville",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "Doraville",
+        "stationId": "doraville",
+        "feedStopIds": [
+          "500169",
+          "500170",
+          "500171",
+          "500172",
+          "906004"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Doraville",
+        "stationId": "doraville"
+      }
+    ],
+    "badgeOffsets": {
+      "marta-rail": {
+        "dx": -28,
+        "dy": -28
+      },
+      "marta-bus": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "marta-bus-marta-rail-dunwoody",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "DUNWOODY STATION - BAY B",
+        "feedStopIds": [
+          "214107",
+          "214108",
+          "500174",
+          "500175",
+          "500176",
+          "500177"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Dunwoody",
+        "stationId": "dunwoody"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-eastlake",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "EAST LAKE STATION - BAY C",
+        "feedStopIds": [
+          "500180",
+          "905148",
+          "905149"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "East Lake",
+        "stationId": "east-lake"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-eastpoint",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "East Point",
+        "stationId": "east-point",
+        "feedStopIds": [
+          "146054",
+          "146330",
+          "146332",
+          "146520",
+          "165117",
+          "210927",
+          "210928",
+          "211870",
+          "213274",
+          "213275",
+          "500185",
+          "500186",
+          "500188",
+          "500190",
+          "500191",
+          "500192"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "East Point",
+        "stationId": "east-point"
+      }
+    ],
+    "badgeOffsets": {
+      "marta-rail": {
+        "dx": -75,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "marta-bus": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "marta-bus-marta-rail-edgewoodcandlerpark",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "Edgewood-Candler Park",
+        "stationId": "candler-park"
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Edgewood-Candler Park",
+        "stationId": "edgewood"
+      }
+    ],
+    "badgeOffsets": {
+      "marta-rail": {
+        "dx": 0,
+        "dy": -36
+      },
+      "marta-bus": {
+        "dx": 28,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "marta-bus-marta-rail-fivepoints",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "Five Points",
+        "stationId": "five-points",
+        "feedStopIds": [
+          "102062",
+          "102228",
+          "102294",
+          "103134",
+          "103136",
+          "214391",
+          "500200",
+          "500201",
+          "600033"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Five Points",
+        "stationId": "five-points"
+      }
+    ],
+    "badgeOffsets": {
+      "marta-rail": {
+        "dx": -79,
+        "dy": -44,
+        "layout": "vertical"
+      },
+      "marta-bus": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "marta-bus-marta-rail-georgiastate",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "Georgia State",
+        "stationId": "georgia-state",
+        "feedStopIds": [
+          "102044",
+          "102046",
+          "102170",
+          "102173",
+          "102174",
+          "102282",
+          "210555",
+          "211954",
+          "213862",
+          "213863",
+          "500210",
+          "500211",
+          "500350",
+          "500351"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Georgia State",
+        "stationId": "georgia-state"
+      }
+    ],
+    "badgeOffsets": {
+      "marta-rail": {
+        "dx": 0,
+        "dy": 36
+      },
+      "marta-bus": {
+        "dx": -76.6,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "marta-bus-marta-rail-indiancreek",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "INDIAN CREEK STATION STATION - BAY B",
+        "feedStopIds": [
+          "210339",
+          "500227",
+          "500228",
+          "500229",
+          "500230",
+          "500231"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Indian Creek",
+        "stationId": "indian-creek"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-inmanparkreynoldstown",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "INMAN PARK-REYNOLDSTOWN STATION - BAY D",
+        "feedStopIds": [
+          "500237",
+          "500238",
+          "500239"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Inman Park-Reynoldstown",
+        "stationId": "inman-park"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-kensington",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "KENSINGTON STATION - KENSINGTON RD",
+        "feedStopIds": [
+          "212983",
+          "214226",
+          "214339",
+          "500240",
+          "500241",
+          "500242",
+          "500243",
+          "500244",
+          "500245",
+          "500246",
+          "901312",
+          "901426"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Kensington",
+        "stationId": "kensington"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-kingmemorial",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "KING MEMORIAL STATION - BAY A",
+        "feedStopIds": [
+          "103032",
+          "103034",
+          "103190",
+          "500247",
+          "500248",
+          "500249"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "King Memorial",
+        "stationId": "king-memorial"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-lakewoodftmcpherson",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "LAKEWOOD-FT. MCPHERSON STATION - BAY A",
+        "feedStopIds": [
+          "500250",
+          "500251",
+          "500256",
+          "500257",
+          "500258"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Lakewood-Ft. McPherson",
+        "stationId": "lakewood"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-lenox",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "LENOX STATION - BAY B",
+        "feedStopIds": [
+          "500260",
+          "500261",
+          "500262"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Lenox",
+        "stationId": "lenox"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-lindberghcenter",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "Lindbergh Center",
+        "stationId": "lindbergh",
+        "feedStopIds": [
+          "500276",
+          "500278",
+          "500279",
+          "500280",
+          "500281",
+          "900003"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Lindbergh Center",
+        "stationId": "lindbergh-center"
+      }
+    ],
+    "badgeOffsets": {
+      "marta-rail": {
+        "dx": -75,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "marta-bus": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
+    "id": "marta-bus-marta-rail-medicalcenter",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "MEDICAL CENTER STATION - BAY A",
+        "feedStopIds": [
+          "500288",
+          "902890"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Medical Center",
+        "stationId": "medical-center"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-midtown",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "MIDTOWN STATION - 10TH ST",
+        "feedStopIds": [
+          "214116",
+          "500292",
+          "500293",
+          "904349"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Midtown",
+        "stationId": "midtown"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-northave",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "North Ave",
+        "stationId": "north-avenue",
+        "feedStopIds": [
+          "500294",
+          "500296",
+          "500298",
+          "500299",
+          "600054",
+          "904673",
+          "904966"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "North Ave",
+        "stationId": "north-avenue"
+      }
+    ],
+    "badgeOffsets": {
+      "marta-rail": {
+        "dx": -75,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "marta-bus": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "marta-bus-marta-rail-northsprings",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "NORTH SPRINGS STATION - BAY D",
+        "feedStopIds": [
+          "500303",
+          "500304",
+          "500305",
+          "500306"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "North Springs",
+        "stationId": "north-springs"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-oaklandcity",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "Oakland City",
+        "stationId": "oakland-city",
+        "feedStopIds": [
+          "123028",
+          "123038",
+          "123060",
+          "123072",
+          "500310",
+          "500312",
+          "500313"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Oakland City",
+        "stationId": "oakland-city"
+      }
+    ],
+    "badgeOffsets": {
+      "marta-rail": {
+        "dx": -75,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "marta-bus": {
+        "dx": 28,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "marta-bus-marta-rail-peachtreecenter",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "COURTLAND ST @ ELLIS ST",
+        "feedStopIds": [
+          "600029"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Peachtree Center",
+        "stationId": "peachtree-center"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-secdistrict",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "MARTIN L KING JR DR SW @ CENTENNIAL OLYMPIC PARK DR SW",
+        "feedStopIds": [
+          "213474",
+          "214379"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "SEC District",
+        "stationId": "sec-district"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-vinecity",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "MITCHELL ST SW @ NORTHSIDE DR SW",
+        "feedStopIds": [
+          "212229",
+          "212939"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Vine City",
+        "stationId": "vine-city"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-westend",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "WEST END STATION - BAY A",
+        "feedStopIds": [
+          "113122",
+          "113166",
+          "114014",
+          "114016",
+          "114082",
+          "114152",
+          "211322",
+          "500330",
+          "500332",
+          "500333",
+          "500335",
+          "500336",
+          "500338"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "West End",
+        "stationId": "west-end"
+      }
+    ]
+  },
+  {
+    "id": "marta-bus-marta-rail-westlake",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "WEST LAKE STATION - BAY B",
+        "feedStopIds": [
+          "500340",
+          "500341",
+          "900219",
+          "900241",
+          "900245",
+          "900934",
+          "905027",
+          "905133"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "West Lake",
+        "stationId": "west-lake"
+      }
+    ]
   }
 ]
