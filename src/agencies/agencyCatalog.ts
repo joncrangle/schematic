@@ -637,6 +637,8 @@ import uclaBruinbusManifestRaw from "./us/ca/ucla-bruinbus/manifest.json";
 import uclaBruinbusSchematicRaw from "./us/ca/ucla-bruinbus/schematic.json";
 import akronMetroManifestRaw from "./us/oh/akron-metro/manifest.json";
 import akronMetroSchematicRaw from "./us/oh/akron-metro/schematic.json";
+import laMetroRailManifestRaw from "./us/ca/la-metro-rail/manifest.json";
+import laMetroRailSchematicRaw from "./us/ca/la-metro-rail/schematic.json";
 import octaManifestRaw from "./us/ca/octa/manifest.json";
 import octaSchematicRaw from "./us/ca/octa/schematic.json";
 import rtcWashoeManifestRaw from "./us/nv/rtc-washoe/manifest.json";
@@ -1363,6 +1365,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(rutgersNbManifestRaw, rutgersNbSchematicRaw),
   lazyDefinition(uclaBruinbusManifestRaw, uclaBruinbusSchematicRaw),
   lazyDefinition(akronMetroManifestRaw, akronMetroSchematicRaw),
+  lazyDefinition(laMetroRailManifestRaw, laMetroRailSchematicRaw),
   lazyDefinition(octaManifestRaw, octaSchematicRaw),
   lazyDefinition(rtcSouthernNevadaManifestRaw, rtcSouthernNevadaSchematicRaw),
   lazyDefinition(rtcWashoeManifestRaw, rtcWashoeSchematicRaw),

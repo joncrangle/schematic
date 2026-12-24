@@ -549,6 +549,166 @@
         },
         { "agencyId": "ladot", "stationName": "Beaudry Ave & 3rd St", "stationId": "beaudry" }
       ]
+    },
+    {
+      "id": "culver-citybus-ladot-culvercity",
+      "endpoints": [
+        { "agencyId": "la-metro-rail", "stationId": "culver-city", "stationName": "Culver City" },
+        {
+          "agencyId": "culver-citybus",
+          "stationId": "culver-city-station",
+          "stationName": "Culver City Station"
+        }
+      ]
+    },
+    {
+      "id": "foothill-transit-ladot-montebello-bus-lines-santa-clarita-transit-torrance-transit-grandave1stst",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "civic-center-grand-park",
+          "stationName": "Civic Center / Grand Park"
+        },
+        { "agencyId": "ladot", "stationId": "music-center", "stationName": "Grand Ave & 1st St" }
+      ]
+    },
+    {
+      "id": "foothill-transit-ladot-montebello-bus-lines-santa-clarita-transit-cityhall",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "historic-broadway",
+          "stationName": "Historic Broadway"
+        },
+        { "agencyId": "ladot", "stationId": "civic-center", "stationName": "City Hall" }
+      ]
+    },
+    {
+      "id": "foothill-transit-ladot-santa-clarita-transit-grandave1stst",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "grand-ave-arts-bunker-hill",
+          "stationName": "Grand Ave Arts / Bunker Hill"
+        },
+        { "agencyId": "ladot", "stationId": "music-center", "stationName": "Grand Ave & 1st St" }
+      ]
+    },
+    {
+      "id": "foothill-transit-ladot-pasadena-transit-raymondavewalnutst",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "memorial-park",
+          "stationName": "Memorial Park"
+        },
+        {
+          "agencyId": "pasadena-transit",
+          "stationId": "memorial-park",
+          "stationName": "Memorial Park Station"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-rail-pasadena-transit-delmar",
+      "endpoints": [
+        { "agencyId": "la-metro-rail", "stationId": "del-mar", "stationName": "Del Mar" },
+        { "agencyId": "pasadena-transit", "stationId": "del-mar", "stationName": "Del Mar Station" }
+      ]
+    },
+    {
+      "id": "foothill-transit-ladot-santa-clarita-transit-torrance-transit-7thstmetrocenter",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "7th-street-metro-center",
+          "stationName": "7th Street / Metro Center"
+        },
+        { "agencyId": "ladot", "stationId": "seventh-metro", "stationName": "7th St/Metro Center" }
+      ]
+    },
+    {
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "pershing-square",
+          "stationName": "Pershing Square"
+        },
+        { "agencyId": "ladot", "stationId": "central-library", "stationName": "Central Library" },
+        { "agencyId": "foothill-transit", "stationName": "Olive St and 5th St E" }
+      ]
+    },
+    {
+      "id": "ladot-montebello-bus-lines-littletokyo",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "little-tokyo-arts-district",
+          "stationName": "Little Tokyo / Arts District"
+        },
+        { "agencyId": "ladot", "stationId": "little-tokyo", "stationName": "Little Tokyo" }
+      ]
+    },
+    {
+      "id": "ladot-pasadena-transit-highlandpark",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "highland-park",
+          "stationName": "Highland Park"
+        },
+        {
+          "agencyId": "pasadena-transit",
+          "stationId": "highland-park",
+          "stationName": "Highland Park"
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-ladot-long-beach-transit-torrance-transit-downtownlongbeach",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "downtown-long-beach",
+          "stationName": "Downtown Long Beach"
+        },
+        {
+          "agencyId": "long-beach-transit",
+          "stationId": "downtown-long-beach",
+          "stationName": "Downtown Long Beach"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-rail-long-beach-transit-torrance-transit-pacificave",
+      "endpoints": [
+        { "agencyId": "la-metro-rail", "stationId": "pacific-ave", "stationName": "Pacific Ave" },
+        { "agencyId": "long-beach-transit", "stationName": "Pacific & 5th NE" },
+        { "agencyId": "torrance-transit", "stationName": "Pacific Av at 5th St" }
+      ]
+    },
+    {
+      "id": "la-metro-rail-ladot-montebello-bus-lines-sanpedrostreet",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "san-pedro-street",
+          "stationName": "San Pedro Street"
+        },
+        { "agencyId": "ladot", "stationName": "Griffith & Washington Blvd." },
+        { "agencyId": "montebello-bus-lines", "stationName": "Washington/San Pedro" }
+      ]
+    },
+    {
+      "id": "la-metro-rail-long-beach-transit-1ststreet",
+      "endpoints": [
+        { "agencyId": "la-metro-rail", "stationId": "1st-street", "stationName": "1st Street" },
+        {
+          "agencyId": "long-beach-transit",
+          "stationId": "downtown-long-beach",
+          "stationName": "Downtown Long Beach"
+        }
+      ]
     }
   ],
   "exclusions": [
@@ -637,6 +797,30 @@
         "stationName": "San Francisco",
         "feedStopIds": ["46589f71-1e02-4832-9261-cd7904ace0e7"]
       }
+    },
+    {
+      "left": {
+        "agencyId": "la-metro-rail",
+        "stationId": "civic-center-grand-park",
+        "stationName": "Civic Center / Grand Park"
+      },
+      "right": { "agencyId": "montebello-bus-lines", "stationName": "Olive/G. K. Way" }
+    },
+    {
+      "left": {
+        "agencyId": "la-metro-rail",
+        "stationId": "little-tokyo-arts-district",
+        "stationName": "Little Tokyo / Arts District"
+      },
+      "right": { "agencyId": "montebello-bus-lines", "stationName": "3rd/San Pedro" }
+    },
+    {
+      "left": {
+        "agencyId": "la-metro-rail",
+        "stationId": "jefferson-usc",
+        "stationName": "Jefferson / USC"
+      },
+      "right": { "agencyId": "torrance-transit", "stationName": "Harbor Transitway at 37th St/USC" }
     }
   ],
   "isolated": [
@@ -710,6 +894,52 @@
     { "agencyId": "sf-muni", "stationName": "Powell Station", "stationId": "powell" },
     { "agencyId": "sf-muni", "stationName": "Civic Center Station", "stationId": "civic-center" },
     { "agencyId": "presidio-go", "stationName": "Embarcadero BART", "stationId": "embarcadero" },
-    { "agencyId": "sf-muni", "stationName": "Van Ness Station", "stationId": "van-ness" }
+    { "agencyId": "sf-muni", "stationName": "Van Ness Station", "stationId": "van-ness" },
+    { "agencyId": "la-metro-rail", "stationId": "culver-city", "stationName": "Culver City" },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "civic-center-grand-park",
+      "stationName": "Civic Center / Grand Park"
+    },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "historic-broadway",
+      "stationName": "Historic Broadway"
+    },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "grand-ave-arts-bunker-hill",
+      "stationName": "Grand Ave Arts / Bunker Hill"
+    },
+    { "agencyId": "la-metro-rail", "stationId": "memorial-park", "stationName": "Memorial Park" },
+    { "agencyId": "la-metro-rail", "stationId": "del-mar", "stationName": "Del Mar" },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "7th-street-metro-center",
+      "stationName": "7th Street / Metro Center"
+    },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "pershing-square",
+      "stationName": "Pershing Square"
+    },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "little-tokyo-arts-district",
+      "stationName": "Little Tokyo / Arts District"
+    },
+    { "agencyId": "la-metro-rail", "stationId": "highland-park", "stationName": "Highland Park" },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "downtown-long-beach",
+      "stationName": "Downtown Long Beach"
+    },
+    { "agencyId": "la-metro-rail", "stationId": "pacific-ave", "stationName": "Pacific Ave" },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "san-pedro-street",
+      "stationName": "San Pedro Street"
+    },
+    { "agencyId": "la-metro-rail", "stationId": "1st-street", "stationName": "1st Street" }
   ]
 }
