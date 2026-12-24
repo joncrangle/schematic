@@ -1,0 +1,469 @@
+{
+  "id": "cta",
+  "name": "Chicago Transit Authority",
+  "shortName": "CTA",
+  "serviceArea": "Chicago and nearby suburbs",
+  "brandColor": "#0065A4",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "il"
+  },
+  "bounds": [
+    {
+      "minLat": 42.04,
+      "maxLat": 42.0752,
+      "minLon": -87.7695,
+      "maxLon": -87.6749
+    },
+    {
+      "minLat": 42.0,
+      "maxLat": 42.0131,
+      "minLon": -87.8334,
+      "maxLon": -87.8113
+    },
+    {
+      "minLat": 42.0,
+      "maxLat": 42.04,
+      "minLon": -87.7905,
+      "maxLon": -87.6586
+    },
+    {
+      "minLat": 41.9757,
+      "maxLat": 41.9797,
+      "minLon": -87.9062,
+      "maxLon": -87.9022
+    },
+    {
+      "minLat": 41.96,
+      "maxLat": 42.0,
+      "minLon": -87.8614,
+      "maxLon": -87.6447
+    },
+    {
+      "minLat": 41.92,
+      "maxLat": 41.96,
+      "minLon": -87.8395,
+      "maxLon": -87.6327
+    },
+    {
+      "minLat": 41.88,
+      "maxLat": 41.92,
+      "minLon": -87.8084,
+      "maxLon": -87.608
+    },
+    {
+      "minLat": 41.84,
+      "maxLat": 41.88,
+      "minLon": -87.8193,
+      "maxLon": -87.6059
+    },
+    {
+      "minLat": 41.8,
+      "maxLat": 41.84,
+      "minLon": -87.746,
+      "maxLon": -87.582
+    },
+    {
+      "minLat": 41.76,
+      "maxLat": 41.8,
+      "minLon": -87.8166,
+      "maxLon": -87.5537
+    },
+    {
+      "minLat": 41.7456,
+      "maxLat": 41.7522,
+      "minLon": -87.8863,
+      "maxLon": -87.8803
+    },
+    {
+      "minLat": 41.72,
+      "maxLat": 41.76,
+      "minLon": -87.7439,
+      "maxLon": -87.5332
+    },
+    {
+      "minLat": 41.68,
+      "maxLat": 41.72,
+      "minLon": -87.7234,
+      "maxLon": -87.5237
+    },
+    {
+      "minLat": 41.6505,
+      "maxLat": 41.68,
+      "minLon": -87.6823,
+      "maxLon": -87.589
+    },
+    {
+      "minLat": 41.6422,
+      "maxLat": 41.68,
+      "minLon": -87.5539,
+      "maxLon": -87.5367
+    }
+  ],
+  "focus": {
+    "lat": 41.8857,
+    "lon": -87.6309
+  },
+  "cityPresets": [
+    {
+      "name": "Clark/Lake",
+      "lat": 41.885737,
+      "lon": -87.630886
+    },
+    {
+      "name": "O'Hare",
+      "lat": 41.977665,
+      "lon": -87.904223
+    },
+    {
+      "name": "Midway",
+      "lat": 41.78661,
+      "lon": -87.737875
+    },
+    {
+      "name": "95th/Dan Ryan",
+      "lat": 41.722377,
+      "lon": -87.624342
+    },
+    {
+      "name": "Howard",
+      "lat": 42.019063,
+      "lon": -87.672892
+    },
+    {
+      "name": "Fullerton",
+      "lat": 41.9253,
+      "lon": -87.652868
+    },
+    {
+      "name": "Jefferson Park",
+      "lat": 41.970234,
+      "lon": -87.761594
+    },
+    {
+      "name": "Roosevelt",
+      "lat": 41.867379,
+      "lon": -87.627031
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "9",
+    "79",
+    "4",
+    "66",
+    "49",
+    "77",
+    "8",
+    "53",
+    "82",
+    "151",
+    "22",
+    "36",
+    "147",
+    "J14",
+    "3",
+    "63"
+  ],
+  "modes": ["subway", "bus"],
+  "stationService": {
+    "routeType": "subway",
+    "boardFeed": "station_departures"
+  },
+  "attribution": {
+    "name": "Chicago Transit Authority",
+    "url": "https://www.transitchicago.com/developers/terms/",
+    "license": "Data provided by Chicago Transit Authority",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "CTA GTFS",
+        "url": "https://www.transitchicago.com/downloads/sch_data/google_transit.zip",
+        "cacheFileName": "cta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#565A5C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "Brn": "Brown",
+    "G": "Green",
+    "Org": "Orange",
+    "P": "Purple",
+    "Y": "Yellow"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://transitdata.transitchicago.com/GtfsRealtime/VehiclePositions.pb",
+        "format": "protobuf",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "key",
+          "secretName": "FEED_CTA_GTFS_RT_API_KEY"
+        },
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://transitdata.transitchicago.com/GtfsRealtime/TripUpdates.pb",
+        "format": "protobuf",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "key",
+          "secretName": "FEED_CTA_GTFS_RT_API_KEY"
+        },
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "station_departures",
+        "url": "https://lapi.transitchicago.com/api/1.0/ttarrivals.aspx?outputType=JSON&stpid={stopId}",
+        "format": "json",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "key",
+          "secretName": "FEED_CTA_TRAIN_TRACKER_API_KEY"
+        },
+        "lineIds": ["Red", "Blue", "Brn", "G", "Org", "P", "Pink", "Y"],
+        "pollIntervalSeconds": 30,
+        "requestStopIdPattern": "^(3\\d{4})$",
+        "stopBatch": {
+          "maxStops": 4,
+          "stopField": "stpId",
+          "completeWhen": {
+            "path": "ctatt.errCd",
+            "value": "0"
+          }
+        },
+        "responseMapping": {
+          "routesPath": "ctatt.eta",
+          "departuresField": "$",
+          "routeIdField": "rt",
+          "headsignField": "destNm",
+          "timeField": "arrT",
+          "timeZone": "America/Chicago",
+          "tripIdField": "rn",
+          "directionField": "trDr",
+          "directionAliases": {
+            "1": 0,
+            "5": 1
+          },
+          "realtimeMarkerField": "isSch",
+          "untrackedPattern": "^(1)$",
+          "terminalField": "stpDe",
+          "terminalPattern": "([Aa]rrival)\\)$",
+          "terminalStationField": "staNm"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://lapi.transitchicago.com/api/1.0/alerts.aspx?outputType=JSON",
+      "parser": "scored-service-alerts",
+      "timestampMode": "agency-local-wall-clock",
+      "language": "en",
+      "pollIntervalSeconds": 60
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["Red", "Blue", "Brn", "G", "Org", "P", "Pink", "Y"],
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "effects": ["ACCESSIBILITY_ISSUE"]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "sourceField": "severity",
+          "sourceValue": "informational"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 245,
+        "match": {
+          "textPatterns": [
+            "^(?![\\s\\S]*\\bpurple line (?:trains |service )?(?:is |are |has been |will be )?(?:temporarily )?(?:suspended|not (?:run|operat)))(?=[\\s\\S]*\\b(?:no purple line express|purple line express (?:trains |service )?(?:(?:will|do|does|is|are) not |(?:is |has been )?(?:temporarily )?suspended)))"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 240,
+        "match": {
+          "sourceField": "severity",
+          "sourceValue": "major",
+          "textPatterns": [
+            "\\bno (?:\\w+ line |train |rail |bus |'?l'? )?(?:service|trains|buses)\\b(?! (?:changes?|interruptions?|delays?|impacts?))",
+            "\\b(?:trains|buses|service|route|line) (?:will|do|does|is|are) not (?:be )?(?:run|running|operate|operating)\\b",
+            "\\b(?:service|trains|route) (?:is|are|will be|has been|have been) (?:temporarily )?suspended\\b",
+            "\\b(?:shuttle|replacement) buses\\b",
+            "\\bbuses (?:will )?replace\\b",
+            "\\bstation (?:is|will be) (?:temporarily )?closed\\b",
+            "\\btrains (?:are|will be) (?:bypassing|not stopping)\\b",
+            "\\btrains will (?:bypass|not stop)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 235,
+        "match": {
+          "sourceField": "severity",
+          "sourceValue": "major",
+          "textPatterns": [
+            "\\b(?:on|operate|operating|run|running|follow|following) (?:an? |on an? |on )?(?:sunday|saturday|holiday) schedules?\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 230,
+        "match": {
+          "sourceField": "severity",
+          "sourceValue": "major"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 220,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Planned Reroute"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Minor Delays / Reroute",
+          "textIncludes": ["rerout"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "textPatterns": [
+            "\\bno (?:\\w+ line |train |rail |bus |'?l'? )?(?:service|trains|buses)\\b(?! (?:changes?|interruptions?|delays?|impacts?))",
+            "\\b(?:trains|buses|service|route|line) (?:will|do|does|is|are) not (?:be )?(?:run|running|operate|operating)\\b",
+            "\\b(?:service|trains|route) (?:is|are|will be|has been|have been) (?:temporarily )?suspended\\b",
+            "\\b(?:shuttle|replacement) buses\\b",
+            "\\bbuses (?:will )?replace\\b",
+            "\\bstation (?:is|will be) (?:temporarily )?closed\\b",
+            "\\btrains (?:are|will be) (?:bypassing|not stopping)\\b",
+            "\\btrains will (?:bypass|not stop)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 190,
+        "match": {
+          "textPatterns": [
+            "\\b(?:on|operate|operating|run|running|follow|following) (?:an? |on an? |on )?(?:sunday|saturday|holiday) schedules?\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 150,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service Change"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "severity",
+          "sourceValue": "planned"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "severity",
+          "sourceValue": "minor"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "severity",
+          "sourceValue": "significant"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "subway",
+        "routeIds": ["Red", "Blue", "Brn", "G", "Org", "P", "Pink", "Y"]
+      }
+    ]
+  }
+}

@@ -4,6 +4,75 @@
 
 [
   {
+    "id": "cta-flixbus-us-95thdanryan",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "95th/Dan Ryan",
+        "stationId": "95th-dan-ryan"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Chicago (95th / Dan Ryan)",
+        "feedStopIds": [
+          "9d240d92-7ef7-4d4f-8eff-1b9d8538b283"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cta-flixbus-us-clintonblue",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Clinton (Blue)",
+        "stationId": "clinton-blue",
+        "feedStopIds": [
+          "13155",
+          "14210",
+          "17995",
+          "18661",
+          "30084",
+          "30085",
+          "6363",
+          "6365"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Chicago",
+        "stationId": "chicago"
+      }
+    ],
+    "badgeOffsets": {
+      "flixbus-us": {
+        "dx": -55.65,
+        "dy": 0
+      },
+      "cta": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "cta-flixbus-us-cumberland",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Cumberland",
+        "stationId": "cumberland"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Chicago (Cumberland Farms)",
+        "feedStopIds": [
+          "bba6abff-baf8-4bdb-a3ec-9d93b4139dd6"
+        ]
+      }
+    ]
+  },
+  {
     "id": "danville-mass-transit-flixbus-us-transferzone",
     "endpoints": [
       {
