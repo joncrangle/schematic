@@ -1,0 +1,1518 @@
+{
+  "viewBoxWidth": 1350,
+  "viewBoxHeight": 1250,
+  "lines": [
+    {
+      "id": "77814",
+      "name": "80 City Route Mid-Day/City Commuter",
+      "color": "#3D6C65",
+      "points": [
+        {
+          "x": 820,
+          "y": 420
+        },
+        {
+          "x": 900,
+          "y": 500
+        },
+        {
+          "x": 1000,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "77815",
+      "name": "81 Barre Hospital Hill",
+      "color": "#7D2B8C",
+      "points": [
+        {
+          "x": 900,
+          "y": 500
+        },
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 1000,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "77816",
+      "name": "82 Montpelier Hospital Hill",
+      "color": "#92C04E",
+      "points": [
+        {
+          "x": 820,
+          "y": 420
+        },
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 900,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "77828",
+      "name": "83 Waterbury Commuter",
+      "color": "#5595D3",
+      "points": [
+        {
+          "x": 820,
+          "y": 420
+        },
+        {
+          "x": 640,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "77827",
+      "name": "84 US 2 Commuter",
+      "color": "#A72A35",
+      "points": [
+        {
+          "x": 820,
+          "y": 420
+        },
+        {
+          "x": 940,
+          "y": 420
+        },
+        {
+          "x": 1040,
+          "y": 420
+        },
+        {
+          "x": 1140,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "77825",
+      "name": "87 Northfield Community Shuttle",
+      "color": "#7468AA",
+      "points": [
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 820,
+          "y": 680
+        },
+        {
+          "x": 820,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "77824",
+      "name": "93 Northfield Commuter",
+      "color": "#15A498",
+      "points": [
+        {
+          "x": 820,
+          "y": 420
+        },
+        {
+          "x": 820,
+          "y": 720
+        },
+        {
+          "x": 820,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "77823",
+      "name": "120 Valley Floor",
+      "color": "#F99D25",
+      "points": [
+        {
+          "x": 660,
+          "y": 640
+        },
+        {
+          "x": 540,
+          "y": 640
+        },
+        {
+          "x": 540,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "77822",
+      "name": "122 Mount Ellen",
+      "color": "#34B3D5",
+      "points": [
+        {
+          "x": 540,
+          "y": 640
+        },
+        {
+          "x": 540,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "77821",
+      "name": "124 Mountain Condos",
+      "color": "#AC1E2E",
+      "points": [
+        {
+          "x": 540,
+          "y": 760
+        },
+        {
+          "x": 460,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "77820",
+      "name": "125 Access Road",
+      "color": "#6D4EA0",
+      "points": [
+        {
+          "x": 540,
+          "y": 760
+        },
+        {
+          "x": 540,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "1429",
+      "name": "LINK Burlington Link",
+      "color": "#CA6C18",
+      "points": [
+        {
+          "x": 300,
+          "y": 200
+        },
+        {
+          "x": 300,
+          "y": 320
+        },
+        {
+          "x": 300,
+          "y": 480
+        },
+        {
+          "x": 300,
+          "y": 580
+        },
+        {
+          "x": 300,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "1440",
+      "name": "116 Commuter",
+      "color": "#8A5845",
+      "points": [
+        {
+          "x": 300,
+          "y": 200
+        },
+        {
+          "x": 420,
+          "y": 320
+        },
+        {
+          "x": 420,
+          "y": 320
+        },
+        {
+          "x": 420,
+          "y": 440
+        },
+        {
+          "x": 420,
+          "y": 580
+        },
+        {
+          "x": 300,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "1438",
+      "name": "B TriTown Bristol",
+      "color": "#E44223",
+      "points": [
+        {
+          "x": 300,
+          "y": 700
+        },
+        {
+          "x": 300,
+          "y": 580
+        },
+        {
+          "x": 420,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "1439",
+      "name": "V TriTown Vergennes",
+      "color": "#00A6BA",
+      "points": [
+        {
+          "x": 300,
+          "y": 700
+        },
+        {
+          "x": 300,
+          "y": 580
+        },
+        {
+          "x": 300,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "1430",
+      "name": "H MSB - Hannaford",
+      "color": "#951B82",
+      "points": [
+        {
+          "x": 300,
+          "y": 700
+        },
+        {
+          "x": 180,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "1435",
+      "name": "RC Rutland Connector",
+      "color": "#EC008C",
+      "points": [
+        {
+          "x": 300,
+          "y": 700
+        },
+        {
+          "x": 300,
+          "y": 840
+        },
+        {
+          "x": 300,
+          "y": 920
+        },
+        {
+          "x": 300,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "1418",
+      "name": "89er South",
+      "color": "#E12727",
+      "points": [
+        {
+          "x": 900,
+          "y": 940
+        },
+        {
+          "x": 900,
+          "y": 1040
+        },
+        {
+          "x": 1000,
+          "y": 1140
+        },
+        {
+          "x": 1120,
+          "y": 1140
+        },
+        {
+          "x": 1220,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "1421",
+      "name": "River Route",
+      "color": "#00A7BA",
+      "points": [
+        {
+          "x": 1120,
+          "y": 780
+        },
+        {
+          "x": 1120,
+          "y": 900
+        },
+        {
+          "x": 1120,
+          "y": 1020
+        },
+        {
+          "x": 1120,
+          "y": 1140
+        },
+        {
+          "x": 1220,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "6863",
+      "name": "Randolph Circulator",
+      "color": "#5A4C7F",
+      "points": [
+        {
+          "x": 900,
+          "y": 940
+        },
+        {
+          "x": 820,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "6861",
+      "name": "Bradford Area Circulator",
+      "color": "#6C6462",
+      "points": [
+        {
+          "x": 1120,
+          "y": 900
+        },
+        {
+          "x": 1120,
+          "y": 780
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "burlington",
+      "name": "Burlington Downtown",
+      "x": 300,
+      "y": 200,
+      "lines": ["1429", "1440"],
+      "label": {
+        "x": 272,
+        "y": 205,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shelburne",
+      "name": "Shelburne",
+      "x": 300,
+      "y": 320,
+      "lines": ["1429"],
+      "label": {
+        "x": 272,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hinesburg",
+      "name": "Hinesburg",
+      "x": 420,
+      "y": 320,
+      "lines": ["1440"],
+      "label": {
+        "x": 448,
+        "y": 325,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "starksboro",
+      "name": "Starksboro",
+      "x": 420,
+      "y": 440,
+      "lines": ["1440"],
+      "label": {
+        "x": 448,
+        "y": 445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bristol",
+      "name": "Bristol",
+      "x": 420,
+      "y": 580,
+      "lines": ["1440", "1438"],
+      "label": {
+        "x": 448,
+        "y": 585,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vergennes",
+      "name": "Vergennes",
+      "x": 300,
+      "y": 480,
+      "lines": ["1429", "1439"],
+      "label": {
+        "x": 272,
+        "y": 485,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "new-haven",
+      "name": "New Haven Park & Ride",
+      "x": 300,
+      "y": 580,
+      "lines": ["1429", "1438", "1439"],
+      "label": {
+        "x": 272,
+        "y": 585,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "middlebury",
+      "name": "Middlebury Academy St",
+      "x": 300,
+      "y": 700,
+      "lines": ["1429", "1440", "1438", "1439", "1430", "1435"],
+      "label": {
+        "x": 328,
+        "y": 705,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "centre-plaza",
+      "name": "Middlebury Centre Plaza",
+      "x": 180,
+      "y": 700,
+      "lines": ["1430"],
+      "label": {
+        "x": 152,
+        "y": 705,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "brandon",
+      "name": "Brandon",
+      "x": 300,
+      "y": 840,
+      "lines": ["1435"],
+      "label": {
+        "x": 272,
+        "y": 845,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pittsford",
+      "name": "Pittsford",
+      "x": 300,
+      "y": 920,
+      "lines": ["1435"],
+      "label": {
+        "x": 272,
+        "y": 925,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rutland",
+      "name": "Rutland Transit Center",
+      "x": 300,
+      "y": 1000,
+      "lines": ["1435"],
+      "label": {
+        "x": 300,
+        "y": 1042,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "waterbury",
+      "name": "Waterbury",
+      "x": 640,
+      "y": 240,
+      "lines": ["77828"],
+      "label": {
+        "x": 640,
+        "y": 208,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "montpelier",
+      "name": "Montpelier Transit Center",
+      "x": 820,
+      "y": 420,
+      "lines": ["77814", "77816", "77828", "77827", "77824"],
+      "label": {
+        "x": 798,
+        "y": 402,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "east-montpelier",
+      "name": "East Montpelier",
+      "x": 940,
+      "y": 420,
+      "lines": ["77827"],
+      "label": {
+        "x": 940,
+        "y": 388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "plainfield",
+      "name": "Plainfield",
+      "x": 1040,
+      "y": 420,
+      "lines": ["77827"],
+      "label": {
+        "x": 1040,
+        "y": 462,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marshfield",
+      "name": "Marshfield",
+      "x": 1140,
+      "y": 320,
+      "lines": ["77827"],
+      "label": {
+        "x": 1140,
+        "y": 288,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cvmc",
+      "name": "Central VT Medical Center",
+      "x": 900,
+      "y": 500,
+      "lines": ["77814", "77815"],
+      "label": {
+        "x": 928,
+        "y": 505,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "barre",
+      "name": "Barre",
+      "x": 1000,
+      "y": 600,
+      "lines": ["77814", "77815"],
+      "label": {
+        "x": 1028,
+        "y": 605,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "berlin-mall",
+      "name": "Berlin Mall",
+      "x": 900,
+      "y": 600,
+      "lines": ["77815", "77816", "77825"],
+      "label": {
+        "x": 900,
+        "y": 642,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "northfield",
+      "name": "Northfield",
+      "x": 820,
+      "y": 720,
+      "lines": ["77825", "77824"],
+      "label": {
+        "x": 848,
+        "y": 725,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "norwich-university",
+      "name": "Norwich University",
+      "x": 820,
+      "y": 800,
+      "lines": ["77824"],
+      "label": {
+        "x": 848,
+        "y": 805,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "waitsfield",
+      "name": "Waitsfield",
+      "x": 660,
+      "y": 640,
+      "lines": ["77823"],
+      "label": {
+        "x": 660,
+        "y": 608,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mt-ellen",
+      "name": "Mt. Ellen",
+      "x": 540,
+      "y": 640,
+      "lines": ["77823", "77822"],
+      "label": {
+        "x": 540,
+        "y": 608,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lincoln-peak",
+      "name": "Lincoln Peak",
+      "x": 540,
+      "y": 760,
+      "lines": ["77823", "77822", "77821", "77820"],
+      "label": {
+        "x": 568,
+        "y": 765,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sugarbush-village",
+      "name": "Sugarbush Village",
+      "x": 460,
+      "y": 760,
+      "lines": ["77821"],
+      "label": {
+        "x": 460,
+        "y": 802,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "german-flats",
+      "name": "German Flats",
+      "x": 540,
+      "y": 860,
+      "lines": ["77820"],
+      "label": {
+        "x": 540,
+        "y": 902,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "randolph",
+      "name": "Randolph",
+      "x": 900,
+      "y": 940,
+      "lines": ["1418", "6863"],
+      "label": {
+        "x": 928,
+        "y": 945,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gifford",
+      "name": "Gifford Medical Center",
+      "x": 820,
+      "y": 940,
+      "lines": ["6863"],
+      "label": {
+        "x": 792,
+        "y": 945,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bethel",
+      "name": "Bethel",
+      "x": 900,
+      "y": 1040,
+      "lines": ["1418"],
+      "label": {
+        "x": 872,
+        "y": 1045,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sharon",
+      "name": "Sharon",
+      "x": 1000,
+      "y": 1140,
+      "lines": ["1418"],
+      "label": {
+        "x": 1000,
+        "y": 1182,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "white-river",
+      "name": "White River Junction",
+      "x": 1120,
+      "y": 1140,
+      "lines": ["1418", "1421"],
+      "label": {
+        "x": 1120,
+        "y": 1108,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hanover",
+      "name": "Hanover / DHMC",
+      "x": 1220,
+      "y": 1140,
+      "lines": ["1418", "1421"],
+      "label": {
+        "x": 1220,
+        "y": 1182,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "thetford",
+      "name": "Thetford",
+      "x": 1120,
+      "y": 1020,
+      "lines": ["1421"],
+      "label": {
+        "x": 1148,
+        "y": 1025,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bradford",
+      "name": "Bradford",
+      "x": 1120,
+      "y": 900,
+      "lines": ["1421", "6861"],
+      "label": {
+        "x": 1148,
+        "y": 905,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wells-river",
+      "name": "Wells River",
+      "x": 1120,
+      "y": 780,
+      "lines": ["1421", "6861"],
+      "label": {
+        "x": 1148,
+        "y": 785,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "77814": ["montpelier", "cvmc", "barre"],
+    "77815": ["cvmc", "berlin-mall", "barre"],
+    "77816": ["montpelier", "berlin-mall"],
+    "77828": ["montpelier", "waterbury"],
+    "77827": ["montpelier", "east-montpelier", "plainfield", "marshfield"],
+    "77825": ["berlin-mall", "northfield"],
+    "77824": ["montpelier", "northfield", "norwich-university"],
+    "77823": ["waitsfield", "mt-ellen", "lincoln-peak"],
+    "77822": ["mt-ellen", "lincoln-peak"],
+    "77821": ["lincoln-peak", "sugarbush-village"],
+    "77820": ["lincoln-peak", "german-flats"],
+    "1429": ["burlington", "shelburne", "vergennes", "new-haven", "middlebury"],
+    "1440": ["burlington", "hinesburg", "starksboro", "bristol", "middlebury"],
+    "1438": ["middlebury", "new-haven", "bristol"],
+    "1439": ["middlebury", "new-haven", "vergennes"],
+    "1430": ["middlebury", "centre-plaza"],
+    "1435": ["middlebury", "brandon", "pittsford", "rutland"],
+    "1418": ["randolph", "bethel", "sharon", "white-river", "hanover"],
+    "1421": ["wells-river", "bradford", "thetford", "white-river", "hanover"],
+    "6863": ["randolph", "gifford"],
+    "6861": ["bradford", "wells-river"]
+  },
+  "stationAliases": {
+    "id:2502254": "burlington",
+    "id:771352": "shelburne",
+    "id:771351": "shelburne",
+    "id:771401": "hinesburg",
+    "id:771381": "starksboro",
+    "id:771306": "bristol",
+    "id:771383": "bristol",
+    "id:771380": "bristol",
+    "id:771400": "vergennes",
+    "id:771406": "vergennes",
+    "id:771370": "new-haven",
+    "id:2394625": "middlebury",
+    "id:771319": "centre-plaza",
+    "id:771300": "brandon",
+    "id:771299": "brandon",
+    "id:844539": "pittsford",
+    "id:844540": "pittsford",
+    "id:771349": "rutland",
+    "id:4261903": "waterbury",
+    "id:4261565": "montpelier",
+    "id:4260869": "east-montpelier",
+    "id:4260863": "plainfield",
+    "id:4260866": "marshfield",
+    "id:4260929": "cvmc",
+    "id:4260961": "cvmc",
+    "id:4260930": "barre",
+    "id:4260932": "barre",
+    "id:4260934": "berlin-mall",
+    "id:4260936": "berlin-mall",
+    "id:4261041": "northfield",
+    "id:4260856": "norwich-university",
+    "id:4261854": "waitsfield",
+    "id:4261855": "waitsfield",
+    "id:4260779": "mt-ellen",
+    "id:4260774": "lincoln-peak",
+    "id:4261064": "sugarbush-village",
+    "id:4261833": "german-flats",
+    "id:4261834": "german-flats",
+    "id:770766": "randolph",
+    "id:781613": "gifford",
+    "id:770767": "bethel",
+    "id:770771": "sharon",
+    "id:808140": "white-river",
+    "id:807632": "white-river",
+    "id:770760": "hanover",
+    "id:2383100": "hanover",
+    "id:770756": "thetford",
+    "id:770754": "bradford",
+    "id:849488": "wells-river",
+    "id:770748": "wells-river"
+  },
+  "badges": [
+    {
+      "line": "77814",
+      "num": "80",
+      "x": 960,
+      "y": 540,
+      "color": "#3D6C65",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77815",
+      "num": "81",
+      "x": 950,
+      "y": 630,
+      "color": "#7D2B8C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77816",
+      "num": "82",
+      "x": 840,
+      "y": 570,
+      "color": "#92C04E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77828",
+      "num": "83",
+      "x": 750,
+      "y": 310,
+      "color": "#5595D3",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77827",
+      "num": "84",
+      "x": 1110,
+      "y": 380,
+      "color": "#A72A35",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77825",
+      "num": "87",
+      "x": 880,
+      "y": 660,
+      "color": "#7468AA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "77824",
+      "num": "93",
+      "x": 790,
+      "y": 760,
+      "color": "#15A498",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77823",
+      "num": "120",
+      "x": 600,
+      "y": 600,
+      "color": "#F99D25",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77822",
+      "num": "122",
+      "x": 510,
+      "y": 700,
+      "color": "#34B3D5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "77821",
+      "num": "124",
+      "x": 500,
+      "y": 730,
+      "color": "#AC1E2E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77820",
+      "num": "125",
+      "x": 570,
+      "y": 810,
+      "color": "#6D4EA0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1429",
+      "num": "LINK",
+      "x": 270,
+      "y": 400,
+      "color": "#CA6C18",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1440",
+      "num": "116",
+      "x": 450,
+      "y": 510,
+      "color": "#8A5845",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1438",
+      "num": "B",
+      "x": 360,
+      "y": 550,
+      "color": "#E44223",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1439",
+      "num": "V",
+      "x": 330,
+      "y": 530,
+      "color": "#00A6BA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1430",
+      "num": "H",
+      "x": 240,
+      "y": 730,
+      "color": "#951B82",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1435",
+      "num": "RC",
+      "x": 330,
+      "y": 880,
+      "color": "#EC008C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1418",
+      "num": "89",
+      "x": 920,
+      "y": 1100,
+      "color": "#E12727",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1421",
+      "num": "River",
+      "x": 1150,
+      "y": 1080,
+      "color": "#00A7BA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6863",
+      "num": "Rand",
+      "x": 860,
+      "y": 910,
+      "color": "#5A4C7F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6861",
+      "num": "Brad",
+      "x": 1090,
+      "y": 840,
+      "color": "#6C6462",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1350,
+      "minY": 0,
+      "maxY": 1250
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -73.2513,
+    "refLonEast": -72.0453,
+    "refXWest": 300,
+    "refXEast": 1120,
+    "refLatNorth": 44.4798,
+    "refLatSouth": 43.6072,
+    "refYNorth": 200,
+    "refYSouth": 1000
+  },
+  "stationIndex": [
+    {
+      "id": "barre",
+      "schematicId": "barre",
+      "name": "Barre",
+      "lat": 44.1926569510038,
+      "lon": -72.5004056841083,
+      "lines": ["77814", "77815"],
+      "platformIds": ["4260930", "4260932"],
+      "departureRouteIds": ["77814", "77815"]
+    },
+    {
+      "id": "berlin-mall",
+      "schematicId": "berlin-mall",
+      "name": "Berlin Mall",
+      "lat": 44.21143,
+      "lon": -72.57295,
+      "lines": ["77815", "77816", "77825"],
+      "platformIds": ["4260934", "4260936", "806518"],
+      "departureRouteIds": ["77815", "77816"]
+    },
+    {
+      "id": "770767",
+      "schematicId": "bethel",
+      "name": "Bethel",
+      "lat": 43.831461,
+      "lon": -72.635853,
+      "lines": ["1418"],
+      "platformIds": ["770767"],
+      "departureRouteIds": ["1418"]
+    },
+    {
+      "id": "770754",
+      "schematicId": "bradford",
+      "name": "Bradford",
+      "lat": 43.984494,
+      "lon": -72.127909,
+      "lines": ["1421", "6861"],
+      "platformIds": ["770754"],
+      "departureRouteIds": ["1421", "6861"]
+    },
+    {
+      "id": "brandon",
+      "schematicId": "brandon",
+      "name": "Brandon",
+      "lat": 43.799869,
+      "lon": -73.092825,
+      "lines": ["1435"],
+      "platformIds": ["771299", "771300"],
+      "departureRouteIds": ["1435"]
+    },
+    {
+      "id": "bristol",
+      "schematicId": "bristol",
+      "name": "Bristol",
+      "lat": 44.134076,
+      "lon": -73.079881,
+      "lines": ["1438", "1440"],
+      "platformIds": ["771306", "771380", "771383"],
+      "departureRouteIds": ["1438", "1440"]
+    },
+    {
+      "id": "2502254",
+      "schematicId": "burlington",
+      "name": "Burlington Downtown",
+      "lat": 44.47979900316122,
+      "lon": -73.21423560023977,
+      "lines": ["1429", "1440"],
+      "platformIds": ["2502254"],
+      "departureRouteIds": ["1429", "1440"]
+    },
+    {
+      "id": "cvmc",
+      "schematicId": "cvmc",
+      "name": "Central VT Medical Center",
+      "lat": 44.2208131553775,
+      "lon": -72.561253,
+      "lines": ["77814", "77815"],
+      "platformIds": ["4260929", "4260961"],
+      "departureRouteIds": ["77814", "77815", "77816"]
+    },
+    {
+      "id": "4260869",
+      "schematicId": "east-montpelier",
+      "name": "East Montpelier",
+      "lat": 44.27202,
+      "lon": -72.48562,
+      "lines": ["77827"],
+      "platformIds": ["4260869"],
+      "departureRouteIds": ["77827"]
+    },
+    {
+      "id": "german-flats",
+      "schematicId": "german-flats",
+      "name": "German Flats",
+      "lat": 44.145360441,
+      "lon": -72.880030072,
+      "lines": ["77820"],
+      "platformIds": ["4261833", "4261834"],
+      "departureRouteIds": ["77819", "77820", "77822", "77823"]
+    },
+    {
+      "id": "781613",
+      "schematicId": "gifford",
+      "name": "Gifford Medical Center",
+      "lat": 43.917125280004,
+      "lon": -72.665198967693,
+      "lines": ["6863"],
+      "platformIds": ["781613"],
+      "departureRouteIds": ["6863"]
+    },
+    {
+      "id": "hanover",
+      "schematicId": "hanover",
+      "name": "Hanover / DHMC",
+      "lat": 43.7041890525056,
+      "lon": -72.2885716269791,
+      "lines": ["1418", "1421"],
+      "platformIds": ["2383100", "770760"],
+      "departureRouteIds": ["1418", "1421"]
+    },
+    {
+      "id": "771401",
+      "schematicId": "hinesburg",
+      "name": "Hinesburg",
+      "lat": 44.329087294329874,
+      "lon": -73.11216862236785,
+      "lines": ["1440"],
+      "platformIds": ["771401"],
+      "departureRouteIds": ["1440"]
+    },
+    {
+      "id": "4260774",
+      "schematicId": "lincoln-peak",
+      "name": "Lincoln Peak",
+      "lat": 44.1361,
+      "lon": -72.8939,
+      "lines": ["77820", "77821", "77822", "77823"],
+      "platformIds": ["4260774"],
+      "departureRouteIds": ["77819", "77820", "77821", "77822", "77823"]
+    },
+    {
+      "id": "4260866",
+      "schematicId": "marshfield",
+      "name": "Marshfield",
+      "lat": 44.349577,
+      "lon": -72.354046,
+      "lines": ["77827"],
+      "platformIds": ["4260866"],
+      "departureRouteIds": ["77827"]
+    },
+    {
+      "id": "2394625",
+      "schematicId": "middlebury",
+      "name": "Middlebury Academy St",
+      "lat": 44.010760029658,
+      "lon": -73.171569753141,
+      "lines": ["1429", "1430", "1435", "1438", "1439", "1440"],
+      "platformIds": ["2394625"],
+      "departureRouteIds": [
+        "1429",
+        "1430",
+        "1431",
+        "1432",
+        "1433",
+        "1434",
+        "1435",
+        "1437",
+        "1438",
+        "1439",
+        "1440"
+      ]
+    },
+    {
+      "id": "771319",
+      "schematicId": "centre-plaza",
+      "name": "Middlebury Centre Plaza",
+      "lat": 44.001517,
+      "lon": -73.155389,
+      "lines": ["1430"],
+      "platformIds": ["771319"],
+      "departureRouteIds": ["1430"]
+    },
+    {
+      "id": "montpelier",
+      "schematicId": "montpelier",
+      "name": "Montpelier Transit Center",
+      "lat": 44.2600159183554,
+      "lon": -72.5796957353113,
+      "lines": ["77814", "77816", "77824", "77827", "77828"],
+      "platformIds": ["2576326", "4261565"],
+      "departureRouteIds": ["77814", "77816", "77824", "77827", "77828"]
+    },
+    {
+      "id": "4260779",
+      "schematicId": "mt-ellen",
+      "name": "Mt. Ellen",
+      "lat": 44.17763,
+      "lon": -72.9012,
+      "lines": ["77822", "77823"],
+      "platformIds": ["4260779"],
+      "departureRouteIds": ["77819", "77822", "77823"]
+    },
+    {
+      "id": "771370",
+      "schematicId": "new-haven",
+      "name": "New Haven Park & Ride",
+      "lat": 44.126036,
+      "lon": -73.153116,
+      "lines": ["1429", "1438", "1439"],
+      "platformIds": ["771370"],
+      "departureRouteIds": ["1438", "1439"]
+    },
+    {
+      "id": "4261041",
+      "schematicId": "northfield",
+      "name": "Northfield",
+      "lat": 44.1489138387687,
+      "lon": -72.6571311578197,
+      "lines": ["77824", "77825"],
+      "platformIds": ["4261041"],
+      "departureRouteIds": ["77824", "77825"]
+    },
+    {
+      "id": "4260856",
+      "schematicId": "norwich-university",
+      "name": "Norwich University",
+      "lat": 44.13574507218378,
+      "lon": -72.65981225139778,
+      "lines": ["77824"],
+      "platformIds": ["4260856"],
+      "departureRouteIds": ["77824", "77825"]
+    },
+    {
+      "id": "pittsford",
+      "schematicId": "pittsford",
+      "name": "Pittsford",
+      "lat": 43.70615124150865,
+      "lon": -73.02738276553725,
+      "lines": ["1435"],
+      "platformIds": ["844539", "844540"],
+      "departureRouteIds": ["1435"]
+    },
+    {
+      "id": "4260863",
+      "schematicId": "plainfield",
+      "name": "Plainfield",
+      "lat": 44.27787204761316,
+      "lon": -72.42071059435983,
+      "lines": ["77827"],
+      "platformIds": ["4260863"],
+      "departureRouteIds": ["77827"]
+    },
+    {
+      "id": "770766",
+      "schematicId": "randolph",
+      "name": "Randolph",
+      "lat": 43.922401,
+      "lon": -72.665532,
+      "lines": ["1418", "6863"],
+      "platformIds": ["770766"],
+      "departureRouteIds": ["1418", "1422", "6863"]
+    },
+    {
+      "id": "771349",
+      "schematicId": "rutland",
+      "name": "Rutland Transit Center",
+      "lat": 43.607222,
+      "lon": -72.979444,
+      "lines": ["1435"],
+      "platformIds": ["771349"],
+      "departureRouteIds": ["1435"]
+    },
+    {
+      "id": "770771",
+      "schematicId": "sharon",
+      "name": "Sharon",
+      "lat": 43.78538,
+      "lon": -72.453189,
+      "lines": ["1418"],
+      "platformIds": ["770771"],
+      "departureRouteIds": ["1418", "1422"]
+    },
+    {
+      "id": "shelburne",
+      "schematicId": "shelburne",
+      "name": "Shelburne",
+      "lat": 44.380764,
+      "lon": -73.227606,
+      "lines": ["1429"],
+      "platformIds": ["771351", "771352"],
+      "departureRouteIds": ["1429"]
+    },
+    {
+      "id": "771381",
+      "schematicId": "starksboro",
+      "name": "Starksboro",
+      "lat": 44.225681,
+      "lon": -73.057875,
+      "lines": ["1440"],
+      "platformIds": ["771381"],
+      "departureRouteIds": ["1440"]
+    },
+    {
+      "id": "4261064",
+      "schematicId": "sugarbush-village",
+      "name": "Sugarbush Village",
+      "lat": 44.138702,
+      "lon": -72.893529,
+      "lines": ["77821"],
+      "platformIds": ["4261064"],
+      "departureRouteIds": ["77821"]
+    },
+    {
+      "id": "770756",
+      "schematicId": "thetford",
+      "name": "Thetford",
+      "lat": 43.811542,
+      "lon": -72.213149,
+      "lines": ["1421"],
+      "platformIds": ["770756"],
+      "departureRouteIds": ["1421"]
+    },
+    {
+      "id": "vergennes",
+      "schematicId": "vergennes",
+      "name": "Vergennes",
+      "lat": 44.168243,
+      "lon": -73.251348,
+      "lines": ["1429", "1439"],
+      "platformIds": ["771400", "771406"],
+      "departureRouteIds": ["1429", "1439"]
+    },
+    {
+      "id": "waitsfield",
+      "schematicId": "waitsfield",
+      "name": "Waitsfield",
+      "lat": 44.184592492309754,
+      "lon": -72.83613604377744,
+      "lines": ["77823"],
+      "platformIds": ["4261854", "4261855"],
+      "departureRouteIds": ["77823"]
+    },
+    {
+      "id": "4261903",
+      "schematicId": "waterbury",
+      "name": "Waterbury",
+      "lat": 44.331774,
+      "lon": -72.754829,
+      "lines": ["77828"],
+      "platformIds": ["4261903"],
+      "departureRouteIds": ["77828"]
+    },
+    {
+      "id": "wells-river",
+      "schematicId": "wells-river",
+      "name": "Wells River",
+      "lat": 44.152301,
+      "lon": -72.047568,
+      "lines": ["1421", "6861"],
+      "platformIds": ["770748", "849488"],
+      "departureRouteIds": ["1421", "6861"]
+    },
+    {
+      "id": "white-river",
+      "schematicId": "white-river",
+      "name": "White River Junction",
+      "lat": 43.652873,
+      "lon": -72.315247,
+      "lines": ["1418", "1421"],
+      "platformIds": ["807632", "808140"],
+      "departureRouteIds": ["1418", "1421"]
+    }
+  ]
+}
