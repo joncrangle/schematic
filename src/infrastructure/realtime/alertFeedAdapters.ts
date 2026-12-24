@@ -911,6 +911,7 @@ const rssAdapter = (
             routeCategoryPrefix: source.type === "rss" ? source.routeCategoryPrefix : undefined,
             routeIdsFromTitle: source.type === "rss" ? source.routeIdsFromTitle : undefined,
             descriptionField: source.type === "rss" ? source.descriptionField : undefined,
+            titleFromDescription: source.type === "rss" ? source.titleFromDescription : undefined,
             incidentIdentityPattern:
               source.type === "rss" ? source.incidentIdentityPattern : undefined,
             incidentIdentityNamespace: source.type === "rss" ? source.languageGroup : undefined,
