@@ -1886,6 +1886,17 @@
       },
       "tripBuckets": 1
     },
+    "hoboken-hop": {
+      "sourceHash": "c7afe611d549019d02b9e8b87c5499e3fd027ea643dfa454b78b1d187b1c1cab",
+      "generation": "845f91da5ab72e62a39cdaa434f50ed8447c5b6a4b31576e823cdb3cf18b7d8b",
+      "trips": {
+        "0": {
+          "hash": "94561cb215cf255b5e201891775f5695d9dbb2e8bd1fe75c3331a20cc13a5061",
+          "bytes": 923
+        }
+      },
+      "tripBuckets": 1
+    },
     "hrt": {
       "sourceHash": "429924c2584cbbc1e0b5690ec72ee302bff9c3bdcf3a19935a491d9a26768c9a",
       "generation": "5059566ce8793e994012519bd64ef8c783a771392086e000ab67722b6b78b48f",
