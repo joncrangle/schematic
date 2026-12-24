@@ -18,7 +18,11 @@ import { fetchOpenTripPlannerArrivals } from "./opentripplanner/opentripplannerS
 import { fetchSwiftlyArrivals } from "./swiftly/swiftlySource";
 import { fetchNextBusStationArrivals } from "./nextBusRealtimeSource";
 import { feedMatchesScope } from "./feedScope";
-import { EmptyTripFeedError, prepareScheduledPredictions } from "./scheduledPredictions";
+import {
+  DELAYED_CALL_MAX_AGE_MS,
+  EmptyTripFeedError,
+  prepareScheduledPredictions,
+} from "./scheduledPredictions";
 import { joinsStops, withPublishedRouteIds } from "./tripSequenceStopJoin";
 import { selectSeededTrips } from "./seededTripScope";
 import {
@@ -2260,6 +2264,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       {
         readonly time: number;
         readonly isTimetabled?: boolean;
+        readonly isDelayed?: boolean;
         readonly routeNumber: string | undefined;
         /** The timetable says the trip ends here, so any listed row for the line outranks it. */
         readonly endsByTimetable?: true;
@@ -2280,9 +2285,10 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     const listedTripTimes = new Map<string, number[]>();
     const isStillDue = (prediction: ArrivalPrediction, readAt: number) =>
       prediction.scheduleRelationship !== "SKIPPED" &&
-      (prediction.isDelayed === true ||
-        prediction.predictedTime > readAt ||
-        awaitsDeparture(prediction, station, readAt));
+      // A delayed call's time is when it was read, so a kept one ages out.
+      (prediction.isDelayed
+        ? readAt - prediction.predictedTime <= DELAYED_CALL_MAX_AGE_MS
+        : prediction.predictedTime > readAt || awaitsDeparture(prediction, station, readAt));
     const rows = stopKeys
       .flatMap((stopKey) => arrivalsByStop.get(stopKey) ?? [])
       .sort((first, second) => first.predictedTime - second.predictedTime);
@@ -2325,6 +2331,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           times.push({
             time: prediction.predictedTime,
             isTimetabled: prediction.isTimetabled,
+            isDelayed: prediction.isDelayed,
             routeNumber: routeNumber(prediction.routeId),
             endsByTimetable: true,
           });
@@ -2399,6 +2406,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         times.push({
           time: prediction.predictedTime,
           isTimetabled: prediction.isTimetabled,
+          isDelayed: prediction.isDelayed,
           routeNumber: routeNumber(prediction.routeId),
         });
         turnaroundArrivals.set(routeKey, times);
@@ -2531,7 +2539,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       if (!hasDepartures) {
         const routeKey = lineId ?? id;
         const times = turnaroundArrivals.get(routeKey);
-        for (const { time, isTimetabled, routeNumber: number, endsByTimetable } of times ?? []) {
+        for (const turnaround of times ?? []) {
+          const { time, isTimetabled, routeNumber: number, endsByTimetable } = turnaround;
           if (endsByTimetable && listed.length > 0) continue;
           const key = JSON.stringify([
             id,
@@ -2556,8 +2565,12 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             directionInferred: false,
             headsignPreferred: false,
           };
-          group.times.push(time);
-          if (!isTimetabled) group.trackedTimes.add(time);
+          // A delayed arrival has no time to hand to the departure.
+          if (turnaround.isDelayed) group.hasDelayed = true;
+          else {
+            group.times.push(time);
+            if (!isTimetabled) group.trackedTimes.add(time);
+          }
           grouped.set(key, group);
         }
       }

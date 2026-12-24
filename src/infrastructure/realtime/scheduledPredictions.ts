@@ -338,6 +338,8 @@ export function placeholderOriginPrediction(
     ...statedZeroOrigin(origin, options),
   };
 }
+/** How long a kept read may still call a vehicle delayed. */
+export const DELAYED_CALL_MAX_AGE_MS = 5 * 60_000;
 /**
  * A call the operator lists as delayed, with no time to give. It carries when the feed was read,
  * a millisecond apart along the trip, so it sorts and expires without passing for a prediction.
