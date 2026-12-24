@@ -200,6 +200,8 @@ pub struct NoticeBlocks {
     pub body: Option<String>,
     #[serde(default)]
     pub empty_texts: Vec<String>,
+    /// An element the page always has, for a site that removes the block when there is no notice.
+    pub page_marker: Option<String>,
     pub routes: Option<String>,
     #[serde(default)]
     pub title_routes: bool,
@@ -223,6 +225,7 @@ impl NoticeBlocks {
             Some(&self.block),
             self.title.as_ref(),
             self.body.as_ref(),
+            self.page_marker.as_ref(),
             self.routes.as_ref(),
             self.posted.as_ref(),
         ]
@@ -908,6 +911,11 @@ pub fn decode(
         ),
         None => None,
     };
+    // A block that is there but can't be read is never a quiet page.
+    let is_without_block = blocks.page_marker.as_ref().is_some_and(|marker| {
+        matching(document.root_element(), &blocks.block).is_empty()
+            && !matching(document.root_element(), marker).is_empty()
+    });
     let mut selector = blocks.block.clone();
     if let Some(heading) = &blocks.dated_lines {
         let lines = dated_lines(&document, &blocks.block, heading)
@@ -1167,6 +1175,7 @@ pub fn decode(
     }
     if alerts.is_empty()
         && blocks.dated_lines.is_none()
+        && !is_without_block
         && find(document.root_element(), says_empty).is_empty()
     {
         return Err(invalid("No notice blocks; recovery is unconfirmed"));
