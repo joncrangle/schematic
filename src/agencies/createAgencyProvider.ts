@@ -124,7 +124,12 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
         feed.kind !== "swiftly" &&
         feed.kind !== "fleet_integrations",
     ),
-    ...(alerts ?? []),
+    ...(alerts ?? []).map((source) =>
+      // A slow outage list must not hold back the service alerts on its host.
+      source.type === "json" && source.parser === "equipment-outages"
+        ? { ...source, timeoutHoldsHost: false }
+        : source,
+    ),
   ];
   const pollingFetch = (
     ctx: { readonly now?: () => number; readonly devProxyOrigin?: string },

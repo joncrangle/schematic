@@ -5,6 +5,7 @@ import {
   normalizeIncidentMessages,
   normalizeComponentNotices,
 } from "./incidentMessageBoards";
+import { normalizeEquipmentOutages } from "./equipmentOutages";
 import { normalizeFlaggedServiceAlerts } from "./flaggedServiceAlerts";
 import { normalizeGtfsAlertList } from "./gtfsAlertList";
 import { normalizeHubupAlerts } from "./hubup/hubupAlerts";
@@ -22,7 +23,7 @@ import { normalizeScoredServiceAlerts } from "./scoredServiceAlerts";
 import { normalizeServiceMessageList } from "./serviceMessageList";
 import { normalizeOpenTripPlannerAlerts } from "./openTripPlannerAlerts";
 import * as Schema from "effect/Schema";
-import type { JsonAlertParser } from "~/agencies/types";
+import type { EquipmentList, JsonAlertParser } from "~/agencies/types";
 
 const Token = Schema.Union([Schema.String, Schema.Number]);
 const Broadcast = Schema.Array(
@@ -127,6 +128,7 @@ export function normalizeVendorJsonAlerts(
   payload: unknown,
   parser: JsonAlertParser,
   stopNames?: Readonly<Record<string, readonly string[]>>,
+  equipmentList?: EquipmentList,
 ): {
   alerts: unknown;
   partial: boolean;
@@ -216,6 +218,7 @@ export function normalizeVendorJsonAlerts(
   if (parser === "rendered-advisory-board") return normalizeRenderedAdvisoryBoard(payload);
   if (parser === "hubup-service-alerts") return normalizeHubupAlerts(payload);
   if (parser === "gtfs-alert-list") return normalizeGtfsAlertList(payload);
+  if (parser === "equipment-outages") return normalizeEquipmentOutages(payload, equipmentList);
   if (parser === "flagged-service-alerts") return normalizeFlaggedServiceAlerts(payload);
   if (parser === "simplify-transit-alerts") return normalizeSimplifyTransitAlerts(payload);
   if (parser === "tripshot-rider-notices") return normalizeTripshotRiderNotices(payload);

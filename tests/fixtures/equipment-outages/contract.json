@@ -1,0 +1,529 @@
+{
+  "lists": {
+    "units": {
+      "items": "Data.Units",
+      "id": "Unit",
+      "type": "Kind",
+      "station": "Code",
+      "stationName": "Name",
+      "stationIdPrefix": "ST_",
+      "stationIds": {
+        "B2": "ST_B1_B2"
+      },
+      "location": "Where",
+      "reason": "Why",
+      "since": "Since",
+      "returns": "Back"
+    },
+    "city": {
+      "id": "id",
+      "outWhen": "out",
+      "station": "stops",
+      "stationName": "name",
+      "location": "label",
+      "details": "message",
+      "share": {
+        "prefix": "90",
+        "keep": "others"
+      }
+    },
+    "rail": {
+      "id": "id",
+      "outWhen": "out",
+      "station": "stops",
+      "stationName": "name",
+      "location": "label",
+      "details": "message",
+      "share": {
+        "prefix": "90",
+        "keep": "matching"
+      }
+    }
+  },
+  "valid": [
+    {
+      "name": "an elevator and an escalator that share a number, and a platform of a station with two codes",
+      "list": "units",
+      "payload": {
+        "Data": {
+          "Units": [
+            {
+              "Unit": "A1X01",
+              "Kind": "ELEVATOR",
+              "Code": "A1",
+              "Name": "Elm",
+              "Where": "Elevator between street and mezzanine",
+              "Why": "Modernization",
+              "Since": "2026-11-02T06:15:00",
+              "Back": "2027-01-06T23:59:59"
+            },
+            {
+              "Unit": "A1X01",
+              "Kind": "ESCALATOR",
+              "Code": "A1",
+              "Name": "Elm",
+              "Where": "Escalator between mezzanine and platform to Harbor",
+              "Why": "Other",
+              "Since": "soon",
+              "Back": null
+            },
+            {
+              "Unit": "B2X02",
+              "Kind": "ELEVATOR",
+              "Code": "B2",
+              "Name": "Harbor, West Entrance",
+              "Where": "Garage",
+              "Why": "Repair.",
+              "Since": null,
+              "Back": "2027-13-06T00:00:00"
+            },
+            {
+              "Unit": "B2X02",
+              "Kind": "ELEVATOR",
+              "Code": "B2",
+              "Name": null,
+              "Where": null,
+              "Why": null,
+              "Since": null,
+              "Back": null
+            },
+            {
+              "Unit": null,
+              "Kind": "Moving Walk",
+              "Code": null,
+              "Name": "Elm",
+              "Where": "Tunnel",
+              "Why": null,
+              "Since": null,
+              "Back": null
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "equipment-outages:elevator:A1X01",
+            "title": "Elm: Elevator out of service",
+            "description": "Elevator between street and mezzanine. Reason: Modernization. Estimated return to service: January 6, 2027.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "ST_A1"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "A1X01",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "Elm",
+                "rawText": "Elm: Elevator out of service. Elevator between street and mezzanine. Reason: Modernization. Estimated return to service: January 6, 2027."
+              }
+            ],
+            "start_time": "2026-11-02T06:15:00Z"
+          },
+          {
+            "id": "equipment-outages:escalator:A1X01",
+            "title": "Elm: Escalator out of service",
+            "description": "Escalator between mezzanine and platform to Harbor.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "ST_A1"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "A1X01",
+                "type": "escalator",
+                "equipment": "Escalator",
+                "location": "Elm",
+                "rawText": "Elm: Escalator out of service. Escalator between mezzanine and platform to Harbor."
+              }
+            ]
+          },
+          {
+            "id": "equipment-outages:elevator:B2X02",
+            "title": "Harbor, West Entrance: Elevator out of service",
+            "description": "Elevator: Garage. Reason: Repair.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "ST_B1_B2"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "B2X02",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "Harbor, West Entrance",
+                "rawText": "Harbor, West Entrance: Elevator out of service. Elevator: Garage. Reason: Repair."
+              }
+            ]
+          },
+          {
+            "id": "equipment-outages:elevator:B2X02:2",
+            "title": "Elevator out of service",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "ST_B1_B2"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "B2X02",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "",
+                "rawText": "Elevator out of service"
+              }
+            ]
+          },
+          {
+            "title": "Elm: Moving Walk out of service",
+            "description": "Moving Walk: Tunnel.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [],
+            "equipmentOutages": [
+              {
+                "id": "Moving Walk",
+                "type": "other",
+                "equipment": "Moving Walk",
+                "location": "Elm",
+                "rawText": "Elm: Moving Walk out of service. Moving Walk: Tunnel."
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "one bad record beside a good one",
+      "list": "units",
+      "payload": {
+        "Data": {
+          "Units": [
+            null,
+            {
+              "Unit": "C1",
+              "Kind": null,
+              "Code": "A1"
+            },
+            {
+              "Unit": "C2",
+              "Kind": "ELEVATOR"
+            },
+            {
+              "Unit": "C3",
+              "Kind": "ELEVATOR",
+              "Code": "A1"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "equipment-outages:elevator:C3",
+            "title": "Elevator out of service",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "ST_A1"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "C3",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "",
+                "rawText": "Elevator out of service"
+              }
+            ]
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "a shared list's units outside the prefix, with a way round",
+      "list": "city",
+      "payload": [
+        {
+          "id": 10,
+          "out": true,
+          "stops": ["90001", "90002"],
+          "name": "Mill Rail",
+          "label": "Inbound Elevator",
+          "message": null
+        },
+        {
+          "id": 11,
+          "out": true,
+          "stops": ["201", "202"],
+          "name": "Mill",
+          "label": "Street Level",
+          "message": "<ul><li>No access to Line 1 &amp; Line 2.</li><li>Use the Oak Street elevator, or shuttle bus 9.</li></ul>"
+        },
+        {
+          "id": 12,
+          "out": true,
+          "stops": ["90003", "203"],
+          "name": "Harbor",
+          "label": "Mezzanine Elevator",
+          "message": ""
+        },
+        {
+          "id": 13,
+          "out": true,
+          "stops": [],
+          "name": "Summit",
+          "label": "Elevator",
+          "message": ""
+        },
+        {
+          "id": 14,
+          "out": false,
+          "stops": ["204"],
+          "name": "Park",
+          "label": "Elevator",
+          "message": ""
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "equipment-outages:elevator:11",
+            "title": "Mill: Elevator out of service",
+            "description": "Elevator: Street Level. No access to Line 1 & Line 2. Use the Oak Street elevator, or shuttle bus 9.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "201"
+              },
+              {
+                "stopId": "202"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "11",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "Mill",
+                "rawText": "Mill: Elevator out of service. Elevator: Street Level. No access to Line 1 & Line 2. Use the Oak Street elevator, or shuttle bus 9."
+              }
+            ]
+          },
+          {
+            "id": "equipment-outages:elevator:12",
+            "title": "Harbor: Elevator out of service",
+            "description": "Mezzanine Elevator.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "90003"
+              },
+              {
+                "stopId": "203"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "12",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "Harbor",
+                "rawText": "Harbor: Elevator out of service. Mezzanine Elevator."
+              }
+            ]
+          },
+          {
+            "id": "equipment-outages:elevator:13",
+            "title": "Summit: Elevator out of service",
+            "description": "Elevator.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [],
+            "equipmentOutages": [
+              {
+                "id": "13",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "Summit",
+                "rawText": "Summit: Elevator out of service. Elevator."
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a shared list's units with the prefix",
+      "list": "rail",
+      "payload": [
+        {
+          "id": 10,
+          "out": true,
+          "stops": ["90001", "90002"],
+          "name": "Mill Rail",
+          "label": "Inbound Elevator",
+          "message": null
+        },
+        {
+          "id": 11,
+          "out": true,
+          "stops": ["201", "202"],
+          "name": "Mill",
+          "label": "Street Level",
+          "message": "<ul><li>No access to Line 1 &amp; Line 2.</li><li>Use the Oak Street elevator, or shuttle bus 9.</li></ul>"
+        },
+        {
+          "id": 12,
+          "out": true,
+          "stops": ["90003", "203"],
+          "name": "Harbor",
+          "label": "Mezzanine Elevator",
+          "message": ""
+        },
+        {
+          "id": 13,
+          "out": true,
+          "stops": [],
+          "name": "Summit",
+          "label": "Elevator",
+          "message": ""
+        },
+        {
+          "id": 14,
+          "out": false,
+          "stops": ["204"],
+          "name": "Park",
+          "label": "Elevator",
+          "message": ""
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "equipment-outages:elevator:10",
+            "title": "Mill Rail: Elevator out of service",
+            "description": "Inbound Elevator.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "90001"
+              },
+              {
+                "stopId": "90002"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "10",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "Mill Rail",
+                "rawText": "Mill Rail: Elevator out of service. Inbound Elevator."
+              }
+            ]
+          },
+          {
+            "id": "equipment-outages:elevator:12",
+            "title": "Harbor: Elevator out of service",
+            "description": "Mezzanine Elevator.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "90003"
+              },
+              {
+                "stopId": "203"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "12",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "Harbor",
+                "rawText": "Harbor: Elevator out of service. Mezzanine Elevator."
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a list of working units as none out",
+      "list": "city",
+      "payload": [
+        {
+          "id": 14,
+          "out": false,
+          "stops": ["204"],
+          "name": "Park",
+          "label": "Elevator",
+          "message": ""
+        }
+      ],
+      "expected": {
+        "alerts": [],
+        "partial": false
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "an empty list",
+      "list": "units",
+      "payload": {
+        "Data": {
+          "Units": []
+        }
+      }
+    },
+    {
+      "name": "an empty list of every unit",
+      "list": "city",
+      "payload": []
+    },
+    {
+      "name": "an error answer",
+      "list": "units",
+      "payload": {
+        "statusCode": 429,
+        "message": "Rate limit"
+      }
+    },
+    {
+      "name": "a list whose units don't say whether they work",
+      "list": "city",
+      "payload": [
+        {
+          "id": 1,
+          "name": "Mill",
+          "label": "Elevator",
+          "stops": ["201"]
+        }
+      ]
+    }
+  ]
+}

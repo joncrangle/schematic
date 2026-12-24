@@ -78,7 +78,8 @@ On a `gtfs-rt` source, list every route the feed covers. Each notice keeps the
 listed routes it selects and pushes to those alone. One that selects no route
 keeps its whole reach, so a network-wide suspension pushes to every line. One
 that selects only unlisted routes shows without pushing, so add a new route here.
-Metrorail reads its feed this way, because the feed leaves out lift outages.
+Metrorail reads its feed this way, because the feed leaves out lift outages, which
+[another list](#equipment-outages) gives.
 
 A parser can also mark one response partial, when it could not read all the
 source publishes. Unlike declared partial coverage, what it did read still
@@ -2325,6 +2326,54 @@ as `suspended` reads as the whole network shut.
 A record without text is skipped. A selector without an ID is dropped, and a period that can't be
 read is left open. Each marks the read partial, as does an empty list. An answer without the list,
 or with no readable record, fails.
+
+## Equipment outages
+
+The `equipment-outages` JSON parser reads an operator's list of elevators and escalators.
+`equipmentList` names the field that holds each fact, as a name or a dotted path:
+
+- `items`: the list, when it isn't the whole response.
+- `id`, `location`: the unit, and which one it is at the station.
+- `type`: `ELEVATOR` or `ESCALATOR`. Leave it out when every unit is an elevator.
+- `outWhen`: true on a unit out of service, for a list that also holds the working ones.
+- `station`, `stationName`: the station's code or list of stop IDs, and its name.
+  `stationIdPrefix` turns a code into our station ID, and `stationIds` gives the ID where that
+  doesn't, such as a station with a code for each level.
+- `details`: what the outage cuts off and any way round, such as another elevator or a shuttle.
+- `reason`, `since`, `returns`: the cause, the start, and the estimated return. Times are local, so
+  set `timestampMode: "agency-local-wall-clock"`. An estimate shows as words and ends nothing.
+- `share`: for a list two agencies split. `{ "prefix": "90", "keep": "matching" }` shows the units
+  with a stop ID starting `90`, and `keep: "others"` shows the rest, including units without a stop.
+
+```json
+{
+  "type": "json",
+  "parser": "equipment-outages",
+  "url": "https://example.com/api/elevators",
+  "coverage": "partial",
+  "partialOnFailure": true,
+  "pollIntervalSeconds": 900,
+  "equipmentList": {
+    "id": "id",
+    "outWhen": "is_out",
+    "station": "stops",
+    "stationName": "station",
+    "location": "name",
+    "details": "message"
+  }
+}
+```
+
+An outage is always a normal-severity accessibility notice at its station. Its type and station come
+from the list, never from its wording, and interpretation rules don't apply. A station missing from
+the station index shows by name and logs a warning. An escalator never marks a station as having an
+elevator out.
+
+`coverage: "partial"` and `partialOnFailure` are required. Only rider reads request the list, never
+push evaluation. An empty list, one without readable units, or any failed read keeps the last good
+list for up to a day, marked as possibly out of date. Only a list with `outWhen` can say that nothing
+is out. A bad record is skipped and marks the read partial. While a read fails, each snapshot refresh
+asks again, so the poll interval bounds requests only while the list reads.
 
 ## TripShot rider notices
 
