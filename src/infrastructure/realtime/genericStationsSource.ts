@@ -1335,13 +1335,14 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     feed: Extract<RealtimeFeedConfig, { kind: "station_departures" }>,
     station: SchematicStationIndexEntry,
   ): readonly string[] => {
-    const { departurePlatformIds, skippedStopIds } = feed;
-    const stopIds = station.platformIds.filter((id) => !skippedStopIds?.includes(id));
-    if (!departurePlatformIds) return stopIds;
-    const listed = stopIds.filter((id) => departurePlatformIds.includes(id));
-    if (listed.length > 0 || feed.addsToTripFeed) return listed;
-    // The end of a line with no listed platform had its platform renumbered, so ask everywhere.
-    return feed.lineIds?.some((id) => lineEndingAt(station, id, opts.lineSequences)) ? stopIds : [];
+    const wanted = feed.departurePlatformIds
+      ? station.platformIds.filter((id) => feed.departurePlatformIds!.includes(id))
+      : station.platformIds;
+    if (!feed.requestStopIdPattern) return wanted;
+    // A rail feed has no ID for the bus bays of a shared station.
+    const pattern = new RegExp(feed.requestStopIdPattern, "u");
+    const known = wanted.filter((id) => pattern.test(id));
+    return known.length > 0 ? known : wanted;
   };
 
   const feedsForStation = (

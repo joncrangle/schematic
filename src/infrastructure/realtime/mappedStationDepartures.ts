@@ -220,7 +220,7 @@ export function decodeMappedStationDepartures(
     if (
       mappedFlag(mappedField(route, mapping.stopClosedField)) ||
       mappedFlag(mappedField(body, mapping.stopClosedField)) ||
-      mappedFlag(mappedField(route, mapping.terminalField))
+      (!mapping.terminalPattern && mappedFlag(mappedField(route, mapping.terminalField)))
     )
       continue;
     const direction =
@@ -233,7 +233,7 @@ export function decodeMappedStationDepartures(
         isCancelled(mappedField(departure, mapping.cancelledField)) ||
         mappedFlag(mappedField(departure, mapping.offRouteField)) ||
         mappedFlag(mappedField(departure, mapping.stopClosedField)) ||
-        mappedFlag(mappedField(departure, mapping.terminalField))
+        (!mapping.terminalPattern && mappedFlag(mappedField(departure, mapping.terminalField)))
       )
         continue;
       if (
@@ -330,9 +330,19 @@ export function decodeMappedStationDepartures(
         throw new Error("Invalid absolute station departure timestamp");
       const scheduledTime = scheduled ?? publishedTime;
       const departureHeadsign =
-        sign && mapping.headsignPattern
-          ? (new RegExp(mapping.headsignPattern, "u").exec(sign)?.[1] ?? sign)
-          : sign;
+        trimmedString(mappedField(departure, mapping.headsignField)) ?? headsign;
+      const endsHere =
+        (mapping.terminalPattern !== undefined &&
+          new RegExp(mapping.terminalPattern, "u").test(
+            trimmedString(mappedField(departure, mapping.terminalField)) ?? "",
+          )) ||
+        (departureHeadsign !== undefined &&
+          departureHeadsign ===
+            trimmedString(mappedField(departure, mapping.terminalStationField)));
+      const marker = trimmedString(mappedField(departure, mapping.realtimeMarkerField));
+      const isTracked =
+        marker !== undefined &&
+        !(mapping.untrackedPattern && new RegExp(mapping.untrackedPattern, "u").test(marker));
       arrivals.push({
         tripId:
           trimmedString(mappedField(departure, mapping.tripIdField)) ??
@@ -360,6 +370,7 @@ export function decodeMappedStationDepartures(
         ...(isTimetabled ? { isTimetabled } : {}),
         rawEntityId: `station-${stopId}-${routeIndex}-${index}|${rawDirection ?? directionId}`,
         ...(departureHeadsign ? { headsign: departureHeadsign } : {}),
+        ...(endsHere ? { isTerminalCall: true } : {}),
       });
     }
   }
@@ -584,11 +595,18 @@ export async function fetchMappedStopDepartures(
         feed,
         stops.map((stop) => requestedIds.get(stop)!),
       );
-      const answers = mappedField(body, batch.answeredPath);
-      if (!Array.isArray(answers)) throw new RefusedStops("Departure answer names no stops");
-      const answered = new Set(
-        answers.map((answer) => trimmedString(mappedField(answer, batch.answeredField))),
-      );
+      const { completeWhen } = batch;
+      const answers = completeWhen ? undefined : mappedField(body, batch.answeredPath);
+      if (
+        completeWhen &&
+        trimmedString(mappedField(body, completeWhen.path)) !== completeWhen.value
+      )
+        throw new Error("Departure answer is not complete");
+      if (!completeWhen && !Array.isArray(answers))
+        throw new RefusedStops("Departure answer names no stops");
+      const answered = Array.isArray(answers)
+        ? new Set(answers.map((answer) => trimmedString(mappedField(answer, batch.answeredField))))
+        : undefined;
       // A publisher with nothing due at any stop may leave the list out.
       const rows = mappedField(body, feed.responseMapping!.routesPath) ?? [];
       if (!Array.isArray(rows)) throw new Error("Station departures were not an array");
@@ -602,7 +620,8 @@ export async function fetchMappedStopDepartures(
       for (const stop of stops) {
         const id = requestedIds.get(stop)!;
         try {
-          if (!answered.has(id)) throw new Error("Departure answer leaves out this stop");
+          if (answered && !answered.has(id))
+            throw new Error("Departure answer leaves out this stop");
           settled.set(stop, {
             status: "fulfilled",
             value: decodeMappedStationDepartures(
