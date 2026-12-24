@@ -104,6 +104,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "PART does not operate on Sunday or on major holidays: Christmas",
+        "url": "https://pottstownarearapidtransit.com/fares-rider-info/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "PART does not operate on Sunday or on major holidays: New Years Day",
+        "url": "https://pottstownarearapidtransit.com/fares-rider-info/"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["2", "3", "4", "5", "6"],
     "rules": [

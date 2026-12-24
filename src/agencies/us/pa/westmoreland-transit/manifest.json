@@ -216,6 +216,24 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Westmoreland Transit does not provide service on the following holidays: Christmas Day",
+        "url": "https://www.westmorelandtransit.com/schedules/"
+      },
+      {
+        "date": "2026-12-31",
+        "text": "New Year’s Eve: Thursday, December 31st, 2026. NO service will be provided for the Route 6c, 9c, 11, 15, and 16.",
+        "url": "https://www.westmorelandtransit.com/holiday-fixedroute-schedules/",
+        "routeIds": ["11", "15", "16"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Westmoreland Transit does not provide service on the following holidays: New Year's Day",
+        "url": "https://www.westmorelandtransit.com/schedules/"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["1", "2", "4", "8", "9", "12", "14"],
     "rules": [

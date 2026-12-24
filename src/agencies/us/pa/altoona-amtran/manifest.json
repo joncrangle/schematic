@@ -96,6 +96,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "No bus service on Sundays and on the following holidays - Christmas",
+        "url": "https://www.amtran.org/regular-routes"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "No bus service on Sundays and on the following holidays - New Years Day",
+        "url": "https://www.amtran.org/regular-routes"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["1", "3", "4", "6", "7", "8", "9", "17"],
     "rules": [

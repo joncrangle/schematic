@@ -108,6 +108,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "no Metro buses or vans will be providing services on the following dates: Christmas Day | December 25",
+        "url": "https://www.kmetro.com/plan-your-trip/service-hours"
+      }
+    ],
     "lineIds": ["1", "2", "9", "11", "12", "13", "14", "16"],
     "rules": [
       {

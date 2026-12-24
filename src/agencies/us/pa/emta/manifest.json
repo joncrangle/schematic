@@ -83,6 +83,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Please be advised there are no EMTA fixed route or LIFT services on Friday, December 25th in observation of Christmas Day or Friday, January 1, 2027 in observation of New Years Day.",
+        "url": "https://ride-the-e.com/2026/12/01/no-service-christmas-or-new-years-day/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Please be advised there are no EMTA fixed route or LIFT services on Friday, December 25th in observation of Christmas Day or Friday, January 1, 2027 in observation of New Years Day.",
+        "url": "https://ride-the-e.com/2026/12/01/no-service-christmas-or-new-years-day/"
+      }
+    ],
     "lineIds": ["3", "4", "14", "22", "26", "28", "29", "229"],
     "rules": [
       {

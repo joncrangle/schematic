@@ -108,6 +108,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Green Bay Metro operates Monday through Saturday, except on the following holidays: Christmas Day",
+        "url": "https://www.greenbaywi.gov/DocumentCenter/View/11852/January_Update_Full_Transit_Guide_2024"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Green Bay Metro operates Monday through Saturday, except on the following holidays: New Year's Day",
+        "url": "https://www.greenbaywi.gov/DocumentCenter/View/11852/January_Update_Full_Transit_Guide_2024"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"],
     "rules": [
       {

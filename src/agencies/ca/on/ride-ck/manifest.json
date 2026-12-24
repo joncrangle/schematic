@@ -76,6 +76,23 @@
   ],
   "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "10", "12", "13"],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Ride CK does not operate on the below holidays: Christmas Day",
+        "url": "https://www.chatham-kent.ca/transit/serviceupdates/Pages/Holiday-Hours.aspx"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Ride CK does not operate on the below holidays: New Year's Day",
+        "url": "https://www.chatham-kent.ca/transit/serviceupdates/Pages/Holiday-Hours.aspx"
+      },
+      {
+        "date": "2027-02-15",
+        "text": "Ride CK does not operate on the below holidays: Family Day",
+        "url": "https://www.chatham-kent.ca/transit/serviceupdates/Pages/Holiday-Hours.aspx"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "5", "10", "12", "13"]
   },
   "staticTopology": {
