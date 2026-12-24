@@ -40,6 +40,8 @@ import dutchessCountyTransitManifestRaw from "./us/ny/dutchess-county-transit/ma
 import dutchessCountyTransitSchematicRaw from "./us/ny/dutchess-county-transit/schematic.json";
 import metroNorthManifestRaw from "./us/ny/metro-north/manifest.json";
 import metroNorthSchematicRaw from "./us/ny/metro-north/schematic.json";
+import niceManifestRaw from "./us/ny/nice/manifest.json";
+import niceSchematicRaw from "./us/ny/nice/schematic.json";
 import lirrManifestRaw from "./us/ny/lirr/manifest.json";
 import lirrSchematicRaw from "./us/ny/lirr/schematic.json";
 import mtaSubwayManifestRaw from "./us/ny/mta-subway/manifest.json";
@@ -1040,6 +1042,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(ucatManifestRaw, ucatSchematicRaw),
   lazyDefinition(dutchessCountyTransitManifestRaw, dutchessCountyTransitSchematicRaw),
   lazyDefinition(metroNorthManifestRaw, metroNorthSchematicRaw),
+  lazyDefinition(niceManifestRaw, niceSchematicRaw),
   lazyDefinition(lirrManifestRaw, lirrSchematicRaw),
   lazyDefinition(kasperManifestRaw, kasperSchematicRaw),
   lazyDefinition(sherbrookeManifestRaw, sherbrookeSchematicRaw),

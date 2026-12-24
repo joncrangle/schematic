@@ -1,0 +1,1259 @@
+{
+  "viewBoxWidth": 2000,
+  "viewBoxHeight": 1340,
+  "lines": [
+    {
+      "id": "n22",
+      "name": "n22 Hillside",
+      "color": "#D6337F",
+      "points": [
+        {
+          "x": 200,
+          "y": 640
+        },
+        {
+          "x": 400,
+          "y": 440
+        },
+        {
+          "x": 840,
+          "y": 440
+        },
+        {
+          "x": 896,
+          "y": 496
+        },
+        {
+          "x": 1104,
+          "y": 496
+        },
+        {
+          "x": 1200,
+          "y": 400
+        },
+        {
+          "x": 1420,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "n24",
+      "name": "n24 Jericho",
+      "color": "#00808A",
+      "points": [
+        {
+          "x": 200,
+          "y": 640
+        },
+        {
+          "x": 280,
+          "y": 560
+        },
+        {
+          "x": 840,
+          "y": 560
+        },
+        {
+          "x": 896,
+          "y": 504
+        },
+        {
+          "x": 1316,
+          "y": 504
+        },
+        {
+          "x": 1420,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "name": "n6 Hempstead",
+      "color": "#1971C2",
+      "points": [
+        {
+          "x": 200,
+          "y": 640
+        },
+        {
+          "x": 840,
+          "y": 640
+        },
+        {
+          "x": 940,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "name": "n15 Rockville Centre-Long Beach",
+      "color": "#2F8F3E",
+      "points": [
+        {
+          "x": 1100,
+          "y": 500
+        },
+        {
+          "x": 1100,
+          "y": 580
+        },
+        {
+          "x": 940,
+          "y": 740
+        },
+        {
+          "x": 820,
+          "y": 860
+        },
+        {
+          "x": 820,
+          "y": 1140
+        },
+        {
+          "x": 740,
+          "y": 1220
+        }
+      ]
+    },
+    {
+      "id": "n40",
+      "name": "n40 Nassau-Franklin",
+      "color": "#B0741B",
+      "points": [
+        {
+          "x": 900,
+          "y": 500
+        },
+        {
+          "x": 940,
+          "y": 540
+        },
+        {
+          "x": 940,
+          "y": 860
+        },
+        {
+          "x": 1080,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "name": "n4 Merrick",
+      "color": "#D9480F",
+      "points": [
+        {
+          "x": 200,
+          "y": 760
+        },
+        {
+          "x": 440,
+          "y": 1000
+        },
+        {
+          "x": 1080,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "n20G",
+      "name": "n20G Northern",
+      "color": "#8E44C7",
+      "points": [
+        {
+          "x": 200,
+          "y": 200
+        },
+        {
+          "x": 600,
+          "y": 200
+        },
+        {
+          "x": 660,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "n70",
+      "name": "n70 Hempstead Turnpike",
+      "color": "#5B5FE0",
+      "points": [
+        {
+          "x": 940,
+          "y": 740
+        },
+        {
+          "x": 1650,
+          "y": 740
+        },
+        {
+          "x": 1790,
+          "y": 600
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "flushing",
+      "name": "Flushing",
+      "x": 200,
+      "y": 200,
+      "lines": ["n20G"],
+      "label": {
+        "x": 200,
+        "y": 166,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bell-northern",
+      "name": "Bell & Northern",
+      "x": 340,
+      "y": 200,
+      "lines": ["n20G"],
+      "label": {
+        "x": 340,
+        "y": 240,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marathon-northern",
+      "name": "Marathon & Northern",
+      "x": 500,
+      "y": 200,
+      "lines": ["n20G"],
+      "label": {
+        "x": 500,
+        "y": 240,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "great-neck",
+      "name": "Great Neck Station",
+      "x": 660,
+      "y": 140,
+      "lines": ["n20G"],
+      "label": {
+        "x": 690,
+        "y": 146,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jamaica-bus-terminal",
+      "name": "Jamaica Bus Terminal",
+      "x": 200,
+      "y": 640,
+      "lines": ["n22", "n24", "n6"],
+      "label": {
+        "x": 170,
+        "y": 626,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "springfield-hillside",
+      "name": "Springfield & Hillside",
+      "x": 400,
+      "y": 440,
+      "lines": ["n22"],
+      "label": {
+        "x": 400,
+        "y": 412,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lakeville-hillside",
+      "name": "Lakeville & Hillside",
+      "x": 545,
+      "y": 440,
+      "lines": ["n22"],
+      "label": {
+        "x": 545,
+        "y": 480,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "new-hyde-park-hillside",
+      "name": "New Hyde Park & Hillside",
+      "x": 650,
+      "y": 440,
+      "lines": ["n22"],
+      "label": {
+        "x": 650,
+        "y": 412,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "herricks-hillside",
+      "name": "Herricks & Hillside",
+      "x": 780,
+      "y": 440,
+      "lines": ["n22"],
+      "label": {
+        "x": 780,
+        "y": 480,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "springfield-jamaica",
+      "name": "Springfield & Jamaica",
+      "x": 400,
+      "y": 560,
+      "lines": ["n24"],
+      "label": {
+        "x": 400,
+        "y": 534,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "new-hyde-park-jericho",
+      "name": "New Hyde Park & Jericho",
+      "x": 650,
+      "y": 560,
+      "lines": ["n24"],
+      "label": {
+        "x": 650,
+        "y": 534,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "elmont-hempstead",
+      "name": "Elmont & Hempstead Tpke",
+      "x": 440,
+      "y": 640,
+      "lines": ["n6"],
+      "label": {
+        "x": 440,
+        "y": 680,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "franklin-hempstead",
+      "name": "Franklin & Hempstead Tpke",
+      "x": 650,
+      "y": 640,
+      "lines": ["n6"],
+      "label": {
+        "x": 650,
+        "y": 614,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nassau-hempstead",
+      "name": "Nassau Blvd & Hempstead Tpke",
+      "x": 780,
+      "y": 640,
+      "lines": ["n6"],
+      "label": {
+        "x": 780,
+        "y": 680,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mineola",
+      "name": "Mineola",
+      "x": 900,
+      "y": 500,
+      "lines": ["n22", "n24", "n40"],
+      "label": {
+        "x": 900,
+        "y": 450,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "garden-city",
+      "name": "Garden City",
+      "x": 940,
+      "y": 590,
+      "lines": ["n40"],
+      "label": {
+        "x": 966,
+        "y": 596,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "roosevelt-field",
+      "name": "Roosevelt Field",
+      "x": 1100,
+      "y": 500,
+      "lines": ["n22", "n24", "n15"],
+      "label": {
+        "x": 1122,
+        "y": 546,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "westbury",
+      "name": "Westbury",
+      "x": 1250,
+      "y": 400,
+      "lines": ["n22"],
+      "label": {
+        "x": 1250,
+        "y": 440,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "post-old-country",
+      "name": "Post & Old Country",
+      "x": 1270,
+      "y": 504,
+      "lines": ["n24"],
+      "label": {
+        "x": 1270,
+        "y": 544,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hicksville",
+      "name": "Hicksville Station",
+      "x": 1420,
+      "y": 400,
+      "lines": ["n22", "n24"],
+      "label": {
+        "x": 1420,
+        "y": 366,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hempstead-tc",
+      "name": "Hempstead Transit Center",
+      "x": 940,
+      "y": 740,
+      "lines": ["n6", "n15", "n40", "n70"],
+      "label": {
+        "x": 896,
+        "y": 756,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nassau-medical",
+      "name": "Nassau University Medical Center",
+      "x": 1150,
+      "y": 740,
+      "lines": ["n70"],
+      "label": {
+        "x": 1150,
+        "y": 780,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "newbridge-hempstead",
+      "name": "Newbridge Rd",
+      "x": 1280,
+      "y": 740,
+      "lines": ["n70"],
+      "label": {
+        "x": 1280,
+        "y": 712,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "division-hempstead",
+      "name": "Levittown",
+      "x": 1400,
+      "y": 740,
+      "lines": ["n70"],
+      "label": {
+        "x": 1400,
+        "y": 780,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wantagh-hempstead",
+      "name": "Wantagh Ave",
+      "x": 1510,
+      "y": 740,
+      "lines": ["n70"],
+      "label": {
+        "x": 1510,
+        "y": 712,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hicksville-rd",
+      "name": "Hicksville Rd",
+      "x": 1610,
+      "y": 740,
+      "lines": ["n70"],
+      "label": {
+        "x": 1610,
+        "y": 780,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "farmingdale",
+      "name": "Farmingdale",
+      "x": 1710,
+      "y": 680,
+      "lines": ["n70"],
+      "label": {
+        "x": 1684,
+        "y": 674,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "farmingdale-state",
+      "name": "Farmingdale State College",
+      "x": 1790,
+      "y": 600,
+      "lines": ["n70"],
+      "label": {
+        "x": 1790,
+        "y": 566,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nassau-pennywood",
+      "name": "Nassau & Pennywood",
+      "x": 940,
+      "y": 870,
+      "lines": ["n40"],
+      "label": {
+        "x": 966,
+        "y": 872,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jamaica-center",
+      "name": "Jamaica Center",
+      "x": 200,
+      "y": 760,
+      "lines": ["n4"],
+      "label": {
+        "x": 170,
+        "y": 766,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "springfield-merrick",
+      "name": "Springfield & Merrick",
+      "x": 330,
+      "y": 890,
+      "lines": ["n4"],
+      "label": {
+        "x": 356,
+        "y": 890,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rockaway-merrick",
+      "name": "Rockaway & Merrick",
+      "x": 560,
+      "y": 1000,
+      "lines": ["n4"],
+      "label": {
+        "x": 560,
+        "y": 1040,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rockville-centre",
+      "name": "Rockville Centre Station",
+      "x": 820,
+      "y": 910,
+      "lines": ["n15"],
+      "label": {
+        "x": 792,
+        "y": 916,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "grand-merrick",
+      "name": "Grand & Merrick",
+      "x": 930,
+      "y": 1000,
+      "lines": ["n4"],
+      "label": {
+        "x": 930,
+        "y": 1040,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "freeport",
+      "name": "Freeport Station",
+      "x": 1080,
+      "y": 1000,
+      "lines": ["n40", "n4"],
+      "label": {
+        "x": 1114,
+        "y": 1006,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "long-beach",
+      "name": "Long Beach",
+      "x": 740,
+      "y": 1220,
+      "lines": ["n15"],
+      "label": {
+        "x": 710,
+        "y": 1226,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "n22": [
+      "jamaica-bus-terminal",
+      "springfield-hillside",
+      "lakeville-hillside",
+      "new-hyde-park-hillside",
+      "herricks-hillside",
+      "mineola",
+      "roosevelt-field",
+      "westbury",
+      "hicksville"
+    ],
+    "n24": [
+      "jamaica-bus-terminal",
+      "springfield-jamaica",
+      "new-hyde-park-jericho",
+      "mineola",
+      "roosevelt-field",
+      "post-old-country",
+      "hicksville"
+    ],
+    "n6": [
+      "jamaica-bus-terminal",
+      "elmont-hempstead",
+      "franklin-hempstead",
+      "nassau-hempstead",
+      "hempstead-tc"
+    ],
+    "n15": ["roosevelt-field", "hempstead-tc", "rockville-centre", "long-beach"],
+    "n40": ["mineola", "garden-city", "hempstead-tc", "nassau-pennywood", "freeport"],
+    "n4": [
+      "jamaica-center",
+      "springfield-merrick",
+      "rockaway-merrick",
+      "grand-merrick",
+      "freeport"
+    ],
+    "n20G": ["flushing", "bell-northern", "marathon-northern", "great-neck"],
+    "n70": [
+      "hempstead-tc",
+      "nassau-medical",
+      "newbridge-hempstead",
+      "division-hempstead",
+      "wantagh-hempstead",
+      "hicksville-rd",
+      "farmingdale",
+      "farmingdale-state"
+    ]
+  },
+  "stationAliases": {
+    "id:1201": "flushing",
+    "id:1202": "flushing",
+    "id:1204": "bell-northern",
+    "id:1203": "bell-northern",
+    "id:4632": "marathon-northern",
+    "id:1451": "marathon-northern",
+    "id:6101": "great-neck",
+    "id:6102": "great-neck",
+    "id:1111": "jamaica-bus-terminal",
+    "id:1122": "springfield-hillside",
+    "id:1121": "springfield-hillside",
+    "id:1678": "lakeville-hillside",
+    "id:4429": "lakeville-hillside",
+    "id:4107": "new-hyde-park-hillside",
+    "id:4106": "new-hyde-park-hillside",
+    "id:1646": "herricks-hillside",
+    "id:4428": "herricks-hillside",
+    "id:1124": "springfield-jamaica",
+    "id:1123": "springfield-jamaica",
+    "id:4102": "new-hyde-park-jericho",
+    "id:4101": "new-hyde-park-jericho",
+    "id:4002": "elmont-hempstead",
+    "id:4001": "elmont-hempstead",
+    "id:4202": "franklin-hempstead",
+    "id:4204": "franklin-hempstead",
+    "id:905": "nassau-hempstead",
+    "id:4601": "mineola",
+    "id:2662": "garden-city",
+    "id:2637": "garden-city",
+    "id:4301": "roosevelt-field",
+    "id:5204": "westbury",
+    "id:5203": "westbury",
+    "id:3805": "post-old-country",
+    "id:4902": "hicksville",
+    "id:4903": "hicksville",
+    "id:4904": "hicksville",
+    "id:4905": "hicksville",
+    "id:4906": "hicksville",
+    "id:4909": "hicksville",
+    "id:4411": "hempstead-tc",
+    "id:4412": "hempstead-tc",
+    "id:4413": "hempstead-tc",
+    "id:4414": "hempstead-tc",
+    "id:4415": "hempstead-tc",
+    "id:4416": "hempstead-tc",
+    "id:4417": "hempstead-tc",
+    "id:4425": "hempstead-tc",
+    "id:4426": "hempstead-tc",
+    "id:4427": "hempstead-tc",
+    "id:4463": "hempstead-tc",
+    "id:4704": "nassau-medical",
+    "id:105": "nassau-medical",
+    "id:4315": "newbridge-hempstead",
+    "id:2893": "newbridge-hempstead",
+    "id:139": "division-hempstead",
+    "id:362": "division-hempstead",
+    "id:4802": "wantagh-hempstead",
+    "id:4803": "wantagh-hempstead",
+    "id:4312": "hicksville-rd",
+    "id:3449": "hicksville-rd",
+    "id:143": "farmingdale",
+    "id:366": "farmingdale",
+    "id:9004": "farmingdale-state",
+    "id:2672": "nassau-pennywood",
+    "id:2614": "nassau-pennywood",
+    "id:1101": "jamaica-center",
+    "id:1102": "jamaica-center",
+    "id:4993": "springfield-merrick",
+    "id:795": "springfield-merrick",
+    "id:26": "rockaway-merrick",
+    "id:249": "rockaway-merrick",
+    "id:2503": "rockville-centre",
+    "id:2504": "rockville-centre",
+    "id:841": "grand-merrick",
+    "id:842": "grand-merrick",
+    "id:2903": "freeport",
+    "id:2904": "freeport",
+    "id:2905": "freeport",
+    "id:2908": "freeport",
+    "id:8902": "freeport",
+    "id:8903": "freeport",
+    "id:2701": "long-beach",
+    "id:2704": "long-beach"
+  },
+  "badges": [
+    {
+      "line": "n22",
+      "num": "n22",
+      "x": 480,
+      "y": 440,
+      "color": "#D6337F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "n24",
+      "num": "n24",
+      "x": 525,
+      "y": 560,
+      "color": "#00808A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "n6",
+      "num": "n6",
+      "x": 545,
+      "y": 640,
+      "color": "#1971C2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "n15",
+      "num": "n15",
+      "x": 820,
+      "y": 1060,
+      "color": "#2F8F3E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "n40",
+      "num": "n40",
+      "x": 1010,
+      "y": 930,
+      "color": "#B0741B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "n4",
+      "num": "n4",
+      "x": 690,
+      "y": 1000,
+      "color": "#D9480F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "n20G",
+      "num": "n20G",
+      "x": 420,
+      "y": 200,
+      "color": "#8E44C7",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "n70",
+      "num": "n70",
+      "x": 1045,
+      "y": 740,
+      "color": "#5B5FE0",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2000,
+      "minY": 0,
+      "maxY": 1340
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -73.792,
+    "refLonEast": -73.527,
+    "refXWest": 200,
+    "refXEast": 1420,
+    "refLatNorth": 40.787,
+    "refLatSouth": 40.589,
+    "refYNorth": 140,
+    "refYSouth": 1220
+  },
+  "stationIndex": [
+    {
+      "id": "bell-northern",
+      "schematicId": "bell-northern",
+      "name": "Bell & Northern",
+      "lat": 40.760228,
+      "lon": -73.768831,
+      "lines": ["n20G"],
+      "platformIds": ["1203", "1204"],
+      "departureRouteIds": ["n20G", "n20X"]
+    },
+    {
+      "id": "elmont-hempstead",
+      "schematicId": "elmont-hempstead",
+      "name": "Elmont & Hempstead Tpke",
+      "lat": 40.708154,
+      "lon": -73.709963,
+      "lines": ["n6"],
+      "platformIds": ["4001", "4002"],
+      "departureRouteIds": ["n1", "n6", "n6X"]
+    },
+    {
+      "id": "farmingdale",
+      "schematicId": "farmingdale",
+      "name": "Farmingdale",
+      "lat": 40.732819,
+      "lon": -73.445755,
+      "lines": ["n70"],
+      "platformIds": ["143", "366"],
+      "departureRouteIds": ["n70"]
+    },
+    {
+      "id": "9004",
+      "schematicId": "farmingdale-state",
+      "name": "Farmingdale State College",
+      "lat": 40.755939,
+      "lon": -73.427557,
+      "lines": ["n70"],
+      "platformIds": ["9004"],
+      "departureRouteIds": ["n70", "n71"]
+    },
+    {
+      "id": "flushing",
+      "schematicId": "flushing",
+      "name": "Flushing",
+      "lat": 40.759791,
+      "lon": -73.829537,
+      "lines": ["n20G"],
+      "platformIds": ["1201", "1202"],
+      "departureRouteIds": ["n20G", "n20X"]
+    },
+    {
+      "id": "franklin-hempstead",
+      "schematicId": "franklin-hempstead",
+      "name": "Franklin & Hempstead Tpke",
+      "lat": 40.707304,
+      "lon": -73.675177,
+      "lines": ["n6"],
+      "platformIds": ["4202", "4204"],
+      "departureRouteIds": ["n25", "n25/58", "n6", "n6X"]
+    },
+    {
+      "id": "freeport",
+      "schematicId": "freeport",
+      "name": "Freeport Station",
+      "lat": 40.657642,
+      "lon": -73.581616,
+      "lines": ["n4", "n40"],
+      "platformIds": ["2903", "2904", "2905", "2908", "8902", "8903"],
+      "departureRouteIds": ["n19", "n19X", "n4", "n40", "n40X", "n41", "n43", "n43X", "n4X"]
+    },
+    {
+      "id": "garden-city",
+      "schematicId": "garden-city",
+      "name": "Garden City",
+      "lat": 40.724988,
+      "lon": -73.633987,
+      "lines": ["n40"],
+      "platformIds": ["2637", "2662"],
+      "departureRouteIds": ["n40", "n40X"]
+    },
+    {
+      "id": "grand-merrick",
+      "schematicId": "grand-merrick",
+      "name": "Grand & Merrick",
+      "lat": 40.650895,
+      "lon": -73.61287,
+      "lines": ["n4"],
+      "platformIds": ["841", "842"],
+      "departureRouteIds": ["n4", "n4X"]
+    },
+    {
+      "id": "great-neck",
+      "schematicId": "great-neck",
+      "name": "Great Neck Station",
+      "lat": 40.787478,
+      "lon": -73.726357,
+      "lines": ["n20G"],
+      "platformIds": ["6101", "6102"],
+      "departureRouteIds": ["n20G", "n20H", "n21", "n25", "n25/58", "n26", "n57", "n58"]
+    },
+    {
+      "id": "hempstead-tc",
+      "schematicId": "hempstead-tc",
+      "name": "Hempstead Transit Center",
+      "lat": 40.7115,
+      "lon": -73.624369,
+      "lines": ["n15", "n40", "n6", "n70"],
+      "platformIds": [
+        "4411",
+        "4412",
+        "4413",
+        "4414",
+        "4415",
+        "4416",
+        "4417",
+        "4425",
+        "4426",
+        "4427",
+        "4463"
+      ],
+      "departureRouteIds": [
+        "n15",
+        "n16",
+        "n16C",
+        "n27",
+        "n31",
+        "n31X",
+        "n32",
+        "n35",
+        "n40",
+        "n41",
+        "n48",
+        "n49",
+        "n54",
+        "n55",
+        "n6",
+        "n6X",
+        "n70"
+      ]
+    },
+    {
+      "id": "herricks-hillside",
+      "schematicId": "herricks-hillside",
+      "name": "Herricks & Hillside",
+      "lat": 40.753203,
+      "lon": -73.658912,
+      "lines": ["n22"],
+      "platformIds": ["1646", "4428"],
+      "departureRouteIds": ["n22", "n22X"]
+    },
+    {
+      "id": "hicksville-rd",
+      "schematicId": "hicksville-rd",
+      "name": "Hicksville Rd",
+      "lat": 40.725435,
+      "lon": -73.488412,
+      "lines": ["n70"],
+      "platformIds": ["3449", "4312"],
+      "departureRouteIds": ["n70"]
+    },
+    {
+      "id": "hicksville",
+      "schematicId": "hicksville",
+      "name": "Hicksville Station",
+      "lat": 40.766785,
+      "lon": -73.527241,
+      "lines": ["n22", "n24"],
+      "platformIds": ["4902", "4903", "4904", "4905", "4906", "4909"],
+      "departureRouteIds": ["n20H", "n22", "n24", "n48", "n49", "n78", "n79", "n80"]
+    },
+    {
+      "id": "1111",
+      "schematicId": "jamaica-bus-terminal",
+      "name": "Jamaica Bus Terminal",
+      "lat": 40.707965,
+      "lon": -73.792474,
+      "lines": ["n22", "n24", "n6"],
+      "platformIds": ["1111"],
+      "departureRouteIds": ["n1", "n22", "n22X", "n24", "n26", "n6", "n6X"]
+    },
+    {
+      "id": "jamaica-center",
+      "schematicId": "jamaica-center",
+      "name": "Jamaica Center",
+      "lat": 40.701455,
+      "lon": -73.803027,
+      "lines": ["n4"],
+      "platformIds": ["1101", "1102"],
+      "departureRouteIds": ["n4", "n4X"]
+    },
+    {
+      "id": "lakeville-hillside",
+      "schematicId": "lakeville-hillside",
+      "name": "Lakeville & Hillside",
+      "lat": 40.743354,
+      "lon": -73.693647,
+      "lines": ["n22"],
+      "platformIds": ["1678", "4429"],
+      "departureRouteIds": ["n22"]
+    },
+    {
+      "id": "division-hempstead",
+      "schematicId": "division-hempstead",
+      "name": "Levittown",
+      "lat": 40.72459979,
+      "lon": -73.52822236,
+      "lines": ["n70"],
+      "platformIds": ["139", "362"],
+      "departureRouteIds": ["n70"]
+    },
+    {
+      "id": "long-beach",
+      "schematicId": "long-beach",
+      "name": "Long Beach",
+      "lat": 40.589482,
+      "lon": -73.665527,
+      "lines": ["n15"],
+      "platformIds": ["2701", "2704"],
+      "departureRouteIds": ["n15", "n33"]
+    },
+    {
+      "id": "marathon-northern",
+      "schematicId": "marathon-northern",
+      "name": "Marathon & Northern",
+      "lat": 40.768193,
+      "lon": -73.737641,
+      "lines": ["n20G"],
+      "platformIds": ["1451", "4632"],
+      "departureRouteIds": ["n20G"]
+    },
+    {
+      "id": "4601",
+      "schematicId": "mineola",
+      "name": "Mineola",
+      "lat": 40.73992,
+      "lon": -73.64189,
+      "lines": ["n22", "n24", "n40"],
+      "platformIds": ["4601"],
+      "departureRouteIds": ["n15", "n22", "n23", "n24", "n40", "n40X"]
+    },
+    {
+      "id": "nassau-pennywood",
+      "schematicId": "nassau-pennywood",
+      "name": "Nassau & Pennywood",
+      "lat": 40.68564811,
+      "lon": -73.59345024,
+      "lines": ["n40"],
+      "platformIds": ["2614", "2672"],
+      "departureRouteIds": ["n40", "n41", "n43", "n43X"]
+    },
+    {
+      "id": "905",
+      "schematicId": "nassau-hempstead",
+      "name": "Nassau Blvd & Hempstead Tpke",
+      "lat": 40.70601,
+      "lon": -73.660134,
+      "lines": ["n6"],
+      "platformIds": ["905"],
+      "departureRouteIds": ["n6"]
+    },
+    {
+      "id": "nassau-medical",
+      "schematicId": "nassau-medical",
+      "name": "Nassau University Medical Center",
+      "lat": 40.72494982,
+      "lon": -73.55670186,
+      "lines": ["n70"],
+      "platformIds": ["105", "4704"],
+      "departureRouteIds": ["Mini Mile", "n49", "n70"]
+    },
+    {
+      "id": "new-hyde-park-hillside",
+      "schematicId": "new-hyde-park-hillside",
+      "name": "New Hyde Park & Hillside",
+      "lat": 40.747757,
+      "lon": -73.685745,
+      "lines": ["n22"],
+      "platformIds": ["4106", "4107"],
+      "departureRouteIds": ["n22", "n22X"]
+    },
+    {
+      "id": "new-hyde-park-jericho",
+      "schematicId": "new-hyde-park-jericho",
+      "name": "New Hyde Park & Jericho",
+      "lat": 40.733521,
+      "lon": -73.680303,
+      "lines": ["n24"],
+      "platformIds": ["4101", "4102"],
+      "departureRouteIds": ["n24"]
+    },
+    {
+      "id": "newbridge-hempstead",
+      "schematicId": "newbridge-hempstead",
+      "name": "Newbridge Rd",
+      "lat": 40.72473013,
+      "lon": -73.54432102,
+      "lines": ["n70"],
+      "platformIds": ["2893", "4315"],
+      "departureRouteIds": ["n70"]
+    },
+    {
+      "id": "3805",
+      "schematicId": "post-old-country",
+      "name": "Post & Old Country",
+      "lat": 40.74761023,
+      "lon": -73.58795086,
+      "lines": ["n24"],
+      "platformIds": ["3805"],
+      "departureRouteIds": ["n24"]
+    },
+    {
+      "id": "rockaway-merrick",
+      "schematicId": "rockaway-merrick",
+      "name": "Rockaway & Merrick",
+      "lat": 40.664557,
+      "lon": -73.697603,
+      "lines": ["n4"],
+      "platformIds": ["249", "26"],
+      "departureRouteIds": ["n4", "n4X"]
+    },
+    {
+      "id": "rockville-centre",
+      "schematicId": "rockville-centre",
+      "name": "Rockville Centre Station",
+      "lat": 40.658141,
+      "lon": -73.646018,
+      "lines": ["n15"],
+      "platformIds": ["2503", "2504"],
+      "departureRouteIds": ["n15", "n16", "n16C"]
+    },
+    {
+      "id": "4301",
+      "schematicId": "roosevelt-field",
+      "name": "Roosevelt Field",
+      "lat": 40.735097,
+      "lon": -73.610629,
+      "lines": ["n15", "n22", "n24"],
+      "platformIds": ["4301"],
+      "departureRouteIds": ["n15", "n16", "n22", "n22X", "n24", "n27", "n35", "n43", "n43X"]
+    },
+    {
+      "id": "springfield-hillside",
+      "schematicId": "springfield-hillside",
+      "name": "Springfield & Hillside",
+      "lat": 40.729584,
+      "lon": -73.744709,
+      "lines": ["n22"],
+      "platformIds": ["1121", "1122"],
+      "departureRouteIds": ["n22", "n22X", "n26"]
+    },
+    {
+      "id": "springfield-jamaica",
+      "schematicId": "springfield-jamaica",
+      "name": "Springfield & Jamaica",
+      "lat": 40.718226,
+      "lon": -73.735739,
+      "lines": ["n24"],
+      "platformIds": ["1123", "1124"],
+      "departureRouteIds": ["n24"]
+    },
+    {
+      "id": "springfield-merrick",
+      "schematicId": "springfield-merrick",
+      "name": "Springfield & Merrick",
+      "lat": 40.680285,
+      "lon": -73.753762,
+      "lines": ["n4"],
+      "platformIds": ["4993", "795"],
+      "departureRouteIds": ["n4", "n4X"]
+    },
+    {
+      "id": "wantagh-hempstead",
+      "schematicId": "wantagh-hempstead",
+      "name": "Wantagh Ave",
+      "lat": 40.72546567,
+      "lon": -73.49703749,
+      "lines": ["n70"],
+      "platformIds": ["4802", "4803"],
+      "departureRouteIds": ["n70"]
+    },
+    {
+      "id": "westbury",
+      "schematicId": "westbury",
+      "name": "Westbury",
+      "lat": 40.755707,
+      "lon": -73.588205,
+      "lines": ["n22"],
+      "platformIds": ["5203", "5204"],
+      "departureRouteIds": ["n22"]
+    }
+  ]
+}

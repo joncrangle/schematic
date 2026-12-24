@@ -1805,45 +1805,6 @@
     ]
   },
   {
-    "id": "lirr-mta-bus-broadway",
-    "endpoints": [
-      {
-        "agencyId": "lirr",
-        "stationName": "Broadway",
-        "feedStopIds": [
-          "11"
-        ]
-      },
-      {
-        "agencyId": "mta-bus",
-        "stationName": "NORTHERN BLVD/STATION RD",
-        "feedStopIds": [
-          "501076"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "lirr-mta-bus-farrockaway",
-    "endpoints": [
-      {
-        "agencyId": "lirr",
-        "stationName": "Far Rockaway",
-        "feedStopIds": [
-          "65"
-        ]
-      },
-      {
-        "agencyId": "mta-bus",
-        "stationName": "NAMEOKE ST/REDFERN AV",
-        "feedStopIds": [
-          "505499",
-          "701042"
-        ]
-      }
-    ]
-  },
-  {
     "id": "lirr-mta-bus-grandcentral",
     "endpoints": [
       {
@@ -1936,26 +1897,6 @@
     ]
   },
   {
-    "id": "lirr-mta-bus-inwood",
-    "endpoints": [
-      {
-        "agencyId": "lirr",
-        "stationName": "Inwood",
-        "feedStopIds": [
-          "101"
-        ]
-      },
-      {
-        "agencyId": "mta-bus",
-        "stationName": "BAYVIEW AV /DOUGHTY BLVD",
-        "feedStopIds": [
-          "552456",
-          "552457"
-        ]
-      }
-    ]
-  },
-  {
     "id": "lirr-mta-bus-kewgardens",
     "endpoints": [
       {
@@ -1989,26 +1930,6 @@
         "stationName": "NORTH CONDUIT AV/225 ST",
         "feedStopIds": [
           "500685"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "lirr-mta-bus-lawrence",
-    "endpoints": [
-      {
-        "agencyId": "lirr",
-        "stationName": "Lawrence",
-        "feedStopIds": [
-          "114"
-        ]
-      },
-      {
-        "agencyId": "mta-bus",
-        "stationName": "MOTT AV /LAWRENCE AV",
-        "feedStopIds": [
-          "552463",
-          "552464"
         ]
       }
     ]
@@ -2156,41 +2077,6 @@
     }
   },
   {
-    "id": "lirr-mta-bus-mta-subway-flushingmainstreet",
-    "endpoints": [
-      {
-        "agencyId": "lirr",
-        "stationName": "Flushing Main Street",
-        "stationId": "flushing-main-street"
-      },
-      {
-        "agencyId": "mta-bus",
-        "stationName": "MAIN ST/ROOSEVELT AV",
-        "feedStopIds": [
-          "501367",
-          "551051",
-          "553281",
-          "553460"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Flushing-Main St",
-        "stationId": "flushing"
-      }
-    ],
-    "badgeOffsets": {
-      "lirr": {
-        "dx": 76.6,
-        "dy": 28
-      },
-      "mta-subway": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
-  },
-  {
     "id": "lirr-mta-bus-mta-subway-foresthills",
     "endpoints": [
       {
@@ -2301,6 +2187,55 @@
     ]
   },
   {
+    "id": "lirr-mta-bus-mta-subway-nice-flushingmainstreet",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Flushing Main Street",
+        "stationId": "flushing-main-street"
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MAIN ST/ROOSEVELT AV",
+        "feedStopIds": [
+          "501367",
+          "551051",
+          "553281",
+          "553460"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Flushing-Main St",
+        "stationId": "flushing"
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Flushing",
+        "stationId": "flushing",
+        "feedStopIds": [
+          "1201",
+          "1202"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lirr": {
+        "dx": 77,
+        "dy": 36,
+        "layout": "vertical"
+      },
+      "nice": {
+        "dx": -28,
+        "dy": 28
+      },
+      "mta-subway": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "lirr-mta-bus-mta-subway-nostrandavenue",
     "endpoints": [
       {
@@ -2375,7 +2310,125 @@
     }
   },
   {
-    "id": "lirr-mta-bus-murrayhill",
+    "id": "lirr-mta-bus-nice-broadway",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Broadway",
+        "feedStopIds": [
+          "11"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "SANFORD AV/162 ST",
+        "feedStopIds": [
+          "500861",
+          "500923",
+          "501076"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "162 St / Sanford",
+        "feedStopIds": [
+          "1508",
+          "4695"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-mta-bus-nice-farrockaway",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Far Rockaway",
+        "feedStopIds": [
+          "65"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "NAMEOKE ST/REDFERN AV",
+        "feedStopIds": [
+          "505499",
+          "701042"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Nameoke St / Central",
+        "feedStopIds": [
+          "2312",
+          "2313",
+          "5127"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-mta-bus-nice-inwood",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Inwood",
+        "feedStopIds": [
+          "101"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "CENTRAL AV/VIRGINIA ST",
+        "feedStopIds": [
+          "552456",
+          "552457",
+          "552704",
+          "552705"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Doughty Bl / Central",
+        "feedStopIds": [
+          "2310",
+          "2311",
+          "5737",
+          "5738"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-mta-bus-nice-lawrence",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Lawrence",
+        "feedStopIds": [
+          "114"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MOTT AV /LAWRENCE AV",
+        "feedStopIds": [
+          "552463",
+          "552464"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Central Ave + Lawrence Ave.",
+        "feedStopIds": [
+          "2330",
+          "5106"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-mta-bus-nice-murrayhill",
     "endpoints": [
       {
         "agencyId": "lirr",
@@ -2390,11 +2443,19 @@
         "feedStopIds": [
           "503927"
         ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "149 St / Sanford",
+        "feedStopIds": [
+          "1519",
+          "4691"
+        ]
       }
     ]
   },
   {
-    "id": "lirr-mta-bus-queensvillage",
+    "id": "lirr-mta-bus-nice-queensvillage",
     "endpoints": [
       {
         "agencyId": "lirr",
@@ -2405,9 +2466,20 @@
       },
       {
         "agencyId": "mta-bus",
-        "stationName": "AMBOY LN/JAMAICA AV",
+        "stationName": "JAMAICA AV/SPRINGFIELD BLVD",
         "feedStopIds": [
-          "500298"
+          "500298",
+          "501957",
+          "503058"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Springfield & Jamaica",
+        "stationId": "springfield-jamaica",
+        "feedStopIds": [
+          "1123",
+          "1124"
         ]
       }
     ]
@@ -2471,6 +2543,910 @@
     ]
   },
   {
+    "id": "lirr-nice-baldwin",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Baldwin",
+        "feedStopIds": [
+          "225"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Grand Ave + Baldwin LIRR Station",
+        "feedStopIds": [
+          "2568",
+          "2569",
+          "2570",
+          "2584",
+          "4884"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-bellmore",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Bellmore",
+        "feedStopIds": [
+          "16"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Bellmore LIRR Station",
+        "feedStopIds": [
+          "6210",
+          "6211",
+          "7405"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-carleplace",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Carle Place",
+        "feedStopIds": [
+          "39"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Atlantic Av / Cherry Ln",
+        "feedStopIds": [
+          "1671",
+          "1673",
+          "1767",
+          "5165"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-cedarhurst",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Cedarhurst",
+        "feedStopIds": [
+          "32"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Central Ave + Spruce St.",
+        "feedStopIds": [
+          "2303",
+          "2375",
+          "278",
+          "5107"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-countrylifepress",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Country Life Press",
+        "feedStopIds": [
+          "36"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "N Franklin Ave + 4th St",
+        "feedStopIds": [
+          "2635",
+          "2669",
+          "4927"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-farmingdale",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Farmingdale",
+        "stationId": "farmingdale"
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Conklin St + Secatogue Ave",
+        "feedStopIds": [
+          "3459",
+          "3495"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-freeport",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Freeport",
+        "stationId": "freeport"
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Freeport Station",
+        "stationId": "freeport",
+        "feedStopIds": [
+          "2604",
+          "2688",
+          "2903",
+          "2904",
+          "2905",
+          "2908",
+          "8902",
+          "8903"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "nice": {
+        "dx": 0,
+        "dy": 36
+      },
+      "lirr": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "lirr-nice-gibson",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Gibson",
+        "feedStopIds": [
+          "66"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Gibson LIRR Sta.",
+        "feedStopIds": [
+          "226",
+          "3",
+          "479",
+          "484",
+          "609",
+          "611",
+          "9221",
+          "9222",
+          "9223",
+          "9254",
+          "9255",
+          "9256"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-glenhead",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Glen Head",
+        "feedStopIds": [
+          "71"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Glen Cove Ave + Glen Head Rd",
+        "feedStopIds": [
+          "220",
+          "443"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-glenstreet",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Glen Street",
+        "feedStopIds": [
+          "76"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Glen St + Glen St LIRR Station",
+        "feedStopIds": [
+          "2188",
+          "2189",
+          "2196",
+          "4883"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-greatneck",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Great Neck",
+        "stationId": "great-neck"
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Great Neck Station",
+        "stationId": "great-neck",
+        "feedStopIds": [
+          "3260",
+          "3261",
+          "6101",
+          "6102",
+          "9142"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lirr": {
+        "dx": -68.9,
+        "dy": -28
+      },
+      "nice": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "lirr-nice-greenvale",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Greenvale",
+        "feedStopIds": [
+          "77"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Greenvale LIRR Station",
+        "feedStopIds": [
+          "2172",
+          "2173",
+          "2219",
+          "442"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-hempsteadgardens",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Hempstead Gardens",
+        "feedStopIds": [
+          "85"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Chestnut St / Woodfield",
+        "feedStopIds": [
+          "1010",
+          "1012",
+          "8107"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-hewlett",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Hewlett",
+        "feedStopIds": [
+          "94"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "West Broadway & Franklin Ave.",
+        "feedStopIds": [
+          "2291",
+          "2343",
+          "2344",
+          "2366",
+          "5114",
+          "5124",
+          "5130",
+          "5131"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-islandpark",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Island Park",
+        "feedStopIds": [
+          "99"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Warwick Rd / Long Beach",
+        "feedStopIds": [
+          "4485",
+          "5927",
+          "983",
+          "985"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-lakeview",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Lakeview",
+        "feedStopIds": [
+          "124"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Eagle Av / Woodfield",
+        "feedStopIds": [
+          "4401",
+          "4402",
+          "4779",
+          "8102"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-longbeach",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Long Beach",
+        "stationId": "long-beach"
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Long Beach",
+        "stationId": "long-beach",
+        "feedStopIds": [
+          "1134",
+          "2383",
+          "2701",
+          "2704",
+          "976"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lirr": {
+        "dx": 0,
+        "dy": 28
+      },
+      "nice": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "lirr-nice-lynbrook",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Lynbrook",
+        "stationId": "lynbrook"
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Lynbrook RR",
+        "feedStopIds": [
+          "2403",
+          "5135",
+          "7301",
+          "7302",
+          "823"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-malverne",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Malverne",
+        "feedStopIds": [
+          "142"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "St Thomas Pl / Hempstead",
+        "feedStopIds": [
+          "2262",
+          "2301",
+          "2302",
+          "2358"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-massapequa",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Massapequa",
+        "feedStopIds": [
+          "136"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Massapequa LIRR Station",
+        "feedStopIds": [
+          "3201",
+          "3202",
+          "390",
+          "5445"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-massapequapark",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Massapequa Park",
+        "feedStopIds": [
+          "135"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Sunrise Hwy & Park Blvd (FS)",
+        "feedStopIds": [
+          "3942",
+          "5943"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-merrick",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Merrick",
+        "feedStopIds": [
+          "226"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Hewlett Av / Sunrise",
+        "feedStopIds": [
+          "4963",
+          "4964"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-mineola",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Mineola",
+        "stationId": "mineola"
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Mineola",
+        "stationId": "mineola",
+        "feedStopIds": [
+          "4601",
+          "4603",
+          "4604"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lirr": {
+        "dx": 70.9,
+        "dy": 28
+      },
+      "nice": {
+        "dx": 55.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "lirr-nice-newhydepark",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "New Hyde Park",
+        "feedStopIds": [
+          "152"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "New Hyde Park & Jericho",
+        "stationId": "new-hyde-park-jericho",
+        "feedStopIds": [
+          "2107",
+          "4101",
+          "4102",
+          "4103",
+          "4104",
+          "8205"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-portwashington",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Port Washington",
+        "stationId": "port-washington"
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Haven Av / Main",
+        "feedStopIds": [
+          "1828",
+          "1847",
+          "1850",
+          "6701",
+          "6702",
+          "8506"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-rockvillecentre",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Rockville Centre",
+        "stationId": "rockville-centre"
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Rockville Centre Station",
+        "stationId": "rockville-centre",
+        "feedStopIds": [
+          "1046",
+          "1188",
+          "24",
+          "247",
+          "2501",
+          "2502",
+          "2503",
+          "2504",
+          "4518",
+          "830"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lirr": {
+        "dx": -28,
+        "dy": 28
+      },
+      "nice": {
+        "dx": 53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "lirr-nice-roslyn",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Roslyn",
+        "feedStopIds": [
+          "182"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Roslyn LIRR Station",
+        "feedStopIds": [
+          "1837",
+          "211",
+          "2157",
+          "2194",
+          "434",
+          "6912"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-seacliff",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Sea Cliff",
+        "feedStopIds": [
+          "185"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Sea Cliff Ave at Sea Cliff LIRR Sta",
+        "feedStopIds": [
+          "2185",
+          "2200",
+          "4699",
+          "5536"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-seaford",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Seaford",
+        "feedStopIds": [
+          "187"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Brooklyn Av / Washington",
+        "feedStopIds": [
+          "3101",
+          "3102",
+          "3146",
+          "3170"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-stewartmanor",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Stewart Manor",
+        "feedStopIds": [
+          "195"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "New Hyde Park Rd + Plaza Rd",
+        "feedStopIds": [
+          "2109",
+          "8126",
+          "8127",
+          "8206"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-suffolk-county-transit-amityville",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Amityville",
+        "feedStopIds": [
+          "8"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Amityville Sta",
+        "feedStopIds": [
+          "9125"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Amityville LIRR",
+        "stationId": "amityville",
+        "feedStopIds": [
+          "11259878",
+          "11260046",
+          "11260065",
+          "11284126",
+          "11284369",
+          "11350249",
+          "11350250",
+          "11449172",
+          "11449179",
+          "11449180"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-suffolk-county-transit-hicksville",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Hicksville",
+        "stationId": "hicksville"
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Hicksville Station",
+        "stationId": "hicksville",
+        "feedStopIds": [
+          "1611",
+          "1786",
+          "333",
+          "4902",
+          "4903",
+          "4904",
+          "4905",
+          "4906",
+          "4909",
+          "9114",
+          "9115",
+          "9127",
+          "9128",
+          "9129"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "N Newbridge Rd/W Barclay St",
+        "feedStopIds": [
+          "12664290",
+          "12666962"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lirr": {
+        "dx": -70.9,
+        "dy": -28
+      },
+      "nice": {
+        "dx": 55.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "lirr-nice-valleystream",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Valley Stream",
+        "stationId": "valley-stream"
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Valley Stream Sta",
+        "feedStopIds": [
+          "229",
+          "490",
+          "591",
+          "5978",
+          "6",
+          "604",
+          "606",
+          "9229",
+          "9230",
+          "9248",
+          "9249",
+          "9253"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-westbury",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Westbury",
+        "feedStopIds": [
+          "213"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Westbury",
+        "stationId": "westbury",
+        "feedStopIds": [
+          "1655",
+          "1772",
+          "2461",
+          "4664",
+          "5203",
+          "5204"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-westhempstead",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "West Hempstead",
+        "feedStopIds": [
+          "216"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Hempstead Av / Woodfield Rd",
+        "feedStopIds": [
+          "1016",
+          "1018",
+          "1099",
+          "2337",
+          "5133"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-nice-woodmere",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Woodmere",
+        "feedStopIds": [
+          "217"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "West Broadway + Narrow La.",
+        "feedStopIds": [
+          "2101",
+          "2102",
+          "2297",
+          "2298",
+          "2342"
+        ]
+      }
+    ]
+  },
+  {
     "id": "lirr-nyc-ferry-long-island-city",
     "endpoints": [
       {
@@ -2518,35 +3494,6 @@
         "dy": -36
       }
     }
-  },
-  {
-    "id": "lirr-suffolk-county-transit-amityville",
-    "endpoints": [
-      {
-        "agencyId": "lirr",
-        "stationName": "Amityville",
-        "feedStopIds": [
-          "8"
-        ]
-      },
-      {
-        "agencyId": "suffolk-county-transit",
-        "stationName": "Amityville LIRR",
-        "stationId": "amityville",
-        "feedStopIds": [
-          "11259878",
-          "11260046",
-          "11260065",
-          "11284126",
-          "11284369",
-          "11350249",
-          "11350250",
-          "11449172",
-          "11449179",
-          "11449180"
-        ]
-      }
-    ]
   },
   {
     "id": "lirr-suffolk-county-transit-babylon",
@@ -2733,24 +3680,6 @@
         "feedStopIds": [
           "11333117",
           "11335442"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "lirr-suffolk-county-transit-hicksville",
-    "endpoints": [
-      {
-        "agencyId": "lirr",
-        "stationName": "Hicksville",
-        "stationId": "hicksville"
-      },
-      {
-        "agencyId": "suffolk-county-transit",
-        "stationName": "Hicksville LIRR",
-        "feedStopIds": [
-          "12664290",
-          "12666962"
         ]
       }
     ]
@@ -4361,27 +5290,6 @@
         "agencyId": "mta-subway",
         "stationName": "168 St / Washington Heights",
         "stationId": "washington-heights"
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-169st",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "HILLSIDE AV/168 PL",
-        "feedStopIds": [
-          "501320",
-          "503984"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "169 St",
-        "feedStopIds": [
-          "F02N",
-          "F02S"
-        ]
       }
     ]
   },
@@ -8381,23 +9289,6 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-farrockawaymottav",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "MOTT AV/BEACH 22 ST",
-        "feedStopIds": [
-          "553449"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Far Rockaway-Mott Av",
-        "stationId": "far-rockaway"
-      }
-    ]
-  },
-  {
     "id": "mta-bus-mta-subway-flatbushavbrooklyncollege",
     "endpoints": [
       {
@@ -9240,44 +10131,6 @@
         "agencyId": "mta-subway",
         "stationName": "Jackson Hts-Roosevelt Av",
         "stationId": "jackson-heights"
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-jamaica179st",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "HILLSIDE AV/179 PL",
-        "feedStopIds": [
-          "505186",
-          "505193"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Jamaica-179 St",
-        "stationId": "jamaica-179"
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-jamaicacenteryorkcollege",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "JAMAICA CENTER/BAY E",
-        "feedStopIds": [
-          "701019"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Jamaica Center-York College",
-        "feedStopIds": [
-          "G05N",
-          "G05S"
-        ]
       }
     ]
   },
@@ -10170,6 +11023,132 @@
         ]
       }
     ]
+  },
+  {
+    "id": "mta-bus-mta-subway-nice-farrockawaymottav",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MOTT AV /CENTRAL AV",
+        "feedStopIds": [
+          "552445",
+          "553449"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Far Rockaway-Mott Av",
+        "stationId": "far-rockaway"
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Mott Av / Central",
+        "feedStopIds": [
+          "1003",
+          "1004"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-mta-subway-nice-jamaica179st",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "HILLSIDE AV/179 PL",
+        "feedStopIds": [
+          "505186",
+          "505193"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Jamaica-179 St",
+        "stationId": "jamaica-179"
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "179 St / Hillside",
+        "feedStopIds": [
+          "1119",
+          "1120",
+          "204"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-mta-subway-nice-jamaicacenteryorkcollege",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "JAMAICA CENTER/BAY E",
+        "feedStopIds": [
+          "701019"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Jamaica Center-York College",
+        "feedStopIds": [
+          "G05N",
+          "G05S"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Jamaica Center",
+        "stationId": "jamaica-center",
+        "feedStopIds": [
+          "1101",
+          "1102"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-mta-subway-nice-merrickblvdarcherav",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "Merrick Blvd / Archer Av",
+        "stationId": "q44-sbs-merrick-blvd-archer-av",
+        "feedStopIds": [
+          "501320",
+          "503964",
+          "503984",
+          "504529",
+          "804061"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "169 St",
+        "feedStopIds": [
+          "F02N",
+          "F02S"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Jamaica Bus Terminal",
+        "stationId": "jamaica-bus-terminal",
+        "feedStopIds": [
+          "1111",
+          "6206"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "nice": {
+        "dx": 0,
+        "dy": 36
+      },
+      "mta-bus": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "mta-bus-mta-subway-northernblvd",
@@ -11911,6 +12890,143 @@
     ]
   },
   {
+    "id": "mta-bus-nice-bellnorthern-6097e7b0e6b0",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "NORTHERN BLVD/BELL BLVD",
+        "feedStopIds": [
+          "500877"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Bell & Northern",
+        "stationId": "bell-northern"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-nice-bellnorthern-d2c29f2a118e",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "NORTHERN BLVD/BELL BLVD",
+        "feedStopIds": [
+          "500907"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Bell & Northern",
+        "stationId": "bell-northern"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-nice-marathonnorthern-9b285728785b",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "NORTHERN BLVD/MARATHON PKWY",
+        "feedStopIds": [
+          "500889"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Marathon & Northern",
+        "stationId": "marathon-northern"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-nice-marathonnorthern-df1dba738f48",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "NORTHERN BLVD/MARATHON PKWY",
+        "feedStopIds": [
+          "500896"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Marathon & Northern",
+        "stationId": "marathon-northern"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-nice-springfieldhillside-059062609c12",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "SPRINGFIELD BLVD/HILLSIDE AVE",
+        "feedStopIds": [
+          "804228"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Springfield & Hillside",
+        "stationId": "springfield-hillside"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-nice-springfieldhillside-0d1b0593b0e2",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "HILLSIDE AV/SPRINGFIELD BLVD",
+        "feedStopIds": [
+          "500026"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Springfield & Hillside",
+        "stationId": "springfield-hillside"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-nice-springfieldmerrick-26632a2d0d42",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MERRICK BLVD/RIDGEDALE AV",
+        "feedStopIds": [
+          "500587"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Springfield & Merrick",
+        "stationId": "springfield-merrick"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-nice-springfieldmerrick-8487c6f5d979",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MERRICK BLVD/SPRINGFIELD BLVD",
+        "feedStopIds": [
+          "500551",
+          "500586"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Springfield & Merrick",
+        "stationId": "springfield-merrick"
+      }
+    ]
+  },
+  {
     "id": "mta-bus-ny-waterway-brookfieldplace",
     "endpoints": [
       {
@@ -12228,6 +13344,48 @@
         "agencyId": "path",
         "stationName": "World Trade Center",
         "stationId": "world-trade-center"
+      }
+    ]
+  },
+  {
+    "id": "nice-suffolk-county-transit-farmingdalestatecollege",
+    "endpoints": [
+      {
+        "agencyId": "nice",
+        "stationName": "Farmingdale State College",
+        "stationId": "farmingdale-state"
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Farmingdale State College",
+        "stationId": "farmingdale-state"
+      }
+    ],
+    "badgeOffsets": {
+      "nice": {
+        "dx": 49.65,
+        "dy": 0
+      },
+      "suffolk-county-transit": {
+        "dx": 68.9,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "nice-suffolk-county-transit-waltwhitmanshops",
+    "endpoints": [
+      {
+        "agencyId": "nice",
+        "stationName": "Walt Whitman Bus Term",
+        "feedStopIds": [
+          "9101"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Walt Whitman Shops",
+        "stationId": "walt-whitman"
       }
     ]
   },
