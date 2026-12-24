@@ -109,7 +109,6 @@
     {
       "type": "web",
       "url": "https://mountainrides.org/",
-      "format": "html",
       "parser": "notice-blocks",
       "noticeBlocks": {
         "block": ".awb-marquee-left",
