@@ -1561,6 +1561,145 @@
     ]
   },
   {
+    "id": "arcadia-transit-foothill-transit-cityhall",
+    "endpoints": [
+      {
+        "agencyId": "arcadia-transit",
+        "stationName": "City Hall",
+        "stationId": "city-hall"
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Huntington Dr and Centennial Way E",
+        "feedStopIds": [
+          "1771-a2",
+          "1782-a2",
+          "2833-a2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arcadia-transit-foothill-transit-la-metro-rail-arcadia",
+    "endpoints": [
+      {
+        "agencyId": "arcadia-transit",
+        "stationName": "Arcadia Station",
+        "stationId": "arcadia-station",
+        "feedStopIds": [
+          "133388",
+          "133394",
+          "133427",
+          "133437",
+          "133450"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Huntington Dr & First Ave",
+        "stationId": "arcadia",
+        "feedStopIds": [
+          "1753-a2",
+          "1754-a2",
+          "1812-a2",
+          "1813-a2",
+          "3688-a2"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Arcadia",
+        "stationId": "arcadia"
+      }
+    ],
+    "badgeOffsets": {
+      "arcadia-transit": {
+        "dx": -79,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "foothill-transit": {
+        "dx": 28,
+        "dy": -28
+      },
+      "la-metro-rail": {
+        "dx": 28,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "arcadia-transit-foothill-transit-liveoaksantaanita-39f2bcdb0a0e",
+    "endpoints": [
+      {
+        "agencyId": "arcadia-transit",
+        "stationName": "Live Oak & Santa Anita",
+        "stationId": "live-oak-santa-anita"
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Live Oak Ave and Greenfield Ave W",
+        "feedStopIds": [
+          "1932-a1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arcadia-transit-foothill-transit-liveoaksantaanita-aec744a243a4",
+    "endpoints": [
+      {
+        "agencyId": "arcadia-transit",
+        "stationName": "Live Oak & Santa Anita",
+        "stationId": "live-oak-santa-anita"
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Live Oak Ave and Santa Anita Ave E",
+        "feedStopIds": [
+          "1938-a1",
+          "1941-a1",
+          "2416-a1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arcadia-transit-foothill-transit-mallpromenade",
+    "endpoints": [
+      {
+        "agencyId": "arcadia-transit",
+        "stationName": "Mall Promenade",
+        "stationId": "mall-promenade"
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Huntington Dr and Baldwin Ave W",
+        "feedStopIds": [
+          "1759-a2",
+          "1760-a2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arcadia-transit-foothill-transit-sycamore2nd",
+    "endpoints": [
+      {
+        "agencyId": "arcadia-transit",
+        "stationName": "Sycamore & 2nd",
+        "stationId": "sycamore-2nd"
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Foothill Blvd and Second Ave W",
+        "feedStopIds": [
+          "3699-a2"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bart-presidio-go-sf-muni-embarcadero",
     "endpoints": [
       {
@@ -4587,36 +4726,6 @@
         "stationId": "glendora"
       }
     ]
-  },
-  {
-    "id": "foothill-transit-la-metro-rail-huntingtondrfirstave",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Huntington Dr & First Ave",
-        "stationId": "arcadia",
-        "feedStopIds": [
-          "1753-a2",
-          "1754-a2",
-          "3688-a2"
-        ]
-      },
-      {
-        "agencyId": "la-metro-rail",
-        "stationName": "Arcadia",
-        "stationId": "arcadia"
-      }
-    ],
-    "badgeOffsets": {
-      "la-metro-rail": {
-        "dx": 0,
-        "dy": -28
-      },
-      "foothill-transit": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
   },
   {
     "id": "foothill-transit-la-metro-rail-irwindale",
