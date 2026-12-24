@@ -4393,6 +4393,25 @@
       },
       "tripBuckets": 4
     },
+    "santa-clara-vta": {
+      "sourceHash": "48553aac899e45b61f0a40f6cd7c716c844256627d626690014a9db7ba75b11b",
+      "generation": "eb1cbc78c6d515b13d553c063d127711981c7c6ce09a6649a057dd1acd276ffe",
+      "scope": {
+        "hash": "d5b2d3b54e0407637e67d1ab10f94d92eee20ef8f0608c1632b683521cc2412b",
+        "bytes": 55528
+      },
+      "trips": {
+        "0": {
+          "hash": "d8e2b348d2278cf5bbef3a00fd699a639ee397bc5f4b4dc417081ff933d1cfa8",
+          "bytes": 45417
+        },
+        "1": {
+          "hash": "5a5c156023412eb1f4cabfe8385a10027bdfe2eab8bfb256723fc64457945f8c",
+          "bytes": 45391
+        }
+      },
+      "tripBuckets": 2
+    },
     "santa-clarita-transit": {
       "sourceHash": "e68144f120445b0b2883d63dbcab9dcdbe0463ebabd83c67571da1c55be8c0b4",
       "generation": "749cdcaea9c7622cfba07f0650704a99c4edf31817ede0f44da94632dedd3d9d",
