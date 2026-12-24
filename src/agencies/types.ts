@@ -1602,8 +1602,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     kind: Schema.Literal("cadavl_swiv"),
     format: Schema.Literal("json"),
     timeZone: TimeZoneSchema,
-    /** Seed-generated: static stop_id to SWIV `idPointArret`. */
-    stopMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** Seed-generated: static stop_id to SWIV `idPointArret`, or to each of them. */
+    stopMap: Schema.Record(
+      NonBlankStringSchema,
+      Schema.Union([NonBlankStringSchema, Schema.NonEmptyArray(NonBlankStringSchema)]),
+    ),
     /** Seed-generated: SWIV `idLigne` to static route_id. */
     lineMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
     /** SWIV `mnemo` to static route_id, for a line that neither id nor short name joins. */
