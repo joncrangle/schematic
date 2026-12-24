@@ -1,0 +1,520 @@
+{
+  "viewBoxWidth": 1000,
+  "viewBoxHeight": 820,
+  "lines": [
+    {
+      "id": "2542",
+      "name": "Orange Loop",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 100,
+          "y": 100
+        },
+        {
+          "x": 260,
+          "y": 100
+        },
+        {
+          "x": 410,
+          "y": 100
+        },
+        {
+          "x": 440,
+          "y": 250
+        },
+        {
+          "x": 600,
+          "y": 250
+        },
+        {
+          "x": 700,
+          "y": 350
+        },
+        {
+          "x": 800,
+          "y": 450
+        },
+        {
+          "x": 800,
+          "y": 580
+        },
+        {
+          "x": 900,
+          "y": 530
+        }
+      ]
+    },
+    {
+      "id": "2543",
+      "name": "Purple Loop",
+      "color": "#9467BD",
+      "points": [
+        {
+          "x": 100,
+          "y": 700
+        },
+        {
+          "x": 220,
+          "y": 620
+        },
+        {
+          "x": 360,
+          "y": 730
+        },
+        {
+          "x": 480,
+          "y": 640
+        },
+        {
+          "x": 480,
+          "y": 520
+        },
+        {
+          "x": 540,
+          "y": 390
+        },
+        {
+          "x": 600,
+          "y": 250
+        },
+        {
+          "x": 520,
+          "y": 310
+        },
+        {
+          "x": 440,
+          "y": 250
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "donington",
+      "name": "Donington Cir",
+      "x": 100,
+      "y": 100,
+      "lines": ["2542"],
+      "label": {
+        "x": 100,
+        "y": 74,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kenilworth",
+      "name": "Kenilworth Dr",
+      "x": 260,
+      "y": 100,
+      "lines": ["2542"],
+      "label": {
+        "x": 260,
+        "y": 132,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-rd",
+      "name": "West Rd",
+      "x": 410,
+      "y": 100,
+      "lines": ["2542"],
+      "label": {
+        "x": 410,
+        "y": 74,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bykota",
+      "name": "Bykota Senior Center",
+      "x": 440,
+      "y": 250,
+      "lines": ["2542", "2543"],
+      "label": {
+        "x": 418,
+        "y": 244,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "town-center",
+      "name": "Towson Town Center",
+      "x": 600,
+      "y": 250,
+      "lines": ["2542", "2543"],
+      "label": {
+        "x": 614,
+        "y": 228,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "black-decker",
+      "name": "E. Joppa Rd at Black & Decker",
+      "x": 700,
+      "y": 350,
+      "lines": ["2542"],
+      "label": {
+        "x": 722,
+        "y": 350,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "towson-place",
+      "name": "Towson Place",
+      "x": 800,
+      "y": 450,
+      "lines": ["2542"],
+      "label": {
+        "x": 820,
+        "y": 432,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "calvert-hall",
+      "name": "Calvert Hall",
+      "x": 800,
+      "y": 580,
+      "lines": ["2542"],
+      "label": {
+        "x": 800,
+        "y": 612,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lasalle",
+      "name": "LaSalle Rd at SECU",
+      "x": 900,
+      "y": 530,
+      "lines": ["2542"],
+      "label": {
+        "x": 900,
+        "y": 504,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "penn-york",
+      "name": "York Rd at Pennsylvania Ave",
+      "x": 540,
+      "y": 390,
+      "lines": ["2543"],
+      "label": {
+        "x": 562,
+        "y": 398,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aigburth",
+      "name": "York Rd at Aigburth Rd",
+      "x": 480,
+      "y": 520,
+      "lines": ["2543"],
+      "label": {
+        "x": 502,
+        "y": 520,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-joseph",
+      "name": "York Rd at St. Joseph Hospital",
+      "x": 480,
+      "y": 640,
+      "lines": ["2543"],
+      "label": {
+        "x": 502,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "drumcastle",
+      "name": "Drumcastle",
+      "x": 360,
+      "y": 730,
+      "lines": ["2543"],
+      "label": {
+        "x": 360,
+        "y": 762,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sheppard-pratt",
+      "name": "Sheppard Pratt",
+      "x": 220,
+      "y": 620,
+      "lines": ["2543"],
+      "label": {
+        "x": 220,
+        "y": 594,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gbmc",
+      "name": "GBMC",
+      "x": 100,
+      "y": 700,
+      "lines": ["2543"],
+      "label": {
+        "x": 100,
+        "y": 732,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "2542": [
+      "donington",
+      "kenilworth",
+      "west-rd",
+      "bykota",
+      "town-center",
+      "black-decker",
+      "towson-place",
+      "calvert-hall",
+      "lasalle"
+    ],
+    "2543": [
+      "gbmc",
+      "sheppard-pratt",
+      "drumcastle",
+      "st-joseph",
+      "aigburth",
+      "penn-york",
+      "town-center",
+      "bykota"
+    ]
+  },
+  "stationAliases": {
+    "id:54913": "donington",
+    "id:54910": "kenilworth",
+    "id:54911": "kenilworth",
+    "id:54908": "west-rd",
+    "id:54909": "west-rd",
+    "id:207673": "bykota",
+    "id:207674": "bykota",
+    "id:54872": "town-center",
+    "id:54899": "town-center",
+    "id:54897": "black-decker",
+    "id:54898": "black-decker",
+    "id:54896": "towson-place",
+    "id:54893": "calvert-hall",
+    "id:54892": "lasalle",
+    "id:54873": "penn-york",
+    "id:54874": "penn-york",
+    "id:54877": "aigburth",
+    "id:54878": "aigburth",
+    "id:54879": "st-joseph",
+    "id:54880": "st-joseph",
+    "id:225595": "drumcastle",
+    "id:222744": "drumcastle",
+    "id:54887": "sheppard-pratt",
+    "id:54889": "gbmc"
+  },
+  "badges": [
+    {
+      "line": "2542",
+      "num": "O",
+      "x": 180,
+      "y": 70,
+      "color": "#FF7F0E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2543",
+      "num": "P",
+      "x": 200,
+      "y": 700,
+      "color": "#9467BD",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1000,
+      "minY": 30,
+      "maxY": 790
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -76.627,
+    "refLonEast": -76.576,
+    "refXWest": 100,
+    "refXEast": 900,
+    "refLatNorth": 39.412,
+    "refLatSouth": 39.373,
+    "refYNorth": 100,
+    "refYSouth": 730
+  },
+  "departureStopAliases": {
+    "id:54869": "town-center"
+  },
+  "stationIndex": [
+    {
+      "id": "bykota",
+      "schematicId": "bykota",
+      "name": "Bykota Senior Center",
+      "lat": 39.403376,
+      "lon": -76.609426,
+      "lines": ["2542", "2543"],
+      "platformIds": ["207673", "207674"],
+      "departureRouteIds": ["2542", "2543"]
+    },
+    {
+      "id": "54893",
+      "schematicId": "calvert-hall",
+      "name": "Calvert Hall",
+      "lat": 39.392970247,
+      "lon": -76.5822769,
+      "lines": ["2542"],
+      "platformIds": ["54893"],
+      "departureRouteIds": ["2542"]
+    },
+    {
+      "id": "54913",
+      "schematicId": "donington",
+      "name": "Donington Cir",
+      "lat": 39.411544,
+      "lon": -76.6233,
+      "lines": ["2542"],
+      "platformIds": ["54913"],
+      "departureRouteIds": ["2542"]
+    },
+    {
+      "id": "drumcastle",
+      "schematicId": "drumcastle",
+      "name": "Drumcastle",
+      "lat": 39.372778069,
+      "lon": -76.60988083,
+      "lines": ["2543"],
+      "platformIds": ["222744", "225595"],
+      "departureRouteIds": ["2543"]
+    },
+    {
+      "id": "black-decker",
+      "schematicId": "black-decker",
+      "name": "E. Joppa Rd at Black & Decker",
+      "lat": 39.400640498,
+      "lon": -76.591874585,
+      "lines": ["2542"],
+      "platformIds": ["54897", "54898"],
+      "departureRouteIds": ["2542"]
+    },
+    {
+      "id": "54889",
+      "schematicId": "gbmc",
+      "name": "GBMC",
+      "lat": 39.390022645,
+      "lon": -76.624731497,
+      "lines": ["2543"],
+      "platformIds": ["54889"],
+      "departureRouteIds": ["2543"]
+    },
+    {
+      "id": "kenilworth",
+      "schematicId": "kenilworth",
+      "name": "Kenilworth Dr",
+      "lat": 39.410432531,
+      "lon": -76.618775006,
+      "lines": ["2542"],
+      "platformIds": ["54910", "54911"],
+      "departureRouteIds": ["2542"]
+    },
+    {
+      "id": "54892",
+      "schematicId": "lasalle",
+      "name": "LaSalle Rd at SECU",
+      "lat": 39.394723498,
+      "lon": -76.576382763,
+      "lines": ["2542"],
+      "platformIds": ["54892"],
+      "departureRouteIds": ["2542"]
+    },
+    {
+      "id": "54887",
+      "schematicId": "sheppard-pratt",
+      "name": "Sheppard Pratt",
+      "lat": 39.39227501,
+      "lon": -76.619724263,
+      "lines": ["2543"],
+      "platformIds": ["54887"],
+      "departureRouteIds": ["2543"]
+    },
+    {
+      "id": "54896",
+      "schematicId": "towson-place",
+      "name": "Towson Place",
+      "lat": 39.396504046,
+      "lon": -76.583040118,
+      "lines": ["2542"],
+      "platformIds": ["54896"],
+      "departureRouteIds": ["2542"]
+    },
+    {
+      "id": "town-center",
+      "schematicId": "town-center",
+      "name": "Towson Town Center",
+      "lat": 39.40402866,
+      "lon": -76.60154353,
+      "lines": ["2542", "2543"],
+      "platformIds": ["54872", "54899"],
+      "departureRouteIds": ["2542", "2543"],
+      "departureStopIds": ["54869"]
+    },
+    {
+      "id": "west-rd",
+      "schematicId": "west-rd",
+      "name": "West Rd",
+      "lat": 39.411368,
+      "lon": -76.614162,
+      "lines": ["2542"],
+      "platformIds": ["54908", "54909"],
+      "departureRouteIds": ["2542"]
+    },
+    {
+      "id": "aigburth",
+      "schematicId": "aigburth",
+      "name": "York Rd at Aigburth Rd",
+      "lat": 39.393166441,
+      "lon": -76.604329729,
+      "lines": ["2543"],
+      "platformIds": ["54877", "54878"],
+      "departureRouteIds": ["2543"]
+    },
+    {
+      "id": "penn-york",
+      "schematicId": "penn-york",
+      "name": "York Rd at Pennsylvania Ave",
+      "lat": 39.400365401,
+      "lon": -76.602354926,
+      "lines": ["2543"],
+      "platformIds": ["54873", "54874"],
+      "departureRouteIds": ["2543"]
+    },
+    {
+      "id": "st-joseph",
+      "schematicId": "st-joseph",
+      "name": "York Rd at St. Joseph Hospital",
+      "lat": 39.387886153,
+      "lon": -76.606028174,
+      "lines": ["2543"],
+      "platformIds": ["54879", "54880"],
+      "departureRouteIds": ["2543"]
+    }
+  ]
+}
