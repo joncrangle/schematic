@@ -37,6 +37,7 @@ import { DecodedFeedSchema, type DecodedFeed, type GenericAlert } from "./gtfsRe
 import {
   DEFAULT_FETCH_ATTEMPTS,
   DEFAULT_FETCH_RETRY_DELAY_MS,
+  isRetryableFeedStatus,
   fetchDecodedFeeds,
   type ConditionalGetStore,
   conditionalCacheKey,
@@ -749,8 +750,14 @@ function alertFeedContext(
       // `attempts` is adapter transport policy, not kernel input: resolve it
       // into the kernel option and keep the request itself kernel-shaped.
       // `onNotModified` stays on the request; the kernel owns reuse.
-      const { attempts, maxCacheAgeMs, timeoutMs, allowLegacyResponseHeaders, ...kernelRequest } =
-        request;
+      const {
+        attempts,
+        retriesRefusals,
+        maxCacheAgeMs,
+        timeoutMs,
+        allowLegacyResponseHeaders,
+        ...kernelRequest
+      } = request;
       // Self-hosted keeps pages only to outlast a failure, so it still reads each one in full.
       const keptPages =
         hostingTarget === "self-hosted" && conditionalStore === undefined && request.onReadFailure
@@ -786,7 +793,13 @@ function alertFeedContext(
               : options.fetch,
           getSecret: options.getSecret,
           devProxyOrigin: options.devProxyOrigin,
-          attempts: hostingTarget === "cloudflare" ? 1 : (attempts ?? DEFAULT_FETCH_ATTEMPTS),
+          attempts:
+            hostingTarget === "cloudflare" && !retriesRefusals
+              ? 1
+              : (attempts ?? DEFAULT_FETCH_ATTEMPTS),
+          ...(retriesRefusals
+            ? { isRetryable: (status) => status === 400 || isRetryableFeedStatus(status) }
+            : {}),
           maxCacheAgeMs,
           retryDelayMs: DEFAULT_FETCH_RETRY_DELAY_MS,
           ...(timeoutMs !== undefined ? { timeoutMs } : {}),

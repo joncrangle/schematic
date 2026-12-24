@@ -2016,6 +2016,43 @@ it.each([
   expect(card!.arrivals[0]!.isLoop).toBe(expected.isLoop);
 });
 
+it("marks a board stale once the timetable lacks most of a feed's trips, which name no route", async () => {
+  const read = async (stored: readonly string[]) => {
+    const trips = ["one", "two", "three"].map((id, index) =>
+      townTrip(encodeString(1, id), [["main-kerb", 3, 5 + index]], id),
+    );
+    const source = createGenericStationsSource({
+      agencyId: "town",
+      routeType: "bus",
+      stations: [townStop("main", "Main Street", 44)],
+      feeds: [
+        {
+          kind: "trip_updates",
+          url: "https://example.test/republished",
+          format: "protobuf",
+          tripDirectionSource: "static",
+        },
+      ],
+      fetch: vi.fn(
+        async () => new Response(new Uint8Array(encodeFeed(1_700_000_000, trips))),
+      ) as typeof fetch,
+      now: () => 1_700_000_000_000,
+      getTripTerminals: () => Effect.succeed(new Map()),
+      getRoutesForTrips: () =>
+        Effect.succeed(
+          new Map(stored.map((id) => [id, { routeId: "4", directionId: 0 as const }])),
+        ),
+    });
+    const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["main"] }));
+    return { stale: card!.arrivalsStale === true, calls: card!.arrivals.flatMap((r) => r.times) };
+  };
+
+  // An excluded route's trips stay unnamed on an ordinary day.
+  expect(await read(["one", "two"])).toMatchObject({ stale: false, calls: { length: 2 } });
+  expect(await read(["one"])).toMatchObject({ stale: true, calls: { length: 1 } });
+  expect(await read([])).toMatchObject({ stale: true, calls: [] });
+});
+
 describe("a detoured trip listed twice", () => {
   // The detour's copy names its trip only in the modified-trip selector.
   const detoured = encodeMessage(

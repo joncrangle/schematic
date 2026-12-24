@@ -52,6 +52,10 @@
       "location": "Where",
       "since": "Since",
       "returns": "Back"
+    },
+    "sentence": {
+      "items": "root.bsa",
+      "sentence": "description.#cdata-section"
     }
   },
   "valid": [
@@ -277,10 +281,7 @@
         {
           "id": 10,
           "out": true,
-          "stops": [
-            "90001",
-            "90002"
-          ],
+          "stops": ["90001", "90002"],
           "name": "Mill Rail",
           "label": "Inbound Elevator",
           "message": null
@@ -288,10 +289,7 @@
         {
           "id": 11,
           "out": true,
-          "stops": [
-            "201",
-            "202"
-          ],
+          "stops": ["201", "202"],
           "name": "Mill",
           "label": "Street Level",
           "message": "<ul><li>No access to Line 1 &amp; Line 2.</li><li>Use the Oak Street elevator, or shuttle bus 9.</li></ul>"
@@ -299,10 +297,7 @@
         {
           "id": 12,
           "out": true,
-          "stops": [
-            "90003",
-            "203"
-          ],
+          "stops": ["90003", "203"],
           "name": "Harbor",
           "label": "Mezzanine Elevator",
           "message": ""
@@ -318,9 +313,7 @@
         {
           "id": 14,
           "out": false,
-          "stops": [
-            "204"
-          ],
+          "stops": ["204"],
           "name": "Park",
           "label": "Elevator",
           "message": ""
@@ -404,10 +397,7 @@
         {
           "id": 10,
           "out": true,
-          "stops": [
-            "90001",
-            "90002"
-          ],
+          "stops": ["90001", "90002"],
           "name": "Mill Rail",
           "label": "Inbound Elevator",
           "message": null
@@ -415,10 +405,7 @@
         {
           "id": 11,
           "out": true,
-          "stops": [
-            "201",
-            "202"
-          ],
+          "stops": ["201", "202"],
           "name": "Mill",
           "label": "Street Level",
           "message": "<ul><li>No access to Line 1 &amp; Line 2.</li><li>Use the Oak Street elevator, or shuttle bus 9.</li></ul>"
@@ -426,10 +413,7 @@
         {
           "id": 12,
           "out": true,
-          "stops": [
-            "90003",
-            "203"
-          ],
+          "stops": ["90003", "203"],
           "name": "Harbor",
           "label": "Mezzanine Elevator",
           "message": ""
@@ -445,9 +429,7 @@
         {
           "id": 14,
           "out": false,
-          "stops": [
-            "204"
-          ],
+          "stops": ["204"],
           "name": "Park",
           "label": "Elevator",
           "message": ""
@@ -514,9 +496,7 @@
         {
           "id": 14,
           "out": false,
-          "stops": [
-            "204"
-          ],
+          "stops": ["204"],
           "name": "Park",
           "label": "Elevator",
           "message": ""
@@ -672,6 +652,373 @@
         "alerts": [],
         "partial": false
       }
+    },
+    {
+      "name": "a sentence naming two elevators",
+      "list": "sentence",
+      "payload": {
+        "root": {
+          "bsa": [
+            {
+              "type": "ELEVATOR",
+              "description": {
+                "#cdata-section": "There are 2 elevators out of service at this time: LAKE: Station; MCAR: Station - Richmond/Bay Point"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "equipment-outages:elevator:LAKE: Station",
+            "title": "Elevator out of service",
+            "description": "Elevator: Station.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "LAKE"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "LAKE: Station",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "",
+                "rawText": "Elevator out of service. Elevator: Station."
+              }
+            ]
+          },
+          {
+            "id": "equipment-outages:elevator:MCAR: Station - Richmond/Bay Point",
+            "title": "Elevator out of service",
+            "description": "Elevator: Station - Richmond/Bay Point.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "MCAR"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "MCAR: Station - Richmond/Bay Point",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "",
+                "rawText": "Elevator out of service. Elevator: Station - Richmond/Bay Point."
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a sentence naming one elevator",
+      "list": "sentence",
+      "payload": {
+        "root": {
+          "bsa": [
+            {
+              "type": "ELEVATOR",
+              "description": {
+                "#cdata-section": "There is 1 elevator out of service at this time: 12TH: Street (West side)"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "equipment-outages:elevator:12TH: Street (West side)",
+            "title": "Elevator out of service",
+            "description": "Elevator: Street (West side).",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "12TH"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "12TH: Street (West side)",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "",
+                "rawText": "Elevator out of service. Elevator: Street (West side)."
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "two elevators described alike",
+      "list": "sentence",
+      "payload": {
+        "root": {
+          "bsa": [
+            {
+              "type": "ELEVATOR",
+              "description": {
+                "#cdata-section": "There are 2 elevators out of service at this time: ELMS: Station; ELMS: Station"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "equipment-outages:elevator:ELMS: Station",
+            "title": "Elevator out of service",
+            "description": "Elevator: Station.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "ELMS"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "ELMS: Station",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "",
+                "rawText": "Elevator out of service. Elevator: Station."
+              }
+            ]
+          },
+          {
+            "id": "equipment-outages:elevator:ELMS: Station:2",
+            "title": "Elevator out of service",
+            "description": "Elevator: Station.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "ELMS"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "ELMS: Station",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "",
+                "rawText": "Elevator out of service. Elevator: Station."
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a stated all-clear",
+      "list": "sentence",
+      "payload": {
+        "root": {
+          "bsa": [
+            {
+              "type": "ELEVATOR",
+              "description": {
+                "#cdata-section": "Attention passengers: All elevators are in service. Thank You."
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [],
+        "partial": false
+      }
+    },
+    {
+      "name": "an older all-clear",
+      "list": "sentence",
+      "payload": {
+        "root": {
+          "bsa": [
+            {
+              "type": "ELEVATOR",
+              "description": {
+                "#cdata-section": "There are no elevators out of service at this time."
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [],
+        "partial": false
+      }
+    },
+    {
+      "name": "a sentence whose count and units disagree, kept whole",
+      "list": "sentence",
+      "payload": {
+        "root": {
+          "bsa": [
+            {
+              "type": "ELEVATOR",
+              "description": {
+                "#cdata-section": "There are 3 elevators out of service at this time: LAKE: Station; MCAR: Station"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "title": "Elevator out of service",
+            "description": "There are 3 elevators out of service at this time: LAKE: Station; MCAR: Station.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [],
+            "equipmentOutages": [
+              {
+                "id": "Elevator",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "",
+                "rawText": "Elevator out of service. There are 3 elevators out of service at this time: LAKE: Station; MCAR: Station."
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a sentence with an unsplit unit, kept whole",
+      "list": "sentence",
+      "payload": {
+        "root": {
+          "bsa": [
+            {
+              "type": "ELEVATOR",
+              "description": {
+                "#cdata-section": "There are 2 elevators out of service at this time: LAKE: Station; the MacArthur street elevator"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "title": "Elevator out of service",
+            "description": "There are 2 elevators out of service at this time: LAKE: Station; the MacArthur street elevator.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [],
+            "equipmentOutages": [
+              {
+                "id": "Elevator",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "",
+                "rawText": "Elevator out of service. There are 2 elevators out of service at this time: LAKE: Station; the MacArthur street elevator."
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a sentence in other words, kept whole",
+      "list": "sentence",
+      "payload": {
+        "root": {
+          "bsa": [
+            {
+              "type": "ELEVATOR",
+              "description": {
+                "#cdata-section": "The following elevators are out of service: Elm Platform Elevator and Harbor Street Elevator"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "title": "Elevator out of service",
+            "description": "The following elevators are out of service: Elm Platform Elevator and Harbor Street Elevator.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [],
+            "equipmentOutages": [
+              {
+                "id": "Elevator",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "",
+                "rawText": "Elevator out of service. The following elevators are out of service: Elm Platform Elevator and Harbor Street Elevator."
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a readable sentence beside an unreadable one",
+      "list": "sentence",
+      "payload": {
+        "root": {
+          "bsa": [
+            {
+              "type": "ELEVATOR",
+              "description": {
+                "#cdata-section": "There is 1 elevator out of service at this time: LAKE: Station"
+              }
+            },
+            {
+              "type": "ELEVATOR",
+              "description": {
+                "#cdata-section": "Expect delays."
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "equipment-outages:elevator:LAKE: Station",
+            "title": "Elevator out of service",
+            "description": "Elevator: Station.",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "equipment-outages",
+            "targets": [
+              {
+                "stopId": "LAKE"
+              }
+            ],
+            "equipmentOutages": [
+              {
+                "id": "LAKE: Station",
+                "type": "elevator",
+                "equipment": "Elevator",
+                "location": "",
+                "rawText": "Elevator out of service. Elevator: Station."
+              }
+            ]
+          }
+        ],
+        "partial": true
+      }
     }
   ],
   "invalid": [
@@ -705,11 +1052,96 @@
           "id": 1,
           "name": "Mill",
           "label": "Elevator",
-          "stops": [
-            "201"
-          ]
+          "stops": ["201"]
         }
       ]
+    },
+    {
+      "name": "an empty sentence",
+      "list": "sentence",
+      "payload": {
+        "root": {
+          "bsa": [
+            {
+              "type": "ELEVATOR",
+              "description": {
+                "#cdata-section": ""
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "an empty sentence list",
+      "list": "sentence",
+      "payload": {
+        "root": {
+          "bsa": []
+        }
+      }
+    },
+    {
+      "name": "a sentence that says nothing of outages",
+      "list": "sentence",
+      "payload": {
+        "root": {
+          "bsa": [
+            {
+              "type": "ELEVATOR",
+              "description": {
+                "#cdata-section": "No advisories issued."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a sentence that counts no elevators",
+      "list": "sentence",
+      "payload": {
+        "root": {
+          "bsa": [
+            {
+              "type": "ELEVATOR",
+              "description": {
+                "#cdata-section": "There are 0 elevators out of service at this time."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a sentence that denies an outage in new words",
+      "list": "sentence",
+      "payload": {
+        "root": {
+          "bsa": [
+            {
+              "type": "ELEVATOR",
+              "description": {
+                "#cdata-section": "Elevators are not out of service."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a refusal in place of a sentence",
+      "list": "sentence",
+      "payload": {
+        "root": {
+          "message": {
+            "error": {
+              "text": "Invalid key",
+              "details": "The api key was missing or invalid."
+            }
+          }
+        }
+      }
     }
   ]
 }
