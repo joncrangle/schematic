@@ -319,6 +319,7 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("arrival_pages"),
   /** Live countdowns asked for one route at one stop, joined to published schedules. */
   Schema.Literal("route_stop_etas"),
+  Schema.Literal("webwatch"),
   Schema.Literal("fleet_integrations"),
   /** Per-terminal ferry sailing boards keyed by operator terminal codes. */
   Schema.Literal("ferry_sailing_boards"),
@@ -1551,6 +1552,16 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     format: Schema.Literal("json"),
     /** Zone of the service's clock times. */
     timeZone: TimeZoneSchema,
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("webwatch"),
+    format: Schema.Literal("json"),
+    /** Zone of the tracker's clock times. */
+    timeZone: TimeZoneSchema,
+    /** Each direction the tracker numbers, with the static `direction_id` it is. */
+    directionIds: Schema.Record(NonBlankStringSchema, Schema.Literals([0, 1])),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,

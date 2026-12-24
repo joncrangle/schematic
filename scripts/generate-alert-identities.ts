@@ -32,6 +32,7 @@ export function alertIdentityNeeds(
           feed.kind === "tripspark" ||
           feed.kind === "infoweb" ||
           feed.kind === "arrival_pages" ||
+          feed.kind === "webwatch" ||
           ((feed.kind === "vehicle_positions" ||
             feed.kind === "trip_updates" ||
             feed.kind === "etaspot" ||

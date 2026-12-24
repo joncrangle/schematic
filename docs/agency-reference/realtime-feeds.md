@@ -27,6 +27,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `infoweb`              | TripSpark (Trapeze) InfoWeb stop boards; see [InfoWeb planners](#tripspark-infoweb-planners)                           |
 | `arrival_pages`        | One HTML arrivals page per stop; see [arrival pages](#arrival-pages)                                                   |
 | `route_stop_etas`      | One JSON estimate per route and stop; see [route and stop estimates](#route-and-stop-estimates)                        |
+| `webwatch`             | Stop times by route, direction and stop; see [WebWatch trackers](#webwatch-trackers)                                   |
 | `swiftly`              | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                                                    |
 | `tsimobile`            | Network-wide JSON train tracking; see [TSI mobile](#tsi-mobile)                                                        |
 | `train_map`            | Encrypted network-wide train map; see [train map](#train-map)                                                          |
@@ -1126,6 +1127,37 @@ it is dropped, but each of those calls explains one bus only. Any further live t
 be a very late departure. When some do, or they go to different places, the bus names each destination it may have, such as
 `Depot or Mall`. Otherwise it takes the nearest trip. An answer must name the stop it was asked for. No fleet
 positions are published.
+
+## WebWatch trackers
+
+Declare `kind: "webwatch"` for a Trapeze TransitMaster WebWatch site, whose pages end in `.aspx` under a
+path such as `/TMWebWatch/`:
+
+```json
+{
+  "kind": "webwatch",
+  "format": "json",
+  "url": "https://tracker.example.org/TMWebWatch/",
+  "timeZone": "America/Chicago",
+  "directionIds": { "1": 0, "2": 0, "3": 1, "4": 1 },
+  "pollIntervalSeconds": 30
+}
+```
+
+Core reads the route list from `MultiRoute.aspx/getRouteInfo` once an hour and stop times from
+`GoogleMap.aspx/getStopTimes`. The tracker's route abbreviations must be static route IDs, and its stop
+IDs must be static stop codes. `directionIds` maps each direction the tracker numbers, such as 2 for
+North, to the static `direction_id`. `Arrivals.aspx/getDirections` lists a route's own.
+
+One request asks for up to 30 pairs of a route and a stop, each in every direction. The tracker fails
+once an answer passes about 100 KB. A read sends at most six such requests, and one that leaves pairs
+out is partial. The tracker lists the next three buses in a direction.
+
+A row without a predicted time is the timetable's own and is left to it, as is a canceled one. Other
+rows take the published call at their scheduled time, or up to 15 minutes later where the bus waits,
+since the tracker states the arrival and the timetable the departure. A bus that no call explains stays
+on the board without a destination. A route the timetable has but the tracker doesn't list has no live
+times. Core reads no positions from this kind.
 
 ## Clever Devices BusTime
 
