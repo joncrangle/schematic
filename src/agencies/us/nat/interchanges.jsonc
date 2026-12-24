@@ -755,6 +755,299 @@
     ]
   },
   {
+    "id": "amtrak-cttransit-berlinamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Berlin Amtrak",
+        "feedStopIds": [
+          "BER"
+        ]
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "Depot Rd @ Berlin RR Stn",
+        "feedStopIds": [
+          "13544",
+          "9868",
+          "9869",
+          "9889"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-cttransit-flixbus-us-hartfordamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Hartford Amtrak Station",
+        "feedStopIds": [
+          "HFD"
+        ]
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "Hartford Union Station",
+        "stationId": "hartford-union",
+        "feedStopIds": [
+          "12051",
+          "12265",
+          "12294",
+          "12719",
+          "7678",
+          "7682",
+          "7898",
+          "7957",
+          "8410",
+          "9168",
+          "9177",
+          "9180",
+          "9328"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Hartford",
+        "stationId": "hartford"
+      }
+    ],
+    "badgeOffsets": {
+      "cttransit": {
+        "dx": 0,
+        "dy": 44
+      },
+      "flixbus-us": {
+        "dx": -72.75,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "amtrak-cttransit-meriden",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Meriden",
+        "feedStopIds": [
+          "MDN"
+        ]
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "Meriden Transit Center",
+        "stationId": "meriden",
+        "feedStopIds": [
+          "12202",
+          "12203",
+          "12204",
+          "12206",
+          "12207",
+          "12800",
+          "12801",
+          "12802",
+          "12834",
+          "12835",
+          "12837",
+          "12924",
+          "12994",
+          "13290",
+          "13317"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-cttransit-metro-north-newhaven",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "New Haven",
+        "feedStopIds": [
+          "STS"
+        ]
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "New Haven Green",
+        "stationId": "nh-green",
+        "feedStopIds": [
+          "10654",
+          "13359",
+          "4327",
+          "4333",
+          "4334",
+          "4337",
+          "4339",
+          "4340",
+          "4344",
+          "4346",
+          "6455",
+          "8359",
+          "8381",
+          "8382",
+          "8462",
+          "8555",
+          "8556",
+          "8922",
+          "9232",
+          "9490",
+          "9509"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "New Haven-State St",
+        "stationId": "new-haven-state-st"
+      }
+    ],
+    "badgeOffsets": {
+      "cttransit": {
+        "dx": 0,
+        "dy": 44
+      },
+      "metro-north": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "amtrak-cttransit-metro-north-stamfordamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Stamford Amtrak Station",
+        "feedStopIds": [
+          "STM"
+        ]
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "Stamford Transportation Center",
+        "stationId": "stamford-tc",
+        "feedStopIds": [
+          "12377",
+          "12378",
+          "12379",
+          "12380",
+          "12762",
+          "6671",
+          "6840",
+          "7060",
+          "7552",
+          "9462",
+          "9580"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Stamford",
+        "stationId": "stamford"
+      }
+    ],
+    "badgeOffsets": {
+      "cttransit": {
+        "dx": 82,
+        "dy": 36,
+        "layout": "vertical"
+      },
+      "metro-north": {
+        "dx": -74.75,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "amtrak-cttransit-oldsaybrookamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Old Saybrook Amtrak Station",
+        "feedStopIds": [
+          "OSB"
+        ]
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "Old Saybrook RR Stn",
+        "feedStopIds": [
+          "10691",
+          "13289"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-cttransit-wallingfordamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Wallingford Amtrak",
+        "feedStopIds": [
+          "WFD"
+        ]
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "Quinnipiac St @ S Colony Rd",
+        "feedStopIds": [
+          "13026",
+          "13052",
+          "13102",
+          "13103",
+          "3528",
+          "3529",
+          "3530",
+          "3531"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-cttransit-windsor",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Windsor",
+        "feedStopIds": [
+          "WND"
+        ]
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "Mechanic St @ opp R R Station",
+        "feedStopIds": [
+          "1658",
+          "1689",
+          "1771",
+          "191",
+          "9301",
+          "9302"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-cttransit-windsorlocks",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Windsor Locks",
+        "feedStopIds": [
+          "WNL"
+        ]
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "Windsor Locks RR Stn @ 229 Main St",
+        "feedStopIds": [
+          "13577"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-dash-alexandria-vre-alexandria",
     "endpoints": [
       {
@@ -1800,23 +2093,6 @@
         "dy": -28
       }
     }
-  },
-  {
-    "id": "amtrak-flixbus-us-hartfordamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Hartford Amtrak Station",
-        "feedStopIds": [
-          "HFD"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Hartford",
-        "stationId": "hartford"
-      }
-    ]
   },
   {
     "id": "amtrak-flixbus-us-high-point-transit-highpoint",
@@ -4316,23 +4592,6 @@
     ]
   },
   {
-    "id": "amtrak-metro-north-newhaven",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "New Haven",
-        "feedStopIds": [
-          "STS"
-        ]
-      },
-      {
-        "agencyId": "metro-north",
-        "stationName": "New Haven-State St",
-        "stationId": "new-haven-state-st"
-      }
-    ]
-  },
-  {
     "id": "amtrak-metro-north-newhavenunion",
     "endpoints": [
       {
@@ -4341,9 +4600,25 @@
         "stationId": "new-haven"
       },
       {
-        "agencyId": "metro-north",
+        "agencyId": "cttransit",
         "stationName": "New Haven Union Station",
-        "stationId": "new-haven-union-station"
+        "stationId": "nh-union",
+        "feedStopIds": [
+          "13297",
+          "4317",
+          "4318",
+          "4321",
+          "4322",
+          "5089",
+          "5090",
+          "5091",
+          "5092",
+          "5093",
+          "5157",
+          "5771",
+          "9284",
+          "9316"
+        ]
       },
       {
         "agencyId": "flixbus-us",
@@ -4351,16 +4626,27 @@
         "feedStopIds": [
           "1b3a311b-3f9a-47da-900e-ea41472736d4"
         ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "New Haven Union Station",
+        "stationId": "new-haven-union-station"
       }
     ],
     "badgeOffsets": {
       "amtrak": {
-        "dx": 80.45,
+        "dx": 80,
+        "dy": 36,
+        "layout": "vertical"
+      },
+      "cttransit": {
+        "dx": 0,
         "dy": 28
       },
       "metro-north": {
-        "dx": -61.2,
-        "dy": -28
+        "dx": -73,
+        "dy": -36,
+        "layout": "vertical"
       }
     }
   },
@@ -4385,23 +4671,6 @@
         "feedStopIds": [
           "269"
         ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-metro-north-stamfordamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Stamford Amtrak Station",
-        "feedStopIds": [
-          "STM"
-        ]
-      },
-      {
-        "agencyId": "metro-north",
-        "stationName": "Stamford",
-        "stationId": "stamford"
       }
     ]
   },

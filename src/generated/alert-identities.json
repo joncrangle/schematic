@@ -1008,6 +1008,29 @@
       },
       "tripBuckets": 1
     },
+    "cttransit": {
+      "sourceHash": "e5990f88aa44685439a5c7a55ad67486fe9f6a6d168916ea0e4741a8c6e08946",
+      "generation": "d4f7f71be58f2785a6251d951f5b8839c8866176ae935979777ed24c2540482d",
+      "trips": {
+        "0": {
+          "hash": "d29ae4ef13f97968c450bc0f49bd121be8b434ced77202932d030c3c815142e8",
+          "bytes": 55879
+        },
+        "1": {
+          "hash": "edfede733fdc4400650cd6b21914f5c84e986d445cd2b68e45c4ebc0c6ca93c6",
+          "bytes": 55852
+        },
+        "2": {
+          "hash": "a2e12bf5dd19bb46dd0b09ddffb913136e8ba495fffc4b431c5b98d3bb28c0b0",
+          "bytes": 55760
+        },
+        "3": {
+          "hash": "5f97f520a18856594d1c8b70835fc3927f126e145b5fee1b2264aed27d42ff5c",
+          "bytes": 55936
+        }
+      },
+      "tripBuckets": 4
+    },
     "culver-citybus": {
       "sourceHash": "130ae0ac7d4b15fe4d57a33c232289cb40fb55cf158be616427cfd5efac66081",
       "generation": "a7ad3144e61014f8a810f556f70ab9df758da5ccb7fa80b86d4a4883caeed02a",

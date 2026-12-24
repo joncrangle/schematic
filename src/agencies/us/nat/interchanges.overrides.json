@@ -817,6 +817,11 @@
           "stationName": "New Haven Union Station"
         },
         {
+          "agencyId": "cttransit",
+          "stationId": "nh-union",
+          "stationName": "New Haven Union Station"
+        },
+        {
           "agencyId": "flixbus-us",
           "stationName": "New Haven Bus Stop",
           "feedStopIds": ["1b3a311b-3f9a-47da-900e-ea41472736d4"]
