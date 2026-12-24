@@ -15,6 +15,22 @@
   },
   "cases": [
     {
+      "name": "links each page once, however often a card repeats it",
+      "noticeBlocks": {
+        "block": ".card",
+        "title": ".name"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><main><div class=\"card\"><a class=\"name\" href=\"/notices/8\">Elm St detour</a><p>Use Oak St.</p><a href=\"/notices/8\">Internal Link</a><a href=\"/map\">Map</a></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#elm-st-detour",
+          "title": "Elm St detour",
+          "description": "Use Oak St.\nInternal Link Map\n[Details](https://example.test/notices/8)\n[Map](https://example.test/map)",
+          "startsAt": 0
+        }
+      ]
+    },
+    {
       "name": "does not repeat a notice that is itself a link as the wording of its link",
       "noticeBlocks": {
         "block": "[href^=\"/notices/\"]",
@@ -890,9 +906,7 @@
           "id": "https://example.test/notices#route-4-main-st",
           "title": "Route 4: Main St",
           "description": "Description: Detour\nStops:\nStop 12\n[Details](https://example.test/notices)",
-          "routeIds": [
-            "R4"
-          ]
+          "routeIds": ["R4"]
         },
         {
           "id": "https://example.test/notices#other-oak-st",
@@ -913,9 +927,7 @@
           "id": "https://example.test/notices#delays",
           "title": "Delays",
           "description": "7, Route 7\nTraffic\n[Details](https://example.test/notices)",
-          "routeIds": [
-            "R7"
-          ]
+          "routeIds": ["R7"]
         },
         {
           "id": "https://example.test/notices#storm",
@@ -958,11 +970,7 @@
       "noticeBlocks": {
         "block": ".content",
         "sections": {
-          "heading": [
-            "h1",
-            "h2",
-            "h3"
-          ],
+          "heading": ["h1", "h2", "h3"],
           "postedDates": true
         },
         "titleRoutes": true
@@ -973,18 +981,13 @@
           "id": "https://example.test/notices#route-4-detour",
           "title": "ROUTE 4 DETOUR",
           "description": "Missed stops:\nStop #1\n[Details](https://example.test/notices)",
-          "routeIds": [
-            "R4"
-          ]
+          "routeIds": ["R4"]
         },
         {
           "id": "https://example.test/notices#detour-for-routes-4-and-7",
           "title": "Detour for Routes 4 and 7",
           "description": "Stop #2 is missed.\n[Details](https://example.test/notices)",
-          "routeIds": [
-            "R4",
-            "R7"
-          ]
+          "routeIds": ["R4", "R7"]
         },
         {
           "id": "https://example.test/notices#stop-3-is-closed-until-further-notice",
@@ -996,9 +999,7 @@
           "id": "https://example.test/notices#route-7",
           "title": "Route 7",
           "description": "Stop #4 is missed.\n[Details](https://example.test/notices)",
-          "routeIds": [
-            "R7"
-          ]
+          "routeIds": ["R7"]
         },
         {
           "id": "https://example.test/notices#monday-march-15-2027",
@@ -1253,7 +1254,56 @@
         }
       ]
     },
-    {"name": "times a notice by its labelled dates alone and reads the route line above them", "noticeBlocks": {"block": ".run", "sections": {"heading": "h1"}, "emptyTexts": ["Rider Alert- Detour"], "labelledDates": true, "routeLine": true}, "html": "<!doctype html><html><head><title>Alerts</title></head><body><main><div class=\"run\"><h1>Rider Alert- Detour</h1><h1>Rider Alert- A</h1><p>Date: March 1, 2027</p><p>#4 &amp; 7 (Half-Hour)</p><p>Start Date &amp; Time: March 2, 2027</p><p>End Date &amp; Time: March 8, 2027</p><h1>Rider Alert- B</h1><p>Date: March 1, 2027</p><p>Route 7</p><p>Start Date &amp; Time: 3/20/2027</p><p>End Date: March 20, 2027, at 5:00 pm</p><h1>Rider Alert- C</h1><p>Date: March 1, 2027</p><p>4 &amp; 25 Shuttle</p><p>Start Date &amp; Time: March 2, 2027</p><p>Estimated End Date: March 3, 2027</p><h1>Rider Alert- D</h1><p>Date: March 1, 2027</p><p>7X</p><p>Start Date &amp; Time: March 2, 2027</p><p>End Date: The next two months</p><h1>Rider Alert- E</h1><p>Date: March 1, 2027</p><p>7X</p><p>Start Date &amp; Time: March 2, 2027</p><p>End Date: March 3, 2027</p><p>Detour until further notice.</p></div></main></body></html>", "notices": [{"id": "https://example.test/notices#rider-alert-a", "title": "Rider Alert- A", "description": "Date: March 1, 2027\n#4 & 7 (Half-Hour)\nStart Date & Time: March 2, 2027\nEnd Date & Time: March 8, 2027\n[Details](https://example.test/notices)", "routeIds": ["R4", "R7"], "startsAt": 1803963600000, "endsAt": 1804568400000}, {"id": "https://example.test/notices#rider-alert-b", "title": "Rider Alert- B", "description": "Date: March 1, 2027\nRoute 7\nStart Date & Time: 3/20/2027\nEnd Date: March 20, 2027, at 5:00 pm\n[Details](https://example.test/notices)", "routeIds": ["R7"], "startsAt": 1805515200000, "endsAt": 1805576400000}, {"id": "https://example.test/notices#rider-alert-c", "title": "Rider Alert- C", "description": "Date: March 1, 2027\n4 & 25 Shuttle\nStart Date & Time: March 2, 2027\nEstimated End Date: March 3, 2027\n[Details](https://example.test/notices)", "routeIds": [], "startsAt": 1803963600000}, {"id": "https://example.test/notices#rider-alert-d", "title": "Rider Alert- D", "description": "Date: March 1, 2027\n7X\nStart Date & Time: March 2, 2027\nEnd Date: The next two months\n[Details](https://example.test/notices)", "routeIds": [], "startsAt": 1803963600000}, {"id": "https://example.test/notices#rider-alert-e", "title": "Rider Alert- E", "description": "Date: March 1, 2027\n7X\nStart Date & Time: March 2, 2027\nEnd Date: March 3, 2027\nDetour until further notice.\n[Details](https://example.test/notices)", "routeIds": [], "startsAt": 1803963600000}]},
+    {
+      "name": "times a notice by its labelled dates alone and reads the route line above them",
+      "noticeBlocks": {
+        "block": ".run",
+        "sections": { "heading": "h1" },
+        "emptyTexts": ["Rider Alert- Detour"],
+        "labelledDates": true,
+        "routeLine": true
+      },
+      "html": "<!doctype html><html><head><title>Alerts</title></head><body><main><div class=\"run\"><h1>Rider Alert- Detour</h1><h1>Rider Alert- A</h1><p>Date: March 1, 2027</p><p>#4 &amp; 7 (Half-Hour)</p><p>Start Date &amp; Time: March 2, 2027</p><p>End Date &amp; Time: March 8, 2027</p><h1>Rider Alert- B</h1><p>Date: March 1, 2027</p><p>Route 7</p><p>Start Date &amp; Time: 3/20/2027</p><p>End Date: March 20, 2027, at 5:00 pm</p><h1>Rider Alert- C</h1><p>Date: March 1, 2027</p><p>4 &amp; 25 Shuttle</p><p>Start Date &amp; Time: March 2, 2027</p><p>Estimated End Date: March 3, 2027</p><h1>Rider Alert- D</h1><p>Date: March 1, 2027</p><p>7X</p><p>Start Date &amp; Time: March 2, 2027</p><p>End Date: The next two months</p><h1>Rider Alert- E</h1><p>Date: March 1, 2027</p><p>7X</p><p>Start Date &amp; Time: March 2, 2027</p><p>End Date: March 3, 2027</p><p>Detour until further notice.</p></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#rider-alert-a",
+          "title": "Rider Alert- A",
+          "description": "Date: March 1, 2027\n#4 & 7 (Half-Hour)\nStart Date & Time: March 2, 2027\nEnd Date & Time: March 8, 2027\n[Details](https://example.test/notices)",
+          "routeIds": ["R4", "R7"],
+          "startsAt": 1803963600000,
+          "endsAt": 1804568400000
+        },
+        {
+          "id": "https://example.test/notices#rider-alert-b",
+          "title": "Rider Alert- B",
+          "description": "Date: March 1, 2027\nRoute 7\nStart Date & Time: 3/20/2027\nEnd Date: March 20, 2027, at 5:00 pm\n[Details](https://example.test/notices)",
+          "routeIds": ["R7"],
+          "startsAt": 1805515200000,
+          "endsAt": 1805576400000
+        },
+        {
+          "id": "https://example.test/notices#rider-alert-c",
+          "title": "Rider Alert- C",
+          "description": "Date: March 1, 2027\n4 & 25 Shuttle\nStart Date & Time: March 2, 2027\nEstimated End Date: March 3, 2027\n[Details](https://example.test/notices)",
+          "routeIds": [],
+          "startsAt": 1803963600000
+        },
+        {
+          "id": "https://example.test/notices#rider-alert-d",
+          "title": "Rider Alert- D",
+          "description": "Date: March 1, 2027\n7X\nStart Date & Time: March 2, 2027\nEnd Date: The next two months\n[Details](https://example.test/notices)",
+          "routeIds": [],
+          "startsAt": 1803963600000
+        },
+        {
+          "id": "https://example.test/notices#rider-alert-e",
+          "title": "Rider Alert- E",
+          "description": "Date: March 1, 2027\n7X\nStart Date & Time: March 2, 2027\nEnd Date: March 3, 2027\nDetour until further notice.\n[Details](https://example.test/notices)",
+          "routeIds": [],
+          "startsAt": 1803963600000
+        }
+      ]
+    },
     {
       "name": "reads a page without its banner as no notice when the page marker is there",
       "noticeBlocks": {
@@ -1338,19 +1388,14 @@
         "detailPages": true
       },
       "html": "<!doctype html><html><body><a class=\"alert\" href=\"/bar\">Bar</a><main><ol><li><div class=\"alert\"><h3><a href=\"/alert?id=2\">Two</a></h3><p>Cut short… <a href=\"/more\">Read on</a></p></div></li><li><div class=\"alert\"><h3><a href=\"https://example.test/alert?id=1\">One</a></h3><p>Cut short… <a href=\"/more\">Read on</a></p></div></li><li><div class=\"alert\"><h3><a href=\"/alert?id=2\">Two again</a></h3><p>Cut short… <a href=\"/more\">Read on</a></p></div></li></ol></main></body></html>",
-      "pages": [
-        "https://example.test/alert?id=2",
-        "https://example.test/alert?id=1"
-      ]
+      "pages": ["https://example.test/alert?id=2", "https://example.test/alert?id=1"]
     },
     {
       "name": "finds no page when the listing says it is empty",
       "noticeBlocks": {
         "block": ".alert",
         "detailPages": true,
-        "emptyTexts": [
-          "No alerts."
-        ]
+        "emptyTexts": ["No alerts."]
       },
       "html": "<!doctype html><html><body><a class=\"alert\" href=\"/bar\">Bar</a><main><ol><li class=\"alert\">No alerts.</li></ol></main></body></html>",
       "pages": []

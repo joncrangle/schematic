@@ -11,6 +11,7 @@ use regex::Regex;
 use scraper::{ElementRef, Html};
 use serde::Deserialize;
 use serde_json::{Value, json};
+use std::collections::HashSet;
 use std::{
     collections::{BTreeMap, BTreeSet},
     error::Error,
@@ -1014,6 +1015,8 @@ pub fn decode(
             .map(|line| (*line).to_owned())
             .collect();
         let mut links: Vec<String> = Vec::new();
+        // Cards often link one page twice, so only the first link to it is kept.
+        let mut linked: HashSet<String> = HashSet::new();
         for anchor in find(block, |element| element.value().name() == "a") {
             let is_route = labels.iter().any(|label| label.id() == anchor.id());
             let Some(link) = (!is_route)
@@ -1022,6 +1025,9 @@ pub fn decode(
             else {
                 continue;
             };
+            if !linked.insert(link.clone()) {
+                continue;
+            }
             let label = plain(anchor).replace(['[', ']'], "");
             // A block that is itself the link already states its wording above.
             let label = if anchor.id() == block.id() || label == title || label.is_empty() {
@@ -1029,10 +1035,7 @@ pub fn decode(
             } else {
                 &label
             };
-            let link = format!("[{label}]({link})");
-            if !links.contains(&link) {
-                links.push(link);
-            }
+            links.push(format!("[{label}]({link})"));
         }
         if links.is_empty() {
             links.push(format!("[Details]({source})"));
