@@ -2,6 +2,7 @@ import { Effect, Layer } from "effect";
 import { describe, expect, it, vi } from "vitest";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import type { UiLocale } from "~/domain/locale";
+import { getLocaleMessages } from "~/domain/localeMessages";
 import {
   MERGED_ALERT_ID_LIMIT,
   type AlertDeliveryRecord,
@@ -160,12 +161,14 @@ async function replay(
     store = "memory",
     reconcileUntimedNotices,
     stationNetwork,
+    hasLanguageFeeds,
     onBatch,
   }: {
     subscription?: PushSubscriptionRecord;
     store?: Store;
     reconcileUntimedNotices?: boolean;
     stationNetwork?: StationNetwork;
+    hasLanguageFeeds?: boolean;
     /** Sees every batched bookkeeping write. */
     onBatch?: (rows: readonly AlertDeliveryRecord[]) => void;
   } = {},
@@ -259,6 +262,7 @@ async function replay(
         yield* evaluator.evaluateAndDispatch(snapshot, now, {
           tickedAt: now - (read.waitedMinutes ?? 0) * MINUTE,
           stationNetwork,
+          hasLanguageFeeds,
           deadline: read.overrun ? Date.now() + MINUTE : undefined,
           deferAbsenceObservation: read.deferring
             ? (work) => void afterEveryAgency.push(work)
@@ -914,23 +918,48 @@ describe.each<Store>(["memory", "SQL"])("what may drop a merged copy (%s)", (sto
   });
 });
 
-describe.each<Store>(["memory", "SQL"])("a rider who switches to Spanish (%s)", (store) => {
-  it("is not sent a notice with a Spanish copy again", async () => {
-    const translation = {
+describe.each<Store>(["memory", "SQL"])("a rider who changes language (%s)", (store) => {
+  const sourceTranslations = [
+    { field: "title" as const, language: "en", text: closure.title! },
+    { field: "title" as const, language: "es", text: "Sin servicio: closure" },
+  ];
+  const translated = {
+    english: { ...closure, sourceTranslations },
+    spanish: {
+      ...closure,
+      sourceTranslations,
       riderWording: { title: "Sin servicio: closure" },
-      sourceTranslations: [
-        { field: "title" as const, language: "en", text: closure.title! },
-        { field: "title" as const, language: "es", text: "Sin servicio: closure" },
-      ],
-    };
-    const english = { ...closure, sourceTranslations: translation.sourceTranslations };
+    },
+  };
+  const declared = { ...closure, incidentIdentity: { namespace: "sample", value: "quarry" } };
+  const [en, es] = ["en-CA", "es-US"] as const;
 
-    const { pushes } = await replay(
-      [{ notices: [english] }, { notices: [{ ...closure, ...translation }], locale: "es-US" }],
+  it.each([
+    ["to Spanish", translated.english, translated.spanish, en, es],
+    ["to English", translated.spanish, translated.english, es, en],
+    ["with a declared incident", declared, declared, en, es],
+  ])("gets one push and one all-clear %s", async (_, before, after, from, to) => {
+    const ended = [1, 2, 3].map(() => ({ notices: [], locale: to }));
+
+    const listed = await replay(
+      [{ notices: [before], locale: from }, { notices: [after], locale: to }, ...ended],
       { store },
     );
+    const endedAtOnce = await replay([{ notices: [before], locale: from }, ...ended], { store });
 
-    expect(pushes).toEqual([["alert closure"], []]);
+    expect(listed.pushes.flat()).toEqual(["alert closure", "clear 15"]);
+    expect(endedAtOnce.pushes.flat()).toEqual(["alert closure", "clear 15"]);
+    const { title } = getLocaleMessages(to).notifications.recovery;
+    for (const { texts } of [listed, endedAtOnce]) expect(texts[1]!.title).toContain(title.split("{")[0]);
+  });
+
+  it("gets no all-clear when the new language's own feed never carried the notice", async () => {
+    const { pushes } = await replay(
+      [{ notices: [declared] }, ...[1, 2, 3].map(() => ({ notices: [], locale: es }))],
+      { store, hasLanguageFeeds: true },
+    );
+
+    expect(pushes.flat()).toEqual(["alert closure"]);
   });
 });
 

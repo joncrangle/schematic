@@ -245,6 +245,8 @@ export interface EvaluationOptions {
   readonly localDate?: string;
   /** The days each route runs, given where the agency's timetable is published. */
   readonly routeDays?: ScheduledStopLookup["routeDays"];
+  /** Each language reads a feed of its own, so one may lack a notice another still lists. */
+  readonly hasLanguageFeeds?: boolean;
   /** Wall-clock time after which this run no longer owns evaluation and starts nothing. */
   readonly deadline?: number;
   /**
@@ -2457,6 +2459,9 @@ export function createLiveAlertEvaluatorService(
                   settledDeliveries.add(delivery);
                   saveLater({ ...delivery, status: "cleared_silent" });
                 };
+                /** Lets the rider's new language send the all-clear, once the incident ends. */
+                const followLocale = (delivery: AlertDeliveryRecord) =>
+                  saveLater({ ...delivery, locale: subscriptionLocale });
                 // A row whose notice this language still lists can send its all-clear here.
                 const moveToLocale = (delivery: AlertDeliveryRecord) =>
                   saveLater({
@@ -2525,7 +2530,14 @@ export function createLiveAlertEvaluatorService(
                       matchRider(alert, sub),
                     )
                   ) {
-                    (isSevereById(delivery) ? moveToLocale : closeSilently)(delivery);
+                    // Where every language reads one feed, a missing notice has ended.
+                    const canAllClear =
+                      isSevereById(delivery) || !evaluationOptions.hasLanguageFeeds;
+                    if (currentSevereIncidentKeys.has(delivery.incidentKey)) followLocale(delivery);
+                    else (canAllClear ? moveToLocale : closeSilently)(delivery);
+                  } else if (declaredIncidentKeys.has(delivery.incidentKey)) {
+                    // The same incident in every language, so its push isn't repeated.
+                    followLocale(delivery);
                   } else if (!isStillSevere(delivery)) {
                     // Kept for its target, but an ended incident must be able to return.
                     keepLapsed(delivery);
