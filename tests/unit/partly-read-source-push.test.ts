@@ -55,6 +55,21 @@ interface Read {
   /** Minutes after the first read. */
   readonly minute?: number;
   readonly relayedStale?: boolean;
+  /** Route codes by bulletin name, for a BusTime text board. An empty list is system-wide. */
+  readonly bulletins?: Readonly<Record<string, readonly string[]>>;
+}
+
+/** The boards and bulletin pages a BusTime tracker would serve for these bulletins. */
+function trackerPage(url: URL, bulletins: NonNullable<Read["bulletins"]>) {
+  const name = url.searchParams.get("serviceBulletinName");
+  if (name) {
+    const affected = bulletins[name]!.map((code) => `${code} [Road]`).join(", ") || "System-Wide";
+    return `<p><strong>Subject: </strong>${name}</p><table><tr><td><strong>Affected Service:</strong></td><td>${affected}</td></tr></table><hr/>`;
+  }
+  const links = Object.entries(bulletins)
+    .filter(([, codes]) => !codes.length || codes.includes(url.searchParams.get("route")!))
+    .map(([title]) => `<a href="servicebulletindetail.jsp?serviceBulletinName=${title}">x</a>`);
+  return `<li>Selected Stop #: ${url.searchParams.get("id")}</li>${links.join("")}`;
 }
 
 /** What one rider on route 41 receives as each successive read is evaluated. */
@@ -110,13 +125,27 @@ function deliver(sources: readonly AlertSource[], reads: readonly Read[]) {
         const snapshot = yield* fetchAgencyAlerts({
           agencyId: "sample",
           sources,
-          manifest: makeTestProvider({ alertInterpretation: { minimumSeverity: "severe" } })
-            .manifest,
+          manifest: makeTestProvider({
+            alertInterpretation: {
+              minimumSeverity: "severe",
+              rules: sources.some(({ type }) => type === "web")
+                ? [
+                    {
+                      priority: 10,
+                      match: { textPatterns: ["\\bno service\\b"] },
+                      result: { kind: "suspension", severity: "severe" },
+                    },
+                  ]
+                : [],
+            },
+          }).manifest,
           fetch: async (input) => {
             if (String(input) === feed.url)
               return new Response(
                 new Uint8Array(encodeFeed(at / 1000, [...(read.entities ?? [])])),
               );
+            if (read.bulletins)
+              return new Response(trackerPage(new URL(String(input)), read.bulletins));
             const body = String(input) === board.url ? read.board : read.messages;
             return new Response(JSON.stringify(body), {
               headers: read.relayedStale ? { Warning: '110 - "Response is Stale"' } : {},
@@ -169,6 +198,35 @@ describe("a partial GTFS-RT feed that selects its routes", () => {
     );
 
     expect(ticks.map(({ pushed }) => pushed)).toEqual([[], [], ["own"], ["wide"]]);
+  });
+});
+
+describe("a partial BusTime bulletin source", () => {
+  const tracker: AlertSource = {
+    type: "web",
+    parser: "bustime-text-bulletins",
+    url: "https://transit.example.test/eta.jsp",
+    coverage: "partial",
+    routeStops: { "9": "1", "41": "2" },
+  };
+
+  it("pushes each bulletin to the routes it names, and a system-wide one to all", async () => {
+    const ticks = await deliver(
+      [tracker],
+      [
+        { bulletins: { "No service on route 9": ["9"] } },
+        { bulletins: { "No service on Quarry Road": ["41"] }, minute: 15 },
+        { bulletins: { "No service today": [] }, minute: 30 },
+        { bulletins: { "DETOUR Quarry Road": ["41"] }, minute: 45 },
+      ],
+    );
+
+    expect(ticks.map(({ pushed }) => pushed)).toEqual([
+      [],
+      ["No service on Quarry Road"],
+      ["No service today"],
+      ["DETOUR Quarry Road"],
+    ]);
   });
 });
 
