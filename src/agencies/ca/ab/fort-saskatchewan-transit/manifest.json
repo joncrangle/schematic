@@ -48,10 +48,10 @@
   "popularSurfaceRoutes": ["F600", "F610", "F611"],
   "staticTopology": {
     "source": "seed",
-    "sourceAgencyIds": ["6"],
+    "includedRouteIds": ["F600", "F610", "F611"],
     "feeds": [
       {
-        "name": "Edmonton regional GTFS, Fort Saskatchewan Transit operator",
+        "name": "Edmonton regional GTFS, Fort Saskatchewan Transit routes",
         "url": "https://gtfs.edmonton.ca/TMGTFSRealTimeWebService/GTFS/GTFS.zip",
         "cacheFileName": "edmonton-regional-gtfs.zip"
       }
