@@ -25,7 +25,7 @@ const unit = (fields: object) => ({
 const reader = (options: { keepFailedPages?: boolean } = { keepFailedPages: true }) => {
   const origin = `https://sample.test/${++serial}`;
   const sources: AlertSource[] = [
-    { type: "gtfs-rt", url: `${origin}/alerts`, coverage: "partial", publisherRouteIds: ["1"] },
+    { type: "gtfs-rt", url: `${origin}/alerts` },
     {
       type: "json",
       parser: "equipment-outages",
@@ -93,8 +93,8 @@ describe("equipment outages", () => {
     const { alerts } = await reader().read(
       units(
         unit({ more: "No access to station. All service suspended, use the shuttle at Harbor." }),
-        unit({ id: "8", code: "gone", name: "Harbor" }),
-        unit({ id: "9", code: "gone", name: "Nowhere" }),
+        unit({ id: "8", code: "undrawn", name: "Harbor" }),
+        unit({ id: "9", code: null, name: "Harbor" }),
       ),
     );
     const outages = alerts.filter(({ equipmentOutages }) => equipmentOutages);
@@ -105,12 +105,11 @@ describe("equipment outages", () => {
         scope: "station",
         targets: [{ station: { stationId: "elm" } }],
       },
+      { scope: "station" },
       { scope: "station", targets: [{ station: { stationId: "harbor" } }] },
-      {
-        title: "Nowhere: Elevator out of service",
-        targets: [{ station: { stationName: "Nowhere" } }],
-      },
     ]);
+    // A listed station we don't draw keeps its name, not a drawn namesake's place.
+    expect(outages[1]!.targets).toEqual([{ station: { stationName: "Harbor" } }]);
     expect(outages[0]!.targets).toHaveLength(1);
     for (const outage of outages) {
       expect(outage).toMatchObject({ kind: "accessibility", severity: "normal" });
@@ -136,11 +135,11 @@ describe("equipment outages", () => {
     const snapshot = await read(units(unit({})));
 
     expect(requests).toEqual(["/alerts"]);
-    expect(snapshot).toMatchObject({
-      freshness: "stale",
-      partialRead: true,
-      partialCoverage: true,
-    });
+    expect(snapshot.freshness).toBe("live");
+  });
+
+  it("leaves an agency read in full live", async () => {
+    await expect(reader().read(units(unit({})))).resolves.toMatchObject({ freshness: "live" });
   });
 
   it.each([
@@ -164,9 +163,6 @@ describe("equipment outages", () => {
   });
 
   it("never stands in for the service alerts when they fail", async () => {
-    await expect(reader().read(units(unit({})), down)).resolves.toMatchObject({
-      freshness: "stale",
-      keptOnly: true,
-    });
+    await expect(reader().read(units(unit({})), down)).rejects.toThrow();
   });
 });
