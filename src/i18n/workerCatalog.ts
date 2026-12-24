@@ -6,6 +6,7 @@ import { enWorkerMessages } from "~/domain/workerMessages/en";
 const WORKER_MESSAGE_LOADERS = {
   "en-CA": async () => enWorkerMessages,
   "fr-CA": async () => (await import("~/domain/workerMessages/fr")).frWorkerMessages,
+  "es-US": async () => (await import("~/domain/workerMessages/es")).esWorkerMessages,
 } satisfies Record<UiLocale, () => Promise<WorkerMessages>>;
 
 export function loadWorkerMessages(locale: UiLocale): Promise<WorkerMessages> {

@@ -10,6 +10,7 @@ export type DictionaryLoader = () => Promise<TranslationDictionary>;
 export const DICTIONARY_LOADERS: Readonly<Record<UiLocale, DictionaryLoader>> = {
   "en-CA": async () => en,
   "fr-CA": async () => (await import("./fr")).fr,
+  "es-US": async () => (await import("./es")).es,
 };
 
 export async function loadLocaleDictionary(
