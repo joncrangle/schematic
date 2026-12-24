@@ -1,0 +1,186 @@
+{
+  "id": "omaha-metro",
+  "name": "Metro Transit",
+  "serviceArea": "Omaha",
+  "shortName": "Metro",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ne"
+  },
+  "bounds": [
+    {
+      "minLat": 41.14,
+      "maxLat": 41.35,
+      "minLon": -96.2,
+      "maxLon": -95.795
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Omaha Metro Transit (Metro Transit), ometro.com",
+    "url": "https://www.ometro.com/",
+    "license": "Metro Transit GTFS and MyRide OMA rider site. No explicit data licence was found; attribution is provided on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Metro Transit GTFS",
+        "url": "https://www.ometro.com/wp-content/uploads/GTFSRT/google_transit.zip",
+        "cacheFileName": "omaha-metro-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "tripspark",
+        "format": "json",
+        "url": "https://myride.ometro.com",
+        "dateTimezone": "America/Chicago",
+        "vehicleTimeZone": "America/Chicago",
+        "pollIntervalSeconds": 60
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["00", "4", "8", "18", "24"],
+  "cityPresets": [
+    {
+      "name": "Westroads Transit Center",
+      "lat": 41.2686,
+      "lon": -96.0712
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "00",
+      "3",
+      "4",
+      "5",
+      "8",
+      "11",
+      "13",
+      "14",
+      "15",
+      "18",
+      "24",
+      "26",
+      "30",
+      "35",
+      "36",
+      "41",
+      "43",
+      "55",
+      "92",
+      "93",
+      "94",
+      "95",
+      "97",
+      "106",
+      "120",
+      "200"
+    ],
+    "routeLineMap": {
+      "5649": "00",
+      "5660": "3",
+      "5664": "4",
+      "5667": "5",
+      "5670": "8",
+      "5651": "11",
+      "5653": "13",
+      "5654": "14",
+      "5655": "15",
+      "5656": "18",
+      "5658": "24",
+      "5659": "26",
+      "5661": "30",
+      "5662": "35",
+      "5663": "36",
+      "5665": "41",
+      "5666": "43",
+      "5668": "55",
+      "5671": "92",
+      "5672": "93",
+      "5673": "94",
+      "5674": "95",
+      "5675": "97",
+      "5650": "106",
+      "5652": "120",
+      "5657": "200"
+    },
+    "routeNames": {
+      "00": ["00 ORBT", "Route 00"],
+      "3": ["Route 3", "Route 3 North 40th / South 42nd"],
+      "4": ["Route 4", "Route 4 Maple Street"],
+      "5": ["Route 5", "Route 5 90th Street"],
+      "8": ["Route 8", "Route 8 60th / Blondo Street"],
+      "11": ["Route 11", "Route 11 Leavenworth Street"],
+      "13": ["Route 13", "Route 13 13th / L Street"],
+      "14": ["Route 14", "Route 14 108th / Fort"],
+      "15": ["Route 15", "Route 15 Center Street"],
+      "18": ["Route 18", "Route 18 72nd / Ames Avenue"],
+      "24": ["Route 24", "Route 24 24th Street"],
+      "26": ["Route 26", "Route 26 North Omaha"],
+      "30": ["Route 30", "Route 30 30th Street"],
+      "35": ["Route 35", "Route 35 North 33rd Street"],
+      "36": ["Route 36", "Route 36 South Omaha"],
+      "41": ["Route 41", "Route 41 Blue Route / Council Bluffs"],
+      "43": ["Route 43", "Route 43 Yellow Route / Council Bluffs"],
+      "55": ["Route 55", "Route 55 Q Street"],
+      "92": ["Route 92", "Route 92 Dodge Express"],
+      "93": ["Route 93", "Route 93 South 84th Express"],
+      "94": ["Route 94", "Route 94 West Center Express"],
+      "95": ["Route 95", "Route 95 Bellevue Express"],
+      "97": ["Route 97", "Route 97 Millard Express"],
+      "106": ["Route 106", "Route 106 Eppley Connector"],
+      "120": ["Route 120", "Route 120 North Park Connector"],
+      "200": ["Route 200", "Route 200 Green Route / Downtown"]
+    },
+    "rules": [
+      {
+        "priority": 20,
+        "match": {
+          "titleIncludes": ["end early on christmas eve"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "On Friday, December 25th, there will be no bus, MOBY, ORBT, or Micro Flex service.",
+        "url": "https://myride.ometro.com/News"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "tripspark-advisories",
+      "url": "https://myride.ometro.com",
+      "coverage": "partial",
+      "pollIntervalSeconds": 180
+    }
+  ]
+}
