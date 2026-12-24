@@ -5315,6 +5315,48 @@
     ]
   },
   {
+    "id": "amtrak-interurban-trolley-south-bend-transpo-elkhartamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Elkhart Amtrak Station",
+        "feedStopIds": [
+          "EKH"
+        ]
+      },
+      {
+        "agencyId": "interurban-trolley",
+        "stationName": "Elkhart Transit Center",
+        "stationId": "elkhart-transit-center",
+        "feedStopIds": [
+          "151365",
+          "171811",
+          "216255"
+        ]
+      },
+      {
+        "agencyId": "south-bend-transpo",
+        "stationName": "Elkhart Transit Center",
+        "stationId": "elkhart-transit-center",
+        "feedStopIds": [
+          "141558",
+          "216257"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "interurban-trolley": {
+        "dx": -71,
+        "dy": 44,
+        "layout": "vertical"
+      },
+      "south-bend-transpo": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "amtrak-irvine-connect-metrolink-octa-irvine",
     "endpoints": [
       {
@@ -7321,23 +7363,6 @@
     ]
   },
   {
-    "id": "amtrak-south-bend-transpo-elkhartamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Elkhart Amtrak Station",
-        "feedStopIds": [
-          "EKH"
-        ]
-      },
-      {
-        "agencyId": "south-bend-transpo",
-        "stationName": "Elkhart Transit Center",
-        "stationId": "elkhart-transit-center"
-      }
-    ]
-  },
-  {
     "id": "amtrak-south-bend-transpo-southbendamtrak",
     "endpoints": [
       {
@@ -8669,6 +8694,70 @@
         "stationId": "olympia-transit-center"
       }
     ]
+  },
+  {
+    "id": "flixbus-us-interurban-trolley-menardsonwindsor",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Elkhart (Days Inn)",
+        "feedStopIds": [
+          "8f838aaf-7f70-4375-84be-4590b86f6b77"
+        ]
+      },
+      {
+        "agencyId": "interurban-trolley",
+        "stationName": "Menards on Windsor",
+        "stationId": "menards-windsor"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-interurban-trolley-south-bend-transpo-southstreet",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "South Bend Transpo (S St Station)",
+        "feedStopIds": [
+          "680a9da2-732a-4936-bdeb-18bcab7adb71"
+        ]
+      },
+      {
+        "agencyId": "interurban-trolley",
+        "stationName": "South Street Station",
+        "stationId": "south-street-station",
+        "feedStopIds": [
+          "197316",
+          "197327"
+        ]
+      },
+      {
+        "agencyId": "south-bend-transpo",
+        "stationName": "South Street Station",
+        "stationId": "south-street-station",
+        "feedStopIds": [
+          "140886",
+          "141486",
+          "141561",
+          "172390",
+          "172391",
+          "172455",
+          "172500",
+          "197058",
+          "197059"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "south-bend-transpo": {
+        "dx": 113.4,
+        "dy": -28
+      },
+      "interurban-trolley": {
+        "dx": -65.05,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "flixbus-us-iowa-city-transit-courtstreettransportationcenter",
@@ -11267,23 +11356,6 @@
         "agencyId": "slo-transit",
         "stationName": "Santa Barbara at High",
         "stationId": "santa-barbara-high"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-south-bend-transpo-southstreet",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "South Bend Transpo (S St Station)",
-        "feedStopIds": [
-          "680a9da2-732a-4936-bdeb-18bcab7adb71"
-        ]
-      },
-      {
-        "agencyId": "south-bend-transpo",
-        "stationName": "South Street Station",
-        "stationId": "south-street-station"
       }
     ]
   },
