@@ -3639,6 +3639,17 @@
       },
       "tripBuckets": 1
     },
+    "mvgo": {
+      "sourceHash": "7420354de362e30f8d89cbbcbdbaa5322cf72b156a87b0207004f8b910305264",
+      "generation": "741539c807d3f35a9af0708f9ff64f61691981154267b2467f01add7219c5cd3",
+      "trips": {
+        "0": {
+          "hash": "dc8a2413af8aebea423edfe08a5387e61c902dc9ef562b2688df3188dee2592f",
+          "bytes": 2888
+        }
+      },
+      "tripBuckets": 1
+    },
     "mvta": {
       "sourceHash": "31aee52fc1b1d48ccae75391d80fe4a8c047d5d724b8c5ad81a151ff279b1271",
       "generation": "880546c5262903398994d3673d07036800843cfbb4f06a1a742afcd20e1afc79",
