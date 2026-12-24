@@ -1,0 +1,507 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 1180,
+  "lines": [
+    {
+      "id": "VRGN",
+      "name": "Virginia Line",
+      "color": "#2c8976",
+      "points": [
+        {
+          "x": 420,
+          "y": 320
+        },
+        {
+          "x": 420,
+          "y": 480
+        },
+        {
+          "x": 420,
+          "y": 760
+        },
+        {
+          "x": 520,
+          "y": 860
+        },
+        {
+          "x": 640,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#2c8976",
+      "points": [
+        {
+          "x": 420,
+          "y": 480
+        },
+        {
+          "x": 444,
+          "y": 504
+        },
+        {
+          "x": 444,
+          "y": 750
+        },
+        {
+          "x": 530,
+          "y": 836
+        },
+        {
+          "x": 616,
+          "y": 836
+        },
+        {
+          "x": 640,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "LNCN",
+      "name": "Lincoln Line",
+      "color": "#d815a7",
+      "points": [
+        {
+          "x": 420,
+          "y": 480
+        },
+        {
+          "x": 820,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#9b8fa5",
+      "points": [
+        {
+          "x": 820,
+          "y": 480
+        },
+        {
+          "x": 740,
+          "y": 400
+        },
+        {
+          "x": 500,
+          "y": 400
+        },
+        {
+          "x": 420,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Route 7",
+      "color": "#0287b4",
+      "points": [
+        {
+          "x": 140,
+          "y": 100
+        },
+        {
+          "x": 140,
+          "y": 200
+        },
+        {
+          "x": 420,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Route 9",
+      "color": "#3fb567",
+      "points": [
+        {
+          "x": 820,
+          "y": 480
+        },
+        {
+          "x": 820,
+          "y": 680
+        },
+        {
+          "x": 640,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Route 12",
+      "color": "#a49b8a",
+      "points": [
+        {
+          "x": 640,
+          "y": 860
+        },
+        {
+          "x": 640,
+          "y": 700
+        },
+        {
+          "x": 420,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "56",
+      "name": "Route 56",
+      "color": "#10bade",
+      "points": [
+        {
+          "x": 640,
+          "y": 860
+        },
+        {
+          "x": 760,
+          "y": 980
+        },
+        {
+          "x": 760,
+          "y": 1100
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "stead-moya",
+      "name": "Moya Blvd (Stead)",
+      "x": 140,
+      "y": 100,
+      "lines": ["7"],
+      "label": {
+        "x": 120,
+        "y": 105,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sky-vista-lemmon",
+      "name": "Sky Vista & Lemmon",
+      "x": 240,
+      "y": 300,
+      "lines": ["7"],
+      "label": {
+        "x": 220,
+        "y": 310,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lawlor-station",
+      "name": "Lawlor Station",
+      "x": 420,
+      "y": 320,
+      "lines": ["VRGN"],
+      "label": {
+        "x": 420,
+        "y": 295,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fourth-street-station",
+      "name": "4th Street Station",
+      "x": 420,
+      "y": 480,
+      "lines": ["VRGN", "1", "LNCN", "2", "7", "12"],
+      "label": {
+        "x": 390,
+        "y": 485,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "centennial-plaza",
+      "name": "Centennial Plaza",
+      "x": 820,
+      "y": 480,
+      "lines": ["LNCN", "2", "9"],
+      "label": {
+        "x": 848,
+        "y": 485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kietzke-moana",
+      "name": "Kietzke & Moana",
+      "x": 820,
+      "y": 620,
+      "lines": ["9"],
+      "label": {
+        "x": 845,
+        "y": 625,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meadowood-mall",
+      "name": "Meadowood Mall",
+      "x": 640,
+      "y": 860,
+      "lines": ["VRGN", "1", "9", "12", "56"],
+      "label": {
+        "x": 668,
+        "y": 885,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "damonte-ranch",
+      "name": "Damonte Ranch",
+      "x": 760,
+      "y": 1100,
+      "lines": ["56"],
+      "label": {
+        "x": 785,
+        "y": 1105,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "VRGN": ["lawlor-station", "fourth-street-station", "meadowood-mall"],
+    "1": ["fourth-street-station", "meadowood-mall"],
+    "LNCN": ["fourth-street-station", "centennial-plaza"],
+    "2": ["centennial-plaza", "fourth-street-station"],
+    "7": ["fourth-street-station", "sky-vista-lemmon", "stead-moya"],
+    "9": ["centennial-plaza", "kietzke-moana", "meadowood-mall"],
+    "12": ["meadowood-mall", "fourth-street-station"],
+    "56": ["meadowood-mall", "damonte-ranch"]
+  },
+  "stationAliases": {
+    "id:1737": "stead-moya",
+    "id:1721": "sky-vista-lemmon",
+    "id:1720": "sky-vista-lemmon",
+    "id:3001": "lawlor-station",
+    "id:9999": "fourth-street-station",
+    "id:9998": "centennial-plaza",
+    "id:19": "kietzke-moana",
+    "id:41": "kietzke-moana",
+    "id:466": "kietzke-moana",
+    "id:9997": "meadowood-mall",
+    "id:1645": "damonte-ranch"
+  },
+  "badges": [
+    {
+      "line": "VRGN",
+      "num": "VL",
+      "x": 420,
+      "y": 400,
+      "color": "#2c8976",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 444,
+      "y": 690,
+      "color": "#2c8976",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "LNCN",
+      "num": "LL",
+      "x": 620,
+      "y": 480,
+      "color": "#d815a7",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 620,
+      "y": 400,
+      "color": "#9b8fa5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 300,
+      "y": 360,
+      "color": "#0287b4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 760,
+      "y": 740,
+      "color": "#3fb567",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 540,
+      "y": 600,
+      "color": "#a49b8a",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "56",
+      "num": "56",
+      "x": 760,
+      "y": 1040,
+      "color": "#10bade",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1060,
+      "minY": 40,
+      "maxY": 1160
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -119.897,
+    "refLonEast": -119.761,
+    "refXWest": 140,
+    "refXEast": 820,
+    "refLatNorth": 39.648,
+    "refLatSouth": 39.422,
+    "refYNorth": 100,
+    "refYSouth": 1100
+  },
+  "stationIndex": [
+    {
+      "id": "9999",
+      "schematicId": "fourth-street-station",
+      "name": "4th Street Station",
+      "lat": 39.529959,
+      "lon": -119.810806,
+      "lines": ["1", "12", "2", "7", "LNCN", "VRGN"],
+      "platformIds": [
+        "1961",
+        "1962",
+        "1963",
+        "1964",
+        "1966",
+        "1968",
+        "1969",
+        "1970",
+        "1971",
+        "1972",
+        "1973",
+        "1974",
+        "1975",
+        "1976",
+        "1977",
+        "1978",
+        "1979",
+        "1980",
+        "1983"
+      ],
+      "departureRouteIds": [
+        "1",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "18",
+        "2",
+        "4",
+        "5",
+        "6",
+        "7",
+        "CRSN",
+        "LNCN",
+        "VRGN"
+      ]
+    },
+    {
+      "id": "9998",
+      "schematicId": "centennial-plaza",
+      "name": "Centennial Plaza",
+      "lat": 39.53453,
+      "lon": -119.761605,
+      "lines": ["2", "9", "LNCN"],
+      "platformIds": ["1919", "1920", "1921", "1925", "1926", "1927", "1929"],
+      "departureRouteIds": ["11", "2", "21", "54", "9", "LNCN"]
+    },
+    {
+      "id": "1645",
+      "schematicId": "damonte-ranch",
+      "name": "Damonte Ranch",
+      "lat": 39.421928,
+      "lon": -119.758286,
+      "lines": ["56"],
+      "platformIds": ["1645"],
+      "departureRouteIds": ["56", "CRSN"]
+    },
+    {
+      "id": "kietzke-moana",
+      "schematicId": "kietzke-moana",
+      "name": "Kietzke & Moana",
+      "lat": 39.492203,
+      "lon": -119.789291,
+      "lines": ["9"],
+      "platformIds": ["19", "41", "466"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "3001",
+      "schematicId": "lawlor-station",
+      "name": "Lawlor Station",
+      "lat": 39.544441,
+      "lon": -119.818932,
+      "lines": ["VRGN"],
+      "platformIds": ["3001"],
+      "departureRouteIds": ["7", "VRGN"]
+    },
+    {
+      "id": "9997",
+      "schematicId": "meadowood-mall",
+      "name": "Meadowood Mall",
+      "lat": 39.471835,
+      "lon": -119.782974,
+      "lines": ["1", "12", "56", "9", "VRGN"],
+      "platformIds": ["30", "3012"],
+      "departureRouteIds": ["1", "12", "54", "56", "9", "CRSN", "VRGN"]
+    },
+    {
+      "id": "1737",
+      "schematicId": "stead-moya",
+      "name": "Moya Blvd (Stead)",
+      "lat": 39.647556,
+      "lon": -119.897018,
+      "lines": ["7"],
+      "platformIds": ["1737"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "sky-vista-lemmon",
+      "schematicId": "sky-vista-lemmon",
+      "name": "Sky Vista & Lemmon",
+      "lat": 39.614498,
+      "lon": -119.851669,
+      "lines": ["7"],
+      "platformIds": ["1720", "1721"],
+      "departureRouteIds": ["7"]
+    }
+  ]
+}

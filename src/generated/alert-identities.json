@@ -3755,6 +3755,17 @@
       },
       "tripBuckets": 4
     },
+    "rtc-washoe": {
+      "sourceHash": "75fe24ed17a3cc397bf8307203e0da5ba5e50ccbfa3fbee99efb50981098242f",
+      "generation": "a630fdf062129f54d061bc65d3784f78962e639db0ceea4ff8271042288caeaa",
+      "trips": {
+        "0": {
+          "hash": "abbc9fa789158961a84ae46ed20f88f635d62e0c703183cef07530e2e9be4ee8",
+          "bytes": 34518
+        }
+      },
+      "tripBuckets": 1
+    },
     "rtd-denver": {
       "sourceHash": "5ecb3dbed175cabbecc4a6ffe2d46511735fd295f9eb75f16ba3b4753ad13506",
       "generation": "d99da3ec3287b78e84017eea44f072d9a82e400a357f574ad82a74f224a8adc2",
