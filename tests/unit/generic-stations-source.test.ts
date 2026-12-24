@@ -6,6 +6,7 @@ import {
   STATION_FEED_FAILURE_TTL_MS,
   STATION_DEPARTURES_CONCURRENCY,
 } from "~/infrastructure/realtime/genericStationsSource";
+import { createFeedPollingFetch } from "~/infrastructure/realtime/feedPolling";
 import { logger } from "~/infrastructure/logging/logger";
 import { makeStationSchematic, makeTestManifest } from "../helpers/agency-fixtures";
 import { createAgencyProvider } from "~/agencies/createAgencyProvider";
@@ -402,6 +403,52 @@ describe("generic stations source", () => {
       expect(fresh?.arrivals[0]?.times).toEqual([1_700_001_000_000]);
       expect(fresh?.arrivalsStale).toBeUndefined();
       expect(fetch).toHaveBeenCalledTimes(4);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps a slowly polled board through a rate limit, asking once an interval", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(1_700_000_000_000);
+    try {
+      let isLimited = false;
+      const upstream = vi.fn(async () =>
+        isLimited
+          ? new Response("rate limited", { status: 429 })
+          : new Response(buildTripFeedBytes("ferry", 1_700_003_600).slice().buffer),
+      );
+      const feed = {
+        kind: "trip_updates",
+        url: "https://example.test/hourly-limit",
+        format: "protobuf",
+        pollIntervalSeconds: 180,
+      } as const;
+      const source = createGenericStationsSource({
+        agencyId: "hourly-limit",
+        stations: [unionStation],
+        feeds: [feed],
+        fetch: createFeedPollingFetch([feed], { fetch: upstream, memory: new Map() }),
+        now: () => Date.now(),
+      });
+      const board = async () =>
+        (
+          await Effect.runPromise(
+            source.fetchNearby({ lat: unionStation.lat, lon: unionStation.lon, radiusMeters: 500 }),
+          )
+        )[0];
+      expect((await board())?.arrivalsStale).toBeUndefined();
+
+      isLimited = true;
+      vi.advanceTimersByTime(180_000);
+      // Riders ask every 15 seconds for half an hour, well past the shared copy's five minutes.
+      for (let asked = 0; asked < 120; asked += 1) {
+        const limited = await board();
+        expect(limited?.arrivals[0]?.times).toEqual([1_700_003_600_000]);
+        expect(limited?.arrivalsStale).toBe(true);
+        vi.advanceTimersByTime(15_000);
+      }
+      expect(upstream.mock.calls.length).toBeLessThanOrEqual(1 + 10);
     } finally {
       vi.useRealTimers();
     }

@@ -1,0 +1,511 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1180,
+  "lines": [
+    {
+      "id": "VJO",
+      "name": "Vallejo",
+      "color": "#008C99",
+      "points": [
+        {
+          "x": 420,
+          "y": 640
+        },
+        {
+          "x": 420,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 260
+        },
+        {
+          "x": 760,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "RCH",
+      "name": "Richmond",
+      "color": "#004576",
+      "points": [
+        {
+          "x": 400,
+          "y": 640
+        },
+        {
+          "x": 400,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "OA",
+      "name": "Oakland & Alameda",
+      "color": "#4FAB47",
+      "points": [
+        {
+          "x": 410,
+          "y": 620
+        },
+        {
+          "x": 1000,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "SEA",
+      "name": "Alameda Seaplane",
+      "color": "#DF7A1C",
+      "points": [
+        {
+          "x": 410,
+          "y": 640
+        },
+        {
+          "x": 620,
+          "y": 640
+        },
+        {
+          "x": 740,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "HB",
+      "name": "Harbor Bay",
+      "color": "#C74A5D",
+      "points": [
+        {
+          "x": 410,
+          "y": 660
+        },
+        {
+          "x": 540,
+          "y": 660
+        },
+        {
+          "x": 800,
+          "y": 920
+        },
+        {
+          "x": 960,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "SSF",
+      "name": "South San Francisco",
+      "color": "#851F83",
+      "points": [
+        {
+          "x": 400,
+          "y": 1080
+        },
+        {
+          "x": 1060,
+          "y": 1080
+        },
+        {
+          "x": 1120,
+          "y": 1020
+        },
+        {
+          "x": 1120,
+          "y": 700
+        },
+        {
+          "x": 1060,
+          "y": 640
+        },
+        {
+          "x": 760,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "OAS",
+      "name": "Oakland Alameda Water Shuttle",
+      "color": "#FFD400",
+      "points": [
+        {
+          "x": 1240,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 660
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-sf",
+      "name": "Downtown San Francisco",
+      "x": 410,
+      "y": 640,
+      "lines": ["VJO", "RCH", "OA", "SEA", "HB"],
+      "label": {
+        "x": 380,
+        "y": 645,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "richmond",
+      "name": "Richmond",
+      "x": 400,
+      "y": 360,
+      "lines": ["RCH"],
+      "label": {
+        "x": 376,
+        "y": 365,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vallejo",
+      "name": "Vallejo",
+      "x": 760,
+      "y": 200,
+      "lines": ["VJO"],
+      "label": {
+        "x": 784,
+        "y": 205,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mare-island",
+      "name": "Mare Island",
+      "x": 760,
+      "y": 100,
+      "lines": ["VJO"],
+      "label": {
+        "x": 784,
+        "y": 105,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-street-alameda",
+      "name": "Main Street Alameda",
+      "x": 760,
+      "y": 630,
+      "lines": ["OA", "SSF"],
+      "label": {
+        "x": 760,
+        "y": 590,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "oakland",
+      "name": "Oakland",
+      "x": 1000,
+      "y": 630,
+      "lines": ["OA", "SSF"],
+      "label": {
+        "x": 1000,
+        "y": 590,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "alameda-seaplane",
+      "name": "Alameda Seaplane",
+      "x": 760,
+      "y": 760,
+      "lines": ["SEA"],
+      "label": {
+        "x": 784,
+        "y": 765,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "harbor-bay",
+      "name": "Harbor Bay",
+      "x": 960,
+      "y": 920,
+      "lines": ["HB"],
+      "label": {
+        "x": 984,
+        "y": 925,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "south-san-francisco",
+      "name": "South San Francisco",
+      "x": 400,
+      "y": 1080,
+      "lines": ["SSF"],
+      "label": {
+        "x": 376,
+        "y": 1085,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jack-london-square",
+      "name": "Jack London Square",
+      "x": 1240,
+      "y": 500,
+      "lines": ["OAS"],
+      "label": {
+        "x": 1264,
+        "y": 505,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bohol-circle",
+      "name": "Bohol Circle",
+      "x": 1240,
+      "y": 660,
+      "lines": ["OAS"],
+      "label": {
+        "x": 1264,
+        "y": 665,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "VJO": ["downtown-sf", "vallejo", "mare-island"],
+    "RCH": ["downtown-sf", "richmond"],
+    "OA": ["downtown-sf", "main-street-alameda", "oakland"],
+    "SEA": ["downtown-sf", "alameda-seaplane"],
+    "HB": ["downtown-sf", "harbor-bay"],
+    "SSF": ["south-san-francisco", "oakland", "main-street-alameda"],
+    "OAS": ["jack-london-square", "bohol-circle"]
+  },
+  "badges": [
+    {
+      "line": "VJO",
+      "num": "VJO",
+      "x": 590,
+      "y": 430,
+      "color": "#008C99",
+      "textColor": "#000000"
+    },
+    {
+      "line": "RCH",
+      "num": "RCH",
+      "x": 400,
+      "y": 480,
+      "color": "#004576",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "OA",
+      "num": "OA",
+      "x": 600,
+      "y": 620,
+      "color": "#4FAB47",
+      "textColor": "#000000"
+    },
+    {
+      "line": "SEA",
+      "num": "SEA",
+      "x": 680,
+      "y": 700,
+      "color": "#DF7A1C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "HB",
+      "num": "HB",
+      "x": 700,
+      "y": 820,
+      "color": "#C74A5D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SSF",
+      "num": "SSF",
+      "x": 720,
+      "y": 1080,
+      "color": "#851F83",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "OAS",
+      "num": "OAS",
+      "x": 1240,
+      "y": 580,
+      "color": "#FFD400",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1500,
+      "minY": 0,
+      "maxY": 1180
+    },
+    "minZoom": 0.2,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.391,
+    "refLonEast": -122.2798,
+    "refXWest": 410,
+    "refXEast": 1000,
+    "refLatNorth": 38.1001,
+    "refLatSouth": 37.6627,
+    "refYNorth": 200,
+    "refYSouth": 1080
+  },
+  "stationAliases": {
+    "id:7201": "downtown-sf",
+    "id:72011": "downtown-sf",
+    "id:72012": "downtown-sf",
+    "id:72013": "downtown-sf",
+    "id:7211": "richmond",
+    "id:7212": "vallejo",
+    "id:7213": "mare-island",
+    "id:7208": "main-street-alameda",
+    "id:7209": "oakland",
+    "id:7207": "alameda-seaplane",
+    "id:7206": "harbor-bay",
+    "id:7205": "south-san-francisco",
+    "id:7215": "jack-london-square",
+    "id:7216": "bohol-circle"
+  },
+  "stationIndex": [
+    {
+      "id": "7207",
+      "schematicId": "alameda-seaplane",
+      "name": "Alameda Seaplane",
+      "lat": 37.77717,
+      "lon": -122.29832,
+      "lines": ["SEA"],
+      "platformIds": ["7207"],
+      "departureRouteIds": ["SEA"]
+    },
+    {
+      "id": "7216",
+      "schematicId": "bohol-circle",
+      "name": "Bohol Circle",
+      "lat": 37.79195,
+      "lon": -122.27845,
+      "lines": ["OAS"],
+      "platformIds": ["7216"],
+      "departureRouteIds": ["OAS"]
+    },
+    {
+      "id": "7201",
+      "schematicId": "downtown-sf",
+      "name": "Downtown San Francisco",
+      "lat": 37.79476,
+      "lon": -122.3922,
+      "lines": ["HB", "OA", "RCH", "SEA", "VJO"],
+      "platformIds": ["72011", "72012", "72013"],
+      "departureRouteIds": ["HB", "OA", "RCH", "SEA", "VJO"]
+    },
+    {
+      "id": "7206",
+      "schematicId": "harbor-bay",
+      "name": "Harbor Bay",
+      "lat": 37.7366,
+      "lon": -122.25692,
+      "lines": ["HB"],
+      "platformIds": ["7206"],
+      "departureRouteIds": ["HB"]
+    },
+    {
+      "id": "7215",
+      "schematicId": "jack-london-square",
+      "name": "Jack London Square",
+      "lat": 37.79417,
+      "lon": -122.27773,
+      "lines": ["OAS"],
+      "platformIds": ["7215"],
+      "departureRouteIds": ["OAS"]
+    },
+    {
+      "id": "7208",
+      "schematicId": "main-street-alameda",
+      "name": "Main Street Alameda",
+      "lat": 37.79076,
+      "lon": -122.29398,
+      "lines": ["OA", "SSF"],
+      "platformIds": ["7208"],
+      "departureRouteIds": ["OA", "SSF"]
+    },
+    {
+      "id": "7213",
+      "schematicId": "mare-island",
+      "name": "Mare Island",
+      "lat": 38.10127,
+      "lon": -122.26949,
+      "lines": ["VJO"],
+      "platformIds": ["7213"],
+      "departureRouteIds": ["VJO"]
+    },
+    {
+      "id": "7209",
+      "schematicId": "oakland",
+      "name": "Oakland",
+      "lat": 37.79509,
+      "lon": -122.27976,
+      "lines": ["OA", "SSF"],
+      "platformIds": ["7209"],
+      "departureRouteIds": ["OA", "SSF"]
+    },
+    {
+      "id": "7211",
+      "schematicId": "richmond",
+      "name": "Richmond",
+      "lat": 37.90951,
+      "lon": -122.35925,
+      "lines": ["RCH"],
+      "platformIds": ["7211"],
+      "departureRouteIds": ["RCH"]
+    },
+    {
+      "id": "7205",
+      "schematicId": "south-san-francisco",
+      "name": "South San Francisco",
+      "lat": 37.662676,
+      "lon": -122.377245,
+      "lines": ["SSF"],
+      "platformIds": ["7205"],
+      "departureRouteIds": ["SSF"]
+    },
+    {
+      "id": "7212",
+      "schematicId": "vallejo",
+      "name": "Vallejo",
+      "lat": 38.10012,
+      "lon": -122.26263,
+      "lines": ["VJO"],
+      "platformIds": ["7212"],
+      "departureRouteIds": ["VJO"]
+    }
+  ]
+}
