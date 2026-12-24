@@ -27,7 +27,7 @@ import { getFeedSecret } from "~/infrastructure/env/ServerEnv";
 import {
   fetchStaticGtfs,
   GtfsDownloadError,
-  staticGtfsAuthInit,
+  requestStaticGtfs,
 } from "~/infrastructure/gtfs/download";
 import type { StaticGtfsFeed } from "~/agencies/types";
 import { createRemoteSeedSyncStore } from "./remote-seed-store";
@@ -444,7 +444,10 @@ export async function fetchFeedArchive(
 
       const headRes = await requestStaticGtfs(feed.url, {
         method: "HEAD",
-        ...staticGtfsAuthInit(feed.auth, getFeedSecret, reqHeaders),
+        headers: reqHeaders,
+        auth: feed.auth,
+        getSecret: getFeedSecret,
+        fetch,
         signal: AbortSignal.timeout(8000),
       });
 

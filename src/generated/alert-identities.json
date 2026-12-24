@@ -2050,17 +2050,6 @@
       },
       "tripBuckets": 1
     },
-    "irvine-connect": {
-      "sourceHash": "e9520f59a27b1d7077672989f4bd20008beb96578e9f4ea3e0d88f0c1f5bbc36",
-      "generation": "c78c34e36461ceecf3ec85e953980d560de3e99984123aa8b8917e60d2e055d1",
-      "trips": {
-        "0": {
-          "hash": "376c3d46dda0c53e1b78afe990f58df6036cd4e30d28090c5f83839af7649db0",
-          "bytes": 156
-        }
-      },
-      "tripBuckets": 1
-    },
     "island-transit": {
       "sourceHash": "64fe094c30d57999020856cfada5375519787d4165f85d3be5ac3844167c36f5",
       "generation": "7e07e48f4a7aecc7099b206d757f08dfba2c509c4cb1f61ce510853f8851d067",
@@ -2192,11 +2181,11 @@
       "tripBuckets": 1
     },
     "ketchikan-the-bus": {
-      "sourceHash": "cd53c5f28c318d3a64d278585a481e74a67d0b4f3c1963911723c422abada5ba",
-      "generation": "fd18986ee39ac939825627174588a9200b0f800055ddc68475dac149b6b6ebdf",
+      "sourceHash": "d474120ca6b64608fa9b3c1d5456df52dd2de9906a7a7202216168eff0021753",
+      "generation": "ab94935aa6facbb5f71972f3104745320425bc0b45981479787b6610c4d04a71",
       "scope": {
-        "hash": "02a2ff7e878fae90654e7b14d7adda108eb12eca446e6ac2a0edc17ef260faa0",
-        "bytes": 2706
+        "hash": "8694b5600ffbe729c3a18e2b2cc6e23456a1eff3e2a7ac2a59922204136d9b34",
+        "bytes": 2656
       }
     },
     "key-west-transit": {
@@ -3494,17 +3483,6 @@
       },
       "tripBuckets": 1
     },
-    "pocono-pony": {
-      "sourceHash": "d11f62e1274c3912a1e24177c650c2b29cd34422bc3c343fe3cb2ff1f5cc464e",
-      "generation": "13670b5912ba2821c708ebe063ac2cb4165e675122974d5be93a406a2236c3af",
-      "trips": {
-        "0": {
-          "hash": "d1228b03bc0dd08c1505d1f933982aa6bf880736a079a8784b7c5078d79506f9",
-          "bytes": 7311
-        }
-      },
-      "tripBuckets": 1
-    },
     "port-alberni": {
       "sourceHash": "f3b535ef736ea6f29e905d95b0e97117acf71af47e5cb0067dbac2cb405fd0b2",
       "generation": "33d7b5609fa1f1a35d85267204aef06c35800fa1562fabe275ced6159f596ff5",
@@ -4109,29 +4087,6 @@
     "santa-barbara-mtd": {
       "sourceHash": "9e1bb107b3bfeeec20eabc3b561864bc8ab73f64755ccac701fd5ab62dc69984",
       "generation": "f430181465e695b97d5c9dcb146b1524051403ec607448ec96f854dd84e611fb",
-      "trips": {
-        "0": {
-          "hash": "715973e2683fd300105395d1ce036cb9ec4a24d2c726c7c3b5857780b713be1b",
-          "bytes": 37384
-        },
-        "1": {
-          "hash": "2036ddd5b1ba40f07fce5cec9ae3bb32bfca6c8ff2a020d2a07f6d009cde2b91",
-          "bytes": 37724
-        },
-        "2": {
-          "hash": "80bea6a01fbdf56538438379b0493493e643c669c890ed3e0d38bb3518f820c7",
-          "bytes": 36972
-        },
-        "3": {
-          "hash": "d2d676ab152f44eee34a25737b91d7fe300fafaa126bf324e83ac53771424feb",
-          "bytes": 37784
-        }
-      },
-      "tripBuckets": 4
-    },
-    "santa-clarita-transit": {
-      "sourceHash": "e68144f120445b0b2883d63dbcab9dcdbe0463ebabd83c67571da1c55be8c0b4",
-      "generation": "749cdcaea9c7622cfba07f0650704a99c4edf31817ede0f44da94632dedd3d9d",
       "trips": {
         "0": {
           "hash": "715973e2683fd300105395d1ce036cb9ec4a24d2c726c7c3b5857780b713be1b",

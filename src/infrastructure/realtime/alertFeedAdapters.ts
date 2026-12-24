@@ -166,6 +166,8 @@ export interface AlertFeedContext {
   readonly sourceTypes?: readonly AlertSource["type"][];
   /** Show an unreadable page's last good notices. Only for riders: push evaluation never sets it. */
   readonly keepFailedPages?: boolean;
+  /** Reaches every data centre, for sources declaring `sharedLastGood`. */
+  readonly sharedReads?: SharedStationReads;
   /**
    * A source's assembled result, kept between reads. For a source built from so many pages that
    * decoding even their cached copies each read costs too much.

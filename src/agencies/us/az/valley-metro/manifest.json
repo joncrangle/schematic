@@ -1039,7 +1039,32 @@
     "rules": [
       {
         "priority": 300,
-        "match": { "textPatterns": ["\\bselect trips (?:are )?cancell?ed\\b"] },
+        "match": {
+          "textPatterns": [
+            "^(?!.*\\b(?:clos\\w+|cancel\\w*|suspend\\w*|no service|not|unserved|discontinued)\\b).*\\bthe following bus stops have been moved\\b.*\\bplease board bus at the temporary bus stop location\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "^(?!.*\\b(?:clos\\w+|cancel\\w*|suspend\\w*|no service|not|unserved|discontinued)\\b).*\\bdetour on\\b.*\\bno stops missed\\.?$"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 300,
+        "match": { "textPatterns": ["\\bselect trip(?:s| segment\\(s\\)) (?:are )?cancell?ed\\b"] },
         "result": { "kind": "delay", "severity": "degraded" }
       },
       {

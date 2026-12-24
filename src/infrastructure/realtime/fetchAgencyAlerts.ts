@@ -533,7 +533,10 @@ function markSourceCoverage(feed: DecodedFeed, source: AlertSource, now: number)
     source.type === "web" && source.parser === "bustime-text-bulletins" && source.routeStops
       ? Object.keys(source.routeStops)
       : undefined;
-  const notices = advisoryBoardNotices(feed.alerts, source, now);
+  const systemRouteIds = source.type === "json" ? source.systemRouteIds : undefined;
+  const notices = advisoryBoardNotices(feed.alerts, source, now).map((alert) =>
+    systemRouteIds && selectsNothing(alert) ? { ...alert, routeIds: systemRouteIds } : alert,
+  );
   const selected = source.type === "gtfs-rt" ? routeIds : readRouteIds;
   if (selected)
     return { ...feed, alerts: notices.map((alert) => asSelectedRoutes(alert, selected)) };

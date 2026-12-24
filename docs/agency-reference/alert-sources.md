@@ -78,7 +78,8 @@ On a `gtfs-rt` source, list every route the feed covers. Each notice keeps the
 listed routes it selects and pushes to those alone. One that selects no route
 keeps its whole reach, so a network-wide suspension pushes to every line. One
 that selects only unlisted routes shows without pushing, so add a new route here.
-Metrorail reads its feed this way, because the feed leaves out lift outages.
+Metrorail reads its feed this way, because the feed leaves out lift outages, which
+[another list](#equipment-outages) gives.
 
 A parser can also mark one response partial, when it could not read all the
 source publishes. Unlike declared partial coverage, what it did read still
