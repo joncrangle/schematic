@@ -468,5 +468,178 @@
         ]
       }
     ]
+  },
+  {
+    "id": "interurban-trolley-south-bend-transpo-elkhartgeneralhospital",
+    "endpoints": [
+      {
+        "agencyId": "interurban-trolley",
+        "stationName": "Elkhart General Hospital",
+        "stationId": "elkhart-general-hospital",
+        "feedStopIds": [
+          "171846",
+          "171847",
+          "171958",
+          "171959"
+        ]
+      },
+      {
+        "agencyId": "south-bend-transpo",
+        "stationName": "Elkhart General Hospital",
+        "feedStopIds": [
+          "172153",
+          "172154",
+          "172488",
+          "172489"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "interurban-trolley-south-bend-transpo-iusouthbend-699f7f89969c",
+    "endpoints": [
+      {
+        "agencyId": "interurban-trolley",
+        "stationName": "IU South Bend",
+        "stationId": "iu-south-bend"
+      },
+      {
+        "agencyId": "south-bend-transpo",
+        "stationName": "Mishawaka Ave at IUSB",
+        "feedStopIds": [
+          "140687"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "interurban-trolley-south-bend-transpo-iusouthbend-e317eb5204fd",
+    "endpoints": [
+      {
+        "agencyId": "interurban-trolley",
+        "stationName": "IU South Bend",
+        "stationId": "iu-south-bend"
+      },
+      {
+        "agencyId": "south-bend-transpo",
+        "stationName": "Mishawaka at IUSB",
+        "feedStopIds": [
+          "140624"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "interurban-trolley-south-bend-transpo-jeffersoneddy",
+    "endpoints": [
+      {
+        "agencyId": "interurban-trolley",
+        "stationName": "Jefferson & Eddy",
+        "stationId": "jefferson-eddy",
+        "feedStopIds": [
+          "197318",
+          "197340",
+          "197341",
+          "197342",
+          "197346",
+          "197353"
+        ]
+      },
+      {
+        "agencyId": "south-bend-transpo",
+        "stationName": "Jefferson & Eddy",
+        "feedStopIds": [
+          "140691",
+          "172247",
+          "172248",
+          "172410",
+          "172411",
+          "197065",
+          "197066",
+          "197067"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "interurban-trolley-south-bend-transpo-lincolncenter",
+    "endpoints": [
+      {
+        "agencyId": "interurban-trolley",
+        "stationName": "Lincoln Center",
+        "stationId": "lincoln-center"
+      },
+      {
+        "agencyId": "south-bend-transpo",
+        "stationName": "Franklin & Oakland",
+        "feedStopIds": [
+          "172191",
+          "172192"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "interurban-trolley-south-bend-transpo-mishawakatransfer",
+    "endpoints": [
+      {
+        "agencyId": "interurban-trolley",
+        "stationName": "Mishawaka Transfer Station",
+        "stationId": "mishawaka-transfer-station",
+        "feedStopIds": [
+          "151660",
+          "151661",
+          "151662",
+          "151708",
+          "197311"
+        ]
+      },
+      {
+        "agencyId": "south-bend-transpo",
+        "stationName": "Mishawaka Transfer Center",
+        "stationId": "mishawaka-transfer-center",
+        "feedStopIds": [
+          "140672",
+          "140959",
+          "141225",
+          "141423",
+          "172026",
+          "197071"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "south-bend-transpo": {
+        "dx": 113.4,
+        "dy": -28
+      },
+      "interurban-trolley": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "interurban-trolley-south-bend-transpo-walmartonash",
+    "endpoints": [
+      {
+        "agencyId": "interurban-trolley",
+        "stationName": "Walmart on Ash",
+        "stationId": "walmart-on-ash",
+        "feedStopIds": [
+          "171804",
+          "171956",
+          "171957"
+        ]
+      },
+      {
+        "agencyId": "south-bend-transpo",
+        "stationName": "Walmart on Ash",
+        "feedStopIds": [
+          "172480",
+          "172481"
+        ]
+      }
+    ]
   }
 ]
