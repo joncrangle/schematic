@@ -1,0 +1,955 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "Sy 10",
+      "name": "South Salina St - Nedrow",
+      "color": "#C8102E",
+      "points": [
+        {
+          "x": 560,
+          "y": 430
+        },
+        {
+          "x": 610,
+          "y": 510
+        },
+        {
+          "x": 625,
+          "y": 590
+        },
+        {
+          "x": 625,
+          "y": 680
+        },
+        {
+          "x": 625,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "Sy 16",
+      "name": "North Salina St - Buckley Rd",
+      "color": "#00558C",
+      "points": [
+        {
+          "x": 560,
+          "y": 430
+        },
+        {
+          "x": 540,
+          "y": 335
+        },
+        {
+          "x": 520,
+          "y": 265
+        },
+        {
+          "x": 480,
+          "y": 195
+        },
+        {
+          "x": 390,
+          "y": 150
+        },
+        {
+          "x": 310,
+          "y": 90
+        }
+      ]
+    },
+    {
+      "id": "Sy 26",
+      "name": "South Ave",
+      "color": "#00843D",
+      "points": [
+        {
+          "x": 560,
+          "y": 430
+        },
+        {
+          "x": 390,
+          "y": 560
+        },
+        {
+          "x": 325,
+          "y": 650
+        },
+        {
+          "x": 240,
+          "y": 705
+        },
+        {
+          "x": 130,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "Sy 54",
+      "name": "Midland Ave - Valley Dr",
+      "color": "#6D2077",
+      "points": [
+        {
+          "x": 560,
+          "y": 430
+        },
+        {
+          "x": 525,
+          "y": 500
+        },
+        {
+          "x": 495,
+          "y": 580
+        },
+        {
+          "x": 495,
+          "y": 660
+        },
+        {
+          "x": 530,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "Sy 68",
+      "name": "East Fayette St - Erie Blvd",
+      "color": "#B35900",
+      "points": [
+        {
+          "x": 560,
+          "y": 430
+        },
+        {
+          "x": 690,
+          "y": 365
+        },
+        {
+          "x": 790,
+          "y": 365
+        },
+        {
+          "x": 870,
+          "y": 320
+        },
+        {
+          "x": 970,
+          "y": 280
+        },
+        {
+          "x": 1070,
+          "y": 225
+        }
+      ]
+    },
+    {
+      "id": "Sy 72",
+      "name": "Townsend St - East Colvin St",
+      "color": "#00797A",
+      "points": [
+        {
+          "x": 560,
+          "y": 430
+        },
+        {
+          "x": 670,
+          "y": 465
+        },
+        {
+          "x": 770,
+          "y": 505
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "hub",
+      "name": "Centro Transit Hub",
+      "x": 560,
+      "y": 430,
+      "lines": ["Sy 10", "Sy 16", "Sy 26", "Sy 54", "Sy 68", "Sy 72"],
+      "label": {
+        "x": 574,
+        "y": 434,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "butternut",
+      "name": "N Salina & Butternut",
+      "x": 540,
+      "y": 335,
+      "lines": ["Sy 16"],
+      "label": {
+        "x": 526,
+        "y": 339,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "court",
+      "name": "N Salina & Court",
+      "x": 520,
+      "y": 265,
+      "lines": ["Sy 16"],
+      "label": {
+        "x": 506,
+        "y": 269,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rtc",
+      "name": "Regional Transportation Center",
+      "x": 480,
+      "y": 195,
+      "lines": ["Sy 16"],
+      "label": {
+        "x": 494,
+        "y": 199,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "destiny",
+      "name": "Destiny USA",
+      "x": 390,
+      "y": 150,
+      "lines": ["Sy 16"],
+      "label": {
+        "x": 376,
+        "y": 154,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "buckley",
+      "name": "Elwood Davis & Buckley",
+      "x": 310,
+      "y": 90,
+      "lines": ["Sy 16"],
+      "label": {
+        "x": 324,
+        "y": 94,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crouse",
+      "name": "E Fayette & S Crouse",
+      "x": 690,
+      "y": 365,
+      "lines": ["Sy 68"],
+      "label": {
+        "x": 690,
+        "y": 351,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "beech",
+      "name": "E Fayette & Beech",
+      "x": 790,
+      "y": 365,
+      "lines": ["Sy 68"],
+      "label": {
+        "x": 790,
+        "y": 389,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westmoreland",
+      "name": "Westmoreland & Erie Blvd",
+      "x": 870,
+      "y": 320,
+      "lines": ["Sy 68"],
+      "label": {
+        "x": 870,
+        "y": 344,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "thompson",
+      "name": "Erie Blvd & Thompson",
+      "x": 970,
+      "y": 280,
+      "lines": ["Sy 68"],
+      "label": {
+        "x": 984,
+        "y": 284,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart East Syracuse",
+      "x": 1070,
+      "y": 225,
+      "lines": ["Sy 68"],
+      "label": {
+        "x": 1070,
+        "y": 211,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tallman",
+      "name": "S Salina & Tallman",
+      "x": 610,
+      "y": 510,
+      "lines": ["Sy 10"],
+      "label": {
+        "x": 624,
+        "y": 514,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brighton",
+      "name": "S Salina & E Brighton",
+      "x": 625,
+      "y": 590,
+      "lines": ["Sy 10"],
+      "label": {
+        "x": 639,
+        "y": 594,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "seneca",
+      "name": "S Salina & W Seneca Tpke",
+      "x": 625,
+      "y": 680,
+      "lines": ["Sy 10"],
+      "label": {
+        "x": 639,
+        "y": 684,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "conklin",
+      "name": "S Salina & E Conklin",
+      "x": 625,
+      "y": 800,
+      "lines": ["Sy 10"],
+      "label": {
+        "x": 639,
+        "y": 804,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "onecc",
+      "name": "One Centro Center",
+      "x": 525,
+      "y": 500,
+      "lines": ["Sy 54"],
+      "label": {
+        "x": 511,
+        "y": 504,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "colvin",
+      "name": "Midland & W Colvin",
+      "x": 495,
+      "y": 580,
+      "lines": ["Sy 54"],
+      "label": {
+        "x": 481,
+        "y": 584,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "matson",
+      "name": "Midland & W Matson",
+      "x": 495,
+      "y": 660,
+      "lines": ["Sy 54"],
+      "label": {
+        "x": 481,
+        "y": 664,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "plaza",
+      "name": "Valley Plaza",
+      "x": 530,
+      "y": 760,
+      "lines": ["Sy 54"],
+      "label": {
+        "x": 516,
+        "y": 764,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "southbri",
+      "name": "South Ave & W Brighton",
+      "x": 390,
+      "y": 560,
+      "lines": ["Sy 26"],
+      "label": {
+        "x": 376,
+        "y": 564,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "valleydr",
+      "name": "Valley Dr & W Seneca Tpke",
+      "x": 325,
+      "y": 650,
+      "lines": ["Sy 26"],
+      "label": {
+        "x": 311,
+        "y": 654,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "commgen",
+      "name": "Community General Hospital",
+      "x": 240,
+      "y": 705,
+      "lines": ["Sy 26"],
+      "label": {
+        "x": 240,
+        "y": 729,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "occ",
+      "name": "Onondaga Community College",
+      "x": 130,
+      "y": 720,
+      "lines": ["Sy 26"],
+      "label": {
+        "x": 130,
+        "y": 744,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "burt",
+      "name": "Burt St & S State",
+      "x": 670,
+      "y": 465,
+      "lines": ["Sy 72"],
+      "label": {
+        "x": 684,
+        "y": 469,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "toomey",
+      "name": "Toomey Abbott Apts",
+      "x": 770,
+      "y": 505,
+      "lines": ["Sy 72"],
+      "label": {
+        "x": 784,
+        "y": 509,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "Sy 10": ["hub", "tallman", "brighton", "seneca", "conklin"],
+    "Sy 16": ["hub", "butternut", "court", "rtc", "destiny", "buckley"],
+    "Sy 26": ["hub", "southbri", "valleydr", "commgen", "occ"],
+    "Sy 54": ["hub", "onecc", "colvin", "matson", "plaza"],
+    "Sy 68": ["hub", "crouse", "beech", "westmoreland", "thompson", "walmart"],
+    "Sy 72": ["hub", "burt", "toomey"]
+  },
+  "stationAliases": {
+    "id:17640": "hub",
+    "id:17641": "hub",
+    "id:17642": "hub",
+    "id:17643": "hub",
+    "id:17644": "hub",
+    "id:17645": "hub",
+    "id:17646": "hub",
+    "id:17647": "hub",
+    "id:17648": "hub",
+    "id:17649": "hub",
+    "id:17650": "hub",
+    "id:17651": "hub",
+    "id:17652": "hub",
+    "id:17653": "hub",
+    "id:17654": "hub",
+    "id:17655": "hub",
+    "id:17656": "hub",
+    "id:17657": "hub",
+    "id:17658": "hub",
+    "id:17659": "hub",
+    "id:17660": "hub",
+    "id:17661": "hub",
+    "id:187": "butternut",
+    "id:208": "butternut",
+    "id:209": "butternut",
+    "id:10845": "butternut",
+    "id:240": "court",
+    "id:244": "court",
+    "id:10694": "court",
+    "id:11231": "court",
+    "id:13260": "court",
+    "id:47": "rtc",
+    "id:7755": "destiny",
+    "id:4517": "buckley",
+    "id:344": "crouse",
+    "id:346": "crouse",
+    "id:353": "beech",
+    "id:360": "beech",
+    "id:7778": "beech",
+    "id:9498": "beech",
+    "id:10227": "westmoreland",
+    "id:2090": "thompson",
+    "id:10228": "thompson",
+    "id:7888": "walmart",
+    "id:128": "tallman",
+    "id:7684": "tallman",
+    "id:811": "brighton",
+    "id:7801": "brighton",
+    "id:10617": "brighton",
+    "id:17365": "brighton",
+    "id:1289": "seneca",
+    "id:1290": "seneca",
+    "id:10729": "seneca",
+    "id:14530": "seneca",
+    "id:3640": "conklin",
+    "id:7812": "onecc",
+    "id:7813": "onecc",
+    "id:3876": "colvin",
+    "id:7815": "colvin",
+    "id:1272": "matson",
+    "id:1278": "matson",
+    "id:3695": "plaza",
+    "id:4007": "southbri",
+    "id:4010": "southbri",
+    "id:4011": "southbri",
+    "id:1304": "valleydr",
+    "id:1306": "valleydr",
+    "id:1308": "valleydr",
+    "id:3710": "commgen",
+    "id:17815": "occ",
+    "id:1781": "burt",
+    "id:8591": "burt",
+    "id:8602": "burt",
+    "id:11544": "burt",
+    "id:3779": "toomey"
+  },
+  "badges": [
+    {
+      "line": "Sy 10",
+      "num": "Sy10",
+      "x": 673,
+      "y": 788,
+      "color": "#C8102E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Sy 16",
+      "num": "Sy16",
+      "x": 255,
+      "y": 65,
+      "color": "#00558C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Sy 26",
+      "num": "Sy26",
+      "x": 130,
+      "y": 795,
+      "color": "#00843D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Sy 54",
+      "num": "Sy54",
+      "x": 530,
+      "y": 805,
+      "color": "#6D2077",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Sy 68",
+      "num": "Sy68",
+      "x": 1070,
+      "y": 160,
+      "color": "#B35900",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Sy 72",
+      "num": "Sy72",
+      "x": 815,
+      "y": 540,
+      "color": "#00797A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "geoProjection": {
+    "refLonWest": -76.195562,
+    "refLonEast": -76.060035,
+    "refXWest": 130,
+    "refXEast": 1070,
+    "refLatNorth": 43.093778,
+    "refLatSouth": 42.971854,
+    "refYNorth": 90,
+    "refYSouth": 800
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1180,
+      "minY": 20,
+      "maxY": 880
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "stationIndex": [
+    {
+      "id": "burt",
+      "schematicId": "burt",
+      "name": "Burt St & S State",
+      "lat": 43.038237,
+      "lon": -76.147504,
+      "lines": ["Sy 72"],
+      "platformIds": ["11544", "1781", "8591", "8602"],
+      "departureRouteIds": ["Sy 72", "Sy 90", "Sy921", "Sy926", "Sy930", "Sy936"]
+    },
+    {
+      "id": "hub",
+      "schematicId": "hub",
+      "name": "Centro Transit Hub",
+      "lat": 43.043218,
+      "lon": -76.151605,
+      "lines": ["Sy 10", "Sy 16", "Sy 26", "Sy 54", "Sy 68", "Sy 72"],
+      "platformIds": [
+        "17640",
+        "17641",
+        "17642",
+        "17643",
+        "17644",
+        "17645",
+        "17646",
+        "17647",
+        "17648",
+        "17649",
+        "17650",
+        "17651",
+        "17652",
+        "17653",
+        "17654",
+        "17655",
+        "17656",
+        "17657",
+        "17658",
+        "17659",
+        "17660",
+        "17661"
+      ],
+      "departureRouteIds": [
+        "Aub38",
+        "Osw46",
+        "Sy 10",
+        "Sy 16",
+        "Sy 20",
+        "Sy 26",
+        "Sy 30",
+        "Sy 36",
+        "Sy 40",
+        "Sy 46",
+        "Sy 48",
+        "Sy 50",
+        "Sy 52",
+        "Sy 54",
+        "Sy 58",
+        "Sy 62",
+        "Sy 64",
+        "Sy 68",
+        "Sy 72",
+        "Sy 74",
+        "Sy 76",
+        "Sy 80",
+        "Sy 82",
+        "Sy 84",
+        "Sy 86",
+        "Sy 88",
+        "Sy510",
+        "Sy921",
+        "Sy926",
+        "Sy930",
+        "Sy936",
+        "Sy942",
+        "Sy966"
+      ]
+    },
+    {
+      "id": "3710",
+      "schematicId": "commgen",
+      "name": "Community General Hospital",
+      "lat": 43.00776,
+      "lon": -76.167872,
+      "lines": ["Sy 26"],
+      "platformIds": ["3710"],
+      "departureRouteIds": ["Sy 26"]
+    },
+    {
+      "id": "7755",
+      "schematicId": "destiny",
+      "name": "Destiny USA",
+      "lat": 43.071038,
+      "lon": -76.172034,
+      "lines": ["Sy 16"],
+      "platformIds": ["7755"],
+      "departureRouteIds": ["Osw46", "Sy 16", "Sy 48", "Sy 50", "Sy 88"]
+    },
+    {
+      "id": "beech",
+      "schematicId": "beech",
+      "name": "E Fayette & Beech",
+      "lat": 43.04848,
+      "lon": -76.127683,
+      "lines": ["Sy 68"],
+      "platformIds": ["353", "360", "7778", "9498"],
+      "departureRouteIds": ["Sy 68", "Sy926", "Sy930", "Sy974"]
+    },
+    {
+      "id": "crouse",
+      "schematicId": "crouse",
+      "name": "E Fayette & S Crouse",
+      "lat": 43.048523,
+      "lon": -76.136308,
+      "lines": ["Sy 68"],
+      "platformIds": ["344", "346"],
+      "departureRouteIds": ["Sy 68", "Sy930", "Sy974"]
+    },
+    {
+      "id": "4517",
+      "schematicId": "buckley",
+      "name": "Elwood Davis & Buckley",
+      "lat": 43.093778,
+      "lon": -76.17175,
+      "lines": ["Sy 16"],
+      "platformIds": ["4517"],
+      "departureRouteIds": ["Sy 16"]
+    },
+    {
+      "id": "thompson",
+      "schematicId": "thompson",
+      "name": "Erie Blvd & Thompson",
+      "lat": 43.055685,
+      "lon": -76.084339,
+      "lines": ["Sy 68"],
+      "platformIds": ["10228", "2090"],
+      "departureRouteIds": ["Sy 68"]
+    },
+    {
+      "id": "colvin",
+      "schematicId": "colvin",
+      "name": "Midland & W Colvin",
+      "lat": 43.024301,
+      "lon": -76.150965,
+      "lines": ["Sy 54"],
+      "platformIds": ["3876", "7815"],
+      "departureRouteIds": ["Sy 54", "Sy 90", "Sy921", "Sy926", "Sy930", "Sy936", "Sy972"]
+    },
+    {
+      "id": "matson",
+      "schematicId": "matson",
+      "name": "Midland & W Matson",
+      "lat": 43.013109,
+      "lon": -76.147935,
+      "lines": ["Sy 54"],
+      "platformIds": ["1272", "1278"],
+      "departureRouteIds": ["Sy 54", "Sy 90", "Sy921", "Sy926", "Sy930", "Sy936", "Sy972", "Sy974"]
+    },
+    {
+      "id": "butternut",
+      "schematicId": "butternut",
+      "name": "N Salina & Butternut",
+      "lat": 43.057802,
+      "lon": -76.152067,
+      "lines": ["Sy 16"],
+      "platformIds": ["10845", "187", "208", "209"],
+      "departureRouteIds": ["Sy 16", "Sy 52", "Sy921", "Sy930", "Sy936", "Sy942", "Sy974"]
+    },
+    {
+      "id": "court",
+      "schematicId": "court",
+      "name": "N Salina & Court",
+      "lat": 43.067269,
+      "lon": -76.158929,
+      "lines": ["Sy 16"],
+      "platformIds": ["10694", "11231", "13260", "240", "244"],
+      "departureRouteIds": ["Sy 16", "Sy 52", "Sy 84", "Sy921", "Sy926", "Sy930", "Sy942", "Sy974"]
+    },
+    {
+      "id": "onecc",
+      "schematicId": "onecc",
+      "name": "One Centro Center",
+      "lat": 43.036432,
+      "lon": -76.152084,
+      "lines": ["Sy 54"],
+      "platformIds": ["7812", "7813"],
+      "departureRouteIds": ["Sy 54", "Sy 90", "Sy921", "Sy926", "Sy930", "Sy972", "Sy974"]
+    },
+    {
+      "id": "17815",
+      "schematicId": "occ",
+      "name": "Onondaga Community College",
+      "lat": 43.004757,
+      "lon": -76.195562,
+      "lines": ["Sy 26"],
+      "platformIds": ["17815"],
+      "departureRouteIds": ["Sy 26"]
+    },
+    {
+      "id": "47",
+      "schematicId": "rtc",
+      "name": "Regional Transportation Center",
+      "lat": 43.076641,
+      "lon": -76.169373,
+      "lines": ["Sy 16"],
+      "platformIds": ["47"],
+      "departureRouteIds": ["Osw46", "Sy 16", "Sy 50"]
+    },
+    {
+      "id": "brighton",
+      "schematicId": "brighton",
+      "name": "S Salina & E Brighton",
+      "lat": 43.020723,
+      "lon": -76.142866,
+      "lines": ["Sy 10"],
+      "platformIds": ["10617", "17365", "7801", "811"],
+      "departureRouteIds": ["Sy 10", "Sy921", "Sy926", "Sy930", "Sy936", "Sy942", "Sy966", "Sy974"]
+    },
+    {
+      "id": "3640",
+      "schematicId": "conklin",
+      "name": "S Salina & E Conklin",
+      "lat": 42.971854,
+      "lon": -76.140844,
+      "lines": ["Sy 10"],
+      "platformIds": ["3640"],
+      "departureRouteIds": ["Sy 10"]
+    },
+    {
+      "id": "tallman",
+      "schematicId": "tallman",
+      "name": "S Salina & Tallman",
+      "lat": 43.036189,
+      "lon": -76.149629,
+      "lines": ["Sy 10"],
+      "platformIds": ["128", "7684"],
+      "departureRouteIds": ["Sy 10", "Sy 54", "Sy 90", "Sy921", "Sy926", "Sy930", "Sy936", "Sy966"]
+    },
+    {
+      "id": "seneca",
+      "schematicId": "seneca",
+      "name": "S Salina & W Seneca Tpke",
+      "lat": 43.000626,
+      "lon": -76.142798,
+      "lines": ["Sy 10"],
+      "platformIds": ["10729", "1289", "1290", "14530"],
+      "departureRouteIds": ["Sy 10", "Sy910", "Sy966"]
+    },
+    {
+      "id": "southbri",
+      "schematicId": "southbri",
+      "name": "South Ave & W Brighton",
+      "lat": 43.019375,
+      "lon": -76.160618,
+      "lines": ["Sy 26"],
+      "platformIds": ["4007", "4010", "4011"],
+      "departureRouteIds": [
+        "Sy 26",
+        "Sy 90",
+        "Sy921",
+        "Sy926",
+        "Sy930",
+        "Sy936",
+        "Sy966",
+        "Sy972",
+        "Sy974"
+      ]
+    },
+    {
+      "id": "3779",
+      "schematicId": "toomey",
+      "name": "Toomey Abbott Apts",
+      "lat": 43.038465,
+      "lon": -76.141556,
+      "lines": ["Sy 72"],
+      "platformIds": ["3779"],
+      "departureRouteIds": ["Sy 72", "Sy 90"]
+    },
+    {
+      "id": "valleydr",
+      "schematicId": "valleydr",
+      "name": "Valley Dr & W Seneca Tpke",
+      "lat": 43.001923,
+      "lon": -76.153105,
+      "lines": ["Sy 26"],
+      "platformIds": ["1304", "1306", "1308"],
+      "departureRouteIds": [
+        "Sy 26",
+        "Sy 54",
+        "Sy910",
+        "Sy921",
+        "Sy926",
+        "Sy930",
+        "Sy936",
+        "Sy942",
+        "Sy966",
+        "Sy974"
+      ]
+    },
+    {
+      "id": "3695",
+      "schematicId": "plaza",
+      "name": "Valley Plaza",
+      "lat": 43.008413,
+      "lon": -76.14117,
+      "lines": ["Sy 54"],
+      "platformIds": ["3695"],
+      "departureRouteIds": ["Sy 10", "Sy 54", "Sy921"]
+    },
+    {
+      "id": "7888",
+      "schematicId": "walmart",
+      "name": "Walmart East Syracuse",
+      "lat": 43.061382,
+      "lon": -76.060035,
+      "lines": ["Sy 68"],
+      "platformIds": ["7888"],
+      "departureRouteIds": ["Sy 20", "Sy 68", "Sy 76"]
+    },
+    {
+      "id": "10227",
+      "schematicId": "westmoreland",
+      "name": "Westmoreland & Erie Blvd",
+      "lat": 43.050876,
+      "lon": -76.114955,
+      "lines": ["Sy 68"],
+      "platformIds": ["10227"],
+      "departureRouteIds": ["Sy 68"]
+    }
+  ]
+}
