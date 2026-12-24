@@ -4065,6 +4065,29 @@
       },
       "tripBuckets": 1
     },
+    "santa-barbara-mtd": {
+      "sourceHash": "9e1bb107b3bfeeec20eabc3b561864bc8ab73f64755ccac701fd5ab62dc69984",
+      "generation": "f430181465e695b97d5c9dcb146b1524051403ec607448ec96f854dd84e611fb",
+      "trips": {
+        "0": {
+          "hash": "715973e2683fd300105395d1ce036cb9ec4a24d2c726c7c3b5857780b713be1b",
+          "bytes": 37384
+        },
+        "1": {
+          "hash": "2036ddd5b1ba40f07fce5cec9ae3bb32bfca6c8ff2a020d2a07f6d009cde2b91",
+          "bytes": 37724
+        },
+        "2": {
+          "hash": "80bea6a01fbdf56538438379b0493493e643c669c890ed3e0d38bb3518f820c7",
+          "bytes": 36972
+        },
+        "3": {
+          "hash": "d2d676ab152f44eee34a25737b91d7fe300fafaa126bf324e83ac53771424feb",
+          "bytes": 37784
+        }
+      },
+      "tripBuckets": 4
+    },
     "santa-clarita-transit": {
       "sourceHash": "9dfc3148f77a88fbc24dc190de603616e96e3cd87400f49c709d74e761d28184",
       "generation": "ab650337cde5ef4d41e5641304507b8ca58b64094cb4d1cc08f78829ee37df3c",
