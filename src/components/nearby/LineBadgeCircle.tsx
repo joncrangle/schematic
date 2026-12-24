@@ -1,6 +1,8 @@
 import { For } from "solid-js";
 import { contrastTextColorForLine, lineColorFor } from "~/domain/lineColors";
 import { getAgencyById } from "~/agencies/browserRegistry";
+import { isRiderLineId, stationBadgeName } from "~/domain/riderNames";
+import { useRouteCatalogNames } from "~/hooks/useSeededRouteNames";
 import { cn } from "~/lib/utils";
 import { useI18n } from "~/i18n/I18nContext";
 import { DEFAULT_SURFACE_ROUTE_COLOR } from "~/domain/surface/types";
@@ -58,9 +60,13 @@ interface SingleBadgeProps {
 function SingleBadge(props: SingleBadgeProps) {
   const { t } = useI18n();
   const agency = () => getAgencyById(props.agencyId ?? "");
-  const shortName = () =>
-    props.routeNumber ?? agency()?.manifest.routeShortNames?.[props.lineId] ?? props.lineId;
   const line = () => agency()?.light?.lines?.find((l) => l.id === props.lineId);
+  const seeded = useRouteCatalogNames(
+    () => agency()?.manifest.id,
+    () => !props.routeNumber && !isRiderLineId(props.lineId, agency()?.manifest, line()?.name),
+  );
+  const shortName = () =>
+    props.routeNumber ?? stationBadgeName(props.lineId, agency()?.manifest, seeded(), line()?.name);
   const lineColor = () =>
     lineColorFor(props.lineId, getAgencyById(props.agencyId ?? "")?.light?.lines);
   const isNumeric = () => isNumericLineId(shortName());
