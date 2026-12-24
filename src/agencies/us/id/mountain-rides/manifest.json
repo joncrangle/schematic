@@ -105,24 +105,6 @@
       "language": "en",
       "pollIntervalSeconds": 300,
       "coverage": "partial"
-    },
-    {
-      "type": "web",
-      "url": "https://mountainrides.org/",
-      "parser": "notice-blocks",
-      "noticeBlocks": {
-        "block": ".awb-marquee-left",
-        "title": ".awb-marquee-content",
-        "body": ".awb-marquee-content",
-        "wholePage": true,
-        "pageMarker": ".fusion-tb-header"
-      },
-      "coverage": "partial",
-      "partialOnFailure": true,
-      "retireWhileFailed": true,
-      "language": "en",
-      "pollIntervalSeconds": 900,
-      "requestTimeoutMs": 8000
     }
   ]
 }
