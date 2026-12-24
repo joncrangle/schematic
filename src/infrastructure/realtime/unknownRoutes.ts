@@ -1,0 +1,46 @@
+import type { SchematicStationIndexEntry } from "~/agencies/types";
+import { routeIdsMatch } from "~/domain/surface/routeIds";
+
+/** Below this many trips, one route the station index misses could read as a renumbering. */
+const MIN_TRIPS = 3;
+
+/**
+ * The routes of a board's live trips, when most are routes the agency doesn't know. A route
+ * calling at the agency's own stops is in its station index, so this means the feed renumbered
+ * its routes: the board is missing buses, and "no departures" would be false.
+ *
+ * Callers pass only calls at the agency's stops, scoped to its own trips for a shared feed.
+ */
+export function unknownRoutes(
+  calls: Iterable<{ readonly tripId?: string; readonly routeId?: string }>,
+  isKnown: (routeId: string) => boolean,
+): readonly string[] | undefined {
+  const trips = new Map<string, string>();
+  for (const { tripId, routeId } of calls) if (tripId && routeId) trips.set(tripId, routeId);
+  if (trips.size < MIN_TRIPS) return undefined;
+  const unknown = [...trips.values()].filter((routeId) => !isKnown(routeId));
+  return unknown.length * 2 > trips.size ? [...new Set(unknown)] : undefined;
+}
+
+/** Whether a feed's route ID is one the station index or the route map names. */
+export function knownRouteTest(
+  stations: readonly SchematicStationIndexEntry[],
+  routeLineMap: Readonly<Record<string, string>> = {},
+): (routeId: string) => boolean {
+  const known = [
+    ...new Set([
+      ...stations.flatMap(({ lines, departureRouteIds = [] }) => [...lines, ...departureRouteIds]),
+      ...Object.keys(routeLineMap),
+    ]),
+  ];
+  const results = new Map<string, boolean>();
+  return (routeId) => {
+    let result = results.get(routeId);
+    if (result === undefined) {
+      const mapped = routeLineMap[routeId] ?? routeId;
+      result = known.some((id) => routeIdsMatch(id, routeId) || routeIdsMatch(id, mapped));
+      results.set(routeId, result);
+    }
+    return result;
+  };
+}

@@ -162,6 +162,13 @@ jobs:
           ); then
             echo "USAGE_ALERT=true" >> "$GITHUB_ENV"
           fi
+      - name: Report live routes no board knows
+        if: ${{ always() }}
+        run: |
+          set +x
+          if ! timeout 600 bun scripts/check-live-routes.ts; then
+            echo "ROUTES_ALERT=true" >> "$GITHUB_ENV"
+          fi
       - name: Fail if a hold-back needs action
         if: ${{ env.HELD_BACK == 'true' }}
         run: |
@@ -171,4 +178,9 @@ jobs:
         if: ${{ always() && env.USAGE_ALERT == 'true' }}
         run: |
           echo "Cloudflare usage is projected past 80% of the plan, or could not be read; see the usage step." >&2
+          exit 1
+      - name: Fail if live routes are unknown
+        if: ${{ always() && env.ROUTES_ALERT == 'true' }}
+        run: |
+          echo "A live feed names routes its agency doesn't know, or the check failed; see the route step." >&2
           exit 1
