@@ -180,6 +180,11 @@ export const StationServiceConfigSchema = Schema.Struct({
    * wrongly or cost more. Those still serve routes and Nearby.
    */
   boardFeed: Schema.optional(Schema.Literal("station_departures")),
+  /**
+   * Nearby and Saved list this mode's stations instead of its routes, for boards that say
+   * what a route card can't, such as a cancelled sailing.
+   */
+  nearbyCards: Schema.optional(Schema.Literal(true)),
 });
 export type StationServiceConfig = Schema.Schema.Type<typeof StationServiceConfigSchema>;
 
@@ -327,6 +332,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("fleet_integrations"),
   /** Per-terminal ferry sailing boards keyed by operator terminal codes. */
   Schema.Literal("ferry_sailing_boards"),
+  /** A ferry timetable, its cancellations and the live fleet, joined by terminal and time. */
+  Schema.Literal("ferry_vessel_sailings"),
 ]);
 export type RealtimeFeedKind = Schema.Schema.Type<typeof RealtimeFeedKindSchema>;
 
@@ -1337,6 +1344,38 @@ const ferrySailingBoardsFeedSchema = Schema.Struct({
   }),
 );
 
+const ferryVesselSailingsFeedSchema = Schema.Struct({
+  ...realtimeFeedCommonFields,
+  ...unsupportedAcceptField,
+  kind: Schema.Literal("ferry_vessel_sailings"),
+  format: Schema.Literal("json"),
+  timeZone: TimeZoneSchema,
+  /** Curated operator terminal ID → GTFS stop ID. */
+  terminals: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+  /** Curated operator routes, the terminals each serves, and what its boats call it. */
+  routes: Schema.Array(
+    Schema.Struct({
+      id: NonBlankStringSchema,
+      name: NonBlankStringSchema,
+      terminals: Schema.Array(NonBlankStringSchema).check(Schema.isMinLength(2)),
+      vesselRoutes: Schema.Array(NonBlankStringSchema),
+    }),
+  ).check(Schema.isMinLength(1)),
+  /** Seed-generated route, direction and headsign per terminal pair. */
+  legs: FerrySailingLegIndexSchema,
+  /** Seed-generated rider-facing terminal names. */
+  terminalNames: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+}).check(
+  Schema.makeFilter((feed) => {
+    if (!feed.url.includes("{document}"))
+      return { path: ["url"], issue: "must include the {document} placeholder" };
+    const unknown = feed.routes
+      .flatMap((route) => route.terminals)
+      .find((terminal) => feed.terminals[terminal] === undefined);
+    return unknown ? { path: ["routes"], issue: `terminal ${unknown} is not declared` } : undefined;
+  }),
+);
+
 /** Field paths are dot-separated object keys; arrays are selected explicitly. */
 export const StationDeparturesResponseMappingSchema = Schema.Struct({
   networkStations: Schema.optional(
@@ -1876,6 +1915,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     format: Schema.Literal("json"),
   }),
   ferrySailingBoardsFeedSchema,
+  ferryVesselSailingsFeedSchema,
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,

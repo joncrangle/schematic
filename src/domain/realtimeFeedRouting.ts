@@ -9,6 +9,7 @@ export type NetworkDocumentFeed = Extract<
       | "train_map"
       | "station_timetables"
       | "ferry_sailing_boards"
+      | "ferry_vessel_sailings"
       | "swiftly"
       | "samsara_boards"
       | "cityway"
@@ -64,6 +65,7 @@ export function networkDocumentFeed(feed: RealtimeFeedConfig): NetworkDocumentFe
     case "arrival_pages":
     case "route_stop_etas":
     case "ferry_sailing_boards":
+    case "ferry_vessel_sailings":
       return feed;
     case "vehicle_positions":
     case "trip_updates":

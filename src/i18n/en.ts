@@ -592,6 +592,13 @@ export const en = {
   " ({{note}})": " ({{note}})",
   "Only tracked departures appear. Check the operator's timetable for scheduled service.":
     "Only tracked departures appear. Check the operator's timetable for scheduled service.",
+  "Past its time, still at the dock": "Past its time, still at the dock",
+  "Late: leaves after its boat arrives, about {{time}}":
+    "Late: leaves after its boat arrives, about {{time}}",
+  "Past its time, its boat isn't here yet": "Past its time, its boat isn't here yet",
+  "Past its time, no live word on this sailing": "Past its time, no live word on this sailing",
+  Cancelled: "Cancelled",
+  "(due out {{time}})": "(due out {{time}})",
   "Dashed times are scheduled, not tracked.": "Dashed times are scheduled, not tracked.",
   Scheduled: "Scheduled",
   "Live departures unavailable": "Live departures unavailable",

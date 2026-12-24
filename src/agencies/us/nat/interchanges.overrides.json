@@ -1851,6 +1851,74 @@
     },
     {
       "left": {
+        "agencyId": "washington-state-ferries",
+        "stationId": "seattle",
+        "stationName": "Seattle"
+      },
+      "right": {
+        "agencyId": "sound-transit-rail",
+        "stationId": "king-street",
+        "stationName": "King Street Station"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "washington-state-ferries",
+        "stationId": "seattle",
+        "stationName": "Seattle"
+      },
+      "right": { "agencyId": "amtrak", "stationId": "seattle", "stationName": "Seattle" }
+    },
+    {
+      "left": {
+        "agencyId": "washington-state-ferries",
+        "stationId": "seattle",
+        "stationName": "Seattle"
+      },
+      "right": {
+        "agencyId": "flixbus-us",
+        "stationName": "Seattle Train Station",
+        "feedStopIds": ["a0f3080b-e7df-4c9e-b904-abded54d55f2"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "washington-state-ferries",
+        "stationId": "seattle",
+        "stationName": "Seattle"
+      },
+      "right": {
+        "agencyId": "st-express",
+        "stationId": "jackson-4th",
+        "stationName": "4th Ave S & S Jackson St"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "washington-state-ferries",
+        "stationId": "seattle",
+        "stationName": "Seattle"
+      },
+      "right": {
+        "agencyId": "king-county-metro",
+        "stationName": "4th Ave S & S Jackson St",
+        "feedStopIds": ["619", "620"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "washington-state-ferries",
+        "stationId": "seattle",
+        "stationName": "Seattle"
+      },
+      "right": {
+        "agencyId": "seattle-streetcar",
+        "stationId": "5th-jackson",
+        "stationName": "5th & Jackson"
+      }
+    },
+    {
+      "left": {
         "agencyId": "amtrak",
         "stationName": "Clemson Amtrak Station",
         "feedStopIds": ["CSN"]

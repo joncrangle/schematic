@@ -60,6 +60,7 @@ import { createTsimobileRealtimeSource } from "./tsimobile/tsimobileSource";
 import { createTrainMapRealtimeSource } from "./trainMap/trainMapSource";
 import { createStationTimetablesRealtimeSource } from "./stationTimetables/stationTimetablesSource";
 import { createFerrySailingRealtimeSource } from "./ferrySailings/ferrySailingSource";
+import { createVesselSailingsRealtimeSource } from "./ferrySailings/vesselSailingsSource";
 import { resolveNetworkDocumentFeed } from "~/domain/realtimeFeedRouting";
 import { logger } from "~/infrastructure/logging/logger";
 
@@ -256,6 +257,8 @@ export function createGenericGtfsRealtimeSource(
     return createStationTimetablesRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "ferry_sailing_boards")
     return createFerrySailingRealtimeSource({ ...opts, feed: networkFeed });
+  if (networkFeed?.kind === "ferry_vessel_sailings")
+    return createVesselSailingsRealtimeSource({ ...opts, feed: networkFeed });
   const swiftly = opts.feeds.find((feed) => feed.kind === "swiftly");
   if (swiftly) return createSwiftlyRealtimeSource({ ...opts, feed: swiftly });
   const mappedFeeds = opts.feeds.filter(

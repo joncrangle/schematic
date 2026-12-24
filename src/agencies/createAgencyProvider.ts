@@ -6,6 +6,7 @@ import {
   type AgencyProvider,
   type Schematic,
   type StationRouteType,
+  type StationServiceConfig,
   type StationsSourceContext,
   type TopologySourceContext,
 } from "./types";
@@ -53,6 +54,8 @@ export function createLazySource<T>(load: () => Promise<T>): () => Promise<T> {
 
 /** Services whose stations list in Nearby and Saved; other modes rely on route cards there. */
 const STATION_CARD_ROUTE_TYPES: readonly StationRouteType[] = ["rail", "streetcar", "subway"];
+const listsStationsNearby = (service: StationServiceConfig): boolean =>
+  service.nearbyCards === true || STATION_CARD_ROUTE_TYPES.includes(service.routeType);
 
 /** Every reader of `routeLineMap` then knows the timetable's raw route IDs too. */
 function withRouteIds(
@@ -473,9 +476,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                   getSources().then((sources) =>
                     Effect.all(
                       sources
-                        .filter((_, index) =>
-                          STATION_CARD_ROUTE_TYPES.includes(stationServices[index]!.routeType),
-                        )
+                        .filter((_, index) => listsStationsNearby(stationServices[index]!))
                         .map((source) => source.fetchNearby(query)),
                     ).pipe(Effect.map(mergeCards)),
                   ),
@@ -485,9 +486,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                   getSources().then((sources) =>
                     Effect.all(
                       sources
-                        .filter((_, index) =>
-                          STATION_CARD_ROUTE_TYPES.includes(stationServices[index]!.routeType),
-                        )
+                        .filter((_, index) => listsStationsNearby(stationServices[index]!))
                         .map((source) => source.fetchSaved(query)),
                     ).pipe(Effect.map(mergeCards)),
                   ),

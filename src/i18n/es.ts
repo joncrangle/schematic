@@ -598,6 +598,14 @@ export const es: Record<TranslationKey, TranslationEntry> = {
   " ({{note}})": " ({{note}})",
   "Only tracked departures appear. Check the operator's timetable for scheduled service.":
     "Solo aparecen las salidas con seguimiento en vivo. Consulte el horario del operador para conocer el servicio programado.",
+  "Past its time, still at the dock": "Pasó su hora y sigue en el muelle",
+  "Late: leaves after its boat arrives, about {{time}}":
+    "Con retraso: sale después de que llegue su barco, hacia las {{time}}",
+  "Past its time, its boat isn't here yet": "Pasó su hora y su barco aún no ha llegado",
+  "Past its time, no live word on this sailing":
+    "Pasó su hora y no hay información en vivo de esta salida",
+  Cancelled: "Cancelado",
+  "(due out {{time}})": "(salida prevista a las {{time}})",
   "Dashed times are scheduled, not tracked.":
     "Las horas con borde punteado son del horario, sin seguimiento en vivo.",
   Scheduled: "Programado",

@@ -1,6 +1,9 @@
 import { For, Show } from "solid-js";
+import type { SailingStatus } from "~/domain/surface/types";
+import type { TranslationKey } from "~/i18n/en";
 import { useI18n } from "~/i18n/I18nContext";
 import { cn } from "~/lib/utils";
+import { getAgencyById } from "~/agencies/browserRegistry";
 import { useLiveCountdown } from "~/hooks/useLiveCountdown";
 import { LineBadgeCircle } from "./LineBadgeCircle";
 
@@ -13,7 +16,17 @@ export interface DirectionArrivalsRowProps {
   readonly lineId?: string;
   readonly routeNumber?: string;
   readonly agencyId?: string;
+  /** What a ferry board says about a sailing that isn't routine. */
+  readonly sailing?: SailingStatus;
 }
+
+const SAILING_NOTES = {
+  "at-dock": "Past its time, still at the dock",
+  "boat-late": "Late: leaves after its boat arrives, about {{time}}",
+  "boat-away": "Past its time, its boat isn't here yet",
+  unconfirmed: "Past its time, no live word on this sailing",
+  cancelled: "Cancelled",
+} satisfies Record<SailingStatus["state"], TranslationKey>;
 
 /**
  * One direction's departure cluster for nearby cards: a semantic direction
@@ -26,9 +39,13 @@ export interface DirectionArrivalsRowProps {
  */
 export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
   const { formatCountdown } = useLiveCountdown();
-  const { t } = useI18n();
+  const { t, formatTime } = useI18n();
+  // Terminal clocks, not the rider's: a phone may be set to another zone.
+  const timeZone = () => getAgencyById(props.agencyId ?? "")?.manifest.timezone;
+  const clock = (time: number) =>
+    formatTime(time, { hour: "numeric", minute: "2-digit", timeZone: timeZone() });
 
-  return (
+  const row = () => (
     <div
       data-testid="direction-arrivals-row"
       class="flex min-w-0 items-center gap-2 overflow-hidden"
@@ -41,14 +58,31 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
             agencyId={props.agencyId}
           />
         </Show>
-        <Show when={props.label}>
+        <Show when={props.sailing?.destination ?? props.label}>
           <span class="min-w-0 flex-1 truncate text-[10.5px] font-bold uppercase tracking-wide text-muted-foreground">
-            {props.label}
+            {props.sailing?.destination ?? props.label}
           </span>
         </Show>
       </div>
       <div data-testid="arrival-times" class="flex shrink-0 items-center gap-1.5">
-        <For each={props.times}>
+        {/* A sailing past its time or cancelled has nothing to count down to. */}
+        <Show when={props.sailing && props.sailing.state !== "boat-late"}>
+          <For each={props.sailing!.scheduledTimes}>
+            {(time) => (
+              <span
+                class={cn(
+                  "rounded-lg border px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums",
+                  props.sailing!.state === "cancelled"
+                    ? "border-destructive/40 text-destructive line-through"
+                    : "border-warning/40 text-warning-400",
+                )}
+              >
+                {clock(time)}
+              </span>
+            )}
+          </For>
+        </Show>
+        <For each={props.sailing && props.sailing.state !== "boat-late" ? [] : props.times}>
           {(arrivalEpoch, index) => {
             const formatted = () => formatCountdown(arrivalEpoch);
             const isNext = () => index() === 0;
@@ -75,6 +109,30 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
         </For>
       </div>
     </div>
+  );
+
+  return (
+    <Show when={props.sailing} fallback={row()}>
+      {(sailing) => (
+        <div class="flex min-w-0 flex-col gap-0.5">
+          {row()}
+          <span
+            class={cn(
+              "text-[11px] font-semibold",
+              sailing().state === "cancelled" ? "text-destructive" : "text-warning-400",
+            )}
+          >
+            {t(SAILING_NOTES[sailing().state], {
+              time: sailing().state === "boat-late" ? clock(props.times[0]!) : "",
+            })}
+            <Show when={sailing().state === "boat-late"}>
+              {" "}
+              {t("(due out {{time}})", { time: clock(sailing().scheduledTimes[0]!) })}
+            </Show>
+          </span>
+        </div>
+      )}
+    </Show>
   );
 }
 

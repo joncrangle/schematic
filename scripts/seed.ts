@@ -940,9 +940,12 @@ export async function compileStaticStationIndex(
     (feed) =>
       feed.kind === "tsimobile" || feed.kind === "train_map" || feed.kind === "station_timetables",
   );
+  const ferryFeed = provider.realtime?.feeds.find(
+    (feed) => feed.kind === "ferry_sailing_boards" || feed.kind === "ferry_vessel_sailings",
+  );
   if (
     Object.keys(provider.schematic?.departureStopAliases ?? {}).length > 0 &&
-    (networkFeed || provider.realtime?.feeds.some((feed) => feed.kind === "ferry_sailing_boards"))
+    (networkFeed || ferryFeed)
   )
     throw new Error(
       `[seed:${config.id}] departureStopAliases is not supported with a network document or ferry boards, which rebuild the station list`,
@@ -1046,8 +1049,10 @@ export async function compileStaticStationIndex(
       });
     }
   }
-  const ferryFeed = provider.realtime?.feeds.find((feed) => feed.kind === "ferry_sailing_boards");
-  if (ferryFeed?.kind === "ferry_sailing_boards") {
+  if (
+    ferryFeed?.kind === "ferry_sailing_boards" ||
+    ferryFeed?.kind === "ferry_vessel_sailings"
+  ) {
     // Boards are per terminal, so each declared terminal is one station with
     // its berths as platforms; undrawn terminals keep feed identity only.
     const drawnByPlatform = new Map(

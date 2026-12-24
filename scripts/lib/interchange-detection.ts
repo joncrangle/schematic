@@ -1048,7 +1048,10 @@ function canonicalStationIdentity(
   }
   if (ownMatches.length === 1) return { ...ownMatches[0]!, owned: true };
 
-  const regionalMatches = canonicalStationMatches(regionalStations, name);
+  const looseMatches = canonicalStationMatches(regionalStations, name);
+  // A ferry terminal and the rail station beside it can differ only by "Station".
+  const exactMatches = looseMatches.filter((station) => station.name === name);
+  const regionalMatches = exactMatches.length > 0 ? exactMatches : looseMatches;
   if (new Set(regionalMatches.map((station) => station.name)).size > 1) {
     throw ambiguousStationName(name, regionalMatches);
   }
