@@ -56,6 +56,7 @@ The interactive, collapsible UI component rendering active surface transit advis
 
 - In **Nearby transit** cards: a compact warning badge on collapsed cards, and a prominent accordion banner above arrival countdowns when expanded.
 - In **Targeted route mode**: mounted directly beneath the top `RouteControls` bar as a collapsible notification pill (`[⚠️ Detour Advisory +N more ▾]`).
+- The badge and pill name what the leading notice says: "Service Suspension", "Stop closure", "Delay", "Detour", or "Service alert" for anything else. At equal severity they lead in that order.
 
 ### Targeted route mode
 

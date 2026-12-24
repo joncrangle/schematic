@@ -1,8 +1,8 @@
 import type { AgencyAlert, RouteIdNormalization } from "~/agencies/types";
 import {
   composeAlertLanguageData,
+  type AlertBadgeWording,
   type AlertDirectionalScope,
-  type AlertDirectionalScopePattern,
 } from "~/domain/alerts/rules";
 import { unnamedSpanRoutes } from "~/domain/alerts/runLines";
 import { isNetworkDisruption } from "~/domain/networkAlerts";
@@ -32,8 +32,6 @@ export interface SurfaceAlertPresentation {
   readonly severity: SurfaceAlertSeverityKind;
   /** Exact semantic color (#ef4444 severe / #f59e0b degraded). */
   readonly color: string;
-  /** Collapsed pill/chip label: "Detour" or "Delay". */
-  readonly label: "Detour" | "Delay";
   /** Numeric rank for severity sorting (2 severe > 1 degraded). */
   readonly rank: number;
 }
@@ -51,21 +49,52 @@ export type DirectionalScope = AlertDirectionalScope | "both";
  * re-parses operator prose.
  */
 export function classifySurfaceAlert(
-  alert: Pick<AgencyAlert, "kind" | "severity" | "serviceChange">,
+  alert: Pick<AgencyAlert, "kind" | "severity">,
 ): SurfaceAlertPresentation {
   const structuredSevere = alert.severity === "severe" || alert.kind === "suspension";
-  const isDetour = alert.serviceChange === "detour";
 
   return {
     severity: structuredSevere ? "severe" : "degraded",
     color: structuredSevere ? SURFACE_SEVERE_COLOR : SURFACE_DEGRADED_COLOR,
-    label: isDetour ? "Detour" : "Delay",
     rank: structuredSevere ? SEVERITY_RANK.severe : SEVERITY_RANK.degraded,
   };
 }
 
-const DIRECTIONAL_SCOPE_PATTERNS: readonly AlertDirectionalScopePattern[] =
-  composeAlertLanguageData().directionalScopePatterns;
+const { directionalScopePatterns: DIRECTIONAL_SCOPE_PATTERNS, badgeWording: BADGE_WORDING } =
+  composeAlertLanguageData();
+
+/** Badge labels in the order that settles a tie, the one riders most need first. */
+const SURFACE_ALERT_LABELS = [
+  "Service Suspension",
+  "Stop closure",
+  "Delay",
+  "Detour",
+  "Service alert",
+] as const;
+export type SurfaceAlertLabel = (typeof SURFACE_ALERT_LABELS)[number];
+
+/**
+ * Names what a notice tells riders, for the collapsed badge and pill.
+ *
+ * The kind alone can't: "delay" also holds closed stops and holiday schedules, and
+ * "information" can hold a real delay. A delay notice whose wording names no other
+ * change stays a delay.
+ */
+export function surfaceAlertLabel(
+  alert: Pick<AgencyAlert, "kind" | "scope" | "serviceChange" | "title" | "description">,
+): SurfaceAlertLabel {
+  if (alert.kind === "suspension") {
+    return alert.scope === "station" ? "Stop closure" : "Service Suspension";
+  }
+  if (alert.serviceChange === "detour") return "Detour";
+  const text = normalizeAlertText(alert);
+  const says = (change: keyof AlertBadgeWording) =>
+    BADGE_WORDING.some((wording) => wording[change].test(text));
+  if (says("delay")) return "Delay";
+  if (says("detour")) return "Detour";
+  const slowsService = alert.kind === "delay" || alert.kind === "slow-service";
+  return slowsService && !says("otherChange") ? "Delay" : "Service alert";
+}
 
 const matchesAny = (text: string, patterns: readonly RegExp[]): boolean =>
   patterns.some((pattern) => {
@@ -128,15 +157,18 @@ export function formatDirectionalChip(scope: DirectionalScope): string {
 }
 
 /**
- * Sorts surface alerts for display: most severe first, then most recently updated.
+ * Sorts surface alerts for display: most severe first, then by label so a newer
+ * routine notice can't cover a delay, then most recently updated.
  */
 export function sortSurfaceAlerts(alerts: readonly AgencyAlert[]): readonly AgencyAlert[] {
-  return [...alerts].sort((a, b) => {
-    const rankA = classifySurfaceAlert(a).rank;
-    const rankB = classifySurfaceAlert(b).rank;
-    if (rankA !== rankB) return rankB - rankA;
-    return b.updatedAt - a.updatedAt;
-  });
+  return alerts
+    .map((alert) => ({
+      alert,
+      rank: classifySurfaceAlert(alert).rank,
+      order: SURFACE_ALERT_LABELS.indexOf(surfaceAlertLabel(alert)),
+    }))
+    .sort((a, b) => b.rank - a.rank || a.order - b.order || b.alert.updatedAt - a.alert.updatedAt)
+    .map(({ alert }) => alert);
 }
 
 /**

@@ -6,6 +6,7 @@ import {
   matchAlertsForSubscribedRoute,
   parseDirectionalScope,
   sortSurfaceAlerts,
+  surfaceAlertLabel,
   toggleAlertId,
 } from "~/domain/surface/surfaceAlerts";
 import { makeAgencyAlert as makeAlert } from "../helpers/fixtures";
@@ -13,49 +14,26 @@ import { makeAgencyAlert as makeAlert } from "../helpers/fixtures";
 const now = Date.now();
 
 describe("classifySurfaceAlert", () => {
-  it.each([
-    {
-      label: "maps severe severity to severe presentation",
-      overrides: { severity: "severe" as const },
-      severity: "severe" as const,
-      labelText: "Delay",
-    },
-    {
-      label: "maps suspension kind to severe even when severity is degraded",
-      overrides: { kind: "suspension" as const, severity: "degraded" as const },
-      severity: "severe" as const,
-      labelText: "Delay",
-    },
-    {
-      label: "classifies a delay as degraded",
-      overrides: {},
-      severity: "degraded" as const,
-      labelText: "Delay",
-    },
-    {
-      label: "labels a detour",
-      overrides: {
-        serviceChange: "detour" as const,
-      },
-      severity: "degraded" as const,
-      labelText: "Detour",
-    },
-    {
-      label: "keeps severe severity on a detour",
-      overrides: {
-        severity: "severe" as const,
-        serviceChange: "detour" as const,
-      },
-      severity: "severe" as const,
-      labelText: "Detour",
-    },
-  ] as const)("$label", ({ overrides, severity, labelText }) => {
-    const presentation = classifySurfaceAlert(makeAlert(overrides));
+  it("shows a suspension as severe even when its severity is degraded", () => {
+    const alert = makeAlert({ kind: "suspension", severity: "degraded" });
+    expect(classifySurfaceAlert(alert).severity).toBe("severe");
+  });
+});
 
-    expect(presentation).toMatchObject({
-      severity,
-      label: labelText,
-    });
+describe("surfaceAlertLabel", () => {
+  it.each([
+    ["Service Suspension", { kind: "suspension", serviceChange: "detour" }],
+    ["Stop closure", { kind: "suspension", scope: "station" }],
+    ["Detour", { serviceChange: "detour" }],
+    ["Service alert", { kind: "information", title: "Main St stop moved" }],
+    ["Service alert", { kind: "delay", title: "Main St stop relocated to Elm St" }],
+    ["Detour", { kind: "delay", title: "Buses divert via Elm St" }],
+    ["Delay", { kind: "delay", title: "Police activity at Main St" }],
+    ["Delay", { kind: "information", title: "All buses are running with delays" }],
+    ["Service alert", { kind: "information", title: "Stop moved, no delays expected" }],
+    ["Delay", { kind: "information", title: "Retards sur la ligne" }],
+  ] as const)("reads %s from %o", (label, overrides) => {
+    expect(surfaceAlertLabel(makeAlert({ description: undefined, ...overrides }))).toBe(label);
   });
 });
 
@@ -85,6 +63,19 @@ describe("sortSurfaceAlerts", () => {
       "severe_1",
       "degraded_1",
     ]);
+  });
+
+  it("keeps a delay ahead of a newer routine notice", () => {
+    const delay = makeAlert({ id: "delay", updatedAt: now - 10_000 });
+    const moved = makeAlert({
+      id: "moved",
+      kind: "information",
+      severity: "normal",
+      title: "Main St stop moved",
+      description: undefined,
+      updatedAt: now,
+    });
+    expect(sortSurfaceAlerts([moved, delay]).map((a) => a.id)).toEqual(["delay", "moved"]);
   });
 
   it("breaks severity ties by most recently updated first", () => {
