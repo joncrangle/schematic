@@ -85,20 +85,23 @@ export function createStationDeparturesGetter(
     const hubIds = interchangeDepartureHubIds(stationId);
     if (hubIds !== null) {
       const dataset = loadDataset();
-      const endpoints = hubIds.map((hubId) =>
-        dataset
-          .find((hub) => hub.id === hubId)
-          ?.endpoints.find(
-            (candidate) => candidate.agencyId === agencyId && candidate.feedStopIds?.length,
-          ),
+      // A hub may list one agency's boarding places separately, such as bays or kerbs.
+      const byHub = hubIds.map(
+        (hubId) =>
+          dataset
+            .find((hub) => hub.id === hubId)
+            ?.endpoints.filter(
+              (candidate) => candidate.agencyId === agencyId && candidate.feedStopIds?.length,
+            ) ?? [],
       );
-      if (endpoints.length === 0 || endpoints.some((endpoint) => !endpoint)) return [];
+      if (byHub.length === 0 || byHub.some((places) => places.length === 0)) return [];
+      const endpoints = byHub.flat();
       const cards = await getFeedStations({
         agencyId,
         // Canonical id keeps equivalent hub requests on one cache entry.
         stationId: interchangeDepartureId(hubIds),
         stationName: endpoints[0]!.stationName,
-        stopIds: [...new Set(endpoints.flatMap((endpoint) => endpoint!.feedStopIds!))],
+        stopIds: [...new Set(endpoints.flatMap((endpoint) => endpoint.feedStopIds!))],
       });
       return cards.map(toDepartureGroup);
     }
