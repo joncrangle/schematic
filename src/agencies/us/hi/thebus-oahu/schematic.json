@@ -1,0 +1,1494 @@
+{
+  "viewBoxWidth": 2360,
+  "viewBoxHeight": 1160,
+  "lines": [
+    {
+      "id": "C",
+      "name": "CountryExpress! C",
+      "color": "#0072CE",
+      "points": [
+        {
+          "x": 160,
+          "y": 480
+        },
+        {
+          "x": 240,
+          "y": 560
+        },
+        {
+          "x": 240,
+          "y": 812
+        },
+        {
+          "x": 380,
+          "y": 952
+        },
+        {
+          "x": 440,
+          "y": 952
+        },
+        {
+          "x": 500,
+          "y": 892
+        },
+        {
+          "x": 1595,
+          "y": 892
+        },
+        {
+          "x": 1733,
+          "y": 1030
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "Honolulu–Mākaha",
+      "color": "#5BB3EA",
+      "points": [
+        {
+          "x": 240,
+          "y": 440
+        },
+        {
+          "x": 240,
+          "y": 772
+        },
+        {
+          "x": 360,
+          "y": 892
+        },
+        {
+          "x": 500,
+          "y": 892
+        },
+        {
+          "x": 660,
+          "y": 732
+        },
+        {
+          "x": 750,
+          "y": 732
+        },
+        {
+          "x": 790,
+          "y": 772
+        },
+        {
+          "x": 790,
+          "y": 940
+        },
+        {
+          "x": 830,
+          "y": 980
+        },
+        {
+          "x": 972,
+          "y": 980
+        },
+        {
+          "x": 1060,
+          "y": 892
+        },
+        {
+          "x": 1595,
+          "y": 892
+        },
+        {
+          "x": 1733,
+          "y": 1030
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "name": "Honolulu–Mililani–Haleʻiwa",
+      "color": "#12356B",
+      "points": [
+        {
+          "x": 700,
+          "y": 180
+        },
+        {
+          "x": 700,
+          "y": 532
+        },
+        {
+          "x": 1060,
+          "y": 892
+        },
+        {
+          "x": 1595,
+          "y": 892
+        },
+        {
+          "x": 1733,
+          "y": 1030
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "name": "Honolulu–Kāneʻohe–Haleʻiwa",
+      "color": "#0E8A9B",
+      "points": [
+        {
+          "x": 700,
+          "y": 180
+        },
+        {
+          "x": 790,
+          "y": 90
+        },
+        {
+          "x": 1090,
+          "y": 90
+        },
+        {
+          "x": 1200,
+          "y": 200
+        },
+        {
+          "x": 1200,
+          "y": 330
+        },
+        {
+          "x": 1290,
+          "y": 420
+        },
+        {
+          "x": 1290,
+          "y": 470
+        },
+        {
+          "x": 1430,
+          "y": 610
+        },
+        {
+          "x": 1430,
+          "y": 1018
+        },
+        {
+          "x": 1733,
+          "y": 1018
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Kaimukī–Kalihi",
+      "color": "#C2410C",
+      "points": [
+        {
+          "x": 1060,
+          "y": 892
+        },
+        {
+          "x": 1084,
+          "y": 868
+        },
+        {
+          "x": 2110,
+          "y": 868
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "School–Waikīkī–Kāhala",
+      "color": "#F5B335",
+      "points": [
+        {
+          "x": 1060,
+          "y": 892
+        },
+        {
+          "x": 1142,
+          "y": 810
+        },
+        {
+          "x": 1240,
+          "y": 810
+        },
+        {
+          "x": 1298,
+          "y": 868
+        },
+        {
+          "x": 1690,
+          "y": 868
+        },
+        {
+          "x": 1840,
+          "y": 1018
+        },
+        {
+          "x": 2020,
+          "y": 1018
+        },
+        {
+          "x": 2080,
+          "y": 958
+        },
+        {
+          "x": 2080,
+          "y": 930
+        }
+      ]
+    },
+    {
+      "id": "A LINE",
+      "name": "Āhua–UH Mānoa",
+      "color": "#E8860C",
+      "points": [
+        {
+          "x": 960,
+          "y": 980
+        },
+        {
+          "x": 1210,
+          "y": 980
+        },
+        {
+          "x": 1310,
+          "y": 880
+        },
+        {
+          "x": 1600,
+          "y": 880
+        },
+        {
+          "x": 1690,
+          "y": 970
+        },
+        {
+          "x": 1830,
+          "y": 970
+        },
+        {
+          "x": 1890,
+          "y": 910
+        },
+        {
+          "x": 1890,
+          "y": 770
+        }
+      ]
+    },
+    {
+      "id": "W LINE",
+      "name": "Airport–Waikīkī",
+      "color": "#8F5400",
+      "points": [
+        {
+          "x": 880,
+          "y": 1060
+        },
+        {
+          "x": 960,
+          "y": 980
+        },
+        {
+          "x": 1010,
+          "y": 1030
+        },
+        {
+          "x": 1990,
+          "y": 1030
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "makaha-beach",
+      "name": "Mākaha Beach",
+      "x": 160,
+      "y": 480,
+      "lines": ["C"],
+      "label": {
+        "x": 160,
+        "y": 448,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "makaha-towers",
+      "name": "Mākaha Towers",
+      "x": 240,
+      "y": 440,
+      "lines": ["40"],
+      "label": {
+        "x": 265,
+        "y": 440,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "waianae-transit-center",
+      "name": "Waiʻanae Transit Center",
+      "x": 240,
+      "y": 560,
+      "lines": ["C", "40"],
+      "label": {
+        "x": 265,
+        "y": 560,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nanakuli",
+      "name": "Nānākuli",
+      "x": 240,
+      "y": 680,
+      "lines": ["C", "40"],
+      "label": {
+        "x": 265,
+        "y": 680,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kapolei-transit-center",
+      "name": "Kapolei Transit Center",
+      "x": 400,
+      "y": 892,
+      "lines": ["40"],
+      "label": {
+        "x": 400,
+        "y": 860,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "keoneae",
+      "name": "Keoneʻae (UH West Oʻahu)",
+      "x": 500,
+      "y": 892,
+      "lines": ["C", "40"],
+      "label": {
+        "x": 520,
+        "y": 926,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "waipahu-transit-center",
+      "name": "Waipahu Transit Center",
+      "x": 600,
+      "y": 792,
+      "lines": ["40"],
+      "label": {
+        "x": 578,
+        "y": 775,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pearlridge",
+      "name": "Pearlridge",
+      "x": 720,
+      "y": 732,
+      "lines": ["40"],
+      "label": {
+        "x": 720,
+        "y": 700,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Daniel K. Inouye Airport",
+      "x": 880,
+      "y": 1060,
+      "lines": ["W LINE"],
+      "label": {
+        "x": 880,
+        "y": 1095,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ahua",
+      "name": "Āhua (Lagoon Drive)",
+      "x": 960,
+      "y": 980,
+      "lines": ["40", "A LINE", "W LINE"],
+      "label": {
+        "x": 948,
+        "y": 948,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kalihi-transit-center",
+      "name": "Kalihi Transit Center",
+      "x": 1060,
+      "y": 892,
+      "lines": ["C", "40", "52", "1", "2"],
+      "label": {
+        "x": 1080,
+        "y": 926,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "school-liliha",
+      "name": "School at Liliha",
+      "x": 1220,
+      "y": 810,
+      "lines": ["2"],
+      "label": {
+        "x": 1240,
+        "y": 780,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chinatown",
+      "name": "Chinatown",
+      "x": 1320,
+      "y": 880,
+      "lines": ["C", "40", "52", "1", "2", "A LINE"],
+      "label": {
+        "x": 1320,
+        "y": 926,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downtown",
+      "name": "Downtown (Bishop Street)",
+      "x": 1430,
+      "y": 880,
+      "lines": ["C", "40", "52", "60", "1", "2", "A LINE"],
+      "label": {
+        "x": 1450,
+        "y": 926,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "punchbowl",
+      "name": "King at Punchbowl",
+      "x": 1540,
+      "y": 880,
+      "lines": ["C", "40", "52", "1", "2", "A LINE"],
+      "label": {
+        "x": 1540,
+        "y": 842,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "aloha-tower",
+      "name": "Aloha Tower",
+      "x": 1430,
+      "y": 1024,
+      "lines": ["60", "W LINE"],
+      "label": {
+        "x": 1430,
+        "y": 1062,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kapiolani-kamakee",
+      "name": "Kapiʻolani at Kamakeʻe",
+      "x": 1646,
+      "y": 934,
+      "lines": ["C", "40", "52", "A LINE"],
+      "label": {
+        "x": 1618,
+        "y": 956,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ala-moana-center",
+      "name": "Ala Moana Center",
+      "x": 1733,
+      "y": 1024,
+      "lines": ["C", "40", "52", "60", "W LINE"],
+      "label": {
+        "x": 1733,
+        "y": 1070,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kalakaua-king",
+      "name": "Kalākaua at King",
+      "x": 1680,
+      "y": 868,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 1680,
+        "y": 836,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mccully",
+      "name": "McCully",
+      "x": 1732,
+      "y": 970,
+      "lines": ["A LINE"],
+      "label": {
+        "x": 1728,
+        "y": 944,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-king",
+      "name": "University at King",
+      "x": 1890,
+      "y": 868,
+      "lines": ["1", "A LINE"],
+      "label": {
+        "x": 1912,
+        "y": 842,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "uh-manoa",
+      "name": "UH Mānoa",
+      "x": 1890,
+      "y": 770,
+      "lines": ["A LINE"],
+      "label": {
+        "x": 1890,
+        "y": 738,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "waikiki-kuhio",
+      "name": "Waikīkī (Kūhiō Avenue)",
+      "x": 1905,
+      "y": 1024,
+      "lines": ["2", "W LINE"],
+      "label": {
+        "x": 1905,
+        "y": 992,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kapahulu",
+      "name": "Kapahulu (Honolulu Zoo)",
+      "x": 1990,
+      "y": 1024,
+      "lines": ["2", "W LINE"],
+      "label": {
+        "x": 1990,
+        "y": 1062,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "diamond-head",
+      "name": "18th Avenue (Kapiʻolani CC)",
+      "x": 2080,
+      "y": 930,
+      "lines": ["2"],
+      "label": {
+        "x": 2104,
+        "y": 934,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kaimuki",
+      "name": "Kaimukī",
+      "x": 2000,
+      "y": 868,
+      "lines": ["1"],
+      "label": {
+        "x": 2000,
+        "y": 900,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kahala-mall",
+      "name": "Kāhala Mall",
+      "x": 2110,
+      "y": 868,
+      "lines": ["1"],
+      "label": {
+        "x": 2110,
+        "y": 836,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mililani-transit-center",
+      "name": "Mililani Transit Center",
+      "x": 700,
+      "y": 450,
+      "lines": ["52"],
+      "label": {
+        "x": 725,
+        "y": 450,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wahiawa-transit-center",
+      "name": "Wahiawā Transit Center",
+      "x": 700,
+      "y": 330,
+      "lines": ["52"],
+      "label": {
+        "x": 725,
+        "y": 330,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "haleiwa",
+      "name": "Haleʻiwa (Weed Circle)",
+      "x": 700,
+      "y": 180,
+      "lines": ["52", "60"],
+      "label": {
+        "x": 675,
+        "y": 180,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "turtle-bay",
+      "name": "Turtle Bay",
+      "x": 980,
+      "y": 90,
+      "lines": ["60"],
+      "label": {
+        "x": 980,
+        "y": 58,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "laie",
+      "name": "Lāʻie (Polynesian Cultural Center)",
+      "x": 1200,
+      "y": 200,
+      "lines": ["60"],
+      "label": {
+        "x": 1225,
+        "y": 200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kualoa",
+      "name": "Kualoa Regional Park",
+      "x": 1290,
+      "y": 420,
+      "lines": ["60"],
+      "label": {
+        "x": 1315,
+        "y": 420,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kaneohe",
+      "name": "Kāneʻohe (Windward Mall)",
+      "x": 1430,
+      "y": 610,
+      "lines": ["60"],
+      "label": {
+        "x": 1455,
+        "y": 610,
+        "anchor": "start"
+      }
+    }
+  ],
+  "badges": [
+    {
+      "line": "C",
+      "num": "C",
+      "x": 860,
+      "y": 860,
+      "color": "#0072CE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 758,
+      "y": 840,
+      "color": "#5BB3EA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "52",
+      "num": "52",
+      "x": 733,
+      "y": 250,
+      "color": "#12356B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "60",
+      "num": "60",
+      "x": 1463,
+      "y": 740,
+      "color": "#0E8A9B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1790,
+      "y": 838,
+      "color": "#C2410C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1155,
+      "y": 780,
+      "color": "#F5B335",
+      "textColor": "#000000"
+    },
+    {
+      "line": "A LINE",
+      "num": "A",
+      "x": 1110,
+      "y": 950,
+      "color": "#E8860C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "W LINE",
+      "num": "W",
+      "x": 1220,
+      "y": 1061,
+      "color": "#8F5400",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "C": [
+      "makaha-beach",
+      "waianae-transit-center",
+      "nanakuli",
+      "keoneae",
+      "kalihi-transit-center",
+      "chinatown",
+      "downtown",
+      "punchbowl",
+      "kapiolani-kamakee",
+      "ala-moana-center"
+    ],
+    "40": [
+      "makaha-towers",
+      "waianae-transit-center",
+      "nanakuli",
+      "kapolei-transit-center",
+      "keoneae",
+      "waipahu-transit-center",
+      "pearlridge",
+      "ahua",
+      "kalihi-transit-center",
+      "chinatown",
+      "downtown",
+      "punchbowl",
+      "kapiolani-kamakee",
+      "ala-moana-center"
+    ],
+    "52": [
+      "haleiwa",
+      "wahiawa-transit-center",
+      "mililani-transit-center",
+      "kalihi-transit-center",
+      "chinatown",
+      "downtown",
+      "punchbowl",
+      "kapiolani-kamakee",
+      "ala-moana-center"
+    ],
+    "60": [
+      "haleiwa",
+      "turtle-bay",
+      "laie",
+      "kualoa",
+      "kaneohe",
+      "downtown",
+      "aloha-tower",
+      "ala-moana-center"
+    ],
+    "1": [
+      "kalihi-transit-center",
+      "chinatown",
+      "downtown",
+      "punchbowl",
+      "kalakaua-king",
+      "university-king",
+      "kaimuki",
+      "kahala-mall"
+    ],
+    "2": [
+      "kalihi-transit-center",
+      "school-liliha",
+      "chinatown",
+      "downtown",
+      "punchbowl",
+      "kalakaua-king",
+      "waikiki-kuhio",
+      "kapahulu",
+      "diamond-head"
+    ],
+    "A LINE": [
+      "ahua",
+      "chinatown",
+      "downtown",
+      "punchbowl",
+      "kapiolani-kamakee",
+      "mccully",
+      "university-king",
+      "uh-manoa"
+    ],
+    "W LINE": ["airport", "ahua", "aloha-tower", "ala-moana-center", "waikiki-kuhio", "kapahulu"]
+  },
+  "stationAliases": {
+    "id:578": "makaha-beach",
+    "id:576": "makaha-towers",
+    "id:4406": "waianae-transit-center",
+    "id:507": "nanakuli",
+    "id:652": "nanakuli",
+    "id:4416": "kapolei-transit-center",
+    "id:4417": "kapolei-transit-center",
+    "id:4726": "keoneae",
+    "id:4685": "keoneae",
+    "id:4686": "keoneae",
+    "id:4420": "waipahu-transit-center",
+    "id:4421": "waipahu-transit-center",
+    "id:4724": "pearlridge",
+    "id:4725": "pearlridge",
+    "id:4848": "airport",
+    "id:4850": "ahua",
+    "id:4852": "ahua",
+    "id:4853": "ahua",
+    "id:4523": "kalihi-transit-center",
+    "id:453": "kalihi-transit-center",
+    "id:579": "kalihi-transit-center",
+    "id:67": "school-liliha",
+    "id:121": "school-liliha",
+    "id:180": "school-liliha",
+    "id:438": "chinatown",
+    "id:997": "chinatown",
+    "id:126": "chinatown",
+    "id:50": "chinatown",
+    "id:437": "downtown",
+    "id:4400": "downtown",
+    "id:4857": "downtown",
+    "id:47": "downtown",
+    "id:128": "downtown",
+    "id:834": "downtown",
+    "id:744": "downtown",
+    "id:131": "punchbowl",
+    "id:45": "punchbowl",
+    "id:4858": "punchbowl",
+    "id:4860": "punchbowl",
+    "id:4871": "aloha-tower",
+    "id:4865": "aloha-tower",
+    "id:1281": "aloha-tower",
+    "id:431": "kapiolani-kamakee",
+    "id:600": "kapiolani-kamakee",
+    "id:847": "ala-moana-center",
+    "id:1313": "ala-moana-center",
+    "id:425": "ala-moana-center",
+    "id:426": "ala-moana-center",
+    "id:761": "ala-moana-center",
+    "id:1102": "ala-moana-center",
+    "id:428": "ala-moana-center",
+    "id:141": "kalakaua-king",
+    "id:142": "kalakaua-king",
+    "id:37": "kalakaua-king",
+    "id:38": "kalakaua-king",
+    "id:4859": "mccully",
+    "id:363": "mccully",
+    "id:296": "university-king",
+    "id:416": "university-king",
+    "id:2107": "university-king",
+    "id:3067": "university-king",
+    "id:983": "uh-manoa",
+    "id:23": "waikiki-kuhio",
+    "id:152": "waikiki-kuhio",
+    "id:4870": "waikiki-kuhio",
+    "id:4867": "waikiki-kuhio",
+    "id:4350": "kapahulu",
+    "id:19": "kapahulu",
+    "id:4771": "kapahulu",
+    "id:227": "diamond-head",
+    "id:228": "diamond-head",
+    "id:3173": "kaimuki",
+    "id:3078": "kaimuki",
+    "id:3154": "kahala-mall",
+    "id:3153": "kahala-mall",
+    "id:3165": "kahala-mall",
+    "id:4418": "mililani-transit-center",
+    "id:4419": "mililani-transit-center",
+    "id:4525": "wahiawa-transit-center",
+    "id:4526": "wahiawa-transit-center",
+    "id:2206": "haleiwa",
+    "id:2215": "haleiwa",
+    "id:2190": "haleiwa",
+    "id:2341": "turtle-bay",
+    "id:2363": "laie",
+    "id:2507": "laie",
+    "id:2457": "kualoa",
+    "id:2417": "kualoa",
+    "id:4248": "kaneohe",
+    "id:4600": "kaneohe",
+    "id:4398": "kaneohe",
+    "id:4399": "kaneohe"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2360,
+      "minY": 0,
+      "maxY": 1160
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -158.183,
+    "refLonEast": -157.784,
+    "refXWest": 240,
+    "refXEast": 2110,
+    "refLatNorth": 21.703,
+    "refLatSouth": 21.272,
+    "refYNorth": 90,
+    "refYSouth": 1024
+  },
+  "stationIndex": [
+    {
+      "id": "diamond-head",
+      "schematicId": "diamond-head",
+      "name": "18th Avenue (Kapiʻolani CC)",
+      "lat": 21.269535,
+      "lon": -157.798018,
+      "lines": ["2"],
+      "platformIds": ["227", "228"],
+      "departureRouteIds": ["2", "2L", "3"]
+    },
+    {
+      "id": "ahua",
+      "schematicId": "ahua",
+      "name": "Āhua (Lagoon Drive)",
+      "lat": 21.333012,
+      "lon": -157.901874,
+      "lines": ["40", "A LINE", "W LINE"],
+      "platformIds": ["4850", "4852", "4853"],
+      "departureRouteIds": ["317", "40", "42", "51", "A LINE", "U LINE", "W LINE"]
+    },
+    {
+      "id": "ala-moana-center",
+      "schematicId": "ala-moana-center",
+      "name": "Ala Moana Center",
+      "lat": 21.289453,
+      "lon": -157.843701,
+      "lines": ["40", "52", "60", "C", "W LINE"],
+      "platformIds": ["1102", "1313", "425", "426", "428", "761", "847"],
+      "departureRouteIds": [
+        "40",
+        "42",
+        "51",
+        "52",
+        "53",
+        "6",
+        "60",
+        "65",
+        "67",
+        "7",
+        "88A",
+        "C",
+        "E",
+        "W LINE"
+      ]
+    },
+    {
+      "id": "aloha-tower",
+      "schematicId": "aloha-tower",
+      "name": "Aloha Tower",
+      "lat": 21.305636,
+      "lon": -157.86413,
+      "lines": ["60", "W LINE"],
+      "platformIds": ["1281", "4865", "4871"],
+      "departureRouteIds": ["60", "65", "67", "88A", "W LINE"]
+    },
+    {
+      "id": "chinatown",
+      "schematicId": "chinatown",
+      "name": "Chinatown",
+      "lat": 21.312312,
+      "lon": -157.862868,
+      "lines": ["1", "2", "40", "52", "A LINE", "C"],
+      "platformIds": ["126", "438", "50", "997"],
+      "departureRouteIds": [
+        "1",
+        "13",
+        "1L",
+        "2",
+        "2L",
+        "3",
+        "40",
+        "42",
+        "51",
+        "52",
+        "53",
+        "54",
+        "7",
+        "81",
+        "83",
+        "84",
+        "84A",
+        "90",
+        "91",
+        "91A",
+        "92",
+        "93",
+        "94",
+        "95",
+        "96",
+        "96A",
+        "97",
+        "98",
+        "98A",
+        "A LINE",
+        "C"
+      ]
+    },
+    {
+      "id": "4848",
+      "schematicId": "airport",
+      "name": "Daniel K. Inouye Airport",
+      "lat": 21.334317,
+      "lon": -157.920808,
+      "lines": ["W LINE"],
+      "platformIds": ["4848"],
+      "departureRouteIds": ["40", "42", "51", "W LINE"]
+    },
+    {
+      "id": "downtown",
+      "schematicId": "downtown",
+      "name": "Downtown (Bishop Street)",
+      "lat": 21.309428,
+      "lon": -157.860534,
+      "lines": ["1", "2", "40", "52", "60", "A LINE", "C"],
+      "platformIds": ["128", "437", "4400", "47", "4857", "744", "834"],
+      "departureRouteIds": [
+        "1",
+        "122",
+        "13",
+        "151",
+        "1L",
+        "2",
+        "2L",
+        "3",
+        "4",
+        "40",
+        "42",
+        "51",
+        "52",
+        "53",
+        "54",
+        "6",
+        "60",
+        "65",
+        "66",
+        "67",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "84A",
+        "85",
+        "86",
+        "87",
+        "88",
+        "88A",
+        "89",
+        "90",
+        "91",
+        "91A",
+        "92",
+        "93",
+        "94",
+        "95",
+        "96",
+        "96A",
+        "97",
+        "98",
+        "98A",
+        "A LINE",
+        "C",
+        "E",
+        "PH6"
+      ]
+    },
+    {
+      "id": "haleiwa",
+      "schematicId": "haleiwa",
+      "name": "Haleʻiwa (Weed Circle)",
+      "lat": 21.576346,
+      "lon": -158.105702,
+      "lines": ["52", "60"],
+      "platformIds": ["2190", "2206", "2215"],
+      "departureRouteIds": ["52", "521", "60", "83", "88A"]
+    },
+    {
+      "id": "kahala-mall",
+      "schematicId": "kahala-mall",
+      "name": "Kāhala Mall",
+      "lat": 21.278953,
+      "lon": -157.784441,
+      "lines": ["1"],
+      "platformIds": ["3153", "3154", "3165"],
+      "departureRouteIds": ["1", "1L", "234"]
+    },
+    {
+      "id": "kaimuki",
+      "schematicId": "kaimuki",
+      "name": "Kaimukī",
+      "lat": 21.282374,
+      "lon": -157.798399,
+      "lines": ["1"],
+      "platformIds": ["3078", "3173"],
+      "departureRouteIds": ["1", "14", "1L", "7"]
+    },
+    {
+      "id": "kalakaua-king",
+      "schematicId": "kalakaua-king",
+      "name": "Kalākaua at King",
+      "lat": 21.297695,
+      "lon": -157.838136,
+      "lines": ["1", "2"],
+      "platformIds": ["141", "142", "37", "38"],
+      "departureRouteIds": ["1", "1L", "2", "2L", "5", "6"]
+    },
+    {
+      "id": "kalihi-transit-center",
+      "schematicId": "kalihi-transit-center",
+      "name": "Kalihi Transit Center",
+      "lat": 21.334465,
+      "lon": -157.887741,
+      "lines": ["1", "2", "40", "52", "C"],
+      "platformIds": ["4523", "453", "579"],
+      "departureRouteIds": [
+        "1",
+        "1L",
+        "2",
+        "2L",
+        "301",
+        "302",
+        "306",
+        "307",
+        "32",
+        "40",
+        "42",
+        "51",
+        "52",
+        "61",
+        "C",
+        "W3"
+      ]
+    },
+    {
+      "id": "kaneohe",
+      "schematicId": "kaneohe",
+      "name": "Kāneʻohe (Windward Mall)",
+      "lat": 21.419143,
+      "lon": -157.803698,
+      "lines": ["60"],
+      "platformIds": ["4248", "4398", "4399", "4600"],
+      "departureRouteIds": ["60", "61", "65", "651", "69", "86", "PH4"]
+    },
+    {
+      "id": "kapahulu",
+      "schematicId": "kapahulu",
+      "name": "Kapahulu (Honolulu Zoo)",
+      "lat": 21.272019,
+      "lon": -157.819893,
+      "lines": ["2", "W LINE"],
+      "platformIds": ["19", "4350", "4771"],
+      "departureRouteIds": [
+        "13",
+        "14",
+        "2",
+        "200",
+        "2L",
+        "42",
+        "8",
+        "E",
+        "W LINE",
+        "W1",
+        "W2",
+        "W3"
+      ]
+    },
+    {
+      "id": "kapiolani-kamakee",
+      "schematicId": "kapiolani-kamakee",
+      "name": "Kapiʻolani at Kamakeʻe",
+      "lat": 21.296442,
+      "lon": -157.849964,
+      "lines": ["40", "52", "A LINE", "C"],
+      "platformIds": ["431", "600"],
+      "departureRouteIds": ["13", "3", "40", "51", "52", "53", "A LINE", "C", "E"]
+    },
+    {
+      "id": "kapolei-transit-center",
+      "schematicId": "kapolei-transit-center",
+      "name": "Kapolei Transit Center",
+      "lat": 21.331844,
+      "lon": -158.082475,
+      "lines": ["40"],
+      "platformIds": ["4416", "4417"],
+      "departureRouteIds": ["40", "46", "95", "99"]
+    },
+    {
+      "id": "keoneae",
+      "schematicId": "keoneae",
+      "name": "Keoneʻae (UH West Oʻahu)",
+      "lat": 21.358542,
+      "lon": -158.051459,
+      "lines": ["40", "C"],
+      "platformIds": ["4685", "4686", "4726"],
+      "departureRouteIds": ["40", "416", "44", "46", "461", "47", "95", "99", "C"]
+    },
+    {
+      "id": "punchbowl",
+      "schematicId": "punchbowl",
+      "name": "King at Punchbowl",
+      "lat": 21.305103,
+      "lon": -157.858239,
+      "lines": ["1", "2", "40", "52", "A LINE", "C"],
+      "platformIds": ["131", "45", "4858", "4860"],
+      "departureRouteIds": [
+        "1",
+        "13",
+        "1L",
+        "2",
+        "2L",
+        "3",
+        "4",
+        "40",
+        "42",
+        "51",
+        "52",
+        "53",
+        "54",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "84A",
+        "85",
+        "86",
+        "87",
+        "88",
+        "89",
+        "90",
+        "91",
+        "91A",
+        "92",
+        "93",
+        "94",
+        "95",
+        "96",
+        "96A",
+        "97",
+        "98",
+        "98A",
+        "A LINE",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "kualoa",
+      "schematicId": "kualoa",
+      "name": "Kualoa Regional Park",
+      "lat": 21.517077,
+      "lon": -157.837829,
+      "lines": ["60"],
+      "platformIds": ["2417", "2457"],
+      "departureRouteIds": ["60", "88A"]
+    },
+    {
+      "id": "laie",
+      "schematicId": "laie",
+      "name": "Lāʻie (Polynesian Cultural Center)",
+      "lat": 21.639204,
+      "lon": -157.919156,
+      "lines": ["60"],
+      "platformIds": ["2363", "2507"],
+      "departureRouteIds": ["60", "88A"]
+    },
+    {
+      "id": "578",
+      "schematicId": "makaha-beach",
+      "name": "Mākaha Beach",
+      "lat": 21.476519,
+      "lon": -158.2196,
+      "lines": ["C"],
+      "platformIds": ["578"],
+      "departureRouteIds": ["40", "93", "C", "PH1"]
+    },
+    {
+      "id": "576",
+      "schematicId": "makaha-towers",
+      "name": "Mākaha Towers",
+      "lat": 21.482446,
+      "lon": -158.202366,
+      "lines": ["40"],
+      "platformIds": ["576"],
+      "departureRouteIds": ["40", "93"]
+    },
+    {
+      "id": "mccully",
+      "schematicId": "mccully",
+      "name": "McCully",
+      "lat": 21.289168,
+      "lon": -157.831633,
+      "lines": ["A LINE"],
+      "platformIds": ["363", "4859"],
+      "departureRouteIds": ["3", "7", "A LINE"]
+    },
+    {
+      "id": "mililani-transit-center",
+      "schematicId": "mililani-transit-center",
+      "name": "Mililani Transit Center",
+      "lat": 21.453461,
+      "lon": -158.007639,
+      "lines": ["52"],
+      "platformIds": ["4418", "4419"],
+      "departureRouteIds": ["501", "503", "504", "51", "52", "84", "84A", "98A", "99"]
+    },
+    {
+      "id": "nanakuli",
+      "schematicId": "nanakuli",
+      "name": "Nānākuli",
+      "lat": 21.37892,
+      "lon": -158.142642,
+      "lines": ["40", "C"],
+      "platformIds": ["507", "652"],
+      "departureRouteIds": ["40", "93", "C", "PH1"]
+    },
+    {
+      "id": "pearlridge",
+      "schematicId": "pearlridge",
+      "name": "Pearlridge",
+      "lat": 21.383656,
+      "lon": -157.947237,
+      "lines": ["40"],
+      "platformIds": ["4724", "4725"],
+      "departureRouteIds": ["40", "42", "51", "53", "541", "542", "544", "545"]
+    },
+    {
+      "id": "school-liliha",
+      "schematicId": "school-liliha",
+      "name": "School at Liliha",
+      "lat": 21.32112,
+      "lon": -157.860711,
+      "lines": ["2"],
+      "platformIds": ["121", "180", "67"],
+      "departureRouteIds": ["13", "2", "2L", "W3"]
+    },
+    {
+      "id": "2341",
+      "schematicId": "turtle-bay",
+      "name": "Turtle Bay",
+      "lat": 21.70332,
+      "lon": -157.99664,
+      "lines": ["60"],
+      "platformIds": ["2341"],
+      "departureRouteIds": ["60", "88A"]
+    },
+    {
+      "id": "983",
+      "schematicId": "uh-manoa",
+      "name": "UH Mānoa",
+      "lat": 21.297892,
+      "lon": -157.820754,
+      "lines": ["A LINE"],
+      "platformIds": ["983"],
+      "departureRouteIds": ["A LINE"]
+    },
+    {
+      "id": "university-king",
+      "schematicId": "university-king",
+      "name": "University at King",
+      "lat": 21.29161,
+      "lon": -157.821266,
+      "lines": ["1", "A LINE"],
+      "platformIds": ["2107", "296", "3067", "416"],
+      "departureRouteIds": ["1", "1L", "4", "6", "A LINE"]
+    },
+    {
+      "id": "wahiawa-transit-center",
+      "schematicId": "wahiawa-transit-center",
+      "name": "Wahiawā Transit Center",
+      "lat": 21.498083,
+      "lon": -158.025249,
+      "lines": ["52"],
+      "platformIds": ["4525", "4526"],
+      "departureRouteIds": ["51", "511", "512", "52", "83", "88A", "99", "PH3"]
+    },
+    {
+      "id": "4406",
+      "schematicId": "waianae-transit-center",
+      "name": "Waiʻanae Transit Center",
+      "lat": 21.435234,
+      "lon": -158.182682,
+      "lines": ["40", "C"],
+      "platformIds": ["4406"],
+      "departureRouteIds": ["40", "401", "402", "403", "93", "C", "PH1"]
+    },
+    {
+      "id": "waikiki-kuhio",
+      "schematicId": "waikiki-kuhio",
+      "name": "Waikīkī (Kūhiō Avenue)",
+      "lat": 21.277465,
+      "lon": -157.824278,
+      "lines": ["2", "W LINE"],
+      "platformIds": ["152", "23", "4867", "4870"],
+      "departureRouteIds": ["13", "2", "2L", "42", "8", "W LINE", "W1", "W2", "W3"]
+    },
+    {
+      "id": "waipahu-transit-center",
+      "schematicId": "waipahu-transit-center",
+      "name": "Waipahu Transit Center",
+      "lat": 21.384941,
+      "lon": -158.004413,
+      "lines": ["40"],
+      "platformIds": ["4420", "4421"],
+      "departureRouteIds": ["40", "42", "43", "433", "444", "99", "E", "W1"]
+    }
+  ]
+}
