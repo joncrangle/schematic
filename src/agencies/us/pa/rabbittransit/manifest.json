@@ -121,18 +121,6 @@
     "lineIds": ["100", "101", "200", "300", "501", "800", "1000", "1600", "8300"],
     "rules": [
       {
-        "priority": 210,
-        "match": {
-          "textPatterns": [
-            "^(?:no service (?:christmas day|new year['’]s day|(?:12/25|1/1)(?:/\\d{2})?)(?:, in observance of (?:christmas|new year['\\u2019]s) day)?[.!]?\\s*(?:all offices closed[.!]\\s*)?(?:happy (?:holidays|new year)[.!]\\s*)?)+$"
-          ]
-        },
-        "result": {
-          "kind": "information",
-          "severity": "normal"
-        }
-      },
-      {
         "priority": 200,
         "raisesOnly": true,
         "match": {

@@ -73,6 +73,7 @@ import {
   withoutWasteLines,
 } from "./closureWording";
 import { GatedPattern } from "./gatedPattern";
+import { mayBeInForce } from "./laterLosses";
 import { partClosures } from "./partClosures";
 import { periodsForAlert } from "./periods";
 import { PLACEHOLDER_ALERT_TITLE } from "./placeholderTitle";
@@ -93,6 +94,7 @@ function compile() {
   const hours = String.raw`\d{1,2}(?::\d{2})? ?[ap]\.?m\.?`;
   const period = String.raw`${MONTH} \d{1,2} ?[-\u2013\u2014] ?(?:${MONTH} )?\d{1,2}, \d{4}`;
   const namedDay = String.raw`(?:${statedDay}|${FIXED_HOLIDAY}, (?:${calendarDay}|\d{1,2}/\d{1,2}))`;
+  const ownDay = String.raw`(?:(?:${FIXED_HOLIDAY},? )?(?:${WEEKDAY},? )?${calendarDay}|${FIXED_HOLIDAY})`;
   const clock = String.raw`(?:about )?\d{1,2}(?::[\do]{2})? ?[ap](?:m|\.m\.?)`;
   return {
     /** A day with no service, joined to the sentence before it. */
@@ -113,6 +115,12 @@ function compile() {
     earlyThenClosed: new GatedPattern(
       / clos(?:e|es|ing) .* closed /iu,
       String.raw`^(?<subject>.+?) (?:will (?:close|be closing)|closes?)(?: early)? at (?<time>${hours}|noon) on (?<eve>${namedDay}),? and (?:will )?be closed (?:all day )?on (?<day>${namedDay})$`,
+      "iu",
+    ),
+    /** A closed day whose clause says again that nothing runs. */
+    closedAndLost: new GatedPattern(
+      / closed .*(?:\bno | not )/iu,
+      String.raw`^(?<head>[^.;:]{1,80}? (?:will be|is|are) closed) (?:on )?(?<days>${ownDay}(?: and (?:on )?${ownDay})?),? and (?<loss>(?:there will be )?no (?:(?:bus|transit|public) )*services?(?: will (?:operate|run))?|buses will not (?:operate|run))$`,
       "iu",
     ),
     /** A closed day of the agency's own, joined to another sentence. */
@@ -229,8 +237,8 @@ function compile() {
       /(?<=\bthere (?:will be|is|are) no (?:(?:bus|transit|public) ){0,2}service),? and (?:(?:all|our|the) )?administrative offices (?:are|will be) closed(?=[.!]?$)/iu,
     /** Offices alone, checked against the agency's own name, on days they give or none. */
     ownOffices: new GatedPattern(
-      / (?:will be|are) closed\b/iu,
-      String.raw`^(?:(?:all|the|our|its) ){0,2}(?<owner>(?:[\p{L}&'-]+ ){0,8}?)${offices}(?: and (?:the |our )?${offices})? (?:will be|are) closed(?: on ${statedDay}(?: and (?:on )?${statedDay})?)?$`,
+      / closed\b/iu,
+      String.raw`^(?:(?:all|the|our|its) ){0,2}(?<owner>(?:[\p{L}&'-]+ ){0,8}?)${offices}(?: and (?:the |our )?${offices})?(?: (?:will be|are))? closed(?: on ${statedDay}(?: and (?:on )?${statedDay})?)?$`,
       "iu",
     ),
     /** An opening line that only says a holiday notice follows. */
@@ -249,6 +257,11 @@ function compile() {
       String.raw`^[\p{L}\p{N} ]{1,40} will (?:(?:operate|run) (?:until ${clock}|as scheduled)|end at ${clock})(?:, with the last (?<trips>.+))?$`,
       "iu",
     ),
+    /** Wording that service ends, which may be for good or on any day. */
+    ending:
+      /\b(?:end(?:s|ed|ing)?|done|finish\w*|conclud\w*|terminat(?:e|es|ed|ing)|stopped|stopping)\b/iu,
+    /** What leaves the rest of the day running. */
+    endsEarly: new RegExp(String.raw`\bearl(?:y|ier)\b|${clock}|\b(?:noon|midnight)\b`, "iu"),
     /** A row of the place and time one bus stops for the day, which never closes another day. */
     lastStop: new RegExp(
       String.raw`^(?:(?<block>\d{1,2}(?:-\d{1,2}){1,3})|(?:\p{L}+ ){1,3}route)(?<place> (?:stops? )?(?:at )?[\p{L}\p{N}.& ]{2,40}?)(?<time>(?: at)? ${clock})?$`,
@@ -269,7 +282,7 @@ function compile() {
     /** A title that says whose timetable it heads. */
     operatingHoursTitle: /^(?<subject>.+?) hours of operation$/iu,
     /** A title that only says what kind of notice this is. */
-    plainTitle: /^(?:no|modified) service$/iu,
+    plainTitle: /^(?:(?:no|modified) service|(?:global - )?all routes - \d+ alerts?)$/iu,
     /** Days that run together within one month. */
     monthRange: new GatedPattern(
       /\d ?[-\u2013] ?\d/u,
@@ -286,6 +299,12 @@ function compile() {
       / \d{1,2}\/\d/u,
       String.raw`\b${WEEKDAY},? \d{1,2}/\d{1,2}/(?:\d{4}|\d{2})\b`,
       "giu",
+    ),
+    /** A caption of the days and times a notice is posted for. */
+    postedTimes: new GatedPattern(
+      /^\d.* through \d/iu,
+      String.raw`^(?<first>\d{1,2}/\d{1,2}/\d{4}) \d{1,2}:\d{2} ?[ap]m through (?<last>\d{1,2}/\d{1,2}/\d{4}) \d{1,2}:\d{2} ?[ap]m$`,
+      "iu",
     ),
     /** A caption of the last day a notice is posted for. */
     effectiveUntil: /^effective until (\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2}):$/iu,
@@ -836,6 +855,13 @@ function splitJoinedLoss(sentence: string, agency: Agency): readonly string[] {
       ...(stop.resume ? [`${stop.resume}.`] : []),
       `${stop.head}.`,
     ];
+  const closed = compiled!.closedAndLost.exec(sentence.replace(/[.!]$/u, ""))?.groups;
+  // Offices alone may head it, so what doesn't run is read as well.
+  if (closed)
+    return [
+      `${closed.head} on ${closed.days}.`,
+      `${closed.loss![0]!.toUpperCase()}${closed.loss!.slice(1)} on ${closed.days}.`,
+    ];
   const early = compiled!.earlyThenClosed.exec(sentence.replace(/[.!]$/u, ""))?.groups;
   if (early && (isOwnName(early.subject!, agency) || isAgencyService(early.subject!, agency)))
     return [
@@ -946,12 +972,16 @@ function withoutExceptionList(text: string): string {
 }
 
 /** True for a caption whose posted days include the closed one, so it says nothing more. */
-function isPostedOver(sentence: string, day: number): boolean {
-  const [, first, last] = compiled!.postedRange.exec(sentence) ?? [];
+function isPostedOver(
+  sentence: string,
+  day: number,
+  posted: Pick<RegExp, "exec"> = compiled!.postedRange,
+): boolean {
+  const [, first, last] = posted.exec(sentence) ?? [];
   if (!first || !last) return false;
   const [from, to] = [first, last].map((date) => {
     const [month, dayOfMonth, year] = date.split("/").map(Number);
-    return Date.UTC(2000 + year!, month! - 1, dayOfMonth);
+    return Date.UTC(2000 + (year! % 100), month! - 1, dayOfMonth);
   });
   return from! <= day && day <= to!;
 }
@@ -995,6 +1025,7 @@ function lateRunEnd(text: string, day: number): number {
 function saysNothingOfService(sentence: string, agency: Agency): boolean {
   const { ownOffices, announcement, routesCaption } = compiled!;
   if (isBesideService(sentence) || isSeasonNote(sentence) || isHolidayLine(sentence)) return true;
+  if (/ schedules?$/iu.test(sentence) && isHolidayLabel(sentence)) return true;
   const bare = plain(sentence).replace(/[.!]$/u, "");
   const owner = ownOffices.exec(bare)?.groups?.owner;
   // "Metro and its offices" also closes what runs, so only the name itself may own them.
@@ -1490,6 +1521,7 @@ function sentenceClosures(
       ({ index, sentence, reading }) =>
         !elsewhere.has(index) &&
         !(sentence === last?.sentence && isPostedOver(sentence, day)) &&
+        !isPostedOver(sentence, day, compiled!.postedTimes) &&
         !isPostedUntil(sentence, day) &&
         !(
           typeof reading === "object" &&
@@ -1502,7 +1534,7 @@ function sentenceClosures(
     if (isDoubted) closures.delete(day);
   }
   const isOnlyLoss = !others.some(
-    ({ sentence, reading }) =>
+    ({ index, sentence, reading }) =>
       !(
         typeof reading === "object" &&
         (reading.kind === "change" ||
@@ -1511,9 +1543,22 @@ function sentenceClosures(
       ) &&
       ![...closures.keys()].some((day) => restatesInSpanish(sentence, day, agency)) &&
       !endsServiceEarly(named(sentence), agency) &&
-      compiled!.otherLoss.test(plain(sentence)),
+      (compiled!.otherLoss.test(plain(sentence)) || mayEndDay(sentence, read[index - 1]?.sentence)),
   );
   return { closures, isDoubted: closures.size < stated, isOnlyLoss };
+}
+
+/**
+ * True when weather, a strike or an end of service may cost a whole day or one that isn't named.
+ * An hour without a day, as in "All services will be done by 6 pm", is about the day whose early
+ * end stands before it.
+ */
+function mayEndDay(sentence: string, before = ""): boolean {
+  const { ending, endsEarly, dated, aside } = compiled!;
+  if (mayBeInForce(sentence)) return true;
+  if (!ending.test(sentence)) return false;
+  const isDatedEnd = (one: string) => endsEarly.test(one) && dated.test(one.replace(aside, " "));
+  return !isDatedEnd(sentence) && !(endsEarly.test(sentence) && isDatedEnd(before));
 }
 
 /** True when the agency's service ends early on one named day, which closes no whole one. */

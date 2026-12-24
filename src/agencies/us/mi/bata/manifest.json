@@ -96,6 +96,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "On New Year’s Day BATA will be closed with only limited Link service from 8 a.m. – 6 p.m.",
+        "url": "https://www.bata.net/"
+      }
+    ],
     "lineIds": ["01", "02", "10", "14", "Bayline"],
     "routeLineMap": {
       "5990": "01",
