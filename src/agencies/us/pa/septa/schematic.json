@@ -1,0 +1,3432 @@
+{
+  "viewBoxWidth": 3360,
+  "viewBoxHeight": 2160,
+  "lines": [
+    {
+      "id": "L1",
+      "name": "Market-Frankford Line All Stops",
+      "color": "#0097D6",
+      "points": [
+        {
+          "x": 760,
+          "y": 1520
+        },
+        {
+          "x": 2208,
+          "y": 1520
+        },
+        {
+          "x": 3184,
+          "y": 544
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "name": "Broad Street Line Local",
+      "color": "#F26100",
+      "points": [
+        {
+          "x": 1816,
+          "y": 504
+        },
+        {
+          "x": 1816,
+          "y": 2040
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "Broad-Ridge Spur",
+      "color": "#F26100",
+      "points": [
+        {
+          "x": 1816,
+          "y": 1224
+        },
+        {
+          "x": 1816,
+          "y": 1296
+        },
+        {
+          "x": 2000,
+          "y": 1480
+        },
+        {
+          "x": 2000,
+          "y": 1520
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "name": "Norristown High Speed Line Local",
+      "color": "#5F249F",
+      "points": [
+        {
+          "x": 760,
+          "y": 1520
+        },
+        {
+          "x": 680,
+          "y": 1440
+        },
+        {
+          "x": 680,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "name": "13th St to 63rd-Malvern/Overbrook",
+      "color": "#5A960A",
+      "points": [
+        {
+          "x": 896,
+          "y": 1080
+        },
+        {
+          "x": 1376,
+          "y": 1560
+        },
+        {
+          "x": 1456,
+          "y": 1560
+        },
+        {
+          "x": 1496,
+          "y": 1520
+        },
+        {
+          "x": 1536,
+          "y": 1560
+        },
+        {
+          "x": 1776,
+          "y": 1560
+        },
+        {
+          "x": 1816,
+          "y": 1520
+        },
+        {
+          "x": 1836,
+          "y": 1540
+        },
+        {
+          "x": 1884,
+          "y": 1540
+        },
+        {
+          "x": 1904,
+          "y": 1520
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "13th St to 61st-Baltimore/Angora",
+      "color": "#5A960A",
+      "points": [
+        {
+          "x": 840,
+          "y": 1736
+        },
+        {
+          "x": 1208,
+          "y": 1736
+        },
+        {
+          "x": 1384,
+          "y": 1560
+        },
+        {
+          "x": 1456,
+          "y": 1560
+        },
+        {
+          "x": 1496,
+          "y": 1520
+        },
+        {
+          "x": 1536,
+          "y": 1560
+        },
+        {
+          "x": 1776,
+          "y": 1560
+        },
+        {
+          "x": 1816,
+          "y": 1520
+        },
+        {
+          "x": 1836,
+          "y": 1540
+        },
+        {
+          "x": 1884,
+          "y": 1540
+        },
+        {
+          "x": 1904,
+          "y": 1520
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "name": "13th St to Yeadon or Darby TC",
+      "color": "#5A960A",
+      "points": [
+        {
+          "x": 616,
+          "y": 1880
+        },
+        {
+          "x": 664,
+          "y": 1832
+        },
+        {
+          "x": 1176,
+          "y": 1832
+        },
+        {
+          "x": 1208,
+          "y": 1800
+        },
+        {
+          "x": 1208,
+          "y": 1736
+        },
+        {
+          "x": 1384,
+          "y": 1560
+        },
+        {
+          "x": 1456,
+          "y": 1560
+        },
+        {
+          "x": 1496,
+          "y": 1520
+        },
+        {
+          "x": 1536,
+          "y": 1560
+        },
+        {
+          "x": 1776,
+          "y": 1560
+        },
+        {
+          "x": 1816,
+          "y": 1520
+        },
+        {
+          "x": 1836,
+          "y": 1540
+        },
+        {
+          "x": 1884,
+          "y": 1540
+        },
+        {
+          "x": 1904,
+          "y": 1520
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "name": "13th St to Darby Transit Center",
+      "color": "#5A960A",
+      "points": [
+        {
+          "x": 616,
+          "y": 1880
+        },
+        {
+          "x": 664,
+          "y": 1928
+        },
+        {
+          "x": 1176,
+          "y": 1928
+        },
+        {
+          "x": 1208,
+          "y": 1896
+        },
+        {
+          "x": 1208,
+          "y": 1736
+        },
+        {
+          "x": 1384,
+          "y": 1560
+        },
+        {
+          "x": 1456,
+          "y": 1560
+        },
+        {
+          "x": 1496,
+          "y": 1520
+        },
+        {
+          "x": 1536,
+          "y": 1560
+        },
+        {
+          "x": 1776,
+          "y": 1560
+        },
+        {
+          "x": 1816,
+          "y": 1520
+        },
+        {
+          "x": 1836,
+          "y": 1540
+        },
+        {
+          "x": 1884,
+          "y": 1540
+        },
+        {
+          "x": 1904,
+          "y": 1520
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "name": "13th St to 80th St/Eastwick",
+      "color": "#5A960A",
+      "points": [
+        {
+          "x": 720,
+          "y": 2024
+        },
+        {
+          "x": 1176,
+          "y": 2024
+        },
+        {
+          "x": 1208,
+          "y": 1992
+        },
+        {
+          "x": 1208,
+          "y": 1736
+        },
+        {
+          "x": 1384,
+          "y": 1560
+        },
+        {
+          "x": 1456,
+          "y": 1560
+        },
+        {
+          "x": 1496,
+          "y": 1520
+        },
+        {
+          "x": 1536,
+          "y": 1560
+        },
+        {
+          "x": 1776,
+          "y": 1560
+        },
+        {
+          "x": 1816,
+          "y": 1520
+        },
+        {
+          "x": 1836,
+          "y": 1540
+        },
+        {
+          "x": 1884,
+          "y": 1540
+        },
+        {
+          "x": 1904,
+          "y": 1520
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "name": "63rd-Girard to Richmond-Westmorelnd",
+      "color": "#FFD700",
+      "points": [
+        {
+          "x": 840,
+          "y": 1224
+        },
+        {
+          "x": 2648,
+          "y": 1224
+        },
+        {
+          "x": 2728,
+          "y": 1304
+        },
+        {
+          "x": 2648,
+          "y": 1224
+        },
+        {
+          "x": 2880,
+          "y": 992
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "name": "Route 101",
+      "color": "#DC2E6B",
+      "points": [
+        {
+          "x": 760,
+          "y": 1520
+        },
+        {
+          "x": 600,
+          "y": 1680
+        },
+        {
+          "x": 232,
+          "y": 1680
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "name": "Route 102",
+      "color": "#DC2E6B",
+      "points": [
+        {
+          "x": 760,
+          "y": 1520
+        },
+        {
+          "x": 520,
+          "y": 1760
+        },
+        {
+          "x": 520,
+          "y": 1992
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "69th-street-tc",
+      "name": "69th Street TC",
+      "x": 760,
+      "y": 1520,
+      "lines": ["L1", "M1", "D1", "D2"],
+      "terminal": true,
+      "label": {
+        "x": 782,
+        "y": 1544,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "millbourne",
+      "name": "Millbourne",
+      "x": 840,
+      "y": 1520,
+      "lines": ["L1"],
+      "label": {
+        "x": 840,
+        "y": 1492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "63rd-st",
+      "name": "63rd St",
+      "x": 912,
+      "y": 1520,
+      "lines": ["L1"],
+      "label": {
+        "x": 912,
+        "y": 1550,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "60th-st",
+      "name": "60th St",
+      "x": 984,
+      "y": 1520,
+      "lines": ["L1"],
+      "label": {
+        "x": 984,
+        "y": 1492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "56th-st",
+      "name": "56th St",
+      "x": 1056,
+      "y": 1520,
+      "lines": ["L1"],
+      "label": {
+        "x": 1056,
+        "y": 1550,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "52nd-st",
+      "name": "52nd St",
+      "x": 1128,
+      "y": 1520,
+      "lines": ["L1"],
+      "label": {
+        "x": 1128,
+        "y": 1492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "46th-st",
+      "name": "46th St",
+      "x": 1196,
+      "y": 1520,
+      "lines": ["L1"],
+      "label": {
+        "x": 1196,
+        "y": 1550,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "40th-st",
+      "name": "40th St",
+      "x": 1264,
+      "y": 1520,
+      "lines": ["L1"],
+      "label": {
+        "x": 1264,
+        "y": 1492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "34th-st",
+      "name": "34th St",
+      "x": 1400,
+      "y": 1520,
+      "lines": ["L1"],
+      "label": {
+        "x": 1400,
+        "y": 1492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "drexel-station-at-30th-st",
+      "name": "Drexel Station at 30th St",
+      "x": 1496,
+      "y": 1520,
+      "lines": ["L1", "T1", "T2", "T3", "T4", "T5"],
+      "label": {
+        "x": 1516,
+        "y": 1498,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "15th-st-city-hall",
+      "name": "15th St/City Hall",
+      "x": 1816,
+      "y": 1520,
+      "lines": ["L1", "B1", "T1", "T2", "T3", "T4", "T5"],
+      "label": {
+        "x": 1796,
+        "y": 1498,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "13th-st",
+      "name": "13th St",
+      "x": 1904,
+      "y": 1520,
+      "lines": ["L1", "T1", "T2", "T3", "T4", "T5"],
+      "terminal": true,
+      "label": {
+        "x": 1904,
+        "y": 1492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "8th-market",
+      "name": "8th-Market",
+      "x": 2000,
+      "y": 1520,
+      "lines": ["L1", "B3"],
+      "terminal": true,
+      "label": {
+        "x": 2000,
+        "y": 1550,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "5th-st-independence-hall",
+      "name": "5th St/Independence Hall",
+      "x": 2104,
+      "y": 1520,
+      "lines": ["L1"],
+      "label": {
+        "x": 2104,
+        "y": 1492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "2nd-st",
+      "name": "2nd St",
+      "x": 2184,
+      "y": 1520,
+      "lines": ["L1"],
+      "label": {
+        "x": 2184,
+        "y": 1550,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "33rd-st",
+      "name": "33rd St",
+      "x": 1424,
+      "y": 1560,
+      "lines": ["T1", "T2", "T3", "T4", "T5"],
+      "label": {
+        "x": 1424,
+        "y": 1590,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "22nd-st",
+      "name": "22nd St",
+      "x": 1600,
+      "y": 1560,
+      "lines": ["T1", "T2", "T3", "T4", "T5"],
+      "label": {
+        "x": 1600,
+        "y": 1590,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "19th-st",
+      "name": "19th St",
+      "x": 1704,
+      "y": 1560,
+      "lines": ["T1", "T2", "T3", "T4", "T5"],
+      "label": {
+        "x": 1704,
+        "y": 1590,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "spring-garden-l",
+      "name": "Spring Garden (L)",
+      "x": 2360,
+      "y": 1368,
+      "lines": ["L1"],
+      "label": {
+        "x": 2334,
+        "y": 1368,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "front-girard",
+      "name": "Front-Girard",
+      "x": 2504,
+      "y": 1224,
+      "lines": ["L1", "G1"],
+      "label": {
+        "x": 2526,
+        "y": 1248,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "berks",
+      "name": "Berks",
+      "x": 2572,
+      "y": 1156,
+      "lines": ["L1"],
+      "label": {
+        "x": 2546,
+        "y": 1156,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "york-dauphin",
+      "name": "York-Dauphin",
+      "x": 2640,
+      "y": 1088,
+      "lines": ["L1"],
+      "label": {
+        "x": 2614,
+        "y": 1088,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "huntingdon",
+      "name": "Huntingdon",
+      "x": 2708,
+      "y": 1020,
+      "lines": ["L1"],
+      "label": {
+        "x": 2682,
+        "y": 1020,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "somerset",
+      "name": "Somerset",
+      "x": 2776,
+      "y": 952,
+      "lines": ["L1"],
+      "label": {
+        "x": 2750,
+        "y": 952,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kensington-allegheny",
+      "name": "Kensington-Allegheny",
+      "x": 2844,
+      "y": 884,
+      "lines": ["L1"],
+      "label": {
+        "x": 2818,
+        "y": 884,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tioga",
+      "name": "Tioga",
+      "x": 2912,
+      "y": 816,
+      "lines": ["L1"],
+      "label": {
+        "x": 2886,
+        "y": 816,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "erie-torresdale",
+      "name": "Erie-Torresdale",
+      "x": 2980,
+      "y": 748,
+      "lines": ["L1"],
+      "label": {
+        "x": 2954,
+        "y": 748,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "church",
+      "name": "Church",
+      "x": 3048,
+      "y": 680,
+      "lines": ["L1"],
+      "label": {
+        "x": 3022,
+        "y": 680,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "arrott-tc",
+      "name": "Arrott TC",
+      "x": 3116,
+      "y": 612,
+      "lines": ["L1"],
+      "label": {
+        "x": 3090,
+        "y": 612,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "frankford-tc",
+      "name": "Frankford TC",
+      "x": 3184,
+      "y": 544,
+      "lines": ["L1"],
+      "terminal": true,
+      "label": {
+        "x": 3158,
+        "y": 544,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "race-vine",
+      "name": "Race-Vine",
+      "x": 1816,
+      "y": 1440,
+      "lines": ["B1"],
+      "label": {
+        "x": 1790,
+        "y": 1440,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "broad-spring-garden",
+      "name": "Broad-Spring Garden",
+      "x": 1816,
+      "y": 1368,
+      "lines": ["B1"],
+      "label": {
+        "x": 1790,
+        "y": 1368,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fairmount",
+      "name": "Fairmount",
+      "x": 1816,
+      "y": 1296,
+      "lines": ["B1", "B3"],
+      "label": {
+        "x": 1790,
+        "y": 1296,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "broad-girard",
+      "name": "Broad-Girard",
+      "x": 1816,
+      "y": 1224,
+      "lines": ["B1", "B3", "G1"],
+      "label": {
+        "x": 1796,
+        "y": 1202,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "chinatown",
+      "name": "Chinatown",
+      "x": 1928,
+      "y": 1408,
+      "lines": ["B3"],
+      "label": {
+        "x": 1954,
+        "y": 1408,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cecil-b-moore",
+      "name": "Cecil B. Moore",
+      "x": 1816,
+      "y": 1152,
+      "lines": ["B1"],
+      "label": {
+        "x": 1790,
+        "y": 1152,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "susquehanna-dauphin",
+      "name": "Susquehanna-Dauphin",
+      "x": 1816,
+      "y": 1080,
+      "lines": ["B1"],
+      "label": {
+        "x": 1790,
+        "y": 1080,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-philadelphia",
+      "name": "North Philadelphia",
+      "x": 1816,
+      "y": 1008,
+      "lines": ["B1"],
+      "label": {
+        "x": 1790,
+        "y": 1008,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "broad-allegheny",
+      "name": "Broad-Allegheny",
+      "x": 1816,
+      "y": 936,
+      "lines": ["B1"],
+      "label": {
+        "x": 1790,
+        "y": 936,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "erie",
+      "name": "Erie",
+      "x": 1816,
+      "y": 864,
+      "lines": ["B1"],
+      "label": {
+        "x": 1790,
+        "y": 864,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hunting-park",
+      "name": "Hunting Park",
+      "x": 1816,
+      "y": 792,
+      "lines": ["B1"],
+      "label": {
+        "x": 1790,
+        "y": 792,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wyoming",
+      "name": "Wyoming",
+      "x": 1816,
+      "y": 720,
+      "lines": ["B1"],
+      "label": {
+        "x": 1790,
+        "y": 720,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "logan",
+      "name": "Logan",
+      "x": 1816,
+      "y": 648,
+      "lines": ["B1"],
+      "label": {
+        "x": 1790,
+        "y": 648,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "olney-tc",
+      "name": "Olney TC",
+      "x": 1816,
+      "y": 576,
+      "lines": ["B1"],
+      "label": {
+        "x": 1790,
+        "y": 576,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fern-rock-tc",
+      "name": "Fern Rock TC",
+      "x": 1816,
+      "y": 504,
+      "lines": ["B1"],
+      "terminal": true,
+      "label": {
+        "x": 1790,
+        "y": 504,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walnut-locust",
+      "name": "Walnut-Locust",
+      "x": 1816,
+      "y": 1608,
+      "lines": ["B1"],
+      "label": {
+        "x": 1842,
+        "y": 1608,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lombard-south",
+      "name": "Lombard-South",
+      "x": 1816,
+      "y": 1680,
+      "lines": ["B1"],
+      "label": {
+        "x": 1842,
+        "y": 1680,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ellsworth-federal",
+      "name": "Ellsworth-Federal",
+      "x": 1816,
+      "y": 1752,
+      "lines": ["B1"],
+      "label": {
+        "x": 1842,
+        "y": 1752,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tasker-morris",
+      "name": "Tasker-Morris",
+      "x": 1816,
+      "y": 1824,
+      "lines": ["B1"],
+      "label": {
+        "x": 1842,
+        "y": 1824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "snyder",
+      "name": "Snyder",
+      "x": 1816,
+      "y": 1896,
+      "lines": ["B1"],
+      "label": {
+        "x": 1842,
+        "y": 1896,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oregon",
+      "name": "Oregon",
+      "x": 1816,
+      "y": 1968,
+      "lines": ["B1"],
+      "label": {
+        "x": 1842,
+        "y": 1968,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nrg-station",
+      "name": "NRG Station",
+      "x": 1816,
+      "y": 2040,
+      "lines": ["B1"],
+      "terminal": true,
+      "label": {
+        "x": 1842,
+        "y": 2040,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "parkview",
+      "name": "Parkview",
+      "x": 680,
+      "y": 1408,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 1408,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "township-line-rd",
+      "name": "Township Line Rd",
+      "x": 680,
+      "y": 1344,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 1344,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "penfield",
+      "name": "Penfield",
+      "x": 680,
+      "y": 1280,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 1280,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beechwood-brookline",
+      "name": "Beechwood-Brookline",
+      "x": 680,
+      "y": 1216,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 1216,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wynnewood-rd",
+      "name": "Wynnewood Rd",
+      "x": 680,
+      "y": 1152,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 1152,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ardmore-junction",
+      "name": "Ardmore Junction",
+      "x": 680,
+      "y": 1088,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 1088,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ardmore-av",
+      "name": "Ardmore Av",
+      "x": 680,
+      "y": 1024,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 1024,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "haverford-south",
+      "name": "Haverford South",
+      "x": 680,
+      "y": 960,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 960,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bryn-mawr-south",
+      "name": "Bryn Mawr South",
+      "x": 680,
+      "y": 896,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 896,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "roberts-rd",
+      "name": "Roberts Rd",
+      "x": 680,
+      "y": 832,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 832,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "garrett-hill",
+      "name": "Garrett Hill",
+      "x": 680,
+      "y": 768,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 768,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "stadium",
+      "name": "Stadium",
+      "x": 680,
+      "y": 704,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 704,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "villanova-south",
+      "name": "Villanova South",
+      "x": 680,
+      "y": 640,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 640,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "radnor-south",
+      "name": "Radnor South",
+      "x": 680,
+      "y": 576,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 576,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "county-line",
+      "name": "County Line",
+      "x": 680,
+      "y": 512,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 512,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "matsonford",
+      "name": "Matsonford",
+      "x": 680,
+      "y": 448,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 448,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gulph-mills",
+      "name": "Gulph Mills",
+      "x": 680,
+      "y": 384,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 384,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hughes-park",
+      "name": "Hughes Park",
+      "x": 680,
+      "y": 320,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 320,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dekalb-st",
+      "name": "DeKalb St",
+      "x": 680,
+      "y": 256,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 256,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bridgeport",
+      "name": "Bridgeport",
+      "x": 680,
+      "y": 192,
+      "lines": ["M1"],
+      "label": {
+        "x": 654,
+        "y": 192,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "norristown-tc",
+      "name": "Norristown TC",
+      "x": 680,
+      "y": 128,
+      "lines": ["M1"],
+      "terminal": true,
+      "label": {
+        "x": 654,
+        "y": 128,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lancaster-av-40th-st",
+      "name": "Lancaster Av & 40th St",
+      "x": 1232,
+      "y": 1416,
+      "lines": ["T1"],
+      "label": {
+        "x": 1258,
+        "y": 1416,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lancaster-av-girard-av",
+      "name": "Lancaster Av & Girard Av",
+      "x": 1040,
+      "y": 1224,
+      "lines": ["T1", "G1"],
+      "label": {
+        "x": 1018,
+        "y": 1248,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lansdowne-av-57th-st",
+      "name": "Lansdowne Av & 57th St",
+      "x": 968,
+      "y": 1152,
+      "lines": ["T1"],
+      "label": {
+        "x": 994,
+        "y": 1152,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "63rd-malvern",
+      "name": "63rd-Malvern",
+      "x": 896,
+      "y": 1080,
+      "lines": ["T1"],
+      "terminal": true,
+      "label": {
+        "x": 922,
+        "y": 1080,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "63rd-girard",
+      "name": "63rd-Girard",
+      "x": 840,
+      "y": 1224,
+      "lines": ["G1"],
+      "terminal": true,
+      "label": {
+        "x": 840,
+        "y": 1196,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "girard-av-33rd-st",
+      "name": "Girard Av & 33rd St",
+      "x": 1400,
+      "y": 1224,
+      "lines": ["G1"],
+      "label": {
+        "x": 1400,
+        "y": 1254,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "richmond-st-lehigh-av",
+      "name": "Richmond St & Lehigh Av",
+      "x": 2776,
+      "y": 1096,
+      "lines": ["G1"],
+      "label": {
+        "x": 2802,
+        "y": 1096,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "richmond-st-westmoreland-st",
+      "name": "Richmond St & Westmoreland St",
+      "x": 2880,
+      "y": 992,
+      "lines": ["G1"],
+      "terminal": true,
+      "label": {
+        "x": 2906,
+        "y": 992,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "frankford-av-delaware-av",
+      "name": "Frankford Av & Delaware Av",
+      "x": 2728,
+      "y": 1304,
+      "lines": ["G1"],
+      "terminal": true,
+      "label": {
+        "x": 2754,
+        "y": 1304,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "36th-sansom",
+      "name": "36th-Sansom",
+      "x": 1336,
+      "y": 1608,
+      "lines": ["T2", "T3", "T4", "T5"],
+      "label": {
+        "x": 1362,
+        "y": 1608,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "37th-spruce",
+      "name": "37th-Spruce",
+      "x": 1272,
+      "y": 1672,
+      "lines": ["T2", "T3", "T4", "T5"],
+      "label": {
+        "x": 1298,
+        "y": 1672,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "40th-st-portal",
+      "name": "40th St Portal",
+      "x": 1208,
+      "y": 1736,
+      "lines": ["T2", "T3", "T4", "T5"],
+      "label": {
+        "x": 1234,
+        "y": 1736,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "baltimore-av-49th-st",
+      "name": "Baltimore Av & 49th St",
+      "x": 1040,
+      "y": 1736,
+      "lines": ["T2"],
+      "label": {
+        "x": 1040,
+        "y": 1708,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "61st-baltimore",
+      "name": "61st-Baltimore",
+      "x": 840,
+      "y": 1736,
+      "lines": ["T2"],
+      "terminal": true,
+      "label": {
+        "x": 840,
+        "y": 1708,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chester-av-49th-st",
+      "name": "Chester Av & 49th St",
+      "x": 1040,
+      "y": 1832,
+      "lines": ["T3"],
+      "label": {
+        "x": 1040,
+        "y": 1804,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chester-av-58th-st",
+      "name": "Chester Av & 58th St",
+      "x": 904,
+      "y": 1832,
+      "lines": ["T3"],
+      "label": {
+        "x": 904,
+        "y": 1804,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "yeadon",
+      "name": "Yeadon",
+      "x": 760,
+      "y": 1832,
+      "lines": ["T3"],
+      "label": {
+        "x": 760,
+        "y": 1804,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "woodland-av-49th-st",
+      "name": "Woodland Av & 49th St",
+      "x": 1040,
+      "y": 1928,
+      "lines": ["T4"],
+      "label": {
+        "x": 1040,
+        "y": 1900,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "woodland-av-island-av",
+      "name": "Woodland Av & Island Av",
+      "x": 800,
+      "y": 1928,
+      "lines": ["T4"],
+      "label": {
+        "x": 800,
+        "y": 1900,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "darby-tc",
+      "name": "Darby TC",
+      "x": 616,
+      "y": 1880,
+      "lines": ["T3", "T4"],
+      "terminal": true,
+      "label": {
+        "x": 590,
+        "y": 1880,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lindbergh-blvd-54th-st",
+      "name": "Lindbergh Blvd & 54th St",
+      "x": 1040,
+      "y": 2024,
+      "lines": ["T5"],
+      "label": {
+        "x": 1040,
+        "y": 1996,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "elmwood-av-island-av",
+      "name": "Elmwood Av & Island Av",
+      "x": 880,
+      "y": 2024,
+      "lines": ["T5"],
+      "label": {
+        "x": 880,
+        "y": 1996,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "80th-st-eastwick",
+      "name": "80th St/Eastwick",
+      "x": 720,
+      "y": 2024,
+      "lines": ["T5"],
+      "terminal": true,
+      "label": {
+        "x": 720,
+        "y": 1996,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lansdowne-av",
+      "name": "Lansdowne Av",
+      "x": 680,
+      "y": 1600,
+      "lines": ["D1", "D2"],
+      "label": {
+        "x": 702,
+        "y": 1624,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "drexel-hill-junction",
+      "name": "Drexel Hill Junction",
+      "x": 600,
+      "y": 1680,
+      "lines": ["D1", "D2"],
+      "label": {
+        "x": 622,
+        "y": 1704,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "drexeline",
+      "name": "Drexeline",
+      "x": 472,
+      "y": 1680,
+      "lines": ["D1"],
+      "label": {
+        "x": 472,
+        "y": 1652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "springfield-mall",
+      "name": "Springfield Mall",
+      "x": 352,
+      "y": 1680,
+      "lines": ["D1"],
+      "label": {
+        "x": 352,
+        "y": 1652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "orange-st-media",
+      "name": "Orange St/Media",
+      "x": 232,
+      "y": 1680,
+      "lines": ["D1"],
+      "terminal": true,
+      "label": {
+        "x": 232,
+        "y": 1652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "baltimore-av",
+      "name": "Baltimore Av",
+      "x": 520,
+      "y": 1776,
+      "lines": ["D2"],
+      "label": {
+        "x": 494,
+        "y": 1776,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "clifton-aldan",
+      "name": "Clifton-Aldan",
+      "x": 520,
+      "y": 1848,
+      "lines": ["D2"],
+      "label": {
+        "x": 494,
+        "y": 1848,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "macdade-blvd",
+      "name": "MacDade Blvd",
+      "x": 520,
+      "y": 1920,
+      "lines": ["D2"],
+      "label": {
+        "x": 494,
+        "y": 1920,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sharon-hill",
+      "name": "Sharon Hill",
+      "x": 520,
+      "y": 1992,
+      "lines": ["D2"],
+      "terminal": true,
+      "label": {
+        "x": 494,
+        "y": 1992,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "L1": [
+      "69th-street-tc",
+      "millbourne",
+      "63rd-st",
+      "60th-st",
+      "56th-st",
+      "52nd-st",
+      "46th-st",
+      "40th-st",
+      "34th-st",
+      "drexel-station-at-30th-st",
+      "15th-st-city-hall",
+      "13th-st",
+      "8th-market",
+      "5th-st-independence-hall",
+      "2nd-st",
+      "spring-garden-l",
+      "front-girard",
+      "berks",
+      "york-dauphin",
+      "huntingdon",
+      "somerset",
+      "kensington-allegheny",
+      "tioga",
+      "erie-torresdale",
+      "church",
+      "arrott-tc",
+      "frankford-tc"
+    ],
+    "B1": [
+      "fern-rock-tc",
+      "olney-tc",
+      "logan",
+      "wyoming",
+      "hunting-park",
+      "erie",
+      "broad-allegheny",
+      "north-philadelphia",
+      "susquehanna-dauphin",
+      "cecil-b-moore",
+      "broad-girard",
+      "fairmount",
+      "broad-spring-garden",
+      "race-vine",
+      "15th-st-city-hall",
+      "walnut-locust",
+      "lombard-south",
+      "ellsworth-federal",
+      "tasker-morris",
+      "snyder",
+      "oregon",
+      "nrg-station"
+    ],
+    "B3": ["broad-girard", "fairmount", "chinatown", "8th-market"],
+    "M1": [
+      "69th-street-tc",
+      "parkview",
+      "township-line-rd",
+      "penfield",
+      "beechwood-brookline",
+      "wynnewood-rd",
+      "ardmore-junction",
+      "ardmore-av",
+      "haverford-south",
+      "bryn-mawr-south",
+      "roberts-rd",
+      "garrett-hill",
+      "stadium",
+      "villanova-south",
+      "radnor-south",
+      "county-line",
+      "matsonford",
+      "gulph-mills",
+      "hughes-park",
+      "dekalb-st",
+      "bridgeport",
+      "norristown-tc"
+    ],
+    "T1": [
+      "63rd-malvern",
+      "lansdowne-av-57th-st",
+      "lancaster-av-girard-av",
+      "lancaster-av-40th-st",
+      "33rd-st",
+      "drexel-station-at-30th-st",
+      "22nd-st",
+      "19th-st",
+      "15th-st-city-hall",
+      "13th-st"
+    ],
+    "T2": [
+      "61st-baltimore",
+      "baltimore-av-49th-st",
+      "40th-st-portal",
+      "37th-spruce",
+      "36th-sansom",
+      "33rd-st",
+      "drexel-station-at-30th-st",
+      "22nd-st",
+      "19th-st",
+      "15th-st-city-hall",
+      "13th-st"
+    ],
+    "T3": [
+      "darby-tc",
+      "yeadon",
+      "chester-av-58th-st",
+      "chester-av-49th-st",
+      "40th-st-portal",
+      "37th-spruce",
+      "36th-sansom",
+      "33rd-st",
+      "drexel-station-at-30th-st",
+      "22nd-st",
+      "19th-st",
+      "15th-st-city-hall",
+      "13th-st"
+    ],
+    "T4": [
+      "darby-tc",
+      "woodland-av-island-av",
+      "woodland-av-49th-st",
+      "40th-st-portal",
+      "37th-spruce",
+      "36th-sansom",
+      "33rd-st",
+      "drexel-station-at-30th-st",
+      "22nd-st",
+      "19th-st",
+      "15th-st-city-hall",
+      "13th-st"
+    ],
+    "T5": [
+      "80th-st-eastwick",
+      "elmwood-av-island-av",
+      "lindbergh-blvd-54th-st",
+      "40th-st-portal",
+      "37th-spruce",
+      "36th-sansom",
+      "33rd-st",
+      "drexel-station-at-30th-st",
+      "22nd-st",
+      "19th-st",
+      "15th-st-city-hall",
+      "13th-st"
+    ],
+    "G1": [
+      "63rd-girard",
+      "lancaster-av-girard-av",
+      "girard-av-33rd-st",
+      "broad-girard",
+      "front-girard",
+      "richmond-st-lehigh-av",
+      "richmond-st-westmoreland-st"
+    ],
+    "D1": [
+      "69th-street-tc",
+      "lansdowne-av",
+      "drexel-hill-junction",
+      "drexeline",
+      "springfield-mall",
+      "orange-st-media"
+    ],
+    "D2": [
+      "69th-street-tc",
+      "lansdowne-av",
+      "drexel-hill-junction",
+      "baltimore-av",
+      "clifton-aldan",
+      "macdade-blvd",
+      "sharon-hill"
+    ]
+  },
+  "branchSequences": {
+    "G1": [["front-girard", "frankford-av-delaware-av"]]
+  },
+  "stationAliases": {
+    "id:31034": "69th-street-tc",
+    "id:1148": "69th-street-tc",
+    "id:15497": "69th-street-tc",
+    "id:2024": "69th-street-tc",
+    "id:20845": "69th-street-tc",
+    "id:31790": "69th-street-tc",
+    "id:32206": "69th-street-tc",
+    "id:33103": "69th-street-tc",
+    "id:33105": "69th-street-tc",
+    "id:33106": "69th-street-tc",
+    "id:33107": "69th-street-tc",
+    "id:33108": "69th-street-tc",
+    "id:33109": "69th-street-tc",
+    "id:33110": "69th-street-tc",
+    "id:33111": "69th-street-tc",
+    "id:33112": "69th-street-tc",
+    "id:33114": "69th-street-tc",
+    "id:416": "69th-street-tc",
+    "id:2446": "millbourne",
+    "id:32184": "millbourne",
+    "id:2447": "63rd-st",
+    "id:32183": "63rd-st",
+    "id:2448": "60th-st",
+    "id:32182": "60th-st",
+    "id:2449": "56th-st",
+    "id:32181": "56th-st",
+    "id:2450": "52nd-st",
+    "id:32180": "52nd-st",
+    "id:2451": "46th-st",
+    "id:32179": "46th-st",
+    "id:2452": "40th-st",
+    "id:32178": "40th-st",
+    "id:2453": "34th-st",
+    "id:32177": "34th-st",
+    "id:33035": "drexel-station-at-30th-st",
+    "id:20643": "drexel-station-at-30th-st",
+    "id:20662": "drexel-station-at-30th-st",
+    "id:21532": "drexel-station-at-30th-st",
+    "id:32176": "drexel-station-at-30th-st",
+    "id:33034": "15th-st-city-hall",
+    "id:1281": "15th-st-city-hall",
+    "id:1392": "15th-st-city-hall",
+    "id:20659": "15th-st-city-hall",
+    "id:31140": "15th-st-city-hall",
+    "id:32141": "15th-st-city-hall",
+    "id:32175": "15th-st-city-hall",
+    "id:33029": "15th-st-city-hall",
+    "id:33030": "15th-st-city-hall",
+    "id:2455": "13th-st",
+    "id:283": "13th-st",
+    "id:32174": "13th-st",
+    "id:21531": "8th-market",
+    "id:2457": "8th-market",
+    "id:32144": "8th-market",
+    "id:32172": "8th-market",
+    "id:2458": "5th-st-independence-hall",
+    "id:32171": "5th-st-independence-hall",
+    "id:32170": "2nd-st",
+    "id:428": "2nd-st",
+    "id:20642": "33rd-st",
+    "id:20658": "33rd-st",
+    "id:20645": "22nd-st",
+    "id:20661": "22nd-st",
+    "id:20646": "19th-st",
+    "id:20660": "19th-st",
+    "id:2459": "spring-garden-l",
+    "id:32169": "spring-garden-l",
+    "id:20978": "front-girard",
+    "id:32168": "front-girard",
+    "id:342": "front-girard",
+    "id:353": "front-girard",
+    "id:2460": "berks",
+    "id:32167": "berks",
+    "id:2461": "york-dauphin",
+    "id:32166": "york-dauphin",
+    "id:2462": "huntingdon",
+    "id:32165": "huntingdon",
+    "id:32164": "somerset",
+    "id:797": "somerset",
+    "id:32163": "kensington-allegheny",
+    "id:60": "kensington-allegheny",
+    "id:2463": "tioga",
+    "id:32162": "tioga",
+    "id:32161": "erie-torresdale",
+    "id:838": "erie-torresdale",
+    "id:2464": "church",
+    "id:32160": "church",
+    "id:217": "arrott-tc",
+    "id:32159": "arrott-tc",
+    "id:31033": "frankford-tc",
+    "id:111": "frankford-tc",
+    "id:20844": "frankford-tc",
+    "id:21204": "frankford-tc",
+    "id:21211": "frankford-tc",
+    "id:21941": "frankford-tc",
+    "id:21961": "frankford-tc",
+    "id:21962": "frankford-tc",
+    "id:21965": "frankford-tc",
+    "id:21966": "frankford-tc",
+    "id:21967": "frankford-tc",
+    "id:21968": "frankford-tc",
+    "id:21969": "frankford-tc",
+    "id:21970": "frankford-tc",
+    "id:21971": "frankford-tc",
+    "id:21972": "frankford-tc",
+    "id:32158": "frankford-tc",
+    "id:340": "frankford-tc",
+    "id:388": "frankford-tc",
+    "id:61": "frankford-tc",
+    "id:867": "frankford-tc",
+    "id:32370": "race-vine",
+    "id:1280": "race-vine",
+    "id:32142": "race-vine",
+    "id:1279": "broad-spring-garden",
+    "id:32143": "broad-spring-garden",
+    "id:1278": "fairmount",
+    "id:32146": "fairmount",
+    "id:20966": "broad-girard",
+    "id:32147": "broad-girard",
+    "id:343": "broad-girard",
+    "id:352": "broad-girard",
+    "id:2440": "chinatown",
+    "id:32145": "chinatown",
+    "id:1277": "cecil-b-moore",
+    "id:32148": "cecil-b-moore",
+    "id:1276": "susquehanna-dauphin",
+    "id:32149": "susquehanna-dauphin",
+    "id:2439": "north-philadelphia",
+    "id:32150": "north-philadelphia",
+    "id:142": "broad-allegheny",
+    "id:32151": "broad-allegheny",
+    "id:140": "erie",
+    "id:32152": "erie",
+    "id:1274": "hunting-park",
+    "id:32153": "hunting-park",
+    "id:1273": "wyoming",
+    "id:32154": "wyoming",
+    "id:1272": "logan",
+    "id:32155": "logan",
+    "id:32095": "olney-tc",
+    "id:32156": "olney-tc",
+    "id:32627": "olney-tc",
+    "id:32628": "olney-tc",
+    "id:32629": "olney-tc",
+    "id:32630": "olney-tc",
+    "id:32631": "olney-tc",
+    "id:32636": "olney-tc",
+    "id:33027": "olney-tc",
+    "id:33028": "olney-tc",
+    "id:373": "olney-tc",
+    "id:82": "olney-tc",
+    "id:20965": "fern-rock-tc",
+    "id:1282": "walnut-locust",
+    "id:32140": "walnut-locust",
+    "id:1283": "lombard-south",
+    "id:32139": "lombard-south",
+    "id:1284": "ellsworth-federal",
+    "id:32138": "ellsworth-federal",
+    "id:1285": "tasker-morris",
+    "id:32137": "tasker-morris",
+    "id:1286": "snyder",
+    "id:32136": "snyder",
+    "id:20967": "oregon",
+    "id:32135": "oregon",
+    "id:33036": "nrg-station",
+    "id:152": "nrg-station",
+    "id:32134": "nrg-station",
+    "id:1917": "parkview",
+    "id:32207": "parkview",
+    "id:1918": "township-line-rd",
+    "id:32204": "township-line-rd",
+    "id:1919": "penfield",
+    "id:32203": "penfield",
+    "id:1908": "beechwood-brookline",
+    "id:32202": "beechwood-brookline",
+    "id:1921": "wynnewood-rd",
+    "id:32201": "wynnewood-rd",
+    "id:30519": "ardmore-junction",
+    "id:32200": "ardmore-junction",
+    "id:1923": "ardmore-av",
+    "id:32199": "ardmore-av",
+    "id:1924": "haverford-south",
+    "id:32198": "haverford-south",
+    "id:1925": "bryn-mawr-south",
+    "id:32197": "bryn-mawr-south",
+    "id:1902": "roberts-rd",
+    "id:32196": "roberts-rd",
+    "id:1927": "garrett-hill",
+    "id:32195": "garrett-hill",
+    "id:1900": "stadium",
+    "id:32194": "stadium",
+    "id:1929": "villanova-south",
+    "id:32193": "villanova-south",
+    "id:1930": "radnor-south",
+    "id:32192": "radnor-south",
+    "id:1931": "county-line",
+    "id:32191": "county-line",
+    "id:1932": "matsonford",
+    "id:32190": "matsonford",
+    "id:31031": "gulph-mills",
+    "id:1641": "gulph-mills",
+    "id:1895": "gulph-mills",
+    "id:30333": "gulph-mills",
+    "id:32189": "gulph-mills",
+    "id:1934": "hughes-park",
+    "id:32188": "hughes-park",
+    "id:1935": "dekalb-st",
+    "id:32187": "dekalb-st",
+    "id:1892": "bridgeport",
+    "id:32186": "bridgeport",
+    "id:31038": "norristown-tc",
+    "id:1649": "norristown-tc",
+    "id:30520": "norristown-tc",
+    "id:32185": "norristown-tc",
+    "id:20635": "lancaster-av-40th-st",
+    "id:20669": "lancaster-av-40th-st",
+    "id:21030": "lancaster-av-girard-av",
+    "id:21058": "lancaster-av-girard-av",
+    "id:277": "lancaster-av-girard-av",
+    "id:20618": "lansdowne-av-57th-st",
+    "id:20686": "lansdowne-av-57th-st",
+    "id:31294": "63rd-malvern",
+    "id:21044": "63rd-girard",
+    "id:21022": "girard-av-33rd-st",
+    "id:20983": "richmond-st-lehigh-av",
+    "id:21108": "richmond-st-lehigh-av",
+    "id:341": "richmond-st-westmoreland-st",
+    "id:20732": "36th-sansom",
+    "id:20733": "36th-sansom",
+    "id:20731": "37th-spruce",
+    "id:20734": "37th-spruce",
+    "id:20804": "40th-st-portal",
+    "id:301": "40th-st-portal",
+    "id:600": "baltimore-av-49th-st",
+    "id:601": "baltimore-av-49th-st",
+    "id:599": "61st-baltimore",
+    "id:321": "chester-av-49th-st",
+    "id:322": "chester-av-49th-st",
+    "id:320": "chester-av-58th-st",
+    "id:323": "chester-av-58th-st",
+    "id:20774": "yeadon",
+    "id:325": "yeadon",
+    "id:297": "woodland-av-49th-st",
+    "id:302": "woodland-av-49th-st",
+    "id:20704": "woodland-av-island-av",
+    "id:304": "woodland-av-island-av",
+    "id:31035": "darby-tc",
+    "id:305": "darby-tc",
+    "id:30597": "darby-tc",
+    "id:32523": "darby-tc",
+    "id:20901": "lindbergh-blvd-54th-st",
+    "id:20951": "lindbergh-blvd-54th-st",
+    "id:20919": "elmwood-av-island-av",
+    "id:20931": "elmwood-av-island-av",
+    "id:611": "elmwood-av-island-av",
+    "id:612": "80th-st-eastwick",
+    "id:1939": "lansdowne-av",
+    "id:30494": "lansdowne-av",
+    "id:1940": "drexel-hill-junction",
+    "id:1955": "drexel-hill-junction",
+    "id:18605": "drexeline",
+    "id:18624": "drexeline",
+    "id:1944": "springfield-mall",
+    "id:1951": "springfield-mall",
+    "id:1947": "orange-st-media",
+    "id:1948": "orange-st-media",
+    "id:1959": "baltimore-av",
+    "id:30376": "baltimore-av",
+    "id:18636": "clifton-aldan",
+    "id:30374": "clifton-aldan",
+    "id:2099": "macdade-blvd",
+    "id:29523": "macdade-blvd",
+    "id:20431": "sharon-hill",
+    "id:31347": "frankford-av-delaware-av",
+    "id:24039": "frankford-av-delaware-av",
+    "id:31289": "frankford-av-delaware-av"
+  },
+  "badges": [
+    {
+      "line": "L1",
+      "num": "L1",
+      "x": 2852,
+      "y": 932,
+      "color": "#0097D6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "B1",
+      "num": "B1",
+      "x": 1850,
+      "y": 828,
+      "color": "#F26100",
+      "textColor": "#000000"
+    },
+    {
+      "line": "B3",
+      "num": "B3",
+      "x": 1904,
+      "y": 1328,
+      "color": "#F26100",
+      "textColor": "#000000"
+    },
+    {
+      "line": "M1",
+      "num": "M1",
+      "x": 714,
+      "y": 960,
+      "color": "#5F249F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "T1",
+      "num": "T1",
+      "x": 1128,
+      "y": 1360,
+      "color": "#5A960A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "T2",
+      "num": "T2",
+      "x": 940,
+      "y": 1770,
+      "color": "#5A960A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "T3",
+      "num": "T3",
+      "x": 972,
+      "y": 1864,
+      "color": "#5A960A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "T4",
+      "num": "T4",
+      "x": 920,
+      "y": 1960,
+      "color": "#5A960A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "T5",
+      "num": "T5",
+      "x": 960,
+      "y": 2058,
+      "color": "#5A960A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "G1",
+      "num": "G1",
+      "x": 1608,
+      "y": 1190,
+      "color": "#FFD700",
+      "textColor": "#000000"
+    },
+    {
+      "line": "D1",
+      "num": "D1",
+      "x": 412,
+      "y": 1714,
+      "color": "#DC2E6B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "D2",
+      "num": "D2",
+      "x": 554,
+      "y": 1812,
+      "color": "#DC2E6B",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 72,
+      "maxX": 3344,
+      "minY": 38,
+      "maxY": 2130
+    },
+    "minZoom": 0.25,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -75.3448,
+    "refLonEast": -75.0776,
+    "refXWest": 680,
+    "refXEast": 3184,
+    "refLatNorth": 40.113,
+    "refLatSouth": 39.9054,
+    "refYNorth": 128,
+    "refYSouth": 2040
+  },
+  "stationIndex": [
+    {
+      "id": "13th-st",
+      "schematicId": "13th-st",
+      "name": "13th St",
+      "lat": 39.952065,
+      "lon": -75.16145,
+      "lines": ["L1", "T1", "T2", "T3", "T4", "T5"],
+      "platformIds": ["2455", "283", "32174"],
+      "departureRouteIds": ["L1", "T1", "T2", "T3", "T4", "T5"]
+    },
+    {
+      "id": "33034",
+      "schematicId": "15th-st-city-hall",
+      "name": "15th St/City Hall",
+      "lat": 39.952555,
+      "lon": -75.164819,
+      "lines": ["B1", "L1", "T1", "T2", "T3", "T4", "T5"],
+      "platformIds": ["1281", "1392", "20659", "31140", "32141", "32175", "33029", "33030"],
+      "departureRouteIds": ["B1", "B2", "L1", "T1", "T2", "T3", "T4", "T5"]
+    },
+    {
+      "id": "19th-st",
+      "schematicId": "19th-st",
+      "name": "19th St",
+      "lat": 39.953327,
+      "lon": -75.171637,
+      "lines": ["T1", "T2", "T3", "T4", "T5"],
+      "platformIds": ["20646", "20660"],
+      "departureRouteIds": ["T1", "T2", "T3", "T4", "T5"]
+    },
+    {
+      "id": "22nd-st",
+      "schematicId": "22nd-st",
+      "name": "22nd St",
+      "lat": 39.953962,
+      "lon": -75.176736,
+      "lines": ["T1", "T2", "T3", "T4", "T5"],
+      "platformIds": ["20645", "20661"],
+      "departureRouteIds": ["T1", "T2", "T3", "T4", "T5"]
+    },
+    {
+      "id": "2nd-st",
+      "schematicId": "2nd-st",
+      "name": "2nd St",
+      "lat": 39.949858,
+      "lon": -75.143746,
+      "lines": ["L1"],
+      "platformIds": ["32170", "428"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "33rd-st",
+      "schematicId": "33rd-st",
+      "name": "33rd St",
+      "lat": 39.954782,
+      "lon": -75.189523,
+      "lines": ["T1", "T2", "T3", "T4", "T5"],
+      "platformIds": ["20642", "20658"],
+      "departureRouteIds": ["T1", "T2", "T3", "T4", "T5"]
+    },
+    {
+      "id": "34th-st",
+      "schematicId": "34th-st",
+      "name": "34th St",
+      "lat": 39.95583,
+      "lon": -75.19148,
+      "lines": ["L1"],
+      "platformIds": ["2453", "32177"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "36th-sansom",
+      "schematicId": "36th-sansom",
+      "name": "36th-Sansom",
+      "lat": 39.953854,
+      "lon": -75.194533,
+      "lines": ["T2", "T3", "T4", "T5"],
+      "platformIds": ["20732", "20733"],
+      "departureRouteIds": ["T2", "T3", "T4", "T5"]
+    },
+    {
+      "id": "37th-spruce",
+      "schematicId": "37th-spruce",
+      "name": "37th-Spruce",
+      "lat": 39.950993,
+      "lon": -75.196586,
+      "lines": ["T2", "T3", "T4", "T5"],
+      "platformIds": ["20731", "20734"],
+      "departureRouteIds": ["T2", "T3", "T4", "T5"]
+    },
+    {
+      "id": "40th-st",
+      "schematicId": "40th-st",
+      "name": "40th St",
+      "lat": 39.957117,
+      "lon": -75.201963,
+      "lines": ["L1"],
+      "platformIds": ["2452", "32178"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "40th-st-portal",
+      "schematicId": "40th-st-portal",
+      "name": "40th St Portal",
+      "lat": 39.949533,
+      "lon": -75.203333,
+      "lines": ["T2", "T3", "T4", "T5"],
+      "platformIds": ["20804", "301"],
+      "departureRouteIds": ["T2", "T3", "T4", "T5"]
+    },
+    {
+      "id": "46th-st",
+      "schematicId": "46th-st",
+      "name": "46th St",
+      "lat": 39.958619,
+      "lon": -75.214028,
+      "lines": ["L1"],
+      "platformIds": ["2451", "32179"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "52nd-st",
+      "schematicId": "52nd-st",
+      "name": "52nd St",
+      "lat": 39.959976,
+      "lon": -75.224889,
+      "lines": ["L1"],
+      "platformIds": ["2450", "32180"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "56th-st",
+      "schematicId": "56th-st",
+      "name": "56th St",
+      "lat": 39.960962,
+      "lon": -75.232859,
+      "lines": ["L1"],
+      "platformIds": ["2449", "32181"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "5th-st-independence-hall",
+      "schematicId": "5th-st-independence-hall",
+      "name": "5th St/Independence Hall",
+      "lat": 39.95053,
+      "lon": -75.148939,
+      "lines": ["L1"],
+      "platformIds": ["2458", "32171"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "60th-st",
+      "schematicId": "60th-st",
+      "name": "60th St",
+      "lat": 39.961956,
+      "lon": -75.240757,
+      "lines": ["L1"],
+      "platformIds": ["2448", "32182"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "599",
+      "schematicId": "61st-baltimore",
+      "name": "61st-Baltimore",
+      "lat": 39.943963,
+      "lon": -75.246342,
+      "lines": ["T2"],
+      "platformIds": ["599"],
+      "departureRouteIds": ["T2"]
+    },
+    {
+      "id": "63rd-st",
+      "schematicId": "63rd-st",
+      "name": "63rd St",
+      "lat": 39.962714,
+      "lon": -75.246767,
+      "lines": ["L1"],
+      "platformIds": ["2447", "32183"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "21044",
+      "schematicId": "63rd-girard",
+      "name": "63rd-Girard",
+      "lat": 39.970226,
+      "lon": -75.244598,
+      "lines": ["G1"],
+      "platformIds": ["21044"],
+      "departureRouteIds": ["G1"]
+    },
+    {
+      "id": "31294",
+      "schematicId": "63rd-malvern",
+      "name": "63rd-Malvern",
+      "lat": 39.983838,
+      "lon": -75.245957,
+      "lines": ["T1"],
+      "platformIds": ["31294"],
+      "departureRouteIds": ["46", "T1"]
+    },
+    {
+      "id": "612",
+      "schematicId": "80th-st-eastwick",
+      "name": "80th St/Eastwick",
+      "lat": 39.898748,
+      "lon": -75.23926,
+      "lines": ["T5"],
+      "platformIds": ["612"],
+      "departureRouteIds": ["T5"]
+    },
+    {
+      "id": "8th-market",
+      "schematicId": "8th-market",
+      "name": "8th-Market",
+      "lat": 39.951138,
+      "lon": -75.153636,
+      "lines": ["B3", "L1"],
+      "platformIds": ["21531", "2457", "32144", "32172"],
+      "departureRouteIds": ["B3", "L1"]
+    },
+    {
+      "id": "ardmore-av",
+      "schematicId": "ardmore-av",
+      "name": "Ardmore Av",
+      "lat": 39.999936,
+      "lon": -75.309419,
+      "lines": ["M1"],
+      "platformIds": ["1923", "32199"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "ardmore-junction",
+      "schematicId": "ardmore-junction",
+      "name": "Ardmore Junction",
+      "lat": 39.996289,
+      "lon": -75.303659,
+      "lines": ["M1"],
+      "platformIds": ["30519", "32200"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "arrott-tc",
+      "schematicId": "arrott-tc",
+      "name": "Arrott TC",
+      "lat": 40.016564,
+      "lon": -75.083802,
+      "lines": ["L1"],
+      "platformIds": ["217", "32159"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "baltimore-av",
+      "schematicId": "baltimore-av",
+      "name": "Baltimore Av",
+      "lat": 39.931233,
+      "lon": -75.292912,
+      "lines": ["D2"],
+      "platformIds": ["1959", "30376"],
+      "departureRouteIds": ["D2"]
+    },
+    {
+      "id": "baltimore-av-49th-st",
+      "schematicId": "baltimore-av-49th-st",
+      "name": "Baltimore Av & 49th St",
+      "lat": 39.948101,
+      "lon": -75.221404,
+      "lines": ["T2"],
+      "platformIds": ["600", "601"],
+      "departureRouteIds": ["T2"]
+    },
+    {
+      "id": "beechwood-brookline",
+      "schematicId": "beechwood-brookline",
+      "name": "Beechwood-Brookline",
+      "lat": 39.986548,
+      "lon": -75.291448,
+      "lines": ["M1"],
+      "platformIds": ["1908", "32202"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "berks",
+      "schematicId": "berks",
+      "name": "Berks",
+      "lat": 39.978626,
+      "lon": -75.133448,
+      "lines": ["L1"],
+      "platformIds": ["2460", "32167"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "bridgeport",
+      "schematicId": "bridgeport",
+      "name": "Bridgeport",
+      "lat": 40.104946,
+      "lon": -75.348094,
+      "lines": ["M1"],
+      "platformIds": ["1892", "32186"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "broad-allegheny",
+      "schematicId": "broad-allegheny",
+      "name": "Broad-Allegheny",
+      "lat": 40.001589,
+      "lon": -75.152922,
+      "lines": ["B1"],
+      "platformIds": ["142", "32151"],
+      "departureRouteIds": ["B1"]
+    },
+    {
+      "id": "broad-girard",
+      "schematicId": "broad-girard",
+      "name": "Broad-Girard",
+      "lat": 39.971473,
+      "lon": -75.159488,
+      "lines": ["B1", "B3", "G1"],
+      "platformIds": ["20966", "32147", "343", "352"],
+      "departureRouteIds": ["B1", "B2", "B3", "G1"]
+    },
+    {
+      "id": "broad-spring-garden",
+      "schematicId": "broad-spring-garden",
+      "name": "Broad-Spring Garden",
+      "lat": 39.962392,
+      "lon": -75.161471,
+      "lines": ["B1"],
+      "platformIds": ["1279", "32143"],
+      "departureRouteIds": ["B1", "B2"]
+    },
+    {
+      "id": "bryn-mawr-south",
+      "schematicId": "bryn-mawr-south",
+      "name": "Bryn Mawr South",
+      "lat": 40.018084,
+      "lon": -75.323383,
+      "lines": ["M1"],
+      "platformIds": ["1925", "32197"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "cecil-b-moore",
+      "schematicId": "cecil-b-moore",
+      "name": "Cecil B. Moore",
+      "lat": 39.978672,
+      "lon": -75.157925,
+      "lines": ["B1"],
+      "platformIds": ["1277", "32148"],
+      "departureRouteIds": ["B1"]
+    },
+    {
+      "id": "chester-av-49th-st",
+      "schematicId": "chester-av-49th-st",
+      "name": "Chester Av & 49th St",
+      "lat": 39.944041,
+      "lon": -75.216622,
+      "lines": ["T3"],
+      "platformIds": ["321", "322"],
+      "departureRouteIds": ["T3"]
+    },
+    {
+      "id": "chester-av-58th-st",
+      "schematicId": "chester-av-58th-st",
+      "name": "Chester Av & 58th St",
+      "lat": 39.935653,
+      "lon": -75.228572,
+      "lines": ["T3"],
+      "platformIds": ["320", "323"],
+      "departureRouteIds": ["T3"]
+    },
+    {
+      "id": "chinatown",
+      "schematicId": "chinatown",
+      "name": "Chinatown",
+      "lat": 39.955028,
+      "lon": -75.152795,
+      "lines": ["B3"],
+      "platformIds": ["2440", "32145"],
+      "departureRouteIds": ["B3"]
+    },
+    {
+      "id": "church",
+      "schematicId": "church",
+      "name": "Church",
+      "lat": 40.010901,
+      "lon": -75.088651,
+      "lines": ["L1"],
+      "platformIds": ["2464", "32160"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "clifton-aldan",
+      "schematicId": "clifton-aldan",
+      "name": "Clifton-Aldan",
+      "lat": 39.925723,
+      "lon": -75.290161,
+      "lines": ["D2"],
+      "platformIds": ["18636", "30374"],
+      "departureRouteIds": ["D2"]
+    },
+    {
+      "id": "county-line",
+      "schematicId": "county-line",
+      "name": "County Line",
+      "lat": 40.050063,
+      "lon": -75.347341,
+      "lines": ["M1"],
+      "platformIds": ["1931", "32191"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "32523",
+      "schematicId": "darby-tc",
+      "name": "Darby TC",
+      "lat": 39.919015,
+      "lon": -75.263344,
+      "lines": ["T3", "T4"],
+      "platformIds": ["305", "30597", "32523"],
+      "departureRouteIds": ["113", "114", "115", "T3", "T4"]
+    },
+    {
+      "id": "dekalb-st",
+      "schematicId": "dekalb-st",
+      "name": "DeKalb St",
+      "lat": 40.098736,
+      "lon": -75.352018,
+      "lines": ["M1"],
+      "platformIds": ["1935", "32187"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "drexel-hill-junction",
+      "schematicId": "drexel-hill-junction",
+      "name": "Drexel Hill Junction",
+      "lat": 39.947092,
+      "lon": -75.292764,
+      "lines": ["D1", "D2"],
+      "platformIds": ["1940", "1955"],
+      "departureRouteIds": ["D1", "D2"]
+    },
+    {
+      "id": "33035",
+      "schematicId": "drexel-station-at-30th-st",
+      "name": "Drexel Station at 30th St",
+      "lat": 39.954981,
+      "lon": -75.183384,
+      "lines": ["L1", "T1", "T2", "T3", "T4", "T5"],
+      "platformIds": ["20643", "20662", "21532", "32176"],
+      "departureRouteIds": ["L1", "T1", "T2", "T3", "T4", "T5"]
+    },
+    {
+      "id": "drexeline",
+      "schematicId": "drexeline",
+      "name": "Drexeline",
+      "lat": 39.944666,
+      "lon": -75.321757,
+      "lines": ["D1"],
+      "platformIds": ["18605", "18624"],
+      "departureRouteIds": ["D1"]
+    },
+    {
+      "id": "ellsworth-federal",
+      "schematicId": "ellsworth-federal",
+      "name": "Ellsworth-Federal",
+      "lat": 39.936182,
+      "lon": -75.167177,
+      "lines": ["B1"],
+      "platformIds": ["1284", "32138"],
+      "departureRouteIds": ["B1"]
+    },
+    {
+      "id": "elmwood-av-island-av",
+      "schematicId": "elmwood-av-island-av",
+      "name": "Elmwood Av & Island Av",
+      "lat": 39.91356,
+      "lon": -75.242773,
+      "lines": ["T5"],
+      "platformIds": ["20919", "20931", "611"],
+      "departureRouteIds": ["415", "T5"]
+    },
+    {
+      "id": "erie",
+      "schematicId": "erie",
+      "name": "Erie",
+      "lat": 40.009234,
+      "lon": -75.15125,
+      "lines": ["B1"],
+      "platformIds": ["140", "32152"],
+      "departureRouteIds": ["B1", "B2", "B3"]
+    },
+    {
+      "id": "erie-torresdale",
+      "schematicId": "erie-torresdale",
+      "name": "Erie-Torresdale",
+      "lat": 40.005888,
+      "lon": -75.096463,
+      "lines": ["L1"],
+      "platformIds": ["32161", "838"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "fairmount",
+      "schematicId": "fairmount",
+      "name": "Fairmount",
+      "lat": 39.967039,
+      "lon": -75.160461,
+      "lines": ["B1", "B3"],
+      "platformIds": ["1278", "32146"],
+      "departureRouteIds": ["B1", "B3"]
+    },
+    {
+      "id": "20965",
+      "schematicId": "fern-rock-tc",
+      "name": "Fern Rock TC",
+      "lat": 40.04185,
+      "lon": -75.136757,
+      "lines": ["B1"],
+      "platformIds": ["20965"],
+      "departureRouteIds": ["B1", "B2", "B3"]
+    },
+    {
+      "id": "front-girard",
+      "schematicId": "front-girard",
+      "name": "Front-Girard",
+      "lat": 39.968851,
+      "lon": -75.136358,
+      "lines": ["G1", "L1"],
+      "platformIds": ["20978", "32168", "342", "353"],
+      "departureRouteIds": ["5", "G1", "L1"]
+    },
+    {
+      "id": "garrett-hill",
+      "schematicId": "garrett-hill",
+      "name": "Garrett Hill",
+      "lat": 40.027974,
+      "lon": -75.336361,
+      "lines": ["M1"],
+      "platformIds": ["1927", "32195"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "21022",
+      "schematicId": "girard-av-33rd-st",
+      "name": "Girard Av & 33rd St",
+      "lat": 39.975199,
+      "lon": -75.188002,
+      "lines": ["G1"],
+      "platformIds": ["21022"],
+      "departureRouteIds": ["G1"]
+    },
+    {
+      "id": "gulph-mills",
+      "schematicId": "gulph-mills",
+      "name": "Gulph Mills",
+      "lat": 40.070731,
+      "lon": -75.342408,
+      "lines": ["M1"],
+      "platformIds": ["1641", "1895", "30333", "32189"],
+      "departureRouteIds": ["124", "125", "M1"]
+    },
+    {
+      "id": "haverford-south",
+      "schematicId": "haverford-south",
+      "name": "Haverford South",
+      "lat": 40.00983,
+      "lon": -75.315099,
+      "lines": ["M1"],
+      "platformIds": ["1924", "32198"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "hughes-park",
+      "schematicId": "hughes-park",
+      "name": "Hughes Park",
+      "lat": 40.081535,
+      "lon": -75.349079,
+      "lines": ["M1"],
+      "platformIds": ["1934", "32188"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "hunting-park",
+      "schematicId": "hunting-park",
+      "name": "Hunting Park",
+      "lat": 40.016933,
+      "lon": -75.149577,
+      "lines": ["B1"],
+      "platformIds": ["1274", "32153"],
+      "departureRouteIds": ["B1"]
+    },
+    {
+      "id": "huntingdon",
+      "schematicId": "huntingdon",
+      "name": "Huntingdon",
+      "lat": 39.988803,
+      "lon": -75.127274,
+      "lines": ["L1"],
+      "platformIds": ["2462", "32165"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "kensington-allegheny",
+      "schematicId": "kensington-allegheny",
+      "name": "Kensington-Allegheny",
+      "lat": 39.996534,
+      "lon": -75.113499,
+      "lines": ["L1"],
+      "platformIds": ["32163", "60"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "lancaster-av-40th-st",
+      "schematicId": "lancaster-av-40th-st",
+      "name": "Lancaster Av & 40th St",
+      "lat": 39.963151,
+      "lon": -75.20244,
+      "lines": ["T1"],
+      "platformIds": ["20635", "20669"],
+      "departureRouteIds": ["43", "T1"]
+    },
+    {
+      "id": "lancaster-av-girard-av",
+      "schematicId": "lancaster-av-girard-av",
+      "name": "Lancaster Av & Girard Av",
+      "lat": 39.972917,
+      "lon": -75.219064,
+      "lines": ["G1", "T1"],
+      "platformIds": ["21030", "21058", "277"],
+      "departureRouteIds": ["G1", "T1"]
+    },
+    {
+      "id": "lansdowne-av",
+      "schematicId": "lansdowne-av",
+      "name": "Lansdowne Av",
+      "lat": 39.951694,
+      "lon": -75.282422,
+      "lines": ["D1", "D2"],
+      "platformIds": ["1939", "30494"],
+      "departureRouteIds": ["D1", "D2"]
+    },
+    {
+      "id": "lansdowne-av-57th-st",
+      "schematicId": "lansdowne-av-57th-st",
+      "name": "Lansdowne Av & 57th St",
+      "lat": 39.976406,
+      "lon": -75.235403,
+      "lines": ["T1"],
+      "platformIds": ["20618", "20686"],
+      "departureRouteIds": ["T1"]
+    },
+    {
+      "id": "lindbergh-blvd-54th-st",
+      "schematicId": "lindbergh-blvd-54th-st",
+      "name": "Lindbergh Blvd & 54th St",
+      "lat": 39.933588,
+      "lon": -75.215579,
+      "lines": ["T5"],
+      "platformIds": ["20901", "20951"],
+      "departureRouteIds": ["T5"]
+    },
+    {
+      "id": "logan",
+      "schematicId": "logan",
+      "name": "Logan",
+      "lat": 40.030618,
+      "lon": -75.14658,
+      "lines": ["B1"],
+      "platformIds": ["1272", "32155"],
+      "departureRouteIds": ["B1"]
+    },
+    {
+      "id": "lombard-south",
+      "schematicId": "lombard-south",
+      "name": "Lombard-South",
+      "lat": 39.944077,
+      "lon": -75.165471,
+      "lines": ["B1"],
+      "platformIds": ["1283", "32139"],
+      "departureRouteIds": ["B1"]
+    },
+    {
+      "id": "macdade-blvd",
+      "schematicId": "macdade-blvd",
+      "name": "MacDade Blvd",
+      "lat": 39.910255,
+      "lon": -75.280973,
+      "lines": ["D2"],
+      "platformIds": ["2099", "29523"],
+      "departureRouteIds": ["D2"]
+    },
+    {
+      "id": "matsonford",
+      "schematicId": "matsonford",
+      "name": "Matsonford",
+      "lat": 40.058206,
+      "lon": -75.339408,
+      "lines": ["M1"],
+      "platformIds": ["1932", "32190"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "millbourne",
+      "schematicId": "millbourne",
+      "name": "Millbourne",
+      "lat": 39.96432,
+      "lon": -75.252243,
+      "lines": ["L1"],
+      "platformIds": ["2446", "32184"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "32185",
+      "schematicId": "norristown-tc",
+      "name": "Norristown TC",
+      "lat": 40.113566,
+      "lon": -75.344971,
+      "lines": ["M1"],
+      "platformIds": ["1649", "30520", "32185"],
+      "departureRouteIds": ["131", "90", "93", "96", "97", "98", "99", "M1"]
+    },
+    {
+      "id": "north-philadelphia",
+      "schematicId": "north-philadelphia",
+      "name": "North Philadelphia",
+      "lat": 39.993944,
+      "lon": -75.154629,
+      "lines": ["B1"],
+      "platformIds": ["2439", "32150"],
+      "departureRouteIds": ["B1", "B3"]
+    },
+    {
+      "id": "33036",
+      "schematicId": "nrg-station",
+      "name": "NRG Station",
+      "lat": 39.905144,
+      "lon": -75.173232,
+      "lines": ["B1"],
+      "platformIds": ["152", "32134"],
+      "departureRouteIds": ["B1", "B2"]
+    },
+    {
+      "id": "orange-st-media",
+      "schematicId": "orange-st-media",
+      "name": "Orange St/Media",
+      "lat": 39.918629,
+      "lon": -75.393939,
+      "lines": ["D1"],
+      "platformIds": ["1947", "1948"],
+      "departureRouteIds": ["D1"]
+    },
+    {
+      "id": "oregon",
+      "schematicId": "oregon",
+      "name": "Oregon",
+      "lat": 39.916789,
+      "lon": -75.171414,
+      "lines": ["B1"],
+      "platformIds": ["20967", "32135"],
+      "departureRouteIds": ["B1"]
+    },
+    {
+      "id": "parkview",
+      "schematicId": "parkview",
+      "name": "Parkview",
+      "lat": 39.969026,
+      "lon": -75.27478,
+      "lines": ["M1"],
+      "platformIds": ["1917", "32207"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "penfield",
+      "schematicId": "penfield",
+      "name": "Penfield",
+      "lat": 39.980997,
+      "lon": -75.283933,
+      "lines": ["M1"],
+      "platformIds": ["1919", "32203"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "radnor-south",
+      "schematicId": "radnor-south",
+      "name": "Radnor South",
+      "lat": 40.042052,
+      "lon": -75.353558,
+      "lines": ["M1"],
+      "platformIds": ["1930", "32192"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "richmond-st-lehigh-av",
+      "schematicId": "richmond-st-lehigh-av",
+      "name": "Richmond St & Lehigh Av",
+      "lat": 39.976907,
+      "lon": -75.113101,
+      "lines": ["G1"],
+      "platformIds": ["20983", "21108"],
+      "departureRouteIds": ["G1"]
+    },
+    {
+      "id": "341",
+      "schematicId": "richmond-st-westmoreland-st",
+      "name": "Richmond St & Westmoreland St",
+      "lat": 39.984253,
+      "lon": -75.099553,
+      "lines": ["G1"],
+      "platformIds": ["341"],
+      "departureRouteIds": ["53", "60", "G1"]
+    },
+    {
+      "id": "roberts-rd",
+      "schematicId": "roberts-rd",
+      "name": "Roberts Rd",
+      "lat": 40.021401,
+      "lon": -75.330234,
+      "lines": ["M1"],
+      "platformIds": ["1902", "32196"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "20431",
+      "schematicId": "sharon-hill",
+      "name": "Sharon Hill",
+      "lat": 39.906673,
+      "lon": -75.278314,
+      "lines": ["D2"],
+      "platformIds": ["20431"],
+      "departureRouteIds": ["D2"]
+    },
+    {
+      "id": "snyder",
+      "schematicId": "snyder",
+      "name": "Snyder",
+      "lat": 39.92438,
+      "lon": -75.169758,
+      "lines": ["B1"],
+      "platformIds": ["1286", "32136"],
+      "departureRouteIds": ["B1"]
+    },
+    {
+      "id": "somerset",
+      "schematicId": "somerset",
+      "name": "Somerset",
+      "lat": 39.991487,
+      "lon": -75.122548,
+      "lines": ["L1"],
+      "platformIds": ["32164", "797"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "spring-garden-l",
+      "schematicId": "spring-garden-l",
+      "name": "Spring Garden (L)",
+      "lat": 39.960533,
+      "lon": -75.140337,
+      "lines": ["L1"],
+      "platformIds": ["2459", "32169"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "springfield-mall",
+      "schematicId": "springfield-mall",
+      "name": "Springfield Mall",
+      "lat": 39.918278,
+      "lon": -75.348885,
+      "lines": ["D1"],
+      "platformIds": ["1944", "1951"],
+      "departureRouteIds": ["D1"]
+    },
+    {
+      "id": "stadium",
+      "schematicId": "stadium",
+      "name": "Stadium",
+      "lat": 40.032699,
+      "lon": -75.340729,
+      "lines": ["M1"],
+      "platformIds": ["1900", "32194"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "susquehanna-dauphin",
+      "schematicId": "susquehanna-dauphin",
+      "name": "Susquehanna-Dauphin",
+      "lat": 39.987031,
+      "lon": -75.156109,
+      "lines": ["B1"],
+      "platformIds": ["1276", "32149"],
+      "departureRouteIds": ["B1"]
+    },
+    {
+      "id": "tasker-morris",
+      "schematicId": "tasker-morris",
+      "name": "Tasker-Morris",
+      "lat": 39.929813,
+      "lon": -75.16857,
+      "lines": ["B1"],
+      "platformIds": ["1285", "32137"],
+      "departureRouteIds": ["B1"]
+    },
+    {
+      "id": "tioga",
+      "schematicId": "tioga",
+      "name": "Tioga",
+      "lat": 40.000291,
+      "lon": -75.106439,
+      "lines": ["L1"],
+      "platformIds": ["2463", "32162"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "township-line-rd",
+      "schematicId": "township-line-rd",
+      "name": "Township Line Rd",
+      "lat": 39.974818,
+      "lon": -75.281536,
+      "lines": ["M1"],
+      "platformIds": ["1918", "32204"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "villanova-south",
+      "schematicId": "villanova-south",
+      "name": "Villanova South",
+      "lat": 40.034085,
+      "lon": -75.344025,
+      "lines": ["M1"],
+      "platformIds": ["1929", "32193"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "walnut-locust",
+      "schematicId": "walnut-locust",
+      "name": "Walnut-Locust",
+      "lat": 39.948734,
+      "lon": -75.164462,
+      "lines": ["B1"],
+      "platformIds": ["1282", "32140"],
+      "departureRouteIds": ["B1", "B2"]
+    },
+    {
+      "id": "woodland-av-49th-st",
+      "schematicId": "woodland-av-49th-st",
+      "name": "Woodland Av & 49th St",
+      "lat": 39.940767,
+      "lon": -75.212665,
+      "lines": ["T4"],
+      "platformIds": ["297", "302"],
+      "departureRouteIds": ["T4", "T5"]
+    },
+    {
+      "id": "woodland-av-island-av",
+      "schematicId": "woodland-av-island-av",
+      "name": "Woodland Av & Island Av",
+      "lat": 39.917099,
+      "lon": -75.246376,
+      "lines": ["T4"],
+      "platformIds": ["20704", "304"],
+      "departureRouteIds": ["T2", "T4"]
+    },
+    {
+      "id": "wynnewood-rd",
+      "schematicId": "wynnewood-rd",
+      "name": "Wynnewood Rd",
+      "lat": 39.9934,
+      "lon": -75.298182,
+      "lines": ["M1"],
+      "platformIds": ["1921", "32201"],
+      "departureRouteIds": ["M1"]
+    },
+    {
+      "id": "wyoming",
+      "schematicId": "wyoming",
+      "name": "Wyoming",
+      "lat": 40.02456,
+      "lon": -75.147904,
+      "lines": ["B1"],
+      "platformIds": ["1273", "32154"],
+      "departureRouteIds": ["B1"]
+    },
+    {
+      "id": "yeadon",
+      "schematicId": "yeadon",
+      "name": "Yeadon",
+      "lat": 39.924525,
+      "lon": -75.252542,
+      "lines": ["T3"],
+      "platformIds": ["20774", "325"],
+      "departureRouteIds": ["T3"]
+    },
+    {
+      "id": "york-dauphin",
+      "schematicId": "york-dauphin",
+      "name": "York-Dauphin",
+      "lat": 39.985512,
+      "lon": -75.131942,
+      "lines": ["L1"],
+      "platformIds": ["2461", "32166"],
+      "departureRouteIds": ["L1"]
+    },
+    {
+      "id": "31034",
+      "schematicId": "69th-street-tc",
+      "name": "69th Street TC",
+      "lat": 39.962267,
+      "lon": -75.258756,
+      "lines": ["D1", "D2", "L1", "M1"],
+      "platformIds": [
+        "1148",
+        "15497",
+        "2024",
+        "20845",
+        "31790",
+        "32206",
+        "33103",
+        "33105",
+        "33106",
+        "33107",
+        "33108",
+        "33109",
+        "33110",
+        "33111",
+        "33112",
+        "33114",
+        "416"
+      ],
+      "departureRouteIds": [
+        "103",
+        "104",
+        "105",
+        "107",
+        "108",
+        "109",
+        "110",
+        "111",
+        "112",
+        "113",
+        "120",
+        "123",
+        "126",
+        "21",
+        "30",
+        "65",
+        "68",
+        "D1",
+        "D2",
+        "L1",
+        "L1_OWL",
+        "M1"
+      ]
+    },
+    {
+      "id": "31033",
+      "schematicId": "frankford-tc",
+      "name": "Frankford TC",
+      "lat": 40.023303,
+      "lon": -75.077078,
+      "lines": ["L1"],
+      "platformIds": [
+        "111",
+        "20844",
+        "21204",
+        "21211",
+        "21941",
+        "21961",
+        "21962",
+        "21965",
+        "21966",
+        "21967",
+        "21968",
+        "21969",
+        "21970",
+        "21971",
+        "21972",
+        "32158",
+        "340",
+        "388",
+        "61",
+        "867"
+      ],
+      "departureRouteIds": [
+        "14",
+        "19",
+        "20",
+        "24",
+        "25",
+        "26",
+        "3",
+        "426",
+        "445",
+        "447",
+        "5",
+        "50",
+        "58",
+        "66",
+        "67",
+        "72",
+        "73",
+        "8",
+        "82",
+        "84",
+        "88",
+        "BLVDDIR",
+        "L1",
+        "L1_OWL"
+      ]
+    },
+    {
+      "id": "32095",
+      "schematicId": "olney-tc",
+      "name": "Olney TC",
+      "lat": 40.038747,
+      "lon": -75.144114,
+      "lines": ["B1"],
+      "platformIds": [
+        "32156",
+        "32627",
+        "32628",
+        "32629",
+        "32630",
+        "32631",
+        "32636",
+        "33027",
+        "33028",
+        "373",
+        "82"
+      ],
+      "departureRouteIds": ["18", "22", "26", "51", "55", "6", "B1", "B2", "B3"]
+    },
+    {
+      "id": "32370",
+      "schematicId": "race-vine",
+      "name": "Race-Vine",
+      "lat": 39.957039,
+      "lon": -75.162589,
+      "lines": ["B1"],
+      "platformIds": ["1280", "32142"],
+      "departureRouteIds": ["B1", "B2"]
+    },
+    {
+      "id": "frankford-av-delaware-av",
+      "schematicId": "frankford-av-delaware-av",
+      "name": "Frankford Av & Delaware Av",
+      "lat": 39.964812,
+      "lon": -75.134485,
+      "lines": ["G1"],
+      "platformIds": ["24039", "31289", "31347"],
+      "departureRouteIds": ["25", "76", "G1"]
+    }
+  ]
+}

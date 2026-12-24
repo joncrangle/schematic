@@ -665,6 +665,45 @@
     ]
   },
   {
+    "id": "amtrak-cecil-transit-flixbus-us-septa-regional-rail-newark-de",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Newark Amtrak",
+        "feedStopIds": [
+          "NRK"
+        ]
+      },
+      {
+        "agencyId": "cecil-transit",
+        "stationName": "Newark DE Rail Station",
+        "stationId": "newark-de-rail"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Newark (University of Delaware)",
+        "feedStopIds": [
+          "b30651d0-fd2d-453c-9f2a-33b81ae7ca73"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Newark, DE",
+        "stationId": "newark-de"
+      }
+    ],
+    "badgeOffsets": {
+      "cecil-transit": {
+        "dx": -76.6,
+        "dy": 0
+      },
+      "septa-regional-rail": {
+        "dx": -88.15,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "amtrak-centro-via-syracuse",
     "endpoints": [
       {
@@ -3277,23 +3316,6 @@
     }
   },
   {
-    "id": "amtrak-flixbus-us-philadelphia",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Philadelphia",
-        "stationId": "philadelphia"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Philadelphia 30Th St Station",
-        "feedStopIds": [
-          "1d7108be-8d68-4f21-adc9-1a34e9811bdc"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-pittsfieldamtrak",
     "endpoints": [
       {
@@ -3730,6 +3752,97 @@
         ]
       }
     ]
+  },
+  {
+    "id": "amtrak-flixbus-us-septa-regional-rail-wilmington",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Wilmington",
+        "stationId": "wilmington"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Wilmington Bus Station",
+        "feedStopIds": [
+          "1024805c-c3f8-466d-9d9a-41b4e3c8a0c6"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Wilmington, DE",
+        "stationId": "wilmington-de"
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": -78.6,
+        "dy": -28
+      },
+      "septa-regional-rail": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "amtrak-flixbus-us-septa-septa-regional-rail-philadelphia",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Philadelphia",
+        "stationId": "philadelphia"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Philadelphia 30Th St Station",
+        "feedStopIds": [
+          "1d7108be-8d68-4f21-adc9-1a34e9811bdc"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Drexel Station at 30th St",
+        "stationId": "drexel-station-at-30th-st",
+        "feedStopIds": [
+          "1537",
+          "18996",
+          "19025",
+          "20407",
+          "20643",
+          "20662",
+          "21532",
+          "28325",
+          "30576",
+          "30577",
+          "32176",
+          "32637",
+          "33095"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Gray 30th Street",
+        "stationId": "gray-30th-street"
+      }
+    ],
+    "badgeOffsets": {
+      "septa-regional-rail": {
+        "dx": -67,
+        "dy": 56,
+        "layout": "vertical"
+      },
+      "amtrak": {
+        "dx": -79,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "septa": {
+        "dx": 0,
+        "dy": -56,
+        "layout": "vertical"
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-slo-rta-groverbeachamtrak",
@@ -6124,7 +6237,7 @@
     }
   },
   {
-    "id": "amtrak-route-130-connection-trenton",
+    "id": "amtrak-route-130-connection-septa-septa-regional-rail-trenton",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -6137,8 +6250,33 @@
         "agencyId": "route-130-connection",
         "stationName": "Trenton Transit Center",
         "stationId": "trenton-transit-center"
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Trenton Transit Center",
+        "feedStopIds": [
+          "1754",
+          "30402",
+          "30403",
+          "30404"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Trenton TC",
+        "stationId": "trenton-tc"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "route-130-connection": {
+        "dx": 0,
+        "dy": -28
+      },
+      "septa-regional-rail": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-rutgers-nb-somerset-county-new-brunswick",
@@ -6203,6 +6341,230 @@
         "feedStopIds": [
           "Guadalupe Amtrak Station - 40,41"
         ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-septa-coatesvilleamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Coatesville Amtrak",
+        "feedStopIds": [
+          "COT"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Lincoln Hwy & 3rd Av",
+        "feedStopIds": [
+          "32553",
+          "32554",
+          "32555",
+          "32560",
+          "32561"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-septa-septa-regional-rail-ardmoreamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Ardmore Amtrak Station",
+        "feedStopIds": [
+          "ARD"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Lancaster Av & Station Av - FS",
+        "feedStopIds": [
+          "14826",
+          "18874",
+          "18878",
+          "18884",
+          "18888",
+          "18889",
+          "18891",
+          "18892",
+          "19319",
+          "19320",
+          "19321",
+          "19446",
+          "29716",
+          "30684"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Ardmore",
+        "stationId": "ardmore"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-septa-septa-regional-rail-cornwellsheightsamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Cornwells Heights Amtrak",
+        "feedStopIds": [
+          "CWH"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Station Av & Railroad Av - MBFS",
+        "feedStopIds": [
+          "1875",
+          "1884"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Cornwells Heights",
+        "stationId": "cornwells-heights"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-septa-septa-regional-rail-downingtownamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Downingtown Amtrak",
+        "feedStopIds": [
+          "DOW"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Lancaster Av & Stuart Av",
+        "feedStopIds": [
+          "16901",
+          "31219",
+          "31257",
+          "32531",
+          "32587"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Downingtown",
+        "stationId": "downingtown"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-septa-septa-regional-rail-extonamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Exton Amtrak",
+        "feedStopIds": [
+          "EXT"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Pottstown Pk & US 30",
+        "feedStopIds": [
+          "1585",
+          "31217"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Exton",
+        "stationId": "exton"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-septa-septa-regional-rail-northphiladelphiaamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "North Philadelphia Amtrak",
+        "feedStopIds": [
+          "PHN"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "North Philadelphia",
+        "stationId": "north-philadelphia",
+        "feedStopIds": [
+          "17129",
+          "17132",
+          "17133",
+          "17134",
+          "17135",
+          "17287",
+          "17288",
+          "17290",
+          "17291",
+          "20521",
+          "20522",
+          "20523",
+          "20524",
+          "20547",
+          "2439",
+          "32150",
+          "9342",
+          "9343",
+          "9344",
+          "9375"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "North Philadelphia Amtrak",
+        "stationId": "north-philadelphia-amtrak",
+        "feedStopIds": [
+          "90711",
+          "90810"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "septa": {
+        "dx": 76.6,
+        "dy": 0
+      },
+      "septa-regional-rail": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "amtrak-septa-septa-regional-rail-paoliamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Paoli Amtrak Station",
+        "feedStopIds": [
+          "PAO"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Paoli Regional Rail Station",
+        "feedStopIds": [
+          "1874",
+          "19377",
+          "19378",
+          "19390",
+          "19391"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Paoli",
+        "stationId": "paoli"
       }
     ]
   },
@@ -9777,6 +10139,130 @@
       "scrtd": {
         "dx": 0,
         "dy": 28
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-septa-king-of-prussia-gulph",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "King of Prussia Park & Ride (Gulph Rd)",
+        "feedStopIds": [
+          "5b6f1c87-d6fb-448a-a57f-3e7f28b44a63"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "DeKalb Pk & Kings Cir - MBNS",
+        "feedStopIds": [
+          "14969"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-septa-king-of-prussia-road",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "King of Prussia Park & Ride (King of Prussia Rd)",
+        "feedStopIds": [
+          "e4fec99a-a91b-4285-a0aa-e1145a281fdc"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "South Gulph Rd & Bill Smith Blvd - FS",
+        "feedStopIds": [
+          "31598"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-septa-malvern",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Malvern",
+        "feedStopIds": [
+          "4a71452b-9fed-4e98-a84a-9f4d1dcff9c3"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Matthews Rd & Morehall Rd - MBNS",
+        "feedStopIds": [
+          "29187"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-septa-septa-regional-rail-doylestown",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Doylestown SEPTA Station",
+        "feedStopIds": [
+          "a92ad86e-d379-4a9d-8de9-8c1d22d477f7"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Main St & Bridge St",
+        "feedStopIds": [
+          "16750",
+          "16754",
+          "16773",
+          "16775",
+          "16777",
+          "27484"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Doylestown",
+        "stationId": "doylestown"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-septa-septa-regional-rail-philadelphia",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Philadelphia",
+        "stationId": "philadelphia"
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "11th St & Market St - FS",
+        "feedStopIds": [
+          "1184"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Jefferson",
+        "stationId": "jefferson"
+      }
+    ],
+    "badgeOffsets": {
+      "septa-regional-rail": {
+        "dx": 0,
+        "dy": 44
+      },
+      "septa": {
+        "dx": 0,
+        "dy": 56,
+        "layout": "vertical"
+      },
+      "flixbus-us": {
+        "dx": -79,
+        "dy": -48,
+        "layout": "vertical"
       }
     }
   },

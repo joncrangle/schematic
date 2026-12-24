@@ -1,0 +1,380 @@
+{
+  "id": "septa",
+  "name": "SEPTA Bus and Metro",
+  "shortName": "SEPTA",
+  "serviceArea": "Philadelphia, Bucks, Chester, Delaware and Montgomery counties",
+  "brandColor": "#1F4FA3",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 39.87,
+      "maxLat": 40.14,
+      "minLon": -75.28,
+      "maxLon": -74.95
+    },
+    {
+      "minLat": 40.06,
+      "maxLat": 40.34,
+      "minLon": -75.34,
+      "maxLon": -74.77
+    },
+    {
+      "minLat": 39.97,
+      "maxLat": 40.33,
+      "minLon": -75.66,
+      "maxLon": -75.04
+    },
+    {
+      "minLat": 39.93,
+      "maxLat": 40.19,
+      "minLon": -75.7,
+      "maxLon": -75.4
+    },
+    {
+      "minLat": 39.81,
+      "maxLat": 40.06,
+      "minLon": -75.55,
+      "maxLon": -75.23
+    }
+  ],
+  "focus": {
+    "lat": 39.9525,
+    "lon": -75.1652
+  },
+  "cityPresets": [
+    {
+      "name": "15th St/City Hall Station",
+      "lat": 39.952573,
+      "lon": -75.165286
+    },
+    {
+      "name": "Drexel Station at 30th St",
+      "lat": 39.954814,
+      "lon": -75.183276
+    },
+    {
+      "name": "69th Street Transit Center",
+      "lat": 39.962338,
+      "lon": -75.258555
+    },
+    {
+      "name": "Frankford Transit Center",
+      "lat": 40.022929,
+      "lon": -75.077861
+    },
+    {
+      "name": "Olney Transit Center",
+      "lat": 40.039066,
+      "lon": -75.144749
+    }
+  ],
+  "popularSurfaceRoutes": ["L1", "B1", "T1", "T2", "T3", "T4", "T5", "G1", "D1", "D2", "M1", "47"],
+  "modes": ["subway", "streetcar", "bus"],
+  "stationService": [
+    {
+      "routeType": "subway",
+      "livePredictions": false
+    },
+    {
+      "routeType": "streetcar"
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "subway",
+        "routeIds": ["L1", "B1", "B2", "B3", "M1"]
+      },
+      {
+        "routeType": "streetcar",
+        "routeIds": ["T1", "T2", "T3", "T4", "T5", "G1", "D1", "D2"]
+      }
+    ]
+  },
+  "attribution": {
+    "name": "Southeastern Pennsylvania Transportation Authority (SEPTA)",
+    "url": "https://www3.septa.org/developer/",
+    "license": "SEPTA grants a non-exclusive, limited and revocable right to use, reproduce and redistribute its Trip Planning Data. The data is provided as is and as available, without warranty.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "additionalRouteTypes": [1, 11],
+    "feeds": [
+      {
+        "name": "SEPTA Bus and Metro GTFS",
+        "url": "https://www3.septa.org/developer/google_bus.zip",
+        "cacheFileName": "septa-bus-metro-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1A1818",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "trip_updates",
+        "url": "https://www3.septa.org/gtfsrt/septa-pa-us/Trip/rtTripUpdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "vehicle_positions",
+        "url": "https://www3.septa.org/gtfsrt/septa-pa-us/Vehicle/rtVehiclePosition.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://www3.septa.org/gtfsrt/septa-pa-us/Service/rtServiceAlerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120,
+      "networkRouteIds": ["SYS"]
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["L1", "B1", "B2", "B3", "M1", "T1", "T2", "T3", "T4", "T5", "G1", "D1", "D2"],
+    "routeIdNormalization": {
+      "aliases": {
+        "L1 OWL": "L1_OWL",
+        "B1 OWL": "B1_OWL",
+        "T5Bus": "T_BUS"
+      }
+    },
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "On Christmas Day (Dec. 25), Metro and bus operate on a Sunday schedule. Routes that do not have Sunday schedules do not operate.",
+        "url": "https://wwww.septa.org/news/christmas/",
+        "routeIds": [
+          "1",
+          "8",
+          "19",
+          "90",
+          "92",
+          "95",
+          "107",
+          "112",
+          "118",
+          "127",
+          "128",
+          "133",
+          "139",
+          "150",
+          "201",
+          "206",
+          "310",
+          "409",
+          "411",
+          "415",
+          "426",
+          "428",
+          "433",
+          "438",
+          "439",
+          "441",
+          "442",
+          "445",
+          "446",
+          "447",
+          "448",
+          "450",
+          "452",
+          "461",
+          "462",
+          "475",
+          "476",
+          "477",
+          "478",
+          "484",
+          "490",
+          "492",
+          "495",
+          "B2",
+          "B3",
+          "LUCYGO",
+          "LUCYGR"
+        ]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "On New Year’s Day, Regional Rail, Metro and buses operate on a Sunday schedule. Routes that do not have Sunday schedules do not operate.",
+        "url": "https://wwww.septa.org/news/new-year/",
+        "routeIds": [
+          "1",
+          "8",
+          "19",
+          "90",
+          "92",
+          "95",
+          "107",
+          "112",
+          "118",
+          "127",
+          "128",
+          "133",
+          "139",
+          "150",
+          "201",
+          "206",
+          "310",
+          "409",
+          "411",
+          "415",
+          "426",
+          "428",
+          "433",
+          "438",
+          "439",
+          "441",
+          "442",
+          "445",
+          "446",
+          "447",
+          "448",
+          "450",
+          "452",
+          "461",
+          "462",
+          "475",
+          "476",
+          "477",
+          "478",
+          "484",
+          "490",
+          "492",
+          "495",
+          "B2",
+          "B3",
+          "LUCYGO",
+          "LUCYGR"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "priority": 700,
+        "match": {
+          "textIncludes": ["11th st concourse is closed to fast-track"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 650,
+        "match": {
+          "textPatterns": ["^trip cancellation for trip \\S+\\.?"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "(?<!\\bmay cause [^.]{0,80})\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "^(?![\\s\\S]*\\bspecial schedules\\b)[\\s\\S]*\\bno (bus |rail |regional rail |trolley |train |metro |subway )?service\\b",
+            "^(?![\\s\\S]*\\boperate on a sunday schedule\\b)[\\s\\S]*\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+(via|on [\\w ]{1,40} (st|ave|rd|blvd|street|avenue|road)\\b))",
+            "(?<!\\b(entrance|exit|stairway|room|lot|parking)\\b[^.]{0,60})\\bstations?(?: (?:is|are|will be|has been|have been))?(?: (?:currently|temporarily))? clos(ed|ures?)\\b",
+            "\\b(trains|trolleys|buses) (will not|won['’]t|are not|do not) (be )?(stop|stopping|serve|serving)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 210,
+        "match": {
+          "titleIncludes": ["elevator", "escalator"]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "titleIncludes": ["line is now the", "entrance closed", "stairway exit closed"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 110,
+        "match": {
+          "titleIncludes": ["long-term rerouting"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE",
+            "ADDITIONAL_SERVICE",
+            "STOP_MOVED",
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "NO_EFFECT"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

@@ -14,6 +14,10 @@ import kingsportAreaTransitManifestRaw from "./us/tn/kingsport-area-transit/mani
 import kingsportAreaTransitSchematicRaw from "./us/tn/kingsport-area-transit/schematic.json";
 import elPasoEtaManifestRaw from "./us/tx/el-paso-eta/manifest.json";
 import elPasoEtaSchematicRaw from "./us/tx/el-paso-eta/schematic.json";
+import septaManifestRaw from "./us/pa/septa/manifest.json";
+import septaSchematicRaw from "./us/pa/septa/schematic.json";
+import septaRegionalRailManifestRaw from "./us/pa/septa-regional-rail/manifest.json";
+import septaRegionalRailSchematicRaw from "./us/pa/septa-regional-rail/schematic.json";
 import pittsburghRegionalTransitManifestRaw from "./us/pa/pittsburgh-regional-transit/manifest.json";
 import pittsburghRegionalTransitSchematicRaw from "./us/pa/pittsburgh-regional-transit/schematic.json";
 import metroStlManifestRaw from "./us/mo/metro-stl/manifest.json";
@@ -1245,6 +1249,8 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(redRoseTransitManifestRaw, redRoseTransitSchematicRaw),
   lazyDefinition(metroStlManifestRaw, metroStlSchematicRaw),
   lazyDefinition(pittsburghRegionalTransitManifestRaw, pittsburghRegionalTransitSchematicRaw),
+  lazyDefinition(septaManifestRaw, septaSchematicRaw),
+  lazyDefinition(septaRegionalRailManifestRaw, septaRegionalRailSchematicRaw),
   lazyDefinition(tarcManifestRaw, tarcSchematicRaw),
   lazyDefinition(lextranManifestRaw, lextranSchematicRaw),
   lazyDefinition(grtcManifestRaw, grtcSchematicRaw),

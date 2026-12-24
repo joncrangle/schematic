@@ -1,0 +1,489 @@
+{
+  "id": "septa-regional-rail",
+  "name": "SEPTA Regional Rail",
+  "shortName": "SEPTA Rail",
+  "serviceArea": "Philadelphia region, Trenton and Wilmington",
+  "brandColor": "#1F4FA3",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 39.87,
+      "maxLat": 40.14,
+      "minLon": -75.28,
+      "maxLon": -74.95
+    },
+    {
+      "minLat": 40.06,
+      "maxLat": 40.34,
+      "minLon": -75.34,
+      "maxLon": -74.74
+    },
+    {
+      "minLat": 39.97,
+      "maxLat": 40.33,
+      "minLon": -75.66,
+      "maxLon": -75.04
+    },
+    {
+      "minLat": 39.93,
+      "maxLat": 40.05,
+      "minLon": -75.84,
+      "maxLon": -75.4
+    },
+    {
+      "minLat": 39.81,
+      "maxLat": 40.06,
+      "minLon": -75.55,
+      "maxLon": -75.23
+    },
+    {
+      "minLat": 39.66,
+      "maxLat": 39.82,
+      "minLon": -75.77,
+      "maxLon": -75.43
+    }
+  ],
+  "focus": {
+    "lat": 39.9539,
+    "lon": -75.1677
+  },
+  "cityPresets": [
+    {
+      "name": "Gray 30th Street Station",
+      "lat": 39.95667,
+      "lon": -75.18166
+    },
+    {
+      "name": "Suburban Station",
+      "lat": 39.95389,
+      "lon": -75.16778
+    },
+    {
+      "name": "Jefferson Station",
+      "lat": 39.9525,
+      "lon": -75.15806
+    },
+    {
+      "name": "Trenton Transit Center",
+      "lat": 40.21851,
+      "lon": -74.75393
+    },
+    {
+      "name": "Wilmington Station",
+      "lat": 39.73726,
+      "lon": -75.55109
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "PAO",
+    "LAN",
+    "AIR",
+    "TRE",
+    "WIL",
+    "MED",
+    "WAR",
+    "WTR",
+    "NOR",
+    "FOX",
+    "CHE",
+    "CHW"
+  ],
+  "modes": ["rail"],
+  "stationService": {
+    "routeType": "rail"
+  },
+  "attribution": {
+    "name": "Southeastern Pennsylvania Transportation Authority (SEPTA)",
+    "url": "https://www3.septa.org/developer/",
+    "license": "SEPTA grants a non-exclusive, limited and revocable right to use, reproduce and redistribute its Trip Planning Data. The data is provided as is and as available, without warranty.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "SEPTA Regional Rail GTFS",
+        "url": "https://www3.septa.org/developer/google_rail.zip",
+        "cacheFileName": "septa-regional-rail-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#4F758B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "station_departures",
+        "url": "https://www3.septa.org/api/Arrivals/index.php?station={stopId}&results=20",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "requestStopNames": {
+          "90004": "Gray 30th Street",
+          "90314": "49th St",
+          "90539": "9th St",
+          "90404": "Airport Terminal A",
+          "90313": "Angora",
+          "90403": "Airport Terminal B",
+          "90402": "Airport Terminal C-D",
+          "90401": "Airport Terminal E-F",
+          "90218": "Allegheny",
+          "90804": "Allen Lane",
+          "90526": "Ambler",
+          "90412": "Ardsley",
+          "90518": "Ardmore",
+          "90002": "Bala",
+          "90508": "Berwyn",
+          "90516": "Bryn Mawr",
+          "90710": "Bridesburg",
+          "90703": "Bristol",
+          "90318": "Bethayres",
+          "90805": "Carpenter",
+          "90720": "Chestnut Hill East",
+          "90309": "Clifton-Aldan",
+          "90535": "Chalfont",
+          "90202": "Churchman's Crossing",
+          "90808": "Chelten Avenue",
+          "90813": "Cheltenham",
+          "90207": "Chester TC",
+          "90204": "Claymont",
+          "90533": "Colmar",
+          "90225": "Conshohocken",
+          "90706": "Cornwells Heights",
+          "90209": "Crum Lynne",
+          "90704": "Croydon",
+          "90414": "Crestmont",
+          "90216": "Curtis Park",
+          "90801": "Chestnut Hill West",
+          "90001": "Cynwyd",
+          "90507": "Daylesford",
+          "90217": "Darby",
+          "90509": "Devon",
+          "90537": "Delaware Valley College",
+          "90502": "Downingtown",
+          "90538": "Doylestown",
+          "90705": "Eddington",
+          "90208": "Eddystone",
+          "90219": "East Falls",
+          "90301": "Elwyn",
+          "90409": "Elkins Park",
+          "90006": "Jefferson Station",
+          "90405": "Eastwick",
+          "90504": "Exton",
+          "90815": "Fox Chase",
+          "90312": "Fernwood-Yeadon",
+          "90214": "Folcroft",
+          "90320": "Forest Hills",
+          "90407": "Fern Rock TC",
+          "90532": "Fortuna",
+          "90525": "Fort Washington",
+          "90713": "Germantown",
+          "90310": "Gladstone",
+          "90213": "Glenolden",
+          "90719": "Gravers",
+          "90411": "Glenside",
+          "90528": "Gwynedd Valley",
+          "90416": "Hatboro",
+          "90517": "Haverford",
+          "90206": "Highland Ave",
+          "90802": "Highland",
+          "90708": "Holmesburg Jct",
+          "90222": "Ivy Ridge",
+          "90410": "Jenkintown-Wyncote",
+          "90531": "Lansdale",
+          "90324": "Langhorne",
+          "90812": "Lawndale",
+          "90534": "Link Belt",
+          "90311": "Lansdowne",
+          "90702": "Levittown",
+          "90505": "Malvern",
+          "90221": "Manayunk",
+          "90317": "Meadowbrook",
+          "90302": "Media",
+          "90521": "Merion",
+          "90205": "Marcus Hook",
+          "90223": "Miquon",
+          "90408": "Melrose Park",
+          "90227": "Main St",
+          "90306": "Morton",
+          "90303": "Moylan-Rose Valley",
+          "90717": "Mount Airy",
+          "90008": "North Broad",
+          "90201": "Newark",
+          "90315": "Noble",
+          "90523": "North Hills",
+          "90212": "Norwood",
+          "90711": "North Philadelphia Amtrak",
+          "90810": "North Philadelphia Amtrak",
+          "90520": "Narberth",
+          "90323": "Neshaminy Falls",
+          "90228": "Norristown Elm Street",
+          "90226": "Norristown TC",
+          "90536": "New Britain",
+          "90529": "North Wales",
+          "90811": "Olney",
+          "90524": "Oreland",
+          "90522": "Overbrook",
+          "90506": "Paoli",
+          "90530": "Pennbrook",
+          "90319": "Philmont",
+          "90527": "Penllyn",
+          "90308": "Primos",
+          "90211": "Prospect Park",
+          "90809": "Queen Lane",
+          "90513": "Radnor",
+          "90210": "Ridley Park",
+          "90515": "Rosemont",
+          "90413": "Roslyn",
+          "90316": "Rydal",
+          "90814": "Ryers",
+          "90307": "Secane",
+          "90716": "Sedgwick",
+          "90215": "Sharon Hill",
+          "90321": "Somerton",
+          "90224": "Spring Mill",
+          "90005": "Suburban Station",
+          "90512": "St. Davids",
+          "90510": "Strafford",
+          "90803": "St. Martins",
+          "90715": "Stenton",
+          "90305": "Swarthmore",
+          "90709": "Tacony",
+          "90501": "Thorndale",
+          "90707": "Torresdale",
+          "90701": "Trenton",
+          "90322": "Trevose",
+          "90007": "Temple University",
+          "90807": "Tulpehocken",
+          "90406": "Penn Medicine Station",
+          "90806": "Upsal",
+          "90514": "Villanova",
+          "90714": "Washington Lane",
+          "90304": "Wallingford",
+          "90300": "Wawa",
+          "90511": "Wayne",
+          "90325": "Woodbourne",
+          "90203": "Wilmington",
+          "90503": "Whitford",
+          "90712": "Wister",
+          "90009": "Wayne Junction",
+          "90415": "Willow Grove",
+          "90417": "Warminster",
+          "90220": "Wissahickon",
+          "90327": "West Trenton",
+          "90718": "Wyndmoor",
+          "90003": "Wynnefield Avenue",
+          "90519": "Wynnewood",
+          "90326": "Yardley"
+        },
+        "responseMapping": {
+          "keyedGroups": true,
+          "routesPath": "$",
+          "departuresField": "$",
+          "routeIdField": "line",
+          "routeFallbackFields": ["destination", "origin"],
+          "routeAliases": {
+            "Media/Wawa": "MED",
+            "Lansdale/Doylestown": "LAN",
+            "Airport": "AIR",
+            "Paoli/Thorndale": "PAO",
+            "Warminster": "WAR",
+            "Wilmington/Newark": "WIL",
+            "Manayunk/Norristown": "NOR",
+            "West Trenton": "WTR",
+            "Trenton": "TRE",
+            "Chestnut Hill East": "CHE",
+            "Fox Chase": "FOX",
+            "Chestnut Hill West": "CHW",
+            "Cynwyd": "CYN",
+            "Doylestown": "LAN",
+            "Lansdale": "LAN",
+            "Wawa": "MED",
+            "Media": "MED",
+            "Malvern": "PAO",
+            "Thorndale": "PAO",
+            "Paoli": "PAO",
+            "Wayne": "PAO",
+            "Chestnut H East": "CHE",
+            "Chestnut H West": "CHW",
+            "Norristown": "NOR",
+            "Norristown TC": "NOR",
+            "Miquon": "NOR",
+            "Newark": "WIL",
+            "Marcus Hook": "WIL",
+            "Wilmington": "WIL",
+            "Glenside": "WAR"
+          },
+          "directionField": "direction",
+          "directionAliases": {
+            "N": 0,
+            "S": 1
+          },
+          "headsignField": "destination",
+          "tripIdField": "train_id",
+          "timeField": "depart_time",
+          "scheduledTimeField": "sched_time",
+          "timeZone": "America/New_York",
+          "delayStatus": {
+            "field": "status",
+            "cancelledMinutes": 999
+          },
+          "realtimeMarkerField": "next_station"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://www3.septa.org/gtfsrt/septarail-pa-us/Service/rtServiceAlerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "AIR",
+      "CHE",
+      "CHW",
+      "CYN",
+      "FOX",
+      "LAN",
+      "MED",
+      "NOR",
+      "PAO",
+      "TRE",
+      "WAR",
+      "WIL",
+      "WTR"
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There is no service on the Cynwyd Line.",
+        "url": "https://wwww.septa.org/news/christmas/",
+        "routeIds": ["CYN"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Cynwyd Line does not operate on Regional Rail major holidays.",
+        "url": "https://wwww.septa.org/holidays/",
+        "routeIds": ["CYN"]
+      }
+    ],
+    "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "textPatterns": ["^trip cancellation for trip \\S+\\.?"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "(?<!\\bmay cause [^.]{0,80})\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "^(?![\\s\\S]*\\bspecial schedules\\b)[\\s\\S]*\\bno (bus |rail |regional rail |trolley |train |metro |subway )?service\\b",
+            "^(?![\\s\\S]*\\boperate on a sunday schedule\\b)[\\s\\S]*\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+(via|on [\\w ]{1,40} (st|ave|rd|blvd|street|avenue|road)\\b))",
+            "(?<!\\b(entrance|exit|stairway|room|lot|parking)\\b[^.]{0,60})\\bstations?(?: (?:is|are|will be|has been|have been))?(?: (?:currently|temporarily))? clos(ed|ures?)\\b",
+            "\\b(trains|trolleys|buses) (will not|won['’]t|are not|do not) (be )?(stop|stopping|serve|serving)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 210,
+        "match": {
+          "titleIncludes": ["elevator", "escalator"]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "titleIncludes": [
+            "fare product sales",
+            "waiting room closed",
+            "no parking",
+            "parking spots",
+            "parking lot"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 110,
+        "match": {
+          "titleIncludes": ["long-term rerouting"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE",
+            "ADDITIONAL_SERVICE",
+            "STOP_MOVED",
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "NO_EFFECT"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
