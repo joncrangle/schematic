@@ -6,6 +6,7 @@ import {
   classifySurfaceAlert,
   parseDirectionalScope,
   sortSurfaceAlerts,
+  surfaceAlertLabel,
   toggleAlertId,
   type SurfaceAlertSeverityKind,
 } from "~/domain/surface/surfaceAlerts";
@@ -209,6 +210,14 @@ export function RouteDisruptionPill(props: RouteDisruptionPillProps) {
   const tone = createMemo(() =>
     presentation() ? surfaceAlertTone(presentation()!.severity) : null,
   );
+  const label = createMemo(() => {
+    const alert = mostCritical();
+    if (!alert) return "";
+    const name = surfaceAlertLabel(alert);
+    return name === "Detour" || name === "Delay"
+      ? t("{{label}} Advisory", { label: t(name) })
+      : t(name);
+  });
   const overflowCount = () => Math.max(0, sortedAlerts().length - 1);
   const panelId = () => props.panelId ?? "route-disruption-alerts-panel";
 
@@ -235,11 +244,7 @@ export function RouteDisruptionPill(props: RouteDisruptionPillProps) {
         >
           <span class={cn("h-1.5 w-1.5 rounded-full", tone()?.dotBg)} aria-hidden="true" />
           <span aria-hidden="true">⚠️</span>
-          <span>
-            {t("{{label}} Advisory", {
-              label: t(presentation()?.label === "Detour" ? "Detour" : "Delay"),
-            })}
-          </span>
+          <span>{label()}</span>
           <Show when={overflowCount() > 0}>
             <span class="text-muted-foreground">{plural("More alerts", overflowCount())}</span>
           </Show>
