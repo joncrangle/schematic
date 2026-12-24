@@ -36,6 +36,8 @@ export interface NoticeBlocks {
   readonly title?: string;
   readonly body?: string;
   readonly emptyTexts?: readonly string[];
+  /** An element the page always has, for a site that removes the block when there is no notice. */
+  readonly pageMarker?: string;
   readonly routes?: string;
   readonly titleRoutes?: true;
   /** Times a notice from its own `Start Date:` and `End Date:` lines, and nothing else. */
@@ -657,7 +659,12 @@ export function decodeNoticeBlocks(
       updatedAt: posted ?? now,
     });
   }
-  if (!alerts.size && !isListed && !find(document, saysEmpty).length)
+  // A block that is there but can't be read is never a quiet page.
+  const isWithoutBlock =
+    blocks.pageMarker !== undefined &&
+    !find(page, matcher(blocks.block)).length &&
+    find(page, matcher(blocks.pageMarker)).length > 0;
+  if (!alerts.size && !isListed && !isWithoutBlock && !find(document, saysEmpty).length)
     throw new Error("No notice blocks; recovery is unconfirmed");
   return {
     header: { version: CATEGORY, timestamp: now },

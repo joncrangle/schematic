@@ -1114,6 +1114,11 @@ as in `.description > ul > li`, go deeper.
 - **`emptyTexts`** lists whole texts that say there is no notice, such as
   `["There are no current alerts at this time."]`. A block saying only that is not listed,
   and a page with no other notice reads as partial with none instead of failing.
+- **`pageMarker`** selects an element the page always has, such as its header template, for a
+  site that removes the block when there is no notice. A page with the marker and no block
+  reads as partial with none. A page without the marker, or whose block can't be read, still
+  fails. A renamed block reads the same as a removed one, so declare it only for a block that
+  comes and goes.
 - **`routes`** holds published route labels, one per link when it has links. The whole
   label, or its part before a colon, must be a name in `routeNames`. One unknown label
   makes the notice systemwide. A link with no text, picture or accessible name is skipped,
