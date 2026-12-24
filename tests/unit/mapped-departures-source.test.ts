@@ -356,3 +356,62 @@ it("reads a board asked for by name that lists through trains under the line the
   const { arrivals: beside } = await read("s9");
   expect(beside.map(({ tripId }) => tripId)).toEqual(["elsewhere", "beside", "unnamed"]);
 });
+
+it("reads a batch by its status code, and marks trips that end here as arrivals", async () => {
+  const row = (stop: string, sign: string, at: string, over = {}) => {
+    const board = { station: "Hub", platform: `Service toward ${sign}`, scheduled: "0" };
+    return { line: "A1", stop, sign, at: `2026-10-28T${at}`, direction: "5", ...board, ...over };
+  };
+  const rows = [
+    row("s1", "East Hub", "16:05:00"),
+    row("s1", "East Hub", "16:15:00", { scheduled: "1" }),
+    row("s1", "Hub", "16:07:00"),
+    row("s1", "Hub Park", "16:09:00", { platform: "Hub (Arrival)" }),
+  ];
+  const read = async (body: unknown) => {
+    const source = createGenericGtfsRealtimeSource({
+      agencyId: "sample",
+      now: () => now,
+      fetch: vi.fn(async () => Response.json(body)),
+      feeds: [
+        {
+          kind: "station_departures",
+          format: "json",
+          url: "https://board.test/calls?ids={stopId}",
+          stopBatch: {
+            maxStops: 4,
+            stopField: "stop",
+            completeWhen: { path: "board.code", value: "0" },
+          },
+          responseMapping: {
+            routesPath: "board.calls",
+            departuresField: "$",
+            routeIdField: "line",
+            headsignField: "sign",
+            timeField: "at",
+            timeZone: "America/Chicago",
+            directionField: "direction",
+            directionAliases: { "1": 0, "5": 1 },
+            realtimeMarkerField: "scheduled",
+            untrackedPattern: "^(1)$",
+            terminalField: "platform",
+            terminalPattern: "(Arrival)\\)$",
+            terminalStationField: "station",
+          },
+        },
+      ],
+    });
+    return Effect.runPromise(source.fetchRealtime(topology, { stopIds: new Set(["s1", "s2"]) }));
+  };
+  const { arrivals, partial } = await read({ board: { code: "0", calls: rows } });
+  expect(partial).toBe(false);
+  expect(arrivals.map((call) => [call.headsign, call.isRealtime, call.isTerminalCall])).toEqual([
+    ["East Hub", true, undefined],
+    ["East Hub", false, undefined],
+    ["Hub", true, true],
+    ["Hub Park", true, true],
+  ]);
+  // A quiet board leaves its list out; a refusal does too, and only the code tells them apart.
+  expect(await read({ board: { code: "0" } })).toMatchObject({ arrivals: [], partial: false });
+  await expect(read({ board: { code: "102" } })).rejects.toThrow();
+});

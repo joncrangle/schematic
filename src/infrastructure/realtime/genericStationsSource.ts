@@ -1185,10 +1185,16 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const requestedPlatformIds = (
     feed: Extract<RealtimeFeedConfig, { kind: "station_departures" }>,
     station: SchematicStationIndexEntry,
-  ): readonly string[] =>
-    feed.departurePlatformIds
+  ): readonly string[] => {
+    const wanted = feed.departurePlatformIds
       ? station.platformIds.filter((id) => feed.departurePlatformIds!.includes(id))
       : station.platformIds;
+    if (!feed.requestStopIdPattern) return wanted;
+    // A rail feed has no ID for the bus bays of a shared station.
+    const pattern = new RegExp(feed.requestStopIdPattern, "u");
+    const known = wanted.filter((id) => pattern.test(id));
+    return known.length > 0 ? known : wanted;
+  };
 
   const feedsForStation = (
     station: SchematicStationIndexEntry,
