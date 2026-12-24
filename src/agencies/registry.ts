@@ -19,13 +19,18 @@ export type { InterchangeHub, InterchangeEndpoint } from "~/domain/map/Interchan
 
 interface RegistryEntry {
   readonly id: string;
+  readonly status: string;
   readonly provider: () => AgencyProvider;
 }
 
-function registryEntry(id: string, build: () => AgencyProvider): RegistryEntry {
+function registryEntry(
+  { id, status }: Pick<AgencyProvider["manifest"], "id"> & { readonly status: string },
+  build: () => AgencyProvider,
+): RegistryEntry {
   let provider: AgencyProvider | undefined;
   return {
     id,
+    status,
     provider: () => {
       if (provider) return provider;
       const built = build();
@@ -55,9 +60,14 @@ function registeredEntries(): readonly RegistryEntry[] {
   if (entries) return entries;
   const claims: Readonly<Record<string, RouteIdClaims>> = routeIds.agencies;
   baselineEntries ??= agencyCatalog.map((definition) => {
-    const id = definition.id ?? definition.manifest.id;
-    return registryEntry(id, () =>
-      createAgencyProvider({ ...definition, routeIdClaims: claims[id] }),
+    const id = definition.header?.id ?? definition.manifest.id;
+    const status = definition.header?.status ?? definition.manifest.status;
+    return registryEntry({ id, status }, () =>
+      createAgencyProvider({
+        manifest: definition.manifest,
+        schematic: definition.schematic,
+        routeIdClaims: claims[id],
+      }),
     );
   });
   return setEntries(baselineEntries);
@@ -67,7 +77,7 @@ export function dangerouslyRegisterProvider(provider: AgencyProvider): void {
   validateProvider(provider);
   const registered = registeredEntries();
   if (!entriesById.has(provider.manifest.id)) {
-    setEntries([...registered, registryEntry(provider.manifest.id, () => provider)]);
+    setEntries([...registered, registryEntry(provider.manifest, () => provider)]);
   }
 }
 
@@ -152,8 +162,7 @@ export function getActiveAgency(point?: { lat: number; lon: number }): AgencyPro
     return id ? getAgencyById(id) : undefined;
   }
   const registered = registeredEntries();
-  const active =
-    registered.find((entry) => entry.provider().manifest.status === "active") ?? registered[0];
+  const active = registered.find(({ status }) => status === "active") ?? registered[0];
   if (!active) throw new Error("No agency providers registered");
   return active.provider();
 }

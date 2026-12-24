@@ -34,8 +34,10 @@ CPU passes one second, and `bun run check:worker-startup` fails above half of
 that. Decoding catalogs, building large tables, and compiling pattern sets
 belong behind a memoized first-use initializer, not at module scope.
 
-The agency registry follows this rule, so a malformed agency fails at the first
-registry read in an isolate, not at import. `deploy:check` (which `bun run deploy`
+The agency registry follows this rule and builds each agency on its first read,
+so a malformed agency fails when a request first asks for it, not at import.
+Request and cron paths look agencies up by id; `allProviders()` builds every
+agency and costs a new isolate most of a second. `deploy:check` (which `bun run deploy`
 runs) and CI's `agency:check` read every agency, and they must run before any
 deploy. Bare `wrangler deploy`, dashboard builds, and Docker images skip them.
 
