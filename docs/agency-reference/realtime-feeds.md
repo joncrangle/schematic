@@ -614,8 +614,10 @@ static trip on the same route and stop position.
   configuration, no valid GPS). A row the board prints as `--` is skipped.
 - A bus still listed with a time under one poll interval away, or just past, is
   shown as due in one interval, so a dwelling bus doesn't drop off the card.
-- Out-of-service, outdated, more than three-minute-old, or malformed rows are
-  dropped and mark the read partial.
+- Out-of-service, outdated, and more than three-minute-old rows are a bus that
+  stopped reporting. They are dropped and leave the read complete, so no earlier
+  estimate is kept beside the current rows.
+- Malformed rows are dropped and mark the read partial.
 - A request that fails, returns something other than the board document (a
   challenge page, say) or holds no legible row for the asked stops is no read.
   If no request succeeds the source fails, so cards keep their last departures
@@ -1411,8 +1413,9 @@ across those patterns; a pattern-specific board may contain only an old
 schedule fallback. Returned predictions are deduplicated after decoding.
 
 The adapter excludes GPS-error, outdated and out-of-service estimates, checks
-observation age, and marks an unusable nonempty board stale. An invocation
-budget bounds per-stop reads. The network vehicle board is polled separately
+observation age, and marks an unusable nonempty board stale. A row from a bus
+that stopped reporting is left out without marking the read, unless no stop read
+has a current row. An invocation budget bounds per-stop reads. The network vehicle board is polled separately
 and collapses duplicate physical buses.
 
 For an operator without static GTFS, declare `passio: { userId, timeZone }` on
