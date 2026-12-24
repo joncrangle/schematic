@@ -90,6 +90,7 @@ function publish(
     failing?: string;
     extraEnv?: NodeJS.ProcessEnv;
     liveMarker?: string;
+    etags?: Readonly<Record<string, string>>;
   } = {},
 ) {
   const parent = git(checkout, "rev-parse", "HEAD");
@@ -102,7 +103,9 @@ function publish(
       status: line === options.failing ? 1 : 0,
       stdout: line.includes("deployments list")
         ? (options.live?.(parent) ?? deployments(parent))
-        : "",
+        : line.includes("versions view")
+          ? JSON.stringify({ resources: { script: { etag: options.etags?.[command[4]!] } } })
+          : "",
     };
   };
   const record = (message: string) => void messages.push(message);
@@ -129,7 +132,7 @@ const deployments = (message: string, versions = 1) =>
       annotations: { "workers/message": message },
     },
   ]);
-const regenerate = () => write(checkout, CATALOG, '{"new":true}\n');
+const regenerate = (value = true) => write(checkout, CATALOG, `{"new":${value}}\n`);
 
 it("ships the assets to both mains and deploys on top of the live commit", () => {
   regenerate();
@@ -149,6 +152,33 @@ it("ships the assets to both mains and deploys on top of the live commit", () =>
     expect(seen.CLOUDFLARE_API_TOKEN, line).toBe(cloudflare ? "cf" : undefined);
     expect([seen.GIT_SSH_COMMAND, seen.GITHUB_TOKEN], line).toEqual([undefined, undefined]);
   }
+});
+
+it("looks past a secret change only while the live script is the deployed one", () => {
+  const live = (trigger: string) => (parent: string) =>
+    JSON.stringify([
+      {
+        created_on: "2026-01-01T00:00:00Z",
+        versions: [{ version_id: "deployed" }],
+        annotations: { "workers/message": parent, "workers/triggered_by": "deployment" },
+      },
+      {
+        created_on: "2026-02-01T00:00:00Z",
+        versions: [{ version_id: "live" }],
+        annotations: { "workers/triggered_by": trigger },
+      },
+    ]);
+  const etags = (deployed: string) => ({ live: "same", deployed });
+
+  regenerate();
+  expect(publish({ live: live("secret"), etags: etags("same") })).toMatchObject({
+    status: 0,
+    deployed: true,
+  });
+  regenerate(false);
+  expect(publish({ live: live("secret"), etags: etags("other") }).deployed).toBe(false);
+  regenerate();
+  expect(publish({ live: live("rollback"), etags: etags("same") }).deployed).toBe(false);
 });
 
 it("pushes without deploying, and fails, when the live deployment records another commit", () => {

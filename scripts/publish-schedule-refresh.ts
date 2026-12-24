@@ -116,18 +116,49 @@ export function missingWorkerSettings(deploy: string, sample: string): string[] 
   return settings(sample).filter((setting) => !present.has(setting));
 }
 
-/** The message on the live deployment, unless traffic is split or the list is unreadable. */
-export function liveDeploymentMessage(json: string): string | undefined {
+export interface LiveDeployment {
+  /** Commit the newest `bun run deploy` recorded. */
+  readonly message: string;
+  /** The version serving traffic, when secret changes followed that deploy, and the deployed one. */
+  readonly secretChange?: { readonly live: string; readonly deployed: string };
+}
+
+/**
+ * The live deployment and its message, unless traffic is split or the list is unreadable.
+ * Changing a secret deploys a new version with no message, so those are looked past; any
+ * other deployment without one is unknown code.
+ */
+export function liveDeployment(json: string): LiveDeployment | undefined {
   try {
     const deployments = JSON.parse(json) as {
       created_on: string;
-      versions: unknown[];
+      versions: { version_id: string }[];
       annotations?: Record<string, string>;
     }[];
-    const [latest] = [...deployments].sort(
+    const newestFirst = [...deployments].sort(
       (a, b) => Date.parse(b.created_on) - Date.parse(a.created_on),
     );
-    return latest?.versions.length === 1 ? latest.annotations?.["workers/message"] : undefined;
+    for (const { versions, annotations } of newestFirst) {
+      if (versions.length !== 1) return undefined;
+      const message = annotations?.["workers/message"];
+      const live = newestFirst[0]!.versions[0]!.version_id;
+      const deployed = versions[0]!.version_id;
+      if (message)
+        return { message, ...(live === deployed ? {} : { secretChange: { live, deployed } }) };
+      if (annotations?.["workers/triggered_by"] !== "secret") return undefined;
+    }
+  } catch {
+    // Reported by the caller as no readable commit.
+  }
+  return undefined;
+}
+
+/** The fingerprint of a version's script, which a secret change leaves as it was. */
+export function versionScriptEtag(json: string): string | undefined {
+  try {
+    const etag = (JSON.parse(json) as { resources?: { script?: { etag?: unknown } } }).resources
+      ?.script?.etag;
+    return typeof etag === "string" && etag ? etag : undefined;
   } catch {
     return undefined;
   }
@@ -188,7 +219,22 @@ export function publishScheduleRefresh(options: PublishOptions): number {
       env: cloudflare,
       capture: true,
     });
-    return list.status === 0 ? liveDeploymentMessage(list.stdout) : undefined;
+    const live = list.status === 0 ? liveDeployment(list.stdout) : undefined;
+    if (!live?.secretChange) return live?.message;
+    const [current, deployed] = [live.secretChange.live, live.secretChange.deployed].map((id) => {
+      const view = run(["bunx", "wrangler", "versions", "view", id, "--json"], {
+        cwd: root,
+        env: cloudflare,
+        capture: true,
+      });
+      return view.status === 0 ? versionScriptEtag(view.stdout) : undefined;
+    });
+    if (!current || current !== deployed) {
+      log.error("A secret changed after the last deploy, and the live code can't be confirmed.");
+      return undefined;
+    }
+    log.log(`A secret changed after ${live.message} was deployed; the live code is the same.`);
+    return live.message;
   };
   /** Subjects of the commits production lacks; the checkout is shallow, so it deepens first. */
   const undeployedSubjects = (live: string, head: string) => {

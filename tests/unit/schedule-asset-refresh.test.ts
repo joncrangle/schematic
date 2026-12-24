@@ -269,6 +269,21 @@ describe("station data", () => {
     );
   });
 
+  it("records nothing about a republished feed a morning run cannot read or reach", async () => {
+    await refresh(both("20270630"));
+    const recorded = { feedFailed: vi.fn(() => 21), notReached: vi.fn(), feedRead: vi.fn() };
+    const station = { ...applied, ...recorded, due: () => "republished" as const };
+
+    for (const options of [{}, { deadline: 0 }]) {
+      const result = await refresh({ identified: feed("20270630") }, station, {
+        stationDataOnly: true,
+        ...options,
+      });
+      expect(refreshExitCode(result)).toBe(0);
+    }
+    for (const record of Object.values(recorded)) expect(record).not.toHaveBeenCalled();
+  });
+
   it("fails when a run past its deadline did not reach a due feed", async () => {
     const end = "20270630";
     const due = (id: string) => id === "timetabled" && ("pending" as const);
