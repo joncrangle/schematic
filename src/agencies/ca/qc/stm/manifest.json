@@ -435,7 +435,8 @@
     "region": "qc"
   },
   "stationService": {
-    "routeType": "bus"
+    "routeType": "subway",
+    "livePredictions": false
   },
   "cityPresets": [
     {
