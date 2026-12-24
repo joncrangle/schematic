@@ -6,6 +6,8 @@ import { upstreamFetch } from "~/infrastructure/http/upstreamFetch";
 import { getFeedSecret } from "~/infrastructure/env/ServerEnv";
 import { getDevRequestOrigin } from "./devRequestOrigin";
 import { getAlertIdentityLookups } from "./AlertIdentityServer";
+import { createSharedStationReads } from "./sharedStationReads";
+import { lazyAgencySurfaceStore } from "./surface/agencyStore";
 
 /** Owns server defaults for every capability, including snapshots requested by Nearby. */
 export function createServerAgencyRuntime(
@@ -22,6 +24,10 @@ export function createServerAgencyRuntime(
       provider.manifest.id,
       provider.manifest.timezone ?? "UTC",
       overrides.now ?? Date.now,
+    ),
+    sharedStationReads: createSharedStationReads(
+      provider.manifest.id,
+      lazyAgencySurfaceStore(provider.manifest.id, provider.schematic?.stationIndex),
     ),
     ...overrides,
   });
