@@ -1,0 +1,671 @@
+{
+  "viewBoxWidth": 1450,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "32386",
+      "name": "Heart-to-Hub Uniter",
+      "color": "#9C237C",
+      "points": [
+        {
+          "x": 260,
+          "y": 600
+        },
+        {
+          "x": 260,
+          "y": 760
+        },
+        {
+          "x": 400,
+          "y": 900
+        },
+        {
+          "x": 800,
+          "y": 900
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "18888",
+      "name": "Campus Connector",
+      "color": "#9C237C",
+      "points": [
+        {
+          "x": 800,
+          "y": 900
+        },
+        {
+          "x": 800,
+          "y": 960
+        },
+        {
+          "x": 460,
+          "y": 960
+        },
+        {
+          "x": 260,
+          "y": 760
+        },
+        {
+          "x": 260,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "32385",
+      "name": "US 20 Commuter",
+      "color": "#9C237C",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 380
+        },
+        {
+          "x": 720,
+          "y": 300
+        },
+        {
+          "x": 560,
+          "y": 300
+        },
+        {
+          "x": 360,
+          "y": 500
+        },
+        {
+          "x": 260,
+          "y": 600
+        },
+        {
+          "x": 260,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "76416",
+      "name": "Route D",
+      "color": "#A80B0B",
+      "points": [
+        {
+          "x": 1060,
+          "y": 600
+        },
+        {
+          "x": 1140,
+          "y": 680
+        },
+        {
+          "x": 1140,
+          "y": 820
+        },
+        {
+          "x": 1060,
+          "y": 900
+        },
+        {
+          "x": 800,
+          "y": 900
+        },
+        {
+          "x": 800,
+          "y": 840
+        },
+        {
+          "x": 1040,
+          "y": 600
+        },
+        {
+          "x": 1060,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "76415",
+      "name": "Route C",
+      "color": "#7BDB6B",
+      "points": [
+        {
+          "x": 1060,
+          "y": 600
+        },
+        {
+          "x": 1140,
+          "y": 520
+        },
+        {
+          "x": 1300,
+          "y": 520
+        },
+        {
+          "x": 1240,
+          "y": 460
+        },
+        {
+          "x": 800,
+          "y": 460
+        },
+        {
+          "x": 800,
+          "y": 380
+        },
+        {
+          "x": 720,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 380
+        },
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 1060,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "76414",
+      "name": "Route B",
+      "color": "#8E11AA",
+      "points": [
+        {
+          "x": 1060,
+          "y": 600
+        },
+        {
+          "x": 1060,
+          "y": 440
+        },
+        {
+          "x": 1020,
+          "y": 400
+        },
+        {
+          "x": 720,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "76413",
+      "name": "Route A",
+      "color": "#3753D5",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 1060,
+          "y": 600
+        },
+        {
+          "x": 1220,
+          "y": 600
+        },
+        {
+          "x": 1300,
+          "y": 520
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "amtrak",
+      "name": "Albany Amtrak Station",
+      "x": 800,
+      "y": 600,
+      "lines": ["76413", "76414", "76415", "32385", "32386"],
+      "label": {
+        "x": 776,
+        "y": 636,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "heritage-mall",
+      "name": "Heritage Mall",
+      "x": 1060,
+      "y": 600,
+      "lines": ["76413", "76414", "76415", "76416"],
+      "label": {
+        "x": 1036,
+        "y": 578,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "downtown-albany",
+      "name": "Downtown Albany",
+      "x": 800,
+      "y": 460,
+      "lines": ["76415", "32385"],
+      "label": {
+        "x": 824,
+        "y": 494,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-albany",
+      "name": "North Albany Park & Ride",
+      "x": 720,
+      "y": 300,
+      "lines": ["76415", "32385"],
+      "label": {
+        "x": 720,
+        "y": 268,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "general-hospital",
+      "name": "Albany General Hospital",
+      "x": 640,
+      "y": 480,
+      "lines": ["76414"],
+      "label": {
+        "x": 616,
+        "y": 486,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "costco",
+      "name": "Costco",
+      "x": 960,
+      "y": 400,
+      "lines": ["76414"],
+      "label": {
+        "x": 960,
+        "y": 372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 1220,
+      "y": 600,
+      "lines": ["76413"],
+      "label": {
+        "x": 1220,
+        "y": 636,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "timber-ridge",
+      "name": "Timber Ridge",
+      "x": 1300,
+      "y": 520,
+      "lines": ["76413", "76415"],
+      "label": {
+        "x": 1326,
+        "y": 526,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-albany-hs",
+      "name": "South Albany High School",
+      "x": 1140,
+      "y": 760,
+      "lines": ["76416"],
+      "label": {
+        "x": 1164,
+        "y": 766,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hill-28th",
+      "name": "28th & Hill",
+      "x": 920,
+      "y": 720,
+      "lines": ["76416"],
+      "label": {
+        "x": 946,
+        "y": 746,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lbcc",
+      "name": "Linn-Benton Community College",
+      "x": 800,
+      "y": 900,
+      "lines": ["76416", "18888", "32386"],
+      "label": {
+        "x": 824,
+        "y": 872,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "circle-9th",
+      "name": "9th & Circle",
+      "x": 360,
+      "y": 500,
+      "lines": ["32385"],
+      "label": {
+        "x": 336,
+        "y": 494,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "corvallis-dtc",
+      "name": "Downtown Corvallis Transit Center",
+      "x": 260,
+      "y": 600,
+      "lines": ["32385", "18888", "32386"],
+      "label": {
+        "x": 236,
+        "y": 578,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "osu",
+      "name": "OSU",
+      "x": 260,
+      "y": 720,
+      "lines": ["32385", "18888", "32386"],
+      "label": {
+        "x": 234,
+        "y": 726,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "76413": ["amtrak", "heritage-mall", "walmart", "timber-ridge"],
+    "76414": ["heritage-mall", "costco", "general-hospital", "amtrak"],
+    "76415": ["heritage-mall", "timber-ridge", "downtown-albany", "north-albany", "amtrak"],
+    "76416": ["heritage-mall", "south-albany-hs", "lbcc", "hill-28th"],
+    "32385": ["amtrak", "downtown-albany", "north-albany", "circle-9th", "corvallis-dtc", "osu"],
+    "18888": ["lbcc", "osu", "corvallis-dtc"],
+    "32386": ["corvallis-dtc", "osu", "lbcc", "amtrak"]
+  },
+  "stationAliases": {
+    "id:2555781": "amtrak",
+    "id:2555782": "amtrak",
+    "id:2555784": "amtrak",
+    "id:801640": "amtrak",
+    "id:2734000": "amtrak",
+    "id:2734001": "amtrak",
+    "id:2734002": "amtrak",
+    "id:801677": "heritage-mall",
+    "id:801494": "heritage-mall",
+    "id:4212197": "heritage-mall",
+    "id:4226616": "heritage-mall",
+    "id:2501898": "downtown-albany",
+    "id:2501899": "downtown-albany",
+    "id:805272": "north-albany",
+    "id:801604": "general-hospital",
+    "id:801777": "costco",
+    "id:801968": "walmart",
+    "id:4212191": "timber-ridge",
+    "id:4212190": "timber-ridge",
+    "id:801963": "south-albany-hs",
+    "id:4212220": "hill-28th",
+    "id:801765": "hill-28th",
+    "id:801510": "hill-28th",
+    "id:801798": "lbcc",
+    "id:802221": "circle-9th",
+    "id:801609": "circle-9th",
+    "id:802054": "corvallis-dtc",
+    "id:801812": "corvallis-dtc",
+    "id:802475": "osu"
+  },
+  "badges": [
+    {
+      "line": "76413",
+      "num": "A",
+      "x": 1283,
+      "y": 590,
+      "color": "#3753D5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "76414",
+      "num": "B",
+      "x": 860,
+      "y": 370,
+      "color": "#8E11AA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "76415",
+      "num": "C",
+      "x": 1140,
+      "y": 430,
+      "color": "#7BDB6B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "76416",
+      "num": "D",
+      "x": 1174,
+      "y": 710,
+      "color": "#A80B0B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "32385",
+      "num": "20",
+      "x": 600,
+      "y": 268,
+      "color": "#9C237C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "32386",
+      "num": "H2H",
+      "x": 600,
+      "y": 868,
+      "color": "#9C237C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "18888",
+      "num": "CC",
+      "x": 600,
+      "y": 992,
+      "color": "#9C237C",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 180,
+      "maxY": 1040
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -123.2736,
+    "refLonEast": -123.0507,
+    "refXWest": 260,
+    "refXEast": 1220,
+    "refLatNorth": 44.6449,
+    "refLatSouth": 44.565,
+    "refYNorth": 300,
+    "refYSouth": 720
+  },
+  "stationIndex": [
+    {
+      "id": "4212220",
+      "schematicId": "hill-28th",
+      "name": "28th & Hill",
+      "lat": 44.614931652626126,
+      "lon": -123.09017166307359,
+      "lines": ["76416"],
+      "platformIds": ["4212220"],
+      "departureRouteIds": ["76416"]
+    },
+    {
+      "id": "circle-9th",
+      "schematicId": "circle-9th",
+      "name": "9th & Circle",
+      "lat": 44.589143349,
+      "lon": -123.254578666,
+      "lines": ["32385"],
+      "platformIds": ["801609", "802221"],
+      "departureRouteIds": ["16627", "18890", "32385"]
+    },
+    {
+      "id": "2734003",
+      "schematicId": "amtrak",
+      "name": "Albany Amtrak Station",
+      "lat": 44.630106645091644,
+      "lon": -123.1032887242279,
+      "lines": ["32385", "32386", "76413", "76414", "76415"],
+      "platformIds": ["2555781", "2555782", "2555784", "801640"],
+      "departureRouteIds": ["16627", "18890", "32385", "32386", "76413", "76414", "76415"]
+    },
+    {
+      "id": "801604",
+      "schematicId": "general-hospital",
+      "name": "Albany General Hospital",
+      "lat": 44.6315407337627,
+      "lon": -123.114892681753,
+      "lines": ["76414"],
+      "platformIds": ["801604"],
+      "departureRouteIds": ["76414"]
+    },
+    {
+      "id": "801777",
+      "schematicId": "costco",
+      "name": "Costco",
+      "lat": 44.63920989999939,
+      "lon": -123.06498402735254,
+      "lines": ["76414"],
+      "platformIds": ["801777"],
+      "departureRouteIds": ["76414"]
+    },
+    {
+      "id": "downtown-albany",
+      "schematicId": "downtown-albany",
+      "name": "Downtown Albany",
+      "lat": 44.636405,
+      "lon": -123.104593,
+      "lines": ["32385", "76415"],
+      "platformIds": ["2501898", "2501899"],
+      "departureRouteIds": ["16627", "18890", "32385", "76415"]
+    },
+    {
+      "id": "corvallis-dtc",
+      "schematicId": "corvallis-dtc",
+      "name": "Downtown Corvallis Transit Center",
+      "lat": 44.564760529,
+      "lon": -123.263449524,
+      "lines": ["18888", "32385", "32386"],
+      "platformIds": ["801812", "802054"],
+      "departureRouteIds": ["16627", "18888", "18890", "32385", "32386"]
+    },
+    {
+      "id": "heritage-mall",
+      "schematicId": "heritage-mall",
+      "name": "Heritage Mall",
+      "lat": 44.628727,
+      "lon": -123.080484,
+      "lines": ["76413", "76414", "76415", "76416"],
+      "platformIds": ["4212197", "4226616", "801494", "801677"],
+      "departureRouteIds": ["16627", "18890", "76413", "76414", "76415", "76416"]
+    },
+    {
+      "id": "801798",
+      "schematicId": "lbcc",
+      "name": "Linn-Benton Community College",
+      "lat": 44.586147702086365,
+      "lon": -123.11393335153367,
+      "lines": ["18888", "32386", "76416"],
+      "platformIds": ["801798"],
+      "departureRouteIds": ["16627", "18888", "18890", "32386", "76416"]
+    },
+    {
+      "id": "805272",
+      "schematicId": "north-albany",
+      "name": "North Albany Park & Ride",
+      "lat": 44.6449042235632,
+      "lon": -123.114498704794,
+      "lines": ["32385", "76415"],
+      "platformIds": ["805272"],
+      "departureRouteIds": ["16627", "18890", "32385", "76415"]
+    },
+    {
+      "id": "802475",
+      "schematicId": "osu",
+      "name": "OSU",
+      "lat": 44.565029211,
+      "lon": -123.273597394,
+      "lines": ["18888", "32385", "32386"],
+      "platformIds": ["802475"],
+      "departureRouteIds": ["18888", "32385", "32386"]
+    },
+    {
+      "id": "801963",
+      "schematicId": "south-albany-hs",
+      "name": "South Albany High School",
+      "lat": 44.6083973388679,
+      "lon": -123.073363533169,
+      "lines": ["76416"],
+      "platformIds": ["801963"],
+      "departureRouteIds": ["76416"]
+    },
+    {
+      "id": "timber-ridge",
+      "schematicId": "timber-ridge",
+      "name": "Timber Ridge",
+      "lat": 44.64366765909464,
+      "lon": -123.04433909193145,
+      "lines": ["76413", "76415"],
+      "platformIds": ["4212190", "4212191"],
+      "departureRouteIds": ["76413", "76415"]
+    },
+    {
+      "id": "801968",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 44.6281975048042,
+      "lon": -123.05074443172748,
+      "lines": ["76413"],
+      "platformIds": ["801968"],
+      "departureRouteIds": ["76413"]
+    }
+  ]
+}

@@ -20,6 +20,21 @@
         "bytes": 26002
       }
     },
+    "albany-transit": {
+      "sourceHash": "adbfda873b8c2d4835f570893a3c45afc453777d5a04b6cf3d7fba2dffe7efda",
+      "generation": "3cfbf8a155d70bd2d479a6d6e4c33c01b914a13ce0ac55e4c9cb50378702928f",
+      "scope": {
+        "hash": "ae0de88598db2aeac92f9868a6a4b154073289c0dc98e21a54922ba060dc1c3f",
+        "bytes": 2260
+      },
+      "trips": {
+        "0": {
+          "hash": "9eaa54eb0d4a463e913adf987e1e2551d5073fb2614481cb2612760dbe62b2d6",
+          "bytes": 5492
+        }
+      },
+      "tripBuckets": 1
+    },
     "alhambra-community-transit": {
       "sourceHash": "96237ec6ad471065892c3212cca51e678b136b909eb24c51098b7f99778a0976",
       "generation": "6f315f5f475cb644487fcc8145474ea3695117764d3e38830d13e95aafd4d6dc",
