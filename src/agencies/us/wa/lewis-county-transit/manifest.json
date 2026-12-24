@@ -1,0 +1,111 @@
+{
+  "id": "lewis-county-transit",
+  "name": "Lewis County Transit",
+  "shortName": "LCT",
+  "serviceArea": "Centralia, Chehalis and Lewis County, Washington, with routes to Tumwater, Lacey, Longview, Morton and Packwood",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 46.12,
+      "maxLat": 46.9,
+      "minLon": -123.06,
+      "maxLon": -122.8
+    },
+    {
+      "minLat": 46.9,
+      "maxLat": 47.07,
+      "minLon": -122.95,
+      "maxLon": -122.79
+    },
+    {
+      "minLat": 46.45,
+      "maxLat": 46.66,
+      "minLon": -122.8,
+      "maxLon": -121.6
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Mellen St e-Transit Station",
+      "lat": 46.7108,
+      "lon": -122.9764
+    },
+    {
+      "name": "Centralia Safeway",
+      "lat": 46.7289,
+      "lon": -122.9812
+    },
+    {
+      "name": "Morton",
+      "lat": 46.5533,
+      "lon": -122.2763
+    }
+  ],
+  "popularSurfaceRoutes": ["32876", "32877", "32878", "32880", "32879"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Lewis County Transit; Trillium Solutions, Inc.; live data via Swiftly",
+    "url": "https://lewiscountytransit.org/",
+    "license": "No explicit licence or reuse terms were found for this operator's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Lewis County Transit GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/twintransit-wa-us/twintransit-wa-us.zip",
+        "cacheFileName": "lewis-county-transit-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/twin-transit",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "rss",
+      "url": "https://lewiscountytransit.org/category/alerts/feed/",
+      "coverage": "partial",
+      "language": "en",
+      "maxAgeMinutes": 20160,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Our office and services will be closed on December 25th for Christmas Day, and January 1st, 2027 for New Year’s Day.",
+        "url": "https://lewiscountytransit.org/2026/12/14/holiday-closures/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Our office and services will be closed on December 25th for Christmas Day, and January 1st, 2027 for New Year’s Day.",
+        "url": "https://lewiscountytransit.org/2026/12/14/holiday-closures/"
+      }
+    ]
+  }
+}
