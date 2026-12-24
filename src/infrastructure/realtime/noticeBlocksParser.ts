@@ -45,6 +45,8 @@ export interface NoticeBlocks {
   readonly labelledDates?: true;
   /** Reads route names from the lines above `Start Date:`. */
   readonly routeLine?: true;
+  /** Starts the line that lists a notice's routes, such as `Route(s) 4, 7.` */
+  readonly routeLabel?: string;
   readonly fragment?: true;
   readonly archiveAfterMinutes?: number;
   /** Holds the date the page's one notice was posted, such as `Posted on November 9, 2026`. */
@@ -432,9 +434,32 @@ function headerRoutes(
   routeNames: Readonly<Record<string, readonly string[]>>,
 ): string[] {
   const start = lines.findIndex((line) => START_DATE.test(line));
+  return listedRoutes(
+    lines.slice(0, Math.max(0, start)).filter((line) => line !== title && !POSTED_LINE.test(line)),
+    routeNames,
+  );
+}
+
+/** The routes on the lines that start with the publisher's own label, such as `Route(s) 4, 7.` */
+function labelledRoutes(
+  lines: readonly string[],
+  label: string,
+  routeNames: Readonly<Record<string, readonly string[]>>,
+): string[] {
+  const prefix = label.toLowerCase();
+  return listedRoutes(
+    lines
+      .filter((line) => line.toLowerCase().startsWith(prefix))
+      .map((line) => line.slice(prefix.length).replace(/^ ?:/, "").replace(/\.$/, "")),
+    routeNames,
+  );
+}
+
+function listedRoutes(
+  lines: readonly string[],
+  routeNames: Readonly<Record<string, readonly string[]>>,
+): string[] {
   const labels = lines
-    .slice(0, Math.max(0, start))
-    .filter((line) => line !== title && !POSTED_LINE.test(line))
     .flatMap((line) =>
       line
         .replace(/\([^()]*\)/g, " ")
@@ -643,12 +668,14 @@ export function decodeNoticeBlocks(
       times.publishedAt !== undefined &&
       now - times.publishedAt > blocks.archiveAfterMinutes * 60_000;
     const published = labels.filter((label) => !isBlank(label)).map(plain);
-    const routeIds = blocks.routeLine
-      ? headerRoutes(lines, title, routeNames)
-      : blocks.titleRoutes && !published.length
-        ? namedRoutes(title, wording.join("\n"), routeNames)
-        : scope(published, routeNames);
-    const isUnrouted = blocks.titleRoutes && !routeIds.length;
+    const routeIds = blocks.routeLabel
+      ? labelledRoutes(lines, blocks.routeLabel, routeNames)
+      : blocks.routeLine
+        ? headerRoutes(lines, title, routeNames)
+        : blocks.titleRoutes && !published.length
+          ? namedRoutes(title, wording.join("\n"), routeNames)
+          : scope(published, routeNames);
+    const isUnrouted = (blocks.titleRoutes || blocks.routeLabel) && !routeIds.length;
     const suffix = archived ? "-archive" : isUnrouted ? "-unrouted" : "";
     const category = `${CATEGORY}${suffix}`;
     const slug =

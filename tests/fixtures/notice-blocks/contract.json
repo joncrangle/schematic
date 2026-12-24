@@ -1289,6 +1289,52 @@
       },
       "html": "<!doctype html><html><head><title>Home</title></head><body><div class=\"site-header\"></div><p class=\"banner\"><span class=\"banner-text\"></span></p></body></html>",
       "error": true
+    },
+    {
+      "name": "reads the routes a notice lists after the publisher's own label",
+      "noticeBlocks": {
+        "block": ".card > p",
+        "labelledDates": true,
+        "routeLabel": "Route(s)"
+      },
+      "html": "<!doctype html><html><head><title>Alerts</title></head><body><main><div class=\"card\"><p><b>March 1, 2027 - Stop closure A</b><br>Route(s) 4, 7.<br>No service at stop #25.</p><p><b>Stop closure B</b><br>ROUTE(S): 7<br>Board at stop #4.</p><p><b>Stop closure C</b><br>Route(s) 4, 25.<br>No service at stop #7.</p><p><b>Stop closure D</b><br>Route 4 moves.</p></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#march-1-2027-stop-closure-a",
+          "title": "March 1, 2027 - Stop closure A",
+          "description": "Route(s) 4, 7.\nNo service at stop #25.\n[Details](https://example.test/notices)",
+          "routeIds": [
+            "R4",
+            "R7"
+          ],
+          "startsAt": 0
+        },
+        {
+          "id": "https://example.test/notices#stop-closure-b",
+          "title": "Stop closure B",
+          "description": "ROUTE(S): 7\nBoard at stop #4.\n[Details](https://example.test/notices)",
+          "routeIds": [
+            "R7"
+          ],
+          "startsAt": 0
+        },
+        {
+          "id": "https://example.test/notices#stop-closure-c",
+          "title": "Stop closure C",
+          "description": "Route(s) 4, 25.\nNo service at stop #7.\n[Details](https://example.test/notices)",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "notice-blocks-unrouted"
+        },
+        {
+          "id": "https://example.test/notices#stop-closure-d",
+          "title": "Stop closure D",
+          "description": "Route 4 moves.\n[Details](https://example.test/notices)",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "notice-blocks-unrouted"
+        }
+      ]
     }
   ],
   "monthLink": "Rider Alert",

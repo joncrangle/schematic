@@ -830,6 +830,14 @@ pub fn parse_registry_config_with_secrets(
                                             "noticeBlocks routes requires routeNames".into()
                                         );
                                     }
+                                    if blocks.route_label.is_some()
+                                        && (route_names.is_empty()
+                                            || blocks.routes.is_some()
+                                            || blocks.title_routes
+                                            || blocks.route_line)
+                                    {
+                                        return Err("noticeBlocks routeLabel requires routeNames, without routes, titleRoutes or routeLine".into());
+                                    }
                                     if blocks.route_line
                                         && (route_names.is_empty()
                                             || !blocks.labelled_dates

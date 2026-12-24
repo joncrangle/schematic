@@ -633,6 +633,8 @@ const NoticeBlocksSchema = Schema.Struct({
   labelledDates: Schema.optional(Schema.Literal(true)),
   /** Reads route names, resolved through `routeNames`, from the lines above `Start Date:`. */
   routeLine: Schema.optional(Schema.Literal(true)),
+  /** Starts the line that lists a notice's routes, resolved through `routeNames`. */
+  routeLabel: Schema.optional(NonBlankStringSchema),
   /** The response is a bare fragment, led by a `start | served | end` comment. */
   fragment: Schema.optional(Schema.Literal(true)),
   /** Moves notices published longer ago to the `notice-blocks-archive` category. */
@@ -967,6 +969,14 @@ export const AlertSourceSchema = Schema.Union([
         return { path: ["noticeBlocks", "routes"], issue: "requires routeNames" };
       if (source.noticeBlocks?.titleRoutes && source.routeNames === undefined)
         return { path: ["noticeBlocks", "titleRoutes"], issue: "requires routeNames" };
+      if (source.noticeBlocks?.routeLabel) {
+        const { routes, titleRoutes, routeLine } = source.noticeBlocks;
+        if (source.routeNames === undefined || routes || titleRoutes || routeLine)
+          return {
+            path: ["noticeBlocks", "routeLabel"],
+            issue: "requires routeNames, without routes, titleRoutes or routeLine",
+          };
+      }
       if (source.noticeBlocks?.routeLine) {
         const { labelledDates, routes, titleRoutes } = source.noticeBlocks;
         if (source.routeNames === undefined || !labelledDates || routes || titleRoutes)
