@@ -31,6 +31,7 @@ import {
   statesClosure,
 } from "~/domain/alerts/manifestClosures";
 import { datedNotices, defaultDatedNotices } from "~/domain/alerts/statedClosures";
+import { noticeClosedDay } from "~/domain/alerts/noticeClosedDay";
 import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
 import { besideLaterLosses } from "~/domain/alerts/laterLosses";
@@ -2017,14 +2018,19 @@ export function interpretSnapshot(
   );
   for (const { alert } of closures) keptOpen.add(alert.id);
   const interpretedAlerts = withSharedClosedDays(
-    withUniqueIds(withClosures).map((alert) =>
-      withClosedDay(
-        alert,
-        toAgencyAlert(alert, now, options, stationCandidates, keptOpen),
+    withUniqueIds(withClosures).map((source) => {
+      const alert = withClosedDay(
+        source,
+        toAgencyAlert(source, now, options, stationCandidates, keptOpen),
         closureTimeZone,
         options,
-      ),
-    ),
+      );
+      const closedDay =
+        closureTimeZone && !isRecordedClosure(alert)
+          ? noticeClosedDay(source, alert, closureTimeZone, now)
+          : undefined;
+      return closedDay ? { ...alert, closedDay } : alert;
+    }),
     closureTimeZone,
     options,
   );

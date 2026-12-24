@@ -1,8 +1,8 @@
 import type { AgencyAlert, AgencySnapshot } from "~/agencies/types";
 
 /**
- * Merged source IDs, severe copies, unresolved trips, rule raises and fixed routes only steer
- * pushes, so they never leave the server.
+ * Merged source IDs, severe copies, unresolved trips, rule raises, fixed routes and closed days
+ * only steer pushes, so they never leave the server.
  */
 export function toClientAlert({
   mergedAlertIds: _ids,
@@ -11,6 +11,7 @@ export function toClientAlert({
   unresolvedTrips: _trips,
   raisedFrom: _raised,
   routesFixed: _fixed,
+  closedDay: _closedDay,
   ...alert
 }: AgencyAlert): AgencyAlert {
   return alert;
@@ -35,7 +36,8 @@ export function toWireSnapshot(snapshot: AgencySnapshot): AgencySnapshot {
       alert.severeCopies ||
       alert.unresolvedTrips ||
       alert.raisedFrom ||
-      alert.routesFixed,
+      alert.routesFixed ||
+      alert.closedDay,
   );
   if (!hasSideKeys && !hasServerFields) return snapshot;
   return {

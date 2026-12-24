@@ -17,6 +17,8 @@ export function closureEnd(
   /** The days the rider's line runs, or whether its timetable is missing or failed to load. */
   timetable: RouteRunsOn | "missing" | "failed",
 ): "resumed" | "over" | "wait" | "drop" {
+  // A notice withdrawn during its closed days does not prove that service resumed.
+  if (today <= closed) return "wait";
   if (timetable === "missing") return "over";
   const lastDay = dayAfter(closed, RETURN_DAYS);
   if (timetable === "failed") return today < lastDay ? "wait" : "over";

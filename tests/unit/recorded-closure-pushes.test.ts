@@ -1,5 +1,6 @@
 import { Effect, Layer } from "effect";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { agencyDate } from "~/domain/alerts/manifestClosures";
 import type { AgencyAlert, AgencyManifest, AgencySnapshot, AlertSource } from "~/agencies/types";
 import type { PushPayload, PushSubscriptionRecord } from "~/domain/notifications/types";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
@@ -190,6 +191,7 @@ async function replay(
           {
             closedDayToday: closedDayClock(agency, clock, sources),
             endedClosures: endedClosureIdentities(agency, clock),
+            localDate: agencyDate(clock, agency.timezone),
             stationNetwork,
             routeDays:
               timetable &&
@@ -691,14 +693,17 @@ describe("a closed day's all-clear and the timetable", () => {
       "fr-CA",
       "La fermeture du 25 décembre est terminée. Consultez l’horaire pour connaître le prochain service.",
     ],
-  ] as const)("says only that the closure is over without a timetable, in %s", async (locale, body) => {
-    const { sent, payloads } = await replay(days.map(read), {
-      manifest: closedFriday,
-      follows: { locale },
-    });
-    expect(sent.map(([, clears]) => clears)).toEqual([0, 1, 0, 0, 0]);
-    expect(payloads.at(-1)!.body).toBe(body);
-  });
+  ] as const)(
+    "says only that the closure is over without a timetable, in %s",
+    async (locale, body) => {
+      const { sent, payloads } = await replay(days.map(read), {
+        manifest: closedFriday,
+        follows: { locale },
+      });
+      expect(sent.map(([, clears]) => clears)).toEqual([0, 1, 0, 0, 0]);
+      expect(payloads.at(-1)!.body).toBe(body);
+    },
+  );
 
   it.each([
     ["sends once a failed timetable loads", 1, [0, 0, 1, 0, 0], RESUMED],
@@ -744,6 +749,104 @@ describe("a closed day's all-clear and the timetable", () => {
       { manifest: closedFriday, timetable: { "1": weekdays } },
     );
     expect(held.sent.map(([pushes]) => pushes)).toEqual([1, 1, 0, 0, 0]);
+  });
+});
+
+describe("a closed day that only a complete source states", () => {
+  const source: AlertSource = { type: "json", url, parser: "generic-alert-feed" };
+  const agency = {
+    ...unrecorded,
+    alertInterpretation: {
+      rules: [
+        {
+          match: { effects: ["NO_SERVICE"] },
+          result: { kind: "suspension", severity: "severe" },
+        },
+      ],
+    },
+  } as const;
+  const posted = (title: string, start: string, end: string) => [
+    { id: "notice", effect: "NO_SERVICE", title, activePeriod: { start, end } },
+  ];
+  const friday = ["2026-12-25T05:00:00Z", "2026-12-26T05:00:00Z"] as const;
+  // Hours of complete reads without the mark's own ID must not drop it.
+  const times = ["2026-12-25T06:00:00Z", "2026-12-25T07:00:00Z", "2026-12-25T23:00:00Z"];
+  const after = ["2026-12-26T06:00:00Z", "2026-12-27T06:00:00Z", "2026-12-28T06:00:00Z"];
+  const run = (title: string, timetable?: Readonly<Record<string, readonly number[]>>) =>
+    replay(
+      [
+        ...times.map((now) => ({ now, feed: posted(title, ...friday) })),
+        ...after.map((now) => ({ now, feed: [] })),
+      ],
+      { manifest: agency, source, timetable },
+    );
+
+  it.each([
+    [
+      "says only that the closure is over",
+      "No service on December 25",
+      undefined,
+      [0, 0, 0, 1, 0, 0],
+      "The closure for December 25 is over. Check the schedule for the next service.",
+    ],
+    [
+      "waits for a day the line runs",
+      "No service on December 25",
+      { "1": [1, 2, 3, 4, 5] },
+      [0, 0, 0, 0, 0, 1],
+      "Normal service has resumed on Transit service.",
+    ],
+    [
+      "leaves an ordinary disruption as it was",
+      "No service: storm damage",
+      { "1": [1, 2, 3, 4, 5] },
+      [0, 0, 0, 1, 0, 0],
+      "Normal service has resumed on Transit service.",
+    ],
+  ])("%s", async (_, title, timetable, clears, body) => {
+    const { sent, payloads } = await run(title, timetable);
+    expect(sent).toEqual(clears.map((clear, index) => [index === 0 ? 1 : 0, clear]));
+    expect(payloads.at(-1)!.body).toBe(body);
+  });
+
+  it.each([
+    ["its closed day", "No service on December 25", friday[1], "December 25", [0, 0, 0, 1, 0]],
+    [
+      "the first of two closed days",
+      "Holiday break (Dec. 25 and 26): offices and buses closed",
+      "2026-12-27T05:00:00Z",
+      "December 26",
+      [0, 0, 0, 0, 1],
+    ],
+  ])("waits when the notice is withdrawn on %s", async (_, title, end, day, clears) => {
+    const { sent, payloads } = await replay(
+      [
+        { now: times[0]!, feed: posted(title, friday[0], end) },
+        ...[times[1]!, times[2]!, after[0]!, after[1]!].map((now) => ({ now, feed: [] })),
+      ],
+      { manifest: agency, source },
+    );
+    expect(sent).toEqual(clears.map((clear, index) => [index === 0 ? 1 : 0, clear]));
+    expect(payloads.at(-1)!.body).toContain(`The closure for ${day} is over.`);
+  });
+
+  it.each([
+    [
+      "several closed days, ending with the last bus",
+      "Holiday break (Dec. 25 and 26): offices and buses closed",
+      "2026-12-27T09:00:00Z",
+      "2026-12-26",
+    ],
+    ["French words", "Aucun service le 25 décembre", friday[1], "2026-12-25"],
+    ["part of the day", "No service on December 25", "2026-12-25T15:00:00Z", undefined],
+    ["a longer break", "No service December 25 to January 8", "2027-01-09T05:00:00Z", undefined],
+    ["works until that day", "No service until December 25", friday[1], undefined],
+  ])("reads the closed day of a notice with %s", async (_, title, end, day) => {
+    const { snapshots } = await replay(
+      [{ now: "2026-12-25T06:00:00Z", feed: posted(title, friday[0], end) }],
+      { manifest: agency, source },
+    );
+    expect(snapshots[0]!.alerts.map(({ closedDay }) => closedDay)).toContain(day);
   });
 });
 

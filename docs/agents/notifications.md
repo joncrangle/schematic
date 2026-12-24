@@ -889,14 +889,21 @@ every line, route and station the rider follows here, and one that runs is enoug
 agencies have, and only while such an all-clear is due. It costs no D1 query, at most
 four asset reads per run, and none once an isolate holds them. A waiting row never
 holds back a new push. A warning `AlertEvaluator: service days not read` marks a failed
-read. An agency whose sources are all complete and that records no closures has no
-closed-day rows: its closures end as ordinary disruptions do.
+read.
 
 A notice corrected before its day pushes nothing. One withdrawn during its day sends
 nothing either: a removed page does not prove that service resumed, so the rider
 hears at the end of the day. If a later day of the run is withdrawn once the first has
 pushed, the all-clear still waits for that later day to end. It can be late, never false.
 Rows are recognised for 45 days.
+
+Other severe notices push and end as any disruption does, but their all-clear follows the
+same table when they state a closed day: a notice of an agency whose sources are all
+complete, or one for some routes. `noticeClosedDay` marks those that name a closed day,
+say there is no service, and last at most four days. The push keeps the date in the row's
+`merged_alert_ids` as `closed-day:<date>`, which matches no published ID. A row sent
+before a notice was marked keeps the ordinary wording. A notice withdrawn during its
+closed days is cleared after the last of them.
 
 An accepted request has a 60-second TTL. If the device is unreachable until after
 that lifetime, the message may expire despite an `active_sent` ledger row. HTTP
