@@ -112,7 +112,8 @@ export function decodeTripSparkAdvisories(
   const result: RecordValue[] = interruptions.map((row) => {
     const id = String(row.key ?? ""),
       title = text(row.name),
-      description = plain(text(row.description));
+      // Some notices are only a heading; a null body is the board's, not a failed read.
+      description = row.description === null ? title : plain(text(row.description));
     if (!id || !title || !description) throw new Error("Incomplete TripSpark interruption");
     if (row.dailyStartTime !== "00:00:00" || row.dailyEndTime !== "23:59:59")
       throw new Error("Unsupported daily TripSpark period");
