@@ -200,6 +200,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There is NO service on the following holidays: New Year's Day Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.ridewta.com/holidays/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There is NO service on the following holidays: New Year's Day Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.ridewta.com/holidays/"
+      }
+    ],
     "lineIds": ["1", "3", "5", "7", "14", "15", "190", "80X"]
   }
 }

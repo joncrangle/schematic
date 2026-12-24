@@ -111,6 +111,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There will be no bus service on the following holidays: … Christmas Day: Friday, December 25, 2026",
+        "url": "https://ridecitrus.com/faq/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There will be no bus service on the following holidays: … New Year’s Day – Friday, January 01, 2027",
+        "url": "https://ridecitrus.com/faq/"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["1", "2", "10", "12", "13", "22", "30", "150"],
     "rules": [

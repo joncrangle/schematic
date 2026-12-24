@@ -154,6 +154,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "On Christmas Day, 12/25, KAT will be closed, and there will be no fixed-route or paratransit service.",
+        "url": "https://www.katbus.com/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "On New Year’s Day, 1/1/2027, KAT will be closed, and there will be no fixed-route or paratransit service.",
+        "url": "https://www.katbus.com/"
+      }
+    ],
     "lineIds": ["11", "12", "20", "22", "31", "34", "41", "42"],
     "routeLineMap": {
       "5559": "11",

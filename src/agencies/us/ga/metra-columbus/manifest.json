@@ -86,6 +86,23 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Holiday Friday December 25, 2026 No Bus Service",
+        "url": "https://cdnresources.blob.core.usgovcloudapi.net/metra/pdfs/METRA%20Annual%20Holiday%20FY2027.pdf"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Holiday Friday January 1, 2027 No Bus Service",
+        "url": "https://cdnresources.blob.core.usgovcloudapi.net/metra/pdfs/METRA%20Annual%20Holiday%20FY2027.pdf"
+      },
+      {
+        "date": "2027-01-18",
+        "text": "MLK, Jr. Holiday Monday January 18, 2027 No Bus Service",
+        "url": "https://cdnresources.blob.core.usgovcloudapi.net/metra/pdfs/METRA%20Annual%20Holiday%20FY2027.pdf"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "5", "6", "7", "9"],
     "routeLineMap": {
       "5072": "1",

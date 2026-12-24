@@ -209,6 +209,23 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "No service is provided on following holidays: New Year’s Day, MLK Day, Memorial Day, Juneteenth, Independence Day, Labor Day, Thanksgiving Day, Christmas Day.",
+        "url": "https://vvta.org/wp-content/uploads/2026/12/VVTA-Bus-Book-5th-Ed_Digital.pdf"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "No service is provided on following holidays: New Year’s Day, MLK Day, Memorial Day, Juneteenth, Independence Day, Labor Day, Thanksgiving Day, Christmas Day.",
+        "url": "https://vvta.org/wp-content/uploads/2026/12/VVTA-Bus-Book-5th-Ed_Digital.pdf"
+      },
+      {
+        "date": "2027-01-18",
+        "text": "No service is provided on following holidays: New Year’s Day, MLK Day, Memorial Day, Juneteenth, Independence Day, Labor Day, Thanksgiving Day, Christmas Day.",
+        "url": "https://vvta.org/wp-content/uploads/2026/12/VVTA-Bus-Book-5th-Ed_Digital.pdf"
+      }
+    ],
     "lineIds": ["15", "31", "41", "43", "50", "52", "53", "68"],
     "routeLineMap": {
       "3203": "50",
