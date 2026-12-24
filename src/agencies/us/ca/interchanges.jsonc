@@ -2848,6 +2848,23 @@
     ]
   },
   {
+    "id": "fresno-area-express-madera-county-connection-childrenshospital",
+    "endpoints": [
+      {
+        "agencyId": "fresno-area-express",
+        "stationName": "Children's Hospital",
+        "feedStopIds": [
+          "211"
+        ]
+      },
+      {
+        "agencyId": "madera-county-connection",
+        "stationName": "Children's Hospital",
+        "stationId": "childrens-hospital"
+      }
+    ]
+  },
+  {
     "id": "gold-coast-transit-amtrak-flixbus-us-oxnard",
     "endpoints": [
       {

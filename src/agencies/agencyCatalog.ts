@@ -692,6 +692,8 @@ import reddingAreaBusAuthorityManifestRaw from "./us/ca/redding-area-bus-authori
 import reddingAreaBusAuthoritySchematicRaw from "./us/ca/redding-area-bus-authority/schematic.json";
 import goldCountryStageManifestRaw from "./us/ca/gold-country-stage/manifest.json";
 import goldCountryStageSchematicRaw from "./us/ca/gold-country-stage/schematic.json";
+import maderaCountyConnectionManifestRaw from "./us/ca/madera-county-connection/manifest.json";
+import maderaCountyConnectionSchematicRaw from "./us/ca/madera-county-connection/schematic.json";
 import tehamaTraxManifestRaw from "./us/ca/tehama-trax/manifest.json";
 import tehamaTraxSchematicRaw from "./us/ca/tehama-trax/schematic.json";
 import goldenEmpireTransitManifestRaw from "./us/ca/golden-empire-transit/manifest.json";
@@ -1247,6 +1249,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(reddingAreaBusAuthorityManifestRaw, reddingAreaBusAuthoritySchematicRaw),
   lazyDefinition(goldCountryStageManifestRaw, goldCountryStageSchematicRaw),
   lazyDefinition(tehamaTraxManifestRaw, tehamaTraxSchematicRaw),
+  lazyDefinition(maderaCountyConnectionManifestRaw, maderaCountyConnectionSchematicRaw),
   lazyDefinition(sartaManifestRaw, sartaSchematicRaw),
   lazyDefinition(tartaManifestRaw, tartaSchematicRaw),
   lazyDefinition(greaterPortlandMetroManifestRaw, greaterPortlandMetroSchematicRaw),
