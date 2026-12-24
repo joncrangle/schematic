@@ -1009,6 +1009,8 @@ import tawcManifestRaw from "./us/pa/tawc/manifest.json";
 import tawcSchematicRaw from "./us/pa/tawc/schematic.json";
 import irvineConnectManifestRaw from "./us/ca/irvine-connect/manifest.json";
 import irvineConnectSchematicRaw from "./us/ca/irvine-connect/schematic.json";
+import arcadiaTransitManifestRaw from "./us/ca/arcadia-transit/manifest.json";
+import arcadiaTransitSchematicRaw from "./us/ca/arcadia-transit/schematic.json";
 import alhambraCommunityTransitManifestRaw from "./us/ca/alhambra-community-transit/manifest.json";
 import alhambraCommunityTransitSchematicRaw from "./us/ca/alhambra-community-transit/schematic.json";
 import lakewayTransitManifestRaw from "./us/tn/lakeway-transit/manifest.json";
@@ -1618,6 +1620,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(route130ConnectionManifestRaw, route130ConnectionSchematicRaw),
   lazyDefinition(montclairShuttlesManifestRaw, montclairShuttlesSchematicRaw),
   lazyDefinition(tawcManifestRaw, tawcSchematicRaw),
+  lazyDefinition(arcadiaTransitManifestRaw, arcadiaTransitSchematicRaw),
   lazyDefinition(alhambraCommunityTransitManifestRaw, alhambraCommunityTransitSchematicRaw),
   lazyDefinition(irvineConnectManifestRaw, irvineConnectSchematicRaw),
   lazyDefinition(lakewayTransitManifestRaw, lakewayTransitSchematicRaw),
