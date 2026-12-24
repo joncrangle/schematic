@@ -38,4 +38,19 @@ describe("fetchStaticGtfs", () => {
     expect(response.status).toBe(403);
     expect(response.ok).toBe(false);
   });
+
+  it("sends a declared key as a header without following redirects, and never asks without it", async () => {
+    const auth = { type: "header", headerName: "api_key", secretName: "FEED_TEST_KEY" } as const;
+    const fetch = vi.fn(async () => new Response(null, { status: 302 }));
+    const download = (key?: string) =>
+      fetchStaticGtfs(url, { accept: "*/*", auth, getSecret: () => key, fetch });
+
+    await expect(download()).rejects.toThrow("GTFS download failed: FEED_TEST_KEY is not set");
+    expect(fetch).not.toHaveBeenCalled();
+
+    expect((await download("secret")).status).toBe(302);
+    const [, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+    expect(new Headers(init.headers).get("api_key")).toBe("secret");
+    expect(init.redirect).toBe("manual");
+  });
 });

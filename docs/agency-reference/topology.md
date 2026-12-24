@@ -164,6 +164,13 @@ Bun the download runs through `curl` (with HTTP/2), because bot detection can
 refuse Bun's TLS handshake whatever headers it sends; the host needs `curl` on
 `PATH`. A refused refresh logs the HTTP `status`.
 
+**`auth`** on a feed sends a header key with the download, declared as for a
+[realtime feed](realtime-feeds.md). It takes only a `header` with a `secretName`,
+and not `requestProfile`, whose curl arguments would show the key. Without the
+key the download fails before any request and the agency is skipped or held back;
+other agencies are unaffected. Redirects are refused, so the key never reaches
+another host. Every host that seeds or refreshes the agency needs the key.
+
 **`stationTimetables`** on a feed builds its archive from an operator's station
 boards instead of downloading a GTFS; see
 [station timetables](realtime-feeds.md#station-timetables).

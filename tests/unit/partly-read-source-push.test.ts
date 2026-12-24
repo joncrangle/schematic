@@ -148,6 +148,30 @@ function deliver(sources: readonly AlertSource[], reads: readonly Read[]) {
   );
 }
 
+describe("a partial GTFS-RT feed that selects its routes", () => {
+  const notice = (id: string, selectors: readonly { agencyId?: string; routeId?: string }[]) =>
+    encodeAlertEntity({ id, effect: 1, selectors, headline: `No service: ${id}` });
+
+  it("pushes a notice to the listed routes it selects, and an agency-wide one to all", async () => {
+    const selective: AlertSource = {
+      ...feed,
+      coverage: "partial",
+      publisherRouteIds: ["9", "41"],
+    };
+    const ticks = await deliver(
+      [selective],
+      [
+        { entities: [notice("other", [{ routeId: "9" }])] },
+        { entities: [notice("unlisted", [{ routeId: "12" }])] },
+        { entities: [notice("own", [{ routeId: "41" }])] },
+        { entities: [notice("wide", [{ agencyId: "1" }])] },
+      ],
+    );
+
+    expect(ticks.map(({ pushed }) => pushed)).toEqual([[], [], ["own"], ["wide"]]);
+  });
+});
+
 describe("a partly read source", () => {
   const partly = advisories(["Lift works"], 1);
   const whole = advisories(["Lift works"]);
