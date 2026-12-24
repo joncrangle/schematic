@@ -14,6 +14,7 @@ import type { EffectiveAgencySnapshot } from "~/domain/location/EffectiveAgency"
 import { SearchInput } from "~/components/common/SearchInput";
 import { CheckIcon } from "~/components/icons/CheckIcon";
 import { StarIcon } from "~/components/icons/StarIcon";
+import { agencySearchKeys, normalizeAgencySearch } from "~/lib/agencySearch";
 import { compareSearchRank } from "~/lib/searchRanking";
 import { useEscapeKey } from "~/lib/keyboard";
 
@@ -91,19 +92,6 @@ function compareAgencyIds(a: BrowserAgency, b: BrowserAgency): number {
   if (a.manifest.id < b.manifest.id) return -1;
   if (a.manifest.id > b.manifest.id) return 1;
   return 0;
-}
-
-function normalizeAgencySearch(value: string): string {
-  return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-}
-
-function agencySearchKeys(provider: BrowserAgency): string[] {
-  return [
-    provider.manifest.name,
-    provider.manifest.id,
-    provider.manifest.serviceArea ?? "",
-    ...Object.values(provider.manifest.serviceAreaTranslations ?? {}),
-  ].map(normalizeAgencySearch);
 }
 
 /** Alphabetical by display name, then id — never by catalog registration order. */
