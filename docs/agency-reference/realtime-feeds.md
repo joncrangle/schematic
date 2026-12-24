@@ -285,6 +285,15 @@ survives a publisher that republishes every few minutes. An untracked trip is
 hidden even when it is running, so every station card says only tracked
 departures appear, and a failed vehicle read is partial as under `drop`.
 
+**`unstartedTrips`** beside `drop` or `drop-untracked`, for a feed whose vehicles
+start reporting only around departure. A trip still at its first stop (sequence
+0 or 1) and leaving within 30 minutes then stays without a current position:
+`"named-vehicle"` when its update names a vehicle, `"all"` in any case. Once its
+departure time passes, it needs live evidence like any other trip. Follow such
+trips until a vehicle works them before declaring this, since some feeds list
+trips that never get one. On 2026-12-23, 51 of 51 Fairfax Connector trips naming
+a vehicle ran, and 21 of 21 at GoPasco with none, but 0 of 10 at MCAT.
+
 **`scheduleOnlyPredictions: "drop-undelayed-trips"`** on the `trip_updates`
 feed, for a feed where nothing tells a tracked on-time trip from a timetable
 repeat: no vehicle positions, and no timetable Core can compare, for instance
