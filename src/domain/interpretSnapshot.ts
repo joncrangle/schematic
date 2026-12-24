@@ -1,3 +1,4 @@
+import { sentencesOf as splitSentences } from "~/domain/alerts/datedSentences";
 import { addedServiceDenialRemover } from "~/domain/alerts/addedService";
 import type {
   AgencyAlert,
@@ -34,7 +35,13 @@ import {
 import { datedNotices, defaultDatedNotices } from "~/domain/alerts/statedClosures";
 import { noticeClosedDay } from "~/domain/alerts/noticeClosedDay";
 import { isListedOutage, listedOutageAlert } from "~/domain/alerts/listedOutages";
-import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
+import {
+  runModes,
+  statesWholeServiceStop,
+  stoppedModes,
+  type RunMode,
+} from "~/domain/alerts/wholeServiceStop";
+import { routesOfModes } from "~/domain/alerts/modeRoutes";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
 import { besideLaterLosses } from "~/domain/alerts/laterLosses";
 import { isOutdatedNotice } from "~/domain/alerts/outdatedNotice";
@@ -94,7 +101,16 @@ export interface InterpretSnapshotOptions {
   readonly interpretation?: AlertInterpretationConfig;
   readonly manifest?: Pick<AgencyManifest, "alertInterpretation"> &
     Partial<
-      Pick<AgencyManifest, "locale" | "name" | "shortName" | "modes" | "timezone" | "jurisdiction">
+      Pick<
+        AgencyManifest,
+        | "locale"
+        | "name"
+        | "shortName"
+        | "modes"
+        | "timezone"
+        | "jurisdiction"
+        | "routeInterpretation"
+      >
     >;
   /** Provider-owned station identity index used to canonicalize feed stop ids. */
   readonly stationIndex?: readonly SchematicStationIndexEntry[];
@@ -111,6 +127,8 @@ export interface InterpretSnapshotOptions {
   readonly feedIsStale?: boolean;
   /** Every stop the static feed lists; a detour widens off its stops only when this is known. */
   readonly knownStopIds?: ReadonlySet<string>;
+  /** Every route the static feed lists; a stop of all buses narrows to them only when this is known. */
+  readonly knownRouteIds?: ReadonlySet<string>;
 }
 
 export interface LineStatus {
@@ -1416,14 +1434,13 @@ function toAgencyAlert(
       : rateWith(allRules);
   // A notice that names only trips has its own additive kind of push, so no raise reaches it.
   const isRaised = raisedRating?.interpretation.severity === "severe" && scope !== "trip";
-  // A plain statement that everything has stopped today is severe in any agency's words.
+  // A plain statement that everything, or a whole mode, has stopped today is severe in any
+  // agency's words, on whatever the notice selects.
+  const stopped = statedStop(normalizedAlert, scope, options, now, allRules);
   const stopsEverything =
     !isRaised &&
-    scope === "network" &&
+    stopped.length > 0 &&
     stated.interpretation.severity !== "severe" &&
-    options.manifest?.timezone !== undefined &&
-    !ratesClosedDays(normalizedAlert, options, allRules) &&
-    statesWholeServiceStop(normalizedAlert, options.manifest.timezone, options.manifest, now) &&
     !isLaterLoss(normalizedAlert, allRules);
   // One it would raise only for a later day still reads worse than normal service.
   const isRaisedLater =
@@ -1439,6 +1456,20 @@ function toAgencyAlert(
       : stopsEverything
         ? { ...stated.interpretation, kind: "suspension", severity: "severe" }
         : stated.interpretation;
+  // Other modes still run, so the notice reaches only the lines of the stopped ones.
+  const stoppedRoutes =
+    scope === "network" &&
+    interpretation.severity === "severe" &&
+    stopped.length > 0 &&
+    stopped.length < runModes(options.manifest?.modes).length &&
+    !losesMoreThanModes(normalizedAlert, options, now, allRules)
+      ? routesOfModes(stopped, {
+          manifest: options.manifest,
+          drawnLineIds: options.schematic?.lines?.map((line) => line.id) ?? [],
+          stationIndex: options.stationIndex,
+          knownRouteIds: options.knownRouteIds,
+        })
+      : undefined;
   const readings = new Map<GenericAlert, AgencyAlert>();
   const readAlone = (copy: GenericAlert) => {
     let reading = readings.get(copy);
@@ -1552,8 +1583,10 @@ function toAgencyAlert(
       !normalizedAlert.affectedStations?.length &&
       !normalizedAlert.targets?.some((target) => target.stopId)
         ? undefined
-        : affectedLineIds,
-    affectedRouteIds: routeIds,
+        : stoppedRoutes
+          ? stoppedRoutes.lineIds
+          : affectedLineIds,
+    affectedRouteIds: stoppedRoutes?.routeIds ?? routeIds,
     targets:
       hasStationTargets && companionStations.length
         ? [...resolvedTargets!, ...companionStations.map((station) => ({ station }))]
@@ -1568,7 +1601,11 @@ function toAgencyAlert(
       ? "network"
       : onlyTemporaryStops
         ? routeWideScope(normalizedAlert, affectedLineIds)
-        : scope,
+        : stoppedRoutes
+          ? stoppedRoutes.lineIds.length > 0
+            ? "line"
+            : "route"
+          : scope,
     // Absent rather than empty, so an unmerged alert keeps the client contract.
     ...(severeCopies && { severeCopies }),
     ...(isStandingNotice(normalizedAlert, config.standingNotices)
@@ -1690,6 +1727,54 @@ function toAgencyAlert(
     ...(copyStationScopes ? { copyStationScopes } : {}),
     ...(wholeRouteIds.length > 0 ? { wholeRouteIds } : {}),
   };
+}
+
+/** The modes a notice's words stop today on what it selects, where the agency's zone tells the day. */
+function statedStop(
+  alert: PreparedAlert,
+  scope: AlertScope,
+  options: InterpretSnapshotOptions,
+  now: number,
+  rules: readonly AlertInterpretationRule[],
+): readonly RunMode[] {
+  const { manifest } = options;
+  if (scope === "trip" || !manifest?.timezone || ratesClosedDays(alert, options, rules)) return [];
+  const isStation = scope === "station" || scope === "segment";
+  // Some platforms of a station are less than the service there.
+  if (isStation && partiallyClosedStations(alert.affectedStations, options.stationIndex)) return [];
+  const within = scope === "network" ? undefined : isStation ? "station" : "route";
+  return stoppedModes(alert, manifest.timezone, manifest, now, within);
+}
+
+/** Whether a notice states any loss beside the modes it stops, which narrowing to them would hide. */
+function losesMoreThanModes(
+  alert: PreparedAlert,
+  options: InterpretSnapshotOptions,
+  now: number,
+  rules: readonly AlertInterpretationRule[],
+): boolean {
+  const alone = (text: string): PreparedAlert => ({
+    ...alert,
+    title: text,
+    description: undefined,
+    sourceTranslations: undefined,
+    effect: undefined,
+  });
+  const rest = [alert.title, ...splitSentences(alert.description ?? "")].filter(
+    (text) => text && statedStop(alone(text), "network", options, now, rules).length === 0,
+  );
+  if (rest.length === 0) return false;
+  return (
+    rest
+      .map(normalizeText)
+      .some((text) =>
+        ALERT_LANGUAGE_DATA.networkLossPatterns.some(({ loss, exempt }) =>
+          loss.test(text.replace(exempt, " ")),
+        ),
+      ) ||
+    classifyAlert(alone(rest.join("\n")), options, ALERT_LANGUAGE_DATA.baselineRules, rules)
+      .severity === "severe"
+  );
 }
 
 function spanOf(

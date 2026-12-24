@@ -147,6 +147,11 @@
     "inbound": "Inbound"
   },
   "popularSurfaceRoutes": ["LW", "LE", "KI", "MI", "UP"],
+  "routeInterpretation": {
+    "routeTypeRules": [
+      { "routeType": "rail", "routeIds": ["LW", "MI", "KI", "GT", "BR", "RH", "ST", "LE", "UP"] }
+    ]
+  },
   "staticTopology": {
     "feeds": [
       {

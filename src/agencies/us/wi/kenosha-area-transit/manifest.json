@@ -63,6 +63,7 @@
     "license": "Published by the City of Kenosha through GMV Syncromatics. No explicit open-data licence or terms of reuse were found.",
     "licenseIsStatement": true
   },
+  "routeInterpretation": { "routeTypeRules": [{ "routeType": "streetcar", "routeIds": ["6075"] }] },
   "staticTopology": {
     "source": "seed",
     "feeds": [

@@ -501,6 +501,9 @@
     }
   ],
   "popularSurfaceRoutes": ["747", "777", "439", "165", "51", "141", "105", "67", "18", "106"],
+  "routeInterpretation": {
+    "routeTypeRules": [{ "routeType": "subway", "routeIds": ["1", "2", "4", "5"] }]
+  },
   "staticTopology": {
     "source": "seed",
     "feeds": [
