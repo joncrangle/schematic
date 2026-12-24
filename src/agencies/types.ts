@@ -2240,11 +2240,18 @@ export type AlertInterpretationConfig = Schema.Schema.Type<typeof AlertInterpret
 const NonEmptyBoundsSchema = Schema.Array(BoundingBoxSchema).check(Schema.isMinLength(1));
 const NonEmptyTransitModesSchema = Schema.Array(TransitModeSchema).check(Schema.isMinLength(1));
 
+/** A source's required acknowledgement, linked beside its live times. */
+export const LiveCreditSchema = Schema.Struct({
+  text: NonBlankStringSchema,
+  url: HttpUrlSchema,
+});
+
 export const AttributionTranslationSchema = Schema.Struct({
   name: Schema.optional(NonBlankStringSchema),
   url: Schema.optional(HttpUrlSchema),
   license: Schema.optional(NonBlankStringSchema),
   licenseIsStatement: Schema.optional(Schema.Boolean),
+  liveCredit: Schema.optional(LiveCreditSchema),
 });
 export type AttributionTranslation = Schema.Schema.Type<typeof AttributionTranslationSchema>;
 
@@ -2255,6 +2262,8 @@ export const AttributionSchema = Schema.Struct({
   license: NonBlankStringSchema,
   /** Render a required acknowledgement verbatim instead of adding a licence prefix. */
   licenseIsStatement: Schema.optional(Schema.Boolean),
+  /** Shown on station cards, Nearby and the route map, where the source requires it. */
+  liveCredit: Schema.optional(LiveCreditSchema),
   translations: Schema.optional(Schema.Record(LocaleSchema, AttributionTranslationSchema)),
 });
 export type Attribution = Schema.Schema.Type<typeof AttributionSchema>;
@@ -2268,16 +2277,19 @@ export function resolveLocalizedAttribution(
   readonly url: string;
   readonly license: string;
   readonly licenseIsStatement?: boolean;
+  readonly liveCredit?: Attribution["liveCredit"];
 } {
   const translations = attribution.translations ?? {};
   const key = lookupLocaleTag(locale, Object.keys(translations));
   const variant = key === undefined ? undefined : translations[key];
   const licenseIsStatement = variant?.licenseIsStatement ?? attribution.licenseIsStatement;
+  const liveCredit = variant?.liveCredit ?? attribution.liveCredit;
   return {
     name: variant?.name ?? attribution.name,
     url: variant?.url ?? attribution.url,
     license: variant?.license ?? attribution.license,
     ...(licenseIsStatement === undefined ? {} : { licenseIsStatement }),
+    ...(liveCredit === undefined ? {} : { liveCredit }),
   };
 }
 

@@ -360,7 +360,7 @@ function TargetedRouteControls(props: {
       routeLongName={data()?.route.longName ?? ""}
       routeType={data()?.route.routeType ?? "bus"}
       routeColor={data()?.route.color ?? DEFAULT_SURFACE_ROUTE_COLOR}
-      agencyId={props.provider.manifest.id}
+      agencyId={props.tracking.selectedAgencyId?.() ?? props.provider.manifest.id}
       onClearRoute={props.onClearRoute}
       onSelectDirection={props.onSelectDirection}
       activeVehicleCount={activeDirVehicles().length}

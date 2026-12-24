@@ -156,6 +156,16 @@ verbatim with no "Licence" prefix. A translated title can set the flag back to
 }
 ```
 
+Some sources require an acknowledgement beside the data itself. `liveCredit`, a
+`text` and a `url`, adds one linked line to that agency's station cards, Nearby
+and the route map. Set it only when the source's terms ask for it, use the wording
+they give, and repeat it under `translations` for each other language. Agencies
+sharing a credit share its line.
+
+```json
+"liveCredit": { "text": "Data provided by example.org", "url": "https://example.org/" }
+```
+
 ## Station service
 
 Every agency must serve live station departures. Declare

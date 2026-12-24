@@ -18,6 +18,7 @@ import { StationServiceAlertsSummary } from "./StationServiceAlertsSummary";
 import { LineBadgeCircle } from "~/components/nearby/LineBadgeCircle";
 import { EquipmentOutageCard } from "./EquipmentOutageCard";
 import { BaseMapPopover } from "./popovers/BaseMapPopover";
+import { LiveDataCredit } from "~/components/legal/LiveDataCredit";
 import { StationDeparturesSection } from "~/components/nearby/StationDeparturesSection";
 import type { StationEndpoint } from "~/hooks/useStationDepartures";
 import type { LineInfo, Point, StationInfo } from "~/core/map";
@@ -196,6 +197,15 @@ export function StationPopover(props: StationPopoverProps) {
         </div>
       }
     >
+      {/* Above the scroller: on a phone the bottom pill covers the card's lower edge. */}
+      <LiveDataCredit
+        agencyIds={[
+          props.agencyId,
+          ...(props.departureSections ?? []).map((section) => section.agencyId),
+          ...linkedStations.map((linked) => linked.agencyId),
+        ]}
+        class="-mt-1 mb-1.5 shrink-0"
+      />
       {/* Scrollable Content Container. overscroll-contain stops scroll
           chaining at this container so a swipe down at the top cannot escape
           to the page and trigger the browser's native pull-to-refresh (page
