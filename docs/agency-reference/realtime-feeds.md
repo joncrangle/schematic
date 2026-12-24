@@ -672,6 +672,9 @@ of those two fields: a `path` and the `value` a complete answer holds there. Eve
 as read, and one without rows is quiet. Any other value fails the read. Put `{stopId}` in the path; the edge cache only recognizes path
 placeholders.
 
+A `vehicle_positions` feed can stand beside GET boards with a `responseMapping`, without a trip
+feed. Core reads it only while a rider tracks a route, so a board never waits for it.
+
 `timeFormat` accepts `epoch-seconds` and `epoch-milliseconds`.
 
 GET mappings also serve surface departures through requested stop allowlists.

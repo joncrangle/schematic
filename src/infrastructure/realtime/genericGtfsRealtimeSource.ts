@@ -273,8 +273,19 @@ export function createGenericGtfsRealtimeSource(
       feed.responseMapping !== undefined &&
       feed.method !== "POST",
   );
-  if (mappedFeeds.length && mappedFeeds.length === opts.feeds.length)
-    return createMappedDeparturesSource(opts, mappedFeeds);
+  if (mappedFeeds.length) {
+    const vehicleOnlyFeeds = opts.feeds.filter((feed) => feed.kind === "vehicle_positions");
+    if (mappedFeeds.length + vehicleOnlyFeeds.length === opts.feeds.length) {
+      const boards = createMappedDeparturesSource(opts, mappedFeeds);
+      if (!vehicleOnlyFeeds.length) return boards;
+      const vehicles = createGenericGtfsRealtimeSource({ ...opts, feeds: vehicleOnlyFeeds });
+      // Route tracking alone needs vehicles, so a board never waits for them.
+      return {
+        fetchRealtime: (topology, options) =>
+          (options?.vehiclesOnly ? vehicles : boards).fetchRealtime(topology, options),
+      };
+    }
+  }
   const agencyId = opts.agencyId;
   const now = opts.now ?? (() => Date.now());
 
@@ -488,6 +499,7 @@ export function createGenericGtfsRealtimeSource(
       Effect.gen(function* () {
         if (
           tripFeeds.length === 0 &&
+          (vehicleFeeds.length === 0 || !options?.vehiclesOnly) &&
           nextBusFeeds.length === 0 &&
           tmixFeeds.length === 0 &&
           boardFeeds.length === 0
