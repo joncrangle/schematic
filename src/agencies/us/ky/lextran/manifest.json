@@ -1,0 +1,185 @@
+{
+  "id": "lextran",
+  "name": "Lextran",
+  "shortName": "Lextran",
+  "serviceArea": "Lexington, Kentucky",
+  "brandColor": "#0033A0",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ky"
+  },
+  "bounds": [
+    {
+      "minLat": 37.9686,
+      "maxLat": 38.1122,
+      "minLon": -84.5761,
+      "maxLon": -84.4031
+    },
+    {
+      "minLat": 38.0463,
+      "maxLat": 38.0503,
+      "minLon": -84.6073,
+      "maxLon": -84.6023
+    },
+    {
+      "minLat": 38.0372,
+      "maxLat": 38.0412,
+      "minLon": -84.601,
+      "maxLon": -84.596
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Transit Center, Lexington",
+      "lat": 38.0441,
+      "lon": -84.4967
+    }
+  ],
+  "popularSurfaceRoutes": ["5", "1", "8", "4", "3", "6", "11", "7"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Lextran (Transit Authority of the Lexington-Fayette Urban County Government)",
+    "url": "https://lextran.com/gtfs/",
+    "license": "Published by Lextran for developers. No explicit data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Lextran GTFS",
+        "url": "https://mystop.lextran.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "lextran-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0033A0",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mystop.lextran.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mystop.lextran.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://mystop.lextran.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "4", "5", "6", "8", "11", "13"],
+    "rules": [
+      {
+        "priority": 600,
+        "match": {
+          "textPatterns": ["\\bmodified (holiday )?schedules?\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b(?!\\s+(after|before)\\b)",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

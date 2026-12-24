@@ -54,6 +54,8 @@ import cometManifestRaw from "./us/sc/comet/manifest.json";
 import cometSchematicRaw from "./us/sc/comet/schematic.json";
 import tarcManifestRaw from "./us/ky/tarc/manifest.json";
 import tarcSchematicRaw from "./us/ky/tarc/schematic.json";
+import lextranManifestRaw from "./us/ky/lextran/manifest.json";
+import lextranSchematicRaw from "./us/ky/lextran/schematic.json";
 import grtcManifestRaw from "./us/va/grtc/manifest.json";
 import grtcSchematicRaw from "./us/va/grtc/schematic.json";
 import mmvtaManifestRaw from "./us/pa/mmvta/manifest.json";
@@ -1216,6 +1218,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(metroStlManifestRaw, metroStlSchematicRaw),
   lazyDefinition(pittsburghRegionalTransitManifestRaw, pittsburghRegionalTransitSchematicRaw),
   lazyDefinition(tarcManifestRaw, tarcSchematicRaw),
+  lazyDefinition(lextranManifestRaw, lextranSchematicRaw),
   lazyDefinition(grtcManifestRaw, grtcSchematicRaw),
   lazyDefinition(southwestTransitManifestRaw, southwestTransitSchematicRaw),
   lazyDefinition(plymouthMetrolinkManifestRaw, plymouthMetrolinkSchematicRaw),
