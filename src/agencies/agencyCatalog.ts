@@ -1049,6 +1049,8 @@ import communityConnectorManifestRaw from "./us/me/community-connector/manifest.
 import communityConnectorSchematicRaw from "./us/me/community-connector/schematic.json";
 import jtranManifestRaw from "./us/ms/jtran/manifest.json";
 import jtranSchematicRaw from "./us/ms/jtran/schematic.json";
+import rochesterPublicTransitManifestRaw from "./us/mn/rochester-public-transit/manifest.json";
+import rochesterPublicTransitSchematicRaw from "./us/mn/rochester-public-transit/schematic.json";
 import worcesterWrtaManifestRaw from "./us/ma/worcester-wrta/manifest.json";
 import worcesterWrtaSchematicRaw from "./us/ma/worcester-wrta/schematic.json";
 import suntranManifestRaw from "./us/ut/suntran/manifest.json";
@@ -1622,6 +1624,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(lrtaManifestRaw, lrtaSchematicRaw),
   lazyDefinition(communityConnectorManifestRaw, communityConnectorSchematicRaw),
   lazyDefinition(jtranManifestRaw, jtranSchematicRaw),
+  lazyDefinition(rochesterPublicTransitManifestRaw, rochesterPublicTransitSchematicRaw),
   lazyDefinition(worcesterWrtaManifestRaw, worcesterWrtaSchematicRaw),
   lazyDefinition(suntranManifestRaw, suntranSchematicRaw),
   lazyDefinition(citilinkFortWayneManifestRaw, citilinkFortWayneSchematicRaw),

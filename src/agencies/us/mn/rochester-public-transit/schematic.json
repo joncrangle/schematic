@@ -1,0 +1,1336 @@
+{
+  "viewBoxWidth": 1250,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "1050",
+      "name": "1050 1050",
+      "color": "#A72051",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 560,
+          "y": 500
+        },
+        {
+          "x": 340,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "408",
+      "name": "408 408",
+      "color": "#007AB8",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 560,
+          "y": 500
+        },
+        {
+          "x": 340,
+          "y": 500
+        },
+        {
+          "x": 160,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "25 25",
+      "color": "#A72051",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 440,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "name": "26 26",
+      "color": "#D6393C",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 520,
+          "y": 240
+        },
+        {
+          "x": 440,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "411",
+      "name": "411 411",
+      "color": "#B8AD00",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 560,
+          "y": 500
+        },
+        {
+          "x": 440,
+          "y": 380
+        },
+        {
+          "x": 440,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "413",
+      "name": "413 413",
+      "color": "#D6393C",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 540,
+          "y": 340
+        },
+        {
+          "x": 440,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "410",
+      "name": "410 410",
+      "color": "#365048",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 560,
+          "y": 500
+        },
+        {
+          "x": 360,
+          "y": 300
+        },
+        {
+          "x": 280,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "419",
+      "name": "419 419",
+      "color": "#613FA6",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 560,
+          "y": 500
+        },
+        {
+          "x": 520,
+          "y": 460
+        },
+        {
+          "x": 280,
+          "y": 220
+        },
+        {
+          "x": 160,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "550",
+      "name": "550 550",
+      "color": "#007AB8",
+      "points": [
+        {
+          "x": 620,
+          "y": 700
+        },
+        {
+          "x": 620,
+          "y": 640
+        },
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 120
+        },
+        {
+          "x": 660,
+          "y": 80
+        },
+        {
+          "x": 440,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "120",
+      "name": "120 120",
+      "color": "#2C78C1",
+      "points": [
+        {
+          "x": 780,
+          "y": 340
+        },
+        {
+          "x": 780,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "150",
+      "name": "150 150",
+      "color": "#0E8955",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 780,
+          "y": 420
+        },
+        {
+          "x": 780,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "21 21",
+      "color": "#A72051",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 720,
+          "y": 480
+        },
+        {
+          "x": 720,
+          "y": 400
+        },
+        {
+          "x": 780,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "102",
+      "name": "102 102",
+      "color": "#613FA6",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 880,
+          "y": 320
+        },
+        {
+          "x": 880,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "116",
+      "name": "116 116",
+      "color": "#D6393C",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 980,
+          "y": 220
+        },
+        {
+          "x": 1040,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "204",
+      "name": "204 204",
+      "color": "#A72051",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 1100,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "203",
+      "name": "203 203",
+      "color": "#E05200",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 780,
+          "y": 580
+        },
+        {
+          "x": 1040,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "22 22",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 1020,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "205",
+      "name": "205 205",
+      "color": "#613FA6",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 860,
+          "y": 660
+        },
+        {
+          "x": 860,
+          "y": 780
+        },
+        {
+          "x": 920,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "306",
+      "name": "306 306",
+      "color": "#A72051",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "name": "23 23",
+      "color": "#0E8955",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "24 24",
+      "color": "#A72051",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 660,
+          "y": 540
+        },
+        {
+          "x": 660,
+          "y": 840
+        },
+        {
+          "x": 700,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "307",
+      "name": "307 307",
+      "color": "#007AB8",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 560,
+          "y": 500
+        },
+        {
+          "x": 560,
+          "y": 560
+        },
+        {
+          "x": 500,
+          "y": 620
+        },
+        {
+          "x": 440,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "314",
+      "name": "314 314",
+      "color": "#A72051",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 560,
+          "y": 500
+        },
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 440,
+          "y": 760
+        },
+        {
+          "x": 360,
+          "y": 760
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "x": 700,
+      "y": 500,
+      "lines": [
+        "408",
+        "25",
+        "26",
+        "411",
+        "413",
+        "410",
+        "419",
+        "550",
+        "120",
+        "150",
+        "21",
+        "102",
+        "116",
+        "204",
+        "203",
+        "22",
+        "205",
+        "306",
+        "23",
+        "24",
+        "307",
+        "314",
+        "1050"
+      ],
+      "label": {
+        "x": 810,
+        "y": 532,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-marys",
+      "name": "Saint Marys Hospital",
+      "x": 560,
+      "y": 500,
+      "lines": ["1050", "408", "411", "410", "419", "307", "314"],
+      "label": {
+        "x": 552,
+        "y": 532,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-transit-village",
+      "name": "West Transit Village",
+      "x": 340,
+      "y": 500,
+      "lines": ["1050", "408"],
+      "label": {
+        "x": 340,
+        "y": 536,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "49-ave-nw",
+      "name": "49 Ave NW & 3 St",
+      "x": 160,
+      "y": 500,
+      "lines": ["408"],
+      "label": {
+        "x": 160,
+        "y": 468,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-north",
+      "name": "Walmart North",
+      "x": 440,
+      "y": 240,
+      "lines": ["25", "26", "411"],
+      "label": {
+        "x": 416,
+        "y": 244,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "target-north",
+      "name": "Target North",
+      "x": 440,
+      "y": 340,
+      "lines": ["413"],
+      "label": {
+        "x": 462,
+        "y": 372,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hyvee-west-circle",
+      "name": "Hy-Vee West Circle",
+      "x": 280,
+      "y": 300,
+      "lines": ["410"],
+      "label": {
+        "x": 256,
+        "y": 304,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "castleview",
+      "name": "Castleview & 59 Ave",
+      "x": 160,
+      "y": 220,
+      "lines": ["419"],
+      "label": {
+        "x": 160,
+        "y": 188,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "75th-st",
+      "name": "75 St Park & Ride",
+      "x": 440,
+      "y": 80,
+      "lines": ["550"],
+      "label": {
+        "x": 416,
+        "y": 84,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fairgrounds",
+      "name": "Fairgrounds Park & Ride",
+      "x": 620,
+      "y": 700,
+      "lines": ["550"],
+      "label": {
+        "x": 600,
+        "y": 704,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "e-river",
+      "name": "E River Road",
+      "x": 780,
+      "y": 340,
+      "lines": ["120", "150", "21"],
+      "label": {
+        "x": 780,
+        "y": 308,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-valley",
+      "name": "North Valley Drive",
+      "x": 880,
+      "y": 160,
+      "lines": ["102"],
+      "label": {
+        "x": 880,
+        "y": 128,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shannon-oaks",
+      "name": "Shannon Oaks",
+      "x": 1040,
+      "y": 220,
+      "lines": ["116"],
+      "label": {
+        "x": 1040,
+        "y": 188,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hbr-drive",
+      "name": "HBR Drive SE",
+      "x": 1100,
+      "y": 500,
+      "lines": ["204"],
+      "label": {
+        "x": 1100,
+        "y": 468,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rctc",
+      "name": "RCTC",
+      "x": 1040,
+      "y": 580,
+      "lines": ["203"],
+      "label": {
+        "x": 1040,
+        "y": 616,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "24-ave-se",
+      "name": "24 Ave SE",
+      "x": 1020,
+      "y": 700,
+      "lines": ["22"],
+      "label": {
+        "x": 1020,
+        "y": 736,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "21-ave-se",
+      "name": "21 Ave SE",
+      "x": 920,
+      "y": 780,
+      "lines": ["205"],
+      "label": {
+        "x": 946,
+        "y": 784,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-south",
+      "name": "Walmart South",
+      "x": 760,
+      "y": 780,
+      "lines": ["306"],
+      "label": {
+        "x": 778,
+        "y": 816,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "target-south",
+      "name": "Target South",
+      "x": 700,
+      "y": 880,
+      "lines": ["120", "23", "24"],
+      "label": {
+        "x": 700,
+        "y": 916,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tj-maxx",
+      "name": "TJ Maxx, Greenview Drive",
+      "x": 440,
+      "y": 620,
+      "lines": ["307"],
+      "label": {
+        "x": 416,
+        "y": 624,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "odyssey",
+      "name": "Odyssey & Hart Drive SW",
+      "x": 360,
+      "y": 760,
+      "lines": ["314"],
+      "label": {
+        "x": 360,
+        "y": 796,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1050": ["downtown-transit-center", "st-marys", "west-transit-village"],
+    "408": ["downtown-transit-center", "st-marys", "west-transit-village", "49-ave-nw"],
+    "25": ["downtown-transit-center", "walmart-north"],
+    "26": ["downtown-transit-center", "walmart-north"],
+    "411": ["downtown-transit-center", "st-marys", "walmart-north"],
+    "413": ["downtown-transit-center", "target-north"],
+    "410": ["downtown-transit-center", "st-marys", "hyvee-west-circle"],
+    "419": ["downtown-transit-center", "st-marys", "castleview"],
+    "550": ["fairgrounds", "downtown-transit-center", "75th-st"],
+    "120": ["e-river", "downtown-transit-center", "target-south"],
+    "150": ["downtown-transit-center", "e-river"],
+    "21": ["downtown-transit-center", "e-river"],
+    "102": ["downtown-transit-center", "north-valley"],
+    "116": ["downtown-transit-center", "shannon-oaks"],
+    "204": ["downtown-transit-center", "hbr-drive"],
+    "203": ["downtown-transit-center", "rctc"],
+    "22": ["downtown-transit-center", "24-ave-se"],
+    "205": ["downtown-transit-center", "21-ave-se"],
+    "306": ["downtown-transit-center", "walmart-south"],
+    "23": ["downtown-transit-center", "target-south"],
+    "24": ["downtown-transit-center", "target-south"],
+    "307": ["downtown-transit-center", "st-marys", "tj-maxx"],
+    "314": ["downtown-transit-center", "st-marys", "odyssey"]
+  },
+  "stationAliases": {
+    "id:1:3064": "downtown-transit-center",
+    "id:1:3066": "downtown-transit-center",
+    "id:1:3067": "downtown-transit-center",
+    "id:1:3069": "downtown-transit-center",
+    "id:1:3678": "downtown-transit-center",
+    "id:1:3000": "downtown-transit-center",
+    "id:1:3400": "st-marys",
+    "id:1:3073": "st-marys",
+    "id:1:4788": "st-marys",
+    "id:1:4440": "west-transit-village",
+    "id:1:4089": "49-ave-nw",
+    "id:1:4098": "walmart-north",
+    "id:1:4099": "walmart-north",
+    "id:1:4342": "target-north",
+    "id:1:4331": "hyvee-west-circle",
+    "id:1:4279": "castleview",
+    "id:1:4337": "75th-st",
+    "id:1:2164": "fairgrounds",
+    "id:1:1111": "e-river",
+    "id:1:1041": "north-valley",
+    "id:1:1028": "shannon-oaks",
+    "id:1:2082": "hbr-drive",
+    "id:1:2031": "rctc",
+    "id:1:2184": "24-ave-se",
+    "id:1:2181": "21-ave-se",
+    "id:1:1153": "walmart-south",
+    "id:1:2064": "target-south",
+    "id:1:3171": "tj-maxx",
+    "id:1:3137": "odyssey"
+  },
+  "badges": [
+    {
+      "line": "1050",
+      "num": "1050",
+      "x": 450,
+      "y": 500,
+      "color": "#A72051",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "408",
+      "num": "408",
+      "x": 250,
+      "y": 500,
+      "color": "#007AB8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "25",
+      "num": "25",
+      "x": 500,
+      "y": 300,
+      "color": "#A72051",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "26",
+      "num": "26",
+      "x": 620,
+      "y": 340,
+      "color": "#D6393C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "411",
+      "num": "411",
+      "x": 440,
+      "y": 300,
+      "color": "#B8AD00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "413",
+      "num": "413",
+      "x": 490,
+      "y": 340,
+      "color": "#D6393C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "410",
+      "num": "410",
+      "x": 410,
+      "y": 350,
+      "color": "#365048",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "419",
+      "num": "419",
+      "x": 340,
+      "y": 280,
+      "color": "#613FA6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "550",
+      "num": "550",
+      "x": 560,
+      "y": 80,
+      "color": "#007AB8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "120",
+      "num": "120",
+      "x": 700,
+      "y": 760,
+      "color": "#2C78C1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "150",
+      "num": "150",
+      "x": 780,
+      "y": 390,
+      "color": "#0E8955",
+      "textColor": "#000000"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 720,
+      "y": 440,
+      "color": "#A72051",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "102",
+      "num": "102",
+      "x": 880,
+      "y": 240,
+      "color": "#613FA6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "116",
+      "num": "116",
+      "x": 940,
+      "y": 260,
+      "color": "#D6393C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "204",
+      "num": "204",
+      "x": 960,
+      "y": 500,
+      "color": "#A72051",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "203",
+      "num": "203",
+      "x": 900,
+      "y": 580,
+      "color": "#E05200",
+      "textColor": "#000000"
+    },
+    {
+      "line": "22",
+      "num": "22",
+      "x": 960,
+      "y": 700,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "205",
+      "num": "205",
+      "x": 860,
+      "y": 720,
+      "color": "#613FA6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "306",
+      "num": "306",
+      "x": 760,
+      "y": 660,
+      "color": "#A72051",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "23",
+      "num": "23",
+      "x": 700,
+      "y": 660,
+      "color": "#0E8955",
+      "textColor": "#000000"
+    },
+    {
+      "line": "24",
+      "num": "24",
+      "x": 660,
+      "y": 720,
+      "color": "#A72051",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "307",
+      "num": "307",
+      "x": 530,
+      "y": 590,
+      "color": "#007AB8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "314",
+      "num": "314",
+      "x": 500,
+      "y": 700,
+      "color": "#A72051",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1180,
+      "minY": 40,
+      "maxY": 960
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -92.557,
+    "refLonEast": -92.41,
+    "refXWest": 160,
+    "refXEast": 1100,
+    "refLatNorth": 44.107,
+    "refLatSouth": 43.954,
+    "refYNorth": 80,
+    "refYSouth": 880
+  },
+  "stationIndex": [
+    {
+      "id": "1:2181",
+      "schematicId": "21-ave-se",
+      "name": "21 Ave SE",
+      "lat": 43.9869018,
+      "lon": -92.4358184,
+      "lines": ["205"],
+      "platformIds": ["0:2181"],
+      "departureRouteIds": ["205"]
+    },
+    {
+      "id": "1:2184",
+      "schematicId": "24-ave-se",
+      "name": "24 Ave SE",
+      "lat": 43.9964427,
+      "lon": -92.4271287,
+      "lines": ["22"],
+      "platformIds": ["0:2184"],
+      "departureRouteIds": ["22"]
+    },
+    {
+      "id": "1:4089",
+      "schematicId": "49-ave-nw",
+      "name": "49 Ave NW & 3 St",
+      "lat": 44.0257793,
+      "lon": -92.5360089,
+      "lines": ["408"],
+      "platformIds": ["0:4089"],
+      "departureRouteIds": ["408"]
+    },
+    {
+      "id": "1:4337",
+      "schematicId": "75th-st",
+      "name": "75 St Park & Ride",
+      "lat": 44.1070392,
+      "lon": -92.5176793,
+      "lines": ["550"],
+      "platformIds": ["0:4337"],
+      "departureRouteIds": ["550"]
+    },
+    {
+      "id": "1:4279",
+      "schematicId": "castleview",
+      "name": "Castleview & 59 Ave",
+      "lat": 44.0770162,
+      "lon": -92.557217,
+      "lines": ["419"],
+      "platformIds": ["0:4279"],
+      "departureRouteIds": ["419"]
+    },
+    {
+      "id": "downtown-transit-center",
+      "schematicId": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "lat": 44.0215204,
+      "lon": -92.4677976,
+      "lines": [
+        "102",
+        "1050",
+        "116",
+        "120",
+        "150",
+        "203",
+        "204",
+        "205",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "306",
+        "307",
+        "314",
+        "408",
+        "410",
+        "411",
+        "413",
+        "419",
+        "550"
+      ],
+      "platformIds": ["0:3000", "0:3064", "0:3066", "0:3067", "0:3069", "0:3678"],
+      "departureRouteIds": [
+        "102",
+        "116",
+        "120",
+        "150",
+        "203",
+        "204",
+        "205",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "306",
+        "307",
+        "314",
+        "408",
+        "410",
+        "411",
+        "413",
+        "419",
+        "550"
+      ]
+    },
+    {
+      "id": "1:1111",
+      "schematicId": "e-river",
+      "name": "E River Road",
+      "lat": 44.0662108,
+      "lon": -92.4574054,
+      "lines": ["120", "150", "21"],
+      "platformIds": ["0:1111"],
+      "departureRouteIds": ["120", "150", "21"]
+    },
+    {
+      "id": "1:2164",
+      "schematicId": "fairgrounds",
+      "name": "Fairgrounds Park & Ride",
+      "lat": 44.0036196,
+      "lon": -92.4631994,
+      "lines": ["550"],
+      "platformIds": ["0:2164"],
+      "departureRouteIds": ["550"]
+    },
+    {
+      "id": "1:2082",
+      "schematicId": "hbr-drive",
+      "name": "HBR Drive SE",
+      "lat": 44.0058837,
+      "lon": -92.4144556,
+      "lines": ["204"],
+      "platformIds": ["0:2082"],
+      "departureRouteIds": ["204"]
+    },
+    {
+      "id": "1:4331",
+      "schematicId": "hyvee-west-circle",
+      "name": "Hy-Vee West Circle",
+      "lat": 44.0650805,
+      "lon": -92.5264017,
+      "lines": ["410"],
+      "platformIds": ["0:4331"],
+      "departureRouteIds": ["410"]
+    },
+    {
+      "id": "1:1041",
+      "schematicId": "north-valley",
+      "name": "North Valley Drive",
+      "lat": 44.0554672,
+      "lon": -92.4477306,
+      "lines": ["102"],
+      "platformIds": ["0:1041"],
+      "departureRouteIds": ["102"]
+    },
+    {
+      "id": "1:3137",
+      "schematicId": "odyssey",
+      "name": "Odyssey & Hart Drive SW",
+      "lat": 43.9683985,
+      "lon": -92.4942187,
+      "lines": ["314"],
+      "platformIds": ["0:3137"],
+      "departureRouteIds": ["314"]
+    },
+    {
+      "id": "1:2031",
+      "schematicId": "rctc",
+      "name": "RCTC",
+      "lat": 44.0142655,
+      "lon": -92.4240889,
+      "lines": ["203"],
+      "platformIds": ["0:2031"],
+      "departureRouteIds": ["203", "204"]
+    },
+    {
+      "id": "st-marys",
+      "schematicId": "st-marys",
+      "name": "Saint Marys Hospital",
+      "lat": 44.0216971,
+      "lon": -92.4794913,
+      "lines": ["1050", "307", "314", "408", "410", "411", "419"],
+      "platformIds": ["0:3073", "0:3400", "0:4788"],
+      "departureRouteIds": [
+        "1050",
+        "150",
+        "23",
+        "24",
+        "25",
+        "307",
+        "314",
+        "408",
+        "410",
+        "419",
+        "550"
+      ]
+    },
+    {
+      "id": "1:1028",
+      "schematicId": "shannon-oaks",
+      "name": "Shannon Oaks",
+      "lat": 44.0469795,
+      "lon": -92.4115738,
+      "lines": ["116"],
+      "platformIds": ["0:1028"],
+      "departureRouteIds": ["116"]
+    },
+    {
+      "id": "1:4342",
+      "schematicId": "target-north",
+      "name": "Target North",
+      "lat": 44.0632106,
+      "lon": -92.5030499,
+      "lines": ["413"],
+      "platformIds": ["0:4342"],
+      "departureRouteIds": ["413"]
+    },
+    {
+      "id": "1:2064",
+      "schematicId": "target-south",
+      "name": "Target South",
+      "lat": 43.9538256,
+      "lon": -92.462705,
+      "lines": ["120", "23", "24"],
+      "platformIds": ["0:2064"],
+      "departureRouteIds": ["120", "23", "24"]
+    },
+    {
+      "id": "1:3171",
+      "schematicId": "tj-maxx",
+      "name": "TJ Maxx, Greenview Drive",
+      "lat": 44.0042135,
+      "lon": -92.4859497,
+      "lines": ["307"],
+      "platformIds": ["0:3171"],
+      "departureRouteIds": ["23", "24", "307"]
+    },
+    {
+      "id": "walmart-north",
+      "schematicId": "walmart-north",
+      "name": "Walmart North",
+      "lat": 44.0783308,
+      "lon": -92.5112188,
+      "lines": ["25", "26", "411"],
+      "platformIds": ["0:0:4098", "0:0:4099", "0:4098", "0:4099"],
+      "departureRouteIds": ["25", "26", "411"]
+    },
+    {
+      "id": "1:1153",
+      "schematicId": "walmart-south",
+      "name": "Walmart South",
+      "lat": 43.985582,
+      "lon": -92.4601915,
+      "lines": ["306"],
+      "platformIds": ["0:1153"],
+      "departureRouteIds": ["120", "23", "24", "306"]
+    },
+    {
+      "id": "1:4440",
+      "schematicId": "west-transit-village",
+      "name": "West Transit Village",
+      "lat": 44.0245478,
+      "lon": -92.5053797,
+      "lines": ["1050", "408"],
+      "platformIds": ["0:4440"],
+      "departureRouteIds": ["1050", "408"]
+    }
+  ]
+}
