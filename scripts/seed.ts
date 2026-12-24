@@ -8,6 +8,12 @@ import { recordRouteIds } from "./lib/route-id-claims";
 import { recordRouteNames } from "./lib/route-name-catalog";
 import { minAlertTripBuckets } from "./lib/alert-identity-artifacts";
 import { readSeedFeedHash } from "./lib/gtfs-seeder-core";
+import {
+  agencyInventory,
+  describeInterchangeLoss,
+  findInterchangeLosses,
+  type InterchangeLoss,
+} from "./lib/interchange-losses";
 /**
  * Unified multi-agency GTFS seeder CLI with mini-TUI.
  *
@@ -61,6 +67,7 @@ import {
 import {
   InterchangeDatasetSchema,
   type InterchangeDataset,
+  type InterchangeHub,
   type InterchangeOverrides,
 } from "../src/domain/map/Interchange";
 import {
@@ -557,6 +564,13 @@ export interface RegionalInterchanges {
   readonly completeRegions: readonly InterchangeRegion[];
   readonly hubsByRegion: ReadonlyMap<string, InterchangeDataset>;
   readonly placementReport: InterchangeLayoutReport;
+  /** Committed connections of the complete regions that this compile no longer has. */
+  readonly losses: readonly InterchangeLoss[];
+  /** Committed hubs of the complete regions against any others, as the same compile sees them. */
+  readonly findLosses: (
+    previous: readonly InterchangeHub[],
+    next: readonly InterchangeHub[],
+  ) => readonly InterchangeLoss[];
 }
 
 const warnSkippedRegion = (region: InterchangeRegion, missing: readonly string[]) =>
@@ -668,7 +682,24 @@ export function compileRegionalInterchanges(input: {
     if (!owner) throw new Error(`[seed:interchanges] Unknown first-endpoint agency in ${hub.id}`);
     hubsByRegion.set(owner, [...(hubsByRegion.get(owner) ?? []), hub]);
   }
-  return { completeRegions, hubsByRegion, placementReport };
+  const inventory = new Map(
+    interchangeConfigs.map((config) => [
+      config.id,
+      agencyInventory(tablesByAgency.get(config.id) ?? [], schematics.get(config.id)),
+    ]),
+  );
+  const authored = {
+    exclusions: regions.flatMap((region) => region.overrides.exclusions),
+    isolated: regions.flatMap((region) => region.overrides.isolated ?? []),
+    removed: regions.flatMap((region) => region.overrides.removed ?? []),
+  };
+  const findLosses: RegionalInterchanges["findLosses"] = (before, after) =>
+    findInterchangeLosses(before, after, inventory, authored);
+  const losses = findLosses(
+    completeRegions.flatMap((region) => region.previous),
+    compiled,
+  );
+  return { completeRegions, hubsByRegion, placementReport, losses, findLosses };
 }
 
 function compileStaticInterchanges(
@@ -692,11 +723,15 @@ function compileStaticInterchanges(
         : [];
     }),
   );
-  const { completeRegions, hubsByRegion, placementReport } = compileRegionalInterchanges({
+  const { completeRegions, hubsByRegion, placementReport, losses } = compileRegionalInterchanges({
     regions,
     tablesByAgency,
     configs,
   });
+  if (losses.length)
+    throw new Error(
+      `[seed:interchanges] ${losses.length} committed connections would be lost, so nothing was written. Pin each one that is real in interchanges.overrides.json, or list it under "removed" with a reason:\n${losses.map((loss) => `  ${describeInterchangeLoss(loss)}`).join("\n")}`,
+    );
   const selected = new Set(selectedAgencyIds);
   const touchesSelection = (hubs: InterchangeDataset) =>
     hubs.some((hub) => hub.endpoints.some((endpoint) => selected.has(endpoint.agencyId)));

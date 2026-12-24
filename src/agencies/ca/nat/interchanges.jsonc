@@ -411,6 +411,13 @@
         "stationId": "transit-terminal",
         "feedStopIds": [
           "C001",
+          "C001_1",
+          "C001_2",
+          "C001_3",
+          "C001_4",
+          "C001_5",
+          "C001_6",
+          "C001_7",
           "C002",
           "C093"
         ]
@@ -851,6 +858,31 @@
         ]
       }
     ]
+  },
+  {
+    "id": "via-path-pennwalk",
+    "endpoints": [
+      {
+        "agencyId": "via",
+        "stationName": "New York",
+        "stationId": "new-york"
+      },
+      {
+        "agencyId": "path",
+        "stationName": "33 Street",
+        "stationId": "33-street"
+      }
+    ],
+    "badgeOffsets": {
+      "path": {
+        "dx": 45,
+        "dy": -55
+      },
+      "via": {
+        "dx": 53.5,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "via-winnipeg-winnipeg",

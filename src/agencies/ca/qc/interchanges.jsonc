@@ -1711,6 +1711,7 @@
         "stationName": "Avenue d'Estimauville",
         "stationId": "estimauville",
         "feedStopIds": [
+          "zenbus:StopPoint:SP:4700430801043456:LOC",
           "zenbus:StopPoint:SP:4851626970972160:LOC",
           "zenbus:StopPoint:SP:571850010:LOC",
           "zenbus:StopPoint:SP:579200005:LOC"
@@ -1844,7 +1845,24 @@
     ]
   },
   {
-    "id": "plumobile-rtc-fleurdelys-e26b9b1de6c2",
+    "id": "plumobile-rtc-fleurdelys-912ce8ff8bab",
+    "endpoints": [
+      {
+        "agencyId": "plumobile",
+        "stationName": "Fleur-de-Lys",
+        "stationId": "fleur-de-lys"
+      },
+      {
+        "agencyId": "rtc",
+        "stationName": "Fleur-de-Lys",
+        "feedStopIds": [
+          "1-1726"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plumobile-rtc-fleurdelys-de7738fce093",
     "endpoints": [
       {
         "agencyId": "plumobile",
@@ -1857,7 +1875,6 @@
         "feedStopIds": [
           "1-1402",
           "1-1713",
-          "1-1726",
           "1-1747",
           "1-2064",
           "1-2603"

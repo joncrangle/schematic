@@ -719,23 +719,6 @@
     ]
   },
   {
-    "id": "fort-saskatchewan-transit-strathcona-county-transit-dowcentennialcentre",
-    "endpoints": [
-      {
-        "agencyId": "fort-saskatchewan-transit",
-        "stationName": "Dow Centennial Centre",
-        "stationId": "dow-centennial"
-      },
-      {
-        "agencyId": "strathcona-county-transit",
-        "stationName": "Dow Centennial Centre Park & Ride",
-        "feedStopIds": [
-          "F6000"
-        ]
-      }
-    ]
-  },
-  {
     "id": "fort-saskatchewan-transit-strathcona-county-transit-betheltransit",
     "endpoints": [
       {
@@ -778,6 +761,23 @@
         "dy": 28
       }
     }
+  },
+  {
+    "id": "fort-saskatchewan-transit-strathcona-county-transit-dowcentennialcentre",
+    "endpoints": [
+      {
+        "agencyId": "fort-saskatchewan-transit",
+        "stationName": "Dow Centennial Centre",
+        "stationId": "dow-centennial"
+      },
+      {
+        "agencyId": "strathcona-county-transit",
+        "stationName": "Dow Centennial Centre Park & Ride",
+        "feedStopIds": [
+          "F6000"
+        ]
+      }
+    ]
   },
   {
     "id": "jasper-transit-via-thehub",

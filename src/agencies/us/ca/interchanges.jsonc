@@ -4201,15 +4201,12 @@
     ]
   },
   {
-    "id": "culver-citybus-ladot-long-beach-transit-ucla-bruinbus-uclagatewayplaza",
+    "id": "culver-citybus-ladot-long-beach-transit-uclagatewayplaza",
     "endpoints": [
       {
         "agencyId": "culver-citybus",
         "stationName": "UCLA Gateway Plaza",
-        "stationId": "ucla-gateway",
-        "feedStopIds": [
-          "615"
-        ]
+        "stationId": "ucla-gateway"
       },
       {
         "agencyId": "ladot",
@@ -4224,13 +4221,6 @@
         "stationName": "UCLA Gateway Plaza",
         "feedStopIds": [
           "5250"
-        ]
-      },
-      {
-        "agencyId": "ucla-bruinbus",
-        "stationName": "Luskin / Gateway Plaza / Ackerman (SafeRide)",
-        "feedStopIds": [
-          "a6a019ea-0269-4a95-8114-c5f12cdef584"
         ]
       }
     ]
@@ -4256,42 +4246,6 @@
         "feedStopIds": [
           "920"
         ]
-      }
-    ]
-  },
-  {
-    "id": "culver-citybus-ladot-santa-clarita-transit-ucla-bruinbus-westwoodkinross",
-    "endpoints": [
-      {
-        "agencyId": "culver-citybus",
-        "stationName": "Westwood Blvd/Weyburn Ave",
-        "feedStopIds": [
-          "613",
-          "617",
-          "711",
-          "713"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Westwood Blvd & Weyburn Ave (Northbound)",
-        "feedStopIds": [
-          "485182",
-          "485201"
-        ]
-      },
-      {
-        "agencyId": "santa-clarita-transit",
-        "stationName": "Westwood Blvd & Weyburn Ave",
-        "feedStopIds": [
-          "29",
-          "32"
-        ]
-      },
-      {
-        "agencyId": "ucla-bruinbus",
-        "stationName": "Westwood/Kinross",
-        "stationId": "westwood-kinross"
       }
     ]
   },
@@ -4350,6 +4304,30 @@
         "feedStopIds": [
           "711",
           "713"
+        ]
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Westwood Blvd/Weyburn Ave",
+        "feedStopIds": [
+          "613",
+          "617"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Westwood Blvd & Weyburn Ave (Northbound)",
+        "feedStopIds": [
+          "485182",
+          "485201"
+        ]
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Westwood Blvd & Weyburn Ave",
+        "feedStopIds": [
+          "29",
+          "32"
         ]
       },
       {
@@ -10507,14 +10485,25 @@
       {
         "agencyId": "norwalk-transit-system-ca",
         "stationName": "Los Cerritos Center",
-        "stationId": "cerritos"
+        "stationId": "cerritos",
+        "feedStopIds": [
+          "1003",
+          "1004",
+          "1006"
+        ]
       },
       {
         "agencyId": "octa",
         "stationName": "183RD-LOS CERRITOS CENTER (FARSIDE)",
         "feedStopIds": [
-          "1031",
           "1032"
+        ]
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "183RD-LOS CERRITOS CENTER (NEARSIDE)",
+        "feedStopIds": [
+          "1031"
         ]
       }
     ],

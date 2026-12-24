@@ -7,6 +7,22 @@
         { "agencyId": "lrta", "stationId": "kennedy-center", "stationName": "Kennedy Center" },
         { "agencyId": "mbta", "stationId": "lowell", "stationName": "Lowell" }
       ]
+    },
+    {
+      "id": "brockton-bat-mbta-randolphavehighlandst",
+      "endpoints": [
+        {
+          "agencyId": "brockton-bat",
+          "stationName": "Randolph Ave and Highland St",
+          "stationId": "randolph-highland"
+        },
+        {
+          "agencyId": "mbta",
+          "stationName": "Randolph Ave @ Highland St",
+          "feedStopIds": ["4156"]
+        },
+        { "agencyId": "mbta", "stationName": "Randolph Ave @ Hallen Ave", "feedStopIds": ["4157"] }
+      ]
     }
   ],
   "exclusions": [

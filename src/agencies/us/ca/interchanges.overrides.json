@@ -472,9 +472,24 @@
           "feedStopIds": ["711", "713"]
         },
         {
+          "agencyId": "culver-citybus",
+          "stationName": "Westwood Blvd/Weyburn Ave",
+          "feedStopIds": ["613", "617"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Westwood Blvd & Weyburn Ave (Northbound)",
+          "feedStopIds": ["485182", "485201"]
+        },
+        {
+          "agencyId": "santa-clarita-transit",
+          "stationName": "Westwood Blvd & Weyburn Ave",
+          "feedStopIds": ["29", "32"]
+        },
+        {
           "agencyId": "ucla-bruinbus",
-          "stationId": "westwood-kinross",
-          "stationName": "Westwood/Kinross"
+          "stationName": "Westwood/Kinross",
+          "stationId": "westwood-kinross"
         }
       ]
     },
@@ -708,6 +723,42 @@
           "stationId": "downtown-long-beach",
           "stationName": "Downtown Long Beach"
         }
+      ]
+    },
+    {
+      "id": "long-beach-transit-norwalk-transit-system-ca-octa-loscerritoscenter",
+      "endpoints": [
+        {
+          "agencyId": "long-beach-transit",
+          "stationName": "Los Cerritos Center",
+          "stationId": "cerritos-center"
+        },
+        {
+          "agencyId": "norwalk-transit-system-ca",
+          "stationName": "Los Cerritos Center",
+          "stationId": "cerritos"
+        },
+        {
+          "agencyId": "octa",
+          "stationName": "183RD-LOS CERRITOS CENTER (FARSIDE)",
+          "feedStopIds": ["1032"]
+        },
+        {
+          "agencyId": "octa",
+          "stationName": "183RD-LOS CERRITOS CENTER (NEARSIDE)",
+          "feedStopIds": ["1031"]
+        }
+      ]
+    },
+    {
+      "id": "samtrans-sf-muni-marketst3rdst",
+      "endpoints": [
+        {
+          "agencyId": "samtrans",
+          "stationName": "Mission St & 3rd St",
+          "feedStopIds": ["331070", "331071"]
+        },
+        { "agencyId": "sf-muni", "stationName": "Market St & 3rd St", "feedStopIds": ["15640"] }
       ]
     }
   ],

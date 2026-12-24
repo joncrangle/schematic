@@ -104,7 +104,8 @@
     "endpoints": [
       {
         "agencyId": "brockton-bat",
-        "stationName": "Campello MBTA Station",
+        "stationName": "Campello",
+        "stationId": "campello-hi-rise",
         "feedStopIds": [
           "144918",
           "144925",
@@ -125,7 +126,17 @@
         "stationName": "Campello",
         "stationId": "campello"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "brockton-bat": {
+        "dx": 0,
+        "dy": 28
+      },
+      "mbta": {
+        "dx": 49.65,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "brockton-bat-mbta-centralavenue",
@@ -196,7 +207,8 @@
     "endpoints": [
       {
         "agencyId": "brockton-bat",
-        "stationName": "Randolph Ave and Highland St IB",
+        "stationName": "Randolph Ave and Highland St",
+        "stationId": "randolph-highland",
         "feedStopIds": [
           "39519",
           "39520",
@@ -208,12 +220,66 @@
       },
       {
         "agencyId": "mbta",
-        "stationName": "Randolph Ave & Highland St",
+        "stationName": "Randolph Ave @ Highland St",
         "feedStopIds": [
           "4156"
         ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Randolph Ave @ Hallen Ave",
+        "feedStopIds": [
+          "4157"
+        ]
       }
     ]
+  },
+  {
+    "id": "brockton-bat-mbta-shawscanton",
+    "endpoints": [
+      {
+        "agencyId": "brockton-bat",
+        "stationName": "Shaws Canton",
+        "stationId": "shaws-canton"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Village Shoppes of Canton",
+        "feedStopIds": [
+          "71601"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "brockton-bat-mbta-stoughtoncenter",
+    "endpoints": [
+      {
+        "agencyId": "brockton-bat",
+        "stationName": "Stoughton Center",
+        "stationId": "stoughton-center",
+        "feedStopIds": [
+          "39735",
+          "39782",
+          "39783"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Stoughton",
+        "stationId": "stoughton"
+      }
+    ],
+    "badgeOffsets": {
+      "mbta": {
+        "dx": 0,
+        "dy": 28
+      },
+      "brockton-bat": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "ezride-mbta-cambridgeport-2a88726d7e4a",
@@ -393,25 +459,6 @@
     ]
   },
   {
-    "id": "brockton-bat-mbta-stoughton",
-    "endpoints": [
-      {
-        "agencyId": "brockton-bat",
-        "stationName": "Stoughton Center IB",
-        "feedStopIds": [
-          "39735",
-          "39782",
-          "39783"
-        ]
-      },
-      {
-        "agencyId": "mbta",
-        "stationName": "Stoughton",
-        "stationId": "stoughton"
-      }
-    ]
-  },
-  {
     "id": "gatra-mbta-attleborotransitcenter",
     "endpoints": [
       {
@@ -561,6 +608,42 @@
     }
   },
   {
+    "id": "gatra-mbta-ripta-southattleboro",
+    "endpoints": [
+      {
+        "agencyId": "gatra",
+        "stationName": "Market Basket",
+        "feedStopIds": [
+          "0_2332283"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "South Attleboro",
+        "stationId": "south-attleboro"
+      },
+      {
+        "agencyId": "ripta",
+        "stationName": "South Attleboro",
+        "stationId": "south-attleboro",
+        "feedStopIds": [
+          "72125",
+          "72300"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mbta": {
+        "dx": 57.35,
+        "dy": 0
+      },
+      "ripta": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "lrta-mbta-laheyclinic",
     "endpoints": [
       {
@@ -630,6 +713,23 @@
         "dy": 0
       }
     }
+  },
+  {
+    "id": "lrta-nashua-transit-system-pheasantlanemall",
+    "endpoints": [
+      {
+        "agencyId": "lrta",
+        "stationName": "Pheasant Lane",
+        "feedStopIds": [
+          "0:38"
+        ]
+      },
+      {
+        "agencyId": "nashua-transit-system",
+        "stationName": "Pheasant Lane Mall",
+        "stationId": "pheasant-lane"
+      }
+    ]
   },
   {
     "id": "mbta-meva-andover",
@@ -755,42 +855,6 @@
       "mbta": {
         "dx": 57.35,
         "dy": 0
-      }
-    }
-  },
-  {
-    "id": "gatra-mbta-ripta-southattleboro",
-    "endpoints": [
-      {
-        "agencyId": "gatra",
-        "stationName": "Market Basket",
-        "feedStopIds": [
-          "0_2332283"
-        ]
-      },
-      {
-        "agencyId": "mbta",
-        "stationName": "South Attleboro",
-        "stationId": "south-attleboro"
-      },
-      {
-        "agencyId": "ripta",
-        "stationName": "South Attleboro",
-        "stationId": "south-attleboro",
-        "feedStopIds": [
-          "72125",
-          "72300"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "mbta": {
-        "dx": 57.35,
-        "dy": 0
-      },
-      "ripta": {
-        "dx": 0,
-        "dy": -28
       }
     }
   },
