@@ -1,0 +1,505 @@
+{
+  "viewBoxWidth": 2224,
+  "viewBoxHeight": 1612,
+  "lines": [
+    {
+      "id": "TL-3",
+      "name": "Town Route",
+      "color": "#0172C1",
+      "points": [
+        {
+          "x": 2040,
+          "y": 160
+        },
+        {
+          "x": 2000,
+          "y": 120
+        },
+        {
+          "x": 1940,
+          "y": 120
+        },
+        {
+          "x": 1700,
+          "y": 360
+        },
+        {
+          "x": 1700,
+          "y": 540
+        },
+        {
+          "x": 1760,
+          "y": 600
+        },
+        {
+          "x": 1760,
+          "y": 620
+        },
+        {
+          "x": 1720,
+          "y": 660
+        },
+        {
+          "x": 1720,
+          "y": 680
+        },
+        {
+          "x": 1660,
+          "y": 620
+        },
+        {
+          "x": 1420,
+          "y": 620
+        },
+        {
+          "x": 1340,
+          "y": 540
+        },
+        {
+          "x": 1340,
+          "y": 320
+        },
+        {
+          "x": 1160,
+          "y": 500
+        },
+        {
+          "x": 1160,
+          "y": 540
+        },
+        {
+          "x": 1200,
+          "y": 580
+        },
+        {
+          "x": 1200,
+          "y": 600
+        },
+        {
+          "x": 1140,
+          "y": 540
+        },
+        {
+          "x": 1140,
+          "y": 400
+        },
+        {
+          "x": 520,
+          "y": 1020
+        },
+        {
+          "x": 520,
+          "y": 1080
+        },
+        {
+          "x": 380,
+          "y": 1220
+        },
+        {
+          "x": 380,
+          "y": 1380
+        },
+        {
+          "x": 340,
+          "y": 1420
+        },
+        {
+          "x": 340,
+          "y": 1540
+        },
+        {
+          "x": 240,
+          "y": 1440
+        },
+        {
+          "x": 240,
+          "y": 1360
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "alyeska-tramway",
+      "name": "Alyeska Tramway",
+      "x": 2040,
+      "y": 160,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 2056,
+        "y": 165,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tram-lot-a",
+      "name": "Tram Lot A",
+      "x": 1940,
+      "y": 120,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 1956,
+        "y": 125,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brighton",
+      "name": "Brighton",
+      "x": 1700,
+      "y": 540,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 1716,
+        "y": 545,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "olympic",
+      "name": "Olympic Mountain Loop",
+      "x": 1760,
+      "y": 620,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 1776,
+        "y": 625,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "daylodge",
+      "name": "Daylodge",
+      "x": 1720,
+      "y": 680,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 1736,
+        "y": 685,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brewing",
+      "name": "Girdwood Brewing",
+      "x": 1420,
+      "y": 620,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 1436,
+        "y": 625,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "downtown",
+      "name": "Downtown Girdwood",
+      "x": 1160,
+      "y": 540,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 1176,
+        "y": 545,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "community-center",
+      "name": "Community Center",
+      "x": 1200,
+      "y": 600,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 1216,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "double-musky",
+      "name": "Double Musky",
+      "x": 1140,
+      "y": 400,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 1156,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "school",
+      "name": "Girdwood School",
+      "x": 1340,
+      "y": 320,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 1356,
+        "y": 325,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "telemark",
+      "name": "Telemark",
+      "x": 520,
+      "y": 1080,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 536,
+        "y": 1085,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "forest-service",
+      "name": "Forest Service",
+      "x": 380,
+      "y": 1380,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 396,
+        "y": 1385,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "coast-pizza",
+      "name": "Coast Pizza",
+      "x": 340,
+      "y": 1540,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 356,
+        "y": 1545,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "train-depot",
+      "name": "Train Depot",
+      "x": 240,
+      "y": 1360,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 256,
+        "y": 1365,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "TL-3": [
+      "alyeska-tramway",
+      "tram-lot-a",
+      "brighton",
+      "olympic",
+      "daylodge",
+      "brewing",
+      "school",
+      "downtown",
+      "community-center",
+      "double-musky",
+      "telemark",
+      "forest-service",
+      "coast-pizza",
+      "train-depot"
+    ]
+  },
+  "stationAliases": {
+    "id:TL-56": "alyeska-tramway",
+    "id:TL-74": "alyeska-tramway",
+    "id:TL-57": "tram-lot-a",
+    "id:TL-73": "tram-lot-a",
+    "id:TL-58": "brighton",
+    "id:TL-72": "brighton",
+    "id:TL-59": "olympic",
+    "id:TL-78": "olympic",
+    "id:TL-60": "daylodge",
+    "id:TL-82": "daylodge",
+    "id:TL-83": "daylodge",
+    "id:TL-61": "brewing",
+    "id:TL-81": "brewing",
+    "id:TL-62": "downtown",
+    "id:TL-76": "downtown",
+    "id:TL-63": "community-center",
+    "id:TL-64": "double-musky",
+    "id:TL-84": "school",
+    "id:TL-65": "telemark",
+    "id:TL-66": "forest-service",
+    "id:TL-67": "coast-pizza",
+    "id:TL-107": "train-depot"
+  },
+  "stationIndex": [
+    {
+      "id": "alyeska-tramway",
+      "schematicId": "alyeska-tramway",
+      "name": "Alyeska Tramway",
+      "lat": 60.970593,
+      "lon": -149.097025,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-56", "TL-74"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "brighton",
+      "schematicId": "brighton",
+      "name": "Brighton",
+      "lat": 60.9623400936,
+      "lon": -149.1121638293,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-58", "TL-72"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "TL-67",
+      "schematicId": "coast-pizza",
+      "name": "Coast Pizza",
+      "lat": 60.941252,
+      "lon": -149.172084,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-67"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "TL-63",
+      "schematicId": "community-center",
+      "name": "Community Center",
+      "lat": 60.961121,
+      "lon": -149.134405,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-63"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "daylodge",
+      "schematicId": "daylodge",
+      "name": "Daylodge",
+      "lat": 60.959335,
+      "lon": -149.111456,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-60", "TL-82", "TL-83"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "TL-64",
+      "schematicId": "double-musky",
+      "name": "Double Musky",
+      "lat": 60.9656414141,
+      "lon": -149.136454254,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-64"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "downtown",
+      "schematicId": "downtown",
+      "name": "Downtown Girdwood",
+      "lat": 60.962597,
+      "lon": -149.135987,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-62", "TL-76"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "TL-66",
+      "schematicId": "forest-service",
+      "name": "Forest Service",
+      "lat": 60.9444257371,
+      "lon": -149.170024373,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-66"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "brewing",
+      "schematicId": "brewing",
+      "name": "Girdwood Brewing",
+      "lat": 60.9609211584,
+      "lon": -149.1240367081,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-61", "TL-81"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "TL-84",
+      "schematicId": "school",
+      "name": "Girdwood School",
+      "lat": 60.9674586881,
+      "lon": -149.1282683558,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-84"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "olympic",
+      "schematicId": "olympic",
+      "name": "Olympic Mountain Loop",
+      "lat": 60.9609645121,
+      "lon": -149.1096054864,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-59", "TL-78"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "TL-65",
+      "schematicId": "telemark",
+      "name": "Telemark",
+      "lat": 60.951001,
+      "lon": -149.164376,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-65"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "TL-107",
+      "schematicId": "train-depot",
+      "name": "Train Depot",
+      "lat": 60.945004102,
+      "lon": -149.176579869,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-107"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "tram-lot-a",
+      "schematicId": "tram-lot-a",
+      "name": "Tram Lot A",
+      "lat": 60.971561,
+      "lon": -149.101778,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-57", "TL-73"],
+      "departureRouteIds": ["TL-3"]
+    }
+  ],
+  "badges": [
+    {
+      "line": "TL-3",
+      "num": "Town",
+      "x": 830,
+      "y": 710,
+      "color": "#0172C1",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 188,
+      "maxX": 2204,
+      "minY": 68,
+      "maxY": 1592
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -149.176579869,
+    "refLonEast": -149.13238271955555,
+    "refXWest": 240,
+    "refXEast": 1240,
+    "refLatNorth": 60.9715505,
+    "refLatSouth": 60.950104105402595,
+    "refYNorth": 120,
+    "refYSouth": 1120
+  }
+}
