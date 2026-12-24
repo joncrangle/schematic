@@ -5,11 +5,8 @@
       "lastServiceDate": "20271231"
     },
     "akron-metro": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "c5aaf958392da8268068b66a57ac111889214ec80e5346cf1d273268ccab8a29",
+      "lastServiceDate": "20270116"
     },
     "albany-transit": {
       "waiting": {
@@ -59,11 +56,8 @@
       }
     },
     "arlington-transit": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "c91bd7eb395b3ad527c02523dd56d599f09a64184591fb7f5450d3c12b77a9ba",
+      "lastServiceDate": "20271231"
     },
     "ashcroft": {
       "feedHash": "9a375fc45704c2b19cdf05fe04787ddbf7d8f761f52b2828d97ac89724a1139e",
@@ -196,20 +190,12 @@
       }
     },
     "butte-b-line": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "a9a26a53ac22e2bcaeda22a5f78ada287db4a432a56410d742665969979c2988",
+      "lastServiceDate": "20270130"
     },
     "calabasas-transit": {
-      "feedHash": "a9745e77e63ea91c5ff5323ddbfe67a15ee787e4ff1a2eeac9089e8522863ff0",
-      "lastServiceDate": "20270801",
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "777f9b7e6d5e362de860bf6ca84c09c3e04f955e83fd796b44028d491d88b637",
+      "lastServiceDate": "20270801"
     },
     "calgary-transit": {
       "feedHash": "c3b2162687821063be6ed1242e595a32d8a46503ab46a235b9d2f52e049a612d",
@@ -452,20 +438,12 @@
       "lastServiceDate": "20271231"
     },
     "cttransit": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "e5990f88aa44685439a5c7a55ad67486fe9f6a6d168916ea0e4741a8c6e08946",
+      "lastServiceDate": "20270109"
     },
     "culver-citybus": {
       "feedHash": "dcef8a1bea2e3444df88d579f3b26fa2666bd66730dd90ec2791b7cc35e15292",
-      "lastServiceDate": "20270221",
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "lastServiceDate": "20270221"
     },
     "cyride": {
       "feedHash": "252aa13670f0c10cb1708c9d7ac4780795cc40b72d5aef01d58441b96f7e5171",
@@ -493,11 +471,8 @@
       }
     },
     "dash-alexandria": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "18f21cd7b78cfd916b86ff7bed9fb098b09faf4a3b1e73ef2b7f16c5a9ee2032",
+      "lastServiceDate": "20271114"
     },
     "davenport-citibus": {
       "feedHash": "f25fa1c6797860de225dbd4baae0d3777dd05b01939e881ad612d4a174c01976",
@@ -566,11 +541,8 @@
       "lastServiceDate": "20270613"
     },
     "fairfax-connector": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "7bafa4583d8d84abd69b1773b0249e5b57a29c1baf6c3cf43ad223eb90bf6446",
+      "lastServiceDate": "20280930"
     },
     "fallsride": {
       "feedHash": "471486bc594552e9cc90f9fdd93c3a16dab8d1fc3bc512dc60f5feb39d8aee73",
@@ -730,11 +702,8 @@
       "lastServiceDate": "20270116"
     },
     "hart": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "6b0ee53167f0d398bd4427f7baaad8e725f979b19556c0948af769f7e690bc0c",
+      "lastServiceDate": "20270508"
     },
     "hartransit": {
       "waiting": {
@@ -1235,11 +1204,8 @@
       }
     },
     "octa": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "09448965ef029e7b57cc3426097d84e453ae638b33c1a9abf1e61f0eb2dc57e8",
+      "lastServiceDate": "20270213"
     },
     "ojai-trolley": {
       "feedHash": "9ef7c1a018a349ed8c171c169e918639e47013ba64c31dd6adc164e83ba63c34",
@@ -1361,11 +1327,8 @@
       }
     },
     "pvta": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "3d0ca8955a00af5ce3bee48803a8ea4cee32628afbfbc906a7c3c21c3eadb9d4",
+      "lastServiceDate": "20270306"
     },
     "quesnel": {
       "feedHash": "610915a0c2a8b536ad23d4b077a0ba6f84d70b8b5b9d9b5d31c4c7210d327f72",
@@ -1449,11 +1412,8 @@
       }
     },
     "roseville-transit": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "485ed17222881fb104f73b463b004ed4bd4be1939148c505a98fb5994402dee5",
+      "lastServiceDate": "20271130"
     },
     "route-130-connection": {
       "feedHash": "101d7714966e0ec909ab4a1cd79957ebd6eb53ab0f21bf9894bf116668b3cce4",
@@ -1471,11 +1431,8 @@
       "lastServiceDate": "20270319"
     },
     "rtc-southern-nevada": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "3eb474e50bfa7257146fcd1c1b070a9b0fce3234cb5217651f66938a0d3e6255",
+      "lastServiceDate": "20270821"
     },
     "rtd-denver": {
       "feedHash": "5ecb3dbed175cabbecc4a6ffe2d46511735fd295f9eb75f16ba3b4753ad13506",
@@ -1491,11 +1448,8 @@
       "lastServiceDate": "20270404"
     },
     "rutgers-nb": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "cc21e9438e7db0a37d30df440a991a2b93eab65a87cc7cb5ae837eebbb7a3326",
+      "lastServiceDate": "20271209"
     },
     "rvta": {
       "waiting": {
@@ -1552,11 +1506,8 @@
       }
     },
     "santa-maria-regional-transit": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "94a4795d128111a9178137ebd36ad537bbc5c1800541119f29a23abeb2774a49",
+      "lastServiceDate": "20280104"
     },
     "santa-rosa-citybus": {
       "waiting": {
@@ -1737,12 +1688,8 @@
       "lastServiceDate": "20270321"
     },
     "sto": {
-      "waiting": {
-        "feedHash": "9a7a385091fc13c45d64b216d0734430c590517863e0ddd59c1fab59002cb51e",
-        "since": "2026-12-22",
-        "runs": 2
-      },
-      "failingSince": "2026-12-23"
+      "feedHash": "c6c8b577ffa7173813acf787dc4e014fca14bdc15e3b37fd2c2c1970a143fc0c",
+      "lastServiceDate": "20270217"
     },
     "stratford": {
       "feedHash": "4f0e525d31a4be6366411a01c92843865b6373d662afed939cd4b5e8c6f932c4",
@@ -1844,11 +1791,8 @@
       "lastServiceDate": "20261231"
     },
     "torrance-transit": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "de1fb14072afa70bd36224d4b438b5c05e5367dd4f4fd1ae766e1f44d8a63c15",
+      "lastServiceDate": "20270109"
     },
     "tracer": {
       "waiting": {
@@ -1953,13 +1897,8 @@
       }
     },
     "vre": {
-      "feedHash": "aaa3ea6359ab609031ea05d3078634114f846eca9e0de272247569444b2e0678",
-      "lastServiceDate": "20270321",
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "b2fa718db588490e4b676529279ddeca817c6f0db81c918e82b2def5a8700157",
+      "lastServiceDate": "20270324"
     },
     "waco-transit": {
       "waiting": {
@@ -1988,25 +1927,15 @@
     },
     "wego": {
       "feedHash": "416639df0379dff563673835383e1cf3032d5d8dc11192a866ab486492c39ae6",
-      "lastServiceDate": "20270703",
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "lastServiceDate": "20270703"
     },
     "west-coast": {
       "feedHash": "40a12b3d37429838f1e7c0cde17b2ccd5472053d6f9106baf3b10d186bf6f090",
       "lastServiceDate": "20270403"
     },
     "west-hollywood-cityline": {
-      "feedHash": "59830e3ddf7aca4bf529417af88bc12261a873c8b56e1499f2d65ac1ed7335ba",
-      "lastServiceDate": "20271027",
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-24",
-        "runs": 0
-      }
+      "feedHash": "0c8ce42949c7afaa404d758c58c78891fcb5ead178190c0e7df3832ba1c5a93c",
+      "lastServiceDate": "20271027"
     },
     "west-kootenay": {
       "feedHash": "de61bb4ffc97c3c7b5aff4e99e44dd7de56289ed1fd288ec75401f1844546ba5",

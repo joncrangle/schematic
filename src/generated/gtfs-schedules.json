@@ -4923,15 +4923,15 @@
       }
     },
     "roseville-transit": {
-      "sourceHash": "448ea03bc93bebf9d99329da819b3273fbcd810dc3545213a480325f6f776da9",
+      "sourceHash": "485ed17222881fb104f73b463b004ed4bd4be1939148c505a98fb5994402dee5",
       "serviceDates": {
         "from": "20250620",
         "to": "20271130"
       },
       "packs": [
         {
-          "hash": "d89678da56105b621ebb43d35b2fb05c28e14175429de03f6eba7b0b7e53a16d",
-          "bytes": 29037
+          "hash": "d1a4beef74f568e15a5d0e69d4c992d15ebc9217e3471157f2f1c44ca797a77f",
+          "bytes": 29586
         }
       ],
       "routes": {
@@ -4999,6 +4999,9 @@
           0
         ],
         "Commuter PM 9": [
+          0
+        ],
+        "Game Day Express": [
           0
         ],
         "Local Route A": [
@@ -5980,15 +5983,15 @@
       }
     },
     "rutgers-nb": {
-      "sourceHash": "f301efba6ea6b445270fb24f0f46742bddec4363c874bb6c5cb00aa19e085207",
+      "sourceHash": "cc21e9438e7db0a37d30df440a991a2b93eab65a87cc7cb5ae837eebbb7a3326",
       "serviceDates": {
         "from": "20260703",
         "to": "20271209"
       },
       "packs": [
         {
-          "hash": "2c2b41c5cdaf8c9633ab0cfba197d327941d9e85932dfe35995d2225e0c29cf9",
-          "bytes": 186961
+          "hash": "7817b7b7656a58ce66d087a15adcfafdf1e42f432f87bd572e70d48bd0431211",
+          "bytes": 181355
         }
       ],
       "routes": {
@@ -6471,15 +6474,15 @@
       }
     },
     "santa-maria-regional-transit": {
-      "sourceHash": "6d6a569e4f814350282204a25d5fedcf7b04d2e03bff2682a9162e67aa533131",
+      "sourceHash": "94a4795d128111a9178137ebd36ad537bbc5c1800541119f29a23abeb2774a49",
       "serviceDates": {
         "from": "20240527",
         "to": "20280104"
       },
       "packs": [
         {
-          "hash": "310bed9ea87ef53efdccd25682834ea6059bf2da3966c3e85c83d883537c98f7",
-          "bytes": 91870
+          "hash": "7991730e433176151e55c6f68c14b49f43057937a382393ffd46d298ab728760",
+          "bytes": 91680
         }
       ],
       "routes": {
@@ -8004,15 +8007,15 @@
       }
     },
     "west-hollywood-cityline": {
-      "sourceHash": "5395fb686a54f62ff5bce6a70a9aa4cfb4b81e821b60de7a7dec1a083937a157",
+      "sourceHash": "0c8ce42949c7afaa404d758c58c78891fcb5ead178190c0e7df3832ba1c5a93c",
       "serviceDates": {
         "from": "20261009",
         "to": "20271027"
       },
       "packs": [
         {
-          "hash": "74c5acc773d1b26bbf7cc22d8f933a1dd2e7e3ec337b8f9030c8d2e5acbf976d",
-          "bytes": 22826
+          "hash": "92700cf522d832c0546fc71914c721808b4c970687ae48eada298271b0ad5db7",
+          "bytes": 22878
         }
       ],
       "routes": {
