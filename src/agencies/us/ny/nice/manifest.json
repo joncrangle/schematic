@@ -71,8 +71,7 @@
   "popularSurfaceRoutes": ["n6", "n4", "n22", "n24", "n40", "n15", "n70", "n20G", "n35", "n16C"],
   "modes": ["bus"],
   "stationService": {
-    "routeType": "bus",
-    "livePredictions": false
+    "routeType": "bus"
   },
   "routeShortNames": {
     "n31X": "n31X/M",
