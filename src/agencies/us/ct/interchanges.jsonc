@@ -4,6 +4,673 @@
 
 [
   {
+    "id": "cttransit-flixbus-us-downtownnewbritain",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Downtown New Britain",
+        "stationId": "new-britain"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "New Britain",
+        "feedStopIds": [
+          "3112c9b1-506e-4687-9cf6-f1b97adef273"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cttransit-hartransit-norwalk-transit-district-norwalk",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Norwalk",
+        "stationId": "norwalk",
+        "feedStopIds": [
+          "12269",
+          "6898",
+          "6906",
+          "8958"
+        ]
+      },
+      {
+        "agencyId": "hartransit",
+        "stationName": "Norwalk WHEELS Hub",
+        "stationId": "wheels-hub"
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Burnell Boulevard Hub",
+        "stationId": "burnell",
+        "feedStopIds": [
+          "232",
+          "24",
+          "25",
+          "26",
+          "262",
+          "9"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "norwalk-transit-district": {
+        "dx": 83,
+        "dy": -28,
+        "layout": "vertical"
+      },
+      "hartransit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "cttransit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "cttransit-metro-north-ansonia",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Main St @ Kingston Dr",
+        "feedStopIds": [
+          "6155",
+          "6156",
+          "6157",
+          "6159",
+          "6233",
+          "6234",
+          "6235",
+          "6238",
+          "8538",
+          "9364"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Ansonia",
+        "feedStopIds": [
+          "168"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cttransit-metro-north-beaconfalls",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "N Main St @ Irving Gas",
+        "feedStopIds": [
+          "11896"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Beacon Falls",
+        "feedStopIds": [
+          "170"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cttransit-metro-north-darien",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Darien",
+        "stationId": "darien",
+        "feedStopIds": [
+          "6879",
+          "6881",
+          "6883",
+          "6926",
+          "6927",
+          "6928",
+          "6976",
+          "7487",
+          "9037"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Darien",
+        "feedStopIds": [
+          "128"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cttransit-metro-north-derbyshelton",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Main St @ Derby Railroad Station",
+        "feedStopIds": [
+          "8693"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Derby-Shelton",
+        "stationId": "derby-shelton"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-metro-north-glenbrook",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Cresent St @ Glenbrook RR Station",
+        "feedStopIds": [
+          "6957",
+          "6958",
+          "6994",
+          "6995",
+          "6996",
+          "6997",
+          "7488"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Glenbrook",
+        "stationId": "glenbrook"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-metro-north-naugatuck",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "N Church St @ Water St",
+        "feedStopIds": [
+          "11831",
+          "11832",
+          "11846",
+          "11847"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Naugatuck",
+        "stationId": "naugatuck"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-metro-north-norotonheights",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Heights Rd @ Hollow Tree Ridge Rd",
+        "feedStopIds": [
+          "12526",
+          "6965",
+          "6967",
+          "6969",
+          "6983",
+          "6984",
+          "6985"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Noroton Heights",
+        "feedStopIds": [
+          "127"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cttransit-metro-north-norwalk-transit-district-greenwich",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Railroad Ave @ opp Greenwich Railroad Station",
+        "feedStopIds": [
+          "7147",
+          "7148",
+          "7149",
+          "7232",
+          "7233",
+          "7234"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Greenwich",
+        "feedStopIds": [
+          "116"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Greenwich Station",
+        "feedStopIds": [
+          "212"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cttransit-metro-north-norwalk-transit-district-milford",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "N Broad St @ River St",
+        "feedStopIds": [
+          "5250",
+          "5251",
+          "5253",
+          "9381"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Milford Station",
+        "feedStopIds": [
+          "145"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Milford Station",
+        "stationId": "milford",
+        "feedStopIds": [
+          "151",
+          "154",
+          "193",
+          "199"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cttransit-metro-north-oldgreenwich",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Sound Beach Ave @ Old Greenwich RR Stn",
+        "feedStopIds": [
+          "7379",
+          "7381",
+          "7393",
+          "7394",
+          "9403",
+          "9404"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Old Greenwich",
+        "feedStopIds": [
+          "121"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cttransit-metro-north-seymour",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Main St @ Opp Bank St",
+        "feedStopIds": [
+          "6187",
+          "6189",
+          "6190",
+          "6191",
+          "6199",
+          "6200",
+          "6201",
+          "6203"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Seymour",
+        "feedStopIds": [
+          "169"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cttransit-metro-north-springdale",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Hope St @ Springdale RR Stn",
+        "feedStopIds": [
+          "12151",
+          "12152",
+          "12713",
+          "6644",
+          "6645",
+          "6656",
+          "6828",
+          "6829",
+          "6830",
+          "6831",
+          "7509",
+          "7510",
+          "7547",
+          "8947"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Springdale",
+        "stationId": "springdale"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-metro-north-waterburygreen",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Waterbury Station",
+        "stationId": "waterbury-stn",
+        "feedStopIds": [
+          "11094",
+          "11119",
+          "11120",
+          "11160",
+          "11243",
+          "11244",
+          "11294",
+          "11345",
+          "11370",
+          "11371",
+          "11657",
+          "11658",
+          "11683",
+          "12349",
+          "12351",
+          "12352",
+          "13021",
+          "5479",
+          "5480",
+          "5481",
+          "5482",
+          "5484",
+          "8703"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Waterbury",
+        "stationId": "waterbury"
+      }
+    ],
+    "badgeOffsets": {
+      "cttransit": {
+        "dx": -80.45,
+        "dy": 0
+      },
+      "metro-north": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "cttransit-metro-north-westhaven",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "West Haven RR Station",
+        "feedStopIds": [
+          "13523",
+          "3495",
+          "3496",
+          "4176",
+          "4230",
+          "4231",
+          "4232",
+          "4233",
+          "4235",
+          "4236",
+          "4238",
+          "4239",
+          "4242",
+          "8374"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "West Haven",
+        "feedStopIds": [
+          "190"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cttransit-norwalk-transit-district-connecticutavenue-8b8310cf7ee2",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Connecticut Ave @ Pearl Vision",
+        "feedStopIds": [
+          "6903",
+          "6904",
+          "6913"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Connecticut Avenue",
+        "stationId": "conn-ave"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-norwalk-transit-district-connecticutavenue-c183f1e0abf4",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Connecticut Ave @ Scribner Ave",
+        "feedStopIds": [
+          "6892",
+          "6912"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Connecticut Avenue",
+        "stationId": "conn-ave"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-norwalk-transit-district-connecticutpostmall",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "CT Post Mall @ CT Post Mall Transit Hub",
+        "feedStopIds": [
+          "5264",
+          "5878",
+          "5888",
+          "8620"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Connecticut Post Mall",
+        "stationId": "conn-post"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-norwalk-transit-district-greenwich",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Greenwich",
+        "stationId": "greenwich"
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Mason & Amogerone",
+        "feedStopIds": [
+          "216",
+          "218"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cttransit-norwalk-transit-district-norwalkcommunitycollege",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Norwalk Comm College @ West Campus",
+        "feedStopIds": [
+          "9231"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Norwalk Community College",
+        "stationId": "ncc"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-norwalk-transit-district-norwalkhospital",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Van Buren Ave @ Maple St",
+        "feedStopIds": [
+          "6896",
+          "6909"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Norwalk Hospital",
+        "stationId": "hospital"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-windham-region-transit-ecsuhighst",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "High St @ Washburn St",
+        "feedStopIds": [
+          "13270",
+          "13274"
+        ]
+      },
+      {
+        "agencyId": "windham-region-transit",
+        "stationName": "ECSU High St",
+        "stationId": "ecsu"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-windham-region-transit-fosterdratrt195",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "South Frontage Rd @ WRTD Bus Lot",
+        "feedStopIds": [
+          "10634"
+        ]
+      },
+      {
+        "agencyId": "windham-region-transit",
+        "stationName": "Foster Dr at Rt 195",
+        "stationId": "foster"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-windham-region-transit-storrsnashzimmercenter-5d8b488f4d55",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Royce Cir @ Nash-Zimmer Transportation Center",
+        "feedStopIds": [
+          "12794"
+        ]
+      },
+      {
+        "agencyId": "windham-region-transit",
+        "stationName": "Storrs Nash-Zimmer Center",
+        "stationId": "storrs-nztc"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-windham-region-transit-storrsnashzimmercenter-91ca40870d05",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Storrs Rd @ E O Smith High School",
+        "feedStopIds": [
+          "13038",
+          "13041"
+        ]
+      },
+      {
+        "agencyId": "windham-region-transit",
+        "stationName": "Storrs Nash-Zimmer Center",
+        "stationId": "storrs-nztc"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-windham-region-transit-uconnrosebrookshouse",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Storrs Rd @ UCONN Whitney Hall",
+        "feedStopIds": [
+          "12793",
+          "12795"
+        ]
+      },
+      {
+        "agencyId": "windham-region-transit",
+        "stationName": "UConn Rosebrooks House",
+        "stationId": "uconn-rosebrooks"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-windham-region-transit-windhamintermodalcenter",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Walnut St @ Windham Intermodal Trans Ctr",
+        "feedStopIds": [
+          "13574"
+        ]
+      },
+      {
+        "agencyId": "windham-region-transit",
+        "stationName": "Windham Intermodal Center",
+        "stationId": "wic"
+      }
+    ]
+  },
+  {
     "id": "hartransit-metro-north-bethel",
     "endpoints": [
       {
@@ -161,38 +828,6 @@
         "stationId": "southeast"
       }
     ]
-  },
-  {
-    "id": "hartransit-norwalk-transit-district-norwalkwheelshub",
-    "endpoints": [
-      {
-        "agencyId": "hartransit",
-        "stationName": "Norwalk WHEELS Hub",
-        "stationId": "wheels-hub"
-      },
-      {
-        "agencyId": "norwalk-transit-district",
-        "stationName": "Burnell Boulevard Hub",
-        "stationId": "burnell",
-        "feedStopIds": [
-          "232",
-          "25",
-          "26",
-          "262",
-          "9"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "norwalk-transit-district": {
-        "dx": 82.6,
-        "dy": -28
-      },
-      "hartransit": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
   },
   {
     "id": "hartransit-norwalk-transit-district-walmart",

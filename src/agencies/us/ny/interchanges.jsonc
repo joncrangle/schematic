@@ -4,7 +4,7 @@
 
 [
   {
-    "id": "bee-line-flixbus-us-metro-north-whiteplainstranscenter",
+    "id": "bee-line-cttransit-flixbus-us-metro-north-whiteplainstranscenter",
     "endpoints": [
       {
         "agencyId": "bee-line",
@@ -21,8 +21,14 @@
           "4995",
           "4996",
           "5033",
-          "553"
+          "553",
+          "6"
         ]
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "White Plains",
+        "stationId": "white-plains"
       },
       {
         "agencyId": "flixbus-us",
@@ -39,14 +45,129 @@
     ],
     "badgeOffsets": {
       "bee-line": {
-        "dx": 86.45,
-        "dy": -28
+        "dx": 86,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "cttransit": {
+        "dx": 0,
+        "dy": 36,
+        "layout": "vertical"
       },
       "metro-north": {
-        "dx": -68.9,
-        "dy": -28
+        "dx": -73,
+        "dy": -36,
+        "layout": "vertical"
       }
     }
+  },
+  {
+    "id": "bee-line-cttransit-metro-north-portchester",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "Port Chester",
+        "stationId": "port-chester",
+        "feedStopIds": [
+          "1692",
+          "1693",
+          "1699",
+          "2471",
+          "2666",
+          "296",
+          "297",
+          "298",
+          "3384",
+          "4288"
+        ]
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "Port Chester",
+        "stationId": "port-chester",
+        "feedStopIds": [
+          "12064",
+          "7191",
+          "7519",
+          "8951",
+          "9209"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Port Chester",
+        "feedStopIds": [
+          "115"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "bee-line": {
+        "dx": 0,
+        "dy": 28
+      },
+      "cttransit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "bee-line-cttransit-whiteplainstranscenter-0c73da236a4f",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "White Plains TransCenter",
+        "stationId": "white-plains"
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "South Broadway @ Main St",
+        "feedStopIds": [
+          "9186",
+          "9192",
+          "9701"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-cttransit-whiteplainstranscenter-294e491ff6c2",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "White Plains TransCenter",
+        "stationId": "white-plains"
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "Martin Luther King Blvd @ Main St",
+        "feedStopIds": [
+          "8997",
+          "8998",
+          "9189",
+          "9190",
+          "9702"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-cttransit-whiteplainstranscenter-b43ff9721024",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "White Plains TransCenter",
+        "stationId": "white-plains"
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "Martine Ave @ Mamaronek Ave",
+        "feedStopIds": [
+          "9188"
+        ]
+      }
+    ]
   },
   {
     "id": "bee-line-hartransit-metro-north-katonah",
@@ -638,35 +759,6 @@
         "stationName": "Pleasantville",
         "feedStopIds": [
           "81"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bee-line-metro-north-portchester",
-    "endpoints": [
-      {
-        "agencyId": "bee-line",
-        "stationName": "Port Chester",
-        "stationId": "port-chester",
-        "feedStopIds": [
-          "1692",
-          "1693",
-          "1699",
-          "2471",
-          "2666",
-          "296",
-          "297",
-          "298",
-          "3384",
-          "4288"
-        ]
-      },
-      {
-        "agencyId": "metro-north",
-        "stationName": "Port Chester",
-        "feedStopIds": [
-          "115"
         ]
       }
     ]
