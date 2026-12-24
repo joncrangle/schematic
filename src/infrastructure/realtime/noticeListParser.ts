@@ -9,7 +9,8 @@ export interface NoticeList {
   readonly script?: string;
   /** The page loads its list through WordPress, with the token it issues every visitor. */
   readonly request?: { readonly variable: string; readonly action: string };
-  readonly items: string;
+  /** Absent when the response is itself the list. */
+  readonly items?: string;
   readonly id: string;
   readonly title: string;
   readonly description?: string;
@@ -218,7 +219,8 @@ export function decodeNoticeList(
     ? new RegExp(`<script\\b[^>]* id="${list.script}"[^>]*>([^]*?)</script`, "i").exec(body)?.[1]
     : body;
   if (embedded === undefined) throw new Error("The page holds no notice list");
-  const items = at(JSON.parse(embedded), list.items);
+  const root: unknown = JSON.parse(embedded);
+  const items = list.items === undefined ? root : at(root, list.items);
   if (!Array.isArray(items)) throw new Error("Unrecognized notice list");
   const alerts = new Map<string, GenericAlert>();
   let hasSkipped = false;

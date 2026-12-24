@@ -405,7 +405,8 @@
       },
       "body": "<!doctype html><html><body></body></html>",
       "error": true
-    }
+    },
+    {"name": "reads a response that is itself the list", "noticeList": {"title": "message", "id": "message"}, "body": "[{\"ligne\":[],\"message\":\"Holiday: Saturday schedule.\"}]", "notices": [{"id": "https://example.test/alerts#Holiday: Saturday schedule.", "title": "Holiday: Saturday schedule.", "description": "[Details](https://example.test/alerts)", "category": "notice-list-unrouted"}]}
   ],
   "request": { "variable": "Alerts", "action": "get_alerts" },
   "requests": [
