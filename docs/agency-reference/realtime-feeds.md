@@ -488,7 +488,9 @@ trains but not what leaves next. Core asks the board about those platforms alone
 request each, and hides the bulk feed's calls for the same line at that station while
 the board lists trains. If the board is empty or fails, the bulk feed stands. List
 only platforms where the line starts, since a through platform would lose its other
-direction.
+direction. It also saves requests at a hub when the board covers a whole line: list every
+platform of that line, in both directions, and Core skips the bus bays. TTC's Lines 5 and 6 do
+this.
 
 Declare `addsToTripFeed` instead where the trip feed is right about every trip it names but
 names one only shortly before it starts. The board then adds the trips the feed doesn't name and
