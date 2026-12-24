@@ -508,7 +508,7 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
                 role="status"
                 aria-label={t("{{line}} advisory, {{severity}} severity", {
                   line: t(chipPresentation()!.label),
-                  severity: chipPresentation()!.severity,
+                  severity: t(chipPresentation()!.severity === "severe" ? "Severe" : "Degraded"),
                 })}
                 class={cn(
                   "inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-bold",

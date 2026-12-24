@@ -6,6 +6,7 @@ import { DEFAULT_PREFERENCES, type UserPreferences } from "~/domain/preferences/
 import { UserPreferencesProvider, useUserPreferences } from "~/context/UserPreferencesContext";
 import { I18nProvider, useI18n } from "~/i18n/I18nContext";
 import { en, type TranslationDictionary } from "~/i18n/en";
+import type { UiLocale } from "~/domain/locale";
 import { fr } from "~/i18n/fr";
 import type { PreferencesStorage } from "~/infrastructure/storage/PreferencesStorage";
 
@@ -60,7 +61,7 @@ afterEach(() => {
 describe("I18nProvider loading and switching", () => {
   it("ignores an older locale load after the rider switches back", async () => {
     const frenchLoad = deferred<TranslationDictionary>();
-    const loadDictionary = vi.fn((locale: "en-CA" | "fr-CA") =>
+    const loadDictionary = vi.fn((locale: UiLocale) =>
       locale === "fr-CA" ? frenchLoad.promise : Promise.resolve(en),
     );
     render(() => (
@@ -82,7 +83,7 @@ describe("I18nProvider loading and switching", () => {
   });
 
   it("uses English chrome and lang metadata when the selected bundle fails", async () => {
-    const failure = vi.fn(async (_locale: "en-CA" | "fr-CA") => {
+    const failure = vi.fn(async (_locale: UiLocale) => {
       throw new Error("chunk missing");
     });
     render(() => (

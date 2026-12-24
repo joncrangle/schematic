@@ -6,6 +6,7 @@ describe("UI locale negotiation", () => {
     ["fr", "fr-CA"],
     ["fr-FR", "fr-CA"],
     ["FR-ca", "fr-CA"],
+    ["es-419", "es-US"],
     ["en", "en-CA"],
     ["en-US", "en-CA"],
     ["de-DE", "en-CA"],
