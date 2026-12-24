@@ -1477,6 +1477,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...unsupportedAcceptField,
     kind: Schema.Literal("bustime"),
     format: Schema.Literal("xml"),
+    /** `compact` where the tracker codes route `Sy 54` as `SY54`: capitals, no spaces. */
+    routeCodes: Schema.optional(Schema.Literal("compact")),
   }),
   /** The text pages at `/bustime/wireless/html`, for a tenant that serves riders neither feed. */
   Schema.Struct({

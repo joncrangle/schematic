@@ -88,6 +88,41 @@ it("keeps cached countdowns anchored to the original response", async () => {
   const second = await Effect.runPromise(s.fetchRealtime(topology, filter));
   expect(second.arrivals[0].predictedTime).toBe(first.arrivals[0].predictedTime);
 });
+it("matches compact route codes to spaced timetable route ids", async () => {
+  const asked: string[] = [];
+  const result = await Effect.runPromise(
+    createGenericGtfsRealtimeSource({
+      agencyId: "sample",
+      feeds: [
+        {
+          kind: "bustime",
+          format: "xml",
+          url: `https://sample.test/bustime/${++serial}`,
+          routeCodes: "compact",
+        },
+      ],
+      now: () => now,
+      getSourceAgencyScope: () =>
+        Effect.succeed({
+          routeIds: new Set(["Sy 54"]),
+          stopIds: new Set(["P"]),
+          stopsByCode: new Map([["0042", ["P"]]]),
+        }),
+      fetch: (async (input) => {
+        asked.push(String(input));
+        return new Response(
+          String(input).includes("getBuses")
+            ? "<buses><bus><id>BUS</id><rt>SY54</rt><lat>43</lat><lon>-76</lon><dn>N</dn></bus></buses>"
+            : "<stop><id>0042</id><pre><pt>3 MIN</pt><v>BUS</v><scheduled>false</scheduled><rn>SY54</rn></pre></stop>",
+          { headers: { Date: new Date(now).toUTCString() } },
+        );
+      }) as typeof fetch,
+    }).fetchRealtime(topology, { stopIds: new Set(["P"]), routeIds: new Set(["Sy 54"]) }),
+  );
+  expect(asked.find((url) => url.includes("getStopPredictions"))).toContain("route=SY54&");
+  expect(result.vehicles).toEqual([expect.objectContaining({ routeId: "Sy 54" })]);
+  expect(result.arrivals).toEqual([expect.objectContaining({ routeId: "Sy 54" })]);
+});
 it("serves DUE on canonical station platforms", async () => {
   const { createGenericStationsSource } =
     await import("~/infrastructure/realtime/genericStationsSource");
