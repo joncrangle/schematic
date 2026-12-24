@@ -2165,6 +2165,17 @@ export const RealtimeFeedConfigSchema = Schema.Union([
       }),
     ),
     /**
+     * Station boards list a block's next departures as `loneCallJoin.listsNextDepartures` does, for
+     * a feed that keeps each call under its own trip, so none is renamed. The seed files the blocks
+     * of these routes alone. Opt-in; reseed after declaring it.
+     */
+    nextBlockDepartures: Schema.optional(
+      Schema.Struct({
+        timeZone: TimeZoneSchema,
+        routeIds: Schema.Array(NonBlankStringSchema).check(Schema.isMinLength(1)),
+      }),
+    ),
+    /**
      * With `drop`, a trip outside the published schedule dates needs a tracked vehicle, a
      * stated delay or a feed-published offset. It hides unproven live trips too. Opt-in.
      */
@@ -2191,6 +2202,18 @@ export const RealtimeFeedConfigSchema = Schema.Union([
         return {
           path: ["loneCallJoin"],
           issue: "can't be combined with another join, completeTripUpdates or idNamespace",
+        };
+      if (
+        feed.nextBlockDepartures &&
+        (feed.loneCallJoin ||
+          feed.tripJoin ||
+          feed.stripTripIdSuffixPattern ||
+          feed.duplicateTripIdSuffixPattern ||
+          feed.idNamespace)
+      )
+        return {
+          path: ["nextBlockDepartures"],
+          issue: "requires the feed's trip IDs to be the timetable's, without loneCallJoin",
         };
       if (
         feed.stripTripIdSuffixPattern &&

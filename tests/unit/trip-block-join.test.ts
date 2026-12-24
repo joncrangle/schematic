@@ -297,3 +297,130 @@ it("adds next departures to a board once, and none for a cancelled or untracked 
     ["named", 14, true],
   ]);
 });
+
+it("files and reads the blocks of the declared routes, on whatever day they run", async () => {
+  const daily = gtfsZip({
+    "routes.txt": "route_id,route_type,route_short_name\nR7,3,7\nR8,3,8\n",
+    "trips.txt":
+      "route_id,service_id,trip_id,direction_id,block_id\nR7,today,now,0,B1\nR7,today,next,1,B1\nR7,past,old,0,B1\nR8,today,other,0,B2\n",
+    "stops.txt": "stop_id,stop_name,stop_lat,stop_lon\nfirst,First,28,-82\nlast,Last,28.1,-82\n",
+    "stop_times.txt": ["now,8", "next,9", "old,8", "other,8"].reduce((rows, trip) => {
+      const [id, hour] = trip.split(",");
+      return `${rows}${id},first,1,${hour}:00:00\n${id},last,2,${hour}:30:00\n`;
+    }, "trip_id,stop_id,stop_sequence,departure_time\n"),
+    "calendar_dates.txt": `service_id,date,exception_type\ntoday,${new Date().toISOString().slice(0, 10).replaceAll("-", "")},1\npast,20200101,1\n`,
+  });
+  const reads = await seededReads(daily, [
+    {
+      kind: "trip_updates",
+      format: "protobuf",
+      url: "https://sample.test/trips",
+      nextBlockDepartures: { timeZone: "America/New_York", routeIds: ["R7"] },
+    },
+  ]);
+  const found = await Effect.runPromise(
+    reads.readBlockRuns(
+      new Map([
+        ["now", "R7"],
+        ["old", "R7"],
+        ["other", "R8"],
+      ]),
+    ),
+  );
+  expect([...found].map(([tripId, { next }]) => [tripId, next?.tripId])).toEqual([
+    ["now", "next"],
+    ["old", undefined],
+  ]);
+});
+
+it("never shows a late arrival, or a cancelled trip, as the block's next departure", async () => {
+  const now = Date.parse("2026-11-24T08:20:00-05:00");
+  const seconds = now / 1000;
+  const start = 8 * 3600 + 20 * 60;
+  const trip = (tripId: string, cancelled: boolean) =>
+    encodeMessage(
+      1,
+      concatBuffers(
+        encodeString(1, tripId),
+        encodeString(5, "R7"),
+        ...(cancelled ? [encodeVarintField(4, 3)] : []),
+      ),
+    );
+  // Each train ends its trip here, and the feed calls even that last arrival a departure.
+  const arriving = (tripId: string, minutes: number) => [
+    encodeMessage(
+      2,
+      concatBuffers(
+        encodeMessage(3, encodeVarintField(2, seconds + minutes * 60)),
+        encodeString(4, "platform-hub"),
+      ),
+    ),
+    encodeMessage(3, encodeString(1, `train-${tripId}`)),
+  ];
+  const entity = (tripId: string, rest: Uint8Array[] = []) =>
+    encodeMessage(
+      2,
+      concatBuffers(
+        encodeString(1, tripId),
+        encodeMessage(3, concatBuffers(trip(tripId, rest.length === 0), ...rest)),
+      ),
+    );
+  const trips = encodeFeed(seconds, [
+    entity("late", arriving("late", 5)),
+    entity("on-time", arriving("on-time", 1)),
+    entity("other", arriving("other", 2)),
+    entity("other-next"),
+  ]);
+  const nextIn: Record<string, number> = { late: -2, "on-time": 9, other: 13 };
+  const run = (tripId: string, minutes: number) => ({
+    tripId,
+    routeId: "R7",
+    directionId: 0,
+    startSeconds: start + minutes * 60,
+    firstStopId: "platform-hub",
+  });
+  const [station] = makeStationSchematic(["Hub"]).stationIndex!;
+  const source = createGenericStationsSource({
+    agencyId: "sample",
+    stations: [{ ...station!, lines: ["R7"] }],
+    splitByLine: true,
+    feeds: [
+      {
+        kind: "trip_updates",
+        url: "https://sample.test/trips",
+        format: "protobuf",
+        nextBlockDepartures: { timeZone: "America/New_York", routeIds: ["R7"] },
+      },
+    ],
+    fetch: (async () => new Response(Uint8Array.from(trips))) as unknown as typeof fetch,
+    now: () => now,
+    getTripTerminals: (_routeId, tripIds) =>
+      Effect.succeed(
+        new Map(
+          tripIds
+            .filter((tripId) => !tripId.endsWith("-next"))
+            .map((tripId) => [tripId, { stopId: "platform-hub", stopSequence: 5 }] as const),
+        ),
+      ),
+    getBlockRuns: (asked) =>
+      Effect.succeed(
+        new Map(
+          Object.entries(nextIn)
+            .filter(([tripId]) => asked.has(tripId))
+            .map(([tripId, minutes]) => [
+              tripId,
+              {
+                own: run(tripId, -30),
+                lastStopId: "platform-hub",
+                next: run(`${tripId}-next`, minutes),
+              },
+            ]),
+        ),
+      ),
+  });
+  const cards = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+  const minutes = (times: readonly number[] = []) => times.map((time) => (time - now) / 60_000);
+  const groups = cards.flatMap(({ arrivals }) => arrivals);
+  expect(groups.flatMap(({ times }) => minutes(times))).toEqual([9]);
+  expect(groups.flatMap(({ timetabledTimes }) => minutes(timetabledTimes))).toEqual([9]);
+});

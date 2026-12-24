@@ -7,7 +7,7 @@ import {
   type TripTerminal,
   type TripRoute,
 } from "~/domain/surface/boarding";
-import { serviceRunsOn, type ServiceCalendar } from "../../gtfs/schedules/artifacts";
+import { dateId, serviceRunsOn, type ServiceCalendar } from "../../gtfs/schedules/artifacts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import type { D1DatabaseBinding } from "../RuntimeBindings";
@@ -30,6 +30,15 @@ import {
   type SqliteStopRow,
 } from "../surfaceRowMappers";
 import { ensureSurfaceSchema } from "./schema";
+
+/** `serviceRunsOn` for one date, as a condition on a block row's `calendar`. */
+const RUNS_ON_SQL = `CASE json_extract(r.calendar, ?) WHEN 1 THEN 1 WHEN 2 THEN 0
+  ELSE json_extract(r.calendar, '$.start') <= ? AND json_extract(r.calendar, '$.end') >= ?
+    AND substr(json_extract(r.calendar, '$.days'), ?, 1) = '1' END`;
+const runsOnParams = (date: Date): readonly (string | number)[] => {
+  const id = dateId(date);
+  return [`$.exceptions."${id}"`, id, id, ((date.getUTCDay() + 6) % 7) + 1];
+};
 
 /**
  * Surface store shared D1 read path.
@@ -332,22 +341,29 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
       const found = new Map<string, BlockRunPair>();
       if (routeByTrip.size === 0) return found;
       await ensureSurfaceSchema(db);
-      const result = await db
-        .prepare(`SELECT r.route_id, j.value AS run
-        FROM route_trip_blocks r, json_each(r.trips) j
-        WHERE r.agency_id = ? AND r.route_id IN (SELECT value FROM json_each(?))
-          AND json_extract(j.value, '$[1]') IN (SELECT value FROM json_each(?))`)
-        .bind(
-          agencyId,
-          JSON.stringify([...new Set(routeByTrip.values())]),
-          JSON.stringify([...routeByTrip.keys()]),
-        )
-        .all<{ route_id: string; run: string }>();
-      for (const row of result.results ?? []) {
+      const readRuns = async (dates: readonly Date[]) => {
+        const missing = [...routeByTrip].filter(([tripId]) => !found.has(tripId));
+        if (missing.length === 0) return [];
+        const result = await db
+          .prepare(`SELECT r.route_id, j.value AS run
+          FROM route_trip_blocks r, json_each(r.trips) j
+          WHERE r.agency_id = ? AND r.route_id IN (SELECT value FROM json_each(?))
+            ${dates.length ? `AND (${dates.map(() => RUNS_ON_SQL).join(" OR ")})` : ""}
+            AND json_extract(j.value, '$[1]') IN (SELECT value FROM json_each(?))`)
+          .bind(
+            agencyId,
+            JSON.stringify([...new Set(missing.map(([, routeId]) => routeId))]),
+            ...dates.flatMap(runsOnParams),
+            JSON.stringify(missing.map(([tripId]) => tripId)),
+          )
+          .all<{ route_id: string; run: string }>();
+        return result.results ?? [];
+      };
+      const addRun = (row: { readonly route_id: string; readonly run: string }) => {
         const [blockStart, tripId, directionId, firstStopId, lastStopId, next] = JSON.parse(
           row.run,
         ) as [string, string, number, string?, string?, [string, string, number, number, string]?];
-        if (!firstStopId || !lastStopId) continue;
+        if (!firstStopId || !lastStopId) return;
         found.set(tripId, {
           lastStopId,
           own: {
@@ -367,7 +383,12 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
             },
           }),
         });
-      }
+      };
+      // A route filed by date holds months of trips, so only services running about now are opened.
+      const dates = [-1, 0, 1].map((days) => new Date(Date.now() + days * 86_400_000));
+      for (const row of await readRuns(dates)) addRun(row);
+      // A trip can run on a day its calendar leaves out.
+      for (const row of await readRuns([])) addRun(row);
       return found;
     });
 
