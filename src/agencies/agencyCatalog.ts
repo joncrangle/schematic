@@ -236,6 +236,8 @@ import gojoJonesboroManifestRaw from "./us/ar/gojo-jonesboro/manifest.json";
 import gojoJonesboroSchematicRaw from "./us/ar/gojo-jonesboro/schematic.json";
 import benFranklinTransitManifestRaw from "./us/wa/ben-franklin-transit/manifest.json";
 import benFranklinTransitSchematicRaw from "./us/wa/ben-franklin-transit/schematic.json";
+import startranManifestRaw from "./us/ne/startran/manifest.json";
+import startranSchematicRaw from "./us/ne/startran/schematic.json";
 import omahaMetroManifestRaw from "./us/ne/omaha-metro/manifest.json";
 import omahaMetroSchematicRaw from "./us/ne/omaha-metro/schematic.json";
 import codiacManifestRaw from "./ca/nb/codiac/manifest.json";
@@ -1513,5 +1515,6 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(worcesterWrtaManifestRaw, worcesterWrtaSchematicRaw),
   lazyDefinition(suntranManifestRaw, suntranSchematicRaw),
   lazyDefinition(citilinkFortWayneManifestRaw, citilinkFortWayneSchematicRaw),
+  lazyDefinition(startranManifestRaw, startranSchematicRaw),
   lazyDefinition(omahaMetroManifestRaw, omahaMetroSchematicRaw),
 ];
