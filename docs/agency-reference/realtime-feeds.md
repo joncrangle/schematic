@@ -318,6 +318,18 @@ before declaring it. At five BART terminals on
 2026-12-23, all 77 zero-delay trips seen 20 to 30 minutes ahead whose outcome
 showed later stated a delay.
 
+A feed can also run part of a line as separate trips whose IDs the timetable
+lacks and which state no route, so nothing tells a board their line.
+`unlistedTripPatterns` places them by where they call. Each pattern lists
+`stopIds` in order, the `routeId` and `directionId` they run on, the `endStopId`
+the train goes on to, and a horizon in `withinMinutes`. A trip is placed only when
+its listed calls are exactly the pattern's last ones, so list only platforms that
+trains use in that one direction, and start a pattern at a shared terminal
+platform only when a later call follows it. A trip with any other call stays
+hidden. BART's Antioch shuttle needs it: Antioch platform 2 sees arrivals and
+departures, so a lone call there is never placed. Check the platforms again when
+the timetable changes.
+
 RTD Denver sometimes stops refreshing a light rail fix mid-trip, so after five
 minutes Core drops that trip too, unless it shows live evidence of its own. In
 samples from 10:36 to 11:53 UTC on 2026-11-30, 10 of 30 observations of started

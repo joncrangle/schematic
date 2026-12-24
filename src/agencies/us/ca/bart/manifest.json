@@ -84,7 +84,23 @@
             "W40-3"
           ],
           "withinMinutes": 30
-        }
+        },
+        "unlistedTripPatterns": [
+          {
+            "stopIds": ["E30-2", "E20-2"],
+            "routeId": "1",
+            "directionId": 1,
+            "endStopId": "C80-2",
+            "withinMinutes": 30
+          },
+          {
+            "stopIds": ["E20-1"],
+            "routeId": "2",
+            "directionId": 0,
+            "endStopId": "E30-2",
+            "withinMinutes": 30
+          }
+        ]
       }
     ]
   },
