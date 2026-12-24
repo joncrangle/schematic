@@ -7586,15 +7586,15 @@
       }
     },
     "tracer": {
-      "sourceHash": "3df32244d365736d064b2e3734d5cf87530863680d10b3676581d49d6b383e31",
+      "sourceHash": "dc490ddcda5216b464827052c46308e89fe6ddd668f563b0b149cb04f8a02f1f",
       "serviceDates": {
         "from": "20250630",
-        "to": "20271229"
+        "to": "20271215"
       },
       "packs": [
         {
-          "hash": "bde3599286da1f1608aec96e7d863704da992343c194d7e31cda05d0c8b0c0bc",
-          "bytes": 19150
+          "hash": "f0888bc1c74b5e09999a72b4df1753eccd430107a771ef75ede89e4fbdb3440f",
+          "bytes": 19211
         }
       ],
       "routes": {
