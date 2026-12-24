@@ -1,0 +1,1011 @@
+{
+  "viewBoxWidth": 1000,
+  "viewBoxHeight": 940,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#7600DE",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 440,
+          "y": 520
+        },
+        {
+          "x": 320,
+          "y": 520
+        },
+        {
+          "x": 240,
+          "y": 440
+        },
+        {
+          "x": 200,
+          "y": 400
+        },
+        {
+          "x": 160,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#FF00E9",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 360,
+          "y": 600
+        },
+        {
+          "x": 440,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 680
+        },
+        {
+          "x": 480,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "name": "Route 44",
+      "color": "#00821B",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 480,
+          "y": 680
+        },
+        {
+          "x": 360,
+          "y": 680
+        },
+        {
+          "x": 400,
+          "y": 640
+        },
+        {
+          "x": 400,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "name": "Route 45",
+      "color": "#FF00E9",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 560,
+          "y": 560
+        },
+        {
+          "x": 640,
+          "y": 560
+        },
+        {
+          "x": 560,
+          "y": 480
+        },
+        {
+          "x": 560,
+          "y": 280
+        },
+        {
+          "x": 560,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "Route 50",
+      "color": "#00CB44",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 400,
+          "y": 400
+        },
+        {
+          "x": 400,
+          "y": 240
+        },
+        {
+          "x": 320,
+          "y": 160
+        },
+        {
+          "x": 320,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "name": "Route 51",
+      "color": "#460B77",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 400,
+          "y": 400
+        },
+        {
+          "x": 400,
+          "y": 160
+        },
+        {
+          "x": 440,
+          "y": 200
+        },
+        {
+          "x": 440,
+          "y": 320
+        },
+        {
+          "x": 480,
+          "y": 360
+        },
+        {
+          "x": 480,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "name": "Route 52",
+      "color": "#006D79",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 680,
+          "y": 280
+        },
+        {
+          "x": 720,
+          "y": 240
+        },
+        {
+          "x": 720,
+          "y": 200
+        },
+        {
+          "x": 640,
+          "y": 280
+        },
+        {
+          "x": 640,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "name": "Route 55",
+      "color": "#0076FD",
+      "points": [
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 440,
+          "y": 520
+        },
+        {
+          "x": 440,
+          "y": 680
+        },
+        {
+          "x": 400,
+          "y": 720
+        },
+        {
+          "x": 280,
+          "y": 720
+        },
+        {
+          "x": 240,
+          "y": 760
+        },
+        {
+          "x": 200,
+          "y": 760
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "ecat-transfer-station",
+      "name": "ECAT Transfer Station",
+      "x": 480,
+      "y": 480,
+      "lines": ["1", "2", "44", "45", "50", "51", "52", "55"],
+      "terminal": true,
+      "label": {
+        "x": 504,
+        "y": 486,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fairfield-dr-west-of-ruby-ave",
+      "name": "Fairfield Dr. & West Of Ruby Ave",
+      "x": 320,
+      "y": 520,
+      "lines": ["1"],
+      "label": {
+        "x": 296,
+        "y": 526,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mobile-hwy-south-of-chabar-dr",
+      "name": "Mobile Hwy & Chabar",
+      "x": 240,
+      "y": 440,
+      "lines": ["1"],
+      "label": {
+        "x": 216,
+        "y": 446,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "muldoon-rd-sierra-dr",
+      "name": "Muldoon Rd & Sierra Dr",
+      "x": 160,
+      "y": 400,
+      "lines": ["1"],
+      "terminal": true,
+      "label": {
+        "x": 136,
+        "y": 406,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cervantes-krasnosky-ave",
+      "name": "Cervantes & Krasnosky Ave",
+      "x": 360,
+      "y": 600,
+      "lines": ["2"],
+      "label": {
+        "x": 336,
+        "y": 606,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "spring-street-romana-street",
+      "name": "Spring Street & Romana Street",
+      "x": 600,
+      "y": 680,
+      "lines": ["2", "44"],
+      "label": {
+        "x": 624,
+        "y": 686,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "leonard-street-l-street",
+      "name": "Leonard & L St",
+      "x": 480,
+      "y": 560,
+      "lines": ["2"],
+      "terminal": true,
+      "label": {
+        "x": 480,
+        "y": 536,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cervantes-e-street",
+      "name": "Cervantes & E Street",
+      "x": 520,
+      "y": 640,
+      "lines": ["2", "44"],
+      "label": {
+        "x": 544,
+        "y": 646,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "t-street-moreno-street",
+      "name": "T St & Moreno",
+      "x": 360,
+      "y": 680,
+      "lines": ["44"],
+      "label": {
+        "x": 336,
+        "y": 686,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fairfield-dr-east-of-pace-blvd",
+      "name": "Fairfield & Pace",
+      "x": 400,
+      "y": 440,
+      "lines": ["1", "44"],
+      "terminal": true,
+      "label": {
+        "x": 376,
+        "y": 446,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "davis-hwy-maxwell-st",
+      "name": "Davis Hwy & Maxwell St",
+      "x": 640,
+      "y": 560,
+      "lines": ["45"],
+      "label": {
+        "x": 664,
+        "y": 566,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "davis-hwy-royce-st",
+      "name": "Davis Hwy & Royce",
+      "x": 560,
+      "y": 280,
+      "lines": ["45"],
+      "label": {
+        "x": 536,
+        "y": 286,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "davis-hwy-west-florida-hospital",
+      "name": "Davis Hwy @ West Florida Hospital",
+      "x": 560,
+      "y": 160,
+      "lines": ["45"],
+      "terminal": true,
+      "label": {
+        "x": 584,
+        "y": 166,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pensacola-blvd-w-oakfield-rd",
+      "name": "Pensacola Blvd. & W. Oakfield Rd",
+      "x": 400,
+      "y": 240,
+      "lines": ["50"],
+      "label": {
+        "x": 376,
+        "y": 246,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "broad-st-untriener-ave",
+      "name": "Broad & Untriener",
+      "x": 320,
+      "y": 160,
+      "lines": ["50"],
+      "label": {
+        "x": 296,
+        "y": 166,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fowler-ave-9-mile-rd",
+      "name": "Fowler Ave & 9 Mile Rd",
+      "x": 320,
+      "y": 80,
+      "lines": ["50"],
+      "terminal": true,
+      "label": {
+        "x": 296,
+        "y": 86,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "palafox-street-pinestead-rd",
+      "name": "Palafox & Pinestead",
+      "x": 400,
+      "y": 160,
+      "lines": ["51"],
+      "label": {
+        "x": 424,
+        "y": 166,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "n-old-palafox-jacquelyn-way",
+      "name": "N. Old Palafox & Jacquelyn Way",
+      "x": 440,
+      "y": 320,
+      "lines": ["50", "51"],
+      "label": {
+        "x": 416,
+        "y": 326,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "l-street-gulfwinds-federal-credit-union",
+      "name": "L Street",
+      "x": 480,
+      "y": 400,
+      "lines": ["50", "51"],
+      "terminal": true,
+      "label": {
+        "x": 504,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "airport-pensacola-state-college",
+      "name": "Airport @ Pensacola State College",
+      "x": 680,
+      "y": 280,
+      "lines": ["52"],
+      "label": {
+        "x": 704,
+        "y": 286,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "9th-ave-springdale-dr",
+      "name": "9th Ave & Springdale",
+      "x": 720,
+      "y": 200,
+      "lines": ["52"],
+      "label": {
+        "x": 744,
+        "y": 206,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fairfield-dr-pensacola-village",
+      "name": "Fairfield Dr @ Pensacola Village",
+      "x": 640,
+      "y": 400,
+      "lines": ["52"],
+      "terminal": true,
+      "label": {
+        "x": 664,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pace-blvd-gregory-st",
+      "name": "Pace & Gregory",
+      "x": 440,
+      "y": 680,
+      "lines": ["55"],
+      "label": {
+        "x": 452,
+        "y": 716,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "patton-dr-janet-holley-drivers-license",
+      "name": "Patton Dr @ Janet Holley Drivers License",
+      "x": 280,
+      "y": 720,
+      "lines": ["55"],
+      "label": {
+        "x": 256,
+        "y": 726,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fairfield-dr-gulfbeach-hwy",
+      "name": "Fairfield Dr & Gulfbeach Hwy",
+      "x": 200,
+      "y": 760,
+      "lines": ["55"],
+      "terminal": true,
+      "label": {
+        "x": 176,
+        "y": 766,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "1": [
+      "ecat-transfer-station",
+      "fairfield-dr-west-of-ruby-ave",
+      "mobile-hwy-south-of-chabar-dr",
+      "muldoon-rd-sierra-dr"
+    ],
+    "2": [
+      "ecat-transfer-station",
+      "cervantes-krasnosky-ave",
+      "spring-street-romana-street",
+      "leonard-street-l-street"
+    ],
+    "44": [
+      "ecat-transfer-station",
+      "cervantes-e-street",
+      "t-street-moreno-street",
+      "fairfield-dr-east-of-pace-blvd"
+    ],
+    "45": [
+      "ecat-transfer-station",
+      "davis-hwy-maxwell-st",
+      "davis-hwy-royce-st",
+      "davis-hwy-west-florida-hospital"
+    ],
+    "50": [
+      "ecat-transfer-station",
+      "pensacola-blvd-w-oakfield-rd",
+      "broad-st-untriener-ave",
+      "fowler-ave-9-mile-rd"
+    ],
+    "51": [
+      "ecat-transfer-station",
+      "palafox-street-pinestead-rd",
+      "n-old-palafox-jacquelyn-way",
+      "l-street-gulfwinds-federal-credit-union"
+    ],
+    "52": [
+      "ecat-transfer-station",
+      "airport-pensacola-state-college",
+      "9th-ave-springdale-dr",
+      "fairfield-dr-pensacola-village"
+    ],
+    "55": [
+      "ecat-transfer-station",
+      "pace-blvd-gregory-st",
+      "patton-dr-janet-holley-drivers-license",
+      "fairfield-dr-gulfbeach-hwy"
+    ]
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 920,
+      "minY": 0,
+      "maxY": 840
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -87.3159,
+    "refLonEast": -87.2028,
+    "refXWest": 160,
+    "refXEast": 680,
+    "refLatNorth": 30.5333,
+    "refLatSouth": 30.3814,
+    "refYNorth": 80,
+    "refYSouth": 760
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 160,
+      "y": 360,
+      "color": "#7600DE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 480,
+      "y": 600,
+      "color": "#FF00E9",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "44",
+      "num": "44",
+      "x": 360,
+      "y": 400,
+      "color": "#00821B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "45",
+      "num": "45",
+      "x": 560,
+      "y": 120,
+      "color": "#FF00E9",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 320,
+      "y": 40,
+      "color": "#00CB44",
+      "textColor": "#000000"
+    },
+    {
+      "line": "51",
+      "num": "51",
+      "x": 480,
+      "y": 360,
+      "color": "#460B77",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "52",
+      "num": "52",
+      "x": 640,
+      "y": 360,
+      "color": "#006D79",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "55",
+      "num": "55",
+      "x": 200,
+      "y": 800,
+      "color": "#0076FD",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "stationAliases": {
+    "id:189610": "ecat-transfer-station",
+    "id:189907": "fairfield-dr-west-of-ruby-ave",
+    "id:139301": "mobile-hwy-south-of-chabar-dr",
+    "id:189913": "mobile-hwy-south-of-chabar-dr",
+    "id:139472": "muldoon-rd-sierra-dr",
+    "id:139494": "cervantes-krasnosky-ave",
+    "id:189820": "cervantes-krasnosky-ave",
+    "id:70931": "spring-street-romana-street",
+    "id:71005": "spring-street-romana-street",
+    "id:189955": "leonard-street-l-street",
+    "id:189808": "cervantes-e-street",
+    "id:189942": "cervantes-e-street",
+    "id:190037": "t-street-moreno-street",
+    "id:190061": "t-street-moreno-street",
+    "id:190074": "fairfield-dr-east-of-pace-blvd",
+    "id:139170": "davis-hwy-maxwell-st",
+    "id:139182": "davis-hwy-royce-st",
+    "id:139194": "davis-hwy-west-florida-hospital",
+    "id:139367": "davis-hwy-west-florida-hospital",
+    "id:189896": "pensacola-blvd-w-oakfield-rd",
+    "id:189973": "pensacola-blvd-w-oakfield-rd",
+    "id:159086": "broad-st-untriener-ave",
+    "id:189979": "broad-st-untriener-ave",
+    "id:139582": "fowler-ave-9-mile-rd",
+    "id:189633": "palafox-street-pinestead-rd",
+    "id:189624": "n-old-palafox-jacquelyn-way",
+    "id:189850": "n-old-palafox-jacquelyn-way",
+    "id:189841": "l-street-gulfwinds-federal-credit-union",
+    "id:189856": "l-street-gulfwinds-federal-credit-union",
+    "id:139709": "airport-pensacola-state-college",
+    "id:139819": "airport-pensacola-state-college",
+    "id:139823": "9th-ave-springdale-dr",
+    "id:139828": "fairfield-dr-pensacola-village",
+    "id:189865": "fairfield-dr-pensacola-village",
+    "id:139076": "pace-blvd-gregory-st",
+    "id:139146": "pace-blvd-gregory-st",
+    "id:189731": "patton-dr-janet-holley-drivers-license",
+    "id:189741": "fairfield-dr-gulfbeach-hwy"
+  },
+  "stationIndex": [
+    {
+      "id": "189610",
+      "schematicId": "ecat-transfer-station",
+      "name": "ECAT Transfer Station",
+      "lat": 30.44434,
+      "lon": -87.23544,
+      "lines": ["1", "2", "44", "45", "50", "51", "52", "55"],
+      "platformIds": ["189610"],
+      "departureRouteIds": [
+        "4850",
+        "4851",
+        "4853",
+        "4855",
+        "4856",
+        "4857",
+        "4858",
+        "4859",
+        "4860",
+        "4861",
+        "4862",
+        "4866",
+        "4867"
+      ]
+    },
+    {
+      "id": "189907",
+      "schematicId": "fairfield-dr-west-of-ruby-ave",
+      "name": "Fairfield Dr. & West Of Ruby Ave",
+      "lat": 30.437758,
+      "lon": -87.262652,
+      "lines": ["1"],
+      "platformIds": ["189907"],
+      "departureRouteIds": ["4850"]
+    },
+    {
+      "id": "mobile-hwy-south-of-chabar-dr",
+      "schematicId": "mobile-hwy-south-of-chabar-dr",
+      "name": "Mobile Hwy & Chabar",
+      "lat": 30.449247,
+      "lon": -87.2914385,
+      "lines": ["1"],
+      "platformIds": ["139301", "189913"],
+      "departureRouteIds": ["4850", "4857"]
+    },
+    {
+      "id": "139472",
+      "schematicId": "muldoon-rd-sierra-dr",
+      "name": "Muldoon Rd & Sierra Dr",
+      "lat": 30.459621,
+      "lon": -87.31594,
+      "lines": ["1"],
+      "platformIds": ["139472"],
+      "departureRouteIds": ["4850"]
+    },
+    {
+      "id": "cervantes-krasnosky-ave",
+      "schematicId": "cervantes-krasnosky-ave",
+      "name": "Cervantes & Krasnosky Ave",
+      "lat": 30.4242095,
+      "lon": -87.2624835,
+      "lines": ["2"],
+      "platformIds": ["139494", "189820"],
+      "departureRouteIds": ["4851"]
+    },
+    {
+      "id": "spring-street-romana-street",
+      "schematicId": "spring-street-romana-street",
+      "name": "Spring Street & Romana Street",
+      "lat": 30.410800561,
+      "lon": -87.218020872,
+      "lines": ["2", "44"],
+      "platformIds": ["70931", "71005"],
+      "departureRouteIds": ["4851", "4852", "4855", "4864"]
+    },
+    {
+      "id": "189955",
+      "schematicId": "leonard-street-l-street",
+      "name": "Leonard & L St",
+      "lat": 30.441617,
+      "lon": -87.235567,
+      "lines": ["2"],
+      "platformIds": ["189955"],
+      "departureRouteIds": ["4851"]
+    },
+    {
+      "id": "cervantes-e-street",
+      "schematicId": "cervantes-e-street",
+      "name": "Cervantes & E Street",
+      "lat": 30.4201695,
+      "lon": -87.229606,
+      "lines": ["2", "44"],
+      "platformIds": ["189808", "189942"],
+      "departureRouteIds": ["4851", "4855"]
+    },
+    {
+      "id": "t-street-moreno-street",
+      "schematicId": "t-street-moreno-street",
+      "name": "T St & Moreno",
+      "lat": 30.430028,
+      "lon": -87.2462975,
+      "lines": ["44"],
+      "platformIds": ["190037", "190061"],
+      "departureRouteIds": ["4855"]
+    },
+    {
+      "id": "190074",
+      "schematicId": "fairfield-dr-east-of-pace-blvd",
+      "name": "Fairfield & Pace",
+      "lat": 30.445082,
+      "lon": -87.239188,
+      "lines": ["1", "44"],
+      "platformIds": ["190074"],
+      "departureRouteIds": ["4850", "4855"]
+    },
+    {
+      "id": "139170",
+      "schematicId": "davis-hwy-maxwell-st",
+      "name": "Davis Hwy & Maxwell St",
+      "lat": 30.435629,
+      "lon": -87.213315,
+      "lines": ["45"],
+      "platformIds": ["139170"],
+      "departureRouteIds": ["4856"]
+    },
+    {
+      "id": "139182",
+      "schematicId": "davis-hwy-royce-st",
+      "name": "Davis Hwy & Royce",
+      "lat": 30.466612,
+      "lon": -87.224287,
+      "lines": ["45"],
+      "platformIds": ["139182"],
+      "departureRouteIds": ["4856"]
+    },
+    {
+      "id": "davis-hwy-west-florida-hospital",
+      "schematicId": "davis-hwy-west-florida-hospital",
+      "name": "Davis Hwy @ West Florida Hospital",
+      "lat": 30.514528,
+      "lon": -87.2174625,
+      "lines": ["45"],
+      "platformIds": ["139194", "139367"],
+      "departureRouteIds": ["4854", "4856"]
+    },
+    {
+      "id": "pensacola-blvd-w-oakfield-rd",
+      "schematicId": "pensacola-blvd-w-oakfield-rd",
+      "name": "Pensacola Blvd. & W. Oakfield Rd",
+      "lat": 30.488479,
+      "lon": -87.2594435,
+      "lines": ["50"],
+      "platformIds": ["189896", "189973"],
+      "departureRouteIds": ["4859"]
+    },
+    {
+      "id": "broad-st-untriener-ave",
+      "schematicId": "broad-st-untriener-ave",
+      "name": "Broad & Untriener",
+      "lat": 30.511775399,
+      "lon": -87.278639009,
+      "lines": ["50"],
+      "platformIds": ["159086", "189979"],
+      "departureRouteIds": ["4859"]
+    },
+    {
+      "id": "139582",
+      "schematicId": "fowler-ave-9-mile-rd",
+      "name": "Fowler Ave & 9 Mile Rd",
+      "lat": 30.5333,
+      "lon": -87.283648,
+      "lines": ["50"],
+      "platformIds": ["139582"],
+      "departureRouteIds": ["4859"]
+    },
+    {
+      "id": "189633",
+      "schematicId": "palafox-street-pinestead-rd",
+      "name": "Palafox & Pinestead",
+      "lat": 30.493388,
+      "lon": -87.252999,
+      "lines": ["51"],
+      "platformIds": ["189633"],
+      "departureRouteIds": ["4860"]
+    },
+    {
+      "id": "n-old-palafox-jacquelyn-way",
+      "schematicId": "n-old-palafox-jacquelyn-way",
+      "name": "N. Old Palafox & Jacquelyn Way",
+      "lat": 30.464679,
+      "lon": -87.241591,
+      "lines": ["50", "51"],
+      "platformIds": ["189624", "189850"],
+      "departureRouteIds": ["4859", "4860"]
+    },
+    {
+      "id": "l-street-gulfwinds-federal-credit-union",
+      "schematicId": "l-street-gulfwinds-federal-credit-union",
+      "name": "L Street",
+      "lat": 30.4479355,
+      "lon": -87.235733,
+      "lines": ["50", "51"],
+      "platformIds": ["189841", "189856"],
+      "departureRouteIds": ["4857", "4859", "4860"]
+    },
+    {
+      "id": "airport-pensacola-state-college",
+      "schematicId": "airport-pensacola-state-college",
+      "name": "Airport @ Pensacola State College",
+      "lat": 30.476446,
+      "lon": -87.20277,
+      "lines": ["52"],
+      "platformIds": ["139709", "139819"],
+      "departureRouteIds": ["4861", "4868"]
+    },
+    {
+      "id": "139823",
+      "schematicId": "9th-ave-springdale-dr",
+      "name": "9th Ave & Springdale",
+      "lat": 30.46761,
+      "lon": -87.214062,
+      "lines": ["52"],
+      "platformIds": ["139823"],
+      "departureRouteIds": ["4861"]
+    },
+    {
+      "id": "fairfield-dr-pensacola-village",
+      "schematicId": "fairfield-dr-pensacola-village",
+      "name": "Fairfield Dr @ Pensacola Village",
+      "lat": 30.4535835,
+      "lon": -87.2190585,
+      "lines": ["52"],
+      "platformIds": ["139828", "189865"],
+      "departureRouteIds": ["4861"]
+    },
+    {
+      "id": "pace-blvd-gregory-st",
+      "schematicId": "pace-blvd-gregory-st",
+      "name": "Pace & Gregory",
+      "lat": 30.413375,
+      "lon": -87.241637,
+      "lines": ["55"],
+      "platformIds": ["139076", "139146"],
+      "departureRouteIds": ["4862"]
+    },
+    {
+      "id": "189731",
+      "schematicId": "patton-dr-janet-holley-drivers-license",
+      "name": "Patton Dr @ Janet Holley Drivers License",
+      "lat": 30.393981,
+      "lon": -87.279813,
+      "lines": ["55"],
+      "platformIds": ["189731"],
+      "departureRouteIds": ["4862"]
+    },
+    {
+      "id": "189741",
+      "schematicId": "fairfield-dr-gulfbeach-hwy",
+      "name": "Fairfield Dr & Gulfbeach Hwy",
+      "lat": 30.381423,
+      "lon": -87.308605,
+      "lines": ["55"],
+      "platformIds": ["189741"],
+      "departureRouteIds": ["4862"]
+    }
+  ]
+}

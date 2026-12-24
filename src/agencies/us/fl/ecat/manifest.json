@@ -1,0 +1,179 @@
+{
+  "id": "ecat",
+  "name": "Escambia County Area Transit",
+  "shortName": "ECAT",
+  "serviceArea": "Pensacola and Escambia County, Florida",
+  "brandColor": "#004C97",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "attribution": {
+    "name": "Escambia County Area Transit data via Passio Technologies",
+    "url": "https://goecat.com/",
+    "license": "Delivered through Passio GO. No data licence or reuse terms were found for the feeds.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["4861", "4851", "4855", "4859"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "ECAT GTFS",
+        "url": "https://passio3.com/ecat/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "ecat-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#004C97",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "2587": "58",
+    "4853": "32",
+    "4858": "48",
+    "4869": "64",
+    "4857": "47",
+    "4851": "2",
+    "4855": "44",
+    "4866": "60",
+    "4852": "31",
+    "4861": "52",
+    "4865": "59X",
+    "4864": "58",
+    "4856": "45",
+    "4860": "51",
+    "4868": "63",
+    "4863": "57",
+    "4850": "1",
+    "4867": "61",
+    "4854": "43",
+    "4862": "55",
+    "4859": "50",
+    "7457": "Beach Jumper",
+    "2588": "UWF Trolley",
+    "2589": "UWF X"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/ecat/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "format": "json",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "userId": "2283",
+        "timeZone": "America/Chicago",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/ecat/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "44", "45", "50", "51", "52", "55"],
+    "routeLineMap": {
+      "4850": "1",
+      "4851": "2",
+      "4855": "44",
+      "4856": "45",
+      "4859": "50",
+      "4860": "51",
+      "4861": "52",
+      "4862": "55"
+    },
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?|shuttles?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (\\w+ )?(bus |shuttle )?service\\b",
+            "\\bwill not (be )?(run(ning)?|operat(e|ing))\\b(?! (via|on (\\w+ ){0,3}(street|st|avenue|ave|road|rd|drive|dr)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|reduced (holiday )?(schedule|service)|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "ECAT will not run regular bus, FlexTransit, or UWF trolley service.",
+        "url": "https://goecat.com/news/notice/ecat-service-update-for-christmas-new-year's-holidays"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "ECAT will not run regular bus, FlexTransit, or UWF trolley service.",
+        "url": "https://goecat.com/news/notice/ecat-service-update-for-christmas-new-year's-holidays"
+      }
+    ]
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 30.321,
+      "maxLat": 30.975,
+      "minLon": -87.365,
+      "maxLon": -87.126
+    }
+  ],
+  "focus": {
+    "lat": 30.44434,
+    "lon": -87.23544
+  },
+  "cityPresets": [
+    {
+      "name": "ECAT Transfer Station",
+      "lat": 30.44434,
+      "lon": -87.23544
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  }
+}
