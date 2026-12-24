@@ -1,0 +1,262 @@
+{
+  "id": "rioc",
+  "name": "Roosevelt Island Red Bus",
+  "shortName": "Red Bus",
+  "serviceArea": "Roosevelt Island, New York",
+  "brandColor": "#CC0000",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 40.7532329,
+      "maxLat": 40.757692,
+      "minLon": -73.9583568,
+      "maxLon": -73.9428722
+    },
+    {
+      "minLat": 40.757892,
+      "maxLat": 40.759033,
+      "minLon": -73.9583568,
+      "maxLon": -73.9428722
+    },
+    {
+      "minLat": 40.757692,
+      "maxLat": 40.757892,
+      "minLon": -73.9583568,
+      "maxLon": -73.954576
+    },
+    {
+      "minLat": 40.757692,
+      "maxLat": 40.757892,
+      "minLon": -73.954376,
+      "maxLon": -73.9428722
+    },
+    {
+      "minLat": 40.759233,
+      "maxLat": 40.7705558,
+      "minLon": -73.9583568,
+      "maxLon": -73.9428722
+    },
+    {
+      "minLat": 40.759033,
+      "maxLat": 40.759233,
+      "minLon": -73.9583568,
+      "maxLon": -73.953538
+    },
+    {
+      "minLat": 40.759033,
+      "maxLat": 40.759233,
+      "minLon": -73.953338,
+      "maxLon": -73.9428722
+    }
+  ],
+  "focus": {
+    "lat": 40.75864,
+    "lon": -73.95261
+  },
+  "cityPresets": [
+    {
+      "name": "Subway Station",
+      "lat": 40.75864,
+      "lon": -73.95261
+    },
+    {
+      "name": "Octagon and Coler",
+      "lat": 40.76897,
+      "lon": -73.94311
+    }
+  ],
+  "popularSurfaceRoutes": ["10093", "10152"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Roosevelt Island Operating Corporation (RIOC) and Umo IQ; schedule data via Trillium",
+    "url": "https://www.rioc.ny.gov/community/transportation/bus",
+    "license": "No explicit data licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "RIOC GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/rooseveltisland-ny-us/rooseveltisland-ny-us.zip",
+        "cacheFileName": "rioc-gtfs.zip"
+      }
+    ],
+    "excludedRouteIds": ["10092"],
+    "defaultColor": "#CC0000",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "nextbus",
+        "url": "https://retro.umoiq.com/service/publicJSONFeed?a=roosevelt",
+        "format": "json",
+        "routeMap": {
+          "shuttle": "10093",
+          "express": "10152"
+        },
+        "stopMap": {
+          "octagon": "2436152",
+          "comfstat": "2436187",
+          "40river_s": "2436188",
+          "10river": "2436189",
+          "570main": "2436190",
+          "543main": "2436191",
+          "riverwalk": "2436288",
+          "trameast": "2436162",
+          "ferrystat": "2729440",
+          "sportpark": "2729441",
+          "southpnt": "2729443",
+          "cornell": "2729445",
+          "tramwest_n": "2436150",
+          "subway_n": "2436291",
+          "504main": "2436292",
+          "545main": "2436293",
+          "capfield": "2436294",
+          "post": "2436295",
+          "40river_n": "2436296",
+          "colerh": "2436152"
+        },
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "routeInterpretation": {
+    "directionInference": {
+      "default": "north-south"
+    }
+  },
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "rules": [
+      {
+        "priority": 160,
+        "match": {
+          "textPatterns": ["\\bemergency preparedness webinar\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\btrip cancell?ed\\b|\\b\\d{1,2}:\\d{2} ?[ap]\\.?m\\.?\\b[^.]{0,80}\\bdepartures?\\b[^.]{0,80}\\bwill not (?:run|operate)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"],
+          "textPatterns": [
+            "\\bno (?:red )?(?:bus )?service\\b",
+            "\\bsuspend(?:ed)?\\b|\\bsuspensions?\\b",
+            "\\broutes? (?:(?:is|are) )?cancell?ed\\b|\\bservice (?:is )?cancell?ed\\b",
+            "\\bnot (?:be )?(?:running|operating)\\b(?! (?:past|beyond|via)\\b)",
+            "\\b(?:will not|won['\u2019]t) (?:run|operate)\\b(?! (?:past|beyond|via)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.rioc.ny.gov/news-and-events/advisories",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": "[href^=\"/news-and-events/advisories/\"]",
+        "title": ".text-lg",
+        "body": ".mb-3",
+        "wholePage": true
+      }
+    }
+  ],
+  "routeShortNames": {
+    "10093": "Red Bus",
+    "10152": "Express",
+    "19414": "Shopper"
+  }
+}
