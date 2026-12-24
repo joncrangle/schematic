@@ -2601,12 +2601,12 @@
       }
     },
     "medicine-hat-transit": {
-      "sourceHash": "ad787b7021610ebdde92c804377ca2a7f6a0bf92e02b1bf37bc919bf8e7312f4",
-      "generation": "340c58b4151f19dfd7e8be2fa705b6f3e4243bf05115e0bcd01e8dd4590feff0",
+      "sourceHash": "1c6f3a1d1772d9025aa14bf93817c4fbbd795c195f4fb1a176de995622146bbc",
+      "generation": "dbcf041b39756bc2568e36c8cd124fdd9255af47feade44dbcd63eb59301f836",
       "trips": {
         "0": {
-          "hash": "d4dfa7dbe4442af272cf9d0d6a717d0ff0e10c0156cbd216e255a9bdd05c9cdf",
-          "bytes": 15303
+          "hash": "713503a6e9ad8496782e053a8b0acc5690f1299e0735a7d0fcbabed042e6a8d6",
+          "bytes": 26350
         }
       },
       "tripBuckets": 1
