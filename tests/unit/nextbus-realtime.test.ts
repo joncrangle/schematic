@@ -101,7 +101,10 @@ describe("NextBus public realtime", () => {
 });
 
 describe("NextBus station cards", () => {
-  const read = async (fetch: typeof globalThis.fetch) => {
+  const read = async (
+    fetch: typeof globalThis.fetch,
+    stopMap: Record<string, string> = { north: "101", south: "102" },
+  ) => {
     const source = createGenericStationsSource({
       agencyId: "fictional",
       routeType: "bus",
@@ -117,7 +120,7 @@ describe("NextBus station cards", () => {
           platformIds: ["101", "102"],
         },
       ],
-      feeds: [{ ...feeds[0], stopMap: { north: "101", south: "102" } }],
+      feeds: [{ ...feeds[0], stopMap }],
       fetch,
     });
     const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
@@ -138,6 +141,23 @@ describe("NextBus station cards", () => {
     const card = await read(fetch);
     expect(card.arrivals.map((row) => row.lineId).sort()).toEqual(["R1", "R2"]);
     expect(card.arrivalsStale).toBeUndefined();
+  });
+
+  it("asks every tag that shares a stop", async () => {
+    const asked = new Set<string | null>();
+    const fetch = vi.fn(async (input: string | URL | Request) => {
+      asked.add(new URL(String(input)).searchParams.get("s"));
+      return answer(new URL(String(input)));
+    });
+    await read(fetch, { north: "101", northbay: "101", south: "102" });
+    expect([...asked].sort()).toEqual(["north", "northbay", "south"]);
+  });
+
+  it("marks the card stale when every pair is refused", async () => {
+    const fetch = vi.fn(async () => json({ Error: { shouldRetry: "false", content: "unknown" } }));
+    const card = await read(fetch);
+    expect(card.arrivals).toEqual([]);
+    expect(card.arrivalsStale).toBe(true);
   });
 
   it("marks the card stale when one request is lost", async () => {

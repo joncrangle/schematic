@@ -78,19 +78,22 @@ function fetchNextBusJson<T>(
 
 type NextBusFeed = Extract<RealtimeFeedConfig, { kind: "nextbus" }>;
 
-const tagFor = (map: Readonly<Record<string, string>> | undefined, id: string) =>
-  map ? Object.keys(map).find((tag) => map[tag] === id) : id;
+/** Every publisher tag for one of our IDs: two stop tags can share a stop. */
+const tagsFor = (map: Readonly<Record<string, string>> | undefined, id: string) =>
+  map ? Object.keys(map).filter((tag) => map[tag] === id) : [id];
 
-/** The publisher's name for one of our route and stop pairs, if it knows both. */
+/** The publisher's names for one of our route and stop pairs, if it knows both. */
 function predictionParams(
   feed: NextBusFeed,
   routeId: string,
   stopId: string,
-): Readonly<Record<string, string>> | undefined {
-  const route = tagFor(feed.routeMap, routeId);
-  const stop = tagFor(feed.stopMap, stopId);
-  if (!route || !stop) return undefined;
-  return { ...(feed.stopMap ? { s: stop } : { stopId: stop }), r: route };
+): readonly Readonly<Record<string, string>>[] {
+  return tagsFor(feed.routeMap, routeId).flatMap((route) =>
+    tagsFor(feed.stopMap, stopId).map((stop) => ({
+      ...(feed.stopMap ? { s: stop } : { stopId: stop }),
+      r: route,
+    })),
+  );
 }
 
 /** One station card's predictions, for a network whose only arrival feed is NextBus. */
@@ -106,10 +109,9 @@ export async function fetchNextBusStationArrivals(
   },
 ): Promise<{ readonly arrivals: readonly ArrivalPrediction[]; readonly partial: boolean }> {
   const queries = [...options.routeIds].flatMap((routeId) =>
-    [...options.stopIds].flatMap((stopId) => {
-      const params = predictionParams(feed, routeId, stopId);
-      return params ? [{ routeId, stopId, params }] : [];
-    }),
+    [...options.stopIds].flatMap((stopId) =>
+      predictionParams(feed, routeId, stopId).map((params) => ({ routeId, stopId, params })),
+    ),
   );
   const results = await Effect.runPromise(
     Effect.all(
@@ -122,7 +124,7 @@ export async function fetchNextBusStationArrivals(
             // A card pairs each of its stops with each of its routes, and a final
             // refusal is how NextBus answers a stop the route does not call at.
             classifyNextBusInBandError(payload)?.retryable === false
-              ? []
+              ? null
               : parseNextBusPredictions(payload, {
                   routeId,
                   stopId,
@@ -136,11 +138,13 @@ export async function fetchNextBusStationArrivals(
     ),
   );
   const failed = results.filter((result) => result.usable.length === 0);
-  if (queries.length > 0 && failed.length === queries.length) {
-    throw failed[0]!.firstError ?? new Error("NextBus predictions unavailable");
+  const answers = results.flatMap((result) => result.usable).filter((answer) => answer !== null);
+  // Refused at every pair means our IDs are out of date, not that no bus is due.
+  if (queries.length > 0 && answers.length === 0) {
+    throw failed[0]?.firstError ?? new Error("NextBus knows none of this card's stops");
   }
   return {
-    arrivals: results.flatMap((result) => result.usable).flat(),
+    arrivals: answers.flat(),
     partial: failed.length > 0,
   };
 }
@@ -196,17 +200,19 @@ export function fetchNextBusRealtime(
             routeId,
             requestedStopIds,
             options.fetchOptions?.stopIdsByRoute,
-          ).flatMap((stopId) => {
-            const params = nextBusFeed && predictionParams(nextBusFeed, routeId, stopId);
-            return params ? [{ routeId, stopId, params }] : [];
-          }),
+          ).flatMap((stopId) =>
+            (nextBusFeed ? predictionParams(nextBusFeed, routeId, stopId) : []).map((params) => ({
+              routeId,
+              stopId,
+              params,
+            })),
+          ),
         )
       : [];
   const vehicleQueries = options.includeVehicles
-    ? routeIds.flatMap((routeId) => {
-        const tag = tagFor(nextBusFeed?.routeMap, routeId);
-        return tag ? [{ routeId, tag }] : [];
-      })
+    ? routeIds.flatMap((routeId) =>
+        tagsFor(nextBusFeed?.routeMap, routeId).map((tag) => ({ routeId, tag })),
+      )
     : [];
 
   return Effect.gen(function* () {
