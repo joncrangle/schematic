@@ -3301,6 +3301,8 @@ export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
   readonly severeCopies?: readonly SevereAlertCopy[];
   /** Published IDs of the per-stop copies this alert's own stable ID stands for; surfaces drop them. */
   readonly copyIds?: readonly string[];
+  /** The last day its notice covers, when it says that day has no service; surfaces drop it. */
+  readonly closedDay?: string;
 };
 
 /**
