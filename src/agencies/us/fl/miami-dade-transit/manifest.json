@@ -1,0 +1,381 @@
+{
+  "id": "miami-dade-transit",
+  "name": "Miami-Dade Transit",
+  "shortName": "Miami-Dade",
+  "serviceArea": "Miami-Dade County, Florida",
+  "brandColor": "#0067B1",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 25.74,
+      "maxLat": 25.83,
+      "minLon": -80.45,
+      "maxLon": -80.29
+    },
+    {
+      "minLat": 25.74,
+      "maxLat": 25.78079,
+      "minLon": -80.29,
+      "maxLon": -80.18
+    },
+    {
+      "minLat": 25.78115,
+      "maxLat": 25.7955,
+      "minLon": -80.29,
+      "maxLon": -80.18
+    },
+    {
+      "minLat": 25.79638,
+      "maxLat": 25.79643,
+      "minLon": -80.29,
+      "maxLon": -80.18
+    },
+    {
+      "minLat": 25.7955,
+      "maxLat": 25.79638,
+      "minLon": -80.29,
+      "maxLon": -80.25877
+    },
+    {
+      "minLat": 25.7955,
+      "maxLat": 25.79638,
+      "minLon": -80.25789,
+      "maxLon": -80.18
+    },
+    {
+      "minLat": 25.78079,
+      "maxLat": 25.78115,
+      "minLon": -80.29,
+      "maxLon": -80.19619
+    },
+    {
+      "minLat": 25.78079,
+      "maxLat": 25.78115,
+      "minLon": -80.19584,
+      "maxLon": -80.18
+    },
+    {
+      "minLat": 25.79801,
+      "maxLat": 25.81034,
+      "minLon": -80.29,
+      "maxLon": -80.18
+    },
+    {
+      "minLat": 25.81214,
+      "maxLat": 25.83,
+      "minLon": -80.29,
+      "maxLon": -80.18
+    },
+    {
+      "minLat": 25.81034,
+      "maxLat": 25.81214,
+      "minLon": -80.29,
+      "maxLon": -80.25961
+    },
+    {
+      "minLat": 25.81034,
+      "maxLat": 25.81214,
+      "minLon": -80.25781,
+      "maxLon": -80.18
+    },
+    {
+      "minLat": 25.79643,
+      "maxLat": 25.79801,
+      "minLon": -80.29,
+      "maxLon": -80.25839
+    },
+    {
+      "minLat": 25.79643,
+      "maxLat": 25.79801,
+      "minLon": -80.25681,
+      "maxLon": -80.18
+    },
+    {
+      "minLat": 25.74,
+      "maxLat": 25.81289,
+      "minLon": -80.18,
+      "maxLon": -80.11
+    },
+    {
+      "minLat": 25.81367,
+      "maxLat": 25.86,
+      "minLon": -80.18,
+      "maxLon": -80.11
+    },
+    {
+      "minLat": 25.81289,
+      "maxLat": 25.81367,
+      "minLon": -80.18,
+      "maxLon": -80.12333
+    },
+    {
+      "minLat": 25.81289,
+      "maxLat": 25.81367,
+      "minLon": -80.12255,
+      "maxLon": -80.11
+    },
+    {
+      "minLat": 25.83,
+      "maxLat": 25.84572,
+      "minLon": -80.39,
+      "maxLon": -80.24
+    },
+    {
+      "minLat": 25.84706,
+      "maxLat": 25.84865,
+      "minLon": -80.39,
+      "maxLon": -80.24
+    },
+    {
+      "minLat": 25.84572,
+      "maxLat": 25.84706,
+      "minLon": -80.39,
+      "maxLon": -80.26029
+    },
+    {
+      "minLat": 25.84572,
+      "maxLat": 25.84706,
+      "minLon": -80.25895,
+      "maxLon": -80.24
+    },
+    {
+      "minLat": 25.85045,
+      "maxLat": 25.89984,
+      "minLon": -80.39,
+      "maxLon": -80.24
+    },
+    {
+      "minLat": 25.90023,
+      "maxLat": 25.925,
+      "minLon": -80.39,
+      "maxLon": -80.24
+    },
+    {
+      "minLat": 25.89984,
+      "maxLat": 25.90023,
+      "minLon": -80.39,
+      "maxLon": -80.25289
+    },
+    {
+      "minLat": 25.89984,
+      "maxLat": 25.90023,
+      "minLon": -80.25249,
+      "maxLon": -80.24
+    },
+    {
+      "minLat": 25.84865,
+      "maxLat": 25.85045,
+      "minLon": -80.39,
+      "maxLon": -80.25866
+    },
+    {
+      "minLat": 25.84865,
+      "maxLat": 25.85045,
+      "minLon": -80.25686,
+      "maxLon": -80.24
+    },
+    {
+      "minLat": 25.83,
+      "maxLat": 25.92039,
+      "minLon": -80.24,
+      "maxLon": -80.11
+    },
+    {
+      "minLat": 25.92245,
+      "maxLat": 25.925,
+      "minLon": -80.24,
+      "maxLon": -80.11
+    },
+    {
+      "minLat": 25.9222,
+      "maxLat": 25.92245,
+      "minLon": -80.24,
+      "maxLon": -80.21782
+    },
+    {
+      "minLat": 25.9222,
+      "maxLat": 25.92245,
+      "minLon": -80.21602,
+      "maxLon": -80.11
+    },
+    {
+      "minLat": 25.92039,
+      "maxLat": 25.92065,
+      "minLon": -80.24,
+      "maxLon": -80.21681
+    },
+    {
+      "minLat": 25.92065,
+      "maxLat": 25.9222,
+      "minLon": -80.24,
+      "maxLon": -80.21782
+    },
+    {
+      "minLat": 25.92039,
+      "maxLat": 25.9222,
+      "minLon": -80.21501,
+      "maxLon": -80.11
+    },
+    {
+      "minLat": 25.925,
+      "maxLat": 25.99,
+      "minLon": -80.44,
+      "maxLon": -80.1
+    },
+    {
+      "minLat": 25.6,
+      "maxLat": 25.74,
+      "minLon": -80.5,
+      "maxLon": -80.3
+    },
+    {
+      "minLat": 25.6,
+      "maxLat": 25.74,
+      "minLon": -80.3,
+      "maxLon": -80.14
+    },
+    {
+      "minLat": 25.405,
+      "maxLat": 25.6,
+      "minLon": -80.52,
+      "maxLon": -80.3
+    },
+    {
+      "minLat": 25.05,
+      "maxLat": 25.42,
+      "minLon": -80.5,
+      "maxLon": -80.25
+    },
+    {
+      "minLat": 24.8,
+      "maxLat": 25.05,
+      "minLon": -80.8,
+      "maxLon": -80.5
+    },
+    {
+      "minLat": 24.7,
+      "maxLat": 24.8,
+      "minLon": -81.1,
+      "maxLon": -80.85
+    }
+  ],
+  "focus": {
+    "lat": 25.7755,
+    "lon": -80.1962
+  },
+  "cityPresets": [
+    {
+      "name": "Government Center",
+      "lat": 25.7755,
+      "lon": -80.1962
+    },
+    {
+      "name": "Brickell",
+      "lat": 25.764,
+      "lon": -80.1957
+    },
+    {
+      "name": "Miami International Airport",
+      "lat": 25.7975,
+      "lon": -80.259
+    },
+    {
+      "name": "Dadeland South",
+      "lat": 25.6848,
+      "lon": -80.3138
+    },
+    {
+      "name": "Aventura Mall",
+      "lat": 25.959,
+      "lon": -80.145
+    },
+    {
+      "name": "Miami Beach, Lincoln Road",
+      "lat": 25.7915,
+      "lon": -80.132
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "31612",
+    "14456",
+    "14457",
+    "31420",
+    "31386",
+    "31382",
+    "31414",
+    "31385",
+    "31398",
+    "31415",
+    "31401",
+    "31452",
+    "31451"
+  ],
+  "modes": ["rail", "streetcar", "bus"],
+  "stationService": [
+    {
+      "routeType": "rail"
+    },
+    {
+      "routeType": "streetcar"
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "attribution": {
+    "name": "Miami-Dade County Department of Transportation and Public Works; Swiftly",
+    "url": "https://www.miamidade.gov/transit/",
+    "license": "Data: Miami-Dade County Department of Transportation and Public Works. The county's pages could not be read automatically, so its data terms are unconfirmed. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Miami-Dade Transit GTFS",
+        "url": "https://www.miamidade.gov/transit/googletransit/current/google_transit.zip",
+        "cacheFileName": "miami-dade-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0067B1",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "rail",
+        "routeIds": ["31612"]
+      },
+      {
+        "routeType": "streetcar",
+        "routeIds": ["14456", "14457", "14458"]
+      }
+    ]
+  },
+  "routeShortNames": {
+    "31612": "Metrorail"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/miami",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable"
+      }
+    ]
+  }
+}
