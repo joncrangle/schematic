@@ -74,6 +74,31 @@ cannot name fails the source. A period bound of 0 reads as unset, and selector
 directions are dropped, since a serialized default would hide one direction. The
 alert-feed daemon does not relay this form.
 
+## eTransit rider JSON
+
+An operator whose rider tracker runs on eTransit publishes trip updates and
+vehicle positions as plain JSON documents, not GTFS-RT. Declare `format: "json"`
+and `jsonKeys: "etransit"` on a `trip_updates` and a `vehicle_positions` feed.
+Core re-encodes each document as protobuf, so every rule below applies to it.
+Both documents mix every route the tracker serves, and their ids are the static
+feed's `gtfsTripId`, `gtfsRouteId` and `gtfsStopId`, which must match the
+seeded feed.
+
+- A document that is not `{ "success": true, "result": [...] }` fails the feed.
+  An unreadable row costs only itself and marks the read partial. An empty list
+  is a quiet feed.
+- Timestamps are UTC with no offset, but `depatureTime` (the vendor's spelling)
+  is a local clock time. Core learns the offset from the trip's own arrivals,
+  which state both. A trip's first call has only that departure, and a bus held
+  at a timepoint leaves after its arrival. A call with neither time shows no
+  departure, and a trip with no timed call is dropped.
+- The route and direction are the tracker's own, so a trip the static feed
+  lacks still shows. Vehicles without a trip or route stay in the feed.
+- Speed units are not published; declare `unreliableVehicleFields: ["speed"]`.
+- Seed the static feed that matches the tracker's board. While the tracker runs
+  a board the seeded feed lacks, trips are unknown to static, so departures
+  carry the tracker's direction but no headsign.
+
 ## GTFS-RT quirks
 
 Each of these is opt-in. Declare one only after a live capture shows the

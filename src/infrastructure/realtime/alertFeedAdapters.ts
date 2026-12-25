@@ -848,7 +848,7 @@ const jsonAdapter = (
   const decodeAlerts = (alerts: unknown, now: number) =>
     decodeGenericJsonAlertFeed(alerts, now, {
       timestampMode:
-        source.parser === "eum-search-advisories"
+        source.parser === "eum-search-advisories" || source.parser === "etransit-service-alerts"
           ? "agency-local-wall-clock"
           : source.timestampMode,
       timeZone: ctx.timeZone,
@@ -895,6 +895,7 @@ const jsonAdapter = (
             source.stopNames,
             source.equipmentList,
             source.routeIdPattern,
+            source.routeIds,
           ),
         catch: (cause) =>
           alertError(

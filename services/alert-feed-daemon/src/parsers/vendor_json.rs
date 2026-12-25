@@ -202,6 +202,18 @@ fn numeric_wall_date(value: &str, end: bool) -> Result<String, io::Error> {
     Ok(format!("{}T00:00:00.000Z", date.format("%Y-%m-%d")))
 }
 pub fn normalize(payload: Value, parser: &str) -> Result<Value, io::Error> {
+    normalize_routed(payload, parser, &RouteIds::new())
+}
+/// Parsers that map vendor route settings to static routes read them from the feed's config.
+pub type RouteIds = std::collections::BTreeMap<String, Option<String>>;
+pub fn normalize_routed(
+    payload: Value,
+    parser: &str,
+    route_ids: &RouteIds,
+) -> Result<Value, io::Error> {
+    if parser == "etransit-service-alerts" {
+        return etransit_service_alerts(&payload, route_ids);
+    }
     if parser == "bucketed-transit-alerts" {
         return super::transit_notices::bucketed(&payload);
     }
@@ -466,11 +478,271 @@ pub fn normalize(payload: Value, parser: &str) -> Result<Value, io::Error> {
     Ok(json!({"alerts":alerts?,"partial":partial}))
 }
 
+/// ECMAScript `String.prototype.trim`.
+fn js_trim(text: &str) -> &str {
+    text.trim_matches(|c| is_space(Some(&c)))
+}
+/// A string or `null` field; anything else is invalid.
+fn text_field(parent: &Value, key: &str) -> Result<Option<String>, io::Error> {
+    match parent.get(key) {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(text)) => Ok(Some(text.clone())),
+        _ => Err(invalid()),
+    }
+}
+/// `Schema.Int`: a safe integer, so `1.0` reads as 1 as it does in JavaScript.
+fn int_value(value: &Value) -> Option<i64> {
+    let number = value.as_f64()?;
+    (value.is_number() && number.fract() == 0.0 && number.abs() <= 9_007_199_254_740_991.0)
+        .then_some(number as i64)
+}
+fn int_field(parent: &Value, key: &str) -> Result<Option<i64>, io::Error> {
+    match parent.get(key) {
+        None | Some(Value::Null) => Ok(None),
+        Some(value) => int_value(value).map(Some).ok_or_else(invalid),
+    }
+}
+/// A string or integer id, rendered as JavaScript's `String(value)` would.
+fn id_field(parent: &Value, key: &str) -> Result<Option<String>, io::Error> {
+    match parent.get(key) {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(text)) => Ok(Some(text.clone())),
+        Some(value) => int_value(value)
+            .map(|id| Some(id.to_string()))
+            .ok_or_else(invalid),
+    }
+}
+fn push_unique(list: &mut Vec<String>, value: String) {
+    if !list.contains(&value) {
+        list.push(value);
+    }
+}
+/// A local wall-clock stamp for the shared decoder, which resolves it in the agency zone. A
+/// date that ends at midnight is the last day the rider page lists, so its end runs through
+/// that day.
+fn etransit_wall_clock(value: Option<&str>, end: bool) -> Result<Option<String>, io::Error> {
+    let stamp = js_trim(value.unwrap_or_default());
+    if stamp.is_empty() {
+        return Ok(None);
+    }
+    let digits_at = |range: std::ops::Range<usize>| -> Option<u32> {
+        let part = stamp.get(range)?;
+        part.bytes()
+            .all(|b| b.is_ascii_digit())
+            .then(|| part.parse().ok())?
+    };
+    let shape = stamp.len() == 19
+        && [(4, b'-'), (7, b'-'), (10, b'T'), (13, b':'), (16, b':')]
+            .iter()
+            .all(|&(at, c)| stamp.as_bytes()[at] == c);
+    let fields = shape
+        .then(|| {
+            Some((
+                digits_at(0..4)?,
+                digits_at(5..7)?,
+                digits_at(8..10)?,
+                digits_at(11..13)?,
+                digits_at(14..16)?,
+                digits_at(17..19)?,
+            ))
+        })
+        .flatten()
+        .ok_or_else(invalid)?;
+    let (year, month, day, hour, minute, second) = fields;
+    let moment = NaiveDate::from_ymd_opt(year as i32, month, day)
+        .and_then(|date| date.and_hms_opt(hour, minute, second))
+        .ok_or_else(invalid)?;
+    let whole_day = end && hour == 0 && minute == 0 && second == 0;
+    let moment = if whole_day {
+        moment
+            .checked_add_signed(Duration::days(1))
+            .ok_or_else(invalid)?
+    } else {
+        moment
+    };
+    // `Date#toISOString` writes years past 9999 with a sign and six digits.
+    let year = if moment.year() > 9999 {
+        format!("+{:06}", moment.year())
+    } else {
+        format!("{:04}", moment.year())
+    };
+    Ok(Some(format!(
+        "{year}-{}.000Z",
+        moment.format("%m-%dT%H:%M:%S")
+    )))
+}
+const EFFECTS: [&str; 11] = [
+    "NO_SERVICE",
+    "REDUCED_SERVICE",
+    "SIGNIFICANT_DELAYS",
+    "DETOUR",
+    "ADDITIONAL_SERVICE",
+    "MODIFIED_SERVICE",
+    "OTHER_EFFECT",
+    "UNKNOWN_EFFECT",
+    "STOP_MOVED",
+    "NO_EFFECT",
+    "ACCESSIBILITY_ISSUE",
+];
+const SEVERITIES: [&str; 4] = ["UNKNOWN_SEVERITY", "INFO", "WARNING", "SEVERE"];
+fn named(names: &[&'static str], value: Option<i64>) -> Option<&'static str> {
+    let at = usize::try_from(value.unwrap_or(0) - 1).ok()?;
+    names.get(at).copied()
+}
+/// Mirrors `normalizeEtransitServiceAlerts`. An entity names only the vendor's route setting
+/// id, so `route_ids` maps each to a static route, or to `None` for a route outside the feed.
+/// An id the map lacks, or an entity naming nothing, covers the whole operator.
+fn etransit_service_alerts(payload: &Value, route_ids: &RouteIds) -> Result<Value, io::Error> {
+    if payload.get("success") != Some(&Value::Bool(true)) {
+        return Err(invalid());
+    }
+    let notices = payload
+        .get("result")
+        .and_then(Value::as_array)
+        .ok_or_else(invalid)?;
+    // The whole document is read before any notice is kept, as the schema does in Core.
+    struct Notice<'a> {
+        raw: &'a Value,
+        entities: &'a Vec<Value>,
+    }
+    let mut checked = Vec::with_capacity(notices.len());
+    for raw in notices {
+        if !raw.is_object() {
+            return Err(invalid());
+        }
+        for key in [
+            "causeText",
+            "activePeriodStart",
+            "activePeriodEnd",
+            "activePeriodDescription",
+            "headerText",
+            "fullDescriptionText",
+            "moreInfoUrl",
+        ] {
+            text_field(raw, key)?;
+        }
+        int_field(raw, "effectId")?;
+        int_field(raw, "severity")?;
+        let entities = raw
+            .get("effectedEntities")
+            .and_then(Value::as_array)
+            .ok_or_else(invalid)?;
+        for entity in entities {
+            if !entity.is_object() {
+                return Err(invalid());
+            }
+            id_field(entity, "gtfsStopId")?;
+            id_field(entity, "gtfsRouteId")?;
+            int_field(entity, "globalRouteSettingId")?;
+        }
+        checked.push(Notice { raw, entities });
+    }
+    let mut alerts = Vec::new();
+    for Notice { raw, entities } in checked {
+        let trimmed = |key: &str| -> Result<Option<String>, io::Error> {
+            Ok(text_field(raw, key)?.map(|text| js_trim(&text).to_owned()))
+        };
+        let title = trimmed("headerText")?.unwrap_or_default();
+        let body = [
+            trimmed("fullDescriptionText")?,
+            trimmed("activePeriodDescription")?,
+        ]
+        .into_iter()
+        .flatten()
+        .find(|text| !text.is_empty())
+        .unwrap_or_default();
+        if title.is_empty() && body.is_empty() {
+            return Err(invalid());
+        }
+        let mut whole = entities.is_empty();
+        let mut routes = Vec::<String>::new();
+        let mut stops = Vec::<String>::new();
+        let mut foreign = 0;
+        for entity in entities {
+            let stop = id_field(entity, "gtfsStopId")?
+                .map(|id| js_trim(&id).to_owned())
+                .unwrap_or_default();
+            let route = id_field(entity, "gtfsRouteId")?
+                .map(|id| js_trim(&id).to_owned())
+                .unwrap_or_default();
+            let setting = int_field(entity, "globalRouteSettingId")?;
+            if !stop.is_empty() {
+                push_unique(&mut stops, stop.clone());
+            }
+            if !route.is_empty() {
+                push_unique(&mut routes, route);
+            } else if let Some(setting) = setting {
+                match route_ids.get(&setting.to_string()) {
+                    Some(Some(mapped)) => push_unique(&mut routes, mapped.clone()),
+                    Some(None) => foreign += 1,
+                    None => whole = true,
+                }
+            } else if stop.is_empty() {
+                whole = true;
+            }
+        }
+        // Every entity names a route outside this feed, so the notice is not about this network.
+        if !whole && routes.is_empty() && stops.is_empty() && foreign > 0 {
+            continue;
+        }
+        let start = etransit_wall_clock(text_field(raw, "activePeriodStart")?.as_deref(), false)?;
+        let end = etransit_wall_clock(text_field(raw, "activePeriodEnd")?.as_deref(), true)?;
+        let link = trimmed("moreInfoUrl")?.unwrap_or_default();
+        let description = [
+            if body != title { body.as_str() } else { "" },
+            link.as_str(),
+        ]
+        .into_iter()
+        .filter(|part| !part.is_empty())
+        .collect::<Vec<_>>()
+        .join("\n");
+        let mut alert = json!({
+            "title": if title.is_empty() { &body } else { &title },
+            "description": description,
+            "effect": named(&EFFECTS, int_field(raw, "effectId")?).unwrap_or("UNKNOWN_EFFECT"),
+        });
+        if let Some(category) = trimmed("causeText")?.filter(|text| !text.is_empty()) {
+            alert["category"] = json!(category);
+        }
+        if let Some(severity) = named(&SEVERITIES, int_field(raw, "severity")?) {
+            alert["severity"] = json!(severity);
+        }
+        if whole {
+            alert["affectsAllRoutes"] = json!(true);
+            alert["agencyWide"] = json!(true);
+        } else {
+            alert["routes"] = json!(routes);
+            alert["targets"] = stops.iter().map(|id| json!({"stopId": id})).collect();
+        }
+        let mut period = json!({});
+        if let Some(start) = start {
+            period["start"] = json!(start);
+        }
+        if let Some(end) = end {
+            period["end"] = json!(end);
+        }
+        alert["activePeriod"] = period;
+        alerts.push(alert);
+    }
+    // The rider tracker renders this list alone, so an empty array is a quiet board.
+    Ok(json!({"alerts": alerts, "partial": false}))
+}
+
 pub async fn scrape(
     client: &crate::upstream::Client,
     url: &str,
     parser: &str,
     body: Option<&Value>,
+) -> Result<crate::agencies::ScrapeOutcome, Box<dyn std::error::Error + Send + Sync>> {
+    scrape_routed(client, url, parser, body, &RouteIds::new()).await
+}
+
+pub async fn scrape_routed(
+    client: &crate::upstream::Client,
+    url: &str,
+    parser: &str,
+    body: Option<&Value>,
+    route_ids: &RouteIds,
 ) -> Result<crate::agencies::ScrapeOutcome, Box<dyn std::error::Error + Send + Sync>> {
     let instant = chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true);
     let encoded =
@@ -488,7 +760,7 @@ pub async fn scrape(
     };
     let response = request.send().await?.error_for_status()?;
     let bytes = response.bytes().await?;
-    let normalized = normalize(serde_json::from_slice(&bytes)?, parser)?;
+    let normalized = normalize_routed(serde_json::from_slice(&bytes)?, parser, route_ids)?;
     Ok(crate::agencies::ScrapeOutcome {
         bytes,
         partial: normalized["partial"] == true,
@@ -573,20 +845,23 @@ mod tests {
             "../../../../tests/fixtures/vendor-json/contract.json"
         ))
         .unwrap();
+        // A case may carry the `routeIds` its feed declares.
+        let routed = |case: &Value| {
+            let route_ids: RouteIds = case
+                .get("routeIds")
+                .map(|ids| serde_json::from_value(ids.clone()).unwrap())
+                .unwrap_or_default();
+            normalize_routed(
+                case["payload"].clone(),
+                case["parser"].as_str().unwrap(),
+                &route_ids,
+            )
+        };
         for case in contract["valid"].as_array().unwrap() {
-            assert_eq!(
-                normalize(case["payload"].clone(), case["parser"].as_str().unwrap()).unwrap(),
-                case["expected"],
-                "{}",
-                case["name"]
-            );
+            assert_eq!(routed(case).unwrap(), case["expected"], "{}", case["name"]);
         }
         for case in contract["invalid"].as_array().unwrap() {
-            assert!(
-                normalize(case["payload"].clone(), case["parser"].as_str().unwrap()).is_err(),
-                "{}",
-                case["name"]
-            );
+            assert!(routed(case).is_err(), "{}", case["name"]);
         }
     }
 }
