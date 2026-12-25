@@ -120,12 +120,14 @@ function headerClock(body: Uint8Array) {
 }
 
 /**
- * Bodies with one identity decode alike. Some decoders read the clock, so a quarter hour, within
- * which no agency's midnight falls, ends every identity.
+ * GTFS-realtime bodies with one identity decode alike but for the times a notice takes from the
+ * header, and a new quarter hour keeps those recent. A body without a header time takes the clock's
+ * instead, so it has no identity.
  */
-async function bodyIdentity(body: Uint8Array, now: number): Promise<string> {
+async function bodyIdentity(body: Uint8Array, now: number): Promise<string | undefined> {
   const clock = headerClock(body);
-  const timeless = clock ? body.slice().fill(0, clock.start, clock.end) : body;
+  if (!clock) return undefined;
+  const timeless = body.slice().fill(0, clock.start, clock.end);
   const digest = await crypto.subtle.digest("SHA-256", timeless as Uint8Array<ArrayBuffer>);
   const hash = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0"));
   return `${buildGeneration}:${Math.floor(now / 900_000)}:${hash.join("")}`;
@@ -255,6 +257,11 @@ export interface DecodedFeedRequest<T, E> {
   readonly cacheIdentity?: string;
   /** The page only leads to the data, so an unchanged page proves nothing about it. */
   readonly alwaysFetch?: boolean | undefined;
+  /**
+   * The body is GTFS-realtime protobuf whose decoder takes no other time than the header's, so a
+   * repeated body reuses its value. Parsers that read the clock must decode every body afresh.
+   */
+  readonly isClockFree?: boolean | undefined;
   /** Rejects incompatible cached values before conditional reuse. */
   readonly validateCached?: (value: unknown) => value is T;
   /** Applies current response metadata after decoding or conditional reuse. Must be pure and total. */
@@ -663,10 +670,15 @@ export function fetchDecodedFeeds<T, E>(
               }).pipe(
                 Effect.flatMap((outcome) =>
                   Effect.promise(async () => {
-                    if (isNotModified(outcome) || activeStore === undefined || !canRevalidate)
+                    if (
+                      isNotModified(outcome) ||
+                      activeStore === undefined ||
+                      !canRevalidate ||
+                      !feed.isClockFree
+                    )
                       return { outcome, body: entry?.body, reused: entry };
                     const body = await bodyIdentity(outcome, activeStore.now());
-                    if (!entry || entry.body !== body) return { outcome, body, reused: entry };
+                    if (!body || entry?.body !== body) return { outcome, body, reused: entry };
                     // An equal body says what a 304 would have.
                     await acceptPolledResponse(receivedResponse);
                     return {

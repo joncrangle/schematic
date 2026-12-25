@@ -176,6 +176,37 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     expect((await read()).alerts).toMatchObject([{ id: "trip", affectedRouteIds: ["A"] }]);
   });
 
+  it("keeps a detour that is still listed past its end, though the list repeats itself", async () => {
+    let now = Date.parse("2026-03-03T14:04:00Z");
+    const { cache } = createFakeConditionalCache();
+    const body = JSON.stringify([{ id: 1, title: "Detour", end: "20260303 14:05" }]);
+    const sources: AlertSource[] = [
+      {
+        type: "web",
+        parser: "notice-list",
+        url: "https://sample.test/detours",
+        coverage: "partial",
+        noticeList: { id: "id", title: "title", end: "end" },
+      },
+    ];
+    const read = () =>
+      Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "sample",
+          sources,
+          fetch: async () => new Response(body),
+          now: () => now,
+          timeZone: "UTC",
+          hostingTarget: "cloudflare",
+          conditionalCache: cache,
+          keepFailedPages: true,
+        }),
+      );
+    expect((await read()).alerts).toMatchObject([{ lifecycle: "active" }]);
+    now += 2 * 60_000;
+    expect((await read()).alerts).toMatchObject([{ lifecycle: "active" }]);
+  });
+
   it("starts a notice on its second though the board was read earlier that minute", async () => {
     let now = Date.parse("2026-03-03T12:00:00Z");
     const startsAt = now + 20_000;

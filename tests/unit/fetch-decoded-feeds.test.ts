@@ -283,7 +283,7 @@ describe("fetchDecodedFeeds (conditional fetch)", () => {
     expect(second.usable).toEqual([{ text: "v1", at: 2_000 }]);
   });
 
-  it("reuses the value when the same bytes return under a new validator", async () => {
+  it("re-decodes byte-identically when the board changed and tracks the new validator", async () => {
     const fake = createFakeConditionalCache();
     const nowRef = { now: 1_000 };
     const decode = vi.fn((bytes: Uint8Array) =>
@@ -304,20 +304,20 @@ describe("fetchDecodedFeeds (conditional fetch)", () => {
 
     const first = await poll();
     const second = await poll();
-    expect(decode).toHaveBeenCalledTimes(1);
-    expect(first.usable).toEqual([{ text: "same-body", at: -1 }]);
-    expect(second.usable).toEqual([{ text: "same-body", at: 1_000 }]);
+    expect(decode).toHaveBeenCalledTimes(2);
+    expect(second.usable).toEqual(first.usable);
 
     nowRef.now = 2_000;
     const third = await poll();
     expect(sentValidators).toEqual([null, '"e1"', '"e2"']);
-    expect(decode).toHaveBeenCalledTimes(1);
+    expect(decode).toHaveBeenCalledTimes(2);
     expect(third.usable).toEqual([{ text: "same-body", at: 2_000 }]);
   });
 
   it("fails a feed whose header time runs past the end of the reply", async () => {
+    const request = conditionalTestRequest(() => Effect.fail(new Error("Bad feed")));
     const result = await Effect.runPromise(
-      fetchDecodedFeeds([conditionalTestRequest(() => Effect.fail(new Error("Bad feed")))], {
+      fetchDecodedFeeds([{ ...request, isClockFree: true }], {
         fetch: async () => new Response(new Uint8Array([10, 3, 24, 255, 255])),
         conditionalStore: { cache: createFakeConditionalCache().cache, now: () => 1_000 },
       }),
