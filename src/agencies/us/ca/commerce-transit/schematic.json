@@ -1,0 +1,601 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "1693",
+      "name": "Route 100 Commerce Center \u2013 Veterans Park",
+      "color": "#378A0D",
+      "points": [
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 840,
+          "y": 560
+        },
+        {
+          "x": 920,
+          "y": 640
+        },
+        {
+          "x": 920,
+          "y": 800
+        },
+        {
+          "x": 920,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "1692",
+      "name": "Route 200 Commerce Center \u2013 Cal State LA",
+      "color": "#26AAFF",
+      "points": [
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 680,
+          "y": 480
+        },
+        {
+          "x": 520,
+          "y": 480
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 640,
+          "y": 200
+        },
+        {
+          "x": 640,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "1694",
+      "name": "Route 300 Transit Center \u2013 Veterans Park",
+      "color": "#E8F70A",
+      "points": [
+        {
+          "x": 600,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 920
+        },
+        {
+          "x": 920,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "1690",
+      "name": "Route 400 Commerce Center \u2013 Transit Center \u2013 Bandini",
+      "color": "#FF1239",
+      "points": [
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 640,
+          "y": 560
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 680
+        },
+        {
+          "x": 440,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "1695",
+      "name": "Route 600 Transit Center \u2013 Citadel \u2013 Downtown LA",
+      "color": "#B0A5AC",
+      "points": [
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 680,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 680
+        },
+        {
+          "x": 440,
+          "y": 520
+        },
+        {
+          "x": 440,
+          "y": 480
+        },
+        {
+          "x": 280,
+          "y": 320
+        },
+        {
+          "x": 280,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "1697",
+      "name": "Route 700 Commerce Center \u2013 Transit Center \u2013 Veterans Park",
+      "color": "#FF802B",
+      "points": [
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 840,
+          "y": 640
+        },
+        {
+          "x": 920,
+          "y": 640
+        },
+        {
+          "x": 920,
+          "y": 800
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "commerce-center",
+      "name": "Commerce Shopping Center",
+      "x": 760,
+      "y": 560,
+      "lines": ["1693", "1692", "1690", "1697"],
+      "label": {
+        "x": 782,
+        "y": 536,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "transit-center",
+      "name": "Eastern & Harbor Transit Center",
+      "x": 600,
+      "y": 680,
+      "lines": ["1694", "1690", "1695"],
+      "label": {
+        "x": 578,
+        "y": 706,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cal-state-la",
+      "name": "Cal State LA",
+      "x": 640,
+      "y": 160,
+      "lines": ["1692"],
+      "label": {
+        "x": 666,
+        "y": 160,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "eastern-michigan",
+      "name": "Eastern & Michigan",
+      "x": 520,
+      "y": 320,
+      "lines": ["1692"],
+      "label": {
+        "x": 494,
+        "y": 320,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "eastern-olympic",
+      "name": "Eastern & Olympic",
+      "x": 520,
+      "y": 480,
+      "lines": ["1692"],
+      "label": {
+        "x": 542,
+        "y": 506,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "garfield-flotilla",
+      "name": "Garfield & Flotilla",
+      "x": 920,
+      "y": 640,
+      "lines": ["1693", "1697"],
+      "label": {
+        "x": 946,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "garfield-bandini",
+      "name": "Garfield & Bandini",
+      "x": 920,
+      "y": 800,
+      "lines": ["1693", "1697"],
+      "label": {
+        "x": 946,
+        "y": 800,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gage-chalet",
+      "name": "Gage & Chalet",
+      "x": 920,
+      "y": 920,
+      "lines": ["1693", "1694"],
+      "label": {
+        "x": 946,
+        "y": 920,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "florence-eastern",
+      "name": "Florence & Eastern",
+      "x": 600,
+      "y": 920,
+      "lines": ["1694"],
+      "label": {
+        "x": 574,
+        "y": 920,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "eastern-slauson",
+      "name": "Eastern & Slauson",
+      "x": 600,
+      "y": 800,
+      "lines": ["1694"],
+      "label": {
+        "x": 626,
+        "y": 800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington-atlantic",
+      "name": "Washington & Atlantic",
+      "x": 440,
+      "y": 680,
+      "lines": ["1690"],
+      "label": {
+        "x": 440,
+        "y": 648,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "citadel",
+      "name": "Citadel Outlets",
+      "x": 760,
+      "y": 760,
+      "lines": ["1695"],
+      "label": {
+        "x": 786,
+        "y": 760,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "x": 280,
+      "y": 320,
+      "lines": ["1695"],
+      "label": {
+        "x": 254,
+        "y": 320,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "downtown-grand",
+      "name": "Grand & 5th",
+      "x": 280,
+      "y": 440,
+      "lines": ["1695"],
+      "label": {
+        "x": 254,
+        "y": 440,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1693": ["commerce-center", "garfield-flotilla", "garfield-bandini", "gage-chalet"],
+    "1692": ["commerce-center", "eastern-olympic", "eastern-michigan", "cal-state-la"],
+    "1694": ["transit-center", "eastern-slauson", "florence-eastern", "gage-chalet"],
+    "1690": ["commerce-center", "transit-center", "washington-atlantic"],
+    "1695": ["citadel", "transit-center", "union-station", "downtown-grand"],
+    "1697": ["commerce-center", "garfield-flotilla", "garfield-bandini"]
+  },
+  "stationAliases": {
+    "id:1667916": "commerce-center",
+    "id:1667922": "transit-center",
+    "id:1667939": "transit-center",
+    "id:7297381": "transit-center",
+    "id:7297390": "transit-center",
+    "id:7856509": "transit-center",
+    "id:7872610": "cal-state-la",
+    "id:7267968": "eastern-michigan",
+    "id:7267986": "eastern-michigan",
+    "id:7267998": "eastern-olympic",
+    "id:7870802": "eastern-olympic",
+    "id:1669308": "garfield-flotilla",
+    "id:1669339": "garfield-flotilla",
+    "id:1668955": "garfield-bandini",
+    "id:1671076": "garfield-bandini",
+    "id:1668961": "gage-chalet",
+    "id:1669321": "gage-chalet",
+    "id:7267929": "gage-chalet",
+    "id:7267932": "gage-chalet",
+    "id:7267920": "florence-eastern",
+    "id:7267941": "florence-eastern",
+    "id:1668968": "eastern-slauson",
+    "id:7267915": "eastern-slauson",
+    "id:1667944": "washington-atlantic",
+    "id:1668974": "washington-atlantic",
+    "id:7268017": "citadel",
+    "id:7268023": "citadel",
+    "id:7268018": "union-station",
+    "id:7268021": "downtown-grand"
+  },
+  "badges": [
+    {
+      "line": "1693",
+      "num": "100",
+      "x": 902,
+      "y": 575,
+      "color": "#378A0D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1692",
+      "num": "200",
+      "x": 602,
+      "y": 447,
+      "color": "#26AAFF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1694",
+      "num": "300",
+      "x": 762,
+      "y": 953,
+      "color": "#E8F70A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1690",
+      "num": "400",
+      "x": 706,
+      "y": 593,
+      "color": "#FF1239",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1695",
+      "num": "600",
+      "x": 543,
+      "y": 576,
+      "color": "#B0A5AC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1697",
+      "num": "700",
+      "x": 775,
+      "y": 622,
+      "color": "#FF802B",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 112,
+      "maxX": 1139,
+      "minY": 114,
+      "maxY": 1003
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.2543,
+    "refLonEast": -118.1313,
+    "refXWest": 280,
+    "refXEast": 920,
+    "refLatNorth": 34.0631,
+    "refLatSouth": 33.9677,
+    "refYNorth": 160,
+    "refYSouth": 920
+  },
+  "stationIndex": [
+    {
+      "id": "7872610",
+      "schematicId": "cal-state-la",
+      "name": "Cal State LA",
+      "lat": 34.063141,
+      "lon": -118.169155,
+      "lines": ["1692"],
+      "platformIds": ["7872610"],
+      "departureRouteIds": ["1692"]
+    },
+    {
+      "id": "citadel",
+      "schematicId": "citadel",
+      "name": "Citadel Outlets",
+      "lat": 34.005875,
+      "lon": -118.15417,
+      "lines": ["1695"],
+      "platformIds": ["7268017", "7268023"],
+      "departureRouteIds": ["1695"]
+    },
+    {
+      "id": "1667916",
+      "schematicId": "commerce-center",
+      "name": "Commerce Shopping Center",
+      "lat": 34.017411,
+      "lon": -118.149616,
+      "lines": ["1690", "1692", "1693", "1697"],
+      "platformIds": ["1667916"],
+      "departureRouteIds": ["1690", "1691", "1692", "1693", "1697"]
+    },
+    {
+      "id": "transit-center",
+      "schematicId": "transit-center",
+      "name": "Eastern & Harbor Transit Center",
+      "lat": 34.004081,
+      "lon": -118.158613,
+      "lines": ["1690", "1694", "1695"],
+      "platformIds": ["1667922", "1667939", "7297381", "7297390", "7856509"],
+      "departureRouteIds": ["1690", "1691", "1694", "1695", "1697"]
+    },
+    {
+      "id": "eastern-michigan",
+      "schematicId": "eastern-michigan",
+      "name": "Eastern & Michigan",
+      "lat": 34.03861923395914,
+      "lon": -118.1734878981476,
+      "lines": ["1692"],
+      "platformIds": ["7267968", "7267986"],
+      "departureRouteIds": ["1692"]
+    },
+    {
+      "id": "eastern-olympic",
+      "schematicId": "eastern-olympic",
+      "name": "Eastern & Olympic",
+      "lat": 34.018629,
+      "lon": -118.173943,
+      "lines": ["1692"],
+      "platformIds": ["7267998", "7870802"],
+      "departureRouteIds": ["1692"]
+    },
+    {
+      "id": "eastern-slauson",
+      "schematicId": "eastern-slauson",
+      "name": "Eastern & Slauson",
+      "lat": 33.986176,
+      "lon": -118.161863,
+      "lines": ["1694"],
+      "platformIds": ["1668968", "7267915"],
+      "departureRouteIds": ["1694"]
+    },
+    {
+      "id": "florence-eastern",
+      "schematicId": "florence-eastern",
+      "name": "Florence & Eastern",
+      "lat": 33.967702,
+      "lon": -118.164353,
+      "lines": ["1694"],
+      "platformIds": ["7267920", "7267941"],
+      "departureRouteIds": ["1694"]
+    },
+    {
+      "id": "gage-chalet",
+      "schematicId": "gage-chalet",
+      "name": "Gage & Chalet",
+      "lat": 33.972782,
+      "lon": -118.137462,
+      "lines": ["1693", "1694"],
+      "platformIds": ["1668961", "1669321", "7267929", "7267932"],
+      "departureRouteIds": ["1693", "1694", "1697"]
+    },
+    {
+      "id": "garfield-bandini",
+      "schematicId": "garfield-bandini",
+      "name": "Garfield & Bandini",
+      "lat": 33.986373,
+      "lon": -118.138969,
+      "lines": ["1693", "1697"],
+      "platformIds": ["1668955", "1671076"],
+      "departureRouteIds": ["1693", "1697"]
+    },
+    {
+      "id": "garfield-flotilla",
+      "schematicId": "garfield-flotilla",
+      "name": "Garfield & Flotilla",
+      "lat": 34.005471,
+      "lon": -118.131454,
+      "lines": ["1693", "1697"],
+      "platformIds": ["1669308", "1669339"],
+      "departureRouteIds": ["1693", "1697"]
+    },
+    {
+      "id": "7268021",
+      "schematicId": "downtown-grand",
+      "name": "Grand & 5th",
+      "lat": 34.04987,
+      "lon": -118.254277,
+      "lines": ["1695"],
+      "platformIds": ["7268021"],
+      "departureRouteIds": ["1695"]
+    },
+    {
+      "id": "7268018",
+      "schematicId": "union-station",
+      "name": "Union Station",
+      "lat": 34.054875,
+      "lon": -118.233385,
+      "lines": ["1695"],
+      "platformIds": ["7268018"],
+      "departureRouteIds": ["1695"]
+    },
+    {
+      "id": "washington-atlantic",
+      "schematicId": "washington-atlantic",
+      "name": "Washington & Atlantic",
+      "lat": 34.003221,
+      "lon": -118.16801,
+      "lines": ["1690"],
+      "platformIds": ["1667944", "1668974"],
+      "departureRouteIds": ["1690"]
+    }
+  ]
+}
