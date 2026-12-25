@@ -23,6 +23,32 @@
         },
         { "agencyId": "mbta", "stationName": "Randolph Ave @ Hallen Ave", "feedStopIds": ["4157"] }
       ]
+    },
+    {
+      "id": "lexpress-lrta-burlingtonmall",
+      "endpoints": [
+        {
+          "agencyId": "lexpress",
+          "stationId": "burlington-mall",
+          "stationName": "Burlington Mall"
+        },
+        { "agencyId": "lrta", "stationId": "burlington-mall", "stationName": "Burlington Mall" }
+      ]
+    },
+    {
+      "id": "lexpress-mbta-arlingtonheights",
+      "endpoints": [
+        {
+          "agencyId": "lexpress",
+          "stationId": "arlington-heights",
+          "stationName": "Arlington Heights"
+        },
+        {
+          "agencyId": "mbta",
+          "stationName": "Arlington Heights Busway",
+          "feedStopIds": ["7922"]
+        }
+      ]
     }
   ],
   "exclusions": [

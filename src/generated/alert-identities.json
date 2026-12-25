@@ -2651,6 +2651,17 @@
         "bytes": 8675
       }
     },
+    "lexpress": {
+      "sourceHash": "08cf6d90ebedb7cd5b282e6662d4b3f98eda5881dd3d2861bcda742854c6015b",
+      "generation": "a5461a6418a6412002103e5e1c1576c92566a257309e884f9ccb0b487d6dc8f8",
+      "trips": {
+        "0": {
+          "hash": "54a59fcbd4343fb54f7b73c92a593ddd0d2aee8b9cf4d60409e674db464e23d5",
+          "bytes": 1086
+        }
+      },
+      "tripBuckets": 1
+    },
     "lextran": {
       "sourceHash": "35f0468771a8317188f8e49fd364bda6248ddd77e4c4016a71a489a0a8d0c3ee",
       "generation": "60ab41fa14b9a0800bfa084871bc76e47afba391ce1fedca81301642ef72ad69",
