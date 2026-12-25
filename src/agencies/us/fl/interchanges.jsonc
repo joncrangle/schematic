@@ -21,7 +21,7 @@
     ]
   },
   {
-    "id": "broward-county-transit-flixbus-us-tri-rail-goldenglades",
+    "id": "broward-county-transit-flixbus-us-miami-dade-transit-tri-rail-goldenglades",
     "endpoints": [
       {
         "agencyId": "broward-county-transit",
@@ -33,6 +33,14 @@
         "stationName": "Miami Golden Glades",
         "feedStopIds": [
           "c4af8af3-217c-4519-a45e-a64b607e846b"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "GOLDEN GLADES P&R (WEST LOT)",
+        "feedStopIds": [
+          "156",
+          "5503"
         ]
       },
       {
@@ -53,7 +61,7 @@
     }
   },
   {
-    "id": "broward-county-transit-flixbus-us-tri-rail-miamiairport",
+    "id": "broward-county-transit-flixbus-us-miami-dade-transit-tri-rail-miamiairport",
     "endpoints": [
       {
         "agencyId": "broward-county-transit",
@@ -66,6 +74,17 @@
         "agencyId": "flixbus-us",
         "stationName": "Miami",
         "stationId": "miami"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "Miami International Airport",
+        "stationId": "airport",
+        "feedStopIds": [
+          "10493",
+          "10494",
+          "10495",
+          "11667"
+        ]
       },
       {
         "agencyId": "tri-rail",
@@ -81,6 +100,10 @@
       "tri-rail": {
         "dx": 0,
         "dy": 28
+      },
+      "miami-dade-transit": {
+        "dx": 0,
+        "dy": -28
       }
     }
   },
@@ -108,6 +131,460 @@
         "agencyId": "tri-rail",
         "stationName": "Sheridan Street",
         "stationId": "sheridan-street"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-allapattah",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Northwest 12th Avenue/Northwest 33rd Street - (Allapattah Metrorail Station)",
+        "feedStopIds": [
+          "6058",
+          "6059"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "Allapattah",
+        "stationId": "allapattah"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-aventuramall",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Aventura Mall",
+        "stationId": "aventura-mall"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "Aventura Mall",
+        "stationId": "aventura",
+        "feedStopIds": [
+          "11443",
+          "1347",
+          "1383",
+          "1384",
+          "1388",
+          "34",
+          "5682"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "broward-county-transit": {
+        "dx": -78.6,
+        "dy": 0
+      },
+      "miami-dade-transit": {
+        "dx": 0,
+        "dy": -44
+      }
+    }
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-brickell",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Southwest 1st Avenue/Southwest 9th Street - (Brickell Metrorail Station)",
+        "feedStopIds": [
+          "6028"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "Brickell",
+        "stationId": "brickell"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-brickellcitycentremetromover",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Brickell Avenue/Southeast 8th Street",
+        "feedStopIds": [
+          "6030"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "BRICKELL CITY CENTRE METROMOVER STATION",
+        "feedStopIds": [
+          "804"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-culmer",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Culmer Metrorail Station",
+        "feedStopIds": [
+          "6076"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "Culmer",
+        "stationId": "culmer"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-fifthstreetmetromover",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Brickell Avenue/Southeast 6th Street",
+        "feedStopIds": [
+          "6086"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "FIFTH STREET METROMOVER STATION",
+        "feedStopIds": [
+          "805"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-financialdistrictmetromover",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Southeast 13th Street/Brickell Avenue",
+        "feedStopIds": [
+          "6032"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "FINANCIAL DISTRICT METROMOVER STATION",
+        "feedStopIds": [
+          "801"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-governmentcenter-a279fd86b4e2",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Northeast 1st Street/North Miami Avenue",
+        "feedStopIds": [
+          "6251",
+          "6252"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "Government Center",
+        "stationId": "government-center"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-governmentcenter-e6ac03207ad9",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Northwest 2nd Avenue/Northwest 3rd Street",
+        "feedStopIds": [
+          "6254"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "Government Center",
+        "stationId": "government-center"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-governmentcenter-f69f8378fb46",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Northwest 1st Street/Northwest 1st Avenue - (Miami-Dade Government Center)",
+        "feedStopIds": [
+          "5622",
+          "6253"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "Government Center",
+        "stationId": "government-center"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-governmentcentermetromover",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Northwest 1st Avenue/Northwest 1st Street - (Miami-Dade Government Center)",
+        "feedStopIds": [
+          "5602"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "GOVERNMENT CENTER METROMOVER STATION",
+        "feedStopIds": [
+          "813"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-knightcentermetromover",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Southeast 1st Avenue/Southeast 2nd Street",
+        "feedStopIds": [
+          "6026",
+          "6250"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "KNIGHT CENTER METROMOVER STATION",
+        "feedStopIds": [
+          "807"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-miamiavenuemetromover",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Southwest 1st Street/South Miami Avenue",
+        "feedStopIds": [
+          "6009",
+          "6029"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "MIAMI AVENUE METROMOVER STATION",
+        "feedStopIds": [
+          "834"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-nw207statuniversity",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "NW 207 St at University",
+        "stationId": "nw-207-university",
+        "feedStopIds": [
+          "4553",
+          "5352"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 207 St & NW 27 Av",
+        "stationId": "nw-207-st",
+        "feedStopIds": [
+          "10594",
+          "10598",
+          "1295",
+          "6255",
+          "6257",
+          "6595"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "broward-county-transit": {
+        "dx": -76.6,
+        "dy": 0
+      },
+      "miami-dade-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-santaclara-201a3f3a60f0",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Northwest 12th Avenue/Northwest 21st Street - (Santa Clara Metrorail Station)",
+        "feedStopIds": [
+          "6057"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "Santa Clara",
+        "stationId": "santa-clara"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-santaclara-e155224c7abe",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Northwest 12th Avenue/Northwest 21st Street - (Santa Clara Metrorail Station)",
+        "feedStopIds": [
+          "5601",
+          "6056",
+          "6069"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "Santa Clara",
+        "stationId": "santa-clara"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-tenthstreetpromanademetromover",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "South Miami Avenue/Southeast 10th Street",
+        "feedStopIds": [
+          "6027",
+          "6031"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "TENTH STREET PROMANADE METROMOVER STATION",
+        "feedStopIds": [
+          "803"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-tri-rail-historicovertown",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Northwest 8th Street/Northwest 1st Avenue - (Overtown Metrorail Station)",
+        "feedStopIds": [
+          "5631",
+          "6089"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "Historic Overtown",
+        "stationId": "historic-overtown",
+        "feedStopIds": [
+          "10287",
+          "10401",
+          "10561",
+          "11627",
+          "11628",
+          "24",
+          "6645",
+          "6650",
+          "6940",
+          "6950",
+          "9510",
+          "9511",
+          "9997"
+        ]
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "MiamiCentral",
+        "stationId": "miami-central"
+      }
+    ],
+    "badgeOffsets": {
+      "miami-dade-transit": {
+        "dx": 68.9,
+        "dy": -28
+      },
+      "tri-rail": {
+        "dx": -76.6,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-uhealthjackson-48bd087152a0",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Northwest 12th Avenue/Northwest 13th Street - (Civic Center Metrorail Station)",
+        "feedStopIds": [
+          "5667",
+          "5668"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "UHealth / Jackson",
+        "stationId": "uhealth-jackson"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-uhealthjackson-a4525e82c930",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Northwest 12th Avenue/Northwest 13th Street - (Civic Center Metrorail Station)",
+        "feedStopIds": [
+          "5630",
+          "5664",
+          "5665",
+          "5666"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "UHealth / Jackson",
+        "stationId": "uhealth-jackson"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-wilkiedfergusonmetromover",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Northwest 1st Avenue/Northwest 5th Street - (State Plaza Metromover Station)",
+        "feedStopIds": [
+          "5632",
+          "6255"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "WILKIE D FERGUSON METROMOVER STATION",
+        "feedStopIds": [
+          "812"
+        ]
       }
     ]
   },
@@ -713,6 +1190,79 @@
         ]
       }
     ]
+  },
+  {
+    "id": "miami-dade-transit-tri-rail-hialeahmarket",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 36 ST & OKEECHOBEE RD",
+        "feedStopIds": [
+          "2275"
+        ]
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Hialeah Market",
+        "stationId": "hialeah-market"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-tri-rail-opalocka",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "OPA-LOCKA TRI-RAIL STATION",
+        "feedStopIds": [
+          "234",
+          "8994",
+          "8997",
+          "9063",
+          "9064"
+        ]
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Opa-locka",
+        "stationId": "opa-locka"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-tri-rail-tri",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "Tri-Rail",
+        "stationId": "tri-rail",
+        "feedStopIds": [
+          "2340",
+          "2341",
+          "2342",
+          "5122",
+          "5160",
+          "779",
+          "9492",
+          "9493"
+        ]
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Metrorail Transfer",
+        "stationId": "metrorail-transfer"
+      }
+    ],
+    "badgeOffsets": {
+      "tri-rail": {
+        "dx": -78.6,
+        "dy": -28
+      },
+      "miami-dade-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "palm-tran-tri-rail-lakeworthtri",

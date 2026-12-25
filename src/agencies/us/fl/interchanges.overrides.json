@@ -56,6 +56,18 @@
         "stationId": "bay-pointe-plaza",
         "stationName": "Bay Pointe Plaza"
       }
+    },
+    {
+      "left": {
+        "agencyId": "miami-dade-transit",
+        "stationName": "WILKIE D FERGUSON METROMOVER STATION",
+        "feedStopIds": ["812", "837"]
+      },
+      "right": {
+        "agencyId": "tri-rail",
+        "stationId": "miami-central",
+        "stationName": "MiamiCentral"
+      }
     }
   ]
 }
