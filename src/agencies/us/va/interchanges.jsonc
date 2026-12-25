@@ -994,6 +994,114 @@
     }
   },
   {
+    "id": "blacksburg-transit-valley-metro-roanoke-exit118parkandride",
+    "endpoints": [
+      {
+        "agencyId": "blacksburg-transit",
+        "stationName": "Exit 118 Park and Ride",
+        "feedStopIds": [
+          "2115",
+          "2187"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-roanoke",
+        "stationName": "Exit 118 Park and Ride",
+        "stationId": "exit-118"
+      }
+    ]
+  },
+  {
+    "id": "blacksburg-transit-valley-metro-roanoke-harperhall",
+    "endpoints": [
+      {
+        "agencyId": "blacksburg-transit",
+        "stationName": "Harper Hall",
+        "stationId": "harper-hall",
+        "feedStopIds": [
+          "1116",
+          "1121",
+          "1122",
+          "1123",
+          "1126",
+          "1129",
+          "1132",
+          "1147"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-roanoke",
+        "stationName": "Harper Hall",
+        "feedStopIds": [
+          "10535476",
+          "7082392"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blacksburg-transit-valley-metro-roanoke-vetmed",
+    "endpoints": [
+      {
+        "agencyId": "blacksburg-transit",
+        "stationName": "Vet Med",
+        "stationId": "vet-med"
+      },
+      {
+        "agencyId": "valley-metro-roanoke",
+        "stationName": "Duck Pond at Vet Med",
+        "feedStopIds": [
+          "11095427"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blacksburg-transit-valley-metro-roanoke-virginiatechtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "blacksburg-transit",
+        "stationName": "Virginia Tech Transit Center",
+        "stationId": "vt-transit-center",
+        "feedStopIds": [
+          "1104",
+          "1106",
+          "1300",
+          "8002",
+          "8003",
+          "8004",
+          "8005",
+          "8006",
+          "8007",
+          "8008",
+          "8009",
+          "8111",
+          "8112",
+          "8113",
+          "8114",
+          "8115",
+          "8116",
+          "8117"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-roanoke",
+        "stationName": "Perry Street (Blacksburg)",
+        "stationId": "blacksburg-perry"
+      }
+    ],
+    "badgeOffsets": {
+      "blacksburg-transit": {
+        "dx": 0,
+        "dy": 44
+      },
+      "valley-metro-roanoke": {
+        "dx": 45.8,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "dash-alexandria-fairfax-connector-wmata-bus-markcenter",
     "endpoints": [
       {
@@ -1837,6 +1945,59 @@
         "stationId": "bethesda"
       }
     ]
+  },
+  {
+    "id": "fairfax-connector-flixbus-us-vre-wmata-rail-franconiaspringfieldmetro",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "Franconia-Springfield Metro",
+        "stationId": "franconia-springfield",
+        "feedStopIds": [
+          "2955",
+          "2956",
+          "2957",
+          "3295",
+          "3296",
+          "63",
+          "64",
+          "65",
+          "66"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Springfield Bus Stop",
+        "feedStopIds": [
+          "3f08f48b-22fd-4973-af64-3a0031e0942e"
+        ]
+      },
+      {
+        "agencyId": "vre",
+        "stationName": "Franconia-Springfield",
+        "stationId": "franconia-springfield"
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Franconia-Springfield",
+        "stationId": "franconia-springfield"
+      }
+    ],
+    "badgeOffsets": {
+      "fairfax-connector": {
+        "dx": 0,
+        "dy": 36
+      },
+      "wmata-rail": {
+        "dx": 0,
+        "dy": 28
+      },
+      "vre": {
+        "dx": -73,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
   },
   {
     "id": "fairfax-connector-ride-on-wmata-rail-medical-center",
