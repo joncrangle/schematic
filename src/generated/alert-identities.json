@@ -6600,6 +6600,17 @@
         }
       },
       "tripBuckets": 1
+    },
+    "skagit-transit": {
+      "sourceHash": "cd5e21fef2f9dc7c8e1b9a66407a7ba4e5a6493c1bd4c0b444fca7fe0e887947",
+      "generation": "b52774f47defc80ca6f47452ed85d244314dd7e463e5cd567ab173802874a971",
+      "trips": {
+        "0": {
+          "hash": "a4a60a7c1413b12e74b0961b2f7352c0ecb1619618813e0ac458156cf925f97f",
+          "bytes": 43660
+        }
+      },
+      "tripBuckets": 1
     }
   }
 }

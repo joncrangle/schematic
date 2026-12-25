@@ -1,0 +1,567 @@
+{
+  "viewBoxWidth": 1620,
+  "viewBoxHeight": 1180,
+  "lines": [
+    {
+      "id": "40X",
+      "name": "Route 40X Mount Vernon \u2013 Anacortes",
+      "color": "#F29F6F",
+      "points": [
+        {
+          "x": 840,
+          "y": 720
+        },
+        {
+          "x": 720,
+          "y": 600
+        },
+        {
+          "x": 540,
+          "y": 600
+        },
+        {
+          "x": 420,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "70X",
+      "name": "Route 70X Concrete \u2013 Mount Vernon",
+      "color": "#E53935",
+      "points": [
+        {
+          "x": 840,
+          "y": 720
+        },
+        {
+          "x": 1020,
+          "y": 720
+        },
+        {
+          "x": 1140,
+          "y": 600
+        },
+        {
+          "x": 1320,
+          "y": 600
+        },
+        {
+          "x": 1440,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "80X",
+      "name": "Route 80X Skagit \u2013 Whatcom",
+      "color": "#20B2AA",
+      "points": [
+        {
+          "x": 840,
+          "y": 100
+        },
+        {
+          "x": 840,
+          "y": 360
+        },
+        {
+          "x": 840,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "90X",
+      "name": "Route 90X Skagit \u2013 Snohomish",
+      "color": "#C9A227",
+      "points": [
+        {
+          "x": 840,
+          "y": 360
+        },
+        {
+          "x": 780,
+          "y": 420
+        },
+        {
+          "x": 780,
+          "y": 660
+        },
+        {
+          "x": 840,
+          "y": 720
+        },
+        {
+          "x": 840,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "id": "208",
+      "name": "Route 208 Mount Vernon \u2013 Burlington",
+      "color": "#9C4A8A",
+      "points": [
+        {
+          "x": 840,
+          "y": 360
+        },
+        {
+          "x": 960,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 600
+        },
+        {
+          "x": 840,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "409",
+      "name": "Route 409 Anacortes",
+      "color": "#3498DB",
+      "points": [
+        {
+          "x": 180,
+          "y": 360
+        },
+        {
+          "x": 180,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "513",
+      "name": "Route 513 Burlington \u2013 Anacortes",
+      "color": "#87D37C",
+      "points": [
+        {
+          "x": 840,
+          "y": 360
+        },
+        {
+          "x": 540,
+          "y": 360
+        },
+        {
+          "x": 420,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "615",
+      "name": "Route 615 Mount Vernon \u2013 La Conner \u2013 Anacortes",
+      "color": "#8D6E63",
+      "points": [
+        {
+          "x": 840,
+          "y": 720
+        },
+        {
+          "x": 420,
+          "y": 720
+        },
+        {
+          "x": 420,
+          "y": 600
+        },
+        {
+          "x": 420,
+          "y": 480
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "bellingham",
+      "name": "Bellingham Transit Station",
+      "x": 840,
+      "y": 100,
+      "lines": ["80X"],
+      "label": {
+        "x": 866,
+        "y": 100,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "chuckanut",
+      "name": "Chuckanut Park & Ride",
+      "x": 840,
+      "y": 360,
+      "lines": ["80X", "90X", "208", "513"],
+      "label": {
+        "x": 866,
+        "y": 360,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fred-meyer",
+      "name": "Fred Meyer",
+      "x": 960,
+      "y": 480,
+      "lines": ["208"],
+      "label": {
+        "x": 986,
+        "y": 480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "skagit-station",
+      "name": "Skagit Station",
+      "x": 840,
+      "y": 720,
+      "lines": ["40X", "70X", "80X", "90X", "208", "615"],
+      "label": {
+        "x": 862,
+        "y": 746,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "everett",
+      "name": "Everett Station",
+      "x": 840,
+      "y": 1060,
+      "lines": ["90X"],
+      "label": {
+        "x": 866,
+        "y": 1060,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "marchs-point",
+      "name": "March's Point",
+      "x": 420,
+      "y": 480,
+      "lines": ["40X", "513", "615"],
+      "label": {
+        "x": 394,
+        "y": 480,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "anacortes",
+      "name": "10th St & Q Ave",
+      "x": 180,
+      "y": 360,
+      "lines": ["409"],
+      "label": {
+        "x": 180,
+        "y": 328,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "island-hospital",
+      "name": "Island Hospital",
+      "x": 180,
+      "y": 600,
+      "lines": ["409"],
+      "label": {
+        "x": 180,
+        "y": 634,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "la-conner",
+      "name": "La Conner (Morris St)",
+      "x": 420,
+      "y": 720,
+      "lines": ["615"],
+      "label": {
+        "x": 420,
+        "y": 754,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sedro-woolley",
+      "name": "Sedro-Woolley Park & Ride",
+      "x": 1140,
+      "y": 600,
+      "lines": ["70X"],
+      "label": {
+        "x": 1140,
+        "y": 568,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "concrete",
+      "name": "Concrete Park & Ride",
+      "x": 1440,
+      "y": 480,
+      "lines": ["70X"],
+      "label": {
+        "x": 1440,
+        "y": 448,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "40X": ["skagit-station", "marchs-point"],
+    "70X": ["skagit-station", "sedro-woolley", "concrete"],
+    "80X": ["bellingham", "chuckanut", "skagit-station"],
+    "90X": ["chuckanut", "skagit-station", "everett"],
+    "208": ["chuckanut", "fred-meyer", "skagit-station"],
+    "409": ["anacortes", "island-hospital"],
+    "513": ["chuckanut", "marchs-point"],
+    "615": ["skagit-station", "la-conner", "marchs-point"]
+  },
+  "stationAliases": {
+    "id:7002": "bellingham",
+    "id:6300": "chuckanut",
+    "id:1417": "fred-meyer",
+    "id:1423": "fred-meyer",
+    "id:6211": "skagit-station",
+    "id:6222": "skagit-station",
+    "id:6233": "skagit-station",
+    "id:6244": "skagit-station",
+    "id:6255": "skagit-station",
+    "id:6266": "skagit-station",
+    "id:6277": "skagit-station",
+    "id:6288": "skagit-station",
+    "id:7010": "everett",
+    "id:6400": "marchs-point",
+    "id:2701": "anacortes",
+    "id:2711": "island-hospital",
+    "id:3428": "la-conner",
+    "id:3429": "la-conner",
+    "id:3454": "la-conner",
+    "id:6600": "sedro-woolley",
+    "id:5205": "concrete"
+  },
+  "badges": [
+    {
+      "line": "40X",
+      "num": "40X",
+      "x": 630,
+      "y": 567,
+      "color": "#F29F6F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "70X",
+      "num": "70X",
+      "x": 1230,
+      "y": 633,
+      "color": "#E53935",
+      "textColor": "#000000"
+    },
+    {
+      "line": "80X",
+      "num": "80X",
+      "x": 873,
+      "y": 534,
+      "color": "#20B2AA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "90X",
+      "num": "90X",
+      "x": 807,
+      "y": 894,
+      "color": "#C9A227",
+      "textColor": "#000000"
+    },
+    {
+      "line": "208",
+      "num": "208",
+      "x": 880,
+      "y": 447,
+      "color": "#9C4A8A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "409",
+      "num": "409",
+      "x": 147,
+      "y": 474,
+      "color": "#3498DB",
+      "textColor": "#000000"
+    },
+    {
+      "line": "513",
+      "num": "513",
+      "x": 690,
+      "y": 327,
+      "color": "#87D37C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "615",
+      "num": "615",
+      "x": 630,
+      "y": 687,
+      "color": "#8D6E63",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 85,
+      "maxX": 1556,
+      "minY": 54,
+      "maxY": 1106
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.6159,
+    "refLonEast": -121.7585,
+    "refXWest": 180,
+    "refXEast": 1440,
+    "refLatNorth": 48.7507,
+    "refLatSouth": 47.9733,
+    "refYNorth": 100,
+    "refYSouth": 1060
+  },
+  "stationIndex": [
+    {
+      "id": "2701",
+      "schematicId": "anacortes",
+      "name": "10th St & Q Ave",
+      "lat": 48.514118,
+      "lon": -122.611579,
+      "lines": ["409"],
+      "platformIds": ["2701"],
+      "departureRouteIds": ["409", "410"]
+    },
+    {
+      "id": "7002",
+      "schematicId": "bellingham",
+      "name": "Bellingham Transit Station",
+      "lat": 48.750672,
+      "lon": -122.475101,
+      "lines": ["80X"],
+      "platformIds": ["7002"],
+      "departureRouteIds": ["80X"]
+    },
+    {
+      "id": "6300",
+      "schematicId": "chuckanut",
+      "name": "Chuckanut Park & Ride",
+      "lat": 48.482441,
+      "lon": -122.336798,
+      "lines": ["208", "513", "80X", "90X"],
+      "platformIds": ["6300"],
+      "departureRouteIds": ["101", "208", "301", "409", "513", "80X", "90X"]
+    },
+    {
+      "id": "5205",
+      "schematicId": "concrete",
+      "name": "Concrete Park & Ride",
+      "lat": 48.537406,
+      "lon": -121.758497,
+      "lines": ["70X"],
+      "platformIds": ["5205"],
+      "departureRouteIds": ["70X", "717"]
+    },
+    {
+      "id": "7010",
+      "schematicId": "everett",
+      "name": "Everett Station",
+      "lat": 47.9732683573543,
+      "lon": -122.197101838243,
+      "lines": ["90X"],
+      "platformIds": ["7010"],
+      "departureRouteIds": ["90X"]
+    },
+    {
+      "id": "fred-meyer",
+      "schematicId": "fred-meyer",
+      "name": "Fred Meyer",
+      "lat": 48.466771,
+      "lon": -122.335583,
+      "lines": ["208"],
+      "platformIds": ["1417", "1423"],
+      "departureRouteIds": ["208"]
+    },
+    {
+      "id": "2711",
+      "schematicId": "island-hospital",
+      "name": "Island Hospital",
+      "lat": 48.502473,
+      "lon": -122.615927,
+      "lines": ["409"],
+      "platformIds": ["2711"],
+      "departureRouteIds": ["409"]
+    },
+    {
+      "id": "la-conner",
+      "schematicId": "la-conner",
+      "name": "La Conner (Morris St)",
+      "lat": 48.392118,
+      "lon": -122.489777,
+      "lines": ["615"],
+      "platformIds": ["3428", "3429", "3454"],
+      "departureRouteIds": ["615"]
+    },
+    {
+      "id": "6400",
+      "schematicId": "marchs-point",
+      "name": "March's Point",
+      "lat": 48.4630850472501,
+      "lon": -122.567917838064,
+      "lines": ["40X", "513", "615"],
+      "platformIds": ["6400"],
+      "departureRouteIds": ["40X", "410", "513", "615"]
+    },
+    {
+      "id": "6600",
+      "schematicId": "sedro-woolley",
+      "name": "Sedro-Woolley Park & Ride",
+      "lat": 48.5069327973609,
+      "lon": -122.245837278073,
+      "lines": ["70X"],
+      "platformIds": ["6600"],
+      "departureRouteIds": ["300", "301", "305", "70X"]
+    },
+    {
+      "id": "skagit-station",
+      "schematicId": "skagit-station",
+      "name": "Skagit Station",
+      "lat": 48.4184727053535,
+      "lon": -122.334253068884,
+      "lines": ["208", "40X", "615", "70X", "80X", "90X"],
+      "platformIds": ["6211", "6222", "6233", "6244", "6255", "6266", "6277", "6288"],
+      "departureRouteIds": [
+        "202",
+        "204",
+        "205",
+        "206",
+        "207",
+        "208",
+        "40X",
+        "615",
+        "70X",
+        "80X",
+        "90X"
+      ]
+    }
+  ]
+}
