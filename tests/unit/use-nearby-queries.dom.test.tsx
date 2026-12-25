@@ -334,23 +334,26 @@ describe("useNearbyQueries multi-agency", () => {
     const failing = new Set<string>();
     answerExcept(failing);
     const hook = renderHook({ effectiveAgency: both });
-    await vi.waitFor(() => expect(cards(hook)).toEqual(["go:LW", "ttc:52", "go:union"]));
+    await vi.waitFor(() => expect(cards(hook)).toEqual(["ttc:52", "go:LW", "go:union"]));
     expect(hook().failure()).toBeNull();
 
     failing.add("go");
     await refresh();
     await vi.waitFor(() =>
-      expect(cards(hook)).toEqual(["go:LW last known", "ttc:52", "go:union last known"]),
+      expect(cards(hook)).toEqual(["ttc:52", "go:LW last known", "go:union last known"]),
     );
 
     const later = Date.now() + 5 * 60_000 + 1_000;
     vi.spyOn(Date, "now").mockImplementation(() => later);
-    await vi.waitFor(() => expect(cards(hook)).toEqual(["ttc:52"]), { timeout: 3_000 });
+    // Reopened after that long, nothing is current until the panel's requests are answered.
+    await vi.waitFor(() => expect(hook().isLoading()).toBe(true), { timeout: 3_000 });
+    await refresh();
+    await vi.waitFor(() => expect(cards(hook)).toEqual(["ttc:52"]));
     expect(hook().failure()).toMatchObject({ agencyIds: ["go"] });
 
     failing.clear();
     await refresh();
-    await vi.waitFor(() => expect(cards(hook)).toEqual(["go:LW", "ttc:52", "go:union"]));
+    await vi.waitFor(() => expect(cards(hook)).toEqual(["ttc:52", "go:LW", "go:union"]));
     expect(hook().failure()).toBeNull();
   });
 
@@ -359,7 +362,7 @@ describe("useNearbyQueries multi-agency", () => {
     const hook = renderHook({ effectiveAgency: both });
     await vi.waitFor(() => expect(hook().failure()).not.toBeNull());
     expect(hook().failure()).toEqual({ kind: "agencies", agencyIds: ["go"], isPartial: true });
-    expect(cards(hook)).toEqual(["go:LW", "ttc:52"]);
+    expect(cards(hook)).toEqual(["ttc:52", "go:LW"]);
   });
 
   it("gives one message when no agency answers, and stops loading", async () => {
@@ -409,7 +412,7 @@ describe("useNearbyQueries multi-agency", () => {
     }
   });
 
-  it("shows the rider's own agency while a neighbour is still on its way", async () => {
+  it("shows the rider's own agency first and adds a slower neighbour's nearer cards below", async () => {
     answerExcept(new Set());
     const answer = fetchNearbyTransit.getMockImplementation()!;
     let answerGo = () => {};
@@ -422,7 +425,7 @@ describe("useNearbyQueries multi-agency", () => {
     expect(hook().isLoadingMore()).toBe(true);
     expect(hook().failure()).toBeNull();
     answerGo();
-    await vi.waitFor(() => expect(cards(hook)).toHaveLength(2));
+    await vi.waitFor(() => expect(cards(hook)).toEqual(["ttc:52", "go:LW"]));
     expect(hook().isLoadingMore()).toBe(false);
   });
 
@@ -444,6 +447,43 @@ describe("useNearbyQueries multi-agency", () => {
     expect(hook().isOutsideServiceArea()).toBe(false);
     answerGo();
     await vi.waitFor(() => expect(hook().isOutsideServiceArea()).toBe(true));
+  });
+
+  it("never reads as nothing nearby while saved routes are on their way, then shows each agency's", async () => {
+    const answers: Record<string, (isUp: boolean) => void> = {};
+    fetchSavedTransit.mockImplementation(
+      (input: { agencyId: string }) =>
+        new Promise((resolve, reject) => {
+          const id = agencyOf(input);
+          answers[id] = (isUp) =>
+            isUp
+              ? resolve([{ ...routeFixture(`${id}-saved`, 900), agencyId: id }])
+              : reject(new Error("HTTP 500"));
+        }),
+    );
+    const hook = renderHook({
+      effectiveAgency: both,
+      favouriteSurfaceRoutes: [
+        { agencyId: "ttc", routeId: "ttc-saved" },
+        { agencyId: "go", routeId: "go-saved" },
+      ],
+    });
+    const saved = () =>
+      hook()
+        .savedArrivals()
+        .map((route) => route.routeId);
+    await vi.waitFor(() => expect(hook().allQueriesIdle()).toBe(false));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(hook().isLoading()).toBe(true);
+
+    answers.ttc!(true);
+    await vi.waitFor(() => expect(saved()).toEqual(["ttc-saved"]));
+    expect(hook().isLoadingMore()).toBe(true);
+
+    answers.go!(false);
+    await vi.waitFor(() => expect(hook().failure()).toMatchObject({ agencyIds: ["go"] }));
+    expect(hook().isLoadingMore()).toBe(false);
+    expect(saved()).toEqual(["ttc-saved"]);
   });
 
   it("names an agency whose saved routes failed", async () => {
