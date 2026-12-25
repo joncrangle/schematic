@@ -1071,6 +1071,10 @@ Compare the order of each directory direction's stops with the schedule's. When 
 feed numbers every route the opposite way, set `directionsReversed: true`, or the
 stop strip shows the buses of the other direction.
 
+Where the schedule's stop ids are the vendor's stop codes rather than its stop
+ids, set `stopIdSource: "code"`. Vehicles then carry no next stop, because the
+vendor states no code for it.
+
 Surface reads use at most 40 subrequests, including vehicles and the route
 directory, with four concurrent prediction requests. Truncated or failed
 portions are marked partial; complete source failure rejects. Targeted stop
