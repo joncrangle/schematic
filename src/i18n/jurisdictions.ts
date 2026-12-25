@@ -70,6 +70,7 @@ export const REGION_KEYS: Readonly<Record<string, Readonly<Record<string, PlainT
       ok: "Oklahoma",
       ks: "Kansas",
       md: "Maryland",
+      de: "Delaware",
       dc: "District of Columbia",
       ma: "Massachusetts",
       nm: "New Mexico",

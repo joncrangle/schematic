@@ -62,6 +62,94 @@
     }
   },
   {
+    "id": "cecil-transit-dart-first-state-de896de4parkride",
+    "endpoints": [
+      {
+        "agencyId": "cecil-transit",
+        "stationName": "Newark Park & Ride",
+        "feedStopIds": [
+          "194942"
+        ]
+      },
+      {
+        "agencyId": "dart-first-state",
+        "stationName": "DE 896 & DE 4 Park & Ride",
+        "stationId": "de-896-park-ride"
+      }
+    ]
+  },
+  {
+    "id": "cecil-transit-dart-first-state-newarkde",
+    "endpoints": [
+      {
+        "agencyId": "cecil-transit",
+        "stationName": "Newark DE Rail Station",
+        "stationId": "newark-de-rail"
+      },
+      {
+        "agencyId": "dart-first-state",
+        "stationName": "S COLLEGE AVE @ OP INSPIRATION BLVD",
+        "feedStopIds": [
+          "181",
+          "2469",
+          "4019",
+          "4086"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cecil-transit-dart-first-state-newarktransithub",
+    "endpoints": [
+      {
+        "agencyId": "cecil-transit",
+        "stationName": "Newark Transit Hub",
+        "stationId": "newark-hub"
+      },
+      {
+        "agencyId": "dart-first-state",
+        "stationName": "Newark Transit Hub",
+        "stationId": "newark",
+        "feedStopIds": [
+          "1169",
+          "1189",
+          "3678",
+          "3679",
+          "4105",
+          "4148"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "dart-first-state": {
+        "dx": -90.15,
+        "dy": -28
+      },
+      "cecil-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "cecil-transit-dart-first-state-peoplesplaza",
+    "endpoints": [
+      {
+        "agencyId": "cecil-transit",
+        "stationName": "Peoples Plaza",
+        "stationId": "peoples-plaza"
+      },
+      {
+        "agencyId": "dart-first-state",
+        "stationName": "PEOPLES PLAZA PARK & RIDE",
+        "feedStopIds": [
+          "313",
+          "3470"
+        ]
+      }
+    ]
+  },
+  {
     "id": "cecil-transit-harford-transit-link-foodlionperryville-5bdb1b74b928",
     "endpoints": [
       {
