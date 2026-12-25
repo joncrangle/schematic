@@ -32,7 +32,7 @@ import { omitRepublishedNotices } from "./republishedNotices";
 import { withSharedReading } from "~/domain/alerts/riderWording";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
 import { restatedInEnglish } from "~/domain/alerts/spanishWording";
-import { runModes, stoppedModes } from "~/domain/alerts/wholeServiceStop";
+import { endedStopTime, runModes, stoppedModes } from "~/domain/alerts/wholeServiceStop";
 import { isAlertSourceActive } from "./alertSourceActivity";
 import { selectAlertSourcesForLocale } from "./alertSourceSelection";
 import { DecodedFeedSchema, type DecodedFeed, type GenericAlert } from "./gtfsRealtimeDecoder";
@@ -448,14 +448,15 @@ export function fetchAgencyAlerts(
     );
     const stopsBuses =
       runModes(options.manifest?.modes).length > 1 &&
-      combined.alerts.some((alert) =>
-        stoppedModes(
-          restatedInEnglish(alert, names) ?? alert,
-          options.timeZone,
-          options.manifest,
-          now,
-        ).includes("bus"),
-      );
+      combined.alerts.some((alert) => {
+        const read = restatedInEnglish(alert, names) ?? alert;
+        const { timeZone, manifest = {} } = options;
+        // One whose day is over keeps to its mode while it is published.
+        const ended = endedStopTime(read, timeZone, manifest, now);
+        return [now, ...(ended === undefined ? [] : [ended])].some((time) =>
+          stoppedModes(read, timeZone, manifest, time).includes("bus"),
+        );
+      });
     const seededRoutes =
       stopsBuses && options.getRouteNames
         ? yield* options

@@ -250,6 +250,13 @@ function patternsOf(own: readonly string[], closures: readonly string[]) {
   };
 }
 
+interface StatedDays {
+  readonly starts: number[];
+  readonly ends: number[];
+  /** It goes on past the days it starts, unless one ends it. */
+  readonly isOpen: boolean;
+}
+
 /**
  * Whether the days a text names include today, or undefined when it names none that start it.
  * A bare weekday or "tomorrow" is read from the day the text was posted. Given `since`, wording
@@ -261,6 +268,15 @@ function coversToday(
   posted = today,
   since?: number,
 ): boolean | undefined {
+  const { starts, ends, isOpen } = statedDays(text, today, posted);
+  if (!starts.length && since !== undefined) starts.push(since);
+  if (!starts.length) return undefined;
+  if (starts.includes(today)) return true;
+  const first = Math.min(...starts);
+  return first < today && (ends.length ? Math.max(...ends) >= today : isOpen);
+}
+
+function statedDays(text: string, today: number, posted: number): StatedDays {
   const starts: number[] = [];
   const ends: number[] = [];
   let isOpen = /\buntil further notice\b/u.test(text);
@@ -301,11 +317,7 @@ function coversToday(
   if (isTodayJoined) starts.push(posted);
   if (/\btomorrow\b/u.test(text) && (isTodayJoined || !/\b(?:today|tonight|now)\b/u.test(text)))
     starts.push(posted + DAY);
-  if (!starts.length && since !== undefined) starts.push(since);
-  if (!starts.length) return undefined;
-  if (starts.includes(today)) return true;
-  const first = Math.min(...starts);
-  return first < today && (ends.length ? Math.max(...ends) >= today : isOpen);
+  return { starts, ends, isOpen };
 }
 
 /** What notices call each mode, in lowercase; "bus" stands for whichever one is read. */
@@ -416,6 +428,50 @@ export function stoppedModes(
   if (ran.length === 1 && ran[0] === "bus")
     return statesStop(alert, notice, timeZone, now, BUS_ONLY) ? ran : [];
   return ran.filter((mode) => statesStop(alert, notice, timeZone, now, modeReading(mode, ran)));
+}
+
+/**
+ * A time on the last day before today that a notice stopped some modes, or undefined when it
+ * stopped none or may tell of trouble with other service on a day since.
+ */
+export function endedStopTime(
+  alert: GenericAlert,
+  timeZone: string,
+  agency: Agency,
+  now: number,
+): number | undefined {
+  if (!MAY_STOP.test(alert.title ?? "") && !MAY_STOP.test(alert.description ?? ""))
+    return undefined;
+  compiled ??= compile();
+  const { running, denied } = compiled;
+  const today = localDate(now, timeZone);
+  const posted = localDate(alert.startsAt || alert.updatedAt, timeZone);
+  const lines = [alert.title, ...sentencesOf(alert.description ?? "")].map((line) => {
+    const text = key(withHolidayNames(line ?? "")).replace(DASHES, "-");
+    const { starts, ends } = statedDays(text, today, posted);
+    return { text, days: [...starts, ...ends] };
+  });
+  const past = new Set([posted, ...lines.flatMap(({ days }) => days)].filter((day) => day < today));
+  const ran = runModes(agency.modes);
+  for (const day of [...past].sort((a, b) => b - a)) {
+    const time = day + DAY / 2;
+    const stopped = stoppedModes(alert, timeZone, agency, time);
+    if (stopped.length === 0) continue;
+    /** Whether a line may tell of trouble with something still running. */
+    const mayAffectOthers = (text: string) => {
+      const names = (modes: readonly RunMode[]) =>
+        modes.some((mode) => modeReading(mode, ran).isNamed(text));
+      const isFine = !denied.test(text) && running.test(text);
+      if (names(ran.filter((mode) => !stopped.includes(mode)))) return !isFine;
+      const isBack = !denied.test(text) && /\b(?:resum|re-?open|return|restor)/u.test(text);
+      return !names(stopped) && SERVED.test(text) && !isFine && !isBack;
+    };
+    const isSince = lines.some(
+      ({ text, days }) => days.some((named) => named > day) && mayAffectOthers(text),
+    );
+    return isSince ? undefined : time;
+  }
+  return undefined;
 }
 
 /** A notice's words before any one mode is read from them, the title first. */

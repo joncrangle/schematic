@@ -185,10 +185,11 @@ describe("a stop of one mode", () => {
     description: string,
     selected: Partial<GenericAlert> = {},
     seeded = true,
+    now = today,
   ) => {
     const [alert] = interpretSnapshot(
       {
-        header: { version: "test", timestamp: today },
+        header: { version: "test", timestamp: now },
         tripUpdates: [],
         vehiclePositions: [],
         alerts: [
@@ -204,7 +205,7 @@ describe("a stop of one mode", () => {
       },
       {
         agencyId: "fictional",
-        now: today,
+        now,
         manifest: {
           name: "Elm Transit",
           timezone: timeZone,
@@ -255,6 +256,19 @@ describe("a stop of one mode", () => {
 
   it("stays network-wide while the bus routes are unknown", () => {
     expect(read(["rail", "bus"], "No bus service today.", {}, false)[1]).toBe("network");
+  });
+
+  it.each([
+    ["No train service today.", ["line R", "line R"]],
+    ["No train service today. Service will resume tomorrow.", ["line R", "line R"]],
+    ["No train service today. Buses are limited on December 24.", ["line R", "network "]],
+  ])("keeps a feed's full stop to the mode it stopped once its day is over: %s", (text, reach) => {
+    const on = (now: number) => {
+      const notice = { effect: "NO_SERVICE", updatedAt: today };
+      const [severity, scope, routes = ""] = read(["rail", "bus"], text, notice, true, now);
+      return severity === "severe" ? `${scope} ${routes}` : severity;
+    };
+    expect([on(today), on(today + 86_400_000)]).toEqual(reach);
   });
 
   it.each<[string, Partial<GenericAlert>, string]>([

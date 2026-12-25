@@ -44,6 +44,7 @@ import {
 import { riderWordingRestorer } from "~/domain/alerts/riderWording";
 import { restatedInEnglish } from "~/domain/alerts/spanishWording";
 import {
+  endedStopTime,
   runModes,
   statesWholeServiceStop,
   stoppedModes,
@@ -1467,10 +1468,9 @@ function toAgencyAlert(
   // agency's words, on whatever the notice selects.
   const isSevere = isRaised || stated.interpretation.severity === "severe";
   // One already severe is read only where the stop of some modes could narrow it.
+  const mayNarrow = scope === "network" && runModes(options.manifest?.modes).length > 1;
   const stopped =
-    !isSevere || (scope === "network" && runModes(options.manifest?.modes).length > 1)
-      ? statedStop(normalizedAlert, scope, options, now, allRules)
-      : [];
+    !isSevere || mayNarrow ? statedStop(normalizedAlert, scope, options, now, allRules) : [];
   const stopsEverything =
     !isSevere && stopped.length > 0 && !isLaterLoss(normalizedAlert, allRules);
   // One it would raise only for a later day still reads worse than normal service.
@@ -1487,14 +1487,25 @@ function toAgencyAlert(
       : stopsEverything
         ? { ...stated.interpretation, kind: "suspension", severity: "severe" }
         : stated.interpretation;
+  // One still published after its day keeps the reach it had then, not its feed's network stop.
+  const { manifest } = options;
+  const endedAt =
+    isSevere && mayNarrow && stopped.length === 0 && manifest?.timezone
+      ? endedStopTime(normalizedAlert, manifest.timezone, manifest, now)
+      : undefined;
+  const readAt = endedAt ?? now;
+  const narrowed =
+    endedAt === undefined
+      ? stopped
+      : statedStop(normalizedAlert, scope, options, endedAt, allRules);
   // Other modes still run, so the notice reaches only the lines of the stopped ones.
   const stoppedRoutes =
     scope === "network" &&
     interpretation.severity === "severe" &&
-    stopped.length > 0 &&
-    stopped.length < runModes(options.manifest?.modes).length &&
-    !losesMoreThanModes(normalizedAlert, options, now, allRules)
-      ? routesOfModes(stopped, {
+    narrowed.length > 0 &&
+    narrowed.length < runModes(options.manifest?.modes).length &&
+    !losesMoreThanModes(normalizedAlert, options, readAt, allRules)
+      ? routesOfModes(narrowed, {
           manifest: options.manifest,
           drawnLineIds: options.schematic?.lines?.map((line) => line.id) ?? [],
           stationIndex: options.stationIndex,
