@@ -48,6 +48,19 @@ const UNKNOWN_GHD_HTML = readFileSync(
   "utf8",
 );
 
+/** A server repeating one body, which may answer "not modified" to a validator it sent. */
+const repeating = (body: BodyInit, hasValidators: boolean) =>
+  (async (_url, init) =>
+    new Headers(init?.headers).has("If-None-Match")
+      ? new Response(null, { status: 304 })
+      : new Response(body, {
+          headers: hasValidators ? { ETag: '"same"' } : {},
+        })) satisfies typeof globalThis.fetch;
+const repeatedAnswers = [
+  { answer: "in full", hasValidators: false },
+  { answer: "not modified", hasValidators: true },
+];
+
 beforeEach(() => {
   adapterStubs.clear();
 });
@@ -121,15 +134,12 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     expect(snapshot.alerts).toMatchObject([{ id: "trip", affectedRouteIds: ["A"] }]);
   });
 
-  it("keeps a shared feed stale across 304 revalidation after a failed trip lookup dropped a trip", async () => {
+  it("keeps an unchanged shared feed stale after a failed trip lookup dropped a trip", async () => {
     const fake = createFakeConditionalCache();
     const bytes = encodeFeed(NOW / 1000, [
       encodeAlertEntity({ id: "unknown-trip", selectors: [{ tripId: "new-trip" }], effect: 1 }),
     ]);
-    const fetch = vi
-      .fn<typeof globalThis.fetch>()
-      .mockResolvedValueOnce(new Response(new Uint8Array(bytes), { headers: { ETag: '"same"' } }))
-      .mockResolvedValueOnce(new Response(null, { status: 304 }));
+    const fetch = repeating(new Uint8Array(bytes), true);
     const read = () =>
       Effect.runPromise(
         fetchAgencyAlerts({
@@ -150,33 +160,36 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     expect(snapshots.map((snapshot) => snapshot.freshness)).toEqual(["stale", "stale"]);
   });
 
-  it("names a trip's route as soon as its lookup recovers, though the feed repeats itself", async () => {
-    const bytes = encodeFeed(NOW / 1000, [
-      encodeAlertEntity({ id: "trip", selectors: [{ tripId: "our-trip" }], effect: 1 }),
-    ]);
-    const getRoutesForTrips = vi
-      .fn()
-      .mockReturnValueOnce(Effect.fail(new Error("Static asset unavailable")))
-      .mockReturnValue(Effect.succeed(new Map([["our-trip", { routeId: "A", directionId: 0 }]])));
-    const sources: AlertSource[] = [{ type: "gtfs-rt", url: "https://sample.test/repeating" }];
-    const { cache } = createFakeConditionalCache();
-    const read = () =>
-      Effect.runPromise(
-        fetchAgencyAlerts({
-          agencyId: "sample",
-          sources,
-          getRoutesForTrips,
-          fetch: async () => new Response(new Uint8Array(bytes)),
-          now: () => NOW,
-          timeZone: "UTC",
-          hostingTarget: "cloudflare",
-          conditionalCache: cache,
-          keepFailedPages: true,
-        }),
-      );
-    await read();
-    expect((await read()).alerts).toMatchObject([{ id: "trip", affectedRouteIds: ["A"] }]);
-  });
+  it.each(repeatedAnswers)(
+    "names a trip's route as soon as its lookup recovers, though the feed answers $answer",
+    async ({ hasValidators }) => {
+      const bytes = encodeFeed(NOW / 1000, [
+        encodeAlertEntity({ id: "trip", selectors: [{ tripId: "our-trip" }], effect: 1 }),
+      ]);
+      const getRoutesForTrips = vi
+        .fn()
+        .mockReturnValueOnce(Effect.fail(new Error("Static asset unavailable")))
+        .mockReturnValue(Effect.succeed(new Map([["our-trip", { routeId: "A", directionId: 0 }]])));
+      const sources: AlertSource[] = [{ type: "gtfs-rt", url: "https://sample.test/repeating" }];
+      const { cache } = createFakeConditionalCache();
+      const read = () =>
+        Effect.runPromise(
+          fetchAgencyAlerts({
+            agencyId: "sample",
+            sources,
+            getRoutesForTrips,
+            fetch: repeating(new Uint8Array(bytes), hasValidators),
+            now: () => NOW,
+            timeZone: "UTC",
+            hostingTarget: "cloudflare",
+            conditionalCache: cache,
+            keepFailedPages: true,
+          }),
+        );
+      await read();
+      expect((await read()).alerts).toMatchObject([{ id: "trip", affectedRouteIds: ["A"] }]);
+    },
+  );
 
   it("dates an undated stop of service today once a feed stamped before midnight repeats", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
@@ -211,36 +224,70 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     expect((await read("2026-12-26T00:01:03Z")).alerts).toMatchObject([{ severity: "severe" }]);
   });
 
-  it("keeps a detour that is still listed past its end, though the list repeats itself", async () => {
-    let now = Date.parse("2026-03-03T14:04:00Z");
+  it("dates an undated stop of service today though its feed is not modified since yesterday", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
     const { cache } = createFakeConditionalCache();
-    const body = JSON.stringify([{ id: 1, title: "Detour", end: "20260303 14:05" }]);
-    const sources: AlertSource[] = [
-      {
-        type: "web",
-        parser: "notice-list",
-        url: "https://sample.test/detours",
-        coverage: "partial",
-        noticeList: { id: "id", title: "title", end: "end" },
-      },
-    ];
-    const read = () =>
-      Effect.runPromise(
+    const sources: AlertSource[] = [{ type: "gtfs-rt", url: "https://sample.test/unmodified" }];
+    const read = (at: string) => {
+      vi.setSystemTime(Date.parse(at));
+      const body = encodeFeed(Date.now() / 1_000 - 2, [
+        encodeAlertEntity({
+          id: "stop",
+          effect: 8,
+          selectors: [{ routeId: "A" }],
+          headline: "No bus service.",
+        }),
+      ]);
+      return Effect.runPromise(
         fetchAgencyAlerts({
           agencyId: "sample",
           sources,
-          fetch: async () => new Response(body),
-          now: () => now,
+          manifest: makeTestManifest({ timezone: "UTC" }),
+          fetch: repeating(new Uint8Array(body), true),
+          now: Date.now,
           timeZone: "UTC",
           hostingTarget: "cloudflare",
           conditionalCache: cache,
-          keepFailedPages: true,
         }),
       );
-    expect((await read()).alerts).toMatchObject([{ lifecycle: "active" }]);
-    now += 2 * 60_000;
-    expect((await read()).alerts).toMatchObject([{ lifecycle: "active" }]);
+    };
+    await read("2026-12-25T23:59:30Z");
+    expect((await read("2026-12-26T00:00:30Z")).alerts).toMatchObject([{ severity: "severe" }]);
   });
+
+  it.each(repeatedAnswers)(
+    "keeps a detour that is still listed past its end, though the list answers $answer",
+    async ({ hasValidators }) => {
+      let now = Date.parse("2026-03-03T14:04:00Z");
+      const { cache } = createFakeConditionalCache();
+      const body = JSON.stringify([{ id: 1, title: "Detour", end: "20260303 14:05" }]);
+      const sources: AlertSource[] = [
+        {
+          type: "web",
+          parser: "notice-list",
+          url: "https://sample.test/detours",
+          coverage: "partial",
+          noticeList: { id: "id", title: "title", end: "end" },
+        },
+      ];
+      const read = () =>
+        Effect.runPromise(
+          fetchAgencyAlerts({
+            agencyId: "sample",
+            sources,
+            fetch: repeating(body, hasValidators),
+            now: () => now,
+            timeZone: "UTC",
+            hostingTarget: "cloudflare",
+            conditionalCache: cache,
+            keepFailedPages: true,
+          }),
+        );
+      expect((await read()).alerts).toMatchObject([{ lifecycle: "active" }]);
+      now += 2 * 60_000;
+      expect((await read()).alerts).toMatchObject([{ lifecycle: "active" }]);
+    },
+  );
 
   it("starts a notice on its second though the board was read earlier that minute", async () => {
     let now = Date.parse("2026-03-03T12:00:00Z");
@@ -277,6 +324,41 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     now = startsAt;
     expect((await read()).alerts).toMatchObject([{ lifecycle: "active" }]);
   });
+
+  it.each([
+    { bound: "start", before: "upcoming", after: "active" },
+    { bound: "end", before: "active", after: "expired" },
+  ])(
+    "passes a closure's $bound on its second though the feed's clock already read it",
+    async ({ bound, before, after }) => {
+      const stamp = Date.parse("2026-03-03T14:05:30Z");
+      let now = stamp - 993;
+      const body = encodeFeed(stamp / 1_000, [
+        encodeAlertEntity({
+          id: "closure",
+          effect: 1,
+          selectors: [{ routeId: "A" }],
+          ...(bound === "start" ? { startSec: stamp / 1_000 } : { endSec: stamp / 1_000 }),
+        }),
+      ]);
+      const sources: AlertSource[] = [{ type: "gtfs-rt", url: "https://sample.test/ahead" }];
+      const read = () =>
+        Effect.runPromise(
+          fetchAgencyAlerts({
+            agencyId: "sample",
+            sources,
+            fetch: async () => new Response(new Uint8Array(body)),
+            now: () => now,
+            timeZone: "UTC",
+            hostingTarget: "cloudflare",
+            keepFailedPages: true,
+          }),
+        );
+      expect((await read()).alerts).toMatchObject([{ lifecycle: before }]);
+      now = stamp + 1_007;
+      expect((await read()).alerts).toMatchObject([{ lifecycle: after }]);
+    },
+  );
 
   it.each([
     { label: "a malformed record", body: '[{"message":"Malformed"}]', status: 200 },

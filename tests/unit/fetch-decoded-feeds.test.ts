@@ -7,6 +7,7 @@ import {
   retryDelayForAttempt,
   type DecodedFeedRequest,
 } from "~/infrastructure/realtime/fetchDecodedFeeds";
+import { createFeedPollingFetch } from "~/infrastructure/realtime/feedPolling";
 import { createFakeConditionalCache } from "../helpers/fake-conditional-cache";
 
 type TestError = { readonly source: string; readonly message: string };
@@ -249,69 +250,119 @@ describe("fetchDecodedFeeds (conditional fetch)", () => {
         source: URL,
         message: cause instanceof Error ? cause.message : String(cause),
       }),
-      onNotModified: (cached, reusedAt) => ({ ...cached, at: reusedAt }),
     };
   }
 
-  it("reuses the cached value with zero decode work on 304 and refreshes the timestamp", async () => {
-    const fake = createFakeConditionalCache();
-    const nowRef = { now: 1_000 };
+  it("decodes an unchanged page again at a quarter hour or a time it states, and a changed one at once", async () => {
+    const { cache } = createFakeConditionalCache();
+    const START = Date.parse("2026-03-03T14:00:00Z");
+    const stated = 120_000;
+    let now = 0;
     const decode = vi.fn((bytes: Uint8Array) =>
-      Effect.succeed(decodedValue(new TextDecoder().decode(bytes))),
+      Effect.succeed({
+        text: new TextDecoder().decode(bytes),
+        at: now,
+        ends: stated > now ? [START + stated] : [],
+      }),
     );
+    const unchanged = () => new Response(null, { status: 304 });
     const { fetch, sentValidators } = scriptedUpstream([
-      new Response("v1", { status: 200, headers: { ETag: '"e1"' } }),
-      new Response(null, { status: 304 }),
+      new Response("v1", { headers: { ETag: '"e1"' } }),
+      ...Array.from({ length: 5 }, unchanged),
+      new Response("v2", { headers: { ETag: '"e2"' } }),
+      unchanged(),
     ]);
-    const poll = () =>
-      Effect.runPromise(
+    const polls: [string | undefined, number][] = [];
+    for (now of [7, 119_999, 120_000, 120_007, 899_999, 900_007, 900_008, 900_009]) {
+      const { usable } = await Effect.runPromise(
         fetchDecodedFeeds([conditionalTestRequest(decode)], {
           fetch,
-          conditionalStore: { cache: fake.cache, now: () => nowRef.now },
+          conditionalStore: { cache, now: () => START + now },
         }),
       );
-
-    const first = await poll();
-    expect(first.usable).toEqual([{ text: "v1", at: -1 }]);
-    expect(decode).toHaveBeenCalledTimes(1);
-
-    nowRef.now = 2_000;
-    const second = await poll();
-
-    expect(sentValidators).toEqual([null, '"e1"']);
-    expect(decode).toHaveBeenCalledTimes(1);
-    expect(second.usable).toEqual([{ text: "v1", at: 2_000 }]);
+      polls.push([usable[0]?.text, decode.mock.calls.length]);
+    }
+    expect(polls).toEqual([
+      ["v1", 1],
+      ["v1", 1],
+      ["v1", 2],
+      // Read on a whole second, which the page may itself state.
+      ["v1", 3],
+      ["v1", 3],
+      ["v1", 4],
+      ["v2", 5],
+      ["v2", 5],
+    ]);
+    expect(sentValidators).toEqual([null, ...Array(6).fill('"e1"'), '"e2"']);
   });
 
-  it("re-decodes byte-identically when the board changed and tracks the new validator", async () => {
-    const fake = createFakeConditionalCache();
-    const nowRef = { now: 1_000 };
-    const decode = vi.fn((bytes: Uint8Array) =>
-      Effect.succeed(decodedValue(new TextDecoder().decode(bytes))),
-    );
-    const { fetch, sentValidators } = scriptedUpstream([
-      new Response("same-body", { status: 200, headers: { ETag: '"e1"' } }),
-      new Response("same-body", { status: 200, headers: { ETag: '"e2"' } }),
-      new Response(null, { status: 304 }),
+  it("decodes an unchanged page again in a new build", async () => {
+    const { cache } = createFakeConditionalCache();
+    const { fetch } = scriptedUpstream([
+      new Response("page", { headers: { ETag: '"same"' } }),
+      ...[1, 2].map(() => new Response(null, { status: 304 })),
     ]);
-    const poll = () =>
-      Effect.runPromise(
-        fetchDecodedFeeds([conditionalTestRequest(decode)], {
+    const readIn = async (build: number) => {
+      vi.stubGlobal("__SCHEMATIC_APP_BUILD_GENERATION__", build);
+      vi.resetModules();
+      const kernel = await import("~/infrastructure/realtime/fetchDecodedFeeds");
+      const request = conditionalTestRequest(() => Effect.succeed(decodedValue(`build ${build}`)));
+      const { usable } = await Effect.runPromise(
+        kernel.fetchDecodedFeeds([request], {
           fetch,
-          conditionalStore: { cache: fake.cache, now: () => nowRef.now },
+          conditionalStore: { cache, now: () => 1_007 },
         }),
       );
+      return usable[0]?.text;
+    };
+    expect([await readIn(1), await readIn(1), await readIn(2)]).toEqual([
+      "build 1",
+      "build 1",
+      "build 2",
+    ]);
+    vi.unstubAllGlobals();
+  });
 
-    const first = await poll();
-    const second = await poll();
-    expect(decode).toHaveBeenCalledTimes(2);
-    expect(second.usable).toEqual(first.usable);
+  it("keeps no copy of a page from a shared poll, which never sends validators", async () => {
+    const fake = createFakeConditionalCache();
+    const upstream = (async () =>
+      new Response("shared page", { headers: { ETag: '"same"' } })) as typeof globalThis.fetch;
+    const fetch = createFeedPollingFetch([{ url: URL, pollIntervalSeconds: 60 }], {
+      fetch: upstream,
+      memory: new Map(),
+      edgeCache: null,
+    });
+    const request = conditionalTestRequest(() => Effect.succeed(decodedValue("read")));
+    await Effect.runPromise(
+      fetchDecodedFeeds([request], {
+        fetch,
+        conditionalStore: { cache: fake.cache, now: () => 7 },
+      }),
+    );
+    const [stored] = fake.storedUrls();
+    expect(await (await fake.cache.match(stored!))?.text()).not.toContain("shared page");
+  });
 
-    nowRef.now = 2_000;
-    const third = await poll();
-    expect(sentValidators).toEqual([null, '"e1"', '"e2"']);
-    expect(decode).toHaveBeenCalledTimes(2);
-    expect(third.usable).toEqual([{ text: "same-body", at: 2_000 }]);
+  it.each([
+    { page: "too large to keep", body: "x".repeat(2 * 1024 * 1024 + 1) },
+    { page: "in another encoding", body: new Uint8Array([0x63, 0x61, 0x66, 0xe9]) },
+    { page: "with a nonce", body: '{"ajax_nonce":"0a1b2c3d4e"}' },
+    { page: "with a CSRF token", body: '<meta name="csrf-token" content="0a1b2c3d4e">' },
+    {
+      page: "with an anti-forgery field",
+      body: '<input value="0a1b2c3d4e" type="hidden" name="__RequestVerificationToken">',
+    },
+  ])("asks in full again for a page $page", async ({ body }) => {
+    const { cache } = createFakeConditionalCache();
+    const { fetch, sentValidators } = scriptedUpstream(
+      [1, 2].map(() => new Response(body, { headers: { ETag: '"same"' } })),
+    );
+    const request = conditionalTestRequest(() => Effect.succeed(decodedValue("read")));
+    for (const _ of [1, 2])
+      await Effect.runPromise(
+        fetchDecodedFeeds([request], { fetch, conditionalStore: { cache, now: () => 1_000 } }),
+      );
+    expect(sentValidators).toEqual([null, null]);
   });
 
   it("fails a feed whose header time runs past the end of the reply", async () => {
@@ -473,6 +524,5 @@ describe("fetchDecodedFeeds (conditional fetch)", () => {
       fetchDecodedFeeds([request], { ...options, maxCacheAgeMs: 60_000 }),
     );
     expect(healthyCached.usable).toEqual(third.usable);
-    expect(decode).toHaveBeenCalledTimes(1);
   });
 });

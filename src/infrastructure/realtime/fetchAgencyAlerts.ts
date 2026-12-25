@@ -572,9 +572,17 @@ async function readingIdentity(
 ): Promise<string> {
   const now = clock();
   const minute = Math.floor(now / 60_000);
+  // Only whether a feed states a time matters. The time itself moves with every read, as does an
+  // undated notice's start, which is taken from it. One still ahead may be a start or end to pass.
   const notices = JSON.stringify(
-    // Only whether a feed states a time matters; the time itself moves with every read.
-    results.map(({ value }) => value && { ...value, header: value.header.timestamp > 0 }),
+    results.map(({ value }) => {
+      if (!value) return undefined;
+      const { timestamp } = value.header;
+      const text = JSON.stringify({ ...value, header: timestamp > 0 });
+      return timestamp <= now && Math.floor(timestamp / 60_000) === minute
+        ? text.replaceAll(String(timestamp), "read")
+        : text;
+    }),
   );
   const passed = [...notices.matchAll(/(?<!\d)\d{13}(?!\d)/gu)].filter(
     ([time]) => Math.floor(Number(time) / 60_000) === minute && Number(time) <= now,
@@ -884,7 +892,6 @@ function alertFeedContext(
     fetchDecoded: (request) => {
       // `attempts` is adapter transport policy, not kernel input: resolve it
       // into the kernel option and keep the request itself kernel-shaped.
-      // `onNotModified` stays on the request; the kernel owns reuse.
       const {
         attempts,
         retriesRefusals,
