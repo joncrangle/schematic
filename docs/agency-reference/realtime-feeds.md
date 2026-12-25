@@ -1088,6 +1088,10 @@ Where the schedule's stop ids are the vendor's stop codes rather than its stop
 ids, set `stopIdSource: "code"`. Vehicles then carry no next stop, because the
 vendor states no code for it.
 
+Where the vendor's stop ids are the schedule's `stop_code` values, leave `stopIdSource` out and set
+[`stopIdField: "stop_code"`](topology.md#multiple-feeds-and-versioned-identifiers) on the static
+feed. Vehicles keep their next stop.
+
 Surface reads use at most 40 subrequests, including vehicles and the route
 directory, with four concurrent prediction requests. Truncated or failed
 portions are marked partial; complete source failure rejects. Targeted stop

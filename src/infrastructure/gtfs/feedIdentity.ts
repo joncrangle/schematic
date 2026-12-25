@@ -8,6 +8,8 @@ export interface FeedIdentity {
   readonly idNamespace?: string;
   readonly stripIdPrefixPattern?: string;
   readonly stopIdRewrite?: StopIdRewrite;
+  /** Names each stop by this column, for live sources that state it instead of `stop_id`. */
+  readonly stopIdField?: "stop_code";
   /** Applies only to the ids live trips look up; the timetable keeps every variant. */
   readonly stripTripIdSuffixPattern?: string;
   /** Applies to every file, so a publisher that versions its routes keeps one id per line. */

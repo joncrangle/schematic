@@ -87,6 +87,7 @@ export function deriveGtfsProjectionConfig(
         feed.idNamespace ||
         feed.stripIdPrefixPattern ||
         feed.stopIdRewrite ||
+        feed.stopIdField ||
         feed.stripTripIdSuffixPattern ||
         feed.stripRouteIdSuffixPattern,
     )
@@ -97,6 +98,7 @@ export function deriveGtfsProjectionConfig(
               ? { stripIdPrefixPattern: feed.stripIdPrefixPattern }
               : {}),
             ...(feed.stopIdRewrite ? { stopIdRewrite: feed.stopIdRewrite } : {}),
+            ...(feed.stopIdField ? { stopIdField: feed.stopIdField } : {}),
             ...(feed.stripTripIdSuffixPattern
               ? { stripTripIdSuffixPattern: feed.stripTripIdSuffixPattern }
               : {}),

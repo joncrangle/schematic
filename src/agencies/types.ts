@@ -2399,6 +2399,8 @@ export const StaticGtfsFeedSchema = Schema.Struct({
   stopIdRewrite: Schema.optional(
     Schema.Struct({ pattern: IdPrefixPatternSchema, replacement: NonBlankStringSchema }),
   ),
+  /** Stores each stop under its public `stop_code`, for a live source that names stops by it. */
+  stopIdField: Schema.optional(Schema.Literal("stop_code")),
   /** Files direction, final stop and headsign without this suffix. Declare it on the trip feed too. */
   stripTripIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
   /**
