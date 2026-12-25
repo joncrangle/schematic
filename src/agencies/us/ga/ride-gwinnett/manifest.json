@@ -1,0 +1,219 @@
+{
+  "id": "ride-gwinnett",
+  "name": "Ride Gwinnett",
+  "shortName": "Ride Gwinnett",
+  "serviceArea": "Gwinnett County, Georgia",
+  "brandColor": "#006098",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ga"
+  },
+  "bounds": [
+    {
+      "minLat": 33.87,
+      "maxLat": 34.0,
+      "minLon": -84.24,
+      "maxLon": -83.98
+    },
+    {
+      "minLat": 33.89,
+      "maxLat": 33.985,
+      "minLon": -84.285,
+      "maxLon": -84.18
+    },
+    {
+      "minLat": 34.0,
+      "maxLat": 34.1,
+      "minLon": -84.085,
+      "maxLon": -83.97
+    },
+    {
+      "minLat": 33.81,
+      "maxLat": 33.87,
+      "minLon": -84.19,
+      "maxLon": -84.005
+    },
+    {
+      "minLat": 33.765,
+      "maxLat": 33.81,
+      "minLon": -84.235,
+      "maxLon": -84.12
+    }
+  ],
+  "focus": {
+    "lat": 33.963169,
+    "lon": -84.131208
+  },
+  "cityPresets": [
+    {
+      "name": "Gwinnett Transit Center",
+      "lat": 33.963169,
+      "lon": -84.131208
+    },
+    {
+      "name": "Sugarloaf Mills Park & Ride",
+      "lat": 33.982845,
+      "lon": -84.084811
+    },
+    {
+      "name": "Doraville MARTA Station",
+      "lat": 33.90314,
+      "lon": -84.27971
+    }
+  ],
+  "popularSurfaceRoutes": ["10", "50", "35", "40", "20", "30", "25", "70", "500"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Data provided by Ride Gwinnett (Gwinnett County Transit)",
+    "url": "https://www.ridegwinnett.com/",
+    "license": "Published by Ride Gwinnett through Avail InfoPoint. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Ride Gwinnett GTFS",
+        "url": "https://realtimegwinnett.availtec.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "ride-gwinnett-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#006098",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://realtimegwinnett.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://realtimegwinnett.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://realtimegwinnett.availtec.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["10", "50", "20", "25", "30", "35", "40", "500", "70"],
+    "routeNames": {
+      "10": ["Route 10A", "Routes 10A", "Rt 10A", "10A"],
+      "50": ["Route 10B", "Routes 10B", "Rt 10B", "10B"],
+      "20": ["Route 20", "Routes 20", "Rt 20", "and 20"],
+      "25": ["Route 25", "Routes 25", "Rt 25", "and 25"],
+      "30": ["Route 30", "Routes 30", "Rt 30", "and 30"],
+      "35": ["Route 35", "Routes 35", "Rt 35", "and 35"],
+      "40": ["Route 40", "Routes 40", "Rt 40", "and 40"],
+      "500": ["Route 50", "Routes 50", "Rt 50", "and 50"],
+      "70": ["Route 70", "Routes 70", "Rt 70", "and 70"]
+    },
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Friday, December 25, 2026 – Christmas Day - No local, microtransit, or paratransit service will operate.",
+        "url": "https://realtimegwinnett.availtec.com/InfoPoint/rest/PublicMessages/GetAllMessages"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year's Holiday Alert - Ride Gwinnett will not operate service on Friday, January 1 in observance of New Year’s Day.",
+        "url": "https://realtimegwinnett.availtec.com/InfoPoint/rest/PublicMessages/GetAllMessages"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:stops?\\s*(?:[#-]|\\d)|holiday (?:alert|schedule)\\b))[\\s\\S]*\\b(?:suspend(?:s|ed|ing)?|suspensions?)\\b",
+            "^(?![\\s\\S]*\\b(?:stops?\\s*(?:[#-]|\\d)|holiday (?:alert|schedule)\\b))[\\s\\S]*\\bno (?:bus |local |transit )?service\\b",
+            "^(?![\\s\\S]*\\b(?:stops?\\s*(?:[#-]|\\d)|holiday (?:alert|schedule)\\b))[\\s\\S]*\\b(?:routes?|service|trips?) (?:is |are |has been |have been )?cancell?ed\\b",
+            "^(?![\\s\\S]*\\b(?:stops?\\s*(?:[#-]|\\d)|holiday (?:alert|schedule)\\b))[\\s\\S]*\\b(?:will not|won['’]t|not) (?:be )?(?:run|running|operate|operating)\\b",
+            "\\b(?:all|bus|route \\w+) service (?:is|has been|will be) (?:\\w+ )?suspended\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 70,
+        "match": {
+          "textPatterns": ["\\bholiday (?:alert|schedule)\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 68,
+        "match": {
+          "textPatterns": ["\\broute \\w+\\b[\\s\\S]*\\bstop #\\d"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 65,
+        "match": {
+          "textPatterns": [
+            "\\b(?:service|serviced|suspend\\w*|discontinued)\\b[^.]{0,40}\\bstops?\\b|\\bstops?\\b[^.]{0,120}\\b(?:serviced|out of service|suspended|discontinued|closed|relocated)\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textPatterns": ["\\b(?:detour(?:s|ed)?|re-?rout(?:e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
