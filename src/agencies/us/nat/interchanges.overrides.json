@@ -1653,6 +1653,21 @@
           "stationName": "America Plaza"
         }
       ]
+    },
+    {
+      "id": "flixbus-us-smtd-transfer-center",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Springfield SMTD Transfer Center",
+          "feedStopIds": ["b7611bac-29c9-4746-95ba-0936084fa2df"]
+        },
+        {
+          "agencyId": "smtd",
+          "stationId": "transfer-center",
+          "stationName": "SMTD Transfer Center"
+        }
+      ]
     }
   ],
   "exclusions": [
@@ -2971,6 +2986,62 @@
         "stationId": "fred-meyer",
         "stationName": "Fred Meyer (Water & Capitol)"
       }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Springfield", "feedStopIds": ["SPI"] },
+      "right": {
+        "agencyId": "smtd",
+        "stationId": "old-state-capitol",
+        "stationName": "Old State Capitol"
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Springfield", "feedStopIds": ["SPI"] },
+      "right": { "agencyId": "smtd", "stationName": "Washington & 4th", "feedStopIds": ["494"] }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Springfield", "feedStopIds": ["SPI"] },
+      "right": { "agencyId": "smtd", "stationName": "Jefferson & 4th", "feedStopIds": ["282"] }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Springfield", "feedStopIds": ["SPI"] },
+      "right": { "agencyId": "smtd", "stationName": "4th & Washington", "feedStopIds": ["354"] }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Springfield", "feedStopIds": ["SPI"] },
+      "right": { "agencyId": "smtd", "stationName": "Jefferson & 2nd", "feedStopIds": ["451"] }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Springfield", "feedStopIds": ["SPI"] },
+      "right": { "agencyId": "smtd", "stationName": "5th & Jefferson", "feedStopIds": ["681"] }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Springfield", "feedStopIds": ["SPI"] },
+      "right": { "agencyId": "smtd", "stationName": "4th & Madison", "feedStopIds": ["1471"] }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Springfield", "feedStopIds": ["SPI"] },
+      "right": { "agencyId": "smtd", "stationName": "Washington & 2nd", "feedStopIds": ["492"] }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Springfield", "feedStopIds": ["SPI"] },
+      "right": { "agencyId": "smtd", "stationName": "4th & Adams", "feedStopIds": ["1407"] }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Springfield", "feedStopIds": ["SPI"] },
+      "right": { "agencyId": "smtd", "stationName": "5th & Madison", "feedStopIds": ["674"] }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Springfield", "feedStopIds": ["SPI"] },
+      "right": { "agencyId": "smtd", "stationName": "Jefferson & 1st", "feedStopIds": ["452"] }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Springfield", "feedStopIds": ["SPI"] },
+      "right": { "agencyId": "smtd", "stationName": "Washington & 1st", "feedStopIds": ["491"] }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Springfield", "feedStopIds": ["SPI"] },
+      "right": { "agencyId": "smtd", "stationName": "Monroe & 4th", "feedStopIds": ["1701"] }
     }
   ],
   "isolated": [

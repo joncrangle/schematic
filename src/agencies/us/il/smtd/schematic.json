@@ -1,0 +1,1526 @@
+{
+  "viewBoxWidth": 1327,
+  "viewBoxHeight": 1266,
+  "lines": [
+    {
+      "id": "0E",
+      "name": "Transfer Center Express",
+      "color": "#1D2E65",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 760,
+          "y": 500
+        },
+        {
+          "x": 440,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "North 5th / Sand Hill",
+      "color": "#EC6B00",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 760,
+          "y": 380
+        },
+        {
+          "x": 680,
+          "y": 300
+        },
+        {
+          "x": 680,
+          "y": 200
+        },
+        {
+          "x": 780,
+          "y": 200
+        },
+        {
+          "x": 900,
+          "y": 80
+        },
+        {
+          "x": 980,
+          "y": 80
+        },
+        {
+          "x": 1080,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "West Lawrence / West Jefferson",
+      "color": "#4D9FDD",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 260,
+          "y": 420
+        },
+        {
+          "x": 140,
+          "y": 300
+        },
+        {
+          "x": 260,
+          "y": 420
+        },
+        {
+          "x": 260,
+          "y": 540
+        },
+        {
+          "x": 660,
+          "y": 540
+        },
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Clear Lake / Junction Circle",
+      "color": "#0071CA",
+      "points": [
+        {
+          "x": 446,
+          "y": 820
+        },
+        {
+          "x": 446,
+          "y": 750
+        },
+        {
+          "x": 956,
+          "y": 750
+        },
+        {
+          "x": 956,
+          "y": 640
+        },
+        {
+          "x": 1080,
+          "y": 640
+        },
+        {
+          "x": 1080,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "South Grand / MacArthur",
+      "color": "#0E5E50",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 560,
+          "y": 520
+        },
+        {
+          "x": 560,
+          "y": 620
+        },
+        {
+          "x": 520,
+          "y": 660
+        },
+        {
+          "x": 460,
+          "y": 660
+        },
+        {
+          "x": 440,
+          "y": 680
+        },
+        {
+          "x": 440,
+          "y": 744
+        },
+        {
+          "x": 316,
+          "y": 744
+        },
+        {
+          "x": 290,
+          "y": 770
+        },
+        {
+          "x": 290,
+          "y": 800
+        },
+        {
+          "x": 310,
+          "y": 820
+        },
+        {
+          "x": 440,
+          "y": 820
+        },
+        {
+          "x": 440,
+          "y": 744
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "UIS / LLCC",
+      "color": "#9BCA26",
+      "points": [
+        {
+          "x": 772,
+          "y": 420
+        },
+        {
+          "x": 772,
+          "y": 632
+        },
+        {
+          "x": 780,
+          "y": 640
+        },
+        {
+          "x": 964,
+          "y": 640
+        },
+        {
+          "x": 964,
+          "y": 1000
+        },
+        {
+          "x": 900,
+          "y": 1064
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Westside Shopper",
+      "color": "#FF5A00",
+      "points": [
+        {
+          "x": 440,
+          "y": 828
+        },
+        {
+          "x": 180,
+          "y": 828
+        },
+        {
+          "x": 100,
+          "y": 908
+        },
+        {
+          "x": 100,
+          "y": 930
+        },
+        {
+          "x": 200,
+          "y": 1030
+        },
+        {
+          "x": 280,
+          "y": 1030
+        },
+        {
+          "x": 350,
+          "y": 960
+        },
+        {
+          "x": 350,
+          "y": 868
+        },
+        {
+          "x": 310,
+          "y": 828
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Toronto Road / Junction Circle",
+      "color": "#4E0963",
+      "points": [
+        {
+          "x": 440,
+          "y": 820
+        },
+        {
+          "x": 480,
+          "y": 860
+        },
+        {
+          "x": 640,
+          "y": 860
+        },
+        {
+          "x": 720,
+          "y": 940
+        },
+        {
+          "x": 720,
+          "y": 1180
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transfer-center",
+      "name": "SMTD Transfer Center",
+      "x": 760,
+      "y": 420,
+      "lines": ["0E", "1", "4", "8", "11"],
+      "label": {
+        "x": 800,
+        "y": 420,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "junction-circle",
+      "name": "Junction Circle",
+      "x": 440,
+      "y": 820,
+      "lines": ["0E", "6", "8", "13", "14"],
+      "label": {
+        "x": 414,
+        "y": 872,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-grand",
+      "name": "5th/6th & North Grand",
+      "x": 680,
+      "y": 300,
+      "lines": ["1"],
+      "label": {
+        "x": 654,
+        "y": 300,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fifth-sangamon",
+      "name": "8th & Sangamon",
+      "x": 680,
+      "y": 200,
+      "lines": ["1"],
+      "label": {
+        "x": 654,
+        "y": 200,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sangamon-11th",
+      "name": "Sangamon & 11th",
+      "x": 780,
+      "y": 200,
+      "lines": ["1"],
+      "label": {
+        "x": 800,
+        "y": 228,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "peoria-bontjes",
+      "name": "Peoria & Bontjes",
+      "x": 850,
+      "y": 130,
+      "lines": ["1"],
+      "label": {
+        "x": 824,
+        "y": 130,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "johns-chinchilla",
+      "name": "Johns & Chinchilla",
+      "x": 940,
+      "y": 80,
+      "lines": ["1"],
+      "label": {
+        "x": 940,
+        "y": 50,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart Supercenter",
+      "x": 1080,
+      "y": 180,
+      "lines": ["1"],
+      "label": {
+        "x": 1080,
+        "y": 214,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "old-state-capitol",
+      "name": "Old State Capitol",
+      "x": 620,
+      "y": 420,
+      "lines": ["4"],
+      "label": {
+        "x": 620,
+        "y": 390,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "washington-pasfield",
+      "name": "Washington & Pasfield",
+      "x": 500,
+      "y": 420,
+      "lines": ["4"],
+      "label": {
+        "x": 500,
+        "y": 454,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "madison-macarthur",
+      "name": "Madison & MacArthur",
+      "x": 380,
+      "y": 420,
+      "lines": ["4"],
+      "label": {
+        "x": 380,
+        "y": 390,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jefferson-bruns",
+      "name": "Jefferson & Bruns",
+      "x": 260,
+      "y": 420,
+      "lines": ["4"],
+      "label": {
+        "x": 240,
+        "y": 448,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "amherst-winch",
+      "name": "Amherst & Winch",
+      "x": 140,
+      "y": 300,
+      "lines": ["4"],
+      "label": {
+        "x": 140,
+        "y": 270,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lawrence-chatham",
+      "name": "Lawrence & Chatham",
+      "x": 260,
+      "y": 540,
+      "lines": ["4"],
+      "label": {
+        "x": 240,
+        "y": 568,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lawrence-macarthur",
+      "name": "Lawrence & MacArthur",
+      "x": 380,
+      "y": 540,
+      "lines": ["4"],
+      "label": {
+        "x": 380,
+        "y": 574,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cook-4th",
+      "name": "Cook & 4th",
+      "x": 620,
+      "y": 540,
+      "lines": ["4"],
+      "label": {
+        "x": 620,
+        "y": 574,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "capitol-4th",
+      "name": "Capitol & 4th",
+      "x": 640,
+      "y": 480,
+      "lines": ["8"],
+      "label": {
+        "x": 640,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-grand-spring",
+      "name": "South Grand & Spring",
+      "x": 560,
+      "y": 610,
+      "lines": ["8"],
+      "label": {
+        "x": 534,
+        "y": 610,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "macarthur-laurel",
+      "name": "MacArthur & Laurel",
+      "x": 440,
+      "y": 680,
+      "lines": ["8"],
+      "label": {
+        "x": 414,
+        "y": 680,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "macarthur-outer-park",
+      "name": "MacArthur & Outer Park",
+      "x": 440,
+      "y": 750,
+      "lines": ["6", "8"],
+      "label": {
+        "x": 414,
+        "y": 728,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "chatham-montana",
+      "name": "Chatham & Montana",
+      "x": 290,
+      "y": 770,
+      "lines": ["8"],
+      "label": {
+        "x": 264,
+        "y": 770,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "first-ash",
+      "name": "1st & Ash",
+      "x": 590,
+      "y": 750,
+      "lines": ["6"],
+      "label": {
+        "x": 590,
+        "y": 784,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sixth-ash",
+      "name": "6th & Ash",
+      "x": 680,
+      "y": 750,
+      "lines": ["6"],
+      "label": {
+        "x": 680,
+        "y": 720,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mlk-ash",
+      "name": "MLK & Ash",
+      "x": 860,
+      "y": 750,
+      "lines": ["6"],
+      "label": {
+        "x": 860,
+        "y": 784,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "taylor-ash",
+      "name": "Taylor & Ash",
+      "x": 960,
+      "y": 750,
+      "lines": ["6", "11"],
+      "label": {
+        "x": 986,
+        "y": 750,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "taylor-south-grand",
+      "name": "Taylor & South Grand",
+      "x": 960,
+      "y": 640,
+      "lines": ["6", "11"],
+      "label": {
+        "x": 946,
+        "y": 610,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-grand-11th",
+      "name": "South Grand & 11th",
+      "x": 780,
+      "y": 640,
+      "lines": ["11"],
+      "label": {
+        "x": 760,
+        "y": 668,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dirksen-south-grand",
+      "name": "Dirksen & South Grand",
+      "x": 1080,
+      "y": 640,
+      "lines": ["6"],
+      "label": {
+        "x": 1106,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dirksen-cook",
+      "name": "Dirksen & Cook",
+      "x": 1080,
+      "y": 540,
+      "lines": ["6"],
+      "label": {
+        "x": 1106,
+        "y": 540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clear-lake",
+      "name": "Clear Lake Walgreens",
+      "x": 1080,
+      "y": 440,
+      "lines": ["6"],
+      "label": {
+        "x": 1106,
+        "y": 440,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "taylor-stevenson",
+      "name": "Taylor & Stevenson",
+      "x": 964,
+      "y": 850,
+      "lines": ["11"],
+      "label": {
+        "x": 990,
+        "y": 850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-shore-hazel-dell",
+      "name": "Lake Shore & Hazel Dell",
+      "x": 964,
+      "y": 950,
+      "lines": ["11"],
+      "label": {
+        "x": 990,
+        "y": 950,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "uis",
+      "name": "UIS Book Store",
+      "x": 900,
+      "y": 1064,
+      "lines": ["11"],
+      "label": {
+        "x": 900,
+        "y": 1098,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wabash-corbin",
+      "name": "Wabash & Corbin",
+      "x": 310,
+      "y": 824,
+      "lines": ["8", "13"],
+      "label": {
+        "x": 290,
+        "y": 856,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "white-oaks-mall",
+      "name": "White Oaks Mall",
+      "x": 180,
+      "y": 828,
+      "lines": ["13"],
+      "label": {
+        "x": 180,
+        "y": 798,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "constitution-freedom",
+      "name": "Constitution & Freedom",
+      "x": 100,
+      "y": 930,
+      "lines": ["13"],
+      "label": {
+        "x": 126,
+        "y": 930,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meijer",
+      "name": "Meijer",
+      "x": 200,
+      "y": 1030,
+      "lines": ["13"],
+      "label": {
+        "x": 200,
+        "y": 1064,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "westchester-concord",
+      "name": "Westchester & Concord",
+      "x": 350,
+      "y": 960,
+      "lines": ["13"],
+      "label": {
+        "x": 376,
+        "y": 960,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "linton-4th",
+      "name": "4th & Linton",
+      "x": 580,
+      "y": 860,
+      "lines": ["14"],
+      "label": {
+        "x": 580,
+        "y": 894,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stevenson-11th",
+      "name": "Stevenson & 11th",
+      "x": 720,
+      "y": 940,
+      "lines": ["14"],
+      "label": {
+        "x": 746,
+        "y": 940,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lejune-brevis",
+      "name": "Lejune & Brevis",
+      "x": 720,
+      "y": 1020,
+      "lines": ["14"],
+      "label": {
+        "x": 694,
+        "y": 1020,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "southwind",
+      "name": "Southwind & 6th",
+      "x": 720,
+      "y": 1100,
+      "lines": ["14"],
+      "label": {
+        "x": 746,
+        "y": 1100,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cherylwood",
+      "name": "Cherylwood & Hoechester",
+      "x": 720,
+      "y": 1180,
+      "lines": ["14"],
+      "label": {
+        "x": 746,
+        "y": 1180,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "0E": ["transfer-center", "junction-circle"],
+    "1": [
+      "transfer-center",
+      "north-grand",
+      "fifth-sangamon",
+      "sangamon-11th",
+      "peoria-bontjes",
+      "johns-chinchilla",
+      "walmart"
+    ],
+    "4": [
+      "transfer-center",
+      "old-state-capitol",
+      "washington-pasfield",
+      "madison-macarthur",
+      "jefferson-bruns",
+      "amherst-winch"
+    ],
+    "6": [
+      "junction-circle",
+      "macarthur-outer-park",
+      "first-ash",
+      "sixth-ash",
+      "mlk-ash",
+      "taylor-ash",
+      "taylor-south-grand",
+      "dirksen-south-grand",
+      "dirksen-cook",
+      "clear-lake"
+    ],
+    "8": [
+      "transfer-center",
+      "capitol-4th",
+      "south-grand-spring",
+      "macarthur-laurel",
+      "macarthur-outer-park",
+      "chatham-montana",
+      "wabash-corbin",
+      "junction-circle"
+    ],
+    "11": [
+      "transfer-center",
+      "south-grand-11th",
+      "taylor-south-grand",
+      "taylor-ash",
+      "taylor-stevenson",
+      "lake-shore-hazel-dell",
+      "uis"
+    ],
+    "13": ["junction-circle", "wabash-corbin", "white-oaks-mall", "constitution-freedom", "meijer"],
+    "14": [
+      "junction-circle",
+      "linton-4th",
+      "stevenson-11th",
+      "lejune-brevis",
+      "southwind",
+      "cherylwood"
+    ]
+  },
+  "branchSequences": {
+    "4": [
+      ["jefferson-bruns", "lawrence-chatham", "lawrence-macarthur", "cook-4th", "transfer-center"]
+    ],
+    "8": [["macarthur-outer-park", "junction-circle"]],
+    "13": [["meijer", "westchester-concord", "wabash-corbin"]]
+  },
+  "stationAliases": {
+    "id:1326": "transfer-center",
+    "id:1590": "transfer-center",
+    "id:1591": "transfer-center",
+    "id:1592": "transfer-center",
+    "id:1325": "junction-circle",
+    "id:218": "north-grand",
+    "id:605": "north-grand",
+    "id:1337": "fifth-sangamon",
+    "id:479": "fifth-sangamon",
+    "id:1334": "sangamon-11th",
+    "id:1340": "sangamon-11th",
+    "id:1696": "peoria-bontjes",
+    "id:1697": "peoria-bontjes",
+    "id:1857": "johns-chinchilla",
+    "id:1858": "johns-chinchilla",
+    "id:1127": "walmart",
+    "id:231": "old-state-capitol",
+    "id:487": "washington-pasfield",
+    "id:488": "washington-pasfield",
+    "id:484": "madison-macarthur",
+    "id:1528": "jefferson-bruns",
+    "id:475": "jefferson-bruns",
+    "id:477": "jefferson-bruns",
+    "id:1492": "amherst-winch",
+    "id:1518": "amherst-winch",
+    "id:201": "lawrence-chatham",
+    "id:182": "lawrence-macarthur",
+    "id:680": "cook-4th",
+    "id:1499": "capitol-4th",
+    "id:1529": "capitol-4th",
+    "id:400": "capitol-4th",
+    "id:1181": "south-grand-spring",
+    "id:13": "south-grand-spring",
+    "id:1070": "macarthur-laurel",
+    "id:1156": "macarthur-laurel",
+    "id:1187": "macarthur-outer-park",
+    "id:1188": "macarthur-outer-park",
+    "id:1571": "macarthur-outer-park",
+    "id:621": "macarthur-outer-park",
+    "id:1201": "chatham-montana",
+    "id:636": "first-ash",
+    "id:799": "first-ash",
+    "id:826": "first-ash",
+    "id:1693": "sixth-ash",
+    "id:1803": "sixth-ash",
+    "id:564": "mlk-ash",
+    "id:650": "mlk-ash",
+    "id:1035": "taylor-ash",
+    "id:334": "taylor-ash",
+    "id:557": "taylor-ash",
+    "id:558": "taylor-ash",
+    "id:1037": "taylor-south-grand",
+    "id:1366": "taylor-south-grand",
+    "id:995": "taylor-south-grand",
+    "id:1046": "south-grand-11th",
+    "id:984": "south-grand-11th",
+    "id:985": "south-grand-11th",
+    "id:1564": "dirksen-south-grand",
+    "id:1575": "dirksen-south-grand",
+    "id:1662": "dirksen-south-grand",
+    "id:1562": "dirksen-cook",
+    "id:1576": "dirksen-cook",
+    "id:1491": "clear-lake",
+    "id:1009": "taylor-stevenson",
+    "id:1030": "taylor-stevenson",
+    "id:1016": "lake-shore-hazel-dell",
+    "id:1022": "lake-shore-hazel-dell",
+    "id:307": "uis",
+    "id:599": "wabash-corbin",
+    "id:613": "wabash-corbin",
+    "id:603": "white-oaks-mall",
+    "id:734": "constitution-freedom",
+    "id:735": "constitution-freedom",
+    "id:1212": "meijer",
+    "id:1130": "westchester-concord",
+    "id:1698": "linton-4th",
+    "id:898": "linton-4th",
+    "id:1351": "stevenson-11th",
+    "id:909": "stevenson-11th",
+    "id:946": "stevenson-11th",
+    "id:49": "lejune-brevis",
+    "id:76": "lejune-brevis",
+    "id:62": "southwind",
+    "id:63": "southwind",
+    "id:1400": "cherylwood"
+  },
+  "badges": [
+    {
+      "line": "0E",
+      "num": "0E",
+      "x": 667,
+      "y": 640,
+      "color": "#1D2E65",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 713,
+      "y": 250,
+      "color": "#EC6B00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 700,
+      "y": 388,
+      "color": "#4D9FDD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 320,
+      "y": 508,
+      "color": "#4D9FDD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 770,
+      "y": 718,
+      "color": "#0071CA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 527,
+      "y": 576,
+      "color": "#0E5E50",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 850,
+      "y": 608,
+      "color": "#9BCA26",
+      "textColor": "#000000"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 133,
+      "y": 1010,
+      "color": "#FF5A00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 753,
+      "y": 1060,
+      "color": "#4E0963",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 49,
+      "maxX": 1287,
+      "minY": 3,
+      "maxY": 1226
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -89.7092,
+    "refLonEast": -89.6031,
+    "refXWest": 73,
+    "refXEast": 1086,
+    "refLatNorth": 39.8601,
+    "refLatSouth": 39.7066,
+    "refYNorth": -5,
+    "refYSouth": 1300
+  },
+  "stationIndex": [
+    {
+      "id": "first-ash",
+      "schematicId": "first-ash",
+      "name": "1st & Ash",
+      "lat": 39.779168,
+      "lon": -89.653069,
+      "lines": ["6"],
+      "platformIds": ["636", "799", "826"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "linton-4th",
+      "schematicId": "linton-4th",
+      "name": "4th & Linton",
+      "lat": 39.763571,
+      "lon": -89.650502,
+      "lines": ["14"],
+      "platformIds": ["1698", "898", "955"],
+      "departureRouteIds": ["12", "14", "202"]
+    },
+    {
+      "id": "north-grand",
+      "schematicId": "north-grand",
+      "name": "5th/6th & North Grand",
+      "lat": 39.81702,
+      "lon": -89.64742,
+      "lines": ["1"],
+      "platformIds": ["218", "605"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "sixth-ash",
+      "schematicId": "sixth-ash",
+      "name": "6th & Ash",
+      "lat": 39.779185,
+      "lon": -89.64691,
+      "lines": ["6"],
+      "platformIds": ["1693", "1803", "965"],
+      "departureRouteIds": ["12", "6", "902"]
+    },
+    {
+      "id": "fifth-sangamon",
+      "schematicId": "fifth-sangamon",
+      "name": "8th & Sangamon",
+      "lat": 39.830798,
+      "lon": -89.644899,
+      "lines": ["1"],
+      "platformIds": ["1337", "479"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "amherst-winch",
+      "schematicId": "amherst-winch",
+      "name": "Amherst & Winch",
+      "lat": 39.817907,
+      "lon": -89.702175,
+      "lines": ["4"],
+      "platformIds": ["1492", "1518"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "capitol-4th",
+      "schematicId": "capitol-4th",
+      "name": "Capitol & 4th",
+      "lat": 39.798263,
+      "lon": -89.649603,
+      "lines": ["8"],
+      "platformIds": ["1499", "1529", "400"],
+      "departureRouteIds": ["12", "8", "904"]
+    },
+    {
+      "id": "1201",
+      "schematicId": "chatham-montana",
+      "name": "Chatham & Montana",
+      "lat": 39.770547,
+      "lon": -89.687047,
+      "lines": ["8"],
+      "platformIds": ["1201"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "1400",
+      "schematicId": "cherylwood",
+      "name": "Cherylwood & Hoechester",
+      "lat": 39.706586,
+      "lon": -89.641165,
+      "lines": ["14"],
+      "platformIds": ["1400"],
+      "departureRouteIds": ["14", "501"]
+    },
+    {
+      "id": "1491",
+      "schematicId": "clear-lake",
+      "name": "Clear Lake Walgreens",
+      "lat": 39.800888,
+      "lon": -89.603666,
+      "lines": ["6"],
+      "platformIds": ["1491"],
+      "departureRouteIds": ["6", "9"]
+    },
+    {
+      "id": "constitution-freedom",
+      "schematicId": "constitution-freedom",
+      "name": "Constitution & Freedom",
+      "lat": 39.748993,
+      "lon": -89.708648,
+      "lines": ["13"],
+      "platformIds": ["734", "735"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "680",
+      "schematicId": "cook-4th",
+      "name": "Cook & 4th",
+      "lat": 39.795018,
+      "lon": -89.650546,
+      "lines": ["4"],
+      "platformIds": ["680"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "dirksen-cook",
+      "schematicId": "dirksen-cook",
+      "name": "Dirksen & Cook",
+      "lat": 39.794074,
+      "lon": -89.605747,
+      "lines": ["6"],
+      "platformIds": ["1562", "1576"],
+      "departureRouteIds": ["6", "9"]
+    },
+    {
+      "id": "dirksen-south-grand",
+      "schematicId": "dirksen-south-grand",
+      "name": "Dirksen & South Grand",
+      "lat": 39.788815,
+      "lon": -89.605729,
+      "lines": ["6"],
+      "platformIds": ["1564", "1575", "1662"],
+      "departureRouteIds": ["6", "9"]
+    },
+    {
+      "id": "jefferson-bruns",
+      "schematicId": "jefferson-bruns",
+      "name": "Jefferson & Bruns",
+      "lat": 39.807067,
+      "lon": -89.687069,
+      "lines": ["4"],
+      "platformIds": ["1528", "475", "477"],
+      "departureRouteIds": ["4", "5"]
+    },
+    {
+      "id": "johns-chinchilla",
+      "schematicId": "johns-chinchilla",
+      "name": "Johns & Chinchilla",
+      "lat": 39.860092,
+      "lon": -89.615165,
+      "lines": ["1"],
+      "platformIds": ["1857", "1858"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "1325",
+      "schematicId": "junction-circle",
+      "name": "Junction Circle",
+      "lat": 39.763501,
+      "lon": -89.666661,
+      "lines": ["0E", "13", "14", "6", "8"],
+      "platformIds": ["1325"],
+      "departureRouteIds": ["0E", "13", "14", "15", "16", "6", "8"]
+    },
+    {
+      "id": "lake-shore-hazel-dell",
+      "schematicId": "lake-shore-hazel-dell",
+      "name": "Lake Shore & Hazel Dell",
+      "lat": 39.743722,
+      "lon": -89.616404,
+      "lines": ["11"],
+      "platformIds": ["1016", "1022"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "201",
+      "schematicId": "lawrence-chatham",
+      "name": "Lawrence & Chatham",
+      "lat": 39.793949,
+      "lon": -89.687163,
+      "lines": ["4"],
+      "platformIds": ["201"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "182",
+      "schematicId": "lawrence-macarthur",
+      "name": "Lawrence & MacArthur",
+      "lat": 39.794288,
+      "lon": -89.66795,
+      "lines": ["4"],
+      "platformIds": ["182"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "lejune-brevis",
+      "schematicId": "lejune-brevis",
+      "name": "Lejune & Brevis",
+      "lat": 39.745931,
+      "lon": -89.64034,
+      "lines": ["14"],
+      "platformIds": ["49", "76"],
+      "departureRouteIds": ["10", "14", "15", "905"]
+    },
+    {
+      "id": "macarthur-laurel",
+      "schematicId": "macarthur-laurel",
+      "name": "MacArthur & Laurel",
+      "lat": 39.782678,
+      "lon": -89.668441,
+      "lines": ["8"],
+      "platformIds": ["1070", "1156"],
+      "departureRouteIds": ["8", "904"]
+    },
+    {
+      "id": "macarthur-outer-park",
+      "schematicId": "macarthur-outer-park",
+      "name": "MacArthur & Outer Park",
+      "lat": 39.775493,
+      "lon": -89.66838,
+      "lines": ["6", "8"],
+      "platformIds": ["1187", "1188", "1571", "621"],
+      "departureRouteIds": ["6", "8", "904"]
+    },
+    {
+      "id": "484",
+      "schematicId": "madison-macarthur",
+      "name": "Madison & MacArthur",
+      "lat": 39.805337,
+      "lon": -89.669716,
+      "lines": ["4"],
+      "platformIds": ["484"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "1212",
+      "schematicId": "meijer",
+      "name": "Meijer",
+      "lat": 39.737296,
+      "lon": -89.702331,
+      "lines": ["13"],
+      "platformIds": ["1212"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "mlk-ash",
+      "schematicId": "mlk-ash",
+      "name": "MLK & Ash",
+      "lat": 39.779525,
+      "lon": -89.630578,
+      "lines": ["6"],
+      "platformIds": ["564", "650", "865"],
+      "departureRouteIds": ["6", "9"]
+    },
+    {
+      "id": "231",
+      "schematicId": "old-state-capitol",
+      "name": "Old State Capitol",
+      "lat": 39.801662,
+      "lon": -89.648026,
+      "lines": ["4"],
+      "platformIds": ["231"],
+      "departureRouteIds": ["4", "903"]
+    },
+    {
+      "id": "peoria-bontjes",
+      "schematicId": "peoria-bontjes",
+      "name": "Peoria & Bontjes",
+      "lat": 39.849148,
+      "lon": -89.627698,
+      "lines": ["1"],
+      "platformIds": ["1696", "1697"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "sangamon-11th",
+      "schematicId": "sangamon-11th",
+      "name": "Sangamon & 11th",
+      "lat": 39.831036,
+      "lon": -89.640371,
+      "lines": ["1"],
+      "platformIds": ["1334", "1340"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "transfer-center",
+      "schematicId": "transfer-center",
+      "name": "SMTD Transfer Center",
+      "lat": 39.80091,
+      "lon": -89.64149,
+      "lines": ["0E", "1", "11", "4", "8"],
+      "platformIds": ["1326", "1590", "1591", "1592"],
+      "departureRouteIds": [
+        "0E",
+        "1",
+        "10",
+        "11",
+        "12",
+        "2",
+        "208",
+        "3",
+        "4",
+        "5",
+        "7",
+        "8",
+        "9",
+        "902",
+        "903",
+        "904",
+        "905"
+      ]
+    },
+    {
+      "id": "south-grand-11th",
+      "schematicId": "south-grand-11th",
+      "name": "South Grand & 11th",
+      "lat": 39.787277,
+      "lon": -89.63851,
+      "lines": ["11"],
+      "platformIds": ["1046", "1047", "984", "985"],
+      "departureRouteIds": ["11", "902"]
+    },
+    {
+      "id": "south-grand-spring",
+      "schematicId": "south-grand-spring",
+      "name": "South Grand & Spring",
+      "lat": 39.787109,
+      "lon": -89.655955,
+      "lines": ["8"],
+      "platformIds": ["1181", "13"],
+      "departureRouteIds": ["8", "904"]
+    },
+    {
+      "id": "southwind",
+      "schematicId": "southwind",
+      "name": "Southwind & 6th",
+      "lat": 39.728045,
+      "lon": -89.642366,
+      "lines": ["14"],
+      "platformIds": ["62", "63"],
+      "departureRouteIds": ["14", "501"]
+    },
+    {
+      "id": "stevenson-11th",
+      "schematicId": "stevenson-11th",
+      "name": "Stevenson & 11th",
+      "lat": 39.756062,
+      "lon": -89.639596,
+      "lines": ["14"],
+      "platformIds": ["1351", "909", "946"],
+      "departureRouteIds": ["10", "14", "15", "202", "902", "905"]
+    },
+    {
+      "id": "taylor-ash",
+      "schematicId": "taylor-ash",
+      "name": "Taylor & Ash",
+      "lat": 39.779682,
+      "lon": -89.619388,
+      "lines": ["11", "6"],
+      "platformIds": ["1035", "334", "557", "558"],
+      "departureRouteIds": ["11", "220", "6", "902"]
+    },
+    {
+      "id": "taylor-south-grand",
+      "schematicId": "taylor-south-grand",
+      "name": "Taylor & South Grand",
+      "lat": 39.786549,
+      "lon": -89.619658,
+      "lines": ["11", "6"],
+      "platformIds": ["1037", "1366", "995"],
+      "departureRouteIds": ["11", "6", "902"]
+    },
+    {
+      "id": "taylor-stevenson",
+      "schematicId": "taylor-stevenson",
+      "name": "Taylor & Stevenson",
+      "lat": 39.759508,
+      "lon": -89.616716,
+      "lines": ["11"],
+      "platformIds": ["1009", "1030"],
+      "departureRouteIds": ["10", "11", "215", "902"]
+    },
+    {
+      "id": "307",
+      "schematicId": "uis",
+      "name": "UIS Book Store",
+      "lat": 39.728509,
+      "lon": -89.620651,
+      "lines": ["11"],
+      "platformIds": ["307"],
+      "departureRouteIds": ["11", "15", "501", "905"]
+    },
+    {
+      "id": "wabash-corbin",
+      "schematicId": "wabash-corbin",
+      "name": "Wabash & Corbin",
+      "lat": 39.76425,
+      "lon": -89.683009,
+      "lines": ["13", "8"],
+      "platformIds": ["599", "613"],
+      "departureRouteIds": ["13", "15", "16", "8", "904"]
+    },
+    {
+      "id": "1127",
+      "schematicId": "walmart",
+      "name": "Walmart Supercenter",
+      "lat": 39.839732,
+      "lon": -89.603111,
+      "lines": ["1"],
+      "platformIds": ["1127"],
+      "departureRouteIds": ["1", "2", "3"]
+    },
+    {
+      "id": "washington-pasfield",
+      "schematicId": "washington-pasfield",
+      "name": "Washington & Pasfield",
+      "lat": 39.801818,
+      "lon": -89.65941,
+      "lines": ["4"],
+      "platformIds": ["487", "488"],
+      "departureRouteIds": ["4", "903"]
+    },
+    {
+      "id": "1130",
+      "schematicId": "westchester-concord",
+      "name": "Westchester & Concord",
+      "lat": 39.756519,
+      "lon": -89.692113,
+      "lines": ["13"],
+      "platformIds": ["1130"],
+      "departureRouteIds": ["13", "904"]
+    },
+    {
+      "id": "603",
+      "schematicId": "white-oaks-mall",
+      "name": "White Oaks Mall",
+      "lat": 39.765827,
+      "lon": -89.70123,
+      "lines": ["13"],
+      "platformIds": ["603"],
+      "departureRouteIds": ["13", "208", "7", "903"]
+    }
+  ]
+}
