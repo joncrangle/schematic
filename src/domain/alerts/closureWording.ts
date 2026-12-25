@@ -338,7 +338,7 @@ export function withPlainDays(text: string, title: string): string {
 }
 
 const LEAD_IN =
-  /^(?:attention (?:passengers|riders|customers), |please (?:be advised|note|remember) that |please note: |heads up: )/iu;
+  /^(?:attention (?:passengers|riders|customers), |please (?:be advised|note|remember) that |(?:just )?a (?:friendly |gentle )?reminder that |please note: |heads up: )/iu;
 const withoutDeskNote = (words: string) =>
   words.replace(/(?<=\bno service) \(customer service closed\)(?=[.!]?$)/iu, "");
 
@@ -359,6 +359,7 @@ function plainSentence(sentence: string): string {
     sentence
       .replace(/^\*\s*/u, "")
       .replace(LEAD_IN, "")
+      .replace(/^there(?= will be )/u, "There")
       .replace(dueTo, "$<day>, ")
       .replace(/\bwill be not be\b/iu, "will not be")
       .replace(/\bwill remain closed\b/iu, "will be closed")
