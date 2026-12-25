@@ -100,6 +100,49 @@ function predictionParams(
   );
 }
 
+interface PredictionQuery {
+  readonly stopId: string;
+  readonly params: Readonly<Record<string, string>>;
+  readonly routes: readonly { readonly routeId: string; readonly routeTags?: readonly string[] }[];
+}
+
+/**
+ * The requests that cover these route and stop pairs. `stopId` alone answers for every route at the
+ * stop, so a stop with several routes costs one request. A stop tag needs its route.
+ */
+function predictionQueries(
+  feed: NextBusFeed,
+  pairs: readonly { readonly routeId: string; readonly stopId: string }[],
+): readonly PredictionQuery[] {
+  const routesByStop = new Map<string, Set<string>>();
+  for (const { routeId, stopId } of pairs) {
+    routesByStop.set(stopId, (routesByStop.get(stopId) ?? new Set<string>()).add(routeId));
+  }
+  return [...routesByStop].flatMap(([stopId, routeIds]): readonly PredictionQuery[] => {
+    if (!feed.stopMap && routeIds.size > 1) {
+      const routes = [...routeIds].flatMap((routeId) => {
+        const routeTags = tagsFor(feed.routeMap, routeId);
+        return routeTags.length ? [{ routeId, routeTags }] : [];
+      });
+      return routes.length ? [{ stopId, params: { stopId }, routes }] : [];
+    }
+    return [...routeIds].flatMap((routeId) =>
+      predictionParams(feed, routeId, stopId).map((params) => ({
+        stopId,
+        params,
+        routes: [{ routeId }],
+      })),
+    );
+  });
+}
+
+const readPredictions = (
+  payload: unknown,
+  { stopId, routes }: PredictionQuery,
+  input: { readonly now: number; readonly routeInterpretation?: RouteInterpretationConfig },
+): readonly ArrivalPrediction[] =>
+  routes.flatMap((route) => parseNextBusPredictions(payload, { ...input, ...route, stopId }));
+
 /** One station card's predictions, for a network whose only arrival feed is NextBus. */
 export async function fetchNextBusStationArrivals(
   feed: NextBusFeed,
@@ -112,26 +155,25 @@ export async function fetchNextBusStationArrivals(
     readonly routeIds: ReadonlySet<string>;
   },
 ): Promise<{ readonly arrivals: readonly ArrivalPrediction[]; readonly partial: boolean }> {
-  const queries = [...options.routeIds].flatMap((routeId) =>
-    [...options.stopIds].flatMap((stopId) =>
-      predictionParams(feed, routeId, stopId).map((params) => ({ routeId, stopId, params })),
+  const queries = predictionQueries(
+    feed,
+    [...options.routeIds].flatMap((routeId) =>
+      [...options.stopIds].map((stopId) => ({ routeId, stopId })),
     ),
   );
   const results = await Effect.runPromise(
     Effect.all(
-      queries.map(({ routeId, stopId, params }) =>
+      queries.map((query) =>
         fetchNextBusJson(
           [feed],
           "predictions",
-          params,
+          query.params,
           (payload) =>
             // A card pairs each of its stops with each of its routes, and a final
             // refusal is how NextBus answers a stop the route does not call at.
             classifyNextBusInBandError(payload)?.retryable === false
               ? null
-              : parseNextBusPredictions(payload, {
-                  routeId,
-                  stopId,
+              : readPredictions(payload, query, {
                   now: (options.now ?? Date.now)(),
                   routeInterpretation: options.routeInterpretation,
                 }),
@@ -280,19 +322,16 @@ export function fetchNextBusRealtime(
 
   const [nextBusFeed] = nextBusFeeds as readonly NextBusFeed[];
   const arrivalQueries =
-    options.includeArrivals && requestedStopIds && requestedStopIds.size > 0
-      ? routeIds.flatMap((routeId) =>
-          routeStopsFor(
-            options.topology,
-            routeId,
-            requestedStopIds,
-            options.fetchOptions?.stopIdsByRoute,
-          ).flatMap((stopId) =>
-            (nextBusFeed ? predictionParams(nextBusFeed, routeId, stopId) : []).map((params) => ({
+    nextBusFeed && options.includeArrivals && requestedStopIds && requestedStopIds.size > 0
+      ? predictionQueries(
+          nextBusFeed,
+          routeIds.flatMap((routeId) =>
+            routeStopsFor(
+              options.topology,
               routeId,
-              stopId,
-              params,
-            })),
+              requestedStopIds,
+              options.fetchOptions?.stopIdsByRoute,
+            ).map((stopId) => ({ routeId, stopId })),
           ),
         )
       : [];
@@ -313,15 +352,13 @@ export function fetchNextBusRealtime(
     }
 
     const arrivals = yield* Effect.all(
-      arrivalQueries.map(({ routeId, stopId, params }) =>
+      arrivalQueries.map((query) =>
         fetchNextBusJson(
           nextBusFeeds,
           "predictions",
-          params,
+          query.params,
           (payload) =>
-            parseNextBusPredictions(payload, {
-              routeId,
-              stopId,
+            readPredictions(payload, query, {
               now: options.now(),
               routeInterpretation: options.routeInterpretation,
             }),
