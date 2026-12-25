@@ -31,9 +31,30 @@
     "santa-maria-regional-transit",
     "citrus-connection",
     "somerset-county-transportation",
-    "mbta"
+    "mbta",
+    "gltc-lynchburg"
   ],
   "hubs": [
+    {
+      "id": "amtrak-flixbus-us-gltc-lynchburg-kemperstreet",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "Lynchburg",
+          "feedStopIds": ["LYH"]
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Lynchburg Transit Center",
+          "feedStopIds": ["631ed69e-5a61-4b60-8348-51c326304e96"]
+        },
+        {
+          "agencyId": "gltc-lynchburg",
+          "stationId": "kemper-street",
+          "stationName": "Kemper Street Station"
+        }
+      ]
+    },
     {
       "id": "amtrak-flixbus-us-foothill-transit-la-metro-rail-ladot-metrolink-santa-clarita-transit-torrance-transit-losangeles",
       "badgeOffsets": { "foothill-transit": { "dx": 0, "dy": -92, "layout": "vertical" } }
