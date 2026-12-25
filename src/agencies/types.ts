@@ -2958,13 +2958,18 @@ export const AgencyManifestConfigSchema = Schema.Struct({
 }).check(agencyManifestSemanticCheck);
 export type AgencyManifestConfig = Schema.Schema.Type<typeof AgencyManifestConfigSchema>;
 
-export function parseAgencyManifestConfig(raw: unknown): {
+export function parseAgencyManifestConfig(
+  raw: unknown,
+  isValidated = false,
+): {
   readonly manifest: AgencyManifest;
   readonly staticTopology: StaticTopologySource;
   readonly realtime: { readonly feeds: readonly RealtimeFeedConfig[] };
   readonly alerts?: readonly AlertSource[];
 } {
-  const decoded = Schema.decodeUnknownSync(AgencyManifestConfigSchema)(raw);
+  const decoded = isValidated
+    ? (raw as AgencyManifestConfig)
+    : Schema.decodeUnknownSync(AgencyManifestConfigSchema)(raw);
   const { staticTopology, realtime, alerts, ...manifest } = decoded;
   return {
     manifest,

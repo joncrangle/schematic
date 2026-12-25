@@ -30,6 +30,8 @@ export interface CreateAgencyProviderConfig {
   readonly schematic?: unknown;
   /** Raw `route_id` claims the seed recorded, for an agency filing routes by short name. */
   readonly routeIdClaims?: RouteIdClaims;
+  /** The files already passed their schemas, so they are not decoded again. */
+  readonly isValidated?: boolean;
 }
 
 /**
@@ -123,11 +125,11 @@ function declaredSocketFeeds(
  * imports while an agency author only supplies JSON data.
  */
 export function createAgencyProvider(config: CreateAgencyProviderConfig): AgencyProvider {
-  const parsed = parseAgencyManifestConfig(config.manifest);
+  const parsed = parseAgencyManifestConfig(config.manifest, config.isValidated);
   const { staticTopology, realtime, alerts } = parsed;
   const schematic =
-    config.schematic === undefined
-      ? undefined
+    config.schematic === undefined || config.isValidated
+      ? (config.schematic as Schematic | undefined)
       : Schema.decodeUnknownSync(SchematicSchema)(config.schematic);
   const manifest = withRouteIds(parsed.manifest, schematic, config.routeIdClaims);
   const realtimeFeeds = realtime?.feeds ?? [];

@@ -1,9 +1,9 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Plugin } from "vite";
+import { runnerImport, type Plugin } from "vite";
 import { deriveAgencyLight } from "../../src/agencies/lightIndex.ts";
-import { stripJsonComments } from "./jsonc-vite-plugin.ts";
+import { jsoncPlugin, stripJsonComments } from "./jsonc-vite-plugin.ts";
 import { trimBrowserManifest } from "../../src/agencies/browserManifest.ts";
 import { agencyHeader } from "../../src/agencies/packedJson.ts";
 
@@ -20,6 +20,7 @@ const AGENCIES_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "../../src
 const CATALOG_PATH = join(AGENCIES_DIR, "agencyCatalog.ts");
 const BROWSER_MANIFEST_MODULE = join(AGENCIES_DIR, "browserManifest.ts");
 const PACKED_JSON_MODULE = join(AGENCIES_DIR, "packedJson.ts");
+const FILE_CHECK_MODULE = join(AGENCIES_DIR, "validateAgencyFiles.ts");
 const BROWSER_REGISTRY_PATH = join(AGENCIES_DIR, "browserRegistry.ts");
 
 interface AgencyFiles {
@@ -41,6 +42,25 @@ function findAgencyFiles(dir: string, found: AgencyFiles[] = []): AgencyFiles[] 
     findAgencyFiles(path, found);
   }
   return found;
+}
+
+const readJson = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
+
+/**
+ * This file is bundled into the Vite config, where the app's path aliases don't
+ * resolve, so the app's own checks load through Vite.
+ */
+async function loadFileCheck() {
+  const { module } = await runnerImport<typeof import("../../src/agencies/validateAgencyFiles.ts")>(
+    FILE_CHECK_MODULE,
+    {
+      configFile: false,
+      logLevel: "error",
+      resolve: { tsconfigPaths: true },
+      plugins: [jsoncPlugin()],
+    },
+  );
+  return module.validateAgencyFiles;
 }
 
 /** Every station an interchange hub names, as `agencyId station id` pairs. */
@@ -67,8 +87,8 @@ function interchangeStations(dir = AGENCIES_DIR, found = new Set<string>()): Set
  * imports so the heavy geometry only loads on demand. The client environment
  * also trims each catalog manifest to the fields the browser registry reads
  * (`trimBrowserManifest`), so feed and alert configuration never ships to the
- * browser. Server and worker builds keep every file whole, as JSON text the
- * catalog parses on first read (`PackedJson`).
+ * browser. Server and worker builds validate every agency, then pack its files
+ * as JSON text the catalog parses on first read (`PackedJson`).
  */
 export interface AgencySchematicsPluginOptions {
   /**
@@ -83,6 +103,7 @@ export function agencySchematicsPlugin({
   trimClientManifests = true,
 }: AgencySchematicsPluginOptions = {}): Plugin {
   let isBuild = false;
+  let fileCheck: ReturnType<typeof loadFileCheck> | undefined;
   return {
     name: "schematic:agency-schematics",
     enforce: "pre",
@@ -118,7 +139,7 @@ export function agencySchematicsPlugin({
       }
       return undefined;
     },
-    load(id) {
+    async load(id) {
       if (id === OMITTED_ID) return "export default undefined;";
       if (id.startsWith(BROWSER_MANIFEST_PREFIX)) {
         const manifestPath = id.slice(BROWSER_MANIFEST_PREFIX.length, -MODULE_SUFFIX.length);
@@ -135,9 +156,17 @@ export function agencySchematicsPlugin({
       if (id.startsWith(PACKED_PREFIX)) {
         const path = id.slice(PACKED_PREFIX.length, -MODULE_SUFFIX.length);
         this.addWatchFile(path);
-        const value = JSON.parse(readFileSync(path, "utf8"));
+        const manifestPath = join(dirname(path), "manifest.json");
+        const schematicPath = join(dirname(path), "schematic.json");
+        const validate = await (fileCheck ??= loadFileCheck());
+        const files = validate(
+          readJson(manifestPath),
+          existsSync(schematicPath) ? readJson(schematicPath) : undefined,
+        );
+        const isManifest = path === manifestPath;
+        const value = isManifest ? files.manifest : files.schematic;
         const args = [JSON.stringify(JSON.stringify(value))];
-        if (path.endsWith("manifest.json")) args.push(JSON.stringify(agencyHeader(value)));
+        if (isManifest) args.push(JSON.stringify(agencyHeader(files.manifest)));
         return [
           `import { PackedJson } from ${JSON.stringify(PACKED_JSON_MODULE)};`,
           `export default new PackedJson(${args.join(", ")});`,

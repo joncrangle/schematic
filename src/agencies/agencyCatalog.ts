@@ -450,7 +450,7 @@ import temiskamingSchematicRaw from "./ca/on/temiskaming/schematic.json";
  */
 import * as Schema from "effect/Schema";
 import { isBrowserManifest } from "./browserManifest";
-import { agencyHeader, unpackJson, type AgencyHeader } from "./packedJson";
+import { agencyHeader, PackedJson, unpackJson, type AgencyHeader } from "./packedJson";
 import {
   AgencyManifestConfigSchema,
   SchematicSchema,
@@ -1165,6 +1165,8 @@ import chemungCountyCtranSchematicRaw from "./us/ny/chemung-county-ctran/schemat
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
   readonly header?: AgencyHeader;
+  /** The server build packed these files, which it does only after checking them. */
+  readonly isValidated?: boolean;
   readonly manifest: AgencyManifestConfig;
   /** Omit this file for a mapless agency. */
   readonly schematic?: Schematic;
@@ -1175,7 +1177,8 @@ function decodeManifest(raw: unknown): AgencyManifestConfig {
   // scripts/lib/agency-schematics-vite-plugin.ts) that only the browser
   // registry reads, and it validates their browser fields itself.
   if (isBrowserManifest(raw)) return raw as AgencyManifestConfig;
-  return Schema.decodeUnknownSync(AgencyManifestConfigSchema)(unpackJson(raw));
+  if (raw instanceof PackedJson) return unpackJson(raw) as AgencyManifestConfig;
+  return Schema.decodeUnknownSync(AgencyManifestConfigSchema)(raw);
 }
 
 function decodeSchematic(raw: unknown): Schematic | undefined {
@@ -1183,21 +1186,23 @@ function decodeSchematic(raw: unknown): Schematic | undefined {
   // scripts/lib/agency-schematics-vite-plugin.ts); the browser loads
   // schematics lazily through `loadSchematic`.
   if (raw === undefined) return undefined;
-  return Schema.decodeUnknownSync(SchematicSchema)(unpackJson(raw));
+  if (raw instanceof PackedJson) return unpackJson(raw) as Schematic;
+  return Schema.decodeUnknownSync(SchematicSchema)(raw);
 }
 
 /**
  * Decoding every manifest and schematic costs far more than Cloudflare allows
  * a Worker to spend evaluating its module, so each file decodes the first time
  * a definition's field is read and the result is kept for the isolate. A
- * malformed file throws on that first read instead of at import. `deploy:check`
- * and `agency:check` read every definition before a deploy ships.
+ * malformed file throws on that first read instead of at import. The server
+ * build checks every file before packing it, so packed files skip the schemas.
  */
 function lazyDefinition(manifestRaw: unknown, schematicRaw: unknown): AgencyDefinition {
   let manifest: AgencyManifestConfig | undefined;
   let schematic: { readonly value: Schematic | undefined } | undefined;
   return {
     header: agencyHeader(manifestRaw),
+    isValidated: manifestRaw instanceof PackedJson,
     get manifest() {
       return (manifest ??= decodeManifest(manifestRaw));
     },

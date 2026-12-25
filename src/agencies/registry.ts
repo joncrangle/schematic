@@ -25,6 +25,7 @@ interface RegistryEntry {
 function registryEntry(
   { id, status }: Pick<AgencyProvider["manifest"], "id"> & { readonly status: string },
   build: () => AgencyProvider,
+  isValidated = false,
 ): RegistryEntry {
   let provider: AgencyProvider | undefined;
   return {
@@ -33,7 +34,7 @@ function registryEntry(
     provider: () => {
       if (provider) return provider;
       const built = build();
-      validateProvider(built);
+      if (!isValidated) validateProvider(built);
       return (provider = built);
     },
   };
@@ -41,8 +42,8 @@ function registryEntry(
 
 // Building and validating every provider costs a new isolate most of a second,
 // and most requests name one agency, so each provider is built on its first
-// read. A malformed agency still throws before anything serves it, and the
-// registry tests and `agency:check` read every provider before a deploy.
+// read. The server build validates every agency it packs; unpacked agencies are
+// validated here, so a malformed one throws before anything serves it.
 let baselineEntries: readonly RegistryEntry[] | undefined;
 let entries: RegistryEntry[] | undefined;
 let entriesById = new Map<string, RegistryEntry>();
@@ -61,12 +62,17 @@ function registeredEntries(): readonly RegistryEntry[] {
   baselineEntries ??= agencyCatalog.map((definition) => {
     const id = definition.header?.id ?? definition.manifest.id;
     const status = definition.header?.status ?? definition.manifest.status;
-    return registryEntry({ id, status }, () =>
-      createAgencyProvider({
-        manifest: definition.manifest,
-        schematic: definition.schematic,
-        routeIdClaims: claims[id],
-      }),
+    const { isValidated } = definition;
+    return registryEntry(
+      { id, status },
+      () =>
+        createAgencyProvider({
+          manifest: definition.manifest,
+          schematic: definition.schematic,
+          routeIdClaims: claims[id],
+          isValidated,
+        }),
+      isValidated,
     );
   });
   return setEntries(baselineEntries);
