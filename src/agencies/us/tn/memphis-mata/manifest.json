@@ -1,0 +1,211 @@
+{
+  "id": "memphis-mata",
+  "name": "Memphis Area Transit Authority",
+  "shortName": "MATA",
+  "serviceArea": "Memphis, Tennessee",
+  "brandColor": "#0057B8",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tn"
+  },
+  "bounds": [
+    {
+      "minLat": 34.995,
+      "maxLat": 35.25,
+      "minLon": -90.13,
+      "maxLon": -89.75
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "William Hudson Transit Center",
+      "lat": 35.15655,
+      "lon": -90.0477
+    }
+  ],
+  "popularSurfaceRoutes": ["50", "01", "36", "08", "42", "52", "39", "100"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Memphis Area Transit Authority (MATA)",
+    "url": "https://www.matatransit.com/",
+    "license": "Published keyless by MATA's scheduling vendor. No licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "MATA GTFS",
+        "url": "https://gtfs.mata.cadavl.com/MATA/GTFS/GTFS_MATA.zip",
+        "cacheFileName": "memphis-mata-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0057B8",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfsrt.mata.cadavl.com/ProfilGtfsRt2_0RSProducer-MATA/VehiclePosition.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfsrt.mata.cadavl.com/ProfilGtfsRt2_0RSProducer-MATA/TripUpdate.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfsrt.mata.cadavl.com/ProfilGtfsRt2_0RSProducer-MATA/Alert.pb",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": [
+      "01",
+      "02",
+      "04",
+      "07",
+      "08",
+      "11",
+      "12",
+      "13",
+      "16",
+      "19",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36",
+      "37",
+      "39",
+      "40",
+      "42",
+      "50",
+      "52",
+      "53",
+      "57",
+      "69",
+      "100"
+    ],
+    "routeLineMap": {
+      "1": "01",
+      "2": "02",
+      "4": "04",
+      "7": "07",
+      "8": "08"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?! (via|on) )"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 70,
+        "match": {
+          "textPatterns": ["\\bback in service\\b(?![\\s\\S]*\\b(not running|late|detour|delay))"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

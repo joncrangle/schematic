@@ -6200,6 +6200,42 @@
     ]
   },
   {
+    "id": "amtrak-memphis-mata-memphis",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Memphis",
+        "stationId": "memphis"
+      },
+      {
+        "agencyId": "memphis-mata",
+        "stationName": "Central Station",
+        "stationId": "central-station",
+        "feedStopIds": [
+          "0:CENTRSTA",
+          "0:FROGEPNM",
+          "0:FROGEPNN",
+          "0:FROGEPSF",
+          "0:GEPMAIEN",
+          "0:GEPMAIWF",
+          "0:MAIBUTIB",
+          "0:MAIBUTOB",
+          "0:SECBULSN"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": -53.5,
+        "dy": 0
+      },
+      "memphis-mata": {
+        "dx": -61.2,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "amtrak-metro-north-newhavenunion",
     "endpoints": [
       {
@@ -9859,6 +9895,41 @@
         "stationId": "fitchburg"
       }
     ]
+  },
+  {
+    "id": "flixbus-us-memphis-mata-memphis",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Memphis",
+        "stationId": "memphis"
+      },
+      {
+        "agencyId": "memphis-mata",
+        "stationName": "Airways Transit Center",
+        "stationId": "airways-tc",
+        "feedStopIds": [
+          "0:3206",
+          "0:AIRBROSM",
+          "0:AIRBROSN",
+          "0:BROAI2WF",
+          "0:BROAIRWF",
+          "0:BRODIREN",
+          "0:DIRAIREN",
+          "0:DIRBRONF"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "flixbus-us": {
+        "dx": 0,
+        "dy": 28
+      },
+      "memphis-mata": {
+        "dx": -65.05,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "flixbus-us-merced-the-bus-mercedtranspo",
