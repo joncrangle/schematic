@@ -4249,6 +4249,36 @@
       "description": "We are closed on December 25. Buses leave hourly on Fridays and Friday evenings.",
       "effect": "UNKNOWN_EFFECT",
       "reads": ["notice UNKNOWN_EFFECT"]
+    },
+    {
+      "agency": "elm-valley",
+      "now": "2026-09-01T12:00",
+      "starts": "2026-09-01T12:00",
+      "title": "Transit Service Takes Labor Day Holiday",
+      "description": "In observance of Labor Day on Monday, September 7, 2026, the Elm Valley Transit Authority announces that all services, fixed routes and paratransit, will not run. All regularly scheduled routes will resume Tuesday morning, September 8, 2026.",
+      "effect": "NO_SERVICE",
+      "agencyWide": true,
+      "reads": ["notice everywhere NO_SERVICE read", "2026-09-07 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "elm-valley",
+      "now": "2026-09-01T12:00",
+      "starts": "2026-09-01T12:00",
+      "title": "Holiday",
+      "description": "In observance of Labor Day on Monday, September 7, 2026, there will be no fixed route transit or flex service.",
+      "effect": "NO_SERVICE",
+      "agencyWide": true,
+      "reads": ["notice everywhere NO_SERVICE read", "2026-09-07 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "elm-valley",
+      "now": "2026-09-01T12:00",
+      "starts": "2026-09-01T12:00",
+      "title": "Holiday",
+      "description": "In observance of Labor Day on Monday, September 7, 2026, all services, except fixed routes, will not run.",
+      "effect": "NO_SERVICE",
+      "agencyWide": true,
+      "reads": ["notice everywhere NO_SERVICE"]
     }
   ]
 }
