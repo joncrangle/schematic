@@ -121,9 +121,18 @@ export function serviceDate(id: string): Date | undefined {
 export function dateId(date: Date): string {
   return date.toISOString().slice(0, 10).replaceAll("-", "");
 }
+const weekdays = new Map<string, number | undefined>();
+/** One panel asks about the same few dates for thousands of trips. */
+function serviceWeekday(id: string): number | undefined {
+  if (!weekdays.has(id)) {
+    if (weekdays.size >= 1_000) weekdays.clear();
+    weekdays.set(id, serviceDate(id)?.getUTCDay());
+  }
+  return weekdays.get(id);
+}
 export function serviceRunsOn(calendar: ServiceCalendar, id: string): boolean {
-  const date = serviceDate(id);
-  if (!date) return false;
+  const weekday = serviceWeekday(id);
+  if (weekday === undefined) return false;
   const exception = calendar.exceptions[id];
   if (exception) return exception === 1;
   return (
@@ -131,7 +140,7 @@ export function serviceRunsOn(calendar: ServiceCalendar, id: string): boolean {
     !!calendar.end &&
     id >= calendar.start &&
     id <= calendar.end &&
-    calendar.days[(date.getUTCDay() + 6) % 7] === "1"
+    calendar.days[(weekday + 6) % 7] === "1"
   );
 }
 export function publishedServiceDates(
