@@ -90,8 +90,19 @@ function compile() {
     list: new RegExp(String.raw`<(\d+)>(?:,? (?:(?:and|&|or) )?(?:on )?|,|; )<(\d+)>`, "u"),
     label: new RegExp(String.raw`(?<=\S )(?=${day} ?:)`, "gu"),
     lead: new RegExp(String.raw`^(?:[-•*] ?)?(?:on )?(${day})(?: ?[:,-])* ?`, "u"),
-    clause: /[;:,()]| - |\b(?:and|so|however|although|though|then)\b/u,
+    clause: /[;,()]|:(?!\d{2}\b)| - |\b(?:and|so|however|although|though|then)\b/u,
     day: new RegExp(day, "u"),
+    eitherDay: /\b(?:on )?(?:either|both) (?:day|date)s?\b/u,
+    /** A day named only for its timetable, as in "a Saturday schedule". */
+    timetable: new RegExp(
+      String.raw`\b(?:${WEEKDAY}|weekend|weekday|holiday)s? (?:service|schedules?|level|hours|timetable)\b`,
+      "gu",
+    ),
+    /** A weekly pattern, as in "Saturday and Sunday No service". */
+    weekly: new RegExp(
+      String.raw`^(?<days>(?:${WEEKDAY}s?(?:, | (?:and|&) |:? ))+)(?:there is )?no service[.!]?$`,
+      "u",
+    ),
   };
 }
 let compiled: ReturnType<typeof compile> | undefined;
@@ -227,6 +238,27 @@ function withListedDays(sentence: string, before: DatedText | undefined): string
 const spansOf = ({ text, days }: DatedText): Span[] =>
   [...text.matchAll(/<(\d+)>/gu)].flatMap(([, index]) => days[Number(index)]!);
 
+/** A sentence with its days read, undefined when one of its ranges runs backwards. */
+function datedText(
+  stated: string,
+  today: number,
+  country: string | undefined,
+): DatedText | undefined {
+  const { aside, time, observance, replaced, unchanged, observed } = compiled!;
+  const plainText = key(stated)
+    .replace(/[‐‑‒–—]/gu, "-")
+    .replace(/[[\]*_]/gu, " ")
+    .replace(aside, " ")
+    .replace(time, "T")
+    .replace(observance, "")
+    .replace(replaced, "")
+    .replace(unchanged, " ")
+    .replace(/ {2,}/gu, " ")
+    .trim();
+  const dated = withDays(plainText, today, country === "us");
+  return dated && { ...dated, text: dated.text.replace(observed, "") };
+}
+
 /** True when every loss a sentence states is tied to a day of its own. */
 function datesEveryLoss(sentence: string): boolean {
   const { loss, condition, between, beyond, bounded, unread, lead, clause, day, state } = compiled!;
@@ -261,7 +293,7 @@ export function besideLaterLosses(
   country?: string,
 ): string | undefined {
   compiled ??= compile();
-  const { present, loss, observance, aside, time, label, replaced, observed, unchanged } = compiled;
+  const { present, loss, label } = compiled;
   const { heading, bareLoss, departure, day } = compiled;
   const texts = [alert, ...(alert.mergedWording ?? [])].flatMap(({ title = "", description }) =>
     // Some boards cut the text short to make the title.
@@ -279,19 +311,8 @@ export function besideLaterLosses(
   let isDated = false;
   let before: DatedText | undefined;
   for (const stated of sentencesOf(whole.replace(/\]\([^)]*\)/gu, "] ").replace(/ \/ /gu, "\n"))) {
-    const plainText = key(stated)
-      .replace(/[‐‑‒–—]/gu, "-")
-      .replace(/[[\]*_]/gu, " ")
-      .replace(aside, " ")
-      .replace(time, "T")
-      .replace(observance, "")
-      .replace(replaced, "")
-      .replace(unchanged, " ")
-      .replace(/ {2,}/gu, " ")
-      .trim();
-    const dated = withDays(plainText, today, country === "us");
-    if (!dated) return undefined;
-    const read = { ...dated, text: dated.text.replace(observed, "") };
+    const read = datedText(stated, today, country);
+    if (!read) return undefined;
     const above = before;
     before = read;
     spans.push(...spansOf(read));
@@ -311,4 +332,98 @@ export function besideLaterLosses(
     else beside.push(stated);
   }
   return isDated && spans.every(({ first }) => first > today) ? beside.join("\n") : undefined;
+}
+
+export interface StatedDays {
+  readonly has: (day: number) => boolean;
+  readonly last: number;
+}
+const statedDays = ({ text, days }: DatedText): StatedDays | undefined => {
+  const spans = spansOf({ text, days });
+  if (spans.length === 0) return undefined;
+  return {
+    has: (day) => spans.some(({ first, last }) => day >= first && day <= last),
+    last: Math.max(...spans.map(({ last }) => last)),
+  };
+};
+
+/**
+ * The days a sentence loses service on, near the reference. Undefined when a loss is undated, bounded
+ * or conditional, or may already be here.
+ */
+export function lossDays(
+  sentence: string,
+  reference: number,
+  country: string | undefined,
+  /** The sentences above it, which "either day" and an hour alone are about. */
+  above: readonly string[],
+  /** True for a sentence that only shortens or thins out service, on whatever day it is about. */
+  isPartOfDay: boolean,
+): StatedDays | undefined {
+  compiled ??= compile();
+  if (mayBeInForce(sentence)) return undefined;
+  const { condition, unread, bounded, beyond, lead, day, loss, eitherDay, weekly, timetable } =
+    compiled;
+  const weekdays = weekly.exec(key(sentence))?.groups?.days;
+  if (weekdays)
+    return {
+      has: (at) => weekdays.includes(WEEKDAYS[new Date(at).getUTCDay()]!),
+      last: Infinity,
+    };
+  const read = datedText(sentence, reference, country);
+  if (!read) return undefined;
+  const isDated = day.test(read.text);
+  const nearestAbove = (isMeant: (text: string) => boolean) =>
+    above
+      .map((one) => datedText(one, reference, country))
+      .reverse()
+      .find((one) => one && day.test(one.text) && isMeant(one.text));
+  if (isPartOfDay) {
+    const own = isDated ? read : nearestAbove((text) => loss.test(text));
+    const wording = own?.text.replace(timetable, " ");
+    if (!wording || [unread, bounded, beyond].some((open) => open.test(wording))) return undefined;
+    return statedDays(own!);
+  }
+  if (!isDated) {
+    const listed = eitherDay.test(read.text) ? nearestAbove(() => true) : undefined;
+    return listed && statedDays(listed);
+  }
+  // A day set before the whole sentence holds for each of its clauses.
+  const isLed =
+    lead.test(read.text) &&
+    read.text.split(day).length === 2 &&
+    ![condition, unread, bounded, beyond].some((wording) => wording.test(read.text));
+  return isLed || datesEveryLoss(read.text) ? statedDays(read) : undefined;
+}
+
+/**
+ * The last day a notice names, when each is long past. Undefined when it names none, or one near
+ * enough to today that it would have been read.
+ */
+export function lastDayLongPast(
+  text: string,
+  today: number,
+  country: string | undefined,
+): number | undefined {
+  compiled ??= compile();
+  const { named, numeric, holiday } = compiled;
+  const thisYear = new Date(today).getUTCFullYear();
+  const found = [named, numeric, holiday].flatMap((pattern) =>
+    [...key(text).matchAll(pattern)].map(({ groups }) => {
+      const { month = "", date, year, holiday: name } = groups!;
+      let [monthNumber, dayNumber] = name
+        ? holidayDate(name)!.split("-").map(Number)
+        : [Number(month), Number(date)];
+      if (Number.isNaN(monthNumber))
+        monthNumber = new Date(`${month.slice(0, 3)} 1, 2000 UTC`).getUTCMonth() + 1;
+      else if (!name && country !== "us" && dayNumber! <= 12)
+        [monthNumber, dayNumber] = [dayNumber, monthNumber];
+      const years = year ? [(Number(year) % 100) + 2000] : [thisYear + 1, thisYear, thisYear - 1];
+      const days = years.map((one) => Date.UTC(one, monthNumber! - 1, dayNumber));
+      return days.find((at) => year !== undefined || at <= today + NEAR)!;
+    }),
+  );
+  return found.length > 0 && found.every((day) => day < today - NEAR)
+    ? Math.max(...found)
+    : undefined;
 }

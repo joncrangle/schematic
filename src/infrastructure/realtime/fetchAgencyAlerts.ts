@@ -237,6 +237,7 @@ export function fetchAgencyAlerts(
     const impactOf = (alert: (typeof originals)[number]) =>
       alertImpact(alert, {
         agencyId: options.agencyId,
+        now,
         manifest: options.manifest,
         stationIndex: options.stationIndex,
       });
