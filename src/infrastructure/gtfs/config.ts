@@ -87,7 +87,8 @@ export function deriveGtfsProjectionConfig(
         feed.idNamespace ||
         feed.stripIdPrefixPattern ||
         feed.stopIdRewrite ||
-        feed.stripTripIdSuffixPattern,
+        feed.stripTripIdSuffixPattern ||
+        feed.stripRouteIdSuffixPattern,
     )
       ? {
           feedIdentities: topology.feeds.map((feed) => ({
@@ -98,6 +99,9 @@ export function deriveGtfsProjectionConfig(
             ...(feed.stopIdRewrite ? { stopIdRewrite: feed.stopIdRewrite } : {}),
             ...(feed.stripTripIdSuffixPattern
               ? { stripTripIdSuffixPattern: feed.stripTripIdSuffixPattern }
+              : {}),
+            ...(feed.stripRouteIdSuffixPattern
+              ? { stripRouteIdSuffixPattern: feed.stripRouteIdSuffixPattern }
               : {}),
           })),
         }

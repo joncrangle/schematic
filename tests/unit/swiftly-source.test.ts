@@ -109,6 +109,19 @@ describe("Swiftly JSON through Core ports", () => {
       vehicles: [{ directionId: 1 }],
     });
   });
+  it("knows a versioned route by the schedule's plain id", async () => {
+    const { options, fetch } = setup();
+    const vendor = fetch.getMockImplementation()!;
+    fetch.mockImplementation(async (input) => {
+      const body = await (await vendor(input)).text();
+      return new Response(body.replaceAll('"r1"', '"r1-13207"'));
+    });
+    const feeds = options.feeds.map((feed) => ({ ...feed, stripRouteIdSuffixPattern: "-\\d{5}$" }));
+    const result = await Effect.runPromise(
+      createGenericGtfsRealtimeSource({ ...options, feeds }).fetchRealtime(topology),
+    );
+    expect(result).toMatchObject({ arrivals: [{ routeId: "r1" }], vehicles: [{ routeId: "r1" }] });
+  });
   it("reads every stop of a hub in one request, and each alone once one is refused", async () => {
     const { source, fetch } = setup([prediction], [{ id: "s2" }, { id: "s3" }]);
     const respond = fetch.getMockImplementation()!;

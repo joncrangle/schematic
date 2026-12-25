@@ -322,6 +322,12 @@ for raw routes when the static feed has direction-specific routes but omits
 so a live trip carrying another suffix finds them. Trips that differ only by it stay
 separate in the timetable, with their own service days and times. A fact they disagree on
 is left out. Declare it on the [trip feed](realtime-feeds.md#gtfs-rt-quirks) too.
+`stripRouteIdSuffixPattern` (such as `-\d{5}$`) is for a publisher that adds a version to every
+route ID and changes it with each service change, as in `18-13207`. Every file is then read
+as route `18`, so the station index, saved routes and alerts stay valid, and a service change rewrites only
+what changed. Two versions of a line in one feed become one route, so check that the plain IDs are
+distinct. Declare it on the [Swiftly feed](realtime-feeds.md#swiftly) too when its route IDs carry the version. Prefer it to
+`routeIdField: "short_name"` when some routes have no short name.
 `additionalRouteTypes` admits published extended GTFS
 route types alongside the agency's declared modes.
 

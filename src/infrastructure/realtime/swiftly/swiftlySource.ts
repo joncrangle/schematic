@@ -3,6 +3,7 @@ import * as Schema from "effect/Schema";
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import { RealtimeError, type RealtimeSource } from "~/domain/surface/realtimeSource";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
+import { idSuffixStripper } from "~/infrastructure/gtfs/feedIdentity";
 import { fetchDecodedFeeds, TransportFailure } from "../fetchDecodedFeeds";
 import { createFeedPollingFetch } from "../feedPolling";
 
@@ -132,6 +133,13 @@ function isTimetableDeparture(p: Schema.Schema.Type<typeof predictionSchema>): b
   return p.departure === true && p.scheduleBased !== true && p.time % 60 === 0;
 }
 
+/** The schedule's id for a route the feed states. */
+function scheduledRouteId(feed: SwiftlyFeed): (routeId: string) => string {
+  return feed.stripRouteIdSuffixPattern
+    ? idSuffixStripper(feed.stripRouteIdSuffixPattern)
+    : (routeId) => routeId;
+}
+
 /** The schedule's number for a direction the feed states. */
 function scheduledDirection(feed: SwiftlyFeed, stated: "0" | "1"): number {
   return feed.directionsReversed ? 1 - Number(stated) : Number(stated);
@@ -158,6 +166,7 @@ export async function fetchSwiftlyArrivals(
     options,
     3600_000,
   );
+  const canonicalRoute = scheduledRouteId(feed);
   const routesByStop = new Map<string, Set<string>>();
   const askedAs = new Set<string>();
   // Where each asked direction starts, read only to learn which of its trips still wait there.
@@ -176,16 +185,17 @@ export async function fetchSwiftlyArrivals(
     return true;
   };
   for (const route of directory.routes) {
-    if (options.routeIds?.size && !options.routeIds.has(route.id)) continue;
+    const routeId = canonicalRoute(route.id);
+    if (options.routeIds?.size && !options.routeIds.has(routeId)) continue;
     for (const { stops } of route.directions) {
-      const asked = stops.filter((stop) => ask(route.id, stop));
+      const asked = stops.filter((stop) => ask(routeId, stop));
       if (feed.originEstimates === "timetable-trip" && asked.length > 0)
         origins.add(askedName(stops[0]));
     }
   }
   // The directory keeps one of two routes that share a name, but predictions carry both. A stop
   // it lists for no route is left out, because the vendor refuses a request that names one.
-  const listedRoutes = new Set(directory.routes.map(({ id }) => id));
+  const listedRoutes = new Set(directory.routes.map(({ id }) => canonicalRoute(id)));
   for (const routeId of options.routeIds ?? [])
     if (!listedRoutes.has(routeId)) for (const stop of listed.values()) ask(routeId, stop);
   const stops = [...new Set([...[...askedAs].sort(), ...[...origins].sort()])];
@@ -203,7 +213,8 @@ export async function fetchSwiftlyArrivals(
         const data = await poll(feed, url.toString(), predictionsSchema, options);
         const arrivals: ArrivalPrediction[] = [];
         const waitingTrips: string[] = [];
-        for (const { routeId, stopId, destinations } of data.predictionsData) {
+        for (const { routeId: statedRouteId, stopId, destinations } of data.predictionsData) {
+          const routeId = canonicalRoute(statedRouteId);
           if (feed.originEstimates === "timetable-trip")
             for (const { predictions } of destinations)
               for (const p of predictions) if (isTimetableDeparture(p)) waitingTrips.push(p.tripId);
@@ -309,6 +320,7 @@ export function createSwiftlyRealtimeSource(
           if (positions.status === "rejected" && predictions.status === "rejected")
             throw positions.reason;
           const now = (options.now ?? Date.now)();
+          const canonicalRoute = scheduledRouteId(options.feed);
           const vehicles: LiveVehiclePosition[] =
             positions.status === "fulfilled"
               ? positions.value.vehicles
@@ -322,7 +334,7 @@ export function createSwiftlyRealtimeSource(
                   )
                   .map((v) => ({
                     vehicleId: v.id,
-                    routeId: v.routeId ?? "",
+                    routeId: canonicalRoute(v.routeId ?? ""),
                     tripId: v.tripId,
                     directionId: v.directionId
                       ? scheduledDirection(options.feed, v.directionId)
