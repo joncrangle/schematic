@@ -1,0 +1,333 @@
+{
+  "id": "pee-dee-rta",
+  "name": "Pee Dee Regional Transportation Authority",
+  "shortName": "PDRTA",
+  "serviceArea": "Florence and the Pee Dee, South Carolina",
+  "brandColor": "#276761",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "sc"
+  },
+  "bounds": [
+    {
+      "minLat": 34.09,
+      "maxLat": 34.26,
+      "minLon": -79.97,
+      "maxLon": -79.63
+    },
+    {
+      "minLat": 34.26,
+      "maxLat": 34.54,
+      "minLon": -80.12,
+      "maxLon": -79.83
+    },
+    {
+      "minLat": 34.13,
+      "maxLat": 34.26,
+      "minLon": -79.44,
+      "maxLon": -79.13
+    },
+    {
+      "minLat": 34.3,
+      "maxLat": 34.5,
+      "minLon": -79.45,
+      "maxLon": -79.3
+    },
+    {
+      "minLat": 34.56,
+      "maxLat": 34.7,
+      "minLon": -79.72,
+      "maxLon": -79.52
+    },
+    {
+      "minLat": 34.67,
+      "maxLat": 34.73,
+      "minLon": -79.95,
+      "maxLon": -79.85
+    },
+    {
+      "minLat": 34.74,
+      "maxLat": 34.79,
+      "minLon": -80.43,
+      "maxLon": -80.33
+    },
+    {
+      "minLat": 33.83,
+      "maxLat": 33.91,
+      "minLon": -79.79,
+      "maxLon": -79.72
+    }
+  ],
+  "focus": {
+    "lat": 34.200035,
+    "lon": -79.769264
+  },
+  "cityPresets": [
+    {
+      "name": "Florence Transit Center",
+      "lat": 34.200035,
+      "lon": -79.769264
+    },
+    {
+      "name": "Walmart, Dillon",
+      "lat": 34.436203,
+      "lon": -79.376083
+    },
+    {
+      "name": "Walmart, Marion–Mullins",
+      "lat": 34.183689,
+      "lon": -79.345062
+    },
+    {
+      "name": "Hartsville",
+      "lat": 34.3573,
+      "lon": -80.0633
+    }
+  ],
+  "popularSurfaceRoutes": ["3822", "6357", "3895", "3912", "3914", "3960", "3953", "4411", "4936"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Pee Dee Regional Transportation Authority (PDRTA) via ETA Transit Systems",
+    "url": "https://pdrta.org/",
+    "license": "Published for PDRTA through ETA Transit. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "PDRTA GTFS",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/pdtransit.etaspot.net/gtfs.zip",
+        "cacheFileName": "pee-dee-rta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#276761",
+    "defaultTextColor": "#FFFFFF",
+    "excludedRouteIds": ["6354", "6355", "6356"]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/pdtransit.etaspot.net/position_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/pdtransit.etaspot.net/trip_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "predictionTimeSource": "static-with-delay",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "etaspot_boards",
+        "url": "https://pdtransit.etaspot.net/service.php",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/New_York",
+        "routeMap": {
+          "3822": "3822",
+          "6357": "6357",
+          "3895": "3895",
+          "6335": "6335",
+          "3912": "3912",
+          "6336": "6336",
+          "3914": "3914",
+          "5986": "5986",
+          "6339": "6339",
+          "3953": "3953",
+          "4411": "4411",
+          "5791": "5791",
+          "3957": "3957",
+          "5974": "5974",
+          "6346": "6346",
+          "6347": "6347",
+          "3965": "3965",
+          "6341": "6341",
+          "4936": "4936",
+          "6345": "6345",
+          "6344": "6344",
+          "6343": "6343",
+          "4041": "4041",
+          "5183": "5183",
+          "5114": "5114",
+          "6350": "6350",
+          "3916": "3916",
+          "3960": "3960"
+        },
+        "routeAbbreviations": {
+          "FR1A": "3822",
+          "FR1B": "6357",
+          "FR2": "3895",
+          "FRS2": "6335",
+          "FR3": "3912",
+          "FRS3": "6336",
+          "FR4": "3914",
+          "TVE": "5986",
+          "DFC": "6339",
+          "DART": "3953",
+          "HART": "4411",
+          "SHD": "5791",
+          "LT": "3957",
+          "Mar": "5974",
+          "Mull": "6346",
+          "MtN": "6347",
+          "MtMB": "3965",
+          "MBtM": "6341",
+          "DE": "4936",
+          "HDC": "6345",
+          "LDC": "6344",
+          "MCB": "6343",
+          "BE": "4041",
+          "CC": "5183",
+          "Chraw": "5114",
+          "PGL": "6350",
+          "FR7-2": "3916",
+          "FDS-1": "3960"
+        },
+        "stopIdAliases": "static-id"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/etatransit.gtfs/pdtransit.etaspot.net/alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": [
+      "FR1A",
+      "FR1B",
+      "FR2",
+      "FRS2",
+      "FR3",
+      "FRS3",
+      "FR4",
+      "TVE",
+      "DFC",
+      "DART",
+      "HART",
+      "SHD",
+      "LT",
+      "Mar",
+      "Mull",
+      "MtN",
+      "MtMB",
+      "MBtM",
+      "DE",
+      "HDC",
+      "LDC",
+      "MCB",
+      "BE",
+      "CC",
+      "Chraw",
+      "PGL",
+      "FR7-2",
+      "FDS-1"
+    ],
+    "routeLineMap": {
+      "3822": "FR1A",
+      "6357": "FR1B",
+      "3895": "FR2",
+      "6335": "FRS2",
+      "3912": "FR3",
+      "6336": "FRS3",
+      "3914": "FR4",
+      "5986": "TVE",
+      "6339": "DFC",
+      "3953": "DART",
+      "4411": "HART",
+      "5791": "SHD",
+      "3957": "LT",
+      "5974": "Mar",
+      "6346": "Mull",
+      "6347": "MtN",
+      "3965": "MtMB",
+      "6341": "MBtM",
+      "4936": "DE",
+      "6345": "HDC",
+      "6344": "LDC",
+      "6343": "MCB",
+      "4041": "BE",
+      "5183": "CC",
+      "5114": "Chraw",
+      "6350": "PGL",
+      "3916": "FR7-2",
+      "3960": "FDS-1"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:suspend(?:s|ed|ing)?|suspensions?)\\b",
+            "\\bno (?:bus |fixed[- ]route |transit )?service\\b",
+            "\\b(?:routes?|service|buses|trips?)(?: \\S+)? (?:is |are |has been |have been |will be )?cancell?ed\\b",
+            "\\b(?:will not|won['’]t|not) (?:be )?(?:run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:detour(?:s|ed)?|re-?rout(?:e|es|ed|ing))\\b",
+            "\\bstops?\\b[^.]{0,80}\\b(?:closed|moved|relocated|not be (?:served|serviced))\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

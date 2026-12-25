@@ -36,6 +36,21 @@
   ],
   "hubs": [
     {
+      "id": "flixbus-us-pee-dee-rta-florencetagasstation",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Florence (TA Gas Station)",
+          "feedStopIds": ["affbde25-3c66-4198-ba0d-57b13fea4cae"]
+        },
+        {
+          "agencyId": "pee-dee-rta",
+          "stationId": "w-lucas-ta",
+          "stationName": "W Lucas St (T/A)"
+        }
+      ]
+    },
+    {
       "id": "amtrak-flixbus-us-gltc-lynchburg-kemperstreet",
       "endpoints": [
         {
@@ -2832,6 +2847,66 @@
       "right": {
         "agencyId": "matbus",
         "stationName": "Shelter 282 (Roosevelt Park)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Florence Amtrak Station"
+      },
+      "right": {
+        "agencyId": "pee-dee-rta",
+        "stationName": "McLeod ER"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Florence Amtrak Station"
+      },
+      "right": {
+        "agencyId": "pee-dee-rta",
+        "stationName": "E. Cheves St McLeod 3"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Dillon Amtrak Station"
+      },
+      "right": {
+        "agencyId": "pee-dee-rta",
+        "stationName": "N Second Ave - E Main St"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Dillon Amtrak Station"
+      },
+      "right": {
+        "agencyId": "pee-dee-rta",
+        "stationName": "N Second Ave - E Washington St"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Dillon Amtrak Station"
+      },
+      "right": {
+        "agencyId": "pee-dee-rta",
+        "stationName": "Dillon County Offices"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Dillon Amtrak Station"
+      },
+      "right": {
+        "agencyId": "pee-dee-rta",
+        "stationName": "E Calhoun St - N Second Ave"
       }
     }
   ],

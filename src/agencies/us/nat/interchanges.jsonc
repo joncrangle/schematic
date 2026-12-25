@@ -10625,6 +10625,23 @@
     }
   },
   {
+    "id": "flixbus-us-pee-dee-rta-florencetagasstation",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Florence (TA Gas Station)",
+        "feedStopIds": [
+          "affbde25-3c66-4198-ba0d-57b13fea4cae"
+        ]
+      },
+      {
+        "agencyId": "pee-dee-rta",
+        "stationName": "W Lucas St (T/A)",
+        "stationId": "w-lucas-ta"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-peoria-citylink-citylinktransitcenter",
     "endpoints": [
       {
