@@ -45,8 +45,13 @@ const DocumentSchema = Schema.Struct({
 
 const hexBytes = (value: string): Uint8Array<ArrayBuffer> =>
   new Uint8Array(value.match(/../g)!.map((byte) => Number.parseInt(byte, 16)));
-const base64Bytes = (value: string): Uint8Array<ArrayBuffer> =>
-  Uint8Array.from(atob(value), (char) => char.charCodeAt(0));
+const base64Bytes = (value: string): Uint8Array<ArrayBuffer> => {
+  const text = atob(value);
+  const bytes = new Uint8Array(text.length);
+  // `Uint8Array.from` walks a string this long several times slower.
+  for (let index = 0; index < bytes.length; index += 1) bytes[index] = text.charCodeAt(index);
+  return bytes;
+};
 
 async function aesCbc(
   data: Uint8Array<ArrayBuffer>,

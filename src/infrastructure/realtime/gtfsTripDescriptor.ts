@@ -106,38 +106,40 @@ function scanTripDescriptor(reader: ProtobufReader) {
   return { canceled, modified };
 }
 
+/** Field numbers to follow below a feed entity; `true` marks a trip descriptor. */
+type DescriptorFields = { readonly [field: number]: DescriptorFields | true };
+
 /**
- * Decodes every trip descriptor reached by the given field paths below a feed
- * entity, such as `[3, 1]` (TripUpdate.trip) or `[5, 5, 4]` (Alert
- * informed_entity.trip). One walk serves every consumer that needs trip ids.
+ * Decodes every trip descriptor reached by the given fields below a feed
+ * entity, such as `{ 3: { 1: true } }` (TripUpdate.trip) or `{ 5: { 5: { 4: true } } }`
+ * (Alert informed_entity.trip). One walk serves every consumer that needs trip ids.
  * `mayMatch` must accept modified trips, whose selectors can still fail to parse.
  */
 function collectTripDescriptors(
   bytes: Uint8Array,
-  paths: readonly (readonly number[])[],
+  fields: DescriptorFields,
   idNamespace?: string,
   mayMatch?: (descriptor: ProtobufReader) => boolean,
 ): TripDescriptor[] {
   const descriptors: TripDescriptor[] = [];
   const walk = (
     reader: ProtobufReader,
-    remaining: readonly (readonly number[])[],
+    wanted: DescriptorFields,
     found: TripDescriptor[],
   ): void => {
     while (reader.hasMore()) {
       const tag = reader.readTag();
       if (!tag) break;
-      const matching = remaining.filter((path) => path[0] === tag[0]);
-      if (matching.length === 0 || tag[1] !== 2) {
+      const next = tag[1] === 2 ? wanted[tag[0]] : undefined;
+      if (!next) {
         reader.skip(tag[1]);
         continue;
       }
       const sub = reader.readSubReader();
-      const deeper = matching.map((path) => path.slice(1));
-      if (deeper.some((path) => path.length === 0)) {
+      if (next === true) {
         if (!mayMatch || mayMatch(sub))
           found.push(decodeTripDescriptor(sub, undefined, idNamespace));
-      } else walk(sub, deeper, found);
+      } else walk(sub, next, found);
     }
   };
   // An entity that fails to parse contributes no descriptors. Decoding the
@@ -145,7 +147,7 @@ function collectTripDescriptors(
   walkFeedMessage(bytes, {
     onEntity: (entity) => {
       const found: TripDescriptor[] = [];
-      walk(entity, paths, found);
+      walk(entity, fields, found);
       descriptors.push(...found);
     },
   });
@@ -191,10 +193,7 @@ export function resolveTripRoutes(
   return Effect.try(() => {
     const descriptors = collectTripDescriptors(
       bytes,
-      [
-        [3, 1],
-        [4, 1],
-      ],
+      { 3: { 1: true }, 4: { 1: true } },
       idNamespace,
       everyTrip ? undefined : (descriptor) => scanTripDescriptor(descriptor).modified,
     );
@@ -255,7 +254,7 @@ export function resolveAlertTripRoutes(
   return Effect.try({
     try: () => {
       const ids = new Set<string>();
-      for (const trip of collectTripDescriptors(bytes, [[5, 5, 4]], idNamespace)) {
+      for (const trip of collectTripDescriptors(bytes, { 5: { 5: { 4: true } } }, idNamespace)) {
         if (trip.tripId && !trip.routeId) ids.add(trip.tripId);
       }
       return [...ids];
@@ -299,13 +298,15 @@ export function decodeStopTimeEvent(reader: ProtobufReader) {
 }
 
 export function feedTripIds(bytes: Uint8Array, idNamespace?: string): readonly string[] {
-  return collectTripDescriptors(bytes, [[3, 1]], idNamespace).flatMap(({ tripId }) => tripId ?? []);
+  return collectTripDescriptors(bytes, { 3: { 1: true } }, idNamespace).flatMap(
+    ({ tripId }) => tripId ?? [],
+  );
 }
 
 /** A cancellation wins across duplicate TripUpdate entities regardless of their order. */
 export function cancelledTripIds(bytes: Uint8Array, idNamespace?: string): ReadonlySet<string> {
   return new Set(
-    collectTripDescriptors(bytes, [[3, 1]], idNamespace, (descriptor) => {
+    collectTripDescriptors(bytes, { 3: { 1: true } }, idNamespace, (descriptor) => {
       const { canceled, modified } = scanTripDescriptor(descriptor);
       return canceled || modified;
     })
