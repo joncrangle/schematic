@@ -49,7 +49,12 @@ import {
   stoppedModes,
   type RunMode,
 } from "~/domain/alerts/wholeServiceStop";
-import { closedModes, closesModesOnOtherDays, closesOnlyModes } from "~/domain/alerts/closedModes";
+import {
+  closedModes,
+  closesModesOnOtherDays,
+  closesOnlyModes,
+  closesOnOtherDay,
+} from "~/domain/alerts/closedModes";
 import { routesOfModes } from "~/domain/alerts/modeRoutes";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
 import { besideLaterLosses } from "~/domain/alerts/laterLosses";
@@ -1492,13 +1497,20 @@ function toAgencyAlert(
   const isSomeModes = (modes: readonly RunMode[]) =>
     modes.length > 0 && modes.length < runModes(options.manifest?.modes).length;
   const losesOnlyModes = () => {
-    if (!isSevere) return !losesMoreThanModes(normalizedAlert, options, now, allRules);
+    const stated = statedStop(normalizedAlert, scope, options, now, allRules, []);
+    if (!isSevere)
+      return !losesMoreThanModes(
+        normalizedAlert,
+        options,
+        now,
+        allRules,
+        stated.length > 0 ? [] : undefined,
+      );
     // The feed already says everything stopped, so a closed mode narrows it only beside words
     // known to be harmless.
     const { manifest } = options;
     return (
-      (isSomeModes(statedStop(normalizedAlert, scope, options, now, allRules, [])) &&
-        !losesMoreThanModes(normalizedAlert, options, now, allRules, [])) ||
+      (isSomeModes(stated) && !losesMoreThanModes(normalizedAlert, options, now, allRules, [])) ||
       closesOnlyModes(normalizedAlert, stopped, manifest!.timezone!, manifest!, now)
     );
   };
@@ -1831,7 +1843,9 @@ function losesMoreThanModes(
   const rest = [alert.title, ...splitSentences(alert.description ?? "")].filter(
     (text) =>
       text &&
-      !isHolidayLabel(text) &&
+      (closedBeside !== undefined ||
+        (!isHolidayLabel(text) &&
+          !closesOnOtherDay(text, alert, options.manifest!.timezone!, options.manifest!, now))) &&
       statedStop(alone(text), "network", options, now, rules, closedBeside).length === 0,
   );
   if (rest.length === 0) return false;

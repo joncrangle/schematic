@@ -1,13 +1,10 @@
 import type { AgencyManifest } from "~/agencies/types";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import {
-  isHolidayLabel,
   key,
   localDate,
   MONTH,
-  publicationOf,
   readableText,
-  readSentence,
   sentencesOf,
   WEEKDAY,
   withHolidayNames,
@@ -39,6 +36,15 @@ const MONTHS =
   );
 const DAYS = "sunday|monday|tuesday|wednesday|thursday|friday|saturday".split("|");
 
+/** Every word a cause may hold, so that no second stop can hide in one. */
+const CAUSE_WORDS =
+  "(?:(?:an?|the|une?|la|le|un|una|el|planned|scheduled|emergency|routine|ongoing|unplanned|urgent|heavy|severe|extreme|freezing) |l')*";
+const LOCAL_CAUSES =
+  "(?:(?:(?:track|rail|signal|switch|mechanical|equipment|technical|bridge|tunnel|station) )?(?:maintenance|construction|work|repairs?|upgrades?|inspections?|failure|problems?|issues?|fault)|police (?:activity|investigation)|medical emergency|derailment|panne(?: (?:de signalisation|d'equipement|mecanique))?|travaux(?: d'entretien)?|entretien|mantenimiento|reparaciones|averia)";
+/** Causes that may stop every mode, so beside them no other mode is known to run. */
+const WIDE_CAUSES =
+  "(?:strike|labou?r (?:action|dispute)|(?:snow|ice|wind|winter|tropical)? ?storms?|snow|snowfall|ice|rain|wind|winds|flooding|fog|cold|heat|hurricane|weather(?: conditions)?|power (?:outage|failure)|staff(?:ing)? shortage|holiday|greve|tempete|neige|verglas|inondation|mauvais temps|conditions meteorologiques|jour ferie|tormenta|nieve|mal tiempo|dia feriado)";
+
 /** Built on first use, as module evaluation must stay cheap. */
 function compile() {
   // Longer nouns go first, so "metro leger" is no metro.
@@ -47,17 +53,17 @@ function compile() {
     "(?: (?:now|currently|temporarily|completely|entirely|fully|all|both|still|also|actuellement|presentement|temporairement|completement|entierement))*";
   const date = String.raw`(?:(?:${WEEKDAY},? )?${MONTH}\.? \d{1,2}(?:st|nd|rd|th)?(?:,? \d{4})?|${WEEKDAY}|(?:christmas|new year's) (?:eve|day))`;
   const when = String.raw`(?:today|tonight|now|tomorrow|all day|for the day|for the (?:rest|remainder) of (?:the day|today)|until further notice|(?:(?:on|from|starting|beginning|effective|until|through|to|and|-|&) )*${date})`;
-  // A cause with an end at each side is a stretch of line.
-  const cause = String.raw`(?:due to|because of) (?!.*\b(?:between|entre|only)\b)[^:;]{1,80}`;
-  const lead = String.raw`(?:(?:please note(?: that)?|attention|alert|notice|update|important)[:,!]? )?(?:${when},? )?`;
+  const cause = `(?:due to|because of) ${CAUSE_WORDS}(?:${LOCAL_CAUSES}|${WIDE_CAUSES})`;
+  const opening = "(?:(?:please note(?: that)?|attention|alert|notice|update|important)[:,!]? )?";
+  const lead = String.raw`${opening}(?:${when},? )?`;
   const nouns = `${noun}(?:(?:,|,? (?:and|&)) (?:(?:the|all|our|el|la|los|las) )*${noun})*`;
   const tail = `(?:,? (?:as well|too|also))?:?(?:,? (?:${when}|temporarily))*(?:,? ${cause})?(?:,? ${when})*$`;
   const frenchMonth = FRENCH_MONTHS.join("|");
   const frenchDay = FRENCH_DAYS.join("|");
   return {
     nouns,
-    lead,
-    when,
+    opening,
+    date,
     noun: new RegExp(String.raw`\b(?:${noun})\b`, "gu"),
     closed: (own: string) =>
       new RegExp(
@@ -127,38 +133,50 @@ function compile() {
 }
 let compiled: ReturnType<typeof compile> | undefined;
 
-/** Whole sentences that lose no service. Anything they don't cover may lose some. */
-function compileHarmless({ nouns, lead, when }: ReturnType<typeof compile>) {
-  const label =
-    "(?:service|riders?|customers?|passengers?|travel|holidays?|important|special|planned|christmas|new year's|eve|day|schedules?|hours|alerts?|notices?|advisory|updates?|information|info|announcement|reminder|changes?|disruption|interruption|avis|alerte|aviso|horaires?|clients?|clientele|usagers|voyageurs|fetes|modification|perturbation|for|the|and|of|de|du|des|aux?|la|le|les|a|20\\d{2}|[:&,-])";
-  const things = String.raw`(?:(?:all|the|our|other|regular|replacement|shuttle|connecting|local|les|tous|toutes|autres|nos|des|el|los|las) |l')*(?:(?:${nouns}|shuttles?|navettes?)(?: (?:services?|routes|lines|shuttles?|de remplacement|de reemplazo))?|(?:other|regular) (?:services|routes|lines)|autres (?:services|lignes))`;
+/**
+ * Whole sentences that lose no service. Each is made of listed words alone: a wildcard could hold
+ * the stop of another mode.
+ */
+function compileHarmless({ nouns, opening, date }: ReturnType<typeof compile>) {
+  const label = `(?:service|riders?|customers?|passengers?|travel|transit|holidays?|important|special|christmas|new year's|eve|day|schedules?|hours|alerts?|notices?|advisory|updates?|information|info|announcement|reminder|avis|alerte|aviso|horaires?|clients?|clientele|usagers|voyageurs|fetes|for|the|of|de|du|des|aux?|la|le|les|${date}|20\\d{2}|[:&,-])`;
+  const things = String.raw`(?:(?:all|the|our|regular|replacement|shuttle|les|tous|toutes|nos|des|el|los|las) |l')*(?:(?<modes>${nouns})(?: (?:services?|routes|lines|shuttles?|de remplacement|de reemplazo))?|(?:shuttles?|navettes?)(?: (?:services?|buses))?|(?:all )?other (?:services|routes|lines)|(?:toutes les |tous les |les )?autres (?:services|lignes))`;
   const normally =
-    "(?:normally|as (?:normal|usual|scheduled|planned)|on (?:time|schedule)|(?:on|con) (?:an? |the |its |their )?(?:(?:regular|normal|usual|holiday|weekend|weekday|saturday|sunday|modified|reduced) )+(?:service|schedules?)|instead|normalement|comme (?:d'habitude|prevu)|selon l'horaire (?:habituel|regulier|normal|prevu|du (?:samedi|dimanche)|des fetes))";
-  // Its own places may follow, as buses in place of a mode run between them.
-  const places = String.raw`(?: (?:between|from|entre) (?!.*\b(?:only|until|seulement|solo)\b)[^:;,]{1,80})?`;
-  const days = String.raw`(?<when>(?:,? (?:${when}|aujourd'hui|ce soir|toute la journee|demain|manana))*)`;
+    "(?:normally|as (?:normal|usual|scheduled|planned)|on (?:time|schedule)|(?:on|con) (?:an? |the |its |their )?(?:(?:regular|normal|usual|weekend|weekday|saturday|sunday) )+(?:service|schedules?)|instead|normalement|comme (?:d'habitude|prevu)|selon l'horaire (?:habituel|regulier|normal|prevu|du (?:samedi|dimanche)))";
+  // Service said to run on a named day, or "other" buses, may leave some not running now.
+  const now =
+    "(?:,? (?:today|now|all day|for the day|until further notice|aujourd'hui|toute la journee))*";
   const runs =
-    "(?:(?:(?:is|are|will be|remains?|will remain) )?(?:still )?(?:running|operating|open|available|provided|in service|in operation|unaffected|not affected)|(?:will |continues? to |will continue to )?(?:still )?(?:run|runs|operate|operates)|(?:est|sont|sera|seront|restent?) (?:en service|en fonction|en place|ouverte?s?|offerte?s?|disponibles?)|circulent|circuleront|fonctionnent|fonctionneront|roulent)";
-  const site = String.raw`(?:https?:\/\/)?[^\s,;:]+\.[^\s,;:]+|(?:our|the|notre|nuestr[oa]) (?:website|web site|app|site(?: web)?|sitio web)|\+?[\d(][\d ().-]{5,}`;
+    "(?:(?:(?:is|are|will be|remains?|will remain) )?(?:still )?(?:running|operating|available|provided|in service|in operation|unaffected|not affected)|(?:will |continues? to |will continue to )?(?:still )?(?:run|runs|operate|operates)|(?:est|sont|sera|seront|restent?) (?:en service|en fonction|offerte?s?|disponibles?)|circulent|circuleront|fonctionnent|fonctionneront|roulent)";
+  const site = String.raw`(?:https?:\/\/)?(?:[a-z\d-]+\.)+[a-z]{2,}(?:\/[\w./?=&%#-]*)?|(?:our|the|notre|nuestr[oa]) (?:website|web site|app|site(?: web)?|sitio web)|\+?[\d(][\d ().-]{5,}`;
+  const more =
+    "(?:(?:more|further|additional|plus (?:de |d')|mas) ?)*(?:information|info|informations|details|updates|renseignements|informacion|detalles)";
+  const time = String.raw`(?: (?:at|by|a) \d{1,2}(?::\d{2}|h(?:\d{2})?)?(?: ?[ap]\.?m\.?)?)?`;
+  const back = `(?:,? (?:tomorrow|demain|manana|(?:on |le )?${date}))?`;
   return {
     label: new RegExp(`^(?:${label} ?)+$`, "u"),
     modeLabel: new RegExp(
-      `^(?:${label} )*(?<modes>${nouns})(?: (?:services?|lines?|system))?(?: ?[:-])? (?:closures?|closed|shutdown|suspension|alert|update|disruption|ferme)$|^fermeture (?:du |de la |de l'|des )(?<french>${nouns})$`,
+      `^(?:${label} )*(?<modes>${nouns})(?: (?:services?|lines?|system))?(?: ?[:-])? (?:closures?|closed|shutdown|suspension|alert|update|ferme)$|^fermeture (?:du |de la |de l'|des )(?<french>${nouns})$`,
       "u",
     ),
-    running: new RegExp(`^${lead}${things} ${runs}(?: ${normally})?${places}${days}$`, "u"),
+    running: new RegExp(
+      `^${opening}(?:(?:today|aujourd'hui|hoy),? )?${things} ${runs}(?: ${normally})?${now}$`,
+      "u",
+    ),
     replaced: new RegExp(
-      `^${lead}(?:(?:the|replacement|shuttle|connecting) )*buses (?:are |will be |will )?(?:replac(?:e|ing)|run(?:ning)? in place of) (?:the )?(?<modes>${nouns})(?: services?)?${places}${days}$`,
+      `^(?:(?:the|replacement|shuttle) )*buses (?:are |will be |will )?(?:replac(?:e|ing)|run(?:ning)? in place of) (?:the )?(?<modes>${nouns})(?: services?)?${now}$`,
       "u",
     ),
     returns: new RegExp(
-      `^(?:(?:the|regular|normal|full|el|la|le) )*(?<modes>${nouns})(?: services?)? (?:(?:will|is expected to) )?(?:resumes?|reopens?|reabrira|rouvrira|reprendra)(?: (?:regular|normal) (?:service|operations?))?(?:,? (?:at|by|a) \\d{1,2}(?::\\d{2}|h(?:\\d{2})?)?(?: ?[ap]\\.?m\\.?)?)?${days}(?: (?:at|by|a) \\d{1,2}(?::\\d{2}|h(?:\\d{2})?)?(?: ?[ap]\\.?m\\.?)?)?$`,
+      `^(?:(?:the|regular|normal|full|el|la|le) )*(?<modes>${nouns})(?: services?)? (?:(?:will|is expected to) )?(?:resumes?|reopens?|reabrira|rouvrira|reprendra)${time}${back}${time}$`,
       "u",
     ),
-    cause:
-      /^(?:this|it|the closure) (?:is|will be) (?:due to|because of|for) (?:(?:the|an?|planned|scheduled|emergency|routine|track|signal|power|mechanical|holiday|christmas|new year's) )*(?:holiday|day|maintenance|construction|work|repairs?|weather|failure|problems?|issues?|outage)$/u,
+    cause: new RegExp(
+      `^(?:this|the closure) is (?:due to|because of|for) ${CAUSE_WORDS}${LOCAL_CAUSES}$`,
+      "u",
+    ),
+    wideCause: new RegExp(String.raw`\b(?:due to|because of) ${CAUSE_WORDS}${WIDE_CAUSES}\b`, "u"),
     information: new RegExp(
-      `^(?:(?:for|pour|para) (?:(?:more|further|additional|plus (?:de |d')|mas) ?)*(?:information|info|informations|details|updates|renseignements|informacion|detalles),? )?(?:please |veuillez )?(?:visit|see|call|check|contact|go to|visitez|consultez|consulter|appelez|visite|consulte|llame al?)(?: (?:${site}))?(?: (?:for|pour|para) (?:(?:more|further|additional|plus (?:de |d')|mas) ?)*(?:information|info|informations|details|updates|renseignements|informacion|detalles))?$`,
+      `^(?:(?:for|pour|para) ${more},? )?(?:please |veuillez )?(?:visit|see|call|check|contact|go to|visitez|consultez|consulter|appelez|visite|consulte|llame al?)(?: (?:${site}))?(?: (?:for|pour|para) ${more})?$|^\\+?[\\d(][\\d ().-]{5,}$`,
       "u",
     ),
     courtesy:
@@ -224,6 +242,9 @@ function closureIn(line: string, agency: Agency) {
   return found && { text, found };
 }
 
+/** Closed beside something else, which the sentence doesn't name. */
+const ADDS_TO_ANOTHER = /\b(?:as well|too|also)\b/u;
+
 const linesOf = (alert: GenericAlert) =>
   [alert.title, ...sentencesOf(alert.description ?? "")].map(lineOf);
 
@@ -242,10 +263,11 @@ export function closesModesOnOtherDays(
   compiled ??= compile();
   const today = localDate(now, timeZone);
   const posted = localDate(alert.startsAt || alert.updatedAt, timeZone);
-  const publication = publicationOf(alert, timeZone);
   const [title, ...lines] = linesOf(alert);
-  const stated = (!title || isHolidayLabel(alert.title) ? lines : [title, ...lines]).filter(
-    (line) => readSentence(line, publication) !== "harmless",
+  harmless ??= compileHarmless(compiled);
+  const { label, courtesy, information } = harmless;
+  const stated = (!title || label.test(title) ? lines : [title, ...lines]).filter(
+    (line) => !courtesy.test(line) && !information.test(line),
   );
   return (
     stated.length > 0 &&
@@ -253,6 +275,7 @@ export function closesModesOnOtherDays(
       const text = closureIn(line, agency)?.text;
       return (
         text !== undefined &&
+        !ADDS_TO_ANOTHER.test(text) &&
         !mayBeInForce(text) &&
         compiled!.dated.test(text) &&
         coversToday(text, today, posted) === false
@@ -316,12 +339,30 @@ export function closedModes(
   return ran.filter((mode) => closed.has(mode));
 }
 
+/** Whether a text only closes modes on dates that don't include today. */
+export function closesOnOtherDay(
+  text: string,
+  alert: GenericAlert,
+  timeZone: string,
+  agency: Agency,
+  now: number,
+): boolean {
+  compiled ??= compile();
+  const closure = closureIn(lineOf(text), agency);
+  if (!closure) return false;
+  const posted = localDate(alert.startsAt || alert.updatedAt, timeZone);
+  return coversToday(closure.text, localDate(now, timeZone), posted) === false;
+}
+
 /**
  * True when every sentence beside the closure of some modes is known to lose nothing more, in each
  * copy and language of the notice. Riders of the other modes are told of anything unread.
  */
 export function closesOnlyModes(
-  alert: GenericAlert & { readonly sourceCopies?: readonly GenericAlert[] },
+  alert: GenericAlert & {
+    readonly sourceCopies?: readonly GenericAlert[];
+    readonly mergedWording?: readonly { readonly title: string; readonly description?: string }[];
+  },
   closed: readonly RunMode[],
   timeZone: string,
   agency: Agency,
@@ -330,45 +371,49 @@ export function closesOnlyModes(
   compiled ??= compile();
   harmless ??= compileHarmless(compiled);
   const { noun } = compiled;
-  const { label, modeLabel, running, replaced, returns, cause, information, courtesy } = harmless;
-  const today = localDate(now, timeZone);
-  const posted = localDate(alert.startsAt || alert.updatedAt, timeZone);
-  const publication = publicationOf(alert, timeZone);
+  const { label, modeLabel, running, replaced, returns, cause, wideCause, information, courtesy } =
+    harmless;
   const ran = runModes(agency.modes);
-  const onlyNames = (words = "") =>
-    [...words.matchAll(noun)].every(([word]) => {
-      const modes = modesNamed(word, ran, agency);
-      return modes.length > 0 && modes.every((mode) => closed.includes(mode));
-    });
-  const isHarmless = (text: string) => {
+  const modesIn = (words = "") =>
+    [...words.matchAll(noun)].map(([word]) => modesNamed(word, ran, agency));
+  const onlyNames = (words?: string) =>
+    modesIn(words).every(
+      (modes) => modes.length > 0 && modes.every((mode) => closed.includes(mode)),
+    );
+  const isHarmless = (text: string, index: number, all: readonly string[]) => {
     const line = lineOf(text);
-    if (!line || isHolidayLabel(text) || readSentence(text, publication) === "harmless")
-      return true;
+    if (!line) return true;
     const closure = closureIn(line, agency);
-    if (closure)
-      return onlyNames(closure.found.modes) || coversToday(closure.text, today, posted) === false;
+    if (closure) {
+      if (wideCause.test(closure.text)) return false;
+      const isFirst = !all.slice(0, index).some((before) => closureIn(lineOf(before), agency));
+      if (isFirst && ADDS_TO_ANOTHER.test(closure.text)) return false;
+      return onlyNames(closure.found.modes) || closesOnOtherDay(text, alert, timeZone, agency, now);
+    }
     if ([label, cause, information, courtesy].some((pattern) => pattern.test(line))) return true;
     const named = modeLabel.exec(line)?.groups;
     if (named) return onlyNames(named.modes ?? named.french);
-    const back = returns.exec(line)?.groups;
-    if (back) return onlyNames(back.modes);
-    const runs = (running.exec(line) ?? replaced.exec(line))?.groups;
-    // Service that runs on another day may not run today.
+    const ofClosed = (returns.exec(line) ?? replaced.exec(line))?.groups;
+    if (ofClosed) return onlyNames(ofClosed.modes);
+    const runs = running.exec(line)?.groups;
+    // A closed mode said to run contradicts the notice.
     return (
       runs !== undefined &&
-      onlyNames(runs.modes) &&
-      !/\b(?:demain|manana)\b/u.test(runs.when!) &&
-      coversToday(runs.when!, today, posted) !== false
+      !modesIn(runs.modes)
+        .flat()
+        .some((mode) => closed.includes(mode))
     );
   };
-  const texts = [alert, ...(alert.sourceCopies ?? [])].flatMap(
-    ({ title, description = "", sourceTranslations = [] }) => [
-      title,
-      ...sentencesOf(description),
-      ...sourceTranslations.flatMap(({ text }) => sentencesOf(text)),
-    ],
+  const wordings: readonly Partial<GenericAlert>[] = [
+    alert,
+    ...(alert.sourceCopies ?? []),
+    ...(alert.mergedWording ?? []),
+  ];
+  return wordings.every(
+    ({ title = "", description = "", sourceTranslations = [] }) =>
+      [title, ...sentencesOf(description)].every(isHarmless) &&
+      sourceTranslations.every(({ text }) => sentencesOf(text).every(isHarmless)),
   );
-  return [...new Set(texts)].every(isHarmless);
 }
 
 const sentenceBefore = (alert: GenericAlert, index: number) =>
