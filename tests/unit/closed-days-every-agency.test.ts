@@ -64,3 +64,43 @@ it("stops every agency's network on a closed day that was read, and on no other 
 
   expect(wrong).toEqual([]);
 }, 120_000);
+
+/** The agencies whose network an undated notice stops, for each effect a feed gives beside it. */
+const stoppedBy = (notice: string) =>
+  ["UNKNOWN_EFFECT", "OTHER_EFFECT"].flatMap((effect) =>
+    allProviders().flatMap(({ manifest }) => {
+      const now = Date.parse("2026-12-15T18:00:00Z");
+      const { alerts } = interpretSnapshot(
+        {
+          header: { version: "2.0", timestamp: now },
+          tripUpdates: [],
+          vehiclePositions: [],
+          alerts: [
+            { id: "n", title: "Notice", description: notice, effect, startsAt: 0, updatedAt: now },
+          ],
+        },
+        { agencyId: manifest.id, now, timeZone: manifest.timezone, manifest },
+      );
+      return alerts.some(({ id, severity }) => id === "n" && severity === "severe")
+        ? [`${manifest.id} ${effect}`]
+        : [];
+    }),
+  );
+
+it("stops no agency's service when only an office, a lobby or customer service is closed", () => {
+  const closings = [
+    "Our lobby is closed today. Buses are running normally.",
+    "Customer service is closed today.",
+    "The administrative office will be closed on December 15, 2026.",
+  ];
+  expect(closings.flatMap(stoppedBy)).toEqual([]);
+}, 120_000);
+
+it("still stops the service that a notice says is lost beside its closed lobby", () => {
+  expect(stoppedBy("Our lobby is closed today. No buses will operate.")).toEqual(
+    stoppedBy("No buses will operate."),
+  );
+  const joined = stoppedBy("Our lobby and all routes are closed today.");
+  expect(joined).toContain("rtd-denver UNKNOWN_EFFECT");
+  expect(joined).toContain("samtrans UNKNOWN_EFFECT");
+}, 120_000);
