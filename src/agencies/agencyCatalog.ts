@@ -2,6 +2,14 @@ import abqRideManifestRaw from "./us/nm/abq-ride/manifest.json";
 import abqRideSchematicRaw from "./us/nm/abq-ride/schematic.json";
 import miamiDadeTransitManifestRaw from "./us/fl/miami-dade-transit/manifest.json";
 import miamiDadeTransitSchematicRaw from "./us/fl/miami-dade-transit/schematic.json";
+import mtaMarylandCommuterBusManifestRaw from "./us/md/mta-maryland-commuter-bus/manifest.json";
+import mtaMarylandCommuterBusSchematicRaw from "./us/md/mta-maryland-commuter-bus/schematic.json";
+import mtaMarylandMetroManifestRaw from "./us/md/mta-maryland-metro/manifest.json";
+import mtaMarylandMetroSchematicRaw from "./us/md/mta-maryland-metro/schematic.json";
+import mtaMarylandLightRailManifestRaw from "./us/md/mta-maryland-light-rail/manifest.json";
+import mtaMarylandLightRailSchematicRaw from "./us/md/mta-maryland-light-rail/schematic.json";
+import mtaMarylandManifestRaw from "./us/md/mta-maryland/manifest.json";
+import mtaMarylandSchematicRaw from "./us/md/mta-maryland/schematic.json";
 import dartFirstStateManifestRaw from "./us/de/dart-first-state/manifest.json";
 import dartFirstStateSchematicRaw from "./us/de/dart-first-state/schematic.json";
 import mckinneyAvenueStreetcarManifestRaw from "./us/tx/mckinney-avenue-streetcar/manifest.json";
@@ -1757,4 +1765,8 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(abqRideManifestRaw, abqRideSchematicRaw),
   lazyDefinition(miamiDadeTransitManifestRaw, miamiDadeTransitSchematicRaw),
   lazyDefinition(chemungCountyCtranManifestRaw, chemungCountyCtranSchematicRaw),
+  lazyDefinition(mtaMarylandManifestRaw, mtaMarylandSchematicRaw),
+  lazyDefinition(mtaMarylandLightRailManifestRaw, mtaMarylandLightRailSchematicRaw),
+  lazyDefinition(mtaMarylandMetroManifestRaw, mtaMarylandMetroSchematicRaw),
+  lazyDefinition(mtaMarylandCommuterBusManifestRaw, mtaMarylandCommuterBusSchematicRaw),
 ];

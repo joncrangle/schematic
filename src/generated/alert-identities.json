@@ -3533,6 +3533,78 @@
       },
       "tripBuckets": 1
     },
+    "mta-maryland": {
+      "sourceHash": "f9ad1ff362b7ff70d2f55719efd4bced960819427bc78c4db21c94f4165bd770",
+      "generation": "26c05b3136e1dbc5646fd74d810220e2459df069a841b8ffca080c5ce25554d5",
+      "scope": {
+        "hash": "a62c76269a16bacfa85ea5683f6e22e8ca35942c8e40086fdddb4644bc0bd15b",
+        "bytes": 65510
+      },
+      "trips": {
+        "0": {
+          "hash": "d8c5c033680d05902146f649174f0986aac1ae73bbc8f5d7918dbfcc2c874c49",
+          "bytes": 36714
+        },
+        "1": {
+          "hash": "a5021abe03a93b7cc8ae00ce5fb064a2e69b31543c649d829dd1c883f0c21c4b",
+          "bytes": 36812
+        },
+        "2": {
+          "hash": "56e33c52068e42ef7232806b128a32187ec9a2a7ee5933fef44ace59d7e9e765",
+          "bytes": 36842
+        },
+        "3": {
+          "hash": "ed3a4b9506df1d0027b722f2e57c19db3af8383769e02510e2be94bcd41e4a36",
+          "bytes": 36778
+        }
+      },
+      "tripBuckets": 4
+    },
+    "mta-maryland-commuter-bus": {
+      "sourceHash": "b1aa5a7285ad46c84ae2b49386055b7339894b6438c5cc178c4f9dbd305c96d5",
+      "generation": "8acd3f3baf7f2979268c6e6f11a7ac3f6471a5586b85b048042c45fadb662b04",
+      "scope": {
+        "hash": "dfe50aa1af53206b287c770f3a4c56a0162c462ac5bc1a672ab5647ec30f2248",
+        "bytes": 9281
+      },
+      "trips": {
+        "0": {
+          "hash": "274d57d5c0a17957dab598587b19a8949ebffb0078de27058736e7f1f7a58338",
+          "bytes": 7215
+        }
+      },
+      "tripBuckets": 1
+    },
+    "mta-maryland-light-rail": {
+      "sourceHash": "d78c26c2425a2d6c6891ff795cbf04163f1e67b031dbab026bf1d317f2a6e1b9",
+      "generation": "d3a31438ce2de2abaff62364d0076921670f18137e535d2aac8c8f88730fd1a8",
+      "scope": {
+        "hash": "43e0938a0225e4b35f1cd85dd4b4ca093bff5351a13a1b049532b91a85f95a98",
+        "bytes": 1187
+      },
+      "trips": {
+        "0": {
+          "hash": "ba33690c450835182b4676fa37f79f879501c7efbd16a760364019317e2c5ab6",
+          "bytes": 7091
+        }
+      },
+      "tripBuckets": 1
+    },
+    "mta-maryland-metro": {
+      "sourceHash": "638b0cc770c9b849ed4b52b6fa183d3625001dd79e81efd564b13f7ecbedb17d",
+      "generation": "0bee68374153b98e1c86f2cd1d1d4c8bd41b5aaf6601ac356de3a112353c0dc6",
+      "scope": {
+        "hash": "c64153f46d86e8fd80d211ff733e655304cd024f56bc09e2f274535c3447ad34",
+        "bytes": 536
+      },
+      "trips": {
+        "0": {
+          "hash": "2887bb57be518bdf59aa5211048a395a52630106ff96f5a8e9a5ad35c7c02a1d",
+          "bytes": 5466
+        }
+      },
+      "tripBuckets": 1
+    },
     "murfreesboro-transit": {
       "sourceHash": "e433bfaf174422e84c6dc616b3be519f0baaeeb35ccf57353c3a26d4961200d1",
       "generation": "e1871404f08dddae0abe65091cc28ad87d06173a2dda05a845b98a317dba7d27",

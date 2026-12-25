@@ -1874,6 +1874,14 @@
         "stationId": "medical-center"
       },
       {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "ROCKVILLE PIKE & SOUTH WOOD RD fs nb",
+        "feedStopIds": [
+          "13592",
+          "13593"
+        ]
+      },
+      {
         "agencyId": "wmata-bus",
         "stationName": "Rockville Pk+South Dr",
         "feedStopIds": [
@@ -2012,6 +2020,14 @@
         "agencyId": "wmata-rail",
         "stationName": "L'Enfant Plaza",
         "stationId": "lenfant-plaza"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "7TH ST & D E STS SW MID nb",
+        "feedStopIds": [
+          "11622",
+          "13655"
+        ]
       },
       {
         "agencyId": "vre",
@@ -2282,6 +2298,14 @@
         "agencyId": "wmata-rail",
         "stationName": "Federal Triangle",
         "stationId": "federal-triangle"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "PENNSYLVANIA AVE & 12TH ST NW wb",
+        "feedStopIds": [
+          "11580",
+          "11759"
+        ]
       }
     ],
     "badgeOffsets": {
