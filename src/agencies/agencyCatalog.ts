@@ -1129,6 +1129,8 @@ import linkTransitBurlingtonManifestRaw from "./us/nc/link-transit-burlington/ma
 import linkTransitBurlingtonSchematicRaw from "./us/nc/link-transit-burlington/schematic.json";
 import theWaveMobileManifestRaw from "./us/al/the-wave-mobile/manifest.json";
 import theWaveMobileSchematicRaw from "./us/al/the-wave-mobile/schematic.json";
+import franklinTransitManifestRaw from "./us/tn/franklin-transit/manifest.json";
+import franklinTransitSchematicRaw from "./us/tn/franklin-transit/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1727,4 +1729,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(interurbanTrolleyManifestRaw, interurbanTrolleySchematicRaw),
   lazyDefinition(riversideTransitManifestRaw, riversideTransitSchematicRaw),
   lazyDefinition(dartFirstStateManifestRaw, dartFirstStateSchematicRaw),
+  lazyDefinition(franklinTransitManifestRaw, franklinTransitSchematicRaw),
 ];
