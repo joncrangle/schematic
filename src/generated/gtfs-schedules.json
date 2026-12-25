@@ -3678,15 +3678,15 @@
       }
     },
     "ny-waterway": {
-      "sourceHash": "158009ec7587894a6ac1525bd0f1a11efdb11fdbc07fba8bf9454cb8768aaf95",
+      "sourceHash": "09ac0ded45978cc143c84788068c1698085c18911243fc5e329a0b619c62b340",
       "serviceDates": {
-        "from": "20261221",
+        "from": "20261217",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "1c9f516279e2f38138baec18af0e31930c1221fb4e15213233809713958a1edf",
-          "bytes": 105236
+          "hash": "3eea69f84958e5ae8ccf37c74239c3995d4b9a7ba1d7d83d9b97fe4e2092cfd6",
+          "bytes": 82905
         }
       ],
       "routes": {
@@ -5105,15 +5105,15 @@
       }
     },
     "roseville-transit": {
-      "sourceHash": "485ed17222881fb104f73b463b004ed4bd4be1939148c505a98fb5994402dee5",
+      "sourceHash": "6b00aa3a811f86ef531a68aa80ea082f862a7cec66730ee24a107734474f6ac2",
       "serviceDates": {
         "from": "20250620",
         "to": "20271130"
       },
       "packs": [
         {
-          "hash": "d1a4beef74f568e15a5d0e69d4c992d15ebc9217e3471157f2f1c44ca797a77f",
-          "bytes": 29586
+          "hash": "c264cb84aaf8eaa56a2314fb582897d85f34c04738563a9fb6d1aa98a5ee660d",
+          "bytes": 29024
         }
       ],
       "routes": {
@@ -5181,9 +5181,6 @@
           0
         ],
         "Commuter PM 9": [
-          0
-        ],
-        "Game Day Express": [
           0
         ],
         "Local Route A": [
@@ -6524,15 +6521,15 @@
       }
     },
     "santa-clarita-transit": {
-      "sourceHash": "e68144f120445b0b2883d63dbcab9dcdbe0463ebabd83c67571da1c55be8c0b4",
+      "sourceHash": "91737155b96470bfd71396c0b3670cd928cfde6e513921b257b43b4ae0cf9cab",
       "serviceDates": {
         "from": "20261201",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "6074f27a9c3c1375390e4487588a34743bee57b19bfc0812dc61410a53db2700",
-          "bytes": 139220
+          "hash": "8a2766c37c0958304f207dcae3a2e8856fe5eb177baf02d48123b17efc043840",
+          "bytes": 138815
         }
       ],
       "routes": {
@@ -6656,15 +6653,15 @@
       }
     },
     "santa-maria-regional-transit": {
-      "sourceHash": "94a4795d128111a9178137ebd36ad537bbc5c1800541119f29a23abeb2774a49",
+      "sourceHash": "f606d5dac12a857f53425262e906bccbc7d3c663623cadddc10a0c1f28cbec50",
       "serviceDates": {
         "from": "20240527",
         "to": "20280104"
       },
       "packs": [
         {
-          "hash": "7991730e433176151e55c6f68c14b49f43057937a382393ffd46d298ab728760",
-          "bytes": 91680
+          "hash": "f5424e3fa8b7d973d0b049348ca00e00bb37265b65f20998e90caca0f18ec8cf",
+          "bytes": 91524
         }
       ],
       "routes": {
@@ -6865,15 +6862,15 @@
       }
     },
     "slo-transit": {
-      "sourceHash": "7dda20567629562cd0d6aa0816b2a6ba4205dd6a71c34591721bd7ccc1e7371c",
+      "sourceHash": "4b78e9fb8daa62f8380153783e073bdd3fdf519c138ece0c9957e5f55c0452d8",
       "serviceDates": {
-        "from": "20261221",
+        "from": "20261224",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "846369532b1a9f92f9062ef9d00ba26a63dc24f3463463f9888ca98ac0232ac7",
-          "bytes": 27415
+          "hash": "7da0a4aa54d4d1d443b5525f4724faee2631f090b630f6dd40795594b74930e8",
+          "bytes": 16850
         }
       ],
       "routes": {
@@ -6907,15 +6904,15 @@
       }
     },
     "soltrans": {
-      "sourceHash": "d6101bcd90ec665d8071c86f9df8de180b459362daa3ed86c5e4eb9a90dc6194",
+      "sourceHash": "fc128528b2378306f712a740a8504275aec859dabb566861a41c4a0222aebf99",
       "serviceDates": {
-        "from": "20261222",
+        "from": "20260901",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "2fd5f73950394906eeedfd48b8a092e4abda39c66829d2273fe4d837643006d9",
-          "bytes": 49784
+          "hash": "f082210b3f850692c0bad1adfde0ecbc30c2498f7b47b2d7658db3397a36a0ff",
+          "bytes": 42669
         }
       ],
       "routes": {

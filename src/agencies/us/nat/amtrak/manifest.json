@@ -8341,6 +8341,14 @@
               "routeId": "75",
               "directionId": 1
             },
+            "1058": {
+              "routeId": "42946",
+              "directionId": 0
+            },
+            "1059": {
+              "routeId": "42946",
+              "directionId": 1
+            },
             "1105": {
               "routeId": "39626",
               "directionId": 0

@@ -79,7 +79,26 @@
       "language": "en",
       "emptyIsStale": true,
       "coverage": "partial",
-      "pollIntervalSeconds": 120
+      "pollIntervalSeconds": 120,
+      "runtimes": ["self-hosted"]
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://alerts.example.com/fresno-area-express.pb",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120,
+      "runtimes": ["cloudflare"],
+      "disabledReason": "Requires the alert-feed daemon and FEED_ALERT_PROXY_BASE_URL/FEED_ALERT_PROXY_TOKEN secrets (see docs/deployment/deployment-guide.html#proxy)",
+      "baseUrlSecretName": "FEED_ALERT_PROXY_BASE_URL",
+      "requiredForCompleteness": true,
+      "auth": {
+        "type": "header",
+        "headerName": "x-feed-token",
+        "secretName": "FEED_ALERT_PROXY_TOKEN"
+      }
     }
   ],
   "alertInterpretation": {

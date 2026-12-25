@@ -537,13 +537,7 @@
       "lon": -121.284153106096,
       "lines": ["A", "B", "D", "L"],
       "platformIds": ["53050", "53052"],
-      "departureRouteIds": [
-        "Game Day Express",
-        "Local Route A",
-        "Local Route B",
-        "Local Route D",
-        "Local Route L"
-      ]
+      "departureRouteIds": ["Local Route A", "Local Route B", "Local Route D", "Local Route L"]
     },
     {
       "id": "douglas-at-eureka",
