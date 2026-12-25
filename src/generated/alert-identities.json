@@ -3658,6 +3658,14 @@
       },
       "tripBuckets": 1
     },
+    "paducah-transit": {
+      "sourceHash": "d92dab6e89480897f126d961b1bb2bd9e8552b6d5ca572ca1bb35db7f45f3278",
+      "generation": "34bea0f05ba50eca6f18c86311b59b0875fd9c0b1d0ccd3046be7b8784511dcf",
+      "scope": {
+        "hash": "5a62bdbfc84c12692b85a513eea2c0a710dd8b98d8bdf40f642908a76d1fbc71",
+        "bytes": 2532
+      }
+    },
     "palm-tran": {
       "sourceHash": "54e08a81bf98cffdc1d3bfa12812f5d2affe26cbe4c4937b039c4bbb35da9d1f",
       "generation": "4caf0a664a574705e9b87bd8b9b5f2739c4922e8d5c47419899d92473abf6fd5",
