@@ -91,7 +91,7 @@ interface CachedConditionalEntry {
   readonly failedAt?: number;
   /** The page has since loaded without decoding, so this value may be gone from it. */
   readonly superseded?: true;
-  /** Identity of the body this was decoded from; absent when a lookup it needed had failed. */
+  /** Which body, or in which minute a page, was decoded; absent when a needed lookup failed. */
   readonly body?: string;
   /** The page this was decoded from, to decode again when the server says it is unchanged. */
   readonly page?: string;
@@ -141,6 +141,11 @@ async function bodyIdentity(body: Uint8Array, now: number): Promise<string | und
 /** The part of a body's identity that says when its value may still be reused. */
 function identityPeriod(now: number): string {
   return `${buildGeneration}:${Math.floor(now / 900_000)}:`;
+}
+
+/** How long an unchanged page keeps its value, as decoding it on every poll costs too much. */
+function pageMinute(now: number): string {
+  return `${buildGeneration}:${Math.floor(now / 60_000)}`;
 }
 
 /** A page's text, unless it is too large or would not turn back into the same bytes. */
@@ -281,8 +286,8 @@ export interface DecodedFeedRequest<T, E> {
   readonly alwaysFetch?: boolean | undefined;
   /**
    * The body is GTFS-realtime protobuf whose decoder takes no other time than the header's, so a
-   * repeated body reuses its value. Every other body is decoded again on each read, even when the
-   * server says it is unchanged, because its parser may read the clock.
+   * repeated body reuses its value. Any other parser may read the clock, so a page the server says
+   * is unchanged is decoded again each minute, and a page sent in full every time.
    */
   readonly isClockFree?: boolean | undefined;
   /** Rejects incompatible cached values before conditional reuse. */
@@ -698,14 +703,15 @@ export function fetchDecodedFeeds<T, E>(
                   Effect.promise(async () => {
                     if (activeStore === undefined || !mayRevalidate) return { outcome };
                     if (!feed.isClockFree) {
+                      const body = pageMinute(activeStore.now());
                       if (isNotModified(outcome)) {
                         const page = entry?.page;
-                        return page === undefined
-                          ? { outcome }
-                          : { outcome: new TextEncoder().encode(page), page };
+                        return page === undefined || entry?.body === body
+                          ? { outcome, body, page, reused: entry }
+                          : { outcome: new TextEncoder().encode(page), body, page };
                       }
                       const hasValidator = seenValidators?.etag || seenValidators?.lastModified;
-                      return { outcome, page: hasValidator ? pageText(outcome) : undefined };
+                      return { outcome, body, page: hasValidator ? pageText(outcome) : undefined };
                     }
                     if (isNotModified(outcome))
                       return { outcome, body: entry?.body, reused: entry };
@@ -779,7 +785,7 @@ export function fetchDecodedFeeds<T, E>(
                               undefined,
                               reservation,
                               undefined,
-                              { body },
+                              { body, page },
                             ),
                           )
                         : Effect.void,

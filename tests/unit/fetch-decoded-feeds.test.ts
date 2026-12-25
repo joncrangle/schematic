@@ -252,30 +252,37 @@ describe("fetchDecodedFeeds (conditional fetch)", () => {
     };
   }
 
-  it("decodes the page again each time the server says it is unchanged", async () => {
-    const fake = createFakeConditionalCache();
+  it("decodes an unchanged page again once a minute, and a changed one at once", async () => {
+    const { cache } = createFakeConditionalCache();
     const decode = vi.fn((bytes: Uint8Array) =>
       Effect.succeed(decodedValue(new TextDecoder().decode(bytes))),
     );
+    const unchanged = () => new Response(null, { status: 304 });
     const { fetch, sentValidators } = scriptedUpstream([
       new Response("v1", { headers: { ETag: '"e1"' } }),
-      new Response(null, { status: 304 }),
+      unchanged(),
+      unchanged(),
       new Response("v2", { headers: { ETag: '"e2"' } }),
-      new Response(null, { status: 304 }),
+      unchanged(),
     ]);
-    const texts: string[] = [];
-    for (let poll = 1; poll <= 4; poll += 1) {
+    const polls: [string | undefined, number][] = [];
+    for (const now of [0, 59_999, 60_000, 60_001, 120_000]) {
       const { usable } = await Effect.runPromise(
         fetchDecodedFeeds([conditionalTestRequest(decode)], {
           fetch,
-          conditionalStore: { cache: fake.cache, now: () => 1_000 },
+          conditionalStore: { cache, now: () => now },
         }),
       );
-      texts.push(...usable.map(({ text }) => text));
-      expect(decode).toHaveBeenCalledTimes(poll);
+      polls.push([usable[0]?.text, decode.mock.calls.length]);
     }
-    expect(texts).toEqual(["v1", "v1", "v2", "v2"]);
-    expect(sentValidators).toEqual([null, '"e1"', '"e1"', '"e2"']);
+    expect(polls).toEqual([
+      ["v1", 1],
+      ["v1", 1],
+      ["v1", 2],
+      ["v2", 3],
+      ["v2", 4],
+    ]);
+    expect(sentValidators).toEqual([null, '"e1"', '"e1"', '"e1"', '"e2"']);
   });
 
   it.each([
