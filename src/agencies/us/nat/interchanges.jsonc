@@ -8211,6 +8211,25 @@
     ]
   },
   {
+    "id": "dayton-rta-flixbus-us-trotwood",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Dayton Trotwood Bus Station",
+        "feedStopIds": [
+          "e6729401-2805-4f3a-93d4-dabe4fb39196"
+        ]
+      },
+      {
+        "agencyId": "dayton-rta",
+        "stationName": "Salem Av @ Greyhound",
+        "feedStopIds": [
+          "4170"
+        ]
+      }
+    ]
+  },
+  {
     "id": "fairfax-connector-flixbus-us-springfield",
     "endpoints": [
       {

@@ -1,0 +1,294 @@
+{
+  "id": "dayton-rta",
+  "name": "Greater Dayton Regional Transit Authority",
+  "shortName": "Dayton RTA",
+  "serviceArea": "Dayton and Montgomery County, Ohio",
+  "brandColor": "#00539F",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "oh"
+  },
+  "bounds": [
+    {
+      "minLat": 39.6342,
+      "maxLat": 39.7759,
+      "minLon": -84.2993,
+      "maxLon": -84.0939
+    },
+    {
+      "minLat": 39.7659,
+      "maxLat": 39.8844,
+      "minLon": -84.3239,
+      "maxLon": -84.0958
+    },
+    {
+      "minLat": 39.6208,
+      "maxLat": 39.6437,
+      "minLon": -84.24,
+      "maxLon": -84.153
+    },
+    {
+      "minLat": 39.8744,
+      "maxLat": 39.9277,
+      "minLon": -84.2364,
+      "maxLon": -84.1751
+    },
+    {
+      "minLat": 39.5966,
+      "maxLat": 39.6296,
+      "minLon": -84.1663,
+      "maxLon": -84.1508
+    },
+    {
+      "minLat": 39.7661,
+      "maxLat": 39.7843,
+      "minLon": -84.0913,
+      "maxLon": -84.0522
+    },
+    {
+      "minLat": 39.8518,
+      "maxLat": 39.867,
+      "minLon": -84.3351,
+      "maxLon": -84.3142
+    },
+    {
+      "minLat": 39.885,
+      "maxLat": 39.9102,
+      "minLon": -84.2698,
+      "maxLon": -84.2354
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Wright Stop Plaza",
+      "lat": 39.7588,
+      "lon": -84.1907
+    },
+    {
+      "name": "Eastown Hub",
+      "lat": 39.7451,
+      "lon": -84.1255
+    },
+    {
+      "name": "Westown Hub",
+      "lat": 39.7492,
+      "lon": -84.2587
+    },
+    {
+      "name": "Northwest Hub",
+      "lat": 39.8199,
+      "lon": -84.2747
+    },
+    {
+      "name": "South Hub",
+      "lat": 39.6274,
+      "lon": -84.2223
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Greater Dayton Regional Transit Authority (RTA)",
+    "url": "https://www.iriderta.org/",
+    "license": "Published by RTA without a key or terms gate. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["01", "07", "08", "02", "04", "17", "12", "06"],
+  "routeShortNames": {
+    "01": "1",
+    "02": "2",
+    "03": "3",
+    "04": "4",
+    "06": "6",
+    "07": "7",
+    "08": "8",
+    "09": "9"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "excludedRouteIds": ["999"],
+    "feeds": [
+      {
+        "name": "Greater Dayton RTA GTFS",
+        "url": "https://proc.greaterdaytonrta.org/gtfs/google_transit.zip",
+        "cacheFileName": "dayton-rta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00539F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "bustime",
+        "format": "xml",
+        "url": "https://ridetime.greaterdaytonrta.org/bustime/map",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.iriderta.org/service-alerts",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": ".service-alerts-grouping-wrapper",
+        "body": ".node__content",
+        "routes": ".route-title-wrapper"
+      },
+      "routeNames": {
+        "01": ["01", "1", "ROUTE 1", "Route 1"],
+        "02": ["02", "2", "ROUTE 2", "Route 2"],
+        "03": ["03", "3", "ROUTE 3", "Route 3"],
+        "04": ["04", "4", "ROUTE 4", "Route 4"],
+        "06": ["06", "6", "ROUTE 6", "Route 6"],
+        "07": ["07", "7", "ROUTE 7", "Route 7"],
+        "08": ["08", "8", "ROUTE 8", "Route 8"],
+        "09": ["09", "9", "ROUTE 9", "Route 9"],
+        "12": ["12", "ROUTE 12", "Route 12"],
+        "16": ["16", "ROUTE 16", "Route 16"],
+        "17": ["17", "ROUTE 17", "Route 17"],
+        "18": ["18", "ROUTE 18", "Route 18"],
+        "19": ["19", "ROUTE 19", "Route 19"],
+        "22": ["22", "ROUTE 22", "Route 22"],
+        "43": ["43", "ROUTE 43", "Route 43"],
+        "44": ["44", "ROUTE 44", "Route 44"],
+        "55": ["55", "ROUTE 55", "Route 55"],
+        "71": ["71", "ROUTE 71", "Route 71"],
+        "FLYER": ["FLYER", "ROUTE FLYER", "Route FLYER"],
+        "X12": ["ROUTE X12", "Route X12", "X12"],
+        "X6": ["ROUTE X6", "Route X6", "X6"]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["01", "02", "04", "06", "07", "08", "12", "17"],
+    "routeNames": {
+      "01": ["Route 1"],
+      "02": ["Route 2"],
+      "03": ["Route 3"],
+      "04": ["Route 4"],
+      "06": ["Route 6"],
+      "07": ["Route 7"],
+      "08": ["Route 8"],
+      "09": ["Route 9"],
+      "12": ["Route 12"],
+      "16": ["Route 16"],
+      "17": ["Route 17"],
+      "18": ["Route 18"],
+      "19": ["Route 19"],
+      "22": ["Route 22"],
+      "43": ["Route 43"],
+      "44": ["Route 44"],
+      "55": ["Route 55"],
+      "71": ["Route 71"],
+      "FLYER": ["Route FLYER"],
+      "X12": ["Route X12"],
+      "X6": ["Route X6"]
+    },
+    "rules": [
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "America/New_York"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:is|are|was|were|be|been|service|routes?|buses|temporarily|currently) suspended\\b",
+            "\\b(?:will suspend|is suspending|has suspended|service suspension)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are |has been |have been )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating|operational|in service)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": ["\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
