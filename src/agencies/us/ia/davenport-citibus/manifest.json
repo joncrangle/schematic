@@ -144,6 +144,11 @@
     "datedSentencesTimezone": "America/Chicago",
     "statedClosures": [
       {
+        "date": "2027-01-01",
+        "text": "CitiBus is closed on the following holidays: New Year's Day, Easter Sunday, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, and Christmas Day.",
+        "url": "https://www.davenportiowa.com/services/citibus_transit/hours_of_operation"
+      },
+      {
         "date": "2026-12-25",
         "text": "BUS SERVICE ROUTES WILL STOP AT 3PM ON THURSDAY DECEMBER 24TH, 2026 AND WE WILL BE CLOSED ON CHRISTMAS DAY.",
         "url": "https://s3.amazonaws.com/etatransit.gtfs/citibuspublic.etaspot.net/alerts.pb"
