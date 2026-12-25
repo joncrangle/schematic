@@ -3324,6 +3324,17 @@
         ]
       },
       {
+        "agencyId": "freedom-transit",
+        "stationName": "East Busway",
+        "stationId": "east-busway",
+        "feedStopIds": [
+          "1088813",
+          "835176",
+          "835193",
+          "835235"
+        ]
+      },
+      {
         "agencyId": "new-castle-area-transit",
         "stationName": "Pittsburgh Penn Station",
         "stationId": "penn-station"
@@ -3360,6 +3371,11 @@
       "butler-transit-authority": {
         "dx": 0,
         "dy": 44
+      },
+      "freedom-transit": {
+        "dx": 84,
+        "dy": 0,
+        "layout": "vertical"
       }
     }
   },
@@ -8270,6 +8286,23 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "flixbus-us-freedom-transit-beaustreetparkride",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Washington (Park & Ride)",
+        "feedStopIds": [
+          "ca912d89-ee5b-490f-9144-06143969e1cc"
+        ]
+      },
+      {
+        "agencyId": "freedom-transit",
+        "stationName": "Beau Street Park & Ride",
+        "stationId": "beau-park-ride"
+      }
+    ]
   },
   {
     "id": "flixbus-us-fresno-area-express-fresno",
