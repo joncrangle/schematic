@@ -3,7 +3,9 @@ import {
   HOLIDAY,
   key,
   MONTH,
+  NEAR,
   plain,
+  type Publication,
   sentencesOf,
   WEEKDAY,
   WEEKDAYS,
@@ -545,17 +547,70 @@ function weekdayFrom(year: number, month: number, date: number, weekday: number)
 const nthWeekday = (year: number, month: number, weekday: number, nth: number) =>
   weekdayFrom(year, month, 1 + (nth - 1) * 7, weekday);
 
-/** The holiday's date nearest to `now`, written out, or undefined for one that isn't known. */
-function nearestHoliday(name: string, now: number, country: string | undefined) {
+/** The holiday's dates around `now`, the nearest first, or none for one that isn't known. */
+function holidayDates(name: string, now: number, country: string | undefined): readonly number[] {
   const dateIn = LISTED_HOLIDAYS.find(([pattern]) => pattern.test(name))?.[1];
   const year = new Date(now).getUTCFullYear();
-  const [nearest] = [year - 1, year, year + 1]
+  return [year - 1, year, year + 1]
     .flatMap((candidate) => dateIn?.(candidate, country) ?? [])
     .sort((a, b) => Math.abs(a - now) - Math.abs(b - now));
-  return nearest === undefined
-    ? undefined
-    : new Date(nearest).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
 }
+const written = (day: number) =>
+  new Date(day).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+
+/** The holiday's date nearest to `now`, written out, or undefined for one that isn't known. */
+function nearestHoliday(name: string, now: number, country: string | undefined) {
+  const [nearest] = holidayDates(name, now, country);
+  return nearest === undefined ? undefined : written(nearest);
+}
+
+/**
+ * Dates the holidays that a sentence only names, as in "No service on Thanksgiving Day", where the
+ * reader itself knows only the eves and days of Christmas and New Year. Like those, each is the
+ * first soon after the notice was published or updated. One further off is the nearest, so the
+ * sentence never counts as a loss in force. A sentence with any date of its own is left alone.
+ */
+export function withListedHolidays(
+  text: string,
+  { since, updated }: Publication,
+  country: string | undefined,
+): string {
+  const { namedHoliday, anyDate } = namedHolidayWording();
+  if (!namedHoliday.test(plain(text))) return text;
+  return text
+    .split(/\r?\n/u)
+    .map((line) => {
+      if (!namedHoliday.test(plain(line))) return line;
+      return sentencesOf(line)
+        .map((sentence) =>
+          anyDate.test(sentence)
+            ? sentence
+            : sentence.replace(new RegExp(namedHoliday, "giu"), (name) => {
+                const soon = [since, updated].flatMap((from) =>
+                  holidayDates(name, from, country).filter(
+                    (day) => day >= from && day - from <= NEAR,
+                  ),
+                );
+                const day = soon[0] ?? holidayDates(name, updated, country)[0];
+                return day === undefined ? name : written(day);
+              }),
+        )
+        .join(" ");
+    })
+    .join("\n");
+}
+function compileNamedHoliday() {
+  const name = String.raw`(?:thanksgiving(?: day)?|memorial day|labou?r day|(?:martin luther king|mlk)(?: jr)? day|presidents'? day|president's day|juneteenth|veterans'? day|veteran's day|independence day|(?:4th|fourth) of july|good friday|canada day|boxing day)`;
+  return {
+    namedHoliday: new RegExp(
+      String.raw`(?<=\bon (?:the )?|\bon (?:(?:the )?(?:${name}|${HOLIDAY})(?:,? (?:and|or|&) |, )(?:on )?){1,5})${name}(?=[.,!]|$| (?:and|or|&) )`,
+      "iu",
+    ),
+    anyDate: new RegExp(String.raw`(?<!\bgood )\b(?:${WEEKDAY}|${MONTH}\.? \d|\d{1,2}/\d)`, "iu"),
+  };
+}
+let compiledNamedHoliday: ReturnType<typeof compileNamedHoliday> | undefined;
+const namedHolidayWording = () => (compiledNamedHoliday ??= compileNamedHoliday());
 
 /**
  * Reads a year's holidays without service, such as "Fictional Transit does not operate on
@@ -1411,9 +1466,18 @@ function compileSuspension() {
       String.raw`^${opening}(?:(?<subject>${words}) (?:will |(?:will be|is|are) (?=suspending)|(?=suspends))|will (?=suspend )|(?=suspending))suspend(?:s|ing)? (?<what>${plainKind}services?) (?:on )?(?<days>${days})${reason}$`,
       "iu",
     ),
+    /**
+     * The same said of service nobody provides. "Regular service" stays unread, as another schedule
+     * may run instead.
+     */
+    unprovided: new GatedPattern(
+      / (?:provided|offered|available|operated) /iu,
+      String.raw`^${opening}(?:(?!(?:\p{L}+ )*regular )(?:(?<what>${plainKind}services?)|(?<subject>${words})) (?:will not be|won't be|is not|are not|isn't|aren't)|(?:there (?:will be|is) )?no (?<lost>(?!(?:\p{L}+ )*regular )${plainKind}services?)(?: (?:will be|is|are))?) (?:provided|offered|available|operated) (?:on )?(?<days>${days})${reason}$`,
+      "iu",
+    ),
     /** Its day put first, as in "On November 26, service will be suspended". */
     leadingDay: new GatedPattern(
-      /\bsuspend/iu,
+      /\b(?:suspend|provided|offered|available|operated)/iu,
       String.raw`^on (?<day>${item}(?:,? (?:and|&) (?:on )?${item})?), (?<loss>.+)$`,
       "iu",
     ),
@@ -1478,25 +1542,36 @@ export function suspendedDays(sentence: string) {
 
 /**
  * Reads "FT will suspend fixed-route bus service on Thursday, November 26" and "All service will
- * be suspended December 24 and January 1" as no service on those days. A part of the service, a
+ * not be provided on December 24 and January 1" as no service on those days. A part of the service, a
  * holiday beside another's date, or anything else after the list leaves it unread.
  */
 export function datedSuspension(sentence: string) {
-  const { activeSuspension, passiveSuspension, leadingDay, suspendedDay } = suspensionWording();
+  const { activeSuspension, passiveSuspension, unprovided, leadingDay, suspendedDay } =
+    suspensionWording();
   const said = bareOf(sentence);
   const { day, loss } = leadingDay.exec(said)?.groups ?? {};
   const bare = day ? `${loss} on ${day}` : said;
-  const read = activeSuspension.exec(bare) ?? passiveSuspension.exec(bare);
-  const { subject, what, days } = read?.groups ?? {};
+  const read = activeSuspension.exec(bare) ?? passiveSuspension.exec(bare) ?? unprovided.exec(bare);
+  const { subject, lost, what = lost, days } = read?.groups ?? {};
   if (!days) return undefined;
   const isDated = [...days.matchAll(suspendedDay)].every(({ groups }) =>
     isHolidaysOwn(withoutWeekday(groups!.date!), groups!.holiday!),
   );
   const isBuses = /\bbus(?:es)?\b/iu.test(what ?? "");
   return isDated
-    ? { subject, sentences: [`No ${isBuses ? "bus " : ""}service on ${days}.`] }
+    ? {
+        subject,
+        isUnprovided: !/\bsuspend/iu.test(said),
+        sentences: [`No ${isBuses ? "bus " : ""}service on ${days}.`],
+      }
     : undefined;
 }
+
+/** True for another schedule without a day of its own, which may run where service isn't provided. */
+export const namesOtherSchedule = (sentence: string): boolean =>
+  /\b(?:saturday|sunday|weekend|holiday|reduced|limited|modified|special) (?:services?|schedules?|hours)\b/iu.test(
+    sentence,
+  ) && !/\d|christmas|new year|thanksgiving| day\b|juneteenth|good friday/iu.test(sentence);
 
 /** Reads a day heading its own suspension as no service on that day. */
 export function headedSuspension(sentence: string) {

@@ -390,6 +390,14 @@
       "alertInterpretation": {
         "lineIds": ["1", "2"]
       }
+    },
+    "fat-ca": {
+      "name": "Fictional Area Transit",
+      "shortName": "FAT",
+      "modes": ["bus"],
+      "jurisdiction": {
+        "country": "ca"
+      }
     }
   },
   "notices": [
@@ -3588,6 +3596,226 @@
       "title": "Route 5",
       "description": "Service will be suspended on November 26, 2026.",
       "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Service will not be provided on November 26, 2026.",
+      "reads": ["notice read", "2026-11-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "No bus service will be offered on Thursday, November 26, 2026.",
+      "reads": ["notice read", "2026-11-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Bus and FAT Lift paratransit service won’t be available on November 26, 2026, in observance of Thanksgiving.",
+      "reads": ["notice read", "2026-11-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "On November 26, 2026, transit services are not operated.",
+      "reads": ["notice read", "2026-11-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Service will not be provided on November 26, 2026. Sunday service will operate on November 27, 2026.",
+      "reads": ["notice read", "2026-11-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Service will not be provided on November 26, 2026. A Sunday schedule will operate.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Regular service will not be provided on November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "No regular service will be provided on November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Bus service will not be provided on Route 5 on November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Service at Oak Station will not be provided on November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Paratransit service will not be provided on November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Customer service will not be available on November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Service will not be provided on November 26, 2026 after 6 pm.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Service will not be provided from November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Service will not be provided on November 26, 2026 until further notice.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Service will not be provided on November 26, 2026 if snow falls.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "No service on Thanksgiving Day.",
+      "reads": ["notice read", "2026-11-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "On Thanksgiving, there will be no bus service.",
+      "reads": ["notice read", "2026-11-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "FAT will suspend service on Thanksgiving Day and Christmas Day.",
+      "reads": [
+        "notice read",
+        "2026-11-26 closed everywhere NO_SERVICE",
+        "2026-12-25 closed everywhere NO_SERVICE"
+      ]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "No service on Thanksgiving Day after 6 pm.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "No service on Thanksgiving weekend.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "No service on Route 5 on Thanksgiving Day.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "No service on Thanksgiving Day. Route 5 will run on Thanksgiving Day.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Route 5",
+      "description": "No service on Thanksgiving Day.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-ca",
+      "now": "2026-10-13T12:00",
+      "starts": "2026-10-02T09:00",
+      "title": "Holiday Service",
+      "description": "No service on Thanksgiving Day.",
+      "reads": ["notice read", "2026-10-12 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2027-03-20T12:00",
+      "starts": "2027-03-15T09:00",
+      "title": "Holiday Service",
+      "description": "No service on Good Friday.",
+      "reads": ["notice read", "2027-03-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-08-28T12:00",
+      "starts": "2026-07-01T09:00",
+      "title": "Holiday Service",
+      "description": "No service on Labor Day.",
+      "reads": ["notice read", "2026-09-07 closed everywhere NO_SERVICE"]
     }
   ]
 }
