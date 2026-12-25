@@ -897,6 +897,8 @@ import lasCrucesRoadrunnerManifestRaw from "./us/nm/las-cruces-roadrunner/manife
 import lasCrucesRoadrunnerSchematicRaw from "./us/nm/las-cruces-roadrunner/schematic.json";
 import ncrtdManifestRaw from "./us/nm/ncrtd/manifest.json";
 import ncrtdSchematicRaw from "./us/nm/ncrtd/schematic.json";
+import atomicCityTransitManifestRaw from "./us/nm/atomic-city-transit/manifest.json";
+import atomicCityTransitSchematicRaw from "./us/nm/atomic-city-transit/schematic.json";
 import beaverCountyTransitManifestRaw from "./us/pa/beaver-county-transit/manifest.json";
 import beaverCountyTransitSchematicRaw from "./us/pa/beaver-county-transit/schematic.json";
 import scrtdManifestRaw from "./us/nm/scrtd/manifest.json";
@@ -1644,6 +1646,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(broomeCountyTransitManifestRaw, broomeCountyTransitSchematicRaw),
   lazyDefinition(nyWaterwayManifestRaw, nyWaterwaySchematicRaw),
   lazyDefinition(ncrtdManifestRaw, ncrtdSchematicRaw),
+  lazyDefinition(atomicCityTransitManifestRaw, atomicCityTransitSchematicRaw),
   lazyDefinition(scrtdManifestRaw, scrtdSchematicRaw),
   lazyDefinition(hernandoCountyThebusManifestRaw, hernandoCountyThebusSchematicRaw),
   lazyDefinition(yubaSutterTransitManifestRaw, yubaSutterTransitSchematicRaw),

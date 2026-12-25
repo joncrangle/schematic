@@ -1,0 +1,1354 @@
+{
+  "viewBoxWidth": 1420,
+  "viewBoxHeight": 1160,
+  "lines": [
+    {
+      "id": "29",
+      "name": "2T White Rock Truck Route",
+      "color": "#1C9224",
+      "points": [
+        {
+          "x": 400,
+          "y": 800
+        },
+        {
+          "x": 400,
+          "y": 880
+        },
+        {
+          "x": 480,
+          "y": 960
+        },
+        {
+          "x": 920,
+          "y": 960
+        },
+        {
+          "x": 1120,
+          "y": 960
+        },
+        {
+          "x": 1180,
+          "y": 1020
+        },
+        {
+          "x": 1120,
+          "y": 1080
+        },
+        {
+          "x": 760,
+          "y": 1080
+        },
+        {
+          "x": 760,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "1 Downtown Circulator",
+      "color": "#D72732",
+      "points": [
+        {
+          "x": 400,
+          "y": 800
+        },
+        {
+          "x": 400,
+          "y": 720
+        },
+        {
+          "x": 1140,
+          "y": 720
+        },
+        {
+          "x": 1200,
+          "y": 660
+        },
+        {
+          "x": 1140,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 600
+        },
+        {
+          "x": 400,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 North Community",
+      "color": "#1C7169",
+      "points": [
+        {
+          "x": 400,
+          "y": 800
+        },
+        {
+          "x": 400,
+          "y": 540
+        },
+        {
+          "x": 240,
+          "y": 540
+        },
+        {
+          "x": 160,
+          "y": 460
+        },
+        {
+          "x": 200,
+          "y": 420
+        },
+        {
+          "x": 280,
+          "y": 420
+        },
+        {
+          "x": 280,
+          "y": 320
+        },
+        {
+          "x": 400,
+          "y": 200
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 280,
+          "y": 320
+        },
+        {
+          "x": 280,
+          "y": 420
+        },
+        {
+          "x": 400,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Barranca Mesa",
+      "color": "#23408F",
+      "points": [
+        {
+          "x": 400,
+          "y": 800
+        },
+        {
+          "x": 400,
+          "y": 720
+        },
+        {
+          "x": 260,
+          "y": 720
+        },
+        {
+          "x": 200,
+          "y": 660
+        },
+        {
+          "x": 400,
+          "y": 460
+        },
+        {
+          "x": 400,
+          "y": 440
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 400,
+          "y": 200
+        },
+        {
+          "x": 1200,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 North Mesa",
+      "color": "#59254C",
+      "points": [
+        {
+          "x": 400,
+          "y": 800
+        },
+        {
+          "x": 400,
+          "y": 440
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 1260,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "7 North Mesa Express",
+      "color": "#B5D885",
+      "points": [
+        {
+          "x": 800,
+          "y": 320
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 400,
+          "y": 440
+        },
+        {
+          "x": 400,
+          "y": 720
+        },
+        {
+          "x": 1040,
+          "y": 720
+        },
+        {
+          "x": 1040,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 600
+        },
+        {
+          "x": 460,
+          "y": 660
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 400,
+      "y": 800,
+      "lines": ["29", "1", "4", "5", "6"],
+      "terminal": true,
+      "label": {
+        "x": 422,
+        "y": 800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "diamond-trinity",
+      "name": "Diamond & Trinity",
+      "x": 400,
+      "y": 720,
+      "lines": ["1", "4", "5", "6"],
+      "label": {
+        "x": 382,
+        "y": 704,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "high-school",
+      "name": "Los Alamos High School",
+      "x": 400,
+      "y": 620,
+      "lines": ["4", "6", "7"],
+      "label": {
+        "x": 382,
+        "y": 636,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "diamond-sandia",
+      "name": "Diamond & Sandia",
+      "x": 400,
+      "y": 540,
+      "lines": ["4", "6", "7"],
+      "label": {
+        "x": 422,
+        "y": 540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pueblo-complex",
+      "name": "Pueblo Complex",
+      "x": 400,
+      "y": 460,
+      "lines": ["5", "6", "7"],
+      "label": {
+        "x": 422,
+        "y": 460,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "35th-diamond",
+      "name": "35th & Diamond",
+      "x": 520,
+      "y": 320,
+      "lines": ["4", "5", "6", "7"],
+      "label": {
+        "x": 538,
+        "y": 304,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "trinity-oppenheimer",
+      "name": "Trinity & Oppenheimer",
+      "x": 560,
+      "y": 720,
+      "lines": ["1"],
+      "label": {
+        "x": 560,
+        "y": 696,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "trinity-20th",
+      "name": "Trinity & 20th",
+      "x": 700,
+      "y": 720,
+      "lines": ["1"],
+      "label": {
+        "x": 700,
+        "y": 696,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "trinity-15th",
+      "name": "Trinity & 15th",
+      "x": 840,
+      "y": 720,
+      "lines": ["1"],
+      "label": {
+        "x": 840,
+        "y": 696,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dp-road",
+      "name": "Trinity & DP Road",
+      "x": 1040,
+      "y": 720,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 1040,
+        "y": 744,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Airport",
+      "x": 1200,
+      "y": 660,
+      "lines": ["1"],
+      "label": {
+        "x": 1222,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "central-6th",
+      "name": "Central & 6th",
+      "x": 1040,
+      "y": 600,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 1040,
+        "y": 576,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "central-15th",
+      "name": "Central & 15th",
+      "x": 920,
+      "y": 600,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 920,
+        "y": 576,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "central-20th",
+      "name": "Central & 20th",
+      "x": 800,
+      "y": 600,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 800,
+        "y": 576,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mesa-library",
+      "name": "Mesa Public Library",
+      "x": 680,
+      "y": 600,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 680,
+        "y": 576,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "aquatic-center",
+      "name": "Aquatic Center",
+      "x": 560,
+      "y": 600,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 560,
+        "y": 576,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "canyon-diamond",
+      "name": "Canyon & Diamond",
+      "x": 460,
+      "y": 660,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 482,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "quemazon",
+      "name": "Quemazon & Esperanza",
+      "x": 160,
+      "y": 460,
+      "lines": ["4"],
+      "label": {
+        "x": 182,
+        "y": 460,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mountain-school",
+      "name": "Mountain School",
+      "x": 280,
+      "y": 420,
+      "lines": ["4"],
+      "label": {
+        "x": 302,
+        "y": 420,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-yucca",
+      "name": "North Rd & Yucca",
+      "x": 280,
+      "y": 320,
+      "lines": ["4"],
+      "label": {
+        "x": 258,
+        "y": 320,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "arizona-35th",
+      "name": "Arizona & 35th",
+      "x": 400,
+      "y": 200,
+      "lines": ["4", "5"],
+      "label": {
+        "x": 400,
+        "y": 176,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "trinity-43rd",
+      "name": "Trinity & 43rd",
+      "x": 260,
+      "y": 720,
+      "lines": ["5"],
+      "label": {
+        "x": 260,
+        "y": 744,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sandia-42nd",
+      "name": "Sandia & 42nd",
+      "x": 300,
+      "y": 560,
+      "lines": ["5"],
+      "label": {
+        "x": 278,
+        "y": 560,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "country-lane",
+      "name": "Arizona & Country Ln",
+      "x": 560,
+      "y": 200,
+      "lines": ["5"],
+      "label": {
+        "x": 560,
+        "y": 176,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "barranca-san-ildefonso",
+      "name": "Barranca & San Ildefonso",
+      "x": 720,
+      "y": 200,
+      "lines": ["5"],
+      "label": {
+        "x": 720,
+        "y": 176,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "camino-encantado",
+      "name": "Barranca & Camino Encantado",
+      "x": 880,
+      "y": 200,
+      "lines": ["5"],
+      "label": {
+        "x": 880,
+        "y": 176,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "la-cueva",
+      "name": "Barranca & La Cueva",
+      "x": 1040,
+      "y": 200,
+      "lines": ["5"],
+      "label": {
+        "x": 1040,
+        "y": 176,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "los-pueblos",
+      "name": "Los Pueblos & Navajo",
+      "x": 1200,
+      "y": 200,
+      "lines": ["5"],
+      "terminal": true,
+      "label": {
+        "x": 1200,
+        "y": 176,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "san-ildefonso-roundabout",
+      "name": "San Ildefonso Roundabout",
+      "x": 660,
+      "y": 320,
+      "lines": ["6", "7"],
+      "label": {
+        "x": 660,
+        "y": 344,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hawk-drive",
+      "name": "San Ildefonso & Hawk",
+      "x": 800,
+      "y": 320,
+      "lines": ["6", "7"],
+      "label": {
+        "x": 800,
+        "y": 296,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broadview",
+      "name": "San Ildefonso & Broadview",
+      "x": 960,
+      "y": 320,
+      "lines": ["6"],
+      "label": {
+        "x": 960,
+        "y": 296,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alamo-road",
+      "name": "San Ildefonso & Alamo",
+      "x": 1120,
+      "y": 320,
+      "lines": ["6"],
+      "label": {
+        "x": 1120,
+        "y": 296,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "big-rock",
+      "name": "Stoneview & Big Rock",
+      "x": 1260,
+      "y": 320,
+      "lines": ["6"],
+      "terminal": true,
+      "label": {
+        "x": 1260,
+        "y": 296,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "royal-crest",
+      "name": "E Jemez & Royal Crest",
+      "x": 600,
+      "y": 960,
+      "lines": ["29"],
+      "label": {
+        "x": 600,
+        "y": 936,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rover-sr4",
+      "name": "Rover & State Rd 4",
+      "x": 760,
+      "y": 960,
+      "lines": ["29"],
+      "label": {
+        "x": 760,
+        "y": 936,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meadow-isleta",
+      "name": "Meadow & Isleta",
+      "x": 920,
+      "y": 960,
+      "lines": ["29"],
+      "label": {
+        "x": 920,
+        "y": 936,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meadow-overlook",
+      "name": "Meadow & Overlook",
+      "x": 1080,
+      "y": 960,
+      "lines": ["29"],
+      "label": {
+        "x": 1080,
+        "y": 936,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "aragon-rover",
+      "name": "Aragon & Rover",
+      "x": 1040,
+      "y": 1080,
+      "lines": ["29"],
+      "label": {
+        "x": 1040,
+        "y": 1056,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grand-canyon-sherwood",
+      "name": "Grand Canyon & Sherwood",
+      "x": 900,
+      "y": 1080,
+      "lines": ["29"],
+      "label": {
+        "x": 900,
+        "y": 1056,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "white-rock-library",
+      "name": "White Rock Library",
+      "x": 760,
+      "y": 1080,
+      "lines": ["29"],
+      "terminal": true,
+      "label": {
+        "x": 760,
+        "y": 1104,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "29": [
+      "transit-center",
+      "royal-crest",
+      "rover-sr4",
+      "meadow-isleta",
+      "meadow-overlook",
+      "aragon-rover",
+      "grand-canyon-sherwood",
+      "white-rock-library"
+    ],
+    "1": [
+      "transit-center",
+      "diamond-trinity",
+      "trinity-oppenheimer",
+      "trinity-20th",
+      "trinity-15th",
+      "dp-road",
+      "airport",
+      "central-6th",
+      "central-15th",
+      "central-20th",
+      "mesa-library",
+      "aquatic-center",
+      "canyon-diamond"
+    ],
+    "4": [
+      "transit-center",
+      "diamond-trinity",
+      "high-school",
+      "diamond-sandia",
+      "quemazon",
+      "mountain-school",
+      "north-yucca",
+      "arizona-35th",
+      "35th-diamond"
+    ],
+    "5": [
+      "transit-center",
+      "diamond-trinity",
+      "trinity-43rd",
+      "sandia-42nd",
+      "pueblo-complex",
+      "35th-diamond",
+      "arizona-35th",
+      "country-lane",
+      "barranca-san-ildefonso",
+      "camino-encantado",
+      "la-cueva",
+      "los-pueblos"
+    ],
+    "6": [
+      "transit-center",
+      "diamond-trinity",
+      "high-school",
+      "diamond-sandia",
+      "pueblo-complex",
+      "35th-diamond",
+      "san-ildefonso-roundabout",
+      "hawk-drive",
+      "broadview",
+      "alamo-road",
+      "big-rock"
+    ],
+    "7": [
+      "hawk-drive",
+      "san-ildefonso-roundabout",
+      "35th-diamond",
+      "pueblo-complex",
+      "diamond-sandia",
+      "high-school",
+      "dp-road",
+      "central-6th",
+      "central-15th",
+      "central-20th",
+      "mesa-library",
+      "aquatic-center",
+      "canyon-diamond"
+    ]
+  },
+  "badges": [
+    {
+      "line": "29",
+      "num": "2T",
+      "x": 368,
+      "y": 840,
+      "color": "#1C9224",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1146,
+      "y": 669,
+      "color": "#D72732",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 240,
+      "y": 388,
+      "color": "#1C7169",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 330,
+      "y": 752,
+      "color": "#23408F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 890,
+      "y": 352,
+      "color": "#59254C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 1008,
+      "y": 660,
+      "color": "#B5D885",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1420,
+      "minY": 0,
+      "maxY": 1160
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -106.32691,
+    "refLonEast": -106.19257,
+    "refXWest": 519,
+    "refXEast": 1175,
+    "refLatNorth": 35.90531,
+    "refLatSouth": 35.81649,
+    "refYNorth": 326,
+    "refYSouth": 1179
+  },
+  "stationAliases": {
+    "code:100": "transit-center",
+    "code:101": "diamond-trinity",
+    "code:229": "diamond-trinity",
+    "code:289": "diamond-trinity",
+    "code:127": "diamond-trinity",
+    "code:171": "high-school",
+    "code:194": "high-school",
+    "code:193": "diamond-sandia",
+    "code:172": "diamond-sandia",
+    "code:173": "pueblo-complex",
+    "code:218": "pueblo-complex",
+    "code:175": "35th-diamond",
+    "code:216": "35th-diamond",
+    "code:217": "35th-diamond",
+    "code:280": "35th-diamond",
+    "code:304": "35th-diamond",
+    "code:338": "35th-diamond",
+    "code:105": "trinity-oppenheimer",
+    "code:107": "trinity-20th",
+    "code:108": "trinity-15th",
+    "code:111": "dp-road",
+    "code:402": "airport",
+    "code:114": "central-6th",
+    "code:116": "central-15th",
+    "code:119": "central-20th",
+    "code:120": "mesa-library",
+    "code:122": "aquatic-center",
+    "code:125": "canyon-diamond",
+    "code:192": "quemazon",
+    "code:184": "mountain-school",
+    "code:207": "mountain-school",
+    "code:208": "north-yucca",
+    "code:536": "north-yucca",
+    "code:213": "arizona-35th",
+    "code:560": "arizona-35th",
+    "code:563": "arizona-35th",
+    "code:231": "trinity-43rd",
+    "code:287": "trinity-43rd",
+    "code:236": "sandia-42nd",
+    "code:282": "sandia-42nd",
+    "code:564": "country-lane",
+    "code:565": "country-lane",
+    "code:241": "barranca-san-ildefonso",
+    "code:277": "barranca-san-ildefonso",
+    "code:246": "camino-encantado",
+    "code:272": "camino-encantado",
+    "code:249": "la-cueva",
+    "code:269": "la-cueva",
+    "code:257": "los-pueblos",
+    "code:305": "san-ildefonso-roundabout",
+    "code:337": "san-ildefonso-roundabout",
+    "code:307": "hawk-drive",
+    "code:335": "hawk-drive",
+    "code:310": "broadview",
+    "code:331": "broadview",
+    "code:312": "alamo-road",
+    "code:328": "alamo-road",
+    "code:315": "big-rock",
+    "code:415": "royal-crest",
+    "code:580": "rover-sr4",
+    "code:399": "rover-sr4",
+    "code:377": "meadow-isleta",
+    "code:582": "meadow-isleta",
+    "code:381": "meadow-overlook",
+    "code:584": "meadow-overlook",
+    "code:389": "aragon-rover",
+    "code:592": "aragon-rover",
+    "code:393": "grand-canyon-sherwood",
+    "code:594": "grand-canyon-sherwood",
+    "code:361": "white-rock-library"
+  },
+  "stationIndex": [
+    {
+      "id": "35th-diamond",
+      "schematicId": "35th-diamond",
+      "name": "35th & Diamond",
+      "lat": 35.900476,
+      "lon": -106.316093,
+      "lines": ["4", "5", "6", "7"],
+      "platformIds": ["175", "216", "217", "280", "304", "338"],
+      "departureRouteIds": ["4", "5", "6", "7"]
+    },
+    {
+      "id": "402",
+      "schematicId": "airport",
+      "name": "Airport",
+      "lat": 35.881153,
+      "lon": -106.279876,
+      "lines": ["1"],
+      "platformIds": ["402"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "122",
+      "schematicId": "aquatic-center",
+      "name": "Aquatic Center",
+      "lat": 35.883453,
+      "lon": -106.308628,
+      "lines": ["1", "7"],
+      "platformIds": ["122"],
+      "departureRouteIds": ["1", "10", "11", "7", "8", "9"]
+    },
+    {
+      "id": "aragon-rover",
+      "schematicId": "aragon-rover",
+      "name": "Aragon & Rover",
+      "lat": 35.816517,
+      "lon": -106.202832,
+      "lines": ["29"],
+      "platformIds": ["389", "592"],
+      "departureRouteIds": ["11", "29"]
+    },
+    {
+      "id": "arizona-35th",
+      "schematicId": "arizona-35th",
+      "name": "Arizona & 35th",
+      "lat": 35.905298,
+      "lon": -106.318434,
+      "lines": ["4", "5"],
+      "platformIds": ["213", "560", "563"],
+      "departureRouteIds": ["4", "5"]
+    },
+    {
+      "id": "country-lane",
+      "schematicId": "country-lane",
+      "name": "Arizona & Country Ln",
+      "lat": 35.903736,
+      "lon": -106.310622,
+      "lines": ["5"],
+      "platformIds": ["564", "565"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "camino-encantado",
+      "schematicId": "camino-encantado",
+      "name": "Barranca & Camino Encantado",
+      "lat": 35.901654,
+      "lon": -106.283294,
+      "lines": ["5"],
+      "platformIds": ["246", "272"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "la-cueva",
+      "schematicId": "la-cueva",
+      "name": "Barranca & La Cueva",
+      "lat": 35.903127,
+      "lon": -106.276477,
+      "lines": ["5"],
+      "platformIds": ["249", "269"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "barranca-san-ildefonso",
+      "schematicId": "barranca-san-ildefonso",
+      "name": "Barranca & San Ildefonso",
+      "lat": 35.904151,
+      "lon": -106.294647,
+      "lines": ["5"],
+      "platformIds": ["241", "277"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "125",
+      "schematicId": "canyon-diamond",
+      "name": "Canyon & Diamond",
+      "lat": 35.884015,
+      "lon": -106.3168,
+      "lines": ["1", "7"],
+      "platformIds": ["125"],
+      "departureRouteIds": ["1", "10", "11", "7", "8", "9"]
+    },
+    {
+      "id": "116",
+      "schematicId": "central-15th",
+      "name": "Central & 15th",
+      "lat": 35.8814,
+      "lon": -106.297681,
+      "lines": ["1", "7"],
+      "platformIds": ["116"],
+      "departureRouteIds": ["1", "10", "11", "7", "8", "9"]
+    },
+    {
+      "id": "119",
+      "schematicId": "central-20th",
+      "name": "Central & 20th",
+      "lat": 35.881519,
+      "lon": -106.301515,
+      "lines": ["1", "7"],
+      "platformIds": ["119"],
+      "departureRouteIds": ["1", "11", "7", "8", "9"]
+    },
+    {
+      "id": "114",
+      "schematicId": "central-6th",
+      "name": "Central & 6th",
+      "lat": 35.881372,
+      "lon": -106.293116,
+      "lines": ["1", "7"],
+      "platformIds": ["114"],
+      "departureRouteIds": ["1", "10", "11", "7", "8", "9"]
+    },
+    {
+      "id": "diamond-sandia",
+      "schematicId": "diamond-sandia",
+      "name": "Diamond & Sandia",
+      "lat": 35.887616,
+      "lon": -106.318345,
+      "lines": ["4", "6", "7"],
+      "platformIds": ["172", "193"],
+      "departureRouteIds": ["4", "6", "7", "8", "9"]
+    },
+    {
+      "id": "diamond-trinity",
+      "schematicId": "diamond-trinity",
+      "name": "Diamond & Trinity",
+      "lat": 35.882367,
+      "lon": -106.319449,
+      "lines": ["1", "4", "5", "6"],
+      "platformIds": ["101", "127", "229", "289"],
+      "departureRouteIds": ["1", "4", "5", "6"]
+    },
+    {
+      "id": "415",
+      "schematicId": "royal-crest",
+      "name": "E Jemez & Royal Crest",
+      "lat": 35.874407,
+      "lon": -106.302044,
+      "lines": ["29"],
+      "platformIds": ["415"],
+      "departureRouteIds": ["29"]
+    },
+    {
+      "id": "grand-canyon-sherwood",
+      "schematicId": "grand-canyon-sherwood",
+      "name": "Grand Canyon & Sherwood",
+      "lat": 35.820808,
+      "lon": -106.212324,
+      "lines": ["29"],
+      "platformIds": ["393", "594"],
+      "departureRouteIds": ["11", "29"]
+    },
+    {
+      "id": "high-school",
+      "schematicId": "high-school",
+      "name": "Los Alamos High School",
+      "lat": 35.884625,
+      "lon": -106.318004,
+      "lines": ["4", "6", "7"],
+      "platformIds": ["171", "194"],
+      "departureRouteIds": ["10", "4", "6", "7", "8", "9"]
+    },
+    {
+      "id": "257",
+      "schematicId": "los-pueblos",
+      "name": "Los Pueblos & Navajo",
+      "lat": 35.900041,
+      "lon": -106.27192,
+      "lines": ["5"],
+      "platformIds": ["257"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "meadow-isleta",
+      "schematicId": "meadow-isleta",
+      "name": "Meadow & Isleta",
+      "lat": 35.828224,
+      "lon": -106.199007,
+      "lines": ["29"],
+      "platformIds": ["377", "582"],
+      "departureRouteIds": ["11", "29"]
+    },
+    {
+      "id": "meadow-overlook",
+      "schematicId": "meadow-overlook",
+      "name": "Meadow & Overlook",
+      "lat": 35.82557,
+      "lon": -106.192509,
+      "lines": ["29"],
+      "platformIds": ["381", "382", "584", "585"],
+      "departureRouteIds": ["29"]
+    },
+    {
+      "id": "120",
+      "schematicId": "mesa-library",
+      "name": "Mesa Public Library",
+      "lat": 35.881861,
+      "lon": -106.303479,
+      "lines": ["1", "7"],
+      "platformIds": ["120"],
+      "departureRouteIds": ["1", "10", "11", "7", "8", "9"]
+    },
+    {
+      "id": "mountain-school",
+      "schematicId": "mountain-school",
+      "name": "Mountain School",
+      "lat": 35.897345,
+      "lon": -106.324305,
+      "lines": ["4"],
+      "platformIds": ["184", "207"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "north-yucca",
+      "schematicId": "north-yucca",
+      "name": "North Rd & Yucca",
+      "lat": 35.900343,
+      "lon": -106.325029,
+      "lines": ["4"],
+      "platformIds": ["208", "536"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "pueblo-complex",
+      "schematicId": "pueblo-complex",
+      "name": "Pueblo Complex",
+      "lat": 35.892854,
+      "lon": -106.320015,
+      "lines": ["5", "6", "7"],
+      "platformIds": ["173", "218"],
+      "departureRouteIds": ["10", "5", "6", "7", "8", "9"]
+    },
+    {
+      "id": "192",
+      "schematicId": "quemazon",
+      "name": "Quemazon & Esperanza",
+      "lat": 35.891465,
+      "lon": -106.326913,
+      "lines": ["4"],
+      "platformIds": ["192"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "rover-sr4",
+      "schematicId": "rover-sr4",
+      "name": "Rover & State Rd 4",
+      "lat": 35.828463,
+      "lon": -106.207564,
+      "lines": ["29"],
+      "platformIds": ["399", "580"],
+      "departureRouteIds": ["11", "29"]
+    },
+    {
+      "id": "alamo-road",
+      "schematicId": "alamo-road",
+      "name": "San Ildefonso & Alamo",
+      "lat": 35.888537,
+      "lon": -106.27652,
+      "lines": ["6"],
+      "platformIds": ["312", "328"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "broadview",
+      "schematicId": "broadview",
+      "name": "San Ildefonso & Broadview",
+      "lat": 35.891284,
+      "lon": -106.284394,
+      "lines": ["6"],
+      "platformIds": ["310", "331"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "hawk-drive",
+      "schematicId": "hawk-drive",
+      "name": "San Ildefonso & Hawk",
+      "lat": 35.892768,
+      "lon": -106.293507,
+      "lines": ["6", "7"],
+      "platformIds": ["307", "335"],
+      "departureRouteIds": ["6", "7"]
+    },
+    {
+      "id": "san-ildefonso-roundabout",
+      "schematicId": "san-ildefonso-roundabout",
+      "name": "San Ildefonso Roundabout",
+      "lat": 35.897875,
+      "lon": -106.299219,
+      "lines": ["6", "7"],
+      "platformIds": ["305", "337"],
+      "departureRouteIds": ["6", "7"]
+    },
+    {
+      "id": "sandia-42nd",
+      "schematicId": "sandia-42nd",
+      "name": "Sandia & 42nd",
+      "lat": 35.887012,
+      "lon": -106.322121,
+      "lines": ["5"],
+      "platformIds": ["236", "282"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "315",
+      "schematicId": "big-rock",
+      "name": "Stoneview & Big Rock",
+      "lat": 35.886821,
+      "lon": -106.26818,
+      "lines": ["6"],
+      "platformIds": ["315"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "100",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 35.87696,
+      "lon": -106.319916,
+      "lines": ["1", "29", "4", "5", "6"],
+      "platformIds": ["100"],
+      "departureRouteIds": ["1", "11", "29", "4", "5", "6"]
+    },
+    {
+      "id": "108",
+      "schematicId": "trinity-15th",
+      "name": "Trinity & 15th",
+      "lat": 35.879696,
+      "lon": -106.299653,
+      "lines": ["1"],
+      "platformIds": ["108"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "107",
+      "schematicId": "trinity-20th",
+      "name": "Trinity & 20th",
+      "lat": 35.87973,
+      "lon": -106.302105,
+      "lines": ["1"],
+      "platformIds": ["107"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "trinity-43rd",
+      "schematicId": "trinity-43rd",
+      "name": "Trinity & 43rd",
+      "lat": 35.882337,
+      "lon": -106.324038,
+      "lines": ["5"],
+      "platformIds": ["231", "287"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "111",
+      "schematicId": "dp-road",
+      "name": "Trinity & DP Road",
+      "lat": 35.879636,
+      "lon": -106.29345,
+      "lines": ["1", "7"],
+      "platformIds": ["111"],
+      "departureRouteIds": ["1", "7", "8", "9"]
+    },
+    {
+      "id": "105",
+      "schematicId": "trinity-oppenheimer",
+      "name": "Trinity & Oppenheimer",
+      "lat": 35.881371,
+      "lon": -106.306433,
+      "lines": ["1"],
+      "platformIds": ["105"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "361",
+      "schematicId": "white-rock-library",
+      "name": "White Rock Library",
+      "lat": 35.825633,
+      "lon": -106.211671,
+      "lines": ["29"],
+      "platformIds": ["361"],
+      "departureRouteIds": ["11", "29"]
+    }
+  ]
+}
