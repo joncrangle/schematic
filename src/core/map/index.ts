@@ -213,6 +213,7 @@ export interface MapAlert {
   readonly copyStationScopes?: AgencyAlert["copyStationScopes"];
   readonly equipmentOutages?: AgencyAlert["equipmentOutages"];
   readonly wholeRouteIds?: AgencyAlert["wholeRouteIds"];
+  readonly onlyClosesStop?: AgencyAlert["onlyClosesStop"];
   readonly affectedStations?: readonly AgencyStationReference[];
   readonly fromStation?: AgencyStationReference;
   readonly toStation?: AgencyStationReference;
@@ -1071,8 +1072,16 @@ export function deriveMapProjection(
     const toStation = alert.toStation;
     const fromId = fromStation?.stationId;
     const toId = toStation?.stationId;
+    // The line stands in for a closed stop that the map doesn't draw.
+    const marksOnlyStop =
+      alert.onlyClosesStop === true &&
+      alert.targets?.every(
+        ({ station }) => station?.stationId && topology.stationsById.has(station.stationId),
+      ) === true;
     const hasStationScope =
-      Boolean(fromStation || toStation) || (alert.affectedStations?.length ?? 0) > 0;
+      Boolean(fromStation || toStation) ||
+      (alert.affectedStations?.length ?? 0) > 0 ||
+      marksOnlyStop;
     const kind: StatusSegmentKind =
       alert.severity === "severe" ? "severe" : alert.kind === "slow-service" ? "rsz" : "delay";
     // A span naming no route marks the lines it runs along, on every way through them.

@@ -3,6 +3,7 @@ import { makeTestNetwork, makeTestProvider, makeTestSchematic } from "../helpers
 import { buildMapModel, deriveMapProjection } from "~/core/map";
 import { buildSmoothPathD } from "~/domain/map/MapGeometry";
 import type { AgencyAlert, AgencySnapshot } from "~/agencies/types";
+import { interpretSnapshot } from "~/domain/interpretSnapshot";
 
 const provider = makeTestProvider(
   { id: "sample", name: "Sample Transit", modes: ["subway"] },
@@ -73,6 +74,85 @@ describe("live overlay Hub-loop geometry", () => {
     const livePath = livePathFor("1", "West", "Hub");
     expect(livePath).toBeDefined();
     expect(livePath).toBe(buildSmoothPathD([stations["West"], UNION_WEST_CORNER, stations.Hub]));
+  });
+});
+
+describe("a notice whose feed pairs each stop with its route", () => {
+  const project = (title: string, description: string, stopIds: readonly string[]) => {
+    const snapshot = interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: 1 },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [
+          {
+            id: "paired",
+            title,
+            description,
+            effect: "NO_SERVICE",
+            routeIds: ["1"],
+            targets: stopIds.map((stopId) => ({ routeId: "1", stopId })),
+            startsAt: 0,
+            updatedAt: 1,
+          },
+        ],
+      },
+      {
+        agencyId: "sample",
+        now: 1_000,
+        stationIndex: sampleSchematic.stationIndex,
+        manifest: { alertInterpretation: { lineIds: ["1", "2"] } },
+        schematic: sampleSchematic,
+      },
+    );
+    const { statusOverlaySegments, stationSeverities } = deriveMapProjection(
+      snapshot,
+      sampleTopology,
+    );
+    return {
+      lines: statusOverlaySegments.map(({ lineId }) => lineId),
+      stations: [...stationSeverities.keys()],
+    };
+  };
+  const closure = "On Route 1, eastbound stop at Hub will be closed due to construction.";
+
+  it("marks a single closed stop and leaves its line alone", () => {
+    expect(project("LINE 1 STOP CLOSURE", closure, ["feed-hub"])).toEqual({
+      lines: [],
+      stations: [stationIdFor("Hub")],
+    });
+  });
+
+  it.each([
+    ["a suspension that lists several stops", "Line 1 suspended downtown", "", ["west", "hub"]],
+    [
+      "several closed stops",
+      "LINE 1 STOP CLOSURE",
+      "Stops West and Hub are closed.",
+      ["west", "hub"],
+    ],
+    [
+      "a suspension beside the closed stop",
+      "LINE 1 STOP CLOSURE",
+      `${closure} Line 1 is suspended.`,
+      ["hub"],
+    ],
+    [
+      "trains that stop short of it",
+      "Hub closed",
+      "No trains east of Hub while the station is closed.",
+      ["hub"],
+    ],
+    ["wording that names no closed stop", "No service", "", ["hub"]],
+    ["a closed stop the map doesn't draw", "LINE 1 STOP CLOSURE", closure, ["elsewhere"]],
+  ])("keeps the line marked for %s", (_, title, description, stops) => {
+    expect(
+      project(
+        title,
+        description,
+        stops.map((stop) => `feed-${stop}`),
+      ).lines,
+    ).toEqual(["1"]);
   });
 });
 

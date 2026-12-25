@@ -1058,6 +1058,29 @@ function statesNetworkLoss(alert: PreparedAlert): boolean {
     );
 }
 
+/** A route or line named by its number. */
+const ROUTE_LABEL =
+  /\b(?:routes?|lines?|lignes?|circuits?) (?:(?:\d+[a-z]?|and|et|&)(?:[\s,/&-]+|$))+/gu;
+
+/**
+ * Whether every copy only closes, moves or skips a stop. Once those words are taken out,
+ * any other mention of service may be a wider loss.
+ */
+function statesOnlyStopChange(alert: PreparedAlert): boolean {
+  if (statesNetworkLoss(alert) || statesRouteLoss(alert)) return false;
+  const { badgeWording, networkLossPatterns } = ALERT_LANGUAGE_DATA;
+  const sentences = statedTexts(alert).flatMap(sentencesOf);
+  return (
+    sentences.some((sentence) => badgeWording.some((words) => words.otherChange.test(sentence))) &&
+    sentences.every((sentence) => {
+      const rest = badgeWording
+        .reduce((left, words) => left.replace(words.otherChange, " "), sentence)
+        .replace(ROUTE_LABEL, " ");
+      return !networkLossPatterns.some(({ routeSubject }) => routeSubject.test(rest));
+    })
+  );
+}
+
 function alertScope(
   alert: PreparedAlert,
   affectedLineIds: readonly string[] | undefined,
@@ -1752,8 +1775,22 @@ function toAgencyAlert(
           { ...interpreted, kind: shownReading.unplacedLoss, severity: "severe" },
         ])
       : undefined;
+  const pairedStations = new Set(
+    interpreted.targets?.map(({ routeId, station }) => routeId && station?.stationId),
+  );
+  // Several stops of one line may be a suspended stretch.
+  const onlyClosesStop =
+    interpreted.scope === "station" &&
+    interpreted.kind === "suspension" &&
+    pairedStations.size === 1 &&
+    !pairedStations.has(undefined) &&
+    wholeRouteIds.length === 0 &&
+    !copyStationScopes &&
+    !severeCopies?.some((copy) => copy.scope !== "station") &&
+    statesOnlyStopChange(normalizedAlert);
   return {
     ...interpreted,
+    ...(onlyClosesStop ? { onlyClosesStop } : {}),
     ...(unplacedLoss ? { severeCopies: unplacedLoss } : {}),
     ...(copyStationScopes ? { copyStationScopes } : {}),
     ...(wholeRouteIds.length > 0 ? { wholeRouteIds } : {}),
