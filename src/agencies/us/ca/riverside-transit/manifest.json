@@ -1,0 +1,235 @@
+{
+  "id": "riverside-transit",
+  "name": "Riverside Transit Agency",
+  "shortName": "RTA",
+  "serviceArea": "Western Riverside County",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 33.85,
+      "maxLat": 34.11,
+      "minLon": -117.55,
+      "maxLon": -117.15
+    },
+    {
+      "minLat": 33.65,
+      "maxLat": 33.86,
+      "minLon": -117.32,
+      "maxLon": -116.85
+    },
+    {
+      "minLat": 33.73,
+      "maxLat": 33.85,
+      "minLon": -117.53,
+      "maxLon": -117.47
+    },
+    {
+      "minLat": 33.65,
+      "maxLat": 33.71,
+      "minLon": -117.4,
+      "maxLon": -117.29
+    },
+    {
+      "minLat": 33.44,
+      "maxLat": 33.66,
+      "minLon": -117.4,
+      "maxLon": -116.95
+    },
+    {
+      "minLat": 33.85,
+      "maxLat": 34.01,
+      "minLon": -117.6,
+      "maxLon": -117.55
+    },
+    {
+      "minLat": 34.07,
+      "maxLat": 34.08,
+      "minLon": -117.561,
+      "maxLon": -117.55
+    },
+    {
+      "minLat": 33.7,
+      "maxLat": 33.87,
+      "minLon": -117.93,
+      "maxLon": -117.6
+    },
+    {
+      "minLat": 33.91,
+      "maxLat": 33.95,
+      "minLon": -117.15,
+      "maxLon": -116.93
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Vine Street Mobility Hub",
+      "lat": 33.9768,
+      "lon": -117.3709
+    },
+    {
+      "name": "Perris Transit Center",
+      "lat": 33.7849,
+      "lon": -117.2295
+    },
+    {
+      "name": "Promenade Mall",
+      "lat": 33.5237,
+      "lon": -117.1519
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "16", "19", "28", "15", "22", "61", "79"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Riverside Transit Agency",
+    "url": "https://web.riversidetransit.com/index.php/riding-the-bus/buswatch-transit-apps",
+    "license": "RTA provides the data without warranties and retains full rights to it. This app is unofficial and is not endorsed by or affiliated with RTA.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "excludedRouteIds": ["55555", "77777", "88888", "9999"],
+    "ignoreFeedRouteColors": true,
+    "defaultColor": "#0B5CAD",
+    "defaultTextColor": "#FFFFFF",
+    "feeds": [
+      {
+        "name": "RTA GTFS",
+        "url": "https://www.riversidetransit.com/google_transit.zip",
+        "cacheFileName": "riverside-transit-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://rtabus.com/gtfsrt/vehicles",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://rtabus.com/gtfsrt/trips",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://rtabus.com/gtfsrt/alerts",
+      "format": "protobuf",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.riversidetransit.com/index.php/news-a-publications/rider-alerts",
+      "noticeBlocks": {
+        "block": ".cat-rider-alerts",
+        "titleRoutes": true
+      },
+      "routeNames": {
+        "1": ["1", "Route 1"],
+        "10": ["10", "Route 10"],
+        "11": ["11", "Route 11"],
+        "12": ["12", "Route 12"],
+        "13": ["13", "Route 13"],
+        "14": ["14", "Route 14"],
+        "15": ["15", "Route 15"],
+        "16": ["16", "Route 16"],
+        "18": ["18", "Route 18"],
+        "19": ["19", "Route 19"],
+        "20": ["20", "Route 20"],
+        "200": ["200", "Route 200"],
+        "204": ["204", "Route 204"],
+        "206": ["206", "Route 206"],
+        "21": ["21", "Route 21"],
+        "22": ["22", "Route 22"],
+        "23": ["23", "Route 23"],
+        "24": ["24", "Route 24"],
+        "27": ["27", "Route 27"],
+        "28": ["28", "Route 28"],
+        "29": ["29", "Route 29"],
+        "3": ["3", "Route 3"],
+        "30": ["30", "Route 30"],
+        "31": ["31", "Route 31"],
+        "41": ["41", "Route 41"],
+        "44": ["44", "Route 44"],
+        "49": ["49", "Route 49"],
+        "51": ["51", "Route 51"],
+        "55": ["55", "Route 55"],
+        "56": ["56", "Route 56"],
+        "61": ["61", "Route 61"],
+        "74": ["74", "Route 74"],
+        "79": ["79", "Route 79"],
+        "8": ["8", "Route 8"],
+        "9": ["9", "Route 9"]
+      },
+      "runtimeUserAgent": true,
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "3", "16", "19", "22", "31", "61", "79"],
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 290,
+        "match": {
+          "textIncludes": ["detour"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 280,
+        "match": {
+          "textIncludes": ["delays"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "No Service on Memorial Day, Juneteenth, Independence Day, Labor Day, Thanksgiving Day, Christmas Day and New Year’s Day.",
+        "url": "https://www.riversidetransit.com/index.php/news-a-publications/rider-alerts"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "No Service on Memorial Day, Juneteenth, Independence Day, Labor Day, Thanksgiving Day, Christmas Day and New Year’s Day.",
+        "url": "https://www.riversidetransit.com/index.php/news-a-publications/rider-alerts"
+      }
+    ]
+  }
+}

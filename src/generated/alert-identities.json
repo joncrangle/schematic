@@ -4215,6 +4215,21 @@
       },
       "tripBuckets": 1
     },
+    "riverside-transit": {
+      "sourceHash": "5bc0ecba9605464030785a367ba502841161c345459efcb4b2d4a9c097996939",
+      "generation": "2bcf416965a06821dd5e16633c98fecff98ae15368e821e0ab7fc1ac101b1a9f",
+      "trips": {
+        "0": {
+          "hash": "ea7f96310c85c366ceac644c842e7c3ec5672128ffee9165f9259134a5fce563",
+          "bytes": 44992
+        },
+        "1": {
+          "hash": "e4795ec3583251526ed464ecca9bdf2e007591dc6b9971a2a31c2ce3977f5520",
+          "bytes": 44941
+        }
+      },
+      "tripBuckets": 2
+    },
     "roam": {
       "sourceHash": "790e2cbe21a3bbd33c427e024ec13436aba38722cc276afed6a9a9ec4da916e7",
       "generation": "24efdbe896682d3869f2c59ea2c93978b97313a6970e659d1f0795d0e46c3327",
