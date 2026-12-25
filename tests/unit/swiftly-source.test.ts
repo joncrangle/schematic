@@ -28,7 +28,7 @@ const prediction = { time: now / 1000 + 120, vehicleId: "12", tripId: "t1", depa
 function setup(
   rows: readonly unknown[] = [prediction],
   otherStops: readonly { id: string; code?: number }[] = [],
-  feedOptions: { readonly originEstimates?: "timetable" } = {},
+  feedOptions: { readonly originEstimates?: "timetable" | "timetable-trip" } = {},
 ) {
   const feed: RealtimeFeedConfig = {
     kind: "swiftly",
@@ -197,29 +197,64 @@ describe("Swiftly JSON through Core ports", () => {
     expect(cards[0].arrivals.flatMap((arrival) => arrival.times)).toContain(prediction.time * 1000);
   });
 
-  it("marks an origin time scheduled where the vendor repeats the timetable, and no other", async () => {
-    const enRoute = { ...prediction, time: prediction.time + 60, tripId: "t2", departure: undefined };
-    const { options } = setup([prediction, enRoute], [], { originEstimates: "timetable" });
-    const source = createGenericStationsSource({
-      ...options,
-      routeType: "bus",
-      stations: [
-        {
-          id: "hub",
-          name: "Hub",
-          lat: 45,
-          lon: -63,
-          lines: ["r1"],
-          platformIds: ["s1"],
-          departureRouteIds: ["r1"],
-        },
-      ],
-    });
-    const cards = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
-    const [row] = cards[0].arrivals;
-    expect(row.times).toEqual([prediction.time * 1000, enRoute.time * 1000]);
-    expect(row.timetabledTimes).toEqual([prediction.time * 1000]);
-  });
+  it.each([
+    { originEstimates: "timetable", dashed: ["waiting"] },
+    { originEstimates: "timetable-trip", dashed: ["waiting", "waiting later"] },
+  ] as const)(
+    "dashes $dashed under $originEstimates and hides nothing",
+    async ({ originEstimates, dashed }) => {
+      const minute = Math.ceil(now / 60_000) * 60 + 120;
+      const { options, fetch } = setup([], [{ id: "s2" }], { originEstimates });
+      const vendor = fetch.getMockImplementation()!;
+      const stop = (stopId: string, predictions: readonly unknown[]) => ({
+        routeId: "r1",
+        stopId,
+        destinations: [{ directionId: "0", headsign: "Airport", predictions }],
+      });
+      fetch.mockImplementation(async (input) => {
+        const asked = new URL(String(input)).searchParams.get("stop")?.split(",");
+        if (!asked) return vendor(input);
+        const rows = {
+          "123": stop("s1", [
+            { time: minute, vehicleId: "1", tripId: "waiting", departure: true },
+            { time: minute + 61, vehicleId: "2", tripId: "held", departure: true },
+          ]),
+          s2: stop("s2", [
+            { time: minute + 90, vehicleId: "1", tripId: "waiting" },
+            { time: minute + 180, vehicleId: "2", tripId: "held" },
+            { time: minute + 240, vehicleId: "3", tripId: "under way" },
+          ]),
+        };
+        return Response.json({
+          success: true,
+          data: { predictionsData: asked.map((name) => rows[name as keyof typeof rows]) },
+        });
+      });
+      const station = (id: string) => ({
+        id,
+        name: id,
+        lat: 45,
+        lon: -63,
+        lines: ["r1"],
+        platformIds: [id],
+        departureRouteIds: ["r1"],
+      });
+      const source = createGenericStationsSource({
+        ...options,
+        routeType: "bus",
+        stations: [station("s1"), station("s2")],
+      });
+      const read = async (id: string) =>
+        (await Effect.runPromise(source.fetchByIds({ stationIds: [id] })))[0].arrivals[0];
+      const [origin, later] = [await read("s1"), await read("s2")];
+      expect(origin.times).toEqual([minute * 1000, (minute + 61) * 1000]);
+      expect(origin.timetabledTimes).toEqual([minute * 1000]);
+      expect(later.times).toEqual([90, 180, 240].map((after) => (minute + after) * 1000));
+      expect(later.timetabledTimes ?? []).toEqual(
+        dashed.some((name) => name === "waiting later") ? [(minute + 90) * 1000] : [],
+      );
+    },
+  );
 
   it("respects a subrequest budget of 0", async () => {
     const maxSubrequests = 0;

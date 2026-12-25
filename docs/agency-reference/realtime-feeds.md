@@ -1028,10 +1028,15 @@ that platform also ends the trip. Estimated times stay as published. Vehicle
 fixes older than five minutes are omitted.
 
 Some tenants give the timetable back as the estimate wherever a trip waits to depart. Declare
-`originEstimates: "timetable"` once each such time (`departure: true`) matches `stop_times.txt`,
-and station cards show it dashed, as scheduled. LA Metro's trains do: on
-2026-12-24, 878 of 892 origin estimates equalled the timetable to the second and the rest were only
-pushed later as they fell due. Times at the stops after an origin stay live.
+`originEstimates: "timetable"` once those times (`departure: true`) match `stop_times.txt` and
+every trip starts on a whole minute. Station cards then show a whole-minute origin time dashed, as
+scheduled. An origin time with seconds in it is the vendor's own delay and stays live.
+
+Use `"timetable-trip"` where the later stops of a waiting trip are wrong too. They are dashed until
+the origin time turns live or goes. Core asks for each direction's first stop in the same request, so
+a trip that starts partway along the route stays live. Nothing is hidden. LA Metro's trains need it:
+on 2026-12-24, five of seven northbound A Line trains left Downtown Long Beach 8 to 11 minutes early
+while the feed still timed them by the timetable at the next station.
 
 ## Fleet Integrations
 
