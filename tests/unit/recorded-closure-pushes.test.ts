@@ -978,3 +978,29 @@ it("pushes once for a notice whose flags split it into a line part and a stop pa
     [0, 1],
   ]);
 });
+
+it("pushes a closed day after the routes its notice cancels the day before", async () => {
+  const html =
+    '<div class="notice"><h2>Holiday service</h2><p>Routes 1 and 2 will not operate on December 24, 2026. No service on December 25, 2026.</p></div>';
+  const { sent } = await replay(
+    ["2026-12-22T17", "2026-12-24T17", "2026-12-25T17", "2026-12-26T17"].map((hour) => ({
+      now: `${hour}:00:00Z`,
+      html,
+    })),
+    {
+      source: { ...page, coverage: undefined } as AlertSource,
+      manifest: {
+        ...manifest,
+        alertInterpretation: {
+          rules: [
+            {
+              match: { textPatterns: ["\\bwill not operate|\\bno service"] },
+              result: { kind: "suspension", severity: "severe" },
+            },
+          ],
+        },
+      },
+    },
+  );
+  expect(sent.map(([pushes]) => pushes)).toEqual([0, 1, 1, 0]);
+});

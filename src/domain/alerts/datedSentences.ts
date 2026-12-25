@@ -16,8 +16,16 @@ export type DatedPart = GenericAlert & {
   readonly noticeText?: string;
   /** A day the notice says has no service at all. */
   readonly statedClosure?: true;
-  /** Every loss it states is a closed day read with certainty, which has a part of its own. */
-  readonly onlyClosedDays?: true;
+  /**
+   * What a notice still loses today beside its closed days, each of which was read with certainty
+   * and has a part of its own. Empty when it loses nothing else.
+   */
+  readonly lossLeft?: string;
+  /**
+   * Beside its closed days, the notice says that service is reduced or shorter today or later, or
+   * loses a route or trip today.
+   */
+  readonly changeLeft?: boolean;
 };
 
 /** The only holidays whose name alone states a date, as month index and day. */

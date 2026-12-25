@@ -1955,12 +1955,18 @@ These run after decoding, for direct and daemon sources alike:
   with or without the date. One that closes alone keeps the notice's rating.
 
   A whole-network closure that was read is severe on its day in every agency, whatever the manifest's
-  rules say. When a notice loses nothing but such days, no rule rates it severe on any other day,
-  however long the page keeps it. A rule that rates it lower still applies.
+  rules say. On every other day the notice is rated on what it still loses that day without the
+  sentences that closed days, however long the page keeps it. So "Routes 119 and 181 will not
+  operate on December 24. No service December 25." is severe for the routes on December 24, and for
+  the network on December 25. A loss with no date of its own, "until further notice", weather or a
+  strike keeps the notice's rating on every day, and so does any closed day left in doubt. A shorter
+  or reduced service rates `degraded` until its last day has passed, and a dated loss rates at least
+  that on its own day. Riders still see the whole
+  notice.
 
   A notice whose every stated closed day was read carries
   `sourceFields.closedDaysRead: true`. A rule that matches that field wins on the other days. It is
-  only needed for a notice that also states another loss, as one that cancels a trip on December 24.
+  only needed for a notice whose other loss has no date that reads.
   Match the notice's wording in the same rule to rate it `delay` and `degraded`. If the
   wording changes so that a day can't be read, the rule stops matching and the
   notice is a suspension again. Exclude any second loss in the rule's pattern.
@@ -1972,7 +1978,8 @@ These run after decoding, for direct and daemon sources alike:
   An early finish must give its day, or a time right after a sentence that does, as in "FT will be
   ending service early on December 24. All services will be done by 6 pm." Service ending with no
   day or hour, and any sign of weather, a strike or an emergency, keep the notice's rating.
-  The first closed day keeps the notice's title, so a push already sent that day isn't repeated.
+  The first closed day keeps the notice's title, so a push already sent that day isn't repeated. When
+  the notice also dates another loss, which may have pushed under that title, the day takes its own.
   A notice under another operator's name closes nothing. Its closed days come before a date that
   `titleDateTimezone` or `noServiceDateTimezone` reads.
 

@@ -1193,12 +1193,12 @@ describe("an agency that declares no dating", () => {
     [
       "an early finish on a day it doesn't name",
       { description: `${closed.description} All services will be done by 6:00 pm.` },
-      [whole, whole, whole],
+      [whole, [...whole, ...day], whole],
     ],
     [
       "snow that ends service the day before",
       { description: `${closed.description} Snow will end service early on December 24, 2026.` },
-      [whole, whole, whole],
+      [whole, [...whole, ...day], whole],
     ],
     [
       "a feed period of the closed day alone",
@@ -1279,8 +1279,41 @@ describe("a network-wide notice about days still ahead", () => {
         "2026-12-25": "severe",
         "2026-12-26": "degraded",
         "2027-01-01": "severe",
-        "2027-01-02": "degraded",
+        "2027-01-02": "normal",
       },
+    ],
+    [
+      "cancelled routes the day before a closed day",
+      {
+        description:
+          "Routes 119 and 181 will not run on December 24, 2026. No service on December 25, 2026.",
+      },
+      {
+        "2026-12-22": "normal",
+        "2026-12-24": "severe",
+        "2026-12-25": "severe",
+        "2026-12-28": "normal",
+      },
+    ],
+    [
+      "a cancelled trip the day before a closed day",
+      {
+        description:
+          "Christmas Eve Schedule - December 24, 2026\nNote: the 2:30 p.m. departure will NOT operate.\nNo Service on Christmas Day, December 25, 2026",
+      },
+      {
+        "2026-12-22": "normal",
+        "2026-12-24": "degraded",
+        "2026-12-25": "severe",
+        "2026-12-28": "normal",
+      },
+    ],
+    [
+      "a route suspended until further notice beside a closed day",
+      {
+        description: "No service on December 25, 2026. Route 5 is suspended until further notice.",
+      },
+      { "2026-12-22": "severe", "2026-12-25": "severe", "2026-12-28": "severe" },
     ],
     [
       "one route on a day",
