@@ -39,6 +39,18 @@
         "feedStopIds": [
           "3229"
         ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "18TH ST & K ST NW nb",
+        "feedStopIds": [
+          "11584",
+          "11587",
+          "11591",
+          "11619",
+          "11896",
+          "11897"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -1240,6 +1252,14 @@
         "agencyId": "wmata-rail",
         "stationName": "Foggy Bottom-GWU",
         "stationId": "foggy-bottom-gwu"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "23RD ST & I ST NW sb",
+        "feedStopIds": [
+          "11640",
+          "11643"
+        ]
       }
     ],
     "badgeOffsets": {

@@ -1,0 +1,267 @@
+{
+  "id": "mta-maryland-commuter-bus",
+  "name": "MTA Maryland Commuter Bus",
+  "shortName": "Commuter",
+  "serviceArea": "Maryland and Washington, D.C.",
+  "brandColor": "#0072BC",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "md"
+  },
+  "bounds": [
+    {
+      "minLat": 39.45,
+      "maxLat": 39.63,
+      "minLon": -77.76,
+      "maxLon": -77.33
+    },
+    {
+      "minLat": 39.29,
+      "maxLat": 39.45,
+      "minLon": -77.7,
+      "maxLon": -77.33
+    },
+    {
+      "minLat": 38.86,
+      "maxLat": 39.29,
+      "minLon": -77.22,
+      "maxLon": -76.24
+    },
+    {
+      "minLat": 38.29,
+      "maxLat": 38.86,
+      "minLon": -77.04,
+      "maxLon": -76.44
+    },
+    {
+      "minLat": 39.29,
+      "maxLat": 39.6,
+      "minLon": -76.66,
+      "maxLon": -76.07
+    }
+  ],
+  "focus": {
+    "lat": 39.0,
+    "lon": -76.85
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Washington",
+      "lat": 38.8982,
+      "lon": -77.0279
+    },
+    {
+      "name": "Downtown Baltimore",
+      "lat": 39.2895,
+      "lon": -76.6147
+    },
+    {
+      "name": "Annapolis",
+      "lat": 38.987,
+      "lon": -76.5028
+    },
+    {
+      "name": "Columbia Mall",
+      "lat": 39.2131,
+      "lon": -76.8633
+    },
+    {
+      "name": "Waldorf",
+      "lat": 38.6123,
+      "lon": -76.9246
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "11694",
+    "11720",
+    "11719",
+    "11729",
+    "11724",
+    "11723",
+    "11730",
+    "11699",
+    "11700",
+    "11731"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Maryland Department of Transportation Maryland Transit Administration (MDOT MTA); Swiftly",
+    "url": "https://www.mta.maryland.gov/developer-resources",
+    "license": "Data: Maryland Department of Transportation Maryland Transit Administration. MTA does not guarantee the accuracy of the data nor does it warrant or endorse any application that uses this data. Live estimates are provided by Swiftly. No explicit data licence was found; attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "MTA Maryland Commuter Bus GTFS",
+        "url": "https://feeds.mta.maryland.gov/gtfs/commuter-bus",
+        "cacheFileName": "mta-maryland-commuter-bus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0072BC",
+    "defaultTextColor": "#FFFFFF",
+    "sourceAgencyIds": ["30034"],
+    "includedRouteIds": [
+      "11694",
+      "11695",
+      "11696",
+      "11697",
+      "11698",
+      "11699",
+      "11700",
+      "11701",
+      "11702",
+      "11703",
+      "11707",
+      "11708",
+      "11709",
+      "11710",
+      "11711",
+      "11712",
+      "11713",
+      "11714",
+      "11715",
+      "11716",
+      "11717",
+      "11718",
+      "11719",
+      "11720",
+      "11721",
+      "11722",
+      "11723",
+      "11724",
+      "11725",
+      "11726",
+      "11727",
+      "11728",
+      "11729",
+      "11730",
+      "11731",
+      "11732",
+      "11733"
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/mta-maryland-commuter-bus",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://feeds.mta.maryland.gov/alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Commuter Bus service will NOT operate on Friday, December 25 except Route 201 will operate on Weekend/Holiday \"S\" Schedule and 411T will operate regular service.",
+        "url": "https://www.mta.maryland.gov/christmas-newyears",
+        "routeIds": [
+          "11695",
+          "11696",
+          "11697",
+          "11698",
+          "11699",
+          "11700",
+          "11701",
+          "11702",
+          "11703",
+          "11707",
+          "11708",
+          "11709",
+          "11710",
+          "11711",
+          "11712",
+          "11713",
+          "11714",
+          "11715",
+          "11716",
+          "11717",
+          "11718",
+          "11719",
+          "11720",
+          "11721",
+          "11722",
+          "11723",
+          "11724",
+          "11725",
+          "11726",
+          "11727",
+          "11728",
+          "11729",
+          "11730",
+          "11731",
+          "11732"
+        ]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "On Friday, January 1, 2027-Commuter Bus will NOT operate, except Route 201 will operate the Weekend/Holiday \"S\" Schedule and 411T will operate regular service.",
+        "url": "https://www.mta.maryland.gov/christmas-newyears",
+        "routeIds": [
+          "11695",
+          "11696",
+          "11697",
+          "11698",
+          "11699",
+          "11700",
+          "11701",
+          "11702",
+          "11703",
+          "11707",
+          "11708",
+          "11709",
+          "11710",
+          "11711",
+          "11712",
+          "11713",
+          "11714",
+          "11715",
+          "11716",
+          "11717",
+          "11718",
+          "11719",
+          "11720",
+          "11721",
+          "11722",
+          "11723",
+          "11724",
+          "11725",
+          "11726",
+          "11727",
+          "11728",
+          "11729",
+          "11730",
+          "11731",
+          "11732"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "mta-maryland-light-rail",
+  "name": "Light RailLink",
+  "shortName": "Light Rail",
+  "serviceArea": "Baltimore, Maryland",
+  "brandColor": "#007499",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "md"
+  },
+  "bounds": [
+    {
+      "minLat": 39.155,
+      "maxLat": 39.515,
+      "minLon": -76.7,
+      "maxLon": -76.595
+    }
+  ],
+  "focus": {
+    "lat": 39.2928,
+    "lon": -76.6196
+  },
+  "cityPresets": [
+    {
+      "name": "Camden Station",
+      "lat": 39.2837,
+      "lon": -76.6197
+    },
+    {
+      "name": "Penn Station",
+      "lat": 39.3078,
+      "lon": -76.6161
+    },
+    {
+      "name": "BWI Airport",
+      "lat": 39.1828,
+      "lon": -76.6698
+    },
+    {
+      "name": "Hunt Valley",
+      "lat": 39.4963,
+      "lon": -76.6543
+    },
+    {
+      "name": "Glen Burnie",
+      "lat": 39.1721,
+      "lon": -76.6331
+    }
+  ],
+  "popularSurfaceRoutes": ["11693"],
+  "modes": ["streetcar"],
+  "stationService": {
+    "routeType": "streetcar"
+  },
+  "attribution": {
+    "name": "Maryland Department of Transportation Maryland Transit Administration (MDOT MTA); Swiftly",
+    "url": "https://www.mta.maryland.gov/developer-resources",
+    "license": "Data: Maryland Department of Transportation Maryland Transit Administration. MTA does not guarantee the accuracy of the data nor does it warrant or endorse any application that uses this data. Live estimates are provided by Swiftly. No explicit data licence was found; attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Light RailLink GTFS",
+        "url": "https://feeds.mta.maryland.gov/gtfs/light-rail",
+        "cacheFileName": "mta-maryland-light-rail-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#007499",
+    "defaultTextColor": "#FFFFFF",
+    "sourceAgencyIds": ["30034"],
+    "includedRouteIds": ["11693"]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/mta-maryland-light-rail",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://feeds.mta.maryland.gov/alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York"
+  }
+}

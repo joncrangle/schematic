@@ -1,0 +1,2067 @@
+{
+  "viewBoxWidth": 2520,
+  "viewBoxHeight": 1840,
+  "lines": [
+    {
+      "id": "11694",
+      "name": "201 – Gaithersburg / BWI Airport",
+      "color": "#0072BC",
+      "points": [
+        {
+          "x": 340,
+          "y": 560
+        },
+        {
+          "x": 1260,
+          "y": 560
+        },
+        {
+          "x": 1520,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "11717",
+      "name": "505 – Hagerstown / Rock Spring",
+      "color": "#7A3E9D",
+      "points": [
+        {
+          "x": 200,
+          "y": 260
+        },
+        {
+          "x": 500,
+          "y": 560
+        },
+        {
+          "x": 500,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "11718",
+      "name": "515 – Frederick / Rock Spring",
+      "color": "#008F6B",
+      "points": [
+        {
+          "x": 500,
+          "y": 160
+        },
+        {
+          "x": 500,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "11708",
+      "name": "310 – Columbia / Baltimore",
+      "color": "#B5651D",
+      "points": [
+        {
+          "x": 1140,
+          "y": 200
+        },
+        {
+          "x": 1880,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "11713",
+      "name": "345 – Ellicott City / Columbia / Washington",
+      "color": "#2E7D32",
+      "points": [
+        {
+          "x": 1240,
+          "y": 100
+        },
+        {
+          "x": 1240,
+          "y": 200
+        },
+        {
+          "x": 1140,
+          "y": 300
+        },
+        {
+          "x": 1140,
+          "y": 1120
+        },
+        {
+          "x": 1080,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 1180
+        }
+      ]
+    },
+    {
+      "id": "11709",
+      "name": "315 – Columbia / Silver Spring / Washington",
+      "color": "#D32F2F",
+      "points": [
+        {
+          "x": 1140,
+          "y": 200
+        },
+        {
+          "x": 1140,
+          "y": 300
+        },
+        {
+          "x": 880,
+          "y": 560
+        },
+        {
+          "x": 880,
+          "y": 1180
+        }
+      ]
+    },
+    {
+      "id": "11698",
+      "name": "215 – Baltimore / Annapolis",
+      "color": "#00838F",
+      "points": [
+        {
+          "x": 1840,
+          "y": 980
+        },
+        {
+          "x": 1840,
+          "y": 880
+        },
+        {
+          "x": 1640,
+          "y": 680
+        },
+        {
+          "x": 1640,
+          "y": 200
+        },
+        {
+          "x": 1880,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "11715",
+      "name": "411 – Hickory / Baltimore",
+      "color": "#C2185B",
+      "points": [
+        {
+          "x": 2320,
+          "y": 100
+        },
+        {
+          "x": 1740,
+          "y": 100
+        },
+        {
+          "x": 1640,
+          "y": 200
+        },
+        {
+          "x": 1880,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "11716",
+      "name": "420 – Havre de Grace / Baltimore",
+      "color": "#5D4037",
+      "points": [
+        {
+          "x": 2320,
+          "y": 360
+        },
+        {
+          "x": 1740,
+          "y": 360
+        },
+        {
+          "x": 1640,
+          "y": 260
+        },
+        {
+          "x": 1640,
+          "y": 200
+        },
+        {
+          "x": 1880,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "11702",
+      "name": "250 – Kent Island / Washington",
+      "color": "#EF6C00",
+      "points": [
+        {
+          "x": 2160,
+          "y": 1080
+        },
+        {
+          "x": 1040,
+          "y": 1080
+        },
+        {
+          "x": 940,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 1080
+        },
+        {
+          "x": 980,
+          "y": 980
+        },
+        {
+          "x": 1020,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "11719",
+      "name": "610 – Waldorf / Washington",
+      "color": "#6A8F00",
+      "points": [
+        {
+          "x": 1060,
+          "y": 1560
+        },
+        {
+          "x": 1060,
+          "y": 1360
+        },
+        {
+          "x": 880,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "11720",
+      "name": "620 – Waldorf / Washington",
+      "color": "#455A64",
+      "points": [
+        {
+          "x": 1060,
+          "y": 1560
+        },
+        {
+          "x": 1060,
+          "y": 1360
+        },
+        {
+          "x": 880,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 980
+        },
+        {
+          "x": 520,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "11724",
+      "name": "705 – Charlotte Hall / Washington",
+      "color": "#AD1457",
+      "points": [
+        {
+          "x": 1240,
+          "y": 1720
+        },
+        {
+          "x": 1240,
+          "y": 1540
+        },
+        {
+          "x": 880,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "11731",
+      "name": "840 – St. Leonard / Washington",
+      "color": "#00695C",
+      "points": [
+        {
+          "x": 1880,
+          "y": 1740
+        },
+        {
+          "x": 1880,
+          "y": 1620
+        },
+        {
+          "x": 1440,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 980
+        },
+        {
+          "x": 520,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "11730",
+      "name": "830 – Sunderland / Washington",
+      "color": "#1565C0",
+      "points": [
+        {
+          "x": 1720,
+          "y": 1500
+        },
+        {
+          "x": 1400,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 980
+        },
+        {
+          "x": 520,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "11729",
+      "name": "820 – North Beach / Washington",
+      "color": "#E65100",
+      "points": [
+        {
+          "x": 1940,
+          "y": 1340
+        },
+        {
+          "x": 1800,
+          "y": 1340
+        },
+        {
+          "x": 1640,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 980
+        },
+        {
+          "x": 520,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "11723",
+      "name": "650 – La Plata / Washington",
+      "color": "#4527A0",
+      "points": [
+        {
+          "x": 880,
+          "y": 1680
+        },
+        {
+          "x": 880,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 980
+        },
+        {
+          "x": 520,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "11699",
+      "name": "220 – Annapolis / Washington",
+      "color": "#1B5E20",
+      "points": [
+        {
+          "x": 1840,
+          "y": 980
+        },
+        {
+          "x": 520,
+          "y": 980
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "gaithersburg",
+      "name": "Gaithersburg Park & Ride",
+      "x": 340,
+      "y": 560,
+      "lines": ["11694"],
+      "label": {
+        "x": 340,
+        "y": 600,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shady-grove",
+      "name": "Shady Grove Metro",
+      "x": 500,
+      "y": 560,
+      "lines": ["11694", "11717", "11718"],
+      "label": {
+        "x": 525,
+        "y": 584,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "georgia-avenue",
+      "name": "Georgia Ave Park & Ride",
+      "x": 720,
+      "y": 560,
+      "lines": ["11694"],
+      "label": {
+        "x": 720,
+        "y": 530,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "burtonsville",
+      "name": "Burtonsville",
+      "x": 880,
+      "y": 560,
+      "lines": ["11694", "11709"],
+      "label": {
+        "x": 905,
+        "y": 584,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arundel-mills",
+      "name": "Arundel Mills",
+      "x": 1260,
+      "y": 560,
+      "lines": ["11694"],
+      "label": {
+        "x": 1260,
+        "y": 600,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bwi-airport",
+      "name": "BWI Airport",
+      "x": 1380,
+      "y": 440,
+      "lines": ["11694"],
+      "label": {
+        "x": 1407,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bwi-marc",
+      "name": "BWI Marshall MARC Station",
+      "x": 1460,
+      "y": 360,
+      "lines": ["11694"],
+      "label": {
+        "x": 1433,
+        "y": 360,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "warner-st",
+      "name": "Warner St",
+      "x": 1520,
+      "y": 300,
+      "lines": ["11694"],
+      "label": {
+        "x": 1520,
+        "y": 270,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hagerstown",
+      "name": "Hagerstown Park & Ride",
+      "x": 200,
+      "y": 260,
+      "lines": ["11717"],
+      "label": {
+        "x": 200,
+        "y": 230,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "myersville",
+      "name": "Myersville Park & Ride",
+      "x": 320,
+      "y": 380,
+      "lines": ["11717"],
+      "label": {
+        "x": 295,
+        "y": 404,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rock-spring",
+      "name": "Rock Spring",
+      "x": 500,
+      "y": 760,
+      "lines": ["11717", "11718"],
+      "label": {
+        "x": 527,
+        "y": 760,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-frederick",
+      "name": "North Frederick Park & Ride",
+      "x": 500,
+      "y": 160,
+      "lines": ["11718"],
+      "label": {
+        "x": 527,
+        "y": 160,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "monocacy",
+      "name": "Monocacy MARC Station",
+      "x": 500,
+      "y": 280,
+      "lines": ["11718"],
+      "label": {
+        "x": 527,
+        "y": 280,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "urbana",
+      "name": "Urbana Park & Ride",
+      "x": 500,
+      "y": 400,
+      "lines": ["11718"],
+      "label": {
+        "x": 527,
+        "y": 400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "columbia-mall",
+      "name": "Columbia Mall",
+      "x": 1140,
+      "y": 200,
+      "lines": ["11708", "11709"],
+      "label": {
+        "x": 1113,
+        "y": 200,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "snowden-river",
+      "name": "Snowden River Park & Ride",
+      "x": 1240,
+      "y": 200,
+      "lines": ["11708", "11713"],
+      "label": {
+        "x": 1265,
+        "y": 224,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "long-gate",
+      "name": "Long Gate Park & Ride",
+      "x": 1240,
+      "y": 100,
+      "lines": ["11713"],
+      "label": {
+        "x": 1267,
+        "y": 100,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "broken-land",
+      "name": "Broken Land Park & Ride",
+      "x": 1140,
+      "y": 300,
+      "lines": ["11709", "11713"],
+      "label": {
+        "x": 1167,
+        "y": 300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "scaggsville",
+      "name": "Scaggsville Park & Ride",
+      "x": 1040,
+      "y": 400,
+      "lines": ["11709"],
+      "label": {
+        "x": 1013,
+        "y": 400,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "silver-spring",
+      "name": "Silver Spring Metro",
+      "x": 880,
+      "y": 780,
+      "lines": ["11709"],
+      "label": {
+        "x": 907,
+        "y": 780,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "charles-center",
+      "name": "Charles Center",
+      "x": 1640,
+      "y": 200,
+      "lines": ["11698", "11708", "11715", "11716"],
+      "label": {
+        "x": 1615,
+        "y": 178,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hopkins",
+      "name": "Johns Hopkins Hospital",
+      "x": 1880,
+      "y": 200,
+      "lines": ["11698", "11708", "11715", "11716"],
+      "label": {
+        "x": 1907,
+        "y": 200,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hickory",
+      "name": "Hickory Park & Ride",
+      "x": 2320,
+      "y": 100,
+      "lines": ["11715"],
+      "label": {
+        "x": 2320,
+        "y": 70,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fallston",
+      "name": "Fallston Park & Ride",
+      "x": 2140,
+      "y": 100,
+      "lines": ["11715"],
+      "label": {
+        "x": 2140,
+        "y": 140,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cheyenne",
+      "name": "Cheyenne Park & Ride",
+      "x": 1940,
+      "y": 100,
+      "lines": ["11715"],
+      "label": {
+        "x": 1940,
+        "y": 70,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "havre-de-grace",
+      "name": "Havre de Grace",
+      "x": 2320,
+      "y": 360,
+      "lines": ["11716"],
+      "label": {
+        "x": 2320,
+        "y": 400,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "aberdeen",
+      "name": "Aberdeen",
+      "x": 2160,
+      "y": 360,
+      "lines": ["11716"],
+      "label": {
+        "x": 2160,
+        "y": 330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "belcamp",
+      "name": "Belcamp Park & Ride",
+      "x": 1980,
+      "y": 360,
+      "lines": ["11716"],
+      "label": {
+        "x": 1980,
+        "y": 400,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cromwell",
+      "name": "Cromwell Light Rail",
+      "x": 1640,
+      "y": 560,
+      "lines": ["11698"],
+      "label": {
+        "x": 1667,
+        "y": 560,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "annapolis-mall",
+      "name": "Westfield Annapolis Mall",
+      "x": 1740,
+      "y": 780,
+      "lines": ["11698"],
+      "label": {
+        "x": 1767,
+        "y": 780,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "annapolis",
+      "name": "Rowe Blvd & Taylor Ave",
+      "x": 1840,
+      "y": 980,
+      "lines": ["11698", "11699"],
+      "label": {
+        "x": 1867,
+        "y": 980,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "truman",
+      "name": "Harry S Truman Park & Ride",
+      "x": 1640,
+      "y": 980,
+      "lines": ["11699"],
+      "label": {
+        "x": 1640,
+        "y": 950,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kent-narrows",
+      "name": "Kent Narrows Park & Ride",
+      "x": 2160,
+      "y": 1080,
+      "lines": ["11702"],
+      "label": {
+        "x": 2187,
+        "y": 1080,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stevensville",
+      "name": "Stevensville Park & Ride",
+      "x": 1920,
+      "y": 1080,
+      "lines": ["11702"],
+      "label": {
+        "x": 1920,
+        "y": 1120,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "davidsonville",
+      "name": "Davidsonville Park & Ride",
+      "x": 1520,
+      "y": 1080,
+      "lines": ["11702"],
+      "label": {
+        "x": 1520,
+        "y": 1050,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-capitol",
+      "name": "N Capitol St & H St",
+      "x": 1020,
+      "y": 980,
+      "lines": ["11699", "11702"],
+      "label": {
+        "x": 1020,
+        "y": 950,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "k-14th",
+      "name": "K St & 14th St NW",
+      "x": 880,
+      "y": 980,
+      "lines": ["11699", "11709", "11720", "11723", "11729", "11730", "11731"],
+      "label": {
+        "x": 855,
+        "y": 958,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "k-18th",
+      "name": "K St & 18th St NW",
+      "x": 700,
+      "y": 980,
+      "lines": ["11699", "11720", "11723", "11729", "11730", "11731"],
+      "label": {
+        "x": 700,
+        "y": 1020,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "virginia-ave",
+      "name": "Virginia Ave NW",
+      "x": 520,
+      "y": 980,
+      "lines": ["11699", "11720", "11723", "11729", "11730", "11731"],
+      "label": {
+        "x": 493,
+        "y": 980,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "penn-10th",
+      "name": "Pennsylvania Ave & 10th St NW",
+      "x": 880,
+      "y": 1080,
+      "lines": ["11702", "11719", "11720", "11723", "11724", "11729", "11730", "11731"],
+      "label": {
+        "x": 853,
+        "y": 1080,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lenfant",
+      "name": "L'Enfant Plaza",
+      "x": 880,
+      "y": 1180,
+      "lines": [
+        "11702",
+        "11709",
+        "11713",
+        "11719",
+        "11720",
+        "11723",
+        "11724",
+        "11729",
+        "11730",
+        "11731"
+      ],
+      "label": {
+        "x": 853,
+        "y": 1180,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "waldorf",
+      "name": "Waldorf",
+      "x": 1060,
+      "y": 1560,
+      "lines": ["11719", "11720"],
+      "label": {
+        "x": 1033,
+        "y": 1560,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "accokeek",
+      "name": "Accokeek Park & Ride",
+      "x": 880,
+      "y": 1420,
+      "lines": ["11723"],
+      "label": {
+        "x": 853,
+        "y": 1420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "la-plata",
+      "name": "La Plata Park & Ride",
+      "x": 880,
+      "y": 1680,
+      "lines": ["11723"],
+      "label": {
+        "x": 853,
+        "y": 1680,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mattawoman",
+      "name": "Mattawoman-Beantown",
+      "x": 1240,
+      "y": 1540,
+      "lines": ["11724"],
+      "label": {
+        "x": 1267,
+        "y": 1540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "charlotte-hall",
+      "name": "Charlotte Hall",
+      "x": 1240,
+      "y": 1720,
+      "lines": ["11724"],
+      "label": {
+        "x": 1267,
+        "y": 1720,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "equestrian-center",
+      "name": "Equestrian Center Park & Ride",
+      "x": 1520,
+      "y": 1180,
+      "lines": ["11729"],
+      "label": {
+        "x": 1520,
+        "y": 1150,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "owings",
+      "name": "Owings",
+      "x": 1800,
+      "y": 1340,
+      "lines": ["11729"],
+      "label": {
+        "x": 1800,
+        "y": 1380,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-beach",
+      "name": "North Beach",
+      "x": 1940,
+      "y": 1340,
+      "lines": ["11729"],
+      "label": {
+        "x": 1967,
+        "y": 1340,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dunkirk",
+      "name": "Dunkirk Park & Ride",
+      "x": 1600,
+      "y": 1380,
+      "lines": ["11730"],
+      "label": {
+        "x": 1575,
+        "y": 1404,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sunderland",
+      "name": "Sunderland Park & Ride",
+      "x": 1720,
+      "y": 1500,
+      "lines": ["11730"],
+      "label": {
+        "x": 1695,
+        "y": 1524,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "prince-frederick",
+      "name": "Prince Frederick Park & Ride",
+      "x": 1880,
+      "y": 1620,
+      "lines": ["11731"],
+      "label": {
+        "x": 1907,
+        "y": 1620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-leonard",
+      "name": "St. Leonard",
+      "x": 1880,
+      "y": 1740,
+      "lines": ["11731"],
+      "label": {
+        "x": 1907,
+        "y": 1740,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "11694": [
+      "gaithersburg",
+      "shady-grove",
+      "georgia-avenue",
+      "burtonsville",
+      "arundel-mills",
+      "bwi-airport",
+      "bwi-marc",
+      "warner-st"
+    ],
+    "11717": ["hagerstown", "myersville", "shady-grove", "rock-spring"],
+    "11718": ["north-frederick", "monocacy", "urbana", "shady-grove", "rock-spring"],
+    "11708": ["columbia-mall", "snowden-river", "charles-center", "hopkins"],
+    "11713": ["long-gate", "snowden-river", "broken-land", "lenfant"],
+    "11709": [
+      "columbia-mall",
+      "broken-land",
+      "scaggsville",
+      "burtonsville",
+      "silver-spring",
+      "k-14th",
+      "lenfant"
+    ],
+    "11698": ["annapolis", "annapolis-mall", "cromwell", "charles-center", "hopkins"],
+    "11715": ["hickory", "fallston", "cheyenne", "charles-center", "hopkins"],
+    "11716": ["havre-de-grace", "aberdeen", "belcamp", "charles-center", "hopkins"],
+    "11702": [
+      "kent-narrows",
+      "stevensville",
+      "davidsonville",
+      "lenfant",
+      "penn-10th",
+      "north-capitol"
+    ],
+    "11719": ["waldorf", "lenfant", "penn-10th"],
+    "11720": ["waldorf", "lenfant", "penn-10th", "k-14th", "k-18th", "virginia-ave"],
+    "11724": ["charlotte-hall", "mattawoman", "lenfant", "penn-10th"],
+    "11731": [
+      "st-leonard",
+      "prince-frederick",
+      "lenfant",
+      "penn-10th",
+      "k-14th",
+      "k-18th",
+      "virginia-ave"
+    ],
+    "11730": ["sunderland", "dunkirk", "lenfant", "penn-10th", "k-14th", "k-18th", "virginia-ave"],
+    "11729": [
+      "north-beach",
+      "owings",
+      "equestrian-center",
+      "lenfant",
+      "penn-10th",
+      "k-14th",
+      "k-18th",
+      "virginia-ave"
+    ],
+    "11723": ["la-plata", "accokeek", "lenfant", "penn-10th", "k-14th", "k-18th", "virginia-ave"],
+    "11699": ["annapolis", "truman", "north-capitol", "k-14th", "k-18th", "virginia-ave"]
+  },
+  "stationAliases": {
+    "id:12835": "gaithersburg",
+    "id:11915": "shady-grove",
+    "id:13590": "georgia-avenue",
+    "id:11785": "burtonsville",
+    "id:2507": "arundel-mills",
+    "id:3317": "bwi-airport",
+    "id:3318": "bwi-airport",
+    "id:12461": "bwi-marc",
+    "id:32498": "warner-st",
+    "id:11912": "hagerstown",
+    "id:12763": "myersville",
+    "id:11921": "rock-spring",
+    "id:11922": "rock-spring",
+    "id:14211": "north-frederick",
+    "id:11913": "monocacy",
+    "id:11914": "urbana",
+    "id:11779": "columbia-mall",
+    "id:11844": "columbia-mall",
+    "id:11836": "snowden-river",
+    "id:7531": "long-gate",
+    "id:11783": "broken-land",
+    "id:11784": "scaggsville",
+    "id:11787": "silver-spring",
+    "id:11910": "silver-spring",
+    "id:3661": "charles-center",
+    "id:506": "charles-center",
+    "id:516": "charles-center",
+    "id:519": "charles-center",
+    "id:66": "charles-center",
+    "id:67": "charles-center",
+    "id:122": "charles-center",
+    "id:285": "charles-center",
+    "id:68": "charles-center",
+    "id:14195": "hopkins",
+    "id:7528": "hopkins",
+    "id:12177": "hopkins",
+    "id:11469": "hickory",
+    "id:11470": "fallston",
+    "id:11471": "cheyenne",
+    "id:11473": "cheyenne",
+    "id:11519": "havre-de-grace",
+    "id:11545": "havre-de-grace",
+    "id:11521": "aberdeen",
+    "id:11543": "aberdeen",
+    "id:11525": "belcamp",
+    "id:2778": "cromwell",
+    "id:12993": "annapolis-mall",
+    "id:11693": "annapolis",
+    "id:11735": "annapolis",
+    "id:11705": "truman",
+    "id:12496": "kent-narrows",
+    "id:13635": "stevensville",
+    "id:13539": "davidsonville",
+    "id:11560": "north-capitol",
+    "id:11561": "north-capitol",
+    "id:11582": "k-14th",
+    "id:11583": "k-14th",
+    "id:11594": "k-14th",
+    "id:11595": "k-14th",
+    "id:11710": "k-14th",
+    "id:11719": "k-14th",
+    "id:11711": "k-14th",
+    "id:11718": "k-14th",
+    "id:11585": "k-18th",
+    "id:11592": "k-18th",
+    "id:11593": "k-18th",
+    "id:11712": "k-18th",
+    "id:11717": "k-18th",
+    "id:11713": "k-18th",
+    "id:11716": "k-18th",
+    "id:11937": "virginia-ave",
+    "id:11938": "virginia-ave",
+    "id:11578": "penn-10th",
+    "id:11579": "penn-10th",
+    "id:11598": "penn-10th",
+    "id:11760": "penn-10th",
+    "id:11767": "penn-10th",
+    "id:11576": "lenfant",
+    "id:11577": "lenfant",
+    "id:11600": "lenfant",
+    "id:11618": "lenfant",
+    "id:11621": "lenfant",
+    "id:11650": "lenfant",
+    "id:11796": "lenfant",
+    "id:11634": "lenfant",
+    "id:11601": "lenfant",
+    "id:11690": "waldorf",
+    "id:13762": "waldorf",
+    "id:13640": "accokeek",
+    "id:11684": "la-plata",
+    "id:11549": "mattawoman",
+    "id:11548": "charlotte-hall",
+    "id:11608": "equestrian-center",
+    "id:11604": "owings",
+    "id:11615": "owings",
+    "id:11616": "north-beach",
+    "id:11574": "dunkirk",
+    "id:11573": "sunderland",
+    "id:11572": "prince-frederick",
+    "id:11546": "st-leonard"
+  },
+  "badges": [
+    {
+      "line": "11694",
+      "num": "201",
+      "x": 762,
+      "y": 590,
+      "color": "#0072BC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11717",
+      "num": "505",
+      "x": 329,
+      "y": 431,
+      "color": "#7A3E9D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11718",
+      "num": "515",
+      "x": 470,
+      "y": 360,
+      "color": "#008F6B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11708",
+      "num": "310",
+      "x": 1448,
+      "y": 170,
+      "color": "#B5651D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11713",
+      "num": "345",
+      "x": 1110,
+      "y": 710,
+      "color": "#2E7D32",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11709",
+      "num": "315",
+      "x": 850,
+      "y": 844,
+      "color": "#D32F2F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11698",
+      "num": "215",
+      "x": 1610,
+      "y": 440,
+      "color": "#00838F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11715",
+      "num": "411",
+      "x": 2006,
+      "y": 130,
+      "color": "#C2185B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11716",
+      "num": "420",
+      "x": 2030,
+      "y": 330,
+      "color": "#5D4037",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11702",
+      "num": "250",
+      "x": 1740,
+      "y": 1110,
+      "color": "#EF6C00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11719",
+      "num": "610",
+      "x": 997,
+      "y": 1243,
+      "color": "#6A8F00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11720",
+      "num": "620",
+      "x": 943,
+      "y": 1297,
+      "color": "#455A64",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11724",
+      "num": "705",
+      "x": 1270,
+      "y": 1630,
+      "color": "#AD1457",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11731",
+      "num": "840",
+      "x": 1910,
+      "y": 1680,
+      "color": "#00695C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11730",
+      "num": "830",
+      "x": 1533,
+      "y": 1367,
+      "color": "#1565C0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11729",
+      "num": "820",
+      "x": 1870,
+      "y": 1310,
+      "color": "#E65100",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11723",
+      "num": "650",
+      "x": 910,
+      "y": 1472,
+      "color": "#4527A0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11699",
+      "num": "220",
+      "x": 1290,
+      "y": 950,
+      "color": "#1B5E20",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 30,
+      "maxX": 2471,
+      "minY": 8,
+      "maxY": 1798
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -77.73,
+    "refLonEast": -76.25,
+    "refXWest": 200,
+    "refXEast": 2160,
+    "refLatNorth": 39.57,
+    "refLatSouth": 38.47,
+    "refYNorth": 100,
+    "refYSouth": 1740
+  },
+  "stationIndex": [
+    {
+      "id": "aberdeen",
+      "schematicId": "aberdeen",
+      "name": "Aberdeen",
+      "lat": 39.509031,
+      "lon": -76.164009,
+      "lines": ["11716"],
+      "platformIds": ["11521", "11543"],
+      "departureRouteIds": ["11716"]
+    },
+    {
+      "id": "13640",
+      "schematicId": "accokeek",
+      "name": "Accokeek Park & Ride",
+      "lat": 38.670139,
+      "lon": -77.0071,
+      "lines": ["11723"],
+      "platformIds": ["13640"],
+      "departureRouteIds": ["11722", "11723"]
+    },
+    {
+      "id": "2507",
+      "schematicId": "arundel-mills",
+      "name": "Arundel Mills",
+      "lat": 39.153948,
+      "lon": -76.724242,
+      "lines": ["11694"],
+      "platformIds": ["2507"],
+      "departureRouteIds": ["11694"]
+    },
+    {
+      "id": "11525",
+      "schematicId": "belcamp",
+      "name": "Belcamp Park & Ride",
+      "lat": 39.484233,
+      "lon": -76.247017,
+      "lines": ["11716"],
+      "platformIds": ["11525"],
+      "departureRouteIds": ["11716"]
+    },
+    {
+      "id": "11783",
+      "schematicId": "broken-land",
+      "name": "Broken Land Park & Ride",
+      "lat": 39.174347,
+      "lon": -76.850021,
+      "lines": ["11709", "11713"],
+      "platformIds": ["11783"],
+      "departureRouteIds": ["11707", "11709", "11712", "11713"]
+    },
+    {
+      "id": "11785",
+      "schematicId": "burtonsville",
+      "name": "Burtonsville",
+      "lat": 39.114106,
+      "lon": -76.930596,
+      "lines": ["11694", "11709"],
+      "platformIds": ["11785"],
+      "departureRouteIds": ["11694", "11695", "11707", "11709"]
+    },
+    {
+      "id": "bwi-airport",
+      "schematicId": "bwi-airport",
+      "name": "BWI Airport",
+      "lat": 39.18102,
+      "lon": -76.671683,
+      "lines": ["11694"],
+      "platformIds": ["3317", "3318"],
+      "departureRouteIds": ["11694"]
+    },
+    {
+      "id": "12461",
+      "schematicId": "bwi-marc",
+      "name": "BWI Marshall MARC Station",
+      "lat": 39.192581,
+      "lon": -76.694242,
+      "lines": ["11694"],
+      "platformIds": ["12461"],
+      "departureRouteIds": ["11694", "11697"]
+    },
+    {
+      "id": "charles-center",
+      "schematicId": "charles-center",
+      "name": "Charles Center",
+      "lat": 39.287551,
+      "lon": -76.614881,
+      "lines": ["11698", "11708", "11715", "11716"],
+      "platformIds": ["122", "285", "3661", "506", "516", "519", "66", "67", "68"],
+      "departureRouteIds": ["11697", "11698", "11708", "11714", "11715", "11716"]
+    },
+    {
+      "id": "11548",
+      "schematicId": "charlotte-hall",
+      "name": "Charlotte Hall",
+      "lat": 38.491822,
+      "lon": -76.772249,
+      "lines": ["11724"],
+      "platformIds": ["11548"],
+      "departureRouteIds": ["11724", "11725"]
+    },
+    {
+      "id": "cheyenne",
+      "schematicId": "cheyenne",
+      "name": "Cheyenne Park & Ride",
+      "lat": 39.479816,
+      "lon": -76.384881,
+      "lines": ["11715"],
+      "platformIds": ["11471", "11473"],
+      "departureRouteIds": ["11715"]
+    },
+    {
+      "id": "columbia-mall",
+      "schematicId": "columbia-mall",
+      "name": "Columbia Mall",
+      "lat": 39.212966,
+      "lon": -76.863549,
+      "lines": ["11708", "11709"],
+      "platformIds": ["11779", "11844"],
+      "departureRouteIds": ["11695", "11707", "11708", "11709", "11710", "11711"]
+    },
+    {
+      "id": "2778",
+      "schematicId": "cromwell",
+      "name": "Cromwell Light Rail",
+      "lat": 39.171949,
+      "lon": -76.633198,
+      "lines": ["11698"],
+      "platformIds": ["2778"],
+      "departureRouteIds": ["11698"]
+    },
+    {
+      "id": "13539",
+      "schematicId": "davidsonville",
+      "name": "Davidsonville Park & Ride",
+      "lat": 38.95964,
+      "lon": -76.651511,
+      "lines": ["11702"],
+      "platformIds": ["13539"],
+      "departureRouteIds": ["11699", "11700", "11702", "11703"]
+    },
+    {
+      "id": "11574",
+      "schematicId": "dunkirk",
+      "name": "Dunkirk Park & Ride",
+      "lat": 38.727375,
+      "lon": -76.656347,
+      "lines": ["11730"],
+      "platformIds": ["11574"],
+      "departureRouteIds": ["11730", "11731", "11732"]
+    },
+    {
+      "id": "11608",
+      "schematicId": "equestrian-center",
+      "name": "Equestrian Center Park & Ride",
+      "lat": 38.812589,
+      "lon": -76.745369,
+      "lines": ["11729"],
+      "platformIds": ["11608"],
+      "departureRouteIds": ["11729"]
+    },
+    {
+      "id": "11470",
+      "schematicId": "fallston",
+      "name": "Fallston Park & Ride",
+      "lat": 39.500205,
+      "lon": -76.399383,
+      "lines": ["11715"],
+      "platformIds": ["11470"],
+      "departureRouteIds": ["11715"]
+    },
+    {
+      "id": "12835",
+      "schematicId": "gaithersburg",
+      "name": "Gaithersburg Park & Ride",
+      "lat": 39.147766,
+      "lon": -77.217084,
+      "lines": ["11694"],
+      "platformIds": ["12835"],
+      "departureRouteIds": ["11694", "11696"]
+    },
+    {
+      "id": "13590",
+      "schematicId": "georgia-avenue",
+      "name": "Georgia Ave Park & Ride",
+      "lat": 39.116639,
+      "lon": -77.076016,
+      "lines": ["11694"],
+      "platformIds": ["13590"],
+      "departureRouteIds": ["11694", "11696"]
+    },
+    {
+      "id": "11912",
+      "schematicId": "hagerstown",
+      "name": "Hagerstown Park & Ride",
+      "lat": 39.601879,
+      "lon": -77.732109,
+      "lines": ["11717"],
+      "platformIds": ["11912"],
+      "departureRouteIds": ["11717"]
+    },
+    {
+      "id": "11705",
+      "schematicId": "truman",
+      "name": "Harry S Truman Park & Ride",
+      "lat": 38.979022,
+      "lon": -76.55483,
+      "lines": ["11699"],
+      "platformIds": ["11705"],
+      "departureRouteIds": ["11697", "11699", "11700"]
+    },
+    {
+      "id": "havre-de-grace",
+      "schematicId": "havre-de-grace",
+      "name": "Havre de Grace",
+      "lat": 39.549941,
+      "lon": -76.091627,
+      "lines": ["11716"],
+      "platformIds": ["11519", "11545"],
+      "departureRouteIds": ["11716"]
+    },
+    {
+      "id": "11469",
+      "schematicId": "hickory",
+      "name": "Hickory Park & Ride",
+      "lat": 39.570696,
+      "lon": -76.351952,
+      "lines": ["11715"],
+      "platformIds": ["11469"],
+      "departureRouteIds": ["11715"]
+    },
+    {
+      "id": "hopkins",
+      "schematicId": "hopkins",
+      "name": "Johns Hopkins Hospital",
+      "lat": 39.298451,
+      "lon": -76.591114,
+      "lines": ["11698", "11708", "11715", "11716"],
+      "platformIds": ["12177", "14195", "7528"],
+      "departureRouteIds": ["11697", "11698", "11708", "11710", "11715", "11716"]
+    },
+    {
+      "id": "k-14th",
+      "schematicId": "k-14th",
+      "name": "K St & 14th St NW",
+      "lat": 38.902593,
+      "lon": -77.030139,
+      "lines": ["11699", "11709", "11720", "11723", "11729", "11730", "11731"],
+      "platformIds": ["11582", "11583", "11594", "11595", "11710", "11711", "11718", "11719"],
+      "departureRouteIds": [
+        "11699",
+        "11701",
+        "11703",
+        "11709",
+        "11711",
+        "11720",
+        "11722",
+        "11723",
+        "11725",
+        "11726",
+        "11728",
+        "11729",
+        "11730",
+        "11731"
+      ]
+    },
+    {
+      "id": "k-18th",
+      "schematicId": "k-18th",
+      "name": "K St & 18th St NW",
+      "lat": 38.902589,
+      "lon": -77.043224,
+      "lines": ["11699", "11720", "11723", "11729", "11730", "11731"],
+      "platformIds": ["11585", "11592", "11593", "11712", "11713", "11716", "11717"],
+      "departureRouteIds": [
+        "11699",
+        "11701",
+        "11703",
+        "11720",
+        "11722",
+        "11723",
+        "11725",
+        "11726",
+        "11728",
+        "11729",
+        "11730",
+        "11731"
+      ]
+    },
+    {
+      "id": "12496",
+      "schematicId": "kent-narrows",
+      "name": "Kent Narrows Park & Ride",
+      "lat": 38.971537,
+      "lon": -76.25194,
+      "lines": ["11702"],
+      "platformIds": ["12496"],
+      "departureRouteIds": ["11699", "11701", "11702"]
+    },
+    {
+      "id": "lenfant",
+      "schematicId": "lenfant",
+      "name": "L'Enfant Plaza",
+      "lat": 38.887654,
+      "lon": -77.017313,
+      "lines": [
+        "11702",
+        "11709",
+        "11713",
+        "11719",
+        "11720",
+        "11723",
+        "11724",
+        "11729",
+        "11730",
+        "11731"
+      ],
+      "platformIds": [
+        "11576",
+        "11577",
+        "11600",
+        "11601",
+        "11618",
+        "11621",
+        "11634",
+        "11650",
+        "11796"
+      ],
+      "departureRouteIds": [
+        "11700",
+        "11702",
+        "11707",
+        "11709",
+        "11711",
+        "11712",
+        "11713",
+        "11719",
+        "11720",
+        "11721",
+        "11722",
+        "11723",
+        "11724",
+        "11725",
+        "11726",
+        "11728",
+        "11729",
+        "11730",
+        "11731"
+      ]
+    },
+    {
+      "id": "11684",
+      "schematicId": "la-plata",
+      "name": "La Plata Park & Ride",
+      "lat": 38.549977,
+      "lon": -76.977922,
+      "lines": ["11723"],
+      "platformIds": ["11684"],
+      "departureRouteIds": ["11721", "11723"]
+    },
+    {
+      "id": "7531",
+      "schematicId": "long-gate",
+      "name": "Long Gate Park & Ride",
+      "lat": 39.24681,
+      "lon": -76.820027,
+      "lines": ["11713"],
+      "platformIds": ["7531"],
+      "departureRouteIds": ["11713"]
+    },
+    {
+      "id": "11549",
+      "schematicId": "mattawoman",
+      "name": "Mattawoman-Beantown",
+      "lat": 38.624597,
+      "lon": -76.873549,
+      "lines": ["11724"],
+      "platformIds": ["11549"],
+      "departureRouteIds": ["11724", "11725"]
+    },
+    {
+      "id": "11913",
+      "schematicId": "monocacy",
+      "name": "Monocacy MARC Station",
+      "lat": 39.382827,
+      "lon": -77.394387,
+      "lines": ["11718"],
+      "platformIds": ["11913"],
+      "departureRouteIds": ["11696", "11718"]
+    },
+    {
+      "id": "12763",
+      "schematicId": "myersville",
+      "name": "Myersville Park & Ride",
+      "lat": 39.492448,
+      "lon": -77.567294,
+      "lines": ["11717"],
+      "platformIds": ["12763"],
+      "departureRouteIds": ["11717"]
+    },
+    {
+      "id": "north-capitol",
+      "schematicId": "north-capitol",
+      "name": "N Capitol St & H St",
+      "lat": 38.899973,
+      "lon": -77.008958,
+      "lines": ["11699", "11702"],
+      "platformIds": ["11560", "11561"],
+      "departureRouteIds": ["11699", "11700", "11701", "11702", "11703", "11727", "11732"]
+    },
+    {
+      "id": "11616",
+      "schematicId": "north-beach",
+      "name": "North Beach",
+      "lat": 38.707002,
+      "lon": -76.532759,
+      "lines": ["11729"],
+      "platformIds": ["11616"],
+      "departureRouteIds": ["11729"]
+    },
+    {
+      "id": "14211",
+      "schematicId": "north-frederick",
+      "name": "North Frederick Park & Ride",
+      "lat": 39.46039,
+      "lon": -77.396232,
+      "lines": ["11718"],
+      "platformIds": ["14211"],
+      "departureRouteIds": ["11718"]
+    },
+    {
+      "id": "owings",
+      "schematicId": "owings",
+      "name": "Owings",
+      "lat": 38.717439,
+      "lon": -76.601221,
+      "lines": ["11729"],
+      "platformIds": ["11604", "11615"],
+      "departureRouteIds": ["11729"]
+    },
+    {
+      "id": "penn-10th",
+      "schematicId": "penn-10th",
+      "name": "Pennsylvania Ave & 10th St NW",
+      "lat": 38.893606,
+      "lon": -77.022483,
+      "lines": ["11702", "11719", "11720", "11723", "11724", "11729", "11730", "11731"],
+      "platformIds": ["11578", "11579", "11598", "11760", "11767"],
+      "departureRouteIds": [
+        "11700",
+        "11702",
+        "11719",
+        "11720",
+        "11722",
+        "11723",
+        "11724",
+        "11725",
+        "11728",
+        "11729",
+        "11730",
+        "11731"
+      ]
+    },
+    {
+      "id": "11572",
+      "schematicId": "prince-frederick",
+      "name": "Prince Frederick Park & Ride",
+      "lat": 38.548248,
+      "lon": -76.581118,
+      "lines": ["11731"],
+      "platformIds": ["11572"],
+      "departureRouteIds": ["11731", "11732"]
+    },
+    {
+      "id": "rock-spring",
+      "schematicId": "rock-spring",
+      "name": "Rock Spring",
+      "lat": 39.023904,
+      "lon": -77.135447,
+      "lines": ["11717", "11718"],
+      "platformIds": ["11921", "11922"],
+      "departureRouteIds": ["11717", "11718"]
+    },
+    {
+      "id": "annapolis",
+      "schematicId": "annapolis",
+      "name": "Rowe Blvd & Taylor Ave",
+      "lat": 38.986949,
+      "lon": -76.502886,
+      "lines": ["11698", "11699"],
+      "platformIds": ["11693", "11735"],
+      "departureRouteIds": ["11697", "11698", "11699", "11700"]
+    },
+    {
+      "id": "11784",
+      "schematicId": "scaggsville",
+      "name": "Scaggsville Park & Ride",
+      "lat": 39.146785,
+      "lon": -76.908691,
+      "lines": ["11709"],
+      "platformIds": ["11784"],
+      "departureRouteIds": ["11695", "11707", "11709"]
+    },
+    {
+      "id": "11915",
+      "schematicId": "shady-grove",
+      "name": "Shady Grove Metro",
+      "lat": 39.120179,
+      "lon": -77.163407,
+      "lines": ["11694", "11717", "11718"],
+      "platformIds": ["11915"],
+      "departureRouteIds": ["11694", "11717", "11718"]
+    },
+    {
+      "id": "silver-spring",
+      "schematicId": "silver-spring",
+      "name": "Silver Spring Metro",
+      "lat": 38.994552,
+      "lon": -77.030886,
+      "lines": ["11709"],
+      "platformIds": ["11787", "11910"],
+      "departureRouteIds": ["11707", "11709", "11711"]
+    },
+    {
+      "id": "11836",
+      "schematicId": "snowden-river",
+      "name": "Snowden River Park & Ride",
+      "lat": 39.192988,
+      "lon": -76.811181,
+      "lines": ["11708", "11713"],
+      "platformIds": ["11836"],
+      "departureRouteIds": ["11695", "11708", "11710", "11713"]
+    },
+    {
+      "id": "11546",
+      "schematicId": "st-leonard",
+      "name": "St. Leonard",
+      "lat": 38.468303,
+      "lon": -76.511328,
+      "lines": ["11731"],
+      "platformIds": ["11546"],
+      "departureRouteIds": ["11731"]
+    },
+    {
+      "id": "13635",
+      "schematicId": "stevensville",
+      "name": "Stevensville Park & Ride",
+      "lat": 38.977262,
+      "lon": -76.321233,
+      "lines": ["11702"],
+      "platformIds": ["13635"],
+      "departureRouteIds": ["11697", "11699", "11701", "11702"]
+    },
+    {
+      "id": "11573",
+      "schematicId": "sunderland",
+      "name": "Sunderland Park & Ride",
+      "lat": 38.664203,
+      "lon": -76.604428,
+      "lines": ["11730"],
+      "platformIds": ["11573"],
+      "departureRouteIds": ["11730", "11731"]
+    },
+    {
+      "id": "11914",
+      "schematicId": "urbana",
+      "name": "Urbana Park & Ride",
+      "lat": 39.323398,
+      "lon": -77.355571,
+      "lines": ["11718"],
+      "platformIds": ["11914"],
+      "departureRouteIds": ["11696", "11718"]
+    },
+    {
+      "id": "virginia-ave",
+      "schematicId": "virginia-ave",
+      "name": "Virginia Ave NW",
+      "lat": 38.89386,
+      "lon": -77.04429,
+      "lines": ["11699", "11720", "11723", "11729", "11730", "11731"],
+      "platformIds": ["11937", "11938"],
+      "departureRouteIds": [
+        "11699",
+        "11701",
+        "11703",
+        "11720",
+        "11722",
+        "11723",
+        "11726",
+        "11728",
+        "11729",
+        "11730",
+        "11731"
+      ]
+    },
+    {
+      "id": "waldorf",
+      "schematicId": "waldorf",
+      "name": "Waldorf",
+      "lat": 38.612843,
+      "lon": -76.925112,
+      "lines": ["11719", "11720"],
+      "platformIds": ["11690", "13762"],
+      "departureRouteIds": ["11719", "11720", "11722"]
+    },
+    {
+      "id": "32498",
+      "schematicId": "warner-st",
+      "name": "Warner St",
+      "lat": 39.272209,
+      "lon": -76.628018,
+      "lines": ["11694"],
+      "platformIds": ["32498"],
+      "departureRouteIds": ["11694"]
+    },
+    {
+      "id": "12993",
+      "schematicId": "annapolis-mall",
+      "name": "Westfield Annapolis Mall",
+      "lat": 38.988352,
+      "lon": -76.543583,
+      "lines": ["11698"],
+      "platformIds": ["12993"],
+      "departureRouteIds": ["11697", "11698"]
+    }
+  ]
+}

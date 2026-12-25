@@ -1,0 +1,356 @@
+{
+  "id": "mta-maryland",
+  "name": "MTA Maryland Local Bus",
+  "shortName": "MTA Bus",
+  "serviceArea": "Baltimore, Maryland",
+  "brandColor": "#D71920",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "md"
+  },
+  "bounds": [
+    {
+      "minLat": 39.22,
+      "maxLat": 39.22343,
+      "minLon": -76.72,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 39.22523,
+      "maxLat": 39.23622,
+      "minLon": -76.72,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 39.23742,
+      "maxLat": 39.28226,
+      "minLon": -76.72,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 39.28406,
+      "maxLat": 39.29283,
+      "minLon": -76.72,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 39.29283,
+      "maxLat": 39.29304,
+      "minLon": -76.72,
+      "maxLon": -76.6539
+    },
+    {
+      "minLat": 39.29283,
+      "maxLat": 39.29304,
+      "minLon": -76.65285,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 39.29387,
+      "maxLat": 39.30687,
+      "minLon": -76.72,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 39.29359,
+      "maxLat": 39.29387,
+      "minLon": -76.72,
+      "maxLon": -76.6539
+    },
+    {
+      "minLat": 39.29359,
+      "maxLat": 39.29387,
+      "minLon": -76.65285,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 39.29304,
+      "maxLat": 39.29359,
+      "minLon": -76.72,
+      "maxLon": -76.6539
+    },
+    {
+      "minLat": 39.29304,
+      "maxLat": 39.29359,
+      "minLon": -76.65279,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 39.28226,
+      "maxLat": 39.28406,
+      "minLon": -76.72,
+      "maxLon": -76.62043
+    },
+    {
+      "minLat": 39.28226,
+      "maxLat": 39.28406,
+      "minLon": -76.61863,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 39.23622,
+      "maxLat": 39.23742,
+      "minLon": -76.72,
+      "maxLon": -76.69181
+    },
+    {
+      "minLat": 39.23622,
+      "maxLat": 39.23742,
+      "minLon": -76.69062,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 39.22343,
+      "maxLat": 39.22523,
+      "minLon": -76.72,
+      "maxLon": -76.7047
+    },
+    {
+      "minLat": 39.22343,
+      "maxLat": 39.22523,
+      "minLon": -76.7029,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 39.30773,
+      "maxLat": 39.33,
+      "minLon": -76.72,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 39.30687,
+      "maxLat": 39.30773,
+      "minLon": -76.72,
+      "maxLon": -76.61612
+    },
+    {
+      "minLat": 39.30687,
+      "maxLat": 39.30773,
+      "minLon": -76.61526,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 39.22,
+      "maxLat": 39.33,
+      "minLon": -76.6,
+      "maxLon": -76.52
+    },
+    {
+      "minLat": 39.22,
+      "maxLat": 39.33,
+      "minLon": -76.52,
+      "maxLon": -76.42
+    },
+    {
+      "minLat": 39.33,
+      "maxLat": 39.33759,
+      "minLon": -76.58,
+      "maxLon": -76.37
+    },
+    {
+      "minLat": 39.33929,
+      "maxLat": 39.47,
+      "minLon": -76.58,
+      "maxLon": -76.37
+    },
+    {
+      "minLat": 39.33759,
+      "maxLat": 39.33929,
+      "minLon": -76.58,
+      "maxLon": -76.42019
+    },
+    {
+      "minLat": 39.33759,
+      "maxLat": 39.33929,
+      "minLon": -76.4185,
+      "maxLon": -76.37
+    },
+    {
+      "minLat": 39.33,
+      "maxLat": 39.47,
+      "minLon": -76.7,
+      "maxLon": -76.58
+    },
+    {
+      "minLat": 39.33,
+      "maxLat": 39.42,
+      "minLon": -76.8,
+      "maxLon": -76.7
+    },
+    {
+      "minLat": 39.42,
+      "maxLat": 39.5,
+      "minLon": -76.88,
+      "maxLon": -76.7
+    },
+    {
+      "minLat": 39.3,
+      "maxLat": 39.42,
+      "minLon": -76.88,
+      "maxLon": -76.8
+    },
+    {
+      "minLat": 39.13,
+      "maxLat": 39.36,
+      "minLon": -76.92,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 39.47,
+      "maxLat": 39.52,
+      "minLon": -76.7,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 38.95,
+      "maxLat": 39.22,
+      "minLon": -76.76,
+      "maxLon": -76.48
+    }
+  ],
+  "focus": {
+    "lat": 39.2895,
+    "lon": -76.6147
+  },
+  "cityPresets": [
+    {
+      "name": "Charles Center",
+      "lat": 39.2895,
+      "lon": -76.6147
+    },
+    {
+      "name": "Penn Station",
+      "lat": 39.3073,
+      "lon": -76.6157
+    },
+    {
+      "name": "Mondawmin",
+      "lat": 39.318,
+      "lon": -76.6529
+    },
+    {
+      "name": "Towson",
+      "lat": 39.4015,
+      "lon": -76.6019
+    },
+    {
+      "name": "Johns Hopkins Hospital",
+      "lat": 39.2969,
+      "lon": -76.5942
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "11734",
+    "11735",
+    "11736",
+    "11737",
+    "11738",
+    "11739",
+    "11740",
+    "11741",
+    "11742",
+    "11743",
+    "11744",
+    "11745"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Maryland Department of Transportation Maryland Transit Administration (MDOT MTA); Swiftly",
+    "url": "https://www.mta.maryland.gov/developer-resources",
+    "license": "Data: Maryland Department of Transportation Maryland Transit Administration. MTA does not guarantee the accuracy of the data nor does it warrant or endorse any application that uses this data. Live estimates are provided by Swiftly. No explicit data licence was found; attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "MTA Maryland Local Bus GTFS",
+        "url": "https://feeds.mta.maryland.gov/gtfs/local-bus",
+        "cacheFileName": "mta-maryland-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#D71920",
+    "defaultTextColor": "#FFFFFF",
+    "sourceAgencyIds": ["30034"],
+    "excludedRouteIds": [
+      "11682",
+      "11693",
+      "11704",
+      "11705",
+      "11706",
+      "11694",
+      "11695",
+      "11696",
+      "11697",
+      "11698",
+      "11699",
+      "11700",
+      "11701",
+      "11702",
+      "11703",
+      "11707",
+      "11708",
+      "11709",
+      "11710",
+      "11711",
+      "11712",
+      "11713",
+      "11714",
+      "11715",
+      "11716",
+      "11717",
+      "11718",
+      "11719",
+      "11720",
+      "11721",
+      "11722",
+      "11723",
+      "11724",
+      "11725",
+      "11726",
+      "11727",
+      "11728",
+      "11729",
+      "11730",
+      "11731",
+      "11732",
+      "11733"
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/mta-maryland",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://feeds.mta.maryland.gov/alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York"
+  }
+}

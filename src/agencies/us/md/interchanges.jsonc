@@ -37,11 +37,329 @@
     }
   },
   {
-    "id": "anne-arundel-transit-rta-central-maryland-arundelmillsmall",
+    "id": "anne-arundel-transit-mta-maryland-annearundelcommunitycollege-8c839d69ae8e",
+    "endpoints": [
+      {
+        "agencyId": "anne-arundel-transit",
+        "stationName": "Anne Arundel Community College",
+        "stationId": "aacc"
+      },
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "WEST CAMPUS DR & FINE ARTS BUILDING eb",
+        "feedStopIds": [
+          "10397",
+          "10398",
+          "2826",
+          "2843"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anne-arundel-transit-mta-maryland-annearundelcommunitycollege-d9fd68ea5a84",
+    "endpoints": [
+      {
+        "agencyId": "anne-arundel-transit",
+        "stationName": "Anne Arundel Community College",
+        "stationId": "aacc"
+      },
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "RING RD & WEST CAMPUS (AACC) eb",
+        "feedStopIds": [
+          "10917",
+          "2822"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anne-arundel-transit-mta-maryland-arundelvillageplaza",
+    "endpoints": [
+      {
+        "agencyId": "anne-arundel-transit",
+        "stationName": "Arundel Village Plaza",
+        "stationId": "arundel-village"
+      },
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "RITCHIE HWY & 14TH AVE nb",
+        "feedStopIds": [
+          "12726",
+          "2748",
+          "2749",
+          "2912",
+          "2913",
+          "2914"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anne-arundel-transit-mta-maryland-commuter-bus-davidsonvilleparkride",
+    "endpoints": [
+      {
+        "agencyId": "anne-arundel-transit",
+        "stationName": "Davidsonville Park & Ride",
+        "stationId": "davidsonville"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Davidsonville Park & Ride",
+        "stationId": "davidsonville"
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland-commuter-bus": {
+        "dx": 0,
+        "dy": 28
+      },
+      "anne-arundel-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "anne-arundel-transit-mta-maryland-commuter-bus-trumanparkride",
+    "endpoints": [
+      {
+        "agencyId": "anne-arundel-transit",
+        "stationName": "Truman Park & Ride",
+        "stationId": "truman-pr",
+        "feedStopIds": [
+          "136520",
+          "136521",
+          "136529"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Harry S Truman Park & Ride",
+        "stationId": "truman"
+      }
+    ],
+    "badgeOffsets": {
+      "anne-arundel-transit": {
+        "dx": -70.9,
+        "dy": -28
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "anne-arundel-transit-mta-maryland-commuter-bus-westfieldannapolismall",
+    "endpoints": [
+      {
+        "agencyId": "anne-arundel-transit",
+        "stationName": "Westfield Annapolis Mall",
+        "stationId": "westfield-mall"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Westfield Annapolis Mall",
+        "stationId": "annapolis-mall"
+      }
+    ],
+    "badgeOffsets": {
+      "anne-arundel-transit": {
+        "dx": 0,
+        "dy": -44
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": 84.3,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "anne-arundel-transit-mta-maryland-harundaleplaza",
+    "endpoints": [
+      {
+        "agencyId": "anne-arundel-transit",
+        "stationName": "Harundale Plaza",
+        "stationId": "harundale"
+      },
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "RITCHIE HWY & HARUNDALE PLAZA sb",
+        "feedStopIds": [
+          "12259",
+          "2799",
+          "2800"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anne-arundel-transit-mta-maryland-light-rail-ferndale",
+    "endpoints": [
+      {
+        "agencyId": "anne-arundel-transit",
+        "stationName": "Ferndale",
+        "stationId": "ferndale"
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Ferndale",
+        "stationId": "ferndale"
+      }
+    ],
+    "badgeOffsets": {
+      "anne-arundel-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "mta-maryland-light-rail": {
+        "dx": 84.3,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "anne-arundel-transit-mta-maryland-mta-maryland-commuter-bus-mta-maryland-light-rail-bwiairport",
+    "endpoints": [
+      {
+        "agencyId": "anne-arundel-transit",
+        "stationName": "BWI Airport",
+        "stationId": "bwi-airport",
+        "feedStopIds": [
+          "203210",
+          "203211"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "BWI SOUTHWEST AIRLINES eb LOWER LEVEL",
+        "feedStopIds": [
+          "11175",
+          "3317"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "BWI Airport",
+        "stationId": "bwi-airport",
+        "feedStopIds": [
+          "11175",
+          "11179",
+          "3317",
+          "3318"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "BWI Airport",
+        "stationId": "bwi-airport"
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland-commuter-bus": {
+        "dx": -84,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "mta-maryland-light-rail": {
+        "dx": 0,
+        "dy": 28
+      },
+      "anne-arundel-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "anne-arundel-transit-mta-maryland-mta-maryland-commuter-bus-mta-maryland-light-rail-glenburnielight",
+    "endpoints": [
+      {
+        "agencyId": "anne-arundel-transit",
+        "stationName": "Glen Burnie Light Rail",
+        "stationId": "glen-burnie"
+      },
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Cromwell Light Rail",
+        "feedStopIds": [
+          "14137",
+          "14138",
+          "2777"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Cromwell Light Rail",
+        "stationId": "cromwell"
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Glen Burnie (Cromwell)",
+        "stationId": "glen-burnie"
+      }
+    ],
+    "badgeOffsets": {
+      "anne-arundel-transit": {
+        "dx": -122.75,
+        "dy": -28
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": -131.45,
+        "dy": 0
+      },
+      "mta-maryland-light-rail": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "anne-arundel-transit-mta-maryland-mta-maryland-commuter-bus-roweblvdtaylorave",
+    "endpoints": [
+      {
+        "agencyId": "anne-arundel-transit",
+        "stationName": "MD State Police (Taylor Ave)",
+        "feedStopIds": [
+          "136466",
+          "136488"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "ROWE BLVD & TAYLOR AVE wb",
+        "feedStopIds": [
+          "12730",
+          "13653"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Rowe Blvd & Taylor Ave",
+        "stationId": "annapolis"
+      }
+    ]
+  },
+  {
+    "id": "anne-arundel-transit-mta-maryland-mta-maryland-commuter-bus-rta-central-maryland-arundelmillsmall",
     "endpoints": [
       {
         "agencyId": "anne-arundel-transit",
         "stationName": "Arundel Mills Mall",
+        "stationId": "arundel-mills"
+      },
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "ARUNDEL MILLS SHOPPING CENTER",
+        "feedStopIds": [
+          "2507"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Arundel Mills",
         "stationId": "arundel-mills"
       },
       {
@@ -52,12 +370,19 @@
     ],
     "badgeOffsets": {
       "anne-arundel-transit": {
-        "dx": -117.1,
-        "dy": 0
+        "dx": -117,
+        "dy": 0,
+        "layout": "vertical"
       },
       "rta-central-maryland": {
         "dx": 0,
-        "dy": -36
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": 0,
+        "dy": -36,
+        "layout": "vertical"
       }
     }
   },
@@ -265,7 +590,7 @@
     ]
   },
   {
-    "id": "frederick-transit-marc-monocacymarc",
+    "id": "frederick-transit-marc-mta-maryland-commuter-bus-monocacymarc",
     "endpoints": [
       {
         "agencyId": "frederick-transit",
@@ -284,16 +609,27 @@
           "11945",
           "11971"
         ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Monocacy MARC Station",
+        "stationId": "monocacy"
       }
     ],
     "badgeOffsets": {
-      "marc": {
-        "dx": -65.05,
+      "frederick-transit": {
+        "dx": 28,
         "dy": -28
       },
-      "frederick-transit": {
-        "dx": 0,
-        "dy": -28
+      "marc": {
+        "dx": -69,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": -65,
+        "dy": -28,
+        "layout": "vertical"
       }
     }
   },
@@ -344,6 +680,459 @@
       },
       "marc": {
         "dx": -84.3,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "harford-transit-link-mta-maryland-commuter-bus-abingdonparkride",
+    "endpoints": [
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Abingdon Park & Ride",
+        "stationId": "abingdon-park-and-ride"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "EMMORTON RD & WOODSDALE RD op sb",
+        "feedStopIds": [
+          "11486",
+          "11488"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harford-transit-link-mta-maryland-commuter-bus-edgewatervillage-3703aff2e19f",
+    "endpoints": [
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Edgewater Village",
+        "stationId": "edgewater-village"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "US 40 & PAUL MARTIN DR opp eb",
+        "feedStopIds": [
+          "11536"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harford-transit-link-mta-maryland-commuter-bus-edgewatervillage-e4da60195578",
+    "endpoints": [
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Edgewater Village",
+        "stationId": "edgewater-village"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "US 40 & PAUL MARTIN DR wb",
+        "feedStopIds": [
+          "11528"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harford-transit-link-mta-maryland-commuter-bus-festivalatbelair",
+    "endpoints": [
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Festival at Bel Air",
+        "stationId": "festival-at-bel-air"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "EMMORTON RD & BELAIR SOUTH PKY sb",
+        "feedStopIds": [
+          "11483"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harford-transit-link-mta-maryland-commuter-bus-havredegrace",
+    "endpoints": [
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Office Centre",
+        "feedStopIds": [
+          "160663",
+          "160809",
+          "160887",
+          "169541"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Havre de Grace",
+        "stationId": "havre-de-grace"
+      }
+    ]
+  },
+  {
+    "id": "harford-transit-link-mta-maryland-commuter-bus-joppafarmrdtrimblerd",
+    "endpoints": [
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Joppa Farm Rd & Trimble Rd",
+        "stationId": "joppa-farm-rd"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "US 40 & JOPPA FARM RD wb",
+        "feedStopIds": [
+          "11530",
+          "11534"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harford-transit-link-mta-maryland-commuter-bus-mcdonaldshavredegrace",
+    "endpoints": [
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "McDonald's (Havre de Grace)",
+        "stationId": "mcdonalds-havre-de-grace"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "OTSEGO ST & JUNIATA ST P&R wb",
+        "feedStopIds": [
+          "11520",
+          "11544"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harford-transit-link-mta-maryland-commuter-bus-walmartaberdeen-a92187ece47f",
+    "endpoints": [
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Walmart (Aberdeen)",
+        "stationId": "walmart-aberdeen"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "US 40 & WAL-MART opp wb",
+        "feedStopIds": [
+          "11523"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harford-transit-link-mta-maryland-commuter-bus-walmartaberdeen-cc93dd868832",
+    "endpoints": [
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Walmart (Aberdeen)",
+        "stationId": "walmart-aberdeen"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "US 40 & WAL-MART eb",
+        "feedStopIds": [
+          "11541"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harford-transit-link-mta-maryland-commuter-bus-watersedgehcc-66573137b567",
+    "endpoints": [
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Water's Edge (HCC)",
+        "stationId": "waters-edge"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "US 40 & BATA BLVD wb",
+        "feedStopIds": [
+          "11526"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harford-transit-link-mta-maryland-commuter-bus-watersedgehcc-68a99ec23c6f",
+    "endpoints": [
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Water's Edge (HCC)",
+        "stationId": "waters-edge"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "US 40 & BATA BLVD eb",
+        "feedStopIds": [
+          "11538"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harford-transit-link-mta-maryland-commuter-bus-woodbridgecenter",
+    "endpoints": [
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Woodbridge Center",
+        "stationId": "woodbridge-center"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "US 40 & WOODBRIDGE CTR WAY eb",
+        "feedStopIds": [
+          "11529",
+          "11535"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-mta-maryland-commuter-bus-ride-on-wmata-bus-wmata-rail-silverspring",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Silver Spring",
+        "stationId": "silver-spring",
+        "feedStopIds": [
+          "11957",
+          "11959"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Silver Spring Metro",
+        "stationId": "silver-spring",
+        "feedStopIds": [
+          "11787",
+          "11910"
+        ]
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "Silver Spring Station",
+        "stationId": "silver-spring",
+        "feedStopIds": [
+          "14677",
+          "15572",
+          "17479",
+          "17480",
+          "17481",
+          "17484",
+          "17485",
+          "17486",
+          "17487",
+          "17490",
+          "17604",
+          "17605",
+          "17607",
+          "17609",
+          "1916",
+          "30120",
+          "5814",
+          "5852",
+          "8082",
+          "9748",
+          "9750"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Silver Spring",
+        "stationId": "silver-spring",
+        "feedStopIds": [
+          "2000167",
+          "2000172",
+          "2000186",
+          "2001001",
+          "2001009",
+          "2001140",
+          "2001247",
+          "2005431",
+          "2005434",
+          "2005453",
+          "2005454",
+          "2005455",
+          "2005464",
+          "2005465",
+          "2005466",
+          "2005470",
+          "2005471",
+          "2005472",
+          "2005474"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Silver Spring",
+        "stationId": "silver-spring"
+      }
+    ],
+    "badgeOffsets": {
+      "marc": {
+        "dx": -222.08,
+        "dy": 28
+      },
+      "wmata-bus": {
+        "dx": -75,
+        "dy": -68,
+        "layout": "vertical"
+      },
+      "ride-on": {
+        "dx": 0,
+        "dy": 68,
+        "layout": "vertical"
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": -73,
+        "dy": -60,
+        "layout": "vertical"
+      },
+      "wmata-rail": {
+        "dx": 69,
+        "dy": -60,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "marc-mta-maryland-commuter-bus-rta-central-maryland-dorsey",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Dorsey",
+        "stationId": "dorsey"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "DORSEY MARC nb",
+        "feedStopIds": [
+          "12008",
+          "12025"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Dorsey MARC Station",
+        "feedStopIds": [
+          "2560817"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-mta-maryland-halethorpe",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Halethorpe",
+        "stationId": "halethorpe"
+      },
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "WINANS AVE & POTOMAC AVE nb",
+        "feedStopIds": [
+          "12343",
+          "12346",
+          "5502"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-mta-maryland-light-rail-baltimorecamden",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Baltimore Camden Station",
+        "stationId": "camden-station"
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Camden Station",
+        "stationId": "camden-station"
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland-light-rail": {
+        "dx": -53.5,
+        "dy": 0
+      },
+      "marc": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "marc-mta-maryland-martinstateairport",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Martin State Airport",
+        "stationId": "martin-state-airport"
+      },
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "EASTERN BLVD & MARTIN STATE AIRPORT MARC STATION wb",
+        "feedStopIds": [
+          "14261",
+          "4769",
+          "7566"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-mta-maryland-westbaltimore",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "West Baltimore",
+        "stationId": "west-baltimore",
+        "feedStopIds": [
+          "11981",
+          "11995"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "West Baltimore MARC",
+        "stationId": "west-baltimore-marc",
+        "feedStopIds": [
+          "10544",
+          "14108",
+          "14109",
+          "14110",
+          "14152",
+          "3010",
+          "3011",
+          "3235",
+          "3238",
+          "4676",
+          "4681",
+          "6414",
+          "6418",
+          "6472",
+          "6476"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland": {
+        "dx": 0,
+        "dy": 36
+      },
+      "marc": {
+        "dx": -65.05,
         "dy": -28
       }
     }
@@ -525,117 +1314,6 @@
           "10032",
           "10033",
           "16031"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "marc-ride-on-wmata-bus-wmata-rail-silverspring",
-    "endpoints": [
-      {
-        "agencyId": "marc",
-        "stationName": "Silver Spring",
-        "stationId": "silver-spring",
-        "feedStopIds": [
-          "11957",
-          "11959"
-        ]
-      },
-      {
-        "agencyId": "ride-on",
-        "stationName": "Silver Spring Station",
-        "stationId": "silver-spring",
-        "feedStopIds": [
-          "14677",
-          "15572",
-          "17479",
-          "17480",
-          "17481",
-          "17484",
-          "17485",
-          "17486",
-          "17487",
-          "17490",
-          "17604",
-          "17605",
-          "17607",
-          "17609",
-          "1916",
-          "30120",
-          "5814",
-          "5852",
-          "8082",
-          "9748",
-          "9750"
-        ]
-      },
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Silver Spring",
-        "stationId": "silver-spring",
-        "feedStopIds": [
-          "2000167",
-          "2000172",
-          "2000186",
-          "2001001",
-          "2001009",
-          "2001140",
-          "2001247",
-          "2005431",
-          "2005434",
-          "2005453",
-          "2005454",
-          "2005455",
-          "2005464",
-          "2005465",
-          "2005466",
-          "2005470",
-          "2005471",
-          "2005472",
-          "2005474"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Silver Spring",
-        "stationId": "silver-spring"
-      }
-    ],
-    "badgeOffsets": {
-      "marc": {
-        "dx": -73,
-        "dy": 48,
-        "layout": "vertical"
-      },
-      "wmata-bus": {
-        "dx": 75,
-        "dy": 28,
-        "layout": "vertical"
-      },
-      "ride-on": {
-        "dx": -161.88,
-        "dy": 28
-      },
-      "wmata-rail": {
-        "dx": -69,
-        "dy": -48,
-        "layout": "vertical"
-      }
-    }
-  },
-  {
-    "id": "marc-rta-central-maryland-dorsey",
-    "endpoints": [
-      {
-        "agencyId": "marc",
-        "stationName": "Dorsey",
-        "stationId": "dorsey"
-      },
-      {
-        "agencyId": "rta-central-maryland",
-        "stationName": "Dorsey MARC Station",
-        "feedStopIds": [
-          "2560817"
         ]
       }
     ]
@@ -870,8 +1548,1544 @@
     ]
   },
   {
-    "id": "ride-on-rta-central-maryland-mallincolumbia",
+    "id": "mta-maryland-commuter-bus-ride-on-gaithersburgparkride",
     "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Gaithersburg Park & Ride",
+        "stationId": "gaithersburg"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "QUINCE ORCHARD RD & GAITHERSBURG PARK & RIDE",
+        "feedStopIds": [
+          "16065",
+          "5152"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-ride-on-scaggsvilleparkride",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Scaggsville Park & Ride",
+        "stationId": "scaggsville"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "Maple Lawn WB & Maple Lawn Blvd",
+        "feedStopIds": [
+          "30304",
+          "30305"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-ride-on-wmata-bus-burtonsville",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Burtonsville",
+        "stationId": "burtonsville"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "Burtonsville Park & Ride",
+        "stationId": "burtonsville"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Burtonsville Ctr+National Dr",
+        "feedStopIds": [
+          "2000961",
+          "2001436",
+          "2005530",
+          "2005531",
+          "2005534",
+          "2005535"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland-commuter-bus": {
+        "dx": 0,
+        "dy": -36
+      },
+      "ride-on": {
+        "dx": -68.9,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-commuter-bus-ride-on-wmata-bus-georgiaaveparkride",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Georgia Ave Park & Ride",
+        "stationId": "georgia-avenue"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "ICC PARK & RIDE LOT & GEORGIA AVE",
+        "feedStopIds": [
+          "17475"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Georgia Av-ICC P+R+Bus Shelter",
+        "feedStopIds": [
+          "2005488"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-ride-on-wmata-bus-rockspring-77a10cce241d",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Rock Spring",
+        "stationId": "rock-spring"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "FERNWOOD RD & DEMOCRACY BLVD",
+        "feedStopIds": [
+          "15358",
+          "15360",
+          "1734",
+          "1736",
+          "2206",
+          "2214"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Fernwood Rd+Rock Spring Ct",
+        "feedStopIds": [
+          "2000365",
+          "2000369",
+          "2000371",
+          "2000381",
+          "2000382"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-ride-on-wmata-bus-rockspring-9501a226c161",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Rock Spring",
+        "stationId": "rock-spring"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "FERNWOOD RD & ROCK SPRING DR",
+        "feedStopIds": [
+          "2208",
+          "2210",
+          "7800",
+          "8408",
+          "8409",
+          "8414"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Fernwood Rd+Rock Spring Dr",
+        "feedStopIds": [
+          "2000396",
+          "2000397"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-ride-on-wmata-rail-shadygrovemetro",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Shady Grove Metro",
+        "stationId": "shady-grove"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "Shady Grove Station",
+        "stationId": "shady-grove",
+        "feedStopIds": [
+          "14601",
+          "14776",
+          "5188",
+          "5190",
+          "5232",
+          "6000",
+          "6002",
+          "6006",
+          "6008",
+          "6010",
+          "6012",
+          "6014",
+          "6110",
+          "6112",
+          "8974"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Shady Grove",
+        "stationId": "shady-grove"
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland-commuter-bus": {
+        "dx": 75,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "ride-on": {
+        "dx": 79,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "wmata-rail": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-commuter-bus-rta-central-maryland-clarysforest",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "LITTLE PATUXENT & HICKORY RDG op sb",
+        "feedStopIds": [
+          "11776",
+          "11888"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Clary's Forest",
+        "stationId": "clary"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-rta-central-maryland-columbia100pkwy",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "COLUMBIA 100 PKY & EXEC PK DR fs sb",
+        "feedStopIds": [
+          "11931",
+          "12060"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Columbia 100 Pkwy",
+        "stationId": "col100"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-rta-central-maryland-elkridgecorners",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "WASHINGTON BLVD & MONTGOMERY RD sb",
+        "feedStopIds": [
+          "11883",
+          "12075"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Elkridge Corners",
+        "stationId": "elkridge"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-rta-central-maryland-hightorhill",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "PHELPS LUCK DR & HIGH TOR HILL opp",
+        "feedStopIds": [
+          "11932",
+          "12058"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "High Tor Hill",
+        "stationId": "high-tor"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-rta-central-maryland-howardcountyhospital-7abdb17b8d21",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "LITTLE PATUXENT & CEDAR LA eb",
+        "feedStopIds": [
+          "11777"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Howard County Hospital",
+        "stationId": "hch"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-rta-central-maryland-howardcountyhospital-ccc5548c0c73",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "LITTLE PATUXENT & CEDAR LA wb",
+        "feedStopIds": [
+          "11887"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Howard County Hospital",
+        "stationId": "hch"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-rta-central-maryland-marylandfoodcenter-3d190079546b",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "ASSATEAGUE DR & WASHINGTON BLVD wb",
+        "feedStopIds": [
+          "11875",
+          "12131"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Maryland Food Center",
+        "stationId": "food-center"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-rta-central-maryland-marylandfoodcenter-a088f55ac679",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "ASSATEAGUE DR & CONOWINGO AVE wb",
+        "feedStopIds": [
+          "11874",
+          "12132"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Maryland Food Center",
+        "stationId": "food-center"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-rta-central-maryland-oaklandmills",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "OAKLAND MILLS & VILLAGE CTR nb",
+        "feedStopIds": [
+          "11810",
+          "11906"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Oakland Mills",
+        "stationId": "oakland-mills"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-rta-central-maryland-snowdenriverparkride",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Snowden River Park & Ride",
+        "stationId": "snowden-river"
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Snowden River Park & Ride",
+        "feedStopIds": [
+          "2560818"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-rta-central-maryland-snowdensquare",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "ROB FULTON & SOLAR WALK wb",
+        "feedStopIds": [
+          "11852",
+          "11853",
+          "11867"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Snowden Square",
+        "stationId": "snowden"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-16staspenst",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "16TH ST & ASPEN ST NW nb",
+        "feedStopIds": [
+          "11788",
+          "11909"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "16 St & Aspen St",
+        "stationId": "aspen-16"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-16stirvingst",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "16TH ST & HARVARD ST NW nb",
+        "feedStopIds": [
+          "11818",
+          "11900"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "16 St & Irving St",
+        "stationId": "irving-16"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-16stmst",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "16TH ST & M ST NW",
+        "feedStopIds": [
+          "11790",
+          "11801"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "16 St & M St",
+        "stationId": "m-st-16"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-8stmstse-45d938dc3971",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "M ST & ISAAC HULL AVE SE eb",
+        "feedStopIds": [
+          "11553",
+          "11569"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "8 St & M St SE",
+        "stationId": "navy-yard"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-8stmstse-c7bf29e061b1",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "M ST & 9TH ST SE eb",
+        "feedStopIds": [
+          "11570",
+          "13629"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "8 St & M St SE",
+        "stationId": "navy-yard"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-8stmstse-e6af760aaf2c",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "M ST & 8 & 9TH STS mid eb",
+        "feedStopIds": [
+          "11795"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "8 St & M St SE",
+        "stationId": "navy-yard"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-galleryplacechinatown",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "MASSACHUSETTES AVE & 5TH ST NW eb",
+        "feedStopIds": [
+          "11707",
+          "11722"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Gallery Place-Chinatown",
+        "stationId": "gallery-place"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-metrocenter",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "11TH ST & I (EYE) ST NW sb",
+        "feedStopIds": [
+          "11708",
+          "11721",
+          "13633"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Metro Center",
+        "stationId": "metro-center"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-wmata-rail-archives",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "PENNSYLVANIA AVE BETWEEN 4TH & 6TH ST NW (CANADIAN EMBASSY)",
+        "feedStopIds": [
+          "11761",
+          "12046",
+          "13638"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Archives",
+        "stationId": "archives",
+        "feedStopIds": [
+          "1000846",
+          "1000880",
+          "1000886",
+          "1000889",
+          "1000928",
+          "1000930",
+          "1003033",
+          "1003265",
+          "1003398"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Archives",
+        "stationId": "archives"
+      }
+    ],
+    "badgeOffsets": {
+      "wmata-rail": {
+        "dx": 71,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "wmata-bus": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-wmata-rail-capitolsouth",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "INDEPENDENCE AVE & 1ST ST SE wb",
+        "feedStopIds": [
+          "11575",
+          "11602"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Independence Av SE+1 St SE",
+        "feedStopIds": [
+          "1000736",
+          "1003402"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Capitol South",
+        "stationId": "capitol-south"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-wmata-rail-farragutnorth",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "18TH ST & M ST NW nb",
+        "feedStopIds": [
+          "11898"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Connecticut Av NW+M St NW",
+        "feedStopIds": [
+          "1001276",
+          "1001295",
+          "1001326",
+          "1001343"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Farragut North",
+        "stationId": "farragut-north"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-wmata-rail-federalcentersw",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "4TH ST & C ST SW sb",
+        "feedStopIds": [
+          "11556",
+          "11557",
+          "11565",
+          "11566"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Independence Av SW+4 St SW",
+        "feedStopIds": [
+          "1000729",
+          "1000735"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Federal Center SW",
+        "stationId": "federal-center-sw"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-wmata-rail-mcphersonsq",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "G ST & 14TH ST NW fs eb",
+        "feedStopIds": [
+          "11758",
+          "13639"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "McPherson Sq",
+        "stationId": "mcpherson-sq",
+        "feedStopIds": [
+          "1001093",
+          "1001141",
+          "1001169",
+          "1001178",
+          "1001185",
+          "1001187",
+          "1001191",
+          "1001199",
+          "1001209",
+          "1001220",
+          "1001221",
+          "1001222",
+          "1001231",
+          "1001239",
+          "1001244",
+          "1001259",
+          "1003467",
+          "1003703",
+          "1003944"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "McPherson Sq",
+        "stationId": "mcpherson-sq"
+      }
+    ],
+    "badgeOffsets": {
+      "wmata-bus": {
+        "dx": 0,
+        "dy": 36
+      },
+      "wmata-rail": {
+        "dx": 0,
+        "dy": 36
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-wmata-rail-metrocenter",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "11TH ST & F ST NW sb",
+        "feedStopIds": [
+          "11581",
+          "11791",
+          "11798",
+          "32504"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Metro Center",
+        "stationId": "metro-center",
+        "feedStopIds": [
+          "1001005",
+          "1001042",
+          "1001049",
+          "1001051",
+          "1001054",
+          "1001061",
+          "1001068",
+          "1001073",
+          "1001085",
+          "1001108",
+          "1001110",
+          "1001114",
+          "1001159",
+          "1001184",
+          "1003466",
+          "1003679",
+          "1003957",
+          "1003958"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Metro Center",
+        "stationId": "metro-center"
+      }
+    ],
+    "badgeOffsets": {
+      "wmata-rail": {
+        "dx": 74.9,
+        "dy": -28
+      },
+      "wmata-bus": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-wmata-rail-navyyardballpark",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "M ST & NEW JERSEY AVE SE (NAVY YARD)",
+        "feedStopIds": [
+          "13627",
+          "13630"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "M St SE+New Jersey Av SE",
+        "feedStopIds": [
+          "1000505",
+          "1000509",
+          "1003032",
+          "1003148"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Navy Yard-Ballpark",
+        "stationId": "navy-yard-ballpark"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-wmata-rail-smithsonian",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "INDEPENDENCE AVE & 14TH ST SW wb",
+        "feedStopIds": [
+          "11636",
+          "11648",
+          "11738"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Independence Av SW+14 St SW",
+        "feedStopIds": [
+          "1000710",
+          "1000712",
+          "1000721",
+          "1000733",
+          "1000742",
+          "1002966"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Smithsonian",
+        "stationId": "smithsonian"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-wmata-rail-suitland",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "SUITLAND METRO STATION",
+        "feedStopIds": [
+          "11551"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Suitland+Bay H",
+        "feedStopIds": [
+          "3000651",
+          "3000664",
+          "3002827",
+          "3002844",
+          "3003297",
+          "3003362",
+          "3004091",
+          "3004094"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Suitland",
+        "stationId": "suitland"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-wmata-bus-wmata-rail-waterfront",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "M ST & 4TH ST SW wb",
+        "feedStopIds": [
+          "11555",
+          "11567"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "M St SW+4 St SW",
+        "feedStopIds": [
+          "1000486",
+          "1000496",
+          "1000498",
+          "1000511",
+          "1000517",
+          "1003690",
+          "1004046",
+          "1004047"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Waterfront",
+        "stationId": "waterfront"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-light-rail-rabbittransit-huntvalley",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Hunt Valley",
+        "stationId": "hunt-valley"
+      },
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "Hunt Valley Light Rail",
+        "feedStopIds": [
+          "1050"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-cityhall-061a0e04fccf",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "City Hall",
+        "stationId": "city-hall"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "BALTIMORE ST & CALVERT ST fs eb",
+        "feedStopIds": [
+          "814"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-cityhall-eb4c415d068d",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "City Hall",
+        "stationId": "city-hall"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "GAY ST & LEXINGTON ST fs nb",
+        "feedStopIds": [
+          "816"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-essex-05e151701768",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Essex",
+        "stationId": "essex"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "EASTERN BLVD & ESSEX PARK & RIDE wb",
+        "feedStopIds": [
+          "7585"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-essex-92a70cea79d8",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Essex",
+        "stationId": "essex"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "EASTERN BLVD & VIRGINIA AVE eb",
+        "feedStopIds": [
+          "7597"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-lombardstcharlesst",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Lombard St & Charles St",
+        "stationId": "lombard-charles"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "LOMBARD ST & HOPKINS PL wb",
+        "feedStopIds": [
+          "1341"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-mountvernon-1038d60227e3",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Mount Vernon",
+        "stationId": "mt-vernon"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "CHARLES ST & MT VERNON PL nb",
+        "feedStopIds": [
+          "524"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-mountvernon-3b33448a33ac",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Mount Vernon",
+        "stationId": "mt-vernon"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "CENTRE ST & GUILFORD AVE eb",
+        "feedStopIds": [
+          "11472"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-mountvernon-51a019641b22",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Mount Vernon",
+        "stationId": "mt-vernon"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "SAINT PAUL ST & MADISON ST sb",
+        "feedStopIds": [
+          "509"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-mountvernon-52631181f9f4",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Mount Vernon",
+        "stationId": "mt-vernon"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "CHARLES ST & HAMILTON ST nb",
+        "feedStopIds": [
+          "523"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-mountvernon-853c2aef9c7a",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Mount Vernon",
+        "stationId": "mt-vernon"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "SAINT PAUL ST between MONUMENT ST & CENTRE ST sb",
+        "feedStopIds": [
+          "511"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-mta-maryland-light-rail-baltimorearena",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Lombard St & Howard St",
+        "feedStopIds": [
+          "1342",
+          "1343",
+          "1344",
+          "14132",
+          "14133",
+          "14134",
+          "14162",
+          "1876",
+          "2067",
+          "2069",
+          "2323",
+          "504"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "HOWARD ST & FAYETTE ST nb",
+        "feedStopIds": [
+          "10568",
+          "12036",
+          "1342",
+          "1343",
+          "2067",
+          "2069",
+          "2323",
+          "504",
+          "64"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Baltimore Arena",
+        "stationId": "baltimore-arena"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-mta-maryland-light-rail-conventioncenter",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "HOWARD ST & PRATT ST fs nb",
+        "feedStopIds": [
+          "1265",
+          "13723",
+          "5000",
+          "7524",
+          "7529"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "HOWARD ST & PRATT ST fs nb",
+        "feedStopIds": [
+          "13664",
+          "7524",
+          "7529"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Convention Center",
+        "stationId": "convention-center"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-mta-maryland-light-rail-mta-maryland-metro-lexingtonmarket",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Lexington Market",
+        "stationId": "lexington-market",
+        "feedStopIds": [
+          "1013",
+          "1014",
+          "10545",
+          "125",
+          "126",
+          "127",
+          "1345",
+          "1870",
+          "1872",
+          "2072",
+          "2936",
+          "3031",
+          "3034",
+          "3035",
+          "3215",
+          "3218",
+          "3220",
+          "501",
+          "502",
+          "503",
+          "7198",
+          "7540",
+          "809",
+          "8444"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "HOWARD ST & LEXINGTON ST nb",
+        "feedStopIds": [
+          "2072",
+          "2936"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Lexington Market",
+        "stationId": "lexington-market"
+      },
+      {
+        "agencyId": "mta-maryland-metro",
+        "stationName": "Lexington Market",
+        "stationId": "lexington-market"
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland": {
+        "dx": 0,
+        "dy": 28
+      },
+      "mta-maryland-light-rail": {
+        "dx": -73,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "mta-maryland-metro": {
+        "dx": 113.07,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-mta-maryland-light-rail-mta-maryland-metro-statecenter",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "State Center",
+        "stationId": "state-center",
+        "feedStopIds": [
+          "1864",
+          "2174",
+          "2175",
+          "4013",
+          "4014",
+          "4070",
+          "4902",
+          "4903",
+          "5003",
+          "5191",
+          "5232",
+          "5233"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "EUTAW ST & 29TH DIVISION ST nb",
+        "feedStopIds": [
+          "11487",
+          "5233"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Cultural Center / State Center",
+        "stationId": "cultural-center"
+      },
+      {
+        "agencyId": "mta-maryland-metro",
+        "stationName": "State Center",
+        "stationId": "state-center"
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland": {
+        "dx": 73,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "mta-maryland-light-rail": {
+        "dx": -73,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "mta-maryland-metro": {
+        "dx": 113.07,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-mta-maryland-metro-charlescenter",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Charles Center",
+        "stationId": "charles-center",
+        "feedStopIds": [
+          "10567",
+          "12571",
+          "1605",
+          "285",
+          "3036",
+          "3038",
+          "3040",
+          "3048",
+          "3208",
+          "3210",
+          "3211",
+          "3213",
+          "3366",
+          "3368",
+          "3641",
+          "514",
+          "515",
+          "516",
+          "519",
+          "520",
+          "521",
+          "66",
+          "6759"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Charles Center",
+        "stationId": "charles-center",
+        "feedStopIds": [
+          "122",
+          "285",
+          "3661",
+          "503",
+          "506",
+          "514",
+          "515",
+          "516",
+          "519",
+          "520",
+          "521",
+          "66",
+          "67",
+          "68"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-metro",
+        "stationName": "Charles Center",
+        "stationId": "charles-center"
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland": {
+        "dx": -79,
+        "dy": 56,
+        "layout": "vertical"
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": -79,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "mta-maryland-metro": {
+        "dx": 28,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-mta-maryland-metro-cityhall",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "City Hall",
+        "stationId": "city-hall",
+        "feedStopIds": [
+          "1009",
+          "10534",
+          "1336",
+          "282",
+          "283",
+          "3395",
+          "3897",
+          "7192",
+          "814",
+          "815",
+          "816",
+          "8420",
+          "8928"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "FAYETTE ST & GAY ST wb",
+        "feedStopIds": [
+          "283",
+          "3395"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-metro",
+        "stationName": "Shot Tower",
+        "stationId": "shot-tower"
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland": {
+        "dx": -79,
+        "dy": 44,
+        "layout": "vertical"
+      },
+      "mta-maryland-metro": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-mta-maryland-metro-johnshopkinshospital",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Johns Hopkins Hospital",
+        "stationId": "johns-hopkins-hospital",
+        "feedStopIds": [
+          "1002",
+          "12177",
+          "13340",
+          "13797",
+          "13798",
+          "14028",
+          "14142",
+          "2662",
+          "2664",
+          "3059",
+          "3197",
+          "4029",
+          "4048",
+          "5732",
+          "827",
+          "8408",
+          "8422",
+          "8562",
+          "973"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Johns Hopkins Hospital",
+        "stationId": "hopkins",
+        "feedStopIds": [
+          "12177",
+          "14195",
+          "7528"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-metro",
+        "stationName": "Johns Hopkins",
+        "stationId": "johns-hopkins"
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland": {
+        "dx": -75,
+        "dy": 48,
+        "layout": "vertical"
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": 0,
+        "dy": -44
+      },
+      "mta-maryland-metro": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-penn-01c70fd880d0",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Penn Station",
+        "stationId": "penn-station"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "CHARLES ST & CHASE ST nb",
+        "feedStopIds": [
+          "13641"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-penn-457001987524",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Penn Station",
+        "stationId": "penn-station"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "BIDDLE ST & SAINT PAUL ST eb",
+        "feedStopIds": [
+          "4017"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-ride-on-rta-central-maryland-columbiamall",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "COLUMBIA MALL & SOUTH RING RD eb",
+        "feedStopIds": [
+          "11779",
+          "11844"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Columbia Mall",
+        "stationId": "columbia-mall",
+        "feedStopIds": [
+          "11779",
+          "11844"
+        ]
+      },
       {
         "agencyId": "ride-on",
         "stationName": "Little Patuxent Pkwy & Corporate Center Way",
@@ -882,9 +3096,1184 @@
       {
         "agencyId": "rta-central-maryland",
         "stationName": "Mall in Columbia",
-        "stationId": "mall"
+        "stationId": "mall",
+        "feedStopIds": [
+          "2560986",
+          "2561195",
+          "2579376",
+          "3449927",
+          "3449928"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland-commuter-bus": {
+        "dx": -117.1,
+        "dy": -28
+      },
+      "rta-central-maryland": {
+        "dx": -74.9,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-roweblvdtaylorave",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "ROWE BLVD & TAYLOR AVE fs",
+        "feedStopIds": [
+          "10921"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Rowe Blvd & Taylor Ave",
+        "stationId": "annapolis"
       }
     ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-rta-central-maryland-harperschoice",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "HARPERS FARM RD & CEDAR LA eb",
+        "feedStopIds": [
+          "11772"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "HARPERS FARM RD & CEDAR LA eb",
+        "feedStopIds": [
+          "11772",
+          "11892"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Harper's Choice",
+        "stationId": "harper"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-rta-central-maryland-wildelake",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "TWIN RIVERS RD & HARPERS FARM RD fs eb",
+        "feedStopIds": [
+          "11805"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "TWIN RIVERS RD & HARPERS FARM RD fs eb",
+        "feedStopIds": [
+          "11805",
+          "11806",
+          "11846",
+          "11847"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Wilde Lake",
+        "stationId": "wilde"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-ummedicalcenter-289f1e6365e4",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "UM Medical Center",
+        "stationId": "um-medical-center"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "BALTIMORE ST & PINE ST fs eb",
+        "feedStopIds": [
+          "3735"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-ummedicalcenter-4706cb064702",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "UM Medical Center",
+        "stationId": "um-medical-center"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "LOMBARD ST & GREENE ST wb",
+        "feedStopIds": [
+          "5196"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-ummedicalcenter-8bd0cbbbcad0",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "UM Medical Center",
+        "stationId": "um-medical-center"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Baltimore St & Paca St",
+        "feedStopIds": [
+          "62"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-commuter-bus-ummedicalcenter-a6333d784aba",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "UM Medical Center",
+        "stationId": "um-medical-center"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "GREENE ST & LOMBARD ST sb fs",
+        "feedStopIds": [
+          "14081"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-bwibusinessdistrict",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "BWI BUSINESS DISTRICT LIGHT RAIL STATION BAY 1",
+        "feedStopIds": [
+          "14119"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "BWI Business District",
+        "stationId": "bwi-business-district"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-cherryhill",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "CHERRY HILL RD & LIGHT RAIL sb",
+        "feedStopIds": [
+          "4920",
+          "9001"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Cherry Hill",
+        "stationId": "cherry-hill"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-coldspringlane",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "COLD SPRING LN & LIGHT RAIL eb",
+        "feedStopIds": [
+          "10665",
+          "12659",
+          "5593",
+          "5661"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Cold Spring Lane",
+        "stationId": "cold-spring-lane"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-fallsroad",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "FALLS RD LIGHT RAIL STATION",
+        "feedStopIds": [
+          "13971",
+          "7853"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Falls Road",
+        "stationId": "falls-road"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-hamburgstreet",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "RUSSELL ST & HAMBURG ST fs nb",
+        "feedStopIds": [
+          "12064"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Hamburg Street",
+        "stationId": "hamburg-street"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-luthervillelight",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Lutherville Light Rail",
+        "stationId": "lutherville",
+        "feedStopIds": [
+          "14083",
+          "1506",
+          "1507",
+          "1697"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Lutherville",
+        "stationId": "lutherville"
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland-light-rail": {
+        "dx": -65.05,
+        "dy": -28
+      },
+      "mta-maryland": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-mtroyalmica",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "HOWARD ST & JOHN ST sb",
+        "feedStopIds": [
+          "4900"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Mt. Royal / MICA",
+        "stationId": "mt-royal-mica"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-mtvernoncentrestreet",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "CENTRE ST & HOWARD ST eb",
+        "feedStopIds": [
+          "1017",
+          "13822",
+          "13825",
+          "13826",
+          "2073",
+          "2074",
+          "4904",
+          "500",
+          "7200",
+          "7201",
+          "805",
+          "806"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Mt. Vernon (Centre Street)",
+        "stationId": "centre-street"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-mtwashington",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "KELLY AVE & SULGRAVE AVE wb",
+        "feedStopIds": [
+          "4853",
+          "4854",
+          "4855",
+          "5048",
+          "5049"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Mt. Washington",
+        "stationId": "mt-washington"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-northavenue",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "NORTH AVE LIGHT RAIL STATION nb",
+        "feedStopIds": [
+          "12557",
+          "2499",
+          "2500",
+          "2628",
+          "2629",
+          "4898",
+          "4899",
+          "5005",
+          "5006",
+          "7648"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "North Avenue",
+        "stationId": "north-avenue"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-nurseryroad",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "ANNAPOLIS RD & NURSERY RD fs nb",
+        "feedStopIds": [
+          "3304",
+          "3345"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Nursery Road",
+        "stationId": "nursery-road"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-patapscolight",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Patapsco Light Rail",
+        "stationId": "patapsco",
+        "feedStopIds": [
+          "14092",
+          "2737",
+          "5377",
+          "7041"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Patapsco",
+        "stationId": "patapsco"
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland-light-rail": {
+        "dx": -65.05,
+        "dy": 0
+      },
+      "mta-maryland": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-rabbittransit-fairgrounds",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "BUS STOP AT TIMONIUM FAIRGROUNDS LIGHT RAIL STATION sb",
+        "feedStopIds": [
+          "1750"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Fairgrounds",
+        "stationId": "fairgrounds"
+      },
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "Timonium Light Rail",
+        "feedStopIds": [
+          "1063"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-rabbittransit-mccormickroad",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "MCCORMICK RD & WIGHT AVE nb",
+        "feedStopIds": [
+          "10640",
+          "14068",
+          "1840"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "McCormick Road",
+        "stationId": "mccormick-road"
+      },
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "McCormick Rd. at Wight Ave. nb",
+        "feedStopIds": [
+          "1052",
+          "1053",
+          "1054"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-rabbittransit-pepperroad",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "MCCORMICK RD & SHAWAN RD nb",
+        "feedStopIds": [
+          "10655",
+          "10657",
+          "14058"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Pepper Road",
+        "stationId": "pepper-road"
+      },
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "McCormick Rd. at Shawan Rd. nb",
+        "feedStopIds": [
+          "1051"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-rabbittransit-warrenroad",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "BEAVER DAM RD & BEAVER CT nb",
+        "feedStopIds": [
+          "11446",
+          "1726"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Warren Road",
+        "stationId": "warren-road"
+      },
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "Beaver Dam Rd. at Beaver Ct. nb",
+        "feedStopIds": [
+          "1060",
+          "1061"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-westport",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "ANNAPOLIS RD & KENT ST nb",
+        "feedStopIds": [
+          "4993",
+          "5203"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Westport",
+        "stationId": "westport"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-light-rail-woodberry",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "CLIPPER RD & UNION AVE",
+        "feedStopIds": [
+          "10249",
+          "10494",
+          "8984"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Woodberry",
+        "stationId": "woodberry"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-metro-milfordmill",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "MILFORD MILL METRO STATION BAY 2",
+        "feedStopIds": [
+          "14128",
+          "14129"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-metro",
+        "stationName": "Milford Mill",
+        "stationId": "milford-mill"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-metro-mondawminmetro",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Mondawmin Metro Station",
+        "stationId": "mondawmin",
+        "feedStopIds": [
+          "1058",
+          "13529",
+          "13833",
+          "159",
+          "160",
+          "163",
+          "164",
+          "165",
+          "5245",
+          "6393",
+          "7274",
+          "7308",
+          "755",
+          "757",
+          "758",
+          "8553"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-metro",
+        "stationName": "Mondawmin",
+        "stationId": "mondawmin"
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland": {
+        "dx": 74.75,
+        "dy": -28
+      },
+      "mta-maryland-metro": {
+        "dx": 65.05,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-mta-maryland-metro-oldcourt",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "OLD COURT METRO STATION sb",
+        "feedStopIds": [
+          "6965"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-metro",
+        "stationName": "Old Court",
+        "stationId": "old-court"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-metro-owingsmills",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "OWINGS MILLS METRO STATION BAY 3",
+        "feedStopIds": [
+          "14124",
+          "14125"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-metro",
+        "stationName": "Owings Mills",
+        "stationId": "owings-mills"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-metro-pennnorth",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Penn North",
+        "stationId": "penn-north",
+        "feedStopIds": [
+          "1237",
+          "1365",
+          "1366",
+          "1367",
+          "2503",
+          "2506",
+          "2623",
+          "2625",
+          "32",
+          "783",
+          "8554"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-metro",
+        "stationName": "Penn North",
+        "stationId": "penn-north"
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland": {
+        "dx": -74.75,
+        "dy": 28
+      },
+      "mta-maryland-metro": {
+        "dx": 65.05,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-mta-maryland-metro-reisterstownplaza",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "REISTERSTOWN PLAZA STAT nb",
+        "feedStopIds": [
+          "10309"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-metro",
+        "stationName": "Reisterstown Plaza",
+        "stationId": "reisterstown-plaza"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-metro-rogersavenue",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "ROGERS AVE METRO STATION BAY 6",
+        "feedStopIds": [
+          "1211",
+          "1396",
+          "14093",
+          "14094",
+          "14095",
+          "14096",
+          "14097",
+          "14098",
+          "4824",
+          "4825",
+          "5073",
+          "6057",
+          "6058",
+          "6104",
+          "6106"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-metro",
+        "stationName": "Rogers Avenue",
+        "stationId": "rogers-avenue"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-metro-uptonavenuemarket",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "PENNSYLVANIA AVE& LAURENS ST nb",
+        "feedStopIds": [
+          "1244",
+          "1245",
+          "1357",
+          "1359"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-metro",
+        "stationName": "Upton / Avenue Market",
+        "stationId": "upton"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-mta-maryland-metro-westcoldspring",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "COLD SPRING METRO BUS LOOP",
+        "feedStopIds": [
+          "10668",
+          "10879",
+          "10880",
+          "14111",
+          "5587",
+          "5667",
+          "5669",
+          "6370",
+          "6373",
+          "6506"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-metro",
+        "stationName": "West Cold Spring",
+        "stationId": "west-cold-spring"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-rabbittransit-towson-loop-ejoppardatblackdecker-53fd8956fc12",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "JOPPA RD & BALTIMORE COUNTY PUBLIC SAFETY BUILDING mb wb",
+        "feedStopIds": [
+          "616",
+          "6598"
+        ]
+      },
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "Joppa Rd. just past Black Decker",
+        "feedStopIds": [
+          "362"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "E. Joppa Rd at Black & Decker",
+        "stationId": "black-decker"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-rabbittransit-towson-loop-ejoppardatblackdecker-cf7c63a5d2aa",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "JOPPA RD & MANOR CARE eb",
+        "feedStopIds": [
+          "406",
+          "617"
+        ]
+      },
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "701 E. Joppa Rd.  Black and Decker",
+        "feedStopIds": [
+          "783",
+          "999"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "E. Joppa Rd at Black & Decker",
+        "stationId": "black-decker"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-rabbittransit-towson-loop-towson-08ce2bc2663b",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Towson",
+        "stationId": "towson",
+        "feedStopIds": [
+          "10622",
+          "10654",
+          "10680",
+          "10690",
+          "10712",
+          "12558",
+          "12688",
+          "14135",
+          "14136",
+          "1523",
+          "1674",
+          "1675",
+          "1766",
+          "1770",
+          "1776",
+          "1793",
+          "6564",
+          "6566"
+        ]
+      },
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "235 E. Joppa Rd.  at Virginia Ave.",
+        "feedStopIds": [
+          "243",
+          "874"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "York Rd at Pennsylvania Ave",
+        "stationId": "penn-york",
+        "feedStopIds": [
+          "54873",
+          "54874",
+          "54876",
+          "54900",
+          "54901",
+          "71006"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland": {
+        "dx": -82.45,
+        "dy": 28
+      },
+      "towson-loop": {
+        "dx": -65.05,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-rabbittransit-towson-loop-towson-1db9135eadd2",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Towson",
+        "stationId": "towson"
+      },
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "305 E. Joppa Rd.",
+        "feedStopIds": [
+          "985"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "E. Joppa Rd at Fairmount Ave (WB)",
+        "feedStopIds": [
+          "54870",
+          "54902",
+          "54903"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-rta-central-maryland-walmartcatonsville",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Rolling Rd & Baltimore National Pike",
+        "feedStopIds": [
+          "10878",
+          "180",
+          "7534",
+          "7556"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Walmart Catonsville",
+        "stationId": "catonsville"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-towson-loop-calverthall",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "PUTTY HILL AVE & GOUCHER BLVD fs sb",
+        "feedStopIds": [
+          "412",
+          "613",
+          "6559",
+          "8529"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "Calvert Hall",
+        "stationId": "calvert-hall"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-towson-loop-gbmc",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "GREATER BALTIMORE MEDICAL CENTER",
+        "feedStopIds": [
+          "12164",
+          "2093",
+          "2094",
+          "2392",
+          "2394",
+          "2397"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "GBMC",
+        "stationId": "gbmc"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-towson-loop-lasallerdatsecu",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "8601 LASALLE RD eb",
+        "feedStopIds": [
+          "416",
+          "417",
+          "610",
+          "612",
+          "8541"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "LaSalle Rd at SECU",
+        "stationId": "lasalle"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-towson-loop-sheppardpratt",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "SHEPPARD PRATT HOSPITAL eb",
+        "feedStopIds": [
+          "14148",
+          "395"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "Sheppard Pratt",
+        "stationId": "sheppard-pratt"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-towson-loop-towson",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Towson",
+        "stationId": "towson",
+        "feedStopIds": [
+          "10622",
+          "10654",
+          "10680",
+          "12558",
+          "14135",
+          "14136",
+          "1523",
+          "1674",
+          "1675",
+          "1766",
+          "1770",
+          "1776",
+          "1793",
+          "6564",
+          "6566"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "York Rd at Aigburth Rd",
+        "stationId": "aigburth",
+        "feedStopIds": [
+          "54877",
+          "54878"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland": {
+        "dx": 82.45,
+        "dy": 28
+      },
+      "towson-loop": {
+        "dx": -65.05,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-towson-loop-towsonplace",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "GOUCHER BLVD & PRINCE RD fs nb",
+        "feedStopIds": [
+          "411",
+          "614"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "Towson Place",
+        "stationId": "towson-place"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-towson-loop-westrd",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "YORK RD & WEST RD fs sb",
+        "feedStopIds": [
+          "1513",
+          "1691"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "West Rd",
+        "stationId": "west-rd"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-towson-loop-yorkrdatstjosephhospital-8c2c43971ffb",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "YORK RD & SISTER PIERRE DR sb",
+        "feedStopIds": [
+          "1526"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "York Rd at St. Joseph Hospital",
+        "stationId": "st-joseph"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-towson-loop-yorkrdatstjosephhospital-91c50514813d",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "YORK RD & SISTER PIERRE DR nb",
+        "feedStopIds": [
+          "1671"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "York Rd at St. Joseph Hospital",
+        "stationId": "st-joseph"
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-towson-loop-yorkrdnorthernpkwy",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "York Rd & Northern Pkwy",
+        "stationId": "york-northern",
+        "feedStopIds": [
+          "10710",
+          "1534",
+          "1536",
+          "1663"
+        ]
+      },
+      {
+        "agencyId": "towson-loop",
+        "stationName": "Drumcastle",
+        "stationId": "drumcastle",
+        "feedStopIds": [
+          "222744",
+          "225595"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mta-maryland": {
+        "dx": 80.45,
+        "dy": 0
+      },
+      "towson-loop": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "ride-on-wmata-bus-briggschaneyparkride-af014294901d",
@@ -1669,48 +5058,6 @@
       },
       "wmata-rail": {
         "dx": 65.05,
-        "dy": -28
-      }
-    }
-  },
-  {
-    "id": "ride-on-wmata-rail-shadygrove",
-    "endpoints": [
-      {
-        "agencyId": "ride-on",
-        "stationName": "Shady Grove Station",
-        "stationId": "shady-grove",
-        "feedStopIds": [
-          "14601",
-          "14776",
-          "5188",
-          "5190",
-          "5232",
-          "6000",
-          "6002",
-          "6006",
-          "6008",
-          "6010",
-          "6012",
-          "6014",
-          "6110",
-          "6112",
-          "8974"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Shady Grove",
-        "stationId": "shady-grove"
-      }
-    ],
-    "badgeOffsets": {
-      "ride-on": {
-        "dx": 78.75,
-        "dy": -28
-      },
-      "wmata-rail": {
-        "dx": 0,
         "dy": -28
       }
     }

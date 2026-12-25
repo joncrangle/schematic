@@ -2396,7 +2396,7 @@
     }
   },
   {
-    "id": "amtrak-flixbus-us-harford-transit-link-marc-aberdeenamtrak",
+    "id": "amtrak-flixbus-us-harford-transit-link-marc-mta-maryland-commuter-bus-aberdeenamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -2417,6 +2417,7 @@
         "stationName": "Aberdeen Train Station",
         "stationId": "aberdeen-train-station",
         "feedStopIds": [
+          "160669",
           "160670",
           "160766",
           "160821",
@@ -2432,17 +2433,31 @@
           "11977",
           "12005"
         ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Aberdeen",
+        "stationId": "aberdeen",
+        "feedStopIds": [
+          "11521",
+          "11543"
+        ]
       }
     ],
     "badgeOffsets": {
       "harford-transit-link": {
-        "dx": 60,
-        "dy": 44,
+        "dx": 75,
+        "dy": 28,
         "layout": "vertical"
       },
       "marc": {
-        "dx": -84.3,
-        "dy": -28
+        "dx": -84,
+        "dy": -28,
+        "layout": "vertical"
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": 0,
+        "dy": 28
       }
     }
   },
@@ -2812,6 +2827,17 @@
         "agencyId": "wmata-rail",
         "stationName": "Union Station",
         "stationId": "union-station"
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "N CAPITOL ST & E ST (UNION STATION) nb",
+        "feedStopIds": [
+          "11559",
+          "11562",
+          "11563",
+          "11763",
+          "13749"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -5903,56 +5929,6 @@
     ]
   },
   {
-    "id": "amtrak-marc-baltimore",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Baltimore",
-        "stationId": "baltimore"
-      },
-      {
-        "agencyId": "marc",
-        "stationName": "Baltimore Penn Station",
-        "stationId": "penn-station",
-        "feedStopIds": [
-          "11980",
-          "12002"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "amtrak": {
-        "dx": -55.5,
-        "dy": -28
-      },
-      "marc": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
-  },
-  {
-    "id": "amtrak-marc-bwithurgoodmarshallairport",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Bwi Thurgood Marshall Airport Station",
-        "feedStopIds": [
-          "BWI"
-        ]
-      },
-      {
-        "agencyId": "marc",
-        "stationName": "BWI Marshall Airport",
-        "stationId": "bwi",
-        "feedStopIds": [
-          "11984",
-          "11993"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-marc-harpersferryamtrak",
     "endpoints": [
       {
@@ -5989,6 +5965,121 @@
         "stationId": "martinsburg"
       }
     ]
+  },
+  {
+    "id": "amtrak-marc-mta-maryland-mta-maryland-commuter-bus-bwithurgoodmarshallairport",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Bwi Thurgood Marshall Airport Station",
+        "feedStopIds": [
+          "BWI"
+        ]
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "BWI Marshall Airport",
+        "stationId": "bwi",
+        "feedStopIds": [
+          "11984",
+          "11993"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "BWI MARSHALL MARC STATION sb",
+        "feedStopIds": [
+          "12461"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "BWI Marshall MARC Station",
+        "stationId": "bwi-marc"
+      }
+    ],
+    "badgeOffsets": {
+      "marc": {
+        "dx": -68.9,
+        "dy": 0
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": -53.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "amtrak-marc-mta-maryland-mta-maryland-commuter-bus-mta-maryland-light-rail-baltimore",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Baltimore",
+        "stationId": "baltimore"
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "Baltimore Penn Station",
+        "stationId": "penn-station",
+        "feedStopIds": [
+          "11980",
+          "12002"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "Penn Station",
+        "stationId": "penn-station",
+        "feedStopIds": [
+          "11511",
+          "11837",
+          "2172",
+          "2173",
+          "4016",
+          "4017",
+          "4064",
+          "4065",
+          "493",
+          "494",
+          "495",
+          "528",
+          "529",
+          "531"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "PRESTON ST & MARYLAND AVE wb",
+        "feedStopIds": [
+          "11511"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-light-rail",
+        "stationName": "Penn Station",
+        "stationId": "penn-station"
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": 151.55,
+        "dy": 28
+      },
+      "mta-maryland": {
+        "dx": 68,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "marc": {
+        "dx": 0,
+        "dy": 48,
+        "layout": "vertical"
+      },
+      "mta-maryland-light-rail": {
+        "dx": 28,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-marc-ride-on-wmata-bus-wmata-rail-rockvilleamtrak",
@@ -8295,7 +8386,7 @@
     }
   },
   {
-    "id": "flixbus-us-frederick-transit-marc-frederick",
+    "id": "flixbus-us-frederick-transit-marc-mta-maryland-commuter-bus-frederick",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -8326,6 +8417,13 @@
         "feedStopIds": [
           "11944",
           "11972"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "FREDERICK MARC STATION (BUS)",
+        "feedStopIds": [
+          "13713"
         ]
       }
     ],
@@ -9744,7 +9842,7 @@
     ]
   },
   {
-    "id": "flixbus-us-marc-wmata-bus-wmata-rail-collegepark",
+    "id": "flixbus-us-marc-mta-maryland-commuter-bus-wmata-bus-wmata-rail-collegepark",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -9763,8 +9861,15 @@
         ]
       },
       {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "COLLEGE PARK METRO STATION",
+        "feedStopIds": [
+          "13408"
+        ]
+      },
+      {
         "agencyId": "wmata-bus",
-        "stationName": "College Park+Bay G",
+        "stationName": "College Park+Bay F",
         "feedStopIds": [
           "3004153",
           "3004154",
@@ -10537,6 +10642,92 @@
       },
       "mta-bus": {
         "dx": 28,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-mta-maryland-commuter-bus-wmata-bus-wmata-rail-dupontcircle",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Washington DC (Dupont Circle)",
+        "feedStopIds": [
+          "9b6b5071-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "NEW HAMPSHIRE & DUPONT CIR NW sb",
+        "feedStopIds": [
+          "11819"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "P St NW+20 St NW",
+        "feedStopIds": [
+          "1001375",
+          "1001386",
+          "1001403",
+          "1001436",
+          "1001439",
+          "1001440",
+          "1001447",
+          "1001459",
+          "1001461",
+          "1001473",
+          "1001478",
+          "1002971",
+          "1003955",
+          "1004016",
+          "1005000",
+          "1005001"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Dupont Circle",
+        "stationId": "dupont-circle"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-mta-maryland-mta-maryland-commuter-bus-baltimore",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Baltimore",
+        "stationId": "baltimore",
+        "feedStopIds": [
+          "12a2c399-a17f-44e2-8d1f-7655f95c2689",
+          "d516c4c9-b8e1-48e1-9c09-34bee7e3e860"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland",
+        "stationName": "HAINES ST & WARNER ST eb",
+        "feedStopIds": [
+          "10897",
+          "12671",
+          "13686",
+          "13699",
+          "4996"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Warner St",
+        "stationId": "warner-st"
+      }
+    ],
+    "badgeOffsets": {
+      "flixbus-us": {
+        "dx": -70.9,
+        "dy": -28
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": 0,
         "dy": -28
       }
     }
@@ -12514,45 +12705,6 @@
         "agencyId": "winston-salem-transit",
         "stationName": "Transit Center",
         "stationId": "transit-center"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-wmata-bus-wmata-rail-dupontcircle",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Washington DC (Dupont Circle)",
-        "feedStopIds": [
-          "9b6b5071-3ecb-11ea-8017-02437075395e"
-        ]
-      },
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "P St NW+20 St NW",
-        "feedStopIds": [
-          "1001375",
-          "1001386",
-          "1001403",
-          "1001436",
-          "1001439",
-          "1001440",
-          "1001447",
-          "1001459",
-          "1001461",
-          "1001473",
-          "1001478",
-          "1002971",
-          "1003955",
-          "1004016",
-          "1005000",
-          "1005001"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Dupont Circle",
-        "stationId": "dupont-circle"
       }
     ]
   },

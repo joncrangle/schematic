@@ -1,0 +1,2313 @@
+{
+  "viewBoxWidth": 2640,
+  "viewBoxHeight": 1580,
+  "lines": [
+    {
+      "id": "11734",
+      "name": "CityLink Blue",
+      "color": "#0072BC",
+      "points": [
+        {
+          "x": 80,
+          "y": 820
+        },
+        {
+          "x": 220,
+          "y": 960
+        },
+        {
+          "x": 440,
+          "y": 960
+        },
+        {
+          "x": 540,
+          "y": 860
+        },
+        {
+          "x": 1020,
+          "y": 860
+        },
+        {
+          "x": 1120,
+          "y": 960
+        },
+        {
+          "x": 2360,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "11740",
+      "name": "CityLink Orange",
+      "color": "#E7731F",
+      "points": [
+        {
+          "x": 440,
+          "y": 960
+        },
+        {
+          "x": 2500,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "11742",
+      "name": "CityLink Purple",
+      "color": "#851F83",
+      "points": [
+        {
+          "x": 160,
+          "y": 1240
+        },
+        {
+          "x": 320,
+          "y": 1240
+        },
+        {
+          "x": 600,
+          "y": 960
+        },
+        {
+          "x": 1400,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "11743",
+      "name": "CityLink Red",
+      "color": "#D71920",
+      "points": [
+        {
+          "x": 900,
+          "y": 960
+        },
+        {
+          "x": 1400,
+          "y": 960
+        },
+        {
+          "x": 1400,
+          "y": 100
+        },
+        {
+          "x": 1120,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "11736",
+      "name": "CityLink Gold",
+      "color": "#8A7938",
+      "points": [
+        {
+          "x": 260,
+          "y": 540
+        },
+        {
+          "x": 1880,
+          "y": 540
+        },
+        {
+          "x": 1940,
+          "y": 600
+        },
+        {
+          "x": 1940,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "11738",
+      "name": "CityLink Lime",
+      "color": "#6CA043",
+      "points": [
+        {
+          "x": 200,
+          "y": 100
+        },
+        {
+          "x": 640,
+          "y": 540
+        },
+        {
+          "x": 760,
+          "y": 540
+        },
+        {
+          "x": 880,
+          "y": 660
+        },
+        {
+          "x": 1420,
+          "y": 660
+        },
+        {
+          "x": 1480,
+          "y": 720
+        },
+        {
+          "x": 1480,
+          "y": 1220
+        }
+      ]
+    },
+    {
+      "id": "11741",
+      "name": "CityLink Pink",
+      "color": "#D60080",
+      "points": [
+        {
+          "x": 440,
+          "y": 960
+        },
+        {
+          "x": 660,
+          "y": 740
+        },
+        {
+          "x": 1960,
+          "y": 740
+        },
+        {
+          "x": 2300,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "11737",
+      "name": "CityLink Green",
+      "color": "#008343",
+      "points": [
+        {
+          "x": 1120,
+          "y": 1100
+        },
+        {
+          "x": 1120,
+          "y": 520
+        },
+        {
+          "x": 1180,
+          "y": 460
+        },
+        {
+          "x": 1540,
+          "y": 460
+        },
+        {
+          "x": 1660,
+          "y": 340
+        },
+        {
+          "x": 1660,
+          "y": 190
+        },
+        {
+          "x": 1570,
+          "y": 100
+        },
+        {
+          "x": 1400,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "11744",
+      "name": "CityLink Silver",
+      "color": "#48626F",
+      "points": [
+        {
+          "x": 1280,
+          "y": 1500
+        },
+        {
+          "x": 1120,
+          "y": 1340
+        },
+        {
+          "x": 1120,
+          "y": 340
+        },
+        {
+          "x": 1720,
+          "y": 340
+        },
+        {
+          "x": 1820,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "11739",
+      "name": "CityLink Navy",
+      "color": "#2E3192",
+      "points": [
+        {
+          "x": 540,
+          "y": 440
+        },
+        {
+          "x": 540,
+          "y": 1020
+        },
+        {
+          "x": 620,
+          "y": 1100
+        },
+        {
+          "x": 2080,
+          "y": 1100
+        },
+        {
+          "x": 2340,
+          "y": 1360
+        }
+      ]
+    },
+    {
+      "id": "11735",
+      "name": "CityLink Brown",
+      "color": "#6E4C2F",
+      "points": [
+        {
+          "x": 2240,
+          "y": 160
+        },
+        {
+          "x": 1760,
+          "y": 640
+        },
+        {
+          "x": 1760,
+          "y": 1040
+        },
+        {
+          "x": 1700,
+          "y": 1100
+        },
+        {
+          "x": 900,
+          "y": 1100
+        },
+        {
+          "x": 900,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "11745",
+      "name": "CityLink Yellow",
+      "color": "#F9E500",
+      "points": [
+        {
+          "x": 1260,
+          "y": 820
+        },
+        {
+          "x": 1400,
+          "y": 960
+        },
+        {
+          "x": 1400,
+          "y": 1040
+        },
+        {
+          "x": 1340,
+          "y": 1100
+        },
+        {
+          "x": 840,
+          "y": 1100
+        },
+        {
+          "x": 580,
+          "y": 1360
+        },
+        {
+          "x": 580,
+          "y": 1440
+        },
+        {
+          "x": 640,
+          "y": 1500
+        },
+        {
+          "x": 760,
+          "y": 1500
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "west-baltimore-marc",
+      "name": "West Baltimore MARC",
+      "x": 440,
+      "y": 960,
+      "lines": ["11734", "11740", "11741"],
+      "label": {
+        "x": 415,
+        "y": 938,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "edmondson-village",
+      "name": "Edmondson Village",
+      "x": 300,
+      "y": 960,
+      "lines": ["11734"],
+      "label": {
+        "x": 300,
+        "y": 1000,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cms",
+      "name": "CMS / Woodlawn",
+      "x": 80,
+      "y": 820,
+      "lines": ["11734"],
+      "label": {
+        "x": 107,
+        "y": 820,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lexington-market",
+      "name": "Lexington Market",
+      "x": 860,
+      "y": 860,
+      "lines": ["11734"],
+      "label": {
+        "x": 860,
+        "y": 830,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "um-medical-center",
+      "name": "UM Medical Center",
+      "x": 900,
+      "y": 960,
+      "lines": ["11735", "11740", "11742", "11743"],
+      "label": {
+        "x": 875,
+        "y": 984,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "charles-center",
+      "name": "Charles Center",
+      "x": 1120,
+      "y": 960,
+      "lines": ["11734", "11737", "11740", "11742", "11743", "11744"],
+      "label": {
+        "x": 1145,
+        "y": 938,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "city-hall",
+      "name": "City Hall",
+      "x": 1400,
+      "y": 960,
+      "lines": ["11734", "11740", "11742", "11743", "11745"],
+      "label": {
+        "x": 1375,
+        "y": 984,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fayette-broadway",
+      "name": "Fayette St & Broadway",
+      "x": 1760,
+      "y": 960,
+      "lines": ["11734", "11735", "11740"],
+      "label": {
+        "x": 1735,
+        "y": 938,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fayette-highland",
+      "name": "Fayette St & Highland Ave",
+      "x": 2160,
+      "y": 960,
+      "lines": ["11734", "11740"],
+      "label": {
+        "x": 2160,
+        "y": 930,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bayview",
+      "name": "Johns Hopkins Bayview",
+      "x": 2360,
+      "y": 960,
+      "lines": ["11734", "11740"],
+      "label": {
+        "x": 2360,
+        "y": 1000,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "essex",
+      "name": "Essex",
+      "x": 2500,
+      "y": 960,
+      "lines": ["11740"],
+      "label": {
+        "x": 2527,
+        "y": 960,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lombard-charles",
+      "name": "Lombard St & Charles St",
+      "x": 1120,
+      "y": 1100,
+      "lines": ["11735", "11737", "11739", "11744", "11745"],
+      "label": {
+        "x": 1145,
+        "y": 1124,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fells-point",
+      "name": "Fells Point",
+      "x": 1860,
+      "y": 1100,
+      "lines": ["11739"],
+      "label": {
+        "x": 1860,
+        "y": 1140,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "highlandtown",
+      "name": "Highlandtown",
+      "x": 2080,
+      "y": 1100,
+      "lines": ["11739"],
+      "label": {
+        "x": 2105,
+        "y": 1078,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dundalk",
+      "name": "Dundalk",
+      "x": 2240,
+      "y": 1260,
+      "lines": ["11739"],
+      "label": {
+        "x": 2267,
+        "y": 1260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "watersedge",
+      "name": "Watersedge",
+      "x": 2340,
+      "y": 1360,
+      "lines": ["11739"],
+      "label": {
+        "x": 2367,
+        "y": 1360,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-fulton",
+      "name": "North Ave & Fulton Ave",
+      "x": 540,
+      "y": 540,
+      "lines": ["11736", "11739"],
+      "label": {
+        "x": 515,
+        "y": 564,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mondawmin",
+      "name": "Mondawmin Metro Station",
+      "x": 540,
+      "y": 440,
+      "lines": ["11738", "11739"],
+      "label": {
+        "x": 567,
+        "y": 440,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gwynn-oak",
+      "name": "Liberty Heights & Gwynn Oak",
+      "x": 360,
+      "y": 260,
+      "lines": ["11738"],
+      "label": {
+        "x": 387,
+        "y": 260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "northwest-hospital",
+      "name": "Northwest Hospital",
+      "x": 200,
+      "y": 100,
+      "lines": ["11738"],
+      "label": {
+        "x": 227,
+        "y": 100,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "penn-north",
+      "name": "Penn North",
+      "x": 760,
+      "y": 540,
+      "lines": ["11736", "11738"],
+      "label": {
+        "x": 760,
+        "y": 510,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "state-center",
+      "name": "State Center",
+      "x": 880,
+      "y": 660,
+      "lines": ["11738"],
+      "label": {
+        "x": 880,
+        "y": 700,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "harbor-east",
+      "name": "Harbor East",
+      "x": 1480,
+      "y": 1220,
+      "lines": ["11738"],
+      "label": {
+        "x": 1480,
+        "y": 1260,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walbrook-junction",
+      "name": "Walbrook Junction",
+      "x": 260,
+      "y": 540,
+      "lines": ["11736"],
+      "label": {
+        "x": 260,
+        "y": 510,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-st-paul",
+      "name": "North Ave & St Paul St",
+      "x": 1120,
+      "y": 540,
+      "lines": ["11736", "11737", "11744"],
+      "label": {
+        "x": 1095,
+        "y": 564,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-greenmount",
+      "name": "North Ave & Greenmount Ave",
+      "x": 1400,
+      "y": 540,
+      "lines": ["11736", "11743"],
+      "label": {
+        "x": 1425,
+        "y": 564,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-broadway",
+      "name": "North Ave & Broadway",
+      "x": 1760,
+      "y": 540,
+      "lines": ["11736"],
+      "label": {
+        "x": 1760,
+        "y": 510,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "canton-crossing",
+      "name": "Canton Crossing",
+      "x": 1940,
+      "y": 1240,
+      "lines": ["11736"],
+      "label": {
+        "x": 1967,
+        "y": 1240,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "penn-station",
+      "name": "Penn Station",
+      "x": 1120,
+      "y": 660,
+      "lines": ["11737", "11738", "11744"],
+      "label": {
+        "x": 1145,
+        "y": 684,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mt-vernon",
+      "name": "Mount Vernon",
+      "x": 1120,
+      "y": 740,
+      "lines": ["11737", "11741", "11744"],
+      "label": {
+        "x": 1095,
+        "y": 764,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "guilford-centre",
+      "name": "Guilford Ave & Centre St",
+      "x": 1260,
+      "y": 820,
+      "lines": ["11745"],
+      "label": {
+        "x": 1260,
+        "y": 790,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "33rd-st-paul",
+      "name": "33rd St & St Paul St",
+      "x": 1120,
+      "y": 340,
+      "lines": ["11744"],
+      "label": {
+        "x": 1093,
+        "y": 340,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "33rd-greenmount",
+      "name": "33rd St & Greenmount Ave",
+      "x": 1400,
+      "y": 340,
+      "lines": ["11743", "11744"],
+      "label": {
+        "x": 1375,
+        "y": 318,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "33rd-alameda",
+      "name": "33rd St & The Alameda",
+      "x": 1660,
+      "y": 340,
+      "lines": ["11737", "11744"],
+      "label": {
+        "x": 1685,
+        "y": 364,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "loch-raven-northern",
+      "name": "Loch Raven & Northern Pkwy",
+      "x": 1660,
+      "y": 190,
+      "lines": ["11737"],
+      "label": {
+        "x": 1687,
+        "y": 190,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "towson",
+      "name": "Towson",
+      "x": 1400,
+      "y": 100,
+      "lines": ["11737", "11743"],
+      "label": {
+        "x": 1400,
+        "y": 70,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "york-northern",
+      "name": "York Rd & Northern Pkwy",
+      "x": 1400,
+      "y": 220,
+      "lines": ["11743"],
+      "label": {
+        "x": 1373,
+        "y": 220,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lutherville",
+      "name": "Lutherville Light Rail",
+      "x": 1120,
+      "y": 100,
+      "lines": ["11743"],
+      "label": {
+        "x": 1093,
+        "y": 100,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "morgan-state",
+      "name": "Morgan State University",
+      "x": 1820,
+      "y": 240,
+      "lines": ["11744"],
+      "label": {
+        "x": 1847,
+        "y": 240,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "johns-hopkins-hospital",
+      "name": "Johns Hopkins Hospital",
+      "x": 1760,
+      "y": 740,
+      "lines": ["11735", "11741"],
+      "label": {
+        "x": 1735,
+        "y": 718,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "belair-erdman",
+      "name": "Belair Rd & Erdman Ave",
+      "x": 2000,
+      "y": 400,
+      "lines": ["11735"],
+      "label": {
+        "x": 2027,
+        "y": 400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gardenville",
+      "name": "Gardenville",
+      "x": 2120,
+      "y": 280,
+      "lines": ["11735"],
+      "label": {
+        "x": 2147,
+        "y": 280,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "overlea",
+      "name": "Overlea",
+      "x": 2240,
+      "y": 160,
+      "lines": ["11735"],
+      "label": {
+        "x": 2267,
+        "y": 160,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sinclair-erdman",
+      "name": "Sinclair Ln & Erdman Ave",
+      "x": 2080,
+      "y": 620,
+      "lines": ["11741"],
+      "label": {
+        "x": 2107,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sinclair-moravia",
+      "name": "Sinclair Ln & Moravia Rd",
+      "x": 2200,
+      "y": 500,
+      "lines": ["11741"],
+      "label": {
+        "x": 2227,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cedonia",
+      "name": "Cedonia",
+      "x": 2300,
+      "y": 400,
+      "lines": ["11741"],
+      "label": {
+        "x": 2327,
+        "y": 400,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "irvington",
+      "name": "Irvington",
+      "x": 440,
+      "y": 1120,
+      "lines": ["11742"],
+      "label": {
+        "x": 413,
+        "y": 1120,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "catonsville",
+      "name": "Catonsville",
+      "x": 160,
+      "y": 1240,
+      "lines": ["11742"],
+      "label": {
+        "x": 160,
+        "y": 1280,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "washington-carey",
+      "name": "Washington Blvd & Carey St",
+      "x": 740,
+      "y": 1200,
+      "lines": ["11745"],
+      "label": {
+        "x": 765,
+        "y": 1224,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington-desoto",
+      "name": "Washington Blvd & DeSoto Rd",
+      "x": 620,
+      "y": 1320,
+      "lines": ["11745"],
+      "label": {
+        "x": 647,
+        "y": 1320,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "patapsco",
+      "name": "Patapsco Light Rail",
+      "x": 760,
+      "y": 1500,
+      "lines": ["11745"],
+      "label": {
+        "x": 787,
+        "y": 1500,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "federal-hill",
+      "name": "Light St & Montgomery St",
+      "x": 1120,
+      "y": 1220,
+      "lines": ["11744"],
+      "label": {
+        "x": 1147,
+        "y": 1220,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-baltimore",
+      "name": "South Baltimore Park & Ride",
+      "x": 1120,
+      "y": 1340,
+      "lines": ["11744"],
+      "label": {
+        "x": 1147,
+        "y": 1340,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "curtis-bay",
+      "name": "Curtis Bay",
+      "x": 1280,
+      "y": 1500,
+      "lines": ["11744"],
+      "label": {
+        "x": 1307,
+        "y": 1500,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "11734": [
+      "cms",
+      "edmondson-village",
+      "west-baltimore-marc",
+      "lexington-market",
+      "charles-center",
+      "city-hall",
+      "fayette-broadway",
+      "fayette-highland",
+      "bayview"
+    ],
+    "11740": [
+      "west-baltimore-marc",
+      "um-medical-center",
+      "charles-center",
+      "city-hall",
+      "fayette-broadway",
+      "fayette-highland",
+      "bayview",
+      "essex"
+    ],
+    "11742": ["catonsville", "irvington", "um-medical-center", "charles-center", "city-hall"],
+    "11743": [
+      "um-medical-center",
+      "charles-center",
+      "city-hall",
+      "north-greenmount",
+      "33rd-greenmount",
+      "york-northern",
+      "towson",
+      "lutherville"
+    ],
+    "11736": [
+      "walbrook-junction",
+      "north-fulton",
+      "penn-north",
+      "north-st-paul",
+      "north-greenmount",
+      "north-broadway",
+      "canton-crossing"
+    ],
+    "11738": [
+      "northwest-hospital",
+      "gwynn-oak",
+      "mondawmin",
+      "penn-north",
+      "state-center",
+      "penn-station",
+      "harbor-east"
+    ],
+    "11741": [
+      "west-baltimore-marc",
+      "mt-vernon",
+      "johns-hopkins-hospital",
+      "sinclair-erdman",
+      "sinclair-moravia",
+      "cedonia"
+    ],
+    "11737": [
+      "lombard-charles",
+      "charles-center",
+      "mt-vernon",
+      "penn-station",
+      "north-st-paul",
+      "33rd-alameda",
+      "loch-raven-northern",
+      "towson"
+    ],
+    "11744": [
+      "curtis-bay",
+      "south-baltimore",
+      "federal-hill",
+      "lombard-charles",
+      "charles-center",
+      "mt-vernon",
+      "penn-station",
+      "north-st-paul",
+      "33rd-st-paul",
+      "33rd-greenmount",
+      "33rd-alameda",
+      "morgan-state"
+    ],
+    "11739": [
+      "mondawmin",
+      "north-fulton",
+      "lombard-charles",
+      "fells-point",
+      "highlandtown",
+      "dundalk",
+      "watersedge"
+    ],
+    "11735": [
+      "overlea",
+      "gardenville",
+      "belair-erdman",
+      "johns-hopkins-hospital",
+      "fayette-broadway",
+      "lombard-charles",
+      "um-medical-center"
+    ],
+    "11745": [
+      "guilford-centre",
+      "city-hall",
+      "lombard-charles",
+      "washington-carey",
+      "washington-desoto",
+      "patapsco"
+    ]
+  },
+  "stationAliases": {
+    "id:14108": "west-baltimore-marc",
+    "id:14109": "west-baltimore-marc",
+    "id:14110": "west-baltimore-marc",
+    "id:3695": "edmondson-village",
+    "id:4400": "edmondson-village",
+    "id:4423": "edmondson-village",
+    "id:4708": "edmondson-village",
+    "id:4710": "edmondson-village",
+    "id:4719": "edmondson-village",
+    "id:8391": "edmondson-village",
+    "id:10905": "edmondson-village",
+    "id:340": "edmondson-village",
+    "id:4421": "edmondson-village",
+    "id:4425": "edmondson-village",
+    "id:4426": "edmondson-village",
+    "id:4687": "edmondson-village",
+    "id:4689": "edmondson-village",
+    "id:4691": "edmondson-village",
+    "id:4692": "edmondson-village",
+    "id:6995": "cms",
+    "id:3034": "lexington-market",
+    "id:3035": "lexington-market",
+    "id:3036": "charles-center",
+    "id:3213": "charles-center",
+    "id:3215": "lexington-market",
+    "id:8444": "lexington-market",
+    "id:128": "um-medical-center",
+    "id:11123": "um-medical-center",
+    "id:14086": "um-medical-center",
+    "id:14087": "um-medical-center",
+    "id:14296": "um-medical-center",
+    "id:62": "um-medical-center",
+    "id:66": "charles-center",
+    "id:68": "lombard-charles",
+    "id:285": "charles-center",
+    "id:506": "lombard-charles",
+    "id:515": "charles-center",
+    "id:516": "charles-center",
+    "id:519": "charles-center",
+    "id:520": "charles-center",
+    "id:814": "city-hall",
+    "id:1009": "city-hall",
+    "id:3038": "charles-center",
+    "id:3211": "charles-center",
+    "id:12571": "charles-center",
+    "id:10567": "charles-center",
+    "id:514": "charles-center",
+    "id:521": "charles-center",
+    "id:3210": "charles-center",
+    "id:3208": "charles-center",
+    "id:3641": "charles-center",
+    "id:283": "city-hall",
+    "id:3395": "city-hall",
+    "id:7192": "city-hall",
+    "id:8420": "city-hall",
+    "id:8928": "city-hall",
+    "id:815": "city-hall",
+    "id:816": "city-hall",
+    "id:4467": "fayette-broadway",
+    "id:4470": "fayette-broadway",
+    "id:4471": "fayette-broadway",
+    "id:4650": "fayette-broadway",
+    "id:4652": "fayette-broadway",
+    "id:6326": "fayette-broadway",
+    "id:13800": "fayette-broadway",
+    "id:13803": "fayette-broadway",
+    "id:14160": "fayette-broadway",
+    "id:4483": "fayette-highland",
+    "id:4639": "fayette-highland",
+    "id:10764": "bayview",
+    "id:10765": "bayview",
+    "id:13783": "bayview",
+    "id:2026": "bayview",
+    "id:4533": "essex",
+    "id:4577": "essex",
+    "id:4578": "essex",
+    "id:4589": "essex",
+    "id:7585": "essex",
+    "id:4522": "essex",
+    "id:7597": "essex",
+    "id:70": "lombard-charles",
+    "id:121": "lombard-charles",
+    "id:122": "lombard-charles",
+    "id:1267": "lombard-charles",
+    "id:1338": "lombard-charles",
+    "id:1339": "lombard-charles",
+    "id:3661": "lombard-charles",
+    "id:1268": "lombard-charles",
+    "id:1337": "lombard-charles",
+    "id:1879": "lombard-charles",
+    "id:3645": "lombard-charles",
+    "id:1888": "fells-point",
+    "id:1891": "fells-point",
+    "id:1892": "fells-point",
+    "id:1893": "fells-point",
+    "id:2049": "fells-point",
+    "id:2050": "fells-point",
+    "id:2053": "fells-point",
+    "id:12237": "fells-point",
+    "id:1904": "highlandtown",
+    "id:2037": "highlandtown",
+    "id:2039": "highlandtown",
+    "id:12222": "highlandtown",
+    "id:1943": "dundalk",
+    "id:1978": "dundalk",
+    "id:1979": "dundalk",
+    "id:8655": "watersedge",
+    "id:13681": "watersedge",
+    "id:13682": "watersedge",
+    "id:36": "north-fulton",
+    "id:37": "north-fulton",
+    "id:152": "north-fulton",
+    "id:153": "north-fulton",
+    "id:154": "north-fulton",
+    "id:2509": "north-fulton",
+    "id:2511": "north-fulton",
+    "id:2620": "north-fulton",
+    "id:2618": "north-fulton",
+    "id:35": "north-fulton",
+    "id:159": "mondawmin",
+    "id:160": "mondawmin",
+    "id:755": "mondawmin",
+    "id:1058": "mondawmin",
+    "id:6393": "mondawmin",
+    "id:8553": "mondawmin",
+    "id:13529": "mondawmin",
+    "id:13833": "mondawmin",
+    "id:163": "mondawmin",
+    "id:5245": "mondawmin",
+    "id:7274": "mondawmin",
+    "id:5129": "gwynn-oak",
+    "id:5163": "gwynn-oak",
+    "id:5164": "gwynn-oak",
+    "id:5258": "gwynn-oak",
+    "id:5289": "gwynn-oak",
+    "id:7281": "gwynn-oak",
+    "id:5165": "gwynn-oak",
+    "id:5326": "northwest-hospital",
+    "id:14147": "northwest-hospital",
+    "id:11221": "northwest-hospital",
+    "id:1237": "penn-north",
+    "id:1365": "penn-north",
+    "id:1366": "penn-north",
+    "id:1367": "penn-north",
+    "id:2506": "penn-north",
+    "id:2623": "penn-north",
+    "id:2625": "penn-north",
+    "id:783": "penn-north",
+    "id:2503": "penn-north",
+    "id:32": "penn-north",
+    "id:8554": "penn-north",
+    "id:4014": "state-center",
+    "id:4016": "penn-station",
+    "id:4902": "state-center",
+    "id:11511": "penn-station",
+    "id:11837": "penn-station",
+    "id:9486": "harbor-east",
+    "id:14144": "walbrook-junction",
+    "id:14145": "walbrook-junction",
+    "id:489": "north-st-paul",
+    "id:533": "north-st-paul",
+    "id:2494": "north-st-paul",
+    "id:12301": "north-st-paul",
+    "id:2633": "north-st-paul",
+    "id:1584": "north-greenmount",
+    "id:1618": "north-greenmount",
+    "id:2488": "north-greenmount",
+    "id:2489": "north-greenmount",
+    "id:2639": "north-greenmount",
+    "id:2481": "north-broadway",
+    "id:2647": "north-broadway",
+    "id:12376": "canton-crossing",
+    "id:12513": "canton-crossing",
+    "id:12613": "canton-crossing",
+    "id:493": "penn-station",
+    "id:528": "penn-station",
+    "id:531": "penn-station",
+    "id:4065": "penn-station",
+    "id:494": "penn-station",
+    "id:495": "penn-station",
+    "id:529": "penn-station",
+    "id:4017": "penn-station",
+    "id:2173": "penn-station",
+    "id:4064": "penn-station",
+    "id:509": "mt-vernon",
+    "id:524": "mt-vernon",
+    "id:525": "mt-vernon",
+    "id:13828": "mt-vernon",
+    "id:14165": "mt-vernon",
+    "id:511": "mt-vernon",
+    "id:13827": "mt-vernon",
+    "id:523": "mt-vernon",
+    "id:11472": "mt-vernon",
+    "id:5855": "guilford-centre",
+    "id:480": "33rd-st-paul",
+    "id:482": "33rd-st-paul",
+    "id:543": "33rd-st-paul",
+    "id:545": "33rd-st-paul",
+    "id:546": "33rd-st-paul",
+    "id:12295": "33rd-st-paul",
+    "id:478": "33rd-greenmount",
+    "id:547": "33rd-greenmount",
+    "id:548": "33rd-greenmount",
+    "id:1573": "33rd-greenmount",
+    "id:1574": "33rd-greenmount",
+    "id:1629": "33rd-greenmount",
+    "id:1631": "33rd-greenmount",
+    "id:470": "33rd-alameda",
+    "id:474": "33rd-alameda",
+    "id:555": "33rd-alameda",
+    "id:558": "33rd-alameda",
+    "id:561": "33rd-alameda",
+    "id:4144": "33rd-alameda",
+    "id:4148": "33rd-alameda",
+    "id:4327": "33rd-alameda",
+    "id:475": "33rd-alameda",
+    "id:551": "33rd-alameda",
+    "id:554": "33rd-alameda",
+    "id:440": "loch-raven-northern",
+    "id:449": "loch-raven-northern",
+    "id:583": "loch-raven-northern",
+    "id:1766": "towson",
+    "id:1776": "towson",
+    "id:6564": "towson",
+    "id:6566": "towson",
+    "id:10622": "towson",
+    "id:10654": "towson",
+    "id:10680": "towson",
+    "id:12558": "towson",
+    "id:14135": "towson",
+    "id:14136": "towson",
+    "id:1523": "towson",
+    "id:1674": "towson",
+    "id:1675": "towson",
+    "id:1770": "towson",
+    "id:1793": "towson",
+    "id:1534": "york-northern",
+    "id:1536": "york-northern",
+    "id:1663": "york-northern",
+    "id:10710": "york-northern",
+    "id:14083": "lutherville",
+    "id:14149": "morgan-state",
+    "id:827": "johns-hopkins-hospital",
+    "id:973": "johns-hopkins-hospital",
+    "id:3059": "johns-hopkins-hospital",
+    "id:3197": "johns-hopkins-hospital",
+    "id:8408": "johns-hopkins-hospital",
+    "id:8422": "johns-hopkins-hospital",
+    "id:13340": "johns-hopkins-hospital",
+    "id:13797": "johns-hopkins-hospital",
+    "id:13798": "johns-hopkins-hospital",
+    "id:14028": "johns-hopkins-hospital",
+    "id:1002": "johns-hopkins-hospital",
+    "id:8562": "johns-hopkins-hospital",
+    "id:3080": "belair-erdman",
+    "id:3081": "belair-erdman",
+    "id:3175": "belair-erdman",
+    "id:3176": "belair-erdman",
+    "id:3096": "gardenville",
+    "id:3158": "gardenville",
+    "id:3107": "overlea",
+    "id:3146": "overlea",
+    "id:6553": "overlea",
+    "id:11370": "sinclair-erdman",
+    "id:13829": "sinclair-erdman",
+    "id:903": "sinclair-moravia",
+    "id:932": "sinclair-moravia",
+    "id:11407": "sinclair-moravia",
+    "id:12716": "sinclair-moravia",
+    "id:919": "cedonia",
+    "id:12306": "cedonia",
+    "id:12334": "cedonia",
+    "id:230": "irvington",
+    "id:349": "irvington",
+    "id:351": "irvington",
+    "id:12218": "irvington",
+    "id:231": "irvington",
+    "id:186": "catonsville",
+    "id:387": "catonsville",
+    "id:388": "catonsville",
+    "id:2191": "washington-carey",
+    "id:2193": "washington-carey",
+    "id:2311": "washington-carey",
+    "id:2312": "washington-carey",
+    "id:2217": "washington-desoto",
+    "id:2288": "washington-desoto",
+    "id:14092": "patapsco",
+    "id:117": "federal-hill",
+    "id:6813": "federal-hill",
+    "id:2735": "south-baltimore",
+    "id:2736": "south-baltimore",
+    "id:6929": "south-baltimore",
+    "id:2923": "south-baltimore",
+    "id:6855": "curtis-bay",
+    "id:6859": "curtis-bay",
+    "id:6915": "curtis-bay"
+  },
+  "badges": [
+    {
+      "line": "11734",
+      "num": "BL",
+      "x": 129,
+      "y": 911,
+      "color": "#0072BC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11740",
+      "num": "OR",
+      "x": 2414,
+      "y": 922,
+      "color": "#E7731F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11742",
+      "num": "PR",
+      "x": 240,
+      "y": 1270,
+      "color": "#851F83",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11743",
+      "num": "RD",
+      "x": 1260,
+      "y": 70,
+      "color": "#D71920",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11736",
+      "num": "GD",
+      "x": 935,
+      "y": 510,
+      "color": "#8A7938",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11738",
+      "num": "LM",
+      "x": 399,
+      "y": 341,
+      "color": "#6CA043",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11741",
+      "num": "PK",
+      "x": 2109,
+      "y": 549,
+      "color": "#D60080",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11737",
+      "num": "GR",
+      "x": 1636,
+      "y": 124,
+      "color": "#008343",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11744",
+      "num": "SV",
+      "x": 1221,
+      "y": 1399,
+      "color": "#48626F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11739",
+      "num": "NV",
+      "x": 2189,
+      "y": 1251,
+      "color": "#2E3192",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11735",
+      "num": "BR",
+      "x": 2019,
+      "y": 339,
+      "color": "#6E4C2F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11745",
+      "num": "YW",
+      "x": 731,
+      "y": 1251,
+      "color": "#F9E500",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 2618,
+      "minY": 8,
+      "maxY": 1558
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -76.7863,
+    "refLonEast": -76.4421,
+    "refXWest": 80,
+    "refXEast": 2500,
+    "refLatNorth": 39.4283,
+    "refLatSouth": 39.223,
+    "refYNorth": 100,
+    "refYSouth": 1500
+  },
+  "stationIndex": [
+    {
+      "id": "33rd-greenmount",
+      "schematicId": "33rd-greenmount",
+      "name": "33rd St & Greenmount Ave",
+      "lat": 39.328613,
+      "lon": -76.60948,
+      "lines": ["11743", "11744"],
+      "platformIds": ["1573", "1574", "1629", "1631", "478", "547", "548"],
+      "departureRouteIds": ["11639", "11651", "11743", "11744"]
+    },
+    {
+      "id": "33rd-st-paul",
+      "schematicId": "33rd-st-paul",
+      "name": "33rd St & St Paul St",
+      "lat": 39.328287,
+      "lon": -76.617578,
+      "lines": ["11744"],
+      "platformIds": ["12295", "480", "482", "543", "545", "546"],
+      "departureRouteIds": ["11650", "11681", "11744"]
+    },
+    {
+      "id": "33rd-alameda",
+      "schematicId": "33rd-alameda",
+      "name": "33rd St & The Alameda",
+      "lat": 39.32696,
+      "lon": -76.594268,
+      "lines": ["11737", "11744"],
+      "platformIds": [
+        "4144",
+        "4148",
+        "4327",
+        "470",
+        "474",
+        "475",
+        "551",
+        "554",
+        "555",
+        "558",
+        "561"
+      ],
+      "departureRouteIds": ["11639", "11652", "11737", "11744"]
+    },
+    {
+      "id": "belair-erdman",
+      "schematicId": "belair-erdman",
+      "name": "Belair Rd & Erdman Ave",
+      "lat": 39.323246,
+      "lon": -76.571277,
+      "lines": ["11735"],
+      "platformIds": ["3080", "3081", "3175", "3176"],
+      "departureRouteIds": ["11735"]
+    },
+    {
+      "id": "canton-crossing",
+      "schematicId": "canton-crossing",
+      "name": "Canton Crossing",
+      "lat": 39.275788,
+      "lon": -76.569168,
+      "lines": ["11736"],
+      "platformIds": ["12376", "12513", "12613"],
+      "departureRouteIds": ["11638", "11736"]
+    },
+    {
+      "id": "catonsville",
+      "schematicId": "catonsville",
+      "name": "Catonsville",
+      "lat": 39.268515,
+      "lon": -76.747514,
+      "lines": ["11742"],
+      "platformIds": ["186", "387", "388"],
+      "departureRouteIds": ["11742"]
+    },
+    {
+      "id": "cedonia",
+      "schematicId": "cedonia",
+      "name": "Cedonia",
+      "lat": 39.340298,
+      "lon": -76.531895,
+      "lines": ["11741"],
+      "platformIds": ["12306", "12334", "919"],
+      "departureRouteIds": ["11686", "11741"]
+    },
+    {
+      "id": "charles-center",
+      "schematicId": "charles-center",
+      "name": "Charles Center",
+      "lat": 39.290515,
+      "lon": -76.616287,
+      "lines": ["11734", "11737", "11740", "11742", "11743", "11744"],
+      "platformIds": [
+        "10567",
+        "12571",
+        "285",
+        "3036",
+        "3038",
+        "3208",
+        "3210",
+        "3211",
+        "3213",
+        "3641",
+        "514",
+        "515",
+        "516",
+        "519",
+        "520",
+        "521",
+        "66"
+      ],
+      "departureRouteIds": [
+        "11650",
+        "11653",
+        "11654",
+        "11659",
+        "11660",
+        "11663",
+        "11666",
+        "11668",
+        "11670",
+        "11677",
+        "11681",
+        "11684",
+        "11686",
+        "11687",
+        "11688",
+        "11689",
+        "11690",
+        "11691",
+        "11734",
+        "11737",
+        "11740",
+        "11742",
+        "11743",
+        "11744",
+        "11745",
+        "17178"
+      ]
+    },
+    {
+      "id": "city-hall",
+      "schematicId": "city-hall",
+      "name": "City Hall",
+      "lat": 39.290479,
+      "lon": -76.612064,
+      "lines": ["11734", "11740", "11742", "11743", "11745"],
+      "platformIds": ["1009", "283", "3395", "7192", "814", "815", "816", "8420", "8928"],
+      "departureRouteIds": [
+        "11653",
+        "11654",
+        "11660",
+        "11666",
+        "11668",
+        "11670",
+        "11677",
+        "11686",
+        "11687",
+        "11689",
+        "11690",
+        "11691",
+        "11734",
+        "11740",
+        "11742",
+        "11743",
+        "11745",
+        "17178"
+      ]
+    },
+    {
+      "id": "6995",
+      "schematicId": "cms",
+      "name": "CMS / Woodlawn",
+      "lat": 39.314802,
+      "lon": -76.76356,
+      "lines": ["11734"],
+      "platformIds": ["6995"],
+      "departureRouteIds": ["11644", "11668", "11669", "11734", "17178"]
+    },
+    {
+      "id": "curtis-bay",
+      "schematicId": "curtis-bay",
+      "name": "Curtis Bay",
+      "lat": 39.222897,
+      "lon": -76.58851,
+      "lines": ["11744"],
+      "platformIds": ["6855", "6859", "6915"],
+      "departureRouteIds": ["11660", "11744"]
+    },
+    {
+      "id": "dundalk",
+      "schematicId": "dundalk",
+      "name": "Dundalk",
+      "lat": 39.248915,
+      "lon": -76.519182,
+      "lines": ["11739"],
+      "platformIds": ["1943", "1978", "1979"],
+      "departureRouteIds": ["11657", "11659", "11739", "14498"]
+    },
+    {
+      "id": "edmondson-village",
+      "schematicId": "edmondson-village",
+      "name": "Edmondson Village",
+      "lat": 39.29323,
+      "lon": -76.693214,
+      "lines": ["11734"],
+      "platformIds": [
+        "10905",
+        "340",
+        "3695",
+        "4400",
+        "4421",
+        "4423",
+        "4425",
+        "4426",
+        "4687",
+        "4689",
+        "4691",
+        "4692",
+        "4708",
+        "4710",
+        "4719",
+        "8391"
+      ],
+      "departureRouteIds": ["11649", "11667", "11668", "11689", "11734", "11740", "17178"]
+    },
+    {
+      "id": "essex",
+      "schematicId": "essex",
+      "name": "Essex",
+      "lat": 39.313112,
+      "lon": -76.46164,
+      "lines": ["11740"],
+      "platformIds": ["4522", "4533", "4577", "4578", "4589", "7585", "7597"],
+      "departureRouteIds": ["11647", "11656", "11657", "11691", "11740", "17178"]
+    },
+    {
+      "id": "fayette-broadway",
+      "schematicId": "fayette-broadway",
+      "name": "Fayette St & Broadway",
+      "lat": 39.294191,
+      "lon": -76.59381,
+      "lines": ["11734", "11735", "11740"],
+      "platformIds": ["13800", "13803", "14160", "4467", "4470", "4471", "4650", "4652", "6326"],
+      "departureRouteIds": ["11734", "11735", "11740", "17178"]
+    },
+    {
+      "id": "fayette-highland",
+      "schematicId": "fayette-highland",
+      "name": "Fayette St & Highland Ave",
+      "lat": 39.29484,
+      "lon": -76.569779,
+      "lines": ["11734", "11740"],
+      "platformIds": ["4483", "4639"],
+      "departureRouteIds": ["11734", "11740", "17178"]
+    },
+    {
+      "id": "fells-point",
+      "schematicId": "fells-point",
+      "name": "Fells Point",
+      "lat": 39.28592,
+      "lon": -76.587323,
+      "lines": ["11739"],
+      "platformIds": ["12237", "1888", "1891", "1892", "1893", "2049", "2050", "2053"],
+      "departureRouteIds": ["11739"]
+    },
+    {
+      "id": "gardenville",
+      "schematicId": "gardenville",
+      "name": "Gardenville",
+      "lat": 39.340885,
+      "lon": -76.547495,
+      "lines": ["11735"],
+      "platformIds": ["3096", "3158"],
+      "departureRouteIds": ["11658", "11735"]
+    },
+    {
+      "id": "5855",
+      "schematicId": "guilford-centre",
+      "name": "Guilford Ave & Centre St",
+      "lat": 39.296425,
+      "lon": -76.611585,
+      "lines": ["11745"],
+      "platformIds": ["5855"],
+      "departureRouteIds": ["11654", "11677", "11688", "11745"]
+    },
+    {
+      "id": "9486",
+      "schematicId": "harbor-east",
+      "name": "Harbor East",
+      "lat": 39.285098,
+      "lon": -76.59684,
+      "lines": ["11738"],
+      "platformIds": ["9486"],
+      "departureRouteIds": ["11689", "11738"]
+    },
+    {
+      "id": "highlandtown",
+      "schematicId": "highlandtown",
+      "name": "Highlandtown",
+      "lat": 39.286381,
+      "lon": -76.571665,
+      "lines": ["11739"],
+      "platformIds": ["12222", "1904", "2037", "2039"],
+      "departureRouteIds": ["11739"]
+    },
+    {
+      "id": "irvington",
+      "schematicId": "irvington",
+      "name": "Irvington",
+      "lat": 39.279785,
+      "lon": -76.685416,
+      "lines": ["11742"],
+      "platformIds": ["12218", "230", "231", "349", "351"],
+      "departureRouteIds": ["11742"]
+    },
+    {
+      "id": "bayview",
+      "schematicId": "bayview",
+      "name": "Johns Hopkins Bayview",
+      "lat": 39.287964,
+      "lon": -76.548267,
+      "lines": ["11734", "11740"],
+      "platformIds": ["10764", "10765", "13783", "2026"],
+      "departureRouteIds": ["11639", "11656", "11734", "11739", "11740"]
+    },
+    {
+      "id": "johns-hopkins-hospital",
+      "schematicId": "johns-hopkins-hospital",
+      "name": "Johns Hopkins Hospital",
+      "lat": 39.299208,
+      "lon": -76.601637,
+      "lines": ["11735", "11741"],
+      "platformIds": [
+        "1002",
+        "13340",
+        "13797",
+        "13798",
+        "14028",
+        "3059",
+        "3197",
+        "827",
+        "8408",
+        "8422",
+        "8562",
+        "973"
+      ],
+      "departureRouteIds": ["11654", "11686", "11687", "11688", "11735", "11741"]
+    },
+    {
+      "id": "lexington-market",
+      "schematicId": "lexington-market",
+      "name": "Lexington Market",
+      "lat": 39.292823,
+      "lon": -76.619865,
+      "lines": ["11734"],
+      "platformIds": ["3034", "3035", "3215", "8444"],
+      "departureRouteIds": ["11670", "11687", "11734"]
+    },
+    {
+      "id": "gwynn-oak",
+      "schematicId": "gwynn-oak",
+      "name": "Liberty Heights & Gwynn Oak",
+      "lat": 39.332287,
+      "lon": -76.698709,
+      "lines": ["11738"],
+      "platformIds": ["5129", "5163", "5164", "5165", "5258", "5289", "7281"],
+      "departureRouteIds": ["11646", "11738"]
+    },
+    {
+      "id": "federal-hill",
+      "schematicId": "federal-hill",
+      "name": "Light St & Montgomery St",
+      "lat": 39.278852,
+      "lon": -76.614394,
+      "lines": ["11744"],
+      "platformIds": ["117", "6813"],
+      "departureRouteIds": ["11660", "11680", "11744"]
+    },
+    {
+      "id": "loch-raven-northern",
+      "schematicId": "loch-raven-northern",
+      "name": "Loch Raven & Northern Pkwy",
+      "lat": 39.367891,
+      "lon": -76.584764,
+      "lines": ["11737"],
+      "platformIds": ["440", "449", "583"],
+      "departureRouteIds": ["11652", "11684", "11737"]
+    },
+    {
+      "id": "lombard-charles",
+      "schematicId": "lombard-charles",
+      "name": "Lombard St & Charles St",
+      "lat": 39.286336,
+      "lon": -76.614796,
+      "lines": ["11735", "11737", "11739", "11744", "11745"],
+      "platformIds": [
+        "121",
+        "122",
+        "1267",
+        "1268",
+        "1337",
+        "1338",
+        "1339",
+        "1879",
+        "3645",
+        "3661",
+        "506",
+        "68",
+        "70"
+      ],
+      "departureRouteIds": [
+        "11650",
+        "11653",
+        "11659",
+        "11660",
+        "11663",
+        "11666",
+        "11677",
+        "11680",
+        "11681",
+        "11684",
+        "11688",
+        "11690",
+        "11735",
+        "11737",
+        "11739",
+        "11744",
+        "11745"
+      ]
+    },
+    {
+      "id": "14083",
+      "schematicId": "lutherville",
+      "name": "Lutherville Light Rail",
+      "lat": 39.428251,
+      "lon": -76.62677,
+      "lines": ["11743"],
+      "platformIds": ["14083"],
+      "departureRouteIds": ["11743"]
+    },
+    {
+      "id": "mondawmin",
+      "schematicId": "mondawmin",
+      "name": "Mondawmin Metro Station",
+      "lat": 39.317148,
+      "lon": -76.650874,
+      "lines": ["11738", "11739"],
+      "platformIds": [
+        "1058",
+        "13529",
+        "13833",
+        "159",
+        "160",
+        "163",
+        "5245",
+        "6393",
+        "7274",
+        "755",
+        "8553"
+      ],
+      "departureRouteIds": ["11639", "11640", "11642", "11669", "11672", "11674", "11738", "11739"]
+    },
+    {
+      "id": "14149",
+      "schematicId": "morgan-state",
+      "name": "Morgan State University",
+      "lat": 39.341174,
+      "lon": -76.58767,
+      "lines": ["11744"],
+      "platformIds": ["14149"],
+      "departureRouteIds": ["11744"]
+    },
+    {
+      "id": "mt-vernon",
+      "schematicId": "mt-vernon",
+      "name": "Mount Vernon",
+      "lat": 39.296402,
+      "lon": -76.612055,
+      "lines": ["11737", "11741", "11744"],
+      "platformIds": ["11472", "13827", "13828", "14165", "509", "511", "523", "524", "525"],
+      "departureRouteIds": ["11650", "11654", "11681", "11684", "11688", "11737", "11741", "11744"]
+    },
+    {
+      "id": "north-broadway",
+      "schematicId": "north-broadway",
+      "name": "North Ave & Broadway",
+      "lat": 39.312196,
+      "lon": -76.59538,
+      "lines": ["11736"],
+      "platformIds": ["2481", "2647"],
+      "departureRouteIds": ["11638", "11736"]
+    },
+    {
+      "id": "north-fulton",
+      "schematicId": "north-fulton",
+      "name": "North Ave & Fulton Ave",
+      "lat": 39.307833,
+      "lon": -76.64617,
+      "lines": ["11736", "11739"],
+      "platformIds": ["152", "153", "154", "2509", "2511", "2618", "2620", "35", "36", "37"],
+      "departureRouteIds": ["11736", "11739"]
+    },
+    {
+      "id": "north-greenmount",
+      "schematicId": "north-greenmount",
+      "name": "North Ave & Greenmount Ave",
+      "lat": 39.311731,
+      "lon": -76.609539,
+      "lines": ["11736", "11743"],
+      "platformIds": ["1584", "1618", "2488", "2489", "2639"],
+      "departureRouteIds": ["11651", "11736", "11737", "11743"]
+    },
+    {
+      "id": "north-st-paul",
+      "schematicId": "north-st-paul",
+      "name": "North Ave & St Paul St",
+      "lat": 39.310997,
+      "lon": -76.615111,
+      "lines": ["11736", "11737", "11744"],
+      "platformIds": ["12301", "2494", "2633", "489", "533"],
+      "departureRouteIds": ["11650", "11663", "11681", "11684", "11736", "11737", "11744"]
+    },
+    {
+      "id": "northwest-hospital",
+      "schematicId": "northwest-hospital",
+      "name": "Northwest Hospital",
+      "lat": 39.360112,
+      "lon": -76.775665,
+      "lines": ["11738"],
+      "platformIds": ["11221", "13836", "14147", "5326"],
+      "departureRouteIds": ["11648", "11671", "11738"]
+    },
+    {
+      "id": "overlea",
+      "schematicId": "overlea",
+      "name": "Overlea",
+      "lat": 39.355229,
+      "lon": -76.529995,
+      "lines": ["11735"],
+      "platformIds": ["3107", "3146", "6553"],
+      "departureRouteIds": ["11645", "11647", "11687", "11735"]
+    },
+    {
+      "id": "14092",
+      "schematicId": "patapsco",
+      "name": "Patapsco Light Rail",
+      "lat": 39.242004,
+      "lon": -76.630066,
+      "lines": ["11745"],
+      "platformIds": ["14092"],
+      "departureRouteIds": ["11665", "11745", "15552"]
+    },
+    {
+      "id": "penn-north",
+      "schematicId": "penn-north",
+      "name": "Penn North",
+      "lat": 39.310335,
+      "lon": -76.642957,
+      "lines": ["11736", "11738"],
+      "platformIds": [
+        "1237",
+        "1365",
+        "1366",
+        "1367",
+        "2503",
+        "2506",
+        "2623",
+        "2625",
+        "32",
+        "783",
+        "8554"
+      ],
+      "departureRouteIds": ["11639", "11674", "11677", "11736", "11738"]
+    },
+    {
+      "id": "penn-station",
+      "schematicId": "penn-station",
+      "name": "Penn Station",
+      "lat": 39.304535,
+      "lon": -76.617309,
+      "lines": ["11737", "11738", "11744"],
+      "platformIds": [
+        "11511",
+        "11837",
+        "2173",
+        "4016",
+        "4017",
+        "4064",
+        "4065",
+        "493",
+        "494",
+        "495",
+        "528",
+        "529",
+        "531"
+      ],
+      "departureRouteIds": [
+        "11639",
+        "11650",
+        "11652",
+        "11653",
+        "11677",
+        "11681",
+        "11684",
+        "11734",
+        "11735",
+        "11737",
+        "11738",
+        "11739",
+        "11740",
+        "11741",
+        "11744"
+      ]
+    },
+    {
+      "id": "sinclair-erdman",
+      "schematicId": "sinclair-erdman",
+      "name": "Sinclair Ln & Erdman Ave",
+      "lat": 39.313516,
+      "lon": -76.567918,
+      "lines": ["11741"],
+      "platformIds": ["11370", "13829"],
+      "departureRouteIds": ["11658", "11686", "11741"]
+    },
+    {
+      "id": "sinclair-moravia",
+      "schematicId": "sinclair-moravia",
+      "name": "Sinclair Ln & Moravia Rd",
+      "lat": 39.319787,
+      "lon": -76.547354,
+      "lines": ["11741"],
+      "platformIds": ["11407", "12716", "903", "932"],
+      "departureRouteIds": ["11641", "11655", "11656", "11686", "11741"]
+    },
+    {
+      "id": "south-baltimore",
+      "schematicId": "south-baltimore",
+      "name": "South Baltimore Park & Ride",
+      "lat": 39.249562,
+      "lon": -76.615079,
+      "lines": ["11744"],
+      "platformIds": ["2735", "2736", "2923", "6929"],
+      "departureRouteIds": ["11640", "11660", "11661", "11662", "11744"]
+    },
+    {
+      "id": "state-center",
+      "schematicId": "state-center",
+      "name": "State Center",
+      "lat": 39.302656,
+      "lon": -76.6185,
+      "lines": ["11738"],
+      "platformIds": ["4014", "4902"],
+      "departureRouteIds": ["11652", "11653", "11677", "11680", "11690", "11738"]
+    },
+    {
+      "id": "towson",
+      "schematicId": "towson",
+      "name": "Towson",
+      "lat": 39.406409,
+      "lon": -76.602049,
+      "lines": ["11737", "11743"],
+      "platformIds": [
+        "10622",
+        "10654",
+        "10680",
+        "12558",
+        "14135",
+        "14136",
+        "1523",
+        "1674",
+        "1675",
+        "1766",
+        "1770",
+        "1776",
+        "1793",
+        "6564",
+        "6566"
+      ],
+      "departureRouteIds": ["11647", "11650", "11651", "11652", "11679", "11737", "11743"]
+    },
+    {
+      "id": "um-medical-center",
+      "schematicId": "um-medical-center",
+      "name": "UM Medical Center",
+      "lat": 39.286106,
+      "lon": -76.623708,
+      "lines": ["11735", "11740", "11742", "11743"],
+      "platformIds": ["11123", "128", "14086", "14087", "14296", "62"],
+      "departureRouteIds": [
+        "11661",
+        "11662",
+        "11663",
+        "11665",
+        "11666",
+        "11668",
+        "11677",
+        "11689",
+        "11735",
+        "11739",
+        "11740",
+        "11742",
+        "11743",
+        "11745"
+      ]
+    },
+    {
+      "id": "walbrook-junction",
+      "schematicId": "walbrook-junction",
+      "name": "Walbrook Junction",
+      "lat": 39.308745,
+      "lon": -76.673697,
+      "lines": ["11736"],
+      "platformIds": ["14144", "14145"],
+      "departureRouteIds": ["11649", "11669", "11670", "11736"]
+    },
+    {
+      "id": "washington-carey",
+      "schematicId": "washington-carey",
+      "name": "Washington Blvd & Carey St",
+      "lat": 39.282919,
+      "lon": -76.632187,
+      "lines": ["11745"],
+      "platformIds": ["2191", "2193", "2311", "2312"],
+      "departureRouteIds": ["11745"]
+    },
+    {
+      "id": "washington-desoto",
+      "schematicId": "washington-desoto",
+      "name": "Washington Blvd & DeSoto Rd",
+      "lat": 39.264753,
+      "lon": -76.6547,
+      "lines": ["11745"],
+      "platformIds": ["2217", "2288"],
+      "departureRouteIds": ["11745"]
+    },
+    {
+      "id": "watersedge",
+      "schematicId": "watersedge",
+      "name": "Watersedge",
+      "lat": 39.238737,
+      "lon": -76.505626,
+      "lines": ["11739"],
+      "platformIds": ["13681", "13682", "8655"],
+      "departureRouteIds": ["11657", "11739"]
+    },
+    {
+      "id": "west-baltimore-marc",
+      "schematicId": "west-baltimore-marc",
+      "name": "West Baltimore MARC",
+      "lat": 39.293025,
+      "lon": -76.652256,
+      "lines": ["11734", "11740", "11741"],
+      "platformIds": ["14108", "14109", "14110"],
+      "departureRouteIds": ["11734", "11740", "11741", "17178"]
+    },
+    {
+      "id": "york-northern",
+      "schematicId": "york-northern",
+      "name": "York Rd & Northern Pkwy",
+      "lat": 39.370408,
+      "lon": -76.609721,
+      "lines": ["11743"],
+      "platformIds": ["10710", "1534", "1536", "1663"],
+      "departureRouteIds": ["11651", "11743"]
+    }
+  ]
+}
