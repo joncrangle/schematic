@@ -437,6 +437,7 @@ const gtfsRtAdapter = (
     devProxyPrefix: source.devProxyPrefix,
     validateCached: isDecodedFeed,
     format: source.format ?? "protobuf",
+    isClockFree: source.format !== "json",
     // The proxy marks an incomplete or unreachable upstream via Warning on
     // both 200 and 304. Use this response's state so recovery clears stale data.
     onResponse: (feed, response) => {
