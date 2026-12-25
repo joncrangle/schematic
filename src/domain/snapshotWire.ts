@@ -1,14 +1,15 @@
 import type { AgencyAlert, AgencySnapshot } from "~/agencies/types";
 
 /**
- * Merged source IDs, severe copies, unresolved trips, rule raises, fixed routes, whole modes, closed
- * days and wording in other languages only steer pushes, so they never leave the server.
+ * Merged source IDs, severe copies, unresolved trips, unknown lines, rule raises, fixed routes, closed days and
+ * shared wording only steer pushes, so they never leave the server.
  */
 export function toClientAlert({
   mergedAlertIds: _ids,
   copyIds: _copyIds,
   severeCopies: _copies,
   unresolvedTrips: _trips,
+  hasUnknownLines: _unknownLines,
   raisedFrom: _raised,
   routesFixed: _fixed,
   wholeModes: _wholeModes,
@@ -42,6 +43,7 @@ export function toWireSnapshot(snapshot: AgencySnapshot): AgencySnapshot {
       alert.copyIds ||
       alert.severeCopies ||
       alert.unresolvedTrips ||
+      alert.hasUnknownLines ||
       alert.raisedFrom ||
       alert.routesFixed ||
       alert.wholeModes ||

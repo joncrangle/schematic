@@ -76,17 +76,18 @@ describe("a French notice that loses part of the network", () => {
     ["Aucun service sur la ligne 5, mais les autres lignes circulent.", ["5"]],
     ["Aucun service sur la ligne 99.", []],
     ["Aucun service sur le circuit du centre-ville.", []],
+    // Its lines aren't named.
+    ["Aucun service dans le secteur Nord.", []],
   ])("reaches only the lines it names: %s", async (text, routes) => {
     expect(await reading({ fr: text })).toEqual([["severe", "route", ...routes]]);
   });
 
-  it.each([
-    "Aucun service à l’arrêt 1234.",
-    "Pas de service aux arrêts 12 et 14.",
-    "Aucun service dans le secteur Nord.",
-  ])("reaches only the stops it names: %s", async (text) => {
-    expect(await reading({ fr: text })).toEqual([["severe", "station"]]);
-  });
+  it.each(["Aucun service à l’arrêt 1234.", "Pas de service aux arrêts 12 et 14."])(
+    "reaches only the stops it names: %s",
+    async (text) => {
+      expect(await reading({ fr: text })).toEqual([["severe", "station"]]);
+    },
+  );
 
   it("takes the line from the title, the feed or a copy in English", async () => {
     const [titled, routed, agencyWide, bilingual] = await Promise.all([

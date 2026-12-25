@@ -1,12 +1,15 @@
 import type { AgencyManifest, Schematic } from "~/agencies/types";
+import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { unaccented } from "./frenchWording";
 
 /** Where a French notice says service is lost, when that is less than the whole network. */
 export interface FrenchPartialLoss {
-  /** "route" for named lines, or "station" where every place is a stop or an area. */
+  /** "route" for lines and areas, or "station" where every place is a stop. */
   readonly scope: "route" | "station";
   /** What the notice calls the lines, unaccented and in lower case, such as "5" or "verte". */
   readonly lines: readonly string[];
+  /** It loses an area, whose lines it doesn't name. */
+  readonly hasArea: boolean;
 }
 
 const NUMBER = String.raw`(?:(?:no|n°|#) ?)?[a-z]{0,2}\d{1,4}[a-z]{0,2}(?![\p{L}\d])`;
@@ -23,7 +26,7 @@ function compile() {
   // A place needs a name, as "sur les lignes" alone is all of them.
   const unnamed = String.raw`(?!(?:aujourd'hui|demain|d'autobus|de (?:bus|metro|transport)|du reseau|en|a|pour|par|le|la|les|l'|et|est|sera|du \d|autre|sont|seront|ne|n'est|circul\p{L}*)${AFTER})`;
   const several = "(?:vertes?|oranges?|jaunes?|bleues?|rouges?|de nuit|scolaires?|express)";
-  const place = String.raw`(?:(?:la|le|les|cette|ce|cet|ces) |l')?(?:(?:lignes?|circuits?|parcours) (?<numbers>${list})|(?:ligne|circuit|parcours) ${unnamed}(?<name>[\p{L}][^,.;:()]*)|(?:lignes|circuits) (?<names>${several}${AFTER})|(?<stop>(?:arret|secteur)s? (?:(?:no|n°|#) ?)?${unnamed}[\p{L}\d]))`;
+  const place = String.raw`(?:(?:la|le|les|cette|ce|cet|ces) |l')?(?:(?:lignes?|circuits?|parcours) (?<numbers>${list})|(?:ligne|circuit|parcours) ${unnamed}(?<name>[\p{L}][^,.;:()]*)|(?:lignes|circuits) (?<names>${several}${AFTER})|(?<stop>(?:arret|(?<area>secteur))s? (?:(?:no|n°|#) ?)?${unnamed}[\p{L}\d]))`;
   return {
     loss: new RegExp(loss, "gu"),
     placed: new RegExp(
@@ -89,13 +92,45 @@ export function frenchPartialLoss(
     ...(numbers?.match(/[a-z]{0,2}\d+[a-z]{0,2}/gu) ?? []),
     ...[name, names].filter((label) => label !== undefined),
   ]);
-  return { scope: lines.length > 0 ? "route" : "station", lines: [...new Set(lines)] };
+  const hasArea = places.some(({ area }) => area !== undefined);
+  return {
+    scope: lines.length > 0 || hasArea ? "route" : "station",
+    lines: [...new Set(lines)],
+    hasArea,
+  };
+}
+
+/** {@link frenchPartialLoss} of one notice as its feed gives it, with every translation. */
+export function noticePartialLoss({
+  title,
+  description,
+  sourceTranslations = [],
+}: Pick<GenericAlert, "title" | "description" | "sourceTranslations">):
+  | FrenchPartialLoss
+  | undefined {
+  const copies = (field: "title" | "description") =>
+    sourceTranslations.flatMap((copy) => (copy.field === field ? [copy.text] : []));
+  return frenchPartialLoss(
+    [title, ...copies("title")],
+    [description ?? "", ...copies("description")],
+  );
 }
 
 interface KnownLines {
   readonly lines?: Schematic["lines"];
-  readonly routeIds: ReadonlySet<string>;
+  /** Other route IDs the agency's stations list. */
+  readonly routeIds: readonly string[];
   readonly routeNames?: NonNullable<AgencyManifest["alertInterpretation"]>["routeNames"];
+  /** The number or name riders know each seeded route by, under its ID. */
+  readonly seeded?: ReadonlyMap<string, string>;
+  /** Puts the IDs of one route's variants under one ID. */
+  readonly canonical: (id: string) => string;
+}
+
+export interface NamedLines {
+  readonly ids: readonly string[];
+  /** Some label fits no line, or fits several, so the notice may be about any of them. */
+  readonly hasUnknown: boolean;
 }
 
 const words = (text: string) =>
@@ -103,33 +138,40 @@ const words = (text: string) =>
     .split(/[^\p{L}\d]+/u)
     .filter(Boolean);
 
-/** The IDs of the agency's lines a notice names. A name that fits several stands for none. */
-export function namedLineIds(
+/** The agency's lines a notice names. */
+export function namedLines(
   labels: readonly string[],
-  { lines = [], routeIds, routeNames = {} }: KnownLines,
-): readonly string[] {
-  const named = [
+  { lines = [], routeIds, routeNames = {}, seeded = new Map(), canonical }: KnownLines,
+): NamedLines {
+  const names = [
     ...lines.map(({ id, name }) => ({ id, name })),
-    ...Object.entries(routeNames).flatMap(([id, names]) => names.map((name) => ({ id, name }))),
+    ...Object.entries(routeNames).flatMap(([id, own]) => own.map((name) => ({ id, name }))),
   ];
-  const ids = [...new Set([...named.map(({ id }) => id), ...routeIds])];
-  const only = (found: readonly string[]) => (new Set(found).size === 1 ? found[0] : undefined);
-  return [
-    ...new Set(
-      labels.flatMap((label) => {
-        if (/\d/u.test(label)) {
-          const byId = ids.find((id) => id.toLowerCase() === label);
-          const byName = named.flatMap(({ id, name }) => (words(name).includes(label) ? [id] : []));
-          return byId ?? only(byName) ?? [];
-        }
-        // The name comes first, before when or why: "verte en raison d'un incident".
-        const [first] = words(label);
-        const isName = first !== undefined && first.length > 3;
-        const byName = named.flatMap(({ id, name }) =>
-          isName && words(name).includes(first) ? [id] : [],
-        );
-        return only(byName) ?? [];
-      }),
-    ),
-  ];
+  const isOne = (ids: readonly string[]) => new Set(ids.map(canonical)).size === 1;
+  const drawn = new Set(names.map(({ id }) => id));
+  const find = (label: string): readonly string[] => {
+    const isNumber = /\d/u.test(label);
+    // A name comes first, before when or why: "verte en raison d'un incident".
+    const [word] = isNumber ? [label] : words(label);
+    if (word === undefined || (!isNumber && word.length <= 3)) return [];
+    const numbered = [...seeded].flatMap(([id, name]) => (unaccented(name) === word ? [id] : []));
+    // Two routes of one number can't be told apart.
+    if (numbered.length > 0 && !isOne(numbered)) return [];
+    const own = [...drawn].filter((id) => id.toLowerCase() === word);
+    const listed = [...routeIds, ...seeded.keys()].filter(
+      // An ID that looks like a number may belong to a route of another number.
+      (id) => id.toLowerCase() === word && unaccented(seeded.get(id) || id) === word,
+    );
+    const exact = [...own, ...numbered, ...listed];
+    if (exact.length > 0) return exact;
+    const titled = [...names, ...[...seeded].map(([id, name]) => ({ id, name }))].flatMap(
+      ({ id, name }) => (words(name).includes(word) ? [id] : []),
+    );
+    return isOne(titled) ? titled : [];
+  };
+  const found = labels.map(find);
+  return {
+    ids: [...new Set(found.flat())],
+    hasUnknown: found.some((ids) => ids.length === 0),
+  };
 }
