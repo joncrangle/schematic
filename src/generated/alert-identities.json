@@ -841,6 +841,17 @@
         "bytes": 16661
       }
     },
+    "chemung-county-ctran": {
+      "sourceHash": "7fa588f7a31a09d7cc9da84a0fa0b13e37ad832fb2019f0158387506dbf939ed",
+      "generation": "a6cbadf8e2c8850a7bf58bbb9a9a6a50510d63fa532234dcc494f3b2a8bfb8a4",
+      "trips": {
+        "0": {
+          "hash": "4ed83243a404fedd024027d2e42cf470b7bf8b9731f6a8254344429755f53ae6",
+          "bytes": 5041
+        }
+      },
+      "tripBuckets": 1
+    },
     "cherriots": {
       "sourceHash": "fa659b84de9cc7f5ce08d7e6b9c36692de06469f365f9bd74250c51d37534f9e",
       "generation": "9154dd099453cde95739d9a37013154d832476163bec4e169d802f192a0c3b97",

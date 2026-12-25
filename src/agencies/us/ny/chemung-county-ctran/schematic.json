@@ -1,0 +1,917 @@
+{
+  "viewBoxWidth": 1460,
+  "viewBoxHeight": 820,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 Southtown",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 660
+        },
+        {
+          "x": 760,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Bulkhead",
+      "color": "#98DF8A",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 580,
+          "y": 620
+        },
+        {
+          "x": 580,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Hospital Loop",
+      "color": "#8C564B",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 440,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8 Grand Central",
+      "color": "#E377C2",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 360
+        },
+        {
+          "x": 600,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "9 Mall Express",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 560,
+          "y": 280
+        },
+        {
+          "x": 560,
+          "y": 240
+        },
+        {
+          "x": 600,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "10 Elmira-Owego",
+      "color": "#BCBD22",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 820,
+          "y": 620
+        },
+        {
+          "x": 1260,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "20 Elmira-Corning",
+      "color": "#144D14",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 200
+        },
+        {
+          "x": 100,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "30 Elmira-Ithaca",
+      "color": "#17BECF",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 820,
+          "y": 500
+        },
+        {
+          "x": 1100,
+          "y": 220
+        },
+        {
+          "x": 1340,
+          "y": 220
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 700,
+      "y": 500,
+      "lines": ["1", "3", "4", "8", "9", "10", "20", "30"],
+      "terminal": true,
+      "label": {
+        "x": 780,
+        "y": 536,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "maple-miller",
+      "name": "Maple & Miller",
+      "x": 700,
+      "y": 640,
+      "lines": ["1"],
+      "label": {
+        "x": 675,
+        "y": 646,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "southtown-plaza",
+      "name": "Southtown Plaza",
+      "x": 760,
+      "y": 720,
+      "lines": ["1"],
+      "terminal": true,
+      "label": {
+        "x": 785,
+        "y": 728,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dss-dmv",
+      "name": "DSS / DMV",
+      "x": 580,
+      "y": 660,
+      "lines": ["3"],
+      "label": {
+        "x": 555,
+        "y": 666,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "southport-plaza",
+      "name": "Southport Plaza",
+      "x": 580,
+      "y": 740,
+      "lines": ["3"],
+      "terminal": true,
+      "label": {
+        "x": 555,
+        "y": 746,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "weis",
+      "name": "Weis",
+      "x": 570,
+      "y": 500,
+      "lines": ["4"],
+      "label": {
+        "x": 570,
+        "y": 534,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "arnot-medical",
+      "name": "Arnot Medical Center",
+      "x": 440,
+      "y": 500,
+      "lines": ["4"],
+      "terminal": true,
+      "label": {
+        "x": 415,
+        "y": 506,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "grand-central-14th",
+      "name": "14th Street",
+      "x": 760,
+      "y": 400,
+      "lines": ["8"],
+      "label": {
+        "x": 785,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "grand-central-plaza",
+      "name": "Grand Central Plaza",
+      "x": 700,
+      "y": 300,
+      "lines": ["8", "20"],
+      "label": {
+        "x": 728,
+        "y": 298,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elmira-college",
+      "name": "Elmira College",
+      "x": 640,
+      "y": 420,
+      "lines": ["9"],
+      "label": {
+        "x": 615,
+        "y": 426,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "broad-westinghouse",
+      "name": "Broad & Westinghouse",
+      "x": 560,
+      "y": 280,
+      "lines": ["9"],
+      "label": {
+        "x": 535,
+        "y": 286,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "arnot-mall",
+      "name": "Arnot Mall",
+      "x": 600,
+      "y": 200,
+      "lines": ["8", "9", "20"],
+      "terminal": true,
+      "label": {
+        "x": 600,
+        "y": 164,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "elmira-airport",
+      "name": "Airport",
+      "x": 470,
+      "y": 200,
+      "lines": ["20"],
+      "label": {
+        "x": 470,
+        "y": 236,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "big-flats",
+      "name": "Big Flats",
+      "x": 360,
+      "y": 200,
+      "lines": ["20"],
+      "label": {
+        "x": 360,
+        "y": 168,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "corning-transit-center",
+      "name": "Corning Transit Center",
+      "x": 240,
+      "y": 200,
+      "lines": ["20"],
+      "label": {
+        "x": 240,
+        "y": 236,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "corning-college",
+      "name": "Corning Community College",
+      "x": 100,
+      "y": 200,
+      "lines": ["20"],
+      "terminal": true,
+      "label": {
+        "x": 100,
+        "y": 168,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lowman",
+      "name": "Lowman",
+      "x": 880,
+      "y": 620,
+      "lines": ["10"],
+      "label": {
+        "x": 880,
+        "y": 590,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "waverly",
+      "name": "Waverly",
+      "x": 980,
+      "y": 620,
+      "lines": ["10"],
+      "label": {
+        "x": 980,
+        "y": 658,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sayre-hospital",
+      "name": "Robert Packer Hospital",
+      "x": 1100,
+      "y": 620,
+      "lines": ["10"],
+      "label": {
+        "x": 1100,
+        "y": 590,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "owego",
+      "name": "Owego",
+      "x": 1260,
+      "y": 620,
+      "lines": ["10"],
+      "terminal": true,
+      "label": {
+        "x": 1260,
+        "y": 658,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "water-street",
+      "name": "Water Street Park & Ride",
+      "x": 820,
+      "y": 500,
+      "lines": ["30"],
+      "label": {
+        "x": 845,
+        "y": 508,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "route-13-park-ride",
+      "name": "Route 13 Park & Ride",
+      "x": 920,
+      "y": 400,
+      "lines": ["30"],
+      "label": {
+        "x": 945,
+        "y": 408,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alpine-junction",
+      "name": "Alpine Junction",
+      "x": 1010,
+      "y": 310,
+      "lines": ["30"],
+      "label": {
+        "x": 1035,
+        "y": 318,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ithaca-downtown",
+      "name": "Seneca Street Station",
+      "x": 1100,
+      "y": 220,
+      "lines": ["30"],
+      "label": {
+        "x": 1075,
+        "y": 220,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cornell-statler",
+      "name": "Cornell Statler Hall",
+      "x": 1220,
+      "y": 220,
+      "lines": ["30"],
+      "label": {
+        "x": 1220,
+        "y": 256,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cornell-vet",
+      "name": "Cornell Vet Tower",
+      "x": 1340,
+      "y": 220,
+      "lines": ["30"],
+      "terminal": true,
+      "label": {
+        "x": 1340,
+        "y": 188,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["transit-center", "maple-miller", "southtown-plaza"],
+    "3": ["transit-center", "dss-dmv", "southport-plaza"],
+    "4": ["transit-center", "weis", "arnot-medical"],
+    "8": ["transit-center", "grand-central-14th", "grand-central-plaza", "arnot-mall"],
+    "9": ["transit-center", "elmira-college", "broad-westinghouse", "arnot-mall"],
+    "10": ["transit-center", "lowman", "waverly", "sayre-hospital", "owego"],
+    "20": [
+      "transit-center",
+      "grand-central-plaza",
+      "arnot-mall",
+      "elmira-airport",
+      "big-flats",
+      "corning-transit-center",
+      "corning-college"
+    ],
+    "30": [
+      "transit-center",
+      "water-street",
+      "route-13-park-ride",
+      "alpine-junction",
+      "ithaca-downtown",
+      "cornell-statler",
+      "cornell-vet"
+    ]
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1420,
+      "minY": 130,
+      "maxY": 780
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -77.0513,
+    "refLonEast": -76.2634,
+    "refXWest": 240,
+    "refXEast": 1260,
+    "refLatNorth": 42.4472,
+    "refLatSouth": 41.9807,
+    "refYNorth": 200,
+    "refYSouth": 720
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 756,
+      "y": 672,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 546,
+      "y": 702,
+      "color": "#98DF8A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 505,
+      "y": 468,
+      "color": "#8C564B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 792,
+      "y": 452,
+      "color": "#E377C2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 576,
+      "y": 344,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 1180,
+      "y": 654,
+      "color": "#BCBD22",
+      "textColor": "#000000"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 400,
+      "y": 234,
+      "color": "#144D14",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 932,
+      "y": 336,
+      "color": "#17BECF",
+      "textColor": "#000000"
+    }
+  ],
+  "stationAliases": {
+    "id:152175": "transit-center",
+    "id:152176": "maple-miller",
+    "id:152177": "southtown-plaza",
+    "id:152180": "dss-dmv",
+    "id:152182": "southport-plaza",
+    "id:152186": "weis",
+    "id:152188": "arnot-medical",
+    "id:152212": "grand-central-14th",
+    "id:152201": "grand-central-plaza",
+    "id:152214": "elmira-college",
+    "id:152216": "broad-westinghouse",
+    "id:152202": "arnot-mall",
+    "id:152232": "elmira-airport",
+    "id:152234": "big-flats",
+    "id:152235": "corning-transit-center",
+    "id:152236": "corning-college",
+    "id:152219": "lowman",
+    "id:152222": "waverly",
+    "id:152224": "sayre-hospital",
+    "id:152229": "owego",
+    "id:152237": "water-street",
+    "id:152242": "route-13-park-ride",
+    "id:152243": "alpine-junction",
+    "id:152250": "ithaca-downtown",
+    "id:152246": "cornell-statler",
+    "id:152247": "cornell-statler",
+    "id:152248": "cornell-vet",
+    "id:152249": "cornell-vet"
+  },
+  "stationIndex": [
+    {
+      "id": "152212",
+      "schematicId": "grand-central-14th",
+      "name": "14th Street",
+      "lat": 42.12991685,
+      "lon": -76.81836,
+      "lines": ["8"],
+      "platformIds": ["152212"],
+      "departureRouteIds": ["5572"]
+    },
+    {
+      "id": "152232",
+      "schematicId": "elmira-airport",
+      "name": "Airport",
+      "lat": 42.164191008,
+      "lon": -76.89707866,
+      "lines": ["20"],
+      "platformIds": ["152232"],
+      "departureRouteIds": ["5568"]
+    },
+    {
+      "id": "152243",
+      "schematicId": "alpine-junction",
+      "name": "Alpine Junction",
+      "lat": 42.293555465,
+      "lon": -76.715699647,
+      "lines": ["30"],
+      "platformIds": ["152243"],
+      "departureRouteIds": ["5569"]
+    },
+    {
+      "id": "152202",
+      "schematicId": "arnot-mall",
+      "name": "Arnot Mall",
+      "lat": 42.159779192,
+      "lon": -76.874093879,
+      "lines": ["20", "8", "9"],
+      "platformIds": ["152202"],
+      "departureRouteIds": ["5568", "5572", "5575", "5576"]
+    },
+    {
+      "id": "152188",
+      "schematicId": "arnot-medical",
+      "name": "Arnot Medical Center",
+      "lat": 42.100801746,
+      "lon": -76.827397782,
+      "lines": ["4"],
+      "platformIds": ["152188"],
+      "departureRouteIds": ["5573"]
+    },
+    {
+      "id": "152234",
+      "schematicId": "big-flats",
+      "name": "Big Flats",
+      "lat": 42.141097407,
+      "lon": -76.935944749,
+      "lines": ["20"],
+      "platformIds": ["152234"],
+      "departureRouteIds": ["5568"]
+    },
+    {
+      "id": "152216",
+      "schematicId": "broad-westinghouse",
+      "name": "Broad & Westinghouse",
+      "lat": 42.165088763,
+      "lon": -76.840405948,
+      "lines": ["9"],
+      "platformIds": ["152216"],
+      "departureRouteIds": ["5575"]
+    },
+    {
+      "id": "cornell-statler",
+      "schematicId": "cornell-statler",
+      "name": "Cornell Statler Hall",
+      "lat": 42.446031219,
+      "lon": -76.482586618,
+      "lines": ["30"],
+      "platformIds": ["152246", "152247"],
+      "departureRouteIds": ["5569"]
+    },
+    {
+      "id": "cornell-vet",
+      "schematicId": "cornell-vet",
+      "name": "Cornell Vet Tower",
+      "lat": 42.447167073,
+      "lon": -76.466788988,
+      "lines": ["30"],
+      "platformIds": ["152248", "152249"],
+      "departureRouteIds": ["5569"]
+    },
+    {
+      "id": "152236",
+      "schematicId": "corning-college",
+      "name": "Corning Community College",
+      "lat": 42.117075198,
+      "lon": -77.072388334,
+      "lines": ["20"],
+      "platformIds": ["152236"],
+      "departureRouteIds": ["5568"]
+    },
+    {
+      "id": "152235",
+      "schematicId": "corning-transit-center",
+      "name": "Corning Transit Center",
+      "lat": 42.142363298,
+      "lon": -77.051343877,
+      "lines": ["20"],
+      "platformIds": ["152235"],
+      "departureRouteIds": ["5568"]
+    },
+    {
+      "id": "152180",
+      "schematicId": "dss-dmv",
+      "name": "DSS / DMV",
+      "lat": 42.077924621,
+      "lon": -76.801587374,
+      "lines": ["3"],
+      "platformIds": ["152180"],
+      "departureRouteIds": ["5566"]
+    },
+    {
+      "id": "152214",
+      "schematicId": "elmira-college",
+      "name": "Elmira College",
+      "lat": 42.098513337,
+      "lon": -76.815160955,
+      "lines": ["9"],
+      "platformIds": ["152214"],
+      "departureRouteIds": ["5575"]
+    },
+    {
+      "id": "152201",
+      "schematicId": "grand-central-plaza",
+      "name": "Grand Central Plaza",
+      "lat": 42.157295915,
+      "lon": -76.825830703,
+      "lines": ["20", "8"],
+      "platformIds": ["152201"],
+      "departureRouteIds": ["5568", "5569", "5571", "5572", "5574", "5575"]
+    },
+    {
+      "id": "152219",
+      "schematicId": "lowman",
+      "name": "Lowman",
+      "lat": 42.029654054,
+      "lon": -76.720551157,
+      "lines": ["10"],
+      "platformIds": ["152219"],
+      "departureRouteIds": ["5570"]
+    },
+    {
+      "id": "152176",
+      "schematicId": "maple-miller",
+      "name": "Maple & Miller",
+      "lat": 42.077976093,
+      "lon": -76.788922508,
+      "lines": ["1"],
+      "platformIds": ["152176"],
+      "departureRouteIds": ["5577", "5578"]
+    },
+    {
+      "id": "152229",
+      "schematicId": "owego",
+      "name": "Owego",
+      "lat": 42.142191366,
+      "lon": -76.26344015,
+      "lines": ["10"],
+      "platformIds": ["152229"],
+      "departureRouteIds": ["5570"]
+    },
+    {
+      "id": "152224",
+      "schematicId": "sayre-hospital",
+      "name": "Robert Packer Hospital",
+      "lat": 41.980674841,
+      "lon": -76.521328678,
+      "lines": ["10"],
+      "platformIds": ["152224"],
+      "departureRouteIds": ["5570"]
+    },
+    {
+      "id": "152242",
+      "schematicId": "route-13-park-ride",
+      "name": "Route 13 Park & Ride",
+      "lat": 42.189979613,
+      "lon": -76.78714522,
+      "lines": ["30"],
+      "platformIds": ["152242"],
+      "departureRouteIds": ["5569"]
+    },
+    {
+      "id": "152250",
+      "schematicId": "ithaca-downtown",
+      "name": "Seneca Street Station",
+      "lat": 42.440550822,
+      "lon": -76.496703816,
+      "lines": ["30"],
+      "platformIds": ["152250"],
+      "departureRouteIds": ["5569"]
+    },
+    {
+      "id": "152182",
+      "schematicId": "southport-plaza",
+      "name": "Southport Plaza",
+      "lat": 42.057732227,
+      "lon": -76.818703354,
+      "lines": ["3"],
+      "platformIds": ["152182"],
+      "departureRouteIds": ["5566", "5577"]
+    },
+    {
+      "id": "152177",
+      "schematicId": "southtown-plaza",
+      "name": "Southtown Plaza",
+      "lat": 42.057633596,
+      "lon": -76.793306419,
+      "lines": ["1"],
+      "platformIds": ["152177"],
+      "departureRouteIds": ["5577", "5578"]
+    },
+    {
+      "id": "152175",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 42.090064156,
+      "lon": -76.805986003,
+      "lines": ["1", "10", "20", "3", "30", "4", "8", "9"],
+      "platformIds": ["152175"],
+      "departureRouteIds": [
+        "5566",
+        "5567",
+        "5568",
+        "5569",
+        "5570",
+        "5571",
+        "5572",
+        "5573",
+        "5574",
+        "5575",
+        "5577",
+        "5578"
+      ]
+    },
+    {
+      "id": "152237",
+      "schematicId": "water-street",
+      "name": "Water Street Park & Ride",
+      "lat": 42.089883576,
+      "lon": -76.787666967,
+      "lines": ["30"],
+      "platformIds": ["152237"],
+      "departureRouteIds": ["5569"]
+    },
+    {
+      "id": "152222",
+      "schematicId": "waverly",
+      "name": "Waverly",
+      "lat": 42.001774803,
+      "lon": -76.541342712,
+      "lines": ["10"],
+      "platformIds": ["152222"],
+      "departureRouteIds": ["5570"]
+    },
+    {
+      "id": "152186",
+      "schematicId": "weis",
+      "name": "Weis",
+      "lat": 42.09178402,
+      "lon": -76.811416646,
+      "lines": ["4"],
+      "platformIds": ["152186"],
+      "departureRouteIds": ["5573"]
+    }
+  ]
+}
