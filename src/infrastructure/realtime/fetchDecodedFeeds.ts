@@ -1,6 +1,7 @@
 import { acceptPolledResponse, rejectPolledResponse } from "./polledResponse";
 import type { CacheMutationReservation, ReservableCache } from "~/infrastructure/http/InvocationIo";
 import type { HostConcurrencyLimiter } from "~/infrastructure/http/hostConcurrency";
+import { ProtobufReader } from "./ProtobufReader";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import type { FeedAccept, FeedAuth } from "~/agencies/types";
@@ -88,6 +89,58 @@ interface CachedConditionalEntry {
   readonly failedAt?: number;
   /** The page has since loaded without decoding, so this value may be gone from it. */
   readonly superseded?: true;
+  /** Identity of the body this was decoded from; absent when a lookup it needed had failed. */
+  readonly body?: string;
+}
+
+declare const __SCHEMATIC_APP_BUILD_GENERATION__: unknown;
+const buildGeneration =
+  typeof __SCHEMATIC_APP_BUILD_GENERATION__ === "number" ? __SCHEMATIC_APP_BUILD_GENERATION__ : "";
+
+/** Where a GTFS-realtime body states its own time, which moves while its entities do not. */
+function headerClock(body: Uint8Array) {
+  let clock: { readonly start: number; readonly end: number; readonly at: number } | undefined;
+  try {
+    const reader = new ProtobufReader(body);
+    const [field, wire] = reader.readTag() ?? [];
+    if (field !== 1 || wire !== 2) return undefined;
+    const header = reader.readSubReader();
+    while (header.hasMore()) {
+      const start = header.getOffset();
+      const [field, wire] = header.readTag()!;
+      if (field === 3 && wire === 0) {
+        const seconds = header.readVarint();
+        if (seconds > 0) clock = { start, end: header.getOffset(), at: seconds * 1_000 };
+      } else header.skip(wire!);
+    }
+  } catch {
+    return undefined;
+  }
+  return clock;
+}
+
+/**
+ * GTFS-realtime bodies with one identity decode alike but for the times a notice takes from the
+ * header. A new quarter hour, by the clock or by the header, keeps those recent and on the right
+ * day, since every time zone's midnight starts one. A body without a header time takes the clock's
+ * instead, so it has no identity.
+ */
+async function bodyIdentity(body: Uint8Array, now: number): Promise<string | undefined> {
+  const clock = headerClock(body);
+  if (!clock) return undefined;
+  const timeless = body.slice().fill(0, clock.start, clock.end);
+  const digest = await crypto.subtle.digest("SHA-256", timeless as Uint8Array<ArrayBuffer>);
+  const hash = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0"));
+  const quarterHours = [now, clock.at].map((time) => Math.floor(time / 900_000));
+  return [buildGeneration, ...quarterHours, hash.join("")].join(":");
+}
+
+/** A kept value under the time its repeated body states. */
+function restamped(entry: CachedConditionalEntry, body: Uint8Array): CachedConditionalEntry {
+  const clock = headerClock(body);
+  const decoded = entry.decoded as { readonly header?: object };
+  if (!clock || !decoded.header) return entry;
+  return { ...entry, decoded: { ...decoded, header: { ...decoded.header, timestamp: clock.at } } };
 }
 
 const CONDITIONAL_CACHE_TTL_SECONDS = 86_400;
@@ -114,7 +167,7 @@ export async function conditionalCacheKey(
 function readConditionalEnvelope(value: unknown): CachedConditionalEntry | undefined {
   if (typeof value !== "object" || value === null) return undefined;
   const record = value as Record<string, unknown>;
-  const { etag, lastModified, decoded, observedAt, failedAt, superseded } = record;
+  const { etag, lastModified, decoded, observedAt, failedAt, superseded, body } = record;
   if (decoded === undefined) return undefined;
   if (etag !== undefined && typeof etag !== "string") return undefined;
   if (lastModified !== undefined && typeof lastModified !== "string") return undefined;
@@ -128,6 +181,7 @@ function readConditionalEnvelope(value: unknown): CachedConditionalEntry | undef
     observedAt,
     failedAt,
     superseded: superseded === true ? true : undefined,
+    body: typeof body === "string" ? body : undefined,
   };
 }
 
@@ -158,6 +212,7 @@ async function storeConditionalEntry(
   failedAt?: number,
   reservation?: CacheMutationReservation,
   superseded?: true,
+  sourceBody?: string,
 ): Promise<void> {
   try {
     const body = JSON.stringify({
@@ -167,6 +222,7 @@ async function storeConditionalEntry(
       observedAt,
       failedAt,
       superseded,
+      body: sourceBody,
     });
     const put = reservation?.put ?? store.cache.put.bind(store.cache);
     await put(
@@ -203,6 +259,11 @@ export interface DecodedFeedRequest<T, E> {
   readonly cacheIdentity?: string;
   /** The page only leads to the data, so an unchanged page proves nothing about it. */
   readonly alwaysFetch?: boolean | undefined;
+  /**
+   * The body is GTFS-realtime protobuf whose decoder takes no other time than the header's, so a
+   * repeated body reuses its value. Parsers that read the clock must decode every body afresh.
+   */
+  readonly isClockFree?: boolean | undefined;
   /** Rejects incompatible cached values before conditional reuse. */
   readonly validateCached?: (value: unknown) => value is T;
   /** Applies current response metadata after decoding or conditional reuse. Must be pure and total. */
@@ -257,6 +318,8 @@ export interface FetchDecodedFeedsOptions {
    * remain available to cadence readers. Absent keeps unconditional fetches.
    */
   readonly conditionalStore?: ConditionalGetStore | undefined;
+  /** Whether a lookup some decoding needed has failed, so an equal body may yet decode better. */
+  readonly lookupFailed?: () => boolean;
   /** Reuse a recent observation without HTTP; a miss or failed observation fetches normally. */
   readonly maxCacheAgeMs?: number;
 }
@@ -607,7 +670,27 @@ export function fetchDecodedFeeds<T, E>(
                   };
                 },
               }).pipe(
-                Effect.flatMap((outcome) => {
+                Effect.flatMap((outcome) =>
+                  Effect.promise(async () => {
+                    if (
+                      isNotModified(outcome) ||
+                      activeStore === undefined ||
+                      !canRevalidate ||
+                      !feed.isClockFree
+                    )
+                      return { outcome, body: entry?.body, reused: entry };
+                    const body = await bodyIdentity(outcome, activeStore.now());
+                    if (!body || entry?.body !== body) return { outcome, body, reused: entry };
+                    // An equal body says what a 304 would have.
+                    await acceptPolledResponse(receivedResponse);
+                    return {
+                      outcome: NOT_MODIFIED_RESULT,
+                      body,
+                      reused: restamped(entry, outcome),
+                    };
+                  }),
+                ),
+                Effect.flatMap(({ outcome, body, reused }) => {
                   if (!isNotModified(outcome)) {
                     return feed.decode(outcome).pipe(
                       Effect.flatMap(applyResponse),
@@ -634,6 +717,8 @@ export function fetchDecodedFeeds<T, E>(
                                 observedAt ?? activeStore.now(),
                                 undefined,
                                 reservation,
+                                undefined,
+                                options.lookupFailed?.() ? undefined : body,
                               ),
                             )
                           : Effect.void,
@@ -643,7 +728,7 @@ export function fetchDecodedFeeds<T, E>(
                   // A 304 is only honored with a cached value in hand (see
                   // fetchBytes), so the entry is defined here; the guard keeps the
                   // invariant explicit instead of trusting it.
-                  if (entry === undefined) {
+                  if (reused === undefined) {
                     return Effect.fail(
                       new TransportFailure({
                         status: 304,
@@ -656,7 +741,7 @@ export function fetchDecodedFeeds<T, E>(
                   const reusedAt = activeStore?.now() ?? Date.now();
                   return Effect.try({
                     try: () =>
-                      feed.onNotModified?.(entry.decoded as T, reusedAt) ?? (entry.decoded as T),
+                      feed.onNotModified?.(reused.decoded as T, reusedAt) ?? (reused.decoded as T),
                     catch: (cause) => cause,
                   }).pipe(
                     Effect.flatMap(applyResponse),
@@ -667,14 +752,16 @@ export function fetchDecodedFeeds<T, E>(
                               activeStore,
                               cached.key,
                               {
-                                etag: seenValidators?.etag ?? entry.etag ?? null,
+                                etag: seenValidators?.etag ?? reused.etag ?? null,
                                 lastModified:
-                                  seenValidators?.lastModified ?? entry.lastModified ?? null,
+                                  seenValidators?.lastModified ?? reused.lastModified ?? null,
                               },
                               refreshed,
                               observedAt ?? activeStore.now(),
                               undefined,
                               reservation,
+                              undefined,
+                              body,
                             ),
                           )
                         : Effect.void,
@@ -693,6 +780,7 @@ export function fetchDecodedFeeds<T, E>(
                           activeStore.now(),
                           reservation,
                           feed.keepWhenUnreadable || failedToLoad(cause) ? entry.superseded : true,
+                          entry.body,
                         ),
                       )
                     : Effect.void,

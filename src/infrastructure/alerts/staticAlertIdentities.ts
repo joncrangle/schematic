@@ -24,7 +24,10 @@ export class AlertIdentityUnavailable extends Data.TaggedError("AlertIdentityUna
   readonly agencyId: string;
   readonly message: string;
   readonly cause?: unknown;
+  /** The deployment carries no such file, so asking again answers the same. */
+  readonly isAbsent: boolean;
 }> {}
+class AbsentFile extends Error {}
 export interface AlertIdentityLookups {
   readonly identityGeneration: string;
   readonly getSourceAgencyScope: SourceAgencyScopeLookup;
@@ -49,10 +52,11 @@ export function createStaticAlertIdentityResolver(options: {
         agencyId,
         message: "Static alert identities unavailable",
         cause,
+        isAbsent: cause instanceof AbsentFile,
       });
     const agency = () => {
       if (!Object.hasOwn(catalog.agencies, agencyId))
-        throw new Error("No alert identity generation for agency");
+        throw new AbsentFile("No alert identity generation for agency");
       return catalog.agencies[agencyId]!;
     };
     const getRoutesForTrips: TripRouteLookup = (ids) => lookupTrips(ids);
@@ -74,7 +78,7 @@ export function createStaticAlertIdentityResolver(options: {
         Effect.tryPromise({
           try: async () => {
             const ref = agency().scope;
-            if (!ref) throw new Error("Missing scope artifact");
+            if (!ref) throw new AbsentFile("Missing scope artifact");
             return load(alertIdentityAssetPath(agencyId, "scope", ref.hash), ref, (value) => {
               const data = Schema.decodeUnknownSync(ScopeArtifactSchema)(value);
               if (data.agencyId !== agencyId || !data.routes.length)
@@ -122,7 +126,7 @@ export function createStaticAlertIdentityResolver(options: {
             Effect.tryPromise({
               try: async () => {
                 const refs = agency().trips;
-                if (!refs) throw new Error("Missing trip artifacts");
+                if (!refs) throw new AbsentFile("Missing trip artifacts");
                 const ref = refs[String(bucket)];
                 if (!ref) return new Map<string, TripRoute>();
                 return load(alertIdentityAssetPath(agencyId, bucket, ref.hash), ref, (value) => {
