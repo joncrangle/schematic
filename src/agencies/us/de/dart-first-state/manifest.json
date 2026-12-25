@@ -1,0 +1,262 @@
+{
+  "id": "dart-first-state",
+  "name": "DART First State",
+  "shortName": "DART",
+  "serviceArea": "Delaware",
+  "brandColor": "#0054A6",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "de"
+  },
+  "bounds": [
+    {
+      "minLat": 39.65,
+      "maxLat": 39.66054,
+      "minLon": -75.7655,
+      "maxLon": -75.59
+    },
+    {
+      "minLat": 39.66279,
+      "maxLat": 39.66919,
+      "minLon": -75.7655,
+      "maxLon": -75.59
+    },
+    {
+      "minLat": 39.66234,
+      "maxLat": 39.66279,
+      "minLon": -75.7655,
+      "maxLon": -75.69286
+    },
+    {
+      "minLat": 39.66234,
+      "maxLat": 39.66279,
+      "minLon": -75.69106,
+      "maxLon": -75.59
+    },
+    {
+      "minLat": 39.66054,
+      "maxLat": 39.66099,
+      "minLon": -75.7655,
+      "maxLon": -75.69254
+    },
+    {
+      "minLat": 39.66099,
+      "maxLat": 39.66234,
+      "minLon": -75.7655,
+      "maxLon": -75.69286
+    },
+    {
+      "minLat": 39.66054,
+      "maxLat": 39.66234,
+      "minLon": -75.69074,
+      "maxLon": -75.59
+    },
+    {
+      "minLat": 39.67019,
+      "maxLat": 39.85,
+      "minLon": -75.7655,
+      "maxLon": -75.59
+    },
+    {
+      "minLat": 39.66919,
+      "maxLat": 39.66933,
+      "minLon": -75.7655,
+      "maxLon": -75.75401
+    },
+    {
+      "minLat": 39.66982,
+      "maxLat": 39.67019,
+      "minLon": -75.7655,
+      "maxLon": -75.75401
+    },
+    {
+      "minLat": 39.66933,
+      "maxLat": 39.66982,
+      "minLon": -75.7655,
+      "maxLon": -75.7543
+    },
+    {
+      "minLat": 39.66919,
+      "maxLat": 39.67019,
+      "minLon": -75.75301,
+      "maxLon": -75.59
+    },
+    {
+      "minLat": 39.65,
+      "maxLat": 39.7371,
+      "minLon": -75.59,
+      "maxLon": -75.4
+    },
+    {
+      "minLat": 39.73783,
+      "maxLat": 39.85,
+      "minLon": -75.59,
+      "maxLon": -75.4
+    },
+    {
+      "minLat": 39.73743,
+      "maxLat": 39.73783,
+      "minLon": -75.59,
+      "maxLon": -75.55125
+    },
+    {
+      "minLat": 39.73743,
+      "maxLat": 39.73783,
+      "minLon": -75.55078,
+      "maxLon": -75.4
+    },
+    {
+      "minLat": 39.7371,
+      "maxLat": 39.73743,
+      "minLon": -75.59,
+      "maxLon": -75.55126
+    },
+    {
+      "minLat": 39.7371,
+      "maxLat": 39.73736,
+      "minLon": -75.55093,
+      "maxLon": -75.4
+    },
+    {
+      "minLat": 39.73736,
+      "maxLat": 39.73743,
+      "minLon": -75.55078,
+      "maxLon": -75.4
+    },
+    {
+      "minLat": 39.5,
+      "maxLat": 39.65,
+      "minLon": -75.7705,
+      "maxLon": -75.52
+    },
+    {
+      "minLat": 39.3,
+      "maxLat": 39.5,
+      "minLon": -75.8,
+      "maxLon": -75.52
+    },
+    {
+      "minLat": 38.84,
+      "maxLat": 39.17765,
+      "minLon": -75.72,
+      "maxLon": -75.38
+    },
+    {
+      "minLat": 39.17886,
+      "maxLat": 39.3,
+      "minLon": -75.72,
+      "maxLon": -75.38
+    },
+    {
+      "minLat": 39.17765,
+      "maxLat": 39.17886,
+      "minLon": -75.72,
+      "maxLon": -75.5278
+    },
+    {
+      "minLat": 39.17765,
+      "maxLat": 39.17886,
+      "minLon": -75.5266,
+      "maxLon": -75.38
+    },
+    {
+      "minLat": 38.456,
+      "maxLat": 38.84,
+      "minLon": -75.7,
+      "maxLon": -75.04
+    },
+    {
+      "minLat": 38.44,
+      "maxLat": 38.456,
+      "minLon": -75.61,
+      "maxLon": -75.04
+    }
+  ],
+  "focus": {
+    "lat": 39.7374,
+    "lon": -75.5496
+  },
+  "cityPresets": [
+    {
+      "name": "Wilmington Transit Center",
+      "lat": 39.7372,
+      "lon": -75.5494
+    },
+    {
+      "name": "Newark Transit Hub",
+      "lat": 39.6823,
+      "lon": -75.7434
+    },
+    {
+      "name": "Christiana Mall",
+      "lat": 39.6799,
+      "lon": -75.6558
+    },
+    {
+      "name": "Dover Transit Center",
+      "lat": 39.1527,
+      "lon": -75.5296
+    },
+    {
+      "name": "Lewes Transit Center",
+      "lat": 38.7482,
+      "lon": -75.1699
+    }
+  ],
+  "popularSurfaceRoutes": ["8287", "8290", "8289", "8295", "8302", "8327", "8321", "8329"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Delaware Transit Corporation (DART First State); Swiftly",
+    "url": "https://www.dartfirststate.com/",
+    "license": "Data: Delaware Transit Corporation (DART First State). No explicit data licence or reuse terms were found. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "DART First State GTFS",
+        "url": "https://www.dartfirststate.com/RiderInfo/Routes/gtfs_data/dartfirststate_de_us.zip",
+        "cacheFileName": "dart-first-state-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0054A6",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/delaware",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Non-Service Holidays: New Year's Day, Memorial Day*, Independence Day*, Labor Day*, Thanksgiving Day, and Christmas Day.",
+        "url": "https://www.dartfirststate.com/RiderInfo/Routes/index.shtml"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Non-Service Holidays: New Year's Day, Memorial Day*, Independence Day*, Labor Day*, Thanksgiving Day, and Christmas Day.",
+        "url": "https://www.dartfirststate.com/RiderInfo/Routes/index.shtml"
+      }
+    ]
+  }
+}

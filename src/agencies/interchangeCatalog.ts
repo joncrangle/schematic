@@ -27,6 +27,7 @@ import arkansas from "./us/ar/interchanges.jsonc";
 import alaska from "./us/ak/interchanges.jsonc";
 import colorado from "./us/co/interchanges.jsonc";
 import connecticut from "./us/ct/interchanges.jsonc";
+import delaware from "./us/de/interchanges.jsonc";
 import minnesota from "./us/mn/interchanges.jsonc";
 import northCarolina from "./us/nc/interchanges.jsonc";
 import georgia from "./us/ga/interchanges.jsonc";
@@ -81,6 +82,7 @@ export const interchangeCatalog: readonly {
   { regionPath: "us/az", hubs: arizona },
   { regionPath: "us/nv", hubs: nevada },
   { regionPath: "us/ct", hubs: connecticut },
+  { regionPath: "us/de", hubs: delaware },
   { regionPath: "us/mn", hubs: minnesota },
   { regionPath: "us/nc", hubs: northCarolina },
   { regionPath: "us/ga", hubs: georgia },

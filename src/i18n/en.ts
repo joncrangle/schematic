@@ -324,6 +324,7 @@ export const en = {
   Kansas: "Kansas",
   Utah: "Utah",
   Maryland: "Maryland",
+  Delaware: "Delaware",
   "District of Columbia": "District of Columbia",
   Massachusetts: "Massachusetts",
   "South Carolina": "South Carolina",
