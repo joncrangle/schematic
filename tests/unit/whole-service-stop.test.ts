@@ -4,6 +4,7 @@ import { allProviders } from "~/agencies/registry";
 import type { TransitMode } from "~/agencies/types";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
+import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 
 const timeZone = "America/New_York";
@@ -176,6 +177,31 @@ it.each([
   const texts = [`${name} is closed today due to weather.`, smaller];
   const ratings = texts.map((text) => rate("Weather alert", text, now, ["bus"], name));
   expect(await Promise.all(ratings)).toEqual(["severe", "degraded"]);
+});
+
+it.each([
+  ["2026-12-22", "December 25 to Monday", ["25", "26", "27", "28"]],
+  ["2026-12-21", "December 26 and Sunday", ["26", "27"]],
+  ["2026-12-25", "Thursday through December 28", ["25", "26", "27", "28"]],
+  ["2026-12-25", "Monday through December 26", ["25", "26", "28"]],
+  ["2026-12-20", "Thursday to December 28 due to track work", ["24", "25", "26", "27", "28"]],
+])("counts a weekday from the date beside it, posted %s: %s", (posted, days, stopped) => {
+  const startsAt = Date.parse(`${posted}T14:00:00Z`);
+  const description = `No bus service ${days}.`;
+  const alert = { id: "a", title: "Service alert", description, startsAt, updatedAt: startsAt };
+  const read = ["20", "21", "22", "23", "24", "25", "26", "27", "28", "29"].filter((day) => {
+    const now = Date.parse(`2026-12-${day}T17:00:00Z`);
+    return now > startsAt && statesWholeServiceStop(alert, timeZone, { modes: ["bus"] }, now);
+  });
+  expect(read).toEqual(stopped);
+});
+
+it("keeps a stop beside a schedule whose weekday may not be today", () => {
+  const now = Date.parse("2026-12-25T17:00:00Z");
+  const description =
+    "No bus service today. Buses will operate on a Sunday schedule Thursday through December 28.";
+  const alert = { id: "a", title: "Service alert", description, startsAt: now, updatedAt: now };
+  expect(statesWholeServiceStop(alert, timeZone, { modes: ["bus"] }, now)).toBe(true);
 });
 
 describe("a stop of one mode", () => {

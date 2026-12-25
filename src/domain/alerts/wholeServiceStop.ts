@@ -250,21 +250,59 @@ function patternsOf(own: readonly string[], closures: readonly string[]) {
   };
 }
 
+interface NamedDay {
+  /** The day read, which for a list of dates is the last. */
+  readonly day: number;
+  readonly isWeekday: boolean;
+  readonly isEnd: boolean;
+}
+
+/** The other days a weekday joined to a date may mean, beside the one after its notice was posted. */
+function joinedDays(
+  before: NamedDay,
+  after: NamedDay,
+  between: string,
+  posted: number,
+): readonly number[] {
+  if (before.isWeekday === after.isWeekday) return [];
+  const week = 7 * DAY;
+  /** Days until the next such weekday, a week on from the same one. */
+  const until = (from: number, to: number) => (((to - from) % week) + week) % week || week;
+  const isListed = /^(?:,|,? (?:and|or|&))(?: on)? $/u.test(between);
+  if (after.isWeekday) {
+    const next = before.day + until(before.day, after.day);
+    if (after.isEnd) return [next];
+    // "December 28 and Sunday" may mean the day before.
+    return isListed ? [next, ...(next - before.day > 3 * DAY ? [next - week] : [])] : [];
+  }
+  if (before.isEnd) return [];
+  if (isListed && !after.isEnd) return [after.day - until(before.day, after.day)];
+  if (!after.isEnd || !/^(?: (?:morning|afternoon|evening|night))?,? ?$/u.test(between)) return [];
+  // "Thursday through December 28" posted on Friday the 25th has begun, as the next Thursday is past
+  // the end. One a week or more before the end may be either, so it reads as "from Thursday" does.
+  const ahead = after.day - before.day;
+  const mayHaveBegun = ahead <= 0 || (ahead >= week && before.day - posted > 3 * DAY);
+  return mayHaveBegun ? [before.day - week] : [];
+}
+
 /**
  * Whether the days a text names include today, or undefined when it names none that start it.
  * A bare weekday or "tomorrow" is read from the day the text was posted. Given `since`, wording
- * that gives only its end starts on that day.
+ * that gives only its end starts on that day. A weekday joined to a date is read from that date
+ * too, which only ever adds days.
  */
 function coversToday(
   text: string,
   today: number,
   posted = today,
   since?: number,
+  readsJoined = true,
 ): boolean | undefined {
   const starts: number[] = [];
   const ends: number[] = [];
   let isOpen = /\buntil further notice\b/u.test(text);
-  for (const { groups } of text.matchAll(compiled!.date)) {
+  let before: (NamedDay & { readonly end: number }) | undefined;
+  for (const { groups, index, 0: words } of text.matchAll(compiled!.date)) {
     const { lead = "", weekday: _, month, day, year, more = "", alone, holiday, eve } = groups!;
     const isEnd = /^(?:until|through|thru|to|till|by|resum|reopen|-)/u.test(lead);
     if (/^(?:start|begin|effective|from|since|as of)/u.test(lead)) isOpen = true;
@@ -291,11 +329,25 @@ function coversToday(
     // Service is back on the day it resumes.
     if (/^(?:resum|reopen)/u.test(lead)) ends.push(first - DAY);
     else (isEnd ? ends : starts).push(first);
+    let last = first;
     for (const [joined, number] of more.matchAll(/[^\d]*(\d+)\D*/gu)) {
       const date = new Date(first);
       const other = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), Number(number));
       (/-|through|to/u.test(joined) ? ends : starts).push(other);
+      last = other;
     }
+    const named = { day: last, isWeekday: !!alone, isEnd };
+    const joined =
+      readsJoined && before ? joinedDays(before, named, text.slice(before.end, index), posted) : [];
+    if (!isEnd || !alone) starts.push(...joined);
+    else ends.push(...joined.map((day) => (/^(?:resum|reopen)/u.test(lead) ? day - DAY : day)));
+    // The next weekday listed counts from this one.
+    const [next] = alone ? joined : [];
+    before = {
+      ...named,
+      ...(next !== undefined && { day: next, isWeekday: false }),
+      end: index + words.length,
+    };
   }
   const isTodayJoined = compiled!.todayAnd.test(text);
   if (isTodayJoined) starts.push(posted);
@@ -537,7 +589,8 @@ function statesStop(
         !isAboutOther(index) &&
         !denied.test(line) &&
         !/\bparatransit\b/u.test(line) &&
-        coversToday(line, today, posted) !== false,
+        // Only a day named for certain may contradict a stop.
+        coversToday(line, today, posted, undefined, false) !== false,
     );
   const statesNoBuses = (text: string) => {
     const found = text.includes("buses will") ? noBuses.exec(text) : undefined;
