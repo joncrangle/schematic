@@ -413,6 +413,22 @@ fabricated stop, shape, trip or terminal rows. The declaration participates in
 the seed hash, and a collision with a GTFS route fails the seed. This does not
 admit a separate static-only agency or present timetable times as live arrivals.
 
+## Source-native TripSpark MyRide sites
+
+For an operator with a MyRide rider site and no GTFS, declare
+`tripspark: { timeZone, sessionTokenArgument }` on a static feed whose `url` is
+the site's origin. `sessionTokenArgument` is the one its `tripspark` realtime
+feed uses. Core reads the site's route map in three requests and builds a
+topology-only archive with no service calendar, so it never shows a timetable as
+a departure.
+
+A route's ID is its public number and a stop's ID is its public code. The site's
+own keys change whenever its timetable is published, so never store them. Each
+pattern becomes one trip. A circuit has no headsign; another pattern is signed
+with the site's destination or its last stop. A pattern the site lists but does
+not draw fails the seed. A detour drawn on the map is not read; the site lists it
+as a service interruption, which `tripspark-advisories` reports.
+
 ## Source-native Samsara stations
 
 A static feed with `samsaraStations: { timeZone }` reads a complete Strapi

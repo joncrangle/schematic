@@ -2369,6 +2369,14 @@ export const StaticGtfsFeedSchema = Schema.Struct({
   passio: Schema.optional(
     Schema.Struct({ userId: NonBlankStringSchema, timeZone: TimeZoneSchema }),
   ),
+  /** Builds the archive from a MyRide rider site's route map, for an operator with no GTFS. */
+  tripspark: Schema.optional(
+    Schema.Struct({
+      timeZone: TimeZoneSchema,
+      /** As on the site's `tripspark` realtime feed. */
+      sessionTokenArgument: Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 8 })),
+    }),
+  ),
   stationTimetables: Schema.optional(
     Schema.Struct({
       ...StationTimetablesSourceSchema.fields,
@@ -2391,6 +2399,7 @@ export const StaticGtfsFeedSchema = Schema.Struct({
       feed.requestProfile ||
       feed.zenbus ||
       feed.passio ||
+      feed.tripspark ||
       feed.samsaraStations)
       ? {
           path: ["auth"],
