@@ -7,6 +7,7 @@ import {
   retryDelayForAttempt,
   type DecodedFeedRequest,
 } from "~/infrastructure/realtime/fetchDecodedFeeds";
+import { createFeedPollingFetch } from "~/infrastructure/realtime/feedPolling";
 import { createFakeConditionalCache } from "../helpers/fake-conditional-cache";
 
 type TestError = { readonly source: string; readonly message: string };
@@ -295,9 +296,62 @@ describe("fetchDecodedFeeds (conditional fetch)", () => {
     expect(sentValidators).toEqual([null, ...Array(6).fill('"e1"'), '"e2"']);
   });
 
+  it("decodes an unchanged page again in a new build", async () => {
+    const { cache } = createFakeConditionalCache();
+    const { fetch } = scriptedUpstream([
+      new Response("page", { headers: { ETag: '"same"' } }),
+      ...[1, 2].map(() => new Response(null, { status: 304 })),
+    ]);
+    const readIn = async (build: number) => {
+      vi.stubGlobal("__SCHEMATIC_APP_BUILD_GENERATION__", build);
+      vi.resetModules();
+      const kernel = await import("~/infrastructure/realtime/fetchDecodedFeeds");
+      const request = conditionalTestRequest(() => Effect.succeed(decodedValue(`build ${build}`)));
+      const { usable } = await Effect.runPromise(
+        kernel.fetchDecodedFeeds([request], {
+          fetch,
+          conditionalStore: { cache, now: () => 1_007 },
+        }),
+      );
+      return usable[0]?.text;
+    };
+    expect([await readIn(1), await readIn(1), await readIn(2)]).toEqual([
+      "build 1",
+      "build 1",
+      "build 2",
+    ]);
+    vi.unstubAllGlobals();
+  });
+
+  it("keeps no copy of a page from a shared poll, which never sends validators", async () => {
+    const fake = createFakeConditionalCache();
+    const upstream = (async () =>
+      new Response("shared page", { headers: { ETag: '"same"' } })) as typeof globalThis.fetch;
+    const fetch = createFeedPollingFetch([{ url: URL, pollIntervalSeconds: 60 }], {
+      fetch: upstream,
+      memory: new Map(),
+      edgeCache: null,
+    });
+    const request = conditionalTestRequest(() => Effect.succeed(decodedValue("read")));
+    await Effect.runPromise(
+      fetchDecodedFeeds([request], {
+        fetch,
+        conditionalStore: { cache: fake.cache, now: () => 7 },
+      }),
+    );
+    const [stored] = fake.storedUrls();
+    expect(await (await fake.cache.match(stored!))?.text()).not.toContain("shared page");
+  });
+
   it.each([
     { page: "too large to keep", body: "x".repeat(2 * 1024 * 1024 + 1) },
     { page: "in another encoding", body: new Uint8Array([0x63, 0x61, 0x66, 0xe9]) },
+    { page: "with a nonce", body: '{"ajax_nonce":"0a1b2c3d4e"}' },
+    { page: "with a CSRF token", body: '<meta name="csrf-token" content="0a1b2c3d4e">' },
+    {
+      page: "with an anti-forgery field",
+      body: '<input value="0a1b2c3d4e" type="hidden" name="__RequestVerificationToken">',
+    },
   ])("asks in full again for a page $page", async ({ body }) => {
     const { cache } = createFakeConditionalCache();
     const { fetch, sentValidators } = scriptedUpstream(

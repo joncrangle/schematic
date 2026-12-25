@@ -1,4 +1,4 @@
-import { acceptPolledResponse, rejectPolledResponse } from "./polledResponse";
+import { acceptPolledResponse, polledObservedAt, rejectPolledResponse } from "./polledResponse";
 import type { CacheMutationReservation, ReservableCache } from "~/infrastructure/http/InvocationIo";
 import type { HostConcurrencyLimiter } from "~/infrastructure/http/hostConcurrency";
 import { ProtobufReader } from "./ProtobufReader";
@@ -194,11 +194,24 @@ function readReading(value: unknown): Reading | undefined {
     : undefined;
 }
 
-/** A page's text, unless it is too large or would not turn back into the same bytes. */
+/** A visitor's nonce or anti-forgery token with a value, by its field name or in either tag order. */
+const VISITOR_TOKEN = (() => {
+  const name = "(?:nonce|csrf|xsrf|verification_?token|authenticity_token|theme_token)[\\w.-]*";
+  const quote = "(?:[\"'\\\\]|&#?\\w+;)*";
+  const value = "[\\w+/=-]{6}";
+  return new RegExp(
+    `${name}${quote}(?:\\s*[:=]|[^<>]{0,200}\\s(?:content|value)=)\\s*${quote}${value}` +
+      `|\\s(?:content|value)=["']?${value}[^<>]{0,400}(?:name|id)=["'][^"'<>]*${name}`,
+    "i",
+  );
+})();
+
+/** A page's text, unless it is too large, holds a token or would not turn back into its bytes. */
 function pageText(bytes: Uint8Array): string | undefined {
   if (bytes.byteLength > MAX_KEPT_PAGE_BYTES) return undefined;
   try {
-    return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+    const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+    return VISITOR_TOKEN.test(text) ? undefined : text;
   } catch {
     return undefined;
   }
@@ -214,7 +227,7 @@ function restamped(entry: CachedConditionalEntry, body: Uint8Array): CachedCondi
 
 const CONDITIONAL_CACHE_TTL_SECONDS = 86_400;
 
-/** Namespaced opaque keys keep credentials and raw upstream responses out of this cache. */
+/** Opaque keys keep credentials out of this cache. A page is kept as sent unless it holds a token. */
 export async function conditionalCacheKey(
   requestUrl: string,
   headers: Headers,
@@ -766,8 +779,11 @@ export function fetchDecodedFeeds<T, E>(
                           ? { outcome }
                           : { outcome: new TextEncoder().encode(page), page };
                       }
-                      const hasValidator = seenValidators?.etag || seenValidators?.lastModified;
-                      return { outcome, page: hasValidator ? pageText(outcome) : undefined };
+                      // A shared poll drops validators, so its pages are always sent in full.
+                      const canRepeat =
+                        (seenValidators?.etag || seenValidators?.lastModified) &&
+                        (!receivedResponse || polledObservedAt(receivedResponse) === undefined);
+                      return { outcome, page: canRepeat ? pageText(outcome) : undefined };
                     }
                     if (isNotModified(outcome))
                       return { outcome, body: entry?.body, reused: entry };

@@ -573,13 +573,13 @@ async function readingIdentity(
   const now = clock();
   const minute = Math.floor(now / 60_000);
   // Only whether a feed states a time matters. The time itself moves with every read, as does an
-  // undated notice's start, which is taken from it.
+  // undated notice's start, which is taken from it. One still ahead may be a start or end to pass.
   const notices = JSON.stringify(
     results.map(({ value }) => {
       if (!value) return undefined;
       const { timestamp } = value.header;
       const text = JSON.stringify({ ...value, header: timestamp > 0 });
-      return Math.floor(timestamp / 60_000) === minute
+      return timestamp <= now && Math.floor(timestamp / 60_000) === minute
         ? text.replaceAll(String(timestamp), "read")
         : text;
     }),
