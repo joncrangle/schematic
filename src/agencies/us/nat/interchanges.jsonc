@@ -8125,6 +8125,23 @@
     }
   },
   {
+    "id": "flixbus-us-ellensburg-central-transit-i90west",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ellensburg Bus Stop",
+        "feedStopIds": [
+          "cf557f29-c816-49d3-84b6-0b64d8a58387"
+        ]
+      },
+      {
+        "agencyId": "ellensburg-central-transit",
+        "stationName": "I-90 West Interchange",
+        "stationId": "i-90-west-interchange"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-foothill-transit-metrolink-claremonttransitcenter",
     "endpoints": [
       {
