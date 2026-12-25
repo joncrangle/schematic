@@ -10469,6 +10469,23 @@
     ]
   },
   {
+    "id": "flixbus-us-paducah-transit-greyhound",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Paducah Bus Station",
+        "feedStopIds": [
+          "b6d4f94b-a75b-4807-b674-b83961fa085b"
+        ]
+      },
+      {
+        "agencyId": "paducah-transit",
+        "stationName": "Greyhound",
+        "stationId": "greyhound"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-palm-tran-port-st-lucie-park-and-ride",
     "endpoints": [
       {

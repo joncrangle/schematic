@@ -1,0 +1,129 @@
+{
+  "id": "paducah-transit",
+  "name": "Paducah Area Transit System",
+  "shortName": "PATS",
+  "serviceArea": "Paducah, Kentucky",
+  "brandColor": "#000CFF",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ky"
+  },
+  "bounds": [
+    {
+      "minLat": 37.026,
+      "maxLat": 37.096,
+      "minLon": -88.71,
+      "maxLon": -88.557
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Paducah Area Transit System (PATS), via TripSpark MyRide",
+    "url": "https://www.paducahtransit.com/",
+    "license": "No licence or data terms were found on the operator's pages. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "BLE": "Blue",
+    "GRN": "Green",
+    "RD": "Red",
+    "YW": "Yellow"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Paducah Area Transit System",
+        "url": "https://pats.mytransit.live",
+        "cacheFileName": "paducah-transit-myride.zip",
+        "tripspark": {
+          "timeZone": "America/Chicago",
+          "sessionTokenArgument": 3
+        }
+      }
+    ],
+    "defaultColor": "#000CFF",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "tripspark",
+        "format": "json",
+        "url": "https://pats.mytransit.live",
+        "dateTimezone": "America/Chicago",
+        "vehicleTimeZone": "America/Chicago",
+        "pollIntervalSeconds": 60,
+        "sessionTokenArgument": 3
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["BLE", "GRN", "RD", "YW"],
+  "cityPresets": [
+    {
+      "name": "PATS Transit Station",
+      "lat": 37.0885,
+      "lon": -88.6062
+    },
+    {
+      "name": "Kentucky Oaks Mall",
+      "lat": 37.0801,
+      "lon": -88.6878
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["BLE", "GRN", "RD", "YW"],
+    "routeNames": {
+      "BLE": ["Blue Line", "BLE"],
+      "GRN": ["Green Line", "GRN"],
+      "RD": ["Red Line", "RD"],
+      "YW": ["Yellow Line", "YW"]
+    },
+    "rules": [
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "PATS Fixed Routes will not run on the following holidays: Christmas Day",
+        "url": "https://www.paducahtransit.com/"
+      },
+      {
+        "date": "2026-12-31",
+        "text": "PATS Fixed Routes will not run on the following holidays: New Year’s Eve",
+        "url": "https://www.paducahtransit.com/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "PATS Fixed Routes will not run on the following holidays: New Year's Day",
+        "url": "https://www.paducahtransit.com/"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "tripspark-advisories",
+      "url": "https://pats.mytransit.live",
+      "sessionTokenArgument": 3,
+      "coverage": "partial",
+      "pollIntervalSeconds": 180
+    }
+  ]
+}
