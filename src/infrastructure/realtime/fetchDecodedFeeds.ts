@@ -838,9 +838,14 @@ export function fetchDecodedFeeds<T, E>(
                       }),
                     );
                   }
+                  // Its kept reading still answers the next poll, and writing a large page costs a lot.
+                  const isKept =
+                    reading !== undefined &&
+                    entry?.failedAt === undefined &&
+                    entry?.superseded === undefined;
                   return applyResponse(reused.decoded as T).pipe(
                     Effect.tap((refreshed) =>
-                      activeStore !== undefined && cached !== undefined
+                      activeStore !== undefined && cached !== undefined && !isKept
                         ? Effect.promise(() =>
                             storeConditionalEntry(
                               activeStore,
