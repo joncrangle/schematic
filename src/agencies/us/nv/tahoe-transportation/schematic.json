@@ -1,0 +1,795 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "55",
+      "name": "55 Neighborhood Connection",
+      "color": "#EB3B34",
+      "points": [
+        {
+          "x": 480,
+          "y": 880
+        },
+        {
+          "x": 480,
+          "y": 900
+        },
+        {
+          "x": 540,
+          "y": 960
+        },
+        {
+          "x": 940,
+          "y": 960
+        },
+        {
+          "x": 1020,
+          "y": 880
+        },
+        {
+          "x": 1020,
+          "y": 800
+        },
+        {
+          "x": 1120,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "50 South Shore",
+      "color": "#6BA52B",
+      "points": [
+        {
+          "x": 140,
+          "y": 800
+        },
+        {
+          "x": 400,
+          "y": 800
+        },
+        {
+          "x": 480,
+          "y": 880
+        },
+        {
+          "x": 560,
+          "y": 800
+        },
+        {
+          "x": 1240,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "22 South Shore and Lake Express",
+      "color": "#00BEE1",
+      "points": [
+        {
+          "x": 1120,
+          "y": 800
+        },
+        {
+          "x": 1300,
+          "y": 800
+        },
+        {
+          "x": 1440,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "19X",
+      "name": "19X Valley Express",
+      "color": "#F0A031",
+      "points": [
+        {
+          "x": 1440,
+          "y": 660
+        },
+        {
+          "x": 1440,
+          "y": 100
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "south-y",
+      "name": "South Y Transit Center",
+      "x": 140,
+      "y": 800,
+      "lines": ["50"],
+      "terminal": true,
+      "label": {
+        "x": 140,
+        "y": 776,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tahoe-keys",
+      "name": "US 50 & Tahoe Keys Blvd",
+      "x": 260,
+      "y": 800,
+      "lines": ["50"],
+      "label": {
+        "x": 260,
+        "y": 824,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sierra-blvd",
+      "name": "US 50 & Sierra Blvd",
+      "x": 370,
+      "y": 800,
+      "lines": ["50"],
+      "label": {
+        "x": 370,
+        "y": 776,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ltcc",
+      "name": "Lake Tahoe Community College",
+      "x": 480,
+      "y": 880,
+      "lines": ["55", "50"],
+      "terminal": true,
+      "label": {
+        "x": 502,
+        "y": 880,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "library",
+      "name": "US 50 & Rufus Allen Blvd",
+      "x": 640,
+      "y": 800,
+      "lines": ["50"],
+      "label": {
+        "x": 640,
+        "y": 776,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "takela",
+      "name": "US 50 & Takela Dr",
+      "x": 740,
+      "y": 800,
+      "lines": ["50"],
+      "label": {
+        "x": 740,
+        "y": 824,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ski-run",
+      "name": "US 50 & Ski Run Blvd",
+      "x": 840,
+      "y": 800,
+      "lines": ["50"],
+      "label": {
+        "x": 840,
+        "y": 776,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pioneer-trail",
+      "name": "US 50 & Pioneer Trail",
+      "x": 930,
+      "y": 800,
+      "lines": ["50"],
+      "label": {
+        "x": 930,
+        "y": 824,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "village-center",
+      "name": "Heavenly Village Center",
+      "x": 1020,
+      "y": 800,
+      "lines": ["55", "50"],
+      "label": {
+        "x": 1020,
+        "y": 776,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stateline",
+      "name": "Stateline Transit Center",
+      "x": 1120,
+      "y": 800,
+      "lines": ["55", "50", "22"],
+      "terminal": true,
+      "label": {
+        "x": 1120,
+        "y": 830,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kingsbury",
+      "name": "Kingsbury Transit Center",
+      "x": 1240,
+      "y": 800,
+      "lines": ["50", "22"],
+      "terminal": true,
+      "label": {
+        "x": 1258,
+        "y": 816,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "johnson-al-tahoe",
+      "name": "Johnson & Al Tahoe Blvd",
+      "x": 560,
+      "y": 960,
+      "lines": ["55"],
+      "label": {
+        "x": 560,
+        "y": 984,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "johnson-fairway",
+      "name": "Johnson & Fairway Dr",
+      "x": 660,
+      "y": 960,
+      "lines": ["55"],
+      "label": {
+        "x": 660,
+        "y": 936,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "glenwood",
+      "name": "Glenwood & Blackwood",
+      "x": 760,
+      "y": 960,
+      "lines": ["55"],
+      "label": {
+        "x": 760,
+        "y": 984,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "spruce",
+      "name": "Spruce & Herbert",
+      "x": 860,
+      "y": 960,
+      "lines": ["55"],
+      "label": {
+        "x": 860,
+        "y": 936,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pioneer-shepherds",
+      "name": "Pioneer Trail & Shepherds",
+      "x": 960,
+      "y": 940,
+      "lines": ["55"],
+      "label": {
+        "x": 982,
+        "y": 940,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pioneer-glen",
+      "name": "Pioneer Trail & Glen",
+      "x": 1020,
+      "y": 880,
+      "lines": ["55"],
+      "label": {
+        "x": 1042,
+        "y": 880,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "foothill",
+      "name": "Foothill Park and Ride",
+      "x": 1360,
+      "y": 740,
+      "lines": ["22"],
+      "label": {
+        "x": 1382,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "herbig-park",
+      "name": "Herbig Park, Gardnerville",
+      "x": 1440,
+      "y": 660,
+      "lines": ["22", "19X"],
+      "terminal": true,
+      "label": {
+        "x": 1418,
+        "y": 660,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "carson-valley-inn",
+      "name": "Carson Valley Inn, Minden",
+      "x": 1440,
+      "y": 560,
+      "lines": ["19X"],
+      "label": {
+        "x": 1418,
+        "y": 560,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ironwood",
+      "name": "US 395 & Ironwood Dr",
+      "x": 1440,
+      "y": 460,
+      "lines": ["19X"],
+      "label": {
+        "x": 1462,
+        "y": 460,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "topsy-lane",
+      "name": "Topsy Lane (Walmart)",
+      "x": 1440,
+      "y": 370,
+      "lines": ["19X"],
+      "label": {
+        "x": 1462,
+        "y": 370,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fuji-park",
+      "name": "Fuji Park (Costco)",
+      "x": 1440,
+      "y": 280,
+      "lines": ["19X"],
+      "label": {
+        "x": 1462,
+        "y": 280,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stewart-st",
+      "name": "Stewart St, Carson City",
+      "x": 1440,
+      "y": 190,
+      "lines": ["19X"],
+      "label": {
+        "x": 1418,
+        "y": 190,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "washington-plaza",
+      "name": "Washington & Plaza, Carson City",
+      "x": 1440,
+      "y": 100,
+      "lines": ["19X"],
+      "terminal": true,
+      "label": {
+        "x": 1440,
+        "y": 76,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "50": [
+      "south-y",
+      "tahoe-keys",
+      "sierra-blvd",
+      "ltcc",
+      "library",
+      "takela",
+      "ski-run",
+      "pioneer-trail",
+      "village-center",
+      "stateline",
+      "kingsbury"
+    ],
+    "55": [
+      "ltcc",
+      "johnson-al-tahoe",
+      "johnson-fairway",
+      "glenwood",
+      "spruce",
+      "pioneer-shepherds",
+      "pioneer-glen",
+      "village-center",
+      "stateline"
+    ],
+    "22": ["stateline", "kingsbury", "foothill", "herbig-park"],
+    "19X": [
+      "herbig-park",
+      "carson-valley-inn",
+      "ironwood",
+      "topsy-lane",
+      "fuji-park",
+      "stewart-st",
+      "washington-plaza"
+    ]
+  },
+  "badges": [
+    {
+      "line": "55",
+      "num": "55",
+      "x": 740,
+      "y": 928,
+      "color": "#EB3B34",
+      "textColor": "#000000"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 270,
+      "y": 768,
+      "color": "#6BA52B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "22",
+      "num": "22",
+      "x": 1348,
+      "y": 707,
+      "color": "#00BEE1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "19X",
+      "num": "19X",
+      "x": 1408,
+      "y": 380,
+      "color": "#F0A031",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1600,
+      "minY": 0,
+      "maxY": 1040
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -120.0053,
+    "refLonEast": -119.73989,
+    "refXWest": 561,
+    "refXEast": 1608,
+    "refLatNorth": 39.16839,
+    "refLatSouth": 38.9128,
+    "refYNorth": 152,
+    "refYSouth": 894
+  },
+  "stationAliases": {
+    "code:2085": "south-y",
+    "code:4068": "tahoe-keys",
+    "code:5010": "tahoe-keys",
+    "code:4096": "sierra-blvd",
+    "code:2006": "sierra-blvd",
+    "code:4099": "ltcc",
+    "code:2011": "library",
+    "code:4173": "library",
+    "code:1985": "takela",
+    "code:5007": "takela",
+    "code:4215": "ski-run",
+    "code:5005": "ski-run",
+    "code:4343": "pioneer-trail",
+    "code:4233": "pioneer-trail",
+    "code:5029": "village-center",
+    "code:2111": "stateline",
+    "code:4295": "kingsbury",
+    "code:4115": "johnson-al-tahoe",
+    "code:5021": "johnson-al-tahoe",
+    "code:4187": "johnson-fairway",
+    "code:5018": "johnson-fairway",
+    "code:4170": "glenwood",
+    "code:4181": "glenwood",
+    "code:4148": "spruce",
+    "code:5052": "spruce",
+    "code:4214": "pioneer-shepherds",
+    "code:4217": "pioneer-shepherds",
+    "code:5016": "pioneer-glen",
+    "code:4223": "pioneer-glen",
+    "code:4105": "foothill",
+    "code:4107": "foothill",
+    "code:4720": "herbig-park",
+    "code:5037": "carson-valley-inn",
+    "code:4723": "carson-valley-inn",
+    "code:4724": "ironwood",
+    "code:4741": "ironwood",
+    "code:4729": "topsy-lane",
+    "code:5045": "fuji-park",
+    "code:4736": "stewart-st",
+    "code:4733": "stewart-st",
+    "code:4734": "washington-plaza"
+  },
+  "stationIndex": [
+    {
+      "id": "carson-valley-inn",
+      "schematicId": "carson-valley-inn",
+      "name": "Carson Valley Inn, Minden",
+      "lat": 38.955476,
+      "lon": -119.766716,
+      "lines": ["19X"],
+      "platformIds": ["7409458", "7409469"],
+      "departureRouteIds": ["19X"]
+    },
+    {
+      "id": "foothill",
+      "schematicId": "foothill",
+      "name": "Foothill Park and Ride",
+      "lat": 38.928398,
+      "lon": -119.839642,
+      "lines": ["22"],
+      "platformIds": ["7407556", "7408967"],
+      "departureRouteIds": ["22"]
+    },
+    {
+      "id": "7409461",
+      "schematicId": "fuji-park",
+      "name": "Fuji Park (Costco)",
+      "lat": 39.115642,
+      "lon": -119.777253,
+      "lines": ["19X"],
+      "platformIds": ["7409461"],
+      "departureRouteIds": ["19X"]
+    },
+    {
+      "id": "glenwood",
+      "schematicId": "glenwood",
+      "name": "Glenwood & Blackwood",
+      "lat": 38.943348,
+      "lon": -119.961688,
+      "lines": ["55"],
+      "platformIds": ["6740959", "6741613"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "6732264",
+      "schematicId": "village-center",
+      "name": "Heavenly Village Center",
+      "lat": 38.954337,
+      "lon": -119.945353,
+      "lines": ["50", "55"],
+      "platformIds": ["6732264"],
+      "departureRouteIds": ["50", "51", "55"]
+    },
+    {
+      "id": "7402811",
+      "schematicId": "herbig-park",
+      "name": "Herbig Park, Gardnerville",
+      "lat": 38.93345,
+      "lon": -119.739893,
+      "lines": ["19X", "22"],
+      "platformIds": ["7402811"],
+      "departureRouteIds": ["19X", "22"]
+    },
+    {
+      "id": "johnson-al-tahoe",
+      "schematicId": "johnson-al-tahoe",
+      "name": "Johnson & Al Tahoe Blvd",
+      "lat": 38.932568,
+      "lon": -119.970855,
+      "lines": ["55"],
+      "platformIds": ["6740958", "6741635"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "johnson-fairway",
+      "schematicId": "johnson-fairway",
+      "name": "Johnson & Fairway Dr",
+      "lat": 38.944289,
+      "lon": -119.96646,
+      "lines": ["55"],
+      "platformIds": ["6739541", "6741620"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "6731188",
+      "schematicId": "kingsbury",
+      "name": "Kingsbury Transit Center",
+      "lat": 38.969349,
+      "lon": -119.934798,
+      "lines": ["22", "50"],
+      "platformIds": ["6731188"],
+      "departureRouteIds": ["22", "50", "51"]
+    },
+    {
+      "id": "6702244",
+      "schematicId": "ltcc",
+      "name": "Lake Tahoe Community College",
+      "lat": 38.926572,
+      "lon": -119.971348,
+      "lines": ["50", "55"],
+      "platformIds": ["6702244"],
+      "departureRouteIds": ["50", "51", "55"]
+    },
+    {
+      "id": "pioneer-glen",
+      "schematicId": "pioneer-glen",
+      "name": "Pioneer Trail & Glen",
+      "lat": 38.950539,
+      "lon": -119.947726,
+      "lines": ["55"],
+      "platformIds": ["6740942", "6740971"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "pioneer-shepherds",
+      "schematicId": "pioneer-shepherds",
+      "name": "Pioneer Trail & Shepherds",
+      "lat": 38.949167,
+      "lon": -119.948234,
+      "lines": ["55"],
+      "platformIds": ["6740941", "6740972"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "6702232",
+      "schematicId": "south-y",
+      "name": "South Y Transit Center",
+      "lat": 38.912797,
+      "lon": -120.005302,
+      "lines": ["50"],
+      "platformIds": ["6702232"],
+      "departureRouteIds": ["50", "51"]
+    },
+    {
+      "id": "spruce",
+      "schematicId": "spruce",
+      "name": "Spruce & Herbert",
+      "lat": 38.938508,
+      "lon": -119.960123,
+      "lines": ["55"],
+      "platformIds": ["6740947", "6741619"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "6702259",
+      "schematicId": "stateline",
+      "name": "Stateline Transit Center",
+      "lat": 38.957784,
+      "lon": -119.942099,
+      "lines": ["22", "50", "55"],
+      "platformIds": ["6702259"],
+      "departureRouteIds": ["22", "50", "51", "55"]
+    },
+    {
+      "id": "stewart-st",
+      "schematicId": "stewart-st",
+      "name": "Stewart St, Carson City",
+      "lat": 39.162914,
+      "lon": -119.76439,
+      "lines": ["19X"],
+      "platformIds": ["7409465", "7409466"],
+      "departureRouteIds": ["19X"]
+    },
+    {
+      "id": "7409460",
+      "schematicId": "topsy-lane",
+      "name": "Topsy Lane (Walmart)",
+      "lat": 39.110581,
+      "lon": -119.776759,
+      "lines": ["19X"],
+      "platformIds": ["7409460"],
+      "departureRouteIds": ["19X"]
+    },
+    {
+      "id": "ironwood",
+      "schematicId": "ironwood",
+      "name": "US 395 & Ironwood Dr",
+      "lat": 38.962948,
+      "lon": -119.778972,
+      "lines": ["19X"],
+      "platformIds": ["7409459", "7409468"],
+      "departureRouteIds": ["19X"]
+    },
+    {
+      "id": "pioneer-trail",
+      "schematicId": "pioneer-trail",
+      "name": "US 50 & Pioneer Trail",
+      "lat": 38.952947,
+      "lon": -119.947538,
+      "lines": ["50"],
+      "platformIds": ["6732263", "6732384"],
+      "departureRouteIds": ["50", "51"]
+    },
+    {
+      "id": "library",
+      "schematicId": "library",
+      "name": "US 50 & Rufus Allen Blvd",
+      "lat": 38.945115,
+      "lon": -119.973543,
+      "lines": ["50"],
+      "platformIds": ["6732256", "6732390"],
+      "departureRouteIds": ["50", "51"]
+    },
+    {
+      "id": "sierra-blvd",
+      "schematicId": "sierra-blvd",
+      "name": "US 50 & Sierra Blvd",
+      "lat": 38.926395,
+      "lon": -119.984443,
+      "lines": ["50"],
+      "platformIds": ["6732236", "6732395"],
+      "departureRouteIds": ["50", "51"]
+    },
+    {
+      "id": "ski-run",
+      "schematicId": "ski-run",
+      "name": "US 50 & Ski Run Blvd",
+      "lat": 38.947954,
+      "lon": -119.95871,
+      "lines": ["50"],
+      "platformIds": ["6732260", "6732386"],
+      "departureRouteIds": ["50", "51"]
+    },
+    {
+      "id": "tahoe-keys",
+      "schematicId": "tahoe-keys",
+      "name": "US 50 & Tahoe Keys Blvd",
+      "lat": 38.919222,
+      "lon": -119.995235,
+      "lines": ["50"],
+      "platformIds": ["6732233", "6732398"],
+      "departureRouteIds": ["50", "51"]
+    },
+    {
+      "id": "takela",
+      "schematicId": "takela",
+      "name": "US 50 & Takela Dr",
+      "lat": 38.945648,
+      "lon": -119.969692,
+      "lines": ["50"],
+      "platformIds": ["6732257", "6732388"],
+      "departureRouteIds": ["50", "51"]
+    },
+    {
+      "id": "7402812",
+      "schematicId": "washington-plaza",
+      "name": "Washington & Plaza, Carson City",
+      "lat": 39.168386,
+      "lon": -119.765873,
+      "lines": ["19X"],
+      "platformIds": ["7402812"],
+      "departureRouteIds": ["19X"]
+    }
+  ]
+}
