@@ -7965,6 +7965,24 @@
     ]
   },
   {
+    "id": "amtrak-via-metropolitan-transit-sanantonio",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "San Antonio",
+        "stationId": "san-antonio"
+      },
+      {
+        "agencyId": "via-metropolitan-transit",
+        "stationName": "MONTANA & CHERRY",
+        "feedStopIds": [
+          "14283",
+          "94699"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-via-niagarafallsny",
     "endpoints": [
       {
@@ -12546,6 +12564,23 @@
         "agencyId": "vermont-translines",
         "stationName": "Burlington International Airport",
         "stationId": "burlington-airport"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-via-metropolitan-transit-pecannavarro",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "San Antonio Bus Station",
+        "feedStopIds": [
+          "049a9447-2544-4f5a-b4dd-3470eb261c59"
+        ]
+      },
+      {
+        "agencyId": "via-metropolitan-transit",
+        "stationName": "Pecan & Navarro",
+        "stationId": "pecan-navarro"
       }
     ]
   },

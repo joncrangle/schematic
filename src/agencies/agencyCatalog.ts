@@ -1,3 +1,5 @@
+import viaMetropolitanTransitManifestRaw from "./us/tx/via-metropolitan-transit/manifest.json";
+import viaMetropolitanTransitSchematicRaw from "./us/tx/via-metropolitan-transit/schematic.json";
 import lavtaWheelsManifestRaw from "./us/ca/lavta-wheels/manifest.json";
 import lavtaWheelsSchematicRaw from "./us/ca/lavta-wheels/schematic.json";
 import abqRideManifestRaw from "./us/nm/abq-ride/manifest.json";
@@ -1571,6 +1573,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(valleyTransitWallaWallaManifestRaw, valleyTransitWallaWallaSchematicRaw),
   lazyDefinition(pierceTransitManifestRaw, pierceTransitSchematicRaw),
   lazyDefinition(sunMetroManifestRaw, sunMetroSchematicRaw),
+  lazyDefinition(viaMetropolitanTransitManifestRaw, viaMetropolitanTransitSchematicRaw),
   lazyDefinition(riptaManifestRaw, riptaSchematicRaw),
   lazyDefinition(washingtonStateFerriesManifestRaw, washingtonStateFerriesSchematicRaw),
   lazyDefinition(yakimaTransitManifestRaw, yakimaTransitSchematicRaw),
