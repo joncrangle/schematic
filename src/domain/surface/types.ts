@@ -212,6 +212,8 @@ export interface RouteStopAssociation {
 export interface ArrivalPrediction {
   /** The final call in a feed explicitly declared to publish complete trips. */
   readonly isTerminalCall?: boolean;
+  /** The last of several calls its trip update lists, which may stop short of the trip's end. */
+  readonly isLastListedCall?: true;
   /**
    * The trip ends here, but the bus may go on and the source doesn't say where. It stays
    * on the board without a destination, since a hidden bus is worse than an unnamed one.
