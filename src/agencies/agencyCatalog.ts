@@ -1027,6 +1027,8 @@ import newRiverTransitManifestRaw from "./us/wv/new-river-transit/manifest.json"
 import newRiverTransitSchematicRaw from "./us/wv/new-river-transit/schematic.json";
 import bisManTransitManifestRaw from "./us/nd/bis-man-transit/manifest.json";
 import bisManTransitSchematicRaw from "./us/nd/bis-man-transit/schematic.json";
+import matbusManifestRaw from "./us/nd/matbus/manifest.json";
+import matbusSchematicRaw from "./us/nd/matbus/schematic.json";
 import iuCampusBusManifestRaw from "./us/in/iu-campus-bus/manifest.json";
 import iuCampusBusSchematicRaw from "./us/in/iu-campus-bus/schematic.json";
 import watertownCitibusManifestRaw from "./us/ny/watertown-citibus/manifest.json";
@@ -1648,6 +1650,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(lakewayTransitManifestRaw, lakewayTransitSchematicRaw),
   lazyDefinition(newRiverTransitManifestRaw, newRiverTransitSchematicRaw),
   lazyDefinition(bisManTransitManifestRaw, bisManTransitSchematicRaw),
+  lazyDefinition(matbusManifestRaw, matbusSchematicRaw),
   lazyDefinition(iuCampusBusManifestRaw, iuCampusBusSchematicRaw),
   lazyDefinition(watertownCitibusManifestRaw, watertownCitibusSchematicRaw),
   lazyDefinition(baywayManifestRaw, baywaySchematicRaw),

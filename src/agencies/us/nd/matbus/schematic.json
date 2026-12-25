@@ -1,0 +1,1253 @@
+{
+  "viewBoxWidth": 1780,
+  "viewBoxHeight": 1180,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#B580D1",
+      "points": [
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 1060,
+          "y": 700
+        },
+        {
+          "x": 1160,
+          "y": 800
+        },
+        {
+          "x": 1160,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#005587",
+      "points": [
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 960,
+          "y": 600
+        },
+        {
+          "x": 1180,
+          "y": 600
+        },
+        {
+          "x": 1240,
+          "y": 660
+        },
+        {
+          "x": 1240,
+          "y": 700
+        },
+        {
+          "x": 1240,
+          "y": 760
+        },
+        {
+          "x": 1160,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#F1B433",
+      "points": [
+        {
+          "x": 1160,
+          "y": 840
+        },
+        {
+          "x": 1280,
+          "y": 840
+        },
+        {
+          "x": 1320,
+          "y": 800
+        },
+        {
+          "x": 1320,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#36573B",
+      "points": [
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 1080,
+          "y": 520
+        },
+        {
+          "x": 1160,
+          "y": 440
+        },
+        {
+          "x": 1460,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#C8102E",
+      "points": [
+        {
+          "x": 1160,
+          "y": 840
+        },
+        {
+          "x": 1160,
+          "y": 900
+        },
+        {
+          "x": 1220,
+          "y": 960
+        },
+        {
+          "x": 1300,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6",
+      "color": "#AF5C37",
+      "points": [
+        {
+          "x": 1460,
+          "y": 440
+        },
+        {
+          "x": 1620,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Route 9",
+      "color": "#A4D65E",
+      "points": [
+        {
+          "x": 1460,
+          "y": 440
+        },
+        {
+          "x": 1460,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Route 11",
+      "color": "#84329B",
+      "points": [
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 880,
+          "y": 240
+        },
+        {
+          "x": 800,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Route 13",
+      "color": "#A4D65E",
+      "points": [
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 760,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 280
+        },
+        {
+          "x": 640,
+          "y": 160
+        },
+        {
+          "x": 800,
+          "y": 160
+        },
+        {
+          "x": 800,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Route 14",
+      "color": "#C8102E",
+      "points": [
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 880,
+          "y": 780
+        },
+        {
+          "x": 740,
+          "y": 920
+        },
+        {
+          "x": 720,
+          "y": 920
+        },
+        {
+          "x": 540,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Route 15",
+      "color": "#F1B434",
+      "points": [
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 680,
+          "y": 600
+        },
+        {
+          "x": 540,
+          "y": 740
+        },
+        {
+          "x": 360,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Route 17",
+      "color": "#FCE300",
+      "points": [
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 760,
+          "y": 400
+        },
+        {
+          "x": 400,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "Route 18",
+      "color": "#74531C",
+      "points": [
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 880,
+          "y": 640
+        },
+        {
+          "x": 780,
+          "y": 740
+        },
+        {
+          "x": 720,
+          "y": 740
+        },
+        {
+          "x": 720,
+          "y": 920
+        },
+        {
+          "x": 720,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Route 20",
+      "color": "#00734C",
+      "points": [
+        {
+          "x": 720,
+          "y": 740
+        },
+        {
+          "x": 540,
+          "y": 740
+        },
+        {
+          "x": 360,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "Route 24",
+      "color": "#FF7A97",
+      "points": [
+        {
+          "x": 540,
+          "y": 740
+        },
+        {
+          "x": 400,
+          "y": 880
+        },
+        {
+          "x": 300,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "Route 31",
+      "color": "#FEDB00",
+      "points": [
+        {
+          "x": 520,
+          "y": 280
+        },
+        {
+          "x": 640,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "name": "Route 33",
+      "color": "#FFC72C",
+      "points": [
+        {
+          "x": 760,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 280
+        },
+        {
+          "x": 640,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "name": "Route 34",
+      "color": "#A81E1E",
+      "points": [
+        {
+          "x": 640,
+          "y": 280
+        },
+        {
+          "x": 640,
+          "y": 160
+        },
+        {
+          "x": 640,
+          "y": 60
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "ground-transportation-center",
+      "name": "Ground Transportation Center",
+      "x": 880,
+      "y": 520,
+      "lines": ["1", "2", "4", "11", "13", "14", "15", "17", "18"],
+      "label": {
+        "x": 853,
+        "y": 520,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "marriott",
+      "name": "Marriott Shelter",
+      "x": 1160,
+      "y": 840,
+      "lines": ["1", "2", "3", "5"],
+      "label": {
+        "x": 1133,
+        "y": 840,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "concordia",
+      "name": "Concordia",
+      "x": 1060,
+      "y": 700,
+      "lines": ["1"],
+      "label": {
+        "x": 1087,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "msum",
+      "name": "MSUM",
+      "x": 1240,
+      "y": 700,
+      "lines": ["2"],
+      "label": {
+        "x": 1267,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clay-county-courthouse",
+      "name": "Clay County Courthouse",
+      "x": 1160,
+      "y": 440,
+      "lines": ["4"],
+      "label": {
+        "x": 1160,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dilworth-walmart",
+      "name": "Dilworth Walmart",
+      "x": 1460,
+      "y": 440,
+      "lines": ["4", "6", "9"],
+      "label": {
+        "x": 1460,
+        "y": 410,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dilworth-main-st",
+      "name": "Dilworth, Main St",
+      "x": 1620,
+      "y": 440,
+      "lines": ["6"],
+      "label": {
+        "x": 1620,
+        "y": 480,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sanford-moorhead",
+      "name": "Sanford Health Moorhead",
+      "x": 1460,
+      "y": 700,
+      "lines": ["9"],
+      "label": {
+        "x": 1460,
+        "y": 740,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "moorhead-target",
+      "name": "Moorhead Target",
+      "x": 1320,
+      "y": 560,
+      "lines": ["3"],
+      "label": {
+        "x": 1293,
+        "y": 560,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "m-state",
+      "name": "M State",
+      "x": 1300,
+      "y": 960,
+      "lines": ["5"],
+      "label": {
+        "x": 1327,
+        "y": 960,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "va-hospital",
+      "name": "VA Hospital",
+      "x": 880,
+      "y": 240,
+      "lines": ["11"],
+      "label": {
+        "x": 907,
+        "y": 240,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-port",
+      "name": "North Port",
+      "x": 800,
+      "y": 160,
+      "lines": ["11", "13"],
+      "label": {
+        "x": 827,
+        "y": 160,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "u32-apartments",
+      "name": "U 32 Apartments",
+      "x": 800,
+      "y": 60,
+      "lines": ["13"],
+      "label": {
+        "x": 827,
+        "y": 60,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "barry-hall",
+      "name": "NDSU Barry Hall",
+      "x": 760,
+      "y": 400,
+      "lines": ["13", "17", "33"],
+      "label": {
+        "x": 735,
+        "y": 424,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ndsu-transit-hub",
+      "name": "NDSU Transit Hub",
+      "x": 640,
+      "y": 280,
+      "lines": ["13", "33", "34"],
+      "label": {
+        "x": 667,
+        "y": 280,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shac",
+      "name": "SHAC / University Village",
+      "x": 640,
+      "y": 160,
+      "lines": ["13", "31", "33", "34"],
+      "label": {
+        "x": 615,
+        "y": 138,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "niskanen",
+      "name": "Niskanen",
+      "x": 640,
+      "y": 60,
+      "lines": ["34"],
+      "label": {
+        "x": 613,
+        "y": 60,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "minard-hall",
+      "name": "NDSU Minard Hall",
+      "x": 520,
+      "y": 280,
+      "lines": ["31"],
+      "label": {
+        "x": 493,
+        "y": 280,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "whale-of-a-wash",
+      "name": "Whale of a Wash",
+      "x": 400,
+      "y": 400,
+      "lines": ["17"],
+      "label": {
+        "x": 373,
+        "y": 400,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "west-acres",
+      "name": "West Acres",
+      "x": 540,
+      "y": 740,
+      "lines": ["14", "15", "20", "24"],
+      "label": {
+        "x": 515,
+        "y": 718,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-13th-ave",
+      "name": "Walmart (13th Ave S)",
+      "x": 360,
+      "y": 740,
+      "lines": ["15", "20"],
+      "label": {
+        "x": 360,
+        "y": 780,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sehs",
+      "name": "SEHS",
+      "x": 720,
+      "y": 740,
+      "lines": ["18", "20"],
+      "label": {
+        "x": 720,
+        "y": 710,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "25th-ave-14th-st",
+      "name": "25th Ave & 14th St S",
+      "x": 880,
+      "y": 780,
+      "lines": ["14"],
+      "label": {
+        "x": 907,
+        "y": 780,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "essentia",
+      "name": "Essentia Hospital",
+      "x": 720,
+      "y": 920,
+      "lines": ["14", "18"],
+      "label": {
+        "x": 745,
+        "y": 944,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-55th-ave",
+      "name": "Walmart (55th Ave S)",
+      "x": 720,
+      "y": 1100,
+      "lines": ["18"],
+      "label": {
+        "x": 747,
+        "y": 1100,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sanford-medical-center",
+      "name": "Sanford Medical Center",
+      "x": 400,
+      "y": 880,
+      "lines": ["24"],
+      "label": {
+        "x": 427,
+        "y": 880,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-fargo-32nd-ave",
+      "name": "9th St W & 32nd Ave W",
+      "x": 300,
+      "y": 980,
+      "lines": ["24"],
+      "label": {
+        "x": 327,
+        "y": 980,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["ground-transportation-center", "concordia", "marriott"],
+    "2": ["ground-transportation-center", "msum", "marriott"],
+    "3": ["marriott", "moorhead-target"],
+    "4": ["ground-transportation-center", "clay-county-courthouse", "dilworth-walmart"],
+    "5": ["marriott", "m-state"],
+    "6": ["dilworth-walmart", "dilworth-main-st"],
+    "9": ["dilworth-walmart", "sanford-moorhead"],
+    "11": ["ground-transportation-center", "va-hospital", "north-port"],
+    "13": [
+      "ground-transportation-center",
+      "barry-hall",
+      "ndsu-transit-hub",
+      "shac",
+      "north-port",
+      "u32-apartments"
+    ],
+    "14": ["ground-transportation-center", "25th-ave-14th-st", "essentia", "west-acres"],
+    "15": ["ground-transportation-center", "west-acres", "walmart-13th-ave"],
+    "17": ["ground-transportation-center", "barry-hall", "whale-of-a-wash"],
+    "18": ["ground-transportation-center", "sehs", "essentia", "walmart-55th-ave"],
+    "20": ["sehs", "west-acres", "walmart-13th-ave"],
+    "24": ["west-acres", "sanford-medical-center", "west-fargo-32nd-ave"],
+    "31": ["minard-hall", "shac"],
+    "33": ["barry-hall", "ndsu-transit-hub", "shac"],
+    "34": ["ndsu-transit-hub", "shac", "niskanen"]
+  },
+  "stationAliases": {
+    "id:12482769": "ground-transportation-center",
+    "id:9567708": "marriott",
+    "id:9567735": "concordia",
+    "id:9567736": "concordia",
+    "id:9567741": "msum",
+    "id:9567740": "msum",
+    "id:9567726": "clay-county-courthouse",
+    "id:9567730": "dilworth-walmart",
+    "id:9567319": "dilworth-main-st",
+    "id:9567326": "dilworth-main-st",
+    "id:9567711": "sanford-moorhead",
+    "id:9567731": "moorhead-target",
+    "id:9567732": "m-state",
+    "id:9567701": "m-state",
+    "id:9567750": "va-hospital",
+    "id:9567798": "north-port",
+    "id:9567770": "north-port",
+    "id:9567805": "u32-apartments",
+    "id:9567417": "barry-hall",
+    "id:9567761": "ndsu-transit-hub",
+    "id:9567758": "shac",
+    "id:9590949": "shac",
+    "id:9597012": "niskanen",
+    "id:9583493": "minard-hall",
+    "id:9567793": "whale-of-a-wash",
+    "id:9567779": "west-acres",
+    "id:9567797": "walmart-13th-ave",
+    "id:9567771": "sehs",
+    "id:9567751": "25th-ave-14th-st",
+    "id:10041961": "25th-ave-14th-st",
+    "id:9567768": "essentia",
+    "id:9567681": "essentia",
+    "id:9567794": "walmart-55th-ave",
+    "id:9567721": "sanford-medical-center",
+    "id:9567648": "west-fargo-32nd-ave"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1135,
+      "y": 733,
+      "color": "#B580D1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1100,
+      "y": 632,
+      "color": "#005587",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 1352,
+      "y": 680,
+      "color": "#F1B433",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 1320,
+      "y": 472,
+      "color": "#36573B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 1130,
+      "y": 910,
+      "color": "#C8102E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1580,
+      "y": 410,
+      "color": "#AF5C37",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 1492,
+      "y": 570,
+      "color": "#A4D65E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 912,
+      "y": 390,
+      "color": "#84329B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 720,
+      "y": 128,
+      "color": "#A4D65E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 832,
+      "y": 875,
+      "color": "#C8102E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 740,
+      "y": 568,
+      "color": "#F1B434",
+      "textColor": "#000000"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 560,
+      "y": 368,
+      "color": "#FCE300",
+      "textColor": "#000000"
+    },
+    {
+      "line": "18",
+      "num": "18",
+      "x": 752,
+      "y": 1010,
+      "color": "#74531C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 630,
+      "y": 772,
+      "color": "#00734C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "24",
+      "num": "24",
+      "x": 329,
+      "y": 909,
+      "color": "#FF7A97",
+      "textColor": "#000000"
+    },
+    {
+      "line": "31",
+      "num": "31",
+      "x": 560,
+      "y": 195,
+      "color": "#FEDB00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "33",
+      "num": "33",
+      "x": 728,
+      "y": 320,
+      "color": "#FFC72C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "34",
+      "num": "34",
+      "x": 672,
+      "y": 108,
+      "color": "#A81E1E",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 180,
+      "maxX": 1746,
+      "minY": 0,
+      "maxY": 1158
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -96.9149,
+    "refLonEast": -96.703,
+    "refXWest": 300,
+    "refXEast": 1620,
+    "refLatNorth": 46.9195,
+    "refLatSouth": 46.8027,
+    "refYNorth": 60,
+    "refYSouth": 1100
+  },
+  "stationIndex": [
+    {
+      "id": "25th-ave-14th-st",
+      "schematicId": "25th-ave-14th-st",
+      "name": "25th Ave & 14th St S",
+      "lat": 46.843425,
+      "lon": -96.801555,
+      "lines": ["14"],
+      "platformIds": ["10041961", "9567751"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "9567648",
+      "schematicId": "west-fargo-32nd-ave",
+      "name": "9th St W & 32nd Ave W",
+      "lat": 46.83341,
+      "lon": -96.914933,
+      "lines": ["24"],
+      "platformIds": ["9567648"],
+      "departureRouteIds": ["24"]
+    },
+    {
+      "id": "9567726",
+      "schematicId": "clay-county-courthouse",
+      "name": "Clay County Courthouse",
+      "lat": 46.884387,
+      "lon": -96.762671,
+      "lines": ["4"],
+      "platformIds": ["9567726"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "concordia",
+      "schematicId": "concordia",
+      "name": "Concordia",
+      "lat": 46.863196,
+      "lon": -96.768233,
+      "lines": ["1"],
+      "platformIds": ["9567735", "9567736"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "9567730",
+      "schematicId": "dilworth-walmart",
+      "name": "Dilworth Walmart",
+      "lat": 46.882816,
+      "lon": -96.723744,
+      "lines": ["4", "6", "9"],
+      "platformIds": ["9567730"],
+      "departureRouteIds": ["4", "6", "9"]
+    },
+    {
+      "id": "dilworth-main-st",
+      "schematicId": "dilworth-main-st",
+      "name": "Dilworth, Main St",
+      "lat": 46.877491,
+      "lon": -96.704474,
+      "lines": ["6"],
+      "platformIds": ["9567319", "9567326"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "essentia",
+      "schematicId": "essentia",
+      "name": "Essentia Hospital",
+      "lat": 46.831909,
+      "lon": -96.827772,
+      "lines": ["14", "18"],
+      "platformIds": ["9567681", "9567768"],
+      "departureRouteIds": ["14", "18"]
+    },
+    {
+      "id": "12482769",
+      "schematicId": "ground-transportation-center",
+      "name": "Ground Transportation Center",
+      "lat": 46.878969,
+      "lon": -96.784807,
+      "lines": ["1", "11", "13", "14", "15", "17", "18", "2", "4"],
+      "platformIds": ["12482769"],
+      "departureRouteIds": ["1", "11", "13", "14", "15", "17", "18", "2", "4"]
+    },
+    {
+      "id": "m-state",
+      "schematicId": "m-state",
+      "name": "M State",
+      "lat": 46.849589,
+      "lon": -96.750375,
+      "lines": ["5"],
+      "platformIds": ["9567701", "9567732"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "9567708",
+      "schematicId": "marriott",
+      "name": "Marriott Shelter",
+      "lat": 46.848226,
+      "lon": -96.762891,
+      "lines": ["1", "2", "3", "5"],
+      "platformIds": ["9567708"],
+      "departureRouteIds": ["1", "2", "3", "5"]
+    },
+    {
+      "id": "9567731",
+      "schematicId": "moorhead-target",
+      "name": "Moorhead Target",
+      "lat": 46.876208,
+      "lon": -96.728157,
+      "lines": ["3"],
+      "platformIds": ["9567731"],
+      "departureRouteIds": ["3", "9"]
+    },
+    {
+      "id": "msum",
+      "schematicId": "msum",
+      "name": "MSUM",
+      "lat": 46.866783,
+      "lon": -96.762848,
+      "lines": ["2"],
+      "platformIds": ["9567740", "9567741"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "9567417",
+      "schematicId": "barry-hall",
+      "name": "NDSU Barry Hall",
+      "lat": 46.878475,
+      "lon": -96.793209,
+      "lines": ["13", "17", "33"],
+      "platformIds": ["9567417"],
+      "departureRouteIds": ["13", "17", "33"]
+    },
+    {
+      "id": "9583493",
+      "schematicId": "minard-hall",
+      "name": "NDSU Minard Hall",
+      "lat": 46.892181,
+      "lon": -96.802671,
+      "lines": ["31"],
+      "platformIds": ["9583493"],
+      "departureRouteIds": ["31"]
+    },
+    {
+      "id": "9567761",
+      "schematicId": "ndsu-transit-hub",
+      "name": "NDSU Transit Hub",
+      "lat": 46.892569,
+      "lon": -96.799251,
+      "lines": ["13", "33", "34"],
+      "platformIds": ["9567761"],
+      "departureRouteIds": ["13", "33", "34"]
+    },
+    {
+      "id": "9597012",
+      "schematicId": "niskanen",
+      "name": "Niskanen",
+      "lat": 46.902941774989735,
+      "lon": -96.7978494343586,
+      "lines": ["34"],
+      "platformIds": ["9597012"],
+      "departureRouteIds": ["34"]
+    },
+    {
+      "id": "north-port",
+      "schematicId": "north-port",
+      "name": "North Port",
+      "lat": 46.910703,
+      "lon": -96.787335,
+      "lines": ["11", "13"],
+      "platformIds": ["9567770", "9567798"],
+      "departureRouteIds": ["11", "13"]
+    },
+    {
+      "id": "9567711",
+      "schematicId": "sanford-moorhead",
+      "name": "Sanford Health Moorhead",
+      "lat": 46.849973,
+      "lon": -96.718011,
+      "lines": ["9"],
+      "platformIds": ["9567711"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "9567721",
+      "schematicId": "sanford-medical-center",
+      "name": "Sanford Medical Center",
+      "lat": 46.844832,
+      "lon": -96.875307,
+      "lines": ["24"],
+      "platformIds": ["9567721"],
+      "departureRouteIds": ["24"]
+    },
+    {
+      "id": "9567771",
+      "schematicId": "sehs",
+      "name": "SEHS",
+      "lat": 46.86573,
+      "lon": -96.822693,
+      "lines": ["18", "20"],
+      "platformIds": ["9567771"],
+      "departureRouteIds": ["18", "20"]
+    },
+    {
+      "id": "shac",
+      "schematicId": "shac",
+      "name": "SHAC / University Village",
+      "lat": 46.900867,
+      "lon": -96.798102,
+      "lines": ["13", "31", "33", "34"],
+      "platformIds": ["9567758", "9590949"],
+      "departureRouteIds": ["13", "31", "33", "34"]
+    },
+    {
+      "id": "9567805",
+      "schematicId": "u32-apartments",
+      "name": "U 32 Apartments",
+      "lat": 46.919507,
+      "lon": -96.795101,
+      "lines": ["13"],
+      "platformIds": ["9567805"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "9567750",
+      "schematicId": "va-hospital",
+      "name": "VA Hospital",
+      "lat": 46.906265,
+      "lon": -96.776827,
+      "lines": ["11"],
+      "platformIds": ["9567750"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "9567797",
+      "schematicId": "walmart-13th-ave",
+      "name": "Walmart (13th Ave S)",
+      "lat": 46.864003,
+      "lon": -96.86431,
+      "lines": ["15", "20"],
+      "platformIds": ["9567797"],
+      "departureRouteIds": ["15", "20"]
+    },
+    {
+      "id": "9567794",
+      "schematicId": "walmart-55th-ave",
+      "name": "Walmart (55th Ave S)",
+      "lat": 46.802715,
+      "lon": -96.843206,
+      "lines": ["18"],
+      "platformIds": ["9567794"],
+      "departureRouteIds": ["18"]
+    },
+    {
+      "id": "9567779",
+      "schematicId": "west-acres",
+      "name": "West Acres",
+      "lat": 46.858567,
+      "lon": -96.844942,
+      "lines": ["14", "15", "20", "24"],
+      "platformIds": ["9567779"],
+      "departureRouteIds": ["14", "15", "20", "24"]
+    },
+    {
+      "id": "9567793",
+      "schematicId": "whale-of-a-wash",
+      "name": "Whale of a Wash",
+      "lat": 46.890291,
+      "lon": -96.829995,
+      "lines": ["17"],
+      "platformIds": ["9567793"],
+      "departureRouteIds": ["17"]
+    }
+  ]
+}
