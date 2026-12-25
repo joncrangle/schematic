@@ -5464,6 +5464,17 @@
       },
       "tripBuckets": 1
     },
+    "tahoe-transportation": {
+      "sourceHash": "ee20b196400ff602bae786b587f8e40abfffb500d4c8ec6289ef7ffc23b134ce",
+      "generation": "3d90f553f336f6bfe5eeb2a5a15df759cc08543e4f27bef6f6e10527d4a3101a",
+      "trips": {
+        "0": {
+          "hash": "d5789f4e8dada191043adc88d2d01305f83fb02acce140c60e5ac485dcf8b9c5",
+          "bytes": 3208
+        }
+      },
+      "tripBuckets": 1
+    },
     "tank": {
       "sourceHash": "2529eadb9a9dde93546219f6e5a22be668def1fec80823ccd8ba6c4fcd559188",
       "generation": "ac10ab497b29a874be4f90e7b98693b234921ab0722140d71b874b77ebdcb66b",
