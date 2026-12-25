@@ -875,6 +875,10 @@
     }
   ],
   "isolated": [
+    { "agencyId": "commerce-transit", "stationId": "downtown-grand", "stationName": "Grand & 5th" },
+    { "agencyId": "commerce-transit", "stationName": "Grand Ave & 2nd St (SB)" },
+    { "agencyId": "commerce-transit", "stationName": "1st St & Los Angeles St (WB)" },
+    { "agencyId": "commerce-transit", "stationName": "Olympic Blvd & figueroa St (WB)" },
     { "agencyId": "golden-gate-transit", "stationName": "Mission St & 1st St" },
     { "agencyId": "golden-gate-transit", "stationName": "Fremont St btwn Folsom St & Howard St" },
     { "agencyId": "golden-gate-transit", "stationName": "Folsom St & 2nd St" },
