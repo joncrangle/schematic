@@ -98,6 +98,11 @@
         "text": "Route 24-Night, will not be in service.",
         "url": "https://cvtransit.syncromatics.com/",
         "routeIds": ["4939"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There will be no service on Friday, January 1st in observance of the holiday.",
+        "url": "https://cvtransit.syncromatics.com/"
       }
     ],
     "datedSentencesTimezone": "America/Chicago",

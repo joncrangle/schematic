@@ -111,6 +111,11 @@
         "text": "The 100X Commuter Route WILL NOT BE IN SERVICE.",
         "url": "https://www.edmondok.gov/205/Citylink-Edmond",
         "routeIds": ["6053"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Citylink will be closed on December 25th and January 1st.",
+        "url": "https://www.edmondok.gov/205/Citylink-Edmond"
       }
     ],
     "datedSentencesTimezone": "America/Chicago",
