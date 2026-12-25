@@ -3,7 +3,7 @@ import type { BlockRunLookup, TripRoute, TripRouteLookup } from "~/domain/surfac
 import type { ScheduledStopLookup, ScheduledTrip } from "~/domain/surface/scheduledStopTimes";
 import type { ProtobufReader } from "./ProtobufReader";
 import { walkFeedMessage } from "./feedMessageWalk";
-import { tripIdSuffixStripper } from "../gtfs/feedIdentity";
+import { idSuffixStripper } from "../gtfs/feedIdentity";
 import { decodeTripDescriptor, feedTripIds, resolveTripRoutes } from "./gtfsTripDescriptor";
 import {
   readLiveStopUpdate,
@@ -246,7 +246,7 @@ export function resolveFeedTrips(
   const { stripTripIdSuffixPattern, duplicateTripIdSuffixPattern } = feed;
   if (stripTripIdSuffixPattern)
     return Effect.try(() => {
-      const withoutSuffix = tripIdSuffixStripper(stripTripIdSuffixPattern);
+      const withoutSuffix = idSuffixStripper(stripTripIdSuffixPattern);
       return {
         staticTripIds: new Map(
           feedTripIds(bytes, feed.idNamespace).map((id) => [id, withoutSuffix(id)] as const),
@@ -255,7 +255,7 @@ export function resolveFeedTrips(
     });
   if (!feed.tripJoin) {
     const staticId = duplicateTripIdSuffixPattern
-      ? tripIdSuffixStripper(duplicateTripIdSuffixPattern)
+      ? idSuffixStripper(duplicateTripIdSuffixPattern)
       : undefined;
     return resolveTripRoutes(
       bytes,

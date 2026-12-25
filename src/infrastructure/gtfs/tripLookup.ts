@@ -1,5 +1,5 @@
 import { logger } from "~/infrastructure/logging/logger";
-import { tripIdSuffixStripper, type FeedIdentity } from "./feedIdentity";
+import { idSuffixStripper, type FeedIdentity } from "./feedIdentity";
 
 /**
  * Trip facts under the ids live trips look them up by. Variants of one trip share an id only
@@ -12,7 +12,7 @@ export function lookupTripFacts<T>(
   options: { readonly agencyId: string; readonly kind: string },
 ): Array<{ readonly tripKey: string; readonly tripId: string; readonly fact: T }> {
   const strippers = identities?.map(({ stripTripIdSuffixPattern: pattern }) =>
-    pattern ? tripIdSuffixStripper(pattern) : undefined,
+    pattern ? idSuffixStripper(pattern) : undefined,
   );
   const byLookup = new Map<string, string>();
   const conflicting = new Set<string>();

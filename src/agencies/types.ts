@@ -1194,7 +1194,7 @@ const realtimeFeedCommonFields = {
   devProxyPrefix: Schema.optional(NonBlankStringSchema),
 };
 
-const TripIdSuffixPatternSchema = NonBlankStringSchema.check(
+const IdSuffixPatternSchema = NonBlankStringSchema.check(
   Schema.makeFilter((value) => {
     try {
       return value.endsWith("$") && !new RegExp(value, "u").test("")
@@ -1279,7 +1279,7 @@ const gtfsRtFeedFields = {
    * run under its own ID and finds its static facts without the suffix. Opt-in, declared on
    * both feeds.
    */
-  duplicateTripIdSuffixPattern: Schema.optional(TripIdSuffixPatternSchema),
+  duplicateTripIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
   /** Collapse duplicate upstream vehicle fixes that report the same trip. Opt-in. */
   duplicateVehicleFixes: Schema.optional(DuplicateVehicleFixesSchema),
   /**
@@ -2040,6 +2040,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      * a feed that keeps projecting them from the timetable until it sees the vehicle leave.
      */
     originEstimates: Schema.optional(Schema.Literals(["timetable", "timetable-trip"])),
+    /** The static feed's pattern of the same name, for live route ids that carry the version too. */
+    stripRouteIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
     /** The feed numbers every route's directions the opposite way to the schedule. */
     directionsReversed: Schema.optional(Schema.Literal(true)),
   }),
@@ -2181,7 +2183,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      * For a feed whose trip IDs are the static ones apart from a suffix that changes with the
      * calendar: finds each trip's static facts without it. Opt-in, declared on both feeds.
      */
-    stripTripIdSuffixPattern: Schema.optional(TripIdSuffixPatternSchema),
+    stripTripIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
     /**
      * For a feed whose trip IDs and stop sequences are the static ones but whose stop IDs come
      * from another export: places a call by its trip's published stop at that sequence. A call
@@ -2346,7 +2348,12 @@ export const StaticGtfsFeedSchema = Schema.Struct({
     Schema.Struct({ pattern: IdPrefixPatternSchema, replacement: NonBlankStringSchema }),
   ),
   /** Files direction, final stop and headsign without this suffix. Declare it on the trip feed too. */
-  stripTripIdSuffixPattern: Schema.optional(TripIdSuffixPatternSchema),
+  stripTripIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
+  /**
+   * Drops the version a publisher adds to every route id at each service change, so stored, saved
+   * and alert route ids stay the same. Declare it on the Swiftly feed too.
+   */
+  stripRouteIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
   name: Schema.optional(NonBlankStringSchema),
   url: HttpUrlSchema,
   cacheFileName: Schema.optional(NonBlankStringSchema),

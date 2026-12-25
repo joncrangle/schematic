@@ -107,6 +107,30 @@ describe("trips that differ only by a calendar suffix", () => {
   });
 });
 
+it("keeps routes the same across service changes that renumber them", async () => {
+  const project = (version: string) =>
+    projectGtfsTopology(
+      [
+        gtfsZip({
+          "routes.txt": `route_id,route_short_name,route_type\n18-${version},18,3\n`,
+          "trips.txt": `route_id,service_id,trip_id,direction_id,shape_id\n18-${version},wk,t1,0,s1\n`,
+          "stops.txt": "stop_id,stop_name,stop_lat,stop_lon\na,First,34,-118\nb,Last,34.01,-118\n",
+          "stop_times.txt": "trip_id,stop_id,stop_sequence\nt1,a,1\nt1,b,2\n",
+          "shapes.txt":
+            "shape_id,shape_pt_lat,shape_pt_lon,shape_pt_sequence\ns1,34,-118,1\ns1,34.01,-118,2\n",
+        }),
+      ],
+      deriveGtfsProjectionConfig(
+        { id: "sample", modes: ["bus"] },
+        { feeds: [{ url: "https://sample.test/s.zip", stripRouteIdSuffixPattern: "-\\d{5}$" }] },
+      ),
+    );
+  const topology = await project("13201");
+  expect(topology.routes).toEqual([expect.objectContaining({ id: "18", short_name: "18" })]);
+  expect(topology.route_stops).toHaveLength(2);
+  expect(await project("13207")).toEqual(topology);
+});
+
 it("fails the seed when two platforms rewrite to one stop id", async () => {
   const colliding = gtfsZip({
     "routes.txt": "route_id,route_short_name,route_type\n7,7,3\n",
