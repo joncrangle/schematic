@@ -7,6 +7,7 @@ import { fetchHubupArrivals } from "./hubup/hubupSource";
 import { createZenbusStationsSource } from "./zenbus/zenbusSource";
 import { fetchArrivalPages } from "./arrivalPages";
 import { fetchRouteStopEtas } from "./routeStopEtas";
+import { fetchCoachTrackerArrivals } from "./coachTracker/coachTrackerSource";
 import { fetchInfoWebArrivals } from "./infoweb/infowebSource";
 import { fetchTripSparkArrivals, TRIPSPARK_QUICK_AFTER_MS } from "./tripspark/tripsparkSource";
 import { fetchBusTimeArrivals } from "./bustime/bustimeSource";
@@ -837,6 +838,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const hubup = opts.feeds.find((feed) => feed.kind === "hubup");
   const tripspark = opts.feeds.find((feed) => feed.kind === "tripspark");
   const infoweb = opts.feeds.find((feed) => feed.kind === "infoweb");
+  const coachTracker = opts.feeds.find((feed) => feed.kind === "coachtracker_boards");
   const arrivalPages = opts.feeds.find((feed) => feed.kind === "arrival_pages");
   const routeStopEtas = opts.feeds.find((feed) => feed.kind === "route_stop_etas");
   const bustime = opts.feeds.find((feed) => feed.kind === "bustime");
@@ -936,6 +938,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         swiftly !== undefined ||
         tripspark !== undefined ||
         infoweb !== undefined ||
+        coachTracker !== undefined ||
         arrivalPages !== undefined ||
         routeStopEtas !== undefined ||
         bustime !== undefined ||
@@ -1681,6 +1684,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         !connexionzBoards &&
         !tripspark &&
         !infoweb &&
+        !coachTracker &&
         !arrivalPages &&
         !routeStopEtas) ||
       station.platformIds.length === 0
@@ -1722,6 +1726,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             connexionzBoards ||
             tripspark ||
             infoweb ||
+            coachTracker ||
             arrivalPages ||
             routeStopEtas
           ) {
@@ -1766,66 +1771,70 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                             })
                           : infoweb
                             ? fetchInfoWebArrivals(infoweb, arrivalOptions)
-                            : arrivalPages
-                              ? fetchArrivalPages(arrivalPages, arrivalOptions)
-                              : bustime
-                                ? fetchBusTimeArrivals(bustime, arrivalOptions)
-                                : connexionz
-                                  ? fetchConnexionzArrivals(connexionz, arrivalOptions)
-                                  : connexionzBoards
-                                    ? fetchConnexionzBoardCalls(connexionzBoards, {
-                                        ...arrivalOptions,
-                                        stopIds: new Set(cardStopIds(station)),
-                                        listed: [
-                                          ...(await Effect.runPromise(getArrivals)).byStop.values(),
-                                        ].flat(),
-                                      })
-                                    : transloc
-                                      ? fetchTranslocArrivals(transloc, arrivalOptions)
-                                      : downtowner
-                                        ? fetchDowntownerArrivals(downtowner, {
-                                            ...arrivalOptions,
-                                            stopIds: new Set(cardStopIds(station)),
-                                          })
-                                        : etaspot
-                                          ? fetchEtaSpotArrivals(etaspot, {
+                            : coachTracker
+                              ? fetchCoachTrackerArrivals(coachTracker, arrivalOptions)
+                              : arrivalPages
+                                ? fetchArrivalPages(arrivalPages, arrivalOptions)
+                                : bustime
+                                  ? fetchBusTimeArrivals(bustime, arrivalOptions)
+                                  : connexionz
+                                    ? fetchConnexionzArrivals(connexionz, arrivalOptions)
+                                    : connexionzBoards
+                                      ? fetchConnexionzBoardCalls(connexionzBoards, {
+                                          ...arrivalOptions,
+                                          stopIds: new Set(cardStopIds(station)),
+                                          listed: [
+                                            ...(
+                                              await Effect.runPromise(getArrivals)
+                                            ).byStop.values(),
+                                          ].flat(),
+                                        })
+                                      : transloc
+                                        ? fetchTranslocArrivals(transloc, arrivalOptions)
+                                        : downtowner
+                                          ? fetchDowntownerArrivals(downtowner, {
                                               ...arrivalOptions,
                                               stopIds: new Set(cardStopIds(station)),
                                             })
-                                          : etaspotBoards
-                                            ? fetchEtaSpotBoardCalls(etaspotBoards, {
+                                          : etaspot
+                                            ? fetchEtaSpotArrivals(etaspot, {
                                                 ...arrivalOptions,
                                                 stopIds: new Set(cardStopIds(station)),
-                                                requestStopIds: new Set(
-                                                  opts.stations.flatMap(cardStopIds),
-                                                ),
-                                                listed: [
-                                                  ...(
-                                                    await Effect.runPromise(getArrivals)
-                                                  ).byStop.values(),
-                                                ].flat(),
                                               })
-                                            : nextbus
-                                              ? fetchNextBusStationArrivals(nextbus, {
+                                            : etaspotBoards
+                                              ? fetchEtaSpotBoardCalls(etaspotBoards, {
                                                   ...arrivalOptions,
                                                   stopIds: new Set(cardStopIds(station)),
+                                                  requestStopIds: new Set(
+                                                    opts.stations.flatMap(cardStopIds),
+                                                  ),
+                                                  listed: [
+                                                    ...(
+                                                      await Effect.runPromise(getArrivals)
+                                                    ).byStop.values(),
+                                                  ].flat(),
                                                 })
-                                              : openTripPlanner
-                                                ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                                              : nextbus
+                                                ? fetchNextBusStationArrivals(nextbus, {
                                                     ...arrivalOptions,
                                                     stopIds: new Set(cardStopIds(station)),
                                                   })
-                                                : swiv
-                                                  ? fetchSwivArrivals(swiv, arrivalOptions)
-                                                  : routeStopEtas
-                                                    ? fetchRouteStopEtas(
-                                                        routeStopEtas,
-                                                        arrivalOptions,
-                                                      )
-                                                    : fetchSwiftlyArrivals(
-                                                        swiftly!,
-                                                        arrivalOptions,
-                                                      ));
+                                                : openTripPlanner
+                                                  ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                                                      ...arrivalOptions,
+                                                      stopIds: new Set(cardStopIds(station)),
+                                                    })
+                                                  : swiv
+                                                    ? fetchSwivArrivals(swiv, arrivalOptions)
+                                                    : routeStopEtas
+                                                      ? fetchRouteStopEtas(
+                                                          routeStopEtas,
+                                                          arrivalOptions,
+                                                        )
+                                                      : fetchSwiftlyArrivals(
+                                                          swiftly!,
+                                                          arrivalOptions,
+                                                        ));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];

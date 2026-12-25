@@ -25,6 +25,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `connexionz`            | Trapeze Connexionz stop countdowns and route positions; see [Connexionz](#connexionz)                                  |
 | `connexionz_boards`     | Connexionz stop countdowns beside GTFS-RT; see [boards beside GTFS-RT](#connexionz-boards-beside-gtfs-rt)              |
 | `infoweb`               | TripSpark (Trapeze) InfoWeb stop boards; see [InfoWeb planners](#tripspark-infoweb-planners)                           |
+| `coachtracker_boards`   | CoachTracker coach stop boards; see [CoachTracker boards](#coachtracker-boards)                                        |
 | `arrival_pages`         | One HTML arrivals page per stop; see [arrival pages](#arrival-pages)                                                   |
 | `route_stop_etas`       | One JSON estimate per route and stop; see [route and stop estimates](#route-and-stop-estimates)                        |
 | `swiftly`               | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                                                    |
@@ -1321,6 +1322,39 @@ ones, map them with `stopIds`. `GetLines` and then `GetLineDirectionDetails`, bo
 shows its timetable only. No fleet positions are published.
 
 For its notices, see [InfoWeb notices](alert-sources.md#infoweb-notices).
+
+## CoachTracker boards
+
+Declare `kind: "coachtracker_boards"` for an intercity operator whose "CoachTracker" page calls
+`public-departures-by-stop-v1`. `url` is the `API_URL` in the page's `/configs/global.js`, which also
+holds the public page key. Keep that key in a secret and out of the repository:
+
+```json
+{
+  "kind": "coachtracker_boards",
+  "format": "json",
+  "url": "https://tracker.example.org/api",
+  "auth": { "type": "query_param", "parameterName": "api_key", "secretName": "FEED_EXAMPLE_KEY" },
+  "routeMap": { "801": "MAIN", "802": "MAIN" },
+  "stops": {
+    "Depot": { "id": "1196" },
+    "MarketSB": { "id": "1208", "routes": ["801"] },
+    "MarketNB": { "id": "1208", "routes": ["802"] }
+  },
+  "pollIntervalSeconds": 60
+}
+```
+
+A read costs one request per stop, at most 14. `routeMap` turns the tracker's booking routes into
+static routes, and a route it doesn't list is left out. Give a stop its `routes` only where one
+tracker stop covers two static stops, so a coach is listed on its own side of the road.
+
+A row is live only when its `estimated_departure_time_unix` is still ahead and none of its tracking
+flags says that the trip is cancelled, curtailed, untracked, past the stop or skipping it.
+`live_departure_time_unix` is when the coach left. Other rows are left to the timetable. Live rows
+join published calls as [InfoWeb](#tripspark-infoweb-planners) rows do. A wrong key and an unknown
+stop answer HTTP 200 with an error code, which fails the read. The tracker names no vehicles, so no
+fleet positions are published.
 
 ## Arrival pages
 
