@@ -152,6 +152,8 @@ import riocManifestRaw from "./us/ny/rioc/manifest.json";
 import riocSchematicRaw from "./us/ny/rioc/schematic.json";
 import towsonLoopManifestRaw from "./us/md/towson-loop/manifest.json";
 import towsonLoopSchematicRaw from "./us/md/towson-loop/schematic.json";
+import capitalAreaTransitHarrisburgManifestRaw from "./us/pa/capital-area-transit-harrisburg/manifest.json";
+import capitalAreaTransitHarrisburgSchematicRaw from "./us/pa/capital-area-transit-harrisburg/schematic.json";
 import votranManifestRaw from "./us/fl/votran/manifest.json";
 import votranSchematicRaw from "./us/fl/votran/schematic.json";
 import citrusConnectionManifestRaw from "./us/fl/citrus-connection/manifest.json";
@@ -1600,6 +1602,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(riocManifestRaw, riocSchematicRaw),
   lazyDefinition(towsonLoopManifestRaw, towsonLoopSchematicRaw),
   lazyDefinition(votranManifestRaw, votranSchematicRaw),
+  lazyDefinition(capitalAreaTransitHarrisburgManifestRaw, capitalAreaTransitHarrisburgSchematicRaw),
   lazyDefinition(citrusConnectionManifestRaw, citrusConnectionSchematicRaw),
   lazyDefinition(cdtaManifestRaw, cdtaSchematicRaw),
   lazyDefinition(duluthTransitManifestRaw, duluthTransitSchematicRaw),

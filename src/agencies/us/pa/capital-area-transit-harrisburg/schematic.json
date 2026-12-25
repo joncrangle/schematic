@@ -1,0 +1,778 @@
+{
+  "viewBoxWidth": 1800,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Market Street",
+      "color": "#3ca924",
+      "points": [
+        {
+          "x": 750,
+          "y": 600
+        },
+        {
+          "x": 870,
+          "y": 600
+        },
+        {
+          "x": 930,
+          "y": 540
+        },
+        {
+          "x": 1150,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Third Street",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 750,
+          "y": 600
+        },
+        {
+          "x": 650,
+          "y": 500
+        },
+        {
+          "x": 650,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Sixth Street / Thirteenth Street",
+      "color": "#4CE600",
+      "points": [
+        {
+          "x": 650,
+          "y": 330
+        },
+        {
+          "x": 750,
+          "y": 430
+        },
+        {
+          "x": 750,
+          "y": 600
+        },
+        {
+          "x": 870,
+          "y": 600
+        },
+        {
+          "x": 930,
+          "y": 660
+        },
+        {
+          "x": 930,
+          "y": 780
+        },
+        {
+          "x": 1000,
+          "y": 850
+        },
+        {
+          "x": 1150,
+          "y": 850
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Middletown",
+      "color": "#A61B4A",
+      "points": [
+        {
+          "x": 750,
+          "y": 600
+        },
+        {
+          "x": 750,
+          "y": 930
+        },
+        {
+          "x": 850,
+          "y": 1030
+        },
+        {
+          "x": 1000,
+          "y": 1030
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Derry / Rutherford",
+      "color": "#7CB342",
+      "points": [
+        {
+          "x": 750,
+          "y": 600
+        },
+        {
+          "x": 870,
+          "y": 600
+        },
+        {
+          "x": 1350,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Colonial Park / Colonial Commons / Gateway",
+      "color": "#097138",
+      "points": [
+        {
+          "x": 750,
+          "y": 600
+        },
+        {
+          "x": 870,
+          "y": 480
+        },
+        {
+          "x": 870,
+          "y": 350
+        },
+        {
+          "x": 1000,
+          "y": 220
+        },
+        {
+          "x": 1180,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Springford / Union Deposit",
+      "color": "#F48FB1",
+      "points": [
+        {
+          "x": 750,
+          "y": 600
+        },
+        {
+          "x": 870,
+          "y": 600
+        },
+        {
+          "x": 930,
+          "y": 540
+        },
+        {
+          "x": 1200,
+          "y": 540
+        },
+        {
+          "x": 1300,
+          "y": 440
+        },
+        {
+          "x": 1450,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Union Deposit / Hamilton Health Center",
+      "color": "#A61B4A",
+      "points": [
+        {
+          "x": 750,
+          "y": 600
+        },
+        {
+          "x": 870,
+          "y": 600
+        },
+        {
+          "x": 930,
+          "y": 540
+        },
+        {
+          "x": 1200,
+          "y": 540
+        },
+        {
+          "x": 1300,
+          "y": 440
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "market-square",
+      "name": "Market Square Transfer Center",
+      "x": 750,
+      "y": 600,
+      "lines": ["1", "3", "6", "7", "8", "12", "14", "17"],
+      "label": {
+        "x": 720,
+        "y": 606,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "htc",
+      "name": "Transportation Center",
+      "x": 870,
+      "y": 600,
+      "lines": ["1", "6", "8", "14", "17"],
+      "label": {
+        "x": 870,
+        "y": 696,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "uptown-plaza",
+      "name": "Uptown Plaza",
+      "x": 650,
+      "y": 330,
+      "lines": ["3", "6"],
+      "label": {
+        "x": 622,
+        "y": 336,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "linglestown",
+      "name": "N 2nd & Linglestown",
+      "x": 650,
+      "y": 150,
+      "lines": ["3"],
+      "label": {
+        "x": 650,
+        "y": 120,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kline-plaza",
+      "name": "Kline Plaza",
+      "x": 1150,
+      "y": 540,
+      "lines": ["1", "17"],
+      "label": {
+        "x": 1150,
+        "y": 508,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "point-mall",
+      "name": "Point Mall",
+      "x": 1300,
+      "y": 440,
+      "lines": ["14", "17"],
+      "label": {
+        "x": 1276,
+        "y": 426,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "springford",
+      "name": "Springford Drive",
+      "x": 1450,
+      "y": 440,
+      "lines": ["14"],
+      "label": {
+        "x": 1450,
+        "y": 410,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "derry-29th",
+      "name": "Derry & 29th",
+      "x": 1150,
+      "y": 600,
+      "lines": ["8"],
+      "label": {
+        "x": 1150,
+        "y": 642,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-grayson",
+      "name": "Walmart Grayson Road",
+      "x": 1350,
+      "y": 600,
+      "lines": ["8"],
+      "label": {
+        "x": 1350,
+        "y": 642,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hall-manor",
+      "name": "Hall Manor",
+      "x": 930,
+      "y": 780,
+      "lines": ["6"],
+      "label": {
+        "x": 958,
+        "y": 786,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harrisburg-mall",
+      "name": "Harrisburg Mall",
+      "x": 1150,
+      "y": 850,
+      "lines": ["6"],
+      "label": {
+        "x": 1150,
+        "y": 892,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "steelton-front",
+      "name": "Front & Walnut",
+      "x": 750,
+      "y": 800,
+      "lines": ["7"],
+      "label": {
+        "x": 722,
+        "y": 806,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "middletown-amtrak",
+      "name": "Middletown Amtrak",
+      "x": 850,
+      "y": 1030,
+      "lines": ["7"],
+      "label": {
+        "x": 826,
+        "y": 1054,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "linden-centre",
+      "name": "Linden Centre",
+      "x": 1000,
+      "y": 1030,
+      "lines": ["7"],
+      "label": {
+        "x": 1028,
+        "y": 1036,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walnut-28th",
+      "name": "Walnut & 28th",
+      "x": 870,
+      "y": 400,
+      "lines": ["12"],
+      "label": {
+        "x": 898,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "colonial-commons",
+      "name": "Colonial Commons",
+      "x": 1000,
+      "y": 220,
+      "lines": ["12"],
+      "label": {
+        "x": 1000,
+        "y": 190,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "paxton-towne",
+      "name": "Paxton Towne Centre",
+      "x": 1180,
+      "y": 220,
+      "lines": ["12"],
+      "label": {
+        "x": 1180,
+        "y": 262,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["market-square", "htc", "kline-plaza"],
+    "3": ["market-square", "uptown-plaza", "linglestown"],
+    "6": ["uptown-plaza", "market-square", "htc", "hall-manor", "harrisburg-mall"],
+    "7": ["market-square", "steelton-front", "middletown-amtrak", "linden-centre"],
+    "8": ["market-square", "htc", "derry-29th", "walmart-grayson"],
+    "12": ["market-square", "walnut-28th", "colonial-commons", "paxton-towne"],
+    "14": ["market-square", "htc", "point-mall", "springford"],
+    "17": ["market-square", "htc", "kline-plaza", "point-mall"]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1040,
+      "y": 506,
+      "color": "#3ca924",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 616,
+      "y": 440,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6/13",
+      "x": 964,
+      "y": 720,
+      "color": "#4CE600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 716,
+      "y": 880,
+      "color": "#A61B4A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 1250,
+      "y": 566,
+      "color": "#7CB342",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 904,
+      "y": 330,
+      "color": "#097138",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 1384,
+      "y": 406,
+      "color": "#F48FB1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 1284,
+      "y": 490,
+      "color": "#A61B4A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 430,
+      "maxX": 1670,
+      "minY": 70,
+      "maxY": 1120
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -76.8978,
+    "refLonEast": -76.7369,
+    "refXWest": 650,
+    "refXEast": 850,
+    "refLatNorth": 40.3244,
+    "refLatSouth": 40.1965,
+    "refYNorth": 150,
+    "refYSouth": 1030
+  },
+  "stationAliases": {
+    "id:499549": "market-square",
+    "id:499668": "htc",
+    "id:499671": "htc",
+    "id:500455": "uptown-plaza",
+    "id:500595": "linglestown",
+    "id:500090": "kline-plaza",
+    "id:500078": "kline-plaza",
+    "id:500204": "point-mall",
+    "id:521569": "springford",
+    "id:499486": "derry-29th",
+    "id:521629": "walmart-grayson",
+    "id:499276": "hall-manor",
+    "id:499303": "harrisburg-mall",
+    "id:499051": "steelton-front",
+    "id:499037": "steelton-front",
+    "id:6770935": "middletown-amtrak",
+    "id:498768": "linden-centre",
+    "id:500290": "walnut-28th",
+    "id:500562": "colonial-commons",
+    "id:930556": "paxton-towne"
+  },
+  "departureStopAliases": {
+    "id:499592": "htc",
+    "id:499743": "htc",
+    "id:2959607": "htc"
+  },
+  "stationIndex": [
+    {
+      "id": "500562",
+      "schematicId": "colonial-commons",
+      "name": "Colonial Commons",
+      "lat": 40.310790933,
+      "lon": -76.8043269425,
+      "lines": ["12"],
+      "platformIds": ["500562"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "499486",
+      "schematicId": "derry-29th",
+      "name": "Derry & 29th",
+      "lat": 40.25943,
+      "lon": -76.839928,
+      "lines": ["8"],
+      "platformIds": ["499486"],
+      "departureRouteIds": ["20", "322", "8"]
+    },
+    {
+      "id": "steelton-front",
+      "schematicId": "steelton-front",
+      "name": "Front & Walnut",
+      "lat": 40.232681,
+      "lon": -76.836479,
+      "lines": ["7"],
+      "platformIds": ["499037", "499051"],
+      "departureRouteIds": ["102", "19", "7"]
+    },
+    {
+      "id": "499276",
+      "schematicId": "hall-manor",
+      "name": "Hall Manor",
+      "lat": 40.249226,
+      "lon": -76.859085,
+      "lines": ["6"],
+      "platformIds": ["499276"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "499303",
+      "schematicId": "harrisburg-mall",
+      "name": "Harrisburg Mall",
+      "lat": 40.2530574613,
+      "lon": -76.8282860106,
+      "lines": ["6"],
+      "platformIds": ["499303"],
+      "departureRouteIds": ["19", "20", "6"]
+    },
+    {
+      "id": "kline-plaza",
+      "schematicId": "kline-plaza",
+      "name": "Kline Plaza",
+      "lat": 40.2713490462,
+      "lon": -76.8435594011,
+      "lines": ["1", "17"],
+      "platformIds": ["500078", "500090"],
+      "departureRouteIds": ["1", "114", "17"]
+    },
+    {
+      "id": "498768",
+      "schematicId": "linden-centre",
+      "name": "Linden Centre",
+      "lat": 40.201663227,
+      "lon": -76.7564399643,
+      "lines": ["7"],
+      "platformIds": ["498768"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "499549",
+      "schematicId": "market-square",
+      "name": "Market Square Transfer Center",
+      "lat": 40.259789,
+      "lon": -76.881485,
+      "lines": ["1", "12", "14", "17", "3", "6", "7", "8"],
+      "platformIds": ["499549"],
+      "departureRouteIds": [
+        "1",
+        "100",
+        "101",
+        "102",
+        "103",
+        "106",
+        "107",
+        "110",
+        "111",
+        "12",
+        "14",
+        "17",
+        "19",
+        "2",
+        "20",
+        "23",
+        "3",
+        "322",
+        "39",
+        "5",
+        "6",
+        "7",
+        "8",
+        "81",
+        "9"
+      ]
+    },
+    {
+      "id": "6770935",
+      "schematicId": "middletown-amtrak",
+      "name": "Middletown Amtrak",
+      "lat": 40.1964798036,
+      "lon": -76.7369157524,
+      "lines": ["7"],
+      "platformIds": ["6770935"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "500595",
+      "schematicId": "linglestown",
+      "name": "N 2nd & Linglestown",
+      "lat": 40.3244050679,
+      "lon": -76.8978089431,
+      "lines": ["3"],
+      "platformIds": ["500595"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "930556",
+      "schematicId": "paxton-towne",
+      "name": "Paxton Towne Centre",
+      "lat": 40.3085690348,
+      "lon": -76.7963411506,
+      "lines": ["12"],
+      "platformIds": ["930556"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "500204",
+      "schematicId": "point-mall",
+      "name": "Point Mall",
+      "lat": 40.277416,
+      "lon": -76.816467,
+      "lines": ["14", "17"],
+      "platformIds": ["500204"],
+      "departureRouteIds": ["14", "17"]
+    },
+    {
+      "id": "521569",
+      "schematicId": "springford",
+      "name": "Springford Drive",
+      "lat": 40.2969997316,
+      "lon": -76.7727087755,
+      "lines": ["14"],
+      "platformIds": ["521569"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "htc",
+      "schematicId": "htc",
+      "name": "Transportation Center",
+      "lat": 40.2622194153,
+      "lon": -76.8787850933,
+      "lines": ["1", "14", "17", "6", "8"],
+      "platformIds": ["499668", "499671"],
+      "departureStopIds": ["2959607", "499592", "499743"],
+      "departureRouteIds": [
+        "1",
+        "100",
+        "101",
+        "102",
+        "103",
+        "106",
+        "107",
+        "110",
+        "111",
+        "114",
+        "12",
+        "14",
+        "17",
+        "19",
+        "2",
+        "20",
+        "23",
+        "3",
+        "322",
+        "39",
+        "5",
+        "6",
+        "7",
+        "8",
+        "81",
+        "9"
+      ]
+    },
+    {
+      "id": "500455",
+      "schematicId": "uptown-plaza",
+      "name": "Uptown Plaza",
+      "lat": 40.2936720119,
+      "lon": -76.8936945788,
+      "lines": ["3", "6"],
+      "platformIds": ["500455"],
+      "departureRouteIds": ["3", "5", "6"]
+    },
+    {
+      "id": "521629",
+      "schematicId": "walmart-grayson",
+      "name": "Walmart Grayson Road",
+      "lat": 40.2613406095,
+      "lon": -76.7717780538,
+      "lines": ["8"],
+      "platformIds": ["521629"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "500290",
+      "schematicId": "walnut-28th",
+      "name": "Walnut & 28th",
+      "lat": 40.280643,
+      "lon": -76.847023,
+      "lines": ["12"],
+      "platformIds": ["500290"],
+      "departureRouteIds": ["12"]
+    }
+  ]
+}

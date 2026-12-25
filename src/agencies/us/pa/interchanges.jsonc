@@ -240,6 +240,72 @@
     ]
   },
   {
+    "id": "capital-area-transit-harrisburg-lebanon-transit-hersheymedcenter",
+    "endpoints": [
+      {
+        "agencyId": "capital-area-transit-harrisburg",
+        "stationName": "Penn State Hershey Medical Center",
+        "feedStopIds": [
+          "1896206"
+        ]
+      },
+      {
+        "agencyId": "lebanon-transit",
+        "stationName": "Hershey Med Center",
+        "stationId": "hershey-med"
+      }
+    ]
+  },
+  {
+    "id": "capital-area-transit-harrisburg-lebanon-transit-hersheypark",
+    "endpoints": [
+      {
+        "agencyId": "capital-area-transit-harrisburg",
+        "stationName": "Hersheypark Service Center",
+        "feedStopIds": [
+          "1463165"
+        ]
+      },
+      {
+        "agencyId": "lebanon-transit",
+        "stationName": "Hershey Park",
+        "stationId": "hershey-park"
+      }
+    ]
+  },
+  {
+    "id": "capital-area-transit-harrisburg-lebanon-transit-rabbittransit-hacc",
+    "endpoints": [
+      {
+        "agencyId": "capital-area-transit-harrisburg",
+        "stationName": "HACC Dr & Alumni Dr",
+        "feedStopIds": [
+          "500460"
+        ]
+      },
+      {
+        "agencyId": "lebanon-transit",
+        "stationName": "HACC",
+        "stationId": "hacc"
+      },
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "Harrisburg HACC",
+        "stationId": "harrisburg-hacc"
+      }
+    ],
+    "badgeOffsets": {
+      "lebanon-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "rabbittransit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "catabus-flixbus-us-walkerbuilding",
     "endpoints": [
       {
@@ -462,31 +528,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "lebanon-transit-rabbittransit-hacc",
-    "endpoints": [
-      {
-        "agencyId": "lebanon-transit",
-        "stationName": "HACC",
-        "stationId": "hacc"
-      },
-      {
-        "agencyId": "rabbittransit",
-        "stationName": "Harrisburg HACC",
-        "stationId": "harrisburg-hacc"
-      }
-    ],
-    "badgeOffsets": {
-      "lebanon-transit": {
-        "dx": 0,
-        "dy": 28
-      },
-      "rabbittransit": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
   },
   {
     "id": "lebanon-transit-red-rose-transit-parkcity",
