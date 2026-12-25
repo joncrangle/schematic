@@ -103,7 +103,7 @@ describe("NextBus public realtime", () => {
 describe("NextBus station cards", () => {
   const read = async (
     fetch: typeof globalThis.fetch,
-    stopMap: Record<string, string> = { north: "101", south: "102" },
+    stopMap: Record<string, string> | null = { north: "101", south: "102" },
   ) => {
     const source = createGenericStationsSource({
       agencyId: "fictional",
@@ -120,7 +120,7 @@ describe("NextBus station cards", () => {
           platformIds: ["101", "102"],
         },
       ],
-      feeds: [{ ...feeds[0], stopMap }],
+      feeds: [{ ...feeds[0], ...(stopMap && { stopMap }) }],
       fetch,
     });
     const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
@@ -151,6 +151,27 @@ describe("NextBus station cards", () => {
     });
     await read(fetch, { north: "101", northbay: "101", south: "102" });
     expect([...asked].sort()).toEqual(["north", "northbay", "south"]);
+  });
+
+  it("reads every route at a stop from one request", async () => {
+    const at = (seconds: string) => ({ prediction: { seconds, dirTag: "n" } });
+    const fetch = vi.fn(async (input: string | URL | Request) =>
+      new URL(String(input)).searchParams.get("stopId") === "101"
+        ? json({
+            predictions: [
+              { routeTag: "R1", direction: at("60") },
+              { routeTag: "R2", direction: at("120") },
+              { routeTag: "R3", direction: at("180") },
+            ],
+          })
+        : json({ predictions: { routeTag: "R2", direction: at("600") } }),
+    );
+    const card = await read(fetch, null);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(card.arrivals.map((row) => [row.lineId, row.times])).toEqual([
+      ["R1", [now + 60_000]],
+      ["R2", [now + 120_000, now + 600_000]],
+    ]);
   });
 
   it("marks the card stale when every pair is refused", async () => {
