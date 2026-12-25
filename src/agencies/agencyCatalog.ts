@@ -605,6 +605,8 @@ import knoxvilleAreaTransitManifestRaw from "./us/tn/knoxville-area-transit/mani
 import knoxvilleAreaTransitSchematicRaw from "./us/tn/knoxville-area-transit/schematic.json";
 import connectTransitManifestRaw from "./us/il/connect-transit/manifest.json";
 import connectTransitSchematicRaw from "./us/il/connect-transit/schematic.json";
+import smtdManifestRaw from "./us/il/smtd/manifest.json";
+import smtdSchematicRaw from "./us/il/smtd/schematic.json";
 import morongoBasinTransitManifestRaw from "./us/ca/morongo-basin-transit/manifest.json";
 import morongoBasinTransitSchematicRaw from "./us/ca/morongo-basin-transit/schematic.json";
 import beachCitiesTransitManifestRaw from "./us/ca/beach-cities-transit/manifest.json";
@@ -1394,6 +1396,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(greensboroTransitManifestRaw, greensboroTransitSchematicRaw),
   lazyDefinition(knoxvilleAreaTransitManifestRaw, knoxvilleAreaTransitSchematicRaw),
   lazyDefinition(connectTransitManifestRaw, connectTransitSchematicRaw),
+  lazyDefinition(smtdManifestRaw, smtdSchematicRaw),
   lazyDefinition(kernTransitManifestRaw, kernTransitSchematicRaw),
   lazyDefinition(morongoBasinTransitManifestRaw, morongoBasinTransitSchematicRaw),
   lazyDefinition(beachCitiesTransitManifestRaw, beachCitiesTransitSchematicRaw),

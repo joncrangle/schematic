@@ -11658,6 +11658,23 @@
     ]
   },
   {
+    "id": "flixbus-us-smtd-transfer-center",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Springfield SMTD Transfer Center",
+        "feedStopIds": [
+          "b7611bac-29c9-4746-95ba-0936084fa2df"
+        ]
+      },
+      {
+        "agencyId": "smtd",
+        "stationName": "SMTD Transfer Center",
+        "stationId": "transfer-center"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-spokane-transit-airport",
     "endpoints": [
       {

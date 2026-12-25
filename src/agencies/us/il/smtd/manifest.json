@@ -1,0 +1,198 @@
+{
+  "id": "smtd",
+  "name": "SMTD",
+  "serviceArea": "Springfield",
+  "shortName": "SMTD",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "il"
+  },
+  "bounds": [
+    {
+      "minLat": 39.802823,
+      "maxLat": 39.8611,
+      "minLon": -89.7534,
+      "maxLon": -89.5935
+    },
+    {
+      "minLat": 39.80084,
+      "maxLat": 39.801823,
+      "minLon": -89.7534,
+      "maxLon": -89.5935
+    },
+    {
+      "minLat": 39.7056,
+      "maxLat": 39.80054,
+      "minLon": -89.7534,
+      "maxLon": -89.5935
+    },
+    {
+      "minLat": 39.80054,
+      "maxLat": 39.80084,
+      "minLon": -89.7534,
+      "maxLon": -89.641217
+    },
+    {
+      "minLat": 39.80054,
+      "maxLat": 39.80084,
+      "minLon": -89.640843,
+      "maxLon": -89.5935
+    },
+    {
+      "minLat": 39.801823,
+      "maxLat": 39.802823,
+      "minLon": -89.7534,
+      "maxLon": -89.652009
+    },
+    {
+      "minLat": 39.801823,
+      "maxLat": 39.802823,
+      "minLon": -89.650759,
+      "maxLon": -89.5935
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "SMTD Transfer Center",
+      "lat": 39.80093,
+      "lon": -89.64099
+    },
+    {
+      "name": "Junction Circle",
+      "lat": 39.7655,
+      "lon": -89.6795
+    },
+    {
+      "name": "Downtown Springfield",
+      "lat": 39.801,
+      "lon": -89.65
+    }
+  ],
+  "popularSurfaceRoutes": ["0E", "1", "4", "6", "8", "11", "13", "14"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Sangamon Mass Transit District (SMTD)",
+    "url": "https://www.smtd.org/about-smtd/gtfs/",
+    "license": "SMTD publishes this data as free to use, without warranty.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "defaultColor": "#1D2E65",
+    "defaultTextColor": "#FFFFFF",
+    "feeds": [
+      {
+        "name": "SMTD GTFS",
+        "url": "https://ride.smtd.org/gtfs/smtd_gtfs_feed.zip",
+        "cacheFileName": "smtd-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ride.smtd.org/gtfsrt/vehicles",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://ride.smtd.org/gtfsrt/trips",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://ride.smtd.org/gtfsrt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120,
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["0E", "1", "4", "6", "8", "11", "13", "14"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Buses are NOT in service on following holidays: … Christmas Day (12/25)",
+        "url": "https://www.smtd.org/rider-guide/general-information/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Buses are NOT in service on following holidays: New Year's Day (1/1)",
+        "url": "https://www.smtd.org/rider-guide/general-information/"
+      }
+    ]
+  }
+}
