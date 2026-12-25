@@ -1,0 +1,630 @@
+{
+  "viewBoxWidth": 1115,
+  "viewBoxHeight": 764,
+  "lines": [
+    {
+      "id": "104",
+      "name": "104 Masontown / Fairchance",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 590,
+          "y": 440
+        },
+        {
+          "x": 590,
+          "y": 560
+        },
+        {
+          "x": 470,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "201",
+      "name": "201 Pittsburgh Commuter",
+      "color": "#060DE5",
+      "points": [
+        {
+          "x": 790,
+          "y": 240
+        },
+        {
+          "x": 710,
+          "y": 240
+        },
+        {
+          "x": 590,
+          "y": 360
+        },
+        {
+          "x": 590,
+          "y": 440
+        },
+        {
+          "x": 390,
+          "y": 440
+        },
+        {
+          "x": 390,
+          "y": 320
+        },
+        {
+          "x": 270,
+          "y": 200
+        },
+        {
+          "x": 270,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "301",
+      "name": "301 Uniontown B / Nemacolin",
+      "color": "#00E1FF",
+      "points": [
+        {
+          "x": 390,
+          "y": 440
+        },
+        {
+          "x": 430,
+          "y": 480
+        },
+        {
+          "x": 550,
+          "y": 480
+        },
+        {
+          "x": 590,
+          "y": 440
+        },
+        {
+          "x": 710,
+          "y": 560
+        },
+        {
+          "x": 830,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "303",
+      "name": "303 Connellsville",
+      "color": "#AB079E",
+      "points": [
+        {
+          "x": 590,
+          "y": 440
+        },
+        {
+          "x": 710,
+          "y": 320
+        },
+        {
+          "x": 710,
+          "y": 200
+        },
+        {
+          "x": 790,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "401",
+      "name": "401 Uniontown A",
+      "color": "#107E1D",
+      "points": [
+        {
+          "x": 590,
+          "y": 440
+        },
+        {
+          "x": 590,
+          "y": 320
+        },
+        {
+          "x": 510,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "601",
+      "name": "601 Brownsville / Uniontown",
+      "color": "#CE6F03",
+      "points": [
+        {
+          "x": 110,
+          "y": 320
+        },
+        {
+          "x": 230,
+          "y": 440
+        },
+        {
+          "x": 310,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "700",
+      "name": "700 Mall Shuttle",
+      "color": "#02D987",
+      "points": [
+        {
+          "x": 390,
+          "y": 440
+        },
+        {
+          "x": 310,
+          "y": 520
+        },
+        {
+          "x": 310,
+          "y": 640
+        },
+        {
+          "x": 190,
+          "y": 640
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "uniontown-hub",
+      "name": "Uniontown Hub",
+      "x": 590,
+      "y": 440,
+      "lines": ["104", "201", "301", "303", "401"],
+      "label": {
+        "x": 638,
+        "y": 445,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "transfer-center",
+      "name": "Transfer Center",
+      "x": 390,
+      "y": 440,
+      "lines": ["201", "301", "700"],
+      "label": {
+        "x": 418,
+        "y": 410,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "transit-center",
+      "name": "Connellsville Transit Center",
+      "x": 790,
+      "y": 240,
+      "lines": ["201"],
+      "label": {
+        "x": 816,
+        "y": 245,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rostraver",
+      "name": "Rostraver Airport",
+      "x": 270,
+      "y": 200,
+      "lines": ["201"],
+      "label": {
+        "x": 296,
+        "y": 205,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "penn-station",
+      "name": "Pittsburgh Penn Station",
+      "x": 270,
+      "y": 80,
+      "lines": ["201"],
+      "label": {
+        "x": 296,
+        "y": 85,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university-commons",
+      "name": "University Commons",
+      "x": 710,
+      "y": 320,
+      "lines": ["303"],
+      "label": {
+        "x": 736,
+        "y": 325,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "connellsville-walmart",
+      "name": "Connellsville Walmart",
+      "x": 790,
+      "y": 120,
+      "lines": ["303"],
+      "label": {
+        "x": 816,
+        "y": 125,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hopwood",
+      "name": "Hopwood",
+      "x": 710,
+      "y": 560,
+      "lines": ["301"],
+      "label": {
+        "x": 736,
+        "y": 565,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nemacolin",
+      "name": "Nemacolin Woodlands",
+      "x": 830,
+      "y": 680,
+      "lines": ["301"],
+      "label": {
+        "x": 856,
+        "y": 685,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dry-knob",
+      "name": "Dry Knob Hill",
+      "x": 470,
+      "y": 680,
+      "lines": ["104"],
+      "label": {
+        "x": 496,
+        "y": 685,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "heritage",
+      "name": "Heritage Apartments",
+      "x": 510,
+      "y": 320,
+      "lines": ["401"],
+      "label": {
+        "x": 510,
+        "y": 290,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart",
+      "name": "Uniontown Walmart",
+      "x": 310,
+      "y": 520,
+      "lines": ["601", "700"],
+      "label": {
+        "x": 340,
+        "y": 525,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "brownsville",
+      "name": "Brownsville Union Station",
+      "x": 110,
+      "y": 320,
+      "lines": ["601"],
+      "label": {
+        "x": 136,
+        "y": 325,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hospital",
+      "name": "Uniontown Hospital",
+      "x": 310,
+      "y": 640,
+      "lines": ["700"],
+      "label": {
+        "x": 336,
+        "y": 645,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gabes",
+      "name": "Gabe's Plaza",
+      "x": 190,
+      "y": 640,
+      "lines": ["700"],
+      "label": {
+        "x": 164,
+        "y": 645,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "104": ["uniontown-hub", "dry-knob"],
+    "201": ["transit-center", "uniontown-hub", "transfer-center", "rostraver", "penn-station"],
+    "301": ["transfer-center", "uniontown-hub", "hopwood", "nemacolin"],
+    "303": ["uniontown-hub", "university-commons", "connellsville-walmart"],
+    "401": ["uniontown-hub", "heritage"],
+    "601": ["brownsville", "walmart"],
+    "700": ["transfer-center", "walmart", "hospital", "gabes"]
+  },
+  "stationAliases": {
+    "id:101": "uniontown-hub",
+    "id:103": "uniontown-hub",
+    "id:100": "transfer-center",
+    "id:102": "transit-center",
+    "id:227": "rostraver",
+    "id:264": "penn-station",
+    "id:255": "university-commons",
+    "id:142": "connellsville-walmart",
+    "id:174": "hopwood",
+    "id:205": "nemacolin",
+    "id:150": "dry-knob",
+    "id:169": "heritage",
+    "id:112": "walmart",
+    "id:188": "brownsville",
+    "id:189": "brownsville",
+    "id:110": "hospital",
+    "id:115": "gabes"
+  },
+  "badges": [
+    {
+      "line": "104",
+      "num": "104",
+      "x": 558,
+      "y": 518,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "201",
+      "num": "201",
+      "x": 750,
+      "y": 208,
+      "color": "#060DE5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "301",
+      "num": "301",
+      "x": 393,
+      "y": 489,
+      "color": "#00E1FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "303",
+      "num": "303",
+      "x": 673,
+      "y": 403,
+      "color": "#AB079E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "401",
+      "num": "401",
+      "x": 558,
+      "y": 362,
+      "color": "#107E1D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "601",
+      "num": "601",
+      "x": 147,
+      "y": 403,
+      "color": "#CE6F03",
+      "textColor": "#000000"
+    },
+    {
+      "line": "700",
+      "num": "700",
+      "x": 327,
+      "y": 457,
+      "color": "#02D987",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 35,
+      "maxX": 1075,
+      "minY": 36,
+      "maxY": 724
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -79.99273,
+    "refLonEast": -79.54127,
+    "refXWest": 32,
+    "refXEast": 840,
+    "refLatNorth": 40.44355,
+    "refLatSouth": 39.80847,
+    "refYNorth": -39,
+    "refYSouth": 564
+  },
+  "stationIndex": [
+    {
+      "id": "brownsville",
+      "schematicId": "brownsville",
+      "name": "Brownsville Union Station",
+      "lat": 40.022458,
+      "lon": -79.885988,
+      "lines": ["601"],
+      "platformIds": ["188", "189"],
+      "departureRouteIds": ["601"]
+    },
+    {
+      "id": "102",
+      "schematicId": "transit-center",
+      "name": "Connellsville Transit Center",
+      "lat": 39.960859,
+      "lon": -79.652332,
+      "lines": ["201"],
+      "platformIds": ["102"],
+      "departureRouteIds": ["201", "303", "401", "601"]
+    },
+    {
+      "id": "142",
+      "schematicId": "connellsville-walmart",
+      "name": "Connellsville Walmart",
+      "lat": 40.003956,
+      "lon": -79.606922,
+      "lines": ["303"],
+      "platformIds": ["142"],
+      "departureRouteIds": ["303"]
+    },
+    {
+      "id": "150",
+      "schematicId": "dry-knob",
+      "name": "Dry Knob Hill",
+      "lat": 39.821527,
+      "lon": -79.768857,
+      "lines": ["104"],
+      "platformIds": ["150"],
+      "departureRouteIds": ["104"]
+    },
+    {
+      "id": "115",
+      "schematicId": "gabes",
+      "name": "Gabe's Plaza",
+      "lat": 39.901193,
+      "lon": -79.751401,
+      "lines": ["700"],
+      "platformIds": ["115"],
+      "departureRouteIds": ["401", "700"]
+    },
+    {
+      "id": "169",
+      "schematicId": "heritage",
+      "name": "Heritage Apartments",
+      "lat": 39.901647,
+      "lon": -79.726426,
+      "lines": ["401"],
+      "platformIds": ["169"],
+      "departureRouteIds": ["401"]
+    },
+    {
+      "id": "174",
+      "schematicId": "hopwood",
+      "name": "Hopwood",
+      "lat": 39.877564,
+      "lon": -79.702072,
+      "lines": ["301"],
+      "platformIds": ["174"],
+      "departureRouteIds": ["301"]
+    },
+    {
+      "id": "205",
+      "schematicId": "nemacolin",
+      "name": "Nemacolin Woodlands",
+      "lat": 39.808466,
+      "lon": -79.541266,
+      "lines": ["301"],
+      "platformIds": ["205"],
+      "departureRouteIds": ["301"]
+    },
+    {
+      "id": "264",
+      "schematicId": "penn-station",
+      "name": "Pittsburgh Penn Station",
+      "lat": 40.443551,
+      "lon": -79.992732,
+      "lines": ["201"],
+      "platformIds": ["264"],
+      "departureRouteIds": ["201"]
+    },
+    {
+      "id": "227",
+      "schematicId": "rostraver",
+      "name": "Rostraver Airport",
+      "lat": 40.204184,
+      "lon": -79.836905,
+      "lines": ["201"],
+      "platformIds": ["227"],
+      "departureRouteIds": ["201"]
+    },
+    {
+      "id": "100",
+      "schematicId": "transfer-center",
+      "name": "Transfer Center",
+      "lat": 39.910191,
+      "lon": -79.757277,
+      "lines": ["201", "301", "700"],
+      "platformIds": ["100"],
+      "departureRouteIds": ["104", "201", "301", "303", "401", "601", "700"]
+    },
+    {
+      "id": "110",
+      "schematicId": "hospital",
+      "name": "Uniontown Hospital",
+      "lat": 39.901515,
+      "lon": -79.741661,
+      "lines": ["700"],
+      "platformIds": ["110"],
+      "departureRouteIds": ["104", "301", "401", "700"]
+    },
+    {
+      "id": "uniontown-hub",
+      "schematicId": "uniontown-hub",
+      "name": "Uniontown Hub",
+      "lat": 39.900333,
+      "lon": -79.725385,
+      "lines": ["104", "201", "301", "303", "401"],
+      "platformIds": ["101", "103"],
+      "departureRouteIds": ["104", "201", "301", "303", "401", "601"]
+    },
+    {
+      "id": "112",
+      "schematicId": "walmart",
+      "name": "Uniontown Walmart",
+      "lat": 39.914006,
+      "lon": -79.755705,
+      "lines": ["601", "700"],
+      "platformIds": ["112"],
+      "departureRouteIds": ["301", "401", "601", "700"]
+    },
+    {
+      "id": "255",
+      "schematicId": "university-commons",
+      "name": "University Commons",
+      "lat": 39.936298,
+      "lon": -79.660778,
+      "lines": ["303"],
+      "platformIds": ["255"],
+      "departureRouteIds": ["301", "303"]
+    }
+  ]
+}
