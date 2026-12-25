@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { render } from "@solidjs/testing-library";
+import { cleanup, render } from "@solidjs/testing-library";
+import { createSignal } from "solid-js";
 import type { FavouriteStationRef } from "~/domain/preferences/UserPreferences";
 
 /**
@@ -99,6 +100,7 @@ function renderHook(options: {
   favouriteStations?: readonly (string | FavouriteStationRef)[];
   favouriteSurfaceRoutes?: { agencyId: string; routeId: string }[];
   enabled?: boolean;
+  isOpen?: () => boolean;
   effectiveAgency?: {
     coveringIds: readonly string[];
     stationCoveringIds: readonly string[];
@@ -130,7 +132,7 @@ function renderHook(options: {
         declaredCoveringIds: effectiveAgency.coveringIds,
         ...effectiveAgency,
       }),
-      () => options.enabled ?? true,
+      options.isOpen ?? (() => options.enabled ?? true),
       {
         fetchNearbyTransit,
         fetchSavedTransit,
@@ -484,6 +486,75 @@ describe("useNearbyQueries multi-agency", () => {
     await vi.waitFor(() => expect(hook().failure()).toMatchObject({ agencyIds: ["go"] }));
     expect(hook().isLoadingMore()).toBe(false);
     expect(saved()).toEqual(["ttc-saved"]);
+  });
+
+  describe("with a slow neighbour", () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+      queryClient.mount();
+      answerExcept(new Set());
+    });
+    afterEach(() => {
+      cleanup();
+      queryClient.unmount();
+      vi.useRealTimers();
+    });
+    const pass = (ms: number) => vi.advanceTimersByTimeAsync(ms);
+    const hangGo = (answerTtc: () => Promise<unknown>) =>
+      fetchNearbyTransit.mockImplementation((input: { agencyId: string }) =>
+        agencyOf(input) === "go" ? new Promise(() => {}) : answerTtc(),
+      );
+    const routesOnly = { ...both, stationCoveringIds: [] };
+
+    it.each([
+      { pause: "closed", minutes: 2, kept: ["go:LW last known"] },
+      { pause: "closed", minutes: 6, kept: [] },
+      { pause: "offline", minutes: 6, kept: [] },
+    ])(
+      "shows each fresh answer at once after $minutes minutes $pause",
+      async ({ pause, minutes, kept }) => {
+        const [isOpen, setIsOpen] = createSignal(true);
+        const hook = renderHook({ effectiveAgency: routesOnly, isOpen });
+        await pass(100);
+        expect(cards(hook)).toHaveLength(2);
+
+        const isOffline = pause === "offline";
+        if (isOffline) window.dispatchEvent(new Event("offline"));
+        else setIsOpen(false);
+        await pass(minutes * 60_000);
+        hangGo(async () => [routeFixture("52", 160)]);
+        if (isOffline) window.dispatchEvent(new Event("online"));
+        else setIsOpen(true);
+        await pass(1_000);
+        expect(new Set(cards(hook))).toEqual(new Set(["ttc:52", ...kept]));
+        expect(hook().isLoadingMore()).toBe(true);
+
+        await pass(20_000);
+        expect(hook().failure()).toMatchObject({ agencyIds: ["go"] });
+      },
+    );
+
+    it("names a failed agency at once, and a retry meanwhile sends nothing twice", async () => {
+      hangGo(down);
+      const hook = renderHook({ effectiveAgency: routesOnly });
+      await pass(100);
+      expect(hook().failure()).toMatchObject({ agencyIds: ["ttc"] });
+      hook().retry();
+      await pass(100);
+      expect(fetchNearbyTransit).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  it("asks again only once the rider is 25 metres from the position last loaded", async () => {
+    const [location, setLocation] = createSignal(DOWNTOWN);
+    const hook = renderHook({ location });
+    await vi.waitFor(() => expect(hook().isOutsideServiceArea()).toBe(true));
+    // Each step is about 11 metres.
+    for (const [step, loads] of [1, 1, 2].entries()) {
+      setLocation({ ...DOWNTOWN, lat: DOWNTOWN.lat + (step + 1) * 0.0001 });
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      expect(fetchNearbyTransit).toHaveBeenCalledTimes(loads);
+    }
   });
 
   it("names an agency whose saved routes failed", async () => {

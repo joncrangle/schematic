@@ -35,6 +35,7 @@ const panelData = vi.hoisted(() => ({
   savedArrivals: [] as readonly unknown[],
   savedStations: [] as readonly unknown[],
   failure: null as NearbyFailure | null,
+  isLoadingMore: false,
   isOutsideServiceArea: false,
   isOutsideCoverage: false,
 }));
@@ -171,6 +172,7 @@ function setPanelData(data: Partial<typeof panelData> = {}) {
   panelData.savedArrivals = data.savedArrivals ?? [];
   panelData.savedStations = data.savedStations ?? [];
   panelData.failure = data.failure ?? null;
+  panelData.isLoadingMore = data.isLoadingMore ?? false;
   panelData.isOutsideServiceArea = data.isOutsideServiceArea ?? false;
   panelData.isOutsideCoverage = data.isOutsideCoverage ?? false;
 }
@@ -208,7 +210,7 @@ beforeEach(() => {
         savedStations,
         hasData,
         isLoading: () => false,
-        isLoadingMore: () => false,
+        isLoadingMore: () => panelData.isLoadingMore,
         failure: () => panelData.failure,
         isOutsideServiceArea: () => panelData.isOutsideServiceArea,
         isOutsideCoverage: () => panelData.isOutsideCoverage,
@@ -277,6 +279,20 @@ describe("NearbyPanel subway stations section", () => {
     await waitFor(() => expect(screen.getByText("Live departure data delayed")).toBeDefined());
     expect(screen.getByText("Live departures unavailable")).toBeDefined();
     expect(screen.queryByText("No active departures")).toBeNull();
+  });
+
+  it("leaves out the delay banner while fresh departures are on their way", async () => {
+    setPanelData({
+      mergedNearby: [{ ...routeFixture("97", "97", "Yonge Stop", 120), arrivalsStale: true }],
+      isLoadingMore: true,
+    });
+
+    const panel = await import("~/components/nearby/NearbyPanel");
+    getLocationLadder().applySpoof({ latitude: 43.6709, longitude: -79.3857, accuracyMeters: 10 });
+    renderInProvider(() => <panel.NearbyPanel />);
+
+    await waitFor(() => expect(screen.getByText("Loading nearby transit")).toBeDefined());
+    expect(screen.queryByText("Live departure data delayed")).toBeNull();
   });
 
   it("marks only the delayed cards when other cards are current", async () => {

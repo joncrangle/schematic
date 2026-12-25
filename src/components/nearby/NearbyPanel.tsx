@@ -201,7 +201,8 @@ export function NearbyPanel(props: NearbyPanelProps) {
     keyListById(savedArrivals(), (arrival) => `${arrival.agencyId}:${arrival.routeId}`),
   );
 
-  // Each delayed card says so itself, so the banner waits until no card is current.
+  // Each delayed card says so itself, so the banner waits until no card is current and nothing
+  // fresh is on its way.
   const allArrivalsStale = createMemo(() => {
     const cards = [...mergedNearby(), ...savedArrivals(), ...savedStations()];
     return cards.length > 0 && cards.every((card) => card.arrivalsStale === true);
@@ -273,7 +274,7 @@ export function NearbyPanel(props: NearbyPanelProps) {
         </Show>
 
         <Show when={locationReady()}>
-          <Show when={allArrivalsStale() && !failure()}>
+          <Show when={allArrivalsStale() && !failure() && !isLoadingMore()}>
             <div
               role="status"
               class="flex items-center gap-2.5 rounded-xl border border-warning/30 bg-warning/10 p-2.5 text-xs text-warning-400"
