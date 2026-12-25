@@ -1,0 +1,214 @@
+{
+  "id": "uga-campus-transit",
+  "name": "UGA Campus Transit",
+  "shortName": "UGA Transit",
+  "serviceArea": "University of Georgia, Athens",
+  "brandColor": "#BA0C2F",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ga"
+  },
+  "bounds": [
+    {
+      "minLat": 33.89,
+      "maxLat": 33.968,
+      "minLon": -83.41,
+      "maxLon": -83.34
+    }
+  ],
+  "focus": {
+    "lat": 33.9514,
+    "lon": -83.3739
+  },
+  "cityPresets": [
+    {
+      "name": "Tate Center",
+      "lat": 33.9514,
+      "lon": -83.3739
+    },
+    {
+      "name": "Health Sciences Campus",
+      "lat": 33.9645,
+      "lon": -83.4043
+    },
+    {
+      "name": "Veterinary Medical Center",
+      "lat": 33.9199,
+      "lon": -83.3457
+    }
+  ],
+  "popularSurfaceRoutes": ["5739", "5738", "5748", "5745", "5749", "5740"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "University of Georgia Campus Transit data via Passio Technologies",
+    "url": "https://tps.uga.edu/",
+    "license": "Delivered through Passio GO. No data licence or reuse terms covering the feeds were found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "UGA Campus Transit GTFS (Passio)",
+        "url": "https://passio3.com/uga/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "uga-campus-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#BA0C2F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/uga/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "3994",
+        "timeZone": "America/New_York",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/uga/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "rss",
+      "url": "https://tps.uga.edu/about/alerts/feed/",
+      "maxAgeMinutes": 20160,
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["5739", "5738", "5748", "5745", "5749", "5740"],
+    "datedSentencesTimezone": "America/New_York",
+    "rules": [
+      {
+        "priority": 700,
+        "match": {
+          "textPatterns": ["\\bdetour\\b|\\btransit (service )?impacts\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?|shuttles?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\b(we|all (bus )?(routes|services?|buses)) (are|is|will be) closed\\b",
+            "\\bno (\\w+ )?(bus |shuttle )?service\\b",
+            "\\bwill not (be )?(run(ning)?|operat(e|ing))\\b(?! (via|on (\\w+ ){0,3}(street|st|avenue|ave|road|rd|drive|dr)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|discontinued|reduced|holiday|recess|limited service|delays?|weather)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Transportation & Parking Services will be closed from December 25, 2026 \u2013 January 3, 2027",
+        "url": "https://tps.uga.edu/uga-holiday-break-closures/"
+      },
+      {
+        "date": "2026-12-26",
+        "text": "Transportation & Parking Services will be closed from December 25, 2026 \u2013 January 3, 2027",
+        "url": "https://tps.uga.edu/uga-holiday-break-closures/"
+      },
+      {
+        "date": "2026-12-27",
+        "text": "Transportation & Parking Services will be closed from December 25, 2026 \u2013 January 3, 2027",
+        "url": "https://tps.uga.edu/uga-holiday-break-closures/"
+      },
+      {
+        "date": "2026-12-28",
+        "text": "Transportation & Parking Services will be closed from December 25, 2026 \u2013 January 3, 2027",
+        "url": "https://tps.uga.edu/uga-holiday-break-closures/"
+      },
+      {
+        "date": "2026-12-29",
+        "text": "Transportation & Parking Services will be closed from December 25, 2026 \u2013 January 3, 2027",
+        "url": "https://tps.uga.edu/uga-holiday-break-closures/"
+      },
+      {
+        "date": "2026-12-30",
+        "text": "Transportation & Parking Services will be closed from December 25, 2026 \u2013 January 3, 2027",
+        "url": "https://tps.uga.edu/uga-holiday-break-closures/"
+      },
+      {
+        "date": "2026-12-31",
+        "text": "Transportation & Parking Services will be closed from December 25, 2026 \u2013 January 3, 2027",
+        "url": "https://tps.uga.edu/uga-holiday-break-closures/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Transportation & Parking Services will be closed from December 25, 2026 \u2013 January 3, 2027",
+        "url": "https://tps.uga.edu/uga-holiday-break-closures/"
+      },
+      {
+        "date": "2027-01-02",
+        "text": "Transportation & Parking Services will be closed from December 25, 2026 \u2013 January 3, 2027",
+        "url": "https://tps.uga.edu/uga-holiday-break-closures/"
+      },
+      {
+        "date": "2027-01-03",
+        "text": "Transportation & Parking Services will be closed from December 25, 2026 \u2013 January 3, 2027",
+        "url": "https://tps.uga.edu/uga-holiday-break-closures/"
+      }
+    ]
+  }
+}

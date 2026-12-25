@@ -6071,6 +6071,17 @@
       },
       "tripBuckets": 1
     },
+    "uga-campus-transit": {
+      "sourceHash": "41a09817760e9f8af29a465817fb9e3052a8573b14a8cffd2e66aa109eaea17c",
+      "generation": "cde41261332243fded0299370fa95315dc6951213525b11ffef90778497d736c",
+      "trips": {
+        "0": {
+          "hash": "c83258c1720c8dbf39f78b9d82e79514606267c4634dd870af3d43764c181c0d",
+          "bytes": 2584
+        }
+      },
+      "tripBuckets": 1
+    },
     "vail": {
       "sourceHash": "0020d08ccf94c79b3d84ec33e5bc25b8c4eec1cf392b49473dfa61e1dec6be32",
       "generation": "2eaf00fa018f9894a1d21ef42ab0dc9af82cf0e979719b2b2dff5b6c4e850089",
