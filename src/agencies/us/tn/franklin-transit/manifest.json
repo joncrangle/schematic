@@ -88,9 +88,20 @@
       "coverage": "partial",
       "language": "en",
       "pollIntervalSeconds": 120
+    },
+    {
+      "type": "rss",
+      "url": "https://franklintransit.org/feed/",
+      "language": "en",
+      "maxAgeMinutes": 43200,
+      "feedCapacity": 10,
+      "descriptionField": "content:encoded",
+      "pollIntervalSeconds": 900
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "closureNames": ["Franklin Transit and TODD", "Transit and TODD"],
     "lineIds": ["7315", "6661"],
     "routeLineMap": {
       "7244": "6661"

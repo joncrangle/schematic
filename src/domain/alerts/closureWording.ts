@@ -119,7 +119,7 @@ function compile() {
     ),
     /** Advice, page furniture and moved stops, which state nothing about a closed day. */
     advice: new GatedPattern(
-      /trip|adjusted|early closure|vanpools|questions|appeared first|patience|alerts|dialysis|noted above|own schedules|routes: \(all\)|our staff|we hope|upcoming holidays|holiday hours|fare-free|fare payment|we wish|wishes|as follows|office hours|more information|hiring|all other holidays|holiday falls|relocating/iu,
+      /trip|adjusted|early closure|vanpools|questions|appeared first|patience|alerts|dialysis|noted above|own schedules|routes: \(all\)|our staff|we hope|upcoming holidays|holiday hours|fare-free|fare payment|we wish|wishes|as follows|office hours|more information|hiring|all other holidays|holiday falls|relocating|joins the nation|observed|partnership/iu,
       [
         String.raw`plan your trip`,
         String.raw`(?:please be advised: )?due to the holidays, service will be (?:significantly )?adjusted`,
@@ -147,6 +147,12 @@ function compile() {
         String.raw`the schedule is as follows:`,
         String.raw`regular office hours will resume on [\p{L}\d ,:.]+`,
         String.raw`(?!.*\b(?:run|running|operat\w+|open|resum\w+|clos\w+|suspend\w*|cancel\w*)\b)more information (?:on|about) [\p{L} ]+ is available at .+`,
+        String.raw`(?!.*\b(?:run|running|operat\w+|open|resum\w+|clos\w+|suspend\w*|cancel\w*)\b)for more information (?:on|about) [\p{L} ]+,? (?:please )?(?:visit|call) .+`,
+        String.raw`[\p{L} ]+, a public-private partnership committed to [^.]+, manages [\p{L} ]+ on behalf of [\p{L} ]+`,
+        // What a press release tells about the holiday itself.
+        String.raw`[\p{L} ]+ joins the nation in (?:the )?(?:celebration|observance) of ${HOLIDAY}`,
+        String.raw`it is observed on the (?:first|second|third|fourth|last) \p{L}+day in \p{L}+(?: in the u\.s\.?(?: and canada)?)?`,
+        String.raw`(?:various u\.s\. )?states observed the holiday before \d{4}, when congress passed a bill making ${HOLIDAY} a national holiday`,
         String.raw`[\p{L} ]+ is (?:now |currently )?hiring [\p{L}\d -]+`,
         // A standing list's own policy, which moves a day without stating which.
         String.raw`regular (?:day )?service is provided on all other holidays`,
@@ -342,10 +348,23 @@ const LEAD_IN =
 const withoutDeskNote = (words: string) =>
   words.replace(/(?<=\bno service) \(customer service closed\)(?=[.!]?$)/iu, "");
 
+/** Drops what "all services" are listed to include, as only an exception changes the loss. */
+const withoutInclusions = (words: string) =>
+  words.replace(
+    /(?<all>\ball (?:[\p{L}&'’-]+ ){0,5}services?), (?:(?!\b(?:but|except\w*|excluding|other|not|only|unless|until|after|before|from|on)\b)[^.;:()\d])+, (?=will not (?:be )?(?:operat|run))/iu,
+    "$<all> ",
+  );
+
 /** Words a service out for the holiday as one that doesn't operate. */
 const plainLoss = (sentence: string) =>
-  sentence
+  withoutInclusions(sentence)
     .replace(/\bwill not be in service\b/iu, "will not operate")
+    .replace(/\bno fixed route(?= (?:(?:bus|transit) )?(?:service|or|and)\b)/iu, "no fixed-route")
+    // Another service lost beside the fixed routes takes nothing from their loss.
+    .replace(
+      /(?<=\bthere (?:will be|is) no fixed-route )(?:(?:bus|transit) )?(?:or|and) (?:(?!(?:on|after|before|until|except)\b)[\p{L}-]+ ){1,3}(?=service\b)/iu,
+      "",
+    )
     .replace(/ due to the holiday(?=[.!]?$)/iu, "")
     // What a loss of everything includes only repeats it.
     .replace(
@@ -354,13 +373,14 @@ const plainLoss = (sentence: string) =>
     );
 
 function plainSentence(sentence: string): string {
-  const { shortLoss, dueTo, weekdayFirst, officesToo, serviceFrom } = plainWording();
+  const { shortLoss, dueTo, observedOn, weekdayFirst, officesToo, serviceFrom } = plainWording();
   return (
     sentence
       .replace(/^\*\s*/u, "")
       .replace(LEAD_IN, "")
       .replace(/^there(?= will be )/u, "There")
       .replace(dueTo, "$<day>, ")
+      .replace(observedOn, "On $<day>, ")
       .replace(/\bwill be not be\b/iu, "will not be")
       .replace(/\bwill remain closed\b/iu, "will be closed")
       .replace(weekdayFirst, "$<holiday>, $<weekday>, ")
@@ -385,6 +405,12 @@ function compilePlain() {
     dueTo: new GatedPattern(
       /^on .* due to /iu,
       String.raw`^(?<day>on (?:${WEEKDAY}, )?${day}),? due to (?:the )?(?:christmas|new year'?s)(?: day)?(?: holidays?)? ?, `,
+      "iu",
+    ),
+    /** A press release's opening, with its place before the holiday and the agency after the date. */
+    observedOn: new GatedPattern(
+      /\bin observance of .* on /iu,
+      String.raw`^(?:\p{L}[\p{L}. ]{1,30}, ?\p{L}[\p{L}. ]{1,14},? ?[-\u2013\u2014]{1,2} ?)?in observance of (?:the )?${HOLIDAY}(?: holiday)? on (?<day>(?:${WEEKDAY}, )?${MONTH} \d{1,2}(?:, \d{4})?), (?:the (?:[\p{L}&'\u2019-]+ ){1,4}(?:transit|transportation)(?: (?:authority|district|agency|system))? announces that )?`,
       "iu",
     ),
     weekdayFirst: new GatedPattern(

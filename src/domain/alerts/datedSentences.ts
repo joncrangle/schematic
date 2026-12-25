@@ -159,7 +159,7 @@ function compile() {
       "iu",
     ),
     title: new RegExp(
-      String.raw`^(?:(?:${HOLIDAY}|new year|holidays?|services?|schedules?|hours|changes?|impacts|alert|20\d{2}|transit|bus|and|&|for|the|on|notice|update|reminder|${date(1)})(?:[ ,:\u2013\u2014-]+|$))+$`,
+      String.raw`^(?:(?:${HOLIDAY}|new year|holidays?|services?|schedules?|hours|changes?|impacts|takes(?: a)?|honou?rs?|4th|alert|20\d{2}|transit|bus|and|&|for|the|on|notice|update|reminder|${date(1)})(?:[ ,:!\u2013\u2014-]+|$))+$`,
       "iu",
     ),
   };
