@@ -1199,6 +1199,8 @@ import connectDouglasManifestRaw from "./us/ga/connect-douglas/manifest.json";
 import connectDouglasSchematicRaw from "./us/ga/connect-douglas/schematic.json";
 import kanawhaValleyRtaManifestRaw from "./us/wv/kanawha-valley-rta/manifest.json";
 import kanawhaValleyRtaSchematicRaw from "./us/wv/kanawha-valley-rta/schematic.json";
+import starmetroManifestRaw from "./us/fl/starmetro/manifest.json";
+import starmetroSchematicRaw from "./us/fl/starmetro/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1832,4 +1834,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(masonCityTransitManifestRaw, masonCityTransitSchematicRaw),
   lazyDefinition(connectDouglasManifestRaw, connectDouglasSchematicRaw),
   lazyDefinition(kanawhaValleyRtaManifestRaw, kanawhaValleyRtaSchematicRaw),
+  lazyDefinition(starmetroManifestRaw, starmetroSchematicRaw),
 ];
