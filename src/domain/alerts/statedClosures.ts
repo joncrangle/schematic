@@ -81,7 +81,7 @@ import {
   withoutWasteLines,
 } from "./closureWording";
 import { GatedPattern } from "./gatedPattern";
-import { mayBeInForce } from "./laterLosses";
+import { lastDayLongPast, lossDays, mayBeInForce, type StatedDays } from "./laterLosses";
 import { partClosures } from "./partClosures";
 import { periodsForAlert } from "./periods";
 import { PLACEHOLDER_ALERT_TITLE } from "./placeholderTitle";
@@ -90,8 +90,6 @@ import { calendarCaption, DAY, readableDate } from "./publishedImpactPeriod";
 type Agency = Partial<
   Pick<AgencyManifest, "name" | "shortName" | "modes" | "jurisdiction" | "alertInterpretation">
 >;
-
-const YEAR = 365 * DAY;
 
 /** Built on first use, as module evaluation must stay cheap. */
 function compile() {
@@ -196,7 +194,10 @@ function compile() {
       /\b(?:no|not|never|none|without|\w+n't|clos\w*|suspen\w*|cancel\w*|ceas\w*|halt\w*)\b/iu,
     /** Wording beside read closures that may state another loss, so the notice keeps its rating. */
     otherLoss:
-      /\b(?:no|not|never|none|without|cannot|\w+n't|clos\w*|suspen\w*|cancel\w*|ceas\w*|halt\w*|paus\w*|shut\w*|stop(?:s|ped|ping)? (?:run|operat)\w*|strikes?|detour\w*|emergency|out of service|unavailable|off the roads?|until further notice|indefinite\w*|immediately|today|tonight|now|currently)\b/iu,
+      /\b(?:no|not|never|none|without|cannot|\w+n't|clos\w*|suspen\w*|cancel\w*|ceas\w*|halt\w*|paus\w*|shut(?!tle)\w*|stop(?:s|ped|ping)? (?:run|operat)\w*|strikes?|detour\w*|emergency|out of service|unavailable|off the roads?|until further notice|indefinite\w*|immediately|today|tonight|now|currently)\b/iu,
+    /** Service that runs, but less of it. */
+    changed:
+      /\b(?:reduced|limited|modified|early|end(?:s|ing)? (?:service )?at|until \d|not? [^.;]*\bafter (?:\d[\d:]*(?: ?[ap]\.?m)?|noon)|(?:saturday|sunday|weekend) (?:service|schedule|level))\b/iu,
     routeLoss: /^no routes? [\p{L}\p{N}]{1,4}(?:(?:,| &| and) [\p{L}\p{N}]{1,4})* service$/iu,
     officeClause:
       /^(?:(?:all|our|the) )?(?:offices?|csc|customer service(?: cent(?:er|re)s?)?)(?: ?(?:&|and) ?(?:offices?|csc|customer service(?: cent(?:er|re)s?)?))*(?: (?:are|will be))? closed$/iu,
@@ -1145,6 +1146,8 @@ function saysNothingOfService(sentence: string, agency: Agency): boolean {
   if (isBesideService(sentence) || isSeasonNote(sentence) || isHolidayLine(sentence)) return true;
   if (/ schedules?$/iu.test(sentence) && isHolidayLabel(sentence)) return true;
   const bare = plain(sentence).replace(/[.!]$/u, "");
+  // Tabs and buttons of the page the notice was read from.
+  if (/^(?:all|current|close banner)$/iu.test(bare)) return true;
   if (compiled!.openingLabel.test(bare)) return true;
   const owner = ownOffices.exec(bare)?.groups?.owner;
   // "Metro and its offices" also closes what runs, so only the name itself may own them.
@@ -1392,6 +1395,14 @@ function effectiveDay(sentences: readonly string[], { updated }: Publication): n
   return undefined;
 }
 
+/** A sentence that may state another loss, or that service is reduced or shorter. */
+interface Loss {
+  readonly sentence: string;
+  /** Without days it may hold on any day. */
+  readonly days?: StatedDays;
+  readonly isChange?: true;
+}
+
 /** Days one sentence plainly closes the whole service, each with that sentence. */
 function sentenceClosures(
   alert: GenericAlert,
@@ -1403,8 +1414,8 @@ function sentenceClosures(
 ): {
   readonly closures: ReadonlyMap<number, string>;
   readonly isDoubted: boolean;
-  /** Nothing beside the closed days may state a loss of its own. */
-  readonly isOnlyLoss: boolean;
+  /** What may state another loss beside the closed days. */
+  readonly losses: readonly Loss[];
 } {
   const { part } = compiled!;
   /** Service may stop on a day that doesn't read, so offices closing still count as a closure. */
@@ -1613,14 +1624,18 @@ function sentenceClosures(
           .map((sentence) => reread(readOne(sentence)));
   // A shared feed's other operators head their notices with names that don't read.
   if (isUndeclared && headings.some(({ reading }) => reading === undefined))
-    return { closures: new Map(), isDoubted: true, isOnlyLoss: false };
+    return {
+      closures: new Map(),
+      isDoubted: !namesAgency(titledDays(title).heading, agency),
+      losses: [],
+    };
   // A heading that names part of the service bounds everything under it.
   if (
     headings.some(({ isClosure, isSharedOffice }) => !isClosure && !isSharedOffice) &&
     part.test(title) &&
     !namesAgency(titledDays(title).heading, agency)
   )
-    return { closures: new Map(), isDoubted: true, isOnlyLoss: false };
+    return { closures: new Map(), isDoubted: true, losses: [] };
   const read = [...body, ...headings];
   const closures = new Map<number, string>();
   for (const { sentence, reading, isClosure } of read)
@@ -1667,19 +1682,46 @@ function sentenceClosures(
     );
     if (isDoubted) closures.delete(day);
   }
-  const isOnlyLoss = !others.some(
-    ({ index, sentence, reading }) =>
-      !(
-        typeof reading === "object" &&
-        (reading.kind === "change" ||
-          reading.kind === "resume" ||
-          (reading.kind === "spanishLoss" && reading.days.every((day) => closures.has(day))))
-      ) &&
-      ![...closures.keys()].some((day) => restatesInSpanish(sentence, day, agency)) &&
-      !endsServiceEarly(named(sentence), agency) &&
-      (compiled!.otherLoss.test(plain(sentence)) || mayEndDay(sentence, read[index - 1]?.sentence)),
+  const daysOf = (sentence: string, index: number, isPartOfDay: boolean) =>
+    lossDays(
+      sentence,
+      Math.max(...closures.keys()),
+      agency.jurisdiction?.country,
+      read.slice(0, index).flatMap((one) => (one.isClosure ? [] : [one.sentence])),
+      isPartOfDay,
+    );
+  const changes = others.flatMap(({ index, sentence }): readonly Loss[] =>
+    compiled!.changed.test(sentence)
+      ? [{ sentence, days: daysOf(sentence, index, true), isChange: true }]
+      : [],
   );
-  return { closures, isDoubted: closures.size < stated, isOnlyLoss };
+  // A title alone, as in "Modified Service", gives its change no day.
+  if (changes.length === 0 && compiled!.changed.test(alert.title))
+    changes.push({ sentence: alert.title, isChange: true });
+  const losses = others.flatMap(({ index, sentence, reading }): readonly Loss[] => {
+    if (
+      typeof reading === "object" &&
+      (reading.kind === "change" ||
+        reading.kind === "resume" ||
+        (reading.kind === "spanishLoss" && reading.days.every((day) => closures.has(day))))
+    )
+      return [];
+    if (
+      [...closures.keys()].some((day) => restatesInSpanish(sentence, day, agency)) ||
+      endsServiceEarly(named(sentence), agency)
+    )
+      return [];
+    const mayLose = compiled!.otherLoss.test(plain(sentence).replace(compiled!.aside, " "));
+    if (!mayLose && !mayEndDay(sentence, read[index - 1]?.sentence)) return [];
+    const isEarlyEnd = !mayLose && compiled!.endsEarly.test(sentence);
+    // "Both eves" are the days before the closed ones.
+    if (isEarlyEnd && /\b(?:both|the) eves\b/iu.test(sentence)) {
+      const last = Math.max(...closures.keys()) - DAY;
+      return [{ sentence, days: { has: (day) => closures.has(day + DAY), last } }];
+    }
+    return [{ sentence, days: daysOf(sentence, index, isEarlyEnd) }];
+  });
+  return { closures, isDoubted: closures.size < stated, losses: [...losses, ...changes] };
 }
 
 /**
@@ -1776,9 +1818,9 @@ function labelledClosures(
 ): {
   readonly closures: ReadonlyMap<number, string>;
   readonly isDoubted: boolean;
-  readonly isOnlyLoss: boolean;
+  readonly losses: readonly Loss[];
 } {
-  const none = { closures: new Map<number, string>(), isDoubted: false, isOnlyLoss: false };
+  const none = { closures: new Map<number, string>(), isDoubted: false, losses: [] };
   const {
     label,
     labelled,
@@ -1787,6 +1829,7 @@ function labelledClosures(
     lossClause,
     lossWord,
     otherLoss,
+    changed,
     routeLoss,
     everyDay,
   } = compiled!;
@@ -1812,7 +1855,7 @@ function labelledClosures(
     !namesAgency(heading, agency) && (everyDay.test(heading) || mayQualify(heading, day));
 
   const closures = new Map<number, string>();
-  const beside = sentencesOf(preamble);
+  const beside: Loss[] = sentencesOf(preamble).map((sentence) => ({ sentence }));
   let isDoubted = false;
   for (const [index, { month, date, body }] of parts.entries()) {
     const [first, ...rest] = sentencesOf(body);
@@ -1830,8 +1873,15 @@ function labelledClosures(
         ? []
         : sentencesOf(part.body).map((sentence) => `${part.month}/${part.date} ${sentence}`),
     );
-    beside.push(...rest, ...(isClosed ? [] : losses));
     const day = nearestDay(Number(month), Number(date), updated);
+    for (const sentence of [...rest, ...(isClosed ? [] : losses)])
+      beside.push({
+        sentence,
+        days:
+          day === undefined || mayBeInForce(sentence)
+            ? undefined
+            : { has: (one) => one === day, last: day },
+      });
     const year = titled.find((title) => title.day === stated[index])?.year;
     if (
       isClosed &&
@@ -1849,10 +1899,16 @@ function labelledClosures(
     )
       isDoubted = true;
   }
-  const isOnlyLoss = !beside.some(
-    (sentence) => otherLoss.test(plain(sentence)) || mayEndDay(sentence),
-  );
-  return { closures, isDoubted, isOnlyLoss };
+  const stating = beside.filter(({ sentence }) => !saysNothingOfService(sentence, agency));
+  const losses = stating.flatMap((loss): readonly Loss[] => {
+    const { sentence } = loss;
+    const mayLose = otherLoss.test(plain(sentence)) || mayEndDay(sentence);
+    return [
+      ...(mayLose ? [loss] : []),
+      ...(changed.test(sentence) ? [{ ...loss, isChange: true as const }] : []),
+    ];
+  });
+  return { closures, isDoubted, losses };
 }
 
 /** The nearest such calendar day, undefined when it doesn't exist or isn't near. */
@@ -1888,12 +1944,13 @@ export function datedNotices(
         : part;
     });
   }
-  const { added, isEveryDayRead, isOnlyLoss } = closuresAsOf(alert, timeZone, agency, now);
+  const { added, isEveryDayRead, losses } = addedClosures(alert, timeZone, agency, now);
+  const left = leftOn(localDate(now, timeZone), losses);
   if (!isEveryDayRead) return [alert, ...added];
   const asRead = <Copy extends GenericAlert>(copy: Copy) => ({
     ...copy,
     sourceFields: { ...copy.sourceFields, closedDaysRead: true },
-    ...(isOnlyLoss && { onlyClosedDays: true as const }),
+    ...left,
   });
   // Each copy is rated on its own, so one with the same words was read as well.
   const sourceCopies = alert.sourceCopies?.map((copy) =>
@@ -1905,34 +1962,65 @@ export function datedNotices(
 }
 
 /**
- * The closed days as of now. Months later a day given without its year no longer reads, so a notice
- * is then read as of an earlier date, and only to tell that every day it lost has passed.
+ * A loss in the notice's own words, as reading its day may have moved or dropped some. A sentence
+ * that states more than this one loss is left alone.
  */
-function closuresAsOf(
+function asWritten(loss: string, sentences: readonly string[]): string {
+  const words = (text: string) => key(text).match(/[\p{L}\p{N}]+/gu) ?? [];
+  const lossWords = (text: string) => plain(text).split(compiled!.otherLoss).length;
+  const wanted = words(loss.replace(/^On [^,]+(?:, \d{4})?, /u, ""));
+  const states = (sentence: string) => {
+    let next = 0;
+    for (const word of words(sentence)) if (word === wanted[next]) next += 1;
+    return next === wanted.length && lossWords(sentence) === lossWords(loss);
+  };
+  return sentences.find(states) ?? loss;
+}
+
+/** What a notice still loses or changes on a day, undefined when its closures are in doubt. */
+const leftOn = (
+  day: number,
+  losses: readonly Loss[] | undefined,
+): { readonly lossLeft: string; readonly changeLeft: boolean } | undefined =>
+  losses && {
+    lossLeft: losses
+      .filter(({ days, isChange }) => !isChange && (!days || days.has(day)))
+      .map(({ sentence }) => sentence)
+      .join("\n"),
+    // A change still ahead keeps the notice above plain information, as riders plan by it. So does a
+    // route or trip lost today, which its own words may not rate at all.
+    changeLeft: losses.some(({ days, isChange }) =>
+      isChange ? !days || days.last >= day : days?.has(day),
+    ),
+  };
+
+/**
+ * What a notice still loses today when every day it closes is long past, undefined otherwise.
+ * Months later a day given without its year no longer reads, so the notice is read as of the last
+ * day it names.
+ */
+export function leftLongAfter(
   alert: GenericAlert,
   timeZone: string,
   agency: Agency,
   now: number,
-  isUndeclared = false,
-): ReturnType<typeof addedClosures> {
-  const read = addedClosures(alert, timeZone, agency, now, isUndeclared);
-  if (read.added.length > 0 || read.isOnlyLoss || !mayCloseDay(alert)) return read;
-  // A day this near either side of now would have been read, unless the notice is in doubt.
-  const isLongPast = ({ startsAt }: DatedPart) =>
-    startsAt < now - NEAR && startsAt > now - YEAR + NEAR;
+): ReturnType<typeof leftOn> {
+  if (isAboutPart(alert, agency) || !mayCloseDay(alert)) return undefined;
+  const today = localDate(now, timeZone);
+  const text = `${alert.title}\n${alert.description ?? ""}`;
+  const last = lastDayLongPast(text, today, agency.jurisdiction?.country);
+  if (last === undefined) return undefined;
+  const then = last + DAY / 2;
   const undated = { ...alert, startsAt: 0, endsAt: undefined, activePeriods: undefined };
-  for (let then = now - 2 * NEAR; then > now - YEAR; then -= NEAR) {
-    const past = addedClosures(
-      { ...undated, updatedAt: then },
-      timeZone,
-      agency,
-      then,
-      isUndeclared,
-    );
-    if (past.isOnlyLoss && past.added.length > 0 && past.added.every(isLongPast))
-      return { ...past, added: [] };
-  }
-  return read;
+  const isUndeclared = !agency.alertInterpretation?.datedSentencesTimezone;
+  const { losses } = addedClosures(
+    { ...undated, updatedAt: then },
+    timeZone,
+    agency,
+    then,
+    isUndeclared,
+  );
+  return leftOn(today, losses);
 }
 
 /** A cheap look for wording that may close a day, so other notices are never read for one. */
@@ -1961,24 +2049,29 @@ export function defaultDatedNotices(
   if (isAboutPart(alert, agency) || !mayCloseDay(alert)) return [alert];
   // A page gives no start, so a holiday it only names may be the one just past.
   const dated = alert.startsAt ? alert : { ...alert, startsAt: now - PAGE_AGE };
-  const read = closuresAsOf(dated, timeZone, agency, now, true);
+  const read = addedClosures(dated, timeZone, agency, now, true);
   const first = Math.min(...read.added.map((part) => part.startsAt));
   // The first day keeps the notice's title, so a push sent before its days were read covers it.
-  // One that stops only some routes says which, as "Modified Service" would not.
+  // One that stops only some routes says which, as "Modified Service" would not. A loss on a day of
+  // its own may have pushed under that title already, so the closed day then says its own.
+  const others = (read.losses ?? []).filter(({ isChange }) => !isChange);
+  const isTitleTaken = others.length > 0 && others.every(({ days }) => days);
   const added = read.added.map((part) =>
     part.startsAt === first &&
+    !isTitleTaken &&
     alert.title !== PLACEHOLDER_ALERT_TITLE &&
     (part.agencyWide || namesRoutes(alert))
       ? { ...part, title: alert.title }
       : part,
   );
-  if (!read.isOnlyLoss) return [alert, ...added];
+  const left = leftOn(localDate(now, timeZone), read.losses);
+  if (!left) return [alert, ...added];
   const sourceCopies = alert.sourceCopies?.map((copy) =>
     key(copy.title) === key(alert.title) && key(copy.description) === key(alert.description)
-      ? { ...copy, onlyClosedDays: true as const }
+      ? { ...copy, ...left }
       : copy,
   );
-  return [{ ...alert, ...(sourceCopies && { sourceCopies }), onlyClosedDays: true }, ...added];
+  return [{ ...alert, ...(sourceCopies && { sourceCopies }), ...left }, ...added];
 }
 
 /** The notice's words, which are in its title alone when only a link stands under it. */
@@ -2013,10 +2106,10 @@ export function addedClosures(
 ): {
   readonly added: readonly DatedPart[];
   readonly isEveryDayRead: boolean;
-  /** The closed days are certain and in the feed's period, and nothing else is lost. */
-  readonly isOnlyLoss: boolean;
+  /** What else is lost, once the closed days are certain and in the feed's period. */
+  readonly losses?: readonly Loss[];
 } {
-  const unread = { added: [], isEveryDayRead: false, isOnlyLoss: false };
+  const unread = { added: [], isEveryDayRead: false };
   if (isAboutPart(alert, agency)) return unread;
   const readable = closureText(alert);
   // Unread translations leave the notice as a whole in doubt, but not one sentence about a part.
@@ -2051,10 +2144,10 @@ export function addedClosures(
     ? {
         closures: new Map([...tabled(table.closed, "No"), ...reduced]),
         isDoubted: false,
-        isOnlyLoss: false,
+        losses: [],
       }
     : readable === undefined
-      ? { closures: new Map<number, string>(), isDoubted: true, isOnlyLoss: false }
+      ? { closures: new Map<number, string>(), isDoubted: true, losses: [] }
       : sentenceClosures(
           isBare
             ? {
@@ -2074,7 +2167,7 @@ export function addedClosures(
   const labelled =
     readable === undefined ||
     (isUndeclared && heading && !isHolidayLabel(heading) && !namesAgency(heading, agency))
-      ? { closures: new Map<number, string>(), isDoubted: false, isOnlyLoss: false }
+      ? { closures: new Map<number, string>(), isDoubted: false, losses: [] }
       : labelledClosures(alert, text, publication, agency);
   // A sentence about a part never settles what the rest of the notice says.
   const named = hasRoutes
@@ -2151,7 +2244,7 @@ export function addedClosures(
       },
     ];
   });
-  if (table) return { added, isEveryDayRead: true, isOnlyLoss: true };
+  if (table) return { added, isEveryDayRead: true, losses: [] };
   const isEveryDayRead =
     [stated.closures, labelled.closures, listed, settled].some(({ size }) => size > 0) &&
     !stated.isDoubted &&
@@ -2159,11 +2252,25 @@ export function addedClosures(
     // Other closed days don't settle one that leaves some routes running.
     (settled.size > 0 || !sentencesOf(text).some(lossExcept)) &&
     !mayBeObserved(text, closures.keys(), today);
-  const isOnlyLoss =
-    isEveryDayRead &&
-    [stated, labelled].some((read) => read.isOnlyLoss && read.closures.size === closures.size) &&
-    added.length + past === closures.size;
-  return { added, isEveryDayRead, isOnlyLoss };
+  if (!isEveryDayRead || added.length + past !== closures.size) return { added, isEveryDayRead };
+  const losses = [stated, labelled].find((read) => read.closures.size === closures.size)?.losses;
+  const whole = `${alert.title}\n${alert.description ?? ""}`;
+  const written = losses?.length
+    ? // The stops of "2:30 p.m." end no sentence.
+      sentencesOf(whole.replace(/(?<= ?[ap])\.m\.(?= \p{Ll})/gu, "\u2024m\u2024")).map((sentence) =>
+        sentence.replaceAll("\u2024", "."),
+      )
+    : [];
+  return {
+    added,
+    isEveryDayRead,
+    // A closed day has a part of its own, so a loss dated to it adds nothing.
+    losses: losses?.map(({ days, sentence, ...loss }) => ({
+      ...loss,
+      sentence: asWritten(sentence, written),
+      days: days && { ...days, has: (day: number) => !closures.has(day) && days.has(day) },
+    })),
+  };
 }
 
 /** A date without a year is the one nearest the notice's update, within the feed's period. */
