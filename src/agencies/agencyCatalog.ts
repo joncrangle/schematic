@@ -148,6 +148,8 @@ import gcrtaManifestRaw from "./us/oh/gcrta/manifest.json";
 import gcrtaSchematicRaw from "./us/oh/gcrta/schematic.json";
 import sortaManifestRaw from "./us/oh/sorta/manifest.json";
 import sortaSchematicRaw from "./us/oh/sorta/schematic.json";
+import cotaManifestRaw from "./us/oh/cota/manifest.json";
+import cotaSchematicRaw from "./us/oh/cota/schematic.json";
 import spaceCoastAreaTransitManifestRaw from "./us/fl/space-coast-area-transit/manifest.json";
 import spaceCoastAreaTransitSchematicRaw from "./us/fl/space-coast-area-transit/schematic.json";
 import tracerManifestRaw from "./us/ca/tracer/manifest.json";
@@ -1609,6 +1611,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(lantaManifestRaw, lantaSchematicRaw),
   lazyDefinition(gcrtaManifestRaw, gcrtaSchematicRaw),
   lazyDefinition(sortaManifestRaw, sortaSchematicRaw),
+  lazyDefinition(cotaManifestRaw, cotaSchematicRaw),
   lazyDefinition(dartDesMoinesManifestRaw, dartDesMoinesSchematicRaw),
   lazyDefinition(gotriangleManifestRaw, gotriangleSchematicRaw),
   lazyDefinition(spaceCoastAreaTransitManifestRaw, spaceCoastAreaTransitSchematicRaw),

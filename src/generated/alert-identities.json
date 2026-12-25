@@ -1103,6 +1103,17 @@
       },
       "tripBuckets": 1
     },
+    "cota": {
+      "sourceHash": "90cb27b23c3801e892c56606b7083a4eca4d675316c63d3929f592d635bba51c",
+      "generation": "59b76190b76edb1d6f374aad7eaa527c62f5f431bae1e4aaaff44a2546ff09f5",
+      "trips": {
+        "0": {
+          "hash": "e3dfef162ce77753dc56121a980af502137c2cb70a21e765ae7b4eff7867c216",
+          "bytes": 60774
+        }
+      },
+      "tripBuckets": 1
+    },
     "cowichan-valley": {
       "sourceHash": "15fa155c91bd4c59ecc0225f0e540f935f91eed6ba562283866e7bf61b6a8d2d",
       "generation": "3c39e83aaf4e2d24d9eda5d572eb793f7ff8b13c3a946f0a40bad9ed81f915e5",
