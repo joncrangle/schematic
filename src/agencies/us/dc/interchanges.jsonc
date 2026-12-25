@@ -118,43 +118,6 @@
     ]
   },
   {
-    "id": "wmata-bus-wmata-rail-archives",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Archives",
-        "stationId": "archives",
-        "feedStopIds": [
-          "1000846",
-          "1000880",
-          "1000886",
-          "1000889",
-          "1000928",
-          "1000930",
-          "1003033",
-          "1003265",
-          "1003398"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Archives",
-        "stationId": "archives"
-      }
-    ],
-    "badgeOffsets": {
-      "wmata-rail": {
-        "dx": 71,
-        "dy": -36,
-        "layout": "vertical"
-      },
-      "wmata-bus": {
-        "dx": 28,
-        "dy": 28
-      }
-    }
-  },
-  {
     "id": "wmata-bus-wmata-rail-benningrd",
     "endpoints": [
       {
@@ -253,24 +216,6 @@
         "agencyId": "wmata-rail",
         "stationName": "Capitol Heights",
         "stationId": "capitol-heights"
-      }
-    ]
-  },
-  {
-    "id": "wmata-bus-wmata-rail-capitolsouth",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Independence Av SE+1 St SE",
-        "feedStopIds": [
-          "1000736",
-          "1003402"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Capitol South",
-        "stationId": "capitol-south"
       }
     ]
   },
@@ -526,24 +471,6 @@
     }
   },
   {
-    "id": "wmata-bus-wmata-rail-federalcentersw",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Independence Av SW+3 St SW",
-        "feedStopIds": [
-          "1000729",
-          "1000735"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Federal Center SW",
-        "stationId": "federal-center-sw"
-      }
-    ]
-  },
-  {
     "id": "wmata-bus-wmata-rail-forttotten",
     "endpoints": [
       {
@@ -777,97 +704,6 @@
     ]
   },
   {
-    "id": "wmata-bus-wmata-rail-mcphersonsq",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "McPherson Sq",
-        "stationId": "mcpherson-sq",
-        "feedStopIds": [
-          "1001093",
-          "1001141",
-          "1001169",
-          "1001178",
-          "1001185",
-          "1001187",
-          "1001191",
-          "1001199",
-          "1001209",
-          "1001220",
-          "1001221",
-          "1001222",
-          "1001231",
-          "1001239",
-          "1001244",
-          "1001259",
-          "1003467",
-          "1003703",
-          "1003944"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "McPherson Sq",
-        "stationId": "mcpherson-sq"
-      }
-    ],
-    "badgeOffsets": {
-      "wmata-bus": {
-        "dx": 0,
-        "dy": 36
-      },
-      "wmata-rail": {
-        "dx": 0,
-        "dy": 36
-      }
-    }
-  },
-  {
-    "id": "wmata-bus-wmata-rail-metrocenter",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Metro Center",
-        "stationId": "metro-center",
-        "feedStopIds": [
-          "1001005",
-          "1001042",
-          "1001049",
-          "1001051",
-          "1001054",
-          "1001061",
-          "1001068",
-          "1001073",
-          "1001085",
-          "1001108",
-          "1001110",
-          "1001114",
-          "1001159",
-          "1001184",
-          "1003466",
-          "1003679",
-          "1003957",
-          "1003958"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Metro Center",
-        "stationId": "metro-center"
-      }
-    ],
-    "badgeOffsets": {
-      "wmata-bus": {
-        "dx": 0,
-        "dy": -36
-      },
-      "wmata-rail": {
-        "dx": 74.9,
-        "dy": -28
-      }
-    }
-  },
-  {
     "id": "wmata-bus-wmata-rail-minnesotaav",
     "endpoints": [
       {
@@ -925,26 +761,6 @@
         "agencyId": "wmata-rail",
         "stationName": "Morgan Blvd",
         "stationId": "morgan-blvd"
-      }
-    ]
-  },
-  {
-    "id": "wmata-bus-wmata-rail-navyyardballpark",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "M St SE+New Jersey Av SE",
-        "feedStopIds": [
-          "1000505",
-          "1000509",
-          "1003032",
-          "1003148"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Navy Yard-Ballpark",
-        "stationId": "navy-yard-ballpark"
       }
     ]
   },
@@ -1042,28 +858,6 @@
     ]
   },
   {
-    "id": "wmata-bus-wmata-rail-smithsonian",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Independence Av SW+12 St SW",
-        "feedStopIds": [
-          "1000710",
-          "1000712",
-          "1000721",
-          "1000733",
-          "1000742",
-          "1002966"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Smithsonian",
-        "stationId": "smithsonian"
-      }
-    ]
-  },
-  {
     "id": "wmata-bus-wmata-rail-southernav",
     "endpoints": [
       {
@@ -1107,30 +901,6 @@
         "agencyId": "wmata-rail",
         "stationName": "Stadium-Armory",
         "stationId": "stadium-armory"
-      }
-    ]
-  },
-  {
-    "id": "wmata-bus-wmata-rail-suitland",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Suitland+Bay H",
-        "feedStopIds": [
-          "3000651",
-          "3000664",
-          "3002827",
-          "3002844",
-          "3003297",
-          "3003362",
-          "3004091",
-          "3004094"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Suitland",
-        "stationId": "suitland"
       }
     ]
   },
@@ -1272,30 +1042,6 @@
         "dy": -36
       }
     }
-  },
-  {
-    "id": "wmata-bus-wmata-rail-waterfront",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "M St SW+4 St SW",
-        "feedStopIds": [
-          "1000486",
-          "1000496",
-          "1000498",
-          "1000511",
-          "1000517",
-          "1003690",
-          "1004046",
-          "1004047"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Waterfront",
-        "stationId": "waterfront"
-      }
-    ]
   },
   {
     "id": "wmata-bus-wmata-rail-westhyattsville",
