@@ -1564,6 +1564,17 @@
       },
       "tripBuckets": 1
     },
+    "franklin-transit": {
+      "sourceHash": "20a6a08e95f118072ce79e7d15ad65c7f5daaeb8c07ae1d2db8a42c5f1642a9b",
+      "generation": "be914746a0df868036a687aaf0aaab0c5f59f389c6b07a6342854b3db931f1f4",
+      "trips": {
+        "0": {
+          "hash": "273b8078a81b5ee4408d643423261bdf26890efa90568f36042b2e853335ac32",
+          "bytes": 769
+        }
+      },
+      "tripBuckets": 1
+    },
     "fraser-valley": {
       "sourceHash": "b5c4623c9c2640dba1d3b8a20d611f2388ccba973933b751bd1c495529a3d30c",
       "generation": "ff82fc55b77f58b9c1ae32f74d83b9d1b634888d7cb323741e691e5ba50e41ef",
