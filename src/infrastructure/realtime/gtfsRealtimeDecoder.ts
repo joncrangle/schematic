@@ -5,6 +5,7 @@ import {
   liveStopPrediction,
   placeholderOriginPrediction,
   isScheduleOnlyTrip,
+  lastListedIndex,
   canonicalFeedStopId,
   type PredictionIdentityOptions,
   staticTripField,
@@ -445,6 +446,7 @@ function decodeTripUpdate(
   const complete = completeTripPattern(stopUpdates, normalizedRouteId, options);
   const resolvedDirectionId = directionId ?? complete?.directionId ?? 0;
 
+  const lastIndex = lastListedIndex(stopUpdates);
   const isShown =
     tripDescriptor !== undefined && !isScheduleOnlyTrip(stopUpdates, tripDescriptor, options);
   for (const [index, su] of stopUpdates.entries()) {
@@ -468,6 +470,7 @@ function decodeTripUpdate(
         vehicleId: normalizedVehicleId,
         stopSequence: su.stopSequence || (complete ? index + 1 : 0),
         ...(complete ? { isTerminalCall: index === stopUpdates.length - 1 } : {}),
+        ...(index === lastIndex ? { isLastListedCall: true as const } : {}),
         scheduleRelationship: su.relationship ?? "SCHEDULED",
         ...prediction,
         ...timetabledField(prediction, options),
