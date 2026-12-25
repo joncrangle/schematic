@@ -351,6 +351,27 @@ function frenchClosure(
   };
 }
 
+/** Stands in for "aujourd'hui" where the feed doesn't say which day that is. */
+const UNDATED_TODAY = Date.UTC(9999, 0, 1);
+const undatedToday = (text: string | undefined) => text?.replaceAll("on January 1, 9999", "today");
+
+/** {@link frenchClosure}, which keeps "today" as it is where the day isn't known. */
+function restatedFrench(
+  alert: GenericAlert,
+  names: readonly string[],
+  posted: number | undefined,
+): Pick<FrenchClosure, "title" | "description"> | undefined {
+  const near = alert.startsAt || alert.updatedAt;
+  if (posted !== undefined) return frenchClosure(alert, names, { near, posted });
+  const closure = frenchClosure(alert, names, { near, posted: UNDATED_TODAY });
+  return (
+    closure && {
+      title: undatedToday(closure.title)!,
+      description: undatedToday(closure.description),
+    }
+  );
+}
+
 /**
  * A notice worded only in Spanish, or a French one that says which days nothing runs, restated for
  * the readers. Undefined for any other. Give the day it was posted only where the feed states it.
@@ -360,7 +381,7 @@ export function restatedInEnglish(
   names: readonly string[],
   posted?: number,
 ): GenericAlert | undefined {
-  const french = frenchClosure(alert, names, { near: alert.startsAt || alert.updatedAt, posted });
+  const french = restatedFrench(alert, names, posted);
   const description = french ? french.description : inEnglish(alert.description, names);
   // A short title, such as "Aviso", is known as Spanish by its description.
   const title = french

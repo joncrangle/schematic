@@ -597,14 +597,12 @@ export function doesAlertMatchSubscription(
   );
   const firstAffectedLineId = alert.affectedLineIds?.[0];
 
+  const followsAgency = () =>
+    [sub.favouriteLines, sub.favouriteStations, sub.favouriteSurfaceRoutes].some((favourites) =>
+      favourites.some((favourite) => favourite.agencyId === agencyId),
+    );
   // Every favourite here is affected, so no single line or route names the push.
-  if (isSevereNetworkDisruption(alert)) {
-    return {
-      matches: [sub.favouriteLines, sub.favouriteStations, sub.favouriteSurfaceRoutes].some(
-        (favourites) => favourites.some((favourite) => favourite.agencyId === agencyId),
-      ),
-    };
-  }
+  if (isSevereNetworkDisruption(alert)) return { matches: followsAgency() };
 
   // 1. Line match
   if (lineId) {
@@ -677,7 +675,8 @@ export function doesAlertMatchSubscription(
     }
   }
 
-  return { matches: false };
+  // 5. Any favourite may be the line it couldn't place.
+  return { matches: hasUnknownLines(alert) && isCurrentDisruption(alert) && followsAgency() };
 }
 
 /**
@@ -859,6 +858,7 @@ function deliveryTargetStillPresent(
   for (const alert of severeAlerts) {
     const match = matchRider(alert);
     if (!match.matches) continue;
+    if (hasUnknownLines(alert)) return true;
     if (delivery.lineId) {
       const lineId = normalizeIncidentId(delivery.lineId);
       if (
@@ -908,7 +908,8 @@ function alertReachesTarget(
   naming?: RouteNaming,
 ): boolean {
   // A severe network suspension silences rows earlier, so this covers a held notice.
-  if (alert.scope === "network" && alert.kind !== "accessibility") return true;
+  if ((alert.scope === "network" || hasUnknownLines(alert)) && alert.kind !== "accessibility")
+    return true;
   const names = (ids: readonly string[] | undefined, id: string) =>
     ids?.some((candidate) => normalizeIncidentId(candidate) === normalizeIncidentId(id)) === true;
   if (lineId) return names(alertRunLines(alert), lineId);
@@ -929,6 +930,9 @@ function alertReachesTarget(
   };
   return matchAlertsForSubscribedRoute(routeId, [current], routeIdNormalization).length > 0;
 }
+
+/** A notice that some line has no service, without a line it matches, may reach any target. */
+const hasUnknownLines = (alert: AgencyAlert) => alert.hasUnknownLines === true;
 
 /** A trips-only notice with a trip on no known route cannot be ruled out for any target. */
 function isUnplacedTripNotice(alert: AgencyAlert): boolean {
