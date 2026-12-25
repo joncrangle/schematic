@@ -1,0 +1,592 @@
+{
+  "viewBoxWidth": 1440,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "27",
+      "name": "27 Leopard",
+      "color": "#47C1AE",
+      "points": [
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 160,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "78",
+      "name": "78 North Beach",
+      "color": "#0066FF",
+      "points": [
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "19 Ayers",
+      "color": "#B03391",
+      "points": [
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 660
+        },
+        {
+          "x": 520,
+          "y": 740
+        },
+        {
+          "x": 360,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "name": "23 Molina",
+      "color": "#007AC5",
+      "points": [
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 360,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "name": "32 Southside",
+      "color": "#F57F1B",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 800,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "17 Carroll/Southside",
+      "color": "#CD1041",
+      "points": [
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Alameda",
+      "color": "#CC33FF",
+      "points": [
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 960,
+          "y": 300
+        },
+        {
+          "x": 1160,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "name": "29 Staples",
+      "color": "#30409A",
+      "points": [
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 1000,
+          "y": 860
+        },
+        {
+          "x": 1200,
+          "y": 860
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "staples-street",
+      "name": "Staples Street Station",
+      "x": 800,
+      "y": 300,
+      "lines": ["27", "78", "19", "23", "17", "5", "29"],
+      "label": {
+        "x": 828,
+        "y": 278,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "port-ayers",
+      "name": "Port Ayers Station",
+      "x": 600,
+      "y": 500,
+      "lines": ["19", "23", "32"],
+      "label": {
+        "x": 574,
+        "y": 480,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "southside",
+      "name": "Southside Station",
+      "x": 800,
+      "y": 700,
+      "lines": ["32", "17"],
+      "label": {
+        "x": 772,
+        "y": 724,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-beach",
+      "name": "North Beach",
+      "x": 800,
+      "y": 140,
+      "lines": ["78"],
+      "label": {
+        "x": 828,
+        "y": 145,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "robstown",
+      "name": "Robstown Station",
+      "x": 160,
+      "y": 300,
+      "lines": ["27"],
+      "label": {
+        "x": 160,
+        "y": 342,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "leopard-stx",
+      "name": "Leopard & Peachtree",
+      "x": 420,
+      "y": 300,
+      "lines": ["27"],
+      "label": {
+        "x": 420,
+        "y": 270,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "molina",
+      "name": "West Point & Molina",
+      "x": 360,
+      "y": 500,
+      "lines": ["23"],
+      "label": {
+        "x": 332,
+        "y": 505,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ayers-walmart",
+      "name": "Ayers Walmart",
+      "x": 360,
+      "y": 740,
+      "lines": ["19"],
+      "label": {
+        "x": 332,
+        "y": 745,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tamu-cc",
+      "name": "Texas A&M Corpus Christi",
+      "x": 1160,
+      "y": 500,
+      "lines": ["5"],
+      "label": {
+        "x": 1160,
+        "y": 542,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "moore-plaza",
+      "name": "Moore Plaza",
+      "x": 900,
+      "y": 640,
+      "lines": ["29"],
+      "label": {
+        "x": 928,
+        "y": 645,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "compton-waldron",
+      "name": "Compton & Waldron",
+      "x": 1200,
+      "y": 860,
+      "lines": ["29"],
+      "label": {
+        "x": 1228,
+        "y": 865,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "27",
+      "num": "27",
+      "x": 280,
+      "y": 266,
+      "color": "#47C1AE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "78",
+      "num": "78",
+      "x": 766,
+      "y": 200,
+      "color": "#0066FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "19",
+      "num": "19",
+      "x": 480,
+      "y": 774,
+      "color": "#B03391",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "23",
+      "num": "23",
+      "x": 470,
+      "y": 534,
+      "color": "#007AC5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "32",
+      "num": "32",
+      "x": 666,
+      "y": 634,
+      "color": "#F57F1B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 766,
+      "y": 540,
+      "color": "#CD1041",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 960,
+      "y": 266,
+      "color": "#CC33FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "29",
+      "num": "29",
+      "x": 934,
+      "y": 720,
+      "color": "#30409A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "27": ["staples-street", "leopard-stx", "robstown"],
+    "78": ["staples-street", "north-beach"],
+    "19": ["staples-street", "port-ayers", "ayers-walmart"],
+    "23": ["staples-street", "port-ayers", "molina"],
+    "32": ["port-ayers", "southside"],
+    "17": ["staples-street", "southside"],
+    "5": ["staples-street", "tamu-cc"],
+    "29": ["staples-street", "moore-plaza", "compton-waldron"]
+  },
+  "stationAliases": {
+    "id:1:SSStaH": "staples-street",
+    "id:1:SSStaB": "staples-street",
+    "id:1:SSStaC": "staples-street",
+    "id:1:SSStaD": "staples-street",
+    "id:1:SSStaE": "staples-street",
+    "id:1:SSStaF": "staples-street",
+    "id:1:SSStaA": "staples-street",
+    "id:1:SSStaG": "staples-street",
+    "id:1:SSStaM": "staples-street",
+    "id:1:PASBaA": "port-ayers",
+    "id:1:PASBaB": "port-ayers",
+    "id:1:PASBaJ": "port-ayers",
+    "id:1:PASBaG": "port-ayers",
+    "id:1:PASBaE": "port-ayers",
+    "id:1:PASBaD": "port-ayers",
+    "id:1:PASBaC": "port-ayers",
+    "id:1:PASBaK": "port-ayers",
+    "id:1:PASBaF": "port-ayers",
+    "id:1:PASBaH": "port-ayers",
+    "id:1:STSBaA": "southside",
+    "id:1:STSBaH": "southside",
+    "id:1:STSBaB": "southside",
+    "id:1:STSBaC": "southside",
+    "id:1:STSBaD": "southside",
+    "id:1:STSBaE": "southside",
+    "id:1:STSBaF": "southside",
+    "id:1:STSBaG": "southside",
+    "id:1:STSBaJ": "southside",
+    "id:1:1356": "north-beach",
+    "id:1:ROBSA4": "robstown",
+    "id:1:1376": "leopard-stx",
+    "id:1:MoWPoi": "molina",
+    "id:1:WalSil": "ayers-walmart",
+    "id:1:TAMUNI": "tamu-cc",
+    "id:1:1118": "moore-plaza",
+    "id:1:CoWald": "compton-waldron"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1440,
+      "minY": 0,
+      "maxY": 1000
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -97.66481,
+    "refLonEast": -97.28522,
+    "refXWest": 160,
+    "refXEast": 1200,
+    "refLatNorth": 27.84012,
+    "refLatSouth": 27.66607,
+    "refYNorth": 300,
+    "refYSouth": 860
+  },
+  "stationIndex": [
+    {
+      "id": "1:WalSil",
+      "schematicId": "ayers-walmart",
+      "name": "Ayers Walmart",
+      "lat": 27.7372208,
+      "lon": -97.4374236,
+      "lines": ["19"],
+      "platformIds": ["0:2521"],
+      "departureRouteIds": ["19", "25"]
+    },
+    {
+      "id": "1:CoWald",
+      "schematicId": "compton-waldron",
+      "name": "Compton & Waldron",
+      "lat": 27.6656308,
+      "lon": -97.2848561,
+      "lines": ["29"],
+      "platformIds": ["0:0613", "0:2501"],
+      "departureRouteIds": ["29", "3", "4", "65", "90"]
+    },
+    {
+      "id": "1:1376",
+      "schematicId": "leopard-stx",
+      "name": "Leopard & Peachtree",
+      "lat": 27.8401166,
+      "lon": -97.5758685,
+      "lines": ["27"],
+      "platformIds": ["0:1376"],
+      "departureRouteIds": ["27"]
+    },
+    {
+      "id": "1:1118",
+      "schematicId": "moore-plaza",
+      "name": "Moore Plaza",
+      "lat": 27.7063115,
+      "lon": -97.3709437,
+      "lines": ["29"],
+      "platformIds": ["0:1118"],
+      "departureRouteIds": ["17", "24", "29"]
+    },
+    {
+      "id": "1:1356",
+      "schematicId": "north-beach",
+      "name": "North Beach",
+      "lat": 27.826369,
+      "lon": -97.3865488,
+      "lines": ["78"],
+      "platformIds": ["0:1356"],
+      "departureRouteIds": ["78"]
+    },
+    {
+      "id": "port-ayers",
+      "schematicId": "port-ayers",
+      "name": "Port Ayers Station",
+      "lat": 27.748825,
+      "lon": -97.4197255,
+      "lines": ["19", "23", "32"],
+      "platformIds": [
+        "0:5018",
+        "0:5019",
+        "0:5020",
+        "0:5021",
+        "0:5022",
+        "0:5023",
+        "0:5024",
+        "0:5025",
+        "0:5026",
+        "0:5027"
+      ],
+      "departureRouteIds": ["15", "19", "21", "23", "25", "32", "37"]
+    },
+    {
+      "id": "1:ROBSA4",
+      "schematicId": "robstown",
+      "name": "Robstown Station",
+      "lat": 27.7886516,
+      "lon": -97.6648125,
+      "lines": ["27"],
+      "platformIds": ["0:1201"],
+      "departureRouteIds": ["27", "34", "35", "50"]
+    },
+    {
+      "id": "southside",
+      "schematicId": "southside",
+      "name": "Southside Station",
+      "lat": 27.71407,
+      "lon": -97.3732692,
+      "lines": ["17", "32"],
+      "platformIds": [
+        "0:5009",
+        "0:5010",
+        "0:5011",
+        "0:5012",
+        "0:5013",
+        "0:5014",
+        "0:5015",
+        "0:5016",
+        "0:5017"
+      ],
+      "departureRouteIds": ["17", "19", "24", "26", "29", "32", "37", "6", "65", "90"]
+    },
+    {
+      "id": "staples-street",
+      "schematicId": "staples-street",
+      "name": "Staples Street Station",
+      "lat": 27.7956238,
+      "lon": -97.4028378,
+      "lines": ["17", "19", "23", "27", "29", "5", "78"],
+      "platformIds": [
+        "0:5001",
+        "0:5002",
+        "0:5003",
+        "0:5004",
+        "0:5005",
+        "0:5006",
+        "0:5007",
+        "0:5008",
+        "0:9017"
+      ],
+      "departureRouteIds": [
+        "12",
+        "16",
+        "17",
+        "19",
+        "21",
+        "23",
+        "27",
+        "28",
+        "29",
+        "5",
+        "54",
+        "6",
+        "76",
+        "78"
+      ]
+    },
+    {
+      "id": "1:TAMUNI",
+      "schematicId": "tamu-cc",
+      "name": "Texas A&M Corpus Christi",
+      "lat": 27.7150528,
+      "lon": -97.3231983,
+      "lines": ["5"],
+      "platformIds": ["0:0456"],
+      "departureRouteIds": ["37", "5", "93"]
+    },
+    {
+      "id": "1:MoWPoi",
+      "schematicId": "molina",
+      "name": "West Point & Molina",
+      "lat": 27.7500366,
+      "lon": -97.449404,
+      "lines": ["23"],
+      "platformIds": ["0:9006"],
+      "departureRouteIds": ["23"]
+    }
+  ]
+}
