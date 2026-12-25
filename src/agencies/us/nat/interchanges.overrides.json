@@ -2651,6 +2651,167 @@
         "agencyId": "greater-lafayette-citybus",
         "stationName": "South St & 4th St (SW Corner): BUS265"
       }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "5th St N & 4th Ave N (Corner SE)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "4th Ave N & 5th St N (Corner SW)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "4th Ave N & Broadway N (Corner NE)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "Broadway N & 4th Ave N (Corner NW)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "5th St N & 3rd Ave N (Corner NW)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "Broadway N & 6th Ave N (Corner SE)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "Ground Transportation Center",
+        "stationId": "ground-transportation-center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "Shelter 224 (Saint Mary's Cathedral)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "5th St N & 2nd Ave N (Corner NW)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Fargo (Loaf N Jug)"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "12th Ave N & University Dr N (Corner NE)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Fargo (Loaf N Jug)"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "12th Ave N & 11th St N (Corner SW)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Fargo (Loaf N Jug)"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "12th Ave N & 11th St N (Corner NE)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Fargo (Loaf N Jug)"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "University Dr N & 11th Ave N (Corner NW)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Fargo (Loaf N Jug)"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "NDSU Transit Hub",
+        "stationId": "ndsu-transit-hub"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Fargo (Loaf N Jug)"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "Shelter 282 (Roosevelt Park)"
+      }
     }
   ],
   "isolated": [

@@ -9738,6 +9738,23 @@
     }
   },
   {
+    "id": "flixbus-us-matbus-msum",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Moorhead (Comstock Memorial Union)",
+        "feedStopIds": [
+          "c36d40d8-4900-4e44-935a-8052d97a1a97"
+        ]
+      },
+      {
+        "agencyId": "matbus",
+        "stationName": "MSUM",
+        "stationId": "msum"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-mbta-alewife",
     "endpoints": [
       {
