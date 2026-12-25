@@ -6600,6 +6600,14 @@
         }
       },
       "tripBuckets": 1
+    },
+    "vacaville-city-coach": {
+      "sourceHash": "ca3139a8e2d9a8cab3f8b69dc4c5e700e8ac20e9aa43db4d8d18284dc477fc43",
+      "generation": "c02ae6aff498c7c779ac92f7fa1a7e5f295bf5a8c1b7bf2bed354ac10a5e8ba8",
+      "scope": {
+        "hash": "66a0ff10873af91e8395d60dd41af818b5b4c6fec369ff3f834e88d32efa2ccc",
+        "bytes": 3557
+      }
     }
   }
 }

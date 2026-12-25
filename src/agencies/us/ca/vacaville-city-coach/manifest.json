@@ -1,0 +1,179 @@
+{
+  "id": "vacaville-city-coach",
+  "name": "Vacaville City Coach",
+  "shortName": "City Coach",
+  "serviceArea": "Vacaville",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 38.32,
+      "maxLat": 38.4,
+      "minLon": -122.015,
+      "maxLon": -121.93
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Vacaville Transit Plaza",
+      "lat": 38.359,
+      "lon": -121.991
+    },
+    {
+      "name": "Vacaville Transportation Center",
+      "lat": 38.359,
+      "lon": -121.965
+    }
+  ],
+  "popularSurfaceRoutes": ["2", "3", "4", "5", "6"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Vacaville City Coach",
+    "url": "https://citycoach.com/",
+    "license": "City Coach GTFS and MyRide rider site. No explicit data licence was found; attribution is provided on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "City Coach GTFS",
+        "url": "https://myride.citycoach.com/gtfs/google_transit.zip",
+        "cacheFileName": "vacaville-city-coach-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0070C0",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "tripspark",
+        "format": "json",
+        "url": "https://myride.citycoach.com",
+        "dateTimezone": "America/Los_Angeles",
+        "vehicleTimeZone": "UTC",
+        "pollIntervalSeconds": 60
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "tripspark-advisories",
+      "url": "https://myride.citycoach.com",
+      "coverage": "partial",
+      "pollIntervalSeconds": 180
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://citycoach.com/",
+      "noticeBlocks": {
+        "block": ".et_pb_post",
+        "title": ".entry-title",
+        "body": ".post-content"
+      },
+      "runtimeUserAgent": true,
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["2", "3", "4", "5", "6"],
+    "rules": [
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": [
+            "detour",
+            "detoured",
+            "reroute",
+            "rerouted",
+            "relocated",
+            "stop abandonment",
+            "stop closure",
+            "stop closed",
+            "unable to service"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 45,
+        "match": {
+          "textIncludes": [
+            "delay",
+            "delays",
+            "delayed",
+            "end service early",
+            "cancelled",
+            "canceled"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "textIncludes": ["new solano express service"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 48,
+        "match": {
+          "textIncludes": ["will be closed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Bus service is not provided on the following Holidays: Memorial Day, Independence Day, Labor Day, Thanksgiving, Christmas Day, New Year’s Day",
+        "url": "https://citycoach.com/find-your-route/route-2/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Bus service is not provided on the following Holidays: Memorial Day, Independence Day, Labor Day, Thanksgiving, Christmas Day, New Year’s Day",
+        "url": "https://citycoach.com/find-your-route/route-2/"
+      }
+    ]
+  }
+}
