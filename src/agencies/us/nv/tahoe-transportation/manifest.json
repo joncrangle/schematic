@@ -1,0 +1,238 @@
+{
+  "id": "tahoe-transportation",
+  "name": "Tahoe Transportation District",
+  "shortName": "TTD",
+  "serviceArea": "South Lake Tahoe, Stateline, Gardnerville and Carson City",
+  "brandColor": "#285294",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nv"
+  },
+  "bounds": [
+    {
+      "minLat": 38.9216,
+      "maxLat": 38.9813,
+      "minLon": -119.983,
+      "maxLon": -119.8835
+    },
+    {
+      "minLat": 38.9014,
+      "maxLat": 38.9347,
+      "minLon": -120.0151,
+      "maxLon": -119.9757
+    },
+    {
+      "minLat": 38.8896,
+      "maxLat": 38.9468,
+      "minLon": -119.755,
+      "maxLon": -119.7349
+    },
+    {
+      "minLat": 38.9505,
+      "maxLat": 38.968,
+      "minLon": -119.7843,
+      "maxLon": -119.7617
+    },
+    {
+      "minLat": 38.9234,
+      "maxLat": 38.9336,
+      "minLon": -119.8446,
+      "maxLon": -119.8346
+    },
+    {
+      "minLat": 38.88,
+      "maxLat": 39.18,
+      "minLon": -120.03,
+      "maxLon": -119.73
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Stateline Transit Center",
+      "lat": 38.962,
+      "lon": -119.9399
+    },
+    {
+      "name": "South Y Transit Center",
+      "lat": 38.914,
+      "lon": -120.004
+    },
+    {
+      "name": "Kingsbury Transit Center",
+      "lat": 38.967,
+      "lon": -119.927
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Tahoe Transportation District and GMV Syncromatics",
+    "url": "https://www.tahoetransportation.org/",
+    "license": "Published by Tahoe Transportation District through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["50", "55", "22", "19X", "51", "28"],
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "Tahoe Transportation District GTFS",
+        "url": "https://tahoe.syncromatics.com/gtfs/",
+        "cacheFileName": "tahoe-transportation-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#285294",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://tahoe.syncromatics.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://tahoe.syncromatics.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://tahoe.syncromatics.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "rss",
+      "url": "https://tahoetransportation.org/feed/?post_type=alert",
+      "maxAgeMinutes": 20160,
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["50", "55", "22", "19X"],
+    "routeLineMap": {
+      "51": "50",
+      "6352": "50",
+      "5376": "50",
+      "5391": "55",
+      "5672": "22",
+      "5671": "19X"
+    },
+    "routeIdNormalization": {
+      "aliases": {
+        "6352": "51",
+        "5376": "50",
+        "5391": "55",
+        "5672": "22",
+        "5671": "19X",
+        "5853": "28"
+      }
+    },
+    "routeNames": {
+      "50": ["Route 50"],
+      "51": ["Route 51"],
+      "55": ["Route 55"],
+      "22": ["Route 22"],
+      "19X": ["Route 19X"],
+      "28": ["Route 28"]
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:is|are|was|were|be|been|service|routes?|buses|temporarily|currently) suspended\\b",
+            "\\b(?:will suspend|is suspending|has suspended|service suspension)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are |has been |have been )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating|operational|in service)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": ["\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
