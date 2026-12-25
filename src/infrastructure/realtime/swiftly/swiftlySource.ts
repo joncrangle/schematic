@@ -6,6 +6,7 @@ import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/ty
 import { idSuffixStripper } from "~/infrastructure/gtfs/feedIdentity";
 import { fetchDecodedFeeds, TransportFailure } from "../fetchDecodedFeeds";
 import { createFeedPollingFetch } from "../feedPolling";
+import { polledObservedAt } from "../polledResponse";
 
 export type SwiftlyFeed = Extract<RealtimeFeedConfig, { kind: "swiftly" }>;
 /** Every agency shares one rider key, so a request asks for as many stops as it can. */
@@ -81,6 +82,9 @@ const routesSchema = Schema.Struct({
 });
 const envelope = Schema.Struct({ success: Schema.Literal(true), data: Schema.Unknown });
 
+/** Decoded route directories, which cost more to read again than the predictions they serve. */
+const directories = new Map<string, { readonly observedAt: number; readonly value: unknown }>();
+
 /** Share authenticated wire polls across station and surface consumers. */
 async function poll<T>(
   feed: SwiftlyFeed,
@@ -88,7 +92,13 @@ async function poll<T>(
   schema: Schema.Codec<T, unknown, never, never>,
   options: Options,
   ttlMs = Math.max(10, feed.pollIntervalSeconds ?? 10) * 1000,
+  decoded?: Map<string, { readonly observedAt: number; readonly value: unknown }>,
 ): Promise<T> {
+  const pollingFetch = createFeedPollingFetch(
+    [{ ...feed, url, pollIntervalSeconds: ttlMs / 1000 }],
+    { fetch: options.fetch, devProxyOrigin: options.devProxyOrigin },
+  );
+  let observedAt: number | undefined;
   const result = await Effect.runPromise(
     fetchDecodedFeeds(
       [
@@ -98,20 +108,26 @@ async function poll<T>(
           format: "json",
           devProxyPrefix: feed.devProxyPrefix,
           decode: (bytes) =>
-            Effect.try(() =>
-              Schema.decodeUnknownSync(schema)(
+            Effect.try(() => {
+              const held = decoded?.get(url);
+              // The same answer from the publisher, so it decodes to the same value.
+              if (held && held.observedAt === observedAt) return held.value as T;
+              const value = Schema.decodeUnknownSync(schema)(
                 Schema.decodeUnknownSync(envelope)(JSON.parse(new TextDecoder().decode(bytes)))
                   .data,
-              ),
-            ),
+              );
+              if (observedAt !== undefined) decoded?.set(url, { observedAt, value });
+              return value;
+            }),
           mapError: (cause) => cause,
         },
       ],
       {
-        fetch: createFeedPollingFetch([{ ...feed, url, pollIntervalSeconds: ttlMs / 1000 }], {
-          fetch: options.fetch,
-          devProxyOrigin: options.devProxyOrigin,
-        }),
+        fetch: async (...request) => {
+          const response = await pollingFetch(...request);
+          observedAt = polledObservedAt(response);
+          return response;
+        },
         getSecret: options.getSecret,
         devProxyOrigin: options.devProxyOrigin,
         attempts: 1,
@@ -165,6 +181,7 @@ export async function fetchSwiftlyArrivals(
     routesSchema,
     options,
     3600_000,
+    directories,
   );
   const canonicalRoute = scheduledRouteId(feed);
   const routesByStop = new Map<string, Set<string>>();
