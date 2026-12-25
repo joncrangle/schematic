@@ -12310,6 +12310,23 @@
     ]
   },
   {
+    "id": "flixbus-us-uchra-starbucks",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Cookeville (Marathon)",
+        "feedStopIds": [
+          "60489795-3283-4552-814b-6578a4b3ba19"
+        ]
+      },
+      {
+        "agencyId": "uchra",
+        "stationName": "Starbucks",
+        "stationId": "starbucks"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-vail-transportationcenter",
     "endpoints": [
       {
