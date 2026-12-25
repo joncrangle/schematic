@@ -4224,6 +4224,18 @@
     },
     {
       "agency": "fat-2",
+      "now": "2026-12-22T12:00",
+      "title": "Holiday Service Reminder",
+      "description": "A friendly reminder that there will be no service on Dec. 25 and 26.\nWishing you and yours a joyful holiday season!",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": [
+        "notice UNKNOWN_EFFECT read",
+        "2026-12-25 closed everywhere NO_SERVICE",
+        "2026-12-26 closed everywhere NO_SERVICE"
+      ]
+    },
+    {
+      "agency": "fat-2",
       "now": "2027-03-05T12:00",
       "title": "Holiday Service",
       "description": "There will be no bus service on Christmas Day.",
