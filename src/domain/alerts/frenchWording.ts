@@ -19,7 +19,7 @@ const HOLIDAYS: Readonly<Record<string, readonly [month: number, date: number]>>
 /** A longer span is a season, not a list of closed days. */
 const MAX_SPAN = 14;
 
-const unaccented = (text: string) =>
+export const unaccented = (text: string) =>
   text
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
@@ -51,6 +51,7 @@ function compile() {
   const loss = `(?:${[
     String.raw`(?:il n'y (?:aura|a) )?(?:aucun|pas de) ${service}(?: ne sera (?:offert|assure|disponible))?`,
     String.raw`(?:il n'y (?:aura|a) )?(?:aucun|pas d'|pas de )(?: ?)(?:autobus|bus)(?: (?:ne circulera|ne sera en (?:service|circulation)|en (?:service|circulation)))?`,
+    String.raw`(?:il n'y (?:aura|a) )?(?:aucun|pas de) (?<metro>(?:service de )?metro)(?: ne sera (?:offert|assure|disponible))?`,
     String.raw`(?:le |les |notre |nos )?${service} (?:${willBe} )?${stopped}`,
     String.raw`(?:le |les |notre |nos )?${service} ne (?:sera|seront) pas (?:offert|assure|disponible|en fonction)s?`,
     String.raw`(?:les |nos )?(?:autobus|bus) ne (?:circuleront pas|seront pas en (?:service|circulation))`,
@@ -200,12 +201,14 @@ export function readFrenchClosure(
       for (const day of days) closed.add(day);
       const isBus = /\b(?:auto)?bus\b/u.test(sentence);
       const named = lost.all && (lost.all === "lignes" ? "lines" : "routes");
-      const isAll = named && lost.all !== "services";
+      // "No bus service" says the same as every bus route closed, and is read where a metro runs.
+      const isAll = named && lost.all !== "services" && !isBus;
+      const kind = lost.metro ? "subway " : isBus ? "bus " : "";
       return days
         .map((day) =>
           isAll
-            ? `All ${isBus ? "bus " : ""}${named} will be closed on ${inEnglish(day)}.`
-            : `No ${isBus ? "bus " : ""}service on ${inEnglish(day)}.`,
+            ? `All ${named} will be closed on ${inEnglish(day)}.`
+            : `No ${kind}service on ${inEnglish(day)}.`,
         )
         .join(" ");
     }
