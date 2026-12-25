@@ -2971,6 +2971,18 @@
         "stationId": "fred-meyer",
         "stationName": "Fred Meyer (Water & Capitol)"
       }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Fort Pierce (Love's)",
+        "feedStopIds": ["afa31db2-033d-4498-858c-c708a7b51c89"]
+      },
+      "right": {
+        "agencyId": "st-lucie-art",
+        "stationName": "Okeechobee & Peters",
+        "stationId": "okeechobee-peters"
+      }
     }
   ],
   "isolated": [

@@ -5277,6 +5277,14 @@
       },
       "tripBuckets": 1
     },
+    "st-lucie-art": {
+      "sourceHash": "3e6a594998a263078ad8c71c2e5cf21e23554cae4641dd34ac6a4718acdc6146",
+      "generation": "5a61c0707a1335ae95a04ce30fdaa2ca78d92d50c417fa40592c976b42e99085",
+      "scope": {
+        "hash": "faa94643665e6f7b437451692eddec65773e06c1cea6b21bd565c318f18cbaf6",
+        "bytes": 2835
+      }
+    },
     "stanford-marguerite": {
       "sourceHash": "a33c379e3dc3bd65502bbdddcb75148fe70a55872adaeb6c132d591b6b4facc5",
       "generation": "6b805a869520165a75d086a063946b7778c22bc9939b0ddf3b574d8457da7cfc",

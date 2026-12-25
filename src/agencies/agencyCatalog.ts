@@ -204,6 +204,8 @@ import browardCountyTransitManifestRaw from "./us/fl/broward-county-transit/mani
 import browardCountyTransitSchematicRaw from "./us/fl/broward-county-transit/schematic.json";
 import palmTranManifestRaw from "./us/fl/palm-tran/manifest.json";
 import palmTranSchematicRaw from "./us/fl/palm-tran/schematic.json";
+import stLucieArtManifestRaw from "./us/fl/st-lucie-art/manifest.json";
+import stLucieArtSchematicRaw from "./us/fl/st-lucie-art/schematic.json";
 import foothillTransitManifestRaw from "./us/ca/foothill-transit/manifest.json";
 import foothillTransitSchematicRaw from "./us/ca/foothill-transit/schematic.json";
 import victorValleyTransitManifestRaw from "./us/ca/victor-valley-transit/manifest.json";
@@ -1367,6 +1369,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(triRailManifestRaw, triRailSchematicRaw),
   lazyDefinition(browardCountyTransitManifestRaw, browardCountyTransitSchematicRaw),
   lazyDefinition(palmTranManifestRaw, palmTranSchematicRaw),
+  lazyDefinition(stLucieArtManifestRaw, stLucieArtSchematicRaw),
   lazyDefinition(rideGwinnettManifestRaw, rideGwinnettSchematicRaw),
   lazyDefinition(cobblincManifestRaw, cobblincSchematicRaw),
   lazyDefinition(metraColumbusManifestRaw, metraColumbusSchematicRaw),
