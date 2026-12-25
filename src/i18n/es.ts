@@ -420,6 +420,7 @@ export const es: Record<TranslationKey, TranslationEntry> = {
   "Line {{id}}": "Línea {{id}}",
   "Planned Work": "Trabajos planificados",
   Systemwide: "Todo el sistema",
+  "Certain routes": "Algunas rutas",
   "Certain trips": "Algunos viajes",
   "Starts {{time}}": "Comienza: {{time}}",
   "Planned Service Adjustment": "Cambio de servicio planificado",

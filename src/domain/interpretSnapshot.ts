@@ -17,6 +17,7 @@ import type {
   SchematicStationId,
   SchematicStationIndexEntry,
 } from "~/agencies/types";
+import { frenchPartialLoss, namedLineIds } from "~/domain/alerts/frenchPartialLoss";
 import { reconcilePublishedRestorations } from "~/domain/alerts/publishedRestorations";
 import {
   publishedImpactPeriod,
@@ -555,7 +556,7 @@ function withoutDenials(source: GenericAlert): GenericAlert {
 
 /** What an alert's rules, effect and wording state, apart from the platforms it selects. */
 function classifyStatement(
-  source: GenericAlert,
+  source: PreparedAlert,
   baselineRules: readonly AlertInterpretationRule[],
   rules: readonly AlertInterpretationRule[],
   structured: AlertClassification | undefined,
@@ -592,6 +593,9 @@ function classifyStatement(
   if (highPriorityBaselineRule && (!structured || !clearsAlert)) {
     return highPriorityBaselineRule.result;
   }
+  // "Pas de service sur la ligne 5" is no phrase of the rules, which can't tell what it is limited to.
+  if (source.isPartLost && !highPriorityBaselineRule)
+    return { kind: "suspension", severity: "severe" };
 
   if (structured) return structured;
 
@@ -957,6 +961,10 @@ type PreparedAlert = GenericAlert & {
   readonly untargetedCopies?: readonly GenericAlert[];
   /** Every record behind a merge, since the merged text drops what some of them state. */
   readonly sourceCopies?: readonly GenericAlert[];
+  /** Its French words lose service only on some lines or at some stops, whichever they are. */
+  readonly partialLoss?: "route" | "station";
+  /** Those lines or stops are the ones the notice is about, so its riders have no service. */
+  readonly isPartLost?: boolean;
 };
 
 type TextTest = (text: string | undefined, pattern: AlertStopClosurePattern) => boolean;
@@ -1086,7 +1094,7 @@ function alertScope(
   affectedLineIds: readonly string[] | undefined,
   isStation: StationNameTest,
 ): AlertScope {
-  if (alert.agencyWide) return "network";
+  if (alert.agencyWide && !alert.partialLoss) return "network";
   // Stops qualify a trip restriction; they never broaden it to station service.
   if (alert.tripScoped) return "trip";
   if (alert.stopScoped) return "station";
@@ -1102,12 +1110,12 @@ function alertScope(
 }
 
 function routeWideScope(
-  alert: GenericAlert,
+  alert: PreparedAlert,
   affectedLineIds: readonly string[] | undefined,
 ): AlertScope {
   if ((affectedLineIds?.length ?? 0) > 0) return "line";
   if ((alert.routeIds?.length ?? 0) > 0) return "route";
-  return "network";
+  return alert.partialLoss ?? "network";
 }
 
 /** Station names read from one "between A and B" clause. */
@@ -1266,6 +1274,58 @@ function withStatedPlaces(alert: PreparedAlert, options: InterpretSnapshotOption
   };
 }
 
+/** Limits a notice to the lines or stops its French words lose, which its feed may not name. */
+function withFrenchPartialLoss(
+  alert: PreparedAlert,
+  config: AlertInterpretationConfig,
+  options: InterpretSnapshotOptions,
+): PreparedAlert {
+  if (alert.tripScoped || alert.statedClosure) return alert;
+  const copies = alert.sourceTranslations ?? [];
+  const wording = wordingOf(alert);
+  const loss = frenchPartialLoss(
+    [
+      ...wording.map(({ title }) => title),
+      ...copies.flatMap(({ field, text }) => (field === "title" ? [text] : [])),
+    ].filter((title) => !isPlaceholderTitle(title, false)),
+    [
+      ...wording.flatMap(({ description }) => description ?? []),
+      ...copies.flatMap(({ field, text }) => (field === "description" ? [text] : [])),
+    ],
+  );
+  if (!loss || statesNetworkLoss(alert)) return alert;
+  const named = namedLineIds(loss.lines, {
+    lines: options.schematic?.lines,
+    routeNames: config.routeNames,
+    routeIds: new Set([
+      ...(options.stationIndex ?? []).flatMap(({ lines, departureRouteIds = [] }) => [
+        ...lines,
+        ...departureRouteIds,
+      ]),
+      ...(options.knownRouteIds ?? []),
+    ]),
+  });
+  const selected = [
+    ...(alert.routeIds ?? []),
+    ...(alert.lineId ? [alert.lineId] : []),
+    ...(alert.targets ?? []).flatMap(({ routeId }) => routeId ?? []),
+  ];
+  const isPlaced =
+    selected.length > 0 ||
+    alert.affectedStations?.length ||
+    alert.fromStationId ||
+    alert.toStationId ||
+    alert.targets?.length;
+  return {
+    ...alert,
+    partialLoss: loss.scope,
+    // A notice for one line may only mention that another has no service.
+    isPartLost:
+      selected.length === 0 || named.length === 0 || named.some((id) => selected.includes(id)),
+    ...(!isPlaced && named.length > 0 ? { routeIds: named } : {}),
+  };
+}
+
 function toAgencyAlert(
   alert: PreparedAlert,
   now: number,
@@ -1275,7 +1335,7 @@ function toAgencyAlert(
   keptOpen?: Set<string>,
 ): AgencyAlert {
   const config = interpretationConfig(options);
-  alert = withStatedPlaces(alert, options);
+  alert = withFrenchPartialLoss(withStatedPlaces(alert, options), config, options);
   // Agency interpretation at the Core seam: raw decoder route ids are
   // normalized through the manifest rule. Explicit feed values are retained
   // only when the agency has opted into line attribution below.

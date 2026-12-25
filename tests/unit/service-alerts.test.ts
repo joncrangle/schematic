@@ -89,7 +89,11 @@ describe("toServiceAlerts", () => {
       { affectedLineIds: ["2"], kind: "accessibility" },
       "Accessibility",
     ],
-    ["unattributed systemwide", { affectedLineIds: undefined, kind: "delay" }, "Systemwide"],
+    [
+      "unattributed systemwide",
+      { scope: "network", affectedLineIds: undefined, kind: "delay" },
+      "Systemwide",
+    ],
   ] as const)("%s alert renders line name %s", (_label, overrides, expectedLineName) => {
     const [formatted] = formatAlerts([makeAgencyAlert({ title: "Advisory", ...overrides })]);
     expect(formatted?.badges[0]?.name).toBe(expectedLineName);
@@ -141,7 +145,8 @@ describe("toUpcomingClosures", () => {
   });
 
   it.each([
-    ["has no endpoints", {}, "Transit Network"],
+    ["has no endpoints", { scope: "network" }, "Transit Network"],
+    ["names no known route", { scope: "route" }, "Certain routes"],
     ["names only trips on no known route", { scope: "trip" }, "Certain trips"],
   ] as const)("%s -> segment '%s'", (_label, overrides, expectedSegment) => {
     const [closure] = formatClosures([
