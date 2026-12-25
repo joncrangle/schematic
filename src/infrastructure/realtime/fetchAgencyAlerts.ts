@@ -31,6 +31,7 @@ import {
 import { omitRepublishedNotices } from "./republishedNotices";
 import { withSharedReading } from "~/domain/alerts/riderWording";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
+import { withStatedStarts } from "~/domain/alerts/postedDay";
 import { restatedInEnglish } from "~/domain/alerts/spanishWording";
 import { runModes, stoppedModes } from "~/domain/alerts/wholeServiceStop";
 import { isAlertSourceActive } from "./alertSourceActivity";
@@ -176,6 +177,7 @@ export function fetchAgencyAlerts(
             ? ctx
             : { ...ctx, anyRideStopBudget: anyRideStopBudgets[index] },
         ).pipe(
+          Effect.map((feed) => (source.type === "gtfs-rt" ? feed : withStatedStarts(feed))),
           Effect.map((feed) => ({
             status: "fulfilled" as const,
             value: markSourceCoverage(

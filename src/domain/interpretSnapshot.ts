@@ -41,8 +41,8 @@ import {
   listedOutageAlert,
   withListedOutages,
 } from "~/domain/alerts/listedOutages";
+import { readableNotice } from "~/domain/alerts/postedDay";
 import { riderWordingRestorer } from "~/domain/alerts/riderWording";
-import { restatedInEnglish } from "~/domain/alerts/spanishWording";
 import {
   runModes,
   statesWholeServiceStop,
@@ -2132,19 +2132,18 @@ export function interpretSnapshot(
   feed: DecodedFeed,
   options: InterpretSnapshotOptions,
 ): AgencySnapshot {
-  const { name, shortName } = options.manifest ?? {};
-  const names = [name, shortName].filter((own) => own !== undefined);
+  const isDeclared = interpretationConfig(options).datedSentencesTimezone !== undefined;
   const restated = new Set<GenericAlert>();
   const alerts = feed.alerts.map((alert) => {
-    const read = restatedInEnglish(alert, names);
-    if (read) restated.add(read);
-    return read ?? alert;
+    const { read, isRestated } = readableNotice(alert, options.manifest, isDeclared);
+    if (isRestated) restated.add(read);
+    return read;
   });
   // Copies that read alike fold into the first, which keeps the operator's English.
   const read =
     restated.size > 0
       ? { ...feed, alerts: [...alerts.filter((alert) => !restated.has(alert)), ...restated] }
-      : feed;
+      : { ...feed, alerts };
   const snapshot = interpretReading(read, options);
   const restored = riderWordingRestorer(alerts, restated, readableAlertTitle);
   if (!restored) return snapshot;

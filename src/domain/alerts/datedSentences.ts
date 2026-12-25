@@ -259,7 +259,7 @@ function readDay(groups: Groups, n: number, notice: Publication): number | undef
 export const PAGE_AGE = 30 * DAY;
 
 /** Decoders give a notice that states no start the time it was read. */
-const hasPublishedStart = ({ startsAt, updatedAt }: GenericAlert) => startsAt !== updatedAt;
+export const hasPublishedStart = ({ startsAt, updatedAt }: GenericAlert) => startsAt !== updatedAt;
 
 /** The local days, as UTC midnights, a notice came into force and was last updated. */
 export interface Publication {

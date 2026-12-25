@@ -3641,6 +3641,8 @@ export const GenericAlertSchema = Schema.Struct({
   partialSourceOnly: Schema.optional(Schema.Literal(true)),
   /** The publisher runs only `routeIds`, so wording never adds a route; Core owns it. */
   routesFixed: Schema.optional(Schema.Literal(true)),
+  /** Its start is when it was posted, though it equals the last change; Core owns it. */
+  startStated: Schema.optional(Schema.Literal(true)),
   /** IDs of the notices merged into this one, which are therefore still published; Core owns it. */
   mergedAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   /** Published IDs of the per-stop copies this notice's own stable ID stands for; Core owns it. */

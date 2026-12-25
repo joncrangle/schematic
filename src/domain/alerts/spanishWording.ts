@@ -1,5 +1,10 @@
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
-import { frenchClosureInEnglish, isPlainFrenchTitle } from "./frenchWording";
+import {
+  type FrenchDates,
+  isPlainFrenchTitle,
+  mayCloseInFrench,
+  readFrenchClosure,
+} from "./frenchWording";
 import { PLACEHOLDER_ALERT_TITLE } from "./placeholderTitle";
 import { isSpanish } from "./riderWording";
 
@@ -291,26 +296,45 @@ function inEnglish(
   );
 }
 
-/** A French notice that says only that every route closes, or undefined for any other. */
-function frenchClosure({ title, description }: GenericAlert) {
-  const closure = frenchClosureInEnglish(description || title);
-  if (!closure) return undefined;
-  if (!description) return { title: closure, description: undefined };
-  const heading = title === PLACEHOLDER_ALERT_TITLE ? undefined : frenchClosureInEnglish(title);
-  return heading || title === PLACEHOLDER_ALERT_TITLE || isPlainFrenchTitle(title)
-    ? { title: heading ?? "Holiday notice", description: closure }
-    : undefined;
+interface FrenchClosure {
+  readonly title: string;
+  readonly description: string | undefined;
+  readonly days: readonly number[];
+}
+
+/** A French notice that says plainly which days nothing runs, or undefined for any other. */
+export function frenchClosure(
+  { title, description }: Pick<GenericAlert, "title" | "description">,
+  names: readonly string[],
+  dates: FrenchDates,
+): FrenchClosure | undefined {
+  if (!mayCloseInFrench(`${title}\n${description ?? ""}`)) return undefined;
+  const isLabel =
+    title === PLACEHOLDER_ALERT_TITLE ||
+    isPlainFrenchTitle(names.reduce((rest, name) => rest.replaceAll(name, " "), title));
+  const none = { english: "", days: [] };
+  const heading = isLabel ? none : readFrenchClosure(title, dates);
+  const body = description ? readFrenchClosure(description, dates) : none;
+  if (!heading || !body) return undefined;
+  const days = [...new Set([...heading.days, ...body.days])];
+  if (days.length === 0) return undefined;
+  return {
+    title: heading.english || "Holiday notice",
+    description: description && (body.english || heading.english),
+    days,
+  };
 }
 
 /**
- * A notice worded only in Spanish, or a French one that closes every route, restated for the
- * readers. Undefined for any other.
+ * A notice worded only in Spanish, or a French one that says which days nothing runs, restated for
+ * the readers. Undefined for any other. Give the day it was posted only where the feed states it.
  */
 export function restatedInEnglish(
   alert: GenericAlert,
   names: readonly string[],
+  posted?: number,
 ): GenericAlert | undefined {
-  const french = frenchClosure(alert);
+  const french = frenchClosure(alert, names, { near: alert.startsAt || alert.updatedAt, posted });
   const description = french ? french.description : inEnglish(alert.description, names);
   // A short title, such as "Aviso", is known as Spanish by its description.
   const title = french
