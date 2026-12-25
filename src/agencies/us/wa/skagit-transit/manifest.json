@@ -1,0 +1,190 @@
+{
+  "id": "skagit-transit",
+  "name": "Skagit Transit",
+  "shortName": "Skagit Transit",
+  "serviceArea": "Skagit County",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 48.38,
+      "maxLat": 48.56,
+      "minLon": -122.4,
+      "maxLon": -122.26
+    },
+    {
+      "minLat": 48.45,
+      "maxLat": 48.55,
+      "minLon": -122.3,
+      "maxLon": -122.18
+    },
+    {
+      "minLat": 48.37,
+      "maxLat": 48.53,
+      "minLon": -122.7,
+      "maxLon": -122.4
+    },
+    {
+      "minLat": 48.49,
+      "maxLat": 48.56,
+      "minLon": -122.19,
+      "maxLon": -121.72
+    },
+    {
+      "minLat": 48.7495,
+      "maxLat": 48.752,
+      "minLon": -122.4765,
+      "maxLon": -122.4735
+    },
+    {
+      "minLat": 47.9725,
+      "maxLat": 47.9745,
+      "minLon": -122.198,
+      "maxLon": -122.196
+    },
+    {
+      "minLat": 48.61,
+      "maxLat": 48.63,
+      "minLon": -122.36,
+      "maxLon": -122.345
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Skagit Station",
+      "lat": 48.418,
+      "lon": -122.334
+    },
+    {
+      "name": "Chuckanut Park & Ride",
+      "lat": 48.4824,
+      "lon": -122.3368
+    },
+    {
+      "name": "March's Point",
+      "lat": 48.4631,
+      "lon": -122.5679
+    }
+  ],
+  "popularSurfaceRoutes": ["208", "205", "204", "202", "206", "40X", "615", "90X"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Skagit Transit",
+    "url": "https://www.skagittransit.org/",
+    "license": "Data provided by Skagit Transit. No explicit data licence was found; attribution is provided on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Skagit Transit GTFS",
+        "url": "https://strweb.skagittransit.org/GTFS/google_transit.zip",
+        "cacheFileName": "skagit-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00558C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://strweb.skagittransit.org/GTFS/GTFS_VehiclePositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://strweb.skagittransit.org/GTFS/GTFS_TripUpdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://strweb.skagittransit.org/GTFS/GTFS_ServiceAlerts.pb",
+      "format": "protobuf",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["40X", "70X", "80X", "90X", "208", "409", "513", "615"],
+    "rules": [
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": [
+            "detour",
+            "detoured",
+            "reroute",
+            "rerouted",
+            "relocated",
+            "stop abandonment",
+            "stop closure",
+            "stop closed",
+            "unable to service"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 45,
+        "match": {
+          "textIncludes": [
+            "delay",
+            "delays",
+            "delayed",
+            "end service early",
+            "cancelled",
+            "canceled"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day - Closed No Bus Service",
+        "url": "https://www.skagittransit.org/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year's Day - Closed No Bus Service",
+        "url": "https://www.skagittransit.org/"
+      }
+    ]
+  }
+}
