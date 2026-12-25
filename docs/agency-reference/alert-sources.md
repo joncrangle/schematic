@@ -1917,6 +1917,13 @@ These run after decoding, for direct and daemon sources alike:
   are suspended Christmas Day" close each listed day. An exception, a time or a
   range leaves the sentence unread.
 
+  So do "FT will suspend fixed-route bus and FT Lift paratransit service on Thursday, November 26,
+  2026", "We are suspending service on" and "Service will be suspended on", with or without a press
+  release's place, a holiday as the reason or the day put first. Paratransit alone, a route, stop or
+  time of day, "may suspend", "from" and "until further notice" leave the notice's rating alone. When
+  such days are the notice's only loss, it is severe on them alone, even where a manifest rule rates
+  "suspend" severe and however long the page keeps it.
+
   A day may head its own suspension, as in "Monday, January 18th - FT service will
   be suspended in honor of Martin Luther King Jr.'s birthday". The weekday must
   match the date, and only a holiday may follow as the reason. A title naming
@@ -1940,7 +1947,8 @@ These run after decoding, for direct and daemon sources alike:
   The first closed day keeps the notice's title, so a push already sent that day isn't repeated.
   A notice under another operator's name closes nothing. A date that `titleDateTimezone` or
   `noServiceDateTimezone` reads comes first, and a `closedDaysRead` rule replaces the default
-  rating. With `datedSentencesTimezone` set, any matching manifest rule does.
+  rating. With `datedSentencesTimezone` set, any matching manifest rule does, except for a
+  suspension on stated days.
 
   Every agency also gets a guard on its network-wide, line, route and trip notices, whether or not
   their closed days were read. Stop and segment closures never get it. One that would rate severe
