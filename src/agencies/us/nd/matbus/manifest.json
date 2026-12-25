@@ -1,0 +1,192 @@
+{
+  "id": "matbus",
+  "name": "MATBUS",
+  "shortName": "MATBUS",
+  "serviceArea": "Fargo, North Dakota, and Moorhead, Minnesota",
+  "brandColor": "#005587",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nd"
+  },
+  "bounds": [
+    {
+      "minLat": 46.795,
+      "maxLat": 46.925,
+      "minLon": -96.925,
+      "maxLon": -96.68
+    }
+  ],
+  "focus": {
+    "lat": 46.878969,
+    "lon": -96.784807
+  },
+  "cityPresets": [
+    {
+      "name": "Ground Transportation Center",
+      "lat": 46.878969,
+      "lon": -96.784807
+    },
+    {
+      "name": "West Acres",
+      "lat": 46.858567,
+      "lon": -96.844942
+    },
+    {
+      "name": "Marriott Shelter, Moorhead",
+      "lat": 46.848226,
+      "lon": -96.762891
+    }
+  ],
+  "popularSurfaceRoutes": ["15", "14", "4", "1", "2", "11", "13"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "MATBUS (Cities of Fargo and Moorhead); data via Syncromatics",
+    "url": "https://matbus.com/",
+    "license": "Published by MATBUS as GTFS and GTFS Realtime. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "MATBUS GTFS",
+        "url": "https://ridematbus.com/gtfs",
+        "cacheFileName": "matbus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#005587",
+    "defaultTextColor": "#FFFFFF",
+    "routeIdField": "short_name"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ridematbus.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "routeIdSource": "trip",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://ridematbus.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "routeIdSource": "trip",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://ridematbus.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "9",
+      "11",
+      "13",
+      "14",
+      "15",
+      "17",
+      "18",
+      "20",
+      "24",
+      "31",
+      "33",
+      "34"
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day - No Bus Service. There will be no MATBUS or MAT Paratransit services on Friday, December 25.",
+        "url": "https://matbus.com/news-events/calendar/post-detail?id=69c14aa51646477983a042b6"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "MATBUS does not run on New Year’s Day, Memorial Day, 4th of July, Labor Day, Thanksgiving Day and Christmas Day.",
+        "url": "https://matbus.com/riding-matbus/frequently-asked-questions"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:suspend(?:s|ed|ing)?|suspensions?)\\b",
+            "\\bno (?:bus |fixed[- ]route |transit )?service\\b",
+            "\\b(?:routes?|service|buses|trips?)(?: \\S+)? (?:is |are |has been |have been |will be )?cancell?ed\\b",
+            "\\b(?:will not|won['’]t|not) (?:be )?(?:run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:detour(?:s|ed)?|re-?rout(?:e|es|ed|ing))\\b",
+            "\\bstops?\\b[^.]{0,80}\\b(?:closed|moved|relocated|not be (?:served|serviced))\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
