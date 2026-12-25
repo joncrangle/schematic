@@ -2299,6 +2299,17 @@
       },
       "tripBuckets": 1
     },
+    "jax-mass-transit": {
+      "sourceHash": "90db72bd71e8be14292ffd4b610b9bf37a213aa3de8920ffa76c428aa4db8b59",
+      "generation": "a2e41e0185e33354ba1577b00c8c7e1d417b0037d40accd2021f1c4c3e6f63cd",
+      "trips": {
+        "0": {
+          "hash": "bd52afd39b067aceaf090159d5f9809154d99b9b06aac122fe52f2805715203f",
+          "bytes": 1066
+        }
+      },
+      "tripBuckets": 1
+    },
     "jta": {
       "sourceHash": "535707e3c99b0be44423821312cf8ff5190cc02be2a535af109a774cf4924624",
       "generation": "4e8b0354b31bc5f9fdcdf78e59ae0e785dbcc3a4d723abd1b9dd9681878292af",

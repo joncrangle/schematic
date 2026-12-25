@@ -1764,23 +1764,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-carbondale",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Carbondale",
-        "stationId": "carbondale"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Carbondale Intermodal Station",
-        "feedStopIds": [
-          "f64480af-97fa-4270-a02b-bfd25f1a6b8c"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-carpinteriaamtrak",
     "endpoints": [
       {
@@ -2526,6 +2509,38 @@
         ]
       }
     ]
+  },
+  {
+    "id": "amtrak-flixbus-us-jax-mass-transit-carbondale",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Carbondale",
+        "stationId": "carbondale"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Carbondale Intermodal Station",
+        "feedStopIds": [
+          "f64480af-97fa-4270-a02b-bfd25f1a6b8c"
+        ]
+      },
+      {
+        "agencyId": "jax-mass-transit",
+        "stationName": "SIMMS",
+        "stationId": "simms"
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": -49.65,
+        "dy": 0
+      },
+      "jax-mass-transit": {
+        "dx": -63.2,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-jtran-jacksonms",
