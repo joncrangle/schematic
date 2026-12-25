@@ -1131,6 +1131,8 @@ import theWaveMobileManifestRaw from "./us/al/the-wave-mobile/manifest.json";
 import theWaveMobileSchematicRaw from "./us/al/the-wave-mobile/schematic.json";
 import franklinTransitManifestRaw from "./us/tn/franklin-transit/manifest.json";
 import franklinTransitSchematicRaw from "./us/tn/franklin-transit/schematic.json";
+import ocalaSuntranManifestRaw from "./us/fl/ocala-suntran/manifest.json";
+import ocalaSuntranSchematicRaw from "./us/fl/ocala-suntran/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1730,4 +1732,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(riversideTransitManifestRaw, riversideTransitSchematicRaw),
   lazyDefinition(dartFirstStateManifestRaw, dartFirstStateSchematicRaw),
   lazyDefinition(franklinTransitManifestRaw, franklinTransitSchematicRaw),
+  lazyDefinition(ocalaSuntranManifestRaw, ocalaSuntranSchematicRaw),
 ];

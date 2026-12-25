@@ -1,0 +1,107 @@
+{
+  "id": "ocala-suntran",
+  "name": "Ocala SunTran",
+  "shortName": "SunTran",
+  "serviceArea": "Ocala and Marion County, Florida",
+  "brandColor": "#0B5C9E",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 29.07,
+      "maxLat": 29.235,
+      "minLon": -82.23,
+      "maxLon": -81.975
+    }
+  ],
+  "focus": {
+    "lat": 29.1926,
+    "lon": -82.1353
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transfer Station",
+      "lat": 29.1926,
+      "lon": -82.1353
+    },
+    {
+      "name": "Walmart Silver Springs",
+      "lat": 29.2099,
+      "lon": -82.0636
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "6", "7", "8"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Ocala SunTran",
+    "url": "https://www.ocalafl.gov/government/city-departments-i-z/suntran",
+    "license": "No data licence or reuse terms naming the feeds were found on the City of Ocala pages. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "SunTran GTFS",
+        "url": "https://realtimesuntran.availtec.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "ocala-suntran-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0B5C9E",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://realtimesuntran.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://realtimesuntran.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://realtimesuntran.availtec.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7", "8"],
+    "routeLineMap": {
+      "9": "8"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "match": {
+          "textPatterns": [
+            "\\b(detour\\w*|delay\\w*|cancell?(ed|ation)\\w*|suspend\\w*|reduced|closed|closure|no service|not (be )?serv\\w+|unable to service|will not (run|operate)|snow|weather)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
