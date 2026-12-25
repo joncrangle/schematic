@@ -1440,6 +1440,7 @@ function compileSuspension() {
   const day = String.raw`${HOLIDAY}(?: \(${date}\)|,? ${date})`;
   const item = String.raw`(?:${day}|${date}|${HOLIDAY})`;
   const days = String.raw`${item}(?:(?:,? (?:and|&) |, )(?:on )?${item}){0,5}`;
+  const numeric = String.raw`\d{1,2}/\d{1,2}(?:/(?:\d{4}|\d{2}))?`;
   const holidays = String.raw`(?:the )?(?:${HOLIDAY}|new year|holidays?)(?:,? (?:and|&) (?:${HOLIDAY}|new year))?(?: holidays?)?`;
   const observance = String.raw`in (?:observance|recognition|celebration|honou?r) of ${holidays}`;
   // A press release starts with its place, as in "LAREDO, Texas, \u2014 ".
@@ -1489,7 +1490,7 @@ function compileSuspension() {
     /** A closure that names nobody, as in "Closed December 25" or "CLOSED: December 25". */
     bareClosure: new GatedPattern(
       /^closed\b/iu,
-      String.raw`^closed(?::| on)? (?<days>${days})$`,
+      String.raw`^closed(?::| on)? (?<days>${days}|${numeric}(?:(?:,? (?:and|&) |, )${numeric}){0,5})$`,
       "iu",
     ),
     /** Anything beside the network that a closure without a subject could be about. */

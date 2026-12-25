@@ -398,6 +398,13 @@
       "jurisdiction": {
         "country": "ca"
       }
+    },
+    "bracketed": {
+      "name": "St. Fictional Buses and Metro (SFBM)",
+      "modes": ["bus"],
+      "jurisdiction": {
+        "country": "us"
+      }
     }
   },
   "notices": [
@@ -415,7 +422,7 @@
       "starts": "2026-12-22T12:00",
       "ends": "2027-01-04T00:00",
       "title": "No service on Christmas/New Year's.",
-      "reads": ["2026-12-25", "2027-01-01"]
+      "reads": ["2026-12-25 closed everywhere", "2027-01-01 closed everywhere"]
     },
     {
       "agency": "fat",
@@ -514,7 +521,10 @@
       "title": "Fictional Transit will operate weekend service Thu Dec 24 for Christmas Eve. There will be no service Fri Dec 25 for Christmas Day. Service resumes Sat Dec 26.",
       "effect": "UNKNOWN_EFFECT",
       "agencyWide": true,
-      "reads": ["2026-12-24 everywhere REDUCED_SERVICE", "2026-12-25 everywhere UNKNOWN_EFFECT"]
+      "reads": [
+        "2026-12-24 everywhere REDUCED_SERVICE",
+        "2026-12-25 closed everywhere UNKNOWN_EFFECT"
+      ]
     },
     {
       "agency": "unnamed",
@@ -552,7 +562,7 @@
       "description": "In observance of Christmas Day, there will be no bus service. All Fictional Transit customer service centers and administrative offices will be closed.",
       "effect": "UNKNOWN_EFFECT",
       "agencyWide": true,
-      "reads": ["2026-12-25 everywhere UNKNOWN_EFFECT"]
+      "reads": ["2026-12-25 closed everywhere UNKNOWN_EFFECT"]
     },
     {
       "agency": "unnamed",
@@ -667,7 +677,10 @@
       "description": "On New Year's Eve, Thursday, December 31, 2026, Fictional County Transit will operate a Saturday schedule. There will be no service on New Year's Day, Friday, January 1, 2027.",
       "effect": "REDUCED_SERVICE",
       "agencyWide": true,
-      "reads": ["2026-12-31 everywhere REDUCED_SERVICE", "2027-01-01 everywhere REDUCED_SERVICE"]
+      "reads": [
+        "2026-12-31 everywhere REDUCED_SERVICE",
+        "2027-01-01 closed everywhere REDUCED_SERVICE"
+      ]
     },
     {
       "agency": "unnamed",
@@ -688,7 +701,7 @@
       "description": "ALL ROUTES WILL NOT BE RUNNING ON NEW YEARS DAY FRIDAY 1/1/2027 555.010.5550.",
       "effect": "UNKNOWN_EFFECT",
       "agencyWide": true,
-      "reads": ["2027-01-01 everywhere UNKNOWN_EFFECT"]
+      "reads": ["2027-01-01 closed everywhere UNKNOWN_EFFECT"]
     },
     {
       "agency": "unnamed",
@@ -747,7 +760,7 @@
       "description": "In observance of Christmas Day, there will be no bus service. All Fictional Transit customer service centers and administrative offices will be closed.",
       "effect": "UNKNOWN_EFFECT",
       "agencyWide": true,
-      "reads": ["notice everywhere UNKNOWN_EFFECT"]
+      "reads": ["2025-12-25 closed everywhere UNKNOWN_EFFECT"]
     },
     {
       "agency": "unnamed",
@@ -757,7 +770,10 @@
       "description": "There will be no bus service on Christmas Day (Friday, December 25th) and New Years Day ( Friday, January 1st).\nNo habrá servicio de autobús el día de Navidad (25 de diciembre) ni el día de Año Nuevo (1 de enero).\nThere will be no bus service on Christmas Day (Friday, December 25th) and New Years Day ( Friday, January 1st). No habrá servicio de autobús el día de Navidad (25 de diciembre) ni el día de Año Nuevo (1 de enero).",
       "effect": "UNKNOWN_EFFECT",
       "agencyWide": true,
-      "reads": ["2026-12-25 everywhere UNKNOWN_EFFECT", "2027-01-01 everywhere UNKNOWN_EFFECT"]
+      "reads": [
+        "2026-12-25 closed everywhere UNKNOWN_EFFECT",
+        "2027-01-01 closed everywhere UNKNOWN_EFFECT"
+      ]
     },
     {
       "agency": "fictional-trolley",
@@ -2365,7 +2381,7 @@
       "title": "Holiday Service Update",
       "description": "Routes Affected: 1 2 4\nFictional announces schedule changes for the 2026 Holiday season.\nRiders should note that service on Thursday, December 24th (Christmas Eve) will end earlier than originally scheduled.\nThe full service schedule is as follows:\nRoute 1 will operate until about 8:15pm, with the last trip leaving Main Street at 7:13pm.\nRoute 2 will operate as scheduled.\nThe Harbor Line will end at 7:45pm.\nAll Fictional offices will be closed on Christmas Day (December 25th).\nThere will be no service on Christmas Day.",
       "agencyWide": true,
-      "reads": ["notice everywhere"]
+      "reads": ["notice everywhere read", "2026-12-25 closed everywhere NO_SERVICE"]
     },
     {
       "agency": "fictional-2",
@@ -3146,7 +3162,7 @@
       "effect": "UNKNOWN_EFFECT",
       "stopScoped": false,
       "description": "Our offices will be closed on Christmas Day. There will be no bus service.",
-      "reads": ["notice UNKNOWN_EFFECT"]
+      "reads": ["notice UNKNOWN_EFFECT read", "2026-12-25 closed everywhere NO_SERVICE"]
     },
     {
       "agency": "fat",
@@ -4073,6 +4089,154 @@
       "description": "Closed December 25.",
       "routeIds": ["101"],
       "reads": ["notice routes 101"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "title": "Holiday Service",
+      "description": "We will be closed December 25, 2026. Our offices will be closed.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "title": "Holiday Service",
+      "description": "We will be closed December 25, 2026. Our lobby will also be closed.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "title": "Holiday Service",
+      "description": "We will be closed December 25, 2026. Customer service is closed.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "title": "Holiday Service",
+      "description": "We will be closed December 25, 2026. The lobby and customer service will be closed on December 25.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "title": "Holiday Service",
+      "description": "Our lobby will be closed on December 25, 2026.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "title": "Holiday Service",
+      "description": "We will be closed December 25, 2026. Elm Station lobby will be closed.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-20T12:00",
+      "title": "Holiday Service",
+      "description": "Closed 12/25/2026.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-20T12:00",
+      "title": "Holiday Service",
+      "description": "Closed 12/25.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-20T12:00",
+      "title": "Holiday Service",
+      "description": "Closed 12/25, 1/1.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": [
+        "notice UNKNOWN_EFFECT read",
+        "2026-12-25 closed everywhere NO_SERVICE",
+        "2027-01-01 closed everywhere NO_SERVICE"
+      ]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-20T12:00",
+      "title": "Holiday Service",
+      "description": "Closed 1/2.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT"]
+    },
+    {
+      "agency": "bracketed",
+      "now": "2026-12-20T12:00",
+      "title": "Holiday Service",
+      "description": "Closed 1/2.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT read", "2027-01-02 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-20T12:00",
+      "title": "Holiday Service",
+      "description": "Route 5 closed 12/25.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT"]
+    },
+    {
+      "agency": "fat-ca",
+      "now": "2026-12-20T12:00",
+      "title": "Holiday Service",
+      "description": "Closed 1/2.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT"]
+    },
+    {
+      "agency": "fat-ca",
+      "now": "2026-12-20T12:00",
+      "title": "Holiday Service",
+      "description": "Closed 1/2/2027.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT"]
+    },
+    {
+      "agency": "fat-ca",
+      "now": "2026-12-20T12:00",
+      "title": "Holiday Service",
+      "description": "Closed 25/12/2026.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "bracketed",
+      "now": "2026-12-10T12:00",
+      "title": "Holiday Service",
+      "description": "St. Fictional Buses and Metro (SFBM) will not operate on December 25, 2026.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2027-03-05T12:00",
+      "title": "Holiday Service",
+      "description": "There will be no bus service on Christmas Day.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT read"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2027-03-05T12:00",
+      "title": "Holiday Service",
+      "description": "We are closed on December 25. Buses leave hourly on Fridays and Friday evenings.",
+      "effect": "UNKNOWN_EFFECT",
+      "reads": ["notice UNKNOWN_EFFECT"]
     }
   ]
 }

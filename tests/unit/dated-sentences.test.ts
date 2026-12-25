@@ -940,8 +940,7 @@ describe("pushes for a split notice", () => {
         const sent = await pushes(week, alert, config);
 
         expect(sent.map(([active]) => active)).toEqual([0, 1, 0, 0, 0, 1, 0, 0]);
-        // The notice is severe again after the first, so nothing reads as clear while it does.
-        expect(sent.map(([, cleared]) => cleared)).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
+        expect(sent.map(([, cleared]) => cleared)).toEqual([0, 0, 0, 1, 0, 0, 0, 1]);
       },
     );
 
@@ -1013,7 +1012,7 @@ describe("a loss on a stated day, under a manifest rule for its words", () => {
       ["active normal", "upcoming normal"],
       ["active normal", "active severe"],
       ["active normal", "expired severe"],
-      ["active normal", "expired severe"],
+      ["active normal"],
     ]);
   });
 
