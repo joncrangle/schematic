@@ -23,9 +23,9 @@ const copies = ({ fr, en }: Words) => ({
   ],
 });
 
-async function read(text: Words, title: Words = { fr: "Avis" }, selector?: object) {
+async function read(text: Words, title: Words = { fr: "Avis" }, selector?: object, now = NOW) {
   const body = JSON.stringify({
-    header: { gtfs_realtime_version: "2.0", timestamp: NOW / 1000 },
+    header: { gtfs_realtime_version: "2.0", timestamp: now / 1000 },
     entity: [
       {
         id: "a",
@@ -48,7 +48,7 @@ async function read(text: Words, title: Words = { fr: "Avis" }, selector?: objec
       agencyId: "fictional",
       sources: [{ type: "gtfs-rt", url: "https://example.test/alerts", format: "json" }],
       fetch: (async () => new Response(body)) as unknown as typeof fetch,
-      now: () => NOW,
+      now: () => now,
       timeZone: manifest.timezone,
       manifest,
       schematic,
@@ -67,6 +67,7 @@ describe("a French notice that loses part of the network", () => {
   it.each([
     ["Aucun service sur la ligne 5", ["5"]],
     ["Pas de service sur la ligne 5.", ["5"]],
+    ["Le service ne sera pas assuré sur la ligne 5.", ["5"]],
     ["Il n’y a aucun service d’autobus aujourd’hui sur le circuit 5.", ["5"]],
     ["Aucun service sur les lignes 1 et 5.", ["1", "5"]],
     ["Aucun service sur la ligne verte en raison d’un incident.", ["1"]],
@@ -105,6 +106,23 @@ describe("a French notice that loses part of the network", () => {
       agencyWide: [["severe", "route", "5"]],
       bilingual: [["severe", "route", "5"]],
     });
+  });
+
+  it.each([
+    "Le service ne sera pas assuré sur la ligne 5 les 25 et 26 décembre.",
+    "Rappel : aucun service sur la ligne 5 le 25 décembre, ni le 26 décembre.",
+  ])("reaches its lines on the days it names alone: %s", async (text) => {
+    const on = async (day: string) => {
+      const time = Date.parse(`2026-12-${day}T17:00:00Z`);
+      const alerts = await read({ fr: text }, undefined, undefined, time);
+      return alerts.map(({ lifecycle, severity, scope }) => [lifecycle, severity, scope].join(" "));
+    };
+    expect(await Promise.all(["22", "25", "26", "28"].map(on))).toEqual([
+      ["upcoming normal route"],
+      ["active severe route"],
+      ["active severe route"],
+      ["expired severe route"],
+    ]);
   });
 
   it("is not shown as systemwide where its line is unknown", async () => {

@@ -50,7 +50,7 @@ async function alertsOn(
   post: Post,
   modes: AgencyManifest["modes"] = ["bus"],
 ) {
-  const now = Date.parse(`${day}T17:00:00Z`);
+  const now = Date.parse(day.includes("T") ? day : `${day}T17:00:00Z`);
   const { source, body } = post(notice, now);
   const manifest = {
     name: "Elm Transit",
@@ -112,8 +112,35 @@ describe("a French notice of days without service", () => {
       ["12-25"],
     ],
     ["Les autobus ne circuleront pas le 25 décembre. Nos bureaux seront fermés.", ["12-25"]],
+    [
+      "Nous tenons à vous rappeler que le service ne sera pas assuré les 25 et 26 décembre. Nous vous souhaitons, à vous et à vos proches, une joyeuse période des Fêtes!",
+      ["12-25", "12-26"],
+    ],
+    ["Veuillez noter que le service ne sera pas assuré le jour de Noël.", ["12-25"]],
+    ["Le service ne sera assuré ni le 25 décembre ni au jour de l’An.", ["12-25", "01-01"]],
+    ["Il n’y aura pas de service le 25 décembre et le 1er janvier.", ["12-25", "01-01"]],
+    [
+      "Il n’y aura pas de service le 25 décembre 2026. Aucun service sur les circuits 10 et 24 le 24 décembre.",
+      ["12-25"],
+    ],
+    // Its weekday is last year's, and only the date says which day ends early.
+    [
+      "Il n’y aura pas de service les 25 et 26 décembre 2026, ni le 1er janvier 2027. Fermeture hâtive le mercredi 24 décembre. Consultez l'horaire des fermetures hâtives. Parce que la rue Main sera fermée, les autobus en service au 1111, rue Main seront redirigés vers le boulevard St. George après 5 h.",
+      ["12-25", "12-26", "01-01"],
+    ],
   ])("is severe on those days alone: %s", async (text, expected) => {
     expect(await severeDays(HOLIDAYS, french(text), gtfs(POSTED))).toEqual(expected);
+  });
+
+  it("closes a day once the evening service of the day before is over", async () => {
+    const notice = french(
+      "Il n’y aura pas de service le 1er janvier 2027. Service habituel le 31 décembre jusqu’à 17 h 30. Service spécial de la veille du Nouvel An de 17 h 30 à 2 h du matin sur les circuits 10-Nord et 24-Sud.",
+      "Horaire des Fêtes 🎄",
+    );
+    expect(await severeDays(["2027-01-01"], notice, gtfs(POSTED))).toEqual(["01-01"]);
+    expect(
+      await severeDays(["2027-01-01T06:00Z", "2027-01-01T08:00Z"], notice, gtfs(POSTED)),
+    ).toEqual(["01-01T08:00Z"]);
   });
 
   it("reads the same beside the operator's English", async () => {
@@ -133,6 +160,12 @@ describe("a French notice of days without service", () => {
     ["Pas de service de transport adapté le 25 décembre."],
     ["Pas de service le mardi 25 décembre."],
     ["Pas de service le 25 décembre.", "Ligne 5"],
+    ["Le service ne sera pas assuré sur la ligne 5 le 25 décembre."],
+    ["Il n’y aura pas de service le 25 décembre, sauf sur le circuit 5."],
+    ["Le service de réservation ne sera pas assuré le 25 décembre."],
+    [
+      "Il n’y aura pas de service le 25 décembre. Les autobus seront redirigés mais circuleront à Noël.",
+    ],
   ])("closes nothing for less than everything: %s %s", async (text, title?: string) => {
     expect(await severeDays(HOLIDAYS, french(text, title), gtfs(POSTED))).toEqual([]);
   });

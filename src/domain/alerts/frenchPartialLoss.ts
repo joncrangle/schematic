@@ -19,7 +19,7 @@ const AFTER = String.raw`(?![\p{L}\d])`;
 function compile() {
   const service = "(?:service|autobus|bus|metro|train)s?";
   const stopped = "(?:interrompu|suspendu|annule)e?s?";
-  const loss = String.raw`(?<![\p{L}'])(?:(?:aucun|pas de|pas d') ?${service}|services? (?:(?:est|sont|sera|seront) )?(?:temporairement )?${stopped}|(?:interruption|suspension) (?:de |du )?service)${AFTER}`;
+  const loss = String.raw`(?<![\p{L}'])(?:(?:aucun|pas de|pas d') ?${service}|services? (?:(?:est|sont|sera|seront) )?(?:temporairement )?${stopped}|services? (?:ne (?:sera|seront|sont)|n'est) pas (?:offert|assure|disponible)s?|(?:interruption|suspension) (?:de |du )?service)${AFTER}`;
   // What may stand between the loss and its place. Anything else leaves the place in doubt.
   const between = String.raw`(?:,? (?:d'autobus|de (?:bus|metro|train)|de transport(?: en commun| collectif)?|regulier|(?:ne sera|n'est) (?:offert|assure|disponible)|aujourd'hui|demain|ce (?:matin|soir)|cette nuit|en soiree|actuellement|presentement|temporairement|jusqu'a nouvel ordre|(?:lun|mar|mercre|jeu|vendre|same)di|dimanche|janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre|noel|\d{1,4}|1er|\d{1,2} ?h(?: ?\d\d)?|le|les|du|au|de|a|des|et))*?`;
   const list = String.raw`${NUMBER}(?:(?: ?, ?| ?/ ?| ?& ?| et | ou |, et )${NUMBER})*`;
@@ -63,7 +63,9 @@ export function frenchPartialLoss(
   titles: readonly string[],
   texts: readonly string[],
 ): FrenchPartialLoss | undefined {
-  if (![...titles, ...texts].some((text) => /aucun|pas d|interr|suspen/iu.test(text)))
+  if (
+    ![...titles, ...texts].some((text) => /aucun|pas (?:d|offert|assur)|interr|suspen/iu.test(text))
+  )
     return undefined;
   const { loss, placed, headed, bare, wider, runs, english, englishPlaced, englishHeaded } =
     (compiled ??= compile());
