@@ -1326,7 +1326,7 @@ function accountQueries(binding: D1DatabaseBinding, beforeQuery: () => void): D1
  */
 export function makeD1SubscriptionRepositoryService(
   binding: D1DatabaseBinding,
-  opts: { fallbackTimezone: string; readonly queryBudget?: InvocationBudget },
+  opts: { fallbackTimezone: string | (() => string); readonly queryBudget?: InvocationBudget },
 ): SubscriptionRepositoryService {
   return makeSqlSubscriptionRepositoryService(binding, {
     fallbackTimezone: opts.fallbackTimezone,
@@ -1338,7 +1338,7 @@ export function makeD1SubscriptionRepositoryService(
 function makeSqlSubscriptionRepositoryService(
   binding: D1DatabaseBinding,
   opts: {
-    fallbackTimezone: string;
+    fallbackTimezone: string | (() => string);
     readonly beforeQuery?: () => void;
     readonly mutationBudget?: InvocationBudget;
   },
@@ -1346,7 +1346,9 @@ function makeSqlSubscriptionRepositoryService(
   const db = opts.beforeQuery ? accountQueries(binding, opts.beforeQuery) : binding;
   const ensureSchema = () => ensureSubscriptionSchema(binding, db);
 
-  const fallbackTimezone = opts.fallbackTimezone;
+  const { fallbackTimezone } = opts;
+  const blankTimezone = () =>
+    typeof fallbackTimezone === "string" ? fallbackTimezone : fallbackTimezone();
   const mutationBudget = opts.mutationBudget;
 
   const deliveryWriteReservation = (
@@ -1635,7 +1637,7 @@ function makeSqlSubscriptionRepositoryService(
                   [],
                   "commute_schedules",
                 ),
-                timezone: row.timezone || fallbackTimezone,
+                timezone: row.timezone || blankTimezone(),
                 locale: normalizeLocale(row.locale),
                 createdAt: row.created_at,
                 updatedAt: row.updated_at,
@@ -2729,9 +2731,9 @@ export function createLiveNotificationsRepositoryLayer(
     Effect.gen(function* () {
       // Use the dedicated notifications binding directly, not an agency binding.
       const db = yield* Effect.promise(() => resolveRuntimeBinding(NOTIFICATIONS_BINDING_NAME));
-      // Fallback timezone for blank stored values, derive from the active
-      // agency at layer build, never a hardcoded literal.
-      const fallbackTimezone = getActiveAgency().manifest.timezone ?? "America/Toronto";
+      // Fallback timezone for blank stored values, derived from the active agency on first use:
+      // building that agency is most of a new isolate's push run with nobody subscribed.
+      const fallbackTimezone = () => getActiveAgency().manifest.timezone ?? "America/Toronto";
       return makeD1SubscriptionRepositoryService(db, {
         fallbackTimezone,
         queryBudget: options.queryBudget,

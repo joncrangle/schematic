@@ -203,6 +203,26 @@ const fetchWithLastGood = <T extends RealtimeCacheItem>(
     ),
   );
 
+const arrivalsByStop = new WeakMap<
+  RealtimeSnapshot,
+  Map<string | undefined, ArrivalPrediction[]>
+>();
+
+/** A stop's arrivals in feed order, grouped once because a panel asks for every nearby stop. */
+function arrivalsAt(snapshot: RealtimeSnapshot, stopId: string): readonly ArrivalPrediction[] {
+  let byStop = arrivalsByStop.get(snapshot);
+  if (!byStop) {
+    byStop = new Map();
+    for (const arrival of snapshot.arrivals) {
+      const atStop = byStop.get(arrival.stopId);
+      if (atStop) atStop.push(arrival);
+      else byStop.set(arrival.stopId, [arrival]);
+    }
+    arrivalsByStop.set(snapshot, byStop);
+  }
+  return byStop.get(stopId) ?? [];
+}
+
 /** @internal Public seam for composing and testing the realtime repository. */
 export function createRealtimeCacheLayer(
   initialState: Partial<SurfaceTransitState> = {},
@@ -324,10 +344,8 @@ export function createRealtimeCacheLayer(
                 () => input.snapshot ?? fetchSnapshot(input.agencyId),
                 `${input.agencyId}:${input.routeId}:${input.stopId}`,
                 (snapshot) =>
-                  snapshot.arrivals.filter(
-                    (prediction) =>
-                      routeIdsMatch(prediction.routeId, input.routeId) &&
-                      prediction.stopId === input.stopId,
+                  arrivalsAt(snapshot, input.stopId).filter((prediction) =>
+                    routeIdsMatch(prediction.routeId, input.routeId),
                   ),
                 lastGoodArrivalsRef,
                 degradedRef,
