@@ -1,0 +1,1138 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1360,
+  "lines": [
+    {
+      "id": "1A",
+      "name": "Route 1A",
+      "color": "#B62B2B",
+      "points": [
+        {
+          "x": 1060,
+          "y": 360
+        },
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 740,
+          "y": 360
+        },
+        {
+          "x": 740,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "1B",
+      "name": "Route 1B",
+      "color": "#D01C1C",
+      "points": [
+        {
+          "x": 1060,
+          "y": 360
+        },
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 740,
+          "y": 520
+        },
+        {
+          "x": 740,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2 – James Crossing",
+      "color": "#72127E",
+      "points": [
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 1000,
+          "y": 620
+        },
+        {
+          "x": 1300,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "3A",
+      "name": "Route 3A – Maple Ridge",
+      "color": "#A92973",
+      "points": [
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 1060,
+          "y": 360
+        },
+        {
+          "x": 1060,
+          "y": 300
+        },
+        {
+          "x": 900,
+          "y": 140
+        },
+        {
+          "x": 820,
+          "y": 60
+        },
+        {
+          "x": 700,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "3B",
+      "name": "Route 3B – Boonsboro",
+      "color": "#A92973",
+      "points": [
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 1060,
+          "y": 360
+        },
+        {
+          "x": 1060,
+          "y": 300
+        },
+        {
+          "x": 900,
+          "y": 140
+        },
+        {
+          "x": 440,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4 – Kohls Shopping Center",
+      "color": "#2B408F",
+      "points": [
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 900,
+          "y": 1000
+        },
+        {
+          "x": 900,
+          "y": 1090
+        },
+        {
+          "x": 900,
+          "y": 1180
+        },
+        {
+          "x": 900,
+          "y": 1270
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5 – Madison Heights Walmart",
+      "color": "#00ABE4",
+      "points": [
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 1060,
+          "y": 360
+        },
+        {
+          "x": 1160,
+          "y": 360
+        },
+        {
+          "x": 1240,
+          "y": 280
+        },
+        {
+          "x": 1240,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Route 8 – Fresh Market",
+      "color": "#7D9B22",
+      "points": [
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 900,
+          "y": 300
+        },
+        {
+          "x": 860,
+          "y": 260
+        },
+        {
+          "x": 640,
+          "y": 260
+        },
+        {
+          "x": 380,
+          "y": 260
+        },
+        {
+          "x": 380,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Route 9 – River Ridge Mall",
+      "color": "#999800",
+      "points": [
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 1060,
+          "y": 360
+        },
+        {
+          "x": 1180,
+          "y": 480
+        },
+        {
+          "x": 1180,
+          "y": 700
+        },
+        {
+          "x": 1040,
+          "y": 840
+        },
+        {
+          "x": 1040,
+          "y": 860
+        },
+        {
+          "x": 900,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Route 10 – River Ridge Mall",
+      "color": "#D4730F",
+      "points": [
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 740,
+          "y": 520
+        },
+        {
+          "x": 740,
+          "y": 680
+        },
+        {
+          "x": 680,
+          "y": 740
+        },
+        {
+          "x": 680,
+          "y": 860
+        },
+        {
+          "x": 820,
+          "y": 1000
+        },
+        {
+          "x": 900,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Route 11 – Waterlick Plaza",
+      "color": "#C34B20",
+      "points": [
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 800,
+          "y": 860
+        },
+        {
+          "x": 680,
+          "y": 860
+        },
+        {
+          "x": 560,
+          "y": 980
+        },
+        {
+          "x": 400,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Route 12 – Walmart (Old Forest Rd)",
+      "color": "#D45280",
+      "points": [
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 780,
+          "y": 640
+        },
+        {
+          "x": 600,
+          "y": 640
+        },
+        {
+          "x": 380,
+          "y": 640
+        },
+        {
+          "x": 380,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "12X",
+      "name": "Route 12X – Fresh Market",
+      "color": "#D56363",
+      "points": [
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 780,
+          "y": 640
+        },
+        {
+          "x": 600,
+          "y": 640
+        },
+        {
+          "x": 380,
+          "y": 640
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "kemper-street",
+      "name": "Kemper Street Station",
+      "x": 900,
+      "y": 520,
+      "lines": ["1A", "1B", "2", "3A", "3B", "4", "5", "8", "9", "10", "11", "12", "12X"],
+      "label": {
+        "x": 927,
+        "y": 520,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-street",
+      "name": "Main St & 7th St",
+      "x": 1060,
+      "y": 360,
+      "lines": ["1A", "1B", "3A", "3B", "5", "9"],
+      "label": {
+        "x": 1035,
+        "y": 338,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lynchburg-general",
+      "name": "Lynchburg General Hospital",
+      "x": 740,
+      "y": 360,
+      "lines": ["1A", "1B"],
+      "label": {
+        "x": 713,
+        "y": 360,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "the-plaza",
+      "name": "The Plaza",
+      "x": 740,
+      "y": 520,
+      "lines": ["1A", "1B", "10"],
+      "label": {
+        "x": 713,
+        "y": 520,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "riverside",
+      "name": "Riverside, Columbia Ave",
+      "x": 900,
+      "y": 140,
+      "lines": ["3A", "3B"],
+      "label": {
+        "x": 927,
+        "y": 140,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "maple-ridge",
+      "name": "Maple Ridge",
+      "x": 700,
+      "y": 60,
+      "lines": ["3A"],
+      "label": {
+        "x": 673,
+        "y": 60,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "boonsboro",
+      "name": "Boonsboro Shopping Center",
+      "x": 440,
+      "y": 140,
+      "lines": ["3B"],
+      "label": {
+        "x": 413,
+        "y": 140,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hillcrest",
+      "name": "Hillcrest",
+      "x": 640,
+      "y": 260,
+      "lines": ["8"],
+      "label": {
+        "x": 640,
+        "y": 230,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-old-forest",
+      "name": "Walmart (Old Forest Rd)",
+      "x": 380,
+      "y": 260,
+      "lines": ["8", "12"],
+      "label": {
+        "x": 380,
+        "y": 230,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fresh-market",
+      "name": "Fresh Market",
+      "x": 380,
+      "y": 640,
+      "lines": ["8", "12", "12X"],
+      "label": {
+        "x": 353,
+        "y": 640,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "veterans-clinic",
+      "name": "Veterans Clinic",
+      "x": 600,
+      "y": 640,
+      "lines": ["12", "12X"],
+      "label": {
+        "x": 600,
+        "y": 680,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "phelps-rd",
+      "name": "Phelps Rd",
+      "x": 1240,
+      "y": 280,
+      "lines": ["5"],
+      "label": {
+        "x": 1267,
+        "y": 280,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-madison-heights",
+      "name": "Walmart (Madison Heights)",
+      "x": 1240,
+      "y": 100,
+      "lines": ["5"],
+      "label": {
+        "x": 1240,
+        "y": 70,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "james-crossing",
+      "name": "James Crossing",
+      "x": 1300,
+      "y": 620,
+      "lines": ["2"],
+      "label": {
+        "x": 1300,
+        "y": 660,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fort-early",
+      "name": "Fort Early",
+      "x": 900,
+      "y": 760,
+      "lines": ["4", "11"],
+      "label": {
+        "x": 927,
+        "y": 760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "albert-lankford",
+      "name": "Albert Lankford Dr",
+      "x": 1040,
+      "y": 840,
+      "lines": ["9"],
+      "label": {
+        "x": 1067,
+        "y": 840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "river-ridge-mall",
+      "name": "River Ridge Mall",
+      "x": 900,
+      "y": 1000,
+      "lines": ["4", "9", "10"],
+      "label": {
+        "x": 927,
+        "y": 1000,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cvcc",
+      "name": "CVCC",
+      "x": 900,
+      "y": 1090,
+      "lines": ["4"],
+      "label": {
+        "x": 927,
+        "y": 1090,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-wards-rd",
+      "name": "Walmart (Wards Rd)",
+      "x": 900,
+      "y": 1180,
+      "lines": ["4"],
+      "label": {
+        "x": 927,
+        "y": 1180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kohls-shopping",
+      "name": "Kohls Shopping Center",
+      "x": 900,
+      "y": 1270,
+      "lines": ["4"],
+      "label": {
+        "x": 927,
+        "y": 1270,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "perrymont-ave",
+      "name": "Perrymont Ave",
+      "x": 680,
+      "y": 740,
+      "lines": ["10"],
+      "label": {
+        "x": 653,
+        "y": 740,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fort-hill-village",
+      "name": "Fort Hill Village",
+      "x": 680,
+      "y": 860,
+      "lines": ["10", "11"],
+      "label": {
+        "x": 653,
+        "y": 860,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "social-security",
+      "name": "Social Security Office",
+      "x": 560,
+      "y": 980,
+      "lines": ["11"],
+      "label": {
+        "x": 533,
+        "y": 980,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "waterlick-plaza",
+      "name": "Waterlick Plaza",
+      "x": 400,
+      "y": 1140,
+      "lines": ["11"],
+      "label": {
+        "x": 427,
+        "y": 1140,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1A": ["main-street", "kemper-street", "lynchburg-general", "the-plaza"],
+    "1B": ["main-street", "kemper-street", "the-plaza", "lynchburg-general"],
+    "2": ["kemper-street", "james-crossing"],
+    "3A": ["kemper-street", "main-street", "riverside", "maple-ridge"],
+    "3B": ["kemper-street", "main-street", "riverside", "boonsboro"],
+    "4": [
+      "kemper-street",
+      "fort-early",
+      "river-ridge-mall",
+      "cvcc",
+      "walmart-wards-rd",
+      "kohls-shopping"
+    ],
+    "5": ["kemper-street", "main-street", "phelps-rd", "walmart-madison-heights"],
+    "8": ["kemper-street", "hillcrest", "walmart-old-forest", "fresh-market"],
+    "9": ["kemper-street", "main-street", "albert-lankford", "river-ridge-mall"],
+    "10": ["kemper-street", "the-plaza", "perrymont-ave", "fort-hill-village", "river-ridge-mall"],
+    "11": [
+      "kemper-street",
+      "fort-early",
+      "fort-hill-village",
+      "social-security",
+      "waterlick-plaza"
+    ],
+    "12": ["kemper-street", "veterans-clinic", "fresh-market", "walmart-old-forest"],
+    "12X": ["kemper-street", "veterans-clinic", "fresh-market"]
+  },
+  "stationAliases": {
+    "id:1_4230387": "kemper-street",
+    "id:1_4230388": "kemper-street",
+    "id:1_4230389": "kemper-street",
+    "id:1_4230390": "kemper-street",
+    "id:1_4230391": "kemper-street",
+    "id:1_4230392": "kemper-street",
+    "id:1_4230393": "kemper-street",
+    "id:1_4230394": "kemper-street",
+    "id:1_4230395": "kemper-street",
+    "id:1_4230396": "kemper-street",
+    "id:1_786174": "main-street",
+    "id:1_2505492": "main-street",
+    "id:1_785950": "main-street",
+    "id:1_786390": "lynchburg-general",
+    "id:1_786281": "the-plaza",
+    "id:1_786317": "riverside",
+    "id:1_4223972": "riverside",
+    "id:1_785841": "riverside",
+    "id:1_785834": "riverside",
+    "id:1_786342": "maple-ridge",
+    "id:1_785851": "boonsboro",
+    "id:1_785848": "hillcrest",
+    "id:1_785849": "hillcrest",
+    "id:1_786231": "walmart-old-forest",
+    "id:1_2505501": "fresh-market",
+    "id:1_786123": "veterans-clinic",
+    "id:1_786112": "veterans-clinic",
+    "id:1_786280": "phelps-rd",
+    "id:1_786471": "walmart-madison-heights",
+    "id:1_786100": "james-crossing",
+    "id:1_786046": "fort-early",
+    "id:1_786070": "fort-early",
+    "id:1_4230407": "fort-early",
+    "id:1_4230406": "fort-early",
+    "id:1_785825": "albert-lankford",
+    "id:1_785824": "albert-lankford",
+    "id:1_786288": "river-ridge-mall",
+    "id:1_785969": "cvcc",
+    "id:1_786461": "walmart-wards-rd",
+    "id:1_786351": "kohls-shopping",
+    "id:1_788306": "perrymont-ave",
+    "id:1_3880727": "perrymont-ave",
+    "id:1_786075": "fort-hill-village",
+    "id:1_786396": "social-security",
+    "id:1_4230412": "social-security",
+    "id:1_786462": "waterlick-plaza"
+  },
+  "badges": [
+    {
+      "line": "1A",
+      "num": "1A",
+      "x": 845,
+      "y": 417,
+      "color": "#B62B2B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1B",
+      "num": "1B",
+      "x": 708,
+      "y": 440,
+      "color": "#D01C1C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1090,
+      "y": 652,
+      "color": "#72127E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3A",
+      "num": "3A",
+      "x": 760,
+      "y": 92,
+      "color": "#A92973",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3B",
+      "num": "3B",
+      "x": 660,
+      "y": 172,
+      "color": "#A92973",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 868,
+      "y": 940,
+      "color": "#2B408F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 1208,
+      "y": 190,
+      "color": "#00ABE4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 740,
+      "y": 228,
+      "color": "#7D9B22",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 1212,
+      "y": 580,
+      "color": "#999800",
+      "textColor": "#000000"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 712,
+      "y": 800,
+      "color": "#D4730F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 660,
+      "y": 928,
+      "color": "#C34B20",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 348,
+      "y": 460,
+      "color": "#D45280",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12X",
+      "num": "12X",
+      "x": 500,
+      "y": 608,
+      "color": "#D56363",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 190,
+      "maxX": 1411,
+      "minY": 0,
+      "maxY": 1328
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -79.2499,
+    "refLonEast": -79.1167,
+    "refXWest": 400,
+    "refXEast": 1240,
+    "refLatNorth": 37.4608,
+    "refLatSouth": 37.3426,
+    "refYNorth": 100,
+    "refYSouth": 1270
+  },
+  "stationIndex": [
+    {
+      "id": "boonsboro",
+      "schematicId": "boonsboro",
+      "name": "Boonsboro Shopping Center",
+      "lat": 37.4470426,
+      "lon": -79.2188893,
+      "lines": ["3B"],
+      "platformIds": ["0_785851"],
+      "departureRouteIds": ["3B"]
+    },
+    {
+      "id": "1_785969",
+      "schematicId": "cvcc",
+      "name": "CVCC",
+      "lat": 37.3588346,
+      "lon": -79.1833573,
+      "lines": ["4"],
+      "platformIds": ["0_785969"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "1_786046",
+      "schematicId": "fort-early",
+      "name": "Fort Early",
+      "lat": 37.3910795,
+      "lon": -79.1724551,
+      "lines": ["11", "4"],
+      "platformIds": ["0_4230406", "0_4230407", "0_786046", "0_786070"],
+      "departureRouteIds": ["11", "4"]
+    },
+    {
+      "id": "1_786075",
+      "schematicId": "fort-hill-village",
+      "name": "Fort Hill Village",
+      "lat": 37.3733616,
+      "lon": -79.1947173,
+      "lines": ["10", "11"],
+      "platformIds": ["0_786075"],
+      "departureRouteIds": ["10", "11"]
+    },
+    {
+      "id": "1_2505501",
+      "schematicId": "fresh-market",
+      "name": "Fresh Market",
+      "lat": 37.3984116,
+      "lon": -79.2225553,
+      "lines": ["12", "12X", "8"],
+      "platformIds": ["0_2505501"],
+      "departureRouteIds": ["12", "12X", "8"]
+    },
+    {
+      "id": "1_785848",
+      "schematicId": "hillcrest",
+      "name": "Hillcrest",
+      "lat": 37.4105386,
+      "lon": -79.1887243,
+      "lines": ["8"],
+      "platformIds": ["0_785848", "0_785849"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "1_786100",
+      "schematicId": "james-crossing",
+      "name": "James Crossing",
+      "lat": 37.3928046,
+      "lon": -79.1315193,
+      "lines": ["2"],
+      "platformIds": ["0_786100"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "main-street",
+      "schematicId": "main-street",
+      "name": "Main St & 7th St",
+      "lat": 37.4171296,
+      "lon": -79.1430923,
+      "lines": ["1A", "1B", "3A", "3B", "5", "9"],
+      "platformIds": ["0_2505492", "0_785950", "0_786174"],
+      "departureRouteIds": ["1A", "1B", "3A", "3B", "5", "9"]
+    },
+    {
+      "id": "maple-ridge",
+      "schematicId": "maple-ridge",
+      "name": "Maple Ridge",
+      "lat": 37.4496876,
+      "lon": -79.1806603,
+      "lines": ["3A"],
+      "platformIds": ["0_4149416", "0_786342"],
+      "departureRouteIds": ["3A"]
+    },
+    {
+      "id": "1_788306",
+      "schematicId": "perrymont-ave",
+      "name": "Perrymont Ave",
+      "lat": 37.3899426,
+      "lon": -79.1876823,
+      "lines": ["10"],
+      "platformIds": ["0_3880727", "0_788306"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "phelps-rd",
+      "schematicId": "phelps-rd",
+      "name": "Phelps Rd",
+      "lat": 37.4292506,
+      "lon": -79.1203153,
+      "lines": ["5"],
+      "platformIds": ["0_786280", "0_786357"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "1_786281",
+      "schematicId": "the-plaza",
+      "name": "The Plaza",
+      "lat": 37.4042996,
+      "lon": -79.1686753,
+      "lines": ["10", "1A", "1B"],
+      "platformIds": ["0_786281"],
+      "departureRouteIds": ["10", "1A", "1B"]
+    },
+    {
+      "id": "veterans-clinic",
+      "schematicId": "veterans-clinic",
+      "name": "Veterans Clinic",
+      "lat": 37.4016876,
+      "lon": -79.1900753,
+      "lines": ["12", "12X"],
+      "platformIds": ["0_786112", "0_786123"],
+      "departureRouteIds": ["12", "12X"]
+    },
+    {
+      "id": "1_786462",
+      "schematicId": "waterlick-plaza",
+      "name": "Waterlick Plaza",
+      "lat": 37.3296926,
+      "lon": -79.249899,
+      "lines": ["11"],
+      "platformIds": ["0_786462"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "albert-lankford",
+      "schematicId": "albert-lankford",
+      "name": "Albert Lankford Dr",
+      "lat": 37.3875776,
+      "lon": -79.1626363,
+      "lines": ["9"],
+      "platformIds": ["0_785824", "0_785825"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "kemper-street",
+      "schematicId": "kemper-street",
+      "name": "Kemper Street Station",
+      "lat": 37.4074398,
+      "lon": -79.1567943,
+      "lines": ["10", "11", "12", "12X", "1A", "1B", "2", "3A", "3B", "4", "5", "8", "9"],
+      "platformIds": [
+        "0_4230387",
+        "0_4230388",
+        "0_4230389",
+        "0_4230390",
+        "0_4230391",
+        "0_4230392",
+        "0_4230393",
+        "0_4230394",
+        "0_4230395",
+        "0_4230396"
+      ],
+      "departureRouteIds": [
+        "10",
+        "11",
+        "12",
+        "12X",
+        "1A",
+        "1B",
+        "2",
+        "3A",
+        "3B",
+        "4",
+        "5",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "1_786351",
+      "schematicId": "kohls-shopping",
+      "name": "Kohls Shopping Center",
+      "lat": 37.3425536,
+      "lon": -79.1944583,
+      "lines": ["4"],
+      "platformIds": ["0_786351"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "1_786390",
+      "schematicId": "lynchburg-general",
+      "name": "Lynchburg General Hospital",
+      "lat": 37.4158786,
+      "lon": -79.1724813,
+      "lines": ["1A", "1B"],
+      "platformIds": ["0_786390"],
+      "departureRouteIds": ["1A", "1B"]
+    },
+    {
+      "id": "1_786288",
+      "schematicId": "river-ridge-mall",
+      "name": "River Ridge Mall",
+      "lat": 37.3634016,
+      "lon": -79.1802433,
+      "lines": ["10", "4", "9"],
+      "platformIds": ["0_786288"],
+      "departureRouteIds": ["10", "4", "9"]
+    },
+    {
+      "id": "riverside",
+      "schematicId": "riverside",
+      "name": "Riverside, Columbia Ave",
+      "lat": 37.4368136,
+      "lon": -79.1663613,
+      "lines": ["3A", "3B"],
+      "platformIds": ["0_4223972", "0_785834", "0_785841", "0_786317"],
+      "departureRouteIds": ["3A", "3B"]
+    },
+    {
+      "id": "social-security",
+      "schematicId": "social-security",
+      "name": "Social Security Office",
+      "lat": 37.354638,
+      "lon": -79.2225322,
+      "lines": ["11"],
+      "platformIds": ["0_4230412", "0_786396"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "1_786471",
+      "schematicId": "walmart-madison-heights",
+      "name": "Walmart (Madison Heights)",
+      "lat": 37.4608186,
+      "lon": -79.1166923,
+      "lines": ["5"],
+      "platformIds": ["0_786471"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "1_786231",
+      "schematicId": "walmart-old-forest",
+      "name": "Walmart (Old Forest Rd)",
+      "lat": 37.4104056,
+      "lon": -79.2107123,
+      "lines": ["12", "8"],
+      "platformIds": ["0_786231"],
+      "departureRouteIds": ["12", "8"]
+    },
+    {
+      "id": "1_786461",
+      "schematicId": "walmart-wards-rd",
+      "name": "Walmart (Wards Rd)",
+      "lat": 37.3525636,
+      "lon": -79.1848993,
+      "lines": ["4"],
+      "platformIds": ["0_786461"],
+      "departureRouteIds": ["4"]
+    }
+  ]
+}

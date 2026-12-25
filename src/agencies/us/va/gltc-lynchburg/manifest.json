@@ -1,0 +1,163 @@
+{
+  "id": "gltc-lynchburg",
+  "name": "Greater Lynchburg Transit Company",
+  "shortName": "GLTC",
+  "serviceArea": "Lynchburg, Virginia",
+  "brandColor": "#2B408F",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "va"
+  },
+  "bounds": [
+    {
+      "minLat": 37.325,
+      "maxLat": 37.47,
+      "minLon": -79.255,
+      "maxLon": -79.08
+    }
+  ],
+  "focus": {
+    "lat": 37.40786,
+    "lon": -79.15701
+  },
+  "cityPresets": [
+    {
+      "name": "Kemper Street Station",
+      "lat": 37.40786,
+      "lon": -79.15701
+    },
+    {
+      "name": "River Ridge Mall",
+      "lat": 37.3634,
+      "lon": -79.18024
+    },
+    {
+      "name": "Lynchburg General Hospital",
+      "lat": 37.4159,
+      "lon": -79.1725
+    }
+  ],
+  "popularSurfaceRoutes": ["4", "2", "8", "1A", "3A", "3B", "10"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Greater Lynchburg Transit Company (GLTC); data via Cadavl",
+    "url": "https://gltconline.com/",
+    "license": "Published for GLTC through Cadavl. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "GLTC GTFS",
+        "url": "https://gtfs.gltc.cadavl.com/GLTC/GTFS/GTFS_GLTC.zip",
+        "cacheFileName": "gltc-lynchburg-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#2B408F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfsrt.gltc.cadavl.com/ProfilGtfsRt2_0RSProducer-GLTC/VehiclePosition.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfsrt.gltc.cadavl.com/ProfilGtfsRt2_0RSProducer-GLTC/TripUpdate.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfsrt.gltc.cadavl.com/ProfilGtfsRt2_0RSProducer-GLTC/Alert.pb",
+      "format": "protobuf",
+      "placeholderHeaders": ["Message"],
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["1A", "1B", "2", "3A", "3B", "4", "5", "8", "9", "10", "11", "12", "12X"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(?:all (?:routes|buses|service|services)|(?:gltc|bus|transit|fixed route) service)\\b[^.]{0,30}\\b(?:suspended|cancell?ed)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 110,
+        "match": {
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:not|no|closed|late|delay\\w*)\\b)[\\s\\S]*\\bdetour is over\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 105,
+        "match": {
+          "textPatterns": [
+            "\\b(?:detour(?:s|ed)?|re-?rout(?:e|es|ed|ing))\\b",
+            "\\bstops?\\b[^.]{0,80}\\b(?:closed|moved|relocated|not be (?:served|serviced))\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 103,
+        "match": {
+          "textPatterns": ["\\bgltc will be closed\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

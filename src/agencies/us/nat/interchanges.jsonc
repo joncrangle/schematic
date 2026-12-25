@@ -2174,6 +2174,42 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-gltc-lynchburg-kemperstreet",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Lynchburg",
+        "feedStopIds": [
+          "LYH"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Lynchburg Transit Center",
+        "feedStopIds": [
+          "631ed69e-5a61-4b60-8348-51c326304e96"
+        ]
+      },
+      {
+        "agencyId": "gltc-lynchburg",
+        "stationName": "Kemper Street Station",
+        "stationId": "kemper-street",
+        "feedStopIds": [
+          "0_4230387",
+          "0_4230388",
+          "0_4230389",
+          "0_4230390",
+          "0_4230391",
+          "0_4230392",
+          "0_4230393",
+          "0_4230394",
+          "0_4230395",
+          "0_4230396"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-godurham-durham-station",
     "endpoints": [
       {
