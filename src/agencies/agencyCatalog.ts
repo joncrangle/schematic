@@ -1,3 +1,5 @@
+import lavtaWheelsManifestRaw from "./us/ca/lavta-wheels/manifest.json";
+import lavtaWheelsSchematicRaw from "./us/ca/lavta-wheels/schematic.json";
 import abqRideManifestRaw from "./us/nm/abq-ride/manifest.json";
 import abqRideSchematicRaw from "./us/nm/abq-ride/schematic.json";
 import miamiDadeTransitManifestRaw from "./us/fl/miami-dade-transit/manifest.json";
@@ -1765,6 +1767,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(abqRideManifestRaw, abqRideSchematicRaw),
   lazyDefinition(miamiDadeTransitManifestRaw, miamiDadeTransitSchematicRaw),
   lazyDefinition(chemungCountyCtranManifestRaw, chemungCountyCtranSchematicRaw),
+  lazyDefinition(lavtaWheelsManifestRaw, lavtaWheelsSchematicRaw),
   lazyDefinition(mtaMarylandManifestRaw, mtaMarylandSchematicRaw),
   lazyDefinition(mtaMarylandLightRailManifestRaw, mtaMarylandLightRailSchematicRaw),
   lazyDefinition(mtaMarylandMetroManifestRaw, mtaMarylandMetroSchematicRaw),

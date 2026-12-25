@@ -601,6 +601,83 @@
     ]
   },
   {
+    "id": "ac-transit-bart-lavta-wheels-pleasanthillcontracostacentre",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Pleasant Hill BART",
+        "feedStopIds": [
+          "5872"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Pleasant Hill / Contra Costa Centre",
+        "stationId": "pleasant-hill-contra-costa-centre"
+      },
+      {
+        "agencyId": "lavta-wheels",
+        "stationName": "Pleasant Hill BART",
+        "feedStopIds": [
+          "882005"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-bart-lavta-wheels-san-joaquin-rtd-stanislaus-regional-transit-dublinpleasantonbart",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Dublin/Pleasanton BART",
+        "feedStopIds": [
+          "5886"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Dublin / Pleasanton",
+        "stationId": "dublin-pleasanton"
+      },
+      {
+        "agencyId": "lavta-wheels",
+        "stationName": "Dublin/Pleasanton BART",
+        "stationId": "dublin-pleasanton-bart",
+        "feedStopIds": [
+          "880095",
+          "881806",
+          "881908",
+          "882844",
+          "882846"
+        ]
+      },
+      {
+        "agencyId": "san-joaquin-rtd",
+        "stationName": "Dublin/Pleasanton BART",
+        "feedStopIds": [
+          "7944"
+        ]
+      },
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "BART Dublin Station",
+        "feedStopIds": [
+          "802"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lavta-wheels": {
+        "dx": -59.5,
+        "dy": 28
+      },
+      "bart": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "ac-transit-bart-northberkeley",
     "endpoints": [
       {
@@ -660,23 +737,6 @@
     ]
   },
   {
-    "id": "ac-transit-bart-pleasanthillcontracostacentre",
-    "endpoints": [
-      {
-        "agencyId": "ac-transit",
-        "stationName": "Pleasant Hill BART",
-        "feedStopIds": [
-          "5872"
-        ]
-      },
-      {
-        "agencyId": "bart",
-        "stationName": "Pleasant Hill / Contra Costa Centre",
-        "stationId": "pleasant-hill-contra-costa-centre"
-      }
-    ]
-  },
-  {
     "id": "ac-transit-bart-rockridgebart",
     "endpoints": [
       {
@@ -715,37 +775,6 @@
         "dy": -28
       }
     }
-  },
-  {
-    "id": "ac-transit-bart-san-joaquin-rtd-stanislaus-regional-transit-dublinpleasanton",
-    "endpoints": [
-      {
-        "agencyId": "ac-transit",
-        "stationName": "Dublin/Pleasanton BART Station",
-        "feedStopIds": [
-          "5886"
-        ]
-      },
-      {
-        "agencyId": "bart",
-        "stationName": "Dublin / Pleasanton",
-        "stationId": "dublin-pleasanton"
-      },
-      {
-        "agencyId": "san-joaquin-rtd",
-        "stationName": "Dublin/Pleasanton BART",
-        "feedStopIds": [
-          "7944"
-        ]
-      },
-      {
-        "agencyId": "stanislaus-regional-transit",
-        "stationName": "BART Dublin Station",
-        "feedStopIds": [
-          "802"
-        ]
-      }
-    ]
   },
   {
     "id": "ac-transit-bart-sanleandrobart",
@@ -1697,6 +1726,52 @@
         ]
       }
     ]
+  },
+  {
+    "id": "bart-lavta-wheels-walnutcreek",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Walnut Creek",
+        "stationId": "walnut-creek"
+      },
+      {
+        "agencyId": "lavta-wheels",
+        "stationName": "Walnut Creek BART",
+        "feedStopIds": [
+          "882274"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bart-lavta-wheels-westdublin",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "West Dublin",
+        "stationId": "west-dublin-pleasanton"
+      },
+      {
+        "agencyId": "lavta-wheels",
+        "stationName": "West Dublin/Pleasanton BART",
+        "stationId": "west-dublin-bart",
+        "feedStopIds": [
+          "882881",
+          "882906"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lavta-wheels": {
+        "dx": 0,
+        "dy": 36
+      },
+      "bart": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "bart-presidio-go-sf-muni-embarcadero",

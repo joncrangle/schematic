@@ -1,0 +1,197 @@
+{
+  "id": "lavta-wheels",
+  "name": "LAVTA Wheels",
+  "shortName": "Wheels",
+  "serviceArea": "Livermore, Dublin and Pleasanton, California",
+  "brandColor": "#0066B3",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.62,
+      "maxLat": 37.685,
+      "minLon": -121.935,
+      "maxLon": -121.87
+    },
+    {
+      "minLat": 37.685,
+      "maxLat": 37.69881,
+      "minLon": -121.935,
+      "maxLon": -121.87
+    },
+    {
+      "minLat": 37.70057,
+      "maxLat": 37.70075,
+      "minLon": -121.935,
+      "maxLon": -121.87
+    },
+    {
+      "minLat": 37.70382,
+      "maxLat": 37.71,
+      "minLon": -121.935,
+      "maxLon": -121.87
+    },
+    {
+      "minLat": 37.70247,
+      "maxLat": 37.70382,
+      "minLon": -121.935,
+      "maxLon": -121.89857
+    },
+    {
+      "minLat": 37.70247,
+      "maxLat": 37.70382,
+      "minLon": -121.89677,
+      "maxLon": -121.87
+    },
+    {
+      "minLat": 37.70075,
+      "maxLat": 37.70247,
+      "minLon": -121.935,
+      "maxLon": -121.90011
+    },
+    {
+      "minLat": 37.70075,
+      "maxLat": 37.70202,
+      "minLon": -121.89838,
+      "maxLon": -121.87
+    },
+    {
+      "minLat": 37.70202,
+      "maxLat": 37.70247,
+      "minLon": -121.89677,
+      "maxLon": -121.87
+    },
+    {
+      "minLat": 37.69881,
+      "maxLat": 37.70057,
+      "minLon": -121.935,
+      "maxLon": -121.92916
+    },
+    {
+      "minLat": 37.69881,
+      "maxLat": 37.70057,
+      "minLon": -121.9274,
+      "maxLon": -121.87
+    },
+    {
+      "minLat": 37.71,
+      "maxLat": 37.75,
+      "minLon": -121.947,
+      "maxLon": -121.87
+    },
+    {
+      "minLat": 37.62,
+      "maxLat": 37.75,
+      "minLon": -121.87,
+      "maxLon": -121.695
+    },
+    {
+      "minLat": 37.68,
+      "maxLat": 37.72,
+      "minLon": -121.985,
+      "maxLon": -121.935
+    },
+    {
+      "minLat": 37.62,
+      "maxLat": 37.75,
+      "minLon": -121.935,
+      "maxLon": -121.87
+    }
+  ],
+  "focus": {
+    "lat": 37.7027,
+    "lon": -121.8993
+  },
+  "cityPresets": [
+    {
+      "name": "Dublin/Pleasanton BART",
+      "lat": 37.7027,
+      "lon": -121.8993
+    },
+    {
+      "name": "Livermore Transit Center",
+      "lat": 37.6851,
+      "lon": -121.7666
+    },
+    {
+      "name": "Las Positas College",
+      "lat": 37.7104,
+      "lon": -121.7998
+    },
+    {
+      "name": "Stoneridge Mall",
+      "lat": 37.6964,
+      "lon": -121.9303
+    },
+    {
+      "name": "Pleasanton ACE",
+      "lat": 37.6588,
+      "lon": -121.8826
+    }
+  ],
+  "popularSurfaceRoutes": ["10R", "30R", "14", "3", "15", "4", "8", "1"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Livermore Amador Valley Transit Authority (LAVTA) and 511.org; Swiftly",
+    "url": "https://511.org/open-data/transit",
+    "license": "Data provided by 511.org. Live estimates are provided by Swiftly.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "LAVTA Wheels GTFS",
+        "url": "https://api.511.org/transit/datafeeds?operator_id=WH",
+        "cacheFileName": "lavta-wheels-gtfs.zip",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "api_key",
+          "secretName": "FEED_511_API_KEY"
+        }
+      }
+    ],
+    "defaultColor": "#0066B3",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/lavta",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "stopIdSource": "code"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://api.511.org/transit/servicealerts?agency=WH",
+      "format": "protobuf",
+      "auth": {
+        "type": "query_param",
+        "parameterName": "api_key",
+        "secretName": "FEED_511_API_KEY"
+      },
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 900
+    }
+  ]
+}
