@@ -1,0 +1,842 @@
+{
+  "viewBoxWidth": 1560,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "1076",
+      "name": "South",
+      "color": "#DD550C",
+      "points": [
+        {
+          "x": 1200,
+          "y": 520
+        },
+        {
+          "x": 1080,
+          "y": 640
+        },
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 440,
+          "y": 700
+        },
+        {
+          "x": 440,
+          "y": 880
+        },
+        {
+          "x": 780,
+          "y": 880
+        },
+        {
+          "x": 640,
+          "y": 740
+        },
+        {
+          "x": 640,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "5699",
+      "name": "Red Line/Arts Block",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 580,
+          "y": 640
+        },
+        {
+          "x": 700,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 260
+        },
+        {
+          "x": 140,
+          "y": 260
+        },
+        {
+          "x": 440,
+          "y": 260
+        },
+        {
+          "x": 440,
+          "y": 500
+        },
+        {
+          "x": 580,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "6126",
+      "name": "Apostolic/Drexel",
+      "color": "#EA7948",
+      "points": [
+        {
+          "x": 580,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 680
+        },
+        {
+          "x": 780,
+          "y": 760
+        },
+        {
+          "x": 980,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "1077",
+      "name": "East",
+      "color": "#54BD00",
+      "points": [
+        {
+          "x": 940,
+          "y": 400
+        },
+        {
+          "x": 760,
+          "y": 400
+        },
+        {
+          "x": 700,
+          "y": 340
+        },
+        {
+          "x": 700,
+          "y": 260
+        },
+        {
+          "x": 860,
+          "y": 260
+        },
+        {
+          "x": 980,
+          "y": 140
+        },
+        {
+          "x": 980,
+          "y": 80
+        },
+        {
+          "x": 1340,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "1075",
+      "name": "North",
+      "color": "#0099CC",
+      "points": [
+        {
+          "x": 940,
+          "y": 400
+        },
+        {
+          "x": 760,
+          "y": 400
+        },
+        {
+          "x": 700,
+          "y": 340
+        },
+        {
+          "x": 700,
+          "y": 260
+        },
+        {
+          "x": 580,
+          "y": 140
+        },
+        {
+          "x": 580,
+          "y": 100
+        },
+        {
+          "x": 600,
+          "y": 80
+        },
+        {
+          "x": 680,
+          "y": 80
+        },
+        {
+          "x": 860,
+          "y": 260
+        },
+        {
+          "x": 860,
+          "y": 320
+        },
+        {
+          "x": 940,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "4346",
+      "name": "53rd Street Express",
+      "color": "#F7EB07",
+      "points": [
+        {
+          "x": 1160,
+          "y": 80
+        },
+        {
+          "x": 840,
+          "y": 80
+        },
+        {
+          "x": 760,
+          "y": 160
+        },
+        {
+          "x": 760,
+          "y": 200
+        },
+        {
+          "x": 700,
+          "y": 260
+        },
+        {
+          "x": 700,
+          "y": 520
+        },
+        {
+          "x": 580,
+          "y": 520
+        },
+        {
+          "x": 580,
+          "y": 640
+        },
+        {
+          "x": 1080,
+          "y": 640
+        },
+        {
+          "x": 1200,
+          "y": 520
+        },
+        {
+          "x": 1200,
+          "y": 120
+        },
+        {
+          "x": 1160,
+          "y": 80
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "garfield-red",
+      "name": "Garfield Red Line",
+      "x": 140,
+      "y": 260,
+      "lines": ["5699"],
+      "label": {
+        "x": 140,
+        "y": 305,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "garfield-green",
+      "name": "Garfield Green Line",
+      "x": 320,
+      "y": 260,
+      "lines": ["5699"],
+      "label": {
+        "x": 320,
+        "y": 228,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ratner",
+      "name": "Ratner Athletics Center",
+      "x": 700,
+      "y": 260,
+      "lines": ["5699", "1077", "1075", "4346"],
+      "label": {
+        "x": 672,
+        "y": 238,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ellis-57th",
+      "name": "Ellis & 57th St",
+      "x": 700,
+      "y": 400,
+      "lines": ["5699", "4346"],
+      "label": {
+        "x": 674,
+        "y": 405,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "levi-hall",
+      "name": "Levi Hall",
+      "x": 700,
+      "y": 520,
+      "lines": ["5699", "6126", "4346"],
+      "label": {
+        "x": 726,
+        "y": 525,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "goldblatt",
+      "name": "Goldblatt Pavilion",
+      "x": 580,
+      "y": 520,
+      "lines": ["6126", "4346"],
+      "label": {
+        "x": 580,
+        "y": 488,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "logan-center",
+      "name": "Logan Center",
+      "x": 580,
+      "y": 640,
+      "lines": ["1076", "5699", "4346"],
+      "label": {
+        "x": 562,
+        "y": 670,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ellis-60th",
+      "name": "60th & Ellis",
+      "x": 700,
+      "y": 640,
+      "lines": ["1076", "4346"],
+      "label": {
+        "x": 714,
+        "y": 618,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "keller-center",
+      "name": "Keller Center",
+      "x": 940,
+      "y": 640,
+      "lines": ["1076", "4346"],
+      "label": {
+        "x": 940,
+        "y": 608,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "metra-59th",
+      "name": "59th St Metra",
+      "x": 1200,
+      "y": 520,
+      "lines": ["1076"],
+      "label": {
+        "x": 1226,
+        "y": 525,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "metra-57th",
+      "name": "57th St Metra",
+      "x": 1200,
+      "y": 400,
+      "lines": ["4346"],
+      "label": {
+        "x": 1226,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harper-court",
+      "name": "Harper Court",
+      "x": 1160,
+      "y": 80,
+      "lines": ["1077", "4346"],
+      "label": {
+        "x": 1160,
+        "y": 48,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kimbark-53rd",
+      "name": "53rd & Kimbark",
+      "x": 980,
+      "y": 80,
+      "lines": ["1077", "4346"],
+      "label": {
+        "x": 980,
+        "y": 48,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "regents-park",
+      "name": "Regents Park",
+      "x": 1340,
+      "y": 80,
+      "lines": ["1077"],
+      "label": {
+        "x": 1340,
+        "y": 125,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university-55th",
+      "name": "55th & University",
+      "x": 860,
+      "y": 260,
+      "lines": ["1077", "1075"],
+      "label": {
+        "x": 886,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "drexel-53rd",
+      "name": "Drexel & 53rd",
+      "x": 640,
+      "y": 80,
+      "lines": ["1075"],
+      "label": {
+        "x": 640,
+        "y": 48,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "reynolds-club",
+      "name": "Reynolds Club",
+      "x": 940,
+      "y": 400,
+      "lines": ["1077", "1075"],
+      "label": {
+        "x": 966,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kenwood-63rd",
+      "name": "Kenwood & 63rd",
+      "x": 980,
+      "y": 760,
+      "lines": ["6126"],
+      "label": {
+        "x": 1006,
+        "y": 765,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "woodlawn-63rd",
+      "name": "63rd & Woodlawn",
+      "x": 780,
+      "y": 880,
+      "lines": ["1076"],
+      "label": {
+        "x": 780,
+        "y": 925,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cottage-63rd",
+      "name": "Cottage Grove & 63rd",
+      "x": 440,
+      "y": 880,
+      "lines": ["1076"],
+      "label": {
+        "x": 440,
+        "y": 925,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1076": [
+      "ellis-60th",
+      "woodlawn-63rd",
+      "cottage-63rd",
+      "logan-center",
+      "keller-center",
+      "metra-59th"
+    ],
+    "5699": ["logan-center", "levi-hall", "ellis-57th", "ratner", "garfield-green", "garfield-red"],
+    "6126": ["goldblatt", "levi-hall", "kenwood-63rd"],
+    "1077": [
+      "reynolds-club",
+      "ratner",
+      "university-55th",
+      "kimbark-53rd",
+      "harper-court",
+      "regents-park"
+    ],
+    "1075": ["reynolds-club", "ratner", "drexel-53rd", "university-55th"],
+    "4346": [
+      "harper-court",
+      "kimbark-53rd",
+      "ratner",
+      "ellis-57th",
+      "levi-hall",
+      "goldblatt",
+      "logan-center",
+      "ellis-60th",
+      "keller-center",
+      "metra-57th"
+    ]
+  },
+  "stationAliases": {
+    "id:67602": "garfield-red",
+    "id:69624": "garfield-red",
+    "id:67601": "garfield-green",
+    "id:8635": "ratner",
+    "id:8629": "ratner",
+    "id:67600": "ratner",
+    "id:138837": "ellis-57th",
+    "id:8650": "ellis-57th",
+    "id:8630": "levi-hall",
+    "id:8597": "levi-hall",
+    "id:67599": "levi-hall",
+    "id:8612": "goldblatt",
+    "id:8613": "goldblatt",
+    "id:8589": "logan-center",
+    "id:67598": "logan-center",
+    "id:8631": "ellis-60th",
+    "id:161844": "keller-center",
+    "id:8584": "keller-center",
+    "id:8658": "metra-59th",
+    "id:8599": "metra-57th",
+    "id:8619": "metra-57th",
+    "id:141882": "metra-57th",
+    "id:8596": "harper-court",
+    "id:8627": "harper-court",
+    "id:8628": "kimbark-53rd",
+    "id:20132": "kimbark-53rd",
+    "id:140012": "kimbark-53rd",
+    "id:8578": "regents-park",
+    "id:140009": "university-55th",
+    "id:140008": "drexel-53rd",
+    "id:8579": "reynolds-club",
+    "id:133007": "kenwood-63rd",
+    "id:8659": "woodlawn-63rd",
+    "id:8661": "cottage-63rd"
+  },
+  "badges": [
+    {
+      "line": "1076",
+      "num": "S",
+      "x": 610,
+      "y": 914,
+      "color": "#DD550C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5699",
+      "num": "RED",
+      "x": 230,
+      "y": 226,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6126",
+      "num": "AP/DX",
+      "x": 880,
+      "y": 726,
+      "color": "#EA7948",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1077",
+      "num": "East",
+      "x": 1250,
+      "y": 114,
+      "color": "#54BD00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1075",
+      "num": "North",
+      "x": 546,
+      "y": 160,
+      "color": "#0099CC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4346",
+      "num": "53",
+      "x": 1234,
+      "y": 240,
+      "color": "#F7EB07",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1560,
+      "minY": 0,
+      "maxY": 960
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -87.63117,
+    "refLonEast": -87.5855,
+    "refXWest": 140,
+    "refXEast": 1340,
+    "refLatNorth": 41.8032,
+    "refLatSouth": 41.78057,
+    "refYNorth": 80,
+    "refYSouth": 880
+  },
+  "stationIndex": [
+    {
+      "id": "kimbark-53rd",
+      "schematicId": "kimbark-53rd",
+      "name": "53rd & Kimbark",
+      "lat": 41.799562407,
+      "lon": -87.594852165,
+      "lines": ["1077", "4346"],
+      "platformIds": ["140012", "20132", "8628"],
+      "departureRouteIds": ["1077", "1078", "4346"]
+    },
+    {
+      "id": "140009",
+      "schematicId": "university-55th",
+      "name": "55th & University",
+      "lat": 41.795011076,
+      "lon": -87.59799856,
+      "lines": ["1075", "1077"],
+      "platformIds": ["140009"],
+      "departureRouteIds": ["1075", "1077", "1078", "5700", "5704"]
+    },
+    {
+      "id": "metra-57th",
+      "schematicId": "metra-57th",
+      "name": "57th St Metra",
+      "lat": 41.791214768,
+      "lon": -87.586801309,
+      "lines": ["4346"],
+      "platformIds": ["141882", "8599", "8619"],
+      "departureRouteIds": ["1078", "4346", "5700", "5703", "5715", "5716"]
+    },
+    {
+      "id": "8658",
+      "schematicId": "metra-59th",
+      "name": "59th St Metra",
+      "lat": 41.787917008,
+      "lon": -87.588802109,
+      "lines": ["1076"],
+      "platformIds": ["8658"],
+      "departureRouteIds": ["1076", "1078", "5700", "5703"]
+    },
+    {
+      "id": "8631",
+      "schematicId": "ellis-60th",
+      "name": "60th & Ellis",
+      "lat": 41.785832114,
+      "lon": -87.601090275,
+      "lines": ["1076", "4346"],
+      "platformIds": ["8631"],
+      "departureRouteIds": ["1076", "4346", "5703"]
+    },
+    {
+      "id": "8659",
+      "schematicId": "woodlawn-63rd",
+      "name": "63rd & Woodlawn",
+      "lat": 41.78066,
+      "lon": -87.596383,
+      "lines": ["1076"],
+      "platformIds": ["8659"],
+      "departureRouteIds": ["1076"]
+    },
+    {
+      "id": "8661",
+      "schematicId": "cottage-63rd",
+      "name": "Cottage Grove & 63rd",
+      "lat": 41.780569,
+      "lon": -87.60582,
+      "lines": ["1076"],
+      "platformIds": ["8661"],
+      "departureRouteIds": ["1076"]
+    },
+    {
+      "id": "140008",
+      "schematicId": "drexel-53rd",
+      "name": "Drexel & 53rd",
+      "lat": 41.798534637,
+      "lon": -87.603735642,
+      "lines": ["1075"],
+      "platformIds": ["140008"],
+      "departureRouteIds": ["1075"]
+    },
+    {
+      "id": "ellis-57th",
+      "schematicId": "ellis-57th",
+      "name": "Ellis & 57th St",
+      "lat": 41.791448487,
+      "lon": -87.601341888,
+      "lines": ["4346", "5699"],
+      "platformIds": ["138837", "8650"],
+      "departureRouteIds": ["4346", "5699"]
+    },
+    {
+      "id": "67601",
+      "schematicId": "garfield-green",
+      "name": "Garfield Green Line",
+      "lat": 41.794942602,
+      "lon": -87.618327276,
+      "lines": ["5699"],
+      "platformIds": ["67601"],
+      "departureRouteIds": ["5699"]
+    },
+    {
+      "id": "garfield-red",
+      "schematicId": "garfield-red",
+      "name": "Garfield Red Line",
+      "lat": 41.794665405,
+      "lon": -87.63111,
+      "lines": ["5699"],
+      "platformIds": ["67602", "69624"],
+      "departureRouteIds": ["5699"]
+    },
+    {
+      "id": "goldblatt",
+      "schematicId": "goldblatt",
+      "name": "Goldblatt Pavilion",
+      "lat": 41.787742998,
+      "lon": -87.603607271,
+      "lines": ["4346", "6126"],
+      "platformIds": ["8612", "8613"],
+      "departureRouteIds": ["4346", "5700", "5701", "5702", "5703", "5704", "6126"]
+    },
+    {
+      "id": "harper-court",
+      "schematicId": "harper-court",
+      "name": "Harper Court",
+      "lat": 41.79964771,
+      "lon": -87.588001746,
+      "lines": ["1077", "4346"],
+      "platformIds": ["8596", "8627"],
+      "departureRouteIds": ["1077", "4346"]
+    },
+    {
+      "id": "keller-center",
+      "schematicId": "keller-center",
+      "name": "Keller Center",
+      "lat": 41.785977498,
+      "lon": -87.594032145,
+      "lines": ["1076", "4346"],
+      "platformIds": ["161844", "8584"],
+      "departureRouteIds": ["1076", "1078", "4346", "5703"]
+    },
+    {
+      "id": "133007",
+      "schematicId": "kenwood-63rd",
+      "name": "Kenwood & 63rd",
+      "lat": 41.780867018,
+      "lon": -87.592902254,
+      "lines": ["6126"],
+      "platformIds": ["133007"],
+      "departureRouteIds": ["5702", "6126"]
+    },
+    {
+      "id": "levi-hall",
+      "schematicId": "levi-hall",
+      "name": "Levi Hall",
+      "lat": 41.78956,
+      "lon": -87.60124,
+      "lines": ["4346", "5699", "6126"],
+      "platformIds": ["67599", "8597", "8630"],
+      "departureRouteIds": ["1076", "1078", "4346", "5699", "5702", "6126"]
+    },
+    {
+      "id": "logan-center",
+      "schematicId": "logan-center",
+      "name": "Logan Center",
+      "lat": 41.785856246,
+      "lon": -87.603796025,
+      "lines": ["1076", "4346", "5699"],
+      "platformIds": ["67598", "8589"],
+      "departureRouteIds": ["1076", "4346", "5699", "5703"]
+    },
+    {
+      "id": "ratner",
+      "schematicId": "ratner",
+      "name": "Ratner Athletics Center",
+      "lat": 41.794117875,
+      "lon": -87.601251263,
+      "lines": ["1075", "1077", "4346", "5699"],
+      "platformIds": ["67600", "8629", "8635"],
+      "departureRouteIds": ["1075", "1077", "1078", "4346", "5699", "5700"]
+    },
+    {
+      "id": "8578",
+      "schematicId": "regents-park",
+      "name": "Regents Park",
+      "lat": 41.8032034,
+      "lon": -87.5854995,
+      "lines": ["1077"],
+      "platformIds": ["8578"],
+      "departureRouteIds": ["1077", "5715"]
+    },
+    {
+      "id": "8579",
+      "schematicId": "reynolds-club",
+      "name": "Reynolds Club",
+      "lat": 41.791344998,
+      "lon": -87.598020458,
+      "lines": ["1075", "1077"],
+      "platformIds": ["8579"],
+      "departureRouteIds": ["1075", "1077", "1078", "5716"]
+    }
+  ]
+}
