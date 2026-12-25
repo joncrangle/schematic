@@ -1,4 +1,4 @@
-//! Twin of the Core normalizer for bare lists of GTFS-RT-named alerts.
+//! Twin of the Core normalizer for lists of GTFS-RT-named alerts.
 use super::{generic_json::token, strip_html::is_js_space};
 use serde_json::{Value, json};
 use std::{io, sync::LazyLock};
@@ -55,10 +55,19 @@ fn instant(value: &Value) -> Result<Option<i64>, ()> {
     }
 }
 
+/// The records of a bare list, or of a `{status: "success", data: [...]}` answer.
+fn records(payload: &Value) -> Option<&Vec<Value>> {
+    match payload {
+        // Any other answer is an outage, never an empty board.
+        Value::Object(answer) if answer.get("status")?.as_str()? == "success" => {
+            answer.get("data")?.as_array()
+        }
+        _ => payload.as_array(),
+    }
+}
+
 pub fn normalize(payload: &Value) -> Result<Value, io::Error> {
-    let items = payload
-        .as_array()
-        .ok_or_else(|| io::Error::other("Unrecognized alert list"))?;
+    let items = records(payload).ok_or_else(|| io::Error::other("Unrecognized alert list"))?;
     // Nothing in the format tells a quiet board from a broken export.
     let mut partial = items.is_empty();
     let mut alerts = Vec::new();
