@@ -1,0 +1,130 @@
+{
+  "id": "lawton-transit",
+  "name": "Lawton Area Transit System",
+  "shortName": "LATS",
+  "serviceArea": "Lawton, Oklahoma",
+  "brandColor": "#2464A2",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ok"
+  },
+  "bounds": [
+    {
+      "minLat": 34.575,
+      "maxLat": 34.637,
+      "minLon": -98.497,
+      "maxLon": -98.327
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Lawton Area Transit System (LATS), via TripSpark MyRide",
+    "url": "https://ridelats.com/",
+    "license": "No licence or data terms were found on the operator's pages. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "Rt. 1": "1",
+    "Rt. 2": "2",
+    "Rt. 3": "3",
+    "Rt. 4": "4",
+    "Rt. 5": "5",
+    "Rt. 8": "8",
+    "RT6/7": "6/7"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Lawton Area Transit System",
+        "url": "https://myride.ridelats.com",
+        "cacheFileName": "lawton-transit-myride.zip",
+        "tripspark": {
+          "timeZone": "America/Chicago",
+          "sessionTokenArgument": 3
+        }
+      }
+    ],
+    "defaultColor": "#2464A2",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "tripspark",
+        "format": "json",
+        "url": "https://myride.ridelats.com",
+        "dateTimezone": "America/Chicago",
+        "vehicleTimeZone": "America/Chicago",
+        "pollIntervalSeconds": 60,
+        "sessionTokenArgument": 3
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["Rt. 1", "Rt. 2", "Rt. 3", "Rt. 4", "Rt. 5", "Rt. 8", "RT6/7"],
+  "cityPresets": [
+    {
+      "name": "Transfer Center",
+      "lat": 34.6064,
+      "lon": -98.3947
+    },
+    {
+      "name": "Cameron University",
+      "lat": 34.6089,
+      "lon": -98.4323
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["Rt. 1", "Rt. 2", "Rt. 3", "Rt. 4", "Rt. 5", "Rt. 8", "RT6/7"],
+    "routeNames": {
+      "Rt. 1": ["Rt. 1", "Route 1", "Red"],
+      "Rt. 2": ["Rt. 2", "Route 2", "Blue"],
+      "Rt. 3": ["Rt. 3", "Route 3", "Black"],
+      "Rt. 4": ["Rt. 4", "Route 4", "Brown"],
+      "Rt. 5": ["Rt. 5", "Route 5", "Purple"],
+      "Rt. 8": ["Rt. 8", "Route 8", "Yellow"],
+      "RT6/7": ["RT6/7", "Route 6/7", "Grorange"]
+    },
+    "rules": [
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "LATS does not operate on major federal holidays.",
+        "url": "https://ridelats.com/about-lats/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "LATS does not operate on major federal holidays.",
+        "url": "https://ridelats.com/about-lats/"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "tripspark-advisories",
+      "url": "https://myride.ridelats.com",
+      "sessionTokenArgument": 3,
+      "coverage": "partial",
+      "pollIntervalSeconds": 180
+    }
+  ]
+}
