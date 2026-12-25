@@ -9212,6 +9212,23 @@
     }
   },
   {
+    "id": "flixbus-us-lawton-transit-transfercenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Lawton (LATS Transfer Center)",
+        "feedStopIds": [
+          "b7ecf8ef-cc86-406b-9427-b01091cdcf3e"
+        ]
+      },
+      {
+        "agencyId": "lawton-transit",
+        "stationName": "Transfer Center",
+        "stationId": "transfer-center"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-lextran-newtownpike",
     "endpoints": [
       {
