@@ -121,7 +121,8 @@ function headerClock(body: Uint8Array) {
 
 /**
  * GTFS-realtime bodies with one identity decode alike but for the times a notice takes from the
- * header, and a new quarter hour keeps those recent. A body without a header time takes the clock's
+ * header. A new quarter hour, by the clock or by the header, keeps those recent and on the right
+ * day, since every time zone's midnight starts one. A body without a header time takes the clock's
  * instead, so it has no identity.
  */
 async function bodyIdentity(body: Uint8Array, now: number): Promise<string | undefined> {
@@ -130,7 +131,8 @@ async function bodyIdentity(body: Uint8Array, now: number): Promise<string | und
   const timeless = body.slice().fill(0, clock.start, clock.end);
   const digest = await crypto.subtle.digest("SHA-256", timeless as Uint8Array<ArrayBuffer>);
   const hash = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0"));
-  return `${buildGeneration}:${Math.floor(now / 900_000)}:${hash.join("")}`;
+  const quarterHours = [now, clock.at].map((time) => Math.floor(time / 900_000));
+  return [buildGeneration, ...quarterHours, hash.join("")].join(":");
 }
 
 /** A kept value under the time its repeated body states. */

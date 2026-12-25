@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Effect } from "effect";
 import { fetchAgencyAlerts, AlertFetchError } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import { isAlertSourceActive } from "~/infrastructure/realtime/alertSourceActivity";
@@ -16,7 +16,7 @@ import {
   encodeMessage,
   encodeString,
 } from "../helpers/gtfs-rt-binary";
-import { makeStationSchematic } from "../helpers/agency-fixtures";
+import { makeStationSchematic, makeTestManifest } from "../helpers/agency-fixtures";
 
 const { adapterStubs } = vi.hoisted(() => ({
   adapterStubs: new Map<AlertSource["type"], AlertFeedAdapter>(),
@@ -51,6 +51,8 @@ const UNKNOWN_GHD_HTML = readFileSync(
 beforeEach(() => {
   adapterStubs.clear();
 });
+
+afterEach(() => void vi.useRealTimers());
 
 describe("fetchAgencyAlerts (Core alert-source seam)", () => {
   const readableAlert = encodeAlertEntity({
@@ -174,6 +176,39 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
       );
     await read();
     expect((await read()).alerts).toMatchObject([{ id: "trip", affectedRouteIds: ["A"] }]);
+  });
+
+  it("dates an undated stop of service today once a feed stamped before midnight repeats", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    const { cache } = createFakeConditionalCache();
+    const sources: AlertSource[] = [{ type: "gtfs-rt", url: "https://sample.test/undated" }];
+    const read = (at: string) => {
+      vi.setSystemTime(Date.parse(at));
+      const stamp = Date.now() / 1_000 - 12;
+      const body = encodeFeed(stamp, [
+        encodeAlertEntity({
+          id: "stop",
+          effect: 8,
+          selectors: [{ routeId: "A" }],
+          headline: "No bus service.",
+        }),
+      ]);
+      return Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "sample",
+          sources,
+          manifest: makeTestManifest({ timezone: "UTC" }),
+          fetch: async () => new Response(new Uint8Array(body)),
+          now: Date.now,
+          timeZone: "UTC",
+          hostingTarget: "cloudflare",
+          conditionalCache: cache,
+        }),
+      );
+    };
+    // Only a severe notice pushes.
+    expect((await read("2026-12-26T00:00:03Z")).alerts).toMatchObject([{ severity: "normal" }]);
+    expect((await read("2026-12-26T00:01:03Z")).alerts).toMatchObject([{ severity: "severe" }]);
   });
 
   it("keeps a detour that is still listed past its end, though the list repeats itself", async () => {
