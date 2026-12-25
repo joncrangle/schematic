@@ -1,0 +1,2496 @@
+{
+  "viewBoxWidth": 2200,
+  "viewBoxHeight": 1500,
+  "lines": [
+    {
+      "id": "FR1A",
+      "name": "Florence Route 1A",
+      "color": "#FCB71E",
+      "points": [
+        {
+          "x": 1040,
+          "y": 940
+        },
+        {
+          "x": 840,
+          "y": 940
+        },
+        {
+          "x": 680,
+          "y": 940
+        },
+        {
+          "x": 600,
+          "y": 1020
+        },
+        {
+          "x": 520,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "FR1B",
+      "name": "Florence Route 1B",
+      "color": "#E2550E",
+      "points": [
+        {
+          "x": 680,
+          "y": 940
+        },
+        {
+          "x": 600,
+          "y": 860
+        },
+        {
+          "x": 500,
+          "y": 860
+        },
+        {
+          "x": 380,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "FR2",
+      "name": "Florence Route 2",
+      "color": "#562B82",
+      "points": [
+        {
+          "x": 1160,
+          "y": 820
+        },
+        {
+          "x": 1040,
+          "y": 940
+        },
+        {
+          "x": 960,
+          "y": 860
+        },
+        {
+          "x": 880,
+          "y": 780
+        },
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 720,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "FRS2",
+      "name": "Florence Route 2 Saturday",
+      "color": "#562B82",
+      "points": [
+        {
+          "x": 1160,
+          "y": 820
+        },
+        {
+          "x": 1040,
+          "y": 940
+        },
+        {
+          "x": 960,
+          "y": 860
+        },
+        {
+          "x": 880,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "FR3",
+      "name": "Florence Route 3",
+      "color": "#276761",
+      "points": [
+        {
+          "x": 1040,
+          "y": 940
+        },
+        {
+          "x": 1180,
+          "y": 940
+        },
+        {
+          "x": 1280,
+          "y": 1040
+        },
+        {
+          "x": 1380,
+          "y": 1140
+        },
+        {
+          "x": 1280,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "FRS3",
+      "name": "Florence Route 3 Saturday",
+      "color": "#276761",
+      "points": [
+        {
+          "x": 1040,
+          "y": 940
+        },
+        {
+          "x": 1180,
+          "y": 940
+        },
+        {
+          "x": 1280,
+          "y": 1040
+        },
+        {
+          "x": 1380,
+          "y": 1140
+        },
+        {
+          "x": 1280,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "FR4",
+      "name": "Florence Route 4",
+      "color": "#61B5FF",
+      "points": [
+        {
+          "x": 1040,
+          "y": 940
+        },
+        {
+          "x": 1040,
+          "y": 1140
+        },
+        {
+          "x": 1040,
+          "y": 1240
+        },
+        {
+          "x": 980,
+          "y": 1240
+        },
+        {
+          "x": 880,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "FR7-2",
+      "name": "Florence Route 7",
+      "color": "#B7312C",
+      "points": [
+        {
+          "x": 1040,
+          "y": 940
+        },
+        {
+          "x": 1180,
+          "y": 940
+        },
+        {
+          "x": 1400,
+          "y": 940
+        },
+        {
+          "x": 1540,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "FDS-1",
+      "name": "Downtown Shuttle",
+      "color": "#FF9408",
+      "points": [
+        {
+          "x": 1040,
+          "y": 940
+        },
+        {
+          "x": 1100,
+          "y": 1000
+        },
+        {
+          "x": 1120,
+          "y": 1000
+        },
+        {
+          "x": 1180,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "TVE",
+      "name": "Timmonsville",
+      "color": "#C98C61",
+      "points": [
+        {
+          "x": 600,
+          "y": 1020
+        },
+        {
+          "x": 440,
+          "y": 1020
+        },
+        {
+          "x": 270,
+          "y": 1020
+        }
+      ]
+    },
+    {
+      "id": "DFC",
+      "name": "Darlington to Florence Commuter",
+      "color": "#61B5FF",
+      "points": [
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 640,
+          "y": 540
+        },
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 620,
+          "y": 420
+        },
+        {
+          "x": 580,
+          "y": 420
+        },
+        {
+          "x": 530,
+          "y": 470
+        },
+        {
+          "x": 530,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "DART",
+      "name": "Darlington",
+      "color": "#61B5FF",
+      "points": [
+        {
+          "x": 530,
+          "y": 540
+        },
+        {
+          "x": 640,
+          "y": 540
+        },
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 350
+        }
+      ]
+    },
+    {
+      "id": "HART",
+      "name": "Hartsville",
+      "color": "#B43231",
+      "points": [
+        {
+          "x": 340,
+          "y": 430
+        },
+        {
+          "x": 340,
+          "y": 540
+        },
+        {
+          "x": 240,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "SHD",
+      "name": "Society Hill Commuter",
+      "color": "#61B5FF",
+      "points": [
+        {
+          "x": 340,
+          "y": 540
+        },
+        {
+          "x": 580,
+          "y": 300
+        },
+        {
+          "x": 720,
+          "y": 300
+        },
+        {
+          "x": 900,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "LT",
+      "name": "Lake City",
+      "color": "#6563AD",
+      "points": [
+        {
+          "x": 880,
+          "y": 1400
+        },
+        {
+          "x": 1100,
+          "y": 1400
+        },
+        {
+          "x": 1300,
+          "y": 1400
+        }
+      ]
+    },
+    {
+      "id": "Mar",
+      "name": "Marion",
+      "color": "#61B5FF",
+      "points": [
+        {
+          "x": 1800,
+          "y": 900
+        },
+        {
+          "x": 1700,
+          "y": 1000
+        },
+        {
+          "x": 1600,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "Mull",
+      "name": "Mullins",
+      "color": "#61B5FF",
+      "points": [
+        {
+          "x": 1800,
+          "y": 900
+        },
+        {
+          "x": 1920,
+          "y": 900
+        },
+        {
+          "x": 2070,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "MtN",
+      "name": "Mullins to Nichols",
+      "color": "#61B5FF",
+      "points": [
+        {
+          "x": 1800,
+          "y": 900
+        },
+        {
+          "x": 1900,
+          "y": 800
+        },
+        {
+          "x": 2070,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "MtMB",
+      "name": "Marion to Myrtle Beach",
+      "color": "#61B5FF",
+      "points": [
+        {
+          "x": 2000,
+          "y": 1000
+        },
+        {
+          "x": 1700,
+          "y": 1000
+        },
+        {
+          "x": 1840,
+          "y": 1140
+        },
+        {
+          "x": 1940,
+          "y": 1240
+        },
+        {
+          "x": 1940,
+          "y": 1340
+        }
+      ]
+    },
+    {
+      "id": "MBtM",
+      "name": "Myrtle Beach to Marion",
+      "color": "#61B5FF",
+      "points": [
+        {
+          "x": 2000,
+          "y": 1000
+        },
+        {
+          "x": 1700,
+          "y": 1000
+        },
+        {
+          "x": 1840,
+          "y": 1140
+        },
+        {
+          "x": 1940,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "DE",
+      "name": "Dillon Express",
+      "color": "#E6AD2A",
+      "points": [
+        {
+          "x": 1640,
+          "y": 560
+        },
+        {
+          "x": 1640,
+          "y": 660
+        },
+        {
+          "x": 1640,
+          "y": 750
+        }
+      ]
+    },
+    {
+      "id": "HDC",
+      "name": "Hamer-Dillon Connect",
+      "color": "#61B5FF",
+      "points": [
+        {
+          "x": 1760,
+          "y": 440
+        },
+        {
+          "x": 1640,
+          "y": 560
+        },
+        {
+          "x": 1640,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "LDC",
+      "name": "Latta-Dillon Connect",
+      "color": "#61B5FF",
+      "points": [
+        {
+          "x": 1640,
+          "y": 560
+        },
+        {
+          "x": 1520,
+          "y": 680
+        },
+        {
+          "x": 1520,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "MCB",
+      "name": "McCall-Clio-Bennettsville",
+      "color": "#61B5FF",
+      "points": [
+        {
+          "x": 1340,
+          "y": 440
+        },
+        {
+          "x": 1470,
+          "y": 440
+        },
+        {
+          "x": 1530,
+          "y": 380
+        },
+        {
+          "x": 1530,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "BE",
+      "name": "Bennettsville Express",
+      "color": "#61B5FF",
+      "points": [
+        {
+          "x": 1180,
+          "y": 440
+        },
+        {
+          "x": 1340,
+          "y": 440
+        },
+        {
+          "x": 1240,
+          "y": 340
+        },
+        {
+          "x": 1240,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "CC",
+      "name": "Cheraw Connect",
+      "color": "#61B5FF",
+      "points": [
+        {
+          "x": 1340,
+          "y": 440
+        },
+        {
+          "x": 1240,
+          "y": 340
+        },
+        {
+          "x": 1240,
+          "y": 240
+        },
+        {
+          "x": 1220,
+          "y": 220
+        },
+        {
+          "x": 1020,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "Chraw",
+      "name": "Cheraw Express",
+      "color": "#C42832",
+      "points": [
+        {
+          "x": 1020,
+          "y": 220
+        },
+        {
+          "x": 940,
+          "y": 140
+        },
+        {
+          "x": 860,
+          "y": 140
+        },
+        {
+          "x": 680,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "PGL",
+      "name": "Pageland",
+      "color": "#61B5FF",
+      "points": [
+        {
+          "x": 260,
+          "y": 160
+        },
+        {
+          "x": 390,
+          "y": 160
+        },
+        {
+          "x": 500,
+          "y": 160
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "florence-transit-center",
+      "name": "Florence Transit Center",
+      "x": 1040,
+      "y": 940,
+      "lines": ["FR1A", "FR2", "FRS2", "FR3", "FRS3", "FR4", "FR7-2", "FDS-1"],
+      "label": {
+        "x": 1026,
+        "y": 994,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sc-works",
+      "name": "SC Works",
+      "x": 840,
+      "y": 940,
+      "lines": ["FR1A"],
+      "label": {
+        "x": 840,
+        "y": 910,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-florence",
+      "name": "Walmart, Florence",
+      "x": 680,
+      "y": 940,
+      "lines": ["FR1A", "FR1B"],
+      "label": {
+        "x": 705,
+        "y": 964,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "florence-housing",
+      "name": "Florence Housing Authority",
+      "x": 600,
+      "y": 1020,
+      "lines": ["FR1A", "TVE"],
+      "label": {
+        "x": 627,
+        "y": 1020,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "old-ebenezer-rd",
+      "name": "Old Ebenezer Rd (Food Lion)",
+      "x": 520,
+      "y": 1100,
+      "lines": ["FR1A"],
+      "label": {
+        "x": 520,
+        "y": 1140,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "target-florence",
+      "name": "Target",
+      "x": 600,
+      "y": 860,
+      "lines": ["FR1B"],
+      "label": {
+        "x": 600,
+        "y": 830,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "magnolia-mall",
+      "name": "Magnolia Mall",
+      "x": 500,
+      "y": 860,
+      "lines": ["FR1B"],
+      "label": {
+        "x": 500,
+        "y": 900,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "publix-florence",
+      "name": "Publix",
+      "x": 380,
+      "y": 860,
+      "lines": ["FR1B"],
+      "label": {
+        "x": 380,
+        "y": 830,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "timmonsville-library",
+      "name": "Timmonsville Library",
+      "x": 440,
+      "y": 1020,
+      "lines": ["TVE"],
+      "label": {
+        "x": 440,
+        "y": 990,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "timmonsville-piggly-wiggly",
+      "name": "Piggly Wiggly, Timmonsville",
+      "x": 270,
+      "y": 1020,
+      "lines": ["TVE"],
+      "label": {
+        "x": 270,
+        "y": 1060,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "w-darlington-food-lion",
+      "name": "W Darlington St (Food Lion)",
+      "x": 960,
+      "y": 860,
+      "lines": ["FR2", "FRS2"],
+      "label": {
+        "x": 933,
+        "y": 860,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "n-cashua-dr",
+      "name": "N Cashua Dr",
+      "x": 880,
+      "y": 780,
+      "lines": ["FR2", "FRS2"],
+      "label": {
+        "x": 853,
+        "y": 780,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "w-lucas-ta",
+      "name": "W Lucas St (T/A)",
+      "x": 800,
+      "y": 700,
+      "lines": ["FR2"],
+      "label": {
+        "x": 773,
+        "y": 700,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "florence-darlington-tech",
+      "name": "FDTC Main Campus",
+      "x": 720,
+      "y": 620,
+      "lines": ["FR2", "DFC"],
+      "label": {
+        "x": 747,
+        "y": 620,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "iga-quinby",
+      "name": "IGA Quinby",
+      "x": 1160,
+      "y": 820,
+      "lines": ["FR2", "FRS2"],
+      "label": {
+        "x": 1187,
+        "y": 820,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mcleod",
+      "name": "McLeod Hospital",
+      "x": 1180,
+      "y": 940,
+      "lines": ["FR3", "FRS3", "FR7-2", "FDS-1"],
+      "label": {
+        "x": 1190,
+        "y": 910,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "circle-park",
+      "name": "Circle Park",
+      "x": 1100,
+      "y": 1000,
+      "lines": ["FDS-1"],
+      "label": {
+        "x": 1105,
+        "y": 1040,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "veterans-affairs",
+      "name": "Veterans Affairs",
+      "x": 1280,
+      "y": 1040,
+      "lines": ["FR3", "FRS3"],
+      "label": {
+        "x": 1307,
+        "y": 1040,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gilbert-dr",
+      "name": "Gilbert Dr",
+      "x": 1380,
+      "y": 1140,
+      "lines": ["FR3", "FRS3"],
+      "label": {
+        "x": 1407,
+        "y": 1140,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "musc-florence",
+      "name": "MUSC Florence",
+      "x": 1280,
+      "y": 1240,
+      "lines": ["FR3", "FRS3"],
+      "label": {
+        "x": 1307,
+        "y": 1240,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "e-palmetto-food-lion",
+      "name": "E Palmetto St (Food Lion)",
+      "x": 1400,
+      "y": 940,
+      "lines": ["FR7-2"],
+      "label": {
+        "x": 1400,
+        "y": 980,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fmu-founders-hall",
+      "name": "FMU Founders Hall",
+      "x": 1540,
+      "y": 940,
+      "lines": ["FR7-2"],
+      "label": {
+        "x": 1540,
+        "y": 910,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-s-irby",
+      "name": "Walmart (S Irby St)",
+      "x": 1040,
+      "y": 1140,
+      "lines": ["FR4"],
+      "label": {
+        "x": 1067,
+        "y": 1140,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "social-services-florence",
+      "name": "Social Services, Florence",
+      "x": 1040,
+      "y": 1240,
+      "lines": ["FR4"],
+      "label": {
+        "x": 1040,
+        "y": 1280,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "2nd-loop-food-lion",
+      "name": "2nd Loop Rd (Food Lion)",
+      "x": 880,
+      "y": 1140,
+      "lines": ["FR4"],
+      "label": {
+        "x": 880,
+        "y": 1110,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-darlington",
+      "name": "Walmart, Darlington",
+      "x": 640,
+      "y": 540,
+      "lines": ["DFC", "DART"],
+      "label": {
+        "x": 667,
+        "y": 540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "public-square",
+      "name": "Public Square",
+      "x": 640,
+      "y": 440,
+      "lines": ["DFC", "DART"],
+      "label": {
+        "x": 667,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bi-lo-darlington",
+      "name": "Bi Lo, Darlington",
+      "x": 530,
+      "y": 540,
+      "lines": ["DFC", "DART"],
+      "label": {
+        "x": 530,
+        "y": 580,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "darlington-school-offices",
+      "name": "School District Offices",
+      "x": 640,
+      "y": 350,
+      "lines": ["DART"],
+      "label": {
+        "x": 667,
+        "y": 350,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-hartsville",
+      "name": "Walmart, Hartsville",
+      "x": 340,
+      "y": 540,
+      "lines": ["HART", "SHD"],
+      "label": {
+        "x": 313,
+        "y": 540,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "governors-school",
+      "name": "Governor's School",
+      "x": 340,
+      "y": 430,
+      "lines": ["HART"],
+      "label": {
+        "x": 340,
+        "y": 400,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "carolina-pines",
+      "name": "Carolina Pines Hospital",
+      "x": 240,
+      "y": 640,
+      "lines": ["HART"],
+      "label": {
+        "x": 240,
+        "y": 680,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dovesville",
+      "name": "Dovesville",
+      "x": 720,
+      "y": 300,
+      "lines": ["SHD"],
+      "label": {
+        "x": 720,
+        "y": 270,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "society-hill",
+      "name": "Society Hill",
+      "x": 900,
+      "y": 300,
+      "lines": ["SHD"],
+      "label": {
+        "x": 927,
+        "y": 300,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-lake-city",
+      "name": "Walmart, Lake City",
+      "x": 880,
+      "y": 1400,
+      "lines": ["LT"],
+      "label": {
+        "x": 880,
+        "y": 1370,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lake-city-library",
+      "name": "Lake City Library",
+      "x": 1100,
+      "y": 1400,
+      "lines": ["LT"],
+      "label": {
+        "x": 1100,
+        "y": 1370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lake-city-tech",
+      "name": "FDTC Lake City",
+      "x": 1300,
+      "y": 1400,
+      "lines": ["LT"],
+      "label": {
+        "x": 1300,
+        "y": 1370,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-marion",
+      "name": "Walmart, Marion–Mullins",
+      "x": 1800,
+      "y": 900,
+      "lines": ["Mar", "Mull", "MtN"],
+      "label": {
+        "x": 1773,
+        "y": 886,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "marion-iga",
+      "name": "Marion IGA",
+      "x": 1700,
+      "y": 1000,
+      "lines": ["Mar", "MtMB", "MBtM"],
+      "label": {
+        "x": 1673,
+        "y": 1000,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "marion-food-lion",
+      "name": "Food Lion, Marion",
+      "x": 1600,
+      "y": 1100,
+      "lines": ["Mar"],
+      "label": {
+        "x": 1573,
+        "y": 1100,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "musc-marion",
+      "name": "MUSC, Marion",
+      "x": 1920,
+      "y": 900,
+      "lines": ["Mull"],
+      "label": {
+        "x": 1920,
+        "y": 940,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mullins-library",
+      "name": "Mullins Library",
+      "x": 2070,
+      "y": 900,
+      "lines": ["Mull"],
+      "label": {
+        "x": 2070,
+        "y": 940,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nichols-dma",
+      "name": "Nichols (DMA)",
+      "x": 2070,
+      "y": 800,
+      "lines": ["MtN"],
+      "label": {
+        "x": 2070,
+        "y": 770,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dollar-general-mullins",
+      "name": "Dollar General, Mullins",
+      "x": 2000,
+      "y": 1000,
+      "lines": ["MtMB", "MBtM"],
+      "label": {
+        "x": 2000,
+        "y": 1040,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "aynor",
+      "name": "Aynor",
+      "x": 1840,
+      "y": 1140,
+      "lines": ["MtMB", "MBtM"],
+      "label": {
+        "x": 1867,
+        "y": 1140,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "myrtle-beach-skywheel",
+      "name": "Myrtle Beach SkyWheel",
+      "x": 1940,
+      "y": 1240,
+      "lines": ["MtMB", "MBtM"],
+      "label": {
+        "x": 1967,
+        "y": 1240,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "doubletree-resort",
+      "name": "DoubleTree Resort",
+      "x": 1940,
+      "y": 1340,
+      "lines": ["MtMB"],
+      "label": {
+        "x": 1967,
+        "y": 1340,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-dillon",
+      "name": "Walmart, Dillon",
+      "x": 1640,
+      "y": 560,
+      "lines": ["DE", "HDC", "LDC"],
+      "label": {
+        "x": 1667,
+        "y": 560,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mcleod-dillon",
+      "name": "McLeod Dillon",
+      "x": 1640,
+      "y": 660,
+      "lines": ["DE", "HDC"],
+      "label": {
+        "x": 1667,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dillon-library",
+      "name": "Dillon Library",
+      "x": 1640,
+      "y": 750,
+      "lines": ["DE"],
+      "label": {
+        "x": 1667,
+        "y": 750,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hamer",
+      "name": "Hamer Post Office",
+      "x": 1760,
+      "y": 440,
+      "lines": ["HDC"],
+      "label": {
+        "x": 1787,
+        "y": 440,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "latta-library",
+      "name": "Latta Library",
+      "x": 1520,
+      "y": 760,
+      "lines": ["LDC"],
+      "label": {
+        "x": 1493,
+        "y": 760,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "carlie-cs",
+      "name": "Carlie C's IGA",
+      "x": 1340,
+      "y": 440,
+      "lines": ["MCB", "BE", "CC"],
+      "label": {
+        "x": 1340,
+        "y": 480,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bennettsville-caresouth",
+      "name": "CareSouth, W Main St",
+      "x": 1240,
+      "y": 340,
+      "lines": ["BE", "CC"],
+      "label": {
+        "x": 1267,
+        "y": 340,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-bennettsville",
+      "name": "Walmart, Bennettsville",
+      "x": 1240,
+      "y": 240,
+      "lines": ["BE", "CC"],
+      "label": {
+        "x": 1267,
+        "y": 240,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fletcher-st",
+      "name": "Fletcher St",
+      "x": 1180,
+      "y": 440,
+      "lines": ["BE"],
+      "label": {
+        "x": 1153,
+        "y": 440,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "clio",
+      "name": "Clio",
+      "x": 1470,
+      "y": 440,
+      "lines": ["MCB"],
+      "label": {
+        "x": 1470,
+        "y": 480,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mccoll",
+      "name": "McColl",
+      "x": 1530,
+      "y": 280,
+      "lines": ["MCB"],
+      "label": {
+        "x": 1557,
+        "y": 280,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-cheraw",
+      "name": "Walmart, Cheraw",
+      "x": 1020,
+      "y": 220,
+      "lines": ["CC", "Chraw"],
+      "label": {
+        "x": 1020,
+        "y": 260,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mcleod-cheraw",
+      "name": "McLeod Cheraw",
+      "x": 860,
+      "y": 140,
+      "lines": ["Chraw"],
+      "label": {
+        "x": 860,
+        "y": 110,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cheraw-iga",
+      "name": "Cheraw IGA",
+      "x": 680,
+      "y": 140,
+      "lines": ["Chraw"],
+      "label": {
+        "x": 680,
+        "y": 110,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pageland-kjs",
+      "name": "KJ's Market",
+      "x": 390,
+      "y": 160,
+      "lines": ["PGL"],
+      "label": {
+        "x": 390,
+        "y": 200,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pageland-food-lion",
+      "name": "Food Lion, Pageland",
+      "x": 500,
+      "y": 160,
+      "lines": ["PGL"],
+      "label": {
+        "x": 500,
+        "y": 130,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pageland-dollar-general",
+      "name": "Dollar General, Pageland",
+      "x": 260,
+      "y": 160,
+      "lines": ["PGL"],
+      "label": {
+        "x": 260,
+        "y": 130,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "FR1A": [
+      "florence-transit-center",
+      "sc-works",
+      "walmart-florence",
+      "florence-housing",
+      "old-ebenezer-rd"
+    ],
+    "FR1B": ["walmart-florence", "target-florence", "magnolia-mall", "publix-florence"],
+    "FR2": [
+      "iga-quinby",
+      "florence-transit-center",
+      "w-darlington-food-lion",
+      "n-cashua-dr",
+      "w-lucas-ta",
+      "florence-darlington-tech"
+    ],
+    "FRS2": ["iga-quinby", "florence-transit-center", "w-darlington-food-lion", "n-cashua-dr"],
+    "FR3": ["florence-transit-center", "mcleod", "veterans-affairs", "gilbert-dr", "musc-florence"],
+    "FRS3": [
+      "florence-transit-center",
+      "mcleod",
+      "veterans-affairs",
+      "gilbert-dr",
+      "musc-florence"
+    ],
+    "FR4": [
+      "florence-transit-center",
+      "walmart-s-irby",
+      "social-services-florence",
+      "2nd-loop-food-lion"
+    ],
+    "FR7-2": ["florence-transit-center", "mcleod", "e-palmetto-food-lion", "fmu-founders-hall"],
+    "FDS-1": ["florence-transit-center", "circle-park", "mcleod"],
+    "TVE": ["florence-housing", "timmonsville-library", "timmonsville-piggly-wiggly"],
+    "DFC": ["florence-darlington-tech", "walmart-darlington", "public-square", "bi-lo-darlington"],
+    "DART": [
+      "bi-lo-darlington",
+      "walmart-darlington",
+      "public-square",
+      "darlington-school-offices"
+    ],
+    "HART": ["governors-school", "walmart-hartsville", "carolina-pines"],
+    "SHD": ["walmart-hartsville", "dovesville", "society-hill"],
+    "LT": ["walmart-lake-city", "lake-city-library", "lake-city-tech"],
+    "Mar": ["walmart-marion", "marion-iga", "marion-food-lion"],
+    "Mull": ["walmart-marion", "musc-marion", "mullins-library"],
+    "MtN": ["walmart-marion", "nichols-dma"],
+    "MtMB": [
+      "dollar-general-mullins",
+      "marion-iga",
+      "aynor",
+      "myrtle-beach-skywheel",
+      "doubletree-resort"
+    ],
+    "MBtM": ["dollar-general-mullins", "marion-iga", "aynor", "myrtle-beach-skywheel"],
+    "DE": ["walmart-dillon", "mcleod-dillon", "dillon-library"],
+    "HDC": ["hamer", "walmart-dillon", "mcleod-dillon"],
+    "LDC": ["walmart-dillon", "latta-library"],
+    "MCB": ["carlie-cs", "clio", "mccoll"],
+    "BE": ["fletcher-st", "carlie-cs", "bennettsville-caresouth", "walmart-bennettsville"],
+    "CC": ["carlie-cs", "bennettsville-caresouth", "walmart-bennettsville", "walmart-cheraw"],
+    "Chraw": ["walmart-cheraw", "mcleod-cheraw", "cheraw-iga"],
+    "PGL": ["pageland-dollar-general", "pageland-kjs", "pageland-food-lion"]
+  },
+  "stationAliases": {
+    "id:2": "florence-transit-center",
+    "id:4138246": "sc-works",
+    "id:4138059": "sc-works",
+    "id:4138242": "walmart-florence",
+    "id:7741977": "florence-housing",
+    "id:4138067": "old-ebenezer-rd",
+    "id:4138074": "target-florence",
+    "id:8483686": "magnolia-mall",
+    "id:1618": "publix-florence",
+    "id:8447695": "timmonsville-library",
+    "id:8374120": "timmonsville-piggly-wiggly",
+    "id:4234550": "w-darlington-food-lion",
+    "id:4231790": "n-cashua-dr",
+    "id:4234525": "n-cashua-dr",
+    "id:4232056": "w-lucas-ta",
+    "id:4234342": "w-lucas-ta",
+    "id:4234341": "florence-darlington-tech",
+    "id:4229423": "iga-quinby",
+    "id:4236979": "mcleod",
+    "id:4391843": "mcleod",
+    "id:4281072": "circle-park",
+    "id:4235514": "veterans-affairs",
+    "id:4235726": "gilbert-dr",
+    "id:4235777": "musc-florence",
+    "id:4391844": "e-palmetto-food-lion",
+    "id:4249410": "fmu-founders-hall",
+    "id:4241525": "walmart-s-irby",
+    "id:4241308": "social-services-florence",
+    "id:4238388": "2nd-loop-food-lion",
+    "id:4270621": "walmart-darlington",
+    "id:4393125": "walmart-darlington",
+    "id:4355047": "public-square",
+    "id:4358848": "public-square",
+    "id:4271205": "public-square",
+    "id:4270612": "bi-lo-darlington",
+    "id:4271927": "darlington-school-offices",
+    "id:4868212": "walmart-hartsville",
+    "id:7718846": "walmart-hartsville",
+    "id:1584": "governors-school",
+    "id:1606": "carolina-pines",
+    "id:7718844": "dovesville",
+    "id:7718882": "dovesville",
+    "id:7718836": "society-hill",
+    "id:4276937": "walmart-lake-city",
+    "id:4279044": "lake-city-library",
+    "id:4277081": "lake-city-tech",
+    "id:8318046": "walmart-marion",
+    "id:8320724": "marion-iga",
+    "id:4414750": "marion-iga",
+    "id:4414724": "marion-iga",
+    "id:8320713": "marion-food-lion",
+    "id:8318967": "musc-marion",
+    "id:8331461": "mullins-library",
+    "id:8319499": "nichols-dma",
+    "id:4289133": "dollar-general-mullins",
+    "id:4410317": "aynor",
+    "id:4414721": "aynor",
+    "id:4413517": "myrtle-beach-skywheel",
+    "id:4414706": "myrtle-beach-skywheel",
+    "id:9211768": "doubletree-resort",
+    "id:912": "walmart-dillon",
+    "id:5936789": "mcleod-dillon",
+    "id:5941070": "dillon-library",
+    "id:5952429": "hamer",
+    "id:5941463": "latta-library",
+    "id:6329709": "carlie-cs",
+    "id:7877638": "bennettsville-caresouth",
+    "id:6329695": "bennettsville-caresouth",
+    "id:6329707": "bennettsville-caresouth",
+    "id:7877646": "walmart-bennettsville",
+    "id:6329697": "walmart-bennettsville",
+    "id:6329705": "walmart-bennettsville",
+    "id:7877652": "fletcher-st",
+    "id:5628070": "clio",
+    "id:5624808": "mccoll",
+    "id:6208225": "walmart-cheraw",
+    "id:6329700": "walmart-cheraw",
+    "id:1034": "mcleod-cheraw",
+    "id:6208246": "cheraw-iga",
+    "id:9366778": "pageland-kjs",
+    "id:1546": "pageland-food-lion",
+    "id:1557": "pageland-dollar-general"
+  },
+  "badges": [
+    {
+      "line": "FR1A",
+      "num": "FR1A",
+      "x": 773,
+      "y": 902,
+      "color": "#FCB71E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "FR1B",
+      "num": "FR1B",
+      "x": 440,
+      "y": 830,
+      "color": "#E2550E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "FR2",
+      "num": "FR2",
+      "x": 850,
+      "y": 696,
+      "color": "#562B82",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "FRS2",
+      "num": "FRS2",
+      "x": 1073,
+      "y": 853,
+      "color": "#562B82",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "FR3",
+      "num": "FR3",
+      "x": 1303,
+      "y": 1117,
+      "color": "#276761",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "FRS3",
+      "num": "FRS3",
+      "x": 1303,
+      "y": 1163,
+      "color": "#276761",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "FR4",
+      "num": "FR4",
+      "x": 1010,
+      "y": 1190,
+      "color": "#61B5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "FR7-2",
+      "num": "FR7-2",
+      "x": 1122,
+      "y": 907,
+      "color": "#B7312C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "FDS-1",
+      "num": "FDS-1",
+      "x": 1156,
+      "y": 1006,
+      "color": "#FF9408",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TVE",
+      "num": "TVE",
+      "x": 407,
+      "y": 1050,
+      "color": "#C98C61",
+      "textColor": "#000000"
+    },
+    {
+      "line": "DFC",
+      "num": "DFC",
+      "x": 653,
+      "y": 607,
+      "color": "#61B5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "DART",
+      "num": "DART",
+      "x": 678,
+      "y": 384,
+      "color": "#61B5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "HART",
+      "num": "HART",
+      "x": 308,
+      "y": 480,
+      "color": "#B43231",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SHD",
+      "num": "SHD",
+      "x": 620,
+      "y": 272,
+      "color": "#61B5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "LT",
+      "num": "LT",
+      "x": 990,
+      "y": 1432,
+      "color": "#6563AD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Mar",
+      "num": "Mar",
+      "x": 1670,
+      "y": 1078,
+      "color": "#61B5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Mull",
+      "num": "Mull",
+      "x": 1990,
+      "y": 868,
+      "color": "#61B5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "MtN",
+      "num": "MtN",
+      "x": 1970,
+      "y": 768,
+      "color": "#61B5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "MtMB",
+      "num": "MtMB",
+      "x": 1908,
+      "y": 1290,
+      "color": "#61B5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "MBtM",
+      "num": "MBtM",
+      "x": 1743,
+      "y": 1097,
+      "color": "#61B5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "DE",
+      "num": "DE",
+      "x": 1608,
+      "y": 710,
+      "color": "#E6AD2A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "HDC",
+      "num": "HDC",
+      "x": 1680,
+      "y": 480,
+      "color": "#61B5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "LDC",
+      "num": "LDC",
+      "x": 1552,
+      "y": 700,
+      "color": "#61B5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "MCB",
+      "num": "MCB",
+      "x": 1405,
+      "y": 408,
+      "color": "#61B5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "BE",
+      "num": "BE",
+      "x": 1213,
+      "y": 478,
+      "color": "#61B5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "CC",
+      "num": "CC",
+      "x": 1120,
+      "y": 252,
+      "color": "#61B5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Chraw",
+      "num": "Chraw",
+      "x": 770,
+      "y": 172,
+      "color": "#C42832",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "PGL",
+      "num": "PGL",
+      "x": 309,
+      "y": 190,
+      "color": "#61B5FF",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 79,
+      "maxX": 2200,
+      "minY": 48,
+      "maxY": 1450
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.4201,
+    "refLonEast": -78.8778,
+    "refXWest": 260,
+    "refXEast": 1940,
+    "refLatNorth": 34.7585,
+    "refLatSouth": 33.6942,
+    "refYNorth": 160,
+    "refYSouth": 1240
+  },
+  "stationIndex": [
+    {
+      "id": "4238388",
+      "schematicId": "2nd-loop-food-lion",
+      "name": "2nd Loop Rd (Food Lion)",
+      "lat": 34.167076110839844,
+      "lon": -79.78892517089844,
+      "lines": ["FR4"],
+      "platformIds": ["4238388"],
+      "departureRouteIds": ["3914"]
+    },
+    {
+      "id": "aynor",
+      "schematicId": "aynor",
+      "name": "Aynor",
+      "lat": 33.994468688964844,
+      "lon": -79.2031021118164,
+      "lines": ["MBtM", "MtMB"],
+      "platformIds": ["4410317", "4414721"],
+      "departureRouteIds": ["3965", "6341"]
+    },
+    {
+      "id": "4270612",
+      "schematicId": "bi-lo-darlington",
+      "name": "Bi Lo, Darlington",
+      "lat": 34.29198455810547,
+      "lon": -79.89051055908203,
+      "lines": ["DART", "DFC"],
+      "platformIds": ["4270612"],
+      "departureRouteIds": ["3953", "6339"]
+    },
+    {
+      "id": "bennettsville-caresouth",
+      "schematicId": "bennettsville-caresouth",
+      "name": "CareSouth, W Main St",
+      "lat": 34.61600112915039,
+      "lon": -79.6859130859375,
+      "lines": ["BE", "CC"],
+      "platformIds": ["6329695", "6329707", "7877638"],
+      "departureRouteIds": ["4041", "5183"]
+    },
+    {
+      "id": "6329709",
+      "schematicId": "carlie-cs",
+      "name": "Carlie C's IGA",
+      "lat": 34.611114501953125,
+      "lon": -79.67442321777344,
+      "lines": ["BE", "CC", "MCB"],
+      "platformIds": ["6329709"],
+      "departureRouteIds": ["4041", "5183", "6343"]
+    },
+    {
+      "id": "1606",
+      "schematicId": "carolina-pines",
+      "name": "Carolina Pines Hospital",
+      "lat": 34.34915542602539,
+      "lon": -80.10482025146484,
+      "lines": ["HART"],
+      "platformIds": ["1606"],
+      "departureRouteIds": ["4411"]
+    },
+    {
+      "id": "6208246",
+      "schematicId": "cheraw-iga",
+      "name": "Cheraw IGA",
+      "lat": 34.68783187866211,
+      "lon": -79.89850616455078,
+      "lines": ["Chraw"],
+      "platformIds": ["6208246"],
+      "departureRouteIds": ["5114"]
+    },
+    {
+      "id": "4281072",
+      "schematicId": "circle-park",
+      "name": "Circle Park",
+      "lat": 34.19437789916992,
+      "lon": -79.77030181884766,
+      "lines": ["FDS-1"],
+      "platformIds": ["4281072"],
+      "departureRouteIds": ["3960"]
+    },
+    {
+      "id": "5628070",
+      "schematicId": "clio",
+      "name": "Clio",
+      "lat": 34.57991409301758,
+      "lon": -79.54589080810547,
+      "lines": ["MCB"],
+      "platformIds": ["5628070"],
+      "departureRouteIds": ["6343"]
+    },
+    {
+      "id": "social-services-florence",
+      "schematicId": "social-services-florence",
+      "name": "Social Services, Florence",
+      "lat": 34.144832611083984,
+      "lon": -79.77227020263672,
+      "lines": ["FR4"],
+      "platformIds": ["4241308"],
+      "departureRouteIds": ["3914"]
+    },
+    {
+      "id": "5941070",
+      "schematicId": "dillon-library",
+      "name": "Dillon Library",
+      "lat": 34.414283752441406,
+      "lon": -79.3667221069336,
+      "lines": ["DE"],
+      "platformIds": ["5941070"],
+      "departureRouteIds": ["4936"]
+    },
+    {
+      "id": "pageland-dollar-general",
+      "schematicId": "pageland-dollar-general",
+      "name": "Dollar General, Pageland",
+      "lat": 34.75853729248047,
+      "lon": -80.42007446289062,
+      "lines": ["PGL"],
+      "platformIds": ["1557"],
+      "departureRouteIds": ["6350"]
+    },
+    {
+      "id": "4289133",
+      "schematicId": "dollar-general-mullins",
+      "name": "Dollar General, Mullins",
+      "lat": 34.19780731201172,
+      "lon": -79.26180267333984,
+      "lines": ["MBtM", "MtMB"],
+      "platformIds": ["4289133"],
+      "departureRouteIds": ["3965", "6341"]
+    },
+    {
+      "id": "doubletree-resort",
+      "schematicId": "doubletree-resort",
+      "name": "DoubleTree Resort",
+      "lat": 33.659366607666016,
+      "lon": -78.91921997070312,
+      "lines": ["MtMB"],
+      "platformIds": ["9211768"],
+      "departureRouteIds": ["3965"]
+    },
+    {
+      "id": "dovesville",
+      "schematicId": "dovesville",
+      "name": "Dovesville",
+      "lat": 34.40375900268555,
+      "lon": -79.89415740966797,
+      "lines": ["SHD"],
+      "platformIds": ["7718844", "7718882"],
+      "departureRouteIds": ["5791"]
+    },
+    {
+      "id": "4391844",
+      "schematicId": "e-palmetto-food-lion",
+      "name": "E Palmetto St (Food Lion)",
+      "lat": 34.19685363769531,
+      "lon": -79.70357513427734,
+      "lines": ["FR7-2"],
+      "platformIds": ["4391844"],
+      "departureRouteIds": ["3916"]
+    },
+    {
+      "id": "4277081",
+      "schematicId": "lake-city-tech",
+      "name": "FDTC Lake City",
+      "lat": 33.84737777709961,
+      "lon": -79.77030181884766,
+      "lines": ["LT"],
+      "platformIds": ["4277081"],
+      "departureRouteIds": ["3957"]
+    },
+    {
+      "id": "7877652",
+      "schematicId": "fletcher-st",
+      "name": "Fletcher St",
+      "lat": 34.60814666748047,
+      "lon": -79.70431518554688,
+      "lines": ["BE"],
+      "platformIds": ["7877652"],
+      "departureRouteIds": ["4041"]
+    },
+    {
+      "id": "7741977",
+      "schematicId": "florence-housing",
+      "name": "Florence Housing Authority",
+      "lat": 34.17726135253906,
+      "lon": -79.82638549804688,
+      "lines": ["FR1A", "TVE"],
+      "platformIds": ["7741977"],
+      "departureRouteIds": ["3822", "5986"]
+    },
+    {
+      "id": "2",
+      "schematicId": "florence-transit-center",
+      "name": "Florence Transit Center",
+      "lat": 34.200035095214844,
+      "lon": -79.7692642211914,
+      "lines": ["FDS-1", "FR1A", "FR2", "FR3", "FR4", "FR7-2", "FRS2", "FRS3"],
+      "platformIds": ["2"],
+      "departureRouteIds": ["3822", "3895", "3912", "3914", "3916", "3960", "6335", "6336"]
+    },
+    {
+      "id": "florence-darlington-tech",
+      "schematicId": "florence-darlington-tech",
+      "name": "FDTC Main Campus",
+      "lat": 34.24512481689453,
+      "lon": -79.81464385986328,
+      "lines": ["DFC", "FR2"],
+      "platformIds": ["4234341"],
+      "departureRouteIds": ["3895", "6339"]
+    },
+    {
+      "id": "4249410",
+      "schematicId": "fmu-founders-hall",
+      "name": "FMU Founders Hall",
+      "lat": 34.19244384765625,
+      "lon": -79.65487670898438,
+      "lines": ["FR7-2"],
+      "platformIds": ["4249410"],
+      "departureRouteIds": ["3916"]
+    },
+    {
+      "id": "8320713",
+      "schematicId": "marion-food-lion",
+      "name": "Food Lion, Marion",
+      "lat": 34.19477081298828,
+      "lon": -79.39567565917969,
+      "lines": ["Mar"],
+      "platformIds": ["8320713"],
+      "departureRouteIds": ["5974"]
+    },
+    {
+      "id": "1546",
+      "schematicId": "pageland-food-lion",
+      "name": "Food Lion, Pageland",
+      "lat": 34.774227142333984,
+      "lon": -80.38093566894531,
+      "lines": ["PGL"],
+      "platformIds": ["1546"],
+      "departureRouteIds": ["6350"]
+    },
+    {
+      "id": "4235726",
+      "schematicId": "gilbert-dr",
+      "name": "Gilbert Dr",
+      "lat": 34.169227600097656,
+      "lon": -79.73065948486328,
+      "lines": ["FR3", "FRS3"],
+      "platformIds": ["4235726"],
+      "departureRouteIds": ["3912", "6336"]
+    },
+    {
+      "id": "1584",
+      "schematicId": "governors-school",
+      "name": "Governor's School",
+      "lat": 34.37407684326172,
+      "lon": -80.06709289550781,
+      "lines": ["HART"],
+      "platformIds": ["1584"],
+      "departureRouteIds": ["4411"]
+    },
+    {
+      "id": "5952429",
+      "schematicId": "hamer",
+      "name": "Hamer Post Office",
+      "lat": 34.476951599121094,
+      "lon": -79.32656860351562,
+      "lines": ["HDC"],
+      "platformIds": ["5952429"],
+      "departureRouteIds": ["6345"]
+    },
+    {
+      "id": "4229423",
+      "schematicId": "iga-quinby",
+      "name": "IGA Quinby",
+      "lat": 34.228240966796875,
+      "lon": -79.74078369140625,
+      "lines": ["FR2", "FRS2"],
+      "platformIds": ["4229423"],
+      "departureRouteIds": ["3895", "6335"]
+    },
+    {
+      "id": "9366778",
+      "schematicId": "pageland-kjs",
+      "name": "KJ's Market",
+      "lat": 34.76664733886719,
+      "lon": -80.3895492553711,
+      "lines": ["PGL"],
+      "platformIds": ["9366778"],
+      "departureRouteIds": ["6350"]
+    },
+    {
+      "id": "4279044",
+      "schematicId": "lake-city-library",
+      "name": "Lake City Library",
+      "lat": 33.87129592895508,
+      "lon": -79.75183868408203,
+      "lines": ["LT"],
+      "platformIds": ["4279044"],
+      "departureRouteIds": ["3957"]
+    },
+    {
+      "id": "5941463",
+      "schematicId": "latta-library",
+      "name": "Latta Library",
+      "lat": 34.3390007019043,
+      "lon": -79.4342269897461,
+      "lines": ["LDC"],
+      "platformIds": ["5941463"],
+      "departureRouteIds": ["6344"]
+    },
+    {
+      "id": "8483686",
+      "schematicId": "magnolia-mall",
+      "name": "Magnolia Mall",
+      "lat": 34.189979553222656,
+      "lon": -79.83271026611328,
+      "lines": ["FR1B"],
+      "platformIds": ["8483686"],
+      "departureRouteIds": ["6357"]
+    },
+    {
+      "id": "marion-iga",
+      "schematicId": "marion-iga",
+      "name": "Marion IGA",
+      "lat": 34.18021011352539,
+      "lon": -79.3822021484375,
+      "lines": ["MBtM", "Mar", "MtMB"],
+      "platformIds": ["4414724", "4414750", "8320724"],
+      "departureRouteIds": ["3965", "5974", "6341"]
+    },
+    {
+      "id": "5624808",
+      "schematicId": "mccoll",
+      "name": "McColl",
+      "lat": 34.671669006347656,
+      "lon": -79.54523468017578,
+      "lines": ["MCB"],
+      "platformIds": ["5624808"],
+      "departureRouteIds": ["6343"]
+    },
+    {
+      "id": "1034",
+      "schematicId": "mcleod-cheraw",
+      "name": "McLeod Cheraw",
+      "lat": 34.695091247558594,
+      "lon": -79.91952514648438,
+      "lines": ["Chraw"],
+      "platformIds": ["1034"],
+      "departureRouteIds": ["5114"]
+    },
+    {
+      "id": "5936789",
+      "schematicId": "mcleod-dillon",
+      "name": "McLeod Dillon",
+      "lat": 34.42119598388672,
+      "lon": -79.36592102050781,
+      "lines": ["DE", "HDC"],
+      "platformIds": ["5936789"],
+      "departureRouteIds": ["4936", "6345"]
+    },
+    {
+      "id": "mcleod",
+      "schematicId": "mcleod",
+      "name": "McLeod Hospital",
+      "lat": 34.195926666259766,
+      "lon": -79.76009368896484,
+      "lines": ["FDS-1", "FR3", "FR7-2", "FRS3"],
+      "platformIds": ["4236979", "4391843"],
+      "departureRouteIds": ["3912", "3916", "3960", "6336"]
+    },
+    {
+      "id": "8331461",
+      "schematicId": "mullins-library",
+      "name": "Mullins Library",
+      "lat": 34.20682144165039,
+      "lon": -79.2544937133789,
+      "lines": ["Mull"],
+      "platformIds": ["8331461"],
+      "departureRouteIds": ["6346"]
+    },
+    {
+      "id": "4235777",
+      "schematicId": "musc-florence",
+      "name": "MUSC Florence",
+      "lat": 34.159175872802734,
+      "lon": -79.75171661376953,
+      "lines": ["FR3", "FRS3"],
+      "platformIds": ["4235777"],
+      "departureRouteIds": ["3912", "6336"]
+    },
+    {
+      "id": "8318967",
+      "schematicId": "musc-marion",
+      "name": "MUSC, Marion",
+      "lat": 34.18720626831055,
+      "lon": -79.32547760009766,
+      "lines": ["Mull"],
+      "platformIds": ["8318967"],
+      "departureRouteIds": ["6346"]
+    },
+    {
+      "id": "myrtle-beach-skywheel",
+      "schematicId": "myrtle-beach-skywheel",
+      "name": "Myrtle Beach SkyWheel",
+      "lat": 33.69403076171875,
+      "lon": -78.87777709960938,
+      "lines": ["MBtM", "MtMB"],
+      "platformIds": ["4413517", "4414706"],
+      "departureRouteIds": ["3965", "6341"]
+    },
+    {
+      "id": "n-cashua-dr",
+      "schematicId": "n-cashua-dr",
+      "name": "N Cashua Dr",
+      "lat": 34.219852447509766,
+      "lon": -79.79646301269531,
+      "lines": ["FR2", "FRS2"],
+      "platformIds": ["4231790", "4234525"],
+      "departureRouteIds": ["3895", "6335"]
+    },
+    {
+      "id": "8319499",
+      "schematicId": "nichols-dma",
+      "name": "Nichols (DMA)",
+      "lat": 34.23280334472656,
+      "lon": -79.14551544189453,
+      "lines": ["MtN"],
+      "platformIds": ["8319499"],
+      "departureRouteIds": ["6347"]
+    },
+    {
+      "id": "4138067",
+      "schematicId": "old-ebenezer-rd",
+      "name": "Old Ebenezer Rd (Food Lion)",
+      "lat": 34.16996765136719,
+      "lon": -79.8462142944336,
+      "lines": ["FR1A"],
+      "platformIds": ["4138067"],
+      "departureRouteIds": ["3822"]
+    },
+    {
+      "id": "timmonsville-piggly-wiggly",
+      "schematicId": "timmonsville-piggly-wiggly",
+      "name": "Piggly Wiggly, Timmonsville",
+      "lat": 34.13247299194336,
+      "lon": -79.93653869628906,
+      "lines": ["TVE"],
+      "platformIds": ["8374120"],
+      "departureRouteIds": ["5986"]
+    },
+    {
+      "id": "public-square",
+      "schematicId": "public-square",
+      "name": "Public Square",
+      "lat": 34.30116271972656,
+      "lon": -79.86981201171875,
+      "lines": ["DART", "DFC"],
+      "platformIds": ["4271205", "4355047", "4358848"],
+      "departureRouteIds": ["3953", "6339"]
+    },
+    {
+      "id": "1618",
+      "schematicId": "publix-florence",
+      "name": "Publix",
+      "lat": 34.166419982910156,
+      "lon": -79.8521499633789,
+      "lines": ["FR1B"],
+      "platformIds": ["1618"],
+      "departureRouteIds": ["6357"]
+    },
+    {
+      "id": "sc-works",
+      "schematicId": "sc-works",
+      "name": "SC Works",
+      "lat": 34.19586944580078,
+      "lon": -79.796630859375,
+      "lines": ["FR1A"],
+      "platformIds": ["4138059", "4138246"],
+      "departureRouteIds": ["3822"]
+    },
+    {
+      "id": "4271927",
+      "schematicId": "darlington-school-offices",
+      "name": "School District Offices",
+      "lat": 34.317832946777344,
+      "lon": -79.87499237060547,
+      "lines": ["DART"],
+      "platformIds": ["4271927"],
+      "departureRouteIds": ["3953"]
+    },
+    {
+      "id": "7718836",
+      "schematicId": "society-hill",
+      "name": "Society Hill",
+      "lat": 34.50077438354492,
+      "lon": -79.86299133300781,
+      "lines": ["SHD"],
+      "platformIds": ["7718836"],
+      "departureRouteIds": ["5791"]
+    },
+    {
+      "id": "4138074",
+      "schematicId": "target-florence",
+      "name": "Target",
+      "lat": 34.1931037902832,
+      "lon": -79.83699035644531,
+      "lines": ["FR1B"],
+      "platformIds": ["4138074"],
+      "departureRouteIds": ["6357"]
+    },
+    {
+      "id": "8447695",
+      "schematicId": "timmonsville-library",
+      "name": "Timmonsville Library",
+      "lat": 34.13031768798828,
+      "lon": -79.94218444824219,
+      "lines": ["TVE"],
+      "platformIds": ["8447695"],
+      "departureRouteIds": ["5986"]
+    },
+    {
+      "id": "4235514",
+      "schematicId": "veterans-affairs",
+      "name": "Veterans Affairs",
+      "lat": 34.184173583984375,
+      "lon": -79.75617980957031,
+      "lines": ["FR3", "FRS3"],
+      "platformIds": ["4235514"],
+      "departureRouteIds": ["3912", "6336"]
+    },
+    {
+      "id": "4234550",
+      "schematicId": "w-darlington-food-lion",
+      "name": "W Darlington St (Food Lion)",
+      "lat": 34.199378967285156,
+      "lon": -79.79913330078125,
+      "lines": ["FR2", "FRS2"],
+      "platformIds": ["4234550"],
+      "departureRouteIds": ["3895", "6335"]
+    },
+    {
+      "id": "w-lucas-ta",
+      "schematicId": "w-lucas-ta",
+      "name": "W Lucas St (T/A)",
+      "lat": 34.23554229736328,
+      "lon": -79.80658721923828,
+      "lines": ["FR2"],
+      "platformIds": ["4232056", "4234342"],
+      "departureRouteIds": ["3895"]
+    },
+    {
+      "id": "4241525",
+      "schematicId": "walmart-s-irby",
+      "name": "Walmart (S Irby St)",
+      "lat": 34.15577697753906,
+      "lon": -79.76466369628906,
+      "lines": ["FR4"],
+      "platformIds": ["4241525"],
+      "departureRouteIds": ["3914"]
+    },
+    {
+      "id": "walmart-bennettsville",
+      "schematicId": "walmart-bennettsville",
+      "name": "Walmart, Bennettsville",
+      "lat": 34.638816833496094,
+      "lon": -79.70365142822266,
+      "lines": ["BE", "CC"],
+      "platformIds": ["6329697", "6329705", "7877646"],
+      "departureRouteIds": ["4041", "5183"]
+    },
+    {
+      "id": "walmart-cheraw",
+      "schematicId": "walmart-cheraw",
+      "name": "Walmart, Cheraw",
+      "lat": 34.7004508972168,
+      "lon": -79.93079376220703,
+      "lines": ["CC", "Chraw"],
+      "platformIds": ["6208225", "6329700"],
+      "departureRouteIds": ["5114", "5183"]
+    },
+    {
+      "id": "walmart-darlington",
+      "schematicId": "walmart-darlington",
+      "name": "Walmart, Darlington",
+      "lat": 34.286014556884766,
+      "lon": -79.85691833496094,
+      "lines": ["DART", "DFC"],
+      "platformIds": ["4270621", "4393125"],
+      "departureRouteIds": ["3953", "6339"]
+    },
+    {
+      "id": "912",
+      "schematicId": "walmart-dillon",
+      "name": "Walmart, Dillon",
+      "lat": 34.43620300292969,
+      "lon": -79.37608337402344,
+      "lines": ["DE", "HDC", "LDC"],
+      "platformIds": ["912"],
+      "departureRouteIds": ["4936", "6344", "6345"]
+    },
+    {
+      "id": "4138242",
+      "schematicId": "walmart-florence",
+      "name": "Walmart, Florence",
+      "lat": 34.193660736083984,
+      "lon": -79.8224105834961,
+      "lines": ["FR1A", "FR1B"],
+      "platformIds": ["4138242"],
+      "departureRouteIds": ["3822", "6357"]
+    },
+    {
+      "id": "walmart-hartsville",
+      "schematicId": "walmart-hartsville",
+      "name": "Walmart, Hartsville",
+      "lat": 34.35728073120117,
+      "lon": -80.06329345703125,
+      "lines": ["HART", "SHD"],
+      "platformIds": ["4868212", "7718846"],
+      "departureRouteIds": ["4411", "5791"]
+    },
+    {
+      "id": "4276937",
+      "schematicId": "walmart-lake-city",
+      "name": "Walmart, Lake City",
+      "lat": 33.89234161376953,
+      "lon": -79.75196838378906,
+      "lines": ["LT"],
+      "platformIds": ["4276937"],
+      "departureRouteIds": ["3957"]
+    },
+    {
+      "id": "8318046",
+      "schematicId": "walmart-marion",
+      "name": "Walmart, Marion–Mullins",
+      "lat": 34.18368911743164,
+      "lon": -79.34506225585938,
+      "lines": ["Mar", "MtN", "Mull"],
+      "platformIds": ["8318046"],
+      "departureRouteIds": ["5974", "6346", "6347"]
+    }
+  ]
+}
