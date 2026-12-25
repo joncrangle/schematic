@@ -1,0 +1,2390 @@
+{
+  "viewBoxWidth": 2620,
+  "viewBoxHeight": 2300,
+  "lines": [
+    {
+      "id": "31401",
+      "name": "36 – 36 St",
+      "color": "#B8860B",
+      "points": [
+        {
+          "x": 420,
+          "y": 840
+        },
+        {
+          "x": 2300,
+          "y": 840
+        },
+        {
+          "x": 2300,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "31415",
+      "name": "79 – 79 St",
+      "color": "#008000",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 2300,
+          "y": 560
+        },
+        {
+          "x": 2300,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "31432",
+      "name": "183 – 183 St",
+      "color": "#000080",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 340
+        },
+        {
+          "x": 780,
+          "y": 260
+        },
+        {
+          "x": 1940,
+          "y": 260
+        },
+        {
+          "x": 2060,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "31398",
+      "name": "27 – NW 27 Av",
+      "color": "#D50000",
+      "points": [
+        {
+          "x": 1060,
+          "y": 140
+        },
+        {
+          "x": 1060,
+          "y": 1340
+        }
+      ]
+    },
+    {
+      "id": "31414",
+      "name": "77 – NW 7 Av",
+      "color": "#3949AB",
+      "points": [
+        {
+          "x": 1460,
+          "y": 260
+        },
+        {
+          "x": 1460,
+          "y": 1040
+        },
+        {
+          "x": 1540,
+          "y": 1120
+        },
+        {
+          "x": 1700,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "31386",
+      "name": "11 – Flagler St",
+      "color": "#E65100",
+      "points": [
+        {
+          "x": 220,
+          "y": 1240
+        },
+        {
+          "x": 340,
+          "y": 1120
+        },
+        {
+          "x": 1700,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "31384",
+      "name": "8 – SW 8 St",
+      "color": "#800000",
+      "points": [
+        {
+          "x": 220,
+          "y": 1240
+        },
+        {
+          "x": 1700,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "31420",
+      "name": "100 – Miami Beach",
+      "color": "#00838F",
+      "points": [
+        {
+          "x": 2060,
+          "y": 140
+        },
+        {
+          "x": 2120,
+          "y": 140
+        },
+        {
+          "x": 2300,
+          "y": 320
+        },
+        {
+          "x": 2300,
+          "y": 1000
+        },
+        {
+          "x": 2300,
+          "y": 1040
+        },
+        {
+          "x": 2220,
+          "y": 1120
+        },
+        {
+          "x": 1700,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "31385",
+      "name": "9 – NE 2 Av",
+      "color": "#2E8B00",
+      "points": [
+        {
+          "x": 1700,
+          "y": 1120
+        },
+        {
+          "x": 1700,
+          "y": 420
+        },
+        {
+          "x": 1780,
+          "y": 340
+        },
+        {
+          "x": 2020,
+          "y": 340
+        },
+        {
+          "x": 2060,
+          "y": 300
+        },
+        {
+          "x": 2060,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "31382",
+      "name": "3 – Biscayne Blvd",
+      "color": "#800080",
+      "points": [
+        {
+          "x": 1700,
+          "y": 1120
+        },
+        {
+          "x": 1840,
+          "y": 1120
+        },
+        {
+          "x": 1940,
+          "y": 1020
+        },
+        {
+          "x": 1940,
+          "y": 420
+        },
+        {
+          "x": 2060,
+          "y": 300
+        },
+        {
+          "x": 2060,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "31403",
+      "name": "40 – Bird Rd",
+      "color": "#C2185B",
+      "points": [
+        {
+          "x": 920,
+          "y": 1340
+        },
+        {
+          "x": 280,
+          "y": 1340
+        },
+        {
+          "x": 220,
+          "y": 1400
+        }
+      ]
+    },
+    {
+      "id": "31417",
+      "name": "88 – Kendall Dr",
+      "color": "#00798A",
+      "points": [
+        {
+          "x": 620,
+          "y": 1640
+        },
+        {
+          "x": 240,
+          "y": 1640
+        },
+        {
+          "x": 180,
+          "y": 1700
+        }
+      ]
+    },
+    {
+      "id": "31452",
+      "name": "602 – Transitway Local",
+      "color": "#008C95",
+      "points": [
+        {
+          "x": 520,
+          "y": 1740
+        },
+        {
+          "x": 420,
+          "y": 1840
+        },
+        {
+          "x": 420,
+          "y": 2180
+        }
+      ]
+    },
+    {
+      "id": "31451",
+      "name": "601 – Metro Express",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 520,
+          "y": 1740
+        },
+        {
+          "x": 420,
+          "y": 1840
+        },
+        {
+          "x": 420,
+          "y": 2180
+        }
+      ]
+    },
+    {
+      "id": "31612",
+      "name": "Metrorail",
+      "color": "#F26722",
+      "points": [
+        {
+          "x": 560,
+          "y": 560
+        },
+        {
+          "x": 990,
+          "y": 560
+        },
+        {
+          "x": 1060,
+          "y": 630
+        },
+        {
+          "x": 1060,
+          "y": 840
+        },
+        {
+          "x": 940,
+          "y": 960
+        },
+        {
+          "x": 820,
+          "y": 960
+        },
+        {
+          "x": 940,
+          "y": 960
+        },
+        {
+          "x": 1060,
+          "y": 840
+        },
+        {
+          "x": 1200,
+          "y": 840
+        },
+        {
+          "x": 1360,
+          "y": 1000
+        },
+        {
+          "x": 1700,
+          "y": 1000
+        },
+        {
+          "x": 1700,
+          "y": 1240
+        },
+        {
+          "x": 1600,
+          "y": 1340
+        },
+        {
+          "x": 920,
+          "y": 1340
+        },
+        {
+          "x": 520,
+          "y": 1740
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "palmetto",
+      "name": "Palmetto",
+      "x": 560,
+      "y": 560,
+      "lines": ["31612"],
+      "label": {
+        "x": 533,
+        "y": 560,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "okeechobee",
+      "name": "Okeechobee",
+      "x": 700,
+      "y": 560,
+      "lines": ["31612", "31432"],
+      "label": {
+        "x": 700,
+        "y": 600,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hialeah",
+      "name": "Hialeah",
+      "x": 800,
+      "y": 560,
+      "lines": ["31612", "31415"],
+      "label": {
+        "x": 800,
+        "y": 530,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tri-rail",
+      "name": "Tri-Rail",
+      "x": 900,
+      "y": 560,
+      "lines": ["31612"],
+      "label": {
+        "x": 900,
+        "y": 600,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "northside",
+      "name": "Northside",
+      "x": 990,
+      "y": 560,
+      "lines": ["31612", "31415"],
+      "label": {
+        "x": 990,
+        "y": 530,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nw-79-st-27-av",
+      "name": "NW 79 St & NW 27 Av",
+      "x": 1060,
+      "y": 560,
+      "lines": ["31398", "31415"],
+      "label": {
+        "x": 1085,
+        "y": 538,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dr-martin-luther-king",
+      "name": "Dr. Martin Luther King Jr.",
+      "x": 1060,
+      "y": 680,
+      "lines": ["31612", "31398"],
+      "label": {
+        "x": 1087,
+        "y": 680,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brownsville",
+      "name": "Brownsville",
+      "x": 1060,
+      "y": 760,
+      "lines": ["31612", "31398"],
+      "label": {
+        "x": 1087,
+        "y": 760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "earlington-heights",
+      "name": "Earlington Heights",
+      "x": 1060,
+      "y": 840,
+      "lines": ["31612"],
+      "label": {
+        "x": 1035,
+        "y": 818,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Miami International Airport",
+      "x": 820,
+      "y": 960,
+      "lines": ["31612"],
+      "label": {
+        "x": 793,
+        "y": 960,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "allapattah",
+      "name": "Allapattah",
+      "x": 1200,
+      "y": 840,
+      "lines": ["31612", "31401"],
+      "label": {
+        "x": 1200,
+        "y": 810,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "santa-clara",
+      "name": "Santa Clara",
+      "x": 1280,
+      "y": 920,
+      "lines": ["31612"],
+      "label": {
+        "x": 1305,
+        "y": 898,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "uhealth-jackson",
+      "name": "UHealth / Jackson",
+      "x": 1360,
+      "y": 1000,
+      "lines": ["31612"],
+      "label": {
+        "x": 1360,
+        "y": 1040,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "culmer",
+      "name": "Culmer",
+      "x": 1560,
+      "y": 1000,
+      "lines": ["31612"],
+      "label": {
+        "x": 1560,
+        "y": 970,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "historic-overtown",
+      "name": "Historic Overtown",
+      "x": 1700,
+      "y": 1000,
+      "lines": ["31612"],
+      "label": {
+        "x": 1727,
+        "y": 1000,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "government-center",
+      "name": "Government Center",
+      "x": 1700,
+      "y": 1120,
+      "lines": ["31612", "31382", "31385", "31386", "31414", "31420"],
+      "label": {
+        "x": 1725,
+        "y": 1144,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "brickell",
+      "name": "Brickell",
+      "x": 1700,
+      "y": 1240,
+      "lines": ["31612", "31384"],
+      "label": {
+        "x": 1727,
+        "y": 1240,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vizcaya",
+      "name": "Vizcaya",
+      "x": 1420,
+      "y": 1340,
+      "lines": ["31612"],
+      "label": {
+        "x": 1420,
+        "y": 1380,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "coconut-grove",
+      "name": "Coconut Grove",
+      "x": 1060,
+      "y": 1340,
+      "lines": ["31612", "31398"],
+      "label": {
+        "x": 1060,
+        "y": 1380,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "douglas-road",
+      "name": "Douglas Road",
+      "x": 920,
+      "y": 1340,
+      "lines": ["31612", "31403"],
+      "label": {
+        "x": 920,
+        "y": 1310,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university",
+      "name": "University",
+      "x": 820,
+      "y": 1440,
+      "lines": ["31612"],
+      "label": {
+        "x": 845,
+        "y": 1464,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-miami",
+      "name": "South Miami",
+      "x": 720,
+      "y": 1540,
+      "lines": ["31612"],
+      "label": {
+        "x": 745,
+        "y": 1564,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dadeland-north",
+      "name": "Dadeland North",
+      "x": 620,
+      "y": 1640,
+      "lines": ["31612", "31417"],
+      "label": {
+        "x": 645,
+        "y": 1664,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dadeland-south",
+      "name": "Dadeland South",
+      "x": 520,
+      "y": 1740,
+      "lines": ["31612", "31451", "31452"],
+      "label": {
+        "x": 545,
+        "y": 1764,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "coral-reef",
+      "name": "Coral Reef Dr / SW 152 St",
+      "x": 420,
+      "y": 1880,
+      "lines": ["31451", "31452"],
+      "label": {
+        "x": 447,
+        "y": 1880,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "caribbean",
+      "name": "Marlin Rd",
+      "x": 420,
+      "y": 1980,
+      "lines": ["31451", "31452"],
+      "label": {
+        "x": 447,
+        "y": 1980,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "krome-avenue",
+      "name": "Krome Avenue",
+      "x": 420,
+      "y": 2080,
+      "lines": ["31451", "31452"],
+      "label": {
+        "x": 447,
+        "y": 2080,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "florida-city",
+      "name": "Florida City SW 344 St",
+      "x": 420,
+      "y": 2180,
+      "lines": ["31451", "31452"],
+      "label": {
+        "x": 447,
+        "y": 2180,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "aventura",
+      "name": "Aventura Mall",
+      "x": 2060,
+      "y": 140,
+      "lines": ["31382", "31385", "31420", "31432"],
+      "label": {
+        "x": 2060,
+        "y": 110,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nw-207-st",
+      "name": "NW 207 St & NW 27 Av",
+      "x": 1060,
+      "y": 140,
+      "lines": ["31398"],
+      "label": {
+        "x": 1087,
+        "y": 140,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nw-183-st-27-av",
+      "name": "NW 183 St & NW 27 Av",
+      "x": 1060,
+      "y": 260,
+      "lines": ["31432"],
+      "label": {
+        "x": 1085,
+        "y": 284,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mdc-north",
+      "name": "NW 119 St & NW 27 Av",
+      "x": 1060,
+      "y": 420,
+      "lines": ["31398"],
+      "label": {
+        "x": 1087,
+        "y": 420,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-7-av-183-st",
+      "name": "NW 183 St & NW 7 Av",
+      "x": 1460,
+      "y": 260,
+      "lines": ["31414", "31432"],
+      "label": {
+        "x": 1485,
+        "y": 284,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-7-av-119-st",
+      "name": "NW 119 St & NW 7 Av",
+      "x": 1460,
+      "y": 420,
+      "lines": ["31414"],
+      "label": {
+        "x": 1487,
+        "y": 420,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-7-av-79-st",
+      "name": "NW 79 St & NW 7 Av",
+      "x": 1460,
+      "y": 560,
+      "lines": ["31414", "31415"],
+      "label": {
+        "x": 1485,
+        "y": 584,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-7-av-36-st",
+      "name": "NW 36 St & NW 7 Av",
+      "x": 1460,
+      "y": 840,
+      "lines": ["31401", "31414"],
+      "label": {
+        "x": 1485,
+        "y": 864,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-7-av-62-st",
+      "name": "NW 62 St & NW 7 Av",
+      "x": 1460,
+      "y": 680,
+      "lines": ["31414"],
+      "label": {
+        "x": 1487,
+        "y": 680,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ne-2-av-79-st",
+      "name": "NE 79 St & NE 2 Av",
+      "x": 1700,
+      "y": 560,
+      "lines": ["31385", "31415"],
+      "label": {
+        "x": 1725,
+        "y": 584,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ne-2-av-36-st",
+      "name": "NE 36 St & NE 2 Av",
+      "x": 1700,
+      "y": 840,
+      "lines": ["31385", "31401"],
+      "label": {
+        "x": 1725,
+        "y": 864,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ne-163-st",
+      "name": "NE 163 St & NE 15 Av",
+      "x": 1860,
+      "y": 340,
+      "lines": ["31385"],
+      "label": {
+        "x": 1860,
+        "y": 310,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "biscayne-79-st",
+      "name": "NE 79 St & Biscayne",
+      "x": 1940,
+      "y": 560,
+      "lines": ["31382", "31415"],
+      "label": {
+        "x": 1965,
+        "y": 584,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "biscayne-36-st",
+      "name": "NE 36 St & Biscayne",
+      "x": 1940,
+      "y": 840,
+      "lines": ["31382", "31401"],
+      "label": {
+        "x": 1965,
+        "y": 864,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "omni",
+      "name": "Adrienne Arsht / Omni",
+      "x": 1940,
+      "y": 980,
+      "lines": ["31382"],
+      "label": {
+        "x": 1967,
+        "y": 980,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sunny-isles",
+      "name": "Sunny Isles Beach",
+      "x": 2300,
+      "y": 320,
+      "lines": ["31420"],
+      "label": {
+        "x": 2327,
+        "y": 320,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bal-harbour",
+      "name": "Bal Harbour / 96 St",
+      "x": 2300,
+      "y": 440,
+      "lines": ["31420"],
+      "label": {
+        "x": 2327,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "71-st",
+      "name": "71 St & Collins Av",
+      "x": 2300,
+      "y": 560,
+      "lines": ["31415", "31420"],
+      "label": {
+        "x": 2327,
+        "y": 560,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "41-st",
+      "name": "41 St & Indian Creek Dr",
+      "x": 2300,
+      "y": 840,
+      "lines": ["31401", "31415", "31420"],
+      "label": {
+        "x": 2327,
+        "y": 840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lincoln-road",
+      "name": "Lincoln Rd & Washington Av",
+      "x": 2300,
+      "y": 1000,
+      "lines": ["31401", "31415", "31420"],
+      "label": {
+        "x": 2327,
+        "y": 1000,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "w-76-st",
+      "name": "W 12 Av & W 76 St",
+      "x": 700,
+      "y": 420,
+      "lines": ["31432"],
+      "label": {
+        "x": 673,
+        "y": 420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nw-67-av",
+      "name": "NW 67 Av & NW 169 St",
+      "x": 780,
+      "y": 260,
+      "lines": ["31432"],
+      "label": {
+        "x": 780,
+        "y": 230,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "doral",
+      "name": "NW 53 St & NW 84 Av",
+      "x": 420,
+      "y": 840,
+      "lines": ["31401"],
+      "label": {
+        "x": 420,
+        "y": 810,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nw-72-av-36-st",
+      "name": "NW 36 St & NW 72 Av",
+      "x": 700,
+      "y": 840,
+      "lines": ["31401"],
+      "label": {
+        "x": 700,
+        "y": 810,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fiu",
+      "name": "Florida International University",
+      "x": 220,
+      "y": 1240,
+      "lines": ["31384", "31386"],
+      "label": {
+        "x": 220,
+        "y": 1280,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "flagler-87-av",
+      "name": "W Flagler St & 87 Av",
+      "x": 480,
+      "y": 1120,
+      "lines": ["31386"],
+      "label": {
+        "x": 480,
+        "y": 1090,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "flagler-57-av",
+      "name": "W Flagler St & 57 Av",
+      "x": 800,
+      "y": 1120,
+      "lines": ["31386"],
+      "label": {
+        "x": 800,
+        "y": 1090,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "flagler-27-av",
+      "name": "W Flagler St & 27 Av",
+      "x": 1060,
+      "y": 1120,
+      "lines": ["31386", "31398"],
+      "label": {
+        "x": 1085,
+        "y": 1144,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sw-8-st-27-av",
+      "name": "SW 8 St & SW 27 Av",
+      "x": 1060,
+      "y": 1240,
+      "lines": ["31384", "31398"],
+      "label": {
+        "x": 1085,
+        "y": 1264,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sw-8-st-57-av",
+      "name": "SW 8 St & SW 57 Av",
+      "x": 800,
+      "y": 1240,
+      "lines": ["31384"],
+      "label": {
+        "x": 800,
+        "y": 1280,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sw-8-st-87-av",
+      "name": "SW 8 St & SW 87 Av",
+      "x": 480,
+      "y": 1240,
+      "lines": ["31384"],
+      "label": {
+        "x": 480,
+        "y": 1210,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bird-67-av",
+      "name": "Bird Rd & SW 67 Av",
+      "x": 720,
+      "y": 1340,
+      "lines": ["31403"],
+      "label": {
+        "x": 720,
+        "y": 1310,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bird-87-av",
+      "name": "Bird Rd & SW 87 Av",
+      "x": 480,
+      "y": 1340,
+      "lines": ["31403"],
+      "label": {
+        "x": 480,
+        "y": 1380,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bird-152-av",
+      "name": "SW 152 Av & Bird Rd",
+      "x": 220,
+      "y": 1400,
+      "lines": ["31403"],
+      "label": {
+        "x": 220,
+        "y": 1440,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kendall-107-av",
+      "name": "Kendall Dr & SW 107 Av",
+      "x": 400,
+      "y": 1640,
+      "lines": ["31417"],
+      "label": {
+        "x": 400,
+        "y": 1610,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-kendall",
+      "name": "West Kendall Transit Terminal",
+      "x": 180,
+      "y": 1700,
+      "lines": ["31417"],
+      "label": {
+        "x": 180,
+        "y": 1740,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "31401": [
+      "doral",
+      "nw-72-av-36-st",
+      "allapattah",
+      "nw-7-av-36-st",
+      "ne-2-av-36-st",
+      "biscayne-36-st",
+      "41-st",
+      "lincoln-road"
+    ],
+    "31415": [
+      "hialeah",
+      "northside",
+      "nw-79-st-27-av",
+      "nw-7-av-79-st",
+      "ne-2-av-79-st",
+      "biscayne-79-st",
+      "71-st",
+      "41-st",
+      "lincoln-road"
+    ],
+    "31432": ["okeechobee", "w-76-st", "nw-67-av", "nw-183-st-27-av", "nw-7-av-183-st", "aventura"],
+    "31398": [
+      "nw-207-st",
+      "mdc-north",
+      "nw-79-st-27-av",
+      "dr-martin-luther-king",
+      "brownsville",
+      "flagler-27-av",
+      "sw-8-st-27-av",
+      "coconut-grove"
+    ],
+    "31414": [
+      "nw-7-av-183-st",
+      "nw-7-av-119-st",
+      "nw-7-av-79-st",
+      "nw-7-av-62-st",
+      "nw-7-av-36-st",
+      "government-center"
+    ],
+    "31386": ["fiu", "flagler-87-av", "flagler-57-av", "flagler-27-av", "government-center"],
+    "31384": ["fiu", "sw-8-st-87-av", "sw-8-st-57-av", "sw-8-st-27-av", "brickell"],
+    "31420": [
+      "aventura",
+      "sunny-isles",
+      "bal-harbour",
+      "71-st",
+      "41-st",
+      "lincoln-road",
+      "government-center"
+    ],
+    "31385": ["government-center", "ne-2-av-36-st", "ne-2-av-79-st", "ne-163-st", "aventura"],
+    "31382": ["government-center", "omni", "biscayne-36-st", "biscayne-79-st", "aventura"],
+    "31403": ["douglas-road", "bird-67-av", "bird-87-av", "bird-152-av"],
+    "31417": ["dadeland-north", "kendall-107-av", "west-kendall"],
+    "31452": ["dadeland-south", "coral-reef", "caribbean", "krome-avenue", "florida-city"],
+    "31451": ["dadeland-south", "coral-reef", "caribbean", "krome-avenue", "florida-city"],
+    "31612": [
+      "palmetto",
+      "okeechobee",
+      "hialeah",
+      "tri-rail",
+      "northside",
+      "dr-martin-luther-king",
+      "brownsville",
+      "earlington-heights",
+      "allapattah",
+      "santa-clara",
+      "uhealth-jackson",
+      "culmer",
+      "historic-overtown",
+      "government-center",
+      "brickell",
+      "vizcaya",
+      "coconut-grove",
+      "douglas-road",
+      "university",
+      "south-miami",
+      "dadeland-north",
+      "dadeland-south"
+    ]
+  },
+  "stationAliases": {
+    "id:9486": "palmetto",
+    "id:9487": "palmetto",
+    "id:401": "okeechobee",
+    "id:9488": "okeechobee",
+    "id:9489": "okeechobee",
+    "id:220": "hialeah",
+    "id:2331": "hialeah",
+    "id:9490": "hialeah",
+    "id:9491": "hialeah",
+    "id:9492": "tri-rail",
+    "id:9493": "tri-rail",
+    "id:112": "northside",
+    "id:714": "northside",
+    "id:5156": "northside",
+    "id:9494": "northside",
+    "id:9495": "northside",
+    "id:9567": "northside",
+    "id:5125": "northside",
+    "id:5157": "northside",
+    "id:113": "nw-79-st-27-av",
+    "id:128": "nw-79-st-27-av",
+    "id:1324": "nw-79-st-27-av",
+    "id:1325": "nw-79-st-27-av",
+    "id:4851": "nw-79-st-27-av",
+    "id:4870": "nw-79-st-27-av",
+    "id:5154": "nw-79-st-27-av",
+    "id:5127": "nw-79-st-27-av",
+    "id:199": "dr-martin-luther-king",
+    "id:4876": "dr-martin-luther-king",
+    "id:9496": "dr-martin-luther-king",
+    "id:9497": "dr-martin-luther-king",
+    "id:4844": "dr-martin-luther-king",
+    "id:200": "brownsville",
+    "id:4880": "brownsville",
+    "id:9498": "brownsville",
+    "id:9499": "brownsville",
+    "id:9500": "earlington-heights",
+    "id:9501": "earlington-heights",
+    "id:10494": "airport",
+    "id:10495": "airport",
+    "id:115": "allapattah",
+    "id:7726": "allapattah",
+    "id:7758": "allapattah",
+    "id:9502": "allapattah",
+    "id:9503": "allapattah",
+    "id:9504": "santa-clara",
+    "id:9505": "santa-clara",
+    "id:9506": "uhealth-jackson",
+    "id:9507": "uhealth-jackson",
+    "id:9508": "culmer",
+    "id:9509": "culmer",
+    "id:9510": "historic-overtown",
+    "id:9511": "historic-overtown",
+    "id:40": "government-center",
+    "id:104": "government-center",
+    "id:1340": "government-center",
+    "id:6662": "government-center",
+    "id:9512": "government-center",
+    "id:9513": "government-center",
+    "id:59": "government-center",
+    "id:78": "brickell",
+    "id:9514": "brickell",
+    "id:9515": "brickell",
+    "id:9516": "vizcaya",
+    "id:9517": "vizcaya",
+    "id:203": "coconut-grove",
+    "id:7398": "coconut-grove",
+    "id:7409": "coconut-grove",
+    "id:9518": "coconut-grove",
+    "id:9519": "coconut-grove",
+    "id:166": "douglas-road",
+    "id:9520": "douglas-road",
+    "id:9521": "douglas-road",
+    "id:9522": "university",
+    "id:9523": "university",
+    "id:9524": "south-miami",
+    "id:9525": "south-miami",
+    "id:9526": "dadeland-north",
+    "id:9527": "dadeland-north",
+    "id:11427": "dadeland-north",
+    "id:11428": "dadeland-north",
+    "id:6": "dadeland-south",
+    "id:9528": "dadeland-south",
+    "id:9529": "dadeland-south",
+    "id:12035": "coral-reef",
+    "id:12036": "coral-reef",
+    "id:12041": "caribbean",
+    "id:12042": "caribbean",
+    "id:12025": "krome-avenue",
+    "id:12026": "krome-avenue",
+    "id:10511": "florida-city",
+    "id:34": "aventura",
+    "id:1347": "aventura",
+    "id:1383": "aventura",
+    "id:1295": "nw-207-st",
+    "id:6257": "nw-207-st",
+    "id:6595": "nw-207-st",
+    "id:527": "nw-183-st-27-av",
+    "id:534": "nw-183-st-27-av",
+    "id:6492": "nw-183-st-27-av",
+    "id:6525": "nw-183-st-27-av",
+    "id:5578": "mdc-north",
+    "id:5586": "mdc-north",
+    "id:130": "nw-7-av-183-st",
+    "id:149": "nw-7-av-183-st",
+    "id:526": "nw-7-av-183-st",
+    "id:6506": "nw-7-av-183-st",
+    "id:6512": "nw-7-av-183-st",
+    "id:6505": "nw-7-av-183-st",
+    "id:6513": "nw-7-av-183-st",
+    "id:5492": "nw-7-av-119-st",
+    "id:5493": "nw-7-av-119-st",
+    "id:5514": "nw-7-av-119-st",
+    "id:511": "nw-7-av-79-st",
+    "id:519": "nw-7-av-79-st",
+    "id:705": "nw-7-av-79-st",
+    "id:713": "nw-7-av-79-st",
+    "id:512": "nw-7-av-36-st",
+    "id:517": "nw-7-av-36-st",
+    "id:7068": "nw-7-av-36-st",
+    "id:7722": "nw-7-av-36-st",
+    "id:7761": "nw-7-av-36-st",
+    "id:432": "nw-7-av-62-st",
+    "id:518": "nw-7-av-62-st",
+    "id:7025": "nw-7-av-62-st",
+    "id:89": "ne-2-av-79-st",
+    "id:92": "ne-2-av-79-st",
+    "id:6752": "ne-2-av-79-st",
+    "id:6814": "ne-2-av-79-st",
+    "id:7608": "ne-2-av-79-st",
+    "id:7609": "ne-2-av-79-st",
+    "id:7621": "ne-2-av-79-st",
+    "id:7622": "ne-2-av-79-st",
+    "id:90": "ne-2-av-36-st",
+    "id:91": "ne-2-av-36-st",
+    "id:7716": "biscayne-36-st",
+    "id:10539": "biscayne-36-st",
+    "id:7766": "ne-2-av-36-st",
+    "id:30": "ne-163-st",
+    "id:5722": "ne-163-st",
+    "id:5828": "ne-163-st",
+    "id:8597": "ne-163-st",
+    "id:8598": "ne-163-st",
+    "id:8612": "ne-163-st",
+    "id:8705": "ne-163-st",
+    "id:8707": "ne-163-st",
+    "id:37": "biscayne-79-st",
+    "id:44": "biscayne-79-st",
+    "id:706": "biscayne-79-st",
+    "id:712": "biscayne-79-st",
+    "id:6683": "biscayne-79-st",
+    "id:6746": "biscayne-79-st",
+    "id:6747": "biscayne-79-st",
+    "id:7604": "biscayne-79-st",
+    "id:7605": "biscayne-79-st",
+    "id:7606": "biscayne-79-st",
+    "id:7624": "biscayne-79-st",
+    "id:7625": "biscayne-79-st",
+    "id:38": "biscayne-36-st",
+    "id:43": "biscayne-36-st",
+    "id:284": "biscayne-36-st",
+    "id:6701": "biscayne-36-st",
+    "id:6702": "biscayne-36-st",
+    "id:6703": "biscayne-36-st",
+    "id:6728": "biscayne-36-st",
+    "id:6729": "biscayne-36-st",
+    "id:7767": "biscayne-36-st",
+    "id:6713": "omni",
+    "id:6719": "omni",
+    "id:10531": "omni",
+    "id:10540": "omni",
+    "id:9195": "sunny-isles",
+    "id:9197": "sunny-isles",
+    "id:9215": "sunny-isles",
+    "id:9216": "sunny-isles",
+    "id:662": "bal-harbour",
+    "id:677": "bal-harbour",
+    "id:1435": "bal-harbour",
+    "id:663": "71-st",
+    "id:667": "71-st",
+    "id:2669": "71-st",
+    "id:430": "41-st",
+    "id:2631": "41-st",
+    "id:2685": "41-st",
+    "id:2686": "41-st",
+    "id:2913": "41-st",
+    "id:10492": "41-st",
+    "id:360": "lincoln-road",
+    "id:363": "lincoln-road",
+    "id:624": "lincoln-road",
+    "id:628": "lincoln-road",
+    "id:2620": "lincoln-road",
+    "id:2764": "lincoln-road",
+    "id:2699": "lincoln-road",
+    "id:2192": "w-76-st",
+    "id:2193": "w-76-st",
+    "id:2194": "w-76-st",
+    "id:2198": "w-76-st",
+    "id:5807": "nw-67-av",
+    "id:5812": "nw-67-av",
+    "id:1807": "doral",
+    "id:1808": "doral",
+    "id:4983": "nw-72-av-36-st",
+    "id:4984": "nw-72-av-36-st",
+    "id:5010": "nw-72-av-36-st",
+    "id:5012": "nw-72-av-36-st",
+    "id:5244": "nw-72-av-36-st",
+    "id:1215": "fiu",
+    "id:4541": "flagler-87-av",
+    "id:4542": "flagler-87-av",
+    "id:8058": "flagler-57-av",
+    "id:8059": "flagler-57-av",
+    "id:8081": "flagler-57-av",
+    "id:101": "flagler-27-av",
+    "id:107": "flagler-27-av",
+    "id:202": "flagler-27-av",
+    "id:207": "flagler-27-av",
+    "id:7383": "flagler-27-av",
+    "id:7423": "flagler-27-av",
+    "id:8038": "flagler-27-av",
+    "id:7425": "flagler-27-av",
+    "id:76": "sw-8-st-27-av",
+    "id:82": "sw-8-st-27-av",
+    "id:1133": "sw-8-st-27-av",
+    "id:1136": "sw-8-st-27-av",
+    "id:7386": "sw-8-st-27-av",
+    "id:7387": "sw-8-st-27-av",
+    "id:7420": "sw-8-st-27-av",
+    "id:8142": "sw-8-st-27-av",
+    "id:8179": "sw-8-st-27-av",
+    "id:1243": "sw-8-st-27-av",
+    "id:8180": "sw-8-st-27-av",
+    "id:74": "sw-8-st-57-av",
+    "id:84": "sw-8-st-57-av",
+    "id:8159": "sw-8-st-57-av",
+    "id:73": "sw-8-st-87-av",
+    "id:85": "sw-8-st-87-av",
+    "id:332": "bird-67-av",
+    "id:337": "bird-67-av",
+    "id:331": "bird-87-av",
+    "id:338": "bird-87-av",
+    "id:4107": "bird-87-av",
+    "id:4147": "bird-87-av",
+    "id:1285": "bird-152-av",
+    "id:552": "kendall-107-av",
+    "id:555": "kendall-107-av",
+    "id:4305": "kendall-107-av",
+    "id:4346": "kendall-107-av",
+    "id:9936": "west-kendall",
+    "id:10399": "west-kendall",
+    "id:10477": "west-kendall"
+  },
+  "badges": [
+    {
+      "line": "31401",
+      "num": "36",
+      "x": 655,
+      "y": 870,
+      "color": "#B8860B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "31415",
+      "num": "79",
+      "x": 1300,
+      "y": 590,
+      "color": "#008000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31432",
+      "num": "183",
+      "x": 730,
+      "y": 380,
+      "color": "#000080",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31398",
+      "num": "27",
+      "x": 1090,
+      "y": 990,
+      "color": "#D50000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31414",
+      "num": "77",
+      "x": 1422,
+      "y": 715,
+      "color": "#3949AB",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31386",
+      "num": "11",
+      "x": 1190,
+      "y": 1090,
+      "color": "#E65100",
+      "textColor": "#000000"
+    },
+    {
+      "line": "31384",
+      "num": "8",
+      "x": 960,
+      "y": 1210,
+      "color": "#800000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31420",
+      "num": "100",
+      "x": 2189,
+      "y": 251,
+      "color": "#00838F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31385",
+      "num": "9",
+      "x": 1761,
+      "y": 401,
+      "color": "#2E8B00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "31382",
+      "num": "3",
+      "x": 1970,
+      "y": 720,
+      "color": "#800080",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31403",
+      "num": "40",
+      "x": 600,
+      "y": 1370,
+      "color": "#C2185B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31417",
+      "num": "88",
+      "x": 189,
+      "y": 1649,
+      "color": "#00798A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31452",
+      "num": "602",
+      "x": 443,
+      "y": 1763,
+      "color": "#008C95",
+      "textColor": "#000000"
+    },
+    {
+      "line": "31451",
+      "num": "601",
+      "x": 497,
+      "y": 1817,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "31612",
+      "num": "M",
+      "x": 880,
+      "y": 990,
+      "color": "#F26722",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2620,
+      "minY": 48,
+      "maxY": 2238
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.3365,
+    "refLonEast": -80.122,
+    "refXWest": 480,
+    "refXEast": 2300,
+    "refLatNorth": 25.959,
+    "refLatSouth": 25.449,
+    "refYNorth": 140,
+    "refYSouth": 2180
+  },
+  "branchSequences": {
+    "31612": [["airport", "earlington-heights"]]
+  },
+  "stationIndex": [
+    {
+      "id": "41-st",
+      "schematicId": "41-st",
+      "name": "41 St & Indian Creek Dr",
+      "lat": 25.811226,
+      "lon": -80.123192,
+      "lines": ["31401", "31415", "31420"],
+      "platformIds": ["10492", "2631", "2685", "2686", "2913", "430"],
+      "departureRouteIds": ["23897", "23898", "31388", "31401", "31415", "31420", "31430"]
+    },
+    {
+      "id": "71-st",
+      "schematicId": "71-st",
+      "name": "71 St & Collins Av",
+      "lat": 25.852292,
+      "lon": -80.122316,
+      "lines": ["31415", "31420"],
+      "platformIds": ["2669", "663", "667"],
+      "departureRouteIds": ["23897", "23899", "31415", "31420"]
+    },
+    {
+      "id": "omni",
+      "schematicId": "omni",
+      "name": "Adrienne Arsht / Omni",
+      "lat": 25.78742,
+      "lon": -80.18906,
+      "lines": ["31382"],
+      "platformIds": ["10531", "10540", "6713", "6719"],
+      "departureRouteIds": ["23903", "23904", "28826", "31382", "31392", "31434"]
+    },
+    {
+      "id": "allapattah",
+      "schematicId": "allapattah",
+      "name": "Allapattah",
+      "lat": 25.808352,
+      "lon": -80.215361,
+      "lines": ["31401", "31612"],
+      "platformIds": ["115", "7726", "7758", "9502", "9503"],
+      "departureRouteIds": ["28824", "31387", "31393", "31401", "31612"]
+    },
+    {
+      "id": "aventura",
+      "schematicId": "aventura",
+      "name": "Aventura Mall",
+      "lat": 25.957188,
+      "lon": -80.147086,
+      "lines": ["31382", "31385", "31420", "31432"],
+      "platformIds": ["1347", "1383", "34"],
+      "departureRouteIds": [
+        "23885",
+        "23886",
+        "23888",
+        "28811",
+        "28812",
+        "31382",
+        "31385",
+        "31418",
+        "31420",
+        "31432",
+        "31433",
+        "31434"
+      ]
+    },
+    {
+      "id": "bal-harbour",
+      "schematicId": "bal-harbour",
+      "name": "Bal Harbour / 96 St",
+      "lat": 25.889586,
+      "lon": -80.123786,
+      "lines": ["31420"],
+      "platformIds": ["1435", "662", "677"],
+      "departureRouteIds": ["31420"]
+    },
+    {
+      "id": "bird-67-av",
+      "schematicId": "bird-67-av",
+      "name": "Bird Rd & SW 67 Av",
+      "lat": 25.73328,
+      "lon": -80.30325,
+      "lines": ["31403"],
+      "platformIds": ["332", "337"],
+      "departureRouteIds": ["31403"]
+    },
+    {
+      "id": "bird-87-av",
+      "schematicId": "bird-87-av",
+      "name": "Bird Rd & SW 87 Av",
+      "lat": 25.73297,
+      "lon": -80.33497,
+      "lines": ["31403"],
+      "platformIds": ["331", "338", "4107", "4147"],
+      "departureRouteIds": ["31403"]
+    },
+    {
+      "id": "brickell",
+      "schematicId": "brickell",
+      "name": "Brickell",
+      "lat": 25.764317,
+      "lon": -80.195318,
+      "lines": ["31384", "31612"],
+      "platformIds": ["78", "9514", "9515"],
+      "departureRouteIds": ["31384", "31395", "31397", "31436", "31437", "31612"]
+    },
+    {
+      "id": "brownsville",
+      "schematicId": "brownsville",
+      "name": "Brownsville",
+      "lat": 25.821998,
+      "lon": -80.241292,
+      "lines": ["31398", "31612"],
+      "platformIds": ["200", "4880", "9498", "9499"],
+      "departureRouteIds": ["31398", "31406", "31612"]
+    },
+    {
+      "id": "coconut-grove",
+      "schematicId": "coconut-grove",
+      "name": "Coconut Grove",
+      "lat": 25.740151,
+      "lon": -80.240147,
+      "lines": ["31398", "31612"],
+      "platformIds": ["203", "7398", "7409", "9518", "9519"],
+      "departureRouteIds": ["28822", "31394", "31398", "31447", "31612"]
+    },
+    {
+      "id": "coral-reef",
+      "schematicId": "coral-reef",
+      "name": "Coral Reef Dr / SW 152 St",
+      "lat": 25.628176,
+      "lon": -80.341824,
+      "lines": ["31451", "31452"],
+      "platformIds": ["12035", "12036"],
+      "departureRouteIds": ["31451", "31452"]
+    },
+    {
+      "id": "culmer",
+      "schematicId": "culmer",
+      "name": "Culmer",
+      "lat": 25.784525,
+      "lon": -80.207551,
+      "lines": ["31612"],
+      "platformIds": ["9508", "9509"],
+      "departureRouteIds": ["31612"]
+    },
+    {
+      "id": "dadeland-north",
+      "schematicId": "dadeland-north",
+      "name": "Dadeland North",
+      "lat": 25.691271,
+      "lon": -80.30585,
+      "lines": ["31417", "31612"],
+      "platformIds": ["11427", "11428", "9526", "9527"],
+      "departureRouteIds": ["31412", "31416", "31417", "31439", "31442", "31612"]
+    },
+    {
+      "id": "dadeland-south",
+      "schematicId": "dadeland-south",
+      "name": "Dadeland South",
+      "lat": 25.685035,
+      "lon": -80.313665,
+      "lines": ["31451", "31452", "31612"],
+      "platformIds": ["6", "9528", "9529"],
+      "departureRouteIds": ["23924", "31417", "31447", "31451", "31452", "31612"]
+    },
+    {
+      "id": "douglas-road",
+      "schematicId": "douglas-road",
+      "name": "Douglas Road",
+      "lat": 25.73268,
+      "lon": -80.25471,
+      "lines": ["31403", "31612"],
+      "platformIds": ["166", "9520", "9521"],
+      "departureRouteIds": [
+        "23891",
+        "28809",
+        "28822",
+        "30728",
+        "31402",
+        "31403",
+        "31404",
+        "31428",
+        "31612"
+      ]
+    },
+    {
+      "id": "dr-martin-luther-king",
+      "schematicId": "dr-martin-luther-king",
+      "name": "Dr. Martin Luther King Jr.",
+      "lat": 25.832248,
+      "lon": -80.240652,
+      "lines": ["31398", "31612"],
+      "platformIds": ["199", "4844", "4876", "9496", "9497"],
+      "departureRouteIds": ["31398", "31409", "31612"]
+    },
+    {
+      "id": "earlington-heights",
+      "schematicId": "earlington-heights",
+      "name": "Earlington Heights",
+      "lat": 25.812439,
+      "lon": -80.229946,
+      "lines": ["31612"],
+      "platformIds": ["9500", "9501"],
+      "departureRouteIds": ["31612"]
+    },
+    {
+      "id": "10511",
+      "schematicId": "florida-city",
+      "name": "Florida City SW 344 St",
+      "lat": 25.44872,
+      "lon": -80.4799,
+      "lines": ["31451", "31452"],
+      "platformIds": ["10511"],
+      "departureRouteIds": ["31400", "31410", "31451", "31452"]
+    },
+    {
+      "id": "1215",
+      "schematicId": "fiu",
+      "name": "Florida International University",
+      "lat": 25.75264,
+      "lon": -80.36879,
+      "lines": ["31384", "31386"],
+      "platformIds": ["1215"],
+      "departureRouteIds": ["28806", "28807", "31384", "31386", "31395", "31424"]
+    },
+    {
+      "id": "government-center",
+      "schematicId": "government-center",
+      "name": "Government Center",
+      "lat": 25.77511,
+      "lon": -80.19679,
+      "lines": ["31382", "31385", "31386", "31414", "31420", "31612"],
+      "platformIds": ["104", "11690", "11691", "1340", "40", "59", "6662", "9512", "9513"],
+      "departureRouteIds": [
+        "28811",
+        "28812",
+        "31382",
+        "31383",
+        "31385",
+        "31386",
+        "31393",
+        "31413",
+        "31414",
+        "31418",
+        "31420",
+        "31421",
+        "31434",
+        "31436",
+        "31437",
+        "31438",
+        "31447",
+        "31448",
+        "31453",
+        "31454",
+        "31612"
+      ]
+    },
+    {
+      "id": "hialeah",
+      "schematicId": "hialeah",
+      "name": "Hialeah",
+      "lat": 25.84128,
+      "lon": -80.27905,
+      "lines": ["31415", "31612"],
+      "platformIds": ["220", "2331", "9490", "9491"],
+      "departureRouteIds": ["23895", "23896", "23909", "31402", "31406", "31415", "31612"]
+    },
+    {
+      "id": "historic-overtown",
+      "schematicId": "historic-overtown",
+      "name": "Historic Overtown",
+      "lat": 25.781004,
+      "lon": -80.196336,
+      "lines": ["31612"],
+      "platformIds": ["9510", "9511"],
+      "departureRouteIds": ["31612"]
+    },
+    {
+      "id": "kendall-107-av",
+      "schematicId": "kendall-107-av",
+      "name": "Kendall Dr & SW 107 Av",
+      "lat": 25.687162,
+      "lon": -80.364126,
+      "lines": ["31417"],
+      "platformIds": ["4305", "4346", "552", "555"],
+      "departureRouteIds": ["31417", "31423", "31442"]
+    },
+    {
+      "id": "krome-avenue",
+      "schematicId": "krome-avenue",
+      "name": "Krome Avenue",
+      "lat": 25.468239,
+      "lon": -80.477912,
+      "lines": ["31451", "31452"],
+      "platformIds": ["12025", "12026"],
+      "departureRouteIds": ["31451", "31452"]
+    },
+    {
+      "id": "lincoln-road",
+      "schematicId": "lincoln-road",
+      "name": "Lincoln Rd & Washington Av",
+      "lat": 25.792114,
+      "lon": -80.129688,
+      "lines": ["31401", "31415", "31420"],
+      "platformIds": ["2620", "2699", "2764", "360", "363", "624", "628"],
+      "departureRouteIds": [
+        "23897",
+        "23898",
+        "23900",
+        "28830",
+        "31388",
+        "31389",
+        "31392",
+        "31401",
+        "31415",
+        "31420",
+        "31430"
+      ]
+    },
+    {
+      "id": "caribbean",
+      "schematicId": "caribbean",
+      "name": "Marlin Rd",
+      "lat": 25.590349,
+      "lon": -80.360219,
+      "lines": ["31451", "31452"],
+      "platformIds": ["12041", "12042"],
+      "departureRouteIds": ["31451", "31452"]
+    },
+    {
+      "id": "airport",
+      "schematicId": "airport",
+      "name": "Miami International Airport",
+      "lat": 25.797965,
+      "lon": -80.25859,
+      "lines": ["31612"],
+      "platformIds": ["10494", "10495"],
+      "departureRouteIds": ["31612"]
+    },
+    {
+      "id": "ne-163-st",
+      "schematicId": "ne-163-st",
+      "name": "NE 163 St & NE 15 Av",
+      "lat": 25.92925,
+      "lon": -80.17045,
+      "lines": ["31385"],
+      "platformIds": ["30", "5722", "5828", "8597", "8598", "8612", "8705", "8707"],
+      "departureRouteIds": ["31385", "31390", "31391", "31413", "31448", "31450"]
+    },
+    {
+      "id": "biscayne-36-st",
+      "schematicId": "biscayne-36-st",
+      "name": "NE 36 St & Biscayne",
+      "lat": 25.810479,
+      "lon": -80.191478,
+      "lines": ["31382", "31401"],
+      "platformIds": [
+        "10539",
+        "284",
+        "38",
+        "43",
+        "6701",
+        "6702",
+        "6703",
+        "6728",
+        "6729",
+        "7716",
+        "7767"
+      ],
+      "departureRouteIds": ["23904", "29124", "31382", "31401", "31434"]
+    },
+    {
+      "id": "ne-2-av-36-st",
+      "schematicId": "ne-2-av-36-st",
+      "name": "NE 36 St & NE 2 Av",
+      "lat": 25.810401,
+      "lon": -80.193748,
+      "lines": ["31385", "31401"],
+      "platformIds": ["7766", "90", "91"],
+      "departureRouteIds": ["23904", "29124", "31385", "31401"]
+    },
+    {
+      "id": "biscayne-79-st",
+      "schematicId": "biscayne-79-st",
+      "name": "NE 79 St & Biscayne",
+      "lat": 25.848265,
+      "lon": -80.184744,
+      "lines": ["31382", "31415"],
+      "platformIds": [
+        "37",
+        "44",
+        "6683",
+        "6746",
+        "6747",
+        "706",
+        "712",
+        "7604",
+        "7605",
+        "7606",
+        "7624",
+        "7625"
+      ],
+      "departureRouteIds": ["31382", "31390", "31415", "31422", "31434", "31440"]
+    },
+    {
+      "id": "ne-2-av-79-st",
+      "schematicId": "ne-2-av-79-st",
+      "name": "NE 79 St & NE 2 Av",
+      "lat": 25.845725,
+      "lon": -80.192821,
+      "lines": ["31385", "31415"],
+      "platformIds": ["6752", "6814", "7608", "7609", "7621", "7622", "89", "92"],
+      "departureRouteIds": ["29124", "31385", "31415", "31440"]
+    },
+    {
+      "id": "northside",
+      "schematicId": "northside",
+      "name": "Northside",
+      "lat": 25.84536,
+      "lon": -80.24912,
+      "lines": ["31415", "31612"],
+      "platformIds": ["112", "5125", "5156", "5157", "714", "9494", "9495", "9567"],
+      "departureRouteIds": ["31387", "31393", "31399", "31415", "31440", "31612"]
+    },
+    {
+      "id": "mdc-north",
+      "schematicId": "mdc-north",
+      "name": "NW 119 St & NW 27 Av",
+      "lat": 25.88393,
+      "lon": -80.24294,
+      "lines": ["31398"],
+      "platformIds": ["5578", "5586", "5615", "5639"],
+      "departureRouteIds": ["23920", "31394", "31396", "31398", "31425"]
+    },
+    {
+      "id": "nw-7-av-119-st",
+      "schematicId": "nw-7-av-119-st",
+      "name": "NW 119 St & NW 7 Av",
+      "lat": 25.882455,
+      "lon": -80.210394,
+      "lines": ["31414"],
+      "platformIds": ["5492", "5493", "5514", "5624"],
+      "departureRouteIds": ["23917", "31414", "31425"]
+    },
+    {
+      "id": "nw-183-st-27-av",
+      "schematicId": "nw-183-st-27-av",
+      "name": "NW 183 St & NW 27 Av",
+      "lat": 25.941,
+      "lon": -80.246516,
+      "lines": ["31432"],
+      "platformIds": ["527", "534", "6492", "6525"],
+      "departureRouteIds": ["28821", "31398", "31418", "31432"]
+    },
+    {
+      "id": "nw-7-av-183-st",
+      "schematicId": "nw-7-av-183-st",
+      "name": "NW 183 St & NW 7 Av",
+      "lat": 25.943235,
+      "lon": -80.213312,
+      "lines": ["31414", "31432"],
+      "platformIds": ["130", "149", "526", "6505", "6506", "6512", "6513"],
+      "departureRouteIds": ["31391", "31414", "31432"]
+    },
+    {
+      "id": "nw-207-st",
+      "schematicId": "nw-207-st",
+      "name": "NW 207 St & NW 27 Av",
+      "lat": 25.96453,
+      "lon": -80.24817,
+      "lines": ["31398"],
+      "platformIds": ["1295", "6257", "6595"],
+      "departureRouteIds": ["28821", "31398", "31433"]
+    },
+    {
+      "id": "nw-7-av-36-st",
+      "schematicId": "nw-7-av-36-st",
+      "name": "NW 36 St & NW 7 Av",
+      "lat": 25.8094,
+      "lon": -80.20759,
+      "lines": ["31401", "31414"],
+      "platformIds": ["512", "517", "7068", "7722", "7761"],
+      "departureRouteIds": ["31401", "31414"]
+    },
+    {
+      "id": "nw-72-av-36-st",
+      "schematicId": "nw-72-av-36-st",
+      "name": "NW 36 St & NW 72 Av",
+      "lat": 25.80525,
+      "lon": -80.313004,
+      "lines": ["31401"],
+      "platformIds": ["4983", "4984", "5010", "5012", "5244", "5254"],
+      "departureRouteIds": ["31401", "31412", "31418"]
+    },
+    {
+      "id": "doral",
+      "schematicId": "doral",
+      "name": "NW 53 St & NW 84 Av",
+      "lat": 25.820011,
+      "lon": -80.333879,
+      "lines": ["31401"],
+      "platformIds": ["1803", "1807", "1808"],
+      "departureRouteIds": ["23893", "31401", "31416"]
+    },
+    {
+      "id": "nw-7-av-62-st",
+      "schematicId": "nw-7-av-62-st",
+      "name": "NW 62 St & NW 7 Av",
+      "lat": 25.832202,
+      "lon": -80.208837,
+      "lines": ["31414"],
+      "platformIds": ["425", "432", "518", "7025"],
+      "departureRouteIds": ["28824", "31409", "31414"]
+    },
+    {
+      "id": "nw-67-av",
+      "schematicId": "nw-67-av",
+      "name": "NW 67 Av & NW 169 St",
+      "lat": 25.926274,
+      "lon": -80.309253,
+      "lines": ["31432"],
+      "platformIds": ["5807", "5812"],
+      "departureRouteIds": ["31432"]
+    },
+    {
+      "id": "nw-79-st-27-av",
+      "schematicId": "nw-79-st-27-av",
+      "name": "NW 79 St & NW 27 Av",
+      "lat": 25.8454,
+      "lon": -80.24186,
+      "lines": ["31398", "31415"],
+      "platformIds": ["113", "128", "1324", "1325", "4851", "4870", "5127", "5154"],
+      "departureRouteIds": ["31387", "31393", "31398", "31415", "31440"]
+    },
+    {
+      "id": "nw-7-av-79-st",
+      "schematicId": "nw-7-av-79-st",
+      "name": "NW 79 St & NW 7 Av",
+      "lat": 25.846572,
+      "lon": -80.209217,
+      "lines": ["31414", "31415"],
+      "platformIds": ["511", "519", "705", "713"],
+      "departureRouteIds": ["31414", "31415", "31440"]
+    },
+    {
+      "id": "okeechobee",
+      "schematicId": "okeechobee",
+      "name": "Okeechobee",
+      "lat": 25.839838,
+      "lon": -80.301051,
+      "lines": ["31432", "31612"],
+      "platformIds": ["401", "9488", "9489"],
+      "departureRouteIds": ["31412", "31432", "31612"]
+    },
+    {
+      "id": "palmetto",
+      "schematicId": "palmetto",
+      "name": "Palmetto",
+      "lat": 25.843348,
+      "lon": -80.323791,
+      "lines": ["31612"],
+      "platformIds": ["9486", "9487"],
+      "departureRouteIds": ["31612"]
+    },
+    {
+      "id": "santa-clara",
+      "schematicId": "santa-clara",
+      "name": "Santa Clara",
+      "lat": 25.795807,
+      "lon": -80.215228,
+      "lines": ["31612"],
+      "platformIds": ["9504", "9505"],
+      "departureRouteIds": ["31612"]
+    },
+    {
+      "id": "south-miami",
+      "schematicId": "south-miami",
+      "name": "South Miami",
+      "lat": 25.705102,
+      "lon": -80.289087,
+      "lines": ["31612"],
+      "platformIds": ["9524", "9525"],
+      "departureRouteIds": ["31612"]
+    },
+    {
+      "id": "sunny-isles",
+      "schematicId": "sunny-isles",
+      "name": "Sunny Isles Beach",
+      "lat": 25.931987,
+      "lon": -80.121733,
+      "lines": ["31420"],
+      "platformIds": ["9195", "9197", "9215", "9216"],
+      "departureRouteIds": ["28811", "28812", "31413", "31420"]
+    },
+    {
+      "id": "1285",
+      "schematicId": "bird-152-av",
+      "name": "SW 152 Av & Bird Rd",
+      "lat": 25.72693,
+      "lon": -80.43967,
+      "lines": ["31403"],
+      "platformIds": ["1285"],
+      "departureRouteIds": ["31403"]
+    },
+    {
+      "id": "sw-8-st-27-av",
+      "schematicId": "sw-8-st-27-av",
+      "name": "SW 8 St & SW 27 Av",
+      "lat": 25.764934,
+      "lon": -80.238942,
+      "lines": ["31384", "31398"],
+      "platformIds": [
+        "1133",
+        "1136",
+        "1243",
+        "7386",
+        "7387",
+        "7420",
+        "76",
+        "8142",
+        "8179",
+        "8180",
+        "82"
+      ],
+      "departureRouteIds": ["28827", "31384", "31398", "31436", "31437"]
+    },
+    {
+      "id": "sw-8-st-57-av",
+      "schematicId": "sw-8-st-57-av",
+      "name": "SW 8 St & SW 57 Av",
+      "lat": 25.763467,
+      "lon": -80.288412,
+      "lines": ["31384"],
+      "platformIds": ["74", "8159", "84"],
+      "departureRouteIds": ["31384"]
+    },
+    {
+      "id": "sw-8-st-87-av",
+      "schematicId": "sw-8-st-87-av",
+      "name": "SW 8 St & SW 87 Av",
+      "lat": 25.761736,
+      "lon": -80.337521,
+      "lines": ["31384"],
+      "platformIds": ["73", "85"],
+      "departureRouteIds": ["31384"]
+    },
+    {
+      "id": "tri-rail",
+      "schematicId": "tri-rail",
+      "name": "Tri-Rail",
+      "lat": 25.845477,
+      "lon": -80.259603,
+      "lines": ["31612"],
+      "platformIds": ["9492", "9493"],
+      "departureRouteIds": ["31612"]
+    },
+    {
+      "id": "uhealth-jackson",
+      "schematicId": "uhealth-jackson",
+      "name": "UHealth / Jackson",
+      "lat": 25.789721,
+      "lon": -80.215066,
+      "lines": ["31612"],
+      "platformIds": ["9506", "9507"],
+      "departureRouteIds": ["31612"]
+    },
+    {
+      "id": "university",
+      "schematicId": "university",
+      "name": "University",
+      "lat": 25.714825,
+      "lon": -80.27712,
+      "lines": ["31612"],
+      "platformIds": ["9522", "9523"],
+      "departureRouteIds": ["31612"]
+    },
+    {
+      "id": "vizcaya",
+      "schematicId": "vizcaya",
+      "name": "Vizcaya",
+      "lat": 25.749771,
+      "lon": -80.211802,
+      "lines": ["31612"],
+      "platformIds": ["9516", "9517"],
+      "departureRouteIds": ["31612"]
+    },
+    {
+      "id": "w-76-st",
+      "schematicId": "w-76-st",
+      "name": "W 12 Av & W 76 St",
+      "lat": 25.890128,
+      "lon": -80.307717,
+      "lines": ["31432"],
+      "platformIds": ["2192", "2193", "2194", "2198"],
+      "departureRouteIds": ["31432"]
+    },
+    {
+      "id": "flagler-27-av",
+      "schematicId": "flagler-27-av",
+      "name": "W Flagler St & 27 Av",
+      "lat": 25.772222,
+      "lon": -80.239399,
+      "lines": ["31386", "31398"],
+      "platformIds": ["101", "107", "202", "207", "7383", "7423", "7425", "8038"],
+      "departureRouteIds": ["28827", "31386", "31398", "31438"]
+    },
+    {
+      "id": "flagler-57-av",
+      "schematicId": "flagler-57-av",
+      "name": "W Flagler St & 57 Av",
+      "lat": 25.770966,
+      "lon": -80.28605,
+      "lines": ["31386"],
+      "platformIds": ["8058", "8059", "8081"],
+      "departureRouteIds": ["28823", "31386", "31438"]
+    },
+    {
+      "id": "flagler-87-av",
+      "schematicId": "flagler-87-av",
+      "name": "W Flagler St & 87 Av",
+      "lat": 25.76975,
+      "lon": -80.33607,
+      "lines": ["31386"],
+      "platformIds": ["4541", "4542"],
+      "departureRouteIds": ["31386", "31416", "31438"]
+    },
+    {
+      "id": "west-kendall",
+      "schematicId": "west-kendall",
+      "name": "West Kendall Transit Terminal",
+      "lat": 25.683972,
+      "lon": -80.453529,
+      "lines": ["31417"],
+      "platformIds": ["10399", "10477", "9936"],
+      "departureRouteIds": ["31411", "31417", "31423", "31435", "31439", "31442"]
+    }
+  ]
+}
