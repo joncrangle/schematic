@@ -6211,6 +6211,29 @@
       },
       "tripBuckets": 1
     },
+    "via-metropolitan-transit": {
+      "sourceHash": "9e9a88c055051c0beb59bba506bc666358e3792372d1387e69636a21799de87e",
+      "generation": "a1c54ad97bedc7c873ff4e44cb2f3b80354579cd2a8910992613eea7ada5f270",
+      "trips": {
+        "0": {
+          "hash": "980b869a26826e29404a6dac3c756c64d3043d3996e718059892be579380dbe9",
+          "bytes": 38764
+        },
+        "1": {
+          "hash": "024c7de197dbbacfee872f2f1478fa7f4c1b27599c8c9a1e94805613b7cc1a58",
+          "bytes": 38744
+        },
+        "2": {
+          "hash": "7f5a55b449d5be8fb832cd1570594864c866339bfea98a9b9ac4e376cd360eff",
+          "bytes": 38744
+        },
+        "3": {
+          "hash": "e36923a8c07dc059d9c29cc6fc67aff91c5a93276e8b6ec37a095e4b0469ee9c",
+          "bytes": 38734
+        }
+      },
+      "tripBuckets": 4
+    },
     "victor-valley-transit": {
       "sourceHash": "b2cf3a0b537609e8abc4e7a314084d0a7a14982f4a5737f46054b19df4cbd700",
       "generation": "858fa9890826bcfd503a794573d513c626b1098d78ce6d8ed082cd9c8a699693",

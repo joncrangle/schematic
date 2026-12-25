@@ -1,0 +1,169 @@
+{
+  "id": "via-metropolitan-transit",
+  "name": "VIA Metropolitan Transit",
+  "shortName": "VIA",
+  "serviceArea": "San Antonio and Bexar County, Texas",
+  "brandColor": "#CB2128",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tx"
+  },
+  "bounds": [
+    {
+      "minLat": 29.27,
+      "maxLat": 29.66,
+      "minLon": -98.75,
+      "maxLon": -98.3
+    }
+  ],
+  "focus": {
+    "lat": 29.4271,
+    "lon": -98.5039
+  },
+  "cityPresets": [
+    {
+      "name": "Centro Plaza",
+      "lat": 29.427084,
+      "lon": -98.503856
+    },
+    {
+      "name": "Medical Center Transit Center",
+      "lat": 29.507781,
+      "lon": -98.58962
+    },
+    {
+      "name": "North Star Transit Center",
+      "lat": 29.519518,
+      "lon": -98.498264
+    },
+    {
+      "name": "Brooks Transit Center",
+      "lat": 29.346398,
+      "lon": -98.446769
+    },
+    {
+      "name": "San Antonio International Airport",
+      "lat": 29.52787,
+      "lon": -98.4735
+    }
+  ],
+  "popularSurfaceRoutes": ["100", "103", "102", "552", "20", "10", "3", "76", "5"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "VIA Metropolitan Transit",
+    "url": "https://www.viainfo.net/developers-license-agreement/",
+    "license": "Data provided by VIA Metropolitan Transit",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "VIA Metropolitan Transit GTFS",
+        "url": "https://www.viainfo.net/BusService/google_transit.zip",
+        "cacheFileName": "via-metropolitan-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#CB2128",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "http://gtfs.viainfo.net/vehicle/vehiclepositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "routeIdSource": "trip"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "http://gtfs.viainfo.net/tripupdate/tripupdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "routeIdSource": "trip"
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "openEndedEndTimestamp": 32503701600000,
+    "lineIds": ["100", "102", "103", "552", "3", "10", "20", "76"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "(?<!currently on detour due to [^.]{1,80}\\.\\s{1,4})\\bno (via |bus |transit )*service\\b",
+            "\\b(routes?|service|trips?|buses) (is |are |has been |have been |will be )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]?t|not) (be )?(run|running|operate|operating)\\b(?! via )"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "STOP_MOVED"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://gtfs.viainfo.net/alert/alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120,
+      "emptyIsStale": true
+    }
+  ]
+}
