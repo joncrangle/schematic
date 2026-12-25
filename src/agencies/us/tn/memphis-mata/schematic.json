@@ -1,0 +1,571 @@
+{
+  "viewBoxWidth": 1440,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "100",
+      "name": "100 Trolley Main Line",
+      "color": "#008000",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 500,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "name": "39 South Third",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 360,
+          "y": 640
+        },
+        {
+          "x": 360,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "50 Poplar",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 1280,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "53",
+      "name": "53 Summer",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 580,
+          "y": 420
+        },
+        {
+          "x": 1160,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "name": "52 Jackson",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 880,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "name": "42 Crosstown",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 760,
+          "y": 140
+        },
+        {
+          "x": 760,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "name": "36 Lamar",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 1200,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "name": "08 Chelsea & Highland",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 440,
+          "y": 440
+        },
+        {
+          "x": 440,
+          "y": 320
+        },
+        {
+          "x": 500,
+          "y": 260
+        },
+        {
+          "x": 920,
+          "y": 260
+        },
+        {
+          "x": 960,
+          "y": 300
+        },
+        {
+          "x": 960,
+          "y": 620
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "william-hudson",
+      "name": "William Hudson Transit Center",
+      "x": 500,
+      "y": 500,
+      "lines": ["100", "39", "50", "53", "52", "36", "08"],
+      "label": {
+        "x": 474,
+        "y": 505,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "central-station",
+      "name": "Central Station",
+      "x": 500,
+      "y": 680,
+      "lines": ["100"],
+      "label": {
+        "x": 526,
+        "y": 696,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "holmes-third",
+      "name": "Holmes Rd & 3rd St",
+      "x": 360,
+      "y": 900,
+      "lines": ["39"],
+      "label": {
+        "x": 332,
+        "y": 905,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "third-belz",
+      "name": "3rd St & Belz Blvd",
+      "x": 360,
+      "y": 740,
+      "lines": ["39"],
+      "label": {
+        "x": 332,
+        "y": 745,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "poplar-exeter",
+      "name": "Poplar Ave & Exeter Rd",
+      "x": 1280,
+      "y": 500,
+      "lines": ["50"],
+      "label": {
+        "x": 1280,
+        "y": 542,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "poplar-perkins",
+      "name": "Poplar Ave & Perkins Rd",
+      "x": 1100,
+      "y": 500,
+      "lines": ["50"],
+      "label": {
+        "x": 1100,
+        "y": 470,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "swtcc",
+      "name": "Southwest Tennessee CC",
+      "x": 1160,
+      "y": 420,
+      "lines": ["53"],
+      "label": {
+        "x": 1160,
+        "y": 390,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "methodist-north",
+      "name": "Methodist Hospital North",
+      "x": 880,
+      "y": 120,
+      "lines": ["52"],
+      "label": {
+        "x": 908,
+        "y": 125,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "frayser-woodrow",
+      "name": "Frayser Blvd & Woodrow St",
+      "x": 760,
+      "y": 140,
+      "lines": ["42"],
+      "label": {
+        "x": 732,
+        "y": 145,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "airways-tc",
+      "name": "Airways Transit Center",
+      "x": 760,
+      "y": 840,
+      "lines": ["42"],
+      "label": {
+        "x": 760,
+        "y": 882,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hacks-cross",
+      "name": "Centennial Dr & Hacks Cross Rd",
+      "x": 1200,
+      "y": 700,
+      "lines": ["36"],
+      "label": {
+        "x": 1200,
+        "y": 742,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "american-way",
+      "name": "American Way Transit Center",
+      "x": 960,
+      "y": 620,
+      "lines": ["08"],
+      "label": {
+        "x": 988,
+        "y": 625,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "100",
+      "num": "100",
+      "x": 466,
+      "y": 600,
+      "color": "#008000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "39",
+      "num": "39",
+      "x": 394,
+      "y": 820,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 660,
+      "y": 534,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "53",
+      "num": "53",
+      "x": 660,
+      "y": 386,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "52",
+      "num": "52",
+      "x": 820,
+      "y": 214,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "42",
+      "num": "42",
+      "x": 726,
+      "y": 620,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "36",
+      "num": "36",
+      "x": 860,
+      "y": 734,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "08",
+      "num": "08",
+      "x": 600,
+      "y": 226,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "100": ["william-hudson", "central-station"],
+    "39": ["william-hudson", "third-belz", "holmes-third"],
+    "50": ["william-hudson", "poplar-perkins", "poplar-exeter"],
+    "53": ["william-hudson", "swtcc"],
+    "52": ["william-hudson", "methodist-north"],
+    "42": ["frayser-woodrow", "airways-tc"],
+    "36": ["william-hudson", "hacks-cross"],
+    "08": ["william-hudson", "american-way"]
+  },
+  "stationAliases": {
+    "id:1:2": "william-hudson",
+    "id:1:WHTC": "william-hudson",
+    "id:1:681": "central-station",
+    "id:1:4": "central-station",
+    "id:1:5030": "holmes-third",
+    "id:1:THIBELSM": "third-belz",
+    "id:1:THIBELSN": "third-belz",
+    "id:1:THIBELNF": "third-belz",
+    "id:1:5504": "poplar-exeter",
+    "id:1:EXEPO1SN": "poplar-exeter",
+    "id:1:POPPERWM": "poplar-perkins",
+    "id:1:5300": "swtcc",
+    "id:1:5200": "methodist-north",
+    "id:1:FRAWOOWN": "frayser-woodrow",
+    "id:1:3206": "airways-tc",
+    "id:1:8293": "hacks-cross",
+    "id:1:3": "american-way"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1440,
+      "minY": 0,
+      "maxY": 1000
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -90.10408,
+    "refLonEast": -89.79707,
+    "refXWest": 360,
+    "refXEast": 1200,
+    "refLatNorth": 35.23277,
+    "refLatSouth": 35.00615,
+    "refYNorth": 120,
+    "refYSouth": 900
+  },
+  "stationIndex": [
+    {
+      "id": "third-belz",
+      "schematicId": "third-belz",
+      "name": "3rd St & Belz Blvd",
+      "lat": 35.09751,
+      "lon": -90.055558,
+      "lines": ["39"],
+      "platformIds": ["0:THIBELNF", "0:THIBELSM", "0:THIBELSN"],
+      "departureRouteIds": ["39"]
+    },
+    {
+      "id": "1:3206",
+      "schematicId": "airways-tc",
+      "name": "Airways Transit Center",
+      "lat": 35.061781,
+      "lon": -89.992831,
+      "lines": ["42"],
+      "platformIds": ["0:3206"],
+      "departureRouteIds": ["04", "12", "16", "28", "30", "32", "42"]
+    },
+    {
+      "id": "1:3",
+      "schematicId": "american-way",
+      "name": "American Way Transit Center",
+      "lat": 35.075982,
+      "lon": -89.932671,
+      "lines": ["08"],
+      "platformIds": ["0:3"],
+      "departureRouteIds": ["07", "08", "16", "30", "36", "37", "69"]
+    },
+    {
+      "id": "1:8293",
+      "schematicId": "hacks-cross",
+      "name": "Centennial Dr & Hacks Cross Rd",
+      "lat": 35.043848,
+      "lon": -89.797066,
+      "lines": ["36"],
+      "platformIds": ["0:8293", "0:CENHACWF"],
+      "departureRouteIds": ["36"]
+    },
+    {
+      "id": "central-station",
+      "schematicId": "central-station",
+      "name": "Central Station",
+      "lat": 35.132731,
+      "lon": -90.060719,
+      "lines": ["100"],
+      "platformIds": ["0:CENTRSTA", "0:FROGEPNN"],
+      "departureRouteIds": ["100", "12"]
+    },
+    {
+      "id": "1:FRAWOOWN",
+      "schematicId": "frayser-woodrow",
+      "name": "Frayser Blvd & Woodrow St",
+      "lat": 35.217244,
+      "lon": -89.992187,
+      "lines": ["42"],
+      "platformIds": ["0:FRAWOOWN"],
+      "departureRouteIds": ["11", "32", "42"]
+    },
+    {
+      "id": "1:5030",
+      "schematicId": "holmes-third",
+      "name": "Holmes Rd & 3rd St",
+      "lat": 35.006147,
+      "lon": -90.104076,
+      "lines": ["39"],
+      "platformIds": ["0:5030", "0:HOLTHIWN"],
+      "departureRouteIds": ["39"]
+    },
+    {
+      "id": "1:5200",
+      "schematicId": "methodist-north",
+      "name": "Methodist Hospital North",
+      "lat": 35.232775,
+      "lon": -89.892975,
+      "lines": ["52"],
+      "platformIds": ["0:5200", "0:METNOREF"],
+      "departureRouteIds": ["52"]
+    },
+    {
+      "id": "poplar-exeter",
+      "schematicId": "poplar-exeter",
+      "name": "Poplar Ave & Exeter Rd",
+      "lat": 35.091907,
+      "lon": -89.802536,
+      "lines": ["50"],
+      "platformIds": ["0:5504", "0:EXEPO1SM", "0:EXEPO1SN"],
+      "departureRouteIds": ["50"]
+    },
+    {
+      "id": "1:POPPERWM",
+      "schematicId": "poplar-perkins",
+      "name": "Poplar Ave & Perkins Rd",
+      "lat": 35.115529,
+      "lon": -89.904962,
+      "lines": ["50"],
+      "platformIds": ["0:POPPERWM"],
+      "departureRouteIds": ["50"]
+    },
+    {
+      "id": "1:5300",
+      "schematicId": "swtcc",
+      "name": "Southwest Tennessee CC",
+      "lat": 35.161087,
+      "lon": -89.86388,
+      "lines": ["53"],
+      "platformIds": ["0:5300", "0:SWTCCSF"],
+      "departureRouteIds": ["19", "53"]
+    },
+    {
+      "id": "william-hudson",
+      "schematicId": "william-hudson",
+      "name": "William Hudson Transit Center",
+      "lat": 35.156554,
+      "lon": -90.047698,
+      "lines": ["08", "100", "36", "39", "50", "52", "53"],
+      "platformIds": ["0:2", "0:WHTC", "0:WHTCTRLY"],
+      "departureRouteIds": [
+        "01",
+        "02",
+        "04",
+        "07",
+        "08",
+        "100",
+        "11",
+        "12",
+        "13",
+        "19",
+        "28",
+        "34",
+        "36",
+        "39",
+        "40",
+        "50",
+        "52",
+        "53",
+        "57"
+      ]
+    }
+  ]
+}

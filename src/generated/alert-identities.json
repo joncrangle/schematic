@@ -3014,6 +3014,17 @@
       },
       "tripBuckets": 1
     },
+    "memphis-mata": {
+      "sourceHash": "454519522a88ceeff4ba2f4b88a17abe9e19d4ba9bf8026219369aa7115c4d5f",
+      "generation": "d15744b42a07165ff67a2bfb479566deabb354ef47579b8afa0d977b3ef177de",
+      "trips": {
+        "0": {
+          "hash": "1c83a7288e134eb8610671c90fe918596055de733f929ac092561321ec4080f1",
+          "bytes": 22790
+        }
+      },
+      "tripBuckets": 1
+    },
     "merced-the-bus": {
       "sourceHash": "a73db2f5cab395bd5b3583ede876ba02d955d71e506d0f52a0e8fe3599020ad4",
       "generation": "63bbc1fb9244fe85d59d33f5bb57d4d7b177736dbb306ebaac5b43f4c0eb612a",
