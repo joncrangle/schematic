@@ -2036,9 +2036,10 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     format: Schema.Literal("json"),
     /**
      * The vendor repeats the timetable as its estimate wherever a trip waits to depart, so those
-     * calls are marked as timetable times. Opt-in.
+     * calls are marked as timetable times. `timetable-trip` also marks the trip's later stops, for
+     * a feed that keeps projecting them from the timetable until it sees the vehicle leave.
      */
-    originEstimates: Schema.optional(Schema.Literal("timetable")),
+    originEstimates: Schema.optional(Schema.Literals(["timetable", "timetable-trip"])),
     /** The feed numbers every route's directions the opposite way to the schedule. */
     directionsReversed: Schema.optional(Schema.Literal(true)),
   }),
