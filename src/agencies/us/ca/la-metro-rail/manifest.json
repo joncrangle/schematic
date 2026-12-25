@@ -81,7 +81,7 @@
           "headerName": "Authorization",
           "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
         },
-        "originEstimates": "timetable"
+        "originEstimates": "timetable-trip"
       }
     ]
   },
