@@ -110,6 +110,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "CTRAN buses do NOT operate on New Year’s Day, Easter Sunday, Thanksgiving Day, and Christmas Day.",
+        "url": "https://ridectran.com/how-to-ride/faqs/"
+      },
+      {
+        "date": "2027-03-28",
+        "text": "CTRAN buses do NOT operate on New Year’s Day, Easter Sunday, Thanksgiving Day, and Christmas Day.",
+        "url": "https://ridectran.com/how-to-ride/faqs/"
+      }
+    ],
     "lineIds": ["1", "3", "4", "8", "9", "10", "20", "30"],
     "routeLineMap": {
       "5578": "1",

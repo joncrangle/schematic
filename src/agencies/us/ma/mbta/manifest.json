@@ -252,6 +252,14 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "No ferry service.",
+        "url": "https://www.mbta.com/holidays",
+        "routeIds": ["Boat-F1", "Boat-F10", "Boat-F2H", "Boat-F4"]
+      }
+    ],
     "lineIds": [
       "Blue",
       "CR-Fairmount",
