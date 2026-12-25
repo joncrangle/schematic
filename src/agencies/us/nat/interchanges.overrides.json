@@ -2529,6 +2529,128 @@
         "stationName": "McDonald's (Havre de Grace)",
         "stationId": "mcdonalds-havre-de-grace"
       }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "2nd St & Ferry St (SE Corner): BUS188"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "2nd St & Columbia St (NW Corner): BUS287"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "Columbia St & 2nd St (NE Corner): BUS287NE"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "2nd St & Columbia St (SE Corner): BUS185"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "CityBus Center",
+        "stationId": "citybus-center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "Columbia St & 4th St (NE Corner): BUS248"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "Columbia St & 4th St (NE Corner): 6044"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "Fowler House Apts on Ferry St: BUS549N"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "Fowler Apartments on Ferry St: BUS549S"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "2nd St & Alabama St (NW Corner): BUS172W"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "South St & 4th St (SW Corner): BUS265"
+      }
     }
   ],
   "isolated": [

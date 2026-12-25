@@ -1798,6 +1798,21 @@
       },
       "tripBuckets": 1
     },
+    "greater-lafayette-citybus": {
+      "sourceHash": "b9cf5cc347e770f91fd8d8de6a13c6c6b80a4d3b177f3c1ff79c8c62cff650fe",
+      "generation": "d1e3b26a5763bfe5415ea79ba4f769da3233afcc324a387e95effa075751342e",
+      "trips": {
+        "0": {
+          "hash": "d81e1b1e7f35235571891dbb8fd5ce8c7ca26b1784ed83732d824b2d748862cb",
+          "bytes": 41359
+        },
+        "1": {
+          "hash": "0b89802452399b5e4f3464a5c21ab163e562483bdf833005d3d66a758f6f3b85",
+          "bytes": 41047
+        }
+      },
+      "tripBuckets": 2
+    },
     "greater-portland-metro": {
       "sourceHash": "d8606b1d5c0496476bfe84e8feafcabffe46276e1fe9e185b9c3a91ef54fac5b",
       "generation": "856d48ffdecbd7a234b7d3c5e97db71c5c7cced44450853e64455e76e2f48009",

@@ -118,6 +118,8 @@ import altoonaAmtranManifestRaw from "./us/pa/altoona-amtran/manifest.json";
 import altoonaAmtranSchematicRaw from "./us/pa/altoona-amtran/schematic.json";
 import bloomingtonTransitManifestRaw from "./us/in/bloomington-transit/manifest.json";
 import bloomingtonTransitSchematicRaw from "./us/in/bloomington-transit/schematic.json";
+import greaterLafayetteCitybusManifestRaw from "./us/in/greater-lafayette-citybus/manifest.json";
+import greaterLafayetteCitybusSchematicRaw from "./us/in/greater-lafayette-citybus/schematic.json";
 import indygoManifestRaw from "./us/in/indygo/manifest.json";
 import indygoSchematicRaw from "./us/in/indygo/schematic.json";
 import valleyMetroRoanokeManifestRaw from "./us/va/valley-metro-roanoke/manifest.json";
@@ -1618,6 +1620,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(transfortManifestRaw, transfortSchematicRaw),
   lazyDefinition(lovelandTransitManifestRaw, lovelandTransitSchematicRaw),
   lazyDefinition(bloomingtonTransitManifestRaw, bloomingtonTransitSchematicRaw),
+  lazyDefinition(greaterLafayetteCitybusManifestRaw, greaterLafayetteCitybusSchematicRaw),
   lazyDefinition(valleyRegionalTransitManifestRaw, valleyRegionalTransitSchematicRaw),
   lazyDefinition(wausauMetroRideManifestRaw, wausauMetroRideSchematicRaw),
   lazyDefinition(centralTransportationManifestRaw, centralTransportationSchematicRaw),
