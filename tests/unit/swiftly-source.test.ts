@@ -66,6 +66,7 @@ function setup(
               {
                 routeId: "r1",
                 stopId: "s1",
+                stopCode: 123,
                 destinations: [{ directionId: "0", headsign: "Airport", predictions: rows }],
               },
             ],
@@ -108,6 +109,18 @@ describe("Swiftly JSON through Core ports", () => {
       arrivals: [{ directionId: 1, headsign: "Airport" }],
       vehicles: [{ directionId: 1 }],
     });
+  });
+  it("knows a stop by its code when the schedule's stop ids are the vendor's codes", async () => {
+    const { options } = setup();
+    const feeds = options.feeds.map((feed) => ({ ...feed, stopIdSource: "code" as const }));
+    const [route] = topology.routes;
+    const result = await Effect.runPromise(
+      createGenericGtfsRealtimeSource({ ...options, feeds }).fetchRealtime({
+        ...topology,
+        routes: [{ ...route!, stops: [{ ...route!.stops[0]!, id: "123" }] }],
+      }),
+    );
+    expect(result.arrivals).toMatchObject([{ routeId: "r1", stopId: "123", isRealtime: true }]);
   });
   it("knows a versioned route by the schedule's plain id", async () => {
     const { options, fetch } = setup();

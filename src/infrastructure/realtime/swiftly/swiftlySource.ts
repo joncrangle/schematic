@@ -20,6 +20,7 @@ interface Options {
   readonly now?: () => number;
 }
 const id = Schema.String;
+const stopCode = Schema.optional(Schema.NullOr(Schema.Union([Schema.String, Schema.Number])));
 const direction = Schema.Literals(["0", "1"]);
 const predictionSchema = Schema.Struct({
   time: Schema.Number,
@@ -34,6 +35,7 @@ const predictionsSchema = Schema.Struct({
     Schema.Struct({
       routeId: id,
       stopId: id,
+      stopCode,
       destinations: Schema.Array(
         Schema.Struct({
           directionId: direction,
@@ -72,7 +74,7 @@ const routesSchema = Schema.Struct({
           stops: Schema.Array(
             Schema.Struct({
               id,
-              code: Schema.optional(Schema.NullOr(Schema.Union([Schema.String, Schema.Number]))),
+              code: stopCode,
             }),
           ),
         }),
@@ -156,6 +158,11 @@ function scheduledRouteId(feed: SwiftlyFeed): (routeId: string) => string {
     : (routeId) => routeId;
 }
 
+/** The schedule's id for a stop the feed states. */
+function scheduledStopId(feed: SwiftlyFeed, stop: { id: string; code?: unknown }): string {
+  return feed.stopIdSource === "code" ? askedName(stop) : stop.id;
+}
+
 /** The schedule's number for a direction the feed states. */
 function scheduledDirection(feed: SwiftlyFeed, stated: "0" | "1"): number {
   return feed.directionsReversed ? 1 - Number(stated) : Number(stated);
@@ -190,14 +197,17 @@ export async function fetchSwiftlyArrivals(
   const origins = new Set<string>();
   const listed = new Map(
     directory.routes.flatMap(({ directions }) =>
-      directions.flatMap((entry) => entry.stops.map((stop) => [stop.id, stop] as const)),
+      directions.flatMap((entry) =>
+        entry.stops.map((stop) => [scheduledStopId(feed, stop), stop] as const),
+      ),
     ),
   );
   const ask = (routeId: string, stop: { readonly id: string; readonly code?: unknown }) => {
     const wanted = options.stopIdsByRoute?.get(routeId) ?? options.stopIds;
-    if (!wanted.has(stop.id)) return false;
-    const routes = routesByStop.get(stop.id) ?? new Set();
-    routesByStop.set(stop.id, routes.add(routeId));
+    const stopId = scheduledStopId(feed, stop);
+    if (!wanted.has(stopId)) return false;
+    const routes = routesByStop.get(stopId) ?? new Set();
+    routesByStop.set(stopId, routes.add(routeId));
     askedAs.add(askedName(stop));
     return true;
   };
@@ -230,8 +240,9 @@ export async function fetchSwiftlyArrivals(
         const data = await poll(feed, url.toString(), predictionsSchema, options);
         const arrivals: ArrivalPrediction[] = [];
         const waitingTrips: string[] = [];
-        for (const { routeId: statedRouteId, stopId, destinations } of data.predictionsData) {
-          const routeId = canonicalRoute(statedRouteId);
+        for (const { destinations, ...stated } of data.predictionsData) {
+          const routeId = canonicalRoute(stated.routeId);
+          const stopId = scheduledStopId(feed, { id: stated.stopId, code: stated.stopCode });
           if (feed.originEstimates === "timetable-trip")
             for (const { predictions } of destinations)
               for (const p of predictions) if (isTimetableDeparture(p)) waitingTrips.push(p.tripId);
@@ -360,7 +371,8 @@ export function createSwiftlyRealtimeSource(
                     longitude: v.loc.lon,
                     timestamp: v.loc.time * 1000,
                     bearing: v.loc.heading,
-                    stopId: v.nextStopId,
+                    // Vehicles state no stop code to join on.
+                    stopId: options.feed.stopIdSource === "code" ? undefined : v.nextStopId,
                   }))
               : [];
           return {
