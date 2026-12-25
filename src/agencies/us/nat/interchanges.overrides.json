@@ -86,11 +86,34 @@
       ]
     },
     {
-      "id": "amtrak-flixbus-us-foothill-transit-la-metro-rail-ladot-metrolink-santa-clarita-transit-torrance-transit-losangeles",
-      "badgeOffsets": { "foothill-transit": { "dx": 0, "dy": -92, "layout": "vertical" } }
+      "id": "amtrak-flixbus-us-foothill-transit-la-metro-bus-la-metro-rail-ladot-metrolink-santa-clarita-transit-torrance-transit-losangeles",
+      "badgeOffsets": {
+        "foothill-transit": {
+          "dx": 0,
+          "dy": -92,
+          "layout": "vertical"
+        },
+        "la-metro-bus": {
+          "dx": 0,
+          "dy": -120,
+          "layout": "vertical"
+        }
+      },
+      "endpoints": [
+        {
+          "agencyId": "santa-clarita-transit",
+          "stationName": "Gateway Plz",
+          "feedStopIds": ["803"]
+        },
+        {
+          "agencyId": "santa-clarita-transit",
+          "stationName": "Nth Spring St & Cesar E Chavez Ave",
+          "feedStopIds": ["50", "57", "949"]
+        }
+      ]
     },
     {
-      "id": "amtrak-burbank-bus-metrolink-santa-clarita-transit-burbank",
+      "id": "amtrak-burbank-bus-la-metro-bus-metrolink-santa-clarita-transit-burbank",
       "badgeOffsets": { "burbank-bus": { "dx": -80, "dy": 0 } }
     },
     {
@@ -109,11 +132,11 @@
       "badgeOffsets": { "metrolink": { "dx": 0, "dy": 68, "layout": "vertical" } }
     },
     {
-      "id": "amtrak-ladot-metrolink-santa-clarita-transit-simi-valley-transit-chatsworth",
+      "id": "amtrak-la-metro-bus-ladot-metrolink-santa-clarita-transit-simi-valley-transit-chatsworth",
       "badgeOffsets": { "metrolink": { "dx": 0, "dy": -50 } }
     },
     {
-      "id": "amtrak-burbank-bus-metrolink-burbankamtrak",
+      "id": "amtrak-burbank-bus-la-metro-bus-metrolink-burbankamtrak",
       "badgeOffsets": { "metrolink": { "dx": 0, "dy": 28 } }
     },
     {
@@ -457,7 +480,6 @@
       ],
       "badgeOffsets": { "jta": { "dx": 0, "dy": 60 } }
     },
-
     {
       "id": "flixbus-us-meva-robert-b-kennedy-transfer-center",
       "endpoints": [
@@ -1653,6 +1675,15 @@
           "stationName": "America Plaza"
         }
       ]
+    },
+    {
+      "id": "flixbus-us-foothill-transit-la-metro-bus-norwalk-transit-system-ca-elmonte",
+      "badgeOffsets": {
+        "la-metro-bus": {
+          "dx": 0,
+          "dy": 58
+        }
+      }
     }
   ],
   "exclusions": [

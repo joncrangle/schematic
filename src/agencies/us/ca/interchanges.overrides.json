@@ -5,8 +5,19 @@
       "badgeOffsets": { "santa-clarita-transit": { "dx": 0, "dy": -28 } }
     },
     {
-      "id": "alhambra-community-transit-foothill-transit-metrolink-montebello-bus-lines-monterey-park-spirit-bus-calstatelametrolink",
-      "badgeOffsets": { "metrolink": { "dx": 0, "dy": -68, "layout": "vertical" } }
+      "id": "alhambra-community-transit-foothill-transit-la-metro-bus-metrolink-montebello-bus-lines-monterey-park-spirit-bus-calstatelametrolink",
+      "badgeOffsets": {
+        "metrolink": {
+          "dx": 0,
+          "dy": -68,
+          "layout": "vertical"
+        },
+        "la-metro-bus": {
+          "dx": 0,
+          "dy": -86,
+          "layout": "vertical"
+        }
+      }
     },
     {
       "id": "santa-clara-vta-stanford-marguerite-elcaminoshowers",
@@ -568,34 +579,88 @@
     {
       "id": "culver-citybus-ladot-culvercity",
       "endpoints": [
-        { "agencyId": "la-metro-rail", "stationId": "culver-city", "stationName": "Culver City" },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "culver-city",
+          "stationName": "Culver City"
+        },
         {
           "agencyId": "culver-citybus",
           "stationId": "culver-city-station",
           "stationName": "Culver City Station"
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Venice / Culver City Station",
+          "feedStopIds": ["2123"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Robertson / Venice",
+          "feedStopIds": ["1959"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Washington / Exposition Sta Dwy",
+          "feedStopIds": ["1918"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Venice / Robertson",
+          "feedStopIds": ["15307"]
         }
       ]
     },
     {
-      "id": "foothill-transit-ladot-montebello-bus-lines-santa-clarita-transit-torrance-transit-grandave1stst",
+      "id": "foothill-transit-la-metro-bus-ladot-montebello-bus-lines-santa-clarita-transit-torrance-transit-grandave1stst",
       "endpoints": [
         {
           "agencyId": "la-metro-rail",
           "stationId": "civic-center-grand-park",
           "stationName": "Civic Center / Grand Park"
         },
-        { "agencyId": "ladot", "stationId": "music-center", "stationName": "Grand Ave & 1st St" }
+        {
+          "agencyId": "ladot",
+          "stationId": "music-center",
+          "stationName": "Grand Ave & 1st St"
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Hill / 2nd",
+          "feedStopIds": ["140789"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationId": "1st-hill",
+          "stationName": "Hill / 1st",
+          "feedStopIds": ["12102", "13560", "15612", "4105", "5133", "5377", "70500012"]
+        }
       ]
     },
     {
-      "id": "foothill-transit-ladot-montebello-bus-lines-santa-clarita-transit-cityhall",
+      "id": "foothill-transit-la-metro-bus-ladot-montebello-bus-lines-santa-clarita-transit-cityhall",
       "endpoints": [
         {
           "agencyId": "la-metro-rail",
           "stationId": "historic-broadway",
           "stationName": "Historic Broadway"
         },
-        { "agencyId": "ladot", "stationId": "civic-center", "stationName": "City Hall" }
+        {
+          "agencyId": "ladot",
+          "stationId": "civic-center",
+          "stationName": "City Hall"
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "1st / Broadway",
+          "feedStopIds": ["3102", "4767", "5879", "5911", "7258", "9059", "9061"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationId": "spring-1st-city-hall",
+          "stationName": "1st / Spring",
+          "feedStopIds": ["11917", "12415", "12416", "475", "8704"]
+        }
       ]
     },
     {
@@ -606,7 +671,16 @@
           "stationId": "grand-ave-arts-bunker-hill",
           "stationName": "Grand Ave Arts / Bunker Hill"
         },
-        { "agencyId": "ladot", "stationId": "music-center", "stationName": "Grand Ave & 1st St" }
+        {
+          "agencyId": "ladot",
+          "stationId": "music-center",
+          "stationName": "Grand Ave & 1st St"
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "1st / Hope",
+          "feedStopIds": ["15613", "70500013"]
+        }
       ]
     },
     {
@@ -621,25 +695,87 @@
           "agencyId": "pasadena-transit",
           "stationId": "memorial-park",
           "stationName": "Memorial Park Station"
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Walnut / Fair Oaks",
+          "feedStopIds": ["10261", "1705"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Colorado / Fair Oaks",
+          "feedStopIds": ["1323", "9849"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Raymond / Holly",
+          "feedStopIds": ["9811", "9946"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Fair Oaks / Colorado",
+          "feedStopIds": ["11956", "9316"]
         }
       ]
     },
     {
       "id": "la-metro-rail-pasadena-transit-delmar",
       "endpoints": [
-        { "agencyId": "la-metro-rail", "stationId": "del-mar", "stationName": "Del Mar" },
-        { "agencyId": "pasadena-transit", "stationId": "del-mar", "stationName": "Del Mar Station" }
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "del-mar",
+          "stationName": "Del Mar"
+        },
+        {
+          "agencyId": "pasadena-transit",
+          "stationId": "del-mar",
+          "stationName": "Del Mar Station"
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Raymond / Del Mar",
+          "feedStopIds": ["4673", "501"]
+        }
       ]
     },
     {
-      "id": "foothill-transit-ladot-santa-clarita-transit-torrance-transit-7thstmetrocenter",
+      "id": "foothill-transit-la-metro-bus-ladot-santa-clarita-transit-torrance-transit-7thstmetrocenter",
       "endpoints": [
         {
           "agencyId": "la-metro-rail",
           "stationId": "7th-street-metro-center",
           "stationName": "7th Street / Metro Center"
         },
-        { "agencyId": "ladot", "stationId": "seventh-metro", "stationName": "7th St/Metro Center" }
+        {
+          "agencyId": "ladot",
+          "stationId": "seventh-metro",
+          "stationName": "7th St/Metro Center"
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "7th / Flower",
+          "feedStopIds": [
+            "13567",
+            "15734",
+            "15746",
+            "15750",
+            "15754",
+            "15782",
+            "15784",
+            "15786",
+            "2201",
+            "2535",
+            "5017",
+            "5050",
+            "7373",
+            "7398"
+          ]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationId": "figueroa-7th",
+          "stationName": "Figueroa / 7th"
+        }
       ]
     },
     {
@@ -654,7 +790,7 @@
       ]
     },
     {
-      "id": "ladot-montebello-bus-lines-littletokyo",
+      "id": "la-metro-bus-ladot-montebello-bus-lines-littletokyo",
       "endpoints": [
         {
           "agencyId": "la-metro-rail",
@@ -676,11 +812,16 @@
           "agencyId": "pasadena-transit",
           "stationId": "highland-park",
           "stationName": "Highland Park"
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Figueroa / Avenue 59",
+          "feedStopIds": ["12011", "3527"]
         }
       ]
     },
     {
-      "id": "flixbus-us-ladot-long-beach-transit-torrance-transit-downtownlongbeach",
+      "id": "flixbus-us-la-metro-bus-ladot-long-beach-transit-torrance-transit-downtownlongbeach",
       "endpoints": [
         {
           "agencyId": "la-metro-rail",
@@ -691,6 +832,16 @@
           "agencyId": "long-beach-transit",
           "stationId": "downtown-long-beach",
           "stationName": "Downtown Long Beach"
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Long Beach / 3rd",
+          "feedStopIds": ["1161", "3042", "3698"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "1st / Pine",
+          "feedStopIds": ["5768"]
         }
       ]
     },
@@ -710,23 +861,43 @@
           "stationId": "san-pedro-street",
           "stationName": "San Pedro Street"
         },
-        { "agencyId": "ladot", "stationName": "Griffith & Washington Blvd." },
-        { "agencyId": "montebello-bus-lines", "stationName": "Washington/San Pedro" }
+        {
+          "agencyId": "ladot",
+          "stationName": "Griffith & Washington Blvd."
+        },
+        {
+          "agencyId": "montebello-bus-lines",
+          "stationName": "Washington/San Pedro"
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "San Pedro / Washington",
+          "feedStopIds": ["13896", "5506"]
+        }
       ]
     },
     {
       "id": "la-metro-rail-long-beach-transit-1ststreet",
       "endpoints": [
-        { "agencyId": "la-metro-rail", "stationId": "1st-street", "stationName": "1st Street" },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "1st-street",
+          "stationName": "1st Street"
+        },
         {
           "agencyId": "long-beach-transit",
           "stationId": "downtown-long-beach",
           "stationName": "Downtown Long Beach"
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Downtown Long Beach Station",
+          "feedStopIds": ["1161"]
         }
       ]
     },
     {
-      "id": "long-beach-transit-norwalk-transit-system-ca-octa-loscerritoscenter",
+      "id": "la-metro-bus-long-beach-transit-norwalk-transit-system-ca-octa-loscerritoscenter",
       "endpoints": [
         {
           "agencyId": "long-beach-transit",
@@ -760,6 +931,671 @@
         },
         { "agencyId": "sf-muni", "stationName": "Market St & 3rd St", "feedStopIds": ["15640"] }
       ]
+    },
+    {
+      "id": "beach-cities-transit-torrance-transit-artesiahawthorne-f8c8346e4cc7",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Artesia / Kingsdale",
+          "feedStopIds": ["13000012"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Artesia / Hawthorne",
+          "feedStopIds": ["147"]
+        },
+        {
+          "agencyId": "torrance-transit",
+          "stationId": "artesia-hawthorne",
+          "stationName": "Artesia & Hawthorne"
+        }
+      ]
+    },
+    {
+      "id": "foothill-transit-la-metro-rail-ladot-torrance-transit-pico",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationId": "figueroa-pico",
+          "stationName": "Figueroa / Pico"
+        },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "pico",
+          "stationName": "Pico"
+        }
+      ]
+    },
+    {
+      "id": "foothill-transit-ladot-montebello-bus-lines-grandave9thst",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Hill / 8th",
+          "feedStopIds": ["13601", "5142"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Olive / Olympic",
+          "feedStopIds": ["16168", "99"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "9th / Olive",
+          "feedStopIds": ["7444"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "9th / Hope",
+          "feedStopIds": ["7443"]
+        },
+        {
+          "agencyId": "foothill-transit",
+          "stationId": "downtown-la",
+          "stationName": "Grand Ave & 9th St"
+        }
+      ]
+    },
+    {
+      "id": "foothill-transit-ladot-montebello-bus-lines-torrance-transit-centrallibrary-86f9b0be5079",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationId": "olive-5th",
+          "stationName": "5th / Olive",
+          "feedStopIds": [
+            "13561",
+            "13597",
+            "140995",
+            "15688",
+            "15690",
+            "15694",
+            "15713",
+            "15715",
+            "15718",
+            "40",
+            "5378",
+            "7351",
+            "8240",
+            "955"
+          ]
+        },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "pershing-square",
+          "stationName": "Pershing Square"
+        }
+      ]
+    },
+    {
+      "id": "foothill-transit-la-metro-bus-ladot-pasadena-transit-lakecolorado",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Colorado / Mentor",
+          "feedStopIds": ["12165", "3671", "9863"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Colorado / Catalina",
+          "feedStopIds": ["1318", "9844"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Lake / Colorado",
+          "feedStopIds": ["3665", "760"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Colorado / Lake",
+          "feedStopIds": ["1331", "3664"]
+        },
+        {
+          "agencyId": "pasadena-transit",
+          "stationId": "lake-colorado",
+          "stationName": "Lake & Colorado"
+        }
+      ]
+    },
+    {
+      "id": "foothill-transit-la-metro-bus-ladot-torrance-transit-cryptocomarena",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Olympic / Figueroa",
+          "feedStopIds": ["16137", "4170", "4219", "7441", "7853"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationId": "figueroa-olympic",
+          "stationName": "Figueroa / Olympic",
+          "feedStopIds": ["16153", "4675", "5040", "7868"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationId": "pico-crypto",
+          "stationName": "Crypto.com Arena"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-bus-la-metro-rail-ladot-103rdstreetwattstowers",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Compton / 105th",
+          "feedStopIds": ["789"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "103rd / Compton",
+          "feedStopIds": ["1106", "1107"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "103rd / Graham",
+          "feedStopIds": ["1110", "32068"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "103rd / Wilmington",
+          "feedStopIds": ["32076", "32143"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Compton / 103rd",
+          "feedStopIds": ["793", "9340"]
+        },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "103rd-street-watts-towers",
+          "stationName": "103rd Street / Watts Towers"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-rail-ladot-martinlutherkingjr",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Martin Luther King Jr / Crenshaw",
+          "feedStopIds": ["25400178", "2759", "28292"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Stocker / Crenshaw",
+          "feedStopIds": ["14719", "6348"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Crenshaw / Stocker",
+          "feedStopIds": ["142169", "876"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Crenshaw / Martin Luther King Jr",
+          "feedStopIds": ["864", "9408"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Stocker / Santa Rosalia",
+          "feedStopIds": ["14718"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Stocker / Angeles Vista",
+          "feedStopIds": ["6345"]
+        },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "martin-luther-king-jr",
+          "stationName": "Martin Luther King Jr"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-bus-la-metro-rail-ladot-montebello-bus-lines-torrance-transit-grandlattc",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Olive / Washington",
+          "feedStopIds": ["16461", "5389", "7256"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationId": "figueroa-washington",
+          "stationName": "Figueroa / Washington",
+          "feedStopIds": [
+            "13575",
+            "13576",
+            "16455",
+            "16457",
+            "16459",
+            "16955",
+            "19015",
+            "2378",
+            "4822",
+            "483",
+            "5049",
+            "5113",
+            "8177",
+            "8178",
+            "8180",
+            "9069"
+          ]
+        },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "grand-lattc",
+          "stationName": "Grand / LATTC"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-bus-la-metro-rail-ladot-santa-clarita-transit-torrance-transit-chinatown",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Broadway / Ord",
+          "feedStopIds": ["11909", "12098", "3421", "3611"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Broadway / College",
+          "feedStopIds": ["11918", "3429"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Main / College",
+          "feedStopIds": ["142039", "142054"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Hill / College",
+          "feedStopIds": ["12103", "3616"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Broadway / Chinatown",
+          "feedStopIds": ["3416", "9064"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Broadway / Bernard",
+          "feedStopIds": ["11901", "3413"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Broadway / Alpine",
+          "feedStopIds": ["11899", "3411"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Main / Vignes",
+          "feedStopIds": ["3780"]
+        },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "chinatown",
+          "stationName": "Chinatown"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-bus-la-metro-rail-ladot-west-hollywood-cityline-hollywoodhighland",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Hollywood / Las Palmas",
+          "feedStopIds": ["11023", "2487"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Highland / Hollywood",
+          "feedStopIds": ["10861", "12092", "12093"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Highland / Sunset",
+          "feedStopIds": ["12097", "3610"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Highland / Franklin",
+          "feedStopIds": ["12091", "3602"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Hollywood / Highland",
+          "feedStopIds": ["104718", "2485"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Sunset / Highland",
+          "feedStopIds": ["16332", "8045"]
+        },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "hollywood-highland",
+          "stationName": "Hollywood / Highland"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-bus-la-metro-rail-ladot-wilshirelabrea",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Wilshire / Cloverdale",
+          "feedStopIds": ["16711", "2809"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "La Brea / Wilshire",
+          "feedStopIds": ["13658", "6313"]
+        },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "wilshire-la-brea",
+          "stationName": "Wilshire / La Brea"
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Wilshire Blvd & Cochran (Westbound)",
+          "feedStopIds": ["298887"]
+        }
+      ]
+    },
+    {
+      "id": "la-metro-bus-la-metro-rail-ladot-wilshirevermont",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Wilshire / Westmoreland",
+          "feedStopIds": ["15729", "15736", "16758", "7364", "7366", "8456"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationId": "wilshire-vermont",
+          "stationName": "Wilshire / Vermont",
+          "feedStopIds": [
+            "13000140",
+            "14060",
+            "14089",
+            "140972",
+            "16769",
+            "5583",
+            "5675",
+            "5702",
+            "6143",
+            "7370",
+            "8453",
+            "8464",
+            "8473"
+          ]
+        },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "wilshire-vermont",
+          "stationName": "Wilshire / Vermont"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-rail-long-beach-transit-pacificcoasthwy",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Long Beach / Dayman",
+          "feedStopIds": ["3719"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Long Beach / Pacific Coast Highway",
+          "feedStopIds": ["4921"]
+        },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "pacific-coast-hwy",
+          "stationName": "Pacific Coast Hwy"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-rail-long-beach-transit-willowstreet",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Long Beach / Willow",
+          "feedStopIds": ["12232", "3743"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Long Beach Memorial Hospital",
+          "feedStopIds": ["11491", "2997"]
+        },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "willow-street",
+          "stationName": "Willow Street"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-bus-la-metro-rail-pasadena-transit-allen",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Allen Station",
+          "feedStopIds": ["10922"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Allen / Walnut",
+          "feedStopIds": ["11825", "3340"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Allen / Corson",
+          "feedStopIds": ["10644", "11821"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Allen / Villa",
+          "feedStopIds": ["10660", "11824"]
+        },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "allen",
+          "stationName": "Allen"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-bus-ladot-montebello-bus-lines-santa-clarita-transit-7thstspringst",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Hill / 7th",
+          "feedStopIds": ["104710", "1248", "13264", "13600", "13601", "19022", "2456", "4686"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationId": "6th-main",
+          "stationName": "6th St / Main",
+          "feedStopIds": [
+            "104703",
+            "1214",
+            "1229",
+            "13598",
+            "13971",
+            "13973",
+            "13974",
+            "15689",
+            "15710",
+            "15741",
+            "15761",
+            "15778",
+            "15788",
+            "16947",
+            "2212",
+            "278",
+            "3263",
+            "4799",
+            "5138",
+            "5289",
+            "5585",
+            "7345",
+            "9761"
+          ]
+        },
+        {
+          "agencyId": "ladot",
+          "stationId": "historic-core",
+          "stationName": "7th St & Spring St"
+        }
+      ]
+    },
+    {
+      "id": "ladot-pasadena-transit-yorkavenue64-dc1876518838",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "York / Avenue 64",
+          "feedStopIds": ["16878", "8571"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "York / Avenue 66",
+          "feedStopIds": ["16879", "8572"]
+        },
+        {
+          "agencyId": "pasadena-transit",
+          "stationId": "york-avenue-64",
+          "stationName": "York & Avenue 64"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-bus-ladot-west-hollywood-cityline-cedarssinai",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "San Vicente / Gracie Allen",
+          "feedStopIds": ["1428", "17051", "5898"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "3rd / Sherbourne",
+          "feedStopIds": ["15654"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "3rd / Willaman",
+          "feedStopIds": ["16922"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "San Vicente / Beverly",
+          "feedStopIds": ["1427"]
+        },
+        {
+          "agencyId": "west-hollywood-cityline",
+          "stationId": "cedars-sinai",
+          "stationName": "Cedars-Sinai"
+        }
+      ]
+    },
+    {
+      "id": "long-beach-transit-torrance-transit-carsonavalon",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Avalon / Carson",
+          "feedStopIds": ["270", "8862"]
+        },
+        {
+          "agencyId": "long-beach-transit",
+          "stationId": "carson-avalon",
+          "stationName": "Carson & Avalon"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-bus-la-metro-rail-expoparkusc",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Exposition / University",
+          "feedStopIds": ["1830"]
+        },
+        {
+          "agencyId": "la-metro-bus",
+          "stationName": "Exposition / Trousdale",
+          "feedStopIds": ["10378"]
+        },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "expo-park-usc",
+          "stationName": "Expo Park / USC"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-bus-la-metro-rail-5thcolorado",
+      "badgeOffsets": {
+        "la-metro-bus": {
+          "dx": 0,
+          "dy": -50
+        }
+      }
+    },
+    {
+      "id": "la-metro-bus-la-metro-rail-ladot-wilshirealvarado",
+      "badgeOffsets": {
+        "la-metro-bus": {
+          "dx": 0,
+          "dy": -62,
+          "layout": "vertical"
+        }
+      }
+    },
+    {
+      "id": "la-metro-bus-la-metro-rail-ladot-wilshirefairfax",
+      "badgeOffsets": {
+        "la-metro-bus": {
+          "dx": 0,
+          "dy": -50
+        }
+      }
+    },
+    {
+      "id": "la-metro-bus-la-metro-rail-ladot-wilshirewestern",
+      "badgeOffsets": {
+        "la-metro-bus": {
+          "dx": 0,
+          "dy": 50
+        }
+      }
+    },
+    {
+      "id": "la-metro-bus-la-metro-rail-wilshirelacienega",
+      "badgeOffsets": {
+        "la-metro-bus": {
+          "dx": 0,
+          "dy": 50
+        }
+      }
+    },
+    {
+      "id": "la-metro-bus-la-metro-rail-wilshirenormandie",
+      "badgeOffsets": {
+        "la-metro-bus": {
+          "dx": 0,
+          "dy": -50
+        }
+      }
     }
   ],
   "exclusions": [
@@ -991,6 +1827,451 @@
       "stationId": "san-pedro-street",
       "stationName": "San Pedro Street"
     },
-    { "agencyId": "la-metro-rail", "stationId": "1st-street", "stationName": "1st Street" }
+    { "agencyId": "la-metro-rail", "stationId": "1st-street", "stationName": "1st Street" },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Hill / 5th",
+      "feedStopIds": ["13597", "40", "955"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "6th / Hill",
+      "feedStopIds": ["5138"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Colorado / Catalina",
+      "feedStopIds": ["1318", "9844"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Lake / Colorado",
+      "feedStopIds": ["3665", "760"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Colorado / Lake",
+      "feedStopIds": ["1331", "3664"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationId": "figueroa-olympic",
+      "stationName": "Figueroa / Olympic"
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Olympic / Flower",
+      "feedStopIds": ["16153", "7868"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "103rd / Compton",
+      "feedStopIds": ["1106", "1107"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "103rd / Graham",
+      "feedStopIds": ["1110", "32068"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "103rd / Wilmington",
+      "feedStopIds": ["32076", "32143"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Compton / 103rd",
+      "feedStopIds": ["793", "9340"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Martin Luther King Jr / Crenshaw",
+      "feedStopIds": ["25400178", "2759", "28292"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Stocker / Crenshaw",
+      "feedStopIds": ["14719", "6348"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Crenshaw / Stocker",
+      "feedStopIds": ["142169", "876"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Crenshaw / Martin Luther King Jr",
+      "feedStopIds": ["864", "9408"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Stocker / Santa Rosalia",
+      "feedStopIds": ["14718"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Washington / Grand",
+      "feedStopIds": ["16459", "8180"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationId": "figueroa-washington",
+      "stationName": "Figueroa / Washington"
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Washington / Figueroa",
+      "feedStopIds": ["16955", "8177"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Broadway / Washington",
+      "feedStopIds": ["19015", "4822", "483", "9069"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Washington / Flower",
+      "feedStopIds": ["16457"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Grand / Washington",
+      "feedStopIds": ["13575", "13576", "5113"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Washington / Hope",
+      "feedStopIds": ["8178"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Broadway / College",
+      "feedStopIds": ["11918", "3429"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Main / College",
+      "feedStopIds": ["142039", "142054"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Hill / College",
+      "feedStopIds": ["12103", "3616"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Broadway / Chinatown",
+      "feedStopIds": ["3416", "9064"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Broadway / Bernard",
+      "feedStopIds": ["11901", "3413"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Broadway / Alpine",
+      "feedStopIds": ["11899", "3411"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Main / Vignes",
+      "feedStopIds": ["3780"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Highland / Hollywood",
+      "feedStopIds": ["10861", "12092", "12093"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Highland / Sunset",
+      "feedStopIds": ["12097", "3610"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Highland / Franklin",
+      "feedStopIds": ["12091", "3602"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Hollywood / Highland",
+      "feedStopIds": ["104718", "2485"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Sunset / Highland",
+      "feedStopIds": ["16332", "8045"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Wilshire / Cloverdale",
+      "feedStopIds": ["16711", "2809"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "La Brea / Wilshire",
+      "feedStopIds": ["13658", "6313"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Vermont / 6th",
+      "feedStopIds": ["140972"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Vermont / Wilshire",
+      "feedStopIds": ["14089"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationId": "wilshire-vermont",
+      "stationName": "Wilshire / Vermont"
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Vermont / 7th",
+      "feedStopIds": ["14060", "5675"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "6th / Vermont",
+      "feedStopIds": ["6143", "7370"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Long Beach / Dayman",
+      "feedStopIds": ["3719"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Long Beach / Pacific Coast Highway",
+      "feedStopIds": ["4921"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Long Beach / Willow",
+      "feedStopIds": ["12232", "3743"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Long Beach Memorial Hospital",
+      "feedStopIds": ["11491", "2997"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Allen / Walnut",
+      "feedStopIds": ["11825", "3340"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Allen / Corson",
+      "feedStopIds": ["10644", "11821"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Allen / Villa",
+      "feedStopIds": ["10660", "11824"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Spring / 6th",
+      "feedStopIds": ["13971"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "7th / Main",
+      "feedStopIds": ["1229", "9761"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Hill / 6th",
+      "feedStopIds": ["13598", "278"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Main / 7th",
+      "feedStopIds": ["5289"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "7th / Broadway",
+      "feedStopIds": ["15741"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "7th / Spring",
+      "feedStopIds": ["15761"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Spring / 7th",
+      "feedStopIds": ["13973", "13974", "2212"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Broadway / 7th",
+      "feedStopIds": ["16947", "4799"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationId": "6th-main",
+      "stationName": "6th St / Main"
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "8th / Main",
+      "feedStopIds": ["3263"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "6th / Spring",
+      "feedStopIds": ["5585"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "8th / Broadway",
+      "feedStopIds": ["15778"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "York / Avenue 64",
+      "feedStopIds": ["16878", "8571"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "York / Avenue 66",
+      "feedStopIds": ["16879", "8572"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "3rd / Sherbourne",
+      "feedStopIds": ["15654"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Avalon / Carson",
+      "feedStopIds": ["270", "8862"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "5th / Flower",
+      "feedStopIds": ["15690"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Stocker / Angeles Vista",
+      "feedStopIds": ["6345"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "5th / Lindley",
+      "feedStopIds": ["8240"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationId": "6th-broadway",
+      "stationName": "6th / Broadway"
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "3rd / Willaman",
+      "feedStopIds": ["16922"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "San Vicente / Beverly",
+      "feedStopIds": ["1427"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationId": "1st-hill",
+      "stationName": "Hill / 1st"
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationId": "olive-general-thaddeus-kosciuszko",
+      "stationName": "Olive / General Thaddeus Kosciuszko"
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationId": "spring-1st-city-hall",
+      "stationName": "1st / Spring"
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationId": "aliso-los-angeles",
+      "stationName": "Aliso / Los Angeles"
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Colorado / Fair Oaks",
+      "feedStopIds": ["1323", "9849"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Raymond / Holly",
+      "feedStopIds": ["9811", "9946"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Fair Oaks / Colorado",
+      "feedStopIds": ["11956", "9316"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationId": "6th-grand",
+      "stationName": "6th / Grand"
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationId": "figueroa-7th",
+      "stationName": "Figueroa / 7th"
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationId": "6th-flower",
+      "stationName": "Flower St / 6th"
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationId": "olive-5th",
+      "stationName": "5th / Olive"
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Artesia / Hawthorne",
+      "feedStopIds": ["147"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "1st / Pine",
+      "feedStopIds": ["5768"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "8th / Hill",
+      "feedStopIds": ["15788"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "9th / Olive",
+      "feedStopIds": ["7444"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "9th / Hope",
+      "feedStopIds": ["7443"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "5th / Hill",
+      "feedStopIds": ["15694"]
+    },
+    {
+      "agencyId": "la-metro-bus",
+      "stationName": "Olive / Olympic",
+      "feedStopIds": ["16168", "99"]
+    }
   ]
 }
