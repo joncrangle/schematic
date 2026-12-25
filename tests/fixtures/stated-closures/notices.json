@@ -7,9 +7,13 @@
     },
     "fictional-ferry": {
       "name": "Fictional Ferry",
-      "jurisdiction": { "country": "us" },
+      "jurisdiction": {
+        "country": "us"
+      },
       "modes": ["ferry"],
-      "alertInterpretation": { "closureNames": ["ferry"] }
+      "alertInterpretation": {
+        "closureNames": ["ferry"]
+      }
     },
     "fat": {
       "name": "Fictional Area Transit",
@@ -3419,6 +3423,170 @@
       "starts": "2026-12-18T09:00",
       "title": "All bus routes",
       "description": "There will be no service on December 25.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "FAT Announces Thanksgiving Day Closure – 26 Nov, 2026",
+      "description": "OAKTON, Fictional State, — Fictional Area Transit will suspend fixed-route bus and FAT Lift paratransit service on Thursday, November 26, 2026, in observance of Thanksgiving Day. Customer Service and the Administrative Office will also be closed.\nFixed-route bus and FAT Lift service will resume regular hours on Friday, November 27.\nCustomer Service and the Administrative Office will reopen on Monday, November 30.\nFictional Area Transit encourages riders to plan their trips around the holiday closure and wishes the Oakton community a Happy Thanksgiving.\n[Details](https://example.test/holidays/)",
+      "reads": ["notice read", "2026-11-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "FAT Announces Thanksgiving Day Closure – 25 Nov, 2026",
+      "description": "Service will be suspended on November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "We are suspending all services on November 26, 2026 and December 25, 2026.",
+      "reads": [
+        "notice read",
+        "2026-11-26 closed everywhere NO_SERVICE",
+        "2026-12-25 closed everywhere NO_SERVICE"
+      ]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Suspending bus service on November 26, 2026.",
+      "reads": ["notice read", "2026-11-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "In observance of Thanksgiving, FAT will be suspending regular service on November 26, 2026.",
+      "reads": ["notice read", "2026-11-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Fictional Area Transit suspends service on Thanksgiving Day, November 26, 2026.",
+      "reads": ["notice read", "2026-11-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "On Thursday, November 26, 2026, bus service will be suspended.",
+      "reads": ["notice read", "2026-11-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Service is suspended on November 26, 2026, for the Thanksgiving holiday.",
+      "reads": ["notice read", "2026-11-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "harbor-riverlink",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Harbor Connector Transit will suspend service on November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "harbor-riverlink",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Harbor RiverLink Transit will suspend service on November 26, 2026.",
+      "reads": ["notice read", "2026-11-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "FAT will suspend paratransit service on November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "FAT will suspend bus service on Route 5 on November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "FAT will suspend service at Oak Station on November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "FAT will suspend evening service on November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "The routes will be suspended on November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "FAT will suspend service from November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "FAT will suspend service on November 26, 2026 until further notice.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "FAT may suspend service on November 26, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "FAT will suspend service on November 26, 2026 if snow falls.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Route 5",
+      "description": "Service will be suspended on November 26, 2026.",
       "reads": ["notice"]
     }
   ]

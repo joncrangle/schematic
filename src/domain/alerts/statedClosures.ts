@@ -59,7 +59,7 @@ import {
   suspendedDays,
   headedSuspension,
   headlinesClosedDay,
-  allServiceSuspended,
+  datedSuspension,
   withDatedWeekdays,
   withLinksApart,
   withPlainDays,
@@ -249,7 +249,7 @@ function compile() {
     /** Offices alone, checked against the agency's own name, on days they give or none. */
     ownOffices: new GatedPattern(
       / closed\b/iu,
-      String.raw`^(?:(?:all|the|our|its) ){0,2}(?<owner>(?:[\p{L}&'-]+ ){0,8}?)${offices}(?: and (?:the |our )?${offices})?(?: (?:will be|are))? closed(?: on ${statedDay}(?: and (?:on )?${statedDay})?)?$`,
+      String.raw`^(?:(?:all|the|our|its) ){0,2}(?<owner>(?:[\p{L}&'-]+ ){0,8}?)(?:${offices}|customer service(?= and\b))(?: and (?:the |our )?${offices})?(?: (?:will (?:also )?be|are))? closed(?: on ${statedDay}(?: and (?:on )?${statedDay})?)?$`,
       "iu",
     ),
     /** A label alone on the line above a closure. */
@@ -445,6 +445,12 @@ const ownNames = ({ name, shortName, alertInterpretation }: Agency) => [
   ...(alertInterpretation?.closureNames ?? []),
 ];
 
+/** True for one of the agency's names, or one of several words before "Transit" ("El Metro Transit"). */
+const isNamed = (own: string, words: string): boolean => {
+  const [name, named] = [normalizedName(own), normalizedName(words)];
+  return name === named || (name.includes(" ") && named === `${name} transit`);
+};
+
 /** True when the words name the agency, or the agency along with another. */
 function namesAgency(words: string, agency: Agency): boolean {
   const { brand, part } = compiled!;
@@ -456,7 +462,7 @@ function namesAgency(words: string, agency: Agency): boolean {
     ownNames(agency).some(
       (own) =>
         own &&
-        (normalizedName(own) === normalizedName(named) ||
+        (isNamed(own, named) ||
           key(brand.exec(own)?.[0]) === key(named) ||
           initials(own) === key(named) ||
           initials(named) === key(own)),
@@ -466,7 +472,7 @@ function namesAgency(words: string, agency: Agency): boolean {
 
 /** True only for the agency's own name, with nothing beside it. */
 const isOwnName = (words: string, agency: Agency): boolean =>
-  ownNames(agency).some((own) => own && normalizedName(own) === normalizedName(words));
+  ownNames(agency).some((own) => own && isNamed(own, words));
 
 /** A title without any of `closureNames`, as "Shuttle Closure" says no more than "Closure". */
 function withoutClosureNames(title: string, { alertInterpretation }: Agency): string {
@@ -658,17 +664,27 @@ function withoutStandingLists(text: string, agency: Agency, now: number): string
     .join("\n");
 }
 
-/** Gives each day on which the agency suspends all service its own sentence. */
+/** The sentence's days without service, where it says the agency suspends its service on them. */
+function suspensionOf(sentence: string, agency: Agency): readonly string[] | undefined {
+  const read = suspendedDays(sentence) ?? headedSuspension(sentence);
+  if (read && isAgencyService(read.subject, agency)) return read.sentences;
+  const plain = datedSuspension(sentence);
+  return plain && (!plain.subject || isAgencyService(plain.subject, agency))
+    ? plain.sentences
+    : undefined;
+}
+
+const statesSuspendedDay = (text: string, agency: Agency): boolean =>
+  /\bsuspend/iu.test(text) &&
+  sentencesOf(text).some((sentence) => suspensionOf(sentence, agency) !== undefined);
+
+/** States each day on which the agency suspends its service as one with no service. */
 function withoutSuspendedDays(text: string, agency: Agency): string {
   return text
     .split(/\r?\n/u)
     .flatMap((line) => {
       if (!/\bsuspend/iu.test(line)) return [line];
-      return sentencesOf(line).flatMap((sentence) => {
-        const read = suspendedDays(sentence) ?? headedSuspension(sentence);
-        if (read && isAgencyService(read.subject, agency)) return read.sentences;
-        return [allServiceSuspended(sentence) ?? sentence];
-      });
+      return sentencesOf(line).flatMap((sentence) => suspensionOf(sentence, agency) ?? [sentence]);
     })
     .join("\n");
 }
@@ -1514,7 +1530,9 @@ function sentenceClosures(
   const body = firstRead.map(reread);
   const headings =
     isTitleRead ||
-    headlinesClosedDay(title, bodyDays, agency.jurisdiction?.country) ||
+    headlinesClosedDay(title, bodyDays, agency.jurisdiction?.country, (name) =>
+      isOwnName(name, agency),
+    ) ||
     (isUndeclared && restatesClosure(title, bodyDays, agency))
       ? []
       : sentencesOf(withPlainDays(title, ""))
@@ -1768,12 +1786,18 @@ export function datedNotices(
 ): readonly DatedPart[] {
   const parts = splitDatedSentences(alert, timeZone);
   if (parts.length !== 1 || parts[0] !== alert) return parts;
-  const { added, isEveryDayRead, isOnlyLoss } = addedClosures(alert, timeZone, agency, now);
+  const { added, isEveryDayRead, isOnlyLoss, isSuspension } = addedClosures(
+    alert,
+    timeZone,
+    agency,
+    now,
+  );
   if (!isEveryDayRead) return [alert, ...added];
   const asRead = <Copy extends GenericAlert>(copy: Copy) => ({
     ...copy,
     sourceFields: { ...copy.sourceFields, closedDaysRead: true },
     ...(isOnlyLoss && { onlyClosedDays: true as const }),
+    ...(isOnlyLoss && isSuspension && { suspendsOnDays: true as const }),
   });
   // Each copy is rated on its own, so one with the same words was read as well.
   const sourceCopies = alert.sourceCopies?.map((copy) =>
@@ -1864,14 +1888,17 @@ export function addedClosures(
   readonly isEveryDayRead: boolean;
   /** The closed days are certain, near and in the feed's period, and nothing else is lost. */
   readonly isOnlyLoss: boolean;
+  /** One of its closed days is worded as the agency's service being suspended. */
+  readonly isSuspension: boolean;
 } {
-  const unread = { added: [], isEveryDayRead: false, isOnlyLoss: false };
+  const unread = { added: [], isEveryDayRead: false, isOnlyLoss: false, isSuspension: false };
   if (isAboutPart(alert, agency)) return unread;
   const readable = closureText(alert);
   // Unread translations leave the notice as a whole in doubt, but not one sentence about a part.
   const text = readable ?? readableText(alert, true);
   if (text === undefined) return unread;
   compiled ??= compile();
+  const isSuspension = statesSuspendedDay(text, agency);
   const publication = withinFeedPeriod(
     alert,
     publicationOf({ ...alert, updatedAt: alert.updatedAt || now }, timeZone),
@@ -1951,8 +1978,9 @@ export function addedClosures(
             timeZone,
           )
         : undefined);
-    // A board that keeps old notices would otherwise list last year's closures.
-    if (!wholeDay || day < publication.updated - NEAR) return [];
+    // A board that keeps old notices would otherwise list last year's closures. An old suspension
+    // is still read, or its wording would count as one in force.
+    if (!wholeDay || (!isSuspension && day < publication.updated - NEAR)) return [];
     const isWhole = labelled.closures.has(day) || stated.closures.has(day) || listed.has(day);
     const routeIds = isWhole ? undefined : partial.get(day)?.routeIds;
     const period = { ...wholeDay, startsAt: wholeDay.startsAt + lateRunEnd(text, day) };
@@ -1981,7 +2009,7 @@ export function addedClosures(
       },
     ];
   });
-  if (table) return { added, isEveryDayRead: true, isOnlyLoss: false };
+  if (table) return { added, isEveryDayRead: true, isOnlyLoss: false, isSuspension };
   const isEveryDayRead =
     [stated.closures, labelled.closures, listed, settled].some(({ size }) => size > 0) &&
     !stated.isDoubted &&
@@ -1994,7 +2022,7 @@ export function addedClosures(
     stated.isOnlyLoss &&
     closures.size === stated.closures.size &&
     added.length === closures.size;
-  return { added, isEveryDayRead, isOnlyLoss };
+  return { added, isEveryDayRead, isOnlyLoss, isSuspension };
 }
 
 /** A date without a year is the one nearest the notice's update, within the feed's period. */

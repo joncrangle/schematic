@@ -18,6 +18,8 @@ export type DatedPart = GenericAlert & {
   readonly statedClosure?: true;
   /** Every loss it states is a closed day read with certainty, which has a part of its own. */
   readonly onlyClosedDays?: true;
+  /** One of those days is worded as a suspension, which a rule can't tell from one in force. */
+  readonly suspendsOnDays?: true;
 };
 
 /** The only holidays whose name alone states a date, as month index and day. */

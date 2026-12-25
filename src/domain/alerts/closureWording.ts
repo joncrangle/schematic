@@ -123,6 +123,7 @@ function compile() {
         String.raw`(?:please be advised: )?due to the holidays, service will be (?:significantly )?adjusted`,
         String.raw`view (?:the )?early closure schedule`,
         String.raw`(?:customers|passengers|riders) are encouraged to plan their trips in advance(?: and allow extra travel time)?(?: during the holiday season)?`,
+        String.raw`[\p{L} ]+ encourages (?:customers|passengers|riders) to plan their trips(?: around the holiday(?: closure)?)?(?: and wishes [\p{L} ]+)?`,
         String.raw`for (?:route )?schedules and trip planning, visit \S+(?: or (?:call|contact) [\d -]+(?:, ${WEEKDAY} to ${WEEKDAY}, [\d:]+ ?[ap]\.?m(?:\.? to [\d:]+ ?[ap]\.?m)?)?)?`,
         String.raw`some vanpools may not operate(?:; call your vanpool driver for information)?`,
         String.raw`call [\d. -]+ with any questions(?: before the holiday)?`,
@@ -1383,6 +1384,15 @@ function compileSuspension() {
   const date = String.raw`(?:${WEEKDAY},? )?${MONTH} \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})?`;
   const day = String.raw`${HOLIDAY}(?: \(${date}\)|,? ${date})`;
   const item = String.raw`(?:${day}|${date}|${HOLIDAY})`;
+  const days = String.raw`${item}(?:(?:,? (?:and|&) |, )(?:on )?${item}){0,5}`;
+  const holidays = String.raw`(?:the )?(?:${HOLIDAY}|new year|holidays?)(?:,? (?:and|&) (?:${HOLIDAY}|new year))?(?: holidays?)?`;
+  const observance = String.raw`in (?:observance|recognition|celebration|honou?r) of ${holidays}`;
+  // A press release starts with its place, as in "LAREDO, Texas, \u2014 ".
+  const opening = String.raw`(?:\p{L}[\p{L}. ]{1,30}, ?\p{L}[\p{L}. ]{1,14},? ?[-\u2013\u2014]{1,2} ?)?(?:${observance}, )?`;
+  const reason = String.raw`(?:,? (?:${observance}|(?:for|due to) ${holidays}))?`;
+  // Paratransit adds to the buses' loss, and alone is only a part of the service.
+  const alongside = String.raw`(?:(?:, | and | & |, and )(?:(?!(?:route|routes|on|in|at)\b)[\p{L}'\u2019-]+ ){0,3}(?:paratransit|dial-a-ride))`;
+  const plainKind = String.raw`(?:(?:all|its|our|the|of|regular|public|transit) )*(?:(?:(?:fixed[- ]route|bus)(?: bus)?${alongside}? )|(?=services?\b))`;
   const collection = String.raw`(?:residential |commercial |curbside )*(?:garbage|trash|refuse|recycling|yard waste|solid waste)(?:(?: and |, )(?:garbage|trash|refuse|recycling|yard waste))* (?:collection|pickup)`;
   return {
     /** Holidays, each with its date, on which an agency stops everything it runs. */
@@ -1395,10 +1405,21 @@ function compileSuspension() {
       String.raw`(?<holiday>${HOLIDAY})(?: \(|,? )(?<date>${date})\)?`,
       "giu",
     ),
-    /** The same loss said of the whole service: "All buses will be suspended December 24". */
-    allSuspended: new GatedPattern(
+    /** The same loss of the agency's plain service, whichever is the subject. */
+    activeSuspension: new GatedPattern(
+      /\bsuspend(?:s|ing)? /iu,
+      String.raw`^${opening}(?:(?<subject>${words}) (?:will |(?:will be|is|are) (?=suspending)|(?=suspends))|will (?=suspend )|(?=suspending))suspend(?:s|ing)? (?<what>${plainKind}services?) (?:on )?(?<days>${days})${reason}$`,
+      "iu",
+    ),
+    /** Its day put first, as in "On November 26, service will be suspended". */
+    leadingDay: new GatedPattern(
+      /\bsuspend/iu,
+      String.raw`^on (?<day>${item}(?:,? (?:and|&) (?:on )?${item})?), (?<loss>.+)$`,
+      "iu",
+    ),
+    passiveSuspension: new GatedPattern(
       / suspended /iu,
-      String.raw`^all (?<what>(?:(?:bus|transit|public) ){0,2})(?:services?|buses|routes) (?:will be|is|are) suspended (?:on )?(?<days>${item}(?:(?:,? (?:and|&) |, )(?:on )?${item}){0,5})$`,
+      String.raw`^${opening}(?:(?<what>${plainKind}services?|(?:all|all (?:its|our|the|of the)) (?:bus |transit |public )*(?:buses|routes))|(?<subject>${words})) (?:will be|is|are) suspended (?:on )?(?<days>${days})${reason}$`,
       "iu",
     ),
     /**
@@ -1410,10 +1431,10 @@ function compileSuspension() {
       String.raw`^(?<date>${WEEKDAY}, ${MONTH} \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})?) ?[-\u2013\u2014] ?(?:please be advised that )?(?<subject>${words}) (?:is|will be) suspended(?: (?:in (?:observance|observation|honou?r) (?:of|on)|for) (?:${HOLIDAY}|(?:dr\.? )?martin luther king(?:,? jr\.?)?['\u2019]s birthday))?$`,
       "iu",
     ),
-    /** A title naming only a holiday and the stop, as in "MLK Day: Service suspended". */
+    /** A title of only a holiday's stop, as in "MLK Day: Service suspended" or "FT announces Thanksgiving Day closure". */
     holidayHeadline: new GatedPattern(
-      / suspended/iu,
-      String.raw`^(?<holiday>${HOLIDAY}): service suspended$`,
+      / (?:suspended|closure)/iu,
+      String.raw`^(?:(?<holiday>${HOLIDAY}): service suspended|(?<announcer>${words}) announces (?<closed>${HOLIDAY}) closure(?: ?[-\u2013\u2014] ?(?<date>\d{1,2} ${MONTH},? \d{4}|${date}))?)$`,
       "iu",
     ),
     wasteCollection: new GatedPattern(
@@ -1456,17 +1477,25 @@ export function suspendedDays(sentence: string) {
 }
 
 /**
- * Reads "All service will be suspended December 24, December 25 and January 1." as no service on
- * those days. A holiday beside another's date, or anything after the list, leaves it unread.
+ * Reads "FT will suspend fixed-route bus service on Thursday, November 26" and "All service will
+ * be suspended December 24 and January 1" as no service on those days. A part of the service, a
+ * holiday beside another's date, or anything else after the list leaves it unread.
  */
-export function allServiceSuspended(sentence: string) {
-  const { allSuspended, suspendedDay } = suspensionWording();
-  const { what, days } = allSuspended.exec(bareOf(sentence))?.groups ?? {};
+export function datedSuspension(sentence: string) {
+  const { activeSuspension, passiveSuspension, leadingDay, suspendedDay } = suspensionWording();
+  const said = bareOf(sentence);
+  const { day, loss } = leadingDay.exec(said)?.groups ?? {};
+  const bare = day ? `${loss} on ${day}` : said;
+  const read = activeSuspension.exec(bare) ?? passiveSuspension.exec(bare);
+  const { subject, what, days } = read?.groups ?? {};
   if (!days) return undefined;
   const isDated = [...days.matchAll(suspendedDay)].every(({ groups }) =>
     isHolidaysOwn(withoutWeekday(groups!.date!), groups!.holiday!),
   );
-  return isDated ? `No ${what}service on ${days}.` : undefined;
+  const isBuses = /\bbus(?:es)?\b/iu.test(what ?? "");
+  return isDated
+    ? { subject, sentences: [`No ${isBuses ? "bus " : ""}service on ${days}.`] }
+    : undefined;
 }
 
 /** Reads a day heading its own suspension as no service on that day. */
@@ -1481,10 +1510,21 @@ export function headlinesClosedDay(
   title: string,
   days: readonly number[],
   country: string | undefined,
+  isAgency: (name: string) => boolean,
 ) {
   const headline = suspensionWording().holidayHeadline.exec(bareOf(title).replace("’", "'"));
-  const listed = LISTED_HOLIDAYS.find(([name]) => name.test(headline?.groups?.holiday ?? ""));
-  return !!listed && days.some((day) => listed[1](new Date(day).getUTCFullYear(), country) === day);
+  const { holiday, announcer, closed, date } = headline?.groups ?? {};
+  const listed = LISTED_HOLIDAYS.find(([name]) => name.test(holiday ?? closed ?? ""));
+  if (!listed || (announcer && !isAgency(announcer))) return false;
+  return days.some((day) => {
+    const year = new Date(day).getUTCFullYear();
+    if (listed[1](year, country) !== day) return false;
+    if (!date) return true;
+    const dated = withoutWeekday(date)
+      .replace(/,/gu, "")
+      .replace(/(?<=\d)(?:st|nd|rd|th)\b/iu, "");
+    return Date.parse(`${/\d{4}$/u.test(dated) ? dated : `${dated} ${year}`} UTC`) === day;
+  });
 }
 
 /** Drops what a city's holiday notice says about rubbish, whose closed days aren't the buses'. */

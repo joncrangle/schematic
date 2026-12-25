@@ -398,7 +398,8 @@ function sourceValuesEqual(actual: AlertSourceValue, expected: AlertSourceValue)
 
 /**
  * Whether a notice of nothing but closed days takes the shared rating on its other days. Where a
- * manifest declares how to date notices, its own rules still rate them.
+ * manifest declares how to date notices, its own rules still rate them, unless the loss is a
+ * suspension on stated days: a rule for "suspend" would hold it before and after them.
  */
 function ratesClosedDays(
   alert: PreparedAlert,
@@ -408,7 +409,9 @@ function ratesClosedDays(
   if (!alert.onlyClosedDays) return false;
   if (rules.some(({ match }) => match.sourceField === "closedDaysRead")) return false;
   return (
-    !interpretationConfig(options).datedSentencesTimezone || !winningRule(alert, rules, options)
+    alert.suspendsOnDays === true ||
+    !interpretationConfig(options).datedSentencesTimezone ||
+    !winningRule(alert, rules, options)
   );
 }
 
@@ -950,6 +953,7 @@ type PreparedAlert = GenericAlert & {
   readonly statedClosure?: true;
   /** Every loss it states is a closed day that has a part of its own, so other days rate lower. */
   readonly onlyClosedDays?: true;
+  readonly suspendsOnDays?: true;
   readonly mergedWording?: readonly AlertWording[];
   /** A merged copy forbade stop scope; kept apart so deduplication still reads each source mark. */
   readonly stopScopeDenied?: boolean;
@@ -2964,6 +2968,7 @@ function mergeDecodedAlerts(
     mergedAlertIds: mergedAlertIds(first, second),
     copyIds: mergedCopyIds(first, second),
     onlyClosedDays: first.onlyClosedDays && second.onlyClosedDays,
+    suspendsOnDays: first.suspendsOnDays && second.suspendsOnDays,
   };
 }
 
