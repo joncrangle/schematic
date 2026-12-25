@@ -8688,7 +8688,7 @@
     }
   },
   {
-    "id": "flixbus-us-fresno-area-express-fresno",
+    "id": "flixbus-us-fresno-area-express-kings-area-rural-transit-fresno",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -8706,6 +8706,13 @@
           "523",
           "525",
           "526"
+        ]
+      },
+      {
+        "agencyId": "kings-area-rural-transit",
+        "stationName": "Community Regional Center Northbound",
+        "feedStopIds": [
+          "439"
         ]
       }
     ],
