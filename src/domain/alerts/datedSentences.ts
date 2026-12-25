@@ -1,6 +1,6 @@
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { GatedPattern } from "./gatedPattern";
-import { periodsForAlert } from "./periods";
+import { periodsForAlert, type AlertPeriod } from "./periods";
 import { PLACEHOLDER_ALERT_TITLE } from "./placeholderTitle";
 import {
   calendarCaption,
@@ -255,16 +255,22 @@ function readDay(groups: Groups, n: number, notice: Publication): number | undef
   return calendar.startsAt;
 }
 
+/** How long a notice without a start may already have been up. */
+export const PAGE_AGE = 30 * DAY;
+
+/** Decoders give a notice that states no start the time it was read. */
+const hasPublishedStart = ({ startsAt, updatedAt }: GenericAlert) => startsAt !== updatedAt;
+
 /** The local days, as UTC midnights, a notice came into force and was last updated. */
 export interface Publication {
   readonly since: number;
   readonly updated: number;
 }
-export function publicationOf(
-  { startsAt, updatedAt }: GenericAlert,
-  timeZone: string,
-): Publication {
+export function publicationOf(alert: GenericAlert, timeZone: string): Publication {
+  const { updatedAt } = alert;
   const updated = localDate(updatedAt, timeZone);
+  // A holiday only named may be the one just past.
+  const startsAt = hasPublishedStart(alert) ? alert.startsAt : updatedAt - PAGE_AGE;
   // Some feeds restamp a notice on every read, so its start tells which holiday it means.
   const isRecent =
     startsAt !== undefined && startsAt <= updatedAt && updatedAt - startsAt < SAME_SEASON;
@@ -425,8 +431,13 @@ export function isHolidayLabel(title: string): boolean {
 /** The local day within the feed's own times, undefined when they don't reach it. */
 export function dayPeriod(alert: GenericAlert, day: number, timeZone: string) {
   const period = readableDate(() => zonedPeriod({ startsAt: day, endsAt: day + DAY }, timeZone));
+  // No past day would reach a start that is only the reading's time.
+  const published: readonly AlertPeriod[] =
+    alert.activePeriods?.length || hasPublishedStart(alert)
+      ? periodsForAlert(alert)
+      : [{ endsAt: alert.endsAt }];
   return period &&
-    periodsForAlert(alert).some(
+    published.some(
       ({ startsAt, endsAt }) =>
         (startsAt ?? -Infinity) < period.endsAt && (endsAt ?? Infinity) > period.startsAt,
     )
