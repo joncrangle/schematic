@@ -160,7 +160,7 @@ afterEach(() => {
 });
 
 describe("useNearbyQueries", () => {
-  it("lets an enabled panel reuse the idle-prefetched nearby results", async () => {
+  it("lets an enabled panel reuse the results a press started", async () => {
     fetchNearbyTransit.mockResolvedValue([routeFixture("52", 100)]);
     fetchNearbyStations.mockResolvedValue([stationFixture("99999", 200)]);
     const prefetchHook = renderHook({ enabled: false });
@@ -407,6 +407,43 @@ describe("useNearbyQueries multi-agency", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("shows the rider's own agency while a neighbour is still on its way", async () => {
+    answerExcept(new Set());
+    const answer = fetchNearbyTransit.getMockImplementation()!;
+    let answerGo = () => {};
+    fetchNearbyTransit.mockImplementation(async (input: { agencyId: string }) => {
+      if (agencyOf(input) === "go") await new Promise<void>((resolve) => (answerGo = resolve));
+      return answer(input);
+    });
+    const hook = renderHook({ effectiveAgency: { ...both, stationCoveringIds: [] } });
+    await vi.waitFor(() => expect(cards(hook)).toEqual(["ttc:52"]));
+    expect(hook().isLoadingMore()).toBe(true);
+    expect(hook().failure()).toBeNull();
+    answerGo();
+    await vi.waitFor(() => expect(cards(hook)).toHaveLength(2));
+    expect(hook().isLoadingMore()).toBe(false);
+  });
+
+  it("keeps loading when the rider's own agency has nothing and a neighbour may", async () => {
+    let answerGo = () => {};
+    fetchNearbyTransit.mockImplementation((input: { agencyId: string }) =>
+      agencyOf(input) === "go"
+        ? new Promise((resolve) => (answerGo = () => resolve([])))
+        : Promise.resolve([]),
+    );
+    const hook = renderHook({ effectiveAgency: { ...both, stationCoveringIds: [] } });
+    await vi.waitFor(() =>
+      expect(
+        queryClient.getQueryCache().find({ queryKey: ["nearby-transit"], exact: false })?.state
+          .data,
+      ).toBeDefined(),
+    );
+    expect(hook().isLoading()).toBe(true);
+    expect(hook().isOutsideServiceArea()).toBe(false);
+    answerGo();
+    await vi.waitFor(() => expect(hook().isOutsideServiceArea()).toBe(true));
   });
 
   it("names an agency whose saved routes failed", async () => {

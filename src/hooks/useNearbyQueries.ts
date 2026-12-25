@@ -62,6 +62,8 @@ export interface NearbyQueriesResult {
   readonly savedStations: Accessor<readonly NearbyStationArrival[]>;
   readonly hasData: Accessor<boolean>;
   readonly isLoading: Accessor<boolean>;
+  /** Some cards are showing while other agencies, or another kind of card, are still on their way. */
+  readonly isLoadingMore: Accessor<boolean>;
   readonly failure: Accessor<NearbyFailure | null>;
   readonly isOutsideServiceArea: Accessor<boolean>;
   /**
@@ -105,6 +107,8 @@ interface NearbyFamily<T> {
   readonly failedIds: readonly string[];
   /** When each agency last answered. */
   readonly answeredAt: Readonly<Record<string, number>>;
+  /** Only the rider's own agency has answered so far. */
+  readonly isPartial?: boolean;
 }
 
 interface QueryOptions<T> {
@@ -140,14 +144,6 @@ const getStationClients = () =>
     stationClients = undefined;
     throw error;
   }));
-
-let nearbyQueriesPreload: Promise<void> | undefined;
-
-/** Preloads the same lazy RPC providers used by production query execution. */
-export function preloadNearbyQueries(): Promise<void> {
-  nearbyQueriesPreload ??= getStationClients().then(() => undefined);
-  return nearbyQueriesPreload;
-}
 
 const fetchNearbyTransitLazy: NearbyTransitFetcher = (...args) => fetchNearbyTransit(...args);
 
@@ -239,14 +235,32 @@ const isUnanswered = (family: NearbyFamily<unknown>): boolean =>
 
 /**
  * Asks every agency at once. One agency's failure keeps its last cards and is recorded, so the
- * others' answers are never lost and the panel can name it.
+ * others' answers are never lost and the panel can name it. On a first load the rider's own agency
+ * shows without waiting for the rest, which then arrive together so the cards move only once.
  */
 async function loadFamily<T extends { readonly agencyId?: string }>(
   queryKey: readonly unknown[],
   agencyIds: readonly string[],
+  ownAgencyId: string,
   fetch: (agencyId: string) => Promise<readonly T[]>,
 ): Promise<NearbyFamily<T>> {
-  const settled = await Promise.allSettled(agencyIds.map((id) => withTimeout(fetch(id))));
+  const requests = agencyIds.map((id) => withTimeout(fetch(id)));
+  void requests[agencyIds.indexOf(ownAgencyId)]?.then(
+    (items) => {
+      const state = queryClient.getQueryState(queryKey);
+      if (agencyIds.length === 1 || state?.fetchStatus !== "fetching" || state.data) return;
+      queryClient.setQueryData<NearbyFamily<T>>(queryKey, {
+        items,
+        agencyIds,
+        failedIds: [],
+        answeredAt: { [ownAgencyId]: Date.now() },
+        isPartial: true,
+      });
+    },
+    // Its failure is recorded with the others' below.
+    () => {},
+  );
+  const settled = await Promise.allSettled(requests);
   const errors = settled.flatMap((result) => (result.status === "rejected" ? [result.reason] : []));
   // When nobody answers, the query's own single retry runs before the failure settles.
   const isRetry = (queryClient.getQueryState(queryKey)?.fetchFailureCount ?? 0) > 0;
@@ -440,7 +454,11 @@ export function useNearbyQueries(
       },
     ): QueryOptions<T> => {
       const { fetch, ...rest } = options;
-      return { ...rest, queryFn: () => loadFamily(rest.queryKey, rest.agencyIds, fetch) };
+      return {
+        ...rest,
+        queryFn: () =>
+          loadFamily(rest.queryKey, rest.agencyIds, currentInput.selectedAgencyId, fetch),
+      };
     };
     const savedRouteAgencyIds = [
       ...new Set(currentInput.favouriteRouteRefs.map((ref) => ref.agencyId)),
@@ -603,6 +621,18 @@ export function useNearbyQueries(
     );
   };
 
+  const isAwaitingNearby = () => {
+    const isStationsAsked = context().stationCoveringIds.length > 0;
+    return (
+      nearbyQuery.isPending ||
+      (nearbyQuery.fetchStatus === "fetching" && nearbyQuery.isPlaceholderData) ||
+      // No agency here has stations to wait for when that query is off.
+      (isStationsAsked && stationsQuery.isPending) ||
+      (stationsQuery.fetchStatus === "fetching" && stationsQuery.isPlaceholderData) ||
+      nearbyFamily.settled()?.isPartial === true ||
+      stationsFamily.settled()?.isPartial === true
+    );
+  };
   const isLoading = () => {
     // Without a connection nothing is on its way.
     if (hasData() || !isOnline()) return false;
@@ -612,15 +642,10 @@ export function useNearbyQueries(
       // flash before saved cards arrive.
       return savedQuery.fetchStatus === "fetching" || savedStationsQuery.fetchStatus === "fetching";
     }
-    const isStationsAsked = context().stationCoveringIds.length > 0;
-    return (
-      nearbyQuery.isPending ||
-      (nearbyQuery.fetchStatus === "fetching" && nearbyQuery.isPlaceholderData) ||
-      // No agency here has stations to wait for when that query is off.
-      (isStationsAsked && stationsQuery.isPending) ||
-      (stationsQuery.fetchStatus === "fetching" && stationsQuery.isPlaceholderData)
-    );
+    return isAwaitingNearby();
   };
+  const isLoadingMore = () =>
+    enabled() && hasData() && isOnline() && !isOutsideCoverage() && isAwaitingNearby();
   const failure = createMemo<NearbyFailure | null>(
     () => {
       if (!enabled()) return null;
@@ -710,6 +735,7 @@ export function useNearbyQueries(
     savedStations,
     hasData,
     isLoading,
+    isLoadingMore,
     failure,
     isOutsideServiceArea,
     isOutsideCoverage,

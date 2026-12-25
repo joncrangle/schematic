@@ -9,7 +9,7 @@ import {
   untrack,
   type Accessor,
 } from "solid-js";
-import { getLocationLadder, useGeolocation } from "~/hooks/useGeolocation";
+import { useGeolocation } from "~/hooks/useGeolocation";
 import { graceRemainingSeconds } from "~/domain/location/locationLadder";
 import { useAppClock } from "~/lib/appClock";
 import { useNearbyQueries } from "~/hooks/useNearbyQueries";
@@ -67,6 +67,8 @@ export interface NearbyPanelProps {
   onSelectRouteDirection?: (routeId: string, directionId: number) => void;
   onCaptureTargetedInvoker?: (element: HTMLElement) => void;
   onRegisterFirstActionable?: (routeId: string, element: HTMLElement) => void;
+  /** Receives a function that starts the panel's requests before it opens. */
+  onRegisterLoad?: (load: () => void) => void;
 }
 
 const hasDepartures = (card: NearbyRouteArrival | NearbyStationArrival): boolean =>
@@ -148,6 +150,7 @@ export function NearbyPanel(props: NearbyPanelProps) {
     savedStations,
     hasData,
     isLoading,
+    isLoadingMore,
     failure,
     isOutsideServiceArea,
     isOutsideCoverage,
@@ -166,127 +169,8 @@ export function NearbyPanel(props: NearbyPanelProps) {
     computeListArmed(prev, props.isOpen?.() ?? true, locationReady(), allQueriesIdle(), hasData()),
   );
 
-  // One-shot cache-identity snapshot for the idle warm-up scheduler below.
-  // Always invoked from untracked contexts (microtasks, visibility events,
-  // ladder notifications), so take it explicitly untracked.
-  const prefetchIdentity = () =>
-    untrack(() => {
-      const snapshot = effectiveAgency();
-      const locationPermissionApproved =
-        snapshot?.source === "dev-spoof" ||
-        snapshot?.status === "granted" ||
-        snapshot?.status === "stale";
-      if (!locationPermissionApproved) return null;
-
-      const location = queryLocation();
-      if (!location) return null;
-
-      return JSON.stringify({
-        location,
-        agencyId: agencyId(),
-        coveringIds: effectiveAgency()?.coveringIds ?? [],
-        stationCoveringIds: effectiveAgency()?.stationCoveringIds ?? [],
-        favouriteStations: userPrefs.preferences.favouriteStations,
-        favouriteSurfaceRoutes: userPrefs.preferences.favouriteSurfaceRoutes,
-      });
-    });
-
-  let scheduledPrefetchIdentity: string | null = null;
-  let prefetchDelayTimer: ReturnType<typeof setTimeout> | undefined;
-  let idlePrefetchId: number | undefined;
-  let prefetchDisposed = false;
-
-  const cancelScheduledPrefetch = () => {
-    if (prefetchDelayTimer !== undefined) {
-      clearTimeout(prefetchDelayTimer);
-      prefetchDelayTimer = undefined;
-    }
-    if (
-      idlePrefetchId !== undefined &&
-      typeof window !== "undefined" &&
-      typeof window.cancelIdleCallback === "function"
-    ) {
-      window.cancelIdleCallback(idlePrefetchId);
-      idlePrefetchId = undefined;
-    }
-  };
-
-  const idlePrefetchEligible = () => {
-    if (typeof window === "undefined" || document.visibilityState === "hidden") return false;
-    if (navigator.onLine === false) return false;
-
-    const connection = (
-      navigator as Navigator & {
-        connection?: { effectiveType?: string; saveData?: boolean };
-      }
-    ).connection;
-    return (
-      !connection?.saveData &&
-      connection?.effectiveType !== "slow-2g" &&
-      connection?.effectiveType !== "2g"
-    );
-  };
-
-  const scheduleIdlePrefetch = (identity: string) => {
-    if (prefetchDisposed || scheduledPrefetchIdentity === identity) return;
-
-    cancelScheduledPrefetch();
-    scheduledPrefetchIdentity = identity;
-
-    const run = () => {
-      prefetchDelayTimer = undefined;
-      idlePrefetchId = undefined;
-
-      if (prefetchDisposed || prefetchIdentity() !== identity || !idlePrefetchEligible()) {
-        scheduledPrefetchIdentity = null;
-        return;
-      }
-
-      // This is deliberately fire-and-forget: the panel's visible query owns
-      // error presentation, while the idle warm-up remains best-effort.
-      void prefetch();
-    };
-
-    const requestIdle = () => {
-      if (prefetchDisposed) return;
-      if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") {
-        idlePrefetchId = window.requestIdleCallback(run, { timeout: 1500 });
-      } else {
-        prefetchDelayTimer = setTimeout(run, 250);
-      }
-    };
-
-    // Give hydration, the first map paint, and the initial status snapshot a
-    // quiet head start before asking the browser for an idle slice.
-    prefetchDelayTimer = setTimeout(requestIdle, 1000);
-  };
-
   onSettled(() => {
-    const scheduleForCurrentLocation = () => {
-      // EffectiveAgency is updated from the same ladder notification. Queue
-      // this read so the context exposes the new snapshot before deriving the
-      // cache identity.
-      queueMicrotask(() => {
-        if (prefetchDisposed) return;
-        const identity = prefetchIdentity();
-        if (identity) scheduleIdlePrefetch(identity);
-      });
-    };
-    const handleVisibilityChange = () => {
-      if (document.visibilityState !== "visible") return;
-      const identity = prefetchIdentity();
-      if (identity) scheduleIdlePrefetch(identity);
-    };
-    const unsubscribeLocation = getLocationLadder().subscribe(scheduleForCurrentLocation);
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    scheduleForCurrentLocation();
-    return () => {
-      prefetchDisposed = true;
-      unsubscribeLocation();
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-      cancelScheduledPrefetch();
-      scheduledPrefetchIdentity = null;
-    };
+    untrack(() => props.onRegisterLoad)?.(() => void untrack(prefetch));
   });
 
   const shownAgencyIds = createMemo(() => {
@@ -514,6 +398,12 @@ export function NearbyPanel(props: NearbyPanelProps) {
               }}
             </For>
           </div>
+
+          <Show when={isLoadingMore()}>
+            <div role="status" class="animate-pulse py-1 text-center text-xs text-muted-foreground">
+              {t("Loading nearby transit")}
+            </div>
+          </Show>
 
           <Show when={savedStations().length > 0 || savedArrivals().length > 0}>
             <div class="flex flex-col gap-2">
