@@ -1,0 +1,11 @@
+{
+  "hubs": [],
+  "exclusions": [],
+  "isolated": [
+    {
+      "agencyId": "pee-dee-rta",
+      "stationName": "Myrtle Beach SkyWheel",
+      "stationId": "myrtle-beach-skywheel"
+    }
+  ]
+}

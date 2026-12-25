@@ -3755,6 +3755,17 @@
       },
       "tripBuckets": 1
     },
+    "pee-dee-rta": {
+      "sourceHash": "7288dd092f82d058cf391202247dcb46fcda0228915222e40ab4bc5e98a02757",
+      "generation": "469012956f527052cc25172767bd3de0123b0c351812d64c36a58308caaca832",
+      "trips": {
+        "0": {
+          "hash": "7d58a378053a830955bb84e04f4f5a3aa247e51229052d5691bbb01fbbd05cdb",
+          "bytes": 2509
+        }
+      },
+      "tripBuckets": 1
+    },
     "pemberton": {
       "sourceHash": "c4fe9abbac66c99cd02a0ae8b05443cbcface54da5384b1148a4cad874fe715f",
       "generation": "b678f4a4498f104a6c15895beef83ad8784b90cdafb08e633cc860eab4171fce",
