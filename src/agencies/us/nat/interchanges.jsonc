@@ -749,6 +749,15 @@
         "agencyId": "septa-regional-rail",
         "stationName": "Newark, DE",
         "stationId": "newark-de"
+      },
+      {
+        "agencyId": "dart-first-state",
+        "stationName": "NEWARK TRAIN STATION",
+        "feedStopIds": [
+          "1801",
+          "1846",
+          "339"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -4072,16 +4081,38 @@
         "agencyId": "septa-regional-rail",
         "stationName": "Wilmington, DE",
         "stationId": "wilmington-de"
+      },
+      {
+        "agencyId": "dart-first-state",
+        "stationName": "Wilmington Transit Center",
+        "stationId": "wilmington-transit-center",
+        "feedStopIds": [
+          "1342",
+          "1794",
+          "1795",
+          "1857",
+          "2460",
+          "4050",
+          "4051",
+          "60",
+          "907"
+        ]
       }
     ],
     "badgeOffsets": {
       "amtrak": {
-        "dx": -78.6,
-        "dy": -28
+        "dx": -79,
+        "dy": -28,
+        "layout": "vertical"
       },
       "septa-regional-rail": {
         "dx": 0,
         "dy": 28
+      },
+      "dart-first-state": {
+        "dx": -83,
+        "dy": -56,
+        "layout": "vertical"
       }
     }
   },

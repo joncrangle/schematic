@@ -1,0 +1,1000 @@
+{
+  "viewBoxWidth": 1720,
+  "viewBoxHeight": 1760,
+  "lines": [
+    {
+      "id": "8290",
+      "name": "Route 006 – Kirkwood Highway",
+      "color": "#C62828",
+      "points": [
+        {
+          "x": 960,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 380
+        },
+        {
+          "x": 820,
+          "y": 380
+        },
+        {
+          "x": 660,
+          "y": 380
+        },
+        {
+          "x": 340,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "8287",
+      "name": "Route 002 – Concord Pike",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 960,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 380
+        },
+        {
+          "x": 960,
+          "y": 140
+        },
+        {
+          "x": 1040,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "8295",
+      "name": "Route 013 – Philadelphia Pike / Market St",
+      "color": "#008000",
+      "points": [
+        {
+          "x": 960,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 380
+        },
+        {
+          "x": 1180,
+          "y": 160
+        },
+        {
+          "x": 1320,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "8289",
+      "name": "Route 005 – Maryland Ave / Christiana Mall",
+      "color": "#00B8D4",
+      "points": [
+        {
+          "x": 960,
+          "y": 480
+        },
+        {
+          "x": 680,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "8327",
+      "name": "Route 301 – Intercounty Wilmington / Dover",
+      "color": "#2E7D32",
+      "points": [
+        {
+          "x": 960,
+          "y": 380
+        },
+        {
+          "x": 960,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 680
+        },
+        {
+          "x": 880,
+          "y": 760
+        },
+        {
+          "x": 680,
+          "y": 760
+        },
+        {
+          "x": 680,
+          "y": 1200
+        }
+      ]
+    },
+    {
+      "id": "8302",
+      "name": "Route 033 – Christiana Mall / Newark",
+      "color": "#AD1457",
+      "points": [
+        {
+          "x": 960,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 680
+        },
+        {
+          "x": 880,
+          "y": 760
+        },
+        {
+          "x": 680,
+          "y": 760
+        },
+        {
+          "x": 480,
+          "y": 760
+        },
+        {
+          "x": 400,
+          "y": 760
+        },
+        {
+          "x": 340,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "8329",
+      "name": "Route 303 – Intercounty Dover / Milford / Georgetown",
+      "color": "#6D4C41",
+      "points": [
+        {
+          "x": 680,
+          "y": 1200
+        },
+        {
+          "x": 680,
+          "y": 1300
+        },
+        {
+          "x": 900,
+          "y": 1520
+        },
+        {
+          "x": 780,
+          "y": 1640
+        }
+      ]
+    },
+    {
+      "id": "8321",
+      "name": "Route 206 – Georgetown / Lewes TC",
+      "color": "#00897B",
+      "points": [
+        {
+          "x": 780,
+          "y": 1640
+        },
+        {
+          "x": 1200,
+          "y": 1640
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "wilmington-transit-center",
+      "name": "Wilmington Transit Center",
+      "x": 960,
+      "y": 480,
+      "lines": ["8287", "8289", "8290", "8295", "8302", "8327"],
+      "label": {
+        "x": 987,
+        "y": 480,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rodney-square",
+      "name": "Rodney Square",
+      "x": 960,
+      "y": 380,
+      "lines": ["8287", "8290", "8295", "8327"],
+      "label": {
+        "x": 987,
+        "y": 380,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "concord-pike-murphy",
+      "name": "Concord Pike & Murphy Rd",
+      "x": 960,
+      "y": 240,
+      "lines": ["8287"],
+      "label": {
+        "x": 933,
+        "y": 240,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "concord-mall",
+      "name": "Concord Mall",
+      "x": 960,
+      "y": 140,
+      "lines": ["8287"],
+      "label": {
+        "x": 933,
+        "y": 140,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brandywine-town-center",
+      "name": "Brandywine Town Center",
+      "x": 1040,
+      "y": 60,
+      "lines": ["8287"],
+      "label": {
+        "x": 1067,
+        "y": 60,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "market-lea",
+      "name": "Market St & Lea Blvd",
+      "x": 1060,
+      "y": 280,
+      "lines": ["8295"],
+      "label": {
+        "x": 1087,
+        "y": 280,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "philadelphia-pike-harvey",
+      "name": "Philadelphia Pike & Harvey Rd",
+      "x": 1180,
+      "y": 160,
+      "lines": ["8295"],
+      "label": {
+        "x": 1180,
+        "y": 130,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "claymont",
+      "name": "Claymont Transportation Center",
+      "x": 1320,
+      "y": 160,
+      "lines": ["8295"],
+      "label": {
+        "x": 1347,
+        "y": 160,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "union-8th",
+      "name": "Union St & 8th St",
+      "x": 820,
+      "y": 380,
+      "lines": ["8290"],
+      "label": {
+        "x": 820,
+        "y": 350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "prices-corner",
+      "name": "Prices Corner",
+      "x": 660,
+      "y": 380,
+      "lines": ["8290"],
+      "label": {
+        "x": 635,
+        "y": 358,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kirkwood-limestone",
+      "name": "Kirkwood Hwy & Limestone Rd",
+      "x": 500,
+      "y": 540,
+      "lines": ["8290"],
+      "label": {
+        "x": 473,
+        "y": 540,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "newark",
+      "name": "Newark Transit Hub",
+      "x": 340,
+      "y": 700,
+      "lines": ["8290", "8302"],
+      "label": {
+        "x": 313,
+        "y": 700,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "newport",
+      "name": "Newport",
+      "x": 860,
+      "y": 580,
+      "lines": ["8289"],
+      "label": {
+        "x": 835,
+        "y": 558,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "delaware-park",
+      "name": "Delaware Park",
+      "x": 760,
+      "y": 680,
+      "lines": ["8289"],
+      "label": {
+        "x": 735,
+        "y": 658,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "christiana-mall",
+      "name": "Christiana Mall",
+      "x": 680,
+      "y": 760,
+      "lines": ["8289", "8302", "8327"],
+      "label": {
+        "x": 705,
+        "y": 784,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "de-896-park-ride",
+      "name": "DE 896 & DE 4 Park & Ride",
+      "x": 480,
+      "y": 760,
+      "lines": ["8302"],
+      "label": {
+        "x": 480,
+        "y": 800,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "odessa",
+      "name": "Odessa Park & Ride",
+      "x": 680,
+      "y": 900,
+      "lines": ["8327"],
+      "label": {
+        "x": 707,
+        "y": 900,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "smyrna",
+      "name": "Smyrna Rest Area Park & Ride",
+      "x": 680,
+      "y": 1000,
+      "lines": ["8327"],
+      "label": {
+        "x": 707,
+        "y": 1000,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "delaware-state-university",
+      "name": "Delaware State University",
+      "x": 680,
+      "y": 1100,
+      "lines": ["8327"],
+      "label": {
+        "x": 707,
+        "y": 1100,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dover",
+      "name": "Dover Transit Center",
+      "x": 680,
+      "y": 1200,
+      "lines": ["8327", "8329"],
+      "label": {
+        "x": 707,
+        "y": 1200,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "milford",
+      "name": "Milford",
+      "x": 780,
+      "y": 1400,
+      "lines": ["8329"],
+      "label": {
+        "x": 807,
+        "y": 1400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "milton",
+      "name": "Milton",
+      "x": 900,
+      "y": 1520,
+      "lines": ["8329"],
+      "label": {
+        "x": 927,
+        "y": 1520,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "georgetown",
+      "name": "Georgetown Transit Hub",
+      "x": 780,
+      "y": 1640,
+      "lines": ["8321", "8329"],
+      "label": {
+        "x": 753,
+        "y": 1640,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "us-9-de-5",
+      "name": "US 9 & DE 5",
+      "x": 1000,
+      "y": 1640,
+      "lines": ["8321"],
+      "label": {
+        "x": 1000,
+        "y": 1680,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lewes",
+      "name": "Lewes Transit Center",
+      "x": 1200,
+      "y": 1640,
+      "lines": ["8321"],
+      "label": {
+        "x": 1227,
+        "y": 1640,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "8290": [
+      "wilmington-transit-center",
+      "rodney-square",
+      "union-8th",
+      "prices-corner",
+      "kirkwood-limestone",
+      "newark"
+    ],
+    "8287": [
+      "wilmington-transit-center",
+      "rodney-square",
+      "concord-pike-murphy",
+      "concord-mall",
+      "brandywine-town-center"
+    ],
+    "8295": [
+      "wilmington-transit-center",
+      "rodney-square",
+      "market-lea",
+      "philadelphia-pike-harvey",
+      "claymont"
+    ],
+    "8289": ["wilmington-transit-center", "newport", "delaware-park", "christiana-mall"],
+    "8327": [
+      "rodney-square",
+      "wilmington-transit-center",
+      "christiana-mall",
+      "odessa",
+      "smyrna",
+      "delaware-state-university",
+      "dover"
+    ],
+    "8302": ["wilmington-transit-center", "christiana-mall", "de-896-park-ride", "newark"],
+    "8329": ["dover", "milford", "milton", "georgetown"],
+    "8321": ["georgetown", "us-9-de-5", "lewes"]
+  },
+  "stationAliases": {
+    "id:4050": "wilmington-transit-center",
+    "id:4051": "wilmington-transit-center",
+    "id:4": "rodney-square",
+    "id:57": "rodney-square",
+    "id:3851": "rodney-square",
+    "id:3": "rodney-square",
+    "id:102": "rodney-square",
+    "id:903": "rodney-square",
+    "id:262": "concord-pike-murphy",
+    "id:853": "concord-pike-murphy",
+    "id:64": "concord-mall",
+    "id:867": "concord-mall",
+    "id:4124": "concord-mall",
+    "id:4123": "concord-mall",
+    "id:67": "brandywine-town-center",
+    "id:20": "market-lea",
+    "id:56": "market-lea",
+    "id:801": "market-lea",
+    "id:711": "philadelphia-pike-harvey",
+    "id:760": "philadelphia-pike-harvey",
+    "id:4142": "claymont",
+    "id:1097": "union-8th",
+    "id:1098": "union-8th",
+    "id:1099": "union-8th",
+    "id:1257": "union-8th",
+    "id:1258": "union-8th",
+    "id:1259": "union-8th",
+    "id:1260": "union-8th",
+    "id:88": "prices-corner",
+    "id:105": "prices-corner",
+    "id:1127": "prices-corner",
+    "id:1232": "prices-corner",
+    "id:106": "kirkwood-limestone",
+    "id:112": "kirkwood-limestone",
+    "id:3678": "newark",
+    "id:3679": "newark",
+    "id:93": "newport",
+    "id:99": "newport",
+    "id:1028": "newport",
+    "id:1029": "newport",
+    "id:1030": "newport",
+    "id:1064": "newport",
+    "id:1065": "newport",
+    "id:95": "delaware-park",
+    "id:97": "delaware-park",
+    "id:4043": "delaware-park",
+    "id:96": "christiana-mall",
+    "id:1711": "christiana-mall",
+    "id:4069": "christiana-mall",
+    "id:180": "de-896-park-ride",
+    "id:4115": "de-896-park-ride",
+    "id:3136": "odessa",
+    "id:474": "smyrna",
+    "id:385": "delaware-state-university",
+    "id:3777": "dover",
+    "id:452": "milford",
+    "id:2938": "milford",
+    "id:2939": "milford",
+    "id:2949": "milford",
+    "id:2950": "milford",
+    "id:454": "milford",
+    "id:449": "milton",
+    "id:2959": "milton",
+    "id:3853": "milton",
+    "id:456": "milton",
+    "id:3737": "georgetown",
+    "id:434": "us-9-de-5",
+    "id:439": "us-9-de-5",
+    "id:3852": "lewes"
+  },
+  "badges": [
+    {
+      "line": "8290",
+      "num": "006",
+      "x": 740,
+      "y": 410,
+      "color": "#C62828",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8287",
+      "num": "002",
+      "x": 979,
+      "y": 79,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8295",
+      "num": "013",
+      "x": 1250,
+      "y": 190,
+      "color": "#008000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8289",
+      "num": "005",
+      "x": 799,
+      "y": 599,
+      "color": "#00B8D4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8327",
+      "num": "301",
+      "x": 647,
+      "y": 962,
+      "color": "#2E7D32",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8302",
+      "num": "033",
+      "x": 563,
+      "y": 730,
+      "color": "#AD1457",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8329",
+      "num": "303",
+      "x": 787,
+      "y": 1450,
+      "color": "#6D4C41",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8321",
+      "num": "206",
+      "x": 1042,
+      "y": 1610,
+      "color": "#00897B",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 89,
+      "maxX": 1693,
+      "minY": 0,
+      "maxY": 1738
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -75.7434,
+    "refLonEast": -75.1699,
+    "refXWest": 340,
+    "refXEast": 1200,
+    "refLatNorth": 39.8311,
+    "refLatSouth": 38.6931,
+    "refYNorth": 60,
+    "refYSouth": 1640
+  },
+  "stationIndex": [
+    {
+      "id": "67",
+      "schematicId": "brandywine-town-center",
+      "name": "Brandywine Town Center",
+      "lat": 39.831111,
+      "lon": -75.535145,
+      "lines": ["8287"],
+      "platformIds": ["67"],
+      "departureRouteIds": ["8287", "8303", "8309"]
+    },
+    {
+      "id": "christiana-mall",
+      "schematicId": "christiana-mall",
+      "name": "Christiana Mall",
+      "lat": 39.679634,
+      "lon": -75.650307,
+      "lines": ["8289", "8302", "8327"],
+      "platformIds": ["1711", "4069", "96"],
+      "departureRouteIds": ["8289", "8297", "8302", "8306", "8308", "8310", "8327"]
+    },
+    {
+      "id": "4142",
+      "schematicId": "claymont",
+      "name": "Claymont Transportation Center",
+      "lat": 39.803849,
+      "lon": -75.446633,
+      "lines": ["8295"],
+      "platformIds": ["4142"],
+      "departureRouteIds": ["8295", "8309"]
+    },
+    {
+      "id": "concord-mall",
+      "schematicId": "concord-mall",
+      "name": "Concord Mall",
+      "lat": 39.826932,
+      "lon": -75.544414,
+      "lines": ["8287"],
+      "platformIds": ["4123", "4124", "64", "867"],
+      "departureRouteIds": ["8287"]
+    },
+    {
+      "id": "concord-pike-murphy",
+      "schematicId": "concord-pike-murphy",
+      "name": "Concord Pike & Murphy Rd",
+      "lat": 39.784263,
+      "lon": -75.546005,
+      "lines": ["8287"],
+      "platformIds": ["262", "853"],
+      "departureRouteIds": ["8287", "8301", "8303"]
+    },
+    {
+      "id": "de-896-park-ride",
+      "schematicId": "de-896-park-ride",
+      "name": "DE 896 & DE 4 Park & Ride",
+      "lat": 39.657875,
+      "lon": -75.750176,
+      "lines": ["8302"],
+      "platformIds": ["180", "4115"],
+      "departureRouteIds": ["8302", "8305"]
+    },
+    {
+      "id": "delaware-park",
+      "schematicId": "delaware-park",
+      "name": "Delaware Park",
+      "lat": 39.707761,
+      "lon": -75.661948,
+      "lines": ["8289"],
+      "platformIds": ["4043", "95", "97"],
+      "departureRouteIds": ["8289"]
+    },
+    {
+      "id": "385",
+      "schematicId": "delaware-state-university",
+      "name": "Delaware State University",
+      "lat": 39.18799,
+      "lon": -75.540098,
+      "lines": ["8327"],
+      "platformIds": ["385"],
+      "departureRouteIds": ["8316", "8317", "8327"]
+    },
+    {
+      "id": "3777",
+      "schematicId": "dover",
+      "name": "Dover Transit Center",
+      "lat": 39.152653,
+      "lon": -75.529575,
+      "lines": ["8327", "8329"],
+      "platformIds": ["3777"],
+      "departureRouteIds": [
+        "8311",
+        "8312",
+        "8313",
+        "8314",
+        "8315",
+        "8316",
+        "8317",
+        "8327",
+        "8328",
+        "8329",
+        "8331"
+      ]
+    },
+    {
+      "id": "3737",
+      "schematicId": "georgetown",
+      "name": "Georgetown Transit Hub",
+      "lat": 38.693068,
+      "lon": -75.384975,
+      "lines": ["8321", "8329"],
+      "platformIds": ["3737"],
+      "departureRouteIds": ["8321", "8325", "8329"]
+    },
+    {
+      "id": "kirkwood-limestone",
+      "schematicId": "kirkwood-limestone",
+      "name": "Kirkwood Hwy & Limestone Rd",
+      "lat": 39.724654,
+      "lon": -75.656855,
+      "lines": ["8290"],
+      "platformIds": ["106", "112"],
+      "departureRouteIds": ["8290"]
+    },
+    {
+      "id": "3852",
+      "schematicId": "lewes",
+      "name": "Lewes Transit Center",
+      "lat": 38.748176,
+      "lon": -75.169855,
+      "lines": ["8321"],
+      "platformIds": ["3852"],
+      "departureRouteIds": ["8319", "8320", "8321", "8331"]
+    },
+    {
+      "id": "market-lea",
+      "schematicId": "market-lea",
+      "name": "Market St & Lea Blvd",
+      "lat": 39.761296,
+      "lon": -75.520751,
+      "lines": ["8295"],
+      "platformIds": ["20", "56", "801"],
+      "departureRouteIds": ["8295"]
+    },
+    {
+      "id": "milford",
+      "schematicId": "milford",
+      "name": "Milford",
+      "lat": 38.910152,
+      "lon": -75.428564,
+      "lines": ["8329"],
+      "platformIds": ["2938", "2939", "2949", "2950", "452", "454"],
+      "departureRouteIds": ["8324", "8329"]
+    },
+    {
+      "id": "milton",
+      "schematicId": "milton",
+      "name": "Milton",
+      "lat": 38.783657,
+      "lon": -75.313917,
+      "lines": ["8329"],
+      "platformIds": ["2959", "3853", "449", "456"],
+      "departureRouteIds": ["8329"]
+    },
+    {
+      "id": "newark",
+      "schematicId": "newark",
+      "name": "Newark Transit Hub",
+      "lat": 39.682337,
+      "lon": -75.743428,
+      "lines": ["8290", "8302"],
+      "platformIds": ["3678", "3679"],
+      "departureRouteIds": ["8290", "8302", "8305", "8307", "8308"]
+    },
+    {
+      "id": "newport",
+      "schematicId": "newport",
+      "name": "Newport",
+      "lat": 39.714962,
+      "lon": -75.607162,
+      "lines": ["8289"],
+      "platformIds": ["1028", "1029", "1030", "1064", "1065", "93", "99"],
+      "departureRouteIds": ["8289"]
+    },
+    {
+      "id": "3136",
+      "schematicId": "odessa",
+      "name": "Odessa Park & Ride",
+      "lat": 39.45441,
+      "lon": -75.678407,
+      "lines": ["8327"],
+      "platformIds": ["3136"],
+      "departureRouteIds": ["8305", "8327"]
+    },
+    {
+      "id": "philadelphia-pike-harvey",
+      "schematicId": "philadelphia-pike-harvey",
+      "name": "Philadelphia Pike & Harvey Rd",
+      "lat": 39.794352,
+      "lon": -75.467526,
+      "lines": ["8295"],
+      "platformIds": ["711", "760"],
+      "departureRouteIds": ["8295"]
+    },
+    {
+      "id": "prices-corner",
+      "schematicId": "prices-corner",
+      "name": "Prices Corner",
+      "lat": 39.736132,
+      "lon": -75.621803,
+      "lines": ["8290"],
+      "platformIds": ["105", "1127", "1232", "88"],
+      "departureRouteIds": ["8288", "8290", "8292", "8298"]
+    },
+    {
+      "id": "rodney-square",
+      "schematicId": "rodney-square",
+      "name": "Rodney Square",
+      "lat": 39.744006,
+      "lon": -75.546469,
+      "lines": ["8287", "8290", "8295", "8327"],
+      "platformIds": ["102", "3", "3851", "4", "57", "903"],
+      "departureRouteIds": [
+        "8287",
+        "8288",
+        "8290",
+        "8292",
+        "8293",
+        "8294",
+        "8295",
+        "8296",
+        "8297",
+        "8298",
+        "8299",
+        "8300",
+        "8302",
+        "8303",
+        "8304",
+        "8306",
+        "8327"
+      ]
+    },
+    {
+      "id": "474",
+      "schematicId": "smyrna",
+      "name": "Smyrna Rest Area Park & Ride",
+      "lat": 39.323605,
+      "lon": -75.618173,
+      "lines": ["8327"],
+      "platformIds": ["474"],
+      "departureRouteIds": ["8327", "8328"]
+    },
+    {
+      "id": "union-8th",
+      "schematicId": "union-8th",
+      "name": "Union St & 8th St",
+      "lat": 39.753682,
+      "lon": -75.570116,
+      "lines": ["8290"],
+      "platformIds": ["1097", "1098", "1099", "1257", "1258", "1259", "1260"],
+      "departureRouteIds": ["8290"]
+    },
+    {
+      "id": "us-9-de-5",
+      "schematicId": "us-9-de-5",
+      "name": "US 9 & DE 5",
+      "lat": 38.724691,
+      "lon": -75.286215,
+      "lines": ["8321"],
+      "platformIds": ["434", "439"],
+      "departureRouteIds": ["8321", "8329"]
+    },
+    {
+      "id": "wilmington-transit-center",
+      "schematicId": "wilmington-transit-center",
+      "name": "Wilmington Transit Center",
+      "lat": 39.737157,
+      "lon": -75.549397,
+      "lines": ["8287", "8289", "8290", "8295", "8302", "8327"],
+      "platformIds": ["4050", "4051"],
+      "departureRouteIds": [
+        "8287",
+        "8289",
+        "8290",
+        "8293",
+        "8294",
+        "8295",
+        "8296",
+        "8298",
+        "8299",
+        "8301",
+        "8302",
+        "8303",
+        "8304",
+        "8327"
+      ]
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import dartFirstStateManifestRaw from "./us/de/dart-first-state/manifest.json";
+import dartFirstStateSchematicRaw from "./us/de/dart-first-state/schematic.json";
 import mckinneyAvenueStreetcarManifestRaw from "./us/tx/mckinney-avenue-streetcar/manifest.json";
 import riversideTransitManifestRaw from "./us/ca/riverside-transit/manifest.json";
 import riversideTransitSchematicRaw from "./us/ca/riverside-transit/schematic.json";
@@ -1721,4 +1723,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(linkTransitBurlingtonManifestRaw, linkTransitBurlingtonSchematicRaw),
   lazyDefinition(interurbanTrolleyManifestRaw, interurbanTrolleySchematicRaw),
   lazyDefinition(riversideTransitManifestRaw, riversideTransitSchematicRaw),
+  lazyDefinition(dartFirstStateManifestRaw, dartFirstStateSchematicRaw),
 ];
