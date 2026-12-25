@@ -4315,27 +4315,6 @@
     ]
   },
   {
-    "id": "ride-on-wmata-bus-burtonsvilleparkride",
-    "endpoints": [
-      {
-        "agencyId": "ride-on",
-        "stationName": "Burtonsville Park & Ride",
-        "stationId": "burtonsville"
-      },
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Burtonsville Ctr+National Dr",
-        "feedStopIds": [
-          "2000961",
-          "2001436",
-          "2005530",
-          "2005531",
-          "2005534"
-        ]
-      }
-    ]
-  },
-  {
     "id": "ride-on-wmata-bus-fourcorners",
     "endpoints": [
       {

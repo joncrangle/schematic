@@ -98,6 +98,30 @@
   "alertInterpretation": {
     "statedClosures": [
       {
+        "date": "2026-12-28",
+        "text": "Route 11 will NOT run on these Glen Lake School holidays; Oct 16, Nov 2, Nov 26-27, Dec 21-Jan 1, Jan 18, Feb 15, March 26-April 2, & May 31.",
+        "url": "https://www.bata.net/villageloops",
+        "routeIds": ["11"]
+      },
+      {
+        "date": "2026-12-29",
+        "text": "Route 11 will NOT run on these Glen Lake School holidays; Oct 16, Nov 2, Nov 26-27, Dec 21-Jan 1, Jan 18, Feb 15, March 26-April 2, & May 31.",
+        "url": "https://www.bata.net/villageloops",
+        "routeIds": ["11"]
+      },
+      {
+        "date": "2026-12-30",
+        "text": "Route 11 will NOT run on these Glen Lake School holidays; Oct 16, Nov 2, Nov 26-27, Dec 21-Jan 1, Jan 18, Feb 15, March 26-April 2, & May 31.",
+        "url": "https://www.bata.net/villageloops",
+        "routeIds": ["11"]
+      },
+      {
+        "date": "2026-12-31",
+        "text": "Route 11 will NOT run on these Glen Lake School holidays; Oct 16, Nov 2, Nov 26-27, Dec 21-Jan 1, Jan 18, Feb 15, March 26-April 2, & May 31.",
+        "url": "https://www.bata.net/villageloops",
+        "routeIds": ["11"]
+      },
+      {
         "date": "2027-01-01",
         "text": "On New Year’s Day BATA will be closed with only limited Link service from 8 a.m. – 6 p.m.",
         "url": "https://www.bata.net/"

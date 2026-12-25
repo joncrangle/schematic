@@ -885,7 +885,7 @@ function compileDayList() {
   // A day may give its own holiday before or after its date, and share the month before it.
   const day = (group: (name: string, words: string) => string) =>
     String.raw`(?:${group("before", holiday)}(?:,? | ?\())?(?:${group("weekday", WEEKDAY)},? )?(?:${group("month", MONTH)} ${group("date", String.raw`\d{1,2}`)}(?:st|nd|rd|th)?(?:,? ${group("year", String.raw`\d{4}`)})?|${group("numeric", String.raw`\d{1,2}/\d{1,2}(?:/(?:\d{4}|\d{2}))?`)}|${group("short", String.raw`\d{1,2}`)}(?:st|nd|rd|th)?(?:, ${group("shortYear", String.raw`\d{4}`)})?)(?![\d/])\)?(?: ?\(${group("inBrackets", holiday)}\)|, ${group("after", holiday)})?`;
-  const range = String.raw`(?: ?[-\u2013\u2014] ?|,? (?:through|thru) )`;
+  const range = String.raw`(?: ?[-\u2013\u2014] ?|,? (?:through|thru|to|until|till) )`;
   const joins = String.raw`(?:${range}|,? (?:and|&) (?:on )?|, )`;
   const plainDay = day((_, words) => words);
   const dayList = String.raw`${plainDay}(?:${joins}${plainDay}){0,7}`;
@@ -895,6 +895,12 @@ function compileDayList() {
     heading: new GatedPattern(
       /: (?:there|no) /iu,
       String.raw`^(?!\d{1,2}/)(?<days>${dayList}): (?<loss>${noService})(?=[.!]?$)`,
+      "iu",
+    ),
+    /** A range before its loss, as in "From December 25 to December 27, we will be closed". */
+    leading: new GatedPattern(
+      /^from .*, /iu,
+      String.raw`^from (?<days>${plainDay}${range}${plainDay}),? (?<loss>(?:there|no|we|our|the|all) [^.;:()\d]+)(?=[.!]?$)`,
       "iu",
     ),
     list: new GatedPattern(
@@ -919,9 +925,12 @@ const MAX_CLOSED_RANGE = 16;
  * don't show which is the month, leave the sentence as it is.
  */
 export function splitClosedDays(sentence: string, now: number): readonly string[] {
-  const { heading, list, day, isRange, everyRoute } = (compiledDayList ??= compileDayList());
+  const { heading, leading, list, day, isRange, everyRoute } = (compiledDayList ??=
+    compileDayList());
   const { loss, services, days, weekly, from } =
-    list.exec(sentence.replace(heading, "$<loss> on $<days>"))?.groups ?? {};
+    list.exec(
+      sentence.replace(heading, "$<loss> on $<days>").replace(leading, "$<loss> from $<days>"),
+    )?.groups ?? {};
   // A bracket that names only a side service may be all that closes.
   if (!loss || !days || (services && !everyRoute.test(services))) return [sentence];
   const listed = [...days.matchAll(day)].map(({ groups }) => groups as Groups);
@@ -1466,7 +1475,8 @@ function compileSuspension() {
   const date = String.raw`(?:${WEEKDAY},? )?${MONTH} \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})?`;
   const day = String.raw`${HOLIDAY}(?: \(${date}\)|,? ${date})`;
   const item = String.raw`(?:${day}|${date}|${HOLIDAY})`;
-  const days = String.raw`${item}(?:(?:,? (?:and|&) |, )(?:on )?${item}){0,5}`;
+  const range = String.raw`${date}(?: ?[-\u2013\u2014] ?|,? (?:through|thru|to|until|till) )(?:${date}|\d{1,2}(?:st|nd|rd|th)?(?:, \d{4})?)`;
+  const days = String.raw`(?:(?:from )?${range}|${item}(?:(?:,? (?:and|&) |, )(?:on )?${item}){0,5})`;
   const numeric = String.raw`\d{1,2}/\d{1,2}(?:/(?:\d{4}|\d{2}))?`;
   const holidays = String.raw`(?:the )?(?:${HOLIDAY}|new year|holidays?)(?:,? (?:and|&) (?:${HOLIDAY}|new year))?(?: holidays?)?`;
   const observance = String.raw`in (?:observance|recognition|celebration|honou?r) of ${holidays}`;
@@ -1526,7 +1536,7 @@ function compileSuspension() {
     /** Its day put first, as in "On November 26, service will be suspended". */
     leadingDay: new GatedPattern(
       /\b(?:suspend|provided|offered|available|operated)/iu,
-      String.raw`^on (?<day>${item}(?:,? (?:and|&) (?:on )?${item})?), (?<loss>.+)$`,
+      String.raw`^(?:on (?<day>${item}(?:,? (?:and|&) (?:on )?${item})?)|from (?<span>${range})), (?<loss>.+)$`,
       "iu",
     ),
     passiveSuspension: new GatedPattern(
@@ -1597,7 +1607,7 @@ export function datedSuspension(sentence: string) {
   const { activeSuspension, passiveSuspension, unprovided, leadingDay, suspendedDay } =
     suspensionWording();
   const said = bareOf(sentence);
-  const { day, loss } = leadingDay.exec(said)?.groups ?? {};
+  const { span, day = span, loss } = leadingDay.exec(said)?.groups ?? {};
   const bare = day ? `${loss} on ${day}` : said;
   const read = activeSuspension.exec(bare) ?? passiveSuspension.exec(bare) ?? unprovided.exec(bare);
   const { subject, lost, what = lost, days } = read?.groups ?? {};
@@ -1610,7 +1620,7 @@ export function datedSuspension(sentence: string) {
     ? {
         subject,
         isUnprovided: !/\bsuspend/iu.test(said),
-        sentences: [`No ${isBuses ? "bus " : ""}service on ${days}.`],
+        sentences: [`No ${isBuses ? "bus " : ""}service on ${days.replace(/^from /iu, "")}.`],
       }
     : undefined;
 }

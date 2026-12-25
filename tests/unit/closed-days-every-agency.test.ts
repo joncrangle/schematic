@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { allProviders } from "~/agencies/registry";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
 
-/** Each notice closes the network on December 25 alone. "@" is the agency's own name. */
+/** Of `DAYS`, each notice closes the network on December 25 alone. "@" is the agency's own name. */
 const NOTICES = [
   "No service on December 25, 2026.",
   "No service on December 25, 2026. Our offices will be closed.",
@@ -13,6 +13,7 @@ const NOTICES = [
   "Closed 12/25/2026.",
   "Service ends at 5 p.m. on December 24, 2026. No service on December 25, 2026.",
   "Routes 119 and 181 will not operate on December 24, 2026. No service on December 25, 2026.",
+  "No service from December 25 to December 27.",
 ];
 /** Closed on other days too, but on none of `DAYS` besides December 25. */
 const FRENCH_NOTICES = [

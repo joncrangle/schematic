@@ -111,6 +111,14 @@
   },
   "popularSurfaceRoutes": ["R1", "R2", "R3", "R4", "R5", "R6", "099"],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "New Years Day: Friday, Jan. 1 No Service",
+        "url": "https://www.translink.ca/alerts",
+        "routeIds": ["WCE"]
+      }
+    ],
     "lineIds": ["30053", "30052", "13686", "WCE", "6771"],
     "routeLineMap": {
       "10232": "256",
