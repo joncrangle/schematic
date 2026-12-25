@@ -1,6 +1,8 @@
 import { createFeedPollingFetch } from "~/infrastructure/realtime/feedPolling";
+import type { DeclaredSocketFeed } from "~/infrastructure/realtime/socketFeedFetch";
 import {
   parseAgencyManifestConfig,
+  type RealtimeFeedConfig,
   normalizeStationServices,
   SchematicSchema,
   type AgencyProvider,
@@ -82,6 +84,37 @@ function withRouteIds(
     : manifest;
 }
 
+/** The declared sockets, each with every kind its URL carries. */
+function declaredSocketFeeds(
+  agencyId: string,
+  feeds: readonly RealtimeFeedConfig[],
+): readonly DeclaredSocketFeed[] {
+  const gtfsRt = feeds.filter(
+    (feed) => feed.kind === "trip_updates" || feed.kind === "vehicle_positions",
+  );
+  const byUrl = new Map<string, DeclaredSocketFeed>();
+  for (const { url, socket } of gtfsRt) {
+    if (!socket || byUrl.has(url)) continue;
+    const sharing = gtfsRt.filter((feed) => feed.url === url);
+    const isShareable = sharing.every(
+      (feed) =>
+        feed.format === "protobuf" &&
+        !feed.auth &&
+        !feed.accept &&
+        !feed.devProxyPrefix &&
+        feed.pollIntervalSeconds !== undefined &&
+        feed.pollIntervalSeconds === sharing[0]!.pollIntervalSeconds &&
+        JSON.stringify(feed.socket) === JSON.stringify(socket),
+    );
+    if (!isShareable)
+      throw new Error(
+        `Agency "${agencyId}": feeds on one socket need the same socket and pollIntervalSeconds, protobuf, and no auth, accept or devProxyPrefix`,
+      );
+    byUrl.set(url, { url, socket, kinds: sharing.map((feed) => feed.kind) });
+  }
+  return [...byUrl.values()];
+}
+
 /**
  * Instantiates an agency from its declarative files.
  *
@@ -134,13 +167,19 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
         : source,
     ),
   ];
+  const socketFeeds = declaredSocketFeeds(manifest.id, realtimeFeeds);
+  const socketFetch = (fetch: typeof globalThis.fetch): typeof globalThis.fetch =>
+    (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const { createSocketFeedFetch } = await import("~/infrastructure/realtime/socketFeedFetch");
+      return createSocketFeedFetch(socketFeeds, fetch)(input, init);
+    }) as typeof globalThis.fetch;
   const pollingFetch = (
     ctx: { readonly now?: () => number; readonly devProxyOrigin?: string },
     fetch: typeof globalThis.fetch,
     edgeCache?: Cache | null,
   ) =>
     createFeedPollingFetch(pollingFeeds, {
-      fetch,
+      fetch: socketFeeds.length > 0 ? socketFetch(fetch) : fetch,
       now: ctx.now,
       devProxyOrigin: ctx.devProxyOrigin,
       edgeCache,
@@ -227,6 +266,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
     manifest,
     staticTopology,
     realtime: { feeds: realtimeFeeds },
+    ...(socketFeeds.length > 0 ? { feedFetch: (fetch, ctx) => pollingFetch(ctx, fetch) } : {}),
     alerts,
     schematic,
     snapshot: {

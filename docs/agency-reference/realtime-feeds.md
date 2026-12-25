@@ -57,6 +57,32 @@ GETs over a TCP socket on Workers. HTTPS on an IP address and IPv6 literals are
 not covered and will fail there. A feed that works self-hosted or in local dev
 has not proved this path; check it on a deployed Worker.
 
+## Socket feeds
+
+Some publishers, such as Ride Guide, push GTFS-RT frames over a WebSocket and
+serve no file. Give the `trip_updates` and `vehicle_positions` feeds the same
+`https://` address, `pollIntervalSeconds` and `socket`:
+
+```json
+"socket": {
+  "subscribe": { "organisationId": 1, "feedTypes": ["TRIP_UPDATES", "VEHICLE_POSITIONS"] },
+  "timetableCopySuffix": "_timetable"
+}
+```
+
+`subscribe` is sent as JSON once the socket opens. Each poll opens one
+connection for both feeds, takes the first frame of each kind and closes it.
+The read fails if a kind hasn't arrived within 4 seconds, so raise
+`requestTimeoutMs` on the `trip_updates` feed above that. A failed read shows
+live times as unavailable. A publisher may send nothing at all for a kind it
+doesn't know, so silence never means an empty network. A frame without entities
+counts only when the other kind has arrived with some.
+
+`timetableCopySuffix` drops trips and vehicles whose vehicle ID ends with it.
+Some publishers fill gaps with copies of the timetable, which must not show as
+live. Every connection names the client `Schematic/1.0`, because Bun and Workers
+name none and Ride Guide answers that with HTTP 403.
+
 ## PascalCase GTFS-RT JSON
 
 Declare `format: "json"` with `jsonKeys: "pascal-case"` for a GTFS-RT feed

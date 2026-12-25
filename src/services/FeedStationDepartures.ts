@@ -109,7 +109,7 @@ export function fetchFeedStationDepartures(
             },
           ],
           feeds: provider.realtime?.feeds ?? [],
-          fetch: dependencies.fetch,
+          fetch: provider.feedFetch?.(dependencies.fetch, dependencies) ?? dependencies.fetch,
           now: dependencies.now,
           getSecret: dependencies.getSecret,
           devProxyOrigin: dependencies.devProxyOrigin,

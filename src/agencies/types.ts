@@ -1248,6 +1248,23 @@ const StopIdOverridesSchema = Schema.Record(NonBlankStringSchema, NonBlankString
   }),
 );
 
+/** A publisher that pushes GTFS-RT frames over a WebSocket instead of serving a file. */
+export const SocketFeedSchema = Schema.Struct({
+  /** Sent as JSON once the socket opens. */
+  subscribe: Schema.Record(
+    NonBlankStringSchema,
+    Schema.Union([Schema.String, Schema.Finite, Schema.Boolean, Schema.Array(Schema.String)]),
+  ),
+  /** Ends the vehicle ID of each entry that only copies the timetable. Those are left out. */
+  timetableCopySuffix: Schema.optional(NonBlankStringSchema),
+});
+export type SocketFeed = Schema.Schema.Type<typeof SocketFeedSchema>;
+
+const socketFeedField = {
+  /** Read `url` as a WebSocket. Every feed on that URL shares one connection. */
+  socket: Schema.optional(SocketFeedSchema),
+};
+
 const gtfsRtFeedFields = {
   /** JSON published with PascalCase keys or as eTransit rider documents; declare with `format: "json"`. */
   jsonKeys: Schema.optional(FeedJsonKeysSchema),
@@ -2092,11 +2109,13 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...gtfsRtFeedFields,
+    ...socketFeedField,
     kind: Schema.Literal("vehicle_positions"),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...gtfsRtFeedFields,
+    ...socketFeedField,
     kind: Schema.Literal("trip_updates"),
     /** For a feed too large to arrive within the default 2 seconds. Riders wait this long. Opt-in. */
     ...requestTimeoutField,
@@ -3974,6 +3993,11 @@ export interface AgencyProvider {
   readonly realtime?: {
     readonly feeds: readonly RealtimeFeedConfig[];
   };
+  /** Reads `realtime.feeds` that a plain GET can't, such as sockets. Undefined = a GET will do. */
+  readonly feedFetch?: (
+    fetch: typeof globalThis.fetch,
+    ctx: { readonly now?: () => number; readonly devProxyOrigin?: string },
+  ) => typeof globalThis.fetch;
   readonly alerts?: readonly AlertSource[];
   /**
    * Alert-centric snapshot port: Core fetches and interprets
