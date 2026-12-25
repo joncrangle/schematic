@@ -1133,6 +1133,8 @@ import franklinTransitManifestRaw from "./us/tn/franklin-transit/manifest.json";
 import franklinTransitSchematicRaw from "./us/tn/franklin-transit/schematic.json";
 import ocalaSuntranManifestRaw from "./us/fl/ocala-suntran/manifest.json";
 import ocalaSuntranSchematicRaw from "./us/fl/ocala-suntran/schematic.json";
+import westOrangeJitneyManifestRaw from "./us/nj/west-orange-jitney/manifest.json";
+import westOrangeJitneySchematicRaw from "./us/nj/west-orange-jitney/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1733,4 +1735,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(dartFirstStateManifestRaw, dartFirstStateSchematicRaw),
   lazyDefinition(franklinTransitManifestRaw, franklinTransitSchematicRaw),
   lazyDefinition(ocalaSuntranManifestRaw, ocalaSuntranSchematicRaw),
+  lazyDefinition(westOrangeJitneyManifestRaw, westOrangeJitneySchematicRaw),
 ];

@@ -6260,6 +6260,17 @@
       },
       "tripBuckets": 1
     },
+    "west-orange-jitney": {
+      "sourceHash": "a2e8b449b711c843ae32c252aee9ff6318af2713ecd07486eddeffcf5a6e1c5c",
+      "generation": "75abaf19deac9c5dcaa4eeaa3bbe825be86f62a178408cd647d54b06c307ac0d",
+      "trips": {
+        "0": {
+          "hash": "a9fb2b12a5bf82b614ad92763c1c109b0cefe2f272250ecb4835c2b67b74f959",
+          "bytes": 1020
+        }
+      },
+      "tripBuckets": 1
+    },
     "westmoreland-transit": {
       "sourceHash": "8fc505244ea23b9aef337b989c7aa9147f7ea988eae0b07da415b8f04c3f35d2",
       "generation": "64b0f4e64d3568572f36b62df292fc66fe5c59f6e7b053f7b24a53b9533ca5e3",
