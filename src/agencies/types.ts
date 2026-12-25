@@ -415,6 +415,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("simplify-transit-alerts"),
   Schema.Literal("gtfs-alert-list"),
   Schema.Literal("flagged-service-alerts"),
+  Schema.Literal("etransit-service-alerts"),
   Schema.Literal("eum-search-advisories"),
   Schema.Literal("rendered-advisory-board"),
   Schema.Literal("attribute-advisories"),
@@ -460,6 +461,8 @@ export type WebAlertParser = Schema.Schema.Type<typeof WebAlertParserSchema>;
 const AlertWireFormatSchema = Schema.Union([Schema.Literal("protobuf"), Schema.Literal("json")]);
 
 const JsonKeysSchema = Schema.Literal("pascal-case");
+/** Trip and vehicle feeds also read eTransit rider JSON, which is not GTFS-RT JSON at all. */
+const FeedJsonKeysSchema = Schema.Union([JsonKeysSchema, Schema.Literal("etransit")]);
 
 /** Timestamp semantics for non-standard JSON alert feeds. */
 export const JsonAlertTimestampModeSchema = Schema.Union([
@@ -860,6 +863,10 @@ export const AlertSourceSchema = Schema.Union([
     systemRouteIds: Schema.optional(NonEmptyStringArraySchema),
     /** InfoWeb stops whose boards together list every line, for a planner with no notice list. */
     boardStopIds: Schema.optional(NonEmptyStringArraySchema),
+    /** Vendor route setting id to static route id, or null for a route outside the feed. */
+    routeIds: Schema.optional(
+      Schema.Record(NonBlankStringSchema, Schema.NullOr(NonBlankStringSchema)),
+    ),
     /** Station aliases read from notice headlines, keyed by feed stop ID. */
     stopNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
     sessionTokenArgument: Schema.optional(
@@ -1242,8 +1249,8 @@ const StopIdOverridesSchema = Schema.Record(NonBlankStringSchema, NonBlankString
 );
 
 const gtfsRtFeedFields = {
-  /** JSON published with PascalCase keys; declare with `format: "json"`. */
-  jsonKeys: Schema.optional(JsonKeysSchema),
+  /** JSON published with PascalCase keys or as eTransit rider documents; declare with `format: "json"`. */
+  jsonKeys: Schema.optional(FeedJsonKeysSchema),
   completeTripUpdates: Schema.optional(Schema.Literal(true)),
   /** A published `stop_sequence` of 0 is the trip's first call, not a missing value. */
   stopSequenceZero: Schema.optional(Schema.Literal("published")),
