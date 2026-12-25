@@ -1,0 +1,707 @@
+{
+  "viewBoxWidth": 1566,
+  "viewBoxHeight": 802,
+  "lines": [
+    {
+      "id": "01",
+      "name": "Route 01 Garth Road",
+      "color": "#2070B1",
+      "points": [
+        {
+          "x": 1010,
+          "y": 400
+        },
+        {
+          "x": 890,
+          "y": 280
+        },
+        {
+          "x": 1010,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "name": "Route 02 Central",
+      "color": "#E68A00",
+      "points": [
+        {
+          "x": 1010,
+          "y": 400
+        },
+        {
+          "x": 1130,
+          "y": 400
+        },
+        {
+          "x": 1130,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "name": "Route 03 N Alexander",
+      "color": "#C624C6",
+      "points": [
+        {
+          "x": 1010,
+          "y": 400
+        },
+        {
+          "x": 1050,
+          "y": 360
+        },
+        {
+          "x": 1250,
+          "y": 360
+        },
+        {
+          "x": 1290,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Route 13 Baytown Connection",
+      "color": "#752176",
+      "points": [
+        {
+          "x": 570,
+          "y": 400
+        },
+        {
+          "x": 810,
+          "y": 160
+        },
+        {
+          "x": 1010,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "name": "Route 05 La Porte",
+      "color": "#CC2A14",
+      "points": [
+        {
+          "x": 1010,
+          "y": 680
+        },
+        {
+          "x": 850,
+          "y": 680
+        },
+        {
+          "x": 730,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "name": "Route 07 Gulfgate",
+      "color": "#5C3D99",
+      "points": [
+        {
+          "x": 1010,
+          "y": 400
+        },
+        {
+          "x": 1010,
+          "y": 680
+        },
+        {
+          "x": 930,
+          "y": 600
+        },
+        {
+          "x": 610,
+          "y": 600
+        },
+        {
+          "x": 570,
+          "y": 560
+        },
+        {
+          "x": 410,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "1112",
+      "name": "Route 1112",
+      "color": "#00AEC2",
+      "points": [
+        {
+          "x": 410,
+          "y": 240
+        },
+        {
+          "x": 450,
+          "y": 240
+        },
+        {
+          "x": 530,
+          "y": 320
+        },
+        {
+          "x": 690,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Route 14 Sheldon West",
+      "color": "#EEA76F",
+      "points": [
+        {
+          "x": 410,
+          "y": 240
+        },
+        {
+          "x": 410,
+          "y": 80
+        },
+        {
+          "x": 250,
+          "y": 80
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "garth-park",
+      "name": "Garth & Park",
+      "x": 1010,
+      "y": 400,
+      "lines": ["01", "02", "03", "07"],
+      "label": {
+        "x": 972,
+        "y": 405,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "baker-village",
+      "name": "Village Apts",
+      "x": 890,
+      "y": 280,
+      "lines": ["01"],
+      "label": {
+        "x": 916,
+        "y": 285,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "garth-independence",
+      "name": "Garth & Independence",
+      "x": 1010,
+      "y": 160,
+      "lines": ["01", "13"],
+      "label": {
+        "x": 1040,
+        "y": 165,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "thompson-i10",
+      "name": "Thompson at I-10",
+      "x": 810,
+      "y": 160,
+      "lines": ["13"],
+      "label": {
+        "x": 784,
+        "y": 165,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "freeport-walmart",
+      "name": "Freeport Walmart",
+      "x": 570,
+      "y": 400,
+      "lines": ["13"],
+      "label": {
+        "x": 596,
+        "y": 405,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-marion",
+      "name": "Main & Marion",
+      "x": 1130,
+      "y": 400,
+      "lines": ["02"],
+      "label": {
+        "x": 1156,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bowie-mckinney",
+      "name": "James Bowie & McKinney",
+      "x": 1290,
+      "y": 400,
+      "lines": ["03"],
+      "label": {
+        "x": 1316,
+        "y": 405,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lee-high",
+      "name": "Lee High School",
+      "x": 1130,
+      "y": 520,
+      "lines": ["02"],
+      "label": {
+        "x": 1156,
+        "y": 525,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "la-porte-civic",
+      "name": "La Porte Civic Center",
+      "x": 1010,
+      "y": 680,
+      "lines": ["05", "07"],
+      "label": {
+        "x": 1040,
+        "y": 685,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "broadway-fairmont",
+      "name": "Broadway & Fairmont",
+      "x": 850,
+      "y": 680,
+      "lines": ["05"],
+      "label": {
+        "x": 850,
+        "y": 650,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "spencer-underwood",
+      "name": "Spencer & Underwood",
+      "x": 730,
+      "y": 680,
+      "lines": ["05"],
+      "label": {
+        "x": 704,
+        "y": 685,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "strawberry-clinic",
+      "name": "Strawberry Clinic",
+      "x": 570,
+      "y": 560,
+      "lines": ["07"],
+      "label": {
+        "x": 596,
+        "y": 565,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gulfgate",
+      "name": "Gulfgate Center",
+      "x": 410,
+      "y": 560,
+      "lines": ["07"],
+      "label": {
+        "x": 384,
+        "y": 565,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jim-fonteno",
+      "name": "Jim Fonteno Annex",
+      "x": 410,
+      "y": 240,
+      "lines": ["1112", "14"],
+      "label": {
+        "x": 380,
+        "y": 245,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "woodforest-redstone",
+      "name": "Woodforest & Redstone",
+      "x": 530,
+      "y": 320,
+      "lines": ["1112"],
+      "label": {
+        "x": 504,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sheldon-foodtown",
+      "name": "Foodtown Sheldon",
+      "x": 690,
+      "y": 320,
+      "lines": ["1112"],
+      "label": {
+        "x": 716,
+        "y": 325,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tidwell-deep-valley",
+      "name": "Tidwell & Deep Valley",
+      "x": 410,
+      "y": 80,
+      "lines": ["14"],
+      "label": {
+        "x": 436,
+        "y": 85,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mesa-transit-center",
+      "name": "Mesa Transit Center",
+      "x": 250,
+      "y": 80,
+      "lines": ["14"],
+      "label": {
+        "x": 224,
+        "y": 85,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "01": ["garth-park", "baker-village", "garth-independence"],
+    "02": ["garth-park", "main-marion", "lee-high"],
+    "03": ["garth-park", "bowie-mckinney"],
+    "13": ["freeport-walmart", "thompson-i10", "garth-independence"],
+    "05": ["la-porte-civic", "broadway-fairmont", "spencer-underwood"],
+    "07": ["garth-park", "la-porte-civic", "strawberry-clinic", "gulfgate"],
+    "1112": ["jim-fonteno", "woodforest-redstone", "sheldon-foodtown"],
+    "14": ["jim-fonteno", "tidwell-deep-valley", "mesa-transit-center"]
+  },
+  "stationAliases": {
+    "id:140097": "garth-park",
+    "id:140370": "garth-park",
+    "id:140304": "baker-village",
+    "id:140493": "garth-independence",
+    "id:140507": "thompson-i10",
+    "id:140496": "thompson-i10",
+    "id:140383": "freeport-walmart",
+    "id:140153": "main-marion",
+    "id:140203": "bowie-mckinney",
+    "id:140169": "lee-high",
+    "id:140319": "la-porte-civic",
+    "id:140339": "broadway-fairmont",
+    "id:140358": "spencer-underwood",
+    "id:140374": "strawberry-clinic",
+    "id:140376": "gulfgate",
+    "id:140400": "jim-fonteno",
+    "id:140469": "woodforest-redstone",
+    "id:140428": "sheldon-foodtown",
+    "id:140556": "tidwell-deep-valley",
+    "id:140512": "mesa-transit-center"
+  },
+  "badges": [
+    {
+      "line": "01",
+      "num": "01",
+      "x": 973,
+      "y": 317,
+      "color": "#2070B1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "02",
+      "num": "02",
+      "x": 1070,
+      "y": 432,
+      "color": "#E68A00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "03",
+      "num": "03",
+      "x": 1013,
+      "y": 351,
+      "color": "#C624C6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 667,
+      "y": 257,
+      "color": "#752176",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "05",
+      "num": "05",
+      "x": 930,
+      "y": 712,
+      "color": "#CC2A14",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "07",
+      "num": "07",
+      "x": 978,
+      "y": 540,
+      "color": "#5C3D99",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1112",
+      "num": "1112",
+      "x": 513,
+      "y": 257,
+      "color": "#00AEC2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 442,
+      "y": 160,
+      "color": "#EEA76F",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 38,
+      "maxX": 1526,
+      "minY": 36,
+      "maxY": 762
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -95.29671,
+    "refLonEast": -94.94071,
+    "refXWest": 236,
+    "refXEast": 1140,
+    "refLatNorth": 29.85202,
+    "refLatSouth": 29.65341,
+    "refYNorth": 64,
+    "refYSouth": 711
+  },
+  "stationIndex": [
+    {
+      "id": "140339",
+      "schematicId": "broadway-fairmont",
+      "name": "Broadway & Fairmont",
+      "lat": 29.6534094,
+      "lon": -95.0189334,
+      "lines": ["05"],
+      "platformIds": ["140339"],
+      "departureRouteIds": ["5475"]
+    },
+    {
+      "id": "140428",
+      "schematicId": "sheldon-foodtown",
+      "name": "Foodtown Sheldon",
+      "lat": 29.779379533,
+      "lon": -95.124847773,
+      "lines": ["1112"],
+      "platformIds": ["140428"],
+      "departureRouteIds": ["9147"]
+    },
+    {
+      "id": "140383",
+      "schematicId": "freeport-walmart",
+      "name": "Freeport Walmart",
+      "lat": 29.768672405,
+      "lon": -95.176902274,
+      "lines": ["13"],
+      "platformIds": ["140383"],
+      "departureRouteIds": ["5479", "9147"]
+    },
+    {
+      "id": "140493",
+      "schematicId": "garth-independence",
+      "name": "Garth & Independence",
+      "lat": 29.797930907,
+      "lon": -94.979647424,
+      "lines": ["01", "13"],
+      "platformIds": ["140493"],
+      "departureRouteIds": ["5461", "5795"]
+    },
+    {
+      "id": "garth-park",
+      "schematicId": "garth-park",
+      "name": "Garth & Park",
+      "lat": 29.746566751,
+      "lon": -94.977899115,
+      "lines": ["01", "02", "03", "07"],
+      "platformIds": ["140097", "140370"],
+      "departureRouteIds": ["5461", "5462", "5463", "5476"]
+    },
+    {
+      "id": "140376",
+      "schematicId": "gulfgate",
+      "name": "Gulfgate Center",
+      "lat": 29.6994906,
+      "lon": -95.2967105,
+      "lines": ["07"],
+      "platformIds": ["140376"],
+      "departureRouteIds": ["5476"]
+    },
+    {
+      "id": "140203",
+      "schematicId": "bowie-mckinney",
+      "name": "James Bowie & McKinney",
+      "lat": 29.749452,
+      "lon": -94.9407077,
+      "lines": ["03"],
+      "platformIds": ["140203"],
+      "departureRouteIds": ["5463"]
+    },
+    {
+      "id": "140400",
+      "schematicId": "jim-fonteno",
+      "name": "Jim Fonteno Annex",
+      "lat": 29.805068,
+      "lon": -95.1934134,
+      "lines": ["1112", "14"],
+      "platformIds": ["140400"],
+      "departureRouteIds": ["5295", "9147"]
+    },
+    {
+      "id": "140319",
+      "schematicId": "la-porte-civic",
+      "name": "La Porte Civic Center",
+      "lat": 29.659271031,
+      "lon": -95.015553008,
+      "lines": ["05", "07"],
+      "platformIds": ["140319"],
+      "departureRouteIds": ["5475", "5476"]
+    },
+    {
+      "id": "140169",
+      "schematicId": "lee-high",
+      "name": "Lee High School",
+      "lat": 29.732296252,
+      "lon": -94.984396585,
+      "lines": ["02"],
+      "platformIds": ["140169"],
+      "departureRouteIds": ["5462"]
+    },
+    {
+      "id": "140153",
+      "schematicId": "main-marion",
+      "name": "Main & Marion",
+      "lat": 29.739976947,
+      "lon": -94.964278152,
+      "lines": ["02"],
+      "platformIds": ["140153"],
+      "departureRouteIds": ["5462", "5463"]
+    },
+    {
+      "id": "140512",
+      "schematicId": "mesa-transit-center",
+      "name": "Mesa Transit Center",
+      "lat": 29.8497413,
+      "lon": -95.2644731,
+      "lines": ["14"],
+      "platformIds": ["140512"],
+      "departureRouteIds": ["5295"]
+    },
+    {
+      "id": "140358",
+      "schematicId": "spencer-underwood",
+      "name": "Spencer & Underwood",
+      "lat": 29.6641841,
+      "lon": -95.0871517,
+      "lines": ["05"],
+      "platformIds": ["140358"],
+      "departureRouteIds": ["5475"]
+    },
+    {
+      "id": "140374",
+      "schematicId": "strawberry-clinic",
+      "name": "Strawberry Clinic",
+      "lat": 29.712841265,
+      "lon": -95.201172478,
+      "lines": ["07"],
+      "platformIds": ["140374"],
+      "departureRouteIds": ["5476"]
+    },
+    {
+      "id": "thompson-i10",
+      "schematicId": "thompson-i10",
+      "name": "Thompson at I-10",
+      "lat": 29.79817159,
+      "lon": -95.031445371,
+      "lines": ["13"],
+      "platformIds": ["140496", "140507"],
+      "departureRouteIds": ["5479"]
+    },
+    {
+      "id": "140556",
+      "schematicId": "tidwell-deep-valley",
+      "name": "Tidwell & Deep Valley",
+      "lat": 29.8520151,
+      "lon": -95.2042149,
+      "lines": ["14"],
+      "platformIds": ["140556"],
+      "departureRouteIds": ["5295"]
+    },
+    {
+      "id": "140304",
+      "schematicId": "baker-village",
+      "name": "Village Apts",
+      "lat": 29.7707105,
+      "lon": -95.0054113,
+      "lines": ["01"],
+      "platformIds": ["140304"],
+      "departureRouteIds": ["5461"]
+    },
+    {
+      "id": "140469",
+      "schematicId": "woodforest-redstone",
+      "name": "Woodforest & Redstone",
+      "lat": 29.7886265,
+      "lon": -95.1512277,
+      "lines": ["1112"],
+      "platformIds": ["140469"],
+      "departureRouteIds": ["9147"]
+    }
+  ]
+}

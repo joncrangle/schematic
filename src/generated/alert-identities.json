@@ -2043,6 +2043,17 @@
       },
       "tripBuckets": 1
     },
+    "harris-county-transit": {
+      "sourceHash": "5c271e8e010e4cf2ad9f80027eac08082be648f1cff6b1d06d3116d4c35743dd",
+      "generation": "aeb04485b93f74c8add1b53a48b44288b8021f462ee8f45ec2284cd8effe720e",
+      "trips": {
+        "0": {
+          "hash": "8b5068db3083dd6419fa6da5734416070d073ad1d531e716ed6f3a21e6e6190a",
+          "bytes": 2219
+        }
+      },
+      "tripBuckets": 1
+    },
     "harrisonburg-transit": {
       "sourceHash": "af06063145ac34025625e223c1b28d826bda46da4eeffd92df5011c6890890ac",
       "generation": "a312dd56d2881b50a5f37c96ed683c6654cb39b853fc8fee9cbf8946d157f8f7",

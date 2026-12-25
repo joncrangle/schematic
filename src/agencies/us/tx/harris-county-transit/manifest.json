@@ -1,0 +1,145 @@
+{
+  "id": "harris-county-transit",
+  "name": "Harris County Transit",
+  "shortName": "HCT",
+  "serviceArea": "East Harris County, Texas",
+  "brandColor": "#1F4E8C",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tx"
+  },
+  "bounds": [
+    {
+      "minLat": 29.61,
+      "maxLat": 29.93,
+      "minLon": -95.31,
+      "maxLon": -94.92
+    }
+  ],
+  "focus": {
+    "lat": 29.7466,
+    "lon": -94.9779
+  },
+  "cityPresets": [
+    {
+      "name": "Garth & Park, Baytown",
+      "lat": 29.7466,
+      "lon": -94.9779
+    },
+    {
+      "name": "La Porte Civic Center",
+      "lat": 29.6593,
+      "lon": -95.0156
+    }
+  ],
+  "popularSurfaceRoutes": ["5461", "5462", "5463", "5479", "5475", "5476", "9147", "5295"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Harris County Transit data via Passio Technologies",
+    "url": "https://transit.harriscountytx.gov/",
+    "license": "No data licence or reuse terms naming the feeds were found on transit.harriscountytx.gov. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "HCT GTFS",
+        "url": "https://passio3.com/harrisco/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "harris-county-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E8C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/harrisco/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "3497",
+        "timeZone": "America/Chicago",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/harrisco/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://transit.harriscountytx.gov/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": "[id^=\"dnn_ctr54592_View_ctr54800\"]"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["01", "02", "03", "05", "07", "13", "14", "1112"],
+    "routeLineMap": {
+      "5461": "01",
+      "5462": "02",
+      "5463": "03",
+      "5479": "13",
+      "5475": "05",
+      "5476": "07",
+      "9147": "1112",
+      "5295": "14"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "match": {
+          "textPatterns": [
+            "\\b(detour\\w*|delay\\w*|cancell?(ed|ation)\\w*|suspend\\w*|reduced|closed|closure|no service|not (be )?serv\\w+|unable to service|will not (run|operate)|snow|weather)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Harris County Holiday Hours: December 25th - Closed",
+        "url": "https://transit.harriscountytx.gov/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Harris County Holiday Hours: January 1st - Closed",
+        "url": "https://transit.harriscountytx.gov/"
+      }
+    ]
+  }
+}
