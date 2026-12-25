@@ -60,6 +60,7 @@ import {
   headedSuspension,
   headlinesClosedDay,
   namesOtherSchedule,
+  resumesAfter,
   withListedHolidays,
   datedSuspension,
   withDatedWeekdays,
@@ -1591,7 +1592,8 @@ function sentenceClosures(
         !(typeof reading === "object" && closesOffices(reading.core, agency)) &&
         !isAgencyHeading(sentence) &&
         !saysNothingOfService(sentence, agency) &&
-        !isSeparateService(sentence, agency),
+        !isSeparateService(sentence, agency) &&
+        !resumesAfter(sentence, [...closures.keys()], agency.jurisdiction?.country),
     );
   // Posted days close a notice. Anywhere else a range may be about what follows it.
   const last = body.filter(({ sentence }) => !/^\[[^\]]*\]\([^)]*\)$/u.test(sentence)).at(-1);
@@ -1909,7 +1911,10 @@ export function addedClosures(
   readonly isEveryDayRead: boolean;
   /** The closed days are certain, near and in the feed's period, and nothing else is lost. */
   readonly isOnlyLoss: boolean;
-  /** A closed day is worded as service suspended or not provided, or by its holiday alone. */
+  /**
+   * A closed day is worded as service suspended or not provided, or by its holiday alone, or the
+   * notice says that service is back after it without a date.
+   */
   readonly isNamedLoss: boolean;
 } {
   const unread = { added: [], isEveryDayRead: false, isOnlyLoss: false, isNamedLoss: false };
@@ -1926,9 +1931,9 @@ export function addedClosures(
   );
   // A standing list of the year's holidays is dated as a list, and keeps only its near days.
   const unlisted = withoutStandingLists(text, agency, now);
-  const isNamedLoss =
-    losesStatedDay(text, agency) ||
-    withListedHolidays(unlisted, publication, agency.jurisdiction?.country) !== unlisted;
+  const country = agency.jurisdiction?.country;
+  const isNamedDay =
+    losesStatedDay(text, agency) || withListedHolidays(unlisted, publication, country) !== unlisted;
   const hasRoutes = namesRoutes(alert);
   const table =
     readable === undefined
@@ -1956,6 +1961,11 @@ export function addedClosures(
     : readable === undefined
       ? { closures: new Map<number, string>(), isDoubted: true, isOnlyLoss: false }
       : sentenceClosures(alert, text, publication, agency, now, isUndeclared);
+  const isNamedLoss =
+    isNamedDay ||
+    sentencesOf(text).some((sentence) =>
+      resumesAfter(sentence, [...stated.closures.keys()], country),
+    );
   const heading = withoutOwnName(titledDays(alert.title).heading, agency);
   const labelled =
     readable === undefined ||
