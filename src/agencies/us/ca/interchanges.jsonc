@@ -4338,6 +4338,95 @@
     ]
   },
   {
+    "id": "downey-link-la-metro-rail-long-beach-transit-lakewoodblvd",
+    "endpoints": [
+      {
+        "agencyId": "downey-link",
+        "stationName": "Foster & Lakewood (C Line)",
+        "stationId": "foster-lakewood"
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Lakewood Blvd",
+        "stationId": "lakewood-blvd"
+      },
+      {
+        "agencyId": "long-beach-transit",
+        "stationName": "Lakewood Blvd Station - East",
+        "feedStopIds": [
+          "2299"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "downey-link": {
+        "dx": 0,
+        "dy": -36
+      },
+      "la-metro-rail": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "downey-link-long-beach-transit-gardendaledowney",
+    "endpoints": [
+      {
+        "agencyId": "downey-link",
+        "stationName": "Gardendale & Downey",
+        "stationId": "gardendale-downey"
+      },
+      {
+        "agencyId": "long-beach-transit",
+        "stationName": "Gardendale & Downey SE",
+        "feedStopIds": [
+          "2213",
+          "2215",
+          "2217",
+          "2222",
+          "2224"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "downey-link-long-beach-transit-imperialbrookshire",
+    "endpoints": [
+      {
+        "agencyId": "downey-link",
+        "stationName": "Imperial & Brookshire",
+        "stationId": "imperial-brookshire"
+      },
+      {
+        "agencyId": "long-beach-transit",
+        "stationName": "Imperial & Brookshire NW",
+        "feedStopIds": [
+          "2218",
+          "2220"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "downey-link-long-beach-transit-imperiallakewood",
+    "endpoints": [
+      {
+        "agencyId": "downey-link",
+        "stationName": "Imperial & Lakewood",
+        "stationId": "imperial-lakewood"
+      },
+      {
+        "agencyId": "long-beach-transit",
+        "stationName": "Imperial & Lakewood NW",
+        "feedStopIds": [
+          "2214",
+          "2216"
+        ]
+      }
+    ]
+  },
+  {
     "id": "eastern-sierra-transit-flixbus-us-kern-transit-mojave",
     "endpoints": [
       {
@@ -9458,23 +9547,6 @@
         "dy": 0
       }
     }
-  },
-  {
-    "id": "la-metro-rail-long-beach-transit-lakewoodblvd",
-    "endpoints": [
-      {
-        "agencyId": "la-metro-rail",
-        "stationName": "Lakewood Blvd",
-        "stationId": "lakewood-blvd"
-      },
-      {
-        "agencyId": "long-beach-transit",
-        "stationName": "Lakewood Blvd Station - East",
-        "feedStopIds": [
-          "2299"
-        ]
-      }
-    ]
   },
   {
     "id": "la-metro-rail-long-beach-transit-norwalk-transit-system-ca-norwalk",

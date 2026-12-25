@@ -760,6 +760,26 @@
         },
         { "agencyId": "sf-muni", "stationName": "Market St & 3rd St", "feedStopIds": ["15640"] }
       ]
+    },
+    {
+      "id": "downey-link-la-metro-rail-long-beach-transit-lakewoodblvd",
+      "endpoints": [
+        {
+          "agencyId": "downey-link",
+          "stationId": "foster-lakewood",
+          "stationName": "Foster & Lakewood (C Line)"
+        },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "lakewood-blvd",
+          "stationName": "Lakewood Blvd"
+        },
+        {
+          "agencyId": "long-beach-transit",
+          "stationName": "Lakewood Blvd Station - East",
+          "feedStopIds": ["2299"]
+        }
+      ]
     }
   ],
   "exclusions": [
@@ -872,6 +892,66 @@
         "stationName": "Jefferson / USC"
       },
       "right": { "agencyId": "torrance-transit", "stationName": "Harbor Transitway at 37th St/USC" }
+    },
+    {
+      "left": {
+        "agencyId": "downey-link",
+        "stationId": "lakewood-telegraph",
+        "stationName": "Lakewood & Telegraph"
+      },
+      "right": {
+        "agencyId": "montebello-bus-lines",
+        "stationId": "telegraph-and-arrington",
+        "stationName": "Telegraph & Arrington"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "downey-link",
+        "stationId": "unsworth",
+        "stationName": "Cedartree & Lindsey"
+      },
+      "right": {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Telegraph/Serapis",
+        "feedStopIds": ["6048"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "downey-link",
+        "stationId": "unsworth",
+        "stationName": "Cedartree & Lindsey"
+      },
+      "right": {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Serapis/Telegraph",
+        "feedStopIds": ["6003"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "downey-link",
+        "stationName": "Telegraph & Serapis",
+        "feedStopIds": ["55"]
+      },
+      "right": {
+        "agencyId": "montebello-bus-lines",
+        "stationId": "telegraph-and-arrington",
+        "stationName": "Telegraph & Arrington"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "downey-link",
+        "stationId": "unsworth",
+        "stationName": "Cedartree & Lindsey"
+      },
+      "right": {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Passons/Telegraph",
+        "feedStopIds": ["6005", "6046"]
+      }
     }
   ],
   "isolated": [

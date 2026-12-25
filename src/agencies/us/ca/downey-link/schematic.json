@@ -1,0 +1,1433 @@
+{
+  "viewBoxWidth": 1186,
+  "viewBoxHeight": 1046,
+  "lines": [
+    {
+      "id": "5",
+      "name": "South Route",
+      "color": "#2616FF",
+      "points": [
+        {
+          "x": 434.5,
+          "y": 505.5
+        },
+        {
+          "x": 497,
+          "y": 568
+        },
+        {
+          "x": 817,
+          "y": 568
+        },
+        {
+          "x": 909,
+          "y": 660
+        },
+        {
+          "x": 877,
+          "y": 692
+        },
+        {
+          "x": 801,
+          "y": 692
+        },
+        {
+          "x": 901,
+          "y": 792
+        },
+        {
+          "x": 812,
+          "y": 792
+        },
+        {
+          "x": 812,
+          "y": 892
+        },
+        {
+          "x": 537,
+          "y": 892
+        },
+        {
+          "x": 488,
+          "y": 941
+        },
+        {
+          "x": 488,
+          "y": 828
+        },
+        {
+          "x": 563,
+          "y": 828
+        },
+        {
+          "x": 628,
+          "y": 763
+        },
+        {
+          "x": 628,
+          "y": 617
+        },
+        {
+          "x": 608,
+          "y": 597
+        },
+        {
+          "x": 608,
+          "y": 492
+        },
+        {
+          "x": 440,
+          "y": 492
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Southeast Route",
+      "color": "#8B2F54",
+      "points": [
+        {
+          "x": 440,
+          "y": 500
+        },
+        {
+          "x": 500,
+          "y": 560
+        },
+        {
+          "x": 820,
+          "y": 560
+        },
+        {
+          "x": 920,
+          "y": 660
+        },
+        {
+          "x": 880,
+          "y": 700
+        },
+        {
+          "x": 820,
+          "y": 700
+        },
+        {
+          "x": 920,
+          "y": 800
+        },
+        {
+          "x": 820,
+          "y": 800
+        },
+        {
+          "x": 820,
+          "y": 900
+        },
+        {
+          "x": 540,
+          "y": 900
+        },
+        {
+          "x": 480,
+          "y": 960
+        },
+        {
+          "x": 480,
+          "y": 820
+        },
+        {
+          "x": 560,
+          "y": 820
+        },
+        {
+          "x": 620,
+          "y": 760
+        },
+        {
+          "x": 620,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 440,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Southwest Route",
+      "color": "#073A81",
+      "points": [
+        {
+          "x": 440,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 440,
+          "y": 860
+        },
+        {
+          "x": 320,
+          "y": 860
+        },
+        {
+          "x": 220,
+          "y": 760
+        },
+        {
+          "x": 160,
+          "y": 700
+        },
+        {
+          "x": 160,
+          "y": 420
+        },
+        {
+          "x": 180,
+          "y": 400
+        },
+        {
+          "x": 340,
+          "y": 400
+        },
+        {
+          "x": 380,
+          "y": 440
+        },
+        {
+          "x": 440,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "North Route",
+      "color": "#333333",
+      "points": [
+        {
+          "x": 440,
+          "y": 508
+        },
+        {
+          "x": 608,
+          "y": 508
+        },
+        {
+          "x": 608,
+          "y": 457
+        },
+        {
+          "x": 563,
+          "y": 412
+        },
+        {
+          "x": 463,
+          "y": 412
+        },
+        {
+          "x": 408,
+          "y": 357
+        },
+        {
+          "x": 408,
+          "y": 159
+        },
+        {
+          "x": 457,
+          "y": 208
+        },
+        {
+          "x": 523,
+          "y": 208
+        },
+        {
+          "x": 623,
+          "y": 108
+        },
+        {
+          "x": 677,
+          "y": 108
+        },
+        {
+          "x": 752,
+          "y": 183
+        },
+        {
+          "x": 752,
+          "y": 257
+        },
+        {
+          "x": 657,
+          "y": 352
+        },
+        {
+          "x": 532,
+          "y": 352
+        },
+        {
+          "x": 532,
+          "y": 397
+        },
+        {
+          "x": 434.5,
+          "y": 494.5
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Northwest Route",
+      "color": "#1FB051",
+      "points": [
+        {
+          "x": 440,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 460
+        },
+        {
+          "x": 560,
+          "y": 420
+        },
+        {
+          "x": 460,
+          "y": 420
+        },
+        {
+          "x": 400,
+          "y": 360
+        },
+        {
+          "x": 400,
+          "y": 140
+        },
+        {
+          "x": 460,
+          "y": 200
+        },
+        {
+          "x": 520,
+          "y": 200
+        },
+        {
+          "x": 620,
+          "y": 100
+        },
+        {
+          "x": 680,
+          "y": 100
+        },
+        {
+          "x": 760,
+          "y": 180
+        },
+        {
+          "x": 760,
+          "y": 260
+        },
+        {
+          "x": 660,
+          "y": 360
+        },
+        {
+          "x": 540,
+          "y": 360
+        },
+        {
+          "x": 540,
+          "y": 400
+        },
+        {
+          "x": 440,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Northeast Route",
+      "color": "#F7981D",
+      "points": [
+        {
+          "x": 440,
+          "y": 500
+        },
+        {
+          "x": 488,
+          "y": 548
+        },
+        {
+          "x": 760,
+          "y": 548
+        },
+        {
+          "x": 800,
+          "y": 508
+        },
+        {
+          "x": 892,
+          "y": 508
+        },
+        {
+          "x": 960,
+          "y": 440
+        },
+        {
+          "x": 960,
+          "y": 400
+        },
+        {
+          "x": 780,
+          "y": 220
+        },
+        {
+          "x": 780,
+          "y": 200
+        },
+        {
+          "x": 760,
+          "y": 180
+        },
+        {
+          "x": 920,
+          "y": 180
+        },
+        {
+          "x": 760,
+          "y": 180
+        },
+        {
+          "x": 760,
+          "y": 484
+        },
+        {
+          "x": 744,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 440,
+          "y": 500
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Downey Transit Center",
+      "x": 440,
+      "y": 500,
+      "lines": ["1", "2", "3", "4", "5", "6"],
+      "label": {
+        "x": 404,
+        "y": 500,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "civic-center",
+      "name": "3rd & Civic Center",
+      "x": 600,
+      "y": 500,
+      "lines": ["1", "2", "3", "4", "5", "6"],
+      "label": {
+        "x": 624,
+        "y": 476,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stonewood",
+      "name": "Stonewood Center",
+      "x": 820,
+      "y": 560,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 776,
+        "y": 600,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "woodruff-firestone",
+      "name": "Woodruff & Firestone",
+      "x": 920,
+      "y": 660,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 954,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "downey-landing",
+      "name": "Downey Landing",
+      "x": 820,
+      "y": 700,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 794,
+        "y": 700,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "imperial-woodruff",
+      "name": "Imperial & Woodruff",
+      "x": 920,
+      "y": 800,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 954,
+        "y": 800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bellflower-imperial",
+      "name": "Bellflower & Imperial",
+      "x": 820,
+      "y": 800,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 794,
+        "y": 800,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bellflower-foster",
+      "name": "Bellflower & Foster",
+      "x": 820,
+      "y": 900,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 854,
+        "y": 904,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "foster-lakewood",
+      "name": "Foster & Lakewood (C Line)",
+      "x": 620,
+      "y": 900,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 620,
+        "y": 934,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "golden-park",
+      "name": "Golden Park",
+      "x": 480,
+      "y": 960,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 454,
+        "y": 960,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "imperial-brookshire",
+      "name": "Imperial & Brookshire",
+      "x": 480,
+      "y": 820,
+      "lines": ["1", "2", "5"],
+      "label": {
+        "x": 450,
+        "y": 820,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "imperial-lakewood",
+      "name": "Imperial & Lakewood",
+      "x": 560,
+      "y": 820,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 580,
+        "y": 854,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "columbia-way",
+      "name": "Columbia Way",
+      "x": 620,
+      "y": 760,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 654,
+        "y": 760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hospital",
+      "name": "Brookshire & Davis",
+      "x": 600,
+      "y": 600,
+      "lines": ["1", "2", "5"],
+      "label": {
+        "x": 574,
+        "y": 600,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gardendale-downey",
+      "name": "Gardendale & Downey",
+      "x": 320,
+      "y": 860,
+      "lines": ["2"],
+      "label": {
+        "x": 320,
+        "y": 894,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "imperial-paramount",
+      "name": "Imperial & Paramount",
+      "x": 220,
+      "y": 760,
+      "lines": ["2"],
+      "label": {
+        "x": 194,
+        "y": 760,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "apollo-park",
+      "name": "Apollo Park",
+      "x": 160,
+      "y": 700,
+      "lines": ["2"],
+      "label": {
+        "x": 186,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stewart-gray-old-river",
+      "name": "Stewart Gray & Old River School",
+      "x": 160,
+      "y": 600,
+      "lines": ["2"],
+      "label": {
+        "x": 186,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "old-river-arnett",
+      "name": "Old River School & Arnett",
+      "x": 160,
+      "y": 540,
+      "lines": ["2"],
+      "label": {
+        "x": 186,
+        "y": 540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fifth-paramount",
+      "name": "5th & Paramount",
+      "x": 380,
+      "y": 440,
+      "lines": ["2"],
+      "label": {
+        "x": 354,
+        "y": 440,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "furman-park",
+      "name": "Furman Park",
+      "x": 400,
+      "y": 340,
+      "lines": ["3", "6"],
+      "label": {
+        "x": 366,
+        "y": 340,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "florence-wiley-burke",
+      "name": "Florence & Wiley Burke",
+      "x": 400,
+      "y": 240,
+      "lines": ["3", "6"],
+      "label": {
+        "x": 366,
+        "y": 240,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "treasure-island",
+      "name": "Treasure Island Park",
+      "x": 400,
+      "y": 140,
+      "lines": ["3", "6"],
+      "label": {
+        "x": 400,
+        "y": 102,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "suva-rives",
+      "name": "Suva & Rives",
+      "x": 500,
+      "y": 200,
+      "lines": ["3", "6"],
+      "label": {
+        "x": 500,
+        "y": 234,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "telegraph-paramount",
+      "name": "Telegraph & Paramount",
+      "x": 650,
+      "y": 100,
+      "lines": ["3", "6"],
+      "label": {
+        "x": 650,
+        "y": 62,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lakewood-telegraph",
+      "name": "Lakewood & Telegraph",
+      "x": 760,
+      "y": 180,
+      "lines": ["3", "4", "6"],
+      "label": {
+        "x": 780,
+        "y": 156,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lakewood-gallatin",
+      "name": "Lakewood & Gallatin",
+      "x": 760,
+      "y": 260,
+      "lines": ["3", "4", "6"],
+      "label": {
+        "x": 720,
+        "y": 250,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brookshire-florence",
+      "name": "Brookshire & Florence",
+      "x": 660,
+      "y": 360,
+      "lines": ["3", "6"],
+      "label": {
+        "x": 660,
+        "y": 394,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "paramount-florence",
+      "name": "Paramount & Florence",
+      "x": 540,
+      "y": 360,
+      "lines": ["3", "6"],
+      "label": {
+        "x": 540,
+        "y": 320,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "firestone-lakewood",
+      "name": "Firestone & Lakewood",
+      "x": 694,
+      "y": 548,
+      "lines": ["4"],
+      "label": {
+        "x": 694,
+        "y": 518,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cecilia-cord",
+      "name": "Cecilia & Cord",
+      "x": 850,
+      "y": 508,
+      "lines": ["4"],
+      "label": {
+        "x": 850,
+        "y": 478,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "florence-mattock",
+      "name": "Florence & Mattock",
+      "x": 960,
+      "y": 440,
+      "lines": ["4"],
+      "label": {
+        "x": 986,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "florence-woodruff",
+      "name": "Florence & Woodruff",
+      "x": 900,
+      "y": 340,
+      "lines": ["4"],
+      "label": {
+        "x": 926,
+        "y": 340,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gallatin-clancey",
+      "name": "Gallatin & Clancey",
+      "x": 840,
+      "y": 280,
+      "lines": ["4"],
+      "label": {
+        "x": 866,
+        "y": 280,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "unsworth",
+      "name": "Cedartree & Lindsey",
+      "x": 920,
+      "y": 180,
+      "lines": ["4"],
+      "label": {
+        "x": 920,
+        "y": 214,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lakewood-florence",
+      "name": "Lakewood & Florence",
+      "x": 760,
+      "y": 390,
+      "lines": ["4"],
+      "label": {
+        "x": 786,
+        "y": 390,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "5": [
+      "transit-center",
+      "stonewood",
+      "woodruff-firestone",
+      "downey-landing",
+      "imperial-woodruff",
+      "bellflower-imperial",
+      "bellflower-foster",
+      "foster-lakewood",
+      "golden-park",
+      "imperial-brookshire",
+      "imperial-lakewood",
+      "columbia-way",
+      "hospital",
+      "civic-center"
+    ],
+    "1": [
+      "transit-center",
+      "stonewood",
+      "woodruff-firestone",
+      "downey-landing",
+      "imperial-woodruff",
+      "bellflower-imperial",
+      "bellflower-foster",
+      "foster-lakewood",
+      "golden-park",
+      "imperial-brookshire",
+      "imperial-lakewood",
+      "columbia-way",
+      "hospital",
+      "civic-center"
+    ],
+    "2": [
+      "transit-center",
+      "civic-center",
+      "hospital",
+      "imperial-brookshire",
+      "gardendale-downey",
+      "imperial-paramount",
+      "apollo-park",
+      "stewart-gray-old-river",
+      "old-river-arnett",
+      "fifth-paramount"
+    ],
+    "6": [
+      "transit-center",
+      "civic-center",
+      "furman-park",
+      "florence-wiley-burke",
+      "treasure-island",
+      "suva-rives",
+      "telegraph-paramount",
+      "lakewood-telegraph",
+      "lakewood-gallatin",
+      "brookshire-florence",
+      "paramount-florence"
+    ],
+    "3": [
+      "transit-center",
+      "civic-center",
+      "furman-park",
+      "florence-wiley-burke",
+      "treasure-island",
+      "suva-rives",
+      "telegraph-paramount",
+      "lakewood-telegraph",
+      "lakewood-gallatin",
+      "brookshire-florence",
+      "paramount-florence"
+    ],
+    "4": [
+      "transit-center",
+      "firestone-lakewood",
+      "cecilia-cord",
+      "florence-mattock",
+      "florence-woodruff",
+      "gallatin-clancey",
+      "lakewood-telegraph",
+      "unsworth",
+      "lakewood-gallatin",
+      "lakewood-florence",
+      "civic-center"
+    ]
+  },
+  "stationAliases": {
+    "id:10": "transit-center",
+    "id:12": "civic-center",
+    "id:63": "civic-center",
+    "id:91": "stonewood",
+    "id:92": "woodruff-firestone",
+    "id:94": "downey-landing",
+    "id:97": "imperial-woodruff",
+    "id:99": "bellflower-imperial",
+    "id:100": "bellflower-foster",
+    "id:103": "foster-lakewood",
+    "id:104": "golden-park",
+    "id:108": "imperial-brookshire",
+    "id:74": "imperial-brookshire",
+    "id:109": "imperial-lakewood",
+    "id:110": "columbia-way",
+    "id:113": "hospital",
+    "id:71": "hospital",
+    "id:76": "gardendale-downey",
+    "id:79": "imperial-paramount",
+    "id:80": "apollo-park",
+    "id:83": "stewart-gray-old-river",
+    "id:84": "old-river-arnett",
+    "id:87": "fifth-paramount",
+    "id:16": "furman-park",
+    "id:18": "florence-wiley-burke",
+    "id:21": "treasure-island",
+    "id:23": "suva-rives",
+    "id:27": "telegraph-paramount",
+    "id:54": "lakewood-telegraph",
+    "id:58": "lakewood-telegraph",
+    "id:59": "lakewood-gallatin",
+    "id:31": "brookshire-florence",
+    "id:33": "paramount-florence",
+    "id:41": "firestone-lakewood",
+    "id:43": "cecilia-cord",
+    "id:47": "florence-mattock",
+    "id:49": "florence-woodruff",
+    "id:52": "gallatin-clancey",
+    "id:57": "unsworth",
+    "id:60": "lakewood-florence"
+  },
+  "badges": [
+    {
+      "line": "5",
+      "num": "5",
+      "x": 728,
+      "y": 929,
+      "color": "#2616FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 893,
+      "y": 732,
+      "color": "#8B2F54",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 260,
+      "y": 368,
+      "color": "#073A81",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 429,
+      "y": 250,
+      "color": "#333333",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 367,
+      "y": 290,
+      "color": "#1FB051",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 793,
+      "y": 330,
+      "color": "#F7981D",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 19,
+      "maxX": 1146,
+      "minY": 15,
+      "maxY": 1006
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.1562,
+    "refLonEast": -118.1047,
+    "refXWest": 204,
+    "refXEast": 973,
+    "refLatNorth": 33.9669,
+    "refLatSouth": 33.9074,
+    "refYNorth": 115,
+    "refYSouth": 962
+  },
+  "stationIndex": [
+    {
+      "id": "civic-center",
+      "schematicId": "civic-center",
+      "name": "3rd & Civic Center",
+      "lat": 33.94095,
+      "lon": -118.12963,
+      "lines": ["1", "2", "3", "4", "5", "6"],
+      "platformIds": ["12", "63"],
+      "departureRouteIds": ["1", "2", "3", "4", "5", "6"]
+    },
+    {
+      "id": "87",
+      "schematicId": "fifth-paramount",
+      "name": "5th & Paramount",
+      "lat": 33.946287,
+      "lon": -118.135329,
+      "lines": ["2"],
+      "platformIds": ["87"],
+      "departureRouteIds": ["2", "5"]
+    },
+    {
+      "id": "80",
+      "schematicId": "apollo-park",
+      "name": "Apollo Park",
+      "lat": 33.926495,
+      "lon": -118.156197,
+      "lines": ["2"],
+      "platformIds": ["80"],
+      "departureRouteIds": ["2", "5"]
+    },
+    {
+      "id": "100",
+      "schematicId": "bellflower-foster",
+      "name": "Bellflower & Foster",
+      "lat": 33.909757,
+      "lon": -118.125377,
+      "lines": ["1", "5"],
+      "platformIds": ["100"],
+      "departureRouteIds": ["1", "5"]
+    },
+    {
+      "id": "99",
+      "schematicId": "bellflower-imperial",
+      "name": "Bellflower & Imperial",
+      "lat": 33.917164,
+      "lon": -118.125045,
+      "lines": ["1", "5"],
+      "platformIds": ["99"],
+      "departureRouteIds": ["1", "5"]
+    },
+    {
+      "id": "hospital",
+      "schematicId": "hospital",
+      "name": "Brookshire & Davis",
+      "lat": 33.935305,
+      "lon": -118.131908,
+      "lines": ["1", "2", "5"],
+      "platformIds": ["113", "71"],
+      "departureRouteIds": ["1", "2", "5"]
+    },
+    {
+      "id": "31",
+      "schematicId": "brookshire-florence",
+      "name": "Brookshire & Florence",
+      "lat": 33.949856,
+      "lon": -118.121874,
+      "lines": ["3", "6"],
+      "platformIds": ["31"],
+      "departureRouteIds": ["3", "6"]
+    },
+    {
+      "id": "43",
+      "schematicId": "cecilia-cord",
+      "name": "Cecilia & Cord",
+      "lat": 33.935686,
+      "lon": -118.11403,
+      "lines": ["4"],
+      "platformIds": ["43"],
+      "departureRouteIds": ["4", "6"]
+    },
+    {
+      "id": "57",
+      "schematicId": "unsworth",
+      "name": "Cedartree & Lindsey",
+      "lat": 33.956622,
+      "lon": -118.106007,
+      "lines": ["4"],
+      "platformIds": ["57"],
+      "departureRouteIds": ["4", "6"]
+    },
+    {
+      "id": "110",
+      "schematicId": "columbia-way",
+      "name": "Columbia Way",
+      "lat": 33.919633,
+      "lon": -118.134087,
+      "lines": ["1", "5"],
+      "platformIds": ["110"],
+      "departureRouteIds": ["1", "5"]
+    },
+    {
+      "id": "94",
+      "schematicId": "downey-landing",
+      "name": "Downey Landing",
+      "lat": 33.927559,
+      "lon": -118.125498,
+      "lines": ["1", "5"],
+      "platformIds": ["94"],
+      "departureRouteIds": ["1", "5"]
+    },
+    {
+      "id": "10",
+      "schematicId": "transit-center",
+      "name": "Downey Transit Center",
+      "lat": 33.939688,
+      "lon": -118.134175,
+      "lines": ["1", "2", "3", "4", "5", "6"],
+      "platformIds": ["10"],
+      "departureRouteIds": ["1", "2", "3", "4", "5", "6"]
+    },
+    {
+      "id": "41",
+      "schematicId": "firestone-lakewood",
+      "name": "Firestone & Lakewood",
+      "lat": 33.935618,
+      "lon": -118.124205,
+      "lines": ["4"],
+      "platformIds": ["41"],
+      "departureRouteIds": ["4", "6"]
+    },
+    {
+      "id": "47",
+      "schematicId": "florence-mattock",
+      "name": "Florence & Mattock",
+      "lat": 33.941232,
+      "lon": -118.104695,
+      "lines": ["4"],
+      "platformIds": ["47"],
+      "departureRouteIds": ["4", "6"]
+    },
+    {
+      "id": "18",
+      "schematicId": "florence-wiley-burke",
+      "name": "Florence & Wiley Burke",
+      "lat": 33.957174,
+      "lon": -118.137212,
+      "lines": ["3", "6"],
+      "platformIds": ["18"],
+      "departureRouteIds": ["3", "6"]
+    },
+    {
+      "id": "49",
+      "schematicId": "florence-woodruff",
+      "name": "Florence & Woodruff",
+      "lat": 33.944314,
+      "lon": -118.110763,
+      "lines": ["4"],
+      "platformIds": ["49"],
+      "departureRouteIds": ["4", "6"]
+    },
+    {
+      "id": "103",
+      "schematicId": "foster-lakewood",
+      "name": "Foster & Lakewood (C Line)",
+      "lat": 33.910544,
+      "lon": -118.142609,
+      "lines": ["1", "5"],
+      "platformIds": ["103"],
+      "departureRouteIds": ["1", "5"]
+    },
+    {
+      "id": "16",
+      "schematicId": "furman-park",
+      "name": "Furman Park",
+      "lat": 33.952447,
+      "lon": -118.136595,
+      "lines": ["3", "6"],
+      "platformIds": ["16"],
+      "departureRouteIds": ["3", "6"]
+    },
+    {
+      "id": "52",
+      "schematicId": "gallatin-clancey",
+      "name": "Gallatin & Clancey",
+      "lat": 33.952558,
+      "lon": -118.110762,
+      "lines": ["4"],
+      "platformIds": ["52"],
+      "departureRouteIds": ["4", "6"]
+    },
+    {
+      "id": "76",
+      "schematicId": "gardendale-downey",
+      "name": "Gardendale & Downey",
+      "lat": 33.91479,
+      "lon": -118.151497,
+      "lines": ["2"],
+      "platformIds": ["76"],
+      "departureRouteIds": ["2", "5"]
+    },
+    {
+      "id": "104",
+      "schematicId": "golden-park",
+      "name": "Golden Park",
+      "lat": 33.907395,
+      "lon": -118.145408,
+      "lines": ["1", "5"],
+      "platformIds": ["104"],
+      "departureRouteIds": ["1", "5"]
+    },
+    {
+      "id": "imperial-brookshire",
+      "schematicId": "imperial-brookshire",
+      "name": "Imperial & Brookshire",
+      "lat": 33.919544,
+      "lon": -118.143416,
+      "lines": ["1", "2", "5"],
+      "platformIds": ["108", "74"],
+      "departureRouteIds": ["1", "2", "5"]
+    },
+    {
+      "id": "109",
+      "schematicId": "imperial-lakewood",
+      "name": "Imperial & Lakewood",
+      "lat": 33.91689,
+      "lon": -118.138279,
+      "lines": ["1", "5"],
+      "platformIds": ["109"],
+      "departureRouteIds": ["1", "5"]
+    },
+    {
+      "id": "79",
+      "schematicId": "imperial-paramount",
+      "name": "Imperial & Paramount",
+      "lat": 33.924384,
+      "lon": -118.152382,
+      "lines": ["2"],
+      "platformIds": ["79"],
+      "departureRouteIds": ["2", "5"]
+    },
+    {
+      "id": "97",
+      "schematicId": "imperial-woodruff",
+      "name": "Imperial & Woodruff",
+      "lat": 33.91713,
+      "lon": -118.116993,
+      "lines": ["1", "5"],
+      "platformIds": ["97"],
+      "departureRouteIds": ["1", "5"]
+    },
+    {
+      "id": "60",
+      "schematicId": "lakewood-florence",
+      "name": "Lakewood & Florence",
+      "lat": 33.947289,
+      "lon": -118.117393,
+      "lines": ["4"],
+      "platformIds": ["60"],
+      "departureRouteIds": ["4", "6"]
+    },
+    {
+      "id": "59",
+      "schematicId": "lakewood-gallatin",
+      "name": "Lakewood & Gallatin",
+      "lat": 33.954533,
+      "lon": -118.113578,
+      "lines": ["3", "4", "6"],
+      "platformIds": ["59"],
+      "departureRouteIds": ["3", "4", "6"]
+    },
+    {
+      "id": "lakewood-telegraph",
+      "schematicId": "lakewood-telegraph",
+      "name": "Lakewood & Telegraph",
+      "lat": 33.960509,
+      "lon": -118.110249,
+      "lines": ["3", "4", "6"],
+      "platformIds": ["54", "58"],
+      "departureRouteIds": ["3", "4", "6"]
+    },
+    {
+      "id": "84",
+      "schematicId": "old-river-arnett",
+      "name": "Old River School & Arnett",
+      "lat": 33.945705,
+      "lon": -118.150083,
+      "lines": ["2"],
+      "platformIds": ["84"],
+      "departureRouteIds": ["2", "5"]
+    },
+    {
+      "id": "33",
+      "schematicId": "paramount-florence",
+      "name": "Paramount & Florence",
+      "lat": 33.953485,
+      "lon": -118.130157,
+      "lines": ["3", "6"],
+      "platformIds": ["33"],
+      "departureRouteIds": ["3", "6"]
+    },
+    {
+      "id": "83",
+      "schematicId": "stewart-gray-old-river",
+      "name": "Stewart Gray & Old River School",
+      "lat": 33.940205,
+      "lon": -118.154023,
+      "lines": ["2"],
+      "platformIds": ["83"],
+      "departureRouteIds": ["2", "5"]
+    },
+    {
+      "id": "91",
+      "schematicId": "stonewood",
+      "name": "Stonewood Center",
+      "lat": 33.933867,
+      "lon": -118.120682,
+      "lines": ["1", "5"],
+      "platformIds": ["91"],
+      "departureRouteIds": ["1", "5"]
+    },
+    {
+      "id": "23",
+      "schematicId": "suva-rives",
+      "name": "Suva & Rives",
+      "lat": 33.961769,
+      "lon": -118.129432,
+      "lines": ["3", "6"],
+      "platformIds": ["23"],
+      "departureRouteIds": ["3", "6"]
+    },
+    {
+      "id": "27",
+      "schematicId": "telegraph-paramount",
+      "name": "Telegraph & Paramount",
+      "lat": 33.966855,
+      "lon": -118.115615,
+      "lines": ["3", "6"],
+      "platformIds": ["27"],
+      "departureRouteIds": ["3", "6"]
+    },
+    {
+      "id": "21",
+      "schematicId": "treasure-island",
+      "name": "Treasure Island Park",
+      "lat": 33.965889,
+      "lon": -118.13517,
+      "lines": ["3", "6"],
+      "platformIds": ["21"],
+      "departureRouteIds": ["3", "6"]
+    },
+    {
+      "id": "woodruff-firestone",
+      "schematicId": "woodruff-firestone",
+      "name": "Woodruff & Firestone",
+      "lat": 33.932796,
+      "lon": -118.117568,
+      "lines": ["1", "5"],
+      "platformIds": ["42", "92"],
+      "departureRouteIds": ["1", "4", "5", "6"]
+    }
+  ]
+}
