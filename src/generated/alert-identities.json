@@ -1650,6 +1650,17 @@
       },
       "tripBuckets": 4
     },
+    "gltc-lynchburg": {
+      "sourceHash": "2d9e83abce36e991f1acee4cc4634eaf20f94ef9d3689dca9e25fa39244a46bb",
+      "generation": "056a1c1aefdd134f8aab37ac0d4fcca44c4cb33be2701348186d3b5644ed6fff",
+      "trips": {
+        "0": {
+          "hash": "9064dc779a19f13ffa63e8f67b51a308063521f8cbcdd828d80eaef2e8b12331",
+          "bytes": 52615
+        }
+      },
+      "tripBuckets": 1
+    },
     "goapex": {
       "sourceHash": "ba5c0a8460f83d5a5f4d1237edd85c301d33d2d3bd588dedd6711664bb986021",
       "generation": "2c5be41b65b32ac4d0cb1cc14fd760450d3e4599f65c122f1279484e85fb6615",
