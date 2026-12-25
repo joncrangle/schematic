@@ -1,0 +1,360 @@
+{
+  "viewBoxWidth": 1421,
+  "viewBoxHeight": 644,
+  "lines": [
+    {
+      "id": "7315",
+      "name": "Red Route 1",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 160,
+          "y": 560
+        },
+        {
+          "x": 280,
+          "y": 440
+        },
+        {
+          "x": 520,
+          "y": 440
+        },
+        {
+          "x": 520,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "6661",
+      "name": "Blue Route 2",
+      "color": "#6BAED6",
+      "points": [
+        {
+          "x": 520,
+          "y": 440
+        },
+        {
+          "x": 680,
+          "y": 440
+        },
+        {
+          "x": 840,
+          "y": 440
+        },
+        {
+          "x": 960,
+          "y": 320
+        },
+        {
+          "x": 960,
+          "y": 160
+        },
+        {
+          "x": 1120,
+          "y": 160
+        },
+        {
+          "x": 1120,
+          "y": 520
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "bradford-davidson",
+      "name": "Bradford & Davidson",
+      "x": 160,
+      "y": 560,
+      "lines": ["7315"],
+      "label": {
+        "x": 186,
+        "y": 565,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "meade-robin-hill",
+      "name": "West Meade & Robin Hill",
+      "x": 280,
+      "y": 440,
+      "lines": ["7315"],
+      "label": {
+        "x": 254,
+        "y": 445,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "transit-center",
+      "name": "Franklin Transit Center",
+      "x": 520,
+      "y": 440,
+      "lines": ["7315", "6661"],
+      "label": {
+        "x": 520,
+        "y": 486,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hillsboro-fieldstone",
+      "name": "Hillsboro Rd & Fieldstone",
+      "x": 520,
+      "y": 80,
+      "lines": ["7315"],
+      "label": {
+        "x": 546,
+        "y": 85,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "chestnut-liberty",
+      "name": "Liberty Pike & Chestnut",
+      "x": 680,
+      "y": 440,
+      "lines": ["6661"],
+      "label": {
+        "x": 680,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "liberty-hills",
+      "name": "Liberty Hills",
+      "x": 840,
+      "y": 440,
+      "lines": ["6661"],
+      "label": {
+        "x": 866,
+        "y": 445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart Mallory Ln",
+      "x": 960,
+      "y": 320,
+      "lines": ["6661"],
+      "label": {
+        "x": 934,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "galleria",
+      "name": "Galleria Mall",
+      "x": 960,
+      "y": 160,
+      "lines": ["6661"],
+      "label": {
+        "x": 934,
+        "y": 165,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "carothers-international",
+      "name": "Carothers & International",
+      "x": 1120,
+      "y": 160,
+      "lines": ["6661"],
+      "label": {
+        "x": 1146,
+        "y": 165,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "williamson-medical",
+      "name": "Williamson Medical Center",
+      "x": 1120,
+      "y": 520,
+      "lines": ["6661"],
+      "label": {
+        "x": 1146,
+        "y": 525,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "7315": ["bradford-davidson", "meade-robin-hill", "transit-center", "hillsboro-fieldstone"],
+    "6661": [
+      "transit-center",
+      "chestnut-liberty",
+      "liberty-hills",
+      "walmart",
+      "galleria",
+      "carothers-international",
+      "williamson-medical"
+    ]
+  },
+  "stationAliases": {
+    "id:20434": "bradford-davidson",
+    "id:20501": "bradford-davidson",
+    "id:20441": "meade-robin-hill",
+    "id:20495": "meade-robin-hill",
+    "id:20341": "transit-center",
+    "id:20480": "transit-center",
+    "id:20468": "hillsboro-fieldstone",
+    "id:20356": "chestnut-liberty",
+    "id:20364": "liberty-hills",
+    "id:20416": "liberty-hills",
+    "id:20369": "walmart",
+    "id:20411": "walmart",
+    "id:20377": "galleria",
+    "id:20401": "galleria",
+    "id:20380": "carothers-international",
+    "id:20388": "williamson-medical"
+  },
+  "badges": [
+    {
+      "line": "7315",
+      "num": "1",
+      "x": 243,
+      "y": 523,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6661",
+      "num": "2",
+      "x": 560,
+      "y": 408,
+      "color": "#6BAED6",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 35,
+      "maxX": 1381,
+      "minY": 36,
+      "maxY": 604
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -86.90278,
+    "refLonEast": -86.80352,
+    "refXWest": 223,
+    "refXEast": 1132,
+    "refLatNorth": 35.96275,
+    "refLatSouth": 35.90974,
+    "refYNorth": 106,
+    "refYSouth": 559
+  },
+  "stationIndex": [
+    {
+      "id": "bradford-davidson",
+      "schematicId": "bradford-davidson",
+      "name": "Bradford & Davidson",
+      "lat": 35.909739087,
+      "lon": -86.902779664,
+      "lines": ["7315"],
+      "platformIds": ["20434", "20501"],
+      "departureRouteIds": ["7315"]
+    },
+    {
+      "id": "20380",
+      "schematicId": "carothers-international",
+      "name": "Carothers & International",
+      "lat": 35.956746309,
+      "lon": -86.80352481,
+      "lines": ["6661"],
+      "platformIds": ["20380"],
+      "departureRouteIds": ["6661"]
+    },
+    {
+      "id": "transit-center",
+      "schematicId": "transit-center",
+      "name": "Franklin Transit Center",
+      "lat": 35.922081288,
+      "lon": -86.872090014,
+      "lines": ["6661", "7315"],
+      "platformIds": ["20341", "20480"],
+      "departureRouteIds": ["6661", "7244", "7315"]
+    },
+    {
+      "id": "galleria",
+      "schematicId": "galleria",
+      "name": "Galleria Mall",
+      "lat": 35.95619126,
+      "lon": -86.81336307,
+      "lines": ["6661"],
+      "platformIds": ["20377", "20401"],
+      "departureRouteIds": ["6661", "7244"]
+    },
+    {
+      "id": "20468",
+      "schematicId": "hillsboro-fieldstone",
+      "name": "Hillsboro Rd & Fieldstone",
+      "lat": 35.962754782,
+      "lon": -86.885109446,
+      "lines": ["7315"],
+      "platformIds": ["20468"],
+      "departureRouteIds": ["7315"]
+    },
+    {
+      "id": "liberty-hills",
+      "schematicId": "liberty-hills",
+      "name": "Liberty Hills",
+      "lat": 35.92808712,
+      "lon": -86.83125722,
+      "lines": ["6661"],
+      "platformIds": ["20364", "20416"],
+      "departureRouteIds": ["6661", "7244"]
+    },
+    {
+      "id": "20356",
+      "schematicId": "chestnut-liberty",
+      "name": "Liberty Pike & Chestnut",
+      "lat": 35.929164529,
+      "lon": -86.849697204,
+      "lines": ["6661"],
+      "platformIds": ["20356"],
+      "departureRouteIds": ["6661", "7244"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart Mallory Ln",
+      "lat": 35.93817758,
+      "lon": -86.81994928,
+      "lines": ["6661"],
+      "platformIds": ["20369", "20411"],
+      "departureRouteIds": ["6661", "7244"]
+    },
+    {
+      "id": "meade-robin-hill",
+      "schematicId": "meade-robin-hill",
+      "name": "West Meade & Robin Hill",
+      "lat": 35.915089471,
+      "lon": -86.890289369,
+      "lines": ["7315"],
+      "platformIds": ["20441", "20495"],
+      "departureRouteIds": ["7315"]
+    },
+    {
+      "id": "20388",
+      "schematicId": "williamson-medical",
+      "name": "Williamson Medical Center",
+      "lat": 35.916785412,
+      "lon": -86.821442687,
+      "lines": ["6661"],
+      "platformIds": ["20388"],
+      "departureRouteIds": ["6661"]
+    }
+  ]
+}
