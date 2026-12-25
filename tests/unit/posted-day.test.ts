@@ -57,7 +57,9 @@ async function alertsOn(
     timezone: timeZone,
     modes,
     ...(modes.includes("subway") && {
-      routeInterpretation: { routeTypeRules: [{ routeType: "subway" as const, routeIds: ["1", "2"] }] },
+      routeInterpretation: {
+        routeTypeRules: [{ routeType: "subway" as const, routeIds: ["1", "2"] }],
+      },
     }),
   };
   const { alerts } = await Effect.runPromise(
@@ -253,6 +255,15 @@ describe("a notice that says today", () => {
   });
 
   // Which day it means can't be told, so it reads as it does without a date.
+  it("stops only the buses in French where the source gives no start", async () => {
+    const notice = french("Aucun service d'autobus aujourd'hui.");
+    const alerts = await alertsOn(DAYS[0]!, notice, gtfs(), ["bus", "subway"]);
+    expect(alerts).toMatchObject([
+      { severity: "severe", scope: "route", affectedRouteIds: ["10", "24"] },
+    ]);
+    expect(alerts[0]?.description).toBe(notice.text.fr);
+  });
+
   it("is left alone where the source gives no start", async () => {
     for (const post of [gtfs(), rss()]) {
       expect(await severeDays(DAYS, english("All routes are closed today."), post)).toEqual([]);

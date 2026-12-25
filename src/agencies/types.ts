@@ -3795,6 +3795,8 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   mergedAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   /** A trips-only alert with a trip on no known route; the snapshot wire drops it. */
   unresolvedTrips: Schema.optional(Schema.Literal(true)),
+  /** Some lines it says lose service match none the agency has; the snapshot wire drops it. */
+  hasUnknownLines: Schema.optional(Schema.Literal(true)),
 });
 
 /** AgencyAlert is a closed contract: removed station fields must fail, not strip. */
@@ -3844,6 +3846,7 @@ export type SevereAlertCopy = Pick<
   | "copyStationScopes"
   | "wholeRouteIds"
   | "unresolvedTrips"
+  | "hasUnknownLines"
   | "raisedFrom"
 >;
 export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {

@@ -17,7 +17,7 @@ import type {
   SchematicStationId,
   SchematicStationIndexEntry,
 } from "~/agencies/types";
-import { frenchPartialLoss, namedLineIds } from "~/domain/alerts/frenchPartialLoss";
+import { frenchPartialLoss, namedLines } from "~/domain/alerts/frenchPartialLoss";
 import { reconcilePublishedRestorations } from "~/domain/alerts/publishedRestorations";
 import {
   publishedImpactPeriod,
@@ -88,7 +88,7 @@ import {
 } from "~/domain/stationAlerts";
 import { normalizeRouteIdList } from "~/domain/routeId";
 import { alertRunLines, alertTargetRoutes } from "~/domain/alerts/runLines";
-import { riderStationName, type RouteNaming } from "~/domain/riderNames";
+import { riderStationName, type RouteNaming, canonicalAlertRouteId } from "~/domain/riderNames";
 import { segmentEndScopes, segmentSpan, type SegmentSpan } from "~/domain/alerts/segmentSpan";
 import { createPatternCache } from "~/domain/surface/surfaceAlerts";
 import { isNetworkDisruption, isSevereNetworkDisruption } from "~/domain/networkAlerts";
@@ -138,6 +138,8 @@ export interface InterpretSnapshotOptions {
   readonly knownStopIds?: ReadonlySet<string>;
   /** Every route the static feed lists; a stop of all buses narrows to them only when this is known. */
   readonly knownRouteIds?: ReadonlySet<string>;
+  /** Names seeded routes go by, which only tell the line a French partial loss is about. */
+  readonly seededRouteNames?: ReadonlyMap<string, string>;
 }
 
 export interface LineStatus {
@@ -965,6 +967,8 @@ type PreparedAlert = GenericAlert & {
   readonly partialLoss?: "route" | "station";
   /** Those lines or stops are the ones the notice is about, so its riders have no service. */
   readonly isPartLost?: boolean;
+  /** Some of those lines aren't known, so any rider may be affected. */
+  readonly hasUnknownLines?: true;
 };
 
 type TextTest = (text: string | undefined, pattern: AlertStopClosurePattern) => boolean;
@@ -1294,16 +1298,15 @@ function withFrenchPartialLoss(
     ],
   );
   if (!loss || statesNetworkLoss(alert)) return alert;
-  const named = namedLineIds(loss.lines, {
+  const { ids: named, hasUnknown } = namedLines(loss.lines, {
     lines: options.schematic?.lines,
     routeNames: config.routeNames,
-    routeIds: new Set([
-      ...(options.stationIndex ?? []).flatMap(({ lines, departureRouteIds = [] }) => [
-        ...lines,
-        ...departureRouteIds,
-      ]),
-      ...(options.knownRouteIds ?? []),
+    seeded: options.seededRouteNames,
+    routeIds: (options.stationIndex ?? []).flatMap(({ lines, departureRouteIds = [] }) => [
+      ...lines,
+      ...departureRouteIds,
     ]),
+    canonical: (id) => canonicalAlertRouteId(id, { alertInterpretation: config }),
   });
   const selected = [
     ...(alert.routeIds ?? []),
@@ -1323,6 +1326,7 @@ function withFrenchPartialLoss(
     isPartLost:
       selected.length === 0 || named.length === 0 || named.some((id) => selected.includes(id)),
     ...(!isPlaced && named.length > 0 ? { routeIds: named } : {}),
+    ...(!isPlaced && (hasUnknown || loss.hasArea) ? { hasUnknownLines: true as const } : {}),
   };
 }
 
@@ -1749,6 +1753,10 @@ function toAgencyAlert(
     mergedAlertIds: normalizedAlert.mergedAlertIds,
     ...(normalizedAlert.copyIds && { copyIds: normalizedAlert.copyIds }),
     unresolvedTrips: scope === "trip" ? normalizedAlert.unresolvedTrips : undefined,
+    // A merged copy's own lines may be unknown beside another copy's known ones.
+    ...((normalizedAlert.hasUnknownLines || severeCopies?.some((copy) => copy.hasUnknownLines)) && {
+      hasUnknownLines: true as const,
+    }),
   };
   const wording = (copy: GenericAlert) =>
     normalizedAlertText(`${copy.title}\n${copy.description ?? ""}`);
@@ -1959,6 +1967,7 @@ function severeCopyEvidence(readings: readonly AgencyAlert[]): AgencyAlert["seve
       copyStationScopes: reading.copyStationScopes,
       wholeRouteIds: reading.wholeRouteIds,
       unresolvedTrips: reading.unresolvedTrips,
+      hasUnknownLines: reading.hasUnknownLines,
       raisedFrom: reading.raisedFrom,
     }));
   const unique = new Map(evidence.map((copy) => [JSON.stringify(copy), copy]));

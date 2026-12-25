@@ -31,6 +31,7 @@ import {
 import { omitRepublishedNotices } from "./republishedNotices";
 import { withSharedReading } from "~/domain/alerts/riderWording";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
+import { noticePartialLoss } from "~/domain/alerts/frenchPartialLoss";
 import { readableNotice, withStatedStarts } from "~/domain/alerts/postedDay";
 import { runModes, stoppedModes } from "~/domain/alerts/wholeServiceStop";
 import { isAlertSourceActive } from "./alertSourceActivity";
@@ -456,8 +457,12 @@ export function fetchAgencyAlerts(
           now,
         ).includes("bus"),
       );
+    // A French notice may lose only a line, which goes by a name its page has no ID for.
+    const losesLines = combined.alerts.some(
+      (alert) => (noticePartialLoss(alert)?.lines.length ?? 0) > 0,
+    );
     const seededRoutes =
-      stopsBuses && options.getRouteNames
+      (stopsBuses || losesLines) && options.getRouteNames
         ? yield* options
             .getRouteNames()
             .pipe(Effect.catch(() => Effect.succeed(new Map<string, string>())))
@@ -470,7 +475,8 @@ export function fetchAgencyAlerts(
         now,
         timeZone: options.timeZone,
         knownStopIds: staticScope?.stopIds,
-        knownRouteIds: seededRoutes && new Set(seededRoutes.keys()),
+        knownRouteIds: stopsBuses && seededRoutes ? new Set(seededRoutes.keys()) : undefined,
+        seededRouteNames: seededRoutes,
         manifest: options.manifest,
         locale,
         stationIndex: options.stationIndex,
