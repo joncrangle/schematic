@@ -1,0 +1,1421 @@
+{
+  "viewBoxWidth": 1453,
+  "viewBoxHeight": 1266,
+  "lines": [
+    {
+      "id": "C",
+      "name": "Route C",
+      "color": "#DB002C",
+      "points": [
+        {
+          "x": 520,
+          "y": 600
+        },
+        {
+          "x": 480,
+          "y": 600
+        },
+        {
+          "x": 376,
+          "y": 496
+        },
+        {
+          "x": 376,
+          "y": 416
+        },
+        {
+          "x": 340,
+          "y": 380
+        },
+        {
+          "x": 330,
+          "y": 380
+        },
+        {
+          "x": 220,
+          "y": 270
+        },
+        {
+          "x": 220,
+          "y": 220
+        },
+        {
+          "x": 280,
+          "y": 220
+        },
+        {
+          "x": 280,
+          "y": 160
+        },
+        {
+          "x": 320,
+          "y": 120
+        },
+        {
+          "x": 460,
+          "y": 120
+        },
+        {
+          "x": 480,
+          "y": 140
+        },
+        {
+          "x": 480,
+          "y": 280
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 880,
+          "y": 240
+        },
+        {
+          "x": 920,
+          "y": 280
+        },
+        {
+          "x": 920,
+          "y": 360
+        },
+        {
+          "x": 800,
+          "y": 480
+        },
+        {
+          "x": 740,
+          "y": 480
+        },
+        {
+          "x": 740,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Route E",
+      "color": "#707000",
+      "points": [
+        {
+          "x": 780,
+          "y": 852
+        },
+        {
+          "x": 932,
+          "y": 852
+        },
+        {
+          "x": 1000,
+          "y": 784
+        },
+        {
+          "x": 1000,
+          "y": 740
+        },
+        {
+          "x": 940,
+          "y": 680
+        },
+        {
+          "x": 840,
+          "y": 680
+        },
+        {
+          "x": 680,
+          "y": 520
+        },
+        {
+          "x": 660,
+          "y": 520
+        },
+        {
+          "x": 680,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 560
+        },
+        {
+          "x": 960,
+          "y": 560
+        },
+        {
+          "x": 1080,
+          "y": 440
+        },
+        {
+          "x": 1060,
+          "y": 420
+        },
+        {
+          "x": 860,
+          "y": 420
+        },
+        {
+          "x": 900,
+          "y": 380
+        },
+        {
+          "x": 980,
+          "y": 380
+        },
+        {
+          "x": 1020,
+          "y": 340
+        },
+        {
+          "x": 1020,
+          "y": 320
+        },
+        {
+          "x": 928,
+          "y": 320
+        },
+        {
+          "x": 928,
+          "y": 368
+        },
+        {
+          "x": 808,
+          "y": 488
+        },
+        {
+          "x": 748,
+          "y": 488
+        },
+        {
+          "x": 748,
+          "y": 528
+        },
+        {
+          "x": 668,
+          "y": 528
+        },
+        {
+          "x": 668,
+          "y": 700
+        },
+        {
+          "x": 780,
+          "y": 812
+        },
+        {
+          "x": 780,
+          "y": 852
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Route D",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 1220,
+          "y": 1180
+        },
+        {
+          "x": 1140,
+          "y": 1100
+        },
+        {
+          "x": 960,
+          "y": 1100
+        },
+        {
+          "x": 780,
+          "y": 920
+        },
+        {
+          "x": 780,
+          "y": 868
+        },
+        {
+          "x": 624,
+          "y": 868
+        },
+        {
+          "x": 528,
+          "y": 772
+        },
+        {
+          "x": 528,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 632
+        },
+        {
+          "x": 600,
+          "y": 632
+        },
+        {
+          "x": 668,
+          "y": 700
+        },
+        {
+          "x": 780,
+          "y": 812
+        },
+        {
+          "x": 780,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "A",
+      "name": "Route A",
+      "color": "#9900FF",
+      "points": [
+        {
+          "x": 780,
+          "y": 860
+        },
+        {
+          "x": 620,
+          "y": 860
+        },
+        {
+          "x": 520,
+          "y": 760
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 720,
+          "y": 320
+        },
+        {
+          "x": 720,
+          "y": 460
+        },
+        {
+          "x": 740,
+          "y": 480
+        },
+        {
+          "x": 740,
+          "y": 520
+        },
+        {
+          "x": 660,
+          "y": 520
+        },
+        {
+          "x": 660,
+          "y": 700
+        },
+        {
+          "x": 780,
+          "y": 820
+        },
+        {
+          "x": 780,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Route B",
+      "color": "#008000",
+      "points": [
+        {
+          "x": 772,
+          "y": 852
+        },
+        {
+          "x": 616,
+          "y": 852
+        },
+        {
+          "x": 512,
+          "y": 748
+        },
+        {
+          "x": 512,
+          "y": 312
+        },
+        {
+          "x": 712,
+          "y": 312
+        },
+        {
+          "x": 712,
+          "y": 452
+        },
+        {
+          "x": 652,
+          "y": 512
+        },
+        {
+          "x": 652,
+          "y": 700
+        },
+        {
+          "x": 772,
+          "y": 820
+        },
+        {
+          "x": 772,
+          "y": 852
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "name": "Route H",
+      "color": "#FF6400",
+      "points": [
+        {
+          "x": 860,
+          "y": 1000
+        },
+        {
+          "x": 788,
+          "y": 928
+        },
+        {
+          "x": 788,
+          "y": 852
+        },
+        {
+          "x": 840,
+          "y": 800
+        },
+        {
+          "x": 840,
+          "y": 770
+        }
+      ]
+    },
+    {
+      "id": "AFCOM",
+      "name": "American Falls Commuter",
+      "color": "#0060AE",
+      "points": [
+        {
+          "x": 1140,
+          "y": 1100
+        },
+        {
+          "x": 1280,
+          "y": 960
+        },
+        {
+          "x": 1280,
+          "y": 120
+        },
+        {
+          "x": 1220,
+          "y": 60
+        },
+        {
+          "x": 580,
+          "y": 60
+        },
+        {
+          "x": 520,
+          "y": 120
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 180,
+          "y": 320
+        },
+        {
+          "x": 140,
+          "y": 360
+        },
+        {
+          "x": 140,
+          "y": 920
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "isu",
+      "name": "Idaho State University",
+      "x": 780,
+      "y": 860,
+      "lines": ["A", "B", "D", "E", "H"],
+      "label": {
+        "x": 814,
+        "y": 890,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "library",
+      "name": "Marshall Public Library",
+      "x": 620,
+      "y": 860,
+      "lines": ["A", "B", "D"],
+      "label": {
+        "x": 620,
+        "y": 902,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westwood-mall",
+      "name": "Westwood Mall",
+      "x": 520,
+      "y": 600,
+      "lines": ["A", "B", "C", "D"],
+      "label": {
+        "x": 484,
+        "y": 616,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pocatello-square",
+      "name": "Pocatello Square",
+      "x": 520,
+      "y": 320,
+      "lines": ["A", "B", "C", "AFCOM"],
+      "label": {
+        "x": 544,
+        "y": 352,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cedar-warren",
+      "name": "Cedar at Warren",
+      "x": 660,
+      "y": 520,
+      "lines": ["A", "B", "C", "E"],
+      "label": {
+        "x": 644,
+        "y": 492,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sixth-sublette",
+      "name": "6th at Sublette",
+      "x": 660,
+      "y": 700,
+      "lines": ["A", "B", "D", "E"],
+      "label": {
+        "x": 690,
+        "y": 688,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-day",
+      "name": "Main at Day",
+      "x": 520,
+      "y": 740,
+      "lines": ["A", "D"],
+      "label": {
+        "x": 482,
+        "y": 740,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cedar-poole",
+      "name": "Cedar at Poole",
+      "x": 520,
+      "y": 500,
+      "lines": ["A", "B"],
+      "label": {
+        "x": 494,
+        "y": 500,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "yellowstone-griffith",
+      "name": "Yellowstone at Griffith",
+      "x": 720,
+      "y": 390,
+      "lines": ["A", "B"],
+      "label": {
+        "x": 690,
+        "y": 390,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "jefferson-alameda",
+      "name": "Jefferson at Alameda",
+      "x": 740,
+      "y": 480,
+      "lines": ["A", "C", "E"],
+      "label": {
+        "x": 760,
+        "y": 508,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hawthorne-jensen",
+      "name": "Hawthorne at Jensen",
+      "x": 376,
+      "y": 470,
+      "lines": ["C"],
+      "label": {
+        "x": 350,
+        "y": 470,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "quinn-henderson",
+      "name": "Quinn at Henderson",
+      "x": 330,
+      "y": 380,
+      "lines": ["C"],
+      "label": {
+        "x": 310,
+        "y": 408,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "philbin-chubbuck",
+      "name": "Philbin at Chubbuck",
+      "x": 220,
+      "y": 260,
+      "lines": ["C"],
+      "label": {
+        "x": 194,
+        "y": 260,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hawthorne-chubbuck",
+      "name": "Hawthorne at Chubbuck",
+      "x": 280,
+      "y": 220,
+      "lines": ["C"],
+      "label": {
+        "x": 300,
+        "y": 248,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "siphon-eve",
+      "name": "Siphon at Eve",
+      "x": 440,
+      "y": 120,
+      "lines": ["C"],
+      "label": {
+        "x": 440,
+        "y": 90,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "yellowstone-smiths",
+      "name": "Yellowstone at Smith's",
+      "x": 480,
+      "y": 210,
+      "lines": ["C"],
+      "label": {
+        "x": 454,
+        "y": 210,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hiline-bluebird",
+      "name": "Hiline at Bluebird",
+      "x": 660,
+      "y": 240,
+      "lines": ["C"],
+      "label": {
+        "x": 660,
+        "y": 210,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "highland-high",
+      "name": "Highland High School",
+      "x": 920,
+      "y": 320,
+      "lines": ["C", "E"],
+      "label": {
+        "x": 894,
+        "y": 320,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bench-pocatello-creek",
+      "name": "Bench at Pocatello Creek",
+      "x": 860,
+      "y": 420,
+      "lines": ["C", "E"],
+      "label": {
+        "x": 880,
+        "y": 448,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "franklin",
+      "name": "Franklin Middle School",
+      "x": 940,
+      "y": 860,
+      "lines": ["E"],
+      "label": {
+        "x": 964,
+        "y": 888,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "medical-center",
+      "name": "Portneuf Medical Center",
+      "x": 1000,
+      "y": 760,
+      "lines": ["E"],
+      "label": {
+        "x": 1026,
+        "y": 760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fifteenth-lander",
+      "name": "15th at Lander",
+      "x": 840,
+      "y": 680,
+      "lines": ["E"],
+      "label": {
+        "x": 840,
+        "y": 714,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hyde-eastridge",
+      "name": "Hyde at Eastridge",
+      "x": 840,
+      "y": 560,
+      "lines": ["E"],
+      "label": {
+        "x": 840,
+        "y": 594,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "booth-darrel",
+      "name": "Booth at Darrel Loop",
+      "x": 1080,
+      "y": 440,
+      "lines": ["E"],
+      "label": {
+        "x": 1106,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fairway-lois",
+      "name": "Fairway at Lois Lane",
+      "x": 1020,
+      "y": 330,
+      "lines": ["E"],
+      "label": {
+        "x": 1046,
+        "y": 330,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "iccu-dome",
+      "name": "ICCU Dome",
+      "x": 840,
+      "y": 770,
+      "lines": ["H"],
+      "label": {
+        "x": 866,
+        "y": 770,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bengal-creek",
+      "name": "Bengal Creek",
+      "x": 860,
+      "y": 1000,
+      "lines": ["D", "H"],
+      "label": {
+        "x": 840,
+        "y": 1028,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "prt-transit-center",
+      "name": "PRT Transit Center",
+      "x": 1140,
+      "y": 1100,
+      "lines": ["D", "AFCOM"],
+      "label": {
+        "x": 1120,
+        "y": 1076,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "century-high",
+      "name": "Century High School",
+      "x": 1220,
+      "y": 1180,
+      "lines": ["D"],
+      "label": {
+        "x": 1246,
+        "y": 1180,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "american-falls",
+      "name": "American Falls (Fort Hall Ave)",
+      "x": 140,
+      "y": 800,
+      "lines": ["AFCOM"],
+      "label": {
+        "x": 166,
+        "y": 800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lamb-weston",
+      "name": "Lamb Weston",
+      "x": 140,
+      "y": 920,
+      "lines": ["AFCOM"],
+      "label": {
+        "x": 166,
+        "y": 920,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "C": [
+      "westwood-mall",
+      "hawthorne-jensen",
+      "quinn-henderson",
+      "philbin-chubbuck",
+      "hawthorne-chubbuck",
+      "siphon-eve",
+      "yellowstone-smiths",
+      "pocatello-square",
+      "hiline-bluebird",
+      "highland-high",
+      "bench-pocatello-creek",
+      "jefferson-alameda",
+      "cedar-warren"
+    ],
+    "E": [
+      "isu",
+      "franklin",
+      "medical-center",
+      "fifteenth-lander",
+      "cedar-warren",
+      "hyde-eastridge",
+      "booth-darrel",
+      "bench-pocatello-creek",
+      "fairway-lois",
+      "highland-high",
+      "jefferson-alameda",
+      "sixth-sublette"
+    ],
+    "D": [
+      "century-high",
+      "prt-transit-center",
+      "bengal-creek",
+      "isu",
+      "library",
+      "main-day",
+      "westwood-mall",
+      "sixth-sublette"
+    ],
+    "A": [
+      "isu",
+      "library",
+      "main-day",
+      "westwood-mall",
+      "cedar-poole",
+      "pocatello-square",
+      "yellowstone-griffith",
+      "jefferson-alameda",
+      "cedar-warren",
+      "sixth-sublette"
+    ],
+    "B": [
+      "isu",
+      "library",
+      "westwood-mall",
+      "cedar-poole",
+      "pocatello-square",
+      "yellowstone-griffith",
+      "cedar-warren",
+      "sixth-sublette"
+    ],
+    "H": ["bengal-creek", "isu", "iccu-dome"],
+    "AFCOM": ["prt-transit-center", "pocatello-square", "american-falls", "lamb-weston"]
+  },
+  "stationAliases": {
+    "code:147": "isu",
+    "code:161": "isu",
+    "code:39": "library",
+    "code:300": "library",
+    "code:184": "library",
+    "code:266": "westwood-mall",
+    "code:265": "westwood-mall",
+    "code:227": "pocatello-square",
+    "code:138": "pocatello-square",
+    "code:139": "pocatello-square",
+    "code:228": "pocatello-square",
+    "code:74": "cedar-warren",
+    "code:25": "sixth-sublette",
+    "code:171": "main-day",
+    "code:67": "cedar-poole",
+    "code:68": "cedar-poole",
+    "code:69": "cedar-poole",
+    "code:72": "cedar-poole",
+    "code:270": "yellowstone-griffith",
+    "code:271": "yellowstone-griffith",
+    "code:162": "jefferson-alameda",
+    "code:125": "hawthorne-jensen",
+    "code:245": "quinn-henderson",
+    "code:215": "philbin-chubbuck",
+    "code:121": "hawthorne-chubbuck",
+    "code:255": "siphon-eve",
+    "code:279": "yellowstone-smiths",
+    "code:133": "hiline-bluebird",
+    "code:132": "highland-high",
+    "code:204": "highland-high",
+    "code:55": "bench-pocatello-creek",
+    "code:54": "bench-pocatello-creek",
+    "code:112": "franklin",
+    "code:242": "medical-center",
+    "code:241": "medical-center",
+    "code:1": "fifteenth-lander",
+    "code:140": "hyde-eastridge",
+    "code:59": "booth-darrel",
+    "code:104": "fairway-lois",
+    "code:149": "iccu-dome",
+    "code:150": "iccu-dome",
+    "code:148": "iccu-dome",
+    "code:56": "bengal-creek",
+    "code:7": "bengal-creek",
+    "code:243": "prt-transit-center",
+    "code:43": "prt-transit-center",
+    "code:84": "century-high",
+    "code:301": "american-falls",
+    "code:302": "american-falls",
+    "code:307": "lamb-weston",
+    "code:303": "lamb-weston"
+  },
+  "badges": [
+    {
+      "line": "C",
+      "num": "C",
+      "x": 780,
+      "y": 208,
+      "color": "#DB002C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "C",
+      "num": "C",
+      "x": 348,
+      "y": 88,
+      "color": "#DB002C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "E",
+      "num": "E",
+      "x": 900,
+      "y": 648,
+      "color": "#707000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "E",
+      "num": "E",
+      "x": 968,
+      "y": 350,
+      "color": "#707000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "D",
+      "num": "D",
+      "x": 1040,
+      "y": 1132,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "A",
+      "num": "A",
+      "x": 728,
+      "y": 899,
+      "color": "#9900FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "B",
+      "num": "B",
+      "x": 479,
+      "y": 560,
+      "color": "#008000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "H",
+      "num": "H",
+      "x": 847,
+      "y": 940,
+      "color": "#FF6400",
+      "textColor": "#000000"
+    },
+    {
+      "line": "AFCOM",
+      "num": "AFC",
+      "x": 1313,
+      "y": 600,
+      "color": "#0060AE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "AFCOM",
+      "num": "AFC",
+      "x": 173,
+      "y": 560,
+      "color": "#0060AE",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 26,
+      "maxX": 1413,
+      "minY": 20,
+      "maxY": 1226
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -112.9125,
+    "refLonEast": -112.3719,
+    "refXWest": -87,
+    "refXEast": 847,
+    "refLatNorth": 42.9349,
+    "refLatSouth": 42.7658,
+    "refYNorth": 241,
+    "refYSouth": 1276
+  },
+  "stationIndex": [
+    {
+      "id": "19f33eb3-37fe-4f06-bcfd-2d2fd70fc79c",
+      "schematicId": "fifteenth-lander",
+      "name": "15th at Lander",
+      "lat": 42.8745782337797,
+      "lon": -112.435143437469,
+      "lines": ["E"],
+      "platformIds": ["19f33eb3-37fe-4f06-bcfd-2d2fd70fc79c"],
+      "departureRouteIds": ["E", "I"]
+    },
+    {
+      "id": "af561d12-b698-4e3a-a1ed-fabe7886c7a5",
+      "schematicId": "sixth-sublette",
+      "name": "6th at Sublette",
+      "lat": 42.8723912050362,
+      "lon": -112.448464293853,
+      "lines": ["A", "B", "D", "E"],
+      "platformIds": ["af561d12-b698-4e3a-a1ed-fabe7886c7a5"],
+      "departureRouteIds": ["A", "B", "D", "E"]
+    },
+    {
+      "id": "american-falls",
+      "schematicId": "american-falls",
+      "name": "American Falls (Fort Hall Ave)",
+      "lat": 42.7848314739536,
+      "lon": -112.855867278522,
+      "lines": ["AFCOM"],
+      "platformIds": [
+        "0eed084e-0122-4c73-87f6-45a83a3bdd17",
+        "10322b1d-5371-442b-8c5a-f8b0df82d97e"
+      ],
+      "departureRouteIds": ["AFCOM"]
+    },
+    {
+      "id": "bench-pocatello-creek",
+      "schematicId": "bench-pocatello-creek",
+      "name": "Bench at Pocatello Creek",
+      "lat": 42.8992967168569,
+      "lon": -112.433609056186,
+      "lines": ["C", "E"],
+      "platformIds": [
+        "e36f7e40-b1b4-425d-90a1-7f6692b831f2",
+        "e86e5db3-bf25-4557-8125-a0c74d633fbb"
+      ],
+      "departureRouteIds": ["C", "E"]
+    },
+    {
+      "id": "bengal-creek",
+      "schematicId": "bengal-creek",
+      "name": "Bengal Creek",
+      "lat": 42.8502179675102,
+      "lon": -112.427768454517,
+      "lines": ["D", "H"],
+      "platformIds": [
+        "d44473bd-1cf9-4e6c-9b46-b251b6fcb8a6",
+        "f4291973-76be-4982-ae9a-6dce82ebf8e0"
+      ],
+      "departureRouteIds": ["D", "H", "I"]
+    },
+    {
+      "id": "154c3a42-b616-47e5-ac19-3d7dff63b57a",
+      "schematicId": "booth-darrel",
+      "name": "Booth at Darrel Loop",
+      "lat": 42.8975401100666,
+      "lon": -112.420101444806,
+      "lines": ["E"],
+      "platformIds": ["154c3a42-b616-47e5-ac19-3d7dff63b57a"],
+      "departureRouteIds": ["E", "I"]
+    },
+    {
+      "id": "cedar-poole",
+      "schematicId": "cedar-poole",
+      "name": "Cedar at Poole",
+      "lat": 42.8877533111521,
+      "lon": -112.460292841566,
+      "lines": ["A", "B"],
+      "platformIds": [
+        "23d29533-66a7-4dd2-9c4c-c7b96ee8d413",
+        "2c72b3a1-1e8a-45d5-99b1-d12deca84b20",
+        "59200008-5fc6-4989-b829-f47b2f638d25",
+        "b392ec2f-b982-40bb-97b1-04b0bcff210f"
+      ],
+      "departureRouteIds": ["A", "B"]
+    },
+    {
+      "id": "3a2343f6-8b4c-4476-8e2d-363380df3338",
+      "schematicId": "cedar-warren",
+      "name": "Cedar at Warren",
+      "lat": 42.8877965460779,
+      "lon": -112.449419160738,
+      "lines": ["A", "B", "C", "E"],
+      "platformIds": ["3a2343f6-8b4c-4476-8e2d-363380df3338"],
+      "departureRouteIds": ["A", "B", "C", "E"]
+    },
+    {
+      "id": "8075e4bb-c0f9-41e6-8597-77725a522a03",
+      "schematicId": "century-high",
+      "name": "Century High School",
+      "lat": 42.808016,
+      "lon": -112.371869,
+      "lines": ["D"],
+      "platformIds": ["8075e4bb-c0f9-41e6-8597-77725a522a03"],
+      "departureRouteIds": ["D"]
+    },
+    {
+      "id": "25a0b46a-7209-4e77-9919-4bb705333b04",
+      "schematicId": "fairway-lois",
+      "name": "Fairway at Lois Lane",
+      "lat": 42.9101653360164,
+      "lon": -112.415191167663,
+      "lines": ["E"],
+      "platformIds": ["25a0b46a-7209-4e77-9919-4bb705333b04"],
+      "departureRouteIds": ["E"]
+    },
+    {
+      "id": "fc2094ee-f40f-46ce-9edb-b9f54df2f828",
+      "schematicId": "franklin",
+      "name": "Franklin Middle School",
+      "lat": 42.8673044298714,
+      "lon": -112.418402100154,
+      "lines": ["E"],
+      "platformIds": ["fc2094ee-f40f-46ce-9edb-b9f54df2f828"],
+      "departureRouteIds": ["E"]
+    },
+    {
+      "id": "dc722ce9-fffc-49c8-9235-c8dec0cf1565",
+      "schematicId": "hawthorne-chubbuck",
+      "name": "Hawthorne at Chubbuck",
+      "lat": 42.9211126785293,
+      "lon": -112.476215215117,
+      "lines": ["C"],
+      "platformIds": ["dc722ce9-fffc-49c8-9235-c8dec0cf1565"],
+      "departureRouteIds": ["C"]
+    },
+    {
+      "id": "5c872268-f6d0-4fe4-8ed0-e435c0cee654",
+      "schematicId": "hawthorne-jensen",
+      "name": "Hawthorne at Jensen",
+      "lat": 42.8980667028173,
+      "lon": -112.47602206336,
+      "lines": ["C"],
+      "platformIds": ["5c872268-f6d0-4fe4-8ed0-e435c0cee654"],
+      "departureRouteIds": ["C", "G"]
+    },
+    {
+      "id": "highland-high",
+      "schematicId": "highland-high",
+      "name": "Highland High School",
+      "lat": 42.9095366895515,
+      "lon": -112.426016568687,
+      "lines": ["C", "E"],
+      "platformIds": [
+        "0887ace0-d021-43e3-90fd-440a63c7865f",
+        "3beba8a5-27d3-4d4c-85e3-83709adc312c"
+      ],
+      "departureRouteIds": ["C", "E"]
+    },
+    {
+      "id": "32ab540d-c61e-438e-b602-5894e908e6fe",
+      "schematicId": "hiline-bluebird",
+      "name": "Hiline at Bluebird",
+      "lat": 42.9189127786863,
+      "lon": -112.453169663704,
+      "lines": ["C"],
+      "platformIds": ["32ab540d-c61e-438e-b602-5894e908e6fe"],
+      "departureRouteIds": ["C"]
+    },
+    {
+      "id": "77daedc5-d64f-4ab2-b0a3-0b79b0b30078",
+      "schematicId": "hyde-eastridge",
+      "name": "Hyde at Eastridge",
+      "lat": 42.8863548136034,
+      "lon": -112.436645318321,
+      "lines": ["E"],
+      "platformIds": ["77daedc5-d64f-4ab2-b0a3-0b79b0b30078"],
+      "departureRouteIds": ["E", "I"]
+    },
+    {
+      "id": "iccu-dome",
+      "schematicId": "iccu-dome",
+      "name": "ICCU Dome",
+      "lat": 42.8716662342009,
+      "lon": -112.428598099028,
+      "lines": ["H"],
+      "platformIds": [
+        "063c5e56-d51a-4fa8-8f32-f7c4126d4926",
+        "b06fb114-2ffb-4a1f-be54-37dbe857bec6",
+        "f2223f96-9236-49a9-898d-946a3e1bdb19"
+      ],
+      "departureRouteIds": ["H"]
+    },
+    {
+      "id": "isu",
+      "schematicId": "isu",
+      "name": "Idaho State University",
+      "lat": 42.862,
+      "lon": -112.432889,
+      "lines": ["A", "B", "D", "E", "H"],
+      "platformIds": [
+        "44927b7d-2216-401e-a1fb-7744b30fe978",
+        "795cc24f-e92a-4ecf-be0f-b74c94ad9cdc"
+      ],
+      "departureRouteIds": ["A", "B", "D", "E", "H", "I"]
+    },
+    {
+      "id": "0fd08363-f045-47ca-acc4-826fad9c5c96",
+      "schematicId": "jefferson-alameda",
+      "name": "Jefferson at Alameda",
+      "lat": 42.8906420952241,
+      "lon": -112.441613167284,
+      "lines": ["A", "C", "E"],
+      "platformIds": ["0fd08363-f045-47ca-acc4-826fad9c5c96"],
+      "departureRouteIds": ["A", "C", "E"]
+    },
+    {
+      "id": "lamb-weston",
+      "schematicId": "lamb-weston",
+      "name": "Lamb Weston",
+      "lat": 42.7657128882041,
+      "lon": -112.910169807665,
+      "lines": ["AFCOM"],
+      "platformIds": [
+        "2f19a833-d64a-4f9b-b16e-92cf691b933e",
+        "e4428d68-2247-4859-beed-0f7b5de963d9"
+      ],
+      "departureRouteIds": ["AFCOM"]
+    },
+    {
+      "id": "c74a73e8-6083-42cb-b4db-be3ec35764e8",
+      "schematicId": "main-day",
+      "name": "Main at Day",
+      "lat": 42.8720059239394,
+      "lon": -112.462063100401,
+      "lines": ["A", "D"],
+      "platformIds": ["c74a73e8-6083-42cb-b4db-be3ec35764e8"],
+      "departureRouteIds": ["A", "D", "G"]
+    },
+    {
+      "id": "library",
+      "schematicId": "library",
+      "name": "Marshall Public Library",
+      "lat": 42.8604387252191,
+      "lon": -112.450409728919,
+      "lines": ["A", "B", "D"],
+      "platformIds": [
+        "54bc6411-60f2-46fc-95f6-69bbf7fa72a1",
+        "e8a733b8-5ece-4244-8b79-072c3475c888",
+        "f4ccedb9-fa09-41c4-9bd8-608160f3d6f1"
+      ],
+      "departureRouteIds": ["A", "B", "D", "G"]
+    },
+    {
+      "id": "7ff6676a-accb-423a-861a-a6c351c0b0a7",
+      "schematicId": "philbin-chubbuck",
+      "name": "Philbin at Chubbuck",
+      "lat": 42.9190659885391,
+      "lon": -112.495929461273,
+      "lines": ["C"],
+      "platformIds": ["7ff6676a-accb-423a-861a-a6c351c0b0a7"],
+      "departureRouteIds": ["C"]
+    },
+    {
+      "id": "pocatello-square",
+      "schematicId": "pocatello-square",
+      "name": "Pocatello Square",
+      "lat": 42.90775,
+      "lon": -112.4635,
+      "lines": ["A", "AFCOM", "B", "C"],
+      "platformIds": [
+        "10386f35-0d45-48d5-bac7-86c9fa151b86",
+        "843bc423-5009-44bd-8dc8-24a71ad63b85",
+        "9b56cd0e-293d-4421-a7d9-35040adf7e81",
+        "cc319ef1-ff44-4375-9ce9-0cf60c75e198"
+      ],
+      "departureRouteIds": ["A", "AFCOM", "B", "C"]
+    },
+    {
+      "id": "medical-center",
+      "schematicId": "medical-center",
+      "name": "Portneuf Medical Center",
+      "lat": 42.8738931229131,
+      "lon": -112.419877581227,
+      "lines": ["E"],
+      "platformIds": [
+        "6de5a318-ce47-436a-9d72-dfd2b7230048",
+        "7d51668d-9144-435a-b4c2-a62914949d55"
+      ],
+      "departureRouteIds": ["E"]
+    },
+    {
+      "id": "prt-transit-center",
+      "schematicId": "prt-transit-center",
+      "name": "PRT Transit Center",
+      "lat": 42.8236466621466,
+      "lon": -112.390410101554,
+      "lines": ["AFCOM", "D"],
+      "platformIds": [
+        "89e0df5b-cc49-4eeb-b0b6-0d2fffa526e4",
+        "f9c0fc3d-8bf6-4c8d-8103-4150ba29bbf2"
+      ],
+      "departureRouteIds": ["AFCOM", "D", "G", "I"]
+    },
+    {
+      "id": "9ed723b4-d020-4e63-8282-5599a4c2aa15",
+      "schematicId": "quinn-henderson",
+      "name": "Quinn at Henderson",
+      "lat": 42.905736,
+      "lon": -112.485457,
+      "lines": ["C"],
+      "platformIds": ["9ed723b4-d020-4e63-8282-5599a4c2aa15"],
+      "departureRouteIds": ["C", "G", "I"]
+    },
+    {
+      "id": "f9f56c50-7484-439a-b136-870c85b36dff",
+      "schematicId": "siphon-eve",
+      "name": "Siphon at Eve",
+      "lat": 42.9349388218532,
+      "lon": -112.471580355614,
+      "lines": ["C"],
+      "platformIds": ["f9f56c50-7484-439a-b136-870c85b36dff"],
+      "departureRouteIds": ["C"]
+    },
+    {
+      "id": "westwood-mall",
+      "schematicId": "westwood-mall",
+      "name": "Westwood Mall",
+      "lat": 42.8795351013888,
+      "lon": -112.461408308791,
+      "lines": ["A", "B", "C", "D"],
+      "platformIds": [
+        "a83f0a4e-cef1-401b-b045-e5cbf331b9cf",
+        "f9486a95-986a-4031-a243-99779c54a315"
+      ],
+      "departureRouteIds": ["A", "B", "C", "D"]
+    },
+    {
+      "id": "yellowstone-griffith",
+      "schematicId": "yellowstone-griffith",
+      "name": "Yellowstone at Griffith",
+      "lat": 42.9006202580576,
+      "lon": -112.451398632013,
+      "lines": ["A", "B"],
+      "platformIds": [
+        "1f60a020-a676-4460-bf9e-ea121a06c094",
+        "89948fef-20c7-48ca-9091-e6772af49345"
+      ],
+      "departureRouteIds": ["A", "B"]
+    },
+    {
+      "id": "50bcbb24-bc61-4f4f-a162-115879dd4b59",
+      "schematicId": "yellowstone-smiths",
+      "name": "Yellowstone at Smith's",
+      "lat": 42.9222322402575,
+      "lon": -112.466451969406,
+      "lines": ["C"],
+      "platformIds": ["50bcbb24-bc61-4f4f-a162-115879dd4b59"],
+      "departureRouteIds": ["C"]
+    }
+  ]
+}

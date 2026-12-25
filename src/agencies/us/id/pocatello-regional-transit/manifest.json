@@ -1,0 +1,244 @@
+{
+  "id": "pocatello-regional-transit",
+  "name": "Pocatello Regional Transit",
+  "serviceArea": "Pocatello",
+  "shortName": "PRT",
+  "locale": "en-US",
+  "timezone": "America/Boise",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "id"
+  },
+  "bounds": [
+    {
+      "minLat": 42.894525,
+      "maxLat": 42.937,
+      "minLon": -112.4979,
+      "maxLon": -112.3699
+    },
+    {
+      "minLat": 42.806,
+      "maxLat": 42.892125,
+      "minLon": -112.4979,
+      "maxLon": -112.3699
+    },
+    {
+      "minLat": 42.892125,
+      "maxLat": 42.894525,
+      "minLon": -112.4979,
+      "maxLon": -112.443348
+    },
+    {
+      "minLat": 42.892125,
+      "maxLat": 42.894525,
+      "minLon": -112.440348,
+      "maxLon": -112.3699
+    },
+    {
+      "minLat": 42.7637,
+      "maxLat": 42.7868,
+      "minLon": -112.9169,
+      "maxLon": -112.8536
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Idaho State University",
+      "lat": 42.8625,
+      "lon": -112.4305
+    },
+    {
+      "name": "Westwood Mall",
+      "lat": 42.889,
+      "lon": -112.456
+    },
+    {
+      "name": "PRT Transit Center",
+      "lat": 42.834,
+      "lon": -112.415
+    }
+  ],
+  "popularSurfaceRoutes": ["A", "B", "C", "D", "E", "H", "AFCOM"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Pocatello Regional Transit",
+    "url": "https://pocatellotransit.com/",
+    "license": "PRT provides this GTFS data as a public service. No explicit data licence was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "defaultColor": "#0060AE",
+    "defaultTextColor": "#FFFFFF",
+    "feeds": [
+      {
+        "name": "Pocatello Regional Transit GTFS",
+        "url": "https://pocatellotransit.com/gtfs/pocatello-regional-transit-gtfs.zip?v=current",
+        "cacheFileName": "pocatello-regional-transit-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "tripspark",
+        "format": "json",
+        "url": "https://myride.pocatellotransit.com",
+        "dateTimezone": "America/Boise",
+        "vehicleTimeZone": "America/Boise",
+        "pollIntervalSeconds": 60
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "tripspark-advisories",
+      "url": "https://myride.pocatellotransit.com",
+      "pollIntervalSeconds": 180,
+      "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://pocatellotransit.com/rider-alerts/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "requestTimeoutMs": 8000,
+      "noticeBlocks": {
+        "block": ".wpb_text_column > div",
+        "sections": {
+          "heading": ["h2", "h3"]
+        },
+        "emptyTexts": ["Rider Alerts", "There are currently no rider alerts."]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["A", "B", "C", "D", "E", "H", "AFCOM"],
+    "datedSentencesTimezone": "America/Boise",
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "^limited services\\b(?![\\s\\S]*\\b(?:no (?:bus )?services?|suspen\\w+|until further notice|all routes)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "In observance of Christmas Day and New Year’s Day, PRT will be closed with no services.",
+        "url": "https://pocatellotransit.com/rider-alerts/"
+      },
+      {
+        "date": "2026-12-31",
+        "text": "The American Falls Commuter service will not operate on either day.",
+        "url": "https://pocatellotransit.com/rider-alerts/",
+        "routeIds": ["AFCOM"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "In observance of Christmas Day and New Year’s Day, PRT will be closed with no services.",
+        "url": "https://pocatellotransit.com/rider-alerts/"
+      }
+    ]
+  }
+}

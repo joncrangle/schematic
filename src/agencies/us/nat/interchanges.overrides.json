@@ -2971,6 +2971,18 @@
         "stationId": "fred-meyer",
         "stationName": "Fred Meyer (Water & Capitol)"
       }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Pocatello (SLE Office)",
+        "feedStopIds": ["c0d175b5-3c3c-485b-a494-79b42f01ac9f"]
+      },
+      "right": {
+        "agencyId": "pocatello-regional-transit",
+        "stationId": "jefferson-alameda",
+        "stationName": "Jefferson at Alameda"
+      }
     }
   ],
   "isolated": [

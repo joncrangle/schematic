@@ -3950,6 +3950,14 @@
       },
       "tripBuckets": 1
     },
+    "pocatello-regional-transit": {
+      "sourceHash": "e016b24426b57c8d8571f8ead83f9c6a290d1a94caaa0f6735b190603391ba3d",
+      "generation": "ced7f8a8e7a9cbcc7fb08fa4c63ef3e74c88f237b1ce081a49691a324b8d36b4",
+      "scope": {
+        "hash": "8437b128f15587f932e68039954d87c30f88c9b3a86d6bb3502f896648ce28ed",
+        "bytes": 13530
+      }
+    },
     "pocono-pony": {
       "sourceHash": "d11f62e1274c3912a1e24177c650c2b29cd34422bc3c343fe3cb2ff1f5cc464e",
       "generation": "13670b5912ba2821c708ebe063ac2cb4165e675122974d5be93a406a2236c3af",
