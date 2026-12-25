@@ -1,0 +1,174 @@
+{
+  "id": "antelope-valley",
+  "name": "Antelope Valley Transit Authority",
+  "shortName": "AVTA",
+  "serviceArea": "Lancaster and Palmdale",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.499,
+      "maxLat": 34.72,
+      "minLon": -118.25,
+      "maxLon": -117.82
+    },
+    {
+      "minLat": 34.0,
+      "maxLat": 34.4,
+      "minLon": -118.68,
+      "maxLon": -118.2
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "The Boulevard Transit Center",
+      "lat": 34.702,
+      "lon": -118.137
+    },
+    {
+      "name": "Owen Memorial Park",
+      "lat": 34.667,
+      "lon": -118.149
+    },
+    {
+      "name": "Palmdale Transportation Center",
+      "lat": 34.591,
+      "lon": -118.12
+    },
+    {
+      "name": "South Valley Transit Center",
+      "lat": 34.578,
+      "lon": -118.058
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "7", "11", "12", "4", "785"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Antelope Valley Transit Authority",
+    "url": "https://www.avta.com/track-it.php",
+    "license": "Data: Antelope Valley Transit Authority (AVTA) Track-It feeds. No explicit data licence was found; attribution is provided on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "AVTA GTFS",
+        "url": "https://track-it.avta.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "antelope-valley-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0072BB",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://track-it.avta.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://track-it.avta.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://track-it.avta.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "7", "11", "12", "785", "786", "787"],
+    "rules": [
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": [
+            "detour",
+            "detoured",
+            "reroute",
+            "rerouted",
+            "relocated",
+            "stop abandonment",
+            "stop closure",
+            "stop closed",
+            "unable to service"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 45,
+        "match": {
+          "textIncludes": [
+            "delay",
+            "delays",
+            "delayed",
+            "end service early",
+            "cancelled",
+            "canceled"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "textIncludes": ["lobby"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There will be no local or commuter bus service on Friday 12/25/2026 AND Friday 01/01/2027 in observance of both the Christmas Holiday and New Years Holiday.",
+        "url": "https://www.avta.com/rider-alerts.php"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There will be no local or commuter bus service on Friday 12/25/2026 AND Friday 01/01/2027 in observance of both the Christmas Holiday and New Years Holiday.",
+        "url": "https://www.avta.com/rider-alerts.php"
+      }
+    ]
+  }
+}

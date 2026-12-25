@@ -1,0 +1,779 @@
+{
+  "viewBoxWidth": 1640,
+  "viewBoxHeight": 1340,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1 Lancaster \u2013 Palmdale",
+      "color": "#ED3338",
+      "points": [
+        {
+          "x": 800,
+          "y": 100
+        },
+        {
+          "x": 800,
+          "y": 260
+        },
+        {
+          "x": 800,
+          "y": 440
+        },
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 800,
+          "y": 620
+        },
+        {
+          "x": 920,
+          "y": 740
+        },
+        {
+          "x": 960,
+          "y": 740
+        },
+        {
+          "x": 1120,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2 East/West Palmdale",
+      "color": "#9891C5",
+      "points": [
+        {
+          "x": 1120,
+          "y": 740
+        },
+        {
+          "x": 960,
+          "y": 740
+        },
+        {
+          "x": 680,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Route 7 Rancho Vista \u2013 Lancaster",
+      "color": "#00A85A",
+      "points": [
+        {
+          "x": 800,
+          "y": 100
+        },
+        {
+          "x": 640,
+          "y": 100
+        },
+        {
+          "x": 520,
+          "y": 220
+        },
+        {
+          "x": 520,
+          "y": 460
+        },
+        {
+          "x": 520,
+          "y": 500
+        },
+        {
+          "x": 640,
+          "y": 620
+        },
+        {
+          "x": 960,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Route 11 Avenue I",
+      "color": "#0072BB",
+      "points": [
+        {
+          "x": 1120,
+          "y": 320
+        },
+        {
+          "x": 980,
+          "y": 180
+        },
+        {
+          "x": 940,
+          "y": 180
+        },
+        {
+          "x": 880,
+          "y": 180
+        },
+        {
+          "x": 800,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Route 12 Avenue J",
+      "color": "#94BEE6",
+      "points": [
+        {
+          "x": 1120,
+          "y": 320
+        },
+        {
+          "x": 860,
+          "y": 320
+        },
+        {
+          "x": 800,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "785",
+      "name": "Route 785 Downtown Los Angeles",
+      "color": "#FFC20D",
+      "points": [
+        {
+          "x": 800,
+          "y": 260
+        },
+        {
+          "x": 920,
+          "y": 380
+        },
+        {
+          "x": 1400,
+          "y": 380
+        },
+        {
+          "x": 1460,
+          "y": 440
+        },
+        {
+          "x": 1460,
+          "y": 1220
+        }
+      ]
+    },
+    {
+      "id": "786",
+      "name": "Route 786 Century City \u2013 Hollywood",
+      "color": "#03B660",
+      "points": [
+        {
+          "x": 800,
+          "y": 260
+        },
+        {
+          "x": 920,
+          "y": 380
+        },
+        {
+          "x": 1280,
+          "y": 380
+        },
+        {
+          "x": 1340,
+          "y": 440
+        },
+        {
+          "x": 1340,
+          "y": 1000
+        },
+        {
+          "x": 1180,
+          "y": 1160
+        },
+        {
+          "x": 1220,
+          "y": 1200
+        },
+        {
+          "x": 1220,
+          "y": 1240
+        },
+        {
+          "x": 1300,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "787",
+      "name": "Route 787 West San Fernando Valley",
+      "color": "#E84036",
+      "points": [
+        {
+          "x": 800,
+          "y": 260
+        },
+        {
+          "x": 920,
+          "y": 380
+        },
+        {
+          "x": 1180,
+          "y": 380
+        },
+        {
+          "x": 1240,
+          "y": 440
+        },
+        {
+          "x": 1240,
+          "y": 840
+        },
+        {
+          "x": 1020,
+          "y": 1060
+        },
+        {
+          "x": 940,
+          "y": 1140
+        },
+        {
+          "x": 1020,
+          "y": 1220
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "boulevard-tc",
+      "name": "The Boulevard Transit Center",
+      "x": 800,
+      "y": 100,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 826,
+        "y": 100,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "owen",
+      "name": "Owen Memorial Park",
+      "x": 800,
+      "y": 260,
+      "lines": ["1", "11", "12", "785", "786", "787"],
+      "label": {
+        "x": 774,
+        "y": 260,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "avenue-m",
+      "name": "10th St West & Ave M-4",
+      "x": 800,
+      "y": 440,
+      "lines": ["1"],
+      "label": {
+        "x": 774,
+        "y": 440,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "technology",
+      "name": "10th St West & Technology Dr",
+      "x": 800,
+      "y": 560,
+      "lines": ["1"],
+      "label": {
+        "x": 826,
+        "y": 560,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "palmdale-9th",
+      "name": "Palmdale Blvd & 11th St East",
+      "x": 960,
+      "y": 740,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 960,
+        "y": 774,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-valley",
+      "name": "South Valley Transit Center",
+      "x": 1120,
+      "y": 740,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 1120,
+        "y": 708,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "av-mall",
+      "name": "AV Mall",
+      "x": 680,
+      "y": 740,
+      "lines": ["2"],
+      "label": {
+        "x": 680,
+        "y": 774,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rancho-vista",
+      "name": "Rancho Vista & Town Center",
+      "x": 520,
+      "y": 460,
+      "lines": ["7"],
+      "label": {
+        "x": 494,
+        "y": 460,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "palmdale-tc",
+      "name": "Palmdale Transportation Center",
+      "x": 960,
+      "y": 620,
+      "lines": ["7"],
+      "label": {
+        "x": 960,
+        "y": 588,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "avenue-j-20th",
+      "name": "Avenue J & 20th St East",
+      "x": 1120,
+      "y": 320,
+      "lines": ["11", "12"],
+      "label": {
+        "x": 1146,
+        "y": 320,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "avenue-i",
+      "name": "Avenue I & Fern",
+      "x": 940,
+      "y": 180,
+      "lines": ["11"],
+      "label": {
+        "x": 940,
+        "y": 148,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "plummer-mason",
+      "name": "Plummer & Mason",
+      "x": 1020,
+      "y": 1060,
+      "lines": ["787"],
+      "label": {
+        "x": 994,
+        "y": 1060,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "canoga-victory",
+      "name": "Canoga & Victory",
+      "x": 940,
+      "y": 1140,
+      "lines": ["787"],
+      "label": {
+        "x": 914,
+        "y": 1140,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "reseda-ventura",
+      "name": "Reseda & Ventura",
+      "x": 1020,
+      "y": 1220,
+      "lines": ["787"],
+      "label": {
+        "x": 994,
+        "y": 1220,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "century-city",
+      "name": "Century City",
+      "x": 1180,
+      "y": 1160,
+      "lines": ["786"],
+      "label": {
+        "x": 1154,
+        "y": 1160,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hollywood",
+      "name": "Highland & Hollywood",
+      "x": 1300,
+      "y": 1240,
+      "lines": ["786"],
+      "label": {
+        "x": 1300,
+        "y": 1274,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "x": 1460,
+      "y": 1220,
+      "lines": ["785"],
+      "label": {
+        "x": 1460,
+        "y": 1254,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["boulevard-tc", "owen", "avenue-m", "technology", "palmdale-9th", "south-valley"],
+    "2": ["south-valley", "palmdale-9th", "av-mall"],
+    "7": ["boulevard-tc", "rancho-vista", "palmdale-tc"],
+    "11": ["avenue-j-20th", "avenue-i", "owen"],
+    "12": ["avenue-j-20th", "owen"],
+    "785": ["owen", "union-station"],
+    "786": ["owen", "century-city", "hollywood"],
+    "787": ["owen", "plummer-mason", "canoga-victory", "reseda-ventura"]
+  },
+  "stationAliases": {
+    "id:1010": "boulevard-tc",
+    "id:1009": "owen",
+    "id:143": "avenue-m",
+    "id:266": "avenue-m",
+    "id:137": "technology",
+    "id:194": "technology",
+    "id:616": "technology",
+    "id:183": "palmdale-9th",
+    "id:197": "palmdale-9th",
+    "id:227": "palmdale-9th",
+    "id:23": "palmdale-9th",
+    "id:236": "palmdale-9th",
+    "id:276": "palmdale-9th",
+    "id:1007": "south-valley",
+    "id:28": "av-mall",
+    "id:1124": "rancho-vista",
+    "id:1125": "rancho-vista",
+    "id:706": "rancho-vista",
+    "id:713": "rancho-vista",
+    "id:1008": "palmdale-tc",
+    "id:1238": "avenue-j-20th",
+    "id:326": "avenue-j-20th",
+    "id:352": "avenue-j-20th",
+    "id:355": "avenue-j-20th",
+    "id:553": "avenue-j-20th",
+    "id:607": "avenue-j-20th",
+    "id:50": "avenue-i",
+    "id:632": "avenue-i",
+    "id:633": "avenue-i",
+    "id:670": "avenue-i",
+    "id:2005": "plummer-mason",
+    "id:2041": "plummer-mason",
+    "id:2013": "canoga-victory",
+    "id:2033": "canoga-victory",
+    "id:2023": "reseda-ventura",
+    "id:2024": "reseda-ventura",
+    "id:2089": "century-city",
+    "id:2095": "hollywood",
+    "id:2096": "hollywood",
+    "id:2059": "union-station"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 767,
+      "y": 350,
+      "color": "#ED3338",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 810,
+      "y": 707,
+      "color": "#9891C5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 487,
+      "y": 334,
+      "color": "#00A85A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 1071,
+      "y": 225,
+      "color": "#0072BB",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 994,
+      "y": 287,
+      "color": "#94BEE6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "785",
+      "num": "785",
+      "x": 1427,
+      "y": 830,
+      "color": "#FFC20D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "786",
+      "num": "786",
+      "x": 1307,
+      "y": 722,
+      "color": "#03B660",
+      "textColor": "#000000"
+    },
+    {
+      "line": "787",
+      "num": "787",
+      "x": 1207,
+      "y": 638,
+      "color": "#E84036",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 240,
+      "maxX": 1545,
+      "minY": 54,
+      "maxY": 1313
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.5976,
+    "refLonEast": -118.0578,
+    "refXWest": 940,
+    "refXEast": 1120,
+    "refLatNorth": 34.7039,
+    "refLatSouth": 34.055,
+    "refYNorth": 180,
+    "refYSouth": 1220
+  },
+  "stationIndex": [
+    {
+      "id": "avenue-m",
+      "schematicId": "avenue-m",
+      "name": "10th St West & Ave M-4",
+      "lat": 34.64193779,
+      "lon": -118.1476443,
+      "lines": ["1"],
+      "platformIds": ["143", "266"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "technology",
+      "schematicId": "technology",
+      "name": "10th St West & Technology Dr",
+      "lat": 34.59500838,
+      "lon": -118.1474509,
+      "lines": ["1"],
+      "platformIds": ["137", "194", "616"],
+      "departureRouteIds": ["1", "2", "7", "97"]
+    },
+    {
+      "id": "28",
+      "schematicId": "av-mall",
+      "name": "AV Mall",
+      "lat": 34.604157,
+      "lon": -118.156344,
+      "lines": ["2"],
+      "platformIds": ["28"],
+      "departureRouteIds": ["2", "3"]
+    },
+    {
+      "id": "avenue-i",
+      "schematicId": "avenue-i",
+      "name": "Avenue I & Fern",
+      "lat": 34.70393103,
+      "lon": -118.1471593,
+      "lines": ["11"],
+      "platformIds": ["50", "632", "633", "670"],
+      "departureRouteIds": ["1", "11", "4", "7", "9", "94"]
+    },
+    {
+      "id": "avenue-j-20th",
+      "schematicId": "avenue-j-20th",
+      "name": "Avenue J & 20th St East",
+      "lat": 34.68952147,
+      "lon": -118.0944661,
+      "lines": ["11", "12"],
+      "platformIds": ["1238", "326", "352", "355", "553", "607"],
+      "departureRouteIds": ["11", "12", "4", "50", "94"]
+    },
+    {
+      "id": "canoga-victory",
+      "schematicId": "canoga-victory",
+      "name": "Canoga & Victory",
+      "lat": 34.187822,
+      "lon": -118.597604,
+      "lines": ["787"],
+      "platformIds": ["2013", "2033"],
+      "departureRouteIds": ["787"]
+    },
+    {
+      "id": "2089",
+      "schematicId": "century-city",
+      "name": "Century City",
+      "lat": 34.05552622,
+      "lon": -118.4181164,
+      "lines": ["786"],
+      "platformIds": ["2089"],
+      "departureRouteIds": ["786"]
+    },
+    {
+      "id": "hollywood",
+      "schematicId": "hollywood",
+      "name": "Highland & Hollywood",
+      "lat": 34.1018657894,
+      "lon": -118.3386396509,
+      "lines": ["786"],
+      "platformIds": ["2095", "2096"],
+      "departureRouteIds": ["786"]
+    },
+    {
+      "id": "1009",
+      "schematicId": "owen",
+      "name": "Owen Memorial Park",
+      "lat": 34.66686906,
+      "lon": -118.1487663,
+      "lines": ["1", "11", "12", "785", "786", "787"],
+      "platformIds": ["1009"],
+      "departureRouteIds": ["1", "11", "12", "4", "5", "50", "785", "786", "787", "9", "94"]
+    },
+    {
+      "id": "palmdale-9th",
+      "schematicId": "palmdale-9th",
+      "name": "Palmdale Blvd & 11th St East",
+      "lat": 34.57946,
+      "lon": -118.108861,
+      "lines": ["1", "2"],
+      "platformIds": ["183", "197", "227", "23", "236", "276"],
+      "departureRouteIds": ["1", "2", "51"]
+    },
+    {
+      "id": "1008",
+      "schematicId": "palmdale-tc",
+      "name": "Palmdale Transportation Center",
+      "lat": 34.59117158,
+      "lon": -118.1204836,
+      "lines": ["7"],
+      "platformIds": ["1008"],
+      "departureRouteIds": ["1", "3", "51", "7", "785", "786", "787", "790", "8", "97", "98"]
+    },
+    {
+      "id": "plummer-mason",
+      "schematicId": "plummer-mason",
+      "name": "Plummer & Mason",
+      "lat": 34.2427575374,
+      "lon": -118.5801319417,
+      "lines": ["787"],
+      "platformIds": ["2005", "2041"],
+      "departureRouteIds": ["787"]
+    },
+    {
+      "id": "rancho-vista",
+      "schematicId": "rancho-vista",
+      "name": "Rancho Vista & Town Center",
+      "lat": 34.612626,
+      "lon": -118.199901,
+      "lines": ["7"],
+      "platformIds": ["1124", "1125", "706", "713"],
+      "departureRouteIds": ["7", "97"]
+    },
+    {
+      "id": "reseda-ventura",
+      "schematicId": "reseda-ventura",
+      "name": "Reseda & Ventura",
+      "lat": 34.16960459,
+      "lon": -118.5359453,
+      "lines": ["787"],
+      "platformIds": ["2023", "2024"],
+      "departureRouteIds": ["787"]
+    },
+    {
+      "id": "1007",
+      "schematicId": "south-valley",
+      "name": "South Valley Transit Center",
+      "lat": 34.57797865,
+      "lon": -118.0577551,
+      "lines": ["1", "2"],
+      "platformIds": ["1007"],
+      "departureRouteIds": ["1", "2", "3", "52"]
+    },
+    {
+      "id": "1010",
+      "schematicId": "boulevard-tc",
+      "name": "The Boulevard Transit Center",
+      "lat": 34.7015239,
+      "lon": -118.1371352,
+      "lines": ["1", "7"],
+      "platformIds": ["1010"],
+      "departureRouteIds": ["1", "4", "7"]
+    },
+    {
+      "id": "2059",
+      "schematicId": "union-station",
+      "name": "Union Station",
+      "lat": 34.054989,
+      "lon": -118.233264,
+      "lines": ["785"],
+      "platformIds": ["2059"],
+      "departureRouteIds": ["785"]
+    }
+  ]
+}
