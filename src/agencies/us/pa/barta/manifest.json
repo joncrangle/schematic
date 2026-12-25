@@ -1,0 +1,190 @@
+{
+  "id": "barta",
+  "name": "BARTA (Berks Area Regional Transportation Authority)",
+  "shortName": "BARTA",
+  "serviceArea": "Reading and Berks County, Pennsylvania",
+  "brandColor": "#00549F",
+  "timezone": "America/New_York",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 40.25,
+      "maxLat": 40.569,
+      "minLon": -76.193,
+      "maxLon": -75.754
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "BARTA Transportation Center",
+      "lat": 40.33416,
+      "lon": -75.9225
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "3", "4", "14", "15", "16", "17", "18"],
+  "locale": "en-US",
+  "status": "experimental",
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "BARTA (Berks Area Regional Transportation Authority)",
+    "url": "https://www.bartabus.com/",
+    "license": "BARTA serves its GTFS and real-time feeds from its own keyless Avail InfoPoint service. No explicit licence or reuse terms were found on those feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "BARTA GTFS",
+        "url": "https://busfinder.bartabus.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "barta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00549F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://busfinder.bartabus.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://busfinder.bartabus.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://busfinder.bartabus.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["1", "3", "4", "14", "15", "16", "17", "18"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "NO Service Christmas Day Friday, December 25, 2026 there will be NO BARTA service.",
+        "url": "https://www.bartabus.com/wp-content/uploads/2026/12/BARTA-Holiday-Alert-2026.pdf"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "NO Service New Year's Day, Friday, January 1, 2027",
+        "url": "https://www.bartabus.com/wp-content/uploads/2026/12/BARTA-Holiday-Alert-2026.pdf"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b(?!\\s+(?:behind|along|between|to be\\b|(?:at|to)\\s+(?!all\\b)|on\\s+[\\s\\S]{0,40}?\\bbetween\\b))",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "(?<!\\bleaving\\b[^.]{0,80})\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 61,
+        "match": {
+          "textPatterns": [
+            "\\bno service (?:at|to(?! be\\b)|along|between)\\b",
+            "\\bleaving\\b[^.]{0,80}\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

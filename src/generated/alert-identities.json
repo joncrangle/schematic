@@ -208,6 +208,14 @@
       },
       "tripBuckets": 1
     },
+    "barta": {
+      "sourceHash": "a32e6d619044e87a07093455000f8de556021d3fc318835d197b79745f3334bb",
+      "generation": "0b91f3dc307cde6c3edf8d4fe357d81b27ffa05fc3b140bd11a7a7923cff5192",
+      "scope": {
+        "hash": "518009b50a9face9551ae043eb526b55689916cada1805a94a8057ad8a64572a",
+        "bytes": 13219
+      }
+    },
     "bata": {
       "sourceHash": "d04f96e3d9f9c390c25b129b1bc1058b095b86996b01eefd9ddce3d7a63178da",
       "generation": "6f6a4d22f16654a43846e5133dcc71486db6531128a08eb1164acf1526d4681c",
