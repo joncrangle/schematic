@@ -1,0 +1,204 @@
+{
+  "id": "abq-ride",
+  "name": "ABQ RIDE",
+  "shortName": "ABQ RIDE",
+  "serviceArea": "Albuquerque, New Mexico",
+  "brandColor": "#C8102E",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nm"
+  },
+  "bounds": [
+    {
+      "minLat": 34.94,
+      "maxLat": 35.08062,
+      "minLon": -106.78,
+      "maxLon": -106.47
+    },
+    {
+      "minLat": 35.08062,
+      "maxLat": 35.08157,
+      "minLon": -106.78,
+      "maxLon": -106.64876
+    },
+    {
+      "minLat": 35.08062,
+      "maxLat": 35.08157,
+      "minLon": -106.64696,
+      "maxLon": -106.47
+    },
+    {
+      "minLat": 35.08256,
+      "maxLat": 35.22,
+      "minLon": -106.78,
+      "maxLon": -106.47
+    },
+    {
+      "minLat": 35.08242,
+      "maxLat": 35.08256,
+      "minLon": -106.78,
+      "maxLon": -106.64847
+    },
+    {
+      "minLat": 35.08157,
+      "maxLat": 35.08242,
+      "minLon": -106.78,
+      "maxLon": -106.64876
+    },
+    {
+      "minLat": 35.08242,
+      "maxLat": 35.08256,
+      "minLon": -106.64748,
+      "maxLon": -106.47
+    },
+    {
+      "minLat": 35.08157,
+      "maxLat": 35.08242,
+      "minLon": -106.64696,
+      "maxLon": -106.47
+    }
+  ],
+  "focus": {
+    "lat": 35.0844,
+    "lon": -106.6504
+  },
+  "cityPresets": [
+    {
+      "name": "Alvarado Transportation Center",
+      "lat": 35.0835,
+      "lon": -106.648
+    },
+    {
+      "name": "Central & Unser Transit Center",
+      "lat": 35.0785,
+      "lon": -106.7252
+    },
+    {
+      "name": "Northwest Transit Center",
+      "lat": 35.2065,
+      "lon": -106.66
+    },
+    {
+      "name": "Uptown Transit Center",
+      "lat": 35.103,
+      "lon": -106.5705
+    },
+    {
+      "name": "Albuquerque Sunport",
+      "lat": 35.05,
+      "lon": -106.618
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "4331",
+    "4330",
+    "4328",
+    "4311",
+    "4301",
+    "4333",
+    "4321",
+    "4340",
+    "4976",
+    "4308"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Albuquerque, ABQ RIDE; Swiftly",
+    "url": "https://www.cabq.gov/abq-data/abq-data-disclaimer-1",
+    "license": "“This site provides applications using data that has been modified for use from its original source, www.cabq.gov, the official website of the City of Albuquerque. The City of Albuquerque makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one’s own risk.” Live estimates are provided by Swiftly.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "ABQ RIDE GTFS",
+        "url": "https://data.cabq.gov/transit/gtfs/google_transit.zip",
+        "cacheFileName": "abq-ride-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#C8102E",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/abq-ride",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.cabq.gov/transit/routes-and-schedules/route-detours",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "timeZone": "America/Denver",
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": ".summary-item",
+        "routes": "[class^=\"route-\"]"
+      },
+      "routeNames": {
+        "4328": ["66"],
+        "4301": ["10"],
+        "4300": ["1"],
+        "4307": ["155"],
+        "4306": ["141"],
+        "4305": ["140"],
+        "4321": ["5"],
+        "4309": ["16"],
+        "4322": ["50"],
+        "4325": ["54"],
+        "4324": ["53"],
+        "4340": ["11"],
+        "4926": ["52"],
+        "4311": ["198"],
+        "4312": ["2"],
+        "4308": ["157"],
+        "4338": ["97"],
+        "4317": ["31"],
+        "4333": ["8"],
+        "4330": ["766"],
+        "4331": ["777"],
+        "4607": ["790"],
+        "4976": ["14"]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Denver",
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "no service on Christmas Day or New Year’s Day.",
+        "url": "https://www.cabq.gov/transit/news/know-before-you-go-no-service-on-christmas-or-new-years-day"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "no service on Christmas Day or New Year’s Day.",
+        "url": "https://www.cabq.gov/transit/news/know-before-you-go-no-service-on-christmas-or-new-years-day"
+      }
+    ]
+  }
+}

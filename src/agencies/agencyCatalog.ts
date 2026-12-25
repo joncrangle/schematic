@@ -1,3 +1,5 @@
+import abqRideManifestRaw from "./us/nm/abq-ride/manifest.json";
+import abqRideSchematicRaw from "./us/nm/abq-ride/schematic.json";
 import dartFirstStateManifestRaw from "./us/de/dart-first-state/manifest.json";
 import dartFirstStateSchematicRaw from "./us/de/dart-first-state/schematic.json";
 import mckinneyAvenueStreetcarManifestRaw from "./us/tx/mckinney-avenue-streetcar/manifest.json";
@@ -1748,4 +1750,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(franklinTransitManifestRaw, franklinTransitSchematicRaw),
   lazyDefinition(ocalaSuntranManifestRaw, ocalaSuntranSchematicRaw),
   lazyDefinition(westOrangeJitneyManifestRaw, westOrangeJitneySchematicRaw),
+  lazyDefinition(abqRideManifestRaw, abqRideSchematicRaw),
 ];
