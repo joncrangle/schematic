@@ -35,6 +35,7 @@ import {
   statesClosure,
 } from "~/domain/alerts/manifestClosures";
 import { datedNotices, defaultDatedNotices, leftLongAfter } from "~/domain/alerts/statedClosures";
+import { besideOfficeClosures } from "~/domain/alerts/officeClosures";
 import { noticeClosedDay } from "~/domain/alerts/noticeClosedDay";
 import { isEquipmentNotice } from "~/domain/alerts/equipmentNotice";
 import { dayPeriod, isPartId } from "~/domain/alerts/datedSentences";
@@ -602,10 +603,30 @@ function leftToday(
 }
 
 /**
+ * A closed office stops no service, so a notice rated severe takes the rating of what else it says.
+ * The feed's own effect for a loss always stands.
+ */
+function classifyAlert(
+  alert: PreparedAlert,
+  options: InterpretSnapshotOptions,
+  baselineRules: readonly AlertInterpretationRule[],
+  rules: readonly AlertInterpretationRule[],
+): AlertClassification {
+  const reading = classifyLosses(alert, options, baselineRules, rules);
+  if (reading.severity !== "severe" || alert.statedClosure) return reading;
+  if (structuredEffect(alert.effect)?.severity === "severe") return reading;
+  const beside = besideOfficeClosures(alert);
+  if (beside === undefined) return reading;
+  if (!beside) return { kind: "information", severity: "normal" };
+  const rest = { ...alert, title: beside, description: undefined, sourceTranslations: undefined };
+  return classifyLosses(rest, options, baselineRules, rules);
+}
+
+/**
  * A notice's closed days have parts of their own, so one rated severe takes the rating of what else
  * it loses today. Only a manifest's rule for closed days that were read says more.
  */
-function classifyAlert(
+function classifyLosses(
   alert: PreparedAlert,
   options: InterpretSnapshotOptions,
   baselineRules: readonly AlertInterpretationRule[],
