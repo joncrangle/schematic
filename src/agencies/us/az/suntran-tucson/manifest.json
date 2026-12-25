@@ -141,6 +141,20 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Sun Express: No Service",
+        "url": "https://www.suntran.com/routes-services/holiday-schedules/",
+        "routeIds": ["101X", "103X", "105X", "107X", "109X", "110X", "124X", "203X", "204X"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Sun Shuttle: No service, except ADA Dial-a-Ride from 9 a.m. – 6 p.m.",
+        "url": "https://www.suntran.com/routes-services/holiday-schedules/",
+        "routeIds": ["401", "412", "413", "421X", "430", "440", "450", "486"]
+      }
+    ],
     "lineIds": [
       "1",
       "10",

@@ -96,6 +96,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "On Friday, 1/1/2027 New Years Day GLTC will be closed. No Fixed Route, ParaTransit, or Flex service.",
+        "url": "https://gtfsrt.gltc.cadavl.com/ProfilGtfsRt2_0RSProducer-GLTC/Alert.pb"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["1A", "1B", "2", "3A", "3B", "4", "5", "8", "9", "10", "11", "12", "12X"],
     "rules": [
