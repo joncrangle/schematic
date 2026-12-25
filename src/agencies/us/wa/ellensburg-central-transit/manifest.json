@@ -1,0 +1,192 @@
+{
+  "id": "ellensburg-central-transit",
+  "name": "Ellensburg Central Transit",
+  "shortName": "Central Transit",
+  "serviceArea": "Ellensburg, Washington",
+  "brandColor": "#0072BC",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 46.979,
+      "maxLat": 46.9905,
+      "minLon": -120.5485,
+      "maxLon": -120.525
+    },
+    {
+      "minLat": 46.9905,
+      "maxLat": 47.00165,
+      "minLon": -120.57,
+      "maxLon": -120.525
+    },
+    {
+      "minLat": 47.0026,
+      "maxLat": 47.03,
+      "minLon": -120.57,
+      "maxLon": -120.52
+    },
+    {
+      "minLat": 47.0019,
+      "maxLat": 47.007455,
+      "minLon": -120.588,
+      "maxLon": -120.57
+    }
+  ],
+  "focus": {
+    "lat": 46.995749,
+    "lon": -120.544536
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown (Ruby & 4th)",
+      "lat": 46.995749,
+      "lon": -120.544536
+    },
+    {
+      "name": "Central Washington University (SURC)",
+      "lat": 47.00297,
+      "lon": -120.534837
+    },
+    {
+      "name": "Bowers Field",
+      "lat": 47.027177,
+      "lon": -120.53659
+    }
+  ],
+  "popularSurfaceRoutes": ["77230", "77257", "77229", "77228", "77227", "77226"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Ellensburg Central Transit; timetable via Trillium and WSDOT, live data via Ride Guide, notices via SimplifyTransit",
+    "url": "https://centraltransit.org/",
+    "license": "Published for Central Transit by its suppliers. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Ellensburg Central Transit GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/ellensburg-wa-us/ellensburg-wa-us.zip",
+        "cacheFileName": "ellensburg-central-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0072BC",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://rti.ride.guide/",
+        "format": "protobuf",
+        "socket": {
+          "subscribe": {
+            "organisationId": 1556,
+            "feedTypes": ["TRIP_UPDATES", "VEHICLE_POSITIONS"]
+          },
+          "timetableCopySuffix": "_schedBasedVehicle"
+        },
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://rti.ride.guide/",
+        "format": "protobuf",
+        "socket": {
+          "subscribe": {
+            "organisationId": 1556,
+            "feedTypes": ["TRIP_UPDATES", "VEHICLE_POSITIONS"]
+          },
+          "timetableCopySuffix": "_schedBasedVehicle"
+        },
+        "pollIntervalSeconds": 30,
+        "requestTimeoutMs": 5000
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://api.prod.simplifytransit.com/public/alerts/ellensburg",
+      "parser": "simplify-transit-alerts",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There are no Fixed Route or Paratransit services provided on the following days: NEW YEARS DAY, PRESIDENT’S DAY, MEMORIAL DAY, 4TH OF JULY, THANKSGIVING DAY, CHRISTMAS DAY",
+        "url": "https://centraltransit.org/holidays/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There are no Fixed Route or Paratransit services provided on the following days: NEW YEARS DAY, PRESIDENT’S DAY, MEMORIAL DAY, 4TH OF JULY, THANKSGIVING DAY, CHRISTMAS DAY",
+        "url": "https://centraltransit.org/holidays/"
+      },
+      {
+        "date": "2027-02-15",
+        "text": "There are no Fixed Route or Paratransit services provided on the following days: NEW YEARS DAY, PRESIDENT’S DAY, MEMORIAL DAY, 4TH OF JULY, THANKSGIVING DAY, CHRISTMAS DAY",
+        "url": "https://centraltransit.org/holidays/"
+      }
+    ],
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["12A", "12B", "13", "14", "15", "16"],
+    "routeLineMap": {
+      "77230": "12A",
+      "77257": "12B",
+      "77229": "13",
+      "77228": "14",
+      "77227": "15",
+      "77226": "16"
+    },
+    "rules": [
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": [
+            "DETOUR",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE",
+            "STOP_MOVED"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
