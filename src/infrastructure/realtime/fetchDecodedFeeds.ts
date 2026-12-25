@@ -91,10 +91,21 @@ interface CachedConditionalEntry {
   readonly failedAt?: number;
   /** The page has since loaded without decoding, so this value may be gone from it. */
   readonly superseded?: true;
-  /** Which body, or in which minute a page, was decoded; absent when a needed lookup failed. */
+  /** Identity of the body this was decoded from; absent when a lookup it needed had failed. */
   readonly body?: string;
   /** The page this was decoded from, to decode again when the server says it is unchanged. */
   readonly page?: string;
+  /** Until when that would give the same value; absent when a lookup it needed had failed. */
+  readonly reading?: Reading;
+}
+
+/** When a page was decoded, and until when decoding it again changes nothing but that time. */
+interface Reading {
+  /** Another build may read the page differently. */
+  readonly build: number | "";
+  readonly from: number;
+  readonly to: number;
+  readonly until: number;
 }
 
 declare const __SCHEMATIC_APP_BUILD_GENERATION__: unknown;
@@ -143,9 +154,44 @@ function identityPeriod(now: number): string {
   return `${buildGeneration}:${Math.floor(now / 900_000)}:`;
 }
 
-/** How long an unchanged page keeps its value, as decoding it on every poll costs too much. */
-function pageMinute(now: number): string {
-  return `${buildGeneration}:${Math.floor(now / 60_000)}`;
+/** Times in a decoded value's JSON, where they stand alone, unlike digits in a text. */
+const DECODED_TIME = /(?<=[:,[])\d{13}(?=[,}\]])/g;
+
+/**
+ * A page's value can change when a time it states passes, and at each quarter hour, as every
+ * midnight and age limit falls on one. The parser drops only times already past, so the value still
+ * holds the ones to come. A whole second during the reading may be a stated time, so nothing is kept.
+ */
+function readingOf(decoded: unknown, from: number, to: number): Reading {
+  const quarterHour = (Math.floor(from / 900_000) + 1) * 900_000;
+  const ahead = (JSON.stringify(decoded).match(DECODED_TIME) ?? [])
+    .map(Number)
+    .filter((time) => time > to);
+  const hasWholeSecond = Math.floor(to / 1_000) * 1_000 >= from;
+  return {
+    build: buildGeneration,
+    from,
+    to,
+    until: hasWholeSecond ? from : Math.min(quarterHour, ...ahead),
+  };
+}
+
+/** A kept value as if decoded now, which only moves the times its parser took from the clock. */
+function asReadNow(decoded: unknown, { from, to }: Reading, now: number): unknown {
+  const text = JSON.stringify(decoded).replace(DECODED_TIME, (time) =>
+    Number(time) >= from && Number(time) <= to ? String(now) : time,
+  );
+  return JSON.parse(text);
+}
+
+function readReading(value: unknown): Reading | undefined {
+  const { build, from, to, until } = (value ?? {}) as Partial<Record<keyof Reading, unknown>>;
+  return build === buildGeneration &&
+    typeof from === "number" &&
+    typeof to === "number" &&
+    typeof until === "number"
+    ? { build: buildGeneration, from, to, until }
+    : undefined;
 }
 
 /** A page's text, unless it is too large or would not turn back into the same bytes. */
@@ -190,7 +236,8 @@ export async function conditionalCacheKey(
 function readConditionalEnvelope(value: unknown): CachedConditionalEntry | undefined {
   if (typeof value !== "object" || value === null) return undefined;
   const record = value as Record<string, unknown>;
-  const { etag, lastModified, decoded, observedAt, failedAt, superseded, body, page } = record;
+  const { etag, lastModified, decoded, observedAt, failedAt, superseded, body, page, reading } =
+    record;
   if (decoded === undefined) return undefined;
   if (etag !== undefined && typeof etag !== "string") return undefined;
   if (lastModified !== undefined && typeof lastModified !== "string") return undefined;
@@ -206,6 +253,7 @@ function readConditionalEnvelope(value: unknown): CachedConditionalEntry | undef
     superseded: superseded === true ? true : undefined,
     body: typeof body === "string" ? body : undefined,
     page: typeof page === "string" ? page : undefined,
+    reading: readReading(reading),
   };
 }
 
@@ -236,7 +284,7 @@ async function storeConditionalEntry(
   failedAt?: number,
   reservation?: CacheMutationReservation,
   superseded?: true,
-  source?: Pick<CachedConditionalEntry, "body" | "page">,
+  source?: Pick<CachedConditionalEntry, "body" | "page" | "reading">,
 ): Promise<void> {
   try {
     const body = JSON.stringify({
@@ -248,6 +296,7 @@ async function storeConditionalEntry(
       superseded,
       body: source?.body,
       page: source?.page,
+      reading: source?.reading,
     });
     const put = reservation?.put ?? store.cache.put.bind(store.cache);
     await put(
@@ -287,7 +336,7 @@ export interface DecodedFeedRequest<T, E> {
   /**
    * The body is GTFS-realtime protobuf whose decoder takes no other time than the header's, so a
    * repeated body reuses its value. Any other parser may read the clock, so a page the server says
-   * is unchanged is decoded again each minute, and a page sent in full every time.
+   * is unchanged is decoded again once time may change its value, and a page sent in full every time.
    */
   readonly isClockFree?: boolean | undefined;
   /** Rejects incompatible cached values before conditional reuse. */
@@ -703,15 +752,22 @@ export function fetchDecodedFeeds<T, E>(
                   Effect.promise(async () => {
                     if (activeStore === undefined || !mayRevalidate) return { outcome };
                     if (!feed.isClockFree) {
-                      const body = pageMinute(activeStore.now());
                       if (isNotModified(outcome)) {
-                        const page = entry?.page;
-                        return page === undefined || entry?.body === body
-                          ? { outcome, body, page, reused: entry }
-                          : { outcome: new TextEncoder().encode(page), body, page };
+                        const now = activeStore.now();
+                        const { page, reading } = entry ?? {};
+                        if (entry && reading && now >= reading.to && now < reading.until)
+                          return {
+                            outcome,
+                            page,
+                            reading: { ...reading, from: now, to: now },
+                            reused: { ...entry, decoded: asReadNow(entry.decoded, reading, now) },
+                          };
+                        return page === undefined
+                          ? { outcome }
+                          : { outcome: new TextEncoder().encode(page), page };
                       }
                       const hasValidator = seenValidators?.etag || seenValidators?.lastModified;
-                      return { outcome, body, page: hasValidator ? pageText(outcome) : undefined };
+                      return { outcome, page: hasValidator ? pageText(outcome) : undefined };
                     }
                     if (isNotModified(outcome))
                       return { outcome, body: entry?.body, reused: entry };
@@ -726,8 +782,9 @@ export function fetchDecodedFeeds<T, E>(
                     };
                   }),
                 ),
-                Effect.flatMap(({ outcome, body, page, reused }) => {
+                Effect.flatMap(({ outcome, body, page, reading, reused }) => {
                   if (!isNotModified(outcome)) {
+                    const from = activeStore?.now() ?? 0;
                     return feed.decode(outcome).pipe(
                       Effect.flatMap(applyResponse),
                       Effect.tap((decoded) =>
@@ -754,7 +811,16 @@ export function fetchDecodedFeeds<T, E>(
                                 undefined,
                                 reservation,
                                 undefined,
-                                { body: options.lookupFailed?.() ? undefined : body, page },
+                                options.lookupFailed?.()
+                                  ? { page }
+                                  : {
+                                      body,
+                                      page,
+                                      reading:
+                                        page === undefined
+                                          ? undefined
+                                          : readingOf(decoded, from, activeStore.now()),
+                                    },
                               ),
                             )
                           : Effect.void,
@@ -785,7 +851,7 @@ export function fetchDecodedFeeds<T, E>(
                               undefined,
                               reservation,
                               undefined,
-                              { body, page },
+                              { body, page, reading },
                             ),
                           )
                         : Effect.void,

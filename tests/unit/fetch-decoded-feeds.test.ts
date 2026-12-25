@@ -252,25 +252,31 @@ describe("fetchDecodedFeeds (conditional fetch)", () => {
     };
   }
 
-  it("decodes an unchanged page again once a minute, and a changed one at once", async () => {
+  it("decodes an unchanged page again at a quarter hour or a time it states, and a changed one at once", async () => {
     const { cache } = createFakeConditionalCache();
+    const START = Date.parse("2026-03-03T14:00:00Z");
+    const stated = 120_000;
+    let now = 0;
     const decode = vi.fn((bytes: Uint8Array) =>
-      Effect.succeed(decodedValue(new TextDecoder().decode(bytes))),
+      Effect.succeed({
+        text: new TextDecoder().decode(bytes),
+        at: now,
+        ends: stated > now ? [START + stated] : [],
+      }),
     );
     const unchanged = () => new Response(null, { status: 304 });
     const { fetch, sentValidators } = scriptedUpstream([
       new Response("v1", { headers: { ETag: '"e1"' } }),
-      unchanged(),
-      unchanged(),
+      ...Array.from({ length: 5 }, unchanged),
       new Response("v2", { headers: { ETag: '"e2"' } }),
       unchanged(),
     ]);
     const polls: [string | undefined, number][] = [];
-    for (const now of [0, 59_999, 60_000, 60_001, 120_000]) {
+    for (now of [7, 119_999, 120_000, 120_007, 899_999, 900_007, 900_008, 900_009]) {
       const { usable } = await Effect.runPromise(
         fetchDecodedFeeds([conditionalTestRequest(decode)], {
           fetch,
-          conditionalStore: { cache, now: () => now },
+          conditionalStore: { cache, now: () => START + now },
         }),
       );
       polls.push([usable[0]?.text, decode.mock.calls.length]);
@@ -279,10 +285,14 @@ describe("fetchDecodedFeeds (conditional fetch)", () => {
       ["v1", 1],
       ["v1", 1],
       ["v1", 2],
-      ["v2", 3],
-      ["v2", 4],
+      // Read on a whole second, which the page may itself state.
+      ["v1", 3],
+      ["v1", 3],
+      ["v1", 4],
+      ["v2", 5],
+      ["v2", 5],
     ]);
-    expect(sentValidators).toEqual([null, '"e1"', '"e1"', '"e1"', '"e2"']);
+    expect(sentValidators).toEqual([null, ...Array(6).fill('"e1"'), '"e2"']);
   });
 
   it.each([
@@ -299,17 +309,6 @@ describe("fetchDecodedFeeds (conditional fetch)", () => {
         fetchDecodedFeeds([request], { fetch, conditionalStore: { cache, now: () => 1_000 } }),
       );
     expect(sentValidators).toEqual([null, null]);
-  });
-
-  it("fails a feed whose header time runs past the end of the reply", async () => {
-    const request = conditionalTestRequest(() => Effect.fail(new Error("Bad feed")));
-    const result = await Effect.runPromise(
-      fetchDecodedFeeds([{ ...request, isClockFree: true }], {
-        fetch: async () => new Response(new Uint8Array([10, 3, 24, 255, 255])),
-        conditionalStore: { cache: createFakeConditionalCache().cache, now: () => 1_000 },
-      }),
-    );
-    expect(result.firstError).toBeDefined();
   });
 
   it("fails a feed whose header time runs past the end of the reply", async () => {
