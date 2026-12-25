@@ -372,38 +372,6 @@
     }
   },
   {
-    "id": "marta-bus-marta-rail-doraville",
-    "endpoints": [
-      {
-        "agencyId": "marta-bus",
-        "stationName": "Doraville",
-        "stationId": "doraville",
-        "feedStopIds": [
-          "500169",
-          "500170",
-          "500171",
-          "500172",
-          "906004"
-        ]
-      },
-      {
-        "agencyId": "marta-rail",
-        "stationName": "Doraville",
-        "stationId": "doraville"
-      }
-    ],
-    "badgeOffsets": {
-      "marta-rail": {
-        "dx": -28,
-        "dy": -28
-      },
-      "marta-bus": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
-  },
-  {
     "id": "marta-bus-marta-rail-dunwoody",
     "endpoints": [
       {
@@ -590,28 +558,6 @@
         "dy": 0
       }
     }
-  },
-  {
-    "id": "marta-bus-marta-rail-indiancreek",
-    "endpoints": [
-      {
-        "agencyId": "marta-bus",
-        "stationName": "INDIAN CREEK STATION STATION - BAY B",
-        "feedStopIds": [
-          "210339",
-          "500227",
-          "500228",
-          "500229",
-          "500230",
-          "500231"
-        ]
-      },
-      {
-        "agencyId": "marta-rail",
-        "stationName": "Indian Creek",
-        "stationId": "indian-creek"
-      }
-    ]
   },
   {
     "id": "marta-bus-marta-rail-inmanparkreynoldstown",
@@ -900,6 +846,86 @@
         "stationId": "peachtree-center"
       }
     ]
+  },
+  {
+    "id": "marta-bus-marta-rail-ride-gwinnett-doraville",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "Doraville",
+        "stationId": "doraville",
+        "feedStopIds": [
+          "211009",
+          "500169",
+          "500170",
+          "500171",
+          "500172",
+          "906004"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Doraville",
+        "stationId": "doraville"
+      },
+      {
+        "agencyId": "ride-gwinnett",
+        "stationName": "Doraville MARTA",
+        "stationId": "doraville"
+      }
+    ],
+    "badgeOffsets": {
+      "ride-gwinnett": {
+        "dx": 0,
+        "dy": 44
+      },
+      "marta-rail": {
+        "dx": -88,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "marta-bus": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "marta-bus-marta-rail-ride-gwinnett-indiancreek",
+    "endpoints": [
+      {
+        "agencyId": "marta-bus",
+        "stationName": "INDIAN CREEK STATION STATION - BAY B",
+        "feedStopIds": [
+          "210339",
+          "500227",
+          "500228",
+          "500229",
+          "500230",
+          "500231"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Indian Creek",
+        "stationId": "indian-creek"
+      },
+      {
+        "agencyId": "ride-gwinnett",
+        "stationName": "Indian Creek MARTA",
+        "stationId": "indian-creek"
+      }
+    ],
+    "badgeOffsets": {
+      "marta-rail": {
+        "dx": -28,
+        "dy": -28
+      },
+      "ride-gwinnett": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "marta-bus-marta-rail-secdistrict",

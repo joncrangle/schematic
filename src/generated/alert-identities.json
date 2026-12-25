@@ -4133,6 +4133,14 @@
       },
       "tripBuckets": 1
     },
+    "ride-gwinnett": {
+      "sourceHash": "096e52ade4ce76c84ca8b024b5101d91eeca8e41fa8337b978f191be9cc7aeca",
+      "generation": "18a341fe0b629536aa5186d1c7cb1802c4058d329ec7db584f6498081be79fe7",
+      "scope": {
+        "hash": "304c39836c0a8817984af4bc1d24736d68a11aa58df0059e7ec09f920b47dc46",
+        "bytes": 14141
+      }
+    },
     "ride-on": {
       "sourceHash": "eed3847f81ca1443cfdbb6d6c0ee7be6b4909f86687b247a3b33602bb94a5a81",
       "generation": "702cde648b852c460ff9ecb40b1986d207950f15203f250132e501535699fa08",

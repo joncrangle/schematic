@@ -553,6 +553,8 @@ import eauClaireTransitManifestRaw from "./us/wi/eau-claire-transit/manifest.jso
 import eauClaireTransitSchematicRaw from "./us/wi/eau-claire-transit/schematic.json";
 import metraColumbusManifestRaw from "./us/ga/metra-columbus/manifest.json";
 import metraColumbusSchematicRaw from "./us/ga/metra-columbus/schematic.json";
+import rideGwinnettManifestRaw from "./us/ga/ride-gwinnett/manifest.json";
+import rideGwinnettSchematicRaw from "./us/ga/ride-gwinnett/schematic.json";
 import cobblincManifestRaw from "./us/ga/cobblinc/manifest.json";
 import cobblincSchematicRaw from "./us/ga/cobblinc/schematic.json";
 import wilsonvilleSmartManifestRaw from "./us/or/wilsonville-smart/manifest.json";
@@ -1338,6 +1340,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(triRailManifestRaw, triRailSchematicRaw),
   lazyDefinition(browardCountyTransitManifestRaw, browardCountyTransitSchematicRaw),
   lazyDefinition(palmTranManifestRaw, palmTranSchematicRaw),
+  lazyDefinition(rideGwinnettManifestRaw, rideGwinnettSchematicRaw),
   lazyDefinition(cobblincManifestRaw, cobblincSchematicRaw),
   lazyDefinition(metraColumbusManifestRaw, metraColumbusSchematicRaw),
   lazyDefinition(capeGirardeauTransitManifestRaw, capeGirardeauTransitSchematicRaw),

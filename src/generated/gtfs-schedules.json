@@ -4110,6 +4110,48 @@
         ]
       }
     },
+    "ride-gwinnett": {
+      "sourceHash": "096e52ade4ce76c84ca8b024b5101d91eeca8e41fa8337b978f191be9cc7aeca",
+      "serviceDates": {
+        "from": "20261223",
+        "to": "20270227"
+      },
+      "packs": [
+        {
+          "hash": "2d7e9e396b41a398450113444a63406c506c61ba74cd41d02abdff1d73d68bdc",
+          "bytes": 234794
+        }
+      ],
+      "routes": {
+        "10": [
+          0
+        ],
+        "20": [
+          0
+        ],
+        "25": [
+          0
+        ],
+        "30": [
+          0
+        ],
+        "35": [
+          0
+        ],
+        "40": [
+          0
+        ],
+        "50": [
+          0
+        ],
+        "70": [
+          0
+        ],
+        "500": [
+          0
+        ]
+      }
+    },
     "ride-on": {
       "sourceHash": "eed3847f81ca1443cfdbb6d6c0ee7be6b4909f86687b247a3b33602bb94a5a81",
       "serviceDates": {
