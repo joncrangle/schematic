@@ -408,12 +408,12 @@ function ratesClosedDays(
   rules: readonly AlertInterpretationRule[],
 ): boolean {
   if (!alert.onlyClosedDays) return false;
+  const winner = winningRule(alert, rules, options);
+  // A rule for closed days that were read is the manifest's own rating of the other days. One that
+  // doesn't match this wording leaves a loss that other rules would hold.
+  if (alert.losesNamedDays) return winner?.match.sourceField !== "closedDaysRead";
   if (rules.some(({ match }) => match.sourceField === "closedDaysRead")) return false;
-  return (
-    alert.losesNamedDays === true ||
-    !interpretationConfig(options).datedSentencesTimezone ||
-    !winningRule(alert, rules, options)
-  );
+  return !interpretationConfig(options).datedSentencesTimezone || !winner;
 }
 
 /** A delay would hold back the all-clear for a closed day, so only a changed service is one. */
