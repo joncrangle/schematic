@@ -49,7 +49,7 @@ import {
   stoppedModes,
   type RunMode,
 } from "~/domain/alerts/wholeServiceStop";
-import { closedModes, closesModesOnOtherDays } from "~/domain/alerts/closedModes";
+import { closedModes, closesModesOnOtherDays, closesOnlyModes } from "~/domain/alerts/closedModes";
 import { routesOfModes } from "~/domain/alerts/modeRoutes";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
 import { besideLaterLosses } from "~/domain/alerts/laterLosses";
@@ -1489,13 +1489,25 @@ function toAgencyAlert(
       : stopsEverything
         ? { ...stated.interpretation, kind: "suspension", severity: "severe" }
         : stated.interpretation;
+  const isSomeModes = (modes: readonly RunMode[]) =>
+    modes.length > 0 && modes.length < runModes(options.manifest?.modes).length;
+  const losesOnlyModes = () => {
+    if (!isSevere) return !losesMoreThanModes(normalizedAlert, options, now, allRules);
+    // The feed already says everything stopped, so a closed mode narrows it only beside words
+    // known to be harmless.
+    const { manifest } = options;
+    return (
+      (isSomeModes(statedStop(normalizedAlert, scope, options, now, allRules, [])) &&
+        !losesMoreThanModes(normalizedAlert, options, now, allRules, [])) ||
+      closesOnlyModes(normalizedAlert, stopped, manifest!.timezone!, manifest!, now)
+    );
+  };
   // Other modes still run, so the notice reaches only the lines of the stopped ones.
   const stoppedRoutes =
     scope === "network" &&
     interpretation.severity === "severe" &&
-    stopped.length > 0 &&
-    stopped.length < runModes(options.manifest?.modes).length &&
-    !losesMoreThanModes(normalizedAlert, options, now, allRules)
+    isSomeModes(stopped) &&
+    losesOnlyModes()
       ? routesOfModes(stopped, {
           manifest: options.manifest,
           drawnLineIds: options.schematic?.lines?.map((line) => line.id) ?? [],
@@ -1620,6 +1632,7 @@ function toAgencyAlert(
           ? stoppedRoutes.lineIds
           : affectedLineIds,
     affectedRouteIds: stoppedRoutes?.routeIds ?? routeIds,
+    ...(stoppedRoutes && { wholeModes: true as const }),
     targets:
       hasStationTargets && companionStations.length
         ? [...resolvedTargets!, ...companionStations.map((station) => ({ station }))]
@@ -1780,13 +1793,15 @@ function statedStop(
   options: InterpretSnapshotOptions,
   now: number,
   rules: readonly AlertInterpretationRule[],
+  /** The modes its words close, given to leave them unread. */
+  closedBeside?: readonly RunMode[],
 ): readonly RunMode[] {
   const { manifest } = options;
   if (scope === "trip" || !manifest?.timezone) return [];
   const isStation = scope === "station" || scope === "segment";
   const within = scope === "network" ? undefined : isStation ? "station" : "route";
   const stated = stoppedModes(alert, manifest.timezone, manifest, now, within);
-  const closed = closedModes(alert, manifest.timezone, manifest, now);
+  const closed = closedBeside ?? closedModes(alert, manifest.timezone, manifest, now);
   const stopped = runModes(manifest.modes).filter(
     (mode) => stated.includes(mode) || closed.includes(mode),
   );
@@ -1804,6 +1819,7 @@ function losesMoreThanModes(
   options: InterpretSnapshotOptions,
   now: number,
   rules: readonly AlertInterpretationRule[],
+  closedBeside?: readonly RunMode[],
 ): boolean {
   const alone = (text: string): PreparedAlert => ({
     ...alert,
@@ -1816,7 +1832,7 @@ function losesMoreThanModes(
     (text) =>
       text &&
       !isHolidayLabel(text) &&
-      statedStop(alone(text), "network", options, now, rules).length === 0,
+      statedStop(alone(text), "network", options, now, rules, closedBeside).length === 0,
   );
   if (rest.length === 0) return false;
   return (

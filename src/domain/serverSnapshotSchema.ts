@@ -39,6 +39,7 @@ export const ServerAgencySnapshotSchema = snapshotSchema(
   closedAlertSchema({
     severeCopies: Schema.optional(SevereCopiesSchema),
     copyIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+    wholeModes: Schema.optional(Schema.Literal(true)),
     closedDay: Schema.optional(NonBlankStringSchema),
     sharedText: Schema.optional(
       Schema.Struct({

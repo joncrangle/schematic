@@ -4,6 +4,7 @@ import { allProviders } from "~/agencies/registry";
 import type { TransitMode } from "~/agencies/types";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
+import { doesAlertMatchSubscription } from "~/services/notifications/AlertEvaluatorService";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 
 const timeZone = "America/New_York";
@@ -180,15 +181,16 @@ it.each([
 
 describe("a stop of one mode", () => {
   const today = Date.parse("2026-12-23T17:00:00Z");
-  const read = (
+  const routeLineMap = { RX: "R" };
+  const interpret = (
     modes: readonly TransitMode[],
     description: string,
     selected: Partial<GenericAlert> = {},
     seeded = true,
     now = today,
     name = "Elm Transit",
-  ) => {
-    const [alert] = interpretSnapshot(
+  ) =>
+    interpretSnapshot(
       {
         header: { version: "test", timestamp: now },
         tripUpdates: [],
@@ -211,12 +213,14 @@ describe("a stop of one mode", () => {
           name,
           timezone: timeZone,
           modes: [...modes],
-          alertInterpretation: { lineIds: ["R", "5"] },
+          alertInterpretation: { lineIds: ["R", "5"], routeLineMap },
           routeInterpretation: { routeTypeRules: [{ routeType: "rail", routeIds: ["R"] }] },
         },
         knownRouteIds: seeded ? new Set(["R", "5", "12"]) : undefined,
       },
-    ).alerts;
+    ).alerts[0];
+  const read = (...notice: Parameters<typeof interpret>) => {
+    const alert = interpret(...notice);
     return [alert?.severity, alert?.scope, alert?.affectedRouteIds?.join(" ")];
   };
 
@@ -311,6 +315,64 @@ describe("a stop of one mode", () => {
     expect(on("2026-12-23")).toEqual(["severe", "line", routes]);
     expect(on("2026-12-24")[0]).toBe("normal");
   });
+
+  it.each<[string, string, string?]>([
+    ["The train is closed today. The entire system is closed.", "network"],
+    ["Le métro est fermé aujourd'hui. Aucun autobus.", "network"],
+    ["El metro está cerrado hoy. Los autobuses tampoco circulan.", "network"],
+    ["The train is closed today. Buses will run normally tomorrow.", "network"],
+    ["The train is closed today. The buses are closed as well.", "network"],
+    ["The train is closed today. Buses are running normally. Thank you.", "line", "R"],
+    ["Le métro est fermé aujourd'hui. Les autobus circulent normalement.", "line", "R"],
+    ["El metro está cerrado hoy. Gracias por su paciencia.", "line", "R"],
+  ])("narrows a feed's full stop only beside harmless words: %s", (text, scope, routes) => {
+    expect(read(["rail", "bus"], text, { effect: "NO_SERVICE" })).toEqual([
+      "severe",
+      scope,
+      routes,
+    ]);
+  });
+
+  it.each([
+    ["The train is closed December 25 to Monday.", ["25", "26", "27", "28"]],
+    ["The train is closed December 26 and Sunday.", ["26", "27"]],
+  ])("counts the weekday in %j from its date", (text, closed) => {
+    const days = ["20", "24", "25", "26", "27", "28", "29"].filter((day) => {
+      const now = Date.parse(`2026-12-${day}T17:00:00Z`);
+      return (
+        read(["rail", "bus"], text, { startsAt: today - 3 * 86_400_000 }, true, now)[0] === "severe"
+      );
+    });
+    expect(days).toEqual(closed);
+  });
+
+  it.each(["The train is closed today.", "No train service today."])(
+    "tells a rider of a route the map folds into another line: %s",
+    (text) => {
+      const alert = interpret(["rail", "bus"], text)!;
+      const reaches = (routeId: string) =>
+        doesAlertMatchSubscription(
+          alert,
+          {
+            id: "rider",
+            endpoint: "https://push.example.test/rider",
+            p256dh: "fictional-key",
+            auth: "fictional-auth",
+            timezone: timeZone,
+            favouriteLines: [],
+            favouriteStations: [],
+            favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId }],
+            commuteSchedules: [],
+            createdAt: today,
+            updatedAt: today,
+          },
+          "fictional",
+          undefined,
+          { alertInterpretation: { routeLineMap } },
+        ).matches;
+      expect([reaches("RX"), reaches("12")]).toEqual([true, false]);
+    },
+  );
 
   it("reads Metro as the whole agency where that is its name", () => {
     const text = "No Metro service on December 23.";

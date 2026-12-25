@@ -252,8 +252,8 @@ function patternsOf(own: readonly string[], closures: readonly string[]) {
 
 /**
  * Whether the days a text names include today, or undefined when it names none that start it.
- * A bare weekday or "tomorrow" is read from the day the text was posted. Given `since`, wording
- * that gives only its end starts on that day.
+ * A bare weekday or "tomorrow" is read from the day the text was posted, or from the date it is
+ * joined to or ends. Given `since`, wording that gives only its end starts on that day.
  */
 export function coversToday(
   text: string,
@@ -265,7 +265,9 @@ export function coversToday(
   const starts: number[] = [];
   const ends: number[] = [];
   let isOpen = /\buntil further notice\b/u.test(text);
-  for (const { groups } of text.matchAll(compiled.date)) {
+  /** The date a weekday may count from, and where its words end. */
+  let dated: { readonly day: number; readonly end: number } | undefined;
+  for (const { groups, index, 0: words } of text.matchAll(compiled.date)) {
     const { lead = "", weekday: _, month, day, year, more = "", alone, holiday, eve } = groups!;
     const isEnd = /^(?:until|through|thru|to|till|by|resum|reopen|-)/u.test(lead);
     if (/^(?:start|begin|effective|from|since|as of)/u.test(lead)) isOpen = true;
@@ -275,6 +277,18 @@ export function coversToday(
       const days = (ahead - new Date(posted).getUTCDay() + 7) % 7;
       // One that something started on may have just passed.
       first = posted + (lead && !isEnd && days > 3 ? days - 7 : days) * DAY;
+      if (dated) {
+        const after = dated.day + ((ahead - new Date(dated.day).getUTCDay() + 7) % 7) * DAY;
+        const isJoined = /^(?:,|,? (?:and|or|&))(?: on)? $/u.test(text.slice(dated.end, index));
+        // An end on the date's own weekday is a week later.
+        if (isEnd) first = Math.max(first, after === dated.day ? after + 7 * DAY : after);
+        else if (isJoined && !lead && after >= posted) {
+          // "December 28 and Sunday" may mean the day before.
+          if (first > posted && dated.day - first <= 3 * DAY) starts.push(first);
+          first = after;
+        }
+        if (isEnd || isJoined) dated = { day: first, end: index + words.length };
+      }
     } else {
       const named = holiday
         ? holiday === "christmas"
@@ -292,11 +306,14 @@ export function coversToday(
     // Service is back on the day it resumes.
     if (/^(?:resum|reopen)/u.test(lead)) ends.push(first - DAY);
     else (isEnd ? ends : starts).push(first);
+    let last = first;
     for (const [joined, number] of more.matchAll(/[^\d]*(\d+)\D*/gu)) {
       const date = new Date(first);
       const other = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), Number(number));
       (/-|through|to/u.test(joined) ? ends : starts).push(other);
+      last = other;
     }
+    if (!alone) dated = { day: last, end: index + words.length };
   }
   const isTodayJoined = compiled.todayAnd.test(text);
   if (isTodayJoined) starts.push(posted);
