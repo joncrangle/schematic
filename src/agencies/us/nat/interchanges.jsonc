@@ -282,7 +282,7 @@
     }
   },
   {
-    "id": "amtrak-burbank-bus-metrolink-burbankamtrak",
+    "id": "amtrak-burbank-bus-la-metro-bus-metrolink-burbankamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -297,24 +297,37 @@
         "stationId": "airport"
       },
       {
+        "agencyId": "la-metro-bus",
+        "stationName": "Burbank Airport Ritc",
+        "feedStopIds": [
+          "10359",
+          "12111",
+          "1815",
+          "20438",
+          "30021",
+          "3035",
+          "3036"
+        ]
+      },
+      {
         "agencyId": "metrolink",
         "stationName": "Burbank Airport - South",
         "stationId": "burbank-airport-south"
       }
     ],
     "badgeOffsets": {
-      "burbank-bus": {
-        "dx": -72.75,
-        "dy": 0
-      },
       "metrolink": {
         "dx": 0,
         "dy": 28
+      },
+      "burbank-bus": {
+        "dx": -72.75,
+        "dy": 0
       }
     }
   },
   {
-    "id": "amtrak-burbank-bus-metrolink-santa-clarita-transit-burbank",
+    "id": "amtrak-burbank-bus-la-metro-bus-metrolink-santa-clarita-transit-burbank",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -327,6 +340,18 @@
         "agencyId": "burbank-bus",
         "stationName": "Downtown Burbank Metrolink",
         "stationId": "metrolink"
+      },
+      {
+        "agencyId": "la-metro-bus",
+        "stationName": "Burbank Station",
+        "feedStopIds": [
+          "11812",
+          "11813",
+          "11814",
+          "30003",
+          "3328",
+          "4642"
+        ]
       },
       {
         "agencyId": "metrolink",
@@ -342,13 +367,13 @@
       }
     ],
     "badgeOffsets": {
-      "metrolink": {
-        "dx": 82.45,
-        "dy": -28
-      },
       "burbank-bus": {
         "dx": -80,
         "dy": 0
+      },
+      "metrolink": {
+        "dx": 82.45,
+        "dy": -28
       }
     }
   },
@@ -2024,118 +2049,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "amtrak-flixbus-us-foothill-transit-la-metro-rail-ladot-metrolink-santa-clarita-transit-torrance-transit-losangeles",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Los Angeles",
-        "stationId": "los-angeles"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Los Angeles",
-        "stationId": "los-angeles",
-        "feedStopIds": [
-          "6359b5af-2192-4c30-a392-918630eb2a32",
-          "acb94a08-0b28-4d03-8730-c8279b512da1"
-        ]
-      },
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Union Station",
-        "stationId": "union-station",
-        "feedStopIds": [
-          "2591-a1",
-          "2591-a2",
-          "2818-a1",
-          "2818-a2"
-        ]
-      },
-      {
-        "agencyId": "la-metro-rail",
-        "stationName": "Union Station",
-        "stationId": "union"
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Union Station",
-        "stationId": "union-station",
-        "feedStopIds": [
-          "432147",
-          "4694346",
-          "4744526",
-          "4896803",
-          "4896816",
-          "6715746",
-          "6715747",
-          "6715748",
-          "6716017",
-          "6716018"
-        ]
-      },
-      {
-        "agencyId": "metrolink",
-        "stationName": "L.A. Union Station",
-        "stationId": "la-union-station"
-      },
-      {
-        "agencyId": "santa-clarita-transit",
-        "stationName": "Gateway Plz",
-        "feedStopIds": [
-          "803"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Union Station",
-        "stationId": "union-station",
-        "feedStopIds": [
-          "386",
-          "388",
-          "389",
-          "886"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "amtrak": {
-        "dx": 106,
-        "dy": -100,
-        "layout": "vertical"
-      },
-      "foothill-transit": {
-        "dx": 0,
-        "dy": -92,
-        "layout": "vertical"
-      },
-      "flixbus-us": {
-        "dx": -106,
-        "dy": -100,
-        "layout": "vertical"
-      },
-      "metrolink": {
-        "dx": -106,
-        "dy": -100,
-        "layout": "vertical"
-      },
-      "ladot": {
-        "dx": 102,
-        "dy": -92,
-        "layout": "vertical"
-      },
-      "la-metro-rail": {
-        "dx": -102,
-        "dy": -92,
-        "layout": "vertical"
-      },
-      "torrance-transit": {
-        "dx": -77,
-        "dy": -80,
-        "layout": "vertical"
-      }
-    }
   },
   {
     "id": "amtrak-flixbus-us-fortworth",
@@ -5539,6 +5452,144 @@
     }
   },
   {
+    "id": "amtrak-la-metro-bus-ladot-metrolink-santa-clarita-transit-simi-valley-transit-chatsworth",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Chatsworth",
+        "feedStopIds": [
+          "CWT"
+        ]
+      },
+      {
+        "agencyId": "la-metro-bus",
+        "stationName": "Chatsworth",
+        "stationId": "chatsworth",
+        "feedStopIds": [
+          "152",
+          "15568",
+          "703"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Chatsworth Metrolink Station (Arriving)",
+        "feedStopIds": [
+          "428843",
+          "428852"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Chatsworth Station",
+        "stationId": "chatsworth"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Old Depot Plaza Rd & Devonshire St",
+        "feedStopIds": [
+          "155",
+          "156"
+        ]
+      },
+      {
+        "agencyId": "simi-valley-transit",
+        "stationName": "Chatsworth Station",
+        "stationId": "chatsworth-station"
+      }
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": 0,
+        "dy": -50
+      },
+      "la-metro-bus": {
+        "dx": -80,
+        "dy": -28,
+        "layout": "vertical"
+      },
+      "simi-valley-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "amtrak-la-metro-bus-ladot-metrolink-vannuys",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Van Nuys",
+        "feedStopIds": [
+          "VNC"
+        ]
+      },
+      {
+        "agencyId": "la-metro-bus",
+        "stationName": "Van Nuys / Keswick",
+        "stationId": "van-nuys-keswick",
+        "feedStopIds": [
+          "15124",
+          "15145",
+          "207",
+          "6771",
+          "6790"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Amtrak/Metrolink Station",
+        "feedStopIds": [
+          "392315",
+          "392316",
+          "393485"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Van Nuys",
+        "stationId": "van-nuys"
+      }
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": 28,
+        "dy": -28
+      },
+      "la-metro-bus": {
+        "dx": -72.75,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "amtrak-la-metro-bus-metrolink-glendaleamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Glendale Amtrak",
+        "feedStopIds": [
+          "GDL"
+        ]
+      },
+      {
+        "agencyId": "la-metro-bus",
+        "stationName": "San Fernando / Cerritos",
+        "feedStopIds": [
+          "13211",
+          "1330",
+          "14223",
+          "5864"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Glendale",
+        "stationId": "glendale"
+      }
+    ]
+  },
+  {
     "id": "amtrak-ladot-metrolink-northridge",
     "endpoints": [
       {
@@ -5560,80 +5611,6 @@
         "agencyId": "metrolink",
         "stationName": "Northridge",
         "stationId": "northridge"
-      }
-    ]
-  },
-  {
-    "id": "amtrak-ladot-metrolink-santa-clarita-transit-simi-valley-transit-chatsworth",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Chatsworth Station",
-        "feedStopIds": [
-          "CWT"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Chatsworth Metrolink Station (Arriving)",
-        "feedStopIds": [
-          "428843",
-          "428852"
-        ]
-      },
-      {
-        "agencyId": "metrolink",
-        "stationName": "Chatsworth Station",
-        "stationId": "chatsworth"
-      },
-      {
-        "agencyId": "santa-clarita-transit",
-        "stationName": "Old Depot Plaza Rd & Lassen St",
-        "feedStopIds": [
-          "155",
-          "156"
-        ]
-      },
-      {
-        "agencyId": "simi-valley-transit",
-        "stationName": "Chatsworth Station",
-        "stationId": "chatsworth-station"
-      }
-    ],
-    "badgeOffsets": {
-      "metrolink": {
-        "dx": 0,
-        "dy": -50
-      },
-      "simi-valley-transit": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
-  },
-  {
-    "id": "amtrak-ladot-metrolink-vannuys",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Van Nuys",
-        "feedStopIds": [
-          "VNC"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Amtrak/Metrolink Station",
-        "feedStopIds": [
-          "392315",
-          "392316",
-          "393485"
-        ]
-      },
-      {
-        "agencyId": "metrolink",
-        "stationName": "Van Nuys",
-        "stationId": "van-nuys"
       }
     ]
   },
@@ -6334,23 +6311,6 @@
         "feedStopIds": [
           "5687"
         ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-metrolink-glendaleamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Glendale Amtrak",
-        "feedStopIds": [
-          "GDL"
-        ]
-      },
-      {
-        "agencyId": "metrolink",
-        "stationName": "Glendale",
-        "stationId": "glendale"
       }
     ]
   },
@@ -8142,6 +8102,65 @@
     ]
   },
   {
+    "id": "flixbus-us-foothill-transit-la-metro-bus-norwalk-transit-system-ca-elmonte",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "El Monte Bus Stop",
+        "feedStopIds": [
+          "b766c8eb-d533-4482-9c82-89c40c2ca3f3"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "El Monte Station",
+        "stationId": "el-monte",
+        "feedStopIds": [
+          "1171-a1",
+          "1171-a2",
+          "1172-a1",
+          "1172-a2"
+        ]
+      },
+      {
+        "agencyId": "la-metro-bus",
+        "stationName": "El Monte",
+        "stationId": "el-monte-station-upper-level",
+        "feedStopIds": [
+          "142127",
+          "14333",
+          "30019",
+          "30020",
+          "4447",
+          "5550"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "El Monte Station",
+        "stationId": "el-monte",
+        "feedStopIds": [
+          "1069",
+          "1300"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "la-metro-bus": {
+        "dx": 0,
+        "dy": 58
+      },
+      "foothill-transit": {
+        "dx": 0,
+        "dy": -44
+      },
+      "norwalk-transit-system-ca": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "flixbus-us-foothill-transit-metrolink-claremonttransitcenter",
     "endpoints": [
       {
@@ -8219,48 +8238,6 @@
       "metrolink": {
         "dx": 0,
         "dy": 28
-      }
-    }
-  },
-  {
-    "id": "flixbus-us-foothill-transit-norwalk-transit-system-ca-elmonte",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "El Monte Bus Stop",
-        "feedStopIds": [
-          "b766c8eb-d533-4482-9c82-89c40c2ca3f3"
-        ]
-      },
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "El Monte Station",
-        "stationId": "el-monte",
-        "feedStopIds": [
-          "1171-a1",
-          "1171-a2",
-          "1172-a1",
-          "1172-a2"
-        ]
-      },
-      {
-        "agencyId": "norwalk-transit-system-ca",
-        "stationName": "El Monte Station",
-        "stationId": "el-monte",
-        "feedStopIds": [
-          "1069",
-          "1300"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "foothill-transit": {
-        "dx": 0,
-        "dy": -44
-      },
-      "norwalk-transit-system-ca": {
-        "dx": 0,
-        "dy": -28
       }
     }
   },

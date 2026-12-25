@@ -1,0 +1,3699 @@
+{
+  "viewBoxWidth": 3500,
+  "viewBoxHeight": 3420,
+  "lines": [
+    {
+      "id": "720",
+      "name": "Line 720",
+      "color": "#000000",
+      "points": [
+        {
+          "x": 200,
+          "y": 1932
+        },
+        {
+          "x": 3200,
+          "y": 1932
+        }
+      ]
+    },
+    {
+      "id": "754",
+      "name": "Line 754",
+      "color": "#000000",
+      "points": [
+        {
+          "x": 2300,
+          "y": 2796
+        },
+        {
+          "x": 2300,
+          "y": 1608
+        }
+      ]
+    },
+    {
+      "id": "761",
+      "name": "Line 761",
+      "color": "#000000",
+      "points": [
+        {
+          "x": 1100,
+          "y": 150
+        },
+        {
+          "x": 1100,
+          "y": 2148
+        }
+      ]
+    },
+    {
+      "id": "901",
+      "name": "G Line",
+      "color": "#FC4C02",
+      "points": [
+        {
+          "x": 300,
+          "y": 762
+        },
+        {
+          "x": 300,
+          "y": 1122
+        },
+        {
+          "x": 1500,
+          "y": 1122
+        }
+      ]
+    },
+    {
+      "id": "910",
+      "name": "J Line",
+      "color": "#ADB8BF",
+      "points": [
+        {
+          "x": 2650,
+          "y": 3252
+        },
+        {
+          "x": 2650,
+          "y": 1720
+        },
+        {
+          "x": 2850,
+          "y": 1520
+        },
+        {
+          "x": 3320,
+          "y": 1520
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "5th-colorado",
+      "name": "5th / Colorado",
+      "x": 200,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 200,
+        "y": 1904,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "5th-santa-monica",
+      "name": "5th / Santa Monica",
+      "x": 300,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 300,
+        "y": 1968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-6th",
+      "name": "Wilshire / 6th",
+      "x": 400,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 400,
+        "y": 1904,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-14th",
+      "name": "Wilshire / 14th",
+      "x": 500,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 500,
+        "y": 1968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-26th",
+      "name": "Wilshire / 26th",
+      "x": 600,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 600,
+        "y": 1904,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-bundy",
+      "name": "Wilshire / Bundy",
+      "x": 700,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 700,
+        "y": 1968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-barrington",
+      "name": "Wilshire / Barrington",
+      "x": 800,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 800,
+        "y": 1904,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-bonsall",
+      "name": "Wilshire / Bonsall",
+      "x": 900,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 900,
+        "y": 1968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-veteran",
+      "name": "Wilshire / Veteran",
+      "x": 1000,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 1000,
+        "y": 1904,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-westwood",
+      "name": "Wilshire / Westwood",
+      "x": 1100,
+      "y": 1932,
+      "lines": ["720", "761"],
+      "label": {
+        "x": 1088,
+        "y": 1966,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wilshire-beverly-glen",
+      "name": "Wilshire / Beverly Glen",
+      "x": 1200,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 1200,
+        "y": 1904,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-santa-monica",
+      "name": "Wilshire / Santa Monica",
+      "x": 1300,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 1300,
+        "y": 1968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-peck",
+      "name": "Wilshire / Peck",
+      "x": 1400,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 1400,
+        "y": 1904,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-rexford",
+      "name": "Wilshire / Rexford",
+      "x": 1500,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 1500,
+        "y": 1968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-robertson",
+      "name": "Wilshire / Robertson",
+      "x": 1600,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 1600,
+        "y": 1904,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-la-cienega",
+      "name": "Wilshire / La Cienega",
+      "x": 1700,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 1700,
+        "y": 1968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-orange-grove",
+      "name": "Wilshire / Fairfax",
+      "x": 1800,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 1800,
+        "y": 1904,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-la-brea",
+      "name": "Wilshire / La Brea",
+      "x": 1900,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 1900,
+        "y": 1968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-crenshaw",
+      "name": "Wilshire / Crenshaw",
+      "x": 2000,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 2000,
+        "y": 1904,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-western",
+      "name": "Wilshire / Western",
+      "x": 2100,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 2100,
+        "y": 1968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-normandie",
+      "name": "Wilshire / Normandie",
+      "x": 2200,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 2200,
+        "y": 1904,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-vermont",
+      "name": "Wilshire / Vermont",
+      "x": 2300,
+      "y": 1932,
+      "lines": ["720", "754"],
+      "label": {
+        "x": 2318,
+        "y": 1966,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wilshire-coronado",
+      "name": "Wilshire / Coronado",
+      "x": 2400,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 2400,
+        "y": 1904,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-alvarado",
+      "name": "Wilshire / Alvarado",
+      "x": 2500,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 2500,
+        "y": 1968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "6th-witmer",
+      "name": "6th / Witmer",
+      "x": 2600,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 2600,
+        "y": 1904,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "6th-grand",
+      "name": "6th / Grand",
+      "x": 2700,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 2700,
+        "y": 1904,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "6th-broadway",
+      "name": "6th / Broadway",
+      "x": 2800,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 2800,
+        "y": 1904,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "6th-main",
+      "name": "6th St / Main",
+      "x": 2900,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 2900,
+        "y": 1968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "6th-san-pedro",
+      "name": "6th / San Pedro",
+      "x": 3000,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 3000,
+        "y": 1904,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "6th-central",
+      "name": "6th / Central",
+      "x": 3100,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 3100,
+        "y": 1968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alameda-6th-layover",
+      "name": "Alameda / 6th",
+      "x": 3200,
+      "y": 1932,
+      "lines": ["720"],
+      "label": {
+        "x": 3200,
+        "y": 1904,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vermont-120th",
+      "name": "Vermont / 120th",
+      "x": 2300,
+      "y": 2796,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 2800,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vermont-athens",
+      "name": "Vermont / Athens",
+      "x": 2300,
+      "y": 2742,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 2746,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-century",
+      "name": "Vermont / Century",
+      "x": 2300,
+      "y": 2688,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 2692,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-manchester",
+      "name": "Vermont / Manchester",
+      "x": 2300,
+      "y": 2634,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 2638,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-florence",
+      "name": "Vermont / Florence",
+      "x": 2300,
+      "y": 2580,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 2584,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-slauson",
+      "name": "Vermont / Slauson",
+      "x": 2300,
+      "y": 2526,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 2530,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-vernon",
+      "name": "Vermont / Vernon",
+      "x": 2300,
+      "y": 2472,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 2476,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-martin-luther-king-jr",
+      "name": "Vermont / Martin Luther King Jr",
+      "x": 2300,
+      "y": 2418,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 2422,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-exposition",
+      "name": "Vermont / Exposition",
+      "x": 2300,
+      "y": 2364,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 2368,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-jefferson",
+      "name": "Vermont / Jefferson",
+      "x": 2300,
+      "y": 2310,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 2314,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-adams",
+      "name": "Vermont / Adams",
+      "x": 2300,
+      "y": 2256,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 2260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-washington",
+      "name": "Vermont / Washington",
+      "x": 2300,
+      "y": 2202,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 2206,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-venice",
+      "name": "Vermont / Venice",
+      "x": 2300,
+      "y": 2148,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 2152,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-pico",
+      "name": "Vermont / Pico",
+      "x": 2300,
+      "y": 2094,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 2098,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-olympic",
+      "name": "Vermont / Olympic",
+      "x": 2300,
+      "y": 2040,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 2044,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-8th",
+      "name": "Vermont / 8th",
+      "x": 2300,
+      "y": 1986,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 1990,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-3rd",
+      "name": "Vermont / 3rd",
+      "x": 2300,
+      "y": 1878,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 1882,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-beverly",
+      "name": "Vermont / Beverly",
+      "x": 2300,
+      "y": 1824,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 1828,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-melrose",
+      "name": "Vermont / Melrose",
+      "x": 2300,
+      "y": 1770,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 1774,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-santa-monica",
+      "name": "Vermont / Santa Monica",
+      "x": 2300,
+      "y": 1716,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 1720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-sunset",
+      "name": "Vermont / Sunset",
+      "x": 2300,
+      "y": 1662,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 1666,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-hollywood-north",
+      "name": "Vermont / Hollywood",
+      "x": 2300,
+      "y": 1608,
+      "lines": ["754"],
+      "label": {
+        "x": 2328,
+        "y": 1612,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sylmar",
+      "name": "Sylmar",
+      "x": 1100,
+      "y": 150,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 154,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "truman-hubbard",
+      "name": "Truman / Hubbard",
+      "x": 1100,
+      "y": 204,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 208,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "truman-san-fernando-mission",
+      "name": "Truman / San Fernando Mission",
+      "x": 1100,
+      "y": 258,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 262,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "truman-maclay",
+      "name": "Truman / Maclay",
+      "x": 1100,
+      "y": 312,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 316,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "san-fernando-paxton",
+      "name": "San Fernando / Paxton",
+      "x": 1100,
+      "y": 366,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 370,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-san-fernando",
+      "name": "Van Nuys / San Fernando",
+      "x": 1100,
+      "y": 420,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 424,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-laurel-canyon",
+      "name": "Van Nuys / Laurel Canyon",
+      "x": 1100,
+      "y": 474,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 478,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-arleta",
+      "name": "Van Nuys / Arleta",
+      "x": 1100,
+      "y": 528,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 532,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-woodman",
+      "name": "Woodman / Van Nuys",
+      "x": 1100,
+      "y": 582,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 586,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-plummer",
+      "name": "Van Nuys / Plummer",
+      "x": 1100,
+      "y": 636,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-nordhoff",
+      "name": "Van Nuys / Nordhoff",
+      "x": 1100,
+      "y": 690,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 694,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-chase",
+      "name": "Van Nuys / Chase",
+      "x": 1100,
+      "y": 744,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 748,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-roscoe",
+      "name": "Van Nuys / Roscoe",
+      "x": 1100,
+      "y": 798,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 802,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-blythe",
+      "name": "Van Nuys / Blythe",
+      "x": 1100,
+      "y": 852,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 856,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-keswick",
+      "name": "Van Nuys / Keswick",
+      "x": 1100,
+      "y": 906,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 910,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-sherman-way",
+      "name": "Van Nuys / Sherman Way",
+      "x": 1100,
+      "y": 960,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 964,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-vanowen",
+      "name": "Van Nuys / Vanowen",
+      "x": 1100,
+      "y": 1014,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1018,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-victory",
+      "name": "Van Nuys / Victory",
+      "x": 1100,
+      "y": 1068,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1072,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oxnard-van-nuys",
+      "name": "Van Nuys",
+      "x": 1100,
+      "y": 1122,
+      "lines": ["761", "901"],
+      "label": {
+        "x": 1118,
+        "y": 1156,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-burbank",
+      "name": "Van Nuys / Burbank",
+      "x": 1100,
+      "y": 1176,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-magnolia",
+      "name": "Van Nuys / Magnolia",
+      "x": 1100,
+      "y": 1230,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1234,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-nuys-huston",
+      "name": "Van Nuys / Huston",
+      "x": 1100,
+      "y": 1284,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1288,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ventura-van-nuys",
+      "name": "Ventura / Van Nuys",
+      "x": 1100,
+      "y": 1338,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1342,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ventura-kester",
+      "name": "Ventura / Kester",
+      "x": 1100,
+      "y": 1392,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1396,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sepulveda-ventura",
+      "name": "Sepulveda / Ventura",
+      "x": 1100,
+      "y": 1446,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1450,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sepulveda-skirball-center",
+      "name": "Sepulveda / Skirball Center",
+      "x": 1100,
+      "y": 1500,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1504,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sepulveda-mountaingate",
+      "name": "Sepulveda / Mountaingate",
+      "x": 1100,
+      "y": 1554,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1558,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sepulveda-getty-center",
+      "name": "Sepulveda / Getty Center",
+      "x": 1100,
+      "y": 1608,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1612,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "church-405-fwy-off-ramp",
+      "name": "Church / 405 Fwy",
+      "x": 1100,
+      "y": 1662,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1666,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sunset-bellagio",
+      "name": "Sunset / Bellagio",
+      "x": 1100,
+      "y": 1716,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hilgard-sunset",
+      "name": "Hilgard / Sunset",
+      "x": 1100,
+      "y": 1770,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1774,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hilgard-westholme",
+      "name": "Hilgard / Westholme",
+      "x": 1100,
+      "y": 1824,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1828,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westwood-weyburn",
+      "name": "Westwood / Weyburn",
+      "x": 1100,
+      "y": 1878,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1882,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westwood-santa-monica",
+      "name": "Westwood / Santa Monica",
+      "x": 1100,
+      "y": 1986,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 1990,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sepulveda-pico",
+      "name": "Sepulveda / Pico",
+      "x": 1100,
+      "y": 2040,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 2044,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sepulveda-exposition",
+      "name": "Sepulveda / Exposition",
+      "x": 1100,
+      "y": 2094,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 2098,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "expo-sepulveda",
+      "name": "Expo / Sepulveda",
+      "x": 1100,
+      "y": 2148,
+      "lines": ["761"],
+      "label": {
+        "x": 1128,
+        "y": 2152,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "chatsworth",
+      "name": "Chatsworth",
+      "x": 300,
+      "y": 762,
+      "lines": ["901"],
+      "label": {
+        "x": 272,
+        "y": 766,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nordhoff",
+      "name": "Nordhoff",
+      "x": 300,
+      "y": 852,
+      "lines": ["901"],
+      "label": {
+        "x": 272,
+        "y": 856,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "roscoe",
+      "name": "Roscoe",
+      "x": 300,
+      "y": 942,
+      "lines": ["901"],
+      "label": {
+        "x": 272,
+        "y": 946,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sherman-way",
+      "name": "Sherman Way",
+      "x": 300,
+      "y": 1032,
+      "lines": ["901"],
+      "label": {
+        "x": 272,
+        "y": 1036,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "canoga",
+      "name": "Canoga",
+      "x": 300,
+      "y": 1122,
+      "lines": ["901"],
+      "label": {
+        "x": 272,
+        "y": 1126,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "de-soto",
+      "name": "De Soto",
+      "x": 400,
+      "y": 1122,
+      "lines": ["901"],
+      "label": {
+        "x": 400,
+        "y": 1094,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pierce-college",
+      "name": "Pierce College",
+      "x": 500,
+      "y": 1122,
+      "lines": ["901"],
+      "label": {
+        "x": 500,
+        "y": 1158,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tampa",
+      "name": "Tampa",
+      "x": 600,
+      "y": 1122,
+      "lines": ["901"],
+      "label": {
+        "x": 600,
+        "y": 1094,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "reseda",
+      "name": "Reseda",
+      "x": 700,
+      "y": 1122,
+      "lines": ["901"],
+      "label": {
+        "x": 700,
+        "y": 1158,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "balboa",
+      "name": "Balboa",
+      "x": 800,
+      "y": 1122,
+      "lines": ["901"],
+      "label": {
+        "x": 800,
+        "y": 1094,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "woodley",
+      "name": "Woodley",
+      "x": 900,
+      "y": 1122,
+      "lines": ["901"],
+      "label": {
+        "x": 900,
+        "y": 1158,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sepulveda",
+      "name": "Sepulveda",
+      "x": 1000,
+      "y": 1122,
+      "lines": ["901"],
+      "label": {
+        "x": 1000,
+        "y": 1094,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "woodman",
+      "name": "Woodman",
+      "x": 1200,
+      "y": 1122,
+      "lines": ["901"],
+      "label": {
+        "x": 1200,
+        "y": 1094,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "valley-college",
+      "name": "Valley College",
+      "x": 1300,
+      "y": 1122,
+      "lines": ["901"],
+      "label": {
+        "x": 1300,
+        "y": 1158,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "laurel-canyon",
+      "name": "Laurel Canyon",
+      "x": 1400,
+      "y": 1122,
+      "lines": ["901"],
+      "label": {
+        "x": 1400,
+        "y": 1094,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-hollywood",
+      "name": "North Hollywood",
+      "x": 1500,
+      "y": 1122,
+      "lines": ["901"],
+      "label": {
+        "x": 1500,
+        "y": 1158,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pacific-21st-layover",
+      "name": "Pacific / 21st",
+      "x": 2650,
+      "y": 3252,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 3256,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pacific-17th",
+      "name": "Pacific / 17th",
+      "x": 2650,
+      "y": 3198,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 3202,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pacific-15th",
+      "name": "Pacific / 15th",
+      "x": 2650,
+      "y": 3144,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 3148,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pacific-11th",
+      "name": "11th / Pacific",
+      "x": 2650,
+      "y": 3090,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 3094,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pacific-7th",
+      "name": "Pacific / 7th",
+      "x": 2650,
+      "y": 3036,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 3040,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pacific-3rd",
+      "name": "Pacific / 3rd",
+      "x": 2650,
+      "y": 2982,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2986,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pacific-1st",
+      "name": "Pacific / 1st",
+      "x": 2650,
+      "y": 2928,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2932,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beacon-1st",
+      "name": "Beacon / 1st",
+      "x": 2650,
+      "y": 2874,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2878,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbor-beacon-park-and-ride",
+      "name": "Harbor Beacon Park and Ride",
+      "x": 2650,
+      "y": 2820,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbor-fwy-pacific-coast-highway",
+      "name": "Harbor Fwy / Pacific Coast Highway",
+      "x": 2650,
+      "y": 2766,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2770,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbor-fwy-carson",
+      "name": "Harbor Fwy / Carson",
+      "x": 2650,
+      "y": 2712,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2716,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "figueroa-victoria",
+      "name": "Figueroa / Victoria",
+      "x": 2650,
+      "y": 2658,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2662,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbor-gateway-transit-center",
+      "name": "Harbor Gateway Transit Center",
+      "x": 2650,
+      "y": 2604,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2608,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbor-transitway-rosecrans",
+      "name": "Harbor Transitway / Rosecrans",
+      "x": 2650,
+      "y": 2550,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2554,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbor-transitway-harbor-fwy",
+      "name": "Harbor Transitway / Harbor Fwy",
+      "x": 2650,
+      "y": 2496,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbor-transitway-manchester",
+      "name": "Harbor Transitway / Manchester",
+      "x": 2650,
+      "y": 2442,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2446,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbor-transitway-slauson",
+      "name": "Harbor Transitway / Slauson",
+      "x": 2650,
+      "y": 2388,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2392,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbor-transitway-37th-st-usc",
+      "name": "Harbor Transitway / 37th St / USC",
+      "x": 2650,
+      "y": 2334,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2338,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "figueroa-way-adams",
+      "name": "Figueroa Way / Adams",
+      "x": 2650,
+      "y": 2280,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2284,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "figueroa-23rd",
+      "name": "23rd / Figueroa",
+      "x": 2650,
+      "y": 2226,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2230,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "figueroa-washington",
+      "name": "Figueroa / Washington",
+      "x": 2650,
+      "y": 2172,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2176,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "figueroa-pico",
+      "name": "Figueroa / Pico",
+      "x": 2650,
+      "y": 2118,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2122,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "figueroa-olympic",
+      "name": "Figueroa / Olympic",
+      "x": 2650,
+      "y": 2064,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2068,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "figueroa-7th",
+      "name": "Figueroa / 7th",
+      "x": 2650,
+      "y": 2010,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 2014,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "6th-flower",
+      "name": "Flower St / 6th",
+      "x": 2650,
+      "y": 1860,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 1864,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "olive-5th",
+      "name": "5th / Olive",
+      "x": 2650,
+      "y": 1806,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 1810,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "olive-general-thaddeus-kosciuszko",
+      "name": "Olive / General Thaddeus Kosciuszko",
+      "x": 2650,
+      "y": 1752,
+      "lines": ["910"],
+      "label": {
+        "x": 2678,
+        "y": 1756,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "1st-hill",
+      "name": "Hill / 1st",
+      "x": 2700,
+      "y": 1670,
+      "lines": ["910"],
+      "label": {
+        "x": 2724,
+        "y": 1688,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "spring-1st-city-hall",
+      "name": "1st / Spring",
+      "x": 2760,
+      "y": 1610,
+      "lines": ["910"],
+      "label": {
+        "x": 2784,
+        "y": 1628,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aliso-los-angeles",
+      "name": "Aliso / Los Angeles",
+      "x": 2820,
+      "y": 1550,
+      "lines": ["910"],
+      "label": {
+        "x": 2844,
+        "y": 1568,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "union-station-patsaouras-bus-plaza",
+      "name": "Union Station Patsaouras Bus Plaza",
+      "x": 2960,
+      "y": 1520,
+      "lines": ["910"],
+      "label": {
+        "x": 2960,
+        "y": 1492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "la-general-medical-center",
+      "name": "LA General Medical Center",
+      "x": 3080,
+      "y": 1520,
+      "lines": ["910"],
+      "label": {
+        "x": 3080,
+        "y": 1556,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cal-state-la-busway",
+      "name": "Cal State LA",
+      "x": 3200,
+      "y": 1520,
+      "lines": ["910"],
+      "label": {
+        "x": 3200,
+        "y": 1492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "el-monte-station-upper-level",
+      "name": "El Monte",
+      "x": 3320,
+      "y": 1520,
+      "lines": ["910"],
+      "label": {
+        "x": 3320,
+        "y": 1556,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "720": [
+      "5th-colorado",
+      "5th-santa-monica",
+      "wilshire-6th",
+      "wilshire-14th",
+      "wilshire-26th",
+      "wilshire-bundy",
+      "wilshire-barrington",
+      "wilshire-bonsall",
+      "wilshire-veteran",
+      "wilshire-westwood",
+      "wilshire-beverly-glen",
+      "wilshire-santa-monica",
+      "wilshire-peck",
+      "wilshire-rexford",
+      "wilshire-robertson",
+      "wilshire-la-cienega",
+      "wilshire-orange-grove",
+      "wilshire-la-brea",
+      "wilshire-crenshaw",
+      "wilshire-western",
+      "wilshire-normandie",
+      "wilshire-vermont",
+      "wilshire-coronado",
+      "wilshire-alvarado",
+      "6th-witmer",
+      "6th-grand",
+      "6th-broadway",
+      "6th-main",
+      "6th-san-pedro",
+      "6th-central",
+      "alameda-6th-layover"
+    ],
+    "754": [
+      "vermont-120th",
+      "vermont-athens",
+      "vermont-century",
+      "vermont-manchester",
+      "vermont-florence",
+      "vermont-slauson",
+      "vermont-vernon",
+      "vermont-martin-luther-king-jr",
+      "vermont-exposition",
+      "vermont-jefferson",
+      "vermont-adams",
+      "vermont-washington",
+      "vermont-venice",
+      "vermont-pico",
+      "vermont-olympic",
+      "vermont-8th",
+      "wilshire-vermont",
+      "vermont-3rd",
+      "vermont-beverly",
+      "vermont-melrose",
+      "vermont-santa-monica",
+      "vermont-sunset",
+      "vermont-hollywood-north"
+    ],
+    "761": [
+      "sylmar",
+      "truman-hubbard",
+      "truman-san-fernando-mission",
+      "truman-maclay",
+      "san-fernando-paxton",
+      "van-nuys-san-fernando",
+      "van-nuys-laurel-canyon",
+      "van-nuys-arleta",
+      "van-nuys-woodman",
+      "van-nuys-plummer",
+      "van-nuys-nordhoff",
+      "van-nuys-chase",
+      "van-nuys-roscoe",
+      "van-nuys-blythe",
+      "van-nuys-keswick",
+      "van-nuys-sherman-way",
+      "van-nuys-vanowen",
+      "van-nuys-victory",
+      "oxnard-van-nuys",
+      "van-nuys-burbank",
+      "van-nuys-magnolia",
+      "van-nuys-huston",
+      "ventura-van-nuys",
+      "ventura-kester",
+      "sepulveda-ventura",
+      "sepulveda-skirball-center",
+      "sepulveda-mountaingate",
+      "sepulveda-getty-center",
+      "church-405-fwy-off-ramp",
+      "sunset-bellagio",
+      "hilgard-sunset",
+      "hilgard-westholme",
+      "westwood-weyburn",
+      "wilshire-westwood",
+      "westwood-santa-monica",
+      "sepulveda-pico",
+      "sepulveda-exposition",
+      "expo-sepulveda"
+    ],
+    "901": [
+      "chatsworth",
+      "nordhoff",
+      "roscoe",
+      "sherman-way",
+      "canoga",
+      "de-soto",
+      "pierce-college",
+      "tampa",
+      "reseda",
+      "balboa",
+      "woodley",
+      "sepulveda",
+      "oxnard-van-nuys",
+      "woodman",
+      "valley-college",
+      "laurel-canyon",
+      "north-hollywood"
+    ],
+    "910": [
+      "pacific-21st-layover",
+      "pacific-17th",
+      "pacific-15th",
+      "pacific-11th",
+      "pacific-7th",
+      "pacific-3rd",
+      "pacific-1st",
+      "beacon-1st",
+      "harbor-beacon-park-and-ride",
+      "harbor-fwy-pacific-coast-highway",
+      "harbor-fwy-carson",
+      "figueroa-victoria",
+      "harbor-gateway-transit-center",
+      "harbor-transitway-rosecrans",
+      "harbor-transitway-harbor-fwy",
+      "harbor-transitway-manchester",
+      "harbor-transitway-slauson",
+      "harbor-transitway-37th-st-usc",
+      "figueroa-way-adams",
+      "figueroa-23rd",
+      "figueroa-washington",
+      "figueroa-pico",
+      "figueroa-olympic",
+      "figueroa-7th",
+      "6th-flower",
+      "olive-5th",
+      "olive-general-thaddeus-kosciuszko",
+      "1st-hill",
+      "spring-1st-city-hall",
+      "aliso-los-angeles",
+      "union-station-patsaouras-bus-plaza",
+      "la-general-medical-center",
+      "cal-state-la-busway",
+      "el-monte-station-upper-level"
+    ]
+  },
+  "stationAliases": {
+    "id:38": "5th-colorado",
+    "id:3033": "5th-colorado",
+    "id:3120": "5th-santa-monica",
+    "id:104705": "wilshire-6th",
+    "id:5777": "wilshire-14th",
+    "id:8383": "wilshire-26th",
+    "id:8411": "wilshire-bundy",
+    "id:104707": "wilshire-barrington",
+    "id:16672": "wilshire-bonsall",
+    "id:20004": "wilshire-veteran",
+    "id:8469": "wilshire-westwood",
+    "id:8408": "wilshire-beverly-glen",
+    "id:6063": "wilshire-santa-monica",
+    "id:8442": "wilshire-peck",
+    "id:8444": "wilshire-rexford",
+    "id:8447": "wilshire-robertson",
+    "id:8431": "wilshire-la-cienega",
+    "id:6318": "wilshire-orange-grove",
+    "id:8429": "wilshire-la-brea",
+    "id:8393": "wilshire-crenshaw",
+    "id:8454": "wilshire-western",
+    "id:8437": "wilshire-normandie",
+    "id:8464": "wilshire-vermont",
+    "id:8414": "wilshire-coronado",
+    "id:8387": "wilshire-alvarado",
+    "id:7368": "6th-witmer",
+    "id:15718": "6th-grand",
+    "id:15710": "6th-broadway",
+    "id:1214": "6th-main",
+    "id:1215": "6th-san-pedro",
+    "id:1210": "6th-central",
+    "id:5588": "alameda-6th-layover",
+    "id:72000003": "6th-witmer",
+    "id:16686": "wilshire-alvarado",
+    "id:16713": "wilshire-coronado",
+    "id:16769": "wilshire-vermont",
+    "id:16995": "wilshire-normandie",
+    "id:8467": "wilshire-western",
+    "id:16691": "wilshire-crenshaw",
+    "id:16729": "wilshire-la-brea",
+    "id:6319": "wilshire-la-cienega",
+    "id:16746": "wilshire-robertson",
+    "id:16743": "wilshire-rexford",
+    "id:16762": "wilshire-santa-monica",
+    "id:16704": "wilshire-beverly-glen",
+    "id:3565": "wilshire-veteran",
+    "id:16763": "wilshire-bonsall",
+    "id:72000002": "wilshire-barrington",
+    "id:104702": "wilshire-bundy",
+    "id:16682": "wilshire-26th",
+    "id:16675": "wilshire-14th",
+    "id:7248": "vermont-120th",
+    "id:13000138": "vermont-athens",
+    "id:140945": "vermont-century",
+    "id:5694": "vermont-manchester",
+    "id:5690": "vermont-florence",
+    "id:20400032": "vermont-slauson",
+    "id:13000146": "vermont-vernon",
+    "id:11247": "vermont-martin-luther-king-jr",
+    "id:5635": "vermont-exposition",
+    "id:140957": "vermont-jefferson",
+    "id:5686": "vermont-adams",
+    "id:140930": "vermont-washington",
+    "id:140968": "vermont-venice",
+    "id:140963": "vermont-pico",
+    "id:5695": "vermont-olympic",
+    "id:5679": "vermont-8th",
+    "id:5702": "wilshire-vermont",
+    "id:140947": "vermont-3rd",
+    "id:141085": "vermont-beverly",
+    "id:140970": "vermont-melrose",
+    "id:140948": "vermont-santa-monica",
+    "id:3976": "vermont-sunset",
+    "id:12442": "vermont-hollywood-north",
+    "id:140959": "vermont-sunset",
+    "id:12457": "vermont-santa-monica",
+    "id:3970": "vermont-melrose",
+    "id:12439": "vermont-beverly",
+    "id:14042": "vermont-3rd",
+    "id:13000140": "wilshire-vermont",
+    "id:14064": "vermont-8th",
+    "id:7888": "vermont-olympic",
+    "id:140967": "vermont-pico",
+    "id:14021": "vermont-venice",
+    "id:140950": "vermont-washington",
+    "id:14072": "vermont-adams",
+    "id:140951": "vermont-jefferson",
+    "id:14017": "vermont-exposition",
+    "id:15431": "vermont-martin-luther-king-jr",
+    "id:140952": "vermont-vernon",
+    "id:140953": "vermont-slauson",
+    "id:14076": "vermont-florence",
+    "id:14081": "vermont-manchester",
+    "id:140954": "vermont-century",
+    "id:13000141": "vermont-athens",
+    "id:14032": "vermont-120th",
+    "id:2953": "expo-sepulveda",
+    "id:2753": "sepulveda-pico",
+    "id:14439": "westwood-santa-monica",
+    "id:10984": "hilgard-westholme",
+    "id:16292": "sunset-bellagio",
+    "id:142063": "church-405-fwy-off-ramp",
+    "id:6144": "sepulveda-getty-center",
+    "id:1439": "sepulveda-mountaingate",
+    "id:5810": "sepulveda-skirball-center",
+    "id:7025": "ventura-kester",
+    "id:968": "van-nuys-huston",
+    "id:6795": "van-nuys-magnolia",
+    "id:557": "van-nuys-burbank",
+    "id:560": "van-nuys-victory",
+    "id:15173": "van-nuys-vanowen",
+    "id:430": "van-nuys-sherman-way",
+    "id:6790": "van-nuys-keswick",
+    "id:6773": "van-nuys-blythe",
+    "id:6809": "van-nuys-roscoe",
+    "id:15582": "van-nuys-chase",
+    "id:276": "van-nuys-nordhoff",
+    "id:6804": "van-nuys-plummer",
+    "id:6806": "van-nuys-woodman",
+    "id:139": "van-nuys-arleta",
+    "id:196": "van-nuys-laurel-canyon",
+    "id:19059": "san-fernando-paxton",
+    "id:6617": "truman-maclay",
+    "id:6620": "truman-san-fernando-mission",
+    "id:6615": "truman-hubbard",
+    "id:30015": "sylmar",
+    "id:14983": "truman-hubbard",
+    "id:14987": "truman-san-fernando-mission",
+    "id:14981": "truman-maclay",
+    "id:14213": "san-fernando-paxton",
+    "id:6808": "van-nuys-san-fernando",
+    "id:214": "van-nuys-laurel-canyon",
+    "id:140742": "van-nuys-arleta",
+    "id:210": "van-nuys-woodman",
+    "id:15159": "van-nuys-plummer",
+    "id:15153": "van-nuys-nordhoff",
+    "id:696": "van-nuys-chase",
+    "id:15163": "van-nuys-roscoe",
+    "id:15126": "van-nuys-blythe",
+    "id:207": "van-nuys-keswick",
+    "id:15168": "van-nuys-sherman-way",
+    "id:200": "van-nuys-vanowen",
+    "id:199": "van-nuys-victory",
+    "id:6177": "oxnard-van-nuys",
+    "id:198": "van-nuys-burbank",
+    "id:11580": "van-nuys-magnolia",
+    "id:969": "van-nuys-huston",
+    "id:15331": "ventura-van-nuys",
+    "id:15373": "ventura-kester",
+    "id:2095": "sepulveda-ventura",
+    "id:20007": "sepulveda-skirball-center",
+    "id:1489": "sepulveda-mountaingate",
+    "id:14526": "sepulveda-getty-center",
+    "id:9269": "church-405-fwy-off-ramp",
+    "id:7996": "sunset-bellagio",
+    "id:10977": "hilgard-sunset",
+    "id:10985": "hilgard-westholme",
+    "id:16555": "westwood-weyburn",
+    "id:5208": "wilshire-westwood",
+    "id:5175": "westwood-santa-monica",
+    "id:2752": "sepulveda-pico",
+    "id:5895": "sepulveda-exposition",
+    "id:15568": "chatsworth",
+    "id:15575": "nordhoff",
+    "id:15590": "roscoe",
+    "id:15600": "sherman-way",
+    "id:15432": "canoga",
+    "id:15453": "de-soto",
+    "id:15313": "pierce-college",
+    "id:15436": "tampa",
+    "id:15416": "reseda",
+    "id:15516": "balboa",
+    "id:15606": "woodley",
+    "id:6140": "sepulveda",
+    "id:4193": "oxnard-van-nuys",
+    "id:15584": "woodman",
+    "id:15624": "valley-college",
+    "id:15617": "laurel-canyon",
+    "id:15684": "north-hollywood",
+    "id:15611": "laurel-canyon",
+    "id:15661": "valley-college",
+    "id:15583": "woodman",
+    "id:15328": "oxnard-van-nuys",
+    "id:6139": "sepulveda",
+    "id:15588": "woodley",
+    "id:15515": "balboa",
+    "id:15415": "reseda",
+    "id:15435": "tampa",
+    "id:15312": "pierce-college",
+    "id:15438": "de-soto",
+    "id:15444": "canoga",
+    "id:15601": "sherman-way",
+    "id:15607": "roscoe",
+    "id:15608": "nordhoff",
+    "id:141012": "pacific-21st-layover",
+    "id:5397": "pacific-17th",
+    "id:5396": "pacific-15th",
+    "id:5395": "pacific-11th",
+    "id:5410": "pacific-7th",
+    "id:5408": "pacific-3rd",
+    "id:3821": "pacific-1st",
+    "id:3153": "beacon-1st",
+    "id:3124": "harbor-beacon-park-and-ride",
+    "id:141079": "harbor-fwy-pacific-coast-highway",
+    "id:141080": "harbor-fwy-carson",
+    "id:65300038": "figueroa-victoria",
+    "id:30005": "harbor-gateway-transit-center",
+    "id:2321": "harbor-transitway-rosecrans",
+    "id:10855": "harbor-transitway-harbor-fwy",
+    "id:2320": "harbor-transitway-manchester",
+    "id:2322": "harbor-transitway-slauson",
+    "id:2315": "harbor-transitway-37th-st-usc",
+    "id:13460": "figueroa-way-adams",
+    "id:4994": "figueroa-23rd",
+    "id:5049": "figueroa-washington",
+    "id:5041": "figueroa-pico",
+    "id:5040": "figueroa-olympic",
+    "id:65300042": "figueroa-7th",
+    "id:15713": "6th-flower",
+    "id:5378": "olive-5th",
+    "id:70500012": "olive-general-thaddeus-kosciuszko",
+    "id:5377": "1st-hill",
+    "id:11917": "spring-1st-city-hall",
+    "id:12415": "aliso-los-angeles",
+    "id:3300": "union-station-patsaouras-bus-plaza",
+    "id:15029": "la-general-medical-center",
+    "id:931": "cal-state-la-busway",
+    "id:30019": "el-monte-station-upper-level",
+    "id:9480": "cal-state-la-busway",
+    "id:5048": "la-general-medical-center",
+    "id:3301": "union-station-patsaouras-bus-plaza",
+    "id:15612": "1st-hill",
+    "id:10848": "harbor-transitway-37th-st-usc",
+    "id:10994": "harbor-transitway-slauson",
+    "id:10853": "harbor-transitway-manchester",
+    "id:2324": "harbor-transitway-harbor-fwy",
+    "id:10846": "harbor-transitway-rosecrans",
+    "id:14073": "harbor-fwy-carson",
+    "id:142216": "harbor-fwy-pacific-coast-highway",
+    "id:378": "harbor-beacon-park-and-ride",
+    "id:2603": "beacon-1st",
+    "id:12304": "pacific-1st",
+    "id:13817": "pacific-3rd",
+    "id:5411": "pacific-7th",
+    "id:13802": "pacific-11th",
+    "id:13803": "pacific-15th",
+    "id:13804": "pacific-17th",
+    "id:1213": "6th-central",
+    "id:6198": "6th-san-pedro",
+    "id:104703": "6th-main",
+    "id:15689": "6th-broadway",
+    "id:15688": "6th-grand",
+    "id:16692": "wilshire-orange-grove",
+    "id:16747": "wilshire-peck",
+    "id:3179": "5th-santa-monica",
+    "id:14360": "5th-santa-monica",
+    "id:8266": "wilshire-westwood",
+    "id:104713": "westwood-weyburn",
+    "id:7039": "sepulveda-ventura",
+    "id:142062": "ventura-van-nuys",
+    "id:559": "oxnard-van-nuys",
+    "id:5859": "van-nuys-san-fernando",
+    "id:15458": "canoga",
+    "id:8704": "aliso-los-angeles",
+    "id:12416": "spring-1st-city-hall",
+    "id:13560": "olive-general-thaddeus-kosciuszko",
+    "id:13561": "olive-5th",
+    "id:3674": "figueroa-7th",
+    "id:4675": "figueroa-olympic",
+    "id:2377": "figueroa-pico",
+    "id:2378": "figueroa-washington",
+    "id:1813": "figueroa-23rd",
+    "id:15820": "figueroa-way-adams",
+    "id:65300039": "figueroa-victoria",
+    "id:13805": "pacific-17th",
+    "id:30020": "el-monte-station-upper-level",
+    "1st / Hill": "1st-hill",
+    "6th / Flower": "6th-flower",
+    "6th / Main": "6th-main",
+    "Alameda / 6th Layover": "alameda-6th-layover",
+    "Cal State LA Busway Station": "cal-state-la-busway",
+    "Church / 405 Fwy Off-Ramp": "church-405-fwy-off-ramp",
+    "El Monte Station - Upper Level": "el-monte-station-upper-level",
+    "El Monte Station - Lower Level": "el-monte-station-upper-level",
+    "Figueroa / 23rd": "figueroa-23rd",
+    "Olive / 5th": "olive-5th",
+    "Pacific / 11th": "pacific-11th",
+    "Spring / 1st": "spring-1st-city-hall",
+    "Spring / 1st - City Hall": "spring-1st-city-hall",
+    "Oxnard / Van Nuys": "oxnard-van-nuys",
+    "Van Nuys / G Line": "oxnard-van-nuys",
+    "Van Nuys / Oxnard": "oxnard-van-nuys",
+    "Van Nuys / Woodman": "van-nuys-woodman"
+  },
+  "badges": [
+    {
+      "line": "720",
+      "num": "720",
+      "x": 150,
+      "y": 1932,
+      "color": "#000000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "754",
+      "num": "754",
+      "x": 2300,
+      "y": 2850,
+      "color": "#000000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "761",
+      "num": "761",
+      "x": 1100,
+      "y": 100,
+      "color": "#000000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "901",
+      "num": "G",
+      "x": 300,
+      "y": 712,
+      "color": "#FC4C02",
+      "textColor": "#000000"
+    },
+    {
+      "line": "910",
+      "num": "J",
+      "x": 2650,
+      "y": 3304,
+      "color": "#ADB8BF",
+      "textColor": "#000000"
+    }
+  ],
+  "geoProjection": {
+    "refLonWest": -118.59933,
+    "refLonEast": -118.045132,
+    "refXWest": 200,
+    "refXEast": 3320,
+    "refLatNorth": 34.293471,
+    "refLatSouth": 33.724933,
+    "refYNorth": 150,
+    "refYSouth": 3250
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 3460,
+      "minY": 50,
+      "maxY": 3380
+    },
+    "minZoom": 0.4,
+    "maxZoom": 6
+  },
+  "stationIndex": [
+    {
+      "id": "1st-hill",
+      "schematicId": "1st-hill",
+      "name": "Hill / 1st",
+      "lat": 34.054753,
+      "lon": -118.246042,
+      "lines": ["910"],
+      "platformIds": ["12102", "15612", "5133", "5377"],
+      "departureRouteIds": ["10", "4", "487", "70", "76", "78", "81", "90", "910", "94"]
+    },
+    {
+      "id": "5th-colorado",
+      "schematicId": "5th-colorado",
+      "name": "5th / Colorado",
+      "lat": 34.014736,
+      "lon": -118.491174,
+      "lines": ["720"],
+      "platformIds": ["3033", "3383", "38"],
+      "departureRouteIds": ["134", "20", "4", "720"]
+    },
+    {
+      "id": "5th-santa-monica",
+      "schematicId": "5th-santa-monica",
+      "name": "5th / Santa Monica",
+      "lat": 34.016649,
+      "lon": -118.49468,
+      "lines": ["720"],
+      "platformIds": ["14360", "3120", "3179"],
+      "departureRouteIds": ["134", "20", "33", "4", "720"]
+    },
+    {
+      "id": "6th-broadway",
+      "schematicId": "6th-broadway",
+      "name": "6th / Broadway",
+      "lat": 34.048354,
+      "lon": -118.250875,
+      "lines": ["720"],
+      "platformIds": ["15689", "15710", "7345"],
+      "departureRouteIds": ["16", "18", "20", "460", "53", "55", "60", "62", "720"]
+    },
+    {
+      "id": "6th-central",
+      "schematicId": "6th-central",
+      "name": "6th / Central",
+      "lat": 34.039356,
+      "lon": -118.240745,
+      "lines": ["720"],
+      "platformIds": ["1210", "1213", "13323"],
+      "departureRouteIds": ["18", "53", "62", "720"]
+    },
+    {
+      "id": "15713",
+      "schematicId": "6th-flower",
+      "name": "Flower St / 6th",
+      "lat": 34.049896,
+      "lon": -118.257228,
+      "lines": ["910"],
+      "platformIds": ["15713"],
+      "departureRouteIds": ["460", "487", "910"]
+    },
+    {
+      "id": "6th-grand",
+      "schematicId": "6th-grand",
+      "name": "6th / Grand",
+      "lat": 34.048472,
+      "lon": -118.255005,
+      "lines": ["720"],
+      "platformIds": ["140995", "15688", "15718", "7351"],
+      "departureRouteIds": ["16", "18", "20", "460", "487", "53", "55", "60", "62", "720"]
+    },
+    {
+      "id": "6th-main",
+      "schematicId": "6th-main",
+      "name": "6th St / Main",
+      "lat": 34.046606,
+      "lon": -118.248203,
+      "lines": ["720"],
+      "platformIds": ["104703", "1214"],
+      "departureRouteIds": ["20", "60", "720"]
+    },
+    {
+      "id": "6th-san-pedro",
+      "schematicId": "6th-san-pedro",
+      "name": "6th / San Pedro",
+      "lat": 34.042024,
+      "lon": -118.245057,
+      "lines": ["720"],
+      "platformIds": ["1215", "6198"],
+      "departureRouteIds": ["18", "53", "62", "720"]
+    },
+    {
+      "id": "6th-witmer",
+      "schematicId": "6th-witmer",
+      "name": "6th / Witmer",
+      "lat": 34.0557,
+      "lon": -118.265698,
+      "lines": ["720"],
+      "platformIds": ["15733", "32147", "72000003", "7368"],
+      "departureRouteIds": ["18", "20", "720"]
+    },
+    {
+      "id": "5588",
+      "schematicId": "alameda-6th-layover",
+      "name": "Alameda / 6th",
+      "lat": 34.036923,
+      "lon": -118.238629,
+      "lines": ["720"],
+      "platformIds": ["5588"],
+      "departureRouteIds": ["720"]
+    },
+    {
+      "id": "aliso-los-angeles",
+      "schematicId": "aliso-los-angeles",
+      "name": "Aliso / Los Angeles",
+      "lat": 34.054881,
+      "lon": -118.23971,
+      "lines": ["910"],
+      "platformIds": ["12415", "8704"],
+      "departureRouteIds": ["487", "910"]
+    },
+    {
+      "id": "balboa",
+      "schematicId": "balboa",
+      "name": "Balboa",
+      "lat": 34.185972,
+      "lon": -118.500718,
+      "lines": ["901"],
+      "platformIds": ["15515", "15516"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "beacon-1st",
+      "schematicId": "beacon-1st",
+      "name": "Beacon / 1st",
+      "lat": 33.74343,
+      "lon": -118.280511,
+      "lines": ["910"],
+      "platformIds": ["2603", "3153"],
+      "departureRouteIds": ["910"]
+    },
+    {
+      "id": "cal-state-la-busway",
+      "schematicId": "cal-state-la-busway",
+      "name": "Cal State LA",
+      "lat": 34.062495,
+      "lon": -118.167989,
+      "lines": ["910"],
+      "platformIds": ["931", "9480"],
+      "departureRouteIds": ["487", "910"]
+    },
+    {
+      "id": "canoga",
+      "schematicId": "canoga",
+      "name": "Canoga",
+      "lat": 34.190974,
+      "lon": -118.596236,
+      "lines": ["901"],
+      "platformIds": ["15432", "15444", "15457", "15458", "5507"],
+      "departureRouteIds": ["150", "161", "169", "601", "901"]
+    },
+    {
+      "id": "chatsworth",
+      "schematicId": "chatsworth",
+      "name": "Chatsworth",
+      "lat": 34.253716,
+      "lon": -118.598806,
+      "lines": ["901"],
+      "platformIds": ["152", "15568", "703"],
+      "departureRouteIds": ["150", "158", "167", "244", "901"]
+    },
+    {
+      "id": "church-405-fwy-off-ramp",
+      "schematicId": "church-405-fwy-off-ramp",
+      "name": "Church / 405 Fwy",
+      "lat": 34.073745,
+      "lon": -118.468527,
+      "lines": ["761"],
+      "platformIds": ["142063", "9269"],
+      "departureRouteIds": ["233", "602", "761"]
+    },
+    {
+      "id": "de-soto",
+      "schematicId": "de-soto",
+      "name": "De Soto",
+      "lat": 34.188736,
+      "lon": -118.589246,
+      "lines": ["901"],
+      "platformIds": ["15438", "15453"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "30019",
+      "schematicId": "el-monte-station-upper-level",
+      "name": "El Monte",
+      "lat": 34.072191,
+      "lon": -118.045132,
+      "lines": ["910"],
+      "platformIds": ["30019", "30020"],
+      "departureRouteIds": ["267", "268", "287", "577", "70", "76", "910"]
+    },
+    {
+      "id": "2953",
+      "schematicId": "expo-sepulveda",
+      "name": "Expo / Sepulveda",
+      "lat": 34.034975,
+      "lon": -118.43603,
+      "lines": ["761"],
+      "platformIds": ["2953"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "figueroa-23rd",
+      "schematicId": "figueroa-23rd",
+      "name": "23rd / Figueroa",
+      "lat": 34.030645,
+      "lon": -118.274592,
+      "lines": ["910"],
+      "platformIds": ["13435", "17105", "17144", "1813", "4994"],
+      "departureRouteIds": ["460", "81", "910", "93"]
+    },
+    {
+      "id": "figueroa-7th",
+      "schematicId": "figueroa-7th",
+      "name": "Figueroa / 7th",
+      "lat": 34.048546,
+      "lon": -118.259061,
+      "lines": ["910"],
+      "platformIds": ["3674", "5019", "65300042"],
+      "departureRouteIds": ["460", "910"]
+    },
+    {
+      "id": "figueroa-olympic",
+      "schematicId": "figueroa-olympic",
+      "name": "Figueroa / Olympic",
+      "lat": 34.044218,
+      "lon": -118.26308,
+      "lines": ["910"],
+      "platformIds": ["4675", "5040"],
+      "departureRouteIds": ["460", "81", "910"]
+    },
+    {
+      "id": "figueroa-pico",
+      "schematicId": "figueroa-pico",
+      "name": "Figueroa / Pico",
+      "lat": 34.040474,
+      "lon": -118.268313,
+      "lines": ["910"],
+      "platformIds": ["13474", "2377", "5041"],
+      "departureRouteIds": ["460", "81", "910"]
+    },
+    {
+      "id": "figueroa-victoria",
+      "schematicId": "figueroa-victoria",
+      "name": "Figueroa / Victoria",
+      "lat": 33.86323,
+      "lon": -118.281379,
+      "lines": ["910"],
+      "platformIds": ["65300038", "65300039"],
+      "departureRouteIds": ["910"]
+    },
+    {
+      "id": "figueroa-washington",
+      "schematicId": "figueroa-washington",
+      "name": "Figueroa / Washington",
+      "lat": 34.034621,
+      "lon": -118.272057,
+      "lines": ["910"],
+      "platformIds": ["16455", "2378", "5049"],
+      "departureRouteIds": ["460", "81", "910"]
+    },
+    {
+      "id": "figueroa-way-adams",
+      "schematicId": "figueroa-way-adams",
+      "name": "Figueroa Way / Adams",
+      "lat": 34.028545,
+      "lon": -118.27465,
+      "lines": ["910"],
+      "platformIds": ["13460", "15820"],
+      "departureRouteIds": ["460", "910"]
+    },
+    {
+      "id": "harbor-beacon-park-and-ride",
+      "schematicId": "harbor-beacon-park-and-ride",
+      "name": "Harbor Beacon Park and Ride",
+      "lat": 33.745739,
+      "lon": -118.280318,
+      "lines": ["910"],
+      "platformIds": ["3124", "378"],
+      "departureRouteIds": ["910"]
+    },
+    {
+      "id": "harbor-fwy-carson",
+      "schematicId": "harbor-fwy-carson",
+      "name": "Harbor Fwy / Carson",
+      "lat": 33.831269,
+      "lon": -118.287584,
+      "lines": ["910"],
+      "platformIds": ["14073", "141080"],
+      "departureRouteIds": ["910"]
+    },
+    {
+      "id": "harbor-fwy-pacific-coast-highway",
+      "schematicId": "harbor-fwy-pacific-coast-highway",
+      "name": "Harbor Fwy / Pacific Coast Highway",
+      "lat": 33.790656,
+      "lon": -118.281893,
+      "lines": ["910"],
+      "platformIds": ["141079", "142216"],
+      "departureRouteIds": ["910"]
+    },
+    {
+      "id": "30005",
+      "schematicId": "harbor-gateway-transit-center",
+      "name": "Harbor Gateway Transit Center",
+      "lat": 33.869338,
+      "lon": -118.287306,
+      "lines": ["910"],
+      "platformIds": ["30005"],
+      "departureRouteIds": ["205", "246", "344", "550", "910"]
+    },
+    {
+      "id": "harbor-transitway-37th-st-usc",
+      "schematicId": "harbor-transitway-37th-st-usc",
+      "name": "Harbor Transitway / 37th St / USC",
+      "lat": 34.017818,
+      "lon": -118.280305,
+      "lines": ["910"],
+      "platformIds": ["10848", "2315"],
+      "departureRouteIds": ["460", "910"]
+    },
+    {
+      "id": "harbor-transitway-harbor-fwy",
+      "schematicId": "harbor-transitway-harbor-fwy",
+      "name": "Harbor Transitway / Harbor Fwy",
+      "lat": 33.928729,
+      "lon": -118.280821,
+      "lines": ["910"],
+      "platformIds": ["10855", "2324"],
+      "departureRouteIds": ["550", "910"]
+    },
+    {
+      "id": "harbor-transitway-manchester",
+      "schematicId": "harbor-transitway-manchester",
+      "name": "Harbor Transitway / Manchester",
+      "lat": 33.959639,
+      "lon": -118.281034,
+      "lines": ["910"],
+      "platformIds": ["10853", "2320"],
+      "departureRouteIds": ["460", "550", "910"]
+    },
+    {
+      "id": "harbor-transitway-rosecrans",
+      "schematicId": "harbor-transitway-rosecrans",
+      "name": "Harbor Transitway / Rosecrans",
+      "lat": 33.902028,
+      "lon": -118.286828,
+      "lines": ["910"],
+      "platformIds": ["10846", "2321"],
+      "departureRouteIds": ["550", "910"]
+    },
+    {
+      "id": "harbor-transitway-slauson",
+      "schematicId": "harbor-transitway-slauson",
+      "name": "Harbor Transitway / Slauson",
+      "lat": 33.988866,
+      "lon": -118.280733,
+      "lines": ["910"],
+      "platformIds": ["10994", "2322"],
+      "departureRouteIds": ["460", "550", "910"]
+    },
+    {
+      "id": "10977",
+      "schematicId": "hilgard-sunset",
+      "name": "Hilgard / Sunset",
+      "lat": 34.078001,
+      "lon": -118.439296,
+      "lines": ["761"],
+      "platformIds": ["10977"],
+      "departureRouteIds": ["2", "233", "761"]
+    },
+    {
+      "id": "hilgard-westholme",
+      "schematicId": "hilgard-westholme",
+      "name": "Hilgard / Westholme",
+      "lat": 34.069443,
+      "lon": -118.438855,
+      "lines": ["761"],
+      "platformIds": ["10984", "10985"],
+      "departureRouteIds": ["2", "233", "761"]
+    },
+    {
+      "id": "la-general-medical-center",
+      "schematicId": "la-general-medical-center",
+      "name": "LA General Medical Center",
+      "lat": 34.055671,
+      "lon": -118.21097,
+      "lines": ["910"],
+      "platformIds": ["15029", "5048"],
+      "departureRouteIds": ["487", "910"]
+    },
+    {
+      "id": "laurel-canyon",
+      "schematicId": "laurel-canyon",
+      "name": "Laurel Canyon",
+      "lat": 34.168571,
+      "lon": -118.397301,
+      "lines": ["901"],
+      "platformIds": ["15611", "15617"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "nordhoff",
+      "schematicId": "nordhoff",
+      "name": "Nordhoff",
+      "lat": 34.234688,
+      "lon": -118.597326,
+      "lines": ["901"],
+      "platformIds": ["15575", "15608"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "north-hollywood",
+      "schematicId": "north-hollywood",
+      "name": "North Hollywood",
+      "lat": 34.168463,
+      "lon": -118.377987,
+      "lines": ["901"],
+      "platformIds": ["15684", "30001"],
+      "departureRouteIds": ["152", "154", "155", "162", "501", "90", "901", "94"]
+    },
+    {
+      "id": "olive-5th",
+      "schematicId": "olive-5th",
+      "name": "5th / Olive",
+      "lat": 34.05007,
+      "lon": -118.254268,
+      "lines": ["910"],
+      "platformIds": ["13561", "15715", "5378"],
+      "departureRouteIds": ["14", "460", "487", "60", "70", "76", "78", "910"]
+    },
+    {
+      "id": "olive-general-thaddeus-kosciuszko",
+      "schematicId": "olive-general-thaddeus-kosciuszko",
+      "name": "Olive / General Thaddeus Kosciuszko",
+      "lat": 34.052881,
+      "lon": -118.251572,
+      "lines": ["910"],
+      "platformIds": ["13560", "4105", "70500012"],
+      "departureRouteIds": ["14", "487", "53", "55", "60", "62", "70", "76", "78", "910"]
+    },
+    {
+      "id": "pacific-11th",
+      "schematicId": "pacific-11th",
+      "name": "11th / Pacific",
+      "lat": 33.734369,
+      "lon": -118.288074,
+      "lines": ["910"],
+      "platformIds": ["13802", "5395"],
+      "departureRouteIds": ["246", "910"]
+    },
+    {
+      "id": "pacific-15th",
+      "schematicId": "pacific-15th",
+      "name": "Pacific / 15th",
+      "lat": 33.730739,
+      "lon": -118.288095,
+      "lines": ["910"],
+      "platformIds": ["13803", "5396"],
+      "departureRouteIds": ["246", "910"]
+    },
+    {
+      "id": "pacific-17th",
+      "schematicId": "pacific-17th",
+      "name": "Pacific / 17th",
+      "lat": 33.728929,
+      "lon": -118.288105,
+      "lines": ["910"],
+      "platformIds": ["13804", "13805", "5397"],
+      "departureRouteIds": ["246", "910"]
+    },
+    {
+      "id": "pacific-1st",
+      "schematicId": "pacific-1st",
+      "name": "Pacific / 1st",
+      "lat": 33.743028,
+      "lon": -118.288032,
+      "lines": ["910"],
+      "platformIds": ["12304", "3821"],
+      "departureRouteIds": ["246", "910"]
+    },
+    {
+      "id": "pacific-21st-layover",
+      "schematicId": "pacific-21st-layover",
+      "name": "Pacific / 21st",
+      "lat": 33.725016,
+      "lon": -118.287822,
+      "lines": ["910"],
+      "platformIds": ["13806", "141012"],
+      "departureRouteIds": ["246", "910"]
+    },
+    {
+      "id": "pacific-3rd",
+      "schematicId": "pacific-3rd",
+      "name": "Pacific / 3rd",
+      "lat": 33.741217,
+      "lon": -118.288042,
+      "lines": ["910"],
+      "platformIds": ["13817", "5408"],
+      "departureRouteIds": ["246", "910"]
+    },
+    {
+      "id": "pacific-7th",
+      "schematicId": "pacific-7th",
+      "name": "Pacific / 7th",
+      "lat": 33.737728,
+      "lon": -118.287757,
+      "lines": ["910"],
+      "platformIds": ["5410", "5411"],
+      "departureRouteIds": ["246", "910"]
+    },
+    {
+      "id": "pierce-college",
+      "schematicId": "pierce-college",
+      "name": "Pierce College",
+      "lat": 34.187471,
+      "lon": -118.571662,
+      "lines": ["901"],
+      "platformIds": ["15312", "15313"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "reseda",
+      "schematicId": "reseda",
+      "name": "Reseda",
+      "lat": 34.180445,
+      "lon": -118.536804,
+      "lines": ["901"],
+      "platformIds": ["15415", "15416"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "roscoe",
+      "schematicId": "roscoe",
+      "name": "Roscoe",
+      "lat": 34.219047,
+      "lon": -118.59729,
+      "lines": ["901"],
+      "platformIds": ["15590", "15607"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "san-fernando-paxton",
+      "schematicId": "san-fernando-paxton",
+      "name": "San Fernando / Paxton",
+      "lat": 34.271751,
+      "lon": -118.428337,
+      "lines": ["761"],
+      "platformIds": ["14213", "19059"],
+      "departureRouteIds": ["224", "294", "761"]
+    },
+    {
+      "id": "sepulveda",
+      "schematicId": "sepulveda",
+      "name": "Sepulveda",
+      "lat": 34.182919,
+      "lon": -118.467975,
+      "lines": ["901"],
+      "platformIds": ["6139", "6140"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "5895",
+      "schematicId": "sepulveda-exposition",
+      "name": "Sepulveda / Exposition",
+      "lat": 34.03573,
+      "lon": -118.43443,
+      "lines": ["761"],
+      "platformIds": ["5895"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "sepulveda-getty-center",
+      "schematicId": "sepulveda-getty-center",
+      "name": "Sepulveda / Getty Center",
+      "lat": 34.088388,
+      "lon": -118.474937,
+      "lines": ["761"],
+      "platformIds": ["14526", "6144"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "sepulveda-mountaingate",
+      "schematicId": "sepulveda-mountaingate",
+      "name": "Sepulveda / Mountaingate",
+      "lat": 34.115227,
+      "lon": -118.482497,
+      "lines": ["761"],
+      "platformIds": ["1439", "1489"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "sepulveda-pico",
+      "schematicId": "sepulveda-pico",
+      "name": "Sepulveda / Pico",
+      "lat": 34.036557,
+      "lon": -118.434949,
+      "lines": ["761"],
+      "platformIds": ["2752", "2753"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "sepulveda-skirball-center",
+      "schematicId": "sepulveda-skirball-center",
+      "name": "Sepulveda / Skirball Center",
+      "lat": 34.126003,
+      "lon": -118.479427,
+      "lines": ["761"],
+      "platformIds": ["20007", "5810"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "sepulveda-ventura",
+      "schematicId": "sepulveda-ventura",
+      "name": "Sepulveda / Ventura",
+      "lat": 34.153005,
+      "lon": -118.466367,
+      "lines": ["761"],
+      "platformIds": ["2095", "6168", "7039"],
+      "departureRouteIds": ["155", "233", "234", "761"]
+    },
+    {
+      "id": "sherman-way",
+      "schematicId": "sherman-way",
+      "name": "Sherman Way",
+      "lat": 34.200276,
+      "lon": -118.597205,
+      "lines": ["901"],
+      "platformIds": ["15600", "15601"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "spring-1st-city-hall",
+      "schematicId": "spring-1st-city-hall",
+      "name": "1st / Spring",
+      "lat": 34.053887,
+      "lon": -118.243464,
+      "lines": ["910"],
+      "platformIds": ["11917", "12416", "475"],
+      "departureRouteIds": ["28", "30", "33", "487", "70", "910"]
+    },
+    {
+      "id": "sunset-bellagio",
+      "schematicId": "sunset-bellagio",
+      "name": "Sunset / Bellagio",
+      "lat": 34.076757,
+      "lon": -118.454648,
+      "lines": ["761"],
+      "platformIds": ["16292", "7996"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "30015",
+      "schematicId": "sylmar",
+      "name": "Sylmar",
+      "lat": 34.293471,
+      "lon": -118.45085,
+      "lines": ["761"],
+      "platformIds": ["30015"],
+      "departureRouteIds": ["224", "230", "234", "236", "294", "761", "92"]
+    },
+    {
+      "id": "tampa",
+      "schematicId": "tampa",
+      "name": "Tampa",
+      "lat": 34.181562,
+      "lon": -118.554187,
+      "lines": ["901"],
+      "platformIds": ["15435", "15436"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "truman-hubbard",
+      "schematicId": "truman-hubbard",
+      "name": "Truman / Hubbard",
+      "lat": 34.290357,
+      "lon": -118.448837,
+      "lines": ["761"],
+      "platformIds": ["14983", "6615"],
+      "departureRouteIds": ["224", "230", "234", "236", "294", "761"]
+    },
+    {
+      "id": "truman-maclay",
+      "schematicId": "truman-maclay",
+      "name": "Truman / Maclay",
+      "lat": 34.283222,
+      "lon": -118.440916,
+      "lines": ["761"],
+      "platformIds": ["14981", "6617"],
+      "departureRouteIds": ["224", "234", "294", "761"]
+    },
+    {
+      "id": "truman-san-fernando-mission",
+      "schematicId": "truman-san-fernando-mission",
+      "name": "Truman / San Fernando Mission",
+      "lat": 34.284848,
+      "lon": -118.442643,
+      "lines": ["761"],
+      "platformIds": ["14987", "6620"],
+      "departureRouteIds": ["224", "230", "234", "236", "294", "761"]
+    },
+    {
+      "id": "union-station-patsaouras-bus-plaza",
+      "schematicId": "union-station-patsaouras-bus-plaza",
+      "name": "Union Station Patsaouras Bus Plaza",
+      "lat": 34.053972,
+      "lon": -118.232222,
+      "lines": ["910"],
+      "platformIds": ["3300", "3301"],
+      "departureRouteIds": ["487", "910"]
+    },
+    {
+      "id": "valley-college",
+      "schematicId": "valley-college",
+      "name": "Valley College",
+      "lat": 34.171665,
+      "lon": -118.421787,
+      "lines": ["901"],
+      "platformIds": ["15624", "15661"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "oxnard-van-nuys",
+      "schematicId": "oxnard-van-nuys",
+      "name": "Van Nuys",
+      "lat": 34.1795,
+      "lon": -118.448367,
+      "lines": ["761", "901"],
+      "platformIds": ["15328", "4193", "559", "6177"],
+      "departureRouteIds": ["154", "233", "237", "761", "901"]
+    },
+    {
+      "id": "van-nuys-arleta",
+      "schematicId": "van-nuys-arleta",
+      "name": "Van Nuys / Arleta",
+      "lat": 34.254079,
+      "lon": -118.438336,
+      "lines": ["761"],
+      "platformIds": ["139", "140740", "140742", "211"],
+      "departureRouteIds": ["158", "233", "761"]
+    },
+    {
+      "id": "van-nuys-blythe",
+      "schematicId": "van-nuys-blythe",
+      "name": "Van Nuys / Blythe",
+      "lat": 34.215366,
+      "lon": -118.448916,
+      "lines": ["761"],
+      "platformIds": ["15126", "6773"],
+      "departureRouteIds": ["169", "233", "761"]
+    },
+    {
+      "id": "van-nuys-burbank",
+      "schematicId": "van-nuys-burbank",
+      "name": "Van Nuys / Burbank",
+      "lat": 34.171856,
+      "lon": -118.448904,
+      "lines": ["761"],
+      "platformIds": ["198", "557", "6776"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "van-nuys-chase",
+      "schematicId": "van-nuys-chase",
+      "name": "Van Nuys / Chase",
+      "lat": 34.224515,
+      "lon": -118.448605,
+      "lines": ["761"],
+      "platformIds": ["11252", "15582", "696"],
+      "departureRouteIds": ["167", "169", "233", "761"]
+    },
+    {
+      "id": "van-nuys-huston",
+      "schematicId": "van-nuys-huston",
+      "name": "Van Nuys / Huston",
+      "lat": 34.159264,
+      "lon": -118.448572,
+      "lines": ["761"],
+      "platformIds": ["968", "969"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "van-nuys-keswick",
+      "schematicId": "van-nuys-keswick",
+      "name": "Van Nuys / Keswick",
+      "lat": 34.210395,
+      "lon": -118.448919,
+      "lines": ["761"],
+      "platformIds": ["15145", "207", "6790"],
+      "departureRouteIds": ["169", "233", "761"]
+    },
+    {
+      "id": "van-nuys-laurel-canyon",
+      "schematicId": "van-nuys-laurel-canyon",
+      "name": "Van Nuys / Laurel Canyon",
+      "lat": 34.258968,
+      "lon": -118.432107,
+      "lines": ["761"],
+      "platformIds": ["15149", "196", "214", "2924"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "van-nuys-magnolia",
+      "schematicId": "van-nuys-magnolia",
+      "name": "Van Nuys / Magnolia",
+      "lat": 34.164621,
+      "lon": -118.448763,
+      "lines": ["761"],
+      "platformIds": ["11580", "431", "440", "6795"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "van-nuys-nordhoff",
+      "schematicId": "van-nuys-nordhoff",
+      "name": "Van Nuys / Nordhoff",
+      "lat": 34.235145,
+      "lon": -118.450396,
+      "lines": ["761"],
+      "platformIds": ["15153", "276"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "van-nuys-plummer",
+      "schematicId": "van-nuys-plummer",
+      "name": "Van Nuys / Plummer",
+      "lat": 34.242403,
+      "lon": -118.450369,
+      "lines": ["761"],
+      "platformIds": ["15159", "6804"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "van-nuys-roscoe",
+      "schematicId": "van-nuys-roscoe",
+      "name": "Van Nuys / Roscoe",
+      "lat": 34.221271,
+      "lon": -118.448905,
+      "lines": ["761"],
+      "platformIds": ["15163", "6809"],
+      "departureRouteIds": ["169", "233", "761"]
+    },
+    {
+      "id": "van-nuys-san-fernando",
+      "schematicId": "van-nuys-san-fernando",
+      "name": "Van Nuys / San Fernando",
+      "lat": 34.266378,
+      "lon": -118.42219,
+      "lines": ["761"],
+      "platformIds": ["5859", "6808", "6810"],
+      "departureRouteIds": ["224", "233", "294", "761"]
+    },
+    {
+      "id": "van-nuys-sherman-way",
+      "schematicId": "van-nuys-sherman-way",
+      "name": "Van Nuys / Sherman Way",
+      "lat": 34.200706,
+      "lon": -118.448872,
+      "lines": ["761"],
+      "platformIds": ["15168", "405", "430"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "van-nuys-vanowen",
+      "schematicId": "van-nuys-vanowen",
+      "name": "Van Nuys / Vanowen",
+      "lat": 34.194813,
+      "lon": -118.448522,
+      "lines": ["761"],
+      "platformIds": ["15173", "200", "6818"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "van-nuys-victory",
+      "schematicId": "van-nuys-victory",
+      "name": "Van Nuys / Victory",
+      "lat": 34.186398,
+      "lon": -118.448807,
+      "lines": ["761"],
+      "platformIds": ["199", "560"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "van-nuys-woodman",
+      "schematicId": "van-nuys-woodman",
+      "name": "Woodman / Van Nuys",
+      "lat": 34.247347,
+      "lon": -118.448026,
+      "lines": ["761"],
+      "platformIds": ["15178", "210", "6806"],
+      "departureRouteIds": ["158", "233", "761"]
+    },
+    {
+      "id": "ventura-kester",
+      "schematicId": "ventura-kester",
+      "name": "Ventura / Kester",
+      "lat": 34.152549,
+      "lon": -118.457708,
+      "lines": ["761"],
+      "platformIds": ["15373", "7025"],
+      "departureRouteIds": ["155", "233", "234", "240", "761"]
+    },
+    {
+      "id": "ventura-van-nuys",
+      "schematicId": "ventura-van-nuys",
+      "name": "Ventura / Van Nuys",
+      "lat": 34.151306,
+      "lon": -118.448549,
+      "lines": ["761"],
+      "platformIds": ["142062", "15331", "20258", "20329", "6983"],
+      "departureRouteIds": ["155", "158", "233", "240", "761"]
+    },
+    {
+      "id": "vermont-120th",
+      "schematicId": "vermont-120th",
+      "name": "Vermont / 120th",
+      "lat": 33.923421,
+      "lon": -118.291941,
+      "lines": ["754"],
+      "platformIds": ["14032", "7248"],
+      "departureRouteIds": ["204", "206", "754"]
+    },
+    {
+      "id": "vermont-3rd",
+      "schematicId": "vermont-3rd",
+      "name": "Vermont / 3rd",
+      "lat": 34.068783,
+      "lon": -118.291802,
+      "lines": ["754"],
+      "platformIds": ["14042", "140947", "140971", "5659"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "vermont-8th",
+      "schematicId": "vermont-8th",
+      "name": "Vermont / 8th",
+      "lat": 34.057899,
+      "lon": -118.291783,
+      "lines": ["754"],
+      "platformIds": ["14064", "5679"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "vermont-adams",
+      "schematicId": "vermont-adams",
+      "name": "Vermont / Adams",
+      "lat": 34.032495,
+      "lon": -118.291685,
+      "lines": ["754"],
+      "platformIds": ["14072", "5686"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "vermont-athens",
+      "schematicId": "vermont-athens",
+      "name": "Vermont / Athens",
+      "lat": 33.928775,
+      "lon": -118.29142,
+      "lines": ["754"],
+      "platformIds": ["13000138", "13000141", "15437", "7093"],
+      "departureRouteIds": ["204", "206", "754"]
+    },
+    {
+      "id": "vermont-beverly",
+      "schematicId": "vermont-beverly",
+      "name": "Vermont / Beverly",
+      "lat": 34.076477,
+      "lon": -118.291835,
+      "lines": ["754"],
+      "platformIds": ["12439", "140960", "141085"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "vermont-century",
+      "schematicId": "vermont-century",
+      "name": "Vermont / Century",
+      "lat": 33.945673,
+      "lon": -118.292042,
+      "lines": ["754"],
+      "platformIds": ["14074", "140945", "140954"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "vermont-exposition",
+      "schematicId": "vermont-exposition",
+      "name": "Vermont / Exposition",
+      "lat": 34.018511,
+      "lon": -118.291692,
+      "lines": ["754"],
+      "platformIds": ["14017", "5635"],
+      "departureRouteIds": ["204", "550", "754"]
+    },
+    {
+      "id": "vermont-florence",
+      "schematicId": "vermont-florence",
+      "name": "Vermont / Florence",
+      "lat": 33.974301,
+      "lon": -118.291756,
+      "lines": ["754"],
+      "platformIds": ["14076", "5690"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "vermont-hollywood-north",
+      "schematicId": "vermont-hollywood-north",
+      "name": "Vermont / Hollywood",
+      "lat": 34.099848,
+      "lon": -118.291606,
+      "lines": ["754"],
+      "platformIds": ["12442", "17308"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "vermont-jefferson",
+      "schematicId": "vermont-jefferson",
+      "name": "Vermont / Jefferson",
+      "lat": 34.025702,
+      "lon": -118.291688,
+      "lines": ["754"],
+      "platformIds": ["14079", "140951", "140957"],
+      "departureRouteIds": ["204", "550", "754"]
+    },
+    {
+      "id": "vermont-manchester",
+      "schematicId": "vermont-manchester",
+      "name": "Vermont / Manchester",
+      "lat": 33.959704,
+      "lon": -118.291824,
+      "lines": ["754"],
+      "platformIds": ["14080", "14081", "5694"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "vermont-martin-luther-king-jr",
+      "schematicId": "vermont-martin-luther-king-jr",
+      "name": "Vermont / Martin Luther King Jr",
+      "lat": 34.011137,
+      "lon": -118.291386,
+      "lines": ["754"],
+      "platformIds": ["11247", "15431"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "vermont-melrose",
+      "schematicId": "vermont-melrose",
+      "name": "Vermont / Melrose",
+      "lat": 34.083411,
+      "lon": -118.291552,
+      "lines": ["754"],
+      "platformIds": ["140970", "3970"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "vermont-olympic",
+      "schematicId": "vermont-olympic",
+      "name": "Vermont / Olympic",
+      "lat": 34.052763,
+      "lon": -118.291762,
+      "lines": ["754"],
+      "platformIds": ["14082", "5695", "7888"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "vermont-pico",
+      "schematicId": "vermont-pico",
+      "name": "Vermont / Pico",
+      "lat": 34.047678,
+      "lon": -118.291441,
+      "lines": ["754"],
+      "platformIds": ["140963", "140967"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "vermont-santa-monica",
+      "schematicId": "vermont-santa-monica",
+      "name": "Vermont / Santa Monica",
+      "lat": 34.090461,
+      "lon": -118.291894,
+      "lines": ["754"],
+      "platformIds": ["12457", "140948"],
+      "departureRouteIds": ["204", "217", "754"]
+    },
+    {
+      "id": "vermont-slauson",
+      "schematicId": "vermont-slauson",
+      "name": "Vermont / Slauson",
+      "lat": 33.988876,
+      "lon": -118.291609,
+      "lines": ["754"],
+      "platformIds": ["140953", "20400032"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "vermont-sunset",
+      "schematicId": "vermont-sunset",
+      "name": "Vermont / Sunset",
+      "lat": 34.09766,
+      "lon": -118.291909,
+      "lines": ["754"],
+      "platformIds": ["140959", "3976"],
+      "departureRouteIds": ["204", "206", "217", "754"]
+    },
+    {
+      "id": "vermont-venice",
+      "schematicId": "vermont-venice",
+      "name": "Vermont / Venice",
+      "lat": 34.043973,
+      "lon": -118.291732,
+      "lines": ["754"],
+      "platformIds": ["14021", "140968"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "vermont-vernon",
+      "schematicId": "vermont-vernon",
+      "name": "Vermont / Vernon",
+      "lat": 34.003981,
+      "lon": -118.291391,
+      "lines": ["754"],
+      "platformIds": ["13000146", "14087", "140952"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "vermont-washington",
+      "schematicId": "vermont-washington",
+      "name": "Vermont / Washington",
+      "lat": 34.040206,
+      "lon": -118.291712,
+      "lines": ["754"],
+      "platformIds": ["14088", "140930", "140950"],
+      "departureRouteIds": ["204", "754"]
+    },
+    {
+      "id": "westwood-santa-monica",
+      "schematicId": "westwood-santa-monica",
+      "name": "Westwood / Santa Monica",
+      "lat": 34.050436,
+      "lon": -118.437369,
+      "lines": ["761"],
+      "platformIds": ["14439", "5175"],
+      "departureRouteIds": ["233", "761"]
+    },
+    {
+      "id": "westwood-weyburn",
+      "schematicId": "westwood-weyburn",
+      "name": "Westwood / Weyburn",
+      "lat": 34.063556,
+      "lon": -118.445186,
+      "lines": ["761"],
+      "platformIds": ["104713", "16555"],
+      "departureRouteIds": ["2", "233", "602", "761"]
+    },
+    {
+      "id": "wilshire-14th",
+      "schematicId": "wilshire-14th",
+      "name": "Wilshire / 14th",
+      "lat": 34.026977,
+      "lon": -118.488866,
+      "lines": ["720"],
+      "platformIds": ["16675", "5777"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-26th",
+      "schematicId": "wilshire-26th",
+      "name": "Wilshire / 26th",
+      "lat": 34.036207,
+      "lon": -118.477437,
+      "lines": ["720"],
+      "platformIds": ["16682", "8383"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-6th",
+      "schematicId": "wilshire-6th",
+      "name": "Wilshire / 6th",
+      "lat": 34.020481,
+      "lon": -118.496432,
+      "lines": ["720"],
+      "platformIds": ["104705", "5566"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-alvarado",
+      "schematicId": "wilshire-alvarado",
+      "name": "Wilshire / Alvarado",
+      "lat": 34.057888,
+      "lon": -118.275348,
+      "lines": ["720"],
+      "platformIds": ["16686", "16701", "8387", "8405"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-barrington",
+      "schematicId": "wilshire-barrington",
+      "name": "Wilshire / Barrington",
+      "lat": 34.049274,
+      "lon": -118.460943,
+      "lines": ["720"],
+      "platformIds": ["104707", "16702", "72000002"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-beverly-glen",
+      "schematicId": "wilshire-beverly-glen",
+      "name": "Wilshire / Beverly Glen",
+      "lat": 34.067136,
+      "lon": -118.428689,
+      "lines": ["720"],
+      "platformIds": ["16704", "8408"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-bonsall",
+      "schematicId": "wilshire-bonsall",
+      "name": "Wilshire / Bonsall",
+      "lat": 34.054401,
+      "lon": -118.455164,
+      "lines": ["720"],
+      "platformIds": ["16672", "16763", "6149"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-bundy",
+      "schematicId": "wilshire-bundy",
+      "name": "Wilshire / Bundy",
+      "lat": 34.044076,
+      "lon": -118.467711,
+      "lines": ["720"],
+      "platformIds": ["104702", "8411"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-coronado",
+      "schematicId": "wilshire-coronado",
+      "name": "Wilshire / Coronado",
+      "lat": 34.060696,
+      "lon": -118.281492,
+      "lines": ["720"],
+      "platformIds": ["16713", "8414"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-crenshaw",
+      "schematicId": "wilshire-crenshaw",
+      "name": "Wilshire / Crenshaw",
+      "lat": 34.061879,
+      "lon": -118.319614,
+      "lines": ["720"],
+      "platformIds": ["16691", "8393", "8400", "928"],
+      "departureRouteIds": ["20", "210", "720"]
+    },
+    {
+      "id": "wilshire-orange-grove",
+      "schematicId": "wilshire-orange-grove",
+      "name": "Wilshire / Fairfax",
+      "lat": 34.063089,
+      "lon": -118.361141,
+      "lines": ["720"],
+      "platformIds": ["16692", "6318"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-la-brea",
+      "schematicId": "wilshire-la-brea",
+      "name": "Wilshire / La Brea",
+      "lat": 34.062393,
+      "lon": -118.344366,
+      "lines": ["720"],
+      "platformIds": ["16729", "8429"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-la-cienega",
+      "schematicId": "wilshire-la-cienega",
+      "name": "Wilshire / La Cienega",
+      "lat": 34.06529,
+      "lon": -118.375998,
+      "lines": ["720"],
+      "platformIds": ["6319", "8431"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-normandie",
+      "schematicId": "wilshire-normandie",
+      "name": "Wilshire / Normandie",
+      "lat": 34.061882,
+      "lon": -118.300035,
+      "lines": ["720"],
+      "platformIds": ["16737", "16995", "5364", "8437"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-peck",
+      "schematicId": "wilshire-peck",
+      "name": "Wilshire / Peck",
+      "lat": 34.067217,
+      "lon": -118.40182,
+      "lines": ["720"],
+      "platformIds": ["16747", "8442"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-rexford",
+      "schematicId": "wilshire-rexford",
+      "name": "Wilshire / Rexford",
+      "lat": 34.067201,
+      "lon": -118.394317,
+      "lines": ["720"],
+      "platformIds": ["16743", "8444"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-robertson",
+      "schematicId": "wilshire-robertson",
+      "name": "Wilshire / Robertson",
+      "lat": 34.067186,
+      "lon": -118.384269,
+      "lines": ["720"],
+      "platformIds": ["16746", "8447"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-santa-monica",
+      "schematicId": "wilshire-santa-monica",
+      "name": "Wilshire / Santa Monica",
+      "lat": 34.06722,
+      "lon": -118.408981,
+      "lines": ["720"],
+      "platformIds": ["16762", "6063"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-vermont",
+      "schematicId": "wilshire-vermont",
+      "name": "Wilshire / Vermont",
+      "lat": 34.061969,
+      "lon": -118.291784,
+      "lines": ["720", "754"],
+      "platformIds": ["13000140", "16769", "5583", "5702", "8453", "8464", "8473"],
+      "departureRouteIds": ["18", "20", "204", "720", "754"]
+    },
+    {
+      "id": "wilshire-veteran",
+      "schematicId": "wilshire-veteran",
+      "name": "Wilshire / Veteran",
+      "lat": 34.057616,
+      "lon": -118.447888,
+      "lines": ["720"],
+      "platformIds": ["20004", "3565"],
+      "departureRouteIds": ["20", "720"]
+    },
+    {
+      "id": "wilshire-western",
+      "schematicId": "wilshire-western",
+      "name": "Wilshire / Western",
+      "lat": 34.061834,
+      "lon": -118.309405,
+      "lines": ["720"],
+      "platformIds": ["16774", "1791", "8454", "8467"],
+      "departureRouteIds": ["20", "210", "720"]
+    },
+    {
+      "id": "wilshire-westwood",
+      "schematicId": "wilshire-westwood",
+      "name": "Wilshire / Westwood",
+      "lat": 34.058801,
+      "lon": -118.443378,
+      "lines": ["720", "761"],
+      "platformIds": ["1285", "5208", "8266", "8469"],
+      "departureRouteIds": ["20", "233", "602", "720", "761"]
+    },
+    {
+      "id": "woodley",
+      "schematicId": "woodley",
+      "name": "Woodley",
+      "lat": 34.186288,
+      "lon": -118.484432,
+      "lines": ["901"],
+      "platformIds": ["15588", "15606"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "woodman",
+      "schematicId": "woodman",
+      "name": "Woodman",
+      "lat": 34.179164,
+      "lon": -118.429605,
+      "lines": ["901"],
+      "platformIds": ["15583", "15584"],
+      "departureRouteIds": ["901"]
+    }
+  ]
+}

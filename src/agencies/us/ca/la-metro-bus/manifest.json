@@ -1,0 +1,158 @@
+{
+  "id": "la-metro-bus",
+  "name": "LA Metro Bus",
+  "shortName": "Metro Bus",
+  "serviceArea": "Los Angeles County, California",
+  "brandColor": "#E16710",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 33.7,
+      "maxLat": 34.33,
+      "minLon": -118.87,
+      "maxLon": -117.9
+    }
+  ],
+  "focus": {
+    "lat": 34.0561,
+    "lon": -118.2346
+  },
+  "cityPresets": [
+    {
+      "name": "Union Station",
+      "lat": 34.0561,
+      "lon": -118.2346
+    },
+    {
+      "name": "Downtown (6th / Grand)",
+      "lat": 34.0486,
+      "lon": -118.2556
+    },
+    {
+      "name": "North Hollywood",
+      "lat": 34.1685,
+      "lon": -118.3767
+    },
+    {
+      "name": "El Monte",
+      "lat": 34.0722,
+      "lon": -118.0451
+    },
+    {
+      "name": "Harbor Gateway Transit Center",
+      "lat": 33.8693,
+      "lon": -118.2873
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "720",
+    "754",
+    "4",
+    "2",
+    "16",
+    "204",
+    "207",
+    "18",
+    "20",
+    "33",
+    "45",
+    "40",
+    "111",
+    "108",
+    "105"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Los Angeles County Metropolitan Transportation Authority",
+    "url": "https://developer.metro.net/",
+    "license": "Data provided by the Los Angeles County Metropolitan Transportation Authority. Live estimates are supplied through Swiftly. Schematic is not affiliated with or endorsed by the Authority.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "LA Metro Bus GTFS",
+        "url": "https://gitlab.com/LACMTA/gtfs_bus/-/raw/master/gtfs_bus.zip",
+        "cacheFileName": "la-metro-bus-gtfs.zip",
+        "stripRouteIdSuffixPattern": "-\\d{5}$"
+      }
+    ],
+    "defaultColor": "#E16710",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/lametro",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable",
+        "stripRouteIdSuffixPattern": "-\\d{5}$"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "gtfs-alert-list",
+      "url": "https://go.metro.net/api/alerts",
+      "routeIdPattern": "^(?!8\\d\\d$).+$",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "routeShortNames": {
+    "901": "G",
+    "910": "J"
+  },
+  "alertInterpretation": {
+    "lineIds": ["720", "754", "761", "901", "910"],
+    "routeIdNormalization": {
+      "aliases": {
+        "48": "10",
+        "37": "14",
+        "38": "35",
+        "215": "211",
+        "235": "236",
+        "243": "242",
+        "261": "260",
+        "489": "487",
+        "950": "910"
+      }
+    },
+    "rules": [
+      {
+        "priority": 260,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (?:additional )?(?:metro )?(?:bus )?service (?:on (?:christmas|new year|thanksgiving|labor day|memorial day)|today|tonight|until further notice)\\b",
+            "\\b(?:buses|bus lines|bus service)\\b[^.]{0,40}\\b(?:is|are|has been|have been|will be) (?:currently |temporarily )?(?:suspended|cancell?ed)\\b",
+            "\\bbuses\\b[^.]{0,30}\\b(?:will not|won['’]t|not|aren['’]t) (?:be )?(?:run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      }
+    ]
+  }
+}
