@@ -14,6 +14,7 @@ import type {
   FavouriteStationRef,
   FavouriteSurfaceRouteRef,
 } from "~/domain/preferences/UserPreferences";
+import { calculateHaversineMeters } from "~/domain/map/MapGeometry";
 import { MAX_PROXIMITY_RADIUS_METERS } from "~/domain/proximity";
 import type { NearbyRouteArrival, NearbyStationArrival } from "~/domain/surface/types";
 import { useI18n } from "~/i18n/I18nContext";
@@ -62,6 +63,8 @@ export interface NearbyQueriesResult {
   readonly savedStations: Accessor<readonly NearbyStationArrival[]>;
   readonly hasData: Accessor<boolean>;
   readonly isLoading: Accessor<boolean>;
+  /** Some cards are showing while other agencies, or another kind of card, are still on their way. */
+  readonly isLoadingMore: Accessor<boolean>;
   readonly failure: Accessor<NearbyFailure | null>;
   readonly isOutsideServiceArea: Accessor<boolean>;
   /**
@@ -99,11 +102,11 @@ interface NearbyProximityPolicy {
 
 /** One kind of card from every agency asked for it. */
 interface NearbyFamily<T> {
-  /** Each agency's cards in the order asked, with a failed agency's last ones in its place. */
-  readonly items: readonly T[];
+  /** What each agency last answered, which stays when it fails or is asked again. */
+  readonly cards: Readonly<Record<string, readonly T[]>>;
   readonly agencyIds: readonly string[];
   readonly failedIds: readonly string[];
-  /** When each agency last answered. */
+  /** When each agency last answered. One neither here nor failed is still on its way. */
   readonly answeredAt: Readonly<Record<string, number>>;
 }
 
@@ -127,6 +130,14 @@ const DEFAULT_RADIUS_METERS = MAX_PROXIMITY_RADIUS_METERS;
 const DEFAULT_BUCKET_METERS = 75;
 /** How long a failed agency's last cards stay, the limit the server puts on a last-known board. */
 const LAST_KNOWN_MAX_AGE_MS = 5 * 60_000;
+/** Polling keeps answers younger than this, so an older one predates a pause and is asked for again. */
+const CURRENT_MAX_AGE_MS = 60_000;
+/**
+ * How far a rider moves from the loaded position before the lists are asked for again. A phone's
+ * fix wanders this much by itself, it is a third of the distance that reorders cards, and it is
+ * under 20 seconds' walk.
+ */
+const RELOAD_DISTANCE_METERS = 25;
 /** One agency that never answers must not hold back the others' cards. */
 const AGENCY_TIMEOUT_MS = 20_000;
 
@@ -140,14 +151,6 @@ const getStationClients = () =>
     stationClients = undefined;
     throw error;
   }));
-
-let nearbyQueriesPreload: Promise<void> | undefined;
-
-/** Preloads the same lazy RPC providers used by production query execution. */
-export function preloadNearbyQueries(): Promise<void> {
-  nearbyQueriesPreload ??= getStationClients().then(() => undefined);
-  return nearbyQueriesPreload;
-}
 
 const fetchNearbyTransitLazy: NearbyTransitFetcher = (...args) => fetchNearbyTransit(...args);
 
@@ -224,6 +227,18 @@ function proximity(context: NearbyQueriesContext, agencyId: string): NearbyProxi
   return context.proximityByAgency[agencyId] ?? normalizeNearbyProximityPolicy(undefined);
 }
 
+type NearbyCard = NearbyRouteArrival | NearbyStationArrival;
+
+interface PlacedCards {
+  readonly place: string;
+  readonly cards: readonly NearbyCard[];
+  /** Neighbours' cards that arrived after the rider's own. */
+  readonly lateKeys: ReadonlySet<string>;
+}
+
+const cardKey = (card: NearbyCard): string =>
+  `${card.agencyId}:${"stationName" in card ? `station:${card.id}` : card.routeId}`;
+
 class AgencyTimeoutError extends Error {}
 
 function withTimeout<T>(request: Promise<T>): Promise<T> {
@@ -238,16 +253,45 @@ const isUnanswered = (family: NearbyFamily<unknown>): boolean =>
   family.agencyIds.length > 0 && family.failedIds.length === family.agencyIds.length;
 
 /**
- * Asks every agency at once. One agency's failure keeps its last cards and is recorded, so the
- * others' answers are never lost and the panel can name it.
+ * Asks every agency at once and shows each one's answer or failure as it comes. Until an agency
+ * answers, its last cards stay, so one that is slow or down never holds back the others.
  */
-async function loadFamily<T extends { readonly agencyId?: string }>(
+async function loadFamily<T>(
   queryKey: readonly unknown[],
   agencyIds: readonly string[],
   fetch: (agencyId: string) => Promise<readonly T[]>,
 ): Promise<NearbyFamily<T>> {
-  const settled = await Promise.allSettled(agencyIds.map((id) => withTimeout(fetch(id))));
-  const errors = settled.flatMap((result) => (result.status === "rejected" ? [result.reason] : []));
+  let family: NearbyFamily<T> = queryClient.getQueryData<NearbyFamily<T>>(queryKey) ?? {
+    cards: {},
+    agencyIds,
+    failedIds: [],
+    answeredAt: {},
+  };
+  let waiting = agencyIds.length;
+  const settle = (change: Partial<NearbyFamily<T>>) => {
+    family = { ...family, ...change };
+    waiting -= 1;
+    // The last one arrives as the query's own result.
+    if (waiting > 0 && queryClient.getQueryState(queryKey)?.fetchStatus === "fetching")
+      queryClient.setQueryData(queryKey, family);
+  };
+  const errors: unknown[] = [];
+  await Promise.all(
+    agencyIds.map(async (id) => {
+      const otherFailures = () => family.failedIds.filter((failed) => failed !== id);
+      try {
+        const cards = await withTimeout(fetch(id));
+        settle({
+          cards: { ...family.cards, [id]: cards },
+          failedIds: otherFailures(),
+          answeredAt: { ...family.answeredAt, [id]: Date.now() },
+        });
+      } catch (error) {
+        errors.push(error);
+        settle({ failedIds: [...otherFailures(), id] });
+      }
+    }),
+  );
   // When nobody answers, the query's own single retry runs before the failure settles.
   const isRetry = (queryClient.getQueryState(queryKey)?.fetchFailureCount ?? 0) > 0;
   if (
@@ -257,23 +301,7 @@ async function loadFamily<T extends { readonly agencyId?: string }>(
     !errors.some((error) => error instanceof AgencyTimeoutError)
   )
     throw errors[0];
-
-  const previous = queryClient.getQueryData<NearbyFamily<T>>(queryKey);
-  const answeredAt: Record<string, number> = {};
-  const failedIds: string[] = [];
-  const items = settled.flatMap((result, index) => {
-    const id = agencyIds[index]!;
-    if (result.status === "fulfilled") {
-      answeredAt[id] = Date.now();
-      return result.value;
-    }
-    failedIds.push(id);
-    const last = previous?.answeredAt[id];
-    if (last === undefined) return [];
-    answeredAt[id] = last;
-    return previous!.items.filter((item) => item.agencyId === id);
-  });
-  return { items, agencyIds, failedIds, answeredAt };
+  return family;
 }
 
 /** Whether the browser has a connection. The query client pauses every request without one. */
@@ -295,7 +323,7 @@ function useIsOnline(): Accessor<boolean> {
 }
 
 export function useNearbyQueries(
-  location: Accessor<NearbyQueryLocation | null>,
+  currentLocation: Accessor<NearbyQueryLocation | null>,
   favourites: NearbyFavourites,
   agencyId: Accessor<string>,
   effectiveAgency: Accessor<EffectiveAgencySnapshot | null>,
@@ -308,6 +336,16 @@ export function useNearbyQueries(
   const fetchNearbyStations = injectedDeps.fetchNearbyStations ?? fetchNearbyStationsLazy;
   const fetchSavedStations = injectedDeps.fetchSavedStations ?? fetchSavedStationsLazy;
 
+  // Compared with the position last loaded, not the last fix, so a slow walk still reloads.
+  const location = createMemo((loaded?: NearbyQueryLocation | null) => {
+    const current = currentLocation();
+    return current &&
+      loaded &&
+      calculateHaversineMeters(loaded.lat, loaded.lon, current.lat, current.lon) <
+        RELOAD_DISTANCE_METERS
+      ? loaded
+      : current;
+  });
   const context = (): NearbyQueriesContext => buildNearbyContext(effectiveAgency(), allProviders());
   const input = () => ({
     location: location(),
@@ -440,7 +478,10 @@ export function useNearbyQueries(
       },
     ): QueryOptions<T> => {
       const { fetch, ...rest } = options;
-      return { ...rest, queryFn: () => loadFamily(rest.queryKey, rest.agencyIds, fetch) };
+      return {
+        ...rest,
+        queryFn: () => loadFamily(rest.queryKey, rest.agencyIds, fetch),
+      };
     };
     const savedRouteAgencyIds = [
       ...new Set(currentInput.favouriteRouteRefs.map((ref) => ref.agencyId)),
@@ -533,19 +574,19 @@ export function useNearbyQueries(
 
   const isOnline = useIsOnline();
   const now = useAppClock();
-  /** A failed agency's cards as last known ones, until they are too old to show. */
+  const ageOf = (family: NearbyFamily<unknown>, id: string) => now() - (family.answeredAt[id] ?? 0);
+  /** Cards from a failed agency or before a pause are last known ones, until too old to show. */
   const toItems = <T extends { readonly agencyId?: string }>(
     family: NearbyFamily<T>,
-  ): readonly T[] => {
-    const failed = isOnline() ? family.failedIds : family.agencyIds;
-    if (failed.length === 0) return family.items;
-    return family.items.flatMap((item) => {
-      const id = item.agencyId ?? "";
-      if (!failed.includes(id)) return [item];
-      const isCurrent = now() - (family.answeredAt[id] ?? 0) < LAST_KNOWN_MAX_AGE_MS;
-      return isCurrent ? [{ ...item, arrivalsStale: true }] : [];
+  ): readonly T[] =>
+    family.agencyIds.flatMap((id) => {
+      const cards = family.cards[id] ?? [];
+      const age = ageOf(family, id);
+      if (isOnline() && !family.failedIds.includes(id) && age < CURRENT_MAX_AGE_MS) return cards;
+      return age < LAST_KNOWN_MAX_AGE_MS
+        ? cards.map((card) => ({ ...card, arrivalsStale: true }))
+        : [];
     });
-  };
 
   const useFamily = <T extends { readonly agencyId?: string }>(options: () => QueryOptions<T>) =>
     useStableQuery<T, NearbyFamily<T>>(() => enabledQueryOptions(options()), toItems);
@@ -558,16 +599,36 @@ export function useNearbyQueries(
   const { query: savedQuery, items: savedRouteItems } = savedFamily;
   const { query: savedStationsQuery, items: savedStationItems } = savedStationsFamily;
 
-  const mergedNearby = createMemo(
-    () =>
-      mergeNearby(
-        nearbyItems() as readonly NearbyRouteArrival[],
-        stationItems() as readonly NearbyStationArrival[],
-        agencyId(),
-        context(),
-      ),
-    { equals: sameListItems },
-  );
+  /**
+   * Nearest first, except that a neighbour's card arriving once the rider's own are showing goes
+   * below them, so nothing moves under their finger. Closing the panel or moving ranks them afresh.
+   */
+  const placedNearby = createMemo((previous?: PlacedCards): PlacedCards => {
+    const ownId = agencyId();
+    const place = JSON.stringify([ownId, location()]);
+    const cards = mergeNearby(
+      nearbyItems() as readonly NearbyRouteArrival[],
+      stationItems() as readonly NearbyStationArrival[],
+      ownId,
+      context(),
+    );
+    const shown =
+      previous?.place === place && previous.cards.some((card) => card.agencyId === ownId)
+        ? previous
+        : undefined;
+    const shownKeys = new Set(shown?.cards.map(cardKey));
+    const isLate = (card: NearbyCard) =>
+      shown !== undefined &&
+      card.agencyId !== ownId &&
+      (shown.lateKeys.has(cardKey(card)) || !shownKeys.has(cardKey(card)));
+    const late = cards.filter(isLate);
+    return {
+      place,
+      cards: [...cards.filter((card) => !isLate(card)), ...late],
+      lateKeys: new Set(late.map(cardKey)),
+    };
+  });
+  const mergedNearby = createMemo(() => placedNearby().cards, { equals: sameListItems });
   const hasData = createMemo(
     () =>
       mergedNearby().length > 0 || savedRouteItems().length > 0 || savedStationItems().length > 0,
@@ -603,44 +664,38 @@ export function useNearbyQueries(
     );
   };
 
-  const isLoading = () => {
-    // Without a connection nothing is on its way.
-    if (hasData() || !isOnline()) return false;
-    if (isOutsideCoverage()) {
-      // Proximity can never land outside coverage, so the skeleton holds only
-      // for in-flight favourites. Otherwise the generic empty state would
-      // flash before saved cards arrive.
-      return savedQuery.fetchStatus === "fetching" || savedStationsQuery.fetchStatus === "fetching";
-    }
-    const isStationsAsked = context().stationCoveringIds.length > 0;
-    return (
-      nearbyQuery.isPending ||
-      (nearbyQuery.fetchStatus === "fetching" && nearbyQuery.isPlaceholderData) ||
-      // No agency here has stations to wait for when that query is off.
-      (isStationsAsked && stationsQuery.isPending) ||
-      (stationsQuery.fetchStatus === "fetching" && stationsQuery.isPlaceholderData)
-    );
+  const families = () => {
+    const options = queryOptions();
+    return [
+      { asked: options.nearbyTransit, family: nearbyFamily.settled() },
+      { asked: options.nearbyStations, family: stationsFamily.settled() },
+      { asked: options.savedTransit, family: savedFamily.settled() },
+      { asked: options.savedStations, family: savedStationsFamily.settled() },
+    ].filter(({ asked }) => asked.enabled);
   };
+  /** An answer from before a pause is being asked for again, so it can't say nothing is there. */
+  const isAwaited = ({ family }: { readonly family: NearbyFamily<unknown> | undefined }) =>
+    family === undefined ||
+    family.agencyIds.some(
+      (id) => !family.failedIds.includes(id) && ageOf(family, id) >= CURRENT_MAX_AGE_MS,
+    );
+  // Without a connection nothing is on its way.
+  const isAwaitingAny = createMemo(() => isOnline() && families().some(isAwaited));
+  const isLoading = () => !hasData() && isAwaitingAny();
+  const isLoadingMore = () => enabled() && hasData() && isAwaitingAny();
   const failure = createMemo<NearbyFailure | null>(
     () => {
       if (!enabled()) return null;
       if (!isOnline()) return { kind: "connection" };
-      if (isLoading()) return null;
-      const options = queryOptions();
-      const families = [
-        { asked: options.nearbyTransit, family: nearbyFamily.settled() },
-        { asked: options.nearbyStations, family: stationsFamily.settled() },
-        { asked: options.savedTransit, family: savedFamily.settled() },
-        { asked: options.savedStations, family: savedStationsFamily.settled() },
-      ].filter(({ asked }) => asked.enabled);
-      const askedIds = [...new Set(families.flatMap(({ asked }) => asked.agencyIds))];
+      const asking = families();
+      const askedIds = [...new Set(asking.flatMap(({ asked }) => asked.agencyIds))];
       const failedIds = askedIds.filter((id) =>
-        families.some(({ family }) => family?.failedIds.includes(id)),
+        asking.some(({ family }) => family?.failedIds.includes(id)),
       );
       if (failedIds.length === 0) return null;
       // A kind of card still on its way may yet arrive, so it counts as answered.
       const isPartial = failedIds.some((id) =>
-        families.some(
+        asking.some(
           ({ asked, family }) => asked.agencyIds.includes(id) && !family?.failedIds.includes(id),
         ),
       );
@@ -671,7 +726,8 @@ export function useNearbyQueries(
       savedFamily,
       savedStationsFamily,
     ]) {
-      if (settled()?.failedIds.length || hasStaleItems(items())) void query.refetch();
+      if (settled()?.failedIds.length || hasStaleItems(items()))
+        void query.refetch({ cancelRefetch: false });
     }
   };
 
@@ -710,6 +766,7 @@ export function useNearbyQueries(
     savedStations,
     hasData,
     isLoading,
+    isLoadingMore,
     failure,
     isOutsideServiceArea,
     isOutsideCoverage,

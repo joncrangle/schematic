@@ -312,6 +312,17 @@ describe("fetchDecodedFeeds (conditional fetch)", () => {
     expect(result.firstError).toBeDefined();
   });
 
+  it("fails a feed whose header time runs past the end of the reply", async () => {
+    const request = conditionalTestRequest(() => Effect.fail(new Error("Bad feed")));
+    const result = await Effect.runPromise(
+      fetchDecodedFeeds([{ ...request, isClockFree: true }], {
+        fetch: async () => new Response(new Uint8Array([10, 3, 24, 255, 255])),
+        conditionalStore: { cache: createFakeConditionalCache().cache, now: () => 1_000 },
+      }),
+    );
+    expect(result.firstError).toBeDefined();
+  });
+
   it("fails honestly when a 304 arrives with nothing cached", async () => {
     const fake = createFakeConditionalCache();
     const seen: unknown[] = [];
