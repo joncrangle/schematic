@@ -179,6 +179,16 @@
       }
     ]
   },
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "No RT. 53/54 ACE Rail service",
+        "url": "https://wheelsbus.com/lost-and-found-faq-holiday-hours-2/",
+        "routeIds": ["53", "54"]
+      }
+    ]
+  },
   "alerts": [
     {
       "type": "gtfs-rt",

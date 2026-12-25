@@ -212,6 +212,39 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "These days our routes will be running on a limited schedule and only routes serving Myrtle Beach and Dedicate Workforce routes will be operational.",
+        "url": "https://pdrta.org/ada-paratransit-service-1/service-areas-and-hours",
+        "routeIds": [
+          "3822",
+          "6357",
+          "3895",
+          "3912",
+          "3914",
+          "3916",
+          "3960",
+          "5986",
+          "6339",
+          "3953",
+          "4411",
+          "5791",
+          "3957",
+          "5974",
+          "6346",
+          "6347",
+          "4936",
+          "6345",
+          "6344",
+          "6343",
+          "4041",
+          "5183",
+          "5114",
+          "6350"
+        ]
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": [
       "FR1A",
