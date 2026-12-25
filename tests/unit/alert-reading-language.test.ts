@@ -161,3 +161,20 @@ describe("a notice published only in Spanish", () => {
     ]);
   });
 });
+
+it.each([
+  ["es", "Todas las líneas estarán cerradas el jueves 1 de enero de 2026.", true],
+  ["es", "Todas las rutas de autobús estarán cerradas el 1 de enero de 2026.", true],
+  ["fr", "Toutes les lignes seront fermées le jeudi 1er janvier 2026. Joyeuses fêtes !", true],
+  ["fr", "Tous les services seront suspendus le 2 janvier 2026.", false],
+  ["fr", "Toutes les lignes seront fermées le 1er janvier 2026, sauf la ligne 5.", false],
+  ["fr", "Toutes les lignes seront fermées le 1er janvier 2026. La ligne 5 circulera.", false],
+])("dates a closure of every route worded only in %s: %s", async (language, text, isClosed) => {
+  const title = { es: "Aviso", fr: "Avis" }[language]!;
+  const alerts = await alertsFor("en-CA", [
+    { id: "closed", title: { [language]: title }, description: { [language]: text } },
+  ]);
+
+  expect(alerts.some(({ severity }) => severity === "severe")).toBe(isClosed);
+  expect(alerts.map(({ description }) => description)).toEqual(alerts.map(() => text));
+});

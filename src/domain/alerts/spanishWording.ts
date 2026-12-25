@@ -1,4 +1,5 @@
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
+import { frenchClosureInEnglish, isPlainFrenchTitle } from "./frenchWording";
 import { PLACEHOLDER_ALERT_TITLE } from "./placeholderTitle";
 import { isSpanish } from "./riderWording";
 
@@ -181,7 +182,15 @@ function compile() {
     ["avisos? de servicio", "service notice"],
     ["avisos?(?: importantes?)?|alertas?", "notice"],
     ["todo el servicio|todos los servicios", "all service"],
-    ["todas las rutas", "all routes"],
+    ["todas (?:las|nuestras) rutas de (?:autobus|autobuses|buses)", "all bus routes"],
+    ["todas (?:las|nuestras) lineas de (?:autobus|autobuses|buses)", "all bus lines"],
+    // An agency's own name is masked, so this can't be a part such as an express line.
+    [
+      "todas (?:las|nuestras) (rutas|lineas) (?:de )?([\ue000-\uf8ff])",
+      (_, of, name) => `all ${name} ${/^r/iu.test(of!) ? "routes" : "lines"}`,
+    ],
+    ["todas (?:las|nuestras) rutas", "all routes"],
+    ["todas (?:las|nuestras) lineas", "all lines"],
     ["todos los (?:autobuses|buses)", "all buses"],
     [
       `(?:(?:el|los) )?servicios? de (${mode})(?: publico)?(?: y(?: de)? (${mode}))?`,
@@ -282,15 +291,31 @@ function inEnglish(
   );
 }
 
-/** A notice worded only in Spanish, restated for the readers, or undefined for any other. */
+/** A French notice that says only that every route closes, or undefined for any other. */
+function frenchClosure({ title, description }: GenericAlert) {
+  const closure = frenchClosureInEnglish(description || title);
+  if (!closure) return undefined;
+  if (!description) return { title: closure, description: undefined };
+  const heading = title === PLACEHOLDER_ALERT_TITLE ? undefined : frenchClosureInEnglish(title);
+  return heading || title === PLACEHOLDER_ALERT_TITLE || isPlainFrenchTitle(title)
+    ? { title: heading ?? "Holiday notice", description: closure }
+    : undefined;
+}
+
+/**
+ * A notice worded only in Spanish, or a French one that closes every route, restated for the
+ * readers. Undefined for any other.
+ */
 export function restatedInEnglish(
   alert: GenericAlert,
   names: readonly string[],
 ): GenericAlert | undefined {
-  const description = inEnglish(alert.description, names);
+  const french = frenchClosure(alert);
+  const description = french ? french.description : inEnglish(alert.description, names);
   // A short title, such as "Aviso", is known as Spanish by its description.
-  const title =
-    alert.title === PLACEHOLDER_ALERT_TITLE
+  const title = french
+    ? french.title
+    : alert.title === PLACEHOLDER_ALERT_TITLE
       ? undefined
       : inEnglish(alert.title, names, description !== undefined);
   if (title === undefined && description === undefined) return undefined;
