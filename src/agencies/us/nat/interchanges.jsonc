@@ -12092,6 +12092,23 @@
     ]
   },
   {
+    "id": "flixbus-us-suntran-tucson-broadwaycraycroft",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Tucson (East)",
+        "feedStopIds": [
+          "9b6b7b95-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "Broadway & Craycroft",
+        "stationId": "broadway-craycroft"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-suntran-tucson-laostransitcenter",
     "endpoints": [
       {

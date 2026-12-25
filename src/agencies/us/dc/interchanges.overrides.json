@@ -61,6 +61,32 @@
           "stationName": "Shaw-Howard U"
         }
       ]
+    },
+    {
+      "id": "wmata-bus-wmata-rail-washingtoncircle",
+      "endpoints": [
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "Washington Circle",
+          "stationId": "washington-circle",
+          "feedStopIds": [
+            "1001168",
+            "1001182",
+            "1001198",
+            "1001202",
+            "1001265",
+            "1001270",
+            "1003183",
+            "1004039",
+            "1005075"
+          ]
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationName": "Foggy Bottom-GWU",
+          "stationId": "foggy-bottom-gwu"
+        }
+      ]
     }
   ],
   "exclusions": [
