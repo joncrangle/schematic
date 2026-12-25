@@ -321,6 +321,7 @@ export const en = {
   Washington: "Washington",
   Kentucky: "Kentucky",
   Oklahoma: "Oklahoma",
+  Kansas: "Kansas",
   Utah: "Utah",
   Maryland: "Maryland",
   "District of Columbia": "District of Columbia",
