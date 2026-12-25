@@ -3526,6 +3526,42 @@
         ]
       }
     },
+    "freedom-transit": {
+      "sourceHash": "4283a206974510b2d49340c772e317091f46d3e5178b758f494ab7b2ccf0ecf1",
+      "serviceDates": {
+        "from": "20261229",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "51de3826d07be12d9783b1e6093c5a9ee3afa81e320d6dbe73d858a87622845f",
+          "bytes": 31484
+        }
+      ],
+      "routes": {
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          0
+        ],
+        "5": [
+          0
+        ],
+        "6": [
+          0
+        ],
+        "7": [
+          0
+        ]
+      }
+    },
     "fresno-area-express": {
       "sourceHash": "1dc0a1d408db897bd241ff9129fbe9c416a1cffe13371385bfb2b31fab0e5281",
       "serviceDates": {
