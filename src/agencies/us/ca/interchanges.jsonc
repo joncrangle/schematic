@@ -12139,6 +12139,47 @@
     ]
   },
   {
+    "id": "redding-area-bus-authority-sacrt-yolobus-sacramentoairport",
+    "endpoints": [
+      {
+        "agencyId": "redding-area-bus-authority",
+        "stationName": "Sacramento Airport",
+        "stationId": "smf",
+        "feedStopIds": [
+          "5503",
+          "5504"
+        ]
+      },
+      {
+        "agencyId": "sacrt",
+        "stationName": "SACRAMENTO INTERNATIONAL AIRPORT & TERMINAL A (NB)",
+        "feedStopIds": [
+          "1567",
+          "1568"
+        ]
+      },
+      {
+        "agencyId": "yolobus",
+        "stationName": "Sacramento Airport",
+        "stationId": "sac-airport",
+        "feedStopIds": [
+          "23492",
+          "23493"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "yolobus": {
+        "dx": 0,
+        "dy": 36
+      },
+      "redding-area-bus-authority": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "redding-area-bus-authority-tehama-trax-andersonwalmart",
     "endpoints": [
       {
@@ -12232,39 +12273,6 @@
     }
   },
   {
-    "id": "redding-area-bus-authority-yolobus-sacramentoairport",
-    "endpoints": [
-      {
-        "agencyId": "redding-area-bus-authority",
-        "stationName": "Sacramento Airport",
-        "stationId": "smf",
-        "feedStopIds": [
-          "5503",
-          "5504"
-        ]
-      },
-      {
-        "agencyId": "yolobus",
-        "stationName": "Sacramento Airport",
-        "stationId": "sac-airport",
-        "feedStopIds": [
-          "23492",
-          "23493"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "yolobus": {
-        "dx": 0,
-        "dy": 36
-      },
-      "redding-area-bus-authority": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
-  },
-  {
     "id": "riverside-transit-sunline-transit-beaumont",
     "endpoints": [
       {
@@ -12283,15 +12291,154 @@
     ]
   },
   {
-    "id": "roseville-transit-san-joaquin-rtd-yolobus-downtownsacramento-b66be94cb0fc",
+    "id": "roseville-transit-sacrt-light",
+    "endpoints": [
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "Light Rail",
+        "stationId": "light-rail"
+      },
+      {
+        "agencyId": "sacrt",
+        "stationName": "Watt/I-80",
+        "stationId": "watt-i80",
+        "feedStopIds": [
+          "1801",
+          "1802",
+          "3073",
+          "3098",
+          "7000",
+          "7049",
+          "9800",
+          "9801"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sacrt": {
+        "dx": 0,
+        "dy": 28
+      },
+      "roseville-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "roseville-transit-sacrt-louisorlandotransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "Louis & Orlando Transit Center",
+        "stationId": "louis-orlando"
+      },
+      {
+        "agencyId": "sacrt",
+        "stationName": "LOUIS LANE & ORLANDO AVE (NB)",
+        "feedStopIds": [
+          "1057",
+          "1069",
+          "1070",
+          "3327"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roseville-transit-sacrt-san-joaquin-rtd-yolobus-8th-k",
+    "endpoints": [
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "8th & K",
+        "feedStopIds": [
+          "53021"
+        ]
+      },
+      {
+        "agencyId": "sacrt",
+        "stationName": "8th & K",
+        "stationId": "8th-k",
+        "feedStopIds": [
+          "223",
+          "328",
+          "329",
+          "330",
+          "415",
+          "416",
+          "418",
+          "526",
+          "527",
+          "528",
+          "7011",
+          "7013",
+          "7036",
+          "7037",
+          "7038",
+          "7091",
+          "eg:120",
+          "eg:328",
+          "eg:329",
+          "eg:416",
+          "eg:418",
+          "eg:9962"
+        ]
+      },
+      {
+        "agencyId": "san-joaquin-rtd",
+        "stationName": "8Th & K Northbound",
+        "feedStopIds": [
+          "9926"
+        ]
+      },
+      {
+        "agencyId": "yolobus",
+        "stationName": "Downtown Sacramento",
+        "stationId": "downtown-sacramento",
+        "feedStopIds": [
+          "23385",
+          "23387",
+          "23391",
+          "23396",
+          "23397",
+          "23398",
+          "23400",
+          "23600"
+        ]
+      },
+      {
+        "agencyId": "yuba-sutter-transit",
+        "stationName": "P & 9th St",
+        "feedStopIds": [
+          "206340"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sacrt": {
+        "dx": 0,
+        "dy": 36
+      },
+      "yolobus": {
+        "dx": 0,
+        "dy": 44
+      }
+    }
+  },
+  {
+    "id": "roseville-transit-sacrt-san-joaquin-rtd-yolobus-capitol",
     "endpoints": [
       {
         "agencyId": "roseville-transit",
         "stationName": "8th & Capitol",
         "feedStopIds": [
-          "53019",
-          "53029"
+          "53019"
         ]
+      },
+      {
+        "agencyId": "sacrt",
+        "stationName": "7th/8th & Capitol",
+        "stationId": "capitol"
       },
       {
         "agencyId": "san-joaquin-rtd",
@@ -12305,32 +12452,115 @@
         "stationName": "Downtown Sacramento",
         "stationId": "downtown-sacramento"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "yolobus": {
+        "dx": 94.15,
+        "dy": -28
+      },
+      "sacrt": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
   },
   {
-    "id": "roseville-transit-san-joaquin-rtd-yolobus-downtownsacramento-d9f11f56dee5",
+    "id": "roseville-transit-sacrt-township9",
     "endpoints": [
       {
         "agencyId": "roseville-transit",
-        "stationName": "8th & K",
+        "stationName": "Richards & 7th",
         "feedStopIds": [
-          "53020",
-          "53021"
+          "53040"
         ]
       },
       {
-        "agencyId": "san-joaquin-rtd",
-        "stationName": "8Th & K Northbound",
+        "agencyId": "sacrt",
+        "stationName": "Township 9",
+        "stationId": "township-9"
+      }
+    ]
+  },
+  {
+    "id": "roseville-transit-sacrt-yolobus-12thi",
+    "endpoints": [
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "H after 14th",
         "feedStopIds": [
-          "9926"
+          "53002",
+          "53027"
         ]
+      },
+      {
+        "agencyId": "sacrt",
+        "stationName": "12th & I",
+        "stationId": "12th-i"
+      },
+      {
+        "agencyId": "yolobus",
+        "stationName": "H St. at 14th St.",
+        "feedStopIds": [
+          "23407"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roseville-transit-sacrt-yolobus-13thstreet",
+    "endpoints": [
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "P & 13th",
+        "feedStopIds": [
+          "53030"
+        ]
+      },
+      {
+        "agencyId": "sacrt",
+        "stationName": "13th Street",
+        "stationId": "13th-street"
+      },
+      {
+        "agencyId": "yolobus",
+        "stationName": "P St. at 13th St.",
+        "feedStopIds": [
+          "23419"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roseville-transit-sacrt-yolobus-7th-n",
+    "endpoints": [
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "N & 7th",
+        "feedStopIds": [
+          "53029"
+        ]
+      },
+      {
+        "agencyId": "sacrt",
+        "stationName": "8th & O",
+        "stationId": "8th-o"
       },
       {
         "agencyId": "yolobus",
         "stationName": "Downtown Sacramento",
         "stationId": "downtown-sacramento"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "sacrt": {
+        "dx": 0,
+        "dy": 36
+      },
+      "yolobus": {
+        "dx": 94.15,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "roseville-transit-yuba-sutter-transit-lincolnparkandride",
@@ -12345,6 +12575,147 @@
         "stationName": "Lincoln Park & Ride Lot",
         "feedStopIds": [
           "225710"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sacrt-san-joaquin-rtd-29thstreet",
+    "endpoints": [
+      {
+        "agencyId": "sacrt",
+        "stationName": "29th Street",
+        "stationId": "29th-street"
+      },
+      {
+        "agencyId": "san-joaquin-rtd",
+        "stationName": "29Th & R Southbound",
+        "feedStopIds": [
+          "4272"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sacrt-yolobus-16thstreet",
+    "endpoints": [
+      {
+        "agencyId": "sacrt",
+        "stationName": "16th Street",
+        "stationId": "16th-street"
+      },
+      {
+        "agencyId": "yolobus",
+        "stationName": "P St. at 14th St.",
+        "feedStopIds": [
+          "23418"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sacrt-yolobus-archivesplaza",
+    "endpoints": [
+      {
+        "agencyId": "sacrt",
+        "stationName": "Archives Plaza",
+        "stationId": "archives-plaza"
+      },
+      {
+        "agencyId": "yolobus",
+        "stationName": "N St. at 14th St.",
+        "feedStopIds": [
+          "23417"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sacrt-yolobus-downtownsacramento",
+    "endpoints": [
+      {
+        "agencyId": "sacrt",
+        "stationName": "J ST & 4TH ST (EB)",
+        "feedStopIds": [
+          "116",
+          "413"
+        ]
+      },
+      {
+        "agencyId": "yolobus",
+        "stationName": "Downtown Sacramento",
+        "stationId": "downtown-sacramento"
+      }
+    ]
+  },
+  {
+    "id": "sacrt-yolobus-ucdavismedicalcenter",
+    "endpoints": [
+      {
+        "agencyId": "sacrt",
+        "stationName": "Y STREET & 45TH (WB)",
+        "feedStopIds": [
+          "1434",
+          "1714",
+          "1808",
+          "1809",
+          "3720"
+        ]
+      },
+      {
+        "agencyId": "yolobus",
+        "stationName": "UC Davis Medical Center",
+        "stationId": "uc-davis-medical"
+      }
+    ]
+  },
+  {
+    "id": "sacrt-yolobus-ucdavismemorialunion",
+    "endpoints": [
+      {
+        "agencyId": "sacrt",
+        "stationName": "HUTCHISON DRIVE & CALIFORNIA WAY (EB)",
+        "feedStopIds": [
+          "1453"
+        ]
+      },
+      {
+        "agencyId": "yolobus",
+        "stationName": "UC Davis Memorial Union",
+        "stationId": "uc-davis"
+      }
+    ]
+  },
+  {
+    "id": "sacrt-yuba-sutter-transit-13thstreet",
+    "endpoints": [
+      {
+        "agencyId": "sacrt",
+        "stationName": "13th Street",
+        "stationId": "13th-street"
+      },
+      {
+        "agencyId": "yuba-sutter-transit",
+        "stationName": "P & 13th St",
+        "feedStopIds": [
+          "206339"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sacrt-yuba-sutter-transit-township9",
+    "endpoints": [
+      {
+        "agencyId": "sacrt",
+        "stationName": "Township 9",
+        "stationId": "township-9"
+      },
+      {
+        "agencyId": "yuba-sutter-transit",
+        "stationName": "MLSOC (Richards Blvd & 7th)",
+        "feedStopIds": [
+          "208766"
         ]
       }
     ]

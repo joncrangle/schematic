@@ -780,6 +780,82 @@
           "feedStopIds": ["2299"]
         }
       ]
+    },
+    {
+      "id": "roseville-transit-sacrt-san-joaquin-rtd-yolobus-8th-k",
+      "endpoints": [
+        { "agencyId": "roseville-transit", "stationName": "8th & K", "feedStopIds": ["53021"] },
+        { "agencyId": "sacrt", "stationName": "8th & K", "stationId": "8th-k" },
+        {
+          "agencyId": "san-joaquin-rtd",
+          "stationName": "8Th & K Northbound",
+          "feedStopIds": ["9926"]
+        },
+        {
+          "agencyId": "yolobus",
+          "stationName": "Downtown Sacramento",
+          "stationId": "downtown-sacramento"
+        }
+      ]
+    },
+    {
+      "id": "roseville-transit-sacrt-san-joaquin-rtd-yolobus-capitol",
+      "endpoints": [
+        {
+          "agencyId": "roseville-transit",
+          "stationName": "8th & Capitol",
+          "feedStopIds": ["53019"]
+        },
+        { "agencyId": "sacrt", "stationName": "7th/8th & Capitol", "stationId": "capitol" },
+        {
+          "agencyId": "san-joaquin-rtd",
+          "stationName": "8Th & O Northbound",
+          "feedStopIds": ["9925"]
+        },
+        {
+          "agencyId": "yolobus",
+          "stationName": "Downtown Sacramento",
+          "stationId": "downtown-sacramento"
+        }
+      ]
+    },
+    {
+      "id": "roseville-transit-sacrt-yolobus-7th-n",
+      "endpoints": [
+        { "agencyId": "roseville-transit", "stationName": "N & 7th", "feedStopIds": ["53029"] },
+        { "agencyId": "sacrt", "stationName": "8th & O", "stationId": "8th-o" },
+        {
+          "agencyId": "yolobus",
+          "stationName": "Downtown Sacramento",
+          "stationId": "downtown-sacramento"
+        }
+      ]
+    },
+    {
+      "id": "roseville-transit-yolobus-8th-i",
+      "endpoints": [
+        { "agencyId": "roseville-transit", "stationName": "8th & I", "feedStopIds": ["53020"] },
+        {
+          "agencyId": "yolobus",
+          "stationName": "Downtown Sacramento",
+          "stationId": "downtown-sacramento"
+        }
+      ]
+    },
+    {
+      "id": "san-joaquin-rtd-yolobus-downtownsacramento",
+      "endpoints": [
+        {
+          "agencyId": "san-joaquin-rtd",
+          "stationName": "N & 10Th Eastbound",
+          "feedStopIds": ["9927"]
+        },
+        {
+          "agencyId": "yolobus",
+          "stationName": "Downtown Sacramento",
+          "stationId": "downtown-sacramento"
+        }
+      ]
     }
   ],
   "exclusions": [
@@ -952,6 +1028,14 @@
         "stationName": "Passons/Telegraph",
         "feedStopIds": ["6005", "6046"]
       }
+    },
+    {
+      "left": {
+        "agencyId": "redding-area-bus-authority",
+        "stationName": "Sacramento Valley Station",
+        "stationId": "sacramento"
+      },
+      "right": { "agencyId": "sacrt", "stationName": "8th & K", "stationId": "8th-k" }
     }
   ],
   "isolated": [
@@ -1071,6 +1155,11 @@
       "stationId": "san-pedro-street",
       "stationName": "San Pedro Street"
     },
-    { "agencyId": "la-metro-rail", "stationId": "1st-street", "stationName": "1st Street" }
+    { "agencyId": "la-metro-rail", "stationId": "1st-street", "stationName": "1st Street" },
+    {
+      "agencyId": "sacrt",
+      "stationName": "Sacramento Valley Station",
+      "stationId": "sacramento-valley"
+    }
   ]
 }
