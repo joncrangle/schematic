@@ -1838,6 +1838,169 @@
     ]
   },
   {
+    "id": "chemung-county-ctran-flixbus-us-corningtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "chemung-county-ctran",
+        "stationName": "Corning Transit Center",
+        "stationId": "corning-transit-center"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Corning",
+        "feedStopIds": [
+          "ac9055ea-84fb-4a65-9f19-7ae17bd6b6df"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chemung-county-ctran-flixbus-us-tcat-senecastreet",
+    "endpoints": [
+      {
+        "agencyId": "chemung-county-ctran",
+        "stationName": "Seneca Street Station",
+        "stationId": "ithaca-downtown",
+        "feedStopIds": [
+          "152244",
+          "152250"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ithaca",
+        "feedStopIds": [
+          "9b6aadb6-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "tcat",
+        "stationName": "Ithaca Commons",
+        "stationId": "ithaca-commons",
+        "feedStopIds": [
+          "100",
+          "101",
+          "107",
+          "108",
+          "165",
+          "171",
+          "172"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "tcat": {
+        "dx": -67.2,
+        "dy": -28
+      },
+      "chemung-county-ctran": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "chemung-county-ctran-flixbus-us-transitcenter",
+    "endpoints": [
+      {
+        "agencyId": "chemung-county-ctran",
+        "stationName": "Transit Center",
+        "stationId": "transit-center"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Elmira",
+        "feedStopIds": [
+          "fc648764-2edb-44e3-8cdb-9de393f2e98c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chemung-county-ctran-tcat-easthillplaza",
+    "endpoints": [
+      {
+        "agencyId": "chemung-county-ctran",
+        "stationName": "East Hill Plaza",
+        "feedStopIds": [
+          "152245"
+        ]
+      },
+      {
+        "agencyId": "tcat",
+        "stationName": "East Hill Plaza",
+        "stationId": "east-hill-plaza",
+        "feedStopIds": [
+          "1767",
+          "1768",
+          "1769",
+          "1770",
+          "1771",
+          "1772",
+          "1774"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chemung-county-ctran-tcat-statlerhall",
+    "endpoints": [
+      {
+        "agencyId": "chemung-county-ctran",
+        "stationName": "Cornell Statler Hall",
+        "stationId": "cornell-statler",
+        "feedStopIds": [
+          "152246",
+          "152247"
+        ]
+      },
+      {
+        "agencyId": "tcat",
+        "stationName": "Statler Hall",
+        "stationId": "statler-hall",
+        "feedStopIds": [
+          "1530",
+          "1531",
+          "1533",
+          "1534",
+          "1535",
+          "1540",
+          "1541",
+          "1542",
+          "1543",
+          "1549"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "tcat": {
+        "dx": -63.2,
+        "dy": 0
+      },
+      "chemung-county-ctran": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "chemung-county-ctran-tcat-vetschool",
+    "endpoints": [
+      {
+        "agencyId": "chemung-county-ctran",
+        "stationName": "Cornell Vet Tower",
+        "stationId": "cornell-vet"
+      },
+      {
+        "agencyId": "tcat",
+        "stationName": "Vet School",
+        "feedStopIds": [
+          "1555"
+        ]
+      }
+    ]
+  },
+  {
     "id": "downtown-connection-mta-bus-gatewayplaza",
     "endpoints": [
       {

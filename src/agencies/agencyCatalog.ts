@@ -1147,6 +1147,8 @@ import ocalaSuntranManifestRaw from "./us/fl/ocala-suntran/manifest.json";
 import ocalaSuntranSchematicRaw from "./us/fl/ocala-suntran/schematic.json";
 import westOrangeJitneyManifestRaw from "./us/nj/west-orange-jitney/manifest.json";
 import westOrangeJitneySchematicRaw from "./us/nj/west-orange-jitney/schematic.json";
+import chemungCountyCtranManifestRaw from "./us/ny/chemung-county-ctran/manifest.json";
+import chemungCountyCtranSchematicRaw from "./us/ny/chemung-county-ctran/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1754,4 +1756,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(westOrangeJitneyManifestRaw, westOrangeJitneySchematicRaw),
   lazyDefinition(abqRideManifestRaw, abqRideSchematicRaw),
   lazyDefinition(miamiDadeTransitManifestRaw, miamiDadeTransitSchematicRaw),
+  lazyDefinition(chemungCountyCtranManifestRaw, chemungCountyCtranSchematicRaw),
 ];
