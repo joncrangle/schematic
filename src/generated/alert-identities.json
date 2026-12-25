@@ -6158,6 +6158,14 @@
       },
       "tripBuckets": 1
     },
+    "wichita-transit": {
+      "sourceHash": "f9a545299eee612379687f99076eb9462610bd00db6ec83fa769ed22e2c0627d",
+      "generation": "df38fb6e64da3371e023672eeb17f9c2e1178ff88159616e057f452c89be8c3f",
+      "scope": {
+        "hash": "759b14abc246a459cb8d598a57acb40095c54269b35ea437cea93a51723651e0",
+        "bytes": 20727
+      }
+    },
     "williams-lake": {
       "sourceHash": "346e197ea487b4f6e8e5586bd1a1a89e0bc2ddc86fd2bcdafab48c8cfba576f7",
       "generation": "efd569c2719617c809fd295c9ff9522bc46af9f6ed0dc4e76154a543a36c0714",

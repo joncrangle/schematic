@@ -1,0 +1,626 @@
+{
+  "viewBoxWidth": 1440,
+  "viewBoxHeight": 1120,
+  "lines": [
+    {
+      "id": "11",
+      "name": "11 Maple Ridge",
+      "color": "#F35C29",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 220,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12 New Market",
+      "color": "#8CC541",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 340,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "13 North Broadway",
+      "color": "#6A2E7D",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "21 WSU",
+      "color": "#F35C29",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 1060,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "name": "29 Towne East",
+      "color": "#F68E20",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 1100,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "22 East Harry",
+      "color": "#F35C29",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 860,
+          "y": 760
+        },
+        {
+          "x": 1180,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "name": "26 South Hydraulic",
+      "color": "#26A7DF",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "16 South Seneca",
+      "color": "#DCB228",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 500,
+          "y": 800
+        },
+        {
+          "x": 500,
+          "y": 960
+        },
+        {
+          "x": 540,
+          "y": 1000
+        },
+        {
+          "x": 940,
+          "y": 1000
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "the-hub",
+      "name": "The Hub",
+      "x": 700,
+      "y": 600,
+      "lines": ["11", "12", "13", "21", "29", "22", "26", "16"],
+      "label": {
+        "x": 748,
+        "y": 634,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "zoo-windmill",
+      "name": "Zoo Blvd & Windmill Rd",
+      "x": 220,
+      "y": 600,
+      "lines": ["11"],
+      "label": {
+        "x": 220,
+        "y": 642,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "maple-sheridan",
+      "name": "Maple & Sheridan",
+      "x": 460,
+      "y": 600,
+      "lines": ["11"],
+      "label": {
+        "x": 460,
+        "y": 642,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "maize-quiktrip",
+      "name": "Maize QuikTrip",
+      "x": 340,
+      "y": 240,
+      "lines": ["12"],
+      "label": {
+        "x": 312,
+        "y": 245,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "broadway-37th",
+      "name": "Broadway & 37th St",
+      "x": 700,
+      "y": 140,
+      "lines": ["13"],
+      "label": {
+        "x": 700,
+        "y": 110,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "broadway-17th",
+      "name": "Broadway & 17th St",
+      "x": 700,
+      "y": 370,
+      "lines": ["13"],
+      "label": {
+        "x": 728,
+        "y": 375,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wsu-tech-north",
+      "name": "WSU Tech North Campus",
+      "x": 1060,
+      "y": 240,
+      "lines": ["21"],
+      "label": {
+        "x": 1088,
+        "y": 245,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wsu",
+      "name": "WSU Food Truck",
+      "x": 880,
+      "y": 420,
+      "lines": ["21"],
+      "label": {
+        "x": 908,
+        "y": 425,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rock-kellogg",
+      "name": "Rock & Kellogg",
+      "x": 1100,
+      "y": 600,
+      "lines": ["29"],
+      "label": {
+        "x": 1128,
+        "y": 605,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lincoln-woodlawn",
+      "name": "Lincoln & Woodlawn",
+      "x": 920,
+      "y": 600,
+      "lines": ["29"],
+      "label": {
+        "x": 920,
+        "y": 570,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "east-kellogg-walmart",
+      "name": "East Kellogg Walmart",
+      "x": 1180,
+      "y": 760,
+      "lines": ["22"],
+      "label": {
+        "x": 1208,
+        "y": 765,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "harry-barlow",
+      "name": "Harry & Barlow",
+      "x": 940,
+      "y": 760,
+      "lines": ["22"],
+      "label": {
+        "x": 940,
+        "y": 802,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broadway-47th",
+      "name": "Broadway & 47th St",
+      "x": 700,
+      "y": 1000,
+      "lines": ["26", "16"],
+      "label": {
+        "x": 700,
+        "y": 1044,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "47th-clifton",
+      "name": "47th St & Clifton",
+      "x": 940,
+      "y": 1000,
+      "lines": ["16"],
+      "label": {
+        "x": 968,
+        "y": 1005,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "seneca-31st",
+      "name": "Seneca & 31st St",
+      "x": 500,
+      "y": 840,
+      "lines": ["16"],
+      "label": {
+        "x": 472,
+        "y": 845,
+        "anchor": "end"
+      }
+    }
+  ],
+  "badges": [
+    {
+      "line": "11",
+      "num": "11",
+      "x": 340,
+      "y": 566,
+      "color": "#F35C29",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 464,
+      "y": 314,
+      "color": "#8CC541",
+      "textColor": "#000000"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 664,
+      "y": 260,
+      "color": "#6A2E7D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 936,
+      "y": 314,
+      "color": "#F35C29",
+      "textColor": "#000000"
+    },
+    {
+      "line": "29",
+      "num": "29",
+      "x": 1020,
+      "y": 566,
+      "color": "#F68E20",
+      "textColor": "#000000"
+    },
+    {
+      "line": "22",
+      "num": "22",
+      "x": 1060,
+      "y": 794,
+      "color": "#F35C29",
+      "textColor": "#000000"
+    },
+    {
+      "line": "26",
+      "num": "26",
+      "x": 734,
+      "y": 820,
+      "color": "#26A7DF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 534,
+      "y": 920,
+      "color": "#DCB228",
+      "textColor": "#000000"
+    }
+  ],
+  "sequences": {
+    "11": ["the-hub", "maple-sheridan", "zoo-windmill"],
+    "12": ["the-hub", "maize-quiktrip"],
+    "13": ["the-hub", "broadway-17th", "broadway-37th"],
+    "21": ["the-hub", "wsu", "wsu-tech-north"],
+    "29": ["the-hub", "lincoln-woodlawn", "rock-kellogg"],
+    "22": ["the-hub", "harry-barlow", "east-kellogg-walmart"],
+    "26": ["the-hub", "broadway-47th"],
+    "16": ["the-hub", "seneca-31st", "broadway-47th", "47th-clifton"]
+  },
+  "stationAliases": {
+    "id:300307": "the-hub",
+    "id:894": "zoo-windmill",
+    "id:11040": "maple-sheridan",
+    "id:11037": "maple-sheridan",
+    "id:576": "maple-sheridan",
+    "id:300303": "maize-quiktrip",
+    "id:13055": "broadway-37th",
+    "id:13025": "broadway-17th",
+    "id:13026": "broadway-17th",
+    "id:300008": "wsu-tech-north",
+    "id:300101": "wsu",
+    "id:300302": "rock-kellogg",
+    "id:29062": "lincoln-woodlawn",
+    "id:29057": "lincoln-woodlawn",
+    "id:22079": "east-kellogg-walmart",
+    "id:22048": "harry-barlow",
+    "id:16079": "broadway-47th",
+    "id:26047": "47th-clifton",
+    "id:16048": "seneca-31st",
+    "id:16049": "seneca-31st",
+    "id:14042": "seneca-31st",
+    "id:14045": "seneca-31st"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1440,
+      "minY": 0,
+      "maxY": 1120
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -97.46239,
+    "refLonEast": -97.2061,
+    "refXWest": 340,
+    "refXEast": 1180,
+    "refLatNorth": 37.75711,
+    "refLatSouth": 37.60592,
+    "refYNorth": 240,
+    "refYSouth": 1000
+  },
+  "stationIndex": [
+    {
+      "id": "26047",
+      "schematicId": "47th-clifton",
+      "name": "47th St & Clifton",
+      "lat": 37.605917,
+      "lon": -97.294857,
+      "lines": ["16"],
+      "platformIds": ["26047"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "broadway-17th",
+      "schematicId": "broadway-17th",
+      "name": "Broadway & 17th St",
+      "lat": 37.71518,
+      "lon": -97.33551,
+      "lines": ["13"],
+      "platformIds": ["13025", "13026"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "13055",
+      "schematicId": "broadway-37th",
+      "name": "Broadway & 37th St",
+      "lat": 37.751394,
+      "lon": -97.336077,
+      "lines": ["13"],
+      "platformIds": ["13055"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "16079",
+      "schematicId": "broadway-47th",
+      "name": "Broadway & 47th St",
+      "lat": 37.60964,
+      "lon": -97.33433,
+      "lines": ["16", "26"],
+      "platformIds": ["16079"],
+      "departureRouteIds": ["16", "26"]
+    },
+    {
+      "id": "22079",
+      "schematicId": "east-kellogg-walmart",
+      "name": "East Kellogg Walmart",
+      "lat": 37.67744,
+      "lon": -97.2061,
+      "lines": ["22"],
+      "platformIds": ["22079"],
+      "departureRouteIds": ["22"]
+    },
+    {
+      "id": "22048",
+      "schematicId": "harry-barlow",
+      "name": "Harry & Barlow",
+      "lat": 37.66474,
+      "lon": -97.25783,
+      "lines": ["22"],
+      "platformIds": ["22048"],
+      "departureRouteIds": ["22"]
+    },
+    {
+      "id": "lincoln-woodlawn",
+      "schematicId": "lincoln-woodlawn",
+      "name": "Lincoln & Woodlawn",
+      "lat": 37.67187,
+      "lon": -97.26133,
+      "lines": ["29"],
+      "platformIds": ["29057", "29062"],
+      "departureRouteIds": ["29"]
+    },
+    {
+      "id": "300303",
+      "schematicId": "maize-quiktrip",
+      "name": "Maize QuikTrip",
+      "lat": 37.73619,
+      "lon": -97.46239,
+      "lines": ["12"],
+      "platformIds": ["300303"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "maple-sheridan",
+      "schematicId": "maple-sheridan",
+      "name": "Maple & Sheridan",
+      "lat": 37.68043,
+      "lon": -97.38071,
+      "lines": ["11"],
+      "platformIds": ["11037", "11040", "576"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "300302",
+      "schematicId": "rock-kellogg",
+      "name": "Rock & Kellogg",
+      "lat": 37.678088,
+      "lon": -97.244635,
+      "lines": ["29"],
+      "platformIds": ["300302"],
+      "departureRouteIds": ["29"]
+    },
+    {
+      "id": "seneca-31st",
+      "schematicId": "seneca-31st",
+      "name": "Seneca & 31st St",
+      "lat": 37.637073,
+      "lon": -97.351688,
+      "lines": ["16"],
+      "platformIds": ["14042", "14045", "16048", "16049"],
+      "departureRouteIds": ["14", "16"]
+    },
+    {
+      "id": "300307",
+      "schematicId": "the-hub",
+      "name": "The Hub",
+      "lat": 37.682632,
+      "lon": -97.34746,
+      "lines": ["11", "12", "13", "16", "21", "22", "26", "29"],
+      "platformIds": ["300307"],
+      "departureRouteIds": [
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "311",
+        "322",
+        "333",
+        "344"
+      ]
+    },
+    {
+      "id": "300101",
+      "schematicId": "wsu",
+      "name": "WSU Food Truck",
+      "lat": 37.71825,
+      "lon": -97.28954,
+      "lines": ["21"],
+      "platformIds": ["300101"],
+      "departureRouteIds": ["2022", "21"]
+    },
+    {
+      "id": "300008",
+      "schematicId": "wsu-tech-north",
+      "name": "WSU Tech North Campus",
+      "lat": 37.757113,
+      "lon": -97.225261,
+      "lines": ["21"],
+      "platformIds": ["300008"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "894",
+      "schematicId": "zoo-windmill",
+      "name": "Zoo Blvd & Windmill Rd",
+      "lat": 37.71708,
+      "lon": -97.40677,
+      "lines": ["11"],
+      "platformIds": ["894"],
+      "departureRouteIds": ["11"]
+    }
+  ]
+}

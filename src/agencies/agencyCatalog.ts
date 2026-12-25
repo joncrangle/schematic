@@ -659,6 +659,8 @@ import torranceTransitManifestRaw from "./us/ca/torrance-transit/manifest.json";
 import torranceTransitSchematicRaw from "./us/ca/torrance-transit/schematic.json";
 import metrolinkTulsaManifestRaw from "./us/ok/metrolink-tulsa/manifest.json";
 import metrolinkTulsaSchematicRaw from "./us/ok/metrolink-tulsa/schematic.json";
+import wichitaTransitManifestRaw from "./us/ks/wichita-transit/manifest.json";
+import wichitaTransitSchematicRaw from "./us/ks/wichita-transit/schematic.json";
 import intercityTransitManifestRaw from "./us/wa/intercity-transit/manifest.json";
 import intercityTransitSchematicRaw from "./us/wa/intercity-transit/schematic.json";
 import seattleStreetcarManifestRaw from "./us/wa/seattle-streetcar/manifest.json";
@@ -1515,6 +1517,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(washingtonStateFerriesManifestRaw, washingtonStateFerriesSchematicRaw),
   lazyDefinition(yakimaTransitManifestRaw, yakimaTransitSchematicRaw),
   lazyDefinition(metrolinkTulsaManifestRaw, metrolinkTulsaSchematicRaw),
+  lazyDefinition(wichitaTransitManifestRaw, wichitaTransitSchematicRaw),
   lazyDefinition(intercityTransitManifestRaw, intercityTransitSchematicRaw),
   lazyDefinition(seattleStreetcarManifestRaw, seattleStreetcarSchematicRaw),
   lazyDefinition(ozarkRegionalTransitManifestRaw, ozarkRegionalTransitSchematicRaw),
