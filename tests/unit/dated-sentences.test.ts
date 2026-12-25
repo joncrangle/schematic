@@ -1373,6 +1373,18 @@ describe("a network-wide notice about days still ahead", () => {
     expect(after).not.toBe("severe");
   });
 
+  it.each([
+    ["No service from Thursday, December 24 to Saturday, January 2.", "normal"],
+    ["From December 24 until January 2, service will be suspended.", "normal"],
+    ["No habrá servicio del 24 de diciembre al 2 de enero.", "normal"],
+    // Its weekday is wrong, so its days are in doubt.
+    ["No service from Monday, December 24 to Saturday, January 2.", "severe"],
+  ])("ends a closed range that names no year after its last day: %s", (description, after) => {
+    const days = ["2026-12-28", "2027-01-02", "2027-01-05"];
+    const title = "Holiday service";
+    expect(ratedOn(days, { title, description })).toEqual(["severe", "severe", after]);
+  });
+
   it("turns severe at midnight in the agency's own zone", () => {
     const description = "Our Harbor route will not run on December 25.";
     expect(
