@@ -1,0 +1,108 @@
+{
+  "id": "mta-maryland-metro",
+  "name": "Metro SubwayLink",
+  "shortName": "MTA Metro",
+  "serviceArea": "Baltimore, Maryland",
+  "brandColor": "#008000",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "md"
+  },
+  "bounds": [
+    {
+      "minLat": 39.278,
+      "maxLat": 39.415,
+      "minLon": -76.795,
+      "maxLon": -76.58
+    }
+  ],
+  "focus": {
+    "lat": 39.2895,
+    "lon": -76.6147
+  },
+  "cityPresets": [
+    {
+      "name": "Charles Center",
+      "lat": 39.2895,
+      "lon": -76.6163
+    },
+    {
+      "name": "Lexington Market",
+      "lat": 39.2917,
+      "lon": -76.6209
+    },
+    {
+      "name": "Mondawmin",
+      "lat": 39.318,
+      "lon": -76.6529
+    },
+    {
+      "name": "Owings Mills",
+      "lat": 39.4074,
+      "lon": -76.7799
+    },
+    {
+      "name": "Johns Hopkins",
+      "lat": 39.2969,
+      "lon": -76.5942
+    }
+  ],
+  "popularSurfaceRoutes": ["11682"],
+  "modes": ["subway"],
+  "stationService": {
+    "routeType": "subway"
+  },
+  "attribution": {
+    "name": "Maryland Department of Transportation Maryland Transit Administration (MDOT MTA); Swiftly",
+    "url": "https://www.mta.maryland.gov/developer-resources",
+    "license": "Data: Maryland Department of Transportation Maryland Transit Administration. MTA does not guarantee the accuracy of the data nor does it warrant or endorse any application that uses this data. Live estimates are provided by Swiftly. No explicit data licence was found; attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Metro SubwayLink GTFS",
+        "url": "https://feeds.mta.maryland.gov/gtfs/metro",
+        "cacheFileName": "mta-maryland-metro-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#008000",
+    "defaultTextColor": "#FFFFFF",
+    "sourceAgencyIds": ["30034"],
+    "includedRouteIds": ["11682"]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/mta-maryland-metro",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://feeds.mta.maryland.gov/alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York"
+  }
+}

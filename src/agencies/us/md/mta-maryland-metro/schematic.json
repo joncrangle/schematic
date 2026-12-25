@@ -1,0 +1,445 @@
+{
+  "viewBoxWidth": 1660,
+  "viewBoxHeight": 1260,
+  "lines": [
+    {
+      "id": "11682",
+      "name": "Metro SubwayLink",
+      "color": "#008000",
+      "points": [
+        {
+          "x": 120,
+          "y": 120
+        },
+        {
+          "x": 930,
+          "y": 930
+        },
+        {
+          "x": 930,
+          "y": 1030
+        },
+        {
+          "x": 930,
+          "y": 1080
+        },
+        {
+          "x": 990,
+          "y": 1140
+        },
+        {
+          "x": 1230,
+          "y": 1140
+        },
+        {
+          "x": 1340,
+          "y": 1030
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "owings-mills",
+      "name": "Owings Mills",
+      "x": 120,
+      "y": 120,
+      "lines": ["11682"],
+      "label": {
+        "x": 147,
+        "y": 120,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "old-court",
+      "name": "Old Court",
+      "x": 210,
+      "y": 210,
+      "lines": ["11682"],
+      "label": {
+        "x": 237,
+        "y": 210,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "milford-mill",
+      "name": "Milford Mill",
+      "x": 300,
+      "y": 300,
+      "lines": ["11682"],
+      "label": {
+        "x": 327,
+        "y": 300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "reisterstown-plaza",
+      "name": "Reisterstown Plaza",
+      "x": 390,
+      "y": 390,
+      "lines": ["11682"],
+      "label": {
+        "x": 417,
+        "y": 390,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rogers-avenue",
+      "name": "Rogers Avenue",
+      "x": 480,
+      "y": 480,
+      "lines": ["11682"],
+      "label": {
+        "x": 507,
+        "y": 480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-cold-spring",
+      "name": "West Cold Spring",
+      "x": 570,
+      "y": 570,
+      "lines": ["11682"],
+      "label": {
+        "x": 597,
+        "y": 570,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mondawmin",
+      "name": "Mondawmin",
+      "x": 660,
+      "y": 660,
+      "lines": ["11682"],
+      "label": {
+        "x": 687,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "penn-north",
+      "name": "Penn North",
+      "x": 750,
+      "y": 750,
+      "lines": ["11682"],
+      "label": {
+        "x": 777,
+        "y": 750,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "upton",
+      "name": "Upton / Avenue Market",
+      "x": 840,
+      "y": 840,
+      "lines": ["11682"],
+      "label": {
+        "x": 867,
+        "y": 840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "state-center",
+      "name": "State Center",
+      "x": 930,
+      "y": 930,
+      "lines": ["11682"],
+      "label": {
+        "x": 957,
+        "y": 930,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lexington-market",
+      "name": "Lexington Market",
+      "x": 930,
+      "y": 1030,
+      "lines": ["11682"],
+      "label": {
+        "x": 903,
+        "y": 1030,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "charles-center",
+      "name": "Charles Center",
+      "x": 1080,
+      "y": 1140,
+      "lines": ["11682"],
+      "label": {
+        "x": 1080,
+        "y": 1180,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shot-tower",
+      "name": "Shot Tower",
+      "x": 1230,
+      "y": 1140,
+      "lines": ["11682"],
+      "label": {
+        "x": 1230,
+        "y": 1180,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "johns-hopkins",
+      "name": "Johns Hopkins",
+      "x": 1340,
+      "y": 1030,
+      "lines": ["11682"],
+      "label": {
+        "x": 1367,
+        "y": 1030,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "11682": [
+      "owings-mills",
+      "old-court",
+      "milford-mill",
+      "reisterstown-plaza",
+      "rogers-avenue",
+      "west-cold-spring",
+      "mondawmin",
+      "penn-north",
+      "upton",
+      "state-center",
+      "lexington-market",
+      "charles-center",
+      "shot-tower",
+      "johns-hopkins"
+    ]
+  },
+  "stationAliases": {
+    "id:7500": "owings-mills",
+    "id:10906": "old-court",
+    "id:7522": "old-court",
+    "id:11422": "milford-mill",
+    "id:7520": "milford-mill",
+    "id:4819": "reisterstown-plaza",
+    "id:7519": "reisterstown-plaza",
+    "id:10419": "rogers-avenue",
+    "id:10420": "rogers-avenue",
+    "id:5585": "west-cold-spring",
+    "id:5584": "west-cold-spring",
+    "id:7503": "mondawmin",
+    "id:7517": "mondawmin",
+    "id:7504": "penn-north",
+    "id:7516": "penn-north",
+    "id:7505": "upton",
+    "id:7515": "upton",
+    "id:7506": "state-center",
+    "id:7514": "state-center",
+    "id:7507": "lexington-market",
+    "id:7513": "lexington-market",
+    "id:7508": "charles-center",
+    "id:7512": "charles-center",
+    "id:7509": "shot-tower",
+    "id:7511": "shot-tower",
+    "id:7510": "johns-hopkins",
+    "id:s0001": "owings-mills",
+    "id:s0002": "old-court",
+    "id:s0003": "milford-mill",
+    "id:s0004": "reisterstown-plaza",
+    "id:s0005": "rogers-avenue",
+    "id:s0006": "west-cold-spring",
+    "id:s0007": "mondawmin",
+    "id:s0008": "penn-north",
+    "id:s0009": "upton",
+    "id:s0010": "state-center",
+    "id:s0011": "lexington-market",
+    "id:s0012": "charles-center",
+    "id:s0013": "shot-tower",
+    "id:s0014": "johns-hopkins"
+  },
+  "badges": [
+    {
+      "line": "11682",
+      "num": "M",
+      "x": 504,
+      "y": 546,
+      "color": "#008000",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1539,
+      "minY": 58,
+      "maxY": 1238
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -76.7799,
+    "refLonEast": -76.5942,
+    "refXWest": 120,
+    "refXEast": 1340,
+    "refLatNorth": 39.4074,
+    "refLatSouth": 39.2895,
+    "refYNorth": 120,
+    "refYSouth": 1140
+  },
+  "stationIndex": [
+    {
+      "id": "s0012",
+      "schematicId": "charles-center",
+      "name": "Charles Center",
+      "lat": 39.289452,
+      "lon": -76.616275,
+      "lines": ["11682"],
+      "platformIds": ["7508", "7512"],
+      "departureRouteIds": ["11682"]
+    },
+    {
+      "id": "s0014",
+      "schematicId": "johns-hopkins",
+      "name": "Johns Hopkins",
+      "lat": 39.2969481790348,
+      "lon": -76.5941707980649,
+      "lines": ["11682"],
+      "platformIds": ["7510"],
+      "departureRouteIds": ["11682"]
+    },
+    {
+      "id": "s0011",
+      "schematicId": "lexington-market",
+      "name": "Lexington Market",
+      "lat": 39.29173,
+      "lon": -76.620914,
+      "lines": ["11682"],
+      "platformIds": ["7507", "7513"],
+      "departureRouteIds": ["11682"]
+    },
+    {
+      "id": "s0003",
+      "schematicId": "milford-mill",
+      "name": "Milford Mill",
+      "lat": 39.3596928,
+      "lon": -76.7206052,
+      "lines": ["11682"],
+      "platformIds": ["11422", "7520"],
+      "departureRouteIds": ["11682"]
+    },
+    {
+      "id": "s0007",
+      "schematicId": "mondawmin",
+      "name": "Mondawmin",
+      "lat": 39.3179565,
+      "lon": -76.6528647,
+      "lines": ["11682"],
+      "platformIds": ["7503", "7517"],
+      "departureRouteIds": ["11682"]
+    },
+    {
+      "id": "s0002",
+      "schematicId": "old-court",
+      "name": "Old Court",
+      "lat": 39.3712687,
+      "lon": -76.7441504,
+      "lines": ["11682"],
+      "platformIds": ["10906", "7522"],
+      "departureRouteIds": ["11682"]
+    },
+    {
+      "id": "s0001",
+      "schematicId": "owings-mills",
+      "name": "Owings Mills",
+      "lat": 39.4073509,
+      "lon": -76.779895,
+      "lines": ["11682"],
+      "platformIds": ["7500"],
+      "departureRouteIds": ["11682"]
+    },
+    {
+      "id": "s0008",
+      "schematicId": "penn-north",
+      "name": "Penn North",
+      "lat": 39.3102007,
+      "lon": -76.6424841,
+      "lines": ["11682"],
+      "platformIds": ["7504", "7516"],
+      "departureRouteIds": ["11682"]
+    },
+    {
+      "id": "s0004",
+      "schematicId": "reisterstown-plaza",
+      "name": "Reisterstown Plaza",
+      "lat": 39.3519903,
+      "lon": -76.7047713,
+      "lines": ["11682"],
+      "platformIds": ["4819", "7519"],
+      "departureRouteIds": ["11682"]
+    },
+    {
+      "id": "s0005",
+      "schematicId": "rogers-avenue",
+      "name": "Rogers Avenue",
+      "lat": 39.344845,
+      "lon": -76.6919396,
+      "lines": ["11682"],
+      "platformIds": ["10419", "10420"],
+      "departureRouteIds": ["11682"]
+    },
+    {
+      "id": "s0013",
+      "schematicId": "shot-tower",
+      "name": "Shot Tower",
+      "lat": 39.289915,
+      "lon": -76.605583,
+      "lines": ["11682"],
+      "platformIds": ["7509", "7511"],
+      "departureRouteIds": ["11682"]
+    },
+    {
+      "id": "s0010",
+      "schematicId": "state-center",
+      "name": "State Center",
+      "lat": 39.301515,
+      "lon": -76.623166,
+      "lines": ["11682"],
+      "platformIds": ["7506", "7514"],
+      "departureRouteIds": ["11682"]
+    },
+    {
+      "id": "s0009",
+      "schematicId": "upton",
+      "name": "Upton / Avenue Market",
+      "lat": 39.3043190313413,
+      "lon": -76.6355717225485,
+      "lines": ["11682"],
+      "platformIds": ["7505", "7515"],
+      "departureRouteIds": ["11682"]
+    },
+    {
+      "id": "s0006",
+      "schematicId": "west-cold-spring",
+      "name": "West Cold Spring",
+      "lat": 39.3363104,
+      "lon": -76.6724589,
+      "lines": ["11682"],
+      "platformIds": ["5584", "5585"],
+      "departureRouteIds": ["11682"]
+    }
+  ]
+}

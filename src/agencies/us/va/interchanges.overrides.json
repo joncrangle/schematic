@@ -61,7 +61,8 @@
         {
           "agencyId": "ride-on",
           "stationName": "Medical Center Station",
-          "stationId": "medical-center"
+          "stationId": "medical-center",
+          "feedStopIds": ["14819", "4006", "4008", "4010", "5504", "5646"]
         },
         {
           "agencyId": "wmata-rail",
