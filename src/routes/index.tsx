@@ -203,6 +203,7 @@ function HomeContent(props: HomeProps) {
     accessibility: t("Accessibility"),
     systemwide: t("Systemwide"),
     certainTrips: t("Certain trips"),
+    certainRoutes: t("Certain routes"),
     affectedStops: t("Affected stops"),
     stopClosure: t("Stop closure"),
     serviceAlert: t("Service alert"),

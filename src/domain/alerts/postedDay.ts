@@ -9,10 +9,10 @@ import {
   WEEKDAY,
   type DatedPart,
 } from "./datedSentences";
-import type { FrenchDates } from "./frenchWording";
+import { mayCloseInFrench } from "./frenchWording";
 import { PLACEHOLDER_ALERT_TITLE } from "./placeholderTitle";
 import { DAY } from "./publishedImpactPeriod";
-import { frenchClosure, restatedInEnglish } from "./spanishWording";
+import { restatedInEnglish, spanishHalf } from "./spanishWording";
 import { datedNotices, defaultDatedNotices } from "./statedClosures";
 
 type Agency = Partial<
@@ -78,35 +78,68 @@ function withPostedDay(text: string | undefined, posted: number): string | undef
 const riderWordingOf = ({ riderWording, title, description }: GenericAlert) =>
   riderWording ?? { title, ...(description ? { description } : {}) };
 
-const isFrench = (language: string | undefined) => canonicalTag(language)?.split("-")[0] === "fr";
+const languageOf = (language: string | undefined) => canonicalTag(language)?.split("-")[0];
 
-/** A notice without the French copy beside it, and the days that copy says nothing runs. */
-function withoutFrenchCopy(
-  alert: GenericAlert,
-  names: readonly string[],
-  dates: FrenchDates,
-): { readonly read: GenericAlert; readonly days: readonly number[] } | undefined {
-  const isBeside = ({ language, text }: { language?: string; text: string }) =>
-    isFrench(language) && text !== alert.title && text !== alert.description;
-  const copies = alert.sourceTranslations?.filter(isBeside) ?? [];
-  const [title, description] = (["title", "description"] as const).map((field) =>
-    copies.filter((copy) => copy.field === field),
-  );
-  if (copies.length === 0 || title!.length > 1 || description!.length > 1) return undefined;
-  const closure = frenchClosure(
-    { title: title![0]?.text ?? PLACEHOLDER_ALERT_TITLE, description: description![0]?.text },
-    names,
-    dates,
-  );
-  return (
-    closure && {
+interface WithoutCopies {
+  /** The notice in the one language that is left. */
+  readonly read: GenericAlert;
+  /** What was taken out, each as a notice of its own. */
+  readonly copies: readonly GenericAlert[];
+}
+
+/** Takes the French and Spanish copies out of a notice, or undefined where it has neither. */
+function withoutCopies(alert: GenericAlert): WithoutCopies | undefined {
+  const copies: GenericAlert[] = [];
+  const alone = (title: string | undefined, description: string | undefined): GenericAlert => ({
+    ...alert,
+    title: title ?? PLACEHOLDER_ALERT_TITLE,
+    description,
+    riderWording: undefined,
+    sourceTranslations: undefined,
+  });
+  const isBeside = ({ text }: { text: string }) =>
+    text !== alert.title && text !== alert.description;
+  let translations = alert.sourceTranslations ?? [];
+  for (const language of ["fr", "es"]) {
+    const isCopy = (copy: (typeof translations)[number]) =>
+      languageOf(copy.language) === language && isBeside(copy);
+    const own = translations.filter(isCopy);
+    if (own.length === 0) continue;
+    const [title, description] = (["title", "description"] as const).map((field) =>
+      own.filter((copy) => copy.field === field),
+    );
+    // A spoken version beside the written one may say more than it.
+    if (title!.length > 1 || description!.length > 1) return undefined;
+    const copy = alone(title![0]?.text, description![0]?.text);
+    if (language === "fr" && !mayCloseInFrench(`${copy.title}\n${copy.description ?? ""}`))
+      return undefined;
+    copies.push(copy);
+    translations = translations.filter((copy) => !isCopy(copy));
+  }
+  // One field may hold both languages, one after the other.
+  const [title, description] = [alert.title, alert.description ?? ""].map(spanishHalf);
+  if (title || description) {
+    copies.push(alone(title?.spanish, description?.spanish));
+    const halves = new Map([
+      [alert.title, title?.rest],
+      [alert.description, description?.rest],
+    ]);
+    return {
       read: {
         ...alert,
-        sourceTranslations: alert.sourceTranslations!.filter((copy) => !isBeside(copy)),
+        title: title?.rest ?? alert.title,
+        description: description?.rest ?? alert.description,
+        sourceTranslations: translations.map((copy) => ({
+          ...copy,
+          text: halves.get(copy.text) ?? copy.text,
+        })),
       },
-      days: closure.days,
-    }
-  );
+      copies,
+    };
+  }
+  return copies.length > 0
+    ? { read: { ...alert, sourceTranslations: translations }, copies }
+    : undefined;
 }
 
 /**
@@ -143,33 +176,38 @@ export function readableNotice(
         : [],
     );
   };
-  const near = localDate(readAt, timezone);
-  const copy = withoutFrenchCopy(notice, names, { near, posted });
-  const base = copy?.read ?? notice;
+  const split = withoutCopies(notice);
+  const base = split?.read ?? notice;
   const dated =
     posted === undefined
       ? undefined
       : {
           ...base,
-          title: withPostedDay(notice.title, posted)!,
-          description: withPostedDay(notice.description, posted),
+          title: withPostedDay(base.title, posted)!,
+          description: withPostedDay(base.description, posted),
           sourceTranslations: base.sourceTranslations?.map((translation) =>
-            translation.text === notice.title || translation.text === notice.description
+            translation.text === base.title || translation.text === base.description
               ? { ...translation, text: withPostedDay(translation.text, posted)! }
               : translation,
           ),
         };
   const isDated =
-    dated !== undefined &&
-    (dated.title !== notice.title || dated.description !== notice.description);
-  const candidate = isDated ? dated : copy?.read;
+    dated !== undefined && (dated.title !== base.title || dated.description !== base.description);
+  const candidate = isDated ? dated : split?.read;
   if (!candidate) return { read: notice, isRestated: english !== undefined };
   const days = closedDays(candidate);
+  // A copy is left out only where it closes the same days as the text that is read.
   const isRead =
+    days.length > 0 &&
     (!isDated || days.includes(posted!)) &&
-    (!copy || (days.length === copy.days.length && days.every((day) => copy.days.includes(day))));
+    (split?.copies ?? []).every((copy) => {
+      const own = closedDays(readableNotice(copy, agency, isDeclared).read);
+      return own.length === days.length && days.every((day) => own.includes(day));
+    });
   if (!isRead) return { read: notice, isRestated: english !== undefined };
-  return isDated
+  const isReworded =
+    candidate.title !== notice.title || candidate.description !== notice.description;
+  return isReworded
     ? { read: { ...candidate, riderWording: riderWordingOf(notice) }, isRestated: true }
     : { read: candidate, isRestated: english !== undefined };
 }

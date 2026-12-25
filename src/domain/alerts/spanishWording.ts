@@ -296,6 +296,32 @@ function inEnglish(
   );
 }
 
+/** Common words that show a sentence after a Spanish one goes on in Spanish. */
+const SPANISH_FILLER =
+  /(?<![\p{L}\d])(?:el|la|los|las|de|del|feliz|felices|gracias|y)(?![\p{L}\d])/iu;
+
+/**
+ * Splits a text that says a thing in English and then in Spanish, or the other way round.
+ * Undefined unless each language is one unbroken run, so nothing is read out of its order.
+ */
+export function spanishHalf(
+  text: string,
+): { readonly spanish: string; readonly rest: string } | undefined {
+  if (!SPANISH_WORD.test(text) || !OTHER_LANGUAGE.test(text)) return undefined;
+  const parts = text.split(/\s*[\r\n]+\s*|\s+[/|]\s+|(?<=[.!?])\s+/u).filter(Boolean);
+  const marks: boolean[] = [];
+  for (const part of parts)
+    marks.push(
+      !OTHER_LANGUAGE.test(part) &&
+        (SPANISH_WORD.test(part) || (marks.at(-1) === true && SPANISH_FILLER.test(part))),
+    );
+  const changes = marks.filter((mark, index) => index > 0 && mark !== marks[index - 1]).length;
+  if (changes !== 1) return undefined;
+  const joined = (isSpanishPart: boolean) =>
+    parts.filter((_, index) => marks[index] === isSpanishPart).join("\n");
+  return { spanish: joined(true), rest: joined(false) };
+}
+
 interface FrenchClosure {
   readonly title: string;
   readonly description: string | undefined;
@@ -303,7 +329,7 @@ interface FrenchClosure {
 }
 
 /** A French notice that says plainly which days nothing runs, or undefined for any other. */
-export function frenchClosure(
+function frenchClosure(
   { title, description }: Pick<GenericAlert, "title" | "description">,
   names: readonly string[],
   dates: FrenchDates,

@@ -304,6 +304,25 @@ describe("a notice left up after its day by a feed that states no start", () => 
   });
 });
 
+describe("a closure whose resumption names the usual schedule", () => {
+  const states = (schedule: string) =>
+    ["2026-12-23T17:00:00Z", "2026-12-25T17:00:00Z", "2026-12-26T17:00:00Z"].map((time) => {
+      const description = `There will be no service on Friday, December 25th, 2026 for Christmas Day. Service will resume on Saturday, December 26th, 2026 on a ${schedule} schedule.`;
+      const { alerts } = snapshotAt(at(time), [{ ...notice, title: "Christmas Day", description }]);
+      return alerts
+        .filter(({ lifecycle }) => lifecycle !== "expired")
+        .map(({ lifecycle, severity }) => `${lifecycle} ${severity}`);
+    });
+
+  it.each(["normal Saturday", "regular", "weekend"])("closes only that day: %s", (schedule) => {
+    expect(states(schedule)).toEqual([["upcoming normal"], ["active severe"], []]);
+  });
+
+  it("does not take a reduced schedule for the usual one", () => {
+    expect(states("reduced")[2]).not.toEqual([]);
+  });
+});
+
 describe("a holiday notice posted days ahead", () => {
   const twoDays =
     "There will be no bus service on Christmas Day (Friday, December 25th) and New Years Day ( Friday, January 1st).";

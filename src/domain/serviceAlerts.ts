@@ -93,6 +93,7 @@ export interface ServiceAlertPresentation {
   readonly accessibility?: string;
   readonly systemwide?: string;
   readonly certainTrips?: string;
+  readonly certainRoutes?: string;
   readonly affectedStops?: string;
   readonly stopClosure?: string;
   readonly serviceAlert?: string;
@@ -126,6 +127,11 @@ function lineIdForAlert(alert: AgencyAlert): string | undefined {
 /** Trips on no known route. One still severe also states a wider loss, so it stays systemwide. */
 function isUnplacedTripNotice(alert: AgencyAlert): boolean {
   return alert.scope === "trip" && !lineIdForAlert(alert) && alert.severity !== "severe";
+}
+
+/** Some route has no service, but the notice's words match none the agency lists. */
+function isUnplacedRouteNotice(alert: AgencyAlert): boolean {
+  return alert.scope === "route" && !lineIdForAlert(alert);
 }
 
 function cleanAlertTitle(title: string | undefined): string {
@@ -184,6 +190,7 @@ function upcomingSegment(alert: AgencyAlert, presentation: ServiceAlertPresentat
     return presentation.affectedStops ?? "Affected stops";
   }
   if (isUnplacedTripNotice(alert)) return presentation.certainTrips ?? "Certain trips";
+  if (isUnplacedRouteNotice(alert)) return presentation.certainRoutes ?? "Certain routes";
   // A route or line notice is not network-wide, so its chip stands alone.
   const attributed =
     alert.affectedLineIds?.length || alert.affectedRouteIds?.length || alert.targets?.length;
@@ -262,7 +269,9 @@ export function toServiceAlerts(
           ? "station"
           : isUnplacedTripNotice(alert)
             ? "trip"
-            : "systemwide",
+            : isUnplacedRouteNotice(alert)
+              ? "line"
+              : "systemwide",
       badges: alertBadges(
         alert,
         schematic,
@@ -272,7 +281,9 @@ export function toServiceAlerts(
             ? (presentation.affectedStops ?? "Affected stops")
             : isUnplacedTripNotice(alert)
               ? (presentation.certainTrips ?? "Certain trips")
-              : (presentation.systemwide ?? "Systemwide"),
+              : isUnplacedRouteNotice(alert)
+                ? (presentation.certainRoutes ?? "Certain routes")
+                : (presentation.systemwide ?? "Systemwide"),
         presentation,
       ),
       title,

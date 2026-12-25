@@ -52,7 +52,14 @@ async function alertsOn(
 ) {
   const now = Date.parse(`${day}T17:00:00Z`);
   const { source, body } = post(notice, now);
-  const manifest = { name: "Elm Transit", timezone: timeZone, modes };
+  const manifest = {
+    name: "Elm Transit",
+    timezone: timeZone,
+    modes,
+    ...(modes.includes("subway") && {
+      routeInterpretation: { routeTypeRules: [{ routeType: "subway" as const, routeIds: ["1", "2"] }] },
+    }),
+  };
   const { alerts } = await Effect.runPromise(
     fetchAgencyAlerts({
       agencyId: "fictional",
@@ -61,6 +68,8 @@ async function alertsOn(
       now: () => now,
       timeZone,
       manifest,
+      getRouteNames: () =>
+        Effect.succeed(new Map(["1", "2", "10", "24"].map((id) => [id, `Route ${id}`]))),
     }),
   );
   return alerts.filter(({ lifecycle }) => lifecycle === "active");
@@ -126,15 +135,98 @@ describe("a French notice of days without service", () => {
     expect(await severeDays(HOLIDAYS, french(text, title), gtfs(POSTED))).toEqual([]);
   });
 
-  it("reads as the English does where other modes run", async () => {
+  it.each([
+    [french("Pas de service d'autobus le 25 décembre."), "12-25", ["10", "24"]],
+    [french("Tous les circuits d'autobus seront fermés le 25 décembre."), "12-25", ["10", "24"]],
+    [french("Pas de service d'autobus aujourd'hui."), "12-22", ["10", "24"]],
+    [french("Pas de service de métro le 25 décembre."), "12-25", ["1", "2"]],
+    [french("Aucun service de métro aujourd'hui."), "12-22", ["1", "2"]],
+    [
+      { title: { en: "Holiday" }, text: { en: "No bus service on December 25." } },
+      "12-25",
+      ["10", "24"],
+    ],
+  ])("stops only the mode it names: %j", async (notice, closed, routes) => {
     const readings = await Promise.all(
-      [
-        french("Pas de service d'autobus le 25 décembre."),
-        { title: { en: "Holiday" }, text: { en: "No bus service on December 25." } },
-        french("Pas de service de métro le 25 décembre."),
-      ].map((notice) => severeDays(HOLIDAYS, notice, gtfs(POSTED), ["bus", "subway"])),
+      HOLIDAYS.map(async (day) => {
+        const alerts = await alertsOn(day, notice, gtfs(POSTED), ["bus", "subway"]);
+        return alerts.flatMap(({ severity, scope, affectedRouteIds }) =>
+          severity === "severe" ? [[day.slice(5), scope, affectedRouteIds]] : [],
+        );
+      }),
     );
-    expect(readings).toEqual([["12-25"], ["12-25"], []]);
+    expect(readings.flat()).toEqual([[closed, "route", routes]]);
+  });
+});
+
+describe("a notice in English and Spanish", () => {
+  const DATED = "No service on December 25, 2026.";
+  it.each<[string, Notice, readonly string[]]>([
+    [
+      "each in its own field",
+      {
+        title: { en: "Holiday", es: "Aviso" },
+        text: { en: DATED, es: "No habrá servicio el 25 de diciembre de 2026." },
+      },
+      ["12-25"],
+    ],
+    [
+      "one title for both",
+      {
+        title: { en: "Holiday" },
+        text: {
+          en: "No service on December 25 and January 1.",
+          es: "No habrá servicio el 25 de diciembre y el 1 de enero.",
+        },
+      },
+      ["12-25", "01-01"],
+    ],
+    [
+      "beside French as well",
+      {
+        title: { en: "Holiday", fr: "Avis", es: "Aviso" },
+        text: {
+          en: DATED,
+          fr: "Aucun service le 25 décembre 2026.",
+          es: "No habrá servicio el 25 de diciembre de 2026.",
+        },
+      },
+      ["12-25"],
+    ],
+    [
+      "one after the other",
+      {
+        title: { en: "No Service / Sin servicio" },
+        text: { en: "No service on Christmas Day. No habrá servicio el día de Navidad." },
+      },
+      ["12-25"],
+    ],
+    [
+      "today",
+      {
+        title: { en: "Holiday", es: "Aviso" },
+        text: { en: "No service today.", es: "No habrá servicio hoy." },
+      },
+      ["12-22"],
+    ],
+  ])("is severe on its days alone: %s", async (_, notice, expected) => {
+    expect(await severeDays(HOLIDAYS, notice, gtfs(POSTED))).toEqual(expected);
+  });
+
+  it("shows riders both languages as they were published", async () => {
+    const text = "No service on Christmas Day. No habrá servicio el día de Navidad.";
+    const notice = { title: { en: "Holiday" }, text: { en: text } };
+    const alerts = await alertsOn("2026-12-25", notice, gtfs(POSTED));
+    expect(new Set(alerts.map(({ description }) => description))).toEqual(new Set([text]));
+  });
+
+  // Which copy is right can't be told, so the notice stays severe as its words read.
+  it.each([
+    "No habrá servicio el 24 de diciembre de 2026.",
+    "No habrá servicio el 25 de diciembre de 2026. No hay servicio hasta nuevo aviso.",
+  ])("doubts copies that differ: %s", async (es) => {
+    const notice = { title: { en: "Holiday", es: "Aviso" }, text: { en: DATED, es } };
+    expect(await severeDays(HOLIDAYS, notice, gtfs(POSTED))).toHaveLength(HOLIDAYS.length);
   });
 });
 

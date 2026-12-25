@@ -31,8 +31,7 @@ import {
 import { omitRepublishedNotices } from "./republishedNotices";
 import { withSharedReading } from "~/domain/alerts/riderWording";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
-import { withStatedStarts } from "~/domain/alerts/postedDay";
-import { restatedInEnglish } from "~/domain/alerts/spanishWording";
+import { readableNotice, withStatedStarts } from "~/domain/alerts/postedDay";
 import { runModes, stoppedModes } from "~/domain/alerts/wholeServiceStop";
 import { isAlertSourceActive } from "./alertSourceActivity";
 import { selectAlertSourcesForLocale } from "./alertSourceSelection";
@@ -446,14 +445,12 @@ export function fetchAgencyAlerts(
         .getSourceAgencyScope()
         .pipe(Effect.catch(() => Effect.succeed(undefined)));
     }
-    const names = [options.manifest?.name, options.manifest?.shortName].filter(
-      (own) => own !== undefined,
-    );
+    const isDeclared = options.manifest?.alertInterpretation?.datedSentencesTimezone !== undefined;
     const stopsBuses =
       runModes(options.manifest?.modes).length > 1 &&
       combined.alerts.some((alert) =>
         stoppedModes(
-          restatedInEnglish(alert, names) ?? alert,
+          readableNotice(alert, options.manifest, isDeclared).read,
           options.timeZone,
           options.manifest,
           now,
