@@ -10,6 +10,8 @@ export interface FeedIdentity {
   readonly stopIdRewrite?: StopIdRewrite;
   /** Applies only to the ids live trips look up; the timetable keeps every variant. */
   readonly stripTripIdSuffixPattern?: string;
+  /** Applies to every file, so a publisher that versions its routes keeps one id per line. */
+  readonly stripRouteIdSuffixPattern?: string;
 }
 
 export function namespaceFeedId(value: string, namespace?: string): string {
@@ -17,10 +19,10 @@ export function namespaceFeedId(value: string, namespace?: string): string {
   return id && namespace ? `${namespace}:${id}` : id;
 }
 
-/** Drops the part of a trip id that names one export's variant of the same trip. */
-export function tripIdSuffixStripper(pattern: string): (tripId: string) => string {
+/** Drops the part of an id that names one export's version of the same trip or route. */
+export function idSuffixStripper(pattern: string): (id: string) => string {
   const suffix = new RegExp(pattern, "u");
-  return (tripId) => tripId.replace(suffix, "") || tripId;
+  return (id) => id.replace(suffix, "") || id;
 }
 
 /** Foreign keys and primary keys share one transformation; public stop codes never change. */
@@ -36,13 +38,18 @@ export function createStaticFeedIdentity(identity?: FeedIdentity) {
     "shape_id",
     "service_id",
   ]);
+  const withoutVersion = identity?.stripRouteIdSuffixPattern
+    ? idSuffixStripper(identity.stripRouteIdSuffixPattern)
+    : undefined;
   const rewrite = identity?.stopIdRewrite;
   const rewritePattern = rewrite ? new RegExp(rewrite.pattern, "u") : undefined;
   return (field: string, value: string): string => {
     if (!value || !fields.has(field)) return value;
     const stripped = field === "service_id" ? value : pattern ? value.replace(pattern, "") : value;
     if (!stripped) throw new Error(`Empty transformed GTFS ${field}`);
-    const namespaced = namespaceFeedId(stripped, identity?.idNamespace);
+    const unversioned =
+      withoutVersion && field === "route_id" ? withoutVersion(stripped.trim()) : stripped;
+    const namespaced = namespaceFeedId(unversioned, identity?.idNamespace);
     if (!rewrite || !rewritePattern || (field !== "stop_id" && field !== "parent_station"))
       return namespaced;
     const rewritten = namespaced.replace(rewritePattern, rewrite.replacement);
