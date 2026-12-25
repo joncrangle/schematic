@@ -1,0 +1,202 @@
+{
+  "id": "atomic-city-transit",
+  "name": "Atomic City Transit",
+  "shortName": "ACT",
+  "serviceArea": "Los Alamos and White Rock, New Mexico",
+  "brandColor": "#1C7169",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nm"
+  },
+  "bounds": [
+    {
+      "minLat": 35.8705,
+      "maxLat": 35.8905,
+      "minLon": -106.333,
+      "maxLon": -106.3
+    },
+    {
+      "minLat": 35.8705,
+      "maxLat": 35.8905,
+      "minLon": -106.3,
+      "maxLon": -106.267
+    },
+    {
+      "minLat": 35.8905,
+      "maxLat": 35.907,
+      "minLon": -106.333,
+      "maxLon": -106.267
+    },
+    {
+      "minLat": 35.815,
+      "maxLat": 35.83,
+      "minLon": -106.222,
+      "maxLon": -106.189
+    },
+    {
+      "minLat": 35.87,
+      "maxLat": 35.8905,
+      "minLon": -106.267,
+      "maxLon": -106.255
+    },
+    {
+      "minLat": 35.777,
+      "maxLat": 35.797,
+      "minLon": -106.283,
+      "maxLon": -106.268
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Los Alamos Transit Center",
+      "lat": 35.87696,
+      "lon": -106.319916
+    },
+    {
+      "name": "White Rock Library",
+      "lat": 35.825633,
+      "lon": -106.211671
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Los Alamos County Atomic City Transit, via Avail Technologies",
+    "url": "https://www.losalamosnm.gov/Services/Atomic-City-Transit",
+    "license": "Published by Atomic City Transit through Avail InfoPoint without a key or terms gate. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["1", "29", "4", "5", "6", "7"],
+  "routeShortNames": {
+    "29": "2T"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Atomic City Transit GTFS",
+        "url": "https://atomiccitybustracker.availtec.com/InfoPoint/GTFS-Zip.ashx",
+        "cacheFileName": "atomic-city-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1C7169",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://atomiccitybustracker.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://atomiccitybustracker.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://atomiccitybustracker.availtec.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["29", "1", "4", "5", "6", "7"],
+    "routeNames": {
+      "29": ["2T", "White Rock Truck Route"]
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:is|are|was|were|be|been|service|routes?|buses|temporarily|currently) suspended\\b",
+            "\\b(?:will suspend|is suspending|has suspended|service suspension)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are |has been |have been )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating|operational|in service)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": ["\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
