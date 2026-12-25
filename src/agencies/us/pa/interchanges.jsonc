@@ -506,6 +506,29 @@
     ]
   },
   {
+    "id": "lower-anthracite-transit-schuylkill-transportation-system-mountcarmelhighrise",
+    "endpoints": [
+      {
+        "agencyId": "lower-anthracite-transit",
+        "stationName": "Mount Carmel High Rise",
+        "stationId": "mount-carmel"
+      },
+      {
+        "agencyId": "schuylkill-transportation-system",
+        "stationName": "Walnut @ 21st",
+        "feedStopIds": [
+          "5225",
+          "5226",
+          "52261",
+          "5227",
+          "5228",
+          "5229",
+          "5230"
+        ]
+      }
+    ]
+  },
+  {
     "id": "mmvta-pittsburgh-regional-transit-beagle-21caca3b2a1b",
     "endpoints": [
       {

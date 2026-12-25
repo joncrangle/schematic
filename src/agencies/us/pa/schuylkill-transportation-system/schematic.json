@@ -1,0 +1,590 @@
+{
+  "viewBoxWidth": 1362,
+  "viewBoxHeight": 854,
+  "lines": [
+    {
+      "id": "10",
+      "name": "10 Shenandoah",
+      "color": "#FF007F",
+      "points": [
+        {
+          "x": 510,
+          "y": 90
+        },
+        {
+          "x": 390,
+          "y": 210
+        },
+        {
+          "x": 390,
+          "y": 250
+        },
+        {
+          "x": 510,
+          "y": 370
+        },
+        {
+          "x": 510,
+          "y": 490
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "20 Minersville",
+      "color": "#00B8CC",
+      "points": [
+        {
+          "x": 510,
+          "y": 490
+        },
+        {
+          "x": 230,
+          "y": 490
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "30 Schuylkill Haven",
+      "color": "#00AAFF",
+      "points": [
+        {
+          "x": 510,
+          "y": 490
+        },
+        {
+          "x": 510,
+          "y": 650
+        },
+        {
+          "x": 390,
+          "y": 770
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "name": "45 McAdoo",
+      "color": "#E00000",
+      "points": [
+        {
+          "x": 510,
+          "y": 490
+        },
+        {
+          "x": 630,
+          "y": 490
+        },
+        {
+          "x": 790,
+          "y": 490
+        },
+        {
+          "x": 950,
+          "y": 330
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "name": "46 Coaldale Loop",
+      "color": "#07A82A",
+      "points": [
+        {
+          "x": 950,
+          "y": 330
+        },
+        {
+          "x": 1070,
+          "y": 210
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "name": "51 Mahanoy City",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 510,
+          "y": 90
+        },
+        {
+          "x": 750,
+          "y": 90
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "name": "52 Ashland",
+      "color": "#A05000",
+      "points": [
+        {
+          "x": 510,
+          "y": 90
+        },
+        {
+          "x": 470,
+          "y": 130
+        },
+        {
+          "x": 470,
+          "y": 170
+        },
+        {
+          "x": 390,
+          "y": 250
+        },
+        {
+          "x": 150,
+          "y": 250
+        }
+      ]
+    },
+    {
+      "id": "80",
+      "name": "80 Southern Loop",
+      "color": "#0A9933",
+      "points": [
+        {
+          "x": 510,
+          "y": 490
+        },
+        {
+          "x": 550,
+          "y": 530
+        },
+        {
+          "x": 550,
+          "y": 610
+        },
+        {
+          "x": 510,
+          "y": 650
+        },
+        {
+          "x": 670,
+          "y": 650
+        },
+        {
+          "x": 750,
+          "y": 650
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "union-station",
+      "name": "Pottsville Union Station",
+      "x": 510,
+      "y": 490,
+      "lines": ["10", "20", "30", "45", "80"],
+      "label": {
+        "x": 552,
+        "y": 446,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shenandoah",
+      "name": "Shenandoah",
+      "x": 510,
+      "y": 90,
+      "lines": ["10", "51", "52"],
+      "label": {
+        "x": 476,
+        "y": 95,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "frackville",
+      "name": "Frackville Lehigh Ave",
+      "x": 390,
+      "y": 250,
+      "lines": ["10", "52"],
+      "label": {
+        "x": 420,
+        "y": 255,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-clair-walmart",
+      "name": "Walmart St. Clair",
+      "x": 510,
+      "y": 370,
+      "lines": ["10"],
+      "label": {
+        "x": 536,
+        "y": 375,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "minersville",
+      "name": "Minersville",
+      "x": 230,
+      "y": 490,
+      "lines": ["20"],
+      "label": {
+        "x": 204,
+        "y": 495,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "schuylkill-haven",
+      "name": "Schuylkill Haven",
+      "x": 510,
+      "y": 650,
+      "lines": ["30", "80"],
+      "label": {
+        "x": 480,
+        "y": 655,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cressona-mall",
+      "name": "Cressona Mall",
+      "x": 390,
+      "y": 770,
+      "lines": ["30"],
+      "label": {
+        "x": 416,
+        "y": 775,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "port-carbon",
+      "name": "Port Carbon",
+      "x": 630,
+      "y": 490,
+      "lines": ["45"],
+      "label": {
+        "x": 630,
+        "y": 532,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tamaqua-plaza",
+      "name": "Tamaqua Plaza",
+      "x": 950,
+      "y": 330,
+      "lines": ["45", "46"],
+      "label": {
+        "x": 980,
+        "y": 335,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "miners-campus",
+      "name": "St. Luke's Miners Campus",
+      "x": 1070,
+      "y": 210,
+      "lines": ["46"],
+      "label": {
+        "x": 1096,
+        "y": 215,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mahanoy-city",
+      "name": "Mahanoy City",
+      "x": 750,
+      "y": 90,
+      "lines": ["51"],
+      "label": {
+        "x": 776,
+        "y": 95,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ashland",
+      "name": "Ashland",
+      "x": 150,
+      "y": 250,
+      "lines": ["52"],
+      "label": {
+        "x": 124,
+        "y": 255,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "geisinger-orwigsburg",
+      "name": "Geisinger Orwigsburg",
+      "x": 750,
+      "y": 650,
+      "lines": ["80"],
+      "label": {
+        "x": 776,
+        "y": 655,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "10": ["shenandoah", "frackville", "st-clair-walmart", "union-station"],
+    "20": ["union-station", "minersville"],
+    "30": ["union-station", "schuylkill-haven", "cressona-mall"],
+    "45": ["union-station", "port-carbon", "tamaqua-plaza"],
+    "46": ["tamaqua-plaza", "miners-campus"],
+    "51": ["shenandoah", "mahanoy-city"],
+    "52": ["shenandoah", "frackville", "ashland"],
+    "80": ["union-station", "schuylkill-haven", "geisinger-orwigsburg"]
+  },
+  "stationAliases": {
+    "id:1": "union-station",
+    "id:101": "shenandoah",
+    "id:105": "frackville",
+    "id:1047": "frackville",
+    "id:1015": "st-clair-walmart",
+    "id:2025": "minersville",
+    "id:3050": "schuylkill-haven",
+    "id:8031": "schuylkill-haven",
+    "id:3045": "cressona-mall",
+    "id:408": "port-carbon",
+    "id:4526": "tamaqua-plaza",
+    "id:4640": "miners-campus",
+    "id:5114": "mahanoy-city",
+    "id:5239": "ashland",
+    "id:8042": "geisinger-orwigsburg"
+  },
+  "badges": [
+    {
+      "line": "10",
+      "num": "10",
+      "x": 427,
+      "y": 127,
+      "color": "#FF007F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 370,
+      "y": 458,
+      "color": "#00B8CC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 478,
+      "y": 570,
+      "color": "#00AAFF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "45",
+      "num": "45",
+      "x": 710,
+      "y": 522,
+      "color": "#E00000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "46",
+      "num": "46",
+      "x": 1033,
+      "y": 293,
+      "color": "#07A82A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "51",
+      "num": "51",
+      "x": 630,
+      "y": 122,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "52",
+      "num": "52",
+      "x": 513,
+      "y": 133,
+      "color": "#A05000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "80",
+      "num": "80",
+      "x": 582,
+      "y": 570,
+      "color": "#0A9933",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 36,
+      "maxX": 1322,
+      "minY": 38,
+      "maxY": 814
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -76.32614,
+    "refLonEast": -75.91437,
+    "refXWest": 186,
+    "refXEast": 1101,
+    "refLatNorth": 40.82163,
+    "refLatSouth": 40.63468,
+    "refYNorth": 143,
+    "refYSouth": 674
+  },
+  "stationIndex": [
+    {
+      "id": "5239",
+      "schematicId": "ashland",
+      "name": "Ashland",
+      "lat": 40.770726,
+      "lon": -76.326136,
+      "lines": ["52"],
+      "platformIds": ["5239"],
+      "departureRouteIds": ["52"]
+    },
+    {
+      "id": "cressona-mall",
+      "schematicId": "cressona-mall",
+      "name": "Cressona Mall",
+      "lat": 40.640449,
+      "lon": -76.184988,
+      "lines": ["30"],
+      "platformIds": ["3045", "305"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "frackville",
+      "schematicId": "frackville",
+      "name": "Frackville Lehigh Ave",
+      "lat": 40.786581,
+      "lon": -76.231631,
+      "lines": ["10", "52"],
+      "platformIds": ["1047", "105"],
+      "departureRouteIds": ["10", "51", "52"]
+    },
+    {
+      "id": "8042",
+      "schematicId": "geisinger-orwigsburg",
+      "name": "Geisinger Orwigsburg",
+      "lat": 40.641403,
+      "lon": -76.09155,
+      "lines": ["80"],
+      "platformIds": ["8042"],
+      "departureRouteIds": ["80"]
+    },
+    {
+      "id": "5114",
+      "schematicId": "mahanoy-city",
+      "name": "Mahanoy City",
+      "lat": 40.81533,
+      "lon": -76.12746,
+      "lines": ["51"],
+      "platformIds": ["5114"],
+      "departureRouteIds": ["51"]
+    },
+    {
+      "id": "2025",
+      "schematicId": "minersville",
+      "name": "Minersville",
+      "lat": 40.690719,
+      "lon": -76.259339,
+      "lines": ["20"],
+      "platformIds": ["2025"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "408",
+      "schematicId": "port-carbon",
+      "name": "Port Carbon",
+      "lat": 40.694743,
+      "lon": -76.173618,
+      "lines": ["45"],
+      "platformIds": ["408"],
+      "departureRouteIds": ["40", "45"]
+    },
+    {
+      "id": "1",
+      "schematicId": "union-station",
+      "name": "Pottsville Union Station",
+      "lat": 40.682956,
+      "lon": -76.192957,
+      "lines": ["10", "20", "30", "45", "80"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["10", "100", "20", "30", "40", "45", "51", "80"]
+    },
+    {
+      "id": "schuylkill-haven",
+      "schematicId": "schuylkill-haven",
+      "name": "Schuylkill Haven",
+      "lat": 40.634676,
+      "lon": -76.174192,
+      "lines": ["30", "80"],
+      "platformIds": ["3050", "8031"],
+      "departureRouteIds": ["30", "80"]
+    },
+    {
+      "id": "101",
+      "schematicId": "shenandoah",
+      "name": "Shenandoah",
+      "lat": 40.82033,
+      "lon": -76.20176,
+      "lines": ["10", "51", "52"],
+      "platformIds": ["101"],
+      "departureRouteIds": ["10", "51", "52"]
+    },
+    {
+      "id": "4640",
+      "schematicId": "miners-campus",
+      "name": "St. Luke's Miners Campus",
+      "lat": 40.821628,
+      "lon": -75.91437,
+      "lines": ["46"],
+      "platformIds": ["4640"],
+      "departureRouteIds": ["46"]
+    },
+    {
+      "id": "4526",
+      "schematicId": "tamaqua-plaza",
+      "name": "Tamaqua Plaza",
+      "lat": 40.802569,
+      "lon": -75.95245,
+      "lines": ["45", "46"],
+      "platformIds": ["4526"],
+      "departureRouteIds": ["45", "46"]
+    },
+    {
+      "id": "1015",
+      "schematicId": "st-clair-walmart",
+      "name": "Walmart St. Clair",
+      "lat": 40.728275,
+      "lon": -76.189673,
+      "lines": ["10"],
+      "platformIds": ["1015"],
+      "departureRouteIds": ["10", "52"]
+    }
+  ]
+}
