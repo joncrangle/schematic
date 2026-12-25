@@ -975,7 +975,7 @@ describe("pushes for a split notice", () => {
   });
 });
 
-describe("a suspension on a stated day, under a manifest rule for the word", () => {
+describe("a loss on a stated day, under a manifest rule for its words", () => {
   const ratings = (description: string) =>
     ["2026-11-20", "2026-11-26", "2026-11-27", "2027-02-20"].map((day) => {
       const now = at(`${day}T18:00:00Z`);
@@ -1002,11 +1002,12 @@ describe("a suspension on a stated day, under a manifest rule for the word", () 
           manifest: {
             name: "Fictional Transit",
             modes: ["bus"],
+            jurisdiction: { country: "us" },
             alertInterpretation: {
               ...dated,
               rules: [
                 {
-                  match: { textPatterns: ["\\bsuspend"] },
+                  match: { textPatterns: ["\\bsuspend|\\bnot be provided|\\bno service"] },
                   result: { kind: "suspension", severity: "severe" },
                 },
               ],
@@ -1019,6 +1020,8 @@ describe("a suspension on a stated day, under a manifest rule for the word", () 
   it.each([
     "Fictional Transit will suspend bus service on Thursday, November 26, 2026.",
     "Service will be suspended on Thursday, November 26, 2026.",
+    "Service will not be provided on Thursday, November 26, 2026.",
+    "No service on Thanksgiving Day.",
   ])("is severe on that day alone, however long the page keeps it: %s", (description) => {
     expect(ratings(description)).toEqual([
       ["active normal", "upcoming normal"],
@@ -1033,6 +1036,8 @@ describe("a suspension on a stated day, under a manifest rule for the word", () 
     "Fictional Transit will suspend bus service from November 26, 2026.",
     "Fictional Transit will suspend bus service on November 26, 2026 until further notice.",
     "Fictional Transit may suspend bus service on November 26, 2026.",
+    "Service will not be provided from November 26, 2026.",
+    "No service on Route 5 on Thanksgiving Day.",
     "Fictional Transit will suspend bus service on November 26, 2026. Route 5 is suspended.",
   ])("keeps the rule's rating for %s", (description) => {
     expect(ratings(description)).toEqual(Array(4).fill(["active severe"]));

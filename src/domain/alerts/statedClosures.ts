@@ -59,6 +59,8 @@ import {
   suspendedDays,
   headedSuspension,
   headlinesClosedDay,
+  namesOtherSchedule,
+  withListedHolidays,
   datedSuspension,
   withDatedWeekdays,
   withLinksApart,
@@ -664,27 +666,39 @@ function withoutStandingLists(text: string, agency: Agency, now: number): string
     .join("\n");
 }
 
-/** The sentence's days without service, where it says the agency suspends its service on them. */
-function suspensionOf(sentence: string, agency: Agency): readonly string[] | undefined {
+/** The sentence's days without service, where the agency suspends or doesn't provide it on them. */
+function suspensionOf(
+  sentence: string,
+  agency: Agency,
+  notice: string,
+): readonly string[] | undefined {
   const read = suspendedDays(sentence) ?? headedSuspension(sentence);
   if (read && isAgencyService(read.subject, agency)) return read.sentences;
   const plain = datedSuspension(sentence);
+  if (plain?.isUnprovided && sentencesOf(notice).some(namesOtherSchedule)) return undefined;
   return plain && (!plain.subject || isAgencyService(plain.subject, agency))
     ? plain.sentences
     : undefined;
 }
 
-const statesSuspendedDay = (text: string, agency: Agency): boolean =>
-  /\bsuspend/iu.test(text) &&
-  sentencesOf(text).some((sentence) => suspensionOf(sentence, agency) !== undefined);
+const mayLoseDay = (text: string): boolean =>
+  /\b(?:suspend|(?:provided|offered|available|operated) (?:on )?\p{L}|(?:provided|offered|available|operated)[.!]?$)/imu.test(
+    text,
+  );
 
-/** States each day on which the agency suspends its service as one with no service. */
+const losesStatedDay = (text: string, agency: Agency): boolean =>
+  mayLoseDay(text) &&
+  sentencesOf(text).some((sentence) => suspensionOf(sentence, agency, text) !== undefined);
+
+/** States each day on which the agency suspends or doesn't provide its service as one without. */
 function withoutSuspendedDays(text: string, agency: Agency): string {
   return text
     .split(/\r?\n/u)
     .flatMap((line) => {
-      if (!/\bsuspend/iu.test(line)) return [line];
-      return sentencesOf(line).flatMap((sentence) => suspensionOf(sentence, agency) ?? [sentence]);
+      if (!mayLoseDay(line)) return [line];
+      return sentencesOf(line).flatMap(
+        (sentence) => suspensionOf(sentence, agency, text) ?? [sentence],
+      );
     })
     .join("\n");
 }
@@ -1382,6 +1396,9 @@ function sentenceClosures(
       agency,
     ),
   );
+  const withDays = (words: string) =>
+    withListedHolidays(words, publication, agency.jurisdiction?.country);
+  const datedTitle = withDays(title);
   const calendar =
     closingCalendar(title, text) ??
     holidayClosures(title, text, agency, now) ??
@@ -1431,31 +1448,35 @@ function sentenceClosures(
                 withPlainDays(
                   withoutJoinedDays(
                     withServiceNames(
-                      withoutStandingLists(
-                        withoutSuspendedDays(
-                          withoutWasteLines(
-                            withoutBareDates(
-                              withLinksApart(
-                                withoutRouteCaption(
-                                  withoutGreeting(
-                                    calendar ??
-                                      withDatedWeekdays(
-                                        withObservedDays(withoutSpanishCopy(withoutEmoji(carried))),
-                                        now,
-                                        agency.jurisdiction?.country,
-                                      ),
+                      withDays(
+                        withoutStandingLists(
+                          withoutSuspendedDays(
+                            withoutWasteLines(
+                              withoutBareDates(
+                                withLinksApart(
+                                  withoutRouteCaption(
+                                    withoutGreeting(
+                                      calendar ??
+                                        withDatedWeekdays(
+                                          withObservedDays(
+                                            withoutSpanishCopy(withoutEmoji(carried)),
+                                          ),
+                                          now,
+                                          agency.jurisdiction?.country,
+                                        ),
+                                      agency,
+                                    ),
                                     agency,
                                   ),
-                                  agency,
                                 ),
+                                agency,
                               ),
-                              agency,
                             ),
+                            agency,
                           ),
                           agency,
+                          now,
                         ),
-                        agency,
-                        now,
                       ).replace(compiled!.clockStop, "m"),
                       agency,
                     ),
@@ -1496,7 +1517,7 @@ function sentenceClosures(
   };
   const sentencesRead = () => sentencesOf(listed).flatMap(withNamedDays);
   let sentences = sentencesRead();
-  mayCloseMore = [title, ...sentences].some(
+  mayCloseMore = [datedTitle, ...sentences].some(
     (sentence) =>
       mayStopService(sentence) &&
       !withNamedDays(sentence).some((one) => {
@@ -1535,7 +1556,7 @@ function sentenceClosures(
     ) ||
     (isUndeclared && restatesClosure(title, bodyDays, agency))
       ? []
-      : sentencesOf(withPlainDays(title, ""))
+      : sentencesOf(withPlainDays(datedTitle, ""))
           .flatMap(withNamedDays)
           .map((sentence) => reread(readOne(sentence)));
   // A shared feed's other operators head their notices with names that don't read.
@@ -1786,7 +1807,7 @@ export function datedNotices(
 ): readonly DatedPart[] {
   const parts = splitDatedSentences(alert, timeZone);
   if (parts.length !== 1 || parts[0] !== alert) return parts;
-  const { added, isEveryDayRead, isOnlyLoss, isSuspension } = addedClosures(
+  const { added, isEveryDayRead, isOnlyLoss, isNamedLoss } = addedClosures(
     alert,
     timeZone,
     agency,
@@ -1797,7 +1818,7 @@ export function datedNotices(
     ...copy,
     sourceFields: { ...copy.sourceFields, closedDaysRead: true },
     ...(isOnlyLoss && { onlyClosedDays: true as const }),
-    ...(isOnlyLoss && isSuspension && { suspendsOnDays: true as const }),
+    ...(isOnlyLoss && isNamedLoss && { losesNamedDays: true as const }),
   });
   // Each copy is rated on its own, so one with the same words was read as well.
   const sourceCopies = alert.sourceCopies?.map((copy) =>
@@ -1812,10 +1833,10 @@ export function datedNotices(
 const mayCloseDay = ({ title, description = "" }: GenericAlert): boolean => {
   const text = `${title}\n${description}`;
   return (
-    /\b(?:no\b[^.!\n]{0,60}\b(?:services?|buses)|not (?:be )?(?:operat|run|provid|in service)|closed|suspend)/iu.test(
+    /\b(?:no\b[^.!\n]{0,60}\b(?:services?|buses)|not (?:be )?(?:operat|run|provid|offered|available|in service)|\w+n['\u2019]t (?:be )?(?:provided|offered|available|operated)|closed|suspend)/iu.test(
       text,
     ) &&
-    /christmas|x-?mas|new year|holiday|\d\/\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\p{L}*\.? \d/iu.test(
+    /christmas|x-?mas|new year|holiday|thanksgiving|(?:independence|memorial|labou?r|king(?: jr)?|mlk|president'?s'?|veteran'?s'?|canada|boxing) day|juneteenth|good friday|(?:4th|fourth) of july|\d\/\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\p{L}*\.? \d/iu.test(
       text,
     )
   );
@@ -1888,22 +1909,26 @@ export function addedClosures(
   readonly isEveryDayRead: boolean;
   /** The closed days are certain, near and in the feed's period, and nothing else is lost. */
   readonly isOnlyLoss: boolean;
-  /** One of its closed days is worded as the agency's service being suspended. */
-  readonly isSuspension: boolean;
+  /** A closed day is worded as service suspended or not provided, or by its holiday alone. */
+  readonly isNamedLoss: boolean;
 } {
-  const unread = { added: [], isEveryDayRead: false, isOnlyLoss: false, isSuspension: false };
+  const unread = { added: [], isEveryDayRead: false, isOnlyLoss: false, isNamedLoss: false };
   if (isAboutPart(alert, agency)) return unread;
   const readable = closureText(alert);
   // Unread translations leave the notice as a whole in doubt, but not one sentence about a part.
   const text = readable ?? readableText(alert, true);
   if (text === undefined) return unread;
   compiled ??= compile();
-  const isSuspension = statesSuspendedDay(text, agency);
   const publication = withinFeedPeriod(
     alert,
     publicationOf({ ...alert, updatedAt: alert.updatedAt || now }, timeZone),
     timeZone,
   );
+  // A standing list of the year's holidays is dated as a list, and keeps only its near days.
+  const unlisted = withoutStandingLists(text, agency, now);
+  const isNamedLoss =
+    losesStatedDay(text, agency) ||
+    withListedHolidays(unlisted, publication, agency.jurisdiction?.country) !== unlisted;
   const hasRoutes = namesRoutes(alert);
   const table =
     readable === undefined
@@ -1978,9 +2003,9 @@ export function addedClosures(
             timeZone,
           )
         : undefined);
-    // A board that keeps old notices would otherwise list last year's closures. An old suspension
-    // is still read, or its wording would count as one in force.
-    if (!wholeDay || (!isSuspension && day < publication.updated - NEAR)) return [];
+    // A board that keeps old notices would otherwise list last year's closures. An old named
+    // loss is still read, or its wording would count as one in force.
+    if (!wholeDay || (!isNamedLoss && day < publication.updated - NEAR)) return [];
     const isWhole = labelled.closures.has(day) || stated.closures.has(day) || listed.has(day);
     const routeIds = isWhole ? undefined : partial.get(day)?.routeIds;
     const period = { ...wholeDay, startsAt: wholeDay.startsAt + lateRunEnd(text, day) };
@@ -2009,7 +2034,7 @@ export function addedClosures(
       },
     ];
   });
-  if (table) return { added, isEveryDayRead: true, isOnlyLoss: false, isSuspension };
+  if (table) return { added, isEveryDayRead: true, isOnlyLoss: false, isNamedLoss };
   const isEveryDayRead =
     [stated.closures, labelled.closures, listed, settled].some(({ size }) => size > 0) &&
     !stated.isDoubted &&
@@ -2022,7 +2047,7 @@ export function addedClosures(
     stated.isOnlyLoss &&
     closures.size === stated.closures.size &&
     added.length === closures.size;
-  return { added, isEveryDayRead, isOnlyLoss, isSuspension };
+  return { added, isEveryDayRead, isOnlyLoss, isNamedLoss };
 }
 
 /** A date without a year is the one nearest the notice's update, within the feed's period. */
