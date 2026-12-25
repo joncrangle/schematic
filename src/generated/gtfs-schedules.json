@@ -6342,15 +6342,15 @@
       }
     },
     "santa-clarita-transit": {
-      "sourceHash": "e68144f120445b0b2883d63dbcab9dcdbe0463ebabd83c67571da1c55be8c0b4",
+      "sourceHash": "91737155b96470bfd71396c0b3670cd928cfde6e513921b257b43b4ae0cf9cab",
       "serviceDates": {
         "from": "20261201",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "6074f27a9c3c1375390e4487588a34743bee57b19bfc0812dc61410a53db2700",
-          "bytes": 139220
+          "hash": "8a2766c37c0958304f207dcae3a2e8856fe5eb177baf02d48123b17efc043840",
+          "bytes": 138815
         }
       ],
       "routes": {

@@ -2686,7 +2686,7 @@
       "lon": -79.380659,
       "lines": ["TL"],
       "platformIds": ["9b6ad623-3ecb-11ea-8017-02437075395e"],
-      "departureRouteIds": ["2702"]
+      "departureRouteIds": ["2702", "2704A"]
     }
   ]
 }
