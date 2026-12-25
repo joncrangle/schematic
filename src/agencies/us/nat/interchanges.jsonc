@@ -1652,6 +1652,28 @@
     ]
   },
   {
+    "id": "amtrak-fayette-area-coordinated-transportation-connellsvilleamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Connellsville Amtrak",
+        "feedStopIds": [
+          "COV"
+        ]
+      },
+      {
+        "agencyId": "fayette-area-coordinated-transportation",
+        "stationName": "Riverview Apts",
+        "feedStopIds": [
+          "138",
+          "163",
+          "202",
+          "226"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-alpineamtrak",
     "endpoints": [
       {
@@ -3358,6 +3380,17 @@
         ]
       },
       {
+        "agencyId": "fayette-area-coordinated-transportation",
+        "stationName": "Pittsburgh Penn Station",
+        "stationId": "penn-station",
+        "feedStopIds": [
+          "154",
+          "186",
+          "187",
+          "264"
+        ]
+      },
+      {
         "agencyId": "new-castle-area-transit",
         "stationName": "Pittsburgh Penn Station",
         "stationId": "penn-station"
@@ -3366,7 +3399,7 @@
     "badgeOffsets": {
       "flixbus-us": {
         "dx": 0,
-        "dy": -92,
+        "dy": -100,
         "layout": "vertical"
       },
       "mmvta": {
@@ -3375,12 +3408,12 @@
       },
       "westmoreland-transit": {
         "dx": 0,
-        "dy": -92,
+        "dy": -100,
         "layout": "vertical"
       },
       "beaver-county-transit": {
-        "dx": -84,
-        "dy": 0,
+        "dx": 84,
+        "dy": -92,
         "layout": "vertical"
       },
       "new-castle-area-transit": {
@@ -3394,6 +3427,10 @@
       "butler-transit-authority": {
         "dx": 0,
         "dy": 44
+      },
+      "fayette-area-coordinated-transportation": {
+        "dx": 0,
+        "dy": -28
       }
     }
   },
