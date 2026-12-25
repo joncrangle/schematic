@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { deriveMapProjection, buildMapModel, excludeReducedSpeedZones } from "~/core/map";
 import type { AgencySnapshot, Schematic } from "~/agencies/types";
+import { branchedLineSchematic } from "../helpers/branched-line";
 
 const testSchematic: Schematic = {
   viewBoxWidth: 2400,
@@ -171,6 +172,37 @@ describe("Projection onto a stylised schematic's drawn line", () => {
       expect(corridor[index]!.y).toBe(SNAP_ALPHA_Y);
       expect(affineCorridor[index]!.y).toBeCloseTo(SNAP_ALPHA_Y + 10, 1);
     }
+  });
+});
+
+describe("Placing a vehicle between the stations it is really between", () => {
+  const { placeVehicleOnLine } = buildMapModel(branchedLineSchematic).geometry;
+
+  it("draws it at its station, or the same share of the way to the next", () => {
+    const at = (latitude: number, longitude: number) =>
+      placeVehicleOnLine("fork", { latitude, longitude })?.point;
+
+    expect(at(43.7, -79.5)).toEqual({ x: 100, y: 300 });
+    expect(at(43.7, -79.48)).toEqual({ x: 600, y: 300 });
+    expect(at(43.7, -79.495)?.x).toBeCloseTo(225, 5);
+    // Just off the straight line between stations, as real track is.
+    expect(at(43.702, -79.485)?.x).toBeCloseTo(475, 5);
+    expect(at(43.8, -79.49)).toBeUndefined();
+  });
+
+  it("stays on its branch while the position wobbles, and changes once it is clear", () => {
+    const north = placeVehicleOnLine("fork", { latitude: 43.7007, longitude: -79.47 });
+    const wobble = { latitude: 43.6995, longitude: -79.465 };
+
+    expect(north!.point.y).toBeLessThan(300);
+    expect(placeVehicleOnLine("fork", wobble)!.point.y).toBeGreaterThan(300);
+    expect(placeVehicleOnLine("fork", wobble, north)!.point.y).toBeLessThan(300);
+    expect(
+      placeVehicleOnLine("fork", { ...wobble, stopId: "south-platform" }, north)!.point.y,
+    ).toBeGreaterThan(300);
+    expect(
+      placeVehicleOnLine("fork", { latitude: 43.6974, longitude: -79.41 }, north)!.point.y,
+    ).toBeGreaterThan(300);
   });
 });
 
