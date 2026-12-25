@@ -785,6 +785,18 @@
   "exclusions": [
     {
       "left": {
+        "agencyId": "santa-clara-vta",
+        "stationName": "San Antonio at Miller",
+        "feedStopIds": ["692"]
+      },
+      "right": {
+        "agencyId": "stanford-marguerite",
+        "stationName": "On California Street @ Pacchetti Way",
+        "feedStopIds": ["223"]
+      }
+    },
+    {
+      "left": {
         "agencyId": "golden-gate-transit",
         "stationName": "Almonte Blvd & Rosemont Ave"
       },
