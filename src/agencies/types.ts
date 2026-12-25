@@ -2085,6 +2085,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     originEstimates: Schema.optional(Schema.Literals(["timetable", "timetable-trip"])),
     /** The static feed's pattern of the same name, for live route ids that carry the version too. */
     stripRouteIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
+    /** The schedule's stop ids are the vendor's stop codes, not its stop ids. */
+    stopIdSource: Schema.optional(Schema.Literal("code")),
     /** The feed numbers every route's directions the opposite way to the schedule. */
     directionsReversed: Schema.optional(Schema.Literal(true)),
   }),
