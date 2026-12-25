@@ -1,0 +1,1373 @@
+{
+  "viewBoxWidth": 1900,
+  "viewBoxHeight": 1240,
+  "lines": [
+    {
+      "id": "11",
+      "name": "Route 11 – Creasy Lane",
+      "color": "#FFEA00",
+      "points": [
+        {
+          "x": 920,
+          "y": 560
+        },
+        {
+          "x": 1000,
+          "y": 480
+        },
+        {
+          "x": 1260,
+          "y": 480
+        },
+        {
+          "x": 1400,
+          "y": 480
+        },
+        {
+          "x": 1480,
+          "y": 560
+        },
+        {
+          "x": 1480,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Route 12 – South Street",
+      "color": "#2979FF",
+      "points": [
+        {
+          "x": 920,
+          "y": 560
+        },
+        {
+          "x": 1000,
+          "y": 640
+        },
+        {
+          "x": 1280,
+          "y": 640
+        },
+        {
+          "x": 1600,
+          "y": 640
+        },
+        {
+          "x": 1740,
+          "y": 640
+        },
+        {
+          "x": 1740,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Route 13 – Main Street",
+      "color": "#FF6F00",
+      "points": [
+        {
+          "x": 920,
+          "y": 560
+        },
+        {
+          "x": 1000,
+          "y": 640
+        },
+        {
+          "x": 1140,
+          "y": 780
+        },
+        {
+          "x": 1280,
+          "y": 920
+        },
+        {
+          "x": 1360,
+          "y": 1000
+        },
+        {
+          "x": 1480,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Route 14 – Brady Lane",
+      "color": "#651FFF",
+      "points": [
+        {
+          "x": 920,
+          "y": 560
+        },
+        {
+          "x": 920,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 820
+        },
+        {
+          "x": 800,
+          "y": 940
+        },
+        {
+          "x": 800,
+          "y": 1020
+        },
+        {
+          "x": 920,
+          "y": 1140
+        },
+        {
+          "x": 1060,
+          "y": 1140
+        },
+        {
+          "x": 1340,
+          "y": 1140
+        },
+        {
+          "x": 1480,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Route 21 – McCormick Road",
+      "color": "#AEEA00",
+      "points": [
+        {
+          "x": 920,
+          "y": 560
+        },
+        {
+          "x": 620,
+          "y": 560
+        },
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 300,
+          "y": 440
+        },
+        {
+          "x": 300,
+          "y": 380
+        },
+        {
+          "x": 300,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "Route 22 – Salisbury Street",
+      "color": "#1DE9B6",
+      "points": [
+        {
+          "x": 920,
+          "y": 560
+        },
+        {
+          "x": 800,
+          "y": 440
+        },
+        {
+          "x": 620,
+          "y": 440
+        },
+        {
+          "x": 620,
+          "y": 260
+        },
+        {
+          "x": 560,
+          "y": 200
+        },
+        {
+          "x": 300,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "name": "Route 23 – Sagamore West",
+      "color": "#00E5FF",
+      "points": [
+        {
+          "x": 300,
+          "y": 200
+        },
+        {
+          "x": 180,
+          "y": 80
+        },
+        {
+          "x": 120,
+          "y": 140
+        },
+        {
+          "x": 120,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "Route 31 – North 9th Street",
+      "color": "#FF6F61",
+      "points": [
+        {
+          "x": 920,
+          "y": 560
+        },
+        {
+          "x": 920,
+          "y": 300
+        },
+        {
+          "x": 920,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "32A",
+      "name": "Route 32A – Schuyler Avenue",
+      "color": "#00B8D4",
+      "points": [
+        {
+          "x": 920,
+          "y": 560
+        },
+        {
+          "x": 1100,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "32B",
+      "name": "Route 32B – Union Street",
+      "color": "#966D33",
+      "points": [
+        {
+          "x": 920,
+          "y": 560
+        },
+        {
+          "x": 1020,
+          "y": 560
+        },
+        {
+          "x": 1080,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 340
+        },
+        {
+          "x": 1240,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "name": "Route 33 – Ferry Street",
+      "color": "#C6FF00",
+      "points": [
+        {
+          "x": 920,
+          "y": 560
+        },
+        {
+          "x": 1260,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "name": "Route 34 – Teal Road",
+      "color": "#FF4081",
+      "points": [
+        {
+          "x": 920,
+          "y": 560
+        },
+        {
+          "x": 1000,
+          "y": 640
+        },
+        {
+          "x": 1000,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "name": "Route 41 – The Connector",
+      "color": "#00E5FF",
+      "points": [
+        {
+          "x": 1000,
+          "y": 640
+        },
+        {
+          "x": 700,
+          "y": 640
+        },
+        {
+          "x": 620,
+          "y": 560
+        },
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 220,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "name": "Route 42 – Happy Hollow Road",
+      "color": "#F50057",
+      "points": [
+        {
+          "x": 620,
+          "y": 560
+        },
+        {
+          "x": 620,
+          "y": 440
+        },
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 820,
+          "y": 360
+        },
+        {
+          "x": 860,
+          "y": 320
+        },
+        {
+          "x": 860,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "name": "Route 43 – Northwestern Avenue",
+      "color": "#FF80AB",
+      "points": [
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 620,
+          "y": 560
+        },
+        {
+          "x": 620,
+          "y": 440
+        },
+        {
+          "x": 540,
+          "y": 360
+        },
+        {
+          "x": 540,
+          "y": 300
+        },
+        {
+          "x": 540,
+          "y": 80
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "citybus-center",
+      "name": "CityBus Center",
+      "x": 920,
+      "y": 560,
+      "lines": ["11", "12", "13", "14", "21", "22", "31", "32A", "32B", "33", "34"],
+      "label": {
+        "x": 895,
+        "y": 584,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "columbia-7th",
+      "name": "Columbia & 7th",
+      "x": 1000,
+      "y": 640,
+      "lines": ["12", "13", "34", "41"],
+      "label": {
+        "x": 1025,
+        "y": 618,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "purdue-memorial-union",
+      "name": "Purdue Memorial Union",
+      "x": 620,
+      "y": 560,
+      "lines": ["21", "41", "42", "43"],
+      "label": {
+        "x": 640,
+        "y": 538,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lilly-hall",
+      "name": "Lilly Hall",
+      "x": 420,
+      "y": 560,
+      "lines": ["21", "41", "43"],
+      "label": {
+        "x": 445,
+        "y": 538,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mccutcheon-hall",
+      "name": "McCutcheon Hall",
+      "x": 220,
+      "y": 560,
+      "lines": ["41"],
+      "label": {
+        "x": 220,
+        "y": 600,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wang-hall",
+      "name": "Wang Hall",
+      "x": 620,
+      "y": 440,
+      "lines": ["22", "42", "43"],
+      "label": {
+        "x": 593,
+        "y": 440,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "salisbury-navajo",
+      "name": "Salisbury & Navajo",
+      "x": 620,
+      "y": 260,
+      "lines": ["22"],
+      "label": {
+        "x": 647,
+        "y": 260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "yeager-kent",
+      "name": "Yeager & Kent",
+      "x": 540,
+      "y": 300,
+      "lines": ["43"],
+      "label": {
+        "x": 513,
+        "y": 300,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "roundtable",
+      "name": "Roundtable Dr",
+      "x": 540,
+      "y": 80,
+      "lines": ["43"],
+      "label": {
+        "x": 567,
+        "y": 80,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "village-west",
+      "name": "Village West",
+      "x": 300,
+      "y": 380,
+      "lines": ["21"],
+      "label": {
+        "x": 273,
+        "y": 380,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-west-lafayette",
+      "name": "Walmart West",
+      "x": 300,
+      "y": 200,
+      "lines": ["21", "22", "23"],
+      "label": {
+        "x": 325,
+        "y": 224,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "meijer-west-lafayette",
+      "name": "Meijer West",
+      "x": 180,
+      "y": 80,
+      "lines": ["23"],
+      "label": {
+        "x": 207,
+        "y": 80,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rutherford-dr",
+      "name": "Rutherford Dr",
+      "x": 120,
+      "y": 300,
+      "lines": ["23"],
+      "label": {
+        "x": 147,
+        "y": 300,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university-crossing",
+      "name": "University Crossing",
+      "x": 860,
+      "y": 200,
+      "lines": ["42"],
+      "label": {
+        "x": 833,
+        "y": 200,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "9th-canal",
+      "name": "9th & Canal Rd",
+      "x": 920,
+      "y": 300,
+      "lines": ["31"],
+      "label": {
+        "x": 947,
+        "y": 300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "community-corrections",
+      "name": "Community Corrections",
+      "x": 920,
+      "y": 160,
+      "lines": ["31"],
+      "label": {
+        "x": 947,
+        "y": 160,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "24th-schuyler",
+      "name": "24th & Schuyler",
+      "x": 1100,
+      "y": 380,
+      "lines": ["32A"],
+      "label": {
+        "x": 1100,
+        "y": 350,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "excel-center",
+      "name": "Excel Center",
+      "x": 1080,
+      "y": 500,
+      "lines": ["32B"],
+      "label": {
+        "x": 1107,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elmwood-underwood",
+      "name": "Elmwood & Underwood",
+      "x": 1240,
+      "y": 300,
+      "lines": ["32B"],
+      "label": {
+        "x": 1267,
+        "y": 300,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "greenbush-crossing",
+      "name": "Greenbush Crossing",
+      "x": 1260,
+      "y": 480,
+      "lines": ["11"],
+      "label": {
+        "x": 1260,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "earl-ave",
+      "name": "Earl Ave",
+      "x": 1260,
+      "y": 560,
+      "lines": ["33"],
+      "label": {
+        "x": 1287,
+        "y": 560,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rome-creasy",
+      "name": "Rome Dr & Creasy Ln",
+      "x": 1480,
+      "y": 560,
+      "lines": ["11"],
+      "label": {
+        "x": 1507,
+        "y": 560,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "target-south-st",
+      "name": "Target (South St)",
+      "x": 1280,
+      "y": 640,
+      "lines": ["12"],
+      "label": {
+        "x": 1280,
+        "y": 610,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-east",
+      "name": "Walmart East",
+      "x": 1600,
+      "y": 640,
+      "lines": ["12"],
+      "label": {
+        "x": 1600,
+        "y": 680,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meijer-east",
+      "name": "Meijer East",
+      "x": 1740,
+      "y": 640,
+      "lines": ["12"],
+      "label": {
+        "x": 1740,
+        "y": 610,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "iu-health-arnett",
+      "name": "IU Health Arnett",
+      "x": 1740,
+      "y": 780,
+      "lines": ["12"],
+      "label": {
+        "x": 1713,
+        "y": 780,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-earl",
+      "name": "Main & Earl",
+      "x": 1140,
+      "y": 780,
+      "lines": ["13"],
+      "label": {
+        "x": 1167,
+        "y": 780,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tippecanoe-mall",
+      "name": "Tippecanoe Mall",
+      "x": 1280,
+      "y": 920,
+      "lines": ["13"],
+      "label": {
+        "x": 1255,
+        "y": 944,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ivy-tech",
+      "name": "Ivy Tech",
+      "x": 1480,
+      "y": 1000,
+      "lines": ["11", "13", "14"],
+      "label": {
+        "x": 1507,
+        "y": 1000,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "teal-22nd",
+      "name": "Teal Rd & 22nd St",
+      "x": 1000,
+      "y": 880,
+      "lines": ["34"],
+      "label": {
+        "x": 1000,
+        "y": 920,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "4th-owen",
+      "name": "4th & Owen",
+      "x": 920,
+      "y": 700,
+      "lines": ["14"],
+      "label": {
+        "x": 893,
+        "y": 700,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "payless-south",
+      "name": "Payless South",
+      "x": 800,
+      "y": 940,
+      "lines": ["14"],
+      "label": {
+        "x": 773,
+        "y": 940,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-south",
+      "name": "Walmart South",
+      "x": 1060,
+      "y": 1140,
+      "lines": ["14"],
+      "label": {
+        "x": 1060,
+        "y": 1180,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "11": ["citybus-center", "greenbush-crossing", "rome-creasy", "ivy-tech"],
+    "12": [
+      "citybus-center",
+      "columbia-7th",
+      "target-south-st",
+      "walmart-east",
+      "meijer-east",
+      "iu-health-arnett"
+    ],
+    "13": ["citybus-center", "columbia-7th", "main-earl", "tippecanoe-mall", "ivy-tech"],
+    "14": ["citybus-center", "4th-owen", "payless-south", "walmart-south", "ivy-tech"],
+    "21": [
+      "citybus-center",
+      "purdue-memorial-union",
+      "lilly-hall",
+      "village-west",
+      "walmart-west-lafayette"
+    ],
+    "22": ["citybus-center", "wang-hall", "salisbury-navajo", "walmart-west-lafayette"],
+    "23": ["walmart-west-lafayette", "meijer-west-lafayette", "rutherford-dr"],
+    "31": ["citybus-center", "9th-canal", "community-corrections"],
+    "32A": ["citybus-center", "24th-schuyler"],
+    "32B": ["citybus-center", "excel-center", "elmwood-underwood"],
+    "33": ["citybus-center", "earl-ave"],
+    "34": ["citybus-center", "columbia-7th", "teal-22nd"],
+    "41": ["columbia-7th", "purdue-memorial-union", "lilly-hall", "mccutcheon-hall"],
+    "42": ["purdue-memorial-union", "wang-hall", "university-crossing"],
+    "43": ["lilly-hall", "purdue-memorial-union", "wang-hall", "yeager-kent", "roundtable"]
+  },
+  "stationAliases": {
+    "id:BUS215": "citybus-center",
+    "id:BUS243N": "columbia-7th",
+    "id:BUS271": "purdue-memorial-union",
+    "id:BUS260": "purdue-memorial-union",
+    "id:BUS345": "lilly-hall",
+    "id:BUS491E": "mccutcheon-hall",
+    "id:BUS295": "wang-hall",
+    "id:BUS538": "wang-hall",
+    "id:BUS293": "salisbury-navajo",
+    "id:BUS484": "salisbury-navajo",
+    "id:5103": "yeager-kent",
+    "id:5101": "yeager-kent",
+    "id:BUS628": "roundtable",
+    "id:BUS308": "village-west",
+    "id:5964": "village-west",
+    "id:BUS403": "walmart-west-lafayette",
+    "id:BUS171": "meijer-west-lafayette",
+    "id:BUS199": "rutherford-dr",
+    "id:BUS144": "university-crossing",
+    "id:BUS139": "9th-canal",
+    "id:BUS152": "9th-canal",
+    "id:BUS127": "community-corrections",
+    "id:BUS246": "24th-schuyler",
+    "id:BUS134": "excel-center",
+    "id:BUS209": "elmwood-underwood",
+    "id:BUS230S": "greenbush-crossing",
+    "id:BUS230N": "greenbush-crossing",
+    "id:BUS507W": "earl-ave",
+    "id:BUS468": "rome-creasy",
+    "id:BUS777": "rome-creasy",
+    "id:BUS811": "target-south-st",
+    "id:BUS475": "target-south-st",
+    "id:BUS503": "walmart-east",
+    "id:BUS257": "meijer-east",
+    "id:BUS982W": "iu-health-arnett",
+    "id:BUS531SW": "main-earl",
+    "id:BUS531NE": "main-earl",
+    "id:BUS373": "tippecanoe-mall",
+    "id:5927": "ivy-tech",
+    "id:BUS331": "teal-22nd",
+    "id:BUS399": "4th-owen",
+    "id:BUS979": "4th-owen",
+    "id:5555": "payless-south",
+    "id:BUS893": "walmart-south"
+  },
+  "badges": [
+    {
+      "line": "11",
+      "num": "11",
+      "x": 1461,
+      "y": 499,
+      "color": "#FFEA00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 1360,
+      "y": 672,
+      "color": "#2979FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 1188,
+      "y": 875,
+      "color": "#FF6F00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 1220,
+      "y": 1108,
+      "color": "#651FFF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 332,
+      "y": 300,
+      "color": "#AEEA00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "22",
+      "num": "22",
+      "x": 450,
+      "y": 168,
+      "color": "#1DE9B6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "23",
+      "num": "23",
+      "x": 88,
+      "y": 220,
+      "color": "#00E5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "31",
+      "num": "31",
+      "x": 888,
+      "y": 440,
+      "color": "#FF6F61",
+      "textColor": "#000000"
+    },
+    {
+      "line": "32A",
+      "num": "32A",
+      "x": 1036,
+      "y": 396,
+      "color": "#00B8D4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "32B",
+      "num": "32B",
+      "x": 1278,
+      "y": 333,
+      "color": "#966D33",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "33",
+      "num": "33",
+      "x": 1132,
+      "y": 530,
+      "color": "#C6FF00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "34",
+      "num": "34",
+      "x": 968,
+      "y": 770,
+      "color": "#FF4081",
+      "textColor": "#000000"
+    },
+    {
+      "line": "41",
+      "num": "41",
+      "x": 762,
+      "y": 678,
+      "color": "#00E5FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "42",
+      "num": "42",
+      "x": 760,
+      "y": 328,
+      "color": "#F50057",
+      "textColor": "#000000"
+    },
+    {
+      "line": "43",
+      "num": "43",
+      "x": 572,
+      "y": 150,
+      "color": "#FF80AB",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1836,
+      "minY": 18,
+      "maxY": 1238
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -86.962,
+    "refLonEast": -86.8048,
+    "refXWest": 120,
+    "refXEast": 1740,
+    "refLatNorth": 40.4808,
+    "refLatSouth": 40.3652,
+    "refYNorth": 80,
+    "refYSouth": 1140
+  },
+  "stationIndex": [
+    {
+      "id": "BUS246",
+      "schematicId": "24th-schuyler",
+      "name": "24th & Schuyler",
+      "lat": 40.442747,
+      "lon": -86.869637,
+      "lines": ["32A"],
+      "platformIds": ["BUS246"],
+      "departureRouteIds": ["32A"]
+    },
+    {
+      "id": "4th-owen",
+      "schematicId": "4th-owen",
+      "name": "4th & Owen",
+      "lat": 40.4052608767907,
+      "lon": -86.893038231206,
+      "lines": ["14"],
+      "platformIds": ["BUS399", "BUS979"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "9th-canal",
+      "schematicId": "9th-canal",
+      "name": "9th & Canal Rd",
+      "lat": 40.4354268494841,
+      "lon": -86.8863404968538,
+      "lines": ["31"],
+      "platformIds": ["BUS139", "BUS152"],
+      "departureRouteIds": ["31"]
+    },
+    {
+      "id": "BUS215",
+      "schematicId": "citybus-center",
+      "name": "CityBus Center",
+      "lat": 40.4207112145848,
+      "lon": -86.8948077794795,
+      "lines": ["11", "12", "13", "14", "21", "22", "31", "32A", "32B", "33", "34"],
+      "platformIds": ["BUS215"],
+      "departureRouteIds": ["11", "12", "13", "14", "21", "22", "31", "32A", "32B", "33", "34"]
+    },
+    {
+      "id": "BUS243N",
+      "schematicId": "columbia-7th",
+      "name": "Columbia & 7th",
+      "lat": 40.4182681114532,
+      "lon": -86.8884775300565,
+      "lines": ["12", "13", "34", "41"],
+      "platformIds": ["BUS243N"],
+      "departureRouteIds": ["12", "13", "34", "41"]
+    },
+    {
+      "id": "BUS127",
+      "schematicId": "community-corrections",
+      "name": "Community Corrections",
+      "lat": 40.456775,
+      "lon": -86.876203,
+      "lines": ["31"],
+      "platformIds": ["BUS127"],
+      "departureRouteIds": ["31"]
+    },
+    {
+      "id": "BUS507W",
+      "schematicId": "earl-ave",
+      "name": "Earl Ave",
+      "lat": 40.4220482958584,
+      "lon": -86.860636434593,
+      "lines": ["33"],
+      "platformIds": ["BUS507W"],
+      "departureRouteIds": ["33"]
+    },
+    {
+      "id": "BUS209",
+      "schematicId": "elmwood-underwood",
+      "name": "Elmwood & Underwood",
+      "lat": 40.437781624945,
+      "lon": -86.8621248784718,
+      "lines": ["32B"],
+      "platformIds": ["BUS209"],
+      "departureRouteIds": ["32B"]
+    },
+    {
+      "id": "BUS134",
+      "schematicId": "excel-center",
+      "name": "Excel Center",
+      "lat": 40.4230152322659,
+      "lon": -86.8771990762472,
+      "lines": ["32B"],
+      "platformIds": ["BUS134"],
+      "departureRouteIds": ["32B"]
+    },
+    {
+      "id": "greenbush-crossing",
+      "schematicId": "greenbush-crossing",
+      "name": "Greenbush Crossing",
+      "lat": 40.432202,
+      "lon": -86.87349,
+      "lines": ["11"],
+      "platformIds": ["BUS230N", "BUS230S"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "BUS982W",
+      "schematicId": "iu-health-arnett",
+      "name": "IU Health Arnett",
+      "lat": 40.401044,
+      "lon": -86.804833,
+      "lines": ["12"],
+      "platformIds": ["BUS982W"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "5927",
+      "schematicId": "ivy-tech",
+      "name": "Ivy Tech",
+      "lat": 40.3830363038111,
+      "lon": -86.8427490938001,
+      "lines": ["11", "13", "14"],
+      "platformIds": ["5927"],
+      "departureRouteIds": ["11", "13", "14"]
+    },
+    {
+      "id": "BUS345",
+      "schematicId": "lilly-hall",
+      "name": "Lilly Hall",
+      "lat": 40.4240550583798,
+      "lon": -86.9172187104974,
+      "lines": ["21", "41", "43"],
+      "platformIds": ["BUS345"],
+      "departureRouteIds": ["21", "41", "43"]
+    },
+    {
+      "id": "main-earl",
+      "schematicId": "main-earl",
+      "name": "Main & Earl",
+      "lat": 40.4051203590796,
+      "lon": -86.863666077258,
+      "lines": ["13"],
+      "platformIds": ["BUS531NE", "BUS531SW"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "BUS491E",
+      "schematicId": "mccutcheon-hall",
+      "name": "McCutcheon Hall",
+      "lat": 40.425514577469,
+      "lon": -86.9289031368563,
+      "lines": ["41"],
+      "platformIds": ["BUS491E"],
+      "departureRouteIds": ["41"]
+    },
+    {
+      "id": "BUS257",
+      "schematicId": "meijer-east",
+      "name": "Meijer East",
+      "lat": 40.41539,
+      "lon": -86.8138,
+      "lines": ["12"],
+      "platformIds": ["BUS257"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "BUS171",
+      "schematicId": "meijer-west-lafayette",
+      "name": "Meijer West",
+      "lat": 40.469433,
+      "lon": -86.957676,
+      "lines": ["23"],
+      "platformIds": ["BUS171"],
+      "departureRouteIds": ["23"]
+    },
+    {
+      "id": "5555",
+      "schematicId": "payless-south",
+      "name": "Payless South",
+      "lat": 40.3861695114302,
+      "lon": -86.9033493381821,
+      "lines": ["14"],
+      "platformIds": ["5555"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "purdue-memorial-union",
+      "schematicId": "purdue-memorial-union",
+      "name": "Purdue Memorial Union",
+      "lat": 40.423931,
+      "lon": -86.911286,
+      "lines": ["21", "41", "42", "43"],
+      "platformIds": ["BUS260", "BUS271"],
+      "departureRouteIds": ["21", "41", "42", "43"]
+    },
+    {
+      "id": "rome-creasy",
+      "schematicId": "rome-creasy",
+      "name": "Rome Dr & Creasy Ln",
+      "lat": 40.420813,
+      "lon": -86.839346,
+      "lines": ["11"],
+      "platformIds": ["BUS468", "BUS777"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "BUS628",
+      "schematicId": "roundtable",
+      "name": "Roundtable Dr",
+      "lat": 40.4807552975474,
+      "lon": -86.9345201144261,
+      "lines": ["43"],
+      "platformIds": ["BUS628"],
+      "departureRouteIds": ["43"]
+    },
+    {
+      "id": "BUS199",
+      "schematicId": "rutherford-dr",
+      "name": "Rutherford Dr",
+      "lat": 40.4476131718493,
+      "lon": -86.962014780346,
+      "lines": ["23"],
+      "platformIds": ["BUS199"],
+      "departureRouteIds": ["23"]
+    },
+    {
+      "id": "salisbury-navajo",
+      "schematicId": "salisbury-navajo",
+      "name": "Salisbury & Navajo",
+      "lat": 40.4510563880835,
+      "lon": -86.9158430049326,
+      "lines": ["22"],
+      "platformIds": ["BUS293", "BUS484"],
+      "departureRouteIds": ["22"]
+    },
+    {
+      "id": "target-south-st",
+      "schematicId": "target-south-st",
+      "name": "Target (South St)",
+      "lat": 40.4174401934004,
+      "lon": -86.8493239753909,
+      "lines": ["12"],
+      "platformIds": ["BUS475", "BUS811"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "BUS331",
+      "schematicId": "teal-22nd",
+      "name": "Teal Rd & 22nd St",
+      "lat": 40.3955571014068,
+      "lon": -86.8708047106208,
+      "lines": ["34"],
+      "platformIds": ["BUS331"],
+      "departureRouteIds": ["34"]
+    },
+    {
+      "id": "BUS373",
+      "schematicId": "tippecanoe-mall",
+      "name": "Tippecanoe Mall",
+      "lat": 40.39168,
+      "lon": -86.84966,
+      "lines": ["13"],
+      "platformIds": ["BUS373"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "BUS144",
+      "schematicId": "university-crossing",
+      "name": "University Crossing",
+      "lat": 40.4544505757517,
+      "lon": -86.9031683815964,
+      "lines": ["42"],
+      "platformIds": ["BUS144"],
+      "departureRouteIds": ["42"]
+    },
+    {
+      "id": "village-west",
+      "schematicId": "village-west",
+      "name": "Village West",
+      "lat": 40.4459698248934,
+      "lon": -86.9406599494367,
+      "lines": ["21"],
+      "platformIds": ["5964", "BUS308"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "BUS503",
+      "schematicId": "walmart-east",
+      "name": "Walmart East",
+      "lat": 40.4138291151224,
+      "lon": -86.8278691484845,
+      "lines": ["12"],
+      "platformIds": ["BUS503"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "BUS893",
+      "schematicId": "walmart-south",
+      "name": "Walmart South",
+      "lat": 40.365249,
+      "lon": -86.860616,
+      "lines": ["14"],
+      "platformIds": ["BUS893"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "BUS403",
+      "schematicId": "walmart-west-lafayette",
+      "name": "Walmart West",
+      "lat": 40.4575912376516,
+      "lon": -86.9340757532646,
+      "lines": ["21", "22", "23"],
+      "platformIds": ["BUS403"],
+      "departureRouteIds": ["21", "22", "23"]
+    },
+    {
+      "id": "wang-hall",
+      "schematicId": "wang-hall",
+      "name": "Wang Hall",
+      "lat": 40.4293452459183,
+      "lon": -86.9117512948365,
+      "lines": ["22", "42", "43"],
+      "platformIds": ["BUS295", "BUS538"],
+      "departureRouteIds": ["22", "42", "43"]
+    },
+    {
+      "id": "yeager-kent",
+      "schematicId": "yeager-kent",
+      "name": "Yeager & Kent",
+      "lat": 40.455337,
+      "lon": -86.9244715651229,
+      "lines": ["43"],
+      "platformIds": ["5101", "5103"],
+      "departureRouteIds": ["43"]
+    }
+  ]
+}
