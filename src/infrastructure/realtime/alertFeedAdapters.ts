@@ -278,16 +278,6 @@ function decodeGhdPage(
 }
 
 /**
- * Refreshes a conditionally reused feed's header timestamp. A 304 proves the
- * board is unchanged, so the cached alerts decode as-is; only the observation
- * timestamp moves to the reuse instant, keeping downstream freshness honest
- * without re-running a single parser.
- */
-function refreshReusedFeed(feed: DecodedFeed, reusedAt: number): DecodedFeed {
-  return { ...feed, header: { ...feed.header, timestamp: reusedAt } };
-}
-
-/**
  * Identity for crawl bookkeeping: trailing-slash (and only trailing-slash)
  * variants of one board page are one page. Without this, `…/board/` and
  * `…/board` fetch as two pages and a self-linking paginator can keep the
@@ -576,9 +566,6 @@ function applyJsonResponse(document: JsonAlertDocument, response: Response): Jso
   const feed = applyResponseFreshness(document.feed, response);
   return { ...document, feed: document.incomplete ? { ...feed, partial: true } : feed };
 }
-function reuseJsonResponse(document: JsonAlertDocument, now: number): JsonAlertDocument {
-  return { ...document, feed: refreshReusedFeed(document.feed, now) };
-}
 
 /** Seeded route IDs, or undefined so a caller widens notices rather than dropping them. */
 function staticRouteIds(ctx: AlertFeedContext) {
@@ -612,7 +599,6 @@ const jsonAdapter = (
       format: "json",
       validateCached: isJsonAlertDocument,
       onResponse: applyJsonResponse,
-      onNotModified: reuseJsonResponse,
       decode: (bytes) =>
         Effect.try((): JsonAlertDocument => {
           const feed = Schema.decodeUnknownSync(DecodedFeedSchema)(
@@ -761,7 +747,6 @@ const jsonAdapter = (
       format: "json",
       validateCached: isJsonAlertDocument,
       onResponse: applyJsonResponse,
-      onNotModified: reuseJsonResponse,
       decode: (bytes) =>
         Effect.gen(function* () {
           const payload: unknown = yield* Effect.try(() => JSON.parse(decodeAlertText(bytes)));
@@ -794,7 +779,6 @@ const jsonAdapter = (
       format: "json",
       validateCached: isJsonAlertDocument,
       onResponse: applyJsonResponse,
-      onNotModified: reuseJsonResponse,
       decode: (bytes) =>
         Effect.gen(function* () {
           const notices = yield* Effect.try(() =>
@@ -823,7 +807,6 @@ const jsonAdapter = (
       format: "json",
       validateCached: isJsonAlertDocument,
       onResponse: applyJsonResponse,
-      onNotModified: reuseJsonResponse,
       decode: (bytes) =>
         Effect.gen(function* () {
           const payload: unknown = yield* Effect.try(() => JSON.parse(decodeAlertText(bytes)));
@@ -874,7 +857,6 @@ const jsonAdapter = (
       observedAt = polledObservedAt(response);
       return applyJsonResponse(document, response);
     },
-    onNotModified: reuseJsonResponse,
     retriesRefusals: source.retriesRefusals,
     ...(source.parser === "equipment-outages" && ctx.keepFailedPages
       ? {
@@ -966,7 +948,6 @@ const rssAdapter = (
     timeoutMs: source.type === "rss" ? source.requestTimeoutMs : undefined,
     validateCached: isDecodedFeed,
     attempts: slowFeedAttempts(ctx.hostingTarget),
-    onNotModified: refreshReusedFeed,
     onResponse: applyResponseFreshness,
     decode: (bytes) =>
       Effect.try({
@@ -1405,10 +1386,6 @@ const webAdapter = (
       validateCached: isDecodedPage,
       onReadFailure,
       attempts,
-      onNotModified: (cached, reusedAt) => ({
-        feed: refreshReusedFeed(cached.feed, reusedAt),
-        pageUrls: cached.pageUrls,
-      }),
       decode: (bytes) => {
         if (source.type === "web" && source.parser === "heading-service-notices") {
           return Effect.try({
@@ -1773,10 +1750,6 @@ const webAdapter = (
             validateCached: isDecodedPage,
             onReadFailure,
             attempts,
-            onNotModified: (cached, reusedAt) => ({
-              feed: refreshReusedFeed(cached.feed, reusedAt),
-              pageUrls: cached.pageUrls,
-            }),
             decode: (bytes) =>
               source.type === "web" && source.parser === "notice-blocks"
                 ? decodeNoticeBlocksPage(ctx, source, pageUrl, decodeAlertText(bytes), false)
