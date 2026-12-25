@@ -325,6 +325,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("tripspark"),
   /** Per-stop boards of a TripSpark (Trapeze) InfoWeb trip planner, joined to published schedules. */
   Schema.Literal("infoweb"),
+  /** Per-stop boards of a CoachTracker rider site, joined to published schedules. */
+  Schema.Literal("coachtracker_boards"),
   /** One HTML arrivals page per stop, joined to published schedules. */
   Schema.Literal("arrival_pages"),
   /** Live countdowns asked for one route at one stop, joined to published schedules. */
@@ -1888,6 +1890,23 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      * listed stops have a board.
      */
     stopIds: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("coachtracker_boards"),
+    format: Schema.Literal("json"),
+    /** Tracker route ID to static route ID. Other routes on a board are left out. */
+    routeMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** Static stop ID to tracker stop. Only listed stops have a board. */
+    stops: Schema.Record(
+      NonBlankStringSchema,
+      Schema.Struct({
+        id: NonBlankStringSchema,
+        /** Tracker routes that use this stop, where one tracker stop covers both directions. */
+        routes: Schema.optional(Schema.Array(NonBlankStringSchema)),
+      }),
+    ),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
