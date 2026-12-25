@@ -148,6 +148,70 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     expect(snapshots.map((snapshot) => snapshot.freshness)).toEqual(["stale", "stale"]);
   });
 
+  it("names a trip's route as soon as its lookup recovers, though the feed repeats itself", async () => {
+    const bytes = encodeFeed(NOW / 1000, [
+      encodeAlertEntity({ id: "trip", selectors: [{ tripId: "our-trip" }], effect: 1 }),
+    ]);
+    const getRoutesForTrips = vi
+      .fn()
+      .mockReturnValueOnce(Effect.fail(new Error("Static asset unavailable")))
+      .mockReturnValue(Effect.succeed(new Map([["our-trip", { routeId: "A", directionId: 0 }]])));
+    const sources: AlertSource[] = [{ type: "gtfs-rt", url: "https://sample.test/repeating" }];
+    const { cache } = createFakeConditionalCache();
+    const read = () =>
+      Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "sample",
+          sources,
+          getRoutesForTrips,
+          fetch: async () => new Response(new Uint8Array(bytes)),
+          now: () => NOW,
+          timeZone: "UTC",
+          hostingTarget: "cloudflare",
+          conditionalCache: cache,
+          keepFailedPages: true,
+        }),
+      );
+    await read();
+    expect((await read()).alerts).toMatchObject([{ id: "trip", affectedRouteIds: ["A"] }]);
+  });
+
+  it("starts a notice on its second though the board was read earlier that minute", async () => {
+    let now = Date.parse("2026-03-03T12:00:00Z");
+    const startsAt = now + 20_000;
+    const body = JSON.stringify({
+      header: { gtfs_realtime_version: "2.0", timestamp: now / 1000 },
+      entity: [
+        {
+          id: "closure",
+          alert: {
+            effect: 1,
+            active_period: [{ start: startsAt / 1000 }],
+            informed_entity: [{ route_id: "A" }],
+          },
+        },
+      ],
+    });
+    const sources: AlertSource[] = [
+      { type: "gtfs-rt", url: "https://sample.test/mid-minute.json", format: "json" },
+    ];
+    const read = () =>
+      Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "sample",
+          sources,
+          fetch: async () => new Response(body),
+          now: () => now,
+          timeZone: "UTC",
+          hostingTarget: "cloudflare",
+          keepFailedPages: true,
+        }),
+      );
+    expect((await read()).alerts).toMatchObject([{ lifecycle: "upcoming" }]);
+    now = startsAt;
+    expect((await read()).alerts).toMatchObject([{ lifecycle: "active" }]);
+  });
+
   it.each([
     { label: "a malformed record", body: '[{"message":"Malformed"}]', status: 200 },
     { label: "an empty object", body: "{}", status: 200 },
