@@ -2556,6 +2556,17 @@
       },
       "tripBuckets": 1
     },
+    "lake-transit": {
+      "sourceHash": "7f8f7c3acfd4cbb3aa8be051ef1c066fab28b0049de0be7c9f9068bb116a1951",
+      "generation": "e1e461b5cf90df36f2e274b3aa1d7316ddc350da34ba3428d6cbdfa5c8e98a52",
+      "trips": {
+        "0": {
+          "hash": "6a93852ad44e63dab7c2c6077eeb00fa41de60d3b76f302682b3238e02ffac53",
+          "bytes": 2947
+        }
+      },
+      "tripBuckets": 1
+    },
     "laketran": {
       "sourceHash": "1fde7f49902e97610445003ae6e5e15f8672d67b82c3784df99f82fb42a8e93b",
       "generation": "0c1671d13e2b29fd816a9dfef15b52ae22f5b1d3d73161589b7527703698f593",
