@@ -10979,6 +10979,132 @@
     ]
   },
   {
+    "id": "metrolink-riverside-transit-coronanorthmain",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Corona - North Main",
+        "stationId": "corona-north-main"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Corona Transit Center",
+        "stationId": "corona"
+      }
+    ],
+    "badgeOffsets": {
+      "riverside-transit": {
+        "dx": 0,
+        "dy": -36
+      },
+      "metrolink": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
+    "id": "metrolink-riverside-transit-jurupavalleypedley",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Jurupa Valley / Pedley",
+        "stationId": "jurupa-valley-pedley"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Jurupa Valley / Pedley",
+        "feedStopIds": [
+          "1065",
+          "1066"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metrolink-riverside-transit-morenovalleymarchfield",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Moreno Valley / March Field",
+        "stationId": "moreno-valley-march-field"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Moreno Valley/March Field Sta",
+        "feedStopIds": [
+          "2592"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metrolink-riverside-transit-perrisdowntown",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Perris - Downtown",
+        "stationId": "perris-downtown"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Perris Transit Center",
+        "stationId": "perris",
+        "feedStopIds": [
+          "5655",
+          "894",
+          "951"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "riverside-transit": {
+        "dx": -74.75,
+        "dy": 28
+      },
+      "metrolink": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "metrolink-riverside-transit-riversidehunterparkucr",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Riverside - Hunter Park / UCR",
+        "stationId": "riverside-hunter-park-ucr"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Hunter Park Metrolink Station",
+        "feedStopIds": [
+          "2587"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metrolink-riverside-transit-riversidelasierra",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Riverside - La Sierra",
+        "stationId": "riverside-la-sierra"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Indiana + Metrolink",
+        "feedStopIds": [
+          "601",
+          "613",
+          "633"
+        ]
+      }
+    ]
+  },
+  {
     "id": "metrolink-santa-clarita-transit-newhall",
     "endpoints": [
       {
@@ -11507,6 +11633,99 @@
     ]
   },
   {
+    "id": "octa-riverside-transit-disneylandresort",
+    "endpoints": [
+      {
+        "agencyId": "octa",
+        "stationName": "Disneyland Resort",
+        "stationId": "disneyland"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Harbor Blvd at Disneyland",
+        "feedStopIds": [
+          "2803"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "octa-riverside-transit-harborkatella",
+    "endpoints": [
+      {
+        "agencyId": "octa",
+        "stationName": "Harbor & Katella",
+        "stationId": "harbor-katella",
+        "feedStopIds": [
+          "0216",
+          "0250",
+          "0268",
+          "0283"
+        ]
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Harbor & Katella",
+        "feedStopIds": [
+          "2808",
+          "2809"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "octa-riverside-transit-statecollegekatella-6472cde52187",
+    "endpoints": [
+      {
+        "agencyId": "octa",
+        "stationName": "State College & Katella",
+        "stationId": "state-college-katella"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Katella + State College",
+        "feedStopIds": [
+          "2807"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "octa-riverside-transit-statecollegekatella-9f45476f9d11",
+    "endpoints": [
+      {
+        "agencyId": "octa",
+        "stationName": "State College & Katella",
+        "stationId": "state-college-katella"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Katella + State College",
+        "feedStopIds": [
+          "2812"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "octa-riverside-transit-villageatorange",
+    "endpoints": [
+      {
+        "agencyId": "octa",
+        "stationName": "Village at Orange",
+        "stationId": "village-orange"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Village of Orange  Zone 5",
+        "feedStopIds": [
+          "594",
+          "595"
+        ]
+      }
+    ]
+  },
+  {
     "id": "petaluma-transit-smart-sonoma-county-transit-petalumanorth",
     "endpoints": [
       {
@@ -11869,6 +12088,24 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "riverside-transit-sunline-transit-beaumont",
+    "endpoints": [
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "2nd St. 1540 at Walmart",
+        "feedStopIds": [
+          "1829",
+          "1830"
+        ]
+      },
+      {
+        "agencyId": "sunline-transit",
+        "stationName": "Beaumont",
+        "stationId": "beaumont"
+      }
+    ]
   },
   {
     "id": "roseville-transit-san-joaquin-rtd-yolobus-downtownsacramento-b66be94cb0fc",
