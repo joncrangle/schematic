@@ -363,6 +363,29 @@
         },
         "separateServices": ["ParaCruz"]
       }
+    },
+    "all-routes": {
+      "name": "Upper Fictional Transit",
+      "shortName": "UFT",
+      "modes": ["bus"],
+      "jurisdiction": {
+        "country": "us"
+      },
+      "alertInterpretation": {
+        "lineIds": ["1", "2"],
+        "closureNames": ["Go"]
+      }
+    },
+    "all-lines-rail": {
+      "name": "Upper Fictional Transit",
+      "shortName": "UFT",
+      "modes": ["bus", "light_rail"],
+      "jurisdiction": {
+        "country": "us"
+      },
+      "alertInterpretation": {
+        "lineIds": ["1", "2"]
+      }
     }
   },
   "notices": [
@@ -3305,6 +3328,98 @@
       "effect": "UNKNOWN_EFFECT",
       "agencyWide": true,
       "reads": ["notice everywhere UNKNOWN_EFFECT read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "all-routes",
+      "now": "2026-12-22T12:00",
+      "starts": "2026-12-18T09:00",
+      "title": "All Go Routes",
+      "description": "Christmas Holiday Service Announcement: In observance of Christmas, all Go Routes will be closed on Thursday, December 24 and Friday, December 25, 2026. Regular weekday service will resume on Monday, December 28. 2026. We wish everyone a safe and Merry Christmas",
+      "reads": [
+        "notice read",
+        "2026-12-24 closed everywhere NO_SERVICE",
+        "2026-12-25 closed everywhere NO_SERVICE"
+      ]
+    },
+    {
+      "agency": "all-routes",
+      "now": "2026-12-22T12:00",
+      "starts": "2026-12-18T09:00",
+      "title": "Holiday",
+      "description": "All UFT bus lines will be closed for Christmas on Friday, December 25, 2026.",
+      "reads": ["notice read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "all-routes",
+      "now": "2026-12-22T12:00",
+      "starts": "2026-12-18T09:00",
+      "title": "Holiday",
+      "description": "Holiday Service Notice:\nAll of our routes, including paratransit, will be closed on December 25.",
+      "reads": ["notice read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "all-routes",
+      "now": "2026-12-22T12:00",
+      "starts": "2026-12-18T09:00",
+      "title": "Holiday",
+      "description": "All offices and all routes will be closed on December 25.",
+      "reads": ["notice read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "all-routes",
+      "now": "2026-12-22T12:00",
+      "starts": "2026-12-18T09:00",
+      "title": "Holiday",
+      "description": "All Express routes will be closed on December 25.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "all-lines-rail",
+      "now": "2026-12-22T12:00",
+      "starts": "2026-12-18T09:00",
+      "title": "Holiday",
+      "description": "All lines will be closed on December 25.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "all-routes",
+      "now": "2026-12-22T12:00",
+      "starts": "2026-12-18T09:00",
+      "title": "All Go Routes",
+      "description": "Holiday Service Announcement: In observance of Christmas, the Transportation Center will be closed on December 25.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "all-routes",
+      "now": "2026-12-22T12:00",
+      "starts": "2026-12-18T09:00",
+      "title": "All Go Routes",
+      "description": "Paratransit Service Announcement: all routes will be closed on December 25.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "all-routes",
+      "now": "2026-12-22T12:00",
+      "starts": "2026-12-18T09:00",
+      "title": "All Go Routes",
+      "description": "In observance of Christmas, all routes will be closed on December 25 until noon.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "all-routes",
+      "now": "2026-12-22T12:00",
+      "starts": "2026-12-18T09:00",
+      "title": "All Express Routes",
+      "description": "All routes will be closed on December 25.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "all-lines-rail",
+      "now": "2026-12-22T12:00",
+      "starts": "2026-12-18T09:00",
+      "title": "All bus routes",
+      "description": "There will be no service on December 25.",
+      "reads": ["notice"]
     }
   ]
 }

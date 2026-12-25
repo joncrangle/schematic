@@ -1687,7 +1687,12 @@ function compileOffices() {
     alone: new RegExp(String.raw`^(?:(?:its|our|the|all) ){0,2}(?:${owner} )?${places}$`, "iu"),
     /** What runs, closed together with offices, as "Metro service and offices". */
     withService: new RegExp(
-      String.raw`^(?<service>.+? services?) (?:and|&) (?:(?:its|our|the|all) ){0,2}(?:${owner} )?${places}$`,
+      String.raw`^(?<service>.+? (?:services?|routes|lines)) (?:and|&) (?:(?:its|our|the|all) ){0,2}(?:${owner} )?${places}$`,
+      "iu",
+    ),
+    /** The same with the offices first, as "all offices and all routes". */
+    beforeService: new RegExp(
+      String.raw`^(?:(?:its|our|the|all) ){0,2}(?:${owner} )?${places} (?:and|&) (?<service>all .+)$`,
       "iu",
     ),
   };
@@ -1707,7 +1712,10 @@ export const isOffices = (subject: string): boolean => officeWording().alone.tes
 
 /** The service that closes along with offices. */
 export const serviceWithOffices = (subject: string): string | undefined =>
-  officeWording().withService.exec(plain(subject))?.groups?.service;
+  (
+    officeWording().withService.exec(plain(subject)) ??
+    officeWording().beforeService.exec(plain(subject))
+  )?.groups?.service;
 
 const undatedLoss =
   /^(?<loss>(?:there (?:will be|is|are) )?no (?:[\p{L}&'-]+ ){0,6}services?|(?:[\p{L}&'-]+ ){1,6}will not (?:be )?(?:operate|run|operating|running))(?:,? (?:on )?(?:(?<one>(?:that|this) day)|(?:those|these|both) (?:two )?(?:days|dates|holidays)))?[.!]?$/iu;

@@ -227,7 +227,13 @@ function compile() {
     agencyHeading: /^(?<subject>.+) will (?:operate|run) ?:$/iu,
     /** A caption of the days a notice is posted for. */
     postedRange: /^(\d{1,2}\/\d{1,2}\/\d{2}) ?[-\u2013\u2014] ?(\d{1,2}\/\d{1,2}\/\d{2})$/u,
-    allOf: /^all (?<name>.+?)(?: fixed(?:[- ]route)?)? (?:services?|routes|buses)$/iu,
+    allOf: /^all (?<name>.+?)(?: fixed(?:[- ]route)?)? (?:services?|routes|buses|lines)$/iu,
+    /** What may stand before a closure without changing it: a label, a holiday, or both. */
+    opening: new GatedPattern(
+      /^[^:,]*(?:: |\bobserv|\bhono|\brecognition|\bcelebration)/iu,
+      String.raw`^(?:(?:(?:${HOLIDAY}|new year|holiday|service|schedule|closure|closing|transit|bus) ){1,5}(?:announcement|notice|alert|update|reminder|advisory): )?(?:in (?:observance|recognition|celebration|honou?r) of (?:the )?(?:${HOLIDAY}|new year|holidays?)(?: (?:and|&) (?:${HOLIDAY}|new year))?(?: holidays?)?, )?(?=\S)`,
+      "iu",
+    ),
     /** A named holiday set off by a dash from its own weekday and date. */
     dashedHoliday: new GatedPattern(
       / (?:eve|day) [-\u2013\u2014] /iu,
@@ -244,6 +250,16 @@ function compile() {
     ownOffices: new GatedPattern(
       / closed\b/iu,
       String.raw`^(?:(?:all|the|our|its) ){0,2}(?<owner>(?:[\p{L}&'-]+ ){0,8}?)${offices}(?: and (?:the |our )?${offices})?(?: (?:will be|are))? closed(?: on ${statedDay}(?: and (?:on )?${statedDay})?)?$`,
+      "iu",
+    ),
+    /** A label alone on the line above a closure. */
+    openingLabel:
+      /^(?:(?:christmas|new year(?:'?s)?|thanksgiving|eve|day|holiday|service|schedule|closure) ){1,5}(?:announcement|notice|alert|update|reminder|advisory):$/iu,
+    /** What a closure of every route also covers, which narrows nothing. */
+    alsoClosed: /(?<=^all [^,.;:]{1,40}),? including [^.;:]{1,80},(?= (?:will be|are) closed\b)/iu,
+    closedFor: new GatedPattern(
+      / closed for /iu,
+      String.raw`(?<= closed) for (?:the )?(?:${HOLIDAY}|new year|holidays?)(?: holidays?)?(?=,? (?:on )?(?:${WEEKDAY}|${MONTH})\b)`,
       "iu",
     ),
     /** An opening line that only says a holiday notice follows. */
@@ -372,7 +388,7 @@ function compile() {
     subject:
       /^(?<subject>.+) will not (?:(?:be )?(?:operate|run|operating|running)|(?:operate|provide) (?:(?:bus|transit|public) )?service)$/iu,
     everything:
-      /^(?:we|(?:the )?buses|(?:all )?(?:bus|transit) services?|all (?:(?:bus|transit|fixed[- ]route) )?(?:routes|services?|buses)|all fixed routes)$/iu,
+      /^(?:we|(?:the )?buses|(?:all )?(?:bus|transit) services?|all (?:(?:of )?our )?(?:(?:bus|transit|fixed[- ]route) )?(?:routes|services?|buses|lines)(?: and (?:routes|services|buses))?|all (?:(?:of )?our )?fixed routes)$/iu,
     /** A time that bounds only its own day, as in "no trips after 8 p.m. on December 24". */
     dayTime: new RegExp(
       String.raw`\b(?:after|before) (?:about )?(?:\d{1,2}(?::\d{2})? ?[ap](?:\.m\.|m\b)|noon\b)(?= (?:on )?(?:(?:${WEEKDAY}|${MONTH}|${HOLIDAY})\b|\d{1,2}/\d))`,
@@ -486,12 +502,26 @@ function withoutOwnLabel(title: string, agency: Agency): string {
 /** What an agency's name may stand before, as in "no Fictional Transit bus service". */
 const ownBuses = /(?<=\S) (?:bus services?|bus ?$|buses$|services$)/iu;
 
+/** True for words such as "all routes" or "all FT lines", or the agency's name alone. */
+function namesWholeService(words: string, agency: Agency): boolean {
+  // Where buses run beside trains, "all lines" may be the trains alone, and "all buses" are a part.
+  if (/\blines$/iu.test(words) && (agency.modes?.length ?? 1) > 1) return false;
+  if (agency.modes?.some((mode) => mode !== "bus") && /\bbus(?:es)?\b/iu.test(words)) return false;
+  const { everything, allOf } = compiled!;
+  const all = allOf.exec(words)?.groups?.name;
+  return (
+    everything.test(words) ||
+    namesAgency(all ?? words.replace(ownBuses, ""), agency) ||
+    (all !== undefined && namesAgency(all.replace(ownBuses, ""), agency))
+  );
+}
+
 /** True only for wording that covers everything the agency runs. */
 function isWholeService(core: string | undefined, agency: Agency): boolean {
   if (!core) return false;
   // Other modes may still run while buses don't.
   if (agency.modes?.some((mode) => mode !== "bus") && /\bbus(?:es)?\b/iu.test(core)) return false;
-  const { noService, anyService, closedAgency, subject, everything } = compiled!;
+  const { noService, anyService, closedAgency, subject } = compiled!;
   if (/^we(?:'re| are| will)\b/iu.test(core)) return true;
   const what = noService.exec(core)?.groups?.what;
   // "No Ours or Theirs service" stops ours, whatever else it names.
@@ -504,13 +534,13 @@ function isWholeService(core: string | undefined, agency: Agency): boolean {
   const service = closed && serviceWithOffices(closed);
   if (
     service &&
-    (everything.test(service) || namesAgency(service.replace(/ (?:bus )?services?$/iu, ""), agency))
+    (namesWholeService(service, agency) ||
+      namesAgency(service.replace(/ (?:bus )?services?$/iu, ""), agency))
   )
     return true;
   const named = closed ?? subject.exec(core)?.groups?.subject;
   if (named === undefined) return false;
-  const all = compiled!.allOf.exec(named)?.groups?.name;
-  return everything.test(named) || namesAgency(all ?? named.replace(ownBuses, ""), agency);
+  return namesWholeService(named, agency);
 }
 
 /** True when only offices close, which the agency shares with its city. */
@@ -1033,6 +1063,7 @@ function saysNothingOfService(sentence: string, agency: Agency): boolean {
   if (isBesideService(sentence) || isSeasonNote(sentence) || isHolidayLine(sentence)) return true;
   if (/ schedules?$/iu.test(sentence) && isHolidayLabel(sentence)) return true;
   const bare = plain(sentence).replace(/[.!]$/u, "");
+  if (compiled!.openingLabel.test(bare)) return true;
   const owner = ownOffices.exec(bare)?.groups?.owner;
   // "Metro and its offices" also closes what runs, so only the name itself may own them.
   if (owner !== undefined) return !owner || isOwnName(owner.trim().replace(/'s?$/u, ""), agency);
@@ -1350,6 +1381,7 @@ function sentenceClosures(
     (scheduled !== undefined && namesAgency(scheduled, agency)) ||
     (timetabled !== undefined && namesAgency(timetabled, agency)) ||
     compiled!.plainTitle.test(title) ||
+    (/^all /iu.test(title) && namesWholeService(title, agency)) ||
     // Some boards mark where they cut the text short to make the title.
     key(alert.description).startsWith(key(alert.title)) ||
     key(text).startsWith(key(title.replace(/\s*(?:\u2026|\.{3})$/u, ""))) ||
@@ -1425,7 +1457,11 @@ function sentenceClosures(
   const split = (sentence: string) =>
     splitJoinedLoss(sentence, agency).flatMap(splitListedLoss).flatMap(splitDays);
   /** Numeric days are spelled out only where that closes a day, as other readers take them bare. */
-  const withNamedDays = (sentence: string): readonly string[] => {
+  const withNamedDays = (stated: string): readonly string[] => {
+    const { opening, alsoClosed, closedFor } = compiled!;
+    const bare = stated.replace(opening, "").replace(alsoClosed, "").replace(closedFor, "");
+    const isBareClosure = bare !== stated && split(bare).every((one) => readOne(one).isClosure);
+    const sentence = isBareClosure ? bare : stated;
     const written = split(sentence);
     const spelled = named(sentence);
     if (spelled === sentence || written.some((one) => typeof readOne(one).reading === "object"))
