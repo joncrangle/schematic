@@ -1,0 +1,773 @@
+{
+  "viewBoxWidth": 1720,
+  "viewBoxHeight": 1080,
+  "lines": [
+    {
+      "id": "7130",
+      "name": "Blue Route",
+      "color": "#000FFF",
+      "points": [
+        {
+          "x": 1300,
+          "y": 840
+        },
+        {
+          "x": 1100,
+          "y": 640
+        },
+        {
+          "x": 1100,
+          "y": 560
+        },
+        {
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 800,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "7131",
+      "name": "Red Route",
+      "color": "#ED1A1A",
+      "points": [
+        {
+          "x": 1300,
+          "y": 840
+        },
+        {
+          "x": 900,
+          "y": 900
+        },
+        {
+          "x": 560,
+          "y": 900
+        },
+        {
+          "x": 500,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "7127",
+      "name": "Green Route",
+      "color": "#07D262",
+      "points": [
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 560,
+          "y": 540
+        },
+        {
+          "x": 500,
+          "y": 600
+        },
+        {
+          "x": 500,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "7129",
+      "name": "Orange Route",
+      "color": "#F87217",
+      "points": [
+        {
+          "x": 500,
+          "y": 840
+        },
+        {
+          "x": 800,
+          "y": 540
+        },
+        {
+          "x": 800,
+          "y": 420
+        },
+        {
+          "x": 800,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "14112",
+      "name": "Yellow Route",
+      "color": "#FEDC0A",
+      "points": [
+        {
+          "x": 500,
+          "y": 840
+        },
+        {
+          "x": 800,
+          "y": 540
+        },
+        {
+          "x": 800,
+          "y": 420
+        },
+        {
+          "x": 800,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "7128",
+      "name": "Brown Route",
+      "color": "#996600",
+      "points": [
+        {
+          "x": 500,
+          "y": 120
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 800,
+          "y": 420
+        },
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 1100,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "77089",
+      "name": "Pink Route",
+      "color": "#E02089",
+      "points": [
+        {
+          "x": 1300,
+          "y": 420
+        },
+        {
+          "x": 1000,
+          "y": 420
+        },
+        {
+          "x": 900,
+          "y": 360
+        },
+        {
+          "x": 800,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "77383",
+      "name": "Lot 9 Shuttle",
+      "color": "#B2FFFF",
+      "points": [
+        {
+          "x": 1100,
+          "y": 560
+        },
+        {
+          "x": 1300,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "7135",
+      "name": "Lot 20 Shuttle",
+      "color": "#7F00FF",
+      "points": [
+        {
+          "x": 1100,
+          "y": 560
+        },
+        {
+          "x": 1300,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "76652",
+      "name": "Enfield-Canaan Commuter",
+      "color": "#757575",
+      "points": [
+        {
+          "x": 1300,
+          "y": 840
+        },
+        {
+          "x": 1440,
+          "y": 840
+        },
+        {
+          "x": 1560,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "17098",
+      "name": "Downtown Shuttle",
+      "color": "#D034D0",
+      "points": [
+        {
+          "x": 600,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 420
+        },
+        {
+          "x": 1000,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "76655",
+      "name": "Blue-Red Route",
+      "color": "#77158D",
+      "points": [
+        {
+          "x": 300,
+          "y": 960
+        },
+        {
+          "x": 420,
+          "y": 840
+        },
+        {
+          "x": 500,
+          "y": 840
+        },
+        {
+          "x": 900,
+          "y": 880
+        },
+        {
+          "x": 1300,
+          "y": 840
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "lebanon",
+      "name": "Lebanon City Hall",
+      "x": 1300,
+      "y": 840,
+      "lines": ["7130", "7131", "76652", "76655"],
+      "label": {
+        "x": 1328,
+        "y": 845,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dhmc",
+      "name": "DHMC",
+      "x": 1100,
+      "y": 560,
+      "lines": ["7130", "77383", "7135"],
+      "label": {
+        "x": 1074,
+        "y": 590,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vail",
+      "name": "Vail / Medical School",
+      "x": 800,
+      "y": 300,
+      "lines": ["7130", "7127", "7128", "77089", "17098"],
+      "label": {
+        "x": 826,
+        "y": 305,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hanover",
+      "name": "Hanover Inn",
+      "x": 800,
+      "y": 420,
+      "lines": ["7129", "14112", "7128", "17098"],
+      "label": {
+        "x": 822,
+        "y": 462,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "maynard",
+      "name": "Maynard Street",
+      "x": 800,
+      "y": 220,
+      "lines": ["7129", "14112"],
+      "label": {
+        "x": 800,
+        "y": 190,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kendal",
+      "name": "Kendal",
+      "x": 1100,
+      "y": 120,
+      "lines": ["7128"],
+      "label": {
+        "x": 1100,
+        "y": 90,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "park-ride",
+      "name": "Turnpike Rd Park & Ride",
+      "x": 500,
+      "y": 120,
+      "lines": ["7128"],
+      "label": {
+        "x": 500,
+        "y": 90,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wlebanon",
+      "name": "West Lebanon",
+      "x": 500,
+      "y": 840,
+      "lines": ["7127", "7129", "14112", "76655"],
+      "label": {
+        "x": 476,
+        "y": 806,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 300,
+      "y": 960,
+      "lines": ["76655"],
+      "label": {
+        "x": 300,
+        "y": 1002,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bjs",
+      "name": "BJ's / Route 12A",
+      "x": 500,
+      "y": 960,
+      "lines": ["7131"],
+      "label": {
+        "x": 500,
+        "y": 1002,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "canaan",
+      "name": "Canaan Church",
+      "x": 1560,
+      "y": 960,
+      "lines": ["76652"],
+      "label": {
+        "x": 1560,
+        "y": 1002,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lot9",
+      "name": "Lot 9",
+      "x": 1300,
+      "y": 420,
+      "lines": ["77089", "77383"],
+      "label": {
+        "x": 1328,
+        "y": 425,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lot20",
+      "name": "Lot 20",
+      "x": 1300,
+      "y": 560,
+      "lines": ["7135"],
+      "label": {
+        "x": 1328,
+        "y": 565,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dewey",
+      "name": "Dewey Lot",
+      "x": 600,
+      "y": 300,
+      "lines": ["17098"],
+      "label": {
+        "x": 574,
+        "y": 296,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "thompson",
+      "name": "Thompson Lot",
+      "x": 1000,
+      "y": 420,
+      "lines": ["17098"],
+      "label": {
+        "x": 1026,
+        "y": 424,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "7130",
+      "num": "Blue",
+      "x": 950,
+      "y": 460,
+      "color": "#000FFF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7131",
+      "num": "Red",
+      "x": 760,
+      "y": 900,
+      "color": "#ED1A1A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7127",
+      "num": "Green",
+      "x": 500,
+      "y": 700,
+      "color": "#07D262",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7129",
+      "num": "Orange",
+      "x": 620,
+      "y": 720,
+      "color": "#F87217",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14112",
+      "num": "Yellow",
+      "x": 700,
+      "y": 630,
+      "color": "#FEDC0A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7128",
+      "num": "Brown",
+      "x": 950,
+      "y": 200,
+      "color": "#996600",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77089",
+      "num": "Pink",
+      "x": 1150,
+      "y": 420,
+      "color": "#E02089",
+      "textColor": "#000000"
+    },
+    {
+      "line": "77383",
+      "num": "Lot 9",
+      "x": 1200,
+      "y": 490,
+      "color": "#B2FFFF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7135",
+      "num": "Lot 20",
+      "x": 1200,
+      "y": 560,
+      "color": "#7F00FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "76652",
+      "num": "Enfield-Canaan",
+      "x": 1500,
+      "y": 900,
+      "color": "#757575",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "17098",
+      "num": "Downtown Shuttle",
+      "x": 700,
+      "y": 300,
+      "color": "#D034D0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "76655",
+      "num": "Blue-Red",
+      "x": 800,
+      "y": 870,
+      "color": "#77158D",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "7130": ["lebanon", "dhmc", "vail"],
+    "7131": ["lebanon", "bjs"],
+    "7127": ["vail", "wlebanon"],
+    "7129": ["wlebanon", "hanover", "maynard"],
+    "14112": ["wlebanon", "hanover", "maynard"],
+    "7128": ["park-ride", "hanover", "vail", "kendal"],
+    "77089": ["lot9", "vail"],
+    "77383": ["dhmc", "lot9"],
+    "7135": ["dhmc", "lot20"],
+    "76652": ["lebanon", "canaan"],
+    "17098": ["dewey", "vail", "hanover", "thompson"],
+    "76655": ["walmart", "wlebanon", "lebanon"]
+  },
+  "stationAliases": {
+    "id:2388346": "lebanon",
+    "id:4258293": "lebanon",
+    "id:2388449": "dhmc",
+    "id:2388325": "vail",
+    "id:2388405": "hanover",
+    "id:2388454": "maynard",
+    "id:2388323": "kendal",
+    "id:2388460": "park-ride",
+    "id:2388434": "wlebanon",
+    "id:2388442": "walmart",
+    "id:2388444": "bjs",
+    "id:2388329": "canaan",
+    "id:2429130": "lot9",
+    "id:2429129": "lot9",
+    "id:2429134": "lot20",
+    "id:2388508": "dewey",
+    "id:2388501": "thompson"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1720,
+      "minY": 0,
+      "maxY": 1080
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -72.3254,
+    "refLonEast": -72.01419,
+    "refXWest": 500,
+    "refXEast": 1560,
+    "refLatNorth": 43.72917,
+    "refLatSouth": 43.62471,
+    "refYNorth": 120,
+    "refYSouth": 960
+  },
+  "stationIndex": [
+    {
+      "id": "2388444",
+      "schematicId": "bjs",
+      "name": "BJ's / Route 12A",
+      "lat": 43.6272641,
+      "lon": -72.3254038,
+      "lines": ["7131"],
+      "platformIds": ["2388444"],
+      "departureRouteIds": ["7131", "76655"]
+    },
+    {
+      "id": "2388329",
+      "schematicId": "canaan",
+      "name": "Canaan Church",
+      "lat": 43.6465009,
+      "lon": -72.0141935,
+      "lines": ["76652"],
+      "platformIds": ["2388329"],
+      "departureRouteIds": ["76652"]
+    },
+    {
+      "id": "2388508",
+      "schematicId": "dewey",
+      "name": "Dewey Lot",
+      "lat": 43.7094605,
+      "lon": -72.2820177,
+      "lines": ["17098"],
+      "platformIds": ["2388508"],
+      "departureRouteIds": ["17098"]
+    },
+    {
+      "id": "2388449",
+      "schematicId": "dhmc",
+      "name": "DHMC",
+      "lat": 43.6756075,
+      "lon": -72.2721562,
+      "lines": ["7130", "7135", "77383"],
+      "platformIds": ["2388449"],
+      "departureRouteIds": ["7130", "7135", "76655"]
+    },
+    {
+      "id": "2388405",
+      "schematicId": "hanover",
+      "name": "Hanover Inn",
+      "lat": 43.7023595,
+      "lon": -72.2883282,
+      "lines": ["14112", "17098", "7128", "7129"],
+      "platformIds": ["2388405"],
+      "departureRouteIds": ["14112", "17098", "7127", "7128", "7129", "76655"]
+    },
+    {
+      "id": "2388323",
+      "schematicId": "kendal",
+      "name": "Kendal",
+      "lat": 43.7291705,
+      "lon": -72.2679359,
+      "lines": ["7128"],
+      "platformIds": ["2388323"],
+      "departureRouteIds": ["7128"]
+    },
+    {
+      "id": "lebanon",
+      "schematicId": "lebanon",
+      "name": "Lebanon City Hall",
+      "lat": 43.6429841,
+      "lon": -72.2514895,
+      "lines": ["7130", "7131", "76652", "76655"],
+      "platformIds": ["2388346", "4258293"],
+      "departureRouteIds": ["7130", "7131", "76652", "76655"]
+    },
+    {
+      "id": "2429134",
+      "schematicId": "lot20",
+      "name": "Lot 20",
+      "lat": 43.6741459,
+      "lon": -72.2664235,
+      "lines": ["7135"],
+      "platformIds": ["2429134"],
+      "departureRouteIds": ["7135"]
+    },
+    {
+      "id": "lot9",
+      "schematicId": "lot9",
+      "name": "Lot 9",
+      "lat": 43.68495650983601,
+      "lon": -72.2658897635634,
+      "lines": ["77089", "77383"],
+      "platformIds": ["2429129", "2429130"],
+      "departureRouteIds": ["77089", "77383"]
+    },
+    {
+      "id": "2388454",
+      "schematicId": "maynard",
+      "name": "Maynard Street",
+      "lat": 43.707535,
+      "lon": -72.2873962,
+      "lines": ["14112", "7129"],
+      "platformIds": ["2388454"],
+      "departureRouteIds": ["14112", "17098", "7127", "7128", "7129", "7130", "76655"]
+    },
+    {
+      "id": "2388501",
+      "schematicId": "thompson",
+      "name": "Thompson Lot",
+      "lat": 43.700033,
+      "lon": -72.2800135,
+      "lines": ["17098"],
+      "platformIds": ["2388501"],
+      "departureRouteIds": ["17098"]
+    },
+    {
+      "id": "2388460",
+      "schematicId": "park-ride",
+      "name": "Turnpike Rd Park & Ride",
+      "lat": 43.7249077,
+      "lon": -72.3150735,
+      "lines": ["7128"],
+      "platformIds": ["2388460"],
+      "departureRouteIds": ["7128"]
+    },
+    {
+      "id": "2388325",
+      "schematicId": "vail",
+      "name": "Vail / Medical School",
+      "lat": 43.7079458,
+      "lon": -72.284536,
+      "lines": ["17098", "7127", "7128", "7130", "77089"],
+      "platformIds": ["2388325"],
+      "departureRouteIds": ["17098", "7127", "7128", "7130", "76655"]
+    },
+    {
+      "id": "2388442",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 43.624711,
+      "lon": -72.3228912,
+      "lines": ["76655"],
+      "platformIds": ["2388442"],
+      "departureRouteIds": ["7131", "76655"]
+    },
+    {
+      "id": "2388434",
+      "schematicId": "wlebanon",
+      "name": "West Lebanon",
+      "lat": 43.648133347,
+      "lon": -72.310205473,
+      "lines": ["14112", "7127", "7129", "76655"],
+      "platformIds": ["2388434"],
+      "departureRouteIds": ["14112", "7127", "7129", "7131", "76655"]
+    }
+  ]
+}
