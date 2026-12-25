@@ -1937,6 +1937,13 @@ These run after decoding, for direct and daemon sources alike:
   After a closure that was read, "Regular service resumes the day after Thanksgiving", "the following
   day" or "the next business day" casts no doubt on it and never moves its end. The holiday must be
   one of the closed days. A route, limited service or "may resume" still leaves the notice in doubt.
+  A later date does the same, with or without its hour, as in "Service resumes December 28 at 5 a.m."
+  The days before it aren't stated closed, so they rate normal.
+
+  "Closed December 25", "CLOSED: December 25" and "Closed on Christmas Day" name nobody. They close
+  the agency only when its title is a holiday or service label or the agency's name, every other
+  sentence is a greeting, a resumption or another such closure, and the feed selects no route or
+  stop. Any other word, such as an office, a street or a place, leaves the notice unread.
 
   A day may head its own suspension, as in "Monday, January 18th - FT service will
   be suspended in honor of Martin Luther King Jr.'s birthday". The weekday must

@@ -1475,12 +1475,26 @@ function compileSuspension() {
       String.raw`^${opening}(?:(?!(?:\p{L}+ )*regular )(?:(?<what>${plainKind}services?)|(?<subject>${words})) (?:will not be|won't be|is not|are not|isn't|aren't)|(?:there (?:will be|is) )?no (?<lost>(?!(?:\p{L}+ )*regular )${plainKind}services?)(?: (?:will be|is|are))?) (?:provided|offered|available|operated) (?:on )?(?<days>${days})${reason}$`,
       "iu",
     ),
-    /** Service back after a closure, on a day worded only by the closure or its holiday. */
+    /** Service back after a closure, on a date or a day worded only by the closure or its holiday. */
     resumption: new GatedPattern(
       / (?:resumes?|returns?) /iu,
       String.raw`^(?:(?:regular|normal|full|bus) ){0,2}services? (?:will )?(?:resumes?|returns?) (?:on )?the (?:(?:following|next) (?:business )?day|day after (?:the )?(?<holiday>[\p{L}' ]{4,40}?)(?: holiday)?)$`,
       "iu",
     ),
+    datedResumption: new GatedPattern(
+      / (?:resumes?|returns?) .*\d/iu,
+      String.raw`^(?:(?:regular|normal|full|bus) ){0,2}services? (?:will )?(?:resumes?|returns?) (?:on )?(?:(?<weekday>${WEEKDAY}),? )?(?<date>${MONTH} \d{1,2})(?:st|nd|rd|th)?(?:,? (?<year>\d{4}))?(?:,? at (?:\d{1,2}(?::\d{2})? ?[ap]\.?m\.?|noon))?$`,
+      "iu",
+    ),
+    /** A closure that names nobody, as in "Closed December 25" or "CLOSED: December 25". */
+    bareClosure: new GatedPattern(
+      /^closed\b/iu,
+      String.raw`^closed(?::| on)? (?<days>${days})$`,
+      "iu",
+    ),
+    /** Anything beside the network that a closure without a subject could be about. */
+    otherSubject:
+      /\b(?:offices?|lobb(?:y|ies)|counters?|customer|cent(?:er|re)s?|stations?|stops?|elevators?|escalators?|lifts?|roads?|streets?|avenues?|highways?|lanes?|bridges?|tunnels?|ramps?|trails?|park(?:s|ing|-and-ride)?|lots?|garages?|routes?|lines?|areas?|zones?|paratransit|dial-a-ride|on-demand|shuttles?|trolleys?|trips?|terminals?|platforms?|entrances?|depots?|facilit(?:y|ies)|buildings?|halls?|librar(?:y|ies)|museums?|pools?|schools?|stores?|shops?|kiosks?|booths?|windows?|desks?|tickets?|pass(?:es)?|sales?|phones?|call|hours|city|town|county|detours?)\b/iu,
     /** Its day put first, as in "On November 26, service will be suspended". */
     leadingDay: new GatedPattern(
       /\b(?:suspend|provided|offered|available|operated)/iu,
@@ -1574,8 +1588,8 @@ export function datedSuspension(sentence: string) {
 }
 
 /**
- * True for "Regular service resumes the day after Thanksgiving" or "the next business day", which
- * only says that service is back after these closed days. A holiday must be one of them.
+ * True for "Regular service resumes the day after Thanksgiving", "the next business day" or a later
+ * date, which only says that service is back after these closed days. A holiday must be one of them.
  */
 export function resumesAfter(
   sentence: string,
@@ -1583,10 +1597,45 @@ export function resumesAfter(
   country: string | undefined,
 ): boolean {
   const read = suspensionWording().resumption.exec(bareOf(sentence));
-  if (!read || days.length === 0) return false;
+  if (days.length === 0) return false;
+  if (!read) return resumesOnDate(sentence, Math.max(...days));
   const holiday = read.groups?.holiday;
   return !holiday || days.some((day) => holidayDates(holiday, day, country).includes(day));
 }
+
+/** True when service resumes on a date after the last closed day, which its weekday must match. */
+function resumesOnDate(sentence: string, last: number): boolean {
+  const { weekday, date, year } =
+    suspensionWording().datedResumption.exec(bareOf(sentence))?.groups ?? {};
+  if (!date) return false;
+  const closed = new Date(last).getUTCFullYear();
+  // Without a year it is the first such date from the closed day on, and soon.
+  const day = (year ? [Number(year)] : [closed, closed + 1])
+    .map((candidate) => Date.parse(`${date} ${candidate} UTC`))
+    .find((candidate) => year || candidate >= last);
+  return (
+    day !== undefined &&
+    day > last &&
+    day - last <= NEAR &&
+    (!weekday || WEEKDAYS[new Date(day).getUTCDay()] === weekday.slice(0, 3).toLowerCase())
+  );
+}
+
+/** The days of a closure that names nobody, undefined for any other sentence. */
+export function bareClosedDays(sentence: string): string | undefined {
+  const { bareClosure, suspendedDay } = suspensionWording();
+  const days = bareClosure.exec(bareOf(sentence))?.groups?.days;
+  const isDated = [...(days ?? "").matchAll(suspendedDay)].every(({ groups }) =>
+    isHolidaysOwn(withoutWeekday(groups!.date!), groups!.holiday!),
+  );
+  return isDated ? days : undefined;
+}
+/** True for service back after some closure, whatever its days. */
+export const isResumption = (sentence: string): boolean =>
+  suspensionWording().resumption.test(bareOf(sentence)) ||
+  suspensionWording().datedResumption.test(bareOf(sentence));
+export const namesOtherSubject = (text: string): boolean =>
+  suspensionWording().otherSubject.test(plain(text));
 
 /** True for another schedule without a day of its own, which may run where service isn't provided. */
 export const namesOtherSchedule = (sentence: string): boolean =>

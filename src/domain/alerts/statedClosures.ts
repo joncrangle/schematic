@@ -61,6 +61,9 @@ import {
   headlinesClosedDay,
   namesOtherSchedule,
   resumesAfter,
+  bareClosedDays,
+  isResumption,
+  namesOtherSubject,
   withListedHolidays,
   datedSuspension,
   withDatedWeekdays,
@@ -681,6 +684,50 @@ function suspensionOf(
     ? plain.sentences
     : undefined;
 }
+
+/**
+ * True when nothing in the notice, its title included, says that "Closed December 25" may be about
+ * anything but the agency. Every other sentence must be one known to say nothing of the kind.
+ */
+function closesAgencyBarely(alert: GenericAlert, text: string, agency: Agency): boolean {
+  const { title } = alert;
+  if (!/\bclosed\b/iu.test(`${title}\n${text}`) || namesRoutes(alert)) return false;
+  const own = [title, ...sentencesOf(text)].map((sentence) =>
+    withoutLastStop(withoutOwnName(plain(withoutEmoji(sentence)), agency)),
+  );
+  if (!own.some((sentence) => bareClosedDays(sentence) !== undefined)) return false;
+  return own.every(
+    (sentence) =>
+      bareClosedDays(sentence) !== undefined ||
+      isOwnName(sentence, agency) ||
+      (!namesOtherSubject(sentence) &&
+        (isHolidayLabel(sentence) ||
+          /^holiday (?:closed|closures?|closings?)$/iu.test(sentence) ||
+          isResumption(sentence) ||
+          GREETING.test(sentence) ||
+          isBesideService(sentence) ||
+          isSeasonNote(sentence) ||
+          isHolidayLine(sentence) ||
+          /^\[[^\]]*\]\([^)]*\)$/u.test(sentence))),
+  );
+}
+const GREETING =
+  /^(?:happy|merry|season['\u2019]?s greetings|(?:please )?have a|enjoy|we wish|wishing|thank you)\b(?!.*\b(?:clos\w+|open\w*|run\w*|operat\w*)\b)[\p{L}'\u2019&, ]{0,80}$/iu;
+const withoutLastStop = (sentence: string) => sentence.replace(/[.!]+$/u, "");
+
+/** Gives a closure that names nobody the agency as its subject. */
+const withClosureSubject = (text: string): string =>
+  text
+    .split(/\r?\n/u)
+    .flatMap((line) =>
+      /^closed\b|[.!] +closed\b/iu.test(line)
+        ? sentencesOf(line).map((sentence) => {
+            const days = bareClosedDays(sentence);
+            return days ? `We are closed on ${days}.` : sentence;
+          })
+        : [line],
+    )
+    .join("\n");
 
 const mayLoseDay = (text: string): boolean =>
   /\b(?:suspend|(?:provided|offered|available|operated) (?:on )?\p{L}|(?:provided|offered|available|operated)[.!]?$)/imu.test(
@@ -1912,8 +1959,8 @@ export function addedClosures(
   /** The closed days are certain, near and in the feed's period, and nothing else is lost. */
   readonly isOnlyLoss: boolean;
   /**
-   * A closed day is worded as service suspended or not provided, or by its holiday alone, or the
-   * notice says that service is back after it without a date.
+   * A closed day is worded as service suspended or not provided, or by its holiday alone or
+   * without a subject, or the notice says that service is back after it.
    */
   readonly isNamedLoss: boolean;
 } {
@@ -1934,6 +1981,7 @@ export function addedClosures(
   const country = agency.jurisdiction?.country;
   const isNamedDay =
     losesStatedDay(text, agency) || withListedHolidays(unlisted, publication, country) !== unlisted;
+  const isBare = closesAgencyBarely(alert, text, agency);
   const hasRoutes = namesRoutes(alert);
   const table =
     readable === undefined
@@ -1960,9 +2008,24 @@ export function addedClosures(
       }
     : readable === undefined
       ? { closures: new Map<number, string>(), isDoubted: true, isOnlyLoss: false }
-      : sentenceClosures(alert, text, publication, agency, now, isUndeclared);
+      : sentenceClosures(
+          isBare
+            ? {
+                ...alert,
+                title: isOwnName(alert.title, agency)
+                  ? PLACEHOLDER_ALERT_TITLE
+                  : withClosureSubject(alert.title),
+              }
+            : alert,
+          isBare ? withClosureSubject(text) : text,
+          publication,
+          agency,
+          now,
+          isUndeclared,
+        );
   const isNamedLoss =
     isNamedDay ||
+    isBare ||
     sentencesOf(text).some((sentence) =>
       resumesAfter(sentence, [...stated.closures.keys()], country),
     );

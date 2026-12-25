@@ -3900,6 +3900,179 @@
       "title": "Holiday Service",
       "description": "Service on Route 5 is suspended on December 25, 2026. Service resumes the next day.",
       "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Holiday Service",
+      "description": "Closed December 25.",
+      "reads": ["notice read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Holiday Service",
+      "description": "CLOSED: December 25",
+      "reads": ["notice read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Holiday Service",
+      "description": "Closed on Christmas Day. Happy holidays!",
+      "reads": ["notice read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Holiday Service",
+      "description": "Closed Friday, December 25, 2026, and Friday, January 1, 2027. Service resumes January 4 at 5 a.m.",
+      "reads": [
+        "notice read",
+        "2026-12-25 closed everywhere NO_SERVICE",
+        "2027-01-01 closed everywhere NO_SERVICE"
+      ]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Holiday Service",
+      "description": "Elm Plaza\nClosed December 25.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Holiday Service",
+      "description": "Closed December 25. The office will reopen Monday.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Holiday Service",
+      "description": "Closed December 25. Route 5 will run.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Holiday Service",
+      "description": "Closed December 25 until noon.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Holiday Service",
+      "description": "Closed December 25 through January 1.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Holiday Service",
+      "description": "Closed Monday, December 25, 2026.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Fictional Area Transit",
+      "description": "Closed December 25.",
+      "reads": ["notice read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "CLOSED: December 25",
+      "description": "Happy holidays!",
+      "reads": ["notice read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Holiday Hours",
+      "description": "Closed December 25.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Customer Service",
+      "description": "Closed December 25.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Elm Street Bridge",
+      "description": "Closed December 25.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Elevator",
+      "description": "Closed December 25.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Park-and-ride",
+      "description": "Closed December 25.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Paratransit",
+      "description": "Closed December 25.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Closure",
+      "description": "Closed December 25.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Elm Plaza",
+      "description": "Closed December 25.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-10T12:00",
+      "starts": "2026-12-01T09:00",
+      "title": "Holiday Service",
+      "description": "Closed December 25.",
+      "routeIds": ["101"],
+      "reads": ["notice routes 101"]
     }
   ]
 }
