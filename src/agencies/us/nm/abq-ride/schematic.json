@@ -1,0 +1,2331 @@
+{
+  "viewBoxWidth": 3340,
+  "viewBoxHeight": 1560,
+  "lines": [
+    {
+      "id": "4331",
+      "name": "777 – ART Green Line",
+      "color": "#2E9E3F",
+      "points": [
+        {
+          "x": 300,
+          "y": 960
+        },
+        {
+          "x": 3070,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "4330",
+      "name": "766 – ART Red Line",
+      "color": "#EC0000",
+      "points": [
+        {
+          "x": 300,
+          "y": 960
+        },
+        {
+          "x": 1980,
+          "y": 960
+        },
+        {
+          "x": 1980,
+          "y": 710
+        }
+      ]
+    },
+    {
+      "id": "4322",
+      "name": "50 – Airport / Downtown",
+      "color": "#71220F",
+      "points": [
+        {
+          "x": 920,
+          "y": 960
+        },
+        {
+          "x": 1260,
+          "y": 960
+        },
+        {
+          "x": 1260,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "4321",
+      "name": "5 – Montgomery / Carlisle",
+      "color": "#D9431B",
+      "points": [
+        {
+          "x": 3070,
+          "y": 440
+        },
+        {
+          "x": 1440,
+          "y": 440
+        },
+        {
+          "x": 1440,
+          "y": 800
+        },
+        {
+          "x": 980,
+          "y": 800
+        },
+        {
+          "x": 920,
+          "y": 860
+        },
+        {
+          "x": 920,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "4333",
+      "name": "8 – Menaul",
+      "color": "#7B097B",
+      "points": [
+        {
+          "x": 3070,
+          "y": 440
+        },
+        {
+          "x": 3070,
+          "y": 560
+        },
+        {
+          "x": 3010,
+          "y": 620
+        },
+        {
+          "x": 760,
+          "y": 620
+        },
+        {
+          "x": 680,
+          "y": 700
+        },
+        {
+          "x": 680,
+          "y": 720
+        },
+        {
+          "x": 820,
+          "y": 860
+        },
+        {
+          "x": 920,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "4340",
+      "name": "11 – Lomas",
+      "color": "#800080",
+      "points": [
+        {
+          "x": 3070,
+          "y": 800
+        },
+        {
+          "x": 980,
+          "y": 800
+        },
+        {
+          "x": 920,
+          "y": 860
+        },
+        {
+          "x": 920,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "4301",
+      "name": "10 – North 4th St",
+      "color": "#C30000",
+      "points": [
+        {
+          "x": 920,
+          "y": 960
+        },
+        {
+          "x": 920,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "4300",
+      "name": "1 – Juan Tabo",
+      "color": "#B85F1E",
+      "points": [
+        {
+          "x": 2520,
+          "y": 280
+        },
+        {
+          "x": 2690,
+          "y": 280
+        },
+        {
+          "x": 2790,
+          "y": 380
+        },
+        {
+          "x": 2790,
+          "y": 960
+        },
+        {
+          "x": 2790,
+          "y": 1020
+        },
+        {
+          "x": 2830,
+          "y": 1060
+        },
+        {
+          "x": 2970,
+          "y": 1060
+        },
+        {
+          "x": 3070,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "4312",
+      "name": "2 – Eubank / Ventura",
+      "color": "#DC5D2E",
+      "points": [
+        {
+          "x": 2520,
+          "y": 280
+        },
+        {
+          "x": 2520,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "4976",
+      "name": "14 – San Mateo",
+      "color": "#420080",
+      "points": [
+        {
+          "x": 1710,
+          "y": 280
+        },
+        {
+          "x": 1710,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "4317",
+      "name": "31 – Wyoming",
+      "color": "#852300",
+      "points": [
+        {
+          "x": 2250,
+          "y": 220
+        },
+        {
+          "x": 2250,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "4308",
+      "name": "157 – Cottonwood / Montaño / Uptown",
+      "color": "#008047",
+      "points": [
+        {
+          "x": 1980,
+          "y": 1080
+        },
+        {
+          "x": 1980,
+          "y": 440
+        },
+        {
+          "x": 460,
+          "y": 440
+        },
+        {
+          "x": 380,
+          "y": 360
+        },
+        {
+          "x": 380,
+          "y": 220
+        },
+        {
+          "x": 460,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "4307",
+      "name": "155 – Coors",
+      "color": "#C46A00",
+      "points": [
+        {
+          "x": 460,
+          "y": 140
+        },
+        {
+          "x": 460,
+          "y": 1360
+        }
+      ]
+    },
+    {
+      "id": "4311",
+      "name": "198 – 98th / Dennis Chavez",
+      "color": "#1B8F1B",
+      "points": [
+        {
+          "x": 300,
+          "y": 960
+        },
+        {
+          "x": 220,
+          "y": 960
+        },
+        {
+          "x": 160,
+          "y": 1020
+        },
+        {
+          "x": 160,
+          "y": 1300
+        },
+        {
+          "x": 220,
+          "y": 1360
+        },
+        {
+          "x": 460,
+          "y": 1360
+        }
+      ]
+    },
+    {
+      "id": "4324",
+      "name": "53 – Isleta",
+      "color": "#2390CF",
+      "points": [
+        {
+          "x": 920,
+          "y": 960
+        },
+        {
+          "x": 920,
+          "y": 1040
+        },
+        {
+          "x": 800,
+          "y": 1160
+        },
+        {
+          "x": 700,
+          "y": 1260
+        },
+        {
+          "x": 700,
+          "y": 1440
+        }
+      ]
+    },
+    {
+      "id": "4325",
+      "name": "54 – Bridge / Westgate",
+      "color": "#006097",
+      "points": [
+        {
+          "x": 920,
+          "y": 960
+        },
+        {
+          "x": 920,
+          "y": 1040
+        },
+        {
+          "x": 800,
+          "y": 1160
+        },
+        {
+          "x": 160,
+          "y": 1160
+        },
+        {
+          "x": 100,
+          "y": 1220
+        },
+        {
+          "x": 100,
+          "y": 1440
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "montgomery-carlisle",
+      "name": "Montgomery & Carlisle",
+      "x": 1440,
+      "y": 440,
+      "lines": ["4321", "4308"],
+      "label": {
+        "x": 1465,
+        "y": 464,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "montgomery-san-mateo",
+      "name": "Montgomery & San Mateo",
+      "x": 1710,
+      "y": 440,
+      "lines": ["4976", "4321", "4308"],
+      "label": {
+        "x": 1735,
+        "y": 464,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "montgomery-louisiana",
+      "name": "Montgomery & Louisiana",
+      "x": 1980,
+      "y": 440,
+      "lines": ["4308", "4321"],
+      "label": {
+        "x": 2005,
+        "y": 464,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "montgomery-wyoming",
+      "name": "Montgomery & Wyoming",
+      "x": 2250,
+      "y": 440,
+      "lines": ["4317", "4321"],
+      "label": {
+        "x": 2275,
+        "y": 464,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "montgomery-eubank",
+      "name": "Montgomery & Eubank",
+      "x": 2520,
+      "y": 440,
+      "lines": ["4312", "4321"],
+      "label": {
+        "x": 2545,
+        "y": 464,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "montgomery-juan-tabo",
+      "name": "Montgomery & Juan Tabo",
+      "x": 2790,
+      "y": 440,
+      "lines": ["4300", "4321"],
+      "label": {
+        "x": 2815,
+        "y": 464,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "menaul-carlisle",
+      "name": "Menaul & Carlisle",
+      "x": 1440,
+      "y": 620,
+      "lines": ["4321", "4333"],
+      "label": {
+        "x": 1465,
+        "y": 644,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "menaul-san-mateo",
+      "name": "Menaul & San Mateo",
+      "x": 1710,
+      "y": 620,
+      "lines": ["4976", "4333"],
+      "label": {
+        "x": 1735,
+        "y": 644,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "menaul-louisiana",
+      "name": "Menaul & Louisiana",
+      "x": 1980,
+      "y": 620,
+      "lines": ["4308", "4333"],
+      "label": {
+        "x": 2005,
+        "y": 644,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "menaul-wyoming",
+      "name": "Menaul & Wyoming",
+      "x": 2250,
+      "y": 620,
+      "lines": ["4317", "4333"],
+      "label": {
+        "x": 2275,
+        "y": 644,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "menaul-eubank",
+      "name": "Menaul & Eubank",
+      "x": 2520,
+      "y": 620,
+      "lines": ["4312", "4333"],
+      "label": {
+        "x": 2545,
+        "y": 644,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "menaul-juan-tabo",
+      "name": "Menaul & Juan Tabo",
+      "x": 2790,
+      "y": 620,
+      "lines": ["4300", "4333"],
+      "label": {
+        "x": 2815,
+        "y": 644,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lomas-carlisle",
+      "name": "Lomas & Carlisle",
+      "x": 1440,
+      "y": 800,
+      "lines": ["4321", "4340"],
+      "label": {
+        "x": 1465,
+        "y": 824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lomas-san-mateo",
+      "name": "Lomas & San Mateo",
+      "x": 1710,
+      "y": 800,
+      "lines": ["4976", "4340"],
+      "label": {
+        "x": 1735,
+        "y": 824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lomas-louisiana",
+      "name": "Lomas & Louisiana",
+      "x": 1980,
+      "y": 800,
+      "lines": ["4308", "4340", "4330"],
+      "label": {
+        "x": 2005,
+        "y": 824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lomas-wyoming",
+      "name": "Lomas & Wyoming",
+      "x": 2250,
+      "y": 800,
+      "lines": ["4317", "4340"],
+      "label": {
+        "x": 2275,
+        "y": 824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lomas-eubank",
+      "name": "Lomas & Eubank",
+      "x": 2520,
+      "y": 800,
+      "lines": ["4312", "4340"],
+      "label": {
+        "x": 2545,
+        "y": 824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lomas-juan-tabo",
+      "name": "Lomas & Juan Tabo",
+      "x": 2790,
+      "y": 800,
+      "lines": ["4300", "4340"],
+      "label": {
+        "x": 2815,
+        "y": 824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "central-carlisle",
+      "name": "Central & Carlisle",
+      "x": 1440,
+      "y": 960,
+      "lines": ["4331", "4330"],
+      "label": {
+        "x": 1465,
+        "y": 984,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "central-san-mateo",
+      "name": "Central & San Mateo",
+      "x": 1710,
+      "y": 960,
+      "lines": ["4976", "4331", "4330"],
+      "label": {
+        "x": 1735,
+        "y": 984,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "central-louisiana",
+      "name": "Central & Louisiana",
+      "x": 1980,
+      "y": 960,
+      "lines": ["4308", "4331", "4330"],
+      "label": {
+        "x": 2005,
+        "y": 984,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "central-wyoming",
+      "name": "Central & Wyoming",
+      "x": 2250,
+      "y": 960,
+      "lines": ["4317", "4331"],
+      "label": {
+        "x": 2275,
+        "y": 984,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "central-eubank",
+      "name": "Central & Eubank",
+      "x": 2520,
+      "y": 960,
+      "lines": ["4312", "4331"],
+      "label": {
+        "x": 2545,
+        "y": 984,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "central-juan-tabo",
+      "name": "Central & Juan Tabo",
+      "x": 2790,
+      "y": 960,
+      "lines": ["4300", "4331"],
+      "label": {
+        "x": 2815,
+        "y": 938,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "central-unser",
+      "name": "Central & Unser Transit Center",
+      "x": 300,
+      "y": 960,
+      "lines": ["4330", "4331", "4311"],
+      "label": {
+        "x": 300,
+        "y": 930,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "coors-central",
+      "name": "Coors & Central",
+      "x": 460,
+      "y": 960,
+      "lines": ["4307"],
+      "label": {
+        "x": 485,
+        "y": 984,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "old-town",
+      "name": "Old Town",
+      "x": 720,
+      "y": 960,
+      "lines": ["4330", "4331"],
+      "label": {
+        "x": 720,
+        "y": 1000,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alvarado",
+      "name": "Alvarado Transportation Center",
+      "x": 920,
+      "y": 960,
+      "lines": ["4330", "4331", "4321", "4333", "4301", "4340", "4322", "4324", "4325"],
+      "label": {
+        "x": 945,
+        "y": 938,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "unm",
+      "name": "UNM / Popejoy",
+      "x": 1260,
+      "y": 960,
+      "lines": ["4330", "4331", "4322"],
+      "label": {
+        "x": 1285,
+        "y": 984,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "unm-hospital",
+      "name": "UNM Hospital",
+      "x": 1260,
+      "y": 800,
+      "lines": ["4321", "4340"],
+      "label": {
+        "x": 1260,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "uptown",
+      "name": "Uptown Transit Center",
+      "x": 1980,
+      "y": 710,
+      "lines": ["4330", "4308"],
+      "label": {
+        "x": 2007,
+        "y": 710,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tramway-central",
+      "name": "Tramway & Central",
+      "x": 3070,
+      "y": 960,
+      "lines": ["4331", "4300"],
+      "label": {
+        "x": 3097,
+        "y": 960,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tramway-copper",
+      "name": "Tramway & Copper",
+      "x": 3070,
+      "y": 800,
+      "lines": ["4340"],
+      "label": {
+        "x": 3097,
+        "y": 800,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tramway-montgomery",
+      "name": "Tramway & Montgomery",
+      "x": 3070,
+      "y": 440,
+      "lines": ["4321", "4333"],
+      "label": {
+        "x": 3097,
+        "y": 440,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "4th-menaul",
+      "name": "4th & Menaul",
+      "x": 920,
+      "y": 620,
+      "lines": ["4333", "4301"],
+      "label": {
+        "x": 945,
+        "y": 644,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "12th-menaul",
+      "name": "12th & Menaul",
+      "x": 760,
+      "y": 620,
+      "lines": ["4333"],
+      "label": {
+        "x": 760,
+        "y": 590,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "4th-montano",
+      "name": "4th & Montaño",
+      "x": 920,
+      "y": 440,
+      "lines": ["4301", "4308"],
+      "label": {
+        "x": 945,
+        "y": 464,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "4th-alameda",
+      "name": "Alameda & 4th",
+      "x": 920,
+      "y": 220,
+      "lines": ["4301"],
+      "label": {
+        "x": 947,
+        "y": 220,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "la-cueva",
+      "name": "La Cueva High School",
+      "x": 2250,
+      "y": 220,
+      "lines": ["4317"],
+      "label": {
+        "x": 2277,
+        "y": 220,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wyoming-kirtland",
+      "name": "Wyoming & Kirtland Gate",
+      "x": 2250,
+      "y": 1080,
+      "lines": ["4317"],
+      "label": {
+        "x": 2250,
+        "y": 1120,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "eubank-academy",
+      "name": "Eubank & Academy",
+      "x": 2520,
+      "y": 280,
+      "lines": ["4300", "4312"],
+      "label": {
+        "x": 2493,
+        "y": 280,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "eubank-gibson",
+      "name": "Eubank & Gibson",
+      "x": 2520,
+      "y": 1080,
+      "lines": ["4312"],
+      "label": {
+        "x": 2547,
+        "y": 1080,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gibson-san-pedro",
+      "name": "Gibson & San Pedro",
+      "x": 1980,
+      "y": 1080,
+      "lines": ["4308"],
+      "label": {
+        "x": 2007,
+        "y": 1080,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "va-hospital",
+      "name": "VA Hospital",
+      "x": 1710,
+      "y": 1080,
+      "lines": ["4976"],
+      "label": {
+        "x": 1737,
+        "y": 1080,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "osuna",
+      "name": "Osuna & Pan American",
+      "x": 1710,
+      "y": 280,
+      "lines": ["4976"],
+      "label": {
+        "x": 1737,
+        "y": 280,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "yale-gibson",
+      "name": "Yale & Gibson",
+      "x": 1260,
+      "y": 1100,
+      "lines": ["4322"],
+      "label": {
+        "x": 1287,
+        "y": 1100,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sunport",
+      "name": "Albuquerque Sunport",
+      "x": 1260,
+      "y": 1240,
+      "lines": ["4322"],
+      "label": {
+        "x": 1287,
+        "y": 1240,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "northwest-transit-center",
+      "name": "Northwest Transit Center",
+      "x": 460,
+      "y": 140,
+      "lines": ["4307", "4308"],
+      "label": {
+        "x": 487,
+        "y": 140,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "coors-montano",
+      "name": "Coors & Montaño",
+      "x": 460,
+      "y": 440,
+      "lines": ["4307", "4308"],
+      "label": {
+        "x": 485,
+        "y": 464,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "taylor-ranch",
+      "name": "Taylor Ranch & Montaño",
+      "x": 380,
+      "y": 300,
+      "lines": ["4308"],
+      "label": {
+        "x": 353,
+        "y": 300,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "coors-sequoia",
+      "name": "Coors & Sequoia",
+      "x": 460,
+      "y": 620,
+      "lines": ["4307"],
+      "label": {
+        "x": 487,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "coors-rio-bravo",
+      "name": "Coors & Rio Bravo",
+      "x": 460,
+      "y": 1360,
+      "lines": ["4307", "4311"],
+      "label": {
+        "x": 487,
+        "y": 1360,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "98th-central",
+      "name": "98th & Central",
+      "x": 160,
+      "y": 1020,
+      "lines": ["4311"],
+      "label": {
+        "x": 187,
+        "y": 1020,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "98th-westgate",
+      "name": "98th & Benavides",
+      "x": 160,
+      "y": 1160,
+      "lines": ["4325", "4311"],
+      "label": {
+        "x": 185,
+        "y": 1184,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dennis-chavez-118th",
+      "name": "Dennis Chavez & 118th",
+      "x": 100,
+      "y": 1440,
+      "lines": ["4325"],
+      "label": {
+        "x": 127,
+        "y": 1440,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "coors-arenal",
+      "name": "Coors & Arenal",
+      "x": 460,
+      "y": 1160,
+      "lines": ["4325", "4307"],
+      "label": {
+        "x": 485,
+        "y": 1184,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bridge-4th",
+      "name": "Bridge & 4th",
+      "x": 800,
+      "y": 1160,
+      "lines": ["4324", "4325"],
+      "label": {
+        "x": 825,
+        "y": 1184,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "isleta-rio-bravo",
+      "name": "Isleta & Rio Bravo",
+      "x": 700,
+      "y": 1300,
+      "lines": ["4324"],
+      "label": {
+        "x": 727,
+        "y": 1300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "isleta-malpais",
+      "name": "Isleta & Malpais",
+      "x": 700,
+      "y": 1440,
+      "lines": ["4324"],
+      "label": {
+        "x": 727,
+        "y": 1440,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "4331": [
+      "central-unser",
+      "old-town",
+      "alvarado",
+      "unm",
+      "central-carlisle",
+      "central-san-mateo",
+      "central-louisiana",
+      "central-wyoming",
+      "central-eubank",
+      "central-juan-tabo",
+      "tramway-central"
+    ],
+    "4330": [
+      "central-unser",
+      "old-town",
+      "alvarado",
+      "unm",
+      "central-carlisle",
+      "central-san-mateo",
+      "central-louisiana",
+      "lomas-louisiana",
+      "uptown"
+    ],
+    "4322": ["alvarado", "unm", "yale-gibson", "sunport"],
+    "4321": [
+      "tramway-montgomery",
+      "montgomery-juan-tabo",
+      "montgomery-eubank",
+      "montgomery-wyoming",
+      "montgomery-louisiana",
+      "montgomery-san-mateo",
+      "montgomery-carlisle",
+      "menaul-carlisle",
+      "lomas-carlisle",
+      "unm-hospital",
+      "alvarado"
+    ],
+    "4333": [
+      "tramway-montgomery",
+      "menaul-juan-tabo",
+      "menaul-eubank",
+      "menaul-wyoming",
+      "menaul-louisiana",
+      "menaul-san-mateo",
+      "menaul-carlisle",
+      "4th-menaul",
+      "12th-menaul",
+      "alvarado"
+    ],
+    "4340": [
+      "tramway-copper",
+      "lomas-juan-tabo",
+      "lomas-eubank",
+      "lomas-wyoming",
+      "lomas-louisiana",
+      "lomas-san-mateo",
+      "lomas-carlisle",
+      "unm-hospital",
+      "alvarado"
+    ],
+    "4301": ["alvarado", "4th-menaul", "4th-montano", "4th-alameda"],
+    "4300": [
+      "eubank-academy",
+      "montgomery-juan-tabo",
+      "menaul-juan-tabo",
+      "lomas-juan-tabo",
+      "central-juan-tabo",
+      "tramway-central"
+    ],
+    "4312": [
+      "eubank-academy",
+      "montgomery-eubank",
+      "menaul-eubank",
+      "lomas-eubank",
+      "central-eubank",
+      "eubank-gibson"
+    ],
+    "4976": [
+      "osuna",
+      "montgomery-san-mateo",
+      "menaul-san-mateo",
+      "lomas-san-mateo",
+      "central-san-mateo",
+      "va-hospital"
+    ],
+    "4317": [
+      "la-cueva",
+      "montgomery-wyoming",
+      "menaul-wyoming",
+      "lomas-wyoming",
+      "central-wyoming",
+      "wyoming-kirtland"
+    ],
+    "4308": [
+      "gibson-san-pedro",
+      "central-louisiana",
+      "lomas-louisiana",
+      "uptown",
+      "menaul-louisiana",
+      "montgomery-louisiana",
+      "montgomery-san-mateo",
+      "montgomery-carlisle",
+      "4th-montano",
+      "coors-montano",
+      "taylor-ranch",
+      "northwest-transit-center"
+    ],
+    "4307": [
+      "northwest-transit-center",
+      "coors-montano",
+      "coors-sequoia",
+      "coors-central",
+      "coors-arenal",
+      "coors-rio-bravo"
+    ],
+    "4311": ["central-unser", "98th-central", "98th-westgate", "coors-rio-bravo"],
+    "4324": ["alvarado", "bridge-4th", "isleta-rio-bravo", "isleta-malpais"],
+    "4325": ["alvarado", "bridge-4th", "coors-arenal", "98th-westgate", "dennis-chavez-118th"]
+  },
+  "stationAliases": {
+    "id:6254": "montgomery-carlisle",
+    "id:704230446": "montgomery-carlisle",
+    "id:704230417": "montgomery-carlisle",
+    "id:6576": "montgomery-san-mateo",
+    "id:6688": "montgomery-san-mateo",
+    "id:6686": "montgomery-san-mateo",
+    "id:6762": "montgomery-san-mateo",
+    "id:6916": "montgomery-san-mateo",
+    "id:6780": "montgomery-louisiana",
+    "id:6902": "montgomery-louisiana",
+    "id:2723": "montgomery-louisiana",
+    "id:6798": "montgomery-wyoming",
+    "id:704230952": "montgomery-wyoming",
+    "id:1109": "montgomery-wyoming",
+    "id:6890": "montgomery-wyoming",
+    "id:704230445": "montgomery-wyoming",
+    "id:6818": "montgomery-eubank",
+    "id:2187": "montgomery-eubank",
+    "id:2293": "montgomery-eubank",
+    "id:6876": "montgomery-eubank",
+    "id:2043": "montgomery-juan-tabo",
+    "id:1993": "montgomery-juan-tabo",
+    "id:6864": "montgomery-juan-tabo",
+    "id:6832": "montgomery-juan-tabo",
+    "id:6860": "montgomery-juan-tabo",
+    "id:6228": "menaul-carlisle",
+    "id:6230": "menaul-carlisle",
+    "id:6272": "menaul-carlisle",
+    "id:6274": "menaul-carlisle",
+    "id:3285": "menaul-carlisle",
+    "id:3283": "menaul-carlisle",
+    "id:3369": "menaul-carlisle",
+    "id:3273": "menaul-san-mateo",
+    "id:3275": "menaul-san-mateo",
+    "id:6710": "menaul-san-mateo",
+    "id:6666": "menaul-san-mateo",
+    "id:3381": "menaul-san-mateo",
+    "id:6708": "menaul-san-mateo",
+    "id:3383": "menaul-san-mateo",
+    "id:6550": "menaul-san-mateo",
+    "id:3385": "menaul-san-mateo",
+    "id:2745": "menaul-louisiana",
+    "id:2853": "menaul-louisiana",
+    "id:3261": "menaul-louisiana",
+    "id:3399": "menaul-louisiana",
+    "id:3247": "menaul-wyoming",
+    "id:3245": "menaul-wyoming",
+    "id:1225": "menaul-wyoming",
+    "id:1099": "menaul-wyoming",
+    "id:3417": "menaul-wyoming",
+    "id:3415": "menaul-wyoming",
+    "id:2317": "menaul-eubank",
+    "id:2315": "menaul-eubank",
+    "id:3233": "menaul-eubank",
+    "id:3231": "menaul-eubank",
+    "id:2161": "menaul-eubank",
+    "id:2163": "menaul-eubank",
+    "id:3429": "menaul-eubank",
+    "id:3427": "menaul-eubank",
+    "id:2059": "menaul-juan-tabo",
+    "id:3221": "menaul-juan-tabo",
+    "id:1971": "menaul-juan-tabo",
+    "id:1973": "menaul-juan-tabo",
+    "id:3441": "menaul-juan-tabo",
+    "id:3439": "menaul-juan-tabo",
+    "id:2061": "menaul-juan-tabo",
+    "id:3219": "menaul-juan-tabo",
+    "id:704231163": "lomas-carlisle",
+    "id:5065": "lomas-carlisle",
+    "id:5067": "lomas-carlisle",
+    "id:6288": "lomas-carlisle",
+    "id:4869": "lomas-carlisle",
+    "id:5051": "lomas-san-mateo",
+    "id:5049": "lomas-san-mateo",
+    "id:6532": "lomas-san-mateo",
+    "id:4885": "lomas-san-mateo",
+    "id:4887": "lomas-san-mateo",
+    "id:6730": "lomas-san-mateo",
+    "id:6732": "lomas-san-mateo",
+    "id:2835": "lomas-louisiana",
+    "id:2833": "lomas-louisiana",
+    "id:4899": "lomas-louisiana",
+    "id:2763": "lomas-louisiana",
+    "id:2765": "lomas-louisiana",
+    "id:5033": "lomas-louisiana",
+    "id:5031": "lomas-louisiana",
+    "id:704230154": "lomas-louisiana",
+    "id:4901": "lomas-louisiana",
+    "id:1237": "lomas-wyoming",
+    "id:5017": "lomas-wyoming",
+    "id:704230385": "lomas-wyoming",
+    "id:1090": "lomas-wyoming",
+    "id:4917": "lomas-wyoming",
+    "id:4915": "lomas-wyoming",
+    "id:2337": "lomas-eubank",
+    "id:2141": "lomas-eubank",
+    "id:5007": "lomas-eubank",
+    "id:2335": "lomas-eubank",
+    "id:4927": "lomas-eubank",
+    "id:4925": "lomas-eubank",
+    "id:4939": "lomas-juan-tabo",
+    "id:4993": "lomas-juan-tabo",
+    "id:4991": "lomas-juan-tabo",
+    "id:1955": "lomas-juan-tabo",
+    "id:1957": "lomas-juan-tabo",
+    "id:4941": "lomas-juan-tabo",
+    "id:2077": "lomas-juan-tabo",
+    "id:2075": "lomas-juan-tabo",
+    "id:704230902": "central-carlisle",
+    "id:704230901": "central-carlisle",
+    "id:6740": "central-san-mateo",
+    "id:6742": "central-san-mateo",
+    "id:6520": "central-san-mateo",
+    "id:6522": "central-san-mateo",
+    "id:704230878": "central-san-mateo",
+    "id:704230857": "central-san-mateo",
+    "id:2773": "central-louisiana",
+    "id:2777": "central-louisiana",
+    "id:704230879": "central-louisiana",
+    "id:704230858": "central-louisiana",
+    "id:2825": "central-louisiana",
+    "id:2821": "central-louisiana",
+    "id:2823": "central-louisiana",
+    "id:4599": "central-wyoming",
+    "id:704230336": "central-wyoming",
+    "id:4611": "central-wyoming",
+    "id:704230522": "central-wyoming",
+    "id:1253": "central-wyoming",
+    "id:1251": "central-wyoming",
+    "id:1082": "central-wyoming",
+    "id:1249": "central-wyoming",
+    "id:4581": "central-eubank",
+    "id:2119": "central-eubank",
+    "id:2133": "central-eubank",
+    "id:2131": "central-eubank",
+    "id:2345": "central-eubank",
+    "id:704230486": "central-eubank",
+    "id:1943": "central-juan-tabo",
+    "id:1945": "central-juan-tabo",
+    "id:2089": "central-juan-tabo",
+    "id:4567": "central-juan-tabo",
+    "id:704230700": "central-juan-tabo",
+    "id:704230487": "central-juan-tabo",
+    "id:4359": "central-unser",
+    "id:704231122": "central-unser",
+    "id:704230287": "central-unser",
+    "id:6951": "coors-central",
+    "id:704230869": "old-town",
+    "id:704230848": "old-town",
+    "id:4837": "alvarado",
+    "id:704230972": "alvarado",
+    "id:704230971": "alvarado",
+    "id:704230977": "alvarado",
+    "id:4835": "alvarado",
+    "id:4845": "alvarado",
+    "id:4841": "alvarado",
+    "id:4843": "alvarado",
+    "id:6932": "alvarado",
+    "id:6930": "alvarado",
+    "id:3775": "unm",
+    "id:3835": "unm",
+    "id:704230875": "unm",
+    "id:704230854": "unm",
+    "id:704230324": "unm",
+    "id:704230325": "unm",
+    "id:3777": "unm",
+    "id:4061": "unm-hospital",
+    "id:70525001": "unm-hospital",
+    "id:3853": "unm-hospital",
+    "id:4861": "unm-hospital",
+    "id:2847": "uptown",
+    "id:6048": "uptown",
+    "id:2751": "uptown",
+    "id:704231303": "tramway-central",
+    "id:704231211": "tramway-central",
+    "id:704231213": "tramway-central",
+    "id:1925": "tramway-central",
+    "id:4975": "tramway-copper",
+    "id:4973": "tramway-copper",
+    "id:6846": "tramway-montgomery",
+    "id:6844": "tramway-montgomery",
+    "id:3341": "4th-menaul",
+    "id:5287": "4th-menaul",
+    "id:5283": "4th-menaul",
+    "id:3337": "4th-menaul",
+    "id:3339": "4th-menaul",
+    "id:3313": "4th-menaul",
+    "id:3315": "4th-menaul",
+    "id:704230719": "4th-menaul",
+    "id:704230905": "4th-menaul",
+    "id:704230906": "4th-menaul",
+    "id:4745": "12th-menaul",
+    "id:704230070": "12th-menaul",
+    "id:704231021": "12th-menaul",
+    "id:704231313": "4th-montano",
+    "id:5251": "4th-montano",
+    "id:70423017": "4th-montano",
+    "id:70423016": "4th-montano",
+    "id:5159": "4th-montano",
+    "id:5157": "4th-montano",
+    "id:5211": "4th-alameda",
+    "id:5209": "4th-alameda",
+    "id:1171": "la-cueva",
+    "id:1128": "la-cueva",
+    "id:1129": "la-cueva",
+    "id:704231265": "la-cueva",
+    "id:704230766": "wyoming-kirtland",
+    "id:2269": "eubank-academy",
+    "id:704230369": "eubank-academy",
+    "id:704230670": "eubank-academy",
+    "id:2013": "eubank-academy",
+    "id:704231170": "eubank-gibson",
+    "id:6210": "gibson-san-pedro",
+    "id:6490": "va-hospital",
+    "id:6594": "osuna",
+    "id:3817": "yale-gibson",
+    "id:3795": "yale-gibson",
+    "id:3805": "sunport",
+    "id:704230238": "northwest-transit-center",
+    "id:704230035": "northwest-transit-center",
+    "id:3039": "coors-montano",
+    "id:70423011": "coors-montano",
+    "id:2993": "coors-montano",
+    "id:704230966": "coors-montano",
+    "id:1555": "taylor-ranch",
+    "id:1479": "taylor-ranch",
+    "id:3129": "taylor-ranch",
+    "id:704230631": "taylor-ranch",
+    "id:70504003": "coors-sequoia",
+    "id:6949": "coors-sequoia",
+    "id:704231305": "coors-rio-bravo",
+    "id:704230288": "coors-rio-bravo",
+    "id:704230523": "98th-central",
+    "id:704230297": "98th-central",
+    "id:704230769": "98th-westgate",
+    "id:704231223": "98th-westgate",
+    "id:704230358": "98th-westgate",
+    "id:704230536": "98th-westgate",
+    "id:1865": "98th-westgate",
+    "id:704230789": "dennis-chavez-118th",
+    "id:704230682": "coors-arenal",
+    "id:1881": "coors-arenal",
+    "id:704230784": "bridge-4th",
+    "id:1915": "bridge-4th",
+    "id:1913": "bridge-4th",
+    "id:5539": "isleta-rio-bravo",
+    "id:704230339": "isleta-rio-bravo",
+    "id:5453": "isleta-rio-bravo",
+    "id:5455": "isleta-rio-bravo",
+    "id:704230673": "isleta-rio-bravo",
+    "id:704230839": "isleta-rio-bravo",
+    "id:5495": "isleta-malpais"
+  },
+  "badges": [
+    {
+      "line": "4331",
+      "num": "777",
+      "x": 2378,
+      "y": 930,
+      "color": "#2E9E3F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4330",
+      "num": "766",
+      "x": 1140,
+      "y": 998,
+      "color": "#EC0000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4322",
+      "num": "50",
+      "x": 1222,
+      "y": 1135,
+      "color": "#71220F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4321",
+      "num": "5",
+      "x": 2391,
+      "y": 410,
+      "color": "#D9431B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4333",
+      "num": "8",
+      "x": 3019,
+      "y": 569,
+      "color": "#7B097B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4340",
+      "num": "11",
+      "x": 2112,
+      "y": 770,
+      "color": "#800080",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4301",
+      "num": "10",
+      "x": 950,
+      "y": 312,
+      "color": "#C30000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4300",
+      "num": "1",
+      "x": 2761,
+      "y": 309,
+      "color": "#B85F1E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4312",
+      "num": "2",
+      "x": 2490,
+      "y": 713,
+      "color": "#DC5D2E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4976",
+      "num": "14",
+      "x": 1672,
+      "y": 313,
+      "color": "#420080",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4317",
+      "num": "31",
+      "x": 2220,
+      "y": 292,
+      "color": "#852300",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4308",
+      "num": "157",
+      "x": 1220,
+      "y": 410,
+      "color": "#008047",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4307",
+      "num": "155",
+      "x": 430,
+      "y": 750,
+      "color": "#C46A00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4311",
+      "num": "198",
+      "x": 169,
+      "y": 969,
+      "color": "#1B8F1B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4324",
+      "num": "53",
+      "x": 730,
+      "y": 1350,
+      "color": "#2390CF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4325",
+      "num": "54",
+      "x": 587,
+      "y": 1130,
+      "color": "#006097",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 3340,
+      "minY": 78,
+      "maxY": 1498
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -106.7252,
+    "refLonEast": -106.4995,
+    "refXWest": 300,
+    "refXEast": 3070,
+    "refLatNorth": 35.2065,
+    "refLatSouth": 35.025,
+    "refYNorth": 140,
+    "refYSouth": 1360
+  },
+  "stationIndex": [
+    {
+      "id": "12th-menaul",
+      "schematicId": "12th-menaul",
+      "name": "12th & Menaul",
+      "lat": 35.110665,
+      "lon": -106.658155,
+      "lines": ["4333"],
+      "platformIds": ["4745", "704230070", "704231021"],
+      "departureRouteIds": ["4333"]
+    },
+    {
+      "id": "4th-menaul",
+      "schematicId": "4th-menaul",
+      "name": "4th & Menaul",
+      "lat": 35.110821,
+      "lon": -106.645211,
+      "lines": ["4301", "4333"],
+      "platformIds": [
+        "3313",
+        "3315",
+        "3337",
+        "3339",
+        "3341",
+        "5283",
+        "5287",
+        "704230719",
+        "704230905",
+        "704230906"
+      ],
+      "departureRouteIds": ["4301", "4333"]
+    },
+    {
+      "id": "4th-montano",
+      "schematicId": "4th-montano",
+      "name": "4th & Montaño",
+      "lat": 35.137418,
+      "lon": -106.64137,
+      "lines": ["4301", "4308"],
+      "platformIds": ["5157", "5159", "5251", "70423016", "70423017", "704231313"],
+      "departureRouteIds": ["4301", "4308"]
+    },
+    {
+      "id": "98th-westgate",
+      "schematicId": "98th-westgate",
+      "name": "98th & Benavides",
+      "lat": 35.052183,
+      "lon": -106.738569,
+      "lines": ["4311", "4325"],
+      "platformIds": ["1865", "704230358", "704230536", "704230769", "704231223"],
+      "departureRouteIds": ["4311", "4325"]
+    },
+    {
+      "id": "98th-central",
+      "schematicId": "98th-central",
+      "name": "98th & Central",
+      "lat": 35.073303,
+      "lon": -106.738806,
+      "lines": ["4311"],
+      "platformIds": ["704230297", "704230299", "704230523"],
+      "departureRouteIds": ["4311"]
+    },
+    {
+      "id": "4th-alameda",
+      "schematicId": "4th-alameda",
+      "name": "Alameda & 4th",
+      "lat": 35.19374,
+      "lon": -106.616009,
+      "lines": ["4301"],
+      "platformIds": ["5209", "5211"],
+      "departureRouteIds": ["4301"]
+    },
+    {
+      "id": "3805",
+      "schematicId": "sunport",
+      "name": "Albuquerque Sunport",
+      "lat": 35.0497,
+      "lon": -106.618085,
+      "lines": ["4322"],
+      "platformIds": ["3805"],
+      "departureRouteIds": ["4322"]
+    },
+    {
+      "id": "alvarado",
+      "schematicId": "alvarado",
+      "name": "Alvarado Transportation Center",
+      "lat": 35.083681,
+      "lon": -106.647599,
+      "lines": ["4301", "4321", "4322", "4324", "4325", "4330", "4331", "4333", "4340"],
+      "platformIds": [
+        "4835",
+        "4837",
+        "4841",
+        "4843",
+        "4845",
+        "6930",
+        "6932",
+        "704230971",
+        "704230972",
+        "704230977"
+      ],
+      "departureRouteIds": [
+        "4301",
+        "4321",
+        "4322",
+        "4324",
+        "4325",
+        "4330",
+        "4331",
+        "4333",
+        "4338",
+        "4340"
+      ]
+    },
+    {
+      "id": "bridge-4th",
+      "schematicId": "bridge-4th",
+      "name": "Bridge & 4th",
+      "lat": 35.070632,
+      "lon": -106.654184,
+      "lines": ["4324", "4325"],
+      "platformIds": ["1913", "1915", "704230784", "704231271"],
+      "departureRouteIds": ["4324", "4325", "4926"]
+    },
+    {
+      "id": "central-carlisle",
+      "schematicId": "central-carlisle",
+      "name": "Central & Carlisle",
+      "lat": 35.079615,
+      "lon": -106.604197,
+      "lines": ["4330", "4331"],
+      "platformIds": ["4475", "704230901", "704230902", "704231043"],
+      "departureRouteIds": ["4328", "4330", "4331"]
+    },
+    {
+      "id": "central-eubank",
+      "schematicId": "central-eubank",
+      "name": "Central & Eubank",
+      "lat": 35.070962,
+      "lon": -106.532629,
+      "lines": ["4312", "4331"],
+      "platformIds": [
+        "2119",
+        "2131",
+        "2133",
+        "2345",
+        "4529",
+        "4531",
+        "4581",
+        "704230395",
+        "704230396",
+        "704230486"
+      ],
+      "departureRouteIds": ["4312", "4328", "4331"]
+    },
+    {
+      "id": "central-juan-tabo",
+      "schematicId": "central-juan-tabo",
+      "name": "Central & Juan Tabo",
+      "lat": 35.069114,
+      "lon": -106.515083,
+      "lines": ["4300", "4331"],
+      "platformIds": [
+        "1943",
+        "1945",
+        "2089",
+        "4545",
+        "4567",
+        "704230428",
+        "704230487",
+        "704230700"
+      ],
+      "departureRouteIds": ["4300", "4328", "4331"]
+    },
+    {
+      "id": "central-louisiana",
+      "schematicId": "central-louisiana",
+      "name": "Central & Louisiana",
+      "lat": 35.077752,
+      "lon": -106.568686,
+      "lines": ["4308", "4330", "4331"],
+      "platformIds": [
+        "2773",
+        "2777",
+        "2821",
+        "2823",
+        "2825",
+        "4623",
+        "4627",
+        "704230858",
+        "704230879",
+        "704231218"
+      ],
+      "departureRouteIds": ["4308", "4328", "4330", "4331"]
+    },
+    {
+      "id": "central-san-mateo",
+      "schematicId": "central-san-mateo",
+      "name": "Central & San Mateo",
+      "lat": 35.077573,
+      "lon": -106.585353,
+      "lines": ["4330", "4331", "4976"],
+      "platformIds": [
+        "4489",
+        "4641",
+        "6520",
+        "6522",
+        "6740",
+        "6742",
+        "704230857",
+        "704230878",
+        "704230928",
+        "704231141"
+      ],
+      "departureRouteIds": ["4305", "4306", "4328", "4330", "4331", "4976"]
+    },
+    {
+      "id": "central-unser",
+      "schematicId": "central-unser",
+      "name": "Central & Unser Transit Center",
+      "lat": 35.078493,
+      "lon": -106.725144,
+      "lines": ["4311", "4330", "4331"],
+      "platformIds": ["4359", "704230287", "704231122"],
+      "departureRouteIds": ["4311", "4330", "4331"]
+    },
+    {
+      "id": "central-wyoming",
+      "schematicId": "central-wyoming",
+      "name": "Central & Wyoming",
+      "lat": 35.071933,
+      "lon": -106.550271,
+      "lines": ["4317", "4331"],
+      "platformIds": [
+        "1082",
+        "1249",
+        "1251",
+        "1253",
+        "4519",
+        "4521",
+        "4597",
+        "4599",
+        "4611",
+        "704230336",
+        "704230426",
+        "704230522"
+      ],
+      "departureRouteIds": ["4317", "4328", "4331", "4338"]
+    },
+    {
+      "id": "coors-arenal",
+      "schematicId": "coors-arenal",
+      "name": "Coors & Arenal",
+      "lat": 35.052675,
+      "lon": -106.706947,
+      "lines": ["4307", "4325"],
+      "platformIds": ["1881", "704230682"],
+      "departureRouteIds": ["4307", "4325"]
+    },
+    {
+      "id": "coors-central",
+      "schematicId": "coors-central",
+      "name": "Coors & Central",
+      "lat": 35.079201,
+      "lon": -106.710665,
+      "lines": ["4307"],
+      "platformIds": ["6951", "704230064", "704230509"],
+      "departureRouteIds": ["4307"]
+    },
+    {
+      "id": "coors-montano",
+      "schematicId": "coors-montano",
+      "name": "Coors & Montaño",
+      "lat": 35.151195,
+      "lon": -106.684565,
+      "lines": ["4307", "4308"],
+      "platformIds": ["2993", "3039", "70423011", "704230966"],
+      "departureRouteIds": ["4307", "4308"]
+    },
+    {
+      "id": "coors-rio-bravo",
+      "schematicId": "coors-rio-bravo",
+      "name": "Coors & Rio Bravo",
+      "lat": 35.025737,
+      "lon": -106.714014,
+      "lines": ["4307", "4311"],
+      "platformIds": ["3107", "704230288", "704231305"],
+      "departureRouteIds": ["4307", "4311", "4926"]
+    },
+    {
+      "id": "coors-sequoia",
+      "schematicId": "coors-sequoia",
+      "name": "Coors & Sequoia",
+      "lat": 35.120781,
+      "lon": -106.701823,
+      "lines": ["4307"],
+      "platformIds": ["6949", "70504003"],
+      "departureRouteIds": ["4307", "4607"]
+    },
+    {
+      "id": "704230789",
+      "schematicId": "dennis-chavez-118th",
+      "name": "Dennis Chavez & 118th",
+      "lat": 35.024406,
+      "lon": -106.75212,
+      "lines": ["4325"],
+      "platformIds": ["704230789"],
+      "departureRouteIds": ["4325"]
+    },
+    {
+      "id": "eubank-academy",
+      "schematicId": "eubank-academy",
+      "name": "Eubank & Academy",
+      "lat": 35.154102,
+      "lon": -106.523344,
+      "lines": ["4300", "4312"],
+      "platformIds": ["2013", "2269", "704230369", "704230670"],
+      "departureRouteIds": ["4300", "4312"]
+    },
+    {
+      "id": "eubank-gibson",
+      "schematicId": "eubank-gibson",
+      "name": "Eubank & Gibson",
+      "lat": 35.058172,
+      "lon": -106.532829,
+      "lines": ["4312"],
+      "platformIds": ["2123", "704231170"],
+      "departureRouteIds": ["4312"]
+    },
+    {
+      "id": "gibson-san-pedro",
+      "schematicId": "gibson-san-pedro",
+      "name": "Gibson & San Pedro",
+      "lat": 35.058156,
+      "lon": -106.57576,
+      "lines": ["4308"],
+      "platformIds": ["2801", "2917", "2957", "6210"],
+      "departureRouteIds": ["4308", "4309"]
+    },
+    {
+      "id": "5495",
+      "schematicId": "isleta-malpais",
+      "name": "Isleta & Malpais",
+      "lat": 34.951438,
+      "lon": -106.694284,
+      "lines": ["4324"],
+      "platformIds": ["5495"],
+      "departureRouteIds": ["4324"]
+    },
+    {
+      "id": "isleta-rio-bravo",
+      "schematicId": "isleta-rio-bravo",
+      "name": "Isleta & Rio Bravo",
+      "lat": 35.025499,
+      "lon": -106.68081,
+      "lines": ["4324"],
+      "platformIds": ["5453", "5455", "5539", "704230339", "704230673", "704230839"],
+      "departureRouteIds": ["4324", "4926"]
+    },
+    {
+      "id": "la-cueva",
+      "schematicId": "la-cueva",
+      "name": "La Cueva High School",
+      "lat": 35.1804,
+      "lon": -106.559734,
+      "lines": ["4317"],
+      "platformIds": ["1128", "1129", "1171", "704231265"],
+      "departureRouteIds": ["4317"]
+    },
+    {
+      "id": "lomas-carlisle",
+      "schematicId": "lomas-carlisle",
+      "name": "Lomas & Carlisle",
+      "lat": 35.087351,
+      "lon": -106.603549,
+      "lines": ["4321", "4340"],
+      "platformIds": ["4869", "5065", "5067", "6288", "704231163"],
+      "departureRouteIds": ["4321", "4340"]
+    },
+    {
+      "id": "lomas-eubank",
+      "schematicId": "lomas-eubank",
+      "name": "Lomas & Eubank",
+      "lat": 35.087613,
+      "lon": -106.532422,
+      "lines": ["4312", "4340"],
+      "platformIds": ["2141", "2335", "2337", "4925", "4927", "5007"],
+      "departureRouteIds": ["4312", "4340"]
+    },
+    {
+      "id": "lomas-juan-tabo",
+      "schematicId": "lomas-juan-tabo",
+      "name": "Lomas & Juan Tabo",
+      "lat": 35.086484,
+      "lon": -106.514846,
+      "lines": ["4300", "4340"],
+      "platformIds": ["1955", "1957", "2075", "2077", "4939", "4941", "4943", "4991", "4993"],
+      "departureRouteIds": ["4300", "4340"]
+    },
+    {
+      "id": "lomas-louisiana",
+      "schematicId": "lomas-louisiana",
+      "name": "Lomas & Louisiana",
+      "lat": 35.087557,
+      "lon": -106.568811,
+      "lines": ["4308", "4330", "4340"],
+      "platformIds": [
+        "2763",
+        "2765",
+        "2833",
+        "2835",
+        "4897",
+        "4899",
+        "4901",
+        "5031",
+        "5033",
+        "704230154"
+      ],
+      "departureRouteIds": ["4308", "4330", "4340"]
+    },
+    {
+      "id": "lomas-san-mateo",
+      "schematicId": "lomas-san-mateo",
+      "name": "Lomas & San Mateo",
+      "lat": 35.087265,
+      "lon": -106.587196,
+      "lines": ["4340", "4976"],
+      "platformIds": ["4885", "4887", "5049", "5051", "6532", "6730", "6732"],
+      "departureRouteIds": ["4305", "4306", "4340", "4976"]
+    },
+    {
+      "id": "lomas-wyoming",
+      "schematicId": "lomas-wyoming",
+      "name": "Lomas & Wyoming",
+      "lat": 35.087742,
+      "lon": -106.550428,
+      "lines": ["4317", "4340"],
+      "platformIds": ["1090", "1237", "4915", "4917", "5013", "5017", "704230385"],
+      "departureRouteIds": ["4317", "4340"]
+    },
+    {
+      "id": "menaul-carlisle",
+      "schematicId": "menaul-carlisle",
+      "name": "Menaul & Carlisle",
+      "lat": 35.109386,
+      "lon": -106.601215,
+      "lines": ["4321", "4333"],
+      "platformIds": ["3281", "3283", "3285", "3369", "6228", "6230", "6272", "6274"],
+      "departureRouteIds": ["4321", "4333"]
+    },
+    {
+      "id": "menaul-eubank",
+      "schematicId": "menaul-eubank",
+      "name": "Menaul & Eubank",
+      "lat": 35.1086,
+      "lon": -106.532952,
+      "lines": ["4312", "4333"],
+      "platformIds": ["2161", "2163", "2315", "2317", "3231", "3233", "3427", "3429"],
+      "departureRouteIds": ["4312", "4333"]
+    },
+    {
+      "id": "menaul-juan-tabo",
+      "schematicId": "menaul-juan-tabo",
+      "name": "Menaul & Juan Tabo",
+      "lat": 35.108516,
+      "lon": -106.515391,
+      "lines": ["4300", "4333"],
+      "platformIds": ["1971", "1973", "2059", "2061", "3219", "3221", "3439", "3441"],
+      "departureRouteIds": ["4300", "4333"]
+    },
+    {
+      "id": "menaul-louisiana",
+      "schematicId": "menaul-louisiana",
+      "name": "Menaul & Louisiana",
+      "lat": 35.109378,
+      "lon": -106.568921,
+      "lines": ["4308", "4333"],
+      "platformIds": ["2745", "2853", "3261", "3399"],
+      "departureRouteIds": ["4308", "4333"]
+    },
+    {
+      "id": "menaul-san-mateo",
+      "schematicId": "menaul-san-mateo",
+      "name": "Menaul & San Mateo",
+      "lat": 35.109283,
+      "lon": -106.586067,
+      "lines": ["4333", "4976"],
+      "platformIds": ["3273", "3275", "3381", "3383", "3385", "6550", "6666", "6708", "6710"],
+      "departureRouteIds": ["4305", "4306", "4333", "4976"]
+    },
+    {
+      "id": "menaul-wyoming",
+      "schematicId": "menaul-wyoming",
+      "name": "Menaul & Wyoming",
+      "lat": 35.108874,
+      "lon": -106.550653,
+      "lines": ["4317", "4333"],
+      "platformIds": ["1099", "1225", "3245", "3247", "3415", "3417"],
+      "departureRouteIds": ["4317", "4333"]
+    },
+    {
+      "id": "montgomery-carlisle",
+      "schematicId": "montgomery-carlisle",
+      "name": "Montgomery & Carlisle",
+      "lat": 35.13006,
+      "lon": -106.604245,
+      "lines": ["4308", "4321"],
+      "platformIds": ["6254", "704230417", "704230446"],
+      "departureRouteIds": ["4308", "4321"]
+    },
+    {
+      "id": "montgomery-eubank",
+      "schematicId": "montgomery-eubank",
+      "name": "Montgomery & Eubank",
+      "lat": 35.131107,
+      "lon": -106.533194,
+      "lines": ["4312", "4321"],
+      "platformIds": ["2187", "2293", "6814", "6818", "6876"],
+      "departureRouteIds": ["4312", "4321"]
+    },
+    {
+      "id": "montgomery-juan-tabo",
+      "schematicId": "montgomery-juan-tabo",
+      "name": "Montgomery & Juan Tabo",
+      "lat": 35.131111,
+      "lon": -106.515532,
+      "lines": ["4300", "4321"],
+      "platformIds": ["1993", "2043", "6832", "6834", "6860", "6864"],
+      "departureRouteIds": ["4300", "4321"]
+    },
+    {
+      "id": "montgomery-louisiana",
+      "schematicId": "montgomery-louisiana",
+      "name": "Montgomery & Louisiana",
+      "lat": 35.130006,
+      "lon": -106.568813,
+      "lines": ["4308", "4321"],
+      "platformIds": ["2723", "6780", "6782", "6902"],
+      "departureRouteIds": ["4308", "4321"]
+    },
+    {
+      "id": "montgomery-san-mateo",
+      "schematicId": "montgomery-san-mateo",
+      "name": "Montgomery & San Mateo",
+      "lat": 35.131511,
+      "lon": -106.586238,
+      "lines": ["4308", "4321", "4976"],
+      "platformIds": ["6576", "6686", "6688", "6762", "6916"],
+      "departureRouteIds": ["4305", "4306", "4308", "4321", "4976"]
+    },
+    {
+      "id": "montgomery-wyoming",
+      "schematicId": "montgomery-wyoming",
+      "name": "Montgomery & Wyoming",
+      "lat": 35.131528,
+      "lon": -106.55085,
+      "lines": ["4317", "4321"],
+      "platformIds": ["1109", "6798", "6800", "6890", "704230445", "704230952"],
+      "departureRouteIds": ["4317", "4321"]
+    },
+    {
+      "id": "northwest-transit-center",
+      "schematicId": "northwest-transit-center",
+      "name": "Northwest Transit Center",
+      "lat": 35.206514,
+      "lon": -106.66022,
+      "lines": ["4307", "4308"],
+      "platformIds": ["704230035", "704230238"],
+      "departureRouteIds": ["4307", "4308"]
+    },
+    {
+      "id": "old-town",
+      "schematicId": "old-town",
+      "name": "Old Town",
+      "lat": 35.094381,
+      "lon": -106.669974,
+      "lines": ["4330", "4331"],
+      "platformIds": ["704230848", "704230869"],
+      "departureRouteIds": ["4330", "4331"]
+    },
+    {
+      "id": "6594",
+      "schematicId": "osuna",
+      "name": "Osuna & Pan American",
+      "lat": 35.155125,
+      "lon": -106.590993,
+      "lines": ["4976"],
+      "platformIds": ["6594"],
+      "departureRouteIds": ["4305", "4306", "4976"]
+    },
+    {
+      "id": "taylor-ranch",
+      "schematicId": "taylor-ranch",
+      "name": "Taylor Ranch & Montaño",
+      "lat": 35.156065,
+      "lon": -106.693888,
+      "lines": ["4308"],
+      "platformIds": ["1479", "1555", "3129", "704230631"],
+      "departureRouteIds": ["4308"]
+    },
+    {
+      "id": "tramway-central",
+      "schematicId": "tramway-central",
+      "name": "Tramway & Central",
+      "lat": 35.066145,
+      "lon": -106.502291,
+      "lines": ["4300", "4331"],
+      "platformIds": ["1925", "704231211", "704231213", "704231303"],
+      "departureRouteIds": ["4300", "4328", "4331"]
+    },
+    {
+      "id": "tramway-copper",
+      "schematicId": "tramway-copper",
+      "name": "Tramway & Copper",
+      "lat": 35.07918,
+      "lon": -106.496071,
+      "lines": ["4340"],
+      "platformIds": ["4973", "4975"],
+      "departureRouteIds": ["4340"]
+    },
+    {
+      "id": "tramway-montgomery",
+      "schematicId": "tramway-montgomery",
+      "name": "Tramway & Montgomery",
+      "lat": 35.130555,
+      "lon": -106.499446,
+      "lines": ["4321", "4333"],
+      "platformIds": ["6844", "6846"],
+      "departureRouteIds": ["4321", "4333"]
+    },
+    {
+      "id": "unm",
+      "schematicId": "unm",
+      "name": "UNM / Popejoy",
+      "lat": 35.080571,
+      "lon": -106.62215,
+      "lines": ["4322", "4330", "4331"],
+      "platformIds": ["3775", "3777", "3835", "704230324", "704230325", "704230854", "704230875"],
+      "departureRouteIds": ["4322", "4330", "4331"]
+    },
+    {
+      "id": "unm-hospital",
+      "schematicId": "unm-hospital",
+      "name": "UNM Hospital",
+      "lat": 35.087328,
+      "lon": -106.617832,
+      "lines": ["4321", "4340"],
+      "platformIds": ["3853", "4061", "4861", "70525001"],
+      "departureRouteIds": ["4321", "4340"]
+    },
+    {
+      "id": "uptown",
+      "schematicId": "uptown",
+      "name": "Uptown Transit Center",
+      "lat": 35.103074,
+      "lon": -106.571814,
+      "lines": ["4308", "4330"],
+      "platformIds": ["2751", "2847", "6048"],
+      "departureRouteIds": ["4308", "4330"]
+    },
+    {
+      "id": "6490",
+      "schematicId": "va-hospital",
+      "name": "VA Hospital",
+      "lat": 35.05542,
+      "lon": -106.583165,
+      "lines": ["4976"],
+      "platformIds": ["6490"],
+      "departureRouteIds": ["4305", "4306", "4976"]
+    },
+    {
+      "id": "704230766",
+      "schematicId": "wyoming-kirtland",
+      "name": "Wyoming & Kirtland Gate",
+      "lat": 35.067164,
+      "lon": -106.550369,
+      "lines": ["4317"],
+      "platformIds": ["704230766"],
+      "departureRouteIds": ["4317"]
+    },
+    {
+      "id": "yale-gibson",
+      "schematicId": "yale-gibson",
+      "name": "Yale & Gibson",
+      "lat": 35.058925,
+      "lon": -106.622161,
+      "lines": ["4322"],
+      "platformIds": ["3795", "3817"],
+      "departureRouteIds": ["4309", "4322"]
+    }
+  ]
+}
