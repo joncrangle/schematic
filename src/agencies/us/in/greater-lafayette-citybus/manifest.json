@@ -1,0 +1,203 @@
+{
+  "id": "greater-lafayette-citybus",
+  "name": "Greater Lafayette CityBus",
+  "shortName": "CityBus",
+  "serviceArea": "Lafayette and West Lafayette, Indiana",
+  "brandColor": "#651FFF",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "in"
+  },
+  "bounds": [
+    {
+      "minLat": 40.36,
+      "maxLat": 40.486,
+      "minLon": -86.97,
+      "maxLon": -86.8
+    }
+  ],
+  "focus": {
+    "lat": 40.420711,
+    "lon": -86.894808
+  },
+  "cityPresets": [
+    {
+      "name": "CityBus Center",
+      "lat": 40.420711,
+      "lon": -86.894808
+    },
+    {
+      "name": "Purdue Memorial Union",
+      "lat": 40.424081,
+      "lon": -86.911872
+    },
+    {
+      "name": "Ivy Tech",
+      "lat": 40.383036,
+      "lon": -86.842749
+    }
+  ],
+  "popularSurfaceRoutes": ["13", "14", "21", "22", "11", "12", "23", "41", "42", "43"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Greater Lafayette Public Transportation Corporation (CityBus)",
+    "url": "https://gocitybus.com/",
+    "license": "CityBus publishes its GTFS and GTFS Realtime feeds for developers \"as is\". No explicit open-data licence was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "CityBus GTFS",
+        "url": "https://bus.gocitybus.com/GTFSRT/citybus-lafayette-in-us.zip",
+        "cacheFileName": "greater-lafayette-citybus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#651FFF",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://bus.gocitybus.com/GTFSRT/GTFS_VehiclePositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://bus.gocitybus.com/GTFSRT/GTFS_TripUpdates.pb",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "tripspark-advisories",
+      "url": "https://bus.gocitybus.com",
+      "sessionTokenArgument": 3,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 180
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://bus.gocitybus.com/GTFSRT/GTFS_ServiceAlerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": [
+      "11",
+      "12",
+      "13",
+      "14",
+      "21",
+      "22",
+      "23",
+      "31",
+      "32A",
+      "32B",
+      "33",
+      "34",
+      "41",
+      "42",
+      "43"
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day December 25 and New Year's Day January 1. There will be no bus service, and all offices will be closed.",
+        "url": "https://bus.gocitybus.com/News"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Christmas Day December 25 and New Year's Day January 1. There will be no bus service, and all offices will be closed.",
+        "url": "https://bus.gocitybus.com/News"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:christmas|new year['’]?s|holidays?)\\b)[\\s\\S]*\\b(?:suspend(?:s|ed|ing)?|suspensions?)\\b",
+            "^(?![\\s\\S]*\\b(?:christmas|new year['’]?s|holidays?)\\b)[\\s\\S]*\\bno (?:bus |fixed[- ]route |transit )?service\\b",
+            "^(?![\\s\\S]*\\b(?:christmas|new year['’]?s|holidays?)\\b)[\\s\\S]*\\b(?:routes?|service|buses|trips?)(?: \\S+)? (?:is |are |has been |have been |will be )?cancell?ed\\b",
+            "^(?![\\s\\S]*\\b(?:christmas|new year['’]?s|holidays?)\\b)[\\s\\S]*\\b(?:will not|won['’]t|not) (?:be )?(?:run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 70,
+        "match": {
+          "textPatterns": ["\\breduced service during the weeks\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:detour(?:s|ed)?|re-?rout(?:e|es|ed|ing))\\b",
+            "\\bstops?\\b[^.]{0,80}\\b(?:closed|moved|relocated|not be (?:served|serviced))\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
