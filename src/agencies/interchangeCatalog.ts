@@ -35,6 +35,7 @@ import rhodeIsland from "./us/ri/interchanges.jsonc";
 import wyoming from "./us/wy/interchanges.jsonc";
 import montana from "./us/mt/interchanges.jsonc";
 import newJersey from "./us/nj/interchanges.jsonc";
+import newHampshire from "./us/nh/interchanges.jsonc";
 import newMexico from "./us/nm/interchanges.jsonc";
 import northDakota from "./us/nd/interchanges.jsonc";
 import texas from "./us/tx/interchanges.jsonc";
@@ -88,6 +89,7 @@ export const interchangeCatalog: readonly {
   { regionPath: "us/ga", hubs: georgia },
   { regionPath: "us/mt", hubs: montana },
   { regionPath: "us/nj", hubs: newJersey },
+  { regionPath: "us/nh", hubs: newHampshire },
   { regionPath: "us/nm", hubs: newMexico },
   { regionPath: "us/ri", hubs: rhodeIsland },
   { regionPath: "us/wy", hubs: wyoming },
