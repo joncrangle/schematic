@@ -104,6 +104,9 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      { "date": "2027-01-01", "text": "01/01: No service", "url": "https://www.ojaitrolley.com/" }
+    ],
     "lineIds": ["A"],
     "routeLineMap": {
       "3547": "A"
