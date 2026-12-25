@@ -1,0 +1,671 @@
+{
+  "viewBoxWidth": 1800,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Work Express",
+      "color": "#72e713",
+      "points": [
+        {
+          "x": 1100,
+          "y": 600
+        },
+        {
+          "x": 1100,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Athens, Sayre, Waverly Valley Loop",
+      "color": "#a81af4",
+      "points": [
+        {
+          "x": 1100,
+          "y": 300
+        },
+        {
+          "x": 1200,
+          "y": 200
+        },
+        {
+          "x": 1200,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Towanda Loop",
+      "color": "#e70d39",
+      "points": [
+        {
+          "x": 1100,
+          "y": 600
+        },
+        {
+          "x": 1100,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Towanda to Dushore",
+      "color": "#1c0de7",
+      "points": [
+        {
+          "x": 1100,
+          "y": 600
+        },
+        {
+          "x": 1100,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Towanda Troy Canton",
+      "color": "#33e6da",
+      "points": [
+        {
+          "x": 1100,
+          "y": 600
+        },
+        {
+          "x": 850,
+          "y": 600
+        },
+        {
+          "x": 750,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "Towanda Wysox Wyalusing",
+      "color": "#e91c93",
+      "points": [
+        {
+          "x": 1100,
+          "y": 600
+        },
+        {
+          "x": 1200,
+          "y": 700
+        },
+        {
+          "x": 1350,
+          "y": 700
+        },
+        {
+          "x": 1450,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Mansfield Wellsboro Blossburg",
+      "color": "#037726",
+      "points": [
+        {
+          "x": 200,
+          "y": 600
+        },
+        {
+          "x": 300,
+          "y": 600
+        },
+        {
+          "x": 450,
+          "y": 450
+        },
+        {
+          "x": 450,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "name": "Mansfield Westfield Wellsboro",
+      "color": "#610981",
+      "points": [
+        {
+          "x": 450,
+          "y": 450
+        },
+        {
+          "x": 450,
+          "y": 200
+        },
+        {
+          "x": 200,
+          "y": 200
+        },
+        {
+          "x": 200,
+          "y": 600
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "towanda",
+      "name": "Towanda Progress Plaza",
+      "x": 1100,
+      "y": 600,
+      "lines": ["1", "12", "15", "20", "25"],
+      "label": {
+        "x": 1126,
+        "y": 586,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "guthrie-towanda",
+      "name": "Guthrie Towanda",
+      "x": 1100,
+      "y": 500,
+      "lines": ["1", "12"],
+      "label": {
+        "x": 1128,
+        "y": 506,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "athens",
+      "name": "BeST Transit Athens",
+      "x": 1100,
+      "y": 300,
+      "lines": ["1", "10"],
+      "label": {
+        "x": 1072,
+        "y": 306,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sayre",
+      "name": "Guthrie Sayre",
+      "x": 1100,
+      "y": 150,
+      "lines": ["1"],
+      "label": {
+        "x": 1072,
+        "y": 156,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "waverly",
+      "name": "Elizabeth Square Waverly",
+      "x": 1200,
+      "y": 80,
+      "lines": ["10"],
+      "label": {
+        "x": 1228,
+        "y": 86,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "monroeton",
+      "name": "Monroeton",
+      "x": 1100,
+      "y": 720,
+      "lines": ["15"],
+      "label": {
+        "x": 1072,
+        "y": 726,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "new-albany",
+      "name": "New Albany",
+      "x": 1100,
+      "y": 820,
+      "lines": ["15"],
+      "label": {
+        "x": 1072,
+        "y": 826,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dushore",
+      "name": "Dushore",
+      "x": 1100,
+      "y": 920,
+      "lines": ["15"],
+      "label": {
+        "x": 1100,
+        "y": 962,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "troy",
+      "name": "Troy",
+      "x": 700,
+      "y": 580,
+      "lines": ["20"],
+      "label": {
+        "x": 672,
+        "y": 586,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "canton",
+      "name": "Canton",
+      "x": 700,
+      "y": 820,
+      "lines": ["20"],
+      "label": {
+        "x": 700,
+        "y": 862,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wysox",
+      "name": "Wysox",
+      "x": 1280,
+      "y": 700,
+      "lines": ["25"],
+      "label": {
+        "x": 1280,
+        "y": 672,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wyalusing",
+      "name": "Wyalusing",
+      "x": 1450,
+      "y": 800,
+      "lines": ["25"],
+      "label": {
+        "x": 1450,
+        "y": 842,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wellsboro",
+      "name": "Wellsboro",
+      "x": 200,
+      "y": 600,
+      "lines": ["30", "45"],
+      "label": {
+        "x": 200,
+        "y": 644,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mansfield",
+      "name": "Mansfield Plaza",
+      "x": 450,
+      "y": 450,
+      "lines": ["30", "45"],
+      "label": {
+        "x": 478,
+        "y": 456,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "blossburg",
+      "name": "Blossburg",
+      "x": 450,
+      "y": 800,
+      "lines": ["30"],
+      "label": {
+        "x": 450,
+        "y": 842,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "elkland",
+      "name": "Elkland",
+      "x": 350,
+      "y": 200,
+      "lines": ["45"],
+      "label": {
+        "x": 350,
+        "y": 170,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "knoxville",
+      "name": "Knoxville",
+      "x": 200,
+      "y": 330,
+      "lines": ["45"],
+      "label": {
+        "x": 172,
+        "y": 336,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["towanda", "guthrie-towanda", "athens", "sayre"],
+    "10": ["athens", "waverly"],
+    "12": ["towanda", "guthrie-towanda"],
+    "15": ["towanda", "monroeton", "new-albany", "dushore"],
+    "20": ["towanda", "troy", "canton"],
+    "25": ["towanda", "wysox", "wyalusing"],
+    "30": ["wellsboro", "mansfield", "blossburg"],
+    "45": ["mansfield", "elkland", "knoxville", "wellsboro"]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1134,
+      "y": 230,
+      "color": "#72e713",
+      "textColor": "#000000"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 1234,
+      "y": 150,
+      "color": "#a81af4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 1066,
+      "y": 550,
+      "color": "#e70d39",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 1134,
+      "y": 860,
+      "color": "#1c0de7",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 734,
+      "y": 740,
+      "color": "#33e6da",
+      "textColor": "#000000"
+    },
+    {
+      "line": "25",
+      "num": "25",
+      "x": 1400,
+      "y": 716,
+      "color": "#e91c93",
+      "textColor": "#000000"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 416,
+      "y": 740,
+      "color": "#037726",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "45",
+      "num": "45",
+      "x": 166,
+      "y": 450,
+      "color": "#610981",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1670,
+      "minY": 0,
+      "maxY": 1010
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -77.4395,
+    "refLonEast": -76.2654,
+    "refXWest": 200,
+    "refXEast": 1450,
+    "refLatNorth": 42.002,
+    "refLatSouth": 41.5226,
+    "refYNorth": 80,
+    "refYSouth": 920
+  },
+  "stationAliases": {
+    "id:4": "towanda",
+    "id:55": "guthrie-towanda",
+    "id:2": "athens",
+    "id:54": "sayre",
+    "id:141": "sayre",
+    "id:41": "waverly",
+    "id:29": "monroeton",
+    "id:30": "new-albany",
+    "id:44": "dushore",
+    "id:122": "troy",
+    "id:121": "canton",
+    "id:34": "wysox",
+    "id:33": "wyalusing",
+    "id:124": "wellsboro",
+    "id:80": "mansfield",
+    "id:81": "mansfield",
+    "id:119": "blossburg",
+    "id:47": "elkland",
+    "id:14": "knoxville"
+  },
+  "stationIndex": [
+    {
+      "id": "2",
+      "schematicId": "athens",
+      "name": "BeST Transit Athens",
+      "lat": 41.928253,
+      "lon": -76.524406,
+      "lines": ["1", "10"],
+      "platformIds": ["2"],
+      "departureRouteIds": ["1", "10", "11", "12", "15", "16", "20", "25"]
+    },
+    {
+      "id": "119",
+      "schematicId": "blossburg",
+      "name": "Blossburg",
+      "lat": 41.673402,
+      "lon": -77.071971,
+      "lines": ["30"],
+      "platformIds": ["119"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "121",
+      "schematicId": "canton",
+      "name": "Canton",
+      "lat": 41.656687,
+      "lon": -76.840843,
+      "lines": ["20"],
+      "platformIds": ["121"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "44",
+      "schematicId": "dushore",
+      "name": "Dushore",
+      "lat": 41.522592,
+      "lon": -76.402152,
+      "lines": ["15"],
+      "platformIds": ["44"],
+      "departureRouteIds": ["15", "16"]
+    },
+    {
+      "id": "41",
+      "schematicId": "waverly",
+      "name": "Elizabeth Square Waverly",
+      "lat": 42.001998,
+      "lon": -76.541415,
+      "lines": ["10"],
+      "platformIds": ["41"],
+      "departureRouteIds": ["1", "10"]
+    },
+    {
+      "id": "47",
+      "schematicId": "elkland",
+      "name": "Elkland",
+      "lat": 41.985414,
+      "lon": -77.314808,
+      "lines": ["45"],
+      "platformIds": ["47"],
+      "departureRouteIds": ["45"]
+    },
+    {
+      "id": "sayre",
+      "schematicId": "sayre",
+      "name": "Guthrie Sayre",
+      "lat": 41.980434,
+      "lon": -76.521201,
+      "lines": ["1"],
+      "platformIds": ["141", "54"],
+      "departureRouteIds": ["1", "10", "20"]
+    },
+    {
+      "id": "55",
+      "schematicId": "guthrie-towanda",
+      "name": "Guthrie Towanda",
+      "lat": 41.783751,
+      "lon": -76.448577,
+      "lines": ["1", "12"],
+      "platformIds": ["55"],
+      "departureRouteIds": ["1", "12"]
+    },
+    {
+      "id": "14",
+      "schematicId": "knoxville",
+      "name": "Knoxville",
+      "lat": 41.957116,
+      "lon": -77.439468,
+      "lines": ["45"],
+      "platformIds": ["14"],
+      "departureRouteIds": ["45"]
+    },
+    {
+      "id": "mansfield",
+      "schematicId": "mansfield",
+      "name": "Mansfield Plaza",
+      "lat": 41.811987,
+      "lon": -77.080839,
+      "lines": ["30", "45"],
+      "platformIds": ["80", "81"],
+      "departureRouteIds": ["30", "80"]
+    },
+    {
+      "id": "29",
+      "schematicId": "monroeton",
+      "name": "Monroeton",
+      "lat": 41.718537,
+      "lon": -76.473341,
+      "lines": ["15"],
+      "platformIds": ["29"],
+      "departureRouteIds": ["15", "16"]
+    },
+    {
+      "id": "30",
+      "schematicId": "new-albany",
+      "name": "New Albany",
+      "lat": 41.59952,
+      "lon": -76.44228,
+      "lines": ["15"],
+      "platformIds": ["30"],
+      "departureRouteIds": ["15", "16"]
+    },
+    {
+      "id": "4",
+      "schematicId": "towanda",
+      "name": "Towanda Progress Plaza",
+      "lat": 41.76292,
+      "lon": -76.442562,
+      "lines": ["1", "12", "15", "20", "25"],
+      "platformIds": ["4"],
+      "departureRouteIds": ["1", "11", "12", "15", "16", "20", "25"]
+    },
+    {
+      "id": "122",
+      "schematicId": "troy",
+      "name": "Troy",
+      "lat": 41.790194,
+      "lon": -76.776093,
+      "lines": ["20"],
+      "platformIds": ["122"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "124",
+      "schematicId": "wellsboro",
+      "name": "Wellsboro",
+      "lat": 41.749977,
+      "lon": -77.297855,
+      "lines": ["30", "45"],
+      "platformIds": ["124"],
+      "departureRouteIds": ["30", "45"]
+    },
+    {
+      "id": "33",
+      "schematicId": "wyalusing",
+      "name": "Wyalusing",
+      "lat": 41.666815,
+      "lon": -76.265356,
+      "lines": ["25"],
+      "platformIds": ["33"],
+      "departureRouteIds": ["25"]
+    },
+    {
+      "id": "34",
+      "schematicId": "wysox",
+      "name": "Wysox",
+      "lat": 41.774677,
+      "lon": -76.398543,
+      "lines": ["25"],
+      "platformIds": ["34"],
+      "departureRouteIds": ["25"]
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "id": "best-transit",
+  "name": "BeST Transit",
+  "shortName": "BeST",
+  "serviceArea": "Bradford, Sullivan and Tioga Counties, Pennsylvania",
+  "brandColor": "#1F4E79",
+  "timezone": "America/New_York",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 41.42,
+      "maxLat": 42.006,
+      "minLon": -77.55,
+      "maxLon": -76.246
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Towanda Progress Plaza",
+      "lat": 41.7629,
+      "lon": -76.4426
+    },
+    {
+      "name": "Mansfield",
+      "lat": 41.812,
+      "lon": -77.0808
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "10", "12", "15", "20", "25", "30", "45"],
+  "locale": "en-US",
+  "status": "experimental",
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "BeST Transit (Endless Mountains Transportation Authority)",
+    "url": "https://gobesttransit.com/",
+    "license": "BeST Transit serves its GTFS and real-time feeds from its own keyless Avail InfoPoint service. No explicit licence or reuse terms were found on those feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "BeST GTFS",
+        "url": "https://best.rideralerts.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "best-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E79",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://best.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://best.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://best.rideralerts.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["1", "10", "12", "15", "20", "25", "30", "45"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "BeST will be closed on Fridays, Dec. 25 and Jan. 1.",
+        "url": "https://gobesttransit.com/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "BeST will be closed on Fridays, Dec. 25 and Jan. 1.",
+        "url": "https://gobesttransit.com/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b(?!\\s+(?:behind|along|between|to be\\b|(?:at|to)\\s+(?!all\\b)|on\\s+[\\s\\S]{0,40}?\\bbetween\\b))",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "(?<!\\bleaving\\b[^.]{0,80})\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 61,
+        "match": {
+          "textPatterns": [
+            "\\bno service (?:at|to(?! be\\b)|along|between)\\b",
+            "\\bleaving\\b[^.]{0,80}\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

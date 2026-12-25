@@ -294,6 +294,14 @@
       },
       "tripBuckets": 1
     },
+    "best-transit": {
+      "sourceHash": "82e8012e3c8c75773a3e1fc405c77d45f867281e98cf0fc168b35e829f96fae4",
+      "generation": "859b81302c18848a428e3a65479f4d0b7d17440dccda42ed388ce66d4a446c76",
+      "scope": {
+        "hash": "58f2acd7454cb0d78d115519757a476244d6816ab297a9217be6e4636e36603b",
+        "bytes": 2011
+      }
+    },
     "bis-man-transit": {
       "sourceHash": "3d21f63b0a889dcf876be13a37a5e80e46c382dcb0926200d2836d3e5e6443ae",
       "generation": "c2f703797dc73e304e85d36a6b5f7030886e0c6f3fe15fd837f9ceaf712d82f8",
