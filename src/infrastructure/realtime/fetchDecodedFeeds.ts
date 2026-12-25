@@ -194,14 +194,18 @@ function readReading(value: unknown): Reading | undefined {
     : undefined;
 }
 
-/** A visitor's nonce or anti-forgery token with a value, by its field name or in either tag order. */
+/**
+ * A visitor's nonce or anti-forgery token with a value, by its field name or in either tag order.
+ * Every run has a limit, so no page can make the search slow.
+ */
 const VISITOR_TOKEN = (() => {
-  const name = "(?:nonce|csrf|xsrf|verification_?token|authenticity_token|theme_token)[\\w.-]*";
-  const quote = "(?:[\"'\\\\]|&#?\\w+;)*";
+  const name =
+    "(?:nonce|csrf|xsrf|verification_?token|authenticity_token|theme_token)[\\w.-]{0,32}";
+  const quote = "(?:[\"'\\\\]|&#?\\w{1,8};){0,8}";
   const value = "[\\w+/=-]{6}";
   return new RegExp(
     `${name}${quote}(?:\\s*[:=]|[^<>]{0,200}\\s(?:content|value)=)\\s*${quote}${value}` +
-      `|\\s(?:content|value)=["']?${value}[^<>]{0,400}(?:name|id)=["'][^"'<>]*${name}`,
+      `|\\s(?:content|value)=["']?${value}[^<>]{0,400}(?:name|id)=["'][^"'<>]{0,64}${name}`,
     "i",
   );
 })();
