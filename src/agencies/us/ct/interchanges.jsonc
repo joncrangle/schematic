@@ -49,6 +49,7 @@
           "25",
           "26",
           "262",
+          "299",
           "9"
         ]
       }
@@ -185,6 +186,30 @@
     ]
   },
   {
+    "id": "cttransit-metro-north-greenwich",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Railroad Ave @ Greenwich RR Stn EB",
+        "feedStopIds": [
+          "7147",
+          "7148",
+          "7149",
+          "7232",
+          "7233",
+          "7234"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Greenwich",
+        "feedStopIds": [
+          "116"
+        ]
+      }
+    ]
+  },
+  {
     "id": "cttransit-metro-north-naugatuck",
     "endpoints": [
       {
@@ -225,37 +250,6 @@
         "stationName": "Noroton Heights",
         "feedStopIds": [
           "127"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "cttransit-metro-north-norwalk-transit-district-greenwich",
-    "endpoints": [
-      {
-        "agencyId": "cttransit",
-        "stationName": "Railroad Ave @ opp Greenwich Railroad Station",
-        "feedStopIds": [
-          "7147",
-          "7148",
-          "7149",
-          "7232",
-          "7233",
-          "7234"
-        ]
-      },
-      {
-        "agencyId": "metro-north",
-        "stationName": "Greenwich",
-        "feedStopIds": [
-          "116"
-        ]
-      },
-      {
-        "agencyId": "norwalk-transit-district",
-        "stationName": "Greenwich Station",
-        "feedStopIds": [
-          "212"
         ]
       }
     ]
@@ -509,24 +503,6 @@
         "agencyId": "norwalk-transit-district",
         "stationName": "Connecticut Post Mall",
         "stationId": "conn-post"
-      }
-    ]
-  },
-  {
-    "id": "cttransit-norwalk-transit-district-greenwich",
-    "endpoints": [
-      {
-        "agencyId": "cttransit",
-        "stationName": "Greenwich",
-        "stationId": "greenwich"
-      },
-      {
-        "agencyId": "norwalk-transit-district",
-        "stationName": "Mason & Amogerone",
-        "feedStopIds": [
-          "216",
-          "218"
-        ]
       }
     ]
   },

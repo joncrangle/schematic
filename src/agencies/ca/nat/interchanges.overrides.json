@@ -72,6 +72,29 @@
           "feedStopIds": ["14000", "14001", "14002"]
         }
       ]
+    },
+    {
+      "id": "flixbus-ca-oc-transpo-bayshore",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-ca",
+          "stationName": "Ottawa (Bayshore)",
+          "feedStopIds": ["6d116b0c-6f1b-4fe3-a016-b9ccf42ac79c"]
+        },
+        { "agencyId": "oc-transpo", "stationName": "Bayshore", "stationId": "bayshore" }
+      ]
+    },
+    {
+      "id": "flixbus-ca-regina-transit-regina",
+      "endpoints": [
+        { "agencyId": "flixbus-ca", "stationName": "Regina", "stationId": "regina" },
+        {
+          "agencyId": "regina-transit",
+          "stationName": "Victoria Square Mall",
+          "stationId": "victoria-square",
+          "feedStopIds": ["0520", "0521", "0522", "0741", "0742", "0743", "0819", "1038"]
+        }
+      ]
     }
   ],
   "exclusions": [],
