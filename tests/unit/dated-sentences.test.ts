@@ -1003,6 +1003,7 @@ describe("a loss on a stated day, under a manifest rule for its words", () => {
     "Service will be suspended on Thursday, November 26, 2026.",
     "Service will not be provided on Thursday, November 26, 2026.",
     "No service on Thanksgiving Day.",
+    "No service on November 26, 2026. Regular service resumes the next business day.",
   ])("is severe on that day alone, however long the page keeps it: %s", (description) => {
     expect(ratings(description)).toEqual([
       ["active normal", "upcoming normal"],
@@ -1019,6 +1020,7 @@ describe("a loss on a stated day, under a manifest rule for its words", () => {
     "Fictional Transit may suspend bus service on November 26, 2026.",
     "Service will not be provided from November 26, 2026.",
     "No service on Route 5 on Thanksgiving Day.",
+    "No service on Route 5 on November 26, 2026. Service resumes the next day.",
     "Fictional Transit will suspend bus service on November 26, 2026. Route 5 is suspended.",
   ])("keeps the rule's rating for %s", (description) => {
     expect(ratings(description)).toEqual(Array(4).fill(["active severe"]));
