@@ -35,7 +35,7 @@ import {
 import { datedNotices, defaultDatedNotices } from "~/domain/alerts/statedClosures";
 import { noticeClosedDay } from "~/domain/alerts/noticeClosedDay";
 import { isEquipmentNotice } from "~/domain/alerts/equipmentNotice";
-import { isPartId } from "~/domain/alerts/datedSentences";
+import { isHolidayLabel, isPartId } from "~/domain/alerts/datedSentences";
 import {
   isListedOutage,
   listedOutageAlert,
@@ -49,7 +49,7 @@ import {
   stoppedModes,
   type RunMode,
 } from "~/domain/alerts/wholeServiceStop";
-import { closedModes } from "~/domain/alerts/closedModes";
+import { closedModes, closesModesOnOtherDays } from "~/domain/alerts/closedModes";
 import { routesOfModes } from "~/domain/alerts/modeRoutes";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
 import { besideLaterLosses } from "~/domain/alerts/laterLosses";
@@ -1254,6 +1254,7 @@ function toAgencyAlert(
 ): AgencyAlert {
   const config = interpretationConfig(options);
   alert = withStatedPlaces(alert, options);
+  if (statesOnlyOtherDays(alert, options, now)) alert = { ...alert, onlyClosedDays: true };
   // Agency interpretation at the Core seam: raw decoder route ids are
   // normalized through the manifest rule. Explicit feed values are retained
   // only when the agency has opted into line attribution below.
@@ -1470,7 +1471,7 @@ function toAgencyAlert(
   // One already severe is read only where the stop of some modes could narrow it.
   const stopped =
     !isSevere || (scope === "network" && runModes(options.manifest?.modes).length > 1)
-      ? statedStop(normalizedAlert, scope, options, now, allRules, !isSevere)
+      ? statedStop(normalizedAlert, scope, options, now, allRules)
       : [];
   const stopsEverything =
     !isSevere && stopped.length > 0 && !isLaterLoss(normalizedAlert, allRules);
@@ -1761,6 +1762,17 @@ function toAgencyAlert(
   };
 }
 
+/** Whether a notice closes only some modes, each on a date that isn't today. */
+const statesOnlyOtherDays = (
+  alert: PreparedAlert,
+  { manifest }: InterpretSnapshotOptions,
+  now: number,
+): boolean =>
+  manifest?.timezone !== undefined &&
+  !alert.statedClosure &&
+  !alert.sourceCopies?.length &&
+  closesModesOnOtherDays(alert, manifest.timezone, manifest, now);
+
 /** The modes a notice's words stop today on what it selects, where the agency's zone tells the day. */
 function statedStop(
   alert: PreparedAlert,
@@ -1768,15 +1780,13 @@ function statedStop(
   options: InterpretSnapshotOptions,
   now: number,
   rules: readonly AlertInterpretationRule[],
-  /** "Closed" raises a milder notice, but never narrows one already severe everywhere. */
-  readsClosed = false,
 ): readonly RunMode[] {
   const { manifest } = options;
   if (scope === "trip" || !manifest?.timezone) return [];
   const isStation = scope === "station" || scope === "segment";
   const within = scope === "network" ? undefined : isStation ? "station" : "route";
   const stated = stoppedModes(alert, manifest.timezone, manifest, now, within);
-  const closed = readsClosed ? closedModes(alert, manifest.timezone, manifest, now) : [];
+  const closed = closedModes(alert, manifest.timezone, manifest, now);
   const stopped = runModes(manifest.modes).filter(
     (mode) => stated.includes(mode) || closed.includes(mode),
   );
@@ -1803,7 +1813,10 @@ function losesMoreThanModes(
     effect: undefined,
   });
   const rest = [alert.title, ...splitSentences(alert.description ?? "")].filter(
-    (text) => text && statedStop(alone(text), "network", options, now, rules).length === 0,
+    (text) =>
+      text &&
+      !isHolidayLabel(text) &&
+      statedStop(alone(text), "network", options, now, rules).length === 0,
   );
   if (rest.length === 0) return false;
   return (

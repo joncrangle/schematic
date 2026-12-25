@@ -1,6 +1,18 @@
 import type { AgencyManifest } from "~/agencies/types";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
-import { key, localDate, MONTH, sentencesOf, WEEKDAY, withHolidayNames } from "./datedSentences";
+import {
+  isHolidayLabel,
+  key,
+  localDate,
+  MONTH,
+  publicationOf,
+  readableText,
+  readSentence,
+  sentencesOf,
+  WEEKDAY,
+  withHolidayNames,
+} from "./datedSentences";
+import { mayBeInForce } from "./laterLosses";
 import { DAY } from "./publishedImpactPeriod";
 import { coversToday, runModes, type RunMode } from "./wholeServiceStop";
 
@@ -39,15 +51,23 @@ function compile() {
   const cause = String.raw`(?:due to|because of) (?!.*\b(?:between|entre|only)\b)[^:;]{1,80}`;
   const lead = String.raw`(?:(?:please note(?: that)?|attention|alert|notice|update|important)[:,!]? )?(?:${when},? )?`;
   const nouns = `${noun}(?:(?:,|,? (?:and|&)) (?:(?:the|all|our|el|la|los|las) )*${noun})*`;
+  const tail = `(?:,? (?:${when}|temporarily))*(?:,? ${cause})?(?:,? ${when})*$`;
   const frenchMonth = FRENCH_MONTHS.join("|");
   const frenchDay = FRENCH_DAYS.join("|");
   return {
     noun: new RegExp(String.raw`\b(?:${noun})\b`, "gu"),
     closed: (own: string) =>
       new RegExp(
-        String.raw`^${lead}(?:(?:the|all|our|entire|whole|el|la|los|las) )*(?:(?:${own})(?:'s)? )?(?<modes>${nouns})(?: (?:services?|system|network|lines|routes))?(?<verb>${adverb} (?:is|are|will be|remains?|has been|have been)${adverb})? closed(?:,? (?:${when}|temporarily))*(?:,? ${cause})?(?:,? ${when})*$`,
+        String.raw`^${lead}(?:(?:the|all|our|entire|whole|el|la|los|las) )*(?:(?:${own})(?:'s)? )?(?<modes>${nouns})(?: (?:services?|system|network|lines|routes))?(?<verb>${adverb} (?:is|are|will be|remains?|has been|have been)${adverb})? closed${tail}`,
         "u",
       ),
+    /** "No metro service", which leaves nothing else in doubt. */
+    lost: new RegExp(
+      String.raw`^${lead}(?:there (?:will be|is) )?(?<none>no) (?<modes>${noun}(?:(?:,|,? (?:and|or|nor|&)) (?:no )?${noun})*) services?${tail}`,
+      "u",
+    ),
+    /** The nouns that `stoppedModes` doesn't know, so only these are read here. */
+    ownNoun: new RegExp(String.raw`\b(?:${MODE_NOUNS.metro}|lrt)\b`, "u"),
     /** What "closed" says in French, whose nouns the English pattern knows. */
     frenchClosed: new RegExp(
       String.raw`^(?:(?:veuillez noter que|avis|alerte|attention)(?: ?:)? )?(?:(?<lead>[^,]{1,40}), )?(?:(?:le|la|les|tout|tous|toutes) |l')*(?:(?:service|reseau|lignes) (?:de |du |des |d')(?:la |l')?)?(?<modes>${noun}(?: et (?:(?:le|la|les) |l')?${noun})*) (?<verb>est|sont|sera|seront|restent?|demeurent?|a ete|ont ete)${adverb} fermee?s?\b(?<tail>.*)$`,
@@ -95,6 +115,7 @@ function compile() {
     /** A title about one place or route, which bounds what follows unless the feed selects it. */
     place: /\b(?:station|stop|platform|terminal|route|line|arret|ligne|quai)\b/u,
     condition: /\b(?:if|in the event|in case|unless|when|si|en cas)\b.*[:,]$/u,
+    dated: new RegExp(String.raw`\b${MONTH}\.? \d|\b(?:christmas|new year's) (?:eve|day)\b`, "u"),
     undated: new RegExp(
       String.raw`\b(?:today|tonight|tomorrow|christmas|new year's|${date})\b`,
       "u",
@@ -153,9 +174,53 @@ function modesNamed(word: string, ran: readonly RunMode[], agency: Agency): read
   return noun ? runs(noun) : [];
 }
 
+/** The words of a line that says a mode is closed or has no service, and nothing else. */
+function closureIn(line: string, agency: Agency) {
+  const text = key(withHolidayNames(frenchInEnglish(line) ?? line));
+  const found = (closedPattern(agency).exec(text) ?? compiled!.lost.exec(text))?.groups;
+  return found && { text, found };
+}
+
+const linesOf = (alert: GenericAlert) =>
+  [alert.title, ...sentencesOf(alert.description ?? "")].map(lineOf);
+
+/**
+ * True when a notice says only that some modes are closed on dates that don't include today, so
+ * nothing it states is lost now. Anything unread, or a cause with no set end, leaves it in force.
+ */
+export function closesModesOnOtherDays(
+  alert: GenericAlert,
+  timeZone: string,
+  agency: Agency,
+  now: number,
+): boolean {
+  if (runModes(agency.modes).length < 2 || readableText(alert) === undefined) return false;
+  if (!/\bclosed\b|\bno\b/iu.test(`${alert.title} ${alert.description ?? ""}`)) return false;
+  compiled ??= compile();
+  const today = localDate(now, timeZone);
+  const posted = localDate(alert.startsAt || alert.updatedAt, timeZone);
+  const publication = publicationOf(alert, timeZone);
+  const [title, ...lines] = linesOf(alert);
+  const stated = (!title || isHolidayLabel(alert.title) ? lines : [title, ...lines]).filter(
+    (line) => readSentence(line, publication) !== "harmless",
+  );
+  return (
+    stated.length > 0 &&
+    stated.every((line) => {
+      const text = closureIn(line, agency)?.text;
+      return (
+        text !== undefined &&
+        !mayBeInForce(text) &&
+        compiled!.dated.test(text) &&
+        coversToday(text, today, posted) === false
+      );
+    })
+  );
+}
+
 /**
  * The modes a sentence plainly says are closed today, such as "The subway is closed today" in
- * English or French. The sentence must hold nothing else, so a closed station, entrance or
+ * English or French, or "No metro service today". The sentence must hold nothing else, so a closed station, entrance or
  * stretch, a condition, a past closure and a weekly one all stay unread.
  */
 export function closedModes(
@@ -165,11 +230,12 @@ export function closedModes(
   now: number,
 ): readonly RunMode[] {
   if (alert.sourceFields?.closedDaysRead) return [];
-  if (!/\bclosed\b|\bferm[ée]/iu.test(`${alert.title} ${alert.description ?? ""}`)) return [];
+  if (!/\bclosed\b|\bferm[ée]|\bno\b/iu.test(`${alert.title} ${alert.description ?? ""}`))
+    return [];
   compiled ??= compile();
-  const lines = [alert.title, ...sentencesOf(alert.description ?? "")].map(lineOf);
-  const { noun, place, smaller, stretch, restored, replacement, condition, undated } = compiled;
-  const pattern = closedPattern(agency);
+  const lines = linesOf(alert);
+  const { noun, ownNoun, place, smaller, stretch, restored, replacement, condition, undated } =
+    compiled;
   const today = localDate(now, timeZone);
   const posted = localDate(alert.startsAt || alert.updatedAt, timeZone);
   const ran = runModes(agency.modes);
@@ -178,9 +244,10 @@ export function closedModes(
   );
   const closed = new Set<RunMode>();
   for (const [index, line] of lines.entries()) {
-    const text = key(withHolidayNames(frenchInEnglish(line) ?? line));
-    const found = pattern.exec(text)?.groups;
-    if (!found) continue;
+    const closure = closureIn(line, agency);
+    if (!closure) continue;
+    const { text, found } = closure;
+    if (found.none && !ownNoun.test(found.modes!)) continue;
     const others = lines.filter((other) => other !== line);
     const isLess = others.some(
       (other) =>
