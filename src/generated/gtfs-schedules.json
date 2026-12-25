@@ -3388,6 +3388,30 @@
         ]
       }
     },
+    "neo-transit": {
+      "sourceHash": "0cd69a776c1d465ad8aca81400c3d2402d25a4a7da01aa63a5df4f9c8c3cc6ac",
+      "serviceDates": {
+        "from": "20240516",
+        "to": "20270301"
+      },
+      "packs": [
+        {
+          "hash": "9e41d8a1b01158794b66a00cbc26a49130ee5a441e8a7f6c929e5bebd6182b7a",
+          "bytes": 2596
+        }
+      ],
+      "routes": {
+        "940": [
+          0
+        ],
+        "14688": [
+          0
+        ],
+        "14689": [
+          0
+        ]
+      }
+    },
     "nice": {
       "sourceHash": "9f68937c3805cbae695ca3210b42b11960134038fc7ccd155621f32824ed3008",
       "serviceDates": {

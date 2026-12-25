@@ -3670,6 +3670,14 @@
         "bytes": 5700
       }
     },
+    "neo-transit": {
+      "sourceHash": "0cd69a776c1d465ad8aca81400c3d2402d25a4a7da01aa63a5df4f9c8c3cc6ac",
+      "generation": "5e9fdf3f9d4d17f669aee0f56badde6ac3404026cc2a4584e901e2bedb042235",
+      "scope": {
+        "hash": "0ccd952857a341b1d5b5e868bcddc95e38c8d7122897b45df5c8a243eb8efc11",
+        "bytes": 388
+      }
+    },
     "new-castle-area-transit": {
       "sourceHash": "46cacbfd78cdfaf311e44b9a7db598ccf4349476a9ec4afe18d94d11d67e5861",
       "generation": "a88722eb924216616cdeb13da91a49061143945dd309abc13cde979c7d00208c",

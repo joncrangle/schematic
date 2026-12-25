@@ -10751,6 +10751,23 @@
     }
   },
   {
+    "id": "flixbus-us-neo-transit-neotransithub",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "La Grande Bus Station",
+        "feedStopIds": [
+          "1e6e4e25-e311-47fd-92cf-c4829424d136"
+        ]
+      },
+      {
+        "agencyId": "neo-transit",
+        "stationName": "NEO Transit Hub",
+        "stationId": "transit-hub"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-new-castle-area-transit-route422parknride",
     "endpoints": [
       {
