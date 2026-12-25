@@ -397,24 +397,16 @@ function sourceValuesEqual(actual: AlertSourceValue, expected: AlertSourceValue)
 }
 
 /**
- * Whether a notice of nothing but closed days takes the shared rating on its other days. Where a
- * manifest declares how to date notices, its own rules still rate them, unless the loss is a
- * suspension on stated days or names only a holiday: a rule for "suspend" or "no service" would
- * hold it before and after them.
+ * Whether a notice of nothing but closed days takes the shared rating instead of a severe one. Each
+ * day has a part of its own, so only a manifest's rule for closed days that were read says more.
  */
-function ratesClosedDays(
+const ratesClosedDays = (
   alert: PreparedAlert,
   options: InterpretSnapshotOptions,
   rules: readonly AlertInterpretationRule[],
-): boolean {
-  if (!alert.onlyClosedDays) return false;
-  const winner = winningRule(alert, rules, options);
-  // A rule for closed days that were read is the manifest's own rating of the other days. One that
-  // doesn't match this wording leaves a loss that other rules would hold.
-  if (alert.losesNamedDays) return winner?.match.sourceField !== "closedDaysRead";
-  if (rules.some(({ match }) => match.sourceField === "closedDaysRead")) return false;
-  return !interpretationConfig(options).datedSentencesTimezone || !winner;
-}
+): boolean =>
+  alert.onlyClosedDays === true &&
+  winningRule(alert, rules, options)?.match.sourceField !== "closedDaysRead";
 
 /** A delay would hold back the all-clear for a closed day, so only a changed service is one. */
 const closedDaysRating = ({ title, description }: GenericAlert): AlertClassification =>
@@ -954,7 +946,6 @@ type PreparedAlert = GenericAlert & {
   readonly statedClosure?: true;
   /** Every loss it states is a closed day that has a part of its own, so other days rate lower. */
   readonly onlyClosedDays?: true;
-  readonly losesNamedDays?: true;
   readonly mergedWording?: readonly AlertWording[];
   /** A merged copy forbade stop scope; kept apart so deduplication still reads each source mark. */
   readonly stopScopeDenied?: boolean;
@@ -2344,13 +2335,7 @@ function withClosedDays(
   const timeZone = options.manifest?.timezone;
   if (!timeZone) return [alert];
   const [notice, ...parts] = defaultDatedNotices(alert, timeZone, options.manifest, now);
-  if (parts.length === 0) return [alert];
-  // A declared setting that dates the notice needs no default.
-  if (
-    (config.titleDateTimezone && publishedImpactPeriod(alert, config.titleDateTimezone)) ||
-    (config.noServiceDateTimezone && statedNoServiceDay(alert, config.noServiceDateTimezone))
-  )
-    return [alert];
+  if (parts.length === 0 && !notice!.onlyClosedDays) return [alert];
   const isWithinDays = periodsForAlert(alert).every(
     ({ startsAt, endsAt }) =>
       startsAt !== undefined &&
@@ -2969,7 +2954,6 @@ function mergeDecodedAlerts(
     mergedAlertIds: mergedAlertIds(first, second),
     copyIds: mergedCopyIds(first, second),
     onlyClosedDays: first.onlyClosedDays && second.onlyClosedDays,
-    losesNamedDays: first.losesNamedDays && second.losesNamedDays,
   };
 }
 

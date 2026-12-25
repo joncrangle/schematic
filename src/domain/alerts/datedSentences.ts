@@ -14,12 +14,10 @@ import { alertEffectName } from "./rules";
 /** One dated sentence of a notice, with the whole notice kept for riders. */
 export type DatedPart = GenericAlert & {
   readonly noticeText?: string;
-  /** Added beside its unchanged notice, for a day the notice says has no service at all. */
+  /** A day the notice says has no service at all. */
   readonly statedClosure?: true;
   /** Every loss it states is a closed day read with certainty, which has a part of its own. */
   readonly onlyClosedDays?: true;
-  /** Its loss is worded so that a rule can't tell it from one in force on other days. */
-  readonly losesNamedDays?: true;
 };
 
 /** The only holidays whose name alone states a date, as month index and day. */
@@ -260,8 +258,9 @@ function readDay(groups: Groups, n: number, notice: Publication): number | undef
 /** How long a notice without a start may already have been up. */
 export const PAGE_AGE = 30 * DAY;
 
-/** Decoders give a notice that states no start the time it was read. */
-export const hasPublishedStart = ({ startsAt, updatedAt }: GenericAlert) => startsAt !== updatedAt;
+/** Decoders give a notice that states no start the time it was read, or none. */
+export const hasPublishedStart = ({ startsAt, updatedAt }: GenericAlert) =>
+  Boolean(startsAt) && startsAt !== updatedAt;
 
 /** The local days, as UTC midnights, a notice came into force and was last updated. */
 export interface Publication {
