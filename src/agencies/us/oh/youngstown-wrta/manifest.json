@@ -63,7 +63,8 @@
         "url": "https://myvalleystops.wrtaonline.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
         "format": "protobuf",
         "pollIntervalSeconds": 30,
-        "stopSequenceZero": "published"
+        "stopSequenceZero": "published",
+        "scheduleOnlyPredictions": "drop"
       }
     ]
   },

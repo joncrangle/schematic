@@ -678,7 +678,7 @@
       "name": "MLK Transportation Center",
       "lat": 42.495776226,
       "lon": -96.403872488,
-      "lines": ["Council", "Indian", "Leeds", "Mall", "Riverside", "Singing", "SSC", "Sunny"],
+      "lines": ["Council", "Indian", "Leeds", "Mall", "Riverside", "SSC", "Singing", "Sunny"],
       "platformIds": ["168676"],
       "departureRouteIds": [
         "6361",
@@ -739,9 +739,9 @@
       "id": "indian-hills-dr-outer-dr",
       "schematicId": "indian-hills-dr-outer-dr",
       "name": "Indian Hills & Outer Dr",
-      "lat": 42.5366712,
-      "lon": -96.3743624,
-      "lines": ["Indian", "Leeds"],
+      "lat": 42.536697,
+      "lon": -96.374086,
+      "lines": ["Indian"],
       "platformIds": ["168703", "168801", "168826", "169001", "169003"],
       "departureRouteIds": ["6392", "6396", "6399"]
     },
@@ -749,8 +749,8 @@
       "id": "floyd-blvd-41st-st-dollar-general-store",
       "schematicId": "floyd-blvd-41st-st-dollar-general-store",
       "name": "Floyd & 41st St",
-      "lat": 42.5405245,
-      "lon": -96.360721,
+      "lat": 42.540662,
+      "lon": -96.360594,
       "lines": ["Leeds"],
       "platformIds": ["168809", "168814"],
       "departureRouteIds": ["6396"]
@@ -759,8 +759,8 @@
       "id": "grant-st-floyd-blvd",
       "schematicId": "grant-st-floyd-blvd",
       "name": "Grant & Floyd",
-      "lat": 42.544296,
-      "lon": -96.3552655,
+      "lat": 42.544499,
+      "lon": -96.355391,
       "lines": ["Leeds"],
       "platformIds": ["168808", "168816"],
       "departureRouteIds": ["6396"]
@@ -809,8 +809,8 @@
       "id": "ross-west-17th-st",
       "schematicId": "ross-west-17th-st",
       "name": "Ross & W 17th",
-      "lat": 42.508267,
-      "lon": -96.428528,
+      "lat": 42.508101,
+      "lon": -96.428468,
       "lines": ["Riverside"],
       "platformIds": ["168856", "168893"],
       "departureRouteIds": ["6400"]
@@ -819,8 +819,8 @@
       "id": "west-7th-pearl-st",
       "schematicId": "west-7th-pearl-st",
       "name": "W 7th & Pearl",
-      "lat": 42.497668915,
-      "lon": -96.40799958,
+      "lat": 42.497725,
+      "lon": -96.407967,
       "lines": ["Riverside"],
       "platformIds": ["168776", "168902"],
       "departureRouteIds": ["6398", "6400"]
@@ -839,8 +839,8 @@
       "id": "transit-ave-gibson-st",
       "schematicId": "transit-ave-gibson-st",
       "name": "Transit & Gibson",
-      "lat": 42.475914,
-      "lon": -96.3782925,
+      "lat": 42.475989,
+      "lon": -96.378522,
       "lines": ["Singing"],
       "platformIds": ["168908", "168941"],
       "departureRouteIds": ["6401"]
@@ -889,8 +889,8 @@
       "id": "morningside-ave-south-oleander-ave",
       "schematicId": "morningside-ave-south-oleander-ave",
       "name": "Morningside & Oleander",
-      "lat": 42.468213,
-      "lon": -96.3353465,
+      "lat": 42.468149,
+      "lon": -96.335366,
       "lines": ["Sunny"],
       "platformIds": ["169102", "169115"],
       "departureRouteIds": ["6403"]
@@ -902,7 +902,7 @@
       "lat": 42.48446,
       "lon": -96.349443,
       "lines": ["Sunny"],
-      "platformIds": ["169094", "169124"],
+      "platformIds": ["169094", "169123", "169124"],
       "departureRouteIds": ["6403"]
     }
   ]

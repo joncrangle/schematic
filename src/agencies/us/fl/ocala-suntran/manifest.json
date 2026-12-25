@@ -71,7 +71,8 @@
         "kind": "trip_updates",
         "url": "https://realtimesuntran.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
         "format": "protobuf",
-        "pollIntervalSeconds": 30
+        "pollIntervalSeconds": 30,
+        "scheduleOnlyPredictions": "drop"
       }
     ]
   },
