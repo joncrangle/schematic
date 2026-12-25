@@ -14,6 +14,11 @@ const NOTICES = [
   "Service ends at 5 p.m. on December 24, 2026. No service on December 25, 2026.",
   "Routes 119 and 181 will not operate on December 24, 2026. No service on December 25, 2026.",
 ];
+/** Closed on other days too, but on none of `DAYS` besides December 25. */
+const FRENCH_NOTICES = [
+  "Nous tenons à vous rappeler que le service ne sera pas assuré les 25 et 26 décembre.",
+  "Il n’y aura pas de service les 25 et 26 décembre 2026, ni le 1er janvier 2027.",
+];
 /** Whether the network is stopped, three days before, on and after the day, and months later. */
 const DAYS = [
   ["2026-12-22", false],
@@ -23,10 +28,13 @@ const DAYS = [
 ] as const;
 
 it("stops every agency's network on a closed day that was read, and on no other day", () => {
-  const wrong = allProviders().flatMap(({ manifest }) => {
+  const wrong = allProviders().flatMap(({ manifest, alerts: sources }) => {
     // A day the manifest records would hide what the notice reads as.
     const alertInterpretation = { ...manifest.alertInterpretation, statedClosures: undefined };
-    return NOTICES.flatMap((notice) =>
+    const hasFrench =
+      manifest.locale.startsWith("fr") ||
+      sources?.some(({ language }) => language?.startsWith("fr"));
+    return [...NOTICES, ...(hasFrench ? FRENCH_NOTICES : [])].flatMap((notice) =>
       DAYS.filter(([day, isStopped]) => {
         const now = Date.parse(`${day}T18:00:00Z`);
         const { alerts } = interpretSnapshot(
@@ -37,7 +45,7 @@ it("stops every agency's network on a closed day that was read, and on no other 
             alerts: [
               {
                 id: "notice",
-                title: "Holiday service",
+                title: FRENCH_NOTICES.includes(notice) ? "Horaire des Fêtes" : "Holiday service",
                 description: notice.replace(/^@/u, manifest.name),
                 effect: "UNKNOWN_EFFECT",
                 startsAt: 0,

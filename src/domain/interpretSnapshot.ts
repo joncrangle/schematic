@@ -18,6 +18,7 @@ import type {
   SchematicStationIndexEntry,
 } from "~/agencies/types";
 import { frenchPartialLoss, namedLines } from "~/domain/alerts/frenchPartialLoss";
+import { frenchRouteLossDays } from "~/domain/alerts/frenchWording";
 import { reconcilePublishedRestorations } from "~/domain/alerts/publishedRestorations";
 import {
   publishedImpactPeriod,
@@ -36,7 +37,7 @@ import {
 import { datedNotices, defaultDatedNotices, leftLongAfter } from "~/domain/alerts/statedClosures";
 import { noticeClosedDay } from "~/domain/alerts/noticeClosedDay";
 import { isEquipmentNotice } from "~/domain/alerts/equipmentNotice";
-import { isPartId } from "~/domain/alerts/datedSentences";
+import { dayPeriod, isPartId } from "~/domain/alerts/datedSentences";
 import {
   isListedOutage,
   listedOutageAlert,
@@ -1344,6 +1345,28 @@ function withFrenchPartialLoss(
   };
 }
 
+/** The days a French notice says its lines are lost, where the feed gives neither days nor effect. */
+function frenchLossDays(alert: PreparedAlert, options: InterpretSnapshotOptions) {
+  const timeZone = options.timeZone ?? options.manifest?.timezone;
+  const effect = effectName(alert.effect);
+  if (alert.partialLoss !== "route" || !timeZone || alert.statedClosure) return undefined;
+  if (alert.impactPeriods?.length || alert.raisingEffects?.length || alert.sourceCopies?.length)
+    return undefined;
+  if (effect && effect !== "UNKNOWN_EFFECT") return undefined;
+  const { title, description, sourceTranslations = [] } = alert;
+  // A copy in another language may say more.
+  if (sourceTranslations.some(({ text }) => text !== title && text !== description))
+    return undefined;
+  const days = frenchRouteLossDays(alert, alert.startsAt || alert.updatedAt);
+  const periods = [...(days ?? [])]
+    .sort((a, b) => a - b)
+    .map((day) => dayPeriod(alert, day, timeZone));
+  // A day outside the feed's own times leaves those in charge.
+  return periods.length > 0 && periods.every((period) => period !== undefined)
+    ? periods
+    : undefined;
+}
+
 function toAgencyAlert(
   alert: PreparedAlert,
   now: number,
@@ -1391,13 +1414,14 @@ function toAgencyAlert(
     (config.noServiceDateTimezone && !alert.statedClosure
       ? statedNoServiceDay(alert, config.noServiceDateTimezone)
       : undefined);
-  const impactDays = impactPeriod && (titlePeriod?.days ?? [impactPeriod]);
+  const lostDays = impactPeriod ? undefined : frenchLossDays(alert, options);
+  const impactDays = impactPeriod ? (titlePeriod?.days ?? [impactPeriod]) : lostDays;
   const normalizedAlert: PreparedAlert = {
     ...alert,
-    ...(impactPeriod
+    ...(impactDays
       ? {
-          startsAt: impactPeriod.startsAt,
-          endsAt: impactPeriod.endsAt,
+          startsAt: (impactPeriod ?? impactDays[0]!).startsAt,
+          endsAt: (impactPeriod ?? impactDays.at(-1)!).endsAt,
           activePeriods: impactDays,
           impactPeriods: impactDays,
         }
