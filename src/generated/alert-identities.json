@@ -2469,6 +2469,14 @@
       },
       "tripBuckets": 8
     },
+    "kings-area-rural-transit": {
+      "sourceHash": "1153f102a72645da79a290bba827e244ca9f8cbb51c52664f40e2a05fd81e0fd",
+      "generation": "cc80375e87f0019afaee97e07324d1081038b99d9f460628934953fd20078a16",
+      "scope": {
+        "hash": "bcf1d51de7d760eb1a34e0614dca763a81911d21af1d845f0865f2b14f0b33ad",
+        "bytes": 3846
+      }
+    },
     "kingston": {
       "sourceHash": "22d546db4ca40c447a00bd72c2921f5676f010269d7be0f405a67231a61db651",
       "generation": "0422152a0d3637e4afc46e03cd3c6d819f9f1a5a9c02c17061ea5eb3a4a98d79",

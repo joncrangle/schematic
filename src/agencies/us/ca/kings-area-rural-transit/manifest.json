@@ -1,0 +1,185 @@
+{
+  "id": "kings-area-rural-transit",
+  "name": "Kings Area Regional Transit",
+  "shortName": "KART",
+  "serviceArea": "Hanford, Lemoore and Kings County, California",
+  "brandColor": "#00A751",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 35.98,
+      "maxLat": 36.8,
+      "minLon": -120.17,
+      "maxLon": -119.27
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Hanford",
+      "lat": 36.3278,
+      "lon": -119.6435
+    },
+    {
+      "name": "Lemoore",
+      "lat": 36.303,
+      "lon": -119.784
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Kings Area Regional Transit",
+    "url": "https://www.kartbus.org/",
+    "license": "No explicit licence or reuse terms were found for KART's GTFS or GTFS-Realtime feeds. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["20", "1", "2", "5", "6", "7"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "KART GTFS (Connexionz)",
+        "url": "https://kart.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "kings-area-rural-transit-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://kart.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://kart.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://kart.connexionz.net/rtt/public/api/transit/ServiceAlert",
+      "parser": "connexionz-service-alerts",
+      "projectTag": 1,
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 180
+    },
+    {
+      "type": "rss",
+      "url": "https://www.kartbus.org/feed/",
+      "maxAgeMinutes": 20160,
+      "descriptionField": "content:encoded",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "KART does not operate on the following holidays: New Year Day Presidents’ Day Memorial Day Independence Day Labor Day Veterans Day Thanksgiving Day Christmas Day",
+        "url": "https://www.kartbus.org/holidays/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "KART does not operate on the following holidays: New Year Day Presidents’ Day Memorial Day Independence Day Labor Day Veterans Day Thanksgiving Day Christmas Day",
+        "url": "https://www.kartbus.org/holidays/"
+      }
+    ],
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "8E",
+      "8W",
+      "9",
+      "12",
+      "13",
+      "14",
+      "15",
+      "17",
+      "20",
+      "21"
+    ],
+    "rules": [
+      {
+        "priority": 640,
+        "match": {
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:no (?:bus )?service|suspen\\w+|cancel\\w*|detour\\w*)\\b)[\\s\\S]*\\bmonthly pass\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 630,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)[\\s\\S]*\\bholiday closure schedule\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "^(?![\\s\\S]*\\bholiday closure schedule\\b)[\\s\\S]*\\bno (bus |transit )?service\\b",
+            "\\b(service|services|buses|routes?)\\b[^.]{0,40}\\b(is|are|be|been|remain|remains) (currently |temporarily )?(suspended|cancell?ed|not (running|operating))\\b",
+            "\\b(service|services|buses|routes?)\\b[^.]{0,40}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|updates?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
