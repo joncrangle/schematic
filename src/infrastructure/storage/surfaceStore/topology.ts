@@ -63,6 +63,7 @@ export type D1TopologySourceOptions = D1TopologyReaderOptions & {
             | "stationTimetables"
             | "zenbus"
             | "passio"
+            | "tripspark"
             | "samsaraStations"
           >[];
         };
@@ -146,6 +147,17 @@ export function createD1TopologySource(opts: D1TopologySourceOptions): TopologyS
                     archives.push(
                       await buildPassioArchive({
                         feed: { ...feed, passio: feed.passio },
+                        fetch: fetchFn,
+                      }),
+                    );
+                    continue;
+                  }
+                  if (feed.tripspark) {
+                    const { buildTripSparkArchive } =
+                      await import("~/infrastructure/gtfs/tripsparkArchive");
+                    archives.push(
+                      await buildTripSparkArchive({
+                        feed: { ...feed, tripspark: feed.tripspark },
                         fetch: fetchFn,
                       }),
                     );
