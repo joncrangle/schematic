@@ -1924,6 +1924,16 @@ These run after decoding, for direct and daemon sources alike:
   such days are the notice's only loss, it is severe on them alone, even where a manifest rule rates
   "suspend" severe and however long the page keeps it.
 
+  "Service will not be provided on November 26" reads the same way, as do "offered", "available" and
+  "operated" and "No service will be provided on". "Regular service" stays unread there, and so does
+  any such sentence beside another schedule without a day, such as "A Sunday schedule will operate",
+  since buses may run.
+
+  A holiday the calendar fixes by rule needs no date, as in "No service on Thanksgiving Day". It is
+  the first within 45 days of the notice being published or updated, or else the nearest one.
+  Thanksgiving needs the manifest's country. "Thanksgiving weekend", an hour or a route leaves the
+  sentence unread.
+
   A day may head its own suspension, as in "Monday, January 18th - FT service will
   be suspended in honor of Martin Luther King Jr.'s birthday". The weekday must
   match the date, and only a holiday may follow as the reason. A title naming
@@ -1948,7 +1958,7 @@ These run after decoding, for direct and daemon sources alike:
   A notice under another operator's name closes nothing. A date that `titleDateTimezone` or
   `noServiceDateTimezone` reads comes first, and a `closedDaysRead` rule replaces the default
   rating. With `datedSentencesTimezone` set, any matching manifest rule does, except for a
-  suspension on stated days.
+  suspension on stated days, service not provided on them, or a loss that only names its holiday.
 
   Every agency also gets a guard on its network-wide, line, route and trip notices, whether or not
   their closed days were read. Stop and segment closures never get it. One that would rate severe
