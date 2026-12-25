@@ -6472,7 +6472,7 @@
     }
   },
   {
-    "id": "amtrak-metrolink-riverside",
+    "id": "amtrak-metrolink-riverside-transit-riverside",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -6485,8 +6485,23 @@
         "agencyId": "metrolink",
         "stationName": "Riverside - Downtown",
         "stationId": "riverside-downtown"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Vine St Mobility Hub",
+        "stationId": "vine-st"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": 51.65,
+        "dy": -28
+      },
+      "riverside-transit": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
   },
   {
     "id": "amtrak-metrolink-sanclementepieramtrak",
@@ -8148,7 +8163,7 @@
     }
   },
   {
-    "id": "flixbus-us-foothill-transit-metrolink-montclairtransitcenter",
+    "id": "flixbus-us-foothill-transit-metrolink-riverside-transit-montclairtransitcenter",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -8170,6 +8185,13 @@
         "agencyId": "metrolink",
         "stationName": "Montclair",
         "stationId": "montclair"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Richton 5091 at Montclair TransCenter",
+        "feedStopIds": [
+          "1039"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -10188,7 +10210,7 @@
     ]
   },
   {
-    "id": "flixbus-us-metrolink-mountain-transit-sunline-transit-victor-valley-transit-sanbernardinodowntown",
+    "id": "flixbus-us-metrolink-mountain-transit-riverside-transit-sunline-transit-victor-valley-transit-sanbernardinodowntown",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -10206,6 +10228,13 @@
         "agencyId": "mountain-transit",
         "stationName": "SB Transit Center",
         "stationId": "sb-transit-center"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "San Bernardino Transit Center",
+        "feedStopIds": [
+          "2814"
+        ]
       },
       {
         "agencyId": "sunline-transit",
