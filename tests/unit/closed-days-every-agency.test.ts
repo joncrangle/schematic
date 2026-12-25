@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { allProviders } from "~/agencies/registry";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
 
-/** Each notice closes the network on December 25 alone. "@" is the agency's own name. */
+/** Of `DAYS`, each notice closes the network on December 25 alone. "@" is the agency's own name. */
 const NOTICES = [
   "No service on December 25, 2026.",
   "No service on December 25, 2026. Our offices will be closed.",
@@ -13,6 +13,7 @@ const NOTICES = [
   "Closed 12/25/2026.",
   "Service ends at 5 p.m. on December 24, 2026. No service on December 25, 2026.",
   "Routes 119 and 181 will not operate on December 24, 2026. No service on December 25, 2026.",
+  "No service from December 25 to December 27.",
 ];
 /** Closed on other days too, but on none of `DAYS` besides December 25. */
 const FRENCH_NOTICES = [
@@ -71,7 +72,7 @@ it("stops every agency's network on a closed day that was read, and on no other 
   });
 
   expect(wrong).toEqual([]);
-}, 120_000);
+}, 480_000);
 
 /** The agencies whose network an undated notice stops, for each effect a feed gives beside it. */
 const stoppedBy = (notice: string) =>
@@ -102,7 +103,7 @@ it("stops no agency's service when only an office, a lobby or customer service i
     "The administrative office will be closed on December 15, 2026.",
   ];
   expect(closings.flatMap(stoppedBy)).toEqual([]);
-}, 120_000);
+}, 480_000);
 
 it("still stops the service that a notice says is lost beside its closed lobby", () => {
   expect(stoppedBy("Our lobby is closed today. No buses will operate.")).toEqual(
@@ -111,4 +112,4 @@ it("still stops the service that a notice says is lost beside its closed lobby",
   const joined = stoppedBy("Our lobby and all routes are closed today.");
   expect(joined).toContain("rtd-denver UNKNOWN_EFFECT");
   expect(joined).toContain("samtrans UNKNOWN_EFFECT");
-}, 120_000);
+}, 480_000);

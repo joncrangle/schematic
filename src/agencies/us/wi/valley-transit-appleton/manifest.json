@@ -188,6 +188,18 @@
           "severity": "degraded"
         }
       }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "All Valley Transit services will not operate on Friday, December 25, 2026, or Friday, January 1, 2027, in observance of Christmas Day and New Year's Day.",
+        "url": "https://ridemyvalleytransit.com/announcements"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "All Valley Transit services will not operate on Friday, December 25, 2026, or Friday, January 1, 2027, in observance of Christmas Day and New Year's Day.",
+        "url": "https://ridemyvalleytransit.com/announcements"
+      }
     ]
   }
 }

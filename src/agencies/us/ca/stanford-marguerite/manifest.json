@@ -189,16 +189,22 @@
     "lineIds": ["C", "P", "X", "Y", "MC", "RP", "SE"],
     "statedClosures": [
       {
+        "date": "2027-01-01",
+        "text": "NO AE-F Line, CAX Line, and RP Line service on Christmas Day and New Year’s Day",
+        "url": "https://transportation.stanford.edu/getting-stanford/marguerite/holiday-marguerite-schedule",
+        "routeIds": ["AE-F", "CAX", "RP"]
+      },
+      {
         "date": "2026-12-24",
         "text": "NO AE-F Line on Christmas Eve and New Year's Eve",
         "url": "https://transportation.stanford.edu/getting-stanford/marguerite/holiday-marguerite-schedule",
-        "routeIds": ["36"]
+        "routeIds": ["AE-F"]
       },
       {
         "date": "2026-12-31",
         "text": "NO AE-F Line on Christmas Eve and New Year's Eve",
         "url": "https://transportation.stanford.edu/getting-stanford/marguerite/holiday-marguerite-schedule",
-        "routeIds": ["36"]
+        "routeIds": ["AE-F"]
       }
     ],
     "rules": [

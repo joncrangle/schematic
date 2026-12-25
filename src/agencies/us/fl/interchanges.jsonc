@@ -662,25 +662,6 @@
     ]
   },
   {
-    "id": "broward-county-transit-tri-rail-miamicentral",
-    "endpoints": [
-      {
-        "agencyId": "broward-county-transit",
-        "stationName": "Northwest 8th Street/Northwest 1st Avenue - (Overtown Metrorail Station)",
-        "feedStopIds": [
-          "5631",
-          "6089",
-          "6255"
-        ]
-      },
-      {
-        "agencyId": "tri-rail",
-        "stationName": "MiamiCentral",
-        "stationId": "miami-central"
-      }
-    ]
-  },
-  {
     "id": "broward-county-transit-tri-rail-pompanobeach",
     "endpoints": [
       {

@@ -5,10 +5,10 @@ import { interpretSnapshot } from "~/domain/interpretSnapshot";
 const NOW = Date.parse("2026-03-03T12:00:00Z");
 /** Long enough that a pattern which can split one phrase two ways takes minutes. */
 const REPEATS = 30;
-/** Matching linear text takes milliseconds, so this leaves room for a slow runner. */
+/** CPU time, so a busy machine can't fail it. Matching linear text takes milliseconds. */
 const BUDGET_MS = 2_000;
 /** The whole catalog takes minutes on a busy machine; the per-agency budget is the check. */
-const CATALOG_TIMEOUT_MS = 240_000;
+const CATALOG_TIMEOUT_MS = 480_000;
 
 const ADVERSARIAL = [
   ["fixed route", "fixed rte.", "fixed routes", "route", "rte", "bus", "trip", "service"].map(
@@ -23,7 +23,7 @@ it(
   "reads long repetitive notices in bounded time under every declared text pattern",
   () => {
     const slowest = allProviders().flatMap(({ manifest, schematic }) => {
-      const started = performance.now();
+      const started = process.threadCpuUsage();
       interpretSnapshot(
         {
           header: { version: "2.0", timestamp: NOW },
@@ -46,7 +46,8 @@ it(
           stationIndex: schematic?.stationIndex,
         },
       );
-      const elapsed = performance.now() - started;
+      const { user, system } = process.threadCpuUsage(started);
+      const elapsed = (user + system) / 1_000;
       return elapsed > BUDGET_MS ? [`${manifest.id}: ${Math.round(elapsed)}ms`] : [];
     });
 
