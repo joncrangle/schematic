@@ -1653,6 +1653,22 @@
           "stationName": "America Plaza"
         }
       ]
+    },
+    {
+      "id": "amtrak-redding-area-bus-authority-sacrt-sacramento-valley",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Sacramento", "stationId": "sacramento" },
+        {
+          "agencyId": "redding-area-bus-authority",
+          "stationName": "Sacramento Valley Station",
+          "stationId": "sacramento"
+        },
+        {
+          "agencyId": "sacrt",
+          "stationName": "Sacramento Valley Station",
+          "stationId": "sacramento-valley"
+        }
+      ]
     }
   ],
   "exclusions": [
@@ -2983,6 +2999,10 @@
         "stationName": "Okeechobee & Peters",
         "stationId": "okeechobee-peters"
       }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Sacramento", "stationId": "sacramento" },
+      "right": { "agencyId": "sacrt", "stationName": "8th & K", "stationId": "8th-k" }
     }
   ],
   "isolated": [

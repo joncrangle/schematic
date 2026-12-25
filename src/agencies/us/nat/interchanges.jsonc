@@ -7075,7 +7075,7 @@
     ]
   },
   {
-    "id": "amtrak-redding-area-bus-authority-sacramento",
+    "id": "amtrak-redding-area-bus-authority-sacrt-sacramento-valley",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -7086,16 +7086,26 @@
         "agencyId": "redding-area-bus-authority",
         "stationName": "Sacramento Valley Station",
         "stationId": "sacramento"
+      },
+      {
+        "agencyId": "sacrt",
+        "stationName": "Sacramento Valley Station",
+        "stationId": "sacramento-valley"
       }
     ],
     "badgeOffsets": {
       "amtrak": {
-        "dx": -55.5,
-        "dy": -28
+        "dx": -90,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "sacrt": {
+        "dx": 0,
+        "dy": 28
       },
       "redding-area-bus-authority": {
         "dx": 0,
-        "dy": -28
+        "dy": 28
       }
     }
   },
@@ -11311,6 +11321,26 @@
         "agencyId": "rvtd",
         "stationName": "Front Street Station",
         "stationId": "front-street"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-sacrt-sacramento",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Sacramento",
+        "stationId": "sacramento"
+      },
+      {
+        "agencyId": "sacrt",
+        "stationName": "RICHARDS BLVD & SEQUOIA PACIFIC BLVD (EB)",
+        "feedStopIds": [
+          "5247",
+          "533",
+          "606",
+          "608"
+        ]
       }
     ]
   },
