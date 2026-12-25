@@ -1934,6 +1934,10 @@ These run after decoding, for direct and daemon sources alike:
   Thanksgiving needs the manifest's country. "Thanksgiving weekend", an hour or a route leaves the
   sentence unread.
 
+  After a closure that was read, "Regular service resumes the day after Thanksgiving", "the following
+  day" or "the next business day" casts no doubt on it and never moves its end. The holiday must be
+  one of the closed days. A route, limited service or "may resume" still leaves the notice in doubt.
+
   A day may head its own suspension, as in "Monday, January 18th - FT service will
   be suspended in honor of Martin Luther King Jr.'s birthday". The weekday must
   match the date, and only a holiday may follow as the reason. A title naming

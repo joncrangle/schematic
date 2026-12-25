@@ -3816,6 +3816,90 @@
       "title": "Holiday Service",
       "description": "No service on Labor Day.",
       "reads": ["notice read", "2026-09-07 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "No service on Thanksgiving Day. Regular service resumes the day after Thanksgiving.",
+      "reads": ["notice read", "2026-11-26 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "No service on Christmas Day and New Year’s Day. Normal bus service will resume the day after New Year’s Day.",
+      "reads": [
+        "notice read",
+        "2026-12-25 closed everywhere NO_SERVICE",
+        "2027-01-01 closed everywhere NO_SERVICE"
+      ]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "No service on December 25, 2026. Full service returns the following day.",
+      "reads": ["notice read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Service will not be provided on December 25, 2026. Service will resume on the next business day.",
+      "reads": ["notice read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "No service on December 25, 2026. Regular service resumes the day after New Year's Day.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "No service on December 25, 2026. Route 5 service resumes the next day.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "No service on December 25, 2026. Limited service resumes the next day.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "No service on December 25, 2026. Service may resume the next day.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "No service on December 25, 2026. Regular service resumes the next day, except on Route 5.",
+      "reads": ["notice"]
+    },
+    {
+      "agency": "fat-2",
+      "now": "2026-12-01T12:00",
+      "starts": "2026-11-18T09:00",
+      "title": "Holiday Service",
+      "description": "Service on Route 5 is suspended on December 25, 2026. Service resumes the next day.",
+      "reads": ["notice"]
     }
   ]
 }

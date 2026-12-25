@@ -1475,6 +1475,12 @@ function compileSuspension() {
       String.raw`^${opening}(?:(?!(?:\p{L}+ )*regular )(?:(?<what>${plainKind}services?)|(?<subject>${words})) (?:will not be|won't be|is not|are not|isn't|aren't)|(?:there (?:will be|is) )?no (?<lost>(?!(?:\p{L}+ )*regular )${plainKind}services?)(?: (?:will be|is|are))?) (?:provided|offered|available|operated) (?:on )?(?<days>${days})${reason}$`,
       "iu",
     ),
+    /** Service back after a closure, on a day worded only by the closure or its holiday. */
+    resumption: new GatedPattern(
+      / (?:resumes?|returns?) /iu,
+      String.raw`^(?:(?:regular|normal|full|bus) ){0,2}services? (?:will )?(?:resumes?|returns?) (?:on )?the (?:(?:following|next) (?:business )?day|day after (?:the )?(?<holiday>[\p{L}' ]{4,40}?)(?: holiday)?)$`,
+      "iu",
+    ),
     /** Its day put first, as in "On November 26, service will be suspended". */
     leadingDay: new GatedPattern(
       /\b(?:suspend|provided|offered|available|operated)/iu,
@@ -1565,6 +1571,21 @@ export function datedSuspension(sentence: string) {
         sentences: [`No ${isBuses ? "bus " : ""}service on ${days}.`],
       }
     : undefined;
+}
+
+/**
+ * True for "Regular service resumes the day after Thanksgiving" or "the next business day", which
+ * only says that service is back after these closed days. A holiday must be one of them.
+ */
+export function resumesAfter(
+  sentence: string,
+  days: readonly number[],
+  country: string | undefined,
+): boolean {
+  const read = suspensionWording().resumption.exec(bareOf(sentence));
+  if (!read || days.length === 0) return false;
+  const holiday = read.groups?.holiday;
+  return !holiday || days.some((day) => holidayDates(holiday, day, country).includes(day));
 }
 
 /** True for another schedule without a day of its own, which may run where service isn't provided. */
