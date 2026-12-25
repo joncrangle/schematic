@@ -80,6 +80,21 @@ const DOCUMENT_CONCURRENCY = 6;
 /** Keeps one read, with its edge cache lookups, inside the Workers subrequest budget. */
 const MAX_DOCUMENTS_PER_READ = 12;
 
+const decodedDocuments = new WeakMap<Uint8Array, { at: number; value: NetworkTrainSnapshot }>();
+
+/** One poll asks for a network's stations and its vehicles at once, so both read one decoding. */
+function decodeOnce(
+  protocol: NetworkTrainProtocol,
+  bytes: Uint8Array,
+  now: number,
+): NetworkTrainSnapshot {
+  const last = decodedDocuments.get(bytes);
+  if (last && now >= last.at && now - last.at < 1_000) return last.value;
+  const value = protocol.decode(bytes, now);
+  decodedDocuments.set(bytes, { at: now, value });
+  return value;
+}
+
 /** Shared by station and vehicle consumers; filters never become upstream requests. */
 function documentSource(options: SourceOptions) {
   const { agencyId, feed, protocol } = options;
@@ -190,7 +205,7 @@ function documentSource(options: SourceOptions) {
   documents.set(key, cache);
   if (documents.size > MAX_DOCUMENTS) documents.delete(documents.keys().next().value!);
   return {
-    get: () => cache.get().then(({ bytes }) => protocol.decode(bytes, now())),
+    get: () => cache.get().then(({ bytes }) => decodeOnce(protocol, bytes, now())),
     peek: (): NetworkTrainSnapshot => {
       const bytes = cache.peek().bytes;
       return bytes.length > 0 ? protocol.decode(bytes, now()) : { vehicles: [], arrivals: [] };
