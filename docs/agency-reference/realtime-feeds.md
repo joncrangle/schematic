@@ -713,9 +713,10 @@ the calls [`noDataTimes`](#gtfs-rt-quirks) names. The
 declaration is the only place for the upstream URL and agency query parameters.
 
 With no GTFS-RT or `station_departures` feed, station cards read it too, one
-prediction request per route and stop. When the static feed has its own IDs,
+prediction request per stop. When the static feed has its own IDs,
 `routeMap` (route tag to route ID) and `stopMap` (stop tag to stop ID) translate
-them; with `stopMap`, stops are asked for by tag.
+them. With `stopMap`, stops are asked for by tag, which costs one request per route
+and stop.
 
 ## Tmix AnyRide
 

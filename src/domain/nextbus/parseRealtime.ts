@@ -88,6 +88,8 @@ export function parseNextBusPredictions(
     readonly stopId: string;
     readonly now: number;
     readonly routeInterpretation?: RouteInterpretationConfig;
+    /** Reads only these publisher route tags, for an answer that covers every route at the stop. */
+    readonly routeTags?: readonly string[];
   },
 ): readonly ArrivalPrediction[] {
   const inBandError = classifyNextBusInBandError(payload);
@@ -98,6 +100,7 @@ export function parseNextBusPredictions(
   const results: ArrivalPrediction[] = [];
 
   for (const predictions of asArray(wrapper)) {
+    if (input.routeTags && !input.routeTags.includes(predictions.routeTag ?? "")) continue;
     const directions = asArray(predictions.direction);
     if (directions.length > 0) {
       for (const direction of directions) {
