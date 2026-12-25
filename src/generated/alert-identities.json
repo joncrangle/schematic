@@ -5402,6 +5402,17 @@
         "bytes": 13437
       }
     },
+    "starmetro": {
+      "sourceHash": "892c5d4ef1ca0d49be7e550affd68e52f9004fb6b9f648261cb36eccca2d89a8",
+      "generation": "92b96d3012d4c239a31fa863f1ceb8bb04a9263cf42cdf78d8c1d3bfcbebff7f",
+      "trips": {
+        "0": {
+          "hash": "51abba69351077208e6db2f40f329fb47eff4fd8c9619b480fbe55579ebf1a2e",
+          "bytes": 17648
+        }
+      },
+      "tripBuckets": 1
+    },
     "start-bus": {
       "sourceHash": "da7f92e745a7c04bf7905983e1aa3e9269066091307141ffeb3456ee28241813",
       "generation": "37b4b72d26dbf09a3cd1327bea080dc21c78126cdf7dfe8cdaf8cc62cd02452c",
