@@ -1077,6 +1077,21 @@
       },
       "tripBuckets": 1
     },
+    "corpus-christi-rta": {
+      "sourceHash": "818786fd86fa3613fe3b6a696f94f9fa62771a68c974c7c03da369f0f9cdec46",
+      "generation": "ab45d9f120c7d8ff83184020195763d1072d205c03d6b1bb2ec3c56faf209a59",
+      "trips": {
+        "0": {
+          "hash": "5a2b0da5017f2ba5f9f92c9fe9e426ef0de17385032ffce3f41e1a9fff7f7f80",
+          "bytes": 62585
+        },
+        "1": {
+          "hash": "711903f510268469f978347c828d4445b24fc9082c76baa46c4626185452f9a7",
+          "bytes": 62729
+        }
+      },
+      "tripBuckets": 2
+    },
     "corvallis-transit": {
       "sourceHash": "185d4c87f60b9da094d6245c2f9f0a073f8b8646bddcca6214f26a0b4c1d5da4",
       "generation": "a0a9b3c5ad4f330f6158b1d84e1cadadf87559f817c262f2802e32bfe0f36815",
