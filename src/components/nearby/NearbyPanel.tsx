@@ -399,12 +399,6 @@ export function NearbyPanel(props: NearbyPanelProps) {
             </For>
           </div>
 
-          <Show when={isLoadingMore()}>
-            <div role="status" class="animate-pulse py-1 text-center text-xs text-muted-foreground">
-              {t("Loading nearby transit")}
-            </div>
-          </Show>
-
           <Show when={savedStations().length > 0 || savedArrivals().length > 0}>
             <div class="flex flex-col gap-2">
               <div class="flex items-center gap-1.5 px-1 pt-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
@@ -490,9 +484,17 @@ export function NearbyPanel(props: NearbyPanelProps) {
             </div>
           </Show>
 
-          {/* Pinned to the scroller's edge, so a failure is seen without moving any card and
-              the credit stays beside the times. */}
+          {/* Pinned to the scroller's edge, so a wait or a failure is seen without moving any
+              card and the credit stays beside the times. */}
           <div class="sticky -bottom-3 -mx-3 -mb-3 bg-card">
+            <Show when={isLoadingMore()}>
+              <div
+                role="status"
+                class="animate-pulse py-1.5 text-center text-xs text-muted-foreground"
+              >
+                {t("Loading nearby transit")}
+              </div>
+            </Show>
             <Show when={failure()}>
               {(current) => (
                 <div class="px-3 pt-1 pb-3">
