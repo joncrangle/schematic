@@ -471,6 +471,7 @@ describe("a closed day a partial source states", () => {
         description:
           "UCAT bus service will end early on Thursday, December 24 (Christmas Eve) and Thursday, December 31 (New Years Eve). Please refer to the table below for specific route information.\nAs a reminder, there is no service on Friday, December 25 (Christmas Day) and Friday, January 1, 2027 (New Years Day) per the holiday schedule.",
       },
+      [0, 1],
     ],
     [
       "stops one route the next day",
@@ -489,6 +490,7 @@ describe("a closed day a partial source states", () => {
           "CITIBUS WILL END SERVICES EARLY DUE TO THE HOLIDAY, BUS SERVICE ROUTES WILL STOP AT 3PM ON THURSDAY DECEMBER 24TH, 2026 AND WE WILL BE CLOSED ON CHRISTMAS DAY.",
         activePeriod: { start: "2026-12-23T16:00:00Z", end: "2026-12-26T02:00:00Z" },
       },
+      [0, 1],
     ],
     [
       "lists each day's service",
@@ -522,14 +524,14 @@ describe("a closed day a partial source states", () => {
         description:
           "Please note that there will be no services on December 24th, 25th and January 1st.",
       },
-      1,
+      [1],
     ],
   ])(
     "pushes nothing today for a severe NO_SERVICE notice that %s",
-    async (_, fields, nextDay = 0) => {
+    async (_, fields, laterDays = [0]) => {
       const feed = [{ id: "notice", effect: "NO_SERVICE", ...fields }];
       const { sent, snapshots } = await replay(
-        ["2026-12-23T17:00:00Z", "2026-12-24T17:00:00Z"].map((now) => ({ now, feed })),
+        [0, ...laterDays].map((_, day) => ({ now: `2026-12-${23 + day}T17:00:00Z`, feed })),
         {
           manifest: {
             ...unrecorded,
@@ -553,10 +555,7 @@ describe("a closed day a partial source states", () => {
       expect(snapshots.flatMap(({ alerts }) => alerts)).toContainEqual(
         expect.objectContaining({ severity: "severe", scope: "network", lifecycle: "active" }),
       );
-      expect(sent).toEqual([
-        [0, 0],
-        [nextDay, 0],
-      ]);
+      expect(sent).toEqual([[0, 0], ...laterDays.map((pushes) => [pushes, 0])]);
     },
   );
 
