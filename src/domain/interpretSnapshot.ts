@@ -1618,6 +1618,7 @@ function toAgencyAlert(
           ? stoppedRoutes.lineIds
           : affectedLineIds,
     affectedRouteIds: stoppedRoutes?.routeIds ?? routeIds,
+    ...(stoppedRoutes && { wholeModes: true as const }),
     targets:
       hasStationTargets && companionStations.length
         ? [...resolvedTargets!, ...companionStations.map((station) => ({ station }))]

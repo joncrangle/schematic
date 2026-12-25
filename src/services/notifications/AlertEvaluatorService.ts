@@ -670,6 +670,7 @@ export function doesAlertMatchSubscription(
         favourite.routeId,
         [alert],
         routeIdNormalization,
+        naming?.alertInterpretation?.routeLineMap,
       );
       if (matched.length > 0) {
         return { matches: true, routeId: favourite.routeId };
