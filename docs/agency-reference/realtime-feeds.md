@@ -41,7 +41,9 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 
 `pollIntervalSeconds` records the publisher's intended cadence. It never
 permits polling faster than the publisher allows. `unreliableVehicleFields`
-suppresses known-bad `speed` or `occupancy_status` values.
+suppresses known-bad `speed`, `occupancy_status` or `current_stop_sequence` values. Suppress the
+sequence where a trip doesn't count from its own line's first stop, such as a through train's second
+leg: the stop strip reads it as a place on the line. Core then uses the stop ID, or the position.
 
 Adding a new kind means adding a Core adapter. The schema rejects unknown kinds,
 and `networkDocumentFeed` assigns every known kind to a path. Wire vehicle and
@@ -320,6 +322,14 @@ preferring the freshest (its own timestamp beats an inherited header one), then
 the lowest vehicle ID, compared numerically when both are integers. It never
 merges by vehicle ID or position. Fixes without a trip stay as published. The
 collapse runs per feed, so duplicates across two feeds survive.
+
+**`duplicateVehicleFixes: "current-leg"`** for a feed that lists a through vehicle once for each
+line it serves, under one vehicle ID with the same position and timestamp. SEPTA Regional Rail does:
+a train from Paoli to Fox Chase is on both lines from end to end. Core keeps the listing with a
+nonzero `current_stop_sequence`. When none has one, it measures to each line's nearest mapped station
+and keeps the nearest line and any within 3 km of it, so a vehicle on shared track shows on every
+line it is listed for. If every line is over 8 km away the position is wrong and all listings stay.
+A vehicle always keeps at least one.
 
 **`scheduleOnlyPredictions: "drop"`** on the `trip_updates` feed, for a feed
 that predicts every scheduled trip, tracked or not, by repeating the timetable.
@@ -671,6 +681,9 @@ stops the publisher doesn't know. A publisher that lists no stops needs `complet
 of those two fields: a `path` and the `value` a complete answer holds there. Every stop then counts
 as read, and one without rows is quiet. Any other value fails the read. Put `{stopId}` in the path; the edge cache only recognizes path
 placeholders.
+
+A `vehicle_positions` feed can stand beside GET boards with a `responseMapping`, without a trip
+feed. Core reads it only while a rider tracks a route, so a board never waits for it.
 
 `timeFormat` accepts `epoch-seconds` and `epoch-milliseconds`.
 

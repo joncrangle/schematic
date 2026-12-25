@@ -26,7 +26,12 @@ export interface PredictionIdentityOptions {
   readonly vehicleStopSequences?: ReadonlyMap<string, number | undefined>;
   readonly stopLocations?: ReadonlyMap<
     string,
-    { readonly name: string; readonly lat: number; readonly lon: number }
+    {
+      readonly name: string;
+      readonly lat: number;
+      readonly lon: number;
+      readonly lines?: readonly string[];
+    }
   >;
   readonly routeInterpretation?: import("~/agencies/types").RouteInterpretationConfig;
   readonly tripDirectionExtension?: import("~/agencies/types").TripDirectionExtension;
