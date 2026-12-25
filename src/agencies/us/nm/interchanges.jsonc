@@ -3,6 +3,54 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 [
   {
+    "id": "abq-ride-amtrak-alvaradotransportationcenter",
+    "endpoints": [
+      {
+        "agencyId": "abq-ride",
+        "stationName": "Alvarado Transportation Center",
+        "stationId": "alvarado",
+        "feedStopIds": [
+          "3483",
+          "4441",
+          "4701",
+          "4833",
+          "4835",
+          "4837",
+          "4839",
+          "4841",
+          "4843",
+          "4845",
+          "4847",
+          "6448",
+          "6450",
+          "6930",
+          "6932",
+          "70419001",
+          "704230971",
+          "704230972",
+          "704230977",
+          "704231061",
+          "704231180"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Albuquerque",
+        "stationId": "albuquerque"
+      }
+    ],
+    "badgeOffsets": {
+      "abq-ride": {
+        "dx": -67.2,
+        "dy": 28
+      },
+      "amtrak": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "atomic-city-transit-ncrtd-airport",
     "endpoints": [
       {
