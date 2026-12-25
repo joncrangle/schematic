@@ -1,6 +1,7 @@
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import { withDuplicatedTripIds } from "./duplicatedTrips";
+import { etransitFeedMessage } from "./etransitJson";
 
 /**
  * GTFS-RT serialized as JSON with PascalCase keys (`Header`, `Entities`, `StopTimeUpdate`).
@@ -191,23 +192,40 @@ const ENTITY: Shape = {
   vehicle: [4, VEHICLE_POSITION],
 };
 
+/** An entity the decoders cannot read, so they count it and mark the feed partial. */
+const UNREADABLE_ENTITY = [(2 << 3) | 0, 0];
+
+/** Protobuf bytes for a snake_case trip and vehicle FeedMessage. */
+function encodeGtfsRealtimeFeed(feed: {
+  readonly header: Fields;
+  readonly entity: readonly Fields[];
+  readonly dropped?: boolean;
+}): Uint8Array {
+  const body = encodeMessage(feed, {
+    header: [1, HEADER],
+    entity: [2, [ENTITY]],
+  });
+  if (feed.dropped) body.push(...UNREADABLE_ENTITY);
+  return Uint8Array.from(body);
+}
+
 function encodeFeed(bytes: Uint8Array): Uint8Array {
   const { header, entities } = readMessage(bytes);
-  const feed = {
+  return encodeGtfsRealtimeFeed({
     header,
     entity: entities.map((entity) => {
       if (!entity.trip_update && !entity.vehicle && !entity.alert && entity.is_deleted !== true)
         throw new Error("Entity carries no recognized message");
       return entity;
     }),
-  };
-  return Uint8Array.from(encodeMessage(feed, { header: [1, HEADER], entity: [2, [ENTITY]] }));
+  });
 }
 
 /** Bytes for the protobuf decoders, whichever wire form the feed declares. */
 export function gtfsRealtimeBytes(
   feed: {
-    readonly jsonKeys?: "pascal-case" | undefined;
+    readonly kind?: string;
+    readonly jsonKeys?: "pascal-case" | "etransit" | undefined;
     readonly duplicateTripIdSuffixPattern?: string | undefined;
   },
   bytes: Uint8Array,
@@ -218,7 +236,12 @@ export function gtfsRealtimeBytes(
     feed.duplicateTripIdSuffixPattern ? withDuplicatedTripIds(body) : body;
   if (!feed.jsonKeys) return Effect.succeed(own(bytes));
   return Effect.try({
-    try: () => own(encodeFeed(bytes)),
+    try: () =>
+      own(
+        feed.jsonKeys === "etransit"
+          ? encodeGtfsRealtimeFeed(etransitFeedMessage(feed.kind, bytes))
+          : encodeFeed(bytes),
+      ),
     catch: (cause) =>
       new PascalGtfsRealtimeError({
         message: cause instanceof Error ? cause.message : "Invalid GTFS-RT JSON",
