@@ -28,7 +28,10 @@ const prediction = { time: now / 1000 + 120, vehicleId: "12", tripId: "t1", depa
 function setup(
   rows: readonly unknown[] = [prediction],
   otherStops: readonly { id: string; code?: number }[] = [],
-  feedOptions: { readonly originEstimates?: "timetable" | "timetable-trip" } = {},
+  feedOptions: {
+    readonly originEstimates?: "timetable" | "timetable-trip";
+    readonly untrackedTrips?: "timetable";
+  } = {},
 ) {
   const feed: RealtimeFeedConfig = {
     kind: "swiftly",
@@ -194,6 +197,29 @@ describe("Swiftly JSON through Core ports", () => {
       { ...prediction, atEndOfTrip: true, departure: undefined },
     ]);
     expect((await Effect.runPromise(source.fetchRealtime(topology))).arrivals).toEqual([]);
+  });
+  it("keeps a trip nobody tracks as a timetable time when the feed asks for it", async () => {
+    const { source } = setup(
+      [
+        { ...prediction, scheduleBased: true, vehicleId: "t1_schedBasedVehicle" },
+        { ...prediction, scheduleBased: true, atEndOfTrip: true, departure: undefined },
+        { ...prediction, tripId: "t2", time: now / 1000 + 121.5 },
+      ],
+      [],
+      { untrackedTrips: "timetable" },
+    );
+    const { arrivals } = await Effect.runPromise(source.fetchRealtime(topology));
+    expect(
+      arrivals.map(({ tripId, vehicleId, isRealtime, isTimetabled }) => [
+        tripId,
+        vehicleId,
+        isRealtime,
+        isTimetabled,
+      ]),
+    ).toEqual([
+      ["t1", undefined, false, true],
+      ["t2", "12", true, undefined],
+    ]);
   });
   it("rejects malformed successful responses rather than claiming an empty fleet", async () => {
     const { source, fetch } = setup();
