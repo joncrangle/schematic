@@ -3991,7 +3991,17 @@
       "starts": "2026-12-01T09:00",
       "title": "Holiday Service",
       "description": "Closed December 25 through January 1.",
-      "reads": ["notice"]
+      "reads": [
+        "notice read",
+        "2026-12-25 closed everywhere NO_SERVICE",
+        "2026-12-26 closed everywhere NO_SERVICE",
+        "2026-12-27 closed everywhere NO_SERVICE",
+        "2026-12-28 closed everywhere NO_SERVICE",
+        "2026-12-29 closed everywhere NO_SERVICE",
+        "2026-12-30 closed everywhere NO_SERVICE",
+        "2026-12-31 closed everywhere NO_SERVICE",
+        "2027-01-01 closed everywhere NO_SERVICE"
+      ]
     },
     {
       "agency": "fat-2",

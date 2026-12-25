@@ -74,9 +74,16 @@ function compile() {
     DAYS[SPANISH_DAYS.indexOf(name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase())]!;
   const monthName = (name: string) =>
     MONTHS[SPANISH_MONTHS.findIndex((full) => full.startsWith(name.slice(0, 3).toLowerCase()))]!;
+  const date = `(?:(${day}),? )?(\\d{1,2}|primero)(?:ro|o|°|º)? (?:de )?(${month})(?:(?: del?|,)? (20\\d\\d))?`;
+  const named = ([name, on, of, year]: readonly (string | undefined)[]) =>
+    `${name ? `${dayName(name)}, ` : ""}${monthName(of!)} ${/^p/iu.test(on!) ? 1 : on}${year ? `, ${year}` : ""}`;
   type Replacement = string | ((whole: string, ...groups: (string | undefined)[]) => string);
   const entries: readonly (readonly [string, Replacement])[] = [
     // Days
+    [
+      `(?:del|desde el) ${date} (?:al|hasta el) ${date}`,
+      (_, ...parts) => `from ${named(parts.slice(0, 4))} through ${named(parts.slice(4))}`,
+    ],
     [
       `(?:el |del )?(?:(${day}),? )?(?:el )?(\\d{1,2}|primero)(?:ro|o|°|º)? (?:al|a) (\\d{1,2}) de (${month})(?:(?: del?|,)? (20\\d\\d))?`,
       (_, _name, first, last, of, year) =>
