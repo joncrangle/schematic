@@ -197,6 +197,14 @@
       },
       "tripBuckets": 1
     },
+    "atomic-city-transit": {
+      "sourceHash": "5cb0b0c144779f0648a7fcf83c358e1e84d58326a455b90a2cfb7a9ea38aad50",
+      "generation": "a196029e4bb9e275f1d6ad0e6a34649e26c77f2983c9de0005318558e562b6c3",
+      "scope": {
+        "hash": "75762ba333bb8accd053fb2b1732300d6514a4bcb3f8cd35b7d9b12c1387ccc5",
+        "bytes": 3100
+      }
+    },
     "bart": {
       "sourceHash": "f012285f60644da1fe5459be1e972848941edd1d23d7493a861fbffe2f6c8bf4",
       "generation": "b7f38238a635366079d21ddfe68092860ed2ac84f1afcd4bbe6156b6c4f46f79",
