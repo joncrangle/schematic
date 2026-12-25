@@ -249,69 +249,49 @@ describe("fetchDecodedFeeds (conditional fetch)", () => {
         source: URL,
         message: cause instanceof Error ? cause.message : String(cause),
       }),
-      onNotModified: (cached, reusedAt) => ({ ...cached, at: reusedAt }),
     };
   }
 
-  it("reuses the cached value with zero decode work on 304 and refreshes the timestamp", async () => {
+  it("decodes the page again each time the server says it is unchanged", async () => {
     const fake = createFakeConditionalCache();
-    const nowRef = { now: 1_000 };
     const decode = vi.fn((bytes: Uint8Array) =>
       Effect.succeed(decodedValue(new TextDecoder().decode(bytes))),
     );
     const { fetch, sentValidators } = scriptedUpstream([
-      new Response("v1", { status: 200, headers: { ETag: '"e1"' } }),
+      new Response("v1", { headers: { ETag: '"e1"' } }),
+      new Response(null, { status: 304 }),
+      new Response("v2", { headers: { ETag: '"e2"' } }),
       new Response(null, { status: 304 }),
     ]);
-    const poll = () =>
-      Effect.runPromise(
+    const texts: string[] = [];
+    for (let poll = 1; poll <= 4; poll += 1) {
+      const { usable } = await Effect.runPromise(
         fetchDecodedFeeds([conditionalTestRequest(decode)], {
           fetch,
-          conditionalStore: { cache: fake.cache, now: () => nowRef.now },
+          conditionalStore: { cache: fake.cache, now: () => 1_000 },
         }),
       );
-
-    const first = await poll();
-    expect(first.usable).toEqual([{ text: "v1", at: -1 }]);
-    expect(decode).toHaveBeenCalledTimes(1);
-
-    nowRef.now = 2_000;
-    const second = await poll();
-
-    expect(sentValidators).toEqual([null, '"e1"']);
-    expect(decode).toHaveBeenCalledTimes(1);
-    expect(second.usable).toEqual([{ text: "v1", at: 2_000 }]);
+      texts.push(...usable.map(({ text }) => text));
+      expect(decode).toHaveBeenCalledTimes(poll);
+    }
+    expect(texts).toEqual(["v1", "v1", "v2", "v2"]);
+    expect(sentValidators).toEqual([null, '"e1"', '"e1"', '"e2"']);
   });
 
-  it("re-decodes byte-identically when the board changed and tracks the new validator", async () => {
-    const fake = createFakeConditionalCache();
-    const nowRef = { now: 1_000 };
-    const decode = vi.fn((bytes: Uint8Array) =>
-      Effect.succeed(decodedValue(new TextDecoder().decode(bytes))),
+  it.each([
+    { page: "too large to keep", body: "x".repeat(2 * 1024 * 1024 + 1) },
+    { page: "in another encoding", body: new Uint8Array([0x63, 0x61, 0x66, 0xe9]) },
+  ])("asks in full again for a page $page", async ({ body }) => {
+    const { cache } = createFakeConditionalCache();
+    const { fetch, sentValidators } = scriptedUpstream(
+      [1, 2].map(() => new Response(body, { headers: { ETag: '"same"' } })),
     );
-    const { fetch, sentValidators } = scriptedUpstream([
-      new Response("same-body", { status: 200, headers: { ETag: '"e1"' } }),
-      new Response("same-body", { status: 200, headers: { ETag: '"e2"' } }),
-      new Response(null, { status: 304 }),
-    ]);
-    const poll = () =>
-      Effect.runPromise(
-        fetchDecodedFeeds([conditionalTestRequest(decode)], {
-          fetch,
-          conditionalStore: { cache: fake.cache, now: () => nowRef.now },
-        }),
+    const request = conditionalTestRequest(() => Effect.succeed(decodedValue("read")));
+    for (const _ of [1, 2])
+      await Effect.runPromise(
+        fetchDecodedFeeds([request], { fetch, conditionalStore: { cache, now: () => 1_000 } }),
       );
-
-    const first = await poll();
-    const second = await poll();
-    expect(decode).toHaveBeenCalledTimes(2);
-    expect(second.usable).toEqual(first.usable);
-
-    nowRef.now = 2_000;
-    const third = await poll();
-    expect(sentValidators).toEqual([null, '"e1"', '"e2"']);
-    expect(decode).toHaveBeenCalledTimes(2);
-    expect(third.usable).toEqual([{ text: "same-body", at: 2_000 }]);
+    expect(sentValidators).toEqual([null, null]);
   });
 
   it("fails a feed whose header time runs past the end of the reply", async () => {
@@ -473,6 +453,5 @@ describe("fetchDecodedFeeds (conditional fetch)", () => {
       fetchDecodedFeeds([request], { ...options, maxCacheAgeMs: 60_000 }),
     );
     expect(healthyCached.usable).toEqual(third.usable);
-    expect(decode).toHaveBeenCalledTimes(1);
   });
 });

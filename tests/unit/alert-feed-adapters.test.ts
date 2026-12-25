@@ -378,9 +378,6 @@ describe("alertFeedAdapters", () => {
     /**
      * Production wiring with an injectable store: the real kernel, the real
      * adapter decodes, and a scripted upstream answering 200+ETag then 304.
-     * A 304 carries no body, so any decode work on the second poll has nothing
-     * to decode and fails or empties the feed — success with identical alerts
-     * proves zero decode work happened.
      */
     function conditionalKernelCtx(
       fetchImpl: typeof globalThis.fetch,
@@ -433,7 +430,7 @@ describe("alertFeedAdapters", () => {
       return { fetch, secondSendsValidator: () => validator };
     }
 
-    it("reuses an unchanged web board without decoding any page", async () => {
+    it("starts an undated notice at the current read, though its board is unchanged", async () => {
       const fake = createFakeConditionalCache();
       const nowRef = { now: NOW };
       const indexUrl = "https://news.example.test/serviceadvisories";
@@ -457,7 +454,7 @@ describe("alertFeedAdapters", () => {
       const second = await Effect.runPromise(alertFeedAdapters.web(webSource(indexUrl), ctx));
 
       expect(secondSendsValidator()).toBe('"web-1"');
-      expect(second.alerts).toEqual(first.alerts);
+      expect(second.alerts).toMatchObject([{ id: first.alerts[0]?.id, startsAt: NOW + 60_000 }]);
       expect(second.header.timestamp).toBe(NOW + 60_000);
     });
   });

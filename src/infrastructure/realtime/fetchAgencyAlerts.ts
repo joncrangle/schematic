@@ -884,7 +884,6 @@ function alertFeedContext(
     fetchDecoded: (request) => {
       // `attempts` is adapter transport policy, not kernel input: resolve it
       // into the kernel option and keep the request itself kernel-shaped.
-      // `onNotModified` stays on the request; the kernel owns reuse.
       const {
         attempts,
         retriesRefusals,
