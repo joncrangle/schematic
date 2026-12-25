@@ -1,0 +1,162 @@
+{
+  "id": "st-lucie-art",
+  "name": "St. Lucie County Area Regional Transit",
+  "shortName": "ART",
+  "serviceArea": "Port St. Lucie and Fort Pierce, Florida",
+  "brandColor": "#1F5FA8",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 27.254,
+      "maxLat": 27.3323,
+      "minLon": -80.4384,
+      "maxLon": -80.2796
+    },
+    {
+      "minLat": 27.4047,
+      "maxLat": 27.4891,
+      "minLon": -80.382,
+      "maxLon": -80.3207
+    },
+    {
+      "minLat": 27.328,
+      "maxLat": 27.4015,
+      "minLon": -80.3312,
+      "maxLon": -80.3197
+    },
+    {
+      "minLat": 27.3502,
+      "maxLat": 27.3981,
+      "minLon": -80.3622,
+      "maxLon": -80.3449
+    },
+    {
+      "minLat": 27.5165,
+      "maxLat": 27.5929,
+      "minLon": -80.4196,
+      "maxLon": -80.3932
+    },
+    {
+      "minLat": 27.4084,
+      "maxLat": 27.4202,
+      "minLon": -80.4013,
+      "maxLon": -80.3886
+    },
+    {
+      "minLat": 27.2352,
+      "maxLat": 27.2452,
+      "minLon": -80.2787,
+      "maxLon": -80.2687
+    },
+    {
+      "minLat": 27.531,
+      "maxLat": 27.541,
+      "minLon": -80.365,
+      "maxLon": -80.355
+    },
+    {
+      "minLat": 27.262,
+      "maxLat": 27.29,
+      "minLon": -80.438,
+      "maxLon": -80.392
+    },
+    {
+      "minLat": 27.262,
+      "maxLat": 27.29,
+      "minLon": -80.438,
+      "maxLon": -80.392
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Avenue D & N 8th St, Fort Pierce",
+      "lat": 27.4498,
+      "lon": -80.3265
+    },
+    {
+      "name": "Port St. Lucie Transfer Point",
+      "lat": 27.2875,
+      "lon": -80.29
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "St. Lucie County Area Regional Transit (ART), via TripSpark MyRide",
+    "url": "https://www.stlucieco.gov/departments-and-services/area-regional-transit",
+    "license": "No licence or data terms were found on the operator's pages. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "6", "7"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "St. Lucie County Area Regional Transit",
+        "url": "https://stluciemyride.tripsparkhost.com",
+        "cacheFileName": "st-lucie-art-myride.zip",
+        "tripspark": {
+          "timeZone": "America/New_York",
+          "sessionTokenArgument": 3
+        }
+      }
+    ],
+    "defaultColor": "#1F5FA8",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "tripspark",
+        "format": "json",
+        "url": "https://stluciemyride.tripsparkhost.com",
+        "dateTimezone": "America/New_York",
+        "vehicleTimeZone": "America/New_York",
+        "pollIntervalSeconds": 60,
+        "sessionTokenArgument": 3
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "tripspark-advisories",
+      "url": "https://stluciemyride.tripsparkhost.com",
+      "sessionTokenArgument": 3,
+      "coverage": "partial",
+      "pollIntervalSeconds": 180
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "In observance of Christmas Day, ART Fixed Route, Paratransit, and Rides On Demand services will be unavailable on Friday, December 25, 2026.",
+        "url": "https://stluciemyride.tripsparkhost.com/News/12/christmas-day-art-december-25-2026/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
