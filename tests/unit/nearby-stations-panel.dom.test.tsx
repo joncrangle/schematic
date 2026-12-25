@@ -4,7 +4,7 @@ vi.mock("~/agencies/agencyCatalog", async () => {
 });
 // @vitest-environment happy-dom
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { render, cleanup, waitFor, screen } from "@solidjs/testing-library";
+import { render, cleanup, fireEvent, waitFor, screen } from "@solidjs/testing-library";
 import type { JSX } from "@solidjs/web";
 import type { NearbyFailure } from "~/hooks/useNearbyQueries";
 
@@ -35,6 +35,7 @@ const panelData = vi.hoisted(() => ({
   savedArrivals: [] as readonly unknown[],
   savedStations: [] as readonly unknown[],
   failure: null as NearbyFailure | null,
+  isLoadingMore: false,
   isOutsideServiceArea: false,
   isOutsideCoverage: false,
 }));
@@ -66,6 +67,12 @@ import {
   type UserPreferencesContextValue,
 } from "~/context/UserPreferencesContext";
 import { AgencySessionProvider } from "~/context/AgencySessionContext";
+import {
+  NearbyCoordinationProvider,
+  createNearbyCoordination,
+} from "~/context/NearbyCoordinationContext";
+import { createNearbyFocusAdapter } from "~/components/nearby/nearbyFocus";
+import { createShellSession } from "~/lib/shellSession";
 import { createMockAgencySession } from "../helpers/mockAgencySession";
 import type { NearbyStationArrival } from "~/domain/surface/types";
 import type { EffectiveAgencySnapshot } from "~/domain/location/EffectiveAgency";
@@ -165,6 +172,7 @@ function setPanelData(data: Partial<typeof panelData> = {}) {
   panelData.savedArrivals = data.savedArrivals ?? [];
   panelData.savedStations = data.savedStations ?? [];
   panelData.failure = data.failure ?? null;
+  panelData.isLoadingMore = data.isLoadingMore ?? false;
   panelData.isOutsideServiceArea = data.isOutsideServiceArea ?? false;
   panelData.isOutsideCoverage = data.isOutsideCoverage ?? false;
 }
@@ -202,6 +210,7 @@ beforeEach(() => {
         savedStations,
         hasData,
         isLoading: () => false,
+        isLoadingMore: () => panelData.isLoadingMore,
         failure: () => panelData.failure,
         isOutsideServiceArea: () => panelData.isOutsideServiceArea,
         isOutsideCoverage: () => panelData.isOutsideCoverage,
@@ -270,6 +279,20 @@ describe("NearbyPanel subway stations section", () => {
     await waitFor(() => expect(screen.getByText("Live departure data delayed")).toBeDefined());
     expect(screen.getByText("Live departures unavailable")).toBeDefined();
     expect(screen.queryByText("No active departures")).toBeNull();
+  });
+
+  it("leaves out the delay banner while fresh departures are on their way", async () => {
+    setPanelData({
+      mergedNearby: [{ ...routeFixture("97", "97", "Yonge Stop", 120), arrivalsStale: true }],
+      isLoadingMore: true,
+    });
+
+    const panel = await import("~/components/nearby/NearbyPanel");
+    getLocationLadder().applySpoof({ latitude: 43.6709, longitude: -79.3857, accuracyMeters: 10 });
+    renderInProvider(() => <panel.NearbyPanel />);
+
+    await waitFor(() => expect(screen.getByText("Loading nearby transit")).toBeDefined());
+    expect(screen.queryByText("Live departure data delayed")).toBeNull();
   });
 
   it("marks only the delayed cards when other cards are current", async () => {
@@ -343,4 +366,51 @@ describe("NearbyPanel failure semantics", () => {
       expect(screen.getByText("Bloor-Yonge")).toBeDefined();
     },
   );
+});
+
+describe("Nearby button", () => {
+  async function renderButton() {
+    const { NearbyFloatingPill } = await import("~/components/nearby/NearbyFloatingPill");
+    const coordination = createNearbyCoordination(createShellSession(), createNearbyFocusAdapter());
+    renderInProvider(() => (
+      <NearbyCoordinationProvider value={coordination}>
+        <NearbyFloatingPill />
+      </NearbyCoordinationProvider>
+    ));
+    await screen.findByText("Nearby Transit");
+    const button = screen.getByLabelText("Open nearby transit departures");
+    return { button, isOpen: coordination.nearbyOpen };
+  }
+
+  it("asks for departures on a press, never on load, hover or focus", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const { button } = await renderButton();
+    fireEvent.pointerEnter(button);
+    fireEvent.focus(button);
+    fireEvent.keyDown(button, { key: "Tab" });
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(mockPrefetch).not.toHaveBeenCalled();
+
+    for (const key of ["Enter", " "]) {
+      fireEvent.keyDown(button, { key });
+      expect(mockPrefetch).toHaveBeenCalledTimes(1);
+      mockPrefetch.mockClear();
+    }
+  });
+
+  it("stays closed after a press that becomes a scroll, and opens on the next tap", async () => {
+    Object.defineProperty(navigator, "geolocation", {
+      configurable: true,
+      value: { getCurrentPosition: vi.fn() },
+    });
+    const { button, isOpen } = await renderButton();
+    fireEvent.pointerDown(button, { pointerType: "touch", button: 0 });
+    expect(mockPrefetch).toHaveBeenCalledTimes(1);
+    fireEvent.pointerCancel(button, { pointerType: "touch" });
+    expect(isOpen()).toBe(false);
+
+    fireEvent.pointerDown(button, { pointerType: "touch", button: 0 });
+    fireEvent.click(button);
+    await waitFor(() => expect(isOpen()).toBe(true));
+  });
 });
