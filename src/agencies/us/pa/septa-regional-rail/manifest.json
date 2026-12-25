@@ -336,6 +336,14 @@
           },
           "realtimeMarkerField": "next_station"
         }
+      },
+      {
+        "kind": "vehicle_positions",
+        "url": "https://www3.septa.org/gtfsrt/septarail-pa-us/Vehicle/rtVehiclePosition.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "duplicateVehicleFixes": "current-leg",
+        "unreliableVehicleFields": ["current_stop_sequence"]
       }
     ]
   },
