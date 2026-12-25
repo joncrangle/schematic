@@ -1,0 +1,573 @@
+{
+  "viewBoxWidth": 1245,
+  "viewBoxHeight": 768,
+  "lines": [
+    {
+      "id": "8178",
+      "name": "Big Muddy",
+      "color": "#081E3F",
+      "points": [
+        {
+          "x": 620,
+          "y": 400
+        },
+        {
+          "x": 620,
+          "y": 240
+        },
+        {
+          "x": 620,
+          "y": 80
+        },
+        {
+          "x": 460,
+          "y": 80
+        },
+        {
+          "x": 460,
+          "y": 240
+        },
+        {
+          "x": 300,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "6808",
+      "name": "Nile",
+      "color": "#E0A800",
+      "points": [
+        {
+          "x": 380,
+          "y": 640
+        },
+        {
+          "x": 540,
+          "y": 640
+        },
+        {
+          "x": 580,
+          "y": 680
+        },
+        {
+          "x": 620,
+          "y": 640
+        },
+        {
+          "x": 620,
+          "y": 520
+        },
+        {
+          "x": 620,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "6805",
+      "name": "Pyramid",
+      "color": "#4197CB",
+      "points": [
+        {
+          "x": 620,
+          "y": 400
+        },
+        {
+          "x": 700,
+          "y": 400
+        },
+        {
+          "x": 780,
+          "y": 320
+        },
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 620,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "6807",
+      "name": "Sahara",
+      "color": "#F06022",
+      "points": [
+        {
+          "x": 380,
+          "y": 640
+        },
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 620,
+          "y": 520
+        },
+        {
+          "x": 620,
+          "y": 400
+        },
+        {
+          "x": 700,
+          "y": 400
+        },
+        {
+          "x": 940,
+          "y": 400
+        },
+        {
+          "x": 1100,
+          "y": 240
+        },
+        {
+          "x": 940,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "6806",
+      "name": "Saluki",
+      "color": "#808080",
+      "points": [
+        {
+          "x": 620,
+          "y": 400
+        },
+        {
+          "x": 660,
+          "y": 440
+        },
+        {
+          "x": 900,
+          "y": 440
+        },
+        {
+          "x": 940,
+          "y": 400
+        },
+        {
+          "x": 860,
+          "y": 400
+        },
+        {
+          "x": 780,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "9399",
+      "name": "Saluki Night Life",
+      "color": "#9467BD",
+      "points": [
+        {
+          "x": 620,
+          "y": 240
+        },
+        {
+          "x": 540,
+          "y": 320
+        },
+        {
+          "x": 540,
+          "y": 520
+        },
+        {
+          "x": 620,
+          "y": 520
+        },
+        {
+          "x": 620,
+          "y": 640
+        },
+        {
+          "x": 580,
+          "y": 680
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "student-center",
+      "name": "Student Center",
+      "x": 620,
+      "y": 400,
+      "lines": ["8178", "6808", "6805", "6807", "6806"],
+      "label": {
+        "x": 692,
+        "y": 472,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "thompson-point",
+      "name": "Thompson Point",
+      "x": 620,
+      "y": 520,
+      "lines": ["6808", "6807", "9399"],
+      "label": {
+        "x": 654,
+        "y": 525,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "evergreen-terrace",
+      "name": "Evergreen Terrace",
+      "x": 380,
+      "y": 640,
+      "lines": ["6808", "6807"],
+      "label": {
+        "x": 350,
+        "y": 645,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "the-reserve",
+      "name": "The Reserve",
+      "x": 580,
+      "y": 680,
+      "lines": ["6808", "9399"],
+      "label": {
+        "x": 610,
+        "y": 685,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "simms",
+      "name": "SIMMS",
+      "x": 620,
+      "y": 240,
+      "lines": ["8178", "6805", "9399"],
+      "label": {
+        "x": 654,
+        "y": 245,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "eurma-hayes",
+      "name": "Eurma Hayes Center",
+      "x": 620,
+      "y": 80,
+      "lines": ["8178"],
+      "label": {
+        "x": 646,
+        "y": 85,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "saluki-gym",
+      "name": "Saluki Gymnastics",
+      "x": 460,
+      "y": 240,
+      "lines": ["8178"],
+      "label": {
+        "x": 434,
+        "y": 245,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "courthouse",
+      "name": "Jackson County Courthouse",
+      "x": 300,
+      "y": 80,
+      "lines": ["8178"],
+      "label": {
+        "x": 274,
+        "y": 85,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "student-health",
+      "name": "Student Health Center",
+      "x": 780,
+      "y": 320,
+      "lines": ["6805", "6806"],
+      "label": {
+        "x": 810,
+        "y": 325,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "aspen-court",
+      "name": "Aspen Court",
+      "x": 940,
+      "y": 400,
+      "lines": ["6807", "6806"],
+      "label": {
+        "x": 970,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kroger",
+      "name": "Kroger",
+      "x": 1100,
+      "y": 240,
+      "lines": ["6807"],
+      "label": {
+        "x": 1126,
+        "y": 245,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "saluki-apartments",
+      "name": "Saluki Apartments",
+      "x": 940,
+      "y": 240,
+      "lines": ["6807"],
+      "label": {
+        "x": 914,
+        "y": 245,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "8178": ["student-center", "simms", "eurma-hayes", "saluki-gym", "courthouse"],
+    "6808": ["evergreen-terrace", "the-reserve", "thompson-point", "student-center"],
+    "6805": ["student-center", "student-health", "simms"],
+    "6807": [
+      "evergreen-terrace",
+      "thompson-point",
+      "student-center",
+      "aspen-court",
+      "kroger",
+      "saluki-apartments"
+    ],
+    "6806": ["student-center", "aspen-court", "student-health"],
+    "9399": ["simms", "thompson-point", "the-reserve"]
+  },
+  "stationAliases": {
+    "id:178843": "student-center",
+    "id:178865": "student-center",
+    "id:178858": "thompson-point",
+    "id:178859": "thompson-point",
+    "id:178860": "evergreen-terrace",
+    "id:178861": "evergreen-terrace",
+    "id:178863": "the-reserve",
+    "id:196132": "simms",
+    "id:201203": "eurma-hayes",
+    "id:178902": "saluki-gym",
+    "id:178911": "courthouse",
+    "id:178851": "student-health",
+    "id:178880": "aspen-court",
+    "id:178886": "kroger",
+    "id:178891": "saluki-apartments"
+  },
+  "badges": [
+    {
+      "line": "8178",
+      "num": "BM",
+      "x": 652,
+      "y": 320,
+      "color": "#081E3F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6808",
+      "num": "NI",
+      "x": 460,
+      "y": 672,
+      "color": "#E0A800",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6805",
+      "num": "PY",
+      "x": 680,
+      "y": 368,
+      "color": "#4197CB",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6807",
+      "num": "SH",
+      "x": 440,
+      "y": 608,
+      "color": "#F06022",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6806",
+      "num": "SK",
+      "x": 840,
+      "y": 472,
+      "color": "#808080",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9399",
+      "num": "NL",
+      "x": 557,
+      "y": 257,
+      "color": "#9467BD",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 39,
+      "maxX": 1205,
+      "minY": 36,
+      "maxY": 728
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -89.33514,
+    "refLonEast": -89.18334,
+    "refXWest": 130,
+    "refXEast": 872,
+    "refLatNorth": 37.76374,
+    "refLatSouth": 37.69545,
+    "refYNorth": -72,
+    "refYSouth": 603
+  },
+  "stationIndex": [
+    {
+      "id": "178880",
+      "schematicId": "aspen-court",
+      "name": "Aspen Court",
+      "lat": 37.717567573,
+      "lon": -89.196388481,
+      "lines": ["6806", "6807"],
+      "platformIds": ["178880"],
+      "departureRouteIds": ["6806", "6807", "9399"]
+    },
+    {
+      "id": "201203",
+      "schematicId": "eurma-hayes",
+      "name": "Eurma Hayes Center",
+      "lat": 37.734334024,
+      "lon": -89.212735643,
+      "lines": ["8178"],
+      "platformIds": ["201203"],
+      "departureRouteIds": ["8178"]
+    },
+    {
+      "id": "evergreen-terrace",
+      "schematicId": "evergreen-terrace",
+      "name": "Evergreen Terrace",
+      "lat": 37.699450721,
+      "lon": -89.236970196,
+      "lines": ["6807", "6808"],
+      "platformIds": ["178860", "178861"],
+      "departureRouteIds": ["6807", "6808", "9399"]
+    },
+    {
+      "id": "178911",
+      "schematicId": "courthouse",
+      "name": "Jackson County Courthouse",
+      "lat": 37.763743819,
+      "lon": -89.335136239,
+      "lines": ["8178"],
+      "platformIds": ["178911"],
+      "departureRouteIds": ["8178"]
+    },
+    {
+      "id": "178886",
+      "schematicId": "kroger",
+      "name": "Kroger",
+      "lat": 37.731334655,
+      "lon": -89.183341991,
+      "lines": ["6807"],
+      "platformIds": ["178886"],
+      "departureRouteIds": ["6807"]
+    },
+    {
+      "id": "178891",
+      "schematicId": "saluki-apartments",
+      "name": "Saluki Apartments",
+      "lat": 37.72287941,
+      "lon": -89.208845,
+      "lines": ["6807"],
+      "platformIds": ["178891"],
+      "departureRouteIds": ["6807"]
+    },
+    {
+      "id": "178902",
+      "schematicId": "saluki-gym",
+      "name": "Saluki Gymnastics",
+      "lat": 37.731220371,
+      "lon": -89.249042893,
+      "lines": ["8178"],
+      "platformIds": ["178902"],
+      "departureRouteIds": ["8178"]
+    },
+    {
+      "id": "196132",
+      "schematicId": "simms",
+      "name": "SIMMS",
+      "lat": 37.725067866,
+      "lon": -89.216373076,
+      "lines": ["6805", "8178", "9399"],
+      "platformIds": ["196132"],
+      "departureRouteIds": ["6805", "8178", "9399"]
+    },
+    {
+      "id": "student-center",
+      "schematicId": "student-center",
+      "name": "Student Center",
+      "lat": 37.712798,
+      "lon": -89.217728,
+      "lines": ["6805", "6806", "6807", "6808", "8178"],
+      "platformIds": ["178843", "178865"],
+      "departureRouteIds": ["6805", "6806", "6807", "6808", "8178"]
+    },
+    {
+      "id": "178851",
+      "schematicId": "student-health",
+      "name": "Student Health Center",
+      "lat": 37.718630393,
+      "lon": -89.210402947,
+      "lines": ["6805", "6806"],
+      "platformIds": ["178851"],
+      "departureRouteIds": ["6805", "6806", "9399"]
+    },
+    {
+      "id": "178863",
+      "schematicId": "the-reserve",
+      "name": "The Reserve",
+      "lat": 37.695448,
+      "lon": -89.221854,
+      "lines": ["6808", "9399"],
+      "platformIds": ["178863"],
+      "departureRouteIds": ["6807", "6808", "9399"]
+    },
+    {
+      "id": "thompson-point",
+      "schematicId": "thompson-point",
+      "name": "Thompson Point",
+      "lat": 37.712186888,
+      "lon": -89.223988834,
+      "lines": ["6807", "6808", "9399"],
+      "platformIds": ["178858", "178859"],
+      "departureRouteIds": ["6805", "6806", "6807", "9399"]
+    }
+  ]
+}
