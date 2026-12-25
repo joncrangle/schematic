@@ -1,0 +1,767 @@
+{
+  "viewBoxWidth": 1360,
+  "viewBoxHeight": 1240,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1",
+      "color": "#B71F2E",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 380,
+          "y": 1020
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2",
+      "color": "#F15A29",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 780,
+          "y": 620
+        },
+        {
+          "x": 780,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3",
+      "color": "#005DAA",
+      "points": [
+        {
+          "x": 700,
+          "y": 350
+        },
+        {
+          "x": 640,
+          "y": 410
+        },
+        {
+          "x": 640,
+          "y": 640
+        },
+        {
+          "x": 700,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4",
+      "color": "#00A651",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 940,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5",
+      "color": "#46256C",
+      "points": [
+        {
+          "x": 700,
+          "y": 350
+        },
+        {
+          "x": 480,
+          "y": 350
+        },
+        {
+          "x": 360,
+          "y": 470
+        },
+        {
+          "x": 360,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6",
+      "color": "#FFD200",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 880,
+          "y": 700
+        },
+        {
+          "x": 920,
+          "y": 660
+        },
+        {
+          "x": 920,
+          "y": 500
+        },
+        {
+          "x": 770,
+          "y": 350
+        },
+        {
+          "x": 700,
+          "y": 350
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "7",
+      "color": "#33C5F4",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 960,
+          "y": 440
+        },
+        {
+          "x": 960,
+          "y": 280
+        },
+        {
+          "x": 1000,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8",
+      "color": "#EC4899",
+      "points": [
+        {
+          "x": 700,
+          "y": 350
+        },
+        {
+          "x": 1100,
+          "y": 350
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "9",
+      "color": "#A6093D",
+      "points": [
+        {
+          "x": 700,
+          "y": 350
+        },
+        {
+          "x": 900,
+          "y": 150
+        },
+        {
+          "x": 1160,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "10",
+      "color": "#005A2B",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 350
+        },
+        {
+          "x": 700,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "11",
+      "color": "#9ABA1D",
+      "points": [
+        {
+          "x": 700,
+          "y": 350
+        },
+        {
+          "x": 580,
+          "y": 470
+        },
+        {
+          "x": 580,
+          "y": 580
+        },
+        {
+          "x": 700,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12",
+      "color": "#F04E6E",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 780
+        },
+        {
+          "x": 760,
+          "y": 840
+        },
+        {
+          "x": 760,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "DT",
+      "name": "Downtown Circulator",
+      "color": "#755101",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 800
+        },
+        {
+          "x": 640,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Bridge Route",
+      "color": "#320F91",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 860
+        },
+        {
+          "x": 520,
+          "y": 1040
+        },
+        {
+          "x": 520,
+          "y": 1140
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "central-station",
+      "name": "Central Station",
+      "x": 700,
+      "y": 700,
+      "lines": ["1", "2", "3", "4", "6", "7", "10", "11", "12", "DT", "13"],
+      "label": {
+        "x": 730,
+        "y": 736,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-transfer",
+      "name": "North Transfer Station",
+      "x": 700,
+      "y": 350,
+      "lines": ["3", "5", "6", "8", "9", "10", "11"],
+      "label": {
+        "x": 676,
+        "y": 330,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "42nd-military",
+      "name": "42nd & Military",
+      "x": 380,
+      "y": 1020,
+      "lines": ["1"],
+      "label": {
+        "x": 352,
+        "y": 1025,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "oxford-29th",
+      "name": "Oxford & 29th",
+      "x": 780,
+      "y": 100,
+      "lines": ["2"],
+      "label": {
+        "x": 808,
+        "y": 105,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "k-st-vermont",
+      "name": "K St & Vermont",
+      "x": 940,
+      "y": 940,
+      "lines": ["4"],
+      "label": {
+        "x": 968,
+        "y": 945,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bensten-frontage",
+      "name": "Bensten & Frontage",
+      "x": 360,
+      "y": 720,
+      "lines": ["5"],
+      "label": {
+        "x": 360,
+        "y": 762,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "trenton-cynthia",
+      "name": "Trenton & Cynthia",
+      "x": 1000,
+      "y": 240,
+      "lines": ["7"],
+      "label": {
+        "x": 1028,
+        "y": 245,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mccoll-cornerstone",
+      "name": "McColl & Cornerstone",
+      "x": 1100,
+      "y": 350,
+      "lines": ["8"],
+      "label": {
+        "x": 1128,
+        "y": 355,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university-dr",
+      "name": "W. University Dr",
+      "x": 1160,
+      "y": 150,
+      "lines": ["9"],
+      "label": {
+        "x": 1160,
+        "y": 192,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dove-bicentennial",
+      "name": "Dove & Bicentennial",
+      "x": 700,
+      "y": 190,
+      "lines": ["10"],
+      "label": {
+        "x": 672,
+        "y": 195,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "2nd-el-rancho",
+      "name": "2nd & El Rancho",
+      "x": 760,
+      "y": 980,
+      "lines": ["12"],
+      "label": {
+        "x": 760,
+        "y": 1022,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "houston-broadway",
+      "name": "Houston & Broadway",
+      "x": 640,
+      "y": 860,
+      "lines": ["DT"],
+      "label": {
+        "x": 612,
+        "y": 865,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hidalgo-bridge",
+      "name": "Hidalgo Bridge",
+      "x": 520,
+      "y": 1140,
+      "lines": ["13"],
+      "label": {
+        "x": 548,
+        "y": 1145,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 470,
+      "y": 930,
+      "color": "#B71F2E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 808,
+      "y": 260,
+      "color": "#F15A29",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 640,
+      "y": 540,
+      "color": "#005DAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 860,
+      "y": 860,
+      "color": "#00A651",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 360,
+      "y": 580,
+      "color": "#46256C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 920,
+      "y": 580,
+      "color": "#FFD200",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 960,
+      "y": 300,
+      "color": "#33C5F4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 1040,
+      "y": 350,
+      "color": "#EC4899",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 1020,
+      "y": 150,
+      "color": "#A6093D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 700,
+      "y": 270,
+      "color": "#005A2B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 580,
+      "y": 526,
+      "color": "#9ABA1D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 760,
+      "y": 910,
+      "color": "#F04E6E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "DT",
+      "num": "DT",
+      "x": 660,
+      "y": 830,
+      "color": "#755101",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "13",
+      "num": "BR",
+      "x": 520,
+      "y": 1090,
+      "color": "#320F91",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "1": ["central-station", "42nd-military"],
+    "2": ["central-station", "oxford-29th"],
+    "3": ["north-transfer", "central-station"],
+    "4": ["central-station", "k-st-vermont"],
+    "5": ["north-transfer", "bensten-frontage"],
+    "6": ["central-station", "north-transfer"],
+    "7": ["central-station", "trenton-cynthia"],
+    "8": ["north-transfer", "mccoll-cornerstone"],
+    "9": ["north-transfer", "university-dr"],
+    "10": ["central-station", "north-transfer", "dove-bicentennial"],
+    "11": ["north-transfer", "central-station"],
+    "12": ["central-station", "2nd-el-rancho"],
+    "DT": ["central-station", "houston-broadway"],
+    "13": ["central-station", "hidalgo-bridge"]
+  },
+  "stationAliases": {
+    "id:100": "central-station",
+    "id:98": "central-station",
+    "id:99": "north-transfer",
+    "id:123": "42nd-military",
+    "id:471": "oxford-29th",
+    "id:283": "k-st-vermont",
+    "id:301": "bensten-frontage",
+    "id:394": "trenton-cynthia",
+    "id:414": "trenton-cynthia",
+    "id:409": "mccoll-cornerstone",
+    "id:393": "mccoll-cornerstone",
+    "id:9011": "university-dr",
+    "id:158": "dove-bicentennial",
+    "id:525": "2nd-el-rancho",
+    "id:286": "houston-broadway",
+    "id:0000": "hidalgo-bridge"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1360,
+      "minY": 0,
+      "maxY": 1240
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -98.27617,
+    "refLonEast": -98.17653,
+    "refXWest": 380,
+    "refXEast": 1160,
+    "refLatNorth": 26.30366,
+    "refLatSouth": 26.09636,
+    "refYNorth": 150,
+    "refYSouth": 1140
+  },
+  "stationIndex": [
+    {
+      "id": "525",
+      "schematicId": "2nd-el-rancho",
+      "name": "2nd & El Rancho",
+      "lat": 26.172107,
+      "lon": -98.226324,
+      "lines": ["12"],
+      "platformIds": ["525"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "123",
+      "schematicId": "42nd-military",
+      "name": "42nd & Military",
+      "lat": 26.154197,
+      "lon": -98.276167,
+      "lines": ["1"],
+      "platformIds": ["123"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "301",
+      "schematicId": "bensten-frontage",
+      "name": "Bensten & Frontage",
+      "lat": 26.197617,
+      "lon": -98.271214,
+      "lines": ["5"],
+      "platformIds": ["301"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "central-station",
+      "schematicId": "central-station",
+      "name": "Central Station",
+      "lat": 26.203748,
+      "lon": -98.236141,
+      "lines": ["1", "10", "11", "12", "13", "2", "3", "4", "6", "7", "DT"],
+      "platformIds": ["100", "98"],
+      "departureRouteIds": ["1", "10", "11", "12", "13", "2", "3", "4", "6", "7", "DT"]
+    },
+    {
+      "id": "158",
+      "schematicId": "dove-bicentennial",
+      "name": "Dove & Bicentennial",
+      "lat": 26.255172,
+      "lon": -98.231897,
+      "lines": ["10"],
+      "platformIds": ["158"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "0000",
+      "schematicId": "hidalgo-bridge",
+      "name": "Hidalgo Bridge",
+      "lat": 26.09636089,
+      "lon": -98.27117622,
+      "lines": ["13"],
+      "platformIds": ["0000"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "houston-broadway",
+      "schematicId": "houston-broadway",
+      "name": "Houston & Broadway",
+      "lat": 26.196564,
+      "lon": -98.234364,
+      "lines": ["DT"],
+      "platformIds": ["286", "287"],
+      "departureRouteIds": ["4", "DT"]
+    },
+    {
+      "id": "283",
+      "schematicId": "k-st-vermont",
+      "name": "K St & Vermont",
+      "lat": 26.180869,
+      "lon": -98.211608,
+      "lines": ["4"],
+      "platformIds": ["283"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "mccoll-cornerstone",
+      "schematicId": "mccoll-cornerstone",
+      "name": "McColl & Cornerstone",
+      "lat": 26.263439,
+      "lon": -98.202077,
+      "lines": ["8"],
+      "platformIds": ["393", "409"],
+      "departureRouteIds": ["7", "8"]
+    },
+    {
+      "id": "99",
+      "schematicId": "north-transfer",
+      "name": "North Transfer Station",
+      "lat": 26.247548,
+      "lon": -98.237477,
+      "lines": ["10", "11", "3", "5", "6", "8", "9"],
+      "platformIds": ["99"],
+      "departureRouteIds": ["10", "11", "2", "3", "5", "6", "8", "9"]
+    },
+    {
+      "id": "471",
+      "schematicId": "oxford-29th",
+      "name": "Oxford & 29th",
+      "lat": 26.289467,
+      "lon": -98.237944,
+      "lines": ["2"],
+      "platformIds": ["471"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "trenton-cynthia",
+      "schematicId": "trenton-cynthia",
+      "name": "Trenton & Cynthia",
+      "lat": 26.266664,
+      "lon": -98.206053,
+      "lines": ["7"],
+      "platformIds": ["394", "414"],
+      "departureRouteIds": ["7", "8"]
+    },
+    {
+      "id": "9011",
+      "schematicId": "university-dr",
+      "name": "W. University Dr",
+      "lat": 26.303656,
+      "lon": -98.176528,
+      "lines": ["9"],
+      "platformIds": ["9011"],
+      "departureRouteIds": ["9"]
+    }
+  ]
+}
