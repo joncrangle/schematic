@@ -3665,6 +3665,14 @@
       },
       "tripBuckets": 2
     },
+    "ocala-suntran": {
+      "sourceHash": "d422b68a22e9135a1e02359020814f70407e1904aae9ece700a9de7d66247658",
+      "generation": "787677832282880ebb6e993e3090ae93003faab7de89e31bad3ced1b353991b2",
+      "scope": {
+        "hash": "d674465f3b39ad3b70f456e7bccbeb8caf5d901df583668770d8e249657a10fa",
+        "bytes": 6666
+      }
+    },
     "ojai-trolley": {
       "sourceHash": "bb70fa48bb07f241ae56267921b75a2e01a7f99e746cc7f0eaca9fafe80d90ab",
       "generation": "a37986839ca6df1735a9e7a6c8c2952a377bfce651ad4cbe5454516930ebcb61",
