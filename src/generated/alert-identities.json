@@ -850,6 +850,21 @@
       },
       "tripBuckets": 1
     },
+    "capital-area-transit-harrisburg": {
+      "sourceHash": "7e01857377f47add04db3c9847c268cf7418126ff0e8debbafd8d24531e62690",
+      "generation": "70c9a61011af590222c623f52b0a689b9b825fef547c45505544fc5178da7781",
+      "scope": {
+        "hash": "c52410ea3bbf2ba2acb76a46444393da62b5bbae0b36ed4c684a0c4595d7f0d8",
+        "bytes": 28896
+      },
+      "trips": {
+        "0": {
+          "hash": "1b3c28d7dbd2734936569f4c924748032a28dfb6c104a405a38e4d3deb238065",
+          "bytes": 24201
+        }
+      },
+      "tripBuckets": 1
+    },
     "capital-transit-juneau": {
       "sourceHash": "a535a4d04286236cdfcb9156badff58f57ecae8d9ea239a28d03f06e3f09c3cf",
       "generation": "01e0692de815060d96bba511524b9a2d184111ef3738f0ac0e48e3048de04b6d",

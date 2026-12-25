@@ -615,6 +615,16 @@
       "Green": "green",
       "Wkend": "blue"
     },
+    "capital-area-transit-harrisburg": {
+      "1": "1",
+      "3": "3",
+      "7": "7",
+      "8": "8",
+      "12": "12",
+      "14": "14",
+      "17": "17",
+      "6/13": "6"
+    },
     "capital-transit-juneau": {
       "1": "3318",
       "3": "3315",
