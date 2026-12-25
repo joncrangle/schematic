@@ -62,3 +62,25 @@ jobs:
           printf '%s' "$TOPOLOGY_WRANGLER_CONFIG" > "$config_dir/wrangler.json"
           unset TOPOLOGY_WRANGLER_CONFIG
           timeout 1200 bun scripts/check-live-routes.ts --d1-config="$config_dir/wrangler.json"
+  report:
+    name: Report the result on GitHub
+    needs: live-timetables
+    # A separate job, so it reports a timeout too and can't affect the work above.
+    if: ${{ always() }}
+    runs-on: ${{ vars.TOPOLOGY_RUNNER_LABEL }}
+    container:
+      image: node:24-bookworm
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        # Forgejo checkout v6.1.0, resolved from the v6 ref.
+        uses: https://data.forgejo.org/actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Open, update or close the failure issue
+        env:
+          GH_ISSUES_TOKEN: ${{ secrets.GH_ISSUES_TOKEN }}
+          JOB_NAME: Daily live timetable check
+          JOB_RESULT: ${{ needs.live-timetables.result }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: node scripts/report-job-result.ts

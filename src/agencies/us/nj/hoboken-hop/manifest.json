@@ -143,6 +143,11 @@
         "url": "https://hoboken.passiogo.com/"
       },
       {
+        "date": "2027-01-01",
+        "text": "Friday, January 1st - Please be advised that Hop service will be suspended in observance of New Years Day.",
+        "url": "https://hoboken.passiogo.com/"
+      },
+      {
         "date": "2027-01-18",
         "text": "Monday, January 18th - Hop service will be suspended in honor of Martin Luther King Jr.'s birthday.",
         "url": "https://hoboken.passiogo.com/"
@@ -153,13 +158,38 @@
         "url": "https://hoboken.passiogo.com/"
       },
       {
+        "date": "2027-03-26",
+        "text": "Friday, March 26th- Hop service is suspended in observance of Good Friday.",
+        "url": "https://hoboken.passiogo.com/"
+      },
+      {
         "date": "2027-05-31",
         "text": "Monday, May 31st - Hop service is suspended in honor of Memorial Day.",
         "url": "https://hoboken.passiogo.com/"
       },
       {
+        "date": "2027-06-18",
+        "text": "Friday, June 18th - Hop service is suspended in observance of Juneteenth.",
+        "url": "https://hoboken.passiogo.com/"
+      },
+      {
         "date": "2027-09-06",
         "text": "Monday, September 6th - Hop service is suspended in observance on Labor Day.",
+        "url": "https://hoboken.passiogo.com/"
+      },
+      {
+        "date": "2027-10-11",
+        "text": "Monday, October 11th - Hop service is suspended in observance of Columbus Day.",
+        "url": "https://hoboken.passiogo.com/"
+      },
+      {
+        "date": "2027-11-02",
+        "text": "Tuesday, November 2nd - Hop service is suspended in observance of Election Day.",
+        "url": "https://hoboken.passiogo.com/"
+      },
+      {
+        "date": "2027-11-11",
+        "text": "Thursday, November 11th - Hop service is suspended in observance of Veterans Day.",
         "url": "https://hoboken.passiogo.com/"
       },
       {

@@ -1,0 +1,22 @@
+name: Scheduled job notice
+
+# The failure issue is opened with the owner's own token, and GitHub doesn't
+# notify people about their own actions. A comment from the bot does.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  notify:
+    if: ${{ startsWith(github.event.issue.title, 'Scheduled job failing:') && github.event.issue.user.login == github.repository_owner }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Comment as the bot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "This scheduled job is failing in Forgejo Actions. The issue closes itself when the job next succeeds."

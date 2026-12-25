@@ -159,3 +159,25 @@ jobs:
         run: |
           echo "A hold-back needs action; see the held back lists from the regeneration step." >&2
           exit 1
+  report:
+    name: Report the result on GitHub
+    needs: station-data
+    # A separate job, so it reports a timeout too and can't affect the work above.
+    if: ${{ always() }}
+    runs-on: ${{ vars.TOPOLOGY_RUNNER_LABEL }}
+    container:
+      image: node:24-bookworm
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        # Forgejo checkout v6.1.0, resolved from the v6 ref.
+        uses: https://data.forgejo.org/actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Open, update or close the failure issue
+        env:
+          GH_ISSUES_TOKEN: ${{ secrets.GH_ISSUES_TOKEN }}
+          JOB_NAME: Hourly station data refresh
+          JOB_RESULT: ${{ needs.station-data.result }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: node scripts/report-job-result.ts
