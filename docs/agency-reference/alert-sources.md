@@ -1920,9 +1920,7 @@ These run after decoding, for direct and daemon sources alike:
   So do "FT will suspend fixed-route bus and FT Lift paratransit service on Thursday, November 26,
   2026", "We are suspending service on" and "Service will be suspended on", with or without a press
   release's place, a holiday as the reason or the day put first. Paratransit alone, a route, stop or
-  time of day, "may suspend", "from" and "until further notice" leave the notice's rating alone. When
-  such days are the notice's only loss, it is severe on them alone, even where a manifest rule rates
-  "suspend" severe and however long the page keeps it.
+  time of day, "may suspend", "from" and "until further notice" leave the notice's rating alone.
 
   "Service will not be provided on November 26" reads the same way, as do "offered", "available" and
   "operated" and "No service will be provided on". "Regular service" stays unread there, and so does
@@ -1943,7 +1941,9 @@ These run after decoding, for direct and daemon sources alike:
   "Closed December 25", "CLOSED: December 25" and "Closed on Christmas Day" name nobody. They close
   the agency only when its title is a holiday or service label or the agency's name, every other
   sentence is a greeting, a resumption or another such closure, and the feed selects no route or
-  stop. Any other word, such as an office, a street or a place, leaves the notice unread.
+  stop. Any other word, such as a street or a place, leaves the notice unread. "Closed 12/25" reads
+  the same, month first in the US. It stays unread where both numbers are also the agency's lines, or
+  where the day could come first.
 
   A day may head its own suspension, as in "Monday, January 18th - FT service will
   be suspended in honor of Martin Luther King Jr.'s birthday". The weekday must
@@ -1951,10 +1951,17 @@ These run after decoding, for direct and daemon sources alike:
   just a holiday and the stop, as in "MLK Day: Service suspended", casts no doubt
   when that holiday is one of the days the text closes.
 
+  An office, lobby or customer service that closes beside a day that was read is no loss of service,
+  with or without the date. One that closes alone keeps the notice's rating.
+
+  A whole-network closure that was read is severe on its day in every agency, whatever the manifest's
+  rules say. When a notice loses nothing but such days, no rule rates it severe on any other day,
+  however long the page keeps it. A rule that rates it lower still applies.
+
   A notice whose every stated closed day was read carries
-  `sourceFields.closedDaysRead: true`. When
-  its own wording rates as a suspension on every day, match that field in a rule
-  together with the notice's wording to rate it `delay` and `degraded`. If the
+  `sourceFields.closedDaysRead: true`. A rule that matches that field wins on the other days. It is
+  only needed for a notice that also states another loss, as one that cancels a trip on December 24.
+  Match the notice's wording in the same rule to rate it `delay` and `degraded`. If the
   wording changes so that a day can't be read, the rule stops matching and the
   notice is a suspension again. Exclude any second loss in the rule's pattern.
 
@@ -1966,10 +1973,8 @@ These run after decoding, for direct and daemon sources alike:
   ending service early on December 24. All services will be done by 6 pm." Service ending with no
   day or hour, and any sign of weather, a strike or an emergency, keep the notice's rating.
   The first closed day keeps the notice's title, so a push already sent that day isn't repeated.
-  A notice under another operator's name closes nothing. A date that `titleDateTimezone` or
-  `noServiceDateTimezone` reads comes first, and a `closedDaysRead` rule replaces the default
-  rating. With `datedSentencesTimezone` set, any matching manifest rule does, except for a
-  suspension on stated days, service not provided on them, or a loss that only names its holiday.
+  A notice under another operator's name closes nothing. Its closed days come before a date that
+  `titleDateTimezone` or `noServiceDateTimezone` reads.
 
   Every agency also gets a guard on its network-wide, line, route and trip notices, whether or not
   their closed days were read. Stop and segment closures never get it. One that would rate severe
