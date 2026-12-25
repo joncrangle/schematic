@@ -1215,6 +1215,8 @@ import fayetteAreaTransitManifestRaw from "./us/pa/fayette-area-coordinated-tran
 import fayetteAreaTransitSchematicRaw from "./us/pa/fayette-area-coordinated-transportation/schematic.json";
 import schuylkillTransitManifestRaw from "./us/pa/schuylkill-transportation-system/manifest.json";
 import schuylkillTransitSchematicRaw from "./us/pa/schuylkill-transportation-system/schematic.json";
+import harrisCountyTransitManifestRaw from "./us/tx/harris-county-transit/manifest.json";
+import harrisCountyTransitSchematicRaw from "./us/tx/harris-county-transit/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1856,4 +1858,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(jaxMassTransitManifestRaw, jaxMassTransitSchematicRaw),
   lazyDefinition(fayetteAreaTransitManifestRaw, fayetteAreaTransitSchematicRaw),
   lazyDefinition(schuylkillTransitManifestRaw, schuylkillTransitSchematicRaw),
+  lazyDefinition(harrisCountyTransitManifestRaw, harrisCountyTransitSchematicRaw),
 ];
