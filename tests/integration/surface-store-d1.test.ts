@@ -185,6 +185,33 @@ describe.skipIf(!sqliteAvailable)("surfaceStore D1 backend — read semantics", 
     ]);
   });
 
+  it("says a trip calls once at its end only when its direction's pattern shows it", async () => {
+    const db = await createNodeSqliteBinding(makeTempDbPath(), DatabaseSync!);
+    const store = makeD1SurfaceDataStoreService(db);
+    await reconcileDetails(db, makeDetails(ROUTE_10, 0, "", "p", [STOP_A, STOP_C, STOP_B]));
+    await reconcileDetails(db, makeDetails(ROUTE_10, 1, "", "p", [STOP_B, STOP_C, STOP_B]));
+    const { results: calls } = await db
+      .prepare("SELECT agency_id, MAX(stop_sequence) AS last FROM route_stops")
+      .all<{ agency_id: string; last: number }>();
+    const { agency_id: agencyId, last } = calls![0]!;
+    for (const [tripId, directionId, stopId, sequence] of [
+      ["whole", 0, "SB", last],
+      ["longer", 0, "SB", last + 1],
+      ["short-turn", 0, "SC", last - 1],
+      ["loop", 1, "SB", last],
+    ])
+      await db
+        .prepare("INSERT INTO route_trip_terminals VALUES (?, 'r10', ?, ?, ?, 0, ?)")
+        .bind(agencyId, directionId, stopId, sequence, JSON.stringify([tripId]))
+        .run();
+
+    const ends = await Effect.runPromise(
+      store.getTripTerminals("r10", ["whole", "longer", "short-turn", "loop"]),
+    );
+    expect(ends.size).toBe(4);
+    expect([...ends].flatMap(([id, end]) => (end.isOnlyCallThere ? [id] : []))).toEqual(["whole"]);
+  });
+
   it("reports seeded topology per agency, becoming true as soon as rows land", async () => {
     const db = await createNodeSqliteBinding(makeTempDbPath(), DatabaseSync!);
     const hasTopology = (agencyId: string) =>

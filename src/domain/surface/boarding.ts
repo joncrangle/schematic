@@ -13,6 +13,8 @@ export interface TripTerminal {
   readonly routeShortName?: string;
   /** First and last stops of the direction's canonical pattern, which show whether it loops. */
   readonly patternEnds?: readonly [first: string, last: string];
+  /** The trip ends with its direction's canonical pattern, which calls at that stop only then. */
+  readonly isOnlyCallThere?: true;
 }
 
 export type TripTerminalLookup = (
@@ -136,7 +138,9 @@ export function isTerminatingPrediction(
   // A loop may call at its terminal before its final lap. Feeds without
   // sequences still identify the terminal call by stop id.
   const hasNoSequence = prediction.stopSequence <= 0 && prediction.statedZeroSequence !== true;
-  return hasNoSequence || prediction.stopSequence >= terminal.stopSequence;
+  if (hasNoSequence || prediction.stopSequence >= terminal.stopSequence) return true;
+  // A detour that drops stops renumbers the rest, so the final call's number falls short.
+  return terminal.isOnlyCallThere === true && prediction.isLastListedCall === true;
 }
 
 /**

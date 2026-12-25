@@ -3419,6 +3419,7 @@ export type Schematic = Schema.Schema.Type<typeof SchematicSchema>;
 /** Normalized realtime arrival produced by Core's feed adapters. */
 export const GenericArrivalPredictionSchema = Schema.Struct({
   isTerminalCall: Schema.optional(Schema.Boolean),
+  isLastListedCall: Schema.optional(Schema.Literal(true)),
   tripId: NonBlankStringSchema,
   staticTripId: Schema.optional(Schema.NullOr(NonBlankStringSchema)),
   routeId: NonBlankStringSchema,

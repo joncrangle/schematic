@@ -276,6 +276,18 @@ export function placeUnlistedTrip(
   );
   return matches.length === 1 ? matches[0] : undefined;
 }
+/** Index of the last of several listed calls. A lone one may be only the next stop: -1. */
+export function lastListedIndex(stopUpdates: readonly { readonly relationship: string }[]): number {
+  let listed = 0;
+  let last = -1;
+  for (const [index, { relationship }] of stopUpdates.entries()) {
+    if (relationship === "SKIPPED") continue;
+    listed += 1;
+    last = index;
+  }
+  return listed > 1 ? last : -1;
+}
+
 /** Judged over the whole update, so no board loses a call of a kept trip and skips the next bus. */
 export function isScheduleOnlyTrip(
   stops: readonly ReturnType<typeof readLiveStopUpdate>[],

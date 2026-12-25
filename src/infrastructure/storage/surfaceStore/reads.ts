@@ -85,6 +85,21 @@ const PATTERN_ENDS = [
 const ROUTE_SHORT_NAME = `(SELECT q.short_name FROM routes q
     WHERE q.agency_id = ends.agency_id AND q.id = ends.route_id) AS route_short_name`;
 
+/** Ends in `ends` that a direction's canonical pattern reaches as its last call and at no other. */
+const ONLY_CALLS = `only_calls AS MATERIALIZED (
+    SELECT e.route_id, e.direction_id, e.terminal_stop_id, e.terminal_stop_sequence
+    FROM (SELECT DISTINCT agency_id, route_id, direction_id, terminal_stop_id,
+        terminal_stop_sequence FROM ends) e
+    WHERE e.terminal_stop_sequence = (SELECT rs.stop_sequence FROM route_stops rs
+        WHERE rs.agency_id = e.agency_id AND rs.route_id = e.route_id
+          AND rs.direction_id = e.direction_id
+        ORDER BY rs.stop_sequence DESC LIMIT 1)
+      -- The unary + reads one stop's calls instead of the whole pattern's.
+      AND (SELECT COUNT(*) = 1 AND MAX(rs.stop_sequence) = e.terminal_stop_sequence
+        FROM route_stops rs
+        WHERE rs.agency_id = e.agency_id AND rs.stop_id = e.terminal_stop_id
+          AND +rs.route_id = e.route_id AND +rs.direction_id = e.direction_id))`;
+
 /** Above this many trips, unpacking each stored ID list once is quicker than searching it per trip. */
 const MAX_SEARCHED_TRIPS = 100;
 
@@ -136,6 +151,7 @@ interface TripTerminalRow {
   readonly route_short_name: string | null;
   readonly pattern_first_stop_id: string | null;
   readonly pattern_last_stop_id: string | null;
+  readonly is_only_call?: number;
 }
 
 function mapRowToTripTerminal(row: TripTerminalRow): TripTerminal {
@@ -148,6 +164,7 @@ function mapRowToTripTerminal(row: TripTerminalRow): TripTerminal {
     ...(row.pattern_first_stop_id && row.pattern_last_stop_id
       ? { patternEnds: [row.pattern_first_stop_id, row.pattern_last_stop_id] as const }
       : {}),
+    ...(row.is_only_call ? { isOnlyCallThere: true as const } : {}),
   };
 }
 
@@ -461,9 +478,12 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
     const result = await db
       .prepare(`WITH ${WANTED_TRIPS},
       ends AS (${tripRows("route_trip_terminals", "r.agency_id, r.direction_id, r.terminal_stop_id, r.terminal_stop_sequence")}),
-      signs AS (${tripRows("route_trip_headsigns", "r.headsign")})
+      signs AS (${tripRows("route_trip_headsigns", "r.headsign")}),
+      ${ONLY_CALLS}
       SELECT ends.route_id, ends.trip_id, ends.direction_id, ends.terminal_stop_id,
-        ends.terminal_stop_sequence, signs.headsign, ${ROUTE_SHORT_NAME}, ${PATTERN_ENDS}
+        ends.terminal_stop_sequence, signs.headsign, ${ROUTE_SHORT_NAME}, ${PATTERN_ENDS},
+        (ends.route_id, ends.direction_id, ends.terminal_stop_id, ends.terminal_stop_sequence)
+          IN (SELECT * FROM only_calls) AS is_only_call
       FROM ends LEFT JOIN signs
         ON signs.route_id = ends.route_id AND signs.trip_id = ends.trip_id`)
       .bind(wanted, agencyId, agencyId)
