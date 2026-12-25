@@ -3746,6 +3746,8 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   copyStationScopes: Schema.optional(CopyStationScopesSchema),
   /** Routes the notice reaches whole although stops bound it; wired like copy scopes. */
   wholeRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+  /** Set when one closed or moved stop is all it states, so its routes still run; wired likewise. */
+  onlyClosesStop: Schema.optional(Schema.Literal(true)),
   affectedStations: Schema.optional(Schema.Array(AgencyStationReferenceSchema)),
   fromStation: Schema.optional(AgencyStationReferenceSchema),
   toStation: Schema.optional(AgencyStationReferenceSchema),
@@ -3884,6 +3886,8 @@ export function snapshotSchema(alert: typeof AgencyAlertSchema) {
         }),
       ),
     ),
+    /** Wire form of the alerts that only close a stop, in a key that older pages ignore. */
+    stopClosureAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   }).check(
     Schema.makeFilter((snapshot) =>
       duplicateIssue(

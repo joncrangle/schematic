@@ -314,7 +314,7 @@ describe("snapshots carrying merged copy scope", () => {
         copyStationScopes: [{ station, routeIds: ["2"] }],
         wholeRouteIds: ["70"],
       },
-      { ...closure, id: "new-closure" },
+      { ...closure, id: "new-closure", onlyClosesStop: true },
     ],
   };
   const serve = () => handleSnapshotGet("sample", async () => scoped, "en-CA");
