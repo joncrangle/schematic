@@ -934,6 +934,17 @@
       },
       "tripBuckets": 1
     },
+    "coast": {
+      "sourceHash": "033381ecb7effa1fae1080e19a31e689417b18e995c2dc47bedaf10307fa37e5",
+      "generation": "1131622a7adc2a296ad38b81431499d4c6eac8ba07674053cb7b3036dc1b3d96",
+      "trips": {
+        "0": {
+          "hash": "b943625574bd006c25bcdc22b55d699a320d8c4037df74c2b49c0cdf98a4f26c",
+          "bytes": 5068
+        }
+      },
+      "tripBuckets": 1
+    },
     "cobblinc": {
       "sourceHash": "bdd1d66fa58b571ce7061201f9ba2f562c12766bb142b201e4b4e6f57844a40f",
       "generation": "d8aec65fe80abd35ea3a5155ef3c2a4fe314c8eca32701cedb9593e525119d19",
