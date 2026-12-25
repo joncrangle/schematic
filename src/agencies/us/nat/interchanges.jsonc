@@ -2680,8 +2680,23 @@
         "feedStopIds": [
           "1000"
         ]
+      },
+      {
+        "agencyId": "apple-line",
+        "stationName": "Wenatchee (Columbia Station)",
+        "stationId": "wenatchee"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "link-transit-wenatchee": {
+        "dx": 82.6,
+        "dy": 28
+      },
+      "apple-line": {
+        "dx": 53.5,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-longview",
@@ -8169,8 +8184,23 @@
         "agencyId": "ellensburg-central-transit",
         "stationName": "I-90 West Interchange",
         "stationId": "i-90-west-interchange"
+      },
+      {
+        "agencyId": "apple-line",
+        "stationName": "Ellensburg (Love's)",
+        "stationId": "ellensburg-loves"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "apple-line": {
+        "dx": -95.85,
+        "dy": 0
+      },
+      "ellensburg-central-transit": {
+        "dx": -78.6,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "flixbus-us-foothill-transit-metrolink-claremonttransitcenter",
@@ -9418,23 +9448,6 @@
         "agencyId": "lincoln-county-transit",
         "stationName": "Rose Lodge",
         "stationId": "rose-lodge"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-link-transit-wenatchee-orondostore",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Orondo (The Market Place)",
-        "feedStopIds": [
-          "b95c4e3c-58de-46c5-95f5-e220a4da3459"
-        ]
-      },
-      {
-        "agencyId": "link-transit-wenatchee",
-        "stationName": "Orondo Store",
-        "stationId": "orondo"
       }
     ]
   },

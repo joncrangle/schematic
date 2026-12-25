@@ -1,0 +1,432 @@
+{
+  "viewBoxWidth": 652,
+  "viewBoxHeight": 1026,
+  "lines": [
+    {
+      "id": "APL",
+      "name": "Apple Line",
+      "color": "#88CC1A",
+      "points": [
+        {
+          "x": 520,
+          "y": 80
+        },
+        {
+          "x": 460,
+          "y": 140
+        },
+        {
+          "x": 400,
+          "y": 200
+        },
+        {
+          "x": 360,
+          "y": 240
+        },
+        {
+          "x": 360,
+          "y": 260
+        },
+        {
+          "x": 360,
+          "y": 280
+        },
+        {
+          "x": 320,
+          "y": 320
+        },
+        {
+          "x": 280,
+          "y": 360
+        },
+        {
+          "x": 280,
+          "y": 440
+        },
+        {
+          "x": 280,
+          "y": 460
+        },
+        {
+          "x": 200,
+          "y": 540
+        },
+        {
+          "x": 160,
+          "y": 580
+        },
+        {
+          "x": 160,
+          "y": 640
+        },
+        {
+          "x": 240,
+          "y": 720
+        },
+        {
+          "x": 260,
+          "y": 740
+        },
+        {
+          "x": 340,
+          "y": 740
+        },
+        {
+          "x": 340,
+          "y": 820
+        },
+        {
+          "x": 300,
+          "y": 860
+        },
+        {
+          "x": 160,
+          "y": 860
+        },
+        {
+          "x": 140,
+          "y": 880
+        },
+        {
+          "x": 180,
+          "y": 920
+        },
+        {
+          "x": 180,
+          "y": 940
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "omak",
+      "name": "Omak",
+      "x": 520,
+      "y": 80,
+      "lines": ["APL"],
+      "label": {
+        "x": 546,
+        "y": 80,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "okanogan",
+      "name": "Okanogan",
+      "x": 460,
+      "y": 140,
+      "lines": ["APL"],
+      "label": {
+        "x": 486,
+        "y": 140,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "malott",
+      "name": "Malott",
+      "x": 400,
+      "y": 200,
+      "lines": ["APL"],
+      "label": {
+        "x": 426,
+        "y": 200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brewster",
+      "name": "Brewster",
+      "x": 360,
+      "y": 260,
+      "lines": ["APL"],
+      "label": {
+        "x": 386,
+        "y": 260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pateros",
+      "name": "Pateros",
+      "x": 320,
+      "y": 320,
+      "lines": ["APL"],
+      "label": {
+        "x": 346,
+        "y": 320,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chelan-falls",
+      "name": "Chelan Falls",
+      "x": 280,
+      "y": 440,
+      "lines": ["APL"],
+      "label": {
+        "x": 306,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "orondo",
+      "name": "Orondo",
+      "x": 200,
+      "y": 540,
+      "lines": ["APL"],
+      "label": {
+        "x": 226,
+        "y": 540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wenatchee",
+      "name": "Wenatchee (Columbia Station)",
+      "x": 160,
+      "y": 640,
+      "lines": ["APL"],
+      "label": {
+        "x": 186,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "quincy",
+      "name": "Quincy",
+      "x": 340,
+      "y": 740,
+      "lines": ["APL"],
+      "label": {
+        "x": 366,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "george",
+      "name": "George",
+      "x": 340,
+      "y": 820,
+      "lines": ["APL"],
+      "label": {
+        "x": 366,
+        "y": 820,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ellensburg-loves",
+      "name": "Ellensburg (Love's)",
+      "x": 140,
+      "y": 880,
+      "lines": ["APL"],
+      "label": {
+        "x": 170,
+        "y": 888,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ellensburg-cwu",
+      "name": "Ellensburg (CWU)",
+      "x": 180,
+      "y": 940,
+      "lines": ["APL"],
+      "label": {
+        "x": 206,
+        "y": 940,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "APL": [
+      "omak",
+      "okanogan",
+      "malott",
+      "brewster",
+      "pateros",
+      "chelan-falls",
+      "orondo",
+      "wenatchee",
+      "quincy",
+      "george",
+      "ellensburg-loves",
+      "ellensburg-cwu"
+    ]
+  },
+  "stationAliases": {
+    "id:OmakTravelPlaza": "omak",
+    "id:OkanoganNB": "okanogan",
+    "id:OkanoganSB": "okanogan",
+    "id:Malott": "malott",
+    "id:Brewster": "brewster",
+    "id:Pateros": "pateros",
+    "id:ChelanFalls": "chelan-falls",
+    "id:Orondo": "orondo",
+    "id:Wenatchee": "wenatchee",
+    "id:Quincy": "quincy",
+    "id:George": "george",
+    "id:Ellensburg": "ellensburg-loves",
+    "id:EllensburgCWU": "ellensburg-cwu"
+  },
+  "badges": [
+    {
+      "line": "APL",
+      "num": "Apple",
+      "x": 247,
+      "y": 412,
+      "color": "#88CC1A",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 100,
+      "maxX": 612,
+      "minY": 33,
+      "maxY": 986
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -120.5862,
+    "refLonEast": -119.511,
+    "refXWest": 110,
+    "refXEast": 465,
+    "refLatNorth": 48.4164,
+    "refLatSouth": 47.0017,
+    "refYNorth": 102,
+    "refYSouth": 889
+  },
+  "stationIndex": [
+    {
+      "id": "Brewster",
+      "schematicId": "brewster",
+      "name": "Brewster",
+      "lat": 48.10349128,
+      "lon": -119.7816498,
+      "lines": ["APL"],
+      "platformIds": ["Brewster"],
+      "departureRouteIds": ["APL"]
+    },
+    {
+      "id": "ChelanFalls",
+      "schematicId": "chelan-falls",
+      "name": "Chelan Falls",
+      "lat": 47.81719031,
+      "lon": -119.9770551,
+      "lines": ["APL"],
+      "platformIds": ["ChelanFalls"],
+      "departureRouteIds": ["APL"]
+    },
+    {
+      "id": "EllensburgCWU",
+      "schematicId": "ellensburg-cwu",
+      "name": "Ellensburg (CWU)",
+      "lat": 47.001736124353,
+      "lon": -120.534717486444,
+      "lines": ["APL"],
+      "platformIds": ["EllensburgCWU"],
+      "departureRouteIds": ["APL"]
+    },
+    {
+      "id": "Ellensburg",
+      "schematicId": "ellensburg-loves",
+      "name": "Ellensburg (Love's)",
+      "lat": 47.00766572,
+      "lon": -120.5861511,
+      "lines": ["APL"],
+      "platformIds": ["Ellensburg"],
+      "departureRouteIds": ["APL"]
+    },
+    {
+      "id": "George",
+      "schematicId": "george",
+      "name": "George",
+      "lat": 47.083119,
+      "lon": -119.85975,
+      "lines": ["APL"],
+      "platformIds": ["George"],
+      "departureRouteIds": ["APL"]
+    },
+    {
+      "id": "Malott",
+      "schematicId": "malott",
+      "name": "Malott",
+      "lat": 48.28299025,
+      "lon": -119.7061961,
+      "lines": ["APL"],
+      "platformIds": ["Malott"],
+      "departureRouteIds": ["APL"]
+    },
+    {
+      "id": "okanogan",
+      "schematicId": "okanogan",
+      "name": "Okanogan",
+      "lat": 48.362018,
+      "lon": -119.582875,
+      "lines": ["APL"],
+      "platformIds": ["OkanoganNB", "OkanoganSB"],
+      "departureRouteIds": ["APL"]
+    },
+    {
+      "id": "OmakTravelPlaza",
+      "schematicId": "omak",
+      "name": "Omak",
+      "lat": 48.41641044,
+      "lon": -119.5109871,
+      "lines": ["APL"],
+      "platformIds": ["OmakTravelPlaza"],
+      "departureRouteIds": ["APL"]
+    },
+    {
+      "id": "Orondo",
+      "schematicId": "orondo",
+      "name": "Orondo",
+      "lat": 47.62576503,
+      "lon": -120.227321,
+      "lines": ["APL"],
+      "platformIds": ["Orondo"],
+      "departureRouteIds": ["APL"]
+    },
+    {
+      "id": "Pateros",
+      "schematicId": "pateros",
+      "name": "Pateros",
+      "lat": 48.05163866,
+      "lon": -119.9023434,
+      "lines": ["APL"],
+      "platformIds": ["Pateros"],
+      "departureRouteIds": ["APL"]
+    },
+    {
+      "id": "Quincy",
+      "schematicId": "quincy",
+      "name": "Quincy",
+      "lat": 47.230514,
+      "lon": -119.853171,
+      "lines": ["APL"],
+      "platformIds": ["Quincy"],
+      "departureRouteIds": ["APL"]
+    },
+    {
+      "id": "Wenatchee",
+      "schematicId": "wenatchee",
+      "name": "Wenatchee (Columbia Station)",
+      "lat": 47.420952,
+      "lon": -120.30726,
+      "lines": ["APL"],
+      "platformIds": ["Wenatchee"],
+      "departureRouteIds": ["APL"]
+    }
+  ]
+}

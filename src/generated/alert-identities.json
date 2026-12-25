@@ -126,6 +126,14 @@
       },
       "tripBuckets": 1
     },
+    "apple-line": {
+      "sourceHash": "0bbdc1a5ddfe60e6bbed4fb82b7e7c9e25183001f5c58b2cbbe809bf667f83c4",
+      "generation": "fa03d90d8c985e2c8bd86979a3bf8d0ddb9b0030905da84c56c3766f1050e444",
+      "scope": {
+        "hash": "cbf6118e032c96d124e30c149a3e6bd9cda31624e996defd2eaddd7cf53c6d2a",
+        "bytes": 338
+      }
+    },
     "arcadia-transit": {
       "sourceHash": "6827f98f7a6d8623763146e7f8cfaba17f53cf46bc4fff173fb20c4e4b4c2575",
       "generation": "9a23714cbb6dcad658ee0488ad1902bdd9efa96fbe720e36938baa7e031fed86",

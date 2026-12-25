@@ -47,6 +47,11 @@
           "agencyId": "ellensburg-central-transit",
           "stationId": "i-90-west-interchange",
           "stationName": "I-90 West Interchange"
+        },
+        {
+          "agencyId": "apple-line",
+          "stationId": "ellensburg-loves",
+          "stationName": "Ellensburg (Love's)"
         }
       ]
     },
@@ -1468,6 +1473,11 @@
           "agencyId": "link-transit-wenatchee",
           "stationId": "columbia-station",
           "stationName": "Columbia Station"
+        },
+        {
+          "agencyId": "apple-line",
+          "stationId": "wenatchee",
+          "stationName": "Wenatchee (Columbia Station)"
         }
       ]
     },
