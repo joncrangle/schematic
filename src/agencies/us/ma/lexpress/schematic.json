@@ -1,0 +1,793 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "A1/A2",
+      "name": "Turning Mill and Avalon Lexington Hills",
+      "color": "#007DBD",
+      "points": [
+        {
+          "x": 320,
+          "y": 120
+        },
+        {
+          "x": 400,
+          "y": 200
+        },
+        {
+          "x": 400,
+          "y": 390
+        },
+        {
+          "x": 500,
+          "y": 490
+        },
+        {
+          "x": 440,
+          "y": 550
+        },
+        {
+          "x": 440,
+          "y": 770
+        },
+        {
+          "x": 530,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Lahey Burlington",
+      "color": "#C9500E",
+      "points": [
+        {
+          "x": 500,
+          "y": 490
+        },
+        {
+          "x": 770,
+          "y": 490
+        },
+        {
+          "x": 770,
+          "y": 150
+        },
+        {
+          "x": 840,
+          "y": 80
+        },
+        {
+          "x": 900,
+          "y": 80
+        },
+        {
+          "x": 670,
+          "y": 80
+        },
+        {
+          "x": 670,
+          "y": 120
+        },
+        {
+          "x": 770,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Liberty Heights",
+      "color": "#613FA6",
+      "points": [
+        {
+          "x": 500,
+          "y": 490
+        },
+        {
+          "x": 610,
+          "y": 490
+        },
+        {
+          "x": 670,
+          "y": 550
+        },
+        {
+          "x": 670,
+          "y": 600
+        },
+        {
+          "x": 880,
+          "y": 600
+        },
+        {
+          "x": 930,
+          "y": 650
+        },
+        {
+          "x": 930,
+          "y": 790
+        },
+        {
+          "x": 880,
+          "y": 840
+        },
+        {
+          "x": 670,
+          "y": 840
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "skyview",
+      "name": "Skyview Road",
+      "x": 320,
+      "y": 120,
+      "lines": ["A1/A2"],
+      "terminal": true,
+      "label": {
+        "x": 292,
+        "y": 125,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "turning-mill",
+      "name": "Grove & Turning Mill",
+      "x": 400,
+      "y": 210,
+      "lines": ["A1/A2"],
+      "label": {
+        "x": 372,
+        "y": 215,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "diamond",
+      "name": "Diamond Middle School",
+      "x": 400,
+      "y": 300,
+      "lines": ["A1/A2"],
+      "label": {
+        "x": 372,
+        "y": 305,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bedford-revere",
+      "name": "Bedford & Revere",
+      "x": 400,
+      "y": 390,
+      "lines": ["A1/A2"],
+      "label": {
+        "x": 372,
+        "y": 395,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "depot-square",
+      "name": "Depot Square",
+      "x": 500,
+      "y": 490,
+      "lines": ["A1/A2", "B", "C"],
+      "label": {
+        "x": 466,
+        "y": 495,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "waltham-worthen",
+      "name": "Waltham & Worthen",
+      "x": 440,
+      "y": 590,
+      "lines": ["A1/A2"],
+      "label": {
+        "x": 412,
+        "y": 595,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "waltham-marrett",
+      "name": "Waltham & Marrett",
+      "x": 440,
+      "y": 680,
+      "lines": ["A1/A2"],
+      "label": {
+        "x": 412,
+        "y": 685,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "waltham-concord",
+      "name": "Waltham & Concord",
+      "x": 440,
+      "y": 770,
+      "lines": ["A1/A2"],
+      "label": {
+        "x": 412,
+        "y": 775,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "avalon",
+      "name": "Avalon at Lexington Hills",
+      "x": 530,
+      "y": 860,
+      "lines": ["A1/A2"],
+      "terminal": true,
+      "label": {
+        "x": 502,
+        "y": 865,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mass-woburn",
+      "name": "Mass Ave & Woburn",
+      "x": 610,
+      "y": 490,
+      "lines": ["B", "C"],
+      "label": {
+        "x": 610,
+        "y": 460,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "countryside",
+      "name": "Countryside Village",
+      "x": 770,
+      "y": 490,
+      "lines": ["B"],
+      "label": {
+        "x": 798,
+        "y": 495,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lowell-north",
+      "name": "Lowell & North",
+      "x": 770,
+      "y": 400,
+      "lines": ["B"],
+      "label": {
+        "x": 798,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "market-basket",
+      "name": "Market Basket",
+      "x": 770,
+      "y": 310,
+      "lines": ["B"],
+      "label": {
+        "x": 798,
+        "y": 315,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wheeler-road",
+      "name": "Wheeler Road",
+      "x": 770,
+      "y": 220,
+      "lines": ["B"],
+      "label": {
+        "x": 798,
+        "y": 225,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "burlington-mall",
+      "name": "Burlington Mall",
+      "x": 770,
+      "y": 150,
+      "lines": ["B"],
+      "label": {
+        "x": 798,
+        "y": 155,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lahey",
+      "name": "Lahey Hospital",
+      "x": 900,
+      "y": 80,
+      "lines": ["B"],
+      "terminal": true,
+      "label": {
+        "x": 928,
+        "y": 85,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "third-avenue",
+      "name": "Third Avenue",
+      "x": 670,
+      "y": 100,
+      "lines": ["B"],
+      "label": {
+        "x": 642,
+        "y": 105,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "community-center",
+      "name": "Community Center",
+      "x": 670,
+      "y": 600,
+      "lines": ["C"],
+      "label": {
+        "x": 642,
+        "y": 605,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "emerson-gardens",
+      "name": "Emerson Gardens",
+      "x": 770,
+      "y": 600,
+      "lines": ["C"],
+      "label": {
+        "x": 770,
+        "y": 570,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lowell-fairlawn",
+      "name": "Lowell & Fairlawn",
+      "x": 880,
+      "y": 600,
+      "lines": ["C"],
+      "label": {
+        "x": 880,
+        "y": 570,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lowell-lillian",
+      "name": "Lowell & Lillian",
+      "x": 930,
+      "y": 690,
+      "lines": ["C"],
+      "label": {
+        "x": 958,
+        "y": 695,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arlington-heights",
+      "name": "Arlington Heights",
+      "x": 930,
+      "y": 790,
+      "lines": ["C"],
+      "label": {
+        "x": 958,
+        "y": 795,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "taft-baker",
+      "name": "Taft & Baker",
+      "x": 790,
+      "y": 840,
+      "lines": ["C"],
+      "label": {
+        "x": 790,
+        "y": 882,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "peacock-farm",
+      "name": "Peacock Farm",
+      "x": 670,
+      "y": 840,
+      "lines": ["C"],
+      "terminal": true,
+      "label": {
+        "x": 670,
+        "y": 882,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "A1/A2": [
+      "skyview",
+      "turning-mill",
+      "diamond",
+      "bedford-revere",
+      "depot-square",
+      "waltham-worthen",
+      "waltham-marrett",
+      "waltham-concord",
+      "avalon"
+    ],
+    "B": [
+      "depot-square",
+      "mass-woburn",
+      "countryside",
+      "lowell-north",
+      "market-basket",
+      "wheeler-road",
+      "burlington-mall",
+      "lahey"
+    ],
+    "C": [
+      "depot-square",
+      "mass-woburn",
+      "community-center",
+      "emerson-gardens",
+      "lowell-fairlawn",
+      "lowell-lillian",
+      "arlington-heights",
+      "taft-baker",
+      "peacock-farm"
+    ]
+  },
+  "branchSequences": {
+    "B": [["lahey", "third-avenue", "wheeler-road"]]
+  },
+  "stationAliases": {
+    "id:218350": "skyview",
+    "id:218339": "turning-mill",
+    "id:218340": "turning-mill",
+    "id:218349": "diamond",
+    "id:218348": "diamond",
+    "id:218317": "diamond",
+    "id:220349": "diamond",
+    "id:218338": "bedford-revere",
+    "id:218318": "bedford-revere",
+    "id:218356": "depot-square",
+    "id:218371": "depot-square",
+    "id:218351": "waltham-worthen",
+    "id:220327": "waltham-worthen",
+    "id:220326": "waltham-marrett",
+    "id:218352": "waltham-marrett",
+    "id:218353": "waltham-concord",
+    "id:220325": "waltham-concord",
+    "id:218355": "avalon",
+    "id:218276": "mass-woburn",
+    "id:218254": "mass-woburn",
+    "id:221521": "countryside",
+    "id:218360": "countryside",
+    "id:218266": "lowell-north",
+    "id:220330": "lowell-north",
+    "id:218268": "market-basket",
+    "id:218269": "market-basket",
+    "id:221774": "market-basket",
+    "id:218270": "wheeler-road",
+    "id:221773": "wheeler-road",
+    "id:218271": "burlington-mall",
+    "id:218272": "lahey",
+    "id:221769": "third-avenue",
+    "id:221770": "third-avenue",
+    "id:218296": "community-center",
+    "id:221520": "community-center",
+    "id:218295": "community-center",
+    "id:220563": "community-center",
+    "id:220690": "emerson-gardens",
+    "id:218294": "emerson-gardens",
+    "id:221784": "emerson-gardens",
+    "id:218293": "lowell-fairlawn",
+    "id:218291": "lowell-fairlawn",
+    "id:218303": "lowell-lillian",
+    "id:221780": "lowell-lillian",
+    "id:222370": "arlington-heights",
+    "id:218279": "taft-baker",
+    "id:221777": "taft-baker",
+    "id:218367": "peacock-farm",
+    "id:218365": "peacock-farm"
+  },
+  "badges": [
+    {
+      "line": "A1/A2",
+      "num": "A1/A2",
+      "x": 435,
+      "y": 345,
+      "color": "#007DBD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "B",
+      "num": "B",
+      "x": 690,
+      "y": 522,
+      "color": "#C9500E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "C",
+      "num": "C",
+      "x": 720,
+      "y": 632,
+      "color": "#613FA6",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1160,
+      "minY": 0,
+      "maxY": 980
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -71.2484,
+    "refLonEast": -71.1851,
+    "refXWest": 320,
+    "refXEast": 930,
+    "refLatNorth": 42.4851,
+    "refLatSouth": 42.4074,
+    "refYNorth": 80,
+    "refYSouth": 860
+  },
+  "stationIndex": [
+    {
+      "id": "222370",
+      "schematicId": "arlington-heights",
+      "name": "Arlington Heights",
+      "lat": 42.424523264,
+      "lon": -71.185053911,
+      "lines": ["C"],
+      "platformIds": ["222370"],
+      "departureRouteIds": ["9042"]
+    },
+    {
+      "id": "218355",
+      "schematicId": "avalon",
+      "name": "Avalon at Lexington Hills",
+      "lat": 42.407445,
+      "lon": -71.212096,
+      "lines": ["A1/A2"],
+      "platformIds": ["218355"],
+      "departureRouteIds": ["9043"]
+    },
+    {
+      "id": "bedford-revere",
+      "schematicId": "bedford-revere",
+      "name": "Bedford & Revere",
+      "lat": 42.45657,
+      "lon": -71.23561,
+      "lines": ["A1/A2"],
+      "platformIds": ["218318", "218338"],
+      "departureRouteIds": ["9043"]
+    },
+    {
+      "id": "218271",
+      "schematicId": "burlington-mall",
+      "name": "Burlington Mall",
+      "lat": 42.482641,
+      "lon": -71.214844,
+      "lines": ["B"],
+      "platformIds": ["218271"],
+      "departureRouteIds": ["9041"]
+    },
+    {
+      "id": "community-center",
+      "schematicId": "community-center",
+      "name": "Community Center",
+      "lat": 42.436614,
+      "lon": -71.212864,
+      "lines": ["C"],
+      "platformIds": ["218295", "218296", "220563", "221520"],
+      "departureRouteIds": ["9042"]
+    },
+    {
+      "id": "countryside",
+      "schematicId": "countryside",
+      "name": "Countryside Village",
+      "lat": 42.447607,
+      "lon": -71.199961,
+      "lines": ["B"],
+      "platformIds": ["218360", "221521"],
+      "departureRouteIds": ["9041"]
+    },
+    {
+      "id": "depot-square",
+      "schematicId": "depot-square",
+      "name": "Depot Square",
+      "lat": 42.448414666,
+      "lon": -71.228024618,
+      "lines": ["A1/A2", "B", "C"],
+      "platformIds": ["218356", "218371"],
+      "departureRouteIds": ["9041", "9042", "9043"]
+    },
+    {
+      "id": "diamond",
+      "schematicId": "diamond",
+      "name": "Diamond Middle School",
+      "lat": 42.468587996,
+      "lon": -71.232723012,
+      "lines": ["A1/A2"],
+      "platformIds": ["218317", "218348", "218349", "220349"],
+      "departureRouteIds": ["9043"]
+    },
+    {
+      "id": "emerson-gardens",
+      "schematicId": "emerson-gardens",
+      "name": "Emerson Gardens",
+      "lat": 42.43982,
+      "lon": -71.20312,
+      "lines": ["C"],
+      "platformIds": ["218294", "220690", "221784"],
+      "departureRouteIds": ["9042"]
+    },
+    {
+      "id": "turning-mill",
+      "schematicId": "turning-mill",
+      "name": "Grove & Turning Mill",
+      "lat": 42.473544,
+      "lon": -71.238012,
+      "lines": ["A1/A2"],
+      "platformIds": ["218339", "218340"],
+      "departureRouteIds": ["9043"]
+    },
+    {
+      "id": "218272",
+      "schematicId": "lahey",
+      "name": "Lahey Hospital",
+      "lat": 42.485140269,
+      "lon": -71.204538113,
+      "lines": ["B"],
+      "platformIds": ["218272"],
+      "departureRouteIds": ["9041"]
+    },
+    {
+      "id": "lowell-fairlawn",
+      "schematicId": "lowell-fairlawn",
+      "name": "Lowell & Fairlawn",
+      "lat": 42.44373,
+      "lon": -71.18963,
+      "lines": ["C"],
+      "platformIds": ["218291", "218293"],
+      "departureRouteIds": ["9042"]
+    },
+    {
+      "id": "lowell-lillian",
+      "schematicId": "lowell-lillian",
+      "name": "Lowell & Lillian",
+      "lat": 42.435072,
+      "lon": -71.189353,
+      "lines": ["C"],
+      "platformIds": ["218303", "221780"],
+      "departureRouteIds": ["9042"]
+    },
+    {
+      "id": "lowell-north",
+      "schematicId": "lowell-north",
+      "name": "Lowell & North",
+      "lat": 42.465354,
+      "lon": -71.207896,
+      "lines": ["B"],
+      "platformIds": ["218266", "220330"],
+      "departureRouteIds": ["9041"]
+    },
+    {
+      "id": "market-basket",
+      "schematicId": "market-basket",
+      "name": "Market Basket",
+      "lat": 42.470725,
+      "lon": -71.209015,
+      "lines": ["B"],
+      "platformIds": ["218268", "218269", "221774"],
+      "departureRouteIds": ["9041"]
+    },
+    {
+      "id": "mass-woburn",
+      "schematicId": "mass-woburn",
+      "name": "Mass Ave & Woburn",
+      "lat": 42.44620292,
+      "lon": -71.222737085,
+      "lines": ["B", "C"],
+      "platformIds": ["218254", "218276"],
+      "departureRouteIds": ["9041", "9042"]
+    },
+    {
+      "id": "peacock-farm",
+      "schematicId": "peacock-farm",
+      "name": "Peacock Farm",
+      "lat": 42.421001149,
+      "lon": -71.20461054,
+      "lines": ["C"],
+      "platformIds": ["218365", "218367"],
+      "departureRouteIds": ["9042"]
+    },
+    {
+      "id": "218350",
+      "schematicId": "skyview",
+      "name": "Skyview Road",
+      "lat": 42.483341,
+      "lon": -71.248398,
+      "lines": ["A1/A2"],
+      "platformIds": ["218350"],
+      "departureRouteIds": ["9043"]
+    },
+    {
+      "id": "taft-baker",
+      "schematicId": "taft-baker",
+      "name": "Taft & Baker",
+      "lat": 42.42461,
+      "lon": -71.19867,
+      "lines": ["C"],
+      "platformIds": ["218279", "221777"],
+      "departureRouteIds": ["9042"]
+    },
+    {
+      "id": "third-avenue",
+      "schematicId": "third-avenue",
+      "name": "Third Avenue",
+      "lat": 42.488073,
+      "lon": -71.223178,
+      "lines": ["B"],
+      "platformIds": ["221769", "221770"],
+      "departureRouteIds": ["9041"]
+    },
+    {
+      "id": "waltham-concord",
+      "schematicId": "waltham-concord",
+      "name": "Waltham & Concord",
+      "lat": 42.41862,
+      "lon": -71.23171,
+      "lines": ["A1/A2"],
+      "platformIds": ["218353", "220325"],
+      "departureRouteIds": ["9043"]
+    },
+    {
+      "id": "waltham-marrett",
+      "schematicId": "waltham-marrett",
+      "name": "Waltham & Marrett",
+      "lat": 42.435712737,
+      "lon": -71.234467245,
+      "lines": ["A1/A2"],
+      "platformIds": ["218352", "220326"],
+      "departureRouteIds": ["9043"]
+    },
+    {
+      "id": "waltham-worthen",
+      "schematicId": "waltham-worthen",
+      "name": "Waltham & Worthen",
+      "lat": 42.441,
+      "lon": -71.23246,
+      "lines": ["A1/A2"],
+      "platformIds": ["218351", "220327"],
+      "departureRouteIds": ["9043"]
+    },
+    {
+      "id": "wheeler-road",
+      "schematicId": "wheeler-road",
+      "name": "Wheeler Road",
+      "lat": 42.475973871,
+      "lon": -71.21107367,
+      "lines": ["B"],
+      "platformIds": ["218270", "221773"],
+      "departureRouteIds": ["9041"]
+    }
+  ]
+}
