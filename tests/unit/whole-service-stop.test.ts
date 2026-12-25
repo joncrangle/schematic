@@ -181,7 +181,6 @@ it.each([
 
 describe("a stop of one mode", () => {
   const today = Date.parse("2026-12-23T17:00:00Z");
-  const routeLineMap = { RX: "R" };
   const interpret = (
     modes: readonly TransitMode[],
     description: string,
@@ -213,7 +212,7 @@ describe("a stop of one mode", () => {
           name,
           timezone: timeZone,
           modes: [...modes],
-          alertInterpretation: { lineIds: ["R", "5"], routeLineMap },
+          alertInterpretation: { lineIds: ["R", "5"] },
           routeInterpretation: { routeTypeRules: [{ routeType: "rail", routeIds: ["R"] }] },
         },
         knownRouteIds: seeded ? new Set(["R", "5", "12"]) : undefined,
@@ -368,7 +367,7 @@ describe("a stop of one mode", () => {
           },
           "fictional",
           undefined,
-          { alertInterpretation: { routeLineMap } },
+          { alertInterpretation: { routeLineMap: { RX: "R" } } },
         ).matches;
       expect([reaches("RX"), reaches("12")]).toEqual([true, false]);
     },
