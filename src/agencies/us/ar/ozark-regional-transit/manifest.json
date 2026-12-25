@@ -172,6 +172,18 @@
           "severity": "degraded"
         }
       }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Closed New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day and Christmas Day",
+        "url": "https://www.ozark.org/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Closed New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day and Christmas Day",
+        "url": "https://www.ozark.org/"
+      }
     ]
   }
 }

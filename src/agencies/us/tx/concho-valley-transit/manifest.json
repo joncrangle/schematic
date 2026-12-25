@@ -163,6 +163,18 @@
           "severity": "degraded"
         }
       }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Holiday Closures New Year's Day … Christmas",
+        "url": "https://cvtd.org/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Holiday Closures New Year's Day … Christmas",
+        "url": "https://cvtd.org/"
+      }
     ]
   }
 }
