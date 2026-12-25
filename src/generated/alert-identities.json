@@ -951,19 +951,15 @@
       "tripBuckets": 1
     },
     "connect-transit": {
-      "sourceHash": "49ec2babc84c97a7f595aa94607a060478edcf6f777c54f315310d9c6163e5bb",
-      "generation": "21a4b37d53e99792139032d0a114724ffeb250ae4c53e086d0000a07eb228c44",
+      "sourceHash": "7cc1f40e62abef3df18d1d2d5646d41e0758ebbec26f8c241f478e48c3b0bd5c",
+      "generation": "8ebcc2f6a3972d1360b6394a6f49b5b741ccd325ffe025ac041626c458954e9e",
       "trips": {
         "0": {
-          "hash": "268020713e4128adc5ad6ad13318bf5383a19d066bffcbe9e04dbcd64b933c60",
-          "bytes": 36468
-        },
-        "1": {
-          "hash": "74195ee6aba467a6cdcb8b7e9d675f808038aa5a11ea68649a86dc893a4bae14",
-          "bytes": 36034
+          "hash": "24d031d5c7e6b2193a0e78ed6075b2872efe6c4229d863d65c14493f9ad92de3",
+          "bytes": 42718
         }
       },
-      "tripBuckets": 2
+      "tripBuckets": 1
     },
     "coos-county-area-transit": {
       "sourceHash": "03d39e20c26ac663c9860e84a5cbcc977db4dfbdbd61e89a4198d2959f6685eb",
@@ -2166,12 +2162,12 @@
       "tripBuckets": 1
     },
     "kern-transit": {
-      "sourceHash": "36741805740bbde40de1994ff4de3597ed3b03bc248e531295c21702fec9e6cf",
-      "generation": "67bb98263701686ea74a99ae0a1df800f1e94377c93a1695732da992cf0d29c5",
+      "sourceHash": "ced5c2d47ad50ca4194d0e9649f848791aa23928e6d75d6118588d3abbc07e5e",
+      "generation": "356edbb113cbebe13d3a1edc8e9fe2b9e8751656d3393526cfc6207a790be4e2",
       "trips": {
         "0": {
-          "hash": "e235741061f06427fdfc54b8b8e452743f1c8db6804209b3d1015d51632f138e",
-          "bytes": 7445
+          "hash": "0296d6c2d2a9cc35520ea4cc85d61c074b98e605c4296070914fdd31e278df20",
+          "bytes": 5753
         }
       },
       "tripBuckets": 1
@@ -2641,16 +2637,16 @@
       "tripBuckets": 1
     },
     "metro-stl": {
-      "sourceHash": "bd5de2113948f9a436c21b0ba3de9d4a4495de27c5082aa04b043bac89a4c555",
-      "generation": "9f22a2606cdebda88566d8fac5a0e8dffc28cc43f0d6d5c5c2a9cfb0c957b7e4",
+      "sourceHash": "3fede6895b128edd2744ddd3d42d60077a05bc936c28826bb23773b272fe60e8",
+      "generation": "8b85b6949762b0e4d471cacd751adabdd70d4aae64f9668fcfccec17e59592a2",
       "trips": {
         "0": {
-          "hash": "acec603eac60793328b07dda69416f8ac6253f19a0861c01190b6dcfa5f1b82c",
-          "bytes": 50235
+          "hash": "db3f2c5778d6983c22c0be28f25ebf045739afad0e5d7f47bf112b6e96e753b1",
+          "bytes": 51555
         },
         "1": {
-          "hash": "ef8250e8bc7a11588abf0e99b9d33038bccb6611bb6cd3dbcc2ba4d9459b81a5",
-          "bytes": 50235
+          "hash": "f4c67ccbe208fe834097774a181cd8d3e9b2f1c8afefb41e2d57bb87a568416b",
+          "bytes": 51555
         }
       },
       "tripBuckets": 2
@@ -2806,12 +2802,12 @@
       "tripBuckets": 1
     },
     "montclair-shuttles": {
-      "sourceHash": "32b49b8f8907d7b1b39ac7a0ef6d75fd74793a0b10e2220828a6f3e648f41dfe",
-      "generation": "4dfaadd3299514ccbcb4849d08478fb0cdf8dc34a34501c77757dcd9d473fc49",
+      "sourceHash": "2d5a608a4d50a9b82f1c4c997a58ef4dd69be111a7bc9d7d14451300eb806b31",
+      "generation": "4968e0502765852fc08608a6aefe9568d32b4648c414d45c0225be0daffdad93",
       "trips": {
         "0": {
-          "hash": "00b63708c3a7a3d2fa310c685840d24ee12f1173429dca12531a3d57d648f5fd",
-          "bytes": 21812
+          "hash": "7a8b0d5acae613ec807fa60482049dcb49c2b442e0cdbc081df7777ac7d9e754",
+          "bytes": 21773
         }
       },
       "tripBuckets": 1
@@ -3170,16 +3166,16 @@
       }
     },
     "ny-waterway": {
-      "sourceHash": "158009ec7587894a6ac1525bd0f1a11efdb11fdbc07fba8bf9454cb8768aaf95",
-      "generation": "932c9ff8e303b982b5ea4ca00b6575f02873526a4f49973a7a1fcd1b38532636",
+      "sourceHash": "09ac0ded45978cc143c84788068c1698085c18911243fc5e329a0b619c62b340",
+      "generation": "3709217bf366ab8ed8e47b475aa7eb59fbdc9b3d83d95d3c9bd51fb9c389bb6d",
       "scope": {
         "hash": "db4f7f98ef93663e48a8368f82d3f07212e8c05edc7af36739162bd812b319b4",
         "bytes": 493
       },
       "trips": {
         "0": {
-          "hash": "484a69bd9ebba1f3a3025b56add0b8b100832da1e00a834dd06387d1f0d498ba",
-          "bytes": 30315
+          "hash": "b9ae8cc1b5cee6d48b81295d97767c60ffb2053a345756202a8e509561e3d736",
+          "bytes": 23609
         }
       },
       "tripBuckets": 1
@@ -4286,12 +4282,12 @@
       "tripBuckets": 1
     },
     "slo-transit": {
-      "sourceHash": "7dda20567629562cd0d6aa0816b2a6ba4205dd6a71c34591721bd7ccc1e7371c",
-      "generation": "15f5883e984df3ff096a8d173460eb5e5a2818872fab6dded2350e2fe02464a9",
+      "sourceHash": "4b78e9fb8daa62f8380153783e073bdd3fdf519c138ece0c9957e5f55c0452d8",
+      "generation": "b90e2ea2483d112d7e07f3b37eb554a975cd7456a12cd91fbc51620235efccb5",
       "trips": {
         "0": {
-          "hash": "a46f66b05fff5412f82db200d6cc7fb81e58b305f82c3302d7c4f6564cbd88cc",
-          "bytes": 7189
+          "hash": "e7375085af7299f45e30cc6a57a581051320f5894bb79d14380a36a517945cb9",
+          "bytes": 3835
         }
       },
       "tripBuckets": 1
@@ -4308,12 +4304,12 @@
       "tripBuckets": 1
     },
     "soltrans": {
-      "sourceHash": "07d936a6c0ed1f9bb16958a2a43f3c4c9bbfb91cd011aac3ae81e93a1d56c5fe",
-      "generation": "b193830570006a19ede6a234c5bf69cd5c17ed90d6ff0a9fad0709347ff7811d",
+      "sourceHash": "fc128528b2378306f712a740a8504275aec859dabb566861a41c4a0222aebf99",
+      "generation": "a30bd716eb0ffaab2f0324211e4a51c3441002cda4b36860cc2528b0a819ecde",
       "trips": {
         "0": {
-          "hash": "7c8be4d878cd07ac6daa841036dea6c98b0d66fb21cd8aaeafdf33a9807ea54d",
-          "bytes": 12191
+          "hash": "bf3bb4e64986e2ade40b810fe6a14e872600ccd1811e26354ceee679a1d6b3a3",
+          "bytes": 10184
         }
       },
       "tripBuckets": 1

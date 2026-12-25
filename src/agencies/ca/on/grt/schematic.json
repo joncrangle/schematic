@@ -1014,7 +1014,7 @@
       "lon": -80.488854,
       "lines": ["ion"],
       "platformIds": ["1376", "1385", "2579", "6011"],
-      "departureRouteIds": ["301", "3011", "35", "6", "7"]
+      "departureRouteIds": ["3", "301", "3011", "35", "6"]
     },
     {
       "id": "research-technology",

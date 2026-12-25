@@ -1631,7 +1631,6 @@
         "FMT_201",
         "FMT_208",
         "FMT_323",
-        "FMT_H430",
         "US0205",
         "US0215",
         "US0340s"
@@ -1727,8 +1726,7 @@
         "DL_1114",
         "DL_1115",
         "US0500",
-        "US0502",
-        "US0502D"
+        "US0502"
       ]
     },
     {
@@ -3502,7 +3500,7 @@
       "lon": -111.99089,
       "lines": ["LD"],
       "platformIds": ["50707e2e-100c-4b1e-bdee-946217f16d9f"],
-      "departureRouteIds": ["2040", "2047", "2054", "US1030s"]
+      "departureRouteIds": ["2040", "2042", "2047", "2054", "US1030s"]
     },
     {
       "id": "PRO6",
@@ -3802,7 +3800,6 @@
         "FMT_182",
         "FMT_188",
         "FMT_359",
-        "FMT_H430",
         "US0340s"
       ]
     },
@@ -4136,16 +4133,7 @@
       "lon": -122.678192,
       "lines": ["PE", "SS"],
       "platformIds": ["659980ed-ab55-4f1f-8826-59e451e7e515"],
-      "departureRouteIds": [
-        "2110",
-        "2120",
-        "2184",
-        "NWL_720",
-        "NWL_721",
-        "US0500",
-        "US0502",
-        "US0502D"
-      ]
+      "departureRouteIds": ["2110", "2120", "2184", "NWL_720", "NWL_721", "US0500", "US0502"]
     },
     {
       "id": "WLS6",
@@ -4287,7 +4275,6 @@
         "FMT_323",
         "FMT_359",
         "FMT_382",
-        "FMT_H430",
         "US0340s"
       ]
     },
@@ -6679,7 +6666,6 @@
         "US0604",
         "US1000",
         "US1100",
-        "US1100D",
         "US1100s",
         "US1142",
         "US1142s",
@@ -6810,7 +6796,6 @@
         "US0500",
         "US0501",
         "US0502",
-        "US0502D",
         "US0550"
       ]
     },
@@ -7063,7 +7048,7 @@
       "lon": -122.899992,
       "lines": ["PE", "SS"],
       "platformIds": ["b9012d89-0805-44de-9402-471a718fec5e"],
-      "departureRouteIds": ["2110", "2120", "US0500", "US0502", "US0502D"]
+      "departureRouteIds": ["2110", "2120", "US0500", "US0502"]
     },
     {
       "id": "WDG6",
@@ -8089,8 +8074,7 @@
         "FMT_188",
         "FMT_201",
         "FMT_208",
-        "FMT_323",
-        "FMT_H430"
+        "FMT_323"
       ]
     },
     {
@@ -8225,7 +8209,6 @@
         "FMT_323",
         "FMT_359",
         "FMT_382",
-        "FMT_H430",
         "US0200",
         "US0200D",
         "US0201",
@@ -9039,7 +9022,7 @@
       "lon": -123.263452,
       "lines": [],
       "platformIds": ["9092389a-0e5f-4471-baad-a894769019cd"],
-      "departureRouteIds": ["US0500", "US0502D"]
+      "departureRouteIds": ["US0500"]
     },
     {
       "id": "4GR",
@@ -9918,7 +9901,7 @@
       "lon": -111.92728459733189,
       "lines": [],
       "platformIds": ["10949a97-d95d-4f8a-b501-8effe98e178f"],
-      "departureRouteIds": ["2040", "2047"]
+      "departureRouteIds": ["2040", "2042", "2047"]
     },
     {
       "id": "DUX6",
@@ -12548,7 +12531,7 @@
       "lon": -110.954194,
       "lines": [],
       "platformIds": ["5d1cafdf-bd19-4b48-af5a-22ff61121e4b"],
-      "departureRouteIds": ["2040", "2047"]
+      "departureRouteIds": ["2040", "2042", "2047"]
     },
     {
       "id": "2LS",
@@ -13318,7 +13301,6 @@
         "US0799",
         "US1001",
         "US1100",
-        "US1100D",
         "US1100s",
         "US1110",
         "US1112",
@@ -15100,7 +15082,7 @@
       "lon": -110.968566,
       "lines": [],
       "platformIds": ["9b6b7af4-3ecb-11ea-8017-02437075395e"],
-      "departureRouteIds": ["2040", "2047"]
+      "departureRouteIds": ["2040", "2042", "2047"]
     },
     {
       "id": "5CG",
@@ -18627,6 +18609,15 @@
       "lines": [],
       "platformIds": ["ffb58ee9-c5ef-415e-a0f0-f17d5e0d60dc"],
       "departureRouteIds": ["SLE_4010", "SLE_4011", "SLE_4015", "SLE_4016", "SLE_4020", "SLE_4021"]
+    },
+    {
+      "id": "0TE",
+      "name": "Tucson (East)",
+      "lat": 32.222499,
+      "lon": -110.872578,
+      "lines": [],
+      "platformIds": ["9b6b7b95-3ecb-11ea-8017-02437075395e"],
+      "departureRouteIds": ["2042"]
     }
   ]
 }

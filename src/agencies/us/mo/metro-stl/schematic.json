@@ -1091,7 +1091,9 @@
         "20008B",
         "20008R",
         "20010B",
-        "20010R"
+        "20010R",
+        "20012B",
+        "20012R"
       ]
     },
     {
@@ -1102,7 +1104,7 @@
       "lon": -90.192705,
       "lines": ["Blue", "Red"],
       "platformIds": ["10620"],
-      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R"]
+      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R", "20012B", "20012R"]
     },
     {
       "id": "belleville",
@@ -1112,7 +1114,7 @@
       "lon": -89.974356,
       "lines": ["1", "Red"],
       "platformIds": ["10605", "11102"],
-      "departureRouteIds": ["19986", "19997", "19998", "19999", "20008R", "20010R"]
+      "departureRouteIds": ["19986", "19997", "19998", "19999", "20008R", "20010R", "20012R"]
     },
     {
       "id": "brentwood",
@@ -1122,7 +1124,7 @@
       "lon": -90.338108,
       "lines": ["Blue"],
       "platformIds": ["14756", "14779"],
-      "departureRouteIds": ["19944", "19956", "20008B", "20010B"]
+      "departureRouteIds": ["19944", "19956", "20008B", "20010B", "20012B"]
     },
     {
       "id": "central-west-end",
@@ -1144,7 +1146,9 @@
         "20008B",
         "20008R",
         "20010B",
-        "20010R"
+        "20010R",
+        "20012B",
+        "20012R"
       ]
     },
     {
@@ -1172,7 +1176,9 @@
         "20008B",
         "20008R",
         "20010B",
-        "20010R"
+        "20010R",
+        "20012B",
+        "20012R"
       ]
     },
     {
@@ -1183,7 +1189,7 @@
       "lon": -90.339744,
       "lines": ["Blue"],
       "platformIds": ["14403", "14425", "14758"],
-      "departureRouteIds": ["19958", "19967", "19978", "19983", "20008B", "20010B"]
+      "departureRouteIds": ["19958", "19967", "19978", "19983", "20008B", "20010B", "20012B"]
     },
     {
       "id": "college",
@@ -1193,7 +1199,7 @@
       "lon": -89.91984,
       "lines": ["Red"],
       "platformIds": ["10606", "11103"],
-      "departureRouteIds": ["19999", "20008R", "20010R"]
+      "departureRouteIds": ["19999", "20008R", "20010R", "20012R"]
     },
     {
       "id": "10619",
@@ -1203,7 +1209,7 @@
       "lon": -90.189403,
       "lines": ["Blue", "Red"],
       "platformIds": ["10619"],
-      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R"]
+      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R", "20012B", "20012R"]
     },
     {
       "id": "16149",
@@ -1213,7 +1219,7 @@
       "lon": -90.251197,
       "lines": ["Blue", "Red"],
       "platformIds": ["16149"],
-      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R"]
+      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R", "20012B", "20012R"]
     },
     {
       "id": "delmar-loop",
@@ -1223,7 +1229,7 @@
       "lon": -90.294591,
       "lines": ["Red"],
       "platformIds": ["10627", "2030", "2097"],
-      "departureRouteIds": ["19951", "19980", "19983", "20008R", "20010R"]
+      "departureRouteIds": ["19951", "19980", "19983", "20008R", "20010R", "20012R"]
     },
     {
       "id": "10617",
@@ -1233,7 +1239,7 @@
       "lon": -90.174753,
       "lines": ["Blue", "Red"],
       "platformIds": ["10617"],
-      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R"]
+      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R", "20012B", "20012R"]
     },
     {
       "id": "emerson-park",
@@ -1243,7 +1249,17 @@
       "lon": -90.137228,
       "lines": ["Blue", "Red"],
       "platformIds": ["10599", "12702"],
-      "departureRouteIds": ["19991", "19992", "19993", "20008B", "20008R", "20010B", "20010R"]
+      "departureRouteIds": [
+        "19991",
+        "19992",
+        "19993",
+        "20008B",
+        "20008R",
+        "20010B",
+        "20010R",
+        "20012B",
+        "20012R"
+      ]
     },
     {
       "id": "fairview-heights",
@@ -1261,7 +1277,9 @@
         "20006",
         "20008B",
         "20008R",
-        "20010R"
+        "20010R",
+        "20012B",
+        "20012R"
       ]
     },
     {
@@ -1272,7 +1290,7 @@
       "lon": -90.284648,
       "lines": ["90", "Blue", "Red"],
       "platformIds": ["10626", "1443", "1460"],
-      "departureRouteIds": ["19979", "20008B", "20008R", "20010B", "20010R"]
+      "departureRouteIds": ["19979", "20008B", "20008R", "20010B", "20010R", "20012B", "20012R"]
     },
     {
       "id": "14759",
@@ -1282,7 +1300,7 @@
       "lon": -90.32814,
       "lines": ["Blue"],
       "platformIds": ["14759"],
-      "departureRouteIds": ["20008B", "20010B"]
+      "departureRouteIds": ["20008B", "20010B", "20012B"]
     },
     {
       "id": "grand",
@@ -1292,7 +1310,7 @@
       "lon": -90.235463,
       "lines": ["70", "Blue", "Red"],
       "platformIds": ["10624", "4074", "4135"],
-      "departureRouteIds": ["19972", "20008B", "20008R", "20010B", "20010R"]
+      "departureRouteIds": ["19972", "20008B", "20008R", "20010B", "20010R", "20012B", "20012R"]
     },
     {
       "id": "768",
@@ -1312,7 +1330,16 @@
       "lon": -90.124409,
       "lines": ["Blue", "Red"],
       "platformIds": ["10600", "14280"],
-      "departureRouteIds": ["19991", "19993", "20008B", "20008R", "20010B", "20010R"]
+      "departureRouteIds": [
+        "19991",
+        "19993",
+        "20008B",
+        "20008R",
+        "20010B",
+        "20010R",
+        "20012B",
+        "20012R"
+      ]
     },
     {
       "id": "10618",
@@ -1322,7 +1349,7 @@
       "lon": -90.183643,
       "lines": ["Blue", "Red"],
       "platformIds": ["10618"],
-      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R"]
+      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R", "20012B", "20012R"]
     },
     {
       "id": "10634",
@@ -1332,7 +1359,7 @@
       "lon": -90.3646,
       "lines": ["Red"],
       "platformIds": ["10634"],
-      "departureRouteIds": ["20008R", "20010R"]
+      "departureRouteIds": ["20008R", "20010R", "20012R"]
     },
     {
       "id": "10633",
@@ -1342,7 +1369,7 @@
       "lon": -90.356027,
       "lines": ["Red"],
       "platformIds": ["10633"],
-      "departureRouteIds": ["20008R", "20010R"]
+      "departureRouteIds": ["20008R", "20010R", "20012R"]
     },
     {
       "id": "15824",
@@ -1362,7 +1389,7 @@
       "lon": -90.331134,
       "lines": ["Blue"],
       "platformIds": ["14755", "4969"],
-      "departureRouteIds": ["19966", "20008B", "20010B"]
+      "departureRouteIds": ["19966", "20008B", "20010B", "20012B"]
     },
     {
       "id": "memorial-hospital",
@@ -1372,7 +1399,7 @@
       "lon": -90.015361,
       "lines": ["Red"],
       "platformIds": ["10603", "11427"],
-      "departureRouteIds": ["19996", "20008R", "20010R"]
+      "departureRouteIds": ["19996", "20008R", "20010R", "20012R"]
     },
     {
       "id": "16488",
@@ -1382,7 +1409,7 @@
       "lon": -89.812139,
       "lines": ["Red"],
       "platformIds": ["16488"],
-      "departureRouteIds": ["20008R", "20010R"]
+      "departureRouteIds": ["20008R", "20010R", "20012R"]
     },
     {
       "id": "north-broadway",
@@ -1424,7 +1451,8 @@
         "19985",
         "20005",
         "20008R",
-        "20010R"
+        "20010R",
+        "20012R"
       ]
     },
     {
@@ -1445,7 +1473,7 @@
       "lon": -90.342339,
       "lines": ["Blue"],
       "platformIds": ["14757"],
-      "departureRouteIds": ["20008B", "20010B"]
+      "departureRouteIds": ["20008B", "20010B", "20012B"]
     },
     {
       "id": "riverview",
@@ -1475,7 +1503,16 @@
       "lon": -90.301433,
       "lines": ["Red"],
       "platformIds": ["10629", "7424"],
-      "departureRouteIds": ["19944", "19953", "19957", "19960", "19971", "20008R", "20010R"]
+      "departureRouteIds": [
+        "19944",
+        "19953",
+        "19957",
+        "19960",
+        "19971",
+        "20008R",
+        "20010R",
+        "20012R"
+      ]
     },
     {
       "id": "shiloh-scott",
@@ -1485,7 +1522,7 @@
       "lon": -89.879645,
       "lines": ["Red"],
       "platformIds": ["14272", "14274"],
-      "departureRouteIds": ["19994", "20008R", "20010R"]
+      "departureRouteIds": ["19994", "20008R", "20010R", "20012R"]
     },
     {
       "id": "shrewsbury",
@@ -1503,7 +1540,8 @@
         "19955",
         "19965",
         "20008B",
-        "20010B"
+        "20010B",
+        "20012B"
       ]
     },
     {
@@ -1514,7 +1552,7 @@
       "lon": -90.300813,
       "lines": ["Blue"],
       "platformIds": ["14761"],
-      "departureRouteIds": ["20008B", "20010B"]
+      "departureRouteIds": ["20008B", "20010B", "20012B"]
     },
     {
       "id": "13662",
@@ -1524,7 +1562,7 @@
       "lon": -90.194543,
       "lines": ["Blue", "Red"],
       "platformIds": ["13662"],
-      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R"]
+      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R", "20012B", "20012R"]
     },
     {
       "id": "14754",
@@ -1534,7 +1572,7 @@
       "lon": -90.330289,
       "lines": ["Blue"],
       "platformIds": ["14754"],
-      "departureRouteIds": ["20008B", "20010B"]
+      "departureRouteIds": ["20008B", "20010B", "20012B"]
     },
     {
       "id": "swansea",
@@ -1544,7 +1582,7 @@
       "lon": -89.987482,
       "lines": ["Red"],
       "platformIds": ["10604", "11626"],
-      "departureRouteIds": ["19998", "20008R", "20010R"]
+      "departureRouteIds": ["19998", "20008R", "20010R", "20012R"]
     },
     {
       "id": "10631",
@@ -1554,7 +1592,7 @@
       "lon": -90.306125,
       "lines": ["Red"],
       "platformIds": ["10631"],
-      "departureRouteIds": ["20008R", "20010R"]
+      "departureRouteIds": ["20008R", "20010R", "20012R"]
     },
     {
       "id": "umsl-south",
@@ -1564,7 +1602,7 @@
       "lon": -90.305145,
       "lines": ["Red"],
       "platformIds": ["10630", "9157"],
-      "departureRouteIds": ["19945", "20008R", "20010R"]
+      "departureRouteIds": ["19945", "20008R", "20010R", "20012R"]
     },
     {
       "id": "10623",
@@ -1574,7 +1612,7 @@
       "lon": -90.206555,
       "lines": ["Blue", "Red"],
       "platformIds": ["10623"],
-      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R"]
+      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R", "20012B", "20012R"]
     },
     {
       "id": "14760",
@@ -1584,7 +1622,7 @@
       "lon": -90.314946,
       "lines": ["Blue"],
       "platformIds": ["14760"],
-      "departureRouteIds": ["20008B", "20010B"]
+      "departureRouteIds": ["20008B", "20010B", "20012B"]
     },
     {
       "id": "washington-park",
@@ -1594,7 +1632,7 @@
       "lon": -90.095287,
       "lines": ["Blue", "Red"],
       "platformIds": ["10601", "14125"],
-      "departureRouteIds": ["19991", "19993", "20008B", "20008R", "20010R"]
+      "departureRouteIds": ["19991", "19993", "20008B", "20008R", "20010R", "20012B", "20012R"]
     },
     {
       "id": "wellston",
@@ -1604,7 +1642,7 @@
       "lon": -90.29841,
       "lines": ["Red"],
       "platformIds": ["10628", "2424", "2495"],
-      "departureRouteIds": ["19981", "20008R", "20010R"]
+      "departureRouteIds": ["19981", "20008R", "20010R", "20012R"]
     }
   ]
 }

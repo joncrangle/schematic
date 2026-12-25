@@ -9749,6 +9749,7 @@
           "2037": ["211dd3c5-6b7b-4fec-9d51-ca64cadecb59"],
           "2038": ["6359b5af-2192-4c30-a392-918630eb2a32"],
           "2040": ["10949a97-d95d-4f8a-b501-8effe98e178f"],
+          "2042": ["10949a97-d95d-4f8a-b501-8effe98e178f"],
           "2047": ["50707e2e-100c-4b1e-bdee-946217f16d9f"],
           "2054": ["24972fe9-f153-47e9-a63b-fbe8833c5e4e"],
           "2110": ["659980ed-ab55-4f1f-8826-59e451e7e515"],
@@ -10053,7 +10054,6 @@
           "FMT_323": ["0a997460-d871-4ec6-a0bc-dde77536b0c3"],
           "FMT_359": ["59711fa3-64b6-43c7-8266-ee86fbdf8517"],
           "FMT_382": ["51797793-103e-4740-99d8-70f8f6b2bd74"],
-          "FMT_H430": ["0a997460-d871-4ec6-a0bc-dde77536b0c3"],
           "GLW_1": ["4f96127e-fa99-4a07-b669-528d04845a9b"],
           "GLW_2": ["4f96127e-fa99-4a07-b669-528d04845a9b"],
           "GLW_3": ["4f96127e-fa99-4a07-b669-528d04845a9b"],
@@ -10419,7 +10419,6 @@
             "95907a34-10c9-410d-9195-5234cd0232b4"
           ],
           "US0502": ["0d74e7b5-0a07-4274-a95b-3d4838e59ddc"],
-          "US0502D": ["0d74e7b5-0a07-4274-a95b-3d4838e59ddc"],
           "US0550": [
             "9265d168-44de-4ce1-a8bf-04b39acd77df",
             "1e6e4e25-e311-47fd-92cf-c4829424d136"
@@ -10485,7 +10484,7 @@
             "d66ff6ec-3e78-4d55-be80-05c303d33105",
             "10f66ac1-7146-4a73-96d1-85f2fcf57a91"
           ],
-          "US0900D": ["10f66ac1-7146-4a73-96d1-85f2fcf57a91"],
+          "US0900D": ["73ea7cfa-31a9-400c-80f0-a0bf859823b9"],
           "US0901": ["522211a4-f03a-47cf-b6e5-2808ceb25828"],
           "US1000": [
             "f2e73050-5a4f-4d71-a81d-9f8aab514b66",
@@ -10501,10 +10500,6 @@
           "US1100": [
             "ab615f55-9409-4216-a06f-5cf7769812c5",
             "70fe4a43-595a-4723-8b23-1ed1247b62b1"
-          ],
-          "US1100D": [
-            "70fe4a43-595a-4723-8b23-1ed1247b62b1",
-            "ab615f55-9409-4216-a06f-5cf7769812c5"
           ],
           "US1100s": ["35e65a6b-6911-4978-b6d0-a02ccb221a95"],
           "US1110": [
@@ -10610,6 +10605,9 @@
             "Tucson (6th Street Garage - University of Arizona, Tucson)": 1,
             "Phoenix Sky Harbor Airport/44th Street Station": 0,
             "Las Vegas Strip (Las Vegas Blvd)": 0
+          },
+          "2042": {
+            "Phoenix Sky Harbor Airport/44th Street Station": 0
           },
           "2047": {
             "Flagstaff Train Station": 0,
@@ -11549,9 +11547,6 @@
           "FMT_382": {
             "Marshalls Creek": 0
           },
-          "FMT_H430": {
-            "Wilkes-Barre (Martz Trailways)": 0
-          },
           "GLW_1": {
             "Spokane International Airport": 0
           },
@@ -12065,6 +12060,7 @@
             "Baltimore Downtown Bus Station": 0
           },
           "SHOR402": {
+            "Mardela Springs (Goose Creek)": 0,
             "Princess Anne (UMES)": 0
           },
           "SHOR403": {
@@ -12624,9 +12620,6 @@
             "Seattle Bus Station": 0,
             "Portland Curbside Bus Stop": 1
           },
-          "US0502D": {
-            "Seattle Bus Station": 0
-          },
           "US0550": {
             "Seattle Bus Station": 0,
             "Denver Union Station Bus Concourse": 1
@@ -12812,7 +12805,8 @@
             "Las Vegas Bus Terminal": 1
           },
           "US0900D": {
-            "Los Angeles Union Station": 0
+            "Los Angeles Union Station": 0,
+            "Las Vegas Bus Terminal": 1
           },
           "US0901": {
             "San Ysidro Bus Terminal": 0,
@@ -12841,10 +12835,6 @@
             "Phoenix Bus Station": 1
           },
           "US1100": {
-            "Dallas Bus Station": 0,
-            "Houston Bus Station (Greyhound)": 1
-          },
-          "US1100D": {
             "Dallas Bus Station": 0,
             "Houston Bus Station (Greyhound)": 1
           },
