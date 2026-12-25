@@ -205,6 +205,27 @@ it("keeps a distant same-name stop separate from the drawn station", () => {
   expect(stations.find(({ id }) => id === "far")?.schematicId).toBeUndefined();
 });
 
+it("reads a place two agencies punctuate differently as one", () => {
+  const stations = (names: readonly string[]) =>
+    stationsFromSeededTables(
+      "fixture-bus",
+      [
+        { table: "routes", rows: [{ id: "bus", route_type: 3 }] },
+        {
+          table: "stops",
+          rows: [
+            { id: "a", name: "Oak / Pine Station", lat: 44, lon: -76, routes_json: '["bus"]' },
+          ],
+        },
+      ],
+      [],
+      names.map((name, index) => ({ id: `station-${index}`, name })),
+    );
+  expect(stations(["Oak / Pine", "Oak/Pine"])[0]?.name).toBe("Oak / Pine");
+  expect(stations(["Oak / Pine", "Oak/Pine Station"])[0]?.name).toBe("Oak/Pine Station");
+  expect(() => stations(["Oak / Pine", "Oak Pine Bus"])).toThrow("Ambiguous station name");
+});
+
 it("discovers a connection between feed-only light rail stations", () => {
   const tables = [
     { table: "routes", rows: [{ id: "lrt", route_type: 0 }] },
