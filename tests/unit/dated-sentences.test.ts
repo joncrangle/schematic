@@ -956,6 +956,70 @@ describe("pushes for a split notice", () => {
   });
 });
 
+describe("a suspension on a stated day, under a manifest rule for the word", () => {
+  const ratings = (description: string) =>
+    ["2026-11-20", "2026-11-26", "2026-11-27", "2027-02-20"].map((day) => {
+      const now = at(`${day}T18:00:00Z`);
+      return interpretSnapshot(
+        {
+          header: { version: "2.0", timestamp: now },
+          tripUpdates: [],
+          vehiclePositions: [],
+          alerts: [
+            {
+              ...notice,
+              title: "Holiday service",
+              description,
+              effect: "UNKNOWN_EFFECT",
+              startsAt: 0,
+              endsAt: undefined,
+              updatedAt: now,
+            },
+          ],
+        },
+        {
+          agencyId: "fictional",
+          now,
+          manifest: {
+            name: "Fictional Transit",
+            modes: ["bus"],
+            alertInterpretation: {
+              ...dated,
+              rules: [
+                {
+                  match: { textPatterns: ["\\bsuspend"] },
+                  result: { kind: "suspension", severity: "severe" },
+                },
+              ],
+            },
+          },
+        },
+      ).alerts.map(({ lifecycle, severity }) => `${lifecycle} ${severity}`);
+    });
+
+  it.each([
+    "Fictional Transit will suspend bus service on Thursday, November 26, 2026.",
+    "Service will be suspended on Thursday, November 26, 2026.",
+  ])("is severe on that day alone, however long the page keeps it: %s", (description) => {
+    expect(ratings(description)).toEqual([
+      ["active normal", "upcoming normal"],
+      ["active normal", "active severe"],
+      ["active normal", "expired severe"],
+      ["active normal", "expired severe"],
+    ]);
+  });
+
+  it.each([
+    "Fictional Transit will suspend bus service on Route 5 on November 26, 2026.",
+    "Fictional Transit will suspend bus service from November 26, 2026.",
+    "Fictional Transit will suspend bus service on November 26, 2026 until further notice.",
+    "Fictional Transit may suspend bus service on November 26, 2026.",
+    "Fictional Transit will suspend bus service on November 26, 2026. Route 5 is suspended.",
+  ])("keeps the rule's rating for %s", (description) => {
+    expect(ratings(description)).toEqual(Array(4).fill(["active severe"]));
+  });
+});
+
 describe("routes that a title stops for a range of days", () => {
   const periodOf = (description?: string) => {
     const [alert] = snapshotAt(
