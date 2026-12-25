@@ -238,7 +238,12 @@ const readsStationBoards = (provider: AgencyProvider) =>
 /** Archives built here from vendor documents, whose bytes can change without their network. */
 const buildsArchive = (provider: AgencyProvider) =>
   (provider.staticTopology.feeds ?? []).some(
-    (feed) => feed.stationTimetables || feed.zenbus || feed.passio || feed.samsaraStations,
+    (feed) =>
+      feed.stationTimetables ||
+      feed.zenbus ||
+      feed.passio ||
+      feed.tripspark ||
+      feed.samsaraStations,
   );
 
 /** The nightly run starts at 04:00 UTC, so a feed dated later may have missed it. */

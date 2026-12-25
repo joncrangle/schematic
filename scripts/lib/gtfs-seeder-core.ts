@@ -82,6 +82,7 @@ export interface GtfsFeedSource {
   readonly requestProfile?: StaticGtfsFeed["requestProfile"];
   readonly zenbus?: StaticGtfsFeed["zenbus"];
   readonly passio?: StaticGtfsFeed["passio"];
+  readonly tripspark?: StaticGtfsFeed["tripspark"];
   readonly samsaraStations?: StaticGtfsFeed["samsaraStations"];
   readonly stationTimetables?: StaticGtfsFeed["stationTimetables"];
   readonly auth?: StaticGtfsFeed["auth"];
@@ -141,6 +142,7 @@ export function deriveAgencySeedConfig(provider: AgencyProvider): AgencySeedConf
     ...(feed.requestProfile ? { requestProfile: feed.requestProfile } : {}),
     ...(feed.zenbus ? { zenbus: feed.zenbus } : {}),
     ...(feed.passio ? { passio: feed.passio } : {}),
+    ...(feed.tripspark ? { tripspark: feed.tripspark } : {}),
     ...(feed.samsaraStations ? { samsaraStations: feed.samsaraStations } : {}),
     ...(feed.stationTimetables ? { stationTimetables: feed.stationTimetables } : {}),
     ...(feed.auth ? { auth: feed.auth } : {}),
@@ -388,6 +390,17 @@ export async function fetchFeedArchive(
   if (feed.passio) {
     const { buildPassioArchive } = await import("../../src/infrastructure/gtfs/passioArchive");
     const bytes = await buildPassioArchive({ feed: { ...feed, passio: feed.passio }, fetch });
+    const buffer = Buffer.from(bytes);
+    assertGtfsArchiveSize(buffer.length);
+    writeFileSync(localCachePath, buffer);
+    return buffer;
+  }
+  if (feed.tripspark) {
+    const { buildTripSparkArchive } = await import("../../src/infrastructure/gtfs/tripsparkArchive");
+    const bytes = await buildTripSparkArchive({
+      feed: { ...feed, tripspark: feed.tripspark },
+      fetch,
+    });
     const buffer = Buffer.from(bytes);
     assertGtfsArchiveSize(buffer.length);
     writeFileSync(localCachePath, buffer);
