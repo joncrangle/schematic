@@ -343,11 +343,16 @@ export type RealtimeFeedKind = Schema.Schema.Type<typeof RealtimeFeedKindSchema>
 export const RealtimeVehicleFieldSchema = Schema.Union([
   Schema.Literal("speed"),
   Schema.Literal("occupancy_status"),
+  /** For a feed that doesn't count from the first stop of the vehicle's own route. */
+  Schema.Literal("current_stop_sequence"),
 ]);
 export type RealtimeVehicleField = Schema.Schema.Type<typeof RealtimeVehicleFieldSchema>;
 
-/** How a vehicle feed's duplicate fixes of one trip are reduced to one. */
-export const DuplicateVehicleFixesSchema = Schema.Literal("collapse-by-trip");
+/**
+ * How a feed's duplicate vehicle fixes are reduced. `collapse-by-trip` keeps one fix per trip.
+ * `current-leg` drops a through vehicle's listing on a line it is not running now.
+ */
+export const DuplicateVehicleFixesSchema = Schema.Literals(["collapse-by-trip", "current-leg"]);
 export type DuplicateVehicleFixes = Schema.Schema.Type<typeof DuplicateVehicleFixesSchema>;
 
 /**
@@ -1306,7 +1311,7 @@ const gtfsRtFeedFields = {
    * both feeds.
    */
   duplicateTripIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
-  /** Collapse duplicate upstream vehicle fixes that report the same trip. Opt-in. */
+  /** Reduce one vehicle's duplicate fixes. Opt-in. */
   duplicateVehicleFixes: Schema.optional(DuplicateVehicleFixesSchema),
   /**
    * GTFS-RT alerts feed whose active `NO_SERVICE` alerts name cancelled trips in

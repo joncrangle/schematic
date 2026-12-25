@@ -398,6 +398,7 @@ describe("gtfsRealtimeDecoder (Core, D1)", () => {
     const vehiclePosition = concatBuffers(
       encodeMessage(1, tripDesc),
       encodeMessage(2, position),
+      encodeVarintField(3, 14),
       encodeVarintField(9, 0),
     );
     const feed = concatBuffers(
@@ -410,12 +411,16 @@ describe("gtfsRealtimeDecoder (Core, D1)", () => {
 
     const decoded = await Effect.runPromise(
       decodeGtfsRealtimeFeed(feed, {
-        unreliableVehicleFields: ["speed", "occupancy_status"],
+        unreliableVehicleFields: ["speed", "occupancy_status", "current_stop_sequence"],
       }),
     );
 
     expect(decoded.vehiclePositions[0]).toEqual(
-      expect.objectContaining({ speed: undefined, occupancyStatus: undefined }),
+      expect.objectContaining({
+        speed: undefined,
+        occupancyStatus: undefined,
+        currentStopSequence: undefined,
+      }),
     );
   });
 
@@ -733,6 +738,47 @@ describe("gtfsRealtimeDecoder duplicate vehicle fixes (collapse-by-trip)", () =>
     );
 
     expect(vehicleIds(decoded)).toEqual(["7102931", "7100200"]);
+  });
+});
+
+describe("gtfsRealtimeDecoder through vehicles listed once per line (current-leg)", () => {
+  // Lines W and E meet at the hub. One degree of longitude is about 85 km here.
+  const station = (lon: number, lines: string[]) => ({ name: `${lon}`, lat: 40, lon, lines });
+  const stopLocations = new Map([
+    ["west", station(-75.3, ["W"])],
+    ["hub", station(-75.2, ["W", "E"])],
+    ["east", station(-75.1, ["E"])],
+  ]);
+  const listing = (routeId: string, longitude: number, currentStopSequence = 0, vehicleId = "t1") =>
+    encodeSurfaceVehiclePositionEntity({
+      entityId: vehicleId,
+      vehicleId,
+      tripId: `${routeId}-${vehicleId}`,
+      routeId,
+      latitude: 40,
+      longitude,
+      currentStopSequence,
+      timestampSec: 1_900_000_000,
+    });
+  const linesShowing = (entities: Uint8Array[]) =>
+    ["W", "E"].filter(
+      (line) =>
+        decodeGtfsRealtimeSync(encodeFeed(1_900_000_000, entities), {
+          duplicateVehicleFixes: "current-leg",
+          stopLocations,
+          routeIds: new Set([line]),
+        }).vehiclePositions.length > 0,
+    );
+
+  it.each([
+    ["on the leg whose next stop is named", [listing("W", -75.2), listing("E", -75.2, 9)], ["E"]],
+    ["on the nearer line when neither is", [listing("W", -75.27), listing("E", -75.27)], ["W"]],
+    ["on both where the lines share track", [listing("W", -75.2), listing("E", -75.2)], ["W", "E"]],
+    ["on both when it is far from either", [listing("W", -76), listing("E", -76)], ["W", "E"]],
+    ["on its only line, wherever it is", [listing("W", -75.1)], ["W"]],
+    ["beside another vehicle", [listing("W", -75.1), listing("E", -75.1, 9, "t2")], ["W", "E"]],
+  ])("shows a vehicle %s", (_label, entities, expected) => {
+    expect(linesShowing(entities)).toEqual(expected);
   });
 });
 
