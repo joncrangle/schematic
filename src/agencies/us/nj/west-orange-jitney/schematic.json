@@ -1,0 +1,538 @@
+{
+  "viewBoxWidth": 1322,
+  "viewBoxHeight": 736,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 510,
+          "y": 640
+        },
+        {
+          "x": 510,
+          "y": 400
+        },
+        {
+          "x": 510,
+          "y": 280
+        },
+        {
+          "x": 590,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 510,
+          "y": 640
+        },
+        {
+          "x": 470,
+          "y": 600
+        },
+        {
+          "x": 470,
+          "y": 240
+        },
+        {
+          "x": 430,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 510,
+          "y": 640
+        },
+        {
+          "x": 390,
+          "y": 520
+        },
+        {
+          "x": 390,
+          "y": 400
+        },
+        {
+          "x": 310,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 910,
+          "y": 520
+        },
+        {
+          "x": 910,
+          "y": 480
+        },
+        {
+          "x": 750,
+          "y": 320
+        },
+        {
+          "x": 750,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#9467BD",
+      "points": [
+        {
+          "x": 510,
+          "y": 640
+        },
+        {
+          "x": 190,
+          "y": 640
+        },
+        {
+          "x": 190,
+          "y": 320
+        },
+        {
+          "x": 190,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6",
+      "color": "#E377C2",
+      "points": [
+        {
+          "x": 910,
+          "y": 520
+        },
+        {
+          "x": 910,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Route 7",
+      "color": "#7A1310",
+      "points": [
+        {
+          "x": 910,
+          "y": 520
+        },
+        {
+          "x": 1030,
+          "y": 400
+        },
+        {
+          "x": 1030,
+          "y": 280
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "south-orange-station",
+      "name": "South Orange Station",
+      "x": 510,
+      "y": 640,
+      "lines": ["1", "2", "3", "5"],
+      "label": {
+        "x": 548,
+        "y": 645,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "orange-station",
+      "name": "Orange Station",
+      "x": 910,
+      "y": 520,
+      "lines": ["4", "6", "7"],
+      "label": {
+        "x": 944,
+        "y": 525,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "forest-hill-dartmouth",
+      "name": "Forest Hill & Dartmouth",
+      "x": 510,
+      "y": 400,
+      "lines": ["1"],
+      "label": {
+        "x": 536,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "whittingham",
+      "name": "Whittingham Place",
+      "x": 590,
+      "y": 200,
+      "lines": ["1"],
+      "label": {
+        "x": 590,
+        "y": 170,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "glenn-rollinson",
+      "name": "Glenn Rd & Rollinson",
+      "x": 430,
+      "y": 200,
+      "lines": ["2"],
+      "label": {
+        "x": 404,
+        "y": 205,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ridgeway-northfield",
+      "name": "Ridgeway & Northfield",
+      "x": 310,
+      "y": 320,
+      "lines": ["3"],
+      "label": {
+        "x": 310,
+        "y": 290,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gregory-mt-pleasant",
+      "name": "Gregory & Mt. Pleasant",
+      "x": 750,
+      "y": 320,
+      "lines": ["4"],
+      "label": {
+        "x": 724,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "buckingham",
+      "name": "Buckingham & Brook",
+      "x": 750,
+      "y": 120,
+      "lines": ["4"],
+      "label": {
+        "x": 724,
+        "y": 125,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vizcaya",
+      "name": "Vizcaya Blvd",
+      "x": 190,
+      "y": 320,
+      "lines": ["5"],
+      "label": {
+        "x": 164,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kelly-mt-pleasant",
+      "name": "Kelly Dr & Mt. Pleasant",
+      "x": 190,
+      "y": 160,
+      "lines": ["5"],
+      "label": {
+        "x": 216,
+        "y": 165,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "west-orange-high",
+      "name": "West Orange High School",
+      "x": 910,
+      "y": 120,
+      "lines": ["6"],
+      "label": {
+        "x": 936,
+        "y": 125,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "eagle-rock-smith-manor",
+      "name": "Eagle Rock & Smith Manor",
+      "x": 1030,
+      "y": 280,
+      "lines": ["7"],
+      "label": {
+        "x": 1056,
+        "y": 285,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["south-orange-station", "forest-hill-dartmouth", "whittingham"],
+    "2": ["south-orange-station", "glenn-rollinson"],
+    "3": ["south-orange-station", "ridgeway-northfield"],
+    "4": ["orange-station", "gregory-mt-pleasant", "buckingham"],
+    "5": ["south-orange-station", "vizcaya", "kelly-mt-pleasant"],
+    "6": ["orange-station", "west-orange-high"],
+    "7": ["orange-station", "eagle-rock-smith-manor"]
+  },
+  "stationAliases": {
+    "id:126204": "south-orange-station",
+    "id:126274": "orange-station",
+    "id:126309": "forest-hill-dartmouth",
+    "id:126199": "forest-hill-dartmouth",
+    "id:126189": "whittingham",
+    "id:126336": "glenn-rollinson",
+    "id:126354": "ridgeway-northfield",
+    "id:126251": "ridgeway-northfield",
+    "id:126365": "gregory-mt-pleasant",
+    "id:126374": "buckingham",
+    "id:126257": "buckingham",
+    "id:126377": "vizcaya",
+    "id:126384": "kelly-mt-pleasant",
+    "id:126280": "kelly-mt-pleasant",
+    "id:126385": "west-orange-high",
+    "id:126298": "eagle-rock-smith-manor",
+    "id:126391": "eagle-rock-smith-manor"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 542,
+      "y": 520,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 438,
+      "y": 420,
+      "color": "#FF7F0E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 427,
+      "y": 603,
+      "color": "#2CA02C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 853,
+      "y": 377,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 350,
+      "y": 608,
+      "color": "#9467BD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 942,
+      "y": 320,
+      "color": "#E377C2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 993,
+      "y": 483,
+      "color": "#7A1310",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 35,
+      "maxX": 1282,
+      "minY": 76,
+      "maxY": 696
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -74.29564,
+    "refLonEast": -74.23294,
+    "refXWest": 166,
+    "refXEast": 890,
+    "refLatNorth": 40.80713,
+    "refLatSouth": 40.74642,
+    "refYNorth": 98,
+    "refYSouth": 546
+  },
+  "stationIndex": [
+    {
+      "id": "buckingham",
+      "schematicId": "buckingham",
+      "name": "Buckingham & Brook",
+      "lat": 40.79639,
+      "lon": -74.26638,
+      "lines": ["4"],
+      "platformIds": ["126257", "126374"],
+      "departureRouteIds": ["4178"]
+    },
+    {
+      "id": "eagle-rock-smith-manor",
+      "schematicId": "eagle-rock-smith-manor",
+      "name": "Eagle Rock & Smith Manor",
+      "lat": 40.800695457,
+      "lon": -74.240707997,
+      "lines": ["7"],
+      "platformIds": ["126298", "126391"],
+      "departureRouteIds": ["8081"]
+    },
+    {
+      "id": "forest-hill-dartmouth",
+      "schematicId": "forest-hill-dartmouth",
+      "name": "Forest Hill & Dartmouth",
+      "lat": 40.769343,
+      "lon": -74.257511,
+      "lines": ["1"],
+      "platformIds": ["126199", "126309"],
+      "departureRouteIds": ["4103"]
+    },
+    {
+      "id": "126336",
+      "schematicId": "glenn-rollinson",
+      "name": "Glenn Rd & Rollinson",
+      "lat": 40.772615772,
+      "lon": -74.247302396,
+      "lines": ["2"],
+      "platformIds": ["126336"],
+      "departureRouteIds": ["4176"]
+    },
+    {
+      "id": "126365",
+      "schematicId": "gregory-mt-pleasant",
+      "name": "Gregory & Mt. Pleasant",
+      "lat": 40.78328,
+      "lon": -74.25025,
+      "lines": ["4"],
+      "platformIds": ["126365"],
+      "departureRouteIds": ["4178"]
+    },
+    {
+      "id": "kelly-mt-pleasant",
+      "schematicId": "kelly-mt-pleasant",
+      "name": "Kelly Dr & Mt. Pleasant",
+      "lat": 40.7931,
+      "lon": -74.28363,
+      "lines": ["5"],
+      "platformIds": ["126280", "126384"],
+      "departureRouteIds": ["4179"]
+    },
+    {
+      "id": "orange-station",
+      "schematicId": "orange-station",
+      "name": "Orange Station",
+      "lat": 40.771646164,
+      "lon": -74.232936149,
+      "lines": ["4", "6", "7"],
+      "platformIds": ["126274", "155273"],
+      "departureRouteIds": ["4178", "4180", "8081"]
+    },
+    {
+      "id": "ridgeway-northfield",
+      "schematicId": "ridgeway-northfield",
+      "name": "Ridgeway & Northfield",
+      "lat": 40.773005348,
+      "lon": -74.2667949,
+      "lines": ["3"],
+      "platformIds": ["126251", "126354"],
+      "departureRouteIds": ["4177"]
+    },
+    {
+      "id": "south-orange-station",
+      "schematicId": "south-orange-station",
+      "name": "South Orange Station",
+      "lat": 40.74642,
+      "lon": -74.25998,
+      "lines": ["1", "2", "3", "5"],
+      "platformIds": ["126204", "126241"],
+      "departureRouteIds": ["4103", "4176", "4177", "4179"]
+    },
+    {
+      "id": "126377",
+      "schematicId": "vizcaya",
+      "name": "Vizcaya Blvd",
+      "lat": 40.76836,
+      "lon": -74.29564,
+      "lines": ["5"],
+      "platformIds": ["126377"],
+      "departureRouteIds": ["4179"]
+    },
+    {
+      "id": "126385",
+      "schematicId": "west-orange-high",
+      "name": "West Orange High School",
+      "lat": 40.80713,
+      "lon": -74.26165,
+      "lines": ["6"],
+      "platformIds": ["126385"],
+      "departureRouteIds": ["4180"]
+    },
+    {
+      "id": "126189",
+      "schematicId": "whittingham",
+      "name": "Whittingham Place",
+      "lat": 40.775313,
+      "lon": -74.244599,
+      "lines": ["1"],
+      "platformIds": ["126189"],
+      "departureRouteIds": ["4103"]
+    }
+  ]
+}
