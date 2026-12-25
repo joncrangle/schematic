@@ -347,7 +347,9 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
             createGenericGtfsRealtimeSource({
               agencyId: manifest.id,
               stopLocations: realtimeFeeds.some(
-                (feed) => "completeTripUpdates" in feed && feed.completeTripUpdates,
+                (feed) =>
+                  ("completeTripUpdates" in feed && feed.completeTripUpdates) ||
+                  ("duplicateVehicleFixes" in feed && feed.duplicateVehicleFixes === "current-leg"),
               )
                 ? new Map(
                     (schematic?.stationIndex ?? []).flatMap((station) =>
