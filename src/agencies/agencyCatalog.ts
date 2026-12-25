@@ -859,6 +859,8 @@ import sartaManifestRaw from "./us/oh/sarta/manifest.json";
 import sartaSchematicRaw from "./us/oh/sarta/schematic.json";
 import tartaManifestRaw from "./us/oh/tarta/manifest.json";
 import tartaSchematicRaw from "./us/oh/tarta/schematic.json";
+import daytonRtaManifestRaw from "./us/oh/dayton-rta/manifest.json";
+import daytonRtaSchematicRaw from "./us/oh/dayton-rta/schematic.json";
 import greaterPortlandMetroManifestRaw from "./us/me/greater-portland-metro/manifest.json";
 import greaterPortlandMetroSchematicRaw from "./us/me/greater-portland-metro/schematic.json";
 import partaManifestRaw from "./us/oh/parta/manifest.json";
@@ -1519,6 +1521,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(maderaCountyConnectionManifestRaw, maderaCountyConnectionSchematicRaw),
   lazyDefinition(sartaManifestRaw, sartaSchematicRaw),
   lazyDefinition(tartaManifestRaw, tartaSchematicRaw),
+  lazyDefinition(daytonRtaManifestRaw, daytonRtaSchematicRaw),
   lazyDefinition(greaterPortlandMetroManifestRaw, greaterPortlandMetroSchematicRaw),
   lazyDefinition(laketranManifestRaw, laketranSchematicRaw),
   lazyDefinition(partaManifestRaw, partaSchematicRaw),

@@ -1267,6 +1267,14 @@
       },
       "tripBuckets": 1
     },
+    "dayton-rta": {
+      "sourceHash": "7a3797605d4f77e9173a026471990d9c036b34eb01de6dd63d22a60737b8b33a",
+      "generation": "54a4ba903473cbaf6df60d64961688e55d4cd20691b422abeb386f5e526ef891",
+      "scope": {
+        "hash": "49d55a59a53cb699ef82d7419d56928d33e6d3bd6847dea2932a985511ebbeb1",
+        "bytes": 40945
+      }
+    },
     "dekalb-public-transit": {
       "sourceHash": "0b4ce25eba5453d83e47369d9eb1a0b324b9a6d80ff9519b2ab7b07ebf71a579",
       "generation": "51183af999e252425a16e1b204c22bbfecc6fd47a85b467adecc4aaa07ef6091",
