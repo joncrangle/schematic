@@ -10,6 +10,7 @@ import {
   localDate,
   MONTH,
   NEAR,
+  PAGE_AGE,
   partId,
   plain,
   type Publication,
@@ -1742,9 +1743,6 @@ export function datedNotices(
   );
   return [asRead({ ...alert, ...(sourceCopies ? { sourceCopies } : {}) }), ...added];
 }
-
-/** How long a page may still show a passed holiday's notice. */
-const PAGE_AGE = 30 * DAY;
 
 /** A cheap look for wording that may close a day, so other notices are never read for one. */
 const mayCloseDay = ({ title, description = "" }: GenericAlert): boolean => {

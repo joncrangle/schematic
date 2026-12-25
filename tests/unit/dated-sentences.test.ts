@@ -268,6 +268,42 @@ describe("a board whose title is the notice's own text", () => {
   });
 });
 
+describe("a notice left up after its day by a feed that states no start", () => {
+  const states = (description: string, days: readonly string[]) =>
+    days.map((day) => {
+      const now = at(`${day}T17:00:00Z`);
+      const { alerts } = snapshotAt(now, [
+        {
+          ...notice,
+          title: "Holiday Schedule",
+          description,
+          startsAt: now,
+          endsAt: undefined,
+          updatedAt: now,
+        },
+      ]);
+      return alerts
+        .filter(({ lifecycle }) => lifecycle === "active")
+        .map(({ severity }) => severity);
+    });
+
+  it.each([
+    "There will be no service on December 25, 2026.",
+    "There will be no service on Friday, December 25.",
+    "There will be no service on Christmas Day.",
+  ])("does not close the network again: %s", (description) => {
+    const days = ["2026-12-24", "2026-12-25", "2026-12-26", "2027-01-04"];
+    expect(states(description, days)).toEqual([[], ["severe"], [], []]);
+  });
+
+  it("ends each day of a longer notice on its own", () => {
+    const text =
+      "Fictional Transit will operate Saturday service on December 24, 2026. There will be no service on December 25, 2026 and January 1, 2027.";
+    const days = ["2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01", "2027-01-02"];
+    expect(states(text, days)).toEqual([["degraded"], ["severe"], [], ["severe"], []]);
+  });
+});
+
 describe("a holiday notice posted days ahead", () => {
   const twoDays =
     "There will be no bus service on Christmas Day (Friday, December 25th) and New Years Day ( Friday, January 1st).";
