@@ -3388,12 +3388,12 @@
       "tripBuckets": 1
     },
     "mountain-transit": {
-      "sourceHash": "c8ab6cbc7a0804be7ff350efd001b8edf872723e2e1eb3081d7faf8f6279e3a8",
-      "generation": "8eff13295eac262c73dd78a8a16be18e12004b42316ac10985ecfa06fe26bc15",
+      "sourceHash": "91099864f5ced0a7f81be10838fdf284aebc96eebb470a9ed58000057477bcb4",
+      "generation": "79530f7520128714cea8d0303d105025507b7e6305272052ec584b3e0f4e641c",
       "trips": {
         "0": {
-          "hash": "c05285e22bf028f88deb6be5e4642c048ae71957b14d7e0c29419ccc0446961e",
-          "bytes": 17086
+          "hash": "bd5a6de2ab60d71d62e625e5917892788e13efaa3edb4d7968523980d96515ed",
+          "bytes": 14848
         }
       },
       "tripBuckets": 1
