@@ -172,6 +172,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "TheBus is closed on the following holidays: New Year’s Day, Dr. Martin Luther King Jr. Day, Memorial Day, Independence Day",
+        "url": "https://www.hernandocounty.us/news/posts/service-update-to-the-mermaid-route-route-9-on-thebus-schedule-effective-august-31-2026/"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "5", "7", "8", "10"],
     "routeLineMap": {
       "7401": "1",

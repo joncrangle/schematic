@@ -84,6 +84,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "The PC does not run on Sundays, New Years Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, and Christmas Day.",
+        "url": "https://www.corvallisoregon.gov/cts/page/cts-route-philomath-connection"
+      }
+    ],
     "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": ["PC"],
     "rules": [
