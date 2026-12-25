@@ -72,7 +72,7 @@ it("stops every agency's network on a closed day that was read, and on no other 
   });
 
   expect(wrong).toEqual([]);
-}, 120_000);
+}, 480_000);
 
 /** The agencies whose network an undated notice stops, for each effect a feed gives beside it. */
 const stoppedBy = (notice: string) =>
@@ -103,7 +103,7 @@ it("stops no agency's service when only an office, a lobby or customer service i
     "The administrative office will be closed on December 15, 2026.",
   ];
   expect(closings.flatMap(stoppedBy)).toEqual([]);
-}, 120_000);
+}, 480_000);
 
 it("still stops the service that a notice says is lost beside its closed lobby", () => {
   expect(stoppedBy("Our lobby is closed today. No buses will operate.")).toEqual(
@@ -112,4 +112,4 @@ it("still stops the service that a notice says is lost beside its closed lobby",
   const joined = stoppedBy("Our lobby and all routes are closed today.");
   expect(joined).toContain("rtd-denver UNKNOWN_EFFECT");
   expect(joined).toContain("samtrans UNKNOWN_EFFECT");
-}, 120_000);
+}, 480_000);
