@@ -524,6 +524,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit Whistler | [BC Transit Whistler](<https://www.bctransit.com/whistler/>) | BC Transit Open Data Terms of Use |
 | Whitecourt Transit | [Town of Whitecourt / Whitecourt Transit / TransLoc](<https://www.whitecourt.ca/live/town-services/whitecourt-transit>) | No explicit reuse terms were found for the operator-published GTFS and TransLoc feeds. |
 | Whitehorse Transit | [Whitehorse Transit / City of Whitehorse / TransLoc](<https://www.whitehorse.ca/transit-apps/>) | No explicit reuse terms were found for the published GTFS and TransLoc feeds. |
+| Wichita Transit | [Transit data: Wichita Transit, City of Wichita](<https://www.wichita.gov/1459/Wichita-Transit>) | Published by Wichita Transit on its InfoPoint host. No licence or reuse terms were found. |
 | BC Transit Williams Lake | [BC Transit Williams Lake](<https://www.bctransit.com/williams-lake/>) | BC Transit Open Data Terms of Use |
 | Williamsburg Area Transit Authority | [Williamsburg Area Transit Authority (WATA)](<https://www.gowata.org/>) | Published by WATA through its Cadavl GTFS and GTFS-RT hosts. No explicit open-data licence or reuse terms were found. |
 | Wilsonville SMART | [City of Wilsonville South Metro Area Regional Transit (SMART) and GMV Syncromatics](<https://www.ridesmart.com/>) | Schedule and live data published for SMART through GMV Syncromatics. No separate open-data licence was found. |

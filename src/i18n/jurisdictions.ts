@@ -68,6 +68,7 @@ export const REGION_KEYS: Readonly<Record<string, Readonly<Record<string, PlainT
       ky: "Kentucky",
       in: "Indiana",
       ok: "Oklahoma",
+      ks: "Kansas",
       md: "Maryland",
       dc: "District of Columbia",
       ma: "Massachusetts",
