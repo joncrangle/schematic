@@ -1,0 +1,190 @@
+{
+  "id": "capital-area-transit-harrisburg",
+  "name": "Capital Area Transit (Harrisburg)",
+  "shortName": "CAT Harrisburg",
+  "serviceArea": "Harrisburg and Dauphin and Cumberland Counties, Pennsylvania",
+  "brandColor": "#00558C",
+  "timezone": "America/New_York",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 40.044,
+      "maxLat": 40.561,
+      "minLon": -77.549,
+      "maxLon": -76.642
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Market Square Transfer Center",
+      "lat": 40.2598,
+      "lon": -76.8815
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "3", "6", "7", "8", "12", "14", "17"],
+  "locale": "en-US",
+  "status": "experimental",
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Capital Area Transit, operated by rabbittransit (Susquehanna Regional Transportation Authority)",
+    "url": "https://www.rabbittransit.org/about/developer-resources/",
+    "license": "rabbittransit publishes the Capital Region GTFS for software developers on its developer resources page and serves real-time feeds from its keyless Avail InfoPoint service. No explicit licence was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "CAT Harrisburg GTFS",
+        "url": "https://cat.rideralerts.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "capital-area-transit-harrisburg-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00558C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://cat.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://cat.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://cat.rideralerts.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["1", "3", "6", "7", "8", "12", "14", "17"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "FRIDAY, DECEMBER 25, CHRISTMAS DAY: No service. Closed in observance of holiday.",
+        "url": "https://www.rabbittransit.org/2026-holiday-service-hours-and-procedures/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "FRIDAY, JANUARY 1, NEW YEAR’S DAY: No service. Closed in observance of holiday.",
+        "url": "https://www.rabbittransit.org/2026-holiday-service-hours-and-procedures/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b(?!\\s+(?:behind|along|between|to be\\b|(?:at|to)\\s+(?!all\\b)|on\\s+[\\s\\S]{0,40}?\\bbetween\\b))",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "(?<!\\bleaving\\b[^.]{0,80})\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 61,
+        "match": {
+          "textPatterns": [
+            "\\bno service (?:at|to(?! be\\b)|along|between)\\b",
+            "\\bleaving\\b[^.]{0,80}\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

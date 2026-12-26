@@ -465,6 +465,97 @@
     ]
   },
   {
+    "id": "amtrak-capital-area-transit-harrisburg-lebanon-transit-rabbittransit-harrisburg",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Harrisburg",
+        "feedStopIds": [
+          "HAR"
+        ]
+      },
+      {
+        "agencyId": "capital-area-transit-harrisburg",
+        "stationName": "Transportation Center",
+        "stationId": "htc",
+        "feedStopIds": [
+          "1307194",
+          "1307195",
+          "1307397",
+          "1307398",
+          "2025044",
+          "2479064",
+          "2959607",
+          "499549",
+          "499564",
+          "499586",
+          "499592",
+          "499668",
+          "499671",
+          "499743",
+          "499744",
+          "499780",
+          "499792",
+          "499806"
+        ]
+      },
+      {
+        "agencyId": "lebanon-transit",
+        "stationName": "Harrisburg Amtrak",
+        "stationId": "amtrak"
+      },
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "Harrisburg Market & 5th",
+        "stationId": "harrisburg-market-5th",
+        "feedStopIds": [
+          "1044",
+          "806"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lebanon-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "rabbittransit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "capital-area-transit-harrisburg": {
+        "dx": 0,
+        "dy": 56,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "amtrak-capital-area-transit-harrisburg-middletown",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Middletown",
+        "feedStopIds": [
+          "MID"
+        ]
+      },
+      {
+        "agencyId": "capital-area-transit-harrisburg",
+        "stationName": "Middletown Amtrak",
+        "stationId": "middletown-amtrak",
+        "feedStopIds": [
+          "498737",
+          "498741",
+          "498742",
+          "498746",
+          "498747",
+          "6770935"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-capmetro-austin",
     "endpoints": [
       {
@@ -5710,42 +5801,6 @@
         "stationId": "railroad-avenue"
       }
     ]
-  },
-  {
-    "id": "amtrak-lebanon-transit-rabbittransit-harrisburg",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Harrisburg",
-        "feedStopIds": [
-          "HAR"
-        ]
-      },
-      {
-        "agencyId": "lebanon-transit",
-        "stationName": "Harrisburg Amtrak",
-        "stationId": "amtrak"
-      },
-      {
-        "agencyId": "rabbittransit",
-        "stationName": "Harrisburg Market & 5th",
-        "stationId": "harrisburg-market-5th",
-        "feedStopIds": [
-          "1044",
-          "806"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "lebanon-transit": {
-        "dx": 0,
-        "dy": 28
-      },
-      "rabbittransit": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
   },
   {
     "id": "amtrak-lewis-county-transit-centraliaamtrak",

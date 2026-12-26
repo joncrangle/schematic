@@ -679,6 +679,14 @@
       },
       "tripBuckets": 1
     },
+    "capital-area-transit-harrisburg": {
+      "sourceHash": "0c49f613d6a70c1ac5888a1ce383152ec7088487b965812b0fac479774b84296",
+      "generation": "88dc782ac5cfe3060674ce1fbac04f27997e8f47194a1f1b93927c86fcabff91",
+      "scope": {
+        "hash": "eb65805f7685b7358b84a36b14c55d39bf28374428a99f29c4af57dfef2d3b9a",
+        "bytes": 28826
+      }
+    },
     "carta": {
       "sourceHash": "87ce7c5ba9eccc0461fa26dd7b2cada652986955bff88655cc02017b4144ceb6",
       "generation": "35121db2d158f9770b8ebde878f830676863b394cefd7fcf4e3050377f13e743",
