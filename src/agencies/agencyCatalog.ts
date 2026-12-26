@@ -1161,6 +1161,8 @@ import westOrangeJitneyManifestRaw from "./us/nj/west-orange-jitney/manifest.jso
 import westOrangeJitneySchematicRaw from "./us/nj/west-orange-jitney/schematic.json";
 import chemungCountyCtranManifestRaw from "./us/ny/chemung-county-ctran/manifest.json";
 import chemungCountyCtranSchematicRaw from "./us/ny/chemung-county-ctran/schematic.json";
+import mooverManifestRaw from "./us/vt/moover/manifest.json";
+import mooverSchematicRaw from "./us/vt/moover/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1775,4 +1777,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(mtaMarylandLightRailManifestRaw, mtaMarylandLightRailSchematicRaw),
   lazyDefinition(mtaMarylandMetroManifestRaw, mtaMarylandMetroSchematicRaw),
   lazyDefinition(mtaMarylandCommuterBusManifestRaw, mtaMarylandCommuterBusSchematicRaw),
+  lazyDefinition(mooverManifestRaw, mooverSchematicRaw),
 ];

@@ -3351,6 +3351,17 @@
       },
       "tripBuckets": 1
     },
+    "moover": {
+      "sourceHash": "2843a6d09690a729d40bb12a62fd2c594599627e50ef6aee28392c64e017cf22",
+      "generation": "6f009b0adbb9f0b25358118c97f023966710256f466e96487cdd4e97c97d51ed",
+      "trips": {
+        "0": {
+          "hash": "e1263ff63723a1eafe12d542ae439689d699dfb59087df68a26bd761d844a7a2",
+          "bytes": 22136
+        }
+      },
+      "tripBuckets": 1
+    },
     "morongo-basin-transit": {
       "sourceHash": "bea5d02c348975b22902f62491aa54ca52b07af98406b751839e229c27cae78b",
       "generation": "fe8db2c229f5830434449758732e6946bb94211be2a7da32cd08159ebbad4852",
