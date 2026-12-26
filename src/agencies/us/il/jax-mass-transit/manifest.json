@@ -1,0 +1,119 @@
+{
+  "id": "jax-mass-transit",
+  "name": "JAX Mass Transit",
+  "shortName": "JAX",
+  "serviceArea": "Carbondale and Jackson County, Illinois",
+  "brandColor": "#5B2A86",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "il"
+  },
+  "bounds": [
+    {
+      "minLat": 37.68,
+      "maxLat": 37.79,
+      "minLon": -89.35,
+      "maxLon": -89.17
+    }
+  ],
+  "focus": {
+    "lat": 37.7128,
+    "lon": -89.2177
+  },
+  "cityPresets": [
+    {
+      "name": "SIU Student Center",
+      "lat": 37.7128,
+      "lon": -89.2177
+    },
+    {
+      "name": "SIMMS",
+      "lat": 37.7251,
+      "lon": -89.2164
+    }
+  ],
+  "popularSurfaceRoutes": ["6806", "6807", "6808", "6805", "8178", "9399"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "JAX Mass Transit data via Passio Technologies",
+    "url": "https://ridejax.com/",
+    "license": "No data licence or reuse terms naming the feeds were found on ridejax.com. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "JAX GTFS",
+        "url": "https://passio3.com/jcmtd/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "jax-mass-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#5B2A86",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/jcmtd/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "5153",
+        "timeZone": "America/Chicago",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/jcmtd/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["8178", "6808", "6805", "6807", "6806", "9399"],
+    "rules": [
+      {
+        "priority": 200,
+        "match": {
+          "textPatterns": [
+            "\\b(detour\\w*|delay\\w*|cancell?(ed|ation)\\w*|suspend\\w*|reduced|closed|closure|no service|not (be )?serv\\w+|unable to service|will not (run|operate)|snow|weather)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "8178": "Big Muddy",
+    "6808": "Nile",
+    "6805": "Pyramid",
+    "6807": "Sahara",
+    "6806": "Saluki",
+    "9399": "Saluki Night Life",
+    "7815": "SOAR"
+  }
+}
