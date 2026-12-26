@@ -731,6 +731,30 @@ describe("notification recovery regressions", () => {
     return { sent, layer };
   };
 
+  it("words an all-clear with the seeded route name and keeps the delivery's identity", async () => {
+    const { sent, layer } = evaluatorHarness();
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repository = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repository.upsertSubscription(makeSubscription("seeded-name", "16-KAM"));
+        yield* repository.recordDelivery(makeDelivery("seeded-name", "16-KAM"));
+        yield* evaluator.evaluateAndDispatch(emptyLiveSnapshot, now, {
+          seededShortName: (routeId) => (routeId === "16-KAM" ? "16" : undefined),
+        });
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(sent).toMatchObject([
+      {
+        title: expect.stringContaining("Line 16"),
+        tag: "transit-alert-fictional-ended-incident",
+        data: { lineId: "16-KAM" },
+      },
+    ]);
+  });
+
   it("sends and records a severe alert from a partial read once", async () => {
     const { sent, layer } = evaluatorHarness();
 

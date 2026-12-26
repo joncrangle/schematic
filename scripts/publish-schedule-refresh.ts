@@ -25,6 +25,7 @@ const GENERATED_PATHS = [
   "src/generated/gtfs-schedules.json",
   "src/generated/alert-identities.json",
   "src/generated/route-ids.json",
+  "src/generated/route-names.json",
   STATION_DATA_CATALOG,
   "public/generated/gtfs-schedules/",
   "public/generated/alert-identities/",

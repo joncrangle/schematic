@@ -18,11 +18,16 @@ import { createVapidClientLayer } from "~/infrastructure/notifications/VapidClie
 import { agencyDate } from "~/domain/alerts/manifestClosures";
 import { agencyRouteDays } from "./agencyRouteDays";
 import { logger } from "~/infrastructure/logging/logger";
+import routeNames from "~/generated/route-names.json";
 import {
   closedDayClock,
   endedClosureIdentities,
   recordedClosureSnapshot,
 } from "./notifications/recordedClosures";
+
+const pushNames: Readonly<Record<string, Readonly<Record<string, string>>>> = routeNames.agencies;
+
+const seededPushName = (agencyId: string) => (routeId: string) => pushNames[agencyId]?.[routeId];
 
 /** The services needed by an agency's background alert task. */
 export interface AgencyTaskStack {
@@ -289,6 +294,7 @@ export class AgencyTaskRunner {
             options?.routeIdNormalization ??
             provider.manifest.alertInterpretation?.routeIdNormalization,
           routeNaming: provider.manifest,
+          seededShortName: seededPushName(provider.manifest.id),
           agencyNaming: (id) =>
             id === provider.manifest.id ? provider.manifest : this.manifestOf(id),
           hasLanguageFeeds: provider.alerts?.some(({ languageGroup }) => languageGroup) === true,
