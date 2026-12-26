@@ -1,0 +1,260 @@
+{
+  "id": "westcat",
+  "name": "WestCAT",
+  "shortName": "WestCAT",
+  "serviceArea": "Pinole, Hercules and western Contra Costa County, California",
+  "brandColor": "#005BAA",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.99,
+      "maxLat": 38.065,
+      "minLon": -122.305,
+      "maxLon": -122.2
+    },
+    {
+      "minLat": 37.976,
+      "maxLat": 37.995,
+      "minLon": -122.292,
+      "maxLon": -122.2
+    },
+    {
+      "minLat": 37.78,
+      "maxLat": 38.02,
+      "minLon": -122.45,
+      "maxLon": -122.28
+    },
+    {
+      "minLat": 37.985,
+      "maxLat": 38.025,
+      "minLon": -122.145,
+      "maxLon": -122.11
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Hercules Transit Center",
+      "lat": 38.0128,
+      "lon": -122.2662
+    },
+    {
+      "name": "Richmond Parkway Transit Center",
+      "lat": 37.98634,
+      "lon": -122.31657
+    }
+  ],
+  "popularSurfaceRoutes": ["J", "Lynx", "JPX", "JX", "C3", "30Z", "11", "16"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "WestCAT (Western Contra Costa Transit Authority); live data via Swiftly",
+    "url": "https://www.westcat.org/",
+    "license": "No explicit licence or reuse terms were found for WestCAT's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "WestCAT GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/westcat-ca-us/westcat-ca-us.zip",
+        "cacheFileName": "westcat-gtfs.zip",
+        "stopIdField": "stop_code"
+      }
+    ],
+    "defaultColor": "#005BAA",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/westcat",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "originEstimates": "timetable",
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.westcat.org/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "routeNames": {
+        "19": ["19"],
+        "30Z": ["30Z"],
+        "C3": ["C3"],
+        "JX": ["JX"],
+        "JPX": ["JPX"],
+        "J": ["J"],
+        "Lynx": ["Lynx"],
+        "10": ["10"],
+        "11": ["11"],
+        "12": ["12"],
+        "15": ["15"],
+        "16": ["16"]
+      },
+      "noticeBlocks": {
+        "block": ".svc",
+        "emptyTexts": ["No service alerts to report at this time"],
+        "titleRoutes": true
+      },
+      "pollIntervalSeconds": 600
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.westcat.org/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "routeNames": {
+        "19": ["19"],
+        "30Z": ["30Z"],
+        "C3": ["C3"],
+        "JX": ["JX"],
+        "JPX": ["JPX"],
+        "J": ["J"],
+        "Lynx": ["Lynx"],
+        "10": ["10"],
+        "11": ["11"],
+        "12": ["12"],
+        "15": ["15"],
+        "16": ["16"]
+      },
+      "noticeBlocks": {
+        "block": ".newsitem",
+        "titleRoutes": true
+      },
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "The following table shows holidays observed by WestCAT: Holiday Routes In Service Schedule … Christmas Day (actual & observed) J (JR/JL) Sunday Schedule",
+        "url": "https://www.westcat.org/Home/SchedHoliday",
+        "routeIds": ["19", "30Z", "C3", "JX", "JPX", "Lynx", "10", "11", "12", "15", "16"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "The following table shows holidays observed by WestCAT: Holiday Routes In Service Schedule … New Years Day (actual & observed) J (JR/JL) Sunday Schedule",
+        "url": "https://www.westcat.org/Home/SchedHoliday",
+        "routeIds": ["19", "30Z", "C3", "JX", "JPX", "Lynx", "10", "11", "12", "15", "16"]
+      }
+    ],
+    "lineIds": ["J", "JX", "JPX", "Lynx", "C3", "30Z", "11"],
+    "rules": [
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 255,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 252,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "textPatterns": [
+            "^(?!.*\\b(?:service|routes?|bus(?:es)?|stops?|detour\\w*|delay\\w*|cancel\\w*|suspen\\w*|strike)\\b).*(?:\\badministrative office\\b|\\bnow hiring\\b|\\bdisadvantaged business enterprise\\b|\\bclipper start\\b)"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 120,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": ["\\badministrative office\\b[^.]*\\b(?:clos\\w+|holiday)\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (?:bus |transit |lynx )*service\\b(?!\\s+(?:to|at|from|after|before|between|changes?|alerts?)\\b)",
+            "\\b(?:service|buses|routes?(?: \\w+)?|lynx) (?:is|are|has been|have been|will be) (?:currently |temporarily )?(?:suspended|cancell?ed|not (?:running|operating))\\b",
+            "\\b(?:service|buses|routes?(?: \\w+)?|lynx) (?:will not|won['’]t) (?:be )?(?:run|running|operate|operating)\\b(?!\\s+(?:to|at|via|on|between)\\b)",
+            "\\b(?:detour\\w*|re-?rout\\w*|delay\\w*|clos(?:ed|ures?|ing)|suspen\\w*|cancel\\w*|disrupt\\w*|relocat\\w*)\\b",
+            "\\b(?:reduced|limited|modified) (?:service|schedule)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}

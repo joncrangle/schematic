@@ -407,7 +407,7 @@
     }
   },
   {
-    "id": "ac-transit-bart-flixbus-us-golden-gate-transit-soltrans-elcerritodelnortebart",
+    "id": "ac-transit-bart-flixbus-us-golden-gate-transit-soltrans-westcat-elcerritodelnortebart",
     "endpoints": [
       {
         "agencyId": "ac-transit",
@@ -450,15 +450,29 @@
         "agencyId": "soltrans",
         "stationName": "El Cerrito del Norte",
         "stationId": "el-cerrito-del-norte"
+      },
+      {
+        "agencyId": "westcat",
+        "stationName": "El Cerrito del Norte BART",
+        "stationId": "el-cerrito-del-norte",
+        "feedStopIds": [
+          "2131",
+          "2132",
+          "2133"
+        ]
       }
     ],
     "badgeOffsets": {
       "bart": {
-        "dx": -190.75,
+        "dx": -238.08,
         "dy": 28
       },
+      "westcat": {
+        "dx": 0,
+        "dy": 36
+      },
       "golden-gate-transit": {
-        "dx": 28,
+        "dx": 0,
         "dy": 28
       },
       "soltrans": {
@@ -1401,6 +1415,94 @@
         "feedStopIds": [
           "15678"
         ]
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-westcat-contracostacollege",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Contra Costa College",
+        "stationId": "contra-costa-college",
+        "feedStopIds": [
+          "3986",
+          "3987",
+          "4501",
+          "4502",
+          "4503",
+          "4504",
+          "4505",
+          "4506",
+          "4507",
+          "4508",
+          "4509",
+          "4510",
+          "4511",
+          "4512",
+          "4531",
+          "4559"
+        ]
+      },
+      {
+        "agencyId": "westcat",
+        "stationName": "Contra Costa College",
+        "stationId": "contra-costa-college"
+      }
+    ],
+    "badgeOffsets": {
+      "westcat": {
+        "dx": -76.6,
+        "dy": 0
+      },
+      "ac-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ac-transit-westcat-hilltopmall",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Hilltop Mall",
+        "feedStopIds": [
+          "3980",
+          "3981",
+          "4121"
+        ]
+      },
+      {
+        "agencyId": "westcat",
+        "stationName": "Hilltop Mall",
+        "stationId": "hilltop",
+        "feedStopIds": [
+          "25006",
+          "25007",
+          "25008",
+          "293"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac-transit-westcat-richmondparkwaytransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Richmond Pkwy Transit Center (Park & Ride)",
+        "feedStopIds": [
+          "4081",
+          "4082",
+          "4083",
+          "6277"
+        ]
+      },
+      {
+        "agencyId": "westcat",
+        "stationName": "Richmond Parkway Transit Center",
+        "stationId": "richmond-parkway-transit-center"
       }
     ]
   },
