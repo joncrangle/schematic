@@ -206,7 +206,7 @@
       "lastServiceDate": "20271231"
     },
     "cape-girardeau-transit": {
-      "feedHash": "00820054fc68cbf0070e5ca7d1b7674c7e6ff17ff5c5cafdf9dc55e508c033ef",
+      "feedHash": "3fef0f9f18a8104be078122018d31ae34c7a953f4e9252bfea756ef7f3b5cd55",
       "lastServiceDate": "20280113"
     },
     "capmetro": {
@@ -956,7 +956,7 @@
       "lastServiceDate": "20301230"
     },
     "mountain-transit": {
-      "feedHash": "91099864f5ced0a7f81be10838fdf284aebc96eebb470a9ed58000057477bcb4",
+      "feedHash": "1870db152514de1378230cedb21acc4242c8543c6a1e826fa040d9afb82d7ba9",
       "lastServiceDate": "20991231"
     },
     "mta-flint": {
@@ -1222,7 +1222,7 @@
       "lastServiceDate": "20270328"
     },
     "roseville-transit": {
-      "feedHash": "f7a4338ba1871307471065333cbcb340f338542613e48684feb5f8489dbc389c",
+      "feedHash": "618a6ab17d7d30f5c2f285842adff5af4efde61f81364a35658794429ba2f771",
       "lastServiceDate": "20271130"
     },
     "route-130-connection": {
@@ -1257,7 +1257,7 @@
       "feedHash": "67939be31ff8c0e4f4b9b427f2aa1fe763a4b2ec3343c795951f950da97c61b9"
     },
     "rutgers-nb": {
-      "feedHash": "4de3d7b933605e14bd384a98ccd44202ecea40c09615f71711badb06e55f11d7",
+      "feedHash": "e3d69c2981d69baeb9982b39927d352c0b5d6efce9e0d384c3c038cd69f5e8bc",
       "lastServiceDate": "20271209"
     },
     "rvta": {
@@ -1312,7 +1312,7 @@
       "lastServiceDate": "20270224"
     },
     "santa-maria-regional-transit": {
-      "feedHash": "357967d347ae6bffe18755fd870e60111320f498c6b93d78d56979ef56a424fc",
+      "feedHash": "7d5c9fae1b26b8e3a114ba92423e43ff70907698787142ef0f1201d759d8caf6",
       "lastServiceDate": "20280104"
     },
     "santa-rosa-citybus": {
@@ -1605,7 +1605,7 @@
       "lastServiceDate": "20280531"
     },
     "ucla-bruinbus": {
-      "feedHash": "22ea264f28338c758e5e7d8ca7143e187cd9fe074d2820f7602bef44f795ae9f",
+      "feedHash": "0a0e9f96a6969a2f860e30794a86b1f28b12bc3afb176db8ea476f164306f98f",
       "lastServiceDate": "20270921"
     },
     "vail": {
@@ -1693,7 +1693,7 @@
       "lastServiceDate": "20270403"
     },
     "west-hollywood-cityline": {
-      "feedHash": "d475ba5ca16fa73cfa18842510ca81fd22812af542b9c19fe572b35af347d4d0",
+      "feedHash": "a85846ddfea580bc1c78920778e21efc35f625c895f30a8927646341da9aa411",
       "lastServiceDate": "20271027"
     },
     "west-kootenay": {
