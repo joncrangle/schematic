@@ -4,7 +4,7 @@
 
 [
   {
-    "id": "athens-clarke-county-transit-flixbus-us-multimodaltransportationcenter",
+    "id": "athens-clarke-county-transit-flixbus-us-uga-campus-transit-multimodaltransportationcenter",
     "endpoints": [
       {
         "agencyId": "athens-clarke-county-transit",
@@ -16,6 +16,334 @@
         "stationName": "Athens Transit Center (UGA)",
         "feedStopIds": [
           "68912540-a05b-40fa-9494-1e517d230b8b"
+        ]
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "ACC Multi-Modal Transportation Center",
+        "feedStopIds": [
+          "155091"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "athens-clarke-county-transit-uga-campus-transit-broadmilledge",
+    "endpoints": [
+      {
+        "agencyId": "athens-clarke-county-transit",
+        "stationName": "Broad & Milledge",
+        "stationId": "broad-milledge"
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "Milledge Ave. at Waddell St.",
+        "feedStopIds": [
+          "155122"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "athens-clarke-county-transit-uga-campus-transit-college",
+    "endpoints": [
+      {
+        "agencyId": "athens-clarke-county-transit",
+        "stationName": "College Station",
+        "stationId": "college-station"
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "College Station Rd. at Segrest Cir. Westbound",
+        "feedStopIds": [
+          "221027",
+          "221035",
+          "221036"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "athens-clarke-county-transit-uga-campus-transit-eastcampusvillage-2a6327101f47",
+    "endpoints": [
+      {
+        "agencyId": "athens-clarke-county-transit",
+        "stationName": "Busbee Hall",
+        "feedStopIds": [
+          "238"
+        ]
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "East Campus Village",
+        "stationId": "east-village"
+      }
+    ]
+  },
+  {
+    "id": "athens-clarke-county-transit-uga-campus-transit-eastcampusvillage-eb64be8d9fe3",
+    "endpoints": [
+      {
+        "agencyId": "athens-clarke-county-transit",
+        "stationName": "East Campus Village",
+        "feedStopIds": [
+          "162",
+          "239",
+          "355"
+        ]
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "Aderhold Hall",
+        "stationId": "aderhold",
+        "feedStopIds": [
+          "155088",
+          "155113",
+          "155114",
+          "155118",
+          "155132"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "athens-clarke-county-transit-uga-campus-transit-gainesschoolroad",
+    "endpoints": [
+      {
+        "agencyId": "athens-clarke-county-transit",
+        "stationName": "Gaines School Road",
+        "stationId": "gaines-school"
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "Barnett Shoals Rd. at Green Acres Northbound",
+        "feedStopIds": [
+          "221031"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "athens-clarke-county-transit-uga-campus-transit-healthsciencescampus",
+    "endpoints": [
+      {
+        "agencyId": "athens-clarke-county-transit",
+        "stationName": "Prince Ave at UGA Health Sciences IB",
+        "feedStopIds": [
+          "10300",
+          "10311",
+          "10314",
+          "10524"
+        ]
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "Health Sciences Campus",
+        "stationId": "health-sciences"
+      }
+    ]
+  },
+  {
+    "id": "athens-clarke-county-transit-uga-campus-transit-intramuralfields",
+    "endpoints": [
+      {
+        "agencyId": "athens-clarke-county-transit",
+        "stationName": "Intramural Fields",
+        "feedStopIds": [
+          "10109"
+        ]
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "College Station Rd. at Intramural Fields",
+        "feedStopIds": [
+          "155093",
+          "155133",
+          "155134",
+          "155135",
+          "155136"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "athens-clarke-county-transit-uga-campus-transit-mainlibrary",
+    "endpoints": [
+      {
+        "agencyId": "athens-clarke-county-transit",
+        "stationName": "UGA Main Library",
+        "feedStopIds": [
+          "10539",
+          "10699",
+          "57"
+        ]
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "Main Library",
+        "stationId": "main-library"
+      }
+    ]
+  },
+  {
+    "id": "athens-clarke-county-transit-uga-campus-transit-piedmontregional",
+    "endpoints": [
+      {
+        "agencyId": "athens-clarke-county-transit",
+        "stationName": "Piedmont Regional",
+        "stationId": "piedmont"
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "Prince Ave. at Nacoochee Ave.",
+        "feedStopIds": [
+          "155145"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "athens-clarke-county-transit-uga-campus-transit-riverbendatlakeside",
+    "endpoints": [
+      {
+        "agencyId": "athens-clarke-county-transit",
+        "stationName": "Riverbend at Lakeside",
+        "stationId": "lakeside"
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "Lakeside Dr. at Bldg I",
+        "feedStopIds": [
+          "177133",
+          "177135"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "athens-clarke-county-transit-uga-campus-transit-smilledgeatsummitchase",
+    "endpoints": [
+      {
+        "agencyId": "athens-clarke-county-transit",
+        "stationName": "S Milledge at Summit Chase",
+        "stationId": "summit-chase"
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "Brandon Oaks",
+        "feedStopIds": [
+          "175103",
+          "177708",
+          "222529"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "athens-clarke-county-transit-uga-campus-transit-snellingdininghall",
+    "endpoints": [
+      {
+        "agencyId": "athens-clarke-county-transit",
+        "stationName": "Snelling Dining Hall",
+        "stationId": "snelling",
+        "feedStopIds": [
+          "10697",
+          "158",
+          "161",
+          "200",
+          "464",
+          "623"
+        ]
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "Physics",
+        "stationId": "physics",
+        "feedStopIds": [
+          "155104",
+          "155105",
+          "155106",
+          "155107",
+          "155112",
+          "198803"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "uga-campus-transit": {
+        "dx": -86.45,
+        "dy": 0
+      },
+      "athens-clarke-county-transit": {
+        "dx": -82.45,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "athens-clarke-county-transit-uga-campus-transit-tatecenter",
+    "endpoints": [
+      {
+        "agencyId": "athens-clarke-county-transit",
+        "stationName": "Psychology and Journalism",
+        "feedStopIds": [
+          "156",
+          "201",
+          "241",
+          "59"
+        ]
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "Lumpkin St at BLC",
+        "stationId": "lumpkin-blc",
+        "feedStopIds": [
+          "155099",
+          "155100",
+          "155101",
+          "155153"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "athens-clarke-county-transit-uga-campus-transit-theredland",
+    "endpoints": [
+      {
+        "agencyId": "athens-clarke-county-transit",
+        "stationName": "The Redland",
+        "stationId": "redland"
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "The Redland Apartments",
+        "feedStopIds": [
+          "223228",
+          "223229",
+          "223230",
+          "223231"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "athens-clarke-county-transit-uga-campus-transit-ugaarch",
+    "endpoints": [
+      {
+        "agencyId": "athens-clarke-county-transit",
+        "stationName": "UGA Arch",
+        "stationId": "uga-arch"
+      },
+      {
+        "agencyId": "uga-campus-transit",
+        "stationName": "The Arch/Downtown",
+        "feedStopIds": [
+          "155086",
+          "155089",
+          "155096",
+          "155097",
+          "171407",
+          "197666"
         ]
       }
     ]

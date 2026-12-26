@@ -1031,6 +1031,8 @@ import madisonMetroManifestRaw from "./us/wi/madison-metro-transit/manifest.json
 import madisonMetroSchematicRaw from "./us/wi/madison-metro-transit/schematic.json";
 import muskegonAreaTransitManifestRaw from "./us/mi/muskegon-area-transit/manifest.json";
 import muskegonAreaTransitSchematicRaw from "./us/mi/muskegon-area-transit/schematic.json";
+import ugaCampusTransitManifestRaw from "./us/ga/uga-campus-transit/manifest.json";
+import ugaCampusTransitSchematicRaw from "./us/ga/uga-campus-transit/schematic.json";
 import macombGoWestManifestRaw from "./us/il/macomb-go-west/manifest.json";
 import macombGoWestSchematicRaw from "./us/il/macomb-go-west/schematic.json";
 import sloTransitManifestRaw from "./us/ca/slo-transit/manifest.json";
@@ -1690,6 +1692,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(siouxAreaMetroManifestRaw, siouxAreaMetroSchematicRaw),
   lazyDefinition(beaverCountyTransitManifestRaw, beaverCountyTransitSchematicRaw),
   lazyDefinition(macombGoWestManifestRaw, macombGoWestSchematicRaw),
+  lazyDefinition(ugaCampusTransitManifestRaw, ugaCampusTransitSchematicRaw),
   lazyDefinition(sloTransitManifestRaw, sloTransitSchematicRaw),
   lazyDefinition(lebanonTransitManifestRaw, lebanonTransitSchematicRaw),
   lazyDefinition(shenangoValleyShuttleManifestRaw, shenangoValleyShuttleSchematicRaw),
