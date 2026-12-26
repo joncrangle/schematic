@@ -1,0 +1,200 @@
+{
+  "id": "apple-line",
+  "name": "Apple Line",
+  "serviceArea": "Omak to Ellensburg",
+  "shortName": "Apple Line",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "national",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 48.41587,
+      "maxLat": 48.41654,
+      "minLon": -119.511147,
+      "maxLon": -119.51054
+    },
+    {
+      "minLat": 48.361879,
+      "maxLat": 48.362203,
+      "minLon": -119.5835,
+      "maxLon": -119.582715
+    },
+    {
+      "minLat": 48.28286,
+      "maxLat": 48.283172,
+      "minLon": -119.706402,
+      "maxLon": -119.706036
+    },
+    {
+      "minLat": 48.103352,
+      "maxLat": 48.103621,
+      "minLon": -119.78181,
+      "maxLon": -119.781303
+    },
+    {
+      "minLat": 48.051509,
+      "maxLat": 48.05193,
+      "minLon": -119.902503,
+      "maxLon": -119.90204
+    },
+    {
+      "minLat": 47.81706,
+      "maxLat": 47.817419,
+      "minLon": -119.977215,
+      "maxLon": -119.976442
+    },
+    {
+      "minLat": 47.625392,
+      "maxLat": 47.625895,
+      "minLon": -120.227481,
+      "maxLon": -120.227091
+    },
+    {
+      "minLat": 47.420822,
+      "maxLat": 47.421108,
+      "minLon": -120.30742,
+      "maxLon": -120.307081
+    },
+    {
+      "minLat": 47.210514,
+      "maxLat": 47.253712,
+      "minLon": -119.876284,
+      "maxLon": -119.833171
+    },
+    {
+      "minLat": 47.062954,
+      "maxLat": 47.103119,
+      "minLon": -119.880146,
+      "maxLon": -119.83975
+    },
+    {
+      "minLat": 47.00747,
+      "maxLat": 47.007796,
+      "minLon": -120.586311,
+      "maxLon": -120.58564
+    },
+    {
+      "minLat": 46.981736,
+      "maxLat": 47.022071,
+      "minLon": -120.554767,
+      "maxLon": -120.514717
+    }
+  ],
+  "focus": {
+    "lat": 47.420952,
+    "lon": -120.30726
+  },
+  "cityPresets": [
+    {
+      "name": "Omak",
+      "lat": 48.4164,
+      "lon": -119.511
+    },
+    {
+      "name": "Wenatchee",
+      "lat": 47.421,
+      "lon": -120.3073
+    },
+    {
+      "name": "Ellensburg (CWU)",
+      "lat": 47.0017,
+      "lon": -120.5347
+    }
+  ],
+  "popularSurfaceRoutes": ["APL"],
+  "routeShortNames": {
+    "APL": "Apple"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Washington State Department of Transportation (WSDOT) and Northwestern Stage Lines",
+    "url": "https://appleline.us/",
+    "license": "No explicit data licence was found for the WSDOT intercity bus GTFS or the Northwestern Stage Lines bus tracker; attribution is provided on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["Apple Line"],
+    "defaultColor": "#88CC1A",
+    "defaultTextColor": "#000000",
+    "feeds": [
+      {
+        "name": "WSDOT intercity bus GTFS",
+        "url": "https://business.wsdot.wa.gov/Transit/csv_files/InterCityBus/WSDOT_GTFS_Intercity.zip",
+        "cacheFileName": "wsdot-intercity-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "coachtracker_boards",
+        "format": "json",
+        "url": "https://saltlakeexpress.origin.utrack.com/api",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "api_key",
+          "secretName": "FEED_COACHTRACKER_NWS_KEY"
+        },
+        "routeMap": {
+          "801": "APL",
+          "802": "APL",
+          "803": "APL",
+          "804": "APL"
+        },
+        "stops": {
+          "OmakTravelPlaza": {
+            "id": "1207"
+          },
+          "OkanoganSB": {
+            "id": "1208",
+            "routes": ["801", "803"]
+          },
+          "OkanoganNB": {
+            "id": "1208",
+            "routes": ["802", "804"]
+          },
+          "Malott": {
+            "id": "1209"
+          },
+          "Brewster": {
+            "id": "1210"
+          },
+          "Pateros": {
+            "id": "1211"
+          },
+          "ChelanFalls": {
+            "id": "5623"
+          },
+          "Orondo": {
+            "id": "5634"
+          },
+          "Wenatchee": {
+            "id": "1196"
+          },
+          "Quincy": {
+            "id": "1195"
+          },
+          "George": {
+            "id": "5624"
+          },
+          "Ellensburg": {
+            "id": "1214"
+          },
+          "EllensburgCWU": {
+            "id": "1213"
+          }
+        },
+        "pollIntervalSeconds": 60
+      }
+    ]
+  }
+}
