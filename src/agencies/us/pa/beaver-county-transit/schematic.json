@@ -427,8 +427,8 @@
       "id": "2044",
       "schematicId": "beaver-valley-mall",
       "name": "Beaver Valley Mall",
-      "lat": 40.673516,
-      "lon": -80.313501,
+      "lat": 40.675965,
+      "lon": -80.314802,
       "lines": ["2"],
       "platformIds": ["2044"],
       "departureRouteIds": ["2"]

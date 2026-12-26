@@ -1,7 +1,7 @@
 {
   "agencies": {
     "100-mile-house": {
-      "feedHash": "ea1bdae2c03c92aa4e7c4853c08d4e04fbb4eb4d87b436320d974b24f16670d6",
+      "feedHash": "ea8f5e6787971678a77d356976dd1a2c4d50483ef12ea90a797e8de7372756cc",
       "lastServiceDate": "20271231"
     },
     "akron-metro": {
@@ -13,7 +13,7 @@
       "lastServiceDate": "20270611"
     },
     "alhambra-community-transit": {
-      "feedHash": "434df5f449f66d9d2dac4b40ccb74a9273ae853e2c7dace33b7c380f89120664",
+      "feedHash": "e3f1029ddad80dde7fd6e925eb00de62787dfbec64ff3651ca65e240df2e4e1c",
       "lastServiceDate": "20271231"
     },
     "altoona-amtran": {
@@ -21,12 +21,17 @@
       "lastServiceDate": "20270130"
     },
     "amtrak": {
-      "feedHash": "9c3965edc13b36cc6c402316156d959a4e9e8aa68bc19310b4d78391702d600a",
+      "feedHash": "90a7c1ccffc5d89c6cc0a3dd55c99199afcb35665f280a13a528cc0ec63fc865",
       "lastServiceDate": "20271221"
+    },
+    "anchorage-people-mover": {
+      "feedHash": "1ff4e6f6f4c4fe296cf170cc3ee1047a4a97c30607430afc53da50e8e65e6240",
+      "lastServiceDate": "20270425"
     },
     "anne-arundel-transit": {
       "feedHash": "f79a5935df836c7940d066ffd3fe0fb678f7fd0c7cb2401a82e9b0bef7c0da6e",
-      "lastServiceDate": "20271231"
+      "lastServiceDate": "20271231",
+      "failingSince": "2026-12-26"
     },
     "appalcart": {
       "feedHash": "f690cd1ecf00d067ff138d96b421f43d871bf42a8b69f4e776c3d1112126a9a4",
@@ -45,7 +50,7 @@
       "lastServiceDate": "20271231"
     },
     "ashcroft": {
-      "feedHash": "7802b897907e445ad7b97e6245342daabeb44ab0245d795659766bb21caba08d",
+      "feedHash": "a4bcc2a3962e73ae67d4d769ea5e18d6aacdc41f0aff1c6d6d3bfd21304226ae",
       "lastServiceDate": "20271231"
     },
     "asheville-art": {
@@ -70,19 +75,16 @@
       "lastServiceDate": "20991231"
     },
     "bayway": {
-      "feedHash": "977f4112545474ce5244b71b0c1bb9b6fa2ba298efc3c09febfa374499b01b89",
+      "feedHash": "46860a17ab315b42590cd7af5b45c0f6d8c2a31ff737411f24021a1469a5a29f",
       "lastServiceDate": "20271231"
     },
     "beach-cities-transit": {
-      "feedHash": "dff3c094e4df176b07f9bf7a6ec7eb4a275a0800da3e87c94148ce00a50ecfac",
+      "feedHash": "135a986f05a361720f132a9934ffe0f37b069447be45a3fc484d2c06ad3e0743",
       "lastServiceDate": "20991231"
     },
     "beaver-county-transit": {
-      "pending": {
-        "feedHash": "c33d84215897285fb71b939914f0fd384483077518cacfed00840f7e02ae36d6",
-        "effective": "20261225",
-        "estimatedWrites": 322
-      }
+      "feedHash": "c33d84215897285fb71b939914f0fd384483077518cacfed00840f7e02ae36d6",
+      "lastServiceDate": "20271231"
     },
     "bee-line": {
       "feedHash": "538793b77c4f53df0615b1d127f05549364901d744399d4482612c087905e217",
@@ -93,7 +95,7 @@
       "lastServiceDate": "20270502"
     },
     "beloit-transit": {
-      "feedHash": "cf4f747e925e94d85331b180c9e9ec1ef43ad9dd12ee27f0d3bc1646b637c35b",
+      "feedHash": "647c2eb961804ab2c290496c3bcaee01167e4211f15ce50f151e6acf89be9e1b",
       "lastServiceDate": "20271231"
     },
     "ben-franklin-transit": {
@@ -109,19 +111,24 @@
       "lastServiceDate": "20270301"
     },
     "billings-met": {
-      "feedHash": "315a588714b0e5e6253764ea8de33e74e7582ebed024c1c792fc8f2dae3e3362",
+      "feedHash": "392d733258c3da4d128f350c580210ba67a81fbb0ede69d5a8bf800fe59cda47",
       "lastServiceDate": "20271102"
     },
     "bis-man-transit": {
       "feedHash": "1437bbcfab19cd387aa6234b24ccb103dfb5fcf743ff2a5eca839f52044bcbb9",
-      "lastServiceDate": "20271231"
+      "lastServiceDate": "20271231",
+      "failingSince": "2026-12-26"
+    },
+    "bloomington-transit": {
+      "feedHash": "4033a734cd20d09c1d43ffd8f907bfbd32aa8025d6eed1a84ef056dc4c00960f",
+      "lastServiceDate": "20271222"
     },
     "boulder-hop": {
-      "feedHash": "65ac4feabd5b48c9cc664ad971d495ae8b1983fcbc1f7aecac81c302d7eb2ebf",
+      "feedHash": "c40f7cde8de5eb4f80c7793289f45de3b929620c13a05c9f95ed49f07c1eac91",
       "lastServiceDate": "20271231"
     },
     "bozeman-streamline": {
-      "feedHash": "936423e8fc6627aafbeb1f23b2e864f9df1a0d9f62d0502993525e3c11d65dff",
+      "feedHash": "41c9e6f3211d1ff8370a43b8362b062673a973faea17dfaf51789095d002102b",
       "lastServiceDate": "20991231"
     },
     "brampton": {
@@ -148,7 +155,7 @@
       "lastServiceDate": "20271231"
     },
     "burbank-bus": {
-      "feedHash": "bb3add721025f1002a95e3c6bfd96a19f21a6396e9480a0c1d4b57b8c384761c",
+      "feedHash": "59ac67377e3f73f01e12951c4a191535c8e6a21fc6e38adee4e40402f855a756",
       "lastServiceDate": "20991231"
     },
     "burlington": {
@@ -159,7 +166,7 @@
       }
     },
     "bus-mont-tremblant": {
-      "feedHash": "fec4e256e17e7e4556a7cd9adc9bee474a96fdb258c23cdd1b99166c15b28829",
+      "feedHash": "c4d792068bf1f5081fed67ee9217f28a685a5cf2215240d11b1024355050eaa5",
       "lastServiceDate": "20270228"
     },
     "bustang-south-line": {
@@ -175,7 +182,7 @@
       "lastServiceDate": "20270130"
     },
     "calabasas-transit": {
-      "feedHash": "a4bb8389161ec41b8dc97d2147b3b246c9d0745f7fa307e7fc288dca92b2a9e8",
+      "feedHash": "6ff3221d05ca1935e6ccdd6c261b4775ade033cc5759fe23f0ff7b221a90965d",
       "lastServiceDate": "20270801"
     },
     "calgary-transit": {
@@ -191,15 +198,15 @@
       "lastServiceDate": "20270117"
     },
     "campbell-river": {
-      "feedHash": "98a28cff31c4a90c7606f550188995302dcd0fab27624b5aaf2bd266a5b865d7",
+      "feedHash": "5e4fb2c834d34a27a4821b65aeeb33e41c4eb1e3f09e5bf39f8fb0307f025451",
       "lastServiceDate": "20270905"
     },
     "canby-area-transit": {
-      "feedHash": "dd8339c296b1d5280fbadf281a4d8185a8a39092efdd034c821e72452cad0100",
+      "feedHash": "ef5ccb09807874cdfe8c9915a8b1b9c9b2a489a171ca0bc19cdb5a4453b22439",
       "lastServiceDate": "20271231"
     },
     "cape-girardeau-transit": {
-      "feedHash": "9001eecbd79c4b35729c3013cce0d7e0a674d1c34605a8bc223b1561acf1d32b",
+      "feedHash": "a7b3082c1e55fe0628c345a40777357ce579242aea7d14ea627fa7ef02029f83",
       "lastServiceDate": "20280113"
     },
     "capmetro": {
@@ -211,11 +218,11 @@
       "lastServiceDate": "20270527"
     },
     "cascades-east-transit": {
-      "feedHash": "4a9470a857bddd867418a49cec9d29894ab464c037015b2a3cb507f0134bfd9f",
+      "feedHash": "90b56486cfd0bbe8be6939048e9e785ebc10cd483ced342f8be8f02c02d20b7c",
       "lastServiceDate": "20271231"
     },
     "casper-area-transit": {
-      "feedHash": "a553234edead46137fb8fb8b3e37016519992efda2ad9d27a77a19cd6e874770",
+      "feedHash": "ee2362942f88d54880c68c22887656dd963d8505b73b3f1c8450140ef6123ee0",
       "lastServiceDate": "20271231"
     },
     "cata": {
@@ -227,7 +234,7 @@
       "lastServiceDate": "20270509"
     },
     "catbus": {
-      "feedHash": "c3096b67209f0afe98702419d847ee6e8027ff63f3171cd74abb9c4988b37a93",
+      "feedHash": "dfa6072daf680b5b53a345511eb94377697720966260a1ca777c0672e00d6bb1",
       "lastServiceDate": "20501230"
     },
     "cats": {
@@ -240,14 +247,15 @@
     },
     "cecil-transit": {
       "feedHash": "19f33cbf3e383b8e4164bc7d04f47dc9f02c1ad2425f7a557915df9cefd86fde",
-      "lastServiceDate": "20271231"
+      "lastServiceDate": "20271231",
+      "failingSince": "2026-12-26"
     },
     "cedar-rapids-transit": {
-      "feedHash": "bfb9bbd6e37bd9d0e33a8657bf900c28003d49af2f6435c3dae9dea9107a54ae",
+      "feedHash": "f48ade1159248b847293a080037ec1ed84548bc3bc6c24a2c2b9d3605e8d7d19",
       "lastServiceDate": "20501230"
     },
     "central-transportation": {
-      "feedHash": "aa699bde6f60ae19e86ecf5bcdf0a6d3a9be71dea134111a6377fe987be476b0",
+      "feedHash": "04532c20f0e6af355359cf92b3c4bd8fd90b27acdecfcaafbaca0262a6258be8",
       "lastServiceDate": "20271231"
     },
     "centro": {
@@ -266,8 +274,12 @@
       "feedHash": "79fa91ba445b5ffcf66e2feb29dcc653e85258ec314be89ff2aec0e05db8cd90",
       "lastServiceDate": "20271023"
     },
+    "chattanooga-carta": {
+      "feedHash": "b74dd21ac6b99b3df6122e09a5b938660166806056029176dbd4dee237f9a65b",
+      "lastServiceDate": "20270509"
+    },
     "cheyenne-transit": {
-      "feedHash": "9729216831f0ce46e0b066c10fb7a159005fb4ea5062e26ccbdcb1cdf4c762cf",
+      "feedHash": "83e74a57563681930439414869e82fdd0bf52f3681317a1a105f6aa6010cbb8c",
       "lastServiceDate": "20301231"
     },
     "citibus": {
@@ -287,27 +299,27 @@
       "lastServiceDate": "20270118"
     },
     "citylink-edmond": {
-      "feedHash": "c6d844bb00f7a2fb8b62c0bf19487edb8f0eb93ed98f66052776ae62a0953d41",
+      "feedHash": "6e5981b3e3db065955a2b69cd186b5b5c7c14186a6058389f2393bb1f5785979",
       "lastServiceDate": "20271231"
     },
     "citylink-north": {
-      "feedHash": "9f4346915bed0f9873da34ac7d6818a44d76b4fb956b5ba8d7979012f81144f5",
+      "feedHash": "cbd8eba0230aaa9ed2166882d17ee862a45dc5b5472b682df4a1112b824390cc",
       "lastServiceDate": "20271231"
     },
     "clackamas-connects": {
-      "feedHash": "6a6fb818c890f954ac02ce1a7665b12b8f11881dda596059941cc03f32d9ded2",
+      "feedHash": "05f965611149802226303d731e841235a9210c573ebc4b81f7cf01d6204c51c9",
       "lastServiceDate": "20271231"
     },
     "clearwater": {
-      "feedHash": "94a3a92650c46002f26c306ecd1a1f54aff7e4c6b6fd5802965b94281f9216be",
+      "feedHash": "fee9008ce49b1ed1d02ced615b8b0524861a77836512dbd037e8d0e23baa82a1",
       "lastServiceDate": "20271231"
     },
     "clovis-transit": {
-      "feedHash": "dfbfcc2159effb2a40710b4ffb96d890557b227aca39814a14b4187b79ecc5ae",
+      "feedHash": "c7021ab7775f8087af6f8fa229080079a19df19edefc8e9da5d7adab08f56a58",
       "lastServiceDate": "20271231"
     },
     "coast-rta": {
-      "feedHash": "cc8255b0301ae4ca12b9c84c154393fe613c2f86174707342b30ea3d66c626d7",
+      "feedHash": "d8b761b7b6f2e38c1816d0f0e73e7cd433a12966c3ed4b1d96c9252668f34da5",
       "lastServiceDate": "20501231"
     },
     "codiac": {
@@ -323,11 +335,11 @@
       "lastServiceDate": "20270326"
     },
     "comox-valley": {
-      "feedHash": "8ae7416e1d13e82d141f97d2e6a0d2a6a7641500d2d7beb41666587c65a5ed79",
+      "feedHash": "4b3c90d9c85d0c43930a2c60b2effce046c904d1a05198dc740e8308105ac12c",
       "lastServiceDate": "20270331"
     },
     "concho-valley-transit": {
-      "feedHash": "d802f950f2bbb4d6f7d5b37e17432b728087319bd14420e02083b1fbfe2b9572",
+      "feedHash": "5c6de70096c1a9eb941779a46b50050bd845caeed34957fa7e1fbe3c5d367d33",
       "lastServiceDate": "20271231"
     },
     "connect-transit": {
@@ -335,17 +347,12 @@
       "lastServiceDate": "20991231"
     },
     "coos-county-area-transit": {
-      "feedHash": "073a9ea3bdc5b7c76b102e403bc625da479f735e700861ab4639a41daa663aa8",
+      "feedHash": "15b0e28818e5fe1615205f2c1ca46e8a6e6d8858dc353c4185c3dee6edf47054",
       "lastServiceDate": "20271231"
     },
     "coralville-transit": {
-      "feedHash": "3a819f7366b72bddb2044c7354579135c3912c12b97a98794a41a8d086809817",
-      "lastServiceDate": "20270531",
-      "pending": {
-        "feedHash": "00cb49a563a5fa79ce01ce24f4a1faf5724d3a4bf1d743d102d7c66ae8f2340d",
-        "effective": "20261225",
-        "estimatedWrites": 88
-      }
+      "feedHash": "00cb49a563a5fa79ce01ce24f4a1faf5724d3a4bf1d743d102d7c66ae8f2340d",
+      "lastServiceDate": "20270531"
     },
     "cornwall": {
       "feedHash": "2ba4a0913ed511344a115b0f3872310fae4a2e6129433003bcaded87387c5448",
@@ -356,7 +363,7 @@
       "lastServiceDate": "20271231"
     },
     "cowichan-valley": {
-      "feedHash": "3f05e582657a2a1664cafae54fc23617393b11eb55ffb2feb74d95d129c67183",
+      "feedHash": "4511d9835ab5af4f85a13940ae798d15c73547754375549f5a74709bea4c5264",
       "lastServiceDate": "20270403"
     },
     "crawford-area-transit": {
@@ -364,7 +371,7 @@
       "lastServiceDate": "20301214"
     },
     "creston-valley": {
-      "feedHash": "c0a4401bc432a87a97326186ee76b8d303426a02125e8f1259c9ef5b5c5e3f88",
+      "feedHash": "1424ce4e307e27a7f603ddcbba9549f20a56fcc006ebb393675c8a26b9e8f7f4",
       "lastServiceDate": "20271231"
     },
     "cttransit": {
@@ -387,7 +394,7 @@
       "lastServiceDate": "20261231"
     },
     "danville-mass-transit": {
-      "feedHash": "4c566e6229951f1c2cce7fe409b65555ec21d165ed0cb9b20c380efff19583e2",
+      "feedHash": "377dc95e9044398c8bf6188ac6599eed9d73c61454a9f2984c72d4fb5f2fdb37",
       "lastServiceDate": "20271103"
     },
     "dart-des-moines": {
@@ -407,7 +414,7 @@
       "lastServiceDate": "20291231"
     },
     "dawson-creek": {
-      "feedHash": "ff3b12580bd7d91da38a58ef17a8f3ea17499b0484ada131ae4d0e4a42c336b4",
+      "feedHash": "005cdcc64bb877017db731b816c2d32a4a5cec35861d6fcae4753f1ad96d5f7c",
       "lastServiceDate": "20271231"
     },
     "dekalb-public-transit": {
@@ -431,7 +438,7 @@
       "lastServiceDate": "20501001"
     },
     "east-kootenay": {
-      "feedHash": "01133779ecd9e1242462614925981982907de10109597126f4758652e6fb5aff",
+      "feedHash": "b0e03f02eb01e325825be6eda62a84b6f42ef8764facaa667de2f82c4800fb79",
       "lastServiceDate": "20270331"
     },
     "eastern-sierra-transit": {
@@ -468,7 +475,7 @@
       "lastServiceDate": "20280930"
     },
     "fallsride": {
-      "feedHash": "2e2dfe1637b0c1e084a4780def393a48808bb3330dd20775b8552d668c0bdee7",
+      "feedHash": "8f5c8a1c5dcf7cb6f64cf7407282577c8d68625e8e7025008cadb494d8fc6714",
       "lastServiceDate": "20501230"
     },
     "flixbus-ca": {
@@ -482,7 +489,7 @@
       "readOn": "2026-12-25"
     },
     "fond-du-lac-area-transit": {
-      "feedHash": "240f9132a04becd0c35e9eee8055dd6a7563658eb3b6690706070f65663e16da",
+      "feedHash": "ffe0b62ec4cd80b285e0a4e2a694e21c98353418f45614e457ee68930f264e0d",
       "lastServiceDate": "20330130"
     },
     "fort-saskatchewan-transit": {
@@ -490,31 +497,35 @@
       "lastServiceDate": "20270205"
     },
     "fort-st-john": {
-      "feedHash": "1742c848e7beec121353be3cda229ab5ac0aa265837d4358a3d0c920f41d69df",
+      "feedHash": "04c53d724b50e2c3f1b11865ccf3f6c11f62815dc7b8d0e537a7b1d391a7adf8",
       "lastServiceDate": "20271231"
     },
     "fraser-valley": {
-      "feedHash": "026af8a67040b1de47e9ffd92b1ae4171769f61e7912c1c5205675b479e43669",
+      "feedHash": "3dec45c89f689a9ba5699444baad3ebc6ae95e6c23dda534157201a2f3e1f141",
       "lastServiceDate": "20270403"
     },
     "frederick-transit": {
-      "feedHash": "4f7754aecab6a37fbd88ffafdee518d3385d00c7a7fba1edb021b2440b9d6517",
+      "feedHash": "f31ebfb9346f20b30298d87987454376e2c561be72a2d9fe3e4f1b077a476156",
       "lastServiceDate": "20271231"
     },
     "fredericton": {
-      "feedHash": "2d7ea6d91beb0bd8004f9f475910e31265a28951667faf82b83a77fd020ca258",
+      "feedHash": "9b60aa8493d6b9233fbe766b783c198d668f0ba9bee511934a8f4047ef68fc96",
       "lastServiceDate": "20270410"
     },
     "fresno-area-express": {
       "feedHash": "1dc0a1d408db897bd241ff9129fbe9c416a1cffe13371385bfb2b31fab0e5281",
       "lastServiceDate": "20270110"
     },
+    "gatlinburg-trolley": {
+      "feedHash": "7b42a930bcf6afd53e5e8acf4029fb1226844acbca973dc37445eb751779d240",
+      "lastServiceDate": "20271231"
+    },
     "gcrta": {
       "feedHash": "e886ca5594adffe6a652cf54cdf848fc5b07e8e80484b3627cb0de08dedaeb4f",
       "lastServiceDate": "20270313"
     },
     "glacier-valley-transit": {
-      "feedHash": "fccf1b01caf1ec75e7ae96297c925f51de1127b701be67bb77ea264d37b41bfa",
+      "feedHash": "e1123e4750cfa4e405012142a19eda882bdc5ffc88459b347d7f40ffbe5e40eb",
       "lastServiceDate": "20501230"
     },
     "go": {
@@ -530,7 +541,7 @@
       "lastServiceDate": "20270930"
     },
     "gold-coast-transit": {
-      "feedHash": "6a986f19172486b51089f3a8a042bec4d12f4a383af56cea2e868deca48e1e62",
+      "feedHash": "d4004364218b9a009193421fd7fa39e52a39dd2f91ae0cbd4c79d207beeca614",
       "lastServiceDate": "20270102"
     },
     "gold-country-stage": {
@@ -576,7 +587,12 @@
     },
     "green-bay-metro": {
       "feedHash": "cdb830095e155a9a50331db2a2608aac4f4822ac1f1015901fd407dc7f5ec567",
-      "lastServiceDate": "20270622"
+      "lastServiceDate": "20270622",
+      "pending": {
+        "feedHash": "cc6bc848ac56111efc66d524e5c23639d1c69364e4b18d3f8f2bed33f5dfee93",
+        "effective": "20261226",
+        "estimatedWrites": 3396
+      }
     },
     "green-mountain-transit": {
       "feedHash": "6ada82509674d5064bb1ec7c0301fd8e3229e73c1839c1e198bc41c8f7e8ebde",
@@ -606,7 +622,7 @@
       "lastServiceDate": "20270424"
     },
     "harford-transit-link": {
-      "feedHash": "b75055c92d279cb5b001c46a88779e9e01ba46ecadea518dce64c3eb7b040843",
+      "feedHash": "51a61b76ef8bdbdbd80e694e499ca0d9ef1e0dd3818bd83f138d298418e7ff5a",
       "lastServiceDate": "20271231"
     },
     "harrisonburg-transit": {
@@ -618,15 +634,19 @@
       "lastServiceDate": "20270508"
     },
     "hartransit": {
-      "feedHash": "7f1e3685261799f4fb7d3abfddfa1c011468d1820dbd224da44fb71d3e271a4f",
+      "feedHash": "a1961cd82109da11110b8648429fe246f63451e3112e9e171cd5fbc9f78cb187",
       "lastServiceDate": "20271231"
     },
+    "haut-saint-laurent": {
+      "feedHash": "2696fc64b663d67d7769016f5fd2a6254af53adb89620739080f6da04062d4d9",
+      "lastServiceDate": "21001231"
+    },
     "hele-on": {
-      "feedHash": "7c0c053b5a1552d0b9ffcc361352770bfea925e4c4174e81cfadc01ba48ab8a2",
+      "feedHash": "c6f6bb22c97a0efa6ae15d7e31ed84caf72d27d7ec06c06181aabd92ab1d74cd",
       "lastServiceDate": "20991231"
     },
     "hernando-county-thebus": {
-      "feedHash": "2a18f7b3137214bde8d7aa76fa8ca3a06cc667a33e73e843d4a021fbf36ae183",
+      "feedHash": "50d518d9fcf2ec698dc7f5b4324e75eb56eb9d625d299dab715093a1ce2c7326",
       "lastServiceDate": "20271231"
     },
     "high-point-transit": {
@@ -634,7 +654,7 @@
       "lastServiceDate": "20991231"
     },
     "hoboken-hop": {
-      "feedHash": "7b95b566e994dc4e85b0d9c192023bc09548a307615eb71ee1564fff92872d6f",
+      "feedHash": "0d37e976059cfbb4f400df29d029b86fd45e5646c68f7027983b98b3b86630c0",
       "lastServiceDate": "20271231"
     },
     "hrt": {
@@ -666,38 +686,42 @@
       "lastServiceDate": "20991231"
     },
     "irvine-connect": {
-      "feedHash": "cd1393afdbc3c31137e0f205e60c7a2f8d1a61facd6d8773dd1af2bd02a88046",
+      "feedHash": "d36ef77e8ef8ad5637b0a5d6e135938de30262d7772a247a7a137332dac006a0",
       "lastServiceDate": "20271231"
     },
     "island-transit": {
-      "feedHash": "3430d2783cbe441a3d65b668830d648dae384b7e4030fa1a324d285a4776cdfb",
+      "feedHash": "f08d2b368f8f3ab63bf3768f52513a378358a10aafa2b327675c06950ecb504a",
       "lastServiceDate": "20270501"
     },
+    "iu-campus-bus": {
+      "feedHash": "f284f650f8cfa73e64c807776368b54d78c7ed6b2e19ae2bfd43543ea7305106",
+      "lastServiceDate": "20280101"
+    },
     "janesville-transit": {
-      "feedHash": "9ab8d4578d602b882d7284132d8c702cf9c26ac362b1d6c364b4f945b3d410ba",
+      "feedHash": "8e80104aab4010023d859e5578fa8a71c1d89e41606a0ff363a6b98182ad86e6",
       "lastServiceDate": "20271231"
     },
     "jump-around-carson": {
-      "feedHash": "da2c0c9c44a4251bfd48b2f6bab11e41c2b49e6b9ddb30af3bdcb67a74e8b27f",
+      "feedHash": "16b31b9975f24515a397ae956664f5cc80a591aef906aaf6ecf6b9a9ea03d01b",
       "lastServiceDate": "20321030"
     },
     "kamloops": {
-      "feedHash": "c8331ba9980511569133c1089487e5d294c8b6592d26e93cd969045c78547809",
+      "feedHash": "f1b1949bb01d180797366f290967b1c509dc5f21e9eea88f9ff8e2f8148f61ca",
       "lastServiceDate": "20270424"
     },
     "kanan-shuttle": {
-      "feedHash": "d645cd942bb8d5266c52f20af22177a75389e0b9897afd1cd1c4fe8ba6eb734a",
+      "feedHash": "1a24e36ebe4b7ab45a5cd008c2b27b0f7f98f199b75d394cf99b8d88c3b35bc6",
       "lastServiceDate": "20991231"
     },
     "kasper": {
       "feedHash": "b7966d83a3a42e2cd8194283fc7dbbcd21e284353bb3d165db51466d36078c62"
     },
     "kauai-bus": {
-      "feedHash": "306cd07be580ff5d5dff4fe9f528b5ffbcf6db20c84665b397883c326753ac40",
+      "feedHash": "347fb2da67190f13229a17b7855a94fe421f8953762bf37dc2f6fee547b0f872",
       "lastServiceDate": "20991231"
     },
     "kelowna": {
-      "feedHash": "175cf6868d8e067bb1fa851e722e01fc6d561f0ebf2d67cc4d5851481ef8d975",
+      "feedHash": "d2eb3895e4a2565d3b9e1e55aba9d97f3788042844402514d352c545be2eb01c",
       "lastServiceDate": "20270424"
     },
     "kenosha-area-transit": {
@@ -705,19 +729,20 @@
       "lastServiceDate": "20991231"
     },
     "kern-transit": {
-      "feedHash": "ced5c2d47ad50ca4194d0e9649f848791aa23928e6d75d6118588d3abbc07e5e",
+      "feedHash": "303fb1b7c5c736246cde03296560b53e94358885b9ec83463e50aff7084a236f",
       "lastServiceDate": "20270710"
     },
     "key-west-transit": {
       "feedHash": "6d70afb325da70e48faee96b06581ffd8d50dfc1b08bd2b4d7507623516a85d1",
-      "lastServiceDate": "20271231"
+      "lastServiceDate": "20271231",
+      "failingSince": "2026-12-26"
     },
     "king-county-metro": {
       "feedHash": "c230362bd60406d558a431dff07965f490d0bd5095d9161d6bf0c8db51a509a3",
       "lastServiceDate": "20271231"
     },
     "kingsport-area-transit": {
-      "feedHash": "fd947bf8f19cd8e4c4c6989697c93336c3dded5ddf2eec45aa5cf4a41af912cf",
+      "feedHash": "5aeb44bf7e7223b600464302f4b29b6b3a8a585d9a58cb093649fe9353dc2ce9",
       "lastServiceDate": "20501230"
     },
     "kingston": {
@@ -725,7 +750,7 @@
       "lastServiceDate": "20270502"
     },
     "kitimat-stikine": {
-      "feedHash": "155755857c8563a684903a195bbda59e07c045dc58207c354d60a8c647612fe3",
+      "feedHash": "48e752683cfaebbef47dd0dbdb047ad1abec673eab5ad339ececee74d7daf6cf",
       "lastServiceDate": "20270626"
     },
     "kitsap-transit": {
@@ -741,7 +766,7 @@
       "lastServiceDate": "20991231"
     },
     "ladot": {
-      "feedHash": "dc7442a6a3b477c600f91ffd6dc6a1a2f2d22fd19bdc23196b5bb8fb49c92b89",
+      "feedHash": "b816b0064fd331b19f74ff1987666e95d8686480f313364caef2232de272446f",
       "lastServiceDate": "20271231"
     },
     "lafayette-transit": {
@@ -757,7 +782,7 @@
       "lastServiceDate": "20270124"
     },
     "lakeway-transit": {
-      "feedHash": "d17e4d223393ac8736d7d34990230220a2881551a7dd757044907415b67240dc",
+      "feedHash": "de9e52286a1f3a909b76cd7c0da64bb49a7c2398e983f54cebf8e2d94ec2f8f1",
       "lastServiceDate": "20271231"
     },
     "lane-transit": {
@@ -769,15 +794,20 @@
       "lastServiceDate": "20270124"
     },
     "las-cruces-roadrunner": {
-      "feedHash": "a01cc26f20dd16902017362c10aa1cd72e8b05ecd5fa65016efb93fa13eba6fe",
+      "feedHash": "c7cc77f9a1e21e7865dd924b500303eb23e24c1c79f51ce43309e9a2eb085719",
       "lastServiceDate": "20271231"
+    },
+    "lebanon-transit": {
+      "feedHash": "428a86a0790c3afb56c3fb7e4d9fafc1bd1aca82dec0b93250a0419731833c8e",
+      "lastServiceDate": "20281230"
     },
     "lethbridge": {
       "feedHash": "30ced318b3192b619394b422c2eafd188c7761234608adab2b31101f4207cdba",
-      "lastServiceDate": "20271231"
+      "lastServiceDate": "20271231",
+      "failingSince": "2026-12-26"
     },
     "lewiston-transit": {
-      "feedHash": "03730ffbba9f56f8db45ab50941b1c128c1f0c2114fa545f2f47a1f0f2c1698f",
+      "feedHash": "311c358f73f69da125ada0d0c92e85deeb5fdd75702ecaf6953a6b8efda5b76c",
       "lastServiceDate": "20271231"
     },
     "lincoln-county-transit": {
@@ -820,7 +850,7 @@
       "lastServiceDate": "20270206"
     },
     "macomb-go-west": {
-      "feedHash": "0aeaf9af3e66bd2f3844229ea783e446031c38137814d1d37abc617366928827",
+      "feedHash": "90750dca999ea91753f734f961e3812ea784d52516b910ab83e845eea77dfe10",
       "lastServiceDate": "20271231"
     },
     "madera-county-connection": {
@@ -835,28 +865,36 @@
       "feedHash": "03c4c29985d9783db1f1b1ef2534dc69377bfad19343b9211cf8bd144146bb8b",
       "lastServiceDate": "20271231"
     },
+    "marc": {
+      "feedHash": "319b25bb50862433118bbc9c1d2fa113e5e5e6d4b3d6a1f0f8d2f14075968fc6",
+      "lastServiceDate": "20271231"
+    },
+    "marta-bus": {
+      "feedHash": "a3843ef1cef80d3b512e8fe1190fa2409c0112660c6ab71613fd481cb0775e63",
+      "lastServiceDate": "20270416"
+    },
     "marta-rail": {
-      "feedHash": "481bdb163326def1fad84d4323874179295d6d9f1fb712b609f9e17ab68de41f",
+      "feedHash": "f51c2af77f50f23d72659c9a351b810eb7cb3fe478ec2720d32efbff41ca3733",
       "lastServiceDate": "20270416"
     },
     "maui-bus": {
-      "feedHash": "d1b309e543f6d7d92745a4e292c3a329a7c400a0077daa0d70051ff07fd8436d",
+      "feedHash": "5a62443bd8fb49b1e7be5048b9d01ce6783229ca8dbccc9acce7d222f4c8f6e6",
       "lastServiceDate": "20991231"
     },
     "mckinney-avenue-streetcar": {
-      "feedHash": "542014adca94b3b3e9d83a0ce13318ee2288e668a6af8a4b7da952c7a0fe0261",
+      "feedHash": "8bee3d4aeab1b59a3efc9f45c33f0c28e8efe1c4563005fe70ad20d5f16682b6",
       "lastServiceDate": "20270520"
     },
     "medicine-hat-transit": {
-      "feedHash": "75753980d9c815fe5c5b7e7874950fd6513b7b6bd208e879c073a8f5006d5bfa",
+      "feedHash": "105c4e5e627ff0890b807cdfd19b50789d0f4408407899a033af6c81563ddfa6",
       "lastServiceDate": "20270131"
     },
     "merced-the-bus": {
-      "feedHash": "8985db06a76e092d9e5c6a8b2aa5e7a26fb1ef9f20a00e242300316315e909e7",
+      "feedHash": "cb3e416d6faf6d3f8c589120a9d99e05910fcd14e64c8cc086c4b1ab8aedc264",
       "lastServiceDate": "20991231"
     },
     "merritt": {
-      "feedHash": "df23d123f3ff68fb510ea3a0dfdda7a23b4c5070f674026cacdef4c68f0acac3",
+      "feedHash": "dcb278058ab3200efd096efa347bf317144e95553e6c621e18775a01221144b1",
       "lastServiceDate": "20271231"
     },
     "metra-columbus": {
@@ -874,6 +912,10 @@
     "metro-transit-minneapolis": {
       "feedHash": "3cb67c6eda885fb9b98ede00a1850830999eef31260c44b26879d2a1c680a8de",
       "lastServiceDate": "20270205"
+    },
+    "metrobus": {
+      "feedHash": "5b561c41a2b4d71cee4df2c04d1689b083aa0696f71b29136e0797003845e360",
+      "lastServiceDate": "20270103"
     },
     "metrolink-tulsa": {
       "feedHash": "f35800043e20ada00f1d4ab111111dd9494f5c2142be526300d95d908cdefec6",
@@ -896,7 +938,7 @@
       "lastServiceDate": "20270117"
     },
     "montclair-shuttles": {
-      "feedHash": "2d5a608a4d50a9b82f1c4c997a58ef4dd69be111a7bc9d7d14451300eb806b31",
+      "feedHash": "230a2346c73cb8e796c7f0da2e491d35270f221c0fb715c27471f07caab66fba",
       "lastServiceDate": "20270630"
     },
     "montebello-bus-lines": {
@@ -904,7 +946,7 @@
       "lastServiceDate": "20270227"
     },
     "monterey-park-spirit-bus": {
-      "feedHash": "5d4b959548736d2fea0556901fb0da01ea32c0327ed1f9abdab19668ad6d8fee",
+      "feedHash": "76c8d78695ec9e236fdc1fa320fd6762a9b7bb8e515860df26550d3e2f11a939",
       "lastServiceDate": "20271231"
     },
     "monterey-salinas-transit": {
@@ -912,15 +954,15 @@
       "lastServiceDate": "20270226"
     },
     "morongo-basin-transit": {
-      "feedHash": "246fe82e94d0027d3d0ea2c323d0c5acfc36481247fe3cd091f31fafec13d0e3",
+      "feedHash": "636c0b694a058779440f466f63cec56cfd31bb47a8394217c7e26305906904ce",
       "lastServiceDate": "20270630"
     },
     "mount-waddington": {
-      "feedHash": "237e4d3f6ea9ebe0b381195692e35b7e871b313fb56563626f617f83097dc8d7",
+      "feedHash": "785bf702d33e28507095a0946d4b5149dcd8055ff1671616a895d8de3bd51819",
       "lastServiceDate": "20271231"
     },
     "mountain-line-flagstaff": {
-      "feedHash": "883476b7e0b98bd21500edbb0912f88998ad78e2cba452d472e29fb2748d830a",
+      "feedHash": "1fdfe4aa48e211b408235b6e5429493f41744de4497c54276fe702cb1524d1ad",
       "lastServiceDate": "20991231"
     },
     "mountain-line-missoula": {
@@ -928,7 +970,7 @@
       "lastServiceDate": "20270215"
     },
     "mountain-rides": {
-      "feedHash": "cef293dca56abe8a946171c4a28dbe4763c0b30e91499ca3a7c10d325e345405",
+      "feedHash": "af20c3ab146a710c2dc9cf4427710bf767073976617d130128c6ae90057b6b87",
       "lastServiceDate": "20301230"
     },
     "mountain-transit": {
@@ -943,12 +985,16 @@
       "feedHash": "e433bfaf174422e84c6dc616b3be519f0baaeeb35ccf57353c3a26d4961200d1",
       "lastServiceDate": "20280130"
     },
+    "muskegon-area-transit": {
+      "feedHash": "95120e3e5d817350c0984a5ad91407fe17e090ffa62f2af019bcf2a83fe0e9f6",
+      "lastServiceDate": "20271231"
+    },
     "mvta": {
       "feedHash": "31aee52fc1b1d48ccae75391d80fe4a8c047d5d724b8c5ad81a151ff279b1271",
       "lastServiceDate": "20270131"
     },
     "nanaimo": {
-      "feedHash": "cb05f2873f30ce5df99272b688390065466c70aedb2d47db9171d7cfc4420776",
+      "feedHash": "a4ffa7007c8ddf72703d7c63285ec9aa7892ac5e2461f5651d1c93968f9b46ea",
       "lastServiceDate": "20270410"
     },
     "ncrtd": {
@@ -960,7 +1006,7 @@
       "lastServiceDate": "20271230"
     },
     "new-river-transit": {
-      "feedHash": "20821cd42321f50d060e187d100b27e2e97e122e3ed9ce0b643464b373acb1f4",
+      "feedHash": "a5ce8f032fcaad68c64c283f4e2ea02cf7a0d9f78b9adf7281df43e28b185d07",
       "lastServiceDate": "20271231"
     },
     "nice": {
@@ -972,7 +1018,7 @@
       "lastServiceDate": "20270926"
     },
     "north-okanagan": {
-      "feedHash": "a0fba828bc40ae6bafba3ca94f763d723445e051a67e92dfd938d497adac388d",
+      "feedHash": "b588cb7c30f9294999292186f23dc4864bb1df137d10bfa8fb760d21e4469f0c",
       "lastServiceDate": "20271231"
     },
     "norwalk-transit-district": {
@@ -994,11 +1040,11 @@
       }
     },
     "ny-waterway": {
-      "feedHash": "09ac0ded45978cc143c84788068c1698085c18911243fc5e329a0b619c62b340",
+      "feedHash": "e2365096f17aa2761b1509a7548abf1e99b283f1f29bf9f6500baa556c150178",
       "lastServiceDate": "20271231"
     },
     "nyc-ferry": {
-      "feedHash": "511b6b01e44d100caef296305d45fa720ad025923bc41ece916ec04d0b6a5a19",
+      "feedHash": "025024f92a3f64fa016a9ba83d8218267a4797bc74b0a4f62de61ef969f35be7",
       "lastServiceDate": "20271231"
     },
     "oc-transpo": {
@@ -1010,11 +1056,11 @@
       "lastServiceDate": "20270213"
     },
     "ojai-trolley": {
-      "feedHash": "d4450f80eb78e7207af6e42d1094fc95d690831ff96b20cea4b08270df83ab2e",
+      "feedHash": "ac315d6338c62a40b610e1b75b9d4e531598ab7e68487a8e3140b38ab6de546d",
       "lastServiceDate": "20270718"
     },
     "olean-area-transit-system": {
-      "feedHash": "0404e7de8a36a3eb50cbe8880e7108fb321ef1956747af7d424f34c5985ed3f2",
+      "feedHash": "47c7f103fe4f0873e02632249aeb0234359bab4f5bf4731d4849a2ac867a01d0",
       "lastServiceDate": "20271231"
     },
     "omaha-metro": {
@@ -1026,7 +1072,7 @@
       "lastServiceDate": "20271221"
     },
     "orange-county-transit": {
-      "feedHash": "bf701d68a815542d7ae84740349d17bccb4656cf2ed8f1ed361c6be8631efdd4",
+      "feedHash": "d558a87dca312f374e07de7ca3c3b71ff185b8a9deca5c7a81c8ab05169d0f3a",
       "lastServiceDate": "20271231"
     },
     "orangeville": {
@@ -1042,7 +1088,7 @@
       "lastServiceDate": "20280115"
     },
     "ozark-regional-transit": {
-      "feedHash": "fcb15cc4f110e52405cb82eb137173e513513e7ea8dec5983151f732484a8c49",
+      "feedHash": "b398271711d90098baba671734ea9b3df4732f056f671f0ca14062db500b2acf",
       "lastServiceDate": "20271231"
     },
     "palmetto-breeze": {
@@ -1050,15 +1096,15 @@
       "lastServiceDate": "20991231"
     },
     "park-city-transit": {
-      "feedHash": "c27d129f9ea62ae677d823690592e53bdc30f648978860f7a2c87706a053db46",
-      "lastServiceDate": "20270222"
+      "feedHash": "c6b738553529edfd591a9e171a26a2700fb7f21d740b74249420de4b6f8603a0",
+      "lastServiceDate": "20270223"
     },
     "parta": {
-      "feedHash": "575c9a8140c61ade5c057d9c2fc40b4070ecd4e982d43373c7c59389b44a3a8b",
+      "feedHash": "473fb4819af02c841d184a7e2ac9c6c7ce88e7f965f04e2cee9c558ebb5c1e66",
       "lastServiceDate": "20270116"
     },
     "pasadena-transit": {
-      "feedHash": "69ef8cf369f3008241cdfeed12c202bc154186a0c186eb6cc9b04d1f84992577",
+      "feedHash": "063526253d75f35eb885c7623025afa9d74ef33dc2a2a91312fa80c7d992a2b6",
       "lastServiceDate": "20271231"
     },
     "path": {
@@ -1066,16 +1112,16 @@
       "lastServiceDate": "20260601"
     },
     "pemberton": {
-      "feedHash": "86f2dcd09d3b74d3906a7e727b8b3778429888b2916dd955eadb9713604fb94a",
+      "feedHash": "823150847dbcb16b27b0cc29fb37ea67cf76248319bf3cd7b05d2dbdd4f78d1b",
       "lastServiceDate": "20271126"
     },
     "petaluma-transit": {
-      "feedHash": "4e870c198df18f5405fec615afccf1c5cfc4124e58d79641e47b4f6b9840427d",
+      "feedHash": "4010b67c87e3277eac141a82b190cba40e3809511e8e21357af750c1aaaa2934",
       "lastServiceDate": "20991231"
     },
     "peterborough-transit": {
-      "feedHash": "c16f8a8c5a4cf62fd506b257068b408522bd5f31c0e42b12de454e4363e03eb6",
-      "lastServiceDate": "20270323"
+      "feedHash": "410cddb5506d3ee06e8b65cfb04386122ba157fee3d9dd4aa9340512e2f62df6",
+      "lastServiceDate": "20270325"
     },
     "philomath-connection": {
       "feedHash": "89a395f958259b25e2f5e53446f7e1690b1b1f37a661f652c21a3da2638264d5",
@@ -1090,31 +1136,43 @@
       "lastServiceDate": "20270327"
     },
     "plumobile": {
-      "feedHash": "354829bba480ebdad3004ed2ca5ddad5029f147f8ef656b159c3f1500567456b",
+      "feedHash": "f8151c49f24079f5e5e219f60618d14fac584971c91ae65835bf2d7d2caea914",
       "lastServiceDate": "20271231"
     },
+    "pocono-pony": {
+      "feedHash": "d11f62e1274c3912a1e24177c650c2b29cd34422bc3c343fe3cb2ff1f5cc464e",
+      "lastServiceDate": "20270403"
+    },
     "port-alberni": {
-      "feedHash": "f0b8a5859f2209b947b82a21ab5f18e9eca5784b972ae5e202cb672c56cdb539",
+      "feedHash": "00d170de72a618883a269a2342a035c4479a02d7bc3a50f675c669ce39369c06",
       "lastServiceDate": "20270331"
     },
+    "pottstown-area-rapid-transit": {
+      "feedHash": "d849fcf483d82ad4e6c78aa25d2525b8659106e72aa45c2a9c5296fcb2836857",
+      "lastServiceDate": "20271231"
+    },
     "powell-river": {
-      "feedHash": "73fbd00daf255ba830634a20dfde8071d0fa9a3967be1a6a1df2b3ab52c1bc85",
+      "feedHash": "3fe20ab4b86677417a5324a8d7bae1d2ac3a3782949b03617e6484e0d0038143",
       "lastServiceDate": "20270521"
     },
     "presidio-go": {
-      "feedHash": "e48f92864129abd3304dfe8654a1da0be70a6c6627437704108e6be6079de67e",
+      "feedHash": "908c56ec24a130b677457318821c45d640e179d8ff96d551333ba9eccf9101c9",
       "lastServiceDate": "20991231"
     },
     "prince-george": {
-      "feedHash": "ca8e753bb16e67b7cf7e7185d71279c01611b7ce4592f466cadef6b887735a5b",
+      "feedHash": "9b3ede04a0136609223d1d84e6f044a13a35fb1af202cc4cc21eae99c215842c",
       "lastServiceDate": "20270424"
     },
     "prince-rupert": {
-      "feedHash": "f9375bf3054c00d6b5c0f8f4ad8a3355666e283662cb69d46af82aba1dac6aaa",
+      "feedHash": "48757bbfcad36da43114e8bc7f8f6ba26504fcf00a83bdfdb428ad4abbbdee8c",
       "lastServiceDate": "20270626"
     },
+    "pueblo-transit": {
+      "feedHash": "556e200e7734007e5141276d76b94aaf84792a507ab091748eb8511851ab4737",
+      "lastServiceDate": "20270301"
+    },
     "pullman-transit": {
-      "feedHash": "80e983186930cc0d7f359a1f685de4012a4f39210ebda3c462fc331d72e05c97",
+      "feedHash": "d9623813db3472d6f1640c3f9f2097704b73b8ef195da8e72605cfa369fa2554",
       "lastServiceDate": "20270508"
     },
     "pvta": {
@@ -1122,7 +1180,7 @@
       "lastServiceDate": "20270306"
     },
     "quesnel": {
-      "feedHash": "338fbe2dca86a35084aaf0b88e0114550d80c87017a3ed48dab5b469e3bd36c5",
+      "feedHash": "bbac6a78e081af835eea065d4b0cae52f65f46779d9485d201691a6cc025cce7",
       "lastServiceDate": "20271231"
     },
     "rabbittransit": {
@@ -1130,7 +1188,7 @@
       "lastServiceDate": "20270531"
     },
     "razorback-transit": {
-      "feedHash": "6224761fe7bbdc31b23e7f666e5c8d1925ad19c96762272baff02b5ee710fd98",
+      "feedHash": "29f4f895a52833301f54fcbb79381368c87d5bc4843eb57751acff8eb64ff4d8",
       "lastServiceDate": "20271231"
     },
     "red-deer": {
@@ -1146,7 +1204,7 @@
       "lastServiceDate": "20270109"
     },
     "revelstoke": {
-      "feedHash": "f70c2e0dc67096fccbf4f971d606fe13507a4e0429eb9a42bd52f2fbcbde5183",
+      "feedHash": "c894a504e1e724e26675df4ccbc9195ef1fa4328f9f15789a086ea547b836add",
       "lastServiceDate": "20271126"
     },
     "rfta": {
@@ -1174,25 +1232,24 @@
       "lastServiceDate": "20270318"
     },
     "roam": {
-      "feedHash": "ad84fec7075b4d01a800f733226446c0f1143b955f9f4a7362abc4f405fe0bf6",
+      "feedHash": "59c386495b1c56b90de17c0f8a28ead4c2fc7c038950d96601baafe38e5422a2",
       "lastServiceDate": "20270228"
     },
     "rock-region-metro": {
-      "feedHash": "be74ad2b66ae85b1077732b199ab141c7b5fcfdfc8f722cfb42551e57677e510",
-      "lastServiceDate": "20270328",
-      "pending": {
-        "feedHash": "d536e527600436eeb18094ce75fcd2e7ee0296ac90fe0b8181b22dc66e799baf",
-        "effective": "20261225",
-        "estimatedWrites": 4
-      }
+      "feedHash": "d536e527600436eeb18094ce75fcd2e7ee0296ac90fe0b8181b22dc66e799baf",
+      "lastServiceDate": "20270328"
     },
     "roseville-transit": {
-      "feedHash": "6b00aa3a811f86ef531a68aa80ea082f862a7cec66730ee24a107734474f6ac2",
+      "feedHash": "8204cbd16099d08b795ed455f6aa70198719622276e1b22d976204b3c7f75a4a",
       "lastServiceDate": "20271130"
     },
     "route-130-connection": {
-      "feedHash": "966ecc9d484641a93f7e967cc2374a9aa2e14dc6ceac152358f4f06a856b279c",
+      "feedHash": "94d964fda7f4ca55acd8c5af1cd1191353c093957390224f3e97991336303f61",
       "lastServiceDate": "20271201"
+    },
+    "rouyn-noranda": {
+      "feedHash": "fb0fb31bc929bc015edf90084d442f2bf5f6f73f5bc2a4a2bdf7484c3dbfc320",
+      "lastServiceDate": "20991231"
     },
     "rta-central-maryland": {
       "feedHash": "ddbbf02dbe56b685d42b47fa9893dea20b3d1dd562c4228ce0ff05c17d7b3399",
@@ -1214,8 +1271,11 @@
       "feedHash": "d41d5e60a10ee6cb6256316180f67d6b637a967d26c6b3c954cebdd3d82cc193",
       "lastServiceDate": "20270404"
     },
+    "ruraltransit-thurston": {
+      "feedHash": "67939be31ff8c0e4f4b9b427f2aa1fe763a4b2ec3343c795951f950da97c61b9"
+    },
     "rutgers-nb": {
-      "feedHash": "6034e4df9abcb53c21d21e597348cb3b258e66eec01482f96189d272b3bc2086",
+      "feedHash": "c7cda7a4a947077668257f649e8131f60f3ef6571c667ba9646fa4b80cd0a321",
       "lastServiceDate": "20271209"
     },
     "rvta": {
@@ -1226,7 +1286,7 @@
       }
     },
     "rvtd": {
-      "feedHash": "3c723009a1502db7ceb87bfb5bbea239461583eb9a76f2eab54d496f4efdf4ad",
+      "feedHash": "a02f6c212dc8d5bda6eaf1a96579e941e00f498269ecf10f7f6c5410a4a08b65",
       "lastServiceDate": "20270607"
     },
     "ryde-racine": {
@@ -1235,14 +1295,23 @@
     },
     "saguenay": {
       "feedHash": "097f1705024e90125cfc184369d66e7b9b99ffb95efb7e2d94d1806b487f6065",
-      "lastServiceDate": "20270404"
+      "lastServiceDate": "20270404",
+      "pending": {
+        "feedHash": "a4fbecaba0776a3d67522c3ee4842fc515b85bbb269d1baf4a99cbdce906ab38",
+        "effective": "20261226",
+        "estimatedWrites": 4
+      }
+    },
+    "saint-hyacinthe": {
+      "feedHash": "9147d7588c5d3a7789145f375f5a77e4ae56ae335523c770af9ad29808c2425f",
+      "lastServiceDate": "20991231"
     },
     "saint-jean-sur-richelieu": {
-      "feedHash": "ad3f5732944b7ce0dfb834444c2e4c6fda52e658f354a581843d404089b56492",
+      "feedHash": "5e30bb0caf1fa74cda3fdf438fa4ae968f29a11518d2339784b5c1293e6d294f",
       "lastServiceDate": "20270103"
     },
     "salt-spring-island": {
-      "feedHash": "c3e87fcab666cd2b1cecf9766e80bb7cf360be8b24eaa77acfb6f8fba339b0f0",
+      "feedHash": "0e576df507316f36c81fdcde4c036df569e60c50f08c1d3f3de365901e9c570f",
       "lastServiceDate": "20270430"
     },
     "samtrans": {
@@ -1254,11 +1323,11 @@
       "lastServiceDate": "20270123"
     },
     "sandy-area-metro": {
-      "feedHash": "40273b0c8ac5ee4c91f95d5dd6c30f6e362df7c37788b409d59a3eef38549895",
+      "feedHash": "994c01f584b1b26057e706793dde177040dee1319e362ad4dd37cece4d98ff87",
       "lastServiceDate": "20271231"
     },
     "santa-clarita-transit": {
-      "feedHash": "91737155b96470bfd71396c0b3670cd928cfde6e513921b257b43b4ae0cf9cab",
+      "feedHash": "bb33b6fc23e6c78c3099f9fd1aff190929b14ae231113efe2e5eed57d7443d1b",
       "lastServiceDate": "20271231"
     },
     "santa-cruz-metro": {
@@ -1266,11 +1335,11 @@
       "lastServiceDate": "20270224"
     },
     "santa-maria-regional-transit": {
-      "feedHash": "f606d5dac12a857f53425262e906bccbc7d3c663623cadddc10a0c1f28cbec50",
+      "feedHash": "261546ad0f9c9a7990fae442ff36f0515bed41abf6b996802ed779b9755d2fcc",
       "lastServiceDate": "20280104"
     },
     "santa-rosa-citybus": {
-      "feedHash": "d2832bc1dc8f99bdb55cfb0362fb531a3da2b68c0a03d5608f2b39c4170fa7d3",
+      "feedHash": "2b8db2677ea6aed6a728a3178035df8d88e8993c841dd27933dfcc86b90f4a16",
       "lastServiceDate": "20270213"
     },
     "sarnia": {
@@ -1296,7 +1365,7 @@
       "lastServiceDate": "20280331"
     },
     "scrtd": {
-      "feedHash": "fbbddd617021d84f6ecb090101b7f26d3c3d651a959cac3578cc986c720b5195",
+      "feedHash": "9a6390a1e058ef6782ab13799bedd98f32209cfb86d07356299914391b936efb",
       "lastServiceDate": "20271031"
     },
     "seattle-streetcar": {
@@ -1304,8 +1373,12 @@
       "lastServiceDate": "20270326"
     },
     "seneca-transit": {
-      "feedHash": "58468b1ad88f61367564d1f6f4a193c5565d9bccd1e684b2962ede0282e22ebe",
+      "feedHash": "7dd8f5983c556240db0041adea94eb90070180f95656b5f7f97f4735341918c5",
       "lastServiceDate": "20271231"
+    },
+    "shenango-valley-shuttle": {
+      "feedHash": "1ce2534759e00b2ab84f90a0685d9675123ecf4dc43e91d926e7723d1d829a20",
+      "lastServiceDate": "20271224"
     },
     "sherbrooke": {
       "feedHash": "892e3242258d134f316c5db3f3ea2ae064d8f5053ac68a79e24c9a81dd4fcc94",
@@ -1316,8 +1389,12 @@
       "lastServiceDate": "20270528"
     },
     "simi-valley-transit": {
-      "feedHash": "b1126859e9955b584e0f739ef4e620ffbb37cc90a6ee747425d9ad577f993b21",
+      "feedHash": "89dc65b6a39929e1876a5b024bd7c0a0bc298dc083cc66526e674a4863391257",
       "lastServiceDate": "20261231"
+    },
+    "sioux-area-metro": {
+      "feedHash": "9f038e614530066930cd564ede7d24487225fe50f8b566907e288adefefcbe2b",
+      "lastServiceDate": "20271214"
     },
     "slo-transit": {
       "feedHash": "4b78e9fb8daa62f8380153783e073bdd3fdf519c138ece0c9957e5f55c0452d8",
@@ -1328,19 +1405,19 @@
       "lastServiceDate": "20270110"
     },
     "smithers": {
-      "feedHash": "84b9163ab283829e6cdee202e2845cba46dd77cd81a65b8daa8fd1b534b33b4a",
+      "feedHash": "7cfa5c40c4812eb5d9508837bc5af0de31f839b60b3239023eda69ad63fc4586",
       "lastServiceDate": "20271231"
     },
     "soltrans": {
-      "feedHash": "fc128528b2378306f712a740a8504275aec859dabb566861a41c4a0222aebf99",
+      "feedHash": "7ac02cd67b36d755ebe97b503ac0a0e187b4e0c6b1ce51cf1f25a6a9b79168fa",
       "lastServiceDate": "20271231"
     },
     "somerset-county-transportation": {
-      "feedHash": "f7c745549fe088da8cf2008eb7cc6e74643d1b149c8459d964f95a9f2249631e",
+      "feedHash": "eb06b686c3c904481debe438de00c0b997b5e8a7120174bdb8dcf5f2d78e98c3",
       "lastServiceDate": "20271231"
     },
     "sonoma-county-transit": {
-      "feedHash": "4054a217c47ca0ecc9558dba015739e4513e3c2947af2ca3da375b7d63c58255",
+      "feedHash": "17ce8f4cf6aa36ab6200d964ef0c6afe99a2cd34c6cd9a62b8e78fb0c973ca81",
       "lastServiceDate": "20270213"
     },
     "sorta": {
@@ -1348,11 +1425,11 @@
       "lastServiceDate": "20270306"
     },
     "south-bend-transpo": {
-      "feedHash": "5a8f6f2ccc55defadc1d00eec56b91e98873c686436703d2798922d5995170b2",
+      "feedHash": "f0757b1cd8fb39abbbb038c65ccd0ee71cf65ce83de39e4b7e4bc422f9e45ac7",
       "lastServiceDate": "20271231"
     },
     "south-okanagan-similkameen": {
-      "feedHash": "51998cd71c75e3d33ccc77c1b9c26df4703601c0a662c619b11174f83e8b818a",
+      "feedHash": "eb4c595342c68b21c5a9763e7cbb65cdd156116be8b6ebe908128cdcddb197f7",
       "lastServiceDate": "20270703"
     },
     "southwest-transit": {
@@ -1379,7 +1456,7 @@
       "lastServiceDate": "20270205"
     },
     "squamish": {
-      "feedHash": "7e0d6dadea8c5d1e3decc1fa4d5ae604e2f1324734f8f7e52a1fffa3e26baa9e",
+      "feedHash": "8ffcd43a9f8f53c2e21e07b1b5f25251dbfc62835f688fa1ebf87ba3f81bb623",
       "lastServiceDate": "20270614"
     },
     "st-albert-transit": {
@@ -1391,28 +1468,36 @@
       "lastServiceDate": "20270327"
     },
     "st-lawrence-county-transit": {
-      "feedHash": "dce37ac48ffc2f8aa4d7b608dc82b5e2866314230b0321c7d217bb00683406d5",
+      "feedHash": "f2f49a1e986c706353405df946112325aa78c15241bd173c5c658e72d505b33d",
       "lastServiceDate": "20271231"
     },
     "st-thomas": {
       "feedHash": "75c37c1df0fbfe052f82325b45569ed80b54be26d11d64075c2460df97acae5e",
       "lastServiceDate": "20270526"
     },
+    "stanford-marguerite": {
+      "feedHash": "a33c379e3dc3bd65502bbdddcb75148fe70a55872adaeb6c132d591b6b4facc5",
+      "lastServiceDate": "20270926"
+    },
     "start-bus": {
-      "feedHash": "41f2059607a0a1c83e691aa5bbb00b4117cb155734c9d1629e97ed7d138e3288",
-      "lastServiceDate": "20270123"
+      "feedHash": "bd0df1407c829402615e7d62c6694f91f9750c243e0565cac3f2930a9bb93e63",
+      "lastServiceDate": "20270124"
     },
     "startran": {
       "feedHash": "e56445a734661c17460f5e7d032d3990a3a1cdecb39cac6e9482c2fbc2d91714",
       "lastServiceDate": "20271231"
     },
     "stc-pierre-de-saurel": {
-      "feedHash": "97b8eb6183a1dbdb1e69da7322bd2824dffee0259affecf613f11d11ea9d0fce",
+      "feedHash": "5d57c86294effaac504666f9ed0d5000e3fb1f7e1b5bc1dae9ad6abd0acccab5",
       "lastServiceDate": "20261231"
     },
     "stl": {
-      "feedHash": "e03a7f6aec19d5e9d1b08aa0efc01118064812bb24098c1bb5b0f822dd1b5b48",
+      "feedHash": "ab9cf095d0093b75e95a6f2bb72cf7afe8330ec2af2d31ad83b8f2eebd9d2528",
       "lastServiceDate": "20270319"
+    },
+    "stlevis": {
+      "feedHash": "8e6ecb1a664271e4758beeb9c10bc545831a8faafa1ebcb9508ed9ff40f50258",
+      "lastServiceDate": "20270307"
     },
     "stm": {
       "feedHash": "89485f1bcab9b823a85a9ba3cbed000ae874d02cbb8390a9e75da5ad83e9d0f6",
@@ -1443,11 +1528,11 @@
       "lastServiceDate": "20270130"
     },
     "sunline-transit": {
-      "feedHash": "3c1d379173c1703beddd551b9eb7713ae6bbdcd2bd8d36553bc46919bd6daa54",
+      "feedHash": "5e4e0cac76d4a97a0fb27e5c1c020882608b17f496121286336ac83f00482449",
       "lastServiceDate": "20991231"
     },
     "sunshine-coast": {
-      "feedHash": "27356a5dc82a6e4affe90620d90823aa4cf6678f7c2adafd5d46cf4f86a9fd57",
+      "feedHash": "4b5ce2b5628ff415471e196de68b223e1e522111c6c264cb5fdc5eb82db3b352",
       "lastServiceDate": "20270510"
     },
     "suntran": {
@@ -1459,7 +1544,7 @@
       "lastServiceDate": "20271231"
     },
     "tacl-inter": {
-      "feedHash": "b8c51023193bc08a170a5182b76558a7ca190d8ae5d592f143ea5ec12e33f228",
+      "feedHash": "57b642b62f888f6336b672a36dd2e97b5a3d7e48cd5b8a465c0d3792efed7f7b",
       "lastServiceDate": "20270807"
     },
     "tank": {
@@ -1469,6 +1554,10 @@
     "tarta": {
       "feedHash": "fea2afa86dd68d8582b275d617984fb9672a0c621073bccd87849818c50488d6",
       "lastServiceDate": "20271216"
+    },
+    "tawc": {
+      "feedHash": "1ebf8148160069eb1bf39fdf052203c5c54dc85922270767d694f4880a22b216",
+      "lastServiceDate": "20270531"
     },
     "tcat": {
       "feedHash": "c93aba46eac8e5a603f15bf8a1190ab5f64e2a5158595480f677b14dde3051d3",
@@ -1481,6 +1570,10 @@
     "temiskaming": {
       "feedHash": "2b9ef325195f0885e290d23e36fb52cd2841ddf18b64a05c7a5dedbadb6a8291",
       "lastServiceDate": "20261231"
+    },
+    "the-jule": {
+      "feedHash": "f63d00f7173b7a89cc3c9458382f232239ff38dfcb40b81e5b4daf8a34f5b2f1",
+      "lastServiceDate": "20280330"
     },
     "the-rapid": {
       "feedHash": "f631fb8e54640bd61674b8fb262759f3004cd23388f50d04aaf69f3cde17c577",
@@ -1495,7 +1588,7 @@
       "lastServiceDate": "20270220"
     },
     "tidal-transit": {
-      "feedHash": "f76aafa3cb0a87c393d599c437afd218ec20f960b3877cfe105955d1654fe329",
+      "feedHash": "966ec976e4437577608b9b231eda6c13f28791922cef85189c6ae45a23f0b5fa",
       "lastServiceDate": "20501231"
     },
     "timmins": {
@@ -1514,6 +1607,10 @@
       "feedHash": "4de687d25271589603451fe897406490b6a98f245001e6497c5a95afc6d57faf",
       "lastServiceDate": "20270116"
     },
+    "transit-windsor": {
+      "feedHash": "639aa516faab18bb87ec10dfdd89799a3e4282eebc1c405cfa9e52d458cdee58",
+      "lastServiceDate": "20270325"
+    },
     "translink": {
       "feedHash": "58cb33b20dce2ee18380b05e5ec9a5a3f4f182d313b4c067df70493bd1aeb9eb",
       "lastServiceDate": "20270418"
@@ -1531,7 +1628,7 @@
       "lastServiceDate": "20280531"
     },
     "ucla-bruinbus": {
-      "feedHash": "d6353754b2a0566b0fffcc8295660959af0debdf90f4fc8eab96502e4bde0f8d",
+      "feedHash": "e75af1466869b092af4c5836f4b57d5ffad74a6a5668c141518a982b0580dbe8",
       "lastServiceDate": "20270921"
     },
     "vail": {
@@ -1539,16 +1636,20 @@
       "lastServiceDate": "20270418"
     },
     "valley-express": {
-      "feedHash": "3504cecb9ee65fc51be875d90c9dbe0c95318c2a6bc2116bfbb49959d7145b2d",
+      "feedHash": "f13dd67bfa8c0d955b7fcdcf6cb821f9e3e5be2c05291797e07a1d0f5a4211b7",
       "lastServiceDate": "20991231"
     },
     "valley-metro-rgv": {
-      "feedHash": "abea85547862542bb0fef54075e5939a2fd3f273e40bce3a00043a087f3a5f9a",
+      "feedHash": "116b6acf084ed858b711ebb6857c2dc607d5d15325eee01da3d5f1e39ed9d5d0",
       "lastServiceDate": "20501230"
     },
     "valley-metro-roanoke": {
       "feedHash": "7202e78fd32dd6d20f76571e7ad13e1d2bd35629246e0f73b740de5bb042f3a9",
       "lastServiceDate": "20991231"
+    },
+    "valley-regional-transit": {
+      "feedHash": "eaa5ca161138bcfbfcb698f33dc982e98e45d992e4c4a1a78ee735ce9ef12823",
+      "lastServiceDate": "20271222"
     },
     "valley-transit-appleton": {
       "feedHash": "56803b1ccd458037dd6bcddda233e5e3c7e201f306ea511ec6d0ef27165f1984",
@@ -1559,7 +1660,7 @@
       "lastServiceDate": "20271231"
     },
     "vctc-intercity": {
-      "feedHash": "8cf7cc71eb7e240ddeed4f7cfa273d2bc82c5b6e208d699e6ed2af3d5a203812",
+      "feedHash": "2436c3a72e61967ebd4ff395c5490996a98185fd177fad5d088c3a142f4c59a7",
       "lastServiceDate": "20270123"
     },
     "vermont-translines": {
@@ -1571,11 +1672,11 @@
       "lastServiceDate": "20301231"
     },
     "victor-valley-transit": {
-      "feedHash": "5cdcae70abe4f49e9e2ad4fa91dbe3265e8d76f608193ae27b8d42a0eadfee61",
+      "feedHash": "02d6a2815ee05f8087389d34fa945ffef6b66167beb5b88cfc56cda4bcf6b03b",
       "lastServiceDate": "20991231"
     },
     "victoria": {
-      "feedHash": "ca7edb4bcdc8549b0bd5b558dedca2e355b0a600459637e831e1e5b96f6291a7",
+      "feedHash": "30f71c30dd3023b2901e53db3e54d27124fcf8290e59c02f5086740feef00c0f",
       "lastServiceDate": "20270411"
     },
     "votran": {
@@ -1587,21 +1688,16 @@
       "lastServiceDate": "20270325"
     },
     "waco-transit": {
-      "feedHash": "3be162c930dea490a987736b00f6405f547967f15c0fda4e1aebb50c68b249d9",
+      "feedHash": "0492e766e674d33498b9900d99432c03e6bc68be0c02bca4d9b590deb31d6332",
       "lastServiceDate": "20501230"
     },
     "watertown-citibus": {
-      "feedHash": "0daf090007802f96488d03d08c247b09eb6e0a2f75690e8096f345f478783387",
+      "feedHash": "0a62530fe166dfab4962acd796e40f0bb82c8f6bcefad9ba63abb5ee94b8125d",
       "lastServiceDate": "20271231"
     },
     "waukesha-metro": {
-      "feedHash": "0c7db0b610594c0d29724e912cd258b3914cec28cc0f293d7438510a4ba4b9ac",
-      "lastServiceDate": "20270613",
-      "pending": {
-        "feedHash": "47fd39bd4264df360fdc75fb4e92cdd7c64ae4784bf55f52a2d9033bd3cb926e",
-        "effective": "20261225",
-        "estimatedWrites": 244
-      }
+      "feedHash": "47fd39bd4264df360fdc75fb4e92cdd7c64ae4784bf55f52a2d9033bd3cb926e",
+      "lastServiceDate": "20270613"
     },
     "wausau-metro-ride": {
       "feedHash": "88edb63c7fa5e0229ca2d49a8145928b00168b64d603eba11c0831b48dbb82f5",
@@ -1616,15 +1712,15 @@
       "lastServiceDate": "20270703"
     },
     "west-coast": {
-      "feedHash": "ebd79ab792ce6843f3eb7c5c726bc8a9a960ce0729b48d6ff0133c3b48576d37",
+      "feedHash": "e7a28b8d23aa56dc3fee0b21aff139007b4b739a30614c3bb739619f186e1548",
       "lastServiceDate": "20270403"
     },
     "west-hollywood-cityline": {
-      "feedHash": "679480e440fb42dbef73132179656be75d8bece5d540574adae429235ad1f6c4",
+      "feedHash": "66d485f787c69f6b85bb50b7d75de61fa879232af0bfe8821c7ce7fa2b8a0f0b",
       "lastServiceDate": "20271027"
     },
     "west-kootenay": {
-      "feedHash": "04b21615ccf4c925608a4e28206477831959a2fd8ffcd888446644796d5ca131",
+      "feedHash": "5fd9bf676dc2f7c8a55c03673ba408ce94eda466891e763c1ccdd231874ed3f4",
       "lastServiceDate": "20270331"
     },
     "westmoreland-transit": {
@@ -1636,19 +1732,19 @@
       "lastServiceDate": "20270206"
     },
     "whistler": {
-      "feedHash": "891edb379cd0c817c57ea542b9de6463062d5386ea59db5681fe0fb2dc1af9da",
+      "feedHash": "5e8def275b317e2dbb4f3111c8e241c4244f6f226b88df91ceba342f9832590f",
       "lastServiceDate": "20270417"
     },
     "whitecourt": {
-      "feedHash": "3ee026339a44d4db133250703367e270a89dd41e15a9b9d58b40e1769225f9fc",
+      "feedHash": "2246e34e6ea6726160cf9fe5ba6d3d6bddf5d6b3086d82b901e196346c5f9311",
       "lastServiceDate": "20501231"
     },
     "whitehorse": {
-      "feedHash": "079e6dba5e5218b6ec3076f76517251583525c7246a18b426c8fc22d750dabd6",
+      "feedHash": "722c654e30812c7f048c4cf5a58f51d7566e470094d2bab29476ab029a506ef4",
       "lastServiceDate": "20500102"
     },
     "williams-lake": {
-      "feedHash": "766099c29c479789dc12a0bd0dfd4f7ee017b84044ac860bc3d6cfeb726c49f6",
+      "feedHash": "92666b7f41418ede15c50c168d77b15d914513cc67b8ff86dbb600c45225f3ca",
       "lastServiceDate": "20271231"
     },
     "williamsburg-wata": {
@@ -1661,11 +1757,11 @@
       }
     },
     "wilsonville-smart": {
-      "feedHash": "ad5b3cd178c397b250c682c303232eacc2ff0a4cca1c1706e1ede87e78932a9c",
+      "feedHash": "5f40294979d2b38f59030c7a5b4321dd4d186967ed135e877cfd3ab328e7895f",
       "lastServiceDate": "20991231"
     },
     "windham-region-transit": {
-      "feedHash": "0a02e68e164457449873fdbe056f941584252edf8170006cebe7b799aaddced4",
+      "feedHash": "1c0f744db00be80d12dbafccdf7aa52e086417d2e6f5e5ea7d5e0b8a0b706b64",
       "lastServiceDate": "20271231"
     },
     "winnipeg": {
@@ -1677,7 +1773,7 @@
       "lastServiceDate": "20991231"
     },
     "woodlands-express": {
-      "feedHash": "8b0c15d85127e2b33e8c8e3d78169b502150b8e5f63527e4589aef7183d6bbe6",
+      "feedHash": "a91bd39495b1b5c04c34561751ec09398aeda0aee59c6efd6a7a7b36a6a4202a",
       "lastServiceDate": "20271231"
     },
     "worcester-wrta": {
@@ -1688,7 +1784,7 @@
       }
     },
     "wrta": {
-      "feedHash": "e91aaa01f87a758543f4760a6f766de38f9e13dd25e9988307e4b1356fb0270d",
+      "feedHash": "f1e9ded0c9adb37d03bca9481c6595c3883fc94ca130651937b541251f495939",
       "lastServiceDate": "20271231"
     },
     "yakima-transit": {
@@ -1707,7 +1803,7 @@
       "lastServiceDate": "20270102"
     },
     "yuba-sutter-transit": {
-      "feedHash": "b80e6b3c57ca7568240bd426bdc0daa8016d4bc129db5539298a8b2100a9c129",
+      "feedHash": "143a3a0323d5c943ff75471598b092bf2e61e80093bf287f65a0bd9c7e29d1ad",
       "lastServiceDate": "20271231"
     }
   }

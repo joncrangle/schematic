@@ -208,11 +208,11 @@
       "tripBuckets": 1
     },
     "beaver-county-transit": {
-      "sourceHash": "378daf8271c0ff378a60d4491859ed837bece8234ab2aecf4c24f7f05e2bd133",
-      "generation": "ee101f840ce5bbd16621b4accdeaaf5177ef14e43493eed216ba94e4032f0c51",
+      "sourceHash": "c33d84215897285fb71b939914f0fd384483077518cacfed00840f7e02ae36d6",
+      "generation": "51874745f442d0c6b116627ab8b6005f24d6959093202ceb9c31bb3c0a05aa71",
       "scope": {
-        "hash": "ab43a9aa6d6cc01516525cd96fc0ca40d55d3d2cf6a0c8ae2991b93e5b21ad02",
-        "bytes": 4004
+        "hash": "fc72126833ef7317f2dfc10904420838a764f564b5cac92614c414037fcc1228",
+        "bytes": 4036
       }
     },
     "bee-line": {
@@ -973,12 +973,12 @@
       "tripBuckets": 1
     },
     "coralville-transit": {
-      "sourceHash": "3a819f7366b72bddb2044c7354579135c3912c12b97a98794a41a8d086809817",
-      "generation": "30c87ab3a7fc14c0ae0c3285724862e5ae93a37acaf095f230054c3fe69920c3",
+      "sourceHash": "00cb49a563a5fa79ce01ce24f4a1faf5724d3a4bf1d743d102d7c66ae8f2340d",
+      "generation": "832e5e19a5b7e4b4ff8d83c11b1e8f338c05b3b8b2937e9cd0ceb1dff3c6c394",
       "trips": {
         "0": {
-          "hash": "2c9c1a83a8b074b11d6ef39ed01fd7072dd9aed1e242d3c8d1327f774a4bc7b5",
-          "bytes": 4328
+          "hash": "676af9c158187ef23de0a2f870dc4127e3aba5dc269f59613b0eb350a117e409",
+          "bytes": 3859
         }
       },
       "tripBuckets": 1
@@ -2162,12 +2162,12 @@
       "tripBuckets": 1
     },
     "kern-transit": {
-      "sourceHash": "ced5c2d47ad50ca4194d0e9649f848791aa23928e6d75d6118588d3abbc07e5e",
-      "generation": "356edbb113cbebe13d3a1edc8e9fe2b9e8751656d3393526cfc6207a790be4e2",
+      "sourceHash": "303fb1b7c5c736246cde03296560b53e94358885b9ec83463e50aff7084a236f",
+      "generation": "58eb89a4af42b1a4488c5ee029ef3fca74d46b6a18ca9ba6c779e764efc45fa9",
       "trips": {
         "0": {
-          "hash": "0296d6c2d2a9cc35520ea4cc85d61c074b98e605c4296070914fdd31e278df20",
-          "bytes": 5753
+          "hash": "22b1483ccd8ae4599953a4caed1fb6f8f4ee6ada9dad44f3a8f8e73a34429a38",
+          "bytes": 4551
         }
       },
       "tripBuckets": 1
@@ -2865,12 +2865,12 @@
       "tripBuckets": 1
     },
     "mountain-line-flagstaff": {
-      "sourceHash": "883476b7e0b98bd21500edbb0912f88998ad78e2cba452d472e29fb2748d830a",
-      "generation": "c8f7a50faf4389aa4d17d543bd231236ece0b8d692a7068f50c278b6b8039f8b",
+      "sourceHash": "1fdfe4aa48e211b408235b6e5429493f41744de4497c54276fe702cb1524d1ad",
+      "generation": "1d419dd90a95911e8a839339c05b9ad951e881e3c18699243bbf90560827e48b",
       "trips": {
         "0": {
-          "hash": "b3e20ec0a721df710fe5199a379417a524d98bf5311a3f56d714d024fd10f68c",
-          "bytes": 47373
+          "hash": "0f641dd1c06e8efa3f1156ef5d909fdc892be6c52ab3ead30c55acb4ff38bf99",
+          "bytes": 23201
         }
       },
       "tripBuckets": 1
@@ -3181,12 +3181,12 @@
       "tripBuckets": 1
     },
     "nyc-ferry": {
-      "sourceHash": "511b6b01e44d100caef296305d45fa720ad025923bc41ece916ec04d0b6a5a19",
-      "generation": "8f6df00d5bc27b119b5794d5c450b1d06f6f8d0cc19be58ce6a24130a0724235",
+      "sourceHash": "025024f92a3f64fa016a9ba83d8218267a4797bc74b0a4f62de61ef969f35be7",
+      "generation": "29dd9f3bd84aaaa339e81b4fbf808a515f8861911dc05172f317217e438ec5ac",
       "trips": {
         "0": {
-          "hash": "f58911fa11c0d677b6988b9d9e03412e0d9cbec61f7d484b396443cea9a62eb9",
-          "bytes": 11215
+          "hash": "735e9819fb8aeeca5d64097ef57060b029a5a68c745ce12503d1d6a055e1a162",
+          "bytes": 8295
         }
       },
       "tripBuckets": 1
@@ -3315,12 +3315,12 @@
       "tripBuckets": 1
     },
     "pasadena-transit": {
-      "sourceHash": "2f510fd4506e81c21d7fbfaccd0f651643d8731a5ef20953af7813131d96b180",
-      "generation": "5f9fb7671d9d0309e4fb09083620d2a64fc8267bf4f424d7ec4a4082283d7067",
+      "sourceHash": "063526253d75f35eb885c7623025afa9d74ef33dc2a2a91312fa80c7d992a2b6",
+      "generation": "67e22d5f0f7b60d94815748194d6c93bb73cd751db1b46ddcddda07aa275b94c",
       "trips": {
         "0": {
-          "hash": "7084d0cbb6669373584c4b36b3d6072697509e465454e562c659ab34656543ac",
-          "bytes": 21714
+          "hash": "70d1ae0b12ac52005af55e39df00b6cccc134a2ac98c7ebf4b5d2702abf48d45",
+          "bytes": 15064
         }
       },
       "tripBuckets": 1
@@ -4100,12 +4100,12 @@
       "tripBuckets": 4
     },
     "santa-clarita-transit": {
-      "sourceHash": "91737155b96470bfd71396c0b3670cd928cfde6e513921b257b43b4ae0cf9cab",
-      "generation": "53b8d9f6c60ba39c189602ba47ef611b2877e2acff8a3d26a8f1e32de9adf63c",
+      "sourceHash": "bb33b6fc23e6c78c3099f9fd1aff190929b14ae231113efe2e5eed57d7443d1b",
+      "generation": "e0a9fe5865399de29cbe0e00aa86c6a715f9df5f15cface51207dd21967a3f2d",
       "trips": {
         "0": {
-          "hash": "d66845a5c5801a52626cd42dbab46c61f69ecd2e587ef183c83a04f65127e7f6",
-          "bytes": 7269
+          "hash": "f097007f7d11adc37c75959318da7c3bf89b497913297cf26a85a8716e451279",
+          "bytes": 7178
         }
       },
       "tripBuckets": 1
@@ -4510,12 +4510,12 @@
       }
     },
     "start-bus": {
-      "sourceHash": "da7f92e745a7c04bf7905983e1aa3e9269066091307141ffeb3456ee28241813",
-      "generation": "37b4b72d26dbf09a3cd1327bea080dc21c78126cdf7dfe8cdaf8cc62cd02452c",
+      "sourceHash": "bd0df1407c829402615e7d62c6694f91f9750c243e0565cac3f2930a9bb93e63",
+      "generation": "4239358011d819108679b7c81404809b9355d188a7151e9a341796d74467e1ab",
       "trips": {
         "0": {
-          "hash": "6e4db9e620dfb84a8cac65b279002d35ddde0198e45da39aa19eefb4723a24fe",
-          "bytes": 9272
+          "hash": "315325545505a82a678b8b5e7ed94188e8af2a9788c657334c7f180c94bd001e",
+          "bytes": 9056
         }
       },
       "tripBuckets": 1
@@ -5438,12 +5438,12 @@
       "tripBuckets": 1
     },
     "waukesha-metro": {
-      "sourceHash": "989d40a07026f31c76bca7ae044c625a7ef3e6d52bf282c43b97dc56347b05f6",
-      "generation": "da1e494265453e5507363ecf301330b6de1533007b38387e13b7ecee6d9e26be",
+      "sourceHash": "47fd39bd4264df360fdc75fb4e92cdd7c64ae4784bf55f52a2d9033bd3cb926e",
+      "generation": "cd3bc2dd5742eaab9f21e007982ad84d22cd40e6a0de4f461981b7720d101a04",
       "trips": {
         "0": {
-          "hash": "25954b943d28fc921e98fc6584ddf69813bfc96ab58d93fedc4406274f6adf81",
-          "bytes": 40701
+          "hash": "e5c59c9ce1d475322b94109ca76499fc5e2b8d929835dfd658c1579a45fc5637",
+          "bytes": 33759
         }
       },
       "tripBuckets": 1
