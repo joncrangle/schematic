@@ -14,6 +14,7 @@ import {
 } from "~/infrastructure/alerts/alertIdentityArtifacts";
 import * as Schema from "effect/Schema";
 import { MAX_REFRESH_ASSET_READS } from "~/infrastructure/gtfs/schedules/artifacts";
+import { takesTimetableDirections } from "~/infrastructure/realtime/scheduledTripJoin";
 import { createAlertIdentityPublisher } from "./lib/alert-identity-publication";
 import type { GtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 
@@ -51,11 +52,14 @@ export function alertIdentityNeeds(
             source.parser === "infoweb-notices"),
       ) ||
       (alerts.length > 0 && shared),
-    // The JSON mapping resolves trips only to scope a shared feed.
-    trips: alerts.some(
-      (source) =>
-        source.type === "gtfs-rt" && (shared || (source.format ?? "protobuf") === "protobuf"),
-    ),
+    // The JSON mapping resolves trips only to scope a shared feed. Vehicle directions come from
+    // this index alone.
+    trips:
+      !!provider.realtime?.feeds.some(takesTimetableDirections) ||
+      alerts.some(
+        (source) =>
+          source.type === "gtfs-rt" && (shared || (source.format ?? "protobuf") === "protobuf"),
+      ),
   };
 }
 const catalogFile = resolve("src/generated/alert-identities.json"),
