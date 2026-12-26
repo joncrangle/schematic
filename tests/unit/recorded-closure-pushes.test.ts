@@ -18,6 +18,7 @@ import {
   endedClosureIdentities,
   recordedClosureSnapshot,
 } from "~/services/notifications/recordedClosures";
+import type { UiLocale } from "~/domain/locale";
 import type { RouteRunsOn } from "~/domain/surface/scheduledStopTimes";
 import { makeTestManifest } from "../helpers/agency-fixtures";
 
@@ -99,6 +100,10 @@ interface Read {
   readonly extra?: AgencyAlert;
   /** The published timetable can't be loaded. */
   readonly isTimetableDown?: boolean;
+  /** The language the rider uses from now on. */
+  readonly locale?: UiLocale;
+  /** Shows closures in this language instead, as a release that knew no other did. */
+  readonly shownIn?: UiLocale;
 }
 
 /** The [push, all-clear] counts of each read, and every payload sent. */
@@ -112,6 +117,7 @@ async function replay(
     hasOldRow = false,
     follows = {},
     timetable,
+    hasLanguageFeeds,
   }: {
     start?: string;
     /** Null for an agency with no alert source. */
@@ -124,6 +130,8 @@ async function replay(
     follows?: Partial<PushSubscriptionRecord>;
     /** The weekdays each route runs, 0 for Sunday. */
     timetable?: Readonly<Record<string, readonly number[]>>;
+    /** The agency publishes a feed for each language. */
+    hasLanguageFeeds?: boolean;
   } = {},
 ) {
   const sources: AlertSource[] = [
@@ -145,16 +153,22 @@ async function replay(
   const snapshots: AgencySnapshot[] = [];
   await Effect.runPromise(
     Effect.gen(function* () {
-      yield* (yield* SubscriptionRepository).upsertSubscription({
+      const subscription = {
         ...rider,
         ...follows,
         commuteSchedules: rider.commuteSchedules.map((window) => ({ ...window, start })),
-      });
+      };
+      yield* (yield* SubscriptionRepository).upsertSubscription(subscription);
+      let locale: UiLocale | undefined;
       const evaluator = yield* AlertEvaluatorService;
       for (const read of reads) {
         clock = at(read.now);
         vi.setSystemTime(clock);
         isRejected = read.isRejected === true;
+        if (read.locale) {
+          locale = read.locale;
+          yield* (yield* SubscriptionRepository).upsertSubscription({ ...subscription, locale });
+        }
         const fetched = yield* fetchAgencyAlerts({
           agencyId: "fictional",
           sources,
@@ -170,6 +184,7 @@ async function replay(
           now: () => clock,
           timeZone: agency.timezone,
           manifest: agency,
+          locale: read.shownIn ?? locale,
           hostingTarget: "cloudflare",
         }).pipe(Effect.catch(() => Effect.succeed(undefined)));
         const snapshot = recordedClosureSnapshot(agency, fetched, clock, sources)!;
@@ -193,6 +208,8 @@ async function replay(
           read.extra ? { ...snapshot, alerts: [...snapshot.alerts, read.extra] } : snapshot,
           clock,
           {
+            locale,
+            hasLanguageFeeds,
             closedDayToday: closedDayClock(agency, clock, sources),
             endedClosures: endedClosureIdentities(agency, clock),
             localDate: agencyDate(clock, agency.timezone),
@@ -917,6 +934,104 @@ it("closes only the named routes, and ends them apart from a whole closure that 
   expect(
     endedClosureIdentities(partial, at("2026-12-26T17:00:00Z")).map(({ value }) => value),
   ).toEqual(["2026-12-24", "2026-12-24 9"]);
+});
+
+describe("a recorded closure in the rider's language", () => {
+  const agency = {
+    ...manifest,
+    alertInterpretation: {
+      statedClosures: [
+        { ...closure("2026-12-28"), text: "Circuit 9 : FERMÉ", routeIds: ["9"] },
+        closure("2027-01-01"),
+        closure("2027-01-02"),
+      ],
+    },
+  };
+  const follows = {
+    favouriteLines: [],
+    favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId: "9" }],
+  };
+
+  it.each([
+    [
+      "en-CA",
+      "🚨 Transit: ",
+      "December 28, 2026: Circuit 9 : FERMÉ",
+      "No service on January 1, 2027.",
+    ],
+    [
+      "fr-CA",
+      "🚨 Transport : ",
+      "28 décembre 2026 : Circuit 9 : FERMÉ",
+      "Aucun service le 1er janvier 2027.",
+    ],
+    [
+      "es-US",
+      "🚨 Transporte: ",
+      "28 de diciembre de 2026: Circuit 9 : FERMÉ",
+      "Sin servicio el 1 de enero de 2027.",
+    ],
+  ] as const)("is titled in %s on screen and in its push", async (locale, lead, routes, whole) => {
+    const { payloads, snapshots } = await replay(
+      [
+        { now: "2026-12-28T17:00:00Z", locale },
+        { now: "2026-12-29T17:00:00Z" },
+        { now: "2027-01-01T17:00:00Z" },
+      ],
+      { manifest: agency, follows },
+    );
+    expect(snapshots[0]!.alerts.map(({ title }) => title).slice(0, 2)).toEqual([routes, whole]);
+    expect(
+      payloads.filter(({ title }) => title.startsWith("🚨")).map(({ title }) => title),
+    ).toEqual([lead + routes, lead + whole]);
+    // A read that fails outright is evaluated from the manifest alone.
+    const unread = recordedClosureSnapshot(
+      agency,
+      undefined,
+      at("2026-12-28T17:00:00Z"),
+      undefined,
+      locale,
+    );
+    expect(unread!.alerts.map(({ title }) => title).slice(0, 2)).toEqual([routes, whole]);
+  });
+
+  it.each([
+    ["one feed", false],
+    ["a feed for each language", true],
+  ])("neither repeats nor loses its all-clear in a new language beside %s", async (_, isSplit) => {
+    const { sent, payloads } = await replay(
+      [
+        { now: "2026-12-28T15:00:00Z", locale: "es-US", shownIn: "en-CA" },
+        { now: "2026-12-28T16:00:00Z" },
+        { now: "2026-12-28T17:00:00Z", locale: "fr-CA" },
+        { now: "2026-12-29T17:00:00Z" },
+        { now: "2027-01-01T16:00:00Z" },
+        { now: "2027-01-01T17:00:00Z", locale: "es-US" },
+        { now: "2027-01-02T17:00:00Z" },
+        { now: "2027-01-03T17:00:00Z" },
+        { now: "2027-01-03T17:05:00Z" },
+      ],
+      { manifest: agency, follows, hasLanguageFeeds: isSplit },
+    );
+    expect(sent).toEqual([
+      [1, 0],
+      [0, 0],
+      [0, 0],
+      [0, 1],
+      [1, 0],
+      [0, 0],
+      [1, 0],
+      [0, 1],
+      [0, 0],
+    ]);
+    expect(payloads.map(({ title }) => title)).toEqual([
+      "🚨 Transporte: December 28, 2026: Circuit 9 : FERMÉ",
+      "ℹ️ Fermeture terminée : Itinéraire 9",
+      "🚨 Transport : Aucun service le 1er janvier 2027.",
+      "🚨 Transporte: Sin servicio el 2 de enero de 2027.",
+      "ℹ️ Cierre terminado: Servicio de transporte",
+    ]);
+  });
 });
 
 it("keeps only closed days that may push from an outdated read", () => {

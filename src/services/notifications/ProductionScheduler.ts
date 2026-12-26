@@ -399,6 +399,7 @@ function evaluationJob(
                       undefined,
                       Date.now(),
                       provider.alerts,
+                      locale,
                     );
                     return recorded ? Effect.succeed(recorded) : Effect.fail(cause);
                   }),

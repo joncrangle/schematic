@@ -1900,6 +1900,19 @@ export function createLiveAlertEvaluatorService(
                 };
               const closedDate =
                 stored.status === "active_sent" ? closedDays.dateOf(delivery) : undefined;
+              // The clock ends a closed day in every language, so its row follows the rider's.
+              const riderLocale = localeById.get(stored.subscriptionId);
+              const isClosureRow =
+                closedDate !== undefined ||
+                endedClosureDates.has(delivery.incidentKey) ||
+                severeByKey.get(delivery.incidentKey)?.some(isRecordedClosure) === true;
+              if (
+                stored.status === "active_sent" &&
+                isClosureRow &&
+                riderLocale &&
+                normalizeLocale(stored.locale) !== riderLocale
+              )
+                delivery = { ...delivery, locale: riderLocale };
               if (closedDate !== undefined) {
                 delivery = closedDays.withRun(delivery, closedDate);
                 if (delivery !== stored) saveLater(delivery);
