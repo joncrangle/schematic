@@ -256,6 +256,15 @@ function decodeAlertText(bytes: Uint8Array): string {
   return new TextDecoder().decode(bytes);
 }
 
+function parseAlertJson(bytes: Uint8Array): unknown {
+  try {
+    return JSON.parse(decodeAlertText(bytes));
+  } catch {
+    // The engine's message quotes the document, which can name the staff who wrote a notice.
+    throw new Error("Alert feed is not valid JSON");
+  }
+}
+
 function decodeGhdPage(
   ctx: Pick<AlertFeedContext, "agencyId" | "now" | "timeZone" | "hostingTarget">,
   html: string,
@@ -873,7 +882,7 @@ const jsonAdapter = (
       Effect.try({
         try: () =>
           normalizeVendorJsonAlerts(
-            JSON.parse(decodeAlertText(bytes)),
+            parseAlertJson(bytes),
             source.parser,
             source.stopNames,
             source.equipmentList,

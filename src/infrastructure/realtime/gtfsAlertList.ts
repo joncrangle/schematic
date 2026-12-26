@@ -38,19 +38,28 @@ function instant(value: unknown): number | undefined {
   return isReal ? epoch : Number.NaN;
 }
 
+/** The records of a bare list, or of a `{status: "success", data: [...]}` answer. */
+function records(payload: unknown): readonly unknown[] {
+  if (Array.isArray(payload)) return payload;
+  const { status, data } = fields(payload);
+  // Any other answer is an outage, never an empty board.
+  if (status !== "success" || !Array.isArray(data)) throw new Error("Unrecognized alert list");
+  return data;
+}
+
 /**
- * Reads a bare list of alerts that use GTFS-RT's camelCase field names with plain text and
+ * Reads a list of alerts that use GTFS-RT's camelCase field names with plain text and
  * ISO or epoch-second times instead of its JSON mapping. Only rider facts leave this function,
  * because such lists can also name the staff who wrote each notice.
  */
 export function normalizeGtfsAlertList(payload: unknown, routeIdPattern?: string) {
-  if (!Array.isArray(payload)) throw new Error("Unrecognized alert list");
+  const entries = records(payload);
   // Nothing in the format tells a quiet board from a broken export.
-  let isPartial = payload.length === 0;
+  let isPartial = entries.length === 0;
   const alerts: Record<string, unknown>[] = [];
   const ownRoute = routeIdPattern ? new RegExp(routeIdPattern, "u") : undefined;
   let left = 0;
-  for (const entry of payload as readonly unknown[]) {
+  for (const entry of entries) {
     const item = fields(entry);
     if (item.deletedAt !== undefined && item.deletedAt !== null) {
       left += 1;
@@ -129,6 +138,6 @@ export function normalizeGtfsAlertList(payload: unknown, routeIdPattern?: string
       });
     });
   }
-  if (!alerts.length && left < payload.length) throw new Error("No readable alert in list");
+  if (!alerts.length && left < entries.length) throw new Error("No readable alert in list");
   return { alerts, partial: isPartial };
 }
