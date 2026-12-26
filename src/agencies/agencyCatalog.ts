@@ -963,6 +963,8 @@ import humboldtTransitManifestRaw from "./us/ca/humboldt-transit/manifest.json";
 import humboldtTransitSchematicRaw from "./us/ca/humboldt-transit/schematic.json";
 import santaCruzMetroManifestRaw from "./us/ca/santa-cruz-metro/manifest.json";
 import santaCruzMetroSchematicRaw from "./us/ca/santa-cruz-metro/schematic.json";
+import nctdManifestRaw from "./us/ca/nctd/manifest.json";
+import nctdSchematicRaw from "./us/ca/nctd/schematic.json";
 import montereySalinasManifestRaw from "./us/ca/monterey-salinas-transit/manifest.json";
 import montereySalinasSchematicRaw from "./us/ca/monterey-salinas-transit/schematic.json";
 import santaRosaCityBusManifestRaw from "./us/ca/santa-rosa-citybus/manifest.json";
@@ -1589,6 +1591,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(humboldtTransitManifestRaw, humboldtTransitSchematicRaw),
   lazyDefinition(santaCruzMetroManifestRaw, santaCruzMetroSchematicRaw),
   lazyDefinition(montereySalinasManifestRaw, montereySalinasSchematicRaw),
+  lazyDefinition(nctdManifestRaw, nctdSchematicRaw),
   lazyDefinition(santaRosaCityBusManifestRaw, santaRosaCityBusSchematicRaw),
   lazyDefinition(kingCountyMetroManifestRaw, kingCountyMetroSchematicRaw),
   lazyDefinition(ellensburgCentralTransitManifestRaw, ellensburgCentralTransitSchematicRaw),

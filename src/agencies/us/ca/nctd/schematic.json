@@ -1,0 +1,1068 @@
+{
+  "viewBoxWidth": 2560,
+  "viewBoxHeight": 1660,
+  "lines": [
+    {
+      "id": "301",
+      "name": "101",
+      "color": "#8A2A8B",
+      "points": [
+        {
+          "x": 386,
+          "y": 320
+        },
+        {
+          "x": 386,
+          "y": 1080
+        },
+        {
+          "x": 260,
+          "y": 1206
+        },
+        {
+          "x": 260,
+          "y": 1540
+        }
+      ]
+    },
+    {
+      "id": "303",
+      "name": "303",
+      "color": "#4B4FA3",
+      "points": [
+        {
+          "x": 400,
+          "y": 320
+        },
+        {
+          "x": 540,
+          "y": 180
+        },
+        {
+          "x": 1170,
+          "y": 180
+        },
+        {
+          "x": 1310,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "309",
+      "name": "309",
+      "color": "#C8432B",
+      "points": [
+        {
+          "x": 650,
+          "y": 180
+        },
+        {
+          "x": 790,
+          "y": 320
+        },
+        {
+          "x": 790,
+          "y": 450
+        },
+        {
+          "x": 400,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "304",
+      "name": "304",
+      "color": "#6B5FB0",
+      "points": [
+        {
+          "x": 400,
+          "y": 840
+        },
+        {
+          "x": 1580,
+          "y": 840
+        },
+        {
+          "x": 1700,
+          "y": 720
+        },
+        {
+          "x": 1700,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "308",
+      "name": "308",
+      "color": "#6F8F4E",
+      "points": [
+        {
+          "x": 400,
+          "y": 1040
+        },
+        {
+          "x": 1500,
+          "y": 1040
+        },
+        {
+          "x": 2220,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "350",
+      "name": "BREEZE Rapid 350",
+      "color": "#00A99D",
+      "points": [
+        {
+          "x": 2220,
+          "y": 320
+        },
+        {
+          "x": 2220,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "398",
+      "name": "COASTER",
+      "color": "#00459D",
+      "points": [
+        {
+          "x": 400,
+          "y": 320
+        },
+        {
+          "x": 400,
+          "y": 1540
+        }
+      ]
+    },
+    {
+      "id": "399",
+      "name": "SPRINTER",
+      "color": "#00AB9B",
+      "points": [
+        {
+          "x": 400,
+          "y": 320
+        },
+        {
+          "x": 2220,
+          "y": 320
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "oceanside",
+      "name": "Oceanside",
+      "x": 393,
+      "y": 320,
+      "lines": ["399", "301", "303", "398"],
+      "label": {
+        "x": 350,
+        "y": 325,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "coast-highway",
+      "name": "Coast Highway",
+      "x": 530,
+      "y": 320,
+      "lines": ["399"],
+      "label": {
+        "x": 530,
+        "y": 362,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "crouch-street",
+      "name": "Crouch Street",
+      "x": 660,
+      "y": 320,
+      "lines": ["399"],
+      "label": {
+        "x": 660,
+        "y": 288,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "el-camino-real",
+      "name": "El Camino Real",
+      "x": 790,
+      "y": 320,
+      "lines": ["399", "309"],
+      "label": {
+        "x": 814,
+        "y": 356,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rancho-del-oro",
+      "name": "Rancho Del Oro",
+      "x": 920,
+      "y": 320,
+      "lines": ["399"],
+      "label": {
+        "x": 920,
+        "y": 288,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "college-boulevard",
+      "name": "College Boulevard",
+      "x": 1050,
+      "y": 320,
+      "lines": ["399"],
+      "label": {
+        "x": 1050,
+        "y": 362,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "melrose-drive",
+      "name": "Melrose Drive",
+      "x": 1180,
+      "y": 320,
+      "lines": ["399"],
+      "label": {
+        "x": 1180,
+        "y": 288,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "vista",
+      "name": "Vista Transit Center",
+      "x": 1310,
+      "y": 320,
+      "lines": ["399", "303"],
+      "label": {
+        "x": 1310,
+        "y": 362,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "civic-center-vista",
+      "name": "Civic Center-Vista",
+      "x": 1440,
+      "y": 320,
+      "lines": ["399"],
+      "label": {
+        "x": 1440,
+        "y": 288,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "buena-creek",
+      "name": "Buena Creek",
+      "x": 1570,
+      "y": 320,
+      "lines": ["399"],
+      "label": {
+        "x": 1570,
+        "y": 362,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "palomar-college",
+      "name": "Palomar College",
+      "x": 1700,
+      "y": 320,
+      "lines": ["399", "304"],
+      "label": {
+        "x": 1700,
+        "y": 286,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "san-marcos-civic-center",
+      "name": "San Marcos Civic Center",
+      "x": 1830,
+      "y": 320,
+      "lines": ["399"],
+      "label": {
+        "x": 1830,
+        "y": 362,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cal-state-san-marcos",
+      "name": "Cal State San Marcos",
+      "x": 1960,
+      "y": 320,
+      "lines": ["399"],
+      "label": {
+        "x": 1960,
+        "y": 288,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nordahl-road",
+      "name": "Nordahl Road",
+      "x": 2090,
+      "y": 320,
+      "lines": ["399"],
+      "label": {
+        "x": 2090,
+        "y": 362,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "escondido",
+      "name": "Escondido",
+      "x": 2220,
+      "y": 320,
+      "lines": ["399", "308", "350"],
+      "label": {
+        "x": 2250,
+        "y": 325,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "carlsbad-village",
+      "name": "Carlsbad Village",
+      "x": 393,
+      "y": 480,
+      "lines": ["398", "301"],
+      "label": {
+        "x": 350,
+        "y": 485,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "carlsbad-poinsettia",
+      "name": "Carlsbad Poinsettia",
+      "x": 400,
+      "y": 640,
+      "lines": ["398"],
+      "label": {
+        "x": 350,
+        "y": 645,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "encinitas",
+      "name": "Encinitas",
+      "x": 393,
+      "y": 840,
+      "lines": ["398", "301", "304", "309"],
+      "label": {
+        "x": 350,
+        "y": 845,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "solana-beach",
+      "name": "Solana Beach",
+      "x": 393,
+      "y": 1040,
+      "lines": ["398", "301", "308"],
+      "label": {
+        "x": 350,
+        "y": 1045,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sorrento-valley",
+      "name": "Sorrento Valley",
+      "x": 400,
+      "y": 1220,
+      "lines": ["398"],
+      "label": {
+        "x": 430,
+        "y": 1225,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "old-town",
+      "name": "Old Town",
+      "x": 400,
+      "y": 1400,
+      "lines": ["398"],
+      "label": {
+        "x": 430,
+        "y": 1405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "santa-fe-depot",
+      "name": "Santa Fe Depot",
+      "x": 400,
+      "y": 1540,
+      "lines": ["398"],
+      "label": {
+        "x": 430,
+        "y": 1545,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "san-luis-rey",
+      "name": "San Luis Rey Transit Center",
+      "x": 650,
+      "y": 180,
+      "lines": ["303", "309"],
+      "label": {
+        "x": 650,
+        "y": 148,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "plaza-camino-real",
+      "name": "Plaza Camino Real",
+      "x": 790,
+      "y": 410,
+      "lines": ["309"],
+      "label": {
+        "x": 818,
+        "y": 415,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "va-hospital",
+      "name": "VA Medical Center",
+      "x": 260,
+      "y": 1380,
+      "lines": ["301"],
+      "label": {
+        "x": 232,
+        "y": 1385,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "utc",
+      "name": "UTC Transit Center",
+      "x": 260,
+      "y": 1540,
+      "lines": ["301"],
+      "label": {
+        "x": 232,
+        "y": 1545,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-county-mall",
+      "name": "North County Mall",
+      "x": 2220,
+      "y": 560,
+      "lines": ["350"],
+      "label": {
+        "x": 2250,
+        "y": 565,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "del-lago",
+      "name": "Del Lago",
+      "x": 2220,
+      "y": 680,
+      "lines": ["350"],
+      "label": {
+        "x": 2250,
+        "y": 685,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "399": [
+      "oceanside",
+      "coast-highway",
+      "crouch-street",
+      "el-camino-real",
+      "rancho-del-oro",
+      "college-boulevard",
+      "melrose-drive",
+      "vista",
+      "civic-center-vista",
+      "buena-creek",
+      "palomar-college",
+      "san-marcos-civic-center",
+      "cal-state-san-marcos",
+      "nordahl-road",
+      "escondido"
+    ],
+    "398": [
+      "oceanside",
+      "carlsbad-village",
+      "carlsbad-poinsettia",
+      "encinitas",
+      "solana-beach",
+      "sorrento-valley",
+      "old-town",
+      "santa-fe-depot"
+    ],
+    "301": ["oceanside", "carlsbad-village", "encinitas", "solana-beach", "va-hospital", "utc"],
+    "303": ["oceanside", "san-luis-rey", "vista"],
+    "309": ["san-luis-rey", "el-camino-real", "plaza-camino-real", "encinitas"],
+    "304": ["encinitas", "palomar-college"],
+    "308": ["solana-beach", "escondido"],
+    "350": ["escondido", "north-county-mall", "del-lago"]
+  },
+  "stationAliases": {
+    "id:27000": "oceanside",
+    "id:28000": "oceanside",
+    "id:28100": "oceanside",
+    "id:92124": "oceanside",
+    "id:92125": "oceanside",
+    "id:92127": "oceanside",
+    "id:92128": "oceanside",
+    "id:92131": "oceanside",
+    "id:92132": "oceanside",
+    "id:92133": "oceanside",
+    "id:27001": "coast-highway",
+    "id:27002": "crouch-street",
+    "id:27003": "el-camino-real",
+    "id:27030": "el-camino-real",
+    "id:24211": "el-camino-real",
+    "id:27004": "rancho-del-oro",
+    "id:27029": "rancho-del-oro",
+    "id:24213": "rancho-del-oro",
+    "id:27005": "college-boulevard",
+    "id:27028": "college-boulevard",
+    "id:27006": "melrose-drive",
+    "id:27007": "vista",
+    "id:27027": "vista",
+    "id:92029": "vista",
+    "id:92030": "vista",
+    "id:92031": "vista",
+    "id:92032": "vista",
+    "id:92033": "vista",
+    "id:92036": "vista",
+    "id:27008": "civic-center-vista",
+    "id:27026": "civic-center-vista",
+    "id:27009": "buena-creek",
+    "id:24846": "buena-creek",
+    "id:27010": "palomar-college",
+    "id:92037": "palomar-college",
+    "id:92038": "palomar-college",
+    "id:92039": "palomar-college",
+    "id:92040": "palomar-college",
+    "id:92041": "palomar-college",
+    "id:27011": "san-marcos-civic-center",
+    "id:27012": "cal-state-san-marcos",
+    "id:27013": "nordahl-road",
+    "id:27014": "escondido",
+    "id:92044": "escondido",
+    "id:92045": "escondido",
+    "id:92046": "escondido",
+    "id:92047": "escondido",
+    "id:92048": "escondido",
+    "id:92049": "escondido",
+    "id:92050": "escondido",
+    "id:92051": "escondido",
+    "id:92052": "escondido",
+    "id:92053": "escondido",
+    "id:92054": "escondido",
+    "id:92055": "escondido",
+    "id:28001": "carlsbad-village",
+    "id:28101": "carlsbad-village",
+    "id:24953": "carlsbad-village",
+    "id:24954": "carlsbad-village",
+    "id:24955": "carlsbad-village",
+    "id:28002": "carlsbad-poinsettia",
+    "id:28102": "carlsbad-poinsettia",
+    "id:22193": "carlsbad-poinsettia",
+    "id:28003": "encinitas",
+    "id:28103": "encinitas",
+    "id:24944": "encinitas",
+    "id:24945": "encinitas",
+    "id:24948": "encinitas",
+    "id:24949": "encinitas",
+    "id:22170": "encinitas",
+    "id:28004": "solana-beach",
+    "id:28104": "solana-beach",
+    "id:21623": "solana-beach",
+    "id:22172": "solana-beach",
+    "id:21144": "solana-beach",
+    "id:28005": "sorrento-valley",
+    "id:28105": "sorrento-valley",
+    "id:91112": "sorrento-valley",
+    "id:99369": "sorrento-valley",
+    "id:28006": "old-town",
+    "id:28106": "old-town",
+    "id:28007": "santa-fe-depot",
+    "id:28107": "santa-fe-depot",
+    "id:25002": "san-luis-rey",
+    "id:25003": "san-luis-rey",
+    "id:25004": "san-luis-rey",
+    "id:25005": "san-luis-rey",
+    "id:25008": "san-luis-rey",
+    "id:25009": "san-luis-rey",
+    "id:25010": "san-luis-rey",
+    "id:92022": "plaza-camino-real",
+    "id:92023": "plaza-camino-real",
+    "id:92024": "plaza-camino-real",
+    "id:92025": "plaza-camino-real",
+    "id:92026": "plaza-camino-real",
+    "id:92027": "plaza-camino-real",
+    "id:88962": "va-hospital",
+    "id:88988": "va-hospital",
+    "id:95035": "utc",
+    "id:92122": "north-county-mall",
+    "id:92123": "north-county-mall",
+    "id:94063": "del-lago",
+    "id:octc": "oceanside",
+    "id:esctc": "escondido",
+    "id:palctc": "palomar-college",
+    "id:visttc": "vista",
+    "id:slrtc": "san-luis-rey",
+    "id:encsta": "encinitas",
+    "id:cvsta": "carlsbad-village",
+    "id:cpsta": "carlsbad-poinsettia",
+    "id:svsta": "sorrento-valley",
+    "id:solsta": "solana-beach",
+    "id:oldttc": "old-town",
+    "id:pcrtc": "plaza-camino-real"
+  },
+  "badges": [
+    {
+      "line": "398",
+      "num": "COASTER",
+      "x": 462,
+      "y": 1310,
+      "color": "#00459D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "399",
+      "num": "SPRINTER",
+      "x": 2155,
+      "y": 286,
+      "color": "#00AB9B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "301",
+      "num": "101",
+      "x": 226,
+      "y": 1290,
+      "color": "#8A2A8B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "303",
+      "num": "303",
+      "x": 1070,
+      "y": 214,
+      "color": "#4B4FA3",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "309",
+      "num": "309",
+      "x": 624,
+      "y": 664,
+      "color": "#C8432B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "304",
+      "num": "304",
+      "x": 1100,
+      "y": 806,
+      "color": "#6B5FB0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "308",
+      "num": "308",
+      "x": 1000,
+      "y": 1006,
+      "color": "#6F8F4E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "350",
+      "num": "350",
+      "x": 2254,
+      "y": 440,
+      "color": "#00A99D",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 2540,
+      "minY": 80,
+      "maxY": 1640
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -117.379713,
+    "refLonEast": -117.090838,
+    "refXWest": 400,
+    "refXEast": 2220,
+    "refLatNorth": 33.193669,
+    "refLatSouth": 32.71689,
+    "refYNorth": 320,
+    "refYSouth": 1540
+  },
+  "stationIndex": [
+    {
+      "id": "buena-creek",
+      "schematicId": "buena-creek",
+      "name": "Buena Creek",
+      "lat": 33.173356,
+      "lon": -117.207406,
+      "lines": ["399"],
+      "platformIds": ["24846", "27009"],
+      "departureRouteIds": ["332", "399"]
+    },
+    {
+      "id": "27012",
+      "schematicId": "cal-state-san-marcos",
+      "name": "Cal State San Marcos",
+      "lat": 33.134771,
+      "lon": -117.153585,
+      "lines": ["399"],
+      "platformIds": ["27012"],
+      "departureRouteIds": ["399"]
+    },
+    {
+      "id": "carlsbad-poinsettia",
+      "schematicId": "carlsbad-poinsettia",
+      "name": "Carlsbad Poinsettia",
+      "lat": 33.109794,
+      "lon": -117.319613,
+      "lines": ["398"],
+      "platformIds": ["22193", "28002", "28102"],
+      "departureRouteIds": ["398", "445"]
+    },
+    {
+      "id": "carlsbad-village",
+      "schematicId": "carlsbad-village",
+      "name": "Carlsbad Village",
+      "lat": 33.161787,
+      "lon": -117.351867,
+      "lines": ["301", "398"],
+      "platformIds": ["24953", "24954", "24955", "28001", "28101"],
+      "departureRouteIds": ["301", "315", "325", "398"]
+    },
+    {
+      "id": "civic-center-vista",
+      "schematicId": "civic-center-vista",
+      "name": "Civic Center-Vista",
+      "lat": 33.190535,
+      "lon": -117.237476,
+      "lines": ["399"],
+      "platformIds": ["27008", "27026"],
+      "departureRouteIds": ["399"]
+    },
+    {
+      "id": "27001",
+      "schematicId": "coast-highway",
+      "name": "Coast Highway",
+      "lat": 33.181788,
+      "lon": -117.368851,
+      "lines": ["399"],
+      "platformIds": ["27001"],
+      "departureRouteIds": ["399"]
+    },
+    {
+      "id": "college-boulevard",
+      "schematicId": "college-boulevard",
+      "name": "College Boulevard",
+      "lat": 33.204546,
+      "lon": -117.288143,
+      "lines": ["399"],
+      "platformIds": ["27005", "27028"],
+      "departureRouteIds": ["399"]
+    },
+    {
+      "id": "27002",
+      "schematicId": "crouch-street",
+      "name": "Crouch Street",
+      "lat": 33.194612,
+      "lon": -117.353514,
+      "lines": ["399"],
+      "platformIds": ["27002"],
+      "departureRouteIds": ["399"]
+    },
+    {
+      "id": "94063",
+      "schematicId": "del-lago",
+      "name": "Del Lago",
+      "lat": 33.072198,
+      "lon": -117.070413,
+      "lines": ["350"],
+      "platformIds": ["94063"],
+      "departureRouteIds": ["350"]
+    },
+    {
+      "id": "el-camino-real",
+      "schematicId": "el-camino-real",
+      "name": "El Camino Real",
+      "lat": 33.200011,
+      "lon": -117.332188,
+      "lines": ["309", "399"],
+      "platformIds": ["24211", "27003", "27030"],
+      "departureRouteIds": ["309", "399"]
+    },
+    {
+      "id": "encinitas",
+      "schematicId": "encinitas",
+      "name": "Encinitas",
+      "lat": 33.047185,
+      "lon": -117.292909,
+      "lines": ["301", "304", "309", "398"],
+      "platformIds": ["22170", "24944", "24945", "24948", "24949", "28003", "28103"],
+      "departureRouteIds": ["301", "304", "309", "398", "604", "609"]
+    },
+    {
+      "id": "escondido",
+      "schematicId": "escondido",
+      "name": "Escondido",
+      "lat": 33.118419,
+      "lon": -117.09216,
+      "lines": ["308", "350", "399"],
+      "platformIds": [
+        "27014",
+        "92044",
+        "92045",
+        "92046",
+        "92047",
+        "92048",
+        "92049",
+        "92050",
+        "92051",
+        "92052",
+        "92053",
+        "92054",
+        "92055"
+      ],
+      "departureRouteIds": [
+        "305",
+        "308",
+        "350",
+        "351",
+        "352",
+        "353",
+        "354",
+        "355",
+        "356",
+        "357",
+        "358",
+        "359",
+        "371",
+        "388",
+        "399",
+        "608",
+        "651",
+        "652"
+      ]
+    },
+    {
+      "id": "27006",
+      "schematicId": "melrose-drive",
+      "name": "Melrose Drive",
+      "lat": 33.219553,
+      "lon": -117.259087,
+      "lines": ["399"],
+      "platformIds": ["27006"],
+      "departureRouteIds": ["399"]
+    },
+    {
+      "id": "27013",
+      "schematicId": "nordahl-road",
+      "name": "Nordahl Road",
+      "lat": 33.131112,
+      "lon": -117.124154,
+      "lines": ["399"],
+      "platformIds": ["27013"],
+      "departureRouteIds": ["399"]
+    },
+    {
+      "id": "north-county-mall",
+      "schematicId": "north-county-mall",
+      "name": "North County Mall",
+      "lat": 33.071112,
+      "lon": -117.062915,
+      "lines": ["350"],
+      "platformIds": ["92122", "92123"],
+      "departureRouteIds": ["350"]
+    },
+    {
+      "id": "oceanside",
+      "schematicId": "oceanside",
+      "name": "Oceanside",
+      "lat": 33.190875,
+      "lon": -117.37835,
+      "lines": ["301", "303", "398", "399"],
+      "platformIds": [
+        "27000",
+        "28000",
+        "28100",
+        "92124",
+        "92125",
+        "92127",
+        "92128",
+        "92131",
+        "92132",
+        "92133"
+      ],
+      "departureRouteIds": ["301", "302", "303", "313", "318", "392", "395", "398", "399"]
+    },
+    {
+      "id": "old-town",
+      "schematicId": "old-town",
+      "name": "Old Town",
+      "lat": 32.755277,
+      "lon": -117.199754,
+      "lines": ["398"],
+      "platformIds": ["28006", "28106"],
+      "departureRouteIds": ["398"]
+    },
+    {
+      "id": "palomar-college",
+      "schematicId": "palomar-college",
+      "name": "Palomar College",
+      "lat": 33.146953,
+      "lon": -117.185314,
+      "lines": ["304", "399"],
+      "platformIds": ["27010", "92037", "92038", "92039", "92040", "92041"],
+      "departureRouteIds": ["304", "305", "347", "399", "445", "604"]
+    },
+    {
+      "id": "plaza-camino-real",
+      "schematicId": "plaza-camino-real",
+      "name": "Plaza Camino Real",
+      "lat": 33.178329,
+      "lon": -117.336735,
+      "lines": ["309"],
+      "platformIds": ["92022", "92023", "92024", "92025", "92026", "92027"],
+      "departureRouteIds": ["302", "309", "315", "325"]
+    },
+    {
+      "id": "rancho-del-oro",
+      "schematicId": "rancho-del-oro",
+      "name": "Rancho Del Oro",
+      "lat": 33.202362,
+      "lon": -117.311316,
+      "lines": ["399"],
+      "platformIds": ["24213", "27004", "27029"],
+      "departureRouteIds": ["311", "399"]
+    },
+    {
+      "id": "slrtc",
+      "schematicId": "san-luis-rey",
+      "name": "San Luis Rey Transit Center",
+      "lat": 33.25441,
+      "lon": -117.298129,
+      "lines": ["303", "309"],
+      "platformIds": ["25002", "25003", "25004", "25005", "25008", "25009", "25010"],
+      "departureRouteIds": ["303", "309", "311", "313", "315"]
+    },
+    {
+      "id": "27011",
+      "schematicId": "san-marcos-civic-center",
+      "name": "San Marcos Civic Center",
+      "lat": 33.142267,
+      "lon": -117.161995,
+      "lines": ["399"],
+      "platformIds": ["27011"],
+      "departureRouteIds": ["399"]
+    },
+    {
+      "id": "santa-fe-depot",
+      "schematicId": "santa-fe-depot",
+      "name": "Santa Fe Depot",
+      "lat": 32.71887,
+      "lon": -117.17007,
+      "lines": ["398"],
+      "platformIds": ["28007", "28107"],
+      "departureRouteIds": ["398"]
+    },
+    {
+      "id": "solana-beach",
+      "schematicId": "solana-beach",
+      "name": "Solana Beach",
+      "lat": 32.99136,
+      "lon": -117.271692,
+      "lines": ["301", "308", "398"],
+      "platformIds": ["21144", "21623", "22172", "28004", "28104"],
+      "departureRouteIds": ["301", "308", "398"]
+    },
+    {
+      "id": "sorrento-valley",
+      "schematicId": "sorrento-valley",
+      "name": "Sorrento Valley",
+      "lat": 32.903369,
+      "lon": -117.225677,
+      "lines": ["398"],
+      "platformIds": ["28005", "28105", "91112", "99369"],
+      "departureRouteIds": ["398", "473", "479"]
+    },
+    {
+      "id": "95035",
+      "schematicId": "utc",
+      "name": "UTC Transit Center",
+      "lat": 32.868324,
+      "lon": -117.213439,
+      "lines": ["301"],
+      "platformIds": ["95035"],
+      "departureRouteIds": ["301"]
+    },
+    {
+      "id": "va-hospital",
+      "schematicId": "va-hospital",
+      "name": "VA Medical Center",
+      "lat": 32.874894,
+      "lon": -117.233477,
+      "lines": ["301"],
+      "platformIds": ["88962", "88988"],
+      "departureRouteIds": ["301", "479"]
+    },
+    {
+      "id": "vista",
+      "schematicId": "vista",
+      "name": "Vista Transit Center",
+      "lat": 33.20295,
+      "lon": -117.24495,
+      "lines": ["303", "399"],
+      "platformIds": ["27007", "27027", "92029", "92030", "92031", "92032", "92033", "92036"],
+      "departureRouteIds": ["302", "303", "305", "306", "318", "332", "399", "632"]
+    }
+  ]
+}

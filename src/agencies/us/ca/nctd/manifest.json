@@ -1,0 +1,330 @@
+{
+  "id": "nctd",
+  "name": "North County Transit District",
+  "shortName": "NCTD",
+  "serviceArea": "North San Diego County, California",
+  "brandColor": "#00459D",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 32.96,
+      "maxLat": 33.3,
+      "minLon": -117.5,
+      "maxLon": -117.13
+    },
+    {
+      "minLat": 33.08,
+      "maxLat": 33.26,
+      "minLon": -117.14,
+      "maxLon": -117.0
+    },
+    {
+      "minLat": 33.3,
+      "maxLat": 33.41,
+      "minLon": -117.6,
+      "maxLon": -117.2
+    },
+    {
+      "minLat": 33.1,
+      "maxLat": 33.4,
+      "minLon": -117.12,
+      "maxLon": -116.95
+    },
+    {
+      "minLat": 32.7,
+      "maxLat": 33.26,
+      "minLon": -117.5,
+      "maxLon": -117.05
+    },
+    {
+      "minLat": 32.95,
+      "maxLat": 33.45,
+      "minLon": -117.4,
+      "maxLon": -116.8
+    }
+  ],
+  "focus": {
+    "lat": 33.142267,
+    "lon": -117.161995
+  },
+  "cityPresets": [
+    {
+      "name": "Oceanside Transit Center",
+      "lat": 33.193669,
+      "lon": -117.379713
+    },
+    {
+      "name": "Escondido Transit Center",
+      "lat": 33.118829,
+      "lon": -117.090838
+    },
+    {
+      "name": "Vista Transit Center",
+      "lat": 33.20324,
+      "lon": -117.24507
+    },
+    {
+      "name": "Carlsbad Village",
+      "lat": 33.16086,
+      "lon": -117.35096
+    },
+    {
+      "name": "Encinitas",
+      "lat": 33.045418,
+      "lon": -117.292782
+    }
+  ],
+  "popularSurfaceRoutes": ["399", "398", "350", "301", "303", "302", "305", "309", "304", "308"],
+  "modes": ["rail", "streetcar", "bus"],
+  "stationService": [
+    {
+      "routeType": "rail"
+    },
+    {
+      "routeType": "streetcar"
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "attribution": {
+    "name": "North County Transit District (NCTD); live data via Swiftly",
+    "url": "https://gonctd.com/",
+    "license": "No explicit licence or reuse terms were found for NCTD's GTFS feed, its alerts or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "398": "COASTER",
+    "399": "SPRINTER"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "NCTD GTFS",
+        "url": "https://lfportal.nctd.org/staticGTFS/google_transit.zip",
+        "cacheFileName": "nctd-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#008C9B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/nctd",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "originEstimates": "timetable",
+        "untrackedTrips": "timetable",
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "gtfs-alert-list",
+      "url": "https://transitapi.exemplifi.io/nctd/alerts",
+      "coverage": "partial",
+      "language": "en"
+    }
+  ],
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "rail",
+        "routeIds": ["398"]
+      },
+      {
+        "routeType": "streetcar",
+        "routeIds": ["399"]
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "lineIds": ["398", "399", "350", "301", "303", "304", "308", "309"],
+    "rules": [
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "gtfs-alert-list-unrouted",
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 259,
+        "raisesOnly": true,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "gtfs-alert-list-unrouted",
+          "textPatterns": [
+            "(?<!\\d ?[ap]\\.?m\\.?,? (?:(?:north|south|east|west)bound )?)\\b(?:breeze|flex)(?:[:,]? (?:coaster|sprinter|breeze|and|or|nor|&|rail|train(?= service)|trains|service|line|buses|is|are|has|have|been|will|be|remains?|now|both|currently|temporarily|(?:was|were)(?<!\\b(?:resumed|restored)\\b.*)(?!.*\\b(?:resumed|restored)\\b))){0,8}:? (?:suspended|cancell?ed|halted|paused|(?:stopped|ceased) (?:running|operating|operations?)|shut ?down|out of service|unavailable|(?:not|isn['’]t|aren['’]t|won['’]t|no longer) (?:be |currently )?(?:run|running|operat(?:e|ing)|in service|available)\\b)(?! at (?!this time|\\d))",
+            "\\bno (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:breeze|flex),? (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:service|trains|buses)\\b(?! (?:changes?|delays?|impacts?|disruptions?|alerts?)\\b)(?! at (?!this time|\\d))",
+            "\\bneither (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:breeze|flex),? (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:(?:service|trains|buses) )?(?:is|are) (?:running|operating)",
+            "\\b(?:suspension|cancell?ation|shut ?down) of (?:all )?(?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:breeze|flex),? (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:service|trains|buses)",
+            "\\b(?:breeze|flex)(?:,? (?:coaster|sprinter|breeze|and|or|&|service)){0,5} (?:suspension|shut ?down)\\b(?! (?:lifted|ended|over))",
+            "(?<!\\d ?[ap]\\.?m\\.?,? (?:(?:north|south|east|west)bound )?)(?<!(?<!\\b(?:buses|service) )\\b(?:of|on|for|from|along|serving) (?:the )?)\\b(?:routes?|breeze(?: rapid)?|flex) #?\\d+\\b(?: \\([^)]{0,60}\\))?(?:(?: -|[:,])? (?:coaster|sprinter|breeze|routes?|#?\\d+|and|or|&|bus(?= service)|buses|service|does|do|is|are|has|have|been|will|be|remains?|now|both|currently|temporarily|(?:was|were)(?<!\\b(?:resumed|restored)\\b.*)(?!.*\\b(?:resumed|restored)\\b))){0,10}(?: -|:)? (?:(?:suspended|cancell?ed|halted|paused|(?:stopped|ceased) (?:running|operating|operations?)|shut ?down|out of service|unavailable)(?<!cancell?ed(?= (?:at|for the) \\d))|(?:(?:not|isn['’]t|aren['’]t|won['’]t|no longer) (?:be |currently )?(?:run|running|operat(?:e|ing)|in service|available)\\b|(?:has |have )?no (?:bus )?service\\b(?! (?:changes?|delays?|impacts?|disruptions?|alerts?)\\b))(?! (?:via|along|past|beyond|between|to|on (?!(?:mon|tues|wednes|thurs|fri|satur|sun)day|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.? \\d|christmas|new year|thanksgiving))\\b))(?! at (?!this time|\\d))",
+            "\\b(?:no (?:bus )?service|service (?:is )?suspended|suspension of(?: service)?)(?: (?:on|for))? (?:the )?(?:routes?|breeze(?: rapid)?|flex) #?\\d+\\b(?: \\([^)]{0,60}\\))?(?! (?:stops?|trips?)\\b)(?! at (?!this time|\\d))",
+            "\\bno (?:routes?|breeze(?: rapid)?|flex) #?\\d+\\b(?: \\([^)]{0,60}\\))?(?:(?:,| and| or| &)+ \\d+)* (?:bus )?(?:service|buses)\\b(?! (?:changes?|delays?|impacts?|disruptions?|alerts?)\\b)(?! (?:via|along|past|beyond|between|to|on (?!(?:mon|tues|wednes|thurs|fri|satur|sun)day|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.? \\d|christmas|new year|thanksgiving))\\b)(?! at (?!this time|\\d))",
+            "^(?=.*\\broutes? \\d+(?:(?!coaster|sprinter|trains|while)[^.]){0,60} (?:suspended|cancell?ed|not (?:running|operating))).*(?:(?<!\\d ?[ap]\\.?m\\.?,? (?:(?:north|south|east|west)bound )?)\\b(?:coaster|sprinter)\\b(?:(?!trip|train )[^.]){0,40} (?:suspended|cancell?ed|not (?:running|operating))|\\bno (?:coaster|sprinter) (?:service|trains)\\b(?! (?:changes?|delays?|impacts?|disruptions?|alerts?)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 258,
+        "raisesOnly": true,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "gtfs-alert-list-unrouted",
+          "textPatterns": [
+            "^(?=.*(?:(?<!\\d ?[ap]\\.?m\\.?,? (?:(?:north|south|east|west)bound )?)\\bcoaster(?:[:,]? (?:coaster|sprinter|breeze|and|or|nor|&|rail|train(?= service)|trains|service|line|is|are|has|have|been|will|be|remains?|now|both|currently|temporarily|(?:was|were)(?<!\\b(?:resumed|restored)\\b.*)(?!.*\\b(?:resumed|restored)\\b))){0,8}:? (?:suspended|cancell?ed|halted|paused|(?:stopped|ceased) (?:running|operating|operations?)|shut ?down|out of service|unavailable|(?:not|isn['’]t|aren['’]t|won['’]t|no longer) (?:be |currently )?(?:run|running|operat(?:e|ing)|in service|available)\\b)(?! at (?!this time|\\d))|\\bno (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}coaster,? (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:service|trains)\\b(?! (?:changes?|delays?|impacts?|disruptions?|alerts?)\\b)(?! at (?!this time|\\d))|\\bneither (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}coaster,? (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:(?:service|trains) )?(?:is|are) (?:running|operating)|\\b(?:suspension|cancell?ation|shut ?down) of (?:all )?(?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}coaster,? (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:service|trains)|\\bcoaster(?:,? (?:coaster|sprinter|breeze|and|or|&|service)){0,5} (?:suspension|shut ?down)\\b(?! (?:lifted|ended|over))))(?=.*(?:(?<!\\d ?[ap]\\.?m\\.?,? (?:(?:north|south|east|west)bound )?)\\bsprinter(?:[:,]? (?:coaster|sprinter|breeze|and|or|nor|&|rail|train(?= service)|trains|service|line|is|are|has|have|been|will|be|remains?|now|both|currently|temporarily|(?:was|were)(?<!\\b(?:resumed|restored)\\b.*)(?!.*\\b(?:resumed|restored)\\b))){0,8}:? (?:suspended|cancell?ed|halted|paused|(?:stopped|ceased) (?:running|operating|operations?)|shut ?down|out of service|unavailable|(?:not|isn['’]t|aren['’]t|won['’]t|no longer) (?:be |currently )?(?:run|running|operat(?:e|ing)|in service|available)\\b)(?! at (?!this time|\\d))|\\bno (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}sprinter,? (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:service|trains)\\b(?! (?:changes?|delays?|impacts?|disruptions?|alerts?)\\b)(?! at (?!this time|\\d))|\\bneither (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}sprinter,? (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:(?:service|trains) )?(?:is|are) (?:running|operating)|\\b(?:suspension|cancell?ation|shut ?down) of (?:all )?(?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}sprinter,? (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:service|trains)|\\bsprinter(?:,? (?:coaster|sprinter|breeze|and|or|&|service)){0,5} (?:suspension|shut ?down)\\b(?! (?:lifted|ended|over))))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe",
+          "routeIds": ["398", "399"]
+        }
+      },
+      {
+        "priority": 257,
+        "raisesOnly": true,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "gtfs-alert-list-unrouted",
+          "textPatterns": [
+            "(?<!\\d ?[ap]\\.?m\\.?,? (?:(?:north|south|east|west)bound )?)\\bcoaster(?:[:,]? (?:coaster|sprinter|breeze|and|or|nor|&|rail|train(?= service)|trains|service|line|is|are|has|have|been|will|be|remains?|now|both|currently|temporarily|(?:was|were)(?<!\\b(?:resumed|restored)\\b.*)(?!.*\\b(?:resumed|restored)\\b))){0,8}:? (?:suspended|cancell?ed|halted|paused|(?:stopped|ceased) (?:running|operating|operations?)|shut ?down|out of service|unavailable|(?:not|isn['’]t|aren['’]t|won['’]t|no longer) (?:be |currently )?(?:run|running|operat(?:e|ing)|in service|available)\\b)(?! at (?!this time|\\d))",
+            "\\bno (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}coaster,? (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:service|trains)\\b(?! (?:changes?|delays?|impacts?|disruptions?|alerts?)\\b)(?! at (?!this time|\\d))",
+            "\\bneither (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}coaster,? (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:(?:service|trains) )?(?:is|are) (?:running|operating)",
+            "\\b(?:suspension|cancell?ation|shut ?down) of (?:all )?(?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}coaster,? (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:service|trains)",
+            "\\bcoaster(?:,? (?:coaster|sprinter|breeze|and|or|&|service)){0,5} (?:suspension|shut ?down)\\b(?! (?:lifted|ended|over))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe",
+          "routeIds": ["398"]
+        }
+      },
+      {
+        "priority": 256,
+        "raisesOnly": true,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "gtfs-alert-list-unrouted",
+          "textPatterns": [
+            "(?<!\\d ?[ap]\\.?m\\.?,? (?:(?:north|south|east|west)bound )?)\\bsprinter(?:[:,]? (?:coaster|sprinter|breeze|and|or|nor|&|rail|train(?= service)|trains|service|line|is|are|has|have|been|will|be|remains?|now|both|currently|temporarily|(?:was|were)(?<!\\b(?:resumed|restored)\\b.*)(?!.*\\b(?:resumed|restored)\\b))){0,8}:? (?:suspended|cancell?ed|halted|paused|(?:stopped|ceased) (?:running|operating|operations?)|shut ?down|out of service|unavailable|(?:not|isn['’]t|aren['’]t|won['’]t|no longer) (?:be |currently )?(?:run|running|operat(?:e|ing)|in service|available)\\b)(?! at (?!this time|\\d))",
+            "\\bno (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}sprinter,? (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:service|trains)\\b(?! (?:changes?|delays?|impacts?|disruptions?|alerts?)\\b)(?! at (?!this time|\\d))",
+            "\\bneither (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}sprinter,? (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:(?:service|trains) )?(?:is|are) (?:running|operating)",
+            "\\b(?:suspension|cancell?ation|shut ?down) of (?:all )?(?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}sprinter,? (?:(?:coaster|sprinter|breeze|and|or|nor|&|rail|train|bus),? ){0,6}(?:service|trains)",
+            "\\bsprinter(?:,? (?:coaster|sprinter|breeze|and|or|&|service)){0,5} (?:suspension|shut ?down)\\b(?! (?:lifted|ended|over))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe",
+          "routeIds": ["399"]
+        }
+      },
+      {
+        "priority": 255,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "gtfs-alert-list-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 250,
+        "raisesOnly": true,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "gtfs-alert-list-routes",
+          "textPatterns": [
+            "\\bno (?:bus |train |rail |coaster |sprinter |breeze |flex )*service\\b(?!\\s+(?:to|at|from|after|before|between|changes?)\\b)",
+            "\\b(?:service|trains|buses|routes?(?: \\d+)?|coaster|sprinter)\\b (?:is|are|has been|have been|will be) (?:currently |temporarily )?(?:suspended|not (?:running|operating))\\b",
+            "\\b(?:service|trains|buses|routes?(?: \\d+)?|coaster|sprinter)\\b (?:will not|won['’]t) (?:be )?(?:run|running|operate|operating)\\b(?!\\s+(?:to|at|via|on|between)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 95,
+        "match": {
+          "effects": ["NO_SERVICE"],
+          "sourceField": "category",
+          "sourceValue": "gtfs-alert-list-routes",
+          "textPatterns": [
+            "^(?!.*\\b(all|every|entire|whole|suspen\\w*|cancel\\w*|discontinu\\w*|eliminat\\w*|shut\\w*|end of service|out of service|no (bus |train |rail )?(service|buses|trains|trips)|(not|won['’]t|no longer) (be )?(in service|run|running|operate|operating)|routes? (?:(?!stop)[^.])*closed)\\b).*(\\bstop closure\\b|\\b(stop|station)\\b[^.]*\\bclosed\\b)"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 94,
+        "match": {
+          "effects": ["NO_SERVICE"],
+          "textPatterns": [
+            "^(?!.*\\b(all|every|entire|whole|suspen\\w*|cancel\\w*|discontinu\\w*|eliminat\\w*|shut\\w*|end of service|out of service|no (bus |train |rail )?(service|buses|trains|trips)|(not|won['’]t|no longer) (be )?(in service|run|running|operate|operating)|routes? (?:(?!stop)[^.])*closed|coaster|sprinter|stations?|platforms?|transit center)\\b).*\\bstop\\b[^.]*\\bclos(?:ed|ure)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 80,
+        "match": {
+          "effects": ["DETOUR", "STOP_MOVED"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 70,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "MODIFIED_SERVICE", "SIGNIFICANT_DELAYS"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

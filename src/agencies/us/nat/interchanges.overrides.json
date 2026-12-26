@@ -1650,7 +1650,27 @@
         {
           "agencyId": "san-diego-mts",
           "stationId": "america-plaza",
-          "stationName": "America Plaza"
+          "stationName": "America Plaza",
+          "feedStopIds": [
+            "10086",
+            "10454",
+            "10828",
+            "10833",
+            "10836",
+            "75082",
+            "75083",
+            "75084",
+            "75085",
+            "75109",
+            "99025",
+            "99026",
+            "99791"
+          ]
+        },
+        {
+          "agencyId": "nctd",
+          "stationId": "santa-fe-depot",
+          "stationName": "Santa Fe Depot"
         }
       ]
     },

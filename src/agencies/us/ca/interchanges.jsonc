@@ -11783,6 +11783,168 @@
     }
   },
   {
+    "id": "nctd-san-diego-mts-dellago",
+    "endpoints": [
+      {
+        "agencyId": "nctd",
+        "stationName": "Del Lago",
+        "stationId": "del-lago"
+      },
+      {
+        "agencyId": "san-diego-mts",
+        "stationName": "Del Lago Transit Station",
+        "feedStopIds": [
+          "99434",
+          "99497",
+          "99504"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nctd-san-diego-mts-escondido",
+    "endpoints": [
+      {
+        "agencyId": "nctd",
+        "stationName": "Escondido",
+        "stationId": "escondido"
+      },
+      {
+        "agencyId": "san-diego-mts",
+        "stationName": "Escondido Transit Center",
+        "feedStopIds": [
+          "96033",
+          "99496"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nctd-san-diego-mts-executivedrive",
+    "endpoints": [
+      {
+        "agencyId": "nctd",
+        "stationName": "La Jolla Village Dr & Genesee Av",
+        "feedStopIds": [
+          "11923"
+        ]
+      },
+      {
+        "agencyId": "san-diego-mts",
+        "stationName": "Executive Drive",
+        "stationId": "executive-drive"
+      }
+    ]
+  },
+  {
+    "id": "nctd-san-diego-mts-nobeldrive",
+    "endpoints": [
+      {
+        "agencyId": "nctd",
+        "stationName": "Nobel Dr & La Jolla Village Square Drwy",
+        "feedStopIds": [
+          "13024",
+          "13058"
+        ]
+      },
+      {
+        "agencyId": "san-diego-mts",
+        "stationName": "Nobel Drive",
+        "stationId": "nobel-drive"
+      }
+    ]
+  },
+  {
+    "id": "nctd-san-diego-mts-utctransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "nctd",
+        "stationName": "UTC Transit Center",
+        "stationId": "utc"
+      },
+      {
+        "agencyId": "san-diego-mts",
+        "stationName": "UTC",
+        "stationId": "utc",
+        "feedStopIds": [
+          "11921",
+          "11924",
+          "12666",
+          "77787",
+          "95030",
+          "95031",
+          "95032",
+          "95033",
+          "95034",
+          "95037",
+          "95039",
+          "99185",
+          "99186"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "nctd": {
+        "dx": 0,
+        "dy": 28
+      },
+      "san-diego-mts": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "nctd-san-diego-mts-vamedicalcenter-d94f10044e5d",
+    "endpoints": [
+      {
+        "agencyId": "nctd",
+        "stationName": "VA Medical Center",
+        "stationId": "va-hospital"
+      },
+      {
+        "agencyId": "san-diego-mts",
+        "stationName": "VA Medical Center",
+        "stationId": "va-medical-center",
+        "feedStopIds": [
+          "77779",
+          "77780",
+          "88962"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "nctd": {
+        "dx": 38.65,
+        "dy": 0
+      },
+      "san-diego-mts": {
+        "dx": 53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "nctd-san-diego-mts-vamedicalcenter-e11fe75a6670",
+    "endpoints": [
+      {
+        "agencyId": "nctd",
+        "stationName": "VA Medical Center",
+        "stationId": "va-hospital"
+      },
+      {
+        "agencyId": "san-diego-mts",
+        "stationName": "VA Hospital",
+        "feedStopIds": [
+          "10374",
+          "10772",
+          "88988",
+          "99931"
+        ]
+      }
+    ]
+  },
+  {
     "id": "norwalk-transit-system-ca-octa-beachimperial",
     "endpoints": [
       {
