@@ -823,6 +823,8 @@ import reddingAreaBusAuthorityManifestRaw from "./us/ca/redding-area-bus-authori
 import reddingAreaBusAuthoritySchematicRaw from "./us/ca/redding-area-bus-authority/schematic.json";
 import goldCountryStageManifestRaw from "./us/ca/gold-country-stage/manifest.json";
 import goldCountryStageSchematicRaw from "./us/ca/gold-country-stage/schematic.json";
+import placerCountyTransitManifestRaw from "./us/ca/placer-county-transit/manifest.json";
+import placerCountyTransitSchematicRaw from "./us/ca/placer-county-transit/schematic.json";
 import maderaCountyConnectionManifestRaw from "./us/ca/madera-county-connection/manifest.json";
 import maderaCountyConnectionSchematicRaw from "./us/ca/madera-county-connection/schematic.json";
 import imperialValleyTransitManifestRaw from "./us/ca/imperial-valley-transit/manifest.json";
@@ -1510,6 +1512,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(fresnoAreaExpressManifestRaw, fresnoAreaExpressSchematicRaw),
   lazyDefinition(reddingAreaBusAuthorityManifestRaw, reddingAreaBusAuthoritySchematicRaw),
   lazyDefinition(goldCountryStageManifestRaw, goldCountryStageSchematicRaw),
+  lazyDefinition(placerCountyTransitManifestRaw, placerCountyTransitSchematicRaw),
   lazyDefinition(imperialValleyTransitManifestRaw, imperialValleyTransitSchematicRaw),
   lazyDefinition(turlockTransitManifestRaw, turlockTransitSchematicRaw),
   lazyDefinition(easternSierraTransitManifestRaw, easternSierraTransitSchematicRaw),

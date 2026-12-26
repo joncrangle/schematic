@@ -1071,6 +1071,11 @@
       "stationId": "san-pedro-street",
       "stationName": "San Pedro Street"
     },
-    { "agencyId": "la-metro-rail", "stationId": "1st-street", "stationName": "1st Street" }
+    { "agencyId": "la-metro-rail", "stationId": "1st-street", "stationName": "1st Street" },
+    {
+      "agencyId": "placer-county-transit",
+      "stationId": "sacramento",
+      "stationName": "Sacramento J Street"
+    }
   ]
 }
