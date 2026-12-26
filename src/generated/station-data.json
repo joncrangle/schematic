@@ -206,7 +206,7 @@
       "lastServiceDate": "20271231"
     },
     "cape-girardeau-transit": {
-      "feedHash": "a7b3082c1e55fe0628c345a40777357ce579242aea7d14ea627fa7ef02029f83",
+      "feedHash": "00820054fc68cbf0070e5ca7d1b7674c7e6ff17ff5c5cafdf9dc55e508c033ef",
       "lastServiceDate": "20280113"
     },
     "capmetro": {
@@ -1210,7 +1210,7 @@
       "lastServiceDate": "20271130"
     },
     "rmwb": {
-      "feedHash": "6b3a42a83a139f6b7fb4e665a068c786b2ab36736a9fd07718c17b9cab8c9539",
+      "feedHash": "d99ae9f86f5925bc8d6848c27bef385fae0b08e3ec602faf946b7e4ee77c74ad",
       "lastServiceDate": "20270318"
     },
     "roam": {
@@ -1222,7 +1222,7 @@
       "lastServiceDate": "20270328"
     },
     "roseville-transit": {
-      "feedHash": "8204cbd16099d08b795ed455f6aa70198719622276e1b22d976204b3c7f75a4a",
+      "feedHash": "f7a4338ba1871307471065333cbcb340f338542613e48684feb5f8489dbc389c",
       "lastServiceDate": "20271130"
     },
     "route-130-connection": {
@@ -1257,7 +1257,7 @@
       "feedHash": "67939be31ff8c0e4f4b9b427f2aa1fe763a4b2ec3343c795951f950da97c61b9"
     },
     "rutgers-nb": {
-      "feedHash": "c7cda7a4a947077668257f649e8131f60f3ef6571c667ba9646fa4b80cd0a321",
+      "feedHash": "4de3d7b933605e14bd384a98ccd44202ecea40c09615f71711badb06e55f11d7",
       "lastServiceDate": "20271209"
     },
     "rvta": {
@@ -1312,7 +1312,7 @@
       "lastServiceDate": "20270224"
     },
     "santa-maria-regional-transit": {
-      "feedHash": "261546ad0f9c9a7990fae442ff36f0515bed41abf6b996802ed779b9755d2fcc",
+      "feedHash": "357967d347ae6bffe18755fd870e60111320f498c6b93d78d56979ef56a424fc",
       "lastServiceDate": "20280104"
     },
     "santa-rosa-citybus": {
@@ -1457,8 +1457,8 @@
       "lastServiceDate": "20270926"
     },
     "start-bus": {
-      "feedHash": "bd0df1407c829402615e7d62c6694f91f9750c243e0565cac3f2930a9bb93e63",
-      "lastServiceDate": "20270124"
+      "feedHash": "41645fb6ad43264009d54a79ecd0a348d90d6893cf59e540fc5557545751791d",
+      "lastServiceDate": "20270125"
     },
     "startran": {
       "feedHash": "e56445a734661c17460f5e7d032d3990a3a1cdecb39cac6e9482c2fbc2d91714",
@@ -1469,7 +1469,7 @@
       "lastServiceDate": "20261231"
     },
     "stl": {
-      "feedHash": "ab9cf095d0093b75e95a6f2bb72cf7afe8330ec2af2d31ad83b8f2eebd9d2528",
+      "feedHash": "b6da9f3ae1e437768d03c745f7a34fd38026d3ffe23e4f5d50b5235ce044c2dc",
       "lastServiceDate": "20270319"
     },
     "stlevis": {
@@ -1605,7 +1605,7 @@
       "lastServiceDate": "20280531"
     },
     "ucla-bruinbus": {
-      "feedHash": "e75af1466869b092af4c5836f4b57d5ffad74a6a5668c141518a982b0580dbe8",
+      "feedHash": "22ea264f28338c758e5e7d8ca7143e187cd9fe074d2820f7602bef44f795ae9f",
       "lastServiceDate": "20270921"
     },
     "vail": {
@@ -1693,7 +1693,7 @@
       "lastServiceDate": "20270403"
     },
     "west-hollywood-cityline": {
-      "feedHash": "66d485f787c69f6b85bb50b7d75de61fa879232af0bfe8821c7ce7fa2b8a0f0b",
+      "feedHash": "d475ba5ca16fa73cfa18842510ca81fd22812af542b9c19fe572b35af347d4d0",
       "lastServiceDate": "20271027"
     },
     "west-kootenay": {
