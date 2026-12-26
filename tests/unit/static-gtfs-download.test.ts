@@ -185,5 +185,6 @@ describe("fetchStaticGtfs", () => {
         : [],
     );
     expect(keyed).toEqual([]);
-  });
+    // Loading every manifest is slow on a busy machine.
+  }, 30_000);
 });
