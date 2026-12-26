@@ -1,0 +1,146 @@
+{
+  "id": "county-connection",
+  "name": "County Connection",
+  "shortName": "CCCTA",
+  "serviceArea": "Central Contra Costa County, California",
+  "brandColor": "#006493",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.69,
+      "maxLat": 38.05,
+      "minLon": -122.2,
+      "maxLon": -121.76
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Concord",
+      "lat": 37.9736,
+      "lon": -122.029
+    },
+    {
+      "name": "Walnut Creek",
+      "lat": 37.9055,
+      "lon": -122.067
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "County Connection (CCCTA); live data via Swiftly",
+    "url": "https://countyconnection.com/",
+    "license": "No explicit licence or reuse terms were found for County Connection's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["20", "10", "4", "6", "14", "21"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "County Connection GTFS",
+        "url": "https://countyconnection.com/GTFS/google_transit.zip",
+        "cacheFileName": "county-connection-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/county-connection",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "rss",
+      "url": "https://countyconnection.com/alerts/feed/",
+      "maxAgeMinutes": 129600,
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "descriptionField": "content:encoded",
+      "routeIdsFromTitle": true,
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "County Connection will be closed on Christmas Day, December 25 and New Year’s Day, January 1, and will not be offering bus service.",
+        "url": "https://countyconnection.com/alerts/closed-christmas-new-years-day-no-bus-service/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "County Connection will be closed on Christmas Day, December 25 and New Year’s Day, January 1, and will not be offering bus service.",
+        "url": "https://countyconnection.com/alerts/closed-christmas-new-years-day-no-bus-service/"
+      }
+    ],
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["4", "6", "9", "10", "11", "14", "15", "16", "17", "20", "21", "28", "35"],
+    "rules": [
+      {
+        "priority": 630,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)[\\s\\S]*\\bwill be closed\\b[\\s\\S]*\\bwill not be offering bus service\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "^(?![\\s\\S]*\\bwill be closed\\b)[\\s\\S]*\\bno (bus |transit )?service\\b",
+            "^(?![\\s\\S]*\\bwill be closed\\b)[\\s\\S]*\\bnot be offering bus service\\b",
+            "^(?![\\s\\S]*\\bwill be closed\\b)[\\s\\S]*\\b(service|services|transit|buses|routes?)\\b[^.]{0,40}\\b(is|are|be|been|remain|remains) (currently |temporarily )?(suspended|cancell?ed|not (running|operating))\\b",
+            "^(?![\\s\\S]*\\bwill be closed\\b)[\\s\\S]*\\b(service|services|buses|routes?)\\b[^.]{0,40}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*|missed)\\b",
+            "\\breduced (holiday )?(schedule|service|hours)\\b",
+            "\\b(service|schedule|route|stop|time) (changes?|modifications?|adjustments?|updates?)\\b",
+            "\\binclement weather\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

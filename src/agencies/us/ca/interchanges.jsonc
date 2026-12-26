@@ -303,6 +303,114 @@
     ]
   },
   {
+    "id": "ac-transit-bart-county-connection-lavta-wheels-pleasanthillbart",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Pleasant Hill BART",
+        "feedStopIds": [
+          "5872"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Pleasant Hill / Contra Costa Centre",
+        "stationId": "pleasant-hill-contra-costa-centre"
+      },
+      {
+        "agencyId": "county-connection",
+        "stationName": "Pleasant Hill BART",
+        "stationId": "pleasant-hill-bart"
+      },
+      {
+        "agencyId": "lavta-wheels",
+        "stationName": "Pleasant Hill BART",
+        "feedStopIds": [
+          "882005"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": 57.35,
+        "dy": -28
+      },
+      "county-connection": {
+        "dx": 0,
+        "dy": -44
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-county-connection-lavta-wheels-san-joaquin-rtd-stanislaus-regional-transit-dublinpleasantonbart",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Dublin/Pleasanton BART",
+        "feedStopIds": [
+          "5886"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Dublin / Pleasanton",
+        "stationId": "dublin-pleasanton"
+      },
+      {
+        "agencyId": "county-connection",
+        "stationName": "Dublin / Pleasanton BART",
+        "stationId": "dublin-pleasanton-bart",
+        "feedStopIds": [
+          "1160",
+          "2140",
+          "2158"
+        ]
+      },
+      {
+        "agencyId": "lavta-wheels",
+        "stationName": "Dublin/Pleasanton BART",
+        "stationId": "dublin-pleasanton-bart",
+        "feedStopIds": [
+          "880095",
+          "881806",
+          "881908",
+          "882844",
+          "882846"
+        ]
+      },
+      {
+        "agencyId": "san-joaquin-rtd",
+        "stationName": "Dublin/Pleasanton BART",
+        "feedStopIds": [
+          "7944"
+        ]
+      },
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "BART Dublin Station",
+        "feedStopIds": [
+          "802"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lavta-wheels": {
+        "dx": -63,
+        "dy": 28,
+        "layout": "vertical"
+      },
+      "bart": {
+        "dx": 0,
+        "dy": 28
+      },
+      "county-connection": {
+        "dx": 61,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
     "id": "ac-transit-bart-downtown-berkeley",
     "endpoints": [
       {
@@ -600,83 +708,6 @@
         "stationId": "lake-merritt"
       }
     ]
-  },
-  {
-    "id": "ac-transit-bart-lavta-wheels-pleasanthillcontracostacentre",
-    "endpoints": [
-      {
-        "agencyId": "ac-transit",
-        "stationName": "Pleasant Hill BART",
-        "feedStopIds": [
-          "5872"
-        ]
-      },
-      {
-        "agencyId": "bart",
-        "stationName": "Pleasant Hill / Contra Costa Centre",
-        "stationId": "pleasant-hill-contra-costa-centre"
-      },
-      {
-        "agencyId": "lavta-wheels",
-        "stationName": "Pleasant Hill BART",
-        "feedStopIds": [
-          "882005"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ac-transit-bart-lavta-wheels-san-joaquin-rtd-stanislaus-regional-transit-dublinpleasantonbart",
-    "endpoints": [
-      {
-        "agencyId": "ac-transit",
-        "stationName": "Dublin/Pleasanton BART",
-        "feedStopIds": [
-          "5886"
-        ]
-      },
-      {
-        "agencyId": "bart",
-        "stationName": "Dublin / Pleasanton",
-        "stationId": "dublin-pleasanton"
-      },
-      {
-        "agencyId": "lavta-wheels",
-        "stationName": "Dublin/Pleasanton BART",
-        "stationId": "dublin-pleasanton-bart",
-        "feedStopIds": [
-          "880095",
-          "881806",
-          "881908",
-          "882844",
-          "882846"
-        ]
-      },
-      {
-        "agencyId": "san-joaquin-rtd",
-        "stationName": "Dublin/Pleasanton BART",
-        "feedStopIds": [
-          "7944"
-        ]
-      },
-      {
-        "agencyId": "stanislaus-regional-transit",
-        "stationName": "BART Dublin Station",
-        "feedStopIds": [
-          "802"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "lavta-wheels": {
-        "dx": -59.5,
-        "dy": 28
-      },
-      "bart": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
   },
   {
     "id": "ac-transit-bart-northberkeley",
@@ -1729,12 +1760,64 @@
     ]
   },
   {
-    "id": "bart-lavta-wheels-walnutcreek",
+    "id": "bart-county-connection-antioch",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Antioch",
+        "stationId": "antioch"
+      },
+      {
+        "agencyId": "county-connection",
+        "stationName": "Antioch BART",
+        "feedStopIds": [
+          "2193"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bart-county-connection-lafayette",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Lafayette",
+        "stationId": "lafayette"
+      },
+      {
+        "agencyId": "county-connection",
+        "stationName": "Lafayette BART",
+        "stationId": "lafayette-bart",
+        "feedStopIds": [
+          "1162",
+          "1179",
+          "1202"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": 0,
+        "dy": 28
+      },
+      "county-connection": {
+        "dx": -53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "bart-county-connection-lavta-wheels-walnutcreek",
     "endpoints": [
       {
         "agencyId": "bart",
         "stationName": "Walnut Creek",
         "stationId": "walnut-creek"
+      },
+      {
+        "agencyId": "county-connection",
+        "stationName": "Walnut Creek BART",
+        "stationId": "walnut-creek-bart"
       },
       {
         "agencyId": "lavta-wheels",
@@ -1743,7 +1826,137 @@
           "882274"
         ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "county-connection": {
+        "dx": -59.5,
+        "dy": -28
+      },
+      "bart": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "bart-county-connection-orinda",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Orinda",
+        "stationId": "orinda"
+      },
+      {
+        "agencyId": "county-connection",
+        "stationName": "Orinda BART",
+        "stationId": "orinda-bart",
+        "feedStopIds": [
+          "1366",
+          "1371",
+          "1372"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "county-connection": {
+        "dx": -53.5,
+        "dy": 0
+      },
+      "bart": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "bart-county-connection-soltrans-concord",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Concord",
+        "stationId": "concord"
+      },
+      {
+        "agencyId": "county-connection",
+        "stationName": "Concord BART",
+        "stationId": "concord-bart",
+        "feedStopIds": [
+          "2284",
+          "627",
+          "745",
+          "746",
+          "883",
+          "885",
+          "886",
+          "888",
+          "889",
+          "890",
+          "891",
+          "892",
+          "893",
+          "894"
+        ]
+      },
+      {
+        "agencyId": "soltrans",
+        "stationName": "Concord Station",
+        "stationId": "concord"
+      }
+    ],
+    "badgeOffsets": {
+      "county-connection": {
+        "dx": -75,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "soltrans": {
+        "dx": 0,
+        "dy": 36
+      },
+      "bart": {
+        "dx": -69,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "bart-county-connection-soltrans-northconcordmartinez",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "North Concord / Martinez",
+        "stationId": "north-concord-martinez"
+      },
+      {
+        "agencyId": "county-connection",
+        "stationName": "North Concord BART",
+        "stationId": "north-concord-bart",
+        "feedStopIds": [
+          "2288",
+          "781",
+          "896",
+          "897"
+        ]
+      },
+      {
+        "agencyId": "soltrans",
+        "stationName": "North Concord Station",
+        "feedStopIds": [
+          "578"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -57.35,
+        "dy": 0
+      },
+      "county-connection": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "bart-lavta-wheels-westdublin",
@@ -2306,48 +2519,6 @@
         "layout": "vertical"
       }
     }
-  },
-  {
-    "id": "bart-soltrans-concord",
-    "endpoints": [
-      {
-        "agencyId": "bart",
-        "stationName": "Concord",
-        "stationId": "concord"
-      },
-      {
-        "agencyId": "soltrans",
-        "stationName": "Concord Station",
-        "stationId": "concord"
-      }
-    ],
-    "badgeOffsets": {
-      "soltrans": {
-        "dx": 0,
-        "dy": 36
-      },
-      "bart": {
-        "dx": -68.9,
-        "dy": 0
-      }
-    }
-  },
-  {
-    "id": "bart-soltrans-northconcordmartinez",
-    "endpoints": [
-      {
-        "agencyId": "bart",
-        "stationName": "North Concord / Martinez",
-        "stationId": "north-concord-martinez"
-      },
-      {
-        "agencyId": "soltrans",
-        "stationName": "North Concord Station",
-        "feedStopIds": [
-          "578"
-        ]
-      }
-    ]
   },
   {
     "id": "beach-cities-transit-culver-citybus-la-metro-rail-ladot-torrance-transit-laxtransitcenter",
@@ -4051,6 +4222,110 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "county-connection-lavta-wheels-doughertyrdsierraln-32053fdeb7ea",
+    "endpoints": [
+      {
+        "agencyId": "county-connection",
+        "stationName": "Dougherty Rd and Iron Horse Trail Apts",
+        "feedStopIds": [
+          "2056"
+        ]
+      },
+      {
+        "agencyId": "lavta-wheels",
+        "stationName": "Dougherty Rd & Sierra Ln",
+        "stationId": "dougherty-sierra"
+      }
+    ]
+  },
+  {
+    "id": "county-connection-lavta-wheels-doughertyrdsierraln-760665c9cc9c",
+    "endpoints": [
+      {
+        "agencyId": "county-connection",
+        "stationName": "Dougherty Rd and Sierra Ln",
+        "feedStopIds": [
+          "1148",
+          "2028",
+          "2092"
+        ]
+      },
+      {
+        "agencyId": "lavta-wheels",
+        "stationName": "Dougherty Rd & Sierra Ln",
+        "stationId": "dougherty-sierra"
+      }
+    ]
+  },
+  {
+    "id": "county-connection-lavta-wheels-dublinblvdclarkave",
+    "endpoints": [
+      {
+        "agencyId": "county-connection",
+        "stationName": "Dublin Blvd and Clark Ave",
+        "feedStopIds": [
+          "1979"
+        ]
+      },
+      {
+        "agencyId": "lavta-wheels",
+        "stationName": "Dublin Blvd & Clark Ave",
+        "stationId": "dublin-clark"
+      }
+    ]
+  },
+  {
+    "id": "county-connection-lavta-wheels-pleasantonace",
+    "endpoints": [
+      {
+        "agencyId": "county-connection",
+        "stationName": "Pleasanton ACE Train Station",
+        "feedStopIds": [
+          "2094"
+        ]
+      },
+      {
+        "agencyId": "lavta-wheels",
+        "stationName": "Pleasanton ACE",
+        "stationId": "pleasanton-ace"
+      }
+    ]
+  },
+  {
+    "id": "county-connection-lavta-wheels-villagepkwydublinhighschool-97639f97303d",
+    "endpoints": [
+      {
+        "agencyId": "county-connection",
+        "stationName": "Village Pkwy and Brighton Dr",
+        "feedStopIds": [
+          "1151"
+        ]
+      },
+      {
+        "agencyId": "lavta-wheels",
+        "stationName": "Village Pkwy & Dublin High School",
+        "stationId": "village-dublin-high"
+      }
+    ]
+  },
+  {
+    "id": "county-connection-lavta-wheels-villagepkwydublinhighschool-ead8f03757e7",
+    "endpoints": [
+      {
+        "agencyId": "county-connection",
+        "stationName": "Village Pkwy and Davona Dr",
+        "feedStopIds": [
+          "1150"
+        ]
+      },
+      {
+        "agencyId": "lavta-wheels",
+        "stationName": "Village Pkwy & Dublin High School",
+        "stationId": "village-dublin-high"
+      }
+    ]
   },
   {
     "id": "culver-citybus-flixbus-us-la-metro-rail-sepulvedaexposition",
