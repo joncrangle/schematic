@@ -284,6 +284,13 @@
   },
   "locale": "en-US",
   "timezone": "America/New_York",
+  "routeShortNames": {
+    "1422": "Saturday Shopper",
+    "1431": "MSB - Hospital",
+    "1432": "MSB - College",
+    "1433": "MSB - Marble Works",
+    "1434": "MSB - Shaw's"
+  },
   "staticTopology": {
     "source": "seed",
     "feeds": [

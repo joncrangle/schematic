@@ -29,6 +29,12 @@
     "license": "Official City transit data and TripSpark MyRide. No explicit reuse licence was found for the live API; attribution is provided on a best-effort basis.",
     "licenseIsStatement": true
   },
+  "routeShortNames": {
+    "1001": "Industrial A",
+    "1003": "Industrial C",
+    "1004": "Industrial D",
+    "1009": "Industrial J"
+  },
   "staticTopology": {
     "source": "seed",
     "feeds": [
