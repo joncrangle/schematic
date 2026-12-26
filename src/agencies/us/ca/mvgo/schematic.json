@@ -1,0 +1,593 @@
+{
+  "viewBoxWidth": 1000,
+  "viewBoxHeight": 920,
+  "lines": [
+    {
+      "id": "A",
+      "name": "Route A",
+      "color": "#1F51FF",
+      "points": [
+        {
+          "x": 500,
+          "y": 840
+        },
+        {
+          "x": 760,
+          "y": 840
+        },
+        {
+          "x": 760,
+          "y": 660
+        },
+        {
+          "x": 880,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Route B",
+      "color": "#E08926",
+      "points": [
+        {
+          "x": 493,
+          "y": 840
+        },
+        {
+          "x": 493,
+          "y": 710
+        },
+        {
+          "x": 493,
+          "y": 590
+        },
+        {
+          "x": 493,
+          "y": 450
+        },
+        {
+          "x": 493,
+          "y": 330
+        },
+        {
+          "x": 493,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Route C",
+      "color": "#43B5AE",
+      "points": [
+        {
+          "x": 500,
+          "y": 840
+        },
+        {
+          "x": 500,
+          "y": 710
+        },
+        {
+          "x": 500,
+          "y": 590
+        },
+        {
+          "x": 500,
+          "y": 450
+        },
+        {
+          "x": 500,
+          "y": 330
+        },
+        {
+          "x": 380,
+          "y": 330
+        },
+        {
+          "x": 220,
+          "y": 330
+        },
+        {
+          "x": 100,
+          "y": 450
+        },
+        {
+          "x": 100,
+          "y": 620
+        },
+        {
+          "x": 180,
+          "y": 760
+        },
+        {
+          "x": 500,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Route D",
+      "color": "#FDDD00",
+      "points": [
+        {
+          "x": 507,
+          "y": 840
+        },
+        {
+          "x": 507,
+          "y": 717
+        },
+        {
+          "x": 507,
+          "y": 597
+        },
+        {
+          "x": 507,
+          "y": 457
+        },
+        {
+          "x": 507,
+          "y": 337
+        },
+        {
+          "x": 387,
+          "y": 337
+        },
+        {
+          "x": 227,
+          "y": 337
+        },
+        {
+          "x": 107,
+          "y": 457
+        },
+        {
+          "x": 107,
+          "y": 627
+        },
+        {
+          "x": 187,
+          "y": 767
+        },
+        {
+          "x": 507,
+          "y": 840
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Mountain View Transit Center",
+      "x": 500,
+      "y": 840,
+      "lines": ["A", "B", "C", "D"],
+      "label": {
+        "x": 500,
+        "y": 880,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "e-evelyn",
+      "name": "Ferry Morse at E Evelyn",
+      "x": 760,
+      "y": 840,
+      "lines": ["A"],
+      "label": {
+        "x": 760,
+        "y": 874,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "middlefield",
+      "name": "Middlefield at Whisman",
+      "x": 760,
+      "y": 660,
+      "lines": ["A"],
+      "label": {
+        "x": 738,
+        "y": 660,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "clyde",
+      "name": "Clyde Ave",
+      "x": 880,
+      "y": 540,
+      "lines": ["A"],
+      "label": {
+        "x": 880,
+        "y": 512,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stierlin",
+      "name": "Shoreline at Stierlin",
+      "x": 500,
+      "y": 710,
+      "lines": ["B", "C", "D"],
+      "label": {
+        "x": 478,
+        "y": 710,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "terra-bella",
+      "name": "Shoreline at Terra Bella",
+      "x": 500,
+      "y": 590,
+      "lines": ["B", "C", "D"],
+      "label": {
+        "x": 478,
+        "y": 590,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pear",
+      "name": "Shoreline at Pear",
+      "x": 500,
+      "y": 450,
+      "lines": ["B", "C", "D"],
+      "label": {
+        "x": 522,
+        "y": 450,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shoreline-charleston",
+      "name": "Shoreline at Charleston",
+      "x": 500,
+      "y": 330,
+      "lines": ["B", "C", "D"],
+      "label": {
+        "x": 522,
+        "y": 330,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crittenden",
+      "name": "Crittenden Lane",
+      "x": 493,
+      "y": 180,
+      "lines": ["B"],
+      "label": {
+        "x": 493,
+        "y": 150,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "google",
+      "name": "Charleston at Google",
+      "x": 380,
+      "y": 330,
+      "lines": ["C", "D"],
+      "label": {
+        "x": 380,
+        "y": 300,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "garcia",
+      "name": "Garcia at Salado",
+      "x": 220,
+      "y": 330,
+      "lines": ["C", "D"],
+      "label": {
+        "x": 220,
+        "y": 300,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marine",
+      "name": "Marine and Casey",
+      "x": 100,
+      "y": 450,
+      "lines": ["C", "D"],
+      "label": {
+        "x": 78,
+        "y": 450,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-antonio",
+      "name": "San Antonio at Miller",
+      "x": 100,
+      "y": 620,
+      "lines": ["C", "D"],
+      "label": {
+        "x": 120,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "el-camino",
+      "name": "El Camino at Distel",
+      "x": 180,
+      "y": 760,
+      "lines": ["C", "D"],
+      "label": {
+        "x": 180,
+        "y": 794,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "A": ["transit-center", "e-evelyn", "middlefield", "clyde"],
+    "B": [
+      "transit-center",
+      "stierlin",
+      "terra-bella",
+      "pear",
+      "shoreline-charleston",
+      "crittenden"
+    ],
+    "C": [
+      "transit-center",
+      "stierlin",
+      "terra-bella",
+      "pear",
+      "shoreline-charleston",
+      "google",
+      "garcia",
+      "marine",
+      "san-antonio",
+      "el-camino"
+    ],
+    "D": [
+      "transit-center",
+      "stierlin",
+      "terra-bella",
+      "pear",
+      "shoreline-charleston",
+      "google",
+      "garcia",
+      "marine",
+      "san-antonio",
+      "el-camino"
+    ]
+  },
+  "stationAliases": {
+    "id:866000": "transit-center",
+    "id:866028": "e-evelyn",
+    "id:866021": "e-evelyn",
+    "id:61280": "middlefield",
+    "id:866027": "middlefield",
+    "id:866025": "clyde",
+    "id:866031": "clyde",
+    "id:62002": "stierlin",
+    "id:65913": "stierlin",
+    "id:62004": "terra-bella",
+    "id:62033": "terra-bella",
+    "id:62006": "pear",
+    "id:62032": "pear",
+    "id:866015": "shoreline-charleston",
+    "id:62030": "shoreline-charleston",
+    "id:866017": "crittenden",
+    "id:862010": "google",
+    "id:66036": "google",
+    "id:62013": "garcia",
+    "id:62026": "garcia",
+    "id:62015": "marine",
+    "id:866037": "san-antonio",
+    "id:860692": "san-antonio",
+    "id:860349": "el-camino",
+    "id:866039": "el-camino"
+  },
+  "badges": [
+    {
+      "line": "A",
+      "num": "A",
+      "x": 820,
+      "y": 570,
+      "color": "#1F51FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "B",
+      "num": "B",
+      "x": 540,
+      "y": 230,
+      "color": "#E08926",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "C",
+      "num": "C",
+      "x": 300,
+      "y": 300,
+      "color": "#43B5AE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "D",
+      "num": "D",
+      "x": 300,
+      "y": 362,
+      "color": "#FDDD00",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1000,
+      "minY": 100,
+      "maxY": 900
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.113,
+    "refLonEast": -122.047,
+    "refXWest": 100,
+    "refXEast": 900,
+    "refLatNorth": 37.432,
+    "refLatSouth": 37.387,
+    "refYNorth": 180,
+    "refYSouth": 860
+  },
+  "stationIndex": [
+    {
+      "id": "google",
+      "schematicId": "google",
+      "name": "Charleston at Google",
+      "lat": 37.4206363536674,
+      "lon": -122.082000184783,
+      "lines": ["C", "D"],
+      "platformIds": ["66036", "862010"],
+      "departureRouteIds": ["5787", "5788", "5789", "5790"]
+    },
+    {
+      "id": "clyde",
+      "schematicId": "clyde",
+      "name": "Clyde Ave",
+      "lat": 37.400852578697,
+      "lon": -122.047760594783,
+      "lines": ["A"],
+      "platformIds": ["866025", "866031"],
+      "departureRouteIds": ["5783", "5786"]
+    },
+    {
+      "id": "866017",
+      "schematicId": "crittenden",
+      "name": "Crittenden Lane",
+      "lat": 37.42458,
+      "lon": -122.070862,
+      "lines": ["B"],
+      "platformIds": ["866017"],
+      "departureRouteIds": ["5784", "5785"]
+    },
+    {
+      "id": "el-camino",
+      "schematicId": "el-camino",
+      "name": "El Camino at Distel",
+      "lat": 37.3968498529799,
+      "lon": -122.104763389688,
+      "lines": ["C", "D"],
+      "platformIds": ["860349", "866039"],
+      "departureRouteIds": ["5787", "5788", "5789", "5790"]
+    },
+    {
+      "id": "e-evelyn",
+      "schematicId": "e-evelyn",
+      "name": "Ferry Morse at E Evelyn",
+      "lat": 37.387655512462,
+      "lon": -122.06210117082,
+      "lines": ["A"],
+      "platformIds": ["866021", "866028"],
+      "departureRouteIds": ["5783", "5786"]
+    },
+    {
+      "id": "garcia",
+      "schematicId": "garcia",
+      "name": "Garcia at Salado",
+      "lat": 37.4253276710788,
+      "lon": -122.093136791629,
+      "lines": ["C", "D"],
+      "platformIds": ["62013", "62026"],
+      "departureRouteIds": ["5787", "5788", "5789", "5790"]
+    },
+    {
+      "id": "62015",
+      "schematicId": "marine",
+      "name": "Marine and Casey",
+      "lat": 37.4314288965063,
+      "lon": -122.098776585386,
+      "lines": ["C", "D"],
+      "platformIds": ["62015"],
+      "departureRouteIds": ["5787", "5788", "5789", "5790"]
+    },
+    {
+      "id": "middlefield",
+      "schematicId": "middlefield",
+      "name": "Middlefield at Whisman",
+      "lat": 37.3970721036605,
+      "lon": -122.059299066302,
+      "lines": ["A"],
+      "platformIds": ["61280", "866027"],
+      "departureRouteIds": ["5783", "5786"]
+    },
+    {
+      "id": "MVTC",
+      "schematicId": "transit-center",
+      "name": "Mountain View Transit Center",
+      "lat": 37.3945665861344,
+      "lon": -122.077133247549,
+      "lines": ["A", "B", "C", "D"],
+      "platformIds": ["866000"],
+      "departureRouteIds": ["5783", "5784", "5785", "5786", "5787", "5788", "5789", "5790"]
+    },
+    {
+      "id": "san-antonio",
+      "schematicId": "san-antonio",
+      "name": "San Antonio at Miller",
+      "lat": 37.4047357186406,
+      "lon": -122.111310562583,
+      "lines": ["C", "D"],
+      "platformIds": ["860692", "866037"],
+      "departureRouteIds": ["5787", "5788", "5789", "5790"]
+    },
+    {
+      "id": "shoreline-charleston",
+      "schematicId": "shoreline-charleston",
+      "name": "Shoreline at Charleston",
+      "lat": 37.4196843738425,
+      "lon": -122.078134710428,
+      "lines": ["B", "C", "D"],
+      "platformIds": ["62030", "866015"],
+      "departureRouteIds": ["5784", "5785", "5789", "5790"]
+    },
+    {
+      "id": "pear",
+      "schematicId": "pear",
+      "name": "Shoreline at Pear",
+      "lat": 37.4159782652875,
+      "lon": -122.077923789061,
+      "lines": ["B", "C", "D"],
+      "platformIds": ["62006", "62032"],
+      "departureRouteIds": ["5784", "5785", "5787", "5788", "5789", "5790"]
+    },
+    {
+      "id": "stierlin",
+      "schematicId": "stierlin",
+      "name": "Shoreline at Stierlin",
+      "lat": 37.4030783106262,
+      "lon": -122.078000024478,
+      "lines": ["B", "C", "D"],
+      "platformIds": ["62002", "65913"],
+      "departureRouteIds": ["5784", "5785", "5787", "5788", "5789", "5790"]
+    },
+    {
+      "id": "terra-bella",
+      "schematicId": "terra-bella",
+      "name": "Shoreline at Terra Bella",
+      "lat": 37.4082651083626,
+      "lon": -122.077985358139,
+      "lines": ["B", "C", "D"],
+      "platformIds": ["62004", "62033"],
+      "departureRouteIds": ["5784", "5785", "5787", "5788", "5789", "5790"]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "mvgo",
+  "name": "MVgo",
+  "shortName": "MVgo",
+  "serviceArea": "Mountain View, California",
+  "brandColor": "#1F51FF",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.387,
+      "maxLat": 37.432,
+      "minLon": -122.113,
+      "maxLon": -122.047
+    }
+  ],
+  "focus": {
+    "lat": 37.39457,
+    "lon": -122.07713
+  },
+  "cityPresets": [
+    {
+      "name": "Mountain View Transit Center",
+      "lat": 37.39457,
+      "lon": -122.07713
+    },
+    {
+      "name": "Shoreline and Charleston",
+      "lat": 37.41968,
+      "lon": -122.07813
+    }
+  ],
+  "routeShortNames": {
+    "5783": "A AM",
+    "5786": "A PM",
+    "5784": "B AM",
+    "5785": "B PM",
+    "5787": "C AM",
+    "5788": "C PM",
+    "5789": "D AM",
+    "5790": "D PM"
+  },
+  "popularSurfaceRoutes": ["5783", "5786", "5784", "5785", "5787", "5788", "5789", "5790"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "MVgo (Mountain View Transportation Management Association), via TripShot",
+    "url": "https://mvgo.org/developers/",
+    "license": "Published under the Open Data Commons Attribution License (ODC-By)."
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "MVgo GTFS",
+        "url": "https://gtfs.mvgo.org/gtfs.zip",
+        "cacheFileName": "mvgo-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F51FF",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mtma.tripshot.com/v1/gtfs/realtime/feed/mvgo?types=VehiclePosition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mtma.tripshot.com/v1/gtfs/realtime/feed/mvgo?types=TripUpdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://api.mvgo.org/alerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-24",
+        "text": "Our shuttles run on weekdays during the peak commute periods, with the exception of the following holidays: Christmas Eve Day",
+        "url": "https://mvgo.org/how-to-ride/"
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Our shuttles run on weekdays during the peak commute periods, with the exception of the following holidays: Christmas Day",
+        "url": "https://mvgo.org/how-to-ride/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Our shuttles run on weekdays during the peak commute periods, with the exception of the following holidays: New Year’s Day",
+        "url": "https://mvgo.org/how-to-ride/"
+      }
+    ],
+    "lineIds": ["A", "B", "C", "D"],
+    "routeLineMap": {
+      "5783": "A",
+      "5786": "A",
+      "5784": "B",
+      "5785": "B",
+      "5787": "C",
+      "5788": "C",
+      "5789": "D",
+      "5790": "D"
+    },
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|shuttles?|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (\\w+ )?(shuttle )?service\\b",
+            "\\bwill not (be )?(run(ning)?|operat(e|ing))\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|modified (\\w+ )?schedule|reduced (schedule|service)|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
