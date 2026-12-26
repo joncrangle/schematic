@@ -1,0 +1,118 @@
+{
+  "id": "rural-community-transportation",
+  "name": "Rural Community Transportation",
+  "shortName": "RCT",
+  "serviceArea": "St. Johnsbury, Lyndonville, Morrisville, Stowe and St. Albans, Vermont",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "vt"
+  },
+  "bounds": [
+    {
+      "minLat": 44.38,
+      "maxLat": 44.56,
+      "minLon": -72.07,
+      "maxLon": -71.97
+    },
+    {
+      "minLat": 44.44,
+      "maxLat": 44.59,
+      "minLon": -72.8,
+      "maxLon": -72.57
+    },
+    {
+      "minLat": 44.12,
+      "maxLat": 44.17,
+      "minLon": -72.06,
+      "maxLon": -72.0
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "St. Johnsbury Welcome Center",
+      "lat": 44.4171,
+      "lon": -72.0156
+    },
+    {
+      "name": "Stowe Town Hall",
+      "lat": 44.4655,
+      "lon": -72.686
+    },
+    {
+      "name": "Price Chopper Morrisville",
+      "lat": 44.5731,
+      "lon": -72.5895
+    }
+  ],
+  "popularSurfaceRoutes": ["77851", "1382", "1387", "77662", "1354", "3182"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "routeShortNames": {
+    "1382": "JL",
+    "1387": "GL",
+    "3185": "Shop"
+  },
+  "attribution": {
+    "name": "Rural Community Transportation; Trillium Solutions, Inc.; live data via Swiftly",
+    "url": "https://www.riderct.org/",
+    "license": "No explicit licence or reuse terms were found for the operator's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Rural Community Transportation GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/ruralcommunity-vt-us/ruralcommunity-vt-us.zip",
+        "cacheFileName": "rural-community-transportation-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/rct",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "rss",
+      "url": "https://www.riderct.org/feed/",
+      "maxAgeMinutes": 129600,
+      "coverage": "partial",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1354", "3182", "1382", "1387", "3185", "77851", "77662", "77661", "77663"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "On both days, the Stowe Mountain Road Shuttle will be the only RCT service operating. All other RCT services will be closed, and our Call Center will be unavailable.",
+        "url": "https://www.riderct.org/bus-routes/",
+        "routeIds": ["1354", "3182", "1382", "1387", "3185", "77662", "77661", "77663"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "On both days, the Stowe Mountain Road Shuttle will be the only RCT service operating. All other RCT services will be closed, and our Call Center will be unavailable.",
+        "url": "https://www.riderct.org/bus-routes/",
+        "routeIds": ["1354", "3182", "1382", "1387", "3185", "77662", "77661", "77663"]
+      }
+    ]
+  }
+}
