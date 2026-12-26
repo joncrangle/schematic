@@ -577,13 +577,8 @@
       "lastServiceDate": "20271219"
     },
     "greater-portland-metro": {
-      "feedHash": "12d607066ec167c79646761ef02ed4fa52ab0d45c5c0aec670d30b3739c1a18b",
-      "lastServiceDate": "20270123",
-      "pending": {
-        "feedHash": "3bea7b6146deeadc5005aaca505d3d1ee625b4d7f3053f7ee2d7b2838ee871e2",
-        "effective": "20261226",
-        "estimatedWrites": 278
-      }
+      "feedHash": "d8606b1d5c0496476bfe84e8feafcabffe46276e1fe9e185b9c3a91ef54fac5b",
+      "lastServiceDate": "20270125"
     },
     "green-bay-metro": {
       "feedHash": "cdb830095e155a9a50331db2a2608aac4f4822ac1f1015901fd407dc7f5ec567",
@@ -599,11 +594,8 @@
       "lastServiceDate": "20270307"
     },
     "greenlink": {
-      "pending": {
-        "feedHash": "365cdbc76f2deef7f7d5534b080ad3272b1a89bef241bedc6f4b67de75b1253f",
-        "effective": "20261226",
-        "estimatedWrites": 4
-      }
+      "feedHash": "d108678d8df5fbe9db45ef12ace6a74e24d4bce94d4b639bdfb674693c03c7be",
+      "lastServiceDate": "20271221"
     },
     "greensboro-transit": {
       "feedHash": "2aa423ff6ff07cfa2b8402bf28bd115d3be0018421abd43acfc2193045452068",
@@ -1044,13 +1036,8 @@
       "lastServiceDate": "20271231"
     },
     "nyc-ferry": {
-      "feedHash": "025024f92a3f64fa016a9ba83d8218267a4797bc74b0a4f62de61ef969f35be7",
-      "lastServiceDate": "20271231",
-      "pending": {
-        "feedHash": "4b26a15903584feb30ba8a131e189d9957983c28e049a8531084718ce7f53c1c",
-        "effective": "20261226",
-        "estimatedWrites": 78
-      }
+      "feedHash": "4b26a15903584feb30ba8a131e189d9957983c28e049a8531084718ce7f53c1c",
+      "lastServiceDate": "20271231"
     },
     "oc-transpo": {
       "feedHash": "1c3a36b0ff98b63bdc71b508e0d6bfc931939fc4ef59aa8bf694927713984c14",
@@ -1299,13 +1286,8 @@
       "lastServiceDate": "20271231"
     },
     "saguenay": {
-      "feedHash": "097f1705024e90125cfc184369d66e7b9b99ffb95efb7e2d94d1806b487f6065",
-      "lastServiceDate": "20270404",
-      "pending": {
-        "feedHash": "a4fbecaba0776a3d67522c3ee4842fc515b85bbb269d1baf4a99cbdce906ab38",
-        "effective": "20261226",
-        "estimatedWrites": 4
-      }
+      "feedHash": "0f68c994574164de9c707c6fefe8aca67bbea071bfe16d93c08dd603bb76b092",
+      "lastServiceDate": "20270404"
     },
     "saint-hyacinthe": {
       "feedHash": "9147d7588c5d3a7789145f375f5a77e4ae56ae335523c770af9ad29808c2425f",
@@ -1753,13 +1735,8 @@
       "lastServiceDate": "20271231"
     },
     "williamsburg-wata": {
-      "feedHash": "3585822cceb2e238656c2a48da0f631309bce810dc8b89b6c3f9a1d05dec7d7e",
-      "lastServiceDate": "20270124",
-      "pending": {
-        "feedHash": "c8e1be1dac96f83d6255b0fe99ab229f11d32c852178b32586b6c2d106063df1",
-        "effective": "20261226",
-        "estimatedWrites": 328
-      }
+      "feedHash": "12b939424359ea0da4c2ce8c171313760ecfb199b13c091a9ba1d909a7df437c",
+      "lastServiceDate": "20270126"
     },
     "wilsonville-smart": {
       "feedHash": "5f40294979d2b38f59030c7a5b4321dd4d186967ed135e877cfd3ab328e7895f",
@@ -1782,11 +1759,8 @@
       "lastServiceDate": "20271231"
     },
     "worcester-wrta": {
-      "pending": {
-        "feedHash": "9647dce1f72337d21fb42079a7d82831581afc4cd4179c3e09b7d5f31507027c",
-        "effective": "20261226",
-        "estimatedWrites": 4
-      }
+      "feedHash": "1dbeab3a20e04be20cfe3aac9277edde053dcefe11d2c16a0a9abddc02841e0a",
+      "lastServiceDate": "20270326"
     },
     "wrta": {
       "feedHash": "f1e9ded0c9adb37d03bca9481c6595c3883fc94ca130651937b541251f495939",

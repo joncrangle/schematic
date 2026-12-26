@@ -1676,16 +1676,16 @@
       "tripBuckets": 1
     },
     "greater-portland-metro": {
-      "sourceHash": "dc2863914b7326c5790e7daeb170698b50ce75a16a5f3325ae721d559b817319",
-      "generation": "6903576c3e1c150638d1262344b286ad71cf74875458de6acb1d32fba0e6aacf",
+      "sourceHash": "d8606b1d5c0496476bfe84e8feafcabffe46276e1fe9e185b9c3a91ef54fac5b",
+      "generation": "856d48ffdecbd7a234b7d3c5e97db71c5c7cced44450853e64455e76e2f48009",
       "trips": {
         "0": {
-          "hash": "db419dd4092bee1a29e6510a1feee236218f90698e9bd9a4568ec57851d94afd",
-          "bytes": 49147
+          "hash": "d4d40aac40fd5d4106630290347216bc63b2b4bea4715ac278bd2c3e1824f916",
+          "bytes": 40966
         },
         "1": {
-          "hash": "f575f1459af0633521af0a5a7abefe80e08fbd3e934d906913ab3fcc57c2fb73",
-          "bytes": 47787
+          "hash": "1f1201a0c2b7b3addc8d8274bbe3b6d72fc959d812d3101ca657bba5377f9c97",
+          "bytes": 39390
         }
       },
       "tripBuckets": 2
@@ -3181,12 +3181,12 @@
       "tripBuckets": 1
     },
     "nyc-ferry": {
-      "sourceHash": "025024f92a3f64fa016a9ba83d8218267a4797bc74b0a4f62de61ef969f35be7",
-      "generation": "29dd9f3bd84aaaa339e81b4fbf808a515f8861911dc05172f317217e438ec5ac",
+      "sourceHash": "4b26a15903584feb30ba8a131e189d9957983c28e049a8531084718ce7f53c1c",
+      "generation": "808acdee21b8b28ad12faa0a4e3e21f2d1c38626916bdd2f43a3e570d15e3379",
       "trips": {
         "0": {
-          "hash": "735e9819fb8aeeca5d64097ef57060b029a5a68c745ce12503d1d6a055e1a162",
-          "bytes": 8295
+          "hash": "350c9bad77f9afdeee76b0cc3736ac2a9ef311d556586f45b6866c1814088dc8",
+          "bytes": 7665
         }
       },
       "tripBuckets": 1
@@ -5485,16 +5485,16 @@
       "tripBuckets": 1
     },
     "williamsburg-wata": {
-      "sourceHash": "ae490c602df1d1434c719d4963d6da481050b51a96a641062d60e3a748e64278",
-      "generation": "389a91f8142242ad47b5f2531554b8aafbe8ddd645f338d42ebed110cf181a06",
+      "sourceHash": "12b939424359ea0da4c2ce8c171313760ecfb199b13c091a9ba1d909a7df437c",
+      "generation": "3d63181d08b0016d48a50cc0249b87f0ba5143f113f0043f978a3cd7b3021c77",
       "trips": {
         "0": {
-          "hash": "ecede165c511499284825cc214f9597901bbc20c41ab5b708e32293c3e0a2bf3",
-          "bytes": 47853
+          "hash": "c7009a33a1ec8d18ca875ddfe1aea040bb8c42ab7c5e99eb1b8026190faffd82",
+          "bytes": 58746
         },
         "1": {
-          "hash": "f80dcfe65782384e83e4dad7cc6738d14550a87820368e0f85fa8dd50cb093e0",
-          "bytes": 48415
+          "hash": "b45917393c82bfb69c9fd29f36a7b259619f92cba9b7a319c0fa6bf805686118",
+          "bytes": 59558
         }
       },
       "tripBuckets": 2
