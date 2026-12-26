@@ -2,6 +2,99 @@
 
 Schematic uses calendar versions (`vYYYY.M.N`). See [releasing](docs/releasing.md).
 
+## v2026.12.4
+
+### Features
+
+- **realtime:** Read a Passio stop one route at a time when a feed asks
+- **alerts:** Show Metrorail elevator and escalator outages at their stations
+- **i18n:** Add Spanish to the app
+- **alerts:** Show subway elevator and escalator outages at their stations
+- **alerts:** Show BART elevator outages at their stations
+- **schedules:** Check live trips against the stored timetable each day
+- **alerts:** Read and show operators' own Spanish notices
+- **alerts:** Show LIRR and Metro-North elevator outages at their stations
+- **boards:** Show timetable times for RTC, Lévis and Metrobus
+- **notifications:** Time a closure's all-clear by stored service days
+
+### Fixes
+
+- **realtime:** Read destinations whose ampersand is escaped twice
+- **alerts:** Stop reading three holiday notices as closures on the day before
+- **realtime:** Keep a Passio board current when one bus stops reporting
+- **realtime:** Warn when a Passio board lists only silent buses
+- **alerts:** Read closed offices, early finishes and repeated losses beside a closed day
+- Record BATA's New Year's Day closure
+- **alerts:** Read a shutdown as whole when the transit center is also closed
+- **alerts:** Read more plain wordings of a whole-service shutdown
+- **nearby:** Label a route notice by what it says instead of Delay
+- **nearby:** Keep one agency's delayed departures off the whole list
+- **alerts:** Stop reading a denial of more service as a shutdown
+- **nearby:** Name each direction by its own departures and order same-named rows
+- **alerts:** Rate a translated notice alike in every language
+- **schedules:** Apply morning republications and repair a lagging D1
+- **realtime:** Read an empty trip or vehicle reply as a failed read
+- **nearby:** Show each departure under the place its live sign names
+- **alerts:** Show elevator and escalator notices as accessibility for every agency
+- **alerts:** Count only the notices the filters show in the Alerts badge
+- Keep three Canadian feed keys in secrets
+- **boards:** Say departures are unavailable when the timetable lacks most live trips
+- **gtfs:** Name the secret to check when a host refuses a feed key
+- Read Boulder HOP departures from Passio stop boards
+- **alerts:** Keep an outage list's last good read across data centres
+- **nearby:** Keep the panel open when a direction has no departures
+- Number CARTA's live directions the way its schedule does
+- **alerts:** Read a stop of one mode as severe on that mode's routes
+- **go:** List Union's coming trains from GO's own departure board
+- **nearby:** Name an agency that didn't load and keep its last cards
+- **boards:** Show tracked buses the operator calls delayed
+- **alerts:** Keep a numbered stop's closure at that stop
+- **notifications:** Name the agency in every push
+- **boards:** Keep a delayed bus's label and destination readable
+- **ttc:** List buses waiting to start their next trip
+- **boards:** Draw times the operator hasn't predicted as scheduled
+- **ttc:** Keep train times unmarked through a momentary empty feed
+- **boards:** List every bus of a trip that several run at once
+- **rtc:** Stop marking a station stale for a stop with no buses left
+- **nice:** Say when NICE has no live times for a stop
+- **sherbrooke:** Stop asking for boards at stops where buses only arrive
+- Record the holidays LADOT and DeKalb routes don't run
+- **alerts:** Read a closure on "Christmas" as December 25
+- Push the holidays nine agencies have closed
+- **passio:** Keep a quiet bus on its stop boards as delayed
+- **ttc:** Skip bus bays when asking for Line 5 and 6 trains
+- **go:** Keep a train on the card until the station board lets it go
+- **fort-saskatchewan:** Select routes by ID so route 600 is kept
+- **alerts:** Stop part-of-agency notices reading as network shutdowns
+- **harrisonburg:** Push the Christmas Day closure
+- **stations:** Name board badges by the feed's short name
+- **alerts:** Record stated Christmas Day closures
+- **stlevis:** Close the Saturday taxibuses on Christmas Day
+- **stations:** Show route names, not feed IDs, in favourites and alert chips
+- **alerts:** Record stated Boxing Day closures
+- **alerts:** Push recorded closures at agencies with no alert source
+- **amtrak:** Name routes by long name instead of feed ID
+- **alerts:** Record stated New Year closures
+- **alerts:** Record stated Christmas closures for three Ontario agencies
+- **alerts:** Record stated Christmas closures missing from timetables
+- **alerts:** Record four more stated New Year closures
+- **alerts:** End a closed day once it passes when a feed states no start
+- **alerts:** Read Fresno's notices through the alert relay
+- **alerts:** Record Codiac's December 25 and 26 closures
+- **alerts:** Record the Hoboken Hop's other posted closures
+- Record the lines that don't run around New Year's
+- **alerts:** Record four agencies' Christmas Day and New Year closures
+- **notifications:** Keep a language change from repeating a push
+- **alerts:** Rate missed trips, moved stops and a French métro stop as they read
+- **alerts:** Read a closure whose resumption names the usual schedule
+- Name routes whose feeds give no short name
+- **alerts:** Name routes in push text by their short name (hold until Dec 26)
+- **alerts:** Tell riders of folded routes when a whole mode stops
+
+### Performance
+
+- **stations:** Find trip facts without unpacking a route's every trip
+
 ## v2026.12.3
 
 ### New agencies
