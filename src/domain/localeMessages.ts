@@ -1,6 +1,11 @@
 import type { UiLocale } from "~/domain/locale";
 
 export interface LocaleMessages {
+  readonly recordedClosure: {
+    readonly network: string;
+    /** The operator's own words name the routes. */
+    readonly routes: string;
+  };
   readonly notifications: {
     readonly active: {
       readonly lineTarget: string;
@@ -24,9 +29,10 @@ export interface LocaleMessages {
   };
 }
 
-/** Server notification copy. Worker catalogs load separately through the page. */
+/** Server notification and closure copy. Worker catalogs load separately through the page. */
 export const LOCALE_MESSAGES = {
   "en-CA": {
+    recordedClosure: { network: "No service on {date}.", routes: "{date}: {text}" },
     notifications: {
       active: {
         lineTarget: "Line {id}",
@@ -52,6 +58,7 @@ export const LOCALE_MESSAGES = {
     },
   },
   "fr-CA": {
+    recordedClosure: { network: "Aucun service le {date}.", routes: "{date} : {text}" },
     notifications: {
       active: {
         lineTarget: "Ligne {id}",
@@ -78,6 +85,7 @@ export const LOCALE_MESSAGES = {
     },
   },
   "es-US": {
+    recordedClosure: { network: "Sin servicio el {date}.", routes: "{date}: {text}" },
     notifications: {
       active: {
         lineTarget: "Línea {id}",
