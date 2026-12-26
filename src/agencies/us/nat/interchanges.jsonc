@@ -859,6 +859,31 @@
     ]
   },
   {
+    "id": "amtrak-coast-dover",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Dover",
+        "feedStopIds": [
+          "DOV"
+        ]
+      },
+      {
+        "agencyId": "coast",
+        "stationName": "Dover Transportation Center",
+        "stationId": "dover",
+        "feedStopIds": [
+          "112931",
+          "112932",
+          "112933",
+          "112973",
+          "112974",
+          "113034"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-comet-columbia",
     "endpoints": [
       {
