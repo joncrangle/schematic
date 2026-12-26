@@ -761,6 +761,8 @@ import caltrainManifestRaw from "./us/ca/caltrain/manifest.json";
 import caltrainSchematicRaw from "./us/ca/caltrain/schematic.json";
 import smartManifestRaw from "./us/ca/smart/manifest.json";
 import smartSchematicRaw from "./us/ca/smart/schematic.json";
+import blacksburgTransitManifestRaw from "./us/va/blacksburg-transit/manifest.json";
+import blacksburgTransitSchematicRaw from "./us/va/blacksburg-transit/schematic.json";
 import stanislausRegionalTransitManifestRaw from "./us/ca/stanislaus-regional-transit/manifest.json";
 import stanislausRegionalTransitSchematicRaw from "./us/ca/stanislaus-regional-transit/schematic.json";
 import rftaManifestRaw from "./us/co/rfta/manifest.json";
@@ -1478,6 +1480,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(bartManifestRaw, bartSchematicRaw),
   lazyDefinition(caltrainManifestRaw, caltrainSchematicRaw),
   lazyDefinition(smartManifestRaw, smartSchematicRaw),
+  lazyDefinition(blacksburgTransitManifestRaw, blacksburgTransitSchematicRaw),
   lazyDefinition(rtdDenverManifestRaw, rtdDenverSchematicRaw),
   lazyDefinition(rydeRacineManifestRaw, rydeRacineSchematicRaw),
   lazyDefinition(sportranManifestRaw, sportranSchematicRaw),
