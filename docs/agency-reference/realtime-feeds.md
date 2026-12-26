@@ -1092,6 +1092,10 @@ Where the vendor's stop ids are the schedule's `stop_code` values, leave `stopId
 [`stopIdField: "stop_code"`](topology.md#multiple-feeds-and-versioned-identifiers) on the static
 feed. Vehicles keep their next stop.
 
+Where the vendor gives a few stops another code than the schedule does, map each vendor stop id to
+the schedule's stop id in `stopIdOverrides`. Otherwise those stops never show a bus. Declare one only
+where the two stops share a place and the same routes and directions. It comes before `stopIdSource`.
+
 Surface reads use at most 40 subrequests, including vehicles and the route
 directory, with four concurrent prediction requests. Truncated or failed
 portions are marked partial; complete source failure rejects. Targeted stop

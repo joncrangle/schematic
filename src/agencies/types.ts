@@ -2094,6 +2094,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     stripRouteIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
     /** The schedule's stop ids are the vendor's stop codes, not its stop ids. */
     stopIdSource: Schema.optional(Schema.Literal("code")),
+    /** Vendor stop id → the schedule's stop id, for a stop whose code differs between the two. */
+    stopIdOverrides: Schema.optional(StopIdOverridesSchema),
     /** The feed numbers every route's directions the opposite way to the schedule. */
     directionsReversed: Schema.optional(Schema.Literal(true)),
   }),
