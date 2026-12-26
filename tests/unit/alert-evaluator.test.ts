@@ -5,7 +5,6 @@ import {
   doesAlertMatchSubscription,
   createLiveAlertEvaluatorService,
   AlertEvaluatorService,
-  incidentKeyForAlert,
 } from "~/services/notifications/AlertEvaluatorService";
 import type {
   AgencyAlert,
@@ -1324,7 +1323,6 @@ describe("notification recovery regressions", () => {
       startsAt: now,
       updatedAt: now,
     };
-    const incidentKey = incidentKeyForAlert("fictional", alert);
     const warn = vi.spyOn(logger, "warn").mockImplementation(() => {});
 
     try {
@@ -1338,7 +1336,7 @@ describe("notification recovery regressions", () => {
             ...makeDelivery("storage-failure", "A", "en-CA"),
             id: "prior-delivery",
             alertId: "prior-alert",
-            incidentKey,
+            incidentKey: "v1-earlier-incident",
           });
 
           const summary = yield* evaluator.evaluateAndDispatch(

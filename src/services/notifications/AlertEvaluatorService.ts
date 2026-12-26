@@ -541,6 +541,12 @@ export function incidentKeyForAlert(agencyId: string, alert: AgencyAlert): strin
   return `v1-${cyrb53(canonical).toString(16)}${raisedSuffix(alert)}${tripSuffix(alert)}`;
 }
 
+/** The keys this notice's push has for riders of its other languages. */
+const otherIncidentKeys = (agencyId: string, alert: AgencyAlert): readonly string[] =>
+  (alert.otherWordings ?? []).map((wording) =>
+    incidentKeyForAlert(agencyId, { ...alert, description: undefined, ...wording }),
+  );
+
 function makeDeliveryClaim(input: {
   agencyId: string;
   alertId: string;
@@ -1212,8 +1218,8 @@ function withListedAlertIds<
   // Listed copies matter most. A list left full holds on any ongoing notice.
   if (merged.length > MERGED_ALERT_ID_LIMIT) {
     merged = [
-      ...merged.filter((id) => isClosedDayMark(id) || listed.has(id)),
-      ...merged.filter((id) => !isClosedDayMark(id) && !listed.has(id)),
+      ...merged.filter((id) => isRowMark(id) || listed.has(id)),
+      ...merged.filter((id) => !isRowMark(id) && !listed.has(id)),
     ].slice(0, MERGED_ALERT_ID_LIMIT);
     const current = new Set(delivery.mergedAlertIds);
     if (merged.length === current.size && merged.every((id) => current.has(id))) return delivery;
@@ -1233,6 +1239,24 @@ const withClosedDayMark = (
   closedDay
     ? { ...row, mergedAlertIds: [`${CLOSED_DAY_MARK}${closedDay}`, ...(row.mergedAlertIds ?? [])] }
     : row;
+
+/** Kept among a row's merged IDs: the key its push went out under, before a language change. */
+const SENT_AS_MARK = "sent-as:";
+const sentAsMark = (row: Pick<AlertDeliveryRecord, "incidentKey">) =>
+  `${SENT_AS_MARK}${row.incidentKey}=`;
+/** A later push merges the row's marks, so one speaks only for the key it was made for. */
+const sentKeyOf = (row: AlertDeliveryRecord): string | undefined => {
+  const mark = sentAsMark(row);
+  return row.mergedAlertIds?.find((id) => id.startsWith(mark))?.slice(mark.length);
+};
+/** The same push, known by its notice's key in the rider's new language. */
+function inNewLanguage(row: AlertDeliveryRecord, incidentKey: string): AlertDeliveryRecord {
+  const moved = { ...row, incidentKey };
+  const kept = (row.mergedAlertIds ?? []).filter((id) => !id.startsWith(SENT_AS_MARK));
+  const sentKey = sentKeyOf(row) ?? row.incidentKey;
+  return { ...moved, mergedAlertIds: [`${sentAsMark(moved)}${sentKey}`, ...kept] };
+}
+const isRowMark = (id: string) => isClosedDayMark(id) || id.startsWith(SENT_AS_MARK);
 
 const hasFullIdList = ({ mergedAlertIds }: AlertDeliveryRecord) =>
   (mergedAlertIds?.length ?? 0) >= MERGED_ALERT_ID_LIMIT;
@@ -1256,7 +1280,7 @@ function trackMergedIds(
   const nextMarks: Record<string, number> = {};
   let isChanged = false;
   const kept = ids.filter((id) => {
-    if (isClosedDayMark(id)) return true;
+    if (isRowMark(id)) return true;
     const marked = marks[id];
     if (listed.has(id)) {
       isChanged ||= marked !== undefined;
@@ -1788,8 +1812,14 @@ export function createLiveAlertEvaluatorService(
                 ? storedRows.filter(isTargetDebt)
                 : storedRows;
             const severeByKey = new Map<string, AgencyAlert[]>();
+            /** This language's key for a push sent in another of the notice's languages. */
+            const translatedKeys = new Map<string, string>();
             for (const alert of severeAlerts) {
               const key = incidentKeyForAlert(snapshot.agencyId, alert);
+              for (const other of otherIncidentKeys(snapshot.agencyId, alert)) {
+                translatedKeys.set(other, key);
+                translatedKeys.set(titleIncidentKey(other), titleIncidentKey(key));
+              }
               for (const each of [key, titleIncidentKey(key)])
                 severeByKey.set(each, [...(severeByKey.get(each) ?? []), alert]);
             }
@@ -1865,8 +1895,11 @@ export function createLiveAlertEvaluatorService(
                 // one, so only the rider's own language widens a row by key.
                 const ownLocale =
                   normalizeLocale(stored.locale) === localeById.get(stored.subscriptionId);
+                const translatedKey = translatedKeys.get(stored.incidentKey);
+                if (!ownLocale && translatedKey && !severeByKey.has(stored.incidentKey))
+                  delivery = inNewLanguage(stored, translatedKey);
                 delivery = trackMergedIds(
-                  stored,
+                  delivery,
                   listedAlerts,
                   ownLocale ? severeByKey : new Map(),
                   now,
@@ -2037,14 +2070,6 @@ export function createLiveAlertEvaluatorService(
             let isTripPhase = false;
             let tripRun: TripRun | undefined;
             let isTripRunOver = false;
-            const declaredIncidentKeys = new Set(
-              severeAlerts
-                .filter((alert) => alert.incidentIdentity ?? alert.sharedText)
-                .flatMap((alert) => {
-                  const key = incidentKeyForAlert(snapshot.agencyId, alert);
-                  return [key, titleIncidentKey(key)];
-                }),
-            );
             const endsToday = (alert: AgencyAlert) =>
               isSevereNetworkDisruption(alert) &&
               periodsForAlert(alert).every(({ endsAt = Infinity }) => endsAt <= now + 86_400_000);
@@ -2053,12 +2078,8 @@ export function createLiveAlertEvaluatorService(
               const seen = new Set(
                 (deliveriesBySubscription.get(sub.id) ?? [])
                   .filter(
-                    (d) =>
-                      d.status === "active_sent" &&
-                      d.lapsedSince === undefined &&
-                      (normalizeLocale(d.locale) ===
-                        normalizeLocale(sub.locale, DEFAULT_UI_LOCALE) ||
-                        declaredIncidentKeys.has(d.incidentKey)),
+                    // Whatever language it was sent in, the rider has read this incident.
+                    (d) => d.status === "active_sent" && d.lapsedSince === undefined,
                   )
                   .map((d) => d.incidentKey),
               );
@@ -2554,8 +2575,8 @@ export function createLiveAlertEvaluatorService(
                       isSevereById(delivery) || !evaluationOptions.hasLanguageFeeds;
                     if (currentSevereIncidentKeys.has(delivery.incidentKey)) followLocale(delivery);
                     else (canAllClear ? moveToLocale : closeSilently)(delivery);
-                  } else if (declaredIncidentKeys.has(delivery.incidentKey)) {
-                    // The same incident in every language, so its push isn't repeated.
+                  } else if (currentSevereIncidentKeys.has(delivery.incidentKey)) {
+                    // The rider has this incident, so its push isn't repeated.
                     followLocale(delivery);
                   } else if (!isStillSevere(delivery)) {
                     // Kept for its target, but an ended incident must be able to return.
@@ -2583,7 +2604,6 @@ export function createLiveAlertEvaluatorService(
                           (row) =>
                             row.incidentKey === incidentKeyForAlert(snapshot.agencyId, alert) &&
                             row.lapsedSince === undefined &&
-                            normalizeLocale(row.locale) === subscriptionLocale &&
                             deliveryTargetKey(row) === deliveryTargetKey(owed),
                         ),
                     )
@@ -3646,8 +3666,8 @@ export function createLiveAlertEvaluatorService(
                       !acceptedIncidentKeys.has(originKey) &&
                       !currentSevereIncidentKeys.has(originKey) &&
                       !activeDeliveries.some((row) => row.incidentKey === originKey)
-                        ? originKey
-                        : prevDelivery.incidentKey;
+                        ? (sentKeyOf({ ...prevDelivery, incidentKey: originKey }) ?? originKey)
+                        : (sentKeyOf(prevDelivery) ?? prevDelivery.incidentKey);
                     // The day is over, but an incomplete read can't say service is normal.
                     const isGuarded = (isClosure && isPartialRead) || isQualified(true);
                     const [titleCopy, bodyCopy] = closureOver

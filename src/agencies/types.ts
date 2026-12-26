@@ -3549,6 +3549,11 @@ export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
    * language's copy is known and matched by; surfaces drop it.
    */
   readonly sharedText?: { readonly title: string; readonly description?: string };
+  /**
+   * Set when its notice is translated without a Spanish copy: what it says to riders of its
+   * other languages, so a push sent in one is known in the next; surfaces drop it.
+   */
+  readonly otherWordings?: readonly { readonly title: string; readonly description?: string }[];
 };
 
 /**
