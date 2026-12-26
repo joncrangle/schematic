@@ -1,0 +1,938 @@
+{
+  "viewBoxWidth": 1450,
+  "viewBoxHeight": 1350,
+  "lines": [
+    {
+      "id": "224",
+      "name": "South Coast / Santa Rosa",
+      "color": "#B67036",
+      "points": [
+        {
+          "x": 1000,
+          "y": 1000
+        },
+        {
+          "x": 1000,
+          "y": 1220
+        },
+        {
+          "x": 470,
+          "y": 1220
+        },
+        {
+          "x": 300,
+          "y": 1050
+        },
+        {
+          "x": 300,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "225",
+      "name": "South Coast / Ukiah",
+      "color": "#296E66",
+      "points": [
+        {
+          "x": 300,
+          "y": 1050
+        },
+        {
+          "x": 300,
+          "y": 660
+        },
+        {
+          "x": 1110,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "231",
+      "name": "CC Rider",
+      "color": "#7D0041",
+      "points": [
+        {
+          "x": 1000,
+          "y": 1220
+        },
+        {
+          "x": 1000,
+          "y": 250
+        },
+        {
+          "x": 490,
+          "y": 250
+        },
+        {
+          "x": 300,
+          "y": 440
+        },
+        {
+          "x": 300,
+          "y": 130
+        }
+      ]
+    },
+    {
+      "id": "232",
+      "name": "Willits / Ukiah",
+      "color": "#DC6D0C",
+      "points": [
+        {
+          "x": 1110,
+          "y": 540
+        },
+        {
+          "x": 1000,
+          "y": 430
+        },
+        {
+          "x": 1000,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "230",
+      "name": "The Coaster",
+      "color": "#816AB3",
+      "points": [
+        {
+          "x": 300,
+          "y": 660
+        },
+        {
+          "x": 300,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "229",
+      "name": "Bragg About",
+      "color": "#64B429",
+      "points": [
+        {
+          "x": 300,
+          "y": 320
+        },
+        {
+          "x": 300,
+          "y": 130
+        }
+      ]
+    },
+    {
+      "id": "227",
+      "name": "Ukiah Local",
+      "color": "#172E5F",
+      "points": [
+        {
+          "x": 850,
+          "y": 960
+        },
+        {
+          "x": 850,
+          "y": 660
+        },
+        {
+          "x": 1110,
+          "y": 660
+        },
+        {
+          "x": 1110,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "228",
+      "name": "Willits Local",
+      "color": "#36985F",
+      "points": [
+        {
+          "x": 1000,
+          "y": 340
+        },
+        {
+          "x": 1000,
+          "y": 250
+        },
+        {
+          "x": 1030,
+          "y": 220
+        },
+        {
+          "x": 1120,
+          "y": 220
+        },
+        {
+          "x": 1020,
+          "y": 120
+        },
+        {
+          "x": 1000,
+          "y": 120
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "dennys",
+      "name": "Denny's",
+      "x": 300,
+      "y": 130,
+      "lines": ["231", "229"],
+      "label": {
+        "x": 272,
+        "y": 135,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fort-bragg-safeway",
+      "name": "Fort Bragg Safeway",
+      "x": 300,
+      "y": 220,
+      "lines": ["231", "229"],
+      "label": {
+        "x": 272,
+        "y": 225,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "boatyard-drive",
+      "name": "Boatyard Drive",
+      "x": 300,
+      "y": 320,
+      "lines": ["231", "230", "229"],
+      "label": {
+        "x": 272,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mendocino-village",
+      "name": "Mendocino Village",
+      "x": 300,
+      "y": 440,
+      "lines": ["231", "230"],
+      "label": {
+        "x": 272,
+        "y": 445,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "albion",
+      "name": "Albion",
+      "x": 300,
+      "y": 550,
+      "lines": ["230"],
+      "label": {
+        "x": 272,
+        "y": 555,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "navarro-junction",
+      "name": "Navarro River Junction",
+      "x": 300,
+      "y": 660,
+      "lines": ["225", "230"],
+      "label": {
+        "x": 272,
+        "y": 665,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "elk",
+      "name": "Elk",
+      "x": 300,
+      "y": 760,
+      "lines": ["225"],
+      "label": {
+        "x": 272,
+        "y": 765,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "point-arena",
+      "name": "Point Arena",
+      "x": 300,
+      "y": 860,
+      "lines": ["224", "225"],
+      "label": {
+        "x": 272,
+        "y": 865,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gualala",
+      "name": "Gualala",
+      "x": 300,
+      "y": 960,
+      "lines": ["224", "225"],
+      "label": {
+        "x": 272,
+        "y": 965,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sea-ranch",
+      "name": "Sea Ranch",
+      "x": 300,
+      "y": 1050,
+      "lines": ["224", "225"],
+      "label": {
+        "x": 272,
+        "y": 1055,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bodega-bay",
+      "name": "Bodega Bay",
+      "x": 600,
+      "y": 1220,
+      "lines": ["224"],
+      "label": {
+        "x": 600,
+        "y": 1258,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "santa-rosa-transit-mall",
+      "name": "Santa Rosa Transit Mall",
+      "x": 1000,
+      "y": 1220,
+      "lines": ["224", "231"],
+      "label": {
+        "x": 1028,
+        "y": 1225,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "coddingtown",
+      "name": "Coddingtown Mall",
+      "x": 1000,
+      "y": 1110,
+      "lines": ["224", "231"],
+      "label": {
+        "x": 1028,
+        "y": 1115,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sonoma-county-airport",
+      "name": "Sonoma County Airport",
+      "x": 1000,
+      "y": 1000,
+      "lines": ["224", "231"],
+      "label": {
+        "x": 1028,
+        "y": 1005,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ukiah-airport",
+      "name": "Ukiah Municipal Airport",
+      "x": 1000,
+      "y": 840,
+      "lines": ["231"],
+      "label": {
+        "x": 1028,
+        "y": 845,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "boonville",
+      "name": "Boonville",
+      "x": 600,
+      "y": 660,
+      "lines": ["225"],
+      "label": {
+        "x": 600,
+        "y": 698,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Ukiah Walmart",
+      "x": 850,
+      "y": 660,
+      "lines": ["225", "227"],
+      "label": {
+        "x": 850,
+        "y": 698,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pear-tree",
+      "name": "Pear Tree Center",
+      "x": 1000,
+      "y": 660,
+      "lines": ["231", "227"],
+      "label": {
+        "x": 1000,
+        "y": 698,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ukiah-library",
+      "name": "Ukiah Library",
+      "x": 1110,
+      "y": 660,
+      "lines": ["225", "227"],
+      "label": {
+        "x": 1138,
+        "y": 665,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mendocino-college",
+      "name": "Mendocino College",
+      "x": 1110,
+      "y": 540,
+      "lines": ["232", "227"],
+      "label": {
+        "x": 1138,
+        "y": 545,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "plant-road",
+      "name": "Plant Road & State St",
+      "x": 850,
+      "y": 960,
+      "lines": ["227"],
+      "label": {
+        "x": 822,
+        "y": 965,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "redwood-valley",
+      "name": "Redwood Valley",
+      "x": 1000,
+      "y": 430,
+      "lines": ["231", "232"],
+      "label": {
+        "x": 972,
+        "y": 435,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "howard-hospital",
+      "name": "Howard Hospital",
+      "x": 1000,
+      "y": 340,
+      "lines": ["232", "228"],
+      "label": {
+        "x": 1028,
+        "y": 345,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "willits-alder",
+      "name": "Willits Alder Lane",
+      "x": 1000,
+      "y": 250,
+      "lines": ["231", "232", "228"],
+      "label": {
+        "x": 972,
+        "y": 255,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "willits-safeway",
+      "name": "Willits Safeway",
+      "x": 1120,
+      "y": 220,
+      "lines": ["228"],
+      "label": {
+        "x": 1148,
+        "y": 225,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "integrated-service-center",
+      "name": "Willits Service Center",
+      "x": 1000,
+      "y": 120,
+      "lines": ["232", "228"],
+      "label": {
+        "x": 1000,
+        "y": 90,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "224",
+      "num": "95",
+      "x": 750,
+      "y": 1186,
+      "color": "#B67036",
+      "textColor": "#000000"
+    },
+    {
+      "line": "225",
+      "num": "75",
+      "x": 450,
+      "y": 626,
+      "color": "#296E66",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "231",
+      "num": "65",
+      "x": 740,
+      "y": 216,
+      "color": "#7D0041",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "232",
+      "num": "20",
+      "x": 966,
+      "y": 170,
+      "color": "#DC6D0C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "230",
+      "num": "60",
+      "x": 334,
+      "y": 495,
+      "color": "#816AB3",
+      "textColor": "#000000"
+    },
+    {
+      "line": "229",
+      "num": "5",
+      "x": 334,
+      "y": 175,
+      "color": "#64B429",
+      "textColor": "#000000"
+    },
+    {
+      "line": "227",
+      "num": "9",
+      "x": 816,
+      "y": 790,
+      "color": "#172E5F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "228",
+      "num": "1",
+      "x": 1105,
+      "y": 180,
+      "color": "#36985F",
+      "textColor": "#000000"
+    }
+  ],
+  "sequences": {
+    "224": [
+      "sonoma-county-airport",
+      "coddingtown",
+      "santa-rosa-transit-mall",
+      "bodega-bay",
+      "sea-ranch",
+      "gualala",
+      "point-arena"
+    ],
+    "225": [
+      "sea-ranch",
+      "gualala",
+      "point-arena",
+      "elk",
+      "navarro-junction",
+      "boonville",
+      "walmart",
+      "ukiah-library"
+    ],
+    "231": [
+      "santa-rosa-transit-mall",
+      "coddingtown",
+      "sonoma-county-airport",
+      "ukiah-airport",
+      "pear-tree",
+      "redwood-valley",
+      "willits-alder",
+      "mendocino-village",
+      "boatyard-drive",
+      "fort-bragg-safeway",
+      "dennys"
+    ],
+    "232": [
+      "mendocino-college",
+      "redwood-valley",
+      "howard-hospital",
+      "willits-alder",
+      "integrated-service-center"
+    ],
+    "230": ["navarro-junction", "albion", "mendocino-village", "boatyard-drive"],
+    "229": ["boatyard-drive", "fort-bragg-safeway", "dennys"],
+    "227": ["plant-road", "walmart", "pear-tree", "ukiah-library", "mendocino-college"],
+    "228": ["howard-hospital", "willits-alder", "willits-safeway", "integrated-service-center"]
+  },
+  "stationAliases": {
+    "id:9194": "dennys",
+    "id:9173": "fort-bragg-safeway",
+    "id:4212451": "fort-bragg-safeway",
+    "id:9141": "boatyard-drive",
+    "id:9120": "mendocino-village",
+    "id:9107": "mendocino-village",
+    "id:9124": "albion",
+    "id:9235": "navarro-junction",
+    "id:9228": "elk",
+    "id:9234": "elk",
+    "id:9239": "point-arena",
+    "id:9240": "point-arena",
+    "id:9258": "gualala",
+    "id:9257": "sea-ranch",
+    "id:9255": "sea-ranch",
+    "id:9242": "bodega-bay",
+    "id:9254": "bodega-bay",
+    "id:4211495": "bodega-bay",
+    "id:9241": "bodega-bay",
+    "id:9219": "santa-rosa-transit-mall",
+    "id:4260733": "santa-rosa-transit-mall",
+    "id:811184": "coddingtown",
+    "id:9249": "coddingtown",
+    "id:9218": "sonoma-county-airport",
+    "id:2729214": "sonoma-county-airport",
+    "id:9039": "ukiah-airport",
+    "id:9222": "boonville",
+    "id:9223": "boonville",
+    "id:9031": "walmart",
+    "id:2455805": "walmart",
+    "id:4212448": "pear-tree",
+    "id:9185": "pear-tree",
+    "id:28772": "ukiah-library",
+    "id:9010": "mendocino-college",
+    "id:9092": "plant-road",
+    "id:9053": "redwood-valley",
+    "id:4212381": "redwood-valley",
+    "id:788351": "howard-hospital",
+    "id:8999": "willits-alder",
+    "id:9097": "willits-safeway",
+    "id:8996": "integrated-service-center"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1360,
+      "minY": 50,
+      "maxY": 1290
+    },
+    "minZoom": 0.4,
+    "maxZoom": 8
+  },
+  "geoProjection": {
+    "refLonWest": -123.81,
+    "refLonEast": -122.71,
+    "refXWest": 300,
+    "refXEast": 1000,
+    "refLatNorth": 39.45,
+    "refLatSouth": 38.44,
+    "refYNorth": 130,
+    "refYSouth": 1220
+  },
+  "stationIndex": [
+    {
+      "id": "9124",
+      "schematicId": "albion",
+      "name": "Albion",
+      "lat": 39.2232247,
+      "lon": -123.7689881,
+      "lines": ["230"],
+      "platformIds": ["9124"],
+      "departureRouteIds": ["230"]
+    },
+    {
+      "id": "9141",
+      "schematicId": "boatyard-drive",
+      "name": "Boatyard Drive",
+      "lat": 39.4209129,
+      "lon": -123.8058577,
+      "lines": ["229", "230", "231"],
+      "platformIds": ["9141"],
+      "departureRouteIds": ["229", "230", "231"]
+    },
+    {
+      "id": "bodega-bay",
+      "schematicId": "bodega-bay",
+      "name": "Bodega Bay",
+      "lat": 38.329174,
+      "lon": -123.044049,
+      "lines": ["224"],
+      "platformIds": ["4211495", "9241", "9242", "9254"],
+      "departureRouteIds": ["224"]
+    },
+    {
+      "id": "boonville",
+      "schematicId": "boonville",
+      "name": "Boonville",
+      "lat": 39.0104079,
+      "lon": -123.3693701,
+      "lines": ["225"],
+      "platformIds": ["9222", "9223"],
+      "departureRouteIds": ["225"]
+    },
+    {
+      "id": "coddingtown",
+      "schematicId": "coddingtown",
+      "name": "Coddingtown Mall",
+      "lat": 38.45694988059992,
+      "lon": -122.73248365616243,
+      "lines": ["224", "231"],
+      "platformIds": ["811184", "9249"],
+      "departureRouteIds": ["224", "231"]
+    },
+    {
+      "id": "9194",
+      "schematicId": "dennys",
+      "name": "Denny's",
+      "lat": 39.4518993,
+      "lon": -123.8068949,
+      "lines": ["229", "231"],
+      "platformIds": ["9194"],
+      "departureRouteIds": ["229", "231"]
+    },
+    {
+      "id": "elk",
+      "schematicId": "elk",
+      "name": "Elk",
+      "lat": 39.1304495,
+      "lon": -123.7172744,
+      "lines": ["225"],
+      "platformIds": ["9228", "9234"],
+      "departureRouteIds": ["225"]
+    },
+    {
+      "id": "fort-bragg-safeway",
+      "schematicId": "fort-bragg-safeway",
+      "name": "Fort Bragg Safeway",
+      "lat": 39.433642,
+      "lon": -123.804735,
+      "lines": ["229", "231"],
+      "platformIds": ["4212451", "9173"],
+      "departureRouteIds": ["229", "231"]
+    },
+    {
+      "id": "9258",
+      "schematicId": "gualala",
+      "name": "Gualala",
+      "lat": 38.7674852,
+      "lon": -123.5282035,
+      "lines": ["224", "225"],
+      "platformIds": ["9258"],
+      "departureRouteIds": ["224", "225"]
+    },
+    {
+      "id": "788351",
+      "schematicId": "howard-hospital",
+      "name": "Howard Hospital",
+      "lat": 39.3898836,
+      "lon": -123.3400061,
+      "lines": ["228", "232"],
+      "platformIds": ["788351"],
+      "departureRouteIds": ["228", "232"]
+    },
+    {
+      "id": "9010",
+      "schematicId": "mendocino-college",
+      "name": "Mendocino College",
+      "lat": 39.190015,
+      "lon": -123.226411,
+      "lines": ["227", "232"],
+      "platformIds": ["9010"],
+      "departureRouteIds": ["226", "227", "232"]
+    },
+    {
+      "id": "mendocino-village",
+      "schematicId": "mendocino-village",
+      "name": "Mendocino Village",
+      "lat": 39.3070974,
+      "lon": -123.8017534,
+      "lines": ["230", "231"],
+      "platformIds": ["9107", "9120"],
+      "departureRouteIds": ["230", "231"]
+    },
+    {
+      "id": "9235",
+      "schematicId": "navarro-junction",
+      "name": "Navarro River Junction",
+      "lat": 39.1963884,
+      "lon": -123.7482341,
+      "lines": ["225", "230"],
+      "platformIds": ["9235"],
+      "departureRouteIds": ["225", "230"]
+    },
+    {
+      "id": "pear-tree",
+      "schematicId": "pear-tree",
+      "name": "Pear Tree Center",
+      "lat": 39.154065,
+      "lon": -123.198838,
+      "lines": ["227", "231"],
+      "platformIds": ["4212448", "9185"],
+      "departureRouteIds": ["227", "231"]
+    },
+    {
+      "id": "9092",
+      "schematicId": "plant-road",
+      "name": "Plant Road & State St",
+      "lat": 39.1121274,
+      "lon": -123.1970654,
+      "lines": ["227"],
+      "platformIds": ["9092"],
+      "departureRouteIds": ["226", "227"]
+    },
+    {
+      "id": "point-arena",
+      "schematicId": "point-arena",
+      "name": "Point Arena",
+      "lat": 38.9095346,
+      "lon": -123.6923325,
+      "lines": ["224", "225"],
+      "platformIds": ["9239", "9240"],
+      "departureRouteIds": ["224", "225"]
+    },
+    {
+      "id": "redwood-valley",
+      "schematicId": "redwood-valley",
+      "name": "Redwood Valley",
+      "lat": 39.264727,
+      "lon": -123.204224,
+      "lines": ["231", "232"],
+      "platformIds": ["4212381", "9053"],
+      "departureRouteIds": ["231", "232"]
+    },
+    {
+      "id": "santa-rosa-transit-mall",
+      "schematicId": "santa-rosa-transit-mall",
+      "name": "Santa Rosa Transit Mall",
+      "lat": 38.437717110064376,
+      "lon": -122.72111457217751,
+      "lines": ["224", "231"],
+      "platformIds": ["4260733", "9219"],
+      "departureRouteIds": ["224", "231"]
+    },
+    {
+      "id": "sea-ranch",
+      "schematicId": "sea-ranch",
+      "name": "Sea Ranch",
+      "lat": 38.6803671,
+      "lon": -123.4288661,
+      "lines": ["224", "225"],
+      "platformIds": ["9255", "9257"],
+      "departureRouteIds": ["224", "225"]
+    },
+    {
+      "id": "sonoma-county-airport",
+      "schematicId": "sonoma-county-airport",
+      "name": "Sonoma County Airport",
+      "lat": 38.511024,
+      "lon": -122.78467,
+      "lines": ["224", "231"],
+      "platformIds": ["2729214", "9218"],
+      "departureRouteIds": ["224", "231"]
+    },
+    {
+      "id": "ukiah-library",
+      "schematicId": "ukiah-library",
+      "name": "Ukiah Library",
+      "lat": 39.150664,
+      "lon": -123.206927,
+      "lines": ["225", "227"],
+      "platformIds": ["28772", "9230"],
+      "departureRouteIds": ["225", "226", "227"]
+    },
+    {
+      "id": "ukiah-airport",
+      "schematicId": "ukiah-airport",
+      "name": "Ukiah Municipal Airport",
+      "lat": 39.1282945,
+      "lon": -123.204575,
+      "lines": ["231"],
+      "platformIds": ["4147865", "9039"],
+      "departureRouteIds": ["226", "231"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Ukiah Walmart",
+      "lat": 39.1279759,
+      "lon": -123.1970893,
+      "lines": ["225", "227"],
+      "platformIds": ["2455805", "9031"],
+      "departureRouteIds": ["225", "227"]
+    },
+    {
+      "id": "8999",
+      "schematicId": "willits-alder",
+      "name": "Willits Alder Lane",
+      "lat": 39.390049,
+      "lon": -123.347443,
+      "lines": ["228", "231", "232"],
+      "platformIds": ["8999"],
+      "departureRouteIds": ["228", "231", "232"]
+    },
+    {
+      "id": "9097",
+      "schematicId": "willits-safeway",
+      "name": "Willits Safeway",
+      "lat": 39.403751,
+      "lon": -123.349956,
+      "lines": ["228"],
+      "platformIds": ["9097"],
+      "departureRouteIds": ["228"]
+    },
+    {
+      "id": "8996",
+      "schematicId": "integrated-service-center",
+      "name": "Willits Service Center",
+      "lat": 39.4107137,
+      "lon": -123.346902,
+      "lines": ["228", "232"],
+      "platformIds": ["8996"],
+      "departureRouteIds": ["228", "232"]
+    }
+  ]
+}

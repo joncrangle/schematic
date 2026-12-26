@@ -4017,6 +4017,17 @@
       },
       "tripBuckets": 1
     },
+    "mendocino-transit": {
+      "sourceHash": "d119e90fb2958e281d7cc92be915f5c1fa7b320d3504f994a6dae981d30e4857",
+      "generation": "b1bf8e249d82530ed46dbe10b3430af0c2228dbcda72a948443d99c9c709f6e6",
+      "trips": {
+        "0": {
+          "hash": "7f23a39716c47c9931319ce003af0db309ecf08f1df3e6b63317e4473b203009",
+          "bytes": 3829
+        }
+      },
+      "tripBuckets": 1
+    },
     "merced-the-bus": {
       "sourceHash": "a73db2f5cab395bd5b3583ede876ba02d955d71e506d0f52a0e8fe3599020ad4",
       "generation": "63bbc1fb9244fe85d59d33f5bb57d4d7b177736dbb306ebaac5b43f4c0eb612a",
