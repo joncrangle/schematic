@@ -1,0 +1,253 @@
+{
+  "id": "cota",
+  "name": "COTA",
+  "serviceArea": "Columbus and Central Ohio",
+  "shortName": "COTA",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "oh"
+  },
+  "bounds": [
+    {
+      "minLat": 39.89,
+      "maxLat": 39.95582,
+      "minLon": -83.15,
+      "maxLon": -82.77
+    },
+    {
+      "minLat": 39.95592,
+      "maxLat": 39.957849,
+      "minLon": -83.15,
+      "maxLon": -82.77
+    },
+    {
+      "minLat": 39.957949,
+      "maxLat": 39.97063,
+      "minLon": -83.15,
+      "maxLon": -82.77
+    },
+    {
+      "minLat": 39.957849,
+      "maxLat": 39.957949,
+      "minLon": -82.996792,
+      "maxLon": -82.77
+    },
+    {
+      "minLat": 39.95582,
+      "maxLat": 39.95592,
+      "minLon": -83.15,
+      "maxLon": -82.9908
+    },
+    {
+      "minLat": 39.95582,
+      "maxLat": 39.95592,
+      "minLon": -82.9907,
+      "maxLon": -82.77
+    },
+    {
+      "minLat": 40.000606,
+      "maxLat": 40.08,
+      "minLon": -83.15,
+      "maxLon": -82.77
+    },
+    {
+      "minLat": 39.97073,
+      "maxLat": 39.999006,
+      "minLon": -83.15,
+      "maxLon": -82.77
+    },
+    {
+      "minLat": 39.999006,
+      "maxLat": 40.000606,
+      "minLon": -83.15,
+      "maxLon": -82.884811
+    },
+    {
+      "minLat": 39.999006,
+      "maxLat": 40.000606,
+      "minLon": -82.882811,
+      "maxLon": -82.77
+    },
+    {
+      "minLat": 40.07,
+      "maxLat": 40.16,
+      "minLon": -83.14,
+      "maxLon": -82.9
+    },
+    {
+      "minLat": 39.96,
+      "maxLat": 40.11,
+      "minLon": -83.18,
+      "maxLon": -83.14
+    },
+    {
+      "minLat": 39.82,
+      "maxLat": 39.93,
+      "minLon": -83.14,
+      "maxLon": -82.83
+    },
+    {
+      "minLat": 39.82,
+      "maxLat": 39.89,
+      "minLon": -82.84,
+      "maxLon": -82.77
+    },
+    {
+      "minLat": 40.000606,
+      "maxLat": 40.12,
+      "minLon": -82.94,
+      "maxLon": -82.77
+    },
+    {
+      "minLat": 39.93,
+      "maxLat": 39.999006,
+      "minLon": -82.94,
+      "maxLon": -82.77
+    },
+    {
+      "minLat": 39.999006,
+      "maxLat": 40.000606,
+      "minLon": -82.94,
+      "maxLon": -82.884811
+    },
+    {
+      "minLat": 39.999006,
+      "maxLat": 40.000606,
+      "minLon": -82.882811,
+      "maxLon": -82.77
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Broad & High",
+      "lat": 39.9622,
+      "lon": -83.0002
+    },
+    {
+      "name": "Easton Transit Center",
+      "lat": 40.0607,
+      "lon": -82.9092
+    },
+    {
+      "name": "Northland Transit Center",
+      "lat": 40.0826,
+      "lon": -82.9521
+    }
+  ],
+  "popularSurfaceRoutes": ["001", "002", "007", "008", "010", "023", "034", "101"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Central Ohio Transit Authority (COTA)",
+    "url": "https://www.cota.com/data/",
+    "license": "COTA provides the data “as is” and keeps all rights to it. This app is unofficial and is not endorsed by or affiliated with COTA.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "defaultColor": "#00205B",
+    "defaultTextColor": "#FFFFFF",
+    "feeds": [
+      {
+        "name": "COTA GTFS",
+        "url": "https://www.cota.com/data/cota.gtfs.zip",
+        "cacheFileName": "cota-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfs-rt.cota.vontascloud.com/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfs-rt.cota.vontascloud.com/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfs-rt.cota.vontascloud.com/TMGTFSRealTimeWebService/Alert/Alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120,
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "openEndedEndTimestamp": 32503698000000,
+    "lineIds": ["001", "002", "007", "008", "010", "023", "034", "101"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

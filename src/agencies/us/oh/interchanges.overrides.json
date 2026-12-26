@@ -50,6 +50,30 @@
         "stationName": "4th at Walnut",
         "stationId": "fourth-at-walnut"
       }
+    },
+    {
+      "left": { "agencyId": "cota", "stationId": "high-mound", "stationName": "High & Mound" },
+      "right": {
+        "agencyId": "flixbus-us",
+        "stationName": "Columbus (E Rich St)",
+        "feedStopIds": ["eb7000c4-992a-4b42-b9c5-d2e5f9f3b807"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "cota",
+        "stationName": "N WILSON RD & FERRELL PL",
+        "feedStopIds": ["WILFERS"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "columbus", "stationName": "Columbus" }
+    },
+    {
+      "left": {
+        "agencyId": "cota",
+        "stationName": "N WILSON RD & LINDENDALE DR",
+        "feedStopIds": ["WILLINN"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "columbus", "stationName": "Columbus" }
     }
   ]
 }
