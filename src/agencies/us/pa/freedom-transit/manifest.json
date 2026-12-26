@@ -1,0 +1,196 @@
+{
+  "id": "freedom-transit",
+  "name": "Freedom Transit (Washington County Transportation Authority)",
+  "shortName": "Freedom Transit",
+  "serviceArea": "Washington County, Pennsylvania, with commuter service to Pittsburgh",
+  "brandColor": "#226F00",
+  "timezone": "America/New_York",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 40.152,
+      "maxLat": 40.39,
+      "minLon": -80.29,
+      "maxLon": -80.135
+    },
+    {
+      "minLat": 40.17,
+      "maxLat": 40.215,
+      "minLon": -79.945,
+      "maxLon": -79.915
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Washington Transit Center",
+      "lat": 40.1725,
+      "lon": -80.2447
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "4", "5", "6"],
+  "locale": "en-US",
+  "status": "experimental",
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Freedom Transit (Washington County Transportation Authority)",
+    "url": "https://freedom-transit.org/",
+    "license": "Freedom Transit links its GTFS download from its own site and serves real-time feeds from its keyless Avail InfoPoint service. No explicit licence or reuse terms were found on those feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Freedom Transit GTFS",
+        "url": "https://freedom.rideralerts.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "freedom-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#226F00",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://freedom.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://freedom.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://freedom.rideralerts.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["1", "2", "4", "5", "6"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Fixed route and shared ride services will not be operating on Friday, December 25, 2026, or Friday, January 1, 2027.",
+        "url": "https://freedom-transit.org/holiday-service-schedule/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Fixed route and shared ride services will not be operating on Friday, December 25, 2026, or Friday, January 1, 2027.",
+        "url": "https://freedom-transit.org/holiday-service-schedule/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b(?!\\s+(?:behind|along|between|to be\\b|(?:at|to)\\s+(?!all\\b)|on\\s+[\\s\\S]{0,40}?\\bbetween\\b))",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "(?<!\\bleaving\\b[^.]{0,80})\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 61,
+        "match": {
+          "textPatterns": [
+            "\\bno service (?:at|to(?! be\\b)|along|between)\\b",
+            "\\bleaving\\b[^.]{0,80}\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

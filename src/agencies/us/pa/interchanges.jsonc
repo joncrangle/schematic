@@ -136,31 +136,6 @@
     ]
   },
   {
-    "id": "beaver-county-transit-pittsburgh-regional-transit-westmoreland-transit-gateway",
-    "endpoints": [
-      {
-        "agencyId": "beaver-county-transit",
-        "stationName": "Liberty Ave + Gateway #4",
-        "feedStopIds": [
-          "20295"
-        ]
-      },
-      {
-        "agencyId": "pittsburgh-regional-transit",
-        "stationName": "Gateway",
-        "stationId": "gateway"
-      },
-      {
-        "agencyId": "westmoreland-transit",
-        "stationName": "Stanwix St + Fourth Ave (PPG Place)",
-        "feedStopIds": [
-          "2261",
-          "43"
-        ]
-      }
-    ]
-  },
-  {
     "id": "beaver-county-transit-pittsburgh-regional-transit-westmoreland-transit-marketsquare",
     "endpoints": [
       {
@@ -392,6 +367,179 @@
         "feedStopIds": [
           "4726acaa-9ffa-445e-903b-2166eb84bdaa"
         ]
+      }
+    ]
+  },
+  {
+    "id": "freedom-transit-mmvta-finleyville",
+    "endpoints": [
+      {
+        "agencyId": "freedom-transit",
+        "stationName": "Finleyville",
+        "stationId": "finleyville",
+        "feedStopIds": [
+          "1709241",
+          "1709251"
+        ]
+      },
+      {
+        "agencyId": "mmvta",
+        "stationName": "Finleyville",
+        "stationId": "finleyville",
+        "feedStopIds": [
+          "901",
+          "922",
+          "923"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mmvta": {
+        "dx": -95.85,
+        "dy": -28
+      },
+      "freedom-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "freedom-transit-mmvta-main4thmonongahela",
+    "endpoints": [
+      {
+        "agencyId": "freedom-transit",
+        "stationName": "Main & 4th Monongahela",
+        "stationId": "monongahela",
+        "feedStopIds": [
+          "1530392",
+          "1710300"
+        ]
+      },
+      {
+        "agencyId": "mmvta",
+        "stationName": "Monongahela",
+        "stationId": "monongahela",
+        "feedStopIds": [
+          "836",
+          "840",
+          "867",
+          "868",
+          "875",
+          "876",
+          "877",
+          "895"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mmvta": {
+        "dx": -101.85,
+        "dy": 28
+      },
+      "freedom-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "freedom-transit-mmvta-neweagle-aa1f9d8dcddc",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "New Eagle",
+        "stationId": "new-eagle"
+      },
+      {
+        "agencyId": "freedom-transit",
+        "stationName": "Rte. 88 after Dry Run/Rte. 136",
+        "feedStopIds": [
+          "1709240"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "freedom-transit-mmvta-neweagle-f8f42e9b81b4",
+    "endpoints": [
+      {
+        "agencyId": "freedom-transit",
+        "stationName": "Main St. @ Dry Run/Rte. 136",
+        "feedStopIds": [
+          "1709252"
+        ]
+      },
+      {
+        "agencyId": "mmvta",
+        "stationName": "New Eagle",
+        "stationId": "new-eagle"
+      }
+    ]
+  },
+  {
+    "id": "freedom-transit-pittsburgh-regional-transit-gateway-10c4b7314b1c",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Gateway",
+        "stationId": "gateway"
+      },
+      {
+        "agencyId": "freedom-transit",
+        "stationName": "Liberty Ave. - 3 Gateway Center",
+        "feedStopIds": [
+          "835194"
+        ]
+      },
+      {
+        "agencyId": "beaver-county-transit",
+        "stationName": "Liberty Ave + Gateway #4",
+        "feedStopIds": [
+          "20295"
+        ]
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Stanwix St + Fourth Ave (PPG Place)",
+        "feedStopIds": [
+          "2261",
+          "43"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "freedom-transit-pittsburgh-regional-transit-gateway-8905eef29872",
+    "endpoints": [
+      {
+        "agencyId": "freedom-transit",
+        "stationName": "Gateway Center - Liberty Ave. & Stanwix",
+        "feedStopIds": [
+          "835192"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Gateway",
+        "stationId": "gateway"
+      }
+    ]
+  },
+  {
+    "id": "freedom-transit-pittsburgh-regional-transit-southhillsvillage",
+    "endpoints": [
+      {
+        "agencyId": "freedom-transit",
+        "stationName": "South Hills Transit Station",
+        "feedStopIds": [
+          "835215"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "South Hills Village",
+        "stationId": "south-hills-village"
       }
     ]
   },

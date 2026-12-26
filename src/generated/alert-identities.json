@@ -1639,6 +1639,14 @@
       },
       "tripBuckets": 1
     },
+    "freedom-transit": {
+      "sourceHash": "b35789d6597f67fb0be481b2f8aac04baed5bc0ce17216aed1197371974cbcb1",
+      "generation": "61427b1622edfc5e88251023ccfea5ab04d6b004004fa6f51e02ad0b9e25818f",
+      "scope": {
+        "hash": "3f8a9136aa9d0d3c764f408656ab2416ef6e5680b6c469338411be9fa4ce5b3d",
+        "bytes": 3062
+      }
+    },
     "fresno-area-express": {
       "sourceHash": "1dc0a1d408db897bd241ff9129fbe9c416a1cffe13371385bfb2b31fab0e5281",
       "generation": "d87a6b2af6f1b367d89741cf9fa8a1e43b2edeb1be3a92567c4524d991b356df",
