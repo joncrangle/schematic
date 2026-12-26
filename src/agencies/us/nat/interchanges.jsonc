@@ -8850,6 +8850,23 @@
     ]
   },
   {
+    "id": "flixbus-us-harris-county-transit-thompsonati10",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Baytown Truck Center",
+        "feedStopIds": [
+          "1c31b070-9e31-49da-9395-7b7d1f7cb8b1"
+        ]
+      },
+      {
+        "agencyId": "harris-county-transit",
+        "stationName": "Thompson at I-10",
+        "stationId": "thompson-i10"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-hart-psta-mariontransitcenter",
     "endpoints": [
       {
