@@ -661,6 +661,8 @@ import winstonSalemTransitManifestRaw from "./us/nc/winston-salem-transit/manife
 import winstonSalemTransitSchematicRaw from "./us/nc/winston-salem-transit/schematic.json";
 import wegoManifestRaw from "./us/tn/wego/manifest.json";
 import wegoSchematicRaw from "./us/tn/wego/schematic.json";
+import bigBlueBusManifestRaw from "./us/ca/big-blue-bus/manifest.json";
+import bigBlueBusSchematicRaw from "./us/ca/big-blue-bus/schematic.json";
 import culverCitybusManifestRaw from "./us/ca/culver-citybus/manifest.json";
 import culverCitybusSchematicRaw from "./us/ca/culver-citybus/schematic.json";
 import calabasasTransitManifestRaw from "./us/ca/calabasas-transit/manifest.json";
@@ -1457,6 +1459,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(frederickTransitManifestRaw, frederickTransitSchematicRaw),
   lazyDefinition(winstonSalemTransitManifestRaw, winstonSalemTransitSchematicRaw),
   lazyDefinition(wegoManifestRaw, wegoSchematicRaw),
+  lazyDefinition(bigBlueBusManifestRaw, bigBlueBusSchematicRaw),
   lazyDefinition(culverCitybusManifestRaw, culverCitybusSchematicRaw),
   lazyDefinition(calabasasTransitManifestRaw, calabasasTransitSchematicRaw),
   lazyDefinition(westHollywoodCitylineManifestRaw, westHollywoodCitylineSchematicRaw),

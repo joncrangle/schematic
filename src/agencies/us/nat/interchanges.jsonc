@@ -224,6 +224,132 @@
     ]
   },
   {
+    "id": "amtrak-big-blue-bus-flixbus-us-foothill-transit-la-metro-rail-ladot-metrolink-santa-clarita-transit-torrance-transit-losangeles",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Los Angeles",
+        "stationId": "los-angeles"
+      },
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "ALAMEDA SB & LOS ANGELES NS (Union Station)",
+        "feedStopIds": [
+          "2106"
+        ]
+      },
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "ALAMEDA NB & LOS ANGELES FS (Union Station)",
+        "feedStopIds": [
+          "2443"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Los Angeles",
+        "stationId": "los-angeles",
+        "feedStopIds": [
+          "6359b5af-2192-4c30-a392-918630eb2a32",
+          "acb94a08-0b28-4d03-8730-c8279b512da1"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "2591-a1",
+          "2591-a2",
+          "2818-a1",
+          "2818-a2"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Union Station",
+        "stationId": "union"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "432147",
+          "4694346",
+          "4744526",
+          "4896803",
+          "4896816",
+          "6715746",
+          "6715747",
+          "6715748",
+          "6716017",
+          "6716018"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "L.A. Union Station",
+        "stationId": "la-union-station"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Gateway Plz",
+        "feedStopIds": [
+          "803"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "386",
+          "388",
+          "389",
+          "886"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "foothill-transit": {
+        "dx": 0,
+        "dy": -92,
+        "layout": "vertical"
+      },
+      "amtrak": {
+        "dx": 106,
+        "dy": -100,
+        "layout": "vertical"
+      },
+      "flixbus-us": {
+        "dx": -106,
+        "dy": -100,
+        "layout": "vertical"
+      },
+      "metrolink": {
+        "dx": -106,
+        "dy": -100,
+        "layout": "vertical"
+      },
+      "ladot": {
+        "dx": 102,
+        "dy": -92,
+        "layout": "vertical"
+      },
+      "la-metro-rail": {
+        "dx": -102,
+        "dy": -92,
+        "layout": "vertical"
+      },
+      "torrance-transit": {
+        "dx": -77,
+        "dy": -80,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
     "id": "amtrak-broward-county-transit-tri-rail-deerfieldbeachamtrak",
     "endpoints": [
       {
@@ -2033,118 +2159,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "amtrak-flixbus-us-foothill-transit-la-metro-rail-ladot-metrolink-santa-clarita-transit-torrance-transit-losangeles",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Los Angeles",
-        "stationId": "los-angeles"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Los Angeles",
-        "stationId": "los-angeles",
-        "feedStopIds": [
-          "6359b5af-2192-4c30-a392-918630eb2a32",
-          "acb94a08-0b28-4d03-8730-c8279b512da1"
-        ]
-      },
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Union Station",
-        "stationId": "union-station",
-        "feedStopIds": [
-          "2591-a1",
-          "2591-a2",
-          "2818-a1",
-          "2818-a2"
-        ]
-      },
-      {
-        "agencyId": "la-metro-rail",
-        "stationName": "Union Station",
-        "stationId": "union"
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Union Station",
-        "stationId": "union-station",
-        "feedStopIds": [
-          "432147",
-          "4694346",
-          "4744526",
-          "4896803",
-          "4896816",
-          "6715746",
-          "6715747",
-          "6715748",
-          "6716017",
-          "6716018"
-        ]
-      },
-      {
-        "agencyId": "metrolink",
-        "stationName": "L.A. Union Station",
-        "stationId": "la-union-station"
-      },
-      {
-        "agencyId": "santa-clarita-transit",
-        "stationName": "Gateway Plz",
-        "feedStopIds": [
-          "803"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Union Station",
-        "stationId": "union-station",
-        "feedStopIds": [
-          "386",
-          "388",
-          "389",
-          "886"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "amtrak": {
-        "dx": 106,
-        "dy": -100,
-        "layout": "vertical"
-      },
-      "foothill-transit": {
-        "dx": 0,
-        "dy": -92,
-        "layout": "vertical"
-      },
-      "flixbus-us": {
-        "dx": -106,
-        "dy": -100,
-        "layout": "vertical"
-      },
-      "metrolink": {
-        "dx": -106,
-        "dy": -100,
-        "layout": "vertical"
-      },
-      "ladot": {
-        "dx": 102,
-        "dy": -92,
-        "layout": "vertical"
-      },
-      "la-metro-rail": {
-        "dx": -102,
-        "dy": -92,
-        "layout": "vertical"
-      },
-      "torrance-transit": {
-        "dx": -77,
-        "dy": -80,
-        "layout": "vertical"
-      }
-    }
   },
   {
     "id": "amtrak-flixbus-us-fortworth",

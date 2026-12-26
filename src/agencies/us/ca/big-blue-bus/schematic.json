@@ -1,0 +1,1885 @@
+{
+  "viewBoxWidth": 2400,
+  "viewBoxHeight": 2280,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Main St & Santa Monica Blvd",
+      "color": "#F8971D",
+      "points": [
+        {
+          "x": 900.0,
+          "y": 2080.0
+        },
+        {
+          "x": 420.0,
+          "y": 1600.0
+        },
+        {
+          "x": 508.5,
+          "y": 1511.5
+        },
+        {
+          "x": 388.5,
+          "y": 1391.5
+        },
+        {
+          "x": 1171.5,
+          "y": 608.5
+        },
+        {
+          "x": 1008.0,
+          "y": 445.0
+        },
+        {
+          "x": 1008.0,
+          "y": 216.0
+        },
+        {
+          "x": 1200.0,
+          "y": 216.0
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Wilshire Blvd",
+      "color": "#552988",
+      "points": [
+        {
+          "x": 500.0,
+          "y": 1520.0
+        },
+        {
+          "x": 220.0,
+          "y": 1240.0
+        },
+        {
+          "x": 866.0,
+          "y": 594.0
+        },
+        {
+          "x": 866.0,
+          "y": 484.0
+        },
+        {
+          "x": 996.0,
+          "y": 354.0
+        },
+        {
+          "x": 996.0,
+          "y": 204.0
+        },
+        {
+          "x": 1200.0,
+          "y": 204.0
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Lincoln Blvd",
+      "color": "#D31245",
+      "points": [
+        {
+          "x": 371.5,
+          "y": 1408.5
+        },
+        {
+          "x": 611.5,
+          "y": 1648.5
+        },
+        {
+          "x": 740.0,
+          "y": 1520.0
+        },
+        {
+          "x": 1340.0,
+          "y": 2120.0
+        },
+        {
+          "x": 1580.0,
+          "y": 2120.0
+        },
+        {
+          "x": 1660.0,
+          "y": 2200.0
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Pico Blvd",
+      "color": "#9397CB",
+      "points": [
+        {
+          "x": 500.0,
+          "y": 1520.0
+        },
+        {
+          "x": 740.0,
+          "y": 1520.0
+        },
+        {
+          "x": 1540.0,
+          "y": 720.0
+        },
+        {
+          "x": 2060.0,
+          "y": 720.0
+        },
+        {
+          "x": 2100.0,
+          "y": 680.0
+        },
+        {
+          "x": 2100.0,
+          "y": 460.0
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Ocean Park Blvd",
+      "color": "#005984",
+      "points": [
+        {
+          "x": 500.0,
+          "y": 1520.0
+        },
+        {
+          "x": 500.0,
+          "y": 1600.0
+        },
+        {
+          "x": 700.0,
+          "y": 1800.0
+        },
+        {
+          "x": 700.0,
+          "y": 1880.0
+        },
+        {
+          "x": 1580.0,
+          "y": 1000.0
+        },
+        {
+          "x": 1020.0,
+          "y": 440.0
+        },
+        {
+          "x": 1020.0,
+          "y": 90.0
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Bundy Dr & Centinela Ave",
+      "color": "#54301A",
+      "points": [
+        {
+          "x": 580.0,
+          "y": 640.0
+        },
+        {
+          "x": 1620.0,
+          "y": 1680.0
+        },
+        {
+          "x": 1780.0,
+          "y": 1680.0
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Palms & UCLA",
+      "color": "#FEC221",
+      "points": [
+        {
+          "x": 1980.0,
+          "y": 1000.0
+        },
+        {
+          "x": 1820.0,
+          "y": 1000.0
+        },
+        {
+          "x": 1540.0,
+          "y": 1280.0
+        },
+        {
+          "x": 854.0,
+          "y": 594.0
+        },
+        {
+          "x": 854.0,
+          "y": 376.0
+        },
+        {
+          "x": 1140.0,
+          "y": 90.0
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "name": "Rapid 12",
+      "color": "#C298C6",
+      "points": [
+        {
+          "x": 1808.5,
+          "y": 1211.5
+        },
+        {
+          "x": 1032.0,
+          "y": 435.0
+        },
+        {
+          "x": 1032.0,
+          "y": 90.0
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-santa-monica",
+      "name": "Downtown Santa Monica",
+      "x": 500,
+      "y": 1520,
+      "lines": ["1", "2", "3", "7", "8"],
+      "label": {
+        "x": 475,
+        "y": 1520,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "4th-santa-monica",
+      "name": "4th & Santa Monica",
+      "x": 380,
+      "y": 1400,
+      "lines": ["1", "2", "3"],
+      "label": {
+        "x": 355,
+        "y": 1400,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "4th-wilshire",
+      "name": "4th & Wilshire",
+      "x": 220,
+      "y": 1240,
+      "lines": ["2"],
+      "label": {
+        "x": 195,
+        "y": 1240,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wilshire-20th",
+      "name": "Wilshire & 20th",
+      "x": 500,
+      "y": 960,
+      "lines": ["2"],
+      "label": {
+        "x": 475,
+        "y": 960,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wilshire-bundy",
+      "name": "Wilshire & Bundy",
+      "x": 700,
+      "y": 760,
+      "lines": ["2", "14"],
+      "label": {
+        "x": 675,
+        "y": 760,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brentwood",
+      "name": "Brentwood",
+      "x": 580,
+      "y": 640,
+      "lines": ["14"],
+      "label": {
+        "x": 555,
+        "y": 640,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "centinela-jefferson",
+      "name": "Centinela & Jefferson",
+      "x": 1620,
+      "y": 1680,
+      "lines": ["14"],
+      "label": {
+        "x": 1595,
+        "y": 1680,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "va-medical-center",
+      "name": "VA Medical Center",
+      "x": 860,
+      "y": 600,
+      "lines": ["2", "17"],
+      "label": {
+        "x": 885,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "veteran-kinross",
+      "name": "Veteran & Kinross",
+      "x": 860,
+      "y": 490,
+      "lines": ["2", "17"],
+      "label": {
+        "x": 835,
+        "y": 490,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "santa-monica-lincoln",
+      "name": "Santa Monica & Lincoln",
+      "x": 500,
+      "y": 1280,
+      "lines": ["1"],
+      "label": {
+        "x": 525,
+        "y": 1280,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "santa-monica-20th",
+      "name": "Santa Monica & 20th",
+      "x": 660,
+      "y": 1120,
+      "lines": ["1"],
+      "label": {
+        "x": 635,
+        "y": 1120,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "santa-monica-bundy",
+      "name": "Santa Monica & Bundy",
+      "x": 860,
+      "y": 920,
+      "lines": ["1", "14"],
+      "label": {
+        "x": 835,
+        "y": 920,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "santa-monica-sawtelle",
+      "name": "Santa Monica & Sawtelle",
+      "x": 1020,
+      "y": 760,
+      "lines": ["1", "17"],
+      "label": {
+        "x": 995,
+        "y": 760,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "santa-monica-westwood",
+      "name": "Santa Monica & Westwood",
+      "x": 1180,
+      "y": 600,
+      "lines": ["1", "8", "R12"],
+      "label": {
+        "x": 1220,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westwood-wilshire",
+      "name": "Westwood & Wilshire",
+      "x": 1020,
+      "y": 440,
+      "lines": ["1", "8", "R12"],
+      "label": {
+        "x": 1060,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westwood-weyburn",
+      "name": "Westwood & Weyburn",
+      "x": 1014,
+      "y": 330,
+      "lines": ["1", "2", "8", "R12"],
+      "label": {
+        "x": 1054,
+        "y": 330,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ucla-medical-center",
+      "name": "UCLA Medical Center",
+      "x": 1014,
+      "y": 210,
+      "lines": ["1", "2", "8", "17", "R12"],
+      "label": {
+        "x": 981,
+        "y": 210,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ucla-gateway-plaza",
+      "name": "UCLA Gateway Plaza",
+      "x": 1026,
+      "y": 90,
+      "lines": ["8", "R12"],
+      "label": {
+        "x": 993,
+        "y": 90,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ucla-hilgard",
+      "name": "UCLA Charles E. Young",
+      "x": 1200,
+      "y": 210,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 1225,
+        "y": 210,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ucla-macgowan-hall",
+      "name": "UCLA Macgowan Hall",
+      "x": 1140,
+      "y": 90,
+      "lines": ["17"],
+      "label": {
+        "x": 1165,
+        "y": 90,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-ocean-park",
+      "name": "Main & Ocean Park",
+      "x": 700,
+      "y": 1880,
+      "lines": ["1", "8"],
+      "label": {
+        "x": 675,
+        "y": 1880,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "main-rose",
+      "name": "Main & Rose",
+      "x": 800,
+      "y": 1980,
+      "lines": ["1"],
+      "label": {
+        "x": 775,
+        "y": 1980,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "venice",
+      "name": "Venice",
+      "x": 900,
+      "y": 2080,
+      "lines": ["1"],
+      "label": {
+        "x": 875,
+        "y": 2080,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pico-lincoln",
+      "name": "Pico & Lincoln",
+      "x": 740,
+      "y": 1520,
+      "lines": ["3", "7"],
+      "label": {
+        "x": 765,
+        "y": 1520,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ocean-park-lincoln",
+      "name": "Ocean Park & Lincoln",
+      "x": 900,
+      "y": 1680,
+      "lines": ["3", "8"],
+      "label": {
+        "x": 925,
+        "y": 1680,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lincoln-venice",
+      "name": "Lincoln & Venice",
+      "x": 1020,
+      "y": 1800,
+      "lines": ["3"],
+      "label": {
+        "x": 1045,
+        "y": 1800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lincoln-washington",
+      "name": "Lincoln & Washington",
+      "x": 1100,
+      "y": 1880,
+      "lines": ["3"],
+      "label": {
+        "x": 1125,
+        "y": 1880,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lincoln-mindanao",
+      "name": "Lincoln & Mindanao",
+      "x": 1180,
+      "y": 1960,
+      "lines": ["3"],
+      "label": {
+        "x": 1205,
+        "y": 1960,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lincoln-jefferson",
+      "name": "Lincoln & Jefferson",
+      "x": 1260,
+      "y": 2040,
+      "lines": ["3"],
+      "label": {
+        "x": 1285,
+        "y": 2040,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lincoln-manchester",
+      "name": "Lincoln & Manchester",
+      "x": 1340,
+      "y": 2120,
+      "lines": ["3"],
+      "label": {
+        "x": 1315,
+        "y": 2120,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "westchester",
+      "name": "Westchester",
+      "x": 1500,
+      "y": 2120,
+      "lines": ["3"],
+      "label": {
+        "x": 1500,
+        "y": 2090,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lax-metro-transit-center",
+      "name": "LAX/Metro Transit Center",
+      "x": 1660,
+      "y": 2200,
+      "lines": ["3"],
+      "label": {
+        "x": 1685,
+        "y": 2200,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "santa-monica-college",
+      "name": "Santa Monica College",
+      "x": 900,
+      "y": 1360,
+      "lines": ["7"],
+      "label": {
+        "x": 925,
+        "y": 1360,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ocean-park-17th",
+      "name": "Ocean Park & 17th",
+      "x": 1060,
+      "y": 1520,
+      "lines": ["8"],
+      "label": {
+        "x": 1085,
+        "y": 1520,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pico-bundy",
+      "name": "Pico & Bundy",
+      "x": 1100,
+      "y": 1160,
+      "lines": ["7", "14"],
+      "label": {
+        "x": 1125,
+        "y": 1160,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "expo-bundy",
+      "name": "Bundy Station",
+      "x": 980,
+      "y": 1040,
+      "lines": ["14"],
+      "label": {
+        "x": 955,
+        "y": 1040,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ocean-park-bundy",
+      "name": "Ocean Park & Bundy",
+      "x": 1260,
+      "y": 1320,
+      "lines": ["8", "14"],
+      "label": {
+        "x": 1285,
+        "y": 1320,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bundy-airport",
+      "name": "Bundy & Airport",
+      "x": 1360,
+      "y": 1420,
+      "lines": ["14"],
+      "label": {
+        "x": 1385,
+        "y": 1420,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "centinela-venice",
+      "name": "Centinela & Venice",
+      "x": 1460,
+      "y": 1520,
+      "lines": ["14"],
+      "label": {
+        "x": 1485,
+        "y": 1520,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "centinela-washington",
+      "name": "Centinela & Washington",
+      "x": 1540,
+      "y": 1600,
+      "lines": ["14"],
+      "label": {
+        "x": 1565,
+        "y": 1600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "culver-city-transit-center",
+      "name": "Culver City Transit Center",
+      "x": 1780,
+      "y": 1680,
+      "lines": ["14"],
+      "label": {
+        "x": 1780,
+        "y": 1712,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sepulveda-station",
+      "name": "Sepulveda Station",
+      "x": 1260,
+      "y": 1000,
+      "lines": ["7", "17"],
+      "label": {
+        "x": 1235,
+        "y": 1000,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "national-sawtelle",
+      "name": "National & Sawtelle",
+      "x": 1420,
+      "y": 1160,
+      "lines": ["8", "17"],
+      "label": {
+        "x": 1445,
+        "y": 1160,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sawtelle-palms",
+      "name": "Sawtelle & Palms",
+      "x": 1540,
+      "y": 1280,
+      "lines": ["17"],
+      "label": {
+        "x": 1565,
+        "y": 1280,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westwood-pico",
+      "name": "Westwood & Pico",
+      "x": 1420,
+      "y": 840,
+      "lines": ["7", "8", "R12"],
+      "label": {
+        "x": 1460,
+        "y": 840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westwood-station",
+      "name": "Westwood Station",
+      "x": 1500,
+      "y": 920,
+      "lines": ["8", "R12"],
+      "label": {
+        "x": 1540,
+        "y": 920,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "national-westwood",
+      "name": "National & Westwood",
+      "x": 1580,
+      "y": 1000,
+      "lines": ["8", "R12"],
+      "label": {
+        "x": 1555,
+        "y": 1000,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "overland-palms",
+      "name": "Overland & Palms",
+      "x": 1708.5,
+      "y": 1111.5,
+      "lines": ["17", "R12"],
+      "label": {
+        "x": 1683.5,
+        "y": 1111.5,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "overland-venice",
+      "name": "Overland & Venice",
+      "x": 1808.5,
+      "y": 1211.5,
+      "lines": ["R12"],
+      "label": {
+        "x": 1833.5,
+        "y": 1211.5,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "palms-station",
+      "name": "Palms Station",
+      "x": 1820,
+      "y": 1000,
+      "lines": ["17"],
+      "label": {
+        "x": 1795,
+        "y": 1000,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "culver-city-station",
+      "name": "Culver City Station",
+      "x": 1980,
+      "y": 1000,
+      "lines": ["17"],
+      "label": {
+        "x": 1980,
+        "y": 970,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "century-city",
+      "name": "Century City",
+      "x": 1540,
+      "y": 720,
+      "lines": ["7"],
+      "label": {
+        "x": 1530,
+        "y": 695,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pico-robertson",
+      "name": "Pico & Robertson",
+      "x": 1660,
+      "y": 720,
+      "lines": ["7"],
+      "label": {
+        "x": 1660,
+        "y": 690,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pico-la-cienega",
+      "name": "Pico & La Cienega",
+      "x": 1770,
+      "y": 720,
+      "lines": ["7"],
+      "label": {
+        "x": 1770,
+        "y": 752,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pico-fairfax",
+      "name": "Pico & Fairfax",
+      "x": 1880,
+      "y": 720,
+      "lines": ["7"],
+      "label": {
+        "x": 1880,
+        "y": 690,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pico-la-brea",
+      "name": "Pico & La Brea",
+      "x": 1990,
+      "y": 720,
+      "lines": ["7"],
+      "label": {
+        "x": 1990,
+        "y": 752,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-crenshaw",
+      "name": "Wilshire & Crenshaw",
+      "x": 2100,
+      "y": 580,
+      "lines": ["7"],
+      "label": {
+        "x": 2125,
+        "y": 580,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wilshire-western-station",
+      "name": "Wilshire/Western Station",
+      "x": 2100,
+      "y": 460,
+      "lines": ["7"],
+      "label": {
+        "x": 2125,
+        "y": 460,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": [
+      "venice",
+      "main-rose",
+      "main-ocean-park",
+      "downtown-santa-monica",
+      "4th-santa-monica",
+      "santa-monica-lincoln",
+      "santa-monica-20th",
+      "santa-monica-bundy",
+      "santa-monica-sawtelle",
+      "santa-monica-westwood",
+      "westwood-wilshire",
+      "westwood-weyburn",
+      "ucla-medical-center",
+      "ucla-hilgard"
+    ],
+    "2": [
+      "downtown-santa-monica",
+      "4th-santa-monica",
+      "4th-wilshire",
+      "wilshire-20th",
+      "wilshire-bundy",
+      "va-medical-center",
+      "veteran-kinross",
+      "westwood-weyburn",
+      "ucla-medical-center",
+      "ucla-hilgard"
+    ],
+    "3": [
+      "4th-santa-monica",
+      "downtown-santa-monica",
+      "pico-lincoln",
+      "ocean-park-lincoln",
+      "lincoln-venice",
+      "lincoln-washington",
+      "lincoln-mindanao",
+      "lincoln-jefferson",
+      "lincoln-manchester",
+      "westchester",
+      "lax-metro-transit-center"
+    ],
+    "7": [
+      "downtown-santa-monica",
+      "pico-lincoln",
+      "santa-monica-college",
+      "pico-bundy",
+      "sepulveda-station",
+      "westwood-pico",
+      "century-city",
+      "pico-robertson",
+      "pico-la-cienega",
+      "pico-fairfax",
+      "pico-la-brea",
+      "wilshire-crenshaw",
+      "wilshire-western-station"
+    ],
+    "8": [
+      "downtown-santa-monica",
+      "main-ocean-park",
+      "ocean-park-lincoln",
+      "ocean-park-17th",
+      "ocean-park-bundy",
+      "national-sawtelle",
+      "national-westwood",
+      "westwood-station",
+      "westwood-pico",
+      "santa-monica-westwood",
+      "westwood-wilshire",
+      "westwood-weyburn",
+      "ucla-medical-center",
+      "ucla-gateway-plaza"
+    ],
+    "14": [
+      "brentwood",
+      "wilshire-bundy",
+      "santa-monica-bundy",
+      "expo-bundy",
+      "pico-bundy",
+      "ocean-park-bundy",
+      "bundy-airport",
+      "centinela-venice",
+      "centinela-washington",
+      "centinela-jefferson",
+      "culver-city-transit-center"
+    ],
+    "17": [
+      "culver-city-station",
+      "palms-station",
+      "overland-palms",
+      "sawtelle-palms",
+      "national-sawtelle",
+      "sepulveda-station",
+      "santa-monica-sawtelle",
+      "va-medical-center",
+      "veteran-kinross",
+      "ucla-medical-center",
+      "ucla-macgowan-hall"
+    ],
+    "R12": [
+      "overland-venice",
+      "overland-palms",
+      "national-westwood",
+      "westwood-station",
+      "westwood-pico",
+      "santa-monica-westwood",
+      "westwood-wilshire",
+      "westwood-weyburn",
+      "ucla-medical-center",
+      "ucla-gateway-plaza"
+    ]
+  },
+  "stationAliases": {
+    "code:1000": "downtown-santa-monica",
+    "code:1155": "downtown-santa-monica",
+    "code:1090": "downtown-santa-monica",
+    "code:1080": "downtown-santa-monica",
+    "code:1010": "downtown-santa-monica",
+    "code:1020": "4th-santa-monica",
+    "code:1070": "4th-santa-monica",
+    "code:1146": "4th-santa-monica",
+    "code:1376": "4th-santa-monica",
+    "code:1040": "4th-wilshire",
+    "code:1050": "4th-wilshire",
+    "code:1402": "wilshire-20th",
+    "code:1057": "wilshire-20th",
+    "code:2005": "wilshire-bundy",
+    "code:2091": "wilshire-bundy",
+    "code:2092": "wilshire-bundy",
+    "code:2098": "wilshire-bundy",
+    "code:3044": "brentwood",
+    "code:2831": "centinela-jefferson",
+    "code:2842": "centinela-jefferson",
+    "code:2006": "va-medical-center",
+    "code:2007": "va-medical-center",
+    "code:2008": "va-medical-center",
+    "code:2083": "va-medical-center",
+    "code:2252": "va-medical-center",
+    "code:2262": "va-medical-center",
+    "code:3053": "veteran-kinross",
+    "code:3056": "veteran-kinross",
+    "code:3060": "veteran-kinross",
+    "code:3067": "veteran-kinross",
+    "code:1395": "santa-monica-lincoln",
+    "code:1379": "santa-monica-lincoln",
+    "code:1387": "santa-monica-20th",
+    "code:1371": "santa-monica-20th",
+    "code:2054": "santa-monica-bundy",
+    "code:2423": "santa-monica-bundy",
+    "code:2459": "santa-monica-bundy",
+    "code:3077": "santa-monica-bundy",
+    "code:2002": "santa-monica-sawtelle",
+    "code:2004": "santa-monica-sawtelle",
+    "code:2128": "santa-monica-sawtelle",
+    "code:2143": "santa-monica-sawtelle",
+    "code:2144": "santa-monica-sawtelle",
+    "code:2125": "santa-monica-westwood",
+    "code:2126": "santa-monica-westwood",
+    "code:2147": "santa-monica-westwood",
+    "code:2120": "westwood-wilshire",
+    "code:2156": "westwood-wilshire",
+    "code:2119": "westwood-weyburn",
+    "code:2160": "westwood-weyburn",
+    "code:2581": "ucla-medical-center",
+    "code:2582": "ucla-medical-center",
+    "code:2605": "ucla-gateway-plaza",
+    "code:2801": "ucla-hilgard",
+    "code:3095": "ucla-macgowan-hall",
+    "code:1233": "main-ocean-park",
+    "code:1285": "main-ocean-park",
+    "code:1222": "main-ocean-park",
+    "code:1302": "main-ocean-park",
+    "code:2663": "main-rose",
+    "code:2671": "main-rose",
+    "code:2656": "venice",
+    "code:3051": "venice",
+    "code:1353": "pico-lincoln",
+    "code:1337": "pico-lincoln",
+    "code:1212": "pico-lincoln",
+    "code:1201": "ocean-park-lincoln",
+    "code:1209": "ocean-park-lincoln",
+    "code:1284": "ocean-park-lincoln",
+    "code:1301": "ocean-park-lincoln",
+    "code:2692": "lincoln-venice",
+    "code:2697": "lincoln-venice",
+    "code:2648": "lincoln-washington",
+    "code:2014": "lincoln-washington",
+    "code:2207": "lincoln-mindanao",
+    "code:2716": "lincoln-mindanao",
+    "code:2205": "lincoln-jefferson",
+    "code:2776": "lincoln-jefferson",
+    "code:2015": "lincoln-manchester",
+    "code:2608": "lincoln-manchester",
+    "code:2196": "westchester",
+    "code:2774": "westchester",
+    "code:3167": "lax-metro-transit-center",
+    "code:1325": "santa-monica-college",
+    "code:1343": "santa-monica-college",
+    "code:1140": "ocean-park-17th",
+    "code:1130": "ocean-park-17th",
+    "code:2028": "pico-bundy",
+    "code:2031": "pico-bundy",
+    "code:2084": "pico-bundy",
+    "code:2085": "pico-bundy",
+    "code:3071": "expo-bundy",
+    "code:3080": "expo-bundy",
+    "code:2113": "ocean-park-bundy",
+    "code:2114": "ocean-park-bundy",
+    "code:2399": "ocean-park-bundy",
+    "code:2814": "ocean-park-bundy",
+    "code:2179": "bundy-airport",
+    "code:2182": "bundy-airport",
+    "code:2046": "centinela-venice",
+    "code:2080": "centinela-venice",
+    "code:2653": "centinela-washington",
+    "code:2836": "centinela-washington",
+    "code:3154": "culver-city-transit-center",
+    "code:3156": "culver-city-transit-center",
+    "code:2243": "sepulveda-station",
+    "code:2325": "sepulveda-station",
+    "code:3116": "sepulveda-station",
+    "code:3181": "sepulveda-station",
+    "code:3182": "sepulveda-station",
+    "code:2391": "national-sawtelle",
+    "code:2406": "national-sawtelle",
+    "code:2965": "national-sawtelle",
+    "code:2975": "national-sawtelle",
+    "code:2963": "sawtelle-palms",
+    "code:2977": "sawtelle-palms",
+    "code:2030": "westwood-pico",
+    "code:2087": "westwood-pico",
+    "code:2089": "westwood-pico",
+    "code:2785": "westwood-pico",
+    "code:2384": "westwood-station",
+    "code:2411": "westwood-station",
+    "code:2387": "national-westwood",
+    "code:2408": "national-westwood",
+    "code:2072": "overland-palms",
+    "code:2095": "overland-palms",
+    "code:2570": "overland-palms",
+    "code:2985": "overland-palms",
+    "code:2981": "overland-venice",
+    "code:2987": "overland-venice",
+    "code:2503": "palms-station",
+    "code:2823": "palms-station",
+    "code:2796": "culver-city-station",
+    "code:2176": "century-city",
+    "code:2178": "century-city",
+    "code:2021": "pico-robertson",
+    "code:2023": "pico-robertson",
+    "code:2308": "pico-la-cienega",
+    "code:2342": "pico-la-cienega",
+    "code:2312": "pico-fairfax",
+    "code:2338": "pico-fairfax",
+    "code:2320": "pico-la-brea",
+    "code:2331": "pico-la-brea",
+    "code:2790": "wilshire-crenshaw",
+    "code:2791": "wilshire-crenshaw",
+    "code:2782": "wilshire-western-station",
+    "code:2783": "wilshire-western-station"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 737,
+      "y": 997,
+      "color": "#F8971D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 337,
+      "y": 1077,
+      "color": "#552988",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 983,
+      "y": 1717,
+      "color": "#D31245",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 1600,
+      "y": 752,
+      "color": "#9397CB",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 1203,
+      "y": 1423,
+      "color": "#005984",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 1477,
+      "y": 1583,
+      "color": "#54301A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 1163,
+      "y": 857,
+      "color": "#FEC221",
+      "textColor": "#000000"
+    },
+    {
+      "line": "R12",
+      "num": "R12",
+      "x": 1783,
+      "y": 1141,
+      "color": "#C298C6",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 2380,
+      "minY": 40,
+      "maxY": 2250
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.492521,
+    "refLonEast": -118.308954,
+    "refXWest": 500,
+    "refXEast": 2100,
+    "refLatNorth": 34.0695,
+    "refLatSouth": 33.951481,
+    "refYNorth": 90,
+    "refYSouth": 2200
+  },
+  "stationIndex": [
+    {
+      "id": "4th-santa-monica",
+      "schematicId": "4th-santa-monica",
+      "name": "4th & Santa Monica",
+      "lat": 34.016387,
+      "lon": -118.495074,
+      "lines": ["1", "2", "3"],
+      "platformIds": ["1020", "1070", "1146", "1376"],
+      "departureRouteIds": ["1", "18", "2", "3", "43", "7", "8", "9", "R10"]
+    },
+    {
+      "id": "4th-wilshire",
+      "schematicId": "4th-wilshire",
+      "name": "4th & Wilshire",
+      "lat": 34.019084,
+      "lon": -118.498266,
+      "lines": ["2"],
+      "platformIds": ["1040", "1050"],
+      "departureRouteIds": ["2", "3", "43", "9"]
+    },
+    {
+      "id": "3044",
+      "schematicId": "brentwood",
+      "name": "Brentwood",
+      "lat": 34.056218,
+      "lon": -118.463897,
+      "lines": ["14"],
+      "platformIds": ["3044"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "bundy-airport",
+      "schematicId": "bundy-airport",
+      "name": "Bundy & Airport",
+      "lat": 34.016786,
+      "lon": -118.443589,
+      "lines": ["14"],
+      "platformIds": ["2179", "2182"],
+      "departureRouteIds": ["14", "44"]
+    },
+    {
+      "id": "expo-bundy",
+      "schematicId": "expo-bundy",
+      "name": "Bundy Station",
+      "lat": 34.031896,
+      "lon": -118.453207,
+      "lines": ["14"],
+      "platformIds": ["3071", "3080"],
+      "departureRouteIds": ["14", "15", "R10"]
+    },
+    {
+      "id": "centinela-jefferson",
+      "schematicId": "centinela-jefferson",
+      "name": "Centinela & Jefferson",
+      "lat": 33.981515,
+      "lon": -118.409309,
+      "lines": ["14"],
+      "platformIds": ["2831", "2842"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "centinela-venice",
+      "schematicId": "centinela-venice",
+      "name": "Centinela & Venice",
+      "lat": 34.003556,
+      "lon": -118.433389,
+      "lines": ["14"],
+      "platformIds": ["2046", "2080"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "centinela-washington",
+      "schematicId": "centinela-washington",
+      "name": "Centinela & Washington",
+      "lat": 33.997217,
+      "lon": -118.42859,
+      "lines": ["14"],
+      "platformIds": ["2653", "2836"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "century-city",
+      "schematicId": "century-city",
+      "name": "Century City",
+      "lat": 34.051257,
+      "lon": -118.408482,
+      "lines": ["7"],
+      "platformIds": ["2176", "2178"],
+      "departureRouteIds": ["5", "7"]
+    },
+    {
+      "id": "2796",
+      "schematicId": "culver-city-station",
+      "name": "Culver City Station",
+      "lat": 34.026909,
+      "lon": -118.390065,
+      "lines": ["17"],
+      "platformIds": ["2796"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "culver-city-transit-center",
+      "schematicId": "culver-city-transit-center",
+      "name": "Culver City Transit Center",
+      "lat": 33.987875,
+      "lon": -118.394829,
+      "lines": ["14"],
+      "platformIds": ["3154", "3156"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "downtown-santa-monica",
+      "schematicId": "downtown-santa-monica",
+      "name": "Downtown Santa Monica",
+      "lat": 34.014235,
+      "lon": -118.492457,
+      "lines": ["1", "2", "3", "7", "8"],
+      "platformIds": ["1000", "1010", "1080", "1090", "1155"],
+      "departureRouteIds": ["1", "18", "2", "3", "43", "7", "8", "9"]
+    },
+    {
+      "id": "3167",
+      "schematicId": "lax-metro-transit-center",
+      "name": "LAX/Metro Transit Center",
+      "lat": 33.951481,
+      "lon": -118.378159,
+      "lines": ["3"],
+      "platformIds": ["3167"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "lincoln-jefferson",
+      "schematicId": "lincoln-jefferson",
+      "name": "Lincoln & Jefferson",
+      "lat": 33.972383,
+      "lon": -118.430423,
+      "lines": ["3"],
+      "platformIds": ["2205", "2776"],
+      "departureRouteIds": ["16", "3"]
+    },
+    {
+      "id": "lincoln-manchester",
+      "schematicId": "lincoln-manchester",
+      "name": "Lincoln & Manchester",
+      "lat": 33.959672,
+      "lon": -118.41852,
+      "lines": ["3"],
+      "platformIds": ["2015", "2608"],
+      "departureRouteIds": ["16", "3"]
+    },
+    {
+      "id": "lincoln-mindanao",
+      "schematicId": "lincoln-mindanao",
+      "name": "Lincoln & Mindanao",
+      "lat": 33.980731,
+      "lon": -118.439127,
+      "lines": ["3"],
+      "platformIds": ["2207", "2716"],
+      "departureRouteIds": ["16", "3"]
+    },
+    {
+      "id": "lincoln-venice",
+      "schematicId": "lincoln-venice",
+      "name": "Lincoln & Venice",
+      "lat": 33.994011,
+      "lon": -118.452531,
+      "lines": ["3"],
+      "platformIds": ["2692", "2697"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "lincoln-washington",
+      "schematicId": "lincoln-washington",
+      "name": "Lincoln & Washington",
+      "lat": 33.990232,
+      "lon": -118.447671,
+      "lines": ["3"],
+      "platformIds": ["2014", "2648"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "main-ocean-park",
+      "schematicId": "main-ocean-park",
+      "name": "Main & Ocean Park",
+      "lat": 34.002411,
+      "lon": -118.483979,
+      "lines": ["1", "8"],
+      "platformIds": ["1222", "1233", "1285", "1302"],
+      "departureRouteIds": ["1", "8"]
+    },
+    {
+      "id": "main-rose",
+      "schematicId": "main-rose",
+      "name": "Main & Rose",
+      "lat": 33.996005,
+      "lon": -118.477672,
+      "lines": ["1"],
+      "platformIds": ["2663", "2671"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "national-sawtelle",
+      "schematicId": "national-sawtelle",
+      "name": "National & Sawtelle",
+      "lat": 34.025945,
+      "lon": -118.432152,
+      "lines": ["17", "8"],
+      "platformIds": ["2391", "2406", "2965", "2975"],
+      "departureRouteIds": ["17", "8"]
+    },
+    {
+      "id": "national-westwood",
+      "schematicId": "national-westwood",
+      "name": "National & Westwood",
+      "lat": 34.030906,
+      "lon": -118.421228,
+      "lines": ["8", "R12"],
+      "platformIds": ["2387", "2408"],
+      "departureRouteIds": ["8", "R12"]
+    },
+    {
+      "id": "ocean-park-17th",
+      "schematicId": "ocean-park-17th",
+      "name": "Ocean Park & 17th",
+      "lat": 34.012262,
+      "lon": -118.467086,
+      "lines": ["8"],
+      "platformIds": ["1130", "1140"],
+      "departureRouteIds": ["44", "8"]
+    },
+    {
+      "id": "ocean-park-bundy",
+      "schematicId": "ocean-park-bundy",
+      "name": "Ocean Park & Bundy",
+      "lat": 34.024317,
+      "lon": -118.446145,
+      "lines": ["14", "8"],
+      "platformIds": ["2113", "2114", "2399", "2814"],
+      "departureRouteIds": ["14", "44", "8"]
+    },
+    {
+      "id": "ocean-park-lincoln",
+      "schematicId": "ocean-park-lincoln",
+      "name": "Ocean Park & Lincoln",
+      "lat": 34.006933,
+      "lon": -118.476192,
+      "lines": ["3", "8"],
+      "platformIds": ["1201", "1209", "1284", "1301"],
+      "departureRouteIds": ["3", "8"]
+    },
+    {
+      "id": "overland-palms",
+      "schematicId": "overland-palms",
+      "name": "Overland & Palms",
+      "lat": 34.024903,
+      "lon": -118.411248,
+      "lines": ["17", "R12"],
+      "platformIds": ["2072", "2095", "2570", "2985"],
+      "departureRouteIds": ["17", "R12"]
+    },
+    {
+      "id": "overland-venice",
+      "schematicId": "overland-venice",
+      "name": "Overland & Venice",
+      "lat": 34.019171,
+      "lon": -118.40728,
+      "lines": ["R12"],
+      "platformIds": ["2981", "2987"],
+      "departureRouteIds": ["R12"]
+    },
+    {
+      "id": "palms-station",
+      "schematicId": "palms-station",
+      "name": "Palms Station",
+      "lat": 34.029017,
+      "lon": -118.403606,
+      "lines": ["17"],
+      "platformIds": ["2503", "2823"],
+      "departureRouteIds": ["17", "5"]
+    },
+    {
+      "id": "pico-bundy",
+      "schematicId": "pico-bundy",
+      "name": "Pico & Bundy",
+      "lat": 34.029296,
+      "lon": -118.450235,
+      "lines": ["14", "7"],
+      "platformIds": ["2028", "2031", "2084", "2085"],
+      "departureRouteIds": ["14", "15", "7", "R10"]
+    },
+    {
+      "id": "pico-fairfax",
+      "schematicId": "pico-fairfax",
+      "name": "Pico & Fairfax",
+      "lat": 34.051397,
+      "lon": -118.366326,
+      "lines": ["7"],
+      "platformIds": ["2312", "2338"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "pico-la-brea",
+      "schematicId": "pico-la-brea",
+      "name": "Pico & La Brea",
+      "lat": 34.047865,
+      "lon": -118.344357,
+      "lines": ["7"],
+      "platformIds": ["2320", "2331"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "pico-la-cienega",
+      "schematicId": "pico-la-cienega",
+      "name": "Pico & La Cienega",
+      "lat": 34.053234,
+      "lon": -118.375844,
+      "lines": ["7"],
+      "platformIds": ["2308", "2342"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "pico-lincoln",
+      "schematicId": "pico-lincoln",
+      "name": "Pico & Lincoln",
+      "lat": 34.011872,
+      "lon": -118.482497,
+      "lines": ["3", "7"],
+      "platformIds": ["1212", "1337", "1353"],
+      "departureRouteIds": ["3", "7"]
+    },
+    {
+      "id": "pico-robertson",
+      "schematicId": "pico-robertson",
+      "name": "Pico & Robertson",
+      "lat": 34.054678,
+      "lon": -118.383408,
+      "lines": ["7"],
+      "platformIds": ["2021", "2023"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "santa-monica-20th",
+      "schematicId": "santa-monica-20th",
+      "name": "Santa Monica & 20th",
+      "lat": 34.028707,
+      "lon": -118.479886,
+      "lines": ["1"],
+      "platformIds": ["1371", "1387"],
+      "departureRouteIds": ["1", "R10"]
+    },
+    {
+      "id": "santa-monica-bundy",
+      "schematicId": "santa-monica-bundy",
+      "name": "Santa Monica & Bundy",
+      "lat": 34.040615,
+      "lon": -118.463231,
+      "lines": ["1", "14"],
+      "platformIds": ["2054", "2423", "2459", "3077"],
+      "departureRouteIds": ["1", "14"]
+    },
+    {
+      "id": "santa-monica-lincoln",
+      "schematicId": "santa-monica-lincoln",
+      "name": "Santa Monica & Lincoln",
+      "lat": 34.019472,
+      "lon": -118.491416,
+      "lines": ["1"],
+      "platformIds": ["1379", "1395"],
+      "departureRouteIds": ["1", "R10"]
+    },
+    {
+      "id": "santa-monica-sawtelle",
+      "schematicId": "santa-monica-sawtelle",
+      "name": "Santa Monica & Sawtelle",
+      "lat": 34.046523,
+      "lon": -118.44849,
+      "lines": ["1", "17"],
+      "platformIds": ["2002", "2004", "2128", "2143", "2144"],
+      "departureRouteIds": ["1", "17"]
+    },
+    {
+      "id": "santa-monica-westwood",
+      "schematicId": "santa-monica-westwood",
+      "name": "Santa Monica & Westwood",
+      "lat": 34.050321,
+      "lon": -118.437552,
+      "lines": ["1", "8", "R12"],
+      "platformIds": ["2125", "2126", "2147"],
+      "departureRouteIds": ["1", "8", "R12"]
+    },
+    {
+      "id": "santa-monica-college",
+      "schematicId": "santa-monica-college",
+      "name": "Santa Monica College",
+      "lat": 34.018502,
+      "lon": -118.47119,
+      "lines": ["7"],
+      "platformIds": ["1325", "1343"],
+      "departureRouteIds": ["43", "44", "5", "7"]
+    },
+    {
+      "id": "sawtelle-palms",
+      "schematicId": "sawtelle-palms",
+      "name": "Sawtelle & Palms",
+      "lat": 34.018607,
+      "lon": -118.425299,
+      "lines": ["17"],
+      "platformIds": ["2963", "2977"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "sepulveda-station",
+      "schematicId": "sepulveda-station",
+      "name": "Sepulveda Station",
+      "lat": 34.037055,
+      "lon": -118.435084,
+      "lines": ["17", "7"],
+      "platformIds": ["2243", "2325", "3116", "3181", "3182"],
+      "departureRouteIds": ["17", "7"]
+    },
+    {
+      "id": "2801",
+      "schematicId": "ucla-hilgard",
+      "name": "UCLA Charles E. Young",
+      "lat": 34.068616,
+      "lon": -118.440238,
+      "lines": ["1", "2"],
+      "platformIds": ["2801"],
+      "departureRouteIds": ["1", "17", "18", "2"]
+    },
+    {
+      "id": "2605",
+      "schematicId": "ucla-gateway-plaza",
+      "name": "UCLA Gateway Plaza",
+      "lat": 34.069451,
+      "lon": -118.444813,
+      "lines": ["8", "R12"],
+      "platformIds": ["2605"],
+      "departureRouteIds": ["8", "R12"]
+    },
+    {
+      "id": "3095",
+      "schematicId": "ucla-macgowan-hall",
+      "name": "UCLA Macgowan Hall",
+      "lat": 34.075669,
+      "lon": -118.439344,
+      "lines": ["17"],
+      "platformIds": ["3095"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "ucla-medical-center",
+      "schematicId": "ucla-medical-center",
+      "name": "UCLA Medical Center",
+      "lat": 34.065102,
+      "lon": -118.44523,
+      "lines": ["1", "17", "2", "8", "R12"],
+      "platformIds": ["2581", "2582"],
+      "departureRouteIds": ["1", "17", "18", "2", "8", "R12"]
+    },
+    {
+      "id": "va-medical-center",
+      "schematicId": "va-medical-center",
+      "name": "VA Medical Center",
+      "lat": 34.054405,
+      "lon": -118.455163,
+      "lines": ["17", "2"],
+      "platformIds": ["2006", "2007", "2008", "2083", "2252", "2262"],
+      "departureRouteIds": ["17", "18", "2"]
+    },
+    {
+      "id": "venice",
+      "schematicId": "venice",
+      "name": "Venice",
+      "lat": 33.987399,
+      "lon": -118.470739,
+      "lines": ["1"],
+      "platformIds": ["2656", "3051"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "veteran-kinross",
+      "schematicId": "veteran-kinross",
+      "name": "Veteran & Kinross",
+      "lat": 34.058728,
+      "lon": -118.448325,
+      "lines": ["17", "2"],
+      "platformIds": ["3053", "3056", "3060", "3067"],
+      "departureRouteIds": ["17", "18", "2"]
+    },
+    {
+      "id": "westchester",
+      "schematicId": "westchester",
+      "name": "Westchester",
+      "lat": 33.95997,
+      "lon": -118.396404,
+      "lines": ["3"],
+      "platformIds": ["2196", "2774"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "westwood-pico",
+      "schematicId": "westwood-pico",
+      "name": "Westwood & Pico",
+      "lat": 34.040176,
+      "lon": -118.428423,
+      "lines": ["7", "8", "R12"],
+      "platformIds": ["2030", "2087", "2089", "2785"],
+      "departureRouteIds": ["7", "8", "R12"]
+    },
+    {
+      "id": "westwood-weyburn",
+      "schematicId": "westwood-weyburn",
+      "name": "Westwood & Weyburn",
+      "lat": 34.06265,
+      "lon": -118.445498,
+      "lines": ["1", "2", "8", "R12"],
+      "platformIds": ["2119", "2160"],
+      "departureRouteIds": ["1", "17", "18", "2", "8", "R12"]
+    },
+    {
+      "id": "westwood-wilshire",
+      "schematicId": "westwood-wilshire",
+      "name": "Westwood & Wilshire",
+      "lat": 34.059653,
+      "lon": -118.444838,
+      "lines": ["1", "8", "R12"],
+      "platformIds": ["2120", "2156"],
+      "departureRouteIds": ["1", "8", "R12"]
+    },
+    {
+      "id": "westwood-station",
+      "schematicId": "westwood-station",
+      "name": "Westwood Station",
+      "lat": 34.035984,
+      "lon": -118.425252,
+      "lines": ["8", "R12"],
+      "platformIds": ["2384", "2411"],
+      "departureRouteIds": ["8", "R12"]
+    },
+    {
+      "id": "wilshire-20th",
+      "schematicId": "wilshire-20th",
+      "name": "Wilshire & 20th",
+      "lat": 34.031314,
+      "lon": -118.483231,
+      "lines": ["2"],
+      "platformIds": ["1057", "1402"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "wilshire-bundy",
+      "schematicId": "wilshire-bundy",
+      "name": "Wilshire & Bundy",
+      "lat": 34.043991,
+      "lon": -118.467504,
+      "lines": ["14", "2"],
+      "platformIds": ["2005", "2091", "2092", "2098"],
+      "departureRouteIds": ["14", "16", "2"]
+    },
+    {
+      "id": "wilshire-crenshaw",
+      "schematicId": "wilshire-crenshaw",
+      "name": "Wilshire & Crenshaw",
+      "lat": 34.061688,
+      "lon": -118.318891,
+      "lines": ["7"],
+      "platformIds": ["2790", "2791"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "wilshire-western-station",
+      "schematicId": "wilshire-western-station",
+      "name": "Wilshire/Western Station",
+      "lat": 34.062182,
+      "lon": -118.309014,
+      "lines": ["7"],
+      "platformIds": ["2782", "2783"],
+      "departureRouteIds": ["7"]
+    }
+  ]
+}
