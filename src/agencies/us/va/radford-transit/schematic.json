@@ -1,0 +1,672 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 720,
+  "lines": [
+    {
+      "id": "1245",
+      "name": "Route 10",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 1080,
+          "y": 80
+        },
+        {
+          "x": 920,
+          "y": 240
+        },
+        {
+          "x": 840,
+          "y": 240
+        },
+        {
+          "x": 840,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "7297",
+      "name": "Route 15",
+      "color": "#D7D733",
+      "points": [
+        {
+          "x": 1080,
+          "y": 80
+        },
+        {
+          "x": 920,
+          "y": 240
+        },
+        {
+          "x": 840,
+          "y": 240
+        },
+        {
+          "x": 840,
+          "y": 480
+        },
+        {
+          "x": 840,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "7299",
+      "name": "Route 20",
+      "color": "#FDAE6B",
+      "points": [
+        {
+          "x": 200,
+          "y": 80
+        },
+        {
+          "x": 360,
+          "y": 240
+        },
+        {
+          "x": 840,
+          "y": 240
+        },
+        {
+          "x": 840,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 720,
+          "y": 360
+        },
+        {
+          "x": 840,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "7300",
+      "name": "Route 25",
+      "color": "#E6550D",
+      "points": [
+        {
+          "x": 1080,
+          "y": 600
+        },
+        {
+          "x": 840,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 460
+        },
+        {
+          "x": 700,
+          "y": 240
+        },
+        {
+          "x": 840,
+          "y": 240
+        },
+        {
+          "x": 840,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "7309",
+      "name": "Route 60",
+      "color": "#17BECF",
+      "points": [
+        {
+          "x": 560,
+          "y": 520
+        },
+        {
+          "x": 560,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 240
+        },
+        {
+          "x": 840,
+          "y": 240
+        },
+        {
+          "x": 840,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "7301",
+      "name": "Route 30",
+      "color": "#637939",
+      "points": [
+        {
+          "x": 200,
+          "y": 640
+        },
+        {
+          "x": 200,
+          "y": 520
+        },
+        {
+          "x": 320,
+          "y": 400
+        },
+        {
+          "x": 440,
+          "y": 520
+        },
+        {
+          "x": 560,
+          "y": 400
+        },
+        {
+          "x": 560,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "7302",
+      "name": "Route 35",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 200,
+          "y": 640
+        },
+        {
+          "x": 200,
+          "y": 520
+        },
+        {
+          "x": 320,
+          "y": 400
+        },
+        {
+          "x": 320,
+          "y": 200
+        },
+        {
+          "x": 200,
+          "y": 80
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 200,
+      "y": 80,
+      "lines": ["7299", "7302"],
+      "label": {
+        "x": 226,
+        "y": 85,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "greenhill",
+      "name": "Greenhill Apartments",
+      "x": 1080,
+      "y": 80,
+      "lines": ["1245", "7297"],
+      "label": {
+        "x": 1080,
+        "y": 48,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-virginia",
+      "name": "Main & Virginia",
+      "x": 560,
+      "y": 240,
+      "lines": ["7299", "7301"],
+      "label": {
+        "x": 560,
+        "y": 208,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chbs",
+      "name": "CHBS",
+      "x": 700,
+      "y": 240,
+      "lines": ["7297", "7299", "7300", "7309"],
+      "label": {
+        "x": 700,
+        "y": 208,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "artis",
+      "name": "Artis",
+      "x": 840,
+      "y": 240,
+      "lines": ["1245", "7297", "7299", "7300", "7309"],
+      "label": {
+        "x": 858,
+        "y": 222,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walker-muse",
+      "name": "Walker & Muse Halls",
+      "x": 700,
+      "y": 360,
+      "lines": ["7297", "7299", "7300", "7309"],
+      "label": {
+        "x": 674,
+        "y": 365,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fairfax",
+      "name": "Fairfax Station",
+      "x": 840,
+      "y": 360,
+      "lines": ["1245", "7297", "7299", "7300"],
+      "label": {
+        "x": 866,
+        "y": 365,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "burlington-lot",
+      "name": "Burlington Lot",
+      "x": 840,
+      "y": 480,
+      "lines": ["7297", "7299", "7309"],
+      "label": {
+        "x": 866,
+        "y": 485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rec-center",
+      "name": "Rec Center",
+      "x": 560,
+      "y": 400,
+      "lines": ["7301"],
+      "label": {
+        "x": 534,
+        "y": 405,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "main-preston",
+      "name": "Main & Preston",
+      "x": 320,
+      "y": 400,
+      "lines": ["7301", "7302"],
+      "label": {
+        "x": 346,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "riverbend",
+      "name": "Riverbend Apartments",
+      "x": 200,
+      "y": 520,
+      "lines": ["7301", "7302"],
+      "label": {
+        "x": 226,
+        "y": 525,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jeffries",
+      "name": "Jeffries Dr",
+      "x": 200,
+      "y": 640,
+      "lines": ["7301", "7302"],
+      "label": {
+        "x": 226,
+        "y": 645,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "copper-beech",
+      "name": "Copper Beech",
+      "x": 560,
+      "y": 520,
+      "lines": ["7309"],
+      "label": {
+        "x": 560,
+        "y": 565,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tyler-auburn",
+      "name": "Tyler & Auburn",
+      "x": 840,
+      "y": 600,
+      "lines": ["7300"],
+      "label": {
+        "x": 840,
+        "y": 645,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tall-oaks",
+      "name": "Tall Oaks Crossing",
+      "x": 1080,
+      "y": 600,
+      "lines": ["7300"],
+      "label": {
+        "x": 1080,
+        "y": 645,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1245": ["greenhill", "artis", "fairfax"],
+    "7297": ["greenhill", "artis", "burlington-lot", "fairfax", "walker-muse", "chbs"],
+    "7299": [
+      "walmart",
+      "main-virginia",
+      "chbs",
+      "artis",
+      "fairfax",
+      "walker-muse",
+      "burlington-lot"
+    ],
+    "7300": ["tall-oaks", "tyler-auburn", "walker-muse", "chbs", "artis", "fairfax"],
+    "7309": ["copper-beech", "walker-muse", "chbs", "artis", "burlington-lot"],
+    "7301": ["jeffries", "riverbend", "main-preston", "rec-center", "main-virginia"],
+    "7302": ["jeffries", "riverbend", "main-preston", "walmart"]
+  },
+  "stationAliases": {
+    "id:9345": "walmart",
+    "id:9314": "greenhill",
+    "id:9350": "main-virginia",
+    "id:9359": "main-virginia",
+    "id:9325": "chbs",
+    "id:196230": "artis",
+    "id:9322": "walker-muse",
+    "id:9323": "walker-muse",
+    "id:9318": "fairfax",
+    "id:9338": "burlington-lot",
+    "id:9378": "rec-center",
+    "id:9371": "main-preston",
+    "id:9363": "riverbend",
+    "id:9362": "jeffries",
+    "id:9442": "copper-beech",
+    "id:9357": "tyler-auburn",
+    "id:25616": "tall-oaks"
+  },
+  "badges": [
+    {
+      "line": "1245",
+      "num": "10",
+      "x": 1040,
+      "y": 160,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7297",
+      "num": "15",
+      "x": 876,
+      "y": 420,
+      "color": "#D7D733",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7299",
+      "num": "20",
+      "x": 300,
+      "y": 130,
+      "color": "#FDAE6B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7300",
+      "num": "25",
+      "x": 960,
+      "y": 634,
+      "color": "#E6550D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7309",
+      "num": "60",
+      "x": 596,
+      "y": 510,
+      "color": "#17BECF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7301",
+      "num": "30",
+      "x": 404,
+      "y": 530,
+      "color": "#637939",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7302",
+      "num": "35",
+      "x": 286,
+      "y": 300,
+      "color": "#2CA02C",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1300,
+      "minY": 0,
+      "maxY": 720
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.57985,
+    "refLonEast": -80.53174,
+    "refXWest": 200,
+    "refXEast": 1080,
+    "refLatNorth": 37.15228,
+    "refLatSouth": 37.10631,
+    "refYNorth": 80,
+    "refYSouth": 640
+  },
+  "stationIndex": [
+    {
+      "id": "196230",
+      "schematicId": "artis",
+      "name": "Artis",
+      "lat": 37.138961,
+      "lon": -80.54812,
+      "lines": ["1245", "7297", "7299", "7300", "7309"],
+      "platformIds": ["196230"],
+      "departureRouteIds": ["1245", "7296", "7297", "7299", "7300", "7304", "7309", "7488"]
+    },
+    {
+      "id": "9338",
+      "schematicId": "burlington-lot",
+      "name": "Burlington Lot",
+      "lat": 37.13385,
+      "lon": -80.54108,
+      "lines": ["7297", "7299", "7309"],
+      "platformIds": ["9338"],
+      "departureRouteIds": ["7297", "7299", "7301", "7309", "7488"]
+    },
+    {
+      "id": "9325",
+      "schematicId": "chbs",
+      "name": "CHBS",
+      "lat": 37.140954907,
+      "lon": -80.551507264,
+      "lines": ["7297", "7299", "7300", "7309"],
+      "platformIds": ["9325"],
+      "departureRouteIds": ["1245", "7296", "7297", "7299", "7300", "7304", "7309", "7488"]
+    },
+    {
+      "id": "9442",
+      "schematicId": "copper-beech",
+      "name": "Copper Beech",
+      "lat": 37.129697,
+      "lon": -80.55625,
+      "lines": ["7309"],
+      "platformIds": ["9442"],
+      "departureRouteIds": ["7309"]
+    },
+    {
+      "id": "9318",
+      "schematicId": "fairfax",
+      "name": "Fairfax Station",
+      "lat": 37.136227296,
+      "lon": -80.54852681,
+      "lines": ["1245", "7297", "7299", "7300"],
+      "platformIds": ["9318"],
+      "departureRouteIds": ["1245", "7296", "7297", "7299", "7300", "7304", "7309", "7488"]
+    },
+    {
+      "id": "9314",
+      "schematicId": "greenhill",
+      "name": "Greenhill Apartments",
+      "lat": 37.14502,
+      "lon": -80.54988,
+      "lines": ["1245", "7297"],
+      "platformIds": ["9314"],
+      "departureRouteIds": ["1245", "7296", "7297"]
+    },
+    {
+      "id": "9362",
+      "schematicId": "jeffries",
+      "name": "Jeffries Dr",
+      "lat": 37.10631,
+      "lon": -80.57985,
+      "lines": ["7301", "7302"],
+      "platformIds": ["9362"],
+      "departureRouteIds": ["7301", "7302"]
+    },
+    {
+      "id": "9371",
+      "schematicId": "main-preston",
+      "name": "Main & Preston",
+      "lat": 37.129395,
+      "lon": -80.582293,
+      "lines": ["7301", "7302"],
+      "platformIds": ["9371"],
+      "departureRouteIds": ["7302"]
+    },
+    {
+      "id": "main-virginia",
+      "schematicId": "main-virginia",
+      "name": "Main & Virginia",
+      "lat": 37.14095,
+      "lon": -80.556973,
+      "lines": ["7299", "7301"],
+      "platformIds": ["9350", "9359"],
+      "departureRouteIds": ["7299", "7301"]
+    },
+    {
+      "id": "9378",
+      "schematicId": "rec-center",
+      "name": "Rec Center",
+      "lat": 37.132299,
+      "lon": -80.560736,
+      "lines": ["7301"],
+      "platformIds": ["9378"],
+      "departureRouteIds": ["7301"]
+    },
+    {
+      "id": "9363",
+      "schematicId": "riverbend",
+      "name": "Riverbend Apartments",
+      "lat": 37.108251,
+      "lon": -80.584782,
+      "lines": ["7301", "7302"],
+      "platformIds": ["9363"],
+      "departureRouteIds": ["7301", "7302"]
+    },
+    {
+      "id": "25616",
+      "schematicId": "tall-oaks",
+      "name": "Tall Oaks Crossing",
+      "lat": 37.120969,
+      "lon": -80.531737,
+      "lines": ["7300"],
+      "platformIds": ["25616"],
+      "departureRouteIds": ["7300"]
+    },
+    {
+      "id": "9357",
+      "schematicId": "tyler-auburn",
+      "name": "Tyler & Auburn",
+      "lat": 37.128235,
+      "lon": -80.541609,
+      "lines": ["7300"],
+      "platformIds": ["9357"],
+      "departureRouteIds": ["7300"]
+    },
+    {
+      "id": "walker-muse",
+      "schematicId": "walker-muse",
+      "name": "Walker & Muse Halls",
+      "lat": 37.137910553,
+      "lon": -80.552865627,
+      "lines": ["7297", "7299", "7300", "7309"],
+      "platformIds": ["9322", "9323"],
+      "departureRouteIds": ["1245", "7296", "7297", "7299", "7300", "7304", "7309", "7488"]
+    },
+    {
+      "id": "9345",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 37.152282,
+      "lon": -80.584038,
+      "lines": ["7299", "7302"],
+      "platformIds": ["9345"],
+      "departureRouteIds": ["7299", "7302"]
+    }
+  ]
+}
