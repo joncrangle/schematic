@@ -414,7 +414,7 @@
       "lastServiceDate": "20291231"
     },
     "dawson-creek": {
-      "feedHash": "005cdcc64bb877017db731b816c2d32a4a5cec35861d6fcae4753f1ad96d5f7c",
+      "feedHash": "acb2d8f3198b575ecea7f843ab88c6840ce2e4d3ca6c5f4f1b65308d991556bb",
       "lastServiceDate": "20271231"
     },
     "dekalb-public-transit": {
@@ -721,7 +721,7 @@
       "lastServiceDate": "20991231"
     },
     "kelowna": {
-      "feedHash": "d2eb3895e4a2565d3b9e1e55aba9d97f3788042844402514d352c545be2eb01c",
+      "feedHash": "b47f88732adb3af10ea5d8ebf092b6aba070f367fc8e4b7b0d4e6da9db59bf9f",
       "lastServiceDate": "20270424"
     },
     "kenosha-area-transit": {
@@ -1045,7 +1045,12 @@
     },
     "nyc-ferry": {
       "feedHash": "025024f92a3f64fa016a9ba83d8218267a4797bc74b0a4f62de61ef969f35be7",
-      "lastServiceDate": "20271231"
+      "lastServiceDate": "20271231",
+      "pending": {
+        "feedHash": "4b26a15903584feb30ba8a131e189d9957983c28e049a8531084718ce7f53c1c",
+        "effective": "20261226",
+        "estimatedWrites": 78
+      }
     },
     "oc-transpo": {
       "feedHash": "1c3a36b0ff98b63bdc71b508e0d6bfc931939fc4ef59aa8bf694927713984c14",
@@ -1504,8 +1509,8 @@
       "lastServiceDate": "20270321"
     },
     "sto": {
-      "feedHash": "e71bf381ea44500220599606963e4d0efe273e9924ce1c6ef4a500526478f386",
-      "lastServiceDate": "20270218"
+      "feedHash": "c2b50ad22e87a65ac79c38099bf95f9e4733540d1acd659ccb10d5242087d309",
+      "lastServiceDate": "20270219"
     },
     "stratford": {
       "feedHash": "4f0e525d31a4be6366411a01c92843865b6373d662afed939cd4b5e8c6f932c4",
@@ -1676,7 +1681,7 @@
       "lastServiceDate": "20991231"
     },
     "victoria": {
-      "feedHash": "30f71c30dd3023b2901e53db3e54d27124fcf8290e59c02f5086740feef00c0f",
+      "feedHash": "680dec071dda0cfdb24d985645692621de88db101327ed333265b8ce9c6817a0",
       "lastServiceDate": "20270411"
     },
     "votran": {
