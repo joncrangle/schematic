@@ -398,17 +398,39 @@ const withoutDenials = (line: string) =>
 const ROUTE_TITLE =
   /^(?:(?:bus|train|rail|ferry|streetcar) )?(?:routes?|lines?) (?!.*\b(?:detour\w*|re-?rout\w*|stops?)\b)[^.:]{1,40}$/u;
 
+/** A French text that stops the whole métro and says nothing else. */
+const FRENCH_METRO_STOP =
+  /^\s*(?:il n['’]y (?:a|aura) )?aucun service de m[ée]tro( aujourd['’]hui)?\s*[.!]*\s*$/iu;
+
+/** A title that says nothing about what has stopped. */
+const BARE_HEADING = /^\s*(?:(?:transit|service) alert|alerte|avis|m[ée]tro)\s*[:.!]*\s*$/iu;
+
+/**
+ * The patterns know only English, so a métro stop would otherwise read as every mode's. Any other
+ * words may stop the buses too, so they keep the wider reading.
+ */
+function withMetroStopInEnglish(alert: GenericAlert): GenericAlert {
+  const inEnglish = (text: string) => {
+    const stop = FRENCH_METRO_STOP.exec(text.normalize("NFC"));
+    return stop && `No subway service${stop[1] ? " today" : ""}`;
+  };
+  const title = BARE_HEADING.test(alert.title) ? alert.title : inEnglish(alert.title);
+  const description = alert.description ? inEnglish(alert.description) : alert.description;
+  return title === null || description === null ? alert : { ...alert, title, description };
+}
+
 /**
  * The modes a notice plainly says have stopped today, read as `statesWholeServiceStop` does.
  * A statement about every service stops each mode the agency runs.
  */
 export function stoppedModes(
-  alert: GenericAlert,
+  published: GenericAlert,
   timeZone: string,
   agency: Agency = {},
   now?: number,
   within?: StatedWithin,
 ): readonly RunMode[] {
+  const alert = withMetroStopInEnglish(published);
   const notice = readNotice(alert, agency, within);
   if (!notice) return [];
   const ran = runModes(agency.modes);
