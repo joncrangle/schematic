@@ -6556,6 +6556,73 @@
         "feedStopIds": [
           "ARN"
         ]
+      },
+      {
+        "agencyId": "placer-county-transit",
+        "stationName": "Auburn Station",
+        "stationId": "auburn-station"
+      }
+    ],
+    "badgeOffsets": {
+      "gold-country-stage": {
+        "dx": 0,
+        "dy": 28
+      },
+      "placer-county-transit": {
+        "dx": -113.4,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "gold-country-stage-placer-county-transit-dewittcenter",
+    "endpoints": [
+      {
+        "agencyId": "gold-country-stage",
+        "stationName": "Professional Dr & Fortune Ct",
+        "feedStopIds": [
+          "2558810",
+          "2752368"
+        ]
+      },
+      {
+        "agencyId": "placer-county-transit",
+        "stationName": "DeWitt Center",
+        "stationId": "dewitt-center"
+      }
+    ]
+  },
+  {
+    "id": "gold-country-stage-placer-county-transit-hwy49atwood",
+    "endpoints": [
+      {
+        "agencyId": "gold-country-stage",
+        "stationName": "Drive-in Way @ Sierra Central",
+        "feedStopIds": [
+          "2558864"
+        ]
+      },
+      {
+        "agencyId": "placer-county-transit",
+        "stationName": "Hwy 49 & Atwood",
+        "stationId": "bel-air-hwy-49"
+      }
+    ]
+  },
+  {
+    "id": "gold-country-stage-placer-county-transit-nevadasttheater",
+    "endpoints": [
+      {
+        "agencyId": "gold-country-stage",
+        "stationName": "Nevada St at Enterprise Dr at US Post Office",
+        "feedStopIds": [
+          "2558846"
+        ]
+      },
+      {
+        "agencyId": "placer-county-transit",
+        "stationName": "Nevada St Theater",
+        "stationId": "nevada-street"
       }
     ]
   },
@@ -12034,6 +12101,133 @@
         ]
       }
     ]
+  },
+  {
+    "id": "placer-county-transit-roseville-transit-louislaneorlando",
+    "endpoints": [
+      {
+        "agencyId": "placer-county-transit",
+        "stationName": "Louis Lane & Orlando",
+        "stationId": "louis-orlando"
+      },
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "Louis & Orlando Transit Center",
+        "stationId": "louis-orlando"
+      }
+    ],
+    "badgeOffsets": {
+      "roseville-transit": {
+        "dx": -51.65,
+        "dy": 28
+      },
+      "placer-county-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "placer-county-transit-roseville-transit-rosevillegalleria",
+    "endpoints": [
+      {
+        "agencyId": "placer-county-transit",
+        "stationName": "Roseville Galleria",
+        "stationId": "roseville-galleria"
+      },
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "Galleria Transfer Point",
+        "stationId": "galleria"
+      }
+    ],
+    "badgeOffsets": {
+      "placer-county-transit": {
+        "dx": -74.75,
+        "dy": -28
+      },
+      "roseville-transit": {
+        "dx": 55.65,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "placer-county-transit-roseville-transit-sierracollege-19a25f7a4821",
+    "endpoints": [
+      {
+        "agencyId": "placer-county-transit",
+        "stationName": "Sierra College",
+        "stationId": "sierra-college"
+      },
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "Rocklin Rd. past El Don",
+        "feedStopIds": [
+          "53309"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "placer-county-transit-roseville-transit-sierracollege-f351b64dbf4a",
+    "endpoints": [
+      {
+        "agencyId": "placer-county-transit",
+        "stationName": "Sierra College",
+        "stationId": "sierra-college"
+      },
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "Rocklin Rd. at El Don",
+        "feedStopIds": [
+          "53319"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "placer-county-transit-roseville-transit-taylorroadparkride",
+    "endpoints": [
+      {
+        "agencyId": "placer-county-transit",
+        "stationName": "Taylor Road Park & Ride",
+        "stationId": "taylor-road"
+      },
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "Taylor & I-80 Park & Ride",
+        "feedStopIds": [
+          "53043",
+          "53063"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "placer-county-transit-roseville-transit-watti80light",
+    "endpoints": [
+      {
+        "agencyId": "placer-county-transit",
+        "stationName": "Watt / I-80 Light Rail",
+        "stationId": "light-rail-watt-i80"
+      },
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "Light Rail",
+        "stationId": "light-rail"
+      }
+    ],
+    "badgeOffsets": {
+      "placer-county-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "roseville-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "presidio-go-sf-muni-25thave",
