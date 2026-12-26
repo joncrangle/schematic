@@ -4,6 +4,90 @@
 
 [
   {
+    "id": "green-mountain-transit-rural-community-transportation-stalbansparkride",
+    "endpoints": [
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "St. Albans Park & Ride",
+        "stationId": "st-albans",
+        "feedStopIds": [
+          "4255696",
+          "4256770",
+          "4256771"
+        ]
+      },
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "NW Medical Center",
+        "stationId": "nw-medical",
+        "feedStopIds": [
+          "4259094",
+          "4259095"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "rural-community-transportation": {
+        "dx": 49.65,
+        "dy": 0
+      },
+      "green-mountain-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "green-mountain-transit-rural-community-transportation-tri-valley-transit-waterburystateoffice",
+    "endpoints": [
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "Waterbury State Complex",
+        "feedStopIds": [
+          "2387294",
+          "4251952"
+        ]
+      },
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "Waterbury State Office",
+        "stationId": "waterbury"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Waterbury",
+        "stationId": "waterbury"
+      }
+    ],
+    "badgeOffsets": {
+      "rural-community-transportation": {
+        "dx": -49.65,
+        "dy": 0
+      },
+      "tri-valley-transit": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "green-mountain-transit-rural-community-transportation-waterburyparkride",
+    "endpoints": [
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "Waterbury Park & Ride",
+        "stationId": "waterbury"
+      },
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "Waterbury Park and Ride",
+        "feedStopIds": [
+          "769351"
+        ]
+      }
+    ]
+  },
+  {
     "id": "green-mountain-transit-tri-valley-transit-shelburne-11f77c59e7f9",
     "endpoints": [
       {
@@ -105,24 +189,6 @@
         "feedStopIds": [
           "771391"
         ]
-      }
-    ]
-  },
-  {
-    "id": "green-mountain-transit-tri-valley-transit-waterbury",
-    "endpoints": [
-      {
-        "agencyId": "green-mountain-transit",
-        "stationName": "Waterbury State Complex",
-        "feedStopIds": [
-          "2387294",
-          "4251952"
-        ]
-      },
-      {
-        "agencyId": "tri-valley-transit",
-        "stationName": "Waterbury",
-        "stationId": "waterbury"
       }
     ]
   },
@@ -232,6 +298,86 @@
         "stationName": "Salisbury Maple Street",
         "feedStopIds": [
           "771350"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rural-community-transportation-tri-valley-transit-eastmontpelier",
+    "endpoints": [
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "E. Montpelier - WEC Lot",
+        "feedStopIds": [
+          "769636"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "East Montpelier",
+        "stationId": "east-montpelier"
+      }
+    ]
+  },
+  {
+    "id": "rural-community-transportation-tri-valley-transit-marshfield",
+    "endpoints": [
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "Marshfield Old Schoolhouse Common",
+        "feedStopIds": [
+          "769639"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Marshfield",
+        "stationId": "marshfield"
+      }
+    ]
+  },
+  {
+    "id": "rural-community-transportation-tri-valley-transit-plainfieldparkride",
+    "endpoints": [
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "Plainfield Park & Ride",
+        "stationId": "plainfield"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Plainfield",
+        "stationId": "plainfield",
+        "feedStopIds": [
+          "4260863",
+          "4260867"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "rural-community-transportation": {
+        "dx": -49.65,
+        "dy": -28
+      },
+      "tri-valley-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "rural-community-transportation-tri-valley-transit-walmartwoodsvillenh",
+    "endpoints": [
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "Walmart Woodsville NH",
+        "stationId": "woodsville"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Walmart - Woodsville",
+        "feedStopIds": [
+          "4160262"
         ]
       }
     ]
