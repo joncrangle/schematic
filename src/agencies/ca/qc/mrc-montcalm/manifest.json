@@ -179,6 +179,7 @@
       "partialOnFailure": true,
       "retireWhileFailed": true,
       "noticeBlocks": {
+        "wholePage": true,
         "block": "[id^=\"accordion-avis-nouvelles\"]",
         "sections": {
           "heading": ["h4", "strong"]
@@ -195,23 +196,27 @@
     },
     "rules": [
       {
-        "priority": 120,
+        "priority": 200,
         "match": {
-          "textIncludes": ["je paie"]
+          "textPatterns": [
+            "(tous les (circuits|services)|l['’]ensemble (des|du) (circuits|services|service|transport))[^.]{0,60}(annul|suspendu|interrompu|ferm)"
+          ]
         },
         "result": {
-          "kind": "information",
-          "severity": "normal"
+          "kind": "suspension",
+          "severity": "severe"
         }
       },
       {
-        "priority": 110,
+        "priority": 100,
         "match": {
-          "textIncludes": ["en cours d'intégration dans Zenbus"]
+          "textPatterns": [
+            "(annul|suspendu|suspension|interrompu|interruption|ferm[ée]|aucun service|détour|retard|déplacé)"
+          ]
         },
         "result": {
-          "kind": "information",
-          "severity": "normal"
+          "kind": "delay",
+          "severity": "degraded"
         }
       }
     ]
