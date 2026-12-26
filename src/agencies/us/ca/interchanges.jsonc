@@ -721,23 +721,6 @@
     ]
   },
   {
-    "id": "ac-transit-bart-pittsburgpoint",
-    "endpoints": [
-      {
-        "agencyId": "ac-transit",
-        "stationName": "Pittsburg/Bay Point BART",
-        "feedStopIds": [
-          "5939"
-        ]
-      },
-      {
-        "agencyId": "bart",
-        "stationName": "Pittsburg / Bay Point",
-        "stationId": "pittsburg-bay-point"
-      }
-    ]
-  },
-  {
     "id": "ac-transit-bart-rockridgebart",
     "endpoints": [
       {
@@ -960,6 +943,44 @@
       },
       "ac-transit": {
         "dx": -53.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-tri-delta-transit-pittsburgpointbart",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Pittsburg/Bay Point BART",
+        "feedStopIds": [
+          "5939"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Pittsburg / Bay Point",
+        "stationId": "pittsburg-bay-point"
+      },
+      {
+        "agencyId": "tri-delta-transit",
+        "stationName": "Pittsburg / Bay Point BART",
+        "stationId": "pittsburg-bay-point-bart",
+        "feedStopIds": [
+          "162",
+          "163",
+          "164",
+          "625"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "tri-delta-transit": {
+        "dx": 59.5,
+        "dy": 28
+      },
+      "bart": {
+        "dx": 0,
         "dy": -28
       }
     }
@@ -2308,31 +2329,6 @@
     }
   },
   {
-    "id": "bart-soltrans-concord",
-    "endpoints": [
-      {
-        "agencyId": "bart",
-        "stationName": "Concord",
-        "stationId": "concord"
-      },
-      {
-        "agencyId": "soltrans",
-        "stationName": "Concord Station",
-        "stationId": "concord"
-      }
-    ],
-    "badgeOffsets": {
-      "soltrans": {
-        "dx": 0,
-        "dy": 36
-      },
-      "bart": {
-        "dx": -68.9,
-        "dy": 0
-      }
-    }
-  },
-  {
     "id": "bart-soltrans-northconcordmartinez",
     "endpoints": [
       {
@@ -2345,6 +2341,87 @@
         "stationName": "North Concord Station",
         "feedStopIds": [
           "578"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bart-soltrans-tri-delta-transit-concord",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Concord",
+        "stationId": "concord"
+      },
+      {
+        "agencyId": "soltrans",
+        "stationName": "Concord Station",
+        "stationId": "concord"
+      },
+      {
+        "agencyId": "tri-delta-transit",
+        "stationName": "Concord BART",
+        "stationId": "concord-bart"
+      }
+    ],
+    "badgeOffsets": {
+      "soltrans": {
+        "dx": 0,
+        "dy": 36
+      },
+      "bart": {
+        "dx": -73,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "tri-delta-transit": {
+        "dx": -69,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "bart-tri-delta-transit-antioch",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Antioch",
+        "stationId": "antioch"
+      },
+      {
+        "agencyId": "tri-delta-transit",
+        "stationName": "Antioch BART",
+        "stationId": "antioch-bart"
+      }
+    ],
+    "badgeOffsets": {
+      "tri-delta-transit": {
+        "dx": 59.5,
+        "dy": 28
+      },
+      "bart": {
+        "dx": 72.75,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "bart-tri-delta-transit-pittsburgcenter",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Pittsburg Center",
+        "stationId": "pittsburg-center"
+      },
+      {
+        "agencyId": "tri-delta-transit",
+        "stationName": "Railroad Ave & Bliss Ave",
+        "feedStopIds": [
+          "125",
+          "126",
+          "733",
+          "765"
         ]
       }
     ]

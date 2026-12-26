@@ -1,0 +1,139 @@
+{
+  "id": "tri-delta-transit",
+  "name": "Tri Delta Transit",
+  "shortName": "Tri Delta",
+  "serviceArea": "Eastern Contra Costa County, California",
+  "brandColor": "#002580",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.9,
+      "maxLat": 38.06,
+      "minLon": -122.16,
+      "maxLon": -121.66
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Antioch",
+      "lat": 37.9956,
+      "lon": -121.778
+    },
+    {
+      "name": "Pittsburg",
+      "lat": 38.018,
+      "lon": -121.945
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Tri Delta Transit; live data via Swiftly",
+    "url": "https://www.trideltatransit.com/",
+    "license": "No explicit licence or reuse terms were found for Tri Delta Transit's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["370", "371", "372", "373", "375", "201X"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Tri Delta Transit GTFS",
+        "url": "https://rta.trideltatransit.com/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "tri-delta-transit-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/tri-delta-transit",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.trideltatransit.com/local-and-express-routes/service-alerts/",
+      "coverage": "partial",
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".accordion_bk",
+        "title": ".h4",
+        "body": ".acco_panel_sv",
+        "pageMarker": ".alertBlocks"
+      },
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["200X", "201X", "360", "362", "370", "371", "372", "373", "374", "375", "376"],
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (bus |transit )?service\\b",
+            "\\b(service|services|transit|buses|routes?)\\b[^.]{0,40}\\b(is|are|be|been|remain|remains) (currently |temporarily )?(suspended|cancell?ed|not (running|operating))\\b",
+            "\\b(service|services|buses|routes?)\\b[^.]{0,40}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*)\\b",
+            "\\b(sunday|holiday|weekend|saturday)(/holiday)? (schedule|service)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|updates?)\\b",
+            "\\binclement weather\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}
