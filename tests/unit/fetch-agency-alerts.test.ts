@@ -385,6 +385,21 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     ).rejects.toBeInstanceOf(AlertFetchError);
   });
 
+  it("never quotes a broken alert document, which can name staff, in its error", async () => {
+    const error = await Effect.runPromise(
+      Effect.flip(
+        fetchAgencyAlerts({
+          agencyId: "sample",
+          sources: [{ type: "json", parser: "gtfs-alert-list", url: "https://sample.test/list" }],
+          fetch: async () => new Response('[{"userEmail":writer@example.test}]'),
+          now: () => NOW,
+          timeZone: "UTC",
+        }),
+      ),
+    );
+    expect(`${error.message} ${String(error.cause)}`).not.toContain("writer");
+  });
+
   it("falls back to an available required language variant without marking the snapshot incomplete", async () => {
     const body = readFileSync(
       join(import.meta.dirname, "../fixtures/rss-proxy/issue326-english.xml"),

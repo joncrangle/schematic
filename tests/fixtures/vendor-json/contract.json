@@ -1104,6 +1104,47 @@
       }
     },
     {
+      "name": "a wrapped alert list reads as a bare one and drops staff details",
+      "parser": "gtfs-alert-list",
+      "payload": {
+        "status": "success",
+        "data": [
+          {
+            "id": "w1",
+            "userEmail": "writer@example.test",
+            "userFullname": "Sample Writer",
+            "deletedAt": null,
+            "effect": "DETOUR",
+            "headerText": "Detour on Route 1",
+            "activePeriods": [{ "start": "2026-10-14T09:00:00.000Z", "end": null }],
+            "informedEntities": [{ "routeId": "1" }]
+          }
+        ],
+        "cached": false,
+        "timestamp": "2026-10-14T09:00:00.000000"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "w1",
+            "title": "Detour on Route 1",
+            "effect": "DETOUR",
+            "category": "gtfs-alert-list-routes",
+            "routes": ["1"],
+            "targets": [{ "routeId": "1" }],
+            "activePeriod": { "start": "2026-10-14T09:00:00.000Z" }
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "an empty wrapped alert list cannot prove a quiet board",
+      "parser": "gtfs-alert-list",
+      "payload": { "status": "success", "data": [] },
+      "expected": { "alerts": [], "partial": true }
+    },
+    {
       "name": "an empty alert list cannot prove a quiet board",
       "parser": "gtfs-alert-list",
       "payload": [],
@@ -4382,6 +4423,21 @@
       "payload": {
         "error": "unavailable"
       }
+    },
+    {
+      "name": "wrapped alert list with an error status",
+      "parser": "gtfs-alert-list",
+      "payload": { "status": "error", "data": [{ "id": "w1", "headerText": "Route 1 detour" }] }
+    },
+    {
+      "name": "wrapped alert list without a status",
+      "parser": "gtfs-alert-list",
+      "payload": { "data": [{ "id": "w1", "headerText": "Route 1 detour" }] }
+    },
+    {
+      "name": "wrapped alert list without its records",
+      "parser": "gtfs-alert-list",
+      "payload": { "status": "success", "data": null }
     },
     {
       "name": "alert list without a readable alert",
