@@ -1,0 +1,434 @@
+{
+  "viewBoxWidth": 1350,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "37",
+      "name": "Circuit 37",
+      "color": "#81C341",
+      "points": [
+        {
+          "x": 900,
+          "y": 150
+        },
+        {
+          "x": 900,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "name": "Circuit 35",
+      "color": "#0212F2",
+      "points": [
+        {
+          "x": 900,
+          "y": 720
+        },
+        {
+          "x": 900,
+          "y": 350
+        },
+        {
+          "x": 500,
+          "y": 350
+        },
+        {
+          "x": 330,
+          "y": 520
+        },
+        {
+          "x": 200,
+          "y": 520
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "petro-canada",
+      "name": "Petro-Canada",
+      "x": 900,
+      "y": 150,
+      "lines": ["37"],
+      "label": {
+        "x": 928,
+        "y": 155,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "carrefour-citoyen",
+      "name": "Carrefour citoyen",
+      "x": 900,
+      "y": 250,
+      "lines": ["37"],
+      "label": {
+        "x": 928,
+        "y": 255,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stationnement-bmr",
+      "name": "Stationnement BMR",
+      "x": 900,
+      "y": 350,
+      "lines": ["37", "35"],
+      "label": {
+        "x": 928,
+        "y": 355,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "salle-opale",
+      "name": "Salle L'Opale",
+      "x": 900,
+      "y": 480,
+      "lines": ["37", "35"],
+      "label": {
+        "x": 928,
+        "y": 485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rue-du-marche",
+      "name": "Rue du Marché",
+      "x": 900,
+      "y": 610,
+      "lines": ["37", "35"],
+      "label": {
+        "x": 928,
+        "y": 615,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sainte-henriette",
+      "name": "Rang Sainte-Henriette",
+      "x": 900,
+      "y": 720,
+      "lines": ["37", "35"],
+      "label": {
+        "x": 928,
+        "y": 725,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "forum-la-plaine",
+      "name": "Forum de La Plaine",
+      "x": 900,
+      "y": 900,
+      "lines": ["37"],
+      "label": {
+        "x": 928,
+        "y": 905,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cegep-terrebonne",
+      "name": "Cégep de Terrebonne",
+      "x": 900,
+      "y": 1040,
+      "lines": ["37"],
+      "label": {
+        "x": 928,
+        "y": 1045,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sainte-sophie",
+      "name": "Sainte-Sophie",
+      "x": 650,
+      "y": 350,
+      "lines": ["35"],
+      "label": {
+        "x": 650,
+        "y": 318,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "val-des-lacs",
+      "name": "Val-des-Lacs",
+      "x": 500,
+      "y": 350,
+      "lines": ["35"],
+      "label": {
+        "x": 500,
+        "y": 388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "carrefour-du-nord",
+      "name": "Carrefour du Nord",
+      "x": 330,
+      "y": 520,
+      "lines": ["35"],
+      "label": {
+        "x": 358,
+        "y": 532,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gare-saint-jerome",
+      "name": "Gare de Saint-Jérôme",
+      "x": 200,
+      "y": 520,
+      "lines": ["35"],
+      "label": {
+        "x": 200,
+        "y": 558,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "37",
+      "num": "37",
+      "x": 866,
+      "y": 830,
+      "color": "#81C341",
+      "textColor": "#000000"
+    },
+    {
+      "line": "35",
+      "num": "35",
+      "x": 575,
+      "y": 384,
+      "color": "#0212F2",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "37": [
+      "petro-canada",
+      "carrefour-citoyen",
+      "stationnement-bmr",
+      "salle-opale",
+      "rue-du-marche",
+      "sainte-henriette",
+      "forum-la-plaine",
+      "cegep-terrebonne"
+    ],
+    "35": [
+      "sainte-henriette",
+      "rue-du-marche",
+      "salle-opale",
+      "stationnement-bmr",
+      "sainte-sophie",
+      "val-des-lacs",
+      "carrefour-du-nord",
+      "gare-saint-jerome"
+    ]
+  },
+  "stationAliases": {
+    "Arret 12 Petro-Canada": "petro-canada",
+    "Arret 14 Carrefour citoyen": "carrefour-citoyen",
+    "Route 335-337 / Provigo": "carrefour-citoyen",
+    "Stationnement BMR": "stationnement-bmr",
+    "Arret 15 Stationnement BMR": "stationnement-bmr",
+    "Route 335-337 / Chez Lily": "stationnement-bmr",
+    "Arret 18 Salle Opale": "salle-opale",
+    "Salle l'Opale, 510, rue St-Isidore": "salle-opale",
+    "Salle l'Opale, 510, rue St-Isidore direction St-Lin": "salle-opale",
+    "Arret 174 Route 335-337 / rue du Marche": "rue-du-marche",
+    "Route 335-337 / rue du Marche direction St-Lin": "rue-du-marche",
+    "Rue du Marche / route 335 direction St-Jerome": "rue-du-marche",
+    "Du Marché / route 335 (devant station service)": "rue-du-marche",
+    "Arret 47 Route 335-337 / rue Melanie": "sainte-henriette",
+    "Route 335-337 / Sainte-Henriette": "sainte-henriette",
+    "Rg. Ste-Henriette / Rte 335 Depart": "sainte-henriette",
+    "Rg. Ste-Henriette / Rte 335 - Terminus": "sainte-henriette",
+    "Forum de La Plaine": "forum-la-plaine",
+    "CEGEP regional de Lanaudiere - Terrebonne": "cegep-terrebonne",
+    "Boul. Ste-Sophie / Ch. De L'Achigan": "sainte-sophie",
+    "Boul. Ste-Sophie / Ch. De L'Achigan direction St-Lin": "sainte-sophie",
+    "Val-des-Lacs / Godard Caserne": "val-des-lacs",
+    "Val-des-Lacs / Godard": "val-des-lacs",
+    "Carrefour du Nord": "carrefour-du-nord",
+    "Gare Intermodale - 280 rue Latour": "gare-saint-jerome"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1220,
+      "minY": 90,
+      "maxY": 1100
+    },
+    "minZoom": 0.4,
+    "maxZoom": 8
+  },
+  "geoProjection": {
+    "refLonWest": -74.000305,
+    "refLonEast": -73.757186,
+    "refXWest": 200,
+    "refXEast": 900,
+    "refLatNorth": 45.888416,
+    "refLatSouth": 45.721729,
+    "refYNorth": 150,
+    "refYSouth": 1040
+  },
+  "stationIndex": [
+    {
+      "id": "carrefour-citoyen",
+      "schematicId": "carrefour-citoyen",
+      "name": "Carrefour citoyen",
+      "lat": 45.865844,
+      "lon": -73.757026,
+      "lines": ["37"],
+      "platformIds": [
+        "zenbus:StopPoint:SP:376120007:LOC",
+        "zenbus:StopPoint:SP:6597728994852864:LOC"
+      ],
+      "departureRouteIds": ["37"]
+    },
+    {
+      "id": "zenbus:StopPoint:SP:5392472604672000:LOC",
+      "schematicId": "carrefour-du-nord",
+      "name": "Carrefour du Nord",
+      "lat": 45.792682,
+      "lon": -74.017769,
+      "lines": ["35"],
+      "platformIds": ["zenbus:StopPoint:SP:5392472604672000:LOC"],
+      "departureRouteIds": ["35"]
+    },
+    {
+      "id": "zenbus:StopPoint:SP:229370002:LOC",
+      "schematicId": "cegep-terrebonne",
+      "name": "Cégep de Terrebonne",
+      "lat": 45.721729,
+      "lon": -73.705711,
+      "lines": ["37"],
+      "platformIds": ["zenbus:StopPoint:SP:229370002:LOC"],
+      "departureRouteIds": ["37"]
+    },
+    {
+      "id": "zenbus:StopPoint:SP:229400001:LOC",
+      "schematicId": "forum-la-plaine",
+      "name": "Forum de La Plaine",
+      "lat": 45.76506,
+      "lon": -73.725387,
+      "lines": ["37"],
+      "platformIds": ["zenbus:StopPoint:SP:229400001:LOC"],
+      "departureRouteIds": ["37"]
+    },
+    {
+      "id": "zenbus:StopPoint:SP:5416925329883136:LOC",
+      "schematicId": "gare-saint-jerome",
+      "name": "Gare de Saint-Jérôme",
+      "lat": 45.773918,
+      "lon": -74.000305,
+      "lines": ["35"],
+      "platformIds": ["zenbus:StopPoint:SP:5416925329883136:LOC"],
+      "departureRouteIds": ["35"]
+    },
+    {
+      "id": "zenbus:StopPoint:SP:233520003:LOC",
+      "schematicId": "petro-canada",
+      "name": "Petro-Canada",
+      "lat": 45.888416,
+      "lon": -73.758094,
+      "lines": ["37"],
+      "platformIds": ["zenbus:StopPoint:SP:233520003:LOC"],
+      "departureRouteIds": ["37"]
+    },
+    {
+      "id": "sainte-henriette",
+      "schematicId": "sainte-henriette",
+      "name": "Rang Sainte-Henriette",
+      "lat": 45.821765,
+      "lon": -73.760635,
+      "lines": ["35", "37"],
+      "platformIds": [
+        "zenbus:StopPoint:SP:399660007:LOC",
+        "zenbus:StopPoint:SP:409150008:LOC",
+        "zenbus:StopPoint:SP:4809615859515392:LOC",
+        "zenbus:StopPoint:SP:4907508498956288:LOC"
+      ],
+      "departureRouteIds": ["35", "37"]
+    },
+    {
+      "id": "rue-du-marche",
+      "schematicId": "rue-du-marche",
+      "name": "Rue du Marché",
+      "lat": 45.826873,
+      "lon": -73.75975,
+      "lines": ["35", "37"],
+      "platformIds": [
+        "zenbus:StopPoint:SP:387490007:LOC",
+        "zenbus:StopPoint:SP:407310007:LOC",
+        "zenbus:StopPoint:SP:4900007942553600:LOC",
+        "zenbus:StopPoint:SP:6000304697901056:LOC"
+      ],
+      "departureRouteIds": ["35", "37"]
+    },
+    {
+      "id": "sainte-sophie",
+      "schematicId": "sainte-sophie",
+      "name": "Sainte-Sophie",
+      "lat": 45.832592,
+      "lon": -73.874015,
+      "lines": ["35"],
+      "platformIds": [
+        "zenbus:StopPoint:SP:4805926369361920:LOC",
+        "zenbus:StopPoint:SP:5976191543541760:LOC"
+      ],
+      "departureRouteIds": ["35"]
+    },
+    {
+      "id": "salle-opale",
+      "schematicId": "salle-opale",
+      "name": "Salle L'Opale",
+      "lat": 45.844116,
+      "lon": -73.757575,
+      "lines": ["35", "37"],
+      "platformIds": [
+        "zenbus:StopPoint:SP:237480002:LOC",
+        "zenbus:StopPoint:SP:4815847475380224:LOC",
+        "zenbus:StopPoint:SP:4846182745505792:LOC"
+      ],
+      "departureRouteIds": ["35", "37"]
+    },
+    {
+      "id": "stationnement-bmr",
+      "schematicId": "stationnement-bmr",
+      "name": "Stationnement BMR",
+      "lat": 45.859321,
+      "lon": -73.757187,
+      "lines": ["35", "37"],
+      "platformIds": [
+        "zenbus:StopPoint:SP:376080002:LOC",
+        "zenbus:StopPoint:SP:4831512479399936:LOC",
+        "zenbus:StopPoint:SP:541900005:LOC"
+      ],
+      "departureRouteIds": ["35", "37"]
+    },
+    {
+      "id": "val-des-lacs",
+      "schematicId": "val-des-lacs",
+      "name": "Val-des-Lacs",
+      "lat": 45.825241,
+      "lon": -73.979035,
+      "lines": ["35"],
+      "platformIds": [
+        "zenbus:StopPoint:SP:4920956599402496:LOC",
+        "zenbus:StopPoint:SP:5413241590120448:LOC"
+      ],
+      "departureRouteIds": ["35"]
+    }
+  ]
+}

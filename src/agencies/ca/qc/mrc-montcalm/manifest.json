@@ -1,0 +1,237 @@
+{
+  "id": "mrc-montcalm",
+  "name": "MRC de Montcalm",
+  "serviceArea": "Saint-Lin-Laurentides, Sainte-Sophie, Saint-Jérôme et Terrebonne",
+  "shortName": "MRC Montcalm",
+  "locale": "fr-CA",
+  "timezone": "America/Toronto",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "ca",
+    "region": "qc"
+  },
+  "bounds": [
+    {
+      "minLat": 45.72,
+      "maxLat": 45.73,
+      "minLon": -73.71,
+      "maxLon": -73.7
+    },
+    {
+      "minLat": 45.76,
+      "maxLat": 45.77,
+      "minLon": -74.0,
+      "maxLon": -73.99
+    },
+    {
+      "minLat": 45.76,
+      "maxLat": 45.77,
+      "minLon": -73.73,
+      "maxLon": -73.72
+    },
+    {
+      "minLat": 45.77,
+      "maxLat": 45.78,
+      "minLon": -74.01,
+      "maxLon": -74.0
+    },
+    {
+      "minLat": 45.78,
+      "maxLat": 45.79,
+      "minLon": -73.77,
+      "maxLon": -73.76
+    },
+    {
+      "minLat": 45.79,
+      "maxLat": 45.8,
+      "minLon": -74.02,
+      "maxLon": -74.01
+    },
+    {
+      "minLat": 45.79,
+      "maxLat": 45.8,
+      "minLon": -74.0,
+      "maxLon": -73.99
+    },
+    {
+      "minLat": 45.81,
+      "maxLat": 45.82,
+      "minLon": -73.97,
+      "maxLon": -73.96
+    },
+    {
+      "minLat": 45.81,
+      "maxLat": 45.82,
+      "minLon": -73.9,
+      "maxLon": -73.89
+    },
+    {
+      "minLat": 45.81,
+      "maxLat": 45.82,
+      "minLon": -73.77,
+      "maxLon": -73.75
+    },
+    {
+      "minLat": 45.82,
+      "maxLat": 45.83,
+      "minLon": -73.98,
+      "maxLon": -73.97
+    },
+    {
+      "minLat": 45.82,
+      "maxLat": 45.83,
+      "minLon": -73.77,
+      "maxLon": -73.75
+    },
+    {
+      "minLat": 45.83,
+      "maxLat": 45.84,
+      "minLon": -73.88,
+      "maxLon": -73.87
+    },
+    {
+      "minLat": 45.83,
+      "maxLat": 45.84,
+      "minLon": -73.83,
+      "maxLon": -73.82
+    },
+    {
+      "minLat": 45.83,
+      "maxLat": 45.84,
+      "minLon": -73.76,
+      "maxLon": -73.75
+    },
+    {
+      "minLat": 45.84,
+      "maxLat": 45.85,
+      "minLon": -73.76,
+      "maxLon": -73.75
+    },
+    {
+      "minLat": 45.85,
+      "maxLat": 45.86,
+      "minLon": -73.76,
+      "maxLon": -73.75
+    },
+    {
+      "minLat": 45.86,
+      "maxLat": 45.87,
+      "minLon": -73.76,
+      "maxLon": -73.75
+    },
+    {
+      "minLat": 45.88,
+      "maxLat": 45.89,
+      "minLon": -73.76,
+      "maxLon": -73.75
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "MRC de Montcalm / Zenbus",
+    "url": "https://www.mrcmontcalm.com/services/citoyens/transport-collectif-et-adapte",
+    "license": "Aucune licence explicite de réutilisation des données n'a été trouvée. Les horaires et les données en temps réel sont attribués à l'exploitant et à son fournisseur de données.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "MRC de Montcalm",
+        "url": "https://zenbus.net/gtfs/static/download.zip?dataset=mrc-montcalm",
+        "cacheFileName": "mrc-montcalm-gtfs.zip"
+      }
+    ],
+    "routeIdField": "short_name"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://zenbus.net/gtfs/rt/poll.proto?dataset=mrc-montcalm",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://zenbus.net/gtfs/rt/poll.proto?dataset=mrc-montcalm",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://zenbus.net/gtfs/rt/poll.proto?dataset=mrc-montcalm",
+      "language": "fr"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.mrcmontcalm.com/services/citoyens/transport-collectif-et-adapte",
+      "language": "fr",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "noticeBlocks": {
+        "block": "[id^=\"accordion-avis-nouvelles\"]",
+        "sections": {
+          "heading": ["h4", "strong"]
+        },
+        "emptyTexts": ["Avis à la clientèle", "Avis publics"]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["37", "35"],
+    "routeLineMap": {
+      "zenbus:Line:217470001:LOC": "37",
+      "zenbus:Line:4837628244393984:LOC": "35"
+    },
+    "rules": [
+      {
+        "priority": 120,
+        "match": {
+          "textIncludes": ["je paie"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 110,
+        "match": {
+          "textIncludes": ["en cours d'intégration dans Zenbus"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  },
+  "cityPresets": [
+    {
+      "name": "Carrefour citoyen, Saint-Lin",
+      "lat": 45.865447,
+      "lon": -73.757186
+    },
+    {
+      "name": "Gare de Saint-Jérôme",
+      "lat": 45.773918,
+      "lon": -74.000305
+    },
+    {
+      "name": "Cégep de Terrebonne",
+      "lat": 45.721729,
+      "lon": -73.705711
+    }
+  ],
+  "popularSurfaceRoutes": ["37", "35"]
+}
