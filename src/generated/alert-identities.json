@@ -766,6 +766,14 @@
       },
       "tripBuckets": 4
     },
+    "cats-baton-rouge": {
+      "sourceHash": "9267ce5ca3cd986d6bb7e099bf8ad869ef2cb2c304be77bfa9223bcd2b601182",
+      "generation": "2f88d201f6784dacc9efd9bb2c1e4b67d1f12502076be2c82e4308a9e8c3a048",
+      "scope": {
+        "hash": "6d5fd6f6b4be038688402802029b0ebb04ef2678ace79b3d43b6872e6317832e",
+        "bytes": 22245
+      }
+    },
     "cecil-transit": {
       "sourceHash": "6a8eb216cfd563d4f95c2e11370974d207304fd4636541610cf9d2322653a998",
       "generation": "43df245ef675a038ef597265641c25d0d5cabd5f57613ccb849c5f29053c9272",

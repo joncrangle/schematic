@@ -1,0 +1,185 @@
+{
+  "id": "cats-baton-rouge",
+  "name": "Capital Area Transit System (Baton Rouge)",
+  "shortName": "CATS Baton Rouge",
+  "serviceArea": "Baton Rouge and Baker, Louisiana",
+  "brandColor": "#00529B",
+  "timezone": "America/Chicago",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "la"
+  },
+  "bounds": [
+    {
+      "minLat": 30.342,
+      "maxLat": 30.592,
+      "minLon": -91.204,
+      "maxLon": -90.997
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "CATS Terminal",
+      "lat": 30.4494,
+      "lon": -91.1655
+    }
+  ],
+  "popularSurfaceRoutes": ["10", "12", "17", "20", "41", "44", "47", "57"],
+  "locale": "en-US",
+  "status": "experimental",
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Capital Area Transit System (CATS), Baton Rouge",
+    "url": "https://www.brcats.com/",
+    "license": "CATS serves its GTFS and real-time feeds from its own keyless Avail InfoPoint service. No explicit licence or reuse terms were found on those feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "CATS Baton Rouge GTFS",
+        "url": "https://cats.rideralerts.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "cats-baton-rouge-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00529B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://cats.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://cats.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://cats.rideralerts.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": ["10", "12", "17", "20", "41", "44", "47", "57"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "REMINDER: CATS will not operate bus service on Christmas Day. Regular service will resume on Saturday, December 26, 2026",
+        "url": "https://www.brcats.com/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b(?!\\s+(?:behind|along|between|to be\\b|(?:at|to)\\s+(?!all\\b)|on\\s+[\\s\\S]{0,40}?\\bbetween\\b))",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "(?<!\\bleaving\\b[^.]{0,80})\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 61,
+        "match": {
+          "textPatterns": [
+            "\\bno service (?:at|to(?! be\\b)|along|between)\\b",
+            "\\bleaving\\b[^.]{0,80}\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
