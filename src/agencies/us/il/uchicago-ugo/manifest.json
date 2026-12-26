@@ -1,0 +1,172 @@
+{
+  "id": "uchicago-ugo",
+  "name": "UGo Shuttles",
+  "shortName": "UGo",
+  "serviceArea": "University of Chicago, Illinois",
+  "brandColor": "#800000",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "il"
+  },
+  "bounds": [
+    {
+      "minLat": 41.778,
+      "maxLat": 41.805,
+      "minLon": -87.633,
+      "maxLon": -87.578
+    }
+  ],
+  "focus": {
+    "lat": 41.7913,
+    "lon": -87.598
+  },
+  "cityPresets": [
+    {
+      "name": "Reynolds Club",
+      "lat": 41.7913,
+      "lon": -87.598
+    },
+    {
+      "name": "Goldblatt Pavilion",
+      "lat": 41.7883,
+      "lon": -87.6042
+    },
+    {
+      "name": "Garfield Red Line",
+      "lat": 41.7944,
+      "lon": -87.6312
+    }
+  ],
+  "routeShortNames": {
+    "1075": "North",
+    "1076": "South",
+    "1077": "East",
+    "9536": "Move In"
+  },
+  "popularSurfaceRoutes": ["1076", "5699", "6126", "1077", "1075", "4346"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "University of Chicago UGo shuttle data via Passio Technologies",
+    "url": "https://safety-security.uchicago.edu/en/transportation/shuttle-services",
+    "license": "Delivered through Passio GO. No data licence or reuse terms covering the feeds were found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "UGo Shuttles GTFS (Passio)",
+        "url": "https://passio3.com/chicago/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "uchicago-ugo-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#800000",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/chicago/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/chicago/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/chicago/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1076", "5699", "6126", "1077", "1075", "4346"],
+    "datedSentencesTimezone": "America/Chicago",
+    "rules": [
+      {
+        "priority": 700,
+        "match": {
+          "textPatterns": [
+            "\\bwinter recess\\b[\\s\\S]*\\bschedule\\b|\\btemporary holiday schedule\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?|shuttles?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\b(we|all (bus )?(routes|services?|buses)) (are|is|will be) closed\\b",
+            "\\bno (\\w+ )?(bus |shuttle )?service\\b",
+            "\\bwill not (be )?(run(ning)?|operat(e|ing))\\b(?! (via|on (\\w+ ){0,3}(street|st|avenue|ave|road|rd|drive|dr)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|discontinued|reduced|holiday|recess|limited service|delays?|weather)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "No service Xmas and New Years Day",
+        "url": "https://safety-security.uchicago.edu/en/transportation/shuttle-services"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "No service Xmas and New Years Day",
+        "url": "https://safety-security.uchicago.edu/en/transportation/shuttle-services"
+      }
+    ]
+  }
+}

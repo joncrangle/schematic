@@ -6079,6 +6079,17 @@
       },
       "tripBuckets": 1
     },
+    "uchicago-ugo": {
+      "sourceHash": "d9b588fdcdabe3fb4cde48a6c424dd2a4a6a6a1ade6050d419f12a7336ba96ea",
+      "generation": "1f3a0b7653b4cef9a3018506581856cd0dcbbdf6a54f9ef5d7247425114c4ba9",
+      "trips": {
+        "0": {
+          "hash": "90e62eaaa172a20e825ea4b94f889dd306fd488c22ab46ea9af3a8b7d919c79f",
+          "bytes": 4627
+        }
+      },
+      "tripBuckets": 1
+    },
     "vail": {
       "sourceHash": "0020d08ccf94c79b3d84ec33e5bc25b8c4eec1cf392b49473dfa61e1dec6be32",
       "generation": "2eaf00fa018f9894a1d21ef42ab0dc9af82cf0e979719b2b2dff5b6c4e850089",
