@@ -189,6 +189,56 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-27",
+        "text": "Circuit 37 : FERMÉ",
+        "url": "https://www.mrcmontcalm.com/storage/app/media/uploaded-files/ppttransport-1.pdf",
+        "routeIds": ["37"]
+      },
+      {
+        "date": "2026-12-28",
+        "text": "Circuit 37 : FERMÉ",
+        "url": "https://www.mrcmontcalm.com/storage/app/media/uploaded-files/ppttransport-1.pdf",
+        "routeIds": ["37"]
+      },
+      {
+        "date": "2026-12-29",
+        "text": "Circuit 37 : FERMÉ",
+        "url": "https://www.mrcmontcalm.com/storage/app/media/uploaded-files/ppttransport-1.pdf",
+        "routeIds": ["37"]
+      },
+      {
+        "date": "2026-12-30",
+        "text": "Circuit 37 : FERMÉ",
+        "url": "https://www.mrcmontcalm.com/storage/app/media/uploaded-files/ppttransport-1.pdf",
+        "routeIds": ["37"]
+      },
+      {
+        "date": "2026-12-31",
+        "text": "Circuit 37 : FERMÉ",
+        "url": "https://www.mrcmontcalm.com/storage/app/media/uploaded-files/ppttransport-1.pdf",
+        "routeIds": ["37"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Circuit 37 : FERMÉ",
+        "url": "https://www.mrcmontcalm.com/storage/app/media/uploaded-files/ppttransport-1.pdf",
+        "routeIds": ["37"]
+      },
+      {
+        "date": "2027-01-02",
+        "text": "Circuit 37 : FERMÉ",
+        "url": "https://www.mrcmontcalm.com/storage/app/media/uploaded-files/ppttransport-1.pdf",
+        "routeIds": ["37"]
+      },
+      {
+        "date": "2027-01-03",
+        "text": "Circuit 37 : FERMÉ",
+        "url": "https://www.mrcmontcalm.com/storage/app/media/uploaded-files/ppttransport-1.pdf",
+        "routeIds": ["37"]
+      }
+    ],
     "lineIds": ["37", "35"],
     "routeLineMap": {
       "zenbus:Line:217470001:LOC": "37",
