@@ -2359,6 +2359,17 @@
       },
       "tripBuckets": 1
     },
+    "kanawha-valley-rta": {
+      "sourceHash": "56444543022e19c99d6dc9674e6199d05558c29429285bda6480c0de5ba5692f",
+      "generation": "3117e6d53fb20b5976eadac89a3e1045f67eaa854ed351a084eaa3d8da14fa65",
+      "trips": {
+        "0": {
+          "hash": "768d043720edeee73e1f297e9e60bad84b95ae9565fa5c4e2b3ab18f1d04350a",
+          "bytes": 47143
+        }
+      },
+      "tripBuckets": 1
+    },
     "kauai-bus": {
       "sourceHash": "ea6819096d2b82fe8b228fed09a017500ede6572e1abfa9905ee1c45034f18c8",
       "generation": "32a27511e6dad640d0396c6c39283dc6af1067c709f53bdd8227c16a52884fad",
