@@ -1,0 +1,271 @@
+{
+  "id": "mendocino-transit",
+  "name": "Mendocino Transit Authority",
+  "shortName": "MTA",
+  "serviceArea": "Ukiah, Willits, Fort Bragg and the Mendocino Coast, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 38.75,
+      "maxLat": 38.775,
+      "minLon": -123.55,
+      "maxLon": -123.5
+    },
+    {
+      "minLat": 38.775,
+      "maxLat": 38.8,
+      "minLon": -123.025,
+      "maxLon": -123.0
+    },
+    {
+      "minLat": 38.8,
+      "maxLat": 38.825,
+      "minLon": -123.6,
+      "maxLon": -123.575
+    },
+    {
+      "minLat": 38.9,
+      "maxLat": 38.925,
+      "minLon": -123.7,
+      "maxLon": -123.675
+    },
+    {
+      "minLat": 38.95,
+      "maxLat": 38.975,
+      "minLon": -123.7,
+      "maxLon": -123.675
+    },
+    {
+      "minLat": 38.95,
+      "maxLat": 38.975,
+      "minLon": -123.125,
+      "maxLon": -123.1
+    },
+    {
+      "minLat": 39.0,
+      "maxLat": 39.025,
+      "minLon": -123.375,
+      "maxLon": -123.35
+    },
+    {
+      "minLat": 39.05,
+      "maxLat": 39.075,
+      "minLon": -123.45,
+      "maxLon": -123.425
+    },
+    {
+      "minLat": 39.1,
+      "maxLat": 39.125,
+      "minLon": -123.225,
+      "maxLon": -123.175
+    },
+    {
+      "minLat": 39.125,
+      "maxLat": 39.15,
+      "minLon": -123.725,
+      "maxLon": -123.7
+    },
+    {
+      "minLat": 39.125,
+      "maxLat": 39.15,
+      "minLon": -123.225,
+      "maxLon": -123.175
+    },
+    {
+      "minLat": 39.15,
+      "maxLat": 39.175,
+      "minLon": -123.55,
+      "maxLon": -123.525
+    },
+    {
+      "minLat": 39.15,
+      "maxLat": 39.175,
+      "minLon": -123.225,
+      "maxLon": -123.175
+    },
+    {
+      "minLat": 39.175,
+      "maxLat": 39.2,
+      "minLon": -123.75,
+      "maxLon": -123.725
+    },
+    {
+      "minLat": 39.175,
+      "maxLat": 39.2,
+      "minLon": -123.25,
+      "maxLon": -123.2
+    },
+    {
+      "minLat": 39.2,
+      "maxLat": 39.225,
+      "minLon": -123.775,
+      "maxLon": -123.75
+    },
+    {
+      "minLat": 39.2,
+      "maxLat": 39.225,
+      "minLon": -123.225,
+      "maxLon": -123.2
+    },
+    {
+      "minLat": 39.225,
+      "maxLat": 39.25,
+      "minLon": -123.225,
+      "maxLon": -123.175
+    },
+    {
+      "minLat": 39.25,
+      "maxLat": 39.275,
+      "minLon": -123.775,
+      "maxLon": -123.75
+    },
+    {
+      "minLat": 39.25,
+      "maxLat": 39.275,
+      "minLon": -123.225,
+      "maxLon": -123.2
+    },
+    {
+      "minLat": 39.275,
+      "maxLat": 39.3,
+      "minLon": -123.8,
+      "maxLon": -123.775
+    },
+    {
+      "minLat": 39.3,
+      "maxLat": 39.325,
+      "minLon": -123.825,
+      "maxLon": -123.775
+    },
+    {
+      "minLat": 39.325,
+      "maxLat": 39.35,
+      "minLon": -123.825,
+      "maxLon": -123.8
+    },
+    {
+      "minLat": 39.325,
+      "maxLat": 39.35,
+      "minLon": -123.325,
+      "maxLon": -123.3
+    },
+    {
+      "minLat": 39.35,
+      "maxLat": 39.375,
+      "minLon": -123.825,
+      "maxLon": -123.8
+    },
+    {
+      "minLat": 39.35,
+      "maxLat": 39.375,
+      "minLon": -123.575,
+      "maxLon": -123.55
+    },
+    {
+      "minLat": 39.375,
+      "maxLat": 39.4,
+      "minLon": -123.375,
+      "maxLon": -123.325
+    },
+    {
+      "minLat": 39.4,
+      "maxLat": 39.425,
+      "minLon": -123.825,
+      "maxLon": -123.8
+    },
+    {
+      "minLat": 39.4,
+      "maxLat": 39.425,
+      "minLon": -123.375,
+      "maxLon": -123.325
+    },
+    {
+      "minLat": 39.425,
+      "maxLat": 39.45,
+      "minLon": -123.825,
+      "maxLon": -123.775
+    },
+    {
+      "minLat": 39.45,
+      "maxLat": 39.475,
+      "minLon": -123.825,
+      "maxLon": -123.8
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Ukiah Library",
+      "lat": 39.150664,
+      "lon": -123.206927
+    },
+    {
+      "name": "Fort Bragg",
+      "lat": 39.4209129,
+      "lon": -123.8058577
+    },
+    {
+      "name": "Willits",
+      "lat": 39.390049,
+      "lon": -123.347443
+    },
+    {
+      "name": "Point Arena",
+      "lat": 38.9095815,
+      "lon": -123.6925387
+    }
+  ],
+  "popularSurfaceRoutes": ["227", "228", "232", "231"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Mendocino Transit Authority; schedules by Trillium, live data via Swiftly",
+    "url": "https://mendocinotransit.org/",
+    "license": "No explicit data licence or reuse terms were found for this operator's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Mendocino Transit Authority",
+        "url": "https://data.trilliumtransit.com/gtfs/mendocino-ca-us/mendocino-ca-us.zip",
+        "cacheFileName": "mendocino-transit-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/mendocino",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/mendocino-ca-us/service_alerts.proto",
+      "coverage": "partial",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["228", "229", "226", "227", "232", "230", "231", "225", "224"]
+  }
+}

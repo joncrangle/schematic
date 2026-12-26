@@ -1455,6 +1455,17 @@
       "Shuttle-SuffolkDownsWonderland": "Blue Line Shuttle",
       "Shuttle-TFGreenWickfordJunction": "Providence Line Shuttle"
     },
+    "mendocino-transit": {
+      "224": "95",
+      "225": "75",
+      "226": "7",
+      "227": "9",
+      "228": "1",
+      "229": "5",
+      "230": "60",
+      "231": "65",
+      "232": "20"
+    },
     "merced-the-bus": {
       "18": "L",
       "19": "LB",

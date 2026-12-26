@@ -7801,10 +7801,15 @@
     ]
   },
   {
-    "id": "golden-gate-transit-santa-rosa-citybus-sonoma-county-transit-santarosatransitmall",
+    "id": "golden-gate-transit-mendocino-transit-santa-rosa-citybus-sonoma-county-transit-santarosatransitmall",
     "endpoints": [
       {
         "agencyId": "golden-gate-transit",
+        "stationName": "Santa Rosa Transit Mall",
+        "stationId": "santa-rosa-transit-mall"
+      },
+      {
+        "agencyId": "mendocino-transit",
         "stationName": "Santa Rosa Transit Mall",
         "stationId": "santa-rosa-transit-mall"
       },
@@ -7838,9 +7843,13 @@
         "layout": "vertical"
       },
       "santa-rosa-citybus": {
-        "dx": 86,
-        "dy": 28,
+        "dx": -86,
+        "dy": 68,
         "layout": "vertical"
+      },
+      "mendocino-transit": {
+        "dx": 0,
+        "dy": 36
       },
       "golden-gate-transit": {
         "dx": -65,
@@ -8328,6 +8337,78 @@
         "feedStopIds": [
           "11667241",
           "11667973"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "humboldt-transit-mendocino-transit-ukiah",
+    "endpoints": [
+      {
+        "agencyId": "humboldt-transit",
+        "stationName": "Ukiah",
+        "stationId": "ukiah",
+        "feedStopIds": [
+          "39",
+          "46"
+        ]
+      },
+      {
+        "agencyId": "mendocino-transit",
+        "stationName": "Pear Tree Center",
+        "stationId": "pear-tree",
+        "feedStopIds": [
+          "28228",
+          "28229",
+          "4212448",
+          "9185",
+          "9232"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mendocino-transit": {
+        "dx": -51.65,
+        "dy": -28
+      },
+      "humboldt-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "humboldt-transit-mendocino-transit-willits-af4430b2b458",
+    "endpoints": [
+      {
+        "agencyId": "humboldt-transit",
+        "stationName": "Willits",
+        "stationId": "willits"
+      },
+      {
+        "agencyId": "mendocino-transit",
+        "stationName": "JD Redhouse & Co",
+        "feedStopIds": [
+          "9096"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "humboldt-transit-mendocino-transit-willits-e6e4b826c375",
+    "endpoints": [
+      {
+        "agencyId": "humboldt-transit",
+        "stationName": "Willits",
+        "stationId": "willits"
+      },
+      {
+        "agencyId": "mendocino-transit",
+        "stationName": "Willits Post Office",
+        "feedStopIds": [
+          "27817",
+          "27821",
+          "9095"
         ]
       }
     ]
@@ -10965,6 +11046,54 @@
     }
   },
   {
+    "id": "mendocino-transit-sonoma-county-transit-sebastopoltransithub",
+    "endpoints": [
+      {
+        "agencyId": "mendocino-transit",
+        "stationName": "Bodega Ave & Main St",
+        "feedStopIds": [
+          "9245",
+          "9256"
+        ]
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Sebastopol Transit Hub",
+        "stationId": "sebastopol"
+      }
+    ]
+  },
+  {
+    "id": "mendocino-transit-sonoma-county-transit-sonomacountyairport",
+    "endpoints": [
+      {
+        "agencyId": "mendocino-transit",
+        "stationName": "Sonoma County Airport",
+        "stationId": "sonoma-county-airport"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Sonoma County Airport",
+        "stationId": "airport",
+        "feedStopIds": [
+          "11676795",
+          "11676796",
+          "11676797"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mendocino-transit": {
+        "dx": -51.65,
+        "dy": -28
+      },
+      "sonoma-county-transit": {
+        "dx": -49.65,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "merced-the-bus-stanislaus-regional-transit-turlock-transit-montevistacrossings",
     "endpoints": [
       {
@@ -13209,16 +13338,28 @@
           "11657310",
           "11659677"
         ]
+      },
+      {
+        "agencyId": "mendocino-transit",
+        "stationName": "Santa Rosa Transit Mall",
+        "stationId": "santa-rosa-transit-mall"
       }
     ],
     "badgeOffsets": {
       "santa-rosa-citybus": {
-        "dx": 59.35,
-        "dy": 28
+        "dx": -59,
+        "dy": 48,
+        "layout": "vertical"
       },
       "smart": {
-        "dx": -65.05,
-        "dy": 0
+        "dx": -65,
+        "dy": -28,
+        "layout": "vertical"
+      },
+      "mendocino-transit": {
+        "dx": -67,
+        "dy": -48,
+        "layout": "vertical"
       }
     }
   },
@@ -13273,16 +13414,32 @@
           "11657321",
           "12200795"
         ]
+      },
+      {
+        "agencyId": "mendocino-transit",
+        "stationName": "Coddingtown Mall",
+        "stationId": "coddingtown",
+        "feedStopIds": [
+          "811184",
+          "9249"
+        ]
       }
     ],
     "badgeOffsets": {
       "santa-rosa-citybus": {
-        "dx": 51.65,
-        "dy": -28
+        "dx": 52,
+        "dy": -48,
+        "layout": "vertical"
       },
       "sonoma-county-transit": {
         "dx": 0,
-        "dy": -44
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "mendocino-transit": {
+        "dx": -67,
+        "dy": -28,
+        "layout": "vertical"
       }
     }
   },
@@ -13735,8 +13892,13 @@
     ]
   },
   {
-    "id": "smart-sonoma-county-transit-sonomacountyairport",
+    "id": "mendocino-transit-smart-sonoma-county-transit-sonomacountyairport",
     "endpoints": [
+      {
+        "agencyId": "mendocino-transit",
+        "stationName": "Sonoma County Airport",
+        "stationId": "sonoma-county-airport"
+      },
       {
         "agencyId": "smart",
         "stationName": "Sonoma County Airport",
@@ -13751,7 +13913,17 @@
           "11677108"
         ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "mendocino-transit": {
+        "dx": -59.35,
+        "dy": 0
+      },
+      "smart": {
+        "dx": 49.65,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "smart-sonoma-county-transit-windsor",
