@@ -866,7 +866,8 @@ closure does not.
 A proxy's last good copy of a partial source never pushes one.
 
 The incident key comes from the date alone (namespace `stated-closure`), so new
-wording, a new ID, a repost or a second source never pushes that day again. A
+wording, a new ID, a repost, a second source or a change of language never pushes that day
+again. The row follows the rider to a new language, which sends its one all-clear. A
 complete source's suspension for the same single day shares the key. A row pushed
 earlier that day under the notice's own key moves to the date's key when it is read,
 and so keeps its one all-clear. While a rider holds today's row, no other severe

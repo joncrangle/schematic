@@ -71,7 +71,7 @@ import { ROUTE_LOSS_TRIP_COUNT } from "~/domain/alerts/routeLossTrips";
 import { stableAlertFallbackId } from "~/domain/alerts/stableAlertId";
 import type { DecodedFeed, GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { SEVERITY_COLORS, SEVERITY_RANK, SeverityLadder, type Severity } from "~/domain/severity";
-import type { UiLocale } from "~/domain/locale";
+import { resolveContentLocale, type UiLocale } from "~/domain/locale";
 import {
   composeAlertLanguageData,
   alertEffectName as effectName,
@@ -2394,19 +2394,26 @@ function interpretReading(feed: DecodedFeed, options: InterpretSnapshotOptions):
     closureTimeZone,
     options,
   );
+  const alerts = withListedOutages(
+    interpretationConfig(options).reconcilePublishedRestorations
+      ? reconcilePublishedRestorations(interpretedAlerts, now, keptOpen)
+      : interpretedAlerts,
+    outages,
+    now,
+    stationResolutionOptions(options),
+  );
+  const locale = resolveContentLocale(options.locale, options.manifest?.locale);
+  const closureTitles = new Map(closures.map(({ alert, titleIn }) => [alert.id, titleIn(locale)]));
   return {
     agencyId: options.agencyId,
     sourceUpdatedAt: feed.header.timestamp,
     generatedAt: now,
     freshness: freshnessFromReceipt(feed.header.timestamp, options.feedIsStale),
-    alerts: withListedOutages(
-      interpretationConfig(options).reconcilePublishedRestorations
-        ? reconcilePublishedRestorations(interpretedAlerts, now, keptOpen)
-        : interpretedAlerts,
-      outages,
-      now,
-      stationResolutionOptions(options),
-    ),
+    // Only once every rule has read the English title, so no language changes a reading.
+    alerts: alerts.map((alert) => {
+      const title = closureTitles.get(alert.id);
+      return title ? { ...alert, title } : alert;
+    }),
   };
 }
 

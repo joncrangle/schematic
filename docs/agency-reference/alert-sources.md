@@ -2010,7 +2010,8 @@ These run after decoding, for direct and daemon sources alike:
 - **`statedClosures`** for full-day closures of the whole agency that the
   operator states, with a definite date or named holiday, on a page production
   can't read or in wording the reader can't parse. Each entry has a `date` (`YYYY-MM-DD`), the operator's exact
-  `text` and the page's `url`. It shows as upcoming, then as a severe closure on
+  `text` and the page's `url`. Core titles it with the date in the rider's language and leaves
+  `text` as published. It shows as upcoming, then as a severe closure on
   its local day, even when every source fails or the agency has none, in which case
   the app still says live alerts are unavailable. Boards drop that service day's
   timetable calls, but never one with a live estimate. It only adds to the alerts: the

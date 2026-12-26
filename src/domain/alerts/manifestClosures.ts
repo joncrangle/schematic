@@ -1,5 +1,8 @@
 import type { AgencyManifest, AlertInterpretationConfig } from "~/agencies/types";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
+import { DEFAULT_UI_LOCALE, type UiLocale } from "~/domain/locale";
+import { formatLocaleMessage, getLocaleMessages } from "~/domain/localeMessages";
+import { closedDayName } from "./closureEnd";
 import { type DatedPart, dayPeriod, localDate, partId } from "./datedSentences";
 import { periodsForAlert } from "./periods";
 import { addedClosures } from "./statedClosures";
@@ -8,6 +11,8 @@ type StatedClosure = NonNullable<AlertInterpretationConfig["statedClosures"]>[nu
 
 export interface ManifestClosure {
   readonly day: number;
+  /** Its title as riders of a language read it. The alert keeps the English one, for the rules. */
+  readonly titleIn: (locale: UiLocale) => string;
   readonly alert: DatedPart & { readonly startsAt: number; readonly endsAt: number };
 }
 
@@ -40,15 +45,22 @@ export function manifestClosures(
     const base: GenericAlert = { id, title: text, startsAt: 0, updatedAt: now };
     const period = dayPeriod(base, day, timeZone);
     if (!period || now >= period.endsAt) return [];
-    const named = new Date(day).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+    const titleIn = (locale: UiLocale) => {
+      const { network, routes } = getLocaleMessages(locale).recordedClosure;
+      // The operator's words name the routes, which a manifest knows only by id.
+      return formatLocaleMessage(routeIds ? routes : network, {
+        date: closedDayName(date, locale, "numeric"),
+        text,
+      });
+    };
     return [
       {
         day,
+        titleIn,
         alert: {
           ...base,
           incidentIdentity: recordedClosureIdentity(date, routeIds),
-          // The operator's words name the routes, which a manifest knows only by id.
-          title: routeIds ? `${named}: ${text}` : `No service on ${named}.`,
+          title: titleIn(DEFAULT_UI_LOCALE),
           description: `${text}\n\n[Details](${url})`,
           statedClosure: true,
           effect: "NO_SERVICE",
