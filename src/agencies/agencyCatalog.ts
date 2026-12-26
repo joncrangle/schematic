@@ -667,6 +667,8 @@ import rosevilleTransitManifestRaw from "./us/ca/roseville-transit/manifest.json
 import rosevilleTransitSchematicRaw from "./us/ca/roseville-transit/schematic.json";
 import butteBLineManifestRaw from "./us/ca/butte-b-line/manifest.json";
 import butteBLineSchematicRaw from "./us/ca/butte-b-line/schematic.json";
+import westcatManifestRaw from "./us/ca/westcat/manifest.json";
+import westcatSchematicRaw from "./us/ca/westcat/schematic.json";
 import westHollywoodCitylineManifestRaw from "./us/ca/west-hollywood-cityline/manifest.json";
 import westHollywoodCitylineSchematicRaw from "./us/ca/west-hollywood-cityline/schematic.json";
 import uclaBruinbusManifestRaw from "./us/ca/ucla-bruinbus/manifest.json";
@@ -1443,6 +1445,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(wegoManifestRaw, wegoSchematicRaw),
   lazyDefinition(culverCitybusManifestRaw, culverCitybusSchematicRaw),
   lazyDefinition(calabasasTransitManifestRaw, calabasasTransitSchematicRaw),
+  lazyDefinition(westcatManifestRaw, westcatSchematicRaw),
   lazyDefinition(westHollywoodCitylineManifestRaw, westHollywoodCitylineSchematicRaw),
   lazyDefinition(santaMariaRegionalTransitManifestRaw, santaMariaRegionalTransitSchematicRaw),
   lazyDefinition(rosevilleTransitManifestRaw, rosevilleTransitSchematicRaw),

@@ -1,0 +1,619 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1520,
+  "lines": [
+    {
+      "id": "11",
+      "name": "Route 11",
+      "color": "#1B8DC3",
+      "points": [
+        {
+          "x": 640,
+          "y": 510
+        },
+        {
+          "x": 640,
+          "y": 290
+        },
+        {
+          "x": 760,
+          "y": 170
+        },
+        {
+          "x": 920,
+          "y": 170
+        }
+      ]
+    },
+    {
+      "id": "30Z",
+      "name": "30Z",
+      "color": "#00A650",
+      "points": [
+        {
+          "x": 640,
+          "y": 510
+        },
+        {
+          "x": 1240,
+          "y": 510
+        }
+      ]
+    },
+    {
+      "id": "JX",
+      "name": "JX",
+      "color": "#F68121",
+      "points": [
+        {
+          "x": 480,
+          "y": 510
+        },
+        {
+          "x": 640,
+          "y": 510
+        },
+        {
+          "x": 1060,
+          "y": 930
+        },
+        {
+          "x": 1060,
+          "y": 990
+        },
+        {
+          "x": 900,
+          "y": 1150
+        },
+        {
+          "x": 640,
+          "y": 1150
+        }
+      ]
+    },
+    {
+      "id": "Lynx",
+      "name": "Lynx",
+      "color": "#8B0305",
+      "points": [
+        {
+          "x": 654,
+          "y": 410
+        },
+        {
+          "x": 654,
+          "y": 504
+        },
+        {
+          "x": 1080,
+          "y": 930
+        },
+        {
+          "x": 1080,
+          "y": 1330
+        }
+      ]
+    },
+    {
+      "id": "JPX",
+      "name": "JPX",
+      "color": "#B45309",
+      "points": [
+        {
+          "x": 654,
+          "y": 510
+        },
+        {
+          "x": 654,
+          "y": 690
+        },
+        {
+          "x": 754,
+          "y": 790
+        },
+        {
+          "x": 754,
+          "y": 1056
+        },
+        {
+          "x": 660,
+          "y": 1150
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "C3",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 626,
+          "y": 510
+        },
+        {
+          "x": 626,
+          "y": 790
+        },
+        {
+          "x": 480,
+          "y": 936
+        },
+        {
+          "x": 480,
+          "y": 1010
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "name": "J",
+      "color": "#5AAA47",
+      "points": [
+        {
+          "x": 640,
+          "y": 510
+        },
+        {
+          "x": 640,
+          "y": 1150
+        },
+        {
+          "x": 740,
+          "y": 1050
+        },
+        {
+          "x": 740,
+          "y": 930
+        },
+        {
+          "x": 640,
+          "y": 830
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "crockett",
+      "name": "Crockett",
+      "x": 920,
+      "y": 170,
+      "lines": ["11"],
+      "label": {
+        "x": 950,
+        "y": 175,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rodeo",
+      "name": "Rodeo",
+      "x": 640,
+      "y": 310,
+      "lines": ["11"],
+      "label": {
+        "x": 612,
+        "y": 315,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rodeo-park-and-ride",
+      "name": "Rodeo Park & Ride",
+      "x": 647,
+      "y": 410,
+      "lines": ["11", "Lynx"],
+      "label": {
+        "x": 690,
+        "y": 415,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hercules-transit-center",
+      "name": "Hercules Transit Center",
+      "x": 640,
+      "y": 510,
+      "lines": ["J", "JX", "JPX", "C3", "30Z", "11", "Lynx"],
+      "label": {
+        "x": 592,
+        "y": 475,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hercules-waterfront",
+      "name": "Waterfront",
+      "x": 480,
+      "y": 510,
+      "lines": ["JX"],
+      "label": {
+        "x": 452,
+        "y": 515,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "martinez-amtrak",
+      "name": "Martinez Amtrak",
+      "x": 1240,
+      "y": 510,
+      "lines": ["30Z"],
+      "label": {
+        "x": 1240,
+        "y": 552,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "va-martinez",
+      "name": "VA Medical Center",
+      "x": 960,
+      "y": 510,
+      "lines": ["30Z"],
+      "label": {
+        "x": 960,
+        "y": 478,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pinole",
+      "name": "Pinole",
+      "x": 640,
+      "y": 630,
+      "lines": ["J", "C3", "JPX"],
+      "label": {
+        "x": 588,
+        "y": 635,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tara-hills",
+      "name": "Tara Hills",
+      "x": 633,
+      "y": 750,
+      "lines": ["J", "C3"],
+      "label": {
+        "x": 590,
+        "y": 755,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "contra-costa-college",
+      "name": "Contra Costa College",
+      "x": 480,
+      "y": 1010,
+      "lines": ["C3"],
+      "label": {
+        "x": 480,
+        "y": 1054,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hilltop",
+      "name": "Hilltop Mall",
+      "x": 640,
+      "y": 930,
+      "lines": ["J"],
+      "label": {
+        "x": 612,
+        "y": 935,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "richmond-parkway-transit-center",
+      "name": "Richmond Parkway Transit Center",
+      "x": 747,
+      "y": 950,
+      "lines": ["J", "JPX"],
+      "label": {
+        "x": 790,
+        "y": 955,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "el-cerrito-del-norte",
+      "name": "El Cerrito del Norte BART",
+      "x": 640,
+      "y": 1150,
+      "lines": ["J", "JX", "JPX"],
+      "label": {
+        "x": 600,
+        "y": 1155,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "salesforce-transit-center",
+      "name": "San Francisco Salesforce Transit Center",
+      "x": 1080,
+      "y": 1330,
+      "lines": ["Lynx"],
+      "label": {
+        "x": 1050,
+        "y": 1335,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "11": ["hercules-transit-center", "rodeo-park-and-ride", "rodeo", "crockett"],
+    "30Z": ["hercules-transit-center", "va-martinez", "martinez-amtrak"],
+    "JX": ["hercules-waterfront", "hercules-transit-center", "el-cerrito-del-norte"],
+    "Lynx": ["rodeo-park-and-ride", "hercules-transit-center", "salesforce-transit-center"],
+    "JPX": [
+      "hercules-transit-center",
+      "pinole",
+      "richmond-parkway-transit-center",
+      "el-cerrito-del-norte"
+    ],
+    "C3": ["hercules-transit-center", "pinole", "tara-hills", "contra-costa-college"],
+    "J": ["hercules-transit-center", "pinole", "tara-hills", "hilltop", "el-cerrito-del-norte"]
+  },
+  "branchSequences": {
+    "J": [["tara-hills", "richmond-parkway-transit-center", "el-cerrito-del-norte"]]
+  },
+  "stationAliases": {
+    "code:25018": "crockett",
+    "code:25506": "crockett",
+    "code:25507": "crockett",
+    "code:25555": "crockett",
+    "code:2119": "rodeo",
+    "code:25503": "rodeo",
+    "code:25013": "rodeo",
+    "code:2120": "rodeo",
+    "code:25022": "rodeo",
+    "code:25509": "rodeo",
+    "code:25510": "rodeo",
+    "code:2121": "rodeo-park-and-ride",
+    "code:25501": "hercules-transit-center",
+    "code:2162": "martinez-amtrak",
+    "code:2158": "va-martinez",
+    "code:2101": "pinole",
+    "code:2116": "pinole",
+    "code:2106": "tara-hills",
+    "code:2112": "tara-hills",
+    "code:25550": "contra-costa-college",
+    "code:293": "hilltop",
+    "code:210148": "richmond-parkway-transit-center",
+    "code:2131": "el-cerrito-del-norte",
+    "code:2132": "el-cerrito-del-norte",
+    "code:2133": "el-cerrito-del-norte",
+    "code:2125": "salesforce-transit-center",
+    "code:2989": "hercules-waterfront"
+  },
+  "badges": [
+    {
+      "line": "11",
+      "num": "11",
+      "x": 676,
+      "y": 205,
+      "color": "#1B8DC3",
+      "textColor": "#000000"
+    },
+    {
+      "line": "30Z",
+      "num": "30Z",
+      "x": 1100,
+      "y": 542,
+      "color": "#00A650",
+      "textColor": "#000000"
+    },
+    {
+      "line": "JX",
+      "num": "JX",
+      "x": 850,
+      "y": 1116,
+      "color": "#F68121",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Lynx",
+      "num": "Lynx",
+      "x": 1116,
+      "y": 1130,
+      "color": "#8B0305",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "JPX",
+      "num": "JPX",
+      "x": 790,
+      "y": 830,
+      "color": "#B45309",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "C3",
+      "num": "C3",
+      "x": 520,
+      "y": 852,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "J",
+      "num": "J",
+      "x": 606,
+      "y": 1040,
+      "color": "#5AAA47",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 240,
+      "maxX": 1380,
+      "minY": 0,
+      "maxY": 1510
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.2662,
+    "refLonEast": -122.139471283398,
+    "refXWest": 640,
+    "refXEast": 1240,
+    "refLatNorth": 38.052447510640064,
+    "refLatSouth": 37.92520874,
+    "refYNorth": 170,
+    "refYSouth": 1150
+  },
+  "stationIndex": [
+    {
+      "id": "25550",
+      "schematicId": "contra-costa-college",
+      "name": "Contra Costa College",
+      "lat": 37.970892407368694,
+      "lon": -122.3405784248994,
+      "lines": ["C3"],
+      "platformIds": ["25550"],
+      "departureRouteIds": ["C3"]
+    },
+    {
+      "id": "crockett",
+      "schematicId": "crockett",
+      "name": "Crockett",
+      "lat": 38.05571565366719,
+      "lon": -122.22008781359919,
+      "lines": ["11"],
+      "platformIds": ["25018", "25506", "25507", "25555"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "el-cerrito-del-norte",
+      "schematicId": "el-cerrito-del-norte",
+      "name": "El Cerrito del Norte BART",
+      "lat": 37.92520874,
+      "lon": -122.3170923,
+      "lines": ["J", "JPX", "JX"],
+      "platformIds": ["2131", "2132", "2133"],
+      "departureRouteIds": ["J", "JPX", "JX"]
+    },
+    {
+      "id": "25501",
+      "schematicId": "hercules-transit-center",
+      "name": "Hercules Transit Center",
+      "lat": 38.0128,
+      "lon": -122.2662,
+      "lines": ["11", "30Z", "C3", "J", "JPX", "JX", "Lynx"],
+      "platformIds": ["25501"],
+      "departureRouteIds": ["10", "11", "12", "15", "19", "30Z", "C3", "J", "JPX", "JX", "Lynx"]
+    },
+    {
+      "id": "293",
+      "schematicId": "hilltop",
+      "name": "Hilltop Mall",
+      "lat": 37.97958608132332,
+      "lon": -122.32949863942295,
+      "lines": ["J"],
+      "platformIds": ["293"],
+      "departureRouteIds": ["19", "J"]
+    },
+    {
+      "id": "2162",
+      "schematicId": "martinez-amtrak",
+      "name": "Martinez Amtrak",
+      "lat": 38.0189813695363,
+      "lon": -122.139471283398,
+      "lines": ["30Z"],
+      "platformIds": ["2162"],
+      "departureRouteIds": ["30Z"]
+    },
+    {
+      "id": "pinole",
+      "schematicId": "pinole",
+      "name": "Pinole",
+      "lat": 38.00738862684409,
+      "lon": -122.28816906851364,
+      "lines": ["C3", "J", "JPX"],
+      "platformIds": ["2101", "2116"],
+      "departureRouteIds": ["19", "C3", "J", "JPX"]
+    },
+    {
+      "id": "210148",
+      "schematicId": "richmond-parkway-transit-center",
+      "name": "Richmond Parkway Transit Center",
+      "lat": 37.98634,
+      "lon": -122.31657,
+      "lines": ["J", "JPX"],
+      "platformIds": ["210148"],
+      "departureRouteIds": ["16", "J", "JPX"]
+    },
+    {
+      "id": "rodeo",
+      "schematicId": "rodeo",
+      "name": "Rodeo",
+      "lat": 38.02982357729209,
+      "lon": -122.2661784120336,
+      "lines": ["11"],
+      "platformIds": ["2119", "2120", "25013", "25022", "25503", "25509", "25510"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "2121",
+      "schematicId": "rodeo-park-and-ride",
+      "name": "Rodeo Park & Ride",
+      "lat": 38.023315508050956,
+      "lon": -122.26294032008626,
+      "lines": ["11", "Lynx"],
+      "platformIds": ["2121"],
+      "departureRouteIds": ["11", "15", "Lynx"]
+    },
+    {
+      "id": "2125",
+      "schematicId": "salesforce-transit-center",
+      "name": "San Francisco Salesforce Transit Center",
+      "lat": 37.790020686579055,
+      "lon": -122.39596857261839,
+      "lines": ["Lynx"],
+      "platformIds": ["2125"],
+      "departureRouteIds": ["Lynx"]
+    },
+    {
+      "id": "tara-hills",
+      "schematicId": "tara-hills",
+      "name": "Tara Hills",
+      "lat": 37.999457724919196,
+      "lon": -122.32312564301519,
+      "lines": ["C3", "J"],
+      "platformIds": ["2106", "2112"],
+      "departureRouteIds": ["C3", "J"]
+    },
+    {
+      "id": "2158",
+      "schematicId": "va-martinez",
+      "name": "VA Medical Center",
+      "lat": 37.99414,
+      "lon": -122.11445,
+      "lines": ["30Z"],
+      "platformIds": ["2158"],
+      "departureRouteIds": ["30Z"]
+    },
+    {
+      "id": "2989",
+      "schematicId": "hercules-waterfront",
+      "name": "Waterfront",
+      "lat": 38.0204,
+      "lon": -122.28522,
+      "lines": ["JX"],
+      "platformIds": ["2989"],
+      "departureRouteIds": ["JX"]
+    }
+  ]
+}

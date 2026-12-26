@@ -8124,6 +8124,28 @@
     ]
   },
   {
+    "id": "amtrak-westcat-martinez",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Martinez",
+        "feedStopIds": [
+          "MTZ"
+        ]
+      },
+      {
+        "agencyId": "westcat",
+        "stationName": "Martinez Amtrak",
+        "stationId": "martinez-amtrak",
+        "feedStopIds": [
+          "2162",
+          "25134",
+          "831034"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-westmoreland-transit-latrobe",
     "endpoints": [
       {
@@ -11409,12 +11431,18 @@
           "17994",
           "18002"
         ]
+      },
+      {
+        "agencyId": "westcat",
+        "stationName": "San Francisco Salesforce Transit Center",
+        "stationId": "salesforce-transit-center"
       }
     ],
     "badgeOffsets": {
       "presidio-go": {
-        "dx": -28,
-        "dy": 28
+        "dx": 0,
+        "dy": 60,
+        "layout": "vertical"
       },
       "samtrans": {
         "dx": 80,
@@ -11435,6 +11463,10 @@
         "dx": 86,
         "dy": -68,
         "layout": "vertical"
+      },
+      "westcat": {
+        "dx": 0,
+        "dy": 28
       }
     }
   },
