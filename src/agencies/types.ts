@@ -1302,7 +1302,10 @@ const gtfsRtFeedFields = {
   idNamespace: Schema.optional(FeedNamespaceSchema),
   /** Explicit media type for a GTFS-RT feed's Accept request header. */
   accept: Schema.optional(FeedAcceptSchema),
-  /** Resolve trip directions from static membership when vendor descriptors are unreliable. */
+  /**
+   * Resolve every trip's direction from the timetable, reading D1 for trips the bundled index
+   * lacks. Vehicles take a known trip's direction without it.
+   */
   tripDirectionSource: Schema.optional(Schema.Literal("static")),
   /** Take each route from the static trip, for a feed whose `route_id` comes from another export. */
   routeIdSource: Schema.optional(Schema.Literal("trip")),

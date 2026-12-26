@@ -53,6 +53,8 @@ export interface TripRoute {
 }
 export type TripRouteLookup = (
   tripIds: readonly string[],
+  /** Answer from the bundled trip index alone, for a refinement not worth a D1 read. */
+  options?: { readonly indexedOnly?: boolean },
 ) => Effect.Effect<ReadonlyMap<string, TripRoute>, unknown>;
 
 /** The static trip to read a prediction's facts from; a joined feed's own ID may name another trip. */

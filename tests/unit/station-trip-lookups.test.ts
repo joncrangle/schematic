@@ -90,6 +90,17 @@ describe("trip directions", () => {
   });
 });
 
+describe("index-only trip routes", () => {
+  it.each([true, false])("never reads the database (index deployed: %s)", async (deployed) => {
+    const { lookups, store } = fakes(deployed, { a: trip("r", 1) }, { b: trip("r") });
+    const result = await Effect.runPromise(
+      lookups.getRoutesForTrips(["a", "b"], { indexedOnly: true }),
+    );
+    expect([...result.keys()]).toEqual(deployed ? ["a"] : []);
+    expect(store.getRoutesForTrips).not.toHaveBeenCalled();
+  });
+});
+
 describe("trip directions from terminal rows", () => {
   const lookupsWithTerminal = (indexedTrip: ReturnType<typeof trip> | undefined) => {
     const { store, staticRoutes } = fakes(true, indexedTrip ? { a: indexedTrip } : {});
