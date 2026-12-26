@@ -2201,6 +2201,12 @@ IDs that stand for the whole system, such as `SYS`, so a notice naming one reach
 every rider. `idNamespace` applies the static
 feed's namespace to JSON and protobuf alert identities equally.
 
+A feed that numbers stops its own way declares `stopIdMap`, from every stop ID it publishes to
+the timetable's. List them all, because the same number can be another stop in the timetable.
+A stop left out widens the notice to its route, or to every rider when it has none. That last
+kind carries `sourceFields.unlistedStop`: rate it `degraded` in a manifest rule, or a closed stop
+reads as a network-wide suspension. Don't use `ignoredStopIds` for real stops.
+
 ## TransLoc messages
 
 The `transloc-messages` JSON parser reads Ride Systems `GetTwitterJSON` arrays.

@@ -804,6 +804,8 @@ export const AlertSourceSchema = Schema.Union([
     type: Schema.Literal("gtfs-rt"),
     idNamespace: Schema.optional(FeedNamespaceSchema),
     ignoredStopIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+    /** Every stop ID the feed publishes → the timetable's, for a feed that numbers stops its own way. */
+    stopIdMap: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
     /** Route IDs, as published, that stand for the whole network. A notice naming one is network-wide. */
     networkRouteIds: Schema.optional(NonEmptyStringArraySchema),
     stopIdAliases: Schema.optional(Schema.Literal("static-code")),

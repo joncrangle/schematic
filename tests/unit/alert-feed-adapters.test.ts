@@ -130,6 +130,41 @@ describe("alertFeedAdapters", () => {
     expect(alerts[0]?.targets).toEqual([]);
   });
 
+  it("moves a feed's own stop numbers to the timetable's, widening a notice for an unlisted one", async () => {
+    const url = "https://feeds.example.test/alerts";
+    const entity = (id: string, informed_entity: readonly object[]) => ({
+      id,
+      alert: { header_text: { translation: [{ text: "Stop closed" }] }, informed_entity },
+    });
+    const body = JSON.stringify({
+      header: { gtfs_realtime_version: "2.0", timestamp: NOW / 1_000 },
+      entity: [
+        entity("listed", [{ stop_id: "1000" }]),
+        entity("unlisted on a route", [{ route_id: "3", stop_id: "3151" }]),
+        entity("unlisted alone", [{ stop_id: "1000" }, { stop_id: "3151" }]),
+      ],
+    });
+
+    const { alerts } = await Effect.runPromise(
+      alertFeedAdapters["gtfs-rt"](
+        { type: "gtfs-rt", format: "json", url, stopIdMap: { "1000": "3151" } },
+        passThroughCtx({ [url]: body }),
+      ),
+    );
+
+    expect(
+      alerts.map(({ targets, affectedStations, sourceFields }) => ({
+        targets,
+        affectedStations,
+        unlistedStop: sourceFields?.unlistedStop,
+      })),
+    ).toEqual([
+      { targets: [{ stopId: "3151" }], affectedStations: ["3151"], unlistedStop: undefined },
+      { targets: [{ routeId: "3" }], affectedStations: [], unlistedStop: undefined },
+      { targets: [], affectedStations: [], unlistedStop: true },
+    ]);
+  });
+
   it("threads maxAgeMinutes into rss expiry", async () => {
     const publishedAt = "Sat, 29 Aug 2026 10:00:00 GMT";
     const ctx = passThroughCtx({
