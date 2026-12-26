@@ -1048,6 +1048,17 @@
       },
       "tripBuckets": 1
     },
+    "connect-douglas": {
+      "sourceHash": "afe2a55dc3690410522698bfc06deb553a21ea2a7322b3c35d547a61c2403e1b",
+      "generation": "e77a34954a33d4b3e66ea361b61d1ff7548cbac9af826ffa4ae598c799e2f7ce",
+      "trips": {
+        "0": {
+          "hash": "9c72238dd4383a2a5c23c3c41529319de2db4c1e112cd9a87f546fd298376ba8",
+          "bytes": 1453
+        }
+      },
+      "tripBuckets": 1
+    },
     "connect-transit": {
       "sourceHash": "7cc1f40e62abef3df18d1d2d5646d41e0758ebbec26f8c241f478e48c3b0bd5c",
       "generation": "8ebcc2f6a3972d1360b6394a6f49b5b741ccd325ffe025ac041626c458954e9e",
