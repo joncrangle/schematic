@@ -160,7 +160,9 @@ function scheduledRouteId(feed: SwiftlyFeed): (routeId: string) => string {
 
 /** The schedule's id for a stop the feed states. */
 function scheduledStopId(feed: SwiftlyFeed, stop: { id: string; code?: unknown }): string {
-  return feed.stopIdSource === "code" ? askedName(stop) : stop.id;
+  return (
+    feed.stopIdOverrides?.[stop.id] ?? (feed.stopIdSource === "code" ? askedName(stop) : stop.id)
+  );
 }
 
 /** The schedule's number for a direction the feed states. */
@@ -372,7 +374,10 @@ export function createSwiftlyRealtimeSource(
                     timestamp: v.loc.time * 1000,
                     bearing: v.loc.heading,
                     // Vehicles state no stop code to join on.
-                    stopId: options.feed.stopIdSource === "code" ? undefined : v.nextStopId,
+                    stopId:
+                      options.feed.stopIdSource === "code" || !v.nextStopId
+                        ? undefined
+                        : scheduledStopId(options.feed, { id: v.nextStopId }),
                   }))
               : [];
           return {
