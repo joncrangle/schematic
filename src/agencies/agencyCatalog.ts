@@ -352,6 +352,8 @@ import saguenayManifestRaw from "./ca/qc/saguenay/manifest.json";
 import saguenaySchematicRaw from "./ca/qc/saguenay/schematic.json";
 import stcPierreDeSaurelManifestRaw from "./ca/qc/stc-pierre-de-saurel/manifest.json";
 import stcPierreDeSaurelSchematicRaw from "./ca/qc/stc-pierre-de-saurel/schematic.json";
+import mrcMontcalmManifestRaw from "./ca/qc/mrc-montcalm/manifest.json";
+import mrcMontcalmSchematicRaw from "./ca/qc/mrc-montcalm/schematic.json";
 import frederictonManifestRaw from "./ca/nb/fredericton/manifest.json";
 import frederictonSchematicRaw from "./ca/nb/fredericton/schematic.json";
 import sunshineCoastManifestRaw from "./ca/bc/sunshine-coast/manifest.json";
@@ -1261,6 +1263,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
 
   lazyDefinition(saguenayManifestRaw, saguenaySchematicRaw),
   lazyDefinition(stcPierreDeSaurelManifestRaw, stcPierreDeSaurelSchematicRaw),
+  lazyDefinition(mrcMontcalmManifestRaw, mrcMontcalmSchematicRaw),
   lazyDefinition(frederictonManifestRaw, frederictonSchematicRaw),
 
   lazyDefinition(pembertonManifestRaw, pembertonSchematicRaw),
