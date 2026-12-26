@@ -1,0 +1,543 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "1354",
+      "name": "US 2 Commuter",
+      "color": "#006B37",
+      "points": [
+        {
+          "x": 1100,
+          "y": 500
+        },
+        {
+          "x": 940,
+          "y": 500
+        },
+        {
+          "x": 640,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "1382",
+      "name": "Jay-Lyn",
+      "color": "#F8D657",
+      "points": [
+        {
+          "x": 1000,
+          "y": 140
+        },
+        {
+          "x": 1100,
+          "y": 240
+        },
+        {
+          "x": 1100,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "1387",
+      "name": "Greenleaf",
+      "color": "#8B8D80",
+      "points": [
+        {
+          "x": 1100,
+          "y": 240
+        },
+        {
+          "x": 1100,
+          "y": 760
+        },
+        {
+          "x": 1000,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "3182",
+      "name": "Route 100 Commuter",
+      "color": "#2275A4",
+      "points": [
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 520,
+          "y": 460
+        },
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 420,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "77851",
+      "name": "Mountain Road Shuttle",
+      "color": "#C4272F",
+      "points": [
+        {
+          "x": 220,
+          "y": 360
+        },
+        {
+          "x": 420,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "77662",
+      "name": "St Albans Downtown",
+      "color": "#F06C29",
+      "points": [
+        {
+          "x": 160,
+          "y": 140
+        },
+        {
+          "x": 340,
+          "y": 140
+        },
+        {
+          "x": 340,
+          "y": 260
+        },
+        {
+          "x": 160,
+          "y": 260
+        },
+        {
+          "x": 160,
+          "y": 140
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "food-city",
+      "name": "Food City & City Hall",
+      "x": 160,
+      "y": 140,
+      "lines": ["77662"],
+      "label": {
+        "x": 160,
+        "y": 105,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nw-medical",
+      "name": "NW Medical Center",
+      "x": 340,
+      "y": 140,
+      "lines": ["77662"],
+      "label": {
+        "x": 340,
+        "y": 105,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-st-albans",
+      "name": "Walmart St. Albans",
+      "x": 340,
+      "y": 260,
+      "lines": ["77662"],
+      "label": {
+        "x": 372,
+        "y": 264,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mansfield",
+      "name": "Mansfield Base Lodge",
+      "x": 220,
+      "y": 360,
+      "lines": ["77851"],
+      "label": {
+        "x": 220,
+        "y": 325,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stowe",
+      "name": "Stowe Town Hall",
+      "x": 420,
+      "y": 560,
+      "lines": ["77851", "3182"],
+      "label": {
+        "x": 390,
+        "y": 575,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "morrisville",
+      "name": "Price Chopper Morrisville",
+      "x": 520,
+      "y": 320,
+      "lines": ["3182"],
+      "label": {
+        "x": 520,
+        "y": 285,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "waterbury",
+      "name": "Waterbury State Office",
+      "x": 420,
+      "y": 780,
+      "lines": ["3182"],
+      "label": {
+        "x": 420,
+        "y": 818,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "st-johnsbury",
+      "name": "St. Johnsbury Welcome Center",
+      "x": 1100,
+      "y": 500,
+      "lines": ["1354", "1382", "1387"],
+      "label": {
+        "x": 1070,
+        "y": 466,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-danville",
+      "name": "West Danville Park & Ride",
+      "x": 940,
+      "y": 500,
+      "lines": ["1354"],
+      "label": {
+        "x": 952,
+        "y": 546,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "plainfield",
+      "name": "Plainfield Park & Ride",
+      "x": 800,
+      "y": 640,
+      "lines": ["1354"],
+      "label": {
+        "x": 832,
+        "y": 652,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "montpelier",
+      "name": "Montpelier Transit Center",
+      "x": 640,
+      "y": 800,
+      "lines": ["1354"],
+      "label": {
+        "x": 640,
+        "y": 838,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lyndon-campus",
+      "name": "VTSU Lyndon",
+      "x": 1000,
+      "y": 140,
+      "lines": ["1382"],
+      "label": {
+        "x": 970,
+        "y": 140,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lyndonville",
+      "name": "Darling Inn Lyndonville",
+      "x": 1100,
+      "y": 240,
+      "lines": ["1382", "1387"],
+      "label": {
+        "x": 1070,
+        "y": 250,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "woodsville",
+      "name": "Walmart Woodsville NH",
+      "x": 1000,
+      "y": 860,
+      "lines": ["1387"],
+      "label": {
+        "x": 1000,
+        "y": 898,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1354": ["st-johnsbury", "west-danville", "plainfield", "montpelier"],
+    "1382": ["lyndon-campus", "lyndonville", "st-johnsbury"],
+    "1387": ["lyndonville", "st-johnsbury", "woodsville"],
+    "3182": ["morrisville", "stowe", "waterbury"],
+    "77851": ["mansfield", "stowe"],
+    "77662": ["food-city", "nw-medical", "walmart-st-albans"]
+  },
+  "badges": [
+    {
+      "line": "1354",
+      "num": "2",
+      "x": 842,
+      "y": 544,
+      "color": "#006B37",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1382",
+      "num": "JL",
+      "x": 1132,
+      "y": 360,
+      "color": "#F8D657",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1387",
+      "num": "GL",
+      "x": 1132,
+      "y": 660,
+      "color": "#8B8D80",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3182",
+      "num": "100",
+      "x": 552,
+      "y": 400,
+      "color": "#2275A4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77851",
+      "num": "108",
+      "x": 342,
+      "y": 440,
+      "color": "#C4272F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77662",
+      "num": "110",
+      "x": 130,
+      "y": 200,
+      "color": "#F06C29",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1200,
+      "minY": 60,
+      "maxY": 940
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -73.08745,
+    "refLonEast": -72.01557,
+    "refXWest": 160,
+    "refXEast": 1100,
+    "refLatNorth": 44.8121,
+    "refLatSouth": 44.1411,
+    "refYNorth": 140,
+    "refYSouth": 860
+  },
+  "stationAliases": {
+    "id:4259070": "food-city",
+    "id:4259086": "food-city",
+    "id:4259095": "nw-medical",
+    "id:4259099": "walmart-st-albans",
+    "id:4262583": "mansfield",
+    "id:769734": "stowe",
+    "id:2615507": "stowe",
+    "id:4262609": "stowe",
+    "id:769750": "morrisville",
+    "id:2615505": "waterbury",
+    "id:2574503": "montpelier",
+    "id:769647": "plainfield",
+    "id:769653": "west-danville",
+    "id:769651": "st-johnsbury",
+    "id:770133": "lyndon-campus",
+    "id:770114": "lyndonville",
+    "id:770304": "woodsville"
+  },
+  "stationIndex": [
+    {
+      "id": "770114",
+      "schematicId": "lyndonville",
+      "name": "Darling Inn Lyndonville",
+      "lat": 44.534908679122,
+      "lon": -72.004136734953,
+      "lines": ["1382", "1387"],
+      "platformIds": ["770114"],
+      "departureRouteIds": ["1382", "1387"]
+    },
+    {
+      "id": "food-city",
+      "schematicId": "food-city",
+      "name": "Food City & City Hall",
+      "lat": 44.8121,
+      "lon": -73.08745,
+      "lines": ["77662"],
+      "platformIds": ["4259070", "4259086"],
+      "departureRouteIds": ["77661", "77662", "77663"]
+    },
+    {
+      "id": "4262583",
+      "schematicId": "mansfield",
+      "name": "Mansfield Base Lodge",
+      "lat": 44.529152949,
+      "lon": -72.784034882,
+      "lines": ["77851"],
+      "platformIds": ["4262583"],
+      "departureRouteIds": ["77851"]
+    },
+    {
+      "id": "2574503",
+      "schematicId": "montpelier",
+      "name": "Montpelier Transit Center",
+      "lat": 44.26003787776716,
+      "lon": -72.57967086633919,
+      "lines": ["1354"],
+      "platformIds": ["2574503"],
+      "departureRouteIds": ["1354"]
+    },
+    {
+      "id": "4259095",
+      "schematicId": "nw-medical",
+      "name": "NW Medical Center",
+      "lat": 44.806688981,
+      "lon": -73.071830411,
+      "lines": ["77662"],
+      "platformIds": ["4259095"],
+      "departureRouteIds": ["77662"]
+    },
+    {
+      "id": "769647",
+      "schematicId": "plainfield",
+      "name": "Plainfield Park & Ride",
+      "lat": 44.27787,
+      "lon": -72.42075,
+      "lines": ["1354"],
+      "platformIds": ["769647"],
+      "departureRouteIds": ["1354"]
+    },
+    {
+      "id": "769750",
+      "schematicId": "morrisville",
+      "name": "Price Chopper Morrisville",
+      "lat": 44.57305,
+      "lon": -72.58947,
+      "lines": ["3182"],
+      "platformIds": ["769750"],
+      "departureRouteIds": ["3182", "3185"]
+    },
+    {
+      "id": "769651",
+      "schematicId": "st-johnsbury",
+      "name": "St. Johnsbury Welcome Center",
+      "lat": 44.41713,
+      "lon": -72.01557,
+      "lines": ["1354", "1382", "1387"],
+      "platformIds": ["769651"],
+      "departureRouteIds": ["1354", "1382", "1387"]
+    },
+    {
+      "id": "stowe",
+      "schematicId": "stowe",
+      "name": "Stowe Town Hall",
+      "lat": 44.46532246,
+      "lon": -72.68605469,
+      "lines": ["3182", "77851"],
+      "platformIds": ["2615507", "4262609", "769734"],
+      "departureRouteIds": ["3182", "3185", "77851"]
+    },
+    {
+      "id": "770133",
+      "schematicId": "lyndon-campus",
+      "name": "VTSU Lyndon",
+      "lat": 44.53545,
+      "lon": -72.02474,
+      "lines": ["1382"],
+      "platformIds": ["770133"],
+      "departureRouteIds": ["1382"]
+    },
+    {
+      "id": "4259099",
+      "schematicId": "walmart-st-albans",
+      "name": "Walmart St. Albans",
+      "lat": 44.841191548,
+      "lon": -73.088951405,
+      "lines": ["77662"],
+      "platformIds": ["4259099"],
+      "departureRouteIds": ["77662"]
+    },
+    {
+      "id": "770304",
+      "schematicId": "woodsville",
+      "name": "Walmart Woodsville NH",
+      "lat": 44.141096561202,
+      "lon": -72.026502682209,
+      "lines": ["1387"],
+      "platformIds": ["770304"],
+      "departureRouteIds": ["1387"]
+    },
+    {
+      "id": "2615505",
+      "schematicId": "waterbury",
+      "name": "Waterbury State Office",
+      "lat": 44.331774,
+      "lon": -72.754829,
+      "lines": ["3182"],
+      "platformIds": ["2615505"],
+      "departureRouteIds": ["3182"]
+    },
+    {
+      "id": "769653",
+      "schematicId": "west-danville",
+      "name": "West Danville Park & Ride",
+      "lat": 44.40847,
+      "lon": -72.19412,
+      "lines": ["1354"],
+      "platformIds": ["769653"],
+      "departureRouteIds": ["1354"]
+    }
+  ]
+}
