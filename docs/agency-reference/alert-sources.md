@@ -1464,6 +1464,16 @@ Pair it with a rule rating that wording a degraded detour, so a skipped stop nev
 as normal. Wording that states a loss beside them still raises.
 `titleIncludes` reads the whole headline.
 
+A rule's `result.routeIds` lists the static routes its wording is about, such as
+a line the operator names only in prose. The notice then reaches those routes
+instead of the whole network. It applies only when that rule sets the rating and
+the notice selects no route, trip or stop. A notice keeps its own reach when it
+also says the whole network has stopped, when a merged copy doesn't match the
+rule, or when the other rules already rate it severe and this one is `raisesOnly`.
+Only one rule sets the rating, so give wording about several lines its own
+higher-priority rule that lists them all, and don't let a line's rule match a
+notice that also stops something else.
+
 `textPatterns` lists regular expressions read against the same lowercased text.
 Any one matching satisfies it. Use it where wording is defined by its structure,
 such as every negative contraction with or without an apostrophe, or every tense
