@@ -5189,6 +5189,17 @@
       },
       "tripBuckets": 4
     },
+    "placer-county-transit": {
+      "sourceHash": "bbc2184ad5181cc71362d45ba3a55250aed4046fe5488c32bfece9628e6066f5",
+      "generation": "ce402b10e3f8e6e933bdd809527cda374435283fca8bbe42e364bc9d7b2d2274",
+      "trips": {
+        "0": {
+          "hash": "942c1d773778a643fce9ecbfd0e35f5eacc28c9fae53243270a1ec52dd14577a",
+          "bytes": 4744
+        }
+      },
+      "tripBuckets": 1
+    },
     "plumobile": {
       "sourceHash": "0ddbff9af480f7c32b0cd0d45c730f94d57d1ee85d6c4fa0991e9a8c820b941e",
       "generation": "cdae8fabfea55c2e7dd79946763403182f7b4507ec9bed85c15934113b293720",

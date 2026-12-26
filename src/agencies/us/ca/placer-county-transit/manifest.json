@@ -1,0 +1,195 @@
+{
+  "id": "placer-county-transit",
+  "name": "Placer County Transit",
+  "shortName": "PCT",
+  "serviceArea": "Auburn, Lincoln, Rocklin, Roseville and Colfax, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 38.7,
+      "maxLat": 38.725,
+      "minLon": -121.3,
+      "maxLon": -121.275
+    },
+    {
+      "minLat": 38.75,
+      "maxLat": 38.775,
+      "minLon": -121.275,
+      "maxLon": -121.25
+    },
+    {
+      "minLat": 38.775,
+      "maxLat": 38.8,
+      "minLon": -121.275,
+      "maxLon": -121.2
+    },
+    {
+      "minLat": 38.8,
+      "maxLat": 38.825,
+      "minLon": -121.3,
+      "maxLon": -121.175
+    },
+    {
+      "minLat": 38.825,
+      "maxLat": 38.85,
+      "minLon": -121.325,
+      "maxLon": -121.275
+    },
+    {
+      "minLat": 38.825,
+      "maxLat": 38.85,
+      "minLon": -121.2,
+      "maxLon": -121.15
+    },
+    {
+      "minLat": 38.85,
+      "maxLat": 38.875,
+      "minLon": -121.325,
+      "maxLon": -121.275
+    },
+    {
+      "minLat": 38.85,
+      "maxLat": 38.875,
+      "minLon": -121.175,
+      "maxLon": -121.15
+    },
+    {
+      "minLat": 38.875,
+      "maxLat": 38.9,
+      "minLon": -121.325,
+      "maxLon": -121.275
+    },
+    {
+      "minLat": 38.875,
+      "maxLat": 38.9,
+      "minLon": -121.15,
+      "maxLon": -121.125
+    },
+    {
+      "minLat": 38.9,
+      "maxLat": 38.925,
+      "minLon": -121.325,
+      "maxLon": -121.275
+    },
+    {
+      "minLat": 38.9,
+      "maxLat": 38.925,
+      "minLon": -121.1,
+      "maxLon": -121.075
+    },
+    {
+      "minLat": 38.925,
+      "maxLat": 38.95,
+      "minLon": -121.125,
+      "maxLon": -121.075
+    },
+    {
+      "minLat": 38.95,
+      "maxLat": 38.975,
+      "minLon": -121.125,
+      "maxLon": -121.075
+    },
+    {
+      "minLat": 38.95,
+      "maxLat": 38.975,
+      "minLon": -121.025,
+      "maxLon": -121.0
+    },
+    {
+      "minLat": 39.075,
+      "maxLat": 39.1,
+      "minLon": -120.975,
+      "maxLon": -120.95
+    },
+    {
+      "minLat": 39.2,
+      "maxLat": 39.225,
+      "minLon": -120.825,
+      "maxLon": -120.8
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Auburn Station",
+      "lat": 38.903023648691,
+      "lon": -121.082895361806
+    },
+    {
+      "name": "Sierra College",
+      "lat": 38.7886471453983,
+      "lon": -121.215840106716
+    },
+    {
+      "name": "Twelve Bridges Library",
+      "lat": 38.8505014182032,
+      "lon": -121.290662511202
+    },
+    {
+      "name": "Colfax Depot",
+      "lat": 39.098854738957,
+      "lon": -120.953124647194
+    }
+  ],
+  "popularSurfaceRoutes": ["11121", "11120", "11115", "11116"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Placer County Transit; schedules by Actionfigure, live data via Swiftly",
+    "url": "https://placercountytransit.com/",
+    "license": "No explicit data licence or reuse terms were found for this operator's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Placer County Transit",
+        "url": "https://feed.actionfigure.ai/placer-county-transit.zip",
+        "cacheFileName": "placer-county-transit-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/placer-county",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/placercounty-ca-us/service_alerts.proto",
+      "coverage": "partial",
+      "language": "en"
+    },
+    {
+      "type": "rss",
+      "url": "https://www.placer.ca.gov/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml",
+      "maxAgeMinutes": 43200,
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["11121", "11120", "11115", "11119", "11117", "11116", "32390"]
+  }
+}
