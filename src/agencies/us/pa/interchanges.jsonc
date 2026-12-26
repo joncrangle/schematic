@@ -396,6 +396,40 @@
     ]
   },
   {
+    "id": "fayette-area-coordinated-transportation-mmvta-westbrownsville",
+    "endpoints": [
+      {
+        "agencyId": "fayette-area-coordinated-transportation",
+        "stationName": "Brownsville Walmart",
+        "feedStopIds": [
+          "125"
+        ]
+      },
+      {
+        "agencyId": "mmvta",
+        "stationName": "West Brownsville",
+        "stationId": "west-brownsville"
+      }
+    ]
+  },
+  {
+    "id": "fayette-area-coordinated-transportation-westmoreland-transit-mountpleasantcountrysideplaza",
+    "endpoints": [
+      {
+        "agencyId": "fayette-area-coordinated-transportation",
+        "stationName": "Country Side Plaza",
+        "feedStopIds": [
+          "145"
+        ]
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Mount Pleasant (Countryside Plaza)",
+        "stationId": "mount-pleasant"
+      }
+    ]
+  },
+  {
     "id": "hazleton-transit-lcta-wilkesbarreintermodalcenter",
     "endpoints": [
       {
@@ -769,6 +803,13 @@
           "4841",
           "77",
           "78"
+        ]
+      },
+      {
+        "agencyId": "fayette-area-coordinated-transportation",
+        "stationName": "Smithfield St Bridge + Station Square",
+        "feedStopIds": [
+          "241"
         ]
       }
     ],
