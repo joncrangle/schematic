@@ -288,6 +288,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Merced The Bus | [Merced The Bus, data via GMV Syncromatics](<https://www.mercedthebus.com/>) | Data provided by Merced The Bus is not warranted by Merced The Bus for accuracy or completeness and data is subject to change without notice. |
 | BC Transit Merritt | [BC Transit Merritt](<https://www.bctransit.com/merritt/>) | BC Transit Open Data Terms of Use |
 | METRA Transit System (Columbus) | [METRA, Columbus Consolidated Government; feed by GMV Syncromatics](<https://www.columbusga.gov/metra>) | Published by METRA through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found. |
+| Metro McAllen | [Metro McAllen (City of McAllen); live data via Swiftly](<https://www.mcallen.net/metro/>) | No explicit licence or reuse terms were found for this operator's GTFS feed or its Swiftly estimates. Attribution is best effort. |
 | Metro-North Railroad | [Metropolitan Transportation Authority](<https://www.mta.info/developers>) | MTA Developer Data Terms and Conditions. Elevator and escalator outages can be up to 15 minutes old. |
 | Metro Transit St. Louis | [Metro Transit St. Louis](<https://www.metrostlouis.org/developer-resources/>) | Published by Metro Transit St. Louis on its developer resources page. No explicit licence or reuse terms were found. |
 | Metro Transit | [Metro Transit / Metropolitan Council](<https://svc.metrotransit.org/>) | No explicit data reuse licence or terms were confirmed for these public feeds. |

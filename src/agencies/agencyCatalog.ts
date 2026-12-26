@@ -699,6 +699,8 @@ import memphisMataManifestRaw from "./us/tn/memphis-mata/manifest.json";
 import memphisMataSchematicRaw from "./us/tn/memphis-mata/schematic.json";
 import corpusChristiRtaManifestRaw from "./us/tx/corpus-christi-rta/manifest.json";
 import corpusChristiRtaSchematicRaw from "./us/tx/corpus-christi-rta/schematic.json";
+import metroMcallenManifestRaw from "./us/tx/metro-mcallen/manifest.json";
+import metroMcallenSchematicRaw from "./us/tx/metro-mcallen/schematic.json";
 import intercityTransitManifestRaw from "./us/wa/intercity-transit/manifest.json";
 import intercityTransitSchematicRaw from "./us/wa/intercity-transit/schematic.json";
 import seattleStreetcarManifestRaw from "./us/wa/seattle-streetcar/manifest.json";
@@ -1581,6 +1583,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(wichitaTransitManifestRaw, wichitaTransitSchematicRaw),
   lazyDefinition(memphisMataManifestRaw, memphisMataSchematicRaw),
   lazyDefinition(corpusChristiRtaManifestRaw, corpusChristiRtaSchematicRaw),
+  lazyDefinition(metroMcallenManifestRaw, metroMcallenSchematicRaw),
   lazyDefinition(intercityTransitManifestRaw, intercityTransitSchematicRaw),
   lazyDefinition(seattleStreetcarManifestRaw, seattleStreetcarSchematicRaw),
   lazyDefinition(ozarkRegionalTransitManifestRaw, ozarkRegionalTransitSchematicRaw),

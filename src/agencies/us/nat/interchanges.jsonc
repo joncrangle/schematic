@@ -10215,6 +10215,55 @@
     }
   },
   {
+    "id": "flixbus-us-metro-mcallen-valley-metro-rgv-central",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Mcallen Bus Station",
+        "feedStopIds": [
+          "6d44c14b-6952-4ad1-9710-c54fef7a5f87"
+        ]
+      },
+      {
+        "agencyId": "metro-mcallen",
+        "stationName": "Central Station",
+        "stationId": "central-station",
+        "feedStopIds": [
+          "0",
+          "100",
+          "141",
+          "144",
+          "153",
+          "357",
+          "5",
+          "98"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-rgv",
+        "stationName": "McAllen Central Station",
+        "stationId": "mcallen",
+        "feedStopIds": [
+          "TL-209",
+          "TL-220",
+          "TL-46",
+          "TL-6"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "metro-mcallen": {
+        "dx": -90.3,
+        "dy": 28
+      },
+      "valley-metro-rgv": {
+        "dx": -94,
+        "dy": -44,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
     "id": "flixbus-us-metro-stl-lambertairport1",
     "endpoints": [
       {
@@ -12396,23 +12445,6 @@
         "agencyId": "valley-metro-rgv",
         "stationName": "Harlingen Terminal",
         "stationId": "harlingen"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-valley-metro-rgv-mcallencentral",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Mcallen Bus Station",
-        "feedStopIds": [
-          "6d44c14b-6952-4ad1-9710-c54fef7a5f87"
-        ]
-      },
-      {
-        "agencyId": "valley-metro-rgv",
-        "stationName": "McAllen Central Station",
-        "stationId": "mcallen"
       }
     ]
   },
