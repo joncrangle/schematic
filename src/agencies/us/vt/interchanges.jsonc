@@ -127,6 +127,65 @@
     ]
   },
   {
+    "id": "marble-valley-regional-transit-moover-jacksongore",
+    "endpoints": [
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Jackson Gore",
+        "stationId": "jackson"
+      },
+      {
+        "agencyId": "moover",
+        "stationName": "Jackson Gore",
+        "feedStopIds": [
+          "771648"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marble-valley-regional-transit-moover-manchester",
+    "endpoints": [
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Manchester",
+        "stationId": "manchester"
+      },
+      {
+        "agencyId": "moover",
+        "stationName": "Manchester Town Offices",
+        "feedStopIds": [
+          "3449324"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marble-valley-regional-transit-moover-okemo",
+    "endpoints": [
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Okemo",
+        "stationId": "okemo"
+      },
+      {
+        "agencyId": "moover",
+        "stationName": "Okemo",
+        "stationId": "okemo"
+      }
+    ],
+    "badgeOffsets": {
+      "marble-valley-regional-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "moover": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "marble-valley-regional-transit-tri-valley-transit-brandon",
     "endpoints": [
       {
@@ -233,6 +292,23 @@
         "feedStopIds": [
           "771350"
         ]
+      }
+    ]
+  },
+  {
+    "id": "moover-tri-valley-transit-hanoverdhmc",
+    "endpoints": [
+      {
+        "agencyId": "moover",
+        "stationName": "DHMC East Entrance",
+        "feedStopIds": [
+          "771578"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Hanover / DHMC",
+        "stationId": "hanover"
       }
     ]
   }
