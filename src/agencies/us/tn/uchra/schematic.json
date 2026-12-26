@@ -1,0 +1,1888 @@
+{
+  "viewBoxWidth": 1780,
+  "viewBoxHeight": 1600,
+  "lines": [
+    {
+      "id": "Cookeville Blue",
+      "name": "Cookeville Blue",
+      "color": "#3182BD",
+      "points": [
+        {
+          "x": 600,
+          "y": 670
+        },
+        {
+          "x": 600,
+          "y": 850
+        },
+        {
+          "x": 520,
+          "y": 850
+        },
+        {
+          "x": 440,
+          "y": 770
+        },
+        {
+          "x": 360,
+          "y": 690
+        },
+        {
+          "x": 360,
+          "y": 590
+        },
+        {
+          "x": 280,
+          "y": 510
+        },
+        {
+          "x": 240,
+          "y": 550
+        },
+        {
+          "x": 240,
+          "y": 870
+        },
+        {
+          "x": 300,
+          "y": 930
+        },
+        {
+          "x": 520,
+          "y": 930
+        },
+        {
+          "x": 600,
+          "y": 850
+        },
+        {
+          "x": 600,
+          "y": 670
+        }
+      ]
+    },
+    {
+      "id": "Cookeville Green",
+      "name": "Cookeville Green",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 600,
+          "y": 670
+        },
+        {
+          "x": 440,
+          "y": 670
+        },
+        {
+          "x": 360,
+          "y": 590
+        },
+        {
+          "x": 200,
+          "y": 430
+        },
+        {
+          "x": 200,
+          "y": 330
+        },
+        {
+          "x": 220,
+          "y": 310
+        },
+        {
+          "x": 520,
+          "y": 310
+        },
+        {
+          "x": 520,
+          "y": 510
+        },
+        {
+          "x": 600,
+          "y": 510
+        },
+        {
+          "x": 600,
+          "y": 670
+        }
+      ]
+    },
+    {
+      "id": "Cookeville Red",
+      "name": "Cookeville Red",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 600,
+          "y": 670
+        },
+        {
+          "x": 600,
+          "y": 780
+        },
+        {
+          "x": 600,
+          "y": 670
+        },
+        {
+          "x": 520,
+          "y": 590
+        },
+        {
+          "x": 520,
+          "y": 510
+        },
+        {
+          "x": 440,
+          "y": 430
+        },
+        {
+          "x": 440,
+          "y": 390
+        },
+        {
+          "x": 520,
+          "y": 310
+        },
+        {
+          "x": 520,
+          "y": 210
+        },
+        {
+          "x": 520,
+          "y": 590
+        },
+        {
+          "x": 600,
+          "y": 670
+        }
+      ]
+    },
+    {
+      "id": "Algood",
+      "name": "Algood",
+      "color": "#6B6ECF",
+      "points": [
+        {
+          "x": 600,
+          "y": 670
+        },
+        {
+          "x": 600,
+          "y": 510
+        },
+        {
+          "x": 680,
+          "y": 430
+        },
+        {
+          "x": 820,
+          "y": 430
+        },
+        {
+          "x": 900,
+          "y": 350
+        },
+        {
+          "x": 900,
+          "y": 190
+        },
+        {
+          "x": 960,
+          "y": 130
+        },
+        {
+          "x": 1020,
+          "y": 190
+        },
+        {
+          "x": 1020,
+          "y": 590
+        },
+        {
+          "x": 860,
+          "y": 750
+        },
+        {
+          "x": 680,
+          "y": 750
+        },
+        {
+          "x": 600,
+          "y": 670
+        }
+      ]
+    },
+    {
+      "id": "Crossville Blue",
+      "name": "Crossville Blue",
+      "color": "#17BECF",
+      "points": [
+        {
+          "x": 1240,
+          "y": 850
+        },
+        {
+          "x": 1160,
+          "y": 930
+        },
+        {
+          "x": 1200,
+          "y": 970
+        },
+        {
+          "x": 1480,
+          "y": 970
+        },
+        {
+          "x": 1600,
+          "y": 1090
+        },
+        {
+          "x": 1480,
+          "y": 970
+        },
+        {
+          "x": 1400,
+          "y": 890
+        },
+        {
+          "x": 1400,
+          "y": 730
+        },
+        {
+          "x": 1320,
+          "y": 650
+        },
+        {
+          "x": 1300,
+          "y": 650
+        },
+        {
+          "x": 1240,
+          "y": 710
+        },
+        {
+          "x": 1240,
+          "y": 850
+        }
+      ]
+    },
+    {
+      "id": "Crossville Gold",
+      "name": "Crossville Gold",
+      "color": "#BD9E39",
+      "points": [
+        {
+          "x": 1240,
+          "y": 850
+        },
+        {
+          "x": 1240,
+          "y": 710
+        },
+        {
+          "x": 1300,
+          "y": 650
+        },
+        {
+          "x": 1500,
+          "y": 650
+        },
+        {
+          "x": 1560,
+          "y": 710
+        },
+        {
+          "x": 1560,
+          "y": 890
+        },
+        {
+          "x": 1480,
+          "y": 970
+        },
+        {
+          "x": 1480,
+          "y": 1050
+        },
+        {
+          "x": 1440,
+          "y": 1090
+        },
+        {
+          "x": 1280,
+          "y": 1090
+        },
+        {
+          "x": 1160,
+          "y": 970
+        },
+        {
+          "x": 1160,
+          "y": 930
+        },
+        {
+          "x": 1240,
+          "y": 850
+        }
+      ]
+    },
+    {
+      "id": "McMinnville Red",
+      "name": "McMinnville Red",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 420,
+          "y": 1310
+        },
+        {
+          "x": 420,
+          "y": 1350
+        },
+        {
+          "x": 360,
+          "y": 1410
+        },
+        {
+          "x": 300,
+          "y": 1410
+        },
+        {
+          "x": 520,
+          "y": 1410
+        },
+        {
+          "x": 640,
+          "y": 1290
+        },
+        {
+          "x": 640,
+          "y": 1190
+        },
+        {
+          "x": 580,
+          "y": 1130
+        },
+        {
+          "x": 260,
+          "y": 1130
+        },
+        {
+          "x": 260,
+          "y": 1230
+        },
+        {
+          "x": 340,
+          "y": 1310
+        },
+        {
+          "x": 420,
+          "y": 1310
+        }
+      ]
+    },
+    {
+      "id": "McMinnville Blue",
+      "name": "McMinnville Blue",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 420,
+          "y": 1310
+        },
+        {
+          "x": 220,
+          "y": 1310
+        },
+        {
+          "x": 140,
+          "y": 1230
+        },
+        {
+          "x": 140,
+          "y": 1130
+        },
+        {
+          "x": 580,
+          "y": 1130
+        },
+        {
+          "x": 640,
+          "y": 1190
+        },
+        {
+          "x": 640,
+          "y": 1290
+        },
+        {
+          "x": 520,
+          "y": 1410
+        },
+        {
+          "x": 580,
+          "y": 1470
+        },
+        {
+          "x": 420,
+          "y": 1310
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "cookeville-hub",
+      "name": "Cookeville Hub",
+      "x": 600,
+      "y": 670,
+      "lines": ["Cookeville Blue", "Cookeville Green", "Cookeville Red", "Algood"],
+      "label": {
+        "x": 636,
+        "y": 666,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kroger-jefferson",
+      "name": "Kroger",
+      "x": 600,
+      "y": 590,
+      "lines": ["Cookeville Green"],
+      "label": {
+        "x": 628,
+        "y": 595,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "courthouse",
+      "name": "Courthouse",
+      "x": 600,
+      "y": 510,
+      "lines": ["Cookeville Green", "Algood"],
+      "label": {
+        "x": 628,
+        "y": 524,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "library",
+      "name": "Cookeville Library",
+      "x": 520,
+      "y": 510,
+      "lines": ["Cookeville Green", "Cookeville Red"],
+      "label": {
+        "x": 492,
+        "y": 524,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "senior-center-walnut",
+      "name": "Senior Center",
+      "x": 520,
+      "y": 590,
+      "lines": ["Cookeville Red"],
+      "label": {
+        "x": 492,
+        "y": 595,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "leslie-town",
+      "name": "Leslie Town Center",
+      "x": 520,
+      "y": 410,
+      "lines": ["Cookeville Green", "Cookeville Red"],
+      "label": {
+        "x": 548,
+        "y": 415,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hospital",
+      "name": "Hospital",
+      "x": 440,
+      "y": 410,
+      "lines": ["Cookeville Red"],
+      "label": {
+        "x": 412,
+        "y": 415,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ttu",
+      "name": "Tennessee Tech",
+      "x": 520,
+      "y": 310,
+      "lines": ["Cookeville Green", "Cookeville Red"],
+      "label": {
+        "x": 548,
+        "y": 304,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jere-whitson",
+      "name": "Jere Whitson Road",
+      "x": 520,
+      "y": 210,
+      "lines": ["Cookeville Red"],
+      "label": {
+        "x": 548,
+        "y": 215,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fourth-broad",
+      "name": "4th & Broad",
+      "x": 360,
+      "y": 310,
+      "lines": ["Cookeville Green"],
+      "label": {
+        "x": 360,
+        "y": 282,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broadway",
+      "name": "Broadway Apartments",
+      "x": 200,
+      "y": 330,
+      "lines": ["Cookeville Green"],
+      "label": {
+        "x": 228,
+        "y": 348,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cane-creek",
+      "name": "Cane Creek Park",
+      "x": 200,
+      "y": 410,
+      "lines": ["Cookeville Green"],
+      "label": {
+        "x": 228,
+        "y": 415,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "buffalo-valley",
+      "name": "Buffalo Valley Road",
+      "x": 280,
+      "y": 510,
+      "lines": ["Cookeville Blue", "Cookeville Green"],
+      "label": {
+        "x": 252,
+        "y": 504,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "jackson-plaza",
+      "name": "Jackson Plaza",
+      "x": 360,
+      "y": 590,
+      "lines": ["Cookeville Blue", "Cookeville Green"],
+      "label": {
+        "x": 332,
+        "y": 604,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "health-putnam",
+      "name": "Putnam Health Department",
+      "x": 240,
+      "y": 670,
+      "lines": ["Cookeville Blue"],
+      "label": {
+        "x": 212,
+        "y": 675,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "plateau-mental",
+      "name": "Plateau Mental Health",
+      "x": 240,
+      "y": 810,
+      "lines": ["Cookeville Blue"],
+      "label": {
+        "x": 212,
+        "y": 815,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "target",
+      "name": "Target",
+      "x": 400,
+      "y": 930,
+      "lines": ["Cookeville Blue"],
+      "label": {
+        "x": 400,
+        "y": 970,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "green-acres",
+      "name": "Green Acres",
+      "x": 440,
+      "y": 770,
+      "lines": ["Cookeville Blue"],
+      "label": {
+        "x": 412,
+        "y": 780,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "starbucks",
+      "name": "Starbucks",
+      "x": 600,
+      "y": 850,
+      "lines": ["Cookeville Blue"],
+      "label": {
+        "x": 628,
+        "y": 855,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-putnam",
+      "name": "Cookeville Walmart",
+      "x": 600,
+      "y": 780,
+      "lines": ["Cookeville Blue", "Cookeville Red"],
+      "label": {
+        "x": 628,
+        "y": 785,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "premier-medical",
+      "name": "Premier Medical Park",
+      "x": 740,
+      "y": 430,
+      "lines": ["Algood"],
+      "label": {
+        "x": 740,
+        "y": 470,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "food-city-tenth",
+      "name": "Food City East 10th",
+      "x": 900,
+      "y": 350,
+      "lines": ["Algood"],
+      "label": {
+        "x": 872,
+        "y": 346,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-algood",
+      "name": "Walmart Algood",
+      "x": 900,
+      "y": 270,
+      "lines": ["Algood"],
+      "label": {
+        "x": 872,
+        "y": 275,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "senior-center-algood",
+      "name": "Senior Center 4th Ave",
+      "x": 900,
+      "y": 190,
+      "lines": ["Algood"],
+      "label": {
+        "x": 872,
+        "y": 195,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "greenwood-place",
+      "name": "Greenwood Place",
+      "x": 960,
+      "y": 130,
+      "lines": ["Algood"],
+      "label": {
+        "x": 990,
+        "y": 130,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "social-security",
+      "name": "Social Security",
+      "x": 1020,
+      "y": 510,
+      "lines": ["Algood"],
+      "label": {
+        "x": 1048,
+        "y": 515,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rescue-mission",
+      "name": "Cookeville Rescue Mission",
+      "x": 790,
+      "y": 750,
+      "lines": ["Algood"],
+      "label": {
+        "x": 790,
+        "y": 722,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "crossville-hub",
+      "name": "Crossville Hub",
+      "x": 1240,
+      "y": 850,
+      "lines": ["Crossville Blue", "Crossville Gold"],
+      "label": {
+        "x": 1206,
+        "y": 855,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fair-park",
+      "name": "Fair Park",
+      "x": 1240,
+      "y": 760,
+      "lines": ["Crossville Gold"],
+      "label": {
+        "x": 1212,
+        "y": 765,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-crossville",
+      "name": "Crossville Walmart",
+      "x": 1320,
+      "y": 650,
+      "lines": ["Crossville Blue", "Crossville Gold"],
+      "label": {
+        "x": 1320,
+        "y": 622,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "buc-ees",
+      "name": "Buc-ee's",
+      "x": 1480,
+      "y": 650,
+      "lines": ["Crossville Gold"],
+      "label": {
+        "x": 1480,
+        "y": 622,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "twin-oak",
+      "name": "Twin Oak",
+      "x": 1560,
+      "y": 800,
+      "lines": ["Crossville Gold"],
+      "label": {
+        "x": 1588,
+        "y": 805,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "library-crossville",
+      "name": "Crossville Library",
+      "x": 1480,
+      "y": 970,
+      "lines": ["Crossville Blue", "Crossville Gold"],
+      "label": {
+        "x": 1512,
+        "y": 975,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "medical-center",
+      "name": "Cumberland Medical Center",
+      "x": 1480,
+      "y": 1050,
+      "lines": ["Crossville Gold"],
+      "label": {
+        "x": 1452,
+        "y": 1055,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "jacobs-crossing",
+      "name": "Jacobs Crossing",
+      "x": 1290,
+      "y": 1090,
+      "lines": ["Crossville Gold"],
+      "label": {
+        "x": 1290,
+        "y": 1130,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kroger-sparta",
+      "name": "Kroger Sparta Hwy",
+      "x": 1160,
+      "y": 930,
+      "lines": ["Crossville Blue", "Crossville Gold"],
+      "label": {
+        "x": 1132,
+        "y": 935,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "good-samaritans",
+      "name": "Good Samaritans",
+      "x": 1290,
+      "y": 970,
+      "lines": ["Crossville Blue"],
+      "label": {
+        "x": 1290,
+        "y": 1008,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "crossville-housing",
+      "name": "Crossville Housing",
+      "x": 1410,
+      "y": 970,
+      "lines": ["Crossville Blue"],
+      "label": {
+        "x": 1410,
+        "y": 1008,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "health-cumberland",
+      "name": "Crossville Health Department",
+      "x": 1600,
+      "y": 1090,
+      "lines": ["Crossville Blue"],
+      "label": {
+        "x": 1628,
+        "y": 1095,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodmere-mall",
+      "name": "Woodmere Mall",
+      "x": 1400,
+      "y": 880,
+      "lines": ["Crossville Blue"],
+      "label": {
+        "x": 1372,
+        "y": 885,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "post-office",
+      "name": "Post Office",
+      "x": 1400,
+      "y": 770,
+      "lines": ["Crossville Blue"],
+      "label": {
+        "x": 1428,
+        "y": 775,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mcminnville-hub",
+      "name": "McMinnville Hub",
+      "x": 420,
+      "y": 1310,
+      "lines": ["McMinnville Red", "McMinnville Blue"],
+      "label": {
+        "x": 452,
+        "y": 1302,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-riverside",
+      "name": "West Riverside Market",
+      "x": 300,
+      "y": 1410,
+      "lines": ["McMinnville Red"],
+      "label": {
+        "x": 300,
+        "y": 1450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "beersheba-towers",
+      "name": "Beersheba Towers",
+      "x": 520,
+      "y": 1410,
+      "lines": ["McMinnville Red", "McMinnville Blue"],
+      "label": {
+        "x": 554,
+        "y": 1415,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-end",
+      "name": "East End Drive",
+      "x": 445,
+      "y": 1335,
+      "lines": ["McMinnville Blue"],
+      "label": {
+        "x": 469,
+        "y": 1343,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dollar-general",
+      "name": "Dollar General",
+      "x": 580,
+      "y": 1470,
+      "lines": ["McMinnville Blue"],
+      "label": {
+        "x": 608,
+        "y": 1475,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "three-star-mall",
+      "name": "3 Star Mall",
+      "x": 640,
+      "y": 1290,
+      "lines": ["McMinnville Red", "McMinnville Blue"],
+      "label": {
+        "x": 668,
+        "y": 1295,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "river-park-hospital",
+      "name": "River Park Hospital",
+      "x": 640,
+      "y": 1190,
+      "lines": ["McMinnville Red", "McMinnville Blue"],
+      "label": {
+        "x": 668,
+        "y": 1195,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "human-services",
+      "name": "Human Services",
+      "x": 530,
+      "y": 1130,
+      "lines": ["McMinnville Blue"],
+      "label": {
+        "x": 530,
+        "y": 1102,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "save-a-lot",
+      "name": "Save-A-Lot",
+      "x": 390,
+      "y": 1130,
+      "lines": ["McMinnville Red", "McMinnville Blue"],
+      "label": {
+        "x": 390,
+        "y": 1102,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-mcminnville",
+      "name": "McMinnville Walmart",
+      "x": 260,
+      "y": 1130,
+      "lines": ["McMinnville Red", "McMinnville Blue"],
+      "label": {
+        "x": 260,
+        "y": 1102,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pentecostal",
+      "name": "Pentecostal Church",
+      "x": 140,
+      "y": 1130,
+      "lines": ["McMinnville Blue"],
+      "label": {
+        "x": 140,
+        "y": 1102,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cascade",
+      "name": "Cascade Avenue",
+      "x": 140,
+      "y": 1230,
+      "lines": ["McMinnville Blue"],
+      "label": {
+        "x": 112,
+        "y": 1235,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gilley-pool",
+      "name": "Gilley Pool",
+      "x": 260,
+      "y": 1220,
+      "lines": ["McMinnville Red"],
+      "label": {
+        "x": 288,
+        "y": 1225,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-end",
+      "name": "West End Avenue",
+      "x": 340,
+      "y": 1310,
+      "lines": ["McMinnville Red", "McMinnville Blue"],
+      "label": {
+        "x": 340,
+        "y": 1350,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "Cookeville Blue": [
+      "cookeville-hub",
+      "walmart-putnam",
+      "starbucks",
+      "green-acres",
+      "jackson-plaza",
+      "buffalo-valley",
+      "health-putnam",
+      "plateau-mental",
+      "target"
+    ],
+    "Cookeville Green": [
+      "cookeville-hub",
+      "jackson-plaza",
+      "buffalo-valley",
+      "cane-creek",
+      "broadway",
+      "fourth-broad",
+      "ttu",
+      "leslie-town",
+      "library",
+      "courthouse",
+      "kroger-jefferson"
+    ],
+    "Cookeville Red": [
+      "walmart-putnam",
+      "cookeville-hub",
+      "senior-center-walnut",
+      "library",
+      "hospital",
+      "ttu",
+      "jere-whitson",
+      "leslie-town"
+    ],
+    "Algood": [
+      "cookeville-hub",
+      "courthouse",
+      "premier-medical",
+      "food-city-tenth",
+      "walmart-algood",
+      "senior-center-algood",
+      "greenwood-place",
+      "social-security",
+      "rescue-mission"
+    ],
+    "Crossville Gold": [
+      "crossville-hub",
+      "fair-park",
+      "walmart-crossville",
+      "buc-ees",
+      "twin-oak",
+      "library-crossville",
+      "medical-center",
+      "jacobs-crossing",
+      "kroger-sparta"
+    ],
+    "Crossville Blue": [
+      "crossville-hub",
+      "kroger-sparta",
+      "good-samaritans",
+      "crossville-housing",
+      "library-crossville",
+      "health-cumberland",
+      "woodmere-mall",
+      "post-office",
+      "walmart-crossville"
+    ],
+    "McMinnville Red": [
+      "mcminnville-hub",
+      "west-riverside",
+      "beersheba-towers",
+      "three-star-mall",
+      "river-park-hospital",
+      "save-a-lot",
+      "walmart-mcminnville",
+      "gilley-pool",
+      "west-end"
+    ],
+    "McMinnville Blue": [
+      "mcminnville-hub",
+      "west-end",
+      "cascade",
+      "pentecostal",
+      "walmart-mcminnville",
+      "save-a-lot",
+      "human-services",
+      "river-park-hospital",
+      "three-star-mall",
+      "beersheba-towers",
+      "dollar-general",
+      "east-end"
+    ]
+  },
+  "stationAliases": {
+    "id:105563": "cookeville-hub",
+    "id:105603": "kroger-jefferson",
+    "id:105601": "courthouse",
+    "id:169675": "courthouse",
+    "id:105600": "library",
+    "id:105570": "library",
+    "id:105577": "senior-center-walnut",
+    "id:105599": "leslie-town",
+    "id:105598": "hospital",
+    "id:105571": "ttu",
+    "id:105597": "ttu",
+    "id:197460": "jere-whitson",
+    "id:105593": "fourth-broad",
+    "id:169680": "broadway",
+    "id:221529": "cane-creek",
+    "id:105590": "buffalo-valley",
+    "id:105579": "jackson-plaza",
+    "id:122998": "health-putnam",
+    "id:122994": "plateau-mental",
+    "id:222494": "target",
+    "id:105589": "green-acres",
+    "id:105587": "starbucks",
+    "id:120463": "walmart-putnam",
+    "id:105607": "premier-medical",
+    "id:105609": "food-city-tenth",
+    "id:120467": "walmart-algood",
+    "id:105615": "senior-center-algood",
+    "id:105612": "greenwood-place",
+    "id:105619": "social-security",
+    "id:105585": "rescue-mission",
+    "id:105541": "crossville-hub",
+    "id:197443": "fair-park",
+    "id:105561": "walmart-crossville",
+    "id:120736": "buc-ees",
+    "id:105558": "twin-oak",
+    "id:113521": "library-crossville",
+    "id:105545": "medical-center",
+    "id:105547": "jacobs-crossing",
+    "id:105549": "kroger-sparta",
+    "id:154908": "good-samaritans",
+    "id:105555": "crossville-housing",
+    "id:154904": "health-cumberland",
+    "id:120735": "woodmere-mall",
+    "id:154912": "post-office",
+    "id:105530": "mcminnville-hub",
+    "id:105529": "west-riverside",
+    "id:105526": "beersheba-towers",
+    "id:105528": "east-end",
+    "id:105527": "dollar-general",
+    "id:105525": "three-star-mall",
+    "id:105524": "river-park-hospital",
+    "id:105523": "human-services",
+    "id:105521": "save-a-lot",
+    "id:105610": "walmart-mcminnville",
+    "id:120462": "pentecostal",
+    "id:105539": "cascade",
+    "id:105540": "gilley-pool",
+    "id:120461": "west-end"
+  },
+  "badges": [
+    {
+      "line": "Cookeville Blue",
+      "num": "Blue",
+      "x": 300,
+      "y": 850,
+      "color": "#3182BD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Cookeville Green",
+      "num": "Green",
+      "x": 250,
+      "y": 282,
+      "color": "#2CA02C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Cookeville Red",
+      "num": "Red",
+      "x": 410,
+      "y": 345,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Algood",
+      "num": "Algood",
+      "x": 1056,
+      "y": 370,
+      "color": "#6B6ECF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Crossville Blue",
+      "num": "Blue",
+      "x": 1430,
+      "y": 840,
+      "color": "#17BECF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Crossville Gold",
+      "num": "Gold",
+      "x": 1590,
+      "y": 890,
+      "color": "#BD9E39",
+      "textColor": "#000000"
+    },
+    {
+      "line": "McMinnville Red",
+      "num": "Red",
+      "x": 590,
+      "y": 1380,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "McMinnville Blue",
+      "num": "Blue",
+      "x": 110,
+      "y": 1180,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1740,
+      "minY": 20,
+      "maxY": 1590
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -85.7724,
+    "refLonEast": -85.0434,
+    "refXWest": 420,
+    "refXEast": 1240,
+    "refLatNorth": 36.1503,
+    "refLatSouth": 35.6861,
+    "refYNorth": 670,
+    "refYSouth": 1310
+  },
+  "stationIndex": [
+    {
+      "id": "105525",
+      "schematicId": "three-star-mall",
+      "name": "3 Star Mall",
+      "lat": 35.693818024,
+      "lon": -85.747313125,
+      "lines": ["McMinnville Blue", "McMinnville Red"],
+      "platformIds": ["105525"],
+      "departureRouteIds": ["3857", "3858"]
+    },
+    {
+      "id": "105593",
+      "schematicId": "fourth-broad",
+      "name": "4th & Broad",
+      "lat": 36.168595,
+      "lon": -85.520237,
+      "lines": ["Cookeville Green"],
+      "platformIds": ["105593"],
+      "departureRouteIds": ["3856"]
+    },
+    {
+      "id": "105526",
+      "schematicId": "beersheba-towers",
+      "name": "Beersheba Towers",
+      "lat": 35.680566,
+      "lon": -85.767533,
+      "lines": ["McMinnville Blue", "McMinnville Red"],
+      "platformIds": ["105526"],
+      "departureRouteIds": ["3857", "3858"]
+    },
+    {
+      "id": "169680",
+      "schematicId": "broadway",
+      "name": "Broadway Apartments",
+      "lat": 36.174963,
+      "lon": -85.542476,
+      "lines": ["Cookeville Green"],
+      "platformIds": ["169680"],
+      "departureRouteIds": ["3856"]
+    },
+    {
+      "id": "120736",
+      "schematicId": "buc-ees",
+      "name": "Buc-ee's",
+      "lat": 35.980253,
+      "lon": -85.016533,
+      "lines": ["Crossville Gold"],
+      "platformIds": ["120736"],
+      "departureRouteIds": ["3853"]
+    },
+    {
+      "id": "105590",
+      "schematicId": "buffalo-valley",
+      "name": "Buffalo Valley Road",
+      "lat": 36.158838,
+      "lon": -85.526284,
+      "lines": ["Cookeville Blue", "Cookeville Green"],
+      "platformIds": ["105590"],
+      "departureRouteIds": ["3855", "3856"]
+    },
+    {
+      "id": "221529",
+      "schematicId": "cane-creek",
+      "name": "Cane Creek Park",
+      "lat": 36.167903,
+      "lon": -85.541045,
+      "lines": ["Cookeville Green"],
+      "platformIds": ["221529"],
+      "departureRouteIds": ["3856"]
+    },
+    {
+      "id": "105539",
+      "schematicId": "cascade",
+      "name": "Cascade Avenue",
+      "lat": 35.7052451,
+      "lon": -85.8005609,
+      "lines": ["McMinnville Blue"],
+      "platformIds": ["105539"],
+      "departureRouteIds": ["3857", "3858"]
+    },
+    {
+      "id": "105563",
+      "schematicId": "cookeville-hub",
+      "name": "Cookeville Hub",
+      "lat": 36.150256,
+      "lon": -85.499776,
+      "lines": ["Algood", "Cookeville Blue", "Cookeville Green", "Cookeville Red"],
+      "platformIds": ["105563"],
+      "departureRouteIds": ["3854", "3855", "3856", "6578"]
+    },
+    {
+      "id": "library",
+      "schematicId": "library",
+      "name": "Cookeville Library",
+      "lat": 36.163280881,
+      "lon": -85.504480157,
+      "lines": ["Cookeville Green", "Cookeville Red"],
+      "platformIds": ["105570", "105600"],
+      "departureRouteIds": ["3856", "6578"]
+    },
+    {
+      "id": "105585",
+      "schematicId": "rescue-mission",
+      "name": "Cookeville Rescue Mission",
+      "lat": 36.126247,
+      "lon": -85.506748,
+      "lines": ["Algood"],
+      "platformIds": ["105585"],
+      "departureRouteIds": ["3854"]
+    },
+    {
+      "id": "120463",
+      "schematicId": "walmart-putnam",
+      "name": "Cookeville Walmart",
+      "lat": 36.144159321,
+      "lon": -85.497559901,
+      "lines": ["Cookeville Blue", "Cookeville Red"],
+      "platformIds": ["120463"],
+      "departureRouteIds": ["3855", "3856", "6578"]
+    },
+    {
+      "id": "courthouse",
+      "schematicId": "courthouse",
+      "name": "Courthouse",
+      "lat": 36.162332163,
+      "lon": -85.500168408,
+      "lines": ["Algood", "Cookeville Green"],
+      "platformIds": ["105601", "169675"],
+      "departureRouteIds": ["3854", "3856"]
+    },
+    {
+      "id": "154904",
+      "schematicId": "health-cumberland",
+      "name": "Crossville Health Department",
+      "lat": 35.930958333,
+      "lon": -85.010300313,
+      "lines": ["Crossville Blue"],
+      "platformIds": ["154904"],
+      "departureRouteIds": ["3852"]
+    },
+    {
+      "id": "105555",
+      "schematicId": "crossville-housing",
+      "name": "Crossville Housing",
+      "lat": 35.946431529,
+      "lon": -85.028712017,
+      "lines": ["Crossville Blue"],
+      "platformIds": ["105555"],
+      "departureRouteIds": ["3852"]
+    },
+    {
+      "id": "105541",
+      "schematicId": "crossville-hub",
+      "name": "Crossville Hub",
+      "lat": 35.9647781,
+      "lon": -85.0434405,
+      "lines": ["Crossville Blue", "Crossville Gold"],
+      "platformIds": ["105541"],
+      "departureRouteIds": ["3852", "3853"]
+    },
+    {
+      "id": "113521",
+      "schematicId": "library-crossville",
+      "name": "Crossville Library",
+      "lat": 35.948230035,
+      "lon": -85.024720547,
+      "lines": ["Crossville Blue", "Crossville Gold"],
+      "platformIds": ["113521"],
+      "departureRouteIds": ["3852", "3853"]
+    },
+    {
+      "id": "105561",
+      "schematicId": "walmart-crossville",
+      "name": "Crossville Walmart",
+      "lat": 35.982473876,
+      "lon": -85.036212459,
+      "lines": ["Crossville Blue", "Crossville Gold"],
+      "platformIds": ["105561"],
+      "departureRouteIds": ["3852", "3853"]
+    },
+    {
+      "id": "105545",
+      "schematicId": "medical-center",
+      "name": "Cumberland Medical Center",
+      "lat": 35.94440529,
+      "lon": -85.021882092,
+      "lines": ["Crossville Gold"],
+      "platformIds": ["105545"],
+      "departureRouteIds": ["3853"]
+    },
+    {
+      "id": "105527",
+      "schematicId": "dollar-general",
+      "name": "Dollar General",
+      "lat": 35.6684208,
+      "lon": -85.751085,
+      "lines": ["McMinnville Blue"],
+      "platformIds": ["105527"],
+      "departureRouteIds": ["3858"]
+    },
+    {
+      "id": "105528",
+      "schematicId": "east-end",
+      "name": "East End Drive",
+      "lat": 35.678012,
+      "lon": -85.768271,
+      "lines": ["McMinnville Blue"],
+      "platformIds": ["105528"],
+      "departureRouteIds": ["3858"]
+    },
+    {
+      "id": "197443",
+      "schematicId": "fair-park",
+      "name": "Fair Park",
+      "lat": 35.968516,
+      "lon": -85.043895,
+      "lines": ["Crossville Gold"],
+      "platformIds": ["197443"],
+      "departureRouteIds": ["3853"]
+    },
+    {
+      "id": "105609",
+      "schematicId": "food-city-tenth",
+      "name": "Food City East 10th",
+      "lat": 36.176569451,
+      "lon": -85.466492525,
+      "lines": ["Algood"],
+      "platformIds": ["105609"],
+      "departureRouteIds": ["3854"]
+    },
+    {
+      "id": "105540",
+      "schematicId": "gilley-pool",
+      "name": "Gilley Pool",
+      "lat": 35.6908903,
+      "lon": -85.7872746,
+      "lines": ["McMinnville Red"],
+      "platformIds": ["105540"],
+      "departureRouteIds": ["3857"]
+    },
+    {
+      "id": "154908",
+      "schematicId": "good-samaritans",
+      "name": "Good Samaritans",
+      "lat": 35.94894245,
+      "lon": -85.036610119,
+      "lines": ["Crossville Blue"],
+      "platformIds": ["154908"],
+      "departureRouteIds": ["3852"]
+    },
+    {
+      "id": "105589",
+      "schematicId": "green-acres",
+      "name": "Green Acres",
+      "lat": 36.14795338,
+      "lon": -85.518063347,
+      "lines": ["Cookeville Blue"],
+      "platformIds": ["105589"],
+      "departureRouteIds": ["3855", "3856"]
+    },
+    {
+      "id": "105612",
+      "schematicId": "greenwood-place",
+      "name": "Greenwood Place",
+      "lat": 36.200753,
+      "lon": -85.456428,
+      "lines": ["Algood"],
+      "platformIds": ["105612"],
+      "departureRouteIds": ["3854"]
+    },
+    {
+      "id": "105598",
+      "schematicId": "hospital",
+      "name": "Hospital",
+      "lat": 36.169867863,
+      "lon": -85.508958224,
+      "lines": ["Cookeville Red"],
+      "platformIds": ["105598"],
+      "departureRouteIds": ["6578"]
+    },
+    {
+      "id": "105523",
+      "schematicId": "human-services",
+      "name": "Human Services",
+      "lat": 35.700133169,
+      "lon": -85.753019774,
+      "lines": ["McMinnville Blue"],
+      "platformIds": ["105523"],
+      "departureRouteIds": ["3858"]
+    },
+    {
+      "id": "105579",
+      "schematicId": "jackson-plaza",
+      "name": "Jackson Plaza",
+      "lat": 36.157132,
+      "lon": -85.518493,
+      "lines": ["Cookeville Blue", "Cookeville Green"],
+      "platformIds": ["105579"],
+      "departureRouteIds": ["3855", "3856"]
+    },
+    {
+      "id": "105547",
+      "schematicId": "jacobs-crossing",
+      "name": "Jacobs Crossing",
+      "lat": 35.9425202,
+      "lon": -85.0475653,
+      "lines": ["Crossville Gold"],
+      "platformIds": ["105547"],
+      "departureRouteIds": ["3853"]
+    },
+    {
+      "id": "197460",
+      "schematicId": "jere-whitson",
+      "name": "Jere Whitson Road",
+      "lat": 36.185363,
+      "lon": -85.498792,
+      "lines": ["Cookeville Red"],
+      "platformIds": ["197460"],
+      "departureRouteIds": ["6578"]
+    },
+    {
+      "id": "105603",
+      "schematicId": "kroger-jefferson",
+      "name": "Kroger",
+      "lat": 36.154499813,
+      "lon": -85.500610783,
+      "lines": ["Cookeville Green"],
+      "platformIds": ["105603"],
+      "departureRouteIds": ["3856"]
+    },
+    {
+      "id": "105549",
+      "schematicId": "kroger-sparta",
+      "name": "Kroger Sparta Hwy",
+      "lat": 35.958913804,
+      "lon": -85.046082946,
+      "lines": ["Crossville Blue", "Crossville Gold"],
+      "platformIds": ["105549"],
+      "departureRouteIds": ["3852", "3853"]
+    },
+    {
+      "id": "105599",
+      "schematicId": "leslie-town",
+      "name": "Leslie Town Center",
+      "lat": 36.16542,
+      "lon": -85.506668,
+      "lines": ["Cookeville Green", "Cookeville Red"],
+      "platformIds": ["105599"],
+      "departureRouteIds": ["3856", "6578"]
+    },
+    {
+      "id": "105530",
+      "schematicId": "mcminnville-hub",
+      "name": "McMinnville Hub",
+      "lat": 35.6860728,
+      "lon": -85.7723883,
+      "lines": ["McMinnville Blue", "McMinnville Red"],
+      "platformIds": ["105530"],
+      "departureRouteIds": ["3857", "3858"]
+    },
+    {
+      "id": "105610",
+      "schematicId": "walmart-mcminnville",
+      "name": "McMinnville Walmart",
+      "lat": 35.699192714,
+      "lon": -85.786884913,
+      "lines": ["McMinnville Blue", "McMinnville Red"],
+      "platformIds": ["105610"],
+      "departureRouteIds": ["3857", "3858"]
+    },
+    {
+      "id": "120462",
+      "schematicId": "pentecostal",
+      "name": "Pentecostal Church",
+      "lat": 35.7137815,
+      "lon": -85.795581,
+      "lines": ["McMinnville Blue"],
+      "platformIds": ["120462"],
+      "departureRouteIds": ["3857", "3858"]
+    },
+    {
+      "id": "122994",
+      "schematicId": "plateau-mental",
+      "name": "Plateau Mental Health",
+      "lat": 36.130061159,
+      "lon": -85.531169698,
+      "lines": ["Cookeville Blue"],
+      "platformIds": ["122994"],
+      "departureRouteIds": ["3855"]
+    },
+    {
+      "id": "154912",
+      "schematicId": "post-office",
+      "name": "Post Office",
+      "lat": 35.966555657,
+      "lon": -85.035128152,
+      "lines": ["Crossville Blue"],
+      "platformIds": ["154912"],
+      "departureRouteIds": ["3852"]
+    },
+    {
+      "id": "105607",
+      "schematicId": "premier-medical",
+      "name": "Premier Medical Park",
+      "lat": 36.166548,
+      "lon": -85.497538,
+      "lines": ["Algood"],
+      "platformIds": ["105607"],
+      "departureRouteIds": ["3854"]
+    },
+    {
+      "id": "122998",
+      "schematicId": "health-putnam",
+      "name": "Putnam Health Department",
+      "lat": 36.14952044,
+      "lon": -85.522276735,
+      "lines": ["Cookeville Blue"],
+      "platformIds": ["122998"],
+      "departureRouteIds": ["3855"]
+    },
+    {
+      "id": "105524",
+      "schematicId": "river-park-hospital",
+      "name": "River Park Hospital",
+      "lat": 35.700830704,
+      "lon": -85.741440647,
+      "lines": ["McMinnville Blue", "McMinnville Red"],
+      "platformIds": ["105524"],
+      "departureRouteIds": ["3857", "3858"]
+    },
+    {
+      "id": "105521",
+      "schematicId": "save-a-lot",
+      "name": "Save-A-Lot",
+      "lat": 35.7003841,
+      "lon": -85.7827862,
+      "lines": ["McMinnville Blue", "McMinnville Red"],
+      "platformIds": ["105521"],
+      "departureRouteIds": ["3857", "3858"]
+    },
+    {
+      "id": "105577",
+      "schematicId": "senior-center-walnut",
+      "name": "Senior Center",
+      "lat": 36.160165939,
+      "lon": -85.506863687,
+      "lines": ["Cookeville Red"],
+      "platformIds": ["105577"],
+      "departureRouteIds": ["3856", "6578"]
+    },
+    {
+      "id": "105615",
+      "schematicId": "senior-center-algood",
+      "name": "Senior Center 4th Ave",
+      "lat": 36.194181,
+      "lon": -85.45188,
+      "lines": ["Algood"],
+      "platformIds": ["105615"],
+      "departureRouteIds": ["3854"]
+    },
+    {
+      "id": "105619",
+      "schematicId": "social-security",
+      "name": "Social Security",
+      "lat": 36.147584,
+      "lon": -85.480682,
+      "lines": ["Algood"],
+      "platformIds": ["105619"],
+      "departureRouteIds": ["3854"]
+    },
+    {
+      "id": "105587",
+      "schematicId": "starbucks",
+      "name": "Starbucks",
+      "lat": 36.138472,
+      "lon": -85.504753,
+      "lines": ["Cookeville Blue"],
+      "platformIds": ["105587"],
+      "departureRouteIds": ["3855", "3856"]
+    },
+    {
+      "id": "222494",
+      "schematicId": "target",
+      "name": "Target",
+      "lat": 36.134640728,
+      "lon": -85.527023631,
+      "lines": ["Cookeville Blue"],
+      "platformIds": ["222494"],
+      "departureRouteIds": ["3855"]
+    },
+    {
+      "id": "ttu",
+      "schematicId": "ttu",
+      "name": "Tennessee Tech",
+      "lat": 36.175721828,
+      "lon": -85.503514225,
+      "lines": ["Cookeville Green", "Cookeville Red"],
+      "platformIds": ["105571", "105597"],
+      "departureRouteIds": ["3856", "6578"]
+    },
+    {
+      "id": "105558",
+      "schematicId": "twin-oak",
+      "name": "Twin Oak",
+      "lat": 35.9596544,
+      "lon": -85.0220494,
+      "lines": ["Crossville Gold"],
+      "platformIds": ["105558"],
+      "departureRouteIds": ["3853"]
+    },
+    {
+      "id": "120467",
+      "schematicId": "walmart-algood",
+      "name": "Walmart Algood",
+      "lat": 36.185786754,
+      "lon": -85.460571363,
+      "lines": ["Algood"],
+      "platformIds": ["120467"],
+      "departureRouteIds": ["3854"]
+    },
+    {
+      "id": "120461",
+      "schematicId": "west-end",
+      "name": "West End Avenue",
+      "lat": 35.689552,
+      "lon": -85.78109,
+      "lines": ["McMinnville Blue", "McMinnville Red"],
+      "platformIds": ["120461"],
+      "departureRouteIds": ["3857", "3858"]
+    },
+    {
+      "id": "105529",
+      "schematicId": "west-riverside",
+      "name": "West Riverside Market",
+      "lat": 35.669774992,
+      "lon": -85.784675215,
+      "lines": ["McMinnville Red"],
+      "platformIds": ["105529"],
+      "departureRouteIds": ["3857"]
+    },
+    {
+      "id": "120735",
+      "schematicId": "woodmere-mall",
+      "name": "Woodmere Mall",
+      "lat": 35.956448,
+      "lon": -85.031102,
+      "lines": ["Crossville Blue"],
+      "platformIds": ["120735"],
+      "departureRouteIds": ["3852"]
+    }
+  ]
+}
