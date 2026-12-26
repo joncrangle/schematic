@@ -168,6 +168,40 @@ ${platformIds.map((id) => `        "${id}"`).join(",\n")}
       }
     });
 
+    const wholeArchive = new Uint8Array(topologyArchive());
+    const cutShort = () => new Response(wholeArchive.slice(0, -30));
+
+    it("asks again for an archive that was cut short", async () => {
+      const dataDir = useTempDataDir("cut-short");
+      captureWarnings();
+      const answers = [cutShort(), new Response(wholeArchive.slice())];
+      stubDownload(async () => answers.shift()!);
+
+      try {
+        const archive = await fetchFeedArchive(feed, "sample");
+        expect(archive.equals(wholeArchive)).toBe(true);
+        expect(readFileSync(join(dataDir, feed.cacheFileName)).equals(wholeArchive)).toBe(true);
+      } finally {
+        rmSync(dataDir, { recursive: true, force: true });
+      }
+    });
+
+    it("keeps the last good archive when every download is cut short", async () => {
+      const dataDir = useTempDataDir("always-cut-short");
+      const warnings = captureWarnings();
+      writeFileSync(join(dataDir, feed.cacheFileName), wholeArchive);
+      stubDownload(async () => cutShort());
+
+      try {
+        const archive = await fetchFeedArchive(feed, "sample");
+        expect(archive.equals(wholeArchive)).toBe(true);
+        expect(readFileSync(join(dataDir, feed.cacheFileName)).equals(wholeArchive)).toBe(true);
+        expect(warnings.join("\n")).toContain("seeding from the cached");
+      } finally {
+        rmSync(dataDir, { recursive: true, force: true });
+      }
+    });
+
     it("preserves metadata for concurrently downloaded feeds", async () => {
       const dataDir = useTempDataDir("concurrent-meta");
       const feeds = [
@@ -179,7 +213,7 @@ ${platformIds.map((id) => `        "${id}"`).join(",\n")}
         vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
           expect(init?.method ?? "GET").toBe("GET");
           const first = String(input).includes("first");
-          return new Response(first ? "first archive" : "second archive", {
+          return new Response(new Uint8Array(topologyArchive()), {
             headers: { etag: first ? '"first-etag"' : '"second-etag"' },
           });
         }),

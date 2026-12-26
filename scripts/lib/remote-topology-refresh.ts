@@ -12,7 +12,7 @@ import {
   type TopologyRefreshLog,
 } from "~/services/surface/SurfaceTopologyRefresh";
 import { logger } from "~/infrastructure/logging/logger";
-import { readGtfsArchiveResponse } from "~/infrastructure/gtfs/archive";
+import { downloadGtfsArchive } from "~/infrastructure/gtfs/archive";
 import {
   fetchStaticGtfs,
   GtfsDownloadError,
@@ -52,17 +52,19 @@ export async function refreshRemoteScheduledTopologies(options: RemoteTopologyRe
       profile?: StaticGtfsRequestProfile,
       auth?: FeedAuth,
     ) => {
-      const response = await fetchStaticGtfs(url, {
-        profile,
-        auth,
-        getSecret: getFeedSecret,
-        // Some feed hosts refuse a bare application/zip with 406; the seeder sends */* too.
-        accept: "application/zip, application/octet-stream;q=0.9, */*;q=0.1",
-        signal,
-        fetch: options.fetch,
-      });
-      if (!response.ok) throw GtfsDownloadError.http(response.status);
-      return readGtfsArchiveResponse(response);
+      const { response, bytes } = await downloadGtfsArchive(() =>
+        fetchStaticGtfs(url, {
+          profile,
+          auth,
+          getSecret: getFeedSecret,
+          // Some feed hosts refuse a bare application/zip with 406; the seeder sends */* too.
+          accept: "application/zip, application/octet-stream;q=0.9, */*;q=0.1",
+          signal,
+          fetch: options.fetch,
+        }),
+      );
+      if (!bytes) throw GtfsDownloadError.http(response.status);
+      return bytes;
     });
   // Each agency owns its read cache, so a rejected schema query cannot poison later agencies.
   const createStore = () =>
