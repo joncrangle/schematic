@@ -2285,6 +2285,17 @@
       },
       "tripBuckets": 1
     },
+    "jacksonville-transit-nc": {
+      "sourceHash": "1c2f496be71b12bce851cef3ede3840d04fe9fbfe29221ddb503522c4406a9db",
+      "generation": "21708eac08356dc35474fead0eb3e02e16711b6bd1ce440991a7b68812d2a0fb",
+      "trips": {
+        "0": {
+          "hash": "30f21a2658c5e729996d652469b0b9e95d130bb0e6540fe7c44a3e7f175a3bc5",
+          "bytes": 2445
+        }
+      },
+      "tripBuckets": 1
+    },
     "janesville-transit": {
       "sourceHash": "4018de0b7036e928d0cdc4fb665e043a7b5983222ade2920aea3a2747bfa23b7",
       "generation": "58f4667f9f689827a4e3525a1058ff632507e5b3b8f6c87d22689b2d6ac71568",
