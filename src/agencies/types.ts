@@ -2695,6 +2695,11 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
     kind: AlertKindSchema,
     severity: SeveritySchema,
     serviceChange: Schema.optional(AlertServiceChangeSchema),
+    /**
+     * The only routes this wording is about. Used when the notice selects no route, trip or stop
+     * and nothing it says reaches the whole network.
+     */
+    routeIds: Schema.optional(NonEmptyStringArraySchema),
   }),
 }).check(
   Schema.makeFilter((rule) => {

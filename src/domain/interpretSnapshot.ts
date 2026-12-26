@@ -163,6 +163,8 @@ interface AlertClassification {
   readonly kind: AlertKind;
   readonly severity: Severity;
   readonly serviceChange?: AlertServiceChange;
+  /** The only routes the rule behind this reading is about. */
+  readonly routeIds?: readonly string[];
   /** The kind enough unplaced trips would have had if severe; it still holds all-clears. */
   readonly unplacedLoss?: AlertKind;
 }
@@ -655,7 +657,7 @@ function withReading(
   reading: AlertClassification,
 ): AlertClassification {
   const kind = [current.kind, reading.kind].includes("accessibility") ? current.kind : reading.kind;
-  return { ...current, ...reading, kind };
+  return { ...current, ...reading, routeIds: reading.routeIds, kind };
 }
 
 /** The alert's own classification, worsened by any raising effect that reads worse. */
@@ -1270,23 +1272,26 @@ function withoutTextRoutes(alert: PreparedAlert): PreparedAlert {
   };
 }
 
-/**
- * Gives a notice the stations and lines its own words limit it to. An advisory board's notice
- * arrives without any, and only a reading of every sentence shows that nothing reaches further.
- */
-function withStatedPlaces(alert: PreparedAlert, options: InterpretSnapshotOptions): PreparedAlert {
-  if (
+/** Whether a notice already has a reach of its own, the whole agency's included. */
+function selectsPlace(alert: PreparedAlert): boolean {
+  return Boolean(
     alert.agencyWide ||
     alert.tripScoped ||
-    alert.sourceCopies?.length ||
     alert.lineId ||
     alert.routeIds?.length ||
     alert.targets?.length ||
     alert.affectedStations?.length ||
     alert.fromStationId ||
-    alert.toStationId
-  )
-    return alert;
+    alert.toStationId,
+  );
+}
+
+/**
+ * Gives a notice the stations and lines its own words limit it to. An advisory board's notice
+ * arrives without any, and only a reading of every sentence shows that nothing reaches further.
+ */
+function withStatedPlaces(alert: PreparedAlert, options: InterpretSnapshotOptions): PreparedAlert {
+  if (selectsPlace(alert) || alert.sourceCopies?.length) return alert;
   const rules = applicableRules(alert, interpretationRules(options));
   if (winningRule(alert, rules, options)?.match.plainImpact !== "partial") return alert;
   const places = partialImpactOf(alert, options.manifest, options.schematic);
@@ -1609,12 +1614,24 @@ function toAgencyAlert(
       : rateWith(allRules);
   // A notice that names only trips has its own additive kind of push, so no raise reaches it.
   const isRaised = raisedRating?.interpretation.severity === "severe" && scope !== "trip";
+  const rated = isRaised ? raisedRating : stated;
+  const ruleReadings = [rated.shownReading, ...rated.copies.map(({ reading }) => reading)];
+  // A copy its rule doesn't match, or wording about everything, reaches further than the routes.
+  const ruleRouteIds =
+    (scope === "network" || scope === "segment") &&
+    ruleReadings.every((reading) => reading.routeIds) &&
+    !selectsPlace({ ...alert, routeIds }) &&
+    !alert.tripIds?.length &&
+    !statesNetworkLoss(normalizedAlert)
+      ? ruleReadings.flatMap((reading) => reading.routeIds ?? [])
+      : undefined;
   // A plain statement that everything, or a whole mode, has stopped today is severe in any
   // agency's words, on whatever the notice selects.
   const isSevere = isRaised || stated.interpretation.severity === "severe";
   // One already severe is read only where the stop of some modes could narrow it.
+  const modeCount = runModes(options.manifest?.modes).length;
   const stopped =
-    !isSevere || (scope === "network" && runModes(options.manifest?.modes).length > 1)
+    !isSevere || (scope === "network" && (ruleRouteIds || modeCount > 1))
       ? statedStop(normalizedAlert, scope, options, now)
       : [];
   const stopsEverything =
@@ -1638,8 +1655,8 @@ function toAgencyAlert(
     scope === "network" &&
     interpretation.severity === "severe" &&
     stopped.length > 0 &&
-    stopped.length < runModes(options.manifest?.modes).length &&
-    !losesMoreThanModes(normalizedAlert, options, now, allRules)
+    stopped.length < modeCount &&
+    (ruleRouteIds || !losesMoreThanModes(normalizedAlert, options, now, allRules))
       ? routesOfModes(stopped, {
           manifest: options.manifest,
           drawnLineIds: options.schematic?.lines?.map((line) => line.id) ?? [],
@@ -1647,6 +1664,10 @@ function toAgencyAlert(
           knownRouteIds: options.knownRouteIds,
         })
       : undefined;
+  if (ruleRouteIds && (stopped.length === 0 || stoppedRoutes)) {
+    const placed = [...new Set([...ruleRouteIds, ...(stoppedRoutes?.routeIds ?? [])])];
+    return toAgencyAlert({ ...alert, routeIds: placed }, now, options, stationCandidates, keptOpen);
+  }
   const readings = new Map<GenericAlert, AgencyAlert>();
   const readAlone = (copy: GenericAlert) => {
     let reading = readings.get(copy);
