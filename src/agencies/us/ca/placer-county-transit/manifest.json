@@ -163,6 +163,7 @@
       {
         "kind": "swiftly",
         "url": "https://api.goswift.ly/real-time/placer-county",
+        "untrackedTrips": "timetable",
         "format": "json",
         "pollIntervalSeconds": 10,
         "auth": {
