@@ -302,6 +302,17 @@
       },
       "tripBuckets": 1
     },
+    "big-blue-bus": {
+      "sourceHash": "7d0fec991b2ca25aa13917144d8e9250a63eeba4a5c49b851777dbb244c5988e",
+      "generation": "ebdeadb7a402a8ef6e19454304f25437d1614224a85048d78f363ed5925187ca",
+      "trips": {
+        "0": {
+          "hash": "8b921df92224f267e56b29acdacff67907232d766f27ffc6826a019de7e3e8a1",
+          "bytes": 29575
+        }
+      },
+      "tripBuckets": 1
+    },
     "bis-man-transit": {
       "sourceHash": "3d21f63b0a889dcf876be13a37a5e80e46c382dcb0926200d2836d3e5e6443ae",
       "generation": "c2f703797dc73e304e85d36a6b5f7030886e0c6f3fe15fd837f9ceaf712d82f8",

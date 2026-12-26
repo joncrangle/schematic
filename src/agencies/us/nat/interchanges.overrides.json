@@ -86,7 +86,20 @@
       ]
     },
     {
-      "id": "amtrak-flixbus-us-foothill-transit-la-metro-rail-ladot-metrolink-santa-clarita-transit-torrance-transit-losangeles",
+      "id": "amtrak-big-blue-bus-flixbus-us-foothill-transit-la-metro-rail-ladot-metrolink-santa-clarita-transit-torrance-transit-losangeles",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationId": "los-angeles", "stationName": "Los Angeles" },
+        {
+          "agencyId": "big-blue-bus",
+          "stationName": "ALAMEDA SB & LOS ANGELES NS (Union Station)",
+          "feedStopIds": ["2106"]
+        },
+        {
+          "agencyId": "big-blue-bus",
+          "stationName": "ALAMEDA NB & LOS ANGELES FS (Union Station)",
+          "feedStopIds": ["2443"]
+        }
+      ],
       "badgeOffsets": { "foothill-transit": { "dx": 0, "dy": -92, "layout": "vertical" } }
     },
     {

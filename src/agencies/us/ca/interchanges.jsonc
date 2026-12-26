@@ -2350,12 +2350,22 @@
     ]
   },
   {
-    "id": "beach-cities-transit-culver-citybus-la-metro-rail-ladot-torrance-transit-laxtransitcenter",
+    "id": "beach-cities-transit-big-blue-bus-culver-citybus-la-metro-rail-ladot-torrance-transit-laxtransitcenter",
     "endpoints": [
       {
         "agencyId": "beach-cities-transit",
         "stationName": "LAX Transit Center",
         "stationId": "lax-transit-center"
+      },
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "LAX/Metro Transit Center",
+        "stationId": "lax-metro-transit-center",
+        "feedStopIds": [
+          "3165",
+          "3166",
+          "3167"
+        ]
       },
       {
         "agencyId": "culver-citybus",
@@ -2390,8 +2400,12 @@
     "badgeOffsets": {
       "la-metro-rail": {
         "dx": 102,
-        "dy": -56,
+        "dy": -68,
         "layout": "vertical"
+      },
+      "big-blue-bus": {
+        "dx": 0,
+        "dy": 28
       },
       "culver-citybus": {
         "dx": 0,
@@ -2399,7 +2413,7 @@
       },
       "torrance-transit": {
         "dx": -92,
-        "dy": 0,
+        "dy": 28,
         "layout": "vertical"
       },
       "beach-cities-transit": {
@@ -2795,6 +2809,1524 @@
         ]
       }
     ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-bristolcentinela",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Bristol Pkwy SB & Centinela NS",
+        "feedStopIds": [
+          "3153",
+          "3187"
+        ]
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Bristol & Centinela",
+        "stationId": "bristol-centinela"
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-centinelajefferson",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Centinela & Jefferson",
+        "stationId": "centinela-jefferson"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Campus Center Dr/Jefferson Blvd",
+        "feedStopIds": [
+          "339",
+          "340",
+          "477"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-centinelavenice",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Centinela & Venice",
+        "stationId": "centinela-venice"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Venice Blvd/Centinela Ave",
+        "feedStopIds": [
+          "121"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-centinelawashington",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Centinela & Washington",
+        "stationId": "centinela-washington",
+        "feedStopIds": [
+          "2185",
+          "2653",
+          "2836",
+          "3185"
+        ]
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Washington & Centinela",
+        "stationId": "washington-centinela",
+        "feedStopIds": [
+          "19",
+          "20",
+          "21",
+          "515",
+          "79"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "big-blue-bus": {
+        "dx": 92,
+        "dy": -28
+      },
+      "culver-citybus": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-culvercitytransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Culver City Transit Center",
+        "stationId": "culver-city-transit-center",
+        "feedStopIds": [
+          "3154",
+          "3155",
+          "3156",
+          "3157",
+          "3158"
+        ]
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Culver City Transit Center",
+        "stationId": "transit-center",
+        "feedStopIds": [
+          "131",
+          "240",
+          "241",
+          "314",
+          "316",
+          "346",
+          "347",
+          "591",
+          "638",
+          "653",
+          "743"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "culver-citybus": {
+        "dx": 90.3,
+        "dy": -28
+      },
+      "big-blue-bus": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-flixbus-us-la-metro-rail-sepulveda",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Sepulveda Station",
+        "stationId": "sepulveda-station",
+        "feedStopIds": [
+          "2243",
+          "2325",
+          "3116",
+          "3181",
+          "3182"
+        ]
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Sepulveda & Exposition",
+        "stationId": "sepulveda-expo",
+        "feedStopIds": [
+          "605",
+          "606",
+          "607",
+          "623"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Los Angeles (West LA - Expo/Sepulveda)",
+        "feedStopIds": [
+          "9a276b46-8e43-4ce0-9705-2c605c31f165"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Expo / Sepulveda",
+        "stationId": "expo-sepulveda"
+      }
+    ],
+    "badgeOffsets": {
+      "big-blue-bus": {
+        "dx": -94,
+        "dy": 48,
+        "layout": "vertical"
+      },
+      "la-metro-rail": {
+        "dx": 0,
+        "dy": 36,
+        "layout": "vertical"
+      },
+      "culver-citybus": {
+        "dx": -84,
+        "dy": 36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-la-metro-rail-ladot-westwood",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Westwood Station",
+        "stationId": "westwood-station",
+        "feedStopIds": [
+          "2384",
+          "2411"
+        ]
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Westwood Blvd/Exposition Blvd",
+        "feedStopIds": [
+          "267",
+          "288"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Westwood / Rancho Park",
+        "stationId": "westwood-rancho-park"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Overland Ave & Ashby Ave (Southbound)",
+        "feedStopIds": [
+          "468984",
+          "469018"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "big-blue-bus": {
+        "dx": -78.6,
+        "dy": 28
+      },
+      "la-metro-rail": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-ladot-centinelajefferson",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Centinela & Jefferson",
+        "stationId": "centinela-jefferson"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Jefferson Blvd/Centinela Ave",
+        "feedStopIds": [
+          "478"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Centinela Ave & Lucile St (Southbound)",
+        "feedStopIds": [
+          "4598590",
+          "4680481"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-ladot-lincolnjefferson",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Lincoln & Jefferson",
+        "stationId": "lincoln-jefferson",
+        "feedStopIds": [
+          "2205",
+          "2776"
+        ]
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Jefferson & E.A. Way",
+        "stationId": "jefferson-ea-way"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Playa Vista Dr & Jefferson Blvd (Southbound)",
+        "feedStopIds": [
+          "4595764",
+          "4680486"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "big-blue-bus": {
+        "dx": 92,
+        "dy": -28
+      },
+      "culver-citybus": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-ladot-lincolnmindanao-d091f9a76e1d",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Lincoln & Mindanao",
+        "stationId": "lincoln-mindanao"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Admiralty Wy/Mindanao Wy",
+        "feedStopIds": [
+          "658",
+          "702"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Mindanao Way & Lincoln Blvd (Westbound)",
+        "feedStopIds": [
+          "486051",
+          "486099",
+          "486100"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-ladot-lincolnmindanao-fee424ae73ce",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Lincoln & Mindanao",
+        "stationId": "lincoln-mindanao"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Admiralty Wy/Bali Wy",
+        "feedStopIds": [
+          "659",
+          "701"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Admiralty Way & Bali Way (Southbound)",
+        "feedStopIds": [
+          "486050",
+          "486052",
+          "486098",
+          "486101"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-ladot-santa-clarita-transit-centurycity",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "CENTURY PARK WEST NB & SOLAR NS",
+        "feedStopIds": [
+          "2296",
+          "2351",
+          "3046"
+        ]
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Century City",
+        "stationId": "century-city"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Century Park W and Constellation Blvd",
+        "feedStopIds": [
+          "3759622"
+        ]
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Century Prk West & Solar Wy",
+        "feedStopIds": [
+          "920"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-ladot-santa-clarita-transit-westwoodweyburn",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Westwood & Weyburn",
+        "stationId": "westwood-weyburn"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Westwood Blvd/Weyburn Ave",
+        "feedStopIds": [
+          "617"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Westwood Blvd & Weyburn Ave (Southbound)",
+        "feedStopIds": [
+          "3931422",
+          "485183",
+          "485200",
+          "485201"
+        ]
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Westwood Blvd & Weyburn Ave",
+        "feedStopIds": [
+          "26",
+          "27",
+          "32"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-ladot-veterankinross",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Veteran & Kinross",
+        "stationId": "veteran-kinross"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Wilshire Blvd/Veteran Ave",
+        "feedStopIds": [
+          "618"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Wilshire Blvd & Veteran Ave (Arriving)",
+        "feedStopIds": [
+          "433504",
+          "433505"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-ladot-westchester-b21bdcc7bd48",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Westchester",
+        "stationId": "westchester"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Sepulveda Blvd/Manchester Blvd",
+        "feedStopIds": [
+          "584"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Sepulveda Blvd & Manchester Ave (Northbound)",
+        "feedStopIds": [
+          "485221"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-ladot-westchester-bcf5f3dc4059",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Westchester",
+        "stationId": "westchester"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Sepulveda Blvd/Manchester Blvd",
+        "feedStopIds": [
+          "583",
+          "645",
+          "646"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Manchester Ave and Truxton Ave",
+        "feedStopIds": [
+          "11726495"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-ladot-westwoodpico",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Westwood & Pico",
+        "stationId": "westwood-pico",
+        "feedStopIds": [
+          "2030",
+          "2087",
+          "2089",
+          "2241",
+          "2327",
+          "2785"
+        ]
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Westwood & Pico",
+        "stationId": "westwood-pico",
+        "feedStopIds": [
+          "268",
+          "287"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Overland Ave & Pico Blvd (Southbound)",
+        "feedStopIds": [
+          "432144",
+          "432151"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "big-blue-bus": {
+        "dx": -94,
+        "dy": 28
+      },
+      "culver-citybus": {
+        "dx": -84.3,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-lincolnvenice",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Lincoln & Venice",
+        "stationId": "lincoln-venice"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Venice Blvd/Lincoln Blvd",
+        "feedStopIds": [
+          "146"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-lincolnwashington",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Lincoln & Washington",
+        "stationId": "lincoln-washington"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Lincoln Blvd/Washington Blvd",
+        "feedStopIds": [
+          "14",
+          "144",
+          "145",
+          "85",
+          "86"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-long-beach-transit-veterankinross-540d7bb2f1da",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Veteran & Kinross",
+        "stationId": "veteran-kinross"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Kinross Ave/Veteran Ave",
+        "feedStopIds": [
+          "712"
+        ]
+      },
+      {
+        "agencyId": "long-beach-transit",
+        "stationName": "Kinross / Structure 32",
+        "feedStopIds": [
+          "5254"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-long-beach-transit-veterankinross-7403629ae318",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Veteran & Kinross",
+        "stationId": "veteran-kinross"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Kinross Ave/Veteran Ave",
+        "feedStopIds": [
+          "710"
+        ]
+      },
+      {
+        "agencyId": "long-beach-transit",
+        "stationName": "Kinross / Lot 36",
+        "feedStopIds": [
+          "5253"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-nationalsawtelle-20bd35fa5327",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "National & Sawtelle",
+        "stationId": "national-sawtelle"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Sepulveda Blvd/National Blvd",
+        "feedStopIds": [
+          "626"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-nationalsawtelle-ef6ba22260c1",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "National & Sawtelle",
+        "stationId": "national-sawtelle"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Sepulveda Blvd/National Blvd",
+        "feedStopIds": [
+          "603"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-nationalwestwood-23ea5fb26059",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "National & Westwood",
+        "stationId": "national-westwood"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Westwood Blvd/Coventry Pl",
+        "feedStopIds": [
+          "266",
+          "289"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-nationalwestwood-2707983ab210",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "National & Westwood",
+        "stationId": "national-westwood"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Westwood Blvd/National Blvd",
+        "feedStopIds": [
+          "265",
+          "290"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-overlandpalms-4a1831ad98f9",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Overland & Palms",
+        "stationId": "overland-palms"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Overland Ave/Palms Blvd",
+        "feedStopIds": [
+          "182",
+          "329",
+          "330"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-overlandpalms-a78d79302a83",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Overland & Palms",
+        "stationId": "overland-palms"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Overland/Lawler",
+        "feedStopIds": [
+          "327",
+          "328",
+          "517"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-overlandvenice",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Overland & Venice",
+        "stationId": "overland-venice"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Washington Blvd/Overland Ave",
+        "feedStopIds": [
+          "301",
+          "31",
+          "32",
+          "68",
+          "69",
+          "741"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-sawtellepalms",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Sawtelle & Palms",
+        "stationId": "sawtelle-palms"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Sepulveda Blvd/Palms Blvd",
+        "feedStopIds": [
+          "601",
+          "628"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-ucla-bruinbus-westwoodwilshire",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Westwood & Wilshire",
+        "stationId": "westwood-wilshire"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Westwood Blvd/Kinross Ave",
+        "feedStopIds": [
+          "711",
+          "713"
+        ]
+      },
+      {
+        "agencyId": "ucla-bruinbus",
+        "stationName": "Westwood NB @ Lindbrook",
+        "feedStopIds": [
+          "5453b663-59b9-4fc9-a49f-4ba76c5c0a70"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-venice",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Venice",
+        "stationId": "venice",
+        "feedStopIds": [
+          "2656",
+          "2784",
+          "3051"
+        ]
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Windward & Main",
+        "stationId": "windward-main",
+        "feedStopIds": [
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "big-blue-bus": {
+        "dx": 0,
+        "dy": 28
+      },
+      "culver-citybus": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-venicehighschool",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "VENICE EB & VENICE HIGH SCHOOL MB",
+        "feedStopIds": [
+          "2058",
+          "2892",
+          "2917",
+          "2918",
+          "2921",
+          "2955",
+          "2960"
+        ]
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Venice High School",
+        "stationId": "venice-high"
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-culver-citybus-veterankinross",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Veteran & Kinross",
+        "stationId": "veteran-kinross"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Veteran/Wilshire",
+        "feedStopIds": [
+          "730"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-foothill-transit-la-metro-rail-ladot-torrance-transit-pico",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "GRAND SB & PICO NS",
+        "feedStopIds": [
+          "2454"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Flower St and 12th St",
+        "feedStopIds": [
+          "3622-a2",
+          "3623-a2"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Pico",
+        "stationId": "pico"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Crypto.com Arena",
+        "stationId": "pico-crypto",
+        "feedStopIds": [
+          "433916",
+          "433917",
+          "4667730",
+          "4668081",
+          "4688106",
+          "469274",
+          "485260",
+          "486159",
+          "4896696",
+          "4896697",
+          "5278238",
+          "5289853",
+          "5293623",
+          "5765892"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Figueroa St at Pico Bl",
+        "feedStopIds": [
+          "378",
+          "872"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "la-metro-rail": {
+        "dx": -59.35,
+        "dy": 0
+      },
+      "ladot": {
+        "dx": -76.6,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "big-blue-bus-foothill-transit-ladot-grandave1stst",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "HOPE SB & 1ST FS",
+        "feedStopIds": [
+          "2436",
+          "2448"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Hope St and 1st St W",
+        "feedStopIds": [
+          "3153-a1",
+          "3153-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Grand Ave & 1st St",
+        "stationId": "music-center"
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-foothill-transit-ladot-montebello-bus-lines-grandave9thst",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "OLIVE NB & 9TH FS",
+        "feedStopIds": [
+          "2431",
+          "2483",
+          "2613",
+          "2627"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Grand Ave & 9th St",
+        "stationId": "downtown-la",
+        "feedStopIds": [
+          "1602-a2",
+          "1750-a1",
+          "1750-a2",
+          "1751-a1",
+          "1751-a2",
+          "2106-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Olive St & 9th St",
+        "feedStopIds": [
+          "433927",
+          "4688101",
+          "4688102",
+          "4688122",
+          "468992",
+          "468993",
+          "468994",
+          "469006",
+          "469007"
+        ]
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Hill/8th St",
+        "feedStopIds": [
+          "5013",
+          "5015",
+          "50206"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-foothill-transit-ladot-montebello-bus-lines-torrance-transit-centrallibrary",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "HOPE NB & 4TH FS",
+        "feedStopIds": [
+          "2068"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Grand Ave and 5th St",
+        "feedStopIds": [
+          "3051-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Central Library",
+        "stationId": "central-library"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "5th/Grand",
+        "feedStopIds": [
+          "40132"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Grand Av at 5th St",
+        "feedStopIds": [
+          "878"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-foothill-transit-ladot-santa-clarita-transit-torrance-transit-cityhall",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "TEMPLE EB & SPRING NS",
+        "feedStopIds": [
+          "2439",
+          "2440",
+          "2445",
+          "2446"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Spring St and 1st St W",
+        "feedStopIds": [
+          "2475-a1",
+          "2475-a2",
+          "3015-a1",
+          "3015-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "City Hall",
+        "stationId": "civic-center"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Nth Spring St & West Temple St",
+        "feedStopIds": [
+          "846"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Spring St at 1st St",
+        "feedStopIds": [
+          "390"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-la-metro-rail-17thstreetsmc",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "17TH SB & COLORADO FS (17th St/SMC Station)",
+        "feedStopIds": [
+          "2942",
+          "2943",
+          "3009"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "17th Street / SMC",
+        "stationId": "17th-street-smc"
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-la-metro-rail-26thstreetbergamot",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "OLYMPIC EB & 26TH FS (26th St/Bergamot Station)",
+        "feedStopIds": [
+          "1173",
+          "1183",
+          "1311",
+          "1315"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "26th Street / Bergamot",
+        "stationId": "26th-street-bergamot"
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-la-metro-rail-downtownsantamonica",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Downtown Santa Monica",
+        "stationId": "downtown-santa-monica",
+        "feedStopIds": [
+          "1000",
+          "1010",
+          "1037",
+          "1080",
+          "1090",
+          "1154",
+          "1155",
+          "1217"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Downtown Santa Monica",
+        "stationId": "downtown-santa-monica"
+      }
+    ],
+    "badgeOffsets": {
+      "big-blue-bus": {
+        "dx": 82.6,
+        "dy": -28
+      },
+      "la-metro-rail": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "big-blue-bus-la-metro-rail-ladot-palms",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Palms Station",
+        "stationId": "palms-station",
+        "feedStopIds": [
+          "2484",
+          "2502",
+          "2503",
+          "2822",
+          "2823"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Palms",
+        "stationId": "palms"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Manning Ave & National Blvd (Westbound)",
+        "feedStopIds": [
+          "432145",
+          "432150",
+          "469010"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "la-metro-rail": {
+        "dx": 0,
+        "dy": 28
+      },
+      "big-blue-bus": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "big-blue-bus-la-metro-rail-ladot-wilshirewestern",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Wilshire/Western Station",
+        "stationId": "wilshire-western-station",
+        "feedStopIds": [
+          "2782",
+          "2783"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Wilshire / Western",
+        "stationId": "wilshire-western"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Western & Wilshire (Northbound)",
+        "feedStopIds": [
+          "298929",
+          "298931",
+          "298932",
+          "306017",
+          "306073",
+          "306074",
+          "306075"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "la-metro-rail": {
+        "dx": 0,
+        "dy": 28
+      },
+      "big-blue-bus": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "big-blue-bus-la-metro-rail-picobundy",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Bundy Station",
+        "stationId": "expo-bundy",
+        "feedStopIds": [
+          "2028",
+          "2031",
+          "2063",
+          "2064",
+          "2084",
+          "2085",
+          "2285",
+          "2362",
+          "2421",
+          "2456",
+          "3071",
+          "3080"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Expo / Bundy",
+        "stationId": "expo-bundy"
+      }
+    ],
+    "badgeOffsets": {
+      "big-blue-bus": {
+        "dx": -76.6,
+        "dy": 28
+      },
+      "la-metro-rail": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "big-blue-bus-ladot-grandave1stst",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "HOPE NB & TEMPLE NS",
+        "feedStopIds": [
+          "2437"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Grand Ave & 1st St",
+        "stationId": "music-center"
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-ladot-lincolnmanchester",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Lincoln & Manchester",
+        "stationId": "lincoln-manchester"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Lincoln Blvd & Manchester Ave (Northbound)",
+        "feedStopIds": [
+          "4545748",
+          "4595757",
+          "4680489",
+          "4680490"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-ladot-montebello-bus-lines-broadwaypicoblvd",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "OLIVE NB & PICO NS",
+        "feedStopIds": [
+          "2428"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Broadway & Pico Blvd",
+        "stationId": "broadway-pico"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Hill/Pico",
+        "feedStopIds": [
+          "5019",
+          "50200",
+          "50202",
+          "5021",
+          "5023"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-ladot-picolabrea-26f954482fdd",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Pico & La Brea",
+        "stationId": "pico-la-brea"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "San Vicente & La Brea Ave. (southbound)",
+        "feedStopIds": [
+          "305857"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-ladot-picolabrea-bb692cdc7c90",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Pico & La Brea",
+        "stationId": "pico-la-brea"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Pico & La Brea Ave. (Southbound)",
+        "feedStopIds": [
+          "305854",
+          "305858"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-ladot-santa-clarita-transit-westwoodwilshire",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Westwood & Wilshire",
+        "stationId": "westwood-wilshire"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Wilshire Blvd & Glendon Ave (Westbound)",
+        "feedStopIds": [
+          "429646",
+          "429648",
+          "432142",
+          "432153",
+          "486188",
+          "486214"
+        ]
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Glendon Ave & Wilshire Blvd",
+        "feedStopIds": [
+          "31",
+          "801"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-long-beach-transit-uclamedicalcenter",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "UCLA Medical Center",
+        "stationId": "ucla-medical-center"
+      },
+      {
+        "agencyId": "long-beach-transit",
+        "stationName": "Medical Plaza W",
+        "feedStopIds": [
+          "5252"
+        ]
+      },
+      {
+        "agencyId": "long-beach-transit",
+        "stationName": "Medical Plaza E",
+        "feedStopIds": [
+          "5255"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-blue-bus-ucla-bruinbus-uclacharleseyoung",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "UCLA Charles E. Young",
+        "stationId": "ucla-hilgard",
+        "feedStopIds": [
+          "2101",
+          "2801",
+          "3098",
+          "3099",
+          "3100"
+        ]
+      },
+      {
+        "agencyId": "ucla-bruinbus",
+        "stationName": "Murphy Hall",
+        "stationId": "murphy-hall",
+        "feedStopIds": [
+          "0e466c39-2ade-49f8-a79d-b929dde2cfe5",
+          "0f993eda-623d-40b4-bf47-dc2cd04262f8"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "ucla-bruinbus": {
+        "dx": 86.3,
+        "dy": -28
+      },
+      "big-blue-bus": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
+    "id": "big-blue-bus-ucla-bruinbus-uclamacgowanhall",
+    "endpoints": [
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "UCLA Macgowan Hall",
+        "stationId": "ucla-macgowan-hall",
+        "feedStopIds": [
+          "3095",
+          "3096",
+          "3168"
+        ]
+      },
+      {
+        "agencyId": "ucla-bruinbus",
+        "stationName": "Wyton",
+        "stationId": "wyton"
+      }
+    ],
+    "badgeOffsets": {
+      "ucla-bruinbus": {
+        "dx": 86.3,
+        "dy": -28
+      },
+      "big-blue-bus": {
+        "dx": 68.9,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "burbank-bus-la-metro-rail-ladot-santa-clarita-transit-noho",
@@ -4053,44 +5585,6 @@
     }
   },
   {
-    "id": "culver-citybus-flixbus-us-la-metro-rail-sepulvedaexposition",
-    "endpoints": [
-      {
-        "agencyId": "culver-citybus",
-        "stationName": "Sepulveda & Exposition",
-        "stationId": "sepulveda-expo",
-        "feedStopIds": [
-          "605",
-          "606",
-          "607",
-          "623"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Los Angeles (West LA - Expo/Sepulveda)",
-        "feedStopIds": [
-          "9a276b46-8e43-4ce0-9705-2c605c31f165"
-        ]
-      },
-      {
-        "agencyId": "la-metro-rail",
-        "stationName": "Expo / Sepulveda",
-        "stationId": "expo-sepulveda"
-      }
-    ],
-    "badgeOffsets": {
-      "la-metro-rail": {
-        "dx": 0,
-        "dy": 28
-      },
-      "culver-citybus": {
-        "dx": 76.6,
-        "dy": -28
-      }
-    }
-  },
-  {
     "id": "culver-citybus-la-metro-rail-lacienegajefferson",
     "endpoints": [
       {
@@ -4111,51 +5605,7 @@
     ]
   },
   {
-    "id": "culver-citybus-la-metro-rail-ladot-westwoodranchopark",
-    "endpoints": [
-      {
-        "agencyId": "culver-citybus",
-        "stationName": "Westwood Blvd/Exposition Blvd",
-        "feedStopIds": [
-          "267",
-          "288"
-        ]
-      },
-      {
-        "agencyId": "la-metro-rail",
-        "stationName": "Westwood / Rancho Park",
-        "stationId": "westwood-rancho-park"
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Overland Ave & Ashby Ave (Southbound)",
-        "feedStopIds": [
-          "468984",
-          "469018"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "culver-citybus-ladot-culvercity-10b57007d709",
-    "endpoints": [
-      {
-        "agencyId": "culver-citybus",
-        "stationName": "Culver City Station",
-        "stationId": "culver-city-station"
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Washington Blvd & National Blvd (Southbound)",
-        "feedStopIds": [
-          "486072",
-          "486080"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "culver-citybus-ladot-culvercity-2eed3bfbad91",
+    "id": "culver-citybus-ladot-culvercity",
     "endpoints": [
       {
         "agencyId": "la-metro-rail",
@@ -4165,25 +5615,67 @@
       {
         "agencyId": "culver-citybus",
         "stationName": "Culver City Station",
-        "stationId": "culver-city-station"
+        "stationId": "culver-city-station",
+        "feedStopIds": [
+          "40",
+          "41",
+          "53",
+          "680"
+        ]
+      },
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Culver City Station",
+        "stationId": "culver-city-station",
+        "feedStopIds": [
+          "2071",
+          "2796",
+          "3177"
+        ]
       },
       {
         "agencyId": "ladot",
         "stationName": "Washington Blvd & Higuera St (Northbound)",
         "feedStopIds": [
-          "486071",
+          "486071"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Washington Blvd & Robertson Blvd (Southbound)",
+        "feedStopIds": [
           "486081"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Washington Blvd & National Blvd (Northbound)",
+        "feedStopIds": [
+          "486072"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Washington Blvd & National Blvd (Southbound)",
+        "feedStopIds": [
+          "486080"
         ]
       }
     ],
     "badgeOffsets": {
       "culver-citybus": {
-        "dx": 78.6,
-        "dy": 28
+        "dx": -86,
+        "dy": -48,
+        "layout": "vertical"
       },
       "la-metro-rail": {
         "dx": 0,
-        "dy": -28
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "big-blue-bus": {
+        "dx": 0,
+        "dy": 28
       }
     }
   },
@@ -4258,91 +5750,6 @@
     ]
   },
   {
-    "id": "culver-citybus-ladot-jeffersoneaway",
-    "endpoints": [
-      {
-        "agencyId": "culver-citybus",
-        "stationName": "Jefferson & E.A. Way",
-        "stationId": "jefferson-ea-way"
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Playa Vista Dr & Jefferson Blvd (Southbound)",
-        "feedStopIds": [
-          "4595764",
-          "4680486"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "culver-citybus-ladot-long-beach-transit-uclagatewayplaza",
-    "endpoints": [
-      {
-        "agencyId": "culver-citybus",
-        "stationName": "UCLA Gateway Plaza",
-        "stationId": "ucla-gateway"
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Gayley Ave & Strathmore Pl (Southbound)",
-        "feedStopIds": [
-          "432141",
-          "485199"
-        ]
-      },
-      {
-        "agencyId": "long-beach-transit",
-        "stationName": "UCLA Gateway Plaza",
-        "feedStopIds": [
-          "5250"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "culver-citybus-ladot-santa-clarita-transit-centurycity",
-    "endpoints": [
-      {
-        "agencyId": "culver-citybus",
-        "stationName": "Century City",
-        "stationId": "century-city"
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Century Park W and Constellation Blvd",
-        "feedStopIds": [
-          "3759622"
-        ]
-      },
-      {
-        "agencyId": "santa-clarita-transit",
-        "stationName": "Century Prk West & Solar Wy",
-        "feedStopIds": [
-          "920"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "culver-citybus-ladot-westwoodpico",
-    "endpoints": [
-      {
-        "agencyId": "culver-citybus",
-        "stationName": "Westwood & Pico",
-        "stationId": "westwood-pico"
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Overland Ave & Pico Blvd (Southbound)",
-        "feedStopIds": [
-          "432144",
-          "432151"
-        ]
-      }
-    ]
-  },
-  {
     "id": "culver-citybus-ucla-bruinbus-gateway-plaza",
     "endpoints": [
       {
@@ -4357,6 +5764,32 @@
         "agencyId": "ucla-bruinbus",
         "stationName": "Gateway Plaza",
         "stationId": "gateway-plaza"
+      },
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "UCLA Gateway Plaza",
+        "stationId": "ucla-gateway-plaza"
+      },
+      {
+        "agencyId": "long-beach-transit",
+        "stationName": "UCLA Gateway Plaza",
+        "feedStopIds": [
+          "5250"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Gayley Ave & Strathmore Pl (Southbound)",
+        "feedStopIds": [
+          "432141"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Gayley Ave & Strathmore Dr (Southbound)",
+        "feedStopIds": [
+          "485199"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -4367,6 +5800,10 @@
       "culver-citybus": {
         "dx": 0,
         "dy": -28
+      },
+      "big-blue-bus": {
+        "dx": 0,
+        "dy": -36
       }
     }
   },
@@ -4409,8 +5846,23 @@
         "agencyId": "ucla-bruinbus",
         "stationName": "Westwood/Kinross",
         "stationId": "westwood-kinross"
+      },
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "Westwood & Weyburn",
+        "stationId": "westwood-weyburn"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "big-blue-bus": {
+        "dx": 74.9,
+        "dy": -28
+      },
+      "ucla-bruinbus": {
+        "dx": -84.3,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "downey-link-la-metro-rail-long-beach-transit-lakewoodblvd",
@@ -4912,63 +6364,6 @@
     ]
   },
   {
-    "id": "foothill-transit-la-metro-rail-ladot-torrance-transit-pico",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Flower St and 12th St",
-        "feedStopIds": [
-          "3622-a2",
-          "3623-a2"
-        ]
-      },
-      {
-        "agencyId": "la-metro-rail",
-        "stationName": "Pico",
-        "stationId": "pico"
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Crypto.com Arena",
-        "stationId": "pico-crypto",
-        "feedStopIds": [
-          "433916",
-          "433917",
-          "4667730",
-          "4668081",
-          "4688106",
-          "469274",
-          "485260",
-          "486159",
-          "4896696",
-          "4896697",
-          "5278238",
-          "5289853",
-          "5293623",
-          "5765892"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Figueroa St at Pico Bl",
-        "feedStopIds": [
-          "378",
-          "872"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "la-metro-rail": {
-        "dx": -59.35,
-        "dy": 0
-      },
-      "ladot": {
-        "dx": -76.6,
-        "dy": 0
-      }
-    }
-  },
-  {
     "id": "foothill-transit-la-metro-rail-lavernefairplex",
     "endpoints": [
       {
@@ -5123,31 +6518,13 @@
     ]
   },
   {
-    "id": "foothill-transit-ladot-grandave1stst-831f3e53269d",
+    "id": "foothill-transit-ladot-grandave1stst",
     "endpoints": [
       {
         "agencyId": "foothill-transit",
         "stationName": "Grand Ave and 2nd St W",
         "feedStopIds": [
           "1596-a2"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Grand Ave & 1st St",
-        "stationId": "music-center"
-      }
-    ]
-  },
-  {
-    "id": "foothill-transit-ladot-grandave1stst-f4664601e662",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Hope St and 1st St W",
-        "feedStopIds": [
-          "3153-a1",
-          "3153-a2"
         ]
       },
       {
@@ -5179,43 +6556,6 @@
         "feedStopIds": [
           "4688102",
           "4688122"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "foothill-transit-ladot-montebello-bus-lines-grandave9thst",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Grand Ave & 9th St",
-        "stationId": "downtown-la",
-        "feedStopIds": [
-          "1602-a2",
-          "1750-a1",
-          "1750-a2",
-          "1751-a1",
-          "1751-a2",
-          "2106-a2"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Hill St & 8th St (Southbound)",
-        "feedStopIds": [
-          "4688101",
-          "468993",
-          "468994",
-          "469006"
-        ]
-      },
-      {
-        "agencyId": "montebello-bus-lines",
-        "stationName": "Hill/8th St",
-        "feedStopIds": [
-          "5013",
-          "5015",
-          "50206"
         ]
       }
     ]
@@ -5347,7 +6687,7 @@
     }
   },
   {
-    "id": "foothill-transit-ladot-montebello-bus-lines-torrance-transit-centrallibrary-86f9b0be5079",
+    "id": "foothill-transit-ladot-montebello-bus-lines-torrance-transit-centrallibrary",
     "endpoints": [
       {
         "agencyId": "la-metro-rail",
@@ -5394,37 +6734,6 @@
         "dy": -28
       }
     }
-  },
-  {
-    "id": "foothill-transit-ladot-montebello-bus-lines-torrance-transit-centrallibrary-b8ea98f6d4d2",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Grand Ave and 5th St",
-        "feedStopIds": [
-          "3051-a2"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Central Library",
-        "stationId": "central-library"
-      },
-      {
-        "agencyId": "montebello-bus-lines",
-        "stationName": "5th/Grand",
-        "feedStopIds": [
-          "40132"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Grand Av at 5th St",
-        "feedStopIds": [
-          "878"
-        ]
-      }
-    ]
   },
   {
     "id": "foothill-transit-ladot-pasadena-transit-lakecolorado",
@@ -5633,6 +6942,20 @@
         ]
       },
       {
+        "agencyId": "big-blue-bus",
+        "stationName": "WILSHIRE EB & HOPE NS (7th St/Metro Center Station)",
+        "feedStopIds": [
+          "2634"
+        ]
+      },
+      {
+        "agencyId": "big-blue-bus",
+        "stationName": "FIGUEROA NB  & 7TH NS (METRO CENTER STATION)",
+        "feedStopIds": [
+          "3097"
+        ]
+      },
+      {
         "agencyId": "foothill-transit",
         "stationName": "Figueroa St and 8th St E",
         "feedStopIds": [
@@ -5730,6 +7053,15 @@
         ]
       },
       {
+        "agencyId": "big-blue-bus",
+        "stationName": "FIGUEROA NB & 5TH NS",
+        "feedStopIds": [
+          "2037",
+          "2435",
+          "2450"
+        ]
+      },
+      {
         "agencyId": "montebello-bus-lines",
         "stationName": "4th & Figueroa",
         "stationId": "fourth-and-figueroa",
@@ -5752,40 +7084,6 @@
         "dy": -36
       }
     }
-  },
-  {
-    "id": "foothill-transit-ladot-santa-clarita-transit-torrance-transit-cityhall",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Spring St and 1st St W",
-        "feedStopIds": [
-          "2475-a1",
-          "2475-a2",
-          "3015-a1",
-          "3015-a2"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "City Hall",
-        "stationId": "civic-center"
-      },
-      {
-        "agencyId": "santa-clarita-transit",
-        "stationName": "Nth Spring St & West Temple St",
-        "feedStopIds": [
-          "846"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Spring St at 1st St",
-        "feedStopIds": [
-          "390"
-        ]
-      }
-    ]
   },
   {
     "id": "foothill-transit-ladot-torrance-transit-cryptocomarena",
@@ -9010,25 +10308,6 @@
     ]
   },
   {
-    "id": "la-metro-rail-ladot-palms",
-    "endpoints": [
-      {
-        "agencyId": "la-metro-rail",
-        "stationName": "Palms",
-        "stationId": "palms"
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Manning Ave & National Blvd (Westbound)",
-        "feedStopIds": [
-          "432145",
-          "432150",
-          "469010"
-        ]
-      }
-    ]
-  },
-  {
     "id": "la-metro-rail-ladot-pasadena-transit-lake",
     "endpoints": [
       {
@@ -9530,29 +10809,6 @@
           "306061",
           "306062",
           "306063"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "la-metro-rail-ladot-wilshirewestern",
-    "endpoints": [
-      {
-        "agencyId": "la-metro-rail",
-        "stationName": "Wilshire / Western",
-        "stationId": "wilshire-western"
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Western & Wilshire Blvd. (CCW)",
-        "feedStopIds": [
-          "298929",
-          "298931",
-          "298932",
-          "306017",
-          "306073",
-          "306074",
-          "306075"
         ]
       }
     ]
@@ -10152,7 +11408,7 @@
     ]
   },
   {
-    "id": "ladot-montebello-bus-lines-broadwaypicoblvd-288eea0ac16f",
+    "id": "ladot-montebello-bus-lines-broadwaypicoblvd",
     "endpoints": [
       {
         "agencyId": "ladot",
@@ -10165,27 +11421,6 @@
         "feedStopIds": [
           "50198",
           "5025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ladot-montebello-bus-lines-broadwaypicoblvd-8c32bd18d716",
-    "endpoints": [
-      {
-        "agencyId": "ladot",
-        "stationName": "Broadway & Pico Blvd",
-        "stationId": "broadway-pico"
-      },
-      {
-        "agencyId": "montebello-bus-lines",
-        "stationName": "Hill/Pico",
-        "feedStopIds": [
-          "5019",
-          "50200",
-          "50202",
-          "5021",
-          "5023"
         ]
       }
     ]
