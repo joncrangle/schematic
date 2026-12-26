@@ -12020,6 +12020,23 @@
     ]
   },
   {
+    "id": "flixbus-us-starmetro-cksteeleplaza",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Tallahassee (CK Steele Bus Plaza)",
+        "feedStopIds": [
+          "1c3a052d-6559-4341-9fb1-a778c1666938"
+        ]
+      },
+      {
+        "agencyId": "starmetro",
+        "stationName": "C.K. Steele Plaza",
+        "stationId": "ck-steele-plaza"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-start-bus-albertsons",
     "endpoints": [
       {

@@ -1,0 +1,1116 @@
+{
+  "viewBoxWidth": 1942,
+  "viewBoxHeight": 1344,
+  "lines": [
+    {
+      "id": "A",
+      "name": "A Azalea",
+      "color": "#000000",
+      "points": [
+        {
+          "x": 230,
+          "y": 300
+        },
+        {
+          "x": 350,
+          "y": 300
+        },
+        {
+          "x": 350,
+          "y": 360
+        },
+        {
+          "x": 470,
+          "y": 480
+        },
+        {
+          "x": 830,
+          "y": 480
+        },
+        {
+          "x": 1070,
+          "y": 480
+        },
+        {
+          "x": 1250,
+          "y": 480
+        },
+        {
+          "x": 1310,
+          "y": 480
+        },
+        {
+          "x": 1430,
+          "y": 360
+        },
+        {
+          "x": 1490,
+          "y": 360
+        },
+        {
+          "x": 1610,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "B Big Bend",
+      "color": "#662D91",
+      "points": [
+        {
+          "x": 530,
+          "y": 120
+        },
+        {
+          "x": 830,
+          "y": 120
+        },
+        {
+          "x": 890,
+          "y": 120
+        },
+        {
+          "x": 1010,
+          "y": 240
+        },
+        {
+          "x": 1010,
+          "y": 660
+        },
+        {
+          "x": 1010,
+          "y": 1080
+        },
+        {
+          "x": 1010,
+          "y": 1260
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "E Evergreen",
+      "color": "#EF59A1",
+      "points": [
+        {
+          "x": 470,
+          "y": 660
+        },
+        {
+          "x": 590,
+          "y": 660
+        },
+        {
+          "x": 590,
+          "y": 360
+        },
+        {
+          "x": 710,
+          "y": 360
+        },
+        {
+          "x": 830,
+          "y": 360
+        },
+        {
+          "x": 830,
+          "y": 480
+        },
+        {
+          "x": 1010,
+          "y": 660
+        },
+        {
+          "x": 1250,
+          "y": 660
+        },
+        {
+          "x": 1670,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "name": "F Forest",
+      "color": "#1DBFD7",
+      "points": [
+        {
+          "x": 530,
+          "y": 120
+        },
+        {
+          "x": 470,
+          "y": 180
+        },
+        {
+          "x": 470,
+          "y": 480
+        },
+        {
+          "x": 470,
+          "y": 660
+        },
+        {
+          "x": 470,
+          "y": 840
+        },
+        {
+          "x": 710,
+          "y": 840
+        },
+        {
+          "x": 830,
+          "y": 840
+        },
+        {
+          "x": 1010,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "name": "G Gulf",
+      "color": "#ED1C24",
+      "points": [
+        {
+          "x": 1370,
+          "y": 120
+        },
+        {
+          "x": 1190,
+          "y": 300
+        },
+        {
+          "x": 1190,
+          "y": 480
+        },
+        {
+          "x": 1010,
+          "y": 660
+        },
+        {
+          "x": 1250,
+          "y": 660
+        },
+        {
+          "x": 1250,
+          "y": 900
+        },
+        {
+          "x": 1190,
+          "y": 900
+        },
+        {
+          "x": 1010,
+          "y": 1080
+        },
+        {
+          "x": 770,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "L",
+      "name": "L Live Oak",
+      "color": "#8A4D1F",
+      "points": [
+        {
+          "x": 470,
+          "y": 840
+        },
+        {
+          "x": 530,
+          "y": 900
+        },
+        {
+          "x": 890,
+          "y": 900
+        },
+        {
+          "x": 1250,
+          "y": 900
+        },
+        {
+          "x": 1490,
+          "y": 900
+        },
+        {
+          "x": 1490,
+          "y": 840
+        },
+        {
+          "x": 1670,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "M",
+      "name": "M Moss",
+      "color": "#00984A",
+      "points": [
+        {
+          "x": 710,
+          "y": 180
+        },
+        {
+          "x": 710,
+          "y": 360
+        },
+        {
+          "x": 830,
+          "y": 480
+        },
+        {
+          "x": 830,
+          "y": 780
+        },
+        {
+          "x": 830,
+          "y": 840
+        },
+        {
+          "x": 890,
+          "y": 900
+        },
+        {
+          "x": 890,
+          "y": 960
+        },
+        {
+          "x": 1010,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "T",
+      "name": "T Tall Timbers",
+      "color": "#DCA831",
+      "points": [
+        {
+          "x": 470,
+          "y": 660
+        },
+        {
+          "x": 590,
+          "y": 660
+        },
+        {
+          "x": 650,
+          "y": 720
+        },
+        {
+          "x": 950,
+          "y": 720
+        },
+        {
+          "x": 1010,
+          "y": 660
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "ck-steele-plaza",
+      "name": "C.K. Steele Plaza",
+      "x": 1010,
+      "y": 660,
+      "lines": ["B", "E", "F", "G", "T"],
+      "label": {
+        "x": 1052,
+        "y": 714,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lake-jackson",
+      "name": "Lake Jackson Town Center",
+      "x": 530,
+      "y": 120,
+      "lines": ["B", "F"],
+      "label": {
+        "x": 500,
+        "y": 125,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "commonwealth",
+      "name": "Commonwealth Blvd",
+      "x": 230,
+      "y": 300,
+      "lines": ["A"],
+      "label": {
+        "x": 204,
+        "y": 305,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tennessee-pat-thomas",
+      "name": "Tennessee & Pat Thomas",
+      "x": 470,
+      "y": 480,
+      "lines": ["A", "F"],
+      "label": {
+        "x": 440,
+        "y": 485,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tallahassee-state",
+      "name": "Tallahassee State College",
+      "x": 470,
+      "y": 660,
+      "lines": ["E", "F", "T"],
+      "label": {
+        "x": 436,
+        "y": 665,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "appleyard-jackson-bluff",
+      "name": "Appleyard & Jackson Bluff",
+      "x": 470,
+      "y": 840,
+      "lines": ["F", "L"],
+      "label": {
+        "x": 440,
+        "y": 845,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tharpe-high",
+      "name": "Tharpe & High Rd",
+      "x": 710,
+      "y": 360,
+      "lines": ["E", "M"],
+      "label": {
+        "x": 734,
+        "y": 334,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "atlas-portland",
+      "name": "Atlas & Portland",
+      "x": 710,
+      "y": 180,
+      "lines": ["M"],
+      "label": {
+        "x": 736,
+        "y": 185,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "monroe-silver-slipper",
+      "name": "Monroe & Silver Slipper",
+      "x": 1010,
+      "y": 240,
+      "lines": ["B"],
+      "label": {
+        "x": 1036,
+        "y": 245,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tennessee-mlk",
+      "name": "Tennessee & MLK Blvd",
+      "x": 830,
+      "y": 480,
+      "lines": ["A", "M"],
+      "label": {
+        "x": 806,
+        "y": 516,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tennessee-calhoun",
+      "name": "Calhoun St",
+      "x": 1070,
+      "y": 480,
+      "lines": ["A"],
+      "label": {
+        "x": 1070,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tennessee-franklin",
+      "name": "Franklin Blvd",
+      "x": 1250,
+      "y": 480,
+      "lines": ["A"],
+      "label": {
+        "x": 1250,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mahan-blair-stone",
+      "name": "Mahan & Blair Stone",
+      "x": 1430,
+      "y": 360,
+      "lines": ["A"],
+      "label": {
+        "x": 1404,
+        "y": 365,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fallschase",
+      "name": "Fallschase Village",
+      "x": 1610,
+      "y": 240,
+      "lines": ["A"],
+      "label": {
+        "x": 1636,
+        "y": 245,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "park-franklin",
+      "name": "Park Ave & Franklin",
+      "x": 1250,
+      "y": 660,
+      "lines": ["E", "G"],
+      "label": {
+        "x": 1250,
+        "y": 626,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "miccosukee-magnolia",
+      "name": "Miccosukee & Magnolia",
+      "x": 1190,
+      "y": 300,
+      "lines": ["G"],
+      "label": {
+        "x": 1216,
+        "y": 305,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "capital-medical",
+      "name": "Capital Medical Blvd",
+      "x": 1370,
+      "y": 120,
+      "lines": ["G"],
+      "label": {
+        "x": 1396,
+        "y": 125,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "apalachee-center",
+      "name": "Apalachee Pkwy Center",
+      "x": 1670,
+      "y": 660,
+      "lines": ["E", "L"],
+      "label": {
+        "x": 1700,
+        "y": 665,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "perkins-althea-gibson",
+      "name": "Perkins & Althea Gibson",
+      "x": 830,
+      "y": 780,
+      "lines": ["M"],
+      "label": {
+        "x": 804,
+        "y": 785,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "orange-adams",
+      "name": "Orange Ave & Adams",
+      "x": 890,
+      "y": 900,
+      "lines": ["L", "M"],
+      "label": {
+        "x": 866,
+        "y": 936,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rickards",
+      "name": "Jim Lee & Rickards High",
+      "x": 1250,
+      "y": 900,
+      "lines": ["G", "L"],
+      "label": {
+        "x": 1274,
+        "y": 874,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "paul-russell-adams",
+      "name": "Paul Russell & Adams",
+      "x": 1010,
+      "y": 1080,
+      "lines": ["B", "G", "M"],
+      "label": {
+        "x": 1044,
+        "y": 1085,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bragg",
+      "name": "Bragg Dr",
+      "x": 770,
+      "y": 1080,
+      "lines": ["G"],
+      "label": {
+        "x": 744,
+        "y": 1085,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "crawfordville",
+      "name": "Capital Circle SW",
+      "x": 1010,
+      "y": 1260,
+      "lines": ["B"],
+      "label": {
+        "x": 1036,
+        "y": 1265,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "A": [
+      "commonwealth",
+      "tennessee-pat-thomas",
+      "tennessee-mlk",
+      "tennessee-calhoun",
+      "tennessee-franklin",
+      "mahan-blair-stone",
+      "fallschase"
+    ],
+    "B": [
+      "lake-jackson",
+      "monroe-silver-slipper",
+      "ck-steele-plaza",
+      "paul-russell-adams",
+      "crawfordville"
+    ],
+    "E": [
+      "tallahassee-state",
+      "tharpe-high",
+      "ck-steele-plaza",
+      "park-franklin",
+      "apalachee-center"
+    ],
+    "F": [
+      "lake-jackson",
+      "tennessee-pat-thomas",
+      "tallahassee-state",
+      "appleyard-jackson-bluff",
+      "ck-steele-plaza"
+    ],
+    "G": [
+      "capital-medical",
+      "miccosukee-magnolia",
+      "ck-steele-plaza",
+      "park-franklin",
+      "rickards",
+      "paul-russell-adams",
+      "bragg"
+    ],
+    "L": ["appleyard-jackson-bluff", "orange-adams", "rickards", "apalachee-center"],
+    "M": [
+      "atlas-portland",
+      "tharpe-high",
+      "tennessee-mlk",
+      "perkins-althea-gibson",
+      "orange-adams",
+      "paul-russell-adams"
+    ],
+    "T": ["tallahassee-state", "ck-steele-plaza"]
+  },
+  "stationAliases": {
+    "id:GATE 1": "ck-steele-plaza",
+    "id:GATE 5": "ck-steele-plaza",
+    "id:GATE 7": "ck-steele-plaza",
+    "id:GATE 8": "ck-steele-plaza",
+    "id:GATE 9": "ck-steele-plaza",
+    "id:GATE 10": "ck-steele-plaza",
+    "id:GATE 11": "ck-steele-plaza",
+    "id:GATE 12": "ck-steele-plaza",
+    "id:GATE 13": "ck-steele-plaza",
+    "id:GATE 14": "ck-steele-plaza",
+    "id:GATE 15": "ck-steele-plaza",
+    "id:GATE 16": "ck-steele-plaza",
+    "id:GATE 17": "ck-steele-plaza",
+    "id:GATE 18": "ck-steele-plaza",
+    "id:GATE 19": "ck-steele-plaza",
+    "id:GATE 20": "ck-steele-plaza",
+    "id:GATE 21": "ck-steele-plaza",
+    "id:GATE 22": "ck-steele-plaza",
+    "id:GATE 24": "ck-steele-plaza",
+    "id:LAKEJACK": "lake-jackson",
+    "id:COMMONW": "commonwealth",
+    "id:TENN2215": "tennessee-pat-thomas",
+    "id:TSCCIR": "tallahassee-state",
+    "id:STARSB": "appleyard-jackson-bluff",
+    "id:THAR2583": "tharpe-high",
+    "id:ATLAS222": "atlas-portland",
+    "id:MON290": "monroe-silver-slipper",
+    "id:TENN120": "tennessee-mlk",
+    "id:TENN2521": "tennessee-calhoun",
+    "id:TENN761": "tennessee-franklin",
+    "id:MAH609": "mahan-blair-stone",
+    "id:FALLSCHA": "fallschase",
+    "id:PARK2008": "park-franklin",
+    "id:MICC2036": "miccosukee-magnolia",
+    "id:CAPM704": "capital-medical",
+    "id:APALACH": "apalachee-center",
+    "id:PERK1027": "perkins-althea-gibson",
+    "id:ORAN2000": "orange-adams",
+    "id:JIM2344": "rickards",
+    "id:PAUL818": "paul-russell-adams",
+    "id:BRAG913": "bragg",
+    "id:CCSEEOL": "crawfordville"
+  },
+  "badges": [
+    {
+      "line": "A",
+      "num": "A",
+      "x": 290,
+      "y": 332,
+      "color": "#000000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "B",
+      "num": "B",
+      "x": 680,
+      "y": 88,
+      "color": "#662D91",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "E",
+      "num": "E",
+      "x": 530,
+      "y": 692,
+      "color": "#EF59A1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "F",
+      "num": "F",
+      "x": 523,
+      "y": 173,
+      "color": "#1DBFD7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "G",
+      "num": "G",
+      "x": 1257,
+      "y": 187,
+      "color": "#ED1C24",
+      "textColor": "#000000"
+    },
+    {
+      "line": "L",
+      "num": "L",
+      "x": 477,
+      "y": 893,
+      "color": "#8A4D1F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "M",
+      "num": "M",
+      "x": 678,
+      "y": 270,
+      "color": "#00984A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "T",
+      "num": "T",
+      "x": 530,
+      "y": 628,
+      "color": "#DCA831",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 34,
+      "maxX": 1902,
+      "minY": 38,
+      "maxY": 1304
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -84.36301,
+    "refLonEast": -84.21381,
+    "refXWest": 248,
+    "refXEast": 1664,
+    "refLatNorth": 30.50248,
+    "refLatSouth": 30.37606,
+    "refYNorth": -65,
+    "refYSouth": 1301
+  },
+  "stationIndex": [
+    {
+      "id": "APALACH",
+      "schematicId": "apalachee-center",
+      "name": "Apalachee Pkwy Center",
+      "lat": 30.427293,
+      "lon": -84.213815,
+      "lines": ["E", "L"],
+      "platformIds": ["APALACH"],
+      "departureRouteIds": ["E", "L", "SATE", "SATL"]
+    },
+    {
+      "id": "STARSB",
+      "schematicId": "appleyard-jackson-bluff",
+      "name": "Appleyard & Jackson Bluff",
+      "lat": 30.435226,
+      "lon": -84.338021,
+      "lines": ["F", "L"],
+      "platformIds": ["STARSB"],
+      "departureRouteIds": ["F", "L", "SATF", "SATL"]
+    },
+    {
+      "id": "ATLAS222",
+      "schematicId": "atlas-portland",
+      "name": "Atlas & Portland",
+      "lat": 30.477429,
+      "lon": -84.322911,
+      "lines": ["M"],
+      "platformIds": ["ATLAS222"],
+      "departureRouteIds": ["M", "Night 5", "SATM", "SUN 5"]
+    },
+    {
+      "id": "BRAG913",
+      "schematicId": "bragg",
+      "name": "Bragg Dr",
+      "lat": 30.405192,
+      "lon": -84.297457,
+      "lines": ["G"],
+      "platformIds": ["BRAG913"],
+      "departureRouteIds": ["G", "SATG"]
+    },
+    {
+      "id": "ck-steele-plaza",
+      "schematicId": "ck-steele-plaza",
+      "name": "C.K. Steele Plaza",
+      "lat": 30.444393,
+      "lon": -84.282906,
+      "lines": ["B", "E", "F", "G", "T"],
+      "platformIds": [
+        "GATE 1",
+        "GATE 10",
+        "GATE 11",
+        "GATE 12",
+        "GATE 13",
+        "GATE 14",
+        "GATE 15",
+        "GATE 16",
+        "GATE 17",
+        "GATE 18",
+        "GATE 19",
+        "GATE 20",
+        "GATE 21",
+        "GATE 22",
+        "GATE 24",
+        "GATE 5",
+        "GATE 7",
+        "GATE 8",
+        "GATE 9"
+      ],
+      "departureRouteIds": [
+        "A",
+        "B",
+        "D",
+        "E",
+        "F",
+        "G",
+        "K",
+        "M",
+        "Night 1",
+        "Night 2",
+        "Night 3",
+        "Night 5",
+        "R",
+        "S",
+        "SATA",
+        "SATB",
+        "SATE",
+        "SATF",
+        "SATG",
+        "SATM",
+        "SATR",
+        "SATT",
+        "SUN 1",
+        "SUN 2",
+        "SUN 3",
+        "SUN 5",
+        "SW",
+        "T",
+        "UHE",
+        "W"
+      ]
+    },
+    {
+      "id": "TENN2521",
+      "schematicId": "tennessee-calhoun",
+      "name": "Calhoun St",
+      "lat": 30.444626,
+      "lon": -84.279747,
+      "lines": ["A"],
+      "platformIds": ["TENN2521"],
+      "departureRouteIds": ["A", "S", "SATA"]
+    },
+    {
+      "id": "CCSEEOL",
+      "schematicId": "crawfordville",
+      "name": "Capital Circle SW",
+      "lat": 30.376055,
+      "lon": -84.291456,
+      "lines": ["B"],
+      "platformIds": ["CCSEEOL"],
+      "departureRouteIds": ["B", "SATB"]
+    },
+    {
+      "id": "CAPM704",
+      "schematicId": "capital-medical",
+      "name": "Capital Medical Blvd",
+      "lat": 30.474639,
+      "lon": -84.23173,
+      "lines": ["G"],
+      "platformIds": ["CAPM704"],
+      "departureRouteIds": ["G", "SATG"]
+    },
+    {
+      "id": "COMMONW",
+      "schematicId": "commonwealth",
+      "name": "Commonwealth Blvd",
+      "lat": 30.475741,
+      "lon": -84.363009,
+      "lines": ["A"],
+      "platformIds": ["COMMONW"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "FALLSCHA",
+      "schematicId": "fallschase",
+      "name": "Fallschase Village",
+      "lat": 30.461385,
+      "lon": -84.215925,
+      "lines": ["A"],
+      "platformIds": ["FALLSCHA"],
+      "departureRouteIds": ["A", "SATA"]
+    },
+    {
+      "id": "TENN761",
+      "schematicId": "tennessee-franklin",
+      "name": "Franklin Blvd",
+      "lat": 30.444589,
+      "lon": -84.272572,
+      "lines": ["A"],
+      "platformIds": ["TENN761"],
+      "departureRouteIds": ["A", "S", "SATA"]
+    },
+    {
+      "id": "JIM2344",
+      "schematicId": "rickards",
+      "name": "Jim Lee & Rickards High",
+      "lat": 30.407822,
+      "lon": -84.263912,
+      "lines": ["G", "L"],
+      "platformIds": ["JIM2344"],
+      "departureRouteIds": ["G", "L", "SATG"]
+    },
+    {
+      "id": "LAKEJACK",
+      "schematicId": "lake-jackson",
+      "name": "Lake Jackson Town Center",
+      "lat": 30.502479,
+      "lon": -84.331005,
+      "lines": ["B", "F"],
+      "platformIds": ["LAKEJACK"],
+      "departureRouteIds": ["B", "F", "SATB", "SATF"]
+    },
+    {
+      "id": "MAH609",
+      "schematicId": "mahan-blair-stone",
+      "name": "Mahan & Blair Stone",
+      "lat": 30.452736,
+      "lon": -84.247938,
+      "lines": ["A"],
+      "platformIds": ["MAH609"],
+      "departureRouteIds": ["A", "SATA"]
+    },
+    {
+      "id": "MICC2036",
+      "schematicId": "miccosukee-magnolia",
+      "name": "Miccosukee & Magnolia",
+      "lat": 30.455986,
+      "lon": -84.261555,
+      "lines": ["G"],
+      "platformIds": ["MICC2036"],
+      "departureRouteIds": ["G", "SATG"]
+    },
+    {
+      "id": "MON290",
+      "schematicId": "monroe-silver-slipper",
+      "name": "Monroe & Silver Slipper",
+      "lat": 30.470529,
+      "lon": -84.289369,
+      "lines": ["B"],
+      "platformIds": ["MON290"],
+      "departureRouteIds": ["B", "Night 2", "SATB", "SUN 2"]
+    },
+    {
+      "id": "ORAN2000",
+      "schematicId": "orange-adams",
+      "name": "Orange Ave & Adams",
+      "lat": 30.412438,
+      "lon": -84.282318,
+      "lines": ["L", "M"],
+      "platformIds": ["ORAN2000"],
+      "departureRouteIds": [
+        "B",
+        "L",
+        "M",
+        "Night 2",
+        "Night 5",
+        "SATB",
+        "SATL",
+        "SATM",
+        "SUN 2",
+        "SUN 5"
+      ]
+    },
+    {
+      "id": "PARK2008",
+      "schematicId": "park-franklin",
+      "name": "Park Ave & Franklin",
+      "lat": 30.441749,
+      "lon": -84.275083,
+      "lines": ["E", "G"],
+      "platformIds": ["PARK2008"],
+      "departureRouteIds": ["E", "G", "Night 2", "SATE", "SATG", "SUN 2"]
+    },
+    {
+      "id": "PAUL818",
+      "schematicId": "paul-russell-adams",
+      "name": "Paul Russell & Adams",
+      "lat": 30.405352,
+      "lon": -84.281481,
+      "lines": ["B", "G", "M"],
+      "platformIds": ["PAUL818"],
+      "departureRouteIds": [
+        "B",
+        "G",
+        "M",
+        "Night 2",
+        "Night 5",
+        "SATB",
+        "SATG",
+        "SATM",
+        "SUN 2",
+        "SUN 5"
+      ]
+    },
+    {
+      "id": "PERK1027",
+      "schematicId": "perkins-althea-gibson",
+      "name": "Perkins & Althea Gibson",
+      "lat": 30.429105,
+      "lon": -84.290661,
+      "lines": ["M"],
+      "platformIds": ["PERK1027"],
+      "departureRouteIds": ["D", "M", "Night 3", "Night 5", "SATM", "SUN 3", "SUN 5"]
+    },
+    {
+      "id": "TSCCIR",
+      "schematicId": "tallahassee-state",
+      "name": "Tallahassee State College",
+      "lat": 30.446509,
+      "lon": -84.338762,
+      "lines": ["E", "F", "T"],
+      "platformIds": ["TSCCIR"],
+      "departureRouteIds": ["E", "F", "Night 3", "SATE", "SATF", "SATT", "T"]
+    },
+    {
+      "id": "TENN120",
+      "schematicId": "tennessee-mlk",
+      "name": "Tennessee & MLK Blvd",
+      "lat": 30.444571,
+      "lon": -84.285757,
+      "lines": ["A", "M"],
+      "platformIds": ["TENN120"],
+      "departureRouteIds": ["A", "M", "Night 1", "Night 5", "SATA", "SATM", "SUN 1", "SUN 5"]
+    },
+    {
+      "id": "TENN2215",
+      "schematicId": "tennessee-pat-thomas",
+      "name": "Tennessee & Pat Thomas",
+      "lat": 30.454437,
+      "lon": -84.341234,
+      "lines": ["A", "F"],
+      "platformIds": ["TENN2215"],
+      "departureRouteIds": ["A", "F", "Night 1", "SATA", "SATF", "SATT", "SUN 1", "T"]
+    },
+    {
+      "id": "THAR2583",
+      "schematicId": "tharpe-high",
+      "name": "Tharpe & High Rd",
+      "lat": 30.463428,
+      "lon": -84.312806,
+      "lines": ["E", "M"],
+      "platformIds": ["THAR2583"],
+      "departureRouteIds": ["E", "M", "Night 5", "SATE", "SATM", "SUN 5"]
+    }
+  ]
+}
