@@ -1691,19 +1691,27 @@
       "tripBuckets": 2
     },
     "green-bay-metro": {
-      "sourceHash": "cdb830095e155a9a50331db2a2608aac4f4822ac1f1015901fd407dc7f5ec567",
-      "generation": "6f479e110724c64e0ffa4b4ffe26e134d47265b4191e5e7ac20e2b48d583921a",
+      "sourceHash": "9f154280f7671b788459fe4c909a34cda880b51bf09076471fa89c0a93d4a2f1",
+      "generation": "e5a4693ecd0c86ca20d5dd922f47a329d2080b141ea670bea05b4977357537e7",
       "trips": {
         "0": {
-          "hash": "bcfa17b74ef949d80b76ec87660713c10fb21a2aa226636934a524422f4bd9fd",
-          "bytes": 55599
+          "hash": "4e27146da9358e16d23ff000c2b6bf37d8daf12c3f51e2818d2d1b72d6e43712",
+          "bytes": 49647
         },
         "1": {
-          "hash": "0739748b5f08333243cef8f3ec32a75a59db1ee2ea06f001d3254ec1195b5b6f",
-          "bytes": 55719
+          "hash": "719c8806e874df0cf9f8ccdfe2251a823846f7e5232eb066e29cd38089f68501",
+          "bytes": 49804
+        },
+        "2": {
+          "hash": "9d93f37cf1c64993409e1bd947a3a6242f46c696b4e31fe2d66c9785d01346c6",
+          "bytes": 49806
+        },
+        "3": {
+          "hash": "820019b64f8ccc58de8c122c149a162061c5825ef16b6ea3505fecc4dde21299",
+          "bytes": 49446
         }
       },
-      "tripBuckets": 2
+      "tripBuckets": 4
     },
     "green-mountain-transit": {
       "sourceHash": "6ada82509674d5064bb1ec7c0301fd8e3229e73c1839c1e198bc41c8f7e8ebde",
@@ -2021,12 +2029,12 @@
       "tripBuckets": 8
     },
     "iowa-city-transit": {
-      "sourceHash": "4bdfce118dbed1995277cfa6002ac7a4c7a274cbf895044da85926711499e7d4",
-      "generation": "92f6babd1c13428f64874e83958356e11c2404ad5f1e9f68f445f46e1b1a9e63",
+      "sourceHash": "6a8190c179d24eb2f3a6f18ee9a1f0ca60ae4f8b20ad26403d9e5a8f40eb693b",
+      "generation": "cdf1456fb24b9fbb270c0d1b26612a873182d81c71db6066f1c9fd6aace46a99",
       "trips": {
         "0": {
-          "hash": "8345cc79461d4c678a464b2af958f640fff29511f8ee211a6aa4823dc2cc0da6",
-          "bytes": 15899
+          "hash": "35c412d6062291e18ca8f5fc9da2d32f5862b7ede59ebc937b46103142c44b32",
+          "bytes": 11706
         }
       },
       "tripBuckets": 1
@@ -3166,16 +3174,16 @@
       }
     },
     "ny-waterway": {
-      "sourceHash": "09ac0ded45978cc143c84788068c1698085c18911243fc5e329a0b619c62b340",
-      "generation": "3709217bf366ab8ed8e47b475aa7eb59fbdc9b3d83d95d3c9bd51fb9c389bb6d",
+      "sourceHash": "16791cae59e721ccf4f63c466e7ccdbfc30f5c7dac420b5e55dfac3fca9c374e",
+      "generation": "c58ee34bd66250683412d2307843e9b47fee8facc22325eeb4c4a9379386b325",
       "scope": {
         "hash": "db4f7f98ef93663e48a8368f82d3f07212e8c05edc7af36739162bd812b319b4",
         "bytes": 493
       },
       "trips": {
         "0": {
-          "hash": "b9ae8cc1b5cee6d48b81295d97767c60ffb2053a345756202a8e509561e3d736",
-          "bytes": 23609
+          "hash": "74a12997fd5935278ab71b649e67812b7f30d7f2bc22d46f6c5e7c05bd30432f",
+          "bytes": 20503
         }
       },
       "tripBuckets": 1
@@ -5374,12 +5382,12 @@
       "tripBuckets": 1
     },
     "waukesha-metro": {
-      "sourceHash": "47fd39bd4264df360fdc75fb4e92cdd7c64ae4784bf55f52a2d9033bd3cb926e",
-      "generation": "cd3bc2dd5742eaab9f21e007982ad84d22cd40e6a0de4f461981b7720d101a04",
+      "sourceHash": "ebdcd28aaaae04e8a18ba906c3dcc302b44acde2da458a4c0eb6cf113228a34e",
+      "generation": "37ca6211e8263d903eeb6253e3b8561314e1a691f7902aab602f71ea1b157eb6",
       "trips": {
         "0": {
-          "hash": "e5c59c9ce1d475322b94109ca76499fc5e2b8d929835dfd658c1579a45fc5637",
-          "bytes": 33759
+          "hash": "a60d530abcc931b5a6d44f87766ab3623e41dffcd4f1e3262541e3f0c86d5967",
+          "bytes": 31910
         }
       },
       "tripBuckets": 1

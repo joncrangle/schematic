@@ -446,13 +446,8 @@
       "lastServiceDate": "20271231"
     },
     "eau-claire-transit": {
-      "feedHash": "61c0a7608cbac8dff7afa7c0f696f33b6bfe17ecdb58b80152850b6fe8167c64",
-      "lastServiceDate": "20261231",
-      "pending": {
-        "feedHash": "f24733e7c8861dc7d3b0c9065f6485ffe9f8c918ad69a2776549bc6451793211",
-        "effective": "20261226",
-        "estimatedWrites": 4
-      }
+      "feedHash": "4f7e96da38eebd51ede29f07f27e463a760b70e66c1cc5f98c795ab0fbe40e67",
+      "lastServiceDate": "20261231"
     },
     "emta": {
       "feedHash": "c0727528aaa652b5324e7810c501f250fa5d42b245bb42f9c2ba55d5338630ea",
@@ -581,13 +576,8 @@
       "lastServiceDate": "20270125"
     },
     "green-bay-metro": {
-      "feedHash": "cdb830095e155a9a50331db2a2608aac4f4822ac1f1015901fd407dc7f5ec567",
-      "lastServiceDate": "20270622",
-      "pending": {
-        "feedHash": "cc6bc848ac56111efc66d524e5c23639d1c69364e4b18d3f8f2bed33f5dfee93",
-        "effective": "20261226",
-        "estimatedWrites": 3396
-      }
+      "feedHash": "9f154280f7671b788459fe4c909a34cda880b51bf09076471fa89c0a93d4a2f1",
+      "lastServiceDate": "20270624"
     },
     "green-mountain-transit": {
       "feedHash": "6ada82509674d5064bb1ec7c0301fd8e3229e73c1839c1e198bc41c8f7e8ebde",
@@ -674,7 +664,7 @@
       "lastServiceDate": "20270109"
     },
     "iowa-city-transit": {
-      "feedHash": "c8eb3975d99556ef4a3277c38d205b27a75872fab7442a9802f832eeec055906",
+      "feedHash": "6a8190c179d24eb2f3a6f18ee9a1f0ca60ae4f8b20ad26403d9e5a8f40eb693b",
       "lastServiceDate": "20991231"
     },
     "irvine-connect": {
@@ -1032,7 +1022,7 @@
       }
     },
     "ny-waterway": {
-      "feedHash": "e2365096f17aa2761b1509a7548abf1e99b283f1f29bf9f6500baa556c150178",
+      "feedHash": "16791cae59e721ccf4f63c466e7ccdbfc30f5c7dac420b5e55dfac3fca9c374e",
       "lastServiceDate": "20271231"
     },
     "nyc-ferry": {
@@ -1683,7 +1673,7 @@
       "lastServiceDate": "20271231"
     },
     "waukesha-metro": {
-      "feedHash": "47fd39bd4264df360fdc75fb4e92cdd7c64ae4784bf55f52a2d9033bd3cb926e",
+      "feedHash": "ebdcd28aaaae04e8a18ba906c3dcc302b44acde2da458a4c0eb6cf113228a34e",
       "lastServiceDate": "20270613"
     },
     "wausau-metro-ride": {
@@ -1691,7 +1681,7 @@
       "lastServiceDate": "20991231"
     },
     "wave-transit": {
-      "feedHash": "3d6d19bed454dc9b060634aa08d3f00053c325a2e2c9c910b95147f79909754f",
+      "feedHash": "51bd006df1e3291e93ddef56cec61ae8bc8e940a414a37c03d7d03af6837c9dc",
       "lastServiceDate": "20271231"
     },
     "wego": {

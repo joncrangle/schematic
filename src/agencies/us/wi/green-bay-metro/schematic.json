@@ -708,7 +708,7 @@
       "lon": -88.058083,
       "lines": ["8"],
       "platformIds": ["0:1812", "0:876"],
-      "departureRouteIds": ["8"]
+      "departureRouteIds": ["75", "8"]
     },
     {
       "id": "1:1959",
@@ -808,7 +808,7 @@
       "lon": -87.9775314,
       "lines": ["10"],
       "platformIds": ["0:1239", "0:85"],
-      "departureRouteIds": ["10"]
+      "departureRouteIds": ["10", "71"]
     },
     {
       "id": "mason-hartung",
@@ -818,7 +818,7 @@
       "lon": -87.993982,
       "lines": ["1", "5"],
       "platformIds": ["0:26", "0:53"],
-      "departureRouteIds": ["1", "5"]
+      "departureRouteIds": ["1", "5", "71"]
     },
     {
       "id": "mason-ridge",
@@ -871,7 +871,22 @@
         "0:2407",
         "0:2408"
       ],
-      "departureRouteIds": ["1", "10", "11", "2", "3", "4", "5", "6", "7", "8", "9"]
+      "departureRouteIds": [
+        "1",
+        "10",
+        "11",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "71",
+        "75",
+        "78",
+        "8",
+        "9"
+      ]
     },
     {
       "id": "university-elizabeth",
@@ -921,7 +936,7 @@
       "lon": -88.0731579,
       "lines": ["11"],
       "platformIds": ["0:1821", "0:345"],
-      "departureRouteIds": ["11"]
+      "departureRouteIds": ["11", "78"]
     }
   ]
 }
