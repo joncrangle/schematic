@@ -1,0 +1,151 @@
+{
+  "id": "moover",
+  "name": "MOOver",
+  "shortName": "MOOver",
+  "serviceArea": "Southeast Vermont: Wilmington, Mount Snow, Brattleboro, Bellows Falls, Springfield and Ludlow",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "vt"
+  },
+  "bounds": [
+    {
+      "minLat": 42.83,
+      "maxLat": 42.98,
+      "minLon": -72.93,
+      "maxLon": -72.81
+    },
+    {
+      "minLat": 42.82,
+      "maxLat": 42.91,
+      "minLon": -72.62,
+      "maxLon": -72.52
+    },
+    {
+      "minLat": 43.09,
+      "maxLat": 43.17,
+      "minLon": -72.48,
+      "maxLon": -72.42
+    },
+    {
+      "minLat": 43.25,
+      "maxLat": 43.32,
+      "minLon": -72.62,
+      "maxLon": -72.45
+    },
+    {
+      "minLat": 43.37,
+      "maxLat": 43.43,
+      "minLon": -72.69,
+      "maxLon": -72.66
+    },
+    {
+      "minLat": 43.08,
+      "maxLat": 43.2,
+      "minLon": -72.98,
+      "maxLon": -72.89
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Brattleboro Transportation Center",
+      "lat": 42.8512,
+      "lon": -72.5599
+    },
+    {
+      "name": "Wilmington",
+      "lat": 42.8647,
+      "lon": -72.8633
+    },
+    {
+      "name": "Mount Snow",
+      "lat": 42.969,
+      "lon": -72.8949
+    }
+  ],
+  "popularSurfaceRoutes": ["1352", "1462", "1455", "1453", "1464", "3238"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "MOOver (Southeast Vermont Transit); Trillium Solutions, Inc.; live data via Swiftly",
+    "url": "https://www.moover.com/",
+    "license": "No explicit licence or reuse terms were found for the operator's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "MOOver GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/sevt-vt-us/sevt-vt-us.zip",
+        "cacheFileName": "moover-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/moover",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/sevt-vt-us/service_alerts.proto",
+      "format": "protobuf",
+      "coverage": "partial",
+      "language": "en"
+    },
+    {
+      "type": "rss",
+      "url": "https://www.moover.com/feed/",
+      "maxAgeMinutes": 129600,
+      "coverage": "partial",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "1464",
+      "16819",
+      "1462",
+      "19728",
+      "5438",
+      "5439",
+      "32462",
+      "1446",
+      "1447",
+      "1455",
+      "3239",
+      "1456",
+      "1457",
+      "19587",
+      "1453",
+      "1454",
+      "1458",
+      "1449",
+      "1450",
+      "1451",
+      "3237",
+      "3238",
+      "1465",
+      "1509",
+      "1352",
+      "1461"
+    ]
+  }
+}
