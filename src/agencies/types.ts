@@ -2088,6 +2088,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      * a feed that keeps projecting them from the timetable until it sees the vehicle leave.
      */
     originEstimates: Schema.optional(Schema.Literals(["timetable", "timetable-trip"])),
+    /** Keeps the calls of trips no vehicle is tracked on, marked as timetable times. */
+    untrackedTrips: Schema.optional(Schema.Literal("timetable")),
     /** The static feed's pattern of the same name, for live route ids that carry the version too. */
     stripRouteIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
     /** The schedule's stop ids are the vendor's stop codes, not its stop ids. */

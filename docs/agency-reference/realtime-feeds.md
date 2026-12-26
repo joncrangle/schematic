@@ -1104,6 +1104,11 @@ An explicit `departure: true` preserves boarding at a loop's origin even when
 that platform also ends the trip. Estimated times stay as published. Vehicle
 fixes older than five minutes are omitted.
 
+Where the vendor can lose a whole line's tracking while it runs, set `untrackedTrips: "timetable"`.
+The excluded schedule-based calls are then kept and dashed as scheduled, so the line's stations are
+never empty. First check that the vendor lists only trips that `stop_times.txt` runs that day. NCTD's
+SPRINTER needs it.
+
 Some tenants give the timetable back as the estimate wherever a trip waits to depart. Declare
 `originEstimates: "timetable"` once those times (`departure: true`) match `stop_times.txt` and
 every trip starts on a whole minute. Station cards then show a whole-minute origin time dashed, as

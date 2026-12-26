@@ -249,19 +249,19 @@ export async function fetchSwiftlyArrivals(
           if (!routesByStop.get(stopId)?.has(routeId)) continue;
           for (const { directionId, headsign, predictions } of destinations)
             for (const p of predictions) {
-              if (
-                p.scheduleBased === true ||
-                p.vehicleId.endsWith("_schedBasedVehicle") ||
-                (p.atEndOfTrip === true && p.departure !== true)
-              )
-                continue;
+              const isUntracked =
+                p.scheduleBased === true || p.vehicleId.endsWith("_schedBasedVehicle");
+              if (isUntracked && feed.untrackedTrips !== "timetable") continue;
+              if (p.atEndOfTrip === true && p.departure !== true) continue;
               if (!Number.isFinite(p.time) || p.time * 1000 < now) continue;
-              const isTimetabled = feed.originEstimates !== undefined && isTimetableDeparture(p);
+              const isTimetabled =
+                isUntracked || (feed.originEstimates !== undefined && isTimetableDeparture(p));
               arrivals.push({
                 tripId: p.tripId,
                 routeId,
                 stopId,
-                vehicleId: p.vehicleId,
+                // The vendor makes one up for a trip it doesn't track.
+                ...(isUntracked ? {} : { vehicleId: p.vehicleId }),
                 directionId: scheduledDirection(feed, directionId),
                 stopSequence: 0,
                 predictedTime: p.time * 1000,
