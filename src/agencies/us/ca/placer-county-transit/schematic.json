@@ -371,7 +371,7 @@
     },
     {
       "id": "sacramento",
-      "name": "Downtown Sacramento",
+      "name": "Sacramento J Street",
       "x": 750,
       "y": 1100,
       "lines": ["11117"],
@@ -582,16 +582,6 @@
       "departureRouteIds": ["11115"]
     },
     {
-      "id": "sacramento",
-      "schematicId": "sacramento",
-      "name": "Downtown Sacramento",
-      "lat": 38.5825153419967,
-      "lon": -121.50194907547,
-      "lines": ["11117"],
-      "platformIds": ["6006", "6007", "6008"],
-      "departureRouteIds": ["11117"]
-    },
-    {
       "id": "bel-air-hwy-49",
       "schematicId": "bel-air-hwy-49",
       "name": "Hwy 49 & Atwood",
@@ -670,6 +660,16 @@
       "lines": ["11120", "11121"],
       "platformIds": ["1003"],
       "departureRouteIds": ["11120", "11121"]
+    },
+    {
+      "id": "sacramento",
+      "schematicId": "sacramento",
+      "name": "Sacramento J Street",
+      "lat": 38.5825153419967,
+      "lon": -121.50194907547,
+      "lines": ["11117"],
+      "platformIds": ["6006", "6007", "6008"],
+      "departureRouteIds": ["11117"]
     },
     {
       "id": "sierra-college",
