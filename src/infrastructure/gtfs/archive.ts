@@ -84,6 +84,28 @@ export async function readGtfsArchiveResponse(
   }
 }
 
+const ARCHIVE_ATTEMPTS = 3;
+
+/**
+ * Downloads an archive, asking again while it won't open: some hosts end a download early and
+ * still report success. A refused request is not repeated; its response comes back without bytes.
+ */
+export async function downloadGtfsArchive(
+  request: () => Promise<Response>,
+): Promise<{ readonly response: Response; readonly bytes?: Uint8Array }> {
+  for (let attempt = 1; ; attempt++) {
+    const response = await request();
+    if (!response.ok) return { response };
+    const bytes = await readGtfsArchiveResponse(response);
+    try {
+      readGtfsArchive(bytes);
+      return { response, bytes };
+    } catch (error) {
+      if (attempt === ARCHIVE_ATTEMPTS) throw error;
+    }
+  }
+}
+
 interface ZipEntry {
   readonly bytes: Uint8Array;
   readonly method: number;
