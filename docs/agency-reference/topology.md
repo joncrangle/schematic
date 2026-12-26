@@ -331,6 +331,12 @@ distinct. Declare it on the [Swiftly feed](realtime-feeds.md#swiftly) too when i
 `additionalRouteTypes` admits published extended GTFS
 route types alongside the agency's declared modes.
 
+`stopIdField: "stop_code"` stores each stop under its public `stop_code` instead of its `stop_id`,
+in every file of that feed. Use it when the live source names stops only by the code, so
+departures, next stops and alerts join without a map. A stop without a code keeps its `stop_id`.
+The seed fails when two stops share a code. `stationAliases`, interchange `feedStopIds` and other
+settings that name a stop then use the code too.
+
 ## Static schedule assets
 
 A trip feed that declares `predictionTimeSource: "static-with-delay"` or

@@ -186,3 +186,27 @@ it("keeps one stop when the operator publishes it twice under one code and name"
     ["100", 45.001, '["7","8"]'],
   ]);
 });
+
+it("stores each stop under its public code, and refuses a code two stops share", async () => {
+  const archive = (lastCode: string) =>
+    gtfsZip({
+      "routes.txt": "route_id,route_short_name,route_type\n7,7,3\n",
+      "trips.txt": "route_id,service_id,trip_id,direction_id,shape_id\n7,all,t1,0,s1\n",
+      "stops.txt":
+        "stop_id,stop_code,stop_name,stop_lat,stop_lon,location_type\n" +
+        `900,11,First,45,-73,0\n901,,Middle,45.005,-73.005,0\n902,${lastCode},Last,45.01,-73.01,0\n`,
+      "stop_times.txt": "trip_id,stop_id,stop_sequence\nt1,900,1\nt1,901,2\nt1,902,3\n",
+      "shapes.txt":
+        "shape_id,shape_pt_lat,shape_pt_lon,shape_pt_sequence\ns1,45,-73,1\ns1,45.01,-73.01,2\n",
+    });
+  const config = deriveGtfsProjectionConfig(
+    { id: "sample", modes: ["bus"] },
+    { feeds: [{ url: "https://sample.test/e.zip", stopIdField: "stop_code" }] },
+  );
+  const { stops, route_stops } = await projectGtfsTopology([archive("12")], config);
+  expect(stops.map(({ id }) => id).sort()).toEqual(["11", "12", "901"]);
+  expect(route_stops.map(({ stop_id }) => stop_id)).toEqual(["11", "901", "12"]);
+  await expect(projectGtfsTopology([archive("11")], config)).rejects.toThrow(
+    /stop code names several stops: 11/,
+  );
+});
