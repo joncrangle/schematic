@@ -644,8 +644,45 @@
     }
   },
   {
-    "id": "lrta-mbta-laheyclinic",
+    "id": "lexpress-lrta-burlingtonmall",
     "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Burlington Mall",
+        "stationId": "burlington-mall"
+      },
+      {
+        "agencyId": "lrta",
+        "stationName": "Burlington Mall",
+        "stationId": "burlington-mall"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Burlington Mall Rd opp Meadow Rd",
+        "feedStopIds": [
+          "49808"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lrta": {
+        "dx": 0,
+        "dy": -36
+      },
+      "lexpress": {
+        "dx": 53.5,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "lexpress-lrta-mbta-laheyhospital",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Lahey Hospital",
+        "stationId": "lahey"
+      },
       {
         "agencyId": "lrta",
         "stationName": "Lahey Clinic",
@@ -656,6 +693,298 @@
         "stationName": "Burlington Mall Rd @ Lahey Hospital & Medical Ctr",
         "feedStopIds": [
           "18246"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lrta": {
+        "dx": 28,
+        "dy": -28
+      },
+      "lexpress": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "lexpress-lrta-mbta-thirdavenue",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Third Avenue",
+        "stationId": "third-avenue"
+      },
+      {
+        "agencyId": "lrta",
+        "stationName": "53 Third Ave",
+        "feedStopIds": [
+          "0:998",
+          "0:999"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "53 Third Ave",
+        "feedStopIds": [
+          "49848"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexpress-mbta-arlingtonheights",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Arlington Heights",
+        "stationId": "arlington-heights"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Arlington Heights Busway",
+        "feedStopIds": [
+          "7922"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexpress-mbta-bedfordrevere-5f4679e75d90",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Bedford & Revere",
+        "stationId": "bedford-revere"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Bedford St @ Revere St",
+        "feedStopIds": [
+          "8441"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexpress-mbta-bedfordrevere-cb296e18a4b8",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Bedford & Revere",
+        "stationId": "bedford-revere"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Bedford St @ Reed St",
+        "feedStopIds": [
+          "7907"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexpress-mbta-communitycenter-62b12a350117",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Community Center",
+        "stationId": "community-center"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Massachusetts Ave opp Marrett Rd",
+        "feedStopIds": [
+          "8595"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexpress-mbta-communitycenter-a657832be386",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Community Center",
+        "stationId": "community-center"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Massachusetts Ave @ Marrett Rd",
+        "feedStopIds": [
+          "18595"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexpress-mbta-depotsquare-2f93d3ccc7a2",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Depot Square",
+        "stationId": "depot-square"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Massachusetts Ave opp Meriam St",
+        "feedStopIds": [
+          "8636"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexpress-mbta-depotsquare-b1ace027c36b",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Depot Square",
+        "stationId": "depot-square"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Massachusetts Ave opp Grant St",
+        "feedStopIds": [
+          "18636"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexpress-mbta-emersongardens",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Emerson Gardens",
+        "stationId": "emerson-gardens"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Massachusetts Ave @ Maple St",
+        "feedStopIds": [
+          "8593"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexpress-mbta-massavewoburn-7cbd1efa7191",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Mass Ave & Woburn",
+        "stationId": "mass-woburn"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Massachusetts Ave @ Woburn St",
+        "feedStopIds": [
+          "8600"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexpress-mbta-massavewoburn-9cb7bd22df82",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Mass Ave & Woburn",
+        "stationId": "mass-woburn"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Massachusetts Ave @ Winthrop Rd",
+        "feedStopIds": [
+          "8637"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexpress-mbta-peacockfarm",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Peacock Farm",
+        "stationId": "peacock-farm"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Watertown St @ Peacock Farm Rd",
+        "feedStopIds": [
+          "2941"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexpress-mbta-taftbaker",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Taft & Baker",
+        "stationId": "taft-baker"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Massachusetts Ave @ Charles St",
+        "feedStopIds": [
+          "7916"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexpress-mbta-thirdavenue",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Third Avenue",
+        "stationId": "third-avenue"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Third Ave @ Middlesex Trnpk",
+        "feedStopIds": [
+          "49805"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexpress-mbta-walthammarrett",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Waltham & Marrett",
+        "stationId": "waltham-marrett"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Marrett Rd @ Waltham St",
+        "feedStopIds": [
+          "8602",
+          "8635"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lexpress-mbta-walthamworthen",
+    "endpoints": [
+      {
+        "agencyId": "lexpress",
+        "stationName": "Waltham & Worthen",
+        "stationId": "waltham-worthen"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Worthen Rd @ Waltham St",
+        "feedStopIds": [
+          "7763",
+          "7874"
         ]
       }
     ]
