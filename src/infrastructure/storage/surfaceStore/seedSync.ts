@@ -66,6 +66,8 @@ export const SEED_TABLES = {
     columns: ["route_id", "service_id", "part", "calendar", "trips"],
   },
   stop_routes: { keys: ["route_id", "stop_id"], columns: ["route_id", "stop_id"] },
+  // One row per agency, keyed by the agency alone.
+  route_service_days: { keys: [], columns: ["days"] },
   feed_metadata: { keys: ["key"], columns: ["key", "value"] },
 } as const;
 export type SeedTable = keyof typeof SEED_TABLES;
@@ -207,8 +209,9 @@ export async function syncSeedTopology(input: {
   // Before the hash check: an unchanged feed is the one whose calendar runs out.
   await warnOnServiceExpiry(archives, config, (input.now ?? Date.now)(), input.log);
   const feedHash = await hashGtfsArchives(archives, config);
-  if (!input.verifyDestination && feedHash === meta?.feedHash)
-    return { outcome: "unchanged", writes: 0 };
+  // A feed applied before service days were stored is projected once more to add them.
+  const isApplied = feedHash === meta?.feedHash && "route_service_days" in meta.tableHashes;
+  if (!input.verifyDestination && isApplied) return { outcome: "unchanged", writes: 0 };
   const topology = input.topology ?? (await projectGtfsTopology(archives, config));
   return reconcileSeedTopology({
     agencyId: config.id,

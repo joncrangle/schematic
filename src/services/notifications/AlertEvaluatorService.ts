@@ -78,7 +78,10 @@ import {
   type SendPushResult,
   type VapidSendOptions,
 } from "~/infrastructure/notifications/VapidClient";
-import { InvocationBudgetExceeded } from "~/infrastructure/http/InvocationIo";
+import {
+  InvocationBudgetExceeded,
+  type InvocationBudget,
+} from "~/infrastructure/http/InvocationIo";
 import {
   isTitleIncidentKey,
   TITLE_ROW_PREFIX,
@@ -246,8 +249,10 @@ export interface EvaluationOptions {
   readonly endedClosures?: readonly NonNullable<AgencyAlert["incidentIdentity"]>[];
   /** The agency's date, which times the all-clear of a closed day its notices state. */
   readonly localDate?: string;
-  /** The days each route runs, given where the agency's timetable is published. */
+  /** The days each route runs, read only once a closure's all-clear is due. */
   readonly routeDays?: ScheduledStopLookup["routeDays"];
+  /** Pays for a transit database read, which counts toward the run's own D1 limit. */
+  readonly transitQueryBudget?: InvocationBudget;
   /** Each language reads a feed of its own, so one may lack a notice another still lists. */
   readonly hasLanguageFeeds?: boolean;
   /** Wall-clock time after which this run no longer owns evaluation and starts nothing. */
@@ -3612,8 +3617,8 @@ export function createLiveAlertEvaluatorService(
                           dayAfter(closed),
                         typeof days === "string" ? days : runsOnFor(prevDelivery, sub, days),
                       );
-                      if (end === "wait" || end === "drop") {
-                        (end === "wait" ? keepLapsed : closeSilently)(prevDelivery);
+                      if (end === "wait") {
+                        keepLapsed(prevDelivery);
                         continue;
                       }
                       if (end === "over") closureOver = closed;

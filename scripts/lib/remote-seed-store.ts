@@ -248,6 +248,8 @@ export function estimateSeedWrites(
 export interface RemoteSeedSyncStore extends SeedSyncStore {
   /** Every agency's applied feed hash, in one read. */
   readonly readFeedHashes: () => Promise<ReadonlyMap<string, string>>;
+  /** Every agency whose service days are stored, in one read. */
+  readonly readServiceDayAgencies: () => Promise<ReadonlySet<string>>;
   /** One table's rows for several agencies, in one read. */
   readonly readTableForAgencies: (
     table: string,
@@ -343,6 +345,14 @@ export function createRemoteSeedSyncStore(options: {
         (await hasTable("seed_topology_meta"))
           ? (await query("SELECT agency_id, feed_hash FROM seed_topology_meta")).map(
               (row) => [String(row.agency_id), String(row.feed_hash)] as const,
+            )
+          : [],
+      ),
+    readServiceDayAgencies: async () =>
+      new Set(
+        (await hasTable("route_service_days"))
+          ? (await query("SELECT agency_id FROM route_service_days")).map((row) =>
+              String(row.agency_id),
             )
           : [],
       ),

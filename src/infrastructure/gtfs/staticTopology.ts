@@ -17,6 +17,7 @@ import {
   processArchiveCsv,
   readGtfsArchive,
 } from "./archive";
+import { projectServiceDays, type FirstDeparture } from "./serviceDays";
 import { logger } from "~/infrastructure/logging/logger";
 import { gtfsRouteScope, gtfsTopologyRouteId } from "./routeScope";
 
@@ -507,6 +508,7 @@ export async function projectGtfsTopology(
   }
 
   const terminalByTrip = new Map<string, { stopId: string; sequence: number }>();
+  const firstDepartures = new Map<string, FirstDeparture>();
   const membership = new Map<string, Set<string>>();
   const routeStops = new Map<string, GtfsRow>();
   for (const [source, archive] of sources.entries()) {
@@ -526,6 +528,12 @@ export async function projectGtfsTopology(
         const sequence = Number.parseInt(get("stop_sequence"), 10);
         if (!Number.isFinite(sequence))
           throw new GtfsArchiveError({ reason: "Invalid GTFS stop sequence" });
+        const first = firstDepartures.get(tripKey);
+        if (!first || sequence < first.sequence)
+          firstDepartures.set(tripKey, {
+            sequence,
+            seconds: gtfsSeconds(get("departure_time") || get("arrival_time")),
+          });
         const terminal = terminalByTrip.get(tripKey);
         if (!terminal || sequence > terminal.sequence)
           terminalByTrip.set(tripKey, { stopId, sequence });
@@ -631,6 +639,7 @@ export async function projectGtfsTopology(
         resolved.get(tripGroupKeyByTrip.get(tripKey) ?? ""),
       )
     : undefined;
+  const serviceDays = await projectServiceDays(sources, config.id, trips, firstDepartures);
   const points = new Map<string, Array<{ lat: number; lon: number; seq: number }>>();
   for (const [source, archive] of sources.entries()) {
     if (!canonical.some((shape) => shape.source === source)) continue;
@@ -764,5 +773,6 @@ export async function projectGtfsTopology(
     route_trip_headsigns: tripHeadsigns,
     ...(tripBlocks ? { route_trip_blocks: tripBlocks } : {}),
     stop_routes: stopRoutes,
+    route_service_days: [serviceDays],
   };
 }

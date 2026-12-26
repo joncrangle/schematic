@@ -2,7 +2,6 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {
   scheduledStopKey,
-  type RouteRunsOn,
   type ScheduledCall,
   type ScheduledStopLookup,
   type ScheduledStopRequest,
@@ -16,11 +15,10 @@ import {
   scheduleBucket,
   gtfsSeconds,
   dateId,
-  publishedServiceDates,
+  runsOnCalendars,
   serviceDate,
   serviceRunsOn,
   type ScheduleCatalog,
-  type ServiceCalendar,
 } from "./artifacts";
 import { readSchedulePack, type PackCall, type PackTiming, type PackVariant } from "./pack";
 import type { VersionedAssetCache } from "../../staticAssets/versionedAssetCache";
@@ -59,15 +57,6 @@ const MATCHED_CALL_REACH_MS = 6 * 3600000;
 
 /** A cron run shares its subrequests, so an agency with more packs loads them over several runs. */
 const MAX_NEW_PACK_READS_FOR_DAYS = 4;
-
-function runsOnCalendars(calendars: readonly ServiceCalendar[]): RouteRunsOn {
-  const dates = publishedServiceDates(calendars);
-  return (date) => {
-    const id = date.replaceAll("-", "");
-    if (!dates || id < dates.from || id > dates.to) return undefined;
-    return calendars.some((calendar) => serviceRunsOn(calendar, id));
-  };
-}
 
 function localDateId(time: number, timezone: string): string {
   return new Intl.DateTimeFormat("en-CA", {
