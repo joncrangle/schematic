@@ -3150,7 +3150,7 @@
     }
   },
   {
-    "id": "amtrak-flixbus-us-metrolink-mountain-transit-victor-valley-transit-sanbernardino",
+    "id": "amtrak-flixbus-us-metrolink-mountain-transit-omnitrans-victor-valley-transit-sanbernardino",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -3175,6 +3175,18 @@
         "agencyId": "mountain-transit",
         "stationName": "Santa Fe Depot",
         "stationId": "santa-fe-depot"
+      },
+      {
+        "agencyId": "omnitrans",
+        "stationName": "2nd Street @ Metrolink Way",
+        "feedStopIds": [
+          "5312",
+          "8445",
+          "8446",
+          "8447",
+          "8449",
+          "8979"
+        ]
       },
       {
         "agencyId": "victor-valley-transit",
@@ -5112,7 +5124,7 @@
     ]
   },
   {
-    "id": "amtrak-foothill-transit-metrolink-pomonaamtrak",
+    "id": "amtrak-foothill-transit-metrolink-omnitrans-pomonaamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -5140,12 +5152,25 @@
         "agencyId": "metrolink",
         "stationName": "Pomona - Downtown",
         "stationId": "pomona-downtown"
+      },
+      {
+        "agencyId": "omnitrans",
+        "stationName": "Pomona Transit Center",
+        "stationId": "pomona",
+        "feedStopIds": [
+          "174",
+          "5938"
+        ]
       }
     ],
     "badgeOffsets": {
+      "omnitrans": {
+        "dx": 28,
+        "dy": 28
+      },
       "foothill-transit": {
-        "dx": -74.75,
-        "dy": -28
+        "dx": 0,
+        "dy": -36
       },
       "metrolink": {
         "dx": 0,
@@ -6594,7 +6619,7 @@
     }
   },
   {
-    "id": "amtrak-metrolink-riverside-transit-riverside",
+    "id": "amtrak-metrolink-omnitrans-riverside-transit-riverside",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -6609,15 +6634,30 @@
         "stationId": "riverside-downtown"
       },
       {
+        "agencyId": "omnitrans",
+        "stationName": "Vine Street Mobility Hub",
+        "stationId": "vine-street"
+      },
+      {
         "agencyId": "riverside-transit",
         "stationName": "Vine St Mobility Hub",
-        "stationId": "vine-st"
+        "stationId": "vine-st",
+        "feedStopIds": [
+          "113",
+          "5699"
+        ]
       }
     ],
     "badgeOffsets": {
       "metrolink": {
-        "dx": 51.65,
-        "dy": -28
+        "dx": 56,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "omnitrans": {
+        "dx": -73,
+        "dy": -28,
+        "layout": "vertical"
       },
       "riverside-transit": {
         "dx": 0,
@@ -6877,6 +6917,28 @@
         "agencyId": "ncrtd",
         "stationName": "Las Vegas Transportation Center",
         "stationId": "las-vegas"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-omnitrans-ontarioamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Ontario Amtrak",
+        "feedStopIds": [
+          "ONA"
+        ]
+      },
+      {
+        "agencyId": "omnitrans",
+        "stationName": "Holt @ Lemon",
+        "feedStopIds": [
+          "6217",
+          "7909",
+          "7910",
+          "7911"
+        ]
       }
     ]
   },
@@ -8320,7 +8382,7 @@
     }
   },
   {
-    "id": "flixbus-us-foothill-transit-metrolink-riverside-transit-montclairtransitcenter",
+    "id": "flixbus-us-foothill-transit-metrolink-omnitrans-riverside-transit-montclairtransitcenter",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -8342,6 +8404,19 @@
         "agencyId": "metrolink",
         "stationName": "Montclair",
         "stationId": "montclair"
+      },
+      {
+        "agencyId": "omnitrans",
+        "stationName": "Montclair Transit Center",
+        "feedStopIds": [
+          "8773",
+          "8774",
+          "8775",
+          "8776",
+          "8777",
+          "8799",
+          "8800"
+        ]
       },
       {
         "agencyId": "riverside-transit",
@@ -10381,7 +10456,7 @@
     ]
   },
   {
-    "id": "flixbus-us-metrolink-mountain-transit-riverside-transit-sunline-transit-victor-valley-transit-sanbernardinodowntown",
+    "id": "flixbus-us-metrolink-mountain-transit-omnitrans-riverside-transit-sunline-transit-victor-valley-transit-sanbernardinodowntown",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -10399,6 +10474,32 @@
         "agencyId": "mountain-transit",
         "stationName": "SB Transit Center",
         "stationId": "sb-transit-center"
+      },
+      {
+        "agencyId": "omnitrans",
+        "stationName": "San Bernardino Transit Center",
+        "stationId": "sbtc",
+        "feedStopIds": [
+          "5484",
+          "8308",
+          "8309",
+          "8631",
+          "8632",
+          "8633",
+          "8635",
+          "8636",
+          "8637",
+          "8639",
+          "8640",
+          "8641",
+          "8642",
+          "8644",
+          "8645",
+          "8648",
+          "8794",
+          "8796",
+          "8802"
+        ]
       },
       {
         "agencyId": "riverside-transit",
@@ -10424,14 +10525,18 @@
         "dy": 90,
         "layout": "vertical"
       },
+      "omnitrans": {
+        "dx": 241.38,
+        "dy": -28
+      },
       "mountain-transit": {
         "dx": 0,
-        "dy": -56,
+        "dy": -68,
         "layout": "vertical"
       },
       "sunline-transit": {
         "dx": 0,
-        "dy": 48,
+        "dy": 60,
         "layout": "vertical"
       },
       "victor-valley-transit": {

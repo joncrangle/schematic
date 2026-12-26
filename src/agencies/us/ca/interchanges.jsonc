@@ -11154,6 +11154,184 @@
     ]
   },
   {
+    "id": "metrolink-omnitrans-ontarioeast",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Ontario - East",
+        "stationId": "ontario-east"
+      },
+      {
+        "agencyId": "omnitrans",
+        "stationName": "Ontario Metrolink",
+        "feedStopIds": [
+          "8813"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metrolink-omnitrans-ranchocucamonga",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Rancho Cucamonga",
+        "stationId": "rancho-cucamonga"
+      },
+      {
+        "agencyId": "omnitrans",
+        "stationName": "Rancho Cucamonga Metrolink",
+        "stationId": "cucamonga",
+        "feedStopIds": [
+          "8988"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": 0,
+        "dy": 28
+      },
+      "omnitrans": {
+        "dx": -72.75,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "metrolink-omnitrans-redlandsdowntown",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Redlands - Downtown",
+        "stationId": "redlands-downtown"
+      },
+      {
+        "agencyId": "omnitrans",
+        "stationName": "Redlands Depot",
+        "stationId": "redlands-depot",
+        "feedStopIds": [
+          "5161",
+          "8933",
+          "8935",
+          "94",
+          "95"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "omnitrans": {
+        "dx": 74.75,
+        "dy": -28
+      },
+      "metrolink": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "metrolink-omnitrans-rialto",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Rialto",
+        "stationId": "rialto"
+      },
+      {
+        "agencyId": "omnitrans",
+        "stationName": "Riverside Avenue @ Rialto Metrolink",
+        "feedStopIds": [
+          "6661",
+          "6662",
+          "6663",
+          "6718",
+          "6719",
+          "6720"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metrolink-omnitrans-sanbernardinotippecanoe",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "San Bernardino - Tippecanoe",
+        "stationId": "san-bernardino-tippecanoe"
+      },
+      {
+        "agencyId": "omnitrans",
+        "stationName": "Tippecanoe @ Victoria",
+        "feedStopIds": [
+          "6824",
+          "6907"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metrolink-omnitrans-upland",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Upland",
+        "stationId": "upland"
+      },
+      {
+        "agencyId": "omnitrans",
+        "stationName": "Euclid @ A Street",
+        "feedStopIds": [
+          "8678"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metrolink-omnitrans-victor-valley-transit-fontana",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Fontana",
+        "stationId": "fontana"
+      },
+      {
+        "agencyId": "omnitrans",
+        "stationName": "Fontana Transit Center",
+        "stationId": "fontana",
+        "feedStopIds": [
+          "5589",
+          "8758",
+          "8759",
+          "8760",
+          "8761",
+          "8762",
+          "8763",
+          "8765",
+          "8766",
+          "8822"
+        ]
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "Orange Way EB & Sierra Ave (Metrolink)",
+        "feedStopIds": [
+          "3123085"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": 0,
+        "dy": 28
+      },
+      "omnitrans": {
+        "dx": -74.75,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "metrolink-riverside-transit-coronanorthmain",
     "endpoints": [
       {
@@ -11389,23 +11567,6 @@
         "dy": -28
       }
     }
-  },
-  {
-    "id": "metrolink-victor-valley-transit-fontana",
-    "endpoints": [
-      {
-        "agencyId": "metrolink",
-        "stationName": "Fontana",
-        "stationId": "fontana"
-      },
-      {
-        "agencyId": "victor-valley-transit",
-        "stationName": "Orange Way EB & Sierra Ave (Metrolink)",
-        "feedStopIds": [
-          "3123085"
-        ]
-      }
-    ]
   },
   {
     "id": "montebello-bus-lines-monterey-park-spirit-bus-atlanticcesarchavez",
@@ -11783,6 +11944,27 @@
     }
   },
   {
+    "id": "mountain-transit-omnitrans-stbernardine",
+    "endpoints": [
+      {
+        "agencyId": "mountain-transit",
+        "stationName": "St. Bernardine",
+        "stationId": "st-bernardine"
+      },
+      {
+        "agencyId": "omnitrans",
+        "stationName": "Highland Avenue @ Waterman",
+        "feedStopIds": [
+          "368",
+          "5272",
+          "5295",
+          "5987",
+          "7601"
+        ]
+      }
+    ]
+  },
+  {
     "id": "norwalk-transit-system-ca-octa-beachimperial",
     "endpoints": [
       {
@@ -11896,6 +12078,132 @@
         "feedStopIds": [
           "594",
           "595"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "omnitrans-riverside-transit-amazoneastvale",
+    "endpoints": [
+      {
+        "agencyId": "omnitrans",
+        "stationName": "Goodman @ Goodman",
+        "feedStopIds": [
+          "8815"
+        ]
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Amazon Eastvale",
+        "stationId": "eastvale"
+      }
+    ]
+  },
+  {
+    "id": "omnitrans-riverside-transit-ontariomillsmall",
+    "endpoints": [
+      {
+        "agencyId": "omnitrans",
+        "stationName": "Ontario Mills Mall",
+        "stationId": "ontario-mills"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Mills Circle 1 Ontario Mills Mall",
+        "feedStopIds": [
+          "1038"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "omnitrans-riverside-transit-universitylemon",
+    "endpoints": [
+      {
+        "agencyId": "omnitrans",
+        "stationName": "University & Lemon",
+        "stationId": "university-lemon"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Lemon + University",
+        "feedStopIds": [
+          "276",
+          "2806",
+          "2822",
+          "2826"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "omnitrans-riverside-transit-vahospital",
+    "endpoints": [
+      {
+        "agencyId": "omnitrans",
+        "stationName": "VA Hospital",
+        "stationId": "va-hospital"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Benton + Prospect/ V.A. Hospital",
+        "feedStopIds": [
+          "1511"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "omnitrans-sunline-transit-victor-valley-transit-calstatesanbernardino",
+    "endpoints": [
+      {
+        "agencyId": "omnitrans",
+        "stationName": "Cal State San Bernardino",
+        "stationId": "csusb",
+        "feedStopIds": [
+          "17",
+          "5407",
+          "6142",
+          "8295"
+        ]
+      },
+      {
+        "agencyId": "sunline-transit",
+        "stationName": "Cal State San Bernardino",
+        "feedStopIds": [
+          "11130191"
+        ]
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "Cal State San Bernardino",
+        "stationId": "csusb"
+      }
+    ],
+    "badgeOffsets": {
+      "omnitrans": {
+        "dx": -55.5,
+        "dy": -28
+      },
+      "victor-valley-transit": {
+        "dx": 53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "omnitrans-victor-valley-transit-arrowheadregionalmedicalcenter",
+    "endpoints": [
+      {
+        "agencyId": "omnitrans",
+        "stationName": "Arrowhead Regional Medical Center",
+        "stationId": "armc"
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "Arrowhead Reg Medical Center",
+        "feedStopIds": [
+          "3123083"
         ]
       }
     ]
@@ -13817,23 +14125,6 @@
         "agencyId": "turlock-transit",
         "stationName": "Monte Vista Crossings",
         "stationId": "monte-vista-crossings"
-      }
-    ]
-  },
-  {
-    "id": "sunline-transit-victor-valley-transit-calstatesanbernardino",
-    "endpoints": [
-      {
-        "agencyId": "sunline-transit",
-        "stationName": "Cal State San Bernardino",
-        "feedStopIds": [
-          "11130191"
-        ]
-      },
-      {
-        "agencyId": "victor-valley-transit",
-        "stationName": "Cal State San Bernardino",
-        "stationId": "csusb"
       }
     ]
   },

@@ -1,0 +1,322 @@
+{
+  "id": "omnitrans",
+  "name": "Omnitrans",
+  "shortName": "Omni",
+  "serviceArea": "San Bernardino, Fontana, Rancho Cucamonga, Ontario and Redlands, California",
+  "brandColor": "#0B6E4F",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.03,
+      "maxLat": 34.12,
+      "minLon": -117.29,
+      "maxLon": -117.155
+    },
+    {
+      "minLat": 34.12,
+      "maxLat": 34.145,
+      "minLon": -117.292,
+      "maxLon": -117.185
+    },
+    {
+      "minLat": 34.145,
+      "maxLat": 34.158,
+      "minLon": -117.292,
+      "maxLon": -117.185
+    },
+    {
+      "minLat": 34.045,
+      "maxLat": 34.14,
+      "minLon": -117.45,
+      "maxLon": -117.29
+    },
+    {
+      "minLat": 34.14,
+      "maxLat": 34.1948,
+      "minLon": -117.44,
+      "maxLon": -117.292
+    },
+    {
+      "minLat": 34.0305,
+      "maxLat": 34.1555,
+      "minLon": -117.6245,
+      "maxLon": -117.45
+    },
+    {
+      "minLat": 34.025,
+      "maxLat": 34.115,
+      "minLon": -117.715,
+      "maxLon": -117.6245
+    },
+    {
+      "minLat": 33.985,
+      "maxLat": 34.025,
+      "minLon": -117.7567,
+      "maxLon": -117.6
+    },
+    {
+      "minLat": 33.9991,
+      "maxLat": 34.0752,
+      "minLon": -117.155,
+      "maxLon": -117.0295
+    },
+    {
+      "minLat": 34.0918,
+      "maxLat": 34.1,
+      "minLon": -117.3042,
+      "maxLon": -117.2878
+    },
+    {
+      "minLat": 34.1,
+      "maxLat": 34.1082,
+      "minLon": -117.3042,
+      "maxLon": -117.2878
+    },
+    {
+      "minLat": 34.1718,
+      "maxLat": 34.18,
+      "minLon": -117.3342,
+      "maxLon": -117.3178
+    },
+    {
+      "minLat": 34.18,
+      "maxLat": 34.1882,
+      "minLon": -117.3342,
+      "maxLon": -117.3178
+    },
+    {
+      "minLat": 33.965,
+      "maxLat": 34.215,
+      "minLon": -117.77,
+      "maxLon": -117.02
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "San Bernardino Transit Center",
+      "lat": 34.1001,
+      "lon": -117.2955
+    },
+    {
+      "name": "Fontana Transit Center",
+      "lat": 34.0961,
+      "lon": -117.4365
+    },
+    {
+      "name": "Cal State San Bernardino",
+      "lat": 34.18,
+      "lon": -117.326
+    },
+    {
+      "name": "Ontario Airport",
+      "lat": 34.0612,
+      "lon": -117.5915
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Omnitrans",
+    "url": "https://omnitrans.org/",
+    "license": "Omnitrans is named as copyright holder of its live data. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["202", "1", "15", "61", "8", "6", "215", "380"],
+  "routeShortNames": {
+    "202": "sbX"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "excludedRouteIds": ["OR Blm", "OR CCH", "OR Upl"],
+    "feeds": [
+      {
+        "name": "Omnitrans GTFS",
+        "url": "https://www.omnitrans.org/google/google_transit.zip",
+        "cacheFileName": "omnitrans-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0B6E4F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "nextbus",
+        "url": "https://retro.umoiq.com/service/publicJSONFeed?a=omnitrans",
+        "format": "json",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://omnitrans.org/service-alerts/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": ".site-main"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "6", "8", "15", "61", "202", "215", "380"],
+    "routeNames": {
+      "1": ["Route 1"],
+      "2": ["Route 2"],
+      "3": ["Route 3"],
+      "4": ["Route 4"],
+      "6": ["Route 6"],
+      "8": ["Route 8"],
+      "10": ["Route 10"],
+      "14": ["Route 14"],
+      "15": ["Route 15"],
+      "19": ["Route 19"],
+      "22": ["Route 22"],
+      "61": ["Route 61"],
+      "66": ["Route 66"],
+      "81": ["Route 81"],
+      "82": ["Route 82"],
+      "83": ["Route 83"],
+      "84": ["Route 84"],
+      "85": ["Route 85"],
+      "87": ["Route 87"],
+      "88": ["Route 88"],
+      "215": ["Route 215"],
+      "290": ["Route 290"],
+      "305": ["Route 305"],
+      "312": ["Route 312"],
+      "319": ["Route 319"],
+      "367": ["Route 367"],
+      "380": ["Route 380"],
+      "202": ["sbX", "sbX Green Line"]
+    },
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Omnitrans buses are not in service on the following holidays: Christmas Day",
+        "url": "https://omnitrans.org/plan-a-trip/routes-schedules-2/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Omnitrans buses are not in service on the following holidays: New Year’s Day",
+        "url": "https://omnitrans.org/plan-a-trip/routes-schedules-2/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "outdatedTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:is|are|was|were|be|been|service|routes?|buses|temporarily|currently) suspended\\b",
+            "\\b(?:will suspend|is suspending|has suspended|service suspension)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are |has been |have been )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating|operational|in service)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": ["\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
