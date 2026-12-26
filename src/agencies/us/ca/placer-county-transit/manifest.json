@@ -179,17 +179,21 @@
       "url": "https://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/placercounty-ca-us/service_alerts.proto",
       "coverage": "partial",
       "language": "en"
-    },
-    {
-      "type": "rss",
-      "url": "https://www.placer.ca.gov/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml",
-      "maxAgeMinutes": 43200,
-      "coverage": "partial",
-      "partialOnFailure": true,
-      "language": "en"
     }
   ],
   "alertInterpretation": {
-    "lineIds": ["11121", "11120", "11115", "11119", "11117", "11116", "32390"]
+    "lineIds": ["11121", "11120", "11115", "11119", "11117", "11116", "32390"],
+    "rules": [
+      {
+        "priority": 200,
+        "match": {
+          "titleIncludes": ["stop closure", "stop closed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
   }
 }
