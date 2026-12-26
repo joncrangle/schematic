@@ -3,7 +3,8 @@ import { namespaceFeedId } from "../gtfs/feedIdentity";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import type { TripRoute, TripRouteLookup } from "~/domain/surface/boarding";
-import { routeIdsMatch } from "~/domain/surface/routeIds";
+import { routeIdsMatch, translateRawRouteId } from "~/domain/surface/routeIds";
+import { logger } from "~/infrastructure/logging/logger";
 import { ProtobufReader } from "./ProtobufReader";
 import { walkFeedMessage } from "./feedMessageWalk";
 
@@ -106,20 +107,20 @@ function scanTripDescriptor(reader: ProtobufReader) {
   return { canceled, modified };
 }
 
-/** Field numbers to follow below a feed entity; `true` marks a trip descriptor. */
-type DescriptorFields = { readonly [field: number]: DescriptorFields | true };
+/** Must accept modified trips, whose selectors can still fail to parse. */
+type DescriptorFilter = (descriptor: ProtobufReader) => boolean;
+/** Field numbers to follow below a feed entity; `true` or a filter marks a trip descriptor. */
+type DescriptorFields = { readonly [field: number]: DescriptorFields | DescriptorFilter | true };
 
 /**
  * Decodes every trip descriptor reached by the given fields below a feed
  * entity, such as `{ 3: { 1: true } }` (TripUpdate.trip) or `{ 5: { 5: { 4: true } } }`
  * (Alert informed_entity.trip). One walk serves every consumer that needs trip ids.
- * `mayMatch` must accept modified trips, whose selectors can still fail to parse.
  */
 function collectTripDescriptors(
   bytes: Uint8Array,
   fields: DescriptorFields,
   idNamespace?: string,
-  mayMatch?: (descriptor: ProtobufReader) => boolean,
 ): TripDescriptor[] {
   const descriptors: TripDescriptor[] = [];
   const walk = (
@@ -136,8 +137,8 @@ function collectTripDescriptors(
         continue;
       }
       const sub = reader.readSubReader();
-      if (next === true) {
-        if (!mayMatch || mayMatch(sub))
+      if (next === true || typeof next === "function") {
+        if (next === true || next(sub))
           found.push(decodeTripDescriptor(sub, undefined, idNamespace));
       } else walk(sub, next, found);
     }
@@ -177,9 +178,44 @@ function withoutContradictedTrips(
   return kept;
 }
 
+/** How to place a feed's vehicles by the timetable. */
+export interface VehiclePlacement {
+  /** The agency's own names for the feed's route IDs, as in `alertInterpretation.routeLineMap`. */
+  readonly routeLineMap?: Readonly<Record<string, string>>;
+}
+
+/**
+ * The index entries a vehicle's own route bears out. A feed can number trips from another
+ * timetable, where an ID matches an unrelated trip by chance, so a differing route discards
+ * the entry, and more differing than agreeing discards them all.
+ */
+function corroboratedTrips(
+  routes: ReadonlyMap<string, TripRoute>,
+  descriptors: readonly TripDescriptor[],
+  routeLineMap: VehiclePlacement["routeLineMap"],
+): ReadonlyMap<string, TripRoute> {
+  const line = (routeId: string) => translateRawRouteId(routeId, routeLineMap);
+  const agreeing = new Map<string, TripRoute>();
+  let agreements = 0;
+  let contradictions = 0;
+  for (const { tripId, routeId } of descriptors) {
+    const trip = tripId ? routes.get(tripId) : undefined;
+    if (!tripId || !routeId || !trip) continue;
+    if (
+      routeIdsMatch(routeId, trip.routeId) ||
+      (routeLineMap && routeIdsMatch(line(routeId), line(trip.routeId)))
+    ) {
+      agreements++;
+      agreeing.set(tripId, trip);
+    } else contradictions++;
+  }
+  return contradictions > agreements ? new Map() : agreeing;
+}
+
 /**
  * Resolve missing modified routes and explicitly requested static trip directions, or for
- * `routeIdSource: "trip"` every trip's route.
+ * `routeIdSource: "trip"` every trip's route. `placement` adds each vehicle's direction from the
+ * bundled index, since feeds often omit `direction_id` or number it their own way.
  */
 export function resolveTripRoutes(
   bytes: Uint8Array,
@@ -187,28 +223,50 @@ export function resolveTripRoutes(
   tripDirectionSource?: "static",
   idNamespace?: string,
   routeIdSource?: "trip",
+  placement?: VehiclePlacement,
 ): Effect.Effect<ReadonlyMap<string, TripRoute> | undefined, unknown> {
   if (!lookup) return Effect.succeed(undefined);
   const everyTrip = tripDirectionSource === "static" || routeIdSource === "trip";
   return Effect.try(() => {
+    const isModified: DescriptorFilter = (descriptor) => scanTripDescriptor(descriptor).modified;
     const descriptors = collectTripDescriptors(
       bytes,
-      { 3: { 1: true }, 4: { 1: true } },
+      {
+        3: { 1: everyTrip || isModified },
+        4: { 1: everyTrip || !!placement || isModified },
+      },
       idNamespace,
-      everyTrip ? undefined : (descriptor) => scanTripDescriptor(descriptor).modified,
     );
     const ids = new Set<string>();
-    for (const descriptor of descriptors) {
-      if (
-        descriptor.tripId &&
-        !descriptor.canceled &&
-        (everyTrip || (descriptor.affectedTripId && !descriptor.routeId))
-      )
-        ids.add(descriptor.tripId);
+    const placed = new Set<string>();
+    for (const { tripId, canceled, affectedTripId, routeId } of descriptors) {
+      if (!tripId || canceled) continue;
+      if (everyTrip || (affectedTripId && !routeId)) ids.add(tripId);
+      else if (placement) placed.add(tripId);
     }
-    return { descriptors, ids: [...ids] };
+    return { descriptors, ids: [...ids], placed: [...placed] };
   }).pipe(
-    Effect.flatMap(({ descriptors, ids }) => {
+    Effect.flatMap(({ descriptors, ids, placed }) => {
+      if (placed.length > 0) {
+        const required =
+          ids.length > 0 ? lookup(ids) : Effect.succeed(new Map<string, TripRoute>());
+        const indexed = lookup(placed, { indexedOnly: true }).pipe(
+          Effect.map((routes) => corroboratedTrips(routes, descriptors, placement?.routeLineMap)),
+          // The feed's own directions remain, so a failed lookup never costs the vehicles.
+          Effect.catchCause((cause) =>
+            Effect.sync(() => {
+              logger.warn("timetable directions unavailable; using the feed's", {
+                cause: String(cause),
+              });
+              return new Map<string, TripRoute>();
+            }),
+          ),
+        );
+        return Effect.map(
+          Effect.all([indexed, required]),
+          ([directions, routes]) => new Map([...directions, ...routes]),
+        );
+      }
       if (ids.length === 0) {
         return Effect.succeed(
           tripDirectionSource === "static" ? new Map<string, TripRoute>() : undefined,
@@ -306,10 +364,18 @@ export function feedTripIds(bytes: Uint8Array, idNamespace?: string): readonly s
 /** A cancellation wins across duplicate TripUpdate entities regardless of their order. */
 export function cancelledTripIds(bytes: Uint8Array, idNamespace?: string): ReadonlySet<string> {
   return new Set(
-    collectTripDescriptors(bytes, { 3: { 1: true } }, idNamespace, (descriptor) => {
-      const { canceled, modified } = scanTripDescriptor(descriptor);
-      return canceled || modified;
-    })
+    collectTripDescriptors(
+      bytes,
+      {
+        3: {
+          1: (descriptor) => {
+            const { canceled, modified } = scanTripDescriptor(descriptor);
+            return canceled || modified;
+          },
+        },
+      },
+      idNamespace,
+    )
       .filter((d) => d.canceled && d.tripId)
       .map((d) => d.tripId!),
   );

@@ -304,7 +304,13 @@ export function selectStationTripLookups(
           ),
         ),
       ),
-    getRoutesForTrips: (tripIds) => resolveTrips(tripIds, (trip) => trip, databaseRoutes),
+    getRoutesForTrips: (tripIds, options) => {
+      if (!options?.indexedOnly) return resolveTrips(tripIds, (trip) => trip, databaseRoutes);
+      // D1 counts every trip in an agency's rows as read, whichever ids are asked for.
+      return identities.hasTripIdentities
+        ? indexedRoutes(tripIds)
+        : Effect.succeed(new Map<string, TripRoute>());
+    },
     getDirectionsForTrips: (routeId, tripIds) => {
       // Trip ids can move between feed versions, so loaded D1 terminals outrank the index.
       const fromTerminals = new Map<string, number>();

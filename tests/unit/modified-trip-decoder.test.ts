@@ -3,10 +3,12 @@ import { describe, expect, it, vi } from "vitest";
 import { Effect } from "effect";
 import { decodeGtfsRealtimeSync } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { resolveTripRoutes } from "~/infrastructure/realtime/gtfsTripDescriptor";
+import { resolveFeedTrips } from "~/infrastructure/realtime/scheduledTripJoin";
 import { decodeStationTripUpdates } from "~/infrastructure/realtime/stationTripDecoder";
 import {
   concatBuffers,
   encodeFeed,
+  encodeFloat,
   encodeMessage,
   encodeString,
   encodeVarintField,
@@ -186,5 +188,115 @@ describe("trip route lookup", () => {
     await Effect.runPromise(resolveTripRoutes(feed, lookup, "static"));
 
     expect(lookup.mock.calls).toEqual([[expected]]);
+  });
+});
+
+describe("vehicle directions", () => {
+  // Every descriptor states an impossible direction, so a kept one is easy to tell.
+  const directions = async (
+    vehicles: readonly (readonly [tripId: string, routeId?: string])[],
+    index: Readonly<Record<string, string>> | "unreadable",
+    feed: { readonly duplicateTripIdSuffixPattern?: string } = {},
+    routeLineMap?: Readonly<Record<string, string>>,
+  ) => {
+    const bytes = encodeFeed(
+      1_800_000_000,
+      vehicles.map(([tripId, routeId]) =>
+        encodeMessage(
+          2,
+          concatBuffers(
+            encodeString(1, tripId),
+            encodeMessage(
+              4,
+              concatBuffers(
+                encodeMessage(
+                  1,
+                  concatBuffers(
+                    encodeString(1, tripId),
+                    ...(routeId ? [encodeString(5, routeId)] : []),
+                    encodeVarintField(6, 7),
+                  ),
+                ),
+                encodeMessage(2, concatBuffers(encodeFloat(1, 43.6), encodeFloat(2, -79.4))),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    const { tripRoutes } = await Effect.runPromise(
+      resolveFeedTrips(
+        bytes,
+        { kind: "vehicle_positions", ...feed },
+        {
+          agencyId: "sample",
+          now: () => 0,
+          routeLineMap,
+          getRoutesForTrips: (tripIds, options) =>
+            index === "unreadable" || !options?.indexedOnly
+              ? Effect.fail(new Error("unreadable"))
+              : Effect.succeed(
+                  new Map(
+                    tripIds.flatMap((id) =>
+                      index[id] ? [[id, { routeId: index[id], directionId: 1 }] as const] : [],
+                    ),
+                  ),
+                ),
+        },
+      ),
+    );
+    return decodeGtfsRealtimeSync(bytes, { tripRoutes }).vehiclePositions.map(
+      (vehicle) => vehicle.directionId,
+    );
+  };
+
+  it.each([
+    ["takes a known trip's from the timetable", [["t", "R"]], { t: "R" }, {}, undefined, [1]],
+    [
+      "knows a route by the agency's own name for it",
+      [["t", "5783"]],
+      { t: "05" },
+      {},
+      { "5783": "05" },
+      [1],
+    ],
+    [
+      "finds the scheduled trip behind an extra run",
+      [["t.002", "R"]],
+      { t: "R" },
+      { duplicateTripIdSuffixPattern: "\\.\\d+$" },
+      undefined,
+      [1],
+    ],
+    [
+      "keeps the feed's for a trip indexed on another route or with no route to check",
+      [["same", "R"], ["other", "R"], ["bare"], ["unknown", "R"]],
+      { same: "R", other: "S", bare: "R" },
+      {},
+      undefined,
+      [1, 7, 7, 7],
+    ],
+    [
+      "trusts no trip when most matches run other routes",
+      [
+        ["a", "1"],
+        ["b", "2"],
+        ["c", "3"],
+      ],
+      { a: "8", b: "9", c: "3" },
+      {},
+      undefined,
+      [7, 7, 7],
+    ],
+    [
+      "keeps every vehicle when the index is unreadable",
+      [["t", "R"]],
+      "unreadable",
+      {},
+      undefined,
+      [7],
+    ],
+  ] as const)("%s", async (_name, vehicles, index, feed, routeLineMap, expected) => {
+    expect(await directions(vehicles, index, feed, routeLineMap)).toEqual(expected);
   });
 });

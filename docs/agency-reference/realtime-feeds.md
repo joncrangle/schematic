@@ -245,12 +245,22 @@ single trip update in that entity, keeping the physical vehicle ID and timestamp
 Explicit vehicle route identities remain unchanged. Verify the relationship
 against a live capture before enabling this.
 
-**`tripDirectionSource: "static"`** for feeds with unreliable trip directions.
-Core joins ordinary and modified trip IDs to seeded trips before tracking and
-arrival filtering. Known static directions win; unknown trips keep their
-descriptor values. Declare it on both feeds when they omit `route_id` too:
-otherwise Core joins only modified trips, so ordinary predictions and fixes have
-no route, and station cards stay empty while the feed is live.
+**Vehicle directions** need no setting. A vehicle takes its trip's timetable
+direction whenever the bundled trip index knows the trip, because many feeds omit
+`direction_id` or number it their own way. Other vehicles keep the feed's
+direction, as does a feed with a `tripDirectionExtension` or `vehicleTripSource`. An indexed trip on
+another route than the vehicle's is ignored, after `routeLineMap` has named both
+routes. The whole lookup is ignored when such trips outnumber the agreeing ones,
+because the feed is numbering another timetable's trips. This never reads D1, which
+counts every trip in an agency's rows as read.
+
+**`tripDirectionSource: "static"`** joins every trip, not only vehicles, before
+tracking and arrival filtering. It also applies the timetable over that extension,
+reads D1 for trips the index lacks, and fails the feed when the lookup does.
+Known static directions win; unknown trips keep their descriptor values. Declare
+it on both feeds when they omit `route_id`: otherwise Core joins only modified
+trips, so ordinary predictions and fixes have no route, and station cards stay
+empty while the feed is live.
 
 **`routeIdSource: "trip"`** for a feed whose `route_id` values belong to no
 published timetable while its trip IDs do. Core takes every route from the

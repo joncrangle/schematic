@@ -1,4 +1,5 @@
 import * as Effect from "effect/Effect";
+import type { RealtimeFeedConfig, TripDirectionExtension } from "~/agencies/types";
 import type { BlockRunLookup, TripRoute, TripRouteLookup } from "~/domain/surface/boarding";
 import type { ScheduledStopLookup, ScheduledTrip } from "~/domain/surface/scheduledStopTimes";
 import type { ProtobufReader } from "./ProtobufReader";
@@ -205,8 +206,8 @@ function lookupByStaticId(
   lookup: TripRouteLookup,
   staticId: (tripId: string) => string,
 ): TripRouteLookup {
-  return (tripIds) =>
-    lookup([...new Set(tripIds.map(staticId))]).pipe(
+  return (tripIds, options) =>
+    lookup([...new Set(tripIds.map(staticId))], options).pipe(
       Effect.map(
         (routes) =>
           new Map(
@@ -219,11 +220,29 @@ function lookupByStaticId(
     );
 }
 
+/**
+ * Whether a feed's vehicles take their direction from the timetable. A declared direction
+ * extension is the feed's own word, and a vehicle that borrows its entity's trip states an ID
+ * the timetable lacks. Boards join their arrivals to the timetable themselves.
+ */
+export function takesTimetableDirections(feed: {
+  readonly kind?: RealtimeFeedConfig["kind"];
+  readonly tripDirectionExtension?: TripDirectionExtension;
+  readonly vehicleTripSource?: "entity-trip-update";
+}): boolean {
+  return (
+    feed.kind === "vehicle_positions" && !feed.tripDirectionExtension && !feed.vehicleTripSource
+  );
+}
+
 /** The static routes, directions and, for a feed declaring `tripJoin`, trips behind a feed's IDs. */
 export function resolveFeedTrips(
   bytes: Uint8Array,
   feed: Pick<SchedulePreparationOptions, "idNamespace" | "stopIdAliases" | "stopIdOverrides"> & {
+    readonly kind?: RealtimeFeedConfig["kind"];
     readonly tripDirectionSource?: "static";
+    readonly tripDirectionExtension?: TripDirectionExtension;
+    readonly vehicleTripSource?: "entity-trip-update";
     readonly routeIdSource?: "trip";
     readonly tripJoin?: "stops-and-time";
     readonly loneCallJoin?: { readonly timeZone: string };
@@ -238,6 +257,7 @@ export function resolveFeedTrips(
     readonly getScheduledStopTimes?: ScheduledStopLookup;
     readonly getSourceAgencyScope?: SchedulePreparationOptions["getSourceAgencyScope"];
     readonly routeIds?: ReadonlySet<string>;
+    readonly routeLineMap?: Readonly<Record<string, string>>;
     readonly getBlockRuns?: BlockRunLookup;
     /** The only stops this read needs, when it needs no others. */
     readonly stopIds?: ReadonlySet<string>;
@@ -265,6 +285,7 @@ export function resolveFeedTrips(
       context.restrictToSeededTrips ? "static" : feed.tripDirectionSource,
       feed.idNamespace,
       feed.routeIdSource,
+      takesTimetableDirections(feed) ? context : undefined,
     ).pipe(
       Effect.flatMap((tripRoutes): Effect.Effect<FeedTripIdentities, unknown> => {
         const { getBlockRuns, agencyId, stopIds } = context;
