@@ -8,6 +8,7 @@ import { allAgencyIds, getAgencyById, isRegisteredAgency } from "~/agencies";
 import {
   createCloudflareInvocationIo,
   createInvocationBudget,
+  type InvocationBudget,
 } from "~/infrastructure/http/InvocationIo";
 import {
   ALERT_EVALUATION_CRON,
@@ -176,6 +177,7 @@ interface InvocationReads {
   readonly io: ReturnType<typeof invocationIo>;
   /** Successes and failures alike, so no feed is fetched twice. */
   readonly snapshots: Map<string, Promise<AgencySnapshot>>;
+  readonly transitQueryBudget?: InvocationBudget;
 }
 
 function invocationIo() {
@@ -413,6 +415,7 @@ function evaluationJob(
                               agencyTaskRunner.evaluateSnapshot(provider, snapshot, {
                                 locale,
                                 sendOptions: io?.sendOptions,
+                                transitQueryBudget: selection.reads?.transitQueryBudget,
                                 subscriptions:
                                   selection.notificationWork?.subscriptionsByAgency.get(
                                     provider.manifest.id,
@@ -907,6 +910,7 @@ function runEvaluationCycleEffect(
     const dispatchEvaluation = (
       notificationWork: NotificationWork | undefined,
       deadline?: number,
+      transitQueryBudget?: InvocationBudget,
     ) =>
       Effect.suspend(() => {
         if (
@@ -916,7 +920,11 @@ function runEvaluationCycleEffect(
           notificationWork.raisedOnly.length === 0
         )
           return Effect.void;
-        const reads: InvocationReads = { io: invocationIo(), snapshots: new Map() };
+        const reads: InvocationReads = {
+          io: invocationIo(),
+          snapshots: new Map(),
+          transitQueryBudget,
+        };
         const absenceObservations: Effect.Effect<void>[] = [];
         // Every agency's late pushes and all-clears, played once all current alerts are sent.
         const latePasses: Effect.Effect<void>[] = [];
@@ -1133,6 +1141,7 @@ function runEvaluationCycleEffect(
       );
     // Workers cadences and isolates overlap, so one run at a time holds the ledger.
     // A self-hosted process already shares its only cycle in flight.
+    const queryBudget = createInvocationBudget(50);
     return Effect.gen(function* () {
       const repository = yield* SubscriptionRepository;
       let tookLease = false;
@@ -1150,7 +1159,7 @@ function runEvaluationCycleEffect(
                   [...notificationWork.processedRecipientIndexes].filter(
                     (index) => index < notificationWork.rotationSize,
                   ).length;
-              return dispatchEvaluation(notificationWork, deadline);
+              return dispatchEvaluation(notificationWork, deadline, queryBudget);
             }),
           );
         },
@@ -1172,11 +1181,7 @@ function runEvaluationCycleEffect(
           ),
         ),
       );
-    }).pipe(
-      Effect.provide(
-        createLiveNotificationsRepositoryLayer({ queryBudget: createInvocationBudget(50) }),
-      ),
-    );
+    }).pipe(Effect.provide(createLiveNotificationsRepositoryLayer({ queryBudget })));
   });
 }
 

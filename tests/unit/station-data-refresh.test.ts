@@ -142,6 +142,33 @@ describe("createStationDataRefresher", () => {
     expect(decision.status).toBe("current");
   });
 
+  it("adds service days to a settled agency through D1 alone, a few agencies a run", async () => {
+    const applied = await sourceHash();
+    commit(applied, "20270102");
+    const store = {
+      readMeta: async () => ({ feedHash: applied, tableHashes: {} }),
+      readServiceDayAgencies: async () => new Set<string>(),
+    };
+    const refresher = refresherFor(store, { maxFirstRuns: 1 });
+    // Even before the feed's first service day, which D1 already follows.
+    const decision = await prepare("2026-12-19T12:00:00Z", store, refresher);
+
+    if (decision.status !== "apply") throw new Error(decision.status);
+    expect(await decision.apply()).toBe(false);
+    decision.record();
+    expect(readStationDataPlan(join(root, "work"))).toHaveLength(1);
+    expect((await prepare("2026-12-19T12:00:00Z", store, refresher)).status).toBe("current");
+
+    const stored = {
+      ...store,
+      readServiceDayAgencies: async () => new Set(["feed-applied"]),
+    };
+    expect((await prepare("2026-12-19T12:00:00Z", stored)).status).toBe("current");
+    // A failed read must not hold the agency back.
+    const unread = { ...store, readServiceDayAgencies: () => Promise.reject(new Error("busy")) };
+    expect((await prepare("2026-12-19T12:00:00Z", unread)).status).toBe("current");
+  });
+
   it("decides a new feed on the night before, by the service day's 03:00 cutoff", async () => {
     commit("applied");
     const decision = await prepare("2026-12-20T07:30:00Z");

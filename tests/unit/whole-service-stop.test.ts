@@ -4,6 +4,7 @@ import { allProviders } from "~/agencies/registry";
 import type { TransitMode } from "~/agencies/types";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
+import { doesAlertMatchSubscription } from "~/services/notifications/AlertEvaluatorService";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 
 const timeZone = "America/New_York";
@@ -180,13 +181,13 @@ it.each([
 
 describe("a stop of one mode", () => {
   const today = Date.parse("2026-12-23T17:00:00Z");
-  const read = (
+  const interpret = (
     modes: readonly TransitMode[],
     description: string,
     selected: Partial<GenericAlert> = {},
     seeded = true,
-  ) => {
-    const [alert] = interpretSnapshot(
+  ) =>
+    interpretSnapshot(
       {
         header: { version: "test", timestamp: today },
         tripUpdates: [],
@@ -210,11 +211,17 @@ describe("a stop of one mode", () => {
           timezone: timeZone,
           modes: [...modes],
           alertInterpretation: { lineIds: ["R", "5"] },
-          routeInterpretation: { routeTypeRules: [{ routeType: "rail", routeIds: ["R"] }] },
+          routeInterpretation: {
+            routeTypeRules: [
+              { routeType: modes.includes("subway") ? "subway" : "rail", routeIds: ["R"] },
+            ],
+          },
         },
         knownRouteIds: seeded ? new Set(["R", "5", "12"]) : undefined,
       },
-    ).alerts;
+    ).alerts[0];
+  const read = (...notice: Parameters<typeof interpret>) => {
+    const alert = interpret(...notice);
     return [alert?.severity, alert?.scope, alert?.affectedRouteIds?.join(" ")];
   };
 
@@ -226,6 +233,19 @@ describe("a stop of one mode", () => {
       "modes joined in Spanish",
       ["rail", "bus"],
       "No habrá servicio de autobús ni de tren hoy.",
+      "network",
+    ],
+    [
+      "a métro stop in French",
+      ["subway", "bus"],
+      "Aucun service de métro aujourd’hui.",
+      "line",
+      "R",
+    ],
+    [
+      "a French métro stop beside a lost bus",
+      ["subway", "bus"],
+      "Aucun service de métro aujourd’hui. Il n’y a pas d’autobus.",
       "network",
     ],
     ["an undrawn mode", ["rail", "bus"], "No bus service today.", "line", "5 12"],
@@ -255,6 +275,31 @@ describe("a stop of one mode", () => {
 
   it("stays network-wide while the bus routes are unknown", () => {
     expect(read(["rail", "bus"], "No bus service today.", {}, false)[1]).toBe("network");
+  });
+
+  it("reaches a rider of a route the map folds into a stopped line", () => {
+    const alert = interpret(["rail", "bus"], "No train service today.")!;
+    const reaches = (routeId: string) =>
+      doesAlertMatchSubscription(
+        alert,
+        {
+          id: "rider",
+          endpoint: "https://push.example.test/rider",
+          p256dh: "fictional-key",
+          auth: "fictional-auth",
+          timezone: timeZone,
+          favouriteLines: [],
+          favouriteStations: [],
+          favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId }],
+          commuteSchedules: [],
+          createdAt: today,
+          updatedAt: today,
+        },
+        "fictional",
+        undefined,
+        { alertInterpretation: { routeLineMap: { RX: "R" } } },
+      ).matches;
+    expect([reaches("RX"), reaches("12")]).toEqual([true, false]);
   });
 
   it.each<[string, Partial<GenericAlert>, string]>([

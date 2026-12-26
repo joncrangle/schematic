@@ -95,7 +95,12 @@ async function remoteFixture(providers: AgencyProvider[], lastSync: number | nul
       ].map((name) => ({ name }));
     else if (table === "topology_meta") rows = lastSync === null ? [] : [{ last_sync: lastSync }];
     else if (table === "seed_topology_meta")
-      rows = [{ feed_hash: hashes.get(id!), table_hashes_json: "{}" }];
+      rows = [
+        {
+          feed_hash: hashes.get(id!),
+          table_hashes_json: '{"route_service_days":"stored"}',
+        },
+      ];
     else rows = [...(topology.get(id!)?.[table] ?? [])];
     return JSON.stringify([{ success: true, results: rows }]);
   });

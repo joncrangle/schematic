@@ -57,6 +57,19 @@ interface KnownWording {
   /** Read by an English restatement no rider may see, so what is shown names the notice. */
   readonly isRestated: boolean;
   readonly hasSpanish: boolean;
+  /** Its text in each language, when it has several and none is Spanish. */
+  readonly copies: readonly Partial<Wording>[];
+}
+
+/** The first title and description a notice gives in each of its languages. */
+function languageCopies(alert: GenericAlert): readonly Partial<Wording>[] {
+  const copies = new Map<string | undefined, { title?: string; description?: string }>();
+  for (const { language, field, text } of alert.sourceTranslations ?? []) {
+    const copy = copies.get(language) ?? {};
+    copy[field] ??= text;
+    copies.set(language, copy);
+  }
+  return copies.size > 1 ? [...copies.values()] : [];
 }
 
 /** Gives interpreted alerts the rider's wording back, or undefined when every notice has it. */
@@ -72,7 +85,10 @@ export function riderWordingRestorer(
       alert.spanishCopy !== undefined ||
       alert.sourceTranslations?.some(({ language }) => isSpanish(language)) === true;
     const shown = alert.riderWording;
-    return shown || hasSpanish ? { shown, isRestated, hasSpanish } : undefined;
+    const copies = hasSpanish ? [] : languageCopies(alert);
+    return shown || hasSpanish || copies.length > 0
+      ? { shown, isRestated, hasSpanish, copies }
+      : undefined;
   };
   if (!alerts.some(knownOf)) return undefined;
 
@@ -100,7 +116,7 @@ export function riderWordingRestorer(
     ].find((key) => known.has(key));
     const wording = key === undefined ? undefined : known.get(key);
     if (!wording) return alert;
-    const { shown, isRestated, hasSpanish } = wording;
+    const { shown, isRestated, hasSpanish, copies } = wording;
     const own = shown && {
       title: titleOf(shown),
       description: shown.description ?? (isRestated ? undefined : alert.description),
@@ -110,6 +126,15 @@ export function riderWordingRestorer(
       ...alert,
       ...own,
       ...(hasSpanish && { sharedText: { title, ...(description ? { description } : {}) } }),
+      ...(copies.length > 0 && {
+        otherWordings: [{}, ...copies].map((copy) => {
+          const text = copy.description ?? description;
+          return {
+            title: copy.title ? titleOf({ title: copy.title, description: text }) : title,
+            ...(text ? { description: text } : {}),
+          };
+        }),
+      }),
     };
   };
 }

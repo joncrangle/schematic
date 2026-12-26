@@ -5,6 +5,7 @@ import { alertIdentityNeeds, generateAgencyAlertIdentities } from "./generate-al
 import { formatJsonLikeFormatter } from "./lib/json-format";
 import { compileManifestIndexes, writesManifestIndexes } from "./lib/manifest-indexes";
 import { recordRouteIds } from "./lib/route-id-claims";
+import { recordRouteNames } from "./lib/route-name-catalog";
 import { minAlertTripBuckets } from "./lib/alert-identity-artifacts";
 import { readSeedFeedHash } from "./lib/gtfs-seeder-core";
 import {
@@ -410,6 +411,11 @@ async function seedAgencyTargets(
   }
   await compileStaticStationIndex(config, zipBuffers, { topology });
   await recordRouteIds(process.cwd(), config.id, zipBuffers, config, Date.now());
+  const seededRoutes = topology.routes.map(({ id, short_name }) => ({
+    id: String(id),
+    short_name: String(short_name),
+  }));
+  recordRouteNames(process.cwd(), config.id, seededRoutes, config.routeShortNames);
   const hiddenLoops = provider
     ? await findHiddenLoopOrigins(zipBuffers, provider).catch(() => undefined)
     : undefined;

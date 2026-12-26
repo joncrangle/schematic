@@ -20,8 +20,8 @@ Schematic serves many agencies from one deployment. Storage must:
 1. **Two databases**:
    - **`DB_TRANSIT` (`transit-status-db`)** holds all agency static topology
      (`routes`, `stops`, `route_shapes`, `route_stops`,
-     `route_direction_trips`, `route_trip_terminals`, `topology_meta`,
-     `seed_topology_meta`).
+     `route_direction_trips`, `route_trip_terminals`, `route_service_days`,
+     `topology_meta`, `seed_topology_meta`).
    - **`DB_NOTIFICATIONS` (`push-notifications-db`)** holds push subscriptions,
      the delivery ledger, delivery claims, scheduler cursors, and the evaluation
      lease.

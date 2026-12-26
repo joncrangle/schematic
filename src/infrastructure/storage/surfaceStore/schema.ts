@@ -40,6 +40,8 @@ export const SURFACE_SCHEMA_STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS route_trip_headsigns (agency_id TEXT NOT NULL, route_id TEXT NOT NULL, headsign TEXT NOT NULL, part INTEGER NOT NULL DEFAULT 0, trip_ids TEXT NOT NULL, PRIMARY KEY (agency_id, route_id, headsign, part), FOREIGN KEY (agency_id, route_id) REFERENCES routes(agency_id, id))`,
   // Additive and opt-in: trips grouped by service so a feed naming only block and start can join them.
   `CREATE TABLE IF NOT EXISTS route_trip_blocks (agency_id TEXT NOT NULL, route_id TEXT NOT NULL, service_id TEXT NOT NULL, part INTEGER NOT NULL DEFAULT 0, calendar TEXT NOT NULL, trips TEXT NOT NULL, PRIMARY KEY (agency_id, route_id, service_id, part), FOREIGN KEY (agency_id, route_id) REFERENCES routes(agency_id, id))`,
+  // Additive: the days every route of an agency runs, in one row so a new calendar costs one write.
+  `CREATE TABLE IF NOT EXISTS route_service_days (agency_id TEXT PRIMARY KEY NOT NULL, days TEXT NOT NULL) WITHOUT ROWID`,
   `CREATE TABLE IF NOT EXISTS stop_routes (agency_id TEXT NOT NULL, stop_id TEXT NOT NULL, route_id TEXT NOT NULL, PRIMARY KEY (agency_id, route_id, stop_id)) WITHOUT ROWID`,
   `CREATE TABLE IF NOT EXISTS topology_meta (agency_id TEXT PRIMARY KEY, last_sync INTEGER NOT NULL)`,
   // Live calls, not topology: one row per board set, replaced at most once a minute.

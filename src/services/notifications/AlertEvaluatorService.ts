@@ -44,9 +44,10 @@ import {
 } from "~/domain/networkAlerts";
 import {
   canonicalAlertRouteId,
-  riderLineName,
-  riderRouteName,
+  pushRouteName,
+  stationBadgeName,
   type RouteNaming,
+  type SeededShortName,
 } from "~/domain/riderNames";
 import {
   MERGED_ALERT_ID_LIMIT,
@@ -78,7 +79,10 @@ import {
   type SendPushResult,
   type VapidSendOptions,
 } from "~/infrastructure/notifications/VapidClient";
-import { InvocationBudgetExceeded } from "~/infrastructure/http/InvocationIo";
+import {
+  InvocationBudgetExceeded,
+  type InvocationBudget,
+} from "~/infrastructure/http/InvocationIo";
 import {
   isTitleIncidentKey,
   TITLE_ROW_PREFIX,
@@ -234,6 +238,8 @@ export interface EvaluationOptions {
   readonly routeIdNormalization?: RouteIdNormalization;
   /** Rider-facing route labels, resolved as the service sheet resolves them. */
   readonly routeNaming?: RouteNaming;
+  /** Words a route in push text only, where the manifest would leave its feed ID. */
+  readonly seededShortName?: SeededShortName;
   /** Names agencies in push text only; it never throws, and an unknown one goes unnamed. */
   readonly agencyNaming?: (agencyId: string) => PushAgency | undefined;
   /** The map's line names by ID; a drawn name is the whole push target. */
@@ -246,8 +252,10 @@ export interface EvaluationOptions {
   readonly endedClosures?: readonly NonNullable<AgencyAlert["incidentIdentity"]>[];
   /** The agency's date, which times the all-clear of a closed day its notices state. */
   readonly localDate?: string;
-  /** The days each route runs, given where the agency's timetable is published. */
+  /** The days each route runs, read only once a closure's all-clear is due. */
   readonly routeDays?: ScheduledStopLookup["routeDays"];
+  /** Pays for a transit database read, which counts toward the run's own D1 limit. */
+  readonly transitQueryBudget?: InvocationBudget;
   /** Each language reads a feed of its own, so one may lack a notice another still lists. */
   readonly hasLanguageFeeds?: boolean;
   /** Wall-clock time after which this run no longer owns evaluation and starts nothing. */
@@ -541,6 +549,12 @@ export function incidentKeyForAlert(agencyId: string, alert: AgencyAlert): strin
   return `v1-${cyrb53(canonical).toString(16)}${raisedSuffix(alert)}${tripSuffix(alert)}`;
 }
 
+/** The keys this notice's push has for riders of its other languages. */
+const otherIncidentKeys = (agencyId: string, alert: AgencyAlert): readonly string[] =>
+  (alert.otherWordings ?? []).map((wording) =>
+    incidentKeyForAlert(agencyId, { ...alert, description: undefined, ...wording }),
+  );
+
 function makeDeliveryClaim(input: {
   agencyId: string;
   alertId: string;
@@ -668,6 +682,7 @@ export function doesAlertMatchSubscription(
         favourite.routeId,
         [alert],
         routeIdNormalization,
+        naming?.alertInterpretation?.routeLineMap,
       );
       if (matched.length > 0) {
         return { matches: true, routeId: favourite.routeId };
@@ -1216,8 +1231,8 @@ function withListedAlertIds<
   // Listed copies matter most. A list left full holds on any ongoing notice.
   if (merged.length > MERGED_ALERT_ID_LIMIT) {
     merged = [
-      ...merged.filter((id) => isClosedDayMark(id) || listed.has(id)),
-      ...merged.filter((id) => !isClosedDayMark(id) && !listed.has(id)),
+      ...merged.filter((id) => isRowMark(id) || listed.has(id)),
+      ...merged.filter((id) => !isRowMark(id) && !listed.has(id)),
     ].slice(0, MERGED_ALERT_ID_LIMIT);
     const current = new Set(delivery.mergedAlertIds);
     if (merged.length === current.size && merged.every((id) => current.has(id))) return delivery;
@@ -1237,6 +1252,24 @@ const withClosedDayMark = (
   closedDay
     ? { ...row, mergedAlertIds: [`${CLOSED_DAY_MARK}${closedDay}`, ...(row.mergedAlertIds ?? [])] }
     : row;
+
+/** Kept among a row's merged IDs: the key its push went out under, before a language change. */
+const SENT_AS_MARK = "sent-as:";
+const sentAsMark = (row: Pick<AlertDeliveryRecord, "incidentKey">) =>
+  `${SENT_AS_MARK}${row.incidentKey}=`;
+/** A later push merges the row's marks, so one speaks only for the key it was made for. */
+const sentKeyOf = (row: AlertDeliveryRecord): string | undefined => {
+  const mark = sentAsMark(row);
+  return row.mergedAlertIds?.find((id) => id.startsWith(mark))?.slice(mark.length);
+};
+/** The same push, known by its notice's key in the rider's new language. */
+function inNewLanguage(row: AlertDeliveryRecord, incidentKey: string): AlertDeliveryRecord {
+  const moved = { ...row, incidentKey };
+  const kept = (row.mergedAlertIds ?? []).filter((id) => !id.startsWith(SENT_AS_MARK));
+  const sentKey = sentKeyOf(row) ?? row.incidentKey;
+  return { ...moved, mergedAlertIds: [`${sentAsMark(moved)}${sentKey}`, ...kept] };
+}
+const isRowMark = (id: string) => isClosedDayMark(id) || id.startsWith(SENT_AS_MARK);
 
 const hasFullIdList = ({ mergedAlertIds }: AlertDeliveryRecord) =>
   (mergedAlertIds?.length ?? 0) >= MERGED_ALERT_ID_LIMIT;
@@ -1260,7 +1293,7 @@ function trackMergedIds(
   const nextMarks: Record<string, number> = {};
   let isChanged = false;
   const kept = ids.filter((id) => {
-    if (isClosedDayMark(id)) return true;
+    if (isRowMark(id)) return true;
     const marked = marks[id];
     if (listed.has(id)) {
       isChanged ||= marked !== undefined;
@@ -1792,8 +1825,14 @@ export function createLiveAlertEvaluatorService(
                 ? storedRows.filter(isTargetDebt)
                 : storedRows;
             const severeByKey = new Map<string, AgencyAlert[]>();
+            /** This language's key for a push sent in another of the notice's languages. */
+            const translatedKeys = new Map<string, string>();
             for (const alert of severeAlerts) {
               const key = incidentKeyForAlert(snapshot.agencyId, alert);
+              for (const other of otherIncidentKeys(snapshot.agencyId, alert)) {
+                translatedKeys.set(other, key);
+                translatedKeys.set(titleIncidentKey(other), titleIncidentKey(key));
+              }
               for (const each of [key, titleIncidentKey(key)])
                 severeByKey.set(each, [...(severeByKey.get(each) ?? []), alert]);
             }
@@ -1869,8 +1908,11 @@ export function createLiveAlertEvaluatorService(
                 // one, so only the rider's own language widens a row by key.
                 const ownLocale =
                   normalizeLocale(stored.locale) === localeById.get(stored.subscriptionId);
+                const translatedKey = translatedKeys.get(stored.incidentKey);
+                if (!ownLocale && translatedKey && !severeByKey.has(stored.incidentKey))
+                  delivery = inNewLanguage(stored, translatedKey);
                 delivery = trackMergedIds(
-                  stored,
+                  delivery,
                   listedAlerts,
                   ownLocale ? severeByKey : new Map(),
                   now,
@@ -2041,14 +2083,6 @@ export function createLiveAlertEvaluatorService(
             let isTripPhase = false;
             let tripRun: TripRun | undefined;
             let isTripRunOver = false;
-            const declaredIncidentKeys = new Set(
-              severeAlerts
-                .filter((alert) => alert.incidentIdentity ?? alert.sharedText)
-                .flatMap((alert) => {
-                  const key = incidentKeyForAlert(snapshot.agencyId, alert);
-                  return [key, titleIncidentKey(key)];
-                }),
-            );
             const endsToday = (alert: AgencyAlert) =>
               isSevereNetworkDisruption(alert) &&
               periodsForAlert(alert).every(({ endsAt = Infinity }) => endsAt <= now + 86_400_000);
@@ -2057,12 +2091,8 @@ export function createLiveAlertEvaluatorService(
               const seen = new Set(
                 (deliveriesBySubscription.get(sub.id) ?? [])
                   .filter(
-                    (d) =>
-                      d.status === "active_sent" &&
-                      d.lapsedSince === undefined &&
-                      (normalizeLocale(d.locale) ===
-                        normalizeLocale(sub.locale, DEFAULT_UI_LOCALE) ||
-                        declaredIncidentKeys.has(d.incidentKey)),
+                    // Whatever language it was sent in, the rider has read this incident.
+                    (d) => d.status === "active_sent" && d.lapsedSince === undefined,
                   )
                   .map((d) => d.incidentKey),
               );
@@ -2558,8 +2588,8 @@ export function createLiveAlertEvaluatorService(
                       isSevereById(delivery) || !evaluationOptions.hasLanguageFeeds;
                     if (currentSevereIncidentKeys.has(delivery.incidentKey)) followLocale(delivery);
                     else (canAllClear ? moveToLocale : closeSilently)(delivery);
-                  } else if (declaredIncidentKeys.has(delivery.incidentKey)) {
-                    // The same incident in every language, so its push isn't repeated.
+                  } else if (currentSevereIncidentKeys.has(delivery.incidentKey)) {
+                    // The rider has this incident, so its push isn't repeated.
                     followLocale(delivery);
                   } else if (!isStillSevere(delivery)) {
                     // Kept for its target, but an ended incident must be able to return.
@@ -2587,7 +2617,6 @@ export function createLiveAlertEvaluatorService(
                           (row) =>
                             row.incidentKey === incidentKeyForAlert(snapshot.agencyId, alert) &&
                             row.lapsedSince === undefined &&
-                            normalizeLocale(row.locale) === subscriptionLocale &&
                             deliveryTargetKey(row) === deliveryTargetKey(owed),
                         ),
                     )
@@ -2915,17 +2944,17 @@ export function createLiveAlertEvaluatorService(
                   // Construct Active Push Payload, guarantee visible text:
                   // whitespace-only feed values must never produce a blank notification
                   const alertTitle = (alert?.title ?? "").trim();
-                  const { routeNaming, drawnLineNames } = evaluationOptions;
+                  const { routeNaming, drawnLineNames, seededShortName } = evaluationOptions;
                   const agency = agencyName();
                   const namedTarget = match.lineId
                     ? (drawnLineNames?.get(match.lineId) ??
                       formatLocaleMessage(notificationCopy.active.lineTarget, {
-                        id: riderLineName(match.lineId, routeNaming),
+                        id: stationBadgeName(match.lineId, routeNaming, seededShortName),
                       }))
                     : !alert && match.routeId
                       ? (drawnLineNames?.get(canonicalAlertRouteId(match.routeId, routeNaming)) ??
                         formatLocaleMessage(notificationCopy.recovery.routeTarget, {
-                          id: riderRouteName(match.routeId, routeNaming),
+                          id: pushRouteName(match.routeId, routeNaming, seededShortName),
                         }))
                       : undefined;
                   const alertBody =
@@ -3596,8 +3625,8 @@ export function createLiveAlertEvaluatorService(
                           dayAfter(closed),
                         typeof days === "string" ? days : runsOnFor(prevDelivery, sub, days),
                       );
-                      if (end === "wait" || end === "drop") {
-                        (end === "wait" ? keepLapsed : closeSilently)(prevDelivery);
+                      if (end === "wait") {
+                        keepLapsed(prevDelivery);
                         continue;
                       }
                       if (end === "over") closureOver = closed;
@@ -3625,19 +3654,19 @@ export function createLiveAlertEvaluatorService(
                       deliveredAt: now,
                       locale: subscriptionLocale,
                     };
-                    // Manifest naming only: transit reads here would fall outside the query budget.
-                    const { routeNaming, drawnLineNames } = evaluationOptions;
+                    // No transit reads here: they would fall outside the query budget.
+                    const { routeNaming, drawnLineNames, seededShortName } = evaluationOptions;
                     const targetLabel = prevDelivery.lineId
                       ? (drawnLineNames?.get(prevDelivery.lineId) ??
                         formatLocaleMessage(notificationCopy.recovery.lineTarget, {
-                          id: riderLineName(prevDelivery.lineId, routeNaming),
+                          id: stationBadgeName(prevDelivery.lineId, routeNaming, seededShortName),
                         }))
                       : prevDelivery.routeId
                         ? (drawnLineNames?.get(
                             canonicalAlertRouteId(prevDelivery.routeId, routeNaming),
                           ) ??
                           formatLocaleMessage(notificationCopy.recovery.routeTarget, {
-                            id: riderRouteName(prevDelivery.routeId, routeNaming),
+                            id: pushRouteName(prevDelivery.routeId, routeNaming, seededShortName),
                           }))
                         : notificationCopy.recovery.genericTarget;
 
@@ -3650,8 +3679,8 @@ export function createLiveAlertEvaluatorService(
                       !acceptedIncidentKeys.has(originKey) &&
                       !currentSevereIncidentKeys.has(originKey) &&
                       !activeDeliveries.some((row) => row.incidentKey === originKey)
-                        ? originKey
-                        : prevDelivery.incidentKey;
+                        ? (sentKeyOf({ ...prevDelivery, incidentKey: originKey }) ?? originKey)
+                        : (sentKeyOf(prevDelivery) ?? prevDelivery.incidentKey);
                     // The day is over, but an incomplete read can't say service is normal.
                     const isGuarded = (isClosure && isPartialRead) || isQualified(true);
                     const [titleCopy, bodyCopy] = closureOver

@@ -29,7 +29,7 @@ it("matching archive hash costs zero writes and skips projection and table reads
     hasTopology: async () => true,
     readLastSync: async () => null,
     recordSync: async () => {},
-    readMeta: async () => ({ feedHash, tableHashes: {} }),
+    readMeta: async () => ({ feedHash, tableHashes: { route_service_days: "stored" } }),
     readTable: vi.fn(async () => []),
     commit: vi.fn(async () => {}),
   };

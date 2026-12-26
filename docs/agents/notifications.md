@@ -881,22 +881,30 @@ closed days early. After the last of them the rider gets one all-clear.
 
 The end of a closed day doesn't prove that service resumed, as the next day may have
 none. So this all-clear, also sent for a recorded closure of some routes, depends on
-the published timetable of the rider's line or route. A row for the whole agency counts
+the days the rider's line or route runs. A row for the whole agency counts
 every line, route and station the rider follows here, and one that runs is enough:
 
 | Timetable                                       | All-clear                                               |
 | ----------------------------------------------- | ------------------------------------------------------- |
 | Runs today                                      | Service resumed, or delays may remain on a partial read |
 | Doesn't run today, may within 3 days of closing | Waits for a day it runs                                 |
-| Doesn't run within 3 days of closing            | None; the row closes silently                           |
-| None published, or it doesn't cover today       | At once: the closure is over, check the schedule        |
-| Published, but can't be read                    | Tries each run, then says that on the third day         |
+| Doesn't run within 3 days of closing            | At once: the closure is over, check the schedule        |
+| No days known, or none for today                | The same, at once                                       |
+| Days known, but can't be read                   | Tries each run, then says that on the third day         |
 
-`routeDays` reads the files under `public/generated/gtfs-schedules/`, which only some
-agencies have, and only while such an all-clear is due. It costs no D1 query, at most
-four asset reads per run, and none once an isolate holds them. A waiting row never
+`agencyRouteDays` reads these days only while such an all-clear is due. An agency with
+files under `public/generated/gtfs-schedules/` uses those: no D1 query, at most four
+asset reads per run, and none once an isolate holds them. Any other agency uses its one
+row in the transit database's `route_service_days`, which the seed and the nightly
+refresh fill from the feed's calendars. That costs one query of the run's 50 and one
+billed row read. Without the table or the row, no days are known. A waiting row never
 holds back a new push. A warning `AlertEvaluator: service days not read` marks a failed
 read.
+
+A closure the manifest records wins over either source, as calendars often list a holiday
+as a normal day. The stored days leave out what would be a guess: a trip that first leaves
+after midnight, which runs on the morning after its service day, and the every-day calendar
+we write for a vendor that publishes none.
 
 A notice corrected before its day pushes nothing. One withdrawn during its day sends
 nothing either: a removed page does not prove that service resumed, so the rider
@@ -939,6 +947,15 @@ A rewritten severe active alert with the same upstream ID is still outstanding
 even if its replacement push fails. Neither recovery delivery nor closed-window
 bookkeeping treats a changed headline as evidence of resumed service. Its row is
 recorded as held, so the earlier wording can notify again if it returns.
+
+A language change alone repeats no push. A row sent in another language still
+suppresses its incident when the key is the same, as it is for a notice with no copy
+in the new language, a declared identity or a Spanish copy. A notice translated into
+other languages lists its other wordings, so a row keyed by one takes the new
+language's key and keeps the key it was sent under in `merged_alert_ids` as
+`sent-as:`, which its all-clear uses as its tag. A later edit in the new language
+then pushes as usual. An agency that publishes each language as a separate feed
+without a shared identity cannot be matched this way, so its notices push again.
 
 After a language change, a row whose upstream ID the new feed still lists moves
 to the new language instead of being retired, and sends its all-clear there. So

@@ -1,5 +1,6 @@
 import * as Schema from "effect/Schema";
 import type { RealtimeFeedConfig } from "~/agencies/types";
+import type { RouteRunsOn } from "~/domain/surface/scheduledStopTimes";
 import { VersionedAssetReferenceSchema } from "../../staticAssets/versionedAssetReference";
 export const MAX_SCHEDULE_ASSET_BYTES = 384 * 1024;
 /** Most packs one lookup reads cold; each read spends one of a Free invocation's 50 subrequests. */
@@ -154,6 +155,17 @@ export function publishedServiceDates(
   dates.sort();
   return dates.length ? { from: dates[0], to: dates[dates.length - 1] } : undefined;
 }
+/** The days any of these calendars runs, unknown outside the dates they cover. */
+export function runsOnCalendars(calendars: readonly ServiceCalendar[]): RouteRunsOn {
+  const dates = publishedServiceDates(calendars);
+  return (date) => {
+    const id = date.replaceAll("-", "");
+    if (!dates || id < dates.from || id > dates.to) return undefined;
+    return calendars.some((calendar) => serviceRunsOn(calendar, id));
+  };
+}
+/** The dates of the every-day calendar we write for a vendor that publishes none. */
+export const INVENTED_CALENDAR_DATES = ["20000101", "20991231"] as const;
 export function gtfsSeconds(value: string): number | undefined {
   if (!/^\d{1,3}:[0-5]\d:[0-5]\d$/.test(value)) return undefined;
   const [h, m, s] = value.split(":").map(Number);

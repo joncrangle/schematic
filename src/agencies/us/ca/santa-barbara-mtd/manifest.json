@@ -44,6 +44,19 @@
     "license": "Published by Santa Barbara MTD for developers. No explicit data licence or reuse terms were found.",
     "licenseIsStatement": true
   },
+  "routeShortNames": {
+    "2110": "Santa Barbara Jr. High",
+    "2430": "La Colina Jr. High",
+    "2520": "San Marcos High School",
+    "2530": "San Marcos High School",
+    "2540": "San Marcos High School",
+    "2610": "Goleta Valley Jr. High",
+    "2630": "Goleta Valley Jr. High",
+    "2650": "Goleta Valley Jr. High",
+    "2710": "Dos Pueblos High School",
+    "2720": "Dos Pueblos High School",
+    "2730": "Dos Pueblos High School"
+  },
   "staticTopology": {
     "source": "seed",
     "feeds": [

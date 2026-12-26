@@ -705,7 +705,6 @@ describe("a closed day's all-clear and the timetable", () => {
 
   it.each([
     ["waits for a weekday line", { "1": weekdays }, {}, [0, 0, 0, 1, 0]],
-    ["is dropped when nothing returns for days", { "1": [2] }, {}, [0, 0, 0, 0, 0]],
     [
       "goes at once to a rider with another line that runs",
       { "1": weekdays, "2": [6] },
@@ -725,9 +724,16 @@ describe("a closed day's all-clear and the timetable", () => {
       follows,
     });
     expect(sent).toEqual(clears.map((clear, index) => [index === 0 ? 1 : 0, clear]));
-    expect(payloads.slice(1).map(({ body }) => body)).toEqual(
-      clears.includes(1 as never) ? [RESUMED] : [],
-    );
+    expect(payloads.slice(1).map(({ body }) => body)).toEqual([RESUMED]);
+  });
+
+  it("says only that the closure is over when the line won't run for days", async () => {
+    const { sent, payloads } = await replay(days.map(read), {
+      manifest: closedFriday,
+      timetable: { "1": [2] },
+    });
+    expect(sent.map(([, clears]) => clears)).toEqual([0, 1, 0, 0, 0]);
+    expect(payloads.at(-1)!.body).toBe(OVER);
   });
 
   it.each([

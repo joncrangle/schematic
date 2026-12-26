@@ -3875,6 +3875,8 @@ export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
   readonly severeCopies?: readonly SevereAlertCopy[];
   /** Published IDs of the per-stop copies this alert's own stable ID stands for; surfaces drop them. */
   readonly copyIds?: readonly string[];
+  /** Set when it stops whole modes, so it reaches routes the map folds into a listed line; surfaces drop it. */
+  readonly wholeModes?: true;
   /** The last day its notice covers, when it says that day has no service; surfaces drop it. */
   readonly closedDay?: string;
   /**
@@ -3882,6 +3884,11 @@ export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
    * language's copy is known and matched by; surfaces drop it.
    */
   readonly sharedText?: { readonly title: string; readonly description?: string };
+  /**
+   * Set when its notice is translated without a Spanish copy: what it says to riders of its
+   * other languages, so a push sent in one is known in the next; surfaces drop it.
+   */
+  readonly otherWordings?: readonly { readonly title: string; readonly description?: string }[];
 };
 
 /**

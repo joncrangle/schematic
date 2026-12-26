@@ -396,9 +396,9 @@ const servedStations = (schematic: string) =>
       ).length
     : 0;
 
-/** Feed metadata and the hash stamps say nothing about the network. */
+/** Feed metadata, service days and the hash stamps say nothing about the network. */
 const changesNetwork = (statement: SeedStatement) =>
-  !/^(?:INSERT INTO|DELETE FROM) (?:feed_metadata|seed_topology_meta|topology_meta) /.test(
+  !/^(?:INSERT INTO|DELETE FROM) (?:feed_metadata|route_service_days|seed_topology_meta|topology_meta) /.test(
     statement.sql,
   );
 
@@ -415,6 +415,7 @@ const touchesStationTables = (statements: readonly SeedStatement[]) =>
 
 export type StationDataStore = SeedSyncStore & {
   readonly readFeedHashes?: () => Promise<ReadonlyMap<string, string>>;
+  readonly readServiceDayAgencies?: () => Promise<ReadonlySet<string>>;
   readonly readTableForAgencies?: (
     table: string,
     agencyIds: readonly string[],
@@ -605,6 +606,7 @@ export function createStationDataRefresher(options: {
   let firstRuns = 0;
   // Read once per run: D1 is written only after every agency is prepared.
   let appliedHashes: ReadonlyMap<string, string> | null | undefined;
+  let serviceDayAgencies: Promise<ReadonlySet<string> | null> | undefined;
   let budget: Promise<number> | undefined;
   const peerTables = new Map<string, readonly SeedTableRows[] | null>();
 
@@ -635,6 +637,19 @@ export function createStationDataRefresher(options: {
     if (!options.seedMissing)
       throw new Error("no stored topology; seed this agency manually first");
     return null;
+  };
+
+  /** Whether D1 took this agency's feed before it stored service days. */
+  const lacksServiceDays = async (store: StationDataStore, agencyId: string) => {
+    if (!store.readServiceDayAgencies) return false;
+    serviceDayAgencies ??= store.readServiceDayAgencies().catch((error: unknown) => {
+      log.warn(
+        `[station-data] Stored service days could not be read (${errorReason(error)}); a later run adds the missing ones`,
+      );
+      return null;
+    });
+    const stored = await serviceDayAgencies;
+    return stored !== null && !stored.has(agencyId);
   };
 
   /**
@@ -837,7 +852,11 @@ export function createStationDataRefresher(options: {
         if (issues.length)
           throw new Error(issues.map(({ check, detail }) => `${check}: ${detail}`).join("; "));
       };
-      if (applied === sourceHash && committed?.feedHash === sourceHash) {
+      const isSettled = applied === sourceHash && committed?.feedHash === sourceHash;
+      // Only D1 changes, and a few agencies a run keep it short.
+      const addsServiceDays =
+        isSettled && firstRuns < maxFirstRuns && (await lacksServiceDays(store, config.id));
+      if (isSettled && !addsServiceDays) {
         // The publisher went back to the applied feed.
         if (pending || waiting) record(config.id, settled);
         // A vendor roster can change while the static feed does not.
@@ -881,6 +900,7 @@ export function createStationDataRefresher(options: {
       // With nothing stored there is no feed in use to wait beside.
       if (
         applied !== null &&
+        !addsServiceDays &&
         window &&
         window.from > currentServiceDay(now, provider.manifest.timezone)
       ) {
@@ -923,6 +943,7 @@ export function createStationDataRefresher(options: {
       // Boards list other departures every hour, and publishers re-zip the same
       // timetable daily; only a changed network is worth a deploy.
       if (
+        !addsServiceDays &&
         (buildsArchive(provider) || republished) &&
         committed?.feedHash === applied &&
         manifest === undefined &&
@@ -963,7 +984,7 @@ export function createStationDataRefresher(options: {
         };
       }
       admittedWrites += estimatedWrites;
-      if (!committed?.feedHash) firstRuns++;
+      if (!committed?.feedHash || addsServiceDays) firstRuns++;
 
       const configs = getAllAgencySeedConfigs();
       const regions = readInterchangeRegions(configs, options.root);

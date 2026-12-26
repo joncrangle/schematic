@@ -353,8 +353,9 @@ export function matchAlertsForSubscribedRoute(
   routeId: string,
   alerts: readonly AgencyAlert[],
   routeIdNormalization?: RouteIdNormalization,
+  routeLineMap?: Readonly<Record<string, string>>,
 ): readonly AgencyAlert[] {
-  return matchRouteAlerts(routeId, alerts, true, routeIdNormalization);
+  return matchRouteAlerts(routeId, alerts, true, routeIdNormalization, routeLineMap);
 }
 
 /**
@@ -417,6 +418,11 @@ function matchRouteAlerts(
     // the text heuristic below.
     if (alert.affectedRouteIds && alert.affectedRouteIds.length > 0) {
       if (alert.affectedRouteIds.includes(routeNum)) {
+        matching.push(alert);
+        continue;
+      }
+      // A stopped mode lists the map's lines, which stand for the routes folded into them.
+      if (alert.wholeModes && alert.affectedRouteIds.some((id) => canonical(id) === wanted)) {
         matching.push(alert);
         continue;
       }

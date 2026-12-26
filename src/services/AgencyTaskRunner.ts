@@ -16,13 +16,18 @@ import {
 import { createLiveNotificationsRepositoryLayer } from "~/infrastructure/storage/SubscriptionRepository";
 import { createVapidClientLayer } from "~/infrastructure/notifications/VapidClient";
 import { agencyDate } from "~/domain/alerts/manifestClosures";
-import { getScheduledStopTimes } from "./ScheduleServer";
+import { agencyRouteDays } from "./agencyRouteDays";
 import { logger } from "~/infrastructure/logging/logger";
+import routeNames from "~/generated/route-names.json";
 import {
   closedDayClock,
   endedClosureIdentities,
   recordedClosureSnapshot,
 } from "./notifications/recordedClosures";
+
+const pushNames: Readonly<Record<string, Readonly<Record<string, string>>>> = routeNames.agencies;
+
+const seededPushName = (agencyId: string) => (routeId: string) => pushNames[agencyId]?.[routeId];
 
 /** The services needed by an agency's background alert task. */
 export interface AgencyTaskStack {
@@ -284,15 +289,12 @@ export class AgencyTaskRunner {
           closedDayToday: closedDayClock(provider.manifest, now, provider.alerts),
           endedClosures: endedClosureIdentities(provider.manifest, now),
           localDate: agencyDate(now, provider.manifest.timezone),
-          routeDays: getScheduledStopTimes(
-            provider.manifest.id,
-            provider.manifest.timezone ?? "UTC",
-            () => now,
-          )?.routeDays,
+          routeDays: agencyRouteDays(provider.manifest, now, options?.transitQueryBudget),
           routeIdNormalization:
             options?.routeIdNormalization ??
             provider.manifest.alertInterpretation?.routeIdNormalization,
           routeNaming: provider.manifest,
+          seededShortName: seededPushName(provider.manifest.id),
           agencyNaming: (id) =>
             id === provider.manifest.id ? provider.manifest : this.manifestOf(id),
           hasLanguageFeeds: provider.alerts?.some(({ languageGroup }) => languageGroup) === true,
