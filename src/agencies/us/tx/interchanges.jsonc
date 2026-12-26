@@ -89,6 +89,23 @@
     ]
   },
   {
+    "id": "el-metro-flixbus-us-elmetrotransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "el-metro",
+        "stationName": "El Metro Transit Center",
+        "stationId": "transit-center"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Laredo Bus Station",
+        "feedStopIds": [
+          "9e698b15-cdee-400b-bb9b-a590ea89fc5d"
+        ]
+      }
+    ]
+  },
+  {
     "id": "el-paso-eta-scrtd-franklinsts2ndst",
     "endpoints": [
       {

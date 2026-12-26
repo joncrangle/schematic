@@ -1,0 +1,1439 @@
+{
+  "viewBoxWidth": 1640,
+  "viewBoxHeight": 1540,
+  "lines": [
+    {
+      "id": "1-1-0-3",
+      "name": "1",
+      "color": "#EC008C",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "2A-1-0-3",
+      "name": "2A",
+      "color": "#D3232A",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 650,
+          "y": 850
+        },
+        {
+          "x": 650,
+          "y": 610
+        },
+        {
+          "x": 700,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "2B-1-0-3",
+      "name": "2B",
+      "color": "#389F97",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 820,
+          "y": 680
+        },
+        {
+          "x": 900,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "3-1-0-3",
+      "name": "3",
+      "color": "#799A28",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 750,
+          "y": 750
+        },
+        {
+          "x": 750,
+          "y": 390
+        },
+        {
+          "x": 900,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "4-1-0-3",
+      "name": "4",
+      "color": "#9E7D00",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 560,
+          "y": 860
+        },
+        {
+          "x": 560,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "5-1-0-3",
+      "name": "5",
+      "color": "#857EBE",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 780,
+          "y": 900
+        },
+        {
+          "x": 900,
+          "y": 780
+        },
+        {
+          "x": 900,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "6-1-0-3",
+      "name": "6",
+      "color": "#01652E",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 1060,
+          "y": 900
+        },
+        {
+          "x": 1200,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "7A-1-0-3",
+      "name": "7A",
+      "color": "#779625",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 420,
+          "y": 900
+        },
+        {
+          "x": 360,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "7B-1-0-3",
+      "name": "7B",
+      "color": "#D6393C",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 540,
+          "y": 900
+        },
+        {
+          "x": 360,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "8A-1-0-3",
+      "name": "8A",
+      "color": "#C3262D",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 800,
+          "y": 900
+        },
+        {
+          "x": 980,
+          "y": 720
+        },
+        {
+          "x": 1000,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "8B-1-0-3",
+      "name": "8B",
+      "color": "#798A94",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 1200,
+          "y": 900
+        },
+        {
+          "x": 1220,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "9-1-0-3",
+      "name": "9",
+      "color": "#0163A5",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 940,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "10-1-0-3",
+      "name": "10",
+      "color": "#B6850F",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 640,
+          "y": 940
+        },
+        {
+          "x": 880,
+          "y": 940
+        },
+        {
+          "x": 1040,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "11-1-0-3",
+      "name": "11",
+      "color": "#DD6338",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 920,
+          "y": 580
+        },
+        {
+          "x": 1180,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "12A-1-0-3",
+      "name": "12A",
+      "color": "#01386C",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 800
+        },
+        {
+          "x": 700,
+          "y": 480
+        },
+        {
+          "x": 820,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "12B-1-0-3",
+      "name": "12B",
+      "color": "#DA7908",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 680,
+          "y": 820
+        },
+        {
+          "x": 680,
+          "y": 440
+        },
+        {
+          "x": 840,
+          "y": 280
+        },
+        {
+          "x": 1120,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "13-1-0 (1)",
+      "name": "13-Heritage",
+      "color": "#C77D00",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 780,
+          "y": 720
+        },
+        {
+          "x": 1360,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "14-1-0-3",
+      "name": "14",
+      "color": "#452D8D",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 600,
+          "y": 940
+        },
+        {
+          "x": 900,
+          "y": 1240
+        },
+        {
+          "x": 900,
+          "y": 1420
+        }
+      ]
+    },
+    {
+      "id": "16-1-0-3",
+      "name": "16",
+      "color": "#8E2C30",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 1040,
+          "y": 460
+        },
+        {
+          "x": 1260,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "17-1-0-3",
+      "name": "17",
+      "color": "#D958A0",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 520,
+          "y": 820
+        },
+        {
+          "x": 520,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "19-1-0-3",
+      "name": "19",
+      "color": "#579DBF",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 680,
+          "y": 980
+        },
+        {
+          "x": 1360,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "20-1-1",
+      "name": "20",
+      "color": "#567483",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 600,
+          "y": 1000
+        },
+        {
+          "x": 920,
+          "y": 1320
+        },
+        {
+          "x": 1140,
+          "y": 1320
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "name": "C-1",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 380,
+          "y": 280
+        },
+        {
+          "x": 380,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "C2-1-0-3",
+      "name": "C-2",
+      "color": "#613FA6",
+      "points": [
+        {
+          "x": 1040,
+          "y": 1100
+        },
+        {
+          "x": 1040,
+          "y": 1440
+        }
+      ]
+    },
+    {
+      "id": "C3-1-0-3",
+      "name": "C-3",
+      "color": "#B6228E",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 360,
+          "y": 660
+        },
+        {
+          "x": 360,
+          "y": 520
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "El Metro Transit Center",
+      "x": 600,
+      "y": 900,
+      "lines": [
+        "1-1-0-3",
+        "2A-1-0-3",
+        "2B-1-0-3",
+        "3-1-0-3",
+        "4-1-0-3",
+        "5-1-0-3",
+        "6-1-0-3",
+        "7A-1-0-3",
+        "7B-1-0-3",
+        "8A-1-0-3",
+        "8B-1-0-3",
+        "9-1-0-3",
+        "10-1-0-3",
+        "11-1-0-3",
+        "12A-1-0-3",
+        "12B-1-0-3",
+        "13-1-0 (1)",
+        "14-1-0-3",
+        "16-1-0-3",
+        "17-1-0-3",
+        "19-1-0-3",
+        "20-1-1",
+        "C3-1-0-3"
+      ],
+      "label": {
+        "x": 578,
+        "y": 888,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "target-del-mar",
+      "name": "Target Del Mar",
+      "x": 600,
+      "y": 500,
+      "lines": ["1-1-0-3", "4-1-0-3", "C1"],
+      "label": {
+        "x": 628,
+        "y": 484,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "trade-center",
+      "name": "Trade Center & Maquila",
+      "x": 380,
+      "y": 140,
+      "lines": ["C1"],
+      "label": {
+        "x": 352,
+        "y": 145,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rancho-viejo",
+      "name": "Rancho Viejo & Mines",
+      "x": 520,
+      "y": 320,
+      "lines": ["17-1-0-3"],
+      "label": {
+        "x": 548,
+        "y": 325,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "driscoll",
+      "name": "Driscoll (Mann Rd)",
+      "x": 700,
+      "y": 560,
+      "lines": ["2A-1-0-3"],
+      "label": {
+        "x": 728,
+        "y": 565,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-library",
+      "name": "Main Library",
+      "x": 900,
+      "y": 680,
+      "lines": ["2B-1-0-3", "5-1-0-3"],
+      "label": {
+        "x": 900,
+        "y": 650,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "doctors-hospital",
+      "name": "Doctors Hospital",
+      "x": 900,
+      "y": 240,
+      "lines": ["3-1-0-3"],
+      "label": {
+        "x": 900,
+        "y": 210,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "puerto-viejo",
+      "name": "International & Puerto Viejo",
+      "x": 820,
+      "y": 360,
+      "lines": ["12A-1-0-3"],
+      "label": {
+        "x": 848,
+        "y": 365,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shiloh",
+      "name": "Shiloh Crossing",
+      "x": 1120,
+      "y": 280,
+      "lines": ["12B-1-0-3"],
+      "label": {
+        "x": 1148,
+        "y": 285,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tamiu",
+      "name": "TAMIU",
+      "x": 1260,
+      "y": 460,
+      "lines": ["16-1-0-3"],
+      "label": {
+        "x": 1288,
+        "y": 465,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sinatra",
+      "name": "Sinatra & Manuel Ponce",
+      "x": 1180,
+      "y": 580,
+      "lines": ["11-1-0-3"],
+      "label": {
+        "x": 1208,
+        "y": 585,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "medical-center",
+      "name": "Laredo Medical Center",
+      "x": 1000,
+      "y": 720,
+      "lines": ["8A-1-0-3"],
+      "label": {
+        "x": 1000,
+        "y": 690,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "casa-blanca",
+      "name": "Casa Blanca & Saunders",
+      "x": 1200,
+      "y": 760,
+      "lines": ["6-1-0-3"],
+      "label": {
+        "x": 1228,
+        "y": 765,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "flag-independence",
+      "name": "Flag & Independence",
+      "x": 1360,
+      "y": 720,
+      "lines": ["13-1-0 (1)"],
+      "label": {
+        "x": 1388,
+        "y": 725,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cheyenne",
+      "name": "Dorel & Dicky",
+      "x": 1220,
+      "y": 880,
+      "lines": ["8B-1-0-3"],
+      "label": {
+        "x": 1248,
+        "y": 885,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "royal-oak",
+      "name": "Royal Oak & Hwy 359",
+      "x": 1360,
+      "y": 980,
+      "lines": ["19-1-0-3"],
+      "label": {
+        "x": 1388,
+        "y": 985,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nogal",
+      "name": "Nogal & Bogamvillia",
+      "x": 940,
+      "y": 1240,
+      "lines": ["9-1-0-3"],
+      "label": {
+        "x": 968,
+        "y": 1245,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jarvis-san-luis",
+      "name": "Jarvis & San Luis",
+      "x": 1040,
+      "y": 1100,
+      "lines": ["10-1-0-3", "C2-1-0-3"],
+      "label": {
+        "x": 1068,
+        "y": 1105,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sierra-vista",
+      "name": "Sierra Vista",
+      "x": 1140,
+      "y": 1320,
+      "lines": ["20-1-1"],
+      "label": {
+        "x": 1168,
+        "y": 1325,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lcc-south",
+      "name": "LCC South",
+      "x": 900,
+      "y": 1420,
+      "lines": ["14-1-0-3"],
+      "label": {
+        "x": 872,
+        "y": 1425,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cielito-lindo",
+      "name": "Cielito Lindo",
+      "x": 1040,
+      "y": 1440,
+      "lines": ["C2-1-0-3"],
+      "label": {
+        "x": 1068,
+        "y": 1445,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wilhelm",
+      "name": "Wilhelm & Zaragoza",
+      "x": 360,
+      "y": 960,
+      "lines": ["7A-1-0-3"],
+      "label": {
+        "x": 332,
+        "y": 965,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gonzalez",
+      "name": "Gonzalez & Pinder",
+      "x": 360,
+      "y": 720,
+      "lines": ["7B-1-0-3"],
+      "label": {
+        "x": 332,
+        "y": 725,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lafayette",
+      "name": "Lafayette & Pinder",
+      "x": 360,
+      "y": 660,
+      "lines": ["C3-1-0-3"],
+      "label": {
+        "x": 332,
+        "y": 665,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "riverside",
+      "name": "Riverside & Calton",
+      "x": 360,
+      "y": 520,
+      "lines": ["C3-1-0-3"],
+      "label": {
+        "x": 332,
+        "y": 525,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "1-1-0-3",
+      "num": "1",
+      "x": 600,
+      "y": 700,
+      "color": "#EC008C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2A-1-0-3",
+      "num": "2A",
+      "x": 650,
+      "y": 640,
+      "color": "#D3232A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2B-1-0-3",
+      "num": "2B",
+      "x": 850,
+      "y": 680,
+      "color": "#389F97",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3-1-0-3",
+      "num": "3",
+      "x": 750,
+      "y": 600,
+      "color": "#799A28",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4-1-0-3",
+      "num": "4",
+      "x": 560,
+      "y": 620,
+      "color": "#9E7D00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5-1-0-3",
+      "num": "5",
+      "x": 900,
+      "y": 740,
+      "color": "#857EBE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6-1-0-3",
+      "num": "6",
+      "x": 1140,
+      "y": 820,
+      "color": "#01652E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7A-1-0-3",
+      "num": "7A",
+      "x": 390,
+      "y": 930,
+      "color": "#779625",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7B-1-0-3",
+      "num": "7B",
+      "x": 420,
+      "y": 780,
+      "color": "#D6393C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8A-1-0-3",
+      "num": "8A",
+      "x": 950,
+      "y": 750,
+      "color": "#C3262D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8B-1-0-3",
+      "num": "8B",
+      "x": 1110,
+      "y": 900,
+      "color": "#798A94",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9-1-0-3",
+      "num": "9",
+      "x": 860,
+      "y": 1160,
+      "color": "#0163A5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10-1-0-3",
+      "num": "10",
+      "x": 960,
+      "y": 1020,
+      "color": "#B6850F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11-1-0-3",
+      "num": "11",
+      "x": 1060,
+      "y": 580,
+      "color": "#DD6338",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12A-1-0-3",
+      "num": "12A",
+      "x": 760,
+      "y": 420,
+      "color": "#01386C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12B-1-0-3",
+      "num": "12B",
+      "x": 960,
+      "y": 280,
+      "color": "#DA7908",
+      "textColor": "#000000"
+    },
+    {
+      "line": "13-1-0 (1)",
+      "num": "13-Heritage",
+      "x": 1220,
+      "y": 720,
+      "color": "#C77D00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14-1-0-3",
+      "num": "14",
+      "x": 900,
+      "y": 1340,
+      "color": "#452D8D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "16-1-0-3",
+      "num": "16",
+      "x": 1140,
+      "y": 460,
+      "color": "#8E2C30",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "17-1-0-3",
+      "num": "17",
+      "x": 520,
+      "y": 420,
+      "color": "#D958A0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "19-1-0-3",
+      "num": "19",
+      "x": 1140,
+      "y": 980,
+      "color": "#579DBF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "20-1-1",
+      "num": "20",
+      "x": 1020,
+      "y": 1320,
+      "color": "#567483",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "C1",
+      "num": "C-1",
+      "x": 380,
+      "y": 210,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "C2-1-0-3",
+      "num": "C-2",
+      "x": 1040,
+      "y": 1270,
+      "color": "#613FA6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "C3-1-0-3",
+      "num": "C-3",
+      "x": 360,
+      "y": 590,
+      "color": "#B6228E",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "1-1-0-3": ["transit-center", "target-del-mar"],
+    "2A-1-0-3": ["transit-center", "driscoll"],
+    "2B-1-0-3": ["transit-center", "main-library"],
+    "3-1-0-3": ["transit-center", "doctors-hospital"],
+    "4-1-0-3": ["transit-center", "target-del-mar"],
+    "5-1-0-3": ["transit-center", "main-library"],
+    "6-1-0-3": ["transit-center", "casa-blanca"],
+    "7A-1-0-3": ["transit-center", "wilhelm"],
+    "7B-1-0-3": ["transit-center", "gonzalez"],
+    "8A-1-0-3": ["transit-center", "medical-center"],
+    "8B-1-0-3": ["transit-center", "cheyenne"],
+    "9-1-0-3": ["transit-center", "nogal"],
+    "10-1-0-3": ["transit-center", "jarvis-san-luis"],
+    "11-1-0-3": ["transit-center", "sinatra"],
+    "12A-1-0-3": ["transit-center", "puerto-viejo"],
+    "12B-1-0-3": ["transit-center", "shiloh"],
+    "13-1-0 (1)": ["transit-center", "flag-independence"],
+    "14-1-0-3": ["transit-center", "lcc-south"],
+    "16-1-0-3": ["transit-center", "tamiu"],
+    "17-1-0-3": ["transit-center", "rancho-viejo"],
+    "19-1-0-3": ["transit-center", "royal-oak"],
+    "20-1-1": ["transit-center", "sierra-vista"],
+    "C1": ["target-del-mar", "trade-center"],
+    "C2-1-0-3": ["jarvis-san-luis", "cielito-lindo"],
+    "C3-1-0-3": ["transit-center", "lafayette", "riverside"]
+  },
+  "stationAliases": {
+    "id:101": "transit-center",
+    "id:136": "target-del-mar",
+    "id:1211": "trade-center",
+    "id:1048": "rancho-viejo",
+    "id:239": "driscoll",
+    "id:203": "main-library",
+    "id:297": "doctors-hospital",
+    "id:806": "puerto-viejo",
+    "id:12363": "shiloh",
+    "id:990": "tamiu",
+    "id:766": "sinatra",
+    "id:262": "medical-center",
+    "id:479": "casa-blanca",
+    "id:865": "flag-independence",
+    "id:603": "cheyenne",
+    "id:1087": "royal-oak",
+    "id:664": "nogal",
+    "id:723": "jarvis-san-luis",
+    "id:1110": "sierra-vista",
+    "id:897": "lcc-south",
+    "id:886": "cielito-lindo",
+    "id:507": "wilhelm",
+    "id:523": "gonzalez",
+    "id:1217": "lafayette",
+    "id:942": "riverside"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1640,
+      "minY": 0,
+      "maxY": 1540
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -99.53181,
+    "refLonEast": -99.4252,
+    "refXWest": 380,
+    "refXEast": 1360,
+    "refLatNorth": 27.62999,
+    "refLatSouth": 27.43135,
+    "refYNorth": 140,
+    "refYSouth": 1440
+  },
+  "stationIndex": [
+    {
+      "id": "479",
+      "schematicId": "casa-blanca",
+      "name": "Casa Blanca & Saunders",
+      "lat": 27.5313246,
+      "lon": -99.4571495,
+      "lines": ["6-1-0-3"],
+      "platformIds": ["479"],
+      "departureRouteIds": ["6-1-0-3"]
+    },
+    {
+      "id": "886",
+      "schematicId": "cielito-lindo",
+      "name": "Cielito Lindo",
+      "lat": 27.431348,
+      "lon": -99.469751,
+      "lines": ["C2-1-0-3"],
+      "platformIds": ["886"],
+      "departureRouteIds": ["14-1-0-3", "C2-1-0-3"]
+    },
+    {
+      "id": "297",
+      "schematicId": "doctors-hospital",
+      "name": "Doctors Hospital",
+      "lat": 27.607531,
+      "lon": -99.477253,
+      "lines": ["3-1-0-3"],
+      "platformIds": ["297"],
+      "departureRouteIds": ["3-1-0-3"]
+    },
+    {
+      "id": "603",
+      "schematicId": "cheyenne",
+      "name": "Dorel & Dicky",
+      "lat": 27.50468,
+      "lon": -99.450451,
+      "lines": ["8B-1-0-3"],
+      "platformIds": ["603"],
+      "departureRouteIds": ["8B-1-0-3"]
+    },
+    {
+      "id": "239",
+      "schematicId": "driscoll",
+      "name": "Driscoll (Mann Rd)",
+      "lat": 27.558247,
+      "lon": -99.49963,
+      "lines": ["2A-1-0-3"],
+      "platformIds": ["239"],
+      "departureRouteIds": ["2A-1-0-3"]
+    },
+    {
+      "id": "101",
+      "schematicId": "transit-center",
+      "name": "El Metro Transit Center",
+      "lat": 27.5054663,
+      "lon": -99.5093493,
+      "lines": [
+        "1-1-0-3",
+        "10-1-0-3",
+        "11-1-0-3",
+        "12A-1-0-3",
+        "12B-1-0-3",
+        "13-1-0 (1)",
+        "14-1-0-3",
+        "16-1-0-3",
+        "17-1-0-3",
+        "19-1-0-3",
+        "20-1-1",
+        "2A-1-0-3",
+        "2B-1-0-3",
+        "3-1-0-3",
+        "4-1-0-3",
+        "5-1-0-3",
+        "6-1-0-3",
+        "7A-1-0-3",
+        "7B-1-0-3",
+        "8A-1-0-3",
+        "8B-1-0-3",
+        "9-1-0-3",
+        "C3-1-0-3"
+      ],
+      "platformIds": ["101"],
+      "departureRouteIds": [
+        "1-1-0-3",
+        "10-1-0-3",
+        "11-1-0-3",
+        "12A-1-0-3",
+        "12B-1-0-3",
+        "13-1-0 (1)",
+        "14-1-0-3",
+        "16-1-0-3",
+        "17-1-0-3",
+        "19-1-0-3",
+        "20-1-1",
+        "2A-1-0-3",
+        "2B-1-0-3",
+        "3-1-0-3",
+        "4-1-0-3",
+        "5-1-0-3",
+        "6-1-0-3",
+        "7A-1-0-3",
+        "7B-1-0-3",
+        "8A-1-0-3",
+        "8B-1-0-3",
+        "9-1-0-3",
+        "C3-1-0-3"
+      ]
+    },
+    {
+      "id": "865",
+      "schematicId": "flag-independence",
+      "name": "Flag & Independence",
+      "lat": 27.531288,
+      "lon": -99.425202,
+      "lines": ["13-1-0 (1)"],
+      "platformIds": ["865"],
+      "departureRouteIds": ["11-1-0-3", "13-1-0 (1)"]
+    },
+    {
+      "id": "523",
+      "schematicId": "gonzalez",
+      "name": "Gonzalez & Pinder",
+      "lat": 27.519077,
+      "lon": -99.519278,
+      "lines": ["7B-1-0-3"],
+      "platformIds": ["523"],
+      "departureRouteIds": ["7B-1-0-3"]
+    },
+    {
+      "id": "806",
+      "schematicId": "puerto-viejo",
+      "name": "International & Puerto Viejo",
+      "lat": 27.584731,
+      "lon": -99.481108,
+      "lines": ["12A-1-0-3"],
+      "platformIds": ["806"],
+      "departureRouteIds": ["12A-1-0-3"]
+    },
+    {
+      "id": "723",
+      "schematicId": "jarvis-san-luis",
+      "name": "Jarvis & San Luis",
+      "lat": 27.478966,
+      "lon": -99.472656,
+      "lines": ["10-1-0-3", "C2-1-0-3"],
+      "platformIds": ["723"],
+      "departureRouteIds": ["10-1-0-3", "C2-1-0-3"]
+    },
+    {
+      "id": "1217",
+      "schematicId": "lafayette",
+      "name": "Lafayette & Pinder",
+      "lat": 27.531133,
+      "lon": -99.518364,
+      "lines": ["C3-1-0-3"],
+      "platformIds": ["1217"],
+      "departureRouteIds": ["C3-1-0-3"]
+    },
+    {
+      "id": "262",
+      "schematicId": "medical-center",
+      "name": "Laredo Medical Center",
+      "lat": 27.5337,
+      "lon": -99.479443,
+      "lines": ["8A-1-0-3"],
+      "platformIds": ["262"],
+      "departureRouteIds": ["8A-1-0-3"]
+    },
+    {
+      "id": "897",
+      "schematicId": "lcc-south",
+      "name": "LCC South",
+      "lat": 27.435214,
+      "lon": -99.482661,
+      "lines": ["14-1-0-3"],
+      "platformIds": ["897"],
+      "departureRouteIds": ["14-1-0-3"]
+    },
+    {
+      "id": "203",
+      "schematicId": "main-library",
+      "name": "Main Library",
+      "lat": 27.541138,
+      "lon": -99.482078,
+      "lines": ["2B-1-0-3", "5-1-0-3"],
+      "platformIds": ["203"],
+      "departureRouteIds": ["2B-1-0-3", "5-1-0-3"]
+    },
+    {
+      "id": "664",
+      "schematicId": "nogal",
+      "name": "Nogal & Bogamvillia",
+      "lat": 27.458736,
+      "lon": -99.482557,
+      "lines": ["9-1-0-3"],
+      "platformIds": ["664"],
+      "departureRouteIds": ["9-1-0-3"]
+    },
+    {
+      "id": "1048",
+      "schematicId": "rancho-viejo",
+      "name": "Rancho Viejo & Mines",
+      "lat": 27.591449,
+      "lon": -99.513515,
+      "lines": ["17-1-0-3"],
+      "platformIds": ["1048"],
+      "departureRouteIds": ["17-1-0-3"]
+    },
+    {
+      "id": "942",
+      "schematicId": "riverside",
+      "name": "Riverside & Calton",
+      "lat": 27.54472,
+      "lon": -99.516178,
+      "lines": ["C3-1-0-3"],
+      "platformIds": ["942"],
+      "departureRouteIds": ["C3-1-0-3"]
+    },
+    {
+      "id": "1087",
+      "schematicId": "royal-oak",
+      "name": "Royal Oak & Hwy 359",
+      "lat": 27.494929,
+      "lon": -99.433317,
+      "lines": ["19-1-0-3"],
+      "platformIds": ["1087"],
+      "departureRouteIds": ["19-1-0-3"]
+    },
+    {
+      "id": "12363",
+      "schematicId": "shiloh",
+      "name": "Shiloh Crossing",
+      "lat": 27.6020549,
+      "lon": -99.4530365,
+      "lines": ["12B-1-0-3"],
+      "platformIds": ["12363"],
+      "departureRouteIds": ["12B-1-0-3"]
+    },
+    {
+      "id": "1110",
+      "schematicId": "sierra-vista",
+      "name": "Sierra Vista",
+      "lat": 27.444942,
+      "lon": -99.460533,
+      "lines": ["20-1-1"],
+      "platformIds": ["1110"],
+      "departureRouteIds": ["14-1-0-3", "20-1-1"]
+    },
+    {
+      "id": "766",
+      "schematicId": "sinatra",
+      "name": "Sinatra & Manuel Ponce",
+      "lat": 27.560966,
+      "lon": -99.453505,
+      "lines": ["11-1-0-3"],
+      "platformIds": ["766"],
+      "departureRouteIds": ["11-1-0-3"]
+    },
+    {
+      "id": "990",
+      "schematicId": "tamiu",
+      "name": "TAMIU",
+      "lat": 27.570887,
+      "lon": -99.436344,
+      "lines": ["16-1-0-3"],
+      "platformIds": ["990"],
+      "departureRouteIds": ["16-1-0-3"]
+    },
+    {
+      "id": "136",
+      "schematicId": "target-del-mar",
+      "name": "Target Del Mar",
+      "lat": 27.569412,
+      "lon": -99.501353,
+      "lines": ["1-1-0-3", "4-1-0-3", "C1"],
+      "platformIds": ["136"],
+      "departureRouteIds": ["1-1-0-3", "4-1-0-3", "C1"]
+    },
+    {
+      "id": "1211",
+      "schematicId": "trade-center",
+      "name": "Trade Center & Maquila",
+      "lat": 27.629986,
+      "lon": -99.53181,
+      "lines": ["C1"],
+      "platformIds": ["1211"],
+      "departureRouteIds": ["C1"]
+    },
+    {
+      "id": "507",
+      "schematicId": "wilhelm",
+      "name": "Wilhelm & Zaragoza",
+      "lat": 27.502156,
+      "lon": -99.520213,
+      "lines": ["7A-1-0-3"],
+      "platformIds": ["507"],
+      "departureRouteIds": ["7A-1-0-3"]
+    }
+  ]
+}
