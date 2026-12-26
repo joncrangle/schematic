@@ -1,0 +1,401 @@
+{
+  "viewBoxWidth": 900,
+  "viewBoxHeight": 1360,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Gunnison - Mt. Crested Butte",
+      "color": "#04B404",
+      "points": [
+        {
+          "x": 420,
+          "y": 100
+        },
+        {
+          "x": 300,
+          "y": 220
+        },
+        {
+          "x": 300,
+          "y": 400
+        },
+        {
+          "x": 560,
+          "y": 660
+        },
+        {
+          "x": 560,
+          "y": 760
+        },
+        {
+          "x": 420,
+          "y": 900
+        },
+        {
+          "x": 420,
+          "y": 1060
+        },
+        {
+          "x": 240,
+          "y": 1060
+        },
+        {
+          "x": 160,
+          "y": 1140
+        },
+        {
+          "x": 260,
+          "y": 1240
+        },
+        {
+          "x": 560,
+          "y": 1240
+        },
+        {
+          "x": 640,
+          "y": 1160
+        },
+        {
+          "x": 640,
+          "y": 1060
+        },
+        {
+          "x": 420,
+          "y": 1060
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "mt-crested-butte",
+      "name": "Mt. Crested Butte Transit Center",
+      "x": 420,
+      "y": 100,
+      "lines": ["1"],
+      "label": {
+        "x": 452,
+        "y": 100,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "crested-butte-4-way",
+      "name": "Crested Butte 4-Way Stop",
+      "x": 300,
+      "y": 220,
+      "lines": ["1"],
+      "label": {
+        "x": 270,
+        "y": 220,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "riverland",
+      "name": "Riverland",
+      "x": 300,
+      "y": 360,
+      "lines": ["1"],
+      "label": {
+        "x": 270,
+        "y": 360,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "crested-butte-south",
+      "name": "Crested Butte South",
+      "x": 430,
+      "y": 530,
+      "lines": ["1"],
+      "label": {
+        "x": 462,
+        "y": 520,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "almont",
+      "name": "Almont",
+      "x": 560,
+      "y": 700,
+      "lines": ["1"],
+      "label": {
+        "x": 592,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rec-center",
+      "name": "Gunnison Rec Center",
+      "x": 420,
+      "y": 1060,
+      "lines": ["1"],
+      "label": {
+        "x": 400,
+        "y": 1028,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "county-library",
+      "name": "County Library",
+      "x": 240,
+      "y": 1060,
+      "lines": ["1"],
+      "label": {
+        "x": 240,
+        "y": 1028,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "community-schools",
+      "name": "Community Schools",
+      "x": 160,
+      "y": 1140,
+      "lines": ["1"],
+      "label": {
+        "x": 130,
+        "y": 1140,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "11th-virginia",
+      "name": "11th & Virginia",
+      "x": 260,
+      "y": 1240,
+      "lines": ["1"],
+      "label": {
+        "x": 250,
+        "y": 1274,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "safeway",
+      "name": "Safeway",
+      "x": 420,
+      "y": 1240,
+      "lines": ["1"],
+      "label": {
+        "x": 420,
+        "y": 1274,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "western",
+      "name": "Western Colorado University",
+      "x": 560,
+      "y": 1240,
+      "lines": ["1"],
+      "label": {
+        "x": 590,
+        "y": 1262,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "spencer-highway-135",
+      "name": "Spencer & Highway 135",
+      "x": 640,
+      "y": 1060,
+      "lines": ["1"],
+      "label": {
+        "x": 672,
+        "y": 1060,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "1": [
+      "mt-crested-butte",
+      "crested-butte-4-way",
+      "riverland",
+      "crested-butte-south",
+      "almont",
+      "rec-center",
+      "county-library",
+      "community-schools",
+      "11th-virginia",
+      "safeway",
+      "western",
+      "spencer-highway-135"
+    ]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "RTA",
+      "x": 454,
+      "y": 960,
+      "color": "#04B404",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 880,
+      "minY": 40,
+      "maxY": 1320
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -106.981294,
+    "refLonEast": -106.846302,
+    "refXWest": 300,
+    "refXEast": 560,
+    "refLatNorth": 38.900704,
+    "refLatSouth": 38.55536,
+    "refYNorth": 100,
+    "refYSouth": 1060
+  },
+  "stationAliases": {
+    "id:MCBTC": "mt-crested-butte",
+    "id:CB4W": "crested-butte-4-way",
+    "id:CB4north": "crested-butte-4-way",
+    "id:riverland_in": "riverland",
+    "id:riverland_out": "riverland",
+    "id:cascadillia": "crested-butte-south",
+    "id:almont_in": "almont",
+    "id:almont_out": "almont",
+    "id:RC": "rec-center",
+    "id:GunnLib": "county-library",
+    "id:GS": "community-schools",
+    "id:11V": "11th-virginia",
+    "id:S50": "safeway",
+    "id:CO": "western",
+    "id:S135": "spencer-highway-135"
+  },
+  "stationIndex": [
+    {
+      "id": "11V",
+      "schematicId": "11th-virginia",
+      "name": "11th & Virginia",
+      "lat": 38.545427,
+      "lon": -106.935419,
+      "lines": ["1"],
+      "platformIds": ["11V"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "almont",
+      "schematicId": "almont",
+      "name": "Almont",
+      "lat": 38.665385,
+      "lon": -106.846302,
+      "lines": ["1"],
+      "platformIds": ["almont_in", "almont_out"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "GS",
+      "schematicId": "community-schools",
+      "name": "Community Schools",
+      "lat": 38.550506,
+      "lon": -106.936249,
+      "lines": ["1"],
+      "platformIds": ["GS"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "GunnLib",
+      "schematicId": "county-library",
+      "name": "County Library",
+      "lat": 38.555314,
+      "lon": -106.935922,
+      "lines": ["1"],
+      "platformIds": ["GunnLib"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "crested-butte-4-way",
+      "schematicId": "crested-butte-4-way",
+      "name": "Crested Butte 4-Way Stop",
+      "lat": 38.870348,
+      "lon": -106.980907,
+      "lines": ["1"],
+      "platformIds": ["CB4W", "CB4north"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "cascadillia",
+      "schematicId": "crested-butte-south",
+      "name": "Crested Butte South",
+      "lat": 38.812548,
+      "lon": -106.887951,
+      "lines": ["1"],
+      "platformIds": ["cascadillia"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "RC",
+      "schematicId": "rec-center",
+      "name": "Gunnison Rec Center",
+      "lat": 38.55536,
+      "lon": -106.924614,
+      "lines": ["1"],
+      "platformIds": ["RC"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "MCBTC",
+      "schematicId": "mt-crested-butte",
+      "name": "Mt. Crested Butte Transit Center",
+      "lat": 38.900704,
+      "lon": -106.966849,
+      "lines": ["1"],
+      "platformIds": ["MCBTC"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "riverland",
+      "schematicId": "riverland",
+      "name": "Riverland",
+      "lat": 38.847177,
+      "lon": -106.946306,
+      "lines": ["1"],
+      "platformIds": ["riverland_in", "riverland_out"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "S50",
+      "schematicId": "safeway",
+      "name": "Safeway",
+      "lat": 38.544234,
+      "lon": -106.929662,
+      "lines": ["1"],
+      "platformIds": ["S50"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "S135",
+      "schematicId": "spencer-highway-135",
+      "name": "Spencer & Highway 135",
+      "lat": 38.555567,
+      "lon": -106.926677,
+      "lines": ["1"],
+      "platformIds": ["S135"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "CO",
+      "schematicId": "western",
+      "name": "Western Colorado University",
+      "lat": 38.547835,
+      "lon": -106.922911,
+      "lines": ["1"],
+      "platformIds": ["CO"],
+      "departureRouteIds": ["1"]
+    }
+  ]
+}
