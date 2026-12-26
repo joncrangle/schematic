@@ -125,6 +125,22 @@ describe("Swiftly JSON through Core ports", () => {
     );
     expect(result.arrivals).toMatchObject([{ routeId: "r1", stopId: "123", isRealtime: true }]);
   });
+  it("knows a stop whose code differs from the schedule's by its override", async () => {
+    const { options } = setup();
+    const feeds = options.feeds.map((feed) => ({
+      ...feed,
+      stopIdSource: "code" as const,
+      stopIdOverrides: { s1: "900" },
+    }));
+    const [route] = topology.routes;
+    const result = await Effect.runPromise(
+      createGenericGtfsRealtimeSource({ ...options, feeds }).fetchRealtime({
+        ...topology,
+        routes: [{ ...route!, stops: [{ ...route!.stops[0]!, id: "900" }] }],
+      }),
+    );
+    expect(result.arrivals).toMatchObject([{ routeId: "r1", stopId: "900", isRealtime: true }]);
+  });
   it("knows a versioned route by the schedule's plain id", async () => {
     const { options, fetch } = setup();
     const vendor = fetch.getMockImplementation()!;
