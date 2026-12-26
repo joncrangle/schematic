@@ -1,0 +1,642 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "14689",
+      "name": "Yellow Line",
+      "color": "#F1C831",
+      "points": [
+        {
+          "x": 800,
+          "y": 480
+        },
+        {
+          "x": 880,
+          "y": 560
+        },
+        {
+          "x": 880,
+          "y": 700
+        },
+        {
+          "x": 820,
+          "y": 760
+        },
+        {
+          "x": 740,
+          "y": 760
+        },
+        {
+          "x": 680,
+          "y": 700
+        },
+        {
+          "x": 680,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 480
+        },
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 400,
+          "y": 560
+        },
+        {
+          "x": 400,
+          "y": 700
+        },
+        {
+          "x": 340,
+          "y": 760
+        },
+        {
+          "x": 240,
+          "y": 760
+        },
+        {
+          "x": 200,
+          "y": 720
+        },
+        {
+          "x": 200,
+          "y": 640
+        },
+        {
+          "x": 240,
+          "y": 600
+        },
+        {
+          "x": 680,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "14688",
+      "name": "Blue Line",
+      "color": "#24649B",
+      "points": [
+        {
+          "x": 800,
+          "y": 480
+        },
+        {
+          "x": 680,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 480
+        },
+        {
+          "x": 400,
+          "y": 480
+        },
+        {
+          "x": 320,
+          "y": 400
+        },
+        {
+          "x": 320,
+          "y": 280
+        },
+        {
+          "x": 380,
+          "y": 220
+        },
+        {
+          "x": 1100,
+          "y": 220
+        },
+        {
+          "x": 1140,
+          "y": 260
+        },
+        {
+          "x": 1140,
+          "y": 420
+        },
+        {
+          "x": 1080,
+          "y": 480
+        },
+        {
+          "x": 800,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "940",
+      "name": "Green Line",
+      "color": "#4BB154",
+      "points": [
+        {
+          "x": 800,
+          "y": 480
+        },
+        {
+          "x": 680,
+          "y": 600
+        },
+        {
+          "x": 480,
+          "y": 600
+        },
+        {
+          "x": 680,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 480
+        },
+        {
+          "x": 400,
+          "y": 480
+        },
+        {
+          "x": 320,
+          "y": 400
+        },
+        {
+          "x": 320,
+          "y": 280
+        },
+        {
+          "x": 380,
+          "y": 220
+        },
+        {
+          "x": 520,
+          "y": 220
+        },
+        {
+          "x": 600,
+          "y": 300
+        },
+        {
+          "x": 1100,
+          "y": 300
+        },
+        {
+          "x": 1140,
+          "y": 340
+        },
+        {
+          "x": 1140,
+          "y": 420
+        },
+        {
+          "x": 1080,
+          "y": 480
+        },
+        {
+          "x": 800,
+          "y": 480
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-hub",
+      "name": "NEO Transit Hub",
+      "x": 800,
+      "y": 480,
+      "lines": ["14689", "14688", "940"],
+      "label": {
+        "x": 800,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "safeway",
+      "name": "Safeway",
+      "x": 680,
+      "y": 600,
+      "lines": ["14689", "14688", "940"],
+      "label": {
+        "x": 702,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "city-hall",
+      "name": "La Grande City Hall",
+      "x": 360,
+      "y": 440,
+      "lines": ["14688", "940"],
+      "label": {
+        "x": 382,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "riveria",
+      "name": "Riveria Activity Center",
+      "x": 320,
+      "y": 310,
+      "lines": ["14688", "940"],
+      "label": {
+        "x": 342,
+        "y": 310,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "veterans-village",
+      "name": "Veteran's Village",
+      "x": 520,
+      "y": 220,
+      "lines": ["14688", "940"],
+      "label": {
+        "x": 520,
+        "y": 196,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "may-lane",
+      "name": "May Lane Apartments",
+      "x": 760,
+      "y": 220,
+      "lines": ["14688"],
+      "label": {
+        "x": 760,
+        "y": 196,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "island-city",
+      "name": "Island City",
+      "x": 1000,
+      "y": 220,
+      "lines": ["14688"],
+      "label": {
+        "x": 1000,
+        "y": 196,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 1140,
+      "y": 340,
+      "lines": ["14688", "940"],
+      "label": {
+        "x": 1162,
+        "y": 340,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "timber-ridge",
+      "name": "Timber Ridge Apartments",
+      "x": 980,
+      "y": 480,
+      "lines": ["14688", "940"],
+      "label": {
+        "x": 980,
+        "y": 456,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bi-mart",
+      "name": "Bi-Mart",
+      "x": 880,
+      "y": 640,
+      "lines": ["14689"],
+      "label": {
+        "x": 902,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "human-services",
+      "name": "Human Services",
+      "x": 780,
+      "y": 760,
+      "lines": ["14689"],
+      "label": {
+        "x": 780,
+        "y": 736,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "market-place",
+      "name": "Market Place Fresh Foods",
+      "x": 480,
+      "y": 480,
+      "lines": ["14689"],
+      "label": {
+        "x": 498,
+        "y": 464,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "regional-clinic",
+      "name": "Regional Medical Clinic",
+      "x": 400,
+      "y": 680,
+      "lines": ["14689"],
+      "label": {
+        "x": 422,
+        "y": 680,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "specialty-clinic",
+      "name": "Specialty Clinic",
+      "x": 240,
+      "y": 760,
+      "lines": ["14689"],
+      "label": {
+        "x": 240,
+        "y": 784,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eou",
+      "name": "Eastern Oregon University",
+      "x": 480,
+      "y": 600,
+      "lines": ["14689", "940"],
+      "label": {
+        "x": 498,
+        "y": 616,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "14688": [
+      "transit-hub",
+      "safeway",
+      "city-hall",
+      "riveria",
+      "veterans-village",
+      "may-lane",
+      "island-city",
+      "walmart",
+      "timber-ridge"
+    ],
+    "14689": [
+      "transit-hub",
+      "bi-mart",
+      "human-services",
+      "safeway",
+      "market-place",
+      "regional-clinic",
+      "specialty-clinic",
+      "eou"
+    ],
+    "940": [
+      "transit-hub",
+      "eou",
+      "safeway",
+      "city-hall",
+      "riveria",
+      "veterans-village",
+      "walmart",
+      "timber-ridge"
+    ]
+  },
+  "badges": [
+    {
+      "line": "14689",
+      "num": "Y",
+      "x": 168,
+      "y": 680,
+      "color": "#F1C831",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14688",
+      "num": "B",
+      "x": 740,
+      "y": 252,
+      "color": "#24649B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "940",
+      "num": "G",
+      "x": 850,
+      "y": 268,
+      "color": "#4BB154",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1300,
+      "minY": 0,
+      "maxY": 900
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.10435,
+    "refLonEast": -118.04674,
+    "refXWest": 322,
+    "refXEast": 1199,
+    "refLatNorth": 45.33916,
+    "refLatSouth": 45.31312,
+    "refYNorth": 233,
+    "refYSouth": 765
+  },
+  "stationAliases": {
+    "id:28090": "transit-hub",
+    "id:28061": "safeway",
+    "id:4249671": "city-hall",
+    "id:28063": "city-hall",
+    "id:2554982": "riveria",
+    "id:4230508": "veterans-village",
+    "id:4230507": "may-lane",
+    "id:4230506": "island-city",
+    "id:28077": "walmart",
+    "id:4230505": "timber-ridge",
+    "id:2554975": "bi-mart",
+    "id:28056": "human-services",
+    "id:2554979": "market-place",
+    "id:2394945": "regional-clinic",
+    "id:2554970": "specialty-clinic",
+    "id:28054": "eou"
+  },
+  "stationIndex": [
+    {
+      "id": "2554975",
+      "schematicId": "bi-mart",
+      "name": "Bi-Mart",
+      "lat": 45.315974,
+      "lon": -118.07629,
+      "lines": ["14689"],
+      "platformIds": ["2554975"],
+      "departureRouteIds": ["14689"]
+    },
+    {
+      "id": "28054",
+      "schematicId": "eou",
+      "name": "Eastern Oregon University",
+      "lat": 45.319142064,
+      "lon": -118.094374537,
+      "lines": ["14689", "940"],
+      "platformIds": ["28054"],
+      "departureRouteIds": ["14689", "940"]
+    },
+    {
+      "id": "28056",
+      "schematicId": "human-services",
+      "name": "Human Services",
+      "lat": 45.313116374928256,
+      "lon": -118.08860316183099,
+      "lines": ["14689"],
+      "platformIds": ["28056"],
+      "departureRouteIds": ["14689"]
+    },
+    {
+      "id": "4230506",
+      "schematicId": "island-city",
+      "name": "Island City",
+      "lat": 45.339163555,
+      "lon": -118.046739258,
+      "lines": ["14688"],
+      "platformIds": ["4230506"],
+      "departureRouteIds": ["14688"]
+    },
+    {
+      "id": "city-hall",
+      "schematicId": "city-hall",
+      "name": "La Grande City Hall",
+      "lat": 45.3297612169298,
+      "lon": -118.096131384373,
+      "lines": ["14688", "940"],
+      "platformIds": ["28063", "4249671"],
+      "departureRouteIds": ["14688", "940"]
+    },
+    {
+      "id": "2554979",
+      "schematicId": "market-place",
+      "name": "Market Place Fresh Foods",
+      "lat": 45.32923801971117,
+      "lon": -118.09655132094362,
+      "lines": ["14689"],
+      "platformIds": ["2554979"],
+      "departureRouteIds": ["14689"]
+    },
+    {
+      "id": "4230507",
+      "schematicId": "may-lane",
+      "name": "May Lane Apartments",
+      "lat": 45.336538424048,
+      "lon": -118.071320657594,
+      "lines": ["14688"],
+      "platformIds": ["4230507"],
+      "departureRouteIds": ["14688"]
+    },
+    {
+      "id": "28090",
+      "schematicId": "transit-hub",
+      "name": "NEO Transit Hub",
+      "lat": 45.326592,
+      "lon": -118.077639,
+      "lines": ["14688", "14689", "940"],
+      "platformIds": ["28090"],
+      "departureRouteIds": ["14688", "14689", "940"]
+    },
+    {
+      "id": "2394945",
+      "schematicId": "regional-clinic",
+      "name": "Regional Medical Clinic",
+      "lat": 45.31672182310305,
+      "lon": -118.09668520538087,
+      "lines": ["14689"],
+      "platformIds": ["2394945"],
+      "departureRouteIds": ["14689"]
+    },
+    {
+      "id": "2554982",
+      "schematicId": "riveria",
+      "name": "Riveria Activity Center",
+      "lat": 45.335871325,
+      "lon": -118.098991088,
+      "lines": ["14688", "940"],
+      "platformIds": ["2554982"],
+      "departureRouteIds": ["14688", "940"]
+    },
+    {
+      "id": "28061",
+      "schematicId": "safeway",
+      "name": "Safeway",
+      "lat": 45.321567427,
+      "lon": -118.081339002,
+      "lines": ["14688", "14689", "940"],
+      "platformIds": ["28061"],
+      "departureRouteIds": ["14688", "14689", "940"]
+    },
+    {
+      "id": "2554970",
+      "schematicId": "specialty-clinic",
+      "name": "Specialty Clinic",
+      "lat": 45.318107,
+      "lon": -118.104349,
+      "lines": ["14689"],
+      "platformIds": ["2554970"],
+      "departureRouteIds": ["14689"]
+    },
+    {
+      "id": "4230505",
+      "schematicId": "timber-ridge",
+      "name": "Timber Ridge Apartments",
+      "lat": 45.3280530009854,
+      "lon": -118.063907067847,
+      "lines": ["14688", "940"],
+      "platformIds": ["4230505"],
+      "departureRouteIds": ["14688", "940"]
+    },
+    {
+      "id": "4230508",
+      "schematicId": "veterans-village",
+      "name": "Veteran's Village",
+      "lat": 45.338530949,
+      "lon": -118.0863363,
+      "lines": ["14688", "940"],
+      "platformIds": ["4230508"],
+      "departureRouteIds": ["14688", "940"]
+    },
+    {
+      "id": "28077",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 45.336542,
+      "lon": -118.0577,
+      "lines": ["14688", "940"],
+      "platformIds": ["28077"],
+      "departureRouteIds": ["14688", "940"]
+    }
+  ]
+}

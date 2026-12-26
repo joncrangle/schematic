@@ -1,0 +1,218 @@
+{
+  "id": "neo-transit",
+  "name": "Northeast Oregon Public Transit",
+  "shortName": "NEO Transit",
+  "serviceArea": "La Grande and Island City, Oregon",
+  "brandColor": "#24649B",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 45.3236,
+      "maxLat": 45.3415,
+      "minLon": -118.102,
+      "maxLon": -118.0547
+    },
+    {
+      "minLat": 45.3101,
+      "maxLat": 45.3246,
+      "minLon": -118.1073,
+      "maxLon": -118.0733
+    },
+    {
+      "minLat": 45.3362,
+      "maxLat": 45.3422,
+      "minLon": -118.0497,
+      "maxLon": -118.0437
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "NEO Transit Hub",
+      "lat": 45.3249,
+      "lon": -118.0757
+    },
+    {
+      "name": "Eastern Oregon University",
+      "lat": 45.3215,
+      "lon": -118.0915
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Community Connection of Northeast Oregon, Trillium and ETA SPOT",
+    "url": "https://ccno.org/public-transit/",
+    "license": "Published by Northeast Oregon Public Transit. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["14688", "14689", "940"],
+  "routeShortNames": {
+    "14688": "Blue",
+    "14689": "Yellow",
+    "940": "Green"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "includedRouteIds": ["14688", "14689", "940"],
+    "feeds": [
+      {
+        "name": "Northeast Oregon Public Transit GTFS",
+        "url": "https://oregon-gtfs.trilliumtransit.com/gtfs_data/northeast-or-us/northeast-or-us.zip",
+        "cacheFileName": "neo-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#24649B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "etaspot",
+        "url": "https://ccno.etaspot.net/service.php",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/Los_Angeles",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "token",
+          "secretName": "FEED_NEO_TRANSIT_TOKEN"
+        },
+        "routeMap": {
+          "2": "14688",
+          "3": "14689",
+          "4": "940"
+        },
+        "stopIdOverrides": {
+          "4": "28090",
+          "5": "28061",
+          "26": "4249671",
+          "27": "2554982",
+          "29": "4230508",
+          "30": "4230507",
+          "31": "4230506",
+          "32": "28077",
+          "33": "4230505",
+          "6": "2554975",
+          "19": "2554979",
+          "13": "2394945",
+          "8": "2554970",
+          "12": "28054",
+          "22": "28063",
+          "17": "2554982"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "etaspot-announcements",
+      "url": "https://ccno.etaspot.net/service.php?service=get_service_announcements",
+      "auth": {
+        "type": "query_param",
+        "parameterName": "token",
+        "secretName": "FEED_NEO_TRANSIT_TOKEN"
+      },
+      "language": "en",
+      "timestampMode": "agency-local-wall-clock",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["14688", "14689", "940"],
+    "routeNames": {
+      "14688": ["Blue Line"],
+      "14689": ["Yellow Line"],
+      "940": ["Green Line"]
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:is|are|was|were|be|been|service|routes?|buses|temporarily|currently) suspended\\b",
+            "\\b(?:will suspend|is suspending|has suspended|service suspension)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are |has been |have been )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating|operational|in service)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": ["\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
