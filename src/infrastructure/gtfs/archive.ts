@@ -94,6 +94,8 @@ interface ZipEntry {
 /** Read the central directory, retaining compressed slices rather than expanded files. */
 export interface GtfsArchive extends ReadonlyMap<string, ZipEntry> {
   readonly identity?: (field: string, value: string) => string;
+  /** Published stop ids by the code that replaces them, read once per archive. */
+  readonly stopCodes?: () => Promise<ReadonlyMap<string, string>>;
 }
 export function readGtfsArchive(bytes: Uint8Array, identity?: FeedIdentity): GtfsArchive {
   let entries: Map<string, ZipEntry>;
@@ -102,7 +104,27 @@ export function readGtfsArchive(bytes: Uint8Array, identity?: FeedIdentity): Gtf
   } catch (error) {
     asArchiveError(error);
   }
-  return Object.assign(entries, { identity: createStaticFeedIdentity(identity) });
+  if (identity?.stopIdField !== "stop_code")
+    return Object.assign(entries, { identity: createStaticFeedIdentity(identity) });
+  let codes: Promise<ReadonlyMap<string, string>> | undefined;
+  const published = new Map(entries);
+  return Object.assign(entries, {
+    identity: createStaticFeedIdentity(identity),
+    stopCodes: () => (codes ??= readStopCodes(published)),
+  });
+}
+
+/** Each stop's replacement id. A stop without a code keeps its own, and no two may share one. */
+async function readStopCodes(archive: GtfsArchive): Promise<ReadonlyMap<string, string>> {
+  const codes = new Map<string, string>();
+  const taken = new Set<string>();
+  await processArchiveCsv(archive, "stops.txt", ["stop_id", "stop_code"], (get) => {
+    const id = get("stop_code") || get("stop_id");
+    if (taken.has(id)) throw invalid(`GTFS stop code names several stops: ${id}`);
+    taken.add(id);
+    codes.set(get("stop_id"), id);
+  });
+  return codes;
 }
 
 function readZipEntries(bytes: Uint8Array): Map<string, ZipEntry> {
@@ -247,6 +269,14 @@ export async function processArchiveCsv(
   if (!entry) throw invalid(`Missing GTFS entry ${name}`);
   if (entry.size > GTFS_MAX_EXPANDED_ENTRY_BYTES)
     throw invalid(`GTFS expanded entry exceeds the byte limit: ${name}`);
+  const stopCodes = await archive.stopCodes?.();
+  const identify = (column: string, value: string): string => {
+    const named =
+      stopCodes && (column === "stop_id" || column === "parent_station")
+        ? (stopCodes.get(value) ?? value)
+        : value;
+    return archive.identity?.(column, named) ?? named;
+  };
   let stream = new Blob([new Uint8Array(entry.bytes)]).stream();
   if (entry.method === 8) stream = stream.pipeThrough(new DecompressionStream("deflate-raw"));
   const reader = stream.getReader();
@@ -275,15 +305,12 @@ export async function processArchiveCsv(
         name === "stops.txt" &&
         headers[0] === "stop_id" &&
         isRelevantStop &&
-        !isRelevantStop(archive.identity?.("stop_id", row[0]) ?? row[0])
+        !isRelevantStop(identify("stop_id", row[0]))
       )
         return;
       if (row.length !== headers.length) throw invalid(`Invalid CSV row in ${name}`);
       const columns = headers;
-      onRow((column) => {
-        const value = row[columns.indexOf(column)] ?? "";
-        return archive.identity?.(column, value) ?? value;
-      });
+      onRow((column) => identify(column, row[columns.indexOf(column)] ?? ""));
     }
   };
   try {
