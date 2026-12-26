@@ -230,6 +230,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Ketchikan The Bus | [Ketchikan Gateway Borough, The Bus; Trillium Solutions, Inc.; live data via Swiftly](<https://www.kgbak.us/Transit>) | No explicit licence or reuse terms were found for the borough's GTFS feed or its Swiftly estimates. Attribution is best effort. |
 | Key West Transit | [Key West Transit (City of Key West), via Passio Technologies](<https://www.cityofkeywest-fl.gov/595/Schedules-and-Route-Maps>) | Published for Key West Transit through Passio GO. No explicit open-data licence or terms of reuse were found. |
 | King County Metro | [King County Metro](<https://kingcounty.gov/en/dept/metro/rider-tools/mobile-and-web-apps#developer-resources>) | Transit scheduling, geographic, and real-time data provided by permission of King County |
+| Kings Area Regional Transit | [Kings Area Regional Transit](<https://www.kartbus.org/>) | No explicit licence or reuse terms were found for KART's GTFS or GTFS-Realtime feeds. Attribution is best effort. |
 | Kingsport Area Transit Service | [Kingsport Area Transit Service (City of Kingsport)](<https://www.kingsporttransit.org/>) | No explicit reuse terms were found for the published GTFS and TransLoc feeds. |
 | Kingston Transit | [City of Kingston Open Data](<https://www.cityofkingston.ca/open-data>) | Open Government Licence – Ontario |
 | BC Transit Kitimat-Stikine | [BC Transit Kitimat-Stikine](<https://www.bctransit.com/terrace/>) | BC Transit Open Data Terms of Use |
