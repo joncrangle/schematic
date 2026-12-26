@@ -6071,6 +6071,14 @@
       },
       "tripBuckets": 1
     },
+    "university-of-michigan": {
+      "sourceHash": "2c89a19cb077b23036c3c65c4aa7ad7cc12c9e9c760a2b16a4979a7d2b1e43c4",
+      "generation": "e82b75a26b181609864e245dcd331c1efd7f399581258f69af5404e06b92c19e",
+      "scope": {
+        "hash": "c2fe2855187e59fc0b020932c086bfa0a9785810da0798d774244f2c8aaa73a2",
+        "bytes": 1915
+      }
+    },
     "vail": {
       "sourceHash": "0020d08ccf94c79b3d84ec33e5bc25b8c4eec1cf392b49473dfa61e1dec6be32",
       "generation": "2eaf00fa018f9894a1d21ef42ab0dc9af82cf0e979719b2b2dff5b6c4e850089",

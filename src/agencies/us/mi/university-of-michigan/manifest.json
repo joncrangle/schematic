@@ -1,0 +1,146 @@
+{
+  "id": "university-of-michigan",
+  "name": "University of Michigan Magic Bus",
+  "shortName": "U-M Magic Bus",
+  "serviceArea": "University of Michigan campuses, Ann Arbor, Michigan",
+  "brandColor": "#00274C",
+  "locale": "en-US",
+  "timezone": "America/Detroit",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mi"
+  },
+  "bounds": [
+    {
+      "minLat": 42.2725,
+      "maxLat": 42.314,
+      "minLon": -83.7442,
+      "maxLon": -83.692
+    },
+    {
+      "minLat": 42.26,
+      "maxLat": 42.2725,
+      "minLon": -83.752,
+      "maxLon": -83.736
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Central Campus Transit Center",
+      "lat": 42.2779,
+      "lon": -83.735
+    },
+    {
+      "name": "Pierpont Commons",
+      "lat": 42.2905,
+      "lon": -83.7185
+    },
+    {
+      "name": "Mott Hospital",
+      "lat": 42.2815,
+      "lon": -83.729
+    }
+  ],
+  "popularSurfaceRoutes": ["BB", "NW", "CN", "CS", "MX", "DD"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "University of Michigan Logistics, Transportation & Parking (Magic Bus)",
+    "url": "https://mbus.ltp.umich.edu/",
+    "license": "No open-data licence was found for the university's GTFS or Magic Bus tracker data. The tracker's website terms restrict reuse of that site's text and graphics and commercial use of its information. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "excludedRouteIds": ["99995", "99997", "99998", "99999"],
+    "feeds": [
+      {
+        "name": "University of Michigan GTFS",
+        "url": "https://webapps.fo.umich.edu/transit_uploads/google_transit.zip",
+        "cacheFileName": "university-of-michigan-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "bustime",
+        "format": "xml",
+        "url": "https://mbus.ltp.umich.edu/bustime/map",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "bustime-text-bulletins",
+      "url": "https://mbus.ltp.umich.edu/bustime/wireless/html/eta.jsp",
+      "routeStops": {
+        "BB": "C250",
+        "CN": "S001",
+        "CS": "N500",
+        "CSX": "M317",
+        "DD": "C206",
+        "MX": "M303",
+        "NES": "N446",
+        "NW": "C251",
+        "NX": "C206",
+        "OS": "C206",
+        "WS": "M323",
+        "WX": "M323"
+      },
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["BB", "CN", "CS", "CSX", "DD", "MX", "NES", "NW", "NX", "OS", "WS", "WX"],
+    "datedSentencesTimezone": "America/Detroit",
+    "rules": [
+      {
+        "priority": 610,
+        "match": {
+          "wholeServiceStopTimezone": "America/Detroit"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service\\b",
+            "\\bwill not (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|deviat\\w*|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|moved|delays?|temporary stop)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

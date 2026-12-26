@@ -1,0 +1,663 @@
+{
+  "viewBoxWidth": 1420,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "BB",
+      "name": "Bursley Baits",
+      "color": "#90C987",
+      "points": [
+        {
+          "x": 840,
+          "y": 100
+        },
+        {
+          "x": 840,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 480,
+          "y": 520
+        },
+        {
+          "x": 480,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "NW",
+      "name": "Northwood",
+      "color": "#EE8026",
+      "points": [
+        {
+          "x": 1160,
+          "y": 240
+        },
+        {
+          "x": 1040,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 480,
+          "y": 520
+        },
+        {
+          "x": 480,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "CN",
+      "name": "Commuter North",
+      "color": "#882E72",
+      "points": [
+        {
+          "x": 200,
+          "y": 1040
+        },
+        {
+          "x": 340,
+          "y": 900
+        },
+        {
+          "x": 480,
+          "y": 760
+        },
+        {
+          "x": 560,
+          "y": 680
+        },
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 1040,
+          "y": 360
+        },
+        {
+          "x": 1240,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "CS",
+      "name": "Commuter South",
+      "color": "#1965B0",
+      "points": [
+        {
+          "x": 1240,
+          "y": 560
+        },
+        {
+          "x": 1160,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 480
+        },
+        {
+          "x": 840,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 480,
+          "y": 760
+        },
+        {
+          "x": 340,
+          "y": 900
+        },
+        {
+          "x": 200,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "DD",
+      "name": "Diag-to-Diag Express",
+      "color": "#F7CB45",
+      "points": [
+        {
+          "x": 720,
+          "y": 880
+        },
+        {
+          "x": 600,
+          "y": 760
+        },
+        {
+          "x": 480,
+          "y": 760
+        },
+        {
+          "x": 480,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 840,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "MX",
+      "name": "Med Express",
+      "color": "#DC050C",
+      "points": [
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 1040,
+          "y": 360
+        },
+        {
+          "x": 1240,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "WX",
+      "name": "Wall Street Express",
+      "color": "#D9CCE3",
+      "points": [
+        {
+          "x": 300,
+          "y": 340
+        },
+        {
+          "x": 380,
+          "y": 340
+        },
+        {
+          "x": 640,
+          "y": 600
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "central-campus",
+      "name": "Central Campus Transit Center",
+      "x": 480,
+      "y": 760,
+      "lines": ["BB", "NW", "CN", "CS", "DD"],
+      "label": {
+        "x": 450,
+        "y": 760,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "glen-catherine",
+      "name": "Glen & Catherine",
+      "x": 480,
+      "y": 520,
+      "lines": ["BB", "NW", "DD"],
+      "label": {
+        "x": 450,
+        "y": 520,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "medical-center",
+      "name": "Mott Hospital & Cardiovascular Center",
+      "x": 640,
+      "y": 600,
+      "lines": ["CS", "MX", "WX"],
+      "label": {
+        "x": 672,
+        "y": 610,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mitchell-field",
+      "name": "Mitchell Field",
+      "x": 640,
+      "y": 360,
+      "lines": ["BB", "NW", "CN", "CS", "DD", "MX"],
+      "label": {
+        "x": 625,
+        "y": 324,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pierpont",
+      "name": "Pierpont Commons",
+      "x": 840,
+      "y": 360,
+      "lines": ["BB", "NW", "CS", "DD"],
+      "label": {
+        "x": 866,
+        "y": 326,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bursley",
+      "name": "Bursley Hall",
+      "x": 840,
+      "y": 220,
+      "lines": ["BB"],
+      "label": {
+        "x": 808,
+        "y": 220,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "baits",
+      "name": "Baits",
+      "x": 840,
+      "y": 100,
+      "lines": ["BB"],
+      "label": {
+        "x": 808,
+        "y": 100,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fxb",
+      "name": "FXB Building",
+      "x": 1040,
+      "y": 360,
+      "lines": ["NW", "CN", "MX"],
+      "label": {
+        "x": 1028,
+        "y": 396,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "northwood-v",
+      "name": "Northwood V",
+      "x": 1160,
+      "y": 240,
+      "lines": ["NW"],
+      "label": {
+        "x": 1160,
+        "y": 205,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "glazier-way",
+      "name": "Glazier Way Lot NC-51",
+      "x": 1240,
+      "y": 560,
+      "lines": ["CN", "CS", "MX"],
+      "label": {
+        "x": 1240,
+        "y": 598,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wall-street",
+      "name": "Wall Street Structure",
+      "x": 300,
+      "y": 340,
+      "lines": ["WX"],
+      "label": {
+        "x": 300,
+        "y": 305,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "oxford",
+      "name": "Oxford Housing",
+      "x": 720,
+      "y": 880,
+      "lines": ["DD"],
+      "label": {
+        "x": 720,
+        "y": 918,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "michigan-union",
+      "name": "Michigan Union",
+      "x": 340,
+      "y": 900,
+      "lines": ["CN", "CS"],
+      "label": {
+        "x": 308,
+        "y": 900,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "crisler",
+      "name": "Crisler Center",
+      "x": 200,
+      "y": 1040,
+      "lines": ["CN", "CS"],
+      "label": {
+        "x": 232,
+        "y": 1052,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "BB": ["baits", "bursley", "pierpont", "mitchell-field", "glen-catherine", "central-campus"],
+    "NW": ["northwood-v", "fxb", "pierpont", "mitchell-field", "glen-catherine", "central-campus"],
+    "CN": ["crisler", "michigan-union", "central-campus", "mitchell-field", "fxb", "glazier-way"],
+    "CS": [
+      "glazier-way",
+      "pierpont",
+      "mitchell-field",
+      "medical-center",
+      "central-campus",
+      "michigan-union",
+      "crisler"
+    ],
+    "DD": ["oxford", "central-campus", "glen-catherine", "mitchell-field", "pierpont"],
+    "MX": ["medical-center", "mitchell-field", "fxb", "glazier-way"],
+    "WX": ["wall-street", "medical-center"]
+  },
+  "badges": [
+    {
+      "line": "BB",
+      "num": "BB",
+      "x": 874,
+      "y": 160,
+      "color": "#90C987",
+      "textColor": "#000000"
+    },
+    {
+      "line": "NW",
+      "num": "NW",
+      "x": 1130,
+      "y": 320,
+      "color": "#EE8026",
+      "textColor": "#000000"
+    },
+    {
+      "line": "CN",
+      "num": "CN",
+      "x": 534,
+      "y": 640,
+      "color": "#882E72",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "CS",
+      "num": "CS",
+      "x": 1040,
+      "y": 514,
+      "color": "#1965B0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "DD",
+      "num": "DD",
+      "x": 634,
+      "y": 828,
+      "color": "#F7CB45",
+      "textColor": "#000000"
+    },
+    {
+      "line": "MX",
+      "num": "MX",
+      "x": 674,
+      "y": 470,
+      "color": "#DC050C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "WX",
+      "num": "WX",
+      "x": 404,
+      "y": 398,
+      "color": "#D9CCE3",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1360,
+      "minY": 50,
+      "maxY": 1100
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -83.744354,
+    "refLonEast": -83.705105,
+    "refXWest": 200,
+    "refXEast": 1240,
+    "refLatNorth": 42.294596,
+    "refLatSouth": 42.264356,
+    "refYNorth": 220,
+    "refYSouth": 1040
+  },
+  "stationAliases": {
+    "id:206": "central-campus",
+    "id:207": "central-campus",
+    "id:226": "glen-catherine",
+    "id:227": "glen-catherine",
+    "id:222": "medical-center",
+    "id:231": "medical-center",
+    "id:240": "mitchell-field",
+    "id:285": "mitchell-field",
+    "id:286": "mitchell-field",
+    "id:287": "mitchell-field",
+    "id:291": "pierpont",
+    "id:292": "pierpont",
+    "id:294": "pierpont",
+    "id:248": "bursley",
+    "id:249": "bursley",
+    "id:252": "baits",
+    "id:250": "baits",
+    "id:251": "baits",
+    "id:273": "northwood-v",
+    "id:274": "northwood-v",
+    "id:275": "northwood-v",
+    "id:246": "fxb",
+    "id:247": "fxb",
+    "id:288": "glazier-way",
+    "id:289": "glazier-way",
+    "id:290": "glazier-way",
+    "id:238": "wall-street",
+    "id:201": "oxford",
+    "id:195": "michigan-union",
+    "id:196": "michigan-union",
+    "id:295": "crisler",
+    "id:296": "crisler"
+  },
+  "stationIndex": [
+    {
+      "id": "baits",
+      "schematicId": "baits",
+      "name": "Baits",
+      "lat": 42.29412,
+      "lon": -83.724157,
+      "lines": ["BB"],
+      "platformIds": ["250", "251", "252"],
+      "departureRouteIds": ["BB"]
+    },
+    {
+      "id": "bursley",
+      "schematicId": "bursley",
+      "name": "Bursley Hall",
+      "lat": 42.294596,
+      "lon": -83.72071,
+      "lines": ["BB"],
+      "platformIds": ["248", "249"],
+      "departureRouteIds": ["BB"]
+    },
+    {
+      "id": "central-campus",
+      "schematicId": "central-campus",
+      "name": "Central Campus Transit Center",
+      "lat": 42.277682,
+      "lon": -83.734936,
+      "lines": ["BB", "CN", "CS", "DD", "NW"],
+      "platformIds": ["206", "207"],
+      "departureRouteIds": ["BB", "CN", "CS", "DD", "NW", "NX", "OS"]
+    },
+    {
+      "id": "crisler",
+      "schematicId": "crisler",
+      "name": "Crisler Center",
+      "lat": 42.264356,
+      "lon": -83.744354,
+      "lines": ["CN", "CS"],
+      "platformIds": ["295", "296"],
+      "departureRouteIds": ["CN", "CS", "CSX"]
+    },
+    {
+      "id": "fxb",
+      "schematicId": "fxb",
+      "name": "FXB Building",
+      "lat": 42.293481,
+      "lon": -83.712643,
+      "lines": ["CN", "MX", "NW"],
+      "platformIds": ["246", "247"],
+      "departureRouteIds": ["CN", "MX", "NES", "NW"]
+    },
+    {
+      "id": "glazier-way",
+      "schematicId": "glazier-way",
+      "name": "Glazier Way Lot NC-51",
+      "lat": 42.289229,
+      "lon": -83.706226,
+      "lines": ["CN", "CS", "MX"],
+      "platformIds": ["288", "289", "290"],
+      "departureRouteIds": ["CN", "CS", "MX"]
+    },
+    {
+      "id": "glen-catherine",
+      "schematicId": "glen-catherine",
+      "name": "Glen & Catherine",
+      "lat": 42.283382,
+      "lon": -83.735584,
+      "lines": ["BB", "DD", "NW"],
+      "platformIds": ["226", "227"],
+      "departureRouteIds": ["BB", "DD", "NW", "NX"]
+    },
+    {
+      "id": "michigan-union",
+      "schematicId": "michigan-union",
+      "name": "Michigan Union",
+      "lat": 42.276271,
+      "lon": -83.740607,
+      "lines": ["CN", "CS"],
+      "platformIds": ["195", "196"],
+      "departureRouteIds": ["CN", "CS", "OS"]
+    },
+    {
+      "id": "mitchell-field",
+      "schematicId": "mitchell-field",
+      "name": "Mitchell Field",
+      "lat": 42.287108,
+      "lon": -83.723331,
+      "lines": ["BB", "CN", "CS", "DD", "MX", "NW"],
+      "platformIds": ["240", "285", "286", "287"],
+      "departureRouteIds": ["BB", "CN", "CS", "DD", "MX", "NES", "NW", "NX"]
+    },
+    {
+      "id": "medical-center",
+      "schematicId": "medical-center",
+      "name": "Mott Hospital & Cardiovascular Center",
+      "lat": 42.281798,
+      "lon": -83.731002,
+      "lines": ["CS", "MX", "WX"],
+      "platformIds": ["222", "231"],
+      "departureRouteIds": ["BB", "CS", "CSX", "MX", "NES", "WS", "WX"]
+    },
+    {
+      "id": "northwood-v",
+      "schematicId": "northwood-v",
+      "name": "Northwood V",
+      "lat": 42.294566,
+      "lon": -83.700368,
+      "lines": ["NW"],
+      "platformIds": ["273", "274", "275"],
+      "departureRouteIds": ["NW"]
+    },
+    {
+      "id": "201",
+      "schematicId": "oxford",
+      "name": "Oxford Housing",
+      "lat": 42.274685,
+      "lon": -83.726025,
+      "lines": ["DD"],
+      "platformIds": ["201"],
+      "departureRouteIds": ["DD", "NX", "OS"]
+    },
+    {
+      "id": "pierpont",
+      "schematicId": "pierpont",
+      "name": "Pierpont Commons",
+      "lat": 42.290818,
+      "lon": -83.718419,
+      "lines": ["BB", "CS", "DD", "NW"],
+      "platformIds": ["291", "292", "294"],
+      "departureRouteIds": ["BB", "CS", "DD", "NW", "NX"]
+    },
+    {
+      "id": "238",
+      "schematicId": "wall-street",
+      "name": "Wall Street Structure",
+      "lat": 42.288483,
+      "lon": -83.735965,
+      "lines": ["WX"],
+      "platformIds": ["238"],
+      "departureRouteIds": ["WS", "WX"]
+    }
+  ]
+}
