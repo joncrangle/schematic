@@ -1,4 +1,4 @@
-import { sentencesOf as splitSentences } from "~/domain/alerts/datedSentences";
+import { MONTH, sentencesOf as splitSentences } from "~/domain/alerts/datedSentences";
 import { addedServiceDenialRemover } from "~/domain/alerts/addedService";
 import type {
   AgencyAlert,
@@ -822,7 +822,12 @@ function namedRouteIds(
     normalizeText(text)
       .replace(/[^\p{L}\p{N}]+/gu, " ")
       .trim();
-  const text = ` ${tokens(`${alert.title} ${alert.description ?? ""}`)} `;
+  // The day in "January 1" is not Route 1.
+  const dates = new RegExp(
+    String.raw` ${MONTH} \d{1,2}(?: (?:and|to|through) \d{1,2})*(?= )`,
+    "gu",
+  );
+  const text = ` ${tokens(`${alert.title} ${alert.description ?? ""}`)} `.replace(dates, " ");
   const matches = Object.entries(config.routeNames)
     .filter(([, names]) => names.some((name) => text.includes(` ${tokens(name)} `)))
     .map(([id]) => id);

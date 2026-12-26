@@ -1531,6 +1531,22 @@ describe("transport-independent named route scope", () => {
     expect(snapshot.alerts[3]?.affectedRouteIds).toBeUndefined();
     expect(snapshot.alerts[3]?.scope).toBe("trip");
   });
+
+  it.each([
+    ["No service on December 25 and January 1.", undefined],
+    ["No service on January 1 and 2, 2027.", undefined],
+    ["1 will not run on January 2.", ["1"]],
+  ])("does not read a date as a route number: %s", (description, routes) => {
+    const { alerts } = interpretSnapshot(
+      feed([{ id: "holiday", title: "Holidays", description, startsAt: NOW, updatedAt: NOW }]),
+      {
+        agencyId: "fictional",
+        now: NOW,
+        interpretation: { routeNames: { "1": ["1"], "2": ["2"] } },
+      },
+    );
+    expect(alerts[0]?.affectedRouteIds).toEqual(routes);
+  });
 });
 
 describe("published advisory impact captions", () => {

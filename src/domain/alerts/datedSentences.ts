@@ -75,6 +75,8 @@ function compile() {
     new GatedPattern([needs, startsWithDay], `^${when}, (?<core>${core})${why}$`, "iu"),
     new GatedPattern([needs, statesDay], `^(?<core>${core}),? ${when}${why}$`, "iu"),
   ];
+  // What runs again is the usual service. A reduced one would be a change, so it stays unread.
+  const usualSchedule = String.raw`(?:,? (?:on|with|under) (?:(?:an?|the|our|its) )?(?:(?:regular|normal|usual) )?(?:(?:${WEEKDAY}|weekday|weekend) )?(?:service )?schedule)?`;
   // Wider wording, where the words that name what stops are checked against the agency.
   const eitherDay = (joins: string) =>
     String.raw`(?:on )?${day(1)}(?:,? (?:${joins}) (?:on )?${day(2)})?`;
@@ -125,7 +127,7 @@ function compile() {
     resume: [
       new GatedPattern(
         /\bservice (?:will )?resumes? /iu,
-        String.raw`^(?:(?:regular|normal|full) )?(?:bus )?service (?:will )?resumes? ${when}$`,
+        String.raw`^(?:(?:regular|normal|full) )?(?:bus )?service (?:will )?resumes? ${when}${usualSchedule}$`,
         "iu",
       ),
     ],
