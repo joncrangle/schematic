@@ -802,6 +802,14 @@
       },
       "tripBuckets": 1
     },
+    "capital-transit-juneau": {
+      "sourceHash": "a535a4d04286236cdfcb9156badff58f57ecae8d9ea239a28d03f06e3f09c3cf",
+      "generation": "01e0692de815060d96bba511524b9a2d184111ef3738f0ac0e48e3048de04b6d",
+      "scope": {
+        "hash": "8aafebf219739d877eb34956fcdcc0dc92dd3d3d7d05e5c56117cb57c5791d40",
+        "bytes": 2669
+      }
+    },
     "capmetro": {
       "sourceHash": "eeb2469b1331797f201bed3f8c8ea8664646754e70a2491d40013a3ea68d140d",
       "generation": "74fc0141df4cee179fc2a7f4d4c7d051e36a6407357c6c2cb9d65df326ab7f67",

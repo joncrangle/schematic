@@ -14,6 +14,8 @@ import mtaMarylandLightRailManifestRaw from "./us/md/mta-maryland-light-rail/man
 import mtaMarylandLightRailSchematicRaw from "./us/md/mta-maryland-light-rail/schematic.json";
 import mtaMarylandManifestRaw from "./us/md/mta-maryland/manifest.json";
 import mtaMarylandSchematicRaw from "./us/md/mta-maryland/schematic.json";
+import capitalTransitJuneauManifestRaw from "./us/ak/capital-transit-juneau/manifest.json";
+import capitalTransitJuneauSchematicRaw from "./us/ak/capital-transit-juneau/schematic.json";
 import dartFirstStateManifestRaw from "./us/de/dart-first-state/manifest.json";
 import dartFirstStateSchematicRaw from "./us/de/dart-first-state/schematic.json";
 import mckinneyAvenueStreetcarManifestRaw from "./us/tx/mckinney-avenue-streetcar/manifest.json";
@@ -1775,4 +1777,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(mtaMarylandLightRailManifestRaw, mtaMarylandLightRailSchematicRaw),
   lazyDefinition(mtaMarylandMetroManifestRaw, mtaMarylandMetroSchematicRaw),
   lazyDefinition(mtaMarylandCommuterBusManifestRaw, mtaMarylandCommuterBusSchematicRaw),
+  lazyDefinition(capitalTransitJuneauManifestRaw, capitalTransitJuneauSchematicRaw),
 ];

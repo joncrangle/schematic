@@ -1,0 +1,951 @@
+{
+  "viewBoxWidth": 2480,
+  "viewBoxHeight": 1420,
+  "lines": [
+    {
+      "id": "3317",
+      "name": "4 – Mendenhall Loop Clockwise",
+      "color": "#739dbe",
+      "points": [
+        {
+          "x": 2060,
+          "y": 1120
+        },
+        {
+          "x": 1780,
+          "y": 1120
+        },
+        {
+          "x": 1380,
+          "y": 720
+        },
+        {
+          "x": 800,
+          "y": 720
+        },
+        {
+          "x": 900,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 340
+        },
+        {
+          "x": 840,
+          "y": 280
+        },
+        {
+          "x": 440,
+          "y": 280
+        },
+        {
+          "x": 280,
+          "y": 440
+        },
+        {
+          "x": 280,
+          "y": 580
+        },
+        {
+          "x": 280,
+          "y": 600
+        },
+        {
+          "x": 400,
+          "y": 720
+        },
+        {
+          "x": 800,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "3315",
+      "name": "3 – Mendenhall Loop Counterclockwise",
+      "color": "#5c8e46",
+      "points": [
+        {
+          "x": 2060,
+          "y": 1120
+        },
+        {
+          "x": 1780,
+          "y": 1120
+        },
+        {
+          "x": 1380,
+          "y": 720
+        },
+        {
+          "x": 800,
+          "y": 720
+        },
+        {
+          "x": 900,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 340
+        },
+        {
+          "x": 840,
+          "y": 280
+        },
+        {
+          "x": 440,
+          "y": 280
+        },
+        {
+          "x": 280,
+          "y": 440
+        },
+        {
+          "x": 280,
+          "y": 580
+        },
+        {
+          "x": 280,
+          "y": 600
+        },
+        {
+          "x": 400,
+          "y": 720
+        },
+        {
+          "x": 800,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "3326",
+      "name": "8 – Downtown/Valley Express",
+      "color": "#782a3d",
+      "points": [
+        {
+          "x": 2060,
+          "y": 1120
+        },
+        {
+          "x": 1780,
+          "y": 1120
+        },
+        {
+          "x": 1380,
+          "y": 720
+        },
+        {
+          "x": 800,
+          "y": 720
+        },
+        {
+          "x": 900,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 340
+        },
+        {
+          "x": 840,
+          "y": 280
+        },
+        {
+          "x": 760,
+          "y": 280
+        },
+        {
+          "x": 760,
+          "y": 680
+        },
+        {
+          "x": 800,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "3318",
+      "name": "1 – Douglas",
+      "color": "#63368f",
+      "points": [
+        {
+          "x": 2060,
+          "y": 1120
+        },
+        {
+          "x": 1780,
+          "y": 1120
+        },
+        {
+          "x": 1780,
+          "y": 1240
+        },
+        {
+          "x": 1860,
+          "y": 1320
+        },
+        {
+          "x": 2220,
+          "y": 1320
+        }
+      ]
+    },
+    {
+      "id": "77217",
+      "name": "UAS – University of Alaska Southeast",
+      "color": "#0091d0",
+      "points": [
+        {
+          "x": 180,
+          "y": 340
+        },
+        {
+          "x": 280,
+          "y": 440
+        },
+        {
+          "x": 280,
+          "y": 580
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "x": 2060,
+      "y": 1120,
+      "lines": ["3318", "3315", "3317", "3326"],
+      "label": {
+        "x": 2087,
+        "y": 1120,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "state-museum",
+      "name": "Alaska State Museum",
+      "x": 1920,
+      "y": 1120,
+      "lines": ["3318", "3315", "3317", "3326"],
+      "label": {
+        "x": 1920,
+        "y": 1090,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "federal-building",
+      "name": "Federal Building",
+      "x": 1780,
+      "y": 1120,
+      "lines": ["3318", "3315", "3317", "3326"],
+      "label": {
+        "x": 1753,
+        "y": 1120,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "high-school",
+      "name": "Juneau-Douglas High School",
+      "x": 1680,
+      "y": 1020,
+      "lines": ["3315", "3317"],
+      "label": {
+        "x": 1705,
+        "y": 998,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hospital",
+      "name": "Bartlett Regional Hospital",
+      "x": 1580,
+      "y": 920,
+      "lines": ["3315", "3317"],
+      "label": {
+        "x": 1605,
+        "y": 898,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pioneers-home",
+      "name": "Pioneers Home",
+      "x": 1480,
+      "y": 820,
+      "lines": ["3315", "3317"],
+      "label": {
+        "x": 1505,
+        "y": 798,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "western-auto",
+      "name": "Lemon Creek / Western Auto",
+      "x": 1380,
+      "y": 720,
+      "lines": ["3315", "3317", "3326"],
+      "label": {
+        "x": 1405,
+        "y": 698,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "transportation-dept",
+      "name": "Department of Transportation",
+      "x": 1240,
+      "y": 720,
+      "lines": ["3315", "3317", "3326"],
+      "label": {
+        "x": 1240,
+        "y": 760,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fred-meyer",
+      "name": "Fred Meyer",
+      "x": 1100,
+      "y": 720,
+      "lines": ["3315", "3317", "3326"],
+      "label": {
+        "x": 1100,
+        "y": 690,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nugget-mall",
+      "name": "Nugget Mall",
+      "x": 980,
+      "y": 720,
+      "lines": ["3315", "3317"],
+      "label": {
+        "x": 980,
+        "y": 760,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "valley-transit-center",
+      "name": "Valley Transit Center",
+      "x": 800,
+      "y": 720,
+      "lines": ["3315", "3317", "3326"],
+      "label": {
+        "x": 800,
+        "y": 760,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cinema-drive",
+      "name": "Cinema Dr",
+      "x": 900,
+      "y": 560,
+      "lines": ["3315", "3317", "3326"],
+      "label": {
+        "x": 927,
+        "y": 560,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "floyd-dryden",
+      "name": "Floyd Dryden",
+      "x": 900,
+      "y": 440,
+      "lines": ["3315", "3317", "3326"],
+      "label": {
+        "x": 927,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mendenhall-river-school",
+      "name": "Mendenhall River School",
+      "x": 760,
+      "y": 280,
+      "lines": ["3317", "3326"],
+      "label": {
+        "x": 760,
+        "y": 250,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "montana-creek",
+      "name": "Montana Creek Rd",
+      "x": 520,
+      "y": 280,
+      "lines": ["3315", "3317"],
+      "label": {
+        "x": 520,
+        "y": 250,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "uas",
+      "name": "University of Alaska Southeast",
+      "x": 280,
+      "y": 440,
+      "lines": ["3315", "3317", "77217"],
+      "label": {
+        "x": 307,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "auke-bay",
+      "name": "Auke Bay",
+      "x": 280,
+      "y": 580,
+      "lines": ["3315", "3317", "77217"],
+      "label": {
+        "x": 307,
+        "y": 580,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "industrial-boulevard",
+      "name": "Industrial Blvd",
+      "x": 540,
+      "y": 720,
+      "lines": ["3315", "3317"],
+      "label": {
+        "x": 540,
+        "y": 760,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "riverside-killewich",
+      "name": "Riverside & Killewich",
+      "x": 760,
+      "y": 400,
+      "lines": ["3326"],
+      "label": {
+        "x": 733,
+        "y": 400,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dimond-park",
+      "name": "Dimond Park",
+      "x": 760,
+      "y": 560,
+      "lines": ["3326"],
+      "label": {
+        "x": 733,
+        "y": 560,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "student-housing",
+      "name": "UAS Student Housing",
+      "x": 180,
+      "y": 340,
+      "lines": ["77217"],
+      "label": {
+        "x": 180,
+        "y": 310,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "breeze-in",
+      "name": "Cordova St",
+      "x": 1780,
+      "y": 1240,
+      "lines": ["3318"],
+      "label": {
+        "x": 1753,
+        "y": 1240,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "crow-hill",
+      "name": "Crow Hill",
+      "x": 1960,
+      "y": 1320,
+      "lines": ["3318"],
+      "label": {
+        "x": 1960,
+        "y": 1290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "douglas-library",
+      "name": "Douglas Library",
+      "x": 2100,
+      "y": 1320,
+      "lines": ["3318"],
+      "label": {
+        "x": 2100,
+        "y": 1360,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "treadwell",
+      "name": "Treadwell Ice Arena",
+      "x": 2220,
+      "y": 1320,
+      "lines": ["3318"],
+      "label": {
+        "x": 2220,
+        "y": 1290,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "3317": [
+      "downtown-transit-center",
+      "state-museum",
+      "federal-building",
+      "high-school",
+      "hospital",
+      "pioneers-home",
+      "western-auto",
+      "transportation-dept",
+      "fred-meyer",
+      "nugget-mall",
+      "valley-transit-center",
+      "cinema-drive",
+      "floyd-dryden",
+      "mendenhall-river-school",
+      "montana-creek",
+      "uas",
+      "auke-bay",
+      "industrial-boulevard"
+    ],
+    "3315": [
+      "downtown-transit-center",
+      "state-museum",
+      "federal-building",
+      "high-school",
+      "hospital",
+      "pioneers-home",
+      "western-auto",
+      "transportation-dept",
+      "fred-meyer",
+      "nugget-mall",
+      "valley-transit-center",
+      "cinema-drive",
+      "floyd-dryden",
+      "montana-creek",
+      "uas",
+      "auke-bay",
+      "industrial-boulevard"
+    ],
+    "3326": [
+      "downtown-transit-center",
+      "state-museum",
+      "federal-building",
+      "western-auto",
+      "transportation-dept",
+      "fred-meyer",
+      "valley-transit-center",
+      "cinema-drive",
+      "floyd-dryden",
+      "mendenhall-river-school",
+      "riverside-killewich",
+      "dimond-park"
+    ],
+    "3318": [
+      "downtown-transit-center",
+      "state-museum",
+      "federal-building",
+      "breeze-in",
+      "crow-hill",
+      "douglas-library",
+      "treadwell"
+    ],
+    "77217": ["student-housing", "uas", "auke-bay"]
+  },
+  "stationAliases": {
+    "id:811771": "downtown-transit-center",
+    "id:811767": "state-museum",
+    "id:811670": "state-museum",
+    "id:811765": "federal-building",
+    "id:811672": "federal-building",
+    "id:811674": "high-school",
+    "id:811764": "high-school",
+    "id:811678": "hospital",
+    "id:811684": "pioneers-home",
+    "id:811686": "western-auto",
+    "id:811756": "western-auto",
+    "id:811694": "transportation-dept",
+    "id:811752": "transportation-dept",
+    "id:811696": "fred-meyer",
+    "id:811750": "fred-meyer",
+    "id:3449151": "nugget-mall",
+    "id:3449152": "nugget-mall",
+    "id:3878907": "valley-transit-center",
+    "id:3878909": "valley-transit-center",
+    "id:3878910": "valley-transit-center",
+    "id:3878913": "valley-transit-center",
+    "id:3878912": "valley-transit-center",
+    "id:3878908": "valley-transit-center",
+    "id:811704": "cinema-drive",
+    "id:811745": "cinema-drive",
+    "id:811706": "floyd-dryden",
+    "id:811743": "floyd-dryden",
+    "id:811738": "mendenhall-river-school",
+    "id:4242049": "mendenhall-river-school",
+    "id:811713": "montana-creek",
+    "id:811736": "montana-creek",
+    "id:811717": "uas",
+    "id:811732": "uas",
+    "id:811718": "auke-bay",
+    "id:811731": "auke-bay",
+    "id:811722": "industrial-boulevard",
+    "id:811726": "industrial-boulevard",
+    "id:4242052": "riverside-killewich",
+    "id:811783": "dimond-park",
+    "id:4249100": "student-housing",
+    "id:811811": "breeze-in",
+    "id:811789": "breeze-in",
+    "id:811805": "crow-hill",
+    "id:811796": "crow-hill",
+    "id:811802": "douglas-library",
+    "id:811799": "douglas-library",
+    "id:811821": "treadwell"
+  },
+  "badges": [
+    {
+      "line": "3317",
+      "num": "4",
+      "x": 680,
+      "y": 690,
+      "color": "#739dbe",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3315",
+      "num": "3",
+      "x": 630,
+      "y": 690,
+      "color": "#5c8e46",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3326",
+      "num": "8",
+      "x": 730,
+      "y": 480,
+      "color": "#782a3d",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3318",
+      "num": "1",
+      "x": 1799,
+      "y": 1301,
+      "color": "#63368f",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77217",
+      "num": "UAS",
+      "x": 178,
+      "y": 392,
+      "color": "#0091d0",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 43,
+      "maxX": 2361,
+      "minY": 188,
+      "maxY": 1418
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -134.644,
+    "refLonEast": -134.4087,
+    "refXWest": 280,
+    "refXEast": 2060,
+    "refLatNorth": 58.4035,
+    "refLatSouth": 58.2998,
+    "refYNorth": 280,
+    "refYSouth": 1120
+  },
+  "stationIndex": [
+    {
+      "id": "state-museum",
+      "schematicId": "state-museum",
+      "name": "Alaska State Museum",
+      "lat": 58.30137881,
+      "lon": -134.4150394,
+      "lines": ["3315", "3317", "3318", "3326"],
+      "platformIds": ["811670", "811767"],
+      "departureRouteIds": ["3315", "3317", "3318", "3323", "3326"]
+    },
+    {
+      "id": "auke-bay",
+      "schematicId": "auke-bay",
+      "name": "Auke Bay",
+      "lat": 58.3853,
+      "lon": -134.64427,
+      "lines": ["3315", "3317", "77217"],
+      "platformIds": ["811718", "811731"],
+      "departureRouteIds": ["3315", "3317", "77217"]
+    },
+    {
+      "id": "811678",
+      "schematicId": "hospital",
+      "name": "Bartlett Regional Hospital",
+      "lat": 58.3295,
+      "lon": -134.46562,
+      "lines": ["3315", "3317"],
+      "platformIds": ["811678"],
+      "departureRouteIds": ["3315", "3317"]
+    },
+    {
+      "id": "cinema-drive",
+      "schematicId": "cinema-drive",
+      "name": "Cinema Dr",
+      "lat": 58.38099,
+      "lon": -134.5771,
+      "lines": ["3315", "3317", "3326"],
+      "platformIds": ["811704", "811745"],
+      "departureRouteIds": ["3315", "3317", "3326", "67984"]
+    },
+    {
+      "id": "breeze-in",
+      "schematicId": "breeze-in",
+      "name": "Cordova St",
+      "lat": 58.29617,
+      "lon": -134.43217,
+      "lines": ["3318"],
+      "platformIds": ["811789", "811811"],
+      "departureRouteIds": ["3318"]
+    },
+    {
+      "id": "crow-hill",
+      "schematicId": "crow-hill",
+      "name": "Crow Hill",
+      "lat": 58.28254,
+      "lon": -134.4066,
+      "lines": ["3318"],
+      "platformIds": ["811796", "811805"],
+      "departureRouteIds": ["3318"]
+    },
+    {
+      "id": "transportation-dept",
+      "schematicId": "transportation-dept",
+      "name": "Department of Transportation",
+      "lat": 58.358912239471636,
+      "lon": -134.52798668533435,
+      "lines": ["3315", "3317", "3326"],
+      "platformIds": ["811694", "811752"],
+      "departureRouteIds": ["3315", "3317", "3323", "3326"]
+    },
+    {
+      "id": "811783",
+      "schematicId": "dimond-park",
+      "name": "Dimond Park",
+      "lat": 58.37702,
+      "lon": -134.58845,
+      "lines": ["3326"],
+      "platformIds": ["811783"],
+      "departureRouteIds": ["3326", "67984"]
+    },
+    {
+      "id": "douglas-library",
+      "schematicId": "douglas-library",
+      "name": "Douglas Library",
+      "lat": 58.27683,
+      "lon": -134.39545,
+      "lines": ["3318"],
+      "platformIds": ["811799", "811802"],
+      "departureRouteIds": ["3318"]
+    },
+    {
+      "id": "811771",
+      "schematicId": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "lat": 58.29982,
+      "lon": -134.40863,
+      "lines": ["3315", "3317", "3318", "3326"],
+      "platformIds": ["811771"],
+      "departureRouteIds": ["3315", "3317", "3318", "3323", "3326", "67984"]
+    },
+    {
+      "id": "federal-building",
+      "schematicId": "federal-building",
+      "name": "Federal Building",
+      "lat": 58.30136,
+      "lon": -134.4211,
+      "lines": ["3315", "3317", "3318", "3326"],
+      "platformIds": ["811672", "811765"],
+      "departureRouteIds": ["3315", "3317", "3318", "3323", "3326"]
+    },
+    {
+      "id": "floyd-dryden",
+      "schematicId": "floyd-dryden",
+      "name": "Floyd Dryden",
+      "lat": 58.38892,
+      "lon": -134.57037,
+      "lines": ["3315", "3317", "3326"],
+      "platformIds": ["811706", "811743"],
+      "departureRouteIds": ["3315", "3317", "3326", "67984"]
+    },
+    {
+      "id": "fred-meyer",
+      "schematicId": "fred-meyer",
+      "name": "Fred Meyer",
+      "lat": 58.35961,
+      "lon": -134.55833,
+      "lines": ["3315", "3317", "3326"],
+      "platformIds": ["811696", "811750"],
+      "departureRouteIds": ["3315", "3317", "3323", "3326"]
+    },
+    {
+      "id": "industrial-boulevard",
+      "schematicId": "industrial-boulevard",
+      "name": "Industrial Blvd",
+      "lat": 58.37084,
+      "lon": -134.60574,
+      "lines": ["3315", "3317"],
+      "platformIds": ["811722", "811726"],
+      "departureRouteIds": ["3315", "3317"]
+    },
+    {
+      "id": "high-school",
+      "schematicId": "high-school",
+      "name": "Juneau-Douglas High School",
+      "lat": 58.30468,
+      "lon": -134.42685,
+      "lines": ["3315", "3317"],
+      "platformIds": ["811674", "811764"],
+      "departureRouteIds": ["3315", "3317"]
+    },
+    {
+      "id": "western-auto",
+      "schematicId": "western-auto",
+      "name": "Lemon Creek / Western Auto",
+      "lat": 58.35192,
+      "lon": -134.4912,
+      "lines": ["3315", "3317", "3326"],
+      "platformIds": ["811686", "811756"],
+      "departureRouteIds": ["3315", "3317", "3323", "3326"]
+    },
+    {
+      "id": "mendenhall-river-school",
+      "schematicId": "mendenhall-river-school",
+      "name": "Mendenhall River School",
+      "lat": 58.4,
+      "lon": -134.58085,
+      "lines": ["3317", "3326"],
+      "platformIds": ["4242049", "811738"],
+      "departureRouteIds": ["3317", "3326", "67984"]
+    },
+    {
+      "id": "montana-creek",
+      "schematicId": "montana-creek",
+      "name": "Montana Creek Rd",
+      "lat": 58.40521,
+      "lon": -134.59644,
+      "lines": ["3315", "3317"],
+      "platformIds": ["811713", "811736"],
+      "departureRouteIds": ["3315", "3317"]
+    },
+    {
+      "id": "nugget-mall",
+      "schematicId": "nugget-mall",
+      "name": "Nugget Mall",
+      "lat": 58.36338,
+      "lon": -134.57869,
+      "lines": ["3315", "3317"],
+      "platformIds": ["3449151", "3449152"],
+      "departureRouteIds": ["3315", "3317", "3323"]
+    },
+    {
+      "id": "811684",
+      "schematicId": "pioneers-home",
+      "name": "Pioneers Home",
+      "lat": 58.34446,
+      "lon": -134.49528,
+      "lines": ["3315", "3317"],
+      "platformIds": ["811684"],
+      "departureRouteIds": ["3315", "3317"]
+    },
+    {
+      "id": "4242052",
+      "schematicId": "riverside-killewich",
+      "name": "Riverside & Killewich",
+      "lat": 58.39038,
+      "lon": -134.58349,
+      "lines": ["3326"],
+      "platformIds": ["4242052"],
+      "departureRouteIds": ["3326", "67984"]
+    },
+    {
+      "id": "811821",
+      "schematicId": "treadwell",
+      "name": "Treadwell Ice Arena",
+      "lat": 58.27495,
+      "lon": -134.38993,
+      "lines": ["3318"],
+      "platformIds": ["811821"],
+      "departureRouteIds": ["3318"]
+    },
+    {
+      "id": "4249100",
+      "schematicId": "student-housing",
+      "name": "UAS Student Housing",
+      "lat": 58.392745716110454,
+      "lon": -134.64002111959664,
+      "lines": ["77217"],
+      "platformIds": ["4249100"],
+      "departureRouteIds": ["77217"]
+    },
+    {
+      "id": "uas",
+      "schematicId": "uas",
+      "name": "University of Alaska Southeast",
+      "lat": 58.38871,
+      "lon": -134.6424,
+      "lines": ["3315", "3317", "77217"],
+      "platformIds": ["811717", "811732"],
+      "departureRouteIds": ["3315", "3317", "77217"]
+    },
+    {
+      "id": "3878907",
+      "schematicId": "valley-transit-center",
+      "name": "Valley Transit Center",
+      "lat": 58.3725,
+      "lon": -134.59078,
+      "lines": ["3315", "3317", "3326"],
+      "platformIds": ["3878908", "3878909", "3878910", "3878912", "3878913"],
+      "departureRouteIds": ["3315", "3317", "3323", "3326", "67984"]
+    }
+  ]
+}
