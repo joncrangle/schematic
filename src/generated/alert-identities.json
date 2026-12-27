@@ -1691,24 +1691,24 @@
       "tripBuckets": 2
     },
     "green-bay-metro": {
-      "sourceHash": "9f154280f7671b788459fe4c909a34cda880b51bf09076471fa89c0a93d4a2f1",
-      "generation": "e5a4693ecd0c86ca20d5dd922f47a329d2080b141ea670bea05b4977357537e7",
+      "sourceHash": "670754acd0dc770dc86cef993b76f02c7ab7157d33f2acbdf38e4f56c980cdf5",
+      "generation": "d49550e7b0441b6392212f8eda184db0f05cfdfe36af1379222e67581cc880fe",
       "trips": {
         "0": {
-          "hash": "4e27146da9358e16d23ff000c2b6bf37d8daf12c3f51e2818d2d1b72d6e43712",
-          "bytes": 49647
+          "hash": "4f1029d9c2f116bab4129595002fecb693af101a52e67d2b601e4b50291c058e",
+          "bytes": 48257
         },
         "1": {
-          "hash": "719c8806e874df0cf9f8ccdfe2251a823846f7e5232eb066e29cd38089f68501",
-          "bytes": 49804
+          "hash": "c78d5188bffaff232c2115b9155dfc9ec9bb2924a53e4a0e606fba7bf7a7bc15",
+          "bytes": 48299
         },
         "2": {
-          "hash": "9d93f37cf1c64993409e1bd947a3a6242f46c696b4e31fe2d66c9785d01346c6",
-          "bytes": 49806
+          "hash": "568bf04b2cbc1e2ff53d39b49e4d79948e0de7e3204c55649c216f6aee6fc329",
+          "bytes": 48402
         },
         "3": {
-          "hash": "820019b64f8ccc58de8c122c149a162061c5825ef16b6ea3505fecc4dde21299",
-          "bytes": 49446
+          "hash": "e327b585bcfa946d09854b06bfba1ed23f00a88a17bc63aaffd862e53818eb0d",
+          "bytes": 47944
         }
       },
       "tripBuckets": 4
