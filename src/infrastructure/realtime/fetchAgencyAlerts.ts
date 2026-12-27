@@ -54,6 +54,7 @@ import {
   type AlertFeedContext,
 } from "./alertFeedAdapters";
 import { detectHostingTarget, type HostingTarget } from "~/infrastructure/env/hostingTarget";
+import { onlyUnlistedRoutes } from "~/domain/alerts/unlistedRoutes";
 import type { TripRouteLookup } from "~/domain/surface/boarding";
 import type { RequestScopedEffectCache } from "~/domain/requestScopedEffectCache";
 import { AlertIdentityUnavailable } from "~/infrastructure/alerts/staticAlertIdentities";
@@ -188,7 +189,7 @@ export function fetchAgencyAlerts(
                 alerts: feed.alerts.map((alert) => withSharedReading(alert, agencyLocale, locale)),
               },
               source,
-              options.now(),
+              options,
             ),
             source,
           })),
@@ -614,7 +615,11 @@ function watchLookups(options: FetchAgencyAlertsOptions) {
 }
 
 /** The manifest alone decides this, whatever the upstream document claims. */
-function markSourceCoverage(feed: DecodedFeed, source: AlertSource, now: number): DecodedFeed {
+function markSourceCoverage(
+  feed: DecodedFeed,
+  source: AlertSource,
+  options: FetchAgencyAlertsOptions,
+): DecodedFeed {
   const routeIds = publisherRouteIds(source);
   // Every BusTime bulletin names its own routes, and `routeStops` lists the routes that were read.
   const readRouteIds =
@@ -622,9 +627,13 @@ function markSourceCoverage(feed: DecodedFeed, source: AlertSource, now: number)
       ? Object.keys(source.routeStops)
       : undefined;
   const systemRouteIds = source.type === "json" ? source.systemRouteIds : undefined;
-  const notices = advisoryBoardNotices(feed.alerts, source, now).map((alert) =>
-    systemRouteIds && selectsNothing(alert) ? { ...alert, routeIds: systemRouteIds } : alert,
-  );
+  const notices = advisoryBoardNotices(feed.alerts, source, options.now()).map((alert) => {
+    if (!selectsNothing(alert)) return alert;
+    // GTFS-RT may have selected the whole agency, which decodes to nothing selected.
+    const unlisted = source.type === "gtfs-rt" ? undefined : unlistedRoutesOf(alert, options);
+    const stated = unlisted ?? systemRouteIds;
+    return stated ? { ...alert, routeIds: stated } : alert;
+  });
   const selected = source.type === "gtfs-rt" ? routeIds : readRouteIds;
   if (selected)
     return { ...feed, alerts: notices.map((alert) => asSelectedRoutes(alert, selected)) };
@@ -637,6 +646,28 @@ function markSourceCoverage(feed: DecodedFeed, source: AlertSource, now: number)
       routesFixed: routeIds ? true : undefined,
     })),
   };
+}
+
+/** The excluded routes that an unselective notice's words are only about. */
+function unlistedRoutesOf(alert: GenericAlert, options: FetchAgencyAlertsOptions) {
+  const { excludedRouteIds, stationIndex, schematic, manifest } = options;
+  // Without the station index, a listed route of the same number could go unseen.
+  if (!excludedRouteIds?.length || !stationIndex?.length) return undefined;
+  if (alert.agencyWide || alert.stopScoped || alert.sourceFields?.advisoryBoard) return undefined;
+  const { lineIds = [], routeNames = {} } = manifest?.alertInterpretation ?? {};
+  return onlyUnlistedRoutes(alert, {
+    excludedRouteIds,
+    listed: [
+      ...lineIds,
+      ...Object.entries(routeNames).flatMap(([id, names]) => [id, ...names]),
+      ...(schematic?.lines ?? []).flatMap(({ id, name }) => [id, name]),
+      ...stationIndex.flatMap(({ lines, departureRouteIds = [] }) => [
+        ...lines,
+        ...departureRouteIds,
+      ]),
+    ],
+    manifest,
+  });
 }
 
 const selectsNothing = (alert: GenericAlert) =>

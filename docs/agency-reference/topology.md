@@ -194,7 +194,8 @@ these paths. Other alert parsers are not route-filtered.
 
 **`excludedRouteIds`** drops raw route IDs, with their trips and exclusive
 stops, before folding. Use it for booking-only or non-service routes, and record
-the rider-tool evidence for each one.
+the rider-tool evidence for each one. An alert that selects nothing and whose words are
+[only about excluded routes](alert-sources.md#notices-about-excluded-routes) reaches those routes alone.
 
 ## Seeding
 

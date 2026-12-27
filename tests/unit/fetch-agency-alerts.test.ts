@@ -134,6 +134,54 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     expect(snapshot.alerts).toMatchObject([{ id: "trip", affectedRouteIds: ["A"] }]);
   });
 
+  it.each([
+    ["only an excluded route", "", ["90-SAM"]],
+    ["a wider loss beside it", " All other service is also suspended.", undefined],
+    ["a listed route beside it", " Route 5 will not be operating either.", undefined],
+    ["a number that a listed route shares", "", undefined, "90A-SAM"],
+  ])("bounds a notice that names no selector by its words: %s", async (...row) => {
+    const [, rest, routeIds, listed = "5-SAM"] = row;
+    const text = `Due to snow, route 90 Lake/Hill is cancelled today.${rest} Sample Transit thanks you for your patience.`;
+    const snapshot = await Effect.runPromise(
+      fetchAgencyAlerts({
+        agencyId: "sample",
+        manifest: makeTestManifest({ name: "Sample Transit" }),
+        excludedRouteIds: ["90-SAM"],
+        stationIndex: makeStationSchematic(["Hub"], listed).stationIndex,
+        sources: [
+          {
+            type: "json",
+            parser: "rendered-advisory-board",
+            url: `https://sample.test/board?${encodeURIComponent(row.join())}`,
+          },
+        ],
+        fetch: vi.fn(async () =>
+          Response.json([
+            {
+              uniqueId: "1",
+              alertDescriptions: [{ text }],
+              alertEntityAffecteds: [],
+              alertPeriods: [],
+              renderedAlert: {
+                message: { header: "", description: text },
+                effect: { token: "NO_SERVICE", displayText: "No Service" },
+              },
+            },
+          ]),
+        ),
+        now: () => NOW,
+        timeZone: "America/Vancouver",
+      }),
+    );
+    expect(snapshot.alerts).toEqual([
+      expect.objectContaining({
+        severity: "severe",
+        scope: routeIds ? "route" : "network",
+        affectedRouteIds: routeIds,
+      }),
+    ]);
+  });
+
   it("keeps an unchanged shared feed stale after a failed trip lookup dropped a trip", async () => {
     const fake = createFakeConditionalCache();
     const bytes = encodeFeed(NOW / 1000, [

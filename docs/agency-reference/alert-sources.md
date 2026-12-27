@@ -92,6 +92,25 @@ holds every push: a failed page, an old board, a proxy's `Warning` for a last
 good copy, which is how a daemon serves its partial reads, or an `emptyIsStale`
 feed read empty with nothing to push beside it.
 
+#### Notices about excluded routes
+
+A notice that selects no route, stop or trip covers the whole agency, or the
+`systemRouteIds` of a `json` source that declares them. The exception is one
+whose words are only about routes in
+[`excludedRouteIds`](topology.md#static-topology-options). It keeps its rating on
+those routes alone, so it shows without pushing to anyone else. This needs all of:
+
+- An excluded ID that is a number and a suffix the listed IDs share, such as
+  `162-PRG`, where no listed route has that number. Other IDs often differ from
+  the number riders see.
+- An English sentence saying that route has no service, and nothing else but
+  its return, thanks or a link. Any other sentence, route or language leaves
+  the notice as wide as before.
+- A source other than `gtfs-rt`, whose notice may have selected the agency.
+
+A number that is only missing from the timetable never counts, because it may be
+a newer or renumbered route.
+
 ### Authoritative sources
 
 Declare `authoritative: true` on a `gtfs-rt`, `json`, `rss` or `web` source that
