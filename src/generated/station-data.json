@@ -1653,7 +1653,7 @@
       "lastServiceDate": "20501230"
     },
     "valley-metro-roanoke": {
-      "feedHash": "406387776e19c6cef931b8280bf8d15bda609760507ca2ac2081aa8fbbe1679f",
+      "feedHash": "4a11f1c2d4c241543e55c1a9437e271a1fa5f772df02a198cc92adc6d86e2c40",
       "lastServiceDate": "20991231"
     },
     "valley-regional-transit": {
@@ -1781,13 +1781,8 @@
       "lastServiceDate": "20271231"
     },
     "worcester-wrta": {
-      "feedHash": "1dbeab3a20e04be20cfe3aac9277edde053dcefe11d2c16a0a9abddc02841e0a",
-      "lastServiceDate": "20270326",
-      "pending": {
-        "feedHash": "b28b472f5cdc2f8b745006c696c96bf6c31dac29b96368d73f3d40d2fbd6dcfb",
-        "effective": "20261227",
-        "estimatedWrites": 5
-      }
+      "feedHash": "b28b472f5cdc2f8b745006c696c96bf6c31dac29b96368d73f3d40d2fbd6dcfb",
+      "lastServiceDate": "20270327"
     },
     "wrta": {
       "feedHash": "702de2b467a4112eab725b02bde7537a18dfc7f7923732eba8a22242db936002",
