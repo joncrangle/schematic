@@ -558,7 +558,7 @@
       "lon": -119.48062,
       "lines": ["1-KEL"],
       "platformIds": ["103022", "103023"],
-      "departureRouteIds": ["1-KEL", "16-KEL", "5-KEL"]
+      "departureRouteIds": []
     },
     {
       "id": "okanagan-college",
@@ -568,7 +568,7 @@
       "lon": -119.47932,
       "lines": ["1-KEL", "8-KEL"],
       "platformIds": ["103028", "103030", "103457"],
-      "departureRouteIds": ["1-KEL", "12-KEL", "4-KEL", "8-KEL", "88-KEL"]
+      "departureRouteIds": ["12-KEL", "4-KEL", "8-KEL", "88-KEL"]
     },
     {
       "id": "orchard-park",

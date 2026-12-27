@@ -115,6 +115,11 @@
         "date": "2026-12-25",
         "text": "There will be no bus service on Christmas Day.",
         "url": "https://www.harrisonburgva.gov/city-holidays"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There will be no bus service on New Year's Day (January 1).",
+        "url": "https://www.harrisonburgva.gov/city-holidays"
       }
     ],
     "datedSentencesTimezone": "America/New_York",

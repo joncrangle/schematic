@@ -4558,8 +4558,7 @@
             "IRV": {
               "stopId": "IRV",
               "name": "Irvine",
-              "timeZone": "America/Los_Angeles",
-              "headsign": "Irvine"
+              "timeZone": "America/Los_Angeles"
             },
             "JAN": {
               "stopId": "JAN",
@@ -5319,8 +5318,7 @@
             "OSD": {
               "stopId": "OSD",
               "name": "Oceanside",
-              "timeZone": "America/Los_Angeles",
-              "headsign": "Oceanside"
+              "timeZone": "America/Los_Angeles"
             },
             "OTM": {
               "stopId": "OTM",
@@ -5917,8 +5915,7 @@
             "SNC": {
               "stopId": "SNC",
               "name": "San Juan Capistrano Amtrak Station",
-              "timeZone": "America/Los_Angeles",
-              "headsign": "San Juan Capistrano"
+              "timeZone": "America/Los_Angeles"
             },
             "SND": {
               "stopId": "SND",
@@ -8365,22 +8362,6 @@
               "routeId": "42991",
               "directionId": 1
             },
-            "1564": {
-              "routeId": "78",
-              "directionId": 1
-            },
-            "1566": {
-              "routeId": "78",
-              "directionId": 1
-            },
-            "1591": {
-              "routeId": "78",
-              "directionId": 0
-            },
-            "1593": {
-              "routeId": "78",
-              "directionId": 0
-            },
             "1689": {
               "routeId": "61",
               "directionId": 0
@@ -8388,38 +8369,6 @@
             "1697": {
               "routeId": "61",
               "directionId": 0
-            },
-            "1765": {
-              "routeId": "78",
-              "directionId": 0
-            },
-            "1769": {
-              "routeId": "78",
-              "directionId": 0
-            },
-            "1770": {
-              "routeId": "78",
-              "directionId": 1
-            },
-            "1774": {
-              "routeId": "78",
-              "directionId": 1
-            },
-            "1777": {
-              "routeId": "78",
-              "directionId": 0
-            },
-            "1785": {
-              "routeId": "78",
-              "directionId": 0
-            },
-            "1786": {
-              "routeId": "78",
-              "directionId": 1
-            },
-            "1790": {
-              "routeId": "78",
-              "directionId": 1
             },
             "1794": {
               "routeId": "78",

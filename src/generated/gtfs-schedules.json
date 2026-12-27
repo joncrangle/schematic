@@ -1040,17 +1040,17 @@
     "dekalb-public-transit": {
       "sourceHash": "0b4ce25eba5453d83e47369d9eb1a0b324b9a6d80ff9519b2ab7b07ebf71a579",
       "serviceDates": {
-        "from": "20261224",
+        "from": "20261226",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "6cd7b297a8b8735ebf11a5ae4901f24c3963077c4ea732d277e4ec7d45db04d0",
-          "bytes": 210975
+          "hash": "7f17febc5a29e28af747dbee0d91648d9440328a7fa0dc03b39299992ddef5e5",
+          "bytes": 253912
         },
         {
-          "hash": "2b02d6be292abe68708b742abe3c89f45253d8c677b4104ac6d38ab18f435f4e",
-          "bytes": 236231
+          "hash": "3205d0ed95881447fe632d19fbaa5c55b9a32d1723c3e1185d154d801f27f058",
+          "bytes": 182783
         }
       ],
       "routes": {
@@ -1070,7 +1070,7 @@
           0
         ],
         "14096": [
-          1
+          0
         ],
         "14097": [
           1
@@ -2408,8 +2408,8 @@
       },
       "packs": [
         {
-          "hash": "7529379682154fe9099f5aeb976d4949e4df85f2f24a35928485dd103af7faf8",
-          "bytes": 13438
+          "hash": "2c273c4f386c5134d1a7d717e46febd4e344704de01fd2ef0f42a794ab9e8e0f",
+          "bytes": 12119
         }
       ],
       "routes": {
@@ -2670,57 +2670,53 @@
     "marta-bus": {
       "sourceHash": "a3843ef1cef80d3b512e8fe1190fa2409c0112660c6ab71613fd481cb0775e63",
       "serviceDates": {
-        "from": "20261224",
+        "from": "20261225",
         "to": "20270416"
       },
       "packs": [
         {
-          "hash": "e69fe888745c8cbf2b5a145fb72f40dce47e8f61ac37b28a4134d70f03ad7b6d",
-          "bytes": 216899
+          "hash": "f94d73d221c7955760afa6385f939ca7c1fb05da7fe7be953781ea4ba47ed825",
+          "bytes": 250221
         },
         {
-          "hash": "466b2ace8cf9d224314952ce3e9bc099627181f5f15a4746385434cddbbd1b59",
-          "bytes": 225639
+          "hash": "15494b37913fdeca57dd57401e559f4142e90491772ae732f0937f5e81c3c71f",
+          "bytes": 165987
         },
         {
-          "hash": "0aef0a85818e8bced8138a91592eae541978dcfb06136be10f3a6221bd57668f",
-          "bytes": 224911
+          "hash": "95cd8705ecd22772e7da6412175fbf9b4ed204ab7276061dd6e320f424a5af87",
+          "bytes": 250906
         },
         {
-          "hash": "53d613ddef22330515467103f6445a4eccaa6ac2f332337748ee45c205803625",
-          "bytes": 256423
+          "hash": "b754fc619b3238ecae0b7454c0653509e552a451526ee10e9d8f70c12f1ddf8d",
+          "bytes": 261949
         },
         {
-          "hash": "c161948e158fe59c5c0c7bea855396bcfff372ff03b622ba87195c4f68339ab7",
-          "bytes": 257280
+          "hash": "ecfba2a9e62ce0fa5624f5a3e19a94d9078a3130a7ac537a8c01c26a9e9cdaf3",
+          "bytes": 228861
         },
         {
-          "hash": "d76703dd15d14ab9bf454fd9c980f041a34c2ce08aea8360b61c7db2e3b7a852",
-          "bytes": 235220
+          "hash": "0179799514bebc8e4404715ff4f30dc67534328d19c708ee22a8cf644b98683f",
+          "bytes": 256711
         },
         {
-          "hash": "4ab48862fde10097a385aee70560895313bb8c75deaba05c9978c3c16f438be6",
-          "bytes": 206903
+          "hash": "6caaf9bbcc2f544e4b121586ba54470306d04595bd2583f7cac98578765fde17",
+          "bytes": 260873
         },
         {
-          "hash": "0c51d6d25fb793fd4626c0d55173e3662a6d0151a35b7b316495158e0914f9a8",
-          "bytes": 231113
+          "hash": "478e6d1ce77d8c35d01185914296927eb2bce1323fc4b771f6aee856c1ce2b45",
+          "bytes": 259267
         },
         {
-          "hash": "184ae131403e93469fb23fc22eedf7448cfe5d3cf449c3c4ed553ff503b32ab8",
-          "bytes": 242417
+          "hash": "afb07289cd9f336c83d17a8cf76d2f88855e6cb1d19ce729d3b593733809d445",
+          "bytes": 259496
         },
         {
-          "hash": "9dc198a73eff4d84e5e129043637f786f446bc0fedaef3bc5e3087473d877917",
-          "bytes": 248650
+          "hash": "fa43f670422eb36ceff565d8ed90fb0eb9069b02f6b67bc2fac49d23e3455f82",
+          "bytes": 257330
         },
         {
-          "hash": "6b24a5493ce95fcd6abe294d6b0f70440c12bd0b5b77e1a03ff8ccda6404c439",
-          "bytes": 234427
-        },
-        {
-          "hash": "5315cab0aec2621bd1ca4e64f09b8fc776f393ff71871358e7c92535e8a4780c",
-          "bytes": 206051
+          "hash": "24356c6c45e036d784c7b0ce16fd882a5c34420e15720afc103013320f07b472",
+          "bytes": 158339
         }
       ],
       "routes": {
@@ -2740,7 +2736,7 @@
           0
         ],
         "30058": [
-          1
+          0
         ],
         "30059": [
           1
@@ -2767,7 +2763,7 @@
           2
         ],
         "30067": [
-          3
+          2
         ],
         "30068": [
           3
@@ -2785,13 +2781,13 @@
           3
         ],
         "30073": [
-          4
+          3
         ],
         "30074": [
-          4
+          3
         ],
         "30075": [
-          4
+          3
         ],
         "30076": [
           4
@@ -2815,7 +2811,7 @@
           4
         ],
         "30083": [
-          5
+          4
         ],
         "30084": [
           5
@@ -2833,13 +2829,13 @@
           5
         ],
         "30089": [
-          6
+          5
         ],
         "30090": [
-          6
+          5
         ],
         "30091": [
-          6
+          5
         ],
         "30092": [
           6
@@ -2854,19 +2850,19 @@
           6
         ],
         "30096": [
-          7
+          6
         ],
         "30097": [
-          7
+          6
         ],
         "30098": [
-          7
+          6
         ],
         "30099": [
-          7
+          6
         ],
         "30100": [
-          7
+          6
         ],
         "30101": [
           7
@@ -2875,25 +2871,25 @@
           7
         ],
         "30103": [
-          8
+          7
         ],
         "30104": [
-          8
+          7
         ],
         "30106": [
-          8
+          7
         ],
         "30107": [
-          8
+          7
         ],
         "30108": [
-          8
+          7
         ],
         "30110": [
-          8
+          7
         ],
         "30111": [
-          8
+          7
         ],
         "30112": [
           8
@@ -2902,70 +2898,70 @@
           8
         ],
         "30114": [
-          9
+          8
         ],
         "30115": [
-          9
+          8
         ],
         "30116": [
-          9
+          8
         ],
         "30117": [
-          9
+          8
         ],
         "30118": [
-          9
+          8
         ],
         "30119": [
-          9
+          8
         ],
         "30120": [
-          9
+          8
         ],
         "30121": [
-          10
+          9
         ],
         "30122": [
-          10
+          9
         ],
         "30123": [
-          10
+          9
         ],
         "30124": [
-          10
+          9
         ],
         "30125": [
-          10
+          9
         ],
         "30126": [
-          10
+          9
         ],
         "30127": [
-          10
+          9
         ],
         "30128": [
-          10
+          9
         ],
         "30129": [
-          11
+          9
         ],
         "30130": [
-          11
+          10
         ],
         "30131": [
-          11
+          10
         ],
         "30144": [
-          11
+          10
         ],
         "30145": [
-          11
+          10
         ],
         "30472": [
-          11
+          10
         ],
         "30473": [
-          11
+          10
         ]
       },
       "routeAliases": {
@@ -3678,15 +3674,15 @@
       }
     },
     "ny-waterway": {
-      "sourceHash": "16791cae59e721ccf4f63c466e7ccdbfc30f5c7dac420b5e55dfac3fca9c374e",
+      "sourceHash": "f44a63493b5a03ff5d9be5cd81f01d01bdc6dc0a803f40f96dd8a80f5d590fcb",
       "serviceDates": {
-        "from": "20261217",
+        "from": "20261226",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "73339b17cfaebc186ecc86728c61d4f532009f87b81d83de087d20c9c27c68d9",
-          "bytes": 72709
+          "hash": "563048fdd39f42b754a172075a7fddb18cb77fddba604d9eb8bce8a33b3740e1",
+          "bytes": 72697
         }
       ],
       "routes": {
@@ -3854,15 +3850,15 @@
       }
     },
     "pasadena-transit": {
-      "sourceHash": "063526253d75f35eb885c7623025afa9d74ef33dc2a2a91312fa80c7d992a2b6",
+      "sourceHash": "d2cd4f9fefec70d36fdd2228ddb2baaba06c0255a56570656d1a5ac8d617d57c",
       "serviceDates": {
-        "from": "20261225",
+        "from": "20261226",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "91757421db6d6d42ff6204d46fa36a8bf821fc5818bf7460140fef211b35168e",
-          "bytes": 160496
+          "hash": "857f48846a27ee26351d5afe7923b2eddb4f873509e0bb811853ef15ac9a67a9",
+          "bytes": 159183
         }
       ],
       "routes": {
@@ -5720,40 +5716,40 @@
       },
       "packs": [
         {
-          "hash": "28563c0509c43f9d3aa6ca48f04a3ebaf1004d8d392c82a00fa6dd8f22d65e96",
-          "bytes": 252939
+          "hash": "5238bbb57af72a851900f3d978df052250b50bd7a3c2c5497d475dc52eb848ef",
+          "bytes": 249004
         },
         {
-          "hash": "c18967bc1f6eb749cf2ebcb716ea9ab71337b4c4bf353c7465212546a67d02bb",
-          "bytes": 254446
+          "hash": "675bf8363403815ece465508106b93d4cdd8824315c5c4cc3f9a3cffb7e33ba4",
+          "bytes": 232732
         },
         {
-          "hash": "8e9736e1b0299a7d1c71b8fdb385c28f867b5ecf0dc7fba20252588e0bbaee29",
-          "bytes": 241199
+          "hash": "6f66c6938c60c6bbd600b5e25339605316b0755c397362a8f7dd828c172bafa3",
+          "bytes": 231305
         },
         {
-          "hash": "ea4356c52be066813534ad4257585ee9f07ef7bc39c02d595de85322447d5c70",
-          "bytes": 256600
+          "hash": "5d6e8a9f58675a1ab15ddf13bf7edb35328ef152df4558f9b64fcb439cd2ccd3",
+          "bytes": 245460
         },
         {
-          "hash": "43ca98223d2f17b15189f3bd7350e702afca0eb587d06e11afa34c3c819b0ec8",
-          "bytes": 205216
+          "hash": "fe161ad4f509fbba9f29c2ef08f9a2013450cc30c33288f0c1321061f5ee5fcf",
+          "bytes": 248452
         },
         {
-          "hash": "cd6b04900acd62c39bb6b4f2ac54555ff8697c1420b81a5decddb41df3f66085",
-          "bytes": 215645
+          "hash": "b4cf7857d40f51df8d1edb6dcb536bce633a4ea32bac34765e91a1f9282ba9c1",
+          "bytes": 244284
         },
         {
-          "hash": "6715adb3c421e848a5e4ad0f8c7daea43ab9b4014395e32311f68483704c4dc0",
-          "bytes": 248892
+          "hash": "0290aaeffefa3bd4d78ae85c56d1e732840eff562aa312f457b3578f794c80ec",
+          "bytes": 230084
         },
         {
-          "hash": "42ba3bde80de9a56c3dadb7eccf2ec975046fdcdf918af09c62438144f045a08",
-          "bytes": 246836
+          "hash": "8ea11d5ba93e394565e1d2564127d4dc335ed543b0e84740a64dec3a4b6474c2",
+          "bytes": 208475
         },
         {
-          "hash": "1d84e8f58ef79cf0625531515a6e6e5afcc2421b597aecb63b97a95c3b65f411",
-          "bytes": 243637
+          "hash": "87496c8e739d915992d4344d314ad1bd18f868de2003bfd531718686eb7bdae8",
+          "bytes": 182275
         }
       ],
       "routes": {
@@ -5767,7 +5763,7 @@
           3
         ],
         "5": [
-          5
+          4
         ],
         "6": [
           5
@@ -5785,7 +5781,7 @@
           0
         ],
         "14": [
-          1
+          0
         ],
         "15": [
           1
@@ -5860,7 +5856,7 @@
           5
         ],
         "61": [
-          6
+          5
         ],
         "71": [
           6
@@ -5872,16 +5868,16 @@
           6
         ],
         "75": [
-          7
+          6
         ],
         "76": [
-          7
+          6
         ],
         "77": [
-          7
+          6
         ],
         "78": [
-          7
+          6
         ],
         "80": [
           7
@@ -5893,16 +5889,16 @@
           7
         ],
         "83": [
-          8
+          7
         ],
         "84": [
-          8
+          7
         ],
         "85": [
-          8
+          7
         ],
         "86": [
-          8
+          7
         ],
         "88": [
           8
@@ -6088,82 +6084,82 @@
           5
         ],
         "613": [
-          6
+          5
         ],
         "614": [
-          6
+          5
         ],
         "616": [
-          6
+          5
         ],
         "618": [
-          6
+          5
         ],
         "620": [
-          6
+          5
         ],
         "624": [
-          6
+          5
         ],
         "640": [
-          6
+          5
         ],
         "644": [
-          6
+          5
         ],
         "650": [
-          6
+          5
         ],
         "653": [
-          6
+          5
         ],
         "656": [
-          6
+          5
         ],
         "660": [
-          6
+          5
         ],
         "664": [
-          6
+          5
         ],
         "665": [
-          6
+          5
         ],
         "670": [
-          6
+          5
         ],
         "671": [
-          6
+          5
         ],
         "672": [
-          6
+          5
         ],
         "673": [
-          6
+          5
         ],
         "674": [
-          6
+          5
         ],
         "675": [
-          6
+          5
         ],
         "676": [
-          6
+          5
         ],
         "677": [
-          6
+          5
         ],
         "678": [
-          6
+          5
         ],
         "683": [
-          6
+          5
         ],
         "684": [
-          6
+          5
         ],
         "689": [
-          6
+          5
         ],
         "690": [
           6
@@ -6563,15 +6559,15 @@
       }
     },
     "santa-clarita-transit": {
-      "sourceHash": "bb33b6fc23e6c78c3099f9fd1aff190929b14ae231113efe2e5eed57d7443d1b",
+      "sourceHash": "eac739ea77e82a7f214f390fa0c1c7545e56eed5c29b6698d955a0a7a7fe07a3",
       "serviceDates": {
-        "from": "20261201",
+        "from": "20261225",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "4c4b1a1e34a3b645bc7a6770cbd8f05c9dcd4a226228cf44e56c7886c6d117e5",
-          "bytes": 138445
+          "hash": "fd2a51ff15b86f73a0627422feba0b94beeef8bb5d19d749c0d02961c663ae22",
+          "bytes": 138420
         }
       ],
       "routes": {
@@ -6904,15 +6900,15 @@
       }
     },
     "slo-transit": {
-      "sourceHash": "4b78e9fb8daa62f8380153783e073bdd3fdf519c138ece0c9957e5f55c0452d8",
+      "sourceHash": "142b86fcd7d2084122bc8db19e252176efc82fbd058a8f75f359b2c504d5163e",
       "serviceDates": {
-        "from": "20261224",
+        "from": "20261226",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "7da0a4aa54d4d1d443b5525f4724faee2631f090b630f6dd40795594b74930e8",
-          "bytes": 16850
+          "hash": "92347a98eb061cd9fdd933a33c2e57b3c87a6ffe7cf5604d37389aab7a4a37fe",
+          "bytes": 15960
         }
       ],
       "routes": {
@@ -6946,15 +6942,15 @@
       }
     },
     "soltrans": {
-      "sourceHash": "7ac02cd67b36d755ebe97b503ac0a0e187b4e0c6b1ce51cf1f25a6a9b79168fa",
+      "sourceHash": "6cd92fa01a5901f8370d5595c8cf5f39f34d9a206b99e85b430389a86a2cea33",
       "serviceDates": {
-        "from": "20261224",
+        "from": "20260901",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "7467db2a71733d28909a22de4dfe8103924330c4c82dab9e6cb5c62714ad70e4",
-          "bytes": 42669
+          "hash": "53804f750ffc11c33435c99f845972d90ef3631f09df3629b2af90fdc7c757d4",
+          "bytes": 38135
         }
       ],
       "routes": {
@@ -7753,15 +7749,15 @@
       }
     },
     "tarta": {
-      "sourceHash": "c98b60886a1504c12e11e0c72b5f3f6239cc4c2d07a6aca3a5839100b5d54515",
+      "sourceHash": "0cfbc8831679df7c3f86f0dffb6da37b63fc4883e0813db57734db943f61785f",
       "serviceDates": {
         "from": "20260101",
-        "to": "20271216"
+        "to": "20271226"
       },
       "packs": [
         {
-          "hash": "5f759d188aa37aa83fd8519fb81644c86dab9c92b848aa7715359da5240d9533",
-          "bytes": 87627
+          "hash": "f06c8dfa496b27bec1726705c01936ec1b96f494c5d009d842d137fe5cebb016",
+          "bytes": 85792
         }
       ],
       "routes": {
@@ -8651,19 +8647,15 @@
       }
     },
     "valley-regional-transit": {
-      "sourceHash": "65d68bd17a10b77b62c0b6decedba6b5110e59852de87b65f674be5848541ae6",
+      "sourceHash": "eaa5ca161138bcfbfcb698f33dc982e98e45d992e4c4a1a78ee735ce9ef12823",
       "serviceDates": {
         "from": "20260608",
         "to": "20271222"
       },
       "packs": [
         {
-          "hash": "6335e5f9a26cd86f90fc277feb3677e2606bb9d20120df2d0000f7023b9830ea",
-          "bytes": 224413
-        },
-        {
-          "hash": "9f768b3e24fb8ec1d0679b5f547add45207deda981090058009dcff6bed4f19a",
-          "bytes": 35342
+          "hash": "bc47af5c36adf7fdf920f0613944ab1f5b72287a119d3abcdeb46bad4cf200eb",
+          "bytes": 234580
         }
       ],
       "routes": {
@@ -8686,7 +8678,7 @@
           0
         ],
         "9": [
-          1
+          0
         ],
         "10": [
           0
@@ -8775,14 +8767,14 @@
       }
     },
     "wave-transit": {
-      "sourceHash": "51bd006df1e3291e93ddef56cec61ae8bc8e940a414a37c03d7d03af6837c9dc",
+      "sourceHash": "dae9f59ab672231924f03777e4afc3b13e0973106f9ea4cdd157e9651e9494f6",
       "serviceDates": {
-        "from": "20261211",
+        "from": "20261226",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "79ae355af66aaeec15fc751c21b361d5fc8f5e20e2cf7295758785767a52b677",
+          "hash": "ead13d85c9af5d73c96dc42de27129e2d250ae9dbfe4c6ee746f662521d395fa",
           "bytes": 33297
         }
       ],
