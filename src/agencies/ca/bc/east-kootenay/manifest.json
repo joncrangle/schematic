@@ -178,6 +178,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/routealert?id=11",
+      "systemRouteIds": ["1-EKT", "2-EKT", "3-EKT", "4-EKT", "5-EKT", "7-EKT", "14-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -185,6 +186,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/routealert?id=8",
+      "systemRouteIds": ["31-EKT", "32-EKT", "33-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -192,6 +194,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/routealert?id=15",
+      "systemRouteIds": ["41-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -199,6 +202,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/routealert?id=23",
+      "systemRouteIds": ["22-EKT", "23-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -206,6 +210,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/stopalertbysystem?transitid=11",
+      "systemRouteIds": ["1-EKT", "2-EKT", "3-EKT", "4-EKT", "5-EKT", "7-EKT", "14-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -213,6 +218,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/stopalertbysystem?transitid=8",
+      "systemRouteIds": ["31-EKT", "32-EKT", "33-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -220,6 +226,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/stopalertbysystem?transitid=15",
+      "systemRouteIds": ["41-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -227,6 +234,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/stopalertbysystem?transitid=23",
+      "systemRouteIds": ["22-EKT", "23-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -234,6 +242,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=11&alertTypeId=3",
+      "systemRouteIds": ["1-EKT", "2-EKT", "3-EKT", "4-EKT", "5-EKT", "7-EKT", "14-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -241,6 +250,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=11&alertTypeId=4",
+      "systemRouteIds": ["1-EKT", "2-EKT", "3-EKT", "4-EKT", "5-EKT", "7-EKT", "14-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -248,6 +258,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=8&alertTypeId=3",
+      "systemRouteIds": ["31-EKT", "32-EKT", "33-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -255,6 +266,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=8&alertTypeId=4",
+      "systemRouteIds": ["31-EKT", "32-EKT", "33-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -262,6 +274,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=15&alertTypeId=3",
+      "systemRouteIds": ["41-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -269,6 +282,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=15&alertTypeId=4",
+      "systemRouteIds": ["41-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -276,6 +290,7 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=23&alertTypeId=3",
+      "systemRouteIds": ["22-EKT", "23-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     },
@@ -283,11 +298,20 @@
       "type": "json",
       "parser": "rendered-advisory-board",
       "url": "https://alerts.bctransit.com/manualalert?transitId=23&alertTypeId=4",
+      "systemRouteIds": ["22-EKT", "23-EKT"],
       "language": "en",
       "requiredForCompleteness": true
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day Friday, January 1 Service only available on 23 Peak to Platzl Winter Shuttle",
+        "url": "https://www.bctransit.com/kimberley/schedules-and-maps/holiday/",
+        "routeIds": ["22-EKT"]
+      }
+    ],
     "lineIds": ["1-EKT", "2-EKT", "3-EKT", "4-EKT", "5-EKT", "7-EKT", "14-EKT"],
     "rules": [
       {
