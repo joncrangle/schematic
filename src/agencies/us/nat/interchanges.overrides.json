@@ -117,11 +117,11 @@
       "badgeOffsets": { "metrolink": { "dx": 0, "dy": 28 } }
     },
     {
-      "id": "amtrak-flixbus-us-metrolink-mountain-transit-victor-valley-transit-sanbernardino",
+      "id": "amtrak-flixbus-us-metrolink-mountain-transit-omnitrans-victor-valley-transit-sanbernardino",
       "badgeOffsets": { "metrolink": { "dx": 0, "dy": -70, "layout": "vertical" } }
     },
     {
-      "id": "flixbus-us-metrolink-mountain-transit-riverside-transit-sunline-transit-victor-valley-transit-sanbernardinodowntown",
+      "id": "flixbus-us-metrolink-mountain-transit-omnitrans-riverside-transit-sunline-transit-victor-valley-transit-sanbernardinodowntown",
       "badgeOffsets": { "metrolink": { "dx": 0, "dy": 90, "layout": "vertical" } }
     },
     {

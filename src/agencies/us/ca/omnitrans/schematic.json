@@ -1,0 +1,1701 @@
+{
+  "viewBoxWidth": 2000,
+  "viewBoxHeight": 1240,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 ARMC, San Bernardino and Del Rosa",
+      "color": "#0072BC",
+      "points": [
+        {
+          "x": 1760,
+          "y": 140
+        },
+        {
+          "x": 1760,
+          "y": 280
+        },
+        {
+          "x": 1700,
+          "y": 340
+        },
+        {
+          "x": 1560,
+          "y": 340
+        },
+        {
+          "x": 1500,
+          "y": 400
+        },
+        {
+          "x": 1500,
+          "y": 480
+        },
+        {
+          "x": 1420,
+          "y": 560
+        },
+        {
+          "x": 1040,
+          "y": 560
+        },
+        {
+          "x": 980,
+          "y": 620
+        },
+        {
+          "x": 980,
+          "y": 760
+        },
+        {
+          "x": 920,
+          "y": 820
+        },
+        {
+          "x": 760,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 Cal State, Sierra Way and San Bernardino",
+      "color": "#8E44AD",
+      "points": [
+        {
+          "x": 900,
+          "y": 140
+        },
+        {
+          "x": 960,
+          "y": 80
+        },
+        {
+          "x": 1300,
+          "y": 80
+        },
+        {
+          "x": 1360,
+          "y": 140
+        },
+        {
+          "x": 1360,
+          "y": 480
+        },
+        {
+          "x": 1280,
+          "y": 560
+        },
+        {
+          "x": 1200,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8 San Bernardino, Mentone and Crafton Hills",
+      "color": "#E67E22",
+      "points": [
+        {
+          "x": 1200,
+          "y": 560
+        },
+        {
+          "x": 1360,
+          "y": 720
+        },
+        {
+          "x": 1500,
+          "y": 720
+        },
+        {
+          "x": 1680,
+          "y": 900
+        },
+        {
+          "x": 1860,
+          "y": 900
+        },
+        {
+          "x": 1860,
+          "y": 1160
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "15 Fontana, San Bernardino and Redlands",
+      "color": "#C0392B",
+      "points": [
+        {
+          "x": 620,
+          "y": 480
+        },
+        {
+          "x": 1060,
+          "y": 480
+        },
+        {
+          "x": 1140,
+          "y": 560
+        },
+        {
+          "x": 1200,
+          "y": 560
+        },
+        {
+          "x": 1280,
+          "y": 640
+        },
+        {
+          "x": 1800,
+          "y": 640
+        },
+        {
+          "x": 1860,
+          "y": 700
+        },
+        {
+          "x": 1860,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "name": "61 Fontana, Ontario Airport and Pomona",
+      "color": "#16A085",
+      "points": [
+        {
+          "x": 620,
+          "y": 480
+        },
+        {
+          "x": 620,
+          "y": 640
+        },
+        {
+          "x": 560,
+          "y": 700
+        },
+        {
+          "x": 100,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "215",
+      "name": "215 Riverside and San Bernardino",
+      "color": "#D4AC0D",
+      "points": [
+        {
+          "x": 1200,
+          "y": 560
+        },
+        {
+          "x": 1120,
+          "y": 640
+        },
+        {
+          "x": 1120,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "380",
+      "name": "380 ONT Connect",
+      "color": "#EC407A",
+      "points": [
+        {
+          "x": 340,
+          "y": 700
+        },
+        {
+          "x": 340,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "202",
+      "name": "sbX Green Line",
+      "color": "#6CB33F",
+      "points": [
+        {
+          "x": 740,
+          "y": 140
+        },
+        {
+          "x": 1080,
+          "y": 140
+        },
+        {
+          "x": 1200,
+          "y": 260
+        },
+        {
+          "x": 1200,
+          "y": 740
+        },
+        {
+          "x": 1260,
+          "y": 800
+        },
+        {
+          "x": 1640,
+          "y": 800
+        },
+        {
+          "x": 1700,
+          "y": 860
+        },
+        {
+          "x": 1700,
+          "y": 980
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "sbtc",
+      "name": "San Bernardino Transit Center",
+      "x": 1200,
+      "y": 560,
+      "lines": ["1", "6", "8", "15", "215", "202"],
+      "terminal": true,
+      "label": {
+        "x": 1226,
+        "y": 576,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "palm",
+      "name": "Kendall & Palm",
+      "x": 740,
+      "y": 140,
+      "lines": ["202"],
+      "terminal": true,
+      "label": {
+        "x": 740,
+        "y": 116,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "csusb",
+      "name": "Cal State San Bernardino",
+      "x": 900,
+      "y": 140,
+      "lines": ["6", "202"],
+      "terminal": true,
+      "label": {
+        "x": 900,
+        "y": 164,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "little-mountain",
+      "name": "Kendall & Little Mountain",
+      "x": 1120,
+      "y": 180,
+      "lines": ["202"],
+      "label": {
+        "x": 1142,
+        "y": 180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "e-marshall",
+      "name": "E Street & Marshall",
+      "x": 1200,
+      "y": 280,
+      "lines": ["202"],
+      "label": {
+        "x": 1222,
+        "y": 280,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "e-highland",
+      "name": "E Street & Highland",
+      "x": 1200,
+      "y": 370,
+      "lines": ["202"],
+      "label": {
+        "x": 1222,
+        "y": 370,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "e-baseline",
+      "name": "E Street & Baseline",
+      "x": 1200,
+      "y": 460,
+      "lines": ["202"],
+      "label": {
+        "x": 1222,
+        "y": 460,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "inland-center",
+      "name": "Inland Center Mall",
+      "x": 1200,
+      "y": 680,
+      "lines": ["202"],
+      "label": {
+        "x": 1218,
+        "y": 696,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hunts-lane",
+      "name": "Hospitality & Hunts",
+      "x": 1320,
+      "y": 800,
+      "lines": ["202"],
+      "label": {
+        "x": 1320,
+        "y": 776,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "carnegie",
+      "name": "Hospitality & Carnegie",
+      "x": 1430,
+      "y": 800,
+      "lines": ["202"],
+      "label": {
+        "x": 1430,
+        "y": 824,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tippecanoe",
+      "name": "Hospitality & Tippecanoe",
+      "x": 1540,
+      "y": 800,
+      "lines": ["202"],
+      "label": {
+        "x": 1548,
+        "y": 776,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "va-hospital",
+      "name": "VA Hospital",
+      "x": 1700,
+      "y": 980,
+      "lines": ["202"],
+      "terminal": true,
+      "label": {
+        "x": 1700,
+        "y": 1004,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "northpark-mayfield",
+      "name": "Northpark & Mayfield",
+      "x": 1120,
+      "y": 80,
+      "lines": ["6"],
+      "label": {
+        "x": 1120,
+        "y": 56,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "40th-mountain-view",
+      "name": "40th & Mountain View",
+      "x": 1360,
+      "y": 180,
+      "lines": ["6"],
+      "label": {
+        "x": 1382,
+        "y": 180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mountain-marshall",
+      "name": "Mountain & Marshall",
+      "x": 1360,
+      "y": 270,
+      "lines": ["6"],
+      "label": {
+        "x": 1382,
+        "y": 270,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "highland-golden",
+      "name": "Highland & Golden",
+      "x": 1360,
+      "y": 360,
+      "lines": ["6"],
+      "label": {
+        "x": 1382,
+        "y": 360,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sierra-baseline",
+      "name": "Sierra Way & Baseline",
+      "x": 1360,
+      "y": 450,
+      "lines": ["6"],
+      "label": {
+        "x": 1342,
+        "y": 434,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lynwood-victoria",
+      "name": "Lynwood & Victoria",
+      "x": 1760,
+      "y": 140,
+      "lines": ["1"],
+      "terminal": true,
+      "label": {
+        "x": 1760,
+        "y": 116,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "del-rosa-highland",
+      "name": "Del Rosa & Highland",
+      "x": 1760,
+      "y": 250,
+      "lines": ["1"],
+      "label": {
+        "x": 1782,
+        "y": 250,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pacific-conejo",
+      "name": "Pacific & Conejo",
+      "x": 1620,
+      "y": 340,
+      "lines": ["1"],
+      "label": {
+        "x": 1620,
+        "y": 316,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "waterman-baseline",
+      "name": "Waterman & Baseline",
+      "x": 1500,
+      "y": 440,
+      "lines": ["1"],
+      "label": {
+        "x": 1522,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mt-vernon-mill",
+      "name": "Mt Vernon & Mill",
+      "x": 980,
+      "y": 650,
+      "lines": ["1"],
+      "label": {
+        "x": 1002,
+        "y": 650,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mt-vernon-valley",
+      "name": "Valley & Mt Vernon",
+      "x": 980,
+      "y": 740,
+      "lines": ["1"],
+      "label": {
+        "x": 1002,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "valley-la-cadena",
+      "name": "Valley & La Cadena",
+      "x": 880,
+      "y": 820,
+      "lines": ["1"],
+      "label": {
+        "x": 880,
+        "y": 844,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "armc",
+      "name": "Arrowhead Regional Medical Center",
+      "x": 760,
+      "y": 820,
+      "lines": ["1"],
+      "terminal": true,
+      "label": {
+        "x": 760,
+        "y": 796,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mill-tippecanoe",
+      "name": "Mill & Tippecanoe",
+      "x": 1440,
+      "y": 720,
+      "lines": ["8"],
+      "label": {
+        "x": 1440,
+        "y": 696,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "redlands-anderson",
+      "name": "Redlands Blvd & Anderson",
+      "x": 1640,
+      "y": 860,
+      "lines": ["8"],
+      "label": {
+        "x": 1618,
+        "y": 860,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "redlands-alabama",
+      "name": "Redlands Blvd & Alabama",
+      "x": 1780,
+      "y": 900,
+      "lines": ["8"],
+      "label": {
+        "x": 1780,
+        "y": 876,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "redlands-depot",
+      "name": "Redlands Depot",
+      "x": 1860,
+      "y": 900,
+      "lines": ["8", "15"],
+      "terminal": true,
+      "label": {
+        "x": 1882,
+        "y": 900,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lugonia-church",
+      "name": "Lugonia & Church",
+      "x": 1860,
+      "y": 990,
+      "lines": ["8"],
+      "label": {
+        "x": 1882,
+        "y": 990,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mentone-opal",
+      "name": "Mentone & Opal",
+      "x": 1860,
+      "y": 1075,
+      "lines": ["8"],
+      "label": {
+        "x": 1882,
+        "y": 1075,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crafton-hills",
+      "name": "Crafton Hills College",
+      "x": 1860,
+      "y": 1160,
+      "lines": ["8"],
+      "terminal": true,
+      "label": {
+        "x": 1860,
+        "y": 1184,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "3rd-waterman",
+      "name": "3rd & Waterman",
+      "x": 1360,
+      "y": 640,
+      "lines": ["15"],
+      "label": {
+        "x": 1360,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "del-rosa-rialto",
+      "name": "Del Rosa & Rialto",
+      "x": 1470,
+      "y": 640,
+      "lines": ["15"],
+      "label": {
+        "x": 1470,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "9th-sterling",
+      "name": "9th & Sterling",
+      "x": 1580,
+      "y": 640,
+      "lines": ["15"],
+      "label": {
+        "x": 1580,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "baseline-palm",
+      "name": "Baseline & Palm",
+      "x": 1680,
+      "y": 640,
+      "lines": ["15"],
+      "label": {
+        "x": 1680,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "baseline-boulder",
+      "name": "Baseline & Boulder",
+      "x": 1780,
+      "y": 640,
+      "lines": ["15"],
+      "label": {
+        "x": 1798,
+        "y": 624,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alabama-lugonia",
+      "name": "Alabama & Lugonia",
+      "x": 1860,
+      "y": 780,
+      "lines": ["15"],
+      "label": {
+        "x": 1882,
+        "y": 780,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fontana",
+      "name": "Fontana Transit Center",
+      "x": 620,
+      "y": 480,
+      "lines": ["15", "61"],
+      "terminal": true,
+      "label": {
+        "x": 620,
+        "y": 456,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "merrill-locust",
+      "name": "Merrill & Locust",
+      "x": 760,
+      "y": 480,
+      "lines": ["15"],
+      "label": {
+        "x": 760,
+        "y": 456,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "merrill-lilac",
+      "name": "Merrill & Lilac",
+      "x": 870,
+      "y": 480,
+      "lines": ["15"],
+      "label": {
+        "x": 870,
+        "y": 456,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rialto-meridian",
+      "name": "Rialto & Meridian",
+      "x": 980,
+      "y": 480,
+      "lines": ["15"],
+      "label": {
+        "x": 980,
+        "y": 456,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "san-bernardino-cherry",
+      "name": "San Bernardino & Cherry",
+      "x": 620,
+      "y": 590,
+      "lines": ["61"],
+      "label": {
+        "x": 642,
+        "y": 590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ontario-mills",
+      "name": "Ontario Mills Mall",
+      "x": 480,
+      "y": 700,
+      "lines": ["61"],
+      "label": {
+        "x": 480,
+        "y": 676,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ontario-airport",
+      "name": "Ontario Airport",
+      "x": 340,
+      "y": 700,
+      "lines": ["61", "380"],
+      "terminal": true,
+      "label": {
+        "x": 340,
+        "y": 724,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "holt-mountain",
+      "name": "Holt & Mountain",
+      "x": 220,
+      "y": 700,
+      "lines": ["61"],
+      "label": {
+        "x": 220,
+        "y": 676,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pomona",
+      "name": "Pomona Transit Center",
+      "x": 100,
+      "y": 700,
+      "lines": ["61"],
+      "terminal": true,
+      "label": {
+        "x": 100,
+        "y": 676,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cucamonga",
+      "name": "Rancho Cucamonga Metrolink",
+      "x": 340,
+      "y": 520,
+      "lines": ["380"],
+      "terminal": true,
+      "label": {
+        "x": 340,
+        "y": 496,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "centerpointe",
+      "name": "Mt Vernon & Centerpointe",
+      "x": 1120,
+      "y": 840,
+      "lines": ["215"],
+      "label": {
+        "x": 1142,
+        "y": 840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university-lemon",
+      "name": "University & Lemon",
+      "x": 1120,
+      "y": 970,
+      "lines": ["215"],
+      "label": {
+        "x": 1142,
+        "y": 970,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vine-street",
+      "name": "Vine Street Mobility Hub",
+      "x": 1120,
+      "y": 1100,
+      "lines": ["215"],
+      "terminal": true,
+      "label": {
+        "x": 1120,
+        "y": 1124,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": [
+      "lynwood-victoria",
+      "del-rosa-highland",
+      "pacific-conejo",
+      "waterman-baseline",
+      "sbtc",
+      "mt-vernon-mill",
+      "mt-vernon-valley",
+      "valley-la-cadena",
+      "armc"
+    ],
+    "6": [
+      "csusb",
+      "northpark-mayfield",
+      "40th-mountain-view",
+      "mountain-marshall",
+      "highland-golden",
+      "sierra-baseline",
+      "sbtc"
+    ],
+    "8": [
+      "sbtc",
+      "mill-tippecanoe",
+      "redlands-anderson",
+      "redlands-alabama",
+      "redlands-depot",
+      "lugonia-church",
+      "mentone-opal",
+      "crafton-hills"
+    ],
+    "15": [
+      "fontana",
+      "merrill-locust",
+      "merrill-lilac",
+      "rialto-meridian",
+      "sbtc",
+      "3rd-waterman",
+      "del-rosa-rialto",
+      "9th-sterling",
+      "baseline-palm",
+      "baseline-boulder",
+      "alabama-lugonia",
+      "redlands-depot"
+    ],
+    "61": [
+      "fontana",
+      "san-bernardino-cherry",
+      "ontario-mills",
+      "ontario-airport",
+      "holt-mountain",
+      "pomona"
+    ],
+    "215": ["sbtc", "centerpointe", "university-lemon", "vine-street"],
+    "380": ["ontario-airport", "cucamonga"],
+    "202": [
+      "palm",
+      "csusb",
+      "little-mountain",
+      "e-marshall",
+      "e-highland",
+      "e-baseline",
+      "sbtc",
+      "inland-center",
+      "hunts-lane",
+      "carnegie",
+      "tippecanoe",
+      "va-hospital"
+    ]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 948,
+      "y": 690,
+      "color": "#0072BC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1130,
+      "y": 112,
+      "color": "#8E44AD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 1770,
+      "y": 932,
+      "color": "#E67E22",
+      "textColor": "#000000"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 840,
+      "y": 512,
+      "color": "#C0392B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "61",
+      "num": "61",
+      "x": 588,
+      "y": 560,
+      "color": "#16A085",
+      "textColor": "#000000"
+    },
+    {
+      "line": "215",
+      "num": "215",
+      "x": 1088,
+      "y": 870,
+      "color": "#D4AC0D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "380",
+      "num": "380",
+      "x": 308,
+      "y": 610,
+      "color": "#EC407A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "202",
+      "num": "sbX",
+      "x": 1168,
+      "y": 500,
+      "color": "#6CB33F",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2000,
+      "minY": 0,
+      "maxY": 1240
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -117.75167,
+    "refLonEast": -117.1002,
+    "refXWest": -269,
+    "refXEast": 1968,
+    "refLatNorth": 34.18943,
+    "refLatSouth": 33.97716,
+    "refYNorth": 86,
+    "refYSouth": 1264
+  },
+  "stationAliases": {
+    "id:8631": "sbtc",
+    "id:8632": "sbtc",
+    "id:8633": "sbtc",
+    "id:8635": "sbtc",
+    "id:8636": "sbtc",
+    "id:8637": "sbtc",
+    "id:8639": "sbtc",
+    "id:8640": "sbtc",
+    "id:8641": "sbtc",
+    "id:8642": "sbtc",
+    "id:8644": "sbtc",
+    "id:8645": "sbtc",
+    "id:8648": "sbtc",
+    "id:8794": "sbtc",
+    "id:8796": "sbtc",
+    "id:8802": "sbtc",
+    "id:8308": "sbtc",
+    "id:8309": "sbtc",
+    "id:8970": "sbtc",
+    "id:8288": "palm",
+    "id:17": "csusb",
+    "id:8295": "csusb",
+    "id:8297": "little-mountain",
+    "id:8296": "little-mountain",
+    "id:8301": "e-marshall",
+    "id:8300": "e-marshall",
+    "id:8303": "e-highland",
+    "id:8302": "e-highland",
+    "id:8305": "e-baseline",
+    "id:8304": "e-baseline",
+    "id:8311": "inland-center",
+    "id:8310": "inland-center",
+    "id:8313": "hunts-lane",
+    "id:8312": "hunts-lane",
+    "id:8315": "carnegie",
+    "id:8314": "carnegie",
+    "id:8317": "tippecanoe",
+    "id:8316": "tippecanoe",
+    "id:21": "va-hospital",
+    "id:5435": "northpark-mayfield",
+    "id:5401": "northpark-mayfield",
+    "id:5438": "40th-mountain-view",
+    "id:5397": "40th-mountain-view",
+    "id:5398": "40th-mountain-view",
+    "id:8833": "mountain-marshall",
+    "id:5290": "highland-golden",
+    "id:5450": "sierra-baseline",
+    "id:5384": "sierra-baseline",
+    "id:8421": "lynwood-victoria",
+    "id:6057": "del-rosa-highland",
+    "id:6126": "pacific-conejo",
+    "id:6170": "pacific-conejo",
+    "id:5267": "waterman-baseline",
+    "id:5252": "mt-vernon-mill",
+    "id:5313": "mt-vernon-mill",
+    "id:5319": "mt-vernon-valley",
+    "id:5322": "valley-la-cadena",
+    "id:5243": "valley-la-cadena",
+    "id:1": "armc",
+    "id:16": "armc",
+    "id:8465": "mill-tippecanoe",
+    "id:8459": "mill-tippecanoe",
+    "id:6826": "redlands-anderson",
+    "id:6904": "redlands-anderson",
+    "id:8218": "redlands-alabama",
+    "id:8933": "redlands-depot",
+    "id:6842": "lugonia-church",
+    "id:6890": "lugonia-church",
+    "id:6849": "mentone-opal",
+    "id:6884": "mentone-opal",
+    "id:66": "crafton-hills",
+    "id:7709": "3rd-waterman",
+    "id:6923": "3rd-waterman",
+    "id:8139": "del-rosa-rialto",
+    "id:7749": "del-rosa-rialto",
+    "id:6536": "9th-sterling",
+    "id:6597": "9th-sterling",
+    "id:5705": "baseline-palm",
+    "id:6584": "baseline-palm",
+    "id:29": "baseline-boulder",
+    "id:7736": "baseline-boulder",
+    "id:6571": "alabama-lugonia",
+    "id:6559": "alabama-lugonia",
+    "id:8762": "fontana",
+    "id:8766": "fontana",
+    "id:8971": "fontana",
+    "id:6647": "merrill-locust",
+    "id:6638": "merrill-locust",
+    "id:7923": "merrill-lilac",
+    "id:6631": "merrill-lilac",
+    "id:6512": "rialto-meridian",
+    "id:6622": "rialto-meridian",
+    "id:6623": "rialto-meridian",
+    "id:5880": "san-bernardino-cherry",
+    "id:5849": "san-bernardino-cherry",
+    "id:8984": "ontario-mills",
+    "id:8985": "ontario-mills",
+    "id:8983": "ontario-mills",
+    "id:8986": "ontario-mills",
+    "id:8601": "ontario-airport",
+    "id:8602": "ontario-airport",
+    "id:5807": "holt-mountain",
+    "id:5919": "holt-mountain",
+    "id:174": "pomona",
+    "id:8988": "cucamonga",
+    "id:111": "centerpointe",
+    "id:112": "centerpointe",
+    "id:8959": "university-lemon",
+    "id:8949": "vine-street"
+  },
+  "stationIndex": [
+    {
+      "id": "3rd-waterman",
+      "schematicId": "3rd-waterman",
+      "name": "3rd & Waterman",
+      "lat": 34.104658,
+      "lon": -117.279145,
+      "lines": ["15"],
+      "platformIds": ["6923", "7709"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "40th-mountain-view",
+      "schematicId": "40th-mountain-view",
+      "name": "40th & Mountain View",
+      "lat": 34.165024,
+      "lon": -117.285812,
+      "lines": ["6"],
+      "platformIds": ["5397", "5398", "5438"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "9th-sterling",
+      "schematicId": "9th-sterling",
+      "name": "9th & Sterling",
+      "lat": 34.11569,
+      "lon": -117.243439,
+      "lines": ["15"],
+      "platformIds": ["6536", "6597"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "alabama-lugonia",
+      "schematicId": "alabama-lugonia",
+      "name": "Alabama & Lugonia",
+      "lat": 34.070254,
+      "lon": -117.208373,
+      "lines": ["15"],
+      "platformIds": ["6559", "6571"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "armc",
+      "schematicId": "armc",
+      "name": "Arrowhead Regional Medical Center",
+      "lat": 34.072356,
+      "lon": -117.351712,
+      "lines": ["1"],
+      "platformIds": ["1", "16"],
+      "departureRouteIds": ["1", "19", "22", "290"]
+    },
+    {
+      "id": "baseline-boulder",
+      "schematicId": "baseline-boulder",
+      "name": "Baseline & Boulder",
+      "lat": 34.121131,
+      "lon": -117.194829,
+      "lines": ["15"],
+      "platformIds": ["29", "7736"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "baseline-palm",
+      "schematicId": "baseline-palm",
+      "name": "Baseline & Palm",
+      "lat": 34.121196,
+      "lon": -117.208089,
+      "lines": ["15"],
+      "platformIds": ["5705", "6584"],
+      "departureRouteIds": ["15", "3"]
+    },
+    {
+      "id": "csusb",
+      "schematicId": "csusb",
+      "name": "Cal State San Bernardino",
+      "lat": 34.179726,
+      "lon": -117.326215,
+      "lines": ["202", "6"],
+      "platformIds": ["17", "8295"],
+      "departureRouteIds": ["2", "202", "312", "6"]
+    },
+    {
+      "id": "66",
+      "schematicId": "crafton-hills",
+      "name": "Crafton Hills College",
+      "lat": 34.039704,
+      "lon": -117.100201,
+      "lines": ["8"],
+      "platformIds": ["66"],
+      "departureRouteIds": ["19", "8"]
+    },
+    {
+      "id": "6057",
+      "schematicId": "del-rosa-highland",
+      "name": "Del Rosa & Highland",
+      "lat": 34.134828,
+      "lon": -117.252302,
+      "lines": ["1"],
+      "platformIds": ["6057"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "del-rosa-rialto",
+      "schematicId": "del-rosa-rialto",
+      "name": "Del Rosa & Rialto",
+      "lat": 34.100781,
+      "lon": -117.251366,
+      "lines": ["15"],
+      "platformIds": ["7749", "8139"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "e-baseline",
+      "schematicId": "e-baseline",
+      "name": "E Street & Baseline",
+      "lat": 34.121,
+      "lon": -117.294259,
+      "lines": ["202"],
+      "platformIds": ["8304", "8305"],
+      "departureRouteIds": ["202"]
+    },
+    {
+      "id": "e-highland",
+      "schematicId": "e-highland",
+      "name": "E Street & Highland",
+      "lat": 34.136283,
+      "lon": -117.294274,
+      "lines": ["202"],
+      "platformIds": ["8302", "8303"],
+      "departureRouteIds": ["202"]
+    },
+    {
+      "id": "e-marshall",
+      "schematicId": "e-marshall",
+      "name": "E Street & Marshall",
+      "lat": 34.149628,
+      "lon": -117.294132,
+      "lines": ["202"],
+      "platformIds": ["8300", "8301"],
+      "departureRouteIds": ["202"]
+    },
+    {
+      "id": "5290",
+      "schematicId": "highland-golden",
+      "name": "Highland & Golden",
+      "lat": 34.135976,
+      "lon": -117.26217,
+      "lines": ["6"],
+      "platformIds": ["5290"],
+      "departureRouteIds": ["3", "6"]
+    },
+    {
+      "id": "holt-mountain",
+      "schematicId": "holt-mountain",
+      "name": "Holt & Mountain",
+      "lat": 34.063177,
+      "lon": -117.669105,
+      "lines": ["61"],
+      "platformIds": ["5807", "5919"],
+      "departureRouteIds": ["61"]
+    },
+    {
+      "id": "carnegie",
+      "schematicId": "carnegie",
+      "name": "Hospitality & Carnegie",
+      "lat": 34.065694,
+      "lon": -117.271189,
+      "lines": ["202"],
+      "platformIds": ["8314", "8315"],
+      "departureRouteIds": ["202"]
+    },
+    {
+      "id": "hunts-lane",
+      "schematicId": "hunts-lane",
+      "name": "Hospitality & Hunts",
+      "lat": 34.06583,
+      "lon": -117.28774,
+      "lines": ["202"],
+      "platformIds": ["8312", "8313"],
+      "departureRouteIds": ["202"]
+    },
+    {
+      "id": "tippecanoe",
+      "schematicId": "tippecanoe",
+      "name": "Hospitality & Tippecanoe",
+      "lat": 34.068926,
+      "lon": -117.261678,
+      "lines": ["202"],
+      "platformIds": ["8316", "8317"],
+      "departureRouteIds": ["202"]
+    },
+    {
+      "id": "inland-center",
+      "schematicId": "inland-center",
+      "name": "Inland Center Mall",
+      "lat": 34.08456,
+      "lon": -117.293805,
+      "lines": ["202"],
+      "platformIds": ["8310", "8311"],
+      "departureRouteIds": ["202"]
+    },
+    {
+      "id": "little-mountain",
+      "schematicId": "little-mountain",
+      "name": "Kendall & Little Mountain",
+      "lat": 34.169216,
+      "lon": -117.316046,
+      "lines": ["202"],
+      "platformIds": ["8296", "8297"],
+      "departureRouteIds": ["202"]
+    },
+    {
+      "id": "8288",
+      "schematicId": "palm",
+      "name": "Kendall & Palm",
+      "lat": 34.189431,
+      "lon": -117.35811,
+      "lines": ["202"],
+      "platformIds": ["8288"],
+      "departureRouteIds": ["202"]
+    },
+    {
+      "id": "lugonia-church",
+      "schematicId": "lugonia-church",
+      "name": "Lugonia & Church",
+      "lat": 34.069984,
+      "lon": -117.173415,
+      "lines": ["8"],
+      "platformIds": ["6842", "6890"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "8421",
+      "schematicId": "lynwood-victoria",
+      "name": "Lynwood & Victoria",
+      "lat": 34.146616,
+      "lon": -117.227669,
+      "lines": ["1"],
+      "platformIds": ["8421"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "mentone-opal",
+      "schematicId": "mentone-opal",
+      "name": "Mentone & Opal",
+      "lat": 34.069986,
+      "lon": -117.134117,
+      "lines": ["8"],
+      "platformIds": ["6849", "6884"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "merrill-lilac",
+      "schematicId": "merrill-lilac",
+      "name": "Merrill & Lilac",
+      "lat": 34.092324,
+      "lon": -117.379255,
+      "lines": ["15"],
+      "platformIds": ["6631", "7923"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "merrill-locust",
+      "schematicId": "merrill-locust",
+      "name": "Merrill & Locust",
+      "lat": 34.092281,
+      "lon": -117.409731,
+      "lines": ["15"],
+      "platformIds": ["6638", "6647"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "mill-tippecanoe",
+      "schematicId": "mill-tippecanoe",
+      "name": "Mill & Tippecanoe",
+      "lat": 34.092236,
+      "lon": -117.265057,
+      "lines": ["8"],
+      "platformIds": ["8459", "8465"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "8833",
+      "schematicId": "mountain-marshall",
+      "name": "Mountain & Marshall",
+      "lat": 34.148954,
+      "lon": -117.256897,
+      "lines": ["6"],
+      "platformIds": ["8833"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "centerpointe",
+      "schematicId": "centerpointe",
+      "name": "Mt Vernon & Centerpointe",
+      "lat": 34.050133,
+      "lon": -117.309261,
+      "lines": ["215"],
+      "platformIds": ["111", "112"],
+      "departureRouteIds": ["19", "215"]
+    },
+    {
+      "id": "mt-vernon-mill",
+      "schematicId": "mt-vernon-mill",
+      "name": "Mt Vernon & Mill",
+      "lat": 34.091882,
+      "lon": -117.313735,
+      "lines": ["1"],
+      "platformIds": ["5252", "5313"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "northpark-mayfield",
+      "schematicId": "northpark-mayfield",
+      "name": "Northpark & Mayfield",
+      "lat": 34.17545,
+      "lon": -117.289629,
+      "lines": ["6"],
+      "platformIds": ["5401", "5435"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "ontario-airport",
+      "schematicId": "ontario-airport",
+      "name": "Ontario Airport",
+      "lat": 34.060763,
+      "lon": -117.595881,
+      "lines": ["380", "61"],
+      "platformIds": ["8601", "8602"],
+      "departureRouteIds": ["380", "61"]
+    },
+    {
+      "id": "8975",
+      "schematicId": "ontario-mills",
+      "name": "Ontario Mills Mall",
+      "lat": 34.073725,
+      "lon": -117.556197,
+      "lines": ["61"],
+      "platformIds": ["8788", "8801", "8983", "8984", "8985", "8986", "8987"],
+      "departureRouteIds": ["290", "61", "81", "82"]
+    },
+    {
+      "id": "pacific-conejo",
+      "schematicId": "pacific-conejo",
+      "name": "Pacific & Conejo",
+      "lat": 34.128538,
+      "lon": -117.258629,
+      "lines": ["1"],
+      "platformIds": ["6126", "6170"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "174",
+      "schematicId": "pomona",
+      "name": "Pomona Transit Center",
+      "lat": 34.05933,
+      "lon": -117.751673,
+      "lines": ["61"],
+      "platformIds": ["174"],
+      "departureRouteIds": ["61"]
+    },
+    {
+      "id": "8988",
+      "schematicId": "cucamonga",
+      "name": "Rancho Cucamonga Metrolink",
+      "lat": 34.091349,
+      "lon": -117.560265,
+      "lines": ["380"],
+      "platformIds": ["8988"],
+      "departureRouteIds": ["380"]
+    },
+    {
+      "id": "8218",
+      "schematicId": "redlands-alabama",
+      "name": "Redlands Blvd & Alabama",
+      "lat": 34.056309,
+      "lon": -117.208796,
+      "lines": ["8"],
+      "platformIds": ["8218"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "redlands-anderson",
+      "schematicId": "redlands-anderson",
+      "name": "Redlands Blvd & Anderson",
+      "lat": 34.062986,
+      "lon": -117.260722,
+      "lines": ["8"],
+      "platformIds": ["6826", "6904"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "8933",
+      "schematicId": "redlands-depot",
+      "name": "Redlands Depot",
+      "lat": 34.059595,
+      "lon": -117.18455,
+      "lines": ["15", "8"],
+      "platformIds": ["8933"],
+      "departureRouteIds": ["15", "8"]
+    },
+    {
+      "id": "rialto-meridian",
+      "schematicId": "rialto-meridian",
+      "name": "Rialto & Meridian",
+      "lat": 34.099509,
+      "lon": -117.347906,
+      "lines": ["15"],
+      "platformIds": ["6512", "6622", "6623"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "san-bernardino-cherry",
+      "schematicId": "san-bernardino-cherry",
+      "name": "San Bernardino & Cherry",
+      "lat": 34.077245,
+      "lon": -117.487877,
+      "lines": ["61"],
+      "platformIds": ["5849", "5880"],
+      "departureRouteIds": ["61"]
+    },
+    {
+      "id": "sbtc",
+      "schematicId": "sbtc",
+      "name": "San Bernardino Transit Center",
+      "lat": 34.100396,
+      "lon": -117.294185,
+      "lines": ["1", "15", "202", "215", "6", "8"],
+      "platformIds": [
+        "8308",
+        "8309",
+        "8631",
+        "8632",
+        "8633",
+        "8635",
+        "8636",
+        "8637",
+        "8639",
+        "8640",
+        "8641",
+        "8642",
+        "8644",
+        "8645",
+        "8648",
+        "8794",
+        "8796",
+        "8802"
+      ],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "14",
+        "15",
+        "2",
+        "202",
+        "215",
+        "290",
+        "3",
+        "305",
+        "4",
+        "6",
+        "8"
+      ]
+    },
+    {
+      "id": "sierra-baseline",
+      "schematicId": "sierra-baseline",
+      "name": "Sierra Way & Baseline",
+      "lat": 34.121711,
+      "lon": -117.285099,
+      "lines": ["6"],
+      "platformIds": ["5384", "5450"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "8959",
+      "schematicId": "university-lemon",
+      "name": "University & Lemon",
+      "lat": 33.981097,
+      "lon": -117.371903,
+      "lines": ["215"],
+      "platformIds": ["8959"],
+      "departureRouteIds": ["215"]
+    },
+    {
+      "id": "21",
+      "schematicId": "va-hospital",
+      "name": "VA Hospital",
+      "lat": 34.048685,
+      "lon": -117.252357,
+      "lines": ["202"],
+      "platformIds": ["21"],
+      "departureRouteIds": ["202"]
+    },
+    {
+      "id": "valley-la-cadena",
+      "schematicId": "valley-la-cadena",
+      "name": "Valley & La Cadena",
+      "lat": 34.066755,
+      "lon": -117.323963,
+      "lines": ["1"],
+      "platformIds": ["5243", "5322"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "5319",
+      "schematicId": "mt-vernon-valley",
+      "name": "Valley & Mt Vernon",
+      "lat": 34.065628,
+      "lon": -117.314563,
+      "lines": ["1"],
+      "platformIds": ["5319"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "8949",
+      "schematicId": "vine-street",
+      "name": "Vine Street Mobility Hub",
+      "lat": 33.977157,
+      "lon": -117.370417,
+      "lines": ["215"],
+      "platformIds": ["8949"],
+      "departureRouteIds": ["215"]
+    },
+    {
+      "id": "5267",
+      "schematicId": "waterman-baseline",
+      "name": "Waterman & Baseline",
+      "lat": 34.121457,
+      "lon": -117.27868,
+      "lines": ["1"],
+      "platformIds": ["5267"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "8971",
+      "schematicId": "fontana",
+      "name": "Fontana Transit Center",
+      "lat": 34.095595,
+      "lon": -117.436661,
+      "lines": ["15", "61"],
+      "platformIds": ["8758", "8759", "8760", "8761", "8762", "8763", "8765", "8766", "8822"],
+      "departureRouteIds": ["10", "14", "15", "19", "312", "367", "61", "66", "82"]
+    }
+  ]
+}
