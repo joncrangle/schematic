@@ -154,7 +154,7 @@
       "lastServiceDate": "20270326"
     },
     "breck-free-ride": {
-      "feedHash": "692a2e957cb5bed0375614a0a0eaf925fdb134725f313d6a37b9054cc2317cce",
+      "feedHash": "5d8b8e814bd3b146cdbcc31e7caba23613f4ab53f72c2924a023ddb62323ec12",
       "lastServiceDate": "20270404"
     },
     "broome-county-transit": {
@@ -510,13 +510,8 @@
       "lastServiceDate": "20271231"
     },
     "fredericton": {
-      "feedHash": "9b60aa8493d6b9233fbe766b783c198d668f0ba9bee511934a8f4047ef68fc96",
-      "lastServiceDate": "20270410",
-      "pending": {
-        "feedHash": "36562fe16da81b52c44151a5f069e89152da53bc67b6e38ad18ca34152429f43",
-        "effective": "20261227",
-        "estimatedWrites": 5
-      }
+      "feedHash": "4327eeab201d2550ff5c3801619bad4a93e376adf726bc36607d4011c5a9038b",
+      "lastServiceDate": "20270410"
     },
     "fresno-area-express": {
       "feedHash": "1dc0a1d408db897bd241ff9129fbe9c416a1cffe13371385bfb2b31fab0e5281",
@@ -718,7 +713,7 @@
       "lastServiceDate": "20991231"
     },
     "kelowna": {
-      "feedHash": "7de8b23fe13acd811da85ba90079cc3f7d896564fbdd1f81635a7346d231ef82",
+      "feedHash": "5500bf7af93f9554f4f641e9820254eb06140df3b01b9225af7ea075f6a7941e",
       "lastServiceDate": "20270424"
     },
     "kenosha-area-transit": {
@@ -1162,7 +1157,7 @@
       "lastServiceDate": "20271231"
     },
     "powell-river": {
-      "feedHash": "88ba70e29ab18885e97af7c321bd364b17fe410d11ac378c0231c3366f573140",
+      "feedHash": "ad25703f52fdde73446834dcd03e208e3f06ec40a377a3dc9e79e48ca43f0509",
       "lastServiceDate": "20270521"
     },
     "presidio-go": {
@@ -1170,7 +1165,7 @@
       "lastServiceDate": "20991231"
     },
     "prince-george": {
-      "feedHash": "4d885fe441b490f4147748e518782ae52f4e3e0ee6a4dd448bd80a7f2110dd32",
+      "feedHash": "43252ce73c79714bd82e696d70e0d6032840f951f88d148342f3f4cd9fbefe7a",
       "lastServiceDate": "20270424"
     },
     "prince-rupert": {
