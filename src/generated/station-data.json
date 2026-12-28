@@ -1346,11 +1346,8 @@
       "lastServiceDate": "20271209"
     },
     "rvta": {
-      "pending": {
-        "feedHash": "e88873f6bc1cefe7227085c32fe8923c2a34de6d53050b7899ebeed841bc6b92",
-        "effective": "20261228",
-        "estimatedWrites": 1093
-      }
+      "feedHash": "e88873f6bc1cefe7227085c32fe8923c2a34de6d53050b7899ebeed841bc6b92",
+      "lastServiceDate": "20270817"
     },
     "rvtd": {
       "feedHash": "1bdfc3426736a9c8ed911e792d05cfb7ee8727766d1e980077accd0b23ce6fac",
