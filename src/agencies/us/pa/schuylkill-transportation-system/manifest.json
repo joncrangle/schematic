@@ -102,6 +102,16 @@
     "lineIds": ["10", "20", "30", "45", "46", "51", "52", "80"],
     "rules": [
       {
+        "priority": 300,
+        "match": {
+          "textPatterns": ["\\bclosed\\b[^.!?]*\\bholiday\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
         "priority": 200,
         "match": {
           "textPatterns": [
