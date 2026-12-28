@@ -1107,6 +1107,9 @@ export const AlertSourceSchema = Schema.Union([
         return { path: ["timeZone"], issue: "is only valid for notice-blocks and notice-list" };
       if (isDeclared && source.coverage !== "partial")
         return { path: ["coverage"], issue: `must be partial for ${source.parser}` };
+      // The shared copy of a page is kept without the token this request needs.
+      if (source.noticeList?.request && source.pollIntervalSeconds !== undefined)
+        return { path: ["noticeList", "request"], issue: "can't use pollIntervalSeconds" };
       if (source.noticeList?.routes !== undefined && source.routeNames === undefined)
         return { path: ["noticeList", "routes"], issue: "requires routeNames" };
       if (source.noticeBlocks?.routes !== undefined && source.routeNames === undefined)

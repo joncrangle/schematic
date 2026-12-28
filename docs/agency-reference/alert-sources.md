@@ -973,7 +973,8 @@ A source without `script` or `request` is asked for JSON, since some APIs send a
 - **`request`** reads a WordPress page that loads its list by POST: `variable` is the page
   variable holding `ajaxUrl` and `nonce`, and `action` is the request it makes. The token is
   the one every visitor gets. It is read afresh on every poll, sent only to the page's own
-  origin and never stored or logged. Don't use this for a page that needs a cookie or session.
+  origin and never stored or logged. Leave out `pollIntervalSeconds`, since a shared copy is
+  kept without the token. Don't use this for a page that needs a cookie or session.
 - **`routes`** lists each notice's route labels, with an optional `label` and `direction`
   field for labels that are objects. Every label must be a name in `routeNames`, or the
   notice covers the network. On a list that several operators share, `operator` keeps the
