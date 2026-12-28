@@ -4,8 +4,161 @@
     {
       "id": "hoboken-hop-path-hoboken",
       "endpoints": [
-        { "agencyId": "hoboken-hop", "stationId": "path-station", "stationName": "PATH Station" },
-        { "agencyId": "path", "stationId": "hoboken", "stationName": "Hoboken" }
+        {
+          "agencyId": "hoboken-hop",
+          "stationId": "path-station",
+          "stationName": "PATH Station"
+        },
+        {
+          "agencyId": "path",
+          "stationId": "hoboken",
+          "stationName": "Hoboken"
+        }
+      ]
+    },
+    {
+      "id": "njt-rail-path-pennwalk",
+      "endpoints": [
+        {
+          "agencyId": "njt-rail",
+          "stationId": "new-york-penn-station",
+          "stationName": "New York Penn Station"
+        },
+        {
+          "agencyId": "path",
+          "stationId": "33-street",
+          "stationName": "33 Street"
+        }
+      ]
+    },
+    {
+      "id": "hoboken-hop-njt-rail-ny-waterway-path-hoboken",
+      "endpoints": [
+        {
+          "agencyId": "hoboken-hop",
+          "stationId": "path-station",
+          "stationName": "PATH Station"
+        },
+        {
+          "agencyId": "njt-rail",
+          "stationId": "hoboken",
+          "stationName": "Hoboken"
+        },
+        {
+          "agencyId": "ny-waterway",
+          "stationId": "hoboken-njt",
+          "stationName": "Hoboken / NJ Transit Terminal"
+        },
+        {
+          "agencyId": "path",
+          "stationId": "hoboken",
+          "stationName": "Hoboken"
+        }
+      ]
+    },
+    {
+      "id": "montclair-shuttles-njt-rail-montclair-heights",
+      "endpoints": [
+        {
+          "agencyId": "montclair-shuttles",
+          "stationId": "montclair-heights-station",
+          "stationName": "Montclair Heights Station"
+        },
+        {
+          "agencyId": "njt-rail",
+          "stationId": "montclair-heights",
+          "stationName": "Montclair Heights"
+        }
+      ]
+    },
+    {
+      "id": "montclair-shuttles-njt-rail-montclair-state",
+      "endpoints": [
+        {
+          "agencyId": "montclair-shuttles",
+          "stationId": "njt-msu-station",
+          "stationName": "NJ Transit MSU Station"
+        },
+        {
+          "agencyId": "njt-rail",
+          "stationId": "montclair-state-university",
+          "stationName": "Montclair State University"
+        }
+      ]
+    },
+    {
+      "id": "njt-rail-west-orange-jitney-orange",
+      "endpoints": [
+        {
+          "agencyId": "njt-rail",
+          "stationId": "orange",
+          "stationName": "Orange"
+        },
+        {
+          "agencyId": "west-orange-jitney",
+          "stationId": "orange-station",
+          "stationName": "Orange Station"
+        }
+      ]
+    },
+    {
+      "id": "njt-rail-west-orange-jitney-south-orange",
+      "endpoints": [
+        {
+          "agencyId": "njt-rail",
+          "stationId": "south-orange",
+          "stationName": "South Orange"
+        },
+        {
+          "agencyId": "west-orange-jitney",
+          "stationId": "south-orange-station",
+          "stationName": "South Orange Station"
+        }
+      ]
+    },
+    {
+      "id": "njt-rail-somerset-county-bound-brook",
+      "endpoints": [
+        {
+          "agencyId": "njt-rail",
+          "stationId": "bound-brook",
+          "stationName": "Bound Brook"
+        },
+        {
+          "agencyId": "somerset-county-transportation",
+          "stationId": "bound-brook",
+          "stationName": "Bound Brook Train Station"
+        }
+      ]
+    },
+    {
+      "id": "njt-rail-somerset-county-somerville",
+      "endpoints": [
+        {
+          "agencyId": "njt-rail",
+          "stationId": "somerville",
+          "stationName": "Somerville"
+        },
+        {
+          "agencyId": "somerset-county-transportation",
+          "stationId": "somerville",
+          "stationName": "Somerville Train Station"
+        }
+      ]
+    },
+    {
+      "id": "njt-rail-route-130-connection-hamilton",
+      "endpoints": [
+        {
+          "agencyId": "njt-rail",
+          "stationId": "hamilton",
+          "stationName": "Hamilton"
+        },
+        {
+          "agencyId": "route-130-connection",
+          "stationId": "hamilton-train-station",
+          "stationName": "Hamilton Train Station"
+        }
       ]
     }
   ],
