@@ -196,7 +196,10 @@ describe("vehicle directions", () => {
   const directions = async (
     vehicles: readonly (readonly [tripId: string, routeId?: string])[],
     index: Readonly<Record<string, string>> | "unreadable",
-    feed: { readonly duplicateTripIdSuffixPattern?: string } = {},
+    feed: {
+      readonly duplicateTripIdSuffixPattern?: string;
+      readonly stripTripIdSuffixPattern?: string;
+    } = {},
     routeLineMap?: Readonly<Record<string, string>>,
   ) => {
     const bytes = encodeFeed(
@@ -267,6 +270,22 @@ describe("vehicle directions", () => {
       { duplicateTripIdSuffixPattern: "\\.\\d+$" },
       undefined,
       [1],
+    ],
+    [
+      "finds a trip filed without its timetable version",
+      [["t-v1", "R"]],
+      { t: "R" },
+      { stripTripIdSuffixPattern: "-v\\d+$" },
+      undefined,
+      [1],
+    ],
+    [
+      "keeps the version on the ID of a feed that declares no suffix",
+      [["t-v1", "R"]],
+      { t: "R" },
+      {},
+      undefined,
+      [7],
     ],
     [
       "keeps the feed's for a trip indexed on another route or with no route to check",
