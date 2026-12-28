@@ -2930,6 +2930,11 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   routeLineMap: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   /** Published route names used only when an alert carries no explicit route scope, on any transport. */
   routeNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
+  /**
+   * A notice that opens with one of `routeNames` is about the routes it names, for a feed that
+   * files it under another route or under every stop of the line.
+   */
+  openingRouteNames: Schema.optional(Schema.Literal(true)),
   rules: Schema.optional(Schema.Array(AlertInterpretationRuleSchema)),
   /** Only a `plainImpact` rule rates this agency's notices lower. */
   minimumSeverity: Schema.optional(Schema.Literal("severe")),
