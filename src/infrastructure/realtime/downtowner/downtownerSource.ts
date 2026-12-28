@@ -1,6 +1,7 @@
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type { RealtimeFeedConfig } from "~/agencies/types";
+import type { ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
 import {
   RealtimeError,
   type RealtimeFetchOptions,
@@ -9,10 +10,12 @@ import {
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
 import { readVendorDocument, type VendorOptions } from "../vendorDocument";
 import { readBearing, readRows } from "../vendorRows";
+import { withTimetableStandIns } from "../timetableStandIns";
 
 type Feed = Extract<RealtimeFeedConfig, { kind: "downtowner" }>;
 interface Options extends VendorOptions {
   readonly agencyId: string;
+  readonly getScheduledStopTimes?: ScheduledStopLookup;
 }
 
 const MAX_REQUESTS_PER_READ = 14;
@@ -181,14 +184,42 @@ export async function fetchDowntownerArrivals(
       ];
     });
   });
+  const listed = await listedDepartures(feed, options, arrivals, now);
   return {
-    arrivals,
+    arrivals: [...listed.arrivals],
     partial:
+      listed.partial ||
       guessed ||
       failure !== undefined ||
       polled.length < wanted.length ||
       [...boards.values()].some((board) => board.partial),
   };
+}
+
+/** Swaps estimates past the feed's `liveWithinMinutes` for the timetable's times. */
+async function listedDepartures(
+  { liveWithinMinutes }: Feed,
+  options: Options,
+  arrivals: readonly ArrivalPrediction[],
+  now: number,
+) {
+  if (liveWithinMinutes === undefined) return { arrivals, partial: false };
+  const limit = now + liveWithinMinutes * 60_000;
+  const live = arrivals.filter((row) => row.predictedTime <= limit);
+  const far = arrivals.filter((row) => row.predictedTime > limit);
+  const lookup = options.getScheduledStopTimes?.callsAt;
+  if (far.length === 0) return { arrivals, partial: false };
+  let partial = lookup === undefined;
+  const calls = lookup
+    ? await Effect.runPromise(
+        lookup([...new Set(far.map((row) => row.routeId))], new Set(far.map((row) => row.stopId!))),
+      ).catch(() => {
+        partial = true;
+        return [];
+      })
+    : [];
+  // With no calls, each far bus keeps its own estimate, dashed.
+  return { arrivals: withTimetableStandIns(live, far, calls, now), partial };
 }
 
 async function fetchVehicles(feed: Feed, options: Options, filter?: RealtimeFetchOptions) {

@@ -2045,6 +2045,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     stopIds: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
     /** Rider route number to static route_id. */
     routeIds: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** Past this, the timetable's times are listed: for a site whose far estimates run early. */
+    liveWithinMinutes: Schema.optional(Schema.Int.check(Schema.isGreaterThan(0))),
     /** Where a rider route that isn't a circuit always ends, for a sign at its other stops. */
     destinations: Schema.optional(
       Schema.Record(
