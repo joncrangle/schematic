@@ -1809,6 +1809,16 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     routes: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
     /** Peak stop ID to static stop ID. */
     stops: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /**
+     * For a route that runs two ways: Peak route ID to the direction at each Peak stop the
+     * timetable serves one way only. The route's other stops get no direction.
+     */
+    stopDirections: Schema.optional(
+      Schema.Record(
+        NonBlankStringSchema,
+        Schema.Record(NonBlankStringSchema, Schema.Literals([0, 1])),
+      ),
+    ),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,

@@ -301,6 +301,8 @@ export interface ArrivalPrediction {
   readonly directionInferred?: boolean;
   /** An operator-stated direction must not be replaced by schematic endpoint geometry. */
   readonly directionAuthoritative?: boolean;
+  /** Nothing says which way this call runs, so `directionId` only files it and names no place. */
+  readonly directionUnknown?: true;
 }
 
 /**

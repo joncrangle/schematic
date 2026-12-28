@@ -1744,8 +1744,14 @@ static feed. An unmapped route or stop with a coming estimate makes the board pa
 
 `eta` states two times for each route and stop and names no trip. It goes on restating the timetable
 for a route whose buses have stopped reporting, so an estimate is marked live only while a bus on its
-route has reported within three minutes. A route whose `LastETACalc` is over five minutes old gives
+route has reported within eight minutes; a parked bus reports every five. A route whose `LastETACalc` is over five minutes old gives
 no estimates.
+
+Peak states no direction. For a route that runs two ways, `stopDirections` gives the static
+`direction_id` at each Peak stop the timetable serves one way only, keyed by Peak route then stop.
+The direction stays marked inferred. The route's unlisted stops get no direction, and nearby cards
+name no destination there. A vehicle on such a route takes its direction from its position and heading
+against the route's drawn shapes, or its static stops where a shape is missing.
 
 ## Passio stop boards
 

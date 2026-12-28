@@ -1242,21 +1242,29 @@ export const NearbyTransitLive = Layer.effect(
                         directionId,
                     ),
                   );
-                const headsign =
-                  inferredHeadsign ??
-                  liveConfig?.headsign ??
-                  liveConfig?.label ??
-                  inferRouteHeadsign(directionId, routeType, directionAxis, invertNorthSouth);
+                const directionUnknown =
+                  directionPredictions.length > 0 &&
+                  directionPredictions.every((p) => p.directionUnknown);
+                const headsign = directionUnknown
+                  ? ""
+                  : (inferredHeadsign ??
+                    liveConfig?.headsign ??
+                    liveConfig?.label ??
+                    inferRouteHeadsign(directionId, routeType, directionAxis, invertNorthSouth));
                 const fallbackDirection = getRouteDirectionsForRoute(
                   routeType,
                   routeId,
                   provider?.manifest.routeInterpretation,
                 ).find((direction) => direction.directionId === directionId);
-                const label = liveConfig?.label ?? fallbackDirection?.label ?? "";
-                const generatedLabel = liveConfig
-                  ? liveConfig.generatedLabel
-                  : fallbackDirection?.generatedLabel;
-                const destination = liveConfig?.destination ?? "";
+                const label = directionUnknown
+                  ? ""
+                  : (liveConfig?.label ?? fallbackDirection?.label ?? "");
+                const generatedLabel = directionUnknown
+                  ? undefined
+                  : liveConfig
+                    ? liveConfig.generatedLabel
+                    : fallbackDirection?.generatedLabel;
+                const destination = directionUnknown ? "" : (liveConfig?.destination ?? "");
                 const destinations = destinationArrivals(shown, destination, shortName);
                 const existing = directionMap.get(directionId);
 
