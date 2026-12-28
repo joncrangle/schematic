@@ -1286,7 +1286,8 @@ vendor's `abbr` to the static route_id. Core then looks up any running route tha
 
 A bus left logged on while parked can read as minutes away from a trip hours
 off. Declare `maxScheduleOffsetMinutes` to drop estimates further than that from
-their row's timetable time, early or late. The bus stays on the map.
+their row's timetable time, early or late. The bus stays on the map. Set the limit in
+hours, not minutes: a bus running later than it disappears from the boards.
 
 Some tenants answer `Invalid Token!!` without the key their rider page sends.
 Declare it as `query_param` auth and keep it in a deployment secret.
