@@ -219,7 +219,7 @@
       "lastServiceDate": "20271231"
     },
     "cape-girardeau-transit": {
-      "feedHash": "32fa75219ddfb20238053133a88e82f33ab0e8b182b0db743ecef12d4e5f1cb3",
+      "feedHash": "a607dca3c4644f1dfa5ce7abcfc002b7af0c793eab4ad5e5333ac8e45316c304",
       "lastServiceDate": "20280113"
     },
     "capmetro": {
@@ -436,13 +436,8 @@
       "lastServiceDate": "20291231"
     },
     "dawson-creek": {
-      "feedHash": "b5daafd13e5839492dffc606c19f9734d94839b556591e7619d5a9c94d6f0a10",
-      "lastServiceDate": "20271231",
-      "pending": {
-        "feedHash": "b5b3fa79ce1053d5444f13bce8fc167fdfd9c6139b595a49aadbf521587c2552",
-        "effective": "20261228",
-        "estimatedWrites": 5
-      }
+      "feedHash": "7d6fa080a6cc0b23f95e0b0c063773a8be966eb89a0da57431f0cd14eb372547",
+      "lastServiceDate": "20271231"
     },
     "dekalb-public-transit": {
       "feedHash": "0b4ce25eba5453d83e47369d9eb1a0b324b9a6d80ff9519b2ab7b07ebf71a579",
@@ -519,13 +514,8 @@
       "lastServiceDate": "20270205"
     },
     "fort-st-john": {
-      "feedHash": "af8206754ca258185ea9b072c9c008057905c8531a68ab2e44dd0e2a88d8208e",
-      "lastServiceDate": "20271231",
-      "pending": {
-        "feedHash": "5d1ee7e80da857fba9b7b10b1c59c63efaa0cfd7ce23d64829aeed44c445ed10",
-        "effective": "20261228",
-        "estimatedWrites": 5
-      }
+      "feedHash": "3e923fa716536e4763947d3d5ea242ec24e954a494d66d230737b22e6bb59cda",
+      "lastServiceDate": "20271231"
     },
     "fraser-valley": {
       "feedHash": "108c3a65e0b823aa49efb292ed8b27ca93cf04879fae057432ec1a7e1622d272",
@@ -1281,7 +1271,7 @@
       "lastServiceDate": "20271130"
     },
     "rmwb": {
-      "feedHash": "049f4141ba0ca6b64776c1e53cac5478ba2598e8e03058fc918fcc8eec97da30",
+      "feedHash": "2a289a59fab3ed38100201a3176addb275a4daa6729fe84b4548eb1b0c4d546a",
       "lastServiceDate": "20270318"
     },
     "roam": {
@@ -1293,7 +1283,7 @@
       "lastServiceDate": "20270328"
     },
     "roseville-transit": {
-      "feedHash": "1aae4a8376d5d6370a50d4f7dd8e16acd00ed264de660f590e5ed58083b30d05",
+      "feedHash": "820f56091c9c2ed18703a27a3bf6f4f8abe43cff67cc44f98316afb517a72392",
       "lastServiceDate": "20271130"
     },
     "route-130-connection": {
@@ -1328,7 +1318,7 @@
       "feedHash": "67939be31ff8c0e4f4b9b427f2aa1fe763a4b2ec3343c795951f950da97c61b9"
     },
     "rutgers-nb": {
-      "feedHash": "240ca8a0e3e452a035b65cb7b5d6f966c0367f345dd58c5917eb70b5a70f6232",
+      "feedHash": "e6b73655abf1a4a8e7eab8298c7a9dbd32e434990648572d70b4cce249ae5559",
       "lastServiceDate": "20271209"
     },
     "rvta": {
@@ -1384,7 +1374,7 @@
       "lastServiceDate": "20270224"
     },
     "santa-maria-regional-transit": {
-      "feedHash": "c2948737c4371fa78f8fb3e2680b59de10b7cc62b129501eccc0832dbb67bf13",
+      "feedHash": "4cbad124578aeda05f5c3f6097152aa0c52c3ea3f51d8a561c22c469d3883a23",
       "lastServiceDate": "20280104"
     },
     "santa-rosa-citybus": {
@@ -1546,7 +1536,7 @@
       "lastServiceDate": "20261231"
     },
     "stl": {
-      "feedHash": "7d3892c4e3adc6b360d5851631db50907370fdc2800f45bf1d59117733f3f2c1",
+      "feedHash": "2297318d9775b96767b099b8c42ef37a9ba9e178703a392f5a630fedc492aad6",
       "lastServiceDate": "20270319"
     },
     "stlevis": {
@@ -1686,7 +1676,7 @@
       "lastServiceDate": "20280531"
     },
     "ucla-bruinbus": {
-      "feedHash": "e7358a81c3373961150d2184bd52b74b80e5189fb45224f30b7e165513b97ed0",
+      "feedHash": "f0e4e88dbe6db375ccf475470aaa6d1fbb4d904ba36f155a3d9aa0dba9a209b6",
       "lastServiceDate": "20270921"
     },
     "vail": {
@@ -1774,7 +1764,7 @@
       "lastServiceDate": "20270403"
     },
     "west-hollywood-cityline": {
-      "feedHash": "4610d5480bd76faf60cf617b908427e90521dd90cd027c7e06d524e4b4ef26b0",
+      "feedHash": "5d52d784aba496e7138124b0702f1caef0440e8e091db8e66bbdb119bae789c7",
       "lastServiceDate": "20271027"
     },
     "west-kootenay": {

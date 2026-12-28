@@ -537,13 +537,7 @@
       "lon": -121.284153106096,
       "lines": ["A", "B", "D", "L"],
       "platformIds": ["53050", "53052"],
-      "departureRouteIds": [
-        "Game Day Express",
-        "Local Route A",
-        "Local Route B",
-        "Local Route D",
-        "Local Route L"
-      ]
+      "departureRouteIds": ["Local Route A", "Local Route B", "Local Route D", "Local Route L"]
     },
     {
       "id": "douglas-at-eureka",
@@ -640,7 +634,7 @@
       "lon": -121.28647365377,
       "lines": ["D"],
       "platformIds": ["664ea9ce-38ce-493e-9660-ad86331218c7"],
-      "departureRouteIds": ["Game Day Express", "Local Route D"]
+      "departureRouteIds": ["Local Route D"]
     },
     {
       "id": "53119",

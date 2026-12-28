@@ -4915,15 +4915,15 @@
       }
     },
     "roseville-transit": {
-      "sourceHash": "1aae4a8376d5d6370a50d4f7dd8e16acd00ed264de660f590e5ed58083b30d05",
+      "sourceHash": "820f56091c9c2ed18703a27a3bf6f4f8abe43cff67cc44f98316afb517a72392",
       "serviceDates": {
         "from": "20250620",
         "to": "20271130"
       },
       "packs": [
         {
-          "hash": "fdcc533e2cdb03e6064de9c0e9c10e21f24dc4d32000d9396b60a11e5e4a7ea7",
-          "bytes": 29635
+          "hash": "c264cb84aaf8eaa56a2314fb582897d85f34c04738563a9fb6d1aa98a5ee660d",
+          "bytes": 29024
         }
       ],
       "routes": {
@@ -4991,9 +4991,6 @@
           0
         ],
         "Commuter PM 9": [
-          0
-        ],
-        "Game Day Express": [
           0
         ],
         "Local Route A": [
