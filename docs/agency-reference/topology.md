@@ -172,7 +172,9 @@ no `auth` or `requestProfile`.
 
 **`auth`** on a feed sends a key with the download, declared as for a
 [realtime feed](realtime-feeds.md). It takes a `header`, or a `query_param` where
-the host refuses headers, always with a `secretName`. The declared `url` never
+the host refuses headers, always with a `secretName`. A `token_login` archive is downloaded by POST,
+without a HEAD probe. The nightly jobs and `--db=remote` use the deployed app's stored login, and a
+local seed keeps its own in `transit.db`. The declared `url` never
 holds the key: it is added as the request is sent, and errors and responses
 leave without it. `requestProfile` is refused, as its curl arguments would show
 the key. Without the key the download fails before any request and the agency is

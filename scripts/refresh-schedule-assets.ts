@@ -60,6 +60,7 @@ import {
 } from "./lib/gtfs-seeder-core";
 import { verifyScheduleAgency } from "./lib/schedule-asset-check";
 import { publishCompiledSchedules, pruneObsoleteSchedules } from "./lib/schedule-publication";
+import { remoteFeedLogins, useFeedLogins } from "./lib/feed-logins";
 import { createRemoteSeedSyncStore, readD1RowsWrittenToday } from "./lib/remote-seed-store";
 import {
   appliesStationDataOnRefresh,
@@ -105,7 +106,7 @@ export interface AgencyRefresh {
 
 export interface ScheduleAssetRefresh {
   readonly agencies: readonly AgencyRefresh[];
-  /** Agencies whose assets wait on a feed date only D1 can confirm, left out without D1 access. */
+  /** Agencies left out without D1 access, which confirms a feed's date and counts feed logins. */
   readonly needsD1?: readonly string[];
   /** No attempted agency's feed arrived, which points at this runner. */
   readonly noFeedRead: boolean;
@@ -119,6 +120,8 @@ export interface RefreshScheduleAssetsOptions {
   readonly fetchArchives?: typeof fetchAllAgencyArchives;
   /** Gates and regenerates station data; without one, agencies that need it are skipped. */
   readonly stationData?: StationDataRefresher;
+  /** Logins are counted in the deployed database. Otherwise feeds that need one are skipped. */
+  readonly sharesFeedLogins?: boolean;
   /** Refreshes only agencies whose pending or deferred feed the station data refresher finds due. */
   readonly stationDataOnly?: boolean;
   /** Epoch ms after which no further agency starts, so publishing keeps its time. */
@@ -204,9 +207,15 @@ export async function refreshScheduleAssets(
   const before = { schedules: readSchedules(), identities: identities.readCatalog() };
   const owned = (provider: AgencyProvider) => options.stationData?.owns(provider) ?? false;
   // Without D1, a published feed's alert identities could ship before it takes effect.
-  const needsD1 = options.stationData
-    ? []
-    : options.providers.filter(appliesStationDataOnRefresh).map((p) => p.manifest.id);
+  const needsD1 = options.providers
+    .filter(
+      (provider) =>
+        (!options.stationData && appliesStationDataOnRefresh(provider)) ||
+        // A private database would start the operator's daily login limit anew on every run.
+        (!options.sharesFeedLogins &&
+          provider.staticTopology.feeds?.some(({ auth }) => auth?.type === "token_login")),
+    )
+    .map((p) => p.manifest.id);
 
   await options.stationData?.start?.();
   if (options.stationDataOnly)
@@ -581,7 +590,7 @@ export function formatRefreshSummary({
     "Read every few days, not due",
     agencies.filter((a) => a.nextRead).map((a) => `${a.agencyId}: next read ${a.nextRead}`),
   );
-  section("Skipped; station data needs --d1-config", needsD1 ?? []);
+  section("Skipped; station data or a feed login needs --d1-config", needsD1 ?? []);
   if (!changed.length) lines.push("No generated schedule asset changed.");
   const heldRow = (a: AgencyRefresh) => {
     const end = a.lastServiceDate
@@ -644,12 +653,14 @@ async function main(args: readonly string[]): Promise<number> {
   // A private cache, so a failed download can never fall back to an older archive.
   const cache = mkdtempSync(join(tmpdir(), "schedule-refresh-"));
   process.env.DATA_DIR = cache;
+  if (configPath) useFeedLogins(remoteFeedLogins(configPath));
   try {
     const result = await refreshScheduleAssets({
       root,
       providers: allProviders(),
       agencyIds,
       stationDataOnly,
+      sharesFeedLogins: configPath !== undefined,
       // Each workflow sets this below its timeout, leaving publishing its time.
       ...(deadlineMinutes === undefined ? {} : { deadline: Date.now() + deadlineMinutes * 60_000 }),
       ...(configPath && workDir
