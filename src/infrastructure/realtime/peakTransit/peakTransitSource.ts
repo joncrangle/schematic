@@ -6,13 +6,19 @@ import {
   type RealtimeFetchOptions,
   type RealtimeSource,
 } from "~/domain/surface/realtimeSource";
+import { decodePolylineCached } from "~/domain/map/MapGeometry";
+import { inferVehicleDirectionFromTopology } from "~/domain/surface/topologyDirection";
+import type { RouteTopology } from "~/domain/surface/topologySource";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
 import { readVendorDocument, type VendorOptions } from "../vendorDocument";
 
 type Feed = Extract<RealtimeFeedConfig, { kind: "peak_transit" }>;
 
-/** Peak's estimates keep advancing for a route whose buses have stopped reporting. */
-const MAX_FIX_AGE_MS = 3 * 60_000;
+/**
+ * Peak's estimates keep advancing for a route whose buses have stopped reporting. A parked bus
+ * reports only every 5 minutes, so a shorter limit hides it and can take the live mark off its route.
+ */
+const MAX_FIX_AGE_MS = 8 * 60_000;
 /** A route's estimates are recalculated about every few seconds. */
 const MAX_CALCULATION_AGE_MS = 5 * 60_000;
 
@@ -47,10 +53,24 @@ function read(feed: Feed, options: VendorOptions, controller: string) {
   });
 }
 
+/**
+ * A route's drawn shapes, in the form direction inference reads. Straight lines between stops cut
+ * across streets, so they serve only when a direction has no shape.
+ */
+function drawnTopology(topology: readonly RouteTopology[], routeId: string): RouteTopology[] {
+  const routes = topology.filter((route) => route.routeId === routeId);
+  const drawn = routes.map((route) => ({
+    ...route,
+    stops: decodePolylineCached(route).map(([lat, lon]) => ({ id: "", name: "", lat, lon })),
+  }));
+  return drawn.every((route) => route.stops.length > 1) ? drawn : routes;
+}
+
 export function decodePeakVehicles(
-  feed: Pick<Feed, "routes">,
+  feed: Pick<Feed, "routes" | "stopDirections">,
   body: unknown,
   now: number,
+  topology: readonly RouteTopology[] = [],
 ): (LiveVehiclePosition & { routeId: string })[] {
   return Schema.decodeUnknownSync(Vehicles)(body).vehicles.flatMap((row) => {
     const routeId = feed.routes[String(row.routeID)];
@@ -61,7 +81,17 @@ export function decodePeakVehicles(
       {
         vehicleId: String(row.vehicleID),
         routeId,
-        directionId: 0,
+        // Peak states none, and one of its trips covers both ways. A route without
+        // `stopDirections` runs one way only.
+        directionId: feed.stopDirections?.[String(row.routeID)]
+          ? inferVehicleDirectionFromTopology(
+              drawnTopology(topology, routeId),
+              routeId,
+              row.lat,
+              row.lng,
+              row.course ?? undefined,
+            )
+          : 0,
         latitude: row.lat,
         longitude: row.lng,
         ...(typeof row.course === "number" ? { bearing: row.course } : {}),
@@ -76,7 +106,7 @@ export function decodePeakVehicles(
  * a bus reporting; otherwise it restates the timetable and stays without the live mark.
  */
 export function decodePeakArrivals(
-  feed: Pick<Feed, "routes" | "stops">,
+  feed: Pick<Feed, "routes" | "stops" | "stopDirections">,
   bodies: { readonly etas: unknown; readonly routes: unknown },
   tracked: ReadonlySet<string>,
   now: number,
@@ -101,6 +131,8 @@ export function decodePeakArrivals(
       partial ||= estimates.some((time) => !!time && time * 1000 >= now);
       return [];
     }
+    const directions = feed.stopDirections?.[String(row.routeID)];
+    const direction = directions?.[String(row.stopID)];
     return estimates.flatMap((time, index) =>
       time && time * 1000 >= now - 30_000
         ? [
@@ -108,14 +140,17 @@ export function decodePeakArrivals(
               tripId: `peak:${row.routeID}:${row.stopID}:${index + 1}`,
               routeId,
               stopId,
-              directionId: 0,
+              directionId: direction ?? 0,
               directionAuthoritative: false,
               directionInferred: true,
+              ...(directions && direction === undefined ? { directionUnknown: true as const } : {}),
               stopSequence: 0,
               predictedTime: time * 1000,
               delaySeconds: 0,
               scheduleRelationship: "SCHEDULED",
               isRealtime: tracked.has(routeId),
+              // Boards read this, not `isRealtime`, to show a time as the timetable's.
+              ...(tracked.has(routeId) ? {} : { isTimetabled: true }),
             } satisfies ArrivalPrediction,
           ]
         : [],
@@ -127,6 +162,7 @@ export function decodePeakArrivals(
 export async function fetchPeakTransit(
   feed: Feed,
   options: VendorOptions & RealtimeFetchOptions,
+  topology: readonly RouteTopology[] = [],
 ): Promise<{
   arrivals: ArrivalPrediction[];
   vehicles: LiveVehiclePosition[];
@@ -134,7 +170,7 @@ export async function fetchPeakTransit(
 }> {
   const now = (options.now ?? Date.now)();
   const vehicleRead = read(feed, options, "vehicles2").then((body) =>
-    decodePeakVehicles(feed, body, now),
+    decodePeakVehicles(feed, body, now, topology),
   );
   const wanted = (routeId: string) => !options.routeIds?.size || options.routeIds.has(routeId);
   if (options.vehiclesOnly) {
@@ -166,12 +202,12 @@ export function createPeakTransitRealtimeSource(
   options: VendorOptions & { readonly agencyId: string; readonly feed: Feed },
 ): RealtimeSource {
   return {
-    fetchRealtime: (_topology, filter) =>
+    fetchRealtime: (topology, filter) =>
       Effect.tryPromise({
         try: async () => ({
           agencyId: options.agencyId,
           updatedAt: (options.now ?? Date.now)(),
-          ...(await fetchPeakTransit(options.feed, { ...options, ...filter })),
+          ...(await fetchPeakTransit(options.feed, { ...options, ...filter }, topology.routes)),
         }),
         catch: (cause) =>
           new RealtimeError({
