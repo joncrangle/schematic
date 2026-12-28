@@ -815,7 +815,8 @@ function decodeAlert(
         ...translationEvidence("title", translated.translations, options.sourceLanguage),
       );
       const headerText = translated.text ? stripHtml(translated.text) || undefined : undefined;
-      if (headerText) {
+      // Some feeds head every notice "Message", which tells a rider nothing.
+      if (headerText && headerText.toLowerCase() !== "message") {
         title = headerText;
         hasHeaderText = true;
       }
