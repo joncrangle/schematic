@@ -130,7 +130,9 @@ it.each([
       now: () => NOW_SECONDS * 1000,
     });
 
-    const realtime = await Effect.runPromise(source.fetchRealtime({ routes: [] }));
+    const realtime = await Effect.runPromise(
+      source.fetchRealtime({ agencyId: "sample", generatedAt: NOW_SECONDS * 1000, routes: [] }),
+    );
 
     expect(realtime.vehicles.map((bus) => bus.vehicleId)).toEqual(["bus-running"]);
     expect(realtime.arrivals).toHaveLength(departures);
