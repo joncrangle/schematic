@@ -352,6 +352,17 @@
       },
       "tripBuckets": 1
     },
+    "big-blue-bus": {
+      "sourceHash": "7d0fec991b2ca25aa13917144d8e9250a63eeba4a5c49b851777dbb244c5988e",
+      "generation": "ebdeadb7a402a8ef6e19454304f25437d1614224a85048d78f363ed5925187ca",
+      "trips": {
+        "0": {
+          "hash": "8b921df92224f267e56b29acdacff67907232d766f27ffc6826a019de7e3e8a1",
+          "bytes": 29575
+        }
+      },
+      "tripBuckets": 1
+    },
     "billings-met": {
       "sourceHash": "91eb1bb0b1a370885900c399e54fc836d1cf05fc81f94846c6e98d101191b6bb",
       "generation": "8fe5ef324dfd6c8ba534e869afb07f0cc8a81915ad336d2da91f51f0b2c30ba2",

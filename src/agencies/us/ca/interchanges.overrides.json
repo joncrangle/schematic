@@ -448,6 +448,26 @@
       ]
     },
     {
+      "id": "big-blue-bus-long-beach-transit-uclamedicalcenter",
+      "endpoints": [
+        {
+          "agencyId": "big-blue-bus",
+          "stationId": "ucla-medical-center",
+          "stationName": "UCLA Medical Center"
+        },
+        {
+          "agencyId": "long-beach-transit",
+          "stationName": "Medical Plaza W",
+          "feedStopIds": ["5252"]
+        },
+        {
+          "agencyId": "long-beach-transit",
+          "stationName": "Medical Plaza E",
+          "feedStopIds": ["5255"]
+        }
+      ]
+    },
+    {
       "id": "culver-citybus-ucla-bruinbus-gateway-plaza",
       "endpoints": [
         {
@@ -460,6 +480,26 @@
           "agencyId": "ucla-bruinbus",
           "stationId": "gateway-plaza",
           "stationName": "Gateway Plaza"
+        },
+        {
+          "agencyId": "big-blue-bus",
+          "stationId": "ucla-gateway-plaza",
+          "stationName": "UCLA Gateway Plaza"
+        },
+        {
+          "agencyId": "long-beach-transit",
+          "stationName": "UCLA Gateway Plaza",
+          "feedStopIds": ["5250"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Gayley Ave & Strathmore Pl (Southbound)",
+          "feedStopIds": ["432141"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Gayley Ave & Strathmore Dr (Southbound)",
+          "feedStopIds": ["485199"]
         }
       ]
     },
@@ -573,6 +613,31 @@
           "agencyId": "culver-citybus",
           "stationId": "culver-city-station",
           "stationName": "Culver City Station"
+        },
+        {
+          "agencyId": "big-blue-bus",
+          "stationId": "culver-city-station",
+          "stationName": "Culver City Station"
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Washington Blvd & Higuera St (Northbound)",
+          "feedStopIds": ["486071"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Washington Blvd & Robertson Blvd (Southbound)",
+          "feedStopIds": ["486081"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Washington Blvd & National Blvd (Northbound)",
+          "feedStopIds": ["486072"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Washington Blvd & National Blvd (Southbound)",
+          "feedStopIds": ["486080"]
         }
       ]
     },
@@ -639,7 +704,17 @@
           "stationId": "7th-street-metro-center",
           "stationName": "7th Street / Metro Center"
         },
-        { "agencyId": "ladot", "stationId": "seventh-metro", "stationName": "7th St/Metro Center" }
+        { "agencyId": "ladot", "stationId": "seventh-metro", "stationName": "7th St/Metro Center" },
+        {
+          "agencyId": "big-blue-bus",
+          "stationName": "WILSHIRE EB & HOPE NS (7th St/Metro Center Station)",
+          "feedStopIds": ["2634"]
+        },
+        {
+          "agencyId": "big-blue-bus",
+          "stationName": "FIGUEROA NB  & 7TH NS (METRO CENTER STATION)",
+          "feedStopIds": ["3097"]
+        }
       ]
     },
     {
