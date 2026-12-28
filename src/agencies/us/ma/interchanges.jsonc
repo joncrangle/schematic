@@ -459,6 +459,86 @@
     ]
   },
   {
+    "id": "frta-pvta-franklinmedicalcenter",
+    "endpoints": [
+      {
+        "agencyId": "frta",
+        "stationName": "Franklin Medical Center",
+        "stationId": "franklin-medical"
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "Baystate Franklin Medical Center",
+        "feedStopIds": [
+          "8033"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "frta-pvta-northampton",
+    "endpoints": [
+      {
+        "agencyId": "frta",
+        "stationName": "State St and Bedford Terrace (S)",
+        "feedStopIds": [
+          "105261"
+        ]
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "Northampton",
+        "stationId": "northampton"
+      }
+    ]
+  },
+  {
+    "id": "frta-pvta-southdeerfield",
+    "endpoints": [
+      {
+        "agencyId": "frta",
+        "stationName": "South Deerfield",
+        "stationId": "south-deerfield"
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "South Deerfield Center",
+        "feedStopIds": [
+          "1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "frta-pvta-sugarloafestates",
+    "endpoints": [
+      {
+        "agencyId": "frta",
+        "stationName": "Sugarloaf Estates",
+        "stationId": "sugarloaf"
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "Sunderland",
+        "stationId": "sunderland",
+        "feedStopIds": [
+          "7",
+          "9"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "frta": {
+        "dx": -53.5,
+        "dy": 0
+      },
+      "pvta": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "gatra-mbta-attleborotransitcenter",
     "endpoints": [
       {
