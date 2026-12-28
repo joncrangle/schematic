@@ -1141,6 +1141,8 @@ import spotBusManifestRaw from "./us/id/spot-bus/manifest.json";
 import spotBusSchematicRaw from "./us/id/spot-bus/schematic.json";
 import coastManifestRaw from "./us/nh/coast/manifest.json";
 import coastSchematicRaw from "./us/nh/coast/schematic.json";
+import lexpressManifestRaw from "./us/ma/lexpress/manifest.json";
+import lexpressSchematicRaw from "./us/ma/lexpress/schematic.json";
 import ezrideManifestRaw from "./us/ma/ezride/manifest.json";
 import ezrideSchematicRaw from "./us/ma/ezride/schematic.json";
 import jasperTransitManifestRaw from "./ca/ab/jasper-transit/manifest.json";
@@ -1785,6 +1787,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(communityConnectorManifestRaw, communityConnectorSchematicRaw),
   lazyDefinition(jtranManifestRaw, jtranSchematicRaw),
   lazyDefinition(coastManifestRaw, coastSchematicRaw),
+  lazyDefinition(lexpressManifestRaw, lexpressSchematicRaw),
   lazyDefinition(ezrideManifestRaw, ezrideSchematicRaw),
   lazyDefinition(gatraManifestRaw, gatraSchematicRaw),
   lazyDefinition(jasperTransitManifestRaw, jasperTransitSchematicRaw),
