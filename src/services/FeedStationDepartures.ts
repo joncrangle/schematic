@@ -183,6 +183,7 @@ export function fetchFeedStationDepartures(
               feed.kind === "etaspot" ||
               feed.kind === "etaspot_boards" ||
               feed.kind === "infoweb" ||
+              feed.kind === "buswhere" ||
               ((feed.kind === "downtowner" ||
                 feed.kind === "transloc" ||
                 feed.kind === "swiftly") &&

@@ -1998,16 +1998,29 @@ BusWhere-to-static stop table, built from the `stops` in the route page's `Maps.
   "kind": "buswhere",
   "format": "json",
   "url": "https://buswhere.com/<organization>",
-  "routes": [{ "routeId": "<static route_id>", "slug": "<slug>", "stops": { "<id>": "<stop_id>" } }]
+  "routes": [
+    {
+      "routeId": "<static route_id>",
+      "slug": "<slug>",
+      "stops": { "<id>": { "stopId": "<stop_id>", "lat": 0, "lon": 0 } }
+    }
+  ]
 }
 ```
 
 A route that is not running is left out of the operator's route list, and its `.json` address answers
 with a redirect to another route, which reads as no times. A renamed slug reads the same way, so compare
 the slugs with the route list when an operator changes routes. An unmapped stop makes the board
-partial. No time is marked
-live, because nothing says when it was calculated. Vehicle positions are shown only while the bus has
-reported within three minutes.
+partial. Vehicle positions are shown only while the bus has reported within three minutes.
+
+Nothing says when a time was calculated, and BusWhere can repeat old times while its buses move on.
+So a route's times are listed as live only when its soonest one fits a bus: one that reported within
+three minutes is within 250 m of that stop, plus 20 m for each second stated. Live times go no
+further than ten minutes ahead. Everything else gives way to the timetable's times, as
+[`withTimetableStandIns`](../../src/infrastructure/realtime/timetableStandIns.ts) lists them: a bus
+with no call to stand for it keeps its estimate, dashed. `lat` and `lon` are the stop's place in
+`Maps.data`, which is what BusWhere counts down to. A slug that serves two static routes is listed
+under each, and each time goes to the route whose call is nearest.
 
 ## Passio stop boards
 

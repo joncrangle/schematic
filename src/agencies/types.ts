@@ -1884,8 +1884,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
       Schema.Struct({
         routeId: NonBlankStringSchema,
         slug: NonBlankStringSchema,
-        /** BusWhere stop ID to static stop ID. */
-        stops: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+        /** BusWhere stop ID to its static stop and where BusWhere places it. */
+        stops: Schema.Record(
+          NonBlankStringSchema,
+          Schema.Struct({ stopId: NonBlankStringSchema, lat: Schema.Finite, lon: Schema.Finite }),
+        ),
       }),
     ),
   }),
