@@ -40,7 +40,7 @@ const SAILING_NOTES = {
  * expanded presentations stay pixel-identical across both card kinds.
  */
 export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
-  const { formatCountdown } = useLiveCountdown();
+  const { formatCountdown, now } = useLiveCountdown();
   const { t, formatTime } = useI18n();
   // Terminal clocks, not the rider's: a phone may be set to another zone.
   const timeZone = () => getAgencyById(props.agencyId ?? "")?.manifest.timezone;
@@ -95,9 +95,11 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
         </Show>
         <For each={props.sailing && props.sailing.state !== "boat-late" ? [] : props.times}>
           {(arrivalEpoch, index) => {
-            const formatted = () => formatCountdown(arrivalEpoch);
             const isNext = () => index() === 0;
             const isTimetabled = () => props.timetabledTimes?.includes(arrivalEpoch) ?? false;
+            const isPast = () => isTimetabled() && isPastTimetable(arrivalEpoch, now());
+            const formatted = () =>
+              isPast() ? clock(arrivalEpoch) : formatCountdown(arrivalEpoch);
 
             return (
               <span
@@ -107,7 +109,9 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
                 )}
               >
                 <Show when={isTimetabled()}>
-                  <span class="sr-only">{t("Scheduled")} </span>
+                  <span class="sr-only">
+                    {t(isPast() ? "Past its scheduled time" : "Scheduled")}{" "}
+                  </span>
                 </Show>
                 {formatted()}
               </span>
@@ -154,6 +158,11 @@ export function arrivalTimeTone(isNext: boolean, isTimetabled: boolean): string 
     : "border border-border bg-accent text-white";
 }
 
+/** "Due" would promise a trip that only the timetable vouches for and whose time has gone. */
+function isPastTimetable(time: number, now: number): boolean {
+  return now - time > 60_000;
+}
+
 /** Stands in for the time of a tracked vehicle its operator calls delayed. */
 export function DelayedChip() {
   const { t } = useI18n();
@@ -169,10 +178,19 @@ export function TimetabledTimesNote(props: {
   readonly rows: readonly { readonly timetabledTimes?: readonly number[] }[];
 }) {
   const { t } = useI18n();
+  const { now } = useLiveCountdown();
   return (
     <Show when={props.rows.some((row) => (row.timetabledTimes?.length ?? 0) > 0)}>
       <span class="text-[11px] text-muted-foreground">
         {t("Dashed times are scheduled, not tracked.")}
+        <Show
+          when={props.rows.some((row) =>
+            row.timetabledTimes?.some((time) => isPastTimetable(time, now())),
+          )}
+        >
+          {" "}
+          {t("One shown as a clock time has passed: it may be late or already gone.")}
+        </Show>
       </span>
     </Show>
   );

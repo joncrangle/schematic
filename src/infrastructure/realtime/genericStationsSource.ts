@@ -2859,7 +2859,12 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
 
     const arrivals: NearbyStationArrivalGroup[] = [...grouped.values()]
       .map((group) => {
-        const times = [...new Set(group.times)].sort((a, b) => a - b);
+        const isPastTimetable = (time: number) => time <= now() && !group.trackedTimes.has(time);
+        // Only the newest timetable time already past is kept, so the next trips stay on the board.
+        const lastPast = Math.max(...group.times.filter(isPastTimetable));
+        const times = [...new Set(group.times)]
+          .filter((time) => !isPastTimetable(time) || time === lastPast)
+          .sort((a, b) => a - b);
         const deduped: number[] = [];
         for (const time of times) {
           if (deduped.length === 0 || time - deduped[deduped.length - 1] >= 60_000) {
