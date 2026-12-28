@@ -68,7 +68,6 @@ const etaRowSchema = Schema.Struct({
   created: Schema.String,
   outdated: identity,
   OOS: identity,
-  error: Schema.optional(Schema.Unknown),
   theStop: Schema.Struct({ stopId: identity, position: optionalIdentity }),
 });
 /** Board rows are decoded one at a time, so one malformed row cannot blank every stop. */
@@ -195,6 +194,7 @@ function readEtas(
   routeMap: Readonly<Record<string, string>>,
   timeZone: string,
   now: number,
+  interval = 0,
 ): { arrivals: ArrivalPrediction[]; unusable: number; silent: number } {
   const arrivals: ArrivalPrediction[] = [];
   let rows = 0,
@@ -207,18 +207,22 @@ function readEtas(
       rows++;
       try {
         const row = decodeEtaRow(value);
+        // The board prints no time for this row, so it lists no departure.
+        if (row.etaR === "") continue;
         const routeId = routeMap[String(row.routeId)];
         const state = rowState(row, timeZone, now);
         const quiet = state === "silent";
         if (state !== "current") silent++;
         if (state === "gone") continue;
-        // A quiet bus usually carries a GPS notice, and it is listed without a time anyway.
-        if (!routeId || (!quiet && row.error != null)) {
+        // A time counts whatever notice the row carries, such as a dwelling bus.
+        const time = row.etaUtc * 1000;
+        if (!routeId) {
           if (!quiet) unusable++;
-        } else if (row.etaUtc * 1000 >= (quiet ? now - 60_000 : now)) {
+        } else if (time >= now - (quiet ? 60_000 : interval)) {
           const position = Number(row.theStop.position ?? NaN);
           arrivals.push({
-            ...toArrival(row, routeId, stopId, 0, quiet ? now : undefined),
+            // A bus still listed as arriving stays due, or a dwelling bus would vanish.
+            ...toArrival(row, routeId, stopId, 0, quiet ? now : Math.max(time, now + interval)),
             ...(quiet ? { isDelayed: true as const } : {}),
             pattern: {
               tripId: String(row.routeId),
@@ -787,7 +791,8 @@ export async function fetchPassioArrivals(
         ETAs: placeholder === undefined || isNoVehicles(placeholder) ? listed : { placeholder },
       };
       const now = (options.now ?? Date.now)();
-      const read = readEtas(data, feed.routeMap, feed.timeZone, now);
+      const interval = (feed.pollIntervalSeconds ?? 30) * 1000;
+      const read = readEtas(data, feed.routeMap, feed.timeZone, now, interval);
       if (read.unusable > 0) failed++;
       silent += read.silent;
       arrivals.push(
