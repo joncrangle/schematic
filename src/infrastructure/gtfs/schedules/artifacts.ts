@@ -97,6 +97,7 @@ export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
       (feed.predictionTimeSource === "static-with-delay" ||
         feed.scheduleOnlyPredictions === "drop" ||
         feed.skippedOriginIsPlaceholder === true ||
+        feed.untrackedTrips !== undefined ||
         feed.tripJoin !== undefined ||
         feed.stopJoin !== undefined))
   );
