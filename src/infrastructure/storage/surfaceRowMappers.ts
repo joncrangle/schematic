@@ -63,6 +63,8 @@ export const ROUTE_TYPE_CODES = {
 /** Converts GTFS integer route_type to domain SurfaceRouteType. */
 export function parseRouteType(code: number | null | undefined): SurfaceRouteType {
   if (code === ROUTE_TYPE_CODES.ferry) return "ferry";
+  // The extended GTFS codes 100 to 117 are all kinds of railway service.
+  if (code && code >= 100 && code <= 117) return "rail";
   return code === ROUTE_TYPE_CODES.streetcar
     ? "streetcar"
     : code === ROUTE_TYPE_CODES.subway

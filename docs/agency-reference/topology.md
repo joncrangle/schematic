@@ -337,7 +337,7 @@ what changed. Two versions of a line in one feed become one route, so check that
 distinct. Declare it on the [Swiftly feed](realtime-feeds.md#swiftly) too when its route IDs carry the version. Prefer it to
 `routeIdField: "short_name"` when some routes have no short name.
 `additionalRouteTypes` admits published extended GTFS
-route types alongside the agency's declared modes.
+route types alongside the agency's declared modes. Codes 100 to 117 read as rail.
 
 `stopIdField: "stop_code"` stores each stop under its public `stop_code` instead of its `stop_id`,
 in every file of that feed. Use it when the live source names stops only by the code, so
