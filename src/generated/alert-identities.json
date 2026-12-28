@@ -2268,17 +2268,6 @@
       },
       "tripBuckets": 1
     },
-    "galesburg-transit": {
-      "sourceHash": "dcf69b075af8727361b1957175ac6a8a58714da3a7db21d2b603d98b88e1f8a2",
-      "generation": "40f735f8a0bde745b02c188788ddbfccf44570db7abcebfeb8256626b5c1f993",
-      "trips": {
-        "0": {
-          "hash": "34ad459e5d5a6f214c7b6b2fe249218e431cb0ea346d5df31241995b6a199e14",
-          "bytes": 1271
-        }
-      },
-      "tripBuckets": 1
-    },
     "frta": {
       "sourceHash": "cae8e0891365bf27eda714ea31913a9843b3d366379758d57d69046acaa4a18b",
       "generation": "189ec14cf3c2dfba966a95bab88a941332d399d5751b716cf1771b4acae981f8",
@@ -2286,6 +2275,17 @@
         "0": {
           "hash": "251033688324a41b7fd22ad5ba78163201ab606456f95e5883d731159637af73",
           "bytes": 1714
+        }
+      },
+      "tripBuckets": 1
+    },
+    "galesburg-transit": {
+      "sourceHash": "dcf69b075af8727361b1957175ac6a8a58714da3a7db21d2b603d98b88e1f8a2",
+      "generation": "40f735f8a0bde745b02c188788ddbfccf44570db7abcebfeb8256626b5c1f993",
+      "trips": {
+        "0": {
+          "hash": "34ad459e5d5a6f214c7b6b2fe249218e431cb0ea346d5df31241995b6a199e14",
+          "bytes": 1271
         }
       },
       "tripBuckets": 1
