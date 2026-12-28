@@ -993,6 +993,12 @@
       "4287": "58",
       "4288": "58E"
     },
+    "galesburg-transit": {
+      "7782": "Blue",
+      "7783": "Green",
+      "7784": "Red",
+      "7785": "Gold"
+    },
     "gatra": {
       "Downtown Middleborough Shuttle": "DMS",
       "Freedom Link": "FL",
