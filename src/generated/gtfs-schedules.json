@@ -3269,6 +3269,54 @@
         ]
       }
     },
+    "metra": {
+      "sourceHash": "0dd523c70a006fc9499341ede8fa45b1eee22bc96c2fb0fd80f246845cf0f603",
+      "serviceDates": {
+        "from": "20261221",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "5c3f3cb3bb9e056ef07fd5406b5de86c6ee9d5f569085c62d909cb45e905e6f1",
+          "bytes": 195396
+        }
+      ],
+      "routes": {
+        "BNSF": [
+          0
+        ],
+        "HC": [
+          0
+        ],
+        "MD-N": [
+          0
+        ],
+        "MD-W": [
+          0
+        ],
+        "ME": [
+          0
+        ],
+        "NCS": [
+          0
+        ],
+        "RI": [
+          0
+        ],
+        "SWS": [
+          0
+        ],
+        "UP-N": [
+          0
+        ],
+        "UP-NW": [
+          0
+        ],
+        "UP-W": [
+          0
+        ]
+      }
+    },
     "mta-flint": {
       "sourceHash": "19dd998c6ebc69f0fff8feaed7582336faaf39c41509d9652c8d428125839f01",
       "serviceDates": {

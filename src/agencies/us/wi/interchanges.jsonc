@@ -176,6 +176,48 @@
     ]
   },
   {
+    "id": "kenosha-area-transit-metra-metro",
+    "endpoints": [
+      {
+        "agencyId": "kenosha-area-transit",
+        "stationName": "Metro Station",
+        "stationId": "metro-station",
+        "feedStopIds": [
+          "8726874",
+          "8726875",
+          "8726951",
+          "9169122",
+          "9169123",
+          "9169124",
+          "9169127",
+          "9169128",
+          "9184104",
+          "9184105",
+          "9184106",
+          "9184108",
+          "9184109",
+          "9270243"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Kenosha",
+        "stationId": "kenosha"
+      }
+    ],
+    "badgeOffsets": {
+      "kenosha-area-transit": {
+        "dx": -59,
+        "dy": 36,
+        "layout": "vertical"
+      },
+      "metra": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "madison-metro-transit-flixbus-us-dutch-mill",
     "endpoints": [
       {
