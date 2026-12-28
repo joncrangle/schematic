@@ -182,6 +182,24 @@ eleven samples on 2026-12-24 the feed named at most one of the four trains leavi
 next hour, and the blocks supplied the rest in ten. A trip already due out and not yet named by
 the feed isn't listed.
 
+**`untrackedTrips: "timetable"`** on a `trip_updates` feed that lists a trip only once it is
+about to run, from an operator who says no update means on schedule. Without it a terminal's board
+misses most coming departures. Station boards then also list, dashed rather than live, the
+timetabled calls in the next three hours of trips the feed doesn't name, on the days their calendar
+runs. A trip the feed names or cancels is left to the feed, and a row goes three minutes after its
+time. While the trip feed can't be read the card is stale and gains no rows. The feed's trip IDs
+must be the timetable's. Reseed after declaring it, because the seed publishes the timetable it
+reads. Nearby's route cards don't use it. [Swiftly](#swiftly) has the setting too, for calls the
+vendor lists itself.
+
+Check how the operator cancels trips before declaring it, or a cancelled one shows as scheduled. For
+one that only says so in an alert's wording, add `cancelledTrainNotices: { "url",
+"tripNumberPattern" }`: the GTFS-RT alerts feed, read with the trip feed's auth, and a pattern
+capturing the train number in a trip ID. A train then gets no timetable row while an alert naming
+its one line opens a sentence such as "SWS Train #804 will not operate". Wording such as "will not
+operate between" or "will not operate tomorrow" removes nothing, and neither does a delay. A live
+prediction is never removed. If the notices can't be read the rows stay and the card is stale.
+
 **`requestTimeoutMs`** (up to 10,000) on a `trip_updates` feed too large to arrive within
 the default 2 seconds. Without it, stops in Nearby report no live departures whenever
 the feed is slow. Station boards already wait 8 seconds.
@@ -1064,7 +1082,7 @@ Every GTFS-RT feed and alert request names a browser in its `User-Agent`, as Cor
 sends no other browser header. The page-load profile stays limited to
 [static downloads](topology.md#static-topology-options). Metra's gateway refuses other clients
 with a 403 before it reads the key. The licence holder approved sending that `User-Agent` to its
-licensed, keyed feeds. If a feed answers with a bot challenge, stop there: don't add browser
+licensed, keyed feeds, so check Metra before changing that default. If a feed answers with a bot challenge, stop there: don't add browser
 headers or work around it.
 
 Providers stay environment-free (ADR-0007). `createAgencyRuntime` injects

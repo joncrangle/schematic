@@ -1,0 +1,161 @@
+import { Effect } from "effect";
+import { expect, it } from "vitest";
+import type { ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
+import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
+import { trainsCancelledBy } from "~/infrastructure/realtime/untrackedTrips";
+import { makeStationSchematic } from "../helpers/agency-fixtures";
+import {
+  concatBuffers,
+  encodeAlertEntity,
+  encodeFeed,
+  encodeMessage,
+  encodeString,
+  encodeVarintField,
+} from "../helpers/gtfs-rt-binary";
+
+const NOW = Date.parse("2026-12-28T12:00:00-06:00");
+const SECONDS = NOW / 1000;
+
+/** Minutes from now that each timetabled train leaves the hub. */
+const TIMETABLE = { 801: 5, 803: 20, 804: 30, 805: 35, 317: 40, 807: -2, 809: -4, 811: 181 };
+
+const update = (number: number, ...rest: Uint8Array[]) =>
+  encodeMessage(
+    2,
+    concatBuffers(
+      encodeString(1, `u${number}`),
+      encodeMessage(
+        3,
+        concatBuffers(
+          encodeMessage(
+            1,
+            concatBuffers(
+              encodeString(1, `SL_X${number}_A`),
+              encodeString(5, "SL"),
+              ...(rest.length === 0 ? [encodeVarintField(4, 3)] : []),
+            ),
+          ),
+          ...rest,
+        ),
+      ),
+    ),
+  );
+const call = (minutes: number) =>
+  encodeMessage(
+    2,
+    concatBuffers(
+      encodeMessage(3, encodeVarintField(2, SECONDS + minutes * 60)),
+      encodeString(4, "platform-hub"),
+    ),
+  );
+const notice = (id: string, headline: string, routeId = "SL") =>
+  encodeAlertEntity({ id, selectors: [{ routeId }], effect: 8, headline });
+
+async function board(
+  settings: object,
+  bodies: { trips?: Uint8Array; alerts?: Uint8Array } = {},
+): Promise<{ rows: unknown[]; isStale: boolean }> {
+  const {
+    // 801 runs late, and the feed cancels 803 itself.
+    trips = encodeFeed(SECONDS, [update(801, call(9)), update(803)]),
+    alerts = encodeFeed(SECONDS, [notice("other", "Elevator out of service")]),
+  } = bodies;
+  const [station] = makeStationSchematic(["Hub"]).stationIndex!;
+  const source = createGenericStationsSource({
+    agencyId: "sample",
+    stations: [{ ...station!, lines: ["SL"] }],
+    feeds: [
+      {
+        kind: "trip_updates",
+        url: "https://sample.test/trips",
+        format: "protobuf",
+        ...settings,
+      },
+    ],
+    fetch: (async (url: string) => {
+      const body = new URL(url).pathname === "/trips" ? trips : alerts;
+      return body.length > 0
+        ? new Response(Uint8Array.from(body))
+        : new Response(null, { status: 403 });
+    }) as typeof fetch,
+    now: () => NOW,
+    getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
+      callsAt: () =>
+        Effect.succeed(
+          Object.entries(TIMETABLE).map(([number, minutes]) => ({
+            tripId: `SL_X${number}_A`,
+            routeId: "SL",
+            stopId: "platform-hub",
+            stopSequence: 1,
+            time: NOW + minutes * 60_000,
+            first: true,
+            boardable: true,
+          })),
+        ),
+    }) satisfies ScheduledStopLookup,
+  });
+  const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+  return {
+    rows: card!.arrivals
+      .flatMap((group) =>
+        group.times.map((time) => [
+          (time - NOW) / 60_000,
+          group.timetabledTimes?.includes(time) ? "timetable" : "live",
+        ]),
+      )
+      .sort((a, b) => Number(a[0]) - Number(b[0])),
+    isStale: card!.arrivalsStale === true,
+  };
+}
+
+const timetable = { untrackedTrips: "timetable" };
+const withNotices = {
+  ...timetable,
+  cancelledTrainNotices: { url: "https://sample.test/alerts", tripNumberPattern: "_X(\\d+)_" },
+};
+
+it("lists timetable rows only for a feed that asks, and only for trips the feed doesn't name", async () => {
+  expect(await board({})).toEqual({ rows: [[9, "live"]], isStale: false });
+  expect(await board(timetable)).toEqual({
+    rows: [
+      [-2, "timetable"],
+      [9, "live"],
+      [30, "timetable"],
+    ],
+    isStale: false,
+  });
+});
+
+it("drops the timetable row of a train a notice cancels, never a live one", async () => {
+  const alerts = encodeFeed(SECONDS, [
+    notice("a", "SWS #805 Will not operate today, Mechanical issues."),
+    notice("b", "SWS Train #804 will not operate, mechanical issues."),
+    notice("c", "ME Train 317 Delayed"),
+    notice("d", "Train #801 will not operate."),
+    notice("e", "Train #807 will not operate.", "OTHER"),
+  ]);
+  expect(await board(withNotices, { alerts })).toEqual({
+    rows: [
+      [-2, "timetable"],
+      [9, "live"],
+      [40, "timetable"],
+    ],
+    isStale: false,
+  });
+});
+
+it("marks the card stale when either feed can't be read, adding no rows without the trip feed", async () => {
+  const unread = new Uint8Array();
+  expect(await board(withNotices, { trips: unread })).toEqual({ rows: [], isStale: true });
+  const { rows, isStale } = await board(withNotices, { alerts: unread });
+  expect([rows.length, isStale]).toEqual([3, true]);
+});
+
+it.each([
+  ["Trains #804 and #806 are cancelled due to a signal problem", ["804", "806"]],
+  ["Train 804 will not operate between Hub and Union", []],
+  ["Train 804 will not operate tomorrow", []],
+  ["Passengers for train 804 will not operate doors", []],
+])("reads the trains cancelled by: %s", (text, numbers) => {
+  expect(trainsCancelledBy(text)).toEqual(numbers);
+});
