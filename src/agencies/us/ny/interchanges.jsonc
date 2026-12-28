@@ -14170,16 +14170,36 @@
         "agencyId": "path",
         "stationName": "Hoboken",
         "stationId": "hoboken"
+      },
+      {
+        "agencyId": "hoboken-hop",
+        "stationName": "PATH Station",
+        "stationId": "path-station"
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Hoboken",
+        "stationId": "hoboken"
       }
     ],
     "badgeOffsets": {
       "ny-waterway": {
-        "dx": -59.5,
+        "dx": -172.7,
         "dy": -28
       },
       "path": {
-        "dx": -71.45,
-        "dy": -28
+        "dx": 0,
+        "dy": -36
+      },
+      "hoboken-hop": {
+        "dx": 71,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "njt-rail": {
+        "dx": 0,
+        "dy": -68,
+        "layout": "vertical"
       }
     }
   },
