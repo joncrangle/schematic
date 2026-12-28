@@ -1,0 +1,584 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1300,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1 Walnut Hill",
+      "color": "#A91851",
+      "points": [
+        {
+          "x": 640,
+          "y": 800
+        },
+        {
+          "x": 720,
+          "y": 880
+        },
+        {
+          "x": 720,
+          "y": 1100
+        },
+        {
+          "x": 800,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 1180
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3 Richmond Express",
+      "color": "#008B58",
+      "points": [
+        {
+          "x": 640,
+          "y": 120
+        },
+        {
+          "x": 640,
+          "y": 260
+        },
+        {
+          "x": 640,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4 Blandford",
+      "color": "#4F6ED2",
+      "points": [
+        {
+          "x": 640,
+          "y": 800
+        },
+        {
+          "x": 900,
+          "y": 800
+        },
+        {
+          "x": 1080,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Route 10 Halifax Street",
+      "color": "#8B00A2",
+      "points": [
+        {
+          "x": 640,
+          "y": 800
+        },
+        {
+          "x": 640,
+          "y": 880
+        },
+        {
+          "x": 560,
+          "y": 960
+        },
+        {
+          "x": 440,
+          "y": 960
+        },
+        {
+          "x": 360,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Route 11 Washington Street",
+      "color": "#EAA337",
+      "points": [
+        {
+          "x": 640,
+          "y": 800
+        },
+        {
+          "x": 560,
+          "y": 880
+        },
+        {
+          "x": 360,
+          "y": 880
+        },
+        {
+          "x": 240,
+          "y": 880
+        },
+        {
+          "x": 120,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Route 14 City of Hopewell",
+      "color": "#00B3B3",
+      "points": [
+        {
+          "x": 1080,
+          "y": 620
+        },
+        {
+          "x": 1160,
+          "y": 540
+        },
+        {
+          "x": 1160,
+          "y": 420
+        },
+        {
+          "x": 1240,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "Route 22 South Park/Ettrick",
+      "color": "#8B00A2",
+      "points": [
+        {
+          "x": 640,
+          "y": 800
+        },
+        {
+          "x": 560,
+          "y": 720
+        },
+        {
+          "x": 400,
+          "y": 720
+        },
+        {
+          "x": 400,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "Route 25 South Crater/County Drive",
+      "color": "#D6232D",
+      "points": [
+        {
+          "x": 640,
+          "y": 800
+        },
+        {
+          "x": 820,
+          "y": 800
+        },
+        {
+          "x": 880,
+          "y": 860
+        },
+        {
+          "x": 880,
+          "y": 1080
+        },
+        {
+          "x": 880,
+          "y": 1180
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "petersburg-station",
+      "name": "Petersburg Station",
+      "x": 640,
+      "y": 800,
+      "lines": ["1", "3", "4", "10", "11", "22", "25"],
+      "label": {
+        "x": 610,
+        "y": 768,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brightpoint",
+      "name": "Brightpoint Community College",
+      "x": 640,
+      "y": 120,
+      "lines": ["3"],
+      "terminal": true,
+      "label": {
+        "x": 668,
+        "y": 120,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "port-walthall",
+      "name": "Port Walthall Food Lion",
+      "x": 640,
+      "y": 260,
+      "lines": ["3"],
+      "label": {
+        "x": 668,
+        "y": 260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "food-lion-hopewell",
+      "name": "Food Lion Hopewell",
+      "x": 1080,
+      "y": 620,
+      "lines": ["4", "14"],
+      "label": {
+        "x": 1108,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "john-randolph-hospital",
+      "name": "John Randolph Hospital",
+      "x": 1240,
+      "y": 340,
+      "lines": ["14"],
+      "terminal": true,
+      "label": {
+        "x": 1220,
+        "y": 306,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "vsu",
+      "name": "Virginia State University",
+      "x": 400,
+      "y": 720,
+      "lines": ["22"],
+      "label": {
+        "x": 372,
+        "y": 720,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "southpark",
+      "name": "Southpark Circle",
+      "x": 760,
+      "y": 480,
+      "lines": ["22"],
+      "terminal": true,
+      "label": {
+        "x": 788,
+        "y": 480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dupuy-pleasants",
+      "name": "Dupuy Road Transfer",
+      "x": 360,
+      "y": 880,
+      "lines": ["10", "11"],
+      "label": {
+        "x": 360,
+        "y": 844,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "boydton-plank",
+      "name": "Boydton Plank Road",
+      "x": 120,
+      "y": 1000,
+      "lines": ["11"],
+      "terminal": true,
+      "label": {
+        "x": 120,
+        "y": 1042,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-crater-walmart",
+      "name": "South Crater Walmart",
+      "x": 880,
+      "y": 1080,
+      "lines": ["25"],
+      "label": {
+        "x": 908,
+        "y": 1080,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "medical-center",
+      "name": "Southside Regional Medical Center",
+      "x": 880,
+      "y": 1180,
+      "lines": ["1", "25"],
+      "terminal": true,
+      "label": {
+        "x": 880,
+        "y": 1224,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["petersburg-station", "medical-center"],
+    "3": ["brightpoint", "port-walthall", "petersburg-station"],
+    "4": ["petersburg-station", "food-lion-hopewell"],
+    "10": ["petersburg-station", "dupuy-pleasants"],
+    "11": ["petersburg-station", "dupuy-pleasants", "boydton-plank"],
+    "14": ["food-lion-hopewell", "john-randolph-hospital"],
+    "22": ["petersburg-station", "vsu", "southpark"],
+    "25": ["petersburg-station", "south-crater-walmart", "medical-center"]
+  },
+  "stationAliases": {
+    "id:2740281": "petersburg-station",
+    "id:4248856": "petersburg-station",
+    "id:4258470": "brightpoint",
+    "id:4258552": "port-walthall",
+    "id:2740316": "food-lion-hopewell",
+    "id:2745314": "john-randolph-hospital",
+    "id:4249006": "vsu",
+    "id:2750313": "southpark",
+    "id:4248960": "dupuy-pleasants",
+    "id:4248970": "dupuy-pleasants",
+    "id:4248930": "boydton-plank",
+    "id:4248893": "south-crater-walmart",
+    "id:4248858": "medical-center",
+    "id:2750349": "medical-center"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 752,
+      "y": 990,
+      "color": "#A91851",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 600,
+      "y": 400,
+      "color": "#008B58",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 992,
+      "y": 740,
+      "color": "#4F6ED2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 500,
+      "y": 996,
+      "color": "#8B00A2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 196,
+      "y": 930,
+      "color": "#EAA337",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 1196,
+      "y": 480,
+      "color": "#00B3B3",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "22",
+      "num": "22",
+      "x": 360,
+      "y": 600,
+      "color": "#8B00A2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "25",
+      "num": "25",
+      "x": 912,
+      "y": 940,
+      "color": "#D6232D",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 60,
+      "maxY": 1260
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -77.473,
+    "refLonEast": -77.291,
+    "refXWest": 120,
+    "refXEast": 1240,
+    "refLatNorth": 37.347,
+    "refLatSouth": 37.182,
+    "refYNorth": 120,
+    "refYSouth": 1180
+  },
+  "stationIndex": [
+    {
+      "id": "4248930",
+      "schematicId": "boydton-plank",
+      "name": "Boydton Plank Road",
+      "lat": 37.1911071,
+      "lon": -77.4732728,
+      "lines": ["11"],
+      "platformIds": ["4248930"],
+      "departureRouteIds": ["19419", "77208"]
+    },
+    {
+      "id": "4258470",
+      "schematicId": "brightpoint",
+      "name": "Brightpoint Community College",
+      "lat": 37.34706271267959,
+      "lon": -77.40752067735635,
+      "lines": ["3"],
+      "platformIds": ["4258470"],
+      "departureRouteIds": ["19420"]
+    },
+    {
+      "id": "dupuy-pleasants",
+      "schematicId": "dupuy-pleasants",
+      "name": "Dupuy Road Transfer",
+      "lat": 37.2158233,
+      "lon": -77.4313485,
+      "lines": ["10", "11"],
+      "platformIds": ["4248960", "4248970"],
+      "departureRouteIds": ["19307", "19419", "77208"]
+    },
+    {
+      "id": "2740316",
+      "schematicId": "food-lion-hopewell",
+      "name": "Food Lion Hopewell",
+      "lat": 37.2612359336478,
+      "lon": -77.3290522908764,
+      "lines": ["14", "4"],
+      "platformIds": ["2740316"],
+      "departureRouteIds": ["19148", "19308"]
+    },
+    {
+      "id": "2745314",
+      "schematicId": "john-randolph-hospital",
+      "name": "John Randolph Hospital",
+      "lat": 37.307053806,
+      "lon": -77.291202922,
+      "lines": ["14"],
+      "platformIds": ["2745314"],
+      "departureRouteIds": ["19308"]
+    },
+    {
+      "id": "petersburg-station",
+      "schematicId": "petersburg-station",
+      "name": "Petersburg Station",
+      "lat": 37.226466,
+      "lon": -77.405187,
+      "lines": ["1", "10", "11", "22", "25", "3", "4"],
+      "platformIds": ["2740281", "4248856"],
+      "departureRouteIds": [
+        "19148",
+        "19154",
+        "19155",
+        "19307",
+        "19312",
+        "19410",
+        "19415",
+        "19419",
+        "19420",
+        "77206",
+        "77207",
+        "77208",
+        "77209",
+        "77210"
+      ]
+    },
+    {
+      "id": "4258552",
+      "schematicId": "port-walthall",
+      "name": "Port Walthall Food Lion",
+      "lat": 37.3098154,
+      "lon": -77.4088029,
+      "lines": ["3"],
+      "platformIds": ["4258552"],
+      "departureRouteIds": ["19420"]
+    },
+    {
+      "id": "4248893",
+      "schematicId": "south-crater-walmart",
+      "name": "South Crater Walmart",
+      "lat": 37.1793185,
+      "lon": -77.3666097,
+      "lines": ["25"],
+      "platformIds": ["4248893"],
+      "departureRouteIds": ["19154", "19415", "77206", "77210"]
+    },
+    {
+      "id": "2750313",
+      "schematicId": "southpark",
+      "name": "Southpark Circle",
+      "lat": 37.252843732,
+      "lon": -77.395467351,
+      "lines": ["22"],
+      "platformIds": ["2750313"],
+      "departureRouteIds": ["19410", "77207"]
+    },
+    {
+      "id": "medical-center",
+      "schematicId": "medical-center",
+      "name": "Southside Regional Medical Center",
+      "lat": 37.1827754665041,
+      "lon": -77.36297110827145,
+      "lines": ["1", "25"],
+      "platformIds": ["2750349", "4248858"],
+      "departureRouteIds": ["19312", "77206", "77210"]
+    },
+    {
+      "id": "4249006",
+      "schematicId": "vsu",
+      "name": "Virginia State University",
+      "lat": 37.2402884,
+      "lon": -77.4275276,
+      "lines": ["22"],
+      "platformIds": ["4249006"],
+      "departureRouteIds": ["19155", "77207"]
+    }
+  ]
+}
