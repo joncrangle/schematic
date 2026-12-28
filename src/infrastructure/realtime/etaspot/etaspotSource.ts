@@ -422,7 +422,9 @@ async function readArrivals(
     hasStale = true;
     return undefined;
   });
+  const maxOffset = (feed.maxScheduleOffsetMinutes ?? Infinity) * MINUTE_MS;
   const running = items.flatMap((item) => {
+    if (Math.abs(item.predicted - item.scheduled) > maxOffset) return [];
     const bus = buses.get(item.call.equipmentID);
     if (isLive(item.call, bus, now)) return [{ ...item, needsProof: false }];
     // The export carries the bus's current run, so its next start is all that is missing.

@@ -78,7 +78,12 @@ const getTripsByBlockStart: BlockTripLookup = (requests) =>
   );
 
 let sequence = 0;
-function read(board: unknown, vehicles: unknown, maxSubrequests?: number) {
+function read(
+  board: unknown,
+  vehicles: unknown,
+  maxSubrequests?: number,
+  declared: { readonly maxScheduleOffsetMinutes?: number } = {},
+) {
   return Effect.runPromise(
     createGenericGtfsRealtimeSource({
       agencyId: "sample",
@@ -103,6 +108,7 @@ function read(board: unknown, vehicles: unknown, maxSubrequests?: number) {
           routeAbbreviations: { "6N": "R6" },
           stopIdAliases: "static-code",
           stopIdOverrides: { "7": "11", "9": "13" },
+          ...declared,
         },
       ],
       fetch: (async (input) => {
@@ -126,6 +132,22 @@ function read(board: unknown, vehicles: unknown, maxSubrequests?: number) {
 }
 const board = (...enRoute: unknown[]) => ({ get_stop_etas: [{ id: 1, enRoute }] });
 const fleet = (...buses: unknown[]) => ({ get_vehicles: buses });
+
+it("drops an estimate hours from its timetable time only where the feed declares a limit", async () => {
+  // A bus parked but logged on reads three minutes from a call ten hours off.
+  const rows = board(
+    row(8, "parked", { time: "12:01AM", schedule: "10:01AM", minutes: 3 }),
+    row(8, "on-time", onTime),
+  );
+  const buses = fleet(bus("parked"), bus("on-time"));
+  const ids = async (limit?: number) =>
+    (await read(rows, buses, undefined, { maxScheduleOffsetMinutes: limit })).arrivals.map(
+      (arrival) => arrival.vehicleId,
+    );
+
+  expect(await ids()).toEqual(["parked", "on-time"]);
+  expect(await ids(60)).toEqual(["on-time"]);
+});
 
 it("lists a bus's current run and carried delays, never the timetable", async () => {
   const result = await read(
