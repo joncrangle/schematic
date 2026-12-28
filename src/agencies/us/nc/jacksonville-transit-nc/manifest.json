@@ -78,6 +78,7 @@
         "url": "https://www.passiogo.com/mapGetData.php",
         "format": "json",
         "userId": "3521",
+        "readFirstCalls": true,
         "timeZone": "America/New_York",
         "pollIntervalSeconds": 30
       }
