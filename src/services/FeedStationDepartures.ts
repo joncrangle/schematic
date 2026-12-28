@@ -133,7 +133,7 @@ export function fetchFeedStationDepartures(
           sharedReads: createSharedStationReads(input.agencyId, Effect.succeed(store)),
           staticRouteIdField: provider.staticTopology.routeIdField,
           ...tripLookups,
-          // Only echo filtering and vendor boards read the timetable; delay-only feeds are not joined.
+          // Only echo filtering, vendor boards and timetable fallbacks read it; delay-only feeds are not joined.
           ...(provider.realtime?.feeds.some(
             (feed) =>
               feed.kind === "connexionz" ||
@@ -141,6 +141,7 @@ export function fetchFeedStationDepartures(
               feed.kind === "etaspot" ||
               feed.kind === "etaspot_boards" ||
               feed.kind === "infoweb" ||
+              (feed.kind === "downtowner" && feed.liveWithinMinutes !== undefined) ||
               feed.kind === "coachtracker_boards" ||
               feed.kind === "arrival_pages" ||
               feed.kind === "route_stop_etas" ||

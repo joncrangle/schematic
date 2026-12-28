@@ -1,15 +1,23 @@
+import * as Effect from "effect/Effect";
 import { expect, it } from "vitest";
+import type { ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
+import { readsStaticSchedules } from "~/infrastructure/gtfs/schedules/artifacts";
 import { fetchDowntownerArrivals } from "~/infrastructure/realtime/downtowner/downtownerSource";
 
 const now = 1_800_000_000_000;
 let sequence = 0;
 /** Reads the hub's board, given each rider stop's minutes to bus 4 or its whole document. */
-function readHub(boards: Record<string, number | object>) {
+function readHub(
+  boards: Record<string, number | object>,
+  liveWithinMinutes?: number,
+  calls?: readonly number[],
+) {
   const url = `https://sample.test/${++sequence}`;
   return fetchDowntownerArrivals(
     {
       ...{ kind: "downtowner", format: "json", url, routeIds: {} },
       stopIds: { "13": "HUB", "8": "EAST", "14": "WEST" },
+      ...(liveWithinMinutes === undefined ? {} : { liveWithinMinutes }),
       sharedLoop: {
         routeIds: ["1"],
         stopRoutes: { "8": "red", "14": "blue", "13": { "8": "red", "14": "blue" } },
@@ -17,6 +25,7 @@ function readHub(boards: Record<string, number | object>) {
     },
     {
       ...{ agencyId: "sample", now: () => now, stopIds: new Set(["HUB"]) },
+      ...(calls ? { getScheduledStopTimes: timetable(calls) } : {}),
       fetch: (async (input) => {
         const stop = new URL(String(input)).searchParams.get("stop")!;
         const board = boards[stop];
@@ -40,6 +49,54 @@ it.each([
     partial: false,
     arrivals: [{ stopId: "HUB", routeId: row.routeId, predictedTime: now + row.hub * 60_000 }],
   });
+});
+
+/** A timetable calling at the hub on the red line, the given minutes from now. */
+function timetable(minutes: readonly number[]): ScheduledStopLookup {
+  const calls = minutes.map((minute) => ({
+    ...{ tripId: `red-${minute}`, routeId: "red", stopId: "HUB", stopSequence: 1 },
+    ...{ time: now + minute * 60_000, first: false, boardable: true },
+  }));
+  return Object.assign(() => Effect.succeed(new Map()), { callsAt: () => Effect.succeed(calls) });
+}
+
+it.each([
+  { name: "a near estimate is live", hub: 5, calls: [9, 29], listed: ["live 5"] },
+  { name: "a far one gives way to the timetable", hub: 6, calls: [9, 29], listed: ["9", "29"] },
+  { name: "a far one with no call stays", hub: 6, calls: [], listed: ["6"] },
+  { name: "a far one long before the next call stays", hub: 6, calls: [50], listed: ["50", "6"] },
+])("past the feed's limit, $name", async ({ hub, calls, listed }) => {
+  const { arrivals } = await readHub({ "13": hub, "8": hub + 2, "14": hub + 20 }, 5, calls);
+  expect(
+    arrivals.map((row) => {
+      expect(row.isTimetabled ?? false).toBe(!row.isRealtime);
+      return `${row.isRealtime ? "live " : ""}${(row.predictedTime - now) / 60_000}`;
+    }),
+  ).toEqual(listed);
+  // Timetable rows are signed as the live ones are, not by their static trip.
+  expect(arrivals.every((row) => row.runsWholeLine === true)).toBe(true);
+});
+
+it("publishes schedules only for a feed with a live limit", () => {
+  const feed = { kind: "downtowner", format: "json", url: "", routeIds: {}, stopIds: {} } as const;
+  expect(readsStaticSchedules(feed)).toBe(false);
+  expect(readsStaticSchedules({ ...feed, liveWithinMinutes: 5 })).toBe(true);
+});
+
+it("lists a bus with both a live estimate and a near call once", async () => {
+  const board = (stop: string, ...minutes: number[]) => ({
+    etas: { [stop]: { etas: minutes.map((avg) => ({ avg, bus_id: 4, route: 1 })) } },
+    calculation_time: now / 1000,
+  });
+  const { arrivals } = await readHub(
+    { "13": board("13", 2, 30), "8": board("8", 4, 32), "14": {} },
+    5,
+    [4, 24],
+  );
+  expect(arrivals.map((row) => [row.isRealtime, (row.predictedTime - now) / 60_000])).toEqual([
+    [true, 2],
+    [false, 24],
+  ]);
 });
 
 it("still lists a bus when the stops after it can't be read", async () => {

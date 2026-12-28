@@ -1241,6 +1241,10 @@ routes in `routeIds` (`routes_routes.php`, which lists only routes running now).
 stops by name and position. A route left out of the maps isn't listed and marks its
 boards partial.
 
+Set `liveWithinMinutes` where the site's far estimates run early. Past it, a stop lists the
+timetable's next calls for the route, dashed, in place of the estimates. A bus with no call to stand
+for it keeps its estimate, also dashed.
+
 `routes_eta.php?stop=<n>` answers one stop per request with each bus's next call in
 whole minutes, or `{}` when none is due. Core adds those to the document's `calculation_time` and refuses a
 document more than five minutes old. Rows name a bus but no trip or direction, so
