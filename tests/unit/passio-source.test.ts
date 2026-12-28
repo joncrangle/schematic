@@ -130,6 +130,34 @@ describe("Passio stop reads", () => {
     expect([read.partial, read.arrivals.map((call) => call.tripId)]).toEqual([false, ["t"]]);
   });
 
+  it("lists a timed row whatever notice it carries, and a dwelling bus as due", async () => {
+    const at = (tripId: string, seconds: number, error: unknown, etaR = "1") => ({
+      ...row,
+      ...{ tripId, error, etaR, etaUtc: now / 1000 + seconds },
+    });
+    const read = await fetchPassioArrivals(
+      { ...feed, url: "https://passio.example.test/noted" },
+      {
+        fetch: async () =>
+          Response.json({
+            ETAs: {
+              s: [
+                at("dwelling", -10, ["Bus dwelling", 0]),
+                at("noted", 300, ["route configuration issue (0>5400)"]),
+                at("untimed", 300, null, ""),
+              ],
+            },
+          }),
+        now: () => now,
+      },
+    );
+    expect(read.partial).toBe(false);
+    expect(read.arrivals.map((call) => [call.tripId, call.predictedTime - now])).toEqual([
+      ["dwelling", 30_000],
+      ["noted", 300_000],
+    ]);
+  });
+
   it("keeps the legible rows of a stop beside an unreadable one", async () => {
     const read = await fetchPassioArrivals(
       { ...feed, url: "https://passio.example.test/mixed" },
