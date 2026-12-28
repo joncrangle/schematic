@@ -33,12 +33,115 @@ describe("Peak Transit", () => {
       new Set(vehicles.map((v) => v.routeId)),
       now,
     );
-    expect(result.arrivals.map((a) => [a.routeId, a.isRealtime])).toEqual([
-      ["A", true],
-      ["B", false],
+    expect(result.arrivals.map((a) => [a.routeId, a.isRealtime, a.isTimetabled])).toEqual([
+      ["A", true, undefined],
+      ["B", false, true],
     ]);
     // Route 3 is not in the map, so the board is not the whole of what Peak states.
     expect(result.partial).toBe(true);
+  });
+
+  it("keeps a bus parked for five minutes, and its route's times live", () => {
+    const vehicles = decodePeakVehicles(
+      feed,
+      {
+        vehicles: [
+          { vehicleID: 7, routeID: 1, lat: 43, lng: -93, positionUpdated: seconds - 5 * 60 },
+        ],
+      },
+      now,
+    );
+    const result = decodePeakArrivals(
+      feed,
+      {
+        etas: { stop: [{ stopID: 10, routeID: 1, ETA1: seconds + 60, ETA2: 0 }] },
+        routes: { routes: [{ routeID: 1, LastETACalc: seconds }] },
+      },
+      new Set(vehicles.map((v) => v.routeId)),
+      now,
+    );
+    expect(vehicles.map((v) => v.vehicleId)).toEqual(["7"]);
+    expect(result.arrivals.map((a) => a.isRealtime)).toEqual([true]);
+  });
+
+  const directionOf = (course: number, routes: { polyline: string; stopLatitude: number }[]) =>
+    decodePeakVehicles(
+      { routes: { "1": "A" }, stopDirections: { "1": {} } },
+      {
+        vehicles: [
+          { vehicleID: 7, routeID: 1, lat: 43, lng: -93, course, positionUpdated: seconds },
+        ],
+      },
+      now,
+      routes.map(({ polyline, stopLatitude }, directionId) => {
+        // Direction 0 runs east and direction 1 west.
+        const lons = directionId ? [-92.99, -93.01] : [-93.01, -92.99];
+        return {
+          routeId: "A",
+          shortName: "A",
+          longName: "A",
+          color: "",
+          textColor: "",
+          routeType: "bus",
+          polyline,
+          directionId,
+          headsign: "",
+          stops: lons.map((lon) => ({ id: String(lon), name: "", lat: stopLatitude, lon })),
+        };
+      }),
+    )[0]!.directionId;
+  const eastShape = "_mmeGn_uvP?_|B";
+  const westShape = "_mmeGnbqvP?~{B";
+
+  // In each, the other direction's stop line is the nearer one, so only the shapes give the answer.
+  it("reads a two-way route's eastbound bus from the drawn shapes", () => {
+    expect(
+      directionOf(90, [
+        { polyline: eastShape, stopLatitude: 43.01 },
+        { polyline: westShape, stopLatitude: 43 },
+      ]),
+    ).toBe(0);
+  });
+
+  it("reads a two-way route's westbound bus from the drawn shapes", () => {
+    expect(
+      directionOf(270, [
+        { polyline: eastShape, stopLatitude: 43 },
+        { polyline: westShape, stopLatitude: 43.01 },
+      ]),
+    ).toBe(1);
+  });
+
+  it("reads direction from the stop lines when a shape is missing or unreadable", () => {
+    for (const polyline of ["", "!"])
+      expect(
+        directionOf(270, [
+          { polyline: eastShape, stopLatitude: 43 },
+          { polyline, stopLatitude: 43 },
+        ]),
+      ).toBe(1);
+  });
+
+  it("gives a two-way route a direction only where its stop decides one", () => {
+    const result = decodePeakArrivals(
+      {
+        routes: { "1": "A" },
+        stops: { "10": "one-way", "11": "shared" },
+        stopDirections: { "1": { "10": 1 } },
+      },
+      {
+        etas: {
+          stop: [10, 11].map((stopID) => ({ stopID, routeID: 1, ETA1: seconds + 60, ETA2: 0 })),
+        },
+        routes: { routes: [{ routeID: 1, LastETACalc: seconds }] },
+      },
+      new Set(["A"]),
+      now,
+    );
+    expect(result.arrivals.map((a) => [a.directionId, a.directionUnknown])).toEqual([
+      [1, undefined],
+      [0, true],
+    ]);
   });
 
   it("reads notices and the banner as the daemon does", () => {

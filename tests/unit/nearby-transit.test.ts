@@ -341,6 +341,27 @@ describe("NearbyTransit grouping (ported from the former arrival-assembly servic
     expect(route?.directions?.map(({ headsign }) => headsign)).toEqual(["New York", "Baltimore"]);
   });
 
+  it("names no place for a departure whose direction nothing states", async () => {
+    const stop = makeStop("hub", 43.6709, ["97"]);
+    const [route] = await getNearby([item(stop, 10)], {
+      details: new Map([["97:0", Option.some(makeDetails(0, [stop]))]]),
+      arrivals: new Map([
+        [
+          "hub",
+          [
+            {
+              ...makePrediction("hub", 0, NOW + 60_000),
+              directionInferred: true,
+              directionUnknown: true,
+            },
+          ],
+        ],
+      ]),
+    });
+
+    expect(route!.directions![0]).toMatchObject({ headsign: "", label: "", destination: "" });
+  });
+
   it("tells timetable times from live ones without moving either", async () => {
     const stop = makeStop("hub", 43.6709, ["97"]);
     const at = (minutes: number) => NOW + minutes * 60_000;
