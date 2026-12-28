@@ -1,0 +1,6351 @@
+{
+  "viewBoxWidth": 4140,
+  "viewBoxHeight": 5340,
+  "lines": [
+    {
+      "id": "BNSF",
+      "name": "BNSF",
+      "color": "#29C233",
+      "points": [
+        {
+          "x": 2830,
+          "y": 2820
+        },
+        {
+          "x": 2830,
+          "y": 2840
+        },
+        {
+          "x": 2790,
+          "y": 2880
+        },
+        {
+          "x": 220,
+          "y": 2880
+        }
+      ]
+    },
+    {
+      "id": "HC",
+      "name": "Heritage Corridor",
+      "color": "#550E0C",
+      "points": [
+        {
+          "x": 2840,
+          "y": 2820
+        },
+        {
+          "x": 2840,
+          "y": 2960
+        },
+        {
+          "x": 2780,
+          "y": 3020
+        },
+        {
+          "x": 2140,
+          "y": 3020
+        },
+        {
+          "x": 1640,
+          "y": 3520
+        },
+        {
+          "x": 1640,
+          "y": 4460
+        }
+      ]
+    },
+    {
+      "id": "MD-N",
+      "name": "Milwaukee North",
+      "color": "#CC5500",
+      "points": [
+        {
+          "x": 2850,
+          "y": 2820
+        },
+        {
+          "x": 2850,
+          "y": 2560
+        },
+        {
+          "x": 2780,
+          "y": 2490
+        },
+        {
+          "x": 2290,
+          "y": 2490
+        },
+        {
+          "x": 2240,
+          "y": 2440
+        },
+        {
+          "x": 2240,
+          "y": 1200
+        },
+        {
+          "x": 2180,
+          "y": 1140
+        },
+        {
+          "x": 840,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "MD-W",
+      "name": "Milwaukee West",
+      "color": "#F1AD0E",
+      "points": [
+        {
+          "x": 2830,
+          "y": 2820
+        },
+        {
+          "x": 2830,
+          "y": 2560
+        },
+        {
+          "x": 2780,
+          "y": 2510
+        },
+        {
+          "x": 160,
+          "y": 2510
+        }
+      ]
+    },
+    {
+      "id": "ME",
+      "name": "Metra Electric",
+      "color": "#EB5C00",
+      "points": [
+        {
+          "x": 3220,
+          "y": 2660
+        },
+        {
+          "x": 3220,
+          "y": 3090
+        },
+        {
+          "x": 3620,
+          "y": 3490
+        },
+        {
+          "x": 3620,
+          "y": 5270
+        },
+        {
+          "x": 3620,
+          "y": 4280
+        },
+        {
+          "x": 3580,
+          "y": 4320
+        },
+        {
+          "x": 2930,
+          "y": 4320
+        },
+        {
+          "x": 3580,
+          "y": 4320
+        },
+        {
+          "x": 3620,
+          "y": 4280
+        },
+        {
+          "x": 3620,
+          "y": 3610
+        },
+        {
+          "x": 3800,
+          "y": 3790
+        },
+        {
+          "x": 3800,
+          "y": 4355
+        }
+      ]
+    },
+    {
+      "id": "NCS",
+      "name": "North Central Service",
+      "color": "#9785BC",
+      "points": [
+        {
+          "x": 2840,
+          "y": 2820
+        },
+        {
+          "x": 2840,
+          "y": 2560
+        },
+        {
+          "x": 2780,
+          "y": 2500
+        },
+        {
+          "x": 1500,
+          "y": 2500
+        },
+        {
+          "x": 1440,
+          "y": 2440
+        },
+        {
+          "x": 1440,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "RI",
+      "name": "Rock Island",
+      "color": "#E02400",
+      "points": [
+        {
+          "x": 2960,
+          "y": 2920
+        },
+        {
+          "x": 2960,
+          "y": 4150
+        },
+        {
+          "x": 2800,
+          "y": 4310
+        },
+        {
+          "x": 2800,
+          "y": 4390
+        },
+        {
+          "x": 2730,
+          "y": 4460
+        },
+        {
+          "x": 1640,
+          "y": 4460
+        },
+        {
+          "x": 2730,
+          "y": 4460
+        },
+        {
+          "x": 2800,
+          "y": 4390
+        },
+        {
+          "x": 2800,
+          "y": 3360
+        },
+        {
+          "x": 2960,
+          "y": 3200
+        }
+      ]
+    },
+    {
+      "id": "SWS",
+      "name": "SouthWest Service",
+      "color": "#0042A8",
+      "points": [
+        {
+          "x": 2850,
+          "y": 2820
+        },
+        {
+          "x": 2850,
+          "y": 2960
+        },
+        {
+          "x": 2340,
+          "y": 3470
+        },
+        {
+          "x": 2340,
+          "y": 3840
+        },
+        {
+          "x": 1960,
+          "y": 4220
+        },
+        {
+          "x": 1960,
+          "y": 4650
+        }
+      ]
+    },
+    {
+      "id": "UP-N",
+      "name": "Union Pacific North",
+      "color": "#008000",
+      "points": [
+        {
+          "x": 2745,
+          "y": 2680
+        },
+        {
+          "x": 2745,
+          "y": 2275
+        },
+        {
+          "x": 2740,
+          "y": 2270
+        },
+        {
+          "x": 2740,
+          "y": 158
+        }
+      ]
+    },
+    {
+      "id": "UP-NW",
+      "name": "Union Pacific Northwest",
+      "color": "#FFE600",
+      "points": [
+        {
+          "x": 2735,
+          "y": 2680
+        },
+        {
+          "x": 2735,
+          "y": 2295
+        },
+        {
+          "x": 2300,
+          "y": 1860
+        },
+        {
+          "x": 460,
+          "y": 1860
+        },
+        {
+          "x": 410,
+          "y": 1810
+        },
+        {
+          "x": 410,
+          "y": 1660
+        },
+        {
+          "x": 410,
+          "y": 1810
+        },
+        {
+          "x": 460,
+          "y": 1860
+        },
+        {
+          "x": 200,
+          "y": 1860
+        }
+      ]
+    },
+    {
+      "id": "UP-W",
+      "name": "Union Pacific West",
+      "color": "#FE8D81",
+      "points": [
+        {
+          "x": 2740,
+          "y": 2680
+        },
+        {
+          "x": 315,
+          "y": 2680
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "union-station",
+      "name": "Chicago Union Station",
+      "x": 2840,
+      "y": 2820,
+      "lines": ["BNSF", "HC", "MD-N", "MD-W", "NCS", "SWS"],
+      "label": {
+        "x": 2865,
+        "y": 2824,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ogilvie",
+      "name": "Ogilvie Transportation Center",
+      "x": 2740,
+      "y": 2680,
+      "lines": ["UP-N", "UP-NW", "UP-W"],
+      "label": {
+        "x": 2709,
+        "y": 2658,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lasalle-street",
+      "name": "LaSalle Street",
+      "x": 2960,
+      "y": 2920,
+      "lines": ["RI"],
+      "label": {
+        "x": 2985,
+        "y": 2924,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "millennium",
+      "name": "Millennium Station",
+      "x": 3220,
+      "y": 2660,
+      "lines": ["ME"],
+      "label": {
+        "x": 3245,
+        "y": 2664,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "clybourn",
+      "name": "Clybourn",
+      "x": 2740,
+      "y": 2360,
+      "lines": ["UP-N", "UP-NW"],
+      "label": {
+        "x": 2765,
+        "y": 2364,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ravenswood",
+      "name": "Ravenswood",
+      "x": 2740,
+      "y": 2270,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 2274,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "peterson-ridge",
+      "name": "Peterson/Ridge",
+      "x": 2740,
+      "y": 2182,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 2186,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rogers-park",
+      "name": "Rogers Park",
+      "x": 2740,
+      "y": 2094,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 2098,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-st",
+      "name": "Main St.",
+      "x": 2740,
+      "y": 2006,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 2010,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "evanston-davis-st",
+      "name": "Evanston (Davis St.)",
+      "x": 2740,
+      "y": 1918,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 1922,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "central-st",
+      "name": "Central St.",
+      "x": 2740,
+      "y": 1830,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 1834,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wilmette",
+      "name": "Wilmette",
+      "x": 2740,
+      "y": 1742,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 1746,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kenilworth",
+      "name": "Kenilworth",
+      "x": 2740,
+      "y": 1654,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 1658,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "indian-hill",
+      "name": "Indian Hill",
+      "x": 2740,
+      "y": 1566,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 1570,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "winnetka",
+      "name": "Winnetka",
+      "x": 2740,
+      "y": 1478,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 1482,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hubbard-woods",
+      "name": "Hubbard Woods",
+      "x": 2740,
+      "y": 1390,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 1394,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "glencoe",
+      "name": "Glencoe",
+      "x": 2740,
+      "y": 1302,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 1306,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "braeside",
+      "name": "Braeside",
+      "x": 2740,
+      "y": 1214,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 1218,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ravinia",
+      "name": "Ravinia",
+      "x": 2740,
+      "y": 1126,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 1130,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "highland-park",
+      "name": "Highland Park",
+      "x": 2740,
+      "y": 1038,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 1042,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "highwood",
+      "name": "Highwood",
+      "x": 2740,
+      "y": 950,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 954,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fort-sheridan",
+      "name": "Fort Sheridan",
+      "x": 2740,
+      "y": 862,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 866,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-forest-up-n",
+      "name": "Lake Forest (UP-N)",
+      "x": 2740,
+      "y": 774,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 778,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-bluff",
+      "name": "Lake Bluff",
+      "x": 2740,
+      "y": 686,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 690,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "great-lakes",
+      "name": "Great Lakes",
+      "x": 2740,
+      "y": 598,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 602,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-chicago",
+      "name": "North Chicago",
+      "x": 2740,
+      "y": 510,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 514,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "waukegan",
+      "name": "Waukegan",
+      "x": 2740,
+      "y": 422,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 426,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "zion",
+      "name": "Zion",
+      "x": 2740,
+      "y": 334,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 338,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "winthrop-harbor",
+      "name": "Winthrop Harbor",
+      "x": 2740,
+      "y": 246,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 250,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kenosha",
+      "name": "Kenosha",
+      "x": 2740,
+      "y": 158,
+      "lines": ["UP-N"],
+      "label": {
+        "x": 2765,
+        "y": 162,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "irving-park",
+      "name": "Irving Park",
+      "x": 2640,
+      "y": 2200,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 2615,
+        "y": 2218,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "jefferson-park",
+      "name": "Jefferson Park",
+      "x": 2560,
+      "y": 2120,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 2535,
+        "y": 2138,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gladstone-park",
+      "name": "Gladstone Park",
+      "x": 2480,
+      "y": 2040,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 2455,
+        "y": 2058,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "norwood-park",
+      "name": "Norwood Park",
+      "x": 2400,
+      "y": 1960,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 2425,
+        "y": 1954,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "edison-park",
+      "name": "Edison Park",
+      "x": 2130,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 2130,
+        "y": 1898,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "park-ridge",
+      "name": "Park Ridge",
+      "x": 1980,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 1980,
+        "y": 1832,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dee-road",
+      "name": "Dee Road",
+      "x": 1830,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 1830,
+        "y": 1898,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "des-plaines",
+      "name": "Des Plaines",
+      "x": 1610,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 1610,
+        "y": 1832,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cumberland",
+      "name": "Cumberland",
+      "x": 1300,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 1300,
+        "y": 1898,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mt-prospect",
+      "name": "Mt. Prospect",
+      "x": 1200,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 1200,
+        "y": 1832,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "arlington-heights",
+      "name": "Arlington Heights",
+      "x": 1100,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 1100,
+        "y": 1898,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "arlington-park",
+      "name": "Arlington Park",
+      "x": 1000,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 1000,
+        "y": 1832,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "palatine",
+      "name": "Palatine",
+      "x": 900,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 900,
+        "y": 1898,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "barrington",
+      "name": "Barrington",
+      "x": 800,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 800,
+        "y": 1832,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fox-river-grove",
+      "name": "Fox River Grove",
+      "x": 700,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 700,
+        "y": 1898,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cary",
+      "name": "Cary",
+      "x": 600,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 600,
+        "y": 1832,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pingree-road",
+      "name": "Pingree Road",
+      "x": 500,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 520,
+        "y": 1832,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "crystal-lake",
+      "name": "Crystal Lake",
+      "x": 400,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 400,
+        "y": 1898,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "woodstock",
+      "name": "Woodstock",
+      "x": 300,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 300,
+        "y": 1832,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "harvard",
+      "name": "Harvard",
+      "x": 200,
+      "y": 1860,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 200,
+        "y": 1898,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mchenry",
+      "name": "McHenry",
+      "x": 410,
+      "y": 1660,
+      "lines": ["UP-NW"],
+      "label": {
+        "x": 435,
+        "y": 1664,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "western-ave-milwaukee-ncs",
+      "name": "Western Ave (Milwaukee/NCS)",
+      "x": 2500,
+      "y": 2500,
+      "lines": ["MD-N", "MD-W", "NCS"],
+      "label": {
+        "x": 2500,
+        "y": 2538,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "healy",
+      "name": "Healy",
+      "x": 2240,
+      "y": 2360,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 2265,
+        "y": 2364,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "grayland",
+      "name": "Grayland",
+      "x": 2240,
+      "y": 2272,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 2265,
+        "y": 2276,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mayfair",
+      "name": "Mayfair",
+      "x": 2240,
+      "y": 2184,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 2265,
+        "y": 2188,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "forest-glen",
+      "name": "Forest Glen",
+      "x": 2240,
+      "y": 2096,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 2265,
+        "y": 2100,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "edgebrook",
+      "name": "Edgebrook",
+      "x": 2240,
+      "y": 2008,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 2265,
+        "y": 2012,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "morton-grove",
+      "name": "Morton Grove",
+      "x": 2240,
+      "y": 1920,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 2265,
+        "y": 1924,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "golf",
+      "name": "Golf",
+      "x": 2240,
+      "y": 1795,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 2265,
+        "y": 1799,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "glenview",
+      "name": "Glenview",
+      "x": 2240,
+      "y": 1705,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 2265,
+        "y": 1709,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "glen-n-glenview",
+      "name": "Glen/N. Glenview",
+      "x": 2240,
+      "y": 1615,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 2265,
+        "y": 1619,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "northbrook",
+      "name": "Northbrook",
+      "x": 2240,
+      "y": 1525,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 2265,
+        "y": 1529,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-cook",
+      "name": "Lake-Cook",
+      "x": 2240,
+      "y": 1435,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 2265,
+        "y": 1439,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "deerfield",
+      "name": "Deerfield",
+      "x": 2240,
+      "y": 1345,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 2265,
+        "y": 1349,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-forest-md-n",
+      "name": "Lake Forest (MD-N)",
+      "x": 2240,
+      "y": 1255,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 2265,
+        "y": 1259,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "libertyville",
+      "name": "Libertyville",
+      "x": 1960,
+      "y": 1140,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 1960,
+        "y": 1112,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "prairie-crossing-md-n",
+      "name": "Prairie Crossing (MD-N)",
+      "x": 1670,
+      "y": 1140,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 1670,
+        "y": 1112,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grayslake",
+      "name": "Grayslake",
+      "x": 1280,
+      "y": 1140,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 1280,
+        "y": 1178,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "round-lake",
+      "name": "Round Lake",
+      "x": 1170,
+      "y": 1140,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 1170,
+        "y": 1112,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "long-lake",
+      "name": "Long Lake",
+      "x": 1060,
+      "y": 1140,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 1060,
+        "y": 1178,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ingleside",
+      "name": "Ingleside",
+      "x": 950,
+      "y": 1140,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 950,
+        "y": 1112,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fox-lake",
+      "name": "Fox Lake",
+      "x": 840,
+      "y": 1140,
+      "lines": ["MD-N"],
+      "label": {
+        "x": 840,
+        "y": 1178,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "grand-cicero",
+      "name": "Grand/Cicero",
+      "x": 2140,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 2140,
+        "y": 2482,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hanson-park",
+      "name": "Hanson Park",
+      "x": 2050,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 2050,
+        "y": 2548,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "galewood",
+      "name": "Galewood",
+      "x": 1960,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 1960,
+        "y": 2482,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "x": 1870,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 1870,
+        "y": 2548,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mont-clare",
+      "name": "Mont Clare",
+      "x": 1780,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 1780,
+        "y": 2482,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "elmwood-park",
+      "name": "Elmwood Park",
+      "x": 1690,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 1690,
+        "y": 2548,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "river-grove",
+      "name": "River Grove",
+      "x": 1590,
+      "y": 2505,
+      "lines": ["MD-W", "NCS"],
+      "label": {
+        "x": 1590,
+        "y": 2477,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "franklin-park-ncs",
+      "name": "Franklin Park (NCS)",
+      "x": 1440,
+      "y": 2350,
+      "lines": ["NCS"],
+      "label": {
+        "x": 1465,
+        "y": 2354,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "schiller-park",
+      "name": "Schiller Park",
+      "x": 1440,
+      "y": 2225,
+      "lines": ["NCS"],
+      "label": {
+        "x": 1465,
+        "y": 2229,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rosemont",
+      "name": "Rosemont",
+      "x": 1440,
+      "y": 2100,
+      "lines": ["NCS"],
+      "label": {
+        "x": 1465,
+        "y": 2104,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ohare-transfer",
+      "name": "O'Hare Transfer",
+      "x": 1440,
+      "y": 1975,
+      "lines": ["NCS"],
+      "label": {
+        "x": 1465,
+        "y": 1979,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "prospect-heights",
+      "name": "Prospect Heights",
+      "x": 1440,
+      "y": 1770,
+      "lines": ["NCS"],
+      "label": {
+        "x": 1465,
+        "y": 1774,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wheeling",
+      "name": "Wheeling",
+      "x": 1440,
+      "y": 1680,
+      "lines": ["NCS"],
+      "label": {
+        "x": 1465,
+        "y": 1684,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "buffalo-grove",
+      "name": "Buffalo Grove",
+      "x": 1440,
+      "y": 1590,
+      "lines": ["NCS"],
+      "label": {
+        "x": 1465,
+        "y": 1594,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "prairie-view",
+      "name": "Prairie View",
+      "x": 1440,
+      "y": 1500,
+      "lines": ["NCS"],
+      "label": {
+        "x": 1465,
+        "y": 1504,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vernon-hills",
+      "name": "Vernon Hills",
+      "x": 1440,
+      "y": 1410,
+      "lines": ["NCS"],
+      "label": {
+        "x": 1465,
+        "y": 1414,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mundelein",
+      "name": "Mundelein",
+      "x": 1440,
+      "y": 1320,
+      "lines": ["NCS"],
+      "label": {
+        "x": 1465,
+        "y": 1324,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "prairie-crossing-ncs",
+      "name": "Prairie Crossing (NCS)",
+      "x": 1440,
+      "y": 1230,
+      "lines": ["NCS"],
+      "label": {
+        "x": 1415,
+        "y": 1234,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "washington-st-grayslake",
+      "name": "Washington St (Grayslake)",
+      "x": 1440,
+      "y": 1050,
+      "lines": ["NCS"],
+      "label": {
+        "x": 1465,
+        "y": 1054,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "round-lake-beach",
+      "name": "Round Lake Beach",
+      "x": 1440,
+      "y": 960,
+      "lines": ["NCS"],
+      "label": {
+        "x": 1465,
+        "y": 964,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-villa",
+      "name": "Lake Villa",
+      "x": 1440,
+      "y": 870,
+      "lines": ["NCS"],
+      "label": {
+        "x": 1465,
+        "y": 874,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "antioch",
+      "name": "Antioch",
+      "x": 1440,
+      "y": 780,
+      "lines": ["NCS"],
+      "label": {
+        "x": 1465,
+        "y": 784,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "franklin-park-md-w",
+      "name": "Franklin Park (MD-W)",
+      "x": 1360,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 1360,
+        "y": 2548,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mannheim",
+      "name": "Mannheim",
+      "x": 1260,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 1260,
+        "y": 2482,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bensenville",
+      "name": "Bensenville",
+      "x": 1160,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 1160,
+        "y": 2548,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wood-dale",
+      "name": "Wood Dale",
+      "x": 1060,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 1060,
+        "y": 2482,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "itasca",
+      "name": "Itasca",
+      "x": 960,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 960,
+        "y": 2548,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "medinah",
+      "name": "Medinah",
+      "x": 860,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 860,
+        "y": 2482,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "roselle",
+      "name": "Roselle",
+      "x": 760,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 760,
+        "y": 2548,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "schaumburg",
+      "name": "Schaumburg",
+      "x": 660,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 660,
+        "y": 2482,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hanover-park",
+      "name": "Hanover Park",
+      "x": 560,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 560,
+        "y": 2548,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bartlett",
+      "name": "Bartlett",
+      "x": 460,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 460,
+        "y": 2482,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "national-st",
+      "name": "National St.",
+      "x": 360,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 360,
+        "y": 2548,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "elgin",
+      "name": "Elgin",
+      "x": 260,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 260,
+        "y": 2482,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "big-timber",
+      "name": "Big Timber",
+      "x": 160,
+      "y": 2510,
+      "lines": ["MD-W"],
+      "label": {
+        "x": 160,
+        "y": 2548,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kedzie",
+      "name": "Kedzie",
+      "x": 2440,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 2440,
+        "y": 2718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "oak-park",
+      "name": "Oak Park",
+      "x": 2315,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 2315,
+        "y": 2652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "river-forest",
+      "name": "River Forest",
+      "x": 2190,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 2190,
+        "y": 2718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "maywood",
+      "name": "Maywood",
+      "x": 2065,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 2065,
+        "y": 2652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "melrose-park",
+      "name": "Melrose Park",
+      "x": 1940,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 1940,
+        "y": 2718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bellwood",
+      "name": "Bellwood",
+      "x": 1815,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 1815,
+        "y": 2652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "berkeley",
+      "name": "Berkeley",
+      "x": 1690,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 1690,
+        "y": 2718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "elmhurst",
+      "name": "Elmhurst",
+      "x": 1565,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 1565,
+        "y": 2652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "villa-park",
+      "name": "Villa Park",
+      "x": 1440,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 1440,
+        "y": 2718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lombard",
+      "name": "Lombard",
+      "x": 1315,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 1315,
+        "y": 2652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "glen-ellyn",
+      "name": "Glen Ellyn",
+      "x": 1190,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 1190,
+        "y": 2718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "college-ave",
+      "name": "College Ave",
+      "x": 1065,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 1065,
+        "y": 2652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wheaton",
+      "name": "Wheaton",
+      "x": 940,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 940,
+        "y": 2718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "winfield",
+      "name": "Winfield",
+      "x": 815,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 815,
+        "y": 2652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-chicago",
+      "name": "West Chicago",
+      "x": 690,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 690,
+        "y": 2718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "geneva",
+      "name": "Geneva",
+      "x": 565,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 565,
+        "y": 2652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "la-fox",
+      "name": "La Fox",
+      "x": 440,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 440,
+        "y": 2718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "elburn",
+      "name": "Elburn",
+      "x": 315,
+      "y": 2680,
+      "lines": ["UP-W"],
+      "label": {
+        "x": 315,
+        "y": 2652,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "halsted-street",
+      "name": "Halsted Street",
+      "x": 2620,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 2620,
+        "y": 2918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "western-ave-bnsf",
+      "name": "Western Ave (BNSF)",
+      "x": 2520,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 2520,
+        "y": 2852,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cicero",
+      "name": "Cicero",
+      "x": 2420,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 2420,
+        "y": 2918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lavergne",
+      "name": "Lavergne",
+      "x": 2320,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 2320,
+        "y": 2852,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "berwyn",
+      "name": "Berwyn",
+      "x": 2220,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 2220,
+        "y": 2918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "harlem-ave",
+      "name": "Harlem Ave.",
+      "x": 2120,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 2120,
+        "y": 2852,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "riverside",
+      "name": "Riverside",
+      "x": 2020,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 2020,
+        "y": 2918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hollywood",
+      "name": "Hollywood",
+      "x": 1920,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 1920,
+        "y": 2852,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "brookfield",
+      "name": "Brookfield",
+      "x": 1820,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 1820,
+        "y": 2918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "congress-park",
+      "name": "Congress Park",
+      "x": 1720,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 1720,
+        "y": 2852,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lagrange-road",
+      "name": "LaGrange Road",
+      "x": 1620,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 1620,
+        "y": 2918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stone-ave",
+      "name": "Stone Ave.",
+      "x": 1520,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 1520,
+        "y": 2852,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "western-springs",
+      "name": "Western Springs",
+      "x": 1420,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 1420,
+        "y": 2918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "highlands",
+      "name": "Highlands",
+      "x": 1320,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 1320,
+        "y": 2852,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hinsdale",
+      "name": "Hinsdale",
+      "x": 1220,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 1220,
+        "y": 2918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-hinsdale",
+      "name": "West Hinsdale",
+      "x": 1120,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 1120,
+        "y": 2852,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clarendon-hills",
+      "name": "Clarendon Hills",
+      "x": 1020,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 1020,
+        "y": 2918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westmont",
+      "name": "Westmont",
+      "x": 920,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 920,
+        "y": 2852,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fairview-ave",
+      "name": "Fairview Ave.",
+      "x": 820,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 820,
+        "y": 2918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downers-grove",
+      "name": "Downers Grove",
+      "x": 720,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 720,
+        "y": 2852,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "belmont",
+      "name": "Belmont",
+      "x": 620,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 620,
+        "y": 2918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lisle",
+      "name": "Lisle",
+      "x": 520,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 520,
+        "y": 2852,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "naperville",
+      "name": "Naperville",
+      "x": 420,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 420,
+        "y": 2918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "route-59",
+      "name": "Route 59",
+      "x": 320,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 320,
+        "y": 2852,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "x": 220,
+      "y": 2880,
+      "lines": ["BNSF"],
+      "label": {
+        "x": 220,
+        "y": 2918,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "summit",
+      "name": "Summit",
+      "x": 2280,
+      "y": 3020,
+      "lines": ["HC"],
+      "label": {
+        "x": 2280,
+        "y": 3058,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "willow-springs",
+      "name": "Willow Springs",
+      "x": 1890,
+      "y": 3270,
+      "lines": ["HC"],
+      "label": {
+        "x": 1865,
+        "y": 3274,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lemont",
+      "name": "Lemont",
+      "x": 1640,
+      "y": 3560,
+      "lines": ["HC"],
+      "label": {
+        "x": 1615,
+        "y": 3564,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "romeoville",
+      "name": "Romeoville",
+      "x": 1640,
+      "y": 3800,
+      "lines": ["HC"],
+      "label": {
+        "x": 1615,
+        "y": 3804,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lockport",
+      "name": "Lockport",
+      "x": 1640,
+      "y": 4040,
+      "lines": ["HC"],
+      "label": {
+        "x": 1615,
+        "y": 4044,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "joliet",
+      "name": "Joliet",
+      "x": 1640,
+      "y": 4460,
+      "lines": ["HC", "RI"],
+      "label": {
+        "x": 1615,
+        "y": 4464,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wrightwood",
+      "name": "Wrightwood",
+      "x": 2670,
+      "y": 3140,
+      "lines": ["SWS"],
+      "label": {
+        "x": 2645,
+        "y": 3144,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ashburn",
+      "name": "Ashburn",
+      "x": 2580,
+      "y": 3230,
+      "lines": ["SWS"],
+      "label": {
+        "x": 2555,
+        "y": 3234,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oak-lawn-patriot",
+      "name": "Oak Lawn Patriot",
+      "x": 2490,
+      "y": 3320,
+      "lines": ["SWS"],
+      "label": {
+        "x": 2465,
+        "y": 3324,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "chicago-ridge",
+      "name": "Chicago Ridge",
+      "x": 2400,
+      "y": 3410,
+      "lines": ["SWS"],
+      "label": {
+        "x": 2375,
+        "y": 3414,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "worth",
+      "name": "Worth",
+      "x": 2340,
+      "y": 3510,
+      "lines": ["SWS"],
+      "label": {
+        "x": 2315,
+        "y": 3514,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "palos-heights",
+      "name": "Palos Heights",
+      "x": 2340,
+      "y": 3595,
+      "lines": ["SWS"],
+      "label": {
+        "x": 2315,
+        "y": 3599,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "palos-park",
+      "name": "Palos Park",
+      "x": 2340,
+      "y": 3680,
+      "lines": ["SWS"],
+      "label": {
+        "x": 2315,
+        "y": 3684,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "orland-park-143rd",
+      "name": "Orland Park 143rd",
+      "x": 2340,
+      "y": 3765,
+      "lines": ["SWS"],
+      "label": {
+        "x": 2315,
+        "y": 3769,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "orland-park-153rd",
+      "name": "Orland Park 153rd",
+      "x": 2250,
+      "y": 3930,
+      "lines": ["SWS"],
+      "label": {
+        "x": 2225,
+        "y": 3934,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "orland-park-179th",
+      "name": "Orland Park 179th",
+      "x": 2130,
+      "y": 4050,
+      "lines": ["SWS"],
+      "label": {
+        "x": 2105,
+        "y": 4054,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "laraway-road",
+      "name": "Laraway Road",
+      "x": 1960,
+      "y": 4560,
+      "lines": ["SWS"],
+      "label": {
+        "x": 1935,
+        "y": 4564,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "manhattan",
+      "name": "Manhattan",
+      "x": 1960,
+      "y": 4650,
+      "lines": ["SWS"],
+      "label": {
+        "x": 1935,
+        "y": 4654,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "35th-st-lou-jones",
+      "name": "35th St. - Lou Jones",
+      "x": 2960,
+      "y": 3040,
+      "lines": ["RI"],
+      "label": {
+        "x": 2985,
+        "y": 3044,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gresham",
+      "name": "Gresham",
+      "x": 2960,
+      "y": 3180,
+      "lines": ["RI"],
+      "label": {
+        "x": 2985,
+        "y": 3184,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "95th-st-longwood",
+      "name": "95th St.-Longwood",
+      "x": 2960,
+      "y": 3560,
+      "lines": ["RI"],
+      "label": {
+        "x": 2985,
+        "y": 3564,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "103rd-st-washington-hts",
+      "name": "103rd St.-Washington Hts.",
+      "x": 2960,
+      "y": 3860,
+      "lines": ["RI"],
+      "label": {
+        "x": 2985,
+        "y": 3864,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brainerd",
+      "name": "Brainerd",
+      "x": 2800,
+      "y": 3400,
+      "lines": ["RI"],
+      "label": {
+        "x": 2775,
+        "y": 3404,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "91st-st-beverly-hills",
+      "name": "91st St. - Beverly Hills",
+      "x": 2800,
+      "y": 3480,
+      "lines": ["RI"],
+      "label": {
+        "x": 2775,
+        "y": 3484,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "95th-st-beverly-hills",
+      "name": "95th St. - Beverly Hills",
+      "x": 2800,
+      "y": 3560,
+      "lines": ["RI"],
+      "label": {
+        "x": 2775,
+        "y": 3564,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "99th-st-beverly-hills",
+      "name": "99th St. - Beverly Hills",
+      "x": 2800,
+      "y": 3640,
+      "lines": ["RI"],
+      "label": {
+        "x": 2775,
+        "y": 3644,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "103rd-st-beverly-hills",
+      "name": "103rd St. - Beverly Hills",
+      "x": 2800,
+      "y": 3720,
+      "lines": ["RI"],
+      "label": {
+        "x": 2775,
+        "y": 3724,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "107th-st-beverly-hills",
+      "name": "107th St. - Beverly Hills",
+      "x": 2800,
+      "y": 3800,
+      "lines": ["RI"],
+      "label": {
+        "x": 2775,
+        "y": 3804,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "111th-st-morgan-park",
+      "name": "111th St. - Morgan Park",
+      "x": 2800,
+      "y": 3880,
+      "lines": ["RI"],
+      "label": {
+        "x": 2775,
+        "y": 3884,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "115th-st-morgan-park",
+      "name": "115th St. - Morgan Park",
+      "x": 2800,
+      "y": 3960,
+      "lines": ["RI"],
+      "label": {
+        "x": 2775,
+        "y": 3964,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "119th-st",
+      "name": "119th St.",
+      "x": 2800,
+      "y": 4040,
+      "lines": ["RI"],
+      "label": {
+        "x": 2775,
+        "y": 4044,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "123rd-st",
+      "name": "123rd St.",
+      "x": 2800,
+      "y": 4120,
+      "lines": ["RI"],
+      "label": {
+        "x": 2775,
+        "y": 4124,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "prairie-st",
+      "name": "Prairie St.",
+      "x": 2800,
+      "y": 4200,
+      "lines": ["RI"],
+      "label": {
+        "x": 2775,
+        "y": 4204,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "blue-island-vermont",
+      "name": "Blue Island-Vermont",
+      "x": 2800,
+      "y": 4350,
+      "lines": ["RI"],
+      "label": {
+        "x": 2775,
+        "y": 4354,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "robbins",
+      "name": "Robbins",
+      "x": 2640,
+      "y": 4460,
+      "lines": ["RI"],
+      "label": {
+        "x": 2640,
+        "y": 4498,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "midlothian",
+      "name": "Midlothian",
+      "x": 2540,
+      "y": 4460,
+      "lines": ["RI"],
+      "label": {
+        "x": 2540,
+        "y": 4432,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "oak-forest",
+      "name": "Oak Forest",
+      "x": 2440,
+      "y": 4460,
+      "lines": ["RI"],
+      "label": {
+        "x": 2440,
+        "y": 4498,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tinley-park",
+      "name": "Tinley Park",
+      "x": 2340,
+      "y": 4460,
+      "lines": ["RI"],
+      "label": {
+        "x": 2340,
+        "y": 4432,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tinley-80th",
+      "name": "Tinley-80th",
+      "x": 2240,
+      "y": 4460,
+      "lines": ["RI"],
+      "label": {
+        "x": 2240,
+        "y": 4498,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hickory-creek",
+      "name": "Hickory Creek",
+      "x": 2140,
+      "y": 4460,
+      "lines": ["RI"],
+      "label": {
+        "x": 2140,
+        "y": 4432,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mokena",
+      "name": "Mokena",
+      "x": 2040,
+      "y": 4460,
+      "lines": ["RI"],
+      "label": {
+        "x": 2040,
+        "y": 4498,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "new-lenox",
+      "name": "New Lenox",
+      "x": 1830,
+      "y": 4460,
+      "lines": ["RI"],
+      "label": {
+        "x": 1830,
+        "y": 4498,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "van-buren-st",
+      "name": "Van Buren St.",
+      "x": 3220,
+      "y": 2735,
+      "lines": ["ME"],
+      "label": {
+        "x": 3245,
+        "y": 2739,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "museum-campus-11th-st",
+      "name": "Museum Campus/11th St.",
+      "x": 3220,
+      "y": 2810,
+      "lines": ["ME"],
+      "label": {
+        "x": 3245,
+        "y": 2814,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "18th-st",
+      "name": "18th St.",
+      "x": 3220,
+      "y": 2885,
+      "lines": ["ME"],
+      "label": {
+        "x": 3245,
+        "y": 2889,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mccormick-place",
+      "name": "McCormick Place",
+      "x": 3220,
+      "y": 2960,
+      "lines": ["ME"],
+      "label": {
+        "x": 3245,
+        "y": 2964,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "27th-st",
+      "name": "27th St.",
+      "x": 3220,
+      "y": 3035,
+      "lines": ["ME"],
+      "label": {
+        "x": 3245,
+        "y": 3039,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "47th-st-kenwood",
+      "name": "47th St. (Kenwood)",
+      "x": 3290,
+      "y": 3160,
+      "lines": ["ME"],
+      "label": {
+        "x": 3315,
+        "y": 3154,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "51st-53rd-st-hyde-park",
+      "name": "51st/53rd St. (Hyde Park)",
+      "x": 3380,
+      "y": 3250,
+      "lines": ["ME"],
+      "label": {
+        "x": 3405,
+        "y": 3244,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "55th-56th-57th-st",
+      "name": "55th - 56th - 57th St.",
+      "x": 3470,
+      "y": 3340,
+      "lines": ["ME"],
+      "label": {
+        "x": 3495,
+        "y": 3334,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "59th-st-u-of-chicago",
+      "name": "59th St. (U. of Chicago)",
+      "x": 3560,
+      "y": 3430,
+      "lines": ["ME"],
+      "label": {
+        "x": 3585,
+        "y": 3424,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "63rd-st",
+      "name": "63rd St.",
+      "x": 3620,
+      "y": 3550,
+      "lines": ["ME"],
+      "label": {
+        "x": 3645,
+        "y": 3554,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "75th-st-grand-crossing",
+      "name": "75th St. (Grand Crossing)",
+      "x": 3620,
+      "y": 3650,
+      "lines": ["ME"],
+      "label": {
+        "x": 3595,
+        "y": 3654,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "79th-st-chatham",
+      "name": "79th St. (Chatham)",
+      "x": 3620,
+      "y": 3725,
+      "lines": ["ME"],
+      "label": {
+        "x": 3595,
+        "y": 3729,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "83rd-st-avalon-park",
+      "name": "83rd St. (Avalon Park)",
+      "x": 3620,
+      "y": 3800,
+      "lines": ["ME"],
+      "label": {
+        "x": 3595,
+        "y": 3804,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "87th-st-woodruff",
+      "name": "87th St. (Woodruff)",
+      "x": 3620,
+      "y": 3875,
+      "lines": ["ME"],
+      "label": {
+        "x": 3595,
+        "y": 3879,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "91st-st",
+      "name": "91st St.",
+      "x": 3620,
+      "y": 3950,
+      "lines": ["ME"],
+      "label": {
+        "x": 3595,
+        "y": 3954,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "103rd-st-rosemoor",
+      "name": "103rd St. (Rosemoor)",
+      "x": 3620,
+      "y": 4025,
+      "lines": ["ME"],
+      "label": {
+        "x": 3595,
+        "y": 4029,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "107th-st",
+      "name": "107th St.",
+      "x": 3620,
+      "y": 4100,
+      "lines": ["ME"],
+      "label": {
+        "x": 3595,
+        "y": 4104,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "111th-st-pullman",
+      "name": "111th St. (Pullman)",
+      "x": 3620,
+      "y": 4175,
+      "lines": ["ME"],
+      "label": {
+        "x": 3595,
+        "y": 4179,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kensington",
+      "name": "Kensington",
+      "x": 3620,
+      "y": 4250,
+      "lines": ["ME"],
+      "label": {
+        "x": 3595,
+        "y": 4254,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "riverdale",
+      "name": "Riverdale",
+      "x": 3620,
+      "y": 4370,
+      "lines": ["ME"],
+      "label": {
+        "x": 3645,
+        "y": 4374,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ivanhoe",
+      "name": "Ivanhoe",
+      "x": 3620,
+      "y": 4445,
+      "lines": ["ME"],
+      "label": {
+        "x": 3645,
+        "y": 4449,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "147th-st",
+      "name": "147th St.",
+      "x": 3620,
+      "y": 4520,
+      "lines": ["ME"],
+      "label": {
+        "x": 3645,
+        "y": 4524,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harvey",
+      "name": "Harvey",
+      "x": 3620,
+      "y": 4595,
+      "lines": ["ME"],
+      "label": {
+        "x": 3645,
+        "y": 4599,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hazel-crest",
+      "name": "Hazel Crest",
+      "x": 3620,
+      "y": 4670,
+      "lines": ["ME"],
+      "label": {
+        "x": 3645,
+        "y": 4674,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "calumet",
+      "name": "Calumet",
+      "x": 3620,
+      "y": 4745,
+      "lines": ["ME"],
+      "label": {
+        "x": 3645,
+        "y": 4749,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "homewood",
+      "name": "Homewood",
+      "x": 3620,
+      "y": 4820,
+      "lines": ["ME"],
+      "label": {
+        "x": 3645,
+        "y": 4824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "flossmoor",
+      "name": "Flossmoor",
+      "x": 3620,
+      "y": 4895,
+      "lines": ["ME"],
+      "label": {
+        "x": 3645,
+        "y": 4899,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "olympia-fields",
+      "name": "Olympia Fields",
+      "x": 3620,
+      "y": 4970,
+      "lines": ["ME"],
+      "label": {
+        "x": 3645,
+        "y": 4974,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "211th-st",
+      "name": "211th St.",
+      "x": 3620,
+      "y": 5045,
+      "lines": ["ME"],
+      "label": {
+        "x": 3645,
+        "y": 5049,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "matteson",
+      "name": "Matteson",
+      "x": 3620,
+      "y": 5120,
+      "lines": ["ME"],
+      "label": {
+        "x": 3645,
+        "y": 5124,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "richton-park",
+      "name": "Richton Park",
+      "x": 3620,
+      "y": 5195,
+      "lines": ["ME"],
+      "label": {
+        "x": 3645,
+        "y": 5199,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university-park",
+      "name": "University Park",
+      "x": 3620,
+      "y": 5270,
+      "lines": ["ME"],
+      "label": {
+        "x": 3645,
+        "y": 5274,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "state-st",
+      "name": "State St.",
+      "x": 3530,
+      "y": 4320,
+      "lines": ["ME"],
+      "label": {
+        "x": 3530,
+        "y": 4358,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stewart-ridge",
+      "name": "Stewart Ridge",
+      "x": 3430,
+      "y": 4320,
+      "lines": ["ME"],
+      "label": {
+        "x": 3430,
+        "y": 4292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-pullman",
+      "name": "West Pullman",
+      "x": 3330,
+      "y": 4320,
+      "lines": ["ME"],
+      "label": {
+        "x": 3330,
+        "y": 4358,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "racine",
+      "name": "Racine",
+      "x": 3230,
+      "y": 4320,
+      "lines": ["ME"],
+      "label": {
+        "x": 3230,
+        "y": 4292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ashland",
+      "name": "Ashland",
+      "x": 3130,
+      "y": 4320,
+      "lines": ["ME"],
+      "label": {
+        "x": 3130,
+        "y": 4358,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "burr-oak",
+      "name": "Burr Oak",
+      "x": 3030,
+      "y": 4320,
+      "lines": ["ME"],
+      "label": {
+        "x": 3030,
+        "y": 4292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "blue-island",
+      "name": "Blue Island",
+      "x": 2930,
+      "y": 4320,
+      "lines": ["ME"],
+      "label": {
+        "x": 2930,
+        "y": 4358,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stony-island",
+      "name": "Stony Island",
+      "x": 3800,
+      "y": 3830,
+      "lines": ["ME"],
+      "label": {
+        "x": 3825,
+        "y": 3834,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bryn-mawr",
+      "name": "Bryn Mawr",
+      "x": 3800,
+      "y": 3905,
+      "lines": ["ME"],
+      "label": {
+        "x": 3825,
+        "y": 3909,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-shore",
+      "name": "South Shore",
+      "x": 3800,
+      "y": 3980,
+      "lines": ["ME"],
+      "label": {
+        "x": 3825,
+        "y": 3984,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "windsor-park",
+      "name": "Windsor Park",
+      "x": 3800,
+      "y": 4055,
+      "lines": ["ME"],
+      "label": {
+        "x": 3825,
+        "y": 4059,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cheltenham-79th-st",
+      "name": "Cheltenham (79th St.)",
+      "x": 3800,
+      "y": 4130,
+      "lines": ["ME"],
+      "label": {
+        "x": 3825,
+        "y": 4134,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "83rd-st",
+      "name": "83rd St.",
+      "x": 3800,
+      "y": 4205,
+      "lines": ["ME"],
+      "label": {
+        "x": 3825,
+        "y": 4209,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "87th-st",
+      "name": "87th St.",
+      "x": 3800,
+      "y": 4280,
+      "lines": ["ME"],
+      "label": {
+        "x": 3825,
+        "y": 4284,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-chicago-93rd",
+      "name": "South Chicago (93rd)",
+      "x": 3800,
+      "y": 4355,
+      "lines": ["ME"],
+      "label": {
+        "x": 3825,
+        "y": 4359,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "BNSF": [
+      "union-station",
+      "halsted-street",
+      "western-ave-bnsf",
+      "cicero",
+      "lavergne",
+      "berwyn",
+      "harlem-ave",
+      "riverside",
+      "hollywood",
+      "brookfield",
+      "congress-park",
+      "lagrange-road",
+      "stone-ave",
+      "western-springs",
+      "highlands",
+      "hinsdale",
+      "west-hinsdale",
+      "clarendon-hills",
+      "westmont",
+      "fairview-ave",
+      "downers-grove",
+      "belmont",
+      "lisle",
+      "naperville",
+      "route-59",
+      "aurora"
+    ],
+    "HC": [
+      "union-station",
+      "summit",
+      "willow-springs",
+      "lemont",
+      "romeoville",
+      "lockport",
+      "joliet"
+    ],
+    "MD-N": [
+      "union-station",
+      "western-ave-milwaukee-ncs",
+      "healy",
+      "grayland",
+      "mayfair",
+      "forest-glen",
+      "edgebrook",
+      "morton-grove",
+      "golf",
+      "glenview",
+      "glen-n-glenview",
+      "northbrook",
+      "lake-cook",
+      "deerfield",
+      "lake-forest-md-n",
+      "libertyville",
+      "prairie-crossing-md-n",
+      "grayslake",
+      "round-lake",
+      "long-lake",
+      "ingleside",
+      "fox-lake"
+    ],
+    "MD-W": [
+      "union-station",
+      "western-ave-milwaukee-ncs",
+      "grand-cicero",
+      "hanson-park",
+      "galewood",
+      "mars",
+      "mont-clare",
+      "elmwood-park",
+      "river-grove",
+      "franklin-park-md-w",
+      "mannheim",
+      "bensenville",
+      "wood-dale",
+      "itasca",
+      "medinah",
+      "roselle",
+      "schaumburg",
+      "hanover-park",
+      "bartlett",
+      "national-st",
+      "elgin",
+      "big-timber"
+    ],
+    "ME": [
+      "millennium",
+      "van-buren-st",
+      "museum-campus-11th-st",
+      "18th-st",
+      "mccormick-place",
+      "27th-st",
+      "47th-st-kenwood",
+      "51st-53rd-st-hyde-park",
+      "55th-56th-57th-st",
+      "59th-st-u-of-chicago",
+      "63rd-st",
+      "75th-st-grand-crossing",
+      "79th-st-chatham",
+      "83rd-st-avalon-park",
+      "87th-st-woodruff",
+      "91st-st",
+      "103rd-st-rosemoor",
+      "107th-st",
+      "111th-st-pullman",
+      "kensington",
+      "riverdale",
+      "ivanhoe",
+      "147th-st",
+      "harvey",
+      "hazel-crest",
+      "calumet",
+      "homewood",
+      "flossmoor",
+      "olympia-fields",
+      "211th-st",
+      "matteson",
+      "richton-park",
+      "university-park"
+    ],
+    "NCS": [
+      "union-station",
+      "western-ave-milwaukee-ncs",
+      "river-grove",
+      "franklin-park-ncs",
+      "schiller-park",
+      "rosemont",
+      "ohare-transfer",
+      "prospect-heights",
+      "wheeling",
+      "buffalo-grove",
+      "prairie-view",
+      "vernon-hills",
+      "mundelein",
+      "prairie-crossing-ncs",
+      "washington-st-grayslake",
+      "round-lake-beach",
+      "lake-villa",
+      "antioch"
+    ],
+    "RI": [
+      "lasalle-street",
+      "35th-st-lou-jones",
+      "gresham",
+      "95th-st-longwood",
+      "103rd-st-washington-hts",
+      "blue-island-vermont",
+      "robbins",
+      "midlothian",
+      "oak-forest",
+      "tinley-park",
+      "tinley-80th",
+      "hickory-creek",
+      "mokena",
+      "new-lenox",
+      "joliet"
+    ],
+    "SWS": [
+      "union-station",
+      "wrightwood",
+      "ashburn",
+      "oak-lawn-patriot",
+      "chicago-ridge",
+      "worth",
+      "palos-heights",
+      "palos-park",
+      "orland-park-143rd",
+      "orland-park-153rd",
+      "orland-park-179th",
+      "laraway-road",
+      "manhattan"
+    ],
+    "UP-N": [
+      "ogilvie",
+      "clybourn",
+      "ravenswood",
+      "peterson-ridge",
+      "rogers-park",
+      "main-st",
+      "evanston-davis-st",
+      "central-st",
+      "wilmette",
+      "kenilworth",
+      "indian-hill",
+      "winnetka",
+      "hubbard-woods",
+      "glencoe",
+      "braeside",
+      "ravinia",
+      "highland-park",
+      "highwood",
+      "fort-sheridan",
+      "lake-forest-up-n",
+      "lake-bluff",
+      "great-lakes",
+      "north-chicago",
+      "waukegan",
+      "zion",
+      "winthrop-harbor",
+      "kenosha"
+    ],
+    "UP-NW": [
+      "ogilvie",
+      "clybourn",
+      "irving-park",
+      "jefferson-park",
+      "gladstone-park",
+      "norwood-park",
+      "edison-park",
+      "park-ridge",
+      "dee-road",
+      "des-plaines",
+      "cumberland",
+      "mt-prospect",
+      "arlington-heights",
+      "arlington-park",
+      "palatine",
+      "barrington",
+      "fox-river-grove",
+      "cary",
+      "pingree-road",
+      "crystal-lake",
+      "woodstock",
+      "harvard"
+    ],
+    "UP-W": [
+      "ogilvie",
+      "kedzie",
+      "oak-park",
+      "river-forest",
+      "maywood",
+      "melrose-park",
+      "bellwood",
+      "berkeley",
+      "elmhurst",
+      "villa-park",
+      "lombard",
+      "glen-ellyn",
+      "college-ave",
+      "wheaton",
+      "winfield",
+      "west-chicago",
+      "geneva",
+      "la-fox",
+      "elburn"
+    ]
+  },
+  "branchSequences": {
+    "ME": [
+      [
+        "millennium",
+        "van-buren-st",
+        "museum-campus-11th-st",
+        "18th-st",
+        "mccormick-place",
+        "27th-st",
+        "47th-st-kenwood",
+        "51st-53rd-st-hyde-park",
+        "55th-56th-57th-st",
+        "59th-st-u-of-chicago",
+        "63rd-st",
+        "stony-island",
+        "bryn-mawr",
+        "south-shore",
+        "windsor-park",
+        "cheltenham-79th-st",
+        "83rd-st",
+        "87th-st",
+        "south-chicago-93rd"
+      ],
+      [
+        "millennium",
+        "van-buren-st",
+        "museum-campus-11th-st",
+        "18th-st",
+        "mccormick-place",
+        "27th-st",
+        "47th-st-kenwood",
+        "51st-53rd-st-hyde-park",
+        "55th-56th-57th-st",
+        "59th-st-u-of-chicago",
+        "63rd-st",
+        "75th-st-grand-crossing",
+        "79th-st-chatham",
+        "83rd-st-avalon-park",
+        "87th-st-woodruff",
+        "91st-st",
+        "103rd-st-rosemoor",
+        "107th-st",
+        "111th-st-pullman",
+        "kensington",
+        "state-st",
+        "stewart-ridge",
+        "west-pullman",
+        "racine",
+        "ashland",
+        "burr-oak",
+        "blue-island"
+      ]
+    ],
+    "RI": [
+      [
+        "lasalle-street",
+        "35th-st-lou-jones",
+        "gresham",
+        "brainerd",
+        "91st-st-beverly-hills",
+        "95th-st-beverly-hills",
+        "99th-st-beverly-hills",
+        "103rd-st-beverly-hills",
+        "107th-st-beverly-hills",
+        "111th-st-morgan-park",
+        "115th-st-morgan-park",
+        "119th-st",
+        "123rd-st",
+        "prairie-st",
+        "blue-island-vermont",
+        "robbins",
+        "midlothian",
+        "oak-forest",
+        "tinley-park",
+        "tinley-80th",
+        "hickory-creek",
+        "mokena",
+        "new-lenox",
+        "joliet"
+      ]
+    ],
+    "UP-NW": [
+      [
+        "ogilvie",
+        "clybourn",
+        "irving-park",
+        "jefferson-park",
+        "gladstone-park",
+        "norwood-park",
+        "edison-park",
+        "park-ridge",
+        "dee-road",
+        "des-plaines",
+        "cumberland",
+        "mt-prospect",
+        "arlington-heights",
+        "arlington-park",
+        "palatine",
+        "barrington",
+        "fox-river-grove",
+        "cary",
+        "pingree-road",
+        "mchenry"
+      ]
+    ]
+  },
+  "stationAliases": {
+    "id:CUS": "union-station",
+    "id:OTC": "ogilvie",
+    "id:LSS": "lasalle-street",
+    "id:MILLENNIUM": "millennium",
+    "id:CLYBOURN": "clybourn",
+    "id:RAVENSWOOD": "ravenswood",
+    "id:PETERSON": "peterson-ridge",
+    "id:ROGERPK": "rogers-park",
+    "id:MAINST": "main-st",
+    "id:EVANSTON": "evanston-davis-st",
+    "id:CENTRALST": "central-st",
+    "id:WILMETTE": "wilmette",
+    "id:KENILWORTH": "kenilworth",
+    "id:INDIANHILL": "indian-hill",
+    "id:WINNETKA": "winnetka",
+    "id:HUBARDWOOD": "hubbard-woods",
+    "id:GLENCOE": "glencoe",
+    "id:BRAESIDE": "braeside",
+    "id:RAVINIA": "ravinia",
+    "id:HIGHLANDPK": "highland-park",
+    "id:HIGHWOOD": "highwood",
+    "id:FTSHERIDAN": "fort-sheridan",
+    "id:LKFOREST": "lake-forest-up-n",
+    "id:LAKEBLUFF": "lake-bluff",
+    "id:GRTLAKES": "great-lakes",
+    "id:NCHICAGO": "north-chicago",
+    "id:WAUKEGAN": "waukegan",
+    "id:ZION": "zion",
+    "id:WINTHROP": "winthrop-harbor",
+    "id:KENOSHA": "kenosha",
+    "id:IRVINGPK": "irving-park",
+    "id:JEFFERSONP": "jefferson-park",
+    "id:GLADSTONEP": "gladstone-park",
+    "id:NORWOODP": "norwood-park",
+    "id:EDISONPK": "edison-park",
+    "id:PARKRIDGE": "park-ridge",
+    "id:DEEROAD": "dee-road",
+    "id:DESPLAINES": "des-plaines",
+    "id:CUMBERLAND": "cumberland",
+    "id:MTPROSPECT": "mt-prospect",
+    "id:ARLINGTNHT": "arlington-heights",
+    "id:ARLINGTNPK": "arlington-park",
+    "id:PALATINE": "palatine",
+    "id:BARRINGTON": "barrington",
+    "id:FOXRG": "fox-river-grove",
+    "id:CARY": "cary",
+    "id:PINGREE": "pingree-road",
+    "id:CRYSTAL": "crystal-lake",
+    "id:WOODSTOCK": "woodstock",
+    "id:HARVARD": "harvard",
+    "id:MCHENRY": "mchenry",
+    "id:WESTERNAVE": "western-ave-milwaukee-ncs",
+    "id:HEALY": "healy",
+    "id:GRAYLAND": "grayland",
+    "id:MAYFAIR": "mayfair",
+    "id:FORESTGLEN": "forest-glen",
+    "id:EDGEBROOK": "edgebrook",
+    "id:MORTONGRV": "morton-grove",
+    "id:GOLF": "golf",
+    "id:GLENVIEW": "glenview",
+    "id:NGLENVIEW": "glen-n-glenview",
+    "id:NBROOK": "northbrook",
+    "id:LAKECOOKRD": "lake-cook",
+    "id:DEERFIELD": "deerfield",
+    "id:LAKEFRST": "lake-forest-md-n",
+    "id:LIBERTYVIL": "libertyville",
+    "id:PRAIRIEXNG": "prairie-crossing-md-n",
+    "id:GRAYSLAKE": "grayslake",
+    "id:ROUNDLAKE": "round-lake",
+    "id:LONGLAKE": "long-lake",
+    "id:INGLESIDE": "ingleside",
+    "id:FOXLAKE": "fox-lake",
+    "id:GRAND-CIC": "grand-cicero",
+    "id:HANSONPK": "hanson-park",
+    "id:GALEWOOD": "galewood",
+    "id:MARS": "mars",
+    "id:MONTCLARE": "mont-clare",
+    "id:ELMWOODPK": "elmwood-park",
+    "id:RIVERGROVE": "river-grove",
+    "id:FRANKLINPK": "franklin-park-ncs",
+    "id:SCHILLERPK": "schiller-park",
+    "id:ROSEMONT": "rosemont",
+    "id:OHARE": "ohare-transfer",
+    "id:PROSPECTHG": "prospect-heights",
+    "id:WHEELING": "wheeling",
+    "id:BUFFGROVE": "buffalo-grove",
+    "id:PRAIRIEVW": "prairie-view",
+    "id:VERNON": "vernon-hills",
+    "id:MUNDELEIN": "mundelein",
+    "id:PRAIRCROSS": "prairie-crossing-ncs",
+    "id:NCSGRAYSLK": "washington-st-grayslake",
+    "id:ROUNDLKBCH": "round-lake-beach",
+    "id:LAKEVILLA": "lake-villa",
+    "id:ANTIOCH": "antioch",
+    "id:FRANKLIN": "franklin-park-md-w",
+    "id:MANNHEIM": "mannheim",
+    "id:BENSENVIL": "bensenville",
+    "id:WOODDALE": "wood-dale",
+    "id:ITASCA": "itasca",
+    "id:MEDINAH": "medinah",
+    "id:ROSELLE": "roselle",
+    "id:SCHAUM": "schaumburg",
+    "id:HANOVERP": "hanover-park",
+    "id:BARTLETT": "bartlett",
+    "id:NATIONALS": "national-st",
+    "id:ELGIN": "elgin",
+    "id:BIGTIMBER": "big-timber",
+    "id:KEDZIE": "kedzie",
+    "id:OAKPARK": "oak-park",
+    "id:RIVRFOREST": "river-forest",
+    "id:MAYWOOD": "maywood",
+    "id:MELROSEPK": "melrose-park",
+    "id:BELLWOOD": "bellwood",
+    "id:BERKELEY": "berkeley",
+    "id:ELMHURST": "elmhurst",
+    "id:VILLAPARK": "villa-park",
+    "id:LOMBARD": "lombard",
+    "id:GLENELLYN": "glen-ellyn",
+    "id:COLLEGEAVE": "college-ave",
+    "id:WHEATON": "wheaton",
+    "id:WINFIELD": "winfield",
+    "id:WCHICAGO": "west-chicago",
+    "id:GENEVA": "geneva",
+    "id:LAFOX": "la-fox",
+    "id:ELBURN": "elburn",
+    "id:HALSTED": "halsted-street",
+    "id:BNWESTERN": "western-ave-bnsf",
+    "id:CICERO": "cicero",
+    "id:LAVERGNE": "lavergne",
+    "id:BERWYN": "berwyn",
+    "id:HARLEM": "harlem-ave",
+    "id:RIVERSIDE": "riverside",
+    "id:HOLLYWOOD": "hollywood",
+    "id:BROOKFIELD": "brookfield",
+    "id:CONGRESSPK": "congress-park",
+    "id:LAGRANGE": "lagrange-road",
+    "id:STONEAVE": "stone-ave",
+    "id:WESTSPRING": "western-springs",
+    "id:HIGHLANDS": "highlands",
+    "id:HINSDALE": "hinsdale",
+    "id:WHINSDALE": "west-hinsdale",
+    "id:CLARNDNHIL": "clarendon-hills",
+    "id:WESTMONT": "westmont",
+    "id:FAIRVIEWDG": "fairview-ave",
+    "id:MAINST-DG": "downers-grove",
+    "id:BELMONT": "belmont",
+    "id:LISLE": "lisle",
+    "id:NAPERVILLE": "naperville",
+    "id:ROUTE59": "route-59",
+    "id:AURORA": "aurora",
+    "id:SUMMIT": "summit",
+    "id:WILLOWSPRN": "willow-springs",
+    "id:LEMONT": "lemont",
+    "id:ROMEOVILLE": "romeoville",
+    "id:LOCKPORT": "lockport",
+    "id:JOLIET": "joliet",
+    "id:WRIGHTWOOD": "wrightwood",
+    "id:ASHBURN": "ashburn",
+    "id:OAKLAWN": "oak-lawn-patriot",
+    "id:CHICRIDGE": "chicago-ridge",
+    "id:WORTH": "worth",
+    "id:PALOSHTS": "palos-heights",
+    "id:PALOSPARK": "palos-park",
+    "id:143RD-SWS": "orland-park-143rd",
+    "id:153RD-SWS": "orland-park-153rd",
+    "id:179TH-SWS": "orland-park-179th",
+    "id:LARAWAY": "laraway-road",
+    "id:MANHATTAN": "manhattan",
+    "id:35TH": "35th-st-lou-jones",
+    "id:GRESHAM": "gresham",
+    "id:LONGWOOD": "95th-st-longwood",
+    "id:WASHHGTS": "103rd-st-washington-hts",
+    "id:BRAINERD": "brainerd",
+    "id:91ST-BEV": "91st-st-beverly-hills",
+    "id:95TH-BEV": "95th-st-beverly-hills",
+    "id:99TH-BEV": "99th-st-beverly-hills",
+    "id:103RD-BEV": "103rd-st-beverly-hills",
+    "id:107TH-BEV": "107th-st-beverly-hills",
+    "id:111TH-BEV": "111th-st-morgan-park",
+    "id:115TH-BEV": "115th-st-morgan-park",
+    "id:119TH-BEV": "119th-st",
+    "id:123RD-BEV": "123rd-st",
+    "id:PRAIRIEST": "prairie-st",
+    "id:VERMONT": "blue-island-vermont",
+    "id:ROBBINS": "robbins",
+    "id:MIDLOTHIAN": "midlothian",
+    "id:OAKFOREST": "oak-forest",
+    "id:TINLEYPARK": "tinley-park",
+    "id:TINLEY80TH": "tinley-80th",
+    "id:HICKORYCRK": "hickory-creek",
+    "id:MOKENA": "mokena",
+    "id:NEWLENOX": "new-lenox",
+    "id:VANBUREN": "van-buren-st",
+    "id:MUSEUM": "museum-campus-11th-st",
+    "id:18TH-UP": "18th-st",
+    "id:MCCORMICK": "mccormick-place",
+    "id:27TH-UP": "27th-st",
+    "id:47TH-UP": "47th-st-kenwood",
+    "id:51ST-53RD": "51st-53rd-st-hyde-park",
+    "id:55-56-57TH": "55th-56th-57th-st",
+    "id:59TH-UP": "59th-st-u-of-chicago",
+    "id:63RD-UP": "63rd-st",
+    "id:75TH-UP": "75th-st-grand-crossing",
+    "id:79TH-UP": "79th-st-chatham",
+    "id:83RD-UP": "83rd-st-avalon-park",
+    "id:87TH-UP": "87th-st-woodruff",
+    "id:91ST-UP": "91st-st",
+    "id:103RD-UP": "103rd-st-rosemoor",
+    "id:107TH-UP": "107th-st",
+    "id:111TH-UP": "111th-st-pullman",
+    "id:KENSINGTN": "kensington",
+    "id:RIVERDALE": "riverdale",
+    "id:IVANHOE": "ivanhoe",
+    "id:147TH-UP": "147th-st",
+    "id:HARVEY": "harvey",
+    "id:HAZELCREST": "hazel-crest",
+    "id:CALUMET": "calumet",
+    "id:HOMEWOOD": "homewood",
+    "id:FLOSSMOOR": "flossmoor",
+    "id:OLYMPIA": "olympia-fields",
+    "id:211TH-UP": "211th-st",
+    "id:MATTESON": "matteson",
+    "id:RICHTON": "richton-park",
+    "id:UNIVERSITY": "university-park",
+    "id:STATEST": "state-st",
+    "id:STEWARTRID": "stewart-ridge",
+    "id:WPULLMAN": "west-pullman",
+    "id:RACINE": "racine",
+    "id:ASHLAND": "ashland",
+    "id:BURROAK": "burr-oak",
+    "id:BLUEISLAND": "blue-island",
+    "id:STONYISLND": "stony-island",
+    "id:BRYNMAWR": "bryn-mawr",
+    "id:SOUTHSHORE": "south-shore",
+    "id:WINDSORPK": "windsor-park",
+    "id:79TH-SC": "cheltenham-79th-st",
+    "id:83RD-SC": "83rd-st",
+    "id:87TH-SC": "87th-st",
+    "id:93RD-SC": "south-chicago-93rd"
+  },
+  "badges": [
+    {
+      "line": "BNSF",
+      "num": "BNSF",
+      "x": 1380,
+      "y": 2845,
+      "color": "#29C233",
+      "textColor": "#000000"
+    },
+    {
+      "line": "HC",
+      "num": "HC",
+      "x": 1675,
+      "y": 3680,
+      "color": "#550E0C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "MD-N",
+      "num": "MD-N",
+      "x": 2100,
+      "y": 1175,
+      "color": "#CC5500",
+      "textColor": "#000000"
+    },
+    {
+      "line": "MD-W",
+      "num": "MD-W",
+      "x": 610,
+      "y": 2475,
+      "color": "#F1AD0E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "ME",
+      "num": "ME",
+      "x": 3585,
+      "y": 4740,
+      "color": "#EB5C00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "NCS",
+      "num": "NCS",
+      "x": 1405,
+      "y": 1640,
+      "color": "#9785BC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "RI",
+      "num": "RI",
+      "x": 1735,
+      "y": 4425,
+      "color": "#E02400",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SWS",
+      "num": "SWS",
+      "x": 1925,
+      "y": 4330,
+      "color": "#0042A8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "UP-N",
+      "num": "UP-N",
+      "x": 2705,
+      "y": 1260,
+      "color": "#008000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "UP-NW",
+      "num": "UP-NW",
+      "x": 900,
+      "y": 1825,
+      "color": "#FFE600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "UP-W",
+      "num": "UP-W",
+      "x": 2003,
+      "y": 2645,
+      "color": "#FE8D81",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 4140,
+      "minY": 0,
+      "maxY": 5340
+    },
+    "minZoom": 0.3,
+    "maxZoom": 8
+  },
+  "geoProjection": {
+    "refLonWest": -88.308333,
+    "refLonEast": -87.638889,
+    "refXWest": 220,
+    "refXEast": 2840,
+    "refLatNorth": 42.585833,
+    "refLatSouth": 41.459444,
+    "refYNorth": 158,
+    "refYSouth": 5270
+  },
+  "stationIndex": [
+    {
+      "id": "103RD-BEV",
+      "schematicId": "103rd-st-beverly-hills",
+      "name": "103rd St. - Beverly Hills",
+      "lat": 41.7061111,
+      "lon": -87.6688889,
+      "lines": ["RI"],
+      "platformIds": ["103RD-BEV"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "103RD-UP",
+      "schematicId": "103rd-st-rosemoor",
+      "name": "103rd St. (Rosemoor)",
+      "lat": 41.7069444,
+      "lon": -87.6072222,
+      "lines": ["ME"],
+      "platformIds": ["103RD-UP"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "WASHHGTS",
+      "schematicId": "103rd-st-washington-hts",
+      "name": "103rd St.-Washington Hts.",
+      "lat": 41.7055556,
+      "lon": -87.6558333,
+      "lines": ["RI"],
+      "platformIds": ["WASHHGTS"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "107TH-UP",
+      "schematicId": "107th-st",
+      "name": "107th St.",
+      "lat": 41.6997222,
+      "lon": -87.6088889,
+      "lines": ["ME"],
+      "platformIds": ["107TH-UP"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "107TH-BEV",
+      "schematicId": "107th-st-beverly-hills",
+      "name": "107th St. - Beverly Hills",
+      "lat": 41.6988889,
+      "lon": -87.67,
+      "lines": ["RI"],
+      "platformIds": ["107TH-BEV"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "111TH-BEV",
+      "schematicId": "111th-st-morgan-park",
+      "name": "111th St. - Morgan Park",
+      "lat": 41.6927778,
+      "lon": -87.6705556,
+      "lines": ["RI"],
+      "platformIds": ["111TH-BEV"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "111TH-UP",
+      "schematicId": "111th-st-pullman",
+      "name": "111th St. (Pullman)",
+      "lat": 41.6927778,
+      "lon": -87.6105556,
+      "lines": ["ME"],
+      "platformIds": ["111TH-UP"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "115TH-BEV",
+      "schematicId": "115th-st-morgan-park",
+      "name": "115th St. - Morgan Park",
+      "lat": 41.685,
+      "lon": -87.6716667,
+      "lines": ["RI"],
+      "platformIds": ["115TH-BEV"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "119TH-BEV",
+      "schematicId": "119th-st",
+      "name": "119th St.",
+      "lat": 41.6763889,
+      "lon": -87.6725,
+      "lines": ["RI"],
+      "platformIds": ["119TH-BEV"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "123RD-BEV",
+      "schematicId": "123rd-st",
+      "name": "123rd St.",
+      "lat": 41.67,
+      "lon": -87.6736111,
+      "lines": ["RI"],
+      "platformIds": ["123RD-BEV"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "147TH-UP",
+      "schematicId": "147th-st",
+      "name": "147th St.",
+      "lat": 41.6227778,
+      "lon": -87.6361111,
+      "lines": ["ME"],
+      "platformIds": ["147TH-UP"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "18TH-UP",
+      "schematicId": "18th-st",
+      "name": "18th St.",
+      "lat": 41.8583333,
+      "lon": -87.6180556,
+      "lines": ["ME"],
+      "platformIds": ["18TH-UP"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "211TH-UP",
+      "schematicId": "211th-st",
+      "name": "211th St.",
+      "lat": 41.5061111,
+      "lon": -87.6983333,
+      "lines": ["ME"],
+      "platformIds": ["211TH-UP"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "27TH-UP",
+      "schematicId": "27th-st",
+      "name": "27th St.",
+      "lat": 41.8441667,
+      "lon": -87.6133333,
+      "lines": ["ME"],
+      "platformIds": ["27TH-UP"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "35TH",
+      "schematicId": "35th-st-lou-jones",
+      "name": "35th St. - Lou Jones",
+      "lat": 41.8313889,
+      "lon": -87.6291667,
+      "lines": ["RI"],
+      "platformIds": ["35TH"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "47TH-UP",
+      "schematicId": "47th-st-kenwood",
+      "name": "47th St. (Kenwood)",
+      "lat": 41.8097222,
+      "lon": -87.5913889,
+      "lines": ["ME"],
+      "platformIds": ["47TH-UP"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "51ST-53RD",
+      "schematicId": "51st-53rd-st-hyde-park",
+      "name": "51st/53rd St. (Hyde Park)",
+      "lat": 41.8,
+      "lon": -87.5869444,
+      "lines": ["ME"],
+      "platformIds": ["51ST-53RD"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "55-56-57TH",
+      "schematicId": "55th-56th-57th-st",
+      "name": "55th - 56th - 57th St.",
+      "lat": 41.7933333,
+      "lon": -87.5875,
+      "lines": ["ME"],
+      "platformIds": ["55-56-57TH"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "59TH-UP",
+      "schematicId": "59th-st-u-of-chicago",
+      "name": "59th St. (U. of Chicago)",
+      "lat": 41.7880556,
+      "lon": -87.5886111,
+      "lines": ["ME"],
+      "platformIds": ["59TH-UP"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "63RD-UP",
+      "schematicId": "63rd-st",
+      "name": "63rd St.",
+      "lat": 41.7802778,
+      "lon": -87.5905556,
+      "lines": ["ME"],
+      "platformIds": ["63RD-UP"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "75TH-UP",
+      "schematicId": "75th-st-grand-crossing",
+      "name": "75th St. (Grand Crossing)",
+      "lat": 41.7588889,
+      "lon": -87.5952778,
+      "lines": ["ME"],
+      "platformIds": ["75TH-UP"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "79TH-UP",
+      "schematicId": "79th-st-chatham",
+      "name": "79th St. (Chatham)",
+      "lat": 41.7508333,
+      "lon": -87.5972222,
+      "lines": ["ME"],
+      "platformIds": ["79TH-UP"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "83RD-SC",
+      "schematicId": "83rd-st",
+      "name": "83rd St.",
+      "lat": 41.745,
+      "lon": -87.5516667,
+      "lines": ["ME"],
+      "platformIds": ["83RD-SC"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "83RD-UP",
+      "schematicId": "83rd-st-avalon-park",
+      "name": "83rd St. (Avalon Park)",
+      "lat": 41.7441667,
+      "lon": -87.5986111,
+      "lines": ["ME"],
+      "platformIds": ["83RD-UP"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "87TH-SC",
+      "schematicId": "87th-st",
+      "name": "87th St.",
+      "lat": 41.7377778,
+      "lon": -87.5483333,
+      "lines": ["ME"],
+      "platformIds": ["87TH-SC"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "87TH-UP",
+      "schematicId": "87th-st-woodruff",
+      "name": "87th St. (Woodruff)",
+      "lat": 41.7369444,
+      "lon": -87.6002778,
+      "lines": ["ME"],
+      "platformIds": ["87TH-UP"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "91ST-UP",
+      "schematicId": "91st-st",
+      "name": "91st St.",
+      "lat": 41.7294444,
+      "lon": -87.6019444,
+      "lines": ["ME"],
+      "platformIds": ["91ST-UP"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "91ST-BEV",
+      "schematicId": "91st-st-beverly-hills",
+      "name": "91st St. - Beverly Hills",
+      "lat": 41.7280556,
+      "lon": -87.6672222,
+      "lines": ["RI"],
+      "platformIds": ["91ST-BEV"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "95TH-BEV",
+      "schematicId": "95th-st-beverly-hills",
+      "name": "95th St. - Beverly Hills",
+      "lat": 41.7213889,
+      "lon": -87.6672222,
+      "lines": ["RI"],
+      "platformIds": ["95TH-BEV"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "LONGWOOD",
+      "schematicId": "95th-st-longwood",
+      "name": "95th St.-Longwood",
+      "lat": 41.7211111,
+      "lon": -87.6502778,
+      "lines": ["RI"],
+      "platformIds": ["LONGWOOD"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "99TH-BEV",
+      "schematicId": "99th-st-beverly-hills",
+      "name": "99th St. - Beverly Hills",
+      "lat": 41.7136111,
+      "lon": -87.6675,
+      "lines": ["RI"],
+      "platformIds": ["99TH-BEV"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "ANTIOCH",
+      "schematicId": "antioch",
+      "name": "Antioch",
+      "lat": 42.4811111,
+      "lon": -88.0925,
+      "lines": ["NCS"],
+      "platformIds": ["ANTIOCH"],
+      "departureRouteIds": ["NCS"]
+    },
+    {
+      "id": "ARLINGTNHT",
+      "schematicId": "arlington-heights",
+      "name": "Arlington Heights",
+      "lat": 42.0841667,
+      "lon": -87.9836111,
+      "lines": ["UP-NW"],
+      "platformIds": ["ARLINGTNHT"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "ARLINGTNPK",
+      "schematicId": "arlington-park",
+      "name": "Arlington Park",
+      "lat": 42.0952778,
+      "lon": -88.0091667,
+      "lines": ["UP-NW"],
+      "platformIds": ["ARLINGTNPK"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "ASHBURN",
+      "schematicId": "ashburn",
+      "name": "Ashburn",
+      "lat": 41.7416667,
+      "lon": -87.7125,
+      "lines": ["SWS"],
+      "platformIds": ["ASHBURN"],
+      "departureRouteIds": ["SWS"]
+    },
+    {
+      "id": "ASHLAND",
+      "schematicId": "ashland",
+      "name": "Ashland",
+      "lat": 41.6694444,
+      "lon": -87.6605556,
+      "lines": ["ME"],
+      "platformIds": ["ASHLAND"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "AURORA",
+      "schematicId": "aurora",
+      "name": "Aurora",
+      "lat": 41.7608333,
+      "lon": -88.3083333,
+      "lines": ["BNSF"],
+      "platformIds": ["AURORA"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "BARRINGTON",
+      "schematicId": "barrington",
+      "name": "Barrington",
+      "lat": 42.1527778,
+      "lon": -88.1319444,
+      "lines": ["UP-NW"],
+      "platformIds": ["BARRINGTON"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "BARTLETT",
+      "schematicId": "bartlett",
+      "name": "Bartlett",
+      "lat": 41.9922222,
+      "lon": -88.1838889,
+      "lines": ["MD-W"],
+      "platformIds": ["BARTLETT"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "BELLWOOD",
+      "schematicId": "bellwood",
+      "name": "Bellwood",
+      "lat": 41.8913889,
+      "lon": -87.8825,
+      "lines": ["UP-W"],
+      "platformIds": ["BELLWOOD"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "BELMONT",
+      "schematicId": "belmont",
+      "name": "Belmont",
+      "lat": 41.7952778,
+      "lon": -88.0380556,
+      "lines": ["BNSF"],
+      "platformIds": ["BELMONT"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "BENSENVIL",
+      "schematicId": "bensenville",
+      "name": "Bensenville",
+      "lat": 41.9569444,
+      "lon": -87.9419444,
+      "lines": ["MD-W"],
+      "platformIds": ["BENSENVIL"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "BERKELEY",
+      "schematicId": "berkeley",
+      "name": "Berkeley",
+      "lat": 41.8961111,
+      "lon": -87.9152778,
+      "lines": ["UP-W"],
+      "platformIds": ["BERKELEY"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "BERWYN",
+      "schematicId": "berwyn",
+      "name": "Berwyn",
+      "lat": 41.8330556,
+      "lon": -87.7936111,
+      "lines": ["BNSF"],
+      "platformIds": ["BERWYN"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "BIGTIMBER",
+      "schematicId": "big-timber",
+      "name": "Big Timber",
+      "lat": 42.0586111,
+      "lon": -88.3277778,
+      "lines": ["MD-W"],
+      "platformIds": ["BIGTIMBER"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "BLUEISLAND",
+      "schematicId": "blue-island",
+      "name": "Blue Island",
+      "lat": 41.6561111,
+      "lon": -87.6758333,
+      "lines": ["ME"],
+      "platformIds": ["BLUEISLAND"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "VERMONT",
+      "schematicId": "blue-island-vermont",
+      "name": "Blue Island-Vermont",
+      "lat": 41.6547222,
+      "lon": -87.6777778,
+      "lines": ["RI"],
+      "platformIds": ["VERMONT"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "BRAESIDE",
+      "schematicId": "braeside",
+      "name": "Braeside",
+      "lat": 42.1527778,
+      "lon": -87.7725,
+      "lines": ["UP-N"],
+      "platformIds": ["BRAESIDE"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "BRAINERD",
+      "schematicId": "brainerd",
+      "name": "Brainerd",
+      "lat": 41.7322222,
+      "lon": -87.6588889,
+      "lines": ["RI"],
+      "platformIds": ["BRAINERD"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "BROOKFIELD",
+      "schematicId": "brookfield",
+      "name": "Brookfield",
+      "lat": 41.8219444,
+      "lon": -87.8430556,
+      "lines": ["BNSF"],
+      "platformIds": ["BROOKFIELD"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "BRYNMAWR",
+      "schematicId": "bryn-mawr",
+      "name": "Bryn Mawr",
+      "lat": 41.7661111,
+      "lon": -87.5766667,
+      "lines": ["ME"],
+      "platformIds": ["BRYNMAWR"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "BUFFGROVE",
+      "schematicId": "buffalo-grove",
+      "name": "Buffalo Grove",
+      "lat": 42.1686111,
+      "lon": -87.9413889,
+      "lines": ["NCS"],
+      "platformIds": ["BUFFGROVE"],
+      "departureRouteIds": ["NCS"]
+    },
+    {
+      "id": "BURROAK",
+      "schematicId": "burr-oak",
+      "name": "Burr Oak",
+      "lat": 41.6622222,
+      "lon": -87.6688889,
+      "lines": ["ME"],
+      "platformIds": ["BURROAK"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "CALUMET",
+      "schematicId": "calumet",
+      "name": "Calumet",
+      "lat": 41.5736111,
+      "lon": -87.6625,
+      "lines": ["ME"],
+      "platformIds": ["CALUMET"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "CARY",
+      "schematicId": "cary",
+      "name": "Cary",
+      "lat": 42.2088889,
+      "lon": -88.2413889,
+      "lines": ["UP-NW"],
+      "platformIds": ["CARY"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "CENTRALST",
+      "schematicId": "central-st",
+      "name": "Central St.",
+      "lat": 42.0641667,
+      "lon": -87.6980556,
+      "lines": ["UP-N"],
+      "platformIds": ["CENTRALST"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "79TH-SC",
+      "schematicId": "cheltenham-79th-st",
+      "name": "Cheltenham (79th St.)",
+      "lat": 41.7522222,
+      "lon": -87.5525,
+      "lines": ["ME"],
+      "platformIds": ["79TH-SC"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "CHICRIDGE",
+      "schematicId": "chicago-ridge",
+      "name": "Chicago Ridge",
+      "lat": 41.7033333,
+      "lon": -87.7802778,
+      "lines": ["SWS"],
+      "platformIds": ["CHICRIDGE"],
+      "departureRouteIds": ["SWS"]
+    },
+    {
+      "id": "CUS",
+      "schematicId": "union-station",
+      "name": "Chicago Union Station",
+      "lat": 41.8788889,
+      "lon": -87.6388889,
+      "lines": ["BNSF", "HC", "MD-N", "MD-W", "NCS", "SWS"],
+      "platformIds": ["CUS"],
+      "departureRouteIds": ["BNSF", "HC", "MD-N", "MD-W", "NCS", "SWS"]
+    },
+    {
+      "id": "CICERO",
+      "schematicId": "cicero",
+      "name": "Cicero",
+      "lat": 41.8441667,
+      "lon": -87.7455556,
+      "lines": ["BNSF"],
+      "platformIds": ["CICERO"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "CLARNDNHIL",
+      "schematicId": "clarendon-hills",
+      "name": "Clarendon Hills",
+      "lat": 41.7969444,
+      "lon": -87.9536111,
+      "lines": ["BNSF"],
+      "platformIds": ["CLARNDNHIL"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "CLYBOURN",
+      "schematicId": "clybourn",
+      "name": "Clybourn",
+      "lat": 41.9169444,
+      "lon": -87.6680556,
+      "lines": ["UP-N", "UP-NW"],
+      "platformIds": ["CLYBOURN"],
+      "departureRouteIds": ["UP-N", "UP-NW"]
+    },
+    {
+      "id": "COLLEGEAVE",
+      "schematicId": "college-ave",
+      "name": "College Ave",
+      "lat": 41.8683333,
+      "lon": -88.0902778,
+      "lines": ["UP-W"],
+      "platformIds": ["COLLEGEAVE"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "CONGRESSPK",
+      "schematicId": "congress-park",
+      "name": "Congress Park",
+      "lat": 41.8188889,
+      "lon": -87.8575,
+      "lines": ["BNSF"],
+      "platformIds": ["CONGRESSPK"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "CRYSTAL",
+      "schematicId": "crystal-lake",
+      "name": "Crystal Lake",
+      "lat": 42.2441667,
+      "lon": -88.3172222,
+      "lines": ["UP-NW"],
+      "platformIds": ["CRYSTAL"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "CUMBERLAND",
+      "schematicId": "cumberland",
+      "name": "Cumberland",
+      "lat": 42.0525,
+      "lon": -87.9122222,
+      "lines": ["UP-NW"],
+      "platformIds": ["CUMBERLAND"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "DEEROAD",
+      "schematicId": "dee-road",
+      "name": "Dee Road",
+      "lat": 42.0241667,
+      "lon": -87.8561111,
+      "lines": ["UP-NW"],
+      "platformIds": ["DEEROAD"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "DEERFIELD",
+      "schematicId": "deerfield",
+      "name": "Deerfield",
+      "lat": 42.1680556,
+      "lon": -87.85,
+      "lines": ["MD-N"],
+      "platformIds": ["DEERFIELD"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "DESPLAINES",
+      "schematicId": "des-plaines",
+      "name": "Des Plaines",
+      "lat": 42.0408333,
+      "lon": -87.8866667,
+      "lines": ["UP-NW"],
+      "platformIds": ["DESPLAINES"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "MAINST-DG",
+      "schematicId": "downers-grove",
+      "name": "Downers Grove",
+      "lat": 41.7952778,
+      "lon": -88.0097222,
+      "lines": ["BNSF"],
+      "platformIds": ["MAINST-DG"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "EDGEBROOK",
+      "schematicId": "edgebrook",
+      "name": "Edgebrook",
+      "lat": 41.9977778,
+      "lon": -87.7655556,
+      "lines": ["MD-N"],
+      "platformIds": ["EDGEBROOK"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "EDISONPK",
+      "schematicId": "edison-park",
+      "name": "Edison Park",
+      "lat": 42.0022222,
+      "lon": -87.8175,
+      "lines": ["UP-NW"],
+      "platformIds": ["EDISONPK"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "ELBURN",
+      "schematicId": "elburn",
+      "name": "Elburn",
+      "lat": 41.8905556,
+      "lon": -88.4638889,
+      "lines": ["UP-W"],
+      "platformIds": ["ELBURN"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "ELGIN",
+      "schematicId": "elgin",
+      "name": "Elgin",
+      "lat": 42.0361111,
+      "lon": -88.2861111,
+      "lines": ["MD-W"],
+      "platformIds": ["ELGIN"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "ELMHURST",
+      "schematicId": "elmhurst",
+      "name": "Elmhurst",
+      "lat": 41.8997222,
+      "lon": -87.9408333,
+      "lines": ["UP-W"],
+      "platformIds": ["ELMHURST"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "ELMWOODPK",
+      "schematicId": "elmwood-park",
+      "name": "Elmwood Park",
+      "lat": 41.9247222,
+      "lon": -87.8147222,
+      "lines": ["MD-W"],
+      "platformIds": ["ELMWOODPK"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "EVANSTON",
+      "schematicId": "evanston-davis-st",
+      "name": "Evanston (Davis St.)",
+      "lat": 42.0480556,
+      "lon": -87.6847222,
+      "lines": ["UP-N"],
+      "platformIds": ["EVANSTON"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "FAIRVIEWDG",
+      "schematicId": "fairview-ave",
+      "name": "Fairview Ave.",
+      "lat": 41.7952778,
+      "lon": -87.9936111,
+      "lines": ["BNSF"],
+      "platformIds": ["FAIRVIEWDG"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "FLOSSMOOR",
+      "schematicId": "flossmoor",
+      "name": "Flossmoor",
+      "lat": 41.5430556,
+      "lon": -87.6786111,
+      "lines": ["ME"],
+      "platformIds": ["FLOSSMOOR"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "FORESTGLEN",
+      "schematicId": "forest-glen",
+      "name": "Forest Glen",
+      "lat": 41.9780556,
+      "lon": -87.7555556,
+      "lines": ["MD-N"],
+      "platformIds": ["FORESTGLEN"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "FTSHERIDAN",
+      "schematicId": "fort-sheridan",
+      "name": "Fort Sheridan",
+      "lat": 42.2175,
+      "lon": -87.8208333,
+      "lines": ["UP-N"],
+      "platformIds": ["FTSHERIDAN"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "FOXLAKE",
+      "schematicId": "fox-lake",
+      "name": "Fox Lake",
+      "lat": 42.3983333,
+      "lon": -88.1822222,
+      "lines": ["MD-N"],
+      "platformIds": ["FOXLAKE"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "FOXRG",
+      "schematicId": "fox-river-grove",
+      "name": "Fox River Grove",
+      "lat": 42.1977778,
+      "lon": -88.2194444,
+      "lines": ["UP-NW"],
+      "platformIds": ["FOXRG"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "FRANKLIN",
+      "schematicId": "franklin-park-md-w",
+      "name": "Franklin Park (MD-W)",
+      "lat": 41.9366667,
+      "lon": -87.8663889,
+      "lines": ["MD-W"],
+      "platformIds": ["FRANKLIN"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "FRANKLINPK",
+      "schematicId": "franklin-park-ncs",
+      "name": "Franklin Park (NCS)",
+      "lat": 41.9377778,
+      "lon": -87.86,
+      "lines": ["NCS"],
+      "platformIds": ["FRANKLINPK"],
+      "departureRouteIds": ["NCS"]
+    },
+    {
+      "id": "GALEWOOD",
+      "schematicId": "galewood",
+      "name": "Galewood",
+      "lat": 41.9163889,
+      "lon": -87.7858333,
+      "lines": ["MD-W"],
+      "platformIds": ["GALEWOOD"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "GENEVA",
+      "schematicId": "geneva",
+      "name": "Geneva",
+      "lat": 41.8816667,
+      "lon": -88.31,
+      "lines": ["UP-W"],
+      "platformIds": ["GENEVA"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "GLADSTONEP",
+      "schematicId": "gladstone-park",
+      "name": "Gladstone Park",
+      "lat": 41.9797222,
+      "lon": -87.7780556,
+      "lines": ["UP-NW"],
+      "platformIds": ["GLADSTONEP"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "GLENELLYN",
+      "schematicId": "glen-ellyn",
+      "name": "Glen Ellyn",
+      "lat": 41.8766667,
+      "lon": -88.0647222,
+      "lines": ["UP-W"],
+      "platformIds": ["GLENELLYN"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "NGLENVIEW",
+      "schematicId": "glen-n-glenview",
+      "name": "Glen/N. Glenview",
+      "lat": 42.0975,
+      "lon": -87.8158333,
+      "lines": ["MD-N"],
+      "platformIds": ["NGLENVIEW"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "GLENCOE",
+      "schematicId": "glencoe",
+      "name": "Glencoe",
+      "lat": 42.1355556,
+      "lon": -87.7580556,
+      "lines": ["UP-N"],
+      "platformIds": ["GLENCOE"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "GLENVIEW",
+      "schematicId": "glenview",
+      "name": "Glenview",
+      "lat": 42.075,
+      "lon": -87.8055556,
+      "lines": ["MD-N"],
+      "platformIds": ["GLENVIEW"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "GOLF",
+      "schematicId": "golf",
+      "name": "Golf",
+      "lat": 42.0583333,
+      "lon": -87.7969444,
+      "lines": ["MD-N"],
+      "platformIds": ["GOLF"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "GRAND-CIC",
+      "schematicId": "grand-cicero",
+      "name": "Grand/Cicero",
+      "lat": 41.9144444,
+      "lon": -87.7461111,
+      "lines": ["MD-W"],
+      "platformIds": ["GRAND-CIC"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "GRAYLAND",
+      "schematicId": "grayland",
+      "name": "Grayland",
+      "lat": 41.9488889,
+      "lon": -87.7402778,
+      "lines": ["MD-N"],
+      "platformIds": ["GRAYLAND"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "GRAYSLAKE",
+      "schematicId": "grayslake",
+      "name": "Grayslake",
+      "lat": 42.3336111,
+      "lon": -88.0433333,
+      "lines": ["MD-N"],
+      "platformIds": ["GRAYSLAKE"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "GRTLAKES",
+      "schematicId": "great-lakes",
+      "name": "Great Lakes",
+      "lat": 42.3069444,
+      "lon": -87.8463889,
+      "lines": ["UP-N"],
+      "platformIds": ["GRTLAKES"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "GRESHAM",
+      "schematicId": "gresham",
+      "name": "Gresham",
+      "lat": 41.7363889,
+      "lon": -87.6447222,
+      "lines": ["RI"],
+      "platformIds": ["GRESHAM"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "HALSTED",
+      "schematicId": "halsted-street",
+      "name": "Halsted Street",
+      "lat": 41.8602778,
+      "lon": -87.6472222,
+      "lines": ["BNSF"],
+      "platformIds": ["HALSTED"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "HANOVERP",
+      "schematicId": "hanover-park",
+      "name": "Hanover Park",
+      "lat": 41.9880556,
+      "lon": -88.1491667,
+      "lines": ["MD-W"],
+      "platformIds": ["HANOVERP"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "HANSONPK",
+      "schematicId": "hanson-park",
+      "name": "Hanson Park",
+      "lat": 41.9166667,
+      "lon": -87.7669444,
+      "lines": ["MD-W"],
+      "platformIds": ["HANSONPK"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "HARLEM",
+      "schematicId": "harlem-ave",
+      "name": "Harlem Ave.",
+      "lat": 41.8313889,
+      "lon": -87.8019444,
+      "lines": ["BNSF"],
+      "platformIds": ["HARLEM"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "HARVARD",
+      "schematicId": "harvard",
+      "name": "Harvard",
+      "lat": 42.4197222,
+      "lon": -88.6175,
+      "lines": ["UP-NW"],
+      "platformIds": ["HARVARD"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "HARVEY",
+      "schematicId": "harvey",
+      "name": "Harvey",
+      "lat": 41.6083333,
+      "lon": -87.6438889,
+      "lines": ["ME"],
+      "platformIds": ["HARVEY"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "HAZELCREST",
+      "schematicId": "hazel-crest",
+      "name": "Hazel Crest",
+      "lat": 41.5808333,
+      "lon": -87.6586111,
+      "lines": ["ME"],
+      "platformIds": ["HAZELCREST"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "HEALY",
+      "schematicId": "healy",
+      "name": "Healy",
+      "lat": 41.9247222,
+      "lon": -87.7277778,
+      "lines": ["MD-N"],
+      "platformIds": ["HEALY"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "HICKORYCRK",
+      "schematicId": "hickory-creek",
+      "name": "Hickory Creek",
+      "lat": 41.5486111,
+      "lon": -87.8455556,
+      "lines": ["RI"],
+      "platformIds": ["HICKORYCRK"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "HIGHLANDPK",
+      "schematicId": "highland-park",
+      "name": "Highland Park",
+      "lat": 42.1833333,
+      "lon": -87.7975,
+      "lines": ["UP-N"],
+      "platformIds": ["HIGHLANDPK"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "HIGHLANDS",
+      "schematicId": "highlands",
+      "name": "Highlands",
+      "lat": 41.805,
+      "lon": -87.9183333,
+      "lines": ["BNSF"],
+      "platformIds": ["HIGHLANDS"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "HIGHWOOD",
+      "schematicId": "highwood",
+      "name": "Highwood",
+      "lat": 42.2033333,
+      "lon": -87.8105556,
+      "lines": ["UP-N"],
+      "platformIds": ["HIGHWOOD"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "HINSDALE",
+      "schematicId": "hinsdale",
+      "name": "Hinsdale",
+      "lat": 41.8027778,
+      "lon": -87.9283333,
+      "lines": ["BNSF"],
+      "platformIds": ["HINSDALE"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "HOLLYWOOD",
+      "schematicId": "hollywood",
+      "name": "Hollywood",
+      "lat": 41.8244444,
+      "lon": -87.8338889,
+      "lines": ["BNSF"],
+      "platformIds": ["HOLLYWOOD"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "HOMEWOOD",
+      "schematicId": "homewood",
+      "name": "Homewood",
+      "lat": 41.5622222,
+      "lon": -87.6686111,
+      "lines": ["ME"],
+      "platformIds": ["HOMEWOOD"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "HUBARDWOOD",
+      "schematicId": "hubbard-woods",
+      "name": "Hubbard Woods",
+      "lat": 42.1180556,
+      "lon": -87.7436111,
+      "lines": ["UP-N"],
+      "platformIds": ["HUBARDWOOD"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "INDIANHILL",
+      "schematicId": "indian-hill",
+      "name": "Indian Hill",
+      "lat": 42.0944444,
+      "lon": -87.7238889,
+      "lines": ["UP-N"],
+      "platformIds": ["INDIANHILL"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "INGLESIDE",
+      "schematicId": "ingleside",
+      "name": "Ingleside",
+      "lat": 42.3838889,
+      "lon": -88.1536111,
+      "lines": ["MD-N"],
+      "platformIds": ["INGLESIDE"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "IRVINGPK",
+      "schematicId": "irving-park",
+      "name": "Irving Park",
+      "lat": 41.9525,
+      "lon": -87.7297222,
+      "lines": ["UP-NW"],
+      "platformIds": ["IRVINGPK"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "ITASCA",
+      "schematicId": "itasca",
+      "name": "Itasca",
+      "lat": 41.9713889,
+      "lon": -88.0141667,
+      "lines": ["MD-W"],
+      "platformIds": ["ITASCA"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "IVANHOE",
+      "schematicId": "ivanhoe",
+      "name": "Ivanhoe",
+      "lat": 41.6333333,
+      "lon": -87.6302778,
+      "lines": ["ME"],
+      "platformIds": ["IVANHOE"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "JEFFERSONP",
+      "schematicId": "jefferson-park",
+      "name": "Jefferson Park",
+      "lat": 41.9713889,
+      "lon": -87.7633333,
+      "lines": ["UP-NW"],
+      "platformIds": ["JEFFERSONP"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "JOLIET",
+      "schematicId": "joliet",
+      "name": "Joliet",
+      "lat": 41.5244444,
+      "lon": -88.0797222,
+      "lines": ["HC", "RI"],
+      "platformIds": ["JOLIET"],
+      "departureRouteIds": ["HC", "RI"]
+    },
+    {
+      "id": "KEDZIE",
+      "schematicId": "kedzie",
+      "name": "Kedzie",
+      "lat": 41.8883333,
+      "lon": -87.7069444,
+      "lines": ["UP-W"],
+      "platformIds": ["KEDZIE"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "KENILWORTH",
+      "schematicId": "kenilworth",
+      "name": "Kenilworth",
+      "lat": 42.0863889,
+      "lon": -87.7166667,
+      "lines": ["UP-N"],
+      "platformIds": ["KENILWORTH"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "KENOSHA",
+      "schematicId": "kenosha",
+      "name": "Kenosha",
+      "lat": 42.5858333,
+      "lon": -87.8258333,
+      "lines": ["UP-N"],
+      "platformIds": ["KENOSHA"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "KENSINGTN",
+      "schematicId": "kensington",
+      "name": "Kensington",
+      "lat": 41.6858333,
+      "lon": -87.6122222,
+      "lines": ["ME"],
+      "platformIds": ["KENSINGTN"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "LAFOX",
+      "schematicId": "la-fox",
+      "name": "La Fox",
+      "lat": 41.8866667,
+      "lon": -88.4122222,
+      "lines": ["UP-W"],
+      "platformIds": ["LAFOX"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "LAGRANGE",
+      "schematicId": "lagrange-road",
+      "name": "LaGrange Road",
+      "lat": 41.8158333,
+      "lon": -87.8711111,
+      "lines": ["BNSF"],
+      "platformIds": ["LAGRANGE"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "LAKEBLUFF",
+      "schematicId": "lake-bluff",
+      "name": "Lake Bluff",
+      "lat": 42.2797222,
+      "lon": -87.8466667,
+      "lines": ["UP-N"],
+      "platformIds": ["LAKEBLUFF"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "LAKEFRST",
+      "schematicId": "lake-forest-md-n",
+      "name": "Lake Forest (MD-N)",
+      "lat": 42.2236111,
+      "lon": -87.8747222,
+      "lines": ["MD-N"],
+      "platformIds": ["LAKEFRST"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "LKFOREST",
+      "schematicId": "lake-forest-up-n",
+      "name": "Lake Forest (UP-N)",
+      "lat": 42.2525,
+      "lon": -87.8397222,
+      "lines": ["UP-N"],
+      "platformIds": ["LKFOREST"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "LAKEVILLA",
+      "schematicId": "lake-villa",
+      "name": "Lake Villa",
+      "lat": 42.4175,
+      "lon": -88.0794444,
+      "lines": ["NCS"],
+      "platformIds": ["LAKEVILLA"],
+      "departureRouteIds": ["NCS"]
+    },
+    {
+      "id": "LAKECOOKRD",
+      "schematicId": "lake-cook",
+      "name": "Lake-Cook",
+      "lat": 42.1516667,
+      "lon": -87.8413889,
+      "lines": ["MD-N"],
+      "platformIds": ["LAKECOOKRD"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "LARAWAY",
+      "schematicId": "laraway-road",
+      "name": "Laraway Road",
+      "lat": 41.4847222,
+      "lon": -87.9597222,
+      "lines": ["SWS"],
+      "platformIds": ["LARAWAY"],
+      "departureRouteIds": ["SWS"]
+    },
+    {
+      "id": "LSS",
+      "schematicId": "lasalle-street",
+      "name": "LaSalle Street",
+      "lat": 41.8763889,
+      "lon": -87.6322222,
+      "lines": ["RI"],
+      "platformIds": ["LSS"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "LAVERGNE",
+      "schematicId": "lavergne",
+      "name": "Lavergne",
+      "lat": 41.8355556,
+      "lon": -87.7833333,
+      "lines": ["BNSF"],
+      "platformIds": ["LAVERGNE"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "LEMONT",
+      "schematicId": "lemont",
+      "name": "Lemont",
+      "lat": 41.6736111,
+      "lon": -88.0025,
+      "lines": ["HC"],
+      "platformIds": ["LEMONT"],
+      "departureRouteIds": ["HC"]
+    },
+    {
+      "id": "LIBERTYVIL",
+      "schematicId": "libertyville",
+      "name": "Libertyville",
+      "lat": 42.2911111,
+      "lon": -87.9563889,
+      "lines": ["MD-N"],
+      "platformIds": ["LIBERTYVIL"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "LISLE",
+      "schematicId": "lisle",
+      "name": "Lisle",
+      "lat": 41.7977778,
+      "lon": -88.0719444,
+      "lines": ["BNSF"],
+      "platformIds": ["LISLE"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "LOCKPORT",
+      "schematicId": "lockport",
+      "name": "Lockport",
+      "lat": 41.585,
+      "lon": -88.0602778,
+      "lines": ["HC"],
+      "platformIds": ["LOCKPORT"],
+      "departureRouteIds": ["HC"]
+    },
+    {
+      "id": "LOMBARD",
+      "schematicId": "lombard",
+      "name": "Lombard",
+      "lat": 41.8866667,
+      "lon": -88.0186111,
+      "lines": ["UP-W"],
+      "platformIds": ["LOMBARD"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "LONGLAKE",
+      "schematicId": "long-lake",
+      "name": "Long Lake",
+      "lat": 42.3680556,
+      "lon": -88.1280556,
+      "lines": ["MD-N"],
+      "platformIds": ["LONGLAKE"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "MAINST",
+      "schematicId": "main-st",
+      "name": "Main St.",
+      "lat": 42.0333333,
+      "lon": -87.68,
+      "lines": ["UP-N"],
+      "platformIds": ["MAINST"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "MANHATTAN",
+      "schematicId": "manhattan",
+      "name": "Manhattan",
+      "lat": 41.4183333,
+      "lon": -87.9891667,
+      "lines": ["SWS"],
+      "platformIds": ["MANHATTAN"],
+      "departureRouteIds": ["SWS"]
+    },
+    {
+      "id": "MANNHEIM",
+      "schematicId": "mannheim",
+      "name": "Mannheim",
+      "lat": 41.9416667,
+      "lon": -87.8833333,
+      "lines": ["MD-W"],
+      "platformIds": ["MANNHEIM"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "MARS",
+      "schematicId": "mars",
+      "name": "Mars",
+      "lat": 41.9191667,
+      "lon": -87.7944444,
+      "lines": ["MD-W"],
+      "platformIds": ["MARS"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "MATTESON",
+      "schematicId": "matteson",
+      "name": "Matteson",
+      "lat": 41.4986111,
+      "lon": -87.7022222,
+      "lines": ["ME"],
+      "platformIds": ["MATTESON"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "MAYFAIR",
+      "schematicId": "mayfair",
+      "name": "Mayfair",
+      "lat": 41.9597222,
+      "lon": -87.7458333,
+      "lines": ["MD-N"],
+      "platformIds": ["MAYFAIR"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "MAYWOOD",
+      "schematicId": "maywood",
+      "name": "Maywood",
+      "lat": 41.8883333,
+      "lon": -87.8386111,
+      "lines": ["UP-W"],
+      "platformIds": ["MAYWOOD"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "MCCORMICK",
+      "schematicId": "mccormick-place",
+      "name": "McCormick Place",
+      "lat": 41.8513889,
+      "lon": -87.6163889,
+      "lines": ["ME"],
+      "platformIds": ["MCCORMICK"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "MCHENRY",
+      "schematicId": "mchenry",
+      "name": "McHenry",
+      "lat": 42.3433333,
+      "lon": -88.2761111,
+      "lines": ["UP-NW"],
+      "platformIds": ["MCHENRY"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "MEDINAH",
+      "schematicId": "medinah",
+      "name": "Medinah",
+      "lat": 41.9780556,
+      "lon": -88.0508333,
+      "lines": ["MD-W"],
+      "platformIds": ["MEDINAH"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "MELROSEPK",
+      "schematicId": "melrose-park",
+      "name": "Melrose Park",
+      "lat": 41.8902778,
+      "lon": -87.8555556,
+      "lines": ["UP-W"],
+      "platformIds": ["MELROSEPK"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "MIDLOTHIAN",
+      "schematicId": "midlothian",
+      "name": "Midlothian",
+      "lat": 41.6263889,
+      "lon": -87.7116667,
+      "lines": ["RI"],
+      "platformIds": ["MIDLOTHIAN"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "MILLENNIUM",
+      "schematicId": "millennium",
+      "name": "Millennium Station",
+      "lat": 41.8841667,
+      "lon": -87.6230556,
+      "lines": ["ME"],
+      "platformIds": ["MILLENNIUM"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "MOKENA",
+      "schematicId": "mokena",
+      "name": "Mokena",
+      "lat": 41.5308333,
+      "lon": -87.8866667,
+      "lines": ["RI"],
+      "platformIds": ["MOKENA"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "MONTCLARE",
+      "schematicId": "mont-clare",
+      "name": "Mont Clare",
+      "lat": 41.9216667,
+      "lon": -87.8016667,
+      "lines": ["MD-W"],
+      "platformIds": ["MONTCLARE"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "MORTONGRV",
+      "schematicId": "morton-grove",
+      "name": "Morton Grove",
+      "lat": 42.035,
+      "lon": -87.7852778,
+      "lines": ["MD-N"],
+      "platformIds": ["MORTONGRV"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "MTPROSPECT",
+      "schematicId": "mt-prospect",
+      "name": "Mt. Prospect",
+      "lat": 42.0630556,
+      "lon": -87.9361111,
+      "lines": ["UP-NW"],
+      "platformIds": ["MTPROSPECT"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "MUNDELEIN",
+      "schematicId": "mundelein",
+      "name": "Mundelein",
+      "lat": 42.2669444,
+      "lon": -87.9980556,
+      "lines": ["NCS"],
+      "platformIds": ["MUNDELEIN"],
+      "departureRouteIds": ["NCS"]
+    },
+    {
+      "id": "MUSEUM",
+      "schematicId": "museum-campus-11th-st",
+      "name": "Museum Campus/11th St.",
+      "lat": 41.8686111,
+      "lon": -87.6213889,
+      "lines": ["ME"],
+      "platformIds": ["MUSEUM"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "NAPERVILLE",
+      "schematicId": "naperville",
+      "name": "Naperville",
+      "lat": 41.7797222,
+      "lon": -88.1455556,
+      "lines": ["BNSF"],
+      "platformIds": ["NAPERVILLE"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "NATIONALS",
+      "schematicId": "national-st",
+      "name": "National St.",
+      "lat": 42.0263889,
+      "lon": -88.2788889,
+      "lines": ["MD-W"],
+      "platformIds": ["NATIONALS"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "NEWLENOX",
+      "schematicId": "new-lenox",
+      "name": "New Lenox",
+      "lat": 41.5144444,
+      "lon": -87.9652778,
+      "lines": ["RI"],
+      "platformIds": ["NEWLENOX"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "NCHICAGO",
+      "schematicId": "north-chicago",
+      "name": "North Chicago",
+      "lat": 42.3286111,
+      "lon": -87.8369444,
+      "lines": ["UP-N"],
+      "platformIds": ["NCHICAGO"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "NBROOK",
+      "schematicId": "northbrook",
+      "name": "Northbrook",
+      "lat": 42.1269444,
+      "lon": -87.8277778,
+      "lines": ["MD-N"],
+      "platformIds": ["NBROOK"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "NORWOODP",
+      "schematicId": "norwood-park",
+      "name": "Norwood Park",
+      "lat": 41.9916667,
+      "lon": -87.7988889,
+      "lines": ["UP-NW"],
+      "platformIds": ["NORWOODP"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "OHARE",
+      "schematicId": "ohare-transfer",
+      "name": "O'Hare Transfer",
+      "lat": 41.995,
+      "lon": -87.8805556,
+      "lines": ["NCS"],
+      "platformIds": ["OHARE"],
+      "departureRouteIds": ["NCS"]
+    },
+    {
+      "id": "OAKFOREST",
+      "schematicId": "oak-forest",
+      "name": "Oak Forest",
+      "lat": 41.6044444,
+      "lon": -87.7383333,
+      "lines": ["RI"],
+      "platformIds": ["OAKFOREST"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "OAKLAWN",
+      "schematicId": "oak-lawn-patriot",
+      "name": "Oak Lawn Patriot",
+      "lat": 41.7194444,
+      "lon": -87.7486111,
+      "lines": ["SWS"],
+      "platformIds": ["OAKLAWN"],
+      "departureRouteIds": ["SWS"]
+    },
+    {
+      "id": "OAKPARK",
+      "schematicId": "oak-park",
+      "name": "Oak Park",
+      "lat": 41.8869444,
+      "lon": -87.8011111,
+      "lines": ["UP-W"],
+      "platformIds": ["OAKPARK"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "OTC",
+      "schematicId": "ogilvie",
+      "name": "Ogilvie Transportation Center",
+      "lat": 41.8822222,
+      "lon": -87.6405556,
+      "lines": ["UP-N", "UP-NW", "UP-W"],
+      "platformIds": ["OTC"],
+      "departureRouteIds": ["UP-N", "UP-NW", "UP-W"]
+    },
+    {
+      "id": "OLYMPIA",
+      "schematicId": "olympia-fields",
+      "name": "Olympia Fields",
+      "lat": 41.5213889,
+      "lon": -87.69,
+      "lines": ["ME"],
+      "platformIds": ["OLYMPIA"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "143RD-SWS",
+      "schematicId": "orland-park-143rd",
+      "name": "Orland Park 143rd",
+      "lat": 41.6305556,
+      "lon": -87.8591667,
+      "lines": ["SWS"],
+      "platformIds": ["143RD-SWS"],
+      "departureRouteIds": ["SWS"]
+    },
+    {
+      "id": "153RD-SWS",
+      "schematicId": "orland-park-153rd",
+      "name": "Orland Park 153rd",
+      "lat": 41.6094444,
+      "lon": -87.8733333,
+      "lines": ["SWS"],
+      "platformIds": ["153RD-SWS"],
+      "departureRouteIds": ["SWS"]
+    },
+    {
+      "id": "179TH-SWS",
+      "schematicId": "orland-park-179th",
+      "name": "Orland Park 179th",
+      "lat": 41.5638889,
+      "lon": -87.9025,
+      "lines": ["SWS"],
+      "platformIds": ["179TH-SWS"],
+      "departureRouteIds": ["SWS"]
+    },
+    {
+      "id": "PALATINE",
+      "schematicId": "palatine",
+      "name": "Palatine",
+      "lat": 42.1130556,
+      "lon": -88.0483333,
+      "lines": ["UP-NW"],
+      "platformIds": ["PALATINE"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "PALOSHTS",
+      "schematicId": "palos-heights",
+      "name": "Palos Heights",
+      "lat": 41.6819444,
+      "lon": -87.8069444,
+      "lines": ["SWS"],
+      "platformIds": ["PALOSHTS"],
+      "departureRouteIds": ["SWS"]
+    },
+    {
+      "id": "PALOSPARK",
+      "schematicId": "palos-park",
+      "name": "Palos Park",
+      "lat": 41.6688889,
+      "lon": -87.8202778,
+      "lines": ["SWS"],
+      "platformIds": ["PALOSPARK"],
+      "departureRouteIds": ["SWS"]
+    },
+    {
+      "id": "PARKRIDGE",
+      "schematicId": "park-ridge",
+      "name": "Park Ridge",
+      "lat": 42.0102778,
+      "lon": -87.8316667,
+      "lines": ["UP-NW"],
+      "platformIds": ["PARKRIDGE"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "PETERSON",
+      "schematicId": "peterson-ridge",
+      "name": "Peterson/Ridge",
+      "lat": 41.9911111,
+      "lon": -87.675,
+      "lines": ["UP-N"],
+      "platformIds": ["PETERSON"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "PINGREE",
+      "schematicId": "pingree-road",
+      "name": "Pingree Road",
+      "lat": 42.2341667,
+      "lon": -88.2980556,
+      "lines": ["UP-NW"],
+      "platformIds": ["PINGREE"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "PRAIRIEXNG",
+      "schematicId": "prairie-crossing-md-n",
+      "name": "Prairie Crossing (MD-N)",
+      "lat": 42.3208333,
+      "lon": -88.0152778,
+      "lines": ["MD-N"],
+      "platformIds": ["PRAIRIEXNG"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "PRAIRCROSS",
+      "schematicId": "prairie-crossing-ncs",
+      "name": "Prairie Crossing (NCS)",
+      "lat": 42.3180556,
+      "lon": -88.0172222,
+      "lines": ["NCS"],
+      "platformIds": ["PRAIRCROSS"],
+      "departureRouteIds": ["NCS"]
+    },
+    {
+      "id": "PRAIRIEST",
+      "schematicId": "prairie-st",
+      "name": "Prairie St.",
+      "lat": 41.6625,
+      "lon": -87.675,
+      "lines": ["RI"],
+      "platformIds": ["PRAIRIEST"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "PRAIRIEVW",
+      "schematicId": "prairie-view",
+      "name": "Prairie View",
+      "lat": 42.1980556,
+      "lon": -87.9558333,
+      "lines": ["NCS"],
+      "platformIds": ["PRAIRIEVW"],
+      "departureRouteIds": ["NCS"]
+    },
+    {
+      "id": "PROSPECTHG",
+      "schematicId": "prospect-heights",
+      "name": "Prospect Heights",
+      "lat": 42.0922222,
+      "lon": -87.9080556,
+      "lines": ["NCS"],
+      "platformIds": ["PROSPECTHG"],
+      "departureRouteIds": ["NCS"]
+    },
+    {
+      "id": "RACINE",
+      "schematicId": "racine",
+      "name": "Racine",
+      "lat": 41.6741667,
+      "lon": -87.6519444,
+      "lines": ["ME"],
+      "platformIds": ["RACINE"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "RAVENSWOOD",
+      "schematicId": "ravenswood",
+      "name": "Ravenswood",
+      "lat": 41.9683333,
+      "lon": -87.6744444,
+      "lines": ["UP-N"],
+      "platformIds": ["RAVENSWOOD"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "RAVINIA",
+      "schematicId": "ravinia",
+      "name": "Ravinia",
+      "lat": 42.165,
+      "lon": -87.7827778,
+      "lines": ["UP-N"],
+      "platformIds": ["RAVINIA"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "RICHTON",
+      "schematicId": "richton-park",
+      "name": "Richton Park",
+      "lat": 41.4855556,
+      "lon": -87.7094444,
+      "lines": ["ME"],
+      "platformIds": ["RICHTON"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "RIVRFOREST",
+      "schematicId": "river-forest",
+      "name": "River Forest",
+      "lat": 41.8869444,
+      "lon": -87.825,
+      "lines": ["UP-W"],
+      "platformIds": ["RIVRFOREST"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "RIVERGROVE",
+      "schematicId": "river-grove",
+      "name": "River Grove",
+      "lat": 41.9311111,
+      "lon": -87.8361111,
+      "lines": ["MD-W", "NCS"],
+      "platformIds": ["RIVERGROVE"],
+      "departureRouteIds": ["MD-W", "NCS"]
+    },
+    {
+      "id": "RIVERDALE",
+      "schematicId": "riverdale",
+      "name": "Riverdale",
+      "lat": 41.6466667,
+      "lon": -87.6233333,
+      "lines": ["ME"],
+      "platformIds": ["RIVERDALE"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "RIVERSIDE",
+      "schematicId": "riverside",
+      "name": "Riverside",
+      "lat": 41.8272222,
+      "lon": -87.82,
+      "lines": ["BNSF"],
+      "platformIds": ["RIVERSIDE"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "ROBBINS",
+      "schematicId": "robbins",
+      "name": "Robbins",
+      "lat": 41.6408333,
+      "lon": -87.6944444,
+      "lines": ["RI"],
+      "platformIds": ["ROBBINS"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "ROGERPK",
+      "schematicId": "rogers-park",
+      "name": "Rogers Park",
+      "lat": 42.0094444,
+      "lon": -87.6755556,
+      "lines": ["UP-N"],
+      "platformIds": ["ROGERPK"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "ROMEOVILLE",
+      "schematicId": "romeoville",
+      "name": "Romeoville",
+      "lat": 41.6372222,
+      "lon": -88.0494444,
+      "lines": ["HC"],
+      "platformIds": ["ROMEOVILLE"],
+      "departureRouteIds": ["HC"]
+    },
+    {
+      "id": "ROSELLE",
+      "schematicId": "roselle",
+      "name": "Roselle",
+      "lat": 41.9813889,
+      "lon": -88.0672222,
+      "lines": ["MD-W"],
+      "platformIds": ["ROSELLE"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "ROSEMONT",
+      "schematicId": "rosemont",
+      "name": "Rosemont",
+      "lat": 41.9761111,
+      "lon": -87.8738889,
+      "lines": ["NCS"],
+      "platformIds": ["ROSEMONT"],
+      "departureRouteIds": ["NCS"]
+    },
+    {
+      "id": "ROUNDLAKE",
+      "schematicId": "round-lake",
+      "name": "Round Lake",
+      "lat": 42.3544444,
+      "lon": -88.0941667,
+      "lines": ["MD-N"],
+      "platformIds": ["ROUNDLAKE"],
+      "departureRouteIds": ["MD-N"]
+    },
+    {
+      "id": "ROUNDLKBCH",
+      "schematicId": "round-lake-beach",
+      "name": "Round Lake Beach",
+      "lat": 42.385,
+      "lon": -88.0655556,
+      "lines": ["NCS"],
+      "platformIds": ["ROUNDLKBCH"],
+      "departureRouteIds": ["NCS"]
+    },
+    {
+      "id": "ROUTE59",
+      "schematicId": "route-59",
+      "name": "Route 59",
+      "lat": 41.7777778,
+      "lon": -88.2086111,
+      "lines": ["BNSF"],
+      "platformIds": ["ROUTE59"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "SCHAUM",
+      "schematicId": "schaumburg",
+      "name": "Schaumburg",
+      "lat": 41.9891667,
+      "lon": -88.1180556,
+      "lines": ["MD-W"],
+      "platformIds": ["SCHAUM"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "SCHILLERPK",
+      "schematicId": "schiller-park",
+      "name": "Schiller Park",
+      "lat": 41.9627778,
+      "lon": -87.8705556,
+      "lines": ["NCS"],
+      "platformIds": ["SCHILLERPK"],
+      "departureRouteIds": ["NCS"]
+    },
+    {
+      "id": "93RD-SC",
+      "schematicId": "south-chicago-93rd",
+      "name": "South Chicago (93rd)",
+      "lat": 41.7266667,
+      "lon": -87.5477778,
+      "lines": ["ME"],
+      "platformIds": ["93RD-SC"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "SOUTHSHORE",
+      "schematicId": "south-shore",
+      "name": "South Shore",
+      "lat": 41.7652778,
+      "lon": -87.5658333,
+      "lines": ["ME"],
+      "platformIds": ["SOUTHSHORE"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "STATEST",
+      "schematicId": "state-st",
+      "name": "State St.",
+      "lat": 41.6744444,
+      "lon": -87.6219444,
+      "lines": ["ME"],
+      "platformIds": ["STATEST"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "STEWARTRID",
+      "schematicId": "stewart-ridge",
+      "name": "Stewart Ridge",
+      "lat": 41.6744444,
+      "lon": -87.6316667,
+      "lines": ["ME"],
+      "platformIds": ["STEWARTRID"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "STONEAVE",
+      "schematicId": "stone-ave",
+      "name": "Stone Ave.",
+      "lat": 41.8141667,
+      "lon": -87.8783333,
+      "lines": ["BNSF"],
+      "platformIds": ["STONEAVE"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "STONYISLND",
+      "schematicId": "stony-island",
+      "name": "Stony Island",
+      "lat": 41.7661111,
+      "lon": -87.5869444,
+      "lines": ["ME"],
+      "platformIds": ["STONYISLND"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "SUMMIT",
+      "schematicId": "summit",
+      "name": "Summit",
+      "lat": 41.795,
+      "lon": -87.8097222,
+      "lines": ["HC"],
+      "platformIds": ["SUMMIT"],
+      "departureRouteIds": ["HC"]
+    },
+    {
+      "id": "TINLEYPARK",
+      "schematicId": "tinley-park",
+      "name": "Tinley Park",
+      "lat": 41.5758333,
+      "lon": -87.7827778,
+      "lines": ["RI"],
+      "platformIds": ["TINLEYPARK"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "TINLEY80TH",
+      "schematicId": "tinley-80th",
+      "name": "Tinley-80th",
+      "lat": 41.5644444,
+      "lon": -87.8094444,
+      "lines": ["RI"],
+      "platformIds": ["TINLEY80TH"],
+      "departureRouteIds": ["RI"]
+    },
+    {
+      "id": "UNIVERSITY",
+      "schematicId": "university-park",
+      "name": "University Park",
+      "lat": 41.4594444,
+      "lon": -87.7233333,
+      "lines": ["ME"],
+      "platformIds": ["UNIVERSITY"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "VANBUREN",
+      "schematicId": "van-buren-st",
+      "name": "Van Buren St.",
+      "lat": 41.8769444,
+      "lon": -87.6230556,
+      "lines": ["ME"],
+      "platformIds": ["VANBUREN"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "VERNON",
+      "schematicId": "vernon-hills",
+      "name": "Vernon Hills",
+      "lat": 42.2155556,
+      "lon": -87.9644444,
+      "lines": ["NCS"],
+      "platformIds": ["VERNON"],
+      "departureRouteIds": ["NCS"]
+    },
+    {
+      "id": "VILLAPARK",
+      "schematicId": "villa-park",
+      "name": "Villa Park",
+      "lat": 41.8963889,
+      "lon": -87.9775,
+      "lines": ["UP-W"],
+      "platformIds": ["VILLAPARK"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "NCSGRAYSLK",
+      "schematicId": "washington-st-grayslake",
+      "name": "Washington St (Grayslake)",
+      "lat": 42.3591667,
+      "lon": -88.0505556,
+      "lines": ["NCS"],
+      "platformIds": ["NCSGRAYSLK"],
+      "departureRouteIds": ["NCS"]
+    },
+    {
+      "id": "WAUKEGAN",
+      "schematicId": "waukegan",
+      "name": "Waukegan",
+      "lat": 42.3605556,
+      "lon": -87.8283333,
+      "lines": ["UP-N"],
+      "platformIds": ["WAUKEGAN"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "WCHICAGO",
+      "schematicId": "west-chicago",
+      "name": "West Chicago",
+      "lat": 41.8811111,
+      "lon": -88.1988889,
+      "lines": ["UP-W"],
+      "platformIds": ["WCHICAGO"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "WHINSDALE",
+      "schematicId": "west-hinsdale",
+      "name": "West Hinsdale",
+      "lat": 41.7988889,
+      "lon": -87.9452778,
+      "lines": ["BNSF"],
+      "platformIds": ["WHINSDALE"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "WPULLMAN",
+      "schematicId": "west-pullman",
+      "name": "West Pullman",
+      "lat": 41.6741667,
+      "lon": -87.6422222,
+      "lines": ["ME"],
+      "platformIds": ["WPULLMAN"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "BNWESTERN",
+      "schematicId": "western-ave-bnsf",
+      "name": "Western Ave (BNSF)",
+      "lat": 41.8577778,
+      "lon": -87.6852778,
+      "lines": ["BNSF"],
+      "platformIds": ["BNWESTERN"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "WESTERNAVE",
+      "schematicId": "western-ave-milwaukee-ncs",
+      "name": "Western Ave (Milwaukee/NCS)",
+      "lat": 41.8891667,
+      "lon": -87.6880556,
+      "lines": ["MD-N", "MD-W", "NCS"],
+      "platformIds": ["WESTERNAVE"],
+      "departureRouteIds": ["MD-N", "MD-W", "NCS"]
+    },
+    {
+      "id": "WESTSPRING",
+      "schematicId": "western-springs",
+      "name": "Western Springs",
+      "lat": 41.8088889,
+      "lon": -87.9011111,
+      "lines": ["BNSF"],
+      "platformIds": ["WESTSPRING"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "WESTMONT",
+      "schematicId": "westmont",
+      "name": "Westmont",
+      "lat": 41.7955556,
+      "lon": -87.9763889,
+      "lines": ["BNSF"],
+      "platformIds": ["WESTMONT"],
+      "departureRouteIds": ["BNSF"]
+    },
+    {
+      "id": "WHEATON",
+      "schematicId": "wheaton",
+      "name": "Wheaton",
+      "lat": 41.8644444,
+      "lon": -88.1119444,
+      "lines": ["UP-W"],
+      "platformIds": ["WHEATON"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "WHEELING",
+      "schematicId": "wheeling",
+      "name": "Wheeling",
+      "lat": 42.1363889,
+      "lon": -87.9272222,
+      "lines": ["NCS"],
+      "platformIds": ["WHEELING"],
+      "departureRouteIds": ["NCS"]
+    },
+    {
+      "id": "WILLOWSPRN",
+      "schematicId": "willow-springs",
+      "name": "Willow Springs",
+      "lat": 41.7333333,
+      "lon": -87.8783333,
+      "lines": ["HC"],
+      "platformIds": ["WILLOWSPRN"],
+      "departureRouteIds": ["HC"]
+    },
+    {
+      "id": "WILMETTE",
+      "schematicId": "wilmette",
+      "name": "Wilmette",
+      "lat": 42.0772222,
+      "lon": -87.7091667,
+      "lines": ["UP-N"],
+      "platformIds": ["WILMETTE"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "WINDSORPK",
+      "schematicId": "windsor-park",
+      "name": "Windsor Park",
+      "lat": 41.7586111,
+      "lon": -87.5594444,
+      "lines": ["ME"],
+      "platformIds": ["WINDSORPK"],
+      "departureRouteIds": ["ME"]
+    },
+    {
+      "id": "WINFIELD",
+      "schematicId": "winfield",
+      "name": "Winfield",
+      "lat": 41.87,
+      "lon": -88.1569444,
+      "lines": ["UP-W"],
+      "platformIds": ["WINFIELD"],
+      "departureRouteIds": ["UP-W"]
+    },
+    {
+      "id": "WINNETKA",
+      "schematicId": "winnetka",
+      "name": "Winnetka",
+      "lat": 42.1052778,
+      "lon": -87.7327778,
+      "lines": ["UP-N"],
+      "platformIds": ["WINNETKA"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "WINTHROP",
+      "schematicId": "winthrop-harbor",
+      "name": "Winthrop Harbor",
+      "lat": 42.4827778,
+      "lon": -87.8161111,
+      "lines": ["UP-N"],
+      "platformIds": ["WINTHROP"],
+      "departureRouteIds": ["UP-N"]
+    },
+    {
+      "id": "WOODDALE",
+      "schematicId": "wood-dale",
+      "name": "Wood Dale",
+      "lat": 41.9625,
+      "lon": -87.9752778,
+      "lines": ["MD-W"],
+      "platformIds": ["WOODDALE"],
+      "departureRouteIds": ["MD-W"]
+    },
+    {
+      "id": "WOODSTOCK",
+      "schematicId": "woodstock",
+      "name": "Woodstock",
+      "lat": 42.3169444,
+      "lon": -88.4475,
+      "lines": ["UP-NW"],
+      "platformIds": ["WOODSTOCK"],
+      "departureRouteIds": ["UP-NW"]
+    },
+    {
+      "id": "WORTH",
+      "schematicId": "worth",
+      "name": "Worth",
+      "lat": 41.6913889,
+      "lon": -87.7958333,
+      "lines": ["SWS"],
+      "platformIds": ["WORTH"],
+      "departureRouteIds": ["SWS"]
+    },
+    {
+      "id": "WRIGHTWOOD",
+      "schematicId": "wrightwood",
+      "name": "Wrightwood",
+      "lat": 41.7488889,
+      "lon": -87.7036111,
+      "lines": ["SWS"],
+      "platformIds": ["WRIGHTWOOD"],
+      "departureRouteIds": ["SWS"]
+    },
+    {
+      "id": "ZION",
+      "schematicId": "zion",
+      "name": "Zion",
+      "lat": 42.4491667,
+      "lon": -87.8180556,
+      "lines": ["UP-N"],
+      "platformIds": ["ZION"],
+      "departureRouteIds": ["UP-N"]
+    }
+  ]
+}

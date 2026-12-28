@@ -4209,6 +4209,21 @@
       },
       "tripBuckets": 1
     },
+    "metra": {
+      "sourceHash": "0dd523c70a006fc9499341ede8fa45b1eee22bc96c2fb0fd80f246845cf0f603",
+      "generation": "0380ca5542b999e0f7f2de2ed99ce9b5407ac7ec64ef21c7e8b6af3f4bdbc865",
+      "trips": {
+        "0": {
+          "hash": "9021557d477896ac49a87ac48a388424ce19e8fcb40bce81829020dc14abaf2d",
+          "bytes": 35113
+        },
+        "1": {
+          "hash": "8296c93e5250df435ba238a04008c5380e73081c86e0bafd4e105ba854d251fa",
+          "bytes": 35116
+        }
+      },
+      "tripBuckets": 2
+    },
     "metra-columbus": {
       "sourceHash": "b06fc801931253d8e40b2040eb81853eb0154dfdf14a9dafbfb876c1981a5eb7",
       "generation": "bb7fa3778b822ad7dc7260955574b3ebc962c8ef68821c9b4bb1b51d940ff64e",

@@ -106,6 +106,8 @@ import suffolkCountyTransitManifestRaw from "./us/ny/suffolk-county-transit/mani
 import suffolkCountyTransitSchematicRaw from "./us/ny/suffolk-county-transit/schematic.json";
 import ctaManifestRaw from "./us/il/cta/manifest.json";
 import ctaSchematicRaw from "./us/il/cta/schematic.json";
+import metraManifestRaw from "./us/il/metra/manifest.json";
+import metraSchematicRaw from "./us/il/metra/schematic.json";
 import madisonCountyTransitManifestRaw from "./us/il/madison-county-transit/manifest.json";
 import madisonCountyTransitSchematicRaw from "./us/il/madison-county-transit/schematic.json";
 import heleOnManifestRaw from "./us/hi/hele-on/manifest.json";
@@ -1823,6 +1825,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(centroManifestRaw, centroSchematicRaw),
   lazyDefinition(oswegoCountyPublicTransitManifestRaw, oswegoCountyPublicTransitSchematicRaw),
   lazyDefinition(ctaManifestRaw, ctaSchematicRaw),
+  lazyDefinition(metraManifestRaw, metraSchematicRaw),
   lazyDefinition(brocktonBatManifestRaw, brocktonBatSchematicRaw),
   lazyDefinition(ridesMtdManifestRaw, ridesMtdSchematicRaw),
   lazyDefinition(galesburgTransitManifestRaw, galesburgTransitSchematicRaw),
