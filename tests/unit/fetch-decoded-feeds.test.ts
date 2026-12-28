@@ -129,6 +129,31 @@ describe("fetchDecodedFeeds (shared ingestion kernel)", () => {
     expect(calls.map((call) => call.url)).not.toContain("https://redirect.example.test/collect");
   });
 
+  it.each([
+    [undefined, "private-test-value"],
+    ["Bearer" as const, "Bearer private-test-value"],
+  ])("sends a header key under scheme %s and no other new header", async (scheme, expected) => {
+    const { fetch, calls } = stubFetch([ok("feed")]);
+    await Effect.runPromise(
+      fetchDecodedFeeds(
+        [
+          request("https://feeds.example.test/authorized", {
+            auth: {
+              type: "header",
+              headerName: "Authorization",
+              secretName: "FEED_TEST_KEY",
+              ...(scheme ? { scheme } : {}),
+            },
+          }),
+        ],
+        { fetch, getSecret: () => "private-test-value" },
+      ),
+    );
+    const headers = new Headers(calls[0]?.init?.headers);
+    expect(headers.get("Authorization")).toBe(expected);
+    expect([...headers.keys()]).toEqual(["accept", "authorization", "user-agent"]);
+  });
+
   it("cancels and rejects a response body larger than the bounded feed cap", async () => {
     let cancelled = false;
     const decode = vi.fn((bytes: Uint8Array) => Effect.succeed(String(bytes.byteLength)));

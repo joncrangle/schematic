@@ -261,6 +261,8 @@ export const FeedAuthSchema = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("header"),
     headerName: NonBlankStringSchema,
+    /** Sent before the secret, for a stored key without it. Absent sends the secret as it is. */
+    scheme: Schema.optional(Schema.Literal("Bearer")),
     secretName: Schema.optional(NonBlankStringSchema),
   }),
   Schema.Struct({

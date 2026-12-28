@@ -1057,6 +1057,16 @@ Declare feed auth with `FeedAuthSchema`:
 "auth": { "type": "header", "headerName": "X-API-Key", "secretName": "FEED_METROLINX_API_KEY" }
 ```
 
+A header sends the secret as stored. Add `"scheme": "Bearer"` when the operator wants
+`Authorization: Bearer <key>` and the stored key has no such prefix.
+
+Every GTFS-RT feed and alert request names a browser in its `User-Agent`, as Core's default, and
+sends no other browser header. The page-load profile stays limited to
+[static downloads](topology.md#static-topology-options). Metra's gateway refuses other clients
+with a 403 before it reads the key. The licence holder approved sending that `User-Agent` to its
+licensed, keyed feeds. If a feed answers with a bot challenge, stop there: don't add browser
+headers or work around it.
+
 Providers stay environment-free (ADR-0007). `createAgencyRuntime` injects
 `ctx.getSecret(secretName)`, and `applyFeedAuth` adds the header or query
 parameter. Set the value in Cloudflare Workers secrets or `.env`. A 401 or 403

@@ -134,7 +134,7 @@ export function applyFeedAuth(
   if (auth.type === "header") {
     if (secretValue) {
       const headers = new Headers(init.headers);
-      headers.set(auth.headerName, secretValue);
+      headers.set(auth.headerName, auth.scheme ? `${auth.scheme} ${secretValue}` : secretValue);
       init.headers = headers;
     }
     return { url, init };
