@@ -191,7 +191,9 @@ static ones apart from a suffix that changes with the calendar, such as `_M\d+$`
 Core looks up each trip's destination without the suffix. Declare the same pattern on the
 [static feed](topology.md#multiple-feeds-and-versioned-identifiers) and reseed. It
 can't be combined with the other trip and stop joins, and the feed must state
-`route_id` and `direction_id` itself.
+`route_id` and `direction_id` itself. Declare it on the `vehicle_positions` feed
+too when its trip IDs carry the suffix, so each vehicle takes its direction from
+the timetable rather than its heading.
 
 **`duplicateTripIdSuffixPattern`** for a feed that lists an extra run under the
 scheduled trip's ID and gives the run's own ID, the same one plus a suffix such as

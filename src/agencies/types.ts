@@ -2164,7 +2164,26 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...gtfsRtFeedFields,
     ...socketFeedField,
     kind: Schema.Literal("vehicle_positions"),
-  }),
+    /**
+     * The trip feed's `stripTripIdSuffixPattern`, so vehicles find their timetable direction.
+     * Opt-in.
+     */
+    stripTripIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
+  }).check(
+    Schema.makeFilter((feed) =>
+      feed.stripTripIdSuffixPattern &&
+      (feed.tripDirectionSource ||
+        feed.routeIdSource ||
+        feed.duplicateTripIdSuffixPattern ||
+        feed.tripDirectionExtension ||
+        feed.vehicleTripSource)
+        ? {
+            path: ["stripTripIdSuffixPattern"],
+            issue: "can't be combined with another source of a vehicle's trip or direction",
+          }
+        : undefined,
+    ),
+  ),
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...gtfsRtFeedFields,
