@@ -405,6 +405,7 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
   "{{count}}s ago": "il y a {{count}} s",
   "just now": "à l’instant",
   "Updated {{time}}": "Mis à jour {{time}}",
+  "Updated {{dateTime}}": "Mis à jour le {{dateTime}}",
   "Updated just now": "Mis à jour à l’instant",
   Unavailable: "Indisponible",
   "{{count}} stale subscription removed": "{{count}} abonnement périmé supprimé",

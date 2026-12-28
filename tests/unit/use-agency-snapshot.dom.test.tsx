@@ -1,6 +1,15 @@
 vi.mock("~/agencies/agencyCatalog", async () => {
-  const { testAgencyCatalog } = await import("../helpers/agency-fixtures");
-  return { agencyCatalog: testAgencyCatalog };
+  const { makeTestManifest, testAgencyCatalog } = await import("../helpers/agency-fixtures");
+  const dated = makeTestManifest({ id: "dated", timezone: "America/Chicago" });
+  return {
+    agencyCatalog: [
+      ...testAgencyCatalog,
+      {
+        ...testAgencyCatalog[0],
+        manifest: { ...dated, attribution: { ...dated.attribution, showsUpdateTime: true } },
+      },
+    ],
+  };
 });
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -44,10 +53,10 @@ function stubSnapshotFetch(
   });
 }
 
-function mountSnapshotHook(pollInterval = POLL_MS) {
+function mountSnapshotHook(pollInterval = POLL_MS, agencyId = "sample") {
   let api!: ReturnType<typeof useAgencySnapshot>;
   render(() => {
-    api = useAgencySnapshot("sample", pollInterval);
+    api = useAgencySnapshot(agencyId, pollInterval);
     return null;
   });
   return api;
@@ -163,6 +172,22 @@ describe("useAgencySnapshot freshness semantics", () => {
     expect(api.freshness().state).toBe("recent");
     expect(api.freshness().formattedText).toBe("Updated 2 minutes ago");
     expect(api.freshness().shortText).toBe("2m ago");
+    expect(api.freshness().updateTimeText).toBeUndefined();
+  });
+
+  it("dates the source's last update where the agency asks, and keeps it through an outage", async () => {
+    const transport = stubSnapshotFetch((agencyId) =>
+      goodSnapshot({ agencyId, sourceUpdatedAt: Date.parse("2026-12-28T20:41:00Z") }),
+    );
+    vi.stubGlobal("fetch", transport);
+    const api = mountSnapshotHook(POLL_MS, "dated");
+    const chicagoTime = /^Updated Dec\.? 28, 2:41\sp\.?m\.?$/i;
+
+    await waitFor(() => expect(api.freshness().updateTimeText).toMatch(chicagoTime));
+
+    transport.mockImplementation(async () => new Response("outage", { status: 503 }));
+    await waitFor(() => expect(api.freshness().state).toBe("stale"), { timeout: 5000 });
+    expect(api.freshness().updateTimeText).toMatch(chicagoTime);
   });
 
   it("does not expose the previous language snapshot while the requested locale is pending", async () => {
