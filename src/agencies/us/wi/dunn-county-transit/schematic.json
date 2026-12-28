@@ -1,0 +1,780 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 1160,
+  "lines": [
+    {
+      "id": "TL-24",
+      "name": "Community",
+      "color": "#00C000",
+      "points": [
+        {
+          "x": 440,
+          "y": 760
+        },
+        {
+          "x": 440,
+          "y": 860
+        },
+        {
+          "x": 260,
+          "y": 860
+        },
+        {
+          "x": 260,
+          "y": 960
+        },
+        {
+          "x": 260,
+          "y": 1080
+        },
+        {
+          "x": 420,
+          "y": 1080
+        },
+        {
+          "x": 580,
+          "y": 960
+        },
+        {
+          "x": 680,
+          "y": 860
+        },
+        {
+          "x": 760,
+          "y": 780
+        },
+        {
+          "x": 860,
+          "y": 680
+        },
+        {
+          "x": 940,
+          "y": 560
+        },
+        {
+          "x": 840,
+          "y": 520
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 580,
+          "y": 660
+        },
+        {
+          "x": 440,
+          "y": 760
+        },
+        {
+          "x": 300,
+          "y": 660
+        },
+        {
+          "x": 400,
+          "y": 560
+        },
+        {
+          "x": 400,
+          "y": 500
+        },
+        {
+          "x": 460,
+          "y": 440
+        },
+        {
+          "x": 460,
+          "y": 320
+        },
+        {
+          "x": 460,
+          "y": 200
+        },
+        {
+          "x": 400,
+          "y": 140
+        },
+        {
+          "x": 300,
+          "y": 140
+        },
+        {
+          "x": 160,
+          "y": 140
+        },
+        {
+          "x": 160,
+          "y": 160
+        },
+        {
+          "x": 300,
+          "y": 260
+        },
+        {
+          "x": 240,
+          "y": 320
+        },
+        {
+          "x": 240,
+          "y": 500
+        },
+        {
+          "x": 300,
+          "y": 560
+        },
+        {
+          "x": 300,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "TL-2",
+      "name": "Stout",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 300,
+          "y": 560
+        },
+        {
+          "x": 300,
+          "y": 660
+        },
+        {
+          "x": 340,
+          "y": 660
+        },
+        {
+          "x": 440,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "TL-23",
+      "name": "Stout PM",
+      "color": "#B3001B",
+      "points": [
+        {
+          "x": 300,
+          "y": 560
+        },
+        {
+          "x": 320,
+          "y": 580
+        },
+        {
+          "x": 320,
+          "y": 640
+        },
+        {
+          "x": 300,
+          "y": 660
+        },
+        {
+          "x": 300,
+          "y": 700
+        },
+        {
+          "x": 360,
+          "y": 760
+        },
+        {
+          "x": 440,
+          "y": 760
+        },
+        {
+          "x": 380,
+          "y": 700
+        },
+        {
+          "x": 360,
+          "y": 640
+        },
+        {
+          "x": 360,
+          "y": 200
+        },
+        {
+          "x": 300,
+          "y": 140
+        },
+        {
+          "x": 300,
+          "y": 260
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 300,
+      "y": 140,
+      "lines": ["TL-23", "TL-24"],
+      "label": {
+        "x": 300,
+        "y": 110,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sunset",
+      "name": "Sunset",
+      "x": 160,
+      "y": 140,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 136,
+        "y": 146,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "marketplace",
+      "name": "Marketplace Foods",
+      "x": 300,
+      "y": 260,
+      "lines": ["TL-23", "TL-24"],
+      "label": {
+        "x": 276,
+        "y": 266,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oak-tainter",
+      "name": "Oak Ave & Tainter St.",
+      "x": 460,
+      "y": 200,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 484,
+        "y": 206,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elm-tainter",
+      "name": "Elm Ave & Tainter St.",
+      "x": 460,
+      "y": 320,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 484,
+        "y": 326,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "public-library",
+      "name": "Menomonie Public Library",
+      "x": 460,
+      "y": 440,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 484,
+        "y": 446,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "red-cedar",
+      "name": "Red Cedar Hall",
+      "x": 300,
+      "y": 560,
+      "lines": ["TL-2", "TL-23", "TL-24"],
+      "label": {
+        "x": 276,
+        "y": 566,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "clock-tower",
+      "name": "UW Stout Clock Tower",
+      "x": 300,
+      "y": 660,
+      "lines": ["TL-2", "TL-23", "TL-24"],
+      "label": {
+        "x": 276,
+        "y": 666,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "stout-library",
+      "name": "UW Stout Library",
+      "x": 440,
+      "y": 760,
+      "lines": ["TL-2", "TL-23", "TL-24"],
+      "label": {
+        "x": 470,
+        "y": 792,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mpr",
+      "name": "UW Stout MPR / HKMC",
+      "x": 440,
+      "y": 860,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 464,
+        "y": 872,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "5th-13th",
+      "name": "5th St. W & 13th Ave W",
+      "x": 260,
+      "y": 860,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 236,
+        "y": 866,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bongey",
+      "name": "Bongey Dr. & 20th Ave W",
+      "x": 260,
+      "y": 960,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 236,
+        "y": 966,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "edgewood",
+      "name": "Edgewood & 28th",
+      "x": 260,
+      "y": 1080,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 236,
+        "y": 1086,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "micheels",
+      "name": "Micheels Ln & Harvey Dr.",
+      "x": 420,
+      "y": 1080,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 444,
+        "y": 1086,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "21st-ave",
+      "name": "5th St. E & 21st Ave E",
+      "x": 580,
+      "y": 960,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 604,
+        "y": 972,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dicks",
+      "name": "Dick's Fresh Market",
+      "x": 680,
+      "y": 860,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 704,
+        "y": 872,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stepping-stones",
+      "name": "Stepping Stones",
+      "x": 760,
+      "y": 780,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 784,
+        "y": 792,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cvtc",
+      "name": "CVTC/Job Center",
+      "x": 860,
+      "y": 680,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 886,
+        "y": 692,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gov-center",
+      "name": "Dunn County Gov Center",
+      "x": 940,
+      "y": 560,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 944,
+        "y": 596,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "oakleaf",
+      "name": "OakLeaf Clinic",
+      "x": 840,
+      "y": 520,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 840,
+        "y": 490,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mayo",
+      "name": "Mayo Clinic",
+      "x": 760,
+      "y": 600,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 736,
+        "y": 600,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "city-hall",
+      "name": "Menomonie City Hall",
+      "x": 580,
+      "y": 660,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 580,
+        "y": 630,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "TL-24": [
+      "stout-library",
+      "mpr",
+      "5th-13th",
+      "bongey",
+      "edgewood",
+      "micheels",
+      "21st-ave",
+      "dicks",
+      "stepping-stones",
+      "cvtc",
+      "gov-center",
+      "oakleaf",
+      "mayo",
+      "city-hall",
+      "public-library",
+      "elm-tainter",
+      "oak-tainter",
+      "walmart",
+      "sunset",
+      "marketplace",
+      "red-cedar",
+      "clock-tower"
+    ],
+    "TL-2": ["red-cedar", "clock-tower", "stout-library"],
+    "TL-23": ["red-cedar", "clock-tower", "stout-library", "walmart", "marketplace"]
+  },
+  "stationAliases": {
+    "Red Cedar": "red-cedar",
+    "Clock Tower": "clock-tower",
+    "Library": "stout-library",
+    "Marketplace": "marketplace"
+  },
+  "badges": [
+    {
+      "line": "TL-24",
+      "num": "Community",
+      "x": 340,
+      "y": 1080,
+      "color": "#00C000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-2",
+      "num": "Stout",
+      "x": 400,
+      "y": 700,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-23",
+      "num": "Stout PM",
+      "x": 360,
+      "y": 420,
+      "color": "#B3001B",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1060,
+      "minY": 60,
+      "maxY": 1120
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -91.937,
+    "refLonEast": -91.889,
+    "refXWest": 220,
+    "refXEast": 940,
+    "refLatNorth": 44.912,
+    "refLatSouth": 44.857,
+    "refYNorth": 140,
+    "refYSouth": 1080
+  },
+  "stationIndex": [
+    {
+      "id": "TL-115",
+      "schematicId": "21st-ave",
+      "name": "5th St. E & 21st Ave E",
+      "lat": 44.863773,
+      "lon": -91.92483,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-115"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "TL-113",
+      "schematicId": "5th-13th",
+      "name": "5th St. W & 13th Ave W",
+      "lat": 44.870919,
+      "lon": -91.934871,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-113"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "TL-114",
+      "schematicId": "bongey",
+      "name": "Bongey Dr. & 20th Ave W",
+      "lat": 44.864534,
+      "lon": -91.936974,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-114"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "TL-100",
+      "schematicId": "cvtc",
+      "name": "CVTC/Job Center",
+      "lat": 44.88281,
+      "lon": -91.895847,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-100"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "TL-97",
+      "schematicId": "dicks",
+      "name": "Dick's Fresh Market",
+      "lat": 44.8696373265,
+      "lon": -91.9190101187,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-97"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "TL-101",
+      "schematicId": "gov-center",
+      "name": "Dunn County Gov Center",
+      "lat": 44.886002,
+      "lon": -91.888747,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-101"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "TL-96",
+      "schematicId": "edgewood",
+      "name": "Edgewood & 28th",
+      "lat": 44.8574572682,
+      "lon": -91.9374400769,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-96"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "TL-117",
+      "schematicId": "elm-tainter",
+      "name": "Elm Ave & Tainter St.",
+      "lat": 44.897294,
+      "lon": -91.929165,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-117"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "marketplace",
+      "schematicId": "marketplace",
+      "name": "Marketplace Foods",
+      "lat": 44.9018497197,
+      "lon": -91.93419572,
+      "lines": ["TL-23", "TL-24"],
+      "platformIds": ["TL-106", "TL-3"],
+      "departureRouteIds": ["TL-23", "TL-24"]
+    },
+    {
+      "id": "TL-102",
+      "schematicId": "mayo",
+      "name": "Mayo Clinic",
+      "lat": 44.8821736624,
+      "lon": -91.9021913505,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-102"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "TL-98",
+      "schematicId": "city-hall",
+      "name": "Menomonie City Hall",
+      "lat": 44.8756233102,
+      "lon": -91.9200505265,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-98"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "TL-120",
+      "schematicId": "public-library",
+      "name": "Menomonie Public Library",
+      "lat": 44.8870088165,
+      "lon": -91.9284545281,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-120"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "TL-119",
+      "schematicId": "micheels",
+      "name": "Micheels Ln & Harvey Dr.",
+      "lat": 44.859714,
+      "lon": -91.933839,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-119"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "TL-118",
+      "schematicId": "oak-tainter",
+      "name": "Oak Ave & Tainter St.",
+      "lat": 44.902821,
+      "lon": -91.929001,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-118"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "TL-116",
+      "schematicId": "oakleaf",
+      "name": "OakLeaf Clinic",
+      "lat": 44.884832,
+      "lon": -91.892657,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-116"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "red-cedar",
+      "schematicId": "red-cedar",
+      "name": "Red Cedar Hall",
+      "lat": 44.8807428079,
+      "lon": -91.9310900055,
+      "lines": ["TL-2", "TL-23", "TL-24"],
+      "platformIds": ["TL-107", "TL-21"],
+      "departureRouteIds": ["TL-2", "TL-23", "TL-24"]
+    },
+    {
+      "id": "TL-99",
+      "schematicId": "stepping-stones",
+      "name": "Stepping Stones",
+      "lat": 44.8794931474,
+      "lon": -91.9092124313,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-99"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "TL-105",
+      "schematicId": "sunset",
+      "name": "Sunset",
+      "lat": 44.9116284117,
+      "lon": -91.9345003829,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-105"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "clock-tower",
+      "schematicId": "clock-tower",
+      "name": "UW Stout Clock Tower",
+      "lat": 44.8764310666,
+      "lon": -91.9291287153,
+      "lines": ["TL-2", "TL-23", "TL-24"],
+      "platformIds": ["TL-103", "TL-24", "TL-86"],
+      "departureRouteIds": ["TL-2", "TL-23", "TL-24"]
+    },
+    {
+      "id": "stout-library",
+      "schematicId": "stout-library",
+      "name": "UW Stout Library",
+      "lat": 44.8738284107,
+      "lon": -91.9252711663,
+      "lines": ["TL-2", "TL-23", "TL-24"],
+      "platformIds": ["TL-23", "TL-94"],
+      "departureRouteIds": ["TL-2", "TL-23", "TL-24"]
+    },
+    {
+      "id": "TL-95",
+      "schematicId": "mpr",
+      "name": "UW Stout MPR / HKMC",
+      "lat": 44.871157833,
+      "lon": -91.9275195946,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-95"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 44.911051,
+      "lon": -91.931459,
+      "lines": ["TL-23", "TL-24"],
+      "platformIds": ["TL-1", "TL-104"],
+      "departureRouteIds": ["TL-23", "TL-24"]
+    }
+  ]
+}
