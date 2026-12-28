@@ -17,7 +17,17 @@ const NOW = Date.parse("2026-12-28T12:00:00-06:00");
 const SECONDS = NOW / 1000;
 
 /** Minutes from now that each timetabled train leaves the hub. */
-const TIMETABLE = { 801: 5, 803: 20, 804: 30, 805: 35, 317: 40, 807: -2, 809: -4, 811: 181 };
+const TIMETABLE = {
+  801: 5,
+  803: 20,
+  804: 30,
+  805: 35,
+  317: 40,
+  806: -5,
+  807: -9,
+  809: -11,
+  811: 181,
+};
 
 const update = (number: number, ...rest: Uint8Array[]) =>
   encodeMessage(
@@ -114,11 +124,11 @@ const withNotices = {
   cancelledTrainNotices: { url: "https://sample.test/alerts", tripNumberPattern: "_X(\\d+)_" },
 };
 
-it("lists timetable rows only for a feed that asks, and only for trips the feed doesn't name", async () => {
+it("lists the trips a feed doesn't name where asked, with one late row at most before the next", async () => {
   expect(await board({})).toEqual({ rows: [[9, "live"]], isStale: false });
   expect(await board(timetable)).toEqual({
     rows: [
-      [-2, "timetable"],
+      [-5, "timetable"],
       [9, "live"],
       [30, "timetable"],
     ],
@@ -129,14 +139,14 @@ it("lists timetable rows only for a feed that asks, and only for trips the feed 
 it("drops the timetable row of a train a notice cancels, never a live one", async () => {
   const alerts = encodeFeed(SECONDS, [
     notice("a", "SWS #805 Will not operate today, Mechanical issues."),
-    notice("b", "SWS Train #804 will not operate, mechanical issues."),
+    notice("b", "SWS Trains #804 and #806 will not operate, mechanical issues."),
     notice("c", "ME Train 317 Delayed"),
     notice("d", "Train #801 will not operate."),
     notice("e", "Train #807 will not operate.", "OTHER"),
   ]);
   expect(await board(withNotices, { alerts })).toEqual({
     rows: [
-      [-2, "timetable"],
+      [-9, "timetable"],
       [9, "live"],
       [40, "timetable"],
     ],

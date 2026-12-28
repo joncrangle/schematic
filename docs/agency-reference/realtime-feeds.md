@@ -186,8 +186,9 @@ the feed isn't listed.
 about to run, from an operator who says no update means on schedule. Without it a terminal's board
 misses most coming departures. Station boards then also list, dashed rather than live, the
 timetabled calls in the next three hours of trips the feed doesn't name, on the days their calendar
-runs. A trip the feed names or cancels is left to the feed, and a row goes three minutes after its
-time. While the trip feed can't be read the card is stale and gains no rows. The feed's trip IDs
+runs. A trip the feed names or cancels is left to the feed. A row stays ten minutes past its time, in
+case its train is late, shown as a clock time rather than "Due". Each direction keeps only its
+newest such row, so the next departures stay listed. While the trip feed can't be read the card is stale and gains no rows. The feed's trip IDs
 must be the timetable's. Reseed after declaring it, because the seed publishes the timetable it
 reads. Nearby's route cards don't use it. [Swiftly](#swiftly) has the setting too, for calls the
 vendor lists itself.

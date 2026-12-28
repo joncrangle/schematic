@@ -78,6 +78,27 @@ describe("StationDeparturesSection", () => {
     expect(screen.queryByText("Dashed times are scheduled, not tracked.")).toBeNull();
   });
 
+  it("shows a scheduled time already past as a clock time, not as due", () => {
+    const past = Date.now() - 300_000;
+    const next = Date.now() + 605_000;
+    render(() => (
+      <UserPreferencesProvider storage={createMemoryPreferencesStorage()}>
+        <StationArrivalCard
+          station={{
+            ...emptyCard(),
+            arrivals: [
+              { directionId: 0, label: "North", times: [past, next], timetabledTimes: [past] },
+            ],
+          }}
+        />
+      </UserPreferencesProvider>
+    ));
+    expect(screen.getByTestId("arrival-times").textContent).toMatch(
+      /^Past its scheduled time \d+:\d{2}.*10 min$/u,
+    );
+    expect(screen.getByText(/One shown as a clock time has passed/u)).toBeTruthy();
+  });
+
   it("lists a row whose only bus is delayed without a time", () => {
     render(() => (
       <UserPreferencesProvider storage={createMemoryPreferencesStorage()}>
