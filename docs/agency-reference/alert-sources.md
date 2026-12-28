@@ -1609,6 +1609,18 @@ These run after decoding, for direct and daemon sources alike:
 - **`routeNames`** maps canonical IDs to published names. Core matches whole
   name tokens only when the alert has no structured route scope. Parsers with
   their own `routeNames` keep them.
+- **`openingRouteNames: true`** beside `routeNames` is for a feed that files a line's notice under
+  another line or under every stop of the line. A notice that opens with one of the names, or with
+  a list of them, then reaches those routes instead of the routes and stops the feed lists. Routes
+  named later, such as an alternative to use, don't count, but a route the feed lists is never
+  dropped when the title names it. "A Line B Branch" is left as published. Wording such as "between
+  A and B" still bounds it to a stretch. Copies that differ only by a plural or an added sentence
+  show once, with the fullest wording, when both apply now or share one window, rate alike and
+  reach the same stretch. A notice keeps its published reach when it names trips, stops the whole
+  network, or lists stops that leave out part of the routes it opens with. NJ TRANSIT rail needs
+  it: on 2026-12-28 a suspension of part of the Gladstone Branch came once under the Morris & Essex
+  Line and once under 39 stops, New York and Hoboken included, in windows that started and ended
+  apart.
 - **`stopIdPattern`** captures a feed stop ID from notices that lack a stop
   selector. Confirm the capture is the GTFS stop ID, not a public stop code, and
   bound it to the closure statement so replacement stops aren't marked closed.
