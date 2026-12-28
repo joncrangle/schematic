@@ -1,0 +1,140 @@
+{
+  "id": "starmetro",
+  "name": "StarMetro",
+  "shortName": "StarMetro",
+  "serviceArea": "Tallahassee, Florida",
+  "brandColor": "#005596",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 30.36,
+      "maxLat": 30.56,
+      "minLon": -84.385,
+      "maxLon": -84.19
+    }
+  ],
+  "focus": {
+    "lat": 30.4442,
+    "lon": -84.2825
+  },
+  "cityPresets": [
+    {
+      "name": "C.K. Steele Plaza",
+      "lat": 30.4442,
+      "lon": -84.2825
+    },
+    {
+      "name": "Tallahassee State College",
+      "lat": 30.4465,
+      "lon": -84.3388
+    }
+  ],
+  "popularSurfaceRoutes": ["B", "A", "L", "F", "G", "M", "E", "T"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "StarMetro (City of Tallahassee)",
+    "url": "https://www.talgov.com/starmetro/starmetroHome",
+    "license": "No data licence or reuse terms naming the feeds were found on talgov.com. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "StarMetro GTFS",
+        "url": "https://www.talgov.com/Uploads/Public/documents/starmetro/GTFS.zip",
+        "cacheFileName": "starmetro-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#005596",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "trip_updates",
+        "url": "http://167.75.254.5/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "vehicle_positions",
+        "url": "http://167.75.254.5/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://167.75.254.5/TMGTFSRealTimeWebService/Alert/Alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.talgov.com/starmetro/CurrentRouteDetours",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": ".page-content > section",
+        "sections": {
+          "heading": ".tg-no-underline"
+        }
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["A", "B", "E", "F", "G", "L", "M", "T"],
+    "routeLineMap": {
+      "SATA": "A",
+      "SATB": "B",
+      "SATE": "E",
+      "SATF": "F",
+      "SATG": "G",
+      "SATL": "L",
+      "SATM": "M",
+      "SATT": "T"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "match": {
+          "textPatterns": [
+            "\\b(detour\\w*|delay\\w*|cancell?(ed|ation)\\w*|suspend\\w*|reduced|closed|closure|no service|not (be )?serv\\w+|unable to service|will not (run|operate)|snow|weather)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day Friday, December 25, 2026: No Service",
+        "url": "https://www.talgov.com/starmetro/starmetro-sysinfo"
+      }
+    ]
+  }
+}
