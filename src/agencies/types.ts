@@ -2047,6 +2047,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     routeIds: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
     /** Past this, the timetable's times are listed: for a site whose far estimates run early. */
     liveWithinMinutes: Schema.optional(Schema.Int.check(Schema.isGreaterThan(0))),
+    /** Static routes whose timetable is out of date: their far estimates stay listed, dashed. */
+    dashedEstimateRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
     /** Where a rider route that isn't a circuit always ends, for a sign at its other stops. */
     destinations: Schema.optional(
       Schema.Record(
