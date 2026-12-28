@@ -760,6 +760,9 @@ function interpretationConfig(options: InterpretSnapshotOptions): AlertInterpret
       options.manifest?.alertInterpretation?.lineIds,
     routeNames:
       options.interpretation?.routeNames ?? options.manifest?.alertInterpretation?.routeNames,
+    openingRouteNames:
+      options.interpretation?.openingRouteNames ??
+      options.manifest?.alertInterpretation?.openingRouteNames,
     routeLineMap:
       options.routeLineMap ??
       options.interpretation?.routeLineMap ??
@@ -860,21 +863,187 @@ function namedRouteIds(
     alert.targets?.some((target) => target.routeId)
   )
     return alert.routeIds;
-  if (!config.routeNames) return alert.routeIds;
-  const tokens = (text: string) =>
-    normalizeText(text)
-      .replace(/[^\p{L}\p{N}]+/gu, " ")
-      .trim();
+  const matches = routesNamedIn(alert, config.routeNames);
+  return matches.length ? matches : alert.routeIds;
+}
+
+const nameTokens = (text: string) =>
+  normalizeText(text)
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+function routesNamedIn(
+  alert: AlertWording,
+  routeNames: AlertInterpretationConfig["routeNames"] = {},
+): string[] {
   // The day in "January 1" is not Route 1.
   const dates = new RegExp(
     String.raw` ${MONTH} \d{1,2}(?: (?:and|to|through) \d{1,2})*(?= )`,
     "gu",
   );
-  const text = ` ${tokens(`${alert.title} ${alert.description ?? ""}`)} `.replace(dates, " ");
-  const matches = Object.entries(config.routeNames)
-    .filter(([, names]) => names.some((name) => text.includes(` ${tokens(name)} `)))
+  const text = ` ${nameTokens(`${alert.title} ${alert.description ?? ""}`)} `.replace(dates, " ");
+  return Object.entries(routeNames)
+    .filter(([, names]) => names.some((name) => text.includes(` ${nameTokens(name)} `)))
     .map(([id]) => id);
-  return matches.length ? matches : alert.routeIds;
+}
+
+/** Words apart by one space, with every "and", comma or slash as "+", so a list shows as one. */
+const listTokens = (text: string) =>
+  normalizeText(text)
+    .replace(/\band\b|[&/,]/gu, " + ")
+    .replace(/[^\p{L}\p{N}+]+/gu, " ")
+    .trim();
+
+/** What may stand between two names of a list, as in "A Line and the B Line". */
+const LIST_CONTINUES = /^(?: (?:rail|lines?|branch|trains?|service))*(?: \+)+(?: the)?(?= )/u;
+
+/**
+ * Reads the routes a title opens with: one name, or each name of a list. None when another route's
+ * name follows directly, as in "Harbor Line Quay Branch", which leaves open whose notice it is.
+ */
+function openingRoutesReader(
+  routeNames: AlertInterpretationConfig["routeNames"] = {},
+): (title: string) => string[] {
+  const names = Object.entries(routeNames).flatMap(([routeId, spellings]) =>
+    spellings.map((name) => {
+      const words = listTokens(name)
+        .split(" ")
+        .filter((word) => word !== "+");
+      return { routeId, pattern: new RegExp(`^ ${words.join("(?: \\+)? ")}(?= |$)`, "u") };
+    }),
+  );
+  return (title) => {
+    const routeIds = new Set<string>();
+    let rest = ` ${listTokens(title)}`.replace(/^(?: (?:the|all|no))+ /, " ");
+    const nameAhead = () => {
+      const found = names.map(({ routeId, pattern }) => ({
+        routeId,
+        length: pattern.exec(rest)?.[0].length ?? 0,
+      }));
+      const longest = Math.max(0, ...found.map(({ length }) => length));
+      rest = rest.slice(longest);
+      return longest === 0
+        ? []
+        : found.flatMap(({ routeId, length }) => (length === longest ? [routeId] : []));
+    };
+    for (;;) {
+      const named = nameAhead();
+      if (named.length === 0) return [...routeIds];
+      for (const routeId of named) routeIds.add(routeId);
+      // Anything but a list goes on about the routes already named.
+      const next = LIST_CONTINUES.exec(rest);
+      if (next) {
+        rest = rest.slice(next[0].length);
+        continue;
+      }
+      rest = rest.replace(/^(?: (?:rail|lines?))+/u, "");
+      const follower = nameAhead();
+      const isOpen = follower.length > 0 && !follower.some((routeId) => routeIds.has(routeId));
+      return isOpen ? [] : [...routeIds];
+    }
+  };
+}
+
+/**
+ * Gives each notice that opens with a route's name that route, and one wording to copies that
+ * differ only by a plural or an added sentence, so they merge. Its words still bound it to a
+ * stretch. Stops stay when they aren't the whole route, since they then say more than its name.
+ */
+function withOpeningRoutes(
+  alerts: readonly GenericAlert[],
+  config: AlertInterpretationConfig,
+  options: InterpretSnapshotOptions,
+  stationCandidates: readonly StationTextCandidate[],
+): readonly GenericAlert[] {
+  if (!config.openingRouteNames) return alerts;
+  const openingRoutes = openingRoutesReader(config.routeNames);
+  const stations = stationResolutionOptions(options);
+  const placed = alerts.map((alert) => {
+    if (alert.tripScoped || alert.tripIds?.length || alert.agencyWide) return alert;
+    const opening = openingRoutes(alert.title);
+    // A filed route that the title names too is kept, and stands alone against another's opening.
+    const filed = routesNamedIn({ title: alert.title }, config.routeNames).filter((routeId) =>
+      alert.routeIds?.includes(routeId),
+    );
+    if (filed.length > 0 && !filed.some((routeId) => opening.includes(routeId))) return alert;
+    const routeIds = [...new Set([...opening, ...filed])];
+    // "All Harbor Line trains" are only that line's.
+    const withoutAll = (text: string) => text.replace(/^\W*all\b/iu, "");
+    const rest = {
+      ...alert,
+      title: withoutAll(alert.title),
+      description: alert.description && withoutAll(alert.description),
+    };
+    if (opening.length === 0 || statesNetworkLoss(rest)) return alert;
+    const listed = new Set(
+      spatialReferences(alert, stations).flatMap(({ stationId }) => stationId ?? []),
+    );
+    const coversRoutes = (options.stationIndex ?? []).every(
+      ({ id, schematicId, departureRouteIds = [] }) =>
+        listed.has(schematicId ?? id) ||
+        !departureRouteIds.some((route) => routeIds.includes(route)),
+    );
+    if (listed.size > 0 && !coversRoutes) return alert;
+    return {
+      ...alert,
+      lineId: undefined,
+      routeIds,
+      targets: undefined,
+      affectedStations: undefined,
+    };
+  });
+  const own = placed.filter((alert, index) => alert !== alerts[index]);
+  return placed.map((alert, index) => {
+    if (alert === alerts[index]) return alert;
+    const title = own
+      .filter((other) => isFullerCopy(other, alert, config, options, stationCandidates))
+      .reduce(
+        (fullest, { title }) => (title.length > fullest.length ? title : fullest),
+        alert.title,
+      );
+    return title === alert.title
+      ? alert
+      : { ...alert, title, ...(alert.description ? { description: title } : {}) };
+  });
+}
+
+/**
+ * Whether `other` is `alert` again, word for word but for plurals and added sentences. A publisher
+ * gives its copies windows of their own, so it is enough that both apply now. Two notices for
+ * different times or stretches, or that rate differently, are never copies.
+ */
+function isFullerCopy(
+  other: GenericAlert,
+  alert: GenericAlert,
+  config: AlertInterpretationConfig,
+  options: InterpretSnapshotOptions,
+  stationCandidates: readonly StationTextCandidate[],
+): boolean {
+  if (other === alert || other.routeIds?.join() !== alert.routeIds?.join()) return false;
+  const saysOnlyItsTitle = (notice: GenericAlert) =>
+    !notice.description || normalizedDescription(notice) === normalizedAlertText(notice.title);
+  if (!saysOnlyItsTitle(other) || !saysOnlyItsTitle(alert)) return false;
+  const now = currentTime(options);
+  const applies = (notice: GenericAlert) => lifecycleFor(notice, now) === "active";
+  const window = (notice: GenericAlert) => JSON.stringify(periodsForAlert(notice));
+  if (window(other) !== window(alert) && !(applies(other) && applies(alert))) return false;
+  const sentences = ({ title }: GenericAlert) =>
+    sentencesOf(title)
+      .map((sentence) => nameTokens(sentence).replace(/s\b/g, ""))
+      .filter(Boolean);
+  const words = sentences(other);
+  if (!sentences(alert).every((sentence, index) => sentence === words[index])) return false;
+  // An added sentence may bound the notice, and riders beyond that stretch would lose it.
+  const reading = (notice: GenericAlert) => {
+    const { kind, severity, scope, fromStation, toStation, affectedStations } = toAgencyAlert(
+      prepareAlertEvidence(notice, config, stationCandidates, options),
+      now,
+      options,
+      stationCandidates,
+    );
+    return JSON.stringify([kind, severity, scope, fromStation, toStation, affectedStations]);
+  };
+  return reading(other) === reading(alert);
 }
 
 function affectedLines(
@@ -2330,11 +2499,15 @@ function interpretReading(feed: DecodedFeed, options: InterpretSnapshotOptions):
   const outages = feed.alerts
     .filter(isListedOutage)
     .map((alert) => listedOutageAlert(alert, now, stationResolutionOptions(options)));
-  const notices = outages.length
-    ? feed.alerts.filter((alert) => !isListedOutage(alert))
-    : feed.alerts;
-  const stationCandidates = notices.length === 0 ? [] : stationTextCandidates(options.schematic);
   const config = interpretationConfig(options);
+  const stationCandidates =
+    outages.length === feed.alerts.length ? [] : stationTextCandidates(options.schematic);
+  const notices = withOpeningRoutes(
+    outages.length ? feed.alerts.filter((alert) => !isListedOutage(alert)) : feed.alerts,
+    config,
+    options,
+    stationCandidates,
+  );
   const datedAlerts = notices.flatMap((alert) =>
     config.datedSentencesTimezone
       ? datedNotices(alert, config.datedSentencesTimezone, options.manifest, now)
