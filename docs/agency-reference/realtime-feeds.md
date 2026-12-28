@@ -1157,6 +1157,9 @@ stop prediction.
 When the publisher has no static stop or shape feed for these services, declare
 them in `staticTopology.vehicleOnlyRoutes`. The seed and weekly refresh retain
 their catalog entries alongside GTFS routes without inventing geometry or stops.
+A service whose predictions do arrive, at stops the GTFS already lists, names them
+in `stopIds` so those stops keep its departures. The seed fails if a listed stop
+is missing.
 The route view frames the declared service area so moving vehicles stay in view,
 and explicitly states that stop predictions are unavailable. Failed reads show
 unavailable status, or last-known positions marked stale after a previous success. Services with real stop predictions should use

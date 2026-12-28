@@ -587,6 +587,9 @@ export async function projectGtfsTopology(
       },
     );
   }
+  for (const route of config.vehicleOnlyRoutes ?? [])
+    for (const stopId of route.stopIds ?? [])
+      membership.set(stopId, (membership.get(stopId) ?? new Set<string>()).add(route.id));
   // Terminality belongs to a trip, including short turns and branches that
   // share a shape. Group identical terminal facts so D1 never writes one row
   // per trip. Keys and sorted chunks stay stable across unchanged reseeds.
@@ -764,6 +767,11 @@ export async function projectGtfsTopology(
     );
   }
   if (!stops.size) throw new GtfsArchiveError({ reason: "GTFS has no active stops" });
+  // A listed stop the archive dropped would silently take its departures with it.
+  for (const route of config.vehicleOnlyRoutes ?? [])
+    for (const stopId of route.stopIds ?? [])
+      if (!stops.has(stopId))
+        throw new GtfsArchiveError({ reason: `Missing stop ${stopId} of service ${route.id}` });
   const shapes = new Map<string, GtfsRow>();
   for (const shape of canonical) {
     const raw = points.get(shape.shapeKey);
