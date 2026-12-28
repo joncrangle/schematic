@@ -1,0 +1,91 @@
+{
+  "id": "gunnison-valley-rta",
+  "name": "Gunnison Valley RTA",
+  "shortName": "RTA",
+  "serviceArea": "Gunnison and Crested Butte, Colorado",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "co"
+  },
+  "bounds": [
+    {
+      "minLat": 38.52,
+      "maxLat": 38.92,
+      "minLon": -107.01,
+      "maxLon": -106.82
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Gunnison Rec Center",
+      "lat": 38.5554,
+      "lon": -106.9246
+    },
+    {
+      "name": "Crested Butte 4-Way Stop",
+      "lat": 38.8692,
+      "lon": -106.9813
+    },
+    {
+      "name": "Mt. Crested Butte Transit Center",
+      "lat": 38.9007,
+      "lon": -106.9668
+    }
+  ],
+  "popularSurfaceRoutes": ["1"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "routeShortNames": {
+    "1": "RTA"
+  },
+  "attribution": {
+    "name": "Gunnison Valley Rural Transportation Authority; schedules by Transnnovation; live data via Swiftly",
+    "url": "https://www.gunnisonvalleyrta.com/",
+    "license": "No explicit licence or reuse terms were found for the authority's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Gunnison Valley RTA GTFS",
+        "url": "https://mjcaction.com/MJC_GTFS_Public/gunnisonrta_google_transit.zip",
+        "cacheFileName": "gunnison-valley-rta-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/gunnison",
+        "format": "json",
+        "untrackedTrips": "timetable",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "rss",
+      "url": "https://www.gunnisonvalleyrta.com/feed/rss2",
+      "maxAgeMinutes": 43200,
+      "coverage": "partial",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1"]
+  }
+}
