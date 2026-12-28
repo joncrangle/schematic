@@ -1165,6 +1165,8 @@ import chemungCountyCtranManifestRaw from "./us/ny/chemung-county-ctran/manifest
 import chemungCountyCtranSchematicRaw from "./us/ny/chemung-county-ctran/schematic.json";
 import gunnisonValleyRtaManifestRaw from "./us/co/gunnison-valley-rta/manifest.json";
 import gunnisonValleyRtaSchematicRaw from "./us/co/gunnison-valley-rta/schematic.json";
+import mooverManifestRaw from "./us/vt/moover/manifest.json";
+import mooverSchematicRaw from "./us/vt/moover/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1781,4 +1783,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(mtaMarylandCommuterBusManifestRaw, mtaMarylandCommuterBusSchematicRaw),
   lazyDefinition(capitalTransitJuneauManifestRaw, capitalTransitJuneauSchematicRaw),
   lazyDefinition(gunnisonValleyRtaManifestRaw, gunnisonValleyRtaSchematicRaw),
+  lazyDefinition(mooverManifestRaw, mooverSchematicRaw),
 ];
