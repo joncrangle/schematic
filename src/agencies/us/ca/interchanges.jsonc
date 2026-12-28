@@ -3115,6 +3115,55 @@
     }
   },
   {
+    "id": "caltrain-mvgo-santa-clara-vta-mountainview",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Mountain View",
+        "stationId": "mountain-view"
+      },
+      {
+        "agencyId": "mvgo",
+        "stationName": "Mountain View Transit Center",
+        "stationId": "transit-center"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Mountain View",
+        "stationId": "mountain-view",
+        "feedStopIds": [
+          "1426",
+          "1427",
+          "1522",
+          "1532",
+          "2035",
+          "2037",
+          "2107",
+          "2137",
+          "4786",
+          "4821",
+          "4877",
+          "4884",
+          "5912"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "caltrain": {
+        "dx": 78.32,
+        "dy": 0
+      },
+      "mvgo": {
+        "dx": 97.02,
+        "dy": -28
+      },
+      "santa-clara-vta": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "caltrain-samtrans-belmont",
     "endpoints": [
       {
@@ -3599,45 +3648,6 @@
       "santa-clara-vta": {
         "dx": -68.9,
         "dy": 0
-      }
-    }
-  },
-  {
-    "id": "caltrain-santa-clara-vta-mountainview",
-    "endpoints": [
-      {
-        "agencyId": "caltrain",
-        "stationName": "Mountain View",
-        "stationId": "mountain-view"
-      },
-      {
-        "agencyId": "santa-clara-vta",
-        "stationName": "Mountain View",
-        "stationId": "mountain-view",
-        "feedStopIds": [
-          "1426",
-          "1427",
-          "1522",
-          "1532",
-          "2035",
-          "2037",
-          "2107",
-          "2137",
-          "4786",
-          "4821",
-          "4877",
-          "4884"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "caltrain": {
-        "dx": 40.65,
-        "dy": 0
-      },
-      "santa-clara-vta": {
-        "dx": 0,
-        "dy": 28
       }
     }
   },
@@ -11783,6 +11793,264 @@
     }
   },
   {
+    "id": "mvgo-santa-clara-vta-charlestonatgoogle",
+    "endpoints": [
+      {
+        "agencyId": "mvgo",
+        "stationName": "Charleston at Google",
+        "stationId": "google",
+        "feedStopIds": [
+          "66036",
+          "862010"
+        ]
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Charleston & Huff",
+        "feedStopIds": [
+          "2010",
+          "6036"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mvgo-santa-clara-vta-clydeave",
+    "endpoints": [
+      {
+        "agencyId": "mvgo",
+        "stationName": "Clyde Ave",
+        "stationId": "clyde"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Bayshore NASA",
+        "stationId": "bayshore-nasa"
+      }
+    ],
+    "badgeOffsets": {
+      "mvgo": {
+        "dx": 38.65,
+        "dy": 0
+      },
+      "santa-clara-vta": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "mvgo-santa-clara-vta-elcaminoatdistel-31af7e19347a",
+    "endpoints": [
+      {
+        "agencyId": "mvgo",
+        "stationName": "El Camino at Distel",
+        "stationId": "el-camino"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "El Camino & Rengstorff",
+        "feedStopIds": [
+          "350",
+          "498"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mvgo-santa-clara-vta-elcaminoatdistel-c0ff75f4e245",
+    "endpoints": [
+      {
+        "agencyId": "mvgo",
+        "stationName": "El Camino at Distel",
+        "stationId": "el-camino"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "El Camino & Ortega",
+        "feedStopIds": [
+          "348",
+          "499"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mvgo-santa-clara-vta-garciaatsalado",
+    "endpoints": [
+      {
+        "agencyId": "mvgo",
+        "stationName": "Garcia at Salado",
+        "stationId": "garcia",
+        "feedStopIds": [
+          "62013",
+          "62026"
+        ]
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Garcia at Salado",
+        "feedStopIds": [
+          "2012",
+          "2013",
+          "2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mvgo-santa-clara-vta-marineandcasey",
+    "endpoints": [
+      {
+        "agencyId": "mvgo",
+        "stationName": "Marine and Casey",
+        "stationId": "marine"
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Marine & Casey",
+        "feedStopIds": [
+          "2015",
+          "2016",
+          "2023",
+          "2024"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mvgo-santa-clara-vta-middlefield",
+    "endpoints": [
+      {
+        "agencyId": "mvgo",
+        "stationName": "Middlefield & Ellis",
+        "feedStopIds": [
+          "61281"
+        ]
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Middlefield",
+        "stationId": "middlefield"
+      }
+    ]
+  },
+  {
+    "id": "mvgo-santa-clara-vta-middlefieldatwhisman",
+    "endpoints": [
+      {
+        "agencyId": "mvgo",
+        "stationName": "Middlefield at Whisman",
+        "stationId": "middlefield",
+        "feedStopIds": [
+          "61280",
+          "866027"
+        ]
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Middlefield at Whisman",
+        "feedStopIds": [
+          "1280",
+          "1354"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mvgo-santa-clara-vta-shorelineatcharleston",
+    "endpoints": [
+      {
+        "agencyId": "mvgo",
+        "stationName": "Shoreline at Charleston",
+        "stationId": "shoreline-charleston",
+        "feedStopIds": [
+          "62030",
+          "866015"
+        ]
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Shoreline at Charleston",
+        "feedStopIds": [
+          "2030"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mvgo-santa-clara-vta-shorelineatpear",
+    "endpoints": [
+      {
+        "agencyId": "mvgo",
+        "stationName": "Shoreline at Pear",
+        "stationId": "pear",
+        "feedStopIds": [
+          "62006",
+          "62032",
+          "866011"
+        ]
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Shoreline at Pear",
+        "feedStopIds": [
+          "2006",
+          "2007",
+          "2031",
+          "2032"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mvgo-santa-clara-vta-shorelineatstierlin",
+    "endpoints": [
+      {
+        "agencyId": "mvgo",
+        "stationName": "Shoreline at Stierlin",
+        "stationId": "stierlin",
+        "feedStopIds": [
+          "62002",
+          "65913"
+        ]
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Shoreline at Stierlin",
+        "feedStopIds": [
+          "1417",
+          "2002",
+          "2034",
+          "5913"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mvgo-santa-clara-vta-shorelineatterrabella",
+    "endpoints": [
+      {
+        "agencyId": "mvgo",
+        "stationName": "Shoreline at Terra Bella",
+        "stationId": "terra-bella",
+        "feedStopIds": [
+          "62004",
+          "62033"
+        ]
+      },
+      {
+        "agencyId": "santa-clara-vta",
+        "stationName": "Shoreline at Terra Bella",
+        "feedStopIds": [
+          "2003",
+          "2004",
+          "2033"
+        ]
+      }
+    ]
+  },
+  {
     "id": "norwalk-transit-system-ca-octa-beachimperial",
     "endpoints": [
       {
@@ -12995,7 +13263,6 @@
         "stationId": "showers",
         "feedStopIds": [
           "347",
-          "348",
           "4957",
           "500",
           "524",
