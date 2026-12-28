@@ -607,6 +607,9 @@ export const en = {
   "Past its time, no live word on this sailing": "Past its time, no live word on this sailing",
   Cancelled: "Cancelled",
   "(due out {{time}})": "(due out {{time}})",
+  "Past its scheduled time": "Past its scheduled time",
+  "One shown as a clock time has passed: it may be late or already gone.":
+    "One shown as a clock time has passed: it may be late or already gone.",
   "Dashed times are scheduled, not tracked.": "Dashed times are scheduled, not tracked.",
   Delayed: "Delayed",
   Scheduled: "Scheduled",

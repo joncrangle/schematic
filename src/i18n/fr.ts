@@ -620,6 +620,9 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
     "Heure passée, aucune nouvelle en direct de cette traversée",
   Cancelled: "Annulé",
   "(due out {{time}})": "(départ prévu à {{time}})",
+  "Past its scheduled time": "Heure prévue dépassée",
+  "One shown as a clock time has passed: it may be late or already gone.":
+    "Si l’heure est affichée, elle est passée : le départ peut être en retard ou déjà parti.",
   "Dashed times are scheduled, not tracked.":
     "Les heures en pointillé sont prévues à l’horaire, sans suivi en direct.",
   Delayed: "Retardé",
