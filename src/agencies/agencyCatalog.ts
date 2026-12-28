@@ -1161,6 +1161,8 @@ import ridesMtdManifestRaw from "./us/il/rides-mtd/manifest.json";
 import ridesMtdSchematicRaw from "./us/il/rides-mtd/schematic.json";
 import galesburgTransitManifestRaw from "./us/il/galesburg-transit/manifest.json";
 import galesburgTransitSchematicRaw from "./us/il/galesburg-transit/schematic.json";
+import calvertCountyTransitManifestRaw from "./us/md/calvert-county-transit/manifest.json";
+import calvertCountyTransitSchematicRaw from "./us/md/calvert-county-transit/schematic.json";
 import longBeachTransitManifestRaw from "./us/ca/long-beach-transit/manifest.json";
 import longBeachTransitSchematicRaw from "./us/ca/long-beach-transit/schematic.json";
 import suntranTucsonManifestRaw from "./us/az/suntran-tucson/manifest.json";
@@ -1798,6 +1800,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(brocktonBatManifestRaw, brocktonBatSchematicRaw),
   lazyDefinition(ridesMtdManifestRaw, ridesMtdSchematicRaw),
   lazyDefinition(galesburgTransitManifestRaw, galesburgTransitSchematicRaw),
+  lazyDefinition(calvertCountyTransitManifestRaw, calvertCountyTransitSchematicRaw),
   lazyDefinition(longBeachTransitManifestRaw, longBeachTransitSchematicRaw),
   lazyDefinition(suntranTucsonManifestRaw, suntranTucsonSchematicRaw),
   lazyDefinition(youngstownWrtaManifestRaw, youngstownWrtaSchematicRaw),

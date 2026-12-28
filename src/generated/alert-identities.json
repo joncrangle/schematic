@@ -750,6 +750,17 @@
       },
       "tripBuckets": 1
     },
+    "calvert-county-transit": {
+      "sourceHash": "2d2cd35b0b5db5d109961c5e37ea8d19051a058de661e093bbd417a6f155b5f3",
+      "generation": "1ae56b0bca9fba59a83d1b45cf515b5012a22cdd63a7c41490a298d9f7bb0f64",
+      "trips": {
+        "0": {
+          "hash": "f5cda6227e99d6c64cee10e423323581870120cff31a3ae1de54b85f728a960c",
+          "bytes": 1238
+        }
+      },
+      "tripBuckets": 1
+    },
     "cambus": {
       "sourceHash": "1daa77e5d1ab7e3e5f867af0ef2a4df0779f49127c30d6fe60a1e61e71b41d86",
       "generation": "ecc9537d9b09efe80f8a3372d5d74de779fb6bfc7b9707c7ddcc6e6d419189d4",
