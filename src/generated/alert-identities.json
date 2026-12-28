@@ -2279,6 +2279,17 @@
       },
       "tripBuckets": 1
     },
+    "frta": {
+      "sourceHash": "cae8e0891365bf27eda714ea31913a9843b3d366379758d57d69046acaa4a18b",
+      "generation": "189ec14cf3c2dfba966a95bab88a941332d399d5751b716cf1771b4acae981f8",
+      "trips": {
+        "0": {
+          "hash": "251033688324a41b7fd22ad5ba78163201ab606456f95e5883d731159637af73",
+          "bytes": 1714
+        }
+      },
+      "tripBuckets": 1
+    },
     "gatlinburg-trolley": {
       "sourceHash": "7b42a930bcf6afd53e5e8acf4029fb1226844acbca973dc37445eb751779d240",
       "generation": "e81e5007a72ea6c39460b330b770593c66d6387b8a664655ca5c6a31b504fa43",
