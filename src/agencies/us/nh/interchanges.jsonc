@@ -2,4 +2,22 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-[]
+[
+  {
+    "id": "coast-flixbus-us-hanover",
+    "endpoints": [
+      {
+        "agencyId": "coast",
+        "stationName": "Hanover Station",
+        "stationId": "hanover"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Portsmouth Bus Stop",
+        "feedStopIds": [
+          "cab85ed2-e2f5-4d50-b779-65f4a7c0eae3"
+        ]
+      }
+    ]
+  }
+]
