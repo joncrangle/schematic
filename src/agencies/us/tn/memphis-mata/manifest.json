@@ -125,7 +125,7 @@
             "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
             "\\bno (bus )?service\\b",
             "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
-            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?! (via|on) )"
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?! (via|on) )(?![\\s\\S]*\\bnext bus is expected\\b)"
           ]
         },
         "result": {

@@ -351,6 +351,20 @@
     }
   ],
   "alertInterpretation": {
-    "datedSentencesTimezone": "America/New_York"
+    "datedSentencesTimezone": "America/New_York",
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "textPatterns": [
+            "^commuter bus\\b(?![\\s\\S]*\\b(light ?rail|local bus|metro subway|all (mta|transit|modes))\\b)"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
   }
 }
