@@ -66,8 +66,7 @@
         "kind": "vehicle_positions",
         "url": "https://sts.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
         "format": "protobuf",
-        "pollIntervalSeconds": 30,
-        "stripTripIdSuffixPattern": "-v\\d+$"
+        "pollIntervalSeconds": 30
       },
       {
         "kind": "trip_updates",
