@@ -5583,6 +5583,17 @@
       },
       "tripBuckets": 1
     },
+    "rides-mtd": {
+      "sourceHash": "c7c43d86ca10bda2b0be69e0e944a4e00d2996238a5c1a46704dce7e28504395",
+      "generation": "ba5fabc6e0fec2555e12a4d97f6b7342d177358408c97b81f8177fe91618b283",
+      "trips": {
+        "0": {
+          "hash": "d38d9fe3b99aa7738b46399aecf99df56b446d5acab2ef38676daec5e433dc7c",
+          "bytes": 705
+        }
+      },
+      "tripBuckets": 1
+    },
     "ripta": {
       "sourceHash": "b1d9488d1aba3670522a075f36b920ee873296dbb90472349173c22ad9a831d7",
       "generation": "0113821dcafe3dc58943b2fcde7d50c96e8fa8d0d41c357fa67f595966c8e109",

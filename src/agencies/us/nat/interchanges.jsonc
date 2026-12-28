@@ -1891,23 +1891,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-carbondale",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Carbondale",
-        "stationId": "carbondale"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Carbondale Intermodal Station",
-        "feedStopIds": [
-          "f64480af-97fa-4270-a02b-bfd25f1a6b8c"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-carpinteriaamtrak",
     "endpoints": [
       {
@@ -3879,6 +3862,38 @@
         "stationId": "dpt"
       }
     ]
+  },
+  {
+    "id": "amtrak-flixbus-us-rides-mtd-carbondale",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Carbondale",
+        "stationId": "carbondale"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Carbondale Intermodal Station",
+        "feedStopIds": [
+          "f64480af-97fa-4270-a02b-bfd25f1a6b8c"
+        ]
+      },
+      {
+        "agencyId": "rides-mtd",
+        "stationName": "Carbondale Amtrak",
+        "stationId": "carbondale"
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": -72.75,
+        "dy": 0
+      },
+      "rides-mtd": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-rockymount",
