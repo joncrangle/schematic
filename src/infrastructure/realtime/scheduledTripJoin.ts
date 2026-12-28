@@ -268,11 +268,26 @@ export function resolveFeedTrips(
     return Effect.try(() => {
       const withoutSuffix = idSuffixStripper(stripTripIdSuffixPattern);
       return {
+        withoutSuffix,
         staticTripIds: new Map(
           feedTripIds(bytes, feed.idNamespace).map((id) => [id, withoutSuffix(id)] as const),
         ),
       };
-    });
+    }).pipe(
+      Effect.flatMap(({ withoutSuffix, staticTripIds }) =>
+        // Vehicles need the direction too: the index files trips without the suffix.
+        takesTimetableDirections(feed) && context.getRoutesForTrips
+          ? resolveTripRoutes(
+              bytes,
+              lookupByStaticId(context.getRoutesForTrips, withoutSuffix),
+              undefined,
+              feed.idNamespace,
+              undefined,
+              context,
+            ).pipe(Effect.map((tripRoutes) => ({ staticTripIds, tripRoutes })))
+          : Effect.succeed({ staticTripIds }),
+      ),
+    );
   if (!feed.tripJoin) {
     const staticId = duplicateTripIdSuffixPattern
       ? idSuffixStripper(duplicateTripIdSuffixPattern)
