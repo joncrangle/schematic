@@ -43,7 +43,27 @@
     "licenseIsStatement": true
   },
   "staticTopology": {
-    "vehicleOnlyRoutes": [{ "id": "903", "shortName": "903", "longName": "Link413" }],
+    "vehicleOnlyRoutes": [
+      {
+        "id": "903",
+        "shortName": "903",
+        "longName": "Link413",
+        "stopIds": [
+          "105314",
+          "105383",
+          "218078",
+          "218084",
+          "218093",
+          "218092",
+          "222845",
+          "218086",
+          "218099",
+          "218085",
+          "218080",
+          "218094"
+        ]
+      }
+    ],
     "source": "seed",
     "feeds": [
       {
