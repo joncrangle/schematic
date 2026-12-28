@@ -1111,7 +1111,7 @@
     ]
   },
   {
-    "id": "amtrak-cta-flixbus-us-chicago",
+    "id": "amtrak-cta-flixbus-us-metra-chicago",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -1142,8 +1142,23 @@
         "feedStopIds": [
           "35b86845-c364-4f30-8bcb-45fe201e4c3d"
         ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Chicago Union Station",
+        "stationId": "union-station"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": -63.35,
+        "dy": -28
+      },
+      "metra": {
+        "dx": -67.2,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-cttransit-berlinamtrak",
@@ -6635,6 +6650,108 @@
     }
   },
   {
+    "id": "amtrak-metra-glenviewamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Glenview Amtrak Station",
+        "feedStopIds": [
+          "GLN"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Glenview",
+        "stationId": "glenview"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-metra-homewood",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Homewood",
+        "feedStopIds": [
+          "HMW"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Homewood",
+        "stationId": "homewood"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-metra-jolietgatewaycenter",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Joliet Gateway Center",
+        "feedStopIds": [
+          "JOL"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Joliet",
+        "stationId": "joliet"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-metra-lagrangeamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "La Grange Amtrak",
+        "feedStopIds": [
+          "LAG"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "LaGrange Road",
+        "stationId": "lagrange-road"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-metra-napervilleamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Naperville Amtrak Station",
+        "feedStopIds": [
+          "NPV"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Naperville",
+        "stationId": "naperville"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-metra-summitamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Summit Amtrak",
+        "feedStopIds": [
+          "SMT"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Summit",
+        "stationId": "summit"
+      }
+    ]
+  },
+  {
     "id": "amtrak-metro-north-newhavenunion",
     "endpoints": [
       {
@@ -10623,6 +10740,23 @@
         "dy": 28
       }
     }
+  },
+  {
+    "id": "flixbus-us-metra-route59",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Naperville (Route 59 Metra Station)",
+        "feedStopIds": [
+          "4987e5cd-2628-45f1-b7d1-86c38c65e6a9"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Route 59",
+        "stationId": "route-59"
+      }
+    ]
   },
   {
     "id": "flixbus-us-metro-stl-lambertairport1",
