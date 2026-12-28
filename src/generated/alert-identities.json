@@ -376,11 +376,11 @@
       "tripBuckets": 16
     },
     "brandon": {
-      "sourceHash": "8b905b62628fcb1018c5d981c90b1bcbf0ee88aa4544adfb2b444afeb2b65633",
-      "generation": "d5448ee5f4867be686b78b0bbe19df81d08ab2d9196f55aa952b4457c6a38628",
+      "sourceHash": "684b870ef12cd7f3bc63d6c4aede67d8813d6b7b00649dc04230f8d68ada9c3c",
+      "generation": "aab8177ec97487fdfae6288b0910d9bf16d4147f7e8dc0b6e22f2e3250defc04",
       "scope": {
-        "hash": "468092d620eaf3af3a664a22e38775d738789061042798f0be0cccb4d1e3b123",
-        "bytes": 4392
+        "hash": "3cbda14a4f504edcab20e16458e4fdeafa6223c9a346152030e82d8188035f58",
+        "bytes": 4424
       }
     },
     "breck-free-ride": {
@@ -2552,16 +2552,16 @@
       "tripBuckets": 1
     },
     "maple-grove-transit": {
-      "sourceHash": "fef1826752360af2db2b7e6249028770d643d90480e298b2a55f06bd99c9a361",
-      "generation": "53e6078fefb663095f2986e2755d88edd69105581777108df7095d17664f7a63",
+      "sourceHash": "90d0d1e1cf6f3c6efa62173bdbfd298a28652de2fe9ba5a35f0c5acafcdde499",
+      "generation": "15d16e83e6a51c7506223b0d03a50b9b90067327da8bb4d515b64e1738192d9b",
       "scope": {
         "hash": "92d37a67413e245eb9e7a3f5a1e32b6f63c70493d4cb35daf9811e5541ef26fb",
         "bytes": 806
       },
       "trips": {
         "0": {
-          "hash": "57d96f93e3e0a46e11b08b7cc04c132125c2bcbfdead879b8ba02dbdbe64e2aa",
-          "bytes": 921
+          "hash": "924259891359bb6c61d3b955fbf58d1354f4bc359e71f948056c7eb635abf352",
+          "bytes": 795
         }
       },
       "tripBuckets": 1
@@ -3174,16 +3174,16 @@
       }
     },
     "ny-waterway": {
-      "sourceHash": "751c975720f3e1482cefcbd731d97c4d38ac635bff809c5c1c39d3a7d6c97ff2",
-      "generation": "26fbf6dacbce9581a1dd61761a4034f6513394ca21f0111dbb004ceac7d1e700",
+      "sourceHash": "18891f33591a13913fcf6c11d9c070942766595b6913dd0497ce622137ce2d4e",
+      "generation": "c9b1309a38fcb0f50f87c3a5503cfa63238647c324804cee10eb3a78eed9f61f",
       "scope": {
         "hash": "db4f7f98ef93663e48a8368f82d3f07212e8c05edc7af36739162bd812b319b4",
         "bytes": 493
       },
       "trips": {
         "0": {
-          "hash": "a13cd1813d5177afeea0bd5fb4b23be4f0cf568736a6ffb1b9ce3de7af9bdea9",
-          "bytes": 20799
+          "hash": "75c9dc0fe00520fb4b1b065af353482e534f14d5a751e2350460d3e90dee8da5",
+          "bytes": 19161
         }
       },
       "tripBuckets": 1
@@ -3458,16 +3458,16 @@
       "tripBuckets": 1
     },
     "plymouth-metrolink": {
-      "sourceHash": "aa5f4284620c3eb30c906c6f36f6ffb1f8daff41ab8abec8d8c77dd31c948ef7",
-      "generation": "62f20f1d7873ba0d5e8752482b831472e75bf05855140a0fb7f1b97aef4fba2b",
+      "sourceHash": "b8bb997ba83375888cb22231585948cd8f8b8c2b577200f89357ee4570850839",
+      "generation": "1865f503f2cdd2192034c7f5d83862ce20d29cc1f8b58eeab6cab4e146c4a476",
       "scope": {
         "hash": "687e96cb9606d5ff56c5d2e5d6dec1cc179e3fc6aa00c3d13652be18af6ceabd",
         "bytes": 7403
       },
       "trips": {
         "0": {
-          "hash": "90d518bb8a5f9f42f9aef4968db849ecc73bafff40d2c2ce9c41df563a63eee4",
-          "bytes": 1082
+          "hash": "9c091159204bd0d228f24f4c8d64d6fd45c9e77f5b5dfb8a469a406da120bdbb",
+          "bytes": 839
         }
       },
       "tripBuckets": 1

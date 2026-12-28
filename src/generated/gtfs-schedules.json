@@ -3670,15 +3670,15 @@
       }
     },
     "ny-waterway": {
-      "sourceHash": "751c975720f3e1482cefcbd731d97c4d38ac635bff809c5c1c39d3a7d6c97ff2",
+      "sourceHash": "18891f33591a13913fcf6c11d9c070942766595b6913dd0497ce622137ce2d4e",
       "serviceDates": {
         "from": "20261226",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "5a910bf228f3b458572a29eb7babac6207c50071b7868600f1bcae5a207e11fe",
-          "bytes": 73890
+          "hash": "3347e52004fe5ebb895a56aabaaaae8ee12fc13068ceab8e7a41a08b131a7af7",
+          "bytes": 67854
         }
       ],
       "routes": {

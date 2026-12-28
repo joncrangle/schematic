@@ -152,11 +152,8 @@
       "lastServiceDate": "20270228"
     },
     "brandon": {
-      "pending": {
-        "feedHash": "684b870ef12cd7f3bc63d6c4aede67d8813d6b7b00649dc04230f8d68ada9c3c",
-        "effective": "20261228",
-        "estimatedWrites": 83
-      }
+      "feedHash": "684b870ef12cd7f3bc63d6c4aede67d8813d6b7b00649dc04230f8d68ada9c3c",
+      "lastServiceDate": "20270502"
     },
     "brantford": {
       "feedHash": "11d15f47040a71f38386e7ccc8aeb9df8bfa70fba88f80f3606746fea923fc6f",
@@ -476,13 +473,8 @@
       "lastServiceDate": "20271231"
     },
     "eau-claire-transit": {
-      "feedHash": "4f7e96da38eebd51ede29f07f27e463a760b70e66c1cc5f98c795ab0fbe40e67",
-      "lastServiceDate": "20261231",
-      "pending": {
-        "feedHash": "c7303c7c66380e078fd5ed7ff1cf559a5fed6658559f4e5c89c49060f939545e",
-        "effective": "20261228",
-        "estimatedWrites": 63
-      }
+      "feedHash": "468dc62bc825c9ffab99439685da75bb01ead5f481df8c07f711d83ca0a87de2",
+      "lastServiceDate": "20261231"
     },
     "emta": {
       "feedHash": "c0727528aaa652b5324e7810c501f250fa5d42b245bb42f9c2ba55d5338630ea",
@@ -891,11 +883,8 @@
       "lastServiceDate": "20271231"
     },
     "maple-grove-transit": {
-      "pending": {
-        "feedHash": "90d0d1e1cf6f3c6efa62173bdbfd298a28652de2fe9ba5a35f0c5acafcdde499",
-        "effective": "20261228",
-        "estimatedWrites": 25
-      }
+      "feedHash": "90d0d1e1cf6f3c6efa62173bdbfd298a28652de2fe9ba5a35f0c5acafcdde499",
+      "lastServiceDate": "20270212"
     },
     "marc": {
       "feedHash": "319b25bb50862433118bbc9c1d2fa113e5e5e6d4b3d6a1f0f8d2f14075968fc6",
@@ -1086,7 +1075,7 @@
       }
     },
     "ny-waterway": {
-      "feedHash": "751c975720f3e1482cefcbd731d97c4d38ac635bff809c5c1c39d3a7d6c97ff2",
+      "feedHash": "18891f33591a13913fcf6c11d9c070942766595b6913dd0497ce622137ce2d4e",
       "lastServiceDate": "20271231"
     },
     "nyc-ferry": {
@@ -1190,11 +1179,8 @@
       "lastServiceDate": "20271231"
     },
     "plymouth-metrolink": {
-      "pending": {
-        "feedHash": "b8bb997ba83375888cb22231585948cd8f8b8c2b577200f89357ee4570850839",
-        "effective": "20261228",
-        "estimatedWrites": 59
-      }
+      "feedHash": "b8bb997ba83375888cb22231585948cd8f8b8c2b577200f89357ee4570850839",
+      "lastServiceDate": "20270212"
     },
     "pocono-pony": {
       "feedHash": "d11f62e1274c3912a1e24177c650c2b29cd34422bc3c343fe3cb2ff1f5cc464e",
