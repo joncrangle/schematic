@@ -1167,6 +1167,8 @@ import gunnisonValleyRtaManifestRaw from "./us/co/gunnison-valley-rta/manifest.j
 import gunnisonValleyRtaSchematicRaw from "./us/co/gunnison-valley-rta/schematic.json";
 import mooverManifestRaw from "./us/vt/moover/manifest.json";
 import mooverSchematicRaw from "./us/vt/moover/schematic.json";
+import ruralCommunityTransportationManifestRaw from "./us/vt/rural-community-transportation/manifest.json";
+import ruralCommunityTransportationSchematicRaw from "./us/vt/rural-community-transportation/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1784,4 +1786,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(capitalTransitJuneauManifestRaw, capitalTransitJuneauSchematicRaw),
   lazyDefinition(gunnisonValleyRtaManifestRaw, gunnisonValleyRtaSchematicRaw),
   lazyDefinition(mooverManifestRaw, mooverSchematicRaw),
+  lazyDefinition(ruralCommunityTransportationManifestRaw, ruralCommunityTransportationSchematicRaw),
 ];
