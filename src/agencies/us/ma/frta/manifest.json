@@ -43,6 +43,7 @@
     "licenseIsStatement": true
   },
   "staticTopology": {
+    "vehicleOnlyRoutes": [{ "id": "903", "shortName": "903", "longName": "Link413" }],
     "source": "seed",
     "feeds": [
       {
@@ -97,7 +98,7 @@
     }
   ],
   "alertInterpretation": {
-    "lineIds": ["20", "21", "23", "24", "31", "32", "41"],
+    "lineIds": ["20", "21", "23", "24", "31", "32", "41", "903"],
     "routeLineMap": {
       "3672": "20",
       "3673": "21",
@@ -105,7 +106,12 @@
       "3675": "24",
       "3676": "31",
       "3677": "32",
-      "3678": "41"
+      "3678": "41",
+      "51119": "24",
+      "63444": "24",
+      "63448": "24",
+      "71367": "903",
+      "71368": "903"
     },
     "datedSentencesTimezone": "America/New_York",
     "statedClosures": [
