@@ -1,0 +1,1298 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1900,
+  "lines": [
+    {
+      "id": "6",
+      "name": "Farmington / Rochester",
+      "color": "#622060",
+      "points": [
+        {
+          "x": 180,
+          "y": 100
+        },
+        {
+          "x": 480,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Rochester / Somersworth / Dover",
+      "color": "#144069",
+      "points": [
+        {
+          "x": 480,
+          "y": 290
+        },
+        {
+          "x": 480,
+          "y": 400
+        },
+        {
+          "x": 700,
+          "y": 620
+        },
+        {
+          "x": 700,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Dover / Somersworth / Berwick",
+      "color": "#EAD632",
+      "points": [
+        {
+          "x": 980,
+          "y": 440
+        },
+        {
+          "x": 980,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 900,
+          "y": 740
+        },
+        {
+          "x": 860,
+          "y": 780
+        },
+        {
+          "x": 620,
+          "y": 780
+        },
+        {
+          "x": 560,
+          "y": 840
+        },
+        {
+          "x": 560,
+          "y": 860
+        },
+        {
+          "x": 620,
+          "y": 920
+        },
+        {
+          "x": 700,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Dover / Portsmouth",
+      "color": "#24ABE2",
+      "points": [
+        {
+          "x": 700,
+          "y": 920
+        },
+        {
+          "x": 700,
+          "y": 1020
+        },
+        {
+          "x": 800,
+          "y": 1120
+        },
+        {
+          "x": 800,
+          "y": 1180
+        },
+        {
+          "x": 860,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "Islington / Borthwick Trolley",
+      "color": "#0C6B6D",
+      "points": [
+        {
+          "x": 920,
+          "y": 1300
+        },
+        {
+          "x": 860,
+          "y": 1240
+        },
+        {
+          "x": 720,
+          "y": 1380
+        },
+        {
+          "x": 480,
+          "y": 1380
+        },
+        {
+          "x": 400,
+          "y": 1300
+        },
+        {
+          "x": 400,
+          "y": 1240
+        },
+        {
+          "x": 340,
+          "y": 1180
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "name": "Lafayette Trolley",
+      "color": "#DA226E",
+      "points": [
+        {
+          "x": 860,
+          "y": 1240
+        },
+        {
+          "x": 920,
+          "y": 1300
+        },
+        {
+          "x": 920,
+          "y": 1420
+        },
+        {
+          "x": 620,
+          "y": 1720
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "name": "Portsmouth / Newington",
+      "color": "#8781BD",
+      "points": [
+        {
+          "x": 860,
+          "y": 1240
+        },
+        {
+          "x": 700,
+          "y": 1240
+        },
+        {
+          "x": 640,
+          "y": 1180
+        },
+        {
+          "x": 560,
+          "y": 1180
+        },
+        {
+          "x": 500,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "name": "Portsmouth / Kittery",
+      "color": "#F15A22",
+      "points": [
+        {
+          "x": 860,
+          "y": 1240
+        },
+        {
+          "x": 920,
+          "y": 1300
+        },
+        {
+          "x": 1000,
+          "y": 1300
+        },
+        {
+          "x": 1000,
+          "y": 1390
+        },
+        {
+          "x": 1000,
+          "y": 1300
+        },
+        {
+          "x": 1120,
+          "y": 1180
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "farmington",
+      "name": "Farmington",
+      "x": 180,
+      "y": 100,
+      "lines": ["6"],
+      "terminal": true,
+      "label": {
+        "x": 208,
+        "y": 96,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nh-11",
+      "name": "NH 11 & Main",
+      "x": 260,
+      "y": 180,
+      "lines": ["6"],
+      "label": {
+        "x": 288,
+        "y": 176,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ridge-marketplace",
+      "name": "Walmart / Ridge Marketplace",
+      "x": 340,
+      "y": 260,
+      "lines": ["6"],
+      "label": {
+        "x": 312,
+        "y": 274,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-main",
+      "name": "North Main Street",
+      "x": 420,
+      "y": 340,
+      "lines": ["6"],
+      "label": {
+        "x": 392,
+        "y": 354,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lilac-mall",
+      "name": "Lilac Mall",
+      "x": 480,
+      "y": 290,
+      "lines": ["12"],
+      "terminal": true,
+      "label": {
+        "x": 508,
+        "y": 295,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rochester-city-hall",
+      "name": "Rochester City Hall",
+      "x": 480,
+      "y": 400,
+      "lines": ["6", "12"],
+      "label": {
+        "x": 514,
+        "y": 394,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "frisbie",
+      "name": "Frisbie Hospital",
+      "x": 550,
+      "y": 470,
+      "lines": ["12"],
+      "label": {
+        "x": 578,
+        "y": 466,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "skyhaven",
+      "name": "Skyhaven Airport",
+      "x": 630,
+      "y": 550,
+      "lines": ["12"],
+      "label": {
+        "x": 658,
+        "y": 546,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "goodwin",
+      "name": "Goodwin Community Health",
+      "x": 700,
+      "y": 640,
+      "lines": ["12"],
+      "label": {
+        "x": 672,
+        "y": 645,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "willand-pond",
+      "name": "Willand Pond",
+      "x": 700,
+      "y": 720,
+      "lines": ["12"],
+      "label": {
+        "x": 728,
+        "y": 725,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wentworth-douglass",
+      "name": "Wentworth-Douglass Hospital",
+      "x": 700,
+      "y": 840,
+      "lines": ["12"],
+      "label": {
+        "x": 728,
+        "y": 845,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dover",
+      "name": "Dover Transportation Center",
+      "x": 700,
+      "y": 920,
+      "lines": ["1", "12", "13"],
+      "terminal": true,
+      "label": {
+        "x": 734,
+        "y": 925,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "berwick",
+      "name": "Berwick",
+      "x": 980,
+      "y": 440,
+      "lines": ["1"],
+      "terminal": true,
+      "label": {
+        "x": 1008,
+        "y": 445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "somersworth",
+      "name": "Somersworth City Hall",
+      "x": 980,
+      "y": 530,
+      "lines": ["1"],
+      "label": {
+        "x": 1008,
+        "y": 535,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "high-horne",
+      "name": "High & Horne",
+      "x": 980,
+      "y": 610,
+      "lines": ["1"],
+      "label": {
+        "x": 1008,
+        "y": 615,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-somersworth",
+      "name": "Somersworth Walmart",
+      "x": 930,
+      "y": 670,
+      "lines": ["1"],
+      "label": {
+        "x": 958,
+        "y": 682,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tri-city",
+      "name": "Tri-City Plaza",
+      "x": 900,
+      "y": 740,
+      "lines": ["1"],
+      "label": {
+        "x": 928,
+        "y": 750,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "indian-brook",
+      "name": "Indian Brook Park & Ride",
+      "x": 560,
+      "y": 850,
+      "lines": ["1"],
+      "label": {
+        "x": 532,
+        "y": 855,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dover-city-hall",
+      "name": "Dover City Hall",
+      "x": 700,
+      "y": 1000,
+      "lines": ["13"],
+      "label": {
+        "x": 672,
+        "y": 1005,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dover-point",
+      "name": "Dover Point & Middle",
+      "x": 760,
+      "y": 1080,
+      "lines": ["13"],
+      "label": {
+        "x": 788,
+        "y": 1076,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-thomas",
+      "name": "St. Thomas Aquinas",
+      "x": 800,
+      "y": 1150,
+      "lines": ["13"],
+      "label": {
+        "x": 828,
+        "y": 1155,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hanover",
+      "name": "Hanover Station",
+      "x": 860,
+      "y": 1240,
+      "lines": ["13", "40", "41", "43", "44"],
+      "terminal": true,
+      "label": {
+        "x": 896,
+        "y": 1234,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "market-square",
+      "name": "Market Square",
+      "x": 920,
+      "y": 1300,
+      "lines": ["40", "41", "44"],
+      "label": {
+        "x": 886,
+        "y": 1322,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "state-atkinson",
+      "name": "State & Atkinson",
+      "x": 1000,
+      "y": 1300,
+      "lines": ["44"],
+      "label": {
+        "x": 1028,
+        "y": 1318,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "portsmouth-city-hall",
+      "name": "Portsmouth City Hall",
+      "x": 1000,
+      "y": 1390,
+      "lines": ["44"],
+      "label": {
+        "x": 1028,
+        "y": 1395,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kittery",
+      "name": "Kittery (PNSY Gate 1)",
+      "x": 1120,
+      "y": 1180,
+      "lines": ["44"],
+      "terminal": true,
+      "label": {
+        "x": 1148,
+        "y": 1185,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "market-i95",
+      "name": "Market & I-95",
+      "x": 750,
+      "y": 1240,
+      "lines": ["43"],
+      "label": {
+        "x": 750,
+        "y": 1212,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "commerce-way",
+      "name": "Commerce Way",
+      "x": 600,
+      "y": 1180,
+      "lines": ["43"],
+      "label": {
+        "x": 600,
+        "y": 1152,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "crossings",
+      "name": "The Crossings",
+      "x": 500,
+      "y": 1120,
+      "lines": ["43"],
+      "terminal": true,
+      "label": {
+        "x": 472,
+        "y": 1125,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "plaza-800",
+      "name": "Plaza 800",
+      "x": 760,
+      "y": 1340,
+      "lines": ["40"],
+      "label": {
+        "x": 788,
+        "y": 1354,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "portsmouth-hospital",
+      "name": "Portsmouth Hospital",
+      "x": 620,
+      "y": 1380,
+      "lines": ["40"],
+      "label": {
+        "x": 620,
+        "y": 1420,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "portsmouth-tc",
+      "name": "Portsmouth Transportation Center",
+      "x": 480,
+      "y": 1380,
+      "lines": ["40"],
+      "label": {
+        "x": 456,
+        "y": 1402,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "great-bay",
+      "name": "Great Bay Community College",
+      "x": 400,
+      "y": 1290,
+      "lines": ["40"],
+      "label": {
+        "x": 426,
+        "y": 1284,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pease",
+      "name": "Pease Airline Terminal",
+      "x": 340,
+      "y": 1180,
+      "lines": ["40"],
+      "terminal": true,
+      "label": {
+        "x": 312,
+        "y": 1185,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "portsmouth-high",
+      "name": "Portsmouth High School",
+      "x": 880,
+      "y": 1460,
+      "lines": ["41"],
+      "label": {
+        "x": 908,
+        "y": 1470,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "market-basket",
+      "name": "Market Basket",
+      "x": 820,
+      "y": 1520,
+      "lines": ["41"],
+      "label": {
+        "x": 848,
+        "y": 1530,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "community-campus",
+      "name": "Community Campus",
+      "x": 760,
+      "y": 1580,
+      "lines": ["41"],
+      "label": {
+        "x": 788,
+        "y": 1590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-portsmouth",
+      "name": "Portsmouth Walmart",
+      "x": 690,
+      "y": 1650,
+      "lines": ["41"],
+      "label": {
+        "x": 718,
+        "y": 1660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hillcrest",
+      "name": "Hillcrest",
+      "x": 620,
+      "y": 1720,
+      "lines": ["41"],
+      "terminal": true,
+      "label": {
+        "x": 648,
+        "y": 1730,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "6": ["farmington", "nh-11", "ridge-marketplace", "north-main", "rochester-city-hall"],
+    "12": [
+      "lilac-mall",
+      "rochester-city-hall",
+      "frisbie",
+      "skyhaven",
+      "goodwin",
+      "willand-pond",
+      "wentworth-douglass",
+      "dover"
+    ],
+    "1": [
+      "berwick",
+      "somersworth",
+      "high-horne",
+      "walmart-somersworth",
+      "tri-city",
+      "indian-brook",
+      "dover"
+    ],
+    "13": ["dover", "dover-city-hall", "dover-point", "st-thomas", "hanover"],
+    "40": [
+      "market-square",
+      "hanover",
+      "plaza-800",
+      "portsmouth-hospital",
+      "portsmouth-tc",
+      "great-bay",
+      "pease"
+    ],
+    "41": [
+      "hanover",
+      "market-square",
+      "portsmouth-high",
+      "market-basket",
+      "community-campus",
+      "walmart-portsmouth",
+      "hillcrest"
+    ],
+    "43": ["hanover", "market-i95", "commerce-way", "crossings"],
+    "44": ["hanover", "market-square", "portsmouth-city-hall", "state-atkinson", "kittery"]
+  },
+  "stationAliases": {
+    "id:113060": "farmington",
+    "id:113056": "nh-11",
+    "id:113053": "nh-11",
+    "id:113281": "ridge-marketplace",
+    "id:113273": "ridge-marketplace",
+    "id:113259": "ridge-marketplace",
+    "id:113270": "north-main",
+    "id:113262": "north-main",
+    "id:113276": "lilac-mall",
+    "id:113246": "rochester-city-hall",
+    "id:113221": "rochester-city-hall",
+    "id:113280": "frisbie",
+    "id:113279": "frisbie",
+    "id:113237": "skyhaven",
+    "id:113230": "skyhaven",
+    "id:113340": "goodwin",
+    "id:113339": "goodwin",
+    "id:112979": "willand-pond",
+    "id:112927": "willand-pond",
+    "id:112978": "wentworth-douglass",
+    "id:112928": "wentworth-douglass",
+    "id:113034": "dover",
+    "id:112909": "berwick",
+    "id:113299": "somersworth",
+    "id:113301": "somersworth",
+    "id:113296": "high-horne",
+    "id:113315": "high-horne",
+    "id:113341": "walmart-somersworth",
+    "id:113287": "tri-city",
+    "id:113038": "indian-brook",
+    "id:112934": "dover-city-hall",
+    "id:112972": "dover-city-hall",
+    "id:112946": "dover-point",
+    "id:112960": "dover-point",
+    "id:113035": "st-thomas",
+    "id:113036": "st-thomas",
+    "id:113090": "hanover",
+    "id:113197": "market-square",
+    "id:113141": "state-atkinson",
+    "id:113142": "state-atkinson",
+    "id:113138": "portsmouth-city-hall",
+    "id:113063": "kittery",
+    "id:113092": "market-i95",
+    "id:113088": "market-i95",
+    "id:113198": "commerce-way",
+    "id:113199": "commerce-way",
+    "id:113073": "crossings",
+    "id:113204": "plaza-800",
+    "id:113155": "portsmouth-hospital",
+    "id:113205": "portsmouth-hospital",
+    "id:113206": "portsmouth-tc",
+    "id:113161": "great-bay",
+    "id:113183": "great-bay",
+    "id:113162": "great-bay",
+    "id:113167": "pease",
+    "id:113107": "portsmouth-high",
+    "id:113125": "portsmouth-high",
+    "id:113108": "market-basket",
+    "id:113123": "market-basket",
+    "id:113111": "community-campus",
+    "id:113201": "walmart-portsmouth",
+    "id:113202": "hillcrest"
+  },
+  "badges": [
+    {
+      "line": "6",
+      "num": "6",
+      "x": 197,
+      "y": 163,
+      "color": "#622060",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 566,
+      "y": 534,
+      "color": "#144069",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 800,
+      "y": 750,
+      "color": "#EAD632",
+      "textColor": "#000000"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 735,
+      "y": 1022,
+      "color": "#24ABE2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 560,
+      "y": 1350,
+      "color": "#0C6B6D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "41",
+      "num": "41",
+      "x": 880,
+      "y": 1395,
+      "color": "#DA226E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "43",
+      "num": "43",
+      "x": 690,
+      "y": 1195,
+      "color": "#8781BD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "44",
+      "num": "44",
+      "x": 1090,
+      "y": 1255,
+      "color": "#F15A22",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1360,
+      "minY": 0,
+      "maxY": 1880
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -71.064,
+    "refLonEast": -70.743,
+    "refXWest": 180,
+    "refXEast": 1120,
+    "refLatNorth": 43.389,
+    "refLatSouth": 43.023,
+    "refYNorth": 100,
+    "refYSouth": 1720
+  },
+  "stationIndex": [
+    {
+      "id": "112909",
+      "schematicId": "berwick",
+      "name": "Berwick",
+      "lat": 43.2669542,
+      "lon": -70.86466397,
+      "lines": ["1"],
+      "platformIds": ["112909"],
+      "departureRouteIds": ["3788"]
+    },
+    {
+      "id": "commerce-way",
+      "schematicId": "commerce-way",
+      "name": "Commerce Way",
+      "lat": 43.08995996,
+      "lon": -70.78922776,
+      "lines": ["43"],
+      "platformIds": ["113198", "113199"],
+      "departureRouteIds": ["3798"]
+    },
+    {
+      "id": "113111",
+      "schematicId": "community-campus",
+      "name": "Community Campus",
+      "lat": 43.04021464,
+      "lon": -70.78628332,
+      "lines": ["41"],
+      "platformIds": ["113111"],
+      "departureRouteIds": ["3796"]
+    },
+    {
+      "id": "dover-city-hall",
+      "schematicId": "dover-city-hall",
+      "name": "Dover City Hall",
+      "lat": 43.19389845,
+      "lon": -70.87467473,
+      "lines": ["13"],
+      "platformIds": ["112934", "112972"],
+      "departureRouteIds": ["3791", "3794"]
+    },
+    {
+      "id": "dover-point",
+      "schematicId": "dover-point",
+      "name": "Dover Point & Middle",
+      "lat": 43.15584493,
+      "lon": -70.84106498,
+      "lines": ["13"],
+      "platformIds": ["112946", "112960"],
+      "departureRouteIds": ["3791"]
+    },
+    {
+      "id": "113034",
+      "schematicId": "dover",
+      "name": "Dover Transportation Center",
+      "lat": 43.198035968,
+      "lon": -70.878202703,
+      "lines": ["1", "12", "13"],
+      "platformIds": ["113034"],
+      "departureRouteIds": ["3788", "3790", "3791", "3793", "3794", "3798"]
+    },
+    {
+      "id": "113060",
+      "schematicId": "farmington",
+      "name": "Farmington",
+      "lat": 43.38866999,
+      "lon": -71.06440368,
+      "lines": ["6"],
+      "platformIds": ["113060"],
+      "departureRouteIds": ["3800"]
+    },
+    {
+      "id": "frisbie",
+      "schematicId": "frisbie",
+      "name": "Frisbie Hospital",
+      "lat": 43.29686731,
+      "lon": -70.96149462,
+      "lines": ["12"],
+      "platformIds": ["113279", "113280"],
+      "departureRouteIds": ["3790"]
+    },
+    {
+      "id": "goodwin",
+      "schematicId": "goodwin",
+      "name": "Goodwin Community Health",
+      "lat": 43.25788688,
+      "lon": -70.902348,
+      "lines": ["12"],
+      "platformIds": ["113339", "113340"],
+      "departureRouteIds": ["3790"]
+    },
+    {
+      "id": "great-bay",
+      "schematicId": "great-bay",
+      "name": "Great Bay Community College",
+      "lat": 43.071701,
+      "lon": -70.798656,
+      "lines": ["40"],
+      "platformIds": ["113161", "113162", "113183"],
+      "departureRouteIds": ["3795"]
+    },
+    {
+      "id": "113090",
+      "schematicId": "hanover",
+      "name": "Hanover Station",
+      "lat": 43.07790804,
+      "lon": -70.75891446,
+      "lines": ["13", "40", "41", "43", "44"],
+      "platformIds": ["113090"],
+      "departureRouteIds": ["3791", "3795", "3796", "3798", "3799"]
+    },
+    {
+      "id": "high-horne",
+      "schematicId": "high-horne",
+      "name": "High & Horne",
+      "lat": 43.2531472,
+      "lon": -70.87050248,
+      "lines": ["1"],
+      "platformIds": ["113296", "113315"],
+      "departureRouteIds": ["3788"]
+    },
+    {
+      "id": "113202",
+      "schematicId": "hillcrest",
+      "name": "Hillcrest",
+      "lat": 43.02275239,
+      "lon": -70.79523976,
+      "lines": ["41"],
+      "platformIds": ["113202"],
+      "departureRouteIds": ["3796"]
+    },
+    {
+      "id": "113038",
+      "schematicId": "indian-brook",
+      "name": "Indian Brook Park & Ride",
+      "lat": 43.21335319,
+      "lon": -70.90183217,
+      "lines": ["1"],
+      "platformIds": ["113038"],
+      "departureRouteIds": ["3788"]
+    },
+    {
+      "id": "113063",
+      "schematicId": "kittery",
+      "name": "Kittery (PNSY Gate 1)",
+      "lat": 43.085787,
+      "lon": -70.743354,
+      "lines": ["44"],
+      "platformIds": ["113063"],
+      "departureRouteIds": ["3791", "3796", "3799"]
+    },
+    {
+      "id": "113276",
+      "schematicId": "lilac-mall",
+      "name": "Lilac Mall",
+      "lat": 43.319100675,
+      "lon": -70.97340866,
+      "lines": ["12"],
+      "platformIds": ["113276"],
+      "departureRouteIds": ["3790", "3792"]
+    },
+    {
+      "id": "market-i95",
+      "schematicId": "market-i95",
+      "name": "Market & I-95",
+      "lat": 43.084193,
+      "lon": -70.771486,
+      "lines": ["43"],
+      "platformIds": ["113088", "113092"],
+      "departureRouteIds": ["3798"]
+    },
+    {
+      "id": "market-basket",
+      "schematicId": "market-basket",
+      "name": "Market Basket",
+      "lat": 43.04367265,
+      "lon": -70.77511473,
+      "lines": ["41"],
+      "platformIds": ["113108", "113123"],
+      "departureRouteIds": ["3796"]
+    },
+    {
+      "id": "113197",
+      "schematicId": "market-square",
+      "name": "Market Square",
+      "lat": 43.07700289,
+      "lon": -70.75790612,
+      "lines": ["40", "41", "44"],
+      "platformIds": ["113197"],
+      "departureRouteIds": ["3795", "3796", "3799"]
+    },
+    {
+      "id": "nh-11",
+      "schematicId": "nh-11",
+      "name": "NH 11 & Main",
+      "lat": 43.36982503,
+      "lon": -71.04480711,
+      "lines": ["6"],
+      "platformIds": ["113053", "113056"],
+      "departureRouteIds": ["3800"]
+    },
+    {
+      "id": "north-main",
+      "schematicId": "north-main",
+      "name": "North Main Street",
+      "lat": 43.3132004,
+      "lon": -70.99451911,
+      "lines": ["6"],
+      "platformIds": ["113262", "113270"],
+      "departureRouteIds": ["3800"]
+    },
+    {
+      "id": "113167",
+      "schematicId": "pease",
+      "name": "Pease Airline Terminal",
+      "lat": 43.08245089,
+      "lon": -70.81705717,
+      "lines": ["40"],
+      "platformIds": ["113167"],
+      "departureRouteIds": ["3795"]
+    },
+    {
+      "id": "113204",
+      "schematicId": "plaza-800",
+      "name": "Plaza 800",
+      "lat": 43.068590376,
+      "lon": -70.771821521,
+      "lines": ["40"],
+      "platformIds": ["113204"],
+      "departureRouteIds": ["3795"]
+    },
+    {
+      "id": "113138",
+      "schematicId": "portsmouth-city-hall",
+      "name": "Portsmouth City Hall",
+      "lat": 43.071035,
+      "lon": -70.753874,
+      "lines": ["44"],
+      "platformIds": ["113138"],
+      "departureRouteIds": ["3799"]
+    },
+    {
+      "id": "portsmouth-high",
+      "schematicId": "portsmouth-high",
+      "name": "Portsmouth High School",
+      "lat": 43.05867643,
+      "lon": -70.76953545,
+      "lines": ["41"],
+      "platformIds": ["113107", "113125"],
+      "departureRouteIds": ["3796"]
+    },
+    {
+      "id": "portsmouth-hospital",
+      "schematicId": "portsmouth-hospital",
+      "name": "Portsmouth Hospital",
+      "lat": 43.06444868,
+      "lon": -70.78814003,
+      "lines": ["40"],
+      "platformIds": ["113155", "113205"],
+      "departureRouteIds": ["3795"]
+    },
+    {
+      "id": "113206",
+      "schematicId": "portsmouth-tc",
+      "name": "Portsmouth Transportation Center",
+      "lat": 43.05946509,
+      "lon": -70.80377164,
+      "lines": ["40"],
+      "platformIds": ["113206"],
+      "departureRouteIds": ["3795"]
+    },
+    {
+      "id": "113201",
+      "schematicId": "walmart-portsmouth",
+      "name": "Portsmouth Walmart",
+      "lat": 43.03348979,
+      "lon": -70.78846532,
+      "lines": ["41"],
+      "platformIds": ["113201"],
+      "departureRouteIds": ["3796"]
+    },
+    {
+      "id": "rochester-city-hall",
+      "schematicId": "rochester-city-hall",
+      "name": "Rochester City Hall",
+      "lat": 43.306972,
+      "lon": -70.97672,
+      "lines": ["12", "6"],
+      "platformIds": ["113221", "113246"],
+      "departureRouteIds": ["3790", "3792", "3800"]
+    },
+    {
+      "id": "skyhaven",
+      "schematicId": "skyhaven",
+      "name": "Skyhaven Airport",
+      "lat": 43.2808083,
+      "lon": -70.92835813,
+      "lines": ["12"],
+      "platformIds": ["113230", "113237"],
+      "departureRouteIds": ["3790"]
+    },
+    {
+      "id": "somersworth",
+      "schematicId": "somersworth",
+      "name": "Somersworth City Hall",
+      "lat": 43.262525,
+      "lon": -70.864676,
+      "lines": ["1"],
+      "platformIds": ["113299", "113301"],
+      "departureRouteIds": ["3788"]
+    },
+    {
+      "id": "113341",
+      "schematicId": "walmart-somersworth",
+      "name": "Somersworth Walmart",
+      "lat": 43.234740038,
+      "lon": -70.879699777,
+      "lines": ["1"],
+      "platformIds": ["113341"],
+      "departureRouteIds": ["3788"]
+    },
+    {
+      "id": "st-thomas",
+      "schematicId": "st-thomas",
+      "name": "St. Thomas Aquinas",
+      "lat": 43.15232368,
+      "lon": -70.84029138,
+      "lines": ["13"],
+      "platformIds": ["113035", "113036"],
+      "departureRouteIds": ["3791"]
+    },
+    {
+      "id": "state-atkinson",
+      "schematicId": "state-atkinson",
+      "name": "State & Atkinson",
+      "lat": 43.076978,
+      "lon": -70.75462,
+      "lines": ["44"],
+      "platformIds": ["113141", "113142"],
+      "departureRouteIds": ["3799"]
+    },
+    {
+      "id": "113073",
+      "schematicId": "crossings",
+      "name": "The Crossings",
+      "lat": 43.09459398,
+      "lon": -70.80206504,
+      "lines": ["43"],
+      "platformIds": ["113073"],
+      "departureRouteIds": ["3798"]
+    },
+    {
+      "id": "113287",
+      "schematicId": "tri-city",
+      "name": "Tri-City Plaza",
+      "lat": 43.22693309,
+      "lon": -70.88170549,
+      "lines": ["1"],
+      "platformIds": ["113287"],
+      "departureRouteIds": ["3788"]
+    },
+    {
+      "id": "ridge-marketplace",
+      "schematicId": "ridge-marketplace",
+      "name": "Walmart / Ridge Marketplace",
+      "lat": 43.3327,
+      "lon": -71.0092,
+      "lines": ["6"],
+      "platformIds": ["113259", "113273", "113281"],
+      "departureRouteIds": ["3800"]
+    },
+    {
+      "id": "wentworth-douglass",
+      "schematicId": "wentworth-douglass",
+      "name": "Wentworth-Douglass Hospital",
+      "lat": 43.21249305,
+      "lon": -70.87527296,
+      "lines": ["12"],
+      "platformIds": ["112928", "112978"],
+      "departureRouteIds": ["3790"]
+    },
+    {
+      "id": "willand-pond",
+      "schematicId": "willand-pond",
+      "name": "Willand Pond",
+      "lat": 43.22406048,
+      "lon": -70.89042234,
+      "lines": ["12"],
+      "platformIds": ["112927", "112979"],
+      "departureRouteIds": ["3790"]
+    }
+  ]
+}
