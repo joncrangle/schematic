@@ -1,0 +1,244 @@
+{
+  "id": "columbia-county-public-transportation",
+  "name": "Columbia County Public Transportation",
+  "shortName": "Columbia County",
+  "serviceArea": "Columbia County, New York",
+  "brandColor": "#1F5B45",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 42.215,
+      "maxLat": 42.295,
+      "minLon": -73.805,
+      "maxLon": -73.725
+    },
+    {
+      "minLat": 42.295,
+      "maxLat": 42.425,
+      "minLon": -73.76,
+      "maxLon": -73.59
+    },
+    {
+      "minLat": 42.01,
+      "maxLat": 42.215,
+      "minLon": -73.9,
+      "maxLon": -73.535
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Hudson Amtrak Station",
+      "lat": 42.25399,
+      "lon": -73.79757
+    },
+    {
+      "name": "Walmart, Greenport",
+      "lat": 42.27875,
+      "lon": -73.75055
+    }
+  ],
+  "popularSurfaceRoutes": ["SS1", "SS2", "eznr", "1uvt", "HA1"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Columbia County Public Transportation; static GTFS via 511NY; live estimates via BusWhere",
+    "url": "https://www.columbiacountyny.gov/716/Public-Transportation",
+    "license": "No explicit terms for reuse of the timetable or live data were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Columbia County Public Transportation GTFS",
+        "url": "https://s3.amazonaws.com/datatools-511ny/public/Columbia_County_Public_Transit.zip",
+        "cacheFileName": "columbia-county-public-transportation-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F5B45",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "SS1": "Shuttle",
+    "SS2": "Shuttle",
+    "eznr": "County",
+    "1uvt": "Chatham",
+    "HA1": "Commuter"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "buswhere",
+        "format": "json",
+        "url": "https://buswhere.com/columbiacountyny",
+        "routes": [
+          {
+            "routeId": "SS1",
+            "slug": "shopping_shuttle",
+            "stops": {
+              "151097175": "SS01",
+              "151097177": "SS02",
+              "151097226": "SS03",
+              "151097286": "SS04",
+              "151097287": "SS05",
+              "151097363": "SS06",
+              "151097457": "SS07",
+              "151097584": "CBT03",
+              "151098231": "CBM08",
+              "151098772": "CBM09",
+              "151098774": "CBM10",
+              "151099879": "SS10"
+            }
+          },
+          {
+            "routeId": "SS2",
+            "slug": "shopping_shuttle",
+            "stops": {
+              "151097175": "SS01",
+              "151097177": "SS02",
+              "151097226": "SS03",
+              "151097286": "SS04",
+              "151097287": "SS05",
+              "151097363": "SS06",
+              "151097457": "SS07",
+              "151097584": "CBT03",
+              "151098231": "CBM08",
+              "151098772": "CBM09",
+              "151098774": "CBM10",
+              "151099879": "SS10"
+            }
+          },
+          {
+            "routeId": "eznr",
+            "slug": "philmont",
+            "stops": {
+              "150844034": "CBM01",
+              "150844559": "CBM02",
+              "150844879": "CBM04",
+              "150846389": "CBM05",
+              "150847607": "CBM08",
+              "150847864": "CBM09",
+              "150847865": "CBM10",
+              "150848153": "CBM09",
+              "150848154": "CBM08",
+              "150849176": "SS05",
+              "150849967": "vb91",
+              "150854871": "CBM08",
+              "150855342": "CBM09",
+              "150855343": "CBM10",
+              "150855848": "CBM09",
+              "150855849": "CBM08",
+              "150856394": "SS05",
+              "150857853": "vb91",
+              "150858472": "CBM05",
+              "150859151": "CBM04",
+              "150860349": "CBM02",
+              "150860677": "CBM01"
+            }
+          },
+          {
+            "routeId": "HA1",
+            "slug": "hudson__albany_b_pm",
+            "stops": {
+              "150769331": "vb91",
+              "150769332": "cj9f",
+              "150769333": "SS05",
+              "150769335": "or68",
+              "150769338": "HAB03a",
+              "150769340": "HAB05a",
+              "150769341": "pzg3",
+              "150769342": "g5g8",
+              "150769343": "HAB09",
+              "150769345": "HAB11",
+              "150769346": "HAB12",
+              "150769348": "g5g8",
+              "150769349": "pzg3",
+              "150769350": "HAB05a",
+              "150769352": "HAB03a",
+              "150769355": "or68",
+              "150769357": "SS05",
+              "150769358": "cj9f",
+              "150769359": "vb91"
+            }
+          },
+          {
+            "routeId": "HA1",
+            "slug": "hudson__albany_d_pm",
+            "stops": {
+              "150771639": "vb91",
+              "150771640": "cj9f",
+              "150771641": "SS05",
+              "150771643": "or68",
+              "150771646": "HAB03a",
+              "150771648": "HAB05a",
+              "150771649": "pzg3",
+              "150771650": "g5g8",
+              "150771652": "HAB11",
+              "150771653": "HAB12",
+              "150771655": "g5g8",
+              "150771656": "pzg3",
+              "150771657": "HAB05a",
+              "150771659": "HAB03a",
+              "150771662": "or68",
+              "150771664": "SS05",
+              "150771665": "cj9f",
+              "150771666": "vb91"
+            }
+          }
+        ],
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "rss",
+      "url": "https://www.columbiacountyny.gov/RSSFeed.aspx?ModID=63&CID=Public-Transportation-8",
+      "expiryPolicy": "feed-presence",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["Shuttle", "County", "Chatham", "Commuter"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|buses|routes?|shuttles?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (\\w+ )?(bus |shuttle )?service\\b",
+            "\\bwill not (be )?(run(ning)?|operat(e|ing))\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
