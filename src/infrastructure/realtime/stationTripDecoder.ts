@@ -1,5 +1,6 @@
 import {
   delayedCall,
+  judgesWholeTrips,
   readLiveStopUpdate,
   liveStopPrediction,
   placeholderOrigin,
@@ -18,6 +19,7 @@ import { decodeTripDescriptor, cancelledTripIds } from "./gtfsTripDescriptor";
 import type { ArrivalPrediction } from "~/domain/surface/types";
 import { ProtobufReader } from "./ProtobufReader";
 import { walkFeedMessage } from "./feedMessageWalk";
+import { mayCallAt, stopIdBytes } from "./stopCallScan";
 
 /**
  * Minimal GTFS-RT TripUpdate decoder for station panels.
@@ -38,9 +40,18 @@ export function decodeStationTripUpdates(
   onWithdrawn?: (key: string) => void,
 ): readonly ArrivalPrediction[] {
   const arrivals: ArrivalPrediction[] = [];
+  // Renamed stops can't be compared with the feed's bytes, and withdrawals are wanted at every stop.
+  const wanted =
+    relevantStopIds && !options.idNamespace && !options.stopAliases?.size && !onWithdrawn
+      ? stopIdBytes(relevantStopIds)
+      : undefined;
+
+  // A feed fails when no entity can be read, so entities are passed over only once one was.
+  let hasReadEntity = false;
 
   walkFeedMessage(bytes, {
     onEntity: (entity) => {
+      if (wanted && hasReadEntity && !mayCallAt(entity.remaining(), wanted)) return;
       // Commit only a fully parsed entity, so a malformed one adds no arrivals.
       const entityArrivals: ArrivalPrediction[] = [];
       decodeEntity(
@@ -53,6 +64,7 @@ export function decodeStationTripUpdates(
         onWithdrawn,
       );
       arrivals.push(...entityArrivals);
+      hasReadEntity = true;
     },
   });
 
@@ -165,6 +177,7 @@ function readTripUpdate(
   entityId: string,
   tripRoutes: ReadonlyMap<string, TripRoute> | undefined,
   options: PredictionIdentityOptions,
+  timedStopIds?: ReadonlySet<string>,
 ) {
   let tripId = entityId;
   let routeId = "";
@@ -191,8 +204,7 @@ function readTripUpdate(
       directionId = value.directionId;
       canceled = value.canceled;
     } else if (fieldNum === 2 && wireType === 2) {
-      const stopUpdate = readLiveStopUpdate(reader.readSubReader(), options);
-      if (stopUpdate) stopUpdates.push(stopUpdate);
+      stopUpdates.push(readLiveStopUpdate(reader.readSubReader(), options, timedStopIds));
     } else if (fieldNum === 3 && wireType === 2) {
       vehicleId = readVehicleId(reader.readSubReader(), options);
     } else {
@@ -213,7 +225,13 @@ function decodeTripUpdate(
   onWithdrawn?: (key: string) => void,
 ): void {
   const { tripId, routeId, vehicleId, directionId, canceled, stopUpdates, descriptor } =
-    readTripUpdate(reader, entityId, tripRoutes, options);
+    readTripUpdate(
+      reader,
+      entityId,
+      tripRoutes,
+      options,
+      judgesWholeTrips(options) ? undefined : relevantStopIds,
+    );
 
   const normalizedTripId = tripId.trim();
   if (onWithdrawn) {
