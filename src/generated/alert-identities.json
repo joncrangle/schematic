@@ -2136,6 +2136,21 @@
       },
       "tripBuckets": 2
     },
+    "fayette-area-coordinated-transportation": {
+      "sourceHash": "ef7b5de7f8dafd0c2428209ffb64f8766908c71ab52ca846acc81789bf8d4e94",
+      "generation": "e5f53767aaaa0d7e752f08fd91bb134651fdb5f6ee215fb909e89f1a65210d6c",
+      "scope": {
+        "hash": "b9f884521ab2c4548f807b09f3d2b1fd15b9a98a152e7aed07071a96e8d3ad80",
+        "bytes": 2386
+      },
+      "trips": {
+        "0": {
+          "hash": "3465efd330231a8954d9986207e7244e55bc189f8c632fce1f0614b7f93e3caf",
+          "bytes": 2671
+        }
+      },
+      "tripBuckets": 1
+    },
     "foothill-transit": {
       "sourceHash": "d3bfb63561baa6ad3f503c41b99fc3df61772c6f4afb77281052346b0b16e67e",
       "generation": "4393354dec561006ecd9340f82e0e403a974cd26a264a3e66360ad7f06d613d1",

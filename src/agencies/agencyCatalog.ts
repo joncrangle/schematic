@@ -1207,6 +1207,8 @@ import starmetroManifestRaw from "./us/fl/starmetro/manifest.json";
 import starmetroSchematicRaw from "./us/fl/starmetro/schematic.json";
 import jaxMassTransitManifestRaw from "./us/il/jax-mass-transit/manifest.json";
 import jaxMassTransitSchematicRaw from "./us/il/jax-mass-transit/schematic.json";
+import fayetteAreaTransitManifestRaw from "./us/pa/fayette-area-coordinated-transportation/manifest.json";
+import fayetteAreaTransitSchematicRaw from "./us/pa/fayette-area-coordinated-transportation/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1844,4 +1846,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(kanawhaValleyRtaManifestRaw, kanawhaValleyRtaSchematicRaw),
   lazyDefinition(starmetroManifestRaw, starmetroSchematicRaw),
   lazyDefinition(jaxMassTransitManifestRaw, jaxMassTransitSchematicRaw),
+  lazyDefinition(fayetteAreaTransitManifestRaw, fayetteAreaTransitSchematicRaw),
 ];
