@@ -1756,6 +1756,11 @@ const etaspotFields = {
   stopIdAliases: Schema.optional(Schema.Literals(["static-code", "static-id"])),
   /** ETA SPOT stop number to static stop_id, where the declared join misses or is wrong. */
   stopIdOverrides: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+  /**
+   * Drops estimates further than this from their row's timetable time, early or late. For a tenant
+   * whose parked buses stay logged on and read as minutes away from a trip hours off.
+   */
+  maxScheduleOffsetMinutes: Schema.optional(Schema.Int.check(Schema.isGreaterThan(0))),
 };
 
 export const RealtimeFeedConfigSchema = Schema.Union([
