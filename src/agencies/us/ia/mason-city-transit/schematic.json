@@ -1,0 +1,555 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "Blue",
+      "name": "West Central",
+      "color": "#0059EA",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 440,
+          "y": 560
+        },
+        {
+          "x": 240,
+          "y": 560
+        },
+        {
+          "x": 140,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "Green",
+      "name": "North Central",
+      "color": "#076900",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 840,
+          "y": 520
+        },
+        {
+          "x": 840,
+          "y": 160
+        },
+        {
+          "x": 640,
+          "y": 160
+        },
+        {
+          "x": 640,
+          "y": 240
+        },
+        {
+          "x": 480,
+          "y": 240
+        },
+        {
+          "x": 480,
+          "y": 360
+        },
+        {
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 840,
+          "y": 400
+        },
+        {
+          "x": 840,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "Orange",
+      "name": "South Central",
+      "color": "#EA9631",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 740,
+          "y": 620
+        },
+        {
+          "x": 740,
+          "y": 740
+        },
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 640,
+          "y": 800
+        },
+        {
+          "x": 640,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 960
+        },
+        {
+          "x": 880,
+          "y": 960
+        },
+        {
+          "x": 880,
+          "y": 620
+        },
+        {
+          "x": 820,
+          "y": 560
+        },
+        {
+          "x": 800,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "Red",
+      "name": "East Central",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 920,
+          "y": 560
+        },
+        {
+          "x": 1080,
+          "y": 720
+        },
+        {
+          "x": 1360,
+          "y": 720
+        },
+        {
+          "x": 1400,
+          "y": 680
+        },
+        {
+          "x": 1400,
+          "y": 600
+        },
+        {
+          "x": 1360,
+          "y": 560
+        },
+        {
+          "x": 800,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "Purple",
+      "name": "Northeast",
+      "color": "#5B00B5",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 460
+        },
+        {
+          "x": 1060,
+          "y": 460
+        },
+        {
+          "x": 1060,
+          "y": 360
+        },
+        {
+          "x": 1200,
+          "y": 360
+        },
+        {
+          "x": 1200,
+          "y": 240
+        },
+        {
+          "x": 1480,
+          "y": 240
+        },
+        {
+          "x": 1060,
+          "y": 240
+        },
+        {
+          "x": 1060,
+          "y": 460
+        },
+        {
+          "x": 900,
+          "y": 460
+        },
+        {
+          "x": 800,
+          "y": 560
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "central-park",
+      "name": "Central Park",
+      "x": 800,
+      "y": 560,
+      "lines": ["Blue", "Green", "Orange", "Red", "Purple"],
+      "terminal": true,
+      "label": {
+        "x": 772,
+        "y": 530,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mercy-medical-center",
+      "name": "Mercy Medical Center",
+      "x": 600,
+      "y": 560,
+      "lines": ["Blue"],
+      "label": {
+        "x": 600,
+        "y": 530,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hy-vee-west",
+      "name": "West Plaza (Hy-Vee West)",
+      "x": 440,
+      "y": 560,
+      "lines": ["Blue"],
+      "label": {
+        "x": 440,
+        "y": 604,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mercy-west",
+      "name": "Mercy Medical Center West",
+      "x": 140,
+      "y": 460,
+      "lines": ["Blue"],
+      "terminal": true,
+      "label": {
+        "x": 140,
+        "y": 424,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fareway",
+      "name": "Fareway",
+      "x": 840,
+      "y": 400,
+      "lines": ["Green"],
+      "label": {
+        "x": 866,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "community-kitchen",
+      "name": "Community Kitchen",
+      "x": 640,
+      "y": 360,
+      "lines": ["Green"],
+      "label": {
+        "x": 640,
+        "y": 396,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-iowa-vocational",
+      "name": "North Iowa Vocational Center",
+      "x": 640,
+      "y": 800,
+      "lines": ["Orange"],
+      "label": {
+        "x": 618,
+        "y": 806,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kwik-star",
+      "name": "Kwik Star",
+      "x": 800,
+      "y": 800,
+      "lines": ["Orange"],
+      "label": {
+        "x": 828,
+        "y": 806,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "regency-mall",
+      "name": "Regency Mall (Hy-Vee East)",
+      "x": 1360,
+      "y": 720,
+      "lines": ["Red"],
+      "label": {
+        "x": 1360,
+        "y": 764,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "high-school",
+      "name": "Mason City High School",
+      "x": 1360,
+      "y": 560,
+      "lines": ["Red"],
+      "label": {
+        "x": 1360,
+        "y": 534,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "niacc",
+      "name": "North Iowa Area Community College",
+      "x": 1480,
+      "y": 240,
+      "lines": ["Purple"],
+      "label": {
+        "x": 1500,
+        "y": 208,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "Blue": ["central-park", "mercy-medical-center", "hy-vee-west", "mercy-west"],
+    "Green": ["central-park", "fareway", "community-kitchen"],
+    "Orange": ["central-park", "kwik-star", "north-iowa-vocational"],
+    "Red": ["central-park", "regency-mall", "high-school"],
+    "Purple": ["central-park", "niacc"]
+  },
+  "badges": [
+    {
+      "line": "Blue",
+      "num": "Blue",
+      "x": 300,
+      "y": 590,
+      "color": "#0059EA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Green",
+      "num": "Green",
+      "x": 560,
+      "y": 130,
+      "color": "#076900",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Orange",
+      "num": "Orange",
+      "x": 790,
+      "y": 990,
+      "color": "#EA9631",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Red",
+      "num": "Red",
+      "x": 1180,
+      "y": 750,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Purple",
+      "num": "Purple",
+      "x": 1340,
+      "y": 274,
+      "color": "#5B00B5",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1600,
+      "minY": 0,
+      "maxY": 1100
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -93.26391,
+    "refLonEast": -93.13078,
+    "refXWest": 140,
+    "refXEast": 1480,
+    "refLatNorth": 43.16947,
+    "refLatSouth": 43.12978,
+    "refYNorth": 160,
+    "refYSouth": 960
+  },
+  "stationIndex": [
+    {
+      "id": "2430139",
+      "schematicId": "central-park",
+      "name": "Central Park",
+      "lat": 43.152563,
+      "lon": -93.201672,
+      "lines": ["Blue", "Green", "Orange", "Purple", "Red"],
+      "platformIds": ["2430139"],
+      "departureRouteIds": ["Blue", "Green", "Orange", "Purple", "Red"]
+    },
+    {
+      "id": "2430147",
+      "schematicId": "community-kitchen",
+      "name": "Community Kitchen",
+      "lat": 43.157606333292,
+      "lon": -93.208754279758,
+      "lines": ["Green"],
+      "platformIds": ["2430147"],
+      "departureRouteIds": ["Green"]
+    },
+    {
+      "id": "2430140",
+      "schematicId": "fareway",
+      "name": "Fareway",
+      "lat": 43.155873867959,
+      "lon": -93.200142911628,
+      "lines": ["Green"],
+      "platformIds": ["2430140"],
+      "departureRouteIds": ["Green"]
+    },
+    {
+      "id": "2574504",
+      "schematicId": "kwik-star",
+      "name": "Kwik Star",
+      "lat": 43.13692425644567,
+      "lon": -93.20157126842912,
+      "lines": ["Orange"],
+      "platformIds": ["2574504"],
+      "departureRouteIds": ["Orange"]
+    },
+    {
+      "id": "2430164",
+      "schematicId": "high-school",
+      "name": "Mason City High School",
+      "lat": 43.151485708108,
+      "lon": -93.171048946872,
+      "lines": ["Red"],
+      "platformIds": ["2430164"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "2430129",
+      "schematicId": "mercy-medical-center",
+      "name": "Mercy Medical Center",
+      "lat": 43.149283474,
+      "lon": -93.216634613507,
+      "lines": ["Blue"],
+      "platformIds": ["2430129"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "2430133",
+      "schematicId": "mercy-west",
+      "name": "Mercy Medical Center West",
+      "lat": 43.155599,
+      "lon": -93.263915,
+      "lines": ["Blue"],
+      "platformIds": ["2430133"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "2430171",
+      "schematicId": "niacc",
+      "name": "North Iowa Area Community College",
+      "lat": 43.157418079301,
+      "lon": -93.130789378269,
+      "lines": ["Purple"],
+      "platformIds": ["2430171"],
+      "departureRouteIds": ["Purple"]
+    },
+    {
+      "id": "2430152",
+      "schematicId": "north-iowa-vocational",
+      "name": "North Iowa Vocational Center",
+      "lat": 43.139936831909,
+      "lon": -93.211494872417,
+      "lines": ["Orange"],
+      "platformIds": ["2430152"],
+      "departureRouteIds": ["Orange"]
+    },
+    {
+      "id": "2430163",
+      "schematicId": "regency-mall",
+      "name": "Regency Mall (Hy-Vee East)",
+      "lat": 43.14678120678,
+      "lon": -93.169284993193,
+      "lines": ["Red"],
+      "platformIds": ["2430163"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "2430131",
+      "schematicId": "hy-vee-west",
+      "name": "West Plaza (Hy-Vee West)",
+      "lat": 43.149267,
+      "lon": -93.23548,
+      "lines": ["Blue"],
+      "platformIds": ["2430131"],
+      "departureRouteIds": ["Blue"]
+    }
+  ],
+  "stationAliases": {
+    "id:2430139": "central-park",
+    "id:2430129": "mercy-medical-center",
+    "id:2430131": "hy-vee-west",
+    "id:2430133": "mercy-west",
+    "id:2430140": "fareway",
+    "id:2430147": "community-kitchen",
+    "id:2430152": "north-iowa-vocational",
+    "id:2574504": "kwik-star",
+    "id:2430163": "regency-mall",
+    "id:2430164": "high-school",
+    "id:2430171": "niacc"
+  }
+}
