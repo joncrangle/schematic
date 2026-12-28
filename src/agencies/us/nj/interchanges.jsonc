@@ -4,31 +4,6 @@
 
 [
   {
-    "id": "hoboken-hop-ny-waterway-path",
-    "endpoints": [
-      {
-        "agencyId": "hoboken-hop",
-        "stationName": "PATH Station",
-        "stationId": "path-station"
-      },
-      {
-        "agencyId": "ny-waterway",
-        "stationName": "Hoboken / NJ Transit Terminal",
-        "stationId": "hoboken-njt"
-      }
-    ],
-    "badgeOffsets": {
-      "hoboken-hop": {
-        "dx": 71.45,
-        "dy": -28
-      },
-      "ny-waterway": {
-        "dx": -86.45,
-        "dy": 28
-      }
-    }
-  },
-  {
     "id": "hoboken-hop-path-hoboken",
     "endpoints": [
       {
@@ -50,6 +25,276 @@
       "path": {
         "dx": -82.45,
         "dy": 28
+      }
+    }
+  },
+  {
+    "id": "montclair-shuttles-njt-rail-montclair-heights",
+    "endpoints": [
+      {
+        "agencyId": "montclair-shuttles",
+        "stationName": "Montclair Heights Station",
+        "stationId": "montclair-heights-station",
+        "feedStopIds": [
+          "3a0d3576-2e4f-4451-89e8-4c6c558a2e37",
+          "8695b8af-2ff1-4655-8e34-2d33afc9fae8"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Montclair Heights",
+        "stationId": "montclair-heights"
+      }
+    ],
+    "badgeOffsets": {
+      "montclair-shuttles": {
+        "dx": 0,
+        "dy": 28
+      },
+      "njt-rail": {
+        "dx": 95.85,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "montclair-shuttles-njt-rail-montclair-state",
+    "endpoints": [
+      {
+        "agencyId": "montclair-shuttles",
+        "stationName": "NJ Transit MSU Station",
+        "stationId": "njt-msu-station",
+        "feedStopIds": [
+          "0585b2c1-4faa-4f97-96d5-dd9efee36e04",
+          "1b4e51f9-c710-42c3-9d48-7e3997fed7cd",
+          "2a2b763a-1f7f-4f6c-b303-312dc867e535",
+          "5e49c9ff-aa12-4a85-919d-dfc9ac8b8c55",
+          "8729a8b2-b876-4a37-b088-5361907b0053",
+          "d255eb97-1fe5-4709-982e-72ea7c39c746"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Montclair State University",
+        "stationId": "montclair-state-university"
+      }
+    ],
+    "badgeOffsets": {
+      "montclair-shuttles": {
+        "dx": 70.9,
+        "dy": -28
+      },
+      "njt-rail": {
+        "dx": 95.85,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "montclair-shuttles-njt-rail-street",
+    "endpoints": [
+      {
+        "agencyId": "montclair-shuttles",
+        "stationName": "Bay Street Station Montclair",
+        "feedStopIds": [
+          "437bc627-9337-4f2f-a115-3c203f566fbd"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Bay Street",
+        "stationId": "bay-street"
+      }
+    ]
+  },
+  {
+    "id": "njt-rail-path-pennwalk",
+    "endpoints": [
+      {
+        "agencyId": "njt-rail",
+        "stationName": "New York Penn Station",
+        "stationId": "new-york-penn-station"
+      },
+      {
+        "agencyId": "path",
+        "stationName": "33 Street",
+        "stationId": "33-street"
+      }
+    ],
+    "badgeOffsets": {
+      "path": {
+        "dx": 70.9,
+        "dy": -28
+      },
+      "njt-rail": {
+        "dx": 59.5,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "njt-rail-route-130-connection-hamilton",
+    "endpoints": [
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Hamilton",
+        "stationId": "hamilton"
+      },
+      {
+        "agencyId": "route-130-connection",
+        "stationName": "Hamilton Train Station",
+        "stationId": "hamilton-train-station"
+      }
+    ],
+    "badgeOffsets": {
+      "njt-rail": {
+        "dx": -72.75,
+        "dy": -28
+      },
+      "route-130-connection": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "njt-rail-somerset-county-bound-brook",
+    "endpoints": [
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Bound Brook",
+        "stationId": "bound-brook"
+      },
+      {
+        "agencyId": "somerset-county-transportation",
+        "stationName": "Bound Brook Train Station",
+        "stationId": "bound-brook",
+        "feedStopIds": [
+          "177395"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "somerset-county-transportation": {
+        "dx": 74.9,
+        "dy": 0
+      },
+      "njt-rail": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "njt-rail-somerset-county-somerville",
+    "endpoints": [
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Somerville",
+        "stationId": "somerville"
+      },
+      {
+        "agencyId": "somerset-county-transportation",
+        "stationName": "Somerville Train Station",
+        "stationId": "somerville",
+        "feedStopIds": [
+          "177373"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "somerset-county-transportation": {
+        "dx": 74.9,
+        "dy": -28
+      },
+      "njt-rail": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "njt-rail-somerset-county-transportation-bridgewater",
+    "endpoints": [
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Bridgewater",
+        "stationId": "bridgewater"
+      },
+      {
+        "agencyId": "somerset-county-transportation",
+        "stationName": "Patriots Ball Park - Promenade Blvd & E Main St",
+        "feedStopIds": [
+          "177385",
+          "177465"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "njt-rail-west-orange-jitney-brickchurch",
+    "endpoints": [
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Brick Church",
+        "stationId": "brick-church"
+      },
+      {
+        "agencyId": "west-orange-jitney",
+        "stationName": "Brick Church Train Station+",
+        "feedStopIds": [
+          "126275"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "njt-rail-west-orange-jitney-orange",
+    "endpoints": [
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Orange",
+        "stationId": "orange"
+      },
+      {
+        "agencyId": "west-orange-jitney",
+        "stationName": "Orange Station",
+        "stationId": "orange-station"
+      }
+    ],
+    "badgeOffsets": {
+      "west-orange-jitney": {
+        "dx": 0,
+        "dy": 36
+      },
+      "njt-rail": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "njt-rail-west-orange-jitney-south-orange",
+    "endpoints": [
+      {
+        "agencyId": "njt-rail",
+        "stationName": "South Orange",
+        "stationId": "south-orange"
+      },
+      {
+        "agencyId": "west-orange-jitney",
+        "stationName": "South Orange Station",
+        "stationId": "south-orange-station"
+      }
+    ],
+    "badgeOffsets": {
+      "west-orange-jitney": {
+        "dx": 74.9,
+        "dy": -28
+      },
+      "njt-rail": {
+        "dx": 0,
+        "dy": -28
       }
     }
   }

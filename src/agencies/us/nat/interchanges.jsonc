@@ -3733,6 +3733,75 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-njt-rail-septa-septa-regional-rail-philadelphia",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Philadelphia",
+        "stationId": "philadelphia"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Philadelphia 30Th St Station",
+        "feedStopIds": [
+          "1d7108be-8d68-4f21-adc9-1a34e9811bdc"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Philadelphia 30th Street",
+        "stationId": "philadelphia-30th-street"
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Drexel Station at 30th St",
+        "stationId": "drexel-station-at-30th-st",
+        "feedStopIds": [
+          "1537",
+          "18996",
+          "19025",
+          "20407",
+          "20643",
+          "20662",
+          "21532",
+          "28325",
+          "30576",
+          "30577",
+          "32176",
+          "32637",
+          "33095"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Gray 30th Street",
+        "stationId": "gray-30th-street"
+      }
+    ],
+    "badgeOffsets": {
+      "septa-regional-rail": {
+        "dx": -75,
+        "dy": 68,
+        "layout": "vertical"
+      },
+      "amtrak": {
+        "dx": -79,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "septa": {
+        "dx": 0,
+        "dy": -68,
+        "layout": "vertical"
+      },
+      "njt-rail": {
+        "dx": 0,
+        "dy": 48,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-norta-neworleans",
     "endpoints": [
       {
@@ -4428,65 +4497,6 @@
       },
       "dart-first-state": {
         "dx": -83,
-        "dy": -56,
-        "layout": "vertical"
-      }
-    }
-  },
-  {
-    "id": "amtrak-flixbus-us-septa-septa-regional-rail-philadelphia",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Philadelphia",
-        "stationId": "philadelphia"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Philadelphia 30Th St Station",
-        "feedStopIds": [
-          "1d7108be-8d68-4f21-adc9-1a34e9811bdc"
-        ]
-      },
-      {
-        "agencyId": "septa",
-        "stationName": "Drexel Station at 30th St",
-        "stationId": "drexel-station-at-30th-st",
-        "feedStopIds": [
-          "1537",
-          "18996",
-          "19025",
-          "20407",
-          "20643",
-          "20662",
-          "21532",
-          "28325",
-          "30576",
-          "30577",
-          "32176",
-          "32637",
-          "33095"
-        ]
-      },
-      {
-        "agencyId": "septa-regional-rail",
-        "stationName": "Gray 30th Street",
-        "stationId": "gray-30th-street"
-      }
-    ],
-    "badgeOffsets": {
-      "septa-regional-rail": {
-        "dx": -67,
-        "dy": 56,
-        "layout": "vertical"
-      },
-      "amtrak": {
-        "dx": -79,
-        "dy": -48,
-        "layout": "vertical"
-      },
-      "septa": {
-        "dx": 0,
         "dy": -56,
         "layout": "vertical"
       }
@@ -7260,6 +7270,11 @@
         "agencyId": "lirr",
         "stationName": "Penn Station",
         "stationId": "penn-station"
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "New York Penn Station",
+        "stationId": "new-york-penn-station"
       }
     ],
     "badgeOffsets": {
@@ -7285,6 +7300,11 @@
       "lirr": {
         "dx": 0,
         "dy": 80,
+        "layout": "vertical"
+      },
+      "njt-rail": {
+        "dx": 0,
+        "dy": -100,
         "layout": "vertical"
       }
     }
@@ -7354,6 +7374,108 @@
     ]
   },
   {
+    "id": "amtrak-njt-rail-metroparkamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Metropark Amtrak Station",
+        "feedStopIds": [
+          "MET"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Metropark",
+        "stationId": "metropark"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-njt-rail-newark-airport",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Newark Liberty International Airport",
+        "feedStopIds": [
+          "EWR"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Newark Liberty Airport",
+        "stationId": "newark-liberty-airport"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-njt-rail-princetonjunctionamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Princeton Junction Amtrak Station",
+        "feedStopIds": [
+          "PJC"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Princeton Junction",
+        "stationId": "princeton-junction"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-njt-rail-route-130-connection-septa-septa-regional-rail-trenton",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Trenton",
+        "feedStopIds": [
+          "TRE"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Trenton",
+        "stationId": "trenton"
+      },
+      {
+        "agencyId": "route-130-connection",
+        "stationName": "Trenton Transit Center",
+        "stationId": "trenton-transit-center"
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Trenton Transit Center",
+        "feedStopIds": [
+          "1754",
+          "30402",
+          "30403",
+          "30404"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Trenton TC",
+        "stationId": "trenton-tc"
+      }
+    ],
+    "badgeOffsets": {
+      "route-130-connection": {
+        "dx": 28,
+        "dy": -28
+      },
+      "njt-rail": {
+        "dx": 0,
+        "dy": 28
+      },
+      "septa-regional-rail": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "amtrak-palm-tran-tri-rail-delraybeachamtrak",
     "endpoints": [
       {
@@ -7402,8 +7524,37 @@
         "agencyId": "path",
         "stationName": "Newark",
         "stationId": "newark"
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Newark Penn Station",
+        "stationId": "newark-penn-station"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Newark (NJ)",
+        "feedStopIds": [
+          "96f408ea-c731-4fb3-a9d3-721f7cf31dd1"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Newark (Raymond Plaza W)",
+        "feedStopIds": [
+          "042e89d1-a76d-4d83-96cc-f0b3cd6eb5e2"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "njt-rail": {
+        "dx": 0,
+        "dy": -36
+      },
+      "path": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-path-pennwalk",
@@ -7651,48 +7802,6 @@
     }
   },
   {
-    "id": "amtrak-route-130-connection-septa-septa-regional-rail-trenton",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Trenton",
-        "feedStopIds": [
-          "TRE"
-        ]
-      },
-      {
-        "agencyId": "route-130-connection",
-        "stationName": "Trenton Transit Center",
-        "stationId": "trenton-transit-center"
-      },
-      {
-        "agencyId": "septa",
-        "stationName": "Trenton Transit Center",
-        "feedStopIds": [
-          "1754",
-          "30402",
-          "30403",
-          "30404"
-        ]
-      },
-      {
-        "agencyId": "septa-regional-rail",
-        "stationName": "Trenton TC",
-        "stationId": "trenton-tc"
-      }
-    ],
-    "badgeOffsets": {
-      "route-130-connection": {
-        "dx": 0,
-        "dy": -28
-      },
-      "septa-regional-rail": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
-  },
-  {
     "id": "amtrak-rutgers-nb-somerset-county-new-brunswick",
     "endpoints": [
       {
@@ -7716,8 +7825,23 @@
         "feedStopIds": [
           "177405"
         ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "New Brunswick",
+        "stationId": "new-brunswick"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "somerset-county-transportation": {
+        "dx": 70.9,
+        "dy": 0
+      },
+      "njt-rail": {
+        "dx": -95.85,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-san-diego-mts-santa-fe-depot",

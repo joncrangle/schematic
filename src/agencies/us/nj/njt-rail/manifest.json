@@ -1,0 +1,400 @@
+{
+  "id": "njt-rail",
+  "name": "NJ TRANSIT Rail",
+  "shortName": "NJT Rail",
+  "serviceArea": "New Jersey, New York Penn Station, Rockland and Orange counties, and Philadelphia",
+  "brandColor": "#1A2B57",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nj"
+  },
+  "bounds": [
+    {
+      "minLat": 40.6,
+      "maxLat": 40.86,
+      "minLon": -74.3,
+      "maxLon": -73.97
+    },
+    {
+      "minLat": 40.8,
+      "maxLat": 41.0,
+      "minLon": -74.3,
+      "maxLon": -74.0
+    },
+    {
+      "minLat": 40.95,
+      "maxLat": 41.18,
+      "minLon": -74.24,
+      "maxLon": -73.99
+    },
+    {
+      "minLat": 41.13,
+      "maxLat": 41.5,
+      "minLon": -74.72,
+      "maxLon": -74.08
+    },
+    {
+      "minLat": 40.62,
+      "maxLat": 40.94,
+      "minLon": -74.6,
+      "maxLon": -74.3
+    },
+    {
+      "minLat": 40.62,
+      "maxLat": 40.94,
+      "minLon": -74.92,
+      "maxLon": -74.55
+    },
+    {
+      "minLat": 40.5,
+      "maxLat": 40.72,
+      "minLon": -74.92,
+      "maxLon": -74.3
+    },
+    {
+      "minLat": 40.15,
+      "maxLat": 40.62,
+      "minLon": -74.78,
+      "maxLon": -74.28
+    },
+    {
+      "minLat": 40.05,
+      "maxLat": 40.55,
+      "minLon": -74.32,
+      "maxLon": -73.96
+    },
+    {
+      "minLat": 39.33,
+      "maxLat": 39.85,
+      "minLon": -75.05,
+      "maxLon": -74.4
+    },
+    {
+      "minLat": 39.76,
+      "maxLat": 40.1,
+      "minLon": -75.24,
+      "maxLon": -74.9
+    }
+  ],
+  "focus": {
+    "lat": 40.7348,
+    "lon": -74.1646
+  },
+  "cityPresets": [
+    {
+      "name": "New York Penn Station",
+      "lat": 40.75,
+      "lon": -73.9924
+    },
+    {
+      "name": "Newark Penn Station",
+      "lat": 40.7342,
+      "lon": -74.1646
+    },
+    {
+      "name": "Hoboken",
+      "lat": 40.7348,
+      "lon": -74.028
+    },
+    {
+      "name": "Secaucus Junction",
+      "lat": 40.7612,
+      "lon": -74.0758
+    },
+    {
+      "name": "Trenton",
+      "lat": 40.2185,
+      "lon": -74.7539
+    },
+    {
+      "name": "Atlantic City",
+      "lat": 39.3633,
+      "lon": -74.4415
+    }
+  ],
+  "popularSurfaceRoutes": ["10", "11", "7", "16", "5", "3", "14", "8", "6", "1", "15"],
+  "modes": ["rail"],
+  "stationService": {
+    "routeType": "rail"
+  },
+  "attribution": {
+    "name": "NJ TRANSIT",
+    "url": "https://developer.njtransit.com/terms/",
+    "license": "Data obtained from NJ TRANSIT. It may be inaccurate, incomplete or out of date. This app is not licensed, endorsed or operated by NJ TRANSIT.",
+    "licenseIsStatement": true,
+    "liveCredit": {
+      "text": "Data obtained from NJ TRANSIT. Data more than a minute old may not be real-time.",
+      "url": "https://developer.njtransit.com/terms/"
+    }
+  },
+  "staticTopology": {
+    "source": "seed",
+    "excludedRouteIds": ["4", "13", "17"],
+    "feeds": [
+      {
+        "name": "NJ TRANSIT Rail GTFS",
+        "url": "https://raildata.njtransit.com/api/GTFSRT/getGTFS",
+        "cacheFileName": "njt-rail-gtfs.zip",
+        "auth": {
+          "type": "token_login",
+          "loginUrl": "https://raildata.njtransit.com/api/GTFSRT/getToken",
+          "usernameSecretName": "FEED_NJT_API_USERNAME",
+          "secretName": "FEED_NJT_API_PASSWORD",
+          "responseTokenField": "UserToken",
+          "tokenField": "token",
+          "maxLoginsPerDay": 8
+        }
+      }
+    ],
+    "defaultColor": "#1A2B57",
+    "defaultTextColor": "#FFFFFF",
+    "additionalRouteTypes": [113]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "trip_updates",
+        "url": "https://raildata.njtransit.com/api/GTFSRT/getTripUpdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "auth": {
+          "type": "token_login",
+          "loginUrl": "https://raildata.njtransit.com/api/GTFSRT/getToken",
+          "usernameSecretName": "FEED_NJT_API_USERNAME",
+          "secretName": "FEED_NJT_API_PASSWORD",
+          "responseTokenField": "UserToken",
+          "tokenField": "token",
+          "maxLoginsPerDay": 8
+        }
+      },
+      {
+        "kind": "vehicle_positions",
+        "url": "https://raildata.njtransit.com/api/GTFSRT/getVehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "auth": {
+          "type": "token_login",
+          "loginUrl": "https://raildata.njtransit.com/api/GTFSRT/getToken",
+          "usernameSecretName": "FEED_NJT_API_USERNAME",
+          "secretName": "FEED_NJT_API_PASSWORD",
+          "responseTokenField": "UserToken",
+          "tokenField": "token",
+          "maxLoginsPerDay": 8
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://raildata.njtransit.com/api/GTFSRT/getAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "language": "en",
+      "pollIntervalSeconds": 60,
+      "auth": {
+        "type": "token_login",
+        "loginUrl": "https://raildata.njtransit.com/api/GTFSRT/getToken",
+        "usernameSecretName": "FEED_NJT_API_USERNAME",
+        "secretName": "FEED_NJT_API_PASSWORD",
+        "responseTokenField": "UserToken",
+        "tokenField": "token",
+        "maxLoginsPerDay": 8
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "3", "5", "6", "7", "8", "9", "10", "11", "14", "15", "16"],
+    "routeLineMap": {
+      "2": "3",
+      "12": "11"
+    },
+    "rules": [
+      {
+        "priority": 700,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(?=(?:is|are|has|have|will|being|remains?) (?:[\\w’'-]+ ){0,4}suspended\\b)(?<!(?<!\\b(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl|trains?|service|transit|njt)\\b[^.;!?]{0,60}\\b(?:and|or|nor) (?:[\\w'’-]+ ){0,3})\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b(?:(?!(?<!\\b(?:on|in|at|of|for|along|near|serving|by|with|to|from|via) (?:(?!(?:all|and|but|while|because|as|since|when|until)\\b)[\\w&/'’-]+ ){0,3})(?<!\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b )\\b(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl|trains?|service|transit|njt)\\b)(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.)){0,80})(?<!\\bno (?:[\\w&/-]+ ){1,5})\\b(?:is|are|has been|have been|will be|being|remains?)(?: (?!not\\b|no\\b|longer\\b)\\w+){0,2} suspended\\b",
+            "(?<!\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,120}\\b(?:on|in|at|of|for|along|near|serving|by|with|to|from|via) (?:(?!(?:all|and|but|while|because|as|since|when|until)\\b)[\\w&/'’-]+ ){0,3})(?!(?<=\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b )service\\b)\\b(?:(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl)|service|trains) suspended\\b",
+            "\\bsuspend(?:s|ing)? (?:[\\w&/-]+ ){0,5}(?:service|trains)\\b",
+            "\\bsuspension of\\b(?!(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,100}\\b(?:lifted|ended|over|rescinded)\\b)",
+            "(?<!\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,120}\\b(?:on|in|at|of|for|along|near|serving|by|with|to|from|via) (?:(?!(?:all|and|but|while|because|as|since|when|until)\\b)[\\w&/'’-]+ ){0,3})(?!(?<=\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b )service\\b)\\b(?=(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl|service|trains)\\b)(?<!(?:\\b(?:some|several|many|most|few|select|selected|certain|following|two|three|four|five|six)\\b|\\b(?=\\d{1,2}:)(?<!\\b(?:as of|at|after|since|until|before|beginning|starting|effective|from|by|around|approximately) )\\b\\d{1,2}:\\d\\d ?[ap]\\.?m\\b|\\btrains? #?\\d)(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,160})(?<!\\bno (?:[\\w&/-]+ ){0,4})\\b(?:(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl)|service(?! #?\\d)|trains(?! #?\\d))\\b(?:(?!\\btrain\\b|\\btrains #?\\d|\\bstations?\\b|(?<!\\b(?:and|or|nor) (?:[\\w'’-]+ ){0,3})\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b)(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.)){0,60}? (?:is|are|has been|have been|will be|being|remains?)(?: (?!not\\b|no\\b|longer\\b)\\w+){0,2} (?:cancell?ed|shut ?down|halted|discontinued)\\b",
+            "(?<!\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,120}\\b(?:on|in|at|of|for|along|near|serving|by|with|to|from|via) (?:(?!(?:all|and|but|while|because|as|since|when|until)\\b)[\\w&/'’-]+ ){0,3})(?!(?<=\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b )service\\b)\\b(?=(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl|service|trains)\\b)(?<!(?:\\b(?:some|several|many|most|few|select|selected|certain|following|two|three|four|five|six)\\b|\\b(?=\\d{1,2}:)(?<!\\b(?:as of|at|after|since|until|before|beginning|starting|effective|from|by|around|approximately) )\\b\\d{1,2}:\\d\\d ?[ap]\\.?m\\b|\\btrains? #?\\d)(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,160})(?<!\\b(?:offices?|stations?|rooms?|lots?|garages?|platforms?|restrooms?|entrances?|machines?)\\b(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,80})\\b(?:(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl)|service)(?: (?:rail |train )?service)? (?:is|are|has been|have been|will be|being|remains?)(?: (?!not\\b|no\\b|longer\\b)\\w+){0,2} closed\\b",
+            "(?<!\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,120}\\b(?:on|in|at|of|for|along|near|serving|by|with|to|from|via) (?:(?!(?:all|and|but|while|because|as|since|when|until)\\b)[\\w&/'’-]+ ){0,3})(?!(?<=\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b )service\\b)\\b(?=(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl|service|trains)\\b)(?<!(?:\\b(?:some|several|many|most|few|select|selected|certain|following|two|three|four|five|six)\\b|\\b(?=\\d{1,2}:)(?<!\\b(?:as of|at|after|since|until|before|beginning|starting|effective|from|by|around|approximately) )\\b\\d{1,2}:\\d\\d ?[ap]\\.?m\\b|\\btrains? #?\\d)(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,160})(?<!\\bno (?:[\\w&/-]+ ){0,4})\\b(?:(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl)|service(?! #?\\d)|trains(?! #?\\d))\\b(?:(?!\\btrain\\b|\\btrains #?\\d|\\bstations?\\b|(?<!\\b(?:and|or|nor) (?:[\\w'’-]+ ){0,3})\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b)(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.)){0,60}? (?:(?:will not|won['’]t|is not|are not|isn['’]t|aren['’]t) (?:be )?(?:currently )?(?:run|running|operate|operating|in service)\\b|(?:has|have) (?:stopped|ceased) (?:operating|running)\\b)(?! (?:via|express|local|normally|as scheduled|on (?:[\\w-]+ ){0,4}(?:schedules?|time|tracks?))\\b)",
+            "\\ball(?: [\\w&/'’-]+){0,8} (?:trains|service) (?:cancell?ed|halted)\\b",
+            "\\b(?:service|(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl)|trains) (?:has |have |will )?(?:end|ended|cease|ceased|stopped)(?: (?:service|operating|running))? (?:early|for the (?:day|night|evening|rest|remainder))\\b",
+            "\\bno (?!(?:additional|extra|added|direct|express|local|connecting)\\b)(?:[\\w&/-]+ ){0,5}?(?:trains|service)\\b(?! (?:(?:is|are|was|were|has|have|had) (?:been )?)?(?:affected|impacted|delayed|late|cancell?ed|suspended|changes?|disruptions?)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 660,
+        "match": {
+          "textPatterns": [
+            "\\btrains? #?\\d+\\b(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,200}\\b(?:cancell?ed|(?:will not|won['’]t|is not|are not|isn['’]t|aren['’]t) (?:be )?(?:currently )?(?:run|running|operate|operating|in service)\\b)",
+            "\\b(?=\\d{1,2}:)(?<!\\b(?:as of|at|after|since|until|before|beginning|starting|effective|from|by|around|approximately) )\\b\\d{1,2}:\\d\\d ?[ap]\\.?m\\b(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,160}\\b(?:cancell?ed|(?:will not|won['’]t|is not|are not|isn['’]t|aren['’]t) (?:be )?(?:currently )?(?:run|running|operate|operating|in service)\\b)",
+            "\\b(?:some|several|many|most|few|select|selected|certain|following|two|three|four|five|six)\\b(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,80}\\btrains\\b(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,60}\\b(?:cancell?ed|(?:will not|won['’]t|is not|are not|isn['’]t|aren['’]t) (?:be )?(?:currently )?(?:run|running|operate|operating|in service)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 655,
+        "match": {
+          "textPatterns": ["^\\W*(?:[\\w&/ -]{1,40} )?train #?\\d+\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 645,
+        "match": {
+          "textPatterns": [
+            "^(?=[\\s\\S]*\\bdelay)[\\s\\S]*(?:\\b(?=(?:has|have|is|are|was|were|now) )(?<!\\b(?:until|when|once|before|if)\\b(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,60})\\b(?:has|have|is|are|was|were|now)(?: (?:been|now|fully|gradually))* (?:resum(?:ed|ing)|restored|reinstated|reopened|lifted|(?:running|operating) again)\\b)",
+            "^(?=[\\s\\S]*\\bdelay)[\\s\\S]*(?:\\b(?:no longer|not|never)(?: (?:be|been|being|currently))* (?:suspended|cancell?ed|closed)\\b)",
+            "^(?=[\\s\\S]*\\bdelay)[\\s\\S]*(?:\\bno (?:[\\w&/-]+ ){0,4}(?:is|are|has been|have been) (?:suspended|cancell?ed)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 640,
+        "match": {
+          "textPatterns": [
+            "\\b(?=(?:has|have|is|are|was|were|now) )(?<!\\b(?:until|when|once|before|if)\\b(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,60})\\b(?:has|have|is|are|was|were|now)(?: (?:been|now|fully|gradually))* (?:resum(?:ed|ing)|restored|reinstated|reopened|lifted|(?:running|operating) again)\\b",
+            "\\b(?:no longer|not|never)(?: (?:be|been|being|currently))* (?:suspended|cancell?ed|closed)\\b",
+            "\\bno (?:[\\w&/-]+ ){0,4}(?:is|are|has been|have been) (?:suspended|cancell?ed)\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 630,
+        "match": {
+          "textPatterns": [
+            "\\b(?:may|might|could|possible|potential)\\b(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.){0,60}\\b(?:suspended|suspensions?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "(?<!\\bmay cause [^.]{0,80})(?<!(?<!\\b(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl|trains?|service|transit|njt)\\b[^.;!?]{0,60}\\b(?:and|or|nor) (?:[\\w'’-]+ ){0,3})\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b(?:(?!(?<!\\b(?:on|in|at|of|for|along|near|serving|by|with|to|from|via) (?:(?!(?:all|and|but|while|because|as|since|when|until)\\b)[\\w&/'’-]+ ){0,3})(?<!\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b )\\b(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl|trains?|service|transit|njt)\\b)(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.)){0,80})\\b(suspend(s|ed|ing)?|suspensions?)\\b(?<!\\b(?:has|have) suspended(?= (?:(?!\\b(?:and|or|line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl|trains?|service)\\b)[\\w&/'’-]+ ){0,3}\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b))",
+            "^(?![\\s\\S]*\\bspecial schedules\\b)[\\s\\S]*\\bno (bus |rail |regional rail |trolley |train |metro |subway )?service\\b",
+            "^(?![\\s\\S]*\\boperate on a sunday schedule\\b)[\\s\\S]*(?<!(?<!\\b(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl|trains?|service|transit|njt)\\b[^.;!?]{0,60}\\b(?:and|or|nor) (?:[\\w'’-]+ ){0,3})\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b(?:(?!(?<!\\b(?:on|in|at|of|for|along|near|serving|by|with|to|from|via) (?:(?!(?:all|and|but|while|because|as|since|when|until)\\b)[\\w&/'’-]+ ){0,3})(?<!\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b )\\b(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl|trains?|service|transit|njt)\\b)(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.)){0,80})\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+(via|on [\\w ]{1,40} (st|ave|rd|blvd|street|avenue|road)\\b))",
+            "(?<!\\b(entrance|exit|stairway|room|lot|parking)\\b[^.]{0,60})\\bstations?(?: (?:is|are|will be|has been|have been))?(?: (?:currently|temporarily))? clos(ed|ures?)\\b",
+            "\\b(trains|trolleys|buses) (will not|won['’]t|are not|do not) (be )?(stop|stopping|serve|serving)\\b",
+            "\\b(?:trains?|service) (?:is|are|will be) (?:bypassing|skipping|not stopping at)\\b",
+            "\\b(?:has|have) suspended (?:(?!\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b|(?:to|at|in|on|for|from)\\b)[\\w&/'’-]+ ){0,6}?(?:service|trains(?! #?\\d)|line|branch|corridor|shuttle)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 590,
+        "match": {
+          "textPatterns": [
+            "(?<!\\b(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl|trains?|service|transit|njt)\\b[^.;!?]{0,60}\\b(?:and|or|nor) (?:[\\w'’-]+ ){0,3})\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b(?:(?!(?<!\\b(?:on|in|at|of|for|along|near|serving|by|with|to|from|via) (?:(?!(?:all|and|but|while|because|as|since|when|until)\\b)[\\w&/'’-]+ ){0,3})(?<!\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b )\\b(?:line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl|trains?|service|transit|njt)\\b)(?:[^.;!?]|\\b(?:st|ave|rd|blvd|dr|nos?)\\.|\\b[ap]\\.m\\.)){0,80}\\bsuspended\\b",
+            "\\b(?:has|have) suspended (?:(?!\\b(?:and|or|line|branch|corridor|shuttle|coast|boonton|essex|rvl|nec|njcl|mobo|acrl|trains?|service)\\b)[\\w&/'’-]+ ){0,3}\\b(?:cross.honou?ring|fares?|tickets?|ticketing|parking|elevators?|escalators?|machines?|kiosks?|shelters?|restrooms?|offices?|garages?|benches|stairways?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textPatterns": [
+            "\\bdelays?\\b",
+            "\\bup to \\d+ minutes? late\\b",
+            "\\bdelayed\\b",
+            "\\bsingle.track"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "openingRouteNames": true,
+    "routeNames": {
+      "1": ["Atlantic City Rail Line", "Atlantic City Line", "ACRL"],
+      "2": ["Montclair-Boonton", "Montclair Boonton Line", "MOBO", "Midtown Direct"],
+      "3": ["Montclair-Boonton", "Montclair Boonton Line", "MOBO", "Midtown Direct"],
+      "5": ["Main/Bergen", "Main Line", "Main Bergen County", "Bergen County Line", "Bergen Line"],
+      "6": ["Port Jervis"],
+      "7": ["Morris & Essex", "Morris and Essex", "M&E", "Midtown Direct"],
+      "8": ["Gladstone Branch", "Gladstone Line", "Midtown Direct"],
+      "9": ["Meadowlands Rail", "Meadowlands Line"],
+      "10": ["Northeast Corridor", "NEC"],
+      "11": ["North Jersey Coast", "NJCL", "Coast Line"],
+      "12": ["North Jersey Coast", "NJCL", "Coast Line"],
+      "14": ["Pascack Valley"],
+      "15": ["Princeton Shuttle", "Princeton Branch", "Dinky"],
+      "16": ["Raritan Valley", "RVL"]
+    }
+  },
+  "routeInterpretation": {
+    "directionInference": {
+      "default": "east-west"
+    }
+  },
+  "routeShortNames": {
+    "1": "ATLC",
+    "2": "MOBO",
+    "3": "MOBO",
+    "5": "M/B",
+    "6": "PJ",
+    "7": "M&E",
+    "8": "GLAD",
+    "9": "MRL",
+    "10": "NEC",
+    "11": "NJCL",
+    "12": "NJCL",
+    "14": "PASC",
+    "15": "PRIN",
+    "16": "RARV"
+  }
+}

@@ -4954,6 +4954,17 @@
       },
       "tripBuckets": 1
     },
+    "njt-rail": {
+      "sourceHash": "4b1c9dc5fe1c0d4a49e5224d103babb61cd834c52ac71218162aabfd7d2c6150",
+      "generation": "3bd70498e38f69fc9088b540863343147ce36676ca7481c15b81df3d6b9cd2a5",
+      "trips": {
+        "0": {
+          "hash": "4c5a47928fc2d9cbd147a0c4f7cea791f8aa05fb9872f80506022d040568ffe2",
+          "bytes": 9973
+        }
+      },
+      "tripBuckets": 1
+    },
     "norta": {
       "sourceHash": "f15aa85da47783a15322899bc91be76fb731348a4c1947255449dcbadbb1a69e",
       "generation": "94759e5c9a53ebf9cfc7d5405fd3b89e8542a0a1f4031341146aab501555c9f7",

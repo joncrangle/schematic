@@ -236,6 +236,11 @@
           "agencyId": "somerset-county-transportation",
           "stationId": "new-brunswick",
           "stationName": "New Brunswick Train Station"
+        },
+        {
+          "agencyId": "njt-rail",
+          "stationId": "new-brunswick",
+          "stationName": "New Brunswick"
         }
       ]
     },
@@ -1102,6 +1107,36 @@
           "agencyId": "path",
           "stationId": "newark",
           "stationName": "Newark"
+        },
+        {
+          "agencyId": "njt-rail",
+          "stationId": "newark-penn-station",
+          "stationName": "Newark Penn Station"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Newark (NJ)",
+          "feedStopIds": ["96f408ea-c731-4fb3-a9d3-721f7cf31dd1"]
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Newark (Raymond Plaza W)",
+          "feedStopIds": ["042e89d1-a76d-4d83-96cc-f0b3cd6eb5e2"]
+        }
+      ]
+    },
+    {
+      "id": "amtrak-njt-rail-newark-airport",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "Newark Liberty International Airport",
+          "feedStopIds": ["EWR"]
+        },
+        {
+          "agencyId": "njt-rail",
+          "stationId": "newark-liberty-airport",
+          "stationName": "Newark Liberty Airport"
         }
       ]
     },
@@ -1181,6 +1216,11 @@
           "agencyId": "lirr",
           "stationName": "Penn Station",
           "stationId": "penn-station"
+        },
+        {
+          "agencyId": "njt-rail",
+          "stationId": "new-york-penn-station",
+          "stationName": "New York Penn Station"
         }
       ],
       "badgeOffsets": {
