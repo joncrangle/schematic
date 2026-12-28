@@ -735,7 +735,7 @@
     ]
   },
   {
-    "id": "ac-transit-bart-pittsburgpoint",
+    "id": "ac-transit-bart-tri-delta-transit-pittsburgpointbart",
     "endpoints": [
       {
         "agencyId": "ac-transit",
@@ -748,8 +748,29 @@
         "agencyId": "bart",
         "stationName": "Pittsburg / Bay Point",
         "stationId": "pittsburg-bay-point"
+      },
+      {
+        "agencyId": "tri-delta-transit",
+        "stationName": "Pittsburg/Bay Point BART",
+        "stationId": "pittsburg-bay-point-bart",
+        "feedStopIds": [
+          "162",
+          "163",
+          "164",
+          "625"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "tri-delta-transit": {
+        "dx": 59.5,
+        "dy": 28
+      },
+      "bart": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "ac-transit-bart-rockridgebart",
@@ -2410,7 +2431,7 @@
     }
   },
   {
-    "id": "bart-soltrans-concord",
+    "id": "bart-soltrans-tri-delta-transit-concord",
     "endpoints": [
       {
         "agencyId": "bart",
@@ -2421,6 +2442,11 @@
         "agencyId": "soltrans",
         "stationName": "Concord Station",
         "stationId": "concord"
+      },
+      {
+        "agencyId": "tri-delta-transit",
+        "stationName": "Concord BART",
+        "stationId": "concord-bart"
       }
     ],
     "badgeOffsets": {
@@ -2429,8 +2455,14 @@
         "dy": 36
       },
       "bart": {
-        "dx": -68.9,
-        "dy": 0
+        "dx": -73,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "tri-delta-transit": {
+        "dx": -69,
+        "dy": -36,
+        "layout": "vertical"
       }
     }
   },
@@ -2447,6 +2479,51 @@
         "stationName": "North Concord Station",
         "feedStopIds": [
           "578"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bart-tri-delta-transit-antioch",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Antioch",
+        "stationId": "antioch"
+      },
+      {
+        "agencyId": "tri-delta-transit",
+        "stationName": "Antioch BART",
+        "stationId": "antioch-bart"
+      }
+    ],
+    "badgeOffsets": {
+      "tri-delta-transit": {
+        "dx": 59.5,
+        "dy": 28
+      },
+      "bart": {
+        "dx": 72.75,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "bart-tri-delta-transit-pittsburgcenter",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Pittsburg Center",
+        "stationId": "pittsburg-center"
+      },
+      {
+        "agencyId": "tri-delta-transit",
+        "stationName": "Railroad Ave & Bliss Ave",
+        "feedStopIds": [
+          "125",
+          "126",
+          "733",
+          "765"
         ]
       }
     ]
@@ -15772,6 +15849,23 @@
         "agencyId": "victor-valley-transit",
         "stationName": "Cal State San Bernardino",
         "stationId": "csusb"
+      }
+    ]
+  },
+  {
+    "id": "tri-delta-transit-westcat-vamedicalcenter",
+    "endpoints": [
+      {
+        "agencyId": "tri-delta-transit",
+        "stationName": "Muir Rd & Veterans Dr",
+        "feedStopIds": [
+          "563"
+        ]
+      },
+      {
+        "agencyId": "westcat",
+        "stationName": "VA Medical Center",
+        "stationId": "va-martinez"
       }
     ]
   },
