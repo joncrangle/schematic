@@ -15,10 +15,12 @@ const LATE_MS = 3 * 60_000;
 const NUMBERS = String.raw`#?\d+(?:(?:\s*,\s*|\s*&\s*|\s+)(?:and\s+)?#?\d+)*`;
 /**
  * A whole sentence opening "SWS #805 will not operate today". The clause must end there, because
- * "will not operate via", "between" or "tomorrow" leaves the train running today.
+ * "will not operate via", "between" or "tomorrow" leaves the train running today. The train's
+ * own times may come between: "train #1271, scheduled to depart Hub at 5:35 PM, will not operate".
  */
 const CANCELLATION = new RegExp(
-  String.raw`(?:^|[.!\n]\s*)(?:[A-Z]+(?:-[A-Z]+)?\s+)?(?:trains?\s+(?:nos?\.?\s+)?|(?=#))(${NUMBERS})\s+` +
+  String.raw`(?:^|[.!\n]\s*)(?:[A-Z]+(?:-[A-Z]+)?\s+)?(?:trains?\s+(?:nos?\.?\s+)?|(?=#))(${NUMBERS})` +
+    String.raw`(?:\s*,\s*scheduled\s+to\s+[^,.!?\n]{1,120},)?\s+` +
     String.raw`(?:will\s+not\s+(?:operate|run)|(?:is|are|has\s+been|have\s+been)\s+(?:cancell?ed|annulled))` +
     String.raw`(?:\s+today)?(?=\s*(?:[.,;:!]|-\s|$|due\s+to\b))`,
   "giu",

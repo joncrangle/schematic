@@ -153,6 +153,10 @@ it("marks the card stale when either feed can't be read, adding no rows without 
 
 it.each([
   ["Trains #804 and #806 are cancelled due to a signal problem", ["804", "806"]],
+  [
+    "Train #804, scheduled to depart Hub at 5:35 PM, will not operate due to a crew shortage. Train #806, scheduled to depart Hub at 6:05 PM will accommodate passengers.",
+    ["804"],
+  ],
   ["Train 804 will not operate between Hub and Union", []],
   ["Train 804 will not operate tomorrow", []],
   ["Passengers for train 804 will not operate doors", []],
