@@ -1143,6 +1143,8 @@ import coastManifestRaw from "./us/nh/coast/manifest.json";
 import coastSchematicRaw from "./us/nh/coast/schematic.json";
 import lexpressManifestRaw from "./us/ma/lexpress/manifest.json";
 import lexpressSchematicRaw from "./us/ma/lexpress/schematic.json";
+import uchraManifestRaw from "./us/tn/uchra/manifest.json";
+import uchraSchematicRaw from "./us/tn/uchra/schematic.json";
 import ezrideManifestRaw from "./us/ma/ezride/manifest.json";
 import ezrideSchematicRaw from "./us/ma/ezride/schematic.json";
 import jasperTransitManifestRaw from "./ca/ab/jasper-transit/manifest.json";
@@ -1792,6 +1794,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(jtranManifestRaw, jtranSchematicRaw),
   lazyDefinition(coastManifestRaw, coastSchematicRaw),
   lazyDefinition(lexpressManifestRaw, lexpressSchematicRaw),
+  lazyDefinition(uchraManifestRaw, uchraSchematicRaw),
   lazyDefinition(ezrideManifestRaw, ezrideSchematicRaw),
   lazyDefinition(gatraManifestRaw, gatraSchematicRaw),
   lazyDefinition(jasperTransitManifestRaw, jasperTransitSchematicRaw),
