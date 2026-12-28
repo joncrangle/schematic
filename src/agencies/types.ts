@@ -2502,6 +2502,8 @@ export const StaticTopologySourceSchema = Schema.Struct({
         id: NonBlankStringSchema,
         shortName: NonBlankStringSchema,
         longName: NonBlankStringSchema,
+        /** Timetable stops the service calls at, so boards there keep its departures. */
+        stopIds: Schema.optional(NonEmptyStringArraySchema),
       }),
     ),
   ),

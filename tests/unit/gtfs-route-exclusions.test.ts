@@ -57,3 +57,22 @@ describe("GTFS route label colours", () => {
     expect(topology.routes[0]).toMatchObject({ color: `#${color}`, text_color: "#000000" });
   });
 });
+
+describe("GTFS vehicle-only service stops", () => {
+  const listing = (stopIds: [string, ...string[]]) =>
+    deriveGtfsProjectionConfig(
+      { id: "fictional", modes: ["bus"] },
+      { vehicleOnlyRoutes: [{ id: "extra", shortName: "X", longName: "Extra", stopIds }] },
+    );
+
+  it("keeps the service on the stops it lists", async () => {
+    const topology = await projectGtfsTopology([archive], listing(["shared"]));
+    expect(topology.stop_routes).toContainEqual(
+      expect.objectContaining({ stop_id: "shared", route_id: "extra" }),
+    );
+  });
+
+  it("fails when a listed stop is gone", async () => {
+    await expect(projectGtfsTopology([archive], listing(["gone"]))).rejects.toThrow("gone");
+  });
+});
