@@ -186,6 +186,33 @@
     }
   },
   {
+    "id": "marble-valley-regional-transit-moover-vermont-translines-manchester",
+    "endpoints": [
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Chittenden Bank Manchester",
+        "feedStopIds": [
+          "769847",
+          "769899"
+        ]
+      },
+      {
+        "agencyId": "moover",
+        "stationName": "Walgreens",
+        "feedStopIds": [
+          "3449323",
+          "3449921",
+          "4249212"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Manchester",
+        "stationId": "manchester"
+      }
+    ]
+  },
+  {
     "id": "marble-valley-regional-transit-tri-valley-transit-brandon",
     "endpoints": [
       {
@@ -296,13 +323,30 @@
     ]
   },
   {
-    "id": "moover-tri-valley-transit-hanoverdhmc",
+    "id": "moover-tri-valley-transit-hanoverdhmc-b33c760294a5",
     "endpoints": [
       {
         "agencyId": "moover",
         "stationName": "DHMC East Entrance",
         "feedStopIds": [
           "771578"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Hanover / DHMC",
+        "stationId": "hanover"
+      }
+    ]
+  },
+  {
+    "id": "moover-tri-valley-transit-hanoverdhmc-c78aa743c027",
+    "endpoints": [
+      {
+        "agencyId": "moover",
+        "stationName": "Webster Hall",
+        "feedStopIds": [
+          "771564"
         ]
       },
       {
