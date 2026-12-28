@@ -785,6 +785,18 @@
   "exclusions": [
     {
       "left": {
+        "agencyId": "santa-clara-vta",
+        "stationName": "San Antonio at Miller",
+        "feedStopIds": ["692"]
+      },
+      "right": {
+        "agencyId": "stanford-marguerite",
+        "stationName": "On California Street @ Pacchetti Way",
+        "feedStopIds": ["223"]
+      }
+    },
+    {
+      "left": {
         "agencyId": "golden-gate-transit",
         "stationName": "Almonte Blvd & Rosemont Ave"
       },
@@ -990,6 +1002,12 @@
       "stationId": "rohnert-park",
       "stationName": "Rohnert Park Expy Bus Pad"
     },
+    {
+      "agencyId": "mvgo",
+      "stationName": "San Antonio & California (NB)",
+      "feedStopIds": ["61266"]
+    },
+    { "agencyId": "mvgo", "stationId": "san-antonio", "stationName": "San Antonio at Miller" },
     { "agencyId": "smart", "stationId": "santa-rosa-north", "stationName": "Santa Rosa North" },
     {
       "agencyId": "santa-rosa-citybus",
