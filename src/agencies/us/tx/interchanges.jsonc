@@ -346,5 +346,143 @@
         ]
       }
     ]
+  },
+  {
+    "id": "metro-mcallen-valley-metro-rgv-doctorshospital-a5f11ec65432",
+    "endpoints": [
+      {
+        "agencyId": "metro-mcallen",
+        "stationName": "McColl & Dove",
+        "feedStopIds": [
+          "390",
+          "391",
+          "419"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-rgv",
+        "stationName": "Doctors Hospital",
+        "stationId": "doctors-hospital"
+      }
+    ]
+  },
+  {
+    "id": "metro-mcallen-valley-metro-rgv-doctorshospital-cc6e68fe7eb9",
+    "endpoints": [
+      {
+        "agencyId": "metro-mcallen",
+        "stationName": "McColl & Cardinal",
+        "feedStopIds": [
+          "415"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-rgv",
+        "stationName": "Doctors Hospital",
+        "stationId": "doctors-hospital"
+      }
+    ]
+  },
+  {
+    "id": "metro-mcallen-valley-metro-rgv-stcnursingalliedhealth",
+    "endpoints": [
+      {
+        "agencyId": "metro-mcallen",
+        "stationName": "Vermont & McColl",
+        "feedStopIds": [
+          "299"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-rgv",
+        "stationName": "STC Nursing & Allied Health",
+        "stationId": "nursing-campus"
+      }
+    ]
+  },
+  {
+    "id": "metro-mcallen-valley-metro-rgv-stcpecancampus",
+    "endpoints": [
+      {
+        "agencyId": "metro-mcallen",
+        "stationName": "Pecan & 31st",
+        "feedStopIds": [
+          "171",
+          "187",
+          "474"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-rgv",
+        "stationName": "STC Pecan Campus",
+        "stationId": "stc-pecan"
+      }
+    ]
+  },
+  {
+    "id": "metro-mcallen-valley-metro-rgv-trentoncynthia",
+    "endpoints": [
+      {
+        "agencyId": "metro-mcallen",
+        "stationName": "Trenton & Cynthia",
+        "stationId": "trenton-cynthia",
+        "feedStopIds": [
+          "394",
+          "414"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-rgv",
+        "stationName": "Walmart at Trenton",
+        "stationId": "trenton",
+        "feedStopIds": [
+          "TL-10",
+          "TL-3"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "valley-metro-rgv": {
+        "dx": -88.15,
+        "dy": 0
+      },
+      "metro-mcallen": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "metro-mcallen-valley-metro-rgv-wuniversitydr",
+    "endpoints": [
+      {
+        "agencyId": "metro-mcallen",
+        "stationName": "W. University Dr",
+        "stationId": "university-dr"
+      },
+      {
+        "agencyId": "valley-metro-rgv",
+        "stationName": "Edinburg Terminal",
+        "stationId": "edinburg",
+        "feedStopIds": [
+          "TL-175",
+          "TL-207",
+          "TL-208",
+          "TL-21",
+          "TL-22"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "valley-metro-rgv": {
+        "dx": -94,
+        "dy": -44,
+        "layout": "vertical"
+      },
+      "metro-mcallen": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   }
 ]
