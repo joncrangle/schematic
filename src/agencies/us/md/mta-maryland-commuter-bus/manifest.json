@@ -177,6 +177,20 @@
   ],
   "alertInterpretation": {
     "datedSentencesTimezone": "America/New_York",
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "textPatterns": [
+            "\\bwill not serve the following stops? on routes? \\d(?![\\s\\S]*\\b(suspended|cancell?ed|not (operate|operating|run|running)|no (bus )?service)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
     "statedClosures": [
       {
         "date": "2026-12-25",
