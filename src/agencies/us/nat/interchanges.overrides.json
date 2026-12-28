@@ -36,6 +36,19 @@
   ],
   "hubs": [
     {
+      "id": "amtrak-frta-pvta-northampton",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Northampton", "feedStopIds": ["NHT"] },
+        { "agencyId": "frta", "stationId": "northampton", "stationName": "Northampton" },
+        {
+          "agencyId": "pvta",
+          "stationId": "northampton",
+          "stationName": "Northampton",
+          "feedStopIds": ["249", "251", "254", "259", "6260"]
+        }
+      ]
+    },
+    {
       "id": "flixbus-us-ellensburg-central-transit-i90west",
       "endpoints": [
         {

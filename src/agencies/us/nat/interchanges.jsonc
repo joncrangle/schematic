@@ -2208,6 +2208,43 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-frta-pvta-greenfieldamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Greenfield Amtrak Station",
+        "feedStopIds": [
+          "GFD"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Greenfield John Olver Transit Ctr",
+        "feedStopIds": [
+          "44f6332a-c04e-4fc0-a1d8-a77121aacdcb"
+        ]
+      },
+      {
+        "agencyId": "frta",
+        "stationName": "JWO Transit Center",
+        "stationId": "jwo",
+        "feedStopIds": [
+          "105301",
+          "105303",
+          "105304",
+          "105314"
+        ]
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "John W. Olver Transit Center",
+        "feedStopIds": [
+          "8032"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-galesburg-transit-galesburgamtrak",
     "endpoints": [
       {
@@ -3848,32 +3885,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-pvta-greenfieldamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Greenfield Amtrak Station",
-        "feedStopIds": [
-          "GFD"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Greenfield John Olver Transit Ctr",
-        "feedStopIds": [
-          "44f6332a-c04e-4fc0-a1d8-a77121aacdcb"
-        ]
-      },
-      {
-        "agencyId": "pvta",
-        "stationName": "John W. Olver Transit Center",
-        "feedStopIds": [
-          "8032"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-pvta-springfield",
     "endpoints": [
       {
@@ -5331,6 +5342,52 @@
       "metrolink": {
         "dx": 0,
         "dy": 28
+      }
+    }
+  },
+  {
+    "id": "amtrak-frta-pvta-northampton",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Northampton",
+        "feedStopIds": [
+          "NHT"
+        ]
+      },
+      {
+        "agencyId": "frta",
+        "stationName": "Northampton",
+        "stationId": "northampton"
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "Northampton",
+        "stationId": "northampton",
+        "feedStopIds": [
+          "249",
+          "251",
+          "254",
+          "259",
+          "6260"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Northampton (Northampton Market)",
+        "feedStopIds": [
+          "e419039e-fa95-4484-8b64-80aed2e5e8fc"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "pvta": {
+        "dx": -55.5,
+        "dy": -28
+      },
+      "frta": {
+        "dx": -53.5,
+        "dy": 0
       }
     }
   },
@@ -7224,30 +7281,6 @@
           "438",
           "445",
           "6811"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-pvta-northampton",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Northampton",
-        "feedStopIds": [
-          "NHT"
-        ]
-      },
-      {
-        "agencyId": "pvta",
-        "stationName": "Northampton",
-        "stationId": "northampton",
-        "feedStopIds": [
-          "249",
-          "251",
-          "254",
-          "259",
-          "6260"
         ]
       }
     ]
@@ -11503,23 +11536,6 @@
         "agencyId": "pueblo-transit",
         "stationName": "Transit Center",
         "stationId": "transit-center"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-pvta-northampton",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Northampton (Northampton Market)",
-        "feedStopIds": [
-          "e419039e-fa95-4484-8b64-80aed2e5e8fc"
-        ]
-      },
-      {
-        "agencyId": "pvta",
-        "stationName": "Northampton",
-        "stationId": "northampton"
       }
     ]
   },
