@@ -1,0 +1,1063 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1500,
+  "lines": [
+    {
+      "id": "4",
+      "name": "Walnut Creek BART/Broadway Plaza",
+      "color": "#46A076",
+      "points": [
+        {
+          "x": 560,
+          "y": 920
+        },
+        {
+          "x": 440,
+          "y": 920
+        },
+        {
+          "x": 440,
+          "y": 1040
+        },
+        {
+          "x": 560,
+          "y": 1040
+        },
+        {
+          "x": 560,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Lafayette BART/Orinda BART",
+      "color": "#006493",
+      "points": [
+        {
+          "x": 320,
+          "y": 920
+        },
+        {
+          "x": 320,
+          "y": 980
+        },
+        {
+          "x": 220,
+          "y": 1080
+        },
+        {
+          "x": 120,
+          "y": 980
+        },
+        {
+          "x": 120,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "DVC/Walnut Creek BART",
+      "color": "#006493",
+      "points": [
+        {
+          "x": 520,
+          "y": 480
+        },
+        {
+          "x": 520,
+          "y": 620
+        },
+        {
+          "x": 660,
+          "y": 760
+        },
+        {
+          "x": 680,
+          "y": 760
+        },
+        {
+          "x": 560,
+          "y": 880
+        },
+        {
+          "x": 560,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Concord BART/Clayton Rd",
+      "color": "#006493",
+      "points": [
+        {
+          "x": 960,
+          "y": 480
+        },
+        {
+          "x": 1100,
+          "y": 480
+        },
+        {
+          "x": 1220,
+          "y": 600
+        },
+        {
+          "x": 1260,
+          "y": 600
+        },
+        {
+          "x": 1360,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Concord BART/Pleasant Hill BART",
+      "color": "#46A076",
+      "points": [
+        {
+          "x": 680,
+          "y": 760
+        },
+        {
+          "x": 800,
+          "y": 760
+        },
+        {
+          "x": 880,
+          "y": 640
+        },
+        {
+          "x": 960,
+          "y": 560
+        },
+        {
+          "x": 960,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Concord BART/Walnut Creek BART",
+      "color": "#46A076",
+      "points": [
+        {
+          "x": 560,
+          "y": 920
+        },
+        {
+          "x": 680,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 880,
+          "y": 640
+        },
+        {
+          "x": 880,
+          "y": 560
+        },
+        {
+          "x": 960,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Concord BART/Pleasant Hill BART",
+      "color": "#006493",
+      "points": [
+        {
+          "x": 680,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 860
+        },
+        {
+          "x": 1220,
+          "y": 860
+        },
+        {
+          "x": 1220,
+          "y": 600
+        },
+        {
+          "x": 1240,
+          "y": 360
+        },
+        {
+          "x": 1120,
+          "y": 360
+        },
+        {
+          "x": 960,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Martinez Amtrak/Concord BART",
+      "color": "#46A076",
+      "points": [
+        {
+          "x": 960,
+          "y": 480
+        },
+        {
+          "x": 880,
+          "y": 640
+        },
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 320,
+          "y": 200
+        },
+        {
+          "x": 200,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Concord BART/North Concord BART",
+      "color": "#006493",
+      "points": [
+        {
+          "x": 960,
+          "y": 480
+        },
+        {
+          "x": 1020,
+          "y": 300
+        },
+        {
+          "x": 1020,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "DVC/Concord BART",
+      "color": "#006493",
+      "points": [
+        {
+          "x": 520,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Walnut Creek BART/San Ramon",
+      "color": "#006493",
+      "points": [
+        {
+          "x": 560,
+          "y": 920
+        },
+        {
+          "x": 760,
+          "y": 920
+        },
+        {
+          "x": 760,
+          "y": 1100
+        },
+        {
+          "x": 880,
+          "y": 1220
+        },
+        {
+          "x": 1000,
+          "y": 1340
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "name": "Concord BART/Amtrak",
+      "color": "#006493",
+      "points": [
+        {
+          "x": 200,
+          "y": 200
+        },
+        {
+          "x": 440,
+          "y": 200
+        },
+        {
+          "x": 560,
+          "y": 320
+        },
+        {
+          "x": 720,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "name": "Dublin/Pleasanton BART/San Ramon",
+      "color": "#006493",
+      "points": [
+        {
+          "x": 1000,
+          "y": 1340
+        },
+        {
+          "x": 1100,
+          "y": 1340
+        },
+        {
+          "x": 1220,
+          "y": 1400
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "martinez",
+      "name": "Martinez Amtrak",
+      "x": 200,
+      "y": 200,
+      "lines": ["16", "28"],
+      "label": {
+        "x": 200,
+        "y": 168,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pacheco-center",
+      "name": "Pacheco / Center",
+      "x": 560,
+      "y": 320,
+      "lines": ["28"],
+      "label": {
+        "x": 532,
+        "y": 314,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-concord-bart",
+      "name": "North Concord BART",
+      "x": 1020,
+      "y": 160,
+      "lines": ["17"],
+      "label": {
+        "x": 1048,
+        "y": 166,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "olivera-grant",
+      "name": "Olivera / Grant",
+      "x": 1020,
+      "y": 300,
+      "lines": ["17"],
+      "label": {
+        "x": 1048,
+        "y": 306,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dvc",
+      "name": "Diablo Valley College",
+      "x": 520,
+      "y": 480,
+      "lines": ["9", "20"],
+      "label": {
+        "x": 492,
+        "y": 486,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "concord-bart",
+      "name": "Concord BART",
+      "x": 960,
+      "y": 480,
+      "lines": ["10", "11", "14", "15", "16", "17", "20", "28"],
+      "label": {
+        "x": 988,
+        "y": 466,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "willow-pass-landana",
+      "name": "Landana / Willow Pass",
+      "x": 1240,
+      "y": 360,
+      "lines": ["15"],
+      "label": {
+        "x": 1240,
+        "y": 332,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clayton-denkinger",
+      "name": "Clayton / Denkinger",
+      "x": 1220,
+      "y": 600,
+      "lines": ["10", "15"],
+      "label": {
+        "x": 1248,
+        "y": 590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington-clayton",
+      "name": "Washington / Clayton",
+      "x": 1360,
+      "y": 700,
+      "lines": ["10"],
+      "label": {
+        "x": 1360,
+        "y": 736,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "monument-oak-grove",
+      "name": "Monument / Oak Grove",
+      "x": 880,
+      "y": 640,
+      "lines": ["11", "14", "16"],
+      "label": {
+        "x": 908,
+        "y": 672,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pleasant-hill-bart",
+      "name": "Pleasant Hill BART",
+      "x": 680,
+      "y": 760,
+      "lines": ["9", "11", "14", "15"],
+      "label": {
+        "x": 708,
+        "y": 790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walnut-creek-bart",
+      "name": "Walnut Creek BART",
+      "x": 560,
+      "y": 920,
+      "lines": ["4", "9", "14", "21"],
+      "label": {
+        "x": 590,
+        "y": 912,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broadway-plaza",
+      "name": "Broadway Plaza",
+      "x": 440,
+      "y": 1040,
+      "lines": ["4"],
+      "label": {
+        "x": 412,
+        "y": 1046,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lafayette-bart",
+      "name": "Lafayette BART",
+      "x": 320,
+      "y": 920,
+      "lines": ["6"],
+      "label": {
+        "x": 320,
+        "y": 888,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "moraga-library",
+      "name": "Moraga Library",
+      "x": 220,
+      "y": 1080,
+      "lines": ["6"],
+      "label": {
+        "x": 220,
+        "y": 1118,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "orinda-bart",
+      "name": "Orinda BART",
+      "x": 120,
+      "y": 920,
+      "lines": ["6"],
+      "label": {
+        "x": 120,
+        "y": 888,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alamo-plaza",
+      "name": "Alamo Plaza",
+      "x": 760,
+      "y": 1100,
+      "lines": ["21"],
+      "label": {
+        "x": 732,
+        "y": 1106,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "danville",
+      "name": "Danville",
+      "x": 880,
+      "y": 1220,
+      "lines": ["21"],
+      "label": {
+        "x": 852,
+        "y": 1226,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-ramon",
+      "name": "San Ramon Transit Center",
+      "x": 1000,
+      "y": 1340,
+      "lines": ["21", "35"],
+      "label": {
+        "x": 972,
+        "y": 1352,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dublin-pleasanton-bart",
+      "name": "Dublin / Pleasanton BART",
+      "x": 1220,
+      "y": 1400,
+      "lines": ["35"],
+      "label": {
+        "x": 1220,
+        "y": 1436,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "4": ["walnut-creek-bart", "broadway-plaza"],
+    "6": ["lafayette-bart", "moraga-library", "orinda-bart"],
+    "9": ["dvc", "pleasant-hill-bart", "walnut-creek-bart"],
+    "10": ["concord-bart", "clayton-denkinger", "washington-clayton"],
+    "11": ["pleasant-hill-bart", "monument-oak-grove", "concord-bart"],
+    "14": ["walnut-creek-bart", "pleasant-hill-bart", "monument-oak-grove", "concord-bart"],
+    "15": ["pleasant-hill-bart", "clayton-denkinger", "willow-pass-landana", "concord-bart"],
+    "16": ["concord-bart", "monument-oak-grove", "martinez"],
+    "17": ["concord-bart", "olivera-grant", "north-concord-bart"],
+    "20": ["dvc", "concord-bart"],
+    "21": ["walnut-creek-bart", "alamo-plaza", "danville", "san-ramon"],
+    "28": ["martinez", "pacheco-center", "concord-bart"],
+    "35": ["san-ramon", "dublin-pleasanton-bart"]
+  },
+  "stationAliases": {
+    "id:1039": "martinez",
+    "id:2285": "martinez",
+    "id:914": "pacheco-center",
+    "id:1017": "pacheco-center",
+    "id:1018": "pacheco-center",
+    "id:896": "north-concord-bart",
+    "id:897": "north-concord-bart",
+    "id:2288": "north-concord-bart",
+    "id:S3": "north-concord-bart",
+    "id:756": "olivera-grant",
+    "id:2164": "dvc",
+    "id:2168": "dvc",
+    "id:2169": "dvc",
+    "id:2170": "dvc",
+    "id:2171": "dvc",
+    "id:2172": "dvc",
+    "id:2173": "dvc",
+    "id:S6": "dvc",
+    "id:883": "concord-bart",
+    "id:885": "concord-bart",
+    "id:886": "concord-bart",
+    "id:888": "concord-bart",
+    "id:889": "concord-bart",
+    "id:890": "concord-bart",
+    "id:891": "concord-bart",
+    "id:892": "concord-bart",
+    "id:893": "concord-bart",
+    "id:894": "concord-bart",
+    "id:895": "concord-bart",
+    "id:S1": "concord-bart",
+    "id:658": "willow-pass-landana",
+    "id:659": "willow-pass-landana",
+    "id:666": "willow-pass-landana",
+    "id:531": "clayton-denkinger",
+    "id:553": "clayton-denkinger",
+    "id:853": "washington-clayton",
+    "id:857": "washington-clayton",
+    "id:710": "monument-oak-grove",
+    "id:719": "monument-oak-grove",
+    "id:735": "monument-oak-grove",
+    "id:744": "monument-oak-grove",
+    "id:1070": "pleasant-hill-bart",
+    "id:1071": "pleasant-hill-bart",
+    "id:1072": "pleasant-hill-bart",
+    "id:1073": "pleasant-hill-bart",
+    "id:1074": "pleasant-hill-bart",
+    "id:2135": "pleasant-hill-bart",
+    "id:2136": "pleasant-hill-bart",
+    "id:2137": "pleasant-hill-bart",
+    "id:S4": "pleasant-hill-bart",
+    "id:2239": "walnut-creek-bart",
+    "id:2241": "walnut-creek-bart",
+    "id:2242": "walnut-creek-bart",
+    "id:2243": "walnut-creek-bart",
+    "id:2244": "walnut-creek-bart",
+    "id:2246": "walnut-creek-bart",
+    "id:2247": "walnut-creek-bart",
+    "id:2248": "walnut-creek-bart",
+    "id:2249": "walnut-creek-bart",
+    "id:2250": "walnut-creek-bart",
+    "id:S5": "walnut-creek-bart",
+    "id:2294": "broadway-plaza",
+    "id:2295": "broadway-plaza",
+    "id:2296": "broadway-plaza",
+    "id:1162": "lafayette-bart",
+    "id:1362": "moraga-library",
+    "id:1365": "moraga-library",
+    "id:1366": "orinda-bart",
+    "id:952": "alamo-plaza",
+    "id:970": "alamo-plaza",
+    "id:960": "danville",
+    "id:1117": "danville",
+    "id:1123": "danville",
+    "id:1695": "san-ramon",
+    "id:1697": "san-ramon",
+    "id:1699": "san-ramon",
+    "id:1700": "san-ramon",
+    "id:2052": "san-ramon",
+    "id:S7": "san-ramon",
+    "id:1160": "dublin-pleasanton-bart",
+    "id:2140": "dublin-pleasanton-bart",
+    "id:2158": "dublin-pleasanton-bart",
+    "id:S2": "dublin-pleasanton-bart"
+  },
+  "badges": [
+    {
+      "line": "4",
+      "num": "4",
+      "x": 440,
+      "y": 960,
+      "color": "#46A076",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 120,
+      "y": 1040,
+      "color": "#006493",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 520,
+      "y": 560,
+      "color": "#006493",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 1310,
+      "y": 650,
+      "color": "#006493",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 810,
+      "y": 750,
+      "color": "#46A076",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 640,
+      "y": 840,
+      "color": "#46A076",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 1000,
+      "y": 860,
+      "color": "#006493",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 540,
+      "y": 420,
+      "color": "#46A076",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 960,
+      "y": 390,
+      "color": "#006493",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 720,
+      "y": 480,
+      "color": "#006493",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 760,
+      "y": 1000,
+      "color": "#006493",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "28",
+      "num": "28",
+      "x": 440,
+      "y": 200,
+      "color": "#006493",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "35",
+      "num": "35",
+      "x": 1120,
+      "y": 1340,
+      "color": "#006493",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1480,
+      "minY": 100,
+      "maxY": 1460
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.184,
+    "refLonEast": -121.9,
+    "refXWest": 120,
+    "refXEast": 1360,
+    "refLatNorth": 38.018,
+    "refLatSouth": 37.703,
+    "refYNorth": 200,
+    "refYSouth": 1400
+  },
+  "stationIndex": [
+    {
+      "id": "alamo-plaza",
+      "schematicId": "alamo-plaza",
+      "name": "Alamo Plaza",
+      "lat": 37.851508,
+      "lon": -122.033444,
+      "lines": ["21"],
+      "platformIds": ["952", "970"],
+      "departureRouteIds": ["21", "321", "623"]
+    },
+    {
+      "id": "broadway-plaza",
+      "schematicId": "broadway-plaza",
+      "name": "Broadway Plaza",
+      "lat": 37.897198,
+      "lon": -122.061463,
+      "lines": ["4"],
+      "platformIds": ["2294", "2295", "2296"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "clayton-denkinger",
+      "schematicId": "clayton-denkinger",
+      "name": "Clayton / Denkinger",
+      "lat": 37.965373,
+      "lon": -121.99443,
+      "lines": ["10", "15"],
+      "platformIds": ["531", "553"],
+      "departureRouteIds": ["10", "15", "310", "315", "612"]
+    },
+    {
+      "id": "S1",
+      "schematicId": "concord-bart",
+      "name": "Concord BART",
+      "lat": 37.973646,
+      "lon": -122.029524,
+      "lines": ["10", "11", "14", "15", "16", "17", "20", "28"],
+      "platformIds": ["883", "885", "886", "888", "889", "890", "891", "892", "893", "894", "895"],
+      "departureRouteIds": [
+        "10",
+        "11",
+        "14",
+        "15",
+        "16",
+        "17",
+        "19",
+        "20",
+        "28",
+        "310",
+        "311",
+        "314",
+        "315",
+        "320",
+        "611",
+        "612",
+        "613",
+        "615",
+        "616",
+        "91X"
+      ]
+    },
+    {
+      "id": "danville",
+      "schematicId": "danville",
+      "name": "Danville",
+      "lat": 37.823518,
+      "lon": -122.003284,
+      "lines": ["21"],
+      "platformIds": ["1117", "1123", "960"],
+      "departureRouteIds": ["21", "321"]
+    },
+    {
+      "id": "S6",
+      "schematicId": "dvc",
+      "name": "Diablo Valley College",
+      "lat": 37.970927,
+      "lon": -122.069136,
+      "lines": ["20", "9"],
+      "platformIds": ["2164", "2168", "2169", "2170", "2171", "2172", "2173"],
+      "departureRouteIds": ["18", "20", "28", "314", "316", "320", "9"]
+    },
+    {
+      "id": "dublin-pleasanton-bart",
+      "schematicId": "dublin-pleasanton-bart",
+      "name": "Dublin / Pleasanton BART",
+      "lat": 37.701623,
+      "lon": -121.89803,
+      "lines": ["35"],
+      "platformIds": ["1160", "2140", "2158"],
+      "departureRouteIds": ["335", "35", "636", "97X"]
+    },
+    {
+      "id": "1162",
+      "schematicId": "lafayette-bart",
+      "name": "Lafayette BART",
+      "lat": 37.893571,
+      "lon": -122.125128,
+      "lines": ["6"],
+      "platformIds": ["1162"],
+      "departureRouteIds": ["6", "606", "625", "626"]
+    },
+    {
+      "id": "willow-pass-landana",
+      "schematicId": "willow-pass-landana",
+      "name": "Landana / Willow Pass",
+      "lat": 37.989823,
+      "lon": -122.00535,
+      "lines": ["15"],
+      "platformIds": ["658", "659", "666"],
+      "departureRouteIds": ["15", "315", "615"]
+    },
+    {
+      "id": "martinez",
+      "schematicId": "martinez",
+      "name": "Martinez Amtrak",
+      "lat": 38.018485,
+      "lon": -122.139187,
+      "lines": ["16", "28"],
+      "platformIds": ["1039", "2285"],
+      "departureRouteIds": ["16", "18", "19", "28", "316", "98X", "99X"]
+    },
+    {
+      "id": "monument-oak-grove",
+      "schematicId": "monument-oak-grove",
+      "name": "Monument / Oak Grove",
+      "lat": 37.957036,
+      "lon": -122.038192,
+      "lines": ["11", "14", "16"],
+      "platformIds": ["710", "719", "735", "744"],
+      "departureRouteIds": ["11", "14", "16", "311", "314", "611", "613", "616"]
+    },
+    {
+      "id": "moraga-library",
+      "schematicId": "moraga-library",
+      "name": "Moraga Library",
+      "lat": 37.841046,
+      "lon": -122.123049,
+      "lines": ["6"],
+      "platformIds": ["1362", "1365"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "north-concord-bart",
+      "schematicId": "north-concord-bart",
+      "name": "North Concord BART",
+      "lat": 38.002858,
+      "lon": -122.024113,
+      "lines": ["17"],
+      "platformIds": ["2288", "896", "897"],
+      "departureRouteIds": ["17", "99X"]
+    },
+    {
+      "id": "756",
+      "schematicId": "olivera-grant",
+      "name": "Olivera / Grant",
+      "lat": 37.997683,
+      "lon": -122.042285,
+      "lines": ["17"],
+      "platformIds": ["756"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "1366",
+      "schematicId": "orinda-bart",
+      "name": "Orinda BART",
+      "lat": 37.87796,
+      "lon": -122.184319,
+      "lines": ["6"],
+      "platformIds": ["1366"],
+      "departureRouteIds": ["6", "606"]
+    },
+    {
+      "id": "pacheco-center",
+      "schematicId": "pacheco-center",
+      "name": "Pacheco / Center",
+      "lat": 37.982941,
+      "lon": -122.067597,
+      "lines": ["28"],
+      "platformIds": ["1017", "1018", "914"],
+      "departureRouteIds": ["18", "19", "28", "316", "98X"]
+    },
+    {
+      "id": "S4",
+      "schematicId": "pleasant-hill-bart",
+      "name": "Pleasant Hill BART",
+      "lat": 37.928523,
+      "lon": -122.056026,
+      "lines": ["11", "14", "15", "9"],
+      "platformIds": ["1070", "1071", "1072", "1073", "1074", "2135", "2136", "2137"],
+      "departureRouteIds": ["11", "14", "15", "18", "311", "316", "619", "7", "9"]
+    },
+    {
+      "id": "S7",
+      "schematicId": "san-ramon",
+      "name": "San Ramon Transit Center",
+      "lat": 37.770184,
+      "lon": -121.960345,
+      "lines": ["21", "35"],
+      "platformIds": ["1695", "1696", "1697", "1699", "1700", "2052"],
+      "departureRouteIds": ["21", "321", "335", "35", "636", "92X", "95X", "96X", "97X"]
+    },
+    {
+      "id": "S5",
+      "schematicId": "walnut-creek-bart",
+      "name": "Walnut Creek BART",
+      "lat": 37.905511,
+      "lon": -122.067784,
+      "lines": ["14", "21", "4", "9"],
+      "platformIds": [
+        "2239",
+        "2241",
+        "2242",
+        "2243",
+        "2244",
+        "2246",
+        "2247",
+        "2248",
+        "2249",
+        "2250"
+      ],
+      "departureRouteIds": [
+        "1",
+        "14",
+        "21",
+        "301",
+        "311",
+        "321",
+        "4",
+        "5",
+        "601",
+        "602",
+        "9",
+        "93X",
+        "95X",
+        "96X",
+        "98X"
+      ]
+    },
+    {
+      "id": "washington-clayton",
+      "schematicId": "washington-clayton",
+      "name": "Washington / Clayton",
+      "lat": 37.95083,
+      "lon": -121.95678,
+      "lines": ["10"],
+      "platformIds": ["853", "857"],
+      "departureRouteIds": ["10", "612"]
+    }
+  ]
+}
