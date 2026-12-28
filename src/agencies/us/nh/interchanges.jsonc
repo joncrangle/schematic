@@ -2,4 +2,211 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-[]
+[
+  {
+    "id": "advance-transit-amtrak-tri-valley-transit-whiteriverjunctionamtrak",
+    "endpoints": [
+      {
+        "agencyId": "advance-transit",
+        "stationName": "Veterans Park",
+        "feedStopIds": [
+          "2388367",
+          "2388371",
+          "2388373"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "White River Junction Amtrak Station",
+        "feedStopIds": [
+          "WRJ"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Windsor County Courthouse",
+        "feedStopIds": [
+          "2383138"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "advance-transit-flixbus-us-tri-valley-transit-hanoverinn",
+    "endpoints": [
+      {
+        "agencyId": "advance-transit",
+        "stationName": "Hanover Inn",
+        "stationId": "hanover",
+        "feedStopIds": [
+          "2388405",
+          "2388446",
+          "2388453",
+          "2388505",
+          "2388512",
+          "2388514",
+          "2388516",
+          "4247323"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Hanover (Hanover Inn)",
+        "feedStopIds": [
+          "1579f414-3bba-493d-8cef-644f8697cc06"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Hanover / DHMC",
+        "stationId": "hanover"
+      }
+    ],
+    "badgeOffsets": {
+      "advance-transit": {
+        "dx": -55.65,
+        "dy": 28
+      },
+      "tri-valley-transit": {
+        "dx": 97.85,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "advance-transit-flixbus-us-tri-valley-transit-whiteriverjunction",
+    "endpoints": [
+      {
+        "agencyId": "advance-transit",
+        "stationName": "Sykes Ave @ Greyhound",
+        "feedStopIds": [
+          "2388372",
+          "2388422",
+          "2388426",
+          "2555689"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "White River Junction",
+        "stationId": "white-river-junction"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "White River Junction",
+        "stationId": "white-river"
+      }
+    ],
+    "badgeOffsets": {
+      "tri-valley-transit": {
+        "dx": 0,
+        "dy": 36
+      },
+      "flixbus-us": {
+        "dx": 49.65,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "advance-transit-tri-valley-transit-bjsroute12a",
+    "endpoints": [
+      {
+        "agencyId": "advance-transit",
+        "stationName": "BJ's / Route 12A",
+        "stationId": "bjs"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Kohl's Plaza, West Lebanon",
+        "feedStopIds": [
+          "771200"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "advance-transit-tri-valley-transit-dhmc",
+    "endpoints": [
+      {
+        "agencyId": "advance-transit",
+        "stationName": "DHMC",
+        "stationId": "dhmc",
+        "feedStopIds": [
+          "2388350",
+          "2388449",
+          "2429133"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Hanover / DHMC",
+        "stationId": "hanover"
+      }
+    ],
+    "badgeOffsets": {
+      "advance-transit": {
+        "dx": 52,
+        "dy": 36,
+        "layout": "vertical"
+      },
+      "tri-valley-transit": {
+        "dx": 97.85,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "advance-transit-tri-valley-transit-lot20",
+    "endpoints": [
+      {
+        "agencyId": "advance-transit",
+        "stationName": "Lot 20",
+        "stationId": "lot20"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Colburn Hill, DHMC",
+        "feedStopIds": [
+          "770759"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "advance-transit-tri-valley-transit-walmart",
+    "endpoints": [
+      {
+        "agencyId": "advance-transit",
+        "stationName": "Walmart",
+        "stationId": "walmart"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Wal-Mart, West Lebanon",
+        "feedStopIds": [
+          "770776"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "advance-transit-tri-valley-transit-whiteriverjunction",
+    "endpoints": [
+      {
+        "agencyId": "advance-transit",
+        "stationName": "Hartford Town Hall, Opp.",
+        "feedStopIds": [
+          "2388381",
+          "2388394",
+          "2388431"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "White River Junction",
+        "stationId": "white-river"
+      }
+    ]
+  }
+]

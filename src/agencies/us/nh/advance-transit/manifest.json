@@ -1,0 +1,180 @@
+{
+  "id": "advance-transit",
+  "name": "Advance Transit",
+  "shortName": "Advance Transit",
+  "serviceArea": "Upper Valley of Vermont and New Hampshire",
+  "brandColor": "#1F4E9C",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nh"
+  },
+  "bounds": [
+    {
+      "minLat": 43.61,
+      "maxLat": 43.74,
+      "minLon": -72.36,
+      "maxLon": -72.0
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Lebanon (City Hall)",
+      "lat": 43.643,
+      "lon": -72.2515
+    },
+    {
+      "name": "Hanover (Hanover Inn)",
+      "lat": 43.7024,
+      "lon": -72.2883
+    }
+  ],
+  "popularSurfaceRoutes": ["7130", "7131", "7127", "7129", "7128", "14112", "7135", "17098"],
+  "routeShortNames": {
+    "7130": "Blue",
+    "7131": "Red",
+    "7127": "Green",
+    "7128": "Brown",
+    "7129": "Orange",
+    "14112": "Yellow",
+    "77089": "Pink",
+    "76655": "Blue-Red"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Advance Transit; Trillium Solutions, Inc.",
+    "url": "https://advancetransit.com/",
+    "license": "No explicit licence or reuse terms were found for this operator's GTFS feed or its eTransit rider data. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Advance Transit GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/advancetransit-vt-us/advancetransit-vt-us.zip",
+        "cacheFileName": "advance-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E9C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "trip_updates",
+        "url": "https://ride.advancetransit.com/trip-updates",
+        "format": "json",
+        "jsonKeys": "etransit",
+        "pollIntervalSeconds": 15
+      },
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ride.advancetransit.com/vehicle-positions",
+        "format": "json",
+        "jsonKeys": "etransit",
+        "pollIntervalSeconds": 15,
+        "unreliableVehicleFields": ["speed"]
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://ride.advancetransit.com/service-alerts",
+      "parser": "etransit-service-alerts",
+      "timestampMode": "agency-local-wall-clock",
+      "routeIds": {
+        "2": "7131"
+      },
+      "language": "en",
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Advance Transit operates Monday–Saturday, with no service on New Year’s Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, and Christmas Day.",
+        "url": "https://advancetransit.com/riding-at/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Advance Transit operates Monday–Saturday, with no service on New Year’s Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, and Christmas Day.",
+        "url": "https://advancetransit.com/riding-at/"
+      }
+    ],
+    "lineIds": [
+      "7130",
+      "7131",
+      "7127",
+      "7128",
+      "7129",
+      "14112",
+      "77089",
+      "77383",
+      "7135",
+      "76652",
+      "17098",
+      "76655"
+    ],
+    "routeNames": {
+      "7130": ["Blue Route"],
+      "7131": ["Red Route"],
+      "7127": ["Green Route"],
+      "7128": ["Brown Route"],
+      "7129": ["Orange Route"],
+      "14112": ["Yellow Route"],
+      "77089": ["Pink Route"],
+      "77383": ["Lot 9 Shuttle"],
+      "7135": ["Lot 20 Shuttle"],
+      "76652": ["Enfield-Canaan Commuter"],
+      "17098": ["Downtown Shuttle"],
+      "76655": ["Blue-Red Route"]
+    },
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\bno (bus |transit )?service\\b(?! (at|to))",
+            "\\ball (bus |transit )?(service|services|buses|routes) (is|are|will be) (suspended|cancell?ed)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textPatterns": [
+            "\\b(detour\\w*|re-?rout\\w*|delay\\w*|closed|closures?|relocated|suspended|cancell?\\w*|construction|no (\\w+ ){0,3}service)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "textPatterns": ["."]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}
