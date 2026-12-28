@@ -21,6 +21,42 @@
     ]
   },
   {
+    "id": "cobblinc-connect-douglas-sixflagsovergeorgia-746644ae43b6",
+    "endpoints": [
+      {
+        "agencyId": "cobblinc",
+        "stationName": "Six Flags Pkwy at S Service Rd",
+        "feedStopIds": [
+          "600056",
+          "920620"
+        ]
+      },
+      {
+        "agencyId": "connect-douglas",
+        "stationName": "Six Flags Over Georgia",
+        "stationId": "six-flags"
+      }
+    ]
+  },
+  {
+    "id": "cobblinc-connect-douglas-sixflagsovergeorgia-a2aca14e1eea",
+    "endpoints": [
+      {
+        "agencyId": "cobblinc",
+        "stationName": "S Service Rd at Riverside Pkwy",
+        "feedStopIds": [
+          "920207",
+          "920329"
+        ]
+      },
+      {
+        "agencyId": "connect-douglas",
+        "stationName": "Six Flags Over Georgia",
+        "stationId": "six-flags"
+      }
+    ]
+  },
+  {
     "id": "cobblinc-marta-bus-cumberlandtransfercenter",
     "endpoints": [
       {
