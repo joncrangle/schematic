@@ -82,6 +82,7 @@
         "url": "https://mtma.tripshot.com/v1/gtfs/realtime/feed/mvgo?types=TripUpdate",
         "format": "protobuf",
         "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop",
         "pollIntervalSeconds": 30
       }
     ]
