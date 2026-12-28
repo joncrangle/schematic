@@ -2169,6 +2169,12 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      * Opt-in.
      */
     stripTripIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
+    /**
+     * TripShot's `/v1/p/liveStatus`, for a tenant whose GTFS-RT puts parked coaches on rides
+     * still to run, their old positions stamped now. A fix is kept only on a ride listed as
+     * `Active`, and an unreadable list fails the vehicle read. Opt-in.
+     */
+    activeRidesFrom: Schema.optional(HttpUrlSchema),
   }).check(
     Schema.makeFilter((feed) =>
       feed.stripTripIdSuffixPattern &&

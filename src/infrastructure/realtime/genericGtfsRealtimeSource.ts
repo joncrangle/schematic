@@ -33,6 +33,7 @@ import { decodeGtfsRealtimeFeed } from "./gtfsRealtimeDecoder";
 import { gtfsRealtimeBytes } from "./gtfsRealtimePascalJson";
 import { cancelledTripsSources, dropCancelledTrips, fetchCancelledTripIds } from "./cancelledTrips";
 import {
+  keepActiveRides,
   dropsScheduleOnlyPredictions,
   keepsSkippedOrigin,
   trackedFixMaxAgeMs,
@@ -429,6 +430,14 @@ export function createGenericGtfsRealtimeSource(
                       (label === "vehicle" ? decoded.vehiclePositions : decoded.tripUpdates)
                         .length > 0,
                     () => new Error("every row was unreadable"),
+                  ),
+                  Effect.flatMap((decoded) =>
+                    feed.kind === "vehicle_positions"
+                      ? Effect.map(
+                          keepActiveRides(feed, decoded.vehiclePositions, opts),
+                          (vehiclePositions) => ({ ...decoded, vehiclePositions }),
+                        )
+                      : Effect.succeed(decoded),
                   ),
                   Effect.map((decoded) => ({
                     ...decoded,

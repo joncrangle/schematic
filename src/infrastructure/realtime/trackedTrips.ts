@@ -1,4 +1,5 @@
 import * as Effect from "effect/Effect";
+import * as Schema from "effect/Schema";
 
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import type { TripRouteLookup } from "~/domain/surface/boarding";
@@ -80,6 +81,49 @@ export function vehicleStopSequences(
   return new Map([...newest].map(([tripId, vehicle]) => [tripId, vehicle.currentStopSequence!]));
 }
 
+const LiveRides = Schema.fromJsonString(
+  Schema.Struct({
+    rides: Schema.Array(
+      Schema.Struct({ rideId: Schema.String, state: Schema.Record(Schema.String, Schema.Unknown) }),
+    ),
+  }),
+);
+
+/** The vehicles on a ride that `activeRidesFrom` lists as `Active`; all of them without it. */
+export function keepActiveRides(
+  feed: Extract<RealtimeFeedConfig, { kind: "vehicle_positions" }>,
+  vehicles: readonly LiveVehiclePosition[],
+  options: FetchDecodedFeedsOptions,
+): Effect.Effect<readonly LiveVehiclePosition[], unknown> {
+  const url = feed.activeRidesFrom;
+  if (!url) return Effect.succeed(vehicles);
+  return fetchDecodedFeeds(
+    [
+      {
+        url,
+        decode: (body: Uint8Array) =>
+          Schema.decodeUnknownEffect(LiveRides)(new TextDecoder().decode(body)),
+        mapError: (cause: unknown) => cause,
+      },
+    ],
+    options,
+  ).pipe(
+    Effect.flatMap(({ usable, firstError }) => {
+      if (firstError !== undefined) return Effect.fail(firstError);
+      // A ride ID is the trip ID and its service date.
+      const active = new Set(
+        usable
+          .flatMap((list) => list.rides)
+          .filter((ride) => "Active" in ride.state)
+          .map((ride) => ride.rideId.split(":")[0]),
+      );
+      return Effect.succeed(
+        vehicles.filter(({ tripId }) => tripId !== undefined && active.has(tripId)),
+      );
+    }),
+  );
+}
+
 export interface TrackedTripsRead {
   readonly tripIds: ReadonlySet<string>;
   readonly vehicles: readonly LiveVehiclePosition[];
@@ -123,10 +167,8 @@ export function fetchTrackedTripIds(
                 vehicleTripSource: feed.vehicleTripSource,
               }),
             ),
-            Effect.map((decoded) => ({
-              vehicles: decoded.vehiclePositions,
-              cutShort: isCutShort(bytes),
-            })),
+            Effect.flatMap((decoded) => keepActiveRides(feed, decoded.vehiclePositions, options)),
+            Effect.map((vehicles) => ({ vehicles, cutShort: isCutShort(bytes) })),
           ),
         ),
       isCutShort: (decoded: { readonly cutShort: boolean }) => decoded.cutShort,
