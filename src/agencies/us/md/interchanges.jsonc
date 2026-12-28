@@ -387,6 +387,118 @@
     }
   },
   {
+    "id": "calvert-county-transit-mta-maryland-commuter-bus-4thstreetanddaytonave",
+    "endpoints": [
+      {
+        "agencyId": "calvert-county-transit",
+        "stationName": "4th Street and Dayton Ave.",
+        "stationId": "north-beach",
+        "feedStopIds": [
+          "213459",
+          "213481",
+          "213482"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "North Beach",
+        "stationId": "north-beach"
+      }
+    ],
+    "badgeOffsets": {
+      "calvert-county-transit": {
+        "dx": 68.9,
+        "dy": 0
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "calvert-county-transit-mta-maryland-commuter-bus-dunkirkparkride",
+    "endpoints": [
+      {
+        "agencyId": "calvert-county-transit",
+        "stationName": "Dunkirk Urgent Care",
+        "feedStopIds": [
+          "209358"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Dunkirk Park & Ride",
+        "stationId": "dunkirk"
+      }
+    ]
+  },
+  {
+    "id": "calvert-county-transit-mta-maryland-commuter-bus-princefrederickparkride",
+    "endpoints": [
+      {
+        "agencyId": "calvert-county-transit",
+        "stationName": "Silverwood Apartments",
+        "feedStopIds": [
+          "209333",
+          "209343"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Prince Frederick Park & Ride",
+        "stationId": "prince-frederick"
+      }
+    ]
+  },
+  {
+    "id": "calvert-county-transit-mta-maryland-commuter-bus-stleonard",
+    "endpoints": [
+      {
+        "agencyId": "calvert-county-transit",
+        "stationName": "Route 4 SB at Ball Road",
+        "feedStopIds": [
+          "209415",
+          "216250"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "St. Leonard",
+        "stationId": "st-leonard"
+      }
+    ]
+  },
+  {
+    "id": "calvert-county-transit-mta-maryland-commuter-bus-sunderlandparkandride",
+    "endpoints": [
+      {
+        "agencyId": "calvert-county-transit",
+        "stationName": "Sunderland Park and Ride",
+        "stationId": "sunderland",
+        "feedStopIds": [
+          "209348",
+          "213455"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Sunderland Park & Ride",
+        "stationId": "sunderland"
+      }
+    ],
+    "badgeOffsets": {
+      "calvert-county-transit": {
+        "dx": -70.9,
+        "dy": 0
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": -95.85,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "cecil-transit-dart-first-state-de896de4parkride",
     "endpoints": [
       {
