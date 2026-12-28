@@ -46,6 +46,9 @@ export const SURFACE_SCHEMA_STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS topology_meta (agency_id TEXT PRIMARY KEY, last_sync INTEGER NOT NULL)`,
   // Live calls, not topology: one row per board set, replaced at most once a minute.
   `CREATE TABLE IF NOT EXISTS station_reads (agency_id TEXT NOT NULL, board_key TEXT NOT NULL, read_at INTEGER NOT NULL, calls TEXT NOT NULL, PRIMARY KEY (agency_id, board_key))`,
+  // One row per login of a feed that trades a password for a temporary, limited token, with the
+  // feeds that refuse that token.
+  `CREATE TABLE IF NOT EXISTS feed_logins (login_url TEXT PRIMARY KEY NOT NULL, token TEXT, next_login_at INTEGER NOT NULL, failures INTEGER NOT NULL DEFAULT 0, logins TEXT NOT NULL, refusals TEXT NOT NULL DEFAULT '{}', accepted TEXT NOT NULL DEFAULT '{}') WITHOUT ROWID`,
   `CREATE TABLE IF NOT EXISTS seed_topology_meta (agency_id TEXT PRIMARY KEY, feed_hash TEXT NOT NULL, table_hashes_json TEXT NOT NULL)`,
 ];
 
