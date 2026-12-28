@@ -1,0 +1,735 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1250,
+  "lines": [
+    {
+      "id": "11121",
+      "name": "Auburn to Light Rail (Watt/I-80)",
+      "color": "#A532FC",
+      "points": [
+        {
+          "x": 1050,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 750
+        },
+        {
+          "x": 450,
+          "y": 900
+        },
+        {
+          "x": 350,
+          "y": 1000
+        },
+        {
+          "x": 150,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "11120",
+      "name": "Lincoln / Sierra College",
+      "color": "#117D0E",
+      "points": [
+        {
+          "x": 300,
+          "y": 300
+        },
+        {
+          "x": 450,
+          "y": 450
+        },
+        {
+          "x": 450,
+          "y": 900
+        },
+        {
+          "x": 600,
+          "y": 750
+        }
+      ]
+    },
+    {
+      "id": "11115",
+      "name": "Highway 49",
+      "color": "#E36409",
+      "points": [
+        {
+          "x": 1050,
+          "y": 300
+        },
+        {
+          "x": 1050,
+          "y": 120
+        },
+        {
+          "x": 760,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "11119",
+      "name": "Alta/Colfax",
+      "color": "#F71111",
+      "points": [
+        {
+          "x": 1050,
+          "y": 300
+        },
+        {
+          "x": 1420,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "11117",
+      "name": "Placer Commuter Express",
+      "color": "#10CF23",
+      "points": [
+        {
+          "x": 1280,
+          "y": 300
+        },
+        {
+          "x": 1050,
+          "y": 300
+        },
+        {
+          "x": 750,
+          "y": 600
+        },
+        {
+          "x": 750,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "11116",
+      "name": "Lincoln Circulator",
+      "color": "#E3D516",
+      "points": [
+        {
+          "x": 300,
+          "y": 300
+        },
+        {
+          "x": 450,
+          "y": 450
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "light-rail-watt-i80",
+      "name": "Watt / I-80 Light Rail",
+      "x": 150,
+      "y": 1000,
+      "lines": ["11121"],
+      "label": {
+        "x": 150,
+        "y": 1038,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "louis-orlando",
+      "name": "Louis Lane & Orlando",
+      "x": 300,
+      "y": 1000,
+      "lines": ["11121"],
+      "label": {
+        "x": 300,
+        "y": 970,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "roseville-galleria",
+      "name": "Roseville Galleria",
+      "x": 450,
+      "y": 900,
+      "lines": ["11121", "11120"],
+      "label": {
+        "x": 422,
+        "y": 905,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sierra-college",
+      "name": "Sierra College",
+      "x": 600,
+      "y": 750,
+      "lines": ["11121", "11120"],
+      "label": {
+        "x": 628,
+        "y": 755,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rocklin-station",
+      "name": "Rocklin Station",
+      "x": 750,
+      "y": 600,
+      "lines": ["11117"],
+      "label": {
+        "x": 778,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "loomis-station",
+      "name": "Loomis Station",
+      "x": 850,
+      "y": 500,
+      "lines": ["11117"],
+      "label": {
+        "x": 878,
+        "y": 505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "penryn-park-and-ride",
+      "name": "Penryn Park & Ride",
+      "x": 950,
+      "y": 400,
+      "lines": ["11117"],
+      "label": {
+        "x": 978,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "auburn-station",
+      "name": "Auburn Station",
+      "x": 1050,
+      "y": 300,
+      "lines": ["11121", "11115", "11119", "11117"],
+      "label": {
+        "x": 1072,
+        "y": 345,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clipper-gap",
+      "name": "Clipper Gap Park & Ride",
+      "x": 1150,
+      "y": 300,
+      "lines": ["11117"],
+      "label": {
+        "x": 1150,
+        "y": 270,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "colfax-depot",
+      "name": "Colfax Depot",
+      "x": 1280,
+      "y": 300,
+      "lines": ["11119", "11117"],
+      "label": {
+        "x": 1280,
+        "y": 270,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alta-store",
+      "name": "Alta Store",
+      "x": 1420,
+      "y": 300,
+      "lines": ["11119"],
+      "label": {
+        "x": 1420,
+        "y": 338,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nevada-street",
+      "name": "Nevada St Theater",
+      "x": 1050,
+      "y": 210,
+      "lines": ["11115"],
+      "label": {
+        "x": 1078,
+        "y": 215,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bel-air-hwy-49",
+      "name": "Hwy 49 & Atwood",
+      "x": 1050,
+      "y": 120,
+      "lines": ["11115"],
+      "label": {
+        "x": 1078,
+        "y": 125,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dewitt-center",
+      "name": "DeWitt Center",
+      "x": 960,
+      "y": 120,
+      "lines": ["11115"],
+      "label": {
+        "x": 960,
+        "y": 158,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "target-auburn",
+      "name": "Target Auburn",
+      "x": 860,
+      "y": 120,
+      "lines": ["11115"],
+      "label": {
+        "x": 860,
+        "y": 90,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chana-park",
+      "name": "Chana Park",
+      "x": 760,
+      "y": 120,
+      "lines": ["11115"],
+      "label": {
+        "x": 760,
+        "y": 158,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "taylor-road",
+      "name": "Taylor Road Park & Ride",
+      "x": 750,
+      "y": 800,
+      "lines": ["11117"],
+      "label": {
+        "x": 778,
+        "y": 805,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "thunder-valley",
+      "name": "Thunder Valley Casino",
+      "x": 450,
+      "y": 600,
+      "lines": ["11120"],
+      "label": {
+        "x": 422,
+        "y": 605,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "twelve-bridges-library",
+      "name": "Twelve Bridges Library",
+      "x": 450,
+      "y": 450,
+      "lines": ["11120", "11116"],
+      "label": {
+        "x": 478,
+        "y": 455,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lincoln-walmart",
+      "name": "Lincoln 3rd & F St",
+      "x": 300,
+      "y": 300,
+      "lines": ["11120", "11116"],
+      "label": {
+        "x": 272,
+        "y": 305,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sacramento",
+      "name": "Sacramento J Street",
+      "x": 750,
+      "y": 1100,
+      "lines": ["11117"],
+      "label": {
+        "x": 778,
+        "y": 1105,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "11121",
+      "num": "10",
+      "x": 428,
+      "y": 958,
+      "color": "#A532FC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11120",
+      "num": "20",
+      "x": 416,
+      "y": 520,
+      "color": "#117D0E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11115",
+      "num": "30",
+      "x": 1016,
+      "y": 165,
+      "color": "#E36409",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11119",
+      "num": "40",
+      "x": 1350,
+      "y": 266,
+      "color": "#F71111",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11117",
+      "num": "60",
+      "x": 784,
+      "y": 960,
+      "color": "#10CF23",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11116",
+      "num": "70",
+      "x": 345,
+      "y": 416,
+      "color": "#E3D516",
+      "textColor": "#000000"
+    }
+  ],
+  "sequences": {
+    "11121": [
+      "auburn-station",
+      "sierra-college",
+      "roseville-galleria",
+      "louis-orlando",
+      "light-rail-watt-i80"
+    ],
+    "11120": [
+      "lincoln-walmart",
+      "twelve-bridges-library",
+      "thunder-valley",
+      "roseville-galleria",
+      "sierra-college"
+    ],
+    "11115": [
+      "auburn-station",
+      "nevada-street",
+      "bel-air-hwy-49",
+      "dewitt-center",
+      "target-auburn",
+      "chana-park"
+    ],
+    "11119": ["auburn-station", "colfax-depot", "alta-store"],
+    "11117": [
+      "colfax-depot",
+      "clipper-gap",
+      "auburn-station",
+      "penryn-park-and-ride",
+      "loomis-station",
+      "rocklin-station",
+      "taylor-road",
+      "sacramento"
+    ],
+    "11116": ["lincoln-walmart", "twelve-bridges-library"]
+  },
+  "stationAliases": {
+    "id:1006": "light-rail-watt-i80",
+    "id:1004": "louis-orlando",
+    "id:1003": "roseville-galleria",
+    "id:1002": "sierra-college",
+    "id:1005": "sierra-college",
+    "id:6004": "rocklin-station",
+    "id:6003": "loomis-station",
+    "id:6002": "penryn-park-and-ride",
+    "id:1001": "auburn-station",
+    "id:6001": "clipper-gap",
+    "id:4001": "colfax-depot",
+    "id:4002": "alta-store",
+    "id:3002": "nevada-street",
+    "id:3030": "nevada-street",
+    "id:3001": "nevada-street",
+    "id:3031": "nevada-street",
+    "id:3008": "bel-air-hwy-49",
+    "id:3033": "bel-air-hwy-49",
+    "id:3032": "dewitt-center",
+    "id:3007": "dewitt-center",
+    "id:3010": "target-auburn",
+    "id:3017": "chana-park",
+    "id:6005": "taylor-road",
+    "id:2024": "thunder-valley",
+    "id:2023": "twelve-bridges-library",
+    "id:7001": "lincoln-walmart",
+    "id:6007": "sacramento",
+    "id:6006": "sacramento",
+    "id:6008": "sacramento"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1520,
+      "minY": 50,
+      "maxY": 1170
+    },
+    "minZoom": 0.4,
+    "maxZoom": 8
+  },
+  "geoProjection": {
+    "refLonWest": -121.45,
+    "refLonEast": -120.81,
+    "refXWest": 150,
+    "refXEast": 1420,
+    "refLatNorth": 39.2,
+    "refLatSouth": 38.58,
+    "refYNorth": 120,
+    "refYSouth": 1100
+  },
+  "stationIndex": [
+    {
+      "id": "4002",
+      "schematicId": "alta-store",
+      "name": "Alta Store",
+      "lat": 39.207120438024624,
+      "lon": -120.81097209933115,
+      "lines": ["11119"],
+      "platformIds": ["4002"],
+      "departureRouteIds": ["11119"]
+    },
+    {
+      "id": "1001",
+      "schematicId": "auburn-station",
+      "name": "Auburn Station",
+      "lat": 38.903023648691,
+      "lon": -121.082895361806,
+      "lines": ["11115", "11117", "11119", "11121"],
+      "platformIds": ["1001"],
+      "departureRouteIds": ["11115", "11117", "11119", "11121"]
+    },
+    {
+      "id": "3017",
+      "schematicId": "chana-park",
+      "name": "Chana Park",
+      "lat": 38.9523568142194,
+      "lon": -121.107324269412,
+      "lines": ["11115"],
+      "platformIds": ["3017"],
+      "departureRouteIds": ["11115"]
+    },
+    {
+      "id": "6001",
+      "schematicId": "clipper-gap",
+      "name": "Clipper Gap Park & Ride",
+      "lat": 38.9688854,
+      "lon": -121.0165849,
+      "lines": ["11117"],
+      "platformIds": ["6001"],
+      "departureRouteIds": ["11117"]
+    },
+    {
+      "id": "4001",
+      "schematicId": "colfax-depot",
+      "name": "Colfax Depot",
+      "lat": 39.098854738957,
+      "lon": -120.953124647194,
+      "lines": ["11117", "11119"],
+      "platformIds": ["4001"],
+      "departureRouteIds": ["11117", "11119"]
+    },
+    {
+      "id": "dewitt-center",
+      "schematicId": "dewitt-center",
+      "name": "DeWitt Center",
+      "lat": 38.9378295785741,
+      "lon": -121.10108866242,
+      "lines": ["11115"],
+      "platformIds": ["3007", "3032"],
+      "departureRouteIds": ["11115"]
+    },
+    {
+      "id": "bel-air-hwy-49",
+      "schematicId": "bel-air-hwy-49",
+      "name": "Hwy 49 & Atwood",
+      "lat": 38.9357921355099,
+      "lon": -121.092322731609,
+      "lines": ["11115"],
+      "platformIds": ["3008", "3033"],
+      "departureRouteIds": ["11115"]
+    },
+    {
+      "id": "7001",
+      "schematicId": "lincoln-walmart",
+      "name": "Lincoln 3rd & F St",
+      "lat": 38.88908999991,
+      "lon": -121.291831880811,
+      "lines": ["11116", "11120"],
+      "platformIds": ["7001"],
+      "departureRouteIds": ["11116", "11120", "32390"]
+    },
+    {
+      "id": "6003",
+      "schematicId": "loomis-station",
+      "name": "Loomis Station",
+      "lat": 38.8221755936947,
+      "lon": -121.193596742353,
+      "lines": ["11117"],
+      "platformIds": ["6003"],
+      "departureRouteIds": ["11117"]
+    },
+    {
+      "id": "1004",
+      "schematicId": "louis-orlando",
+      "name": "Louis Lane & Orlando",
+      "lat": 38.722589,
+      "lon": -121.289597,
+      "lines": ["11121"],
+      "platformIds": ["1004"],
+      "departureRouteIds": ["11121"]
+    },
+    {
+      "id": "nevada-street",
+      "schematicId": "nevada-street",
+      "name": "Nevada St Theater",
+      "lat": 38.9066631785036,
+      "lon": -121.082323513875,
+      "lines": ["11115"],
+      "platformIds": ["3001", "3002", "3030", "3031"],
+      "departureRouteIds": ["11115"]
+    },
+    {
+      "id": "6002",
+      "schematicId": "penryn-park-and-ride",
+      "name": "Penryn Park & Ride",
+      "lat": 38.8352799767462,
+      "lon": -121.169065539971,
+      "lines": ["11117"],
+      "platformIds": ["6002"],
+      "departureRouteIds": ["11117"]
+    },
+    {
+      "id": "6004",
+      "schematicId": "rocklin-station",
+      "name": "Rocklin Station",
+      "lat": 38.7908893054601,
+      "lon": -121.23744709417,
+      "lines": ["11117"],
+      "platformIds": ["6004"],
+      "departureRouteIds": ["11117"]
+    },
+    {
+      "id": "1003",
+      "schematicId": "roseville-galleria",
+      "name": "Roseville Galleria",
+      "lat": 38.7718026642131,
+      "lon": -121.27179818035,
+      "lines": ["11120", "11121"],
+      "platformIds": ["1003"],
+      "departureRouteIds": ["11120", "11121"]
+    },
+    {
+      "id": "sacramento",
+      "schematicId": "sacramento",
+      "name": "Sacramento J Street",
+      "lat": 38.5825153419967,
+      "lon": -121.50194907547,
+      "lines": ["11117"],
+      "platformIds": ["6006", "6007", "6008"],
+      "departureRouteIds": ["11117"]
+    },
+    {
+      "id": "sierra-college",
+      "schematicId": "sierra-college",
+      "name": "Sierra College",
+      "lat": 38.7886471453983,
+      "lon": -121.215840106716,
+      "lines": ["11120", "11121"],
+      "platformIds": ["1002", "1005"],
+      "departureRouteIds": ["11120", "11121"]
+    },
+    {
+      "id": "3010",
+      "schematicId": "target-auburn",
+      "name": "Target Auburn",
+      "lat": 38.9433103059024,
+      "lon": -121.094521145547,
+      "lines": ["11115"],
+      "platformIds": ["3010"],
+      "departureRouteIds": ["11115"]
+    },
+    {
+      "id": "6005",
+      "schematicId": "taylor-road",
+      "name": "Taylor Road Park & Ride",
+      "lat": 38.7601951364815,
+      "lon": -121.258109562969,
+      "lines": ["11117"],
+      "platformIds": ["6005"],
+      "departureRouteIds": ["11117"]
+    },
+    {
+      "id": "2024",
+      "schematicId": "thunder-valley",
+      "name": "Thunder Valley Casino",
+      "lat": 38.83785161620068,
+      "lon": -121.31136361427727,
+      "lines": ["11120"],
+      "platformIds": ["2024"],
+      "departureRouteIds": ["11120"]
+    },
+    {
+      "id": "2023",
+      "schematicId": "twelve-bridges-library",
+      "name": "Twelve Bridges Library",
+      "lat": 38.8505014182032,
+      "lon": -121.290662511202,
+      "lines": ["11116", "11120"],
+      "platformIds": ["2023"],
+      "departureRouteIds": ["11116", "11120", "32390"]
+    },
+    {
+      "id": "1006",
+      "schematicId": "light-rail-watt-i80",
+      "name": "Watt / I-80 Light Rail",
+      "lat": 38.6449414686609,
+      "lon": -121.384349266923,
+      "lines": ["11121"],
+      "platformIds": ["1006"],
+      "departureRouteIds": ["11121"]
+    }
+  ]
+}
