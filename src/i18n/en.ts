@@ -398,6 +398,7 @@ export const en = {
   "{{count}}s ago": "{{count}}s ago",
   "just now": "just now",
   "Updated {{time}}": "Updated {{time}}",
+  "Updated {{dateTime}}": "Updated {{dateTime}}",
   "Updated just now": "Updated just now",
   Unavailable: "Unavailable",
   "{{count}} stale subscription removed": "{{count}} stale subscription removed",

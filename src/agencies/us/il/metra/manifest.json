@@ -114,7 +114,8 @@
     "liveCredit": {
       "text": "This app is not sponsored, affiliated, or operated by Metra",
       "url": "https://metra.com/metra-gtfs-api"
-    }
+    },
+    "showsUpdateTime": true
   },
   "staticTopology": {
     "source": "seed",

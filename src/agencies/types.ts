@@ -2920,6 +2920,8 @@ export const AttributionSchema = Schema.Struct({
   licenseIsStatement: Schema.optional(Schema.Boolean),
   /** Shown on station cards, Nearby and the route map, where the source requires it. */
   liveCredit: Schema.optional(LiveCreditSchema),
+  /** Show the date and time of the source's last update, where its terms ask for both. */
+  showsUpdateTime: Schema.optional(Schema.Literal(true)),
   translations: Schema.optional(Schema.Record(LocaleSchema, AttributionTranslationSchema)),
 });
 export type Attribution = Schema.Schema.Type<typeof AttributionSchema>;
@@ -3973,7 +3975,7 @@ export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
 export function snapshotSchema(alert: typeof AgencyAlertSchema) {
   return Schema.Struct({
     agencyId: NonBlankStringSchema,
-    /** Epoch milliseconds reported by the upstream feed header, for diagnostics only. */
+    /** Epoch milliseconds reported by the upstream feed header. It never sets freshness. */
     sourceUpdatedAt: Schema.optional(NonNegativeFiniteNumberSchema),
     generatedAt: NonNegativeFiniteNumberSchema,
     freshness: FreshnessStateSchema,
