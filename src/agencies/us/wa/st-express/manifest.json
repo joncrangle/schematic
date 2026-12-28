@@ -131,6 +131,11 @@
         "kind": "vehicle_positions",
         "url": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/vehicle-positions-for-agency/40.pb",
         "format": "protobuf",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "key",
+          "secretName": "FEED_ONEBUSAWAY_API_KEY"
+        },
         "pollIntervalSeconds": 15,
         "idNamespace": "pierce",
         "tripDirectionSource": "static"
@@ -139,6 +144,11 @@
         "kind": "trip_updates",
         "url": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/trip-updates-for-agency/40.pb",
         "format": "protobuf",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "key",
+          "secretName": "FEED_ONEBUSAWAY_API_KEY"
+        },
         "pollIntervalSeconds": 15,
         "idNamespace": "pierce",
         "tripDirectionSource": "static"
