@@ -1,0 +1,651 @@
+{
+  "viewBoxWidth": 1430,
+  "viewBoxHeight": 830,
+  "lines": [
+    {
+      "id": "1",
+      "name": "South Charleston / St. Albans",
+      "color": "#FF4D4D",
+      "points": [
+        {
+          "x": 820,
+          "y": 400
+        },
+        {
+          "x": 740,
+          "y": 480
+        },
+        {
+          "x": 520,
+          "y": 480
+        },
+        {
+          "x": 300,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Kanawha City",
+      "color": "#408080",
+      "points": [
+        {
+          "x": 820,
+          "y": 400
+        },
+        {
+          "x": 880,
+          "y": 460
+        },
+        {
+          "x": 880,
+          "y": 500
+        },
+        {
+          "x": 880,
+          "y": 600
+        },
+        {
+          "x": 1020,
+          "y": 740
+        },
+        {
+          "x": 1120,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Nitro",
+      "color": "#4E0963",
+      "points": [
+        {
+          "x": 820,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 400
+        },
+        {
+          "x": 480,
+          "y": 400
+        },
+        {
+          "x": 340,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Quincy",
+      "color": "#CA00CA",
+      "points": [
+        {
+          "x": 820,
+          "y": 400
+        },
+        {
+          "x": 920,
+          "y": 400
+        },
+        {
+          "x": 970,
+          "y": 400
+        },
+        {
+          "x": 1120,
+          "y": 550
+        },
+        {
+          "x": 1120,
+          "y": 580
+        },
+        {
+          "x": 1120,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Cross Lanes",
+      "color": "#0D7215",
+      "points": [
+        {
+          "x": 820,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 400
+        },
+        {
+          "x": 420,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Elkview",
+      "color": "#000080",
+      "points": [
+        {
+          "x": 820,
+          "y": 400
+        },
+        {
+          "x": 920,
+          "y": 400
+        },
+        {
+          "x": 1170,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Sissonville",
+      "color": "#0080FF",
+      "points": [
+        {
+          "x": 820,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Southridge",
+      "color": "#0080C0",
+      "points": [
+        {
+          "x": 820,
+          "y": 400
+        },
+        {
+          "x": 650,
+          "y": 570
+        },
+        {
+          "x": 570,
+          "y": 570
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "city-center",
+      "name": "City Center",
+      "x": 820,
+      "y": 400,
+      "lines": ["1", "2", "3", "4", "5", "6", "8", "21"],
+      "label": {
+        "x": 820,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-side",
+      "name": "Washington St. W. & Patrick",
+      "x": 640,
+      "y": 400,
+      "lines": ["3", "5", "8"],
+      "label": {
+        "x": 618,
+        "y": 428,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "camc-general",
+      "name": "CAMC General",
+      "x": 920,
+      "y": 400,
+      "lines": ["4", "6"],
+      "label": {
+        "x": 920,
+        "y": 442,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sissonville",
+      "name": "Sissonville",
+      "x": 640,
+      "y": 80,
+      "lines": ["8"],
+      "label": {
+        "x": 668,
+        "y": 85,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cross-lanes",
+      "name": "La Roca, Cross Lanes",
+      "x": 420,
+      "y": 180,
+      "lines": ["5"],
+      "label": {
+        "x": 420,
+        "y": 150,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mardi-gras",
+      "name": "Mardi Gras Resort, Nitro",
+      "x": 340,
+      "y": 260,
+      "lines": ["3"],
+      "label": {
+        "x": 312,
+        "y": 265,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dunbar",
+      "name": "Dunbar",
+      "x": 480,
+      "y": 400,
+      "lines": ["3"],
+      "label": {
+        "x": 480,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-charleston",
+      "name": "MacCorkle & Dunbar Bridge",
+      "x": 520,
+      "y": 480,
+      "lines": ["1"],
+      "label": {
+        "x": 520,
+        "y": 522,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "st-albans",
+      "name": "St. Albans Station",
+      "x": 300,
+      "y": 480,
+      "lines": ["1"],
+      "label": {
+        "x": 300,
+        "y": 522,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "southridge",
+      "name": "Trace Fork, Southridge",
+      "x": 570,
+      "y": 570,
+      "lines": ["21"],
+      "label": {
+        "x": 570,
+        "y": 612,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kanawha-city",
+      "name": "MacCorkle & 51st St.",
+      "x": 880,
+      "y": 500,
+      "lines": ["2"],
+      "label": {
+        "x": 908,
+        "y": 505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "quincy",
+      "name": "Quincy Walmart",
+      "x": 1120,
+      "y": 740,
+      "lines": ["2", "4"],
+      "label": {
+        "x": 1120,
+        "y": 782,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "belle",
+      "name": "Belle Community Center",
+      "x": 1120,
+      "y": 580,
+      "lines": ["4"],
+      "label": {
+        "x": 1148,
+        "y": 585,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crossings",
+      "name": "Crossings Mall, Elkview",
+      "x": 1170,
+      "y": 150,
+      "lines": ["6"],
+      "label": {
+        "x": 1170,
+        "y": 120,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["city-center", "south-charleston", "st-albans"],
+    "2": ["city-center", "kanawha-city", "quincy"],
+    "3": ["city-center", "west-side", "dunbar", "mardi-gras"],
+    "4": ["city-center", "camc-general", "belle", "quincy"],
+    "5": ["city-center", "west-side", "cross-lanes"],
+    "6": ["city-center", "camc-general", "crossings"],
+    "8": ["city-center", "west-side", "sissonville"],
+    "21": ["city-center", "southridge"]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 380,
+      "y": 512,
+      "color": "#FF4D4D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 912,
+      "y": 672,
+      "color": "#408080",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 372,
+      "y": 328,
+      "color": "#4E0963",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 1088,
+      "y": 660,
+      "color": "#CA00CA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 512,
+      "y": 238,
+      "color": "#0D7215",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1070,
+      "y": 218,
+      "color": "#000080",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 672,
+      "y": 200,
+      "color": "#0080FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 690,
+      "y": 562,
+      "color": "#0080C0",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 18,
+      "maxX": 1430,
+      "minY": 35,
+      "maxY": 830
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -81.8355,
+    "refLonEast": -81.4993,
+    "refXWest": 300,
+    "refXEast": 1170,
+    "refLatNorth": 38.5303,
+    "refLatSouth": 38.2023,
+    "refYNorth": 80,
+    "refYSouth": 740
+  },
+  "stationIndex": [
+    {
+      "id": "belle",
+      "schematicId": "belle",
+      "name": "Belle Community Center",
+      "lat": 38.2302865,
+      "lon": -81.5356335,
+      "lines": ["4"],
+      "platformIds": ["0_K1047", "0_K2047"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "1_2067",
+      "schematicId": "camc-general",
+      "name": "CAMC General",
+      "lat": 38.3472865,
+      "lon": -81.6275195,
+      "lines": ["4", "6"],
+      "platformIds": ["0_K2067"],
+      "departureRouteIds": ["2", "4", "6"]
+    },
+    {
+      "id": "city-center",
+      "schematicId": "city-center",
+      "name": "City Center",
+      "lat": 38.3518725,
+      "lon": -81.6353765,
+      "lines": ["1", "2", "21", "3", "4", "5", "6", "8"],
+      "platformIds": ["0_K2", "0_K3", "0_K4"],
+      "departureRouteIds": ["1", "10", "17", "19", "2", "21", "23", "3", "4", "5", "6", "8", "99"]
+    },
+    {
+      "id": "1_1109",
+      "schematicId": "crossings",
+      "name": "Crossings Mall, Elkview",
+      "lat": 38.4572555,
+      "lon": -81.4993105,
+      "lines": ["6"],
+      "platformIds": ["0_K1109"],
+      "departureRouteIds": ["23", "6"]
+    },
+    {
+      "id": "dunbar",
+      "schematicId": "dunbar",
+      "name": "Dunbar",
+      "lat": 38.3608825,
+      "lon": -81.7285364,
+      "lines": ["3"],
+      "platformIds": ["0_K4064", "0_K4107"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "1_1193",
+      "schematicId": "cross-lanes",
+      "name": "La Roca, Cross Lanes",
+      "lat": 38.4132115,
+      "lon": -81.8068854,
+      "lines": ["5"],
+      "platformIds": ["0_K1193"],
+      "departureRouteIds": ["3", "5"]
+    },
+    {
+      "id": "kanawha-city",
+      "schematicId": "kanawha-city",
+      "name": "MacCorkle & 51st St.",
+      "lat": 38.3183325,
+      "lon": -81.5764365,
+      "lines": ["2"],
+      "platformIds": ["0_0_K1227", "0_0_K4028", "0_K1227", "0_K4028"],
+      "departureRouteIds": ["17", "2"]
+    },
+    {
+      "id": "south-charleston",
+      "schematicId": "south-charleston",
+      "name": "MacCorkle & Dunbar Bridge",
+      "lat": 38.3537795,
+      "lon": -81.7365944,
+      "lines": ["1"],
+      "platformIds": ["0_K1247", "0_K2247"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "1_1281",
+      "schematicId": "mardi-gras",
+      "name": "Mardi Gras Resort, Nitro",
+      "lat": 38.4211725,
+      "lon": -81.8099087,
+      "lines": ["3"],
+      "platformIds": ["0_K1281"],
+      "departureRouteIds": ["3", "5"]
+    },
+    {
+      "id": "1_1347",
+      "schematicId": "quincy",
+      "name": "Quincy Walmart",
+      "lat": 38.2022719,
+      "lon": -81.5073208,
+      "lines": ["2", "4"],
+      "platformIds": ["0_K1347"],
+      "departureRouteIds": ["2", "22", "4"]
+    },
+    {
+      "id": "1_1389",
+      "schematicId": "sissonville",
+      "name": "Sissonville",
+      "lat": 38.5302785,
+      "lon": -81.6296464,
+      "lines": ["8"],
+      "platformIds": ["0_K1389"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "1_1416",
+      "schematicId": "st-albans",
+      "name": "St. Albans Station",
+      "lat": 38.3859153,
+      "lon": -81.8354944,
+      "lines": ["1"],
+      "platformIds": ["0_K1416"],
+      "departureRouteIds": ["1", "3"]
+    },
+    {
+      "id": "1_1423",
+      "schematicId": "southridge",
+      "name": "Trace Fork, Southridge",
+      "lat": 38.3388515,
+      "lon": -81.7128664,
+      "lines": ["21"],
+      "platformIds": ["0_K1423"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "1_2467",
+      "schematicId": "west-side",
+      "name": "Washington St. W. & Patrick",
+      "lat": 38.3735505,
+      "lon": -81.6638815,
+      "lines": ["3", "5", "8"],
+      "platformIds": ["0_K2467"],
+      "departureRouteIds": ["3", "5", "8"]
+    }
+  ],
+  "stationAliases": {
+    "id:0_K4": "city-center",
+    "id:0_K3": "city-center",
+    "id:0_K2": "city-center",
+    "id:1_3": "city-center",
+    "id:1_2": "city-center",
+    "id:1_4": "city-center",
+    "id:0_K2467": "west-side",
+    "id:1_2467": "west-side",
+    "id:0_K2067": "camc-general",
+    "id:1_2067": "camc-general",
+    "id:0_K1389": "sissonville",
+    "id:1_1389": "sissonville",
+    "id:0_K1193": "cross-lanes",
+    "id:1_1193": "cross-lanes",
+    "id:0_K1281": "mardi-gras",
+    "id:1_1281": "mardi-gras",
+    "id:0_K4064": "dunbar",
+    "id:0_K4107": "dunbar",
+    "id:1_4107": "dunbar",
+    "id:1_4064": "dunbar",
+    "id:0_K2247": "south-charleston",
+    "id:0_K1247": "south-charleston",
+    "id:1_2247": "south-charleston",
+    "id:1_1247": "south-charleston",
+    "id:0_K1416": "st-albans",
+    "id:1_1416": "st-albans",
+    "id:0_K1423": "southridge",
+    "id:1_1423": "southridge",
+    "id:0_K4028": "kanawha-city",
+    "id:0_K1227": "kanawha-city",
+    "id:0_0_K1227": "kanawha-city",
+    "id:0_0_K4028": "kanawha-city",
+    "id:1_4028": "kanawha-city",
+    "id:1_K1227": "kanawha-city",
+    "id:1_1227": "kanawha-city",
+    "id:1_K4028": "kanawha-city",
+    "id:0_K1347": "quincy",
+    "id:1_1347": "quincy",
+    "id:0_K2047": "belle",
+    "id:0_K1047": "belle",
+    "id:1_2047": "belle",
+    "id:1_1047": "belle",
+    "id:0_K1109": "crossings",
+    "id:1_1109": "crossings"
+  }
+}
