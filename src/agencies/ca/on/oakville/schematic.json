@@ -869,8 +869,8 @@
       "id": "1543",
       "schematicId": "appleby-go",
       "name": "Appleby GO",
-      "lat": 43.379161,
-      "lon": -79.75999,
+      "lat": 43.379251,
+      "lon": -79.760515,
       "lines": ["14"],
       "platformIds": ["1543"],
       "departureRouteIds": ["14", "14A"]
@@ -920,10 +920,10 @@
       "id": "downtown-oakville",
       "schematicId": "downtown-oakville",
       "name": "Downtown Oakville",
-      "lat": 43.447221,
-      "lon": -79.667866,
+      "lat": 43.4471,
+      "lon": -79.668,
       "lines": ["1", "14"],
-      "platformIds": ["1253", "518"],
+      "platformIds": ["518"],
       "departureRouteIds": ["1", "14", "14A", "83"]
     },
     {
@@ -1020,6 +1020,8 @@
         "26",
         "28",
         "4",
+        "54",
+        "55",
         "80",
         "83"
       ]
@@ -1082,7 +1084,7 @@
       "lon": -79.6869,
       "lines": ["14", "4"],
       "platformIds": ["1246", "400", "550", "845"],
-      "departureRouteIds": ["1", "10", "14", "14A", "15", "18", "28", "4", "83"]
+      "departureRouteIds": ["1", "10", "15", "18", "28", "4", "83"]
     },
     {
       "id": "speers-third",
@@ -1118,10 +1120,10 @@
       "id": "trafalgar-threshing-mills",
       "schematicId": "trafalgar-threshing-mills",
       "name": "Trafalgar at Threshing Mills",
-      "lat": 43.492639,
-      "lon": -79.725721,
+      "lat": 43.492346,
+      "lon": -79.725424,
       "lines": ["1"],
-      "platformIds": ["1795_merged_2779021", "1795_merged_2779026"],
+      "platformIds": ["1795"],
       "departureRouteIds": ["1"]
     },
     {

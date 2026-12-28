@@ -283,12 +283,12 @@
       "tripBuckets": 1
     },
     "boulder-hop": {
-      "sourceHash": "cb4cb9c071a38d23ba6185de0db11e0874ddee60bb386b1233d1f33bc5e144ec",
-      "generation": "96139f0b66d85bcf98f6977bc86cd741a03189d2f78d9aa926a02ba523e02fed",
+      "sourceHash": "23edec88db09dee9e52a3301c7f6330d8d4c4ea29e20624d695221042e1b1f2a",
+      "generation": "2c8c635c5d453908383cc5d5b62dc88598a53b4636a60826125aa78b7b89ddfc",
       "trips": {
         "0": {
-          "hash": "a732b241d7ac02e52aa5ad98976fa544039963c5cf19b0f88c4e9f4d79fbb009",
-          "bytes": 3944
+          "hash": "597b3473398874aea366f734aa91093dd4b467260d884c3c029105e2f41a89f3",
+          "bytes": 3974
         }
       },
       "tripBuckets": 1
@@ -3174,16 +3174,16 @@
       }
     },
     "ny-waterway": {
-      "sourceHash": "16791cae59e721ccf4f63c466e7ccdbfc30f5c7dac420b5e55dfac3fca9c374e",
-      "generation": "c58ee34bd66250683412d2307843e9b47fee8facc22325eeb4c4a9379386b325",
+      "sourceHash": "751c975720f3e1482cefcbd731d97c4d38ac635bff809c5c1c39d3a7d6c97ff2",
+      "generation": "26fbf6dacbce9581a1dd61761a4034f6513394ca21f0111dbb004ceac7d1e700",
       "scope": {
         "hash": "db4f7f98ef93663e48a8368f82d3f07212e8c05edc7af36739162bd812b319b4",
         "bytes": 493
       },
       "trips": {
         "0": {
-          "hash": "74a12997fd5935278ab71b649e67812b7f30d7f2bc22d46f6c5e7c05bd30432f",
-          "bytes": 20503
+          "hash": "a13cd1813d5177afeea0bd5fb4b23be4f0cf568736a6ffb1b9ce3de7af9bdea9",
+          "bytes": 20799
         }
       },
       "tripBuckets": 1
@@ -4312,12 +4312,12 @@
       "tripBuckets": 1
     },
     "soltrans": {
-      "sourceHash": "6cd92fa01a5901f8370d5595c8cf5f39f34d9a206b99e85b430389a86a2cea33",
-      "generation": "c58702e8c7181e19529e88494dbfcc9fa191b9099938e36d0af852504883cca7",
+      "sourceHash": "bfcccd60558a1c8c8a51236de413ead985151b8ab7e6aa0c9cd4d8f083852b8e",
+      "generation": "89e3e0482cb1e83311f9a0031f629ddac05a03e9f5ef4e59e335d7947a7d67e6",
       "trips": {
         "0": {
-          "hash": "3393ad4320a32f2e02084879c3cee12c7ca0c4d0482904f2b7f05df170fc2b5b",
-          "bytes": 8616
+          "hash": "1257410fcba62dbf6736a809fc0813784cf9124e76bafc02aba90f22c9c8161b",
+          "bytes": 7048
         }
       },
       "tripBuckets": 1
