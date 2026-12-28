@@ -339,7 +339,7 @@ settings that name a stop then use the code too.
 
 ## Static schedule assets
 
-A trip feed that declares `predictionTimeSource: "static-with-delay"` or
+A trip feed that declares `predictionTimeSource: "static-with-delay"`, `untrackedTrips: "timetable"` or
 [`scheduleOnlyPredictions: "drop"`](realtime-feeds.md#gtfs-rt-quirks) reads the
 timetable at request time. Manual SQLite seeding then publishes
 `src/generated/gtfs-schedules.json` and immutable assets under

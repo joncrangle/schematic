@@ -2318,6 +2318,21 @@ export const RealtimeFeedConfigSchema = Schema.Union([
       }),
     ),
     /**
+     * For a feed that lists a trip only once it is about to run, where no update means on schedule:
+     * station boards also list the timetabled calls of trips the feed doesn't name, marked as
+     * timetable times. Needs the timetable's trip IDs. Opt-in; reseed after declaring it.
+     */
+    untrackedTrips: Schema.optional(Schema.Literal("timetable")),
+    /**
+     * With `untrackedTrips`, for an operator that cancels trains only in an alert's wording: a
+     * train a current alert plainly says will not run gets no timetable row. `url` is the GTFS-RT
+     * alerts feed, read with this feed's auth. `tripNumberPattern` captures the train's number in
+     * a trip ID.
+     */
+    cancelledTrainNotices: Schema.optional(
+      Schema.Struct({ url: HttpUrlSchema, tripNumberPattern: IncidentIdentityPatternSchema }),
+    ),
+    /**
      * With `drop`, a trip outside the published schedule dates needs a tracked vehicle, a
      * stated delay or a feed-published offset. It hides unproven live trips too. Opt-in.
      */
@@ -2357,6 +2372,21 @@ export const RealtimeFeedConfigSchema = Schema.Union([
           path: ["nextBlockDepartures"],
           issue: "requires the feed's trip IDs to be the timetable's, without loneCallJoin",
         };
+      if (
+        feed.untrackedTrips &&
+        (feed.nextBlockDepartures ||
+          feed.loneCallJoin ||
+          feed.tripJoin ||
+          feed.stripTripIdSuffixPattern ||
+          feed.duplicateTripIdSuffixPattern ||
+          feed.idNamespace)
+      )
+        return {
+          path: ["untrackedTrips"],
+          issue: "requires the feed's trip IDs to be the timetable's, without block departures",
+        };
+      if (feed.cancelledTrainNotices && !feed.untrackedTrips)
+        return { path: ["cancelledTrainNotices"], issue: "requires untrackedTrips" };
       if (
         feed.stripTripIdSuffixPattern &&
         (feed.tripJoin || feed.stopJoin || feed.tripDirectionSource || feed.routeIdSource)
