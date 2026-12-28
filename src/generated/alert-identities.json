@@ -6312,16 +6312,16 @@
       "tripBuckets": 1
     },
     "schuylkill-transportation-system": {
-      "sourceHash": "afc1b6c42486d076f40881a9630d6359764aca278fcacf86277b0d0600258a0d",
-      "generation": "6b689b0c4024d127a73fa9639e961f01fd0bfe9d92d480dcb86919cfcafaf3e2",
+      "sourceHash": "4a085523d3a421151ae29934302255227740bf72ed4e0e0b2c3abf545c50548f",
+      "generation": "c545ba24b30c1a51b09464b2a1a2a73d1ffab9885204d856800255d9042ab99c",
       "scope": {
         "hash": "ed16d4edb7ec93f9d7d837bf2465640dd4df4a72e2e904ceaf406df05f7f6cc1",
         "bytes": 5851
       },
       "trips": {
         "0": {
-          "hash": "3d77ea36b678e80ea671e0e69f5937116a6a8b340ced7ef3d436fc9ad26083be",
-          "bytes": 14081
+          "hash": "144cff79206be4b16f5cc413a22702d9ce5cbdf17095e4333d3259effbb9dd4a",
+          "bytes": 9481
         }
       },
       "tripBuckets": 1

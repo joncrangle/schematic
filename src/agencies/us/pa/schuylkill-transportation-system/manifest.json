@@ -53,7 +53,8 @@
       {
         "name": "STS GTFS",
         "url": "https://sts.rideralerts.com/InfoPoint/gtfs-zip.ashx",
-        "cacheFileName": "schuylkill-transportation-system-gtfs.zip"
+        "cacheFileName": "schuylkill-transportation-system-gtfs.zip",
+        "stripTripIdSuffixPattern": "-v\\d+$"
       }
     ],
     "defaultColor": "#0B3D91",
@@ -65,13 +66,15 @@
         "kind": "vehicle_positions",
         "url": "https://sts.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
         "format": "protobuf",
-        "pollIntervalSeconds": 30
+        "pollIntervalSeconds": 30,
+        "stripTripIdSuffixPattern": "-v\\d+$"
       },
       {
         "kind": "trip_updates",
         "url": "https://sts.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
         "format": "protobuf",
-        "pollIntervalSeconds": 30
+        "pollIntervalSeconds": 30,
+        "stripTripIdSuffixPattern": "-v\\d+$"
       }
     ]
   },
