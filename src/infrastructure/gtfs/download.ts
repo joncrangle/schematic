@@ -240,9 +240,11 @@ export async function requestStaticGtfs(
     readonly fetch: typeof fetch;
   },
 ): Promise<Response> {
-  if (auth?.type !== "header" && auth?.type !== "query_param") return fetchImpl(url, init);
+  if (auth?.type !== "header" && auth?.type !== "query_param" && auth?.type !== "token_login")
+    return fetchImpl(url, init);
   if (!auth.secretName || !getSecret?.(auth.secretName))
     throw new GtfsDownloadError({ reason: `${auth.secretName ?? "feed key"} is not set` });
+  // A `token_login` caller's own fetch adds the token, so none passes through here.
   const keyed = applyFeedAuth(url, auth, { getSecret, init });
   try {
     // Following a redirect could forward the key to whatever host it names.

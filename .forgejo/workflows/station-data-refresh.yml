@@ -48,7 +48,8 @@ jobs:
       - name: Regenerate station data and its alert identities
         # Exit 3 means a hold-back needs action: publish the rest, then fail.
         # A publisher's failed feed only warns until its calendar has ended.
-        # D1 is read here for applied feed hashes and interchange peers, never written.
+        # D1 is read here for applied feed hashes and interchange peers. Its only write is the
+        # shared login of a feed that needs a temporary token.
         env:
           FEED_FLIXBUS_API_KEY: ${{ secrets.FEED_FLIXBUS_API_KEY }}
           FEED_AC_TRANSIT_API_KEY: ${{ secrets.FEED_AC_TRANSIT_API_KEY }}
@@ -56,6 +57,8 @@ jobs:
           FEED_RMWB_API_KEY: ${{ secrets.FEED_RMWB_API_KEY }}
           FEED_RIDE_CK_API_TOKEN: ${{ secrets.FEED_RIDE_CK_API_TOKEN }}
           FEED_MID_PEN_API_TOKEN: ${{ secrets.FEED_MID_PEN_API_TOKEN }}
+          FEED_NJT_API_USERNAME: ${{ secrets.FEED_NJT_API_USERNAME }}
+          FEED_NJT_API_PASSWORD: ${{ secrets.FEED_NJT_API_PASSWORD }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           TOPOLOGY_WRANGLER_CONFIG: ${{ secrets.TOPOLOGY_WRANGLER_CONFIG }}

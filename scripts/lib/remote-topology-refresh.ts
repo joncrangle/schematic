@@ -19,6 +19,7 @@ import {
   rethrowAsDownloadError,
   type StaticGtfsRequestProfile,
 } from "~/infrastructure/gtfs/download";
+import { feedLoginFetch, remoteFeedLogins, useFeedLogins } from "./feed-logins";
 import { deriveAgencySeedConfig } from "./gtfs-seeder-core";
 import { createRemoteSeedSyncStore, type RemoteSeedCommandRunner } from "./remote-seed-store";
 
@@ -45,6 +46,7 @@ export async function refreshRemoteScheduledTopologies(options: RemoteTopologyRe
     throw new Error("Topology refresh requires an explicit Wrangler config");
   const scheduledTime = options.scheduledTime ?? (options.now ?? Date.now)();
   const log = options.log ?? logger;
+  useFeedLogins(remoteFeedLogins(options.configPath, options.commandRunner));
   const fetchArchive =
     options.fetchArchive ??
     (async (
@@ -63,7 +65,7 @@ export async function refreshRemoteScheduledTopologies(options: RemoteTopologyRe
           // Some feed hosts refuse a bare application/zip with 406; the seeder sends */* too.
           accept: "application/zip, application/octet-stream;q=0.9, */*;q=0.1",
           signal,
-          fetch: options.fetch,
+          fetch: feedLoginFetch([{ url, auth }], options.fetch),
         }),
       );
       if (!bytes) throw GtfsDownloadError.http(response.status);
