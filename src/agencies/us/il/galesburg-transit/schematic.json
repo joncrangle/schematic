@@ -1,0 +1,827 @@
+{
+  "viewBoxWidth": 1220,
+  "viewBoxHeight": 940,
+  "lines": [
+    {
+      "id": "Blue",
+      "name": "Blue East",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 680,
+          "y": 780
+        },
+        {
+          "x": 820,
+          "y": 780
+        },
+        {
+          "x": 880,
+          "y": 840
+        },
+        {
+          "x": 920,
+          "y": 800
+        },
+        {
+          "x": 920,
+          "y": 700
+        },
+        {
+          "x": 820,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 540
+        },
+        {
+          "x": 720,
+          "y": 480
+        },
+        {
+          "x": 720,
+          "y": 120
+        },
+        {
+          "x": 600,
+          "y": 120
+        },
+        {
+          "x": 600,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "Green",
+      "name": "Green Central",
+      "color": "#008000",
+      "points": [
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 520,
+          "y": 740
+        },
+        {
+          "x": 480,
+          "y": 740
+        },
+        {
+          "x": 360,
+          "y": 700
+        },
+        {
+          "x": 360,
+          "y": 300
+        },
+        {
+          "x": 360,
+          "y": 420
+        },
+        {
+          "x": 440,
+          "y": 520
+        },
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 920,
+          "y": 560
+        },
+        {
+          "x": 920,
+          "y": 700
+        },
+        {
+          "x": 820,
+          "y": 800
+        },
+        {
+          "x": 680,
+          "y": 860
+        },
+        {
+          "x": 660,
+          "y": 780
+        },
+        {
+          "x": 660,
+          "y": 760
+        },
+        {
+          "x": 600,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "Red",
+      "name": "Red West",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 540,
+          "y": 760
+        },
+        {
+          "x": 480,
+          "y": 800
+        },
+        {
+          "x": 400,
+          "y": 800
+        },
+        {
+          "x": 380,
+          "y": 820
+        },
+        {
+          "x": 300,
+          "y": 820
+        },
+        {
+          "x": 220,
+          "y": 740
+        },
+        {
+          "x": 220,
+          "y": 700
+        },
+        {
+          "x": 200,
+          "y": 680
+        },
+        {
+          "x": 200,
+          "y": 440
+        },
+        {
+          "x": 280,
+          "y": 360
+        },
+        {
+          "x": 360,
+          "y": 300
+        },
+        {
+          "x": 200,
+          "y": 300
+        },
+        {
+          "x": 120,
+          "y": 220
+        },
+        {
+          "x": 120,
+          "y": 180
+        },
+        {
+          "x": 160,
+          "y": 180
+        },
+        {
+          "x": 280,
+          "y": 300
+        },
+        {
+          "x": 360,
+          "y": 420
+        },
+        {
+          "x": 460,
+          "y": 520
+        },
+        {
+          "x": 520,
+          "y": 580
+        },
+        {
+          "x": 580,
+          "y": 580
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "Gold",
+      "name": "Gold Express",
+      "color": "#FEE607",
+      "points": [
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 580,
+          "y": 720
+        },
+        {
+          "x": 500,
+          "y": 860
+        },
+        {
+          "x": 480,
+          "y": 740
+        },
+        {
+          "x": 360,
+          "y": 700
+        },
+        {
+          "x": 360,
+          "y": 300
+        },
+        {
+          "x": 460,
+          "y": 200
+        },
+        {
+          "x": 680,
+          "y": 200
+        },
+        {
+          "x": 720,
+          "y": 240
+        },
+        {
+          "x": 640,
+          "y": 320
+        },
+        {
+          "x": 640,
+          "y": 640
+        },
+        {
+          "x": 600,
+          "y": 700
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown",
+      "name": "E Main St and N Prairie St",
+      "x": 600,
+      "y": 700,
+      "lines": ["Blue", "Gold", "Green", "Red"],
+      "label": {
+        "x": 618,
+        "y": 728,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "amtrak",
+      "name": "Amtrak Station",
+      "x": 660,
+      "y": 760,
+      "lines": ["Green"],
+      "label": {
+        "x": 684,
+        "y": 752,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "moon-towers",
+      "name": "Moon Towers",
+      "x": 480,
+      "y": 740,
+      "lines": ["Blue", "Gold", "Green"],
+      "label": {
+        "x": 490,
+        "y": 716,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "knox-college",
+      "name": "Knox College",
+      "x": 500,
+      "y": 860,
+      "lines": ["Gold"],
+      "label": {
+        "x": 500,
+        "y": 894,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "library",
+      "name": "Galesburg Public Library",
+      "x": 480,
+      "y": 800,
+      "lines": ["Red"],
+      "label": {
+        "x": 466,
+        "y": 834,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "transit-offices",
+      "name": "Galesburg Transit Offices",
+      "x": 300,
+      "y": 820,
+      "lines": ["Red"],
+      "label": {
+        "x": 300,
+        "y": 854,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mcclure-main",
+      "name": "McClure St and W Main St",
+      "x": 220,
+      "y": 700,
+      "lines": ["Red"],
+      "label": {
+        "x": 196,
+        "y": 706,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "henderson-main",
+      "name": "W Main St and N Henderson St",
+      "x": 360,
+      "y": 700,
+      "lines": ["Gold", "Green"],
+      "label": {
+        "x": 336,
+        "y": 672,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ymca",
+      "name": "Knox County Family YMCA",
+      "x": 200,
+      "y": 440,
+      "lines": ["Red"],
+      "label": {
+        "x": 176,
+        "y": 446,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "home-blvd",
+      "name": "Hy-Vee / Home Blvd",
+      "x": 360,
+      "y": 420,
+      "lines": ["Green", "Red"],
+      "label": {
+        "x": 336,
+        "y": 426,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "target",
+      "name": "Target",
+      "x": 360,
+      "y": 300,
+      "lines": ["Gold", "Green", "Red"],
+      "label": {
+        "x": 384,
+        "y": 296,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sandburg-college",
+      "name": "Carl Sandburg College",
+      "x": 120,
+      "y": 180,
+      "lines": ["Red"],
+      "label": {
+        "x": 120,
+        "y": 146,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 720,
+      "y": 240,
+      "lines": ["Blue", "Gold"],
+      "label": {
+        "x": 744,
+        "y": 246,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "osf-st-mary",
+      "name": "OSF Saint Mary Medical Center",
+      "x": 720,
+      "y": 120,
+      "lines": ["Blue"],
+      "label": {
+        "x": 720,
+        "y": 86,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "senior-center",
+      "name": "Gordon Behrents Senior Center",
+      "x": 720,
+      "y": 400,
+      "lines": ["Blue"],
+      "label": {
+        "x": 744,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "prompt-care",
+      "name": "OSF Prompt Care",
+      "x": 660,
+      "y": 540,
+      "lines": ["Blue"],
+      "label": {
+        "x": 684,
+        "y": 534,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "knights",
+      "name": "Knights of Columbus",
+      "x": 880,
+      "y": 520,
+      "lines": ["Green"],
+      "label": {
+        "x": 880,
+        "y": 488,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "michigan-washington",
+      "name": "Michigan Ave and Washington St",
+      "x": 920,
+      "y": 700,
+      "lines": ["Blue", "Green"],
+      "label": {
+        "x": 944,
+        "y": 706,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "king-school",
+      "name": "King School",
+      "x": 880,
+      "y": 840,
+      "lines": ["Blue"],
+      "label": {
+        "x": 904,
+        "y": 860,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hi-lo",
+      "name": "Hi-Lo Grocery",
+      "x": 680,
+      "y": 860,
+      "lines": ["Green"],
+      "label": {
+        "x": 680,
+        "y": 894,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "Blue": [
+      "downtown",
+      "king-school",
+      "michigan-washington",
+      "prompt-care",
+      "senior-center",
+      "walmart",
+      "osf-st-mary"
+    ],
+    "Green": [
+      "downtown",
+      "moon-towers",
+      "henderson-main",
+      "home-blvd",
+      "target",
+      "knights",
+      "michigan-washington",
+      "hi-lo",
+      "amtrak"
+    ],
+    "Red": [
+      "downtown",
+      "library",
+      "transit-offices",
+      "mcclure-main",
+      "ymca",
+      "target",
+      "sandburg-college",
+      "home-blvd"
+    ],
+    "Gold": ["downtown", "knox-college", "moon-towers", "henderson-main", "target", "walmart"]
+  },
+  "stationAliases": {
+    "Knox College (Post Hall)": "knox-college",
+    "Walmart (east door)": "walmart",
+    "Hy-Vee / Home Blvd Bench": "home-blvd",
+    "Hy-Vee / Home Blvd Shelter": "home-blvd",
+    "Michigan Ave and Washington St (Hy-Vee Shelter)": "michigan-washington",
+    "Carl Sandburg College Bus Lane": "sandburg-college",
+    "Carl Sandburg College Admin": "sandburg-college"
+  },
+  "badges": [
+    {
+      "line": "Blue",
+      "num": "Blue",
+      "x": 760,
+      "y": 780,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Green",
+      "num": "Green",
+      "x": 600,
+      "y": 520,
+      "color": "#008000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Red",
+      "num": "Red",
+      "x": 200,
+      "y": 560,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Gold",
+      "num": "Gold",
+      "x": 520,
+      "y": 200,
+      "color": "#FEE607",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1180,
+      "minY": 60,
+      "maxY": 900
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -90.408,
+    "refLonEast": -90.339,
+    "refXWest": 120,
+    "refXEast": 920,
+    "refLatNorth": 40.987,
+    "refLatSouth": 40.933,
+    "refYNorth": 120,
+    "refYSouth": 860
+  },
+  "stationIndex": [
+    {
+      "id": "195765",
+      "schematicId": "amtrak",
+      "name": "Amtrak Station",
+      "lat": 40.94521852,
+      "lon": -90.36479115,
+      "lines": ["Green"],
+      "platformIds": ["195765"],
+      "departureRouteIds": ["7783", "8853"]
+    },
+    {
+      "id": "sandburg-college",
+      "schematicId": "sandburg-college",
+      "name": "Carl Sandburg College",
+      "lat": 40.98082142,
+      "lon": -90.40780306,
+      "lines": ["Red"],
+      "platformIds": ["208141", "208142"],
+      "departureRouteIds": ["7784", "8854"]
+    },
+    {
+      "id": "195599",
+      "schematicId": "downtown",
+      "name": "E Main St and N Prairie St",
+      "lat": 40.947579089,
+      "lon": -90.367781216,
+      "lines": ["Blue", "Gold", "Green", "Red"],
+      "platformIds": ["195599"],
+      "departureRouteIds": ["7784", "7785"]
+    },
+    {
+      "id": "208150",
+      "schematicId": "library",
+      "name": "Galesburg Public Library",
+      "lat": 40.94649436,
+      "lon": -90.37556854,
+      "lines": ["Red"],
+      "platformIds": ["208150"],
+      "departureRouteIds": ["7784", "8854"]
+    },
+    {
+      "id": "195610",
+      "schematicId": "transit-offices",
+      "name": "Galesburg Transit Offices",
+      "lat": 40.93996336,
+      "lon": -90.38659372,
+      "lines": ["Red"],
+      "platformIds": ["195610"],
+      "departureRouteIds": ["7784", "8854"]
+    },
+    {
+      "id": "208145",
+      "schematicId": "senior-center",
+      "name": "Gordon Behrents Senior Center",
+      "lat": 40.97012251,
+      "lon": -90.36029937,
+      "lines": ["Blue"],
+      "platformIds": ["208145"],
+      "departureRouteIds": ["7782", "8852"]
+    },
+    {
+      "id": "208147",
+      "schematicId": "hi-lo",
+      "name": "Hi-Lo Grocery",
+      "lat": 40.93613605,
+      "lon": -90.36425182,
+      "lines": ["Green"],
+      "platformIds": ["208147"],
+      "departureRouteIds": ["7783", "8853"]
+    },
+    {
+      "id": "home-blvd",
+      "schematicId": "home-blvd",
+      "name": "Hy-Vee / Home Blvd",
+      "lat": 40.97146177,
+      "lon": -90.38057327,
+      "lines": ["Green", "Red"],
+      "platformIds": ["195648", "195713"],
+      "departureRouteIds": ["7783", "7784", "8853", "8854"]
+    },
+    {
+      "id": "195778",
+      "schematicId": "king-school",
+      "name": "King School",
+      "lat": 40.93482549,
+      "lon": -90.34574558,
+      "lines": ["Blue"],
+      "platformIds": ["195778"],
+      "departureRouteIds": ["7782", "8852"]
+    },
+    {
+      "id": "208148",
+      "schematicId": "knights",
+      "name": "Knights of Columbus",
+      "lat": 40.96201193,
+      "lon": -90.3471649,
+      "lines": ["Green"],
+      "platformIds": ["208148"],
+      "departureRouteIds": ["7783", "8853"]
+    },
+    {
+      "id": "195669",
+      "schematicId": "knox-college",
+      "name": "Knox College",
+      "lat": 40.94206191,
+      "lon": -90.37436849,
+      "lines": ["Gold"],
+      "platformIds": ["195669"],
+      "departureRouteIds": ["7785", "8855"]
+    },
+    {
+      "id": "195628",
+      "schematicId": "ymca",
+      "name": "Knox County Family YMCA",
+      "lat": 40.97119398,
+      "lon": -90.39256769,
+      "lines": ["Red"],
+      "platformIds": ["195628"],
+      "departureRouteIds": ["7784", "8854"]
+    },
+    {
+      "id": "195616",
+      "schematicId": "mcclure-main",
+      "name": "McClure St and W Main St",
+      "lat": 40.94748351,
+      "lon": -90.39529324,
+      "lines": ["Red"],
+      "platformIds": ["195616"],
+      "departureRouteIds": ["7784", "8854"]
+    },
+    {
+      "id": "michigan-washington",
+      "schematicId": "michigan-washington",
+      "name": "Michigan Ave and Washington St",
+      "lat": 40.94631456,
+      "lon": -90.33912778,
+      "lines": ["Blue", "Green"],
+      "platformIds": ["195739", "195790"],
+      "departureRouteIds": ["7782", "7783", "8852", "8853"]
+    },
+    {
+      "id": "195672",
+      "schematicId": "moon-towers",
+      "name": "Moon Towers",
+      "lat": 40.9455672,
+      "lon": -90.37579756,
+      "lines": ["Gold", "Green"],
+      "platformIds": ["195672"],
+      "departureRouteIds": ["7783", "7785", "8852", "8853", "8855"]
+    },
+    {
+      "id": "195804",
+      "schematicId": "prompt-care",
+      "name": "OSF Prompt Care",
+      "lat": 40.95527377,
+      "lon": -90.36610729,
+      "lines": ["Blue"],
+      "platformIds": ["195804"],
+      "departureRouteIds": ["7782", "8852"]
+    },
+    {
+      "id": "195821",
+      "schematicId": "osf-st-mary",
+      "name": "OSF Saint Mary Medical Center",
+      "lat": 40.98672165,
+      "lon": -90.36073029,
+      "lines": ["Blue"],
+      "platformIds": ["195821"],
+      "departureRouteIds": ["7782", "8852"]
+    },
+    {
+      "id": "195629",
+      "schematicId": "target",
+      "name": "Target",
+      "lat": 40.97591901,
+      "lon": -90.38729757,
+      "lines": ["Gold", "Green", "Red"],
+      "platformIds": ["195629"],
+      "departureRouteIds": ["7783", "7784", "7785", "8853", "8854", "8855"]
+    },
+    {
+      "id": "195674",
+      "schematicId": "henderson-main",
+      "name": "W Main St and N Henderson St",
+      "lat": 40.94765977,
+      "lon": -90.38272709,
+      "lines": ["Gold", "Green"],
+      "platformIds": ["195674"],
+      "departureRouteIds": ["7783", "7785", "8853", "8855"]
+    },
+    {
+      "id": "195689",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 40.98101176,
+      "lon": -90.35960376,
+      "lines": ["Blue", "Gold"],
+      "platformIds": ["195689"],
+      "departureRouteIds": ["7782", "7785", "8852", "8855"]
+    }
+  ]
+}

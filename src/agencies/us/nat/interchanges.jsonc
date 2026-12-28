@@ -2186,7 +2186,7 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-galesburgamtrak",
+    "id": "amtrak-flixbus-us-galesburg-transit-galesburgamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -2200,6 +2200,15 @@
         "stationName": "Galesburg",
         "feedStopIds": [
           "cffb3358-c406-463a-b485-63fa2f14024e"
+        ]
+      },
+      {
+        "agencyId": "galesburg-transit",
+        "stationName": "Amtrak Station",
+        "stationId": "amtrak",
+        "feedStopIds": [
+          "195765",
+          "195769"
         ]
       }
     ]
