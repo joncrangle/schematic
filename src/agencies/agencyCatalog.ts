@@ -288,6 +288,8 @@ import brandonManifestRaw from "./ca/mb/brandon/manifest.json";
 import brandonSchematicRaw from "./ca/mb/brandon/schematic.json";
 import lethbridgeManifestRaw from "./ca/ab/lethbridge/manifest.json";
 import lethbridgeSchematicRaw from "./ca/ab/lethbridge/schematic.json";
+import masonCityTransitManifestRaw from "./us/ia/mason-city-transit/manifest.json";
+import masonCityTransitSchematicRaw from "./us/ia/mason-city-transit/schematic.json";
 import theJuleManifestRaw from "./us/ia/the-jule/manifest.json";
 import theJuleSchematicRaw from "./us/ia/the-jule/schematic.json";
 import puebloTransitManifestRaw from "./us/co/pueblo-transit/manifest.json";
@@ -1793,4 +1795,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(mooverManifestRaw, mooverSchematicRaw),
   lazyDefinition(ruralCommunityTransportationManifestRaw, ruralCommunityTransportationSchematicRaw),
   lazyDefinition(jacksonvilleTransitNcManifestRaw, jacksonvilleTransitNcSchematicRaw),
+  lazyDefinition(masonCityTransitManifestRaw, masonCityTransitSchematicRaw),
 ];
