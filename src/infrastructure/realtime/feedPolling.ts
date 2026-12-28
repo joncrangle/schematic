@@ -1,5 +1,10 @@
 import { registerPolledResponse } from "./polledResponse";
-import { conditionalCacheKey, isRetryableFeedStatus, readResponseBody } from "./fetchDecodedFeeds";
+import {
+  conditionalCacheKey,
+  isRetryableFeedStatus,
+  readResponseBody,
+  withoutVisitorTokens,
+} from "./fetchDecodedFeeds";
 
 interface PollingFeed {
   readonly url: string;
@@ -283,8 +288,14 @@ export function createFeedPollingFetch(
       observedAt: document.observedAt,
       accept: async () => {
         if (!cache || document.status < 200 || document.status >= 300) return;
+        const headers = new Headers([...document.headers]);
+        // Workers never caches a reply that sets a cookie, whose token its reader may need.
+        if (headers.has("Set-Cookie")) return;
+        const isPage = headers.get("Content-Type")?.includes("html");
         try {
-          const stored = response(document);
+          const stored = response(
+            isPage ? { ...document, bytes: withoutVisitorTokens(document.bytes) } : document,
+          );
           stored.headers.set(OBSERVED_AT, String(document.observedAt));
           stored.headers.set("Cache-Control", `public, max-age=${Math.ceil(intervalMs / 1000)}`);
           await cache.put(key, stored);

@@ -210,6 +210,26 @@ const VISITOR_TOKEN = (() => {
   );
 })();
 
+/** A token and the rest of its value, which the search leaves out. */
+const WHOLE_VISITOR_TOKEN = new RegExp(`(?:${VISITOR_TOKEN.source})([\\w+/=.:|~%-]*)`, "gi");
+const IN_LINK = /(?:[?&]|&amp;|&#0?38;)[\w.-]{0,32}$/;
+
+/**
+ * An HTML page with its visitors' tokens blanked, for decoders that read only its notices. Digits
+ * keep any JSON around a token valid, and a link stays as sent because a notice may include it.
+ */
+export function withoutVisitorTokens(page: Uint8Array): Uint8Array {
+  const text = new TextDecoder("utf-8", { ignoreBOM: true }).decode(page);
+  const blank = (value: string) => "1".repeat(value.length);
+  const blanked = text.replace(WHOLE_VISITOR_TOKEN, (match: string, rest: string, at: number) => {
+    if (IN_LINK.test(text.slice(Math.max(0, at - 40), at))) return match;
+    if (/^\s/.test(match)) return match.replace(/(?<==["']?)[\w+/=.:|~%-]+/, blank);
+    const start = match.length - rest.length - 6;
+    return match.slice(0, start) + blank(match.slice(start));
+  });
+  return blanked === text ? page : new TextEncoder().encode(blanked);
+}
+
 /** A page's text, unless it is too large, holds a token or would not turn back into its bytes. */
 function pageText(bytes: Uint8Array): string | undefined {
   if (bytes.byteLength > MAX_KEPT_PAGE_BYTES) return undefined;
