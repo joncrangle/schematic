@@ -26,6 +26,17 @@ hard requirement.
   positions are optional. A working static feed alone is never enough.
 - The operator does not explicitly refuse reuse.
 
+**Accuracy.** Imperfect predictions don't block an agency. Compare a sample with
+when buses reached the stop, and with the timetable:
+
+- Generally at least as useful as the timetable: add it, and note known weak
+  spots in the PR.
+- Some times badly wrong, such as one route or estimates far ahead: add it, but
+  don't mark those times live. Still show the bus; never hide it.
+- Hold it only when nothing is really live (no vehicles, or estimates that
+  repeat the timetable or the clock), or when it can't be shown without
+  misleading riders. Record the figures on its issue.
+
 **Not blockers.**
 
 - An unconfirmed licence: attribute best-effort.
