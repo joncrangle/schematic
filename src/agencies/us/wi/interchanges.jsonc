@@ -159,6 +159,23 @@
     ]
   },
   {
+    "id": "dunn-county-transit-flixbus-us-uwstoutlibrary",
+    "endpoints": [
+      {
+        "agencyId": "dunn-county-transit",
+        "stationName": "UW Stout Library",
+        "stationId": "stout-library"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Menomonie, WI",
+        "feedStopIds": [
+          "cf2cab6d-c52a-40b3-8b35-c8ce4ca84c21"
+        ]
+      }
+    ]
+  },
+  {
     "id": "madison-metro-transit-flixbus-us-dutch-mill",
     "endpoints": [
       {
