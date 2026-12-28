@@ -399,6 +399,7 @@ export const es: Record<TranslationKey, TranslationEntry> = {
   "{{count}}s ago": "hace {{count}} s",
   "just now": "ahora mismo",
   "Updated {{time}}": "Actualizado {{time}}",
+  "Updated {{dateTime}}": "Actualizado el {{dateTime}}",
   "Updated just now": "Actualizado ahora mismo",
   Unavailable: "No disponible",
   "{{count}} stale subscription removed": "Se eliminó {{count}} suscripción vencida",

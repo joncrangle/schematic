@@ -166,6 +166,11 @@ sharing a credit share its line.
 "liveCredit": { "text": "Data provided by example.org", "url": "https://example.org/" }
 ```
 
+`showsUpdateTime: true` on `attribution` is for terms that ask for the date and time the data
+was last updated. The header then shows them in place of the age, in the agency's time zone and
+the rider's language. The time is the one the alert feed states, so it stays put while a feed
+fails.
+
 ## Station service
 
 Every agency must serve live station departures. Declare
