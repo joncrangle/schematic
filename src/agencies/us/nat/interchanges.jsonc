@@ -8332,13 +8332,23 @@
     ]
   },
   {
-    "id": "amtrak-westcat-martinez",
+    "id": "amtrak-tri-delta-transit-westcat-martinez",
     "endpoints": [
       {
         "agencyId": "amtrak",
         "stationName": "Martinez",
         "feedStopIds": [
           "MTZ"
+        ]
+      },
+      {
+        "agencyId": "tri-delta-transit",
+        "stationName": "Martinez Amtrak",
+        "stationId": "martinez",
+        "feedStopIds": [
+          "558",
+          "734",
+          "735"
         ]
       },
       {
@@ -8351,7 +8361,17 @@
           "831034"
         ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "tri-delta-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "westcat": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-westmoreland-transit-latrobe",
