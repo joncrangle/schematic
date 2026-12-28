@@ -1,0 +1,231 @@
+{
+  "id": "rides-mtd",
+  "name": "Rides Mass Transit District",
+  "shortName": "Rides MTD",
+  "serviceArea": "Southern and southeastern Illinois",
+  "brandColor": "#2779B8",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "il"
+  },
+  "bounds": [
+    {
+      "minLat": 37.7,
+      "maxLat": 37.81,
+      "minLon": -89.23,
+      "maxLon": -88.91
+    },
+    {
+      "minLat": 37.7,
+      "maxLat": 37.76,
+      "minLon": -88.57,
+      "maxLon": -88.5
+    },
+    {
+      "minLat": 38.98,
+      "maxLat": 39.03,
+      "minLon": -87.77,
+      "maxLon": -87.68
+    },
+    {
+      "minLat": 38.39,
+      "maxLat": 38.44,
+      "minLon": -87.8,
+      "maxLon": -87.74
+    },
+    {
+      "minLat": 39.57,
+      "maxLat": 39.63,
+      "minLon": -87.72,
+      "maxLon": -87.66
+    },
+    {
+      "minLat": 38.7,
+      "maxLat": 38.76,
+      "minLon": -88.12,
+      "maxLon": -88.05
+    }
+  ],
+  "focus": {
+    "lat": 37.729,
+    "lon": -88.955
+  },
+  "cityPresets": [
+    {
+      "name": "Marion",
+      "lat": 37.729,
+      "lon": -88.955
+    },
+    {
+      "name": "Harrisburg",
+      "lat": 37.74,
+      "lon": -88.541
+    },
+    {
+      "name": "Olney",
+      "lat": 38.731,
+      "lon": -88.071
+    },
+    {
+      "name": "Mount Carmel",
+      "lat": 38.415,
+      "lon": -87.762
+    },
+    {
+      "name": "Robinson",
+      "lat": 39.008,
+      "lon": -87.724
+    },
+    {
+      "name": "Paris",
+      "lat": 39.602,
+      "lon": -87.681
+    }
+  ],
+  "routeShortNames": {
+    "7380": "BD",
+    "7382": "IC",
+    "7381": "CT",
+    "7383": "MR",
+    "8159": "AC",
+    "8158": "TG",
+    "7384": "WS",
+    "7379": "WC"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Rides Mass Transit District, via Passio Technologies",
+    "url": "https://ridesmtd.com/",
+    "license": "Published for Rides Mass Transit District through Passio GO. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Rides MTD GTFS (Passio)",
+        "url": "https://passio3.com/ridesmtd/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "rides-mtd-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#2779B8",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/ridesmtd/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "format": "json",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "userId": "5478",
+        "timeZone": "America/Chicago",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/ridesmtd/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["AC", "BD", "CT", "IC", "MR", "TG", "WC", "WS"],
+    "routeLineMap": {
+      "7380": "BD",
+      "7382": "IC",
+      "7381": "CT",
+      "7383": "MR",
+      "8159": "AC",
+      "8158": "TG",
+      "7384": "WS",
+      "7379": "WC"
+    },
+    "datedSentencesTimezone": "America/Chicago",
+    "statedClosures": [
+      {
+        "date": "2026-12-31",
+        "text": "RMTD will not be offering fixed route service 12.31 or 1.1 during the holiday season. Limited door-to-door routes will be available 12.31",
+        "url": "https://ridesmtd.passiogo.com/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "RMTD will not be offering fixed route service 12.31 or 1.1 during the holiday season. Limited door-to-door routes will be available 12.31",
+        "url": "https://ridesmtd.passiogo.com/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)(?![\\s\\S]*\\bno service\\b(?! (?:will operate )?on (?:thanksgiving|christmas|new year['’]?s)))[\\s\\S]*"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?|shuttles?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (\\w+ )?(bus |shuttle )?service\\b",
+            "\\bwill not (be )?(run(ning)?|operat(e|ing))\\b(?! (via|on (\\w+ ){0,3}(street|st|avenue|ave|road|rd|drive|dr)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|reduced (holiday )?(schedule|service)|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
