@@ -27,13 +27,35 @@ import { lookupTripFacts } from "./tripLookup";
  *
  * D1 rejects a single statement over roughly 100KB with SQLITE_TOOBIG, and a
  * row's size is the length of its JSON array. Real trip ids are about sixteen
- * characters, so 2,000 ids is roughly 34KB, which leaves comfortable headroom
- * under the limit even for an unusually long id. A group holding more trips than
- * this is spread over several rows rather than failing to seed.
+ * characters, so 2,000 ids is roughly 34KB. `MAX_PART_BYTES` covers feeds with far
+ * longer ones. A group holding more trips than this is spread over several rows
+ * rather than failing to seed.
  */
 export const TRIP_IDS_PER_PART = 2_000;
 /** Block entries are about three times a bare trip id, and D1 caps one statement near 100KB. */
 const TRIP_BLOCKS_PER_PART = 800;
+/** Long ids can pass D1's statement limit well before a part holds its most entries. */
+const MAX_PART_BYTES = 90_000;
+
+/** The JSON array of each row that `entries` are spread over, in order. */
+function jsonParts(entries: readonly unknown[], maxEntries: number): string[] {
+  const parts: string[][] = [];
+  let bytes = 0;
+  for (const entry of entries) {
+    const json = JSON.stringify(entry);
+    // SQL doubles each single quote, and JSON puts a comma or bracket beside the entry.
+    const size = Buffer.byteLength(json) + json.split("'").length;
+    const last = parts.at(-1);
+    if (last && last.length < maxEntries && bytes + size < MAX_PART_BYTES) {
+      last.push(json);
+      bytes += size;
+    } else {
+      parts.push([json]);
+      bytes = size;
+    }
+  }
+  return parts.map((part) => `[${part.join(",")}]`);
+}
 
 export type GtfsRow = Record<string, string | number | null>;
 export type GtfsTopology = Readonly<Record<string, readonly GtfsRow[]>>;
@@ -281,14 +303,14 @@ async function projectTripBlocks(
   const rows: GtfsRow[] = [];
   for (const group of groups.values()) {
     const entries = group.trips.sort(([, a], [, b]) => String(a).localeCompare(String(b)));
-    for (let offset = 0, part = 0; offset < entries.length; offset += TRIP_BLOCKS_PER_PART, part++)
+    for (const [part, trips] of jsonParts(entries, TRIP_BLOCKS_PER_PART).entries())
       rows.push({
         agency_id: config.id,
         route_id: group.routeId,
         service_id: group.serviceId,
         part,
         calendar: group.calendar,
-        trips: JSON.stringify(entries.slice(offset, offset + TRIP_BLOCKS_PER_PART)),
+        trips,
       });
   }
   return rows;
@@ -533,13 +555,13 @@ export async function projectGtfsTopology(
     // Sorted so an unchanged feed produces an unchanged row, which is what lets
     // the seeder skip the write entirely.
     const tripIds = [...row.trip_ids].sort();
-    for (let offset = 0, part = 0; offset < tripIds.length; offset += TRIP_IDS_PER_PART, part++) {
+    for (const [part, trip_ids] of jsonParts(tripIds, TRIP_IDS_PER_PART).entries()) {
       directionTrips.push({
         agency_id: row.agency_id,
         route_id: row.route_id,
         direction_id: row.direction_id,
         part,
-        trip_ids: JSON.stringify(tripIds.slice(offset, offset + TRIP_IDS_PER_PART)),
+        trip_ids,
       });
     }
   }
@@ -633,7 +655,7 @@ export async function projectGtfsTopology(
   const tripTerminals: GtfsRow[] = [];
   for (const group of terminalGroups.values()) {
     const ids = [...group.tripIds].sort();
-    for (let offset = 0, part = 0; offset < ids.length; offset += TRIP_IDS_PER_PART, part++) {
+    for (const [part, trip_ids] of jsonParts(ids, TRIP_IDS_PER_PART).entries()) {
       tripTerminals.push({
         agency_id: config.id,
         route_id: group.routeId,
@@ -641,7 +663,7 @@ export async function projectGtfsTopology(
         terminal_stop_id: group.stopId,
         terminal_stop_sequence: group.sequence,
         part,
-        trip_ids: JSON.stringify(ids.slice(offset, offset + TRIP_IDS_PER_PART)),
+        trip_ids,
       });
     }
   }
@@ -676,13 +698,13 @@ export async function projectGtfsTopology(
   const tripHeadsigns: GtfsRow[] = [];
   for (const group of headsignGroups.values()) {
     const ids = group.tripIds.sort();
-    for (let offset = 0, part = 0; offset < ids.length; offset += TRIP_IDS_PER_PART, part++) {
+    for (const [part, trip_ids] of jsonParts(ids, TRIP_IDS_PER_PART).entries()) {
       tripHeadsigns.push({
         agency_id: config.id,
         route_id: group.routeId,
         headsign: group.headsign,
         part,
-        trip_ids: JSON.stringify(ids.slice(offset, offset + TRIP_IDS_PER_PART)),
+        trip_ids,
       });
     }
   }
