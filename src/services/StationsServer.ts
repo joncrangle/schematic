@@ -1,5 +1,6 @@
 import "server-only";
 import { upstreamFetch } from "~/infrastructure/http/upstreamFetch";
+import { withFeedLogins } from "~/services/feedLogins";
 import { createSharedStationReads } from "~/services/sharedStationReads";
 import { lazyAgencySurfaceStore } from "~/services/surface/agencyStore";
 import { expectsSeededTopology, guardUnseededStations } from "~/services/surface/unseededTopology";
@@ -243,7 +244,7 @@ export async function handleFetchFeedStationDepartures(
         provider,
         store,
         identities: getAlertIdentityLookups(input.agencyId),
-        fetch: upstreamFetch,
+        fetch: withFeedLogins(provider, upstreamFetch),
         now: () => Date.now(),
         getSecret: getFeedSecret,
         devProxyOrigin: getDevRequestOrigin(),
