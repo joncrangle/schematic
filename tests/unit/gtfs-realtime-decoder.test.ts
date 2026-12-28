@@ -134,6 +134,34 @@ describe("gtfsRealtimeDecoder (Core, D1)", () => {
     });
   });
 
+  describe("ProtobufReader short values", () => {
+    it.each([
+      ["zero", [0x00], 0],
+      ["two bytes", [0xac, 0x02], 300],
+      ["the largest", [0xff, 0xff, 0xff, 0xff, 0x07], 2 ** 31 - 1],
+      ["a negative number in ten bytes", [0xc4, ...Array<number>(8).fill(0xff), 0x01], -60],
+      ["a negative number in five bytes", [0xc4, 0xff, 0xff, 0xff, 0x0f], -60],
+    ])("reads an int32 of %s and stops after it", (_, bytes, value) => {
+      const reader = new ProtobufReader(new Uint8Array([...bytes, 0x05]));
+
+      expect(reader.readInt32()).toBe(value);
+      expect(reader.readVarint()).toBe(5);
+    });
+
+    it.each(["", "NEAR", "twelve bytes", "thirteen byte", "é", "Gare é", "停留所"])(
+      "reads the string %j and stops after it",
+      (text) => {
+        const reader = new ProtobufReader(
+          concatBuffers(encodeString(1, text), new Uint8Array([0x05])),
+        );
+
+        reader.readTag();
+        expect(reader.readString()).toBe(text);
+        expect(reader.readVarint()).toBe(5);
+      },
+    );
+  });
+
   describe("Alert decoding", () => {
     /** Builds a FeedMessage with one alert entity carrying one informed entity per route id. */
     const buildAlertFeed = (routeIds: string[]): Uint8Array => {

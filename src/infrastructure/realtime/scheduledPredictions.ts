@@ -87,15 +87,29 @@ export function staticTripField(tripId: string, options: PredictionIdentityOptio
 }
 export function canonicalFeedStopId(value: string, options: PredictionIdentityOptions): string {
   const id = namespaceFeedId(value, options.idNamespace);
-  return options.stopAliases?.get(id) ?? id;
+  return options.stopAliases?.size ? (options.stopAliases.get(id) ?? id) : id;
 }
-export function readLiveStopUpdate(reader: ProtobufReader, options: PredictionIdentityOptions) {
+/** Whether a feed's settings read the times of a trip's other calls to judge one of them. */
+export function judgesWholeTrips(options: PredictionIdentityOptions): boolean {
+  return Boolean(
+    options.dropUndelayedTrips ||
+    options.trackedTripIds ||
+    options.unlistedTripPatterns ||
+    options.skippedOriginIsPlaceholder,
+  );
+}
+export function readLiveStopUpdate(
+  reader: ProtobufReader,
+  options: PredictionIdentityOptions,
+  /** The only stops whose times are wanted; a call elsewhere then reads as having none. */
+  timedStopIds?: ReadonlySet<string>,
+) {
   let stopSequence = 0,
     hasStopSequence = false,
     stopId: string | undefined,
     relationship: "SCHEDULED" | "SKIPPED" | "NO_DATA" = "SCHEDULED",
     headsign: string | undefined;
-  let arrival: ReturnType<typeof decodeStopTimeEvent> | undefined, departure: typeof arrival;
+  let arrivalReader: ProtobufReader | undefined, departureReader: ProtobufReader | undefined;
   while (reader.hasMore()) {
     const tag = reader.readTag();
     if (!tag) break;
@@ -107,15 +121,30 @@ export function readLiveStopUpdate(reader: ProtobufReader, options: PredictionId
       hasStopSequence = true;
     } else if (field === 4 && wire === 2)
       stopId = canonicalFeedStopId(reader.readString(), options) || undefined;
-    else if (field === 2 && wire === 2) arrival = decodeStopTimeEvent(reader.readSubReader());
-    else if (field === 3 && wire === 2) departure = decodeStopTimeEvent(reader.readSubReader());
-    else if (field === 5 && wire === 0) {
+    else if (field === 2 && wire === 2) {
+      // Every copy must be readable, though only the last counts.
+      if (arrivalReader) decodeStopTimeEvent(arrivalReader);
+      arrivalReader = reader.readSubReader();
+    } else if (field === 3 && wire === 2) {
+      if (departureReader) decodeStopTimeEvent(departureReader);
+      departureReader = reader.readSubReader();
+    } else if (field === 5 && wire === 0) {
       const value = reader.readVarint();
       if (value === 1) relationship = "SKIPPED";
       else if (value === 2) relationship = "NO_DATA";
     } else if (field === 7 && wire === 2) headsign = reader.readString().trim() || undefined;
     else reader.skip(wire);
   }
+  const isTimed = !timedStopIds || !stopId || timedStopIds.has(stopId);
+  // An unwanted time is passed over only if it is whole. Decoding any other one fails the trip.
+  const arrival =
+    arrivalReader && (isTimed || !arrivalReader.isFramed())
+      ? decodeStopTimeEvent(arrivalReader)
+      : undefined;
+  const departure =
+    departureReader && (isTimed || !departureReader.isFramed())
+      ? decodeStopTimeEvent(departureReader)
+      : undefined;
   return { stopSequence, hasStopSequence, stopId, relationship, headsign, arrival, departure };
 }
 /** A departure earlier than its own arrival is a placeholder, so the arrival stands in for it. */
