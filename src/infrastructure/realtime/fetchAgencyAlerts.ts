@@ -4,6 +4,7 @@ import type { RouteNameLookup, SourceAgencyScopeLookup } from "~/domain/surface/
 import type { HostConcurrencyLimiter } from "~/infrastructure/http/hostConcurrency";
 
 import type {
+  RealtimeFeedConfig,
   AgencyManifest,
   AgencySnapshot,
   AlertSource,
@@ -81,7 +82,7 @@ export interface FetchAgencyAlertsOptions {
         AgencyManifest,
         "locale" | "name" | "shortName" | "modes" | "jurisdiction" | "routeInterpretation"
       >
-    >;
+    > & { readonly realtime?: { readonly feeds: readonly RealtimeFeedConfig[] } };
   /** Rider locale is validated at this public Core boundary. */
   readonly locale?: unknown;
   readonly stationIndex?: readonly SchematicStationIndexEntry[];
@@ -877,6 +878,7 @@ function alertFeedContext(
     getSourceAgencyScope: options.getSourceAgencyScope,
     identityGeneration: options.identityGeneration,
     routeLineMap: options.manifest?.alertInterpretation?.routeLineMap,
+    realtimeFeeds: options.manifest?.realtime?.feeds,
     sourceAgencyIds: options.sourceAgencyIds,
     includedRouteIds: options.includedRouteIds,
     excludedRouteIds: options.excludedRouteIds,

@@ -308,6 +308,7 @@ pub enum ConfiguredParser {
         time_zone: Zone,
         project_tag: i64,
         route_ids: std::collections::BTreeSet<String>,
+        route_codes: std::collections::BTreeMap<String, String>,
     },
     EquipmentOutages(Box<crate::parsers::equipment_outages::EquipmentList>),
     VendorJson {
@@ -465,9 +466,15 @@ pub fn parse_registry_config_with_secrets(
             );
         }
         if feed.route_line_map.0.is_some()
-            && !matches!(feed.parser, ParserKind::InfopointPublicMessages)
+            && !matches!(
+                feed.parser,
+                ParserKind::InfopointPublicMessages | ParserKind::ConnexionzServiceAlerts
+            )
         {
-            return Err("routeLineMap requires infopoint-public-messages".into());
+            return Err(
+                "routeLineMap requires infopoint-public-messages or connexionz-service-alerts"
+                    .into(),
+            );
         }
         if feed.project_tag.0.is_some()
             && !matches!(feed.parser, ParserKind::ConnexionzServiceAlerts)
@@ -1255,6 +1262,10 @@ fn connexionz_alerts_config(feed: &FeedFile) -> Result<ConfiguredParser, String>
             &feed.id,
         )?,
         route_ids: static_route_ids(feed)?,
+        route_codes: match feed.route_line_map.0.as_ref() {
+            None => Default::default(),
+            map => decode_required_option(map, "routeLineMap", &feed.id)?,
+        },
     })
 }
 
