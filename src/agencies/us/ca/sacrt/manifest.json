@@ -1,0 +1,422 @@
+{
+  "id": "sacrt",
+  "name": "Sacramento Regional Transit District",
+  "shortName": "Sacramento RT",
+  "serviceArea": "Sacramento, Rancho Cordova, Folsom, Citrus Heights and Elk Grove, California",
+  "brandColor": "#00539B",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 38.57,
+      "maxLat": 38.585,
+      "minLon": -121.51,
+      "maxLon": -121.48
+    },
+    {
+      "minLat": 38.585,
+      "maxLat": 38.6,
+      "minLon": -121.51,
+      "maxLon": -121.48
+    },
+    {
+      "minLat": 38.555,
+      "maxLat": 38.6,
+      "minLon": -121.51,
+      "maxLon": -121.45
+    },
+    {
+      "minLat": 38.53,
+      "maxLat": 38.555,
+      "minLon": -121.53,
+      "maxLon": -121.45
+    },
+    {
+      "minLat": 38.53,
+      "maxLat": 38.646,
+      "minLon": -121.45,
+      "maxLon": -121.3
+    },
+    {
+      "minLat": 38.55,
+      "maxLat": 38.66,
+      "minLon": -121.3,
+      "maxLon": -121.187
+    },
+    {
+      "minLat": 38.6,
+      "maxLat": 38.6776,
+      "minLon": -121.546,
+      "maxLon": -121.44
+    },
+    {
+      "minLat": 38.4695,
+      "maxLat": 38.53,
+      "minLon": -121.558,
+      "maxLon": -121.385
+    },
+    {
+      "minLat": 38.3736,
+      "maxLat": 38.4695,
+      "minLon": -121.4865,
+      "maxLon": -121.317
+    },
+    {
+      "minLat": 38.646,
+      "maxLat": 38.72,
+      "minLon": -121.4,
+      "maxLon": -121.265
+    },
+    {
+      "minLat": 38.6405,
+      "maxLat": 38.6495,
+      "minLon": -121.39,
+      "maxLon": -121.3812
+    },
+    {
+      "minLat": 38.6375,
+      "maxLat": 38.705,
+      "minLon": -121.2349,
+      "maxLon": -121.0873
+    },
+    {
+      "minLat": 38.36,
+      "maxLat": 38.74,
+      "minLon": -121.78,
+      "maxLon": -121.07
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "8th & O",
+      "lat": 38.5757,
+      "lon": -121.4988
+    },
+    {
+      "name": "University/65th Street",
+      "lat": 38.5529,
+      "lon": -121.427
+    },
+    {
+      "name": "Watt/I-80",
+      "lat": 38.6448,
+      "lon": -121.385
+    },
+    {
+      "name": "Cosumnes River College",
+      "lat": 38.453,
+      "lon": -121.418
+    }
+  ],
+  "modes": ["rail", "bus"],
+  "stationService": [
+    {
+      "routeType": "rail",
+      "livePredictions": false
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "attribution": {
+    "name": "Sacramento Regional Transit District",
+    "url": "https://www.sacrt.com/transit-data-portal/",
+    "license": "Used under the license agreement on the Transit Data Portal, a limited and revocable right to use, reproduce and redistribute the data, provided without warranty.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["533", "507", "519", "051", "081", "001", "030", "023"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Sacramento Regional Transit GTFS",
+        "url": "https://apps.sacrt.com/gtfs/srtd/google_transit.zip",
+        "cacheFileName": "sacrt-gtfs.zip"
+      },
+      {
+        "name": "Elk Grove GTFS",
+        "url": "https://apps.sacrt.com/gtfs/eg/google_transit.zip",
+        "cacheFileName": "sacrt-elk-grove-gtfs.zip",
+        "idNamespace": "eg"
+      }
+    ],
+    "defaultColor": "#00539B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://bustime.sacrt.com/gtfsrt/vehicles",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://bustime.sacrt.com/gtfsrt/trips",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "vehicle_positions",
+        "url": "https://bustime.sacrt.com/EG_gtfsrt/vehicles",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "idNamespace": "eg"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://bustime.sacrt.com/EG_gtfsrt/trips",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "idNamespace": "eg"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://bustime.sacrt.com/gtfsrt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "defaultEffect": "UNKNOWN_EFFECT"
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://bustime.sacrt.com/EG_gtfsrt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "idNamespace": "eg"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.sacrt.com/alerts/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": ".alert-type",
+        "title": ".heading",
+        "body": ".content",
+        "emptyTexts": [
+          "General Alerts SacRT advises regular visits to this page as it details potential changes to your trips, which may be adjusted later. Currently, there are no alerts for this service. The paths are clear for a seamless journey. Enjoy your ride!",
+          "Light Rail Updates SacRT advises regular visits to this page as it details potential changes to your trips, which may be adjusted later. Currently, there are no alerts for this service. The paths are clear for a seamless journey. Enjoy your ride!",
+          "Bus Trip Cancellations SacRT advises regular visits to this page as it details potential changes to your trips, which may be adjusted later. Currently, there are no alerts for this service. The paths are clear for a seamless journey. Enjoy your ride!"
+        ]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["533", "507", "519"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Causeway Connection No Service",
+        "url": "https://www.sacrt.com/holiday-service/",
+        "routeIds": ["138"]
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Route 137 UCDMC No Service",
+        "url": "https://www.sacrt.com/holiday-service/",
+        "routeIds": ["137"]
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Rancho CordoVan No Service",
+        "url": "https://www.sacrt.com/holiday-service/",
+        "routeIds": ["175", "176", "177"]
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Folsom bus route 20 No Service",
+        "url": "https://www.sacrt.com/holiday-service/",
+        "routeIds": ["020"]
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Elk Grove Fixed Local No Service",
+        "url": "https://www.sacrt.com/holiday-service/",
+        "routeIds": ["eg:E110", "eg:E111", "eg:E112", "eg:E113", "eg:E114", "eg:E115", "eg:E116"]
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Elk Grove Fixed Commuter No Service",
+        "url": "https://www.sacrt.com/holiday-service/",
+        "routeIds": [
+          "eg:E10",
+          "eg:E11",
+          "eg:E12",
+          "eg:E13",
+          "eg:E14",
+          "eg:E15",
+          "eg:E16",
+          "eg:E17",
+          "eg:E18",
+          "eg:E19"
+        ]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Causeway Connection No Service",
+        "url": "https://www.sacrt.com/holiday-service/",
+        "routeIds": ["138"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Route 137 UCDMC No Service",
+        "url": "https://www.sacrt.com/holiday-service/",
+        "routeIds": ["137"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Rancho CordoVan No Service",
+        "url": "https://www.sacrt.com/holiday-service/",
+        "routeIds": ["175", "176", "177"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Folsom bus route 20 No Service",
+        "url": "https://www.sacrt.com/holiday-service/",
+        "routeIds": ["020"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Elk Grove Fixed Local No Service",
+        "url": "https://www.sacrt.com/holiday-service/",
+        "routeIds": ["eg:E110", "eg:E111", "eg:E112", "eg:E113", "eg:E114", "eg:E115", "eg:E116"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Elk Grove Fixed Commuter No Service",
+        "url": "https://www.sacrt.com/holiday-service/",
+        "routeIds": [
+          "eg:E10",
+          "eg:E11",
+          "eg:E12",
+          "eg:E13",
+          "eg:E14",
+          "eg:E15",
+          "eg:E16",
+          "eg:E17",
+          "eg:E18",
+          "eg:E19"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "textIncludes": ["There have been changes to your route please visit"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:is|are|was|were|be|been|service|routes?|buses|temporarily|currently) suspended\\b",
+            "\\b(?:will suspend|is suspending|has suspended|service suspension)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are |has been |have been )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating|operational|in service)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": ["\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1523 @@
+{
+  "viewBoxWidth": 2700,
+  "viewBoxHeight": 1700,
+  "lines": [
+    {
+      "id": "533",
+      "name": "Blue Line",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 1640,
+          "y": 420
+        },
+        {
+          "x": 800,
+          "y": 420
+        },
+        {
+          "x": 520,
+          "y": 700
+        },
+        {
+          "x": 520,
+          "y": 768
+        },
+        {
+          "x": 540,
+          "y": 788
+        },
+        {
+          "x": 1110,
+          "y": 788
+        },
+        {
+          "x": 1140,
+          "y": 818
+        },
+        {
+          "x": 1140,
+          "y": 1640
+        }
+      ]
+    },
+    {
+      "id": "507",
+      "name": "Gold Line",
+      "color": "#EED211",
+      "points": [
+        {
+          "x": 280,
+          "y": 620
+        },
+        {
+          "x": 394,
+          "y": 620
+        },
+        {
+          "x": 394,
+          "y": 806
+        },
+        {
+          "x": 400,
+          "y": 812
+        },
+        {
+          "x": 1760,
+          "y": 812
+        },
+        {
+          "x": 2480,
+          "y": 92
+        }
+      ]
+    },
+    {
+      "id": "519",
+      "name": "Green Line",
+      "color": "#008040",
+      "points": [
+        {
+          "x": 406,
+          "y": 400
+        },
+        {
+          "x": 406,
+          "y": 794
+        },
+        {
+          "x": 412,
+          "y": 800
+        },
+        {
+          "x": 970,
+          "y": 800
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "watt-i80",
+      "name": "Watt/I-80",
+      "x": 1640,
+      "y": 420,
+      "lines": ["533"],
+      "terminal": true,
+      "label": {
+        "x": 1640,
+        "y": 396,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "watt-i80-west",
+      "name": "Watt/I-80 West",
+      "x": 1520,
+      "y": 420,
+      "lines": ["533"],
+      "label": {
+        "x": 1520,
+        "y": 396,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "roseville-road",
+      "name": "Roseville Road",
+      "x": 1400,
+      "y": 420,
+      "lines": ["533"],
+      "label": {
+        "x": 1400,
+        "y": 396,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marconi-arcade",
+      "name": "Marconi/Arcade",
+      "x": 1280,
+      "y": 420,
+      "lines": ["533"],
+      "label": {
+        "x": 1280,
+        "y": 396,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "swanston",
+      "name": "Swanston",
+      "x": 1160,
+      "y": 420,
+      "lines": ["533"],
+      "label": {
+        "x": 1160,
+        "y": 396,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "royal-oaks",
+      "name": "Royal Oaks",
+      "x": 1050,
+      "y": 420,
+      "lines": ["533"],
+      "label": {
+        "x": 1050,
+        "y": 396,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "arden-del-paso",
+      "name": "Arden/Del Paso",
+      "x": 940,
+      "y": 420,
+      "lines": ["533"],
+      "label": {
+        "x": 940,
+        "y": 396,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "globe",
+      "name": "Globe Avenue",
+      "x": 830,
+      "y": 420,
+      "lines": ["533"],
+      "label": {
+        "x": 830,
+        "y": 396,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dos-rios",
+      "name": "Dos Rios",
+      "x": 740,
+      "y": 480,
+      "lines": ["533"],
+      "label": {
+        "x": 762,
+        "y": 480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alkali-flat",
+      "name": "Alkali Flat/La Valentina",
+      "x": 680,
+      "y": 540,
+      "lines": ["533"],
+      "label": {
+        "x": 702,
+        "y": 540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "12th-i",
+      "name": "12th & I",
+      "x": 620,
+      "y": 600,
+      "lines": ["533"],
+      "label": {
+        "x": 642,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cathedral-square",
+      "name": "Cathedral Square",
+      "x": 560,
+      "y": 660,
+      "lines": ["533"],
+      "label": {
+        "x": 582,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "8th-k",
+      "name": "8th & K",
+      "x": 620,
+      "y": 800,
+      "lines": ["533", "507", "519"],
+      "label": {
+        "x": 620,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "capitol",
+      "name": "7th/8th & Capitol",
+      "x": 710,
+      "y": 800,
+      "lines": ["533", "507", "519"],
+      "label": {
+        "x": 710,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "8th-o",
+      "name": "8th & O",
+      "x": 800,
+      "y": 800,
+      "lines": ["533", "507", "519"],
+      "label": {
+        "x": 800,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "archives-plaza",
+      "name": "Archives Plaza",
+      "x": 890,
+      "y": 800,
+      "lines": ["533", "507", "519"],
+      "label": {
+        "x": 890,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "13th-street",
+      "name": "13th Street",
+      "x": 970,
+      "y": 800,
+      "lines": ["533", "507", "519"],
+      "terminal": true,
+      "label": {
+        "x": 970,
+        "y": 830,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "16th-street",
+      "name": "16th Street",
+      "x": 1060,
+      "y": 800,
+      "lines": ["533", "507"],
+      "label": {
+        "x": 1060,
+        "y": 776,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "township-9",
+      "name": "Township 9",
+      "x": 406,
+      "y": 400,
+      "lines": ["519"],
+      "terminal": true,
+      "label": {
+        "x": 406,
+        "y": 376,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "7th-railyards",
+      "name": "7th & Railyards",
+      "x": 406,
+      "y": 510,
+      "lines": ["519"],
+      "label": {
+        "x": 428,
+        "y": 510,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "county-center",
+      "name": "7th & I/County Center",
+      "x": 400,
+      "y": 620,
+      "lines": ["507", "519"],
+      "label": {
+        "x": 422,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sacramento-valley",
+      "name": "Sacramento Valley Station",
+      "x": 280,
+      "y": 620,
+      "lines": ["507"],
+      "terminal": true,
+      "label": {
+        "x": 280,
+        "y": 596,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broadway",
+      "name": "Broadway",
+      "x": 1140,
+      "y": 900,
+      "lines": ["533"],
+      "label": {
+        "x": 1162,
+        "y": 900,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "4th-ave",
+      "name": "4th Ave/Wayne Hultgren",
+      "x": 1140,
+      "y": 970,
+      "lines": ["533"],
+      "label": {
+        "x": 1162,
+        "y": 970,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "city-college",
+      "name": "City College",
+      "x": 1140,
+      "y": 1040,
+      "lines": ["533"],
+      "label": {
+        "x": 1162,
+        "y": 1040,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fruitridge",
+      "name": "Fruitridge",
+      "x": 1140,
+      "y": 1110,
+      "lines": ["533"],
+      "label": {
+        "x": 1162,
+        "y": 1110,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "47th-avenue",
+      "name": "47th Avenue",
+      "x": 1140,
+      "y": 1180,
+      "lines": ["533"],
+      "label": {
+        "x": 1162,
+        "y": 1180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "florin",
+      "name": "Florin",
+      "x": 1140,
+      "y": 1250,
+      "lines": ["533"],
+      "label": {
+        "x": 1162,
+        "y": 1250,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meadowview",
+      "name": "Meadowview",
+      "x": 1140,
+      "y": 1320,
+      "lines": ["533"],
+      "label": {
+        "x": 1162,
+        "y": 1320,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "morrison-creek",
+      "name": "Morrison Creek",
+      "x": 1140,
+      "y": 1390,
+      "lines": ["533"],
+      "label": {
+        "x": 1162,
+        "y": 1390,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "franklin",
+      "name": "Franklin",
+      "x": 1140,
+      "y": 1460,
+      "lines": ["533"],
+      "label": {
+        "x": 1162,
+        "y": 1460,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "center-parkway",
+      "name": "Center Parkway",
+      "x": 1140,
+      "y": 1550,
+      "lines": ["533"],
+      "label": {
+        "x": 1162,
+        "y": 1550,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crc",
+      "name": "Cosumnes River College",
+      "x": 1140,
+      "y": 1640,
+      "lines": ["533"],
+      "terminal": true,
+      "label": {
+        "x": 1140,
+        "y": 1664,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "23rd-street",
+      "name": "23rd Street",
+      "x": 1230,
+      "y": 812,
+      "lines": ["507"],
+      "label": {
+        "x": 1230,
+        "y": 788,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "29th-street",
+      "name": "29th Street",
+      "x": 1325,
+      "y": 812,
+      "lines": ["507"],
+      "label": {
+        "x": 1325,
+        "y": 788,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "39th-street",
+      "name": "39th Street",
+      "x": 1420,
+      "y": 812,
+      "lines": ["507"],
+      "label": {
+        "x": 1420,
+        "y": 788,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "48th-street",
+      "name": "48th Street",
+      "x": 1515,
+      "y": 812,
+      "lines": ["507"],
+      "label": {
+        "x": 1515,
+        "y": 788,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "59th-street",
+      "name": "59th Street",
+      "x": 1610,
+      "y": 812,
+      "lines": ["507"],
+      "label": {
+        "x": 1610,
+        "y": 788,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-65th",
+      "name": "University/65th Street",
+      "x": 1720,
+      "y": 812,
+      "lines": ["507"],
+      "label": {
+        "x": 1720,
+        "y": 836,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "power-inn",
+      "name": "Power Inn",
+      "x": 1800,
+      "y": 772,
+      "lines": ["507"],
+      "label": {
+        "x": 1822,
+        "y": 772,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "college-greens",
+      "name": "College Greens",
+      "x": 1852,
+      "y": 720,
+      "lines": ["507"],
+      "label": {
+        "x": 1874,
+        "y": 720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "watt-manlove",
+      "name": "Watt/Manlove",
+      "x": 1904,
+      "y": 668,
+      "lines": ["507"],
+      "label": {
+        "x": 1926,
+        "y": 668,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "starfire",
+      "name": "Starfire",
+      "x": 1956,
+      "y": 616,
+      "lines": ["507"],
+      "label": {
+        "x": 1978,
+        "y": 616,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tiber",
+      "name": "Tiber",
+      "x": 2008,
+      "y": 564,
+      "lines": ["507"],
+      "label": {
+        "x": 2030,
+        "y": 564,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "butterfield",
+      "name": "Butterfield",
+      "x": 2060,
+      "y": 512,
+      "lines": ["507"],
+      "label": {
+        "x": 2082,
+        "y": 512,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mather-mills",
+      "name": "Mather Field/Mills",
+      "x": 2112,
+      "y": 460,
+      "lines": ["507"],
+      "label": {
+        "x": 2134,
+        "y": 460,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "zinfandel",
+      "name": "Zinfandel",
+      "x": 2164,
+      "y": 408,
+      "lines": ["507"],
+      "label": {
+        "x": 2186,
+        "y": 408,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cordova",
+      "name": "Cordova Town Center",
+      "x": 2216,
+      "y": 356,
+      "lines": ["507"],
+      "label": {
+        "x": 2238,
+        "y": 356,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sunrise",
+      "name": "Sunrise",
+      "x": 2268,
+      "y": 304,
+      "lines": ["507"],
+      "label": {
+        "x": 2290,
+        "y": 304,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hazel",
+      "name": "Hazel",
+      "x": 2320,
+      "y": 252,
+      "lines": ["507"],
+      "label": {
+        "x": 2342,
+        "y": 252,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "iron-point",
+      "name": "Iron Point",
+      "x": 2372,
+      "y": 200,
+      "lines": ["507"],
+      "label": {
+        "x": 2394,
+        "y": 200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "glenn",
+      "name": "Glenn",
+      "x": 2424,
+      "y": 148,
+      "lines": ["507"],
+      "label": {
+        "x": 2446,
+        "y": 148,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "historic-folsom",
+      "name": "Historic Folsom",
+      "x": 2480,
+      "y": 92,
+      "lines": ["507"],
+      "terminal": true,
+      "label": {
+        "x": 2480,
+        "y": 68,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "533": [
+      "watt-i80",
+      "watt-i80-west",
+      "roseville-road",
+      "marconi-arcade",
+      "swanston",
+      "royal-oaks",
+      "arden-del-paso",
+      "globe",
+      "dos-rios",
+      "alkali-flat",
+      "12th-i",
+      "cathedral-square",
+      "8th-k",
+      "capitol",
+      "8th-o",
+      "archives-plaza",
+      "13th-street",
+      "16th-street",
+      "broadway",
+      "4th-ave",
+      "city-college",
+      "fruitridge",
+      "47th-avenue",
+      "florin",
+      "meadowview",
+      "morrison-creek",
+      "franklin",
+      "center-parkway",
+      "crc"
+    ],
+    "507": [
+      "sacramento-valley",
+      "county-center",
+      "8th-k",
+      "capitol",
+      "8th-o",
+      "archives-plaza",
+      "13th-street",
+      "16th-street",
+      "23rd-street",
+      "29th-street",
+      "39th-street",
+      "48th-street",
+      "59th-street",
+      "university-65th",
+      "power-inn",
+      "college-greens",
+      "watt-manlove",
+      "starfire",
+      "tiber",
+      "butterfield",
+      "mather-mills",
+      "zinfandel",
+      "cordova",
+      "sunrise",
+      "hazel",
+      "iron-point",
+      "glenn",
+      "historic-folsom"
+    ],
+    "519": [
+      "township-9",
+      "7th-railyards",
+      "county-center",
+      "8th-k",
+      "capitol",
+      "8th-o",
+      "archives-plaza",
+      "13th-street"
+    ]
+  },
+  "badges": [
+    {
+      "line": "533",
+      "num": "Blue",
+      "x": 1220,
+      "y": 452,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "507",
+      "num": "Gold",
+      "x": 1080,
+      "y": 844,
+      "color": "#EED211",
+      "textColor": "#000000"
+    },
+    {
+      "line": "519",
+      "num": "Green",
+      "x": 438,
+      "y": 590,
+      "color": "#008040",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2700,
+      "minY": 0,
+      "maxY": 1700
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -121.49997,
+    "refLonEast": -121.18059,
+    "refXWest": 855,
+    "refXEast": 2754,
+    "refLatNorth": 38.6759,
+    "refLatSouth": 38.45369,
+    "refYNorth": -3,
+    "refYSouth": 1512
+  },
+  "stationAliases": {
+    "id:7000": "watt-i80",
+    "id:7049": "watt-i80",
+    "id:1801": "watt-i80",
+    "id:1802": "watt-i80",
+    "id:9800": "watt-i80",
+    "id:9801": "watt-i80",
+    "id:7001": "watt-i80-west",
+    "id:7048": "watt-i80-west",
+    "id:7002": "roseville-road",
+    "id:7047": "roseville-road",
+    "id:7003": "marconi-arcade",
+    "id:7046": "marconi-arcade",
+    "id:241": "marconi-arcade",
+    "id:7005": "swanston",
+    "id:7044": "swanston",
+    "id:7006": "royal-oaks",
+    "id:7043": "royal-oaks",
+    "id:7007": "arden-del-paso",
+    "id:7042": "arden-del-paso",
+    "id:9807": "arden-del-paso",
+    "id:7008": "globe",
+    "id:7041": "globe",
+    "id:7107": "dos-rios",
+    "id:7108": "dos-rios",
+    "id:7009": "alkali-flat",
+    "id:7040": "alkali-flat",
+    "id:7010": "12th-i",
+    "id:7039": "12th-i",
+    "id:7011": "cathedral-square",
+    "id:7038": "cathedral-square",
+    "id:7091": "8th-k",
+    "id:7037": "8th-k",
+    "id:7013": "capitol",
+    "id:7036": "capitol",
+    "id:7014": "8th-o",
+    "id:7035": "8th-o",
+    "id:7015": "archives-plaza",
+    "id:7034": "archives-plaza",
+    "id:7016": "13th-street",
+    "id:7033": "13th-street",
+    "id:7017": "16th-street",
+    "id:7032": "16th-street",
+    "id:7094": "township-9",
+    "id:7096": "township-9",
+    "id:7105": "7th-railyards",
+    "id:7106": "7th-railyards",
+    "id:7090": "county-center",
+    "id:7095": "county-center",
+    "id:7092": "sacramento-valley",
+    "id:7093": "sacramento-valley",
+    "id:282": "sacramento-valley",
+    "id:7018": "broadway",
+    "id:7031": "broadway",
+    "id:7019": "4th-ave",
+    "id:7030": "4th-ave",
+    "id:7020": "city-college",
+    "id:7029": "city-college",
+    "id:7021": "fruitridge",
+    "id:7028": "fruitridge",
+    "id:7022": "47th-avenue",
+    "id:7027": "47th-avenue",
+    "id:7023": "florin",
+    "id:7026": "florin",
+    "id:5203": "florin",
+    "id:7024": "meadowview",
+    "id:7025": "meadowview",
+    "id:5200": "meadowview",
+    "id:7099": "morrison-creek",
+    "id:7100": "morrison-creek",
+    "id:7101": "franklin",
+    "id:7102": "franklin",
+    "id:7103": "center-parkway",
+    "id:7104": "center-parkway",
+    "id:7097": "crc",
+    "id:7098": "crc",
+    "id:7050": "23rd-street",
+    "id:7081": "23rd-street",
+    "id:7051": "29th-street",
+    "id:7080": "29th-street",
+    "id:7052": "39th-street",
+    "id:7079": "39th-street",
+    "id:7053": "48th-street",
+    "id:7078": "48th-street",
+    "id:7054": "59th-street",
+    "id:7077": "59th-street",
+    "id:7055": "university-65th",
+    "id:7076": "university-65th",
+    "id:288": "university-65th",
+    "id:290": "university-65th",
+    "id:291": "university-65th",
+    "id:307": "university-65th",
+    "id:316": "university-65th",
+    "id:7056": "power-inn",
+    "id:7075": "power-inn",
+    "id:7057": "college-greens",
+    "id:7074": "college-greens",
+    "id:7058": "watt-manlove",
+    "id:7073": "watt-manlove",
+    "id:377": "watt-manlove",
+    "id:378": "watt-manlove",
+    "id:9817": "watt-manlove",
+    "id:7059": "starfire",
+    "id:7072": "starfire",
+    "id:7060": "tiber",
+    "id:7071": "tiber",
+    "id:7061": "butterfield",
+    "id:7070": "butterfield",
+    "id:7062": "mather-mills",
+    "id:7069": "mather-mills",
+    "id:318": "mather-mills",
+    "id:319": "mather-mills",
+    "id:323": "mather-mills",
+    "id:336": "mather-mills",
+    "id:7063": "zinfandel",
+    "id:7068": "zinfandel",
+    "id:7064": "cordova",
+    "id:7067": "cordova",
+    "id:7065": "sunrise",
+    "id:7066": "sunrise",
+    "id:7082": "hazel",
+    "id:7089": "hazel",
+    "id:7083": "iron-point",
+    "id:7088": "iron-point",
+    "id:7084": "glenn",
+    "id:7087": "glenn",
+    "id:7085": "historic-folsom",
+    "id:7086": "historic-folsom"
+  },
+  "stationIndex": [
+    {
+      "id": "12th-i",
+      "schematicId": "12th-i",
+      "name": "12th & I",
+      "lat": 38.580833,
+      "lon": -121.490233,
+      "lines": ["533"],
+      "platformIds": ["7010", "7039"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "13th-street",
+      "schematicId": "13th-street",
+      "name": "13th Street",
+      "lat": 38.570836,
+      "lon": -121.492983,
+      "lines": ["507", "519", "533"],
+      "platformIds": ["7016", "7033"],
+      "departureRouteIds": ["507", "519", "533"]
+    },
+    {
+      "id": "16th-street",
+      "schematicId": "16th-street",
+      "name": "16th Street",
+      "lat": 38.569773,
+      "lon": -121.489018,
+      "lines": ["507", "533"],
+      "platformIds": ["7017", "7032"],
+      "departureRouteIds": ["507", "533"]
+    },
+    {
+      "id": "23rd-street",
+      "schematicId": "23rd-street",
+      "name": "23rd Street",
+      "lat": 38.566433,
+      "lon": -121.47855,
+      "lines": ["507"],
+      "platformIds": ["7050", "7081"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "29th-street",
+      "schematicId": "29th-street",
+      "name": "29th Street",
+      "lat": 38.564317,
+      "lon": -121.47055,
+      "lines": ["507"],
+      "platformIds": ["7051", "7080"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "39th-street",
+      "schematicId": "39th-street",
+      "name": "39th Street",
+      "lat": 38.560463,
+      "lon": -121.456583,
+      "lines": ["507"],
+      "platformIds": ["7052", "7079"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "47th-avenue",
+      "schematicId": "47th-avenue",
+      "name": "47th Avenue",
+      "lat": 38.511452,
+      "lon": -121.475827,
+      "lines": ["533"],
+      "platformIds": ["7022", "7027"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "48th-street",
+      "schematicId": "48th-street",
+      "name": "48th Street",
+      "lat": 38.5582,
+      "lon": -121.4483,
+      "lines": ["507"],
+      "platformIds": ["7053", "7078"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "4th-ave",
+      "schematicId": "4th-ave",
+      "name": "4th Ave/Wayne Hultgren",
+      "lat": 38.550966,
+      "lon": -121.488002,
+      "lines": ["533"],
+      "platformIds": ["7019", "7030"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "59th-street",
+      "schematicId": "59th-street",
+      "name": "59th Street",
+      "lat": 38.554607,
+      "lon": -121.43524,
+      "lines": ["507"],
+      "platformIds": ["7054", "7077"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "county-center",
+      "schematicId": "county-center",
+      "name": "7th & I/County Center",
+      "lat": 38.582585,
+      "lon": -121.496864,
+      "lines": ["507", "519"],
+      "platformIds": ["7090", "7095"],
+      "departureRouteIds": ["507", "519"]
+    },
+    {
+      "id": "7th-railyards",
+      "schematicId": "7th-railyards",
+      "name": "7th & Railyards",
+      "lat": 38.589691,
+      "lon": -121.493899,
+      "lines": ["519"],
+      "platformIds": ["7105", "7106"],
+      "departureRouteIds": ["519"]
+    },
+    {
+      "id": "capitol",
+      "schematicId": "capitol",
+      "name": "7th/8th & Capitol",
+      "lat": 38.578258,
+      "lon": -121.498721,
+      "lines": ["507", "519", "533"],
+      "platformIds": ["7013", "7036"],
+      "departureRouteIds": ["507", "519", "533"]
+    },
+    {
+      "id": "8th-k",
+      "schematicId": "8th-k",
+      "name": "8th & K",
+      "lat": 38.579557,
+      "lon": -121.495491,
+      "lines": ["507", "519", "533"],
+      "platformIds": ["7037", "7091"],
+      "departureRouteIds": ["507", "519", "533"]
+    },
+    {
+      "id": "8th-o",
+      "schematicId": "8th-o",
+      "name": "8th & O",
+      "lat": 38.575579,
+      "lon": -121.49868,
+      "lines": ["507", "519", "533"],
+      "platformIds": ["7014", "7035"],
+      "departureRouteIds": ["507", "519", "533"]
+    },
+    {
+      "id": "alkali-flat",
+      "schematicId": "alkali-flat",
+      "name": "Alkali Flat/La Valentina",
+      "lat": 38.585212,
+      "lon": -121.4883,
+      "lines": ["533"],
+      "platformIds": ["7009", "7040"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "archives-plaza",
+      "schematicId": "archives-plaza",
+      "name": "Archives Plaza",
+      "lat": 38.574401,
+      "lon": -121.494718,
+      "lines": ["507", "519", "533"],
+      "platformIds": ["7015", "7034"],
+      "departureRouteIds": ["507", "519", "533"]
+    },
+    {
+      "id": "arden-del-paso",
+      "schematicId": "arden-del-paso",
+      "name": "Arden/Del Paso",
+      "lat": 38.606316,
+      "lon": -121.457376,
+      "lines": ["533"],
+      "platformIds": ["7007", "7042", "9807"],
+      "departureRouteIds": ["013", "015", "019", "023", "088", "113", "533"]
+    },
+    {
+      "id": "broadway",
+      "schematicId": "broadway",
+      "name": "Broadway",
+      "lat": 38.559182,
+      "lon": -121.488238,
+      "lines": ["533"],
+      "platformIds": ["7018", "7031"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "butterfield",
+      "schematicId": "butterfield",
+      "name": "Butterfield",
+      "lat": 38.567361,
+      "lon": -121.346062,
+      "lines": ["507"],
+      "platformIds": ["7061", "7070"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "cathedral-square",
+      "schematicId": "cathedral-square",
+      "name": "Cathedral Square",
+      "lat": 38.579171,
+      "lon": -121.493576,
+      "lines": ["533"],
+      "platformIds": ["7011", "7038"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "center-parkway",
+      "schematicId": "center-parkway",
+      "name": "Center Parkway",
+      "lat": 38.458599,
+      "lon": -121.429365,
+      "lines": ["533"],
+      "platformIds": ["7103", "7104"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "city-college",
+      "schematicId": "city-college",
+      "name": "City College",
+      "lat": 38.541652,
+      "lon": -121.485293,
+      "lines": ["533"],
+      "platformIds": ["7020", "7029"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "college-greens",
+      "schematicId": "college-greens",
+      "name": "College Greens",
+      "lat": 38.547077,
+      "lon": -121.392775,
+      "lines": ["507"],
+      "platformIds": ["7057", "7074"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "cordova",
+      "schematicId": "cordova",
+      "name": "Cordova Town Center",
+      "lat": 38.59887,
+      "lon": -121.282502,
+      "lines": ["507"],
+      "platformIds": ["7064", "7067"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "crc",
+      "schematicId": "crc",
+      "name": "Cosumnes River College",
+      "lat": 38.453234,
+      "lon": -121.418322,
+      "lines": ["533"],
+      "platformIds": ["7097", "7098"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "dos-rios",
+      "schematicId": "dos-rios",
+      "name": "Dos Rios",
+      "lat": 38.593194,
+      "lon": -121.480037,
+      "lines": ["533"],
+      "platformIds": ["7107", "7108"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "florin",
+      "schematicId": "florin",
+      "name": "Florin",
+      "lat": 38.497968,
+      "lon": -121.471909,
+      "lines": ["533"],
+      "platformIds": ["5203", "7023", "7026"],
+      "departureRouteIds": ["081", "247", "248", "533"]
+    },
+    {
+      "id": "franklin",
+      "schematicId": "franklin",
+      "name": "Franklin",
+      "lat": 38.462785,
+      "lon": -121.448058,
+      "lines": ["533"],
+      "platformIds": ["7101", "7102"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "fruitridge",
+      "schematicId": "fruitridge",
+      "name": "Fruitridge",
+      "lat": 38.525188,
+      "lon": -121.479969,
+      "lines": ["533"],
+      "platformIds": ["7021", "7028"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "glenn",
+      "schematicId": "glenn",
+      "name": "Glenn",
+      "lat": 38.663667,
+      "lon": -121.183633,
+      "lines": ["507"],
+      "platformIds": ["7084", "7087"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "globe",
+      "schematicId": "globe",
+      "name": "Globe Avenue",
+      "lat": 38.602633,
+      "lon": -121.4664,
+      "lines": ["533"],
+      "platformIds": ["7008", "7041"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "hazel",
+      "schematicId": "hazel",
+      "name": "Hazel",
+      "lat": 38.630621,
+      "lon": -121.211678,
+      "lines": ["507"],
+      "platformIds": ["7082", "7089"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "historic-folsom",
+      "schematicId": "historic-folsom",
+      "name": "Historic Folsom",
+      "lat": 38.67635,
+      "lon": -121.180717,
+      "lines": ["507"],
+      "platformIds": ["7085", "7086"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "iron-point",
+      "schematicId": "iron-point",
+      "name": "Iron Point",
+      "lat": 38.644967,
+      "lon": -121.189683,
+      "lines": ["507"],
+      "platformIds": ["7083", "7088"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "marconi-arcade",
+      "schematicId": "marconi-arcade",
+      "name": "Marconi/Arcade",
+      "lat": 38.621777,
+      "lon": -121.424434,
+      "lines": ["533"],
+      "platformIds": ["241", "7003", "7046"],
+      "departureRouteIds": ["025", "086", "087", "533"]
+    },
+    {
+      "id": "mather-mills",
+      "schematicId": "mather-mills",
+      "name": "Mather Field/Mills",
+      "lat": 38.584008,
+      "lon": -121.311234,
+      "lines": ["507"],
+      "platformIds": ["318", "319", "323", "336", "7062", "7069"],
+      "departureRouteIds": ["021", "072", "075", "078", "507"]
+    },
+    {
+      "id": "meadowview",
+      "schematicId": "meadowview",
+      "name": "Meadowview",
+      "lat": 38.48337,
+      "lon": -121.467367,
+      "lines": ["533"],
+      "platformIds": ["5200", "7024", "7025"],
+      "departureRouteIds": ["056", "105", "533"]
+    },
+    {
+      "id": "morrison-creek",
+      "schematicId": "morrison-creek",
+      "name": "Morrison Creek",
+      "lat": 38.465759,
+      "lon": -121.46303,
+      "lines": ["533"],
+      "platformIds": ["7099", "7100"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "power-inn",
+      "schematicId": "power-inn",
+      "name": "Power Inn",
+      "lat": 38.547217,
+      "lon": -121.406916,
+      "lines": ["507"],
+      "platformIds": ["7056", "7075"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "roseville-road",
+      "schematicId": "roseville-road",
+      "name": "Roseville Road",
+      "lat": 38.638011,
+      "lon": -121.402665,
+      "lines": ["533"],
+      "platformIds": ["7002", "7047"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "royal-oaks",
+      "schematicId": "royal-oaks",
+      "name": "Royal Oaks",
+      "lat": 38.606247,
+      "lon": -121.448177,
+      "lines": ["533"],
+      "platformIds": ["7006", "7043"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "sacramento-valley",
+      "schematicId": "sacramento-valley",
+      "name": "Sacramento Valley Station",
+      "lat": 38.584547,
+      "lon": -121.500163,
+      "lines": ["507"],
+      "platformIds": ["282", "7092", "7093"],
+      "departureRouteIds": ["030", "038", "507"]
+    },
+    {
+      "id": "starfire",
+      "schematicId": "starfire",
+      "name": "Starfire",
+      "lat": 38.559731,
+      "lon": -121.361369,
+      "lines": ["507"],
+      "platformIds": ["7059", "7072"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "sunrise",
+      "schematicId": "sunrise",
+      "name": "Sunrise",
+      "lat": 38.606965,
+      "lon": -121.266108,
+      "lines": ["507"],
+      "platformIds": ["7065", "7066"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "swanston",
+      "schematicId": "swanston",
+      "name": "Swanston",
+      "lat": 38.607435,
+      "lon": -121.439848,
+      "lines": ["533"],
+      "platformIds": ["7005", "7044"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "tiber",
+      "schematicId": "tiber",
+      "name": "Tiber",
+      "lat": 38.564211,
+      "lon": -121.352457,
+      "lines": ["507"],
+      "platformIds": ["7060", "7071"],
+      "departureRouteIds": ["507"]
+    },
+    {
+      "id": "township-9",
+      "schematicId": "township-9",
+      "name": "Township 9",
+      "lat": 38.596664,
+      "lon": -121.492808,
+      "lines": ["519"],
+      "platformIds": ["7094", "7096"],
+      "departureRouteIds": ["519"]
+    },
+    {
+      "id": "university-65th",
+      "schematicId": "university-65th",
+      "name": "University/65th Street",
+      "lat": 38.552638,
+      "lon": -121.427245,
+      "lines": ["507"],
+      "platformIds": ["288", "290", "291", "307", "316", "7055", "7076"],
+      "departureRouteIds": ["026", "038", "081", "082", "087", "507"]
+    },
+    {
+      "id": "watt-i80",
+      "schematicId": "watt-i80",
+      "name": "Watt/I-80",
+      "lat": 38.645479,
+      "lon": -121.38327,
+      "lines": ["533"],
+      "platformIds": ["1801", "1802", "7000", "7049", "9800", "9801"],
+      "departureRouteIds": ["001", "015", "026", "084", "093", "533"]
+    },
+    {
+      "id": "watt-i80-west",
+      "schematicId": "watt-i80-west",
+      "name": "Watt/I-80 West",
+      "lat": 38.642622,
+      "lon": -121.39505,
+      "lines": ["533"],
+      "platformIds": ["7001", "7048"],
+      "departureRouteIds": ["533"]
+    },
+    {
+      "id": "watt-manlove",
+      "schematicId": "watt-manlove",
+      "name": "Watt/Manlove",
+      "lat": 38.553745,
+      "lon": -121.372688,
+      "lines": ["507"],
+      "platformIds": ["377", "378", "7058", "7073", "9817"],
+      "departureRouteIds": ["072", "084", "255", "507"]
+    },
+    {
+      "id": "zinfandel",
+      "schematicId": "zinfandel",
+      "name": "Zinfandel",
+      "lat": 38.595294,
+      "lon": -121.289773,
+      "lines": ["507"],
+      "platformIds": ["7063", "7068"],
+      "departureRouteIds": ["507"]
+    }
+  ]
+}
