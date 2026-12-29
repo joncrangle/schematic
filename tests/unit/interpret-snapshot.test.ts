@@ -1548,7 +1548,8 @@ describe("transport-independent named route scope", () => {
     ["No service on December 25 and January 1.", undefined],
     ["No service on January 1 and 2, 2027.", undefined],
     ["1 will not run on January 2.", ["1"]],
-  ])("does not read a date as a route number: %s", (description, routes) => {
+    ["Stop #2 is closed.", undefined],
+  ])("does not read a date or a stop as a route number: %s", (description, routes) => {
     const { alerts } = interpretSnapshot(
       feed([{ id: "holiday", title: "Holidays", description, startsAt: NOW, updatedAt: NOW }]),
       {
