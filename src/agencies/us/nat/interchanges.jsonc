@@ -4150,6 +4150,53 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-rts-monroe-via-rochester",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Rochester",
+        "stationId": "rochester"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Rochester",
+        "stationId": "rochester"
+      },
+      {
+        "agencyId": "rts-monroe",
+        "stationName": "Clinton & Central (Amtrak)",
+        "stationId": "clinton-central",
+        "feedStopIds": [
+          "620",
+          "621"
+        ]
+      },
+      {
+        "agencyId": "via",
+        "stationName": "Rochester",
+        "feedStopIds": [
+          "191"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": 0,
+        "dy": 48,
+        "layout": "vertical"
+      },
+      "flixbus-us": {
+        "dx": 0,
+        "dy": 28
+      },
+      "rts-monroe": {
+        "dx": 65,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-salinas",
     "endpoints": [
       {
@@ -5124,38 +5171,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "amtrak-flixbus-us-via-rochester",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Rochester",
-        "stationId": "rochester"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Rochester",
-        "stationId": "rochester"
-      },
-      {
-        "agencyId": "via",
-        "stationName": "Rochester",
-        "feedStopIds": [
-          "191"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "amtrak": {
-        "dx": 0,
-        "dy": 36
-      },
-      "flixbus-us": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
   },
   {
     "id": "amtrak-flixbus-us-vre-woodbridge",

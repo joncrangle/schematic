@@ -38,6 +38,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `passio_boards`         | PassioGo per-stop boards beside GTFS-RT vehicles; see [Passio stop boards](#passio-stop-boards)                        |
 | `cadavl_swiv`           | Cadavl SWIV rider JSON: one vehicle document and per-stop boards; see [Cadavl SWIV](#cadavl-swiv)                      |
 | `peak_transit`          | Peak Transit rider JSON: ETA pairs and vehicle positions; see [Peak Transit](#peak-transit-rider-json)                 |
+| `rt_predictions`        | RTPredictions JSON: one board per stop, and vehicles; see [RTPredictions](#rtpredictions-boards)                       |
 
 `pollIntervalSeconds` records the publisher's intended cadence. It never
 permits polling faster than the publisher allows. `unreliableVehicleFields`
@@ -1801,6 +1802,37 @@ Peak states no direction. For a route that runs two ways, `stopDirections` gives
 The direction stays marked inferred. The route's unlisted stops get no direction, and nearby cards
 name no destination there. A vehicle on such a route takes its direction from its position and heading
 against the route's drawn shapes, or its static stops where a shape is missing.
+
+## RTPredictions boards
+
+The `rt_predictions` feed kind reads an operator's `rtpredictions` and `rtvehicles` JSON.
+
+```json
+{
+  "kind": "rt_predictions",
+  "format": "json",
+  "url": "https://api.example.org",
+  "auth": { "type": "query_param", "parameterName": "key", "secretName": "FEED_EXAMPLE_KEY" },
+  "timeZone": "America/New_York"
+}
+```
+
+`rtpredictions` answers for exactly one `stopid` and lists only published trips, about an hour ahead.
+The reader therefore asks only for stops whose timetable has a departure in the last three hours,
+since a bus can run that late, or soon enough to be listed. A read takes up to 28
+stops, six at a time, and is partial past that, after giving every route its nearest stop. More than
+14 stops, as at a terminal with a stop for each gate, share one edge copy, kept only when every stop
+answered. Reads are at least 30 seconds apart.
+
+`ExternalTripId` is the static `trip_id` and joins a row to its call. `RouteId` is the public number.
+Times are whole local minutes. `VehicleId` 0 means that no bus is assigned and the time is the
+timetable's, so the row is not marked live.
+
+`rtvehicles` states no trip. A bus takes its direction from a destination that only one direction of
+its route has, or else from its position. Route 0 is a bus between trips.
+
+An error answer repeats the requested address with its key, so never log or show one. The URL must
+use HTTPS.
 
 ## Passio stop boards
 

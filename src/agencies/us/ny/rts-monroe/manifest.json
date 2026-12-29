@@ -1,0 +1,286 @@
+{
+  "id": "rts-monroe",
+  "name": "RTS Monroe",
+  "shortName": "RTS",
+  "serviceArea": "Rochester and Monroe County, New York",
+  "brandColor": "#006AA6",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 43.055,
+      "maxLat": 43.265,
+      "minLon": -77.765,
+      "maxLon": -77.435
+    }
+  ],
+  "focus": {
+    "lat": 43.158185,
+    "lon": -77.608229
+  },
+  "cityPresets": [
+    {
+      "name": "RTS Transit Center",
+      "lat": 43.158185,
+      "lon": -77.608229
+    },
+    {
+      "name": "Skyview Connection Hub",
+      "lat": 43.1968,
+      "lon": -77.5694
+    },
+    {
+      "name": "College Town",
+      "lat": 43.1234,
+      "lon": -77.6184
+    },
+    {
+      "name": "Greece Ridge Mall",
+      "lat": 43.2061,
+      "lon": -77.6957
+    }
+  ],
+  "popularSurfaceRoutes": ["8", "16", "21", "22", "2", "10", "11", "40", "41"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Regional Transit Service (RTS)",
+    "url": "https://www.myrts.com/RGRTA-API",
+    "license": "Schedule and live data provided by Regional Transit Service (RTS) through its developer API. RTS does not guarantee its accuracy and does not endorse this project. No reuse licence is stated.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "RTS GTFS",
+        "url": "https://scheduledata.rgrta.com/google_transit.zip",
+        "cacheFileName": "rts-monroe-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#006AA6",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "rt_predictions",
+        "format": "json",
+        "url": "https://api.rgrta.com",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "key",
+          "secretName": "FEED_RTS_MONROE_API_KEY"
+        },
+        "timeZone": "America/New_York",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://api.rgrta.com/rtservicealerts",
+      "parser": "rt-service-alerts",
+      "timestampMode": "agency-local-wall-clock",
+      "auth": {
+        "type": "query_param",
+        "parameterName": "key",
+        "secretName": "FEED_RTS_MONROE_API_KEY"
+      },
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "separateServices": [
+      "RTS Genesee",
+      "RTS Livingston",
+      "RTS Ontario",
+      "RTS Orleans",
+      "RTS Seneca",
+      "RTS Wayne",
+      "RTS Wyoming"
+    ],
+    "lineIds": ["40", "41", "2", "10", "8", "11", "16", "21"],
+    "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "reason",
+          "sourceValue": "unscoped",
+          "textPatterns": [
+            "^(?![\\s\\S]*(?:monroe|\\ball (?:rts |bus )?(?:routes|service|buses|systems|counties)\\b|system-?wide|transit center|every route|\\brts\\b(?!\\s+(?:genesee|livingston|ontario|orleans|seneca|wayne|wyoming)\\b)))(?=[\\s\\S]*(?:\\brts genesee\\b|\\b(?:routes?|rt\\.?) ?(?:21[0-4])\\b))"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal",
+          "routeIds": ["RTS Genesee"]
+        }
+      },
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "reason",
+          "sourceValue": "unscoped",
+          "textPatterns": [
+            "^(?![\\s\\S]*(?:monroe|\\ball (?:rts |bus )?(?:routes|service|buses|systems|counties)\\b|system-?wide|transit center|every route|\\brts\\b(?!\\s+(?:genesee|livingston|ontario|orleans|seneca|wayne|wyoming)\\b)))(?=[\\s\\S]*(?:\\brts livingston\\b|\\b(?:routes?|rt\\.?) ?(?:23[12]|24[23])\\b))"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal",
+          "routeIds": ["RTS Livingston"]
+        }
+      },
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "reason",
+          "sourceValue": "unscoped",
+          "textPatterns": [
+            "^(?![\\s\\S]*(?:monroe|\\ball (?:rts |bus )?(?:routes|service|buses|systems|counties)\\b|system-?wide|transit center|every route|\\brts\\b(?!\\s+(?:genesee|livingston|ontario|orleans|seneca|wayne|wyoming)\\b)))(?=[\\s\\S]*(?:\\brts ontario\\b|\\b(?:routes?|rt\\.?) ?(?:25[0-9]|26[01])\\b))"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal",
+          "routeIds": ["RTS Ontario"]
+        }
+      },
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "reason",
+          "sourceValue": "unscoped",
+          "textPatterns": [
+            "^(?![\\s\\S]*(?:monroe|\\ball (?:rts |bus )?(?:routes|service|buses|systems|counties)\\b|system-?wide|transit center|every route|\\brts\\b(?!\\s+(?:genesee|livingston|ontario|orleans|seneca|wayne|wyoming)\\b)))(?=[\\s\\S]*(?:\\brts orleans\\b|\\b(?:routes?|rt\\.?) ?(?:20[1-5])\\b))"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal",
+          "routeIds": ["RTS Orleans"]
+        }
+      },
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "reason",
+          "sourceValue": "unscoped",
+          "textPatterns": [
+            "^(?![\\s\\S]*(?:monroe|\\ball (?:rts |bus )?(?:routes|service|buses|systems|counties)\\b|system-?wide|transit center|every route|\\brts\\b(?!\\s+(?:genesee|livingston|ontario|orleans|seneca|wayne|wyoming)\\b)))(?=[\\s\\S]*(?:\\brts seneca\\b))"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal",
+          "routeIds": ["RTS Seneca"]
+        }
+      },
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "reason",
+          "sourceValue": "unscoped",
+          "textPatterns": [
+            "^(?![\\s\\S]*(?:monroe|\\ball (?:rts |bus )?(?:routes|service|buses|systems|counties)\\b|system-?wide|transit center|every route|\\brts\\b(?!\\s+(?:genesee|livingston|ontario|orleans|seneca|wayne|wyoming)\\b)))(?=[\\s\\S]*(?:\\brts wayne\\b|\\b(?:routes?|rt\\.?) ?(?:30[2-8]|33[1-5]|391)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal",
+          "routeIds": ["RTS Wayne"]
+        }
+      },
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "reason",
+          "sourceValue": "unscoped",
+          "textPatterns": [
+            "^(?![\\s\\S]*(?:monroe|\\ball (?:rts |bus )?(?:routes|service|buses|systems|counties)\\b|system-?wide|transit center|every route|\\brts\\b(?!\\s+(?:genesee|livingston|ontario|orleans|seneca|wayne|wyoming)\\b)))(?=[\\s\\S]*(?:\\brts wyoming\\b|\\b(?:routes?|rt\\.?) ?(?:22[0-9])\\b))"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal",
+          "routeIds": ["RTS Wyoming"]
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "wholeServiceStopTimezone": "America/New_York"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be|has been|have been) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bno (bus )?service\\b",
+            "\\bwill not (be )?(run|running|operate|operating)\\b(?!\\s+(via|on|along|down)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "textPatterns": [
+            "\\bdetour\\w*[\\s\\S]*\\b(on those|(mon|tues|wednes|thurs|fri|satur|sun)day) (nights|evenings)\\b|\\b(mon|tues|wednes|thurs|fri|satur|sun)day (nights|evenings)\\b[\\s\\S]*\\bdetour"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "textPatterns": ["\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\b(delays?|delayed|temporary stop)\\b",
+            "\\bstop\\b[^.]*\\b(closed|discontinued|out of service|not (be )?(served|in service))\\b",
+            "\\bclos(ed|ure)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

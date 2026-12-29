@@ -6,8 +6,10 @@ import {
   type RealtimeFetchOptions,
   type RealtimeSource,
 } from "~/domain/surface/realtimeSource";
-import { decodePolylineCached } from "~/domain/map/MapGeometry";
-import { inferVehicleDirectionFromTopology } from "~/domain/surface/topologyDirection";
+import {
+  drawnTopology,
+  inferVehicleDirectionFromTopology,
+} from "~/domain/surface/topologyDirection";
 import type { RouteTopology } from "~/domain/surface/topologySource";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
 import { readVendorDocument, type VendorOptions } from "../vendorDocument";
@@ -51,19 +53,6 @@ function read(feed: Feed, options: VendorOptions, controller: string) {
     auth: feed.auth,
     interval: feed.pollIntervalSeconds ?? 30,
   });
-}
-
-/**
- * A route's drawn shapes, in the form direction inference reads. Straight lines between stops cut
- * across streets, so they serve only when a direction has no shape.
- */
-function drawnTopology(topology: readonly RouteTopology[], routeId: string): RouteTopology[] {
-  const routes = topology.filter((route) => route.routeId === routeId);
-  const drawn = routes.map((route) => ({
-    ...route,
-    stops: decodePolylineCached(route).map(([lat, lon]) => ({ id: "", name: "", lat, lon })),
-  }));
-  return drawn.every((route) => route.stops.length > 1) ? drawn : routes;
 }
 
 export function decodePeakVehicles(
