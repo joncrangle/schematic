@@ -104,6 +104,7 @@ import {
 } from "./trackedTrips";
 import { feedTripIds } from "./gtfsTripDescriptor";
 import { nextBlockDepartures } from "./nextBlockDepartures";
+import { listedDepartureTimes } from "~/domain/surface/timetabledTimes";
 import { cancelledTrainNumbers, untrackedTripCalls } from "./untrackedTrips";
 import { SAME_VISIT_MS, timetabledCopies } from "./timetabledCopies";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
@@ -302,6 +303,8 @@ function mergeStationArrivals(
         const identity = `${prediction.tripId}\u0000${prediction.routeId}\u0000${prediction.directionId}\u0000${prediction.stopSequence}`;
         const rows = byIdentity.get(identity) ?? [];
         const index = sameBusIndex(rows, prediction);
+        // A read without vehicles can't tell a tracked trip, so its kept live time stands.
+        if (index >= 0 && prediction.isTimetabled && !rows[index]!.isTimetabled) continue;
         if (index < 0) rows.push(prediction);
         else {
           const vehicleId = prediction.vehicleId ?? rows[index]!.vehicleId;
@@ -886,7 +889,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       ? opts.feeds.find((feed) => feed.kind === "nextbus")
       : undefined;
   const timetableFeed = tripFeeds.find(
-    (feed) => feed.kind === "trip_updates" && feed.untrackedTrips !== undefined,
+    (feed) => feed.kind === "trip_updates" && feed.untrackedTrips === "timetable",
   );
   const timetableRouteIds = new Set(
     tripFeeds.flatMap((feed) =>
@@ -1289,7 +1292,11 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     const cutShort = usable.some((read) => read.cutShort);
     // Trips the stored timetable lacks reach no card, so "no departures" would be false.
     const unrouted = mostlyUnrouted(
-      new Set(usable.flatMap(({ arrivals }) => arrivals.map(({ tripId }) => tripId))),
+      new Set(
+        usable.flatMap(({ arrivals }) =>
+          arrivals.flatMap(({ tripId, isRealtime }) => (isRealtime ? tripId : [])),
+        ),
+      ),
       new Set(usable.flatMap(({ unroutedTripIds }) => [...(unroutedTripIds ?? [])])),
     );
     if (unrouted)
@@ -2267,7 +2274,10 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       stations.forEach((station, index) => {
         if (stationResults[index]?.stale) staleStationIds.add(station.id);
       });
-      const unrouted = unknownRoutes([...tripArrivals.byStop.values()].flat(), isKnownRoute);
+      const unrouted = unknownRoutes(
+        [...tripArrivals.byStop.values()].flat().filter(({ isRealtime }) => isRealtime),
+        isKnownRoute,
+      );
       if (unrouted) {
         for (const station of stations) staleStationIds.add(station.id);
         logger.warn(`${opts.agencyId} live trips are mostly on unknown routes`, {
@@ -2892,15 +2902,11 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         const isPastTimetable = (time: number) => time <= now() && !group.trackedTimes.has(time);
         // Only the newest timetable time already past is kept, so the next trips stay on the board.
         const lastPast = Math.max(...group.times.filter(isPastTimetable));
-        const times = [...new Set(group.times)]
-          .filter((time) => !isPastTimetable(time) || time === lastPast)
-          .sort((a, b) => a - b);
-        const deduped: number[] = [];
-        for (const time of times) {
-          if (deduped.length === 0 || time - deduped[deduped.length - 1] >= 60_000) {
-            deduped.push(time);
-          }
-        }
+        const times = listedDepartureTimes(
+          group.times.filter((time) => !isPastTimetable(time) || time === lastPast),
+          group.trackedTimes,
+          3,
+        );
         const collides =
           (familyDestinations.get(`${group.lineId ?? ""}:${group.directionId}:${group.label}`)
             ?.size ?? 0) > 1;
@@ -2957,9 +2963,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
               : signed?.label || group.signedDirection || group.label,
           ...(!destination && generatedLabel ? { generatedLabel } : {}),
           ...(isLoop ? { isLoop } : {}),
-          times: deduped.slice(0, 3),
+          times,
           hasDelayed: group.hasDelayed,
-          timetabledTimes: deduped.slice(0, 3).filter((time) => !group.trackedTimes.has(time)),
+          timetabledTimes: times.filter((time) => !group.trackedTimes.has(time)),
           directionName: group.directionName,
           lineId: group.lineId,
           routeNumber: group.routeNumber,

@@ -6,6 +6,7 @@ import {
   type ScheduledStopTime,
   type ScheduledStopRequest,
 } from "~/domain/surface/scheduledStopTimes";
+import { TIMETABLE_HORIZON_MS } from "~/domain/surface/timetabledTimes";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
 import { namespaceFeedId } from "../gtfs/feedIdentity";
 import { ProtobufReader } from "./ProtobufReader";
@@ -53,6 +54,8 @@ export interface PredictionIdentityOptions {
   readonly coversServiceDate?: ScheduledStopLookup["coversServiceDate"];
   /** Present only for a feed whose unproven trips drop without a timetable comparison. */
   readonly dropUntrackedCalls?: true;
+  /** Present only for a feed whose dropped timetable repeats its station boards still list. */
+  readonly listsTimetableRepeats?: true;
   /** Present only for a feed whose trips need a stated delay to count as live. */
   readonly dropUndelayedTrips?: true;
   /** Trips kept while still at their first stop: every one, or those whose update names a vehicle. */
@@ -338,6 +341,37 @@ export function isScheduleOnlyTrip(
   // A trip no call of which can be compared stays, as nothing shows it repeats the timetable.
   return compared.includes("repeats") && !compared.includes("moved");
 }
+/**
+ * A call of a trip that only repeats the timetable, at the timetable's own time. A call the
+ * timetable can't place gives nothing, nor does a deleted trip or a day no calendar reaches.
+ */
+export function timetableCall(
+  stop: ReturnType<typeof readLiveStopUpdate>,
+  trip: ReturnType<typeof decodeTripDescriptor>,
+  options: PredictionIdentityOptions,
+) {
+  if (!options.listsTimetableRepeats || trip.deleted || stop.relationship !== "SCHEDULED")
+    return undefined;
+  const scheduled = scheduledCall(stop, trip, options);
+  const { arrival, departure } = stop;
+  const predictedTime =
+    departure?.scheduledTime ??
+    scheduled?.departureTime ??
+    arrival?.scheduledTime ??
+    scheduled?.arrivalTime;
+  if (predictedTime === undefined || options.readAt === undefined) return undefined;
+  if (options.coversServiceDate?.(predictedTime, trip.startDate, predictedTime) === false)
+    return undefined;
+  if (predictedTime <= options.readAt || predictedTime > options.readAt + TIMETABLE_HORIZON_MS)
+    return undefined;
+  return {
+    predictedTime,
+    delaySeconds: 0,
+    stopId: stop.stopId ?? scheduled?.stopId,
+    isTimetabled: true as const,
+    ...statedZeroOrigin(stop, options),
+  };
+}
 function statedZeroOrigin(
   stop: ReturnType<typeof readLiveStopUpdate>,
   options: PredictionIdentityOptions,
@@ -484,6 +518,7 @@ export function liveStopPrediction(
 }
 export interface SchedulePreparationOptions extends PredictionIdentityOptions {
   readonly scheduleOnlyPredictions?: "drop" | "drop-untracked" | "drop-undelayed-trips";
+  readonly untrackedTrips?: "timetable" | "hide";
   readonly unstartedTrips?: "named-vehicle" | "all";
   readonly dropOutsideScheduleDates?: true;
   readonly tripDirectionExtension?: import("~/agencies/types").TripDirectionExtension;
@@ -654,6 +689,9 @@ export function prepareScheduledPredictions(
         : {}),
       ...(options.scheduleOnlyPredictions === "drop-untracked"
         ? { dropUntrackedCalls: true as const }
+        : {}),
+      ...(options.scheduleOnlyPredictions === "drop" && options.untrackedTrips !== "hide"
+        ? { listsTimetableRepeats: true as const }
         : {}),
     };
     const delayOnly = options.predictionTimeSource === "static-with-delay";
