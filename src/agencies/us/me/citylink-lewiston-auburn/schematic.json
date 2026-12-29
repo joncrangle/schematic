@@ -1,0 +1,1032 @@
+{
+  "viewBoxWidth": 1420,
+  "viewBoxHeight": 840,
+  "lines": [
+    {
+      "id": "8457",
+      "name": "5 Main St",
+      "color": "#17BECF",
+      "points": [
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 820,
+          "y": 410
+        },
+        {
+          "x": 820,
+          "y": 300
+        },
+        {
+          "x": 820,
+          "y": 200
+        },
+        {
+          "x": 820,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "8484",
+      "name": "3 Sabattus St",
+      "color": "#FFED29",
+      "points": [
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 890,
+          "y": 450
+        },
+        {
+          "x": 1100,
+          "y": 450
+        },
+        {
+          "x": 1240,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "8338",
+      "name": "1 Pleasant St",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 940,
+          "y": 640
+        },
+        {
+          "x": 1080,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "7536",
+      "name": "2 Lisbon Street",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 820,
+          "y": 640
+        },
+        {
+          "x": 940,
+          "y": 640
+        },
+        {
+          "x": 1040,
+          "y": 740
+        },
+        {
+          "x": 1150,
+          "y": 740
+        },
+        {
+          "x": 1270,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "8489",
+      "name": "7 All Hubs",
+      "color": "#9467BD",
+      "points": [
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 710,
+          "y": 410
+        },
+        {
+          "x": 710,
+          "y": 300
+        },
+        {
+          "x": 710,
+          "y": 280
+        },
+        {
+          "x": 620,
+          "y": 190
+        },
+        {
+          "x": 480,
+          "y": 190
+        },
+        {
+          "x": 350,
+          "y": 190
+        },
+        {
+          "x": 350,
+          "y": 410
+        },
+        {
+          "x": 460,
+          "y": 520
+        },
+        {
+          "x": 570,
+          "y": 520
+        },
+        {
+          "x": 500,
+          "y": 590
+        },
+        {
+          "x": 500,
+          "y": 700
+        },
+        {
+          "x": 640,
+          "y": 700
+        },
+        {
+          "x": 820,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "8498",
+      "name": "9 Lewiston, Walmart and CMCC",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 710,
+          "y": 410
+        },
+        {
+          "x": 710,
+          "y": 300
+        },
+        {
+          "x": 710,
+          "y": 280
+        },
+        {
+          "x": 620,
+          "y": 190
+        },
+        {
+          "x": 350,
+          "y": 190
+        },
+        {
+          "x": 350,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "8493",
+      "name": "8 Auburn and Walmart",
+      "color": "#969696",
+      "points": [
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 690,
+          "y": 520
+        },
+        {
+          "x": 570,
+          "y": 520
+        },
+        {
+          "x": 460,
+          "y": 410
+        },
+        {
+          "x": 460,
+          "y": 300
+        },
+        {
+          "x": 350,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "id": "8497",
+      "name": "10 L-A Link",
+      "color": "#E377C2",
+      "points": [
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 690,
+          "y": 520
+        },
+        {
+          "x": 570,
+          "y": 520
+        },
+        {
+          "x": 500,
+          "y": 590
+        },
+        {
+          "x": 640,
+          "y": 590
+        },
+        {
+          "x": 750,
+          "y": 590
+        },
+        {
+          "x": 820,
+          "y": 520
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "oak-street",
+      "name": "Oak Street Bus Station",
+      "x": 820,
+      "y": 520,
+      "lines": ["8457", "8484", "8338", "7536", "8489", "8498", "8493", "8497"],
+      "label": {
+        "x": 852,
+        "y": 530,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cmmc",
+      "name": "Central Maine Medical Center",
+      "x": 820,
+      "y": 410,
+      "lines": ["8457"],
+      "label": {
+        "x": 844,
+        "y": 415,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "marketplace-mall",
+      "name": "Marketplace Mall",
+      "x": 820,
+      "y": 300,
+      "lines": ["8457"],
+      "label": {
+        "x": 844,
+        "y": 305,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mardens",
+      "name": "Marden's",
+      "x": 820,
+      "y": 200,
+      "lines": ["8457"],
+      "label": {
+        "x": 844,
+        "y": 205,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tall-pines",
+      "name": "Tall Pines Drive",
+      "x": 820,
+      "y": 100,
+      "lines": ["8457"],
+      "label": {
+        "x": 844,
+        "y": 105,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "st-marys",
+      "name": "St. Mary's Hospital",
+      "x": 890,
+      "y": 450,
+      "lines": ["8484"],
+      "label": {
+        "x": 906,
+        "y": 484,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sabattus-hannaford",
+      "name": "Sabattus Street Hannaford",
+      "x": 1100,
+      "y": 450,
+      "lines": ["8484"],
+      "label": {
+        "x": 1100,
+        "y": 422,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hill-view",
+      "name": "Hill View Apartments",
+      "x": 1240,
+      "y": 450,
+      "lines": ["8484"],
+      "label": {
+        "x": 1240,
+        "y": 490,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shaws-east-ave",
+      "name": "Shaw's, East Avenue",
+      "x": 940,
+      "y": 640,
+      "lines": ["8338", "7536"],
+      "label": {
+        "x": 954,
+        "y": 622,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pleasant-view",
+      "name": "Pleasant View Acres",
+      "x": 1080,
+      "y": 640,
+      "lines": ["8338"],
+      "label": {
+        "x": 1080,
+        "y": 680,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "save-a-lot",
+      "name": "Lewiston Save-A-Lot",
+      "x": 820,
+      "y": 640,
+      "lines": ["7536"],
+      "label": {
+        "x": 800,
+        "y": 670,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lisbon-dollar-tree",
+      "name": "Lisbon Street Dollar Tree",
+      "x": 1040,
+      "y": 740,
+      "lines": ["7536"],
+      "label": {
+        "x": 1016,
+        "y": 745,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "la-college",
+      "name": "L.A. College",
+      "x": 1150,
+      "y": 740,
+      "lines": ["7536"],
+      "label": {
+        "x": 1150,
+        "y": 712,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ramada",
+      "name": "Lewiston Ramada Inn",
+      "x": 1270,
+      "y": 740,
+      "lines": ["7536"],
+      "label": {
+        "x": 1270,
+        "y": 780,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bates",
+      "name": "Bates College",
+      "x": 710,
+      "y": 300,
+      "lines": ["8489", "8498"],
+      "label": {
+        "x": 734,
+        "y": 305,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "target",
+      "name": "Auburn Target",
+      "x": 620,
+      "y": 190,
+      "lines": ["8489", "8498"],
+      "label": {
+        "x": 620,
+        "y": 162,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "auburn-mall",
+      "name": "Auburn Mall",
+      "x": 480,
+      "y": 190,
+      "lines": ["8489"],
+      "label": {
+        "x": 480,
+        "y": 230,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "auburn-walmart",
+      "name": "Auburn Walmart",
+      "x": 350,
+      "y": 190,
+      "lines": ["8489", "8498", "8493"],
+      "label": {
+        "x": 326,
+        "y": 195,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cmcc",
+      "name": "Central Maine Community College",
+      "x": 350,
+      "y": 80,
+      "lines": ["8498"],
+      "label": {
+        "x": 374,
+        "y": 85,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "great-falls",
+      "name": "Great Falls Plaza",
+      "x": 690,
+      "y": 520,
+      "lines": ["8493", "8497"],
+      "label": {
+        "x": 690,
+        "y": 492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "auburn-center",
+      "name": "Auburn Transportation Center",
+      "x": 570,
+      "y": 520,
+      "lines": ["8489", "8493", "8497"],
+      "label": {
+        "x": 586,
+        "y": 556,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "webster-school",
+      "name": "Webster School Apartments",
+      "x": 460,
+      "y": 410,
+      "lines": ["8493"],
+      "label": {
+        "x": 484,
+        "y": 415,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "towne-house",
+      "name": "Towne House Apartments",
+      "x": 460,
+      "y": 300,
+      "lines": ["8493"],
+      "label": {
+        "x": 484,
+        "y": 305,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "spring-hannaford",
+      "name": "Spring Street Hannaford",
+      "x": 500,
+      "y": 590,
+      "lines": ["8489", "8497"],
+      "label": {
+        "x": 476,
+        "y": 595,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "barker-arms",
+      "name": "Barker Arms",
+      "x": 500,
+      "y": 700,
+      "lines": ["8489"],
+      "label": {
+        "x": 500,
+        "y": 740,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "roak-block",
+      "name": "Roak Block",
+      "x": 640,
+      "y": 590,
+      "lines": ["8497"],
+      "label": {
+        "x": 640,
+        "y": 630,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "8457": ["oak-street", "cmmc", "marketplace-mall", "mardens", "tall-pines"],
+    "8484": ["oak-street", "st-marys", "sabattus-hannaford", "hill-view"],
+    "8338": ["oak-street", "shaws-east-ave", "pleasant-view"],
+    "7536": [
+      "oak-street",
+      "save-a-lot",
+      "shaws-east-ave",
+      "lisbon-dollar-tree",
+      "la-college",
+      "ramada"
+    ],
+    "8489": [
+      "oak-street",
+      "bates",
+      "target",
+      "auburn-mall",
+      "auburn-walmart",
+      "auburn-center",
+      "spring-hannaford",
+      "barker-arms"
+    ],
+    "8498": ["oak-street", "bates", "target", "auburn-walmart", "cmcc"],
+    "8493": [
+      "oak-street",
+      "great-falls",
+      "auburn-center",
+      "webster-school",
+      "towne-house",
+      "auburn-walmart"
+    ],
+    "8497": ["oak-street", "great-falls", "auburn-center", "spring-hannaford", "roak-block"]
+  },
+  "badges": [
+    {
+      "line": "8457",
+      "num": "5",
+      "x": 855,
+      "y": 150,
+      "color": "#17BECF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8484",
+      "num": "3",
+      "x": 1300,
+      "y": 450,
+      "color": "#FFED29",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8338",
+      "num": "1",
+      "x": 1010,
+      "y": 675,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7536",
+      "num": "2",
+      "x": 1215,
+      "y": 706,
+      "color": "#FF7F0E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8489",
+      "num": "7",
+      "x": 315,
+      "y": 360,
+      "color": "#9467BD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8498",
+      "num": "9",
+      "x": 385,
+      "y": 135,
+      "color": "#2CA02C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8493",
+      "num": "8",
+      "x": 495,
+      "y": 355,
+      "color": "#969696",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8497",
+      "num": "10",
+      "x": 590,
+      "y": 625,
+      "color": "#E377C2",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1420,
+      "minY": 0,
+      "maxY": 840
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -70.2369,
+    "refLonEast": -70.1673,
+    "refXWest": 350,
+    "refXEast": 1240,
+    "refLatNorth": 44.1343,
+    "refLatSouth": 44.0765,
+    "refYNorth": 80,
+    "refYSouth": 740
+  },
+  "stationIndex": [
+    {
+      "id": "192038",
+      "schematicId": "auburn-mall",
+      "name": "Auburn Mall",
+      "lat": 44.12254032,
+      "lon": -70.22899774,
+      "lines": ["8489"],
+      "platformIds": ["192038"],
+      "departureRouteIds": ["8488", "8489", "8501"]
+    },
+    {
+      "id": "192040",
+      "schematicId": "target",
+      "name": "Auburn Target",
+      "lat": 44.12393268,
+      "lon": -70.22340334,
+      "lines": ["8489", "8498"],
+      "platformIds": ["192040"],
+      "departureRouteIds": ["8488", "8489", "8501"]
+    },
+    {
+      "id": "208122",
+      "schematicId": "auburn-center",
+      "name": "Auburn Transportation Center",
+      "lat": 44.10024894,
+      "lon": -70.22588103,
+      "lines": ["8489", "8493", "8497"],
+      "platformIds": ["192001"],
+      "departureRouteIds": ["8488", "8489", "8493", "8497", "8500", "8501"]
+    },
+    {
+      "id": "208125",
+      "schematicId": "auburn-walmart",
+      "name": "Auburn Walmart",
+      "lat": 44.117267366,
+      "lon": -70.236858949,
+      "lines": ["8489", "8493", "8498"],
+      "platformIds": ["192037"],
+      "departureRouteIds": ["8488", "8489", "8493", "8498", "8499", "8500", "8501"]
+    },
+    {
+      "id": "192027",
+      "schematicId": "barker-arms",
+      "name": "Barker Arms",
+      "lat": 44.08763282,
+      "lon": -70.22695701,
+      "lines": ["8489"],
+      "platformIds": ["192027"],
+      "departureRouteIds": ["8488", "8489", "8501"]
+    },
+    {
+      "id": "bates",
+      "schematicId": "bates",
+      "name": "Bates College",
+      "lat": 44.10809505,
+      "lon": -70.20446402,
+      "lines": ["8489", "8498"],
+      "platformIds": ["192043", "192074"],
+      "departureRouteIds": ["8488", "8489", "8498", "8499", "8501"]
+    },
+    {
+      "id": "192042",
+      "schematicId": "cmcc",
+      "name": "Central Maine Community College",
+      "lat": 44.13427226,
+      "lon": -70.23476967,
+      "lines": ["8498"],
+      "platformIds": ["192042"],
+      "departureRouteIds": ["8498", "8499"]
+    },
+    {
+      "id": "cmmc",
+      "schematicId": "cmmc",
+      "name": "Central Maine Medical Center",
+      "lat": 44.10274646,
+      "lon": -70.21565733,
+      "lines": ["8457"],
+      "platformIds": ["192056", "192161", "192162", "192248"],
+      "departureRouteIds": ["8457", "8487"]
+    },
+    {
+      "id": "great-falls",
+      "schematicId": "great-falls",
+      "name": "Great Falls Plaza",
+      "lat": 44.09890142,
+      "lon": -70.22531227,
+      "lines": ["8493", "8497"],
+      "platformIds": ["192243", "192244"],
+      "departureRouteIds": ["8493", "8497", "8500"]
+    },
+    {
+      "id": "192049",
+      "schematicId": "hill-view",
+      "name": "Hill View Apartments",
+      "lat": 44.09706221,
+      "lon": -70.16732688,
+      "lines": ["8484"],
+      "platformIds": ["192049"],
+      "departureRouteIds": ["8484", "8485"]
+    },
+    {
+      "id": "192085",
+      "schematicId": "la-college",
+      "name": "L.A. College",
+      "lat": 44.07649653,
+      "lon": -70.17130644,
+      "lines": ["7536"],
+      "platformIds": ["192085"],
+      "departureRouteIds": ["7536"]
+    },
+    {
+      "id": "192065",
+      "schematicId": "ramada",
+      "name": "Lewiston Ramada Inn",
+      "lat": 44.07738,
+      "lon": -70.17947,
+      "lines": ["7536"],
+      "platformIds": ["192065"],
+      "departureRouteIds": ["7536"]
+    },
+    {
+      "id": "save-a-lot",
+      "schematicId": "save-a-lot",
+      "name": "Lewiston Save-A-Lot",
+      "lat": 44.08557022,
+      "lon": -70.20438068,
+      "lines": ["7536"],
+      "platformIds": ["192051", "192220"],
+      "departureRouteIds": ["7536"]
+    },
+    {
+      "id": "192205",
+      "schematicId": "lisbon-dollar-tree",
+      "name": "Lisbon Street Dollar Tree",
+      "lat": 44.08008511,
+      "lon": -70.19615817,
+      "lines": ["7536"],
+      "platformIds": ["192205"],
+      "departureRouteIds": ["7536"]
+    },
+    {
+      "id": "192182",
+      "schematicId": "mardens",
+      "name": "Marden's",
+      "lat": 44.12547497,
+      "lon": -70.2020027,
+      "lines": ["8457"],
+      "platformIds": ["192182"],
+      "departureRouteIds": ["8457", "8487"]
+    },
+    {
+      "id": "192044",
+      "schematicId": "marketplace-mall",
+      "name": "Marketplace Mall",
+      "lat": 44.1207107,
+      "lon": -70.20290701,
+      "lines": ["8457"],
+      "platformIds": ["192044"],
+      "departureRouteIds": ["8457", "8487"]
+    },
+    {
+      "id": "208124",
+      "schematicId": "oak-street",
+      "name": "Oak Street Bus Station",
+      "lat": 44.09836688,
+      "lon": -70.21536093,
+      "lines": ["7536", "8338", "8457", "8484", "8489", "8493", "8497", "8498"],
+      "platformIds": ["192002"],
+      "departureRouteIds": [
+        "7536",
+        "8338",
+        "8339",
+        "8457",
+        "8484",
+        "8485",
+        "8487",
+        "8488",
+        "8489",
+        "8493",
+        "8497",
+        "8498",
+        "8499",
+        "8500",
+        "8501"
+      ]
+    },
+    {
+      "id": "pleasant-view",
+      "schematicId": "pleasant-view",
+      "name": "Pleasant View Acres",
+      "lat": 44.0857256,
+      "lon": -70.18963948,
+      "lines": ["8338"],
+      "platformIds": ["192221", "192222"],
+      "departureRouteIds": ["8338", "8339"]
+    },
+    {
+      "id": "192026",
+      "schematicId": "roak-block",
+      "name": "Roak Block",
+      "lat": 44.09628646,
+      "lon": -70.22509855,
+      "lines": ["8497"],
+      "platformIds": ["192026"],
+      "departureRouteIds": ["8497"]
+    },
+    {
+      "id": "208126",
+      "schematicId": "sabattus-hannaford",
+      "name": "Sabattus Street Hannaford",
+      "lat": 44.1037461,
+      "lon": -70.17840054,
+      "lines": ["8484"],
+      "platformIds": ["192082"],
+      "departureRouteIds": ["8484", "8485"]
+    },
+    {
+      "id": "208128",
+      "schematicId": "shaws-east-ave",
+      "name": "Shaw's, East Avenue",
+      "lat": 44.09274,
+      "lon": -70.19914,
+      "lines": ["7536", "8338"],
+      "platformIds": ["192053", "192219"],
+      "departureRouteIds": ["7536", "8338", "8339"]
+    },
+    {
+      "id": "208127",
+      "schematicId": "spring-hannaford",
+      "name": "Spring Street Hannaford",
+      "lat": 44.09595428,
+      "lon": -70.22957616,
+      "lines": ["8489", "8497"],
+      "platformIds": ["192090", "192119"],
+      "departureRouteIds": ["8488", "8489", "8497", "8501"]
+    },
+    {
+      "id": "st-marys",
+      "schematicId": "st-marys",
+      "name": "St. Mary's Hospital",
+      "lat": 44.10224954,
+      "lon": -70.19961718,
+      "lines": ["8484"],
+      "platformIds": ["192047", "192150"],
+      "departureRouteIds": ["8484", "8485"]
+    },
+    {
+      "id": "192183",
+      "schematicId": "tall-pines",
+      "name": "Tall Pines Drive",
+      "lat": 44.1264434,
+      "lon": -70.20436573,
+      "lines": ["8457"],
+      "platformIds": ["192183"],
+      "departureRouteIds": ["8457", "8487"]
+    },
+    {
+      "id": "towne-house",
+      "schematicId": "towne-house",
+      "name": "Towne House Apartments",
+      "lat": 44.10823768,
+      "lon": -70.22875329,
+      "lines": ["8493"],
+      "platformIds": ["192034", "192035"],
+      "departureRouteIds": ["8493", "8500"]
+    },
+    {
+      "id": "webster-school",
+      "schematicId": "webster-school",
+      "name": "Webster School Apartments",
+      "lat": 44.10113022,
+      "lon": -70.23157003,
+      "lines": ["8493"],
+      "platformIds": ["192087", "192105"],
+      "departureRouteIds": ["8493", "8500"]
+    }
+  ],
+  "stationAliases": {
+    "id:192244": "great-falls",
+    "id:192183": "tall-pines",
+    "id:192243": "great-falls",
+    "id:192038": "auburn-mall",
+    "id:192001": "auburn-center",
+    "id:208122": "auburn-center",
+    "id:192037": "auburn-walmart",
+    "id:208125": "auburn-walmart",
+    "id:192027": "barker-arms",
+    "id:192043": "bates",
+    "id:192042": "cmcc",
+    "id:192056": "cmmc",
+    "id:192161": "cmmc",
+    "id:192162": "cmmc",
+    "id:192248": "cmmc",
+    "id:192074": "bates",
+    "id:192053": "shaws-east-ave",
+    "id:192219": "shaws-east-ave",
+    "id:192105": "webster-school",
+    "id:192049": "hill-view",
+    "id:192085": "la-college",
+    "id:192182": "mardens",
+    "id:192065": "ramada",
+    "id:192051": "save-a-lot",
+    "id:192220": "save-a-lot",
+    "id:192205": "lisbon-dollar-tree",
+    "id:192044": "marketplace-mall",
+    "id:192002": "oak-street",
+    "id:208124": "oak-street",
+    "id:192221": "pleasant-view",
+    "id:192222": "pleasant-view",
+    "id:192026": "roak-block",
+    "id:192082": "sabattus-hannaford",
+    "id:208126": "sabattus-hannaford",
+    "id:192047": "st-marys",
+    "id:192150": "st-marys",
+    "id:192090": "spring-hannaford",
+    "id:208127": "spring-hannaford",
+    "id:192119": "spring-hannaford",
+    "id:192040": "target",
+    "id:192034": "towne-house",
+    "id:192035": "towne-house",
+    "id:192087": "webster-school",
+    "id:208128": "shaws-east-ave"
+  }
+}
