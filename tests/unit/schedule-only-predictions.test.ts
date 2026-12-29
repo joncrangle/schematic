@@ -611,18 +611,26 @@ describe("timetable repeats on station boards", () => {
       expect(Object.keys(await board({ calls, ...without })).sort()).toEqual(LIVE);
   });
 
-  it("never gives a live time's place to a timetable time", async () => {
+  it("lists the soonest times and keeps one live time among them", async () => {
     const repeat = (trip: string, at: number): Call => ({
       trip,
       route: "echo",
       predicted: at,
       scheduled: at,
     });
-    const live: Call = { ...repeat("late", 900), delay: 90 };
+    const live = (trip: string, at: number): Call => ({ ...repeat(trip, at), delay: 90 });
+    const later = [live("late", 900), live("later", 1200), live("latest", 1500)];
+    expect(await board({ calls: [repeat("A", 200), ...later] })).toEqual({
+      echo: ["~200", "900", "1200"],
+    });
     const repeats = [repeat("A", 200), repeat("B", 400), repeat("C", 600)];
-    expect(await board({ calls: [...repeats, live] })).toEqual({ echo: ["~200", "~400", "900"] });
+    expect(await board({ calls: [...repeats, ...later] })).toEqual({
+      echo: ["~200", "~400", "900"],
+    });
     // Two trips within a minute share one time, which is the live one.
-    expect(await board({ calls: [repeat("A", 870), live] })).toEqual({ echo: ["900"] });
+    expect(await board({ calls: [repeat("A", 870), live("late", 900)] })).toEqual({
+      echo: ["900"],
+    });
   });
 });
 
