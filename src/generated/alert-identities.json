@@ -6039,12 +6039,12 @@
       "tripBuckets": 1
     },
     "rochester-public-transit": {
-      "sourceHash": "2f5d4b47249c0ec2bec4e974fa89ac277d9a86b5318bb8e632933a61d4da5a8a",
-      "generation": "689774402cf1df51152e1fb5a55346581eee3c977792fcf6dabf068cfe23a439",
+      "sourceHash": "1c8c42fd9640a0dc079733dbfc6c583b96580bd965c23cac73c3a5bef6c1fe72",
+      "generation": "c45864af46335931d7e47b0ad94757f5a63b875909db0aa44a27ef219e792d74",
       "trips": {
         "0": {
-          "hash": "a2286efa304acad37ccffc2337d070d61a5504db2a43e41fee8b224f71632e69",
-          "bytes": 61599
+          "hash": "25884049f44630e1bb33a19297e58ae4ff270bfe00dda0569604f1466212d845",
+          "bytes": 26980
         }
       },
       "tripBuckets": 1

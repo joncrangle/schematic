@@ -106,6 +106,7 @@
       },
       {
         "kind": "trip_updates",
+        "timetableDuringOutage": true,
         "url": "https://realtime.prod.dash.obaweb.org/agency/71/tripUpdates",
         "format": "protobuf",
         "pollIntervalSeconds": 15
