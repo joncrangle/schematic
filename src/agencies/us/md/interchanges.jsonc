@@ -3294,6 +3294,31 @@
     ]
   },
   {
+    "id": "mta-maryland-commuter-bus-washington-county-transit-hagerstownparkride",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Hagerstown Park & Ride",
+        "stationId": "hagerstown"
+      },
+      {
+        "agencyId": "washington-county-transit",
+        "stationName": "Walmart Drive",
+        "stationId": "walmart-drive"
+      }
+    ],
+    "badgeOffsets": {
+      "washington-county-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "mta-maryland-commuter-bus-wmata-bus-16staspenst",
     "endpoints": [
       {
