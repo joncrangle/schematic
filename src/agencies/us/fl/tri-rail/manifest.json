@@ -51,6 +51,7 @@
     "feeds": [
       {
         "kind": "trip_updates",
+        "timetableDuringOutage": true,
         "url": "http://gtfsr.tri-rail.com/download.aspx?file=trip_updates.pb",
         "format": "protobuf",
         "pollIntervalSeconds": 30,
