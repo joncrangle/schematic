@@ -51,6 +51,7 @@
     "feeds": [
       {
         "kind": "downtowner",
+        "liveWithinMinutes": 5,
         "format": "json",
         "url": "https://avon.downtownerapp.com",
         "pollIntervalSeconds": 30,
