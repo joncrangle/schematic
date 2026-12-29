@@ -101,6 +101,7 @@ export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
         feed.scheduleOnlyPredictions === "drop" ||
         feed.skippedOriginIsPlaceholder === true ||
         feed.untrackedTrips !== undefined ||
+        feed.timetableRouteIds !== undefined ||
         feed.tripJoin !== undefined ||
         feed.stopJoin !== undefined))
   );

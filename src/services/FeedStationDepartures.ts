@@ -149,7 +149,8 @@ export function fetchFeedStationDepartures(
               feed.kind === "arrival_pages" ||
               feed.kind === "route_stop_etas" ||
               feed.kind === "rt_predictions" ||
-              dropsScheduleOnlyPredictions(feed),
+              dropsScheduleOnlyPredictions(feed) ||
+              (feed.kind === "trip_updates" && feed.timetableRouteIds !== undefined),
           )
             ? { getScheduledStopTimes: dependencies.getScheduledStopTimes }
             : {}),

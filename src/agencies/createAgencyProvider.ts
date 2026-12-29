@@ -258,6 +258,12 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
   const restrictToSeededTrips =
     staticTopology.sourceAgencyIds !== undefined || staticTopology.includedRouteIds !== undefined;
 
+  const timetableRouteIds = new Set(
+    realtimeFeeds.flatMap((feed) =>
+      feed.kind === "trip_updates" ? (feed.timetableRouteIds ?? []) : [],
+    ),
+  );
+
   const isClosedDayCall = closedDayCallTest(
     manifest.alertInterpretation?.statedClosures,
     manifest.timezone,
@@ -389,10 +395,12 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
           const read = lazyEffect(() =>
             getSource().then((source) => source.fetchRealtime(topology, options)),
           );
-          return isClosedDayCall
+          return isClosedDayCall || timetableRouteIds.size > 0
             ? Effect.map(read, (result) => ({
                 ...result,
-                arrivals: result.arrivals.filter((call) => !isClosedDayCall(call)),
+                arrivals: result.arrivals.filter(
+                  (call) => !isClosedDayCall?.(call) && !timetableRouteIds.has(call.routeId),
+                ),
               }))
             : read;
         },
