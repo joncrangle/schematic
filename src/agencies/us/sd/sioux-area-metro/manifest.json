@@ -172,6 +172,17 @@
   ],
   "alertInterpretation": {
     "datedSentencesTimezone": "America/Chicago",
+    "routeNames": {
+      "Blue": ["Blue Inbound", "Blue Outbound"],
+      "Orang": ["Orange Inbound", "Orange Outbound"],
+      "Green": ["Green Inbound", "Green Outbound"],
+      "Pink": ["Pink Inbound", "Pink Outbound"],
+      "Purpl": ["Purple Inbound", "Purple Outbound"],
+      "Red": ["Red Inbound", "Red Outbound"],
+      "Yello": ["Yellow Inbound", "Yellow Outbound"],
+      "Black": ["Black Inbound", "Black Outbound"],
+      "Gray": ["Gray Inbound", "Gray Outbound"]
+    },
     "lineIds": ["Blue", "Orang", "Green", "Pink", "Purpl", "Red", "Yello", "Black", "Gray"],
     "rules": [
       {

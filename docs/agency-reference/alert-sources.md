@@ -2018,6 +2018,11 @@ These run after decoding, for direct and daemon sources alike:
   that on its own day. Riders still see the whole
   notice.
 
+  A notice that the rules rate as a delay reads as information too, once its closed days are read
+  and every other day it names has passed. It stays a delay while a change is still ahead or under
+  way, or while wording without a day may still apply, such as "Buses follow a holiday schedule".
+  A detour, or an effect the feed gives for a loss, always keeps its rating.
+
   A notice whose every stated closed day was read carries
   `sourceFields.closedDaysRead: true`. A rule that matches that field wins on the other days. It is
   only needed for a notice whose other loss has no date that reads.

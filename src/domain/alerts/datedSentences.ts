@@ -26,6 +26,8 @@ export type DatedPart = GenericAlert & {
    * loses a route or trip today.
    */
   readonly changeLeft?: boolean;
+  /** Every other day it is about has passed, and nothing in it holds on any day. */
+  readonly isOver?: boolean;
 };
 
 /** The only holidays whose name alone states a date, as month index and day. */
