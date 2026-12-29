@@ -3,7 +3,10 @@ import * as Effect from "effect/Effect";
 import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
 import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
 import type { RealtimeFeedConfig } from "~/agencies/types";
+import { makeStationSchematic } from "../helpers/agency-fixtures";
+import type { ScheduledStopLookup, ScheduledTrip } from "~/domain/surface/scheduledStopTimes";
 import type { StaticSnapshot } from "~/domain/surface/topologySource";
+import { readsStaticSchedules } from "~/infrastructure/gtfs/schedules/artifacts";
 
 const now = Date.now();
 const topology: StaticSnapshot = {
@@ -30,7 +33,7 @@ function setup(
   otherStops: readonly { id: string; code?: number }[] = [],
   feedOptions: {
     readonly originEstimates?: "timetable" | "timetable-trip";
-    readonly untrackedTrips?: "timetable";
+    readonly untrackedTrips?: "timetable" | "timetable-unnamed";
     readonly liveWithinMinutes?: number;
   } = {},
 ) {
@@ -290,6 +293,196 @@ describe("Swiftly JSON through Core ports", () => {
       ["late", 12, false],
       ["unlisted", 13, false],
     ]);
+  });
+  describe("listing trips the vendor doesn't name", () => {
+    const at = (minutes: number) => now + minutes * 60_000;
+    /** A trip calling at each stop in turn, minutes from now, and ending elsewhere. */
+    const trip = (tripId: string, ...calls: readonly (readonly [string, number])[]) => ({
+      tripId,
+      routeId: "r1",
+      startsAt: now,
+      serviceDate: "20261229",
+      baseSeconds: 0,
+      calls: [...calls, ["end", calls.at(-1)![1] + 20] as const].map(([stopId, minutes], index) => ({
+        sequence: index + 1,
+        stopId,
+        arrival: minutes * 60,
+        departure: minutes * 60,
+      })),
+    });
+    const timetable = (trips: readonly ScheduledTrip[]): ScheduledStopLookup =>
+      Object.assign(() => Effect.succeed(new Map()), {
+        tripsBetween: () => Effect.succeed(trips),
+        callsAt: (_: readonly string[], stopIds: ReadonlySet<string>) =>
+          Effect.succeed(
+            trips.flatMap(({ tripId, routeId, calls }) =>
+              calls
+                .filter(({ stopId }) => stopIds.has(stopId))
+                .map(({ stopId, sequence, departure }) => ({
+                  tripId,
+                  routeId,
+                  stopId,
+                  stopSequence: sequence,
+                  time: now + departure! * 1000,
+                  first: sequence === 1,
+                  boardable: sequence < calls.length,
+                })),
+            ),
+          ),
+      });
+    const row = (tripId: string, minutes: number, rest: object = {}) => ({
+      ...prediction,
+      tripId,
+      vehicleId: `bus-${tripId}`,
+      time: at(minutes) / 1000,
+      ...rest,
+    });
+    const untracked = { scheduleBased: true };
+    async function listed(
+      rows: readonly unknown[],
+      trips: readonly ScheduledTrip[],
+      vehicle: { readonly tripId?: string; readonly nextStopId?: string } = {},
+      untrackedTrips: "timetable" | "timetable-unnamed" = "timetable-unnamed",
+    ) {
+      const { options, fetch } = setup(rows, [{ id: "s2" }], { untrackedTrips });
+      const vendor = fetch.getMockImplementation()!;
+      fetch.mockImplementation(async (input) =>
+        String(input).includes("/vehicles")
+          ? Response.json({
+              success: true,
+              data: {
+                vehicles: [
+                  { id: "9", routeId: "r1", loc: { lat: 45, lon: -63, time: now / 1000 }, ...vehicle },
+                ],
+              },
+            })
+          : vendor(input),
+      );
+      const source = createGenericGtfsRealtimeSource({
+        ...options,
+        getScheduledStopTimes: timetable(trips),
+      });
+      const { arrivals, partial } = await Effect.runPromise(source.fetchRealtime(topology));
+      expect(partial).toBe(false);
+      return arrivals.map(({ tripId, predictedTime, isRealtime }) => [
+        tripId,
+        Math.round((predictedTime - now) / 60_000),
+        isRealtime,
+      ]);
+    }
+
+    it("lists the timetable's next departures when the vendor sends none", async () => {
+      const trips = [
+        trip("underway", ["s2", -14], ["s1", 6]),
+        trip("gone", ["s1", -1]),
+        trip("next", ["s1", 24]),
+        trip("tonight", ["s1", 200]),
+      ];
+      expect(await listed([], trips)).toEqual([
+        ["underway", 6, false],
+        ["next", 24, false],
+      ]);
+      expect(await listed([], trips, {}, "timetable")).toEqual([]);
+    });
+
+    it("lists a named trip once, by the vendor's time", async () => {
+      expect(
+        await listed(
+          [row("live", 9), row("untracked", 12, untracked)],
+          [trip("live", ["s1", 5]), trip("untracked", ["s1", 12]), trip("unnamed", ["s1", 40])],
+        ),
+      ).toEqual([
+        ["live", 9, true],
+        ["untracked", 12, false],
+        ["unnamed", 40, false],
+      ]);
+    });
+
+    it("keeps off a trip yet to start that the vendor skips for a later untracked one", async () => {
+      const trips = [
+        trip("underway", ["s2", -14], ["s1", 6]),
+        trip("cancelled", ["s1", 10]),
+        trip("later", ["s1", 30]),
+        trip("unnamed", ["s1", 50]),
+        // The vendor names a whole block, however far ahead its last trip is.
+        trip("next in block", ["s1", 90]),
+      ];
+      const rows = [row("later", 30, untracked), row("next in block", 90, untracked)];
+      expect(await listed(rows, trips)).toEqual([
+        ["later", 30, false],
+        ["next in block", 90, false],
+        ["underway", 6, false],
+        ["unnamed", 50, false],
+      ]);
+    });
+
+    it.each([
+      { nextStopId: "s1", rows: [["tracked", 6, false]] },
+      { nextStopId: "s3", rows: [] },
+      { nextStopId: undefined, rows: [] },
+    ])(
+      "lists a tracked trip's calls only from its next stop, $nextStopId",
+      async ({ nextStopId, rows }) => {
+        const tracked = trip("tracked", ["s2", -5], ["s1", 6], ["s3", 9]);
+        expect(await listed([], [tracked], { tripId: "tracked", nextStopId })).toEqual(rows);
+      },
+    );
+
+    it("lists a trip it adds in the vendor's own row for that direction", async () => {
+      const { options } = setup([row("live", 9)], [], { untrackedTrips: "timetable-unnamed" });
+      const [station] = makeStationSchematic(["Hub"]).stationIndex!;
+      const source = createGenericStationsSource({
+        ...options,
+        routeType: "bus",
+        stations: [{ ...station!, lines: ["r1"], platformIds: ["s1"], departureRouteIds: ["r1"] }],
+        getTripTerminals: () =>
+          Effect.succeed(
+            new Map(
+              ["live", "unnamed"].map((tripId) => [
+                tripId,
+                { stopId: "end", stopSequence: 9, directionId: 0, headsign: "Airport" },
+              ]),
+            ),
+          ),
+        getScheduledStopTimes: timetable([trip("unnamed", ["s1", 40])]),
+      });
+      const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: [station!.id] }));
+      expect(card!.arrivals).toMatchObject([
+        { times: [at(9), at(40)], timetabledTimes: [at(40)] },
+      ]);
+    });
+
+    it("adds nothing at a stop whose predictions can't be read", async () => {
+      const { options, fetch } = setup([], [{ id: "s2" }], { untrackedTrips: "timetable-unnamed" });
+      const vendor = fetch.getMockImplementation()!;
+      fetch.mockImplementation(async (input) =>
+        new URL(String(input)).searchParams.get("stop")?.includes("s2")
+          ? new Response(null, { status: 400 })
+          : vendor(input),
+      );
+      const [route] = topology.routes;
+      const source = createGenericGtfsRealtimeSource({
+        ...options,
+        getScheduledStopTimes: timetable([trip("a", ["s1", 5]), trip("b", ["s2", 6])]),
+      });
+      const result = await Effect.runPromise(
+        source.fetchRealtime({
+          ...topology,
+          routes: [{ ...route!, stops: [route!.stops[0]!, { ...route!.stops[0]!, id: "s2" }] }],
+        }),
+      );
+      expect([result.arrivals.map(({ tripId }) => tripId), result.partial]).toEqual([["a"], true]);
+    });
+
+    it("reads the published timetable only where declared", () => {
+      const [feed] = setup().options.feeds;
+      expect(readsStaticSchedules({ ...feed!, untrackedTrips: "timetable" } as typeof feed)).toBe(
+        false,
+      );
+      expect(
+        readsStaticSchedules({ ...feed!, untrackedTrips: "timetable-unnamed" } as typeof feed),
+      ).toBe(true);
+    });
   });
   it("rejects malformed successful responses rather than claiming an empty fleet", async () => {
     const { source, fetch } = setup();

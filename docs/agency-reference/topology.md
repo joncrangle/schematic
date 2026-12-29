@@ -350,7 +350,8 @@ settings that name a stop then use the code too.
 A trip feed that declares `predictionTimeSource: "static-with-delay"`, `untrackedTrips: "timetable"`,
 `timetableRouteIds` or
 [`scheduleOnlyPredictions: "drop"`](realtime-feeds.md#gtfs-rt-quirks) reads the
-timetable at request time. Manual SQLite seeding then publishes
+timetable at request time, as does a [Swiftly feed](realtime-feeds.md#swiftly) with
+`untrackedTrips: "timetable-unnamed"`. Manual SQLite seeding then publishes
 `src/generated/gtfs-schedules.json` and immutable assets under
 `public/generated/gtfs-schedules/`. Commit and deploy both together.
 `bun run deploy:check` verifies completeness, hashes, byte limits, and scope.

@@ -198,8 +198,7 @@ runs. A trip the feed names or cancels is left to the feed. A row stays ten minu
 case its train is late, shown as a clock time rather than "Due". Each direction keeps only its
 newest such row, so the next departures stay listed. While the trip feed can't be read the card is stale and gains no rows. The feed's trip IDs
 must be the timetable's. Reseed after declaring it, because the seed publishes the timetable it
-reads. Nearby's route cards don't use it. [Swiftly](#swiftly) has the setting too, for calls the
-vendor lists itself.
+reads. Nearby's route cards don't use it. [Swiftly](#swiftly) has its own form of the setting.
 
 Check how the operator cancels trips before declaring it, or a cancelled one shows as scheduled. For
 one that only says so in an alert's wording, add `cancelledTrainNotices: { "url",
@@ -1215,6 +1214,18 @@ Where the vendor can lose a whole line's tracking while it runs, set `untrackedT
 The excluded schedule-based calls are then kept and dashed as scheduled, so the line's stations are
 never empty. First check that the vendor lists only trips that `stop_times.txt` runs that day. NCTD's
 SPRINTER needs it.
+
+Use `"timetable-unnamed"` where the vendor at times answers with empty lists while buses run. Boards and
+Nearby then also list, dashed, the timetable's calls in the next three hours of trips the vendor names
+nowhere, never beside the trip's own live time. Where a trip has a vehicle, only the calls from its next
+stop on are listed. Tillamook County needs it: on 2026-12-29 the vendor named one trip while four ran. The
+vendor's trip IDs must match `trips.txt`, and the agency needs published static schedules, so reseed after
+declaring it.
+
+The vendor states no cancellation. It stops naming the trip instead, even as a schedule-based one. So a trip
+yet to start is taken as cancelled, and stays off, where the vendor skips it but lists a later untracked one of
+its route that starts within the hour. Otherwise a cancelled trip still shows as scheduled, so check how often
+the operator cancels before declaring it.
 
 Some tenants give the timetable back as the estimate wherever a trip waits to depart. Declare
 `originEstimates: "timetable"` once those times (`departure: true`) match `stop_times.txt` and

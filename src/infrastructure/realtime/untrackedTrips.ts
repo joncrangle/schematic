@@ -96,8 +96,10 @@ export function untrackedTripCalls(input: {
   readonly routeIds: readonly string[];
   readonly stopIds: ReadonlySet<string>;
   readonly now: number;
+  /** How long a row outlasts its time. */
+  readonly lateMs?: number;
 }): Effect.Effect<readonly (ArrivalPrediction & { readonly stopId: string })[], unknown> {
-  const { named, withdrawn, callsAt, routeIds, stopIds, now } = input;
+  const { named, withdrawn, callsAt, routeIds, stopIds, now, lateMs = LATE_MS } = input;
   const numberPattern = input.tripNumberPattern && new RegExp(input.tripNumberPattern, "u");
   const isWithdrawn = (tripId: string, routeId: string) => {
     if (withdrawn?.has(tripId)) return true;
@@ -108,7 +110,7 @@ export function untrackedTripCalls(input: {
     Effect.map((calls) =>
       calls.flatMap(({ tripId, routeId, stopId, stopSequence, time, boardable }) =>
         boardable &&
-        time > now - LATE_MS &&
+        time > now - lateMs &&
         time <= now + TIMETABLE_HORIZON_MS &&
         !named.has(tripId) &&
         !isWithdrawn(tripId, routeId) &&
@@ -128,7 +130,7 @@ export function untrackedTripCalls(input: {
                 isRealtime: false,
                 isTimetabled: true,
                 departureConfirmed: true,
-                departureHold: { graceMs: LATE_MS },
+                departureHold: { graceMs: lateMs },
               },
             ]
           : [],
