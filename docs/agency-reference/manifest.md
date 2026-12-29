@@ -185,7 +185,9 @@ this requirement.
   that lists a trip only once it has started. Its cards say only tracked
   departures appear, an empty one says "No live predictions available" instead
   of "No active departures", and both point to the operator's timetable. It adds
-  no scheduled times and hides nothing.
+  no scheduled times and hides nothing. Where the trip feed's
+  [`untrackedTrips`](realtime-feeds.md#gtfs-rt-quirks) lists the mode's timetable, the note that
+  dashed times are scheduled takes the place of the first.
 - `turnaroundLineIds` lists lines whose arriving vehicles leave again from the
   same terminal. While such a line lists no departure there, its arrivals stand
   in for departures in the outgoing direction. Subway and streetcar modes already

@@ -39,6 +39,7 @@ import {
   MAX_REFRESH_ASSET_READS,
   publishedServiceDates,
   readsStaticSchedules,
+  scheduleScope,
   ScheduleCatalogSchema,
   type ScheduleCatalog,
 } from "~/infrastructure/gtfs/schedules/artifacts";
@@ -358,7 +359,11 @@ export async function refreshScheduleAssets(
         let schedules;
         let last: string | undefined;
         if (readsSchedules(config.id)) {
-          const compiled = await compileGtfsSchedules(buffers, config.feedIdentities, config);
+          const compiled = await compileGtfsSchedules(
+            buffers,
+            config.feedIdentities,
+            scheduleScope(config, provider.realtime?.feeds ?? []),
+          );
           const services = [...compiled.values()].flatMap((route) => Object.values(route.services));
           last = publishedServiceDates(services)?.to;
           if (!last) throw new GtfsArchiveError({ reason: "feed publishes no service dates" });

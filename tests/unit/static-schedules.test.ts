@@ -17,6 +17,7 @@ const files = {
 };
 import {
   publishedServiceDates,
+  scheduleScope,
   type CompiledRoute,
 } from "~/infrastructure/gtfs/schedules/artifacts";
 import { buildSchedulePacks } from "~/infrastructure/gtfs/schedules/packBuild";
@@ -183,6 +184,18 @@ it("scopes routes by their identity within a namespaced feed", async () => {
     excludedRouteIds: ["north:R"],
   });
   expect([...compiled.keys()]).toEqual([]);
+});
+it("publishes only the routes a board lists, unless a feed reads the whole timetable", () => {
+  const feed = {
+    kind: "trip_updates",
+    url: "https://sample.test/trips",
+    format: "protobuf",
+    untrackedTrips: "timetable",
+    untrackedTripRouteIds: ["M", "R"],
+  } as const;
+  const scope = { includedRouteIds: ["R", "S"] };
+  expect(scheduleScope(scope, [feed])).toEqual({ includedRouteIds: ["R"] });
+  expect(scheduleScope(scope, [{ ...feed, timetableDuringOutage: true }])).toBe(scope);
 });
 it("resolves a public stop code within its feed namespace and gives direct IDs precedence", async () => {
   const options = await Effect.runPromise(

@@ -4,7 +4,7 @@ import { isListedArrivalGroup, type NearbyStationArrival } from "~/domain/surfac
 import { formatDistance } from "./nearbyHelpers";
 import { AgencyBadge } from "./AgencyBadge";
 import { LineBadgeCircle } from "./LineBadgeCircle";
-import { DirectionArrivalsRow, TimetabledTimesNote } from "./DirectionArrivalsRow";
+import { DirectionArrivalsRow, listsTimetable, TimetabledTimesNote } from "./DirectionArrivalsRow";
 import { presentDirectionLabel } from "~/components/route/directionPresentation";
 import { StationDeparturesSection } from "./StationDeparturesSection";
 import { StarIcon } from "~/components/icons/StarIcon";
@@ -320,6 +320,7 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
       <Show
         when={
           props.station?.livePredictionsOnly &&
+          !listsTimetable(props.station) &&
           (hasKnownArrivals() || !isExpanded() || props.station?.arrivalsStale)
         }
       >

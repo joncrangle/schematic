@@ -1,6 +1,6 @@
 import { createMemo, For, Show } from "solid-js";
 import { cn } from "~/lib/utils";
-import { DirectionArrivalsRow, TimetabledTimesNote } from "./DirectionArrivalsRow";
+import { DirectionArrivalsRow, listsTimetable, TimetabledTimesNote } from "./DirectionArrivalsRow";
 import { presentDirectionLabel } from "~/components/route/directionPresentation";
 import { LineBadgeCircle } from "./LineBadgeCircle";
 import { useStationDepartures } from "~/hooks/useStationDepartures";
@@ -185,7 +185,7 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
           {t("Some stops here couldn't be read, so departures may be missing.")}
         </span>
       </Show>
-      <Show when={livePredictionsOnly()}>
+      <Show when={livePredictionsOnly() && !groups()?.some(listsTimetable)}>
         <span class="text-[11px] text-muted-foreground">
           {t(
             "Only tracked departures appear. Check the operator's timetable for scheduled service.",
