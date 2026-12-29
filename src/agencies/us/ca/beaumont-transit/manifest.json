@@ -1,0 +1,99 @@
+{
+  "id": "beaumont-transit",
+  "name": "Beaumont Transit",
+  "shortName": "Beaumont Transit",
+  "serviceArea": "Beaumont, California",
+  "brandColor": "#005BAA",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 33.9207,
+      "maxLat": 33.974,
+      "minLon": -117.062,
+      "maxLon": -116.9465
+    },
+    {
+      "minLat": 33.912,
+      "maxLat": 33.9207,
+      "minLon": -116.972,
+      "maxLon": -116.9465
+    }
+  ],
+  "focus": {
+    "lat": 33.9295,
+    "lon": -116.9746
+  },
+  "cityPresets": [
+    {
+      "name": "Beaumont Civic Center",
+      "lat": 33.9295,
+      "lon": -116.9746
+    },
+    {
+      "name": "Walmart",
+      "lat": 33.9232,
+      "lon": -116.9518
+    },
+    {
+      "name": "Beaumont High School",
+      "lat": 33.9686,
+      "lon": -116.9799
+    }
+  ],
+  "popularSurfaceRoutes": ["16684", "354", "352", "1381", "11662"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Beaumont (Beaumont Transit); Swiftly",
+    "url": "https://www.beaumontca.gov/90/Transit",
+    "license": "No explicit data licence or reuse terms were found. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Beaumont Transit GTFS",
+        "url": "https://gtfs.remix.com/beaumont_transit.zip",
+        "cacheFileName": "beaumont-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#005BAA",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/beaumont",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable",
+        "untrackedTrips": "timetable"
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Major Holidays Beaumont Transit does NOT OPERATE on the following major holidays: New Year's Day",
+        "url": "https://www.beaumontca.gov/90/Transit"
+      }
+    ]
+  }
+}
