@@ -1,0 +1,979 @@
+{
+  "viewBoxWidth": 1900,
+  "viewBoxHeight": 2190,
+  "lines": [
+    {
+      "id": "P43",
+      "name": "Route P43 – Takoma Langley - Addison Rd",
+      "color": "#0E8955",
+      "points": [
+        {
+          "x": 200,
+          "y": 390
+        },
+        {
+          "x": 850,
+          "y": 1040
+        },
+        {
+          "x": 850,
+          "y": 1090
+        }
+      ]
+    },
+    {
+      "id": "P22",
+      "name": "Route P22 – Greenbelt - Cheverly",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 750,
+          "y": 240
+        },
+        {
+          "x": 750,
+          "y": 410
+        },
+        {
+          "x": 850,
+          "y": 510
+        },
+        {
+          "x": 1050,
+          "y": 510
+        },
+        {
+          "x": 1150,
+          "y": 610
+        },
+        {
+          "x": 1150,
+          "y": 690
+        },
+        {
+          "x": 950,
+          "y": 890
+        },
+        {
+          "x": 700,
+          "y": 890
+        }
+      ]
+    },
+    {
+      "id": "P71",
+      "name": "Route P71 – New Carrollton - Bowie State",
+      "color": "#A72051",
+      "points": [
+        {
+          "x": 1150,
+          "y": 690
+        },
+        {
+          "x": 1500,
+          "y": 690
+        },
+        {
+          "x": 1500,
+          "y": 390
+        }
+      ]
+    },
+    {
+      "id": "P52",
+      "name": "Route P52 – New Carrollton - Upper Marlboro",
+      "color": "#598200",
+      "points": [
+        {
+          "x": 1150,
+          "y": 690
+        },
+        {
+          "x": 1150,
+          "y": 790
+        },
+        {
+          "x": 1650,
+          "y": 1290
+        },
+        {
+          "x": 1650,
+          "y": 1440
+        }
+      ]
+    },
+    {
+      "id": "P56",
+      "name": "Route P56 – Addison Rd - Downtown Largo",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 850,
+          "y": 1090
+        },
+        {
+          "x": 1100,
+          "y": 1090
+        },
+        {
+          "x": 1200,
+          "y": 1190
+        },
+        {
+          "x": 1450,
+          "y": 1190
+        },
+        {
+          "x": 1500,
+          "y": 1140
+        },
+        {
+          "x": 1500,
+          "y": 1040
+        },
+        {
+          "x": 1450,
+          "y": 990
+        },
+        {
+          "x": 1350,
+          "y": 990
+        }
+      ]
+    },
+    {
+      "id": "P64",
+      "name": "Route P64 – Suitland - Downtown Largo",
+      "color": "#E05200",
+      "points": [
+        {
+          "x": 1350,
+          "y": 990
+        },
+        {
+          "x": 1350,
+          "y": 1290
+        },
+        {
+          "x": 1250,
+          "y": 1390
+        },
+        {
+          "x": 800,
+          "y": 1390
+        }
+      ]
+    },
+    {
+      "id": "P86",
+      "name": "Route P86 – Naylor Rd - Clinton",
+      "color": "#A72051",
+      "points": [
+        {
+          "x": 500,
+          "y": 1290
+        },
+        {
+          "x": 500,
+          "y": 1740
+        },
+        {
+          "x": 600,
+          "y": 1840
+        },
+        {
+          "x": 950,
+          "y": 1840
+        },
+        {
+          "x": 1050,
+          "y": 1940
+        }
+      ]
+    },
+    {
+      "id": "P88",
+      "name": "Route P88 – Southern Ave - Branch Ave",
+      "color": "#613FA6",
+      "points": [
+        {
+          "x": 250,
+          "y": 1390
+        },
+        {
+          "x": 250,
+          "y": 1540
+        },
+        {
+          "x": 350,
+          "y": 1640
+        },
+        {
+          "x": 500,
+          "y": 1640
+        },
+        {
+          "x": 500,
+          "y": 1740
+        },
+        {
+          "x": 600,
+          "y": 1840
+        },
+        {
+          "x": 750,
+          "y": 1840
+        },
+        {
+          "x": 950,
+          "y": 1640
+        },
+        {
+          "x": 950,
+          "y": 1590
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "takoma-langley",
+      "name": "Takoma Langley Crossroads",
+      "x": 200,
+      "y": 390,
+      "lines": ["P43"],
+      "label": {
+        "x": 200,
+        "y": 360,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hyattsville-crossing",
+      "name": "Hyattsville Crossing",
+      "x": 400,
+      "y": 590,
+      "lines": ["P43"],
+      "label": {
+        "x": 427,
+        "y": 590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "annapolis-48th",
+      "name": "Annapolis Rd & 48th St",
+      "x": 550,
+      "y": 740,
+      "lines": ["P43"],
+      "label": {
+        "x": 577,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cheverly",
+      "name": "Cheverly",
+      "x": 700,
+      "y": 890,
+      "lines": ["P43", "P22"],
+      "label": {
+        "x": 673,
+        "y": 890,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "addison-road",
+      "name": "Addison Road",
+      "x": 850,
+      "y": 1090,
+      "lines": ["P43", "P56"],
+      "label": {
+        "x": 823,
+        "y": 1090,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "greenbelt",
+      "name": "Greenbelt",
+      "x": 750,
+      "y": 240,
+      "lines": ["P22"],
+      "label": {
+        "x": 750,
+        "y": 210,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "beltway-plaza",
+      "name": "Beltway Plaza",
+      "x": 750,
+      "y": 360,
+      "lines": ["P22"],
+      "label": {
+        "x": 723,
+        "y": 360,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "doctors-hospital",
+      "name": "Doctors Hospital",
+      "x": 950,
+      "y": 510,
+      "lines": ["P22"],
+      "label": {
+        "x": 950,
+        "y": 480,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "new-carrollton",
+      "name": "New Carrollton",
+      "x": 1150,
+      "y": 690,
+      "lines": ["P22", "P71", "P52"],
+      "label": {
+        "x": 1123,
+        "y": 690,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bowie-park-ride",
+      "name": "Bowie Park & Ride",
+      "x": 1500,
+      "y": 690,
+      "lines": ["P71"],
+      "label": {
+        "x": 1527,
+        "y": 690,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bowie-state",
+      "name": "Bowie State University",
+      "x": 1500,
+      "y": 390,
+      "lines": ["P71"],
+      "label": {
+        "x": 1500,
+        "y": 360,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "downtown-largo",
+      "name": "Downtown Largo",
+      "x": 1350,
+      "y": 990,
+      "lines": ["P52", "P56", "P64"],
+      "label": {
+        "x": 1368,
+        "y": 966,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "morgan-blvd",
+      "name": "Morgan Blvd",
+      "x": 1000,
+      "y": 1090,
+      "lines": ["P56"],
+      "label": {
+        "x": 1000,
+        "y": 1060,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ritchie-station",
+      "name": "Ritchie Station",
+      "x": 1220,
+      "y": 1190,
+      "lines": ["P56"],
+      "label": {
+        "x": 1220,
+        "y": 1228,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pgcc",
+      "name": "Prince George's Community College",
+      "x": 1500,
+      "y": 1140,
+      "lines": ["P52", "P56"],
+      "label": {
+        "x": 1527,
+        "y": 1140,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "upper-marlboro",
+      "name": "Upper Marlboro Courthouse",
+      "x": 1650,
+      "y": 1440,
+      "lines": ["P52"],
+      "label": {
+        "x": 1650,
+        "y": 1478,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "penn-mar",
+      "name": "Penn-Mar Shopping Center",
+      "x": 1080,
+      "y": 1390,
+      "lines": ["P64"],
+      "label": {
+        "x": 1080,
+        "y": 1428,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "suitland",
+      "name": "Suitland",
+      "x": 800,
+      "y": 1390,
+      "lines": ["P64"],
+      "label": {
+        "x": 773,
+        "y": 1390,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "naylor-road",
+      "name": "Naylor Road",
+      "x": 500,
+      "y": 1290,
+      "lines": ["P86"],
+      "label": {
+        "x": 500,
+        "y": 1260,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "iverson-mall",
+      "name": "Iverson Mall",
+      "x": 500,
+      "y": 1460,
+      "lines": ["P86"],
+      "label": {
+        "x": 527,
+        "y": 1460,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southern-avenue",
+      "name": "Southern Avenue",
+      "x": 250,
+      "y": 1390,
+      "lines": ["P88"],
+      "label": {
+        "x": 250,
+        "y": 1360,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "temple-hill-rickey",
+      "name": "Temple Hill Rd & Rickey Ave",
+      "x": 500,
+      "y": 1640,
+      "lines": ["P86", "P88"],
+      "label": {
+        "x": 527,
+        "y": 1640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "allentown-old-branch",
+      "name": "Allentown Rd & Old Branch Ave",
+      "x": 750,
+      "y": 1840,
+      "lines": ["P86", "P88"],
+      "label": {
+        "x": 750,
+        "y": 1878,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "branch-avenue",
+      "name": "Branch Avenue",
+      "x": 950,
+      "y": 1590,
+      "lines": ["P88"],
+      "label": {
+        "x": 950,
+        "y": 1560,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "clinton-park-ride",
+      "name": "Clinton Park & Ride",
+      "x": 1050,
+      "y": 1940,
+      "lines": ["P86"],
+      "label": {
+        "x": 1077,
+        "y": 1940,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "P43": ["takoma-langley", "hyattsville-crossing", "annapolis-48th", "cheverly", "addison-road"],
+    "P22": ["greenbelt", "beltway-plaza", "doctors-hospital", "new-carrollton", "cheverly"],
+    "P71": ["new-carrollton", "bowie-park-ride", "bowie-state"],
+    "P52": ["new-carrollton", "downtown-largo", "pgcc", "upper-marlboro"],
+    "P56": ["addison-road", "morgan-blvd", "ritchie-station", "pgcc", "downtown-largo"],
+    "P64": ["downtown-largo", "penn-mar", "suitland"],
+    "P86": [
+      "naylor-road",
+      "iverson-mall",
+      "temple-hill-rickey",
+      "allentown-old-branch",
+      "clinton-park-ride"
+    ],
+    "P88": ["southern-avenue", "temple-hill-rickey", "allentown-old-branch", "branch-avenue"]
+  },
+  "stationAliases": {
+    "id:31566": "takoma-langley",
+    "id:38433": "hyattsville-crossing",
+    "id:14983": "hyattsville-crossing",
+    "id:31605": "annapolis-48th",
+    "id:31431": "annapolis-48th",
+    "id:11980": "cheverly",
+    "id:14928": "cheverly",
+    "id:39230": "cheverly",
+    "id:33948": "cheverly",
+    "id:32947": "addison-road",
+    "id:33248": "addison-road",
+    "id:12028": "greenbelt",
+    "id:33894": "greenbelt",
+    "id:31259": "beltway-plaza",
+    "id:31279": "beltway-plaza",
+    "id:10038": "beltway-plaza",
+    "id:13623": "beltway-plaza",
+    "id:15133": "beltway-plaza",
+    "id:31235": "doctors-hospital",
+    "id:39397": "new-carrollton",
+    "id:39248": "new-carrollton",
+    "id:15143": "new-carrollton",
+    "id:39441": "new-carrollton",
+    "id:14776": "bowie-park-ride",
+    "id:39319": "bowie-park-ride",
+    "id:10385": "bowie-state",
+    "id:14772": "bowie-state",
+    "id:33946": "downtown-largo",
+    "id:33945": "downtown-largo",
+    "id:39018": "downtown-largo",
+    "id:39449": "morgan-blvd",
+    "id:32549": "ritchie-station",
+    "id:32548": "ritchie-station",
+    "id:32106": "pgcc",
+    "id:32152": "pgcc",
+    "id:32107": "pgcc",
+    "id:37057": "pgcc",
+    "id:37058": "pgcc",
+    "id:32154": "pgcc",
+    "id:32153": "pgcc",
+    "id:32435": "pgcc",
+    "id:33434": "upper-marlboro",
+    "id:32320": "upper-marlboro",
+    "id:32074": "penn-mar",
+    "id:32016": "penn-mar",
+    "id:32075": "penn-mar",
+    "id:32015": "penn-mar",
+    "id:34219": "suitland",
+    "id:17212": "suitland",
+    "id:34071": "naylor-road",
+    "id:13064": "naylor-road",
+    "id:38108": "iverson-mall",
+    "id:38092": "iverson-mall",
+    "id:32830": "southern-avenue",
+    "id:32772": "southern-avenue",
+    "id:38080": "temple-hill-rickey",
+    "id:38118": "temple-hill-rickey",
+    "id:38082": "temple-hill-rickey",
+    "id:33025": "allentown-old-branch",
+    "id:37341": "allentown-old-branch",
+    "id:37320": "allentown-old-branch",
+    "id:37033": "allentown-old-branch",
+    "id:37340": "allentown-old-branch",
+    "id:39052": "allentown-old-branch",
+    "id:38064": "allentown-old-branch",
+    "id:33367": "allentown-old-branch",
+    "id:13337": "branch-avenue",
+    "id:13345": "branch-avenue",
+    "id:39179": "branch-avenue",
+    "id:37301": "clinton-park-ride"
+  },
+  "badges": [
+    {
+      "line": "P43",
+      "num": "P43",
+      "x": 323,
+      "y": 467,
+      "color": "#0E8955",
+      "textColor": "#000000"
+    },
+    {
+      "line": "P22",
+      "num": "P22",
+      "x": 840,
+      "y": 857,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "P71",
+      "num": "P71",
+      "x": 1320,
+      "y": 657,
+      "color": "#A72051",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "P52",
+      "num": "P52",
+      "x": 1273,
+      "y": 867,
+      "color": "#598200",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "P56",
+      "num": "P56",
+      "x": 1533,
+      "y": 1065,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "P64",
+      "num": "P64",
+      "x": 1383,
+      "y": 1270,
+      "color": "#E05200",
+      "textColor": "#000000"
+    },
+    {
+      "line": "P86",
+      "num": "P86",
+      "x": 467,
+      "y": 1375,
+      "color": "#A72051",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "P88",
+      "num": "P88",
+      "x": 217,
+      "y": 1510,
+      "color": "#613FA6",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 32,
+      "maxX": 1887,
+      "minY": 10,
+      "maxY": 2180
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -76.9884,
+    "refLonEast": -76.7499,
+    "refXWest": 200,
+    "refXEast": 1650,
+    "refLatNorth": 39.0119,
+    "refLatSouth": 38.7661,
+    "refYNorth": 240,
+    "refYSouth": 1940
+  },
+  "stationIndex": [
+    {
+      "id": "addison-road",
+      "schematicId": "addison-road",
+      "name": "Addison Road",
+      "lat": 38.886186,
+      "lon": -76.895759,
+      "lines": ["P43", "P56"],
+      "platformIds": ["32947", "33248"],
+      "departureRouteIds": ["P43", "P54-2", "P56", "P76"]
+    },
+    {
+      "id": "allentown-old-branch",
+      "schematicId": "allentown-old-branch",
+      "name": "Allentown Rd & Old Branch Ave",
+      "lat": 38.801707,
+      "lon": -76.908979,
+      "lines": ["P86", "P88"],
+      "platformIds": ["33025", "33367", "37033", "37320", "37340", "37341", "38064", "39052"],
+      "departureRouteIds": ["P84", "P85-1", "P86", "P88"]
+    },
+    {
+      "id": "annapolis-48th",
+      "schematicId": "annapolis-48th",
+      "name": "Annapolis Rd & 48th St",
+      "lat": 38.939402,
+      "lon": -76.93676,
+      "lines": ["P43"],
+      "platformIds": ["31431", "31605"],
+      "departureRouteIds": ["P43"]
+    },
+    {
+      "id": "beltway-plaza",
+      "schematicId": "beltway-plaza",
+      "name": "Beltway Plaza",
+      "lat": 38.998076,
+      "lon": -76.908737,
+      "lines": ["P22"],
+      "platformIds": ["10038", "13623", "15133", "31259", "31279"],
+      "departureRouteIds": ["P22"]
+    },
+    {
+      "id": "bowie-park-ride",
+      "schematicId": "bowie-park-ride",
+      "name": "Bowie Park & Ride",
+      "lat": 38.950443,
+      "lon": -76.73646,
+      "lines": ["P71"],
+      "platformIds": ["14776", "39319"],
+      "departureRouteIds": ["P71"]
+    },
+    {
+      "id": "bowie-state",
+      "schematicId": "bowie-state",
+      "name": "Bowie State University",
+      "lat": 39.017548,
+      "lon": -76.761435,
+      "lines": ["P71"],
+      "platformIds": ["10385", "14772"],
+      "departureRouteIds": ["P71"]
+    },
+    {
+      "id": "branch-avenue",
+      "schematicId": "branch-avenue",
+      "name": "Branch Avenue",
+      "lat": 38.826785,
+      "lon": -76.912174,
+      "lines": ["P88"],
+      "platformIds": ["13337", "13345", "39179"],
+      "departureRouteIds": ["P84", "P85-1", "P88"]
+    },
+    {
+      "id": "cheverly",
+      "schematicId": "cheverly",
+      "name": "Cheverly",
+      "lat": 38.91589,
+      "lon": -76.916067,
+      "lines": ["P22", "P43"],
+      "platformIds": ["11980", "14928", "33948", "39230"],
+      "departureRouteIds": ["P22", "P43", "P54-2"]
+    },
+    {
+      "id": "37301",
+      "schematicId": "clinton-park-ride",
+      "name": "Clinton Park & Ride",
+      "lat": 38.766071,
+      "lon": -76.885142,
+      "lines": ["P86"],
+      "platformIds": ["37301"],
+      "departureRouteIds": ["P84", "P85-1", "P86"]
+    },
+    {
+      "id": "31235",
+      "schematicId": "doctors-hospital",
+      "name": "Doctors Hospital",
+      "lat": 38.981623,
+      "lon": -76.865471,
+      "lines": ["P22"],
+      "platformIds": ["31235"],
+      "departureRouteIds": ["P22"]
+    },
+    {
+      "id": "downtown-largo",
+      "schematicId": "downtown-largo",
+      "name": "Downtown Largo",
+      "lat": 38.900093,
+      "lon": -76.846386,
+      "lines": ["P52", "P56", "P64"],
+      "platformIds": ["33945", "33946", "39018"],
+      "departureRouteIds": ["P44", "P52", "P56", "P57", "P5X", "P64"]
+    },
+    {
+      "id": "greenbelt",
+      "schematicId": "greenbelt",
+      "name": "Greenbelt",
+      "lat": 39.011881,
+      "lon": -76.909881,
+      "lines": ["P22"],
+      "platformIds": ["12028", "33894"],
+      "departureRouteIds": ["P19", "P22", "P2X"]
+    },
+    {
+      "id": "hyattsville-crossing",
+      "schematicId": "hyattsville-crossing",
+      "name": "Hyattsville Crossing",
+      "lat": 38.965439,
+      "lon": -76.956231,
+      "lines": ["P43"],
+      "platformIds": ["14983", "38433"],
+      "departureRouteIds": ["P43"]
+    },
+    {
+      "id": "iverson-mall",
+      "schematicId": "iverson-mall",
+      "name": "Iverson Mall",
+      "lat": 38.838393,
+      "lon": -76.94879,
+      "lines": ["P86"],
+      "platformIds": ["38092", "38108"],
+      "departureRouteIds": ["P83", "P86"]
+    },
+    {
+      "id": "39449",
+      "schematicId": "morgan-blvd",
+      "name": "Morgan Blvd",
+      "lat": 38.89319,
+      "lon": -76.86751,
+      "lines": ["P56"],
+      "platformIds": ["39449"],
+      "departureRouteIds": ["P56"]
+    },
+    {
+      "id": "naylor-road",
+      "schematicId": "naylor-road",
+      "name": "Naylor Road",
+      "lat": 38.850049,
+      "lon": -76.956508,
+      "lines": ["P86"],
+      "platformIds": ["13064", "34071"],
+      "departureRouteIds": ["P83", "P86"]
+    },
+    {
+      "id": "new-carrollton",
+      "schematicId": "new-carrollton",
+      "name": "New Carrollton",
+      "lat": 38.949925,
+      "lon": -76.870645,
+      "lines": ["P22", "P52", "P71"],
+      "platformIds": ["15143", "39248", "39397", "39441"],
+      "departureRouteIds": ["P22", "P23", "P2X", "P44", "P52", "P5X", "P71"]
+    },
+    {
+      "id": "penn-mar",
+      "schematicId": "penn-mar",
+      "name": "Penn-Mar Shopping Center",
+      "lat": 38.848882,
+      "lon": -76.885307,
+      "lines": ["P64"],
+      "platformIds": ["32015", "32016", "32074", "32075"],
+      "departureRouteIds": ["P64", "P65", "P76"]
+    },
+    {
+      "id": "pgcc",
+      "schematicId": "pgcc",
+      "name": "Prince George's Community College",
+      "lat": 38.889035,
+      "lon": -76.828874,
+      "lines": ["P52", "P56"],
+      "platformIds": ["32106", "32107", "32152", "32153", "32154", "32435", "37057", "37058"],
+      "departureRouteIds": ["P52", "P56", "P5X"]
+    },
+    {
+      "id": "ritchie-station",
+      "schematicId": "ritchie-station",
+      "name": "Ritchie Station",
+      "lat": 38.866386,
+      "lon": -76.850358,
+      "lines": ["P56"],
+      "platformIds": ["32548", "32549"],
+      "departureRouteIds": ["P56"]
+    },
+    {
+      "id": "southern-avenue",
+      "schematicId": "southern-avenue",
+      "name": "Southern Avenue",
+      "lat": 38.84054,
+      "lon": -76.97553,
+      "lines": ["P88"],
+      "platformIds": ["32772", "32830"],
+      "departureRouteIds": ["P88", "P95"]
+    },
+    {
+      "id": "suitland",
+      "schematicId": "suitland",
+      "name": "Suitland",
+      "lat": 38.844096,
+      "lon": -76.931519,
+      "lines": ["P64"],
+      "platformIds": ["17212", "34219"],
+      "departureRouteIds": ["P64", "P83"]
+    },
+    {
+      "id": "31566",
+      "schematicId": "takoma-langley",
+      "name": "Takoma Langley Crossroads",
+      "lat": 38.989878,
+      "lon": -76.988371,
+      "lines": ["P43"],
+      "platformIds": ["31566"],
+      "departureRouteIds": ["P43"]
+    },
+    {
+      "id": "temple-hill-rickey",
+      "schematicId": "temple-hill-rickey",
+      "name": "Temple Hill Rd & Rickey Ave",
+      "lat": 38.82118,
+      "lon": -76.949888,
+      "lines": ["P86", "P88"],
+      "platformIds": ["38080", "38082", "38118"],
+      "departureRouteIds": ["P86", "P88"]
+    },
+    {
+      "id": "upper-marlboro",
+      "schematicId": "upper-marlboro",
+      "name": "Upper Marlboro Courthouse",
+      "lat": 38.815255,
+      "lon": -76.751105,
+      "lines": ["P52"],
+      "platformIds": ["32320", "33434"],
+      "departureRouteIds": ["P52", "P76", "P77", "P78-1"]
+    }
+  ]
+}

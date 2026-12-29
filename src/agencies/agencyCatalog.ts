@@ -909,6 +909,8 @@ import neoTransitManifestRaw from "./us/or/neo-transit/manifest.json";
 import neoTransitSchematicRaw from "./us/or/neo-transit/schematic.json";
 import dctaManifestRaw from "./us/tx/dcta/manifest.json";
 import dctaSchematicRaw from "./us/tx/dcta/schematic.json";
+import gopgcManifestRaw from "./us/md/gopgc/manifest.json";
+import gopgcSchematicRaw from "./us/md/gopgc/schematic.json";
 import kayakPublicTransitManifestRaw from "./us/or/kayak-public-transit/manifest.json";
 import kayakPublicTransitSchematicRaw from "./us/or/kayak-public-transit/schematic.json";
 import lincolnCountyTransitManifestRaw from "./us/or/lincoln-county-transit/manifest.json";
@@ -1608,6 +1610,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(grantCountyPeopleMoverManifestRaw, grantCountyPeopleMoverSchematicRaw),
   lazyDefinition(neoTransitManifestRaw, neoTransitSchematicRaw),
   lazyDefinition(dctaManifestRaw, dctaSchematicRaw),
+  lazyDefinition(gopgcManifestRaw, gopgcSchematicRaw),
   lazyDefinition(kayakPublicTransitManifestRaw, kayakPublicTransitSchematicRaw),
   lazyDefinition(yamhillCountyTransitManifestRaw, yamhillCountyTransitSchematicRaw),
   lazyDefinition(bentonAreaTransitManifestRaw, bentonAreaTransitSchematicRaw),
