@@ -926,6 +926,10 @@
       "trains:5": "CA",
       "trains:6": "MA"
     },
+    "flint-hills-ata": {
+      "JC_Blue": "Blue",
+      "JC_Red": "Red"
+    },
     "fort-saskatchewan-transit": {
       "F600": "600",
       "F610": "610",
