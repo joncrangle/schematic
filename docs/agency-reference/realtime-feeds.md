@@ -1621,7 +1621,8 @@ path such as `/TMWebWatch/`:
 
 Core reads the route list from `MultiRoute.aspx/getRouteInfo` once an hour and stop times from
 `GoogleMap.aspx/getStopTimes`. The tracker's route abbreviations must be static route IDs, and its stop
-IDs must be static stop codes. `directionIds` maps each direction the tracker numbers, such as 2 for
+IDs must be static stop codes. Where they are the tracker's own, `stopIds` maps each static stop ID
+on the map to its number; `GoogleMap.aspx/getStops` lists them with coordinates. `directionIds` maps each direction the tracker numbers, such as 2 for
 North, to the static `direction_id`. `Arrivals.aspx/getDirections` lists a route's own.
 
 One request asks for up to 30 pairs of a route and a stop, each in every direction. The tracker fails

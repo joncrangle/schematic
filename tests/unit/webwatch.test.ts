@@ -173,3 +173,12 @@ it("splits a hub into bounded requests and says when some stops went unread", as
   const cut = await read(hub, {}, 2);
   expect([cut.requests.length, cut.partial]).toEqual([1, true]);
 });
+
+it("asks for a mapped stop by the tracker's own number", async () => {
+  const { feed, options, requests } = tracker([call("0-north", 6)], {});
+  await fetchWebWatchArrivals(
+    { ...feed, stopIds: { P: 306 } },
+    { ...options, routeIds: new Set(["7"]), stopIds: new Set(["P"]) },
+  );
+  expect(requests[0]!.map(({ stopID }) => stopID)).toEqual([306, 306]);
+});
