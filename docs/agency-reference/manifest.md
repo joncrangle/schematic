@@ -307,6 +307,8 @@ operator running `12A` and `12B` on one corridor drawn as line `12` declares:
   Core adds them under the manifest's map, so a renumbering with a new timetable
   needs no edit. It keeps a timetable's ids until that timetable ends, and drops
   an id that two of them give to different routes or that is also a route's name.
+  A notice's route list is read from the same record, but keeps its own route where the
+  map would fold it into another's line.
   Declare the ids the published timetable doesn't carry.
 - Always declare `lineIds` beside the map. It's an allowlist: Core drops a mapped
   value outside it, so a typo can't invent a line, and a value naming an undrawn

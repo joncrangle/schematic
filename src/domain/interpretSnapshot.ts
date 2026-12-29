@@ -909,6 +909,7 @@ function namedRouteIds(
   config: AlertInterpretationConfig,
 ): readonly string[] | undefined {
   if (
+    config.openingRouteNames === "only" ||
     alert.tripScoped ||
     alert.routeIds?.length ||
     alert.lineId ||

@@ -4,6 +4,7 @@ import type { RealtimeFeedConfig } from "~/agencies/types";
 import type { TripFactsWarmer, TripTerminal, TripTerminalLookup } from "~/domain/surface/boarding";
 import { RealtimeError, type RealtimeSource } from "~/domain/surface/realtimeSource";
 import type { ScheduledCall, ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
+import { routesByRawId, type RouteIdClaims } from "~/domain/surface/seededRouteIds";
 import { TIMETABLE_HORIZON_MS } from "~/domain/surface/timetabledTimes";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
 import { idSuffixStripper } from "~/infrastructure/gtfs/feedIdentity";
@@ -29,6 +30,7 @@ interface Options {
   readonly getScheduledStopTimes?: ScheduledStopLookup;
   readonly getTripTerminals?: TripTerminalLookup;
   readonly warmTripFacts?: TripFactsWarmer;
+  readonly routeIdClaims?: RouteIdClaims;
 }
 const id = Schema.String;
 const stopCode = Schema.optional(Schema.NullOr(Schema.Union([Schema.String, Schema.Number])));
@@ -162,11 +164,19 @@ function isTimetableDeparture(p: Schema.Schema.Type<typeof predictionSchema>): b
   return p.departure === true && p.scheduleBased !== true && p.time % 60 === 0;
 }
 
-/** The schedule's id for a route the feed states. */
-function scheduledRouteId(feed: SwiftlyFeed): (routeId: string) => string {
-  return feed.stripRouteIdSuffixPattern
+/** The seeded id for a route the feed states, by the timetable's raw id or the seeded one. */
+function scheduledRouteId(
+  feed: SwiftlyFeed,
+  { routeIdClaims }: Pick<Options, "routeIdClaims">,
+): (routeId: string) => string {
+  const strip = feed.stripRouteIdSuffixPattern
     ? idSuffixStripper(feed.stripRouteIdSuffixPattern)
-    : (routeId) => routeId;
+    : (routeId: string) => routeId;
+  const routes = routesByRawId(routeIdClaims);
+  return (stated) => {
+    const routeId = strip(stated);
+    return routes.get(routeId) ?? routeId;
+  };
 }
 
 /** The schedule's id for a stop the feed states. */
@@ -387,7 +397,7 @@ export async function fetchSwiftlyArrivals(
     3600_000,
     directories,
   );
-  const canonicalRoute = scheduledRouteId(feed);
+  const canonicalRoute = scheduledRouteId(feed, options);
   const routesByStop = new Map<string, Set<string>>();
   const askedAs = new Set<string>();
   // Where each asked direction starts, read only to learn which of its trips still wait there.
@@ -580,7 +590,7 @@ export function createSwiftlyRealtimeSource(
           if (positions.status === "rejected" && predictions.status === "rejected")
             throw positions.reason;
           const now = (options.now ?? Date.now)();
-          const canonicalRoute = scheduledRouteId(options.feed);
+          const canonicalRoute = scheduledRouteId(options.feed, options);
           const vehicles: LiveVehiclePosition[] =
             positions.status === "fulfilled"
               ? positions.value.map((v) => ({

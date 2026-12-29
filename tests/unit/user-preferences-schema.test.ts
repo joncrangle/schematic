@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import renamedRouteIds from "~/agencies/renamed-route-ids.json";
 import {
   decodeUserPreferences,
   DEFAULT_PREFERENCES,
@@ -25,6 +26,27 @@ describe("interchange badge visibility preference", () => {
     expect(
       decodeUserPreferences(encodeUserPreferences(preferences)).interchangeBadgeVisibility,
     ).toBe("full");
+  });
+});
+
+describe("saved routes an agency has renumbered", () => {
+  it("keep their place under the new ID, once, and leave other agencies alone", () => {
+    const [agencyId, renamed] = Object.entries(renamedRouteIds)[0]!;
+    const [[first, now], [second, next]] = Object.entries(renamed) as [
+      [string, string],
+      [string, string],
+    ];
+    const saved = [first, now, second, "unchanged"].map((id) => ({ agencyId, id }));
+    const all = [...saved, { agencyId: "quarry-transit", id: first }];
+    const { favouriteLines, favouriteSurfaceRoutes } = decodeUserPreferences({
+      ...DEFAULT_PREFERENCES,
+      favouriteLines: all.map((ref) => ({ agencyId: ref.agencyId, lineId: ref.id })),
+      favouriteSurfaceRoutes: all.map((ref) => ({ agencyId: ref.agencyId, routeId: ref.id })),
+    });
+
+    const current = [now, next, "unchanged", first];
+    expect(favouriteLines.map(({ lineId }) => lineId)).toEqual(current);
+    expect(favouriteSurfaceRoutes.map(({ routeId }) => routeId)).toEqual(current);
   });
 });
 
