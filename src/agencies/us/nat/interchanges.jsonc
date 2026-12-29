@@ -1607,7 +1607,7 @@
     }
   },
   {
-    "id": "amtrak-detroit-ddot-detroit",
+    "id": "amtrak-detroit-ddot-smart-detroit-detroit",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -1633,6 +1633,19 @@
           "5464",
           "5653",
           "96"
+        ]
+      },
+      {
+        "agencyId": "smart-detroit",
+        "stationName": "Woodward & Baltimore",
+        "feedStopIds": [
+          "2215",
+          "5397",
+          "6092",
+          "8515",
+          "8525",
+          "8574",
+          "8575"
         ]
       }
     ]
@@ -8042,6 +8055,80 @@
         "agencyId": "septa-regional-rail",
         "stationName": "Paoli",
         "stationId": "paoli"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-smart-detroit-dearborn",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Dearborn",
+        "feedStopIds": [
+          "DER"
+        ]
+      },
+      {
+        "agencyId": "smart-detroit",
+        "stationName": "Dearborn Transit Center",
+        "stationId": "dearborn",
+        "feedStopIds": [
+          "318",
+          "5933",
+          "5934",
+          "5940",
+          "8339",
+          "8340"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-smart-detroit-pontiacamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Pontiac Amtrak Station",
+        "feedStopIds": [
+          "PNT"
+        ]
+      },
+      {
+        "agencyId": "smart-detroit",
+        "stationName": "Woodward & Orchard Lake",
+        "feedStopIds": [
+          "2066",
+          "2067",
+          "2129",
+          "2130"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-smart-detroit-royaloakamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Royal Oak Amtrak",
+        "feedStopIds": [
+          "ROY"
+        ]
+      },
+      {
+        "agencyId": "smart-detroit",
+        "stationName": "Royal Oak Transit Center (Sherman)",
+        "feedStopIds": [
+          "1825",
+          "1867",
+          "1913",
+          "2073",
+          "2074",
+          "2165",
+          "2166",
+          "4364",
+          "7525"
+        ]
       }
     ]
   },

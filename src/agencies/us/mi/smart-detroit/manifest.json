@@ -1,0 +1,119 @@
+{
+  "id": "smart-detroit",
+  "name": "SMART (Suburban Mobility Authority for Regional Transportation)",
+  "shortName": "SMART",
+  "serviceArea": "Metro Detroit, Michigan",
+  "brandColor": "#CE2A2A",
+  "locale": "en-US",
+  "timezone": "America/Detroit",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mi"
+  },
+  "bounds": [
+    {
+      "minLat": 42.322,
+      "maxLat": 42.72,
+      "minLon": -83.55,
+      "maxLon": -83.02
+    },
+    {
+      "minLat": 42.339,
+      "maxLat": 42.72,
+      "minLon": -83.02,
+      "maxLon": -82.74
+    },
+    {
+      "minLat": 42.13,
+      "maxLat": 42.322,
+      "minLon": -83.55,
+      "maxLon": -83.1
+    }
+  ],
+  "focus": {
+    "lat": 42.3073,
+    "lon": -83.2349
+  },
+  "cityPresets": [
+    {
+      "name": "Dearborn Transit Center",
+      "lat": 42.3073,
+      "lon": -83.2349
+    },
+    {
+      "name": "Downtown Pontiac",
+      "lat": 42.6359,
+      "lon": -83.2909
+    },
+    {
+      "name": "Troy Civic Center Park & Ride",
+      "lat": 42.5668,
+      "lon": -83.1557
+    },
+    {
+      "name": "Mount Clemens",
+      "lat": 42.5963,
+      "lon": -82.8786
+    },
+    {
+      "name": "Fairlane Center",
+      "lat": 42.3183,
+      "lon": -83.2197
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "561",
+    "461",
+    "462",
+    "261",
+    "510",
+    "560",
+    "125",
+    "710",
+    "250",
+    "495",
+    "275",
+    "450"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Suburban Mobility Authority for Regional Transportation (SMART); Swiftly",
+    "url": "https://www.smartbus.org/",
+    "license": "The operator's website could not be read automatically, so its data terms are unconfirmed. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "SMART GTFS",
+        "url": "https://apps1.smartbus.org/gtfs/smart_gtfs.zip",
+        "cacheFileName": "smart-detroit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#CE2A2A",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/detroit-smartbus",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable",
+        "untrackedTrips": "timetable"
+      }
+    ]
+  }
+}
