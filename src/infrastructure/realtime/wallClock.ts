@@ -66,3 +66,17 @@ export function parseWallClock(value: string, timeZone: string, near?: number): 
       candidate,
     );
 }
+
+const US_CLOCK = /^(\d{1,2})\/(\d{1,2})\/(\d{4}) (\d{1,2}):(\d{2}):(\d{2}) ([AP])M$/;
+
+/** Rewrites a .NET `M/D/YYYY h:mm:ss AM` stamp as `YYYY-MM-DD HH:MM:SS`, or undefined if it isn't one. */
+export function usWallClock(value: string): string | undefined {
+  const [, month, day, year, hour, minute, second, half] = US_CLOCK.exec(value) ?? [];
+  if (!half || Number(hour) < 1 || Number(hour) > 12) return undefined;
+  const hours = (Number(hour) % 12) + (half === "P" ? 12 : 0);
+  const pad = (part: string | number | undefined) => String(part).padStart(2, "0");
+  const wall = `${year}-${pad(month)}-${pad(day)} ${pad(hours)}:${minute}:${second}`;
+  const time = Date.parse(`${wall.replace(" ", "T")}Z`);
+  // Dates that don't exist roll over or fail to parse.
+  return new Date(time || 0).toISOString().startsWith(wall.replace(" ", "T")) ? wall : undefined;
+}

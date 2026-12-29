@@ -154,6 +154,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
         feed.kind !== "coachtracker_boards" &&
         feed.kind !== "arrival_pages" &&
         feed.kind !== "route_stop_etas" &&
+        feed.kind !== "rt_predictions" &&
         feed.kind !== "zenbus" &&
         feed.kind !== "tsimobile" &&
         feed.kind !== "train_map" &&

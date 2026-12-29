@@ -1,0 +1,115 @@
+[
+  {
+    "input": [],
+    "output": {
+      "alerts": [],
+      "partial": false
+    }
+  },
+  {
+    "input": [
+      {
+        "MessageId": 1,
+        "RouteId": "19",
+        "StopId": 0,
+        "Title": " Detour ",
+        "Brief": "<p>Main St. is closed.</p>",
+        "Detail": "",
+        "StartDate": "1/4/2027 12:00:00 AM",
+        "EndDate": "1/1/1900 12:00:00 AM"
+      },
+      {
+        "RouteId": "3, 10",
+        "StopId": 3542,
+        "Title": "Stop closed",
+        "Brief": "",
+        "Detail": "Use Elm St.",
+        "StartDate": "12/28/2026 6:30:00 AM",
+        "EndDate": "12/31/2026 12:00:00 AM"
+      },
+      {
+        "RouteId": 0,
+        "StopId": "77",
+        "Title": "Stop moved",
+        "Brief": null,
+        "StartDate": null,
+        "EndDate": "12/31/2026 5:00:00 PM"
+      },
+      {
+        "RouteId": "",
+        "StopId": 0,
+        "Title": "Phone lines",
+        "Brief": "Phones are down.",
+        "StartDate": "1/1/1900 12:00:00 AM",
+        "EndDate": "1/1/1900 12:00:00 AM"
+      },
+      {
+        "RouteId": "4",
+        "StopId": 0,
+        "Title": "Bad date",
+        "Brief": "Text",
+        "StartDate": "13/45/2026 9:00:00 AM",
+        "EndDate": ""
+      },
+      {
+        "RouteId": "4",
+        "StopId": 0,
+        "Title": " ",
+        "Brief": "Text"
+      }
+    ],
+    "output": {
+      "alerts": [
+        {
+          "title": "Detour",
+          "description": "<p>Main St. is closed.</p>",
+          "effect": "UNKNOWN_EFFECT",
+          "routes": ["19"],
+          "activePeriod": {
+            "start": "2027-01-04T00:00:00.000Z"
+          }
+        },
+        {
+          "title": "Stop closed",
+          "description": "Use Elm St.",
+          "effect": "UNKNOWN_EFFECT",
+          "routes": ["3", "10"],
+          "targets": [
+            {
+              "routeId": "3",
+              "stopId": "3542"
+            },
+            {
+              "routeId": "10",
+              "stopId": "3542"
+            }
+          ],
+          "activePeriod": {
+            "start": "2026-12-28T06:30:00.000Z",
+            "end": "2027-01-01T00:00:00.000Z"
+          }
+        },
+        {
+          "title": "Stop moved",
+          "description": "Stop moved",
+          "effect": "UNKNOWN_EFFECT",
+          "targets": [
+            {
+              "stopId": "77"
+            }
+          ],
+          "activePeriod": {
+            "end": "2026-12-31T17:00:00.000Z"
+          }
+        },
+        {
+          "title": "Phone lines",
+          "description": "Phones are down.",
+          "effect": "UNKNOWN_EFFECT",
+          "reason": "unscoped"
+        }
+      ],
+      "partial": true
+    }
+  }
+]

@@ -32,7 +32,8 @@
     "citrus-connection",
     "somerset-county-transportation",
     "mbta",
-    "gltc-lynchburg"
+    "gltc-lynchburg",
+    "rts-monroe"
   ],
   "hubs": [
     {

@@ -8,6 +8,7 @@ import { createZenbusStationsSource } from "./zenbus/zenbusSource";
 import { fetchArrivalPages } from "./arrivalPages";
 import { fetchRouteStopEtas } from "./routeStopEtas";
 import { fetchCoachTrackerArrivals } from "./coachTracker/coachTrackerSource";
+import { fetchRtPredictions } from "./rtPredictions/rtPredictionsSource";
 import { fetchInfoWebArrivals } from "./infoweb/infowebSource";
 import { fetchTripSparkArrivals, TRIPSPARK_QUICK_AFTER_MS } from "./tripspark/tripsparkSource";
 import { fetchBusTimeArrivals } from "./bustime/bustimeSource";
@@ -845,6 +846,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const coachTracker = opts.feeds.find((feed) => feed.kind === "coachtracker_boards");
   const arrivalPages = opts.feeds.find((feed) => feed.kind === "arrival_pages");
   const routeStopEtas = opts.feeds.find((feed) => feed.kind === "route_stop_etas");
+  const rtPredictions = opts.feeds.find((feed) => feed.kind === "rt_predictions");
   const bustime = opts.feeds.find((feed) => feed.kind === "bustime");
   const connexionz = opts.feeds.find((feed) => feed.kind === "connexionz");
   const connexionzBoards = opts.feeds.find((feed) => feed.kind === "connexionz_boards");
@@ -951,6 +953,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         coachTracker !== undefined ||
         arrivalPages !== undefined ||
         routeStopEtas !== undefined ||
+        rtPredictions !== undefined ||
         bustime !== undefined ||
         connexionz !== undefined ||
         samsara !== undefined ||
@@ -1714,7 +1717,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         !infoweb &&
         !coachTracker &&
         !arrivalPages &&
-        !routeStopEtas) ||
+        !routeStopEtas &&
+        !rtPredictions) ||
       station.platformIds.length === 0
     ) {
       return Effect.succeed({ byStop: new Map(), stale: false });
@@ -1756,7 +1760,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             infoweb ||
             coachTracker ||
             arrivalPages ||
-            routeStopEtas
+            routeStopEtas ||
+            rtPredictions
           ) {
             const arrivalOptions = {
               ...opts,
@@ -1859,10 +1864,15 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                                                           routeStopEtas,
                                                           arrivalOptions,
                                                         )
-                                                      : fetchSwiftlyArrivals(
-                                                          swiftly!,
-                                                          arrivalOptions,
-                                                        ));
+                                                      : rtPredictions
+                                                        ? fetchRtPredictions(
+                                                            rtPredictions,
+                                                            arrivalOptions,
+                                                          )
+                                                        : fetchSwiftlyArrivals(
+                                                            swiftly!,
+                                                            arrivalOptions,
+                                                          ));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];

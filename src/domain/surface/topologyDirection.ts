@@ -1,3 +1,4 @@
+import { decodePolylineCached } from "~/domain/map/MapGeometry";
 import type { RouteTopology } from "./topologySource";
 
 export function inferVehicleDirectionFromTopology(
@@ -33,4 +34,20 @@ export function inferVehicleDirectionFromTopology(
     }
   }
   return direction;
+}
+
+/**
+ * A route's drawn shapes, in the form direction inference reads. Straight lines between stops cut
+ * across streets, so they serve only when a direction has no shape.
+ */
+export function drawnTopology(
+  topology: readonly RouteTopology[],
+  routeId: string,
+): RouteTopology[] {
+  const routes = topology.filter((route) => route.routeId === routeId);
+  const drawn = routes.map((route) => ({
+    ...route,
+    stops: decodePolylineCached(route).map(([lat, lon]) => ({ id: "", name: "", lat, lon })),
+  }));
+  return drawn.every((route) => route.stops.length > 1) ? drawn : routes;
 }
