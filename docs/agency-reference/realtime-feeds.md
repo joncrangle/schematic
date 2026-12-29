@@ -1617,6 +1617,10 @@ published stop code or name, never by the nearest platform alone. A stop left ou
 of `stopTags` is never requested and shows its timetable only. With `stopTags`,
 a position's `tag` is the host's own trip number, so vehicles carry no trip ID.
 
+Set `dropUnmatched` for a host that goes on estimating for buses that aren't coming. Only estimates
+matching a published trip are then listed. The vehicles stay on the map. A real extra or very late
+bus loses its board row, so capture arrivals before declaring it.
+
 ### Connexionz boards beside GTFS-RT
 
 A Connexionz `gtfsrealtime.aspx/tripupdate` feed lists only the call a bus has

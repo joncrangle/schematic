@@ -209,9 +209,11 @@ function toArrival(
   estimate: Estimate,
   calls: readonly ScheduledCall[],
   now: number,
+  dropUnmatched?: boolean,
 ): ArrivalPrediction[] {
   const call = matchCall(estimate, calls);
   if (call && !call.boardable) return [];
+  if (!call && dropUnmatched) return [];
   if (
     !call &&
     calls.some(
@@ -274,7 +276,10 @@ export async function fetchConnexionzArrivals(
   const wanted = estimates.filter(
     (estimate) => options.stopIdsByRoute?.get(estimate.routeId)?.has(estimate.stopId) ?? true,
   );
-  return { arrivals: wanted.flatMap((estimate) => toArrival(estimate, calls, now)), partial };
+  return {
+    arrivals: wanted.flatMap((estimate) => toArrival(estimate, calls, now, feed.dropUnmatched)),
+    partial,
+  };
 }
 
 /**
