@@ -9,6 +9,7 @@ import {
   isScheduleOnlyTrip,
   lastListedIndex,
   staticTripField,
+  timetableCall,
   timetabledField,
   type PredictionIdentityOptions,
 } from "./scheduledPredictions";
@@ -269,11 +270,16 @@ function decodeTripUpdate(
   const endIndex = descriptor.added || listsOwnTrips ? lastIndex : -1;
   const endStopId = placed?.endStopId ?? stopUpdates[endIndex]?.stopId;
 
+  // The operator calls such a trip delayed, so its timetable times no longer hold.
+  const isHeldUp =
+    isScheduleOnly && stopUpdates.some((stop) => delayedCall(stop, 0, vehicleId, options));
   for (const [index, stop] of stopUpdates.entries()) {
+    const fromTimetable =
+      isScheduleOnly && !isHeldUp ? timetableCall(stop, descriptor, options) : undefined;
     const prediction =
       delayedCall(stop, index, vehicleId, options) ??
       (isScheduleOnly
-        ? undefined
+        ? fromTimetable
         : (liveStopPrediction(stop, descriptor, options) ??
           (index === 0
             ? placeholderOriginPrediction(stopUpdates, descriptor, options)
@@ -290,7 +296,8 @@ function decodeTripUpdate(
         ? { staticTripId: null }
         : staticTripField(normalizedTripId, options)),
       routeId: normalizedRouteId,
-      ...(vehicleId ? { vehicleId } : {}),
+      // A vehicle named on a trip nothing tracks is only assigned to it.
+      ...(vehicleId && !fromTimetable ? { vehicleId } : {}),
       directionId: resolvedDirectionId,
       stopSequence: stop.stopSequence || (complete ? index + 1 : 0),
       ...(complete || placed
@@ -301,7 +308,7 @@ function decodeTripUpdate(
       scheduleRelationship: stop.relationship,
       ...prediction,
       ...timetabledField(prediction, options),
-      isRealtime: true,
+      isRealtime: !fromTimetable,
       rawEntityId: entityId.trim() || undefined,
       ...(directionInferred ? { directionInferred: true } : {}),
       ...((stop.headsign ?? complete?.headsign) === undefined

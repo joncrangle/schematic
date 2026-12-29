@@ -373,8 +373,8 @@ A vehicle always keeps at least one.
 **`scheduleOnlyPredictions: "drop"`** on the `trip_updates` feed, for a feed
 that predicts every scheduled trip, tracked or not, by repeating the timetable.
 A timetable repeat is not a live departure. Core judges each trip as a whole, so
-a board never loses one call of a trip that keeps others. It drops a trip only
-when all of these hold:
+a board never loses one call of a trip that keeps others. It takes a trip out of
+the live departures only when all of these hold:
 
 - No vehicle position in the same read tracks it, as defined below.
 - No call states a delay on its arrival or departure.
@@ -383,14 +383,27 @@ when all of these hold:
 A time repeats the timetable when it is within 30 seconds of the scheduled time,
 or equals that time cut to the whole minute.
 
-**`scheduleEchoLateSeconds`**, beside `drop`, widens the late side for a
-publisher that pads some departures without observing a vehicle, for instance by
-holding a departure a fixed minute after an on-time arrival at certain bays. Set
-it to the padding, from 31 to 120 seconds. The cost is that an untracked trip
-running no later than that, and stating no delay, is hidden. To check, compare
-the first departure of untracked and tracked trips with the timetable: padding
-shows as one repeated offset at the same bays, often easing back to zero by the
-next timepoint.
+Station boards list such a trip's calls in the next three hours at their timetable
+time, dashed rather than live. Without them a hub is empty until its buses report,
+as Ocala SunTran's was at 07:14 on 2026-12-29 with six routes leaving in 66 minutes.
+Once the trip is tracked its live times take the place of those rows. A board
+lists three times per direction, and a timetable time only takes a place no live one
+fills. A cancelled or deleted trip, a skipped stop, a call the timetable can't place
+and a day the operator says it is closed get no row, and neither does a call whose time
+has passed. Nearby's route cards list live departures only.
+
+**`untrackedTrips: "hide"`**, beside `drop`, keeps those rows off the board, for a feed
+whose untracked trips mostly never run. To check, follow untracked trips past their first
+departure and count those that then get a vehicle or a live time.
+
+**`scheduleEchoLateSeconds`**, beside `drop`, widens the late side for a publisher
+that pads some departures without observing a vehicle, for instance by holding a
+departure a fixed minute after an on-time arrival at certain bays. Set it to the
+padding, from 31 to 120 seconds. The cost is that an untracked trip running no later
+than that, and stating no delay, is listed at its timetable time. To check, compare
+the first departure of untracked and tracked trips with the timetable: padding shows
+as one repeated offset at the same bays, often easing back to zero by the next
+timepoint.
 
 One call of live evidence keeps every call of the trip, including those that
 match the timetable. That covers a layover departure whose arrival carries the
