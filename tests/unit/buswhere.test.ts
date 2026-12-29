@@ -6,6 +6,8 @@ import {
   decodeBusWhereRoute,
   fetchBusWhere,
 } from "~/infrastructure/realtime/buswhere/buswhereSource";
+import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
+import { makeStationSchematic } from "../helpers/agency-fixtures";
 
 const now = Date.parse("2026-12-23T22:00:00Z");
 const stops = {
@@ -88,8 +90,10 @@ describe("BusWhere", () => {
       ["s2", 0, true],
     ]);
     expect(result.vehicles.map((v) => v.vehicleId)).toEqual(["7"]);
-    // Stop 3 is not in the map.
-    expect(result.partial).toBe(true);
+    // Stop 3 is not in the map, which leaves the read complete.
+    expect(result.partial).toBe(false);
+    const renumbered = { devices: [], stop_eta: { "3": 90 } };
+    expect(decodeBusWhereRoute(route, renumbered, now).partial).toBe(true);
   });
 
   it("judges each listed bus by its own soonest time", () => {
@@ -140,6 +144,29 @@ describe("BusWhere", () => {
       calls.map((minute) => ["14", minute] as const),
     );
     expect(rows).toEqual(listed.map((row) => `14 ${row}`));
+  });
+
+  it("lists the timetable on a station board when the route isn't running", async () => {
+    const [station] = makeStationSchematic(["Hub"]).stationIndex!;
+    const source = createGenericStationsSource({
+      agencyId: "sample",
+      stations: [{ ...station!, lines: ["14"], platformIds: ["s1"] }],
+      splitByLine: true,
+      now: () => now,
+      getScheduledStopTimes: timetable([["14", 8]]),
+      feeds: [
+        {
+          ...{ kind: "buswhere", format: "json", url: "https://sample.test/idle" },
+          ...{ untrackedTrips: "timetable", routes: [route] },
+        },
+      ],
+      fetch: (async () => new Response("<html></html>")) as typeof fetch,
+    });
+    const cards = await Effect.runPromise(source.fetchByIds({ stationIds: [station!.id] }));
+    expect(cards.flatMap((card) => card.arrivals.flatMap((a) => a.timetabledTimes))).toEqual([
+      now + 8 * 60_000,
+    ]);
+    expect(cards.some((card) => card.arrivalsStale)).toBe(false);
   });
 
   it("lists a slug's time once, under the route whose call is nearest", async () => {

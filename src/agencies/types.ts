@@ -1877,6 +1877,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
+    ...boardTimetableFields,
     kind: Schema.Literal("buswhere"),
     format: Schema.Literal("json"),
     /** One entry a BusWhere route page; variants of a static route repeat its ID. */

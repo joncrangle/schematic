@@ -135,14 +135,13 @@ export function decodeBusWhereRoute(
       )
       .map(([bus]) => bus),
   );
-  let partial = false;
+  const stated = Object.keys(document.stop_eta ?? {});
+  // With no stop mapped, the operator has changed the route since the map was made.
+  let partial = stated.length > 0 && !stated.some((id) => route.stops[id]);
   const arrivals = Object.entries(document.stop_eta ?? {}).flatMap(([id, soonest]): Arrival[] => {
     const stopId = route.stops[id]?.stopId;
-    // An unmapped stop means the operator changed the route since the map was made.
-    if (!stopId) {
-      partial = true;
-      return [];
-    }
+    // A map leaves out stops the timetable has no stop for.
+    if (!stopId) return [];
     // Other routes' buses share these lists, so only this route's devices count.
     const listed =
       perDevice && !Array.isArray(perDevice)

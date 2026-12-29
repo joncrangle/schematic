@@ -882,7 +882,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     swiv ??
     transloc ??
     passioBoards ??
-    etaspot;
+    etaspot ??
+    buswhere;
   const requestTimeoutMs =
     stopBoard && "requestTimeoutMs" in stopBoard ? stopBoard.requestTimeoutMs : undefined;
   const listsOutageTimetable = stopBoard?.timetableDuringOutage === true;
