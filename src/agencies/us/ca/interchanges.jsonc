@@ -4055,9 +4055,8 @@
       },
       {
         "agencyId": "ucla-bruinbus",
-        "stationName": "Westwood / Kinross North",
+        "stationName": "Westwood NB @ Lindbrook",
         "feedStopIds": [
-          "4d074e11-cda2-4b89-8d36-a49a308c4cde",
           "5453b663-59b9-4fc9-a49f-4ba76c5c0a70"
         ]
       }
@@ -4728,12 +4727,11 @@
       },
       {
         "agencyId": "ucla-bruinbus",
-        "stationName": "Molecular Science",
-        "stationId": "molecular-science",
+        "stationName": "Murphy Hall",
+        "stationId": "murphy-hall",
         "feedStopIds": [
           "0e466c39-2ade-49f8-a79d-b929dde2cfe5",
-          "0f993eda-623d-40b4-bf47-dc2cd04262f8",
-          "f7999eb4-1e19-4837-9860-ba5b408c2e07"
+          "0f993eda-623d-40b4-bf47-dc2cd04262f8"
         ]
       }
     ],
@@ -4764,11 +4762,7 @@
       {
         "agencyId": "ucla-bruinbus",
         "stationName": "Wyton",
-        "stationId": "wyton",
-        "feedStopIds": [
-          "d76d11fe-ed8f-4374-930d-5535e03f418a",
-          "f97a8499-c67f-412c-9dbc-b8fc8f8f2abb"
-        ]
+        "stationId": "wyton"
       }
     ],
     "badgeOffsets": {
