@@ -242,6 +242,8 @@ import kingsAreaRuralTransitManifestRaw from "./us/ca/kings-area-rural-transit/m
 import kingsAreaRuralTransitSchematicRaw from "./us/ca/kings-area-rural-transit/schematic.json";
 import triDeltaTransitManifestRaw from "./us/ca/tri-delta-transit/manifest.json";
 import triDeltaTransitSchematicRaw from "./us/ca/tri-delta-transit/schematic.json";
+import countyConnectionManifestRaw from "./us/ca/county-connection/manifest.json";
+import countyConnectionSchematicRaw from "./us/ca/county-connection/schematic.json";
 import sloRtaManifestRaw from "./us/ca/slo-rta/manifest.json";
 import sloRtaSchematicRaw from "./us/ca/slo-rta/schematic.json";
 import soltransManifestRaw from "./us/ca/soltrans/manifest.json";
@@ -1466,6 +1468,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(clovisTransitManifestRaw, clovisTransitSchematicRaw),
   lazyDefinition(kingsAreaRuralTransitManifestRaw, kingsAreaRuralTransitSchematicRaw),
   lazyDefinition(triDeltaTransitManifestRaw, triDeltaTransitSchematicRaw),
+  lazyDefinition(countyConnectionManifestRaw, countyConnectionSchematicRaw),
   lazyDefinition(ladotManifestRaw, ladotSchematicRaw),
   lazyDefinition(foothillTransitManifestRaw, foothillTransitSchematicRaw),
   lazyDefinition(victorValleyTransitManifestRaw, victorValleyTransitSchematicRaw),

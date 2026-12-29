@@ -8551,13 +8551,24 @@
     ]
   },
   {
-    "id": "amtrak-tri-delta-transit-westcat-martinez",
+    "id": "amtrak-county-connection-tri-delta-transit-westcat-martinez",
     "endpoints": [
       {
         "agencyId": "amtrak",
         "stationName": "Martinez",
         "feedStopIds": [
           "MTZ"
+        ]
+      },
+      {
+        "agencyId": "county-connection",
+        "stationName": "Martinez Amtrak",
+        "stationId": "martinez",
+        "feedStopIds": [
+          "1034",
+          "1039",
+          "2067",
+          "2285"
         ]
       },
       {
@@ -8582,6 +8593,10 @@
       }
     ],
     "badgeOffsets": {
+      "county-connection": {
+        "dx": 0,
+        "dy": 36
+      },
       "tri-delta-transit": {
         "dx": 0,
         "dy": 28
