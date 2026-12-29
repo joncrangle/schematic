@@ -1384,6 +1384,12 @@ line, "today" means that day, and the notice is information once it has passed.
 A heading such as "NO SERVICE — ALL ROUTES" over lines such as "Jan. 1 — New Year's Day" closes the
 network on each of those days. If a line under it names another day in other words, none is read.
 
+An English notice whose every loss is of trips it names, as in "340 Elm trips 2N & 2S has been
+suspended", rates as cancelled trips, whatever a manifest rule makes of "suspended". Its reach doesn't
+change. It keeps its severe rating where other words may lose more, where service is back on a later
+day, where the feed's effect says service has stopped, or where it names three or more trips without
+saying that the rest of the route runs.
+
 Wording such as "no service changes" or "no service disruptions" never counts as "no service".
 
 `outdatedTimezone` matches a notice whose posting date and every day it names are more than 45 days
