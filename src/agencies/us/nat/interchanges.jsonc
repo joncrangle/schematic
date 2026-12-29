@@ -11089,7 +11089,7 @@
     }
   },
   {
-    "id": "flixbus-us-miami-dade-transit-41stindiancreekdr",
+    "id": "flixbus-us-miami-beach-trolley-miami-dade-transit-indiancreekdr41stst",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -11099,11 +11099,45 @@
         ]
       },
       {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "41st St & Sheridan Ave",
+        "stationId": "sheridan-41st",
+        "feedStopIds": [
+          "214",
+          "218",
+          "219",
+          "220",
+          "231",
+          "232",
+          "233"
+        ]
+      },
+      {
         "agencyId": "miami-dade-transit",
         "stationName": "41 St & Indian Creek Dr",
-        "stationId": "41-st"
+        "stationId": "41-st",
+        "feedStopIds": [
+          "10492",
+          "2631",
+          "2685",
+          "2686",
+          "2687",
+          "2913",
+          "430",
+          "666"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "miami-dade-transit": {
+        "dx": -71.45,
+        "dy": -28
+      },
+      "miami-beach-trolley": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "flixbus-us-mountain-line-flagstaff-busstation",

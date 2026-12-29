@@ -1,0 +1,1090 @@
+{
+  "viewBoxWidth": 1250,
+  "viewBoxHeight": 2310,
+  "lines": [
+    {
+      "id": "33419",
+      "name": "Collins Express",
+      "color": "#F58220",
+      "points": [
+        {
+          "x": 900,
+          "y": 250
+        },
+        {
+          "x": 900,
+          "y": 1350
+        },
+        {
+          "x": 800,
+          "y": 1450
+        },
+        {
+          "x": 900,
+          "y": 1350
+        },
+        {
+          "x": 900,
+          "y": 250
+        }
+      ]
+    },
+    {
+      "id": "33417",
+      "name": "North Beach Loop",
+      "color": "#00ADEE",
+      "points": [
+        {
+          "x": 300,
+          "y": 550
+        },
+        {
+          "x": 360,
+          "y": 610
+        },
+        {
+          "x": 900,
+          "y": 610
+        },
+        {
+          "x": 900,
+          "y": 250
+        },
+        {
+          "x": 750,
+          "y": 250
+        },
+        {
+          "x": 650,
+          "y": 350
+        },
+        {
+          "x": 650,
+          "y": 390
+        },
+        {
+          "x": 750,
+          "y": 490
+        },
+        {
+          "x": 900,
+          "y": 490
+        },
+        {
+          "x": 360,
+          "y": 490
+        },
+        {
+          "x": 300,
+          "y": 550
+        }
+      ]
+    },
+    {
+      "id": "33418",
+      "name": "Middle Beach Loop",
+      "color": "#C1D72D",
+      "points": [
+        {
+          "x": 900,
+          "y": 1350
+        },
+        {
+          "x": 900,
+          "y": 970
+        },
+        {
+          "x": 820,
+          "y": 970
+        },
+        {
+          "x": 700,
+          "y": 1090
+        },
+        {
+          "x": 300,
+          "y": 1090
+        },
+        {
+          "x": 900,
+          "y": 1090
+        },
+        {
+          "x": 900,
+          "y": 1350
+        },
+        {
+          "x": 800,
+          "y": 1450
+        },
+        {
+          "x": 450,
+          "y": 1450
+        },
+        {
+          "x": 550,
+          "y": 1350
+        },
+        {
+          "x": 900,
+          "y": 1350
+        }
+      ]
+    },
+    {
+      "id": "33422",
+      "name": "South Beach Loop A",
+      "color": "#7F3F97",
+      "points": [
+        {
+          "x": 450,
+          "y": 1950
+        },
+        {
+          "x": 450,
+          "y": 1450
+        },
+        {
+          "x": 800,
+          "y": 1450
+        },
+        {
+          "x": 900,
+          "y": 1350
+        },
+        {
+          "x": 800,
+          "y": 1450
+        },
+        {
+          "x": 800,
+          "y": 1950
+        },
+        {
+          "x": 700,
+          "y": 2050
+        },
+        {
+          "x": 550,
+          "y": 2050
+        },
+        {
+          "x": 450,
+          "y": 1950
+        }
+      ]
+    },
+    {
+      "id": "67978",
+      "name": "South Beach Loop B",
+      "color": "#7F3F97",
+      "points": [
+        {
+          "x": 450,
+          "y": 1950
+        },
+        {
+          "x": 550,
+          "y": 2050
+        },
+        {
+          "x": 700,
+          "y": 2050
+        },
+        {
+          "x": 800,
+          "y": 1950
+        },
+        {
+          "x": 800,
+          "y": 1450
+        },
+        {
+          "x": 900,
+          "y": 1350
+        },
+        {
+          "x": 800,
+          "y": 1450
+        },
+        {
+          "x": 450,
+          "y": 1450
+        },
+        {
+          "x": 450,
+          "y": 1950
+        }
+      ]
+    },
+    {
+      "id": "77666",
+      "name": "Water Taxi",
+      "color": "#00BEFD",
+      "points": [
+        {
+          "x": 130,
+          "y": 1300
+        },
+        {
+          "x": 330,
+          "y": 1300
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "collins-85th",
+      "name": "Collins Ave & 85th St",
+      "x": 900,
+      "y": 250,
+      "lines": ["33419", "33417"],
+      "label": {
+        "x": 927,
+        "y": 250,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "collins-76th",
+      "name": "Collins Ave & 76th St",
+      "x": 900,
+      "y": 370,
+      "lines": ["33419", "33417"],
+      "label": {
+        "x": 927,
+        "y": 370,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harding-72nd",
+      "name": "Harding Ave & 72nd St",
+      "x": 900,
+      "y": 490,
+      "lines": ["33419", "33417"],
+      "label": {
+        "x": 927,
+        "y": 490,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "collins-67th",
+      "name": "Collins Ave & 67th St",
+      "x": 900,
+      "y": 610,
+      "lines": ["33419", "33417"],
+      "label": {
+        "x": 927,
+        "y": 610,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hawthorne-81st",
+      "name": "Hawthorne Ave & 81st St",
+      "x": 650,
+      "y": 370,
+      "lines": ["33417"],
+      "label": {
+        "x": 623,
+        "y": 370,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bay-drive",
+      "name": "71st St & Bay Dr",
+      "x": 550,
+      "y": 610,
+      "lines": ["33417"],
+      "label": {
+        "x": 550,
+        "y": 648,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "normandy-isle",
+      "name": "71st St & Biarritz Dr",
+      "x": 300,
+      "y": 550,
+      "lines": ["33417"],
+      "label": {
+        "x": 273,
+        "y": 550,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "collins-63rd",
+      "name": "Collins Ave & 63rd St",
+      "x": 900,
+      "y": 730,
+      "lines": ["33419"],
+      "label": {
+        "x": 927,
+        "y": 730,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "collins-53rd",
+      "name": "Collins Ave & 53rd St",
+      "x": 900,
+      "y": 850,
+      "lines": ["33419"],
+      "label": {
+        "x": 927,
+        "y": 850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "collins-43rd",
+      "name": "Collins Ave & 43rd St",
+      "x": 900,
+      "y": 970,
+      "lines": ["33419", "33418"],
+      "label": {
+        "x": 927,
+        "y": 970,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "indian-creek-41st",
+      "name": "Indian Creek Dr & 41st St",
+      "x": 900,
+      "y": 1090,
+      "lines": ["33419", "33418"],
+      "label": {
+        "x": 927,
+        "y": 1090,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sheridan-41st",
+      "name": "41st St & Sheridan Ave",
+      "x": 700,
+      "y": 1090,
+      "lines": ["33418"],
+      "label": {
+        "x": 700,
+        "y": 1128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meridian-41st",
+      "name": "41st St & Meridian Ave",
+      "x": 500,
+      "y": 1090,
+      "lines": ["33418"],
+      "label": {
+        "x": 500,
+        "y": 1060,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mount-sinai",
+      "name": "Mt. Sinai Hospital",
+      "x": 300,
+      "y": 1090,
+      "lines": ["33418"],
+      "label": {
+        "x": 300,
+        "y": 1128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "collins-29th",
+      "name": "Collins Ave & 29th St",
+      "x": 900,
+      "y": 1210,
+      "lines": ["33419", "33418"],
+      "label": {
+        "x": 927,
+        "y": 1210,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "collins-21st",
+      "name": "Collins Ave & 21st St",
+      "x": 900,
+      "y": 1350,
+      "lines": ["33419", "33418", "33422", "67978"],
+      "label": {
+        "x": 927,
+        "y": 1350,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dade-convention",
+      "name": "Dade Blvd & Convention Center Dr",
+      "x": 700,
+      "y": 1350,
+      "lines": ["33418"],
+      "label": {
+        "x": 700,
+        "y": 1320,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lincoln-washington",
+      "name": "Lincoln Rd & Washington Ave",
+      "x": 800,
+      "y": 1450,
+      "lines": ["33419", "33418", "33422", "67978"],
+      "label": {
+        "x": 827,
+        "y": 1450,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meridian-17th",
+      "name": "17th St & Meridian Ave",
+      "x": 620,
+      "y": 1450,
+      "lines": ["33418", "33422", "67978"],
+      "label": {
+        "x": 620,
+        "y": 1488,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alton-19th",
+      "name": "Alton Rd & 19th St",
+      "x": 450,
+      "y": 1450,
+      "lines": ["33418", "33422", "67978"],
+      "label": {
+        "x": 423,
+        "y": 1450,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "alton-14th",
+      "name": "Alton Rd & 14th St",
+      "x": 450,
+      "y": 1650,
+      "lines": ["33422", "67978"],
+      "label": {
+        "x": 423,
+        "y": 1650,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "alton-8th",
+      "name": "Alton Rd & 8th St",
+      "x": 450,
+      "y": 1800,
+      "lines": ["33422", "67978"],
+      "label": {
+        "x": 423,
+        "y": 1800,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "alton-2nd",
+      "name": "Alton Rd & 2nd St",
+      "x": 450,
+      "y": 1950,
+      "lines": ["33422", "67978"],
+      "label": {
+        "x": 423,
+        "y": 1950,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "south-pointe",
+      "name": "South Pointe Dr & Washington Ave",
+      "x": 620,
+      "y": 2050,
+      "lines": ["33422", "67978"],
+      "label": {
+        "x": 620,
+        "y": 2088,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "washington-5th",
+      "name": "Washington Ave & 5th St",
+      "x": 800,
+      "y": 1850,
+      "lines": ["33422", "67978"],
+      "label": {
+        "x": 827,
+        "y": 1850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington-9th",
+      "name": "Washington Ave & 9th St",
+      "x": 800,
+      "y": 1710,
+      "lines": ["33422", "67978"],
+      "label": {
+        "x": 827,
+        "y": 1710,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington-13th",
+      "name": "Washington Ave & 13th St",
+      "x": 800,
+      "y": 1580,
+      "lines": ["33422", "67978"],
+      "label": {
+        "x": 827,
+        "y": 1580,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "maurice-gibb",
+      "name": "Maurice Gibb Memorial Park",
+      "x": 330,
+      "y": 1300,
+      "lines": ["77666"],
+      "label": {
+        "x": 330,
+        "y": 1270,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "venetian-marina",
+      "name": "Venetian Marina",
+      "x": 130,
+      "y": 1300,
+      "lines": ["77666"],
+      "label": {
+        "x": 130,
+        "y": 1338,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "33419": [
+      "collins-85th",
+      "collins-76th",
+      "harding-72nd",
+      "collins-67th",
+      "collins-63rd",
+      "collins-53rd",
+      "collins-43rd",
+      "indian-creek-41st",
+      "collins-29th",
+      "collins-21st",
+      "lincoln-washington"
+    ],
+    "33417": [
+      "normandy-isle",
+      "bay-drive",
+      "collins-67th",
+      "harding-72nd",
+      "collins-76th",
+      "collins-85th",
+      "hawthorne-81st"
+    ],
+    "33418": [
+      "collins-21st",
+      "collins-29th",
+      "indian-creek-41st",
+      "collins-43rd",
+      "sheridan-41st",
+      "meridian-41st",
+      "mount-sinai",
+      "lincoln-washington",
+      "meridian-17th",
+      "alton-19th",
+      "dade-convention"
+    ],
+    "33422": [
+      "alton-2nd",
+      "alton-8th",
+      "alton-14th",
+      "alton-19th",
+      "meridian-17th",
+      "lincoln-washington",
+      "collins-21st",
+      "washington-13th",
+      "washington-9th",
+      "washington-5th",
+      "south-pointe"
+    ],
+    "67978": [
+      "alton-2nd",
+      "south-pointe",
+      "washington-5th",
+      "washington-9th",
+      "washington-13th",
+      "lincoln-washington",
+      "collins-21st",
+      "meridian-17th",
+      "alton-19th",
+      "alton-14th",
+      "alton-8th"
+    ],
+    "77666": ["venetian-marina", "maurice-gibb"]
+  },
+  "stationAliases": {
+    "id:309": "collins-85th",
+    "id:310": "collins-85th",
+    "id:312": "collins-85th",
+    "id:313": "collins-85th",
+    "id:304": "collins-76th",
+    "id:305": "collins-76th",
+    "id:268": "collins-76th",
+    "id:269": "collins-76th",
+    "id:303": "harding-72nd",
+    "id:326": "harding-72nd",
+    "id:301": "collins-67th",
+    "id:302": "collins-67th",
+    "id:345": "collins-67th",
+    "id:346": "collins-67th",
+    "id:319": "hawthorne-81st",
+    "id:342": "bay-drive",
+    "id:328-1": "bay-drive",
+    "id:336": "normandy-isle",
+    "id:273": "collins-63rd",
+    "id:265": "collins-63rd",
+    "id:279": "collins-53rd",
+    "id:258": "collins-53rd",
+    "id:215": "collins-43rd",
+    "id:217": "collins-43rd",
+    "id:216": "collins-43rd",
+    "id:287": "collins-43rd",
+    "id:233": "indian-creek-41st",
+    "id:214": "indian-creek-41st",
+    "id:231": "sheridan-41st",
+    "id:220": "sheridan-41st",
+    "id:222": "meridian-41st",
+    "id:228": "meridian-41st",
+    "id:225": "mount-sinai",
+    "id:226": "mount-sinai",
+    "id:238": "collins-29th",
+    "id:209": "collins-29th",
+    "id:243": "collins-21st",
+    "id:204": "collins-21st",
+    "id:242": "collins-21st",
+    "id:205": "collins-21st",
+    "id:194": "collins-21st",
+    "id:201-3": "dade-convention",
+    "id:101": "lincoln-washington",
+    "id:190": "lincoln-washington",
+    "id:249": "lincoln-washington",
+    "id:196": "lincoln-washington",
+    "id:102": "lincoln-washington",
+    "id:248": "lincoln-washington",
+    "id:288": "lincoln-washington",
+    "id:247": "lincoln-washington",
+    "id:131": "meridian-17th",
+    "id:133": "meridian-17th",
+    "id:132": "meridian-17th",
+    "id:2001": "meridian-17th",
+    "id:182": "alton-19th",
+    "id:188": "alton-19th",
+    "id:181": "alton-19th",
+    "id:1881": "alton-19th",
+    "id:126": "alton-14th",
+    "id:137": "alton-14th",
+    "id:155": "alton-8th",
+    "id:112": "alton-8th",
+    "id:152": "alton-2nd",
+    "id:115": "alton-2nd",
+    "id:151": "south-pointe",
+    "id:116": "south-pointe",
+    "id:147": "washington-5th",
+    "id:120": "washington-5th",
+    "id:144": "washington-9th",
+    "id:123": "washington-9th",
+    "id:105": "washington-13th",
+    "id:158": "washington-13th",
+    "id:28": "maurice-gibb",
+    "id:29": "venetian-marina"
+  },
+  "badges": [
+    {
+      "line": "33419",
+      "num": "Collins",
+      "x": 867,
+      "y": 790,
+      "color": "#F58220",
+      "textColor": "#000000"
+    },
+    {
+      "line": "33417",
+      "num": "North",
+      "x": 500,
+      "y": 457,
+      "color": "#00ADEE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "33418",
+      "num": "Middle",
+      "x": 730,
+      "y": 1010,
+      "color": "#C1D72D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "33422",
+      "num": "A",
+      "x": 483,
+      "y": 1550,
+      "color": "#7F3F97",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "67978",
+      "num": "B",
+      "x": 767,
+      "y": 1900,
+      "color": "#7F3F97",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77666",
+      "num": "Taxi",
+      "x": 230,
+      "y": 1333,
+      "color": "#00BEFD",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 9,
+      "maxX": 1212,
+      "minY": 10,
+      "maxY": 2300
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.185,
+    "refLonEast": -80.1213,
+    "refXWest": 130,
+    "refXEast": 900,
+    "refLatNorth": 25.8703,
+    "refLatSouth": 25.7684,
+    "refYNorth": 250,
+    "refYSouth": 2050
+  },
+  "stationIndex": [
+    {
+      "id": "meridian-17th",
+      "schematicId": "meridian-17th",
+      "name": "17th St & Meridian Ave",
+      "lat": 25.790411029458753,
+      "lon": -80.13647641656893,
+      "lines": ["33418", "33422", "67978"],
+      "platformIds": ["131", "132", "133", "2001"],
+      "departureRouteIds": ["33418", "33422", "67978"]
+    },
+    {
+      "id": "meridian-41st",
+      "schematicId": "meridian-41st",
+      "name": "41st St & Meridian Ave",
+      "lat": 25.813972373620757,
+      "lon": -80.13331077812813,
+      "lines": ["33418"],
+      "platformIds": ["222", "228"],
+      "departureRouteIds": ["33418"]
+    },
+    {
+      "id": "sheridan-41st",
+      "schematicId": "sheridan-41st",
+      "name": "41st St & Sheridan Ave",
+      "lat": 25.813915,
+      "lon": -80.128181,
+      "lines": ["33418"],
+      "platformIds": ["220", "231"],
+      "departureRouteIds": ["33418"]
+    },
+    {
+      "id": "bay-drive",
+      "schematicId": "bay-drive",
+      "name": "71st St & Bay Dr",
+      "lat": 25.85593673089859,
+      "lon": -80.12839572855403,
+      "lines": ["33417"],
+      "platformIds": ["328-1", "342"],
+      "departureRouteIds": ["33417"]
+    },
+    {
+      "id": "336",
+      "schematicId": "normandy-isle",
+      "name": "71st St & Biarritz Dr",
+      "lat": 25.851320585462712,
+      "lon": -80.14157684492223,
+      "lines": ["33417"],
+      "platformIds": ["336"],
+      "departureRouteIds": ["33417"]
+    },
+    {
+      "id": "alton-14th",
+      "schematicId": "alton-14th",
+      "name": "Alton Rd & 14th St",
+      "lat": 25.785348218226332,
+      "lon": -80.14094499606304,
+      "lines": ["33422", "67978"],
+      "platformIds": ["126", "137"],
+      "departureRouteIds": ["33422", "67978"]
+    },
+    {
+      "id": "alton-19th",
+      "schematicId": "alton-19th",
+      "name": "Alton Rd & 19th St",
+      "lat": 25.792225055717708,
+      "lon": -80.14114846686844,
+      "lines": ["33418", "33422", "67978"],
+      "platformIds": ["181", "182", "188", "1881"],
+      "departureRouteIds": ["33418", "33422", "67978"]
+    },
+    {
+      "id": "alton-2nd",
+      "schematicId": "alton-2nd",
+      "name": "Alton Rd & 2nd St",
+      "lat": 25.7706182488038,
+      "lon": -80.1384055117977,
+      "lines": ["33422", "67978"],
+      "platformIds": ["115", "152"],
+      "departureRouteIds": ["33422", "67978"]
+    },
+    {
+      "id": "alton-8th",
+      "schematicId": "alton-8th",
+      "name": "Alton Rd & 8th St",
+      "lat": 25.77833423528051,
+      "lon": -80.14096106967114,
+      "lines": ["33422", "67978"],
+      "platformIds": ["112", "155"],
+      "departureRouteIds": ["33422", "67978"]
+    },
+    {
+      "id": "collins-21st",
+      "schematicId": "collins-21st",
+      "name": "Collins Ave & 21st St",
+      "lat": 25.798541376354535,
+      "lon": -80.12888999023892,
+      "lines": ["33418", "33419", "33422", "67978"],
+      "platformIds": ["194", "204", "205", "242", "243"],
+      "departureRouteIds": ["33418", "33419", "33422", "67978"]
+    },
+    {
+      "id": "collins-29th",
+      "schematicId": "collins-29th",
+      "name": "Collins Ave & 29th St",
+      "lat": 25.805342596018548,
+      "lon": -80.1247188786084,
+      "lines": ["33418", "33419"],
+      "platformIds": ["209", "238"],
+      "departureRouteIds": ["33418", "33419"]
+    },
+    {
+      "id": "collins-43rd",
+      "schematicId": "collins-43rd",
+      "name": "Collins Ave & 43rd St",
+      "lat": 25.8142578623133,
+      "lon": -80.1227005088753,
+      "lines": ["33418", "33419"],
+      "platformIds": ["215", "216", "217", "287"],
+      "departureRouteIds": ["33418", "33419"]
+    },
+    {
+      "id": "collins-53rd",
+      "schematicId": "collins-53rd",
+      "name": "Collins Ave & 53rd St",
+      "lat": 25.83161886696,
+      "lon": -80.121674947889,
+      "lines": ["33419"],
+      "platformIds": ["258", "279"],
+      "departureRouteIds": ["33419"]
+    },
+    {
+      "id": "collins-63rd",
+      "schematicId": "collins-63rd",
+      "name": "Collins Ave & 63rd St",
+      "lat": 25.8441800662967,
+      "lon": -80.1206300175878,
+      "lines": ["33419"],
+      "platformIds": ["265", "273"],
+      "departureRouteIds": ["33419"]
+    },
+    {
+      "id": "collins-67th",
+      "schematicId": "collins-67th",
+      "name": "Collins Ave & 67th St",
+      "lat": 25.85043951,
+      "lon": -80.120239,
+      "lines": ["33417", "33419"],
+      "platformIds": ["301", "302", "345", "346"],
+      "departureRouteIds": ["33417", "33419"]
+    },
+    {
+      "id": "collins-76th",
+      "schematicId": "collins-76th",
+      "name": "Collins Ave & 76th St",
+      "lat": 25.862031,
+      "lon": -80.12218,
+      "lines": ["33417", "33419"],
+      "platformIds": ["268", "269", "304", "305"],
+      "departureRouteIds": ["33417", "33419"]
+    },
+    {
+      "id": "collins-85th",
+      "schematicId": "collins-85th",
+      "name": "Collins Ave & 85th St",
+      "lat": 25.87028732,
+      "lon": -80.12130475,
+      "lines": ["33417", "33419"],
+      "platformIds": ["309", "310", "312", "313"],
+      "departureRouteIds": ["33417", "33419"]
+    },
+    {
+      "id": "201-3",
+      "schematicId": "dade-convention",
+      "name": "Dade Blvd & Convention Center Dr",
+      "lat": 25.7964488981391,
+      "lon": -80.1354911388607,
+      "lines": ["33418"],
+      "platformIds": ["201-3"],
+      "departureRouteIds": ["33418"]
+    },
+    {
+      "id": "harding-72nd",
+      "schematicId": "harding-72nd",
+      "name": "Harding Ave & 72nd St",
+      "lat": 25.85788493,
+      "lon": -80.12063791,
+      "lines": ["33417", "33419"],
+      "platformIds": ["303", "326"],
+      "departureRouteIds": ["33417", "33419"]
+    },
+    {
+      "id": "319",
+      "schematicId": "hawthorne-81st",
+      "name": "Hawthorne Ave & 81st St",
+      "lat": 25.86674228,
+      "lon": -80.12863305,
+      "lines": ["33417"],
+      "platformIds": ["319"],
+      "departureRouteIds": ["33417"]
+    },
+    {
+      "id": "indian-creek-41st",
+      "schematicId": "indian-creek-41st",
+      "name": "Indian Creek Dr & 41st St",
+      "lat": 25.812762571180443,
+      "lon": -80.122966280746,
+      "lines": ["33418", "33419"],
+      "platformIds": ["214", "233"],
+      "departureRouteIds": ["33418", "33419"]
+    },
+    {
+      "id": "lincoln-washington",
+      "schematicId": "lincoln-washington",
+      "name": "Lincoln Rd & Washington Ave",
+      "lat": 25.7919713585444,
+      "lon": -80.1320581895519,
+      "lines": ["33418", "33419", "33422", "67978"],
+      "platformIds": ["101", "102", "190", "196", "247", "248", "249", "288"],
+      "departureRouteIds": ["33418", "33419", "33422", "67978"]
+    },
+    {
+      "id": "28",
+      "schematicId": "maurice-gibb",
+      "name": "Maurice Gibb Memorial Park",
+      "lat": 25.793225,
+      "lon": -80.144985,
+      "lines": ["77666"],
+      "platformIds": ["28"],
+      "departureRouteIds": ["77666"]
+    },
+    {
+      "id": "mount-sinai",
+      "schematicId": "mount-sinai",
+      "name": "Mt. Sinai Hospital",
+      "lat": 25.81212444,
+      "lon": -80.14051529,
+      "lines": ["33418"],
+      "platformIds": ["225", "226"],
+      "departureRouteIds": ["33418"]
+    },
+    {
+      "id": "south-pointe",
+      "schematicId": "south-pointe",
+      "name": "South Pointe Dr & Washington Ave",
+      "lat": 25.768169,
+      "lon": -80.135921,
+      "lines": ["33422", "67978"],
+      "platformIds": ["116", "151"],
+      "departureRouteIds": ["33422", "67978"]
+    },
+    {
+      "id": "29",
+      "schematicId": "venetian-marina",
+      "name": "Venetian Marina",
+      "lat": 25.791894,
+      "lon": -80.184968,
+      "lines": ["77666"],
+      "platformIds": ["29"],
+      "departureRouteIds": ["77666"]
+    },
+    {
+      "id": "washington-13th",
+      "schematicId": "washington-13th",
+      "name": "Washington Ave & 13th St",
+      "lat": 25.784473543162477,
+      "lon": -80.1322377963227,
+      "lines": ["33422", "67978"],
+      "platformIds": ["105", "158"],
+      "departureRouteIds": ["33422", "67978"]
+    },
+    {
+      "id": "washington-5th",
+      "schematicId": "washington-5th",
+      "name": "Washington Ave & 5th St",
+      "lat": 25.774948048234762,
+      "lon": -80.13395912214442,
+      "lines": ["33422", "67978"],
+      "platformIds": ["120", "147"],
+      "departureRouteIds": ["33422", "67978"]
+    },
+    {
+      "id": "washington-9th",
+      "schematicId": "washington-9th",
+      "name": "Washington Ave & 9th St",
+      "lat": 25.779949024271048,
+      "lon": -80.13284609825295,
+      "lines": ["33422", "67978"],
+      "platformIds": ["123", "144"],
+      "departureRouteIds": ["33422", "67978"]
+    }
+  ]
+}
