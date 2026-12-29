@@ -2498,6 +2498,11 @@ export const StaticGtfsFeedSchema = Schema.Struct({
   cacheFileName: Schema.optional(NonBlankStringSchema),
   /** Download as a browser page load, for an official archive behind bot detection. */
   requestProfile: Schema.optional(Schema.Literal("browser-navigation")),
+  /**
+   * How the archive's address ends, for an operator that moves it with each upload. `url` is then
+   * the page that links it.
+   */
+  archiveLink: Schema.optional(NonBlankStringSchema),
   /** Builds the archive from station boards instead of downloading a published GTFS. */
   zenbus: Schema.optional(Schema.Struct({ timeZone: TimeZoneSchema })),
   samsaraStations: Schema.optional(
@@ -2552,7 +2557,16 @@ export const StaticGtfsFeedSchema = Schema.Struct({
           issue:
             "requires stationTimetables, or a header or query_param secret on a plain archive download",
         }
-      : undefined,
+      : feed.archiveLink &&
+          (feed.auth ||
+            feed.requestProfile ||
+            feed.stationTimetables ||
+            feed.zenbus ||
+            feed.passio ||
+            feed.tripspark ||
+            feed.samsaraStations)
+        ? { path: ["archiveLink"], issue: "requires a plain archive download" }
+        : undefined,
   ),
 );
 export type StaticGtfsFeed = Schema.Schema.Type<typeof StaticGtfsFeedSchema>;

@@ -1146,8 +1146,10 @@ Only vehicle-derived predictions are live. `scheduleBased: true` rows and
 `_schedBasedVehicle` identifiers are excluded; live rows can omit
 `scheduleBased`. Arrival-only calls with `atEndOfTrip: true` are excluded.
 An explicit `departure: true` preserves boarding at a loop's origin even when
-that platform also ends the trip. Estimated times stay as published. Vehicle
-fixes older than five minutes are omitted.
+that platform also ends the trip. Estimated times stay as published, except that a
+tracked vehicle still listed up to a minute past its time is due now: the vendor
+keeps a late one listed that way until it leaves. Vehicle fixes older than five
+minutes are omitted.
 
 Where the vendor can lose a whole line's tracking while it runs, set `untrackedTrips: "timetable"`.
 The excluded schedule-based calls are then kept and dashed as scheduled, so the line's stations are

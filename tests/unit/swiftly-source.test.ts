@@ -214,6 +214,16 @@ describe("Swiftly JSON through Core ports", () => {
     ]);
     expect((await Effect.runPromise(source.fetchRealtime(topology))).arrivals).toEqual([]);
   });
+  it("keeps a tracked vehicle listed just past its time as due now", async () => {
+    const { source } = setup([
+      { ...prediction, tripId: "held", time: now / 1000 - 30.5 },
+      { ...prediction, tripId: "gone", time: now / 1000 - 90 },
+    ]);
+    const { arrivals } = await Effect.runPromise(source.fetchRealtime(topology));
+    expect(arrivals.map(({ tripId, predictedTime }) => [tripId, predictedTime])).toEqual([
+      ["held", now + 10_000],
+    ]);
+  });
   it("keeps a trip nobody tracks as a timetable time when the feed asks for it", async () => {
     const { source } = setup(
       [
