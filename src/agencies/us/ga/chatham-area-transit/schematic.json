@@ -1,0 +1,857 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "14",
+      "name": "ABERCORN LOCAL",
+      "color": "#6A2C91",
+      "points": [
+        {
+          "x": 560,
+          "y": 200
+        },
+        {
+          "x": 720,
+          "y": 200
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 680,
+          "y": 480
+        },
+        {
+          "x": 680,
+          "y": 640
+        },
+        {
+          "x": 720,
+          "y": 680
+        },
+        {
+          "x": 720,
+          "y": 820
+        },
+        {
+          "x": 600,
+          "y": 940
+        },
+        {
+          "x": 500,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "name": "WATERS",
+      "color": "#9B5BA4",
+      "points": [
+        {
+          "x": 560,
+          "y": 210
+        },
+        {
+          "x": 720,
+          "y": 210
+        },
+        {
+          "x": 800,
+          "y": 210
+        },
+        {
+          "x": 880,
+          "y": 290
+        },
+        {
+          "x": 880,
+          "y": 450
+        },
+        {
+          "x": 880,
+          "y": 650
+        },
+        {
+          "x": 880,
+          "y": 670
+        },
+        {
+          "x": 720,
+          "y": 830
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "SKIDAWAY/SANDFLY",
+      "color": "#E71939",
+      "points": [
+        {
+          "x": 560,
+          "y": 190
+        },
+        {
+          "x": 720,
+          "y": 190
+        },
+        {
+          "x": 720,
+          "y": 270
+        },
+        {
+          "x": 880,
+          "y": 430
+        },
+        {
+          "x": 1100,
+          "y": 650
+        },
+        {
+          "x": 1100,
+          "y": 630
+        },
+        {
+          "x": 1100,
+          "y": 710
+        },
+        {
+          "x": 1000,
+          "y": 810
+        },
+        {
+          "x": 820,
+          "y": 810
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "EAST SAVANNAH",
+      "color": "#7299C6",
+      "points": [
+        {
+          "x": 570,
+          "y": 180
+        },
+        {
+          "x": 730,
+          "y": 180
+        },
+        {
+          "x": 810,
+          "y": 180
+        },
+        {
+          "x": 890,
+          "y": 260
+        },
+        {
+          "x": 1090,
+          "y": 260
+        },
+        {
+          "x": 1190,
+          "y": 360
+        },
+        {
+          "x": 1330,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "MLK",
+      "color": "#B42E34",
+      "points": [
+        {
+          "x": 560,
+          "y": 200
+        },
+        {
+          "x": 560,
+          "y": 330
+        },
+        {
+          "x": 560,
+          "y": 520
+        },
+        {
+          "x": 430,
+          "y": 650
+        },
+        {
+          "x": 360,
+          "y": 650
+        },
+        {
+          "x": 360,
+          "y": 600
+        },
+        {
+          "x": 300,
+          "y": 540
+        },
+        {
+          "x": 240,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "SILK HOPE",
+      "color": "#00B1B0",
+      "points": [
+        {
+          "x": 548,
+          "y": 200
+        },
+        {
+          "x": 548,
+          "y": 330
+        },
+        {
+          "x": 388,
+          "y": 490
+        },
+        {
+          "x": 388,
+          "y": 650
+        },
+        {
+          "x": 228,
+          "y": 650
+        },
+        {
+          "x": 88,
+          "y": 790
+        }
+      ]
+    },
+    {
+      "id": "3B",
+      "name": "AUGUSTA AVE/GARDEN CITY/HUDSON HILL",
+      "color": "#F58025",
+      "points": [
+        {
+          "x": 560,
+          "y": 200
+        },
+        {
+          "x": 360,
+          "y": 200
+        },
+        {
+          "x": 260,
+          "y": 200
+        },
+        {
+          "x": 160,
+          "y": 100
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "jmr-transit-center",
+      "name": "JMR Transit Center",
+      "x": 560,
+      "y": 197,
+      "lines": ["14", "27", "31", "10", "25", "17", "3B"],
+      "label": {
+        "x": 542,
+        "y": 227,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oglethorpe-bull",
+      "name": "Oglethorpe & Bull",
+      "x": 722,
+      "y": 195,
+      "lines": ["14", "27", "31", "10"],
+      "label": {
+        "x": 740,
+        "y": 225,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broughton-augusta",
+      "name": "W Bay & Augusta Ave",
+      "x": 360,
+      "y": 200,
+      "lines": ["3B"],
+      "label": {
+        "x": 360,
+        "y": 172,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "groves-high",
+      "name": "Groves High School",
+      "x": 160,
+      "y": 100,
+      "lines": ["3B"],
+      "label": {
+        "x": 160,
+        "y": 72,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wheaton-harmon",
+      "name": "Wheaton & Harmon",
+      "x": 885,
+      "y": 275,
+      "lines": ["27", "10"],
+      "label": {
+        "x": 909,
+        "y": 280,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "islands-expressway",
+      "name": "Islands Expy",
+      "x": 1190,
+      "y": 360,
+      "lines": ["10"],
+      "label": {
+        "x": 1190,
+        "y": 332,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "johnny-mercer",
+      "name": "Johnny Mercer Blvd",
+      "x": 1330,
+      "y": 500,
+      "lines": ["10"],
+      "label": {
+        "x": 1330,
+        "y": 540,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mlk-park",
+      "name": "MLK & Park",
+      "x": 554,
+      "y": 330,
+      "lines": ["25", "17"],
+      "label": {
+        "x": 530,
+        "y": 335,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "westlake",
+      "name": "Westlake Apartments",
+      "x": 360,
+      "y": 650,
+      "lines": ["25"],
+      "label": {
+        "x": 360,
+        "y": 690,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "corrections",
+      "name": "Southeast Corrections",
+      "x": 240,
+      "y": 480,
+      "lines": ["25"],
+      "label": {
+        "x": 240,
+        "y": 452,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ogeechee-chatham",
+      "name": "Ogeechee & Chatham Pkwy",
+      "x": 228,
+      "y": 650,
+      "lines": ["17"],
+      "label": {
+        "x": 204,
+        "y": 655,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ogeechee-walmart",
+      "name": "Walmart Ogeechee",
+      "x": 88,
+      "y": 790,
+      "lines": ["17"],
+      "label": {
+        "x": 88,
+        "y": 830,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "abercorn-victory",
+      "name": "Abercorn & Victory",
+      "x": 720,
+      "y": 440,
+      "lines": ["14"],
+      "label": {
+        "x": 696,
+        "y": 445,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "waters-anderson",
+      "name": "Waters & Anderson",
+      "x": 880,
+      "y": 440,
+      "lines": ["27", "31"],
+      "label": {
+        "x": 904,
+        "y": 445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "skidaway-derenne",
+      "name": "Skidaway & DeRenne",
+      "x": 1100,
+      "y": 630,
+      "lines": ["31"],
+      "label": {
+        "x": 1124,
+        "y": 635,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "waters-derenne",
+      "name": "Waters & DeRenne",
+      "x": 880,
+      "y": 650,
+      "lines": ["27"],
+      "label": {
+        "x": 904,
+        "y": 655,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "abercorn-derenne",
+      "name": "Abercorn & DeRenne",
+      "x": 680,
+      "y": 640,
+      "lines": ["14"],
+      "label": {
+        "x": 656,
+        "y": 645,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oglethorpe-mall",
+      "name": "Oglethorpe Mall",
+      "x": 720,
+      "y": 825,
+      "lines": ["14", "27"],
+      "label": {
+        "x": 696,
+        "y": 830,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hodgson",
+      "name": "Hodgson Memorial",
+      "x": 820,
+      "y": 810,
+      "lines": ["31"],
+      "label": {
+        "x": 820,
+        "y": 850,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-fulton",
+      "name": "Walmart Fulton Rd",
+      "x": 500,
+      "y": 940,
+      "lines": ["14"],
+      "label": {
+        "x": 500,
+        "y": 980,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "14": [
+      "jmr-transit-center",
+      "oglethorpe-bull",
+      "abercorn-victory",
+      "abercorn-derenne",
+      "oglethorpe-mall",
+      "walmart-fulton"
+    ],
+    "27": [
+      "jmr-transit-center",
+      "oglethorpe-bull",
+      "wheaton-harmon",
+      "waters-anderson",
+      "waters-derenne",
+      "oglethorpe-mall"
+    ],
+    "31": [
+      "jmr-transit-center",
+      "oglethorpe-bull",
+      "waters-anderson",
+      "skidaway-derenne",
+      "hodgson"
+    ],
+    "10": [
+      "jmr-transit-center",
+      "oglethorpe-bull",
+      "wheaton-harmon",
+      "islands-expressway",
+      "johnny-mercer"
+    ],
+    "25": ["jmr-transit-center", "mlk-park", "westlake", "corrections"],
+    "17": ["jmr-transit-center", "mlk-park", "ogeechee-chatham", "ogeechee-walmart"],
+    "3B": ["jmr-transit-center", "broughton-augusta", "groves-high"]
+  },
+  "stationAliases": {
+    "id:601": "jmr-transit-center",
+    "id:217": "oglethorpe-bull",
+    "id:477": "broughton-augusta",
+    "id:1399": "groves-high",
+    "id:1000": "wheaton-harmon",
+    "id:1065": "wheaton-harmon",
+    "id:1039": "islands-expressway",
+    "id:130": "johnny-mercer",
+    "id:1196": "mlk-park",
+    "id:220": "westlake",
+    "id:566": "corrections",
+    "id:1206": "ogeechee-chatham",
+    "id:1350": "ogeechee-walmart",
+    "id:573": "abercorn-victory",
+    "id:504": "waters-anderson",
+    "id:129": "waters-anderson",
+    "id:1078": "skidaway-derenne",
+    "id:1137": "waters-derenne",
+    "id:910": "abercorn-derenne",
+    "id:762": "oglethorpe-mall",
+    "id:740": "oglethorpe-mall",
+    "id:878": "hodgson",
+    "id:569": "walmart-fulton"
+  },
+  "badges": [
+    {
+      "line": "14",
+      "num": "14",
+      "x": 600,
+      "y": 900,
+      "color": "#6A2C91",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "27",
+      "num": "27",
+      "x": 880,
+      "y": 530,
+      "color": "#9B5BA4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31",
+      "num": "31",
+      "x": 990,
+      "y": 550,
+      "color": "#E71939",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 1060,
+      "y": 260,
+      "color": "#7299C6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "25",
+      "num": "25",
+      "x": 500,
+      "y": 580,
+      "color": "#B42E34",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 160,
+      "y": 730,
+      "color": "#00B1B0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3B",
+      "num": "3B",
+      "x": 260,
+      "y": 190,
+      "color": "#F58025",
+      "textColor": "#000000"
+    }
+  ],
+  "cornerInsertions": [],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1390,
+      "minY": 12,
+      "maxY": 1040
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -81.2575,
+    "refLonEast": -80.9765,
+    "refXWest": -129,
+    "refXEast": 1369,
+    "refLatNorth": 32.1073,
+    "refLatSouth": 31.9802,
+    "refYNorth": 76,
+    "refYSouth": 933
+  },
+  "stationIndex": [
+    {
+      "id": "910",
+      "schematicId": "abercorn-derenne",
+      "name": "Abercorn & DeRenne",
+      "lat": 32.02832,
+      "lon": -81.108253,
+      "lines": ["14"],
+      "platformIds": ["910"],
+      "departureRouteIds": ["14", "DTR"]
+    },
+    {
+      "id": "573",
+      "schematicId": "abercorn-victory",
+      "name": "Abercorn & Victory",
+      "lat": 32.052161,
+      "lon": -81.099697,
+      "lines": ["14"],
+      "platformIds": ["573"],
+      "departureRouteIds": ["14", "DTR"]
+    },
+    {
+      "id": "1399",
+      "schematicId": "groves-high",
+      "name": "Groves High School",
+      "lat": 32.107276,
+      "lon": -81.158455,
+      "lines": ["3B"],
+      "platformIds": ["1399"],
+      "departureRouteIds": ["3", "3B", "DTR"]
+    },
+    {
+      "id": "878",
+      "schematicId": "hodgson",
+      "name": "Hodgson Memorial",
+      "lat": 32.001501,
+      "lon": -81.113206,
+      "lines": ["31"],
+      "platformIds": ["878"],
+      "departureRouteIds": ["28", "31", "DTR"]
+    },
+    {
+      "id": "1039",
+      "schematicId": "islands-expressway",
+      "name": "Islands Expy",
+      "lat": 32.052607,
+      "lon": -81.014396,
+      "lines": ["10"],
+      "platformIds": ["1039"],
+      "departureRouteIds": ["10", "DTR"]
+    },
+    {
+      "id": "601",
+      "schematicId": "jmr-transit-center",
+      "name": "JMR Transit Center",
+      "lat": 32.079344,
+      "lon": -81.100229,
+      "lines": ["10", "14", "17", "25", "27", "31", "3B"],
+      "platformIds": ["601"],
+      "departureRouteIds": [
+        "10",
+        "11",
+        "14",
+        "17",
+        "25",
+        "27",
+        "28",
+        "3",
+        "31",
+        "3B",
+        "4",
+        "5",
+        "7D",
+        "DTR"
+      ]
+    },
+    {
+      "id": "130",
+      "schematicId": "johnny-mercer",
+      "name": "Johnny Mercer Blvd",
+      "lat": 32.017336,
+      "lon": -80.976494,
+      "lines": ["10"],
+      "platformIds": ["130"],
+      "departureRouteIds": ["10", "DTR"]
+    },
+    {
+      "id": "1196",
+      "schematicId": "mlk-park",
+      "name": "MLK & Park",
+      "lat": 32.066303,
+      "lon": -81.102608,
+      "lines": ["17", "25"],
+      "platformIds": ["1196"],
+      "departureRouteIds": ["17", "25"]
+    },
+    {
+      "id": "1206",
+      "schematicId": "ogeechee-chatham",
+      "name": "Ogeechee & Chatham Pkwy",
+      "lat": 32.048535,
+      "lon": -81.164844,
+      "lines": ["17"],
+      "platformIds": ["1206"],
+      "departureRouteIds": ["17", "25", "DTR"]
+    },
+    {
+      "id": "217",
+      "schematicId": "oglethorpe-bull",
+      "name": "Oglethorpe & Bull",
+      "lat": 32.077003,
+      "lon": -81.092714,
+      "lines": ["10", "14", "27", "31"],
+      "platformIds": ["217"],
+      "departureRouteIds": ["10", "14", "27", "28", "31", "DTR"]
+    },
+    {
+      "id": "oglethorpe-mall",
+      "schematicId": "oglethorpe-mall",
+      "name": "Oglethorpe Mall",
+      "lat": 32.00472,
+      "lon": -81.114386,
+      "lines": ["14", "27"],
+      "platformIds": ["740", "762"],
+      "departureRouteIds": ["14", "27", "4", "DTR"]
+    },
+    {
+      "id": "1078",
+      "schematicId": "skidaway-derenne",
+      "name": "Skidaway & DeRenne",
+      "lat": 32.01717,
+      "lon": -81.066929,
+      "lines": ["31"],
+      "platformIds": ["1078"],
+      "departureRouteIds": ["11", "31", "DTR"]
+    },
+    {
+      "id": "566",
+      "schematicId": "corrections",
+      "name": "Southeast Corrections",
+      "lat": 32.063819,
+      "lon": -81.153028,
+      "lines": ["25"],
+      "platformIds": ["566"],
+      "departureRouteIds": ["25"]
+    },
+    {
+      "id": "477",
+      "schematicId": "broughton-augusta",
+      "name": "W Bay & Augusta Ave",
+      "lat": 32.092182,
+      "lon": -81.132223,
+      "lines": ["3B"],
+      "platformIds": ["477"],
+      "departureRouteIds": ["3", "3B", "5", "DTR"]
+    },
+    {
+      "id": "569",
+      "schematicId": "walmart-fulton",
+      "name": "Walmart Fulton Rd",
+      "lat": 31.980204,
+      "lon": -81.173983,
+      "lines": ["14"],
+      "platformIds": ["569"],
+      "departureRouteIds": ["14", "6", "DTR"]
+    },
+    {
+      "id": "1350",
+      "schematicId": "ogeechee-walmart",
+      "name": "Walmart Ogeechee",
+      "lat": 31.998761,
+      "lon": -81.257492,
+      "lines": ["17"],
+      "platformIds": ["1350"],
+      "departureRouteIds": ["17", "DTR"]
+    },
+    {
+      "id": "waters-anderson",
+      "schematicId": "waters-anderson",
+      "name": "Waters & Anderson",
+      "lat": 32.058077,
+      "lon": -81.081962,
+      "lines": ["27", "31"],
+      "platformIds": ["129", "504"],
+      "departureRouteIds": ["27", "28", "31", "DTR"]
+    },
+    {
+      "id": "1137",
+      "schematicId": "waters-derenne",
+      "name": "Waters & DeRenne",
+      "lat": 32.025084,
+      "lon": -81.096562,
+      "lines": ["27"],
+      "platformIds": ["1137"],
+      "departureRouteIds": ["11", "27", "DTR"]
+    },
+    {
+      "id": "220",
+      "schematicId": "westlake",
+      "name": "Westlake Apartments",
+      "lat": 32.036301,
+      "lon": -81.142734,
+      "lines": ["25"],
+      "platformIds": ["220"],
+      "departureRouteIds": ["25", "DTR"]
+    },
+    {
+      "id": "wheaton-harmon",
+      "schematicId": "wheaton-harmon",
+      "name": "Wheaton & Harmon",
+      "lat": 32.067079,
+      "lon": -81.080615,
+      "lines": ["10", "27"],
+      "platformIds": ["1000", "1065"],
+      "departureRouteIds": ["10", "27"]
+    }
+  ]
+}
