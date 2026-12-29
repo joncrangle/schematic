@@ -1570,16 +1570,16 @@
       }
     },
     "gold-coast-transit": {
-      "sourceHash": "87df65acdd79b222100bd34e57ca329c452ea87d253332b4b7bb0b1c192e0492",
-      "generation": "ad24f51b70b634d09094ca89441f8637015bfa121c88dd44d155593858fce2cb",
+      "sourceHash": "8fa04eef907dae91812d28a235e5ca554b2e878c47accc44b908806436b77891",
+      "generation": "77dfe6ac7f993609dacd76e577f46db80ec02279bebc86a9d1e5e8742852dadf",
       "scope": {
         "hash": "a42780e0145f10ad01e9fa97e7ecbb85105d58750973d753beefdedef50cbb18",
         "bytes": 13236
       },
       "trips": {
         "0": {
-          "hash": "97af06ae15fc228049252103a4b751bd5ccf3fe653794e7b7bdf8ee0cb929661",
-          "bytes": 12929
+          "hash": "21489d2223ab20977c34fa6cf7f1840bb8c68bda65d76c9addf35a3b5f089451",
+          "bytes": 24749
         }
       },
       "tripBuckets": 1
@@ -3174,16 +3174,16 @@
       }
     },
     "ny-waterway": {
-      "sourceHash": "18891f33591a13913fcf6c11d9c070942766595b6913dd0497ce622137ce2d4e",
-      "generation": "c9b1309a38fcb0f50f87c3a5503cfa63238647c324804cee10eb3a78eed9f61f",
+      "sourceHash": "9f64d0e4321ad60b905562592e8a860b9ec8f687584b64cab54e0b502ddd908e",
+      "generation": "c2879a890d1e2725bb5d8392a49205ca768ea8b16890654be3555888a721a1b2",
       "scope": {
         "hash": "db4f7f98ef93663e48a8368f82d3f07212e8c05edc7af36739162bd812b319b4",
         "bytes": 493
       },
       "trips": {
         "0": {
-          "hash": "75c9dc0fe00520fb4b1b065af353482e534f14d5a751e2350460d3e90dee8da5",
-          "bytes": 19161
+          "hash": "e197b8bf0d6a21a6ac57723c3d866ea7abd8ba1c1d42a62e0c03a947eb9eb206",
+          "bytes": 19140
         }
       },
       "tripBuckets": 1

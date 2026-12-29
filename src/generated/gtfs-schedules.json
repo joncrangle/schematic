@@ -3670,15 +3670,15 @@
       }
     },
     "ny-waterway": {
-      "sourceHash": "18891f33591a13913fcf6c11d9c070942766595b6913dd0497ce622137ce2d4e",
+      "sourceHash": "9f64d0e4321ad60b905562592e8a860b9ec8f687584b64cab54e0b502ddd908e",
       "serviceDates": {
         "from": "20261226",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "3347e52004fe5ebb895a56aabaaaae8ee12fc13068ceab8e7a41a08b131a7af7",
-          "bytes": 67854
+          "hash": "21cebe4a82308cd755a98b0bf95ff8c65be4ce06a9dd79de39ec24a01f1d5060",
+          "bytes": 67472
         }
       ],
       "routes": {
@@ -7586,15 +7586,15 @@
       }
     },
     "tracer": {
-      "sourceHash": "dc490ddcda5216b464827052c46308e89fe6ddd668f563b0b149cb04f8a02f1f",
+      "sourceHash": "3df32244d365736d064b2e3734d5cf87530863680d10b3676581d49d6b383e31",
       "serviceDates": {
         "from": "20250630",
-        "to": "20271215"
+        "to": "20271229"
       },
       "packs": [
         {
-          "hash": "f0888bc1c74b5e09999a72b4df1753eccd430107a771ef75ede89e4fbdb3440f",
-          "bytes": 19211
+          "hash": "bde3599286da1f1608aec96e7d863704da992343c194d7e31cda05d0c8b0c0bc",
+          "bytes": 19150
         }
       ],
       "routes": {
