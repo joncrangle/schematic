@@ -88,6 +88,7 @@ import { projectGtfsTopology, type GtfsTopology } from "~/infrastructure/gtfs/st
 import {
   MAX_REFRESH_ASSET_READS,
   readsStaticSchedules,
+  scheduleScope,
 } from "~/infrastructure/gtfs/schedules/artifacts";
 import {
   EmptyGtfsEntryError,
@@ -443,7 +444,7 @@ async function seedAgencyTargets(
         sourceHash,
         archives: zipBuffers,
         identities: config.feedIdentities,
-        scope: config,
+        scope: scheduleScope(config, provider.realtime.feeds),
         catalogFile: resolve("src/generated/gtfs-schedules.json"),
         publicDir: resolve("public"),
         eligible: eligibleForSchedules,

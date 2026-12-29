@@ -1,6 +1,7 @@
 import * as Schema from "effect/Schema";
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import type { RouteRunsOn } from "~/domain/surface/scheduledStopTimes";
+import type { GtfsRouteScope } from "../routeScope";
 import { VersionedAssetReferenceSchema } from "../../staticAssets/versionedAssetReference";
 export const MAX_SCHEDULE_ASSET_BYTES = 384 * 1024;
 /** Most packs one lookup reads cold; each read spends one of a Free invocation's 50 subrequests. */
@@ -82,9 +83,20 @@ export const ScheduleCatalogSchema = Schema.Struct({
     }),
   ),
 });
+/** The feeds whose station boards also list calls straight from the published static schedules. */
+export function listsTimetableCalls(feed: RealtimeFeedConfig): boolean {
+  return (
+    ("timetableDuringOutage" in feed && feed.timetableDuringOutage === true) ||
+    ("untrackedTrips" in feed &&
+      (feed.untrackedTrips === "timetable-unnamed" ||
+        // Swiftly's own setting keeps rows the vendor sends, so it reads no timetable.
+        (feed.untrackedTrips === "timetable" && feed.kind !== "swiftly")))
+  );
+}
 /** The feeds whose predictions are read against published static schedules. */
 export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
   return (
+    listsTimetableCalls(feed) ||
     feed.kind === "connexionz" ||
     feed.kind === "infoweb" ||
     feed.kind === "coachtracker_boards" ||
@@ -97,7 +109,6 @@ export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
     feed.kind === "connexionz_boards" ||
     ((feed.kind === "downtowner" || feed.kind === "transloc" || feed.kind === "swiftly") &&
       feed.liveWithinMinutes !== undefined) ||
-    (feed.kind === "swiftly" && feed.untrackedTrips === "timetable-unnamed") ||
     (feed.kind === "trip_updates" &&
       (feed.predictionTimeSource === "static-with-delay" ||
         feed.scheduleOnlyPredictions === "drop" ||
@@ -107,6 +118,28 @@ export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
         feed.tripJoin !== undefined ||
         feed.stopJoin !== undefined))
   );
+}
+/** What to publish schedules for: only the named routes, when the feeds never list another's calls. */
+export function scheduleScope<Scope extends Pick<GtfsRouteScope, "includedRouteIds">>(
+  scope: Scope,
+  feeds: readonly RealtimeFeedConfig[],
+): Scope {
+  const named = new Set<string>();
+  for (const feed of feeds.filter(readsStaticSchedules)) {
+    if (
+      feed.kind !== "trip_updates" ||
+      !feed.untrackedTripRouteIds ||
+      readsStaticSchedules({ ...feed, untrackedTrips: undefined })
+    )
+      return scope;
+    for (const id of feed.untrackedTripRouteIds) named.add(id);
+  }
+  if (named.size === 0) return scope;
+  const { includedRouteIds } = scope;
+  return {
+    ...scope,
+    includedRouteIds: [...named].filter((id) => includedRouteIds?.includes(id) ?? true),
+  };
 }
 export type SchedulePackData = Schema.Schema.Type<typeof SchedulePackSchema>;
 export type ScheduleCatalog = Schema.Schema.Type<typeof ScheduleCatalogSchema>;

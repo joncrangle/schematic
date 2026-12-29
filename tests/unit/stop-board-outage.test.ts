@@ -4,6 +4,13 @@ import type { ScheduledCall, ScheduledStopLookup } from "~/domain/surface/schedu
 import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
 import { unlistedCalls, timetabledCallRow } from "~/infrastructure/realtime/timetableStandIns";
 import { makeStationSchematic } from "../helpers/agency-fixtures";
+import {
+  concatBuffers,
+  encodeFeed,
+  encodeMessage,
+  encodeString,
+  encodeVarintField,
+} from "../helpers/gtfs-rt-binary";
 
 const START = Date.parse("2027-01-11T10:00:00-07:00");
 const MINUTE = 60_000;
@@ -14,9 +21,13 @@ let sites = 0;
 beforeEach(() => void vi.useFakeTimers({ now: START }));
 afterEach(() => void vi.useRealTimers());
 
-function hub(settings: object, answer: (signal?: AbortSignal | null) => Promise<Response>) {
-  const [station] = makeStationSchematic(["Hub"], "7").stationIndex!;
-  const stopId = station!.platformIds[0]!;
+function hub(
+  settings: object,
+  answer: (signal?: AbortSignal | null) => Promise<Response>,
+  names = ["Hub"],
+) {
+  const { stationIndex, sequences } = makeStationSchematic(names, "7");
+  const stopId = "platform-hub";
   const calls: ScheduledCall[] = Object.entries(TIMETABLE).map(([tripId, minutes]) => ({
     tripId,
     routeId: "7",
@@ -28,7 +39,8 @@ function hub(settings: object, answer: (signal?: AbortSignal | null) => Promise<
   }));
   const source = createGenericStationsSource({
     agencyId: "sample",
-    stations: [{ ...station!, departureRouteIds: ["7"] }],
+    stations: stationIndex!.map((station) => ({ ...station, departureRouteIds: ["7"] })),
+    ...(names.length > 1 ? { lineSequences: sequences } : {}),
     feeds: [
       {
         kind: "route_stop_etas",
@@ -42,9 +54,15 @@ function hub(settings: object, answer: (signal?: AbortSignal | null) => Promise<
     getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
       callsAt: () => Effect.succeed(calls),
     }) as unknown as ScheduledStopLookup,
+    getDirectionsForTrips: (_route, ids) =>
+      Effect.succeed(new Map(ids.filter((id) => id in TIMETABLE).map((id) => [id, 1]))),
     getTripTerminals: (_route, ids) =>
       Effect.succeed(
-        new Map(ids.map((id) => [id, { stopId: "Z", stopSequence: 9, headsign: "Mall" }])),
+        new Map(
+          ids
+            .filter((id) => id in TIMETABLE)
+            .map((id) => [id, { stopId: "Z", stopSequence: 9, headsign: "Mall" }]),
+        ),
       ),
     fetch: ((_input, init) => answer(init?.signal)) as typeof fetch,
   });
@@ -92,6 +110,59 @@ it("keeps live times for three minutes of an outage, then falls back to the time
   expect(await board()).toEqual({ times: ["16"], isStale: false });
 });
 
+it("lists the timetable while a trip feed can't be read, but no trip it had cancelled", async () => {
+  const entity = (tripId: string, ...rest: Uint8Array[]) =>
+    encodeMessage(
+      2,
+      concatBuffers(
+        encodeString(1, tripId),
+        encodeMessage(
+          3,
+          concatBuffers(
+            encodeMessage(
+              1,
+              concatBuffers(
+                encodeString(1, tripId),
+                encodeString(5, "7"),
+                ...(rest.length === 0 ? [encodeVarintField(4, 3)] : []),
+              ),
+            ),
+            ...rest,
+          ),
+        ),
+      ),
+    );
+  const leaves = encodeMessage(
+    2,
+    concatBuffers(
+      encodeMessage(3, encodeVarintField(2, (START + 11 * MINUTE) / 1000)),
+      encodeString(4, "platform-hub"),
+    ),
+  );
+  const feed = encodeFeed(START / 1000, [entity("7-late", leaves), entity("7-next")]);
+  // The read is retried after a short real wait.
+  vi.useFakeTimers({ now: START, toFake: ["Date"] });
+  let isDown = false;
+  const board = hub({ kind: "trip_updates", format: "protobuf", timetableDuringOutage: true }, () =>
+    isDown ? down() : Promise.resolve(new Response(Uint8Array.from(feed))),
+  );
+  expect(await board()).toEqual({ times: ["11"], isStale: false });
+  isDown = true;
+  vi.setSystemTime(START + 2.5 * MINUTE);
+  expect(await board()).toEqual({ times: ["~-5", "11", "~40"], isStale: true });
+  vi.setSystemTime(START + 4 * MINUTE);
+  expect(await board()).toEqual({ times: ["~-5", "~8", "~40"], isStale: true });
+});
+
+it("lists the timetable where a vendor's board answers but is empty", async () => {
+  const swiv = { kind: "cadavl_swiv", stopMap: { "platform-hub": "1" }, lineMap: { "70": "7" } };
+  const board = hub({ ...swiv, untrackedTrips: "timetable" }, () =>
+    Promise.resolve(Response.json({ listeHoraires: [] })),
+  );
+  // The board would still list a late bus, so a call whose time has passed is left out.
+  expect(await board()).toEqual({ times: ["~8", "~12", "~40"], isStale: false });
+});
+
 it("lets a late bus stand for its own trip, not the one behind it", () => {
   const call = (tripId: string, minutes: number): ScheduledCall => ({
     tripId,
@@ -122,4 +193,16 @@ it("stops waiting for a stalled board at the feed's own limit", async () => {
     new Promise((resolve) => setTimeout(resolve, 3_000, "still waiting")),
   ]);
   expect(settled).toBe(true);
+});
+
+it("keeps a vendor's live times at the end of a line beside timetable rows", async () => {
+  const swiv = { kind: "cadavl_swiv", stopMap: { "platform-hub": "1" }, lineMap: { "70": "7" } };
+  // Seconds after local midnight.
+  const call = { horaire: 36_660, horaireApplicable: 36_660, etatPassage: 0, etatHoraire: 1 };
+  const destination = [{ libelle: "MALL", horaires: [{ ...call, idHoraire: 1 }] }];
+  const answer = () =>
+    Promise.resolve(Response.json({ listeHoraires: [{ idLigne: 70, destination }] }));
+  const { times } = await hub({ ...swiv, untrackedTrips: "timetable" }, answer, ["Mall", "Hub"])();
+  expect(times).toContain("11");
+  expect(times).toContain("~40");
 });

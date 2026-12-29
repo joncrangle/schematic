@@ -100,6 +100,9 @@ export function fetchFeedStationDepartures(
     const { dropsScheduleOnlyPredictions } = yield* Effect.tryPromise(
       () => import("~/infrastructure/realtime/trackedTrips"),
     );
+    const { listsTimetableCalls } = yield* Effect.tryPromise(
+      () => import("~/infrastructure/gtfs/schedules/artifacts"),
+    );
     const routeTypes = [...new Set(routes.map((route) => route.routeType))];
     // Read before the stop's own routes decide anything: a sibling may not call here.
     const getRouteNames = () =>
@@ -184,7 +187,7 @@ export function fetchFeedStationDepartures(
                 feed.kind === "transloc" ||
                 feed.kind === "swiftly") &&
                 feed.liveWithinMinutes !== undefined) ||
-              (feed.kind === "swiftly" && feed.untrackedTrips === "timetable-unnamed") ||
+              listsTimetableCalls(feed) ||
               feed.kind === "coachtracker_boards" ||
               feed.kind === "arrival_pages" ||
               feed.kind === "route_stop_etas" ||
