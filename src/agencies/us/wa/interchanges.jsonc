@@ -4,6 +4,191 @@
 
 [
   {
+    "id": "apple-line-flixbus-us-brewster",
+    "endpoints": [
+      {
+        "agencyId": "apple-line",
+        "stationName": "Brewster",
+        "stationId": "brewster"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Brewster (Exxon)",
+        "feedStopIds": [
+          "187a07bd-8101-4e8f-a0b1-ec5940cc3945"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "apple-line-flixbus-us-chelan-falls",
+    "endpoints": [
+      {
+        "agencyId": "apple-line",
+        "stationName": "Chelan Falls",
+        "stationId": "chelan-falls"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Chelan Falls",
+        "feedStopIds": [
+          "ae585ee6-419a-4152-b364-06f0cccaeb75"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "apple-line-flixbus-us-ellensburg-cwu",
+    "endpoints": [
+      {
+        "agencyId": "apple-line",
+        "stationName": "Ellensburg (CWU)",
+        "stationId": "ellensburg-cwu"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ellensburg (Central Washington University)",
+        "feedStopIds": [
+          "391b1cec-9fd3-45f3-84bf-10dff9d8e408"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "apple-line-flixbus-us-george",
+    "endpoints": [
+      {
+        "agencyId": "apple-line",
+        "stationName": "George",
+        "stationId": "george"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Shree's Truck/Gas",
+        "feedStopIds": [
+          "e7c83c08-074e-4253-9441-023782a7b0e8"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "apple-line-flixbus-us-link-wenatchee-orondo",
+    "endpoints": [
+      {
+        "agencyId": "apple-line",
+        "stationName": "Orondo",
+        "stationId": "orondo"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Orondo (The Market Place)",
+        "feedStopIds": [
+          "b95c4e3c-58de-46c5-95f5-e220a4da3459"
+        ]
+      },
+      {
+        "agencyId": "link-transit-wenatchee",
+        "stationName": "Orondo Store",
+        "stationId": "orondo"
+      }
+    ],
+    "badgeOffsets": {
+      "link-transit-wenatchee": {
+        "dx": -78.6,
+        "dy": -28
+      },
+      "apple-line": {
+        "dx": -53.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "apple-line-flixbus-us-malott",
+    "endpoints": [
+      {
+        "agencyId": "apple-line",
+        "stationName": "Malott",
+        "stationId": "malott"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Malott",
+        "feedStopIds": [
+          "aeaee5dd-8da6-4a7e-b56c-dbb10e8f6e2c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "apple-line-flixbus-us-okanogan",
+    "endpoints": [
+      {
+        "agencyId": "apple-line",
+        "stationName": "Okanogan",
+        "stationId": "okanogan"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Okanogan (Travel Washington)",
+        "feedStopIds": [
+          "4453da57-d83b-44cd-9378-3150899ebcfc"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "apple-line-flixbus-us-omak",
+    "endpoints": [
+      {
+        "agencyId": "apple-line",
+        "stationName": "Omak",
+        "stationId": "omak"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Omak Travel Plaza",
+        "feedStopIds": [
+          "18387211-6945-4751-a9b3-e89185747d0c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "apple-line-flixbus-us-pateros",
+    "endpoints": [
+      {
+        "agencyId": "apple-line",
+        "stationName": "Pateros",
+        "stationId": "pateros"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Pateros",
+        "feedStopIds": [
+          "a70aaca1-e80b-49b6-b718-74ac220c8e4b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "apple-line-flixbus-us-quincy",
+    "endpoints": [
+      {
+        "agencyId": "apple-line",
+        "stationName": "Quincy",
+        "stationId": "quincy"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Quincy (Stop ID 1195)",
+        "feedStopIds": [
+          "aa3272fb-7766-49eb-908f-bdd5d52b7ee6"
+        ]
+      }
+    ]
+  },
+  {
     "id": "community-transit-everett-transit-4thavew128thst",
     "endpoints": [
       {

@@ -112,6 +112,24 @@
         ]
       }
     },
+    "apple-line": {
+      "sourceHash": "0bbdc1a5ddfe60e6bbed4fb82b7e7c9e25183001f5c58b2cbbe809bf667f83c4",
+      "serviceDates": {
+        "from": "20250101",
+        "to": "20261231"
+      },
+      "packs": [
+        {
+          "hash": "a2b7760bc6f6e174d59d1f7cbd8d29e8d2f80b80e0817f9b679abc228a25ec7b",
+          "bytes": 1123
+        }
+      ],
+      "routes": {
+        "APL": [
+          0
+        ]
+      }
+    },
     "arlington-transit": {
       "sourceHash": "c91bd7eb395b3ad527c02523dd56d599f09a64184591fb7f5450d3c12b77a9ba",
       "serviceDates": {
