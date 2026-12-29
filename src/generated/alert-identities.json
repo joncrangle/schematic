@@ -8195,6 +8195,17 @@
       },
       "tripBuckets": 1
     },
+    "washington-county-transit": {
+      "sourceHash": "cb4a7c9fd01a39165e2997d1b15af164bc443b482a4c2d4e4a88134440699d5b",
+      "generation": "30af038de917091a3bc18a4a6b744d349a281bc0e50fd1cfdaef48db4cf03eea",
+      "trips": {
+        "0": {
+          "hash": "242f45499ee1fa97a1f8871fe0ff4521d10e9fa55bc4f81ac8977cf48b070b0c",
+          "bytes": 2062
+        }
+      },
+      "tripBuckets": 1
+    },
     "watertown-citibus": {
       "sourceHash": "f017d108291d48a55568725b89a9d2705c13558b9923b9c228d32907cc4b00d2",
       "generation": "647dfb3fce22e4326f572ddfb1c2b1bbf2478515236312ad0c04730dde4529f9",
