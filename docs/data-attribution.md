@@ -185,6 +185,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Glacier Valley Transit | [Glacier Valley Transit](<https://glaciervalleytransit.com/>) | No explicit reuse terms were found for the published GTFS and TransLoc feeds. |
 | Greater Lynchburg Transit Company | [Greater Lynchburg Transit Company (GLTC); data via Cadavl](<https://gltconline.com/>) | Published for GLTC through Cadavl. No explicit open-data licence or terms of reuse were found. |
 | GO Transit | [Metrolinx Open Data](<https://www.metrolinx.com/en/about-us/open-data>) | Open Government Licence – Ontario |
+| Go COMO | [Go COMO (City of Columbia), data via ETA Transit Systems](<https://gocomotransit.etaspot.net/>) | Published by ETA Transit Systems for Go COMO. No explicit open-data licence or reuse terms were found; attribution is best effort. |
 | GoApex | [GoApex service data published by GoCary](<https://www.apexnc.org/201/GoApex-and-Regional-Transit>) | No explicit data reuse licence or terms were found for these public feeds. |
 | GoBG Transit | [GoBG Transit, data via TransLoc](<https://www.bgky.org/transit>) | Published by GoBG Transit through TransLoc's keyless feeds. No explicit terms of reuse were found. |
 | GoCary | [GoCary / Town of Cary; live data via GoCary Live](<https://gocary.org/>) | Published by GoCary and its GoCary Live service. No explicit terms for reuse of the GTFS or real-time feeds were found. |

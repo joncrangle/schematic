@@ -2556,6 +2556,17 @@
       },
       "tripBuckets": 32
     },
+    "go-como": {
+      "sourceHash": "92bd22bd017d6f0d2c5b1bcc4b64567528bc266e74745db82289725abf7d910e",
+      "generation": "4535c514220b3c49940cf44cea4f0cdca7a643fc05be4c987d36f849de2b1aed",
+      "trips": {
+        "0": {
+          "hash": "32d999e530545b4c7b904971ff0b593e196153eb673a35261c1bb667bcdd10ba",
+          "bytes": 3616
+        }
+      },
+      "tripBuckets": 1
+    },
     "goapex": {
       "sourceHash": "ba5c0a8460f83d5a5f4d1237edd85c301d33d2d3bd588dedd6711664bb986021",
       "generation": "3a660ff287618ed421bd8c665c63f9f1fea59705262ce390b2e5e9c794eec95b",
