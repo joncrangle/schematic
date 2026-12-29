@@ -2244,7 +2244,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     sharedLastGood: Schema.optional(Schema.Literal(true)),
     /**
-     * `drop` removes trips that only repeat the timetable and that no vehicle tracks.
+     * `drop` takes trips that only repeat the timetable and that no vehicle tracks out of the live
+     * departures; station boards list them as timetable times.
      * `drop-undelayed-trips` removes every trip stating no nonzero delay on any
      * call, for a feed with no positions or comparable timetable. `drop-untracked`
      * removes untracked trips that show no delay on any call, reading no
@@ -2366,8 +2367,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      * For a feed that lists a trip only once it is about to run, where no update means on schedule:
      * station boards also list the timetabled calls of trips the feed doesn't name, marked as
      * timetable times. Needs the timetable's trip IDs. Opt-in; reseed after declaring it.
+     *
+     * `hide` goes with `scheduleOnlyPredictions: "drop"`, whose untracked trips station boards
+     * otherwise list as timetable times, for a feed whose untracked trips mostly never run.
      */
-    untrackedTrips: Schema.optional(Schema.Literal("timetable")),
+    untrackedTrips: Schema.optional(Schema.Literals(["timetable", "hide"])),
     /**
      * Routes whose estimates are too far off to call live. Their updates are not read: station
      * boards list their timetabled calls instead, marked as timetable times. Needs the
@@ -2424,7 +2428,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
           issue: "requires the feed's trip IDs to be the timetable's, without loneCallJoin",
         };
       if (
-        (feed.untrackedTrips || feed.timetableRouteIds) &&
+        (feed.untrackedTrips === "timetable" || feed.timetableRouteIds) &&
         (feed.nextBlockDepartures ||
           feed.loneCallJoin ||
           feed.tripJoin ||
@@ -2433,11 +2437,13 @@ export const RealtimeFeedConfigSchema = Schema.Union([
           feed.idNamespace)
       )
         return {
-          path: [feed.untrackedTrips ? "untrackedTrips" : "timetableRouteIds"],
+          path: [feed.untrackedTrips === "timetable" ? "untrackedTrips" : "timetableRouteIds"],
           issue: "requires the feed's trip IDs to be the timetable's, without block departures",
         };
-      if (feed.cancelledTrainNotices && !feed.untrackedTrips)
-        return { path: ["cancelledTrainNotices"], issue: "requires untrackedTrips" };
+      if (feed.cancelledTrainNotices && feed.untrackedTrips !== "timetable")
+        return { path: ["cancelledTrainNotices"], issue: 'requires untrackedTrips "timetable"' };
+      if (feed.untrackedTrips === "hide" && feed.scheduleOnlyPredictions !== "drop")
+        return { path: ["untrackedTrips"], issue: 'requires scheduleOnlyPredictions "drop"' };
       if (
         feed.stripTripIdSuffixPattern &&
         (feed.tripJoin || feed.stopJoin || feed.tripDirectionSource || feed.routeIdSource)

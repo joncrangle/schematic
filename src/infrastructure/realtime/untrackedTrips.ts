@@ -1,14 +1,13 @@
 import * as Effect from "effect/Effect";
 import type { FeedAccept, FeedAuth } from "~/agencies/types";
 import type { ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
+import { TIMETABLE_HORIZON_MS } from "~/domain/surface/timetabledTimes";
 import type { ArrivalPrediction } from "~/domain/surface/types";
 import { logger } from "~/infrastructure/logging/logger";
 import { redactFeedUrl } from "./feedAuth";
 import { fetchDecodedFeeds, type FetchDecodedFeedsOptions } from "./fetchDecodedFeeds";
 import { decodeGtfsRealtimeFeed } from "./gtfsRealtimeDecoder";
 
-/** Long enough that a line running every two hours always shows its next train. */
-const HORIZON_MS = 3 * 3_600_000;
 /**
  * A train the feed doesn't name may still be running late, so its row outlasts its time. On
  * 2026-12-28 Metra left out trains that were up to 9.8 minutes late at stops they had yet to reach.
@@ -110,7 +109,7 @@ export function untrackedTripCalls(input: {
       calls.flatMap(({ tripId, routeId, stopId, stopSequence, time, boardable }) =>
         boardable &&
         time > now - LATE_MS &&
-        time <= now + HORIZON_MS &&
+        time <= now + TIMETABLE_HORIZON_MS &&
         !named.has(tripId) &&
         !isWithdrawn(tripId, routeId) &&
         !withdrawn?.has(`${tripId}\u0000${stopId}`)
