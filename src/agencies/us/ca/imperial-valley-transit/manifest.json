@@ -69,6 +69,7 @@
         "kind": "swiftly",
         "url": "https://api.goswift.ly/real-time/imperial-county",
         "format": "json",
+        "untrackedTrips": "timetable-unnamed",
         "pollIntervalSeconds": 10,
         "auth": {
           "type": "header",

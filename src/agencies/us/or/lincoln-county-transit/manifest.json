@@ -138,6 +138,7 @@
         "kind": "swiftly",
         "url": "https://api.goswift.ly/real-time/lincoln-county",
         "format": "json",
+        "untrackedTrips": "timetable-unnamed",
         "pollIntervalSeconds": 10,
         "auth": {
           "type": "header",

@@ -138,6 +138,7 @@
         "kind": "trip_updates",
         "url": "https://open-data.rtd-denver.com/files/gtfs-rt/cdot/Bustang_TripUpdate.pb",
         "format": "protobuf",
+        "untrackedTrips": "timetable",
         "pollIntervalSeconds": 30
       }
     ]
