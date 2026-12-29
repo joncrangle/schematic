@@ -10318,6 +10318,23 @@
     ]
   },
   {
+    "id": "flixbus-us-macon-bibb-transit-unnamed",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Macon Bus Station",
+        "feedStopIds": [
+          "956d6470-f1a9-41fe-a2d5-d9874e6a2bb9"
+        ]
+      },
+      {
+        "agencyId": "macon-bibb-transit",
+        "stationName": "Terminal Station",
+        "stationId": "terminal-station"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-madera-county-connection-maderaintermodalcenter",
     "endpoints": [
       {
