@@ -184,6 +184,88 @@
     ]
   },
   {
+    "id": "exo-mrc-montcalm-cegepdeterrebonne",
+    "endpoints": [
+      {
+        "agencyId": "exo",
+        "stationName": "des Entreprises / devant le Cégep Terrebonne",
+        "feedStopIds": [
+          "citla:83275",
+          "mrclm:84726",
+          "mrclm:84728",
+          "mrclm:85117",
+          "mrclm:85150",
+          "mrclm:85781",
+          "mrclm:85782"
+        ]
+      },
+      {
+        "agencyId": "mrc-montcalm",
+        "stationName": "Cégep de Terrebonne",
+        "stationId": "cegep-terrebonne"
+      }
+    ]
+  },
+  {
+    "id": "exo-mrc-montcalm-forumdelaplaine",
+    "endpoints": [
+      {
+        "agencyId": "exo",
+        "stationName": "Forum de La Plaine",
+        "feedStopIds": [
+          "mrclm:84250",
+          "mrclm:84289",
+          "mrclm:84305",
+          "mrclm:84307",
+          "mrclm:84308",
+          "mrclm:85309",
+          "mrclm:85693",
+          "mrclm:85704"
+        ]
+      },
+      {
+        "agencyId": "mrc-montcalm",
+        "stationName": "Forum de La Plaine",
+        "stationId": "forum-la-plaine"
+      }
+    ]
+  },
+  {
+    "id": "exo-mrc-montcalm-tacl-inter-carrefourdunord",
+    "endpoints": [
+      {
+        "agencyId": "exo",
+        "stationName": "Carrefour du Nord (Porte 3)",
+        "feedStopIds": [
+          "citla:80129",
+          "citla:80131",
+          "citla:80462",
+          "citla:80592",
+          "citla:80593",
+          "citla:80711",
+          "citla:80850",
+          "citla:80952",
+          "citla:80953",
+          "citla:83898",
+          "citla:83914"
+        ]
+      },
+      {
+        "agencyId": "mrc-montcalm",
+        "stationName": "Carrefour du Nord",
+        "stationId": "carrefour-du-nord"
+      },
+      {
+        "agencyId": "tacl-inter",
+        "stationName": "Boul. Grignon (Carrefour du Nord)",
+        "feedStopIds": [
+          "zenbus:StopPoint:SP:448240009:LOC",
+          "zenbus:StopPoint:SP:456680009:LOC"
+        ]
+      }
+    ]
+  },
+  {
     "id": "exo-rtl-georgesgagne",
     "endpoints": [
       {
@@ -1568,7 +1650,7 @@
     }
   },
   {
-    "id": "exo-tacl-inter-saintjerome",
+    "id": "exo-mrc-montcalm-tacl-inter-saintjerome",
     "endpoints": [
       {
         "agencyId": "exo",
@@ -1601,6 +1683,11 @@
         ]
       },
       {
+        "agencyId": "mrc-montcalm",
+        "stationName": "Gare de Saint-Jérôme",
+        "stationId": "gare-saint-jerome"
+      },
+      {
         "agencyId": "tacl-inter",
         "stationName": "Saint-Jérôme",
         "stationId": "saint-jerome"
@@ -1608,12 +1695,17 @@
     ],
     "badgeOffsets": {
       "exo": {
-        "dx": -65.05,
-        "dy": 0
+        "dx": -84,
+        "dy": 0,
+        "layout": "vertical"
       },
       "tacl-inter": {
         "dx": 0,
         "dy": 28
+      },
+      "mrc-montcalm": {
+        "dx": 0,
+        "dy": -28
       }
     }
   },
