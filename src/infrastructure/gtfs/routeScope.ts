@@ -12,9 +12,13 @@ export function gtfsTopologyRouteId(
 export type GtfsRouteScope = Pick<
   GtfsProjectionConfig,
   "routeTypes" | "sourceAgencyIds" | "includedRouteIds" | "excludedRouteIds"
->;
+> & {
+  /** Narrows the scope to these routes, by the IDs topology files them under. */
+  readonly topologyRouteIds?: readonly string[];
+  readonly routeIdField?: GtfsProjectionConfig["routeIdField"];
+};
 
-type RouteSelection = Omit<GtfsRouteScope, "routeTypes">;
+type RouteSelection = Omit<GtfsRouteScope, "routeTypes" | "topologyRouteIds" | "routeIdField">;
 
 /** The manifest's own selection of `routes.txt` rows, whatever their mode. */
 export function gtfsRouteSelection(
@@ -31,5 +35,9 @@ export function gtfsRouteSelection(
 /** Which `routes.txt` rows belong to an agency; every published static product must agree. */
 export function gtfsRouteScope(scope: GtfsRouteScope): (get: (field: string) => string) => boolean {
   const selected = gtfsRouteSelection(scope);
-  return (get) => selected(get) && scope.routeTypes.has(Number.parseInt(get("route_type"), 10));
+  const named = scope.topologyRouteIds && new Set(scope.topologyRouteIds);
+  return (get) =>
+    selected(get) &&
+    scope.routeTypes.has(Number.parseInt(get("route_type"), 10)) &&
+    (!named || named.has(gtfsTopologyRouteId(get, scope.routeIdField ?? "id")));
 }

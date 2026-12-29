@@ -194,8 +194,19 @@ it("publishes only the routes a board lists, unless a feed reads the whole timet
     untrackedTripRouteIds: ["M", "R"],
   } as const;
   const scope = { includedRouteIds: ["R", "S"] };
-  expect(scheduleScope(scope, [feed])).toEqual({ includedRouteIds: ["R"] });
+  expect(scheduleScope(scope, [feed])).toEqual({ ...scope, topologyRouteIds: ["M", "R"] });
   expect(scheduleScope(scope, [{ ...feed, timetableDuringOutage: true }])).toBe(scope);
+});
+it("narrows to named routes by the ID topology gives them", async () => {
+  const routes = "route_id,route_short_name,route_type\nR,201,3\nQ,202,3\n";
+  const trips = "route_id,service_id,trip_id\nR,S,T\nQ,S,U\n";
+  const archive = gtfsZip({ ...files, "routes.txt": routes, "trips.txt": trips });
+  const scope = { routeTypes: new Set([3]), topologyRouteIds: ["201"] };
+  const compiled = await compileGtfsSchedules([archive], undefined, {
+    ...scope,
+    routeIdField: "short_name",
+  });
+  expect([...compiled.keys()]).toEqual(["R"]);
 });
 it("resolves a public stop code within its feed namespace and gives direct IDs precedence", async () => {
   const options = await Effect.runPromise(
