@@ -126,11 +126,16 @@ it("reports a change only when a feed changes what gets published", async () => 
   expect(extended.agencies.find((a) => a.agencyId === "timetabled")?.expiry).toBeUndefined();
 });
 
-it("only warns about an unreadable feed and keeps its committed assets", async () => {
+it("only warns about an unreadable or cut-off feed and keeps its committed assets", async () => {
   await refresh(both("20261220"));
   const before = committed("timetabled");
+  const today = new Date(NOW).toISOString().slice(0, 10).replaceAll("-", "");
 
-  for (const unusable of [undefined, new TextEncoder().encode("<html>maintenance</html>")]) {
+  for (const unusable of [
+    undefined,
+    new TextEncoder().encode("<html>maintenance</html>"),
+    feed(today),
+  ]) {
     const result = await refresh({
       ...(unusable ? { timetabled: unusable } : {}),
       identified: feed("20270630", {

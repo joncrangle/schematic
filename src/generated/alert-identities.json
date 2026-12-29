@@ -93,16 +93,16 @@
       }
     },
     "anchorage-people-mover": {
-      "sourceHash": "1ff4e6f6f4c4fe296cf170cc3ee1047a4a97c30607430afc53da50e8e65e6240",
-      "generation": "dce3ac52b8f1c293f679acf2f5eedb1015927a49dfb9a499861c36125138c8ae",
+      "sourceHash": "a7ed420fe8a4cf8dee68f7eb1cafbd58c42a84c6f7565f19d3996b0524ab3680",
+      "generation": "cf752a39d1359a07adf0efb80e708d3876e1d20eaeab74ab23f9e59143c9f62a",
       "scope": {
-        "hash": "ddd011df34a62fea22493a9cc55e5150ef7b23250c8cbffed8aa154718af5115",
-        "bytes": 10303
+        "hash": "f3bee07f71ec57ed6d7d670495b0d7996309aa50077943153be2875c065ed089",
+        "bytes": 10315
       },
       "trips": {
         "0": {
-          "hash": "a0e03d99525cb0395103d4dac1db649a660625b08bc35a5f79b965de2ddeac6c",
-          "bytes": 54236
+          "hash": "c5c472c28969301d79f0875d9bcf28231fe9f83937b1381b6567ee22c1d6081e",
+          "bytes": 52678
         }
       },
       "tripBuckets": 1
@@ -7796,17 +7796,6 @@
       },
       "tripBuckets": 1
     },
-    "ucla-bruinbus": {
-      "sourceHash": "42f1b66890688957f9c752a8e903d772593c8b4417fa251ca90f3420073fc04c",
-      "generation": "9e4cc9b375fa4d82ab40630be1aa319d21008857d1eefa357a50000cdf1c8790",
-      "trips": {
-        "0": {
-          "hash": "74dd99c6131c90e22a306066683802fe6680071f3cbbe513a434be4791ed1bb6",
-          "bytes": 738
-        }
-      },
-      "tripBuckets": 1
-    },
     "uchra": {
       "sourceHash": "eeb5a5ff816bdc9e57c946e5d5587958274daf55b14ee1c9d6f5614d282ceba5",
       "generation": "04ae41dff6a703284e01bf87567ded6d1741bddbf1198515699ec3c3c51ce285",
@@ -7814,6 +7803,17 @@
         "0": {
           "hash": "31d7c267e3f340f5348752863d3c321c2f976fb1a5d5e4469c89d01cdf727a21",
           "bytes": 1227
+        }
+      },
+      "tripBuckets": 1
+    },
+    "ucla-bruinbus": {
+      "sourceHash": "42f1b66890688957f9c752a8e903d772593c8b4417fa251ca90f3420073fc04c",
+      "generation": "9e4cc9b375fa4d82ab40630be1aa319d21008857d1eefa357a50000cdf1c8790",
+      "trips": {
+        "0": {
+          "hash": "74dd99c6131c90e22a306066683802fe6680071f3cbbe513a434be4791ed1bb6",
+          "bytes": 738
         }
       },
       "tripBuckets": 1
