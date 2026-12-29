@@ -1,0 +1,104 @@
+{
+  "id": "sunset-empire",
+  "name": "Sunset Empire Transportation District",
+  "shortName": "SETD",
+  "serviceArea": "Clatsop County, Oregon",
+  "brandColor": "#F58229",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 46.135,
+      "maxLat": 46.205,
+      "minLon": -123.965,
+      "maxLon": -123.745
+    },
+    {
+      "minLat": 45.86,
+      "maxLat": 46.135,
+      "minLon": -123.965,
+      "maxLon": -123.905
+    }
+  ],
+  "focus": {
+    "lat": 46.1902,
+    "lon": -123.8333
+  },
+  "cityPresets": [
+    {
+      "name": "Astoria Transit Center",
+      "lat": 46.1902,
+      "lon": -123.8333
+    },
+    {
+      "name": "Warrenton Fred Meyer",
+      "lat": 46.1615,
+      "lon": -123.9019
+    },
+    {
+      "name": "Seaside Cinema",
+      "lat": 46.0017,
+      "lon": -123.9165
+    },
+    {
+      "name": "Cannon Beach Visitor Center",
+      "lat": 45.8984,
+      "lon": -123.9598
+    }
+  ],
+  "popularSurfaceRoutes": ["1812", "1811", "76976", "1817"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Sunset Empire Transportation District (NW Connector); Trillium Solutions, Inc.; Swiftly",
+    "url": "https://nwconnector.org/data-and-apps/",
+    "license": "No explicit licence was found. \"NW Connector, in partnership with ODOT, publishes public schedule data and provides it to app developers\". Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Sunset Empire Transportation District GTFS",
+        "url": "https://oregon-gtfs.trilliumtransit.com/gtfs_data/clatsopcounty-or-us/clatsopcounty-or-us.zip",
+        "cacheFileName": "sunset-empire-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#F58229",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/setd",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable",
+        "untrackedTrips": "timetable"
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "There’s no service for Sunset Empire Transportation District Routes on the following holidays: New Year’s Day",
+        "url": "https://nwconnector.org/holidays-setd/"
+      }
+    ]
+  }
+}
