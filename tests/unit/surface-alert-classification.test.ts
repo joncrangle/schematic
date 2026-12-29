@@ -113,21 +113,17 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
   });
 
   it.each([
-    ["1 and 2 trains are not running on January 3", ["1", "2", "3"], ["1", "2"]],
+    ["Dec 28 - 10 is suspended", ["28", "10"], ["10"]],
+    ["January 1 and 2 trains are suspended until January 5", ["1", "2", "5"], ["1", "2"]],
+    ["In January 10 will be suspended, from January 7", ["10", "7"], ["10"]],
+    ["10 - 3:30 PM trips suspended, as is the 9:45", ["10", "3", "9"], ["10", "3"]],
+    ["Buses 5, 10 PM suspended until 7 PM", ["5", "10", "7"], ["5", "10"]],
+    ["At this stop 62 has no service. Call 555-123-4567", ["62", "555"], ["62"]],
     [
-      "From December 31, 2026 to January 1 and 2 trains are suspended",
-      ["31", "1", "2"],
-      ["1", "2"],
+      "Starting January 10 won't run. Routes 101-102-1034 are out until January 5",
+      ["10", "102", "5"],
+      ["10", "102"],
     ],
-    [
-      "Routes 5 and 10 PM trips are suspended between 1 and 3 pm",
-      ["5", "10", "1", "3"],
-      ["5", "10"],
-    ],
-    ["At this stop 62 is suspended; stops 7, 8 and 9 are closed", ["62", "7", "8", "9"], ["62"]],
-    ["10 Main Street buses detour at 12 Main Street", ["10", "12"], ["10"]],
-    ["62-10 minute delays; 5-15 minute waits", ["62", "10", "5", "15"], ["62"]],
-    ["The 7 is suspended; taxis are $1.50", ["7", "1", "50"], ["7"]],
   ])("reads only the routes among the numbers of '%s'", (title, routeIds, named) => {
     const alerts = [makeAlert({ title, description: title, affectedRouteIds: ["99"] })];
     const matched = routeIds.filter((id) => matchAlertsForSubscribedRoute(id, alerts).length > 0);
