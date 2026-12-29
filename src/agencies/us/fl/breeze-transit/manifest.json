@@ -1,0 +1,200 @@
+{
+  "id": "breeze-transit",
+  "name": "Breeze Transit",
+  "shortName": "Breeze",
+  "serviceArea": "Sarasota County, Florida",
+  "brandColor": "#00677F",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 27.2388,
+      "maxLat": 27.3921,
+      "minLon": -82.563,
+      "maxLon": -82.4372
+    },
+    {
+      "minLat": 27.3876,
+      "maxLat": 27.4964,
+      "minLon": -82.5907,
+      "maxLon": -82.557
+    },
+    {
+      "minLat": 27.0358,
+      "maxLat": 27.0622,
+      "minLon": -82.4172,
+      "maxLon": -82.2095
+    },
+    {
+      "minLat": 27.1557,
+      "maxLat": 27.2397,
+      "minLon": -82.5024,
+      "maxLon": -82.4683
+    },
+    {
+      "minLat": 27.0594,
+      "maxLat": 27.1105,
+      "minLon": -82.4427,
+      "maxLon": -82.4137
+    },
+    {
+      "minLat": 27.0974,
+      "maxLat": 27.1593,
+      "minLon": -82.4728,
+      "maxLon": -82.4372
+    },
+    {
+      "minLat": 27.2687,
+      "maxLat": 27.33,
+      "minLon": -82.5838,
+      "maxLon": -82.5586
+    },
+    {
+      "minLat": 27.3329,
+      "maxLat": 27.3532,
+      "minLon": -82.4424,
+      "maxLon": -82.4003
+    },
+    {
+      "minLat": 27.2956,
+      "maxLat": 27.3018,
+      "minLon": -82.4421,
+      "maxLon": -82.3982
+    },
+    {
+      "minLat": 27.2156,
+      "maxLat": 27.2428,
+      "minLon": -82.5233,
+      "maxLon": -82.4971
+    },
+    {
+      "minLat": 27.0605,
+      "maxLat": 27.0783,
+      "minLon": -82.2157,
+      "maxLon": -82.2024
+    },
+    {
+      "minLat": 27.3871,
+      "maxLat": 27.3935,
+      "minLon": -82.563,
+      "maxLon": -82.5028
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Downtown Sarasota",
+      "lat": 27.3377,
+      "lon": -82.5405
+    },
+    {
+      "name": "Venice",
+      "lat": 27.1004,
+      "lon": -82.4402
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Breeze Transit (Sarasota County)",
+    "url": "https://breezerider.tripsparkhost.com/",
+    "license": "GTFS and GTFS-Realtime published for Sarasota County Breeze Transit through TripSpark. No explicit open-data licence or reuse terms were found; attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "Breeze Transit GTFS",
+        "url": "https://breezerider.tripsparkhost.com/gtfs/Static/google_transit.zip",
+        "cacheFileName": "breeze-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00677F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://breezerider.tripsparkhost.com/gtfs/Realtime/GTFS_VehiclePositions.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://breezerider.tripsparkhost.com/gtfs/Realtime/GTFS_TripUpdates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["17", "99", "06", "01", "02", "08", "14", "09"],
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://breezerider.tripsparkhost.com/gtfs/Realtime/GTFS_ServiceAlerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["17", "99", "06", "01", "02", "08", "14", "09"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:service|services|buses|routes?) (?:is|are) (?:currently |temporarily )?(?:suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (?:bus )?service (?:today|until further notice)\\b",
+            "\\b(?:not (?:be )?(?:running|operating)|will not (?:run|operate)) (?:today|tonight|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

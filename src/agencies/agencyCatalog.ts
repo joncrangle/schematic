@@ -1241,6 +1241,8 @@ import oshkoshGoManifestRaw from "./us/wi/oshkosh-go-transit/manifest.json";
 import oshkoshGoSchematicRaw from "./us/wi/oshkosh-go-transit/schematic.json";
 import chathamAreaTransitManifestRaw from "./us/ga/chatham-area-transit/manifest.json";
 import chathamAreaTransitSchematicRaw from "./us/ga/chatham-area-transit/schematic.json";
+import breezeTransitManifestRaw from "./us/fl/breeze-transit/manifest.json";
+import breezeTransitSchematicRaw from "./us/fl/breeze-transit/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1895,4 +1897,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(avonTransitManifestRaw, avonTransitSchematicRaw),
   lazyDefinition(oshkoshGoManifestRaw, oshkoshGoSchematicRaw),
   lazyDefinition(chathamAreaTransitManifestRaw, chathamAreaTransitSchematicRaw),
+  lazyDefinition(breezeTransitManifestRaw, breezeTransitSchematicRaw),
 ];
