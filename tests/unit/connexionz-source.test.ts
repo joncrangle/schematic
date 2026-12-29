@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import * as Effect from "effect/Effect";
-import { fetchConnexionzBoardCalls } from "~/infrastructure/realtime/connexionz/connexionzSource";
+import {
+  fetchConnexionzArrivals,
+  fetchConnexionzBoardCalls,
+} from "~/infrastructure/realtime/connexionz/connexionzSource";
 import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import type { ScheduledCall, ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
@@ -352,4 +355,24 @@ describe("Connexionz vehicles", () => {
       await expect(vehicles(document)).rejects.toThrow();
     },
   );
+});
+
+// At 12:18, 7 minutes is the 12:25 trip's call; 40 minutes is nobody's.
+it.each([
+  { name: "lists a matched estimate", minutes: 7, dropUnmatched: true, listed: 1 },
+  { name: "drops an unmatched one", minutes: 40, dropUnmatched: true, listed: 0 },
+  { name: "keeps an unmatched one unless told", minutes: 40, dropUnmatched: undefined, listed: 1 },
+] as const)("a Connexionz feed $name", async ({ minutes, dropUnmatched, listed }) => {
+  const { arrivals, partial } = await fetchConnexionzArrivals(
+    { ...feed(), ...(dropUnmatched ? { dropUnmatched } : {}) },
+    {
+      agencyId: "sample",
+      now: () => now,
+      getScheduledStopTimes: schedule(),
+      stopIds: new Set(["mid"]),
+      fetch: fetcher(() => board("mid", [{ ET: minutes }])),
+    },
+  );
+  expect(partial).toBe(false);
+  expect(arrivals).toHaveLength(listed);
 });

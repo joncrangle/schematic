@@ -2015,6 +2015,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      * listed stops have a board, and the host's trip tags then name no static trip.
      */
     stopTags: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+    /**
+     * Lists only estimates a published trip explains. For a host that goes on estimating for buses
+     * that aren't coming.
+     */
+    dropUnmatched: Schema.optional(Schema.Literal(true)),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
