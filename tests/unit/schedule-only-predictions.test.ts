@@ -6,6 +6,7 @@ import {
   type ScheduledStopLookup,
   type ScheduledStopRequest,
 } from "~/domain/surface/scheduledStopTimes";
+import { closedDayCallTest } from "~/domain/surface/closedDays";
 import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
 import {
   createGenericStationsSource,
@@ -32,6 +33,8 @@ const STOP = "platform-hub";
 interface Call {
   /** Doubles as the route id, so each surviving trip is visible as its own line. */
   readonly trip: string;
+  /** The route, for trips that share a line. */
+  readonly route?: string;
   /** Predicted departure, seconds from now; absent publishes a delay-only event. */
   readonly predicted?: number;
   /** Static departure, seconds from now; absent leaves the trip out of the timetable. */
@@ -94,7 +97,7 @@ function tripFeed(calls: readonly Call[]): Uint8Array {
           1,
           concatBuffers(
             encodeString(1, trip),
-            encodeString(5, trip),
+            encodeString(5, call.route ?? trip),
             ...(withdrawn ? [encodeVarintField(4, withdrawn)] : []),
           ),
         ),
@@ -178,6 +181,7 @@ interface Scenario {
   readonly calls?: readonly Call[];
   readonly optIn?: boolean;
   readonly mode?: "drop" | "drop-untracked" | "drop-undelayed-trips";
+  readonly untrackedTrips?: "hide";
   readonly unstartedTrips?: "named-vehicle" | "all";
   readonly undelayedOrigins?: { readonly stopIds: [string]; readonly withinMinutes: number };
   readonly dropOutsideScheduleDates?: true;
@@ -187,6 +191,8 @@ interface Scenario {
   readonly fixAgeSeconds?: number;
   readonly lookup?: ScheduledStopLookup | "absent";
   readonly staticWithDelay?: true;
+  /** The operator says it is closed, which drops every call without live evidence. */
+  readonly closed?: true;
   /** Trips a current `NO_SERVICE` alert names. */
   readonly alertCancelled?: readonly string[];
   /** A second trip feed that answers or fails. */
@@ -207,6 +213,7 @@ function setup(scenario: Scenario) {
         ? {}
         : { scheduleOnlyPredictions: scenario.mode ?? ("drop" as const) }),
       ...(scenario.staticWithDelay ? { predictionTimeSource: "static-with-delay" as const } : {}),
+      ...(scenario.untrackedTrips ? { untrackedTrips: scenario.untrackedTrips } : {}),
       ...(scenario.unstartedTrips ? { unstartedTrips: scenario.unstartedTrips } : {}),
       ...(scenario.undelayedOrigins ? { undelayedOrigins: scenario.undelayedOrigins } : {}),
       ...(scenario.dropOutsideScheduleDates ? { dropOutsideScheduleDates: true as const } : {}),
@@ -254,6 +261,20 @@ function setup(scenario: Scenario) {
       feeds,
       fetch,
       now: () => NOW,
+      ...(scenario.closed
+        ? {
+            isClosedDayCall: closedDayCallTest(
+              [
+                {
+                  date: new Date(NOW).toISOString().slice(0, 10),
+                  text: "No service",
+                  url: "https://example.com",
+                },
+              ],
+              "Etc/UTC",
+            ),
+          }
+        : {}),
       ...(scenario.lookup === "absent"
         ? {}
         : { getScheduledStopTimes: scenario.lookup ?? timetable(calls()) }),
@@ -270,14 +291,26 @@ function stationSource(options: ReturnType<typeof setup>["options"]) {
   });
 }
 
+type Cards = Effect.Success<ReturnType<ReturnType<typeof stationSource>["fetchByIds"]>>;
+
+/** Lines with a time that isn't from the timetable. */
+const liveLines = (cards: Cards) =>
+  cards
+    .filter(({ arrivals }) =>
+      arrivals.some(({ times, timetabledTimes }) =>
+        times.some((time) => !timetabledTimes?.includes(time)),
+      ),
+    )
+    .flatMap((card) => card.lineIds)
+    .sort();
+
 const paths = {
   "station departures": async (scenario: Scenario) => {
     const { options, requested } = setup(scenario);
     const source = stationSource(options);
     const cards = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
-    const trips = cards.filter((card) => card.arrivals.length > 0).flatMap((card) => card.lineIds);
     const stale = cards.some((card) => card.arrivalsStale === true);
-    return { trips: trips.sort(), stale, requested };
+    return { trips: liveLines(cards), stale, requested };
   },
   "interchange departures": async (scenario: Scenario) => {
     const { options, requested } = setup(scenario);
@@ -307,9 +340,8 @@ const paths = {
         },
       ),
     );
-    const trips = cards.filter((card) => card.arrivals.length > 0).flatMap((card) => card.lineIds);
     const stale = cards.some((card) => card.arrivalsStale === true);
-    return { trips: trips.sort(), stale, requested };
+    return { trips: liveLines(cards), stale, requested };
   },
   "nearby route departures": async (scenario: Scenario) => {
     const { options, requested } = setup(scenario);
@@ -539,6 +571,61 @@ describe.each(Object.entries(paths))("untracked calls in %s", (_path, departures
   });
 });
 
+describe("timetable repeats on station boards", () => {
+  /** Each listed time as seconds from now, by line, with those from the timetable marked "~". */
+  async function board(scenario: Scenario) {
+    const source = stationSource(setup(scenario).options);
+    const cards = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+    return Object.fromEntries(
+      cards.flatMap(({ lineIds, arrivals }) =>
+        arrivals.map(({ times, timetabledTimes }) => [
+          lineIds[0],
+          times.map(
+            (time) => `${timetabledTimes?.includes(time) ? "~" : ""}${(time - NOW) / 1000}`,
+          ),
+        ]),
+      ),
+    );
+  }
+
+  it("lists a dropped trip at its timetable time, unless it is withdrawn, past, hidden or on a closed day", async () => {
+    const repeat = { route: "echo", predicted: 1500, scheduled: 1500 };
+    const calls: readonly Call[] = [
+      ...CALLS,
+      { ...repeat, trip: "A", withdrawn: "canceled" },
+      { ...repeat, trip: "B", withdrawn: "deleted" },
+      { ...repeat, trip: "C", skipped: true },
+      { ...repeat, trip: "D", predicted: -10, scheduled: -10 },
+    ];
+    expect(await board({ calls })).toEqual({
+      tracked: ["120"],
+      echo: ["~240"],
+      silent: ["~360"],
+      near: ["~480"],
+      late: ["600"],
+      early: ["720"],
+      moved: ["900"],
+      unlisted: ["960"],
+    });
+    for (const without of [{ untrackedTrips: "hide" }, { closed: true }] as const)
+      expect(Object.keys(await board({ calls, ...without })).sort()).toEqual(LIVE);
+  });
+
+  it("never gives a live time's place to a timetable time", async () => {
+    const repeat = (trip: string, at: number): Call => ({
+      trip,
+      route: "echo",
+      predicted: at,
+      scheduled: at,
+    });
+    const live: Call = { ...repeat("late", 900), delay: 90 };
+    const repeats = [repeat("A", 200), repeat("B", 400), repeat("C", 600)];
+    expect(await board({ calls: [...repeats, live] })).toEqual({ echo: ["~200", "~400", "900"] });
+    // Two trips within a minute share one time, which is the live one.
+    expect(await board({ calls: [repeat("A", 870), live] })).toEqual({ echo: ["900"] });
+  });
+});
+
 describe("a failed vehicle read on station boards", () => {
   afterEach(() => {
     vi.useRealTimers();
@@ -567,11 +654,17 @@ describe("a failed vehicle read on station boards", () => {
     vi.setSystemTime(NOW + STATION_FEED_CACHE_TTL_MS + 1);
     const cards = await read();
     return {
-      trips: cards.flatMap((card) => (card.arrivals.length ? card.lineIds : [])),
+      trips: liveLines(cards),
       times: cards.flatMap((card) => card.arrivals.flatMap((arrival) => arrival.times)),
       stale: cards.every((card) => card.arrivalsStale),
     };
   }
+
+  it("keeps the live time of a trip the read without vehicles can't call tracked", async () => {
+    const { trips } = await readThroughOutage({ calls: CALLS });
+    expect(trips).toContain("tracked");
+    expect(trips).not.toContain("echo");
+  });
 
   it("keeps two visits of one trip to a stop, each at its current estimate", async () => {
     const visits = (predicted: number, revisit: number): readonly Call[] => [

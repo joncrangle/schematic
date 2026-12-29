@@ -1,12 +1,12 @@
 import * as Effect from "effect/Effect";
 import type { ScheduledCall, ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
+import { TIMETABLE_HORIZON_MS } from "~/domain/surface/timetabledTimes";
 import type { ArrivalPrediction } from "~/domain/surface/types";
 
 /** A live estimate and a call of its stop and route this close are one bus. */
 const SAME_BUS_MS = 10 * 60_000;
 /** A call this long after a bus's estimate, at most, can stand for that bus. */
 const STAND_IN_MS = 30 * 60_000;
-const HORIZON_MS = 3 * 3_600_000;
 const NEXT_CALLS = 3;
 
 /** A timetable call listed as a departure: never live, and dashed on the board. */
@@ -61,7 +61,7 @@ export function withTimetableStandIns(
       if (nearest && gap(nearest) <= SAME_BUS_MS) free.delete(nearest);
     }
     const next = [...free]
-      .filter((call) => call.time > now && call.time <= now + HORIZON_MS)
+      .filter((call) => call.time > now && call.time <= now + TIMETABLE_HORIZON_MS)
       .slice(0, NEXT_CALLS);
     const { headsign, runsWholeLine, endsWithRoute } = estimates[0]!;
     for (const call of next)
