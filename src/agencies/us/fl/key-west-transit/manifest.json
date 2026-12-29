@@ -137,6 +137,15 @@
     "datedSentencesTimezone": "America/New_York",
     "rules": [
       {
+        "priority": 625,
+        "match": {
+          "textPatterns": [
+            "^(?:holiday schedule )+(?:christmas day \\(dec\\. 25, 2026\\): no service regular operations resume saturday, december 26\\. new year['’]?s day \\(jan\\. 1, 2027\\): no service regular service resumes saturday, january 2\\. happy holidays[.!]? ?)+(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 620,
         "match": {
           "sourceField": "category",
