@@ -82,7 +82,8 @@
         "format": "protobuf",
         "tripDirectionSource": "static",
         "predictionTimeSource": "static-with-delay",
-        "pollIntervalSeconds": 30
+        "pollIntervalSeconds": 30,
+        "untrackedTrips": "timetable"
       }
     ]
   },
