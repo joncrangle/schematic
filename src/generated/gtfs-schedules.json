@@ -169,6 +169,36 @@
         ]
       }
     },
+    "avon-transit": {
+      "sourceHash": "d7c81b196aab40b0d85c9c44341d3606276ef822c834d176bf39374fa0153133",
+      "serviceDates": {
+        "from": "20261125",
+        "to": "20270411"
+      },
+      "packs": [
+        {
+          "hash": "7ee6b1ccdeae3b231a5f389502ee9245b1c093bd2925367d4fdb9d8ca4541dcc",
+          "bytes": 6058
+        }
+      ],
+      "routes": {
+        "rt_blue": [
+          0
+        ],
+        "rt_red": [
+          0
+        ],
+        "rt_rest": [
+          0
+        ],
+        "rt_skier": [
+          0
+        ],
+        "rt_wild": [
+          0
+        ]
+      }
+    },
     "bettendorf-transit": {
       "sourceHash": "da82d9996f5f2fa664df8913f6545d8ee952d132025d3bc37e6fb8a521176ea1",
       "serviceDates": {
