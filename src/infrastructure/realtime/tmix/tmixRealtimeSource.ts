@@ -177,7 +177,8 @@ export function fetchStopCalls(
   // The same stop is wanted by the board, the map and the message alerts. A
   // poll made moments ago answers all of them without spending more of the
   // shared subrequest budget.
-  const stopAreaId = feed.stopAreaMap ? feed.stopAreaMap[stopId] : stopId;
+  const stopAreaId =
+    feed.stopAreaOverrides?.[stopId] ?? (feed.stopAreaMap ? feed.stopAreaMap[stopId] : stopId);
   if (!stopAreaId) {
     return Effect.succeed({
       usable: [],
