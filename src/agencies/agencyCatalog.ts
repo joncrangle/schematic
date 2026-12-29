@@ -1289,6 +1289,8 @@ import vangoManifestRaw from "./us/md/vango/manifest.json";
 import vangoSchematicRaw from "./us/md/vango/schematic.json";
 import goComoManifestRaw from "./us/mo/go-como/manifest.json";
 import goComoSchematicRaw from "./us/mo/go-como/schematic.json";
+import greaterBridgeportTransitManifestRaw from "./us/ct/greater-bridgeport-transit/manifest.json";
+import greaterBridgeportTransitSchematicRaw from "./us/ct/greater-bridgeport-transit/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1970,4 +1972,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(sunShuttleManifestRaw, sunShuttleSchematicRaw),
   lazyDefinition(vangoManifestRaw, vangoSchematicRaw),
   lazyDefinition(goComoManifestRaw, goComoSchematicRaw),
+  lazyDefinition(greaterBridgeportTransitManifestRaw, greaterBridgeportTransitSchematicRaw),
 ];

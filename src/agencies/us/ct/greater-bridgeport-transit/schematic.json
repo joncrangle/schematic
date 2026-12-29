@@ -1,0 +1,539 @@
+{
+  "viewBoxWidth": 1320,
+  "viewBoxHeight": 840,
+  "lines": [
+    {
+      "id": "CL",
+      "name": "Coastal Link",
+      "color": "#0F54A0",
+      "points": [
+        {
+          "x": 140,
+          "y": 720
+        },
+        {
+          "x": 340,
+          "y": 720
+        },
+        {
+          "x": 540,
+          "y": 520
+        },
+        {
+          "x": 620,
+          "y": 520
+        },
+        {
+          "x": 920,
+          "y": 520
+        },
+        {
+          "x": 1040,
+          "y": 400
+        },
+        {
+          "x": 1180,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Main Street",
+      "color": "#056D53",
+      "points": [
+        {
+          "x": 620,
+          "y": 520
+        },
+        {
+          "x": 620,
+          "y": 300
+        },
+        {
+          "x": 460,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Barnum Avenue",
+      "color": "#2B458B",
+      "points": [
+        {
+          "x": 1040,
+          "y": 400
+        },
+        {
+          "x": 820,
+          "y": 400
+        },
+        {
+          "x": 700,
+          "y": 520
+        },
+        {
+          "x": 620,
+          "y": 520
+        },
+        {
+          "x": 620,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Fairfield Avenue",
+      "color": "#52139E",
+      "points": [
+        {
+          "x": 620,
+          "y": 520
+        },
+        {
+          "x": 620,
+          "y": 560
+        },
+        {
+          "x": 580,
+          "y": 600
+        },
+        {
+          "x": 360,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "East Main Street",
+      "color": "#529ABD",
+      "points": [
+        {
+          "x": 420,
+          "y": 640
+        },
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 620,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 340
+        },
+        {
+          "x": 800,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Noble Avenue",
+      "color": "#B82A77",
+      "points": [
+        {
+          "x": 620,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 440
+        },
+        {
+          "x": 700,
+          "y": 220
+        },
+        {
+          "x": 620,
+          "y": 140
+        },
+        {
+          "x": 460,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Park Avenue",
+      "color": "#FFBB2C",
+      "points": [
+        {
+          "x": 620,
+          "y": 520
+        },
+        {
+          "x": 460,
+          "y": 360
+        },
+        {
+          "x": 460,
+          "y": 140
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transportation-center",
+      "name": "Bridgeport Transportation Center",
+      "x": 620,
+      "y": 520,
+      "lines": ["CL", "8", "1", "5", "9", "6", "4"],
+      "label": {
+        "x": 642,
+        "y": 562,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "trumbull-mall",
+      "name": "Trumbull Mall",
+      "x": 460,
+      "y": 140,
+      "lines": ["8", "6", "4"],
+      "label": {
+        "x": 460,
+        "y": 116,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "post-mall",
+      "name": "Connecticut Post Mall",
+      "x": 1180,
+      "y": 260,
+      "lines": ["CL"],
+      "label": {
+        "x": 1198,
+        "y": 266,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "norwalk-hub",
+      "name": "Norwalk Wheels Hub",
+      "x": 140,
+      "y": 720,
+      "lines": ["CL"],
+      "label": {
+        "x": 140,
+        "y": 752,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dock",
+      "name": "Dock Shopping Center",
+      "x": 1040,
+      "y": 400,
+      "lines": ["1", "CL"],
+      "label": {
+        "x": 1056,
+        "y": 428,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university",
+      "name": "University of Bridgeport",
+      "x": 620,
+      "y": 660,
+      "lines": ["1"],
+      "label": {
+        "x": 620,
+        "y": 692,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wordin",
+      "name": "Saint Stephen's Road",
+      "x": 360,
+      "y": 600,
+      "lines": ["5"],
+      "label": {
+        "x": 360,
+        "y": 576,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "atlantic",
+      "name": "Atlantic Street",
+      "x": 420,
+      "y": 640,
+      "lines": ["9"],
+      "label": {
+        "x": 398,
+        "y": 646,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hawley",
+      "name": "Hawley Lane Mall",
+      "x": 800,
+      "y": 100,
+      "lines": ["9"],
+      "label": {
+        "x": 800,
+        "y": 76,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "CL": ["norwalk-hub", "transportation-center", "dock", "post-mall"],
+    "8": ["transportation-center", "trumbull-mall"],
+    "1": ["dock", "transportation-center", "university"],
+    "5": ["transportation-center", "wordin"],
+    "9": ["atlantic", "transportation-center", "hawley"],
+    "6": ["transportation-center", "trumbull-mall"],
+    "4": ["transportation-center", "trumbull-mall"]
+  },
+  "badges": [
+    {
+      "line": "CL",
+      "num": "CL",
+      "x": 240,
+      "y": 720,
+      "color": "#0F54A0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 620,
+      "y": 380,
+      "color": "#056D53",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 930,
+      "y": 400,
+      "color": "#2B458B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 460,
+      "y": 600,
+      "color": "#52139E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 800,
+      "y": 220,
+      "color": "#529ABD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 700,
+      "y": 300,
+      "color": "#B82A77",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 460,
+      "y": 260,
+      "color": "#FFBB2C",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1320,
+      "minY": 40,
+      "maxY": 790
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -73.415,
+    "refLonEast": -73.035,
+    "refXWest": 140,
+    "refXEast": 1180,
+    "refLatNorth": 41.245,
+    "refLatSouth": 41.118,
+    "refYNorth": 80,
+    "refYSouth": 720
+  },
+  "stationAliases": {
+    "id:2333474": "transportation-center",
+    "id:2333475": "transportation-center",
+    "id:2333476": "transportation-center",
+    "id:2333477": "transportation-center",
+    "id:2333596": "transportation-center",
+    "id:2333597": "transportation-center",
+    "id:2333598": "transportation-center",
+    "id:2333599": "transportation-center",
+    "id:2333600": "transportation-center",
+    "id:2333601": "transportation-center",
+    "id:2333602": "transportation-center",
+    "id:2333603": "transportation-center",
+    "id:2333604": "transportation-center",
+    "id:2333605": "transportation-center",
+    "id:2333606": "transportation-center",
+    "id:2382213": "transportation-center",
+    "id:2333650": "trumbull-mall",
+    "id:2333889": "post-mall",
+    "id:2333627": "norwalk-hub",
+    "id:2334067": "dock",
+    "id:2333978": "university",
+    "id:2333518": "wordin",
+    "id:2335786": "atlantic",
+    "id:2334173": "hawley"
+  },
+  "stationIndex": [
+    {
+      "id": "2335786",
+      "schematicId": "atlantic",
+      "name": "Atlantic Street",
+      "lat": 41.160015,
+      "lon": -73.202938,
+      "lines": ["9"],
+      "platformIds": ["2335786"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "2382213",
+      "schematicId": "transportation-center",
+      "name": "Bridgeport Transportation Center",
+      "lat": 41.181236307362,
+      "lon": -73.187345630614,
+      "lines": ["1", "4", "5", "6", "8", "9", "CL"],
+      "platformIds": [
+        "2333474",
+        "2333475",
+        "2333476",
+        "2333477",
+        "2333596",
+        "2333597",
+        "2333598",
+        "2333599",
+        "2333600",
+        "2333601",
+        "2333602",
+        "2333603",
+        "2333604",
+        "2333605",
+        "2333606"
+      ],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "13",
+        "15",
+        "17",
+        "19X",
+        "22X",
+        "23",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "CL"
+      ]
+    },
+    {
+      "id": "2333889",
+      "schematicId": "post-mall",
+      "name": "Connecticut Post Mall",
+      "lat": 41.234528,
+      "lon": -73.034622,
+      "lines": ["CL"],
+      "platformIds": ["2333889"],
+      "departureRouteIds": ["CL"]
+    },
+    {
+      "id": "2334067",
+      "schematicId": "dock",
+      "name": "Dock Shopping Center",
+      "lat": 41.203007,
+      "lon": -73.115273,
+      "lines": ["1", "CL"],
+      "platformIds": ["2334067"],
+      "departureRouteIds": ["1", "CL"]
+    },
+    {
+      "id": "2334173",
+      "schematicId": "hawley",
+      "name": "Hawley Lane Mall",
+      "lat": 41.233871,
+      "lon": -73.151382,
+      "lines": ["9"],
+      "platformIds": ["2334173"],
+      "departureRouteIds": ["15", "9"]
+    },
+    {
+      "id": "2333627",
+      "schematicId": "norwalk-hub",
+      "name": "Norwalk Wheels Hub",
+      "lat": 41.11832,
+      "lon": -73.415092,
+      "lines": ["CL"],
+      "platformIds": ["2333627"],
+      "departureRouteIds": ["CL"]
+    },
+    {
+      "id": "2333518",
+      "schematicId": "wordin",
+      "name": "Saint Stephen's Road",
+      "lat": 41.162674,
+      "lon": -73.216934,
+      "lines": ["5"],
+      "platformIds": ["2333518"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "2333650",
+      "schematicId": "trumbull-mall",
+      "name": "Trumbull Mall",
+      "lat": 41.2314,
+      "lon": -73.227737,
+      "lines": ["4", "6", "8"],
+      "platformIds": ["2333650"],
+      "departureRouteIds": ["3", "4", "6", "8"]
+    },
+    {
+      "id": "2333978",
+      "schematicId": "university",
+      "name": "University of Bridgeport",
+      "lat": 41.16642,
+      "lon": -73.186539,
+      "lines": ["1"],
+      "platformIds": ["2333978"],
+      "departureRouteIds": ["1"]
+    }
+  ]
+}
