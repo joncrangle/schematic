@@ -3733,7 +3733,7 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-njt-rail-septa-septa-regional-rail-philadelphia",
+    "id": "amtrak-flixbus-us-njt-bus-njt-rail-septa-septa-regional-rail-philadelphia",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -3745,6 +3745,14 @@
         "stationName": "Philadelphia 30Th St Station",
         "feedStopIds": [
           "1d7108be-8d68-4f21-adc9-1a34e9811bdc"
+        ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MARKET ST AT 30TH ST",
+        "feedStopIds": [
+          "32510",
+          "32607"
         ]
       },
       {
@@ -3763,11 +3771,13 @@
           "20407",
           "20643",
           "20662",
+          "21528",
           "21532",
           "28325",
           "30576",
           "30577",
           "32176",
+          "32508",
           "32637",
           "33095"
         ]
@@ -7374,13 +7384,26 @@
     ]
   },
   {
-    "id": "amtrak-njt-rail-metroparkamtrak",
+    "id": "amtrak-njt-bus-njt-rail-metroparkamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
         "stationName": "Metropark Amtrak Station",
         "feedStopIds": [
           "MET"
+        ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "ARRIVE METROPARK RAIL STATION#",
+        "feedStopIds": [
+          "24265-..",
+          "24265-4",
+          "30532-1",
+          "30533-2",
+          "30534-3",
+          "30535-..",
+          "30536"
         ]
       },
       {
@@ -7391,30 +7414,22 @@
     ]
   },
   {
-    "id": "amtrak-njt-rail-newark-airport",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Newark Liberty International Airport",
-        "feedStopIds": [
-          "EWR"
-        ]
-      },
-      {
-        "agencyId": "njt-rail",
-        "stationName": "Newark Liberty Airport",
-        "stationId": "newark-liberty-airport"
-      }
-    ]
-  },
-  {
-    "id": "amtrak-njt-rail-princetonjunctionamtrak",
+    "id": "amtrak-njt-bus-njt-rail-princetonjunctionamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
         "stationName": "Princeton Junction Amtrak Station",
         "feedStopIds": [
           "PJC"
+        ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "LV PRINCETON JUNCTION",
+        "feedStopIds": [
+          "22931",
+          "22932",
+          "30645"
         ]
       },
       {
@@ -7425,13 +7440,35 @@
     ]
   },
   {
-    "id": "amtrak-njt-rail-route-130-connection-septa-septa-regional-rail-trenton",
+    "id": "amtrak-njt-bus-njt-rail-route-130-connection-septa-septa-regional-rail-trenton",
     "endpoints": [
       {
         "agencyId": "amtrak",
         "stationName": "Trenton",
         "feedStopIds": [
           "TRE"
+        ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "S CLINTON AVE AT WALLENBERG AVE",
+        "feedStopIds": [
+          "22585",
+          "22647-..",
+          "22647-East",
+          "22648",
+          "22649-..",
+          "22649-West",
+          "22650",
+          "22654",
+          "22733-..",
+          "22733-South",
+          "22736-..",
+          "22736-North",
+          "22747",
+          "22824",
+          "30562",
+          "31997"
         ]
       },
       {
@@ -7474,6 +7511,23 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "amtrak-njt-rail-newark-airport",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Newark Liberty International Airport",
+        "feedStopIds": [
+          "EWR"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Newark Liberty Airport",
+        "stationId": "newark-liberty-airport"
+      }
+    ]
   },
   {
     "id": "amtrak-palm-tran-tri-rail-delraybeachamtrak",
@@ -7543,16 +7597,53 @@
         "feedStopIds": [
           "042e89d1-a76d-4d83-96cc-f0b3cd6eb5e2"
         ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Newark Penn Station",
+        "stationId": "newark-penn-station",
+        "feedStopIds": [
+          "18566",
+          "18593",
+          "18732",
+          "18733-..",
+          "18733-MKT_E",
+          "18734",
+          "18741-..",
+          "18741-MKT_W",
+          "18746",
+          "18835-..",
+          "18835-1A",
+          "18835-1B",
+          "18835-2A",
+          "18835-2B",
+          "18835-3A",
+          "18835-3B",
+          "18835-4A",
+          "18835-4B",
+          "18835-PLZA_WST",
+          "18857-..",
+          "18857-RYMND",
+          "18858",
+          "19045",
+          "31441",
+          "31890"
+        ]
       }
     ],
     "badgeOffsets": {
       "njt-rail": {
         "dx": 0,
-        "dy": -36
+        "dy": -48,
+        "layout": "vertical"
       },
       "path": {
         "dx": 0,
         "dy": -28
+      },
+      "njt-bus": {
+        "dx": 0,
+        "dy": 36
       }
     }
   },
@@ -7830,6 +7921,15 @@
         "agencyId": "njt-rail",
         "stationName": "New Brunswick",
         "stationId": "new-brunswick"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Somerset St & George St",
+        "feedStopIds": [
+          "23429",
+          "23450",
+          "23497"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -10136,23 +10236,6 @@
     ]
   },
   {
-    "id": "flixbus-us-lanta-eastonintermodalcenter",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Easton (Easton Bus Stop)",
-        "feedStopIds": [
-          "b46a8b3e-f8da-4aea-a6d8-55c1cf2d2e7c"
-        ]
-      },
-      {
-        "agencyId": "lanta",
-        "stationName": "Easton Intermodal Center",
-        "stationId": "eitc"
-      }
-    ]
-  },
-  {
     "id": "flixbus-us-lanta-lvia",
     "endpoints": [
       {
@@ -10167,6 +10250,30 @@
         "stationName": "LVIA - Airport Transit Center",
         "feedStopIds": [
           "1006"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-lanta-njt-bus-eastonintermodalcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Easton (Easton Bus Stop)",
+        "feedStopIds": [
+          "b46a8b3e-f8da-4aea-a6d8-55c1cf2d2e7c"
+        ]
+      },
+      {
+        "agencyId": "lanta",
+        "stationName": "Easton Intermodal Center",
+        "stationId": "eitc"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "EASTON TRANSPORTATION CENTER",
+        "feedStopIds": [
+          "32603"
         ]
       }
     ]
@@ -11309,7 +11416,7 @@
     ]
   },
   {
-    "id": "flixbus-us-mta-bus-mta-subway-175st",
+    "id": "flixbus-us-mta-bus-mta-subway-njt-bus-175st",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -11333,11 +11440,31 @@
           "A07N",
           "A07S"
         ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "GW BRIDGE BUS TERMINAL",
+        "feedStopIds": [
+          "32640-..",
+          "32640-11",
+          "32641-..",
+          "32641-12",
+          "32642-..",
+          "32642-13",
+          "32643-..",
+          "32643-14",
+          "32644-..",
+          "32644-15",
+          "32646-..",
+          "32646-17",
+          "32647-..",
+          "32647-18"
+        ]
       }
     ]
   },
   {
-    "id": "flixbus-us-mta-bus-mta-subway-newyork",
+    "id": "flixbus-us-mta-bus-mta-subway-njt-bus-newyork",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -11366,19 +11493,123 @@
           "R16N",
           "R16S"
         ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Port Authority Bus Terminal",
+        "stationId": "port-authority-bus-terminal",
+        "feedStopIds": [
+          "26229-..",
+          "26229-200_1",
+          "26229-200_2",
+          "26229-200_3",
+          "26229-201_1",
+          "26229-201_3",
+          "26229-202_1",
+          "26229-203_1",
+          "26229-204_1",
+          "26229-205_1",
+          "26229-206_1",
+          "26229-206_2",
+          "26229-206_3",
+          "26229-207_1",
+          "26229-207_2",
+          "26229-207_3",
+          "26229-210_1",
+          "26229-210_3",
+          "26229-211_1",
+          "26229-212_1",
+          "26229-212_2",
+          "26229-213_1",
+          "26229-214_1",
+          "26229-214_3",
+          "26229-220_1",
+          "26229-220_2",
+          "26229-220_3",
+          "26229-221_1",
+          "26229-221_3",
+          "26229-221_4",
+          "26229-222_1",
+          "26229-222_2",
+          "26229-222_3",
+          "26229-223_1",
+          "26229-223_2",
+          "26229-223_3",
+          "26229-224_1",
+          "26229-224_2",
+          "26229-224_3",
+          "26229-224_4",
+          "26229-230_1",
+          "26229-231_1",
+          "26229-232_1",
+          "26229-232_2",
+          "26229-233_1",
+          "26229-233_2",
+          "26229-234_1",
+          "26229-234_2",
+          "26229-234_4",
+          "26229-301",
+          "26229-302",
+          "26229-303",
+          "26229-304",
+          "26229-305",
+          "26229-306",
+          "26229-307",
+          "26229-308",
+          "26229-309",
+          "26229-310",
+          "26229-311",
+          "26229-312",
+          "26229-313",
+          "26229-314",
+          "26229-315",
+          "26229-316",
+          "26229-317",
+          "26229-318",
+          "26229-319",
+          "26229-320",
+          "26229-321",
+          "26229-322",
+          "26229-323",
+          "26229-324",
+          "26229-325",
+          "26229-326",
+          "26229-418",
+          "26229-420",
+          "26229-53",
+          "26229-54",
+          "26229-55",
+          "26229-75",
+          "26229-76",
+          "26229-77",
+          "26229-78",
+          "26229-79",
+          "26229-80",
+          "26229-81",
+          "31858",
+          "31921-208_1",
+          "31921-208_2"
+        ]
       }
     ],
     "badgeOffsets": {
-      "flixbus-us": {
-        "dx": -119.07,
-        "dy": -28
-      },
       "mta-subway": {
-        "dx": 104.05,
-        "dy": 28
+        "dx": -67,
+        "dy": 56,
+        "layout": "vertical"
+      },
+      "flixbus-us": {
+        "dx": -83,
+        "dy": -28,
+        "layout": "vertical"
+      },
+      "njt-bus": {
+        "dx": 0,
+        "dy": -56,
+        "layout": "vertical"
       },
       "mta-bus": {
-        "dx": 28,
+        "dx": 0,
         "dy": -28
       }
     }
@@ -12580,6 +12811,17 @@
         "agencyId": "septa-regional-rail",
         "stationName": "Jefferson",
         "stationId": "jefferson"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MARKET ST 125'W OF 10TH ST",
+        "feedStopIds": [
+          "27952",
+          "27953",
+          "27954",
+          "32609",
+          "33494"
+        ]
       }
     ],
     "badgeOffsets": {

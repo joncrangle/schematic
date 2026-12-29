@@ -4954,6 +4954,77 @@
       },
       "tripBuckets": 1
     },
+    "njt-bus": {
+      "sourceHash": "670d9e8d7d592532652d403e14371f495b86bac20568154ced0b263a7413a42d",
+      "generation": "e5f109b094e641ce40601d89035d204d8e1e374017d0db64de24dc9516a5392d",
+      "trips": {
+        "0": {
+          "hash": "c2e5f477d2b31a15602a6405c9f7d3366fc8b2c16a4af6c0617343bc016ebe7c",
+          "bytes": 42178
+        },
+        "1": {
+          "hash": "4497c3eb36f445e7bcb13aa5bdde3c1c1a51ea013c3d7a267c8e79995a8fb35e",
+          "bytes": 41583
+        },
+        "2": {
+          "hash": "2cb63b76b706bb10ef82d052396fa330120a6e71b19dbe96f0339799205f9385",
+          "bytes": 41624
+        },
+        "3": {
+          "hash": "14cffb420056205c282d6bbab2a4f30319cb92261995ecc2d0a4076d37552250",
+          "bytes": 41622
+        },
+        "4": {
+          "hash": "8d242b676633dd987f2882a89b5a0a0525d6022935b8f35c8a1ad67c9b02c68e",
+          "bytes": 41363
+        },
+        "5": {
+          "hash": "314abf03e2488d4085897b85f26ab3257e08e2140f7c4155625ea63afd7ea082",
+          "bytes": 41773
+        },
+        "6": {
+          "hash": "9486f8f3f35ff313d9925a231fd75a92c76789be8d94fed2e88cf79dd1a7db06",
+          "bytes": 41458
+        },
+        "7": {
+          "hash": "15f0b30dfab23db69e697aa92a151374a19e56ce2af34410664a7285849be2bd",
+          "bytes": 41206
+        },
+        "8": {
+          "hash": "3c87656f2293f506b98886b6b38a7593ff6a4ac6277c3e2ad0227465aab53ef7",
+          "bytes": 41341
+        },
+        "9": {
+          "hash": "26e707c473092ca930c8a07db6492aa5a6039ce6726a1d20f1c7bb15410929c9",
+          "bytes": 41946
+        },
+        "10": {
+          "hash": "7b0fb807232796b0d8cb0e17fafbf943ce96bec898ca51e1e90b1decb15fe483",
+          "bytes": 41152
+        },
+        "11": {
+          "hash": "3c09dc37e2b57e8d4e004e73033ef78ebe2fd4a9301be9791b2af75b5bf2865f",
+          "bytes": 41374
+        },
+        "12": {
+          "hash": "bcde02bd725dc3404fef3375bd7806458578f9d054791ad8a27b4f33ab81341b",
+          "bytes": 41402
+        },
+        "13": {
+          "hash": "9b63fbcbc3a6348bc9dfab63cedb5d0658bb165d829180eaafca9bdf000275fc",
+          "bytes": 41080
+        },
+        "14": {
+          "hash": "e77c7f10446ec6b3a5928609b0469be81faf7e401c3bf0112b52f72738936896",
+          "bytes": 41786
+        },
+        "15": {
+          "hash": "dc3071db1c8176e516f669d85d41ff702c183102becad9e162bcf1e013678083",
+          "bytes": 41558
+        }
+      },
+      "tripBuckets": 16
+    },
     "njt-rail": {
       "sourceHash": "4b1c9dc5fe1c0d4a49e5224d103babb61cd834c52ac71218162aabfd7d2c6150",
       "generation": "3bd70498e38f69fc9088b540863343147ce36676ca7481c15b81df3d6b9cd2a5",

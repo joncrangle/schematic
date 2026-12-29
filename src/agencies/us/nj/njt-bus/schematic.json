@@ -1,0 +1,1854 @@
+{
+  "viewBoxWidth": 2320,
+  "viewBoxHeight": 2560,
+  "lines": [
+    {
+      "id": "128",
+      "name": "128 North Bergen - Boulevard East - New York",
+      "color": "#8E44AD",
+      "points": [
+        {
+          "x": 1900,
+          "y": 888
+        },
+        {
+          "x": 1768,
+          "y": 888
+        },
+        {
+          "x": 1700,
+          "y": 820
+        },
+        {
+          "x": 1700,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "190",
+      "name": "190 Paterson - Secaucus - New York",
+      "color": "#B8860B",
+      "points": [
+        {
+          "x": 1900,
+          "y": 900
+        },
+        {
+          "x": 1200,
+          "y": 900
+        },
+        {
+          "x": 1100,
+          "y": 800
+        },
+        {
+          "x": 1100,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "126",
+      "name": "126 Hoboken - New York",
+      "color": "#E31C79",
+      "points": [
+        {
+          "x": 1900,
+          "y": 912
+        },
+        {
+          "x": 1768,
+          "y": 912
+        },
+        {
+          "x": 1700,
+          "y": 980
+        },
+        {
+          "x": 1700,
+          "y": 1360
+        }
+      ]
+    },
+    {
+      "id": "87",
+      "name": "87 Jersey City - Hoboken",
+      "color": "#00A651",
+      "points": [
+        {
+          "x": 1700,
+          "y": 1360
+        },
+        {
+          "x": 1540,
+          "y": 1360
+        },
+        {
+          "x": 1426,
+          "y": 1474
+        },
+        {
+          "x": 1426,
+          "y": 1620
+        },
+        {
+          "x": 1540,
+          "y": 1734
+        },
+        {
+          "x": 1540,
+          "y": 2140
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "10 Bayonne - Jersey City",
+      "color": "#C8102E",
+      "points": [
+        {
+          "x": 1414,
+          "y": 1560
+        },
+        {
+          "x": 1414,
+          "y": 2400
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "25 Springfield Avenue",
+      "color": "#F58220",
+      "points": [
+        {
+          "x": 900,
+          "y": 1480
+        },
+        {
+          "x": 180,
+          "y": 1480
+        }
+      ]
+    },
+    {
+      "id": "62",
+      "name": "62 Newark - Elizabeth",
+      "color": "#0072CE",
+      "points": [
+        {
+          "x": 900,
+          "y": 1492
+        },
+        {
+          "x": 774,
+          "y": 1492
+        },
+        {
+          "x": 774,
+          "y": 2020
+        },
+        {
+          "x": 680,
+          "y": 2114
+        },
+        {
+          "x": 680,
+          "y": 2300
+        }
+      ]
+    },
+    {
+      "id": "go28",
+      "name": "go28 Newark Airport - Newark - Bloomfield",
+      "color": "#00A3AD",
+      "points": [
+        {
+          "x": 380,
+          "y": 1020
+        },
+        {
+          "x": 652,
+          "y": 1020
+        },
+        {
+          "x": 786,
+          "y": 1154
+        },
+        {
+          "x": 786,
+          "y": 1880
+        },
+        {
+          "x": 880,
+          "y": 1974
+        },
+        {
+          "x": 880,
+          "y": 2040
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "port-authority-bus-terminal",
+      "name": "Port Authority Bus Terminal",
+      "x": 1900,
+      "y": 900,
+      "lines": ["128", "190", "126"],
+      "terminal": true,
+      "label": {
+        "x": 1926,
+        "y": 900,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "boulevard-east-bonn-pl",
+      "name": "Boulevard East / Bonn Pl",
+      "x": 1700,
+      "y": 740,
+      "lines": ["128"],
+      "label": {
+        "x": 1726,
+        "y": 740,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "boulevard-east-60th-st",
+      "name": "Boulevard East / 60th St",
+      "x": 1700,
+      "y": 620,
+      "lines": ["128"],
+      "label": {
+        "x": 1726,
+        "y": 620,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "boulevard-east-72nd-st",
+      "name": "Boulevard East / 72nd St",
+      "x": 1700,
+      "y": 500,
+      "lines": ["128"],
+      "label": {
+        "x": 1726,
+        "y": 500,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "boulevard-east-79th-st",
+      "name": "Boulevard East / 79th St",
+      "x": 1700,
+      "y": 400,
+      "lines": ["128"],
+      "label": {
+        "x": 1726,
+        "y": 400,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "boulevard-east-palisade-ave",
+      "name": "Boulevard East / Palisade Ave",
+      "x": 1700,
+      "y": 300,
+      "lines": ["128"],
+      "terminal": true,
+      "label": {
+        "x": 1726,
+        "y": 300,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "willow-ave-19th-st",
+      "name": "Willow Ave / 19th St",
+      "x": 1700,
+      "y": 1030,
+      "lines": ["126"],
+      "label": {
+        "x": 1726,
+        "y": 1030,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "14th-st-bloomfield-st",
+      "name": "14th St / Bloomfield St",
+      "x": 1700,
+      "y": 1110,
+      "lines": ["126"],
+      "label": {
+        "x": 1726,
+        "y": 1110,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "washington-st-8th-st",
+      "name": "Washington St / 8th St",
+      "x": 1700,
+      "y": 1190,
+      "lines": ["126"],
+      "label": {
+        "x": 1726,
+        "y": 1190,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "washington-st-4th-st",
+      "name": "Washington St / 4th St",
+      "x": 1700,
+      "y": 1270,
+      "lines": ["126"],
+      "label": {
+        "x": 1726,
+        "y": 1270,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "hoboken-terminal",
+      "name": "Hoboken Terminal",
+      "x": 1700,
+      "y": 1360,
+      "lines": ["126", "87"],
+      "terminal": true,
+      "label": {
+        "x": 1726,
+        "y": 1360,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "paterson-plank-rd-secaucus",
+      "name": "Secaucus Town Center",
+      "x": 1480,
+      "y": 900,
+      "lines": ["190"],
+      "label": {
+        "x": 1480,
+        "y": 870,
+        "anchor": "middle",
+        "rot": 0
+      }
+    },
+    {
+      "id": "orient-way-rutherford-station",
+      "name": "Orient Way / Rutherford Station",
+      "x": 1240,
+      "y": 900,
+      "lines": ["190"],
+      "label": {
+        "x": 1240,
+        "y": 936,
+        "anchor": "middle",
+        "rot": 0
+      }
+    },
+    {
+      "id": "van-houten-ave-river-dr",
+      "name": "Van Houten Ave / River Dr",
+      "x": 1100,
+      "y": 780,
+      "lines": ["190"],
+      "label": {
+        "x": 1074,
+        "y": 780,
+        "anchor": "end",
+        "rot": 0
+      }
+    },
+    {
+      "id": "passaic-main-ave",
+      "name": "Passaic Main Ave",
+      "x": 1100,
+      "y": 680,
+      "lines": ["190"],
+      "label": {
+        "x": 1074,
+        "y": 680,
+        "anchor": "end",
+        "rot": 0
+      }
+    },
+    {
+      "id": "main-ave-clifton-ave",
+      "name": "Main Ave / Clifton Ave",
+      "x": 1100,
+      "y": 570,
+      "lines": ["190"],
+      "label": {
+        "x": 1074,
+        "y": 570,
+        "anchor": "end",
+        "rot": 0
+      }
+    },
+    {
+      "id": "main-ave-crooks-ave",
+      "name": "Main Ave / Crooks Ave",
+      "x": 1100,
+      "y": 460,
+      "lines": ["190"],
+      "label": {
+        "x": 1074,
+        "y": 460,
+        "anchor": "end",
+        "rot": 0
+      }
+    },
+    {
+      "id": "st-josephs-hospital",
+      "name": "St Joseph's Hospital",
+      "x": 1100,
+      "y": 350,
+      "lines": ["190"],
+      "label": {
+        "x": 1074,
+        "y": 350,
+        "anchor": "end",
+        "rot": 0
+      }
+    },
+    {
+      "id": "broadway-bus-terminal",
+      "name": "Broadway Bus Terminal",
+      "x": 1100,
+      "y": 240,
+      "lines": ["190"],
+      "terminal": true,
+      "label": {
+        "x": 1074,
+        "y": 240,
+        "anchor": "end",
+        "rot": 0
+      }
+    },
+    {
+      "id": "palisade-ave-franklin-st",
+      "name": "Palisade Ave / Franklin St",
+      "x": 1580,
+      "y": 1360,
+      "lines": ["87"],
+      "label": {
+        "x": 1580,
+        "y": 1396,
+        "anchor": "middle",
+        "rot": 0
+      }
+    },
+    {
+      "id": "journal-square",
+      "name": "Journal Square",
+      "x": 1420,
+      "y": 1560,
+      "lines": ["10", "87"],
+      "terminal": true,
+      "label": {
+        "x": 1388,
+        "y": 1560,
+        "anchor": "end",
+        "rot": 0
+      }
+    },
+    {
+      "id": "mlk-dr-bramhall-ave",
+      "name": "M L King Dr / Bramhall Ave",
+      "x": 1540,
+      "y": 1790,
+      "lines": ["87"],
+      "label": {
+        "x": 1566,
+        "y": 1790,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "mlk-dr-fulton-ave",
+      "name": "M L King Dr / Fulton Ave",
+      "x": 1540,
+      "y": 1900,
+      "lines": ["87"],
+      "label": {
+        "x": 1566,
+        "y": 1900,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "old-bergen-rd-linden-ave",
+      "name": "Old Bergen Rd / Linden Ave",
+      "x": 1540,
+      "y": 2020,
+      "lines": ["87"],
+      "label": {
+        "x": 1566,
+        "y": 2020,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "old-bergen-rd-gates-ave",
+      "name": "Old Bergen Rd / Gates Ave",
+      "x": 1540,
+      "y": 2140,
+      "lines": ["87"],
+      "terminal": true,
+      "label": {
+        "x": 1566,
+        "y": 2140,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "jfk-blvd-communipaw-ave",
+      "name": "JFK Blvd / Communipaw Ave",
+      "x": 1414,
+      "y": 1700,
+      "lines": ["10"],
+      "label": {
+        "x": 1388,
+        "y": 1700,
+        "anchor": "end",
+        "rot": 0
+      }
+    },
+    {
+      "id": "jfk-blvd-danforth-ave",
+      "name": "JFK Blvd / Danforth Ave",
+      "x": 1414,
+      "y": 1850,
+      "lines": ["10"],
+      "label": {
+        "x": 1388,
+        "y": 1850,
+        "anchor": "end",
+        "rot": 0
+      }
+    },
+    {
+      "id": "jfk-blvd-54th-st",
+      "name": "JFK Blvd / 54th St",
+      "x": 1414,
+      "y": 2000,
+      "lines": ["10"],
+      "label": {
+        "x": 1388,
+        "y": 2000,
+        "anchor": "end",
+        "rot": 0
+      }
+    },
+    {
+      "id": "jfk-blvd-30th-st",
+      "name": "JFK Blvd / 30th St",
+      "x": 1414,
+      "y": 2140,
+      "lines": ["10"],
+      "label": {
+        "x": 1388,
+        "y": 2140,
+        "anchor": "end",
+        "rot": 0
+      }
+    },
+    {
+      "id": "jfk-blvd-8th-st",
+      "name": "JFK Blvd / 8th St",
+      "x": 1414,
+      "y": 2280,
+      "lines": ["10"],
+      "label": {
+        "x": 1388,
+        "y": 2280,
+        "anchor": "end",
+        "rot": 0
+      }
+    },
+    {
+      "id": "jfk-blvd-2nd-st",
+      "name": "JFK Blvd / 2nd St",
+      "x": 1414,
+      "y": 2400,
+      "lines": ["10"],
+      "terminal": true,
+      "label": {
+        "x": 1388,
+        "y": 2400,
+        "anchor": "end",
+        "rot": 0
+      }
+    },
+    {
+      "id": "newark-penn-station",
+      "name": "Newark Penn Station",
+      "x": 900,
+      "y": 1486,
+      "lines": ["25", "62"],
+      "terminal": true,
+      "label": {
+        "x": 926,
+        "y": 1486,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "broad-st-market-st",
+      "name": "Broad St / Market St",
+      "x": 780,
+      "y": 1486,
+      "lines": ["go28", "25", "62"],
+      "label": {
+        "x": 812,
+        "y": 1450,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "springfield-ave-bergen-st",
+      "name": "Springfield Ave / Bergen St",
+      "x": 620,
+      "y": 1480,
+      "lines": ["25"],
+      "label": {
+        "x": 620,
+        "y": 1450,
+        "anchor": "middle",
+        "rot": 0
+      }
+    },
+    {
+      "id": "springfield-ave-18th-st",
+      "name": "Springfield Ave / S 18th St",
+      "x": 480,
+      "y": 1480,
+      "lines": ["25"],
+      "label": {
+        "x": 480,
+        "y": 1516,
+        "anchor": "middle",
+        "rot": 0
+      }
+    },
+    {
+      "id": "irvington-bus-terminal",
+      "name": "Irvington Bus Terminal",
+      "x": 340,
+      "y": 1480,
+      "lines": ["25"],
+      "label": {
+        "x": 340,
+        "y": 1450,
+        "anchor": "middle",
+        "rot": 0
+      }
+    },
+    {
+      "id": "springfield-ave-43rd-st",
+      "name": "Springfield Ave / 43rd St",
+      "x": 180,
+      "y": 1480,
+      "lines": ["25"],
+      "terminal": true,
+      "label": {
+        "x": 180,
+        "y": 1516,
+        "anchor": "middle",
+        "rot": 0
+      }
+    },
+    {
+      "id": "bloomfield-center",
+      "name": "Bloomfield Center",
+      "x": 380,
+      "y": 1020,
+      "lines": ["go28"],
+      "terminal": true,
+      "label": {
+        "x": 380,
+        "y": 1056,
+        "anchor": "middle",
+        "rot": 0
+      }
+    },
+    {
+      "id": "bloomfield-ave-light-rail",
+      "name": "Bloomfield Ave Light Rail",
+      "x": 580,
+      "y": 1020,
+      "lines": ["go28"],
+      "label": {
+        "x": 580,
+        "y": 990,
+        "anchor": "middle",
+        "rot": 0
+      }
+    },
+    {
+      "id": "newark-broad-street-station",
+      "name": "Newark Broad Street Station",
+      "x": 786,
+      "y": 1290,
+      "lines": ["go28"],
+      "label": {
+        "x": 812,
+        "y": 1290,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "airport-terminal-a",
+      "name": "Newark Airport Terminal A",
+      "x": 780,
+      "y": 1660,
+      "lines": ["go28", "62"],
+      "label": {
+        "x": 812,
+        "y": 1660,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "airport-terminal-b",
+      "name": "Newark Airport Terminal B",
+      "x": 780,
+      "y": 1750,
+      "lines": ["go28", "62"],
+      "label": {
+        "x": 812,
+        "y": 1750,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "airport-terminal-c",
+      "name": "Newark Airport Terminal C",
+      "x": 780,
+      "y": 1840,
+      "lines": ["go28", "62"],
+      "label": {
+        "x": 812,
+        "y": 1840,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "airport-north-area",
+      "name": "Newark Airport North Area",
+      "x": 880,
+      "y": 2040,
+      "lines": ["go28"],
+      "terminal": true,
+      "label": {
+        "x": 906,
+        "y": 2040,
+        "anchor": "start",
+        "rot": 0
+      }
+    },
+    {
+      "id": "us-1-9-north-ave",
+      "name": "US 1&9 / North Ave",
+      "x": 680,
+      "y": 2190,
+      "lines": ["62"],
+      "label": {
+        "x": 654,
+        "y": 2190,
+        "anchor": "end",
+        "rot": 0
+      }
+    },
+    {
+      "id": "elizabeth-broad-st",
+      "name": "Elizabeth Broad St",
+      "x": 680,
+      "y": 2300,
+      "lines": ["62"],
+      "terminal": true,
+      "label": {
+        "x": 654,
+        "y": 2300,
+        "anchor": "end",
+        "rot": 0
+      }
+    }
+  ],
+  "sequences": {
+    "128": [
+      "port-authority-bus-terminal",
+      "boulevard-east-bonn-pl",
+      "boulevard-east-60th-st",
+      "boulevard-east-72nd-st",
+      "boulevard-east-79th-st",
+      "boulevard-east-palisade-ave"
+    ],
+    "190": [
+      "port-authority-bus-terminal",
+      "paterson-plank-rd-secaucus",
+      "orient-way-rutherford-station",
+      "van-houten-ave-river-dr",
+      "passaic-main-ave",
+      "main-ave-clifton-ave",
+      "main-ave-crooks-ave",
+      "st-josephs-hospital",
+      "broadway-bus-terminal"
+    ],
+    "126": [
+      "port-authority-bus-terminal",
+      "willow-ave-19th-st",
+      "14th-st-bloomfield-st",
+      "washington-st-8th-st",
+      "washington-st-4th-st",
+      "hoboken-terminal"
+    ],
+    "87": [
+      "hoboken-terminal",
+      "palisade-ave-franklin-st",
+      "journal-square",
+      "mlk-dr-bramhall-ave",
+      "mlk-dr-fulton-ave",
+      "old-bergen-rd-linden-ave",
+      "old-bergen-rd-gates-ave"
+    ],
+    "10": [
+      "journal-square",
+      "jfk-blvd-communipaw-ave",
+      "jfk-blvd-danforth-ave",
+      "jfk-blvd-54th-st",
+      "jfk-blvd-30th-st",
+      "jfk-blvd-8th-st",
+      "jfk-blvd-2nd-st"
+    ],
+    "25": [
+      "newark-penn-station",
+      "broad-st-market-st",
+      "springfield-ave-bergen-st",
+      "springfield-ave-18th-st",
+      "irvington-bus-terminal",
+      "springfield-ave-43rd-st"
+    ],
+    "62": [
+      "newark-penn-station",
+      "broad-st-market-st",
+      "airport-terminal-a",
+      "airport-terminal-b",
+      "airport-terminal-c",
+      "us-1-9-north-ave",
+      "elizabeth-broad-st"
+    ],
+    "go28": [
+      "bloomfield-center",
+      "bloomfield-ave-light-rail",
+      "newark-broad-street-station",
+      "broad-st-market-st",
+      "airport-terminal-a",
+      "airport-terminal-b",
+      "airport-terminal-c",
+      "airport-north-area"
+    ]
+  },
+  "stationAliases": {
+    "id:31858": "port-authority-bus-terminal",
+    "id:STN-26229": "port-authority-bus-terminal",
+    "id:21815": "boulevard-east-bonn-pl",
+    "id:21826": "boulevard-east-bonn-pl",
+    "id:21884": "boulevard-east-60th-st",
+    "id:21893": "boulevard-east-60th-st",
+    "id:21373": "boulevard-east-72nd-st",
+    "id:21388": "boulevard-east-72nd-st",
+    "id:21377": "boulevard-east-79th-st",
+    "id:21384": "boulevard-east-79th-st",
+    "id:21381": "boulevard-east-palisade-ave",
+    "id:30551": "boulevard-east-palisade-ave",
+    "id:31261": "boulevard-east-palisade-ave",
+    "id:21853": "willow-ave-19th-st",
+    "id:21854": "willow-ave-19th-st",
+    "id:20489": "14th-st-bloomfield-st",
+    "id:20490": "14th-st-bloomfield-st",
+    "id:20511": "washington-st-8th-st",
+    "id:20517": "washington-st-8th-st",
+    "id:20509": "washington-st-4th-st",
+    "id:20519": "washington-st-4th-st",
+    "id:STN-20496": "hoboken-terminal",
+    "id:STN-20497": "hoboken-terminal",
+    "id:21611": "paterson-plank-rd-secaucus",
+    "id:21616": "paterson-plank-rd-secaucus",
+    "id:13475": "orient-way-rutherford-station",
+    "id:13496": "orient-way-rutherford-station",
+    "id:27166": "van-houten-ave-river-dr",
+    "id:27176": "van-houten-ave-river-dr",
+    "id:27099": "passaic-main-ave",
+    "id:27112": "passaic-main-ave",
+    "id:26794": "main-ave-clifton-ave",
+    "id:26816": "main-ave-clifton-ave",
+    "id:26804": "main-ave-crooks-ave",
+    "id:26805": "main-ave-crooks-ave",
+    "id:27334": "st-josephs-hospital",
+    "id:31136": "st-josephs-hospital",
+    "id:STN-27270": "broadway-bus-terminal",
+    "id:21058": "palisade-ave-franklin-st",
+    "id:21070": "palisade-ave-franklin-st",
+    "id:STN-20883": "journal-square",
+    "id:STN-31731": "journal-square",
+    "id:STN-31732": "journal-square",
+    "id:20689": "mlk-dr-bramhall-ave",
+    "id:20690": "mlk-dr-bramhall-ave",
+    "id:20679": "mlk-dr-fulton-ave",
+    "id:20699": "mlk-dr-fulton-ave",
+    "id:21033": "old-bergen-rd-linden-ave",
+    "id:21040": "old-bergen-rd-linden-ave",
+    "id:21028": "old-bergen-rd-gates-ave",
+    "id:21046": "old-bergen-rd-gates-ave",
+    "id:20809": "jfk-blvd-communipaw-ave",
+    "id:20861": "jfk-blvd-communipaw-ave",
+    "id:20794": "jfk-blvd-danforth-ave",
+    "id:20877": "jfk-blvd-danforth-ave",
+    "id:20403": "jfk-blvd-54th-st",
+    "id:20410": "jfk-blvd-54th-st",
+    "id:20395": "jfk-blvd-30th-st",
+    "id:20420": "jfk-blvd-30th-st",
+    "id:20385": "jfk-blvd-8th-st",
+    "id:20428": "jfk-blvd-8th-st",
+    "id:20383": "jfk-blvd-2nd-st",
+    "id:20430": "jfk-blvd-2nd-st",
+    "id:31890": "newark-penn-station",
+    "id:STN-18733": "newark-penn-station",
+    "id:STN-18741": "newark-penn-station",
+    "id:STN-18835": "newark-penn-station",
+    "id:STN-18857": "newark-penn-station",
+    "id:STN-18327": "broad-st-market-st",
+    "id:STN-18348": "broad-st-market-st",
+    "id:STN-18730": "broad-st-market-st",
+    "id:STN-18743": "broad-st-market-st",
+    "id:18993": "springfield-ave-bergen-st",
+    "id:19011": "springfield-ave-bergen-st",
+    "id:18983": "springfield-ave-18th-st",
+    "id:19020": "springfield-ave-18th-st",
+    "id:STN-17843": "irvington-bus-terminal",
+    "id:STN-17869": "irvington-bus-terminal",
+    "id:STN-31251": "irvington-bus-terminal",
+    "id:17861": "springfield-ave-43rd-st",
+    "id:17888": "springfield-ave-43rd-st",
+    "id:17144": "bloomfield-center",
+    "id:17148": "bloomfield-center",
+    "id:17207": "bloomfield-center",
+    "id:18285": "bloomfield-ave-light-rail",
+    "id:18299": "bloomfield-ave-light-rail",
+    "id:STN-18333": "newark-broad-street-station",
+    "id:STN-18338": "newark-broad-street-station",
+    "id:33190": "airport-terminal-a",
+    "id:18788": "airport-terminal-b",
+    "id:18789": "airport-terminal-c",
+    "id:18312": "airport-north-area",
+    "id:28766": "us-1-9-north-ave",
+    "id:28768": "us-1-9-north-ave",
+    "id:28562": "elizabeth-broad-st",
+    "id:33186": "elizabeth-broad-st"
+  },
+  "badges": [
+    {
+      "line": "128",
+      "num": "128",
+      "x": 1734,
+      "y": 560,
+      "color": "#8E44AD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "190",
+      "num": "190",
+      "x": 1360,
+      "y": 866,
+      "color": "#B8860B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "126",
+      "num": "126",
+      "x": 1668,
+      "y": 1150,
+      "color": "#E31C79",
+      "textColor": "#000000"
+    },
+    {
+      "line": "87",
+      "num": "87",
+      "x": 1574,
+      "y": 1845,
+      "color": "#00A651",
+      "textColor": "#000000"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 1380,
+      "y": 1775,
+      "color": "#C8102E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "25",
+      "num": "25",
+      "x": 410,
+      "y": 1446,
+      "color": "#F58220",
+      "textColor": "#000000"
+    },
+    {
+      "line": "62",
+      "num": "62",
+      "x": 740,
+      "y": 1930,
+      "color": "#0072CE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "go28",
+      "num": "go28",
+      "x": 820,
+      "y": 1220,
+      "color": "#00A3AD",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 2260,
+      "minY": 150,
+      "maxY": 2490
+    },
+    "minZoom": 0.3,
+    "maxZoom": 20
+  },
+  "geoProjection": {
+    "refLonWest": -74.26,
+    "refLonEast": -73.98,
+    "refXWest": 337.7,
+    "refXEast": 1993.3,
+    "refLatNorth": 40.93,
+    "refLatSouth": 40.64,
+    "refYNorth": -175.9,
+    "refYSouth": 2267.5
+  },
+  "stationIndex": [
+    {
+      "id": "14th-st-bloomfield-st",
+      "schematicId": "14th-st-bloomfield-st",
+      "name": "14th St / Bloomfield St",
+      "lat": 40.75327,
+      "lon": -74.02655,
+      "lines": ["126"],
+      "platformIds": ["20489", "20490"],
+      "departureRouteIds": ["126", "22", "23", "89"]
+    },
+    {
+      "id": "bloomfield-ave-light-rail",
+      "schematicId": "bloomfield-ave-light-rail",
+      "name": "Bloomfield Ave Light Rail",
+      "lat": 40.76531000000001,
+      "lon": -74.17991,
+      "lines": ["go28"],
+      "platformIds": ["18285", "18299"],
+      "departureRouteIds": ["11", "28", "29", "72", "go28"]
+    },
+    {
+      "id": "bloomfield-center",
+      "schematicId": "bloomfield-center",
+      "name": "Bloomfield Center",
+      "lat": 40.79158,
+      "lon": -74.19638,
+      "lines": ["go28"],
+      "platformIds": ["17144", "17148", "17207"],
+      "departureRouteIds": ["11", "27", "28", "29", "34", "34S", "709", "72", "94", "go28"]
+    },
+    {
+      "id": "boulevard-east-60th-st",
+      "schematicId": "boulevard-east-60th-st",
+      "name": "Boulevard East / 60th St",
+      "lat": 40.78542,
+      "lon": -74.00822000000001,
+      "lines": ["128"],
+      "platformIds": ["21884", "21893"],
+      "departureRouteIds": ["128", "165", "166", "168", "23"]
+    },
+    {
+      "id": "boulevard-east-72nd-st",
+      "schematicId": "boulevard-east-72nd-st",
+      "name": "Boulevard East / 72nd St",
+      "lat": 40.79356000000001,
+      "lon": -74.00103,
+      "lines": ["128"],
+      "platformIds": ["21373", "21388"],
+      "departureRouteIds": ["128", "165", "166", "168", "23"]
+    },
+    {
+      "id": "boulevard-east-79th-st",
+      "schematicId": "boulevard-east-79th-st",
+      "name": "Boulevard East / 79th St",
+      "lat": 40.79736,
+      "lon": -73.99802000000001,
+      "lines": ["128"],
+      "platformIds": ["21377", "21384"],
+      "departureRouteIds": ["128", "165", "166", "168", "23"]
+    },
+    {
+      "id": "boulevard-east-bonn-pl",
+      "schematicId": "boulevard-east-bonn-pl",
+      "name": "Boulevard East / Bonn Pl",
+      "lat": 40.77092,
+      "lon": -74.01807000000001,
+      "lines": ["128"],
+      "platformIds": ["21815", "21826"],
+      "departureRouteIds": ["128", "165", "166", "168", "23"]
+    },
+    {
+      "id": "boulevard-east-palisade-ave",
+      "schematicId": "boulevard-east-palisade-ave",
+      "name": "Boulevard East / Palisade Ave",
+      "lat": 40.80395,
+      "lon": -73.99659000000001,
+      "lines": ["128"],
+      "platformIds": ["21381", "30551", "31261"],
+      "departureRouteIds": ["128", "165", "166", "168", "23"]
+    },
+    {
+      "id": "broad-st-market-st",
+      "schematicId": "broad-st-market-st",
+      "name": "Broad St / Market St",
+      "lat": 40.73540000000001,
+      "lon": -74.17207,
+      "lines": ["25", "62", "go28"],
+      "platformIds": [
+        "18327-..",
+        "18327-Broad_Market_NB",
+        "18348-..",
+        "18348-Broad_Market_SB",
+        "18730-..",
+        "18730-Market_Broad_EB",
+        "18743-..",
+        "18743-Market_Broad_EB",
+        "18743-Market_Broad_WB"
+      ],
+      "departureRouteIds": [
+        "1",
+        "13",
+        "21",
+        "24",
+        "25",
+        "27",
+        "30",
+        "31",
+        "34",
+        "361",
+        "375",
+        "39",
+        "40",
+        "5",
+        "62",
+        "65",
+        "66",
+        "go25",
+        "go28"
+      ]
+    },
+    {
+      "id": "STN-27270",
+      "schematicId": "broadway-bus-terminal",
+      "name": "Broadway Bus Terminal",
+      "lat": 40.91877,
+      "lon": -74.17431,
+      "lines": ["190"],
+      "platformIds": ["27270-..", "27270-1", "27270-2", "27270-3", "27270-4", "27270-5"],
+      "departureRouteIds": ["151", "161", "171", "190", "703", "72", "74", "746", "770"]
+    },
+    {
+      "id": "elizabeth-broad-st",
+      "schematicId": "elizabeth-broad-st",
+      "name": "Elizabeth Broad St",
+      "lat": 40.66517,
+      "lon": -74.21433,
+      "lines": ["62"],
+      "platformIds": ["28562", "33186"],
+      "departureRouteIds": ["24", "62"]
+    },
+    {
+      "id": "hoboken-terminal",
+      "schematicId": "hoboken-terminal",
+      "name": "Hoboken Terminal",
+      "lat": 40.73559,
+      "lon": -74.02911,
+      "lines": ["126", "87"],
+      "platformIds": [
+        "20496-..",
+        "20496-2",
+        "20496-3",
+        "20496-4",
+        "20496-5",
+        "20496-6",
+        "20496-7",
+        "20496-8",
+        "20497-..",
+        "20497-2",
+        "20497-3",
+        "20497-7"
+      ],
+      "departureRouteIds": ["126", "22", "23", "63", "64", "68", "85", "87", "89"]
+    },
+    {
+      "id": "irvington-bus-terminal",
+      "schematicId": "irvington-bus-terminal",
+      "name": "Irvington Bus Terminal",
+      "lat": 40.72663,
+      "lon": -74.22710000000001,
+      "lines": ["25"],
+      "platformIds": [
+        "17843-..",
+        "17843-B",
+        "17869-..",
+        "17869-E",
+        "31249-..",
+        "31249-C",
+        "31250-..",
+        "31250-D",
+        "31251-..",
+        "31251-A"
+      ],
+      "departureRouteIds": ["107", "13", "25", "26", "27", "37", "375", "70", "90", "go25"]
+    },
+    {
+      "id": "jfk-blvd-2nd-st",
+      "schematicId": "jfk-blvd-2nd-st",
+      "name": "JFK Blvd / 2nd St",
+      "lat": 40.64872,
+      "lon": -74.13762000000001,
+      "lines": ["10"],
+      "platformIds": ["20383", "20430"],
+      "departureRouteIds": ["10", "119"]
+    },
+    {
+      "id": "jfk-blvd-30th-st",
+      "schematicId": "jfk-blvd-30th-st",
+      "name": "JFK Blvd / 30th St",
+      "lat": 40.67164,
+      "lon": -74.11822000000001,
+      "lines": ["10"],
+      "platformIds": ["20395", "20420"],
+      "departureRouteIds": ["10", "119"]
+    },
+    {
+      "id": "jfk-blvd-54th-st",
+      "schematicId": "jfk-blvd-54th-st",
+      "name": "JFK Blvd / 54th St",
+      "lat": 40.68851,
+      "lon": -74.10637000000001,
+      "lines": ["10"],
+      "platformIds": ["20403", "20410"],
+      "departureRouteIds": ["10", "119"]
+    },
+    {
+      "id": "jfk-blvd-8th-st",
+      "schematicId": "jfk-blvd-8th-st",
+      "name": "JFK Blvd / 8th St",
+      "lat": 40.65637,
+      "lon": -74.13115,
+      "lines": ["10"],
+      "platformIds": ["20385", "20428"],
+      "departureRouteIds": ["10", "119"]
+    },
+    {
+      "id": "jfk-blvd-communipaw-ave",
+      "schematicId": "jfk-blvd-communipaw-ave",
+      "name": "JFK Blvd / Communipaw Ave",
+      "lat": 40.72002000000001,
+      "lon": -74.07719,
+      "lines": ["10"],
+      "platformIds": ["20809", "20861"],
+      "departureRouteIds": ["10", "119"]
+    },
+    {
+      "id": "jfk-blvd-danforth-ave",
+      "schematicId": "jfk-blvd-danforth-ave",
+      "name": "JFK Blvd / Danforth Ave",
+      "lat": 40.70014,
+      "lon": -74.09434,
+      "lines": ["10"],
+      "platformIds": ["20794", "20877"],
+      "departureRouteIds": ["10", "119"]
+    },
+    {
+      "id": "journal-square",
+      "schematicId": "journal-square",
+      "name": "Journal Square",
+      "lat": 40.73205,
+      "lon": -74.06202,
+      "lines": ["10", "87"],
+      "platformIds": [
+        "20883-..",
+        "20883-B_1",
+        "20883-B_2",
+        "20883-B_3",
+        "20883-B_4",
+        "20883-C_1",
+        "20883-C_2",
+        "20883-C_3",
+        "20883-C_4",
+        "20883-D_3",
+        "20883-D_4",
+        "31731-..",
+        "31731-B_1",
+        "31731-B_3",
+        "31731-B_4",
+        "31731-C_2",
+        "31731-C_3",
+        "31732-..",
+        "31732-B_1",
+        "31732-B_3",
+        "31732-D_1"
+      ],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "119",
+        "125",
+        "14",
+        "16",
+        "2",
+        "319",
+        "6",
+        "8",
+        "80",
+        "83",
+        "84",
+        "87",
+        "88"
+      ]
+    },
+    {
+      "id": "mlk-dr-bramhall-ave",
+      "schematicId": "mlk-dr-bramhall-ave",
+      "name": "M L King Dr / Bramhall Ave",
+      "lat": 40.71556,
+      "lon": -74.07473,
+      "lines": ["87"],
+      "platformIds": ["20689", "20690"],
+      "departureRouteIds": ["87"]
+    },
+    {
+      "id": "mlk-dr-fulton-ave",
+      "schematicId": "mlk-dr-fulton-ave",
+      "name": "M L King Dr / Fulton Ave",
+      "lat": 40.70464,
+      "lon": -74.08641,
+      "lines": ["87"],
+      "platformIds": ["20679", "20699"],
+      "departureRouteIds": ["87"]
+    },
+    {
+      "id": "main-ave-clifton-ave",
+      "schematicId": "main-ave-clifton-ave",
+      "name": "Main Ave / Clifton Ave",
+      "lat": 40.87522000000001,
+      "lon": -74.13941000000001,
+      "lines": ["190"],
+      "platformIds": ["26794", "26816"],
+      "departureRouteIds": ["190", "74"]
+    },
+    {
+      "id": "main-ave-crooks-ave",
+      "schematicId": "main-ave-crooks-ave",
+      "name": "Main Ave / Crooks Ave",
+      "lat": 40.88952,
+      "lon": -74.15427000000001,
+      "lines": ["190"],
+      "platformIds": ["26804", "26805"],
+      "departureRouteIds": ["190", "74"]
+    },
+    {
+      "id": "18312",
+      "schematicId": "airport-north-area",
+      "name": "Newark Airport North Area",
+      "lat": 40.70761,
+      "lon": -74.16013000000001,
+      "lines": ["go28"],
+      "platformIds": ["18312"],
+      "departureRouteIds": ["37", "go28"]
+    },
+    {
+      "id": "33190",
+      "schematicId": "airport-terminal-a",
+      "name": "Newark Airport Terminal A",
+      "lat": 40.68496,
+      "lon": -74.18877,
+      "lines": ["62", "go28"],
+      "platformIds": ["33190"],
+      "departureRouteIds": ["107", "37", "62", "67", "go28"]
+    },
+    {
+      "id": "18788",
+      "schematicId": "airport-terminal-b",
+      "name": "Newark Airport Terminal B",
+      "lat": 40.69154,
+      "lon": -74.17791000000001,
+      "lines": ["62", "go28"],
+      "platformIds": ["18788"],
+      "departureRouteIds": ["107", "37", "62", "67", "go28"]
+    },
+    {
+      "id": "18789",
+      "schematicId": "airport-terminal-c",
+      "name": "Newark Airport Terminal C",
+      "lat": 40.69486000000001,
+      "lon": -74.17799000000001,
+      "lines": ["62", "go28"],
+      "platformIds": ["18789"],
+      "departureRouteIds": ["107", "37", "62", "67", "go28"]
+    },
+    {
+      "id": "newark-broad-street-station",
+      "schematicId": "newark-broad-street-station",
+      "name": "Newark Broad Street Station",
+      "lat": 40.74729000000001,
+      "lon": -74.17042000000001,
+      "lines": ["go28"],
+      "platformIds": [
+        "18333-..",
+        "18333-Across_Broad",
+        "18333-Univ_St",
+        "18338-..",
+        "18338-Broad_St",
+        "18338-Univ_St"
+      ],
+      "departureRouteIds": [
+        "11",
+        "13",
+        "27",
+        "28",
+        "29",
+        "30",
+        "378",
+        "41",
+        "72",
+        "76",
+        "78",
+        "go28"
+      ]
+    },
+    {
+      "id": "newark-penn-station",
+      "schematicId": "newark-penn-station",
+      "name": "Newark Penn Station",
+      "lat": 40.73493000000001,
+      "lon": -74.164,
+      "lines": ["25", "62"],
+      "platformIds": [
+        "18733-..",
+        "18733-2B",
+        "18733-MKT_E",
+        "18741-..",
+        "18741-MKTW",
+        "18741-MKT_W",
+        "18835-..",
+        "18835-1A",
+        "18835-1B",
+        "18835-2A",
+        "18835-2B",
+        "18835-3A",
+        "18835-3B",
+        "18835-4A",
+        "18835-4B",
+        "18835-MKT_E",
+        "18835-PLZA_WST",
+        "18857-..",
+        "18857-RYMND",
+        "31890"
+      ],
+      "departureRouteIds": [
+        "1",
+        "108",
+        "11",
+        "21",
+        "25",
+        "28",
+        "29",
+        "30",
+        "31",
+        "319",
+        "34",
+        "361",
+        "375",
+        "378",
+        "39",
+        "40",
+        "41",
+        "44",
+        "5",
+        "62",
+        "65",
+        "66",
+        "67",
+        "70",
+        "71",
+        "72",
+        "73",
+        "76",
+        "78",
+        "79",
+        "go25"
+      ]
+    },
+    {
+      "id": "old-bergen-rd-gates-ave",
+      "schematicId": "old-bergen-rd-gates-ave",
+      "name": "Old Bergen Rd / Gates Ave",
+      "lat": 40.69209,
+      "lon": -74.09669000000001,
+      "lines": ["87"],
+      "platformIds": ["21028", "21046"],
+      "departureRouteIds": ["80", "81", "87"]
+    },
+    {
+      "id": "old-bergen-rd-linden-ave",
+      "schematicId": "old-bergen-rd-linden-ave",
+      "name": "Old Bergen Rd / Linden Ave",
+      "lat": 40.69681000000001,
+      "lon": -74.09308,
+      "lines": ["87"],
+      "platformIds": ["21033", "21040"],
+      "departureRouteIds": ["8", "87"]
+    },
+    {
+      "id": "orient-way-rutherford-station",
+      "schematicId": "orient-way-rutherford-station",
+      "name": "Orient Way / Rutherford Station",
+      "lat": 40.8284,
+      "lon": -74.10096,
+      "lines": ["190"],
+      "platformIds": ["13475", "13496"],
+      "departureRouteIds": ["190", "76"]
+    },
+    {
+      "id": "palisade-ave-franklin-st",
+      "schematicId": "palisade-ave-franklin-st",
+      "name": "Palisade Ave / Franklin St",
+      "lat": 40.74114,
+      "lon": -74.04606000000001,
+      "lines": ["87"],
+      "platformIds": ["21058", "21070"],
+      "departureRouteIds": ["123", "84", "86", "87"]
+    },
+    {
+      "id": "passaic-main-ave",
+      "schematicId": "passaic-main-ave",
+      "name": "Passaic Main Ave",
+      "lat": 40.86279,
+      "lon": -74.12745000000001,
+      "lines": ["190"],
+      "platformIds": ["27099", "27112"],
+      "departureRouteIds": ["161", "190", "702", "703", "705", "707", "74", "744", "758", "780"]
+    },
+    {
+      "id": "port-authority-bus-terminal",
+      "schematicId": "port-authority-bus-terminal",
+      "name": "Port Authority Bus Terminal",
+      "lat": 40.75621,
+      "lon": -73.991,
+      "lines": ["126", "128", "190"],
+      "platformIds": [
+        "26229-..",
+        "26229-200_1",
+        "26229-200_2",
+        "26229-200_3",
+        "26229-201_1",
+        "26229-201_3",
+        "26229-202_1",
+        "26229-203_1",
+        "26229-204_1",
+        "26229-205_1",
+        "26229-206_1",
+        "26229-206_2",
+        "26229-206_3",
+        "26229-207_1",
+        "26229-207_2",
+        "26229-207_3",
+        "26229-210_1",
+        "26229-210_3",
+        "26229-211_1",
+        "26229-212_1",
+        "26229-212_2",
+        "26229-213_1",
+        "26229-213_3",
+        "26229-214_1",
+        "26229-214_3",
+        "26229-220_1",
+        "26229-220_2",
+        "26229-220_3",
+        "26229-221_1",
+        "26229-221_3",
+        "26229-221_4",
+        "26229-222_1",
+        "26229-222_2",
+        "26229-222_3",
+        "26229-223_1",
+        "26229-223_2",
+        "26229-223_3",
+        "26229-224_1",
+        "26229-224_2",
+        "26229-224_3",
+        "26229-224_4",
+        "26229-230_1",
+        "26229-231_1",
+        "26229-232_1",
+        "26229-232_2",
+        "26229-233_1",
+        "26229-233_2",
+        "26229-234_1",
+        "26229-234_2",
+        "26229-234_4",
+        "26229-301",
+        "26229-302",
+        "26229-303",
+        "26229-304",
+        "26229-305",
+        "26229-306",
+        "26229-307",
+        "26229-308",
+        "26229-309",
+        "26229-310",
+        "26229-311",
+        "26229-312",
+        "26229-313",
+        "26229-314",
+        "26229-315",
+        "26229-316",
+        "26229-317",
+        "26229-318",
+        "26229-319",
+        "26229-320",
+        "26229-321",
+        "26229-322",
+        "26229-323",
+        "26229-324",
+        "26229-325",
+        "26229-326",
+        "26229-418",
+        "26229-420",
+        "26229-53",
+        "26229-54",
+        "26229-55",
+        "26229-75",
+        "26229-76",
+        "26229-77",
+        "26229-78",
+        "26229-79",
+        "26229-80",
+        "26229-81",
+        "31858",
+        "31921-..",
+        "31921-208_1",
+        "31921-208_2",
+        "31921-315"
+      ],
+      "departureRouteIds": [
+        "101",
+        "102",
+        "105",
+        "107",
+        "108",
+        "109",
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "119",
+        "121",
+        "122",
+        "123",
+        "124",
+        "125",
+        "126",
+        "127",
+        "128",
+        "129",
+        "130",
+        "131",
+        "132",
+        "133",
+        "135",
+        "136",
+        "137",
+        "138",
+        "139",
+        "144",
+        "145",
+        "148",
+        "151",
+        "153",
+        "154",
+        "155",
+        "156",
+        "157",
+        "158",
+        "159",
+        "160",
+        "161",
+        "162",
+        "163",
+        "164",
+        "165",
+        "166",
+        "167",
+        "168",
+        "177",
+        "190",
+        "191",
+        "192",
+        "193",
+        "194",
+        "195",
+        "196",
+        "197",
+        "198",
+        "199",
+        "319",
+        "320",
+        "321",
+        "324",
+        "355"
+      ]
+    },
+    {
+      "id": "paterson-plank-rd-secaucus",
+      "schematicId": "paterson-plank-rd-secaucus",
+      "name": "Secaucus Town Center",
+      "lat": 40.78807,
+      "lon": -74.05475000000001,
+      "lines": ["190"],
+      "platformIds": ["21611", "21616"],
+      "departureRouteIds": ["122", "129", "190", "2"]
+    },
+    {
+      "id": "springfield-ave-43rd-st",
+      "schematicId": "springfield-ave-43rd-st",
+      "name": "Springfield Ave / 43rd St",
+      "lat": 40.72364,
+      "lon": -74.24810000000001,
+      "lines": ["25"],
+      "platformIds": ["17861", "17888"],
+      "departureRouteIds": ["25", "375", "70"]
+    },
+    {
+      "id": "springfield-ave-bergen-st",
+      "schematicId": "springfield-ave-bergen-st",
+      "name": "Springfield Ave / Bergen St",
+      "lat": 40.73313,
+      "lon": -74.19568000000001,
+      "lines": ["25"],
+      "platformIds": ["18993", "19011"],
+      "departureRouteIds": ["25", "361", "375", "go25"]
+    },
+    {
+      "id": "springfield-ave-18th-st",
+      "schematicId": "springfield-ave-18th-st",
+      "name": "Springfield Ave / S 18th St",
+      "lat": 40.72993,
+      "lon": -74.21262,
+      "lines": ["25"],
+      "platformIds": ["18983", "19020"],
+      "departureRouteIds": ["25", "375", "go25"]
+    },
+    {
+      "id": "st-josephs-hospital",
+      "schematicId": "st-josephs-hospital",
+      "name": "St Joseph's Hospital",
+      "lat": 40.90182,
+      "lon": -74.16612,
+      "lines": ["190"],
+      "platformIds": ["27334", "31136"],
+      "departureRouteIds": ["190", "702", "707", "72", "74"]
+    },
+    {
+      "id": "us-1-9-north-ave",
+      "schematicId": "us-1-9-north-ave",
+      "name": "US 1&9 / North Ave",
+      "lat": 40.67703,
+      "lon": -74.19708,
+      "lines": ["62"],
+      "platformIds": ["28766", "28768"],
+      "departureRouteIds": ["62"]
+    },
+    {
+      "id": "van-houten-ave-river-dr",
+      "schematicId": "van-houten-ave-river-dr",
+      "name": "Van Houten Ave / River Dr",
+      "lat": 40.84452,
+      "lon": -74.12379,
+      "lines": ["190"],
+      "platformIds": ["27166", "27176"],
+      "departureRouteIds": ["190"]
+    },
+    {
+      "id": "washington-st-4th-st",
+      "schematicId": "washington-st-4th-st",
+      "name": "Washington St / 4th St",
+      "lat": 40.74027,
+      "lon": -74.02997,
+      "lines": ["126"],
+      "platformIds": ["20509", "20519"],
+      "departureRouteIds": ["126", "22", "89"]
+    },
+    {
+      "id": "washington-st-8th-st",
+      "schematicId": "washington-st-8th-st",
+      "name": "Washington St / 8th St",
+      "lat": 40.745,
+      "lon": -74.02853,
+      "lines": ["126"],
+      "platformIds": ["20511", "20517"],
+      "departureRouteIds": ["126", "22", "89"]
+    },
+    {
+      "id": "willow-ave-19th-st",
+      "schematicId": "willow-ave-19th-st",
+      "name": "Willow Ave / 19th St",
+      "lat": 40.75981,
+      "lon": -74.02775000000001,
+      "lines": ["126"],
+      "platformIds": ["21853", "21854"],
+      "departureRouteIds": ["119", "126", "89"]
+    }
+  ]
+}
