@@ -735,44 +735,6 @@
     ]
   },
   {
-    "id": "ac-transit-bart-tri-delta-transit-pittsburgpointbart",
-    "endpoints": [
-      {
-        "agencyId": "ac-transit",
-        "stationName": "Pittsburg/Bay Point BART",
-        "feedStopIds": [
-          "5939"
-        ]
-      },
-      {
-        "agencyId": "bart",
-        "stationName": "Pittsburg / Bay Point",
-        "stationId": "pittsburg-bay-point"
-      },
-      {
-        "agencyId": "tri-delta-transit",
-        "stationName": "Pittsburg/Bay Point BART",
-        "stationId": "pittsburg-bay-point-bart",
-        "feedStopIds": [
-          "162",
-          "163",
-          "164",
-          "625"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "tri-delta-transit": {
-        "dx": 59.5,
-        "dy": 28
-      },
-      "bart": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
-  },
-  {
     "id": "ac-transit-bart-rockridgebart",
     "endpoints": [
       {
@@ -995,6 +957,44 @@
       },
       "ac-transit": {
         "dx": -53.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ac-transit-bart-tri-delta-transit-pittsburgpointbart",
+    "endpoints": [
+      {
+        "agencyId": "ac-transit",
+        "stationName": "Pittsburg/Bay Point BART",
+        "feedStopIds": [
+          "5939"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Pittsburg / Bay Point",
+        "stationId": "pittsburg-bay-point"
+      },
+      {
+        "agencyId": "tri-delta-transit",
+        "stationName": "Pittsburg/Bay Point BART",
+        "stationId": "pittsburg-bay-point-bart",
+        "feedStopIds": [
+          "162",
+          "163",
+          "164",
+          "625"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "tri-delta-transit": {
+        "dx": 59.5,
+        "dy": 28
+      },
+      "bart": {
+        "dx": 0,
         "dy": -28
       }
     }
@@ -2431,6 +2431,23 @@
     }
   },
   {
+    "id": "bart-soltrans-northconcordmartinez",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "North Concord / Martinez",
+        "stationId": "north-concord-martinez"
+      },
+      {
+        "agencyId": "soltrans",
+        "stationName": "North Concord Station",
+        "feedStopIds": [
+          "578"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bart-soltrans-tri-delta-transit-concord",
     "endpoints": [
       {
@@ -2465,23 +2482,6 @@
         "layout": "vertical"
       }
     }
-  },
-  {
-    "id": "bart-soltrans-northconcordmartinez",
-    "endpoints": [
-      {
-        "agencyId": "bart",
-        "stationName": "North Concord / Martinez",
-        "stationId": "north-concord-martinez"
-      },
-      {
-        "agencyId": "soltrans",
-        "stationName": "North Concord Station",
-        "feedStopIds": [
-          "578"
-        ]
-      }
-    ]
   },
   {
     "id": "bart-tri-delta-transit-antioch",
@@ -2988,6 +2988,178 @@
         ]
       }
     ]
+  },
+  {
+    "id": "beaumont-transit-flixbus-us-metrolink-mountain-transit-riverside-transit-sunline-transit-victor-valley-transit-sanbernardinotransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "beaumont-transit",
+        "stationName": "San Bernardino Transit Center",
+        "stationId": "san-bernardino"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "San Bernardino Downtown Transit Center",
+        "feedStopIds": [
+          "211dd3c5-6b7b-4fec-9d51-ca64cadecb59"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "San Bernardino - Downtown",
+        "stationId": "san-bernardino-downtown"
+      },
+      {
+        "agencyId": "mountain-transit",
+        "stationName": "SB Transit Center",
+        "stationId": "sb-transit-center"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "San Bernardino Transit Center",
+        "feedStopIds": [
+          "2814"
+        ]
+      },
+      {
+        "agencyId": "sunline-transit",
+        "stationName": "San Bernardino Transit Center",
+        "stationId": "san-bernardino"
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "San Bernardino Transit Center",
+        "stationId": "sb-transit"
+      }
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": 0,
+        "dy": 68,
+        "layout": "vertical"
+      },
+      "mountain-transit": {
+        "dx": 0,
+        "dy": -68,
+        "layout": "vertical"
+      },
+      "beaumont-transit": {
+        "dx": 0,
+        "dy": 60,
+        "layout": "vertical"
+      },
+      "sunline-transit": {
+        "dx": 0,
+        "dy": 60,
+        "layout": "vertical"
+      },
+      "victor-valley-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "beaumont-transit-metrolink-redlandstransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "beaumont-transit",
+        "stationName": "Redlands Transit Center",
+        "stationId": "redlands",
+        "feedStopIds": [
+          "2619745",
+          "2619746"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Redlands - Downtown",
+        "stationId": "redlands-downtown"
+      }
+    ],
+    "badgeOffsets": {
+      "beaumont-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "metrolink": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "beaumont-transit-riverside-transit-beaumontfirst",
+    "endpoints": [
+      {
+        "agencyId": "beaumont-transit",
+        "stationName": "1st Street and Beaumont Ave",
+        "feedStopIds": [
+          "4208656"
+        ]
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Beaumont & First",
+        "stationId": "beaumont"
+      }
+    ]
+  },
+  {
+    "id": "beaumont-transit-riverside-transit-lomalindavahospital",
+    "endpoints": [
+      {
+        "agencyId": "beaumont-transit",
+        "stationName": "Loma Linda VA Hospital",
+        "stationId": "loma-linda-va"
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "Benton + Prospect/ V.A. Hospital",
+        "feedStopIds": [
+          "1511"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beaumont-transit-riverside-transit-sunline-transit-walmart",
+    "endpoints": [
+      {
+        "agencyId": "beaumont-transit",
+        "stationName": "Walmart",
+        "stationId": "walmart",
+        "feedStopIds": [
+          "11677",
+          "11679",
+          "4258965",
+          "4258966"
+        ]
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "2nd St. 1540 at Walmart",
+        "feedStopIds": [
+          "1829",
+          "1830"
+        ]
+      },
+      {
+        "agencyId": "sunline-transit",
+        "stationName": "Beaumont",
+        "stationId": "beaumont"
+      }
+    ],
+    "badgeOffsets": {
+      "beaumont-transit": {
+        "dx": 0,
+        "dy": 44
+      },
+      "sunline-transit": {
+        "dx": 99.7,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "big-blue-bus-culver-citybus-bristolcentinela",
@@ -9091,6 +9263,64 @@
     }
   },
   {
+    "id": "golden-gate-transit-mendocino-transit-santa-rosa-citybus-sonoma-county-transit-santarosatransitmall",
+    "endpoints": [
+      {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Santa Rosa Transit Mall",
+        "stationId": "santa-rosa-transit-mall"
+      },
+      {
+        "agencyId": "mendocino-transit",
+        "stationName": "Santa Rosa Transit Mall",
+        "stationId": "santa-rosa-transit-mall"
+      },
+      {
+        "agencyId": "santa-rosa-citybus",
+        "stationName": "Downtown Transit Mall",
+        "stationId": "transit-mall",
+        "feedStopIds": [
+          "10114325",
+          "10114326",
+          "8811575",
+          "8812336",
+          "8814117",
+          "9542042"
+        ]
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Santa Rosa Transit Mall",
+        "stationId": "santa-rosa-mall",
+        "feedStopIds": [
+          "11657311",
+          "11663448"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sonoma-county-transit": {
+        "dx": -86,
+        "dy": -28,
+        "layout": "vertical"
+      },
+      "santa-rosa-citybus": {
+        "dx": -86,
+        "dy": 68,
+        "layout": "vertical"
+      },
+      "mendocino-transit": {
+        "dx": 0,
+        "dy": 36
+      },
+      "golden-gate-transit": {
+        "dx": -65,
+        "dy": -28,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
     "id": "golden-gate-transit-petaluma-transit-smart-sonoma-county-transit-petalumacopelandsttransitmall",
     "endpoints": [
       {
@@ -9286,64 +9516,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "golden-gate-transit-mendocino-transit-santa-rosa-citybus-sonoma-county-transit-santarosatransitmall",
-    "endpoints": [
-      {
-        "agencyId": "golden-gate-transit",
-        "stationName": "Santa Rosa Transit Mall",
-        "stationId": "santa-rosa-transit-mall"
-      },
-      {
-        "agencyId": "mendocino-transit",
-        "stationName": "Santa Rosa Transit Mall",
-        "stationId": "santa-rosa-transit-mall"
-      },
-      {
-        "agencyId": "santa-rosa-citybus",
-        "stationName": "Downtown Transit Mall",
-        "stationId": "transit-mall",
-        "feedStopIds": [
-          "10114325",
-          "10114326",
-          "8811575",
-          "8812336",
-          "8814117",
-          "9542042"
-        ]
-      },
-      {
-        "agencyId": "sonoma-county-transit",
-        "stationName": "Santa Rosa Transit Mall",
-        "stationId": "santa-rosa-mall",
-        "feedStopIds": [
-          "11657311",
-          "11663448"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "sonoma-county-transit": {
-        "dx": -86,
-        "dy": -28,
-        "layout": "vertical"
-      },
-      "santa-rosa-citybus": {
-        "dx": -86,
-        "dy": 68,
-        "layout": "vertical"
-      },
-      "mendocino-transit": {
-        "dx": 0,
-        "dy": 36
-      },
-      "golden-gate-transit": {
-        "dx": -65,
-        "dy": -28,
-        "layout": "vertical"
-      }
-    }
   },
   {
     "id": "golden-gate-transit-sf-muni-batterystbroadway",
@@ -12470,6 +12642,40 @@
     }
   },
   {
+    "id": "mendocino-transit-smart-sonoma-county-transit-sonomacountyairport",
+    "endpoints": [
+      {
+        "agencyId": "mendocino-transit",
+        "stationName": "Sonoma County Airport",
+        "stationId": "sonoma-county-airport"
+      },
+      {
+        "agencyId": "smart",
+        "stationName": "Sonoma County Airport",
+        "stationId": "sonoma-county-airport"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Airport Blvd & SMART Station",
+        "feedStopIds": [
+          "11676789",
+          "11676790",
+          "11677108"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mendocino-transit": {
+        "dx": -59.35,
+        "dy": 0
+      },
+      "smart": {
+        "dx": 49.65,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "mendocino-transit-sonoma-county-transit-sebastopoltransithub",
     "endpoints": [
       {
@@ -14238,24 +14444,6 @@
     }
   },
   {
-    "id": "riverside-transit-sunline-transit-beaumont",
-    "endpoints": [
-      {
-        "agencyId": "riverside-transit",
-        "stationName": "2nd St. 1540 at Walmart",
-        "feedStopIds": [
-          "1829",
-          "1830"
-        ]
-      },
-      {
-        "agencyId": "sunline-transit",
-        "stationName": "Beaumont",
-        "stationId": "beaumont"
-      }
-    ]
-  },
-  {
     "id": "roseville-transit-san-joaquin-rtd-yolobus-downtownsacramento-b66be94cb0fc",
     "endpoints": [
       {
@@ -15733,40 +15921,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "mendocino-transit-smart-sonoma-county-transit-sonomacountyairport",
-    "endpoints": [
-      {
-        "agencyId": "mendocino-transit",
-        "stationName": "Sonoma County Airport",
-        "stationId": "sonoma-county-airport"
-      },
-      {
-        "agencyId": "smart",
-        "stationName": "Sonoma County Airport",
-        "stationId": "sonoma-county-airport"
-      },
-      {
-        "agencyId": "sonoma-county-transit",
-        "stationName": "Airport Blvd & SMART Station",
-        "feedStopIds": [
-          "11676789",
-          "11676790",
-          "11677108"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "mendocino-transit": {
-        "dx": -59.35,
-        "dy": 0
-      },
-      "smart": {
-        "dx": 49.65,
-        "dy": -28
-      }
-    }
   },
   {
     "id": "smart-sonoma-county-transit-windsor",
