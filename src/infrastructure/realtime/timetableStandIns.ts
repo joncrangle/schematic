@@ -2,6 +2,7 @@ import * as Effect from "effect/Effect";
 import type { ScheduledCall, ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
 import { TIMETABLE_HORIZON_MS } from "~/domain/surface/timetabledTimes";
 import type { ArrivalPrediction } from "~/domain/surface/types";
+import { LATE_MS } from "./untrackedTrips";
 
 /** A live estimate and a call of its stop and route this close are one bus. */
 const SAME_BUS_MS = 10 * 60_000;
@@ -87,6 +88,47 @@ export function withTimetableStandIns(
     }
   }
   return listed;
+}
+
+/**
+ * The timetable's calls for stops whose live read failed, without those a live row still stands
+ * for. A bus may be running late unseen, so its call outlasts its time.
+ */
+export function outageDepartures(
+  live: readonly ArrivalPrediction[],
+  calls: readonly ScheduledCall[],
+  now: number,
+): (ArrivalPrediction & { readonly stopId: string })[] {
+  const free = new Set(calls.filter(({ boardable }) => boardable));
+  const byPlace = new Map<string, ScheduledCall[]>();
+  for (const call of free) {
+    const place = byPlace.get(placeOf(call));
+    if (place) place.push(call);
+    else byPlace.set(placeOf(call), [call]);
+  }
+  const claim = (row: ArrivalPrediction, reach: number, tripId?: string) => {
+    const gap = (call: ScheduledCall) => Math.abs(call.time - row.predictedTime);
+    const [nearest] = (byPlace.get(placeOf(row)) ?? [])
+      .filter(
+        (call) =>
+          free.has(call) && (tripId === undefined || call.tripId === tripId) && gap(call) <= reach,
+      )
+      .sort((a, b) => gap(a) - gap(b));
+    return nearest !== undefined && free.delete(nearest);
+  };
+  // A bus that names its trip takes that call first, however late it runs.
+  const unnamed = live.filter(
+    (row) => row.predictedTime > now && !claim(row, TIMETABLE_HORIZON_MS, row.staticTripId ?? row.tripId),
+  );
+  for (const row of unnamed) claim(row, SAME_BUS_MS);
+  return [...free]
+    .filter(({ time }) => time > now - LATE_MS && time <= now + TIMETABLE_HORIZON_MS)
+    .map((call) => ({
+      ...timetabledCallRow(call),
+      stopId: call.stopId,
+      departureConfirmed: true,
+      departureHold: { graceMs: LATE_MS },
+    }));
 }
 
 /** Swaps estimates past a feed's `liveWithinMinutes` for the timetable's times. */

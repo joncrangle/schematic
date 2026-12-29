@@ -631,6 +631,17 @@ else since the poll began, so one slow document never blocks the others. This ap
 every feed with `pollIntervalSeconds`, so always declare it. Per-stop JSON boards remember
 a silent host the same way. AnyRide stop calls don't yet.
 
+Two opt-in settings suit a stop board whose server often stalls. They work on `connexionz`, `infoweb`,
+`coachtracker_boards`, `arrival_pages`, `route_stop_etas` and `rt_predictions`:
+
+- **`timetableDuringOutage: true`** lists the timetable while a stop's live read fails or is partial.
+  Its next three hours of calls show dashed, never as live, and the board is marked stale. Live times
+  already read stay for up to three minutes, never past their own time, and take the place of their
+  own calls. A call stays up to ten minutes past its time, since a late bus can't be seen. A trip the
+  board had called canceled is listed too, because a failed read can't say so.
+- **`requestTimeoutMs`** replaces the 7.5-second limit on each request. Set it from measured answers,
+  because a slower one is lost and the source is then left alone for 30 seconds.
+
 An agency whose alert sources all fail answers its snapshot with HTTP 200,
 `freshness: "unavailable"` and no alerts. That is never an all-clear, and an open app keeps
 the notices it already shows, marked stale.

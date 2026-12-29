@@ -221,6 +221,11 @@ export function createGenericGtfsRealtimeSource(
     };
   }
   const networkFeed = resolveNetworkDocumentFeed(opts.feeds);
+  const boardOptions = {
+    ...opts,
+    requestTimeoutMs:
+      networkFeed && "requestTimeoutMs" in networkFeed ? networkFeed.requestTimeoutMs : undefined,
+  };
   if (networkFeed?.kind === "samsara_boards")
     return createSamsaraRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "cityway")
@@ -236,19 +241,19 @@ export function createGenericGtfsRealtimeSource(
   if (networkFeed?.kind === "tripspark")
     return createTripSparkRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "infoweb")
-    return createInfoWebRealtimeSource({ ...opts, feed: networkFeed });
+    return createInfoWebRealtimeSource({ ...boardOptions, feed: networkFeed });
   if (networkFeed?.kind === "coachtracker_boards")
-    return createCoachTrackerRealtimeSource({ ...opts, feed: networkFeed });
+    return createCoachTrackerRealtimeSource({ ...boardOptions, feed: networkFeed });
   if (networkFeed?.kind === "arrival_pages")
-    return createArrivalPagesRealtimeSource({ ...opts, feed: networkFeed });
+    return createArrivalPagesRealtimeSource({ ...boardOptions, feed: networkFeed });
   if (networkFeed?.kind === "route_stop_etas")
-    return createRouteStopEtasRealtimeSource({ ...opts, feed: networkFeed });
+    return createRouteStopEtasRealtimeSource({ ...boardOptions, feed: networkFeed });
   if (networkFeed?.kind === "rt_predictions")
-    return createRtPredictionsRealtimeSource({ ...opts, feed: networkFeed });
+    return createRtPredictionsRealtimeSource({ ...boardOptions, feed: networkFeed });
   if (networkFeed?.kind === "bustime")
     return createBusTimeRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "connexionz")
-    return createConnexionzRealtimeSource({ ...opts, feed: networkFeed });
+    return createConnexionzRealtimeSource({ ...boardOptions, feed: networkFeed });
   if (networkFeed?.kind === "transloc")
     return createTranslocRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "downtowner")
