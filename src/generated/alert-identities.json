@@ -1986,6 +1986,29 @@
       },
       "tripBuckets": 1
     },
+    "embark": {
+      "sourceHash": "2836ec93d25fb6ef80e8f80e2dbfa6b1b7a6974e818c300fe2da3eea4a2719b8",
+      "generation": "38c3bd19868d7330f1cb20f79b4a57870939dc56ced3bf7b4b86f4cf183470de",
+      "trips": {
+        "0": {
+          "hash": "50e623a2b989edcddca70729f588c3da03b71b9c04c7163b9dccfa5adaca56ba",
+          "bytes": 49901
+        },
+        "1": {
+          "hash": "16c53812cadc3b489cbed068b1796aacccb6cdec0c1dcc6d90d011e42abf048d",
+          "bytes": 49900
+        },
+        "2": {
+          "hash": "b4815759db51050d070da9771c74de9a05a071209d2893bc0192f4fdafd4311c",
+          "bytes": 51316
+        },
+        "3": {
+          "hash": "daef672a25cadeebbe10cffeb38214be66ada95ff19cd7f77f8aba17d50c9813",
+          "bytes": 49363
+        }
+      },
+      "tripBuckets": 4
+    },
     "emta": {
       "sourceHash": "c0727528aaa652b5324e7810c501f250fa5d42b245bb42f9c2ba55d5338630ea",
       "generation": "567f81404dd466f41b97cf07c5f66332b33f5a91ca56a40234d46cf0d679bb32",
