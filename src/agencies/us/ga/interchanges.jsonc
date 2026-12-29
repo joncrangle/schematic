@@ -21,6 +21,23 @@
     ]
   },
   {
+    "id": "chatham-area-transit-flixbus-us-jmrtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "chatham-area-transit",
+        "stationName": "JMR Transit Center",
+        "stationId": "jmr-transit-center"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Savannah Bus Station",
+        "feedStopIds": [
+          "ece9e7e2-8dd3-4d4b-b84c-c145ff88646e"
+        ]
+      }
+    ]
+  },
+  {
     "id": "cobblinc-connect-douglas-sixflagsovergeorgia-746644ae43b6",
     "endpoints": [
       {

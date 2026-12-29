@@ -1139,6 +1139,17 @@
       },
       "tripBuckets": 1
     },
+    "chatham-area-transit": {
+      "sourceHash": "06e0c19a3a1e5ce2a583a3be9f6332f2184794b0bb46fa247e36e44d1681e06d",
+      "generation": "a7063d9f69225d271db9e9a95124fee6ae190a7b696075b196b5724105469945",
+      "trips": {
+        "0": {
+          "hash": "8a7e83b6971ca9d1a61cdfb6eae219f1acab00843bfb228f997799032151ff66",
+          "bytes": 21156
+        }
+      },
+      "tripBuckets": 1
+    },
     "chattanooga-carta": {
       "sourceHash": "b74dd21ac6b99b3df6122e09a5b938660166806056029176dbd4dee237f9a65b",
       "generation": "b0c3870fd84360f89293518621eea963033b24d389b2d48d35332cef91c8de51",
