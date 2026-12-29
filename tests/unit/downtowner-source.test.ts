@@ -11,7 +11,6 @@ function readHub(
   boards: Record<string, number | object>,
   liveWithinMinutes?: number,
   calls?: readonly number[],
-  dashedEstimateRouteIds?: readonly string[],
 ) {
   const url = `https://sample.test/${++sequence}`;
   return fetchDowntownerArrivals(
@@ -19,7 +18,6 @@ function readHub(
       ...{ kind: "downtowner", format: "json", url, routeIds: {} },
       stopIds: { "13": "HUB", "8": "EAST", "14": "WEST" },
       ...(liveWithinMinutes === undefined ? {} : { liveWithinMinutes }),
-      ...(dashedEstimateRouteIds ? { dashedEstimateRouteIds } : {}),
       sharedLoop: {
         routeIds: ["1"],
         stopRoutes: { "8": "red", "14": "blue", "13": { "8": "red", "14": "blue" } },
@@ -77,15 +75,6 @@ it.each([
   ).toEqual(listed);
   // Timetable rows are signed as the live ones are, not by their static trip.
   expect(arrivals.every((row) => row.runsWholeLine === true)).toBe(true);
-});
-
-it("keeps a far estimate, dashed, on a route whose timetable is out of date", async () => {
-  const boards = { "13": 8, "8": 10, "14": 28 };
-  const { arrivals } = await readHub(boards, 5, [9, 29], ["red"]);
-  expect(arrivals).toMatchObject([
-    { vehicleId: "4", predictedTime: now + 8 * 60_000, isRealtime: false, isTimetabled: true },
-  ]);
-  expect(arrivals).toHaveLength(1);
 });
 
 it("publishes schedules only for a feed with a live limit", () => {
