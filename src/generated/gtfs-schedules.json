@@ -199,6 +199,27 @@
         ]
       }
     },
+    "banning-connect": {
+      "sourceHash": "6b3a8bd233a19929dc49677679485cb1cf949c984043545184d6905a3cb8e0c8",
+      "serviceDates": {
+        "from": "20260914",
+        "to": "20270502"
+      },
+      "packs": [
+        {
+          "hash": "56a66c4f486380a2527a3d99adf4185ac7b14959803e6a0b7e1555314f804fd2",
+          "bytes": 27755
+        }
+      ],
+      "routes": {
+        "355": [
+          0
+        ],
+        "6820": [
+          0
+        ]
+      }
+    },
     "bettendorf-transit": {
       "sourceHash": "da82d9996f5f2fa664df8913f6545d8ee952d132025d3bc37e6fb8a521176ea1",
       "serviceDates": {
