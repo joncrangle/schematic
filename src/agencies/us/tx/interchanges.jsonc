@@ -106,6 +106,62 @@
     ]
   },
   {
+    "id": "el-paso-eta-nmdot-park-and-ride-scrtd-sun-metro-westsidetransfercenter",
+    "endpoints": [
+      {
+        "agencyId": "el-paso-eta",
+        "stationName": "Westside Transfer Center",
+        "stationId": "westside-transfer-center-bay-a-remcon-cir-behind-walmart",
+        "feedStopIds": [
+          "151422",
+          "151911"
+        ]
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Westside El Paso",
+        "feedStopIds": [
+          "TL-66",
+          "TL-68"
+        ]
+      },
+      {
+        "agencyId": "scrtd",
+        "stationName": "Westside Transfer Center",
+        "stationId": "westside"
+      },
+      {
+        "agencyId": "sun-metro",
+        "stationName": "Westside TC",
+        "stationId": "westside-tc",
+        "feedStopIds": [
+          "4021",
+          "4022",
+          "4023",
+          "4024",
+          "4026",
+          "4145"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sun-metro": {
+        "dx": -75,
+        "dy": 48,
+        "layout": "vertical"
+      },
+      "el-paso-eta": {
+        "dx": 73,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "scrtd": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "el-paso-eta-scrtd-franklinsts2ndst",
     "endpoints": [
       {
@@ -149,54 +205,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "el-paso-eta-scrtd-sun-metro-westsidetransfercenter",
-    "endpoints": [
-      {
-        "agencyId": "el-paso-eta",
-        "stationName": "Westside Transfer Center",
-        "stationId": "westside-transfer-center-bay-a-remcon-cir-behind-walmart",
-        "feedStopIds": [
-          "151422",
-          "151911"
-        ]
-      },
-      {
-        "agencyId": "scrtd",
-        "stationName": "Westside Transfer Center",
-        "stationId": "westside"
-      },
-      {
-        "agencyId": "sun-metro",
-        "stationName": "Westside TC",
-        "stationId": "westside-tc",
-        "feedStopIds": [
-          "4021",
-          "4022",
-          "4023",
-          "4024",
-          "4026",
-          "4145"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "sun-metro": {
-        "dx": -75,
-        "dy": 48,
-        "layout": "vertical"
-      },
-      "el-paso-eta": {
-        "dx": 73,
-        "dy": -36,
-        "layout": "vertical"
-      },
-      "scrtd": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
   },
   {
     "id": "el-paso-eta-sun-metro-doniphandrmcclintockdr",

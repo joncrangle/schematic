@@ -4,13 +4,14 @@
 
 [
   {
-    "id": "abq-ride-amtrak-alvaradotransportationcenter",
+    "id": "abq-ride-amtrak-nmdot-park-and-ride-alvaradotransportationcenter",
     "endpoints": [
       {
         "agencyId": "abq-ride",
         "stationName": "Alvarado Transportation Center",
         "stationId": "alvarado",
         "feedStopIds": [
+          "1729",
           "3483",
           "4441",
           "4701",
@@ -26,6 +27,7 @@
           "6450",
           "6930",
           "6932",
+          "70131001",
           "70419001",
           "704230971",
           "704230972",
@@ -38,16 +40,26 @@
         "agencyId": "amtrak",
         "stationName": "Albuquerque",
         "stationId": "albuquerque"
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Alvarado Transportation Center",
+        "stationId": "alvarado"
       }
     ],
     "badgeOffsets": {
       "abq-ride": {
-        "dx": -67.2,
-        "dy": 28
+        "dx": 94,
+        "dy": -56,
+        "layout": "vertical"
       },
       "amtrak": {
         "dx": 0,
         "dy": -28
+      },
+      "nmdot-park-and-ride": {
+        "dx": 0,
+        "dy": 28
       }
     }
   },
@@ -87,7 +99,7 @@
     ]
   },
   {
-    "id": "atomic-city-transit-ncrtd-central15th",
+    "id": "atomic-city-transit-ncrtd-nmdot-park-and-ride-central15th",
     "endpoints": [
       {
         "agencyId": "atomic-city-transit",
@@ -100,11 +112,22 @@
         "feedStopIds": [
           "350"
         ]
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Knecht Street",
+        "feedStopIds": [
+          "TL-116",
+          "TL-211",
+          "TL-214",
+          "TL-231",
+          "TL-234"
+        ]
       }
     ]
   },
   {
-    "id": "atomic-city-transit-ncrtd-diamondtrinity",
+    "id": "atomic-city-transit-ncrtd-nmdot-park-and-ride-diamondtrinity",
     "endpoints": [
       {
         "agencyId": "atomic-city-transit",
@@ -117,11 +140,20 @@
         "feedStopIds": [
           "275"
         ]
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Los Alamos Medical Center (NB)",
+        "feedStopIds": [
+          "TL-114",
+          "TL-209",
+          "TL-229"
+        ]
       }
     ]
   },
   {
-    "id": "atomic-city-transit-ncrtd-transitcenter",
+    "id": "atomic-city-transit-ncrtd-nmdot-park-and-ride-transitcenter",
     "endpoints": [
       {
         "agencyId": "atomic-city-transit",
@@ -134,28 +166,36 @@
         "feedStopIds": [
           "172"
         ]
-      }
-    ]
-  },
-  {
-    "id": "atomic-city-transit-ncrtd-trinitydproad",
-    "endpoints": [
-      {
-        "agencyId": "atomic-city-transit",
-        "stationName": "Trinity & DP Road",
-        "stationId": "dp-road"
       },
       {
-        "agencyId": "ncrtd",
-        "stationName": "Trinity Drive & 7th Street",
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Tech Area 3",
+        "stationId": "tech-area-3",
         "feedStopIds": [
-          "278"
+          "TL-111",
+          "TL-113",
+          "TL-208",
+          "TL-217",
+          "TL-228",
+          "TL-237",
+          "TL-81",
+          "TL-83"
         ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "atomic-city-transit": {
+        "dx": -94.15,
+        "dy": 0
+      },
+      "nmdot-park-and-ride": {
+        "dx": 51.65,
+        "dy": -28
+      }
+    }
   },
   {
-    "id": "atomic-city-transit-ncrtd-trinityoppenheimer",
+    "id": "atomic-city-transit-ncrtd-nmdot-park-and-ride-trinityoppenheimer",
     "endpoints": [
       {
         "agencyId": "atomic-city-transit",
@@ -175,6 +215,68 @@
         "stationName": "Mesa Public Library",
         "feedStopIds": [
           "351"
+        ]
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Mesa Public Library",
+        "stationId": "mesa-library",
+        "feedStopIds": [
+          "TL-109",
+          "TL-115",
+          "TL-210",
+          "TL-212",
+          "TL-215",
+          "TL-230",
+          "TL-232",
+          "TL-235",
+          "TL-82"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "atomic-city-transit": {
+        "dx": 0,
+        "dy": 36
+      },
+      "nmdot-park-and-ride": {
+        "dx": -51.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "atomic-city-transit-ncrtd-trinitydproad",
+    "endpoints": [
+      {
+        "agencyId": "atomic-city-transit",
+        "stationName": "Trinity & DP Road",
+        "stationId": "dp-road"
+      },
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Trinity Drive & 7th Street",
+        "feedStopIds": [
+          "278"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atomic-city-transit-nmdot-park-and-ride-diamondtrinity",
+    "endpoints": [
+      {
+        "agencyId": "atomic-city-transit",
+        "stationName": "Diamond & Trinity",
+        "stationId": "diamond-trinity"
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Los Alamos Medical Center (SB)",
+        "feedStopIds": [
+          "TL-110",
+          "TL-216",
+          "TL-236"
         ]
       }
     ]
@@ -291,6 +393,253 @@
         ]
       }
     ]
+  },
+  {
+    "id": "ncrtd-nmdot-park-and-ride-anayacomplex",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Cerrillos Road & Camino Carlos Rey",
+        "feedStopIds": [
+          "142"
+        ]
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Anaya Complex",
+        "stationId": "anaya"
+      }
+    ]
+  },
+  {
+    "id": "ncrtd-nmdot-park-and-ride-citiesofgoldparkride",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Cities of Gold Park & Ride",
+        "stationId": "cities-of-gold"
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Pojoaque",
+        "stationId": "pojoaque",
+        "feedStopIds": [
+          "TL-106",
+          "TL-207",
+          "TL-218",
+          "TL-227",
+          "TL-238",
+          "TL-303",
+          "TL-311",
+          "TL-98"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "ncrtd": {
+        "dx": 90.15,
+        "dy": 0
+      },
+      "nmdot-park-and-ride": {
+        "dx": -70.9,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ncrtd-nmdot-park-and-ride-departmentofcorrections",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "State Corrections Central Administration",
+        "feedStopIds": [
+          "153"
+        ]
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Department of Corrections",
+        "stationId": "corrections"
+      }
+    ]
+  },
+  {
+    "id": "ncrtd-nmdot-park-and-ride-downtownsantafe-2ce32f1b6c7f",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Downtown Santa Fe",
+        "stationId": "sf-downtown",
+        "feedStopIds": [
+          "306",
+          "459",
+          "460",
+          "461",
+          "999"
+        ]
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Santa Fe Depot",
+        "stationId": "santa-fe-depot"
+      }
+    ],
+    "badgeOffsets": {
+      "ncrtd": {
+        "dx": 0,
+        "dy": -36
+      },
+      "nmdot-park-and-ride": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "ncrtd-nmdot-park-and-ride-downtownsantafe-4a87c69f6f88",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Downtown Santa Fe",
+        "stationId": "sf-downtown"
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Sandoval and Water",
+        "feedStopIds": [
+          "TL-314",
+          "TL-315",
+          "TL-316",
+          "TL-317"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ncrtd-nmdot-park-and-ride-espanolatransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Española Transit Center",
+        "stationId": "espanola"
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Española",
+        "stationId": "espanola",
+        "feedStopIds": [
+          "TL-112",
+          "TL-302",
+          "TL-97"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "ncrtd": {
+        "dx": -94.15,
+        "dy": 28
+      },
+      "nmdot-park-and-ride": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
+    "id": "ncrtd-nmdot-park-and-ride-nm599",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "NM 599 Station",
+        "feedStopIds": [
+          "149"
+        ]
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "NM 599 Station",
+        "stationId": "nm-599",
+        "feedStopIds": [
+          "TL-152",
+          "TL-166",
+          "TL-179",
+          "TL-187",
+          "TL-223",
+          "TL-243",
+          "TL-80",
+          "TL-84"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ncrtd-nmdot-park-and-ride-santafeplace",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Santa Fe Place Mall",
+        "feedStopIds": [
+          "158"
+        ]
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Santa Fe Place",
+        "stationId": "santa-fe-place"
+      }
+    ]
+  },
+  {
+    "id": "ncrtd-nmdot-park-and-ride-southcapitol",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "South Capitol Station",
+        "stationId": "south-capitol",
+        "feedStopIds": [
+          "12",
+          "131",
+          "162",
+          "200"
+        ]
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "South Capitol Station",
+        "stationId": "south-capitol",
+        "feedStopIds": [
+          "TL-101",
+          "TL-102",
+          "TL-103",
+          "TL-137",
+          "TL-138",
+          "TL-151",
+          "TL-167",
+          "TL-169",
+          "TL-204",
+          "TL-222",
+          "TL-224",
+          "TL-242",
+          "TL-306",
+          "TL-307",
+          "TL-308",
+          "TL-86",
+          "TL-87",
+          "TL-95",
+          "TL-96"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "ncrtd": {
+        "dx": -90.15,
+        "dy": -28
+      },
+      "nmdot-park-and-ride": {
+        "dx": -74.9,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "scrtd-sun-metro-mccombsus54",
