@@ -1,0 +1,2092 @@
+{
+  "viewBoxWidth": 1640,
+  "viewBoxHeight": 1486,
+  "lines": [
+    {
+      "id": "001",
+      "name": "1 Kenny / Livingston",
+      "color": "#1565C0",
+      "points": [
+        {
+          "x": 160,
+          "y": 120
+        },
+        {
+          "x": 340,
+          "y": 120
+        },
+        {
+          "x": 340,
+          "y": 220
+        },
+        {
+          "x": 688,
+          "y": 568
+        },
+        {
+          "x": 688,
+          "y": 1048
+        },
+        {
+          "x": 740,
+          "y": 1100
+        },
+        {
+          "x": 860,
+          "y": 1100
+        },
+        {
+          "x": 1480,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "002",
+      "name": "2 E Main / N High",
+      "color": "#2E7D32",
+      "points": [
+        {
+          "x": 700,
+          "y": 160
+        },
+        {
+          "x": 700,
+          "y": 1000
+        },
+        {
+          "x": 1500,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "007",
+      "name": "7 Mt Vernon",
+      "color": "#6A1B9A",
+      "points": [
+        {
+          "x": 722,
+          "y": 1000
+        },
+        {
+          "x": 722,
+          "y": 806
+        },
+        {
+          "x": 906,
+          "y": 806
+        },
+        {
+          "x": 1000,
+          "y": 712
+        },
+        {
+          "x": 1228,
+          "y": 712
+        },
+        {
+          "x": 1320,
+          "y": 620
+        },
+        {
+          "x": 1228,
+          "y": 712
+        },
+        {
+          "x": 1000,
+          "y": 712
+        },
+        {
+          "x": 1000,
+          "y": 600
+        },
+        {
+          "x": 1090,
+          "y": 510
+        },
+        {
+          "x": 1090,
+          "y": 436
+        },
+        {
+          "x": 1170,
+          "y": 356
+        },
+        {
+          "x": 1170,
+          "y": 300
+        },
+        {
+          "x": 1180,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "008",
+      "name": "8 Karl / S High / Parsons",
+      "color": "#C2410C",
+      "points": [
+        {
+          "x": 860,
+          "y": 100
+        },
+        {
+          "x": 860,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 620,
+          "y": 600
+        },
+        {
+          "x": 580,
+          "y": 640
+        },
+        {
+          "x": 580,
+          "y": 704
+        },
+        {
+          "x": 676,
+          "y": 800
+        },
+        {
+          "x": 676,
+          "y": 1400
+        },
+        {
+          "x": 760,
+          "y": 1400
+        },
+        {
+          "x": 860,
+          "y": 1300
+        },
+        {
+          "x": 860,
+          "y": 1100
+        },
+        {
+          "x": 768,
+          "y": 1100
+        },
+        {
+          "x": 676,
+          "y": 1008
+        }
+      ]
+    },
+    {
+      "id": "010",
+      "name": "10 E Broad / W Broad",
+      "color": "#00695C",
+      "points": [
+        {
+          "x": 120,
+          "y": 900
+        },
+        {
+          "x": 1500,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "023",
+      "name": "23 James / Stelzer",
+      "color": "#8D4E00",
+      "points": [
+        {
+          "x": 1180,
+          "y": 300
+        },
+        {
+          "x": 1180,
+          "y": 360
+        },
+        {
+          "x": 1100,
+          "y": 440
+        },
+        {
+          "x": 1100,
+          "y": 1140
+        },
+        {
+          "x": 1180,
+          "y": 1220
+        },
+        {
+          "x": 1260,
+          "y": 1300
+        }
+      ]
+    },
+    {
+      "id": "034",
+      "name": "34 Morse",
+      "color": "#AD1457",
+      "points": [
+        {
+          "x": 712,
+          "y": 160
+        },
+        {
+          "x": 712,
+          "y": 300
+        },
+        {
+          "x": 1420,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "101",
+      "name": "CMAX",
+      "color": "#AF272F",
+      "points": [
+        {
+          "x": 960,
+          "y": 40
+        },
+        {
+          "x": 960,
+          "y": 500
+        },
+        {
+          "x": 860,
+          "y": 600
+        },
+        {
+          "x": 860,
+          "y": 752
+        },
+        {
+          "x": 812,
+          "y": 800
+        },
+        {
+          "x": 712,
+          "y": 800
+        },
+        {
+          "x": 712,
+          "y": 1000
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "westview",
+      "name": "Westview Turnaround",
+      "x": 700,
+      "y": 160,
+      "lines": ["002", "034"],
+      "label": {
+        "x": 674,
+        "y": 160,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "morse-high",
+      "name": "Morse & High",
+      "x": 700,
+      "y": 300,
+      "lines": ["002", "034"],
+      "label": {
+        "x": 674,
+        "y": 300,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "high-north-broadway",
+      "name": "High & N Broadway",
+      "x": 700,
+      "y": 400,
+      "lines": ["002"],
+      "label": {
+        "x": 674,
+        "y": 400,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "high-hudson",
+      "name": "High & Hudson",
+      "x": 700,
+      "y": 500,
+      "lines": ["002"],
+      "label": {
+        "x": 726,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "campus",
+      "name": "High & Chittenden",
+      "x": 700,
+      "y": 600,
+      "lines": ["001", "002", "008"],
+      "label": {
+        "x": 720,
+        "y": 572,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "high-fifth",
+      "name": "High & 5th",
+      "x": 700,
+      "y": 700,
+      "lines": ["001", "002"],
+      "label": {
+        "x": 726,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "long-high",
+      "name": "Long & High",
+      "x": 700,
+      "y": 800,
+      "lines": ["001", "002", "007", "008", "101"],
+      "label": {
+        "x": 660,
+        "y": 800,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "broad-high",
+      "name": "Broad & High",
+      "x": 700,
+      "y": 900,
+      "lines": ["001", "002", "010", "101"],
+      "label": {
+        "x": 666,
+        "y": 876,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "high-mound",
+      "name": "High & Mound",
+      "x": 700,
+      "y": 1000,
+      "lines": ["001", "002", "007", "008", "101"],
+      "label": {
+        "x": 660,
+        "y": 1000,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "osu-dublin",
+      "name": "OSU Outpatient Care Dublin",
+      "x": 160,
+      "y": 120,
+      "lines": ["001"],
+      "label": {
+        "x": 180,
+        "y": 154,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sawmill-dublin-granville",
+      "name": "Sawmill & Dublin-Granville",
+      "x": 340,
+      "y": 120,
+      "lines": ["001"],
+      "label": {
+        "x": 366,
+        "y": 120,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bethel-dierker",
+      "name": "Bethel & Dierker",
+      "x": 400,
+      "y": 280,
+      "lines": ["001"],
+      "label": {
+        "x": 374,
+        "y": 280,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kenny-mccoy",
+      "name": "Kenny & McCoy",
+      "x": 480,
+      "y": 360,
+      "lines": ["001"],
+      "label": {
+        "x": 454,
+        "y": 360,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "riverside-hospital",
+      "name": "Riverside Hospital",
+      "x": 560,
+      "y": 440,
+      "lines": ["001"],
+      "label": {
+        "x": 534,
+        "y": 440,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lane-neil",
+      "name": "Lane & Neil",
+      "x": 640,
+      "y": 520,
+      "lines": ["001"],
+      "label": {
+        "x": 614,
+        "y": 520,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ohio-state-medical",
+      "name": "Neil & 10th",
+      "x": 580,
+      "y": 640,
+      "lines": ["008"],
+      "label": {
+        "x": 554,
+        "y": 640,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cleveland-11th",
+      "name": "Cleveland & 11th",
+      "x": 860,
+      "y": 600,
+      "lines": ["008", "101"],
+      "label": {
+        "x": 880,
+        "y": 628,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mcguffey-hudson",
+      "name": "McGuffey & Hudson",
+      "x": 860,
+      "y": 520,
+      "lines": ["008"],
+      "label": {
+        "x": 834,
+        "y": 520,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "karl-elmore",
+      "name": "Karl & Elmore",
+      "x": 860,
+      "y": 400,
+      "lines": ["008"],
+      "label": {
+        "x": 834,
+        "y": 400,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "morse-karl",
+      "name": "Morse & Karl",
+      "x": 860,
+      "y": 300,
+      "lines": ["008", "034"],
+      "label": {
+        "x": 840,
+        "y": 276,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "karl-161",
+      "name": "Karl & SR 161",
+      "x": 860,
+      "y": 200,
+      "lines": ["008"],
+      "label": {
+        "x": 834,
+        "y": 200,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "boardwalk",
+      "name": "Boardwalk & Shapter",
+      "x": 860,
+      "y": 100,
+      "lines": ["008"],
+      "label": {
+        "x": 834,
+        "y": 100,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cleveland-hudson",
+      "name": "Cleveland & Hudson",
+      "x": 960,
+      "y": 400,
+      "lines": ["101"],
+      "label": {
+        "x": 986,
+        "y": 400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "morse-cleveland",
+      "name": "Morse & Cleveland",
+      "x": 960,
+      "y": 300,
+      "lines": ["034", "101"],
+      "label": {
+        "x": 980,
+        "y": 328,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "northland",
+      "name": "Northland Transit Center",
+      "x": 960,
+      "y": 200,
+      "lines": ["101"],
+      "label": {
+        "x": 986,
+        "y": 200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-anns",
+      "name": "St. Ann's",
+      "x": 960,
+      "y": 120,
+      "lines": ["101"],
+      "label": {
+        "x": 986,
+        "y": 120,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "africa-road",
+      "name": "OhioHealth & Africa",
+      "x": 960,
+      "y": 40,
+      "lines": ["101"],
+      "label": {
+        "x": 986,
+        "y": 40,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "easton",
+      "name": "Easton Transit Center",
+      "x": 1180,
+      "y": 300,
+      "lines": ["007", "023", "034"],
+      "label": {
+        "x": 1180,
+        "y": 270,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "meijer-hamilton",
+      "name": "Hamilton & Chestnut Hill",
+      "x": 1420,
+      "y": 300,
+      "lines": ["034"],
+      "label": {
+        "x": 1420,
+        "y": 334,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mount-vernon-20th",
+      "name": "Mt Vernon & 20th",
+      "x": 840,
+      "y": 806,
+      "lines": ["007"],
+      "label": {
+        "x": 840,
+        "y": 840,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nelson-margaret",
+      "name": "Nelson & Margaret",
+      "x": 1000,
+      "y": 712,
+      "lines": ["007"],
+      "label": {
+        "x": 980,
+        "y": 688,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "John Glenn Airport",
+      "x": 1320,
+      "y": 620,
+      "lines": ["007"],
+      "label": {
+        "x": 1320,
+        "y": 590,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stelzer-mccutcheon",
+      "name": "Stelzer & McCutcheon",
+      "x": 1096,
+      "y": 460,
+      "lines": ["007", "023"],
+      "label": {
+        "x": 1122,
+        "y": 460,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stelzer-johnstown",
+      "name": "Stelzer & Johnstown",
+      "x": 1100,
+      "y": 580,
+      "lines": ["023"],
+      "label": {
+        "x": 1126,
+        "y": 580,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broad-james",
+      "name": "Broad & James",
+      "x": 1100,
+      "y": 900,
+      "lines": ["010", "023"],
+      "label": {
+        "x": 1120,
+        "y": 876,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-james",
+      "name": "Main & James",
+      "x": 1100,
+      "y": 1000,
+      "lines": ["002", "023"],
+      "label": {
+        "x": 1120,
+        "y": 976,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "livingston-james",
+      "name": "Livingston & James",
+      "x": 1100,
+      "y": 1100,
+      "lines": ["001", "023"],
+      "label": {
+        "x": 1080,
+        "y": 1128,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "courtright-groves",
+      "name": "Courtright & Groves",
+      "x": 1180,
+      "y": 1220,
+      "lines": ["023"],
+      "label": {
+        "x": 1206,
+        "y": 1220,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eastland",
+      "name": "Eastland Mall",
+      "x": 1260,
+      "y": 1300,
+      "lines": ["023"],
+      "label": {
+        "x": 1286,
+        "y": 1300,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "westwoods",
+      "name": "Westwoods Park & Ride",
+      "x": 120,
+      "y": 900,
+      "lines": ["010"],
+      "label": {
+        "x": 140,
+        "y": 934,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "westland",
+      "name": "Broad & Westland Mall",
+      "x": 260,
+      "y": 900,
+      "lines": ["010"],
+      "label": {
+        "x": 260,
+        "y": 870,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broad-hague",
+      "name": "Broad & Hague",
+      "x": 400,
+      "y": 900,
+      "lines": ["010"],
+      "label": {
+        "x": 400,
+        "y": 934,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broad-central",
+      "name": "Broad & Central",
+      "x": 540,
+      "y": 900,
+      "lines": ["010"],
+      "label": {
+        "x": 540,
+        "y": 934,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broad-ohio",
+      "name": "Broad & Ohio",
+      "x": 860,
+      "y": 900,
+      "lines": ["010"],
+      "label": {
+        "x": 860,
+        "y": 934,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broad-nelson",
+      "name": "Broad & Nelson",
+      "x": 980,
+      "y": 900,
+      "lines": ["010"],
+      "label": {
+        "x": 980,
+        "y": 870,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broad-hamilton",
+      "name": "Broad & Hamilton",
+      "x": 1240,
+      "y": 900,
+      "lines": ["010"],
+      "label": {
+        "x": 1240,
+        "y": 934,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mount-carmel-east",
+      "name": "Mount Carmel East",
+      "x": 1370,
+      "y": 900,
+      "lines": ["010"],
+      "label": {
+        "x": 1370,
+        "y": 870,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broad-limited",
+      "name": "Broad & Limited",
+      "x": 1500,
+      "y": 900,
+      "lines": ["010"],
+      "label": {
+        "x": 1500,
+        "y": 934,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-ohio",
+      "name": "Main & Ohio",
+      "x": 860,
+      "y": 1000,
+      "lines": ["002"],
+      "label": {
+        "x": 860,
+        "y": 1034,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "main-drexel",
+      "name": "Main & Drexel",
+      "x": 980,
+      "y": 1000,
+      "lines": ["002"],
+      "label": {
+        "x": 980,
+        "y": 970,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "main-hamilton",
+      "name": "Main & Hamilton",
+      "x": 1240,
+      "y": 1000,
+      "lines": ["002"],
+      "label": {
+        "x": 1240,
+        "y": 1034,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "main-brice",
+      "name": "Main & Brice",
+      "x": 1370,
+      "y": 1000,
+      "lines": ["002"],
+      "label": {
+        "x": 1370,
+        "y": 970,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "main-oak-valley",
+      "name": "Main & Oak Valley",
+      "x": 1500,
+      "y": 1000,
+      "lines": ["002"],
+      "label": {
+        "x": 1500,
+        "y": 1034,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "livingston-parsons",
+      "name": "Livingston & Parsons",
+      "x": 860,
+      "y": 1100,
+      "lines": ["001", "008"],
+      "label": {
+        "x": 880,
+        "y": 1076,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "livingston-hamilton",
+      "name": "Livingston & Hamilton",
+      "x": 1240,
+      "y": 1100,
+      "lines": ["001"],
+      "label": {
+        "x": 1246,
+        "y": 1072,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "reynoldsburg",
+      "name": "Reynoldsburg Park & Ride",
+      "x": 1480,
+      "y": 1100,
+      "lines": ["001"],
+      "label": {
+        "x": 1480,
+        "y": 1134,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "high-greenlawn",
+      "name": "High & Greenlawn",
+      "x": 676,
+      "y": 1140,
+      "lines": ["008"],
+      "label": {
+        "x": 650,
+        "y": 1140,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "high-hosack",
+      "name": "High & Hosack",
+      "x": 676,
+      "y": 1260,
+      "lines": ["008"],
+      "label": {
+        "x": 650,
+        "y": 1260,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "parsons-frebis",
+      "name": "Parsons & Frebis",
+      "x": 860,
+      "y": 1200,
+      "lines": ["008"],
+      "label": {
+        "x": 886,
+        "y": 1200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "parsons-groveport",
+      "name": "Parsons & Groveport",
+      "x": 860,
+      "y": 1300,
+      "lines": ["008"],
+      "label": {
+        "x": 886,
+        "y": 1300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "great-southern",
+      "name": "Great Southern Park & Ride",
+      "x": 676,
+      "y": 1400,
+      "lines": ["008"],
+      "label": {
+        "x": 650,
+        "y": 1400,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "001": [
+      "osu-dublin",
+      "sawmill-dublin-granville",
+      "bethel-dierker",
+      "kenny-mccoy",
+      "riverside-hospital",
+      "lane-neil",
+      "campus",
+      "high-fifth",
+      "long-high",
+      "broad-high",
+      "high-mound",
+      "livingston-parsons",
+      "livingston-james",
+      "livingston-hamilton",
+      "reynoldsburg"
+    ],
+    "002": [
+      "westview",
+      "morse-high",
+      "high-north-broadway",
+      "high-hudson",
+      "campus",
+      "high-fifth",
+      "long-high",
+      "broad-high",
+      "high-mound",
+      "main-ohio",
+      "main-drexel",
+      "main-james",
+      "main-hamilton",
+      "main-brice",
+      "main-oak-valley"
+    ],
+    "007": [
+      "high-mound",
+      "long-high",
+      "mount-vernon-20th",
+      "nelson-margaret",
+      "stelzer-mccutcheon",
+      "easton"
+    ],
+    "008": [
+      "boardwalk",
+      "karl-161",
+      "morse-karl",
+      "karl-elmore",
+      "mcguffey-hudson",
+      "cleveland-11th",
+      "campus",
+      "ohio-state-medical",
+      "long-high",
+      "high-mound",
+      "high-greenlawn",
+      "high-hosack",
+      "great-southern"
+    ],
+    "010": [
+      "westwoods",
+      "westland",
+      "broad-hague",
+      "broad-central",
+      "broad-high",
+      "broad-ohio",
+      "broad-nelson",
+      "broad-james",
+      "broad-hamilton",
+      "mount-carmel-east",
+      "broad-limited"
+    ],
+    "023": [
+      "easton",
+      "stelzer-mccutcheon",
+      "stelzer-johnstown",
+      "broad-james",
+      "main-james",
+      "livingston-james",
+      "courtright-groves",
+      "eastland"
+    ],
+    "034": ["westview", "morse-high", "morse-karl", "morse-cleveland", "easton", "meijer-hamilton"],
+    "101": [
+      "africa-road",
+      "st-anns",
+      "northland",
+      "morse-cleveland",
+      "cleveland-hudson",
+      "cleveland-11th",
+      "long-high",
+      "broad-high",
+      "high-mound"
+    ]
+  },
+  "branchSequences": {
+    "007": [["nelson-margaret", "airport"]],
+    "008": [
+      ["high-mound", "livingston-parsons", "parsons-frebis", "parsons-groveport", "great-southern"]
+    ]
+  },
+  "stationAliases": {
+    "id:WESHIGW": "westview",
+    "id:HIGJEFS": "morse-high",
+    "id:HIGMORN": "morse-high",
+    "id:HIGMORS": "morse-high",
+    "id:HIGROYN1": "morse-high",
+    "id:MORHIGE": "morse-high",
+    "id:HIGNORN1": "high-north-broadway",
+    "id:HIGNORS": "high-north-broadway",
+    "id:HIGHUDN": "high-hudson",
+    "id:HIGHUDS": "high-hudson",
+    "id:12THIGW": "campus",
+    "id:HIGCHIN": "campus",
+    "id:HIGCHIS": "campus",
+    "id:W12COLLE": "campus",
+    "id:HIG5THN": "high-fifth",
+    "id:HIG5THS": "high-fifth",
+    "id:HIGLONN2": "long-high",
+    "id:HIGLONS": "long-high",
+    "id:LONHIGE": "long-high",
+    "id:NORTER3": "long-high",
+    "id:BROHIGE1": "broad-high",
+    "id:BROHIGHW": "broad-high",
+    "id:HIGBRONN": "broad-high",
+    "id:HIGBROS": "broad-high",
+    "id:EFULSHIE": "high-mound",
+    "id:FROMOUN": "high-mound",
+    "id:HIGMAIS2": "high-mound",
+    "id:HIGMOUN": "high-mound",
+    "id:HIGMOUS": "high-mound",
+    "id:MAIHIGE": "high-mound",
+    "id:MOUHIGW1": "high-mound",
+    "id:MOUHIGW3": "high-mound",
+    "id:OSUDUB": "osu-dublin",
+    "id:DUBSAWW": "sawmill-dublin-granville",
+    "id:SAWDUBS": "sawmill-dublin-granville",
+    "id:BETDIEE": "bethel-dierker",
+    "id:BETDIEW": "bethel-dierker",
+    "id:KENHIGN": "kenny-mccoy",
+    "id:KENMCCS": "kenny-mccoy",
+    "id:NORENTE": "riverside-hospital",
+    "id:NOREXIW": "riverside-hospital",
+    "id:RIVHOSW": "riverside-hospital",
+    "id:LANNEIE": "lane-neil",
+    "id:LANNEIW": "lane-neil",
+    "id:NEI10TN": "ohio-state-medical",
+    "id:NEILW10S": "ohio-state-medical",
+    "id:11TJEFE": "cleveland-11th",
+    "id:11TJEFW": "cleveland-11th",
+    "id:CLE11TN": "cleveland-11th",
+    "id:CLE11TS": "cleveland-11th",
+    "id:MCGHUDN": "mcguffey-hudson",
+    "id:MCGHUDS": "mcguffey-hudson",
+    "id:KARELMN": "karl-elmore",
+    "id:KARELMS": "karl-elmore",
+    "id:KARMORS": "morse-karl",
+    "id:MOR170W": "morse-karl",
+    "id:MOR177E": "morse-karl",
+    "id:MORKARE1": "morse-karl",
+    "id:MORKARW1": "morse-karl",
+    "id:161KARW": "karl-161",
+    "id:KAR161S1": "karl-161",
+    "id:KARHEMN": "karl-161",
+    "id:KARHEMS": "karl-161",
+    "id:BOASHAN": "boardwalk",
+    "id:CLEHUDN": "cleveland-hudson",
+    "id:CLEHUDS": "cleveland-hudson",
+    "id:CLEMORN": "morse-cleveland",
+    "id:CLEMORS": "morse-cleveland",
+    "id:MOR2560W": "morse-cleveland",
+    "id:MORCLEE": "morse-cleveland",
+    "id:MORCLEW": "morse-cleveland",
+    "id:NORTRA1": "northland",
+    "id:NORTRA4": "northland",
+    "id:NORTRA5": "northland",
+    "id:500CLEN": "st-anns",
+    "id:SAICLEN": "st-anns",
+    "id:SAISVCOP": "st-anns",
+    "id:OHIAFRE": "africa-road",
+    "id:EASTER1": "easton",
+    "id:EASTER2": "easton",
+    "id:EASTER9": "easton",
+    "id:HAMMEIN": "meijer-hamilton",
+    "id:MEIHAM2S": "meijer-hamilton",
+    "id:MOU20TE": "mount-vernon-20th",
+    "id:MOUMIAW": "mount-vernon-20th",
+    "id:NELMARGS": "nelson-margaret",
+    "id:NELOPPN": "nelson-margaret",
+    "id:PORGRON": "airport",
+    "id:STEMCCN": "stelzer-mccutcheon",
+    "id:STEMCCS": "stelzer-mccutcheon",
+    "id:STEJOHTN": "stelzer-johnstown",
+    "id:STEJOHTS": "stelzer-johnstown",
+    "id:BROASHW": "broad-james",
+    "id:BROJAME": "broad-james",
+    "id:BROKELE": "broad-james",
+    "id:BROLOWW": "broad-james",
+    "id:JAMBRON": "broad-james",
+    "id:JAMBROS": "broad-james",
+    "id:JAMMAIN": "main-james",
+    "id:JAMMAIS": "main-james",
+    "id:MAIJAME": "main-james",
+    "id:MAIJAMW": "main-james",
+    "id:LIVJAME": "livingston-james",
+    "id:LIVJAMW": "livingston-james",
+    "id:COUGRON": "courtright-groves",
+    "id:COUGROS": "courtright-groves",
+    "id:EASHAMN": "eastland",
+    "id:WESRIDW": "westwoods",
+    "id:BRO425W": "westland",
+    "id:BROWESTE": "westland",
+    "id:BROHAGE": "broad-hague",
+    "id:BROHAGW": "broad-hague",
+    "id:BROCENE": "broad-central",
+    "id:BROCENW": "broad-central",
+    "id:BROOHIE": "broad-ohio",
+    "id:BROOHIW": "broad-ohio",
+    "id:BROMONE": "broad-nelson",
+    "id:BRONELE": "broad-nelson",
+    "id:BRONELFW": "broad-nelson",
+    "id:BROHAMIE": "broad-hamilton",
+    "id:BROHAMW": "broad-hamilton",
+    "id:BROMTCS": "mount-carmel-east",
+    "id:BROTAYE": "mount-carmel-east",
+    "id:BROLTDE": "broad-limited",
+    "id:MAIOHIE": "main-ohio",
+    "id:MAIOHIW": "main-ohio",
+    "id:MAIDREE": "main-drexel",
+    "id:MAIDREW": "main-drexel",
+    "id:GRTEASW": "main-hamilton",
+    "id:MAIHAME": "main-hamilton",
+    "id:MAIHAMW": "main-hamilton",
+    "id:MAIBRICE": "main-brice",
+    "id:MAIBRICW": "main-brice",
+    "id:MAIIDLE": "main-brice",
+    "id:MAIOAKE1": "main-oak-valley",
+    "id:MAIOAKW": "main-oak-valley",
+    "id:LIVPARE": "livingston-parsons",
+    "id:LIVPARW": "livingston-parsons",
+    "id:4450HAW": "livingston-hamilton",
+    "id:LIVHAME": "livingston-hamilton",
+    "id:REYRIDSW": "reynoldsburg",
+    "id:HIGGRES": "high-greenlawn",
+    "id:HIGMITN": "high-greenlawn",
+    "id:HIGHOSS": "high-hosack",
+    "id:HOSHIGE": "high-hosack",
+    "id:PARFREN": "parsons-frebis",
+    "id:PARFRES": "parsons-frebis",
+    "id:PARGROS": "parsons-groveport",
+    "id:PARGROVN": "parsons-groveport",
+    "id:GRERIDE": "great-southern"
+  },
+  "badges": [
+    {
+      "line": "001",
+      "num": "1",
+      "x": 310,
+      "y": 185,
+      "color": "#1565C0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "001",
+      "num": "1",
+      "x": 1430,
+      "y": 1070,
+      "color": "#1565C0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "002",
+      "num": "2",
+      "x": 667,
+      "y": 450,
+      "color": "#2E7D32",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "002",
+      "num": "2",
+      "x": 1150,
+      "y": 1032,
+      "color": "#2E7D32",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "007",
+      "num": "7",
+      "x": 1190,
+      "y": 680,
+      "color": "#6A1B9A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "007",
+      "num": "7",
+      "x": 1033,
+      "y": 655,
+      "color": "#6A1B9A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "008",
+      "num": "8",
+      "x": 780,
+      "y": 632,
+      "color": "#C2410C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "008",
+      "num": "8",
+      "x": 643,
+      "y": 1200,
+      "color": "#C2410C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "010",
+      "num": "10",
+      "x": 330,
+      "y": 932,
+      "color": "#00695C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "010",
+      "num": "10",
+      "x": 1150,
+      "y": 932,
+      "color": "#00695C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "023",
+      "num": "23",
+      "x": 1133,
+      "y": 790,
+      "color": "#8D4E00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "034",
+      "num": "34",
+      "x": 1300,
+      "y": 268,
+      "color": "#AD1457",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "101",
+      "num": "CMAX",
+      "x": 928,
+      "y": 450,
+      "color": "#AF272F",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 29,
+      "maxX": 1600,
+      "minY": 0,
+      "maxY": 1446
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -83.1681,
+    "refLonEast": -82.7717,
+    "refXWest": 64,
+    "refXEast": 1663,
+    "refLatNorth": 40.1477,
+    "refLatSouth": 39.885,
+    "refYNorth": -242,
+    "refYSouth": 1410
+  },
+  "stationIndex": [
+    {
+      "id": "bethel-dierker",
+      "schematicId": "bethel-dierker",
+      "name": "Bethel & Dierker",
+      "lat": 40.064176,
+      "lon": -83.074356,
+      "lines": ["001"],
+      "platformIds": ["BETDIEE", "BETDIEW"],
+      "departureRouteIds": ["001", "033", "072"]
+    },
+    {
+      "id": "BOASHAN",
+      "schematicId": "boardwalk",
+      "name": "Boardwalk & Shapter",
+      "lat": 40.088748,
+      "lon": -82.991793,
+      "lines": ["008"],
+      "platformIds": ["BOASHAN"],
+      "departureRouteIds": ["008", "035"]
+    },
+    {
+      "id": "broad-central",
+      "schematicId": "broad-central",
+      "name": "Broad & Central",
+      "lat": 39.957636,
+      "lon": -83.03774,
+      "lines": ["010"],
+      "platformIds": ["BROCENE", "BROCENW"],
+      "departureRouteIds": ["010"]
+    },
+    {
+      "id": "broad-hague",
+      "schematicId": "broad-hague",
+      "name": "Broad & Hague",
+      "lat": 39.954847,
+      "lon": -83.074267,
+      "lines": ["010"],
+      "platformIds": ["BROHAGE", "BROHAGW"],
+      "departureRouteIds": ["010"]
+    },
+    {
+      "id": "broad-hamilton",
+      "schematicId": "broad-hamilton",
+      "name": "Broad & Hamilton",
+      "lat": 39.976017,
+      "lon": -82.874391,
+      "lines": ["010"],
+      "platformIds": ["BROHAMIE", "BROHAMW"],
+      "departureRouteIds": ["010"]
+    },
+    {
+      "id": "broad-high",
+      "schematicId": "broad-high",
+      "name": "Broad & High",
+      "lat": 39.962196,
+      "lon": -83.000204,
+      "lines": ["001", "002", "010", "101"],
+      "platformIds": ["BROHIGE1", "BROHIGHW", "HIGBRONN", "HIGBROS"],
+      "departureRouteIds": [
+        "001",
+        "002",
+        "005",
+        "010",
+        "012",
+        "041",
+        "042",
+        "043",
+        "044",
+        "045",
+        "046",
+        "101",
+        "102",
+        "141"
+      ]
+    },
+    {
+      "id": "broad-james",
+      "schematicId": "broad-james",
+      "name": "Broad & James",
+      "lat": 39.972298,
+      "lon": -82.911406,
+      "lines": ["010", "023"],
+      "platformIds": ["BROASHW", "BROJAME", "BROKELE", "BROLOWW", "JAMBRON", "JAMBROS"],
+      "departureRouteIds": ["010", "023"]
+    },
+    {
+      "id": "BROLTDE",
+      "schematicId": "broad-limited",
+      "name": "Broad & Limited",
+      "lat": 39.985016,
+      "lon": -82.771722,
+      "lines": ["010"],
+      "platformIds": ["BROLTDE"],
+      "departureRouteIds": ["010"]
+    },
+    {
+      "id": "broad-nelson",
+      "schematicId": "broad-nelson",
+      "name": "Broad & Nelson",
+      "lat": 39.967691,
+      "lon": -82.951905,
+      "lines": ["010"],
+      "platformIds": ["BROMONE", "BRONELE", "BRONELFW"],
+      "departureRouteIds": ["010"]
+    },
+    {
+      "id": "broad-ohio",
+      "schematicId": "broad-ohio",
+      "name": "Broad & Ohio",
+      "lat": 39.965612,
+      "lon": -82.970428,
+      "lines": ["010"],
+      "platformIds": ["BROOHIE", "BROOHIW"],
+      "departureRouteIds": ["010"]
+    },
+    {
+      "id": "westland",
+      "schematicId": "westland",
+      "name": "Broad & Westland Mall",
+      "lat": 39.953051,
+      "lon": -83.115025,
+      "lines": ["010"],
+      "platformIds": ["BRO425W", "BROWESTE"],
+      "departureRouteIds": ["005", "006", "010", "021"]
+    },
+    {
+      "id": "cleveland-11th",
+      "schematicId": "cleveland-11th",
+      "name": "Cleveland & 11th",
+      "lat": 39.99367,
+      "lon": -82.983019,
+      "lines": ["008", "101"],
+      "platformIds": ["11TJEFE", "11TJEFW", "CLE11TN", "CLE11TS"],
+      "departureRouteIds": ["008", "101"]
+    },
+    {
+      "id": "cleveland-hudson",
+      "schematicId": "cleveland-hudson",
+      "name": "Cleveland & Hudson",
+      "lat": 40.014248,
+      "lon": -82.966873,
+      "lines": ["101"],
+      "platformIds": ["CLEHUDN", "CLEHUDS"],
+      "departureRouteIds": ["101"]
+    },
+    {
+      "id": "courtright-groves",
+      "schematicId": "courtright-groves",
+      "name": "Courtright & Groves",
+      "lat": 39.931004,
+      "lon": -82.898132,
+      "lines": ["023"],
+      "platformIds": ["COUGRON", "COUGROS"],
+      "departureRouteIds": ["023"]
+    },
+    {
+      "id": "EASHAMN",
+      "schematicId": "eastland",
+      "name": "Eastland Mall",
+      "lat": 39.918508,
+      "lon": -82.880701,
+      "lines": ["023"],
+      "platformIds": ["EASHAMN"],
+      "departureRouteIds": ["005", "023", "024"]
+    },
+    {
+      "id": "easton",
+      "schematicId": "easton",
+      "name": "Easton Transit Center",
+      "lat": 40.060719,
+      "lon": -82.909141,
+      "lines": ["007", "023", "034"],
+      "platformIds": ["EASTER1", "EASTER2", "EASTER9"],
+      "departureRouteIds": ["007", "023", "034"]
+    },
+    {
+      "id": "GRERIDE",
+      "schematicId": "great-southern",
+      "name": "Great Southern Park & Ride",
+      "lat": 39.885034,
+      "lon": -83.000895,
+      "lines": ["008"],
+      "platformIds": ["GRERIDE"],
+      "departureRouteIds": ["008"]
+    },
+    {
+      "id": "meijer-hamilton",
+      "schematicId": "meijer-hamilton",
+      "name": "Hamilton & Chestnut Hill",
+      "lat": 40.059938,
+      "lon": -82.863312,
+      "lines": ["034"],
+      "platformIds": ["HAMMEIN", "MEIHAM2S"],
+      "departureRouteIds": ["024", "034"]
+    },
+    {
+      "id": "high-fifth",
+      "schematicId": "high-fifth",
+      "name": "High & 5th",
+      "lat": 39.98771,
+      "lon": -83.005538,
+      "lines": ["001", "002"],
+      "platformIds": ["HIG5THN", "HIG5THS"],
+      "departureRouteIds": ["001", "002", "102"]
+    },
+    {
+      "id": "campus",
+      "schematicId": "campus",
+      "name": "High & Chittenden",
+      "lat": 39.99694,
+      "lon": -83.008556,
+      "lines": ["001", "002", "008"],
+      "platformIds": ["12THIGW", "HIGCHIN", "HIGCHIS", "W12COLLE"],
+      "departureRouteIds": ["001", "002", "008", "022", "031", "102"]
+    },
+    {
+      "id": "high-greenlawn",
+      "schematicId": "high-greenlawn",
+      "name": "High & Greenlawn",
+      "lat": 39.939231,
+      "lon": -82.996301,
+      "lines": ["008"],
+      "platformIds": ["HIGGRES", "HIGMITN"],
+      "departureRouteIds": ["008"]
+    },
+    {
+      "id": "high-hosack",
+      "schematicId": "high-hosack",
+      "name": "High & Hosack",
+      "lat": 39.923024,
+      "lon": -82.995541,
+      "lines": ["008"],
+      "platformIds": ["HIGHOSS", "HOSHIGE"],
+      "departureRouteIds": ["008"]
+    },
+    {
+      "id": "high-hudson",
+      "schematicId": "high-hudson",
+      "name": "High & Hudson",
+      "lat": 40.014252,
+      "lon": -83.01119,
+      "lines": ["002"],
+      "platformIds": ["HIGHUDN", "HIGHUDS"],
+      "departureRouteIds": ["002", "031", "102"]
+    },
+    {
+      "id": "high-mound",
+      "schematicId": "high-mound",
+      "name": "High & Mound",
+      "lat": 39.953495,
+      "lon": -82.998104,
+      "lines": ["001", "002", "007", "008", "101"],
+      "platformIds": [
+        "EFULSHIE",
+        "FROMOUN",
+        "HIGMAIS2",
+        "HIGMOUN",
+        "HIGMOUS",
+        "MAIHIGE",
+        "MOUHIGW1",
+        "MOUHIGW3"
+      ],
+      "departureRouteIds": [
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "006",
+        "007",
+        "008",
+        "011",
+        "030",
+        "051",
+        "052",
+        "061",
+        "101",
+        "102"
+      ]
+    },
+    {
+      "id": "high-north-broadway",
+      "schematicId": "high-north-broadway",
+      "name": "High & N Broadway",
+      "lat": 40.031886,
+      "lon": -83.015816,
+      "lines": ["002"],
+      "platformIds": ["HIGNORN1", "HIGNORS"],
+      "departureRouteIds": ["002", "102"]
+    },
+    {
+      "id": "PORGRON",
+      "schematicId": "airport",
+      "name": "John Glenn Airport",
+      "lat": 39.99863,
+      "lon": -82.88505,
+      "lines": ["007"],
+      "platformIds": ["PORGRON"],
+      "departureRouteIds": ["007"]
+    },
+    {
+      "id": "karl-elmore",
+      "schematicId": "karl-elmore",
+      "name": "Karl & Elmore",
+      "lat": 40.042261,
+      "lon": -82.977279,
+      "lines": ["008"],
+      "platformIds": ["KARELMN", "KARELMS"],
+      "departureRouteIds": ["008"]
+    },
+    {
+      "id": "karl-161",
+      "schematicId": "karl-161",
+      "name": "Karl & SR 161",
+      "lat": 40.087342,
+      "lon": -82.975775,
+      "lines": ["008"],
+      "platformIds": ["161KARW", "KAR161S1", "KARHEMN", "KARHEMS"],
+      "departureRouteIds": ["008", "035", "042", "043"]
+    },
+    {
+      "id": "kenny-mccoy",
+      "schematicId": "kenny-mccoy",
+      "name": "Kenny & McCoy",
+      "lat": 40.040338,
+      "lon": -83.050394,
+      "lines": ["001"],
+      "platformIds": ["KENHIGN", "KENMCCS"],
+      "departureRouteIds": ["001", "072"]
+    },
+    {
+      "id": "lane-neil",
+      "schematicId": "lane-neil",
+      "name": "Lane & Neil",
+      "lat": 40.006144,
+      "lon": -83.014622,
+      "lines": ["001"],
+      "platformIds": ["LANNEIE", "LANNEIW"],
+      "departureRouteIds": ["001"]
+    },
+    {
+      "id": "livingston-hamilton",
+      "schematicId": "livingston-hamilton",
+      "name": "Livingston & Hamilton",
+      "lat": 39.944802,
+      "lon": -82.876566,
+      "lines": ["001"],
+      "platformIds": ["4450HAW", "LIVHAME"],
+      "departureRouteIds": ["001"]
+    },
+    {
+      "id": "livingston-james",
+      "schematicId": "livingston-james",
+      "name": "Livingston & James",
+      "lat": 39.946728,
+      "lon": -82.914753,
+      "lines": ["001", "023"],
+      "platformIds": ["LIVJAME", "LIVJAMW"],
+      "departureRouteIds": ["001", "023"]
+    },
+    {
+      "id": "livingston-parsons",
+      "schematicId": "livingston-parsons",
+      "name": "Livingston & Parsons",
+      "lat": 39.952108,
+      "lon": -82.982688,
+      "lines": ["001", "008"],
+      "platformIds": ["LIVPARE", "LIVPARW"],
+      "departureRouteIds": ["001", "004", "008"]
+    },
+    {
+      "id": "long-high",
+      "schematicId": "long-high",
+      "name": "Long & High",
+      "lat": 39.964416,
+      "lon": -83.000956,
+      "lines": ["001", "002", "007", "008", "101"],
+      "platformIds": ["HIGLONN2", "HIGLONS", "LONHIGE", "NORTER3"],
+      "departureRouteIds": [
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "006",
+        "007",
+        "008",
+        "009",
+        "010",
+        "011",
+        "012",
+        "041",
+        "042",
+        "043",
+        "044",
+        "045",
+        "046",
+        "061",
+        "071",
+        "072",
+        "073",
+        "074",
+        "101",
+        "102",
+        "141"
+      ]
+    },
+    {
+      "id": "main-brice",
+      "schematicId": "main-brice",
+      "name": "Main & Brice",
+      "lat": 39.954739,
+      "lon": -82.8279,
+      "lines": ["002"],
+      "platformIds": ["MAIBRICE", "MAIBRICW", "MAIIDLE"],
+      "departureRouteIds": ["002", "025"]
+    },
+    {
+      "id": "main-drexel",
+      "schematicId": "main-drexel",
+      "name": "Main & Drexel",
+      "lat": 39.957095,
+      "lon": -82.937831,
+      "lines": ["002"],
+      "platformIds": ["MAIDREE", "MAIDREW"],
+      "departureRouteIds": ["002"]
+    },
+    {
+      "id": "main-hamilton",
+      "schematicId": "main-hamilton",
+      "name": "Main & Hamilton",
+      "lat": 39.956139,
+      "lon": -82.873491,
+      "lines": ["002"],
+      "platformIds": ["GRTEASW", "MAIHAME", "MAIHAMW"],
+      "departureRouteIds": ["002"]
+    },
+    {
+      "id": "main-james",
+      "schematicId": "main-james",
+      "name": "Main & James",
+      "lat": 39.957115,
+      "lon": -82.914676,
+      "lines": ["002", "023"],
+      "platformIds": ["JAMMAIN", "JAMMAIS", "MAIJAME", "MAIJAMW"],
+      "departureRouteIds": ["002", "023"]
+    },
+    {
+      "id": "main-oak-valley",
+      "schematicId": "main-oak-valley",
+      "name": "Main & Oak Valley",
+      "lat": 39.955517,
+      "lon": -82.787234,
+      "lines": ["002"],
+      "platformIds": ["MAIOAKE1", "MAIOAKW"],
+      "departureRouteIds": ["002"]
+    },
+    {
+      "id": "main-ohio",
+      "schematicId": "main-ohio",
+      "name": "Main & Ohio",
+      "lat": 39.957787,
+      "lon": -82.971074,
+      "lines": ["002"],
+      "platformIds": ["MAIOHIE", "MAIOHIW"],
+      "departureRouteIds": ["002"]
+    },
+    {
+      "id": "mcguffey-hudson",
+      "schematicId": "mcguffey-hudson",
+      "name": "McGuffey & Hudson",
+      "lat": 40.014757,
+      "lon": -82.981369,
+      "lines": ["008"],
+      "platformIds": ["MCGHUDN", "MCGHUDS"],
+      "departureRouteIds": ["008", "011"]
+    },
+    {
+      "id": "morse-cleveland",
+      "schematicId": "morse-cleveland",
+      "name": "Morse & Cleveland",
+      "lat": 40.059093,
+      "lon": -82.952906,
+      "lines": ["034", "101"],
+      "platformIds": ["CLEMORN", "CLEMORS", "MOR2560W", "MORCLEE", "MORCLEW"],
+      "departureRouteIds": ["034", "101"]
+    },
+    {
+      "id": "morse-high",
+      "schematicId": "morse-high",
+      "name": "Morse & High",
+      "lat": 40.061614,
+      "lon": -83.019629,
+      "lines": ["002", "034"],
+      "platformIds": ["HIGJEFS", "HIGMORN", "HIGMORS", "HIGROYN1", "MORHIGE"],
+      "departureRouteIds": ["002", "011", "033", "034", "102"]
+    },
+    {
+      "id": "morse-karl",
+      "schematicId": "morse-karl",
+      "name": "Morse & Karl",
+      "lat": 40.060044,
+      "lon": -82.977525,
+      "lines": ["008", "034"],
+      "platformIds": ["KARMORS", "MOR170W", "MOR177E", "MORKARE1", "MORKARW1"],
+      "departureRouteIds": ["008", "034", "042"]
+    },
+    {
+      "id": "mount-carmel-east",
+      "schematicId": "mount-carmel-east",
+      "name": "Mount Carmel East",
+      "lat": 39.978169,
+      "lon": -82.845089,
+      "lines": ["010"],
+      "platformIds": ["BROMTCS", "BROTAYE"],
+      "departureRouteIds": ["010", "025"]
+    },
+    {
+      "id": "mount-vernon-20th",
+      "schematicId": "mount-vernon-20th",
+      "name": "Mt Vernon & 20th",
+      "lat": 39.972029,
+      "lon": -82.973538,
+      "lines": ["007"],
+      "platformIds": ["MOU20TE", "MOUMIAW"],
+      "departureRouteIds": ["007"]
+    },
+    {
+      "id": "ohio-state-medical",
+      "schematicId": "ohio-state-medical",
+      "name": "Neil & 10th",
+      "lat": 39.994284,
+      "lon": -83.014328,
+      "lines": ["008"],
+      "platformIds": ["NEI10TN", "NEILW10S"],
+      "departureRouteIds": ["008", "022", "030", "031"]
+    },
+    {
+      "id": "nelson-margaret",
+      "schematicId": "nelson-margaret",
+      "name": "Nelson & Margaret",
+      "lat": 39.98496,
+      "lon": -82.941682,
+      "lines": ["007"],
+      "platformIds": ["NELMARGS", "NELOPPN"],
+      "departureRouteIds": ["007"]
+    },
+    {
+      "id": "northland",
+      "schematicId": "northland",
+      "name": "Northland Transit Center",
+      "lat": 40.082116,
+      "lon": -82.951789,
+      "lines": ["101"],
+      "platformIds": ["NORTRA1", "NORTRA4", "NORTRA5"],
+      "departureRouteIds": ["101"]
+    },
+    {
+      "id": "OHIAFRE",
+      "schematicId": "africa-road",
+      "name": "OhioHealth & Africa",
+      "lat": 40.147692,
+      "lon": -82.935922,
+      "lines": ["101"],
+      "platformIds": ["OHIAFRE"],
+      "departureRouteIds": ["101"]
+    },
+    {
+      "id": "OSUDUB",
+      "schematicId": "osu-dublin",
+      "name": "OSU Outpatient Care Dublin",
+      "lat": 40.097961,
+      "lon": -83.168121,
+      "lines": ["001"],
+      "platformIds": ["OSUDUB"],
+      "departureRouteIds": ["001"]
+    },
+    {
+      "id": "parsons-frebis",
+      "schematicId": "parsons-frebis",
+      "name": "Parsons & Frebis",
+      "lat": 39.935321,
+      "lon": -82.983561,
+      "lines": ["008"],
+      "platformIds": ["PARFREN", "PARFRES"],
+      "departureRouteIds": ["008"]
+    },
+    {
+      "id": "parsons-groveport",
+      "schematicId": "parsons-groveport",
+      "name": "Parsons & Groveport",
+      "lat": 39.918665,
+      "lon": -82.984944,
+      "lines": ["008"],
+      "platformIds": ["PARGROS", "PARGROVN"],
+      "departureRouteIds": ["008"]
+    },
+    {
+      "id": "REYRIDSW",
+      "schematicId": "reynoldsburg",
+      "name": "Reynoldsburg Park & Ride",
+      "lat": 39.939288,
+      "lon": -82.82751,
+      "lines": ["001"],
+      "platformIds": ["REYRIDSW"],
+      "departureRouteIds": ["001", "051"]
+    },
+    {
+      "id": "riverside-hospital",
+      "schematicId": "riverside-hospital",
+      "name": "Riverside Hospital",
+      "lat": 40.029293,
+      "lon": -83.034625,
+      "lines": ["001"],
+      "platformIds": ["NORENTE", "NOREXIW", "RIVHOSW"],
+      "departureRouteIds": ["001", "032", "072"]
+    },
+    {
+      "id": "sawmill-dublin-granville",
+      "schematicId": "sawmill-dublin-granville",
+      "name": "Sawmill & Dublin-Granville",
+      "lat": 40.097735,
+      "lon": -83.092612,
+      "lines": ["001"],
+      "platformIds": ["DUBSAWW", "SAWDUBS"],
+      "departureRouteIds": ["001", "033"]
+    },
+    {
+      "id": "st-anns",
+      "schematicId": "st-anns",
+      "name": "St. Ann's",
+      "lat": 40.11461,
+      "lon": -82.948725,
+      "lines": ["101"],
+      "platformIds": ["500CLEN", "SAICLEN", "SAISVCOP"],
+      "departureRouteIds": ["043", "101"]
+    },
+    {
+      "id": "stelzer-johnstown",
+      "schematicId": "stelzer-johnstown",
+      "name": "Stelzer & Johnstown",
+      "lat": 40.006801,
+      "lon": -82.912253,
+      "lines": ["023"],
+      "platformIds": ["STEJOHTN", "STEJOHTS"],
+      "departureRouteIds": ["023"]
+    },
+    {
+      "id": "stelzer-mccutcheon",
+      "schematicId": "stelzer-mccutcheon",
+      "name": "Stelzer & McCutcheon",
+      "lat": 40.033899,
+      "lon": -82.910005,
+      "lines": ["007", "023"],
+      "platformIds": ["STEMCCN", "STEMCCS"],
+      "departureRouteIds": ["007", "023", "032"]
+    },
+    {
+      "id": "WESHIGW",
+      "schematicId": "westview",
+      "name": "Westview Turnaround",
+      "lat": 40.069979,
+      "lon": -83.019601,
+      "lines": ["002", "034"],
+      "platformIds": ["WESHIGW"],
+      "departureRouteIds": ["002", "011", "033", "034"]
+    },
+    {
+      "id": "WESRIDW",
+      "schematicId": "westwoods",
+      "name": "Westwoods Park & Ride",
+      "lat": 39.950698,
+      "lon": -83.147391,
+      "lines": ["010"],
+      "platformIds": ["WESRIDW"],
+      "departureRouteIds": ["009", "010"]
+    }
+  ]
+}

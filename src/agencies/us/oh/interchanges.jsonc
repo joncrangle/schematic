@@ -445,6 +445,23 @@
     ]
   },
   {
+    "id": "cota-flixbus-us-johnglennairport",
+    "endpoints": [
+      {
+        "agencyId": "cota",
+        "stationName": "John Glenn Airport",
+        "stationId": "airport"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Columbus International Airport",
+        "feedStopIds": [
+          "ace9ab4e-b8e4-4af2-83cb-6a23b1958131"
+        ]
+      }
+    ]
+  },
+  {
     "id": "gcrta-laketran-clevelandclinice93rd",
     "endpoints": [
       {
