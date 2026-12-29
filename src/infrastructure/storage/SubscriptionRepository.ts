@@ -118,6 +118,9 @@ export interface SubscriptionMutationReservation {
   readonly claimDelivery: SubscriptionRepositoryService["claimDelivery"];
   readonly completeDeliveryClaim: SubscriptionRepositoryService["completeDeliveryClaim"];
   readonly releaseDeliveryClaim: SubscriptionRepositoryService["releaseDeliveryClaim"];
+  readonly claimAllClears: SubscriptionRepositoryService["claimAllClears"];
+  readonly completeAllClears: SubscriptionRepositoryService["completeAllClears"];
+  readonly releaseAllClears: SubscriptionRepositoryService["releaseAllClears"];
   readonly holdTripSends: SubscriptionRepositoryService["holdTripSends"];
   readonly holdPushes: SubscriptionRepositoryService["holdPushes"];
   readonly holdRaisedSends: SubscriptionRepositoryService["holdRaisedSends"];
@@ -225,6 +228,26 @@ export interface SubscriptionRepositoryService {
   /** Release only this owner's claim; an expired owner cannot clear a successor. */
   readonly releaseDeliveryClaim: (
     claim: AlertDeliveryClaim,
+  ) => Effect.Effect<void, SubscriptionStorageError>;
+
+  /**
+   * Claims, in one query, the rows one all-clear would name, and returns the incident keys
+   * it got. The claims are one rider's at one agency, share an owner and moment, and are
+   * all rule-raised or all ordinary; each is refused for what `claimDelivery` refuses it.
+   */
+  readonly claimAllClears: (
+    claims: readonly AlertDeliveryClaim[],
+  ) => Effect.Effect<readonly string[], SubscriptionStorageError>;
+
+  /** Records an accepted all-clear on every row its owner still holds, and lets them go. */
+  readonly completeAllClears: (
+    owner: AlertDeliveryClaim,
+    clearedAt: number,
+  ) => Effect.Effect<void, SubscriptionStorageError>;
+
+  /** Releases every claim this owner holds on the rider's rows. */
+  readonly releaseAllClears: (
+    owner: AlertDeliveryClaim,
   ) => Effect.Effect<void, SubscriptionStorageError>;
 
   /** An agency's outstanding station-title rows, whoever holds them. */
@@ -395,6 +418,13 @@ export function createMemorySubscriptionRepository(
   const registrationCounts = new Map<string, { windowStart: number; count: number }>();
   const deliveryClaimKey = (claim: AlertDeliveryClaim) =>
     JSON.stringify([claim.agencyId, claim.subscriptionId, claim.incidentKey, claim.localeScope]);
+  const ownedClaims = (owner: AlertDeliveryClaim) =>
+    [...deliveryClaims.values()].filter(
+      (claim) =>
+        claim.agencyId === owner.agencyId &&
+        claim.subscriptionId === owner.subscriptionId &&
+        claim.ownerToken === owner.ownerToken,
+    );
   // Same row identity as the SQL adapter (ADR-0009): one row per
   // (agency, upstream alert id, subscription). Incident identity lives
   // in the row's incidentKey, resolved by the evaluator — never here.
@@ -766,6 +796,36 @@ export function createMemorySubscriptionRepository(
           const hold = raisedHoldClaim(claim, until);
           deliveryClaims.set(deliveryClaimKey(hold), hold);
         }),
+
+      claimAllClears(claims) {
+        return Effect.filter(claims, (claim) => this.claimDelivery(claim)).pipe(
+          Effect.map((claimed) => claimed.map(({ incidentKey }) => incidentKey)),
+        );
+      },
+
+      completeAllClears(owner, clearedAt) {
+        return Effect.forEach(
+          ownedClaims(owner),
+          (claim) =>
+            this.completeDeliveryClaim(claim, {
+              id: claim.alertId,
+              agencyId: claim.agencyId,
+              alertId: claim.alertId,
+              incidentKey: claim.incidentKey,
+              subscriptionId: claim.subscriptionId,
+              locale: normalizeLocale(claim.locale),
+              status: "cleared_sent",
+              deliveredAt: clearedAt,
+            }),
+          { discard: true },
+        );
+      },
+
+      releaseAllClears(owner) {
+        return Effect.forEach(ownedClaims(owner), (claim) => this.releaseDeliveryClaim(claim), {
+          discard: true,
+        });
+      },
 
       releaseDeliveryClaim: (claim) =>
         Effect.sync(() => {
@@ -1369,6 +1429,15 @@ function makeSqlSubscriptionRepositoryService(
     };
   };
 
+  const releaseOwned = (owner: AlertDeliveryClaim) =>
+    db
+      .prepare(`
+        DELETE FROM alert_delivery_claims
+        WHERE agency_id = ? AND subscription_id = ? AND owner_token = ?
+      `)
+      .bind(owner.agencyId, owner.subscriptionId, owner.ownerToken)
+      .run();
+
   return SubscriptionRepository.of({
     reserveMutation:
       mutationBudget === undefined
@@ -1404,6 +1473,9 @@ function makeSqlSubscriptionRepositoryService(
                   claimDelivery: reserved.claimDelivery,
                   completeDeliveryClaim: reserved.completeDeliveryClaim,
                   releaseDeliveryClaim: reserved.releaseDeliveryClaim,
+                  claimAllClears: reserved.claimAllClears,
+                  completeAllClears: reserved.completeAllClears,
+                  releaseAllClears: reserved.releaseAllClears,
                   holdTripSends: reserved.holdTripSends,
                   holdPushes: reserved.holdPushes,
                   holdRaisedSends: reserved.holdRaisedSends,
@@ -2429,6 +2501,125 @@ function makeSqlSubscriptionRepositoryService(
             message: "Failed to release alert delivery claim",
             cause,
           }),
+      }),
+
+    claimAllClears: (claims) =>
+      Effect.tryPromise({
+        try: async () => {
+          const owner = claims[0];
+          if (!owner) return [];
+          await ensureSchema();
+          const hold = isRaisedIncidentKey(owner.incidentKey)
+            ? raisedHoldClaim(owner, 0)
+            : undefined;
+          const { results } = await db
+            .prepare(`
+              INSERT INTO alert_delivery_claims (
+                agency_id, subscription_id, incident_key, locale_scope, alert_id,
+                phase, owner_token, claimed_at, expires_at
+              )
+              SELECT ?1, ?2, json_extract(value, '$[0]'), json_extract(value, '$[1]'),
+                json_extract(value, '$[2]'), 'recovery', ?3, ?4, ?5
+              FROM json_each(?6)
+              WHERE EXISTS (
+                SELECT 1 FROM alert_deliveries
+                WHERE agency_id = ?1 AND subscription_id = ?2
+                  AND incident_key = json_extract(value, '$[0]')
+                  AND alert_id = json_extract(value, '$[2]')
+                  AND status = 'active_sent' AND locale = ?7
+                  AND (json_extract(value, '$[3]') < 0 OR revision = json_extract(value, '$[3]'))
+              ) AND NOT EXISTS (
+                SELECT 1 FROM push_subscription_retry_state
+                WHERE subscription_id = ?2 AND retry_at > ?4
+              ) AND NOT EXISTS (
+                SELECT 1 FROM alert_delivery_claims
+                WHERE agency_id = ?8 AND subscription_id = ?2 AND incident_key = ?9
+                  AND locale_scope = ?10 AND expires_at > ?4
+              )
+              ON CONFLICT(agency_id, subscription_id, incident_key, locale_scope) DO UPDATE SET
+                alert_id = excluded.alert_id,
+                phase = excluded.phase,
+                owner_token = excluded.owner_token,
+                claimed_at = excluded.claimed_at,
+                expires_at = excluded.expires_at
+              WHERE alert_delivery_claims.expires_at <= excluded.claimed_at
+              RETURNING incident_key
+            `)
+            .bind(
+              owner.agencyId,
+              owner.subscriptionId,
+              owner.ownerToken,
+              owner.claimedAt,
+              owner.expiresAt,
+              JSON.stringify(
+                claims.map((claim) => [
+                  claim.incidentKey,
+                  claim.localeScope,
+                  claim.alertId,
+                  claim.expectedRevision ?? -1,
+                ]),
+              ),
+              owner.locale,
+              // An ordinary all-clear has no hold of its own to wait out.
+              hold?.agencyId ?? "",
+              hold?.incidentKey ?? "",
+              hold?.localeScope ?? "",
+            )
+            .all<{ incident_key: string }>();
+          return results.map((row) => row.incident_key);
+        },
+        catch: (cause) =>
+          new SubscriptionStorageError({ message: "Failed to claim all-clears", cause }),
+      }),
+
+    completeAllClears: (owner, clearedAt) =>
+      Effect.tryPromise({
+        try: async () => {
+          await ensureSchema();
+          const recorded = await db
+            .prepare(`
+              UPDATE alert_deliveries
+              SET status = 'cleared_sent', delivered_at = ?, terminal_at = ?,
+                revision = revision + 1
+              WHERE agency_id = ? AND subscription_id = ? AND status = 'active_sent'
+                AND locale = ? AND incident_key IN (
+                  SELECT incident_key FROM alert_delivery_claims
+                  WHERE agency_id = ? AND subscription_id = ? AND owner_token = ?
+                    AND phase = 'recovery'
+                )
+              RETURNING alert_id
+            `)
+            .bind(
+              clearedAt,
+              clearedAt,
+              owner.agencyId,
+              owner.subscriptionId,
+              owner.locale,
+              owner.agencyId,
+              owner.subscriptionId,
+              owner.ownerToken,
+            )
+            .first<{ alert_id: string }>();
+          // The outcome comes before the release, as for a single all-clear.
+          if (recorded !== null && !isRaisedIncidentKey(owner.incidentKey))
+            await db
+              .prepare("DELETE FROM push_subscription_retry_state WHERE subscription_id = ?")
+              .bind(owner.subscriptionId)
+              .run();
+          await releaseOwned(owner);
+        },
+        catch: (cause) =>
+          new SubscriptionStorageError({ message: "Failed to complete all-clears", cause }),
+      }),
+
+    releaseAllClears: (owner) =>
+      Effect.tryPromise({
+        try: async () => {
+          await ensureSchema();
+          await releaseOwned(owner);
+        },
+        catch: (cause) =>
+          new SubscriptionStorageError({ message: "Failed to release all-clears", cause }),
       }),
 
     recordPushFailure: (claim, failure) =>

@@ -105,6 +105,43 @@ describe("alertFeedAdapters", () => {
     expect(own?.title).toBe("Message board closed");
   });
 
+  it("reads a header that is only the route's number as none from a source that repeats notices", async () => {
+    const url = "https://feeds.example.test/alerts";
+    const entity = (id: string, routeId: string, header = routeId) => ({
+      id,
+      alert: {
+        header_text: { translation: [{ text: header, language: "en" }] },
+        description_text: { translation: [{ text: "Buses are on detour.", language: "en" }] },
+        active_period: [{ start: NOW / 1_000, end: NOW / 1_000 + 3_600 }],
+        informed_entity: [{ route_id: routeId }],
+      },
+    });
+    const body = JSON.stringify({
+      header: { gtfs_realtime_version: "2.0", timestamp: NOW / 1_000 },
+      entity: [entity("1", "8"), entity("2", "9"), entity("3", "10", "9")],
+    });
+    const read = async (repeatsPerRoute?: true) => {
+      const { alerts } = await Effect.runPromise(
+        alertFeedAdapters["gtfs-rt"](
+          { type: "gtfs-rt", format: "json", url, repeatsPerRoute },
+          passThroughCtx({ [url]: body }),
+        ),
+      );
+      return alerts.map(({ title, routeIds }) => [title, routeIds]);
+    };
+
+    expect(await read(true)).toEqual([
+      ["Transit Alert", ["8"]],
+      ["Transit Alert", ["9"]],
+      ["9", ["10"]],
+    ]);
+    expect(await read()).toEqual([
+      ["8", ["8"]],
+      ["9", ["9"]],
+      ["9", ["10"]],
+    ]);
+  });
+
   it("reads a notice on a made-up systemwide route as network-wide", async () => {
     const url = "https://feeds.example.test/alerts";
     const entity = (id: string, routeId: string) => ({
