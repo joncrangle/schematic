@@ -4318,6 +4318,29 @@
       },
       "tripBuckets": 1
     },
+    "miami-dade-transit": {
+      "sourceHash": "015621e8632cbd295b75d0be6f49ed9c7a2b08624f8df9ecbcf966ab112422a8",
+      "generation": "bbe498dbe252664c145900594709c9270cd5e1e4e8f2048bb7a12c2d36c2efdd",
+      "trips": {
+        "0": {
+          "hash": "9226e0e0b4158901db004e39f0d58e6b8047c502a251d76413f7535405da857a",
+          "bytes": 65488
+        },
+        "1": {
+          "hash": "db3fa32f5c4474b2ee2523f050259ca8254de6f81fc393c70e5a359da758fcf6",
+          "bytes": 65484
+        },
+        "2": {
+          "hash": "b1b6026a78aed93b6db47563194674ce7100bbea6e91c084183b3bae546020fa",
+          "bytes": 65394
+        },
+        "3": {
+          "hash": "159e05a28ab78d76fbfc6d50ac2e510f59fc372a1589f27ade652977877be546",
+          "bytes": 65428
+        }
+      },
+      "tripBuckets": 4
+    },
     "mid-pen": {
       "sourceHash": "f944839502e0fadc5a971a204a2e5573ea23711e214edf07a4957cb8aa37229e",
       "generation": "60222eedcb290af5bd1bebdae14f65de0e23185bf43fceaaec42d654c165469a",
