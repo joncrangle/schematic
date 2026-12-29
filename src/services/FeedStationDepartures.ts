@@ -3,6 +3,7 @@ import * as Option from "effect/Option";
 import type { AgencyProvider } from "~/agencies";
 import { normalizeStationServices } from "~/agencies/types";
 import { closedDayCallTest } from "~/domain/surface/closedDays";
+import { boardLineId, namedRoutesByLine } from "~/domain/surface/routeIds";
 import { StationsError } from "~/domain/surface/stationsSource";
 import { createSharedStationReads } from "~/services/sharedStationReads";
 import { memoizedStopNames, selectStationTripLookups } from "~/services/stationTripLookups";
@@ -110,18 +111,33 @@ export function fetchFeedStationDepartures(
       provider.manifest.timezone,
       provider.manifest.alertInterpretation?.routeLineMap,
     );
+    const routeLineMap = provider.manifest.alertInterpretation?.routeLineMap;
+    const drawn = new Map(provider.schematic?.lines.map((line) => [line.id, line]));
+    const declaredIds = new Set([
+      ...drawn.keys(),
+      ...(provider.manifest.alertInterpretation?.lineIds ?? []),
+      // Both the IDs named and what riders call them, as VTA's `Orange`.
+      ...Object.entries(provider.manifest.routeShortNames ?? {}).flat(),
+    ]);
     const cards = yield* Effect.all(
       routeTypes.map((routeType) => {
         const modeRoutes = routes.filter((route) => route.routeType === routeType);
-        const lineIdFor = (routeId: string) => {
-          const stripped = routeId.slice(routeId.lastIndexOf("-") + 1);
-          return (
-            provider.manifest.alertInterpretation?.routeLineMap?.[routeId] ??
-            provider.manifest.alertInterpretation?.routeLineMap?.[stripped] ??
-            stripped
-          );
-        };
-        const lines = modeRoutes.map((route) => lineIdFor(route.id));
+        const filed = modeRoutes.map((route) => ({
+          id: boardLineId(route, routeLineMap, declaredIds),
+          name: route.longName,
+          color: route.color,
+        }));
+        const namedRoutes = namedRoutesByLine(
+          modeRoutes.map((route, index) => ({
+            id: route.id,
+            line: filed[index]!.id,
+            name: route.longName,
+          })),
+        );
+        // A card holding none of a shared line's named routes takes the drawn name.
+        const boardLines = filed.map((line) =>
+          namedRoutes.has(line.id) ? { ...line, name: drawn.get(line.id)?.name ?? line.id } : line,
+        );
         const source = createGenericStationsSource({
           agencyId: input.agencyId,
           stations: [
@@ -130,7 +146,7 @@ export function fetchFeedStationDepartures(
               name: input.stationName,
               lat: stops[0]!.lat,
               lon: stops[0]!.lon,
-              lines,
+              lines: boardLines.map((line) => line.id),
               platformIds: stops.map((stop) => stop.id),
             },
           ],
@@ -144,11 +160,8 @@ export function fetchFeedStationDepartures(
           livePredictions: normalizeStationServices(provider.manifest.stationService).find(
             (service) => service.routeType === routeType,
           )?.livePredictions,
-          lineMetadata: modeRoutes.map((route) => ({
-            id: lineIdFor(route.id),
-            name: route.longName,
-            color: route.color,
-          })),
+          lineMetadata: boardLines,
+          namedRoutes,
           directionLiterals: provider.manifest.directionLiterals,
           routeInterpretation: provider.manifest.routeInterpretation,
           routeLineMap: provider.manifest.alertInterpretation?.routeLineMap,

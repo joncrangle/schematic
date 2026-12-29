@@ -135,6 +135,9 @@
       "requiredForCompleteness": true
     }
   ],
+  "routeShortNames": {
+    "20-WHI": "20"
+  },
   "alertInterpretation": {
     "lineIds": ["5-WHI", "6-WHI", "7-WHI", "10-WHI", "20-WHI", "21-WHI", "30-WHI", "31-WHI"],
     "rules": [

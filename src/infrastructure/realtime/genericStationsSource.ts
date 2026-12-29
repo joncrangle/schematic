@@ -146,6 +146,8 @@ export interface GenericStationsSourceOptions extends RouteNameSource {
   readonly livePredictions?: boolean;
   readonly turnaroundLineIds?: readonly string[];
   readonly lineMetadata?: readonly LineMetadata[];
+  /** Lines whose routes go by different names, by route ID: each name gets its own card. */
+  readonly namedRoutes?: ReadonlyMap<string, ReadonlyMap<string, string>>;
   /**
    * Ordered schematic station ids per line, for terminus detection. A trip
    * that ends at a line terminus is an arrival, not a departure: there is no
@@ -2046,7 +2048,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   );
   const normalizeRouteId = (routeId?: string): string | undefined => {
     if (!routeId) return undefined;
-    const stripped = canonicalDepartureRouteIds.has(routeId)
+    const stripped = wholeRouteIds.has(routeId)
       ? routeId
       : routeId.slice(routeId.lastIndexOf("-") + 1).trim();
     const canonical = opts.routeLineMap?.[routeId] ?? opts.routeLineMap?.[stripped] ?? stripped;
@@ -2057,6 +2059,10 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   };
   const canonicalDepartureRouteIds = new Set(
     opts.stations.flatMap((station) => station.departureRouteIds ?? []),
+  );
+  // IDs a card lists are whole, dashes and all.
+  const wholeRouteIds = new Set(
+    opts.stations.flatMap(({ lines, departureRouteIds = [] }) => [...lines, ...departureRouteIds]),
   );
   const isKnownRoute = knownRouteTest(opts.stations, opts.routeLineMap);
   const stationByStop = new Map<string, SchematicStationIndexEntry>();
@@ -2539,6 +2545,29 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const servesStation = (station: SchematicStationIndexEntry): boolean =>
     !opts.predictionFilter || departureLines(station).length > 0;
 
+  type LineCard = {
+    readonly lineId?: string;
+    readonly name?: string;
+    readonly takes?: (routeId: string) => boolean;
+    /** Holds a named line's other routes, and is listed only when one is due. */
+    readonly isRest?: boolean;
+  };
+  const lineCards = (station: SchematicStationIndexEntry): readonly LineCard[] => {
+    const lines = opts.splitByLine ? departureLines(station) : [];
+    if (lines.length === 0) return [{}];
+    return lines.flatMap((lineId): LineCard[] => {
+      const named = opts.namedRoutes?.get(lineId);
+      if (!named) return [{ lineId }];
+      return [
+        ...[...new Set(named.values())].map((name) => ({
+          lineId,
+          name,
+          takes: (routeId: string) => named.get(routeId) === name,
+        })),
+        { lineId, takes: (routeId: string) => !named.has(routeId), isRest: true },
+      ];
+    });
+  };
   const attach = (
     station: SchematicStationIndexEntry,
     arrivalsByStop: StationArrivals,
@@ -2550,7 +2579,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     stopNames: ReadonlyMap<string, string>,
     routeTerminals: ReadonlyMap<string, RouteTerminal>,
     routeNumber: (routeId: string) => string | undefined,
-    lineId?: string,
+    { lineId, name, takes }: LineCard,
   ): NearbyStationArrival => {
     // Static terminals decide boarding whenever a lookup is supplied, including
     // branches and short turns at intermediate schematic stations. Unknown
@@ -2693,6 +2722,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       ) {
         continue;
       }
+      if (takes && !takes(prediction.routeId)) continue;
       if (!isStillDue(prediction, now())) continue;
 
       const targetRouteId = normalizedRouteId ?? prediction.routeId;
@@ -3076,7 +3106,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       id: lineId && opts.splitByLine ? `${station.id}:${lineId}` : station.id,
       stationName: station.name,
       lineIds: lineId ? [lineId] : departureLines(station),
-      lineName: lineId ? lineNameFor(lineId, opts.lineMetadata) : undefined,
+      lineName: lineId ? (name ?? lineNameFor(lineId, opts.lineMetadata)) : undefined,
       agencyId: opts.agencyId,
       routeType: opts.routeType,
       lat: station.lat,
@@ -3116,11 +3146,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           staleStationIds,
         }) =>
           stations.flatMap((station) =>
-            (opts.splitByLine && departureLines(station).length > 0
-              ? departureLines(station)
-              : [undefined]
-            ).map((lineId) =>
-              attach(
+            lineCards(station).flatMap((card) => {
+              const listed = attach(
                 station,
                 byStop,
                 lat,
@@ -3131,9 +3158,10 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                 stopNames,
                 routeTerminals,
                 routeNumber,
-                lineId,
-              ),
-            ),
+                card,
+              );
+              return card.isRest && listed.arrivals.length === 0 ? [] : [listed];
+            }),
           ),
       ),
     );
@@ -3161,11 +3189,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           }) =>
             stations
               .flatMap((station) =>
-                (opts.splitByLine && departureLines(station).length > 0
-                  ? departureLines(station)
-                  : [undefined]
-                ).map((lineId) =>
-                  attach(
+                lineCards(station).flatMap((card) => {
+                  const listed = attach(
                     station,
                     byStop,
                     refLat,
@@ -3176,9 +3201,10 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                     stopNames,
                     routeTerminals,
                     routeNumber,
-                    lineId,
-                  ),
-                ),
+                    card,
+                  );
+                  return card.isRest && listed.arrivals.length === 0 ? [] : [listed];
+                }),
               )
               .sort((a, b) => a.distanceMeters - b.distanceMeters),
         ),
@@ -3212,11 +3238,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           }) =>
             stations
               .flatMap((station) =>
-                (opts.splitByLine && departureLines(station).length > 0
-                  ? departureLines(station)
-                  : [undefined]
-                ).map((lineId) =>
-                  attach(
+                lineCards(station).flatMap((card) => {
+                  const listed = attach(
                     station,
                     byStop,
                     refLat,
@@ -3227,9 +3250,10 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                     stopNames,
                     routeTerminals,
                     routeNumber,
-                    lineId,
-                  ),
-                ),
+                    card,
+                  );
+                  return card.isRest && listed.arrivals.length === 0 ? [] : [listed];
+                }),
               )
               .sort((a, b) => a.distanceMeters - b.distanceMeters),
         ),
