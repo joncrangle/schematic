@@ -3837,6 +3837,14 @@
       },
       "tripBuckets": 1
     },
+    "macon-bibb-transit": {
+      "sourceHash": "7acab2bd325b413c61e0a438016131ff0dae75a8bee953c118c2fc1b614968f9",
+      "generation": "74d0d911966c8913fdf2352fabd1f810f4a34f00412fb0c9fe05dab12fefdee9",
+      "scope": {
+        "hash": "450f3ed2dc4a44117715aab22a2c259cbc74671eae5f4a735a88d5544444b57a",
+        "bytes": 13825
+      }
+    },
     "madera-county-connection": {
       "sourceHash": "51b8db3e71d1a719c753f57216058b6a81bdf46b70ad7528539b485801358761",
       "generation": "9cd56944373e6eee83dabcd1980c9a6a51dfc89947364681a5d074146af2ec15",
