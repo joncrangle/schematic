@@ -1,0 +1,319 @@
+{
+  "id": "embark",
+  "name": "EMBARK",
+  "shortName": "EMBARK",
+  "serviceArea": "Oklahoma City and Norman, Oklahoma",
+  "brandColor": "#004987",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ok"
+  },
+  "bounds": [
+    {
+      "minLat": 35.3685,
+      "maxLat": 35.5505,
+      "minLon": -97.5915,
+      "maxLon": -97.469
+    },
+    {
+      "minLat": 35.1872,
+      "maxLat": 35.2517,
+      "minLon": -97.4975,
+      "maxLon": -97.4086
+    },
+    {
+      "minLat": 35.6092,
+      "maxLat": 35.6704,
+      "minLon": -97.5169,
+      "maxLon": -97.4157
+    },
+    {
+      "minLat": 35.4441,
+      "maxLat": 35.5453,
+      "minLon": -97.6229,
+      "maxLon": -97.5874
+    },
+    {
+      "minLat": 35.4877,
+      "maxLat": 35.5144,
+      "minLon": -97.4711,
+      "maxLon": -97.2981
+    },
+    {
+      "minLat": 35.4585,
+      "maxLat": 35.4892,
+      "minLon": -97.6574,
+      "maxLon": -97.6186
+    },
+    {
+      "minLat": 35.577,
+      "maxLat": 35.6179,
+      "minLon": -97.606,
+      "maxLon": -97.5293
+    },
+    {
+      "minLat": 35.4572,
+      "maxLat": 35.4923,
+      "minLon": -97.4094,
+      "maxLon": -97.3677
+    },
+    {
+      "minLat": 35.5474,
+      "maxLat": 35.5819,
+      "minLon": -97.5345,
+      "maxLon": -97.491
+    },
+    {
+      "minLat": 35.5338,
+      "maxLat": 35.5655,
+      "minLon": -97.6522,
+      "maxLon": -97.6172
+    },
+    {
+      "minLat": 35.4032,
+      "maxLat": 35.4239,
+      "minLon": -97.4725,
+      "maxLon": -97.4382
+    },
+    {
+      "minLat": 35.4342,
+      "maxLat": 35.4619,
+      "minLon": -97.4093,
+      "maxLon": -97.3853
+    },
+    {
+      "minLat": 35.18,
+      "maxLat": 35.1923,
+      "minLon": -97.4545,
+      "maxLon": -97.4326
+    },
+    {
+      "minLat": 35.3602,
+      "maxLat": 35.3698,
+      "minLon": -97.5331,
+      "maxLon": -97.4895
+    },
+    {
+      "minLat": 35.4829,
+      "maxLat": 35.4927,
+      "minLon": -97.4679,
+      "maxLon": -97.4398
+    },
+    {
+      "minLat": 35.5483,
+      "maxLat": 35.5677,
+      "minLon": -97.6591,
+      "maxLon": -97.6475
+    },
+    {
+      "minLat": 35.2563,
+      "maxLat": 35.2648,
+      "minLon": -97.4964,
+      "maxLon": -97.4735
+    },
+    {
+      "minLat": 35.6064,
+      "maxLat": 35.6124,
+      "minLon": -97.4813,
+      "maxLon": -97.4753
+    },
+    {
+      "minLat": 35.5331,
+      "maxLat": 35.5391,
+      "minLon": -97.4709,
+      "maxLon": -97.4649
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Transit Center",
+      "lat": 35.4727,
+      "lon": -97.5199
+    },
+    {
+      "name": "Santa Fe Station",
+      "lat": 35.4641,
+      "lon": -97.5122
+    },
+    {
+      "name": "Norman Transit Center",
+      "lat": 35.2207,
+      "lon": -97.4388
+    }
+  ],
+  "modes": ["streetcar", "bus"],
+  "stationService": [
+    {
+      "routeType": "streetcar"
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "attribution": {
+    "name": "EMBARK",
+    "url": "https://www.embarkok.com/transit-data-resources",
+    "license": "Data from EMBARK's web services, used under EMBARK's terms of use (https://www.embarkok.com/terms-of-use), provided as is.",
+    "licenseIsStatement": true
+  },
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeIds": ["BL", "DL", "rt-B1-SC", "rt-D1-SC"],
+        "routeType": "streetcar"
+      }
+    ]
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "excludedRouteIds": [
+      "rt-ERRC",
+      "rt-WRRC",
+      "321",
+      "1257",
+      "1258",
+      "322",
+      "7148",
+      "6048",
+      "6049",
+      "6050",
+      "6051",
+      "6052",
+      "6053",
+      "6054",
+      "9562"
+    ],
+    "feeds": [
+      {
+        "name": "EMBARK GTFS",
+        "url": "https://mna.mecatran.com/utw/ws/gtfsfeed/static/okc",
+        "cacheFileName": "embark-gtfs.zip",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "apiKey",
+          "secretName": "FEED_EMBARK_API_KEY"
+        }
+      }
+    ],
+    "defaultColor": "#004987",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mna.mecatran.com/utw/ws/gtfsfeed/vehicles/okc",
+        "format": "protobuf",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "apiKey",
+          "secretName": "FEED_EMBARK_API_KEY"
+        },
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mna.mecatran.com/utw/ws/gtfsfeed/realtime/okc",
+        "format": "protobuf",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "apiKey",
+          "secretName": "FEED_EMBARK_API_KEY"
+        },
+        "pollIntervalSeconds": 30,
+        "timetableRouteIds": ["BL", "DL"]
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["RAPID", "023", "008", "003", "DL", "BL", "011", "040"],
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://mna.mecatran.com/utw/ws/gtfsfeed/alerts/okc",
+      "format": "protobuf",
+      "auth": {
+        "type": "query_param",
+        "parameterName": "apiKey",
+        "secretName": "FEED_EMBARK_API_KEY"
+      },
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": [
+      "DL",
+      "BL",
+      "RAPID",
+      "023",
+      "008",
+      "003",
+      "018",
+      "011",
+      "040",
+      "016",
+      "024",
+      "110",
+      "111",
+      "112"
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:service|services|buses|routes?) (?:is|are) (?:currently |temporarily )?(?:suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (?:bus )?service (?:today|until further notice)\\b",
+            "\\b(?:not (?:be )?(?:running|operating)|will not (?:run|operate)) (?:today|tonight|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Norman bus will not operate.",
+        "url": "https://www.embarkok.com/bus/holiday",
+        "routeIds": ["110", "111", "112", "121", "122", "144"]
+      }
+    ]
+  }
+}

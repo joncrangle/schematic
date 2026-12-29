@@ -1,0 +1,1438 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1700,
+  "lines": [
+    {
+      "id": "DL",
+      "name": "Downtown Loop Streetcar",
+      "color": "#D41367",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 840
+        },
+        {
+          "x": 1000,
+          "y": 840
+        },
+        {
+          "x": 1040,
+          "y": 800
+        },
+        {
+          "x": 1040,
+          "y": 740
+        },
+        {
+          "x": 1000,
+          "y": 700
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "BL",
+      "name": "Bricktown Loop Streetcar",
+      "color": "#004987",
+      "points": [
+        {
+          "x": 700,
+          "y": 710
+        },
+        {
+          "x": 740,
+          "y": 750
+        },
+        {
+          "x": 740,
+          "y": 770
+        },
+        {
+          "x": 760,
+          "y": 790
+        },
+        {
+          "x": 760,
+          "y": 850
+        },
+        {
+          "x": 880,
+          "y": 850
+        },
+        {
+          "x": 1000,
+          "y": 850
+        },
+        {
+          "x": 1040,
+          "y": 810
+        },
+        {
+          "x": 1080,
+          "y": 810
+        },
+        {
+          "x": 1040,
+          "y": 770
+        },
+        {
+          "x": 800,
+          "y": 770
+        },
+        {
+          "x": 760,
+          "y": 770
+        },
+        {
+          "x": 700,
+          "y": 710
+        }
+      ]
+    },
+    {
+      "id": "RAPID",
+      "name": "Northwest RAPID",
+      "color": "#8AA300",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 540,
+          "y": 540
+        },
+        {
+          "x": 380,
+          "y": 380
+        },
+        {
+          "x": 260,
+          "y": 380
+        },
+        {
+          "x": 180,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "023",
+      "name": "23RD ST CROSSTOWN",
+      "color": "#DC4C3F",
+      "points": [
+        {
+          "x": 140,
+          "y": 720
+        },
+        {
+          "x": 140,
+          "y": 600
+        },
+        {
+          "x": 200,
+          "y": 540
+        },
+        {
+          "x": 360,
+          "y": 540
+        },
+        {
+          "x": 540,
+          "y": 540
+        },
+        {
+          "x": 820,
+          "y": 540
+        },
+        {
+          "x": 980,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "008",
+      "name": "N PENN/NW 63RD",
+      "color": "#ED017F",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 580,
+          "y": 700
+        },
+        {
+          "x": 500,
+          "y": 620
+        },
+        {
+          "x": 500,
+          "y": 380
+        },
+        {
+          "x": 500,
+          "y": 300
+        },
+        {
+          "x": 200,
+          "y": 300
+        },
+        {
+          "x": 140,
+          "y": 240
+        },
+        {
+          "x": 140,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "003",
+      "name": "N KELLY",
+      "color": "#006B9D",
+      "points": [
+        {
+          "x": 690,
+          "y": 700
+        },
+        {
+          "x": 690,
+          "y": 440
+        },
+        {
+          "x": 690,
+          "y": 300
+        },
+        {
+          "x": 630,
+          "y": 240
+        },
+        {
+          "x": 630,
+          "y": 180
+        },
+        {
+          "x": 530,
+          "y": 80
+        },
+        {
+          "x": 430,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "018",
+      "name": "LINCOLN",
+      "color": "#0083CA",
+      "points": [
+        {
+          "x": 710,
+          "y": 700
+        },
+        {
+          "x": 710,
+          "y": 460
+        },
+        {
+          "x": 710,
+          "y": 380
+        },
+        {
+          "x": 890,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "011",
+      "name": "S 29 ST CROSSTOWN",
+      "color": "#2899D5",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 640,
+          "y": 760
+        },
+        {
+          "x": 640,
+          "y": 820
+        },
+        {
+          "x": 640,
+          "y": 880
+        },
+        {
+          "x": 420,
+          "y": 880
+        },
+        {
+          "x": 260,
+          "y": 880
+        },
+        {
+          "x": 140,
+          "y": 760
+        },
+        {
+          "x": 140,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "040",
+      "name": "S WALKER",
+      "color": "#00853F",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 1020
+        },
+        {
+          "x": 700,
+          "y": 1040
+        },
+        {
+          "x": 800,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "016",
+      "name": "S PENN",
+      "color": "#B8093D",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 580,
+          "y": 820
+        },
+        {
+          "x": 580,
+          "y": 940
+        },
+        {
+          "x": 520,
+          "y": 1000
+        },
+        {
+          "x": 520,
+          "y": 1040
+        },
+        {
+          "x": 520,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "024",
+      "name": "NORMAN EXPRESS",
+      "color": "#486D79",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 1240,
+          "y": 600
+        },
+        {
+          "x": 1240,
+          "y": 1260
+        },
+        {
+          "x": 1140,
+          "y": 1360
+        },
+        {
+          "x": 820,
+          "y": 1360
+        }
+      ]
+    },
+    {
+      "id": "110",
+      "name": "MAIN S/24 NW",
+      "color": "#ED017F",
+      "points": [
+        {
+          "x": 820,
+          "y": 1360
+        },
+        {
+          "x": 580,
+          "y": 1360
+        },
+        {
+          "x": 560,
+          "y": 1360
+        },
+        {
+          "x": 500,
+          "y": 1300
+        },
+        {
+          "x": 500,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "111",
+      "name": "E LINDSEY/ALAMEDA",
+      "color": "#3EB871",
+      "points": [
+        {
+          "x": 820,
+          "y": 1360
+        },
+        {
+          "x": 880,
+          "y": 1420
+        },
+        {
+          "x": 1060,
+          "y": 1420
+        },
+        {
+          "x": 1060,
+          "y": 1500
+        },
+        {
+          "x": 900,
+          "y": 1500
+        },
+        {
+          "x": 820,
+          "y": 1420
+        },
+        {
+          "x": 820,
+          "y": 1360
+        }
+      ]
+    },
+    {
+      "id": "112",
+      "name": "W LINDSEY/NW 36",
+      "color": "#AB4A9C",
+      "points": [
+        {
+          "x": 820,
+          "y": 1360
+        },
+        {
+          "x": 720,
+          "y": 1460
+        },
+        {
+          "x": 540,
+          "y": 1460
+        },
+        {
+          "x": 520,
+          "y": 1460
+        },
+        {
+          "x": 440,
+          "y": 1380
+        },
+        {
+          "x": 440,
+          "y": 1260
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 700,
+      "y": 701,
+      "lines": ["DL", "BL", "RAPID", "008", "003", "018", "011", "040", "016", "024"],
+      "label": {
+        "x": 682,
+        "y": 681,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "santa-fe",
+      "name": "Santa Fe Station",
+      "x": 880,
+      "y": 850,
+      "lines": ["BL"],
+      "label": {
+        "x": 880,
+        "y": 890,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "arena",
+      "name": "Arena",
+      "x": 760,
+      "y": 845,
+      "lines": ["DL", "BL"],
+      "label": {
+        "x": 760,
+        "y": 885,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ballpark",
+      "name": "Ballpark",
+      "x": 1000,
+      "y": 845,
+      "lines": ["DL", "BL"],
+      "label": {
+        "x": 1018,
+        "y": 875,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-bricktown",
+      "name": "East Bricktown",
+      "x": 1080,
+      "y": 810,
+      "lines": ["BL"],
+      "label": {
+        "x": 1104,
+        "y": 815,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "art-park",
+      "name": "Art Park",
+      "x": 1040,
+      "y": 740,
+      "lines": ["DL"],
+      "label": {
+        "x": 1064,
+        "y": 745,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw10-dewey",
+      "name": "Dewey Ave",
+      "x": 900,
+      "y": 700,
+      "lines": ["DL"],
+      "label": {
+        "x": 900,
+        "y": 672,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "classen-23",
+      "name": "NW 23rd & Classen",
+      "x": 540,
+      "y": 540,
+      "lines": ["RAPID", "023"],
+      "label": {
+        "x": 540,
+        "y": 580,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meridian-expressway",
+      "name": "Meridian & Expressway",
+      "x": 180,
+      "y": 300,
+      "lines": ["RAPID"],
+      "label": {
+        "x": 180,
+        "y": 272,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nw23-may",
+      "name": "NW 23rd & May",
+      "x": 360,
+      "y": 540,
+      "lines": ["023"],
+      "label": {
+        "x": 360,
+        "y": 580,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "greenfield",
+      "name": "Greenfield Center",
+      "x": 140,
+      "y": 720,
+      "lines": ["023", "011"],
+      "label": {
+        "x": 164,
+        "y": 725,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw23-broadway",
+      "name": "NW 23rd & Broadway",
+      "x": 820,
+      "y": 540,
+      "lines": ["023"],
+      "label": {
+        "x": 820,
+        "y": 512,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ou-health",
+      "name": "OU Health Sciences",
+      "x": 980,
+      "y": 540,
+      "lines": ["023"],
+      "label": {
+        "x": 1004,
+        "y": 545,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "penn-belleview",
+      "name": "Penn & Belleview",
+      "x": 500,
+      "y": 380,
+      "lines": ["008"],
+      "label": {
+        "x": 524,
+        "y": 385,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-council",
+      "name": "NW Expwy & Council",
+      "x": 140,
+      "y": 180,
+      "lines": ["008"],
+      "label": {
+        "x": 140,
+        "y": 152,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ne36-kate",
+      "name": "NE 36th & Kate",
+      "x": 690,
+      "y": 440,
+      "lines": ["003"],
+      "label": {
+        "x": 714,
+        "y": 445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mcauley",
+      "name": "McAuley & Memorial",
+      "x": 430,
+      "y": 80,
+      "lines": ["003"],
+      "label": {
+        "x": 430,
+        "y": 52,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "capitol",
+      "name": "State Capitol",
+      "x": 710,
+      "y": 460,
+      "lines": ["018"],
+      "label": {
+        "x": 734,
+        "y": 465,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "britton",
+      "name": "Britton Rd",
+      "x": 890,
+      "y": 200,
+      "lines": ["018"],
+      "label": {
+        "x": 890,
+        "y": 172,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "se29-central",
+      "name": "SE 29th & Central",
+      "x": 640,
+      "y": 820,
+      "lines": ["011"],
+      "label": {
+        "x": 616,
+        "y": 825,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sw29-blackwelder",
+      "name": "SW 29th & Blackwelder",
+      "x": 420,
+      "y": 880,
+      "lines": ["011"],
+      "label": {
+        "x": 420,
+        "y": 920,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "penn-55",
+      "name": "Penn & SW 55th",
+      "x": 520,
+      "y": 1040,
+      "lines": ["016"],
+      "label": {
+        "x": 496,
+        "y": 1045,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "penn-89",
+      "name": "Penn & SW 89th",
+      "x": 520,
+      "y": 1140,
+      "lines": ["016"],
+      "label": {
+        "x": 496,
+        "y": 1145,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walker-32",
+      "name": "Walker & SW 32nd",
+      "x": 700,
+      "y": 900,
+      "lines": ["040"],
+      "label": {
+        "x": 724,
+        "y": 905,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walker-74",
+      "name": "Walker & SW 74th",
+      "x": 700,
+      "y": 1020,
+      "lines": ["040"],
+      "label": {
+        "x": 724,
+        "y": 1025,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "santa-fe-104",
+      "name": "Santa Fe & SW 104th",
+      "x": 800,
+      "y": 1140,
+      "lines": ["040"],
+      "label": {
+        "x": 800,
+        "y": 1180,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "norman-tc",
+      "name": "Norman Transit Center",
+      "x": 820,
+      "y": 1360,
+      "lines": ["024", "110", "111", "112"],
+      "label": {
+        "x": 820,
+        "y": 1332,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "healthplex",
+      "name": "Healthplex",
+      "x": 500,
+      "y": 1240,
+      "lines": ["110"],
+      "label": {
+        "x": 500,
+        "y": 1212,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "main-24",
+      "name": "W Main & 24th Ave NW",
+      "x": 580,
+      "y": 1360,
+      "lines": ["110"],
+      "label": {
+        "x": 580,
+        "y": 1332,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alameda-shiloh",
+      "name": "E Alameda & Shiloh",
+      "x": 1060,
+      "y": 1420,
+      "lines": ["111"],
+      "label": {
+        "x": 1084,
+        "y": 1425,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lindsey-biloxi",
+      "name": "E Lindsey & Biloxi",
+      "x": 1060,
+      "y": 1500,
+      "lines": ["111"],
+      "label": {
+        "x": 1084,
+        "y": 1505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lindsey-24",
+      "name": "W Lindsey & 24th Ave",
+      "x": 540,
+      "y": 1460,
+      "lines": ["112"],
+      "label": {
+        "x": 540,
+        "y": 1500,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nw36",
+      "name": "NW 36th Ave",
+      "x": 440,
+      "y": 1260,
+      "lines": ["112"],
+      "label": {
+        "x": 416,
+        "y": 1265,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "DL": ["transit-center", "arena", "ballpark", "art-park", "nw10-dewey"],
+    "BL": ["transit-center", "arena", "santa-fe", "ballpark", "east-bricktown"],
+    "RAPID": ["transit-center", "classen-23", "meridian-expressway"],
+    "023": ["greenfield", "nw23-may", "classen-23", "nw23-broadway", "ou-health"],
+    "008": ["transit-center", "penn-belleview", "nw-council"],
+    "003": ["transit-center", "ne36-kate", "mcauley"],
+    "018": ["transit-center", "capitol", "britton"],
+    "011": ["transit-center", "se29-central", "sw29-blackwelder", "greenfield"],
+    "040": ["transit-center", "walker-32", "walker-74", "santa-fe-104"],
+    "016": ["transit-center", "penn-55", "penn-89"],
+    "024": ["transit-center", "norman-tc"],
+    "110": ["norman-tc", "main-24", "healthplex"],
+    "111": ["norman-tc", "alameda-shiloh", "lindsey-biloxi"],
+    "112": ["norman-tc", "lindsey-24", "nw36"]
+  },
+  "stationAliases": {
+    "id:4": "transit-center",
+    "id:126": "transit-center",
+    "id:3975": "transit-center",
+    "id:91": "transit-center",
+    "id:156": "transit-center",
+    "id:36": "transit-center",
+    "id:74": "transit-center",
+    "id:109": "transit-center",
+    "id:138": "transit-center",
+    "id:5": "transit-center",
+    "id:4080": "transit-center",
+    "id:4075": "santa-fe",
+    "id:4076": "arena",
+    "id:4074": "ballpark",
+    "id:4073": "east-bricktown",
+    "id:4084": "art-park",
+    "id:4086": "nw10-dewey",
+    "id:1396": "classen-23",
+    "id:4248": "meridian-expressway",
+    "id:204": "nw23-may",
+    "id:3706": "greenfield",
+    "id:3936": "nw23-broadway",
+    "id:201": "ou-health",
+    "id:49": "penn-belleview",
+    "id:4433": "nw-council",
+    "id:2904": "ne36-kate",
+    "id:1609": "mcauley",
+    "id:2492": "capitol",
+    "id:134": "britton",
+    "id:3822": "se29-central",
+    "id:1844": "sw29-blackwelder",
+    "id:1119": "penn-55",
+    "id:129": "penn-89",
+    "id:1468": "walker-32",
+    "id:3688": "walker-74",
+    "id:12": "santa-fe-104",
+    "id:4411": "norman-tc",
+    "id:4414": "norman-tc",
+    "id:4436": "norman-tc",
+    "id:4413": "norman-tc",
+    "id:4415": "norman-tc",
+    "id:4355": "healthplex",
+    "id:4135": "main-24",
+    "id:4367": "alameda-shiloh",
+    "id:4417": "lindsey-biloxi",
+    "id:4389": "lindsey-24",
+    "id:4129": "nw36"
+  },
+  "badges": [
+    {
+      "line": "DL",
+      "num": "DL",
+      "x": 980,
+      "y": 680,
+      "color": "#D41367",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "BL",
+      "num": "BL",
+      "x": 900,
+      "y": 760,
+      "color": "#004987",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "RAPID",
+      "num": "RAPID",
+      "x": 440,
+      "y": 440,
+      "color": "#8AA300",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "023",
+      "num": "023",
+      "x": 260,
+      "y": 540,
+      "color": "#DC4C3F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "008",
+      "num": "008",
+      "x": 500,
+      "y": 460,
+      "color": "#ED017F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "003",
+      "num": "003",
+      "x": 640,
+      "y": 210,
+      "color": "#006B9D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "018",
+      "num": "018",
+      "x": 780,
+      "y": 300,
+      "color": "#0083CA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "011",
+      "num": "011",
+      "x": 320,
+      "y": 880,
+      "color": "#2899D5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "040",
+      "num": "040",
+      "x": 700,
+      "y": 960,
+      "color": "#00853F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "016",
+      "num": "016",
+      "x": 580,
+      "y": 940,
+      "color": "#B8093D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "024",
+      "num": "024",
+      "x": 1240,
+      "y": 940,
+      "color": "#486D79",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "110",
+      "num": "110",
+      "x": 660,
+      "y": 1360,
+      "color": "#ED017F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "111",
+      "num": "111",
+      "x": 960,
+      "y": 1420,
+      "color": "#3EB871",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "112",
+      "num": "112",
+      "x": 640,
+      "y": 1460,
+      "color": "#AB4A9C",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "cornerInsertions": [],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1342,
+      "minY": 0,
+      "maxY": 1565
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -97.6543,
+    "refLonEast": -97.4146,
+    "refXWest": 153,
+    "refXEast": 1068,
+    "refLatNorth": 35.6079,
+    "refLatSouth": 35.2038,
+    "refYNorth": 226,
+    "refYSouth": 1509
+  },
+  "stationIndex": [
+    {
+      "id": "4076",
+      "schematicId": "arena",
+      "name": "Arena",
+      "lat": 35.464363,
+      "lon": -97.515047,
+      "lines": ["BL", "DL"],
+      "platformIds": ["4076"],
+      "departureRouteIds": ["302", "BL", "DL"]
+    },
+    {
+      "id": "4084",
+      "schematicId": "art-park",
+      "name": "Art Park",
+      "lat": 35.479877,
+      "lon": -97.513917,
+      "lines": ["DL"],
+      "platformIds": ["4084"],
+      "departureRouteIds": ["DL"]
+    },
+    {
+      "id": "4074",
+      "schematicId": "ballpark",
+      "name": "Ballpark",
+      "lat": 35.46433,
+      "lon": -97.50878,
+      "lines": ["BL", "DL"],
+      "platformIds": ["4074"],
+      "departureRouteIds": ["BL", "DL"]
+    },
+    {
+      "id": "134",
+      "schematicId": "britton",
+      "name": "Britton Rd",
+      "lat": 35.564741,
+      "lon": -97.514811,
+      "lines": ["018"],
+      "platformIds": ["134"],
+      "departureRouteIds": ["018"]
+    },
+    {
+      "id": "4086",
+      "schematicId": "nw10-dewey",
+      "name": "Dewey Ave",
+      "lat": 35.479596,
+      "lon": -97.522753,
+      "lines": ["DL"],
+      "platformIds": ["4086"],
+      "departureRouteIds": ["DL"]
+    },
+    {
+      "id": "4367",
+      "schematicId": "alameda-shiloh",
+      "name": "E Alameda & Shiloh",
+      "lat": 35.218225,
+      "lon": -97.414571,
+      "lines": ["111"],
+      "platformIds": ["4367"],
+      "departureRouteIds": ["111"]
+    },
+    {
+      "id": "4417",
+      "schematicId": "lindsey-biloxi",
+      "name": "E Lindsey & Biloxi",
+      "lat": 35.203943,
+      "lon": -97.418265,
+      "lines": ["111"],
+      "platformIds": ["4417"],
+      "departureRouteIds": ["111"]
+    },
+    {
+      "id": "4073",
+      "schematicId": "east-bricktown",
+      "name": "East Bricktown",
+      "lat": 35.465618,
+      "lon": -97.506117,
+      "lines": ["BL"],
+      "platformIds": ["4073"],
+      "departureRouteIds": ["BL", "DL"]
+    },
+    {
+      "id": "3706",
+      "schematicId": "greenfield",
+      "name": "Greenfield Center",
+      "lat": 35.463031,
+      "lon": -97.624471,
+      "lines": ["011", "023"],
+      "platformIds": ["3706"],
+      "departureRouteIds": ["009", "011", "023", "038", "23N"]
+    },
+    {
+      "id": "4355",
+      "schematicId": "healthplex",
+      "name": "Healthplex",
+      "lat": 35.259299,
+      "lon": -97.493411,
+      "lines": ["110"],
+      "platformIds": ["4355"],
+      "departureRouteIds": ["110"]
+    },
+    {
+      "id": "1609",
+      "schematicId": "mcauley",
+      "name": "McAuley & Memorial",
+      "lat": 35.607881,
+      "lon": -97.597769,
+      "lines": ["003"],
+      "platformIds": ["1609"],
+      "departureRouteIds": ["003"]
+    },
+    {
+      "id": "4248",
+      "schematicId": "meridian-expressway",
+      "name": "Meridian & Expressway",
+      "lat": 35.542261,
+      "lon": -97.600592,
+      "lines": ["RAPID"],
+      "platformIds": ["4248"],
+      "departureRouteIds": ["RAPID"]
+    },
+    {
+      "id": "2904",
+      "schematicId": "ne36-kate",
+      "name": "NE 36th & Kate",
+      "lat": 35.507642,
+      "lon": -97.487048,
+      "lines": ["003"],
+      "platformIds": ["2904"],
+      "departureRouteIds": ["003"]
+    },
+    {
+      "id": "norman-tc",
+      "schematicId": "norman-tc",
+      "name": "Norman Transit Center",
+      "lat": 35.22139,
+      "lon": -97.438426,
+      "lines": ["024", "110", "111", "112"],
+      "platformIds": ["4411", "4413", "4414", "4415", "4436"],
+      "departureRouteIds": ["024", "110", "111", "112", "121", "122", "144"]
+    },
+    {
+      "id": "3936",
+      "schematicId": "nw23-broadway",
+      "name": "NW 23rd & Broadway",
+      "lat": 35.49335,
+      "lon": -97.514149,
+      "lines": ["023"],
+      "platformIds": ["3936"],
+      "departureRouteIds": ["023", "23N"]
+    },
+    {
+      "id": "1396",
+      "schematicId": "classen-23",
+      "name": "NW 23rd & Classen",
+      "lat": 35.493574,
+      "lon": -97.531661,
+      "lines": ["023", "RAPID"],
+      "platformIds": ["1396"],
+      "departureRouteIds": ["RAPID"]
+    },
+    {
+      "id": "204",
+      "schematicId": "nw23-may",
+      "name": "NW 23rd & May",
+      "lat": 35.493251,
+      "lon": -97.566021,
+      "lines": ["023"],
+      "platformIds": ["204"],
+      "departureRouteIds": ["023", "23N"]
+    },
+    {
+      "id": "4129",
+      "schematicId": "nw36",
+      "name": "NW 36th Ave",
+      "lat": 35.220737,
+      "lon": -97.494467,
+      "lines": ["112"],
+      "platformIds": ["4129"],
+      "departureRouteIds": ["112"]
+    },
+    {
+      "id": "4433",
+      "schematicId": "nw-council",
+      "name": "NW Expwy & Council",
+      "lat": 35.564726,
+      "lon": -97.654263,
+      "lines": ["008"],
+      "platformIds": ["4433"],
+      "departureRouteIds": ["008"]
+    },
+    {
+      "id": "201",
+      "schematicId": "ou-health",
+      "name": "OU Health Sciences",
+      "lat": 35.48225,
+      "lon": -97.496907,
+      "lines": ["023"],
+      "platformIds": ["201"],
+      "departureRouteIds": ["002", "003", "023", "024"]
+    },
+    {
+      "id": "49",
+      "schematicId": "penn-belleview",
+      "name": "Penn & Belleview",
+      "lat": 35.525846,
+      "lon": -97.547486,
+      "lines": ["008"],
+      "platformIds": ["49"],
+      "departureRouteIds": ["008"]
+    },
+    {
+      "id": "1119",
+      "schematicId": "penn-55",
+      "name": "Penn & SW 55th",
+      "lat": 35.409303,
+      "lon": -97.548042,
+      "lines": ["016"],
+      "platformIds": ["1119"],
+      "departureRouteIds": ["016"]
+    },
+    {
+      "id": "129",
+      "schematicId": "penn-89",
+      "name": "Penn & SW 89th",
+      "lat": 35.377652,
+      "lon": -97.547739,
+      "lines": ["016"],
+      "platformIds": ["129"],
+      "departureRouteIds": ["016"]
+    },
+    {
+      "id": "12",
+      "schematicId": "santa-fe-104",
+      "name": "Santa Fe & SW 104th",
+      "lat": 35.363856,
+      "lon": -97.512066,
+      "lines": ["040"],
+      "platformIds": ["12"],
+      "departureRouteIds": ["040", "13N"]
+    },
+    {
+      "id": "4075",
+      "schematicId": "santa-fe",
+      "name": "Santa Fe Station",
+      "lat": 35.464331,
+      "lon": -97.511975,
+      "lines": ["BL"],
+      "platformIds": ["4075"],
+      "departureRouteIds": ["BL", "DL"]
+    },
+    {
+      "id": "3822",
+      "schematicId": "se29-central",
+      "name": "SE 29th & Central",
+      "lat": 35.435356,
+      "lon": -97.507162,
+      "lines": ["011"],
+      "platformIds": ["3822"],
+      "departureRouteIds": ["011"]
+    },
+    {
+      "id": "2492",
+      "schematicId": "capitol",
+      "name": "State Capitol",
+      "lat": 35.48964253,
+      "lon": -97.50256158,
+      "lines": ["018"],
+      "platformIds": ["160605", "2492"],
+      "departureRouteIds": ["018", "023", "23N"]
+    },
+    {
+      "id": "1844",
+      "schematicId": "sw29-blackwelder",
+      "name": "SW 29th & Blackwelder",
+      "lat": 35.435315,
+      "lon": -97.539507,
+      "lines": ["011"],
+      "platformIds": ["1844"],
+      "departureRouteIds": ["011"]
+    },
+    {
+      "id": "transit-center",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 35.472171,
+      "lon": -97.519851,
+      "lines": ["003", "008", "011", "016", "018", "024", "040", "BL", "DL", "RAPID"],
+      "platformIds": ["109", "126", "138", "156", "36", "3975", "4", "4080", "5", "74", "91"],
+      "departureRouteIds": [
+        "002",
+        "003",
+        "007",
+        "008",
+        "009",
+        "010",
+        "011",
+        "012",
+        "013",
+        "016",
+        "018",
+        "022",
+        "024",
+        "038",
+        "040",
+        "13N",
+        "23N",
+        "DL",
+        "RAPID"
+      ]
+    },
+    {
+      "id": "4389",
+      "schematicId": "lindsey-24",
+      "name": "W Lindsey & 24th Ave",
+      "lat": 35.203808,
+      "lon": -97.475481,
+      "lines": ["112"],
+      "platformIds": ["4389"],
+      "departureRouteIds": ["112"]
+    },
+    {
+      "id": "4135",
+      "schematicId": "main-24",
+      "name": "W Main & 24th Ave NW",
+      "lat": 35.21826,
+      "lon": -97.47404,
+      "lines": ["110"],
+      "platformIds": ["4135"],
+      "departureRouteIds": ["024", "110"]
+    },
+    {
+      "id": "1468",
+      "schematicId": "walker-32",
+      "name": "Walker & SW 32nd",
+      "lat": 35.431812,
+      "lon": -97.521438,
+      "lines": ["040"],
+      "platformIds": ["1468"],
+      "departureRouteIds": ["040"]
+    },
+    {
+      "id": "3688",
+      "schematicId": "walker-74",
+      "name": "Walker & SW 74th",
+      "lat": 35.392618,
+      "lon": -97.521426,
+      "lines": ["040"],
+      "platformIds": ["3688"],
+      "departureRouteIds": ["040"]
+    }
+  ]
+}

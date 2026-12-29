@@ -48,6 +48,7 @@ jobs:
           FEED_MID_PEN_API_TOKEN: ${{ secrets.FEED_MID_PEN_API_TOKEN }}
           FEED_NJT_API_USERNAME: ${{ secrets.FEED_NJT_API_USERNAME }}
           FEED_NJT_API_PASSWORD: ${{ secrets.FEED_NJT_API_PASSWORD }}
+          FEED_EMBARK_API_KEY: ${{ secrets.FEED_EMBARK_API_KEY }}
           FEED_ONEBUSAWAY_API_KEY: ${{ secrets.FEED_ONEBUSAWAY_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
