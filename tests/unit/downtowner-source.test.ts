@@ -99,6 +99,19 @@ it("lists a bus with both a live estimate and a near call once", async () => {
   ]);
 });
 
+it("lists no dashed twin for a call published under two calendars", async () => {
+  const etas = [2, 30].map((avg) => ({ avg, bus_id: 4, route: 1 }));
+  const { arrivals } = await readHub(
+    { "13": { etas: { "13": { etas } }, calculation_time: now / 1000 }, "8": 4, "14": {} },
+    5,
+    [4, 4, 24],
+  );
+  expect(arrivals.map((row) => [row.isRealtime, (row.predictedTime - now) / 60_000])).toEqual([
+    [true, 2],
+    [false, 24],
+  ]);
+});
+
 it("still lists a bus when the stops after it can't be read", async () => {
   expect(await readHub({ "13": 3 })).toMatchObject({
     partial: true,
