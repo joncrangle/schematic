@@ -1,3 +1,4 @@
+import { currentLineRefs, currentRouteRefs } from "~/domain/preferences/renamedRoutes";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
@@ -1685,11 +1686,13 @@ function makeSqlSubscriptionRepositoryService(
                 endpoint: row.endpoint,
                 p256dh: row.p256dh,
                 auth: row.auth,
-                favouriteLines: decodeStoredJson(
-                  row.favourite_lines_json,
-                  StoredFavouriteLineRefsSchema,
-                  [],
-                  "favourite_lines",
+                favouriteLines: currentLineRefs(
+                  decodeStoredJson(
+                    row.favourite_lines_json,
+                    StoredFavouriteLineRefsSchema,
+                    [],
+                    "favourite_lines",
+                  ),
                 ),
                 favouriteStations: decodeStoredJson(
                   row.favourite_stations_json,
@@ -1697,11 +1700,13 @@ function makeSqlSubscriptionRepositoryService(
                   [],
                   "favourite_stations",
                 ),
-                favouriteSurfaceRoutes: decodeStoredJson(
-                  row.favourite_routes_json,
-                  StoredFavouriteSurfaceRoutesSchema,
-                  [],
-                  "favourite_routes",
+                favouriteSurfaceRoutes: currentRouteRefs(
+                  decodeStoredJson(
+                    row.favourite_routes_json,
+                    StoredFavouriteSurfaceRoutesSchema,
+                    [],
+                    "favourite_routes",
+                  ),
                 ),
                 commuteSchedules: decodeStoredJson(
                   row.commute_schedules_json,

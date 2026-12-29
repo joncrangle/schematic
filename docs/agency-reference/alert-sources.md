@@ -1647,6 +1647,9 @@ These run after decoding, for direct and daemon sources alike:
   it: on 2026-12-28 a suspension of part of the Gladstone Branch came once under the Morris & Essex
   Line and once under 39 stops, New York and Hoboken included, in windows that started and ended
   apart.
+  Use `"only"` when the feed always lists routes but may list the wrong ones. `routeNames` then
+  counts nowhere else, so "No service today. Route 11 resumes first." without a route stays
+  network-wide.
 - **`stopIdPattern`** captures a feed stop ID from notices that lack a stop
   selector. Confirm the capture is the GTFS stop ID, not a public stop code, and
   bound it to the closure statement so replacement stops aren't marked closed.

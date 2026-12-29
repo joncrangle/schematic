@@ -25,7 +25,7 @@ const stationIndex = [
 ];
 const everyStop = stationIndex.map(({ id }) => id);
 
-const read = (alerts: readonly Partial<GenericAlert>[], openingRouteNames?: true) => {
+const read = (alerts: readonly Partial<GenericAlert>[], openingRouteNames?: true | "only") => {
   const { manifest } = makeTestProvider({
     alertInterpretation: {
       lineIds: ["7", "8"],
@@ -102,6 +102,19 @@ describe("notices that open with a route's name", () => {
       },
     ]);
     expect(alerts[0]!.affectedStations ?? []).toEqual([]);
+  });
+
+  it("alone name routes when the agency says so, so a network-wide loss stays one", () => {
+    const [filed, network] = read(
+      [
+        { title: "Saltmarsh Branch: detour", routeIds: ["7"] },
+        { title: "No service today", description: "The Saltmarsh Branch will resume first." },
+      ],
+      "only",
+    );
+
+    expect(filed).toMatchObject({ affectedRouteIds: ["8"] });
+    expect(network).toMatchObject({ severity: "severe", scope: "network" });
   });
 
   it("keep the published reach unless the agency opts in", () => {

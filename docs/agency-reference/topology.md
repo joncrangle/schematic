@@ -116,6 +116,8 @@ because every route id in `sequences`, `routeLineMap`, and
 `popularSurfaceRoutes` matches against the folded id. The fold lives in
 `src/infrastructure/gtfs/staticTopology.ts` and applies to manual seeds and
 runtime refresh alike.
+Before you change it for an agency riders already use, add each old ID and its new one to
+`src/agencies/renamed-route-ids.json`, or their saved routes stop matching.
 
 ```json
 "staticTopology": {

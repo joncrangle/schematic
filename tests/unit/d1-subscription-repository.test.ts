@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import renamedRouteIds from "~/agencies/renamed-route-ids.json";
 import { Effect } from "effect";
 import {
   SubscriptionRepository,
@@ -962,5 +963,40 @@ describe.each(["memory", "sqlite"] as const)("outstanding debt-only pairs (%s)",
       "owing",
     ]);
     expect(targets).toHaveLength(3);
+  });
+});
+
+describe("stored favourites", () => {
+  it("give the current ID of a route saved before its agency renumbered", async () => {
+    const [agencyId, renamed] = Object.entries(renamedRouteIds)[0]!;
+    const [former, current] = Object.entries(renamed)[0]!;
+    const row = {
+      id: "rider",
+      endpoint: "https://push.example.test/rider",
+      p256dh: "key",
+      auth: "auth",
+      favourite_lines_json: JSON.stringify([{ agencyId, lineId: former }]),
+      favourite_routes_json: JSON.stringify([{ agencyId, routeId: former }]),
+      timezone: "UTC",
+      created_at: 1,
+      updated_at: 1,
+    };
+    const stmt: D1PreparedStatement = {
+      bind: () => stmt,
+      first: async () => null,
+      all: async <T>() => ({ results: [row] as T[], success: true }),
+      run: async () => ({ success: true }),
+    };
+    const repository = makeD1SubscriptionRepositoryService(
+      { prepare: () => stmt, exec: async () => {}, batch: async () => ({}) },
+      { fallbackTimezone: "UTC" },
+    );
+
+    expect(await Effect.runPromise(repository.getActiveSubscriptions())).toMatchObject([
+      {
+        favouriteLines: [{ agencyId, lineId: current }],
+        favouriteSurfaceRoutes: [{ agencyId, routeId: current }],
+      },
+    ]);
   });
 });

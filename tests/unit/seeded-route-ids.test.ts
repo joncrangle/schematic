@@ -2,9 +2,11 @@ import { Effect } from "effect";
 import { describe, expect, it } from "vitest";
 import { withSeededRouteIds } from "~/domain/surface/seededRouteIds";
 import { createAgencyProvider } from "~/agencies/createAgencyProvider";
+import { normalizeRouteId } from "~/domain/routeId";
 import { translateRawRouteId } from "~/domain/surface/routeIds";
 import manifest from "~/agencies/ca/on/burlington/manifest.json";
 import { mergeRouteIdClaims } from "../../scripts/lib/route-id-claims";
+import { makeStationSchematic } from "../helpers/agency-fixtures";
 import {
   concatBuffers,
   encodeAlertEntity,
@@ -50,6 +52,62 @@ describe("raw route IDs across a timetable changeover", () => {
     expect(translateRawRouteId("991", provider.manifest.alertInterpretation?.routeLineMap)).toBe(
       "1",
     );
+  });
+
+  it("keeps a notice's own route when the manifest draws it on another's line", () => {
+    const { alertInterpretation } = createAgencyProvider({
+      manifest: {
+        ...manifest,
+        alertInterpretation: { ...manifest.alertInterpretation, routeLineMap: { "1X": "1" } },
+      },
+      routeIdClaims: { "991": { "1X": "2027-01-09" } },
+    }).manifest;
+
+    expect(translateRawRouteId("991", alertInterpretation?.routeLineMap)).toBe("1");
+    expect(normalizeRouteId("991", alertInterpretation?.routeIdNormalization)).toBe("1X");
+  });
+
+  it("lists a train on a rail card when the feed states its raw ID", async () => {
+    const now = Date.parse("2026-12-29T12:00:00Z");
+    const provider = createAgencyProvider({
+      manifest: {
+        ...manifest,
+        modes: ["rail", "bus"],
+        stationService: [{ routeType: "rail" }, { routeType: "bus" }],
+        routeInterpretation: { routeTypeRules: [{ routeType: "rail", routeIds: ["R"] }] },
+        realtime: {
+          feeds: [
+            { kind: "swiftly", url: "https://vendor.example/real-time/rail", format: "json" },
+          ],
+        },
+      },
+      schematic: makeStationSchematic(["Hub", "End"], "R"),
+      routeIdClaims: { "991": { R: "2027-01-09" } },
+    });
+    const stops = [{ id: "platform-hub" }];
+    const predictions = [{ time: now / 1000 + 125, vehicleId: "v", tripId: "t", departure: true }];
+    const source = provider.createStationsSource!({
+      fetch: (async (url) =>
+        Response.json({
+          success: true,
+          data: String(url).includes("/info/")
+            ? { routes: [{ id: "991", shortName: "R", directions: [{ id: "0", stops }] }] }
+            : {
+                predictionsData: [
+                  {
+                    routeId: "991",
+                    stopId: "platform-hub",
+                    destinations: [{ directionId: "0", headsign: "End", predictions }],
+                  },
+                ],
+              },
+        })) as typeof fetch,
+      now: () => now,
+    });
+
+    const cards = await Effect.runPromise(source.fetchByIds({ stationIds: ["feed-hub"] }));
+
+    expect(cards.flatMap(({ arrivals }) => arrivals.map(({ lineId }) => lineId))).toEqual(["R"]);
   });
 
   it("keeps a shared feed's trips and alerts that name a raw ID", async () => {
@@ -109,6 +167,6 @@ describe("raw route IDs across a timetable changeover", () => {
     const snapshot = await provider.snapshot!.get(ctx);
 
     expect(board.arrivals.map(({ routeId }) => routeId)).toEqual(["1"]);
-    expect(snapshot.alerts.map(({ affectedLineIds }) => affectedLineIds)).toEqual([["1"]]);
+    expect(snapshot.alerts).toMatchObject([{ affectedRouteIds: ["1"], affectedLineIds: ["1"] }]);
   });
 });
