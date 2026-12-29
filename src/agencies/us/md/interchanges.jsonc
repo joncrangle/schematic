@@ -763,6 +763,1298 @@
     ]
   },
   {
+    "id": "gopgc-marc-rta-central-maryland-wmata-bus-wmata-rail-greenbelt",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Greenbelt",
+        "stationId": "greenbelt",
+        "feedStopIds": [
+          "12028",
+          "33894"
+        ]
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "Greenbelt",
+        "stationId": "greenbelt",
+        "feedStopIds": [
+          "12014",
+          "12019"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Greenbelt Metro",
+        "stationId": "greenbelt"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Greenbelt+Bay B",
+        "feedStopIds": [
+          "3002572",
+          "3002694",
+          "3003037",
+          "3003302",
+          "3003354"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Greenbelt",
+        "stationId": "greenbelt"
+      }
+    ],
+    "badgeOffsets": {
+      "gopgc": {
+        "dx": -115,
+        "dy": 0,
+        "layout": "vertical"
+      },
+      "marc": {
+        "dx": 115,
+        "dy": 28,
+        "layout": "vertical"
+      },
+      "rta-central-maryland": {
+        "dx": 0,
+        "dy": 28
+      },
+      "wmata-rail": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
+    "id": "gopgc-marc-wmata-bus-bowiestateuniversity",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Bowie State University",
+        "stationId": "bowie-state"
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "Bowie State University",
+        "stationId": "bowie-state",
+        "feedStopIds": [
+          "11986",
+          "11991"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Bowie State U+MLK Center",
+        "feedStopIds": [
+          "3002438"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "gopgc": {
+        "dx": -53.5,
+        "dy": 0
+      },
+      "marc": {
+        "dx": 57.35,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "gopgc-mta-maryland-commuter-bus-equestriancenterparkride",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Equestrian Center at Lot #1 (Hidden Stop)",
+        "feedStopIds": [
+          "33419",
+          "37090",
+          "37091",
+          "38434"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Equestrian Center Park & Ride",
+        "stationId": "equestrian-center"
+      }
+    ]
+  },
+  {
+    "id": "gopgc-mta-maryland-commuter-bus-wmata-bus-wmata-rail-suitland",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Suitland",
+        "stationId": "suitland",
+        "feedStopIds": [
+          "17212",
+          "34219"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "SUITLAND METRO STATION",
+        "feedStopIds": [
+          "11551"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Suitland+Bay J",
+        "feedStopIds": [
+          "3000651",
+          "3000664",
+          "3002827",
+          "3002844",
+          "3003297",
+          "3003362",
+          "3004091",
+          "3004094"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Suitland",
+        "stationId": "suitland"
+      }
+    ],
+    "badgeOffsets": {
+      "wmata-rail": {
+        "dx": 57.35,
+        "dy": -28
+      },
+      "gopgc": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "gopgc-ride-on-wmata-bus-takomalangleycrossroads",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Takoma Langley Crossroads",
+        "stationId": "takoma-langley",
+        "feedStopIds": [
+          "31564",
+          "31566",
+          "39131"
+        ]
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "Takoma-Langley Transit Center",
+        "stationId": "takoma-langley",
+        "feedStopIds": [
+          "17587",
+          "17588",
+          "4452",
+          "4498",
+          "4502",
+          "6690",
+          "8980"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Takoma Langley Crossroads",
+        "stationId": "takoma-langley",
+        "feedStopIds": [
+          "3002200",
+          "3002240",
+          "3002244",
+          "3004109",
+          "3004320",
+          "3004322",
+          "3004323",
+          "3004574"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "gopgc": {
+        "dx": -69,
+        "dy": 28,
+        "layout": "vertical"
+      },
+      "ride-on": {
+        "dx": 69,
+        "dy": 0,
+        "layout": "vertical"
+      },
+      "wmata-bus": {
+        "dx": 65,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "gopgc-rta-central-maryland-wmata-bus-greenbeltmetro-5215c58d1a7a",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "GREENBELT METRO DR + CHERRYWOOD LA",
+        "feedStopIds": [
+          "31269",
+          "37001"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Greenbelt Metro",
+        "stationId": "greenbelt"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Greenbelt Metro Dr+Cherrywood Ln",
+        "feedStopIds": [
+          "3002574",
+          "3002579"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-rta-central-maryland-wmata-bus-greenbeltmetro-f210d37ac5da",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Greenbelt Metro Dr at Cherrywood Ln",
+        "feedStopIds": [
+          "37006"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Greenbelt Metro",
+        "stationId": "greenbelt"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Greenbelt Metro Dr+Cherrywood Ln",
+        "feedStopIds": [
+          "3002578"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-rta-central-maryland-wmata-bus-laurelmedicalcenter",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Van Dusen Rd At Laurel Regional Hospital",
+        "feedStopIds": [
+          "39086"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Laurel Medical Center",
+        "stationId": "lmc"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Van Dusen Rd+Laurel Regional Hosp",
+        "feedStopIds": [
+          "3003432"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-rta-central-maryland-wmata-bus-townecentrelaurel",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Towne Centre Laurel",
+        "feedStopIds": [
+          "3004599",
+          "39071",
+          "39072",
+          "39122"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Towne Centre Laurel",
+        "stationId": "tcl",
+        "feedStopIds": [
+          "2561209",
+          "2561227",
+          "2561289",
+          "2561389"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Cherry Ln+Laurel Pl",
+        "feedStopIds": [
+          "3002531",
+          "3002532",
+          "3002539",
+          "3004465",
+          "3004599"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-allentownrdoldbranchave-1b2d981d5383",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Allentown Rd & Old Branch Ave",
+        "stationId": "allentown-old-branch"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Allentown Rd+Allentown Wy",
+        "feedStopIds": [
+          "3000336"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-allentownrdoldbranchave-2c0fe3380e5b",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Allentown Rd & Old Branch Ave",
+        "stationId": "allentown-old-branch"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Allentown Rd+Camp Springs Av",
+        "feedStopIds": [
+          "3004584"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-allentownrdoldbranchave-5851f70367c6",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Allentown Rd & Old Branch Ave",
+        "stationId": "allentown-old-branch"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Allentown Rd+Old Branch Av",
+        "feedStopIds": [
+          "3002735"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-allentownrdoldbranchave-8e2f85ccf059",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Allentown Rd & Old Branch Ave",
+        "stationId": "allentown-old-branch"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Allentown Rd+Brinkley Rd",
+        "feedStopIds": [
+          "3000329",
+          "3000331",
+          "3003637",
+          "3003658"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-annapolisrd48thst-09c5c30a05f3",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Annapolis Rd & 48th St",
+        "stationId": "annapolis-48th"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Edmonston Rd+Annapolis Rd",
+        "feedStopIds": [
+          "3001442",
+          "3001450",
+          "3001452",
+          "3001469",
+          "3001472",
+          "3002889"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-annapolisrd48thst-baad6bb8ce3a",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Annapolis Rd & 48th St",
+        "stationId": "annapolis-48th"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Annapolis Rd+48 St",
+        "feedStopIds": [
+          "3001438",
+          "3001439",
+          "3001444",
+          "3002883"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-beltwayplaza-2f0c9c4c2f05",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Beltway Plaza",
+        "stationId": "beltway-plaza"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Cherrywood Ln+Greenbelt Rd",
+        "feedStopIds": [
+          "3002287",
+          "3002305",
+          "3002330",
+          "3002331",
+          "3002337",
+          "3004479",
+          "3004480"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-beltwayplaza-759c188f9f0a",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Beltway Plaza",
+        "stationId": "beltway-plaza"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Beltway Plaza+Cunningham Dr",
+        "feedStopIds": [
+          "3002693",
+          "3004481",
+          "3004482"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-beltwayplaza-7b9e3ade448e",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Beltway Plaza",
+        "stationId": "beltway-plaza"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Cherrywood Ln+#5510",
+        "feedStopIds": [
+          "3002292",
+          "3002309",
+          "3002661"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-beltwayplaza-a5986c477403",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Beltway Plaza",
+        "stationId": "beltway-plaza"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Beltway Plz+Main Rdwy In Frt Of Stores",
+        "feedStopIds": [
+          "3002275",
+          "3002276",
+          "3002326",
+          "3002328",
+          "3002695"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-beltwayplaza-dc22dcb156a9",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Beltway Plaza",
+        "stationId": "beltway-plaza"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Beltway Plz+Cunningham Dr",
+        "feedStopIds": [
+          "3002290",
+          "3004392"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-bowieparkride-14e5be0297b1",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Bowie Park & Ride",
+        "stationId": "bowie-park-ride"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Bowie P+R + Bay A",
+        "feedStopIds": [
+          "3002964"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-bowieparkride-e87a07006a3e",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Bowie Park & Ride",
+        "stationId": "bowie-park-ride"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Northview Dr+Collington Rd",
+        "feedStopIds": [
+          "3001558",
+          "3001560"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-bowiestateuniversity",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Bowie State University",
+        "stationId": "bowie-state"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Bowie State U+Computer Science",
+        "feedStopIds": [
+          "3002974"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-doctorshospital",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Doctors Hospital",
+        "stationId": "doctors-hospital"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Doctors Hospital Rdwy+Bus Shelter",
+        "feedStopIds": [
+          "3002107",
+          "3003310",
+          "3003326",
+          "3003327"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-iversonmall-5d99bc12efb8",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Iverson Mall",
+        "stationId": "iverson-mall"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Iverson St+Iverson Mall",
+        "feedStopIds": [
+          "3000612",
+          "3000626"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-iversonmall-ff174528da55",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Iverson Mall",
+        "stationId": "iverson-mall"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Iverson St+Iverson Mall",
+        "feedStopIds": [
+          "3000624",
+          "3002766",
+          "3002767",
+          "3004471",
+          "3004472"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-pennmarshoppingcenter-0491d3007c02",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Penn-Mar Shopping Center",
+        "stationId": "penn-mar"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Donnell Dr+Marlboro Pk",
+        "feedStopIds": [
+          "3000712",
+          "3000713",
+          "3000717",
+          "3003243",
+          "3003620"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-pennmarshoppingcenter-08fcf5c645b2",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Penn-Mar Shopping Center",
+        "stationId": "penn-mar"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Donnell Dr+Forest Village Park Ctr",
+        "feedStopIds": [
+          "3000702",
+          "3003298",
+          "3003299",
+          "3004588"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-pennmarshoppingcenter-13f2f683ec53",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Penn-Mar Shopping Center",
+        "stationId": "penn-mar"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Donnell Dr+Marlboro Pk",
+        "feedStopIds": [
+          "3004351"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-pennmarshoppingcenter-d297ea85c22e",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Penn-Mar Shopping Center",
+        "stationId": "penn-mar"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Donnell Dr+Penn Mar Ctr",
+        "feedStopIds": [
+          "3004349"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-princegeorgescommunitycollege-0dccb7cfdd25",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Prince George's Community College",
+        "stationId": "pgcc"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Campus Wy South+Largo Rd",
+        "feedStopIds": [
+          "3000993"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-princegeorgescommunitycollege-ab8066ba1063",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Prince George's Community College",
+        "stationId": "pgcc"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Campus Wy S+Prince Pl",
+        "feedStopIds": [
+          "3000976"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-princegeorgescommunitycollege-c19a2d6922fc",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Prince George's Community College",
+        "stationId": "pgcc"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Campus Wy S+Prince Pl",
+        "feedStopIds": [
+          "3000970",
+          "3000974",
+          "3000983"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-princegeorgescommunitycollege-c7715a64f37d",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Prince George's Community College",
+        "stationId": "pgcc"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Campus Wy South+College Station Dr",
+        "feedStopIds": [
+          "3001005",
+          "3004126"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-princegeorgescommunitycollege-f5765265bb76",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Prince George's Community College",
+        "stationId": "pgcc"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Largo Rd+Castleton Dr",
+        "feedStopIds": [
+          "3000963",
+          "3003074"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-templehillrdrickeyave-301fe4228049",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Temple Hill Rd & Rickey Ave",
+        "stationId": "temple-hill-rickey"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Temple Hill Rd+Carlton Av",
+        "feedStopIds": [
+          "3000482",
+          "3000488",
+          "3000489",
+          "3002765",
+          "3003223",
+          "3004550"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-templehillrdrickeyave-4ec431adf347",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Temple Hill Rd & Rickey Ave",
+        "stationId": "temple-hill-rickey"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Temple Hill Rd+Rickey Av",
+        "feedStopIds": [
+          "3000465"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-templehillrdrickeyave-f47750a0c33f",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Temple Hill Rd & Rickey Ave",
+        "stationId": "temple-hill-rickey"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Temple Hill Rd+Rickey Av",
+        "feedStopIds": [
+          "3000435",
+          "3000462"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-wmata-rail-addisonroad",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Addison Road",
+        "stationId": "addison-road",
+        "feedStopIds": [
+          "32235",
+          "32409",
+          "32947",
+          "33248"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Central Av+Cabin Branch Dr",
+        "feedStopIds": [
+          "3000954",
+          "3002565",
+          "3002566",
+          "3002866",
+          "3003170"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Addison Rd",
+        "stationId": "addison-rd"
+      }
+    ],
+    "badgeOffsets": {
+      "wmata-rail": {
+        "dx": 0,
+        "dy": 36
+      },
+      "gopgc": {
+        "dx": 0,
+        "dy": 36
+      }
+    }
+  },
+  {
+    "id": "gopgc-wmata-bus-wmata-rail-branchavenue",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Branch Avenue",
+        "stationId": "branch-avenue",
+        "feedStopIds": [
+          "13337",
+          "13345",
+          "13807",
+          "13808",
+          "39179"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Old Soper Rd+Auth Wy",
+        "feedStopIds": [
+          "3002724",
+          "3002725",
+          "3004083"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Branch Av",
+        "stationId": "branch-av"
+      }
+    ],
+    "badgeOffsets": {
+      "gopgc": {
+        "dx": -72.75,
+        "dy": 0
+      },
+      "wmata-rail": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "gopgc-wmata-bus-wmata-rail-capitolheights",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Capitol Heights+Bay A",
+        "feedStopIds": [
+          "14974"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Capitol Heights+Bay A",
+        "feedStopIds": [
+          "3000982",
+          "3002719",
+          "3002957",
+          "3003171"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Capitol Heights",
+        "stationId": "capitol-heights"
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-wmata-rail-downtownlargo",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Downtown Largo",
+        "stationId": "downtown-largo",
+        "feedStopIds": [
+          "32308",
+          "33945",
+          "33946",
+          "38449",
+          "39018",
+          "39041"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Harry S Truman Dr+Lottsford Rd",
+        "feedStopIds": [
+          "3003076",
+          "3003077",
+          "3003078",
+          "3003079",
+          "3003104",
+          "3003124",
+          "3004187",
+          "3004402",
+          "3004403"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Downtown Largo",
+        "stationId": "downtown-largo"
+      }
+    ],
+    "badgeOffsets": {
+      "gopgc": {
+        "dx": -74.75,
+        "dy": 28
+      },
+      "wmata-rail": {
+        "dx": 0,
+        "dy": 36
+      }
+    }
+  },
+  {
+    "id": "gopgc-wmata-bus-wmata-rail-hyattsvillecrossing",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Hyattsville Crossing",
+        "stationId": "hyattsville-crossing",
+        "feedStopIds": [
+          "14983",
+          "31093",
+          "31448",
+          "31565",
+          "31585",
+          "38433"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Hyattsville Crossing",
+        "stationId": "hyattsville-crossing",
+        "feedStopIds": [
+          "3001843",
+          "3001847",
+          "3001876",
+          "3001891",
+          "3002570",
+          "3002571",
+          "3002683",
+          "3002703",
+          "3003180",
+          "3003183",
+          "3003209",
+          "3003215",
+          "3004204"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Hyattsville Crossing",
+        "stationId": "hyattsville-crossing"
+      }
+    ],
+    "badgeOffsets": {
+      "wmata-rail": {
+        "dx": -71,
+        "dy": -28,
+        "layout": "vertical"
+      },
+      "gopgc": {
+        "dx": -73,
+        "dy": 28,
+        "layout": "vertical"
+      },
+      "wmata-bus": {
+        "dx": 73,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "gopgc-wmata-bus-wmata-rail-landover",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "LANDOVER STATION + BUS BAY B",
+        "feedStopIds": [
+          "14749",
+          "14944",
+          "32592",
+          "32626",
+          "37968"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Landover+Bay C",
+        "feedStopIds": [
+          "3002568",
+          "3002952"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Landover",
+        "stationId": "landover"
+      }
+    ]
+  },
+  {
+    "id": "gopgc-wmata-bus-wmata-rail-morganblvd",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Morgan Blvd",
+        "stationId": "morgan-blvd"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Morgan Blvd+Bay E",
+        "feedStopIds": [
+          "3004195",
+          "3004196",
+          "3004563",
+          "3004564",
+          "3004565"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Morgan Blvd",
+        "stationId": "morgan-blvd"
+      }
+    ],
+    "badgeOffsets": {
+      "wmata-rail": {
+        "dx": 0,
+        "dy": -36
+      },
+      "gopgc": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "gopgc-wmata-bus-wmata-rail-naylorroad",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Naylor Road",
+        "stationId": "naylor-road",
+        "feedStopIds": [
+          "13064",
+          "34071"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Naylor Rd+Bay F",
+        "feedStopIds": [
+          "3002607",
+          "3002632",
+          "3003163",
+          "3003228"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Naylor Rd",
+        "stationId": "naylor-rd"
+      }
+    ],
+    "badgeOffsets": {
+      "gopgc": {
+        "dx": -72.75,
+        "dy": 0
+      },
+      "wmata-rail": {
+        "dx": 57.35,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "gopgc-wmata-bus-wmata-rail-southernavenue",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Southern Avenue",
+        "stationId": "southern-avenue",
+        "feedStopIds": [
+          "32772",
+          "32830"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Southern Av Station+Bay D",
+        "feedStopIds": [
+          "1000123",
+          "1003706",
+          "3002605",
+          "3002608",
+          "3002667",
+          "3002833",
+          "3003949",
+          "3004075",
+          "3004215",
+          "3004242"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Southern Av",
+        "stationId": "southern-av"
+      }
+    ],
+    "badgeOffsets": {
+      "gopgc": {
+        "dx": -72.75,
+        "dy": 0
+      },
+      "wmata-rail": {
+        "dx": 57.35,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "gopgc-wmata-rail-cheverly",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Cheverly",
+        "stationId": "cheverly",
+        "feedStopIds": [
+          "11980",
+          "12161",
+          "14928",
+          "31415",
+          "31623",
+          "33948",
+          "39185",
+          "39223",
+          "39230",
+          "39278"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Cheverly",
+        "stationId": "cheverly"
+      }
+    ],
+    "badgeOffsets": {
+      "wmata-rail": {
+        "dx": -59,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "gopgc": {
+        "dx": -74.75,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "harford-transit-link-marc-edgewoodtrain",
     "endpoints": [
       {
@@ -1516,73 +2808,6 @@
         "feedStopIds": [
           "3002920",
           "3004241"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "marc-rta-central-maryland-wmata-bus-wmata-rail-greenbelt",
-    "endpoints": [
-      {
-        "agencyId": "marc",
-        "stationName": "Greenbelt",
-        "stationId": "greenbelt",
-        "feedStopIds": [
-          "12014",
-          "12019"
-        ]
-      },
-      {
-        "agencyId": "rta-central-maryland",
-        "stationName": "Greenbelt Metro",
-        "stationId": "greenbelt"
-      },
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Greenbelt+Bay B",
-        "feedStopIds": [
-          "3002572",
-          "3002694",
-          "3003037",
-          "3003302",
-          "3003354"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Greenbelt",
-        "stationId": "greenbelt"
-      }
-    ],
-    "badgeOffsets": {
-      "marc": {
-        "dx": 115,
-        "dy": 36,
-        "layout": "vertical"
-      },
-      "rta-central-maryland": {
-        "dx": 0,
-        "dy": 28
-      },
-      "wmata-rail": {
-        "dx": 0,
-        "dy": -36
-      }
-    }
-  },
-  {
-    "id": "marc-wmata-bus-bowiestateuniversity",
-    "endpoints": [
-      {
-        "agencyId": "marc",
-        "stationName": "Bowie State University",
-        "stationId": "bowie-state"
-      },
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Bowie State U+MLK Center",
-        "feedStopIds": [
-          "3002438"
         ]
       }
     ]
@@ -2504,37 +3729,6 @@
         "agencyId": "wmata-rail",
         "stationName": "Smithsonian",
         "stationId": "smithsonian"
-      }
-    ]
-  },
-  {
-    "id": "mta-maryland-commuter-bus-wmata-bus-wmata-rail-suitland",
-    "endpoints": [
-      {
-        "agencyId": "mta-maryland-commuter-bus",
-        "stationName": "SUITLAND METRO STATION",
-        "feedStopIds": [
-          "11551"
-        ]
-      },
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Suitland+Bay H",
-        "feedStopIds": [
-          "3000651",
-          "3000664",
-          "3002827",
-          "3002844",
-          "3003297",
-          "3003362",
-          "3004091",
-          "3004094"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Suitland",
-        "stationId": "suitland"
       }
     ]
   },
@@ -4582,50 +5776,6 @@
     ]
   },
   {
-    "id": "ride-on-wmata-bus-takomalangleytransitcenter",
-    "endpoints": [
-      {
-        "agencyId": "ride-on",
-        "stationName": "Takoma-Langley Transit Center",
-        "stationId": "takoma-langley",
-        "feedStopIds": [
-          "17587",
-          "17588",
-          "4452",
-          "4498",
-          "4502",
-          "6690",
-          "8980"
-        ]
-      },
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Takoma Langley Crossroads",
-        "stationId": "takoma-langley",
-        "feedStopIds": [
-          "3002200",
-          "3002240",
-          "3002244",
-          "3004109",
-          "3004320",
-          "3004322",
-          "3004323",
-          "3004574"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "ride-on": {
-        "dx": 68.9,
-        "dy": 0
-      },
-      "wmata-bus": {
-        "dx": 65.05,
-        "dy": -28
-      }
-    }
-  },
-  {
     "id": "ride-on-wmata-bus-techroad-d6b0dba48e78",
     "endpoints": [
       {
@@ -5154,42 +6304,7 @@
     }
   },
   {
-    "id": "rta-central-maryland-wmata-bus-greenbeltmetro-15c4203d818e",
-    "endpoints": [
-      {
-        "agencyId": "rta-central-maryland",
-        "stationName": "Greenbelt Metro",
-        "stationId": "greenbelt"
-      },
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Greenbelt Metro Dr+Cherrywood Ln",
-        "feedStopIds": [
-          "3002574",
-          "3002579"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "rta-central-maryland-wmata-bus-greenbeltmetro-25f171181385",
-    "endpoints": [
-      {
-        "agencyId": "rta-central-maryland",
-        "stationName": "Greenbelt Metro",
-        "stationId": "greenbelt"
-      },
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Greenbelt Metro Dr+Cherrywood Ln",
-        "feedStopIds": [
-          "3002578"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "rta-central-maryland-wmata-bus-laurelmedicalcenter-2daf2533c856",
+    "id": "rta-central-maryland-wmata-bus-laurelmedicalcenter",
     "endpoints": [
       {
         "agencyId": "rta-central-maryland",
@@ -5201,46 +6316,6 @@
         "stationName": "Van Dusen Rd+Laurel Park Dr",
         "feedStopIds": [
           "3003446"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "rta-central-maryland-wmata-bus-laurelmedicalcenter-517824b8bb6c",
-    "endpoints": [
-      {
-        "agencyId": "rta-central-maryland",
-        "stationName": "Laurel Medical Center",
-        "stationId": "lmc"
-      },
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Van Dusen Rd+Laurel Regional Hosp",
-        "feedStopIds": [
-          "3003432"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "rta-central-maryland-wmata-bus-townecentrelaurel",
-    "endpoints": [
-      {
-        "agencyId": "rta-central-maryland",
-        "stationName": "Towne Centre Laurel",
-        "stationId": "tcl"
-      },
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "4 St+Ashford Bl",
-        "feedStopIds": [
-          "3002531",
-          "3002532",
-          "3002539",
-          "3002540",
-          "3004465",
-          "3004473",
-          "3004599"
         ]
       }
     ]

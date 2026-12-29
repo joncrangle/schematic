@@ -65,27 +65,6 @@
     }
   },
   {
-    "id": "wmata-bus-wmata-rail-addisonrd",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Central Av+Cabin Branch Dr",
-        "feedStopIds": [
-          "3000954",
-          "3002565",
-          "3002566",
-          "3002866",
-          "3003170"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Addison Rd",
-        "stationId": "addison-rd"
-      }
-    ]
-  },
-  {
     "id": "wmata-bus-wmata-rail-anacostia",
     "endpoints": [
       {
@@ -147,25 +126,6 @@
     ]
   },
   {
-    "id": "wmata-bus-wmata-rail-branchav",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Branch Av+Bay H",
-        "feedStopIds": [
-          "3002724",
-          "3002725",
-          "3004083"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Branch Av",
-        "stationId": "branch-av"
-      }
-    ]
-  },
-  {
     "id": "wmata-bus-wmata-rail-brooklandcua",
     "endpoints": [
       {
@@ -196,26 +156,6 @@
         "agencyId": "wmata-rail",
         "stationName": "Brookland-CUA",
         "stationId": "brookland-cua"
-      }
-    ]
-  },
-  {
-    "id": "wmata-bus-wmata-rail-capitolheights",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Capitol Heights+Bay C",
-        "feedStopIds": [
-          "3000982",
-          "3002719",
-          "3002957",
-          "3003171"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Capitol Heights",
-        "stationId": "capitol-heights"
       }
     ]
   },
@@ -364,30 +304,6 @@
         "agencyId": "wmata-rail",
         "stationName": "Deanwood",
         "stationId": "deanwood"
-      }
-    ]
-  },
-  {
-    "id": "wmata-bus-wmata-rail-downtownlargo",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Downtown Largo+Bay D",
-        "feedStopIds": [
-          "3003076",
-          "3003077",
-          "3003078",
-          "3003079",
-          "3003104",
-          "3003124",
-          "3004187",
-          "3004402"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Downtown Largo",
-        "stationId": "downtown-largo"
       }
     ]
   },
@@ -625,46 +541,6 @@
     }
   },
   {
-    "id": "wmata-bus-wmata-rail-hyattsvillecrossing",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Hyattsville Crossing",
-        "stationId": "hyattsville-crossing",
-        "feedStopIds": [
-          "3001843",
-          "3001847",
-          "3001876",
-          "3001891",
-          "3002570",
-          "3002571",
-          "3002683",
-          "3002703",
-          "3003180",
-          "3003183",
-          "3003209",
-          "3003215",
-          "3004204"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Hyattsville Crossing",
-        "stationId": "hyattsville-crossing"
-      }
-    ],
-    "badgeOffsets": {
-      "wmata-rail": {
-        "dx": -70.9,
-        "dy": -28
-      },
-      "wmata-bus": {
-        "dx": 72.75,
-        "dy": 0
-      }
-    }
-  },
-  {
     "id": "wmata-bus-wmata-rail-judiciarysq",
     "endpoints": [
       {
@@ -682,24 +558,6 @@
         "agencyId": "wmata-rail",
         "stationName": "Judiciary Sq",
         "stationId": "judiciary-sq"
-      }
-    ]
-  },
-  {
-    "id": "wmata-bus-wmata-rail-landover",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Landover+Bay D",
-        "feedStopIds": [
-          "3002568",
-          "3002952"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Landover",
-        "stationId": "landover"
       }
     ]
   },
@@ -743,46 +601,6 @@
         "dy": 28
       }
     }
-  },
-  {
-    "id": "wmata-bus-wmata-rail-morganblvd",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Morgan Blvd+Bay E",
-        "feedStopIds": [
-          "3004195",
-          "3004196",
-          "3004564",
-          "3004565"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Morgan Blvd",
-        "stationId": "morgan-blvd"
-      }
-    ]
-  },
-  {
-    "id": "wmata-bus-wmata-rail-naylorrd",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Naylor Rd+Bay B",
-        "feedStopIds": [
-          "3002607",
-          "3002632",
-          "3003163",
-          "3003228"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Naylor Rd",
-        "stationId": "naylor-rd"
-      }
-    ]
   },
   {
     "id": "wmata-bus-wmata-rail-nomagallaudetu",
@@ -854,34 +672,6 @@
         "agencyId": "wmata-rail",
         "stationName": "Rhode Island Av",
         "stationId": "rhode-island-av"
-      }
-    ]
-  },
-  {
-    "id": "wmata-bus-wmata-rail-southernav",
-    "endpoints": [
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "Southern Av SE+Valley Ter SE",
-        "feedStopIds": [
-          "1000123",
-          "1003706",
-          "1003707",
-          "1003708",
-          "3002605",
-          "3002608",
-          "3002667",
-          "3002833",
-          "3003949",
-          "3004075",
-          "3004215",
-          "3004242"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Southern Av",
-        "stationId": "southern-av"
       }
     ]
   },

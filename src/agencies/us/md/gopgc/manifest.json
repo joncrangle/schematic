@@ -1,0 +1,105 @@
+{
+  "id": "gopgc",
+  "name": "GoPGC",
+  "shortName": "GoPGC",
+  "serviceArea": "Prince George's County, Maryland (formerly TheBus)",
+  "brandColor": "#005BAA",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "md"
+  },
+  "bounds": [
+    {
+      "minLat": 38.675,
+      "maxLat": 39.105,
+      "minLon": -77.01,
+      "maxLon": -76.7
+    },
+    {
+      "minLat": 38.8135,
+      "maxLat": 38.84,
+      "minLon": -76.81,
+      "maxLon": -76.72
+    },
+    {
+      "minLat": 38.665,
+      "maxLat": 38.79,
+      "minLon": -76.93,
+      "maxLon": -76.83
+    }
+  ],
+  "focus": {
+    "lat": 38.8148,
+    "lon": -76.7499
+  },
+  "cityPresets": [
+    {
+      "name": "Upper Marlboro Courthouse",
+      "lat": 38.8148,
+      "lon": -76.7499
+    },
+    {
+      "name": "Prince George's Community College",
+      "lat": 38.8877,
+      "lon": -76.8214
+    },
+    {
+      "name": "Clinton Park & Ride",
+      "lat": 38.7661,
+      "lon": -76.8851
+    },
+    {
+      "name": "Penn-Mar Shopping Center",
+      "lat": 38.8477,
+      "lon": -76.885
+    },
+    {
+      "name": "Beltway Plaza",
+      "lat": 38.9984,
+      "lon": -76.9096
+    }
+  ],
+  "popularSurfaceRoutes": ["P43", "P22", "P56", "P64", "P52", "P86", "P88", "P71"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Prince George's County, Maryland (GoPGC, formerly TheBus); Swiftly",
+    "url": "https://www.princegeorgescountymd.gov/1120/Countys-TheBus",
+    "license": "Data: Prince George's County, Maryland. The county's pages could not be read automatically, so its data terms are unconfirmed. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "GoPGC GTFS",
+        "url": "https://gtfs.remix.com/prince_georges_county_md_us.zip",
+        "cacheFileName": "gopgc-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#005BAA",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/prince-george-thebus",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable"
+      }
+    ]
+  }
+}

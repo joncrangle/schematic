@@ -4,7 +4,7 @@
 
 [
   {
-    "id": "amtrak-anne-arundel-transit-marc-wmata-bus-wmata-rail-newcarrolltonamtrak",
+    "id": "amtrak-anne-arundel-transit-gopgc-marc-wmata-bus-wmata-rail-newcarrolltonamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -19,6 +19,17 @@
         "stationId": "new-carrollton"
       },
       {
+        "agencyId": "gopgc",
+        "stationName": "New Carrollton",
+        "stationId": "new-carrollton",
+        "feedStopIds": [
+          "15143",
+          "39248",
+          "39397",
+          "39441"
+        ]
+      },
+      {
         "agencyId": "marc",
         "stationName": "New Carrollton",
         "stationId": "new-carrollton",
@@ -29,10 +40,11 @@
       },
       {
         "agencyId": "wmata-bus",
-        "stationName": "New Carrollton+Bay D",
+        "stationName": "New Carrollton+Bay T5",
         "feedStopIds": [
           "3001542",
           "3001584",
+          "3002868",
           "3003144",
           "3004438",
           "3004439",
@@ -51,8 +63,14 @@
     ],
     "badgeOffsets": {
       "marc": {
-        "dx": 138.28,
-        "dy": 28
+        "dx": 84,
+        "dy": 48,
+        "layout": "vertical"
+      },
+      "gopgc": {
+        "dx": 86,
+        "dy": 56,
+        "layout": "vertical"
       },
       "wmata-rail": {
         "dx": 0,
@@ -9105,6 +9123,68 @@
     ]
   },
   {
+    "id": "flixbus-us-gopgc-marc-mta-maryland-commuter-bus-wmata-bus-wmata-rail-collegepark",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "College Park U of MD Metrorail",
+        "feedStopIds": [
+          "b0d2a317-9818-4343-8df0-9efbd101623f"
+        ]
+      },
+      {
+        "agencyId": "gopgc",
+        "stationName": "College Park Station + Bus Bay C",
+        "feedStopIds": [
+          "39136"
+        ]
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "College Park",
+        "stationId": "college-park",
+        "feedStopIds": [
+          "12015",
+          "12018"
+        ]
+      },
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "COLLEGE PARK METRO STATION",
+        "feedStopIds": [
+          "13408"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "College Park+Bay F",
+        "feedStopIds": [
+          "3004153",
+          "3004154",
+          "3004384",
+          "3004385",
+          "3004389",
+          "3004390"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "College Park-U of Md",
+        "stationId": "college-park-u-of-md"
+      }
+    ],
+    "badgeOffsets": {
+      "wmata-rail": {
+        "dx": -55.5,
+        "dy": -28
+      },
+      "marc": {
+        "dx": 72.75,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "flixbus-us-goraleigh-raleigh-bus-station",
     "endpoints": [
       {
@@ -10386,61 +10466,6 @@
         "stationId": "wallingford"
       }
     ]
-  },
-  {
-    "id": "flixbus-us-marc-mta-maryland-commuter-bus-wmata-bus-wmata-rail-collegepark",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "College Park U of MD Metrorail",
-        "feedStopIds": [
-          "b0d2a317-9818-4343-8df0-9efbd101623f"
-        ]
-      },
-      {
-        "agencyId": "marc",
-        "stationName": "College Park",
-        "stationId": "college-park",
-        "feedStopIds": [
-          "12015",
-          "12018"
-        ]
-      },
-      {
-        "agencyId": "mta-maryland-commuter-bus",
-        "stationName": "COLLEGE PARK METRO STATION",
-        "feedStopIds": [
-          "13408"
-        ]
-      },
-      {
-        "agencyId": "wmata-bus",
-        "stationName": "College Park+Bay F",
-        "feedStopIds": [
-          "3004153",
-          "3004154",
-          "3004384",
-          "3004385",
-          "3004389",
-          "3004390"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "College Park-U of Md",
-        "stationId": "college-park-u-of-md"
-      }
-    ],
-    "badgeOffsets": {
-      "wmata-rail": {
-        "dx": -55.5,
-        "dy": -28
-      },
-      "marc": {
-        "dx": 72.75,
-        "dy": 0
-      }
-    }
   },
   {
     "id": "flixbus-us-marta-rail-airport",
