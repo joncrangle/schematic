@@ -7767,6 +7767,17 @@
       },
       "tripBuckets": 1
     },
+    "tri-river-transit": {
+      "sourceHash": "74b66ae2d3ad938abaf6746a237da6bcb676ac95c19db4e4729cd9f209253a6d",
+      "generation": "bf3c9b050811c3738fd4f55880321cca898ae88c2fd2c7c498b62df98fb6a47d",
+      "trips": {
+        "0": {
+          "hash": "63d076e818de4d51d868f85b51572282b690faef8e03103f1a2e11c6b93ba8f3",
+          "bytes": 1541
+        }
+      },
+      "tripBuckets": 1
+    },
     "ttc": {
       "sourceHash": "caef555e359ea8d4574d7d31be434a9b94c68c977a713d1d6b805d1579270eeb",
       "generation": "8472848aae5daf72ad8d561803a9a8ca455f35049da9794ded256674ccb361a4",

@@ -1,0 +1,185 @@
+{
+  "id": "tri-river-transit",
+  "name": "Tri River Transit",
+  "shortName": "Tri River Transit",
+  "serviceArea": "Boone, Lincoln, Logan, Mason and Wayne counties, West Virginia",
+  "brandColor": "#1F4E79",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wv"
+  },
+  "bounds": [
+    {
+      "minLat": 37.702,
+      "maxLat": 38.346,
+      "minLon": -82.292,
+      "maxLon": -81.663
+    },
+    {
+      "minLat": 38.407,
+      "maxLat": 38.491,
+      "minLon": -82.354,
+      "maxLon": -82.249
+    },
+    {
+      "minLat": 38.443,
+      "maxLat": 38.466,
+      "minLon": -81.96,
+      "maxLon": -81.923
+    },
+    {
+      "minLat": 38.209,
+      "maxLat": 38.401,
+      "minLon": -82.512,
+      "maxLon": -82.423
+    },
+    {
+      "minLat": 38.946,
+      "maxLat": 39.029,
+      "minLon": -82.095,
+      "maxLon": -81.966
+    },
+    {
+      "minLat": 38.657,
+      "maxLat": 38.673,
+      "minLon": -82.177,
+      "maxLon": -82.161
+    },
+    {
+      "minLat": 38.765,
+      "maxLat": 38.889,
+      "minLon": -82.208,
+      "maxLon": -82.11
+    },
+    {
+      "minLat": 38.407,
+      "maxLat": 38.449,
+      "minLon": -82.03,
+      "maxLon": -82.011
+    }
+  ],
+  "focus": {
+    "lat": 38.2811,
+    "lon": -82.092
+  },
+  "cityPresets": [
+    {
+      "name": "White's Plaza, Hamlin",
+      "lat": 38.2811,
+      "lon": -82.092
+    },
+    {
+      "name": "Walmart, Logan",
+      "lat": 37.8609,
+      "lon": -82.0456
+    },
+    {
+      "name": "Huntington Mall",
+      "lat": 38.4213,
+      "lon": -82.265
+    }
+  ],
+  "popularSurfaceRoutes": ["8947", "8946", "8948", "8942", "8945", "8943", "8944"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Tri River Transit Authority, data via Passio Technologies",
+    "url": "https://tririver.org/",
+    "license": "Published through Passio GO and read without a key. No explicit open-data licence or refusal of reuse of the feeds was found. The website footer forbids reproducing portions of the site and does not mention the feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Tri River Transit GTFS (Passio)",
+        "url": "https://passio3.com/tririver/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "tri-river-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E79",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/tririver/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/tririver/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/tririver/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["8947", "8946", "8948", "8942", "8945", "8943", "8944"],
+    "closureNames": ["Tri River Transit", "TRT"],
+    "datedSentencesTimezone": "America/New_York",
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Holidays: New Years Day",
+        "url": "https://tririver.org/service-alerts/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 660,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|cancell?ed|relocat\\w*|holiday|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
