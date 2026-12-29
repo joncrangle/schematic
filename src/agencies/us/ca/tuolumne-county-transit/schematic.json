@@ -1,0 +1,463 @@
+{
+  "viewBoxWidth": 2000,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1 – Sonora Loop",
+      "color": "#D32F2F",
+      "points": [
+        {
+          "x": 900,
+          "y": 750
+        },
+        {
+          "x": 1200,
+          "y": 750
+        },
+        {
+          "x": 1200,
+          "y": 700
+        },
+        {
+          "x": 1100,
+          "y": 600
+        },
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 750,
+          "y": 450
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 850
+        },
+        {
+          "x": 750,
+          "y": 900
+        },
+        {
+          "x": 1050,
+          "y": 900
+        },
+        {
+          "x": 1050,
+          "y": 800
+        },
+        {
+          "x": 1000,
+          "y": 750
+        },
+        {
+          "x": 900,
+          "y": 750
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2 – Sierra Village - Columbia",
+      "color": "#7B1FA2",
+      "points": [
+        {
+          "x": 1700,
+          "y": 250
+        },
+        {
+          "x": 1500,
+          "y": 450
+        },
+        {
+          "x": 1200,
+          "y": 750
+        },
+        {
+          "x": 900,
+          "y": 750
+        },
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 750,
+          "y": 450
+        },
+        {
+          "x": 600,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 250
+        },
+        {
+          "x": 850,
+          "y": 250
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3 – Jamestown",
+      "color": "#2E7D32",
+      "points": [
+        {
+          "x": 300,
+          "y": 1000
+        },
+        {
+          "x": 550,
+          "y": 750
+        },
+        {
+          "x": 600,
+          "y": 750
+        },
+        {
+          "x": 900,
+          "y": 750
+        },
+        {
+          "x": 900,
+          "y": 600
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "sierra-village",
+      "name": "Sierra Village",
+      "x": 1700,
+      "y": 250,
+      "lines": ["2"],
+      "label": {
+        "x": 1726,
+        "y": 256,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "twain-harte",
+      "name": "Twain Harte Market",
+      "x": 1500,
+      "y": 450,
+      "lines": ["2"],
+      "label": {
+        "x": 1526,
+        "y": 456,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "junction",
+      "name": "Junction Shopping Center",
+      "x": 1200,
+      "y": 750,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 1226,
+        "y": 756,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Crossroads Center (Walmart)",
+      "x": 900,
+      "y": 750,
+      "lines": ["1", "2", "3"],
+      "label": {
+        "x": 900,
+        "y": 788,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lumberjack",
+      "name": "Hotel Lumberjack",
+      "x": 900,
+      "y": 600,
+      "lines": ["1", "2", "3"],
+      "label": {
+        "x": 926,
+        "y": 606,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sonora-high",
+      "name": "Sonora High School",
+      "x": 750,
+      "y": 450,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 776,
+        "y": 456,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "columbia-park",
+      "name": "Columbia State Park",
+      "x": 600,
+      "y": 250,
+      "lines": ["2"],
+      "label": {
+        "x": 574,
+        "y": 256,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "columbia-college",
+      "name": "Columbia College",
+      "x": 850,
+      "y": 250,
+      "lines": ["2"],
+      "label": {
+        "x": 876,
+        "y": 256,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hospital",
+      "name": "Adventist Health Hospital",
+      "x": 750,
+      "y": 900,
+      "lines": ["1"],
+      "label": {
+        "x": 750,
+        "y": 938,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fairgrounds",
+      "name": "Sonora Fairgrounds",
+      "x": 600,
+      "y": 750,
+      "lines": ["3"],
+      "label": {
+        "x": 600,
+        "y": 788,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jamestown",
+      "name": "Jamestown Post Office",
+      "x": 300,
+      "y": 1000,
+      "lines": ["3"],
+      "label": {
+        "x": 300,
+        "y": 1038,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["walmart", "junction", "lumberjack", "sonora-high", "hospital"],
+    "2": [
+      "sierra-village",
+      "twain-harte",
+      "junction",
+      "walmart",
+      "lumberjack",
+      "sonora-high",
+      "columbia-park",
+      "columbia-college"
+    ],
+    "3": ["jamestown", "fairgrounds", "walmart", "lumberjack"]
+  },
+  "stationAliases": {
+    "id:17": "sierra-village",
+    "id:20": "twain-harte",
+    "id:3": "junction",
+    "id:16": "walmart",
+    "id:5": "lumberjack",
+    "id:7": "sonora-high",
+    "id:78": "sonora-high",
+    "id:33": "columbia-park",
+    "id:36": "columbia-park",
+    "id:128": "columbia-park",
+    "id:35": "columbia-college",
+    "id:15": "hospital",
+    "id:126": "fairgrounds",
+    "id:47": "jamestown"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "R1",
+      "x": 1130,
+      "y": 900,
+      "color": "#D32F2F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "R2",
+      "x": 1650,
+      "y": 360,
+      "color": "#7B1FA2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "R3",
+      "x": 380,
+      "y": 860,
+      "color": "#2E7D32",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2000,
+      "minY": 150,
+      "maxY": 1100
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -120.422303,
+    "refLonEast": -120.1738853,
+    "refXWest": 300,
+    "refXEast": 1700,
+    "refLatNorth": 38.0740806,
+    "refLatSouth": 37.954976,
+    "refYNorth": 250,
+    "refYSouth": 1000
+  },
+  "stationIndex": [
+    {
+      "id": "15",
+      "schematicId": "hospital",
+      "name": "Adventist Health Hospital",
+      "lat": 37.978219,
+      "lon": -120.369941,
+      "lines": ["1"],
+      "platformIds": ["15"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "35",
+      "schematicId": "columbia-college",
+      "name": "Columbia College",
+      "lat": 38.0300403,
+      "lon": -120.3890048,
+      "lines": ["2"],
+      "platformIds": ["35"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "columbia-park",
+      "schematicId": "columbia-park",
+      "name": "Columbia State Park",
+      "lat": 38.0329711,
+      "lon": -120.4021528,
+      "lines": ["2"],
+      "platformIds": ["128", "33", "36"],
+      "departureRouteIds": ["2", "5"]
+    },
+    {
+      "id": "16",
+      "schematicId": "walmart",
+      "name": "Crossroads Center (Walmart)",
+      "lat": 37.9720982,
+      "lon": -120.3659084,
+      "lines": ["1", "2", "3"],
+      "platformIds": ["16"],
+      "departureRouteIds": ["1", "2", "3"]
+    },
+    {
+      "id": "5",
+      "schematicId": "lumberjack",
+      "name": "Hotel Lumberjack",
+      "lat": 37.983089,
+      "lon": -120.383185,
+      "lines": ["1", "2", "3"],
+      "platformIds": ["5"],
+      "departureRouteIds": ["1", "2", "3"]
+    },
+    {
+      "id": "47",
+      "schematicId": "jamestown",
+      "name": "Jamestown Post Office",
+      "lat": 37.954976,
+      "lon": -120.422303,
+      "lines": ["3"],
+      "platformIds": ["47"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "3",
+      "schematicId": "junction",
+      "name": "Junction Shopping Center",
+      "lat": 37.9752417,
+      "lon": -120.3411487,
+      "lines": ["1", "2"],
+      "platformIds": ["3"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "17",
+      "schematicId": "sierra-village",
+      "name": "Sierra Village",
+      "lat": 38.0740806,
+      "lon": -120.1738853,
+      "lines": ["2"],
+      "platformIds": ["17"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "126",
+      "schematicId": "fairgrounds",
+      "name": "Sonora Fairgrounds",
+      "lat": 37.9792825,
+      "lon": -120.3888916,
+      "lines": ["3"],
+      "platformIds": ["126"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "sonora-high",
+      "schematicId": "sonora-high",
+      "name": "Sonora High School",
+      "lat": 37.99151,
+      "lon": -120.385551,
+      "lines": ["1", "2"],
+      "platformIds": ["7", "78"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "20",
+      "schematicId": "twain-harte",
+      "name": "Twain Harte Market",
+      "lat": 38.040108,
+      "lon": -120.224783,
+      "lines": ["2"],
+      "platformIds": ["20"],
+      "departureRouteIds": ["2"]
+    }
+  ]
+}

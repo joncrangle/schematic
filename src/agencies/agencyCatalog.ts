@@ -937,6 +937,8 @@ import tillamookCountyTransportationManifestRaw from "./us/or/tillamook-county-t
 import tillamookCountyTransportationSchematicRaw from "./us/or/tillamook-county-transportation/schematic.json";
 import greenMountainExpressManifestRaw from "./us/vt/green-mountain-express/manifest.json";
 import greenMountainExpressSchematicRaw from "./us/vt/green-mountain-express/schematic.json";
+import tuolumneCountyTransitManifestRaw from "./us/ca/tuolumne-county-transit/manifest.json";
+import tuolumneCountyTransitSchematicRaw from "./us/ca/tuolumne-county-transit/schematic.json";
 import kayakPublicTransitManifestRaw from "./us/or/kayak-public-transit/manifest.json";
 import kayakPublicTransitSchematicRaw from "./us/or/kayak-public-transit/schematic.json";
 import lincolnCountyTransitManifestRaw from "./us/or/lincoln-county-transit/manifest.json";
@@ -1681,6 +1683,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(beaumontTransitManifestRaw, beaumontTransitSchematicRaw),
   lazyDefinition(sunsetEmpireManifestRaw, sunsetEmpireSchematicRaw),
   lazyDefinition(redwoodCoastTransitManifestRaw, redwoodCoastTransitSchematicRaw),
+  lazyDefinition(tuolumneCountyTransitManifestRaw, tuolumneCountyTransitSchematicRaw),
   lazyDefinition(banningConnectManifestRaw, banningConnectSchematicRaw),
   lazyDefinition(
     tillamookCountyTransportationManifestRaw,
