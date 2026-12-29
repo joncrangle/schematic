@@ -1,0 +1,542 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "1S",
+      "name": "Black  (South)",
+      "color": "#9E9E9E",
+      "points": [
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 640,
+          "y": 940
+        },
+        {
+          "x": 720,
+          "y": 860
+        },
+        {
+          "x": 760,
+          "y": 860
+        },
+        {
+          "x": 760,
+          "y": 700
+        },
+        {
+          "x": 660,
+          "y": 600
+        },
+        {
+          "x": 640,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "2W",
+      "name": "Red",
+      "color": "#BF2413",
+      "points": [
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 360,
+          "y": 440
+        },
+        {
+          "x": 180,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "3W",
+      "name": "Gold",
+      "color": "#FFB940",
+      "points": [
+        {
+          "x": 720,
+          "y": 426
+        },
+        {
+          "x": 520,
+          "y": 426
+        },
+        {
+          "x": 360,
+          "y": 266
+        },
+        {
+          "x": 360,
+          "y": 246
+        }
+      ]
+    },
+    {
+      "id": "4N",
+      "name": "Orange North",
+      "color": "#FF771C",
+      "points": [
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "5E",
+      "name": "Blue",
+      "color": "#1414FF",
+      "points": [
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 900,
+          "y": 440
+        },
+        {
+          "x": 1080,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "6E",
+      "name": "Green",
+      "color": "#049125",
+      "points": [
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 1000,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "H1",
+      "name": "MUHC Loop",
+      "color": "#BD5C2C",
+      "points": [
+        {
+          "x": 800,
+          "y": 640
+        },
+        {
+          "x": 800,
+          "y": 740
+        },
+        {
+          "x": 720,
+          "y": 740
+        },
+        {
+          "x": 720,
+          "y": 640
+        },
+        {
+          "x": 800,
+          "y": 640
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "wabash-station",
+      "name": "Wabash Station",
+      "x": 720,
+      "y": 438,
+      "lines": ["1S", "2W", "3W", "4N", "5E", "6E"],
+      "label": {
+        "x": 738,
+        "y": 418,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "conley-tiger",
+      "name": "Conley & Tiger",
+      "x": 640,
+      "y": 600,
+      "lines": ["1S"],
+      "label": {
+        "x": 616,
+        "y": 605,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "providence-medical",
+      "name": "Providence Medical Plaza",
+      "x": 640,
+      "y": 940,
+      "lines": ["1S"],
+      "label": {
+        "x": 616,
+        "y": 945,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "green-meadows",
+      "name": "Green Meadows",
+      "x": 760,
+      "y": 860,
+      "lines": ["1S"],
+      "label": {
+        "x": 784,
+        "y": 865,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-broadway",
+      "name": "West Broadway Mall",
+      "x": 360,
+      "y": 440,
+      "lines": ["2W"],
+      "label": {
+        "x": 360,
+        "y": 412,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "park-de-ville",
+      "name": "Park de Ville Walmart",
+      "x": 180,
+      "y": 440,
+      "lines": ["2W"],
+      "label": {
+        "x": 180,
+        "y": 480,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "worley-bernadette",
+      "name": "Bernadette Dr",
+      "x": 360,
+      "y": 246,
+      "lines": ["3W"],
+      "label": {
+        "x": 360,
+        "y": 218,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "derby-ridge",
+      "name": "Derby Ridge",
+      "x": 720,
+      "y": 120,
+      "lines": ["4N"],
+      "label": {
+        "x": 720,
+        "y": 92,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clark-ballenger",
+      "name": "Ballenger & Clark Lane",
+      "x": 1080,
+      "y": 260,
+      "lines": ["5E"],
+      "label": {
+        "x": 1080,
+        "y": 232,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "keene-street",
+      "name": "Keene St",
+      "x": 1000,
+      "y": 520,
+      "lines": ["6E"],
+      "label": {
+        "x": 1024,
+        "y": 525,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hitt-lake",
+      "name": "Lake & Hitt",
+      "x": 800,
+      "y": 640,
+      "lines": ["H1"],
+      "label": {
+        "x": 824,
+        "y": 645,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hearnes-center",
+      "name": "Hearnes Center",
+      "x": 800,
+      "y": 740,
+      "lines": ["H1"],
+      "label": {
+        "x": 824,
+        "y": 745,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "1S": ["wabash-station", "conley-tiger", "providence-medical", "green-meadows"],
+    "2W": ["wabash-station", "west-broadway", "park-de-ville"],
+    "3W": ["wabash-station", "worley-bernadette"],
+    "4N": ["wabash-station", "derby-ridge"],
+    "5E": ["wabash-station", "clark-ballenger"],
+    "6E": ["wabash-station", "keene-street"],
+    "H1": ["hitt-lake", "hearnes-center"]
+  },
+  "stationAliases": {
+    "id:2774": "wabash-station",
+    "id:2485": "conley-tiger",
+    "id:3283": "conley-tiger",
+    "id:3437": "providence-medical",
+    "id:3002": "green-meadows",
+    "id:3177": "west-broadway",
+    "id:3214": "park-de-ville",
+    "id:3043": "worley-bernadette",
+    "id:3478": "derby-ridge",
+    "id:2465": "clark-ballenger",
+    "id:2556": "keene-street",
+    "id:3525": "hitt-lake",
+    "id:3529": "hearnes-center"
+  },
+  "badges": [
+    {
+      "line": "1S",
+      "num": "1S",
+      "x": 640,
+      "y": 780,
+      "color": "#9E9E9E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2W",
+      "num": "2W",
+      "x": 540,
+      "y": 440,
+      "color": "#BF2413",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3W",
+      "num": "3W",
+      "x": 440,
+      "y": 340,
+      "color": "#FFB940",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4N",
+      "num": "4N",
+      "x": 720,
+      "y": 280,
+      "color": "#FF771C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5E",
+      "num": "5E",
+      "x": 990,
+      "y": 350,
+      "color": "#1414FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6E",
+      "num": "6E",
+      "x": 880,
+      "y": 520,
+      "color": "#049125",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "H1",
+      "num": "H1",
+      "x": 720,
+      "y": 700,
+      "color": "#BD5C2C",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "cornerInsertions": [],
+  "viewport": {
+    "bounds": {
+      "minX": 4.5,
+      "maxX": 1172,
+      "minY": 32,
+      "maxY": 1005
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -92.3843,
+    "refLonEast": -92.2648,
+    "refXWest": 250,
+    "refXEast": 1170,
+    "refLatNorth": 39.0007,
+    "refLatSouth": 38.9004,
+    "refYNorth": 39,
+    "refYSouth": 966
+  },
+  "stationIndex": [
+    {
+      "id": "2465",
+      "schematicId": "clark-ballenger",
+      "name": "Ballenger & Clark Lane",
+      "lat": 38.97112274169922,
+      "lon": -92.26478576660156,
+      "lines": ["5E"],
+      "platformIds": ["2465"],
+      "departureRouteIds": ["5E"]
+    },
+    {
+      "id": "3043",
+      "schematicId": "worley-bernadette",
+      "name": "Bernadette Dr",
+      "lat": 38.96552658081055,
+      "lon": -92.36965942382812,
+      "lines": ["3W"],
+      "platformIds": ["3043"],
+      "departureRouteIds": ["3W"]
+    },
+    {
+      "id": "conley-tiger",
+      "schematicId": "conley-tiger",
+      "name": "Conley & Tiger",
+      "lat": 38.94442367553711,
+      "lon": -92.3299331665039,
+      "lines": ["1S"],
+      "platformIds": ["2485", "3283"],
+      "departureRouteIds": ["1S", "T3"]
+    },
+    {
+      "id": "3478",
+      "schematicId": "derby-ridge",
+      "name": "Derby Ridge",
+      "lat": 39.00074768066406,
+      "lon": -92.31266021728516,
+      "lines": ["4N"],
+      "platformIds": ["3478"],
+      "departureRouteIds": ["4N"]
+    },
+    {
+      "id": "3002",
+      "schematicId": "green-meadows",
+      "name": "Green Meadows",
+      "lat": 38.913211822509766,
+      "lon": -92.32643127441406,
+      "lines": ["1S"],
+      "platformIds": ["3002"],
+      "departureRouteIds": ["1S"]
+    },
+    {
+      "id": "3529",
+      "schematicId": "hearnes-center",
+      "name": "Hearnes Center",
+      "lat": 38.93244934082031,
+      "lon": -92.32954406738281,
+      "lines": ["H1"],
+      "platformIds": ["3529"],
+      "departureRouteIds": ["H1", "T5"]
+    },
+    {
+      "id": "2556",
+      "schematicId": "keene-street",
+      "name": "Keene St",
+      "lat": 38.95289611816406,
+      "lon": -92.28997039794922,
+      "lines": ["6E"],
+      "platformIds": ["2556"],
+      "departureRouteIds": ["6E"]
+    },
+    {
+      "id": "3525",
+      "schematicId": "hitt-lake",
+      "name": "Lake & Hitt",
+      "lat": 38.93921661376953,
+      "lon": -92.32532501220703,
+      "lines": ["H1"],
+      "platformIds": ["3525"],
+      "departureRouteIds": ["H1", "T 1", "T5"]
+    },
+    {
+      "id": "3214",
+      "schematicId": "park-de-ville",
+      "name": "Park de Ville Walmart",
+      "lat": 38.95696258544922,
+      "lon": -92.38431549072266,
+      "lines": ["2W"],
+      "platformIds": ["3214"],
+      "departureRouteIds": ["2W"]
+    },
+    {
+      "id": "3437",
+      "schematicId": "providence-medical",
+      "name": "Providence Medical Plaza",
+      "lat": 38.90037155151367,
+      "lon": -92.33193969726562,
+      "lines": ["1S"],
+      "platformIds": ["3437"],
+      "departureRouteIds": ["1S"]
+    },
+    {
+      "id": "2774",
+      "schematicId": "wabash-station",
+      "name": "Wabash Station",
+      "lat": 38.95344543457031,
+      "lon": -92.32564544677734,
+      "lines": ["1S", "2W", "3W", "4N", "5E", "6E"],
+      "platformIds": ["2774"],
+      "departureRouteIds": ["1S", "2W", "3W", "4N", "5E", "6E", "F1", "F2"]
+    },
+    {
+      "id": "3177",
+      "schematicId": "west-broadway",
+      "name": "West Broadway Mall",
+      "lat": 38.95329284667969,
+      "lon": -92.36416625976562,
+      "lines": ["2W"],
+      "platformIds": ["3177"],
+      "departureRouteIds": ["2W"]
+    }
+  ]
+}

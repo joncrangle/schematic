@@ -9533,6 +9533,23 @@
     ]
   },
   {
+    "id": "flixbus-us-go-como-wabash",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Columbia (Wabash Station)",
+        "feedStopIds": [
+          "8dbe6d92-c705-4a59-bc09-41a297687de2"
+        ]
+      },
+      {
+        "agencyId": "go-como",
+        "stationName": "Wabash Station",
+        "stationId": "wabash-station"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-gojo-jonesboro-regionaltransfer",
     "endpoints": [
       {
