@@ -138,10 +138,12 @@ describe("createTokenLoginFetch", () => {
     await read(FEED);
     state.now += 2 * MINUTE;
     state.refusing = ALERTS;
-    expect((await read(ALERTS)).status).toBe(401);
-    state.refusing = "";
-    for (let minute = 0; minute < 10; minute += 1, state.now += MINUTE)
+    for (let minute = 0; minute < 20; minute += 1, state.now += MINUTE) {
       expect((await read(FEED)).status).toBe(200);
+      expect((await read(ALERTS)).status).toBe(401);
+    }
+    state.refusing = "";
+    state.now += 5 * MINUTE;
     expect((await read(ALERTS)).status).toBe(200);
     expect(state.logins).toBe(1);
   });
@@ -195,6 +197,21 @@ describe("createTokenLoginFetch", () => {
     }
     expect((back - end) / MINUTE).toBeLessThanOrEqual(within);
     expect(state.logins).toBeLessThanOrEqual(8);
+  });
+
+  it("has a login left when a host recovers from its fourth outage of a day", async () => {
+    const { state, isolate } = setUp({ maxLoginsPerDay: 8 });
+    const read = isolate();
+    const start = state.now;
+    let missed = 0;
+    for (let minute = 0; minute < 800; minute += 1) {
+      state.now = start + minute * MINUTE;
+      state.refusesAll = [60, 240, 420, 600].some((at) => minute >= at && minute < at + 20);
+      if (state.refusesAll) state.valid = "forgotten";
+      const replies = [await read(ALERTS), await read(FEED)];
+      if (!state.refusesAll) missed += replies.filter(({ status }) => status !== 200).length;
+    }
+    expect(missed).toBe(0);
   });
 
   it("keeps trying through an outage longer than a day", async () => {

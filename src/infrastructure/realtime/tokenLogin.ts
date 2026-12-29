@@ -3,6 +3,7 @@ import { isFeedSecretName } from "~/infrastructure/env/feedSecretName";
 import { logger } from "~/infrastructure/logging/logger";
 import {
   backoffMs,
+  DAY_MS,
   type FeedLogin,
   type FeedLoginStore,
   type FeedRefusal,
@@ -26,8 +27,10 @@ const LOGIN_HOLD_MS = 60_000;
 /** A new token refused at once says the login isn't the problem. */
 const RELOGIN_INTERVAL_MS = 10 * 60_000;
 const FAILURE_BACKOFF = { firstMs: 10 * 60_000, maxMs: 4 * 60 * 60_000 };
-/** For a feed that refuses a token other feeds accept. */
-const REFUSAL_BACKOFF = { firstMs: 30_000, maxMs: 30 * 60_000 };
+/** For a host that refuses even a new token without calling it invalid, so it is likely down. */
+const OUTAGE_BACKOFF = { firstMs: 20 * 60_000, maxMs: 4 * 60 * 60_000 };
+/** For a feed that refuses a token other feeds accept. Riders wait this long once it recovers. */
+const REFUSAL_BACKOFF = { firstMs: 30_000, maxMs: 5 * 60_000 };
 /** How long one feed accepting a token vouches for it when another refuses. */
 const VOUCH_MS = 60_000;
 /** The same across isolates, for a feed that refuses even a new token. Recorded twice as often. */
@@ -267,9 +270,18 @@ export function createTokenLoginFetch(
       // A new token that didn't help counts as a failed login, so the day's logins last. A host
       // that refused every request and now calls the token invalid is back, so a login helps.
       const isBack = refused.as === "invalid" && !earlier?.calledInvalid;
+      const backoff = refused.as === "denied" ? OUTAGE_BACKOFF : FAILURE_BACKOFF;
+      // What a new token didn't open for one feed of a host that is down, it won't for another.
+      const isInVain =
+        refused.as === "denied"
+          ? Object.values(memo.refusals).some(({ renewedInVain }) => renewedInVain)
+          : earlier?.renewedInVain;
+      const counted = logins.filter((at) => at > now() - DAY_MS);
+      // The day's last login waits for a host that is back, or an outage could spend it in vain.
+      const isLast = refused.as === "denied" && counted.length >= maxLoginsPerDay - 1;
       const nextLoginAt =
-        earlier?.renewedInVain && !isBack
-          ? nextLoginAfterFailure(latest, 1, logins, { ...FAILURE_BACKOFF, maxLoginsPerDay })
+        (isInVain && !isBack) || isLast
+          ? nextLoginAfterFailure(latest, 1, logins, { ...backoff, maxLoginsPerDay })
           : latest + RELOGIN_INTERVAL_MS;
       if (othersAccept(memo, feed, now()) || now() < nextLoginAt) {
         await backOff(auth, feed, memo);
