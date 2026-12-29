@@ -4,6 +4,215 @@
 
 [
   {
+    "id": "breeze-transit-flixbus-us-cattlementransit",
+    "endpoints": [
+      {
+        "agencyId": "breeze-transit",
+        "stationName": "Cattlemen Transit Station",
+        "stationId": "cattlemen"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Sarasota Cattlemen Transfer Center",
+        "feedStopIds": [
+          "9b6ad688-3ecb-11ea-8017-02437075395e"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "breeze-transit-mcat-13thstwbradenton",
+    "endpoints": [
+      {
+        "agencyId": "breeze-transit",
+        "stationName": "13th St W, Bradenton",
+        "stationId": "bradenton",
+        "feedStopIds": [
+          "4045",
+          "4291",
+          "4484"
+        ]
+      },
+      {
+        "agencyId": "mcat",
+        "stationName": "Downtown Station",
+        "stationId": "downtown",
+        "feedStopIds": [
+          "1229",
+          "1440",
+          "1441",
+          "1442",
+          "1507",
+          "2745",
+          "90006"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mcat": {
+        "dx": 67.2,
+        "dy": 28
+      },
+      "breeze-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "breeze-transit-mcat-airportciratsrq",
+    "endpoints": [
+      {
+        "agencyId": "breeze-transit",
+        "stationName": "Airport Cir at SRQ",
+        "stationId": "srq-airport"
+      },
+      {
+        "agencyId": "mcat",
+        "stationName": "SRQ BUS LOOP BAY B",
+        "feedStopIds": [
+          "2535",
+          "2538",
+          "2640",
+          "2641"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "breeze-transit-mcat-desoto",
+    "endpoints": [
+      {
+        "agencyId": "breeze-transit",
+        "stationName": "301 BLVD W @ 9TH ST EXT FS",
+        "feedStopIds": [
+          "3932",
+          "4033"
+        ]
+      },
+      {
+        "agencyId": "mcat",
+        "stationName": "Desoto Station",
+        "stationId": "desoto"
+      }
+    ]
+  },
+  {
+    "id": "breeze-transit-mcat-downtowntransfer",
+    "endpoints": [
+      {
+        "agencyId": "breeze-transit",
+        "stationName": "Downtown Transfer Station",
+        "stationId": "downtown",
+        "feedStopIds": [
+          "1039",
+          "3568",
+          "3569",
+          "3637",
+          "3664",
+          "4166",
+          "4711",
+          "4733"
+        ]
+      },
+      {
+        "agencyId": "mcat",
+        "stationName": "Sarasota Downtown",
+        "stationId": "sarasota",
+        "feedStopIds": [
+          "2466",
+          "2467"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "breeze-transit": {
+        "dx": -59.5,
+        "dy": -28
+      },
+      "mcat": {
+        "dx": 61.2,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "breeze-transit-mcat-statecollegeofflorida-5bc3b893ec7d",
+    "endpoints": [
+      {
+        "agencyId": "breeze-transit",
+        "stationName": "26TH ST W @ 60TH AVE W",
+        "feedStopIds": [
+          "3479",
+          "4013"
+        ]
+      },
+      {
+        "agencyId": "mcat",
+        "stationName": "State College of Florida",
+        "stationId": "scf"
+      }
+    ]
+  },
+  {
+    "id": "breeze-transit-mcat-statecollegeofflorida-a9ca91a9282a",
+    "endpoints": [
+      {
+        "agencyId": "breeze-transit",
+        "stationName": "26TH ST W @ 58TH AVE DR W",
+        "feedStopIds": [
+          "4010",
+          "4012",
+          "4094",
+          "4545"
+        ]
+      },
+      {
+        "agencyId": "mcat",
+        "stationName": "State College of Florida",
+        "stationId": "scf"
+      }
+    ]
+  },
+  {
+    "id": "breeze-transit-mcat-us41tallevastroad-523df6d80b59",
+    "endpoints": [
+      {
+        "agencyId": "breeze-transit",
+        "stationName": "N TAMIAMI TRL @ TALLEVAST RD",
+        "feedStopIds": [
+          "3943",
+          "3994",
+          "4111"
+        ]
+      },
+      {
+        "agencyId": "mcat",
+        "stationName": "US 41 Tallevast Road",
+        "stationId": "tallevast"
+      }
+    ]
+  },
+  {
+    "id": "breeze-transit-mcat-us41tallevastroad-a5611592e407",
+    "endpoints": [
+      {
+        "agencyId": "breeze-transit",
+        "stationName": "N TAMIAMI TRL @ GAINES AVE",
+        "feedStopIds": [
+          "3995",
+          "4109",
+          "4110"
+        ]
+      },
+      {
+        "agencyId": "mcat",
+        "stationName": "US 41 Tallevast Road",
+        "stationId": "tallevast"
+      }
+    ]
+  },
+  {
     "id": "broward-county-transit-flixbus-us-airportrentalcarcenter",
     "endpoints": [
       {
