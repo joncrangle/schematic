@@ -328,6 +328,9 @@
       "requiredForCompleteness": true
     }
   ],
+  "routeShortNames": {
+    "31-CFV": "31"
+  },
   "alertInterpretation": {
     "lineIds": ["66-CFV", "1-CFV", "2-CFV", "3-CFV", "31-CFV", "51-CFV", "71-CFV", "72-CFV"],
     "routeLineMap": {
