@@ -334,7 +334,7 @@
       "lon": -131.6475979,
       "lines": ["4519", "4520"],
       "platformIds": ["831977", "832097"],
-      "departureRouteIds": ["4505", "4519", "4520"]
+      "departureRouteIds": ["4519", "4520"]
     },
     {
       "id": "832062",
@@ -384,7 +384,7 @@
       "lon": -131.6719282,
       "lines": ["4519", "4520"],
       "platformIds": ["831983", "832027"],
-      "departureRouteIds": ["4505", "4519", "4520"]
+      "departureRouteIds": ["4519", "4520"]
     },
     {
       "id": "pond-reef",
@@ -424,7 +424,7 @@
       "lon": -131.6371538,
       "lines": ["4520"],
       "platformIds": ["831974", "832035"],
-      "departureRouteIds": ["4505", "4519", "4520"]
+      "departureRouteIds": ["4519", "4520"]
     },
     {
       "id": "832008",

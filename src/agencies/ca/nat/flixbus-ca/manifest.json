@@ -943,13 +943,9 @@
           "2685": ["aafae0fb-8d4d-4c26-bd2b-ad3963ee0045", "f819acf5-668a-44a7-b86c-a7237f97c002"],
           "2689": ["d3acc9d6-cc18-4512-abe6-635e698c5281"],
           "2700": ["4d271c57-fbb6-44e9-b02b-0839c7c787e6"],
-          "2701": ["131ffb41-a46e-4b1a-8eaf-c4ec332d692b"],
+          "2701": ["aafae0fb-8d4d-4c26-bd2b-ad3963ee0045", "0a76f578-6518-44d8-9346-36189284e33b"],
           "2702": ["131ffb41-a46e-4b1a-8eaf-c4ec332d692b", "aafae0fb-8d4d-4c26-bd2b-ad3963ee0045"],
-          "2704": [
-            "98e129b3-b0b6-4f96-9ae6-65f2b00d7d3d",
-            "aafae0fb-8d4d-4c26-bd2b-ad3963ee0045",
-            "f819acf5-668a-44a7-b86c-a7237f97c002"
-          ],
+          "2704": ["aafae0fb-8d4d-4c26-bd2b-ad3963ee0045", "f819acf5-668a-44a7-b86c-a7237f97c002"],
           "2705": ["0886c1c7-c8f7-46b9-b760-1b1a138f3333"],
           "2707": ["2ae92e46-5e22-4991-af03-51574f963ccd"],
           "2708": ["2ae92e46-5e22-4991-af03-51574f963ccd"],
@@ -961,11 +957,13 @@
           "2721": ["4e62f650-6938-423a-8276-687ed7757352"],
           "2722": ["08f7c0a9-f5e0-4e0c-adcd-e625a0743a70"],
           "2723": ["19be6c90-78de-452f-a386-8799f7294237"],
-          "2725": ["198e003c-1501-4f7e-b7da-8cc4f046d34d"],
+          "2725": ["198e003c-1501-4f7e-b7da-8cc4f046d34d", "0009f6b7-af3a-4efd-9f08-ea7c769a2f7f"],
           "2726": ["170d55da-8e7d-4bca-98a7-75564fefafd5"],
           "2730": ["4e0aec17-a7b9-4126-a709-ca2691ec2e0a"],
+          "2700A": ["4d271c57-fbb6-44e9-b02b-0839c7c787e6"],
+          "2702A": ["131ffb41-a46e-4b1a-8eaf-c4ec332d692b"],
           "2704A": ["38de6116-0649-4af3-b224-e457994af740"],
-          "2720A": ["0009f6b7-af3a-4efd-9f08-ea7c769a2f7f"],
+          "2720A": ["198e003c-1501-4f7e-b7da-8cc4f046d34d", "0009f6b7-af3a-4efd-9f08-ea7c769a2f7f"],
           "2721A": ["4e62f650-6938-423a-8276-687ed7757352"],
           "ADA278D": ["ae812ac8-2e42-4529-a12d-11c8dfb470dc"],
           "ADA287D": ["d3acc9d6-cc18-4512-abe6-635e698c5281"],
@@ -993,6 +991,7 @@
           "US0200D": ["d3acc9d6-cc18-4512-abe6-635e698c5281"],
           "US0215": ["aafae0fb-8d4d-4c26-bd2b-ad3963ee0045"],
           "US0260": ["d3acc9d6-cc18-4512-abe6-635e698c5281"],
+          "US0261D": ["d3acc9d6-cc18-4512-abe6-635e698c5281"],
           "US0501": ["0e880928-b37e-44ed-828b-039512e66259"]
         },
         "directions": {
@@ -1029,9 +1028,11 @@
             "Ottawa (St. Laurent)": 0
           },
           "2701": {
+            "Toronto Pearson Airport (Terminal 1)": 0,
             "Detroit Bus Station": 0,
+            "Scarborough Centre": 1,
             "Ottawa (St. Laurent)": 1,
-            "Scarborough Centre": 1
+            "Toronto (Union Station Bus Terminal)": 0
           },
           "2702": {
             "Toronto (Union Station Bus Terminal)": 0,
@@ -1101,6 +1102,7 @@
           },
           "2725": {
             "Banff": 0,
+            "Calgary (Downtown - 11 Ave SE)": 0,
             "Calgary Int. Airport (Door 14, Bay 31)": 1,
             "Edmonton (Belvedere Transit Centre)": 1
           },
@@ -1112,13 +1114,27 @@
             "Montreal (Gare d'autocars de Montreal)": 0,
             "Ottawa (St. Laurent)": 1
           },
+          "2700A": {
+            "Ottawa (Gloucester Centre)": 0,
+            "Toronto (Union Station Bus Terminal)": 1
+          },
+          "2702A": {
+            "Yorkdale (TTC Passenger Pick-up)": 0,
+            "Toronto Pearson Airport (Terminal 1)": 0,
+            "Toronto (Union Station Bus Terminal)": 0,
+            "London (Western Univ.)": 1
+          },
           "2704A": {
             "Niagara Falls Canada (Rapidsview)": 0,
             "Toronto Pearson Airport (Terminal 1)": 1
           },
           "2720A": {
+            "Lethbridge (Downtown)": 0,
+            "Edmonton (Downtown - Jasper Ave)": 1,
+            "Calgary (Downtown - 11 Ave SE)": 0,
+            "Calgary (Whitehorn)": 0,
             "Calgary (Anderson)": 0,
-            "Edmonton (Downtown - Jasper Ave)": 1
+            "Calgary Int. Airport (Door 14, Bay 31)": 1
           },
           "2721A": {
             "Banff": 0,
@@ -1181,8 +1197,8 @@
           },
           "N2768a": {
             "New York Midtown (31st St & 8th Ave)": 0,
-            "Toronto (Union Station Bus Terminal)": 1,
-            "Scarborough Centre": 1
+            "Scarborough Centre": 1,
+            "Toronto (Union Station Bus Terminal)": 1
           },
           "US0200": {
             "New York Port Authority": 0,
@@ -1193,10 +1209,14 @@
             "Montreal (Gare d'autocars de Montreal)": 1
           },
           "US0215": {
-            "New York Port Authority": 0,
-            "Toronto (Union Station Bus Terminal)": 1
+            "Toronto (Union Station Bus Terminal)": 1,
+            "New York Port Authority": 0
           },
           "US0260": {
+            "Boston (South Station)": 1,
+            "Montreal (Gare d'autocars de Montreal)": 0
+          },
+          "US0261D": {
             "Boston (South Station)": 1,
             "Montreal (Gare d'autocars de Montreal)": 0
           },
