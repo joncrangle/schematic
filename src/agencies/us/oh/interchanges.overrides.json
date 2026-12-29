@@ -3,7 +3,11 @@
     {
       "id": "gcrta-laketran-tower-city",
       "endpoints": [
-        { "agencyId": "gcrta", "stationId": "tower-city", "stationName": "Tower City" },
+        {
+          "agencyId": "gcrta",
+          "stationId": "tower-city",
+          "stationName": "Tower City"
+        },
         {
           "agencyId": "laketran",
           "stationName": "W. 3RD ST. & W. PROSPECT AVE.",
@@ -14,19 +18,36 @@
     {
       "id": "amtrak-sorta-cincinnati-union-terminal",
       "endpoints": [
-        { "agencyId": "sorta", "stationName": "Museum Center", "stationId": "museum-center" },
-        { "agencyId": "amtrak", "stationName": "Cincinnati Union Terminal", "feedStopIds": ["CIN"] }
+        {
+          "agencyId": "sorta",
+          "stationName": "Museum Center",
+          "stationId": "museum-center"
+        },
+        {
+          "agencyId": "amtrak",
+          "stationName": "Cincinnati Union Terminal",
+          "feedStopIds": ["CIN"]
+        }
       ]
     },
     {
       "id": "sorta-tank-government-square",
       "endpoints": [
         {
+          "agencyId": "butler-county-rta",
+          "stationName": "Government Square",
+          "stationId": "government-square"
+        },
+        {
           "agencyId": "sorta",
           "stationName": "Government Square",
           "stationId": "government-square"
         },
-        { "agencyId": "tank", "stationName": "Government Square", "stationId": "government-square" }
+        {
+          "agencyId": "tank",
+          "stationName": "Government Square",
+          "stationId": "government-square"
+        }
       ]
     }
   ],
@@ -44,12 +65,57 @@
       }
     },
     {
-      "left": { "agencyId": "sorta", "stationName": "The Banks", "stationId": "the-banks" },
+      "left": {
+        "agencyId": "sorta",
+        "stationName": "The Banks",
+        "stationId": "the-banks"
+      },
       "right": {
         "agencyId": "tank",
         "stationName": "4th at Walnut",
         "stationId": "fourth-at-walnut"
       }
+    },
+    {
+      "left": {
+        "agencyId": "butler-county-rta",
+        "stationName": "Government Square",
+        "stationId": "government-square"
+      },
+      "right": {
+        "agencyId": "tank",
+        "stationName": "4th at Walnut",
+        "stationId": "fourth-at-walnut"
+      }
+    }
+  ],
+  "removed": [
+    {
+      "left": {
+        "agencyId": "sorta",
+        "stationName": "5TH ST & ELM ST",
+        "feedStopIds": ["5THVINi"]
+      },
+      "right": {
+        "agencyId": "tank",
+        "stationId": "fifth-at-elm",
+        "stationName": "5th at Elm"
+      },
+      "reason": "The kerb at 5th & Vine, about 250 m away, falls outside the hub in the current timetable; its routes also stop at Government Square."
+    },
+    {
+      "left": {
+        "agencyId": "sorta",
+        "stationId": "government-square",
+        "stationName": "Government Square",
+        "feedStopIds": ["BRO4THi"]
+      },
+      "right": {
+        "agencyId": "tank",
+        "stationId": "government-square",
+        "stationName": "Government Square"
+      },
+      "reason": "The kerb at Broadway & 4th, about 350 m away, falls outside the hub in the current timetable; its route also stops in the square."
     }
   ]
 }

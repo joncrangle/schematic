@@ -2459,25 +2459,6 @@
     ]
   },
   {
-    "id": "stm-via-sauveexo",
-    "endpoints": [
-      {
-        "agencyId": "stm",
-        "stationName": "Station Sauvé (Édicule Sud)",
-        "feedStopIds": [
-          "54269"
-        ]
-      },
-      {
-        "agencyId": "via",
-        "stationName": "Sauvé (EXO)",
-        "feedStopIds": [
-          "634"
-        ]
-      }
-    ]
-  },
-  {
     "id": "stm-via-squarevictoriaoaci",
     "endpoints": [
       {
