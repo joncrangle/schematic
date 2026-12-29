@@ -176,3 +176,27 @@ it("keeps the other hubs of a station whose lost connection is restored", () => 
     same,
   ]);
 });
+
+it("drops a stop the new feed removes from a hub, even where a peer is missing from D1", async () => {
+  const kerbs = (lat: number, ...ids: string[]): readonly SeedTableRows[] => {
+    const [routes, stops] = station("Northfield", lat);
+    return [routes!, { ...stops!, rows: ids.map((id) => ({ ...stops!.rows[0], id })) }];
+  };
+  const hub = (...feedStopIds: string[]) => ({
+    id: "alpha-delta-northfield",
+    endpoints: [
+      { agencyId: "alpha", stationName: "Northfield", feedStopIds },
+      { agencyId: "delta", stationName: "Northfield", feedStopIds: ["northfield"] },
+    ],
+  });
+  const peers: Record<string, readonly SeedTableRows[]>[] = [
+    { delta: station("Northfield", 50) },
+    {},
+  ];
+  for (const peer of peers) {
+    const first = region("ca/first", [hub("a", "b")]);
+    // The stop that stays has moved too far off to be found again, so the hub is kept as committed.
+    await update([first], { ...peer, alpha: kerbs(50, "a", "b") }, kerbs(40, "a"));
+    expect(artifact(first)).toBe(formatInterchangeArtifact([hub("a")]));
+  }
+});

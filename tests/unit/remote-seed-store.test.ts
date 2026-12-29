@@ -5,6 +5,8 @@ import {
   renderSeedStatement,
   wranglerFailure,
 } from "../../scripts/lib/remote-seed-store";
+import { describeMissingHubStops } from "../../scripts/check-hub-stops";
+import { openMemorySurfaceDb } from "../helpers/memoryD1";
 import { assertSqlIdentifier } from "../../scripts/lib/gtfs-seeder-core";
 import { SURFACE_SCHEMA_STATEMENTS } from "~/infrastructure/storage/surfaceStore/schema";
 
@@ -170,4 +172,29 @@ it("rejects an unbudgeted index build over an existing remote table", async () =
     ]),
   ).rejects.toThrow(/Budget this index migration separately/);
   expect(runner.mock.calls.some(([args]) => args.includes("--file"))).toBe(false);
+});
+
+it("names the hub stops D1 lacks", async () => {
+  const db = await openMemorySurfaceDb();
+  db.exec(
+    "INSERT INTO stops (agency_id, id, name, lat, lon, routes_json) VALUES ('alpha', '1', 'A', 0, 0, '[]'), ('beta', '2', 'B', 0, 0, '[]')",
+  );
+  const store = createRemoteSeedSyncStore({
+    bindingName: "DB_TRANSIT",
+    schema: [],
+    commandRunner: async (args) =>
+      JSON.stringify([{ success: true, results: db.prepare(args.at(-1)!).all() }]),
+  });
+  const hub = {
+    id: "depot",
+    endpoints: [
+      { agencyId: "alpha", stationName: "Depot", feedStopIds: ["1", "2"] },
+      { agencyId: "beta", stationName: "O'Hare", feedStopIds: ["2"] },
+      { agencyId: "beta", stationName: "Kerb", feedStopIds: ["it's gone"] },
+    ],
+  };
+  expect(await describeMissingHubStops([hub], store)).toEqual([
+    "depot: alpha 2",
+    "depot: beta it's gone",
+  ]);
 });
