@@ -96,9 +96,93 @@
       "maxAgeMinutes": 129600,
       "coverage": "partial",
       "language": "en"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.riderct.org/bus-routes/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".tenf-notification",
+        "body": ".tenf-notification-area-content",
+        "pageMarker": ".site-header",
+        "wholePage": true
+      },
+      "pollIntervalSeconds": 600
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.riderct.org/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".tenf-notification",
+        "body": ".tenf-notification-area-content",
+        "pageMarker": ".site-header",
+        "wholePage": true
+      },
+      "pollIntervalSeconds": 600
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "routeNames": {
+      "1382": ["Jay Lyn Shuttle", "Jay-Lyn Shuttle"],
+      "1387": ["Greenleaf"],
+      "3182": ["Route 100 Commuter"],
+      "1354": ["US 2 Commuter", "US-2 Commuter"],
+      "3185": ["Morrisville Shopper", "Morrisville Shopping Shuttle"],
+      "77662": ["St. Albans Downtown Shuttle", "Saint Albans Downtown Shuttle"],
+      "77661": ["Alburgh / Georgia Commuter", "Alburgh/Georgia Commuter"],
+      "77663": ["Richford / St. Albans Commuter", "Richford/St. Albans Commuter"]
+    },
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": ["\\bdecember 25 and friday, january 1 are holiday observances\\b"]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "(^|[-–—:] ?|\\bthere (is|will be) )no (jay[- ]lyn|greenleaf|route 100|us[- ]2|morrisville|mountain road|(st\\.?|saint) albans|alburgh|richford)\\b[^\\n]{0,30}\\b(service|shuttle|commuter|shopper)\\b(?! (stop|to|at|along)\\b)",
+            "\\b(jay[- ]lyn|greenleaf|route 100|us[- ]2|morrisville|mountain road|(st\\.?|saint) albans|alburgh|richford)\\b[^.\\n]{0,30}\\b(service|shuttle|commuter|shopper) ((will not|won['’]t|is not) (be )?(run|running|operate|operating)|(is|has been|will be) (cancell?ed|suspended))\\b(?! (to|at|along|via|the|its)\\b)"
+          ]
+        },
+        "result": { "kind": "suspension", "severity": "severe" }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour\\w*|delay\\w*|cancell?ed|suspend\\w*|reduced|closed|closure|skip|no longer run|snow|weather)\\b",
+            "\\b(will not|won['’]t|is not|not be) (run|operat|running)",
+            "\\bno\\b[^\\n]{0,40}\\b(service|bus|buses|shuttle|commuter|shopper)\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
+        "priority": 100,
+        "match": { "sourceField": "category", "sourceValue": "notice-blocks" },
+        "result": { "kind": "information", "severity": "normal" }
+      }
+    ],
     "lineIds": ["1354", "3182", "1382", "1387", "3185", "77851", "77662", "77661", "77663"],
     "statedClosures": [
       {
