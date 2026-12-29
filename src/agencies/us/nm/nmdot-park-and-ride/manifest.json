@@ -201,7 +201,9 @@
         "idPrefix": "TL-",
         "stopIdField": "RouteStopId",
         "pollIntervalSeconds": 30,
-        "liveWithinMinutes": 10
+        "liveWithinMinutes": 10,
+        "timetableDuringOutage": true,
+        "untrackedTrips": "timetable"
       }
     ]
   },
