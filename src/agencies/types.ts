@@ -2369,6 +2369,12 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     untrackedTrips: Schema.optional(Schema.Literal("timetable")),
     /**
+     * Routes whose estimates are too far off to call live. Their updates are not read: station
+     * boards list their timetabled calls instead, marked as timetable times. Needs the
+     * timetable's trip IDs. Opt-in; reseed after declaring it.
+     */
+    timetableRouteIds: Schema.optional(NonEmptyStringArraySchema),
+    /**
      * With `untrackedTrips`, for an operator that cancels trains only in an alert's wording: a
      * train a current alert plainly says will not run gets no timetable row. `url` is the GTFS-RT
      * alerts feed, read with this feed's auth. `tripNumberPattern` captures the train's number in
@@ -2418,7 +2424,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
           issue: "requires the feed's trip IDs to be the timetable's, without loneCallJoin",
         };
       if (
-        feed.untrackedTrips &&
+        (feed.untrackedTrips || feed.timetableRouteIds) &&
         (feed.nextBlockDepartures ||
           feed.loneCallJoin ||
           feed.tripJoin ||
@@ -2427,7 +2433,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
           feed.idNamespace)
       )
         return {
-          path: ["untrackedTrips"],
+          path: [feed.untrackedTrips ? "untrackedTrips" : "timetableRouteIds"],
           issue: "requires the feed's trip IDs to be the timetable's, without block departures",
         };
       if (feed.cancelledTrainNotices && !feed.untrackedTrips)

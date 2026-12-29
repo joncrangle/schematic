@@ -112,7 +112,8 @@ export function untrackedTripCalls(input: {
         time > now - LATE_MS &&
         time <= now + HORIZON_MS &&
         !named.has(tripId) &&
-        !isWithdrawn(tripId, routeId)
+        !isWithdrawn(tripId, routeId) &&
+        !withdrawn?.has(`${tripId}\u0000${stopId}`)
           ? [
               {
                 tripId,

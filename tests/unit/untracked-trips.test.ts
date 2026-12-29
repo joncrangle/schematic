@@ -64,6 +64,7 @@ const notice = (id: string, headline: string, routeId = "SL") =>
 async function board(
   settings: object,
   bodies: { trips?: Uint8Array; alerts?: Uint8Array } = {},
+  timetableRoute = "SL",
 ): Promise<{ rows: unknown[]; isStale: boolean }> {
   const {
     // 801 runs late, and the feed cancels 803 itself.
@@ -73,7 +74,7 @@ async function board(
   const [station] = makeStationSchematic(["Hub"]).stationIndex!;
   const source = createGenericStationsSource({
     agencyId: "sample",
-    stations: [{ ...station!, lines: ["SL"] }],
+    stations: [{ ...station!, lines: [timetableRoute], departureRouteIds: [timetableRoute] }],
     feeds: [
       {
         kind: "trip_updates",
@@ -89,12 +90,13 @@ async function board(
         : new Response(null, { status: 403 });
     }) as typeof fetch,
     now: () => NOW,
+    routeLineMap: { SL: timetableRoute },
     getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
       callsAt: () =>
         Effect.succeed(
           Object.entries(TIMETABLE).map(([number, minutes]) => ({
             tripId: `SL_X${number}_A`,
-            routeId: "SL",
+            routeId: timetableRoute,
             stopId: "platform-hub",
             stopSequence: 1,
             time: NOW + minutes * 60_000,
@@ -134,6 +136,13 @@ it("lists the trips a feed doesn't name where asked, with one late row at most b
     ],
     isStale: false,
   });
+});
+
+it("lists a timetable-only route from the timetable, not its estimates", async () => {
+  // The feed calls the route "SL" and the timetable "Blue", as versioned feeds do.
+  const listed = await board({ timetableRouteIds: ["Blue"] }, {}, "Blue");
+  expect(listed.rows).toContainEqual([5, "timetable"]);
+  expect(listed.rows.filter((row) => (row as unknown[])[1] === "live")).toEqual([]);
 });
 
 it("drops the timetable row of a train a notice cancels, never a live one", async () => {
