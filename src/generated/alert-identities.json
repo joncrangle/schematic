@@ -631,6 +631,17 @@
       },
       "tripBuckets": 1
     },
+    "butler-county-rta": {
+      "sourceHash": "ee9bdeac0485844fc945d7f6e79498825c1f464d172ef267d659652a13f4b495",
+      "generation": "6cd1226723173956707bcb9a1bac5fca77b540b57ae74cb8ba57dee6b8921820",
+      "trips": {
+        "0": {
+          "hash": "8b07793d9b4554028320cd3961bcbfa3d3f00a17d381a1354928a460e6bfd6c0",
+          "bytes": 6754
+        }
+      },
+      "tripBuckets": 1
+    },
     "butler-transit-authority": {
       "sourceHash": "baefcad5ee59fea6adece6d93a9997f835e256d15a050fd9814820b8725d8950",
       "generation": "cb806dc0d91f8132cca3bb27b385c7d85ea93020e2e45e4c9221ccafa0fa8a15",
