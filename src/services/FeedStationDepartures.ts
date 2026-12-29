@@ -145,6 +145,7 @@ export function fetchFeedStationDepartures(
                 feed.kind === "transloc" ||
                 feed.kind === "swiftly") &&
                 feed.liveWithinMinutes !== undefined) ||
+              (feed.kind === "swiftly" && feed.untrackedTrips === "timetable-unnamed") ||
               feed.kind === "coachtracker_boards" ||
               feed.kind === "arrival_pages" ||
               feed.kind === "route_stop_etas" ||

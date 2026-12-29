@@ -77,7 +77,7 @@
           "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
         },
         "originEstimates": "timetable",
-        "untrackedTrips": "timetable",
+        "untrackedTrips": "timetable-unnamed",
         "liveWithinMinutes": 20
       }
     ]
