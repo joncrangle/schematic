@@ -92,7 +92,9 @@
         "url": "https://wausaumetroride.com/gtfs-rt/tripupdates",
         "format": "protobuf",
         "tripDirectionSource": "static",
-        "pollIntervalSeconds": 30
+        "pollIntervalSeconds": 30,
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["7163", "7164", "7165", "7166", "7167", "7168", "7169"]
       }
     ]
   },

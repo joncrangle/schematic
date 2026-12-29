@@ -77,7 +77,8 @@
         "url": "https://www.passiogo.com/mapGetData.php",
         "userId": "4294",
         "timeZone": "America/Edmonton",
-        "pollIntervalSeconds": 30
+        "pollIntervalSeconds": 30,
+        "timetableDuringOutage": true
       }
     ]
   },

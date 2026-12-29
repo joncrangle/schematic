@@ -83,7 +83,9 @@
           "26": "4",
           "44": "101",
           "83": "178"
-        }
+        },
+        "timetableDuringOutage": true,
+        "untrackedTrips": "timetable"
       }
     ]
   },
