@@ -1,0 +1,1238 @@
+{
+  "viewBoxWidth": 2150,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "1409",
+      "name": "Green Line",
+      "color": "#2A854C",
+      "points": [
+        {
+          "x": 1430,
+          "y": 500
+        },
+        {
+          "x": 800,
+          "y": 500
+        },
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 1910,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "1408",
+      "name": "Red Line",
+      "color": "#EA1E1D",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 500
+        },
+        {
+          "x": 1430,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "1407",
+      "name": "Blue Line",
+      "color": "#1A62A8",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 1910,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "1411",
+      "name": "Brown Line",
+      "color": "#8F7546",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 400
+        },
+        {
+          "x": 155,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "1410",
+      "name": "Orange Line",
+      "color": "#F8931D",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 900,
+          "y": 200
+        },
+        {
+          "x": 1980,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "1443",
+      "name": "Purple Line",
+      "color": "#7350B0",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 1000,
+          "y": 1000
+        },
+        {
+          "x": 2000,
+          "y": 1000
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "bus-terminal",
+      "name": "Bus Terminal",
+      "x": 800,
+      "y": 800,
+      "lines": ["1409", "1408", "1407", "1411", "1410", "1443"],
+      "label": {
+        "x": 773,
+        "y": 800,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walloomsac",
+      "name": "Walloomsac Apartments",
+      "x": 800,
+      "y": 730,
+      "lines": ["1409", "1408"],
+      "label": {
+        "x": 827,
+        "y": 730,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vt-mills",
+      "name": "Vt Mills",
+      "x": 800,
+      "y": 655,
+      "lines": ["1409", "1408"],
+      "label": {
+        "x": 827,
+        "y": 655,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "state-office",
+      "name": "State Office Building",
+      "x": 800,
+      "y": 580,
+      "lines": ["1409", "1408"],
+      "label": {
+        "x": 827,
+        "y": 580,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aldi-cvs",
+      "name": "Aldi/CVS",
+      "x": 800,
+      "y": 500,
+      "lines": ["1409", "1408", "1411", "1410"],
+      "label": {
+        "x": 782,
+        "y": 534,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "willowbrook",
+      "name": "Willowbrook Apartments",
+      "x": 980,
+      "y": 500,
+      "lines": ["1409", "1408"],
+      "label": {
+        "x": 980,
+        "y": 538,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "applegate",
+      "name": "Applegate Apartments",
+      "x": 1140,
+      "y": 500,
+      "lines": ["1409", "1408"],
+      "label": {
+        "x": 1140,
+        "y": 470,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "price-chopper",
+      "name": "Price Chopper",
+      "x": 1290,
+      "y": 500,
+      "lines": ["1409", "1408"],
+      "label": {
+        "x": 1290,
+        "y": 538,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 1430,
+      "y": 500,
+      "lines": ["1409", "1408"],
+      "label": {
+        "x": 1457,
+        "y": 500,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dollar-tree",
+      "name": "Dollar Tree",
+      "x": 640,
+      "y": 400,
+      "lines": ["1411"],
+      "label": {
+        "x": 640,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hannaford",
+      "name": "Hannaford",
+      "x": 520,
+      "y": 400,
+      "lines": ["1411"],
+      "label": {
+        "x": 520,
+        "y": 438,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bennington-college",
+      "name": "Bennington College",
+      "x": 410,
+      "y": 400,
+      "lines": ["1411"],
+      "label": {
+        "x": 410,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "paulins-north-bennington",
+      "name": "Paulin's North Bennington",
+      "x": 290,
+      "y": 400,
+      "lines": ["1411"],
+      "label": {
+        "x": 290,
+        "y": 438,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-bennington",
+      "name": "North Bennington Train Station",
+      "x": 155,
+      "y": 400,
+      "lines": ["1411"],
+      "label": {
+        "x": 155,
+        "y": 370,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shaftsbury",
+      "name": "Shaftsbury Country Store",
+      "x": 800,
+      "y": 400,
+      "lines": ["1410"],
+      "label": {
+        "x": 827,
+        "y": 400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "paulins-shaftsbury",
+      "name": "Paulin's Shaftsbury",
+      "x": 800,
+      "y": 320,
+      "lines": ["1410"],
+      "label": {
+        "x": 827,
+        "y": 320,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mack-molding",
+      "name": "Mack Molding",
+      "x": 980,
+      "y": 200,
+      "lines": ["1410"],
+      "label": {
+        "x": 980,
+        "y": 170,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "arlington",
+      "name": "Stewart's Arlington",
+      "x": 1100,
+      "y": 200,
+      "lines": ["1410"],
+      "label": {
+        "x": 1100,
+        "y": 238,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "equinox",
+      "name": "Equinox",
+      "x": 1220,
+      "y": 200,
+      "lines": ["1410"],
+      "label": {
+        "x": 1220,
+        "y": 170,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shaws-manchester",
+      "name": "Shaw's Manchester",
+      "x": 1340,
+      "y": 200,
+      "lines": ["1410"],
+      "label": {
+        "x": 1340,
+        "y": 238,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "manchester-square",
+      "name": "Manchester Square",
+      "x": 1470,
+      "y": 200,
+      "lines": ["1410"],
+      "label": {
+        "x": 1470,
+        "y": 170,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wcw",
+      "name": "WCW Inc.",
+      "x": 1590,
+      "y": 200,
+      "lines": ["1410"],
+      "label": {
+        "x": 1590,
+        "y": 238,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "manchester-park-ride",
+      "name": "Manchester Park and Ride",
+      "x": 1720,
+      "y": 200,
+      "lines": ["1410"],
+      "label": {
+        "x": 1720,
+        "y": 170,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "adams-park",
+      "name": "Adams Park",
+      "x": 1850,
+      "y": 200,
+      "lines": ["1410"],
+      "label": {
+        "x": 1850,
+        "y": 238,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "manchester-town-office",
+      "name": "Manchester Town Office",
+      "x": 1980,
+      "y": 200,
+      "lines": ["1410"],
+      "label": {
+        "x": 1980,
+        "y": 170,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gage-st",
+      "name": "Gage St & Rec Center",
+      "x": 940,
+      "y": 800,
+      "lines": ["1409", "1407"],
+      "label": {
+        "x": 940,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cora-b",
+      "name": "Cora B",
+      "x": 1070,
+      "y": 800,
+      "lines": ["1409", "1407"],
+      "label": {
+        "x": 1070,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mount-anthony",
+      "name": "Mount Anthony Primary Care",
+      "x": 1210,
+      "y": 800,
+      "lines": ["1409", "1407"],
+      "label": {
+        "x": 1210,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "elm-street",
+      "name": "Elm Street Apartments",
+      "x": 1350,
+      "y": 800,
+      "lines": ["1409", "1407"],
+      "label": {
+        "x": 1350,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "brookside",
+      "name": "Brookside Apartments",
+      "x": 1490,
+      "y": 800,
+      "lines": ["1409", "1407"],
+      "label": {
+        "x": 1490,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mission-care",
+      "name": "Mission Care",
+      "x": 1630,
+      "y": 800,
+      "lines": ["1409", "1407"],
+      "label": {
+        "x": 1630,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "united-counseling",
+      "name": "United Counseling Service",
+      "x": 1770,
+      "y": 800,
+      "lines": ["1409", "1407"],
+      "label": {
+        "x": 1770,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "svmc",
+      "name": "Southwestern VT Medical Center",
+      "x": 1910,
+      "y": 800,
+      "lines": ["1409", "1407"],
+      "label": {
+        "x": 1910,
+        "y": 770,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "apple-barn",
+      "name": "Apple Barn",
+      "x": 1080,
+      "y": 1000,
+      "lines": ["1443"],
+      "label": {
+        "x": 1080,
+        "y": 970,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pownal-store",
+      "name": "Pownal Store",
+      "x": 1200,
+      "y": 1000,
+      "lines": ["1443"],
+      "label": {
+        "x": 1200,
+        "y": 1038,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "green-mountain-homes",
+      "name": "Green Mountain Mobile Home Park",
+      "x": 1340,
+      "y": 1000,
+      "lines": ["1443"],
+      "label": {
+        "x": 1340,
+        "y": 970,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "svmc-pownal",
+      "name": "SVMC Pownal Campus",
+      "x": 1480,
+      "y": 1000,
+      "lines": ["1443"],
+      "label": {
+        "x": 1480,
+        "y": 1038,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stewarts-pownal",
+      "name": "Stewart's Pownal",
+      "x": 1610,
+      "y": 1000,
+      "lines": ["1443"],
+      "label": {
+        "x": 1610,
+        "y": 970,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "community-bible-church",
+      "name": "Community Bible Church",
+      "x": 1740,
+      "y": 1000,
+      "lines": ["1443"],
+      "label": {
+        "x": 1740,
+        "y": 1038,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "field-park",
+      "name": "Field Park",
+      "x": 1870,
+      "y": 1000,
+      "lines": ["1443"],
+      "label": {
+        "x": 1870,
+        "y": 970,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pine-cobble",
+      "name": "Pine Cobble",
+      "x": 2000,
+      "y": 1000,
+      "lines": ["1443"],
+      "label": {
+        "x": 2000,
+        "y": 1038,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1409": [
+      "walmart",
+      "price-chopper",
+      "applegate",
+      "willowbrook",
+      "aldi-cvs",
+      "state-office",
+      "vt-mills",
+      "walloomsac",
+      "bus-terminal",
+      "gage-st",
+      "cora-b",
+      "mount-anthony",
+      "elm-street",
+      "brookside",
+      "mission-care",
+      "united-counseling",
+      "svmc"
+    ],
+    "1408": [
+      "bus-terminal",
+      "walloomsac",
+      "vt-mills",
+      "state-office",
+      "aldi-cvs",
+      "willowbrook",
+      "applegate",
+      "price-chopper",
+      "walmart"
+    ],
+    "1407": [
+      "bus-terminal",
+      "gage-st",
+      "cora-b",
+      "mount-anthony",
+      "elm-street",
+      "brookside",
+      "mission-care",
+      "united-counseling",
+      "svmc"
+    ],
+    "1411": [
+      "bus-terminal",
+      "aldi-cvs",
+      "dollar-tree",
+      "hannaford",
+      "bennington-college",
+      "paulins-north-bennington",
+      "north-bennington"
+    ],
+    "1410": [
+      "bus-terminal",
+      "aldi-cvs",
+      "shaftsbury",
+      "paulins-shaftsbury",
+      "mack-molding",
+      "arlington",
+      "equinox",
+      "shaws-manchester",
+      "manchester-square",
+      "wcw",
+      "manchester-park-ride",
+      "adams-park",
+      "manchester-town-office"
+    ],
+    "1443": [
+      "bus-terminal",
+      "apple-barn",
+      "pownal-store",
+      "green-mountain-homes",
+      "svmc-pownal",
+      "stewarts-pownal",
+      "community-bible-church",
+      "field-park",
+      "pine-cobble"
+    ]
+  },
+  "stationAliases": {
+    "id:770794": "bus-terminal",
+    "id:4146978": "walloomsac",
+    "id:4249021": "vt-mills",
+    "id:770830": "state-office",
+    "id:770784": "aldi-cvs",
+    "id:770839": "willowbrook",
+    "id:2574320": "applegate",
+    "id:771501": "applegate",
+    "id:770786": "applegate",
+    "id:770821": "price-chopper",
+    "id:770836": "walmart",
+    "id:2562509": "dollar-tree",
+    "id:770802": "hannaford",
+    "id:770790": "bennington-college",
+    "id:770819": "paulins-north-bennington",
+    "id:770818": "north-bennington",
+    "id:770824": "shaftsbury",
+    "id:771504": "paulins-shaftsbury",
+    "id:770810": "mack-molding",
+    "id:770831": "arlington",
+    "id:801461": "arlington",
+    "id:771505": "equinox",
+    "id:770799": "shaws-manchester",
+    "id:770811": "manchester-square",
+    "id:2456215": "wcw",
+    "id:4258453": "manchester-park-ride",
+    "id:2456216": "adams-park",
+    "id:770812": "manchester-town-office",
+    "id:770800": "gage-st",
+    "id:2562493": "cora-b",
+    "id:770817": "mount-anthony",
+    "id:4263270": "elm-street",
+    "id:770793": "brookside",
+    "id:4263271": "mission-care",
+    "id:770835": "united-counseling",
+    "id:770829": "svmc",
+    "id:2456210": "apple-barn",
+    "id:4249017": "apple-barn",
+    "id:770820": "pownal-store",
+    "id:4249016": "pownal-store",
+    "id:770801": "green-mountain-homes",
+    "id:770840": "green-mountain-homes",
+    "id:4248598": "svmc-pownal",
+    "id:770832": "stewarts-pownal",
+    "id:801460": "stewarts-pownal",
+    "id:771496": "community-bible-church",
+    "id:4258626": "field-park",
+    "id:2456534": "pine-cobble"
+  },
+  "badges": [
+    {
+      "line": "1409",
+      "num": "Grn",
+      "x": 767,
+      "y": 615,
+      "color": "#2A854C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1408",
+      "num": "Red",
+      "x": 767,
+      "y": 693,
+      "color": "#EA1E1D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1407",
+      "num": "Blue",
+      "x": 870,
+      "y": 767,
+      "color": "#1A62A8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1411",
+      "num": "Brn",
+      "x": 660,
+      "y": 433,
+      "color": "#8F7546",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1410",
+      "num": "Org",
+      "x": 767,
+      "y": 270,
+      "color": "#F8931D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1443",
+      "num": "Pur",
+      "x": 1020,
+      "y": 1033,
+      "color": "#7350B0",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2133,
+      "minY": 120,
+      "maxY": 1090
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -73.2422,
+    "refLonEast": -73.0439,
+    "refXWest": 155,
+    "refXEast": 1980,
+    "refLatNorth": 43.1886,
+    "refLatSouth": 42.6951,
+    "refYNorth": 200,
+    "refYSouth": 1000
+  },
+  "stationIndex": [
+    {
+      "id": "2456216",
+      "schematicId": "adams-park",
+      "name": "Adams Park",
+      "lat": 43.17759,
+      "lon": -73.05244,
+      "lines": ["1410"],
+      "platformIds": ["2456216"],
+      "departureRouteIds": ["1410"]
+    },
+    {
+      "id": "770784",
+      "schematicId": "aldi-cvs",
+      "name": "Aldi/CVS",
+      "lat": 42.89522,
+      "lon": -73.20155,
+      "lines": ["1408", "1409", "1410", "1411"],
+      "platformIds": ["770784"],
+      "departureRouteIds": ["1408", "1409", "1410", "1411"]
+    },
+    {
+      "id": "apple-barn",
+      "schematicId": "apple-barn",
+      "name": "Apple Barn",
+      "lat": 42.85903,
+      "lon": -73.20115,
+      "lines": ["1443"],
+      "platformIds": ["2456210", "4249017"],
+      "departureRouteIds": ["1443"]
+    },
+    {
+      "id": "applegate",
+      "schematicId": "applegate",
+      "name": "Applegate Apartments",
+      "lat": 42.90338,
+      "lon": -73.20911,
+      "lines": ["1408", "1409"],
+      "platformIds": ["2574320", "770786", "771501"],
+      "departureRouteIds": ["1408", "1409", "1411"]
+    },
+    {
+      "id": "770790",
+      "schematicId": "bennington-college",
+      "name": "Bennington College",
+      "lat": 42.918994105714,
+      "lon": -73.23763130919264,
+      "lines": ["1411"],
+      "platformIds": ["770790"],
+      "departureRouteIds": ["1411"]
+    },
+    {
+      "id": "770793",
+      "schematicId": "brookside",
+      "name": "Brookside Apartments",
+      "lat": 42.87545,
+      "lon": -73.19813,
+      "lines": ["1407", "1409"],
+      "platformIds": ["770793"],
+      "departureRouteIds": ["1407", "1409"]
+    },
+    {
+      "id": "770794",
+      "schematicId": "bus-terminal",
+      "name": "Bus Terminal",
+      "lat": 42.879,
+      "lon": -73.19313,
+      "lines": ["1407", "1408", "1409", "1410", "1411", "1443"],
+      "platformIds": ["770794"],
+      "departureRouteIds": ["1407", "1408", "1409", "1410", "1411", "1443"]
+    },
+    {
+      "id": "771496",
+      "schematicId": "community-bible-church",
+      "name": "Community Bible Church",
+      "lat": 42.73174,
+      "lon": -73.19876,
+      "lines": ["1443"],
+      "platformIds": ["771496"],
+      "departureRouteIds": ["1443"]
+    },
+    {
+      "id": "2562493",
+      "schematicId": "cora-b",
+      "name": "Cora B",
+      "lat": 42.8817847982259,
+      "lon": -73.1824942584664,
+      "lines": ["1407", "1409"],
+      "platformIds": ["2562493"],
+      "departureRouteIds": ["1407", "1409"]
+    },
+    {
+      "id": "2562509",
+      "schematicId": "dollar-tree",
+      "name": "Dollar Tree",
+      "lat": 42.907323,
+      "lon": -73.218499,
+      "lines": ["1411"],
+      "platformIds": ["2562509"],
+      "departureRouteIds": ["1411"]
+    },
+    {
+      "id": "4263270",
+      "schematicId": "elm-street",
+      "name": "Elm Street Apartments",
+      "lat": 42.87696,
+      "lon": -73.19969,
+      "lines": ["1407", "1409"],
+      "platformIds": ["4263270"],
+      "departureRouteIds": ["1407", "1409"]
+    },
+    {
+      "id": "771505",
+      "schematicId": "equinox",
+      "name": "Equinox",
+      "lat": 43.16294,
+      "lon": -73.07277,
+      "lines": ["1410"],
+      "platformIds": ["771505"],
+      "departureRouteIds": ["1410"]
+    },
+    {
+      "id": "4258626",
+      "schematicId": "field-park",
+      "name": "Field Park",
+      "lat": 42.71206,
+      "lon": -73.20295,
+      "lines": ["1443"],
+      "platformIds": ["4258626"],
+      "departureRouteIds": ["1443"]
+    },
+    {
+      "id": "770800",
+      "schematicId": "gage-st",
+      "name": "Gage St & Rec Center",
+      "lat": 42.88098745,
+      "lon": -73.18577356,
+      "lines": ["1407", "1409"],
+      "platformIds": ["770800"],
+      "departureRouteIds": ["1407", "1409"]
+    },
+    {
+      "id": "green-mountain-homes",
+      "schematicId": "green-mountain-homes",
+      "name": "Green Mountain Mobile Home Park",
+      "lat": 42.76219,
+      "lon": -73.2324,
+      "lines": ["1443"],
+      "platformIds": ["770801", "770840"],
+      "departureRouteIds": ["1443"]
+    },
+    {
+      "id": "770802",
+      "schematicId": "hannaford",
+      "name": "Hannaford",
+      "lat": 42.907297627301745,
+      "lon": -73.22254515378155,
+      "lines": ["1411"],
+      "platformIds": ["770802"],
+      "departureRouteIds": ["1411"]
+    },
+    {
+      "id": "770810",
+      "schematicId": "mack-molding",
+      "name": "Mack Molding",
+      "lat": 43.055649923101996,
+      "lon": -73.15504083068845,
+      "lines": ["1410"],
+      "platformIds": ["770810"],
+      "departureRouteIds": ["1410"]
+    },
+    {
+      "id": "4258453",
+      "schematicId": "manchester-park-ride",
+      "name": "Manchester Park and Ride",
+      "lat": 43.17519,
+      "lon": -73.033394,
+      "lines": ["1410"],
+      "platformIds": ["4258453"],
+      "departureRouteIds": ["1410"]
+    },
+    {
+      "id": "770811",
+      "schematicId": "manchester-square",
+      "name": "Manchester Square",
+      "lat": 43.17361,
+      "lon": -73.05016,
+      "lines": ["1410"],
+      "platformIds": ["770811"],
+      "departureRouteIds": ["1410"]
+    },
+    {
+      "id": "770812",
+      "schematicId": "manchester-town-office",
+      "name": "Manchester Town Office",
+      "lat": 43.18857,
+      "lon": -73.04391,
+      "lines": ["1410"],
+      "platformIds": ["770812"],
+      "departureRouteIds": ["1410"]
+    },
+    {
+      "id": "4263271",
+      "schematicId": "mission-care",
+      "name": "Mission Care",
+      "lat": 42.8702721322546,
+      "lon": -73.20324050423717,
+      "lines": ["1407", "1409"],
+      "platformIds": ["4263271"],
+      "departureRouteIds": ["1407", "1409"]
+    },
+    {
+      "id": "770817",
+      "schematicId": "mount-anthony",
+      "name": "Mount Anthony Primary Care",
+      "lat": 42.87815,
+      "lon": -73.18952,
+      "lines": ["1407", "1409"],
+      "platformIds": ["770817"],
+      "departureRouteIds": ["1407", "1409"]
+    },
+    {
+      "id": "770818",
+      "schematicId": "north-bennington",
+      "name": "North Bennington Train Station",
+      "lat": 42.932179018096306,
+      "lon": -73.24223898280331,
+      "lines": ["1411"],
+      "platformIds": ["770818"],
+      "departureRouteIds": ["1411"]
+    },
+    {
+      "id": "770819",
+      "schematicId": "paulins-north-bennington",
+      "name": "Paulin's North Bennington",
+      "lat": 42.930338,
+      "lon": -73.243045,
+      "lines": ["1411"],
+      "platformIds": ["770819"],
+      "departureRouteIds": ["1411"]
+    },
+    {
+      "id": "771504",
+      "schematicId": "paulins-shaftsbury",
+      "name": "Paulin's Shaftsbury",
+      "lat": 42.95049,
+      "lon": -73.21102,
+      "lines": ["1410"],
+      "platformIds": ["771504"],
+      "departureRouteIds": ["1410", "1411"]
+    },
+    {
+      "id": "2456534",
+      "schematicId": "pine-cobble",
+      "name": "Pine Cobble",
+      "lat": 42.69514,
+      "lon": -73.2072,
+      "lines": ["1443"],
+      "platformIds": ["2456534"],
+      "departureRouteIds": ["1443"]
+    },
+    {
+      "id": "pownal-store",
+      "schematicId": "pownal-store",
+      "name": "Pownal Store",
+      "lat": 42.79803,
+      "lon": -73.22064,
+      "lines": ["1443"],
+      "platformIds": ["4249016", "770820"],
+      "departureRouteIds": ["1443"]
+    },
+    {
+      "id": "770821",
+      "schematicId": "price-chopper",
+      "name": "Price Chopper",
+      "lat": 42.89887,
+      "lon": -73.2123,
+      "lines": ["1408", "1409"],
+      "platformIds": ["770821"],
+      "departureRouteIds": ["1408", "1409"]
+    },
+    {
+      "id": "770824",
+      "schematicId": "shaftsbury",
+      "name": "Shaftsbury Country Store",
+      "lat": 42.94672,
+      "lon": -73.21092,
+      "lines": ["1410"],
+      "platformIds": ["770824"],
+      "departureRouteIds": ["1410"]
+    },
+    {
+      "id": "770799",
+      "schematicId": "shaws-manchester",
+      "name": "Shaw's Manchester",
+      "lat": 43.17215,
+      "lon": -73.0618,
+      "lines": ["1410"],
+      "platformIds": ["770799"],
+      "departureRouteIds": ["1410"]
+    },
+    {
+      "id": "770829",
+      "schematicId": "svmc",
+      "name": "Southwestern VT Medical Center",
+      "lat": 42.8737,
+      "lon": -73.2082,
+      "lines": ["1407", "1409"],
+      "platformIds": ["770829"],
+      "departureRouteIds": ["1407", "1409"]
+    },
+    {
+      "id": "770830",
+      "schematicId": "state-office",
+      "name": "State Office Building",
+      "lat": 42.88818,
+      "lon": -73.19912,
+      "lines": ["1408", "1409"],
+      "platformIds": ["770830"],
+      "departureRouteIds": ["1408", "1409"]
+    },
+    {
+      "id": "arlington",
+      "schematicId": "arlington",
+      "name": "Stewart's Arlington",
+      "lat": 43.07314,
+      "lon": -73.15454,
+      "lines": ["1410"],
+      "platformIds": ["770831", "801461"],
+      "departureRouteIds": ["1410"]
+    },
+    {
+      "id": "stewarts-pownal",
+      "schematicId": "stewarts-pownal",
+      "name": "Stewart's Pownal",
+      "lat": 42.75048,
+      "lon": -73.21486,
+      "lines": ["1443"],
+      "platformIds": ["770832", "801460"],
+      "departureRouteIds": ["1443"]
+    },
+    {
+      "id": "4248598",
+      "schematicId": "svmc-pownal",
+      "name": "SVMC Pownal Campus",
+      "lat": 42.75424,
+      "lon": -73.21987,
+      "lines": ["1443"],
+      "platformIds": ["4248598"],
+      "departureRouteIds": ["1443"]
+    },
+    {
+      "id": "770835",
+      "schematicId": "united-counseling",
+      "name": "United Counseling Service",
+      "lat": 42.87268405,
+      "lon": -73.20571446,
+      "lines": ["1407", "1409"],
+      "platformIds": ["770835"],
+      "departureRouteIds": ["1407", "1409"]
+    },
+    {
+      "id": "4249021",
+      "schematicId": "vt-mills",
+      "name": "Vt Mills",
+      "lat": 42.88355,
+      "lon": -73.20215,
+      "lines": ["1408", "1409"],
+      "platformIds": ["4249021"],
+      "departureRouteIds": ["1408", "1409"]
+    },
+    {
+      "id": "4146978",
+      "schematicId": "walloomsac",
+      "name": "Walloomsac Apartments",
+      "lat": 42.87969,
+      "lon": -73.19565,
+      "lines": ["1408", "1409"],
+      "platformIds": ["4146978"],
+      "departureRouteIds": ["1408", "1409"]
+    },
+    {
+      "id": "770836",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 42.89829,
+      "lon": -73.21113,
+      "lines": ["1408", "1409"],
+      "platformIds": ["770836"],
+      "departureRouteIds": ["1408", "1409"]
+    },
+    {
+      "id": "2456215",
+      "schematicId": "wcw",
+      "name": "WCW Inc.",
+      "lat": 43.16504,
+      "lon": -73.04577,
+      "lines": ["1410"],
+      "platformIds": ["2456215"],
+      "departureRouteIds": ["1410"]
+    },
+    {
+      "id": "770839",
+      "schematicId": "willowbrook",
+      "name": "Willowbrook Apartments",
+      "lat": 42.89772,
+      "lon": -73.20366,
+      "lines": ["1408", "1409"],
+      "platformIds": ["770839"],
+      "departureRouteIds": ["1408", "1409", "1411"]
+    }
+  ]
+}
