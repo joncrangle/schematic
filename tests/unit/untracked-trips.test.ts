@@ -92,17 +92,19 @@ async function board(
     now: () => NOW,
     routeLineMap: { SL: timetableRoute },
     getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
-      callsAt: () =>
+      callsAt: (routeIds: readonly string[]) =>
         Effect.succeed(
-          Object.entries(TIMETABLE).map(([number, minutes]) => ({
-            tripId: `SL_X${number}_A`,
-            routeId: timetableRoute,
-            stopId: "platform-hub",
-            stopSequence: 1,
-            time: NOW + minutes * 60_000,
-            first: true,
-            boardable: true,
-          })),
+          Object.entries(routeIds.includes(timetableRoute) ? TIMETABLE : {}).map(
+            ([number, minutes]) => ({
+              tripId: `SL_X${number}_A`,
+              routeId: timetableRoute,
+              stopId: "platform-hub",
+              stopSequence: 1,
+              time: NOW + minutes * 60_000,
+              first: true,
+              boardable: true,
+            }),
+          ),
         ),
     }) satisfies ScheduledStopLookup,
   });
@@ -136,6 +138,13 @@ it("lists the trips a feed doesn't name where asked, with one late row at most b
     ],
     isStale: false,
   });
+});
+
+it("lists unnamed trips of the declared routes only", async () => {
+  expect((await board({ ...timetable, untrackedTripRouteIds: ["Other"] })).rows).toEqual([
+    [9, "live"],
+  ]);
+  expect((await board({ ...timetable, untrackedTripRouteIds: ["SL"] })).rows).toHaveLength(3);
 });
 
 it("lists a timetable-only route from the timetable, not its estimates", async () => {

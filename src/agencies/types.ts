@@ -1250,6 +1250,16 @@ const stopBoardFields = {
   timetableDuringOutage: Schema.optional(Schema.Literal(true)),
 };
 
+/** For boards that name no timetable trip, whose live rows are matched to it by route, stop and time. */
+const boardTimetableFields = {
+  timetableDuringOutage: stopBoardFields.timetableDuringOutage,
+  /**
+   * Station boards also list the timetable's calls that no live row stands for, marked as timetable
+   * times. Opt-in; reseed after declaring it.
+   */
+  untrackedTrips: Schema.optional(Schema.Literal("timetable")),
+};
+
 const IdSuffixPatternSchema = NonBlankStringSchema.check(
   Schema.makeFilter((value) => {
     try {
@@ -1865,6 +1875,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
+    ...boardTimetableFields,
     kind: Schema.Literal("cadavl_swiv"),
     format: Schema.Literal("json"),
     timeZone: TimeZoneSchema,
@@ -1893,6 +1904,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
+    ...boardTimetableFields,
     kind: Schema.Literal("passio_boards"),
     format: Schema.Literal("json"),
     userId: NonBlankStringSchema,
@@ -2103,6 +2115,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
+    ...boardTimetableFields,
     kind: Schema.Literal("transloc"),
     emptyArrivals: Schema.optional(Schema.Literal("error")),
     stopIdField: Schema.optional(Schema.Literals(["StopId", "RouteStopId"])),
@@ -2152,6 +2165,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
     ...etaspotFields,
+    ...boardTimetableFields,
     kind: Schema.Literal("etaspot"),
     format: Schema.Literal("json"),
   }),
@@ -2413,6 +2427,16 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     untrackedTrips: Schema.optional(Schema.Literals(["timetable", "hide"])),
     /**
+     * With `untrackedTrips: "timetable"`, the only routes whose unnamed trips are listed, for a
+     * timetable that also runs school-only routes on days without school.
+     */
+    untrackedTripRouteIds: Schema.optional(NonEmptyStringArraySchema),
+    /**
+     * While the feed can't be read, station boards list the timetable's calls, never as live, beside
+     * live times up to three minutes old. Opt-in; reseed after declaring it.
+     */
+    timetableDuringOutage: Schema.optional(Schema.Literal(true)),
+    /**
      * Routes whose estimates are too far off to call live. Their updates are not read: station
      * boards list their timetabled calls instead, marked as timetable times. Needs the
      * timetable's trip IDs. Opt-in; reseed after declaring it.
@@ -2482,6 +2506,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
         };
       if (feed.cancelledTrainNotices && feed.untrackedTrips !== "timetable")
         return { path: ["cancelledTrainNotices"], issue: 'requires untrackedTrips "timetable"' };
+      if (feed.untrackedTripRouteIds && feed.untrackedTrips !== "timetable")
+        return { path: ["untrackedTripRouteIds"], issue: 'requires untrackedTrips "timetable"' };
       if (feed.untrackedTrips === "hide" && feed.scheduleOnlyPredictions !== "drop")
         return { path: ["untrackedTrips"], issue: 'requires scheduleOnlyPredictions "drop"' };
       if (

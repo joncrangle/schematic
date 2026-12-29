@@ -56,6 +56,26 @@ afterEach(() => {
 });
 
 describe("StationDeparturesSection", () => {
+  it("doesn't say only tracked departures appear beside a scheduled time", () => {
+    const time = Date.now() + 605_000;
+    const card = (timetabledTimes?: number[]) => (
+      <UserPreferencesProvider storage={createMemoryPreferencesStorage()}>
+        <StationArrivalCard
+          station={{
+            ...emptyCard(),
+            livePredictionsOnly: true,
+            arrivals: [{ directionId: 0, label: "North", times: [time], timetabledTimes }],
+          }}
+        />
+      </UserPreferencesProvider>
+    );
+    render(() => card());
+    expect(screen.getByText(/^Only tracked departures appear/u)).toBeTruthy();
+    cleanup();
+    render(() => card([time]));
+    expect(screen.queryByText(/^Only tracked departures appear/u)).toBeNull();
+  });
+
   it("sets scheduled times apart from tracked ones", () => {
     const [tracked, scheduled] = [Date.now() + 245_000, Date.now() + 605_000];
     const card = (timetabledTimes?: number[]) => (

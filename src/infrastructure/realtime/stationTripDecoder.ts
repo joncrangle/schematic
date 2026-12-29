@@ -39,6 +39,8 @@ export function decodeStationTripUpdates(
   onUnrouted?: (tripId: string) => void,
   /** Receives each cancelled or deleted trip ID, and `tripId\0stopId` for each skipped stop. */
   onWithdrawn?: (key: string) => void,
+  /** Receives each trip left out because nothing shows it is running or delayed. */
+  onUntracked?: (tripId: string) => void,
 ): readonly ArrivalPrediction[] {
   const arrivals: ArrivalPrediction[] = [];
   // Renamed stops can't be compared with the feed's bytes, and withdrawals are wanted at every stop.
@@ -63,6 +65,7 @@ export function decodeStationTripUpdates(
         options,
         onUnrouted,
         onWithdrawn,
+        onUntracked,
       );
       arrivals.push(...entityArrivals);
       hasReadEntity = true;
@@ -146,6 +149,7 @@ function decodeEntity(
   options: PredictionIdentityOptions = {},
   onUnrouted?: (tripId: string) => void,
   onWithdrawn?: (key: string) => void,
+  onUntracked?: (tripId: string) => void,
 ): void {
   const { entityId, updates } = readEntity(reader, options);
   for (const update of updates)
@@ -158,6 +162,7 @@ function decodeEntity(
       options,
       onUnrouted,
       onWithdrawn,
+      onUntracked,
     );
 }
 
@@ -224,6 +229,7 @@ function decodeTripUpdate(
   options: PredictionIdentityOptions = {},
   onUnrouted?: (tripId: string) => void,
   onWithdrawn?: (key: string) => void,
+  onUntracked?: (tripId: string) => void,
 ): void {
   const { tripId, routeId, vehicleId, directionId, canceled, stopUpdates, descriptor } =
     readTripUpdate(
@@ -273,6 +279,7 @@ function decodeTripUpdate(
   // The operator calls such a trip delayed, so its timetable times no longer hold.
   const isHeldUp =
     isScheduleOnly && stopUpdates.some((stop) => delayedCall(stop, 0, vehicleId, options));
+  if (isScheduleOnly && !isHeldUp) onUntracked?.(normalizedTripId);
   for (const [index, stop] of stopUpdates.entries()) {
     const fromTimetable =
       isScheduleOnly && !isHeldUp ? timetableCall(stop, descriptor, options) : undefined;

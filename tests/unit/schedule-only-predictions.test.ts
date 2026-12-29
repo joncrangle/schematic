@@ -181,7 +181,7 @@ interface Scenario {
   readonly calls?: readonly Call[];
   readonly optIn?: boolean;
   readonly mode?: "drop" | "drop-untracked" | "drop-undelayed-trips";
-  readonly untrackedTrips?: "hide";
+  readonly untrackedTrips?: "hide" | "timetable";
   readonly unstartedTrips?: "named-vehicle" | "all";
   readonly undelayedOrigins?: { readonly stopIds: [string]; readonly withinMinutes: number };
   readonly dropOutsideScheduleDates?: true;
@@ -341,7 +341,7 @@ const paths = {
       ),
     );
     const stale = cards.some((card) => card.arrivalsStale === true);
-    return { trips: liveLines(cards), stale, requested };
+    return { trips: liveLines(cards), stale, requested, cards };
   },
   "nearby route departures": async (scenario: Scenario) => {
     const { options, requested } = setup(scenario);
@@ -632,6 +632,65 @@ describe("timetable repeats on station boards", () => {
       echo: ["900"],
     });
   });
+});
+
+it("lists the trips drop-untracked hides from the timetable, but no withdrawn one", async () => {
+  const calls: readonly Call[] = [
+    ...CALLS,
+    { trip: "A", route: "A", predicted: 300, skipped: true },
+    { trip: "B", route: "B", predicted: 300, withdrawn: "deleted" },
+  ];
+  const callsAt = () =>
+    Effect.succeed(
+      calls.flatMap(({ trip, scheduled = 300 }) => [
+        {
+          tripId: trip,
+          routeId: trip,
+          stopId: STOP,
+          stopSequence: 1,
+          time: NOW + scheduled * 1000,
+          first: true,
+          boardable: true,
+        },
+      ]),
+    );
+  const { cards } = await paths["interchange departures"]({
+    calls,
+    mode: "drop-untracked",
+    untrackedTrips: "timetable",
+    lookup: Object.assign(timetable([]), { callsAt }),
+  });
+  const rows = cards.flatMap(({ lineIds, arrivals }) =>
+    arrivals.map(({ timetabledTimes }) => [lineIds[0], timetabledTimes?.length ?? 0]),
+  );
+  expect(Object.fromEntries(rows)).toEqual({
+    tracked: 0,
+    late: 0,
+    early: 0,
+    echo: 1,
+    silent: 1,
+    near: 1,
+    moved: 1,
+    unlisted: 1,
+  });
+  expect(cards.some((card) => card.livePredictionsOnly)).toBe(false);
+});
+
+it("lists a trip the feed doesn't name on an interchange card, as on a station board", async () => {
+  const call = { tripId: "unnamed", routeId: "echo", stopId: STOP, stopSequence: 1 };
+  const { cards } = await paths["interchange departures"]({
+    calls: [],
+    optIn: false,
+    untrackedTrips: "timetable",
+    lookup: Object.assign(timetable([]), {
+      callsAt: () =>
+        Effect.succeed([{ ...call, time: NOW + 600_000, first: true, boardable: true }]),
+    }),
+  });
+  const groups = cards.flatMap((card) => card.arrivals);
+  expect(groups.map(({ times, timetabledTimes }) => [times, timetabledTimes])).toEqual([
+    [[NOW + 600_000], [NOW + 600_000]],
+  ]);
 });
 
 describe("a failed vehicle read on station boards", () => {
