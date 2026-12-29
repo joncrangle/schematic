@@ -102,6 +102,7 @@
       },
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
         "url": "https://feeds.soundtransit.org/trip_updates.pb",
         "format": "protobuf",
         "pollIntervalSeconds": 15,

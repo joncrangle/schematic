@@ -66,6 +66,7 @@
       },
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
         "url": "https://mdotmta-gtfs-rt.s3.amazonaws.com/MARC+RT/marc-tu.pb",
         "format": "protobuf",
         "tripDirectionSource": "static",

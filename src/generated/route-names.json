@@ -702,8 +702,7 @@
     "ets": {
       "021R": "Capital",
       "022R": "Metro",
-      "023R": "Valley",
-      "071": "CapRep"
+      "023R": "Valley"
     },
     "exo": {
       "citcrc:104": "104",
@@ -1609,6 +1608,10 @@
       "2-MER": "2",
       "3-MER": "3",
       "4-MER": "4"
+    },
+    "metro-stl": {
+      "20012B": "MLB",
+      "20012R": "MLR"
     },
     "miami-beach-trolley": {
       "33422": "A",
