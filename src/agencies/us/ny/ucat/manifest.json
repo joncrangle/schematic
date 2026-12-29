@@ -180,6 +180,7 @@
         "url": "https://data.peaktransit.com/gtfsrt/72/TripUpdate.pb",
         "format": "protobuf",
         "tripDirectionSource": "static",
+        "untrackedTrips": "timetable",
         "pollIntervalSeconds": 30
       }
     ]

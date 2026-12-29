@@ -71,6 +71,7 @@
         "kind": "trip_updates",
         "url": "https://zenbus.net/gtfs/rt/poll.proto?dataset=tcmt6w8qbuxm",
         "format": "protobuf",
+        "untrackedTrips": "timetable",
         "pollIntervalSeconds": 30
       }
     ]
