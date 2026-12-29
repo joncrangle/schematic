@@ -1,0 +1,694 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1060,
+  "lines": [
+    {
+      "id": "e13bc326-1bdf-4a74-8b35-f6f8472fb861",
+      "name": "N. Oracle/Catalina",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 840,
+          "y": 300
+        },
+        {
+          "x": 840,
+          "y": 200
+        },
+        {
+          "x": 940,
+          "y": 100
+        },
+        {
+          "x": 940,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "9f478042-abbe-4dca-b549-8caf57471816",
+      "name": "Thornydale/Orange Grove",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 720,
+          "y": 300
+        },
+        {
+          "x": 500,
+          "y": 300
+        },
+        {
+          "x": 320,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "79fdd2ed-efb0-46f2-b2ef-946eadc1de33",
+      "name": "Marana/Casas Adobes",
+      "color": "#FF8000",
+      "points": [
+        {
+          "x": 620,
+          "y": 180
+        },
+        {
+          "x": 380,
+          "y": 180
+        },
+        {
+          "x": 320,
+          "y": 120
+        },
+        {
+          "x": 200,
+          "y": 120
+        },
+        {
+          "x": 140,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "93097f14-00e2-40bd-9342-31af9927052c",
+      "name": "Green Valley/Sahuarita Express",
+      "color": "#8000FF",
+      "points": [
+        {
+          "x": 720,
+          "y": 920
+        },
+        {
+          "x": 720,
+          "y": 600
+        },
+        {
+          "x": 780,
+          "y": 540
+        },
+        {
+          "x": 780,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "1187eaad-537b-4869-a6ce-8e150d434570",
+      "name": "Tucson Estates/Valencia West",
+      "color": "#FFBF00",
+      "points": [
+        {
+          "x": 320,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "baad0653-25e3-44b9-99a4-3efc0a191276",
+      "name": "San Xavier",
+      "color": "#FF8000",
+      "points": [
+        {
+          "x": 320,
+          "y": 760
+        },
+        {
+          "x": 560,
+          "y": 760
+        },
+        {
+          "x": 720,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "95e51d91-7926-40c7-b8e8-f5e5f3b4a81f",
+      "name": "Southeast Tucson/Rita Ranch",
+      "color": "#C1272D",
+      "points": [
+        {
+          "x": 1180,
+          "y": 720
+        },
+        {
+          "x": 1180,
+          "y": 560
+        },
+        {
+          "x": 1060,
+          "y": 440
+        },
+        {
+          "x": 980,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "e9ff9692-c27e-4888-a11c-1b5d2b1dafa9",
+      "name": "Ajo to Tucson",
+      "color": "#FF0080",
+      "points": [
+        {
+          "x": 120,
+          "y": 440
+        },
+        {
+          "x": 780,
+          "y": 440
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "laos",
+      "name": "Laos Transit Center",
+      "x": 720,
+      "y": 600,
+      "lines": [
+        "93097f14-00e2-40bd-9342-31af9927052c",
+        "1187eaad-537b-4869-a6ce-8e150d434570",
+        "baad0653-25e3-44b9-99a4-3efc0a191276"
+      ],
+      "label": {
+        "x": 748,
+        "y": 606,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ronstadt",
+      "name": "Ronstadt Transit Center",
+      "x": 780,
+      "y": 440,
+      "lines": ["93097f14-00e2-40bd-9342-31af9927052c", "e9ff9692-c27e-4888-a11c-1b5d2b1dafa9"],
+      "label": {
+        "x": 808,
+        "y": 446,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tohono-transit-center",
+      "name": "Tohono Transit Center",
+      "x": 720,
+      "y": 300,
+      "lines": ["9f478042-abbe-4dca-b549-8caf57471816"],
+      "label": {
+        "x": 720,
+        "y": 346,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tohono-chul",
+      "name": "Tohono Chul",
+      "x": 840,
+      "y": 300,
+      "lines": ["e13bc326-1bdf-4a74-8b35-f6f8472fb861"],
+      "label": {
+        "x": 840,
+        "y": 346,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "catalina",
+      "name": "Catalina",
+      "x": 940,
+      "y": 80,
+      "lines": ["e13bc326-1bdf-4a74-8b35-f6f8472fb861"],
+      "label": {
+        "x": 968,
+        "y": 86,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "twin-peaks",
+      "name": "Twin Peaks Outlet Mall",
+      "x": 320,
+      "y": 120,
+      "lines": ["9f478042-abbe-4dca-b549-8caf57471816", "79fdd2ed-efb0-46f2-b2ef-946eadc1de33"],
+      "label": {
+        "x": 320,
+        "y": 166,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ina-la-cholla",
+      "name": "Ina & La Cholla",
+      "x": 620,
+      "y": 180,
+      "lines": ["79fdd2ed-efb0-46f2-b2ef-946eadc1de33"],
+      "label": {
+        "x": 620,
+        "y": 148,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "marana-health-center",
+      "name": "Marana Health Center",
+      "x": 140,
+      "y": 60,
+      "lines": ["79fdd2ed-efb0-46f2-b2ef-946eadc1de33"],
+      "label": {
+        "x": 168,
+        "y": 66,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "green-valley",
+      "name": "Green Valley",
+      "x": 720,
+      "y": 920,
+      "lines": ["93097f14-00e2-40bd-9342-31af9927052c"],
+      "label": {
+        "x": 748,
+        "y": 926,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tucson-estates",
+      "name": "Tucson Estates",
+      "x": 320,
+      "y": 600,
+      "lines": ["1187eaad-537b-4869-a6ce-8e150d434570"],
+      "label": {
+        "x": 292,
+        "y": 606,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "san-xavier",
+      "name": "San Xavier",
+      "x": 320,
+      "y": 760,
+      "lines": ["baad0653-25e3-44b9-99a4-3efc0a191276"],
+      "label": {
+        "x": 292,
+        "y": 766,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tech-park",
+      "name": "UA Tech Park",
+      "x": 1180,
+      "y": 720,
+      "lines": ["95e51d91-7926-40c7-b8e8-f5e5f3b4a81f"],
+      "label": {
+        "x": 1180,
+        "y": 766,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "golf-links",
+      "name": "Golf Links Park & Ride",
+      "x": 980,
+      "y": 440,
+      "lines": ["95e51d91-7926-40c7-b8e8-f5e5f3b4a81f"],
+      "label": {
+        "x": 980,
+        "y": 408,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ajo",
+      "name": "Ajo",
+      "x": 120,
+      "y": 440,
+      "lines": ["e9ff9692-c27e-4888-a11c-1b5d2b1dafa9"],
+      "label": {
+        "x": 120,
+        "y": 408,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sells",
+      "name": "Sells",
+      "x": 300,
+      "y": 440,
+      "lines": ["e9ff9692-c27e-4888-a11c-1b5d2b1dafa9"],
+      "label": {
+        "x": 300,
+        "y": 486,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "e13bc326-1bdf-4a74-8b35-f6f8472fb861": ["tohono-chul", "catalina"],
+    "9f478042-abbe-4dca-b549-8caf57471816": ["tohono-transit-center", "twin-peaks"],
+    "79fdd2ed-efb0-46f2-b2ef-946eadc1de33": ["ina-la-cholla", "twin-peaks", "marana-health-center"],
+    "93097f14-00e2-40bd-9342-31af9927052c": ["green-valley", "laos", "ronstadt"],
+    "1187eaad-537b-4869-a6ce-8e150d434570": ["tucson-estates", "laos"],
+    "baad0653-25e3-44b9-99a4-3efc0a191276": ["san-xavier", "laos"],
+    "95e51d91-7926-40c7-b8e8-f5e5f3b4a81f": ["tech-park", "golf-links"],
+    "e9ff9692-c27e-4888-a11c-1b5d2b1dafa9": ["ajo", "sells", "ronstadt"]
+  },
+  "stationAliases": {
+    "id:LTC(421)": "laos",
+    "id:16009": "ronstadt",
+    "id:GYBS(IN)": "ronstadt",
+    "id:TTCA": "tohono-transit-center",
+    "id:TCGA(IN)": "tohono-chul",
+    "id:HAOR(SE)": "catalina",
+    "id:TPOM(IN)": "twin-peaks",
+    "id:INLC(NW)": "ina-la-cholla",
+    "id:MMCC(NW)": "marana-health-center",
+    "id:LCTR(NE)": "green-valley",
+    "id:BOSH(NE)": "tucson-estates",
+    "id:SXLN(SW)": "san-xavier",
+    "id:UATP(01)": "tech-park",
+    "id:GOKO(IN)": "golf-links",
+    "id:9730": "ajo",
+    "id:1be6b6cf-1ced-4ba9-89f4-73f5c6b11fec": "sells",
+    "id:6b39c941-1368-4292-8896-a9fc329f76c8": "sells"
+  },
+  "badges": [
+    {
+      "line": "e13bc326-1bdf-4a74-8b35-f6f8472fb861",
+      "num": "401",
+      "x": 935,
+      "y": 165,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9f478042-abbe-4dca-b549-8caf57471816",
+      "num": "412",
+      "x": 570,
+      "y": 335,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "79fdd2ed-efb0-46f2-b2ef-946eadc1de33",
+      "num": "413",
+      "x": 480,
+      "y": 145,
+      "color": "#FF8000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "93097f14-00e2-40bd-9342-31af9927052c",
+      "num": "421X",
+      "x": 755,
+      "y": 760,
+      "color": "#8000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1187eaad-537b-4869-a6ce-8e150d434570",
+      "num": "430",
+      "x": 490,
+      "y": 565,
+      "color": "#FFBF00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "baad0653-25e3-44b9-99a4-3efc0a191276",
+      "num": "440",
+      "x": 440,
+      "y": 795,
+      "color": "#FF8000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "95e51d91-7926-40c7-b8e8-f5e5f3b4a81f",
+      "num": "450",
+      "x": 1215,
+      "y": 640,
+      "color": "#C1272D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "e9ff9692-c27e-4888-a11c-1b5d2b1dafa9",
+      "num": "486",
+      "x": 430,
+      "y": 410,
+      "color": "#FF0080",
+      "textColor": "#000000"
+    }
+  ],
+  "cornerInsertions": [],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1380,
+      "minY": 20,
+      "maxY": 1020
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -112.8723,
+    "refLonEast": -110.8083,
+    "refXWest": -59,
+    "refXEast": 745,
+    "refLatNorth": 32.4844,
+    "refLatSouth": 31.8684,
+    "refYNorth": 120,
+    "refYSouth": 851
+  },
+  "stationIndex": [
+    {
+      "id": "9730",
+      "schematicId": "ajo",
+      "name": "Ajo",
+      "lat": 32.3827246014912,
+      "lon": -112.872265655071,
+      "lines": ["e9ff9692-c27e-4888-a11c-1b5d2b1dafa9"],
+      "platformIds": ["9730"],
+      "departureRouteIds": [
+        "2fb287b9-643a-4091-85fa-0831d647201d",
+        "e9ff9692-c27e-4888-a11c-1b5d2b1dafa9"
+      ]
+    },
+    {
+      "id": "HAOR(SE)",
+      "schematicId": "catalina",
+      "name": "Catalina",
+      "lat": 32.4844178435065,
+      "lon": -110.921735475453,
+      "lines": ["e13bc326-1bdf-4a74-8b35-f6f8472fb861"],
+      "platformIds": ["HAOR(SE)"],
+      "departureRouteIds": [
+        "e13bc326-1bdf-4a74-8b35-f6f8472fb861",
+        "f08fd374-cf79-41b9-a1a0-6d9e440f59dc"
+      ]
+    },
+    {
+      "id": "GOKO(IN)",
+      "schematicId": "golf-links",
+      "name": "Golf Links Park & Ride",
+      "lat": 32.1916198927792,
+      "lon": -110.83869674661,
+      "lines": ["95e51d91-7926-40c7-b8e8-f5e5f3b4a81f"],
+      "platformIds": ["GOKO(IN)"],
+      "departureRouteIds": [
+        "95e51d91-7926-40c7-b8e8-f5e5f3b4a81f",
+        "f9ec2368-5f14-4166-9927-606a2cd8a8bc"
+      ]
+    },
+    {
+      "id": "LCTR(NE)",
+      "schematicId": "green-valley",
+      "name": "Green Valley",
+      "lat": 31.8684217391263,
+      "lon": -110.995449447432,
+      "lines": ["93097f14-00e2-40bd-9342-31af9927052c"],
+      "platformIds": ["LCTR(NE)"],
+      "departureRouteIds": [
+        "93097f14-00e2-40bd-9342-31af9927052c",
+        "af99310c-bba4-4c82-a9ac-7e2835ec3071"
+      ]
+    },
+    {
+      "id": "INLC(NW)",
+      "schematicId": "ina-la-cholla",
+      "name": "Ina & La Cholla",
+      "lat": 32.33745,
+      "lon": -111.01401,
+      "lines": ["79fdd2ed-efb0-46f2-b2ef-946eadc1de33"],
+      "platformIds": ["INLC(NW)"],
+      "departureRouteIds": [
+        "79fdd2ed-efb0-46f2-b2ef-946eadc1de33",
+        "caca3ed3-96a2-43be-8b58-3b2f9a287fe0"
+      ]
+    },
+    {
+      "id": "LTC(421)",
+      "schematicId": "laos",
+      "name": "Laos Transit Center",
+      "lat": 32.1618597529934,
+      "lon": -110.971372060825,
+      "lines": [
+        "1187eaad-537b-4869-a6ce-8e150d434570",
+        "93097f14-00e2-40bd-9342-31af9927052c",
+        "baad0653-25e3-44b9-99a4-3efc0a191276"
+      ],
+      "platformIds": ["LTC(421)"],
+      "departureRouteIds": [
+        "1187eaad-537b-4869-a6ce-8e150d434570",
+        "21418782-6673-4350-b0d6-801ed0dbaca2",
+        "2fb287b9-643a-4091-85fa-0831d647201d",
+        "7e8a2011-e658-44b7-af40-4afd5d35b5e5",
+        "93097f14-00e2-40bd-9342-31af9927052c",
+        "af99310c-bba4-4c82-a9ac-7e2835ec3071",
+        "baad0653-25e3-44b9-99a4-3efc0a191276",
+        "e9ff9692-c27e-4888-a11c-1b5d2b1dafa9"
+      ]
+    },
+    {
+      "id": "MMCC(NW)",
+      "schematicId": "marana-health-center",
+      "name": "Marana Health Center",
+      "lat": 32.4488785015512,
+      "lon": -111.21222939079,
+      "lines": ["79fdd2ed-efb0-46f2-b2ef-946eadc1de33"],
+      "platformIds": ["MMCC(NW)"],
+      "departureRouteIds": [
+        "79fdd2ed-efb0-46f2-b2ef-946eadc1de33",
+        "caca3ed3-96a2-43be-8b58-3b2f9a287fe0"
+      ]
+    },
+    {
+      "id": "ronstadt",
+      "schematicId": "ronstadt",
+      "name": "Ronstadt Transit Center",
+      "lat": 32.2224970674188,
+      "lon": -110.967972361936,
+      "lines": ["93097f14-00e2-40bd-9342-31af9927052c", "e9ff9692-c27e-4888-a11c-1b5d2b1dafa9"],
+      "platformIds": ["16009", "GYBS(IN)"],
+      "departureRouteIds": [
+        "2fb287b9-643a-4091-85fa-0831d647201d",
+        "93097f14-00e2-40bd-9342-31af9927052c",
+        "af99310c-bba4-4c82-a9ac-7e2835ec3071",
+        "e9ff9692-c27e-4888-a11c-1b5d2b1dafa9"
+      ]
+    },
+    {
+      "id": "SXLN(SW)",
+      "schematicId": "san-xavier",
+      "name": "San Xavier",
+      "lat": 32.1066669919174,
+      "lon": -111.009233160713,
+      "lines": ["baad0653-25e3-44b9-99a4-3efc0a191276"],
+      "platformIds": ["SXLN(SW)"],
+      "departureRouteIds": [
+        "7e8a2011-e658-44b7-af40-4afd5d35b5e5",
+        "baad0653-25e3-44b9-99a4-3efc0a191276"
+      ]
+    },
+    {
+      "id": "sells",
+      "schematicId": "sells",
+      "name": "Sells",
+      "lat": 31.9120485364394,
+      "lon": -111.88308943684,
+      "lines": ["e9ff9692-c27e-4888-a11c-1b5d2b1dafa9"],
+      "platformIds": [
+        "1be6b6cf-1ced-4ba9-89f4-73f5c6b11fec",
+        "6b39c941-1368-4292-8896-a9fc329f76c8"
+      ],
+      "departureRouteIds": [
+        "2fb287b9-643a-4091-85fa-0831d647201d",
+        "e9ff9692-c27e-4888-a11c-1b5d2b1dafa9"
+      ]
+    },
+    {
+      "id": "TCGA(IN)",
+      "schematicId": "tohono-chul",
+      "name": "Tohono Chul",
+      "lat": 32.3388640943661,
+      "lon": -110.981769844725,
+      "lines": ["e13bc326-1bdf-4a74-8b35-f6f8472fb861"],
+      "platformIds": ["TCGA(IN)"],
+      "departureRouteIds": [
+        "e13bc326-1bdf-4a74-8b35-f6f8472fb861",
+        "f08fd374-cf79-41b9-a1a0-6d9e440f59dc"
+      ]
+    },
+    {
+      "id": "TTCA",
+      "schematicId": "tohono-transit-center",
+      "name": "Tohono Transit Center",
+      "lat": 32.2889085290461,
+      "lon": -110.968601283398,
+      "lines": ["9f478042-abbe-4dca-b549-8caf57471816"],
+      "platformIds": ["TTCA"],
+      "departureRouteIds": [
+        "4f6f877f-dbc4-4151-b094-2d215ab14689",
+        "9f478042-abbe-4dca-b549-8caf57471816"
+      ]
+    },
+    {
+      "id": "BOSH(NE)",
+      "schematicId": "tucson-estates",
+      "name": "Tucson Estates",
+      "lat": 32.177412759992,
+      "lon": -111.102687686852,
+      "lines": ["1187eaad-537b-4869-a6ce-8e150d434570"],
+      "platformIds": ["BOSH(NE)"],
+      "departureRouteIds": ["21418782-6673-4350-b0d6-801ed0dbaca2"]
+    },
+    {
+      "id": "TPOM(IN)",
+      "schematicId": "twin-peaks",
+      "name": "Twin Peaks Outlet Mall",
+      "lat": 32.3759348957539,
+      "lon": -111.10104978158,
+      "lines": ["79fdd2ed-efb0-46f2-b2ef-946eadc1de33", "9f478042-abbe-4dca-b549-8caf57471816"],
+      "platformIds": ["TPOM(IN)"],
+      "departureRouteIds": [
+        "4f6f877f-dbc4-4151-b094-2d215ab14689",
+        "79fdd2ed-efb0-46f2-b2ef-946eadc1de33",
+        "9f478042-abbe-4dca-b549-8caf57471816",
+        "caca3ed3-96a2-43be-8b58-3b2f9a287fe0"
+      ]
+    },
+    {
+      "id": "UATP(01)",
+      "schematicId": "tech-park",
+      "name": "UA Tech Park",
+      "lat": 32.090906459702,
+      "lon": -110.808264798515,
+      "lines": ["95e51d91-7926-40c7-b8e8-f5e5f3b4a81f"],
+      "platformIds": ["UATP(01)"],
+      "departureRouteIds": [
+        "95e51d91-7926-40c7-b8e8-f5e5f3b4a81f",
+        "f9ec2368-5f14-4166-9927-606a2cd8a8bc"
+      ]
+    }
+  ]
+}
