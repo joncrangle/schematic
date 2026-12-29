@@ -467,6 +467,36 @@ function regionAgencies(region: InterchangeRegion, configs: readonly AgencySeedC
 }
 
 /**
+ * Drops from every hub the stops an agency no longer has. A place left without stops stays only
+ * if the map draws it, and a hub left with one agency goes.
+ */
+function dropRemovedStops(
+  hubs: InterchangeDataset,
+  agencyId: string,
+  stopIds: ReadonlySet<string>,
+  onDropped: (hub: InterchangeHub, stopIds: readonly string[]) => void,
+): InterchangeDataset {
+  return hubs.flatMap((hub) => {
+    const gone = hub.endpoints.flatMap((endpoint) =>
+      endpoint.agencyId === agencyId
+        ? (endpoint.feedStopIds ?? []).filter((id) => !stopIds.has(id))
+        : [],
+    );
+    if (!gone.length) return [hub];
+    onDropped(hub, gone);
+    const endpoints = hub.endpoints.flatMap((endpoint) => {
+      if (endpoint.agencyId !== agencyId || !endpoint.feedStopIds) return [endpoint];
+      const { feedStopIds, ...place } = endpoint;
+      const kept = feedStopIds.filter((id) => stopIds.has(id));
+      if (kept.length) return [{ ...endpoint, feedStopIds: kept }];
+      return endpoint.stationId ? [place] : [];
+    });
+    const agencies = new Set(endpoints.map((endpoint) => endpoint.agencyId));
+    return agencies.size < 2 ? [] : [{ ...hub, endpoints }];
+  });
+}
+
+/**
  * Writes to the committed regional artifacts only what one agency's new
  * stations change. Both compiles see every region, since overrides and
  * exclusions in one region shape hubs another owns. Every region whose
@@ -532,25 +562,28 @@ export async function updateAgencyInterchanges(input: {
     // Writing only some regions could drop a hub that moved between them.
     if (incomplete.length) {
       log.warn(
-        `[station-data:${agencyId}] ${incomplete.map((region) => region.path).join(", ")} lack a peer agency in D1; interchanges left as committed`,
+        `[station-data:${agencyId}] ${incomplete.map((region) => region.path).join(", ")} lack a peer agency in D1; new connections wait`,
       );
-      return [];
     }
     const committed = new Map(regions.map((region) => [region.path, region.previous]));
     let merged = new Map(
       involved.map((region) => [
         region.path,
-        mergeInterchangeChanges(
-          region.previous,
-          old.hubsByRegion.get(region.path) ?? [],
-          next.hubsByRegion.get(region.path) ?? [],
-        ),
+        incomplete.length
+          ? region.previous
+          : mergeInterchangeChanges(
+              region.previous,
+              old.hubsByRegion.get(region.path) ?? [],
+              next.hubsByRegion.get(region.path) ?? [],
+            ),
       ]),
     );
-    const losses = next.findLosses(
-      involved.flatMap((region) => region.previous),
-      [...new Map([...committed, ...merged]).values()].flat(),
-    );
+    const losses = incomplete.length
+      ? []
+      : next.findLosses(
+          involved.flatMap((region) => region.previous),
+          [...new Map([...committed, ...merged]).values()].flat(),
+        );
     // A scheduled run has nobody to ask, so it keeps what was committed and says so.
     if (losses.length) {
       for (const loss of losses)
@@ -559,9 +592,23 @@ export async function updateAgencyInterchanges(input: {
         );
       merged = new Map(keepLostHubs(merged, committed, losses));
     }
+    const stopIds = new Set(
+      (input.tables.find(({ table }) => table === "stops")?.rows ?? []).map((row) =>
+        String(row.id),
+      ),
+    );
     const written: string[] = [];
     for (const region of involved) {
-      const hubs = merged.get(region.path)!;
+      // A hub kept as committed can still list stops this feed removes.
+      const kept = merged.get(region.path)!;
+      // Without stations the feed says nothing about which stops are gone.
+      const hubs = hasStationTables(input.tables)
+        ? dropRemovedStops(kept, agencyId, stopIds, (hub, gone) =>
+            log.warn(
+              `[station-data:${agencyId}] Dropped stops the new feed no longer has from hub ${hub.id}: ${gone.join(", ")}`,
+            ),
+          )
+        : kept;
       if (same(hubs, region.previous)) continue;
       writeFileSync(region.artifactPath, formatInterchangeArtifact(hubs));
       log.log(`[station-data:${agencyId}] Updated interchanges in ${region.path}`);

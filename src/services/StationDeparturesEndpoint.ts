@@ -72,6 +72,7 @@ function toDepartureGroup(card: BoardStationArrival): StationDepartureGroup {
     ...(card.arrivalsStale === true ? { arrivalsStale: true as const } : {}),
     ...(card.livePredictionsOnly === true ? { livePredictionsOnly: true as const } : {}),
     ...(card.boardRouteIds === undefined ? {} : { boardRouteIds: [...card.boardRouteIds] }),
+    ...(card.boardIncomplete === true ? { boardIncomplete: true as const } : {}),
   };
 }
 
@@ -86,24 +87,27 @@ export function createStationDeparturesGetter(
     if (hubIds !== null) {
       const dataset = loadDataset();
       // A hub may list one agency's boarding places separately, such as bays or kerbs.
-      const byHub = hubIds.map(
-        (hubId) =>
-          dataset
-            .find((hub) => hub.id === hubId)
-            ?.endpoints.filter(
-              (candidate) => candidate.agencyId === agencyId && candidate.feedStopIds?.length,
-            ) ?? [],
-      );
-      if (byHub.length === 0 || byHub.some((places) => places.length === 0)) return [];
-      const endpoints = byHub.flat();
+      const placesAt = (hubId: string) =>
+        dataset
+          .find((hub) => hub.id === hubId)
+          ?.endpoints.filter(
+            (candidate) => candidate.agencyId === agencyId && candidate.feedStopIds?.length,
+          ) ?? [];
+      // A page opened before a deploy may still name a hub that has since gone.
+      const knownIds = hubIds.filter((hubId) => placesAt(hubId).length > 0);
+      if (knownIds.length === 0) return [];
+      const endpoints = knownIds.flatMap(placesAt);
       const cards = await getFeedStations({
         agencyId,
         // Canonical id keeps equivalent hub requests on one cache entry.
-        stationId: interchangeDepartureId(hubIds),
+        stationId: interchangeDepartureId(knownIds),
         stationName: endpoints[0]!.stationName,
         stopIds: [...new Set(endpoints.flatMap((endpoint) => endpoint.feedStopIds!))],
       });
-      return cards.map(toDepartureGroup);
+      const groups = cards.map(toDepartureGroup);
+      return knownIds.length === hubIds.length
+        ? groups
+        : groups.map((group) => ({ ...group, boardIncomplete: true }));
     }
     // Unknown ids answer empty before any feed or database work.
     if (!knowsStation(agencyId, stationId)) return [];

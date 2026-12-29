@@ -176,6 +176,19 @@ describe("StationArrivalCard departures fallback", () => {
     expect(await screen.findByText("Eastbound")).toBeDefined();
   });
 
+  it("never calls a board idle when some of its stops could not be read", async () => {
+    stubFetch([{ lineIds: ["LW"], arrivals: [], boardIncomplete: true }]);
+
+    render(() => (
+      <UserPreferencesProvider storage={createMemoryPreferencesStorage()}>
+        <StationArrivalCard station={{ ...emptyCard(), lineIds: ["LW"] }} allowExpand isExpanded />
+      </UserPreferencesProvider>
+    ));
+
+    expect(await screen.findByText(/Some stops here couldn't be read/u)).toBeDefined();
+    expect(screen.queryByText("No active departures")).toBeNull();
+  });
+
   it("keeps the honest static text for stale empty cards instead of refetching", async () => {
     const fetch = vi.fn(async () => ({ ok: true, json: async () => liveGroups }) as Response);
     stubBrowserFetch(fetch);

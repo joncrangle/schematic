@@ -77,6 +77,7 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
   const hasKnownArrivals = () =>
     groups()?.some((group) => group.arrivals.some(isListedArrivalGroup)) ?? false;
   const isStale = () => groups()?.some((group) => group.arrivalsStale === true) ?? false;
+  const isIncomplete = () => groups()?.some((group) => group.boardIncomplete) ?? false;
   const livePredictionsOnly = () => groups()?.some((group) => group.livePredictionsOnly) ?? false;
   // A heading with nothing under it only buries the sections that have departures.
   const listedGroups = createMemo(
@@ -117,10 +118,10 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
           when={hasKnownArrivals()}
           fallback={
             <span
-              role={isStale() || query.error ? "status" : undefined}
+              role={isStale() || isIncomplete() || query.error ? "status" : undefined}
               class="text-[11px] italic text-muted-foreground"
             >
-              {isStale() || query.error
+              {isStale() || isIncomplete() || query.error
                 ? t("Live departures unavailable")
                 : livePredictionsOnly()
                   ? t("No live predictions available")
@@ -178,6 +179,11 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
           </For>
           <TimetabledTimesNote rows={listedGroups().flatMap((group) => group.arrivals)} />
         </Show>
+      </Show>
+      <Show when={isIncomplete()}>
+        <span role="status" class="text-[11px] text-warning-400">
+          {t("Some stops here couldn't be read, so departures may be missing.")}
+        </span>
       </Show>
       <Show when={livePredictionsOnly()}>
         <span class="text-[11px] text-muted-foreground">

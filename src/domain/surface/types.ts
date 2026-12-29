@@ -581,6 +581,8 @@ export interface NearbyStationArrival {
 export interface BoardStationArrival extends NearbyStationArrival {
   /** Every feed route at the board's stops, with departures or not. */
   readonly boardRouteIds?: readonly string[];
+  /** Some of the board's stops or routes are not in the database, so departures may be missing. */
+  readonly boardIncomplete?: boolean;
 }
 
 /** Route-metadata requests cost one database read per id, so each is bounded. */

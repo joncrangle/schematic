@@ -8,6 +8,7 @@ import { createSharedStationReads } from "~/services/sharedStationReads";
 import { memoizedStopNames, selectStationTripLookups } from "~/services/stationTripLookups";
 import type { BoardStationArrival } from "~/domain/surface/types";
 import type { AlertIdentityLookups } from "~/infrastructure/alerts/staticAlertIdentities";
+import { logger } from "~/infrastructure/logging/logger";
 import type { SurfaceDataStoreService } from "~/infrastructure/storage/SurfaceDataStore";
 
 export interface FeedStationDeparturesInput {
@@ -17,7 +18,24 @@ export interface FeedStationDeparturesInput {
   readonly stopIds: readonly string[];
 }
 
-/** Seeded boarding stops supply departures without inventing a map station. */
+/** Gaps this isolate has logged; boards are polled, and a gap lasts until a reseed. */
+const loggedGaps = new Set<string>();
+
+function logGap(input: FeedStationDeparturesInput, kind: "stops" | "routes", ids: string[]) {
+  const key = (id: string) => `${input.agencyId}\u0000${kind}\u0000${id}`;
+  if (ids.every((id) => loggedGaps.has(key(id)))) return;
+  for (const id of ids) loggedGaps.add(key(id));
+  logger.error(`Interchange ${kind} are missing from seeded topology`, {
+    agencyId: input.agencyId,
+    hub: input.stationId,
+    [kind]: ids,
+  });
+}
+
+/**
+ * Seeded boarding stops supply departures without inventing a map station. The hub list and the
+ * stops are deployed apart, so a board answers from the stops it finds and says it is incomplete.
+ */
 export function fetchFeedStationDepartures(
   input: FeedStationDeparturesInput,
   dependencies: {
@@ -41,7 +59,10 @@ export function fetchFeedStationDepartures(
   );
   return Effect.gen(function* () {
     const stops = yield* store.getStopsByIds(input.stopIds);
-    if (stops.length !== new Set(input.stopIds).size) {
+    const found = new Set(stops.map((stop) => stop.id));
+    const missingStops = [...new Set(input.stopIds)].filter((id) => !found.has(id));
+    if (missingStops.length > 0) logGap(input, "stops", missingStops);
+    if (stops.length === 0) {
       return yield* Effect.fail(
         new StationsError({
           agencyId: input.agencyId,
@@ -59,7 +80,11 @@ export function fetchFeedStationDepartures(
         return route ? Effect.succeed(Option.some(route)) : store.getRoute(id);
       }),
     );
-    if (routeResults.some(Option.isNone)) {
+    const missingRoutes = routeIds.filter((_, index) => Option.isNone(routeResults[index]!));
+    if (missingRoutes.length > 0) logGap(input, "routes", missingRoutes);
+    const boardIncomplete = missingStops.length > 0 || missingRoutes.length > 0;
+    // Without a route there is no card to mark, and an empty answer reads as an unknown station.
+    if (boardIncomplete && missingRoutes.length === routeIds.length) {
       return yield* Effect.fail(
         new StationsError({
           agencyId: input.agencyId,
@@ -165,7 +190,11 @@ export function fetchFeedStationDepartures(
         return source.fetchByIds({ stationIds: [input.stationId] });
       }),
     );
-    return cards.flat().map((card) => ({ ...card, boardRouteIds: routeIds }));
+    return cards.flat().map((card) => ({
+      ...card,
+      boardRouteIds: routeIds,
+      ...(boardIncomplete ? { boardIncomplete: true as const } : {}),
+    }));
   }).pipe(
     Effect.mapError((cause) =>
       cause instanceof StationsError
