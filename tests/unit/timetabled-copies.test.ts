@@ -102,3 +102,27 @@ it("lists a trip that no kerb tracks once, at its first", () => {
     ["a", 69],
   ]);
 });
+
+it("drops the dashed copy of a late trip that a rider board files under its own ID", () => {
+  const row = (fields: Partial<ArrivalPrediction>): ArrivalPrediction => ({
+    tripId: "41",
+    routeId: "1S",
+    directionId: 0,
+    stopSequence: 1,
+    predictedTime: 10 * 60_000,
+    delaySeconds: 0,
+    scheduleRelationship: "SCHEDULED",
+    isRealtime: false,
+    ...fields,
+  });
+  const dashed = row({ isTimetabled: true });
+  const live = row({
+    tripId: "etaspot:12:1S:41",
+    staticTripId: "41",
+    predictedTime: 14 * 60_000,
+    delaySeconds: 4 * 60,
+    isRealtime: true,
+  });
+
+  expect([...timetabledCopies([dashed, live])]).toEqual([dashed]);
+});
