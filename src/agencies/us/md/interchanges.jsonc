@@ -499,6 +499,35 @@
     }
   },
   {
+    "id": "calvert-county-transit-vango-charlottehallfoodlion",
+    "endpoints": [
+      {
+        "agencyId": "calvert-county-transit",
+        "stationName": "Charlotte Hall Food Lion",
+        "stationId": "charlotte-hall"
+      },
+      {
+        "agencyId": "vango",
+        "stationName": "Charlotte Hall",
+        "stationId": "charlotte-hall",
+        "feedStopIds": [
+          "2ddd9ee6-570e-42bb-b404-0d925823cab2",
+          "8393a4c3-5892-4b5a-a5e2-0f229130d382"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "calvert-county-transit": {
+        "dx": 57.35,
+        "dy": 28
+      },
+      "vango": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "cecil-transit-dart-first-state-de896de4parkride",
     "endpoints": [
       {
@@ -1101,6 +1130,23 @@
           "3004465",
           "3004599"
         ]
+      }
+    ]
+  },
+  {
+    "id": "gopgc-vango-brandywinecrossing",
+    "endpoints": [
+      {
+        "agencyId": "gopgc",
+        "stationName": "Brandywine Crossing Shopping Center at Target",
+        "feedStopIds": [
+          "33364"
+        ]
+      },
+      {
+        "agencyId": "vango",
+        "stationName": "Brandywine Crossing",
+        "stationId": "brandywine"
       }
     ]
   },
@@ -3292,6 +3338,79 @@
         "stationId": "snowden"
       }
     ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-vango-laplataparkride",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "La Plata Park & Ride",
+        "stationId": "la-plata"
+      },
+      {
+        "agencyId": "vango",
+        "stationName": "La Plata Park & Ride",
+        "stationId": "la-plata-park-ride"
+      }
+    ],
+    "badgeOffsets": {
+      "vango": {
+        "dx": -74.9,
+        "dy": 28
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "mta-maryland-commuter-bus-vango-mattawomanbeantown",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Mattawoman-Beantown",
+        "stationId": "mattawoman"
+      },
+      {
+        "agencyId": "vango",
+        "stationName": "Mattawoman-Beantown Park and Ride",
+        "feedStopIds": [
+          "4977708a-5e84-46a7-8c3c-7e7fe3e71706"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-maryland-commuter-bus-vango-waldorf",
+    "endpoints": [
+      {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationName": "Waldorf",
+        "stationId": "waldorf"
+      },
+      {
+        "agencyId": "vango",
+        "stationName": "301 Park & Ride",
+        "stationId": "waldorf-park-ride",
+        "feedStopIds": [
+          "2ecd6c8c-8fb4-4872-99ab-aaf461ca8faa",
+          "301 Park and Ride (End)",
+          "b01c2be4-8620-4497-8e65-9fe9d26de5d1",
+          "e167c8c0-da20-42a0-890a-60da2113967f"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "vango": {
+        "dx": 74.9,
+        "dy": -28
+      },
+      "mta-maryland-commuter-bus": {
+        "dx": 0,
+        "dy": 36
+      }
+    }
   },
   {
     "id": "mta-maryland-commuter-bus-washington-county-transit-hagerstownparkride",

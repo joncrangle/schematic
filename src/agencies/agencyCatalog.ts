@@ -1283,6 +1283,8 @@ import embarkManifestRaw from "./us/ok/embark/manifest.json";
 import embarkSchematicRaw from "./us/ok/embark/schematic.json";
 import sunShuttleManifestRaw from "./us/az/sun-shuttle/manifest.json";
 import sunShuttleSchematicRaw from "./us/az/sun-shuttle/schematic.json";
+import vangoManifestRaw from "./us/md/vango/manifest.json";
+import vangoSchematicRaw from "./us/md/vango/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1961,4 +1963,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(njtBusManifestRaw, njtBusSchematicRaw),
   lazyDefinition(embarkManifestRaw, embarkSchematicRaw),
   lazyDefinition(sunShuttleManifestRaw, sunShuttleSchematicRaw),
+  lazyDefinition(vangoManifestRaw, vangoSchematicRaw),
 ];
