@@ -362,5 +362,17 @@
     "beside": ""
   },
   { "now": "2026-12-23", "country": "us", "title": "No service on Christmas.", "beside": "" },
-  { "now": "2026-12-23", "country": "us", "title": "No service around Christmas.", "beside": null }
+  { "now": "2026-12-23", "country": "us", "title": "No service around Christmas.", "beside": null },
+  {
+    "now": "2026-12-23",
+    "country": "us",
+    "title": "Weekday-only Harbor Line trains 12 and 14 are cancelled on December 31.",
+    "beside": ""
+  },
+  {
+    "now": "2026-12-23",
+    "country": "us",
+    "title": "Weekday trains are cancelled. Harbor Line trains 12 and 14 are cancelled on December 31.",
+    "beside": null
+  }
 ]

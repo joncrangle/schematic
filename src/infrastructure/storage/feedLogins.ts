@@ -1,7 +1,7 @@
 import type { D1DatabaseBinding } from "./RuntimeBindings";
 import { ensureSurfaceSchema } from "./surfaceStore/schema";
 
-const DAY_MS = 24 * 60 * 60_000;
+export const DAY_MS = 24 * 60 * 60_000;
 
 /** A feed that refuses a token its host's other feeds may still accept. */
 export interface FeedRefusal {
