@@ -10073,6 +10073,142 @@
     ]
   },
   {
+    "id": "humboldt-transit-redwood-coast-transit-arcataeurekaairport",
+    "endpoints": [
+      {
+        "agencyId": "humboldt-transit",
+        "stationName": "Arcata/Eureka Airport",
+        "stationId": "airport",
+        "feedStopIds": [
+          "1270",
+          "28",
+          "49"
+        ]
+      },
+      {
+        "agencyId": "redwood-coast-transit",
+        "stationName": "Arcata Airport",
+        "stationId": "arcata-airport"
+      }
+    ],
+    "badgeOffsets": {
+      "humboldt-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "redwood-coast-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "humboldt-transit-redwood-coast-transit-arcatatransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "humboldt-transit",
+        "stationName": "Arcata Transit Center",
+        "stationId": "arcata-transit-center",
+        "feedStopIds": [
+          "1290",
+          "1424",
+          "1440",
+          "1460",
+          "2612",
+          "34",
+          "3451960",
+          "3451961",
+          "3451962",
+          "770054"
+        ]
+      },
+      {
+        "agencyId": "redwood-coast-transit",
+        "stationName": "Arcata Transit Center",
+        "stationId": "arcata"
+      }
+    ],
+    "badgeOffsets": {
+      "humboldt-transit": {
+        "dx": 51.65,
+        "dy": -28
+      },
+      "redwood-coast-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "humboldt-transit-redwood-coast-transit-calpolyhumboldt",
+    "endpoints": [
+      {
+        "agencyId": "humboldt-transit",
+        "stationName": "Cal Poly Humboldt",
+        "stationId": "cal-poly"
+      },
+      {
+        "agencyId": "redwood-coast-transit",
+        "stationName": "Cal Poly Humboldt - Library Circle",
+        "feedStopIds": [
+          "4211602"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "humboldt-transit-redwood-coast-transit-downtowneureka",
+    "endpoints": [
+      {
+        "agencyId": "humboldt-transit",
+        "stationName": "Downtown Eureka",
+        "stationId": "downtown-eureka",
+        "feedStopIds": [
+          "1255",
+          "1276",
+          "1277",
+          "1402",
+          "1404",
+          "1415",
+          "64"
+        ]
+      },
+      {
+        "agencyId": "redwood-coast-transit",
+        "stationName": "Eureka Transit Center",
+        "stationId": "eureka"
+      }
+    ],
+    "badgeOffsets": {
+      "humboldt-transit": {
+        "dx": -55.65,
+        "dy": -28
+      },
+      "redwood-coast-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "humboldt-transit-redwood-coast-transit-trinidadparkride",
+    "endpoints": [
+      {
+        "agencyId": "humboldt-transit",
+        "stationName": "Main St & View Ave - Trinidad SB Stop",
+        "feedStopIds": [
+          "1282",
+          "29"
+        ]
+      },
+      {
+        "agencyId": "redwood-coast-transit",
+        "stationName": "Trinidad Park & Ride",
+        "stationId": "trinidad"
+      }
+    ]
+  },
+  {
     "id": "imperial-valley-transit-ycat-elcentroregionalmedicalcenter",
     "endpoints": [
       {
