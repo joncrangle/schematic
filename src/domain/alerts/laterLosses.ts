@@ -58,6 +58,9 @@ function compile() {
       "gu",
     ),
     unchanged: /\bno changes?\b/gu,
+    /** Which trains or buses a loss is about, not a day it falls on. */
+    weekdayKind:
+      /(?<!\b(?:every|each|all) )\bweekday(?:[ -]only(?= (?:[\w&-]+ ){0,4}(?:trains?|buses|trips?|services?)\b)|(?= (?:trains?|buses|trips?|services?)\b)) /gu,
     /** A line that is only a day, so the bare loss below it is on that day. */
     heading: new RegExp(String.raw`^(?:(?:${HOLIDAY}|${day})[ :,()-]*)+$`, "u"),
     bareLoss: /^(?:there (?:is|will be) )?(?:no (?:bus |train |transit )?service|closed)[.!]?$/u,
@@ -254,7 +257,7 @@ function datedText(
   today: number,
   country: string | undefined,
 ): DatedText | undefined {
-  const { aside, time, observance, replaced, unchanged, observed } = compiled!;
+  const { aside, time, observance, replaced, unchanged, observed, weekdayKind } = compiled!;
   const plainText = key(stated)
     .replace(/[‐‑‒–—]/gu, "-")
     .replace(/[[\]*_]/gu, " ")
@@ -263,6 +266,7 @@ function datedText(
     .replace(observance, "")
     .replace(replaced, "")
     .replace(unchanged, " ")
+    .replace(weekdayKind, "")
     .replace(/ {2,}/gu, " ")
     .trim();
   const dated = withDays(plainText, today, country === "us");
