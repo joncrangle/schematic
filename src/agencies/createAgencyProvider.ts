@@ -13,7 +13,11 @@ import {
   type TopologySourceContext,
 } from "./types";
 import * as Schema from "effect/Schema";
-import { withSeededRouteIds, type RouteIdClaims } from "~/domain/surface/seededRouteIds";
+import {
+  routesByRawId,
+  withSeededRouteIds,
+  type RouteIdClaims,
+} from "~/domain/surface/seededRouteIds";
 import * as Effect from "effect/Effect";
 import type { SourceAgencyScopeLookup } from "~/domain/surface/boarding";
 import { manifestFallbackBounds } from "~/domain/location/EffectiveAgency";
@@ -22,7 +26,7 @@ import type { RealtimeSource } from "~/domain/surface/realtimeSource";
 import type { StationsSource } from "~/domain/surface/stationsSource";
 import type { TopologySource } from "~/domain/surface/topologySource";
 import type { NearbyStationArrival } from "~/domain/surface/types";
-import { inferRouteType } from "~/domain/surface/types";
+import { declaredRouteType, inferRouteType } from "~/domain/surface/types";
 import { deriveGtfsProjectionConfig } from "~/infrastructure/gtfs/config";
 import { networkDocumentFeed } from "~/domain/realtimeFeedRouting";
 
@@ -60,7 +64,7 @@ const STATION_CARD_ROUTE_TYPES: readonly StationRouteType[] = ["rail", "streetca
 const listsStationsNearby = (service: StationServiceConfig): boolean =>
   service.nearbyCards === true || STATION_CARD_ROUTE_TYPES.includes(service.routeType);
 
-/** Every reader of `routeLineMap` then knows the timetable's raw route IDs too. */
+/** Every reader of the route map, and every notice, then knows the timetable's raw route IDs. */
 function withRouteIds(
   manifest: AgencyProvider["manifest"],
   schematic: Schematic | undefined,
@@ -80,9 +84,26 @@ function withRouteIds(
       ]) ?? []),
     ],
   });
-  return routeLineMap
-    ? { ...manifest, alertInterpretation: { ...alertInterpretation, routeLineMap } }
-    : manifest;
+  if (!routeLineMap) return manifest;
+  const { routeLineMap: declared = {}, routeIdNormalization } = alertInterpretation ?? {};
+  // A notice keeps its own route, which the map may fold into another's line.
+  const aliases = Object.fromEntries(
+    Object.keys(routeLineMap).flatMap((rawId) => {
+      const [route] = Object.keys(claims[rawId] ?? {});
+      return route && !Object.hasOwn(declared, rawId) ? [[rawId, route] as const] : [];
+    }),
+  );
+  return {
+    ...manifest,
+    alertInterpretation: {
+      ...alertInterpretation,
+      routeLineMap,
+      routeIdNormalization: {
+        ...routeIdNormalization,
+        aliases: { ...aliases, ...routeIdNormalization?.aliases },
+      },
+    },
+  };
 }
 
 /** The declared sockets, each with every kind its URL carries. */
@@ -277,6 +298,12 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
     manifest.alertInterpretation?.routeLineMap,
   );
 
+  const routeOfRawId = routesByRawId(routeIdClaims);
+  /** The rules name routes, whose raw IDs change with the timetable. */
+  const routeTypeOf = (routeId: string) =>
+    declaredRouteType(routeId, manifest.routeInterpretation) ??
+    inferRouteType(routeOfRawId.get(routeId) ?? routeId, manifest.routeInterpretation);
+
   return {
     manifest,
     staticTopology,
@@ -467,9 +494,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       // board feed knows nothing of the other mode's lines.
                       predictionFilter:
                         stationServices.length > 1 || service.boardFeed
-                          ? (routeId: string) =>
-                              inferRouteType(routeId, manifest.routeInterpretation) ===
-                              service.routeType
+                          ? (routeId: string) => routeTypeOf(routeId) === service.routeType
                           : undefined,
                       isClosedDayCall,
                     }),
