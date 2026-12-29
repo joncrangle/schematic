@@ -1,0 +1,862 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "7321",
+      "name": "443 Maugansville",
+      "color": "#CD8D00",
+      "points": [
+        {
+          "x": 700,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 410
+        },
+        {
+          "x": 700,
+          "y": 300
+        },
+        {
+          "x": 700,
+          "y": 190
+        },
+        {
+          "x": 700,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "7313",
+      "name": "116 Long Meadow via Locust",
+      "color": "#C60C30",
+      "points": [
+        {
+          "x": 700,
+          "y": 520
+        },
+        {
+          "x": 810,
+          "y": 410
+        },
+        {
+          "x": 920,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "7316",
+      "name": "222 Smithsburg",
+      "color": "#4D5357",
+      "points": [
+        {
+          "x": 700,
+          "y": 520
+        },
+        {
+          "x": 850,
+          "y": 520
+        },
+        {
+          "x": 990,
+          "y": 520
+        },
+        {
+          "x": 1130,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "7315",
+      "name": "221 Robinwood",
+      "color": "#00A1DE",
+      "points": [
+        {
+          "x": 700,
+          "y": 520
+        },
+        {
+          "x": 820,
+          "y": 640
+        },
+        {
+          "x": 980,
+          "y": 640
+        },
+        {
+          "x": 1100,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "7322",
+      "name": "552 Premium Outlets",
+      "color": "#A626AA",
+      "points": [
+        {
+          "x": 700,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 650
+        },
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 700,
+          "y": 870
+        }
+      ]
+    },
+    {
+      "id": "7310",
+      "name": "111 Valley Mall",
+      "color": "#00AF3F",
+      "points": [
+        {
+          "x": 700,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 650
+        },
+        {
+          "x": 580,
+          "y": 650
+        },
+        {
+          "x": 460,
+          "y": 650
+        }
+      ]
+    },
+    {
+      "id": "7320",
+      "name": "441 Williamsport",
+      "color": "#FD0078",
+      "points": [
+        {
+          "x": 700,
+          "y": 520
+        },
+        {
+          "x": 590,
+          "y": 520
+        },
+        {
+          "x": 460,
+          "y": 650
+        },
+        {
+          "x": 340,
+          "y": 770
+        }
+      ]
+    },
+    {
+      "id": "7319",
+      "name": "333 West End",
+      "color": "#006C88",
+      "points": [
+        {
+          "x": 700,
+          "y": 520
+        },
+        {
+          "x": 590,
+          "y": 410
+        },
+        {
+          "x": 440,
+          "y": 410
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-transfer-center",
+      "name": "Transit Transfer Center",
+      "x": 700,
+      "y": 520,
+      "lines": ["7321", "7313", "7316", "7315", "7322", "7310", "7320", "7319"],
+      "label": {
+        "x": 724,
+        "y": 506,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "health-department",
+      "name": "Health Dept.",
+      "x": 700,
+      "y": 410,
+      "lines": ["7321"],
+      "label": {
+        "x": 724,
+        "y": 415,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "maugans-avenue",
+      "name": "Maugans Avenue",
+      "x": 700,
+      "y": 300,
+      "lines": ["7321"],
+      "label": {
+        "x": 676,
+        "y": 305,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "crayton-boulevard",
+      "name": "Crayton Boulevard",
+      "x": 700,
+      "y": 190,
+      "lines": ["7321"],
+      "label": {
+        "x": 724,
+        "y": 195,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "citi-corps",
+      "name": "Citi Corps",
+      "x": 700,
+      "y": 80,
+      "lines": ["7321"],
+      "label": {
+        "x": 724,
+        "y": 85,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fairground-potomac",
+      "name": "Fairground Ave & Potomac Ave",
+      "x": 810,
+      "y": 410,
+      "lines": ["7313"],
+      "label": {
+        "x": 834,
+        "y": 415,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "conamar-drive",
+      "name": "Conamar Drive",
+      "x": 920,
+      "y": 300,
+      "lines": ["7313"],
+      "label": {
+        "x": 944,
+        "y": 305,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "senior-center",
+      "name": "Senior Activities Center",
+      "x": 850,
+      "y": 520,
+      "lines": ["7316"],
+      "label": {
+        "x": 850,
+        "y": 560,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jefferson-boulevard",
+      "name": "Jefferson Boulevard",
+      "x": 990,
+      "y": 520,
+      "lines": ["7316"],
+      "label": {
+        "x": 990,
+        "y": 492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "veterans-park",
+      "name": "Veterans Park",
+      "x": 1130,
+      "y": 520,
+      "lines": ["7316"],
+      "label": {
+        "x": 1154,
+        "y": 525,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dual-highway",
+      "name": "Dual Highway",
+      "x": 820,
+      "y": 640,
+      "lines": ["7315"],
+      "label": {
+        "x": 820,
+        "y": 680,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "community-college",
+      "name": "Hagerstown Community College",
+      "x": 980,
+      "y": 640,
+      "lines": ["7315"],
+      "label": {
+        "x": 980,
+        "y": 612,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meritus",
+      "name": "Meritus Medical Center",
+      "x": 1100,
+      "y": 640,
+      "lines": ["7315"],
+      "label": {
+        "x": 1100,
+        "y": 680,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-end",
+      "name": "South End Shopping Center",
+      "x": 700,
+      "y": 650,
+      "lines": ["7322", "7310"],
+      "label": {
+        "x": 724,
+        "y": 655,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "premium-outlets",
+      "name": "Premium Outlets",
+      "x": 700,
+      "y": 760,
+      "lines": ["7322"],
+      "label": {
+        "x": 724,
+        "y": 765,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-drive",
+      "name": "Walmart Drive",
+      "x": 700,
+      "y": 870,
+      "lines": ["7322"],
+      "label": {
+        "x": 724,
+        "y": 875,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "martins",
+      "name": "Martin's Grocery Store",
+      "x": 580,
+      "y": 650,
+      "lines": ["7310"],
+      "label": {
+        "x": 580,
+        "y": 690,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "valley-mall",
+      "name": "Valley Mall",
+      "x": 460,
+      "y": 650,
+      "lines": ["7310", "7320"],
+      "label": {
+        "x": 436,
+        "y": 642,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "noland-village",
+      "name": "Noland Village",
+      "x": 590,
+      "y": 520,
+      "lines": ["7320"],
+      "label": {
+        "x": 618,
+        "y": 554,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "williamsport-library",
+      "name": "Williamsport Library",
+      "x": 340,
+      "y": 770,
+      "lines": ["7320"],
+      "label": {
+        "x": 340,
+        "y": 810,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "garland-groh",
+      "name": "Walmart, Garland Groh Blvd",
+      "x": 590,
+      "y": 410,
+      "lines": ["7319"],
+      "label": {
+        "x": 600,
+        "y": 384,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "county-transit",
+      "name": "Washington County Transit",
+      "x": 440,
+      "y": 410,
+      "lines": ["7319"],
+      "label": {
+        "x": 416,
+        "y": 415,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "7321": [
+      "transit-transfer-center",
+      "health-department",
+      "maugans-avenue",
+      "crayton-boulevard",
+      "citi-corps"
+    ],
+    "7313": ["transit-transfer-center", "fairground-potomac", "conamar-drive"],
+    "7316": ["transit-transfer-center", "senior-center", "jefferson-boulevard", "veterans-park"],
+    "7315": ["transit-transfer-center", "dual-highway", "community-college", "meritus"],
+    "7322": ["transit-transfer-center", "south-end", "premium-outlets", "walmart-drive"],
+    "7310": ["transit-transfer-center", "south-end", "martins", "valley-mall"],
+    "7320": ["transit-transfer-center", "noland-village", "valley-mall", "williamsport-library"],
+    "7319": ["transit-transfer-center", "garland-groh", "county-transit"]
+  },
+  "badges": [
+    {
+      "line": "7321",
+      "num": "443",
+      "x": 665,
+      "y": 135,
+      "color": "#CD8D00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7313",
+      "num": "116",
+      "x": 890,
+      "y": 380,
+      "color": "#C60C30",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7316",
+      "num": "222",
+      "x": 1065,
+      "y": 488,
+      "color": "#4D5357",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7315",
+      "num": "221",
+      "x": 870,
+      "y": 603,
+      "color": "#00A1DE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7322",
+      "num": "552",
+      "x": 665,
+      "y": 815,
+      "color": "#A626AA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7310",
+      "num": "111",
+      "x": 520,
+      "y": 618,
+      "color": "#00AF3F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7320",
+      "num": "441",
+      "x": 370,
+      "y": 695,
+      "color": "#FD0078",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7319",
+      "num": "333",
+      "x": 455,
+      "y": 375,
+      "color": "#006C88",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 0,
+      "maxY": 960
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -77.818,
+    "refLonEast": -77.5775,
+    "refXWest": 340,
+    "refXEast": 1130,
+    "refLatNorth": 39.7172,
+    "refLatSouth": 39.6006,
+    "refYNorth": 80,
+    "refYSouth": 770
+  },
+  "stationIndex": [
+    {
+      "id": "191678",
+      "schematicId": "citi-corps",
+      "name": "Citi Corps",
+      "lat": 39.717203502,
+      "lon": -77.730980932,
+      "lines": ["7321"],
+      "platformIds": ["191678"],
+      "departureRouteIds": ["7321"]
+    },
+    {
+      "id": "conamar-drive",
+      "schematicId": "conamar-drive",
+      "name": "Conamar Drive",
+      "lat": 39.668796,
+      "lon": -77.698446,
+      "lines": ["7313"],
+      "platformIds": ["186527", "191577"],
+      "departureRouteIds": ["7313"]
+    },
+    {
+      "id": "crayton-boulevard",
+      "schematicId": "crayton-boulevard",
+      "name": "Crayton Boulevard",
+      "lat": 39.700098,
+      "lon": -77.729039,
+      "lines": ["7321"],
+      "platformIds": ["186552", "191676"],
+      "departureRouteIds": ["7321"]
+    },
+    {
+      "id": "dual-highway",
+      "schematicId": "dual-highway",
+      "name": "Dual Highway",
+      "lat": 39.635084361,
+      "lon": -77.705528858,
+      "lines": ["7315"],
+      "platformIds": ["191583", "191595", "191604", "191621", "191631"],
+      "departureRouteIds": ["7314", "7315", "7317"]
+    },
+    {
+      "id": "fairground-potomac",
+      "schematicId": "fairground-potomac",
+      "name": "Fairground Ave & Potomac Ave",
+      "lat": 39.650437,
+      "lon": -77.712333,
+      "lines": ["7313"],
+      "platformIds": ["186524", "191571", "191576"],
+      "departureRouteIds": ["7312", "7313"]
+    },
+    {
+      "id": "community-college",
+      "schematicId": "community-college",
+      "name": "Hagerstown Community College",
+      "lat": 39.63045849,
+      "lon": -77.66708321,
+      "lines": ["7315"],
+      "platformIds": ["186533", "191599"],
+      "departureRouteIds": ["7315"]
+    },
+    {
+      "id": "health-department",
+      "schematicId": "health-department",
+      "name": "Health Dept.",
+      "lat": 39.664012,
+      "lon": -77.718706,
+      "lines": ["7321"],
+      "platformIds": ["186546", "191671"],
+      "departureRouteIds": ["7321"]
+    },
+    {
+      "id": "jefferson-boulevard",
+      "schematicId": "jefferson-boulevard",
+      "name": "Jefferson Boulevard",
+      "lat": 39.642745313,
+      "lon": -77.653564463,
+      "lines": ["7316"],
+      "platformIds": ["191612", "191626"],
+      "departureRouteIds": ["7316", "7317"]
+    },
+    {
+      "id": "martins",
+      "schematicId": "martins",
+      "name": "Martin's Grocery Store",
+      "lat": 39.632145401,
+      "lon": -77.764278549,
+      "lines": ["7310"],
+      "platformIds": ["191547", "191561"],
+      "departureRouteIds": ["7310", "7311", "7318"]
+    },
+    {
+      "id": "191673",
+      "schematicId": "maugans-avenue",
+      "name": "Maugans Avenue",
+      "lat": 39.686558592,
+      "lon": -77.722023413,
+      "lines": ["7321"],
+      "platformIds": ["191673"],
+      "departureRouteIds": ["7321"]
+    },
+    {
+      "id": "meritus",
+      "schematicId": "meritus",
+      "name": "Meritus Medical Center",
+      "lat": 39.622853,
+      "lon": -77.684468,
+      "lines": ["7315"],
+      "platformIds": ["186534", "191600", "191601", "191602", "191622"],
+      "departureRouteIds": ["7315", "7317"]
+    },
+    {
+      "id": "noland-village",
+      "schematicId": "noland-village",
+      "name": "Noland Village",
+      "lat": 39.628633,
+      "lon": -77.748763,
+      "lines": ["7320"],
+      "platformIds": [
+        "186523",
+        "186553",
+        "191559",
+        "191560",
+        "191567",
+        "191568",
+        "191657",
+        "191658",
+        "191668",
+        "191669"
+      ],
+      "departureRouteIds": ["7311", "7320"]
+    },
+    {
+      "id": "191687",
+      "schematicId": "premium-outlets",
+      "name": "Premium Outlets",
+      "lat": 39.610174191,
+      "lon": -77.733406144,
+      "lines": ["7322"],
+      "platformIds": ["191687"],
+      "departureRouteIds": ["7322"]
+    },
+    {
+      "id": "senior-center",
+      "schematicId": "senior-center",
+      "name": "Senior Activities Center",
+      "lat": 39.639567,
+      "lon": -77.706125,
+      "lines": ["7316"],
+      "platformIds": ["186536", "191610", "191616"],
+      "departureRouteIds": ["7316"]
+    },
+    {
+      "id": "south-end",
+      "schematicId": "south-end",
+      "name": "South End Shopping Center",
+      "lat": 39.624497033,
+      "lon": -77.733151507,
+      "lines": ["7310", "7322"],
+      "platformIds": ["186521", "191544", "191555", "191685", "191691"],
+      "departureRouteIds": ["7310", "7322"]
+    },
+    {
+      "id": "186520",
+      "schematicId": "transit-transfer-center",
+      "name": "Transit Transfer Center",
+      "lat": 39.644439419,
+      "lon": -77.722623143,
+      "lines": ["7310", "7313", "7315", "7316", "7319", "7320", "7321", "7322"],
+      "platformIds": ["186520"],
+      "departureRouteIds": [
+        "7310",
+        "7311",
+        "7312",
+        "7313",
+        "7314",
+        "7315",
+        "7316",
+        "7317",
+        "7318",
+        "7319",
+        "7320",
+        "7321",
+        "7322"
+      ]
+    },
+    {
+      "id": "186522",
+      "schematicId": "valley-mall",
+      "name": "Valley Mall",
+      "lat": 39.623961633,
+      "lon": -77.770930977,
+      "lines": ["7310", "7320"],
+      "platformIds": ["186522"],
+      "departureRouteIds": ["7310", "7311", "7320"]
+    },
+    {
+      "id": "veterans-park",
+      "schematicId": "veterans-park",
+      "name": "Veterans Park",
+      "lat": 39.652645888,
+      "lon": -77.5774625,
+      "lines": ["7316"],
+      "platformIds": ["191614", "191628"],
+      "departureRouteIds": ["7316", "7317"]
+    },
+    {
+      "id": "191688",
+      "schematicId": "walmart-drive",
+      "name": "Walmart Drive",
+      "lat": 39.601272065,
+      "lon": -77.732508395,
+      "lines": ["7322"],
+      "platformIds": ["191688"],
+      "departureRouteIds": ["7322"]
+    },
+    {
+      "id": "191646",
+      "schematicId": "garland-groh",
+      "name": "Walmart, Garland Groh Blvd",
+      "lat": 39.657511937,
+      "lon": -77.74898813,
+      "lines": ["7319"],
+      "platformIds": ["191646"],
+      "departureRouteIds": ["7319"]
+    },
+    {
+      "id": "county-transit",
+      "schematicId": "county-transit",
+      "name": "Washington County Transit",
+      "lat": 39.647817,
+      "lon": -77.738925,
+      "lines": ["7319"],
+      "platformIds": ["186544", "191652"],
+      "departureRouteIds": ["7319"]
+    },
+    {
+      "id": "191663",
+      "schematicId": "williamsport-library",
+      "name": "Williamsport Library",
+      "lat": 39.600569404,
+      "lon": -77.817989724,
+      "lines": ["7320"],
+      "platformIds": ["191663"],
+      "departureRouteIds": ["7320"]
+    }
+  ],
+  "stationAliases": {
+    "id:191678": "citi-corps",
+    "id:186533": "community-college",
+    "id:191577": "conamar-drive",
+    "id:186527": "conamar-drive",
+    "id:186552": "crayton-boulevard",
+    "id:191676": "crayton-boulevard",
+    "id:191583": "dual-highway",
+    "id:191595": "dual-highway",
+    "id:191621": "dual-highway",
+    "id:191604": "dual-highway",
+    "id:191631": "dual-highway",
+    "id:186524": "fairground-potomac",
+    "id:191571": "fairground-potomac",
+    "id:191576": "fairground-potomac",
+    "id:191599": "community-college",
+    "id:186546": "health-department",
+    "id:191612": "jefferson-boulevard",
+    "id:191626": "jefferson-boulevard",
+    "id:191547": "martins",
+    "id:191561": "martins",
+    "id:191673": "maugans-avenue",
+    "id:186534": "meritus",
+    "id:191601": "meritus",
+    "id:191602": "meritus",
+    "id:191622": "meritus",
+    "id:191559": "noland-village",
+    "id:191657": "noland-village",
+    "id:191560": "noland-village",
+    "id:191658": "noland-village",
+    "id:191568": "noland-village",
+    "id:191669": "noland-village",
+    "id:191567": "noland-village",
+    "id:191668": "noland-village",
+    "id:186523": "noland-village",
+    "id:186553": "noland-village",
+    "id:191687": "premium-outlets",
+    "id:191600": "meritus",
+    "id:191610": "senior-center",
+    "id:191616": "senior-center",
+    "id:186536": "senior-center",
+    "id:186521": "south-end",
+    "id:191544": "south-end",
+    "id:191555": "south-end",
+    "id:191685": "south-end",
+    "id:191691": "south-end",
+    "id:186520": "transit-transfer-center",
+    "id:186522": "valley-mall",
+    "id:191614": "veterans-park",
+    "id:191628": "veterans-park",
+    "id:191646": "garland-groh",
+    "id:191688": "walmart-drive",
+    "id:191671": "health-department",
+    "id:191652": "county-transit",
+    "id:186544": "county-transit",
+    "id:191663": "williamsport-library"
+  }
+}
