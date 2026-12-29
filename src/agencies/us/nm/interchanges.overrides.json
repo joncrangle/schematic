@@ -1,0 +1,82 @@
+{
+  "hubs": [
+    {
+      "id": "abq-ride-amtrak-nmdot-park-and-ride-alvaradotransportationcenter",
+      "endpoints": [
+        {
+          "agencyId": "abq-ride",
+          "stationName": "Alvarado Transportation Center",
+          "stationId": "alvarado",
+          "feedStopIds": [
+            "1729",
+            "3483",
+            "4441",
+            "4701",
+            "4833",
+            "4835",
+            "4837",
+            "4839",
+            "4841",
+            "4843",
+            "4845",
+            "4847",
+            "6448",
+            "6450",
+            "6930",
+            "6932",
+            "70131001",
+            "70419001",
+            "704230971",
+            "704230972",
+            "704230977",
+            "704231061",
+            "704231180"
+          ]
+        },
+        {
+          "agencyId": "amtrak",
+          "stationName": "Albuquerque",
+          "stationId": "albuquerque"
+        },
+        {
+          "agencyId": "nmdot-park-and-ride",
+          "stationName": "Alvarado Transportation Center",
+          "stationId": "alvarado"
+        }
+      ]
+    },
+    {
+      "id": "atomic-city-transit-ncrtd-nmdot-park-and-ride-trinityoppenheimer",
+      "endpoints": [
+        {
+          "agencyId": "atomic-city-transit",
+          "stationName": "Mesa Public Library",
+          "stationId": "mesa-library",
+          "feedStopIds": ["105", "106", "107", "119", "120", "555"]
+        },
+        {
+          "agencyId": "ncrtd",
+          "stationName": "Mesa Public Library",
+          "feedStopIds": ["351"]
+        },
+        {
+          "agencyId": "nmdot-park-and-ride",
+          "stationName": "Mesa Public Library",
+          "stationId": "mesa-library",
+          "feedStopIds": [
+            "TL-109",
+            "TL-115",
+            "TL-210",
+            "TL-212",
+            "TL-215",
+            "TL-230",
+            "TL-232",
+            "TL-235",
+            "TL-82"
+          ]
+        }
+      ]
+    }
+  ],
+  "exclusions": []
+}

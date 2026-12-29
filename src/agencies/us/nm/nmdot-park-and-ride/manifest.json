@@ -1,0 +1,361 @@
+{
+  "id": "nmdot-park-and-ride",
+  "name": "NMDOT Park and Ride",
+  "shortName": "Park and Ride",
+  "serviceArea": "New Mexico",
+  "brandColor": "#A4343A",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nm"
+  },
+  "bounds": [
+    {
+      "minLat": 32.299,
+      "maxLat": 32.312,
+      "minLon": -106.787,
+      "maxLon": -106.775
+    },
+    {
+      "minLat": 31.992,
+      "maxLat": 32.004,
+      "minLon": -106.592,
+      "maxLon": -106.58
+    },
+    {
+      "minLat": 31.829,
+      "maxLat": 31.841,
+      "minLon": -106.571,
+      "maxLon": -106.559
+    },
+    {
+      "minLat": 31.747,
+      "maxLat": 31.759,
+      "minLon": -106.494,
+      "maxLon": -106.482
+    },
+    {
+      "minLat": 32.276,
+      "maxLat": 32.288,
+      "minLon": -106.746,
+      "maxLon": -106.734
+    },
+    {
+      "minLat": 32.367,
+      "maxLat": 32.394,
+      "minLon": -106.493,
+      "maxLon": -106.471
+    },
+    {
+      "minLat": 32.347,
+      "maxLat": 32.359,
+      "minLon": -106.773,
+      "maxLon": -106.761
+    },
+    {
+      "minLat": 35.078,
+      "maxLat": 35.09,
+      "minLon": -106.654,
+      "maxLon": -106.642
+    },
+    {
+      "minLat": 35.131,
+      "maxLat": 35.143,
+      "minLon": -106.639,
+      "maxLon": -106.627
+    },
+    {
+      "minLat": 35.17,
+      "maxLat": 35.182,
+      "minLon": -106.623,
+      "maxLon": -106.611
+    },
+    {
+      "minLat": 35.31,
+      "maxLat": 35.322,
+      "minLon": -106.544,
+      "maxLon": -106.532
+    },
+    {
+      "minLat": 35.558,
+      "maxLat": 35.705,
+      "minLon": -106.095,
+      "maxLon": -105.931
+    },
+    {
+      "minLat": 35.871,
+      "maxLat": 35.889,
+      "minLon": -106.326,
+      "maxLon": -106.29
+    },
+    {
+      "minLat": 35.493,
+      "maxLat": 35.505,
+      "minLon": -105.68,
+      "maxLon": -105.668
+    },
+    {
+      "minLat": 35.401,
+      "maxLat": 35.413,
+      "minLon": -105.496,
+      "maxLon": -105.484
+    },
+    {
+      "minLat": 35.563,
+      "maxLat": 35.575,
+      "minLon": -105.229,
+      "maxLon": -105.217
+    },
+    {
+      "minLat": 35.597,
+      "maxLat": 35.609,
+      "minLon": -105.231,
+      "maxLon": -105.219
+    },
+    {
+      "minLat": 35.985,
+      "maxLat": 35.997,
+      "minLon": -106.084,
+      "maxLon": -106.072
+    },
+    {
+      "minLat": 35.884,
+      "maxLat": 35.896,
+      "minLon": -106.025,
+      "maxLon": -106.013
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "New Mexico Department of Transportation Park and Ride, data via TransLoc",
+    "url": "https://www.dot.nm.gov/travel-information/park-and-ride-bus-shuttle-service/",
+    "license": "Published by NMDOT Park and Ride through TransLoc's keyless feeds. No explicit terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Santa Fe South Capitol",
+      "lat": 35.67,
+      "lon": -105.96
+    }
+  ],
+  "popularSurfaceRoutes": ["TL-2", "TL-17", "TL-3", "TL-6", "TL-5"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "NMDOT Park and Ride GTFS",
+        "url": "https://nmparkandride.transloc.com/Secure/Admin/Reports/GTFSDownload.aspx",
+        "cacheFileName": "nmdot-park-and-ride-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#A4343A",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "TL-2": "Red",
+    "TL-23": "Red",
+    "TL-17": "Blue",
+    "TL-16": "Blue",
+    "TL-3": "Green",
+    "TL-5": "Orange",
+    "TL-6": "Purple",
+    "TL-7": "Yellow",
+    "TL-8": "Pink",
+    "TL-9": "PS",
+    "TL-11": "RPk",
+    "TL-12": "SFP",
+    "TL-13": "NGC",
+    "TL-15": "NGC",
+    "TL-14": "Anaya"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "transloc",
+        "format": "json",
+        "url": "https://nmparkandride.transloc.com/Services/JSONPRelay.svc",
+        "routeIds": [
+          "2",
+          "3",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "23"
+        ],
+        "idPrefix": "TL-",
+        "stopIdField": "RouteStopId",
+        "pollIntervalSeconds": 30,
+        "liveWithinMinutes": 10
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "transloc-messages",
+      "url": "https://nmparkandride.transloc.com/Services/JSONPRelay.svc/GetTwitterJSON",
+      "language": "en",
+      "pollIntervalSeconds": 300,
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "NMDOT Park and Ride operates on all weekdays, except for designated state holidays: New Years Day, Martin Luther King Day, Memorial Day, Juneteenth, July 4, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, the Friday following Thanksgiving (Presidents Day observed), and Christmas Day. Exceptions: Designated state holidays that fall on Saturday will be observed on Friday and those that fall on Sunday will be observed on Monday.",
+        "url": "https://www.dot.nm.gov/travel-information/park-and-ride-bus-shuttle-service/"
+      },
+      {
+        "date": "2027-01-18",
+        "text": "NMDOT Park and Ride operates on all weekdays, except for designated state holidays: New Years Day, Martin Luther King Day, Memorial Day, Juneteenth, July 4, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, the Friday following Thanksgiving (Presidents Day observed), and Christmas Day. Exceptions: Designated state holidays that fall on Saturday will be observed on Friday and those that fall on Sunday will be observed on Monday.",
+        "url": "https://www.dot.nm.gov/travel-information/park-and-ride-bus-shuttle-service/"
+      },
+      {
+        "date": "2027-05-31",
+        "text": "NMDOT Park and Ride operates on all weekdays, except for designated state holidays: New Years Day, Martin Luther King Day, Memorial Day, Juneteenth, July 4, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, the Friday following Thanksgiving (Presidents Day observed), and Christmas Day. Exceptions: Designated state holidays that fall on Saturday will be observed on Friday and those that fall on Sunday will be observed on Monday.",
+        "url": "https://www.dot.nm.gov/travel-information/park-and-ride-bus-shuttle-service/"
+      },
+      {
+        "date": "2027-06-18",
+        "text": "NMDOT Park and Ride operates on all weekdays, except for designated state holidays: New Years Day, Martin Luther King Day, Memorial Day, Juneteenth, July 4, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, the Friday following Thanksgiving (Presidents Day observed), and Christmas Day. Exceptions: Designated state holidays that fall on Saturday will be observed on Friday and those that fall on Sunday will be observed on Monday.",
+        "url": "https://www.dot.nm.gov/travel-information/park-and-ride-bus-shuttle-service/"
+      },
+      {
+        "date": "2027-07-05",
+        "text": "NMDOT Park and Ride operates on all weekdays, except for designated state holidays: New Years Day, Martin Luther King Day, Memorial Day, Juneteenth, July 4, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, the Friday following Thanksgiving (Presidents Day observed), and Christmas Day. Exceptions: Designated state holidays that fall on Saturday will be observed on Friday and those that fall on Sunday will be observed on Monday.",
+        "url": "https://www.dot.nm.gov/travel-information/park-and-ride-bus-shuttle-service/"
+      },
+      {
+        "date": "2027-09-06",
+        "text": "NMDOT Park and Ride operates on all weekdays, except for designated state holidays: New Years Day, Martin Luther King Day, Memorial Day, Juneteenth, July 4, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, the Friday following Thanksgiving (Presidents Day observed), and Christmas Day. Exceptions: Designated state holidays that fall on Saturday will be observed on Friday and those that fall on Sunday will be observed on Monday.",
+        "url": "https://www.dot.nm.gov/travel-information/park-and-ride-bus-shuttle-service/"
+      },
+      {
+        "date": "2027-10-11",
+        "text": "NMDOT Park and Ride operates on all weekdays, except for designated state holidays: New Years Day, Martin Luther King Day, Memorial Day, Juneteenth, July 4, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, the Friday following Thanksgiving (Presidents Day observed), and Christmas Day. Exceptions: Designated state holidays that fall on Saturday will be observed on Friday and those that fall on Sunday will be observed on Monday.",
+        "url": "https://www.dot.nm.gov/travel-information/park-and-ride-bus-shuttle-service/"
+      },
+      {
+        "date": "2027-11-11",
+        "text": "NMDOT Park and Ride operates on all weekdays, except for designated state holidays: New Years Day, Martin Luther King Day, Memorial Day, Juneteenth, July 4, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, the Friday following Thanksgiving (Presidents Day observed), and Christmas Day. Exceptions: Designated state holidays that fall on Saturday will be observed on Friday and those that fall on Sunday will be observed on Monday.",
+        "url": "https://www.dot.nm.gov/travel-information/park-and-ride-bus-shuttle-service/"
+      },
+      {
+        "date": "2027-11-25",
+        "text": "NMDOT Park and Ride operates on all weekdays, except for designated state holidays: New Years Day, Martin Luther King Day, Memorial Day, Juneteenth, July 4, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, the Friday following Thanksgiving (Presidents Day observed), and Christmas Day. Exceptions: Designated state holidays that fall on Saturday will be observed on Friday and those that fall on Sunday will be observed on Monday.",
+        "url": "https://www.dot.nm.gov/travel-information/park-and-ride-bus-shuttle-service/"
+      },
+      {
+        "date": "2027-11-26",
+        "text": "NMDOT Park and Ride operates on all weekdays, except for designated state holidays: New Years Day, Martin Luther King Day, Memorial Day, Juneteenth, July 4, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, the Friday following Thanksgiving (Presidents Day observed), and Christmas Day. Exceptions: Designated state holidays that fall on Saturday will be observed on Friday and those that fall on Sunday will be observed on Monday.",
+        "url": "https://www.dot.nm.gov/travel-information/park-and-ride-bus-shuttle-service/"
+      },
+      {
+        "date": "2027-12-24",
+        "text": "NMDOT Park and Ride operates on all weekdays, except for designated state holidays: New Years Day, Martin Luther King Day, Memorial Day, Juneteenth, July 4, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, the Friday following Thanksgiving (Presidents Day observed), and Christmas Day. Exceptions: Designated state holidays that fall on Saturday will be observed on Friday and those that fall on Sunday will be observed on Monday.",
+        "url": "https://www.dot.nm.gov/travel-information/park-and-ride-bus-shuttle-service/"
+      }
+    ],
+    "routeLineMap": {
+      "TL-23": "TL-2",
+      "TL-16": "TL-17",
+      "TL-15": "TL-13",
+      "TL-2": "TL-2",
+      "TL-3": "TL-3",
+      "TL-5": "TL-5",
+      "TL-6": "TL-6",
+      "TL-7": "TL-7",
+      "TL-8": "TL-8",
+      "TL-9": "TL-9",
+      "TL-11": "TL-11",
+      "TL-12": "TL-12",
+      "TL-13": "TL-13",
+      "TL-14": "TL-14",
+      "TL-17": "TL-17"
+    },
+    "datedSentencesTimezone": "America/Denver",
+    "lineIds": [
+      "TL-2",
+      "TL-17",
+      "TL-3",
+      "TL-6",
+      "TL-5",
+      "TL-12",
+      "TL-7",
+      "TL-8",
+      "TL-9",
+      "TL-11",
+      "TL-14",
+      "TL-13"
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (?:bus |transit )?service\\b",
+            "\\b(?:service|services|buses|routes?) (?:is|are|has been|have been|will be) (?:currently |temporarily )?(?:suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bnot (?:be )?(?:operating|running)\\b",
+            "\\bwill not (?:run|operate|provide (?:bus )?service)\\b(?! via)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textIncludes": ["detour", "reroute"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textPatterns": [
+            "\\b(?:clos(?:ed|ures?|ing)|relocat\\w*|reduced|delay(?:s|ed)?|cancell?ed|cancellations?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
