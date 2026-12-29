@@ -148,36 +148,26 @@ async function endingRows(
 
 type Wanted = (routeId: string, stopId: string) => boolean;
 
-/** Which of the wanted routes have a departure late enough or soon enough to be on a stop's board. */
-async function dueDepartures(
+/**
+ * When each route's last departure near now is due at a stop, for one late enough or soon enough
+ * to be on its board. Undefined once the timetable has expired, when it can't tell.
+ */
+export async function dueDepartures(
+  lookup: Pick<ScheduledStopLookup, "callsAt" | "coversServiceDate">,
+  routeIds: readonly string[],
+  stopIds: ReadonlySet<string>,
   horizonMs: number,
-  isWanted: Wanted,
-  scope: { readonly routeIds: ReadonlySet<string> },
-  options: StopBoardOptions & RealtimeFetchOptions,
-): Promise<Wanted> {
-  const now = (options.now ?? Date.now)();
-  // An expired timetable can't tell which boards are empty.
-  if (options.getScheduledStopTimes?.coversServiceDate?.(now) === false) return isWanted;
-  const stopIds = new Set([
-    ...(options.stopIds ?? []),
-    ...[...(options.stopIdsByRoute?.values() ?? [])].flatMap((ids) => [...ids]),
-  ]);
-  const calls = await Effect.runPromise(
-    options.getScheduledStopTimes!.callsAt!(
-      [...(options.routeIds?.size ? options.routeIds : scope.routeIds)],
-      stopIds,
-    ),
-  );
-  const routesByStop = new Map<string, Set<string>>();
+  now: number,
+): Promise<((routeId: string, stopId: string) => number | undefined) | undefined> {
+  if (!lookup.callsAt || lookup.coversServiceDate?.(now) === false) return undefined;
+  const calls = await Effect.runPromise(lookup.callsAt(routeIds, stopIds));
+  const byStop = new Map<string, Map<string, number>>();
   for (const { routeId, stopId, time, boardable } of calls)
-    if (
-      boardable &&
-      time > now - DUE_LOOKBACK_MS &&
-      time < now + horizonMs &&
-      isWanted(routeId, stopId)
-    )
-      routesByStop.set(stopId, (routesByStop.get(stopId) ?? new Set()).add(routeId));
-  return (routeId, stopId) => routesByStop.get(stopId)?.has(routeId) ?? false;
+    if (boardable && time > now - DUE_LOOKBACK_MS && time < now + horizonMs) {
+      const byRoute = byStop.get(stopId) ?? new Map<string, number>();
+      byStop.set(stopId, byRoute.set(routeId, Math.max(time, byRoute.get(routeId) ?? time)));
+    }
+  return (routeId, stopId) => byStop.get(stopId)?.get(routeId);
 }
 
 /** Reads each wanted stop's board and joins its live rows to the published timetable. */
@@ -192,8 +182,21 @@ export async function fetchStopBoardArrivals(
     (!options.routeIds?.size || options.routeIds.has(routeId)) &&
     (options.stopIdsByRoute?.get(routeId)?.has(stopId) ?? true);
   const names = await Effect.runPromise(options.getSourceAgencyScope());
-  const isDue = vendor.horizonMs
-    ? await dueDepartures(vendor.horizonMs, isWanted, names, options)
+  const dueAt = vendor.horizonMs
+    ? await dueDepartures(
+        options.getScheduledStopTimes!,
+        [...(options.routeIds?.size ? options.routeIds : names.routeIds)],
+        new Set([
+          ...(options.stopIds ?? []),
+          ...[...(options.stopIdsByRoute?.values() ?? [])].flatMap((ids) => [...ids]),
+        ]),
+        vendor.horizonMs,
+        (options.now ?? Date.now)(),
+      )
+    : undefined;
+  const isDue: Wanted | undefined = vendor.horizonMs
+    ? (routeId, stopId) =>
+        isWanted(routeId, stopId) && (!dueAt || dueAt(routeId, stopId) !== undefined)
     : undefined;
   // Each route lists its nearest stop first, so past the cap every route keeps that one before any
   // route gets a second.

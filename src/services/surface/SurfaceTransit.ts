@@ -16,6 +16,7 @@ import { makeSurfaceDataStoreLayer } from "~/infrastructure/storage/d1SurfaceDat
 import { createServerAgencyRuntime } from "~/services/AgencyRuntimeServer";
 import { getAlertIdentityLookups } from "~/services/AlertIdentityServer";
 import { selectStationTripLookups } from "~/services/stationTripLookups";
+import { getScheduledStopTimes } from "~/services/ScheduleServer";
 import { memoizedLayerContext } from "~/services/memoizedLayerContext";
 import { expectsSeededTopology } from "./unseededTopology";
 import {
@@ -89,6 +90,7 @@ export function makeLiveSurfaceTransitLayer(
     locale: normalizeLocale(manifest.locale),
     focus: manifestFocus(manifest),
     fallbackBounds: manifestFallbackBounds(manifest),
+    timetable: getScheduledStopTimes(manifest.id, manifest.timezone ?? "UTC", Date.now),
     expectsSeededTopology: expectsSeededTopology(provider.staticTopology),
     vehicleOnlyRouteIds: new Set(
       provider.staticTopology.vehicleOnlyRoutes?.map((route) => route.id),
