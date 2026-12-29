@@ -17,6 +17,7 @@ import type {
   SchematicStationId,
   SchematicStationIndexEntry,
 } from "~/agencies/types";
+import { harmlessSuspensionRemover } from "~/domain/alerts/endedLosses";
 import { withoutOtherNumbers } from "~/domain/alerts/otherNumbers";
 import { frenchPartialLoss, namedLines } from "~/domain/alerts/frenchPartialLoss";
 import { frenchRouteLossDays } from "~/domain/alerts/frenchWording";
@@ -541,7 +542,10 @@ function ratesTextSevere(
   return Boolean(textPatterns ?? textIncludes ?? titleIncludes);
 }
 
-/** Returns the alert itself when it denies nothing, so texts read for its rules are reused. */
+/**
+ * Leaves out losses a notice denies or says are over. Returns the alert itself when it has none,
+ * so texts read for its rules are reused.
+ */
 function withoutDenials(source: GenericAlert): GenericAlert {
   const texts = [
     source.title,
@@ -549,7 +553,9 @@ function withoutDenials(source: GenericAlert): GenericAlert {
     ...(source.sourceTranslations ?? []).map(({ text }) => text),
   ];
   const withoutMore = addedServiceDenialRemover(texts);
-  const strip = (text: string) => withoutMore(text.replace(NO_SERVICE_CHANGE, "."));
+  const withoutHarmless = harmlessSuspensionRemover(texts) ?? ((text: string) => text);
+  const strip = (text: string) =>
+    withoutMore(withoutHarmless(text).replace(NO_SERVICE_CHANGE, "."));
   if (texts.every((text) => !text || strip(text) === text)) return source;
   return {
     ...source,
