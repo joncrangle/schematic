@@ -60,6 +60,8 @@ import southwestTransitManifestRaw from "./us/mn/southwest-transit/manifest.json
 import southwestTransitSchematicRaw from "./us/mn/southwest-transit/schematic.json";
 import pathManifestRaw from "./us/nj/path/manifest.json";
 import pathSchematicRaw from "./us/nj/path/schematic.json";
+import njtBusManifestRaw from "./us/nj/njt-bus/manifest.json";
+import njtBusSchematicRaw from "./us/nj/njt-bus/schematic.json";
 import njtRailManifestRaw from "./us/nj/njt-rail/manifest.json";
 import njtRailSchematicRaw from "./us/nj/njt-rail/schematic.json";
 import ucatManifestRaw from "./us/ny/ucat/manifest.json";
@@ -1940,4 +1942,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(triRiverTransitManifestRaw, triRiverTransitSchematicRaw),
   lazyDefinition(nmdotParkAndRideManifestRaw, nmdotParkAndRideSchematicRaw),
   lazyDefinition(njtRailManifestRaw, njtRailSchematicRaw),
+  lazyDefinition(njtBusManifestRaw, njtBusSchematicRaw),
 ];

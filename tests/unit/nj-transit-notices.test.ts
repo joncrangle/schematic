@@ -1,5 +1,6 @@
 import { Effect } from "effect";
 import { describe, expect, it } from "vitest";
+import busManifest from "~/agencies/us/nj/njt-bus/manifest.json";
 import railManifest from "~/agencies/us/nj/njt-rail/manifest.json";
 import type { AgencyManifest, AlertSource } from "~/agencies/types";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
@@ -172,5 +173,86 @@ describe("NJ TRANSIT Rail notices", () => {
     const text = "Weekday-only Raritan Valley Line trains are cancelled on December 31.";
     const on = (day: string) => read(railManifest, text, "16", text, Date.parse(day));
     expect(await on("2026-12-31T17:00:00Z")).toEqual(only("16", true));
+  });
+});
+
+describe("NJ TRANSIT Bus notices", () => {
+  // The feed's header is only the route's number.
+  const readBus = (text: string, routeId = "62") => read(busManifest, text, routeId, routeId);
+
+  it.each([
+    "No service on Route 62",
+    "There is no bus service on Route 62 due to snow",
+    "No service on bus route no. 62 until further notice.",
+    "Beginning at 8:00 PM, bus route 62 will not operate",
+    "Bus route 62 will not operate after 8:00 PM due to snow.",
+    "Bus route 62 is suspended. Route 10 is on detour.",
+    "Route 62 is on detour until 6:00 PM. Route 62 service is suspended after that.",
+    "Route 62 service is cancelled today",
+    "All Route 62 trips are cancelled due to snow.",
+    "Bus route no. 62 is cancelled until further notice.",
+    "There will be no Route 62 service on Tuesday.",
+    "Route 62 has ended service early due to snow. No further trips will operate.",
+    "Route 62 is not operating due to the storm.",
+    "No buses are running on Route 62 due to flooding.",
+    "Routes 62 and 64 are suspended until further notice.",
+    "Route 64 service has resumed. Route 62 remains suspended.",
+    "The 5:15 PM Route 62 trip is cancelled. All Route 62 service is suspended after 6:00 PM.",
+    "Bus route no. 62 service has been discontinued for the day.",
+    "Bus service on Route 62 is suspended in both directions.",
+    "Route 62 is on detour. Effective 8:00 PM, no Route 62 buses will operate.",
+    "No further Route 62 trips will operate tonight.",
+    "Route 62: service suspended due to snow.",
+    "Due to ice, Route 62 has stopped running until conditions improve.",
+    "Due to an elevator fire at the terminal, Route 62 is suspended.",
+    "The bus shelter is closed and Route 62 is suspended.",
+    "Parking is suspended. Buses will not operate tonight.",
+    "Route 62, trip 14, will not operate today. Route 62 is suspended after 6:00 PM.",
+    "Cross-honoring is in effect with PATH because Route 62 is suspended.",
+    "Tickets for Route 62 will be honored on Route 25 because Route 62 is suspended.",
+    "Tickets for Route 62 will be honored by PATH while Route 62 is suspended.",
+    "Because Route 62 is suspended, tickets will be honored on Route 25.",
+    "Route 62 is suspended, and cross-honoring is in effect with PATH.",
+    "Parking lot flooding at the terminal has suspended Route 62 service.",
+  ])("states a suspension of its own route: %s", async (text) => {
+    expect(await readBus(text)).toEqual(only("62", true));
+  });
+
+  it.each([
+    "Bus route no. 62, the 5:15 PM departure from Newark Penn Station, is cancelled.",
+    "The 5:15 PM Route 62 trip from Newark Penn Station will not operate.",
+    "Route 62, the 5:15 PM departure from Newark, will not operate due to operator availability.",
+    "The 5:15 PM Route 62 service from Newark Penn Station is cancelled.",
+    "Two Route 62 trips are cancelled this evening.",
+    "Bus route 62 will operate on a detour. No service on Elm St. between Oak St. and Main St.",
+    "Bus route no. 62 will not operate on Elm St. due to flooding.",
+    "Bus route 62 will operate on a detour. Service on Elm St. is suspended.",
+    "Route 62 service is not cancelled.",
+    "Route 62 is no longer suspended.",
+    "Route 62 is not suspended.",
+    "Route 62 stop at Broad St. is suspended.",
+    "The following Route 62 trips will not operate: 5:15 PM, 6:15 PM.",
+    "Route 62 service has resumed. It was suspended due to flooding.",
+    "The suspension of Route 62 has been lifted.",
+    "Route 62 may be suspended if the snow continues.",
+    "Some Route 62 trips will not operate this evening.",
+    "Route 62 trips at 5:15 PM and 6:15 PM are cancelled.",
+    "The Route 62 stop on Market St. is closed.",
+    "Route 62 will not serve Newark Penn Station.",
+    "Bus route no. 62 is on detour. No service to Elm St.",
+    "Route 62 buses are no longer on detour. No trips are cancelled.",
+    "Route 62 will not stop at Broad St. and Market St.",
+    "Route 62 is running normally. Service on Route 64 is not suspended.",
+    "Cross-honoring on Route 62 has been suspended.",
+    "Bus shelter at Broad St. on Route 62 is out of service.",
+    "Ticket machines on Route 62 are not operating.",
+    "Route 62, trip 14, will not operate today.",
+    "Trip 14 on Route 62 is cancelled.",
+    "Route 62 buses have stopped running on Elm St.",
+    "Cross-honoring is suspended as Route 62 is running normally.",
+    "Tickets for Route 62 will be honored on Route 25 because the 5:15 PM Route 62 trip is cancelled.",
+    "NJ TRANSIT has suspended ticket sales on Route 62.",
+  ])("keeps one departure or street a delay at most: %s", async (text) => {
+    expect(await readBus(text)).toEqual(only("62", false));
   });
 });

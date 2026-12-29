@@ -160,8 +160,108 @@
           "stationName": "Hamilton Train Station"
         }
       ]
+    },
+    {
+      "id": "njt-bus-path-journal-square",
+      "endpoints": [
+        { "agencyId": "njt-bus", "stationId": "journal-square", "stationName": "Journal Square" },
+        { "agencyId": "path", "stationId": "journal-square", "stationName": "Journal Square" }
+      ]
+    },
+    {
+      "id": "njt-bus-path-grove-street",
+      "endpoints": [
+        {
+          "agencyId": "njt-bus",
+          "stationName": "C COLUMBUS DRIVE AT GROVE ST",
+          "feedStopIds": ["20643", "20647"]
+        },
+        { "agencyId": "path", "stationId": "grove-street", "stationName": "Grove Street" }
+      ]
+    },
+    {
+      "id": "njt-bus-path-harrison",
+      "endpoints": [
+        { "agencyId": "njt-bus", "stationName": "PATH STATION", "feedStopIds": ["30969", "30970"] },
+        { "agencyId": "path", "stationId": "harrison", "stationName": "Harrison" }
+      ]
+    },
+    {
+      "id": "njt-bus-path-newport",
+      "endpoints": [
+        {
+          "agencyId": "njt-bus",
+          "stationName": "WASHINGTON BLVD AT PATH STATION",
+          "feedStopIds": ["21129", "21134"]
+        },
+        { "agencyId": "path", "stationId": "newport", "stationName": "Newport" }
+      ]
+    },
+    {
+      "id": "njt-bus-path-exchange-place",
+      "endpoints": [
+        {
+          "agencyId": "njt-bus",
+          "stationName": "C COLUMBUS DRIVE AT HUDSON ST",
+          "feedStopIds": ["20645-..", "20645-C_Columbus_St"]
+        },
+        { "agencyId": "path", "stationId": "exchange-place", "stationName": "Exchange Place" }
+      ]
     }
   ],
-  "exclusions": [],
+  "exclusions": [
+    {
+      "left": {
+        "agencyId": "hoboken-hop",
+        "stationId": "mama-johnson",
+        "stationName": "Mama Johnson Field"
+      },
+      "right": { "agencyId": "njt-bus", "stationName": "PALISADE AVE AT BOWERS ST" }
+    },
+    {
+      "left": { "agencyId": "hoboken-hop", "stationId": "shoprite", "stationName": "ShopRite" },
+      "right": { "agencyId": "njt-bus", "stationName": "PATERSON PLANK RD AT CONGRESS ST" }
+    },
+    {
+      "left": {
+        "agencyId": "njt-rail",
+        "stationId": "newark-liberty-airport",
+        "stationName": "Newark Liberty Airport"
+      },
+      "right": { "agencyId": "njt-bus", "stationName": "FRELINGHUYSEN AVE AT NOBLE ST" }
+    },
+    {
+      "left": {
+        "agencyId": "hoboken-hop",
+        "stationId": "mama-johnson",
+        "stationName": "Mama Johnson Field"
+      },
+      "right": { "agencyId": "njt-bus", "stationName": "PALISADE AVE AT GRIFFITH ST" }
+    },
+    {
+      "left": {
+        "agencyId": "hoboken-hop",
+        "stationId": "mama-johnson",
+        "stationName": "Mama Johnson Field"
+      },
+      "right": { "agencyId": "njt-bus", "stationName": "PALISADE AVE AT HUTTON ST" }
+    },
+    {
+      "left": {
+        "agencyId": "njt-rail",
+        "stationId": "newark-liberty-airport",
+        "stationName": "Newark Liberty Airport"
+      },
+      "right": { "agencyId": "njt-bus", "stationName": "FRELINGHUYSEN AVE AT VICTORIA ST" }
+    },
+    {
+      "left": {
+        "agencyId": "njt-rail",
+        "stationId": "newark-liberty-airport",
+        "stationName": "Newark Liberty Airport"
+      },
+      "right": { "agencyId": "njt-bus", "stationName": "FRELINGHUYSEN AVE AT MEEKER AVE" }
+    }
+  ],
   "isolated": []
 }

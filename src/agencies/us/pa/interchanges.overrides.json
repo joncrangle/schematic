@@ -63,6 +63,41 @@
         }
       ],
       "badgeOffsets": { "septa-regional-rail": { "dx": 0, "dy": 28 } }
+    },
+    {
+      "id": "septa-septa-regional-rail-19thst",
+      "endpoints": [
+        {
+          "agencyId": "septa",
+          "stationName": "15th St/City Hall",
+          "stationId": "15th-st-city-hall",
+          "feedStopIds": [
+            "10266",
+            "1281",
+            "1392",
+            "14907",
+            "14934",
+            "17842",
+            "18451",
+            "20659",
+            "21213",
+            "2660",
+            "3040",
+            "30828",
+            "31140",
+            "31564",
+            "32141",
+            "32175",
+            "33029",
+            "33030",
+            "34",
+            "4462",
+            "515",
+            "8936"
+          ]
+        },
+        { "agencyId": "septa-regional-rail", "stationName": "Suburban", "stationId": "suburban" }
+      ]
     }
   ],
   "exclusions": [
