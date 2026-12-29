@@ -105,7 +105,7 @@ import {
 } from "./trackedTrips";
 import { feedTripIds } from "./gtfsTripDescriptor";
 import { nextBlockDepartures } from "./nextBlockDepartures";
-import { listedDepartureTimes } from "~/domain/surface/timetabledTimes";
+import { listedDepartureTimes, TIMETABLE_HORIZON_MS } from "~/domain/surface/timetabledTimes";
 import { unlistedCalls } from "./timetableStandIns";
 import { cancelledTrainNumbers, untrackedTripCalls } from "./untrackedTrips";
 import { SAME_VISIT_MS, timetabledCopies } from "./timetabledCopies";
@@ -876,7 +876,13 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     arrivalPages ??
     routeStopEtas ??
     rtPredictions ??
-    webwatch;
+    webwatch ??
+    swiv ??
+    transloc ??
+    passioBoards ??
+    etaspot;
+  const requestTimeoutMs =
+    stopBoard && "requestTimeoutMs" in stopBoard ? stopBoard.requestTimeoutMs : undefined;
   const listsOutageTimetable = stopBoard?.timetableDuringOutage === true;
   const now = opts.now ?? (() => Date.now());
   const stationTripFeeds = opts.feeds.filter(
@@ -909,6 +915,14 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const timetableFeed = tripFeeds.find(
     (feed) => feed.kind === "trip_updates" && feed.untrackedTrips === "timetable",
   );
+  // `drop` lists its own untracked trips, at the times it compared them with.
+  const listsUntracked =
+    timetableFeed?.kind === "trip_updates" &&
+    timetableFeed.scheduleOnlyPredictions === "drop-untracked";
+  const untrackedRouteIds =
+    timetableFeed?.kind === "trip_updates" && timetableFeed.untrackedTripRouteIds
+      ? new Set(timetableFeed.untrackedTripRouteIds)
+      : undefined;
   const timetableRouteIds = new Set(
     tripFeeds.flatMap((feed) =>
       feed.kind === "trip_updates" ? (feed.timetableRouteIds ?? []) : [],
@@ -916,8 +930,11 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   );
   const trainNotices =
     timetableFeed?.kind === "trip_updates" ? timetableFeed.cancelledTrainNotices : undefined;
+  const listsTripOutage = tripFeeds.some(
+    (feed) => feed.kind === "trip_updates" && feed.timetableDuringOutage,
+  );
   const keepsTripNames =
-    boardsAddTrips || timetableFeed !== undefined || timetableRouteIds.size > 0;
+    boardsAddTrips || listsTripOutage || timetableFeed !== undefined || timetableRouteIds.size > 0;
   const declaredPlatformIds = new Set(
     opts.stations.flatMap((station) => [
       station.id,
@@ -1132,17 +1149,21 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                               Effect.try(() => {
                                 const unroutedTripIds = new Set<string>();
                                 const withdrawn = new Set<string>();
+                                const unnamed = new Set<string>();
                                 const decoded = decodeStationTripUpdates(
                                   bytes,
                                   relevantStopIds,
                                   tripRoutes,
                                   predictionOptions,
                                   (tripId) => unroutedTripIds.add(tripId),
-                                  boardsAddTrips || timetableRouteIds.size > 0
+                                  boardsAddTrips ||
+                                    listsTripOutage ||
+                                    listsUntracked ||
+                                    timetableRouteIds.size > 0
                                     ? (key) => withdrawn.add(key)
                                     : undefined,
+                                  listsUntracked ? (tripId) => unnamed.add(tripId) : undefined,
                                 );
-                                const unnamed = new Set<string>();
                                 // A timetable-only route's trips count as unnamed, so the
                                 // timetable lists them.
                                 const arrivals = decoded.filter((call) => {
@@ -1417,7 +1438,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
 
   let arrivalsCache!: ReturnType<typeof createSwrFeedCache<StationArrivalsState>>;
   // Another isolate's complete read is at least as new as this one's, and a new isolate has none.
-  const lastGoodArrivals = async (): Promise<StationArrivals> => {
+  const lastGoodArrivals = async (): Promise<
+    Pick<StationArrivalsState, "byStop" | "withdrawn">
+  > => {
     const kept =
       (await readEdgeCachedArrivals(
         opts.agencyId,
@@ -1425,8 +1448,14 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         declaredPlatformIds,
         STATION_LAST_GOOD_TTL_MS,
       ).catch(() => undefined)) ?? (await readSharedArrivals());
-    if (!kept) return arrivalsCache.peek().byStop;
-    return withoutDepartureHolds(kept.byStop);
+    if (kept) return { ...kept, byStop: withoutDepartureHolds(kept.byStop) };
+    const { byStop, withdrawn, generatedAt } = arrivalsCache.peek();
+    const age = Date.now() - generatedAt;
+    // The timetable replaces old live times, but not one the feed has cancelled.
+    return {
+      byStop: listsTripOutage && age >= OUTAGE_LAST_GOOD_MS ? new Map() : byStop,
+      withdrawn: age < TIMETABLE_HORIZON_MS ? withdrawn : undefined,
+    };
   };
   arrivalsCache =
     opts.sharedArrivals?.cache ??
@@ -1439,7 +1468,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       failureTtlMs: STATION_FEED_FAILURE_TTL_MS,
       refresh: async () => {
         const refreshed = await Effect.runPromise(refreshArrivals);
-        const previous = refreshed.stale ? await lastGoodArrivals() : new Map();
+        const previous = refreshed.stale ? (await lastGoodArrivals()).byStop : new Map();
         const retained = refreshed.retains
           ? filterStationArrivals(previous, refreshed.retains)
           : previous;
@@ -1477,7 +1506,11 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     // first request, and mark the card honestly.
     Effect.catch(() =>
       Effect.promise(lastGoodArrivals).pipe(
-        Effect.map((byStop): StationArrivalsResult => ({ byStop, stale: true })),
+        Effect.map((kept): StationArrivalsResult => ({
+          ...kept,
+          namedTripIds: undefined,
+          stale: true,
+        })),
       ),
     ),
   );
@@ -1820,7 +1853,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           ) {
             const arrivalOptions = {
               ...opts,
-              requestTimeoutMs: stopBoard?.requestTimeoutMs,
+              requestTimeoutMs,
               stopIds: new Set(station.platformIds),
               routeIds: new Set(station.departureRouteIds),
             };
@@ -2044,7 +2077,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     (feed) =>
       feed.kind === "trip_updates" &&
       (feed.scheduleOnlyPredictions === "drop-undelayed-trips" ||
-        feed.scheduleOnlyPredictions === "drop-untracked"),
+        (feed.scheduleOnlyPredictions === "drop-untracked" && feed.untrackedTrips !== "timetable")),
   );
   const normalizeRouteId = (routeId?: string): string | undefined => {
     if (!routeId) return undefined;
@@ -2378,7 +2411,11 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           callsAt,
           routeIds: [
             ...new Set(stations.flatMap((entry) => entry.departureRouteIds ?? entry.lines)),
-          ].filter((id) => timetableFeed !== undefined || timetableRouteIds.has(id)),
+          ].filter(
+            (id) =>
+              timetableRouteIds.has(id) ||
+              (timetableFeed !== undefined && (untrackedRouteIds?.has(id) ?? true)),
+          ),
           stopIds: new Set(stations.flatMap(cardStopIds)),
           now: now(),
         }).pipe(
@@ -2398,10 +2435,14 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           if (keepPrediction(call.routeId) && !opts.isClosedDayCall?.(call))
             byStop.set(call.stopId, [...(byStop.get(call.stopId) ?? []), call]);
       }
+      // With no trip feed read at all, none of its trips are named.
+      const lacksTripFeed =
+        listsTripOutage && tripArrivals.stale && tripArrivals.namedTripIds === undefined;
       const isUnread = (_: unknown, index: number) =>
-        listsOutageTimetable && stationResults[index]?.stale === true;
-      const filled =
-        webwatch?.untrackedTrips === "timetable" ? stations : stations.filter(isUnread);
+        lacksTripFeed || (listsOutageTimetable && stationResults[index]?.stale === true);
+      const listsUnnamed =
+        stopBoard && "untrackedTrips" in stopBoard && stopBoard.untrackedTrips === "timetable";
+      const filled = listsUnnamed ? stations : stations.filter(isUnread);
       if (callsAt && filled.length > 0) {
         const calls = yield* callsAt(
           [...new Set(filled.flatMap((entry) => entry.departureRouteIds ?? entry.lines))],
@@ -2419,11 +2460,14 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             }),
           ),
         );
-        const withdrawn = new Set(stationResults.flatMap((read) => [...(read.withdrawn ?? [])]));
+        const withdrawn = new Set(
+          [tripArrivals, ...stationResults].flatMap((read) => [...(read.withdrawn ?? [])]),
+        );
         const unreadStops = new Set(stations.filter(isUnread).flatMap(cardStopIds));
         const readAt = now();
         for (const call of unlistedCalls([...byStop.values()].flat(), calls, readAt)) {
-          if (withdrawn.has(call.tripId)) continue;
+          if (withdrawn.has(call.tripId) || withdrawn.has(`${call.tripId}\u0000${call.stopId}`))
+            continue;
           // A stop that was read would still list a late bus.
           if (call.predictedTime <= readAt && !unreadStops.has(call.stopId)) continue;
           if (keepPrediction(call.routeId) && !opts.isClosedDayCall?.(call))
@@ -2664,6 +2708,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         readonly routeNumber: string | undefined;
         /** The timetable says the trip ends here, so any listed row for the line outranks it. */
         readonly endsByTimetable?: true;
+        /** Nothing says the trip ends here, so only another live row for the line outranks it. */
+        readonly isAssumedArrival?: boolean;
       }[]
     >();
     // Metros and trams turn back within minutes; a commuter train or bus may go out of service.
@@ -2810,6 +2856,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           isTimetabled: prediction.isTimetabled,
           isDelayed: prediction.isDelayed,
           routeNumber: routeNumber(prediction.routeId),
+          isAssumedArrival: prediction.stopSequence === 0 && prediction.statedZeroSequence !== true,
         });
         turnaroundArrivals.set(routeKey, times);
         continue;
@@ -2935,15 +2982,19 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       const listed = [...grouped.values()].filter(
         (group) => !group.lineId || routeIdsMatch(group.lineId, id),
       );
-      const hasDepartures = listed.some(
+      const departures = listed.filter(
         (group) => group.directionId === terminus.departingDirectionId,
       );
-      if (!hasDepartures) {
+      const hasTracked = departures.some(
+        (group) => group.trackedTimes.size > 0 || group.hasDelayed === true,
+      );
+      if (!hasTracked) {
         const routeKey = lineId ?? id;
         const times = turnaroundArrivals.get(routeKey);
         for (const turnaround of times ?? []) {
           const { time, isTimetabled, routeNumber: number, endsByTimetable } = turnaround;
           if (endsByTimetable && listed.length > 0) continue;
+          if (departures.length > 0 && (isTimetabled || !turnaround.isAssumedArrival)) continue;
           const key = JSON.stringify([
             id,
             number,

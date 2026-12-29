@@ -197,9 +197,15 @@ misses most coming departures. Station boards then also list, dashed rather than
 timetabled calls in the next three hours of trips the feed doesn't name, on the days their calendar
 runs. A trip the feed names or cancels is left to the feed. A row stays ten minutes past its time, in
 case its train is late, shown as a clock time rather than "Due". Each direction keeps only its
-newest such row, so the next departures stay listed. While the trip feed can't be read the card is stale and gains no rows. The feed's trip IDs
-must be the timetable's. Reseed after declaring it, because the seed publishes the timetable it
+newest such row, so the next departures stay listed. While the trip feed can't be read the card is stale and gains no rows, unless the feed also declares
+[`timetableDuringOutage`](#sources-that-dont-answer). The feed's trip IDs must be the timetable's. Reseed after declaring it, because the seed publishes the timetable it
 reads. Nearby's route cards don't use it. [Swiftly](#swiftly) has its own form of the setting.
+
+Beside `scheduleOnlyPredictions: "drop-untracked"` it also lists, dashed, the trips that mode hides.
+**`untrackedTripRouteIds`** limits it to the named routes. Declare the regular routes there when the
+timetable also runs school-only ones on days without school, so a school route added later stays out.
+The feed still lists any trip it names. If nothing else reads the timetable, the seed publishes those
+routes alone, so a metro beside a large bus network stays small.
 
 Check how the operator cancels trips before declaring it, or a cancelled one shows as scheduled. For
 one that only says so in an alert's wording, add `cancelledTrainNotices: { "url",
@@ -494,7 +500,8 @@ before declaring this.
 With no fallback, a fix counts for eight minutes here, so a tracked trip
 survives a publisher that republishes every few minutes. An untracked trip is
 hidden even when it is running, so every station card says only tracked
-departures appear, and a failed vehicle read is partial as under `drop`.
+departures appear, and a failed vehicle read is partial as under `drop`. With
+[`untrackedTrips: "timetable"`](#gtfs-rt-quirks) the timetable lists it instead, dashed.
 
 **`unstartedTrips`** beside `drop` or `drop-untracked`, for a feed whose vehicles
 start reporting only around departure. A trip still at its first stop (sequence
@@ -633,7 +640,8 @@ every feed with `pollIntervalSeconds`, so always declare it. Per-stop JSON board
 a silent host the same way. AnyRide stop calls don't yet.
 
 Two opt-in settings suit a stop board whose server often stalls. They work on `connexionz`, `infoweb`,
-`coachtracker_boards`, `arrival_pages`, `route_stop_etas`, `rt_predictions` and `webwatch`:
+`coachtracker_boards`, `arrival_pages`, `route_stop_etas`, `rt_predictions` and `webwatch`. The first
+also works on `cadavl_swiv`, `transloc`, `passio_boards`, `etaspot` and `trip_updates`:
 
 - **`timetableDuringOutage: true`** lists the timetable while a stop's live read fails or is partial.
   Its next three hours of calls show dashed, never as live, and the board is marked stale. Live times
@@ -643,6 +651,17 @@ Two opt-in settings suit a stop board whose server often stalls. They work on `c
   the cancellations of its last read.
 - **`requestTimeoutMs`** replaces the 7.5-second limit on each request. Set it from measured answers,
   because a slower one is lost and the source is then left alone for 30 seconds.
+
+On `trip_updates`, `timetableDuringOutage` applies only while every trip feed of the agency fails, so one
+failed sector feed adds no rows. Trips the last read cancelled stay off for up to three hours in the same
+Worker instance. Reseed after declaring it, because the seed publishes the timetable it reads.
+
+`cadavl_swiv`, `transloc`, `passio_boards` and `etaspot` also take **`untrackedTrips: "timetable"`**, for a
+tracker that leaves out running buses or answers an unknown stop with an empty board. Station boards then
+list, dashed, the coming calls that no live row stands for. These boards name no timetable trip, so a
+live row stands for the call of its route and stop nearest it, within ten minutes. They can't say a trip
+is cancelled either, so record the days without service in `statedClosures` first. Reseed after
+declaring it.
 
 An agency whose alert sources all fail answers its snapshot with HTTP 200,
 `freshness: "unavailable"` and no alerts. That is never an all-clear, and an open app keeps

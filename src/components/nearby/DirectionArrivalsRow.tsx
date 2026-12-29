@@ -173,6 +173,11 @@ export function DelayedChip() {
   );
 }
 
+/** Whether a card lists timetable times, whose own note replaces "Only tracked departures appear". */
+export const listsTimetable = (card: {
+  readonly arrivals: readonly { readonly timetabledTimes?: readonly number[] }[];
+}) => card.arrivals.some((row) => (row.timetabledTimes?.length ?? 0) > 0);
+
 /** Tells riders what a dashed time means, wherever a card lists one. */
 export function TimetabledTimesNote(props: {
   readonly rows: readonly { readonly timetabledTimes?: readonly number[] }[];
