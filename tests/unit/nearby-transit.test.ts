@@ -582,27 +582,42 @@ describe("NearbyTransit grouping (ported from the former arrival-assembly servic
       first: true,
       boardable: true,
     });
-    const read = async (callsAt: NonNullable<AgencyOperationalDefaults["timetable"]>["callsAt"]) => {
+    const read = async (
+      callsAt: NonNullable<AgencyOperationalDefaults["timetable"]>["callsAt"],
+      isSaved = false,
+    ) => {
       const asked: RealtimeFetchOptions[] = [];
-      const [card] = await getNearby(
-        gates.map((gate, index) => item(gate, 100 + index)),
-        {
-          routes: new Map([["97", route97]]),
-          timetable: { callsAt },
-          realtimeSource: {
-            fetchRealtime: (_topology, options) => {
-              asked.push(options!);
-              return Effect.succeed(realtimeSnapshot("ttc", [makePrediction("g4", 0, due)]));
-            },
+      const overrides: StubOverrides = {
+        routes: new Map([["97", route97]]),
+        timetable: { callsAt },
+        realtimeSource: {
+          fetchRealtime: (_topology, options) => {
+            asked.push(options!);
+            return Effect.succeed(realtimeSnapshot("ttc", [makePrediction("g4", 0, due)]));
           },
         },
-      );
+      };
+      const across = makeStop("across-town", 43.7, ["97"]);
+      const [card] = isSaved
+        ? await getSaved(
+            { favouriteRoutes: ["97"], lat: 43.6709, lon: -79.3857 },
+            { ...overrides, stopsForRoutes: [across, ...gates] },
+          )
+        : await getNearby(
+            gates.map((gate, index) => item(gate, 100 + index)),
+            overrides,
+          );
       return { stops: [...asked[0]!.stopIdsByRoute!.get("97")!], card };
     };
 
     const chosen = await read(() => Effect.succeed([call("g3", late), call("g4", due)]));
     expect(chosen.stops).toEqual(["g1", "g3", "g4"]);
     expect(chosen.card).toMatchObject({ stopId: "g4", arrivals: [due] });
+    const saved = await read(() => Effect.succeed([call("g4", due)]), true);
+    expect(saved.stops).toEqual(["g1", "g4"]);
+    expect(saved.card).toMatchObject({ stopId: "g4", arrivals: [due] });
+    const elsewhere = await read(() => Effect.succeed([call("across-town", due)]), true);
+    expect(elsewhere.stops).toEqual(["g1", "g2"]);
     const unknown = await read(() => Effect.fail(new Error("no timetable")));
     expect(unknown.stops).toEqual(["g1", "g2", "g3"]);
   });
