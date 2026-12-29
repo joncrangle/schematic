@@ -13,6 +13,7 @@ import {
 } from "./datedSentences";
 import { DAY } from "./publishedImpactPeriod";
 import { RAISE_EXEMPT_CLAUSES } from "./rules";
+import { apartFromRunning } from "./runningClause";
 
 type Agency = Partial<Pick<AgencyManifest, "name" | "shortName" | "modes" | "alertInterpretation">>;
 
@@ -618,14 +619,17 @@ function statesStop(
     if (index > 0 && isTitleBounded() && !(isAboutOther(0) && isNamed(notice.full[index]!)))
       return false;
     const above = all[index - 1];
+    // The days that service runs are none of the days it stops.
+    const stating = (stated: string) => apartFromRunning(stated)?.stopped ?? stated;
+    const [own, heading] = [stating(text), stating(title)];
     // A day named apart from the statement starts it, and the statement may give the end.
     const days =
-      coversToday(text, today, posted) ??
+      coversToday(own, today, posted) ??
       (index > 1 && above && dateAlone.test(above)
-        ? coversToday(`${above}. ${text}`, today, posted)
+        ? coversToday(`${above}. ${own}`, today, posted)
         : undefined) ??
-      coversToday(`${title}. ${text}`, today, posted);
-    return days ?? coversToday(text, today, posted, posted) === true;
+      coversToday(`${heading}. ${own}`, today, posted);
+    return days ?? coversToday(own, today, posted, posted) === true;
   });
   return isStated && !isContradicted();
 }

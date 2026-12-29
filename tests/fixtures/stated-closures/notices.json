@@ -4289,6 +4289,24 @@
       "effect": "NO_SERVICE",
       "agencyWide": true,
       "reads": ["notice everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat",
+      "now": "2026-12-29T12:00",
+      "title": "RIDER ALERT: Winter Holiday Service",
+      "description": "Plan ahead for upcoming holiday service changes!\nNO SERVICE — ALL ROUTES\nDec. 25 — Christmas\nJan. 1 — New Year’s Day\nReview updated schedules before traveling!",
+      "reads": [
+        "notice read",
+        "2026-12-25 closed everywhere NO_SERVICE",
+        "2027-01-01 closed everywhere NO_SERVICE"
+      ]
+    },
+    {
+      "agency": "fat",
+      "now": "2026-12-29T12:00",
+      "title": "RIDER ALERT: Winter Holiday Service",
+      "description": "Plan ahead for upcoming holiday service changes!\nNO SERVICE — ALL ROUTES\nDec. 25 — Christmas\nJan. 1 — Ends at noon\nReview updated schedules before traveling!",
+      "reads": ["notice"]
     }
   ]
 }

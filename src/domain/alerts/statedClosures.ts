@@ -72,6 +72,7 @@ import {
   withoutBulletedLosses,
   withoutDayDetails,
   withoutEmoji,
+  withoutHeadedDays,
   withoutDayLabels,
   withoutJoinedDays,
   withoutSpanishCopy,
@@ -86,6 +87,7 @@ import { partClosures } from "./partClosures";
 import { periodsForAlert } from "./periods";
 import { PLACEHOLDER_ALERT_TITLE } from "./placeholderTitle";
 import { calendarCaption, DAY, readableDate } from "./publishedImpactPeriod";
+import { apartFromRunning } from "./runningClause";
 
 type Agency = Partial<
   Pick<AgencyManifest, "name" | "shortName" | "modes" | "jurisdiction" | "alertInterpretation">
@@ -1002,7 +1004,9 @@ function splitJoinedLoss(sentence: string, agency: Agency): readonly string[] {
   if (short) return [`${short.head}.`, short.loss!];
   const { head, loss } = joinedLoss.exec(sentence)?.groups ?? {};
   const subject = head && earlyEnd.exec(head)?.groups?.subject;
-  return subject && isAgencyService(subject, agency) ? [`${head}.`, loss!] : [sentence];
+  if (subject && isAgencyService(subject, agency)) return [`${head}.`, loss!];
+  const apart = apartFromRunning(sentence.replace(/[.!]$/u, ""));
+  return apart ? [`${apart.stopped}.`, `${apart.running}.`] : [sentence];
 }
 
 /** True when a sentence may say anything about a day another sentence closes. */
@@ -1522,7 +1526,9 @@ function sentenceClosures(
                                       calendar ??
                                         withDatedWeekdays(
                                           withObservedDays(
-                                            withoutSpanishCopy(withoutEmoji(carried)),
+                                            withoutSpanishCopy(
+                                              withoutHeadedDays(withoutEmoji(carried)),
+                                            ),
                                           ),
                                           now,
                                           agency.jurisdiction?.country,

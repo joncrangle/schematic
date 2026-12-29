@@ -98,7 +98,25 @@
       }
     ]
   },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://redwoodcoasttransit.org/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 300,
+      "noticeBlocks": {
+        "block": ".et_pb_slide_description",
+        "title": ".et_pb_slide_title"
+      }
+    }
+  ],
   "alertInterpretation": {
+    "lineIds": ["115", "116", "117", "118", "120", "257"],
+    "datedSentencesTimezone": "America/Los_Angeles",
     "statedClosures": [
       {
         "date": "2027-01-01",
