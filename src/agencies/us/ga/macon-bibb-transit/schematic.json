@@ -1,0 +1,657 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Vineville/Zebulon",
+      "color": "#9F4A96",
+      "points": [
+        {
+          "x": 634,
+          "y": 606
+        },
+        {
+          "x": 434,
+          "y": 406
+        },
+        {
+          "x": 234,
+          "y": 206
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "North Bibb/River Crossing",
+      "color": "#5DA899",
+      "points": [
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 540,
+          "y": 500
+        },
+        {
+          "x": 540,
+          "y": 260
+        },
+        {
+          "x": 420,
+          "y": 140
+        },
+        {
+          "x": 420,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Shurling/Walmart",
+      "color": "#D55E00",
+      "points": [
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 440
+        },
+        {
+          "x": 800,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "East Bibb/Jeffersonville Rd.",
+      "color": "#F6D965",
+      "points": [
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 860,
+          "y": 600
+        },
+        {
+          "x": 940,
+          "y": 600
+        },
+        {
+          "x": 1060,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Houston Avenue",
+      "color": "#EC999F",
+      "points": [
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 640,
+          "y": 780
+        },
+        {
+          "x": 700,
+          "y": 840
+        },
+        {
+          "x": 700,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "West Bibb/VA Clinic",
+      "color": "#337538",
+      "points": [
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 440,
+          "y": 600
+        },
+        {
+          "x": 360,
+          "y": 520
+        },
+        {
+          "x": 140,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Eisenhower/Walmart",
+      "color": "#CDCD24",
+      "points": [
+        {
+          "x": 640,
+          "y": 608
+        },
+        {
+          "x": 460,
+          "y": 608
+        },
+        {
+          "x": 360,
+          "y": 708
+        },
+        {
+          "x": 160,
+          "y": 708
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Pio Nono/Rocky Creek",
+      "color": "#5DA899",
+      "points": [
+        {
+          "x": 632,
+          "y": 600
+        },
+        {
+          "x": 632,
+          "y": 700
+        },
+        {
+          "x": 432,
+          "y": 900
+        },
+        {
+          "x": 292,
+          "y": 1040
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "terminal-station",
+      "name": "Terminal Station",
+      "x": 638,
+      "y": 602,
+      "lines": ["1", "10", "4", "8", "9", "3", "7", "6"],
+      "label": {
+        "x": 656,
+        "y": 582,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vineville-hardeman",
+      "name": "Hardeman Ave",
+      "x": 434,
+      "y": 406,
+      "lines": ["1"],
+      "label": {
+        "x": 410,
+        "y": 411,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "zebulon-walmart",
+      "name": "Zebulon Walmart",
+      "x": 234,
+      "y": 206,
+      "lines": ["1"],
+      "label": {
+        "x": 234,
+        "y": 178,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "amerson-park",
+      "name": "Amerson Park",
+      "x": 540,
+      "y": 260,
+      "lines": ["10"],
+      "label": {
+        "x": 516,
+        "y": 265,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "river-crossing",
+      "name": "River Crossing",
+      "x": 420,
+      "y": 100,
+      "lines": ["10"],
+      "label": {
+        "x": 420,
+        "y": 72,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gray-highway-walmart",
+      "name": "Walmart Gray Hwy",
+      "x": 800,
+      "y": 260,
+      "lines": ["4"],
+      "label": {
+        "x": 800,
+        "y": 232,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jeffersonville-road",
+      "name": "Jeffersonville Rd",
+      "x": 860,
+      "y": 600,
+      "lines": ["8"],
+      "label": {
+        "x": 860,
+        "y": 640,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bethune-millerfield",
+      "name": "Bethune Ave",
+      "x": 1060,
+      "y": 480,
+      "lines": ["8"],
+      "label": {
+        "x": 1060,
+        "y": 452,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "houston-ponce",
+      "name": "Houston & Ponce de Leon",
+      "x": 700,
+      "y": 840,
+      "lines": ["9"],
+      "label": {
+        "x": 724,
+        "y": 845,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "houston-chatham",
+      "name": "Houston Ave & Chatham",
+      "x": 700,
+      "y": 1040,
+      "lines": ["9"],
+      "label": {
+        "x": 700,
+        "y": 1080,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mercer-columbus",
+      "name": "Columbus Rd",
+      "x": 360,
+      "y": 520,
+      "lines": ["3"],
+      "label": {
+        "x": 360,
+        "y": 492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "va-clinic",
+      "name": "VA Clinic",
+      "x": 140,
+      "y": 520,
+      "lines": ["3"],
+      "label": {
+        "x": 140,
+        "y": 492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eisenhower-pio-nono",
+      "name": "Eisenhower Pkwy",
+      "x": 360,
+      "y": 708,
+      "lines": ["7"],
+      "label": {
+        "x": 360,
+        "y": 680,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "middle-georgia-state",
+      "name": "Middle Georgia State",
+      "x": 160,
+      "y": 708,
+      "lines": ["7"],
+      "label": {
+        "x": 160,
+        "y": 680,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rocky-creek",
+      "name": "Rocky Creek Rd",
+      "x": 432,
+      "y": 900,
+      "lines": ["6"],
+      "label": {
+        "x": 408,
+        "y": 905,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nisbet-drive",
+      "name": "Nisbet Dr",
+      "x": 292,
+      "y": 1040,
+      "lines": ["6"],
+      "label": {
+        "x": 292,
+        "y": 1080,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["terminal-station", "vineville-hardeman", "zebulon-walmart"],
+    "10": ["terminal-station", "amerson-park", "river-crossing"],
+    "4": ["terminal-station", "gray-highway-walmart"],
+    "8": ["terminal-station", "jeffersonville-road", "bethune-millerfield"],
+    "9": ["terminal-station", "houston-ponce", "houston-chatham"],
+    "3": ["terminal-station", "mercer-columbus", "va-clinic"],
+    "7": ["terminal-station", "eisenhower-pio-nono", "middle-georgia-state"],
+    "6": ["terminal-station", "rocky-creek", "nisbet-drive"]
+  },
+  "stationAliases": {
+    "id:10000": "terminal-station",
+    "id:6012": "vineville-hardeman",
+    "id:6056": "zebulon-walmart",
+    "id:412": "amerson-park",
+    "id:430": "river-crossing",
+    "id:234": "gray-highway-walmart",
+    "id:722": "jeffersonville-road",
+    "id:748": "bethune-millerfield",
+    "id:1027": "houston-ponce",
+    "id:1057": "houston-chatham",
+    "id:8031": "mercer-columbus",
+    "id:8060": "va-clinic",
+    "id:5038": "eisenhower-pio-nono",
+    "id:5063": "middle-georgia-state",
+    "id:9038": "rocky-creek",
+    "id:9062": "nisbet-drive"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 340,
+      "y": 300,
+      "color": "#9F4A96",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 480,
+      "y": 180,
+      "color": "#5DA899",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 800,
+      "y": 380,
+      "color": "#D55E00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 960,
+      "y": 580,
+      "color": "#F6D965",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 700,
+      "y": 940,
+      "color": "#EC999F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 250,
+      "y": 520,
+      "color": "#337538",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 260,
+      "y": 700,
+      "color": "#CDCD24",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 400,
+      "y": 940,
+      "color": "#5DA899",
+      "textColor": "#000000"
+    }
+  ],
+  "cornerInsertions": [],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1120,
+      "minY": 12,
+      "maxY": 1140
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -83.7587,
+    "refLonEast": -83.5706,
+    "refXWest": 98,
+    "refXEast": 957,
+    "refLatNorth": 32.9233,
+    "refLatSouth": 32.7864,
+    "refYNorth": -39,
+    "refYSouth": 930
+  },
+  "stationIndex": [
+    {
+      "id": "412",
+      "schematicId": "amerson-park",
+      "name": "Amerson Park",
+      "lat": 32.874035,
+      "lon": -83.659004,
+      "lines": ["10"],
+      "platformIds": ["412"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "748",
+      "schematicId": "bethune-millerfield",
+      "name": "Bethune Ave",
+      "lat": 32.8639688998214,
+      "lon": -83.5706156612063,
+      "lines": ["8"],
+      "platformIds": ["748"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "8031",
+      "schematicId": "mercer-columbus",
+      "name": "Columbus Rd",
+      "lat": 32.8295267165199,
+      "lon": -83.6722151549016,
+      "lines": ["3"],
+      "platformIds": ["8031"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "eisenhower-pio-nono",
+      "schematicId": "eisenhower-pio-nono",
+      "name": "Eisenhower Pkwy",
+      "lat": 32.814869809213,
+      "lon": -83.6750435184376,
+      "lines": ["7"],
+      "platformIds": ["5038", "NOSIGN011"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "6012",
+      "schematicId": "vineville-hardeman",
+      "name": "Hardeman Ave",
+      "lat": 32.8406789680206,
+      "lon": -83.6443700046867,
+      "lines": ["1"],
+      "platformIds": ["6012"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "1027",
+      "schematicId": "houston-ponce",
+      "name": "Houston & Ponce de Leon",
+      "lat": 32.8069675897969,
+      "lon": -83.6483262580759,
+      "lines": ["9"],
+      "platformIds": ["1027"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "1057",
+      "schematicId": "houston-chatham",
+      "name": "Houston Ave & Chatham",
+      "lat": 32.7869571402304,
+      "lon": -83.6582520428158,
+      "lines": ["9"],
+      "platformIds": ["1057"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "722",
+      "schematicId": "jeffersonville-road",
+      "name": "Jeffersonville Rd",
+      "lat": 32.8494861333517,
+      "lon": -83.6007471312125,
+      "lines": ["8"],
+      "platformIds": ["722"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "5063",
+      "schematicId": "middle-georgia-state",
+      "name": "Middle Georgia State",
+      "lat": 32.8084915025043,
+      "lon": -83.7317787350375,
+      "lines": ["7"],
+      "platformIds": ["5063"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "9062",
+      "schematicId": "nisbet-drive",
+      "name": "Nisbet Dr",
+      "lat": 32.7885704406728,
+      "lon": -83.7146190160719,
+      "lines": ["6"],
+      "platformIds": ["9062"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "430",
+      "schematicId": "river-crossing",
+      "name": "River Crossing",
+      "lat": 32.923311,
+      "lon": -83.714262,
+      "lines": ["10"],
+      "platformIds": ["430"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "9038",
+      "schematicId": "rocky-creek",
+      "name": "Rocky Creek Rd",
+      "lat": 32.7863594797635,
+      "lon": -83.6764174500583,
+      "lines": ["6"],
+      "platformIds": ["9038"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "10000",
+      "schematicId": "terminal-station",
+      "name": "Terminal Station",
+      "lat": 32.8330215625388,
+      "lon": -83.625044564232,
+      "lines": ["1", "10", "3", "4", "6", "7", "8", "9"],
+      "platformIds": ["10000"],
+      "departureRouteIds": ["1", "10", "11", "3", "4", "5", "6", "7", "8", "9"]
+    },
+    {
+      "id": "8060",
+      "schematicId": "va-clinic",
+      "name": "VA Clinic",
+      "lat": 32.832699,
+      "lon": -83.74399,
+      "lines": ["3"],
+      "platformIds": ["8060"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "234",
+      "schematicId": "gray-highway-walmart",
+      "name": "Walmart Gray Hwy",
+      "lat": 32.8636837334744,
+      "lon": -83.6101694662907,
+      "lines": ["4"],
+      "platformIds": ["234"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "6056",
+      "schematicId": "zebulon-walmart",
+      "name": "Zebulon Walmart",
+      "lat": 32.8825503275768,
+      "lon": -83.7586681833326,
+      "lines": ["1"],
+      "platformIds": ["6056"],
+      "departureRouteIds": ["1"]
+    }
+  ]
+}

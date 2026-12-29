@@ -1243,6 +1243,8 @@ import chathamAreaTransitManifestRaw from "./us/ga/chatham-area-transit/manifest
 import chathamAreaTransitSchematicRaw from "./us/ga/chatham-area-transit/schematic.json";
 import breezeTransitManifestRaw from "./us/fl/breeze-transit/manifest.json";
 import breezeTransitSchematicRaw from "./us/fl/breeze-transit/schematic.json";
+import maconBibbTransitManifestRaw from "./us/ga/macon-bibb-transit/manifest.json";
+import maconBibbTransitSchematicRaw from "./us/ga/macon-bibb-transit/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1898,4 +1900,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(oshkoshGoManifestRaw, oshkoshGoSchematicRaw),
   lazyDefinition(chathamAreaTransitManifestRaw, chathamAreaTransitSchematicRaw),
   lazyDefinition(breezeTransitManifestRaw, breezeTransitSchematicRaw),
+  lazyDefinition(maconBibbTransitManifestRaw, maconBibbTransitSchematicRaw),
 ];
