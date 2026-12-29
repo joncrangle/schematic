@@ -92,6 +92,8 @@
       },
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["021R", "022R", "023R"],
         "url": "https://gtfs.edmonton.ca/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb",
         "format": "protobuf",
         "pollIntervalSeconds": 30,

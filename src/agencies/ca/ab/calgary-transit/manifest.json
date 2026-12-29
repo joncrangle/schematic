@@ -88,6 +88,8 @@
       },
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["201", "202"],
         "url": "https://data.calgary.ca/download/gs4m-mdc2/application/octet-stream",
         "format": "protobuf",
         "pollIntervalSeconds": 30

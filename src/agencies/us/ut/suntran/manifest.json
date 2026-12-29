@@ -102,6 +102,7 @@
       },
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
         "url": "https://data.peaktransit.com/gtfsrt/164/TripUpdate.pb",
         "format": "protobuf",
         "tripDirectionSource": "static",
