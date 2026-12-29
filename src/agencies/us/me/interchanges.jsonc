@@ -77,6 +77,23 @@
     ]
   },
   {
+    "id": "citylink-lewiston-auburn-flixbus-us-oakstreet",
+    "endpoints": [
+      {
+        "agencyId": "citylink-lewiston-auburn",
+        "stationName": "Oak Street Bus Station",
+        "stationId": "oak-street"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Lewiston Bus Stop",
+        "feedStopIds": [
+          "57218808-8506-4f8e-8c2f-832959540ce9"
+        ]
+      }
+    ]
+  },
+  {
     "id": "community-connector-flixbus-us-umaineunion",
     "endpoints": [
       {

@@ -1257,6 +1257,8 @@ import gobgManifestRaw from "./us/ky/gobg/manifest.json";
 import gobgSchematicRaw from "./us/ky/gobg/schematic.json";
 import washingtonCountyTransitManifestRaw from "./us/md/washington-county-transit/manifest.json";
 import washingtonCountyTransitSchematicRaw from "./us/md/washington-county-transit/schematic.json";
+import citylinkLewistonAuburnManifestRaw from "./us/me/citylink-lewiston-auburn/manifest.json";
+import citylinkLewistonAuburnSchematicRaw from "./us/me/citylink-lewiston-auburn/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1919,4 +1921,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(golineManifestRaw, golineSchematicRaw),
   lazyDefinition(gobgManifestRaw, gobgSchematicRaw),
   lazyDefinition(washingtonCountyTransitManifestRaw, washingtonCountyTransitSchematicRaw),
+  lazyDefinition(citylinkLewistonAuburnManifestRaw, citylinkLewistonAuburnSchematicRaw),
 ];
