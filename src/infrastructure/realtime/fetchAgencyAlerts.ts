@@ -34,6 +34,7 @@ import { omitRepublishedNotices } from "./republishedNotices";
 import { withSharedReading } from "~/domain/alerts/riderWording";
 import { DEFAULT_UI_LOCALE, normalizeLocale, type UiLocale } from "~/domain/locale";
 import { noticePartialLoss } from "~/domain/alerts/frenchPartialLoss";
+import { namedRouteLoss } from "~/domain/alerts/namedRouteLoss";
 import { readableNotice, withStatedStarts } from "~/domain/alerts/postedDay";
 import { runModes, stoppedModes } from "~/domain/alerts/wholeServiceStop";
 import { isAlertSourceActive } from "./alertSourceActivity";
@@ -475,9 +476,11 @@ export function fetchAgencyAlerts(
           now,
         ).includes("bus"),
       );
-    // A French notice may lose only a line, which goes by a name its page has no ID for.
+    // A notice may lose only some lines, which go by names its page has no ID for.
     const losesLines = combined.alerts.some(
-      (alert) => (noticePartialLoss(alert)?.lines.length ?? 0) > 0,
+      (alert) =>
+        (noticePartialLoss(alert)?.lines.length ?? 0) > 0 ||
+        namedRouteLoss([alert.title, alert.description ?? ""], now, options.timeZone) !== undefined,
     );
     const seededRoutes =
       (stopsBuses || losesLines) && options.getRouteNames

@@ -123,6 +123,11 @@ it.each([
   ["All ETA service will be suspended on December 25"],
   ["There will be no ETA service on Friday"],
   ["No buses will operate on Friday, December 25"],
+  // The days that service runs are none of the days it stops.
+  [
+    "GoElm will not operate Christmas Day, Dec. 25, but will run with normal weekday service on Christmas Eve and normal Saturday service Dec. 26.",
+  ],
+  ["Buses will run on December 24, but will not operate on December 25"],
 ])("closes only the stated day of %j", async (text) => {
   const days = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26"];
   const ratings = await Promise.all(
@@ -177,6 +182,57 @@ it.each([
   const texts = [`${name} is closed today due to weather.`, smaller];
   const ratings = texts.map((text) => rate("Weather alert", text, now, ["bus"], name));
   expect(await Promise.all(ratings)).toEqual(["severe", "degraded"]);
+});
+
+describe("a loss worded for the routes it lists", () => {
+  const interpret = (description: string, day = "2026-12-22") => {
+    const now = Date.parse(`${day}T17:00:00Z`);
+    const { alerts } = interpretSnapshot(
+      {
+        header: { version: "test", timestamp: now },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [{ id: "a", title: "Rider alert", description, startsAt: 0, updatedAt: now }],
+      },
+      {
+        agencyId: "fictional",
+        now,
+        manifest: { name: "Elm Transit", timezone: timeZone },
+        schematic: {
+          stations: [],
+          lines: ["1", "20", "199"].map((id) => ({
+            id: `r${id}`,
+            name: `Route ${id}`,
+            color: "#000000",
+            points: [],
+          })),
+        },
+      },
+    );
+    return alerts.map(({ severity, scope, affectedRouteIds = [] }) =>
+      [severity, scope, ...affectedRouteIds].join(" "),
+    );
+  };
+
+  it("reaches those routes alone, until the day the notice is dated has passed", () => {
+    const notice =
+      "Tuesday, December 22, 2026\nLimited service resumes today:\nLocal routes: Noon–5pm\nRoutes 20 and 199: No service today\nRegular service is expected to resume Wednesday, December 23.";
+    const lost = "severe route r20 r199";
+    expect(interpret(notice)).toEqual([lost]);
+    expect(interpret(notice, "2026-12-23")).toEqual(["normal route r20 r199"]);
+    // A later update may mean a later "today".
+    const updated = notice.replace("Limited", "Updated December 23, 2026\nLimited");
+    expect(interpret(updated, "2026-12-23")).toEqual([lost]);
+  });
+
+  it.each([
+    "Routes 1, 20 and 199: No service today",
+    "Route 20: No service today\nAll service is suspended.",
+    "No service today except Route 20",
+    "Route 20: No service today\nOther routes are not running.",
+  ])("stays network-wide where more may be lost: %j", (notice) => {
+    expect(interpret(notice)).toEqual(["severe network"]);
+  });
 });
 
 describe("a stop of one mode", () => {

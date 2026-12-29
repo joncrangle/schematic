@@ -53,6 +53,14 @@ function compile() {
       String.raw`(?<loss>(?<![\p{L}\d] )${noService}) on ?:\s*(?<days>(?:[-*\u2022]\s*${WEEKDAY},? ${calendarDay}(?: \(${HOLIDAY}\))?(?:\s+|$))+)`,
       "giu",
     ),
+    /** "No service - all routes", heading the days it is about. */
+    allRoutesLoss:
+      /^(?<loss>no (?:(?:bus|transit) )?service) ?[:\u2013\u2014-] ?(?:on )?all routes:?$/iu,
+    /** A day and the holiday it is, alone on a line. */
+    headedDay: new RegExp(
+      String.raw`^(?:[-*\u2022] ?)?(?<date>(?:${WEEKDAY},? )?${calendarDay})(?: ?[:\u2013\u2014-] ?(?<holiday>${HOLIDAY})| \((?<beside>${HOLIDAY})\))?$`,
+      "iu",
+    ),
     bulletedDay: new RegExp(
       String.raw`(?<date>${WEEKDAY},? ${calendarDay})(?: \((?<holiday>${HOLIDAY})\))?`,
       "giu",
@@ -451,6 +459,30 @@ export function withoutBulletedLosses(text: string): string {
     );
     return `\n${sentences.join("\n")}\n`;
   });
+}
+
+/**
+ * Gives each day listed under "No service - all routes" its own sentence. A line right under them
+ * that names another day may be one more of them, so the list then stays as it is.
+ */
+export function withoutHeadedDays(text: string): string {
+  if (!/\bservice ?[:\u2013\u2014-] ?(?:on )?all routes\b/iu.test(text)) return text;
+  const { allRoutesLoss, headedDay, ownDate } = wording();
+  const lines = text.split(/\r?\n/u).filter((line) => line.trim());
+  const at = lines.findIndex((line) => allRoutesLoss.test(plain(line)));
+  const loss = allRoutesLoss.exec(plain(lines[at] ?? ""))?.groups?.loss;
+  if (!loss) return text;
+  const withoutStops = (line = "") => plain(line).replace(/(?<=\p{L})\.(?= )/gu, "");
+  const days: string[] = [];
+  for (const line of lines.slice(at + 1)) {
+    const { date, holiday, beside } = headedDay.exec(withoutStops(line))?.groups ?? {};
+    if (!date) break;
+    const name = holiday ?? beside;
+    days.push(`${loss.toLowerCase().replace("n", "N")} on ${name ? `${name}, ` : ""}${date}.`);
+  }
+  const rest = lines.slice(at + 1 + days.length);
+  if (days.length === 0 || ownDate.test(withoutStops(rest[0]))) return text;
+  return [...lines.slice(0, at), ...days, ...rest].join("\n");
 }
 
 /** Gives each day of "No service on Dec. 25 & 26, 2026, and on Jan. 1, 2027" its own sentence. */
