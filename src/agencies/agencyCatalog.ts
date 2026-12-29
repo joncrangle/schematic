@@ -911,6 +911,8 @@ import dctaManifestRaw from "./us/tx/dcta/manifest.json";
 import dctaSchematicRaw from "./us/tx/dcta/schematic.json";
 import gopgcManifestRaw from "./us/md/gopgc/manifest.json";
 import gopgcSchematicRaw from "./us/md/gopgc/schematic.json";
+import miamiBeachTrolleyManifestRaw from "./us/fl/miami-beach-trolley/manifest.json";
+import miamiBeachTrolleySchematicRaw from "./us/fl/miami-beach-trolley/schematic.json";
 import kayakPublicTransitManifestRaw from "./us/or/kayak-public-transit/manifest.json";
 import kayakPublicTransitSchematicRaw from "./us/or/kayak-public-transit/schematic.json";
 import lincolnCountyTransitManifestRaw from "./us/or/lincoln-county-transit/manifest.json";
@@ -1611,6 +1613,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(neoTransitManifestRaw, neoTransitSchematicRaw),
   lazyDefinition(dctaManifestRaw, dctaSchematicRaw),
   lazyDefinition(gopgcManifestRaw, gopgcSchematicRaw),
+  lazyDefinition(miamiBeachTrolleyManifestRaw, miamiBeachTrolleySchematicRaw),
   lazyDefinition(kayakPublicTransitManifestRaw, kayakPublicTransitSchematicRaw),
   lazyDefinition(yamhillCountyTransitManifestRaw, yamhillCountyTransitSchematicRaw),
   lazyDefinition(bentonAreaTransitManifestRaw, bentonAreaTransitSchematicRaw),

@@ -1173,6 +1173,1080 @@
     ]
   },
   {
+    "id": "miami-beach-trolley-miami-dade-transit-17thstmeridianave-4a45a7954454",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "17th St & Meridian Ave",
+        "stationId": "meridian-17th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "17 ST & MERIDIAN AV",
+        "feedStopIds": [
+          "2882",
+          "2889",
+          "2890"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-17thstmeridianave-5e7cb5562908",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "17th St & Meridian Ave",
+        "stationId": "meridian-17th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "MERIDIAN AV@LINCOLN RD",
+        "feedStopIds": [
+          "10212"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-17thstmeridianave-624d500c684e",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "17th St & Meridian Ave",
+        "stationId": "meridian-17th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "17 ST & MERIDIAN AV",
+        "feedStopIds": [
+          "2883",
+          "2884",
+          "2888"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-17thstmeridianave-8b0419c530e0",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "17th St & Meridian Ave",
+        "stationId": "meridian-17th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "MERIDIAN AV & LINCOLN RD",
+        "feedStopIds": [
+          "10211"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-41ststmeridianave-d1cf4cafa115",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "41st St & Meridian Ave",
+        "stationId": "meridian-41st"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "41 ST & MERIDIAN AV",
+        "feedStopIds": [
+          "2796",
+          "2910",
+          "2911",
+          "622",
+          "718"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-41ststmeridianave-dccfb38e56f9",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "41st St & Meridian Ave",
+        "stationId": "meridian-41st"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "41 ST & MERIDIAN AV",
+        "feedStopIds": [
+          "685",
+          "687",
+          "727",
+          "734"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-71ststbiarritzdr",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "71st St & Biarritz Dr",
+        "stationId": "normandy-isle"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "71 ST & BIARRITZ DR",
+        "feedStopIds": [
+          "2921",
+          "2922",
+          "2937",
+          "2938"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-71ststdr-3efc6d5531b3",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "71st St & Bay Dr",
+        "stationId": "bay-drive"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "71 ST & BAY DR",
+        "feedStopIds": [
+          "2927"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-71ststdr-acb9479e3cac",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "71st St & Bay Dr",
+        "stationId": "bay-drive"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NORMANDY DR & BAY DR",
+        "feedStopIds": [
+          "2926",
+          "2932",
+          "2933"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-altonrd14thst-d428b550081a",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Alton Rd & 14th St",
+        "stationId": "alton-14th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "ALTON RD & 14 ST",
+        "feedStopIds": [
+          "2786",
+          "2835",
+          "2836"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-altonrd14thst-f63304798ab0",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Alton Rd & 14th St",
+        "stationId": "alton-14th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "ALTON RD & 14 ST",
+        "feedStopIds": [
+          "2784",
+          "2785",
+          "2837"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-altonrd19thst-22ba664e1bf7",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Alton Rd & 19th St",
+        "stationId": "alton-19th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "ALTON RD & 19 ST",
+        "feedStopIds": [
+          "2788",
+          "2789",
+          "2893"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-altonrd19thst-3ceba451c3e2",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Alton Rd & 19th St",
+        "stationId": "alton-19th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "ALTON RD & 17 ST",
+        "feedStopIds": [
+          "12020",
+          "12021",
+          "2787",
+          "2834",
+          "719"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-altonrd19thst-7f45128ccb70",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Alton Rd & 19th St",
+        "stationId": "alton-19th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "ALTON RD & DADE BD",
+        "feedStopIds": [
+          "2886",
+          "726",
+          "9888"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-altonrd19thst-a71dab1b84b6",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Alton Rd & 19th St",
+        "stationId": "alton-19th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "ALTON RD & DADE BD",
+        "feedStopIds": [
+          "10394",
+          "11382",
+          "2832",
+          "2833",
+          "2907",
+          "746"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-altonrd2ndst-023a86f6a315",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Alton Rd & 2nd St",
+        "stationId": "alton-2nd"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "ALTON RD & 2 ST",
+        "feedStopIds": [
+          "2778",
+          "2841",
+          "725"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-altonrd2ndst-1e26b6d33354",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Alton Rd & 2nd St",
+        "stationId": "alton-2nd"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "ALTON RD & 2 ST",
+        "feedStopIds": [
+          "674"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-altonrd8thst-10699966b054",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Alton Rd & 8th St",
+        "stationId": "alton-8th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "ALTON RD & 8 ST",
+        "feedStopIds": [
+          "2839",
+          "2840",
+          "625",
+          "627"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-altonrd8thst-5c3c3caa2605",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Alton Rd & 8th St",
+        "stationId": "alton-8th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "ALTON RD & 8 ST",
+        "feedStopIds": [
+          "11047",
+          "2780",
+          "2781",
+          "2782",
+          "2838"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave21stst-0990860fc96c",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 21st St",
+        "stationId": "collins-21st"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "23 ST & LIBERTY AV",
+        "feedStopIds": [
+          "10395",
+          "11379",
+          "2892"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave21stst-2390563ab554",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 21st St",
+        "stationId": "collins-21st"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "COLLINS AV & 23 ST",
+        "feedStopIds": [
+          "2624",
+          "2694",
+          "2695"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave21stst-2e32156a8715",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 21st St",
+        "stationId": "collins-21st"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "COLLINS AV & 23 ST",
+        "feedStopIds": [
+          "10532"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave21stst-42cd456c17bf",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 21st St",
+        "stationId": "collins-21st"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "COLLINS AV & 21 ST",
+        "feedStopIds": [
+          "2622",
+          "2715",
+          "9887"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave21stst-bfda4b35d564",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 21st St",
+        "stationId": "collins-21st"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "COLLINS AV & 22 ST",
+        "feedStopIds": [
+          "2623"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave29thst-10e54ee721a7",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 29th St",
+        "stationId": "collins-29th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "COLLINS AV@29 ST",
+        "feedStopIds": [
+          "2626",
+          "2627",
+          "2628",
+          "2629",
+          "2689"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave29thst-d36a06428749",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 29th St",
+        "stationId": "collins-29th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "INDIAN CREEK DR & 29 ST",
+        "feedStopIds": [
+          "2625",
+          "2690",
+          "2691",
+          "2692"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave53rdst-7932c8908544",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 53rd St",
+        "stationId": "collins-53rd"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "COLLINS AV & # 5333",
+        "feedStopIds": [
+          "2642",
+          "2643",
+          "2676",
+          "2677"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave53rdst-974a1d1a18dd",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 53rd St",
+        "stationId": "collins-53rd"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "COLLINS AV & # 5313",
+        "feedStopIds": [
+          "2640",
+          "2641",
+          "2678"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave63rdst-820a30251c9c",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 63rd St",
+        "stationId": "collins-63rd"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "INDIAN CREEK DR & 63 ST",
+        "feedStopIds": [
+          "2671",
+          "2672"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave63rdst-f121af70e3b2",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 63rd St",
+        "stationId": "collins-63rd"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "COLLINS AV & 63 ST",
+        "feedStopIds": [
+          "2648",
+          "2649"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave67thst",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 67th St",
+        "stationId": "collins-67th",
+        "feedStopIds": [
+          "301",
+          "302",
+          "345",
+          "346"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "71 St & Collins Av",
+        "stationId": "71-st",
+        "feedStopIds": [
+          "10541",
+          "2669",
+          "2928",
+          "2930",
+          "2931",
+          "663",
+          "667",
+          "738"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "miami-beach-trolley": {
+        "dx": -78.6,
+        "dy": -28
+      },
+      "miami-dade-transit": {
+        "dx": -71.45,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave76thst-007d75c70a35",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 76th St",
+        "stationId": "collins-76th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "COLLINS AV & 76 ST",
+        "feedStopIds": [
+          "2654"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave76thst-08ad5abc4227",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 76th St",
+        "stationId": "collins-76th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "COLLINS AV & 77 ST",
+        "feedStopIds": [
+          "2655",
+          "2656"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave76thst-8f0eef8b6551",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 76th St",
+        "stationId": "collins-76th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "HARDING AV & 75 ST",
+        "feedStopIds": [
+          "2667",
+          "2854"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave76thst-b3ae5b5106c2",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 76th St",
+        "stationId": "collins-76th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "HARDING AV & 77 ST",
+        "feedStopIds": [
+          "2665",
+          "2666"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave85thst-bd2303cd178f",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 85th St",
+        "stationId": "collins-85th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "HARDING AV & 87 ST",
+        "feedStopIds": [
+          "2661"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave85thst-c4b0f0eb544e",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 85th St",
+        "stationId": "collins-85th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "COLLINS AV & 85 ST",
+        "feedStopIds": [
+          "2658",
+          "2659"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave85thst-f7e6a3f0b56b",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 85th St",
+        "stationId": "collins-85th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "HARDING AV & 85 ST",
+        "feedStopIds": [
+          "2662",
+          "2663"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-collinsave85thst-fede0cfe16c4",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Collins Ave & 85th St",
+        "stationId": "collins-85th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "COLLINS AV & 87 ST",
+        "feedStopIds": [
+          "2660",
+          "9319"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-dadeblvdconventioncenterdr",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Dade Blvd & Convention Center Dr",
+        "stationId": "dade-convention"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "MERIDIAN AV@19ST",
+        "feedStopIds": [
+          "10480"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-hardingave72ndst",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Harding Ave & 72nd St",
+        "stationId": "harding-72nd"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "COLLINS AV & 72 ST",
+        "feedStopIds": [
+          "2653"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-hawthorneave81stst",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Hawthorne Ave & 81st St",
+        "stationId": "hawthorne-81st"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "HAWTHORNE AV & 81 ST",
+        "feedStopIds": [
+          "2860",
+          "2862"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-lincolnrdwashingtonave",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Lincoln Rd & Washington Ave",
+        "stationId": "lincoln-washington",
+        "feedStopIds": [
+          "100",
+          "101",
+          "102",
+          "161",
+          "190",
+          "191",
+          "196",
+          "200",
+          "245",
+          "246",
+          "247",
+          "248",
+          "249",
+          "288",
+          "289"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "Lincoln Rd & Washington Av",
+        "stationId": "lincoln-road",
+        "feedStopIds": [
+          "2620",
+          "2699",
+          "2712",
+          "2713",
+          "2764",
+          "2881",
+          "2891",
+          "360",
+          "363",
+          "624",
+          "628"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "miami-beach-trolley": {
+        "dx": -82.6,
+        "dy": -28
+      },
+      "miami-dade-transit": {
+        "dx": -71.45,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-mauricegibbmemorialpark",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Maurice Gibb Memorial Park",
+        "stationId": "maurice-gibb"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "PURDY AVE & DADE BLVD",
+        "feedStopIds": [
+          "11383",
+          "2896"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-mtsinaihospital",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Mt. Sinai Hospital",
+        "stationId": "mount-sinai",
+        "feedStopIds": [
+          "225",
+          "226"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "Mt. Sinai Hospital",
+        "feedStopIds": [
+          "2955",
+          "623"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-southpointedrwashingtonave-2c416edc169a",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "South Pointe Dr & Washington Ave",
+        "stationId": "south-pointe"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "WASHINGTON AV & SOUTH POINTE DR",
+        "feedStopIds": [
+          "10563",
+          "2700",
+          "2701",
+          "2774",
+          "2775"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-southpointedrwashingtonave-78199a3294c8",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "South Pointe Dr & Washington Ave",
+        "stationId": "south-pointe"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "SOUTH POINTE DR & WASHINGTON AV",
+        "feedStopIds": [
+          "2864"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-venetianmarina",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Venetian Marina",
+        "stationId": "venetian-marina"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "N BAYSHORE DR",
+        "feedStopIds": [
+          "11620",
+          "11647",
+          "7880",
+          "7882"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-washingtonave13thst-a926461cfc53",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Washington Ave & 13th St",
+        "stationId": "washington-13th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "WASHINGTON AV & 13 ST",
+        "feedStopIds": [
+          "2708",
+          "2709",
+          "2768"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-washingtonave13thst-cd64a2147be7",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Washington Ave & 13th St",
+        "stationId": "washington-13th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "WASHINGTON AV & 13 ST",
+        "feedStopIds": [
+          "2710",
+          "2766",
+          "2767"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-washingtonave5thst-4a348caa6ae5",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Washington Ave & 5th St",
+        "stationId": "washington-5th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "WASHINGTON AV & 5 ST",
+        "feedStopIds": [
+          "2702",
+          "2772",
+          "2773",
+          "2870"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-washingtonave5thst-a10bc14cc4ab",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Washington Ave & 5th St",
+        "stationId": "washington-5th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "WASHINGTON AV & 5 ST",
+        "feedStopIds": [
+          "2703",
+          "2771"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-washingtonave9thst-809db2442320",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Washington Ave & 9th St",
+        "stationId": "washington-9th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "WASHINGTON AV & 9 ST",
+        "feedStopIds": [
+          "2705",
+          "2706",
+          "2769",
+          "2770"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-beach-trolley-miami-dade-transit-washingtonave9thst-975185ae4a93",
+    "endpoints": [
+      {
+        "agencyId": "miami-beach-trolley",
+        "stationName": "Washington Ave & 9th St",
+        "stationId": "washington-9th"
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "WASHINGTON AV & 9 ST",
+        "feedStopIds": [
+          "10098",
+          "2707"
+        ]
+      }
+    ]
+  },
+  {
     "id": "miami-dade-transit-tri-rail-hialeahmarket",
     "endpoints": [
       {
