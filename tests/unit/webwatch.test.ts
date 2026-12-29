@@ -169,16 +169,25 @@ it("splits a hub into bounded requests and says when some stops went unread", as
     call(`0-${index}`, 6, { stopId: `P${index}` }),
   );
   const whole = await read(hub, {});
-  expect([whole.requests.map((stops) => stops.length), whole.partial]).toEqual([[60, 20], false]);
+  // The requests go out together, so either may arrive first.
+  const sizes = whole.requests.map((stops) => stops.length).sort((a, b) => a - b);
+  expect([sizes, whole.partial]).toEqual([[20, 60], false]);
   const cut = await read(hub, {}, 2);
   expect([cut.requests.length, cut.partial]).toEqual([1, true]);
 });
 
-it("asks for a mapped stop by the tracker's own number", async () => {
-  const { feed, options, requests } = tracker([call("0-north", 6)], {});
-  await fetchWebWatchArrivals(
+it("asks for a mapped stop by the tracker's own number, and counts an unmapped one unread", async () => {
+  const calls = [call("0-north", 6), call("0-far", 9, { stopId: "Q" })];
+  const { feed, options, requests } = tracker(calls, {});
+  const { partial } = await fetchWebWatchArrivals(
     { ...feed, stopIds: { P: 306 } },
-    { ...options, routeIds: new Set(["7"]), stopIds: new Set(["P"]) },
+    { ...options, routeIds: new Set(["7"]), stopIds: new Set(["P", "Q"]) },
   );
-  expect(requests[0]!.map(({ stopID }) => stopID)).toEqual([306, 306]);
+  expect(requests.flat().map(({ stopID }) => stopID)).toEqual([306, 306]);
+  expect(partial).toBe(true);
+  const unmapped = await fetchWebWatchArrivals(
+    { ...feed, stopIds: { P: 306 } },
+    { ...options, routeIds: new Set(["7"]), stopIds: new Set(["Q"]) },
+  );
+  expect([unmapped.arrivals, unmapped.partial]).toEqual([[], true]);
 });
