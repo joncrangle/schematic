@@ -949,6 +949,38 @@
           "stationId": "jamaica-bus-terminal"
         }
       ]
+    },
+    {
+      "id": "downtown-connection-mta-bus-mta-subway-gatewayplaza",
+      "endpoints": [
+        {
+          "agencyId": "downtown-connection",
+          "stationName": "Gateway Plaza",
+          "stationId": "gateway-plaza"
+        },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "SOUTH END AV/ALBANY ST",
+          "feedStopIds": ["403399", "803108"]
+        },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Chambers St / West Broadway",
+          "stationId": "chambers-broadway",
+          "feedStopIds": ["137N", "137S"]
+        }
+      ]
+    },
+    {
+      "id": "mta-bus-mta-subway-wallst",
+      "endpoints": [
+        {
+          "agencyId": "mta-bus",
+          "stationName": "BROADWAY/RECTOR ST",
+          "feedStopIds": ["400170", "404189", "404202"]
+        },
+        { "agencyId": "mta-subway", "stationName": "Wall St", "feedStopIds": ["419N", "419S"] }
+      ]
     }
   ],
   "exclusions": [],
