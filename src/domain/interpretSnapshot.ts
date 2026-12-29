@@ -908,15 +908,23 @@ function routesNamedIn(
   alert: AlertWording,
   routeNames: AlertInterpretationConfig["routeNames"] = {},
 ): string[] {
-  // The day in "January 1" is not Route 1.
+  // The day in "January 1" is not Route 1, nor is the "26" of "December 24 to 26".
   const dates = new RegExp(
-    String.raw` ${MONTH} \d{1,2}(?: (?:and|to|through) \d{1,2})*(?= )`,
+    String.raw` ${MONTH} (?:\d{1,2}|x+)(?: (?:and|to|through) \d{1,2})*(?= )`,
     "gu",
   );
-  const words = withoutOtherNumbers(`${alert.title}\n${alert.description ?? ""}`);
-  const text = ` ${nameTokens(words)} `.replace(dates, " ");
+  const read = (words: string) => ` ${nameTokens(words)} `.replace(dates, " ");
+  const published = `${alert.title}\n${alert.description ?? ""}`;
+  const text = read(published);
+  // Only a name that is a bare number can be mistaken for a time. An "x" stands where each digit
+  // was, or "Dec 28 - 8" would leave "Dec 8".
+  const numbers = read(withoutOtherNumbers(published).replaceAll("\u0000", "x"));
   return Object.entries(routeNames)
-    .filter(([, names]) => names.some((name) => text.includes(` ${nameTokens(name)} `)))
+    .filter(([, names]) =>
+      names.some((name) =>
+        (/^\d+$/u.test(name) ? numbers : text).includes(` ${nameTokens(name)} `),
+      ),
+    )
     .map(([id]) => id);
 }
 
