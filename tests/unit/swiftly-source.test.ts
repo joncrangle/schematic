@@ -31,6 +31,7 @@ function setup(
   feedOptions: {
     readonly originEstimates?: "timetable" | "timetable-trip";
     readonly untrackedTrips?: "timetable";
+    readonly liveWithinMinutes?: number;
   } = {},
 ) {
   const feed: RealtimeFeedConfig = {
@@ -245,6 +246,49 @@ describe("Swiftly JSON through Core ports", () => {
     ).toEqual([
       ["t1", undefined, false, true],
       ["t2", "12", true, undefined],
+    ]);
+  });
+  it("lists a trip's own timetable time past the feed's live limit", async () => {
+    const at = (minutes: number) => now / 1000 + minutes * 60;
+    const row = (tripId: string, minutes: number) => ({
+      ...prediction,
+      tripId,
+      vehicleId: tripId,
+      time: at(minutes),
+    });
+    const { options } = setup(
+      [row("near", 9), row("far", 11), row("late", 12), row("unlisted", 13)],
+      [],
+      { liveWithinMinutes: 10 },
+    );
+    const call = (tripId: string, minutes: number) => ({
+      tripId,
+      routeId: "r1",
+      stopId: "s1",
+      stopSequence: 1,
+      time: at(minutes) * 1000,
+      first: false,
+      boardable: true,
+    });
+    const calls = [call("near", 14), call("far", 15), call("far", 75), call("late", -1)];
+    const source = createGenericGtfsRealtimeSource({
+      ...options,
+      getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
+        callsAt: () => Effect.succeed(calls),
+      }),
+    });
+    const { arrivals } = await Effect.runPromise(source.fetchRealtime(topology));
+    expect(
+      arrivals.map((arrival) => [
+        arrival.tripId,
+        Math.round((arrival.predictedTime - now) / 60_000),
+        arrival.isRealtime,
+      ]),
+    ).toEqual([
+      ["near", 9, true],
+      ["far", 15, false],
+      ["late", 12, false],
+      ["unlisted", 13, false],
     ]);
   });
   it("rejects malformed successful responses rather than claiming an empty fleet", async () => {

@@ -1168,6 +1168,11 @@ a trip that starts partway along the route stays live. Nothing is hidden. LA Met
 on 2026-12-24, five of seven northbound A Line trains left Downtown Long Beach 8 to 11 minutes early
 while the feed still timed them by the timetable at the next station.
 
+Set `liveWithinMinutes` where estimates that far ahead are worse than the timetable. Past it, a tracked
+trip lists its own timetable time, dashed. A trip whose timetable time has passed, or that the
+timetable lacks, keeps its estimate, also dashed. Near estimates stay live. The agency then needs
+published static schedules, so check its trip IDs match `stop_times.txt`.
+
 ## Fleet Integrations
 
 `fleet_integrations` reads the public fleet tracker JSON document at its declared
