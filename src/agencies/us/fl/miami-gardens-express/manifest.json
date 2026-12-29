@@ -1,0 +1,140 @@
+{
+  "id": "miami-gardens-express",
+  "name": "Miami Gardens Express",
+  "shortName": "MG Express",
+  "serviceArea": "Miami Gardens, Florida",
+  "brandColor": "#0674FE",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 25.96601,
+      "maxLat": 25.976,
+      "minLon": -80.292,
+      "maxLon": -80.195
+    },
+    {
+      "minLat": 25.963,
+      "maxLat": 25.966,
+      "minLon": -80.24599,
+      "maxLon": -80.195
+    },
+    {
+      "minLat": 25.963,
+      "maxLat": 25.966,
+      "minLon": -80.292,
+      "maxLon": -80.24901
+    },
+    {
+      "minLat": 25.94471,
+      "maxLat": 25.96299,
+      "minLon": -80.292,
+      "maxLon": -80.195
+    },
+    {
+      "minLat": 25.94251,
+      "maxLat": 25.9447,
+      "minLon": -80.292,
+      "maxLon": -80.21481
+    },
+    {
+      "minLat": 25.9395,
+      "maxLat": 25.9425,
+      "minLon": -80.24499,
+      "maxLon": -80.195
+    },
+    {
+      "minLat": 25.9395,
+      "maxLat": 25.9425,
+      "minLon": -80.292,
+      "maxLon": -80.24801
+    },
+    {
+      "minLat": 25.92281,
+      "maxLat": 25.93949,
+      "minLon": -80.292,
+      "maxLon": -80.195
+    },
+    {
+      "minLat": 25.9198,
+      "maxLat": 25.9228,
+      "minLon": -80.292,
+      "maxLon": -80.21771
+    },
+    {
+      "minLat": 25.908,
+      "maxLat": 25.91979,
+      "minLon": -80.292,
+      "maxLon": -80.195
+    }
+  ],
+  "focus": {
+    "lat": 25.9435,
+    "lon": -80.2437
+  },
+  "cityPresets": [
+    {
+      "name": "Miami Gardens City Hall",
+      "lat": 25.9435,
+      "lon": -80.2437
+    },
+    {
+      "name": "NW 183rd Street & 37th Avenue",
+      "lat": 25.9405,
+      "lon": -80.2607
+    },
+    {
+      "name": "NW 199th Street & 7th Avenue",
+      "lat": 25.9568,
+      "lon": -80.2149
+    }
+  ],
+  "popularSurfaceRoutes": ["74849", "74850", "74851", "76721"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Miami Gardens; Trillium Solutions, Inc.; Swiftly",
+    "url": "https://www.miamigardens-fl.gov/233/Miami-Gardens-Express",
+    "license": "No explicit data licence or reuse terms were found. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "City of Miami Gardens GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/miamigardens-fl-us/miamigardens-fl-us.zip",
+        "cacheFileName": "miami-gardens-express-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0674FE",
+    "defaultTextColor": "#000000"
+  },
+  "routeShortNames": {
+    "76721": "D"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/miami-gardens",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable"
+      }
+    ]
+  }
+}

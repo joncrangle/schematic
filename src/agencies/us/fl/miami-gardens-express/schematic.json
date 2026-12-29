@@ -1,0 +1,963 @@
+{
+  "viewBoxWidth": 1950,
+  "viewBoxHeight": 1720,
+  "lines": [
+    {
+      "id": "74849",
+      "name": "Route A – Blue",
+      "color": "#0674FE",
+      "points": [
+        {
+          "x": 800,
+          "y": 900
+        },
+        {
+          "x": 800,
+          "y": 1100
+        },
+        {
+          "x": 1100,
+          "y": 1100
+        },
+        {
+          "x": 1200,
+          "y": 1200
+        },
+        {
+          "x": 1380,
+          "y": 1200
+        },
+        {
+          "x": 1600,
+          "y": 980
+        },
+        {
+          "x": 1600,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "74850",
+      "name": "Route B – Orange",
+      "color": "#FFAA01",
+      "points": [
+        {
+          "x": 800,
+          "y": 900
+        },
+        {
+          "x": 800,
+          "y": 1400
+        },
+        {
+          "x": 700,
+          "y": 1500
+        },
+        {
+          "x": 500,
+          "y": 1500
+        },
+        {
+          "x": 250,
+          "y": 1250
+        },
+        {
+          "x": 250,
+          "y": 1200
+        },
+        {
+          "x": 550,
+          "y": 900
+        },
+        {
+          "x": 800,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "74851",
+      "name": "Route C – Red",
+      "color": "#FE0000",
+      "points": [
+        {
+          "x": 800,
+          "y": 900
+        },
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 900,
+          "y": 200
+        },
+        {
+          "x": 1500,
+          "y": 200
+        },
+        {
+          "x": 1600,
+          "y": 300
+        },
+        {
+          "x": 1600,
+          "y": 600
+        },
+        {
+          "x": 1350,
+          "y": 600
+        },
+        {
+          "x": 1250,
+          "y": 700
+        },
+        {
+          "x": 1250,
+          "y": 900
+        },
+        {
+          "x": 800,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "76721",
+      "name": "Route D – Green",
+      "color": "#00A539",
+      "points": [
+        {
+          "x": 800,
+          "y": 900
+        },
+        {
+          "x": 800,
+          "y": 1100
+        },
+        {
+          "x": 950,
+          "y": 1100
+        },
+        {
+          "x": 1000,
+          "y": 1050
+        },
+        {
+          "x": 1000,
+          "y": 900
+        },
+        {
+          "x": 350,
+          "y": 900
+        },
+        {
+          "x": 250,
+          "y": 800
+        },
+        {
+          "x": 250,
+          "y": 650
+        },
+        {
+          "x": 300,
+          "y": 600
+        },
+        {
+          "x": 450,
+          "y": 600
+        },
+        {
+          "x": 450,
+          "y": 300
+        },
+        {
+          "x": 550,
+          "y": 200
+        },
+        {
+          "x": 700,
+          "y": 200
+        },
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 900
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "city-hall",
+      "name": "City Hall",
+      "x": 800,
+      "y": 900,
+      "lines": ["74849", "74850", "74851", "76721"],
+      "label": {
+        "x": 818,
+        "y": 934,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw27-177",
+      "name": "NW 27th Ave & 177th St",
+      "x": 800,
+      "y": 1080,
+      "lines": ["74849", "74850", "76721"],
+      "label": {
+        "x": 773,
+        "y": 1080,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "parent-academy",
+      "name": "The Parent Academy",
+      "x": 950,
+      "y": 1100,
+      "lines": ["74849", "76721"],
+      "label": {
+        "x": 950,
+        "y": 1138,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-dade-library",
+      "name": "North Dade Regional Library",
+      "x": 1000,
+      "y": 900,
+      "lines": ["74851", "76721"],
+      "label": {
+        "x": 1000,
+        "y": 870,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "social-security",
+      "name": "Social Security Administration",
+      "x": 1275,
+      "y": 1200,
+      "lines": ["74849"],
+      "label": {
+        "x": 1275,
+        "y": 1238,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 1600,
+      "y": 980,
+      "lines": ["74849"],
+      "label": {
+        "x": 1627,
+        "y": 980,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw2-191",
+      "name": "NW 2nd Ave & 191st St",
+      "x": 1600,
+      "y": 780,
+      "lines": ["74849"],
+      "label": {
+        "x": 1627,
+        "y": 780,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walgreens-199",
+      "name": "NW 199th St & 1st Ave",
+      "x": 1600,
+      "y": 600,
+      "lines": ["74849", "74851"],
+      "label": {
+        "x": 1627,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw199-7",
+      "name": "NW 199th St & 7th Ave",
+      "x": 1350,
+      "y": 600,
+      "lines": ["74849", "74851"],
+      "label": {
+        "x": 1350,
+        "y": 570,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hard-rock-stadium",
+      "name": "Hard Rock Stadium",
+      "x": 1070,
+      "y": 600,
+      "lines": ["74849"],
+      "label": {
+        "x": 1070,
+        "y": 570,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nw27-199",
+      "name": "NW 27th Ave & 199th St",
+      "x": 800,
+      "y": 600,
+      "lines": ["74849", "74851", "76721"],
+      "label": {
+        "x": 773,
+        "y": 600,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nw27-191",
+      "name": "Wells Fargo NW 27th Ave",
+      "x": 800,
+      "y": 740,
+      "lines": ["74849", "74851", "76721"],
+      "label": {
+        "x": 773,
+        "y": 740,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nw27-207",
+      "name": "NW 27th Ave & 207th St",
+      "x": 800,
+      "y": 400,
+      "lines": ["74851", "76721"],
+      "label": {
+        "x": 827,
+        "y": 400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw211-32",
+      "name": "NW 211th St & 32nd Ave",
+      "x": 625,
+      "y": 200,
+      "lines": ["76721"],
+      "label": {
+        "x": 625,
+        "y": 170,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nw37-199",
+      "name": "NW 37th Ave & 199th St",
+      "x": 450,
+      "y": 600,
+      "lines": ["76721"],
+      "label": {
+        "x": 450,
+        "y": 638,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nw42-191",
+      "name": "NW 42nd Ave & 191st St",
+      "x": 250,
+      "y": 750,
+      "lines": ["76721"],
+      "label": {
+        "x": 223,
+        "y": 750,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nw183-37",
+      "name": "NW 183rd St & 37th Ave",
+      "x": 480,
+      "y": 900,
+      "lines": ["76721"],
+      "label": {
+        "x": 480,
+        "y": 870,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nw183-30",
+      "name": "NW 183rd St & 30th Ave",
+      "x": 640,
+      "y": 900,
+      "lines": ["74850", "76721"],
+      "label": {
+        "x": 640,
+        "y": 938,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "county-line",
+      "name": "County Line Shelter",
+      "x": 1000,
+      "y": 200,
+      "lines": ["74851"],
+      "label": {
+        "x": 1000,
+        "y": 170,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walden-pond",
+      "name": "Hamlet at Walden Pond",
+      "x": 1250,
+      "y": 200,
+      "lines": ["74851"],
+      "label": {
+        "x": 1250,
+        "y": 238,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "us441-215",
+      "name": "US 441 & NW 215th St",
+      "x": 1480,
+      "y": 200,
+      "lines": ["74851"],
+      "label": {
+        "x": 1480,
+        "y": 170,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "norland-high",
+      "name": "Norland Senior High",
+      "x": 1250,
+      "y": 760,
+      "lines": ["74851"],
+      "label": {
+        "x": 1277,
+        "y": 760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw12-183",
+      "name": "NW 12th Ave & 183rd St",
+      "x": 1250,
+      "y": 900,
+      "lines": ["74851"],
+      "label": {
+        "x": 1250,
+        "y": 938,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nw159-27",
+      "name": "NW 159th St & 27th Ave",
+      "x": 800,
+      "y": 1300,
+      "lines": ["74850"],
+      "label": {
+        "x": 827,
+        "y": 1300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw32-151",
+      "name": "NW 32nd Ave & 151st St",
+      "x": 600,
+      "y": 1500,
+      "lines": ["74850"],
+      "label": {
+        "x": 600,
+        "y": 1538,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "florida-memorial",
+      "name": "Florida Memorial University",
+      "x": 400,
+      "y": 1400,
+      "lines": ["74850"],
+      "label": {
+        "x": 373,
+        "y": 1400,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nw54-167",
+      "name": "NW 54th Ave & 167th St",
+      "x": 250,
+      "y": 1230,
+      "lines": ["74850"],
+      "label": {
+        "x": 223,
+        "y": 1230,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nw175-39",
+      "name": "NW 175th St & 39th Ave",
+      "x": 400,
+      "y": 1050,
+      "lines": ["74850"],
+      "label": {
+        "x": 373,
+        "y": 1050,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "74849": [
+      "city-hall",
+      "nw27-177",
+      "parent-academy",
+      "social-security",
+      "walmart",
+      "nw2-191",
+      "walgreens-199",
+      "nw199-7",
+      "hard-rock-stadium",
+      "nw27-199",
+      "nw27-191"
+    ],
+    "74850": [
+      "city-hall",
+      "nw27-177",
+      "nw159-27",
+      "nw32-151",
+      "florida-memorial",
+      "nw54-167",
+      "nw175-39",
+      "nw183-30"
+    ],
+    "74851": [
+      "city-hall",
+      "nw27-191",
+      "nw27-199",
+      "nw27-207",
+      "county-line",
+      "walden-pond",
+      "us441-215",
+      "walgreens-199",
+      "nw199-7",
+      "norland-high",
+      "nw12-183",
+      "north-dade-library"
+    ],
+    "76721": [
+      "city-hall",
+      "nw27-177",
+      "parent-academy",
+      "north-dade-library",
+      "nw183-30",
+      "nw183-37",
+      "nw42-191",
+      "nw37-199",
+      "nw211-32",
+      "nw27-207",
+      "nw27-199",
+      "nw27-191"
+    ]
+  },
+  "stationAliases": {
+    "id:4161052": "city-hall",
+    "id:4160948": "nw27-177",
+    "id:4161028": "parent-academy",
+    "id:4161044": "north-dade-library",
+    "id:4161054": "social-security",
+    "id:4161030": "walmart",
+    "id:4161072": "nw2-191",
+    "id:4160959": "walgreens-199",
+    "id:4161082": "nw199-7",
+    "id:4161085": "hard-rock-stadium",
+    "id:4161088": "nw27-199",
+    "id:4161024": "nw27-199",
+    "id:4161010": "nw27-199",
+    "id:4161086": "nw27-191",
+    "id:4160960": "nw27-207",
+    "id:4161067": "nw27-207",
+    "id:4160989": "nw211-32",
+    "id:4161060": "nw37-199",
+    "id:4160950": "nw42-191",
+    "id:4160986": "nw183-37",
+    "id:4160987": "nw183-30",
+    "id:4161071": "nw183-30",
+    "id:4160995": "county-line",
+    "id:4161026": "walden-pond",
+    "id:4160945": "us441-215",
+    "id:4161057": "norland-high",
+    "id:4160968": "nw12-183",
+    "id:4161019": "nw159-27",
+    "id:4161035": "nw32-151",
+    "id:4161032": "florida-memorial",
+    "id:4160978": "nw54-167",
+    "id:4160956": "nw175-39"
+  },
+  "badges": [
+    {
+      "line": "74849",
+      "num": "A",
+      "x": 1523,
+      "y": 1103,
+      "color": "#0674FE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "74850",
+      "num": "B",
+      "x": 777,
+      "y": 1470,
+      "color": "#FFAA01",
+      "textColor": "#000000"
+    },
+    {
+      "line": "74851",
+      "num": "C",
+      "x": 1567,
+      "y": 430,
+      "color": "#FE0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "76721",
+      "num": "D",
+      "x": 417,
+      "y": 420,
+      "color": "#00A539",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1874,
+      "minY": 0,
+      "maxY": 1710
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.2885,
+    "refLonEast": -80.203,
+    "refXWest": 250,
+    "refXEast": 1600,
+    "refLatNorth": 25.9717,
+    "refLatSouth": 25.9119,
+    "refYNorth": 200,
+    "refYSouth": 1500
+  },
+  "stationIndex": [
+    {
+      "id": "4161052",
+      "schematicId": "city-hall",
+      "name": "City Hall",
+      "lat": 25.943465,
+      "lon": -80.2436914,
+      "lines": ["74849", "74850", "74851", "76721"],
+      "platformIds": ["4161052"],
+      "departureRouteIds": ["74849", "74850", "74851", "76721"]
+    },
+    {
+      "id": "4160995",
+      "schematicId": "county-line",
+      "name": "County Line Shelter",
+      "lat": 25.971724,
+      "lon": -80.243958,
+      "lines": ["74851"],
+      "platformIds": ["4160995"],
+      "departureRouteIds": ["74851"]
+    },
+    {
+      "id": "4161032",
+      "schematicId": "florida-memorial",
+      "name": "Florida Memorial University",
+      "lat": 25.917609,
+      "lon": -80.268411,
+      "lines": ["74850"],
+      "platformIds": ["4161032"],
+      "departureRouteIds": ["74850"]
+    },
+    {
+      "id": "4161026",
+      "schematicId": "walden-pond",
+      "name": "Hamlet at Walden Pond",
+      "lat": 25.96802613,
+      "lon": -80.21874154,
+      "lines": ["74851"],
+      "platformIds": ["4161026"],
+      "departureRouteIds": ["74851"]
+    },
+    {
+      "id": "4161085",
+      "schematicId": "hard-rock-stadium",
+      "name": "Hard Rock Stadium",
+      "lat": 25.954579,
+      "lon": -80.238596,
+      "lines": ["74849"],
+      "platformIds": ["4161085"],
+      "departureRouteIds": ["74849"]
+    },
+    {
+      "id": "4161057",
+      "schematicId": "norland-high",
+      "name": "Norland Senior High",
+      "lat": 25.94869262000003,
+      "lon": -80.22142110399994,
+      "lines": ["74851"],
+      "platformIds": ["4161057"],
+      "departureRouteIds": ["74851"]
+    },
+    {
+      "id": "4161044",
+      "schematicId": "north-dade-library",
+      "name": "North Dade Regional Library",
+      "lat": 25.94121272,
+      "lon": -80.24165536,
+      "lines": ["74851", "76721"],
+      "platformIds": ["4161044"],
+      "departureRouteIds": ["74851", "76721"]
+    },
+    {
+      "id": "4160968",
+      "schematicId": "nw12-183",
+      "name": "NW 12th Ave & 183rd St",
+      "lat": 25.942273,
+      "lon": -80.221335,
+      "lines": ["74851"],
+      "platformIds": ["4160968"],
+      "departureRouteIds": ["74851"]
+    },
+    {
+      "id": "4161019",
+      "schematicId": "nw159-27",
+      "name": "NW 159th St & 27th Ave",
+      "lat": 25.9191393,
+      "lon": -80.2452235,
+      "lines": ["74850"],
+      "platformIds": ["4161019"],
+      "departureRouteIds": ["74850"]
+    },
+    {
+      "id": "4160956",
+      "schematicId": "nw175-39",
+      "name": "NW 175th St & 39th Ave",
+      "lat": 25.932853,
+      "lon": -80.265204,
+      "lines": ["74850"],
+      "platformIds": ["4160956"],
+      "departureRouteIds": ["74850"]
+    },
+    {
+      "id": "nw183-30",
+      "schematicId": "nw183-30",
+      "name": "NW 183rd St & 30th Ave",
+      "lat": 25.940894312287483,
+      "lon": -80.25021181658953,
+      "lines": ["74850", "76721"],
+      "platformIds": ["4160987", "4161071"],
+      "departureRouteIds": ["74850", "76721"]
+    },
+    {
+      "id": "4160986",
+      "schematicId": "nw183-37",
+      "name": "NW 183rd St & 37th Ave",
+      "lat": 25.940461,
+      "lon": -80.260688,
+      "lines": ["76721"],
+      "platformIds": ["4160986"],
+      "departureRouteIds": ["76721"]
+    },
+    {
+      "id": "4160959",
+      "schematicId": "walgreens-199",
+      "name": "NW 199th St & 1st Ave",
+      "lat": 25.957448699000054,
+      "lon": -80.20304302399995,
+      "lines": ["74849", "74851"],
+      "platformIds": ["4160959"],
+      "departureRouteIds": ["74849", "74851"]
+    },
+    {
+      "id": "4161082",
+      "schematicId": "nw199-7",
+      "name": "NW 199th St & 7th Ave",
+      "lat": 25.956808,
+      "lon": -80.214924,
+      "lines": ["74849", "74851"],
+      "platformIds": ["4161082"],
+      "departureRouteIds": ["74849", "74851"]
+    },
+    {
+      "id": "4160989",
+      "schematicId": "nw211-32",
+      "name": "NW 211th St & 32nd Ave",
+      "lat": 25.967842,
+      "lon": -80.254748,
+      "lines": ["76721"],
+      "platformIds": ["4160989"],
+      "departureRouteIds": ["76721"]
+    },
+    {
+      "id": "4160948",
+      "schematicId": "nw27-177",
+      "name": "NW 27th Ave & 177th St",
+      "lat": 25.935139,
+      "lon": -80.245191,
+      "lines": ["74849", "74850", "76721"],
+      "platformIds": ["4160948"],
+      "departureRouteIds": ["74849", "74850", "76721"]
+    },
+    {
+      "id": "nw27-199",
+      "schematicId": "nw27-199",
+      "name": "NW 27th Ave & 199th St",
+      "lat": 25.956652804000043,
+      "lon": -80.24581128899996,
+      "lines": ["74849", "74851", "76721"],
+      "platformIds": ["4161010", "4161024", "4161088"],
+      "departureRouteIds": ["74849", "74851", "76721"]
+    },
+    {
+      "id": "nw27-207",
+      "schematicId": "nw27-207",
+      "name": "NW 27th Ave & 207th St",
+      "lat": 25.963713,
+      "lon": -80.24675,
+      "lines": ["74851", "76721"],
+      "platformIds": ["4160960", "4161067"],
+      "departureRouteIds": ["74851", "76721"]
+    },
+    {
+      "id": "4161072",
+      "schematicId": "nw2-191",
+      "name": "NW 2nd Ave & 191st St",
+      "lat": 25.95010741988719,
+      "lon": -80.20534817418091,
+      "lines": ["74849"],
+      "platformIds": ["4161072"],
+      "departureRouteIds": ["74849"]
+    },
+    {
+      "id": "4161035",
+      "schematicId": "nw32-151",
+      "name": "NW 32nd Ave & 151st St",
+      "lat": 25.911877,
+      "lon": -80.252183,
+      "lines": ["74850"],
+      "platformIds": ["4161035"],
+      "departureRouteIds": ["74850"]
+    },
+    {
+      "id": "4161060",
+      "schematicId": "nw37-199",
+      "name": "NW 37th Ave & 199th St",
+      "lat": 25.953758,
+      "lon": -80.261892,
+      "lines": ["76721"],
+      "platformIds": ["4161060"],
+      "departureRouteIds": ["76721"]
+    },
+    {
+      "id": "4160950",
+      "schematicId": "nw42-191",
+      "name": "NW 42nd Ave & 191st St",
+      "lat": 25.947647,
+      "lon": -80.269707,
+      "lines": ["76721"],
+      "platformIds": ["4160950"],
+      "departureRouteIds": ["76721"]
+    },
+    {
+      "id": "4160978",
+      "schematicId": "nw54-167",
+      "name": "NW 54th Ave & 167th St",
+      "lat": 25.924765,
+      "lon": -80.288456,
+      "lines": ["74850"],
+      "platformIds": ["4160978"],
+      "departureRouteIds": ["74850"]
+    },
+    {
+      "id": "4161054",
+      "schematicId": "social-security",
+      "name": "Social Security Administration",
+      "lat": 25.929801,
+      "lon": -80.220682,
+      "lines": ["74849"],
+      "platformIds": ["4161054"],
+      "departureRouteIds": ["74849"]
+    },
+    {
+      "id": "4161028",
+      "schematicId": "parent-academy",
+      "name": "The Parent Academy",
+      "lat": 25.934002212000053,
+      "lon": -80.23882218899996,
+      "lines": ["74849", "76721"],
+      "platformIds": ["4161028"],
+      "departureRouteIds": ["74849", "76721"]
+    },
+    {
+      "id": "4160945",
+      "schematicId": "us441-215",
+      "name": "US 441 & NW 215th St",
+      "lat": 25.97221,
+      "lon": -80.206299,
+      "lines": ["74851"],
+      "platformIds": ["4160945"],
+      "departureRouteIds": ["74851"]
+    },
+    {
+      "id": "4161030",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 25.93697047,
+      "lon": -80.20635084,
+      "lines": ["74849"],
+      "platformIds": ["4161030"],
+      "departureRouteIds": ["74849"]
+    },
+    {
+      "id": "4161086",
+      "schematicId": "nw27-191",
+      "name": "Wells Fargo NW 27th Ave",
+      "lat": 25.95221029,
+      "lon": -80.24601553,
+      "lines": ["74849", "74851", "76721"],
+      "platformIds": ["4161086"],
+      "departureRouteIds": ["74849", "76721"]
+    }
+  ]
+}
