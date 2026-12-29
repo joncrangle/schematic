@@ -215,13 +215,47 @@ export function namesStationInWords(
   return pattern.test(alert.title) || pattern.test(alert.description ?? "");
 }
 
-/** Whether a suspension's followers are pushed it by its words alone, whichever routes it names. */
-function isPushedByWords(alert: AgencyAlert, stationName: string): boolean {
-  return (
-    alert.severity === "severe" &&
-    alert.kind !== "accessibility" &&
-    // Every language's copy reads alike, as its pushes do.
-    namesStationInWords(alert.sharedText ? { ...alert, ...alert.sharedText } : alert, stationName)
+/** Every station is matched against the same notices, so each list's own are picked once. */
+const severeStationNotices = new WeakMap<
+  readonly AgencyAlert[],
+  readonly { readonly alert: AgencyAlert; readonly words: string }[]
+>();
+
+/** The suspensions whose words alone push a station's followers, whichever routes they name. */
+function pushedByWords(
+  alerts: readonly AgencyAlert[],
+  stationName: string,
+): ReadonlySet<AgencyAlert> {
+  let notices = severeStationNotices.get(alerts);
+  if (!notices) {
+    notices = alerts.flatMap((alert) => {
+      if (
+        alert.severity !== "severe" ||
+        alert.kind === "accessibility" ||
+        alert.kind === "upcoming" ||
+        alert.lifecycle !== "active"
+      ) {
+        return [];
+      }
+      // Every language's copy reads alike, as its pushes do.
+      const { title, description } = { ...alert, ...alert.sharedText };
+      const words = `${title}\n${description ?? ""}`.toLowerCase();
+      return words.includes("station") ? [{ alert, words }] : [];
+    });
+    severeStationNotices.set(alerts, notices);
+  }
+  const name = stationName.toLowerCase();
+  return new Set(
+    notices
+      .filter(
+        ({ alert, words }) =>
+          words.includes(name) &&
+          namesStationInWords(
+            alert.sharedText ? { ...alert, ...alert.sharedText } : alert,
+            stationName,
+          ),
+      )
+      .map(({ alert }) => alert),
   );
 }
 
@@ -426,7 +460,6 @@ export function isStationInAlertSpan(
   // Degraded network notices stay off station cards: they describe no particular station.
   if (isSevereNetworkDisruption(alert)) return true;
   if (routes && servesAny(routes, routeWideRoutes(alert))) return true;
-  if (isPushedByWords(alert, stationName)) return true;
   const key = alertStationKey(stationName);
   const references = alertDisplayStationReferences(alert);
   const stationMatches = references.some((station) =>
@@ -603,6 +636,11 @@ export const STATUS_RANK: Record<StationStatusDisplay["text"], number> = {
   "No Service": 3,
 };
 
+const SERVICE_DELAY: StationStatusDisplay = {
+  text: "Service Delay",
+  color: "text-warning-400",
+};
+
 /** A station card's notices and status, read over every route serving the station. */
 export function readStationCard(
   alerts: readonly AgencyAlert[] | undefined,
@@ -611,18 +649,26 @@ export function readStationCard(
   routes: StationRoutes,
 ): { readonly alerts: readonly AgencyAlert[]; readonly status: StationStatusDisplay } {
   const { id, lines } = station;
-  const card = filterStationAlerts(alerts, id, stationName, lines, routes);
+  const linked = filterStationAlerts(alerts, id, stationName, lines, routes);
+  const named = pushedByWords(alerts ?? [], stationName);
+  const reached = new Set([...linked, ...named]);
+  const card =
+    reached.size > linked.length ? (alerts ?? []).filter((alert) => reached.has(alert)) : linked;
   const drawn = getStationOverallStatus(
     filterStationAlerts(alerts, id, stationName, lines),
     lines,
     id,
     stationName,
   );
-  const served = getStationOverallStatus(card, lines, id, stationName, routes);
+  const served = getStationOverallStatus(linked, lines, id, stationName, routes);
   // Undrawn routes only ever worsen what the drawn lines already report.
+  const status = STATUS_RANK[served.text] > STATUS_RANK[drawn.text] ? served : drawn;
+  // Words alone may only mention the station, as in "Buses still run at Union Station".
+  const mentioned = card.length > linked.length;
   return {
     alerts: card,
-    status: STATUS_RANK[served.text] > STATUS_RANK[drawn.text] ? served : drawn,
+    status:
+      mentioned && STATUS_RANK[status.text] < STATUS_RANK["Service Delay"] ? SERVICE_DELAY : status,
   };
 }
 
@@ -646,7 +692,6 @@ export function getStationOverallStatus(
   const relevantAlerts = stationAlerts.filter((alert) => {
     if (alert.kind === "accessibility") return false;
     if (!stationId || isSevereNetworkDisruption(alert) || reachesByRoute(alert)) return true;
-    if (isPushedByWords(alert, stationName ?? "")) return true;
     const hasExplicitStationTarget = alert.targets?.some((target) => target.station?.stationId);
     return (
       !hasExplicitStationTarget || alertStationRouteImpact(alert, stationId, stationName).matched
@@ -685,7 +730,7 @@ export function getStationOverallStatus(
       if (hasStationWideSevere || allLinesSevere) {
         return { text: "No Service", color: "text-destructive" };
       }
-      return { text: "Service Delay", color: "text-warning-400" };
+      return SERVICE_DELAY;
     }
 
     return { text: "No Service", color: "text-destructive" };
@@ -693,7 +738,7 @@ export function getStationOverallStatus(
 
   // A delay outranks a slow zone, so one never hides the other.
   if (relevantAlerts.some((a) => a.severity === "degraded" && a.kind !== "slow-service")) {
-    return { text: "Service Delay", color: "text-warning-400" };
+    return SERVICE_DELAY;
   }
   if (relevantAlerts.some((alert) => alert.kind === "slow-service")) {
     return { text: "Reduced Speed Zone", color: "text-warning-400" };

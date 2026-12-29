@@ -278,13 +278,10 @@ describe("station alert filtering", () => {
       startsAt: 0,
       updatedAt: 0,
     };
+    // Words may only mention a station, so even its one line's card reads no worse than a delay.
+    const union = { id: "union", lines: ["1"] };
     const card = (alerts: readonly AgencyAlert[]) =>
-      readStationCard(
-        alerts,
-        { id: "union", lines: ["1", "2"] },
-        "Union",
-        stationRoutes({ id: "union", lines: ["1", "2"] }),
-      );
+      readStationCard(alerts, union, "Union", stationRoutes(union));
     expect(card([closure]).status.text).toBe("Service Delay");
     // A stop the notice resolved elsewhere outranks its words.
     const elsewhere = [{ stationId: "king", stationName: "King" }];
