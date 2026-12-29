@@ -12,7 +12,7 @@ import { decodeGtfsRealtimeFeed } from "./gtfsRealtimeDecoder";
  * A train the feed doesn't name may still be running late, so its row outlasts its time. On
  * 2026-12-28 Metra left out trains that were up to 9.8 minutes late at stops they had yet to reach.
  */
-const LATE_MS = 10 * 60_000;
+export const LATE_MS = 10 * 60_000;
 
 const NUMBERS = String.raw`#?\d+(?:(?:\s*,\s*|\s*&\s*|\s+)(?:and\s+)?#?\d+)*`;
 /**

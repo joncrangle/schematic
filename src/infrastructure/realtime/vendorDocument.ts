@@ -12,7 +12,15 @@ export interface VendorOptions {
   readonly getSecret?: (name: string) => string | undefined;
   /** Null skips the shared edge copy, whose two calls a read of many documents can't afford. */
   readonly edgeCache?: null;
+  /** How long a request may take, for a server that stalls or is slow. */
+  readonly requestTimeoutMs?: number;
 }
+/** Outlasts the poll it waits on, so the reader learns why the poll failed. */
+export const readTimeoutMs = ({
+  requestTimeoutMs,
+}: Pick<VendorOptions, "requestTimeoutMs">): number =>
+  requestTimeoutMs === undefined ? 8000 : requestTimeoutMs + 500;
+
 /** Cache dynamic vendor requests with the same byte limits and failure policy as declared feeds. */
 export async function readVendorDocument(
   options: VendorOptions,
@@ -35,6 +43,7 @@ export async function readVendorDocument(
         url,
         pollIntervalSeconds: request.interval ?? 30,
         requestsPerMinute: request.requestsPerMinute,
+        timeoutMs: options.requestTimeoutMs,
       },
     ],
     options,
@@ -69,7 +78,12 @@ export async function readVendorDocument(
           mapError: (cause) => cause,
         },
       ],
-      { fetch: pollingFetch, getSecret: options.getSecret, attempts: 1, timeoutMs: 8000 },
+      {
+        fetch: pollingFetch,
+        getSecret: options.getSecret,
+        attempts: 1,
+        timeoutMs: readTimeoutMs(options),
+      },
     ),
   );
   if (!result.usable.length) throw result.firstError ?? new Error("Incomplete vendor document");

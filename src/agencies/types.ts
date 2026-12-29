@@ -1239,6 +1239,16 @@ const realtimeFeedCommonFields = {
   devProxyPrefix: Schema.optional(NonBlankStringSchema),
 };
 
+/** For feeds that answer one stop at a time and are matched to the published timetable. */
+const stopBoardFields = {
+  ...requestTimeoutField,
+  /**
+   * While a stop's live read fails, its board lists the timetable's calls, never as live, beside
+   * live times up to three minutes old.
+   */
+  timetableDuringOutage: Schema.optional(Schema.Literal(true)),
+};
+
 const IdSuffixPatternSchema = NonBlankStringSchema.check(
   Schema.makeFilter((value) => {
     try {
@@ -1935,6 +1945,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
+    ...stopBoardFields,
     kind: Schema.Literal("infoweb"),
     format: Schema.Literal("json"),
     /** Zone of the planner's times, which are seconds of the local day. */
@@ -1948,6 +1959,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
+    ...stopBoardFields,
     kind: Schema.Literal("coachtracker_boards"),
     format: Schema.Literal("json"),
     /** Tracker route ID to static route ID. Other routes on a board are left out. */
@@ -1965,6 +1977,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
+    ...stopBoardFields,
     kind: Schema.Literal("arrival_pages"),
     format: Schema.Literal("html"),
     /** Zone of the page's times. */
@@ -1975,6 +1988,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
+    ...stopBoardFields,
     kind: Schema.Literal("route_stop_etas"),
     format: Schema.Literal("json"),
     /** Zone of the service's clock times. */
@@ -1983,6 +1997,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
+    ...stopBoardFields,
     kind: Schema.Literal("rt_predictions"),
     format: Schema.Literal("json"),
     /** The key travels in the address, so the address must be encrypted. */
@@ -2034,6 +2049,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
+    ...stopBoardFields,
     kind: Schema.Literal("connexionz"),
     format: Schema.Literal("json"),
     /** One Connexionz host can serve several operators; only this project's buses count. */
