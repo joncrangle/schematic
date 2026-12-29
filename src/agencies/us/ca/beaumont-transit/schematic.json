@@ -1,0 +1,761 @@
+{
+  "viewBoxWidth": 1950,
+  "viewBoxHeight": 1150,
+  "lines": [
+    {
+      "id": "1381",
+      "name": "Commuter Link 120 – San Bernardino",
+      "color": "#F15D2A",
+      "points": [
+        {
+          "x": 1550,
+          "y": 1000
+        },
+        {
+          "x": 1250,
+          "y": 1000
+        },
+        {
+          "x": 450,
+          "y": 200
+        },
+        {
+          "x": 200,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "11662",
+      "name": "Commuter Link 125 – Redlands - Loma Linda",
+      "color": "#613FA6",
+      "points": [
+        {
+          "x": 1550,
+          "y": 1000
+        },
+        {
+          "x": 1250,
+          "y": 1000
+        },
+        {
+          "x": 650,
+          "y": 400
+        },
+        {
+          "x": 200,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "16684",
+      "name": "Route 2 – Walmart - Amazon",
+      "color": "#0E8955",
+      "points": [
+        {
+          "x": 1550,
+          "y": 1000
+        },
+        {
+          "x": 1450,
+          "y": 900
+        },
+        {
+          "x": 1450,
+          "y": 800
+        },
+        {
+          "x": 1050,
+          "y": 800
+        },
+        {
+          "x": 950,
+          "y": 900
+        },
+        {
+          "x": 300,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "352",
+      "name": "Route 3 – Walmart - Beaumont High School",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 1550,
+          "y": 1000
+        },
+        {
+          "x": 1650,
+          "y": 900
+        },
+        {
+          "x": 1650,
+          "y": 700
+        },
+        {
+          "x": 1450,
+          "y": 700
+        },
+        {
+          "x": 1450,
+          "y": 450
+        },
+        {
+          "x": 1400,
+          "y": 400
+        },
+        {
+          "x": 950,
+          "y": 400
+        },
+        {
+          "x": 950,
+          "y": 300
+        },
+        {
+          "x": 850,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "354",
+      "name": "Route 4 – Walmart - Library",
+      "color": "#D6393C",
+      "points": [
+        {
+          "x": 1550,
+          "y": 1000
+        },
+        {
+          "x": 1650,
+          "y": 900
+        },
+        {
+          "x": 1650,
+          "y": 700
+        },
+        {
+          "x": 1450,
+          "y": 700
+        },
+        {
+          "x": 1450,
+          "y": 800
+        },
+        {
+          "x": 850,
+          "y": 800
+        },
+        {
+          "x": 850,
+          "y": 450
+        },
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 1250,
+          "y": 400
+        },
+        {
+          "x": 1250,
+          "y": 650
+        },
+        {
+          "x": 1300,
+          "y": 700
+        },
+        {
+          "x": 1450,
+          "y": 700
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 1550,
+      "y": 1000,
+      "lines": ["1381", "11662", "16684", "352", "354"],
+      "label": {
+        "x": 1577,
+        "y": 1000,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "highland-springs-8th",
+      "name": "Highland Springs & 8th",
+      "x": 1650,
+      "y": 700,
+      "lines": ["352", "354"],
+      "label": {
+        "x": 1677,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "noble-creek",
+      "name": "Noble Creek Apartments",
+      "x": 1450,
+      "y": 700,
+      "lines": ["352", "354"],
+      "label": {
+        "x": 1468,
+        "y": 670,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "xenia-6th",
+      "name": "6th & Xenia",
+      "x": 1450,
+      "y": 800,
+      "lines": ["16684", "354"],
+      "label": {
+        "x": 1477,
+        "y": 800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pennsylvania-6th",
+      "name": "6th & Pennsylvania",
+      "x": 1250,
+      "y": 800,
+      "lines": ["16684", "354"],
+      "label": {
+        "x": 1250,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "civic-center",
+      "name": "Beaumont Civic Center",
+      "x": 1050,
+      "y": 800,
+      "lines": ["1381", "11662", "16684", "354"],
+      "label": {
+        "x": 1068,
+        "y": 776,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "library",
+      "name": "Beaumont Library",
+      "x": 850,
+      "y": 800,
+      "lines": ["354"],
+      "label": {
+        "x": 823,
+        "y": 800,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cougar-beaumont",
+      "name": "Cougar & Beaumont",
+      "x": 950,
+      "y": 400,
+      "lines": ["352", "354"],
+      "label": {
+        "x": 968,
+        "y": 376,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "palm-cougar",
+      "name": "Palm & Cougar",
+      "x": 1150,
+      "y": 400,
+      "lines": ["352", "354"],
+      "label": {
+        "x": 1150,
+        "y": 438,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chatigny",
+      "name": "Chatigny Recreation Center",
+      "x": 1330,
+      "y": 400,
+      "lines": ["352"],
+      "label": {
+        "x": 1330,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "starlight",
+      "name": "Starlight & Oak Valley",
+      "x": 1450,
+      "y": 560,
+      "lines": ["352"],
+      "label": {
+        "x": 1477,
+        "y": 560,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pennsylvania-13th",
+      "name": "Pennsylvania & 13th",
+      "x": 1250,
+      "y": 540,
+      "lines": ["354"],
+      "label": {
+        "x": 1223,
+        "y": 540,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beaumont-high-school",
+      "name": "Beaumont High School",
+      "x": 850,
+      "y": 200,
+      "lines": ["352"],
+      "label": {
+        "x": 850,
+        "y": 170,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rangel-park",
+      "name": "Rangel Park",
+      "x": 850,
+      "y": 900,
+      "lines": ["16684"],
+      "label": {
+        "x": 850,
+        "y": 938,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lowes",
+      "name": "Lowe's (4th & Nicholas)",
+      "x": 600,
+      "y": 900,
+      "lines": ["16684"],
+      "label": {
+        "x": 600,
+        "y": 938,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon Warehouse",
+      "x": 300,
+      "y": 900,
+      "lines": ["16684"],
+      "label": {
+        "x": 300,
+        "y": 938,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "san-bernardino",
+      "name": "San Bernardino Transit Center",
+      "x": 200,
+      "y": 200,
+      "lines": ["1381"],
+      "label": {
+        "x": 200,
+        "y": 170,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "crafton-hills",
+      "name": "Crafton Hills College",
+      "x": 570,
+      "y": 400,
+      "lines": ["11662"],
+      "label": {
+        "x": 570,
+        "y": 438,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "redlands",
+      "name": "Redlands Transit Center",
+      "x": 360,
+      "y": 400,
+      "lines": ["11662"],
+      "label": {
+        "x": 360,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "loma-linda-va",
+      "name": "Loma Linda VA Hospital",
+      "x": 200,
+      "y": 400,
+      "lines": ["11662"],
+      "label": {
+        "x": 200,
+        "y": 438,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1381": ["walmart", "civic-center", "san-bernardino"],
+    "11662": ["walmart", "civic-center", "crafton-hills", "redlands", "loma-linda-va"],
+    "16684": [
+      "walmart",
+      "xenia-6th",
+      "pennsylvania-6th",
+      "civic-center",
+      "rangel-park",
+      "lowes",
+      "amazon"
+    ],
+    "352": [
+      "walmart",
+      "highland-springs-8th",
+      "noble-creek",
+      "starlight",
+      "chatigny",
+      "palm-cougar",
+      "cougar-beaumont",
+      "beaumont-high-school"
+    ],
+    "354": [
+      "walmart",
+      "highland-springs-8th",
+      "noble-creek",
+      "xenia-6th",
+      "pennsylvania-6th",
+      "civic-center",
+      "library",
+      "cougar-beaumont",
+      "palm-cougar",
+      "pennsylvania-13th"
+    ]
+  },
+  "stationAliases": {
+    "id:11677": "walmart",
+    "id:4258965": "walmart",
+    "id:11680": "highland-springs-8th",
+    "id:769977": "highland-springs-8th",
+    "id:11673": "noble-creek",
+    "id:11674": "xenia-6th",
+    "id:12467": "xenia-6th",
+    "id:11694": "pennsylvania-6th",
+    "id:11770": "pennsylvania-6th",
+    "id:11771": "civic-center",
+    "id:758094": "civic-center",
+    "id:11784": "library",
+    "id:11681": "cougar-beaumont",
+    "id:770077": "cougar-beaumont",
+    "id:12539": "palm-cougar",
+    "id:770076": "palm-cougar",
+    "id:770082": "chatigny",
+    "id:12466": "chatigny",
+    "id:28020": "starlight",
+    "id:11671": "starlight",
+    "id:11792": "pennsylvania-13th",
+    "id:11666": "beaumont-high-school",
+    "id:4207443": "rangel-park",
+    "id:4258968": "rangel-park",
+    "id:4208661": "lowes",
+    "id:4212228": "lowes",
+    "id:4208655": "amazon",
+    "id:847934": "san-bernardino",
+    "id:4250813": "crafton-hills",
+    "id:2619745": "redlands",
+    "id:2619746": "redlands",
+    "id:770073": "loma-linda-va"
+  },
+  "badges": [
+    {
+      "line": "1381",
+      "num": "120",
+      "x": 573,
+      "y": 277,
+      "color": "#F15D2A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11662",
+      "num": "125",
+      "x": 500,
+      "y": 367,
+      "color": "#613FA6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "16684",
+      "num": "2",
+      "x": 725,
+      "y": 867,
+      "color": "#0E8955",
+      "textColor": "#000000"
+    },
+    {
+      "line": "352",
+      "num": "3",
+      "x": 1417,
+      "y": 625,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "354",
+      "num": "4",
+      "x": 817,
+      "y": 690,
+      "color": "#D6393C",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 13,
+      "maxX": 1933,
+      "minY": 120,
+      "maxY": 1090
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -117.0268,
+    "refLonEast": -116.9518,
+    "refXWest": 300,
+    "refXEast": 1550,
+    "refLatNorth": 33.9686,
+    "refLatSouth": 33.9232,
+    "refYNorth": 200,
+    "refYSouth": 1000
+  },
+  "stationIndex": [
+    {
+      "id": "pennsylvania-6th",
+      "schematicId": "pennsylvania-6th",
+      "name": "6th & Pennsylvania",
+      "lat": 33.9293334,
+      "lon": -116.965154,
+      "lines": ["16684", "354"],
+      "platformIds": ["11694", "11770"],
+      "departureRouteIds": ["16684", "354", "3574"]
+    },
+    {
+      "id": "xenia-6th",
+      "schematicId": "xenia-6th",
+      "name": "6th & Xenia",
+      "lat": 33.9292319,
+      "lon": -116.9540324,
+      "lines": ["16684", "354"],
+      "platformIds": ["11674", "12467"],
+      "departureRouteIds": ["16684", "352", "354", "3574"]
+    },
+    {
+      "id": "4208655",
+      "schematicId": "amazon",
+      "name": "Amazon Warehouse",
+      "lat": 33.929302,
+      "lon": -117.026775,
+      "lines": ["16684"],
+      "platformIds": ["4208655"],
+      "departureRouteIds": ["16684"]
+    },
+    {
+      "id": "civic-center",
+      "schematicId": "civic-center",
+      "name": "Beaumont Civic Center",
+      "lat": 33.9294673,
+      "lon": -116.9746408,
+      "lines": ["11662", "1381", "16684", "354"],
+      "platformIds": ["11771", "758094"],
+      "departureRouteIds": ["11662", "1381", "16684", "354", "3574", "76158"]
+    },
+    {
+      "id": "11666",
+      "schematicId": "beaumont-high-school",
+      "name": "Beaumont High School",
+      "lat": 33.9685934,
+      "lon": -116.9798926,
+      "lines": ["352"],
+      "platformIds": ["11666"],
+      "departureRouteIds": ["352", "354", "3574", "374", "378", "76158"]
+    },
+    {
+      "id": "11784",
+      "schematicId": "library",
+      "name": "Beaumont Library",
+      "lat": 33.9320024,
+      "lon": -116.9812513,
+      "lines": ["354"],
+      "platformIds": ["11784"],
+      "departureRouteIds": ["354"]
+    },
+    {
+      "id": "chatigny",
+      "schematicId": "chatigny",
+      "name": "Chatigny Recreation Center",
+      "lat": 33.9468934,
+      "lon": -116.9638824,
+      "lines": ["352"],
+      "platformIds": ["12466", "770082"],
+      "departureRouteIds": ["352"]
+    },
+    {
+      "id": "cougar-beaumont",
+      "schematicId": "cougar-beaumont",
+      "name": "Cougar & Beaumont",
+      "lat": 33.9541547,
+      "lon": -116.9760054,
+      "lines": ["352", "354"],
+      "platformIds": ["11681", "770077"],
+      "departureRouteIds": ["352", "354", "3574", "374", "378", "76158"]
+    },
+    {
+      "id": "4250813",
+      "schematicId": "crafton-hills",
+      "name": "Crafton Hills College",
+      "lat": 34.039716,
+      "lon": -117.1001662,
+      "lines": ["11662"],
+      "platformIds": ["4250813"],
+      "departureRouteIds": ["11662"]
+    },
+    {
+      "id": "highland-springs-8th",
+      "schematicId": "highland-springs-8th",
+      "name": "Highland Springs & 8th",
+      "lat": 33.9321281,
+      "lon": -116.9467864,
+      "lines": ["352", "354"],
+      "platformIds": ["11680", "769977"],
+      "departureRouteIds": ["352", "354", "3574"]
+    },
+    {
+      "id": "770073",
+      "schematicId": "loma-linda-va",
+      "name": "Loma Linda VA Hospital",
+      "lat": 34.0497418,
+      "lon": -117.2523434,
+      "lines": ["11662"],
+      "platformIds": ["770073"],
+      "departureRouteIds": ["11662"]
+    },
+    {
+      "id": "lowes",
+      "schematicId": "lowes",
+      "name": "Lowe's (4th & Nicholas)",
+      "lat": 33.9263516,
+      "lon": -116.9934677,
+      "lines": ["16684"],
+      "platformIds": ["4208661", "4212228"],
+      "departureRouteIds": ["16684"]
+    },
+    {
+      "id": "11673",
+      "schematicId": "noble-creek",
+      "name": "Noble Creek Apartments",
+      "lat": 33.9316434,
+      "lon": -116.9550362,
+      "lines": ["352", "354"],
+      "platformIds": ["11673"],
+      "departureRouteIds": ["352", "354", "3574"]
+    },
+    {
+      "id": "palm-cougar",
+      "schematicId": "palm-cougar",
+      "name": "Palm & Cougar",
+      "lat": 33.9532874,
+      "lon": -116.9710257,
+      "lines": ["352", "354"],
+      "platformIds": ["12539", "770076"],
+      "departureRouteIds": ["352", "354", "3574", "374", "378", "76158"]
+    },
+    {
+      "id": "11792",
+      "schematicId": "pennsylvania-13th",
+      "name": "Pennsylvania & 13th",
+      "lat": 33.9436292,
+      "lon": -116.9661824,
+      "lines": ["354"],
+      "platformIds": ["11792"],
+      "departureRouteIds": ["354", "3574"]
+    },
+    {
+      "id": "rangel-park",
+      "schematicId": "rangel-park",
+      "name": "Rangel Park",
+      "lat": 33.9263539,
+      "lon": -116.9847027,
+      "lines": ["16684"],
+      "platformIds": ["4207443", "4258968"],
+      "departureRouteIds": ["16684"]
+    },
+    {
+      "id": "redlands",
+      "schematicId": "redlands",
+      "name": "Redlands Transit Center",
+      "lat": 34.0574264,
+      "lon": -117.1838011,
+      "lines": ["11662"],
+      "platformIds": ["2619745", "2619746"],
+      "departureRouteIds": ["11662"]
+    },
+    {
+      "id": "847934",
+      "schematicId": "san-bernardino",
+      "name": "San Bernardino Transit Center",
+      "lat": 34.1002786,
+      "lon": -117.2965203,
+      "lines": ["1381"],
+      "platformIds": ["847934"],
+      "departureRouteIds": ["1381"]
+    },
+    {
+      "id": "starlight",
+      "schematicId": "starlight",
+      "name": "Starlight & Oak Valley",
+      "lat": 33.9445979,
+      "lon": -116.9556304,
+      "lines": ["352"],
+      "platformIds": ["11671", "28020"],
+      "departureRouteIds": ["352"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 33.92315,
+      "lon": -116.9518365,
+      "lines": ["11662", "1381", "16684", "352", "354"],
+      "platformIds": ["11677", "4258965"],
+      "departureRouteIds": ["11662", "1381", "16684", "352", "354", "3574", "378"]
+    }
+  ]
+}
