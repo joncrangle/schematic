@@ -386,9 +386,9 @@ or equals that time cut to the whole minute.
 Station boards list such a trip's calls in the next three hours at their timetable
 time, dashed rather than live. Without them a hub is empty until its buses report,
 as Ocala SunTran's was at 07:14 on 2026-12-29 with six routes leaving in 66 minutes.
-Once the trip is tracked its live times take the place of those rows. A board
-lists three times per direction, and a timetable time only takes a place no live one
-fills. A cancelled or deleted trip, a skipped stop, a call the timetable can't place
+Once the trip is tracked its live times take the place of those rows. A board lists
+the soonest three times per direction, live or not. If none of them is live and a later
+one is, the first live time takes the third place. A cancelled or deleted trip, a skipped stop, a call the timetable can't place
 and a day the operator says it is closed get no row, and neither does a call whose time
 has passed. Nearby's route cards list live departures only.
 
