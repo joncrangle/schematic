@@ -120,10 +120,10 @@ export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
   );
 }
 /** What to publish schedules for: only the named routes, when the feeds never list another's calls. */
-export function scheduleScope<Scope extends Pick<GtfsRouteScope, "includedRouteIds">>(
+export function scheduleScope<Scope extends object>(
   scope: Scope,
   feeds: readonly RealtimeFeedConfig[],
-): Scope {
+): Scope & Pick<GtfsRouteScope, "topologyRouteIds"> {
   const named = new Set<string>();
   for (const feed of feeds.filter(readsStaticSchedules)) {
     if (
@@ -134,12 +134,7 @@ export function scheduleScope<Scope extends Pick<GtfsRouteScope, "includedRouteI
       return scope;
     for (const id of feed.untrackedTripRouteIds) named.add(id);
   }
-  if (named.size === 0) return scope;
-  const { includedRouteIds } = scope;
-  return {
-    ...scope,
-    includedRouteIds: [...named].filter((id) => includedRouteIds?.includes(id) ?? true),
-  };
+  return named.size === 0 ? scope : { ...scope, topologyRouteIds: [...named] };
 }
 export type SchedulePackData = Schema.Schema.Type<typeof SchedulePackSchema>;
 export type ScheduleCatalog = Schema.Schema.Type<typeof ScheduleCatalogSchema>;

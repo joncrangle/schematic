@@ -2497,7 +2497,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
           feed.loneCallJoin ||
           feed.tripJoin ||
           feed.stripTripIdSuffixPattern ||
-          feed.duplicateTripIdSuffixPattern ||
+          (feed.duplicateTripIdSuffixPattern && feed.timetableRouteIds) ||
           feed.idNamespace)
       )
         return {
