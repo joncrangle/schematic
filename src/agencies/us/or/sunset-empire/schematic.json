@@ -1,0 +1,754 @@
+{
+  "viewBoxWidth": 1700,
+  "viewBoxHeight": 1640,
+  "lines": [
+    {
+      "id": "1812",
+      "name": "Route 101 – Astoria - Seaside",
+      "color": "#F58229",
+      "points": [
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 500,
+          "y": 600
+        },
+        {
+          "x": 500,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "1811",
+      "name": "Route 10 – Astoria",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 1460,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "76976",
+      "name": "Route 15 – Warrenton - Hammond",
+      "color": "#0E8955",
+      "points": [
+        {
+          "x": 680,
+          "y": 600
+        },
+        {
+          "x": 350,
+          "y": 600
+        },
+        {
+          "x": 200,
+          "y": 450
+        },
+        {
+          "x": 200,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "1817",
+      "name": "Route 20 – Cannon Beach - Seaside",
+      "color": "#A72051",
+      "points": [
+        {
+          "x": 500,
+          "y": 1000
+        },
+        {
+          "x": 500,
+          "y": 1080
+        },
+        {
+          "x": 400,
+          "y": 1180
+        },
+        {
+          "x": 400,
+          "y": 1530
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "astoria-tc",
+      "name": "Astoria Transit Center",
+      "x": 800,
+      "y": 300,
+      "lines": ["1812", "1811"],
+      "label": {
+        "x": 773,
+        "y": 300,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "columbia-memorial",
+      "name": "Columbia Memorial Hospital",
+      "x": 950,
+      "y": 300,
+      "lines": ["1811"],
+      "label": {
+        "x": 950,
+        "y": 338,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "astoria-safeway",
+      "name": "Astoria Safeway",
+      "x": 1120,
+      "y": 300,
+      "lines": ["1811"],
+      "label": {
+        "x": 1120,
+        "y": 338,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cedar-45th",
+      "name": "45th & Cedar",
+      "x": 1290,
+      "y": 300,
+      "lines": ["1811"],
+      "label": {
+        "x": 1290,
+        "y": 270,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tongue-point",
+      "name": "Tongue Point Job Corps",
+      "x": 1460,
+      "y": 300,
+      "lines": ["1811"],
+      "label": {
+        "x": 1460,
+        "y": 338,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "clatsop-college",
+      "name": "Clatsop Community College",
+      "x": 800,
+      "y": 440,
+      "lines": ["1811"],
+      "label": {
+        "x": 827,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "astoria-high-school",
+      "name": "Astoria High School",
+      "x": 800,
+      "y": 570,
+      "lines": ["1811"],
+      "label": {
+        "x": 827,
+        "y": 570,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pier-2",
+      "name": "Gateway & Pier 2",
+      "x": 800,
+      "y": 700,
+      "lines": ["1811"],
+      "label": {
+        "x": 827,
+        "y": 700,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "warrenton-fred-meyer",
+      "name": "Warrenton Fred Meyer",
+      "x": 500,
+      "y": 600,
+      "lines": ["1812", "76976"],
+      "label": {
+        "x": 518,
+        "y": 634,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "warrenton-walmart",
+      "name": "Warrenton Walmart",
+      "x": 680,
+      "y": 600,
+      "lines": ["76976"],
+      "label": {
+        "x": 680,
+        "y": 570,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "warrenton-mini-mart",
+      "name": "Warrenton Mini Mart",
+      "x": 350,
+      "y": 600,
+      "lines": ["76976"],
+      "label": {
+        "x": 350,
+        "y": 638,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fort-stevens",
+      "name": "Fort Stevens",
+      "x": 200,
+      "y": 420,
+      "lines": ["76976"],
+      "label": {
+        "x": 227,
+        "y": 420,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hammond",
+      "name": "Hammond",
+      "x": 200,
+      "y": 300,
+      "lines": ["76976"],
+      "label": {
+        "x": 200,
+        "y": 270,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ensign-101",
+      "name": "Ensign & Hwy 101",
+      "x": 500,
+      "y": 680,
+      "lines": ["1812"],
+      "label": {
+        "x": 527,
+        "y": 680,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "camp-rilea",
+      "name": "Camp Rilea",
+      "x": 500,
+      "y": 760,
+      "lines": ["1812"],
+      "label": {
+        "x": 527,
+        "y": 760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sunset-beach",
+      "name": "Sunset Beach",
+      "x": 500,
+      "y": 840,
+      "lines": ["1812"],
+      "label": {
+        "x": 527,
+        "y": 840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gearhart",
+      "name": "Gearhart",
+      "x": 500,
+      "y": 920,
+      "lines": ["1812"],
+      "label": {
+        "x": 527,
+        "y": 920,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "seaside-cinema",
+      "name": "Seaside Cinema",
+      "x": 500,
+      "y": 1000,
+      "lines": ["1812", "1817"],
+      "label": {
+        "x": 527,
+        "y": 1000,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "seaside-mcdonalds",
+      "name": "Seaside McDonald's",
+      "x": 500,
+      "y": 1080,
+      "lines": ["1812", "1817"],
+      "label": {
+        "x": 527,
+        "y": 1080,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "seaside-hospital",
+      "name": "Seaside Hospital",
+      "x": 400,
+      "y": 1210,
+      "lines": ["1817"],
+      "label": {
+        "x": 427,
+        "y": 1210,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cannon-beach",
+      "name": "Cannon Beach Visitor Center",
+      "x": 400,
+      "y": 1290,
+      "lines": ["1817"],
+      "label": {
+        "x": 427,
+        "y": 1290,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cannon-beach-midtown",
+      "name": "Cannon Beach Midtown",
+      "x": 400,
+      "y": 1370,
+      "lines": ["1817"],
+      "label": {
+        "x": 427,
+        "y": 1370,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tolovana",
+      "name": "Tolovana Beach",
+      "x": 400,
+      "y": 1450,
+      "lines": ["1817"],
+      "label": {
+        "x": 427,
+        "y": 1450,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hemlock-braillier",
+      "name": "Hemlock & Braillier",
+      "x": 400,
+      "y": 1530,
+      "lines": ["1817"],
+      "label": {
+        "x": 427,
+        "y": 1530,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1812": [
+      "astoria-tc",
+      "warrenton-fred-meyer",
+      "ensign-101",
+      "camp-rilea",
+      "sunset-beach",
+      "gearhart",
+      "seaside-cinema",
+      "seaside-mcdonalds"
+    ],
+    "1811": [
+      "tongue-point",
+      "cedar-45th",
+      "astoria-safeway",
+      "columbia-memorial",
+      "astoria-tc",
+      "clatsop-college",
+      "astoria-high-school",
+      "pier-2"
+    ],
+    "76976": [
+      "warrenton-walmart",
+      "warrenton-fred-meyer",
+      "warrenton-mini-mart",
+      "fort-stevens",
+      "hammond"
+    ],
+    "1817": [
+      "seaside-cinema",
+      "seaside-mcdonalds",
+      "seaside-hospital",
+      "cannon-beach",
+      "cannon-beach-midtown",
+      "tolovana",
+      "hemlock-braillier"
+    ]
+  },
+  "stationAliases": {
+    "id:780949": "astoria-tc",
+    "id:780951": "columbia-memorial",
+    "id:780952": "astoria-safeway",
+    "id:780965": "astoria-safeway",
+    "id:780954": "cedar-45th",
+    "id:780963": "cedar-45th",
+    "id:780961": "tongue-point",
+    "id:780968": "clatsop-college",
+    "id:780970": "astoria-high-school",
+    "id:4254241": "pier-2",
+    "id:780977": "warrenton-fred-meyer",
+    "id:780988": "warrenton-walmart",
+    "id:780982": "warrenton-mini-mart",
+    "id:780980": "fort-stevens",
+    "id:780981": "hammond",
+    "id:780989": "ensign-101",
+    "id:780978": "ensign-101",
+    "id:780979": "camp-rilea",
+    "id:780983": "sunset-beach",
+    "id:781000": "gearhart",
+    "id:781002": "gearhart",
+    "id:780991": "seaside-cinema",
+    "id:780996": "seaside-mcdonalds",
+    "id:780995": "seaside-mcdonalds",
+    "id:780994": "seaside-hospital",
+    "id:781015": "cannon-beach",
+    "id:781005": "cannon-beach",
+    "id:781014": "cannon-beach-midtown",
+    "id:781006": "cannon-beach-midtown",
+    "id:781008": "tolovana",
+    "id:781011": "tolovana",
+    "id:781010": "hemlock-braillier"
+  },
+  "badges": [
+    {
+      "line": "1812",
+      "num": "101",
+      "x": 467,
+      "y": 800,
+      "color": "#F58229",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1811",
+      "num": "10",
+      "x": 767,
+      "y": 505,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "76976",
+      "num": "15",
+      "x": 425,
+      "y": 567,
+      "color": "#0E8955",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1817",
+      "num": "20",
+      "x": 367,
+      "y": 1330,
+      "color": "#A72051",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 117,
+      "maxX": 1613,
+      "minY": 220,
+      "maxY": 1620
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -123.9547,
+    "refLonEast": -123.7678,
+    "refXWest": 200,
+    "refXEast": 1460,
+    "refLatNorth": 46.1902,
+    "refLatSouth": 45.8655,
+    "refYNorth": 300,
+    "refYSouth": 1530
+  },
+  "stationIndex": [
+    {
+      "id": "cedar-45th",
+      "schematicId": "cedar-45th",
+      "name": "45th & Cedar",
+      "lat": 46.19438,
+      "lon": -123.78948,
+      "lines": ["1811"],
+      "platformIds": ["780954", "780963"],
+      "departureRouteIds": ["1811"]
+    },
+    {
+      "id": "780970",
+      "schematicId": "astoria-high-school",
+      "name": "Astoria High School",
+      "lat": 46.175511,
+      "lon": -123.849343,
+      "lines": ["1811"],
+      "platformIds": ["780970"],
+      "departureRouteIds": ["1811"]
+    },
+    {
+      "id": "astoria-safeway",
+      "schematicId": "astoria-safeway",
+      "name": "Astoria Safeway",
+      "lat": 46.191796,
+      "lon": -123.807618,
+      "lines": ["1811"],
+      "platformIds": ["780952", "780965"],
+      "departureRouteIds": ["1811"]
+    },
+    {
+      "id": "780949",
+      "schematicId": "astoria-tc",
+      "name": "Astoria Transit Center",
+      "lat": 46.19021,
+      "lon": -123.83329,
+      "lines": ["1811", "1812"],
+      "platformIds": ["780949"],
+      "departureRouteIds": ["1811", "1812", "1815"]
+    },
+    {
+      "id": "780979",
+      "schematicId": "camp-rilea",
+      "name": "Camp Rilea",
+      "lat": 46.122956,
+      "lon": -123.926789,
+      "lines": ["1812"],
+      "platformIds": ["780979"],
+      "departureRouteIds": ["1812"]
+    },
+    {
+      "id": "cannon-beach-midtown",
+      "schematicId": "cannon-beach-midtown",
+      "name": "Cannon Beach Midtown",
+      "lat": 45.889508,
+      "lon": -123.962041,
+      "lines": ["1817"],
+      "platformIds": ["781006", "781014"],
+      "departureRouteIds": ["1815", "1817"]
+    },
+    {
+      "id": "cannon-beach",
+      "schematicId": "cannon-beach",
+      "name": "Cannon Beach Visitor Center",
+      "lat": 45.896653,
+      "lon": -123.960965,
+      "lines": ["1817"],
+      "platformIds": ["781005", "781015"],
+      "departureRouteIds": ["1815", "1817"]
+    },
+    {
+      "id": "780968",
+      "schematicId": "clatsop-college",
+      "name": "Clatsop Community College",
+      "lat": 46.183531,
+      "lon": -123.823561,
+      "lines": ["1811"],
+      "platformIds": ["780968"],
+      "departureRouteIds": ["1811"]
+    },
+    {
+      "id": "780951",
+      "schematicId": "columbia-memorial",
+      "name": "Columbia Memorial Hospital",
+      "lat": 46.1884,
+      "lon": -123.81914,
+      "lines": ["1811"],
+      "platformIds": ["780951"],
+      "departureRouteIds": ["1811"]
+    },
+    {
+      "id": "ensign-101",
+      "schematicId": "ensign-101",
+      "name": "Ensign & Hwy 101",
+      "lat": 46.146988,
+      "lon": -123.917958,
+      "lines": ["1812"],
+      "platformIds": ["780978", "780989"],
+      "departureRouteIds": ["1812", "1815", "76976"]
+    },
+    {
+      "id": "780980",
+      "schematicId": "fort-stevens",
+      "name": "Fort Stevens",
+      "lat": 46.18451,
+      "lon": -123.956702,
+      "lines": ["76976"],
+      "platformIds": ["780980"],
+      "departureRouteIds": ["76976"]
+    },
+    {
+      "id": "4254241",
+      "schematicId": "pier-2",
+      "name": "Gateway & Pier 2",
+      "lat": 46.18696551376425,
+      "lon": -123.85834867372468,
+      "lines": ["1811"],
+      "platformIds": ["4254241"],
+      "departureRouteIds": ["1811"]
+    },
+    {
+      "id": "gearhart",
+      "schematicId": "gearhart",
+      "name": "Gearhart",
+      "lat": 46.025756,
+      "lon": -123.912059,
+      "lines": ["1812"],
+      "platformIds": ["781000", "781002"],
+      "departureRouteIds": ["1812", "1815"]
+    },
+    {
+      "id": "780981",
+      "schematicId": "hammond",
+      "name": "Hammond",
+      "lat": 46.199275,
+      "lon": -123.954706,
+      "lines": ["76976"],
+      "platformIds": ["780981"],
+      "departureRouteIds": ["76976"]
+    },
+    {
+      "id": "781010",
+      "schematicId": "hemlock-braillier",
+      "name": "Hemlock & Braillier",
+      "lat": 45.865512,
+      "lon": -123.959674,
+      "lines": ["1817"],
+      "platformIds": ["781010"],
+      "departureRouteIds": ["1815", "1817"]
+    },
+    {
+      "id": "780991",
+      "schematicId": "seaside-cinema",
+      "name": "Seaside Cinema",
+      "lat": 46.001657,
+      "lon": -123.91645,
+      "lines": ["1812", "1817"],
+      "platformIds": ["780991"],
+      "departureRouteIds": ["1812", "1815", "1817"]
+    },
+    {
+      "id": "780994",
+      "schematicId": "seaside-hospital",
+      "name": "Seaside Hospital",
+      "lat": 45.988754,
+      "lon": -123.91152,
+      "lines": ["1817"],
+      "platformIds": ["780994"],
+      "departureRouteIds": ["1817"]
+    },
+    {
+      "id": "seaside-mcdonalds",
+      "schematicId": "seaside-mcdonalds",
+      "name": "Seaside McDonald's",
+      "lat": 45.99231,
+      "lon": -123.92107,
+      "lines": ["1812", "1817"],
+      "platformIds": ["780995", "780996"],
+      "departureRouteIds": ["1812", "1815", "1817"]
+    },
+    {
+      "id": "780983",
+      "schematicId": "sunset-beach",
+      "name": "Sunset Beach",
+      "lat": 46.10062,
+      "lon": -123.930183,
+      "lines": ["1812"],
+      "platformIds": ["780983"],
+      "departureRouteIds": ["1812", "1815"]
+    },
+    {
+      "id": "tolovana",
+      "schematicId": "tolovana",
+      "name": "Tolovana Beach",
+      "lat": 45.872311,
+      "lon": -123.959977,
+      "lines": ["1817"],
+      "platformIds": ["781008", "781011"],
+      "departureRouteIds": ["1815", "1817"]
+    },
+    {
+      "id": "780961",
+      "schematicId": "tongue-point",
+      "name": "Tongue Point Job Corps",
+      "lat": 46.19877,
+      "lon": -123.76784,
+      "lines": ["1811"],
+      "platformIds": ["780961"],
+      "departureRouteIds": ["1811"]
+    },
+    {
+      "id": "780977",
+      "schematicId": "warrenton-fred-meyer",
+      "name": "Warrenton Fred Meyer",
+      "lat": 46.16146,
+      "lon": -123.90188,
+      "lines": ["1812", "76976"],
+      "platformIds": ["780977"],
+      "departureRouteIds": ["1811", "1812", "1815", "1817", "76976"]
+    },
+    {
+      "id": "780982",
+      "schematicId": "warrenton-mini-mart",
+      "name": "Warrenton Mini Mart",
+      "lat": 46.165351,
+      "lon": -123.924102,
+      "lines": ["76976"],
+      "platformIds": ["780982"],
+      "departureRouteIds": ["1811", "1812", "1815", "1817", "76976"]
+    },
+    {
+      "id": "780988",
+      "schematicId": "warrenton-walmart",
+      "name": "Warrenton Walmart",
+      "lat": 46.145394,
+      "lon": -123.915223,
+      "lines": ["76976"],
+      "platformIds": ["780988"],
+      "departureRouteIds": ["76976"]
+    }
+  ]
+}
