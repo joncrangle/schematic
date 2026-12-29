@@ -1,0 +1,94 @@
+{
+  "id": "banning-connect",
+  "name": "Banning Connect",
+  "shortName": "Banning Connect",
+  "serviceArea": "Banning, California",
+  "brandColor": "#1070B9",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 33.898,
+      "maxLat": 33.945,
+      "minLon": -116.9465,
+      "maxLon": -116.75
+    }
+  ],
+  "focus": {
+    "lat": 33.9253,
+    "lon": -116.875
+  },
+  "cityPresets": [
+    {
+      "name": "Banning Police Department",
+      "lat": 33.9253,
+      "lon": -116.875
+    },
+    {
+      "name": "Banning Library",
+      "lat": 33.929,
+      "lon": -116.8771
+    },
+    {
+      "name": "Casino Morongo",
+      "lat": 33.9211,
+      "lon": -116.7999
+    }
+  ],
+  "popularSurfaceRoutes": ["355", "6820"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Banning (Banning Connect); Trillium Solutions, Inc.; Swiftly",
+    "url": "https://banningca.gov/351/Bus-Schedules",
+    "license": "No explicit data licence or reuse terms were found. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "City of Banning Transit GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/banning-ca-us/banning-ca-us.zip",
+        "cacheFileName": "banning-connect-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1070B9",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/banning",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable",
+        "untrackedTrips": "timetable",
+        "liveWithinMinutes": 20
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Banning Connect does not offer service on the following holidays: New Years day",
+        "url": "https://banningca.gov/351/Bus-Schedules"
+      }
+    ]
+  }
+}
