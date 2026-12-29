@@ -365,6 +365,7 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("route_stop_etas"),
   /** RTPredictions JSON: one board per stop naming static trips, and a fleet document. */
   Schema.Literal("rt_predictions"),
+  Schema.Literal("webwatch"),
   Schema.Literal("fleet_integrations"),
   /** Per-terminal ferry sailing boards keyed by operator terminal codes. */
   Schema.Literal("ferry_sailing_boards"),
@@ -1993,6 +1994,22 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     format: Schema.Literal("json"),
     /** Zone of the service's clock times. */
     timeZone: TimeZoneSchema,
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    ...stopBoardFields,
+    kind: Schema.Literal("webwatch"),
+    format: Schema.Literal("json"),
+    /** Zone of the tracker's clock times. */
+    timeZone: TimeZoneSchema,
+    /** Each direction the tracker numbers, with the static `direction_id` it is. */
+    directionIds: Schema.Record(NonBlankStringSchema, Schema.Literals([0, 1])),
+    /**
+     * Station boards also list the timetable's calls the tracker says nothing of, such as those at
+     * a route's first stop, marked as timetable times. A trip it calls canceled gets none.
+     */
+    untrackedTrips: Schema.optional(Schema.Literal("timetable")),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,

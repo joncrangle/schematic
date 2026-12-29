@@ -91,6 +91,7 @@ export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
     feed.kind === "arrival_pages" ||
     feed.kind === "route_stop_etas" ||
     feed.kind === "rt_predictions" ||
+    feed.kind === "webwatch" ||
     feed.kind === "etaspot" ||
     feed.kind === "etaspot_boards" ||
     feed.kind === "connexionz_boards" ||
