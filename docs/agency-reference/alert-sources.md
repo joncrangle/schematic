@@ -1147,7 +1147,8 @@ as in `.description > ul > li`, go deeper.
 - **`block`** holds one whole notice. Every block becomes a notice, whatever its wording,
   so a slide about hiring shows as one too. Rate unrelated blocks as information.
 - **`title`** defaults to the block's first heading, then its first line, cut at 120
-  characters with the full line kept in the description.
+  characters with the full line kept in the description. With both `routes` and `body`
+  declared, that is the body's first line, as the block may open with its route labels.
 - **`body`** holds the wording, for a block that also repeats it as an excerpt. A block
   without one is read whole.
 - **`emptyTexts`** lists whole texts that say there is no notice, such as

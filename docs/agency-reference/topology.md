@@ -164,6 +164,12 @@ Bun the download runs through `curl` (with HTTP/2), because bot detection can
 refuse Bun's TLS handshake whatever headers it sends; the host needs `curl` on
 `PATH`. A refused refresh logs the HTTP `status`.
 
+**`archiveLink`** on a feed is for an operator whose archive moves to a new address with each
+upload. `url` is then the page that links it, and `archiveLink` is how the archive's address ends,
+such as `"NICE_GTFS.zip"`. Seeding and every refresh read the page first, then the archive. The page
+must link exactly one such address on its own site, or the download fails like any other. It takes
+no `auth` or `requestProfile`.
+
 **`auth`** on a feed sends a key with the download, declared as for a
 [realtime feed](realtime-feeds.md). It takes a `header`, or a `query_param` where
 the host refuses headers, always with a `secretName`. The declared `url` never

@@ -60,6 +60,7 @@ export type D1TopologySourceOptions = D1TopologyReaderOptions & {
             | "name"
             | "auth"
             | "requestProfile"
+            | "archiveLink"
             | "stationTimetables"
             | "zenbus"
             | "passio"
@@ -191,6 +192,7 @@ export function createD1TopologySource(opts: D1TopologySourceOptions): TopologyS
                   const response = await fetchStaticGtfs(feed.url, {
                     profile: feed.requestProfile,
                     accept: "application/zip",
+                    archiveLink: feed.archiveLink,
                     auth: feed.auth,
                     getSecret: opts.getSecret,
                     signal: AbortSignal.timeout(60_000),

@@ -85,6 +85,7 @@ export interface GtfsFeedSource {
   readonly url: string;
   readonly cacheFileName: string;
   readonly requestProfile?: StaticGtfsFeed["requestProfile"];
+  readonly archiveLink?: StaticGtfsFeed["archiveLink"];
   readonly zenbus?: StaticGtfsFeed["zenbus"];
   readonly passio?: StaticGtfsFeed["passio"];
   readonly tripspark?: StaticGtfsFeed["tripspark"];
@@ -145,6 +146,7 @@ export function deriveAgencySeedConfig(provider: AgencyProvider): AgencySeedConf
     url: feed.url,
     cacheFileName: feed.cacheFileName || `gtfs-${manifest.id}${idx > 0 ? `-${idx}` : ""}.zip`,
     ...(feed.requestProfile ? { requestProfile: feed.requestProfile } : {}),
+    ...(feed.archiveLink ? { archiveLink: feed.archiveLink } : {}),
     ...(feed.zenbus ? { zenbus: feed.zenbus } : {}),
     ...(feed.passio ? { passio: feed.passio } : {}),
     ...(feed.tripspark ? { tripspark: feed.tripspark } : {}),
@@ -449,8 +451,9 @@ export async function fetchFeedArchive(
   const cacheMeta = loadCacheMeta();
   const entry = cacheMeta[feed.cacheFileName];
 
-  // A page-load profile is GET only, so it downloads without the HEAD freshness probe.
-  if (!feed.requestProfile && existsSync(localCachePath)) {
+  // A page-load profile is GET only, and a linking page's own headers don't date its archive, so
+  // both download without the HEAD freshness probe.
+  if (!feed.requestProfile && !feed.archiveLink && existsSync(localCachePath)) {
     const localStat = statSync(localCachePath);
     assertGtfsArchiveSize(localStat.size);
     let useCache = false;
@@ -541,6 +544,7 @@ export async function fetchFeedArchive(
       fetchStaticGtfs(feed.url, {
         profile: feed.requestProfile,
         accept: "*/*",
+        archiveLink: feed.archiveLink,
         auth: feed.auth,
         getSecret: getFeedSecret,
       }),

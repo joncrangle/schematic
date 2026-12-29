@@ -33,6 +33,7 @@ export interface RemoteTopologyRefreshOptions {
     signal: AbortSignal,
     profile?: StaticGtfsRequestProfile,
     auth?: FeedAuth,
+    archiveLink?: string,
   ) => Promise<Uint8Array>;
   readonly commandRunner?: RemoteSeedCommandRunner;
   readonly log?: TopologyRefreshLog;
@@ -51,11 +52,13 @@ export async function refreshRemoteScheduledTopologies(options: RemoteTopologyRe
       signal: AbortSignal,
       profile?: StaticGtfsRequestProfile,
       auth?: FeedAuth,
+      archiveLink?: string,
     ) => {
       const { response, bytes } = await downloadGtfsArchive(() =>
         fetchStaticGtfs(url, {
           profile,
           auth,
+          archiveLink,
           getSecret: getFeedSecret,
           // Some feed hosts refuse a bare application/zip with 406; the seeder sends */* too.
           accept: "application/zip, application/octet-stream;q=0.9, */*;q=0.1",
@@ -98,6 +101,7 @@ export async function refreshRemoteScheduledTopologies(options: RemoteTopologyRe
                 AbortSignal.timeout(60_000),
                 feed.requestProfile,
                 feed.auth,
+                feed.archiveLink,
               ).catch(rethrowAsDownloadError),
             );
           return archives;

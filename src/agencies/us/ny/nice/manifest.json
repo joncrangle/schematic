@@ -71,8 +71,7 @@
   "popularSurfaceRoutes": ["n6", "n4", "n22", "n24", "n40", "n15", "n70", "n20G", "n35", "n16C"],
   "modes": ["bus"],
   "stationService": {
-    "routeType": "bus",
-    "livePredictions": false
+    "routeType": "bus"
   },
   "routeShortNames": {
     "n31X": "n31X/M",
@@ -81,8 +80,8 @@
   },
   "attribution": {
     "name": "NICE Bus",
-    "url": "https://www.nicebus.com/Passenger-Information/App-showcase",
-    "license": "Schedule and real-time data: Nassau Inter-County Express (NICE Bus), offered to app developers. The terms its page mentions are not published there; attribution is best effort.",
+    "url": "https://www.nicebus.com/opendata",
+    "license": "Schedule and real-time data: Nassau Inter-County Express (NICE Bus). NICE offers its schedule for download under its terms of service, which cover its app and ticketing and set no terms for the data; attribution is best effort.",
     "licenseIsStatement": true
   },
   "staticTopology": {
@@ -90,7 +89,8 @@
     "feeds": [
       {
         "name": "NICE Bus GTFS",
-        "url": "https://www.nicebus.com/NICE/media/nicebus-gtfs/NICE_GTFS.zip",
+        "url": "https://www.nicebus.com/opendata",
+        "archiveLink": "NICE_GTFS.zip",
         "cacheFileName": "nice.zip"
       }
     ],
@@ -100,11 +100,16 @@
   "realtime": {
     "feeds": [
       {
-        "kind": "route_stop_etas",
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/nice-bus",
         "format": "json",
-        "url": "https://www.nicebus.com/NICECustomPages/getjsondata.aspx",
-        "timeZone": "America/New_York",
-        "pollIntervalSeconds": 30
+        "pollIntervalSeconds": 10,
+        "originEstimates": "timetable",
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
       }
     ]
   },
@@ -112,9 +117,15 @@
     "lineIds": ["n22", "n24", "n6", "n15", "n40", "n4", "n20G", "n70"],
     "rules": [
       {
+        "priority": 640,
+        "match": { "plainImpact": "harmless" },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
         "priority": 620,
         "match": {
           "textPatterns": [
+            "\\bservices? suspended\\b",
             "\\bno (bus |transit )?service\\b(?! (?:to|at|on|along)\\b)",
             "\\b(service|buses|routes?)\\b[^.]{0,40}\\b(is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
             "\\b(service|buses|routes?)\\b[^.]{0,40}\\b(will not|won['’]t|is not|are not) (be )?(run|running|operate|operating)\\b(?! (?:to|at|on|along|via)\\b)"
@@ -126,6 +137,17 @@
         }
       },
       {
+        "priority": 615,
+        "match": {
+          "textPatterns": ["\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
         "priority": 610,
         "match": {
           "sourceField": "category",
@@ -133,8 +155,7 @@
         },
         "result": {
           "kind": "delay",
-          "severity": "degraded",
-          "serviceChange": "detour"
+          "severity": "degraded"
         }
       }
     ]
@@ -143,17 +164,17 @@
     {
       "type": "web",
       "parser": "notice-blocks",
-      "url": "https://www.nicebus.com/Service-Alerts",
+      "url": "https://www.nicebus.com/alerts",
       "coverage": "partial",
       "partialOnFailure": true,
       "language": "en",
       "cloudflareMaxCrawlPages": 1,
       "pollIntervalSeconds": 600,
       "noticeBlocks": {
-        "block": ".panel",
-        "title": ".panel-title > a > strong",
-        "body": ".panel-body",
-        "routes": ".color-orange"
+        "block": ".wixui-repeater__item",
+        "routes": ".comp-mxro7liy",
+        "body": ".comp-mxro8gy9",
+        "pageMarker": ".wixui-repeater"
       },
       "routeNames": {
         "n1": ["n1"],
