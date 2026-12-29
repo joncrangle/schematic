@@ -9,6 +9,7 @@ interface Case {
   readonly projectTag: number;
   readonly timeZone: string;
   readonly routeIds: readonly string[];
+  readonly routeCodes?: Readonly<Record<string, string>>;
   readonly payload: unknown;
   readonly expected?: unknown;
 }
@@ -24,6 +25,7 @@ const read = (entry: Case) =>
     projectTag: entry.projectTag,
     timeZone: entry.timeZone,
     routeIds: new Set(entry.routeIds),
+    routeCodes: entry.routeCodes,
   });
 
 describe("Connexionz service alerts", () => {
@@ -37,7 +39,11 @@ describe("Connexionz service alerts", () => {
 });
 
 describe("a declared Connexionz service alert source", () => {
-  const snapshot = (body: unknown, routeIds?: readonly string[]) =>
+  const snapshot = (
+    body: unknown,
+    routeIds?: readonly string[],
+    manifest?: Parameters<typeof fetchAgencyAlerts>[0]["manifest"],
+  ) =>
     Effect.runPromise(
       fetchAgencyAlerts({
         agencyId: "sample",
@@ -52,6 +58,7 @@ describe("a declared Connexionz service alert source", () => {
         fetch: (async () => Response.json(body)) as typeof fetch,
         now: () => Date.parse("2027-01-12T20:18:00Z"),
         timeZone: "America/Los_Angeles",
+        ...(manifest ? { manifest } : {}),
         ...(routeIds
           ? {
               getSourceAgencyScope: () =>
@@ -70,5 +77,22 @@ describe("a declared Connexionz service alert source", () => {
 
   it("never reads an empty board as all clear", async () => {
     expect(await snapshot(board([]))).toMatchObject({ freshness: "stale", alerts: [] });
+  });
+
+  it("reads route numbers through the realtime feed of the same project", async () => {
+    const feed = (projectTag: number, routeId: string) => ({
+      kind: "connexionz" as const,
+      format: "json" as const,
+      url: "https://boards.test/api/transit",
+      projectTag,
+      timeZone: "America/Los_Angeles",
+      routeNames: {},
+      routeIds: { ARRW: routeId },
+    });
+    const notice = { Title: "Cancelled", Routes: { Items: [{ No: "ARRW" }] } };
+    const { alerts } = await snapshot(board([notice]), ["3044", "1"], {
+      realtime: { feeds: [feed(8, "1"), feed(7, "3044")] },
+    });
+    expect(alerts).toMatchObject([{ affectedRouteIds: ["3044"] }]);
   });
 });

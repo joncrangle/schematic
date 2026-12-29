@@ -798,6 +798,323 @@
         ],
         "partial": false
       }
+    },
+    {
+      "name": "a mapped route number scopes the notice",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Cancelled",
+                "Routes": {
+                  "Items": [
+                    {
+                      "No": "ARRW"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "routeIds": ["3044", "77073", "X2"],
+      "routeCodes": {
+        "ARRW": "3044",
+        "RCKT": "77073",
+        "TRIP": "77073",
+        "OLD": "9999"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Cancelled",
+            "title": "Cancelled",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "routes": ["3044"]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "numbers sharing a route list it once",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Late",
+                "Routes": {
+                  "Items": [
+                    {
+                      "No": "RCKT"
+                    },
+                    {
+                      "No": "TRIP"
+                    },
+                    {
+                      "No": "ARRW"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "routeIds": ["3044", "77073", "X2"],
+      "routeCodes": {
+        "ARRW": "3044",
+        "RCKT": "77073",
+        "TRIP": "77073",
+        "OLD": "9999"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Late",
+            "title": "Late",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "routes": ["77073", "3044"]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "an unmapped number is systemwide",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Unknown",
+                "Routes": {
+                  "Items": [
+                    {
+                      "No": "ZZ"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "routeIds": ["3044", "77073", "X2"],
+      "routeCodes": {
+        "ARRW": "3044",
+        "RCKT": "77073",
+        "TRIP": "77073",
+        "OLD": "9999"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Unknown",
+            "title": "Unknown",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a partly mapped list is systemwide",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Mixed",
+                "Routes": {
+                  "Items": [
+                    {
+                      "No": "ARRW"
+                    },
+                    {
+                      "No": "ZZ"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "routeIds": ["3044", "77073", "X2"],
+      "routeCodes": {
+        "ARRW": "3044",
+        "RCKT": "77073",
+        "TRIP": "77073",
+        "OLD": "9999"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Mixed",
+            "title": "Mixed",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a partly mapped list is not narrowed by a static ID",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Both",
+                "Routes": {
+                  "Items": [
+                    {
+                      "No": "ARRW"
+                    },
+                    {
+                      "No": "X2"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "routeIds": ["3044", "77073", "X2"],
+      "routeCodes": {
+        "ARRW": "3044",
+        "RCKT": "77073",
+        "TRIP": "77073",
+        "OLD": "9999"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Both",
+            "title": "Both",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a number mapped outside the static feed is systemwide",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Retired",
+                "Routes": {
+                  "Items": [
+                    {
+                      "No": "OLD"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "routeIds": ["3044", "77073", "X2"],
+      "routeCodes": {
+        "ARRW": "3044",
+        "RCKT": "77073",
+        "TRIP": "77073",
+        "OLD": "9999"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Retired",
+            "title": "Retired",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "static IDs the map omits still scope the notice",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Detour",
+                "Routes": {
+                  "Items": [
+                    {
+                      "No": "X2"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "routeIds": ["3044", "77073", "X2"],
+      "routeCodes": {
+        "ARRW": "3044",
+        "RCKT": "77073",
+        "TRIP": "77073",
+        "OLD": "9999"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Detour",
+            "title": "Detour",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "routes": ["X2"]
+          }
+        ],
+        "partial": false
+      }
     }
   ],
   "invalid": [

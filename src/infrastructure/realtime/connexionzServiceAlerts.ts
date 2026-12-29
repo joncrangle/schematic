@@ -25,6 +25,8 @@ export interface ConnexionzNoticeOptions {
   readonly timeZone: string;
   /** The agency's static route IDs, or undefined when they can't be read. */
   readonly routeIds: ReadonlySet<string> | undefined;
+  /** The host's route `No` to static route ID, where they differ. */
+  readonly routeCodes?: Readonly<Record<string, string>> | undefined;
 }
 
 /** The end of the stated last day, undefined for an open or unreadable one. */
@@ -66,6 +68,15 @@ function routes(value: unknown): string[] | undefined {
 }
 
 /**
+ * The static route IDs of a notice's listed routes. A list the map only partly covers is left as
+ * published, so it can't narrow to the routes that happen to be mapped.
+ */
+function staticRoutes(listed: string[], codes: ConnexionzNoticeOptions["routeCodes"]): string[] {
+  if (!codes || !listed.every((no) => Object.hasOwn(codes, no))) return listed;
+  return [...new Set(listed.map((no) => codes[no]!))];
+}
+
+/**
  * Reads one project's notices from a Connexionz `ServiceAlert` document into
  * generic notices. An unreadable document or notice throws, so it can't pass
  * for a shorter board. A bad date or route only widens a notice.
@@ -88,7 +99,8 @@ export function normalizeConnexionzServiceAlerts(
     const count = (seen.get(identity) ?? 0) + 1;
     seen.set(identity, count);
     const endsAt = end(notice.Duration, options.timeZone);
-    const listed = routes(notice.Routes);
+    const numbers = routes(notice.Routes);
+    const listed = numbers && staticRoutes(numbers, options.routeCodes);
     // A route the static feed lacks would leave its notice on no line at all.
     const scoped = listed?.every((id) => options.routeIds?.has(id)) ? listed : undefined;
     return {

@@ -88,12 +88,28 @@ fn routes(value: Option<&Value>) -> Option<Vec<String>> {
     (!ids.is_empty()).then_some(ids)
 }
 
+/// A list the map only partly covers is left as published, so it can't narrow
+/// to the routes that happen to be mapped.
+fn static_routes(listed: Vec<String>, codes: &BTreeMap<String, String>) -> Vec<String> {
+    if !listed.iter().all(|no| codes.contains_key(no)) {
+        return listed;
+    }
+    let mut ids: Vec<String> = Vec::new();
+    for id in listed.iter().filter_map(|no| codes.get(no)) {
+        if !ids.contains(id) {
+            ids.push(id.clone());
+        }
+    }
+    ids
+}
+
 /// Returns one project's notices and whether the read left something unconfirmed.
 pub fn normalize(
     payload: &Value,
     project_tag: i64,
     zone: Zone,
     route_ids: &BTreeSet<String>,
+    route_codes: &BTreeMap<String, String>,
 ) -> Result<(Value, bool), io::Error> {
     let projects = payload
         .get("Projects")
@@ -147,7 +163,7 @@ pub fn normalize(
             let date = DateTime::from_timestamp_millis(millis).ok_or_else(invalid)?;
             alert["expires_at"] = json!(date.to_rfc3339_opts(SecondsFormat::Millis, true));
         }
-        match routes(notice.get("Routes")) {
+        match routes(notice.get("Routes")).map(|listed| static_routes(listed, route_codes)) {
             // A route the static feed lacks would leave its notice on no line at all.
             Some(ids) if ids.iter().all(|id| route_ids.contains(id)) => {
                 alert["routes"] = json!(ids);
@@ -168,6 +184,7 @@ pub async fn scrape(
     project_tag: i64,
     zone: Zone,
     route_ids: &BTreeSet<String>,
+    route_codes: &BTreeMap<String, String>,
 ) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
     let bytes = client
         .get(url)
@@ -181,7 +198,7 @@ pub async fn scrape(
     let text = String::from_utf8_lossy(&bytes);
     let (document, partial) = serde_json::from_str(text.strip_prefix('\u{feff}').unwrap_or(&text))
         .map_err(io::Error::from)
-        .and_then(|payload| normalize(&payload, project_tag, zone, route_ids))
+        .and_then(|payload| normalize(&payload, project_tag, zone, route_ids, route_codes))
         .map_err(|_| crate::upstream::Failure::Decode)?;
     Ok(ScrapeOutcome {
         bytes: Bytes::from(serde_json::to_vec(&document)?),
@@ -208,6 +225,10 @@ mod tests {
                 case["projectTag"].as_i64().unwrap(),
                 Zone::from_str(case["timeZone"].as_str().unwrap()).unwrap(),
                 &serde_json::from_value(case["routeIds"].clone()).unwrap(),
+                &case
+                    .get("routeCodes")
+                    .map(|codes| serde_json::from_value(codes.clone()).unwrap())
+                    .unwrap_or_default(),
             )
         };
         for case in contract["valid"].as_array().unwrap() {
@@ -256,6 +277,7 @@ mod tests {
                 7,
                 Zone::from_str("America/Denver").unwrap(),
                 &BTreeSet::new(),
+                &BTreeMap::new(),
             )
             .await;
             assert_eq!(

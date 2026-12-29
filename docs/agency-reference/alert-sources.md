@@ -435,7 +435,10 @@ else, so `projectTag` is required:
 `Title` is the title and `Detail` the body. `Routes.Items` scopes a notice to its
 route numbers when every one is a static route ID. A notice listing none, or any
 route the static feed lacks, is systemwide, as is one with an unreadable route
-and every routed notice while the static routes can't be read. A `Duration` of `until M/D/YYYY` ends
+and every routed notice while the static routes can't be read. Where a
+`connexionz` realtime feed of the same `projectTag` declares
+[`routeIds`](realtime-feeds.md), a list it covers in full is read through that
+map first; a list it covers in part is read as published. A `Duration` of `until M/D/YYYY` ends
 the notice after that day in the agency timezone. `until further notice` leaves
 it open, as does any other wording. Wording
 never narrows a notice to a route or station.
@@ -448,8 +451,9 @@ that category with manifest rules, and add a [`raisesOnly`](#interpretation)
 severe rule for service-loss wording when the category's own reading is milder.
 
 The daemon parser of the same name requires `timeZone`, `projectTag`, and
-`routeIds`, the static route IDs. It serves generic notices with `expires_at`, so a manifest reads its relay with
-`generic-alert-feed`.
+`routeIds`, the static route IDs, and accepts `routeLineMap` as that map from
+route numbers to those IDs. It serves generic notices with `expires_at`, so a
+manifest reads its relay with `generic-alert-feed`.
 
 ## InfoWeb notices
 

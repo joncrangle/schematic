@@ -608,6 +608,7 @@ fn scrape_configured_feed(
                 time_zone,
                 project_tag,
                 route_ids,
+                route_codes,
             } => {
                 crate::parsers::connexionz_service_alerts::scrape(
                     &client,
@@ -615,6 +616,7 @@ fn scrape_configured_feed(
                     *project_tag,
                     *time_zone,
                     route_ids,
+                    route_codes,
                 )
                 .await
             }
