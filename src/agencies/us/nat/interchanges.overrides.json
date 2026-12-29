@@ -168,7 +168,18 @@
       "badgeOffsets": { "metrolink": { "dx": 0, "dy": -70, "layout": "vertical" } }
     },
     {
-      "id": "flixbus-us-metrolink-mountain-transit-riverside-transit-sunline-transit-victor-valley-transit-sanbernardinodowntown",
+      "endpoints": [
+        {
+          "agencyId": "metrolink",
+          "stationId": "san-bernardino-downtown",
+          "stationName": "San Bernardino - Downtown"
+        },
+        {
+          "agencyId": "mountain-transit",
+          "stationId": "sb-transit-center",
+          "stationName": "SB Transit Center"
+        }
+      ],
       "badgeOffsets": { "metrolink": { "dx": 0, "dy": 90, "layout": "vertical" } }
     },
     {
