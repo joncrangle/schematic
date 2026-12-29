@@ -445,6 +445,94 @@
     ]
   },
   {
+    "id": "butler-county-rta-flixbus-us-sorta-uptowncincinnati",
+    "endpoints": [
+      {
+        "agencyId": "butler-county-rta",
+        "stationName": "Uptown Cincinnati",
+        "stationId": "cincinnati-uptown"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Cincinnati (Univ Of Cincinnati)",
+        "feedStopIds": [
+          "5fb13673-c9bf-49f9-adb6-925ebb190e54",
+          "6dc34d99-11fc-4a9b-824d-3c1c03510c97"
+        ]
+      },
+      {
+        "agencyId": "sorta",
+        "stationName": "MARTIN LUTHER KING DR & EDEN AVE",
+        "feedStopIds": [
+          "MLKAHRw",
+          "MLKEDEo",
+          "MLKJEFi",
+          "VINMLKi"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "butler-county-rta-sorta-forestpark",
+    "endpoints": [
+      {
+        "agencyId": "butler-county-rta",
+        "stationName": "Forest Park",
+        "stationId": "forest-park"
+      },
+      {
+        "agencyId": "sorta",
+        "stationName": "FOREST PARK PARK & RIDE",
+        "feedStopIds": [
+          "FPP&Ri",
+          "WINCHAs",
+          "WINKEMPo",
+          "WINSMIn"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "butler-county-rta-sorta-kemperroad",
+    "endpoints": [
+      {
+        "agencyId": "butler-county-rta",
+        "stationName": "Kemper Road",
+        "stationId": "kemper-road"
+      },
+      {
+        "agencyId": "sorta",
+        "stationName": "KEMPER RD & TRI COUNTY PKWY",
+        "feedStopIds": [
+          "KEMTRIi",
+          "KEMTRIo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "butler-county-rta-sorta-uptowncincinnati",
+    "endpoints": [
+      {
+        "agencyId": "butler-county-rta",
+        "stationName": "Uptown Cincinnati",
+        "stationId": "cincinnati-uptown"
+      },
+      {
+        "agencyId": "sorta",
+        "stationName": "MARTIN LUTHER KING DR & EDEN AVE",
+        "feedStopIds": [
+          "HIGDONo",
+          "HIGMLKo",
+          "HIGSTEi",
+          "MLKEDEi",
+          "MLKHIGi",
+          "MLKHIGw"
+        ]
+      }
+    ]
+  },
+  {
     "id": "gcrta-laketran-clevelandclinice93rd",
     "endpoints": [
       {
@@ -812,6 +900,15 @@
     "id": "sorta-tank-government-square",
     "endpoints": [
       {
+        "agencyId": "butler-county-rta",
+        "stationName": "Government Square",
+        "stationId": "government-square",
+        "feedStopIds": [
+          "8595106",
+          "9067076"
+        ]
+      },
+      {
         "agencyId": "sorta",
         "stationName": "Government Square",
         "stationId": "government-square",
@@ -857,6 +954,10 @@
       }
     ],
     "badgeOffsets": {
+      "butler-county-rta": {
+        "dx": -83.67,
+        "dy": 0
+      },
       "sorta": {
         "dx": -59.5,
         "dy": 28
