@@ -1,3 +1,4 @@
+import { staticTripIdOf } from "~/domain/surface/boarding";
 import type { ArrivalPrediction } from "~/domain/surface/types";
 
 /** Calls of one trip at a station this close together are one visit across its kerbs. */
@@ -29,8 +30,10 @@ export function timetabledCopies(
     if (namesNoTrip(row)) {
       const service = JSON.stringify([row.routeId, row.directionId, row.headsign]);
       unnamed.set(service, [...(unnamed.get(service) ?? []), row]);
-    } else if (row.tripId && !row.isTimetabled) {
-      liveTimes.set(row.tripId, [...(liveTimes.get(row.tripId) ?? []), scheduledTime(row)]);
+    } else if (!row.isTimetabled) {
+      // A rider board files a row under its own ID and names the timetable trip beside it.
+      const tripId = staticTripIdOf(row);
+      if (tripId) liveTimes.set(tripId, [...(liveTimes.get(tripId) ?? []), scheduledTime(row)]);
     }
   }
   for (const row of rows) {
