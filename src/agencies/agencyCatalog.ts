@@ -1261,6 +1261,8 @@ import citylinkLewistonAuburnManifestRaw from "./us/me/citylink-lewiston-auburn/
 import citylinkLewistonAuburnSchematicRaw from "./us/me/citylink-lewiston-auburn/schematic.json";
 import skatRockinghamManifestRaw from "./us/nc/skat-rockingham/manifest.json";
 import skatRockinghamSchematicRaw from "./us/nc/skat-rockingham/schematic.json";
+import triRiverTransitManifestRaw from "./us/wv/tri-river-transit/manifest.json";
+import triRiverTransitSchematicRaw from "./us/wv/tri-river-transit/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1925,4 +1927,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(washingtonCountyTransitManifestRaw, washingtonCountyTransitSchematicRaw),
   lazyDefinition(citylinkLewistonAuburnManifestRaw, citylinkLewistonAuburnSchematicRaw),
   lazyDefinition(skatRockinghamManifestRaw, skatRockinghamSchematicRaw),
+  lazyDefinition(triRiverTransitManifestRaw, triRiverTransitSchematicRaw),
 ];
