@@ -9,6 +9,7 @@ import { fetchArrivalPages } from "./arrivalPages";
 import { fetchRouteStopEtas } from "./routeStopEtas";
 import { fetchCoachTrackerArrivals } from "./coachTracker/coachTrackerSource";
 import { fetchRtPredictions } from "./rtPredictions/rtPredictionsSource";
+import { fetchWebWatchArrivals } from "./webwatch";
 import { fetchInfoWebArrivals } from "./infoweb/infowebSource";
 import { fetchTripSparkArrivals, TRIPSPARK_QUICK_AFTER_MS } from "./tripspark/tripsparkSource";
 import { fetchBusTimeArrivals } from "./bustime/bustimeSource";
@@ -105,7 +106,7 @@ import {
 import { feedTripIds } from "./gtfsTripDescriptor";
 import { nextBlockDepartures } from "./nextBlockDepartures";
 import { listedDepartureTimes } from "~/domain/surface/timetabledTimes";
-import { outageDepartures } from "./timetableStandIns";
+import { unlistedCalls } from "./timetableStandIns";
 import { cancelledTrainNumbers, untrackedTripCalls } from "./untrackedTrips";
 import { SAME_VISIT_MS, timetabledCopies } from "./timetabledCopies";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
@@ -856,6 +857,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const arrivalPages = opts.feeds.find((feed) => feed.kind === "arrival_pages");
   const routeStopEtas = opts.feeds.find((feed) => feed.kind === "route_stop_etas");
   const rtPredictions = opts.feeds.find((feed) => feed.kind === "rt_predictions");
+  const webwatch = opts.feeds.find((feed) => feed.kind === "webwatch");
   const bustime = opts.feeds.find((feed) => feed.kind === "bustime");
   const connexionz = opts.feeds.find((feed) => feed.kind === "connexionz");
   const connexionzBoards = opts.feeds.find((feed) => feed.kind === "connexionz_boards");
@@ -866,7 +868,13 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const openTripPlanner = opts.feeds.find((feed) => feed.kind === "opentripplanner");
   const swiftly = opts.feeds.find((feed) => feed.kind === "swiftly");
   const stopBoard =
-    connexionz ?? infoweb ?? coachTracker ?? arrivalPages ?? routeStopEtas ?? rtPredictions;
+    connexionz ??
+    infoweb ??
+    coachTracker ??
+    arrivalPages ??
+    routeStopEtas ??
+    rtPredictions ??
+    webwatch;
   const listsOutageTimetable = stopBoard?.timetableDuringOutage === true;
   const now = opts.now ?? (() => Date.now());
   const stationTripFeeds = opts.feeds.filter(
@@ -972,6 +980,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         arrivalPages !== undefined ||
         routeStopEtas !== undefined ||
         rtPredictions !== undefined ||
+        webwatch !== undefined ||
         bustime !== undefined ||
         connexionz !== undefined ||
         samsara !== undefined ||
@@ -1759,7 +1768,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         !coachTracker &&
         !arrivalPages &&
         !routeStopEtas &&
-        !rtPredictions) ||
+        !rtPredictions &&
+        !webwatch) ||
       station.platformIds.length === 0
     ) {
       return Effect.succeed({ byStop: new Map(), stale: false });
@@ -1803,7 +1813,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             coachTracker ||
             arrivalPages ||
             routeStopEtas ||
-            rtPredictions
+            rtPredictions ||
+            webwatch
           ) {
             const arrivalOptions = {
               ...opts,
@@ -1912,10 +1923,15 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                                                             rtPredictions,
                                                             arrivalOptions,
                                                           )
-                                                        : fetchSwiftlyArrivals(
-                                                            swiftly!,
-                                                            arrivalOptions,
-                                                          ));
+                                                        : webwatch
+                                                          ? fetchWebWatchArrivals(
+                                                              webwatch,
+                                                              arrivalOptions,
+                                                            )
+                                                          : fetchSwiftlyArrivals(
+                                                              swiftly!,
+                                                              arrivalOptions,
+                                                            ));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];
@@ -1926,6 +1942,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
               byStop,
               stale: result.partial,
               replaces: "replaces" in result && result.replaces === true,
+              withdrawn:
+                "withdrawn" in result ? (result.withdrawn as ReadonlySet<string>) : undefined,
             };
           } else if (tmix.length > 0 && feeds.length > 0) {
             const [tmixResult, feedResult] = await Promise.allSettled([
@@ -1990,6 +2008,10 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             byStop: isMerged ? mergeStationArrivals(previous, refreshed.byStop) : refreshed.byStop,
             generatedAt: Date.now(),
             stale: refreshed.stale,
+            withdrawn:
+              isMerged && last.withdrawn
+                ? new Set([...last.withdrawn, ...(refreshed.withdrawn ?? [])])
+                : refreshed.withdrawn,
             // Repeated partial reads must not renew the calls kept from a complete one.
             oldestReadAt: isMerged && previous.size > 0 ? last.oldestReadAt : Date.now(),
           };
@@ -2003,11 +2025,13 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       catch: (cause) => cause,
     }).pipe(
       Effect.map(
-        ({ byStop, stale }) => ({ byStop, stale: stale === true }) satisfies StationArrivalsResult,
+        ({ byStop, stale, withdrawn }) =>
+          ({ byStop, stale: stale === true, withdrawn }) satisfies StationArrivalsResult,
       ),
       Effect.catch(() =>
         Effect.succeed({
           byStop: lastGood(cache!.peek()).byStop,
+          withdrawn: cache!.peek().withdrawn,
           stale: true,
         } satisfies StationArrivalsResult),
       ),
@@ -2368,28 +2392,37 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           if (keepPrediction(call.routeId) && !opts.isClosedDayCall?.(call))
             byStop.set(call.stopId, [...(byStop.get(call.stopId) ?? []), call]);
       }
-      const unreadStations = listsOutageTimetable
-        ? stations.filter((_, index) => stationResults[index]?.stale)
-        : [];
-      if (callsAt && unreadStations.length > 0) {
+      const isUnread = (_: unknown, index: number) =>
+        listsOutageTimetable && stationResults[index]?.stale === true;
+      const filled =
+        webwatch?.untrackedTrips === "timetable" ? stations : stations.filter(isUnread);
+      if (callsAt && filled.length > 0) {
         const calls = yield* callsAt(
-          [...new Set(unreadStations.flatMap((entry) => entry.departureRouteIds ?? entry.lines))],
-          new Set(unreadStations.flatMap(cardStopIds)),
+          [...new Set(filled.flatMap((entry) => entry.departureRouteIds ?? entry.lines))],
+          new Set(filled.flatMap(cardStopIds)),
         ).pipe(
-          // The board keeps its last live times, and is already marked as incomplete.
+          // The board keeps its live times, marked as incomplete.
           Effect.catchCause((cause) =>
             Effect.sync(() => {
-              logger.warn(`${opts.agencyId} timetable for unread stops could not be read`, {
+              logger.warn(`${opts.agencyId} timetable for stop boards could not be read`, {
                 agencyId: opts.agencyId,
                 cause: String(cause),
               });
+              for (const station of filled) staleStationIds.add(station.id);
               return [];
             }),
           ),
         );
-        for (const call of outageDepartures([...byStop.values()].flat(), calls, now()))
+        const withdrawn = new Set(stationResults.flatMap((read) => [...(read.withdrawn ?? [])]));
+        const unreadStops = new Set(stations.filter(isUnread).flatMap(cardStopIds));
+        const readAt = now();
+        for (const call of unlistedCalls([...byStop.values()].flat(), calls, readAt)) {
+          if (withdrawn.has(call.tripId)) continue;
+          // A stop that was read would still list a late bus.
+          if (call.predictedTime <= readAt && !unreadStops.has(call.stopId)) continue;
           if (keepPrediction(call.routeId) && !opts.isClosedDayCall?.(call))
             byStop.set(call.stopId, [...(byStop.get(call.stopId) ?? []), call]);
+        }
       }
       const terminalsByRoute = new Map<string, ReadonlyMap<string, TripTerminal>>();
       const directionsByRoute = new Map<string, ReadonlyMap<string, number>>();

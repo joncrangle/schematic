@@ -91,10 +91,10 @@ export function withTimetableStandIns(
 }
 
 /**
- * The timetable's calls for stops whose live read failed, without those a live row still stands
- * for. A bus may be running late unseen, so its call outlasts its time.
+ * The timetable's calls that no live row stands for. A bus may be running late unseen, so a call
+ * outlasts its time.
  */
-export function outageDepartures(
+export function unlistedCalls(
   live: readonly ArrivalPrediction[],
   calls: readonly ScheduledCall[],
   now: number,
@@ -118,9 +118,11 @@ export function outageDepartures(
   };
   // A bus that names its trip takes that call first, however late it runs.
   const unnamed = live.filter(
-    (row) => row.predictedTime > now && !claim(row, TIMETABLE_HORIZON_MS, row.staticTripId ?? row.tripId),
+    (row) =>
+      row.predictedTime > now && !claim(row, TIMETABLE_HORIZON_MS, row.staticTripId ?? row.tripId),
   );
-  for (const row of unnamed) claim(row, SAME_BUS_MS);
+  // A bus that no published trip explains stands for none of them.
+  for (const row of unnamed) if (!row.isOnwardTripUnknown) claim(row, SAME_BUS_MS);
   return [...free]
     .filter(({ time }) => time > now - LATE_MS && time <= now + TIMETABLE_HORIZON_MS)
     .map((call) => ({

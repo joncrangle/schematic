@@ -9,6 +9,7 @@ import { createArrivalPagesRealtimeSource } from "./arrivalPages";
 import { createRouteStopEtasRealtimeSource } from "./routeStopEtas";
 import { createCoachTrackerRealtimeSource } from "./coachTracker/coachTrackerSource";
 import { createRtPredictionsRealtimeSource } from "./rtPredictions/rtPredictionsSource";
+import { createWebWatchRealtimeSource } from "./webwatch";
 import { createInfoWebRealtimeSource } from "./infoweb/infowebSource";
 import { createTripSparkRealtimeSource } from "./tripspark/tripsparkSource";
 import { createBusTimeRealtimeSource } from "./bustime/bustimeSource";
@@ -250,6 +251,8 @@ export function createGenericGtfsRealtimeSource(
     return createRouteStopEtasRealtimeSource({ ...boardOptions, feed: networkFeed });
   if (networkFeed?.kind === "rt_predictions")
     return createRtPredictionsRealtimeSource({ ...boardOptions, feed: networkFeed });
+  if (networkFeed?.kind === "webwatch")
+    return createWebWatchRealtimeSource({ ...boardOptions, feed: networkFeed });
   if (networkFeed?.kind === "bustime")
     return createBusTimeRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "connexionz")
