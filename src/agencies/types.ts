@@ -847,6 +847,11 @@ export const AlertSourceSchema = Schema.Union([
     /** Stock headers a publisher writes on every alert, read as no header at all. */
     placeholderHeaders: Schema.optional(NonEmptyStringArraySchema),
     /**
+     * The publisher lists a notice again, under a new ID, for each route it covers. A header that
+     * is only the route reads as no header. Opt-in.
+     */
+    repeatsPerRoute: Schema.optional(Schema.Literal(true)),
+    /**
      * The document is a bare list of PascalCase alert entities with no feed header.
      * Each text and scope is its own incident, because such lists carry untitled notices.
      */
@@ -3805,6 +3810,8 @@ export const GenericAlertSchema = Schema.Struct({
   mergedAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   /** Published IDs of the per-stop copies this notice's own stable ID stands for; Core owns it. */
   copyIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+  /** Its publisher repeats it per route with no title of its own; Core owns it. */
+  repeatsPerRoute: Schema.optional(Schema.Literal(true)),
 }).check(
   Schema.makeFilter((alert) =>
     alert.endsAt === undefined || alert.endsAt >= alert.startsAt

@@ -5,6 +5,8 @@
  */
 const UTF8_DECODER = new TextDecoder();
 
+const SHORT_STRING_BYTES = 12;
+
 export class ProtobufReader {
   private readonly buffer: Uint8Array;
   private view: DataView | undefined;
@@ -37,6 +39,36 @@ export class ProtobufReader {
 
   public setOffset(pos: number): void {
     this.offset = pos;
+  }
+
+  /**
+   * Whether all that is left reads as whole fields, found without allocating. False also covers
+   * a tag or length of more than one byte, which only a full read can judge.
+   */
+  public isFramed(): boolean {
+    const { buffer, end } = this;
+    let at = this.offset;
+    while (at < end) {
+      const tag = buffer[at++]!;
+      const wire = tag & 7;
+      if (tag >= 0x80) return false;
+      if (wire === 0) {
+        while (at < end && buffer[at]! >= 0x80) at += 1;
+        at += 1;
+      } else if (wire === 2) {
+        const length = at < end ? buffer[at++]! : 0x80;
+        if (length >= 0x80) return false;
+        at += length;
+      } else if (wire === 1) at += 8;
+      else if (wire === 5) at += 4;
+      else return false;
+    }
+    return at === end;
+  }
+
+  /** The bytes left to read, shared with this reader's buffer. */
+  public remaining(): Uint8Array {
+    return this.buffer.subarray(this.offset, this.end);
   }
 
   /**
@@ -126,7 +158,17 @@ export class ProtobufReader {
    * wire, so they arrive as 10-byte varints that must be reinterpreted.
    */
   public readInt32(): number {
-    return Number(BigInt.asIntN(32, this.readVarintBig()));
+    let result = 0;
+    let byte: number;
+    let shift = 0;
+    do {
+      this.ensure(1);
+      byte = this.buffer[this.offset++]!;
+      // Only the low 32 bits count, and `|` keeps them as a signed number.
+      if (shift < 32) result |= (byte & 0x7f) << shift;
+      shift += 7;
+    } while (byte & 0x80);
+    return result;
   }
 
   /**
@@ -156,9 +198,17 @@ export class ProtobufReader {
     const len = this.readVarint();
     if (len === 0) return "";
     this.ensure(len);
-    const bytes = this.buffer.subarray(this.offset, this.offset + len);
+    const start = this.offset;
     this.offset += len;
-    return UTF8_DECODER.decode(bytes);
+    // Feeds repeat short plain IDs tens of thousands of times, and starting a decoder costs more.
+    if (len <= SHORT_STRING_BYTES) {
+      let text = "";
+      let at = start;
+      while (at < this.offset && this.buffer[at]! < 0x80)
+        text += String.fromCharCode(this.buffer[at++]!);
+      if (at === this.offset) return text;
+    }
+    return UTF8_DECODER.decode(this.buffer.subarray(start, this.offset));
   }
 
   /**

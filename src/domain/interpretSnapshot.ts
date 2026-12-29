@@ -324,42 +324,67 @@ function ruleMatches(
   if (wholeServiceStopTimezone && !statesWholeServiceStop(alert, wholeServiceStopTimezone, agency))
     return false;
   if (!titleIncludes?.length && !textIncludes?.length && !textPatterns?.length) return true;
-  const body = rule.raisesOnly ? "raisingBody" : "body";
-  if (textPatterns?.length) {
-    const text = ruleText(alert, body);
-    if (!textPatterns.some((source) => textPattern(source).test(text))) return false;
-  }
-  for (const [terms, field] of [
-    [titleIncludes, "title"],
-    [textIncludes, body],
-  ] as const) {
-    if (!terms?.length) continue;
-    const text = ruleText(alert, field);
-    if (
-      !terms.some((term) => {
-        const normalizedTerm = normalizedRuleTerm(term);
-        if (normalizedTerm.length === 0) return false;
-        return rulePhrasePattern(normalizedTerm).test(text);
-      })
-    ) {
-      return false;
-    }
-  }
+  const words = ruleWords(alert);
+  let matches = words.matches.get(rule);
+  if (matches === undefined) words.matches.set(rule, (matches = wordsMatch(words, rule)));
+  return matches;
+}
 
-  return true;
+function wordsMatch({ source, texts }: RuleWords, rule: AlertInterpretationRule): boolean {
+  const { textIncludes, titleIncludes, textPatterns } = rule.match;
+  const body = rule.raisesOnly ? "raisingBody" : "body";
+  const read = (kind: RuleText) => (texts[kind] ??= readRuleText(source, kind));
+  if (textPatterns?.length) {
+    const text = read(body);
+    if (!textPatterns.some((pattern) => textPattern(pattern).test(text))) return false;
+  }
+  return (
+    [
+      [titleIncludes, "title"],
+      [textIncludes, body],
+    ] as const
+  ).every(([terms, field]) => {
+    if (!terms?.length) return true;
+    const text = read(field);
+    return terms.some((term) => {
+      const normalizedTerm = normalizedRuleTerm(term);
+      return normalizedTerm.length > 0 && rulePhrasePattern(normalizedTerm).test(text);
+    });
+  });
 }
 
 type RuleText = "title" | "body" | "raisingBody";
-/** Every rule reads the same few texts, so each is normalized once per alert. */
-const ruleTexts = new WeakMap<GenericAlert, Partial<Record<RuleText, string>>>();
+type PublishedWords = Pick<
+  GenericAlert,
+  "title" | "description" | "category" | "sourceTranslations"
+>;
+/** One wording as the rules read it, and which of them it matches. */
+interface RuleWords {
+  readonly source: PublishedWords;
+  readonly texts: Partial<Record<RuleText, string>>;
+  readonly matches: Map<AlertInterpretationRule, boolean>;
+}
+const MAX_RULE_WORDS = 1_000;
+/** A notice comes back on every read, and some come once per route, so each wording is read once. */
+const wordings = new Map<string, RuleWords>();
+const ruleWordsOf = new WeakMap<GenericAlert, RuleWords>();
 
-function ruleText(alert: GenericAlert, kind: RuleText): string {
-  let texts = ruleTexts.get(alert);
-  if (!texts) ruleTexts.set(alert, (texts = {}));
-  return (texts[kind] ??= readRuleText(alert, kind));
+function ruleWords(alert: GenericAlert): RuleWords {
+  let words = ruleWordsOf.get(alert);
+  if (words) return words;
+  const { title, description, category, sourceTranslations } = alert;
+  const source: PublishedWords = { title, description, category, sourceTranslations };
+  const key = JSON.stringify([title, description, category, sourceTranslations]);
+  words = wordings.get(key);
+  if (!words) {
+    if (wordings.size >= MAX_RULE_WORDS) wordings.clear();
+    wordings.set(key, (words = { source, texts: {}, matches: new Map() }));
+  }
+  ruleWordsOf.set(alert, words);
+  return words;
 }
 
-function readRuleText(alert: GenericAlert, kind: RuleText): string {
+function readRuleText(alert: PublishedWords, kind: RuleText): string {
   const translated = (field: "title" | "description") =>
     alert.sourceTranslations
       ?.filter((translation) => translation.field === field)
@@ -2754,12 +2779,20 @@ function unusedCopyId(alert: GenericAlert, used: ReadonlySet<string>): string {
   }
 }
 
-function readableAlertTitle(alert: Pick<GenericAlert, "title" | "description">): string {
+const SENTENCE_END = /(?<=[.!?])\s/u;
+/**
+ * The end of a sentence, not of "no. 5", an initial or a street's "Ave. between". Only for a notice
+ * whose publisher repeats it per route with no title of its own; others keep the plain split.
+ */
+const UNTITLED_SENTENCE_END =
+  /(?<=[.!?])(?<!\b[Nn]os?\.(?=\s\d))(?<!\b\p{Lu}\.)(?<!\b(?:Ave|Blvd|Dr|Hwy|Rd|St|Twp)\.(?=\s(?:\p{Ll}|\p{Lu}\b)))\s/u;
+
+function readableAlertTitle(
+  alert: Pick<GenericAlert, "title" | "description" | "repeatsPerRoute">,
+): string {
+  const end = alert.repeatsPerRoute ? UNTITLED_SENTENCE_END : SENTENCE_END;
   const headline = isPlaceholderTitle(alert.title, false)
-    ? alert.description
-        ?.split("\n")[0]
-        ?.split(/(?<=[.!?])\s/u)[0]
-        ?.trim()
+    ? alert.description?.split("\n")[0]?.split(end)[0]?.trim()
     : undefined;
   return headline
     ? headline.length > 200
@@ -3223,6 +3256,7 @@ function mergeDecodedAlerts(
     routesFixed: first.routesFixed && second.routesFixed,
     mergedAlertIds: mergedAlertIds(first, second),
     copyIds: mergedCopyIds(first, second),
+    repeatsPerRoute: first.repeatsPerRoute ?? second.repeatsPerRoute,
     lossLeft: first.lossLeft === second.lossLeft ? first.lossLeft : undefined,
     changeLeft: first.changeLeft || second.changeLeft,
   };

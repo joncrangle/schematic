@@ -4,6 +4,128 @@
 
 [
   {
+    "id": "hoboken-hop-njt-bus-acme",
+    "endpoints": [
+      {
+        "agencyId": "hoboken-hop",
+        "stationName": "Acme",
+        "stationId": "acme"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "CLINTON ST 75'N OF 7TH ST",
+        "feedStopIds": [
+          "20526",
+          "33054"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoboken-hop-njt-bus-columbuspark",
+    "endpoints": [
+      {
+        "agencyId": "hoboken-hop",
+        "stationName": "Columbus Park",
+        "stationId": "columbus-park"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "CLINTON ST AT 9TH ST",
+        "feedStopIds": [
+          "20494",
+          "20525"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoboken-hop-njt-bus-elysianpark",
+    "endpoints": [
+      {
+        "agencyId": "hoboken-hop",
+        "stationName": "Elysian Park",
+        "stationId": "elysian-park"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Washington St / 8th St",
+        "stationId": "washington-st-8th-st",
+        "feedStopIds": [
+          "20511",
+          "20512",
+          "20516",
+          "20517"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "njt-bus": {
+        "dx": -80.45,
+        "dy": 0
+      },
+      "hoboken-hop": {
+        "dx": 65.05,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "hoboken-hop-njt-bus-multiservicecenter",
+    "endpoints": [
+      {
+        "agencyId": "hoboken-hop",
+        "stationName": "Multi-Service Center",
+        "stationId": "multi-service"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "CLINTON ST AT 1ST ST",
+        "feedStopIds": [
+          "20491",
+          "20529"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoboken-hop-njt-bus-traderjoes",
+    "endpoints": [
+      {
+        "agencyId": "hoboken-hop",
+        "stationName": "Trader Joe's",
+        "stationId": "trader-joes",
+        "feedStopIds": [
+          "158857"
+        ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "14th St / Bloomfield St",
+        "stationId": "14th-st-bloomfield-st",
+        "feedStopIds": [
+          "20488",
+          "20489",
+          "20490",
+          "20514",
+          "20523",
+          "30326",
+          "32084"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "njt-bus": {
+        "dx": -80.45,
+        "dy": 0
+      },
+      "hoboken-hop": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "hoboken-hop-path-hoboken",
     "endpoints": [
       {
@@ -29,6 +151,108 @@
     }
   },
   {
+    "id": "montclair-shuttles-njt-bus-1515broad",
+    "endpoints": [
+      {
+        "agencyId": "montclair-shuttles",
+        "stationName": "1515 Broad",
+        "stationId": "1515-broad"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "BROAD ST AT ELMBROOK PL",
+        "feedStopIds": [
+          "31129",
+          "33483"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "montclair-shuttles-njt-bus-bloomfieldcollegeadmin",
+    "endpoints": [
+      {
+        "agencyId": "montclair-shuttles",
+        "stationName": "Bloomfield College Admin",
+        "stationId": "bc-admin-office"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "LIBERTY ST AT BROAD ST",
+        "feedStopIds": [
+          "17145",
+          "17155",
+          "17191",
+          "17217",
+          "17247"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "montclair-shuttles-njt-bus-hawkcrossings",
+    "endpoints": [
+      {
+        "agencyId": "montclair-shuttles",
+        "stationName": "Hawk Crossings",
+        "stationId": "hawk-crossings"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "LONG HILL RD AT GLENROCK RD#",
+        "feedStopIds": [
+          "27062",
+          "27063"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "montclair-shuttles-njt-bus-njt-rail-street",
+    "endpoints": [
+      {
+        "agencyId": "montclair-shuttles",
+        "stationName": "Bay Street Station Montclair",
+        "feedStopIds": [
+          "437bc627-9337-4f2f-a115-3c203f566fbd"
+        ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "BLOOMFIELD AVE AT PINE ST",
+        "feedStopIds": [
+          "18125",
+          "18126",
+          "18127",
+          "18128"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Bay Street",
+        "stationId": "bay-street"
+      }
+    ]
+  },
+  {
+    "id": "montclair-shuttles-njt-bus-samsplace",
+    "endpoints": [
+      {
+        "agencyId": "montclair-shuttles",
+        "stationName": "Sam's Place",
+        "stationId": "sams-place"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "VALLEY RD AT MACLEAN RD",
+        "feedStopIds": [
+          "26860",
+          "26873"
+        ]
+      }
+    ]
+  },
+  {
     "id": "montclair-shuttles-njt-rail-montclair-heights",
     "endpoints": [
       {
@@ -44,6 +268,16 @@
         "agencyId": "njt-rail",
         "stationName": "Montclair Heights",
         "stationId": "montclair-heights"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MONTCLAIR STATE UNIVERSITY",
+        "feedStopIds": [
+          "18141",
+          "18205",
+          "18224",
+          "32688"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -91,19 +325,2491 @@
     }
   },
   {
-    "id": "montclair-shuttles-njt-rail-street",
+    "id": "njt-bus-njt-rail-absecon",
     "endpoints": [
       {
-        "agencyId": "montclair-shuttles",
-        "stationName": "Bay Street Station Montclair",
+        "agencyId": "njt-bus",
+        "stationName": "STATION AVE AT WHITE HORSE PIKE",
         "feedStopIds": [
-          "437bc627-9337-4f2f-a115-3c203f566fbd"
+          "10013",
+          "10026",
+          "10035",
+          "30454"
         ]
       },
       {
         "agencyId": "njt-rail",
-        "stationName": "Bay Street",
-        "stationId": "bay-street"
+        "stationName": "Absecon",
+        "stationId": "absecon"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-andersonstreet",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "LINDEN ST 43'S OF ANDERSON ST",
+        "feedStopIds": [
+          "12079",
+          "12118",
+          "12178",
+          "32852"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Anderson Street",
+        "stationId": "anderson-street"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-asburypark",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "ASBURY PARK TRANSPORTATION CTR",
+        "feedStopIds": [
+          "24322",
+          "25124"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Asbury Park",
+        "stationId": "asbury-park"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-atco",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "ATCO NJT RAIL STATION",
+        "feedStopIds": [
+          "30412"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Atco",
+        "stationId": "atco"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-atlanticcity",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Atlantic City",
+        "feedStopIds": [
+          "10114",
+          "32717"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Atlantic City",
+        "stationId": "atlantic-city"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-belmar",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "10TH AVE AT BELMAR PLAZA",
+        "feedStopIds": [
+          "24389",
+          "24391",
+          "24396",
+          "24398",
+          "30792",
+          "30793"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Belmar",
+        "stationId": "belmar"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-bloomfieldcenter",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Bloomfield Center",
+        "stationId": "bloomfield-center",
+        "feedStopIds": [
+          "17144",
+          "17148",
+          "17207",
+          "17225",
+          "17226",
+          "17257"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Bloomfield",
+        "stationId": "bloomfield"
+      }
+    ],
+    "badgeOffsets": {
+      "njt-rail": {
+        "dx": 65.05,
+        "dy": 0
+      },
+      "njt-bus": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "njt-bus-njt-rail-boonton",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MYRTLE AVE (ROUTE 202) AT MAIN STREET",
+        "feedStopIds": [
+          "25351",
+          "25355",
+          "25359",
+          "25360"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Boonton",
+        "stationId": "boonton"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-bradleybeach",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MAIN ST AT BRINLEY AVE",
+        "feedStopIds": [
+          "24403",
+          "24405",
+          "24406",
+          "24407",
+          "24408"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Bradley Beach",
+        "stationId": "bradley-beach"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-broadway",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "RT-4 110' E OF ZINK PL.",
+        "feedStopIds": [
+          "11481",
+          "11701",
+          "11702",
+          "11754",
+          "11770",
+          "11771",
+          "11772"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Broadway",
+        "stationId": "broadway"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-chatham",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "RT-124 AT FAIRMOUNT AVE",
+        "feedStopIds": [
+          "25392",
+          "25393",
+          "25400",
+          "25401"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Chatham",
+        "stationId": "chatham"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-cherryhill",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "GARDEN STATE PAVILION/NJT RAIL STATION",
+        "feedStopIds": [
+          "15560",
+          "15561",
+          "15562",
+          "15563",
+          "15564"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Cherry Hill",
+        "stationId": "cherry-hill"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-clifton",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "CLIFTON AVE AT FORNELIUS AVE",
+        "feedStopIds": [
+          "26702",
+          "26703",
+          "26704",
+          "26724",
+          "26725",
+          "26726",
+          "26727",
+          "26836",
+          "26837"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Clifton",
+        "stationId": "clifton"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-convent",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "OLD TURNPIKE RD AT CONVENT RD#",
+        "feedStopIds": [
+          "25777",
+          "25778",
+          "25804",
+          "30644"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Convent Station",
+        "stationId": "convent-station"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-cranford",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "NORTH AVE AT ALDEN ST",
+        "feedStopIds": [
+          "28492",
+          "28496",
+          "28499",
+          "28500",
+          "28515"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Cranford",
+        "stationId": "cranford"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-delawanna",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "DELAWANNA AVE AT DELAWANNA STATION",
+        "feedStopIds": [
+          "26734",
+          "26735",
+          "26738"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Delawanna",
+        "stationId": "delawanna"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-denville",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "EAST MAIN AVE AT RICHWOOD PL",
+        "feedStopIds": [
+          "25464"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Denville",
+        "stationId": "denville"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-dover",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "E BLACKWELL ST AT BERGEN ST",
+        "feedStopIds": [
+          "25473",
+          "25475",
+          "25479",
+          "25480",
+          "25481",
+          "25482"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Dover",
+        "stationId": "dover"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-dunellen",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "S WASHINGTON AVE AT NEW MARKET RD",
+        "feedStopIds": [
+          "23009",
+          "23018",
+          "33149",
+          "33157"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Dunellen",
+        "stationId": "dunellen"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-eastorange",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "ML KING JR BLVD AT NORTH ARLINGTON AVE",
+        "feedStopIds": [
+          "17555",
+          "17556",
+          "17564",
+          "17565",
+          "17566",
+          "17567"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "East Orange",
+        "stationId": "east-orange"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-eggharborcity",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Egg Harbor City",
+        "feedStopIds": [
+          "30413",
+          "30414"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Egg Harbor City",
+        "stationId": "egg-harbor-city"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-elberon",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "NORWOOD AVE AT SOUTH LINCOLN AVE",
+        "feedStopIds": [
+          "25143"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Elberon",
+        "stationId": "elberon"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-elizabethbroadst",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Elizabeth Broad St",
+        "stationId": "elizabeth-broad-st",
+        "feedStopIds": [
+          "28544",
+          "28545",
+          "28548",
+          "28549",
+          "28562",
+          "33186"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Elizabeth",
+        "stationId": "elizabeth"
+      }
+    ],
+    "badgeOffsets": {
+      "njt-rail": {
+        "dx": -67.05,
+        "dy": -28
+      },
+      "njt-bus": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "njt-bus-njt-rail-emerson",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "NJT RAIL - EMERSON STATION",
+        "feedStopIds": [
+          "32298",
+          "32388",
+          "32409"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Emerson",
+        "stationId": "emerson"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-essexstreet",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "ESSEX ST AT RAILROAD AVE",
+        "feedStopIds": [
+          "12103",
+          "12104",
+          "12105",
+          "12107",
+          "12187",
+          "12188",
+          "32856"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Essex Street",
+        "stationId": "essex-street"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-fanwood",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "SOUTH AVE AT MARTINE AVE",
+        "feedStopIds": [
+          "28883",
+          "28889"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Fanwood",
+        "stationId": "fanwood"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-garfield",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "PASSAIC ST AT MIDLAND AVE",
+        "feedStopIds": [
+          "11976",
+          "11981",
+          "11982",
+          "11987",
+          "11988",
+          "11989",
+          "11990",
+          "11992",
+          "11994",
+          "11995",
+          "11996",
+          "11998",
+          "12001",
+          "12014",
+          "12015",
+          "12041",
+          "31374"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Garfield",
+        "stationId": "garfield"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-garwood",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "NORTH AVE AT CENTER ST",
+        "feedStopIds": [
+          "28894",
+          "28895",
+          "28896",
+          "28901",
+          "28902",
+          "28905",
+          "28906",
+          "28911",
+          "28912"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Garwood",
+        "stationId": "garwood"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-glenridge",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "BLOOMFIELD AVE AT RIDGEWOOD AVE",
+        "feedStopIds": [
+          "17756",
+          "17757",
+          "17759",
+          "17760",
+          "17761"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Glen Ridge",
+        "stationId": "glen-ridge"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-glenrockborohall",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "HARDING PLAZA AT BOROUGH HALL",
+        "feedStopIds": [
+          "12049",
+          "12053",
+          "12060"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Glen Rock Boro Hall",
+        "stationId": "glen-rock-boro-hall"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-hammonton",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "EGG HARBOR RD AT CHERRY ST",
+        "feedStopIds": [
+          "10617",
+          "10622"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Hammonton",
+        "stationId": "hammonton"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-hawthorne",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "LAFAYETTE AVE AT WASHINGTON ST",
+        "feedStopIds": [
+          "26971",
+          "26986"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Hawthorne",
+        "stationId": "hawthorne"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-highlandavenue",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "SCOTLAND RD AT HIGHLAND AVE",
+        "feedStopIds": [
+          "17349",
+          "17361",
+          "17410",
+          "17411",
+          "17417",
+          "17418"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Highland Avenue",
+        "stationId": "highland-avenue"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-linden",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "WOOD AVE AT RAILROAD STATION",
+        "feedStopIds": [
+          "29039",
+          "29100",
+          "29101",
+          "29114",
+          "29115"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Linden",
+        "stationId": "linden"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-lindenwold",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "LINDENWOLD PATCO",
+        "feedStopIds": [
+          "15939"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Lindenwold",
+        "stationId": "lindenwold"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-littlefalls",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MAIN ST AT MONTCLAIR AVE",
+        "feedStopIds": [
+          "27026",
+          "27027",
+          "27031",
+          "27032"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Little Falls",
+        "stationId": "little-falls"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-longbranch",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Long Branch",
+        "feedStopIds": [
+          "24780"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Long Branch",
+        "stationId": "long-branch"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-madison",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "RT-124 AT CENTRAL AVE",
+        "feedStopIds": [
+          "25671",
+          "25678"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Madison",
+        "stationId": "madison"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-manasquan",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "TAYLOR AVE AT MAIN ST",
+        "feedStopIds": [
+          "24845",
+          "24846"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Manasquan",
+        "stationId": "manasquan"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-metuchen",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MAIN ST AT WOODBRIDGE AVE RAIL STATION",
+        "feedStopIds": [
+          "23331",
+          "23332",
+          "23336",
+          "23337",
+          "23338",
+          "30163"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Metuchen",
+        "stationId": "metuchen"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-millburn",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "ESSEX ST AT HOLMES ST",
+        "feedStopIds": [
+          "18095",
+          "18104",
+          "18105"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Millburn",
+        "stationId": "millburn"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-morrisplains",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "SPEEDWELL AVE AT FRANKLIN PL",
+        "feedStopIds": [
+          "25748",
+          "25749",
+          "25757",
+          "25758",
+          "25774"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Morris Plains",
+        "stationId": "morris-plains"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-morristown",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "RAIL STATION PARKING LOT OFF MORRIS ST",
+        "feedStopIds": [
+          "25814",
+          "25828",
+          "25853",
+          "31142"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Morristown",
+        "stationId": "morristown"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-mountain",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "SCOTLAND RD AT MONTROSE AVE",
+        "feedStopIds": [
+          "17405",
+          "17424",
+          "19335",
+          "19336"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Mountain Station",
+        "stationId": "mountain-station"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-mountainavenue",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "VALLEY RD AT MARION RD#",
+        "feedStopIds": [
+          "31617",
+          "31618",
+          "31629"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Mountain Avenue",
+        "stationId": "mountain-avenue"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-mountainview",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "ERIE AVE AT MOUNTAIN VIEW BLVD#",
+        "feedStopIds": [
+          "25651",
+          "25663",
+          "27867",
+          "31869"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Mountain View",
+        "stationId": "mountain-view"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-mounttabor",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "EAST MAIN AVE AT FRONT ST",
+        "feedStopIds": [
+          "25461",
+          "25462"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Mount Tabor",
+        "stationId": "mount-tabor"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-murrayhill",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Murray Hill",
+        "feedStopIds": [
+          "29149",
+          "29160",
+          "29165",
+          "29166"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Murray Hill",
+        "stationId": "murray-hill"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-netherwood",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "NETHERWOOD RR STA SOUTH AVE AT BELVIDERE AVE",
+        "feedStopIds": [
+          "29251",
+          "29252",
+          "29338",
+          "29342",
+          "29343",
+          "29360",
+          "29361",
+          "29362"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Netherwood",
+        "stationId": "netherwood"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-newarkbroadstreet",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Newark Broad Street Station",
+        "stationId": "newark-broad-street-station",
+        "feedStopIds": [
+          "18333-..",
+          "18333-Across_Broad",
+          "18334",
+          "18337",
+          "18338-..",
+          "18338-Broad_St",
+          "18338-Univ_St",
+          "18503",
+          "18806",
+          "18807",
+          "19046-..",
+          "19046-Univ_St",
+          "19047",
+          "19219",
+          "19220"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Newark Broad Street",
+        "stationId": "newark-broad-street"
+      }
+    ],
+    "badgeOffsets": {
+      "njt-rail": {
+        "dx": 67,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "njt-bus": {
+        "dx": -68.9,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "njt-bus-njt-rail-newbridgelanding",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "KINDERKAMACK RD AT GRAND AVE",
+        "feedStopIds": [
+          "12125",
+          "13380",
+          "13401",
+          "13402",
+          "13403"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "New Bridge Landing",
+        "stationId": "new-bridge-landing"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-newprovidence",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "SPRINGFIELD AVE AT PITTSFORD WAY",
+        "feedStopIds": [
+          "29146",
+          "29150"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "New Providence",
+        "stationId": "new-providence"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-northelizabeth",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "NEWARK AVE AT NORTH AVE",
+        "feedStopIds": [
+          "28703",
+          "28708",
+          "28721",
+          "31140"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "North Elizabeth",
+        "stationId": "north-elizabeth"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-oradell",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "KINDERKAMACK RD AT ORADELL AVE",
+        "feedStopIds": [
+          "12895",
+          "12906",
+          "12915",
+          "12918"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Oradell",
+        "stationId": "oradell"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-orientwayrutherford",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Orient Way / Rutherford Station",
+        "stationId": "orient-way-rutherford-station",
+        "feedStopIds": [
+          "13475",
+          "13496",
+          "13504",
+          "30321",
+          "32097",
+          "32098"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Rutherford",
+        "stationId": "rutherford"
+      }
+    ],
+    "badgeOffsets": {
+      "njt-bus": {
+        "dx": 28,
+        "dy": -28
+      },
+      "njt-rail": {
+        "dx": -65.05,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "njt-bus-njt-rail-passaic",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "VAN HOUTEN AVE AT BARRY PL",
+        "feedStopIds": [
+          "27136",
+          "27145",
+          "27168",
+          "27169",
+          "27174"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Passaic",
+        "stationId": "passaic"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-paterson",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "WARD ST AT RAILROAD AVE",
+        "feedStopIds": [
+          "27225",
+          "27390",
+          "27417",
+          "27420",
+          "27435",
+          "27458",
+          "27459",
+          "31579"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Paterson",
+        "stationId": "paterson"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-pennsauken",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "PENNSAUKEN TRANSIT CENTER",
+        "feedStopIds": [
+          "16122",
+          "31882"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Pennsauken",
+        "stationId": "pennsauken"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-perthamboy",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "RAIL STATION SMITH ST AT ELM ST",
+        "feedStopIds": [
+          "23738",
+          "23739",
+          "23755",
+          "23757",
+          "23758",
+          "23765",
+          "23766",
+          "23767",
+          "23768",
+          "23772",
+          "23773",
+          "23774",
+          "23775"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Perth Amboy",
+        "stationId": "perth-amboy"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-plainfield",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Plainfield",
+        "feedStopIds": [
+          "29177",
+          "29178",
+          "29208",
+          "29209",
+          "29232",
+          "29233",
+          "29250",
+          "29261",
+          "29262",
+          "29263",
+          "29264",
+          "29265",
+          "29266",
+          "29294",
+          "29351",
+          "29352",
+          "29353",
+          "29354",
+          "29355",
+          "31194"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Plainfield",
+        "stationId": "plainfield"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-plauderville",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MIDLAND AVE AT OUTWATER LANE",
+        "feedStopIds": [
+          "11972",
+          "13551"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Plauderville",
+        "stationId": "plauderville"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-pointpleasantbeach",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "NJT RAIL STATION BUS STOP",
+        "feedStopIds": [
+          "26525",
+          "26526",
+          "26527",
+          "26529"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Point Pleasant Beach",
+        "stationId": "point-pleasant-beach"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-princeton",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "PRINCETON RAILROAD STATION",
+        "feedStopIds": [
+          "32227"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Princeton",
+        "stationId": "princeton"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-radburn",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "FAIR LAWN AVE AT POLLITT DR",
+        "feedStopIds": [
+          "11669",
+          "11670",
+          "11685",
+          "11686",
+          "11729",
+          "11730"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Radburn",
+        "stationId": "radburn"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-rahway",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "WEST MILTON AVE 200'E OF IRVING ST",
+        "feedStopIds": [
+          "29385",
+          "29386",
+          "29392",
+          "29393",
+          "29396",
+          "29402"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Rahway",
+        "stationId": "rahway"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-redbank",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Red Bank",
+        "feedStopIds": [
+          "25171"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Red Bank",
+        "stationId": "red-bank"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-ridgewood",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "WILSEY SQUARE AT WEST RIDGEWOOD AVE",
+        "feedStopIds": [
+          "13366",
+          "13371",
+          "13374",
+          "13375"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Ridgewood",
+        "stationId": "ridgewood"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-riveredge",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "KINDERKAMACK RD AT WASHINGTON AVE",
+        "feedStopIds": [
+          "13389",
+          "13392"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "River Edge",
+        "stationId": "river-edge"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-rosellepark",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "CHESTNUT ST AT WEST LINCOLN AVE",
+        "feedStopIds": [
+          "29524",
+          "29525",
+          "29528",
+          "29529"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Roselle Park",
+        "stationId": "roselle-park"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-secaucusjunction",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "SECAUCUS JUNCTION BUS PLAZA",
+        "feedStopIds": [
+          "32468-3",
+          "32469-4",
+          "32470-5",
+          "32471-6",
+          "32472"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Secaucus Junction",
+        "stationId": "secaucus-junction"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-southamboy",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "BROADWAY AT AUGUSTA ST",
+        "feedStopIds": [
+          "23987",
+          "23988",
+          "23990",
+          "23991",
+          "24001"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "South Amboy",
+        "stationId": "south-amboy"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-springlake",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "RT-71 & WARREN AVENUE#",
+        "feedStopIds": [
+          "25259"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Spring Lake",
+        "stationId": "spring-lake"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-summit",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Summit",
+        "feedStopIds": [
+          "29669",
+          "29670",
+          "29671",
+          "29673",
+          "29674",
+          "29701",
+          "29715",
+          "29716",
+          "29717"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Summit",
+        "stationId": "summit"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-teterboro",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "WILLIAMS AVE at RT-17",
+        "feedStopIds": [
+          "12298"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Teterboro",
+        "stationId": "teterboro"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-towaco",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "RT-202 (MAIN RD) AT WAUGHAW RD",
+        "feedStopIds": [
+          "25737",
+          "25742"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Towaco",
+        "stationId": "towaco"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-union",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MORRIS AVE AT LEHIGH AVE",
+        "feedStopIds": [
+          "29777",
+          "29783"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Union",
+        "stationId": "union"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-uppermontclair",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "BELLEVUE PLAZA AT BELLEVUE AVE",
+        "feedStopIds": [
+          "18139",
+          "18140",
+          "18197",
+          "18199",
+          "18212"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Upper Montclair",
+        "stationId": "upper-montclair"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-watchungavenue",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "PARK ST AT WATCHUNG AVE#",
+        "feedStopIds": [
+          "18193",
+          "18217",
+          "31622"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Watchung Avenue",
+        "stationId": "watchung-avenue"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-watsessingavenue",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "DODD ST AT ARCH ST",
+        "feedStopIds": [
+          "17208",
+          "17258"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Watsessing Avenue",
+        "stationId": "watsessing-avenue"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-wayneroute23",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "WAYNE ROUTE 23 TRANSIT CENTER",
+        "feedStopIds": [
+          "27848"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Wayne-Route 23",
+        "stationId": "wayne-route-23"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-west-orange-jitney-brickchurch",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "HALSTED ST AT DR MARTIN LUTHER KING JR BLVD",
+        "feedStopIds": [
+          "17501",
+          "17502",
+          "17538",
+          "17539",
+          "17540",
+          "17549",
+          "17551",
+          "17552",
+          "17568",
+          "17569",
+          "17570",
+          "17575",
+          "17616",
+          "17632",
+          "17669"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Brick Church",
+        "stationId": "brick-church"
+      },
+      {
+        "agencyId": "west-orange-jitney",
+        "stationName": "Brick Church Train Station+",
+        "feedStopIds": [
+          "126275"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-westfield",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "NORTH AVE AT ELM ST",
+        "feedStopIds": [
+          "29926",
+          "29929",
+          "29932",
+          "29935",
+          "29936",
+          "29939"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Westfield",
+        "stationId": "westfield"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-westwood",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "BROADWAY AT IRVINGTON ST",
+        "feedStopIds": [
+          "14022",
+          "14023",
+          "31933",
+          "31934"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Westwood",
+        "stationId": "westwood"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-njt-rail-woodbridge",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "PEARL ST AT BROOK ST",
+        "feedStopIds": [
+          "24126",
+          "24177",
+          "24178",
+          "24179",
+          "24180",
+          "24210",
+          "24229"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Woodbridge",
+        "stationId": "woodbridge"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-ny-waterway-edgewaterferrylanding",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "RIVER RD AT RT-5/MARINA",
+        "feedStopIds": [
+          "11390",
+          "11391",
+          "11392",
+          "11407",
+          "11408"
+        ]
+      },
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Edgewater Ferry Landing",
+        "stationId": "edgewater"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-ny-waterway-lincolnharbor",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Lincoln Harbor",
+        "feedStopIds": [
+          "21830",
+          "21831"
+        ]
+      },
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Lincoln Harbor",
+        "stationId": "lincoln-harbor"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-ny-waterway-portimperialweehawken",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "PORT IMPERIAL FERRY TERMINAL",
+        "feedStopIds": [
+          "21812",
+          "21818",
+          "21821",
+          "21822",
+          "21848",
+          "21852"
+        ]
+      },
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Port Imperial / Weehawken",
+        "stationId": "port-imperial"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-path-exchange-place",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "C COLUMBUS DRIVE AT HUDSON ST",
+        "feedStopIds": [
+          "20645-..",
+          "20645-C_Columbus_St"
+        ]
+      },
+      {
+        "agencyId": "path",
+        "stationName": "Exchange Place",
+        "stationId": "exchange-place"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-path-grove-street",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "C COLUMBUS DRIVE AT GROVE ST",
+        "feedStopIds": [
+          "20643",
+          "20647"
+        ]
+      },
+      {
+        "agencyId": "path",
+        "stationName": "Grove Street",
+        "stationId": "grove-street"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-path-harrison",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "PATH STATION",
+        "feedStopIds": [
+          "30969",
+          "30970"
+        ]
+      },
+      {
+        "agencyId": "path",
+        "stationName": "Harrison",
+        "stationId": "harrison"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-path-journal-square",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Journal Square",
+        "stationId": "journal-square"
+      },
+      {
+        "agencyId": "path",
+        "stationName": "Journal Square",
+        "stationId": "journal-square"
+      }
+    ],
+    "badgeOffsets": {
+      "njt-bus": {
+        "dx": -55.5,
+        "dy": -28
+      },
+      "path": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
+    "id": "njt-bus-path-newport",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "WASHINGTON BLVD AT PATH STATION",
+        "feedStopIds": [
+          "21129",
+          "21134"
+        ]
+      },
+      {
+        "agencyId": "path",
+        "stationName": "Newport",
+        "stationId": "newport"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-route-130-connection-hamiltonbusinesscenter",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "US-130 AT SOUTH GOLD DR",
+        "feedStopIds": [
+          "30699",
+          "30700"
+        ]
+      },
+      {
+        "agencyId": "route-130-connection",
+        "stationName": "Hamilton Business Center",
+        "stationId": "hamilton-business-center"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-route-130-connection-hamiltonmarketplace-00efe164b711",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MARKETPLACE BLVD AT SPIRIT OF 76 BLVD",
+        "feedStopIds": [
+          "22183"
+        ]
+      },
+      {
+        "agencyId": "route-130-connection",
+        "stationName": "Hamilton Marketplace",
+        "stationId": "hamilton-marketplace"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-route-130-connection-hamiltonmarketplace-1b58e3a8325c",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MARKETPLACE BLVD AT SPIRIT OF 76 BLVD (CHASE BANK)",
+        "feedStopIds": [
+          "22185"
+        ]
+      },
+      {
+        "agencyId": "route-130-connection",
+        "stationName": "Hamilton Marketplace",
+        "stationId": "hamilton-marketplace"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-route-130-connection-hamiltonmarketplace-3b7f6a6ee6d4",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MARKETPLACE BLVD 528' S OF PATRIOTS WAY",
+        "feedStopIds": [
+          "22186"
+        ]
+      },
+      {
+        "agencyId": "route-130-connection",
+        "stationName": "Hamilton Marketplace",
+        "stationId": "hamilton-marketplace"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-route-130-connection-hamiltonmarketplace-db53fd3e4c1f",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MARKETPLACE BLVD 528' S OF PATRIOTS WAY",
+        "feedStopIds": [
+          "22182"
+        ]
+      },
+      {
+        "agencyId": "route-130-connection",
+        "stationName": "Hamilton Marketplace",
+        "stationId": "hamilton-marketplace"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-route-130-connection-hamiltonplaza",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "HAMILTON SHOP-RITE",
+        "feedStopIds": [
+          "22247"
+        ]
+      },
+      {
+        "agencyId": "route-130-connection",
+        "stationName": "Hamilton Plaza",
+        "stationId": "hamilton-plaza"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-route-130-connection-mcccwestwindsor",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MERCER COUNTY COLLEGE - LIBRARY LOOP",
+        "feedStopIds": [
+          "22934"
+        ]
+      },
+      {
+        "agencyId": "route-130-connection",
+        "stationName": "MCCC West Windsor",
+        "stationId": "mccc"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-rutgers-nb-collegehall",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "DOUGLAS CAMPUS GEORGE ST 150' N OF CHAPEL DR.",
+        "feedStopIds": [
+          "23445",
+          "23457"
+        ]
+      },
+      {
+        "agencyId": "rutgers-nb",
+        "stationName": "College Hall",
+        "stationId": "college-hall"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-rutgers-nb-socamapts",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "GEORGE ST 55'S OF NEW ST",
+        "feedStopIds": [
+          "23454",
+          "23455",
+          "23465",
+          "23466",
+          "23478",
+          "23479",
+          "31453"
+        ]
+      },
+      {
+        "agencyId": "rutgers-nb",
+        "stationName": "SoCam Apts",
+        "stationId": "socam-apts"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-septa-13thst",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MARKET ST AT 13TH ST",
+        "feedStopIds": [
+          "27955"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "13th St",
+        "stationId": "13th-st"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-septa-8thmarket-4e9174f650bd",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MARKET ST AT 7TH ST",
+        "feedStopIds": [
+          "27949",
+          "32611"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "8th-Market",
+        "stationId": "8th-market"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-septa-8thmarket-98d09f12793d",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MARKET ST AT 8TH ST",
+        "feedStopIds": [
+          "27950",
+          "27951"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "8th-Market",
+        "stationId": "8th-market"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-septa-chinatown-360af888c804",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "VINE ST AT 8TH ST",
+        "feedStopIds": [
+          "27959",
+          "27960"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Chinatown",
+        "stationId": "chinatown"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-septa-chinatown-5d48934b0c8e",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "6TH ST AT RACE ST",
+        "feedStopIds": [
+          "27961"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Chinatown",
+        "stationId": "chinatown"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-septa-racevine",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "BROAD ST AT CHERRY ST",
+        "feedStopIds": [
+          "27947",
+          "27956"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Race-Vine",
+        "stationId": "race-vine"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-septa-regional-rail-westtrenton",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "West Trenton",
+        "feedStopIds": [
+          "21971",
+          "21975",
+          "22094"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "West Trenton",
+        "stationId": "west-trenton"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-septa-septa-regional-rail-19thst",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "JFK BLVD AT 17TH ST#",
+        "feedStopIds": [
+          "32529",
+          "32531",
+          "32533"
+        ]
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "19th St",
+        "stationId": "19th-st",
+        "feedStopIds": [
+          "10272",
+          "10275",
+          "14912",
+          "14935",
+          "15947",
+          "20646",
+          "20660",
+          "21319",
+          "2666",
+          "2687",
+          "3076",
+          "31348",
+          "34",
+          "4464",
+          "6061",
+          "6062",
+          "8936",
+          "8938",
+          "8939"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Suburban",
+        "stationId": "suburban"
+      }
+    ],
+    "badgeOffsets": {
+      "septa": {
+        "dx": 0,
+        "dy": 44
+      },
+      "septa-regional-rail": {
+        "dx": 0,
+        "dy": 44
+      }
+    }
+  },
+  {
+    "id": "njt-bus-somerset-county-transportation-bridgewatercommonsmall",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MALL NEAR BLOOMINGDALE'S",
+        "feedStopIds": [
+          "28201"
+        ]
+      },
+      {
+        "agencyId": "somerset-county-transportation",
+        "stationName": "Bridgewater Commons Mall",
+        "stationId": "bridgewater-commons"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-somerset-county-transportation-mountainavenorthdr",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Mountain Ave & North Dr",
+        "feedStopIds": [
+          "28346",
+          "28347",
+          "28350",
+          "30918"
+        ]
+      },
+      {
+        "agencyId": "somerset-county-transportation",
+        "stationName": "Mountain Ave & North Dr",
+        "stationId": "north-plainfield",
+        "feedStopIds": [
+          "177435"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-west-orange-jitney-buckinghambrook",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "PLEASANT VALLEY WAY AT MT. VERNON AVE",
+        "feedStopIds": [
+          "19520",
+          "19521",
+          "19535"
+        ]
+      },
+      {
+        "agencyId": "west-orange-jitney",
+        "stationName": "Buckingham & Brook",
+        "stationId": "buckingham"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-west-orange-jitney-gregorymtpleasant",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MT PLEASANT AVE AT GREGORY AVE",
+        "feedStopIds": [
+          "19472",
+          "19473",
+          "19474",
+          "19480",
+          "19481",
+          "19482"
+        ]
+      },
+      {
+        "agencyId": "west-orange-jitney",
+        "stationName": "Gregory & Mt. Pleasant",
+        "stationId": "gregory-mt-pleasant"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-west-orange-jitney-kellydrmtpleasant-6034aede6e13",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MT PLEASANT AVE AT MERKLIN AVE",
+        "feedStopIds": [
+          "19467",
+          "19468",
+          "19487",
+          "19488"
+        ]
+      },
+      {
+        "agencyId": "west-orange-jitney",
+        "stationName": "Kelly Dr & Mt. Pleasant",
+        "stationId": "kelly-mt-pleasant"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-west-orange-jitney-kellydrmtpleasant-7e391627b18f",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "MT PLEASANT AVE AT CRESTMONT RD",
+        "feedStopIds": [
+          "19489"
+        ]
+      },
+      {
+        "agencyId": "west-orange-jitney",
+        "stationName": "Kelly Dr & Mt. Pleasant",
+        "stationId": "kelly-mt-pleasant"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-west-orange-jitney-ridgewaynorthfield",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "NORTHFIELD AVE AT RIDGEWAY AVE",
+        "feedStopIds": [
+          "19497",
+          "19512"
+        ]
+      },
+      {
+        "agencyId": "west-orange-jitney",
+        "stationName": "Ridgeway & Northfield",
+        "stationId": "ridgeway-northfield"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-west-orange-jitney-vizcayablvd",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "NORTHFIELD AVE OPP. VIZCAYA BLVD",
+        "feedStopIds": [
+          "19490",
+          "19491",
+          "19492",
+          "19516",
+          "19517",
+          "32113"
+        ]
+      },
+      {
+        "agencyId": "west-orange-jitney",
+        "stationName": "Vizcaya Blvd",
+        "stationId": "vizcaya"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-west-orange-jitney-westorangehighschool",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "PLEASANT VALLEY WAY AT STANFORD AVE",
+        "feedStopIds": [
+          "19525",
+          "19526",
+          "19527",
+          "19528",
+          "19529",
+          "19530",
+          "19531"
+        ]
+      },
+      {
+        "agencyId": "west-orange-jitney",
+        "stationName": "West Orange High School",
+        "stationId": "west-orange-high"
+      }
+    ]
+  },
+  {
+    "id": "njt-bus-west-orange-jitney-whittinghamplace",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "NORTHFIELD AVE AT HUTTON AVE",
+        "feedStopIds": [
+          "19503",
+          "19505",
+          "19506",
+          "19507"
+        ]
+      },
+      {
+        "agencyId": "west-orange-jitney",
+        "stationName": "Whittingham Place",
+        "stationId": "whittingham"
       }
     ]
   },
@@ -144,6 +2850,13 @@
         "agencyId": "route-130-connection",
         "stationName": "Hamilton Train Station",
         "stationId": "hamilton-train-station"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Hamilton",
+        "feedStopIds": [
+          "22187"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -200,6 +2913,15 @@
         "feedStopIds": [
           "177373"
         ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "W MAIN ST AT DIVISION ST",
+        "feedStopIds": [
+          "28359",
+          "28369",
+          "28370"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -232,23 +2954,6 @@
     ]
   },
   {
-    "id": "njt-rail-west-orange-jitney-brickchurch",
-    "endpoints": [
-      {
-        "agencyId": "njt-rail",
-        "stationName": "Brick Church",
-        "stationId": "brick-church"
-      },
-      {
-        "agencyId": "west-orange-jitney",
-        "stationName": "Brick Church Train Station+",
-        "feedStopIds": [
-          "126275"
-        ]
-      }
-    ]
-  },
-  {
     "id": "njt-rail-west-orange-jitney-orange",
     "endpoints": [
       {
@@ -260,6 +2965,24 @@
         "agencyId": "west-orange-jitney",
         "stationName": "Orange Station",
         "stationId": "orange-station"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "RR PLACE AT ESSEX AVE/S DAY ST",
+        "feedStopIds": [
+          "17365",
+          "17377",
+          "17378",
+          "17379",
+          "17387",
+          "17391",
+          "17397",
+          "17403",
+          "17404",
+          "17414",
+          "17426",
+          "17427"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -285,6 +3008,16 @@
         "agencyId": "west-orange-jitney",
         "stationName": "South Orange Station",
         "stationId": "south-orange-station"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "VALLEY ST AT 1ST ST",
+        "feedStopIds": [
+          "19328",
+          "19338",
+          "19353",
+          "19354"
+        ]
       }
     ],
     "badgeOffsets": {

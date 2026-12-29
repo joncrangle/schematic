@@ -226,6 +226,50 @@ describe("notification invocation query budget", () => {
     expect(snapshot.freshness).toBe("live");
   });
 
+  it.each([
+    ["accepted", 201, "cleared_sent"],
+    ["refused", 503, "active_sent"],
+  ])("settles a hundred routes' %s all-clear with one push's queries", async (_, code, status) => {
+    const routes = Array.from({ length: 100 }, (_unused, index) => `${index}`);
+    const send = vi.fn(async () => ({ success: code === 201, expired: false, statusCode: code }));
+    const f = await fixture(["one"], send);
+    const rider = {
+      ...f.subscriptions[0]!,
+      favouriteSurfaceRoutes: routes.map((routeId) => ({ agencyId: "fictional", routeId })),
+    };
+    await Effect.runPromise(f.repository.upsertSubscription(rider));
+    await Effect.runPromise(
+      f.repository.recordDeliveries(
+        routes.map((routeId) => ({
+          id: `row-${routeId}`,
+          agencyId: "fictional",
+          alertId: `notice-${routeId}`,
+          incidentKey: `v1-${routeId}`,
+          subscriptionId: "one",
+          routeId,
+          status: "active_sent" as const,
+          deliveredAt: now - 60_000,
+          locale: "en-CA" as const,
+        })),
+        now,
+      ),
+    );
+    f.reset();
+    await Effect.runPromise(
+      f.evaluator.evaluateAndDispatch({ ...snapshot, alerts: [] }, now, {
+        subscriptions: [rider],
+        repository: f.bounded(10).repository,
+        repeatsPerRoute: true,
+      }),
+    );
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(f.count()).toBeLessThanOrEqual(10);
+    const rows = await Effect.runPromise(
+      f.repository.getDeliveriesForSubscription("fictional", "one"),
+    );
+    expect(rows.filter((row) => row.status === status)).toHaveLength(100);
+  });
+
   it("persists an accepted push after ordinary query capacity is exhausted", async () => {
     const send = vi.fn<() => Promise<SendPushResult>>();
     const f = await fixture(["one"], send);

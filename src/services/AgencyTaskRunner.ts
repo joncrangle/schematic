@@ -297,6 +297,9 @@ export class AgencyTaskRunner {
           seededShortName: seededPushName(provider.manifest.id),
           agencyNaming: (id) =>
             id === provider.manifest.id ? provider.manifest : this.manifestOf(id),
+          repeatsPerRoute: provider.alerts?.some(
+            (source) => source.type === "gtfs-rt" && source.repeatsPerRoute === true,
+          ),
           hasLanguageFeeds: provider.alerts?.some(({ languageGroup }) => languageGroup) === true,
           drawnLineNames: new Map(provider.schematic?.lines.map((line) => [line.id, line.name])),
           stationNetwork: provider.schematic,

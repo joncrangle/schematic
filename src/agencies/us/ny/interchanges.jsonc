@@ -2018,42 +2018,6 @@
     ]
   },
   {
-    "id": "downtown-connection-mta-bus-mta-subway-batteryplthirdpl",
-    "endpoints": [
-      {
-        "agencyId": "downtown-connection",
-        "stationName": "Battery Pl & Third Pl",
-        "stationId": "battery-third-pl",
-        "feedStopIds": [
-          "208867",
-          "208868",
-          "208869",
-          "208995",
-          "208999",
-          "209000"
-        ]
-      },
-      {
-        "agencyId": "mta-bus",
-        "stationName": "BATTERY PL/3 PL",
-        "feedStopIds": [
-          "404979",
-          "404986"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Rector St",
-        "feedStopIds": [
-          "139N",
-          "139S",
-          "R26N",
-          "R26S"
-        ]
-      }
-    ]
-  },
-  {
     "id": "downtown-connection-mta-bus-mta-subway-fultonst",
     "endpoints": [
       {
@@ -2114,6 +2078,15 @@
           "137N",
           "137S"
         ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "BROADWAY AT THOMAS ST",
+        "feedStopIds": [
+          "26238",
+          "26240",
+          "26244"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -2124,6 +2097,110 @@
       "downtown-connection": {
         "dx": 76.6,
         "dy": 0
+      }
+    }
+  },
+  {
+    "id": "downtown-connection-mta-bus-mta-subway-njt-bus-batteryplthirdpl",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "Battery Pl & Third Pl",
+        "stationId": "battery-third-pl",
+        "feedStopIds": [
+          "208867",
+          "208868",
+          "208869",
+          "208995",
+          "208999",
+          "209000"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "BATTERY PL/3 PL",
+        "feedStopIds": [
+          "404979",
+          "404986"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Rector St",
+        "feedStopIds": [
+          "139N",
+          "139S",
+          "R26N",
+          "R26S"
+        ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "BROADWAY AT EXCHANGE PL#",
+        "feedStopIds": [
+          "26233"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "downtown-connection-mta-bus-mta-subway-njt-bus-statewhitehall",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "State & Whitehall",
+        "stationId": "state-whitehall",
+        "feedStopIds": [
+          "208862",
+          "208863",
+          "208864",
+          "208865",
+          "208882",
+          "208990",
+          "217669"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "South Ferry Term / South Ferry Term",
+        "stationId": "m15-sbs-south-ferry-term-south-ferry-term",
+        "feedStopIds": [
+          "405382"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "South Ferry",
+        "stationId": "south-ferry",
+        "feedStopIds": [
+          "142N",
+          "142S",
+          "R27N",
+          "R27S"
+        ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "THE BATTERY",
+        "feedStopIds": [
+          "26232",
+          "30152"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "downtown-connection": {
+        "dx": -77,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "mta-bus": {
+        "dx": 0,
+        "dy": 28
+      },
+      "mta-subway": {
+        "dx": 0,
+        "dy": 28
       }
     }
   },
@@ -2172,59 +2249,6 @@
       "downtown-connection": {
         "dx": -69.45,
         "dy": -28
-      }
-    }
-  },
-  {
-    "id": "downtown-connection-mta-bus-mta-subway-statewhitehall",
-    "endpoints": [
-      {
-        "agencyId": "downtown-connection",
-        "stationName": "State & Whitehall",
-        "stationId": "state-whitehall",
-        "feedStopIds": [
-          "208862",
-          "208863",
-          "208864",
-          "208865",
-          "208882",
-          "208990",
-          "217669"
-        ]
-      },
-      {
-        "agencyId": "mta-bus",
-        "stationName": "South Ferry Term / South Ferry Term",
-        "stationId": "m15-sbs-south-ferry-term-south-ferry-term",
-        "feedStopIds": [
-          "405382"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "South Ferry",
-        "stationId": "south-ferry",
-        "feedStopIds": [
-          "142N",
-          "142S",
-          "R27N",
-          "R27S"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "downtown-connection": {
-        "dx": -77,
-        "dy": -36,
-        "layout": "vertical"
-      },
-      "mta-bus": {
-        "dx": 0,
-        "dy": 28
-      },
-      "mta-subway": {
-        "dx": 0,
-        "dy": 28
       }
     }
   },
@@ -10100,26 +10124,6 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-franklinst",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "VARICK ST/NORTH MOORE ST",
-        "feedStopIds": [
-          "401380"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Franklin St",
-        "feedStopIds": [
-          "136N",
-          "136S"
-        ]
-      }
-    ]
-  },
-  {
     "id": "mta-bus-mta-subway-freemanst",
     "endpoints": [
       {
@@ -11792,6 +11796,62 @@
         "dy": 28
       }
     }
+  },
+  {
+    "id": "mta-bus-mta-subway-njt-bus-franklinst",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "VARICK ST/NORTH MOORE ST",
+        "feedStopIds": [
+          "401380"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Franklin St",
+        "feedStopIds": [
+          "136N",
+          "136S"
+        ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "VARICK ST AT N MOORE ST#",
+        "feedStopIds": [
+          "26239",
+          "26243"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-mta-subway-njt-bus-wallst",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "TRINITY PL/THAMES ST",
+        "feedStopIds": [
+          "450334",
+          "450378"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Wall St",
+        "feedStopIds": [
+          "419N",
+          "419S"
+        ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "TRINITY PL 204'S OF RECTOR & THAMES STS.(PED BRIDG",
+        "feedStopIds": [
+          "26241"
+        ]
+      }
+    ]
   },
   {
     "id": "mta-bus-mta-subway-northernblvd",
@@ -13651,6 +13711,23 @@
     ]
   },
   {
+    "id": "mta-bus-njt-bus-jfkblvd2ndst",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "bayonne br/bayonne br-north",
+        "feedStopIds": [
+          "905121"
+        ]
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "JFK Blvd / 2nd St",
+        "stationId": "jfk-blvd-2nd-st"
+      }
+    ]
+  },
+  {
     "id": "mta-bus-ny-waterway-brookfieldplace",
     "endpoints": [
       {
@@ -14180,12 +14257,38 @@
         "agencyId": "njt-rail",
         "stationName": "Hoboken",
         "stationId": "hoboken"
+      },
+      {
+        "agencyId": "njt-bus",
+        "stationName": "Hoboken Terminal",
+        "stationId": "hoboken-terminal",
+        "feedStopIds": [
+          "20496-..",
+          "20496-2",
+          "20496-3",
+          "20496-4",
+          "20496-5",
+          "20496-6",
+          "20496-7",
+          "20496-8",
+          "20497-..",
+          "20497-2",
+          "20497-3",
+          "20497-7",
+          "20506",
+          "20508",
+          "20520",
+          "20521",
+          "33386",
+          "33387"
+        ]
       }
     ],
     "badgeOffsets": {
       "ny-waterway": {
-        "dx": -172.7,
-        "dy": -28
+        "dx": -86,
+        "dy": -28,
+        "layout": "vertical"
       },
       "path": {
         "dx": 0,
@@ -14198,7 +14301,12 @@
       },
       "njt-rail": {
         "dx": 0,
-        "dy": -68,
+        "dy": -80,
+        "layout": "vertical"
+      },
+      "njt-bus": {
+        "dx": 82,
+        "dy": 68,
         "layout": "vertical"
       }
     }
