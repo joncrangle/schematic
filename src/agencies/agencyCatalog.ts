@@ -1279,6 +1279,8 @@ import triRiverTransitManifestRaw from "./us/wv/tri-river-transit/manifest.json"
 import triRiverTransitSchematicRaw from "./us/wv/tri-river-transit/schematic.json";
 import nmdotParkAndRideManifestRaw from "./us/nm/nmdot-park-and-ride/manifest.json";
 import nmdotParkAndRideSchematicRaw from "./us/nm/nmdot-park-and-ride/schematic.json";
+import embarkManifestRaw from "./us/ok/embark/manifest.json";
+import embarkSchematicRaw from "./us/ok/embark/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1955,4 +1957,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(nmdotParkAndRideManifestRaw, nmdotParkAndRideSchematicRaw),
   lazyDefinition(njtRailManifestRaw, njtRailSchematicRaw),
   lazyDefinition(njtBusManifestRaw, njtBusSchematicRaw),
+  lazyDefinition(embarkManifestRaw, embarkSchematicRaw),
 ];

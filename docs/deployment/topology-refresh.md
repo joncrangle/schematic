@@ -165,6 +165,7 @@ workflow files, not these settings.
 | Secret | `FEED_WMATA_API_KEY` | Asset job: a WMATA developer key, sent as a header to download its timetables. Without it WMATA is reported as a failed feed and keeps its stored data; other agencies are unaffected |
 | Secret | `FEED_RMWB_API_KEY`, `FEED_RIDE_CK_API_TOKEN`, `FEED_MID_PEN_API_TOKEN` | Asset job: the keys in [`.env.example`](../../.env.example) for Wood Buffalo, Ride CK and Mid-Pen timetables. Without one, that agency is reported as a failed feed and keeps its stored data |
 | Secret | `FEED_NJT_API_USERNAME`, `FEED_NJT_API_PASSWORD` | Asset, station data and live timetable jobs: the NJ TRANSIT developer login in [`.env.example`](../../.env.example). The jobs share the deployed app's stored token rather than logging in again, so `CLOUDFLARE_API_TOKEN` needs D1 edit. Without them NJ TRANSIT is reported as a failed feed and keeps its stored data |
+| Secret | `FEED_EMBARK_API_KEY` | Asset job: the key EMBARK issues, sent as a query parameter to download its timetable. Without it EMBARK is reported as a failed feed and keeps its stored data |
 | Secret | `PUSH_TOKEN_FORGEJO` | Optional: a `write:repository` token, only if the automatic job token cannot push to Forgejo `main` |
 
 The workflow strips whitespace and surrounding quotes from both Cloudflare secrets, then requires the account ID to be 32 lowercase hex characters.
