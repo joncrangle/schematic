@@ -204,6 +204,15 @@
     ],
     "rules": [
       {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "^holiday service: new year['’]?s day\\.? effective date: [\\d/]+ metro offices will be closed on new year['’]?s eve, december 31, 2026\\. there will be no service on new year['’]?s day, january 1, 2027\\.(?: details)?(?: [a-z-]+)?$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 210,
         "match": {
           "sourceField": "closedDaysRead",
