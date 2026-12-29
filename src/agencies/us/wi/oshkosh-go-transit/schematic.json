@@ -1,0 +1,485 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 980,
+  "lines": [
+    {
+      "id": "f42a9496-bbbb-4268-9e44-8b17b155b9fb",
+      "name": "Route 1 - Bowen/Hazel",
+      "color": "#422CED",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 1000,
+          "y": 500
+        },
+        {
+          "x": 1000,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "77e2738e-0c4a-47b0-af14-15b3326a8d6d",
+      "name": "Route 2 - Main/Jackson",
+      "color": "#18A805",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "f789043b-161d-4b3b-ad0a-d9d60efd7a3a",
+      "name": "Route 4 - Murdock/Logan",
+      "color": "#E8A2C8",
+      "points": [
+        {
+          "x": 1000,
+          "y": 240
+        },
+        {
+          "x": 880,
+          "y": 120
+        },
+        {
+          "x": 720,
+          "y": 120
+        },
+        {
+          "x": 640,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "f65b988e-5cec-4eea-ad30-1ccfda7f301b",
+      "name": "Route 5 - Sawyer/Taft",
+      "color": "#F3C507",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 500,
+          "y": 600
+        },
+        {
+          "x": 340,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "2c5a5a8b-6989-4798-a3d8-c08996219cdc",
+      "name": "Route 6 - Witzel/9th",
+      "color": "#64C4F0",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 680,
+          "y": 720
+        },
+        {
+          "x": 340,
+          "y": 720
+        },
+        {
+          "x": 300,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "65e36796-7b9f-48ad-883e-3a42553c591f",
+      "name": "Route 7 - Washburn/Koeller",
+      "color": "#CF7723",
+      "points": [
+        {
+          "x": 340,
+          "y": 440
+        },
+        {
+          "x": 300,
+          "y": 480
+        },
+        {
+          "x": 300,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "fca50250-01b6-4d81-9110-f040e736e1c3",
+      "name": "Route 8 - 20th/South Park",
+      "color": "#8A19C8",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 720
+        },
+        {
+          "x": 720,
+          "y": 800
+        },
+        {
+          "x": 520,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "ed07d799-054a-4841-8e59-a7349affbb5c",
+      "name": "Route 9 - Oakwood",
+      "color": "#ED1A2A",
+      "points": [
+        {
+          "x": 300,
+          "y": 680
+        },
+        {
+          "x": 300,
+          "y": 840
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "x": 800,
+      "y": 600,
+      "lines": [
+        "f42a9496-bbbb-4268-9e44-8b17b155b9fb",
+        "77e2738e-0c4a-47b0-af14-15b3326a8d6d",
+        "f65b988e-5cec-4eea-ad30-1ccfda7f301b",
+        "2c5a5a8b-6989-4798-a3d8-c08996219cdc",
+        "fca50250-01b6-4d81-9110-f040e736e1c3"
+      ],
+      "label": {
+        "x": 828,
+        "y": 606,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bowen",
+      "name": "1850 Bowen",
+      "x": 1000,
+      "y": 240,
+      "lines": ["f42a9496-bbbb-4268-9e44-8b17b155b9fb", "f789043b-161d-4b3b-ad0a-d9d60efd7a3a"],
+      "label": {
+        "x": 1028,
+        "y": 246,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-high-school",
+      "name": "North High School",
+      "x": 640,
+      "y": 200,
+      "lines": ["77e2738e-0c4a-47b0-af14-15b3326a8d6d", "f789043b-161d-4b3b-ad0a-d9d60efd7a3a"],
+      "label": {
+        "x": 612,
+        "y": 206,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-transfer-point",
+      "name": "West Transfer Point",
+      "x": 340,
+      "y": 440,
+      "lines": ["f65b988e-5cec-4eea-ad30-1ccfda7f301b", "65e36796-7b9f-48ad-883e-3a42553c591f"],
+      "label": {
+        "x": 340,
+        "y": 408,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 300,
+      "y": 680,
+      "lines": [
+        "2c5a5a8b-6989-4798-a3d8-c08996219cdc",
+        "65e36796-7b9f-48ad-883e-3a42553c591f",
+        "ed07d799-054a-4841-8e59-a7349affbb5c"
+      ],
+      "label": {
+        "x": 272,
+        "y": 686,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "south-park-avenue",
+      "name": "South Park Avenue",
+      "x": 520,
+      "y": 800,
+      "lines": ["fca50250-01b6-4d81-9110-f040e736e1c3"],
+      "label": {
+        "x": 520,
+        "y": 846,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "washburn-20th",
+      "name": "Washburn & 20th",
+      "x": 300,
+      "y": 840,
+      "lines": ["ed07d799-054a-4841-8e59-a7349affbb5c"],
+      "label": {
+        "x": 300,
+        "y": 886,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "f42a9496-bbbb-4268-9e44-8b17b155b9fb": ["downtown-transit-center", "bowen"],
+    "77e2738e-0c4a-47b0-af14-15b3326a8d6d": ["downtown-transit-center", "north-high-school"],
+    "f789043b-161d-4b3b-ad0a-d9d60efd7a3a": ["bowen", "north-high-school"],
+    "f65b988e-5cec-4eea-ad30-1ccfda7f301b": ["downtown-transit-center", "west-transfer-point"],
+    "2c5a5a8b-6989-4798-a3d8-c08996219cdc": ["downtown-transit-center", "walmart"],
+    "65e36796-7b9f-48ad-883e-3a42553c591f": ["west-transfer-point", "walmart"],
+    "fca50250-01b6-4d81-9110-f040e736e1c3": ["downtown-transit-center", "south-park-avenue"],
+    "ed07d799-054a-4841-8e59-a7349affbb5c": ["walmart", "washburn-20th"]
+  },
+  "stationAliases": {
+    "id:101": "downtown-transit-center",
+    "id:28269": "downtown-transit-center",
+    "id:e479cf78-ba6f-4a4a-a5fc-6516b8734b7d": "bowen",
+    "id:28461": "north-high-school",
+    "id:4": "west-transfer-point",
+    "id:4245882": "west-transfer-point",
+    "id:28318": "walmart",
+    "id:28376": "walmart",
+    "id:28381": "south-park-avenue",
+    "id:28446": "washburn-20th"
+  },
+  "badges": [
+    {
+      "line": "f42a9496-bbbb-4268-9e44-8b17b155b9fb",
+      "num": "1",
+      "x": 1036,
+      "y": 380,
+      "color": "#422CED",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77e2738e-0c4a-47b0-af14-15b3326a8d6d",
+      "num": "2",
+      "x": 835,
+      "y": 470,
+      "color": "#18A805",
+      "textColor": "#000000"
+    },
+    {
+      "line": "f789043b-161d-4b3b-ad0a-d9d60efd7a3a",
+      "num": "4",
+      "x": 800,
+      "y": 85,
+      "color": "#E8A2C8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "f65b988e-5cec-4eea-ad30-1ccfda7f301b",
+      "num": "5",
+      "x": 570,
+      "y": 565,
+      "color": "#F3C507",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2c5a5a8b-6989-4798-a3d8-c08996219cdc",
+      "num": "6",
+      "x": 500,
+      "y": 685,
+      "color": "#64C4F0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "65e36796-7b9f-48ad-883e-3a42553c591f",
+      "num": "7",
+      "x": 265,
+      "y": 575,
+      "color": "#CF7723",
+      "textColor": "#000000"
+    },
+    {
+      "line": "fca50250-01b6-4d81-9110-f040e736e1c3",
+      "num": "8",
+      "x": 600,
+      "y": 835,
+      "color": "#8A19C8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "ed07d799-054a-4841-8e59-a7349affbb5c",
+      "num": "9",
+      "x": 265,
+      "y": 765,
+      "color": "#ED1A2A",
+      "textColor": "#000000"
+    }
+  ],
+  "cornerInsertions": [],
+  "viewport": {
+    "bounds": {
+      "minX": 140,
+      "maxX": 1140,
+      "minY": 30,
+      "maxY": 920
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -88.5848,
+    "refLonEast": -88.5278,
+    "refXWest": 307,
+    "refXEast": 949,
+    "refLatNorth": 44.0451,
+    "refLatSouth": 43.9944,
+    "refYNorth": 221,
+    "refYSouth": 869
+  },
+  "stationIndex": [
+    {
+      "id": "e479cf78-ba6f-4a4a-a5fc-6516b8734b7d",
+      "schematicId": "bowen",
+      "name": "1850 Bowen",
+      "lat": 44.0409410944293,
+      "lon": -88.5278389632988,
+      "lines": ["f42a9496-bbbb-4268-9e44-8b17b155b9fb", "f789043b-161d-4b3b-ad0a-d9d60efd7a3a"],
+      "platformIds": ["e479cf78-ba6f-4a4a-a5fc-6516b8734b7d"],
+      "departureRouteIds": [
+        "096905bd-3b9f-4d30-822d-616cf67051fc",
+        "f42a9496-bbbb-4268-9e44-8b17b155b9fb",
+        "f789043b-161d-4b3b-ad0a-d9d60efd7a3a"
+      ]
+    },
+    {
+      "id": "downtown-transit-center",
+      "schematicId": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "lat": 44.0173691944188,
+      "lon": -88.5399771413128,
+      "lines": [
+        "2c5a5a8b-6989-4798-a3d8-c08996219cdc",
+        "77e2738e-0c4a-47b0-af14-15b3326a8d6d",
+        "f42a9496-bbbb-4268-9e44-8b17b155b9fb",
+        "f65b988e-5cec-4eea-ad30-1ccfda7f301b",
+        "fca50250-01b6-4d81-9110-f040e736e1c3"
+      ],
+      "platformIds": ["101", "28269"],
+      "departureRouteIds": [
+        "096905bd-3b9f-4d30-822d-616cf67051fc",
+        "2c5a5a8b-6989-4798-a3d8-c08996219cdc",
+        "77e2738e-0c4a-47b0-af14-15b3326a8d6d",
+        "d597ead5-5859-43c0-acb0-a49094e29235",
+        "f42a9496-bbbb-4268-9e44-8b17b155b9fb",
+        "f65b988e-5cec-4eea-ad30-1ccfda7f301b",
+        "fca50250-01b6-4d81-9110-f040e736e1c3"
+      ]
+    },
+    {
+      "id": "28461",
+      "schematicId": "north-high-school",
+      "name": "North High School",
+      "lat": 44.045068,
+      "lon": -88.547882,
+      "lines": ["77e2738e-0c4a-47b0-af14-15b3326a8d6d", "f789043b-161d-4b3b-ad0a-d9d60efd7a3a"],
+      "platformIds": ["28461"],
+      "departureRouteIds": [
+        "096905bd-3b9f-4d30-822d-616cf67051fc",
+        "77e2738e-0c4a-47b0-af14-15b3326a8d6d",
+        "f789043b-161d-4b3b-ad0a-d9d60efd7a3a"
+      ]
+    },
+    {
+      "id": "28381",
+      "schematicId": "south-park-avenue",
+      "name": "South Park Avenue",
+      "lat": 43.99442,
+      "lon": -88.576007,
+      "lines": ["fca50250-01b6-4d81-9110-f040e736e1c3"],
+      "platformIds": ["28381"],
+      "departureRouteIds": ["fca50250-01b6-4d81-9110-f040e736e1c3"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 44.015296,
+      "lon": -88.58274,
+      "lines": [
+        "2c5a5a8b-6989-4798-a3d8-c08996219cdc",
+        "65e36796-7b9f-48ad-883e-3a42553c591f",
+        "ed07d799-054a-4841-8e59-a7349affbb5c"
+      ],
+      "platformIds": ["28318", "28376"],
+      "departureRouteIds": [
+        "2c5a5a8b-6989-4798-a3d8-c08996219cdc",
+        "65e36796-7b9f-48ad-883e-3a42553c591f",
+        "ed07d799-054a-4841-8e59-a7349affbb5c"
+      ]
+    },
+    {
+      "id": "28446",
+      "schematicId": "washburn-20th",
+      "name": "Washburn & 20th",
+      "lat": 43.997385,
+      "lon": -88.584785,
+      "lines": ["ed07d799-054a-4841-8e59-a7349affbb5c"],
+      "platformIds": ["28446"],
+      "departureRouteIds": [
+        "65e36796-7b9f-48ad-883e-3a42553c591f",
+        "ed07d799-054a-4841-8e59-a7349affbb5c"
+      ]
+    },
+    {
+      "id": "west-transfer-point",
+      "schematicId": "west-transfer-point",
+      "name": "West Transfer Point",
+      "lat": 44.029017,
+      "lon": -88.579203,
+      "lines": ["65e36796-7b9f-48ad-883e-3a42553c591f", "f65b988e-5cec-4eea-ad30-1ccfda7f301b"],
+      "platformIds": ["4", "4245882"],
+      "departureRouteIds": [
+        "65e36796-7b9f-48ad-883e-3a42553c591f",
+        "f65b988e-5cec-4eea-ad30-1ccfda7f301b"
+      ]
+    }
+  ]
+}
