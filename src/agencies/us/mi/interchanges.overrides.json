@@ -1,0 +1,16 @@
+{
+  "hubs": [],
+  "exclusions": [],
+  "isolated": [
+    {
+      "agencyId": "smart-detroit",
+      "stationName": "Woodward & Grand Boulevard",
+      "feedStopIds": ["1974"]
+    },
+    {
+      "agencyId": "smart-detroit",
+      "stationName": "Woodward & Grand Boulevard",
+      "feedStopIds": ["7119"]
+    }
+  ]
+}

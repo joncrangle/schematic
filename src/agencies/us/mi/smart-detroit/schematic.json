@@ -1,0 +1,1315 @@
+{
+  "viewBoxWidth": 2250,
+  "viewBoxHeight": 2120,
+  "lines": [
+    {
+      "id": "561",
+      "name": "Route 561 – FAST Gratiot",
+      "color": "#67A333",
+      "points": [
+        {
+          "x": 1100,
+          "y": 1500
+        },
+        {
+          "x": 2050,
+          "y": 550
+        }
+      ]
+    },
+    {
+      "id": "461",
+      "name": "Route 461 – FAST Woodward",
+      "color": "#CE2A2A",
+      "points": [
+        {
+          "x": 1100,
+          "y": 1500
+        },
+        {
+          "x": 300,
+          "y": 700
+        },
+        {
+          "x": 400,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "462",
+      "name": "Route 462 – FAST Woodward",
+      "color": "#CE2A2A",
+      "points": [
+        {
+          "x": 1100,
+          "y": 1500
+        },
+        {
+          "x": 200,
+          "y": 600
+        },
+        {
+          "x": 200,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "261",
+      "name": "Route 261 – FAST Michigan",
+      "color": "#0055B7",
+      "points": [
+        {
+          "x": 1100,
+          "y": 1500
+        },
+        {
+          "x": 450,
+          "y": 1500
+        },
+        {
+          "x": 250,
+          "y": 1700
+        },
+        {
+          "x": 250,
+          "y": 1880
+        }
+      ]
+    },
+    {
+      "id": "510",
+      "name": "Route 510 – Van Dyke",
+      "color": "#59327D",
+      "points": [
+        {
+          "x": 1200,
+          "y": 1100
+        },
+        {
+          "x": 1200,
+          "y": 450
+        },
+        {
+          "x": 1300,
+          "y": 350
+        }
+      ]
+    },
+    {
+      "id": "710",
+      "name": "Route 710 – Nine Mile Crosstown",
+      "color": "#00A2BE",
+      "points": [
+        {
+          "x": 250,
+          "y": 1000
+        },
+        {
+          "x": 1700,
+          "y": 1000
+        },
+        {
+          "x": 1800,
+          "y": 1100
+        },
+        {
+          "x": 1800,
+          "y": 1250
+        }
+      ]
+    },
+    {
+      "id": "125",
+      "name": "Route 125 – Fort St-Eureka Rd",
+      "color": "#59327D",
+      "points": [
+        {
+          "x": 250,
+          "y": 1880
+        },
+        {
+          "x": 700,
+          "y": 1880
+        },
+        {
+          "x": 880,
+          "y": 1700
+        },
+        {
+          "x": 1000,
+          "y": 1700
+        }
+      ]
+    },
+    {
+      "id": "250",
+      "name": "Route 250 – Ford Rd",
+      "color": "#00A2BE",
+      "points": [
+        {
+          "x": 550,
+          "y": 1500
+        },
+        {
+          "x": 550,
+          "y": 1350
+        },
+        {
+          "x": 500,
+          "y": 1300
+        },
+        {
+          "x": 130,
+          "y": 1300
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-detroit",
+      "name": "Downtown Detroit",
+      "x": 1100,
+      "y": 1500,
+      "lines": ["561", "461", "462", "261"],
+      "label": {
+        "x": 1100,
+        "y": 1538,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "little-caesars-arena",
+      "name": "Little Caesars Arena",
+      "x": 1000,
+      "y": 1400,
+      "lines": ["461", "462"],
+      "label": {
+        "x": 973,
+        "y": 1400,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "woodward-warren",
+      "name": "Woodward & Warren",
+      "x": 910,
+      "y": 1310,
+      "lines": ["461", "462"],
+      "label": {
+        "x": 937,
+        "y": 1310,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodward-mcnichols",
+      "name": "Woodward & McNichols",
+      "x": 805,
+      "y": 1205,
+      "lines": ["461", "462"],
+      "label": {
+        "x": 832,
+        "y": 1205,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jason-hargrove",
+      "name": "Jason Hargrove Transit Center",
+      "x": 700,
+      "y": 1100,
+      "lines": ["461", "462"],
+      "label": {
+        "x": 727,
+        "y": 1100,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodward-9-mile",
+      "name": "Woodward & 9 Mile",
+      "x": 600,
+      "y": 1000,
+      "lines": ["461", "710"],
+      "label": {
+        "x": 614,
+        "y": 976,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodward-12-mile",
+      "name": "Woodward & 12 Mile",
+      "x": 450,
+      "y": 850,
+      "lines": ["461", "462"],
+      "label": {
+        "x": 477,
+        "y": 850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "birmingham",
+      "name": "Birmingham",
+      "x": 300,
+      "y": 700,
+      "lines": ["461", "462"],
+      "label": {
+        "x": 273,
+        "y": 700,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pontiac",
+      "name": "Downtown Pontiac",
+      "x": 200,
+      "y": 560,
+      "lines": ["462"],
+      "label": {
+        "x": 173,
+        "y": 560,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "great-lakes-crossing",
+      "name": "Great Lakes Crossing",
+      "x": 200,
+      "y": 420,
+      "lines": ["462"],
+      "label": {
+        "x": 227,
+        "y": 420,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "auburn-mile",
+      "name": "Auburn Mile",
+      "x": 200,
+      "y": 300,
+      "lines": ["462"],
+      "label": {
+        "x": 200,
+        "y": 270,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "somerset",
+      "name": "Somerset Collection",
+      "x": 500,
+      "y": 600,
+      "lines": ["461"],
+      "label": {
+        "x": 500,
+        "y": 570,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "troy-civic-center",
+      "name": "Troy Civic Center",
+      "x": 720,
+      "y": 600,
+      "lines": ["461"],
+      "label": {
+        "x": 747,
+        "y": 600,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "eastern-market",
+      "name": "Eastern Market",
+      "x": 1200,
+      "y": 1400,
+      "lines": ["561"],
+      "label": {
+        "x": 1227,
+        "y": 1400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gratiot-8-mile",
+      "name": "Gratiot & 8 Mile",
+      "x": 1450,
+      "y": 1150,
+      "lines": ["561"],
+      "label": {
+        "x": 1477,
+        "y": 1150,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gratiot-9-mile",
+      "name": "Gratiot & 9 Mile",
+      "x": 1600,
+      "y": 1000,
+      "lines": ["561", "710"],
+      "label": {
+        "x": 1586,
+        "y": 976,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gratiot-12-mile",
+      "name": "Gratiot & 12 Mile",
+      "x": 1750,
+      "y": 850,
+      "lines": ["561"],
+      "label": {
+        "x": 1777,
+        "y": 850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mount-clemens",
+      "name": "Mount Clemens",
+      "x": 1900,
+      "y": 700,
+      "lines": ["561"],
+      "label": {
+        "x": 1927,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gratiot-23-mile",
+      "name": "Gratiot & 23 Mile",
+      "x": 2050,
+      "y": 550,
+      "lines": ["561"],
+      "label": {
+        "x": 2050,
+        "y": 520,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "telegraph-9-mile",
+      "name": "Telegraph & 9 Mile",
+      "x": 250,
+      "y": 1000,
+      "lines": ["710"],
+      "label": {
+        "x": 250,
+        "y": 970,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "van-dyke-9-mile",
+      "name": "Van Dyke & 9 Mile",
+      "x": 1200,
+      "y": 1000,
+      "lines": ["510", "710"],
+      "label": {
+        "x": 1216,
+        "y": 976,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mack-moross",
+      "name": "Mack & Moross",
+      "x": 1800,
+      "y": 1250,
+      "lines": ["710"],
+      "label": {
+        "x": 1827,
+        "y": 1250,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bel-air",
+      "name": "Bel Air Center",
+      "x": 1200,
+      "y": 1100,
+      "lines": ["510"],
+      "label": {
+        "x": 1227,
+        "y": 1100,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "van-dyke-12-mile",
+      "name": "Van Dyke & 12 Mile",
+      "x": 1200,
+      "y": 850,
+      "lines": ["510"],
+      "label": {
+        "x": 1227,
+        "y": 850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-dyke-16-mile",
+      "name": "Van Dyke & 16 Mile",
+      "x": 1200,
+      "y": 670,
+      "lines": ["510"],
+      "label": {
+        "x": 1227,
+        "y": 670,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-dyke-hall",
+      "name": "Van Dyke & Hall Rd",
+      "x": 1200,
+      "y": 500,
+      "lines": ["510"],
+      "label": {
+        "x": 1227,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-23-mile",
+      "name": "Walmart 23 Mile",
+      "x": 1300,
+      "y": 350,
+      "lines": ["510"],
+      "label": {
+        "x": 1327,
+        "y": 350,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "michigan-livernois",
+      "name": "Michigan & Livernois",
+      "x": 890,
+      "y": 1500,
+      "lines": ["261"],
+      "label": {
+        "x": 890,
+        "y": 1538,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "michigan-schaefer",
+      "name": "Michigan & Schaefer",
+      "x": 710,
+      "y": 1500,
+      "lines": ["261"],
+      "label": {
+        "x": 710,
+        "y": 1470,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dearborn",
+      "name": "Dearborn Transit Center",
+      "x": 550,
+      "y": 1500,
+      "lines": ["261", "250"],
+      "label": {
+        "x": 550,
+        "y": 1538,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "michigan-middlebelt",
+      "name": "Michigan & Middlebelt",
+      "x": 350,
+      "y": 1600,
+      "lines": ["261"],
+      "label": {
+        "x": 377,
+        "y": 1600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mcnamara-terminal",
+      "name": "McNamara Terminal",
+      "x": 250,
+      "y": 1760,
+      "lines": ["261"],
+      "label": {
+        "x": 223,
+        "y": 1760,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "evans-terminal",
+      "name": "Evans Terminal",
+      "x": 250,
+      "y": 1880,
+      "lines": ["261", "125"],
+      "label": {
+        "x": 223,
+        "y": 1880,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "southland",
+      "name": "Southland Center",
+      "x": 480,
+      "y": 1880,
+      "lines": ["125"],
+      "label": {
+        "x": 480,
+        "y": 1918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fort-eureka",
+      "name": "Fort & Eureka",
+      "x": 700,
+      "y": 1880,
+      "lines": ["125"],
+      "label": {
+        "x": 700,
+        "y": 1918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fort-outer-drive",
+      "name": "Fort & Outer Drive",
+      "x": 820,
+      "y": 1760,
+      "lines": ["125"],
+      "label": {
+        "x": 847,
+        "y": 1760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "river-rouge",
+      "name": "River Rouge",
+      "x": 1000,
+      "y": 1700,
+      "lines": ["125"],
+      "label": {
+        "x": 1027,
+        "y": 1700,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fairlane",
+      "name": "Fairlane Center",
+      "x": 550,
+      "y": 1390,
+      "lines": ["250"],
+      "label": {
+        "x": 577,
+        "y": 1390,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ford-telegraph",
+      "name": "Ford & Telegraph",
+      "x": 400,
+      "y": 1300,
+      "lines": ["250"],
+      "label": {
+        "x": 400,
+        "y": 1338,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westland",
+      "name": "Westland",
+      "x": 130,
+      "y": 1300,
+      "lines": ["250"],
+      "label": {
+        "x": 130,
+        "y": 1338,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "561": [
+      "downtown-detroit",
+      "eastern-market",
+      "gratiot-8-mile",
+      "gratiot-9-mile",
+      "gratiot-12-mile",
+      "mount-clemens",
+      "gratiot-23-mile"
+    ],
+    "461": [
+      "downtown-detroit",
+      "little-caesars-arena",
+      "woodward-warren",
+      "woodward-mcnichols",
+      "jason-hargrove",
+      "woodward-9-mile",
+      "woodward-12-mile",
+      "birmingham",
+      "somerset",
+      "troy-civic-center"
+    ],
+    "462": [
+      "downtown-detroit",
+      "little-caesars-arena",
+      "woodward-warren",
+      "woodward-mcnichols",
+      "jason-hargrove",
+      "woodward-12-mile",
+      "birmingham",
+      "pontiac",
+      "great-lakes-crossing",
+      "auburn-mile"
+    ],
+    "261": [
+      "downtown-detroit",
+      "michigan-livernois",
+      "michigan-schaefer",
+      "dearborn",
+      "michigan-middlebelt",
+      "mcnamara-terminal",
+      "evans-terminal"
+    ],
+    "510": [
+      "bel-air",
+      "van-dyke-9-mile",
+      "van-dyke-12-mile",
+      "van-dyke-16-mile",
+      "van-dyke-hall",
+      "walmart-23-mile"
+    ],
+    "710": [
+      "telegraph-9-mile",
+      "woodward-9-mile",
+      "van-dyke-9-mile",
+      "gratiot-9-mile",
+      "mack-moross"
+    ],
+    "125": ["evans-terminal", "southland", "fort-eureka", "fort-outer-drive", "river-rouge"],
+    "250": ["dearborn", "fairlane", "ford-telegraph", "westland"]
+  },
+  "stationAliases": {
+    "id:7275": "downtown-detroit",
+    "id:131": "downtown-detroit",
+    "id:132": "downtown-detroit",
+    "id:7144": "downtown-detroit",
+    "id:7276": "downtown-detroit",
+    "id:1965": "downtown-detroit",
+    "id:7170": "little-caesars-arena",
+    "id:6099": "little-caesars-arena",
+    "id:6098": "woodward-warren",
+    "id:1972": "woodward-warren",
+    "id:1953": "woodward-mcnichols",
+    "id:1977": "woodward-mcnichols",
+    "id:8309": "jason-hargrove",
+    "id:8223": "jason-hargrove",
+    "id:8222": "jason-hargrove",
+    "id:1950": "woodward-9-mile",
+    "id:1980": "woodward-9-mile",
+    "id:5992": "woodward-9-mile",
+    "id:4159": "woodward-9-mile",
+    "id:1944": "woodward-12-mile",
+    "id:1986": "woodward-12-mile",
+    "id:7148": "birmingham",
+    "id:7147": "birmingham",
+    "id:7152": "pontiac",
+    "id:5988": "great-lakes-crossing",
+    "id:8347": "auburn-mile",
+    "id:8348": "auburn-mile",
+    "id:7166": "somerset",
+    "id:8349": "troy-civic-center",
+    "id:2789": "eastern-market",
+    "id:6023": "eastern-market",
+    "id:3291": "gratiot-8-mile",
+    "id:3086": "gratiot-8-mile",
+    "id:3283": "gratiot-9-mile",
+    "id:3092": "gratiot-9-mile",
+    "id:4036": "gratiot-9-mile",
+    "id:4207": "gratiot-9-mile",
+    "id:3264": "gratiot-12-mile",
+    "id:3111": "gratiot-12-mile",
+    "id:3235": "mount-clemens",
+    "id:3147": "mount-clemens",
+    "id:3210": "gratiot-23-mile",
+    "id:3172": "gratiot-23-mile",
+    "id:7113": "telegraph-9-mile",
+    "id:7114": "telegraph-9-mile",
+    "id:2724": "van-dyke-9-mile",
+    "id:2525": "van-dyke-9-mile",
+    "id:4057": "van-dyke-9-mile",
+    "id:4188": "van-dyke-9-mile",
+    "id:3839": "mack-moross",
+    "id:6013": "mack-moross",
+    "id:2517": "bel-air",
+    "id:2705": "van-dyke-12-mile",
+    "id:2545": "van-dyke-12-mile",
+    "id:2685": "van-dyke-16-mile",
+    "id:2565": "van-dyke-16-mile",
+    "id:2670": "van-dyke-hall",
+    "id:7381": "van-dyke-hall",
+    "id:2607": "walmart-23-mile",
+    "id:671": "michigan-livernois",
+    "id:730": "michigan-livernois",
+    "id:636": "michigan-schaefer",
+    "id:717": "michigan-schaefer",
+    "id:5940": "dearborn",
+    "id:8339": "dearborn",
+    "id:8340": "dearborn",
+    "id:590": "michigan-middlebelt",
+    "id:685": "michigan-middlebelt",
+    "id:7192": "mcnamara-terminal",
+    "id:1": "evans-terminal",
+    "id:8351": "southland",
+    "id:221": "southland",
+    "id:199": "fort-eureka",
+    "id:47": "fort-eureka",
+    "id:167": "fort-outer-drive",
+    "id:78": "fort-outer-drive",
+    "id:139": "river-rouge",
+    "id:103": "river-rouge",
+    "id:319": "fairlane",
+    "id:798": "ford-telegraph",
+    "id:883": "ford-telegraph",
+    "id:839": "westland"
+  },
+  "badges": [
+    {
+      "line": "561",
+      "num": "561",
+      "x": 1348,
+      "y": 1298,
+      "color": "#67A333",
+      "textColor": "#000000"
+    },
+    {
+      "line": "461",
+      "num": "461",
+      "x": 600,
+      "y": 633,
+      "color": "#CE2A2A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "462",
+      "num": "462",
+      "x": 233,
+      "y": 490,
+      "color": "#CE2A2A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "261",
+      "num": "261",
+      "x": 377,
+      "y": 1527,
+      "color": "#0055B7",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "510",
+      "num": "510",
+      "x": 1167,
+      "y": 760,
+      "color": "#59327D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "710",
+      "num": "710",
+      "x": 950,
+      "y": 967,
+      "color": "#00A2BE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "125",
+      "num": "125",
+      "x": 590,
+      "y": 1847,
+      "color": "#59327D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "250",
+      "num": "250",
+      "x": 265,
+      "y": 1267,
+      "color": "#00A2BE",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2179,
+      "minY": 80,
+      "maxY": 2110
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -83.4076,
+    "refLonEast": -82.8346,
+    "refXWest": 130,
+    "refXEast": 2050,
+    "refLatNorth": 42.7075,
+    "refLatSouth": 42.2263,
+    "refYNorth": 300,
+    "refYSouth": 1880
+  },
+  "stationIndex": [
+    {
+      "id": "auburn-mile",
+      "schematicId": "auburn-mile",
+      "name": "Auburn Mile",
+      "lat": 42.707473,
+      "lon": -83.29042,
+      "lines": ["462"],
+      "platformIds": ["8347", "8348"],
+      "departureRouteIds": ["462"]
+    },
+    {
+      "id": "2517",
+      "schematicId": "bel-air",
+      "name": "Bel Air Center",
+      "lat": 42.448203,
+      "lon": -83.018705,
+      "lines": ["510"],
+      "platformIds": ["2517"],
+      "departureRouteIds": ["500", "510", "525"]
+    },
+    {
+      "id": "birmingham",
+      "schematicId": "birmingham",
+      "name": "Birmingham",
+      "lat": 42.545568,
+      "lon": -83.21047,
+      "lines": ["461", "462"],
+      "platformIds": ["7147", "7148"],
+      "departureRouteIds": ["461", "462"]
+    },
+    {
+      "id": "dearborn",
+      "schematicId": "dearborn",
+      "name": "Dearborn Transit Center",
+      "lat": 42.30735,
+      "lon": -83.234942,
+      "lines": ["250", "261"],
+      "platformIds": ["5940", "8339", "8340"],
+      "departureRouteIds": ["140", "160", "250", "261"]
+    },
+    {
+      "id": "downtown-detroit",
+      "schematicId": "downtown-detroit",
+      "name": "Downtown Detroit",
+      "lat": 42.329667,
+      "lon": -83.04446,
+      "lines": ["261", "461", "462", "561"],
+      "platformIds": ["131", "132", "1965", "7144", "7275", "7276"],
+      "departureRouteIds": [
+        "255",
+        "261",
+        "461",
+        "462",
+        "500",
+        "530",
+        "561",
+        "610",
+        "620",
+        "635",
+        "805",
+        "830",
+        "851"
+      ]
+    },
+    {
+      "id": "7152",
+      "schematicId": "pontiac",
+      "name": "Downtown Pontiac",
+      "lat": 42.635857,
+      "lon": -83.290882,
+      "lines": ["462"],
+      "platformIds": ["7152"],
+      "departureRouteIds": ["375", "450", "462", "759", "790"]
+    },
+    {
+      "id": "eastern-market",
+      "schematicId": "eastern-market",
+      "name": "Eastern Market",
+      "lat": 42.343398,
+      "lon": -83.038993,
+      "lines": ["561"],
+      "platformIds": ["2789", "6023"],
+      "departureRouteIds": ["530", "561"]
+    },
+    {
+      "id": "1",
+      "schematicId": "evans-terminal",
+      "name": "Evans Terminal",
+      "lat": 42.226257,
+      "lon": -83.346203,
+      "lines": ["125", "261"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["125", "261", "280"]
+    },
+    {
+      "id": "319",
+      "schematicId": "fairlane",
+      "name": "Fairlane Center",
+      "lat": 42.318333,
+      "lon": -83.21965,
+      "lines": ["250"],
+      "platformIds": ["319"],
+      "departureRouteIds": ["200", "210", "250"]
+    },
+    {
+      "id": "ford-telegraph",
+      "schematicId": "ford-telegraph",
+      "name": "Ford & Telegraph",
+      "lat": 42.327092,
+      "lon": -83.274295,
+      "lines": ["250"],
+      "platformIds": ["798", "883"],
+      "departureRouteIds": ["250", "255"]
+    },
+    {
+      "id": "fort-eureka",
+      "schematicId": "fort-eureka",
+      "name": "Fort & Eureka",
+      "lat": 42.199473,
+      "lon": -83.181107,
+      "lines": ["125"],
+      "platformIds": ["199", "47", "7948"],
+      "departureRouteIds": ["125", "140"]
+    },
+    {
+      "id": "fort-outer-drive",
+      "schematicId": "fort-outer-drive",
+      "name": "Fort & Outer Drive",
+      "lat": 42.26136,
+      "lon": -83.168168,
+      "lines": ["125"],
+      "platformIds": ["167", "78"],
+      "departureRouteIds": ["125"]
+    },
+    {
+      "id": "gratiot-12-mile",
+      "schematicId": "gratiot-12-mile",
+      "name": "Gratiot & 12 Mile",
+      "lat": 42.51038,
+      "lon": -82.927747,
+      "lines": ["561"],
+      "platformIds": ["3111", "3264"],
+      "departureRouteIds": ["560", "561"]
+    },
+    {
+      "id": "gratiot-23-mile",
+      "schematicId": "gratiot-23-mile",
+      "name": "Gratiot & 23 Mile",
+      "lat": 42.673397,
+      "lon": -82.834055,
+      "lines": ["561"],
+      "platformIds": ["3172", "3210"],
+      "departureRouteIds": ["560", "561"]
+    },
+    {
+      "id": "gratiot-8-mile",
+      "schematicId": "gratiot-8-mile",
+      "name": "Gratiot & 8 Mile",
+      "lat": 42.45083,
+      "lon": -82.9668,
+      "lines": ["561"],
+      "platformIds": ["3086", "3289", "3291"],
+      "departureRouteIds": ["560", "561"]
+    },
+    {
+      "id": "gratiot-9-mile",
+      "schematicId": "gratiot-9-mile",
+      "name": "Gratiot & 9 Mile",
+      "lat": 42.46504,
+      "lon": -82.957407,
+      "lines": ["561", "710"],
+      "platformIds": ["3092", "3283", "4036", "4207"],
+      "departureRouteIds": ["560", "561", "710"]
+    },
+    {
+      "id": "5988",
+      "schematicId": "great-lakes-crossing",
+      "name": "Great Lakes Crossing",
+      "lat": 42.701604,
+      "lon": -83.30397,
+      "lines": ["462"],
+      "platformIds": ["5988"],
+      "departureRouteIds": ["462"]
+    },
+    {
+      "id": "jason-hargrove",
+      "schematicId": "jason-hargrove",
+      "name": "Jason Hargrove Transit Center",
+      "lat": 42.444268,
+      "lon": -83.116745,
+      "lines": ["461", "462"],
+      "platformIds": ["8222", "8223", "8309"],
+      "departureRouteIds": ["405", "450", "460", "461", "462", "492", "494", "495"]
+    },
+    {
+      "id": "little-caesars-arena",
+      "schematicId": "little-caesars-arena",
+      "name": "Little Caesars Arena",
+      "lat": 42.343103,
+      "lon": -83.054798,
+      "lines": ["461", "462"],
+      "platformIds": ["6099", "7170"],
+      "departureRouteIds": ["461", "462", "500"]
+    },
+    {
+      "id": "mack-moross",
+      "schematicId": "mack-moross",
+      "name": "Mack & Moross",
+      "lat": 42.417038,
+      "lon": -82.910215,
+      "lines": ["710"],
+      "platformIds": ["3839", "6013"],
+      "departureRouteIds": ["620", "710", "730"]
+    },
+    {
+      "id": "7192",
+      "schematicId": "mcnamara-terminal",
+      "name": "McNamara Terminal",
+      "lat": 42.208427,
+      "lon": -83.355568,
+      "lines": ["261"],
+      "platformIds": ["7192"],
+      "departureRouteIds": ["125", "261"]
+    },
+    {
+      "id": "michigan-livernois",
+      "schematicId": "michigan-livernois",
+      "name": "Michigan & Livernois",
+      "lat": 42.331217,
+      "lon": -83.121453,
+      "lines": ["261"],
+      "platformIds": ["671", "730"],
+      "departureRouteIds": ["261"]
+    },
+    {
+      "id": "michigan-middlebelt",
+      "schematicId": "michigan-middlebelt",
+      "name": "Michigan & Middlebelt",
+      "lat": 42.289525,
+      "lon": -83.33026,
+      "lines": ["261"],
+      "platformIds": ["590", "685"],
+      "departureRouteIds": ["200", "210", "261"]
+    },
+    {
+      "id": "michigan-schaefer",
+      "schematicId": "michigan-schaefer",
+      "name": "Michigan & Schaefer",
+      "lat": 42.32191,
+      "lon": -83.17691,
+      "lines": ["261"],
+      "platformIds": ["636", "717"],
+      "departureRouteIds": ["200", "210", "261"]
+    },
+    {
+      "id": "mount-clemens",
+      "schematicId": "mount-clemens",
+      "name": "Mount Clemens",
+      "lat": 42.597235,
+      "lon": -82.876757,
+      "lines": ["561"],
+      "platformIds": ["3147", "3235"],
+      "departureRouteIds": ["560", "561", "610"]
+    },
+    {
+      "id": "river-rouge",
+      "schematicId": "river-rouge",
+      "name": "River Rouge",
+      "lat": 42.274377,
+      "lon": -83.133597,
+      "lines": ["125"],
+      "platformIds": ["103", "139"],
+      "departureRouteIds": ["125"]
+    },
+    {
+      "id": "7166",
+      "schematicId": "somerset",
+      "name": "Somerset Collection",
+      "lat": 42.559295,
+      "lon": -83.182807,
+      "lines": ["461"],
+      "platformIds": ["7166"],
+      "departureRouteIds": ["460", "461", "780"]
+    },
+    {
+      "id": "southland",
+      "schematicId": "southland",
+      "name": "Southland Center",
+      "lat": 42.197892,
+      "lon": -83.257512,
+      "lines": ["125"],
+      "platformIds": ["221", "8351"],
+      "departureRouteIds": ["125", "160", "275"]
+    },
+    {
+      "id": "telegraph-9-mile",
+      "schematicId": "telegraph-9-mile",
+      "name": "Telegraph & 9 Mile",
+      "lat": 42.457045,
+      "lon": -83.278747,
+      "lines": ["710"],
+      "platformIds": ["1212", "7113", "7114", "966"],
+      "departureRouteIds": ["275", "375", "710"]
+    },
+    {
+      "id": "8349",
+      "schematicId": "troy-civic-center",
+      "name": "Troy Civic Center",
+      "lat": 42.566793,
+      "lon": -83.155695,
+      "lines": ["461"],
+      "platformIds": ["8349"],
+      "departureRouteIds": ["461"]
+    },
+    {
+      "id": "van-dyke-12-mile",
+      "schematicId": "van-dyke-12-mile",
+      "name": "Van Dyke & 12 Mile",
+      "lat": 42.507558,
+      "lon": -83.028137,
+      "lines": ["510"],
+      "platformIds": ["2545", "2704", "2705"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "van-dyke-16-mile",
+      "schematicId": "van-dyke-16-mile",
+      "name": "Van Dyke & 16 Mile",
+      "lat": 42.564357,
+      "lon": -83.029328,
+      "lines": ["510"],
+      "platformIds": ["2565", "2685"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "van-dyke-9-mile",
+      "schematicId": "van-dyke-9-mile",
+      "name": "Van Dyke & 9 Mile",
+      "lat": 42.463895,
+      "lon": -83.026563,
+      "lines": ["510", "710"],
+      "platformIds": ["2525", "2724", "4057", "4188"],
+      "departureRouteIds": ["510", "710"]
+    },
+    {
+      "id": "van-dyke-hall",
+      "schematicId": "van-dyke-hall",
+      "name": "Van Dyke & Hall Rd",
+      "lat": 42.624495,
+      "lon": -83.032555,
+      "lines": ["510"],
+      "platformIds": ["2670", "7381"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "2607",
+      "schematicId": "walmart-23-mile",
+      "name": "Walmart 23 Mile",
+      "lat": 42.671415,
+      "lon": -83.009778,
+      "lines": ["510"],
+      "platformIds": ["2607"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "839",
+      "schematicId": "westland",
+      "name": "Westland",
+      "lat": 42.333172,
+      "lon": -83.407557,
+      "lines": ["250"],
+      "platformIds": ["839"],
+      "departureRouteIds": ["210", "250"]
+    },
+    {
+      "id": "woodward-12-mile",
+      "schematicId": "woodward-12-mile",
+      "name": "Woodward & 12 Mile",
+      "lat": 42.50325,
+      "lon": -83.172268,
+      "lines": ["461", "462"],
+      "platformIds": ["1944", "1986"],
+      "departureRouteIds": ["450", "460", "461", "462"]
+    },
+    {
+      "id": "woodward-9-mile",
+      "schematicId": "woodward-9-mile",
+      "name": "Woodward & 9 Mile",
+      "lat": 42.461246,
+      "lon": -83.13538,
+      "lines": ["461", "710"],
+      "platformIds": ["1950", "1980", "4159", "5992"],
+      "departureRouteIds": ["450", "460", "461", "462", "710"]
+    },
+    {
+      "id": "woodward-mcnichols",
+      "schematicId": "woodward-mcnichols",
+      "name": "Woodward & McNichols",
+      "lat": 42.41719,
+      "lon": -83.105067,
+      "lines": ["461", "462"],
+      "platformIds": ["1953", "1977"],
+      "departureRouteIds": ["461", "462"]
+    },
+    {
+      "id": "woodward-warren",
+      "schematicId": "woodward-warren",
+      "name": "Woodward & Warren",
+      "lat": 42.35745,
+      "lon": -83.064472,
+      "lines": ["461", "462"],
+      "platformIds": ["1972", "6098"],
+      "departureRouteIds": ["461", "462", "851"]
+    }
+  ]
+}
