@@ -4417,24 +4417,24 @@
       "tripBuckets": 1
     },
     "miami-dade-transit": {
-      "sourceHash": "015621e8632cbd295b75d0be6f49ed9c7a2b08624f8df9ecbcf966ab112422a8",
-      "generation": "bbe498dbe252664c145900594709c9270cd5e1e4e8f2048bb7a12c2d36c2efdd",
+      "sourceHash": "f2b6de846c24efad80324b6e689ca11de22a0f9229aa5efa5fad33cfc0d3bac8",
+      "generation": "1debad6e38841824da3f00b14514dd8feac77c8148ca8f01141ef7f1cee62b3e",
       "trips": {
         "0": {
-          "hash": "9226e0e0b4158901db004e39f0d58e6b8047c502a251d76413f7535405da857a",
-          "bytes": 65488
+          "hash": "207ce885f34b732c6fd0a3e6100afcf7f57ce9aef15be05e301618a01c2e125a",
+          "bytes": 65178
         },
         "1": {
-          "hash": "db3fa32f5c4474b2ee2523f050259ca8254de6f81fc393c70e5a359da758fcf6",
-          "bytes": 65484
+          "hash": "256572d6c8564e98268dd0d9899ecd6076986315ade1bcdf1b173a3ecfd6c17f",
+          "bytes": 65176
         },
         "2": {
-          "hash": "b1b6026a78aed93b6db47563194674ce7100bbea6e91c084183b3bae546020fa",
-          "bytes": 65394
+          "hash": "82878c25786ea9179b0cbf6b67bd66d1d1d7bd5e3f4a7f04377c82451376f4bc",
+          "bytes": 65086
         },
         "3": {
-          "hash": "159e05a28ab78d76fbfc6d50ac2e510f59fc372a1589f27ade652977877be546",
-          "bytes": 65428
+          "hash": "22f633d5c435cbc30d6456fef5c5ba3fb62f4249433236d6fa29a075711c19c3",
+          "bytes": 65118
         }
       },
       "tripBuckets": 4

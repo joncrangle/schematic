@@ -1,6 +1,7 @@
 import * as Schema from "effect/Schema";
 import { DEFAULT_UI_LOCALE, normalizeLocale, type UiLocale } from "~/domain/locale";
 import { UiLocaleSchema } from "~/domain/localeSchema";
+import { currentLineRefs, currentRouteRefs } from "./renamedRoutes";
 
 export type DateOrder = "locale" | "ymd" | "mdy" | "dmy";
 export type TimeFormat = "locale" | "12h" | "24h";
@@ -269,6 +270,15 @@ export function decodeUserPreferences(
   raw: unknown,
   fallbackLocale: UiLocale = DEFAULT_UI_LOCALE,
 ): UserPreferences {
+  const saved = decodeSavedPreferences(raw, fallbackLocale);
+  return {
+    ...saved,
+    favouriteLines: currentLineRefs(saved.favouriteLines),
+    favouriteSurfaceRoutes: currentRouteRefs(saved.favouriteSurfaceRoutes),
+  };
+}
+
+function decodeSavedPreferences(raw: unknown, fallbackLocale: UiLocale): UserPreferences {
   const defaultPreferences = (): UserPreferences => structuredClone(DEFAULT_PREFERENCES);
   if (!raw) {
     return { ...defaultPreferences(), locale: fallbackLocale };

@@ -3017,9 +3017,10 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   routeNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
   /**
    * A notice that opens with one of `routeNames` is about the routes it names, for a feed that
-   * files it under another route or under every stop of the line.
+   * files it under another route or under every stop of the line. With "only", names count nowhere
+   * else, so a notice without routes stays as wide as published.
    */
-  openingRouteNames: Schema.optional(Schema.Literal(true)),
+  openingRouteNames: Schema.optional(Schema.Union([Schema.Literal(true), Schema.Literal("only")])),
   rules: Schema.optional(Schema.Array(AlertInterpretationRuleSchema)),
   /** Only a `plainImpact` rule rates this agency's notices lower. */
   minimumSeverity: Schema.optional(Schema.Literal("severe")),
