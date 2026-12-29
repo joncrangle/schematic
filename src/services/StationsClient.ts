@@ -117,6 +117,8 @@ export interface StationDepartureGroup {
   readonly arrivalsStale?: boolean;
   /** Every feed route at an interchange board's stops, with departures or not. */
   readonly boardRouteIds?: readonly string[];
+  /** Some of an interchange board's stops could not be read, so departures may be missing. */
+  readonly boardIncomplete?: boolean;
 }
 
 function isDepartureGroup(value: unknown): value is StationDepartureGroup {

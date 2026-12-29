@@ -82,13 +82,27 @@ connection, or drop some of its stops from a hub, and names each one. Pin a real
 one with a hub override. List one that should go under `removed`, as a
 `left`/`right` pair with a `reason`; give an endpoint `feedStopIds` to let those
 stops leave a hub that stays. An agency, station or stop that no longer exists
-needs no entry. The nightly station refresh keeps the committed hub and logs it.
+needs no entry. The nightly station refresh keeps the committed hub and logs it, but drops
+stops the new feed no longer has.
 
 **Names.** Normalization strips English and French direction and platform
 suffixes, keeps non-Latin letters, and never translates. Use overrides and
 schematic aliases for real naming differences. Light rail, subway, and rail
 stations can form interchanges without a drawn schematic; unrelated roadside bus
 stops can't.
+
+## Hubs and the database
+
+The hub list ships with the app; the stops it names are rows in D1. A hub built
+from local timetables that differ from production's can name stops D1 lacks. Its
+board then answers from the stops it finds, tells riders that departures may be
+missing, and logs the hub and stop IDs. It fails only when it finds none.
+
+`bun scripts/check-hub-stops.ts` names each hub and the stops D1 lacks.
+`bun run deploy:check` prints the same list as a warning, because a deploy may
+come just before its seed. The nightly refresh runs it after writing D1 and
+fails its job. To fix one, seed the agency, or rebuild the hubs from the
+timetables production holds.
 
 ## Badge placement
 

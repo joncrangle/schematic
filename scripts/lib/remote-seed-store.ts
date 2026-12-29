@@ -256,7 +256,14 @@ export interface RemoteSeedSyncStore extends SeedSyncStore {
     agencyIds: readonly string[],
   ) => Promise<SeedRow[]>;
   readonly estimateWrites: (statements: readonly SeedStatement[]) => number;
+  /** Those of the given stops D1 lacks, by agency; it reads only these rows, by primary key. */
+  readonly findMissingStops: (
+    stopIds: ReadonlyMap<string, ReadonlySet<string>>,
+  ) => Promise<ReadonlyMap<string, ReadonlySet<string>>>;
 }
+
+/** Stops asked for per statement, which D1 limits to 100 KB. */
+const STOP_CHECK_BATCH = 4_000;
 
 /** Remote reads use JSON output; a nonempty delta uses one rollback-capable Wrangler SQL import. */
 export function createRemoteSeedSyncStore(options: {
@@ -362,6 +369,25 @@ export function createRemoteSeedSyncStore(options: {
       return query(
         `SELECT * FROM ${table} WHERE agency_id IN (${ids.map(escapeSqlValue).join(", ")})`,
       );
+    },
+    findMissingStops: async (stopIds) => {
+      const wanted = [...stopIds].flatMap(([agencyId, ids]) =>
+        [...ids].map((id) => [agencyId, id]),
+      );
+      const missing = new Map<string, Set<string>>();
+      for (let index = 0; index < wanted.length; index += STOP_CHECK_BATCH) {
+        const batch: Record<string, string[]> = {};
+        for (const [agencyId, id] of wanted.slice(index, index + STOP_CHECK_BATCH))
+          (batch[agencyId!] ??= []).push(id!);
+        const rows = await query(
+          `SELECT a.key AS agency_id, s.value AS id FROM json_each(${escapeSqlValue(JSON.stringify(batch))}) a, json_each(a.value) s WHERE NOT EXISTS (SELECT 1 FROM stops WHERE stops.agency_id = a.key AND stops.id = s.value)`,
+        );
+        for (const row of rows) {
+          const agencyId = String(row.agency_id);
+          missing.set(agencyId, (missing.get(agencyId) ?? new Set()).add(String(row.id)));
+        }
+      }
+      return missing;
     },
     estimateWrites: (statements) => estimateSeedWrites(statements, billedSchema()),
     commit: async (statements) => {
