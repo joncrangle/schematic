@@ -923,6 +923,8 @@ import beaumontTransitManifestRaw from "./us/ca/beaumont-transit/manifest.json";
 import beaumontTransitSchematicRaw from "./us/ca/beaumont-transit/schematic.json";
 import sunsetEmpireManifestRaw from "./us/or/sunset-empire/manifest.json";
 import sunsetEmpireSchematicRaw from "./us/or/sunset-empire/schematic.json";
+import redwoodCoastTransitManifestRaw from "./us/ca/redwood-coast-transit/manifest.json";
+import redwoodCoastTransitSchematicRaw from "./us/ca/redwood-coast-transit/schematic.json";
 import kayakPublicTransitManifestRaw from "./us/or/kayak-public-transit/manifest.json";
 import kayakPublicTransitSchematicRaw from "./us/or/kayak-public-transit/schematic.json";
 import lincolnCountyTransitManifestRaw from "./us/or/lincoln-county-transit/manifest.json";
@@ -1655,6 +1657,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(rtsMonroeManifestRaw, rtsMonroeSchematicRaw),
   lazyDefinition(beaumontTransitManifestRaw, beaumontTransitSchematicRaw),
   lazyDefinition(sunsetEmpireManifestRaw, sunsetEmpireSchematicRaw),
+  lazyDefinition(redwoodCoastTransitManifestRaw, redwoodCoastTransitSchematicRaw),
   lazyDefinition(kayakPublicTransitManifestRaw, kayakPublicTransitSchematicRaw),
   lazyDefinition(yamhillCountyTransitManifestRaw, yamhillCountyTransitSchematicRaw),
   lazyDefinition(bentonAreaTransitManifestRaw, bentonAreaTransitSchematicRaw),

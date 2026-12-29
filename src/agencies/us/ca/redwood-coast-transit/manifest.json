@@ -1,0 +1,110 @@
+{
+  "id": "redwood-coast-transit",
+  "name": "Redwood Coast Transit",
+  "shortName": "RCT",
+  "serviceArea": "Del Norte County, California",
+  "brandColor": "#7E2584",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 41.73,
+      "maxLat": 41.965,
+      "minLon": -124.225,
+      "maxLon": -123.96
+    },
+    {
+      "minLat": 41.5,
+      "maxLat": 41.73,
+      "minLon": -124.11,
+      "maxLon": -123.98
+    },
+    {
+      "minLat": 41.28,
+      "maxLat": 41.5,
+      "minLon": -124.1,
+      "maxLon": -124.01
+    }
+  ],
+  "focus": {
+    "lat": 41.7538,
+    "lon": -124.195
+  },
+  "cityPresets": [
+    {
+      "name": "Grocery Outlet (3rd Street)",
+      "lat": 41.7538,
+      "lon": -124.195
+    },
+    {
+      "name": "Walmart",
+      "lat": 41.7747,
+      "lon": -124.1912
+    },
+    {
+      "name": "Smith River Health Center",
+      "lat": 41.9569,
+      "lon": -124.2047
+    },
+    {
+      "name": "Klamath",
+      "lat": 41.5313,
+      "lon": -124.0402
+    }
+  ],
+  "popularSurfaceRoutes": ["115", "116", "117", "118", "120", "257"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Redwood Coast Transit Authority; Swiftly",
+    "url": "https://redwoodcoasttransit.org/",
+    "license": "No explicit data licence was found; the authority links its current GTFS feed on its website. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Redwood Coast Transit GTFS",
+        "url": "https://gtfs.remix.com/redwoodcoast.zip",
+        "cacheFileName": "redwood-coast-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#7E2584",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/redwood-coast-rct",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable",
+        "untrackedTrips": "timetable"
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "RIDER ALERT: Winter Holiday Service Plan ahead for upcoming RCTA holiday service changes! NO SERVICE — ALL ROUTES Dec. 25 — Christmas Jan. 1 — New Year’s Day",
+        "url": "https://redwoodcoasttransit.org/"
+      }
+    ]
+  }
+}

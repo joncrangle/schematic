@@ -11796,6 +11796,57 @@
     ]
   },
   {
+    "id": "flixbus-us-redwood-coast-transit-gasquet",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Gasquet Bus Stop",
+        "feedStopIds": [
+          "a9d13771-6c5b-4d52-a871-08d4ff33e7eb"
+        ]
+      },
+      {
+        "agencyId": "redwood-coast-transit",
+        "stationName": "Gasquet",
+        "stationId": "gasquet"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-redwood-coast-transit-groceryoutlet3rd",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Grocery Outlet (3rd between K & L)",
+        "feedStopIds": [
+          "b579e41e-4323-4062-af91-ba695ef1d0c7"
+        ]
+      },
+      {
+        "agencyId": "redwood-coast-transit",
+        "stationName": "Grocery Outlet (3rd)",
+        "stationId": "grocery-outlet"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-redwood-coast-transit-hiouchi",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Crescent City (Hiouchi Bus Stop)",
+        "feedStopIds": [
+          "9984d3af-20c8-41e0-91c7-d2486883f04e"
+        ]
+      },
+      {
+        "agencyId": "redwood-coast-transit",
+        "stationName": "Hiouchi",
+        "stationId": "hiouchi"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-rfta-westglenwoodmall",
     "endpoints": [
       {
