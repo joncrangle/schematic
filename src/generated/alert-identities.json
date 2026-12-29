@@ -3551,12 +3551,12 @@
       "tripBuckets": 2
     },
     "prince-rupert": {
-      "sourceHash": "7d63f085f3eb5efa6a5696d5bd168731fc1487ba062654532ed03cc69ebde7bc",
-      "generation": "ccb390e1fc6decb72e89c0d0c51fc31d312cd1b8f6e8e56a77656b844c904c5d",
+      "sourceHash": "da9b799694f7da4b6849629183fe63515cbe907b440f3836fc92049f06be7ccc",
+      "generation": "e834c765cf853e3febe2b17883298d068f9d735e1103100aac5daff2d16c4dbe",
       "trips": {
         "0": {
-          "hash": "d467f7cbf7354d8b164a74367b0792ef9b1fb7952f4501891e830c4a1f7c3002",
-          "bytes": 19546
+          "hash": "a1e9bde30cb1091f9b44abacd82d0793b419fc97de01905a3a32b181e9b12f4d",
+          "bytes": 16466
         }
       },
       "tripBuckets": 1
