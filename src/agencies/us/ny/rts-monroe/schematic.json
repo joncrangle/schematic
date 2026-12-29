@@ -1,0 +1,1706 @@
+{
+  "viewBoxWidth": 1900,
+  "viewBoxHeight": 2200,
+  "lines": [
+    {
+      "id": "40",
+      "name": "Route 40 – Ridge Crosstown",
+      "color": "#60D0E4",
+      "points": [
+        {
+          "x": 230,
+          "y": 510
+        },
+        {
+          "x": 1430,
+          "y": 510
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "name": "Route 41 – Culver/Goodman Crosstown",
+      "color": "#60D0E4",
+      "points": [
+        {
+          "x": 1430,
+          "y": 510
+        },
+        {
+          "x": 1430,
+          "y": 850
+        },
+        {
+          "x": 1370,
+          "y": 910
+        },
+        {
+          "x": 1250,
+          "y": 910
+        },
+        {
+          "x": 1190,
+          "y": 970
+        },
+        {
+          "x": 1190,
+          "y": 1440
+        },
+        {
+          "x": 1100,
+          "y": 1530
+        },
+        {
+          "x": 940,
+          "y": 1530
+        },
+        {
+          "x": 940,
+          "y": 1970
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2 – North Clinton",
+      "color": "#006AA6",
+      "points": [
+        {
+          "x": 950,
+          "y": 1050
+        },
+        {
+          "x": 950,
+          "y": 370
+        },
+        {
+          "x": 1050,
+          "y": 270
+        },
+        {
+          "x": 1150,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Route 10 – Park",
+      "color": "#006AA6",
+      "points": [
+        {
+          "x": 950,
+          "y": 1050
+        },
+        {
+          "x": 1070,
+          "y": 1170
+        },
+        {
+          "x": 1640,
+          "y": 1170
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Route 8 – East Main",
+      "color": "#FC6719",
+      "points": [
+        {
+          "x": 950,
+          "y": 1050
+        },
+        {
+          "x": 1640,
+          "y": 1050
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Route 11 – Monroe",
+      "color": "#FC6719",
+      "points": [
+        {
+          "x": 950,
+          "y": 1050
+        },
+        {
+          "x": 950,
+          "y": 1210
+        },
+        {
+          "x": 1030,
+          "y": 1290
+        },
+        {
+          "x": 1190,
+          "y": 1290
+        },
+        {
+          "x": 1510,
+          "y": 1610
+        },
+        {
+          "x": 1640,
+          "y": 1610
+        },
+        {
+          "x": 1700,
+          "y": 1550
+        },
+        {
+          "x": 1700,
+          "y": 1470
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Route 16 – Genesee",
+      "color": "#FC6719",
+      "points": [
+        {
+          "x": 950,
+          "y": 1050
+        },
+        {
+          "x": 600,
+          "y": 1050
+        },
+        {
+          "x": 540,
+          "y": 1110
+        },
+        {
+          "x": 540,
+          "y": 1450
+        },
+        {
+          "x": 620,
+          "y": 1530
+        },
+        {
+          "x": 940,
+          "y": 1530
+        },
+        {
+          "x": 940,
+          "y": 1430
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Route 21 – Dewey",
+      "color": "#FC6719",
+      "points": [
+        {
+          "x": 950,
+          "y": 1050
+        },
+        {
+          "x": 750,
+          "y": 850
+        },
+        {
+          "x": 660,
+          "y": 850
+        },
+        {
+          "x": 600,
+          "y": 790
+        },
+        {
+          "x": 600,
+          "y": 230
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "RTS Transit Center",
+      "x": 950,
+      "y": 1050,
+      "lines": ["2", "10", "8", "11", "16", "21"],
+      "label": {
+        "x": 928,
+        "y": 1090,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "clinton-central",
+      "name": "Clinton & Central (Amtrak)",
+      "x": 950,
+      "y": 940,
+      "lines": ["2"],
+      "label": {
+        "x": 977,
+        "y": 940,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clinton-clifford",
+      "name": "Clinton & Clifford",
+      "x": 950,
+      "y": 800,
+      "lines": ["2"],
+      "label": {
+        "x": 977,
+        "y": 800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clinton-norton",
+      "name": "Clinton & Norton",
+      "x": 950,
+      "y": 660,
+      "lines": ["2"],
+      "label": {
+        "x": 977,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clinton-ridge",
+      "name": "Clinton & Ridge",
+      "x": 950,
+      "y": 510,
+      "lines": ["2", "40"],
+      "label": {
+        "x": 977,
+        "y": 478,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "titus-seneca",
+      "name": "Titus & Seneca",
+      "x": 950,
+      "y": 370,
+      "lines": ["2"],
+      "label": {
+        "x": 923,
+        "y": 370,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "irondequoit-plaza",
+      "name": "Irondequoit Plaza",
+      "x": 1150,
+      "y": 270,
+      "lines": ["2"],
+      "label": {
+        "x": 1177,
+        "y": 270,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "greece-ridge-mall",
+      "name": "Greece Ridge Mall",
+      "x": 230,
+      "y": 510,
+      "lines": ["40"],
+      "label": {
+        "x": 230,
+        "y": 478,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ridge-stone",
+      "name": "Ridge & Stone",
+      "x": 420,
+      "y": 510,
+      "lines": ["40"],
+      "label": {
+        "x": 420,
+        "y": 554,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eastman-avenue",
+      "name": "Eastman Avenue Hub",
+      "x": 600,
+      "y": 510,
+      "lines": ["40", "21"],
+      "label": {
+        "x": 627,
+        "y": 478,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ridge-lake",
+      "name": "Ridge & Lake",
+      "x": 780,
+      "y": 510,
+      "lines": ["40"],
+      "label": {
+        "x": 780,
+        "y": 554,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ridge-hudson",
+      "name": "Ridge & Hudson",
+      "x": 1110,
+      "y": 510,
+      "lines": ["40"],
+      "label": {
+        "x": 1110,
+        "y": 554,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ridge-goodman",
+      "name": "Ridge & Goodman",
+      "x": 1270,
+      "y": 510,
+      "lines": ["40"],
+      "label": {
+        "x": 1270,
+        "y": 478,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "skyview",
+      "name": "Skyview",
+      "x": 1430,
+      "y": 510,
+      "lines": ["40", "41"],
+      "label": {
+        "x": 1457,
+        "y": 510,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "culver-norton",
+      "name": "Culver & Norton",
+      "x": 1430,
+      "y": 650,
+      "lines": ["41"],
+      "label": {
+        "x": 1457,
+        "y": 650,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "culver-empire",
+      "name": "Culver & Empire",
+      "x": 1430,
+      "y": 790,
+      "lines": ["41"],
+      "label": {
+        "x": 1457,
+        "y": 790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "park-goodman",
+      "name": "Park & Goodman",
+      "x": 1190,
+      "y": 1170,
+      "lines": ["10", "41"],
+      "label": {
+        "x": 1217,
+        "y": 1138,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "monroe-goodman",
+      "name": "Monroe & Goodman",
+      "x": 1190,
+      "y": 1290,
+      "lines": ["11", "41"],
+      "label": {
+        "x": 1217,
+        "y": 1276,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "goodman-clinton",
+      "name": "Goodman & Clinton",
+      "x": 1190,
+      "y": 1410,
+      "lines": ["41"],
+      "label": {
+        "x": 1163,
+        "y": 1410,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "college-town",
+      "name": "College Town",
+      "x": 940,
+      "y": 1530,
+      "lines": ["41", "16"],
+      "label": {
+        "x": 967,
+        "y": 1568,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "monroe-community-hospital",
+      "name": "Monroe Community Hospital",
+      "x": 940,
+      "y": 1640,
+      "lines": ["41"],
+      "label": {
+        "x": 967,
+        "y": 1640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mcc-brighton",
+      "name": "MCC Brighton Campus",
+      "x": 940,
+      "y": 1750,
+      "lines": ["41"],
+      "label": {
+        "x": 967,
+        "y": 1750,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "henrietta-jefferson",
+      "name": "E Henrietta & Jefferson",
+      "x": 940,
+      "y": 1860,
+      "lines": ["41"],
+      "label": {
+        "x": 967,
+        "y": 1860,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "henrietta-walmart",
+      "name": "Henrietta Walmart",
+      "x": 940,
+      "y": 1970,
+      "lines": ["41"],
+      "label": {
+        "x": 967,
+        "y": 1970,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "east-alexander",
+      "name": "East & Alexander",
+      "x": 1090,
+      "y": 1170,
+      "lines": ["10"],
+      "label": {
+        "x": 1090,
+        "y": 1214,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "park-culver",
+      "name": "Park & Culver",
+      "x": 1350,
+      "y": 1170,
+      "lines": ["10"],
+      "label": {
+        "x": 1350,
+        "y": 1214,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "winton-university",
+      "name": "Winton & University",
+      "x": 1500,
+      "y": 1170,
+      "lines": ["10"],
+      "label": {
+        "x": 1500,
+        "y": 1138,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "blossom-loop",
+      "name": "Blossom Loop",
+      "x": 1640,
+      "y": 1170,
+      "lines": ["10"],
+      "label": {
+        "x": 1667,
+        "y": 1170,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-gibbs",
+      "name": "Main & Gibbs",
+      "x": 1080,
+      "y": 1050,
+      "lines": ["8"],
+      "label": {
+        "x": 1080,
+        "y": 1018,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "main-culver",
+      "name": "Main & Culver",
+      "x": 1370,
+      "y": 1050,
+      "lines": ["8"],
+      "label": {
+        "x": 1370,
+        "y": 1018,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "main-winton",
+      "name": "Main & Winton",
+      "x": 1510,
+      "y": 1050,
+      "lines": ["8"],
+      "label": {
+        "x": 1510,
+        "y": 1094,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "landing-heights",
+      "name": "Landing Heights",
+      "x": 1640,
+      "y": 1050,
+      "lines": ["8"],
+      "label": {
+        "x": 1667,
+        "y": 1050,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "clinton-court",
+      "name": "Clinton & Court",
+      "x": 950,
+      "y": 1170,
+      "lines": ["11"],
+      "label": {
+        "x": 923,
+        "y": 1170,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "monroe-culver",
+      "name": "Monroe & Culver",
+      "x": 1300,
+      "y": 1400,
+      "lines": ["11"],
+      "label": {
+        "x": 1327,
+        "y": 1392,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "monroe-winton",
+      "name": "Monroe & Winton (Twelve Corners)",
+      "x": 1390,
+      "y": 1490,
+      "lines": ["11"],
+      "label": {
+        "x": 1417,
+        "y": 1482,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pittsford-wegmans",
+      "name": "Pittsford Wegmans",
+      "x": 1490,
+      "y": 1590,
+      "lines": ["11"],
+      "label": {
+        "x": 1463,
+        "y": 1606,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pittsford-village",
+      "name": "Pittsford Village",
+      "x": 1600,
+      "y": 1610,
+      "lines": ["11"],
+      "label": {
+        "x": 1600,
+        "y": 1654,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "st-john-fisher",
+      "name": "St. John Fisher",
+      "x": 1700,
+      "y": 1470,
+      "lines": ["11"],
+      "label": {
+        "x": 1700,
+        "y": 1438,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-washington",
+      "name": "Main & Washington",
+      "x": 790,
+      "y": 1050,
+      "lines": ["16"],
+      "label": {
+        "x": 790,
+        "y": 1018,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "main-jefferson",
+      "name": "Main & Jefferson",
+      "x": 640,
+      "y": 1050,
+      "lines": ["16"],
+      "label": {
+        "x": 640,
+        "y": 1018,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "genesee-arnett",
+      "name": "Genesee & Arnett",
+      "x": 540,
+      "y": 1200,
+      "lines": ["16"],
+      "label": {
+        "x": 513,
+        "y": 1200,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "genesee-brooks",
+      "name": "Genesee & Brooks",
+      "x": 540,
+      "y": 1350,
+      "lines": ["16"],
+      "label": {
+        "x": 513,
+        "y": 1350,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "strong-hospital",
+      "name": "Strong Hospital",
+      "x": 750,
+      "y": 1530,
+      "lines": ["16"],
+      "label": {
+        "x": 750,
+        "y": 1574,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eastman-dental",
+      "name": "Eastman Dental",
+      "x": 940,
+      "y": 1430,
+      "lines": ["16"],
+      "label": {
+        "x": 913,
+        "y": 1430,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lyell-saratoga",
+      "name": "Lyell & Saratoga",
+      "x": 700,
+      "y": 850,
+      "lines": ["21"],
+      "label": {
+        "x": 700,
+        "y": 818,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dewey-lexington",
+      "name": "Dewey & Lexington",
+      "x": 600,
+      "y": 680,
+      "lines": ["21"],
+      "label": {
+        "x": 573,
+        "y": 680,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dewey-stone",
+      "name": "Dewey & Stone",
+      "x": 600,
+      "y": 370,
+      "lines": ["21"],
+      "label": {
+        "x": 627,
+        "y": 370,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dewey-walmart",
+      "name": "Dewey Ave Walmart",
+      "x": 600,
+      "y": 230,
+      "lines": ["21"],
+      "label": {
+        "x": 627,
+        "y": 230,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "40": [
+      "greece-ridge-mall",
+      "ridge-stone",
+      "eastman-avenue",
+      "ridge-lake",
+      "clinton-ridge",
+      "ridge-hudson",
+      "ridge-goodman",
+      "skyview"
+    ],
+    "41": [
+      "skyview",
+      "culver-norton",
+      "culver-empire",
+      "park-goodman",
+      "monroe-goodman",
+      "goodman-clinton",
+      "college-town",
+      "monroe-community-hospital",
+      "mcc-brighton",
+      "henrietta-jefferson",
+      "henrietta-walmart"
+    ],
+    "2": [
+      "transit-center",
+      "clinton-central",
+      "clinton-clifford",
+      "clinton-norton",
+      "clinton-ridge",
+      "titus-seneca",
+      "irondequoit-plaza"
+    ],
+    "10": [
+      "transit-center",
+      "east-alexander",
+      "park-goodman",
+      "park-culver",
+      "winton-university",
+      "blossom-loop"
+    ],
+    "8": ["transit-center", "main-gibbs", "main-culver", "main-winton", "landing-heights"],
+    "11": [
+      "transit-center",
+      "clinton-court",
+      "monroe-goodman",
+      "monroe-culver",
+      "monroe-winton",
+      "pittsford-wegmans",
+      "pittsford-village",
+      "st-john-fisher"
+    ],
+    "16": [
+      "transit-center",
+      "main-washington",
+      "main-jefferson",
+      "genesee-arnett",
+      "genesee-brooks",
+      "strong-hospital",
+      "college-town",
+      "eastman-dental"
+    ],
+    "21": [
+      "transit-center",
+      "lyell-saratoga",
+      "dewey-lexington",
+      "eastman-avenue",
+      "dewey-stone",
+      "dewey-walmart"
+    ]
+  },
+  "stationAliases": {
+    "id:5700": "transit-center",
+    "id:5239": "transit-center",
+    "id:5341": "transit-center",
+    "id:620": "clinton-central",
+    "id:621": "clinton-central",
+    "id:622": "clinton-clifford",
+    "id:623": "clinton-clifford",
+    "id:631": "clinton-norton",
+    "id:630": "clinton-norton",
+    "id:592": "clinton-ridge",
+    "id:596": "clinton-ridge",
+    "id:595": "clinton-ridge",
+    "id:5806": "clinton-ridge",
+    "id:3834": "titus-seneca",
+    "id:3509": "titus-seneca",
+    "id:1803": "irondequoit-plaza",
+    "id:5083": "greece-ridge-mall",
+    "id:3346": "ridge-stone",
+    "id:3295": "ridge-stone",
+    "id:5866": "eastman-avenue",
+    "id:907": "eastman-avenue",
+    "id:935": "eastman-avenue",
+    "id:905": "eastman-avenue",
+    "id:3300": "eastman-avenue",
+    "id:4991": "eastman-avenue",
+    "id:3319": "ridge-lake",
+    "id:3318": "ridge-lake",
+    "id:5808": "ridge-hudson",
+    "id:3269": "ridge-hudson",
+    "id:3263": "ridge-goodman",
+    "id:5069": "ridge-goodman",
+    "id:1801": "skyview",
+    "id:793": "culver-norton",
+    "id:5821": "culver-norton",
+    "id:5815": "culver-empire",
+    "id:804": "culver-empire",
+    "id:2955": "park-goodman",
+    "id:2956": "park-goodman",
+    "id:5252": "park-goodman",
+    "id:5824": "park-goodman",
+    "id:2671": "monroe-goodman",
+    "id:2672": "monroe-goodman",
+    "id:5255": "monroe-goodman",
+    "id:5256": "monroe-goodman",
+    "id:5251": "goodman-clinton",
+    "id:5865": "goodman-clinton",
+    "id:2741": "college-town",
+    "id:1137": "monroe-community-hospital",
+    "id:1145": "monroe-community-hospital",
+    "id:2575": "mcc-brighton",
+    "id:1129": "henrietta-jefferson",
+    "id:1130": "henrietta-jefferson",
+    "id:5479": "henrietta-walmart",
+    "id:1007": "east-alexander",
+    "id:1094": "east-alexander",
+    "id:2949": "park-culver",
+    "id:2950": "park-culver",
+    "id:4162": "winton-university",
+    "id:4127": "winton-university",
+    "id:5772": "blossom-loop",
+    "id:2445": "main-gibbs",
+    "id:2446": "main-gibbs",
+    "id:2428": "main-culver",
+    "id:2429": "main-culver",
+    "id:2506": "main-winton",
+    "id:2507": "main-winton",
+    "id:4208": "landing-heights",
+    "id:569": "clinton-court",
+    "id:684": "clinton-court",
+    "id:2661": "monroe-culver",
+    "id:2718": "monroe-culver",
+    "id:2722": "monroe-winton",
+    "id:2723": "monroe-winton",
+    "id:2700": "pittsford-wegmans",
+    "id:2701": "pittsford-wegmans",
+    "id:4847": "pittsford-village",
+    "id:2717": "pittsford-village",
+    "id:1393": "st-john-fisher",
+    "id:2500": "main-washington",
+    "id:2501": "main-washington",
+    "id:2454": "main-jefferson",
+    "id:2455": "main-jefferson",
+    "id:1473": "genesee-arnett",
+    "id:1474": "genesee-arnett",
+    "id:1480": "genesee-brooks",
+    "id:4201": "genesee-brooks",
+    "id:728": "strong-hospital",
+    "id:1279": "strong-hospital",
+    "id:1269": "eastman-dental",
+    "id:2338": "lyell-saratoga",
+    "id:5402": "lyell-saratoga",
+    "id:871": "dewey-lexington",
+    "id:4933": "dewey-lexington",
+    "id:943": "dewey-stone",
+    "id:925": "dewey-stone",
+    "id:5126": "dewey-walmart"
+  },
+  "badges": [
+    {
+      "line": "40",
+      "num": "40",
+      "x": 325,
+      "y": 542,
+      "color": "#60D0E4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "41",
+      "num": "41",
+      "x": 1398,
+      "y": 720,
+      "color": "#60D0E4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 918,
+      "y": 730,
+      "color": "#006AA6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 1570,
+      "y": 1202,
+      "color": "#006AA6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 1290,
+      "y": 1018,
+      "color": "#FC6719",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 1100,
+      "y": 1322,
+      "color": "#FC6719",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 508,
+      "y": 1275,
+      "color": "#FC6719",
+      "textColor": "#000000"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 568,
+      "y": 600,
+      "color": "#FC6719",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1880,
+      "minY": 60,
+      "maxY": 2140
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -77.6957,
+    "refLonEast": -77.5341,
+    "refXWest": 230,
+    "refXEast": 1640,
+    "refLatNorth": 43.2391,
+    "refLatSouth": 43.0788,
+    "refYNorth": 230,
+    "refYSouth": 1970
+  },
+  "stationIndex": [
+    {
+      "id": "5772",
+      "schematicId": "blossom-loop",
+      "name": "Blossom Loop",
+      "lat": 43.149242,
+      "lon": -77.543786,
+      "lines": ["10"],
+      "platformIds": ["5772"],
+      "departureRouteIds": ["10", "50", "9"]
+    },
+    {
+      "id": "clinton-central",
+      "schematicId": "clinton-central",
+      "name": "Clinton & Central (Amtrak)",
+      "lat": 43.162523,
+      "lon": -77.608531,
+      "lines": ["2"],
+      "platformIds": ["620", "621"],
+      "departureRouteIds": ["2", "287", "356", "437", "442", "483", "764"]
+    },
+    {
+      "id": "clinton-clifford",
+      "schematicId": "clinton-clifford",
+      "name": "Clinton & Clifford",
+      "lat": 43.17542,
+      "lon": -77.61335,
+      "lines": ["2"],
+      "platformIds": ["622", "623"],
+      "departureRouteIds": ["2", "287", "356", "437", "442", "483", "764", "826"]
+    },
+    {
+      "id": "clinton-court",
+      "schematicId": "clinton-court",
+      "name": "Clinton & Court",
+      "lat": 43.15358,
+      "lon": -77.604873,
+      "lines": ["11"],
+      "platformIds": ["569", "684"],
+      "departureRouteIds": ["11", "12", "13", "14", "807"]
+    },
+    {
+      "id": "clinton-norton",
+      "schematicId": "clinton-norton",
+      "name": "Clinton & Norton",
+      "lat": 43.185612,
+      "lon": -77.613702,
+      "lines": ["2"],
+      "platformIds": ["630", "631"],
+      "departureRouteIds": ["2", "287", "356", "437", "442", "483", "764", "826"]
+    },
+    {
+      "id": "clinton-ridge",
+      "schematicId": "clinton-ridge",
+      "name": "Clinton & Ridge",
+      "lat": 43.194419,
+      "lon": -77.611629,
+      "lines": ["2", "40"],
+      "platformIds": ["5806", "592", "595", "596"],
+      "departureRouteIds": ["2", "287", "356", "40", "437", "442", "483", "764", "826"]
+    },
+    {
+      "id": "2741",
+      "schematicId": "college-town",
+      "name": "College Town",
+      "lat": 43.123399,
+      "lon": -77.618419,
+      "lines": ["16", "41"],
+      "platformIds": ["2741"],
+      "departureRouteIds": ["14", "15", "16", "17", "41", "839", "97"]
+    },
+    {
+      "id": "culver-empire",
+      "schematicId": "culver-empire",
+      "name": "Culver & Empire",
+      "lat": 43.175593,
+      "lon": -77.557669,
+      "lines": ["41"],
+      "platformIds": ["5815", "804"],
+      "departureRouteIds": ["24", "283", "41", "837"]
+    },
+    {
+      "id": "culver-norton",
+      "schematicId": "culver-norton",
+      "name": "Culver & Norton",
+      "lat": 43.188302,
+      "lon": -77.561102,
+      "lines": ["41"],
+      "platformIds": ["5821", "793"],
+      "departureRouteIds": ["41", "428", "450", "482"]
+    },
+    {
+      "id": "dewey-lexington",
+      "schematicId": "dewey-lexington",
+      "name": "Dewey & Lexington",
+      "lat": 43.178714,
+      "lon": -77.639573,
+      "lines": ["21"],
+      "platformIds": ["4933", "871"],
+      "departureRouteIds": ["21", "271", "352", "439", "448", "485", "752", "831"]
+    },
+    {
+      "id": "dewey-stone",
+      "schematicId": "dewey-stone",
+      "name": "Dewey & Stone",
+      "lat": 43.223635,
+      "lon": -77.641721,
+      "lines": ["21"],
+      "platformIds": ["925", "943"],
+      "departureRouteIds": ["21", "448", "485", "831"]
+    },
+    {
+      "id": "5126",
+      "schematicId": "dewey-walmart",
+      "name": "Dewey Ave Walmart",
+      "lat": 43.239077,
+      "lon": -77.644606,
+      "lines": ["21"],
+      "platformIds": ["5126"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "henrietta-jefferson",
+      "schematicId": "henrietta-jefferson",
+      "name": "E Henrietta & Jefferson",
+      "lat": 43.087573,
+      "lon": -77.609584,
+      "lines": ["41"],
+      "platformIds": ["1129", "1130"],
+      "departureRouteIds": ["41"]
+    },
+    {
+      "id": "east-alexander",
+      "schematicId": "east-alexander",
+      "name": "East & Alexander",
+      "lat": 43.155062,
+      "lon": -77.594633,
+      "lines": ["10"],
+      "platformIds": ["1007", "1094"],
+      "departureRouteIds": ["10", "754"]
+    },
+    {
+      "id": "eastman-avenue",
+      "schematicId": "eastman-avenue",
+      "name": "Eastman Avenue Hub",
+      "lat": 43.200439,
+      "lon": -77.638411,
+      "lines": ["21", "40"],
+      "platformIds": ["3300", "4991", "5866", "905", "907", "935"],
+      "departureRouteIds": ["21", "22", "271", "352", "40", "439", "448", "485", "752", "831"]
+    },
+    {
+      "id": "1269",
+      "schematicId": "eastman-dental",
+      "name": "Eastman Dental",
+      "lat": 43.124421,
+      "lon": -77.621903,
+      "lines": ["16"],
+      "platformIds": ["1269"],
+      "departureRouteIds": ["15", "16", "17", "275", "277", "753", "97"]
+    },
+    {
+      "id": "genesee-arnett",
+      "schematicId": "genesee-arnett",
+      "name": "Genesee & Arnett",
+      "lat": 43.142492,
+      "lon": -77.636164,
+      "lines": ["16"],
+      "platformIds": ["1473", "1474"],
+      "departureRouteIds": [
+        "16",
+        "276",
+        "277",
+        "351",
+        "360",
+        "425",
+        "440",
+        "442",
+        "443",
+        "445",
+        "446",
+        "448",
+        "449",
+        "450",
+        "486",
+        "758",
+        "827"
+      ]
+    },
+    {
+      "id": "genesee-brooks",
+      "schematicId": "genesee-brooks",
+      "name": "Genesee & Brooks",
+      "lat": 43.131308,
+      "lon": -77.636082,
+      "lines": ["16"],
+      "platformIds": ["1480", "4201"],
+      "departureRouteIds": [
+        "15",
+        "16",
+        "17",
+        "277",
+        "351",
+        "360",
+        "425",
+        "441",
+        "447",
+        "486",
+        "758",
+        "827"
+      ]
+    },
+    {
+      "id": "goodman-clinton",
+      "schematicId": "goodman-clinton",
+      "name": "Goodman & Clinton",
+      "lat": 43.139146,
+      "lon": -77.596492,
+      "lines": ["41"],
+      "platformIds": ["5251", "5865"],
+      "departureRouteIds": ["275", "41"]
+    },
+    {
+      "id": "5083",
+      "schematicId": "greece-ridge-mall",
+      "name": "Greece Ridge Mall",
+      "lat": 43.206124,
+      "lon": -77.695661,
+      "lines": ["40"],
+      "platformIds": ["5083"],
+      "departureRouteIds": ["20", "40"]
+    },
+    {
+      "id": "5479",
+      "schematicId": "henrietta-walmart",
+      "name": "Henrietta Walmart",
+      "lat": 43.078765,
+      "lon": -77.622155,
+      "lines": ["41"],
+      "platformIds": ["5479"],
+      "departureRouteIds": ["41"]
+    },
+    {
+      "id": "1803",
+      "schematicId": "irondequoit-plaza",
+      "name": "Irondequoit Plaza",
+      "lat": 43.2065,
+      "lon": -77.602024,
+      "lines": ["2"],
+      "platformIds": ["1803"],
+      "departureRouteIds": ["1", "2", "4"]
+    },
+    {
+      "id": "4208",
+      "schematicId": "landing-heights",
+      "name": "Landing Heights",
+      "lat": 43.159685,
+      "lon": -77.534135,
+      "lines": ["8"],
+      "platformIds": ["4208"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "lyell-saratoga",
+      "schematicId": "lyell-saratoga",
+      "name": "Lyell & Saratoga",
+      "lat": 43.164699,
+      "lon": -77.628507,
+      "lines": ["21"],
+      "platformIds": ["2338", "5402"],
+      "departureRouteIds": [
+        "20",
+        "21",
+        "271",
+        "272",
+        "273",
+        "282",
+        "350",
+        "359",
+        "365",
+        "423",
+        "424",
+        "426",
+        "439",
+        "448",
+        "449",
+        "485",
+        "752",
+        "754",
+        "831",
+        "840"
+      ]
+    },
+    {
+      "id": "main-culver",
+      "schematicId": "main-culver",
+      "name": "Main & Culver",
+      "lat": 43.15995,
+      "lon": -77.567047,
+      "lines": ["8"],
+      "platformIds": ["2428", "2429"],
+      "departureRouteIds": [
+        "281",
+        "362",
+        "434",
+        "444",
+        "480",
+        "765",
+        "8",
+        "826",
+        "827",
+        "829",
+        "830",
+        "831",
+        "832",
+        "834",
+        "835",
+        "837",
+        "839",
+        "840"
+      ]
+    },
+    {
+      "id": "main-gibbs",
+      "schematicId": "main-gibbs",
+      "name": "Main & Gibbs",
+      "lat": 43.158419,
+      "lon": -77.601108,
+      "lines": ["8"],
+      "platformIds": ["2445", "2446"],
+      "departureRouteIds": ["24", "6", "8", "9"]
+    },
+    {
+      "id": "main-jefferson",
+      "schematicId": "main-jefferson",
+      "name": "Main & Jefferson",
+      "lat": 43.152065,
+      "lon": -77.628793,
+      "lines": ["16"],
+      "platformIds": ["2454", "2455"],
+      "departureRouteIds": [
+        "16",
+        "18",
+        "23",
+        "276",
+        "277",
+        "357",
+        "442",
+        "443",
+        "444",
+        "445",
+        "449",
+        "450",
+        "486",
+        "753",
+        "758",
+        "827",
+        "829"
+      ]
+    },
+    {
+      "id": "main-washington",
+      "schematicId": "main-washington",
+      "name": "Main & Washington",
+      "lat": 43.154729,
+      "lon": -77.616578,
+      "lines": ["16"],
+      "platformIds": ["2500", "2501"],
+      "departureRouteIds": [
+        "16",
+        "17",
+        "18",
+        "19",
+        "23",
+        "427",
+        "442",
+        "443",
+        "444",
+        "445",
+        "449",
+        "450",
+        "827",
+        "829"
+      ]
+    },
+    {
+      "id": "main-winton",
+      "schematicId": "main-winton",
+      "name": "Main & Winton",
+      "lat": 43.159085,
+      "lon": -77.548788,
+      "lines": ["8"],
+      "platformIds": ["2506", "2507"],
+      "departureRouteIds": ["281", "362", "434", "444", "480", "765", "8"]
+    },
+    {
+      "id": "2575",
+      "schematicId": "mcc-brighton",
+      "name": "MCC Brighton Campus",
+      "lat": 43.101842,
+      "lon": -77.613798,
+      "lines": ["41"],
+      "platformIds": ["2575"],
+      "departureRouteIds": ["17", "41"]
+    },
+    {
+      "id": "monroe-culver",
+      "schematicId": "monroe-culver",
+      "name": "Monroe & Culver",
+      "lat": 43.138047,
+      "lon": -77.578914,
+      "lines": ["11"],
+      "platformIds": ["2661", "2718"],
+      "departureRouteIds": ["11", "289", "368", "436", "447", "487", "765", "839"]
+    },
+    {
+      "id": "monroe-goodman",
+      "schematicId": "monroe-goodman",
+      "name": "Monroe & Goodman",
+      "lat": 43.145895,
+      "lon": -77.592673,
+      "lines": ["11", "41"],
+      "platformIds": ["2671", "2672", "5255", "5256"],
+      "departureRouteIds": ["11", "275", "276", "289", "368", "41", "436", "447", "765"]
+    },
+    {
+      "id": "monroe-winton",
+      "schematicId": "monroe-winton",
+      "name": "Monroe & Winton (Twelve Corners)",
+      "lat": 43.127081,
+      "lon": -77.565109,
+      "lines": ["11"],
+      "platformIds": ["2722", "2723"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "monroe-community-hospital",
+      "schematicId": "monroe-community-hospital",
+      "name": "Monroe Community Hospital",
+      "lat": 43.113213,
+      "lon": -77.616252,
+      "lines": ["41"],
+      "platformIds": ["1137", "1145"],
+      "departureRouteIds": ["13", "17", "41"]
+    },
+    {
+      "id": "park-culver",
+      "schematicId": "park-culver",
+      "name": "Park & Culver",
+      "lat": 43.146807,
+      "lon": -77.573015,
+      "lines": ["10"],
+      "platformIds": ["2949", "2950"],
+      "departureRouteIds": ["10", "289"]
+    },
+    {
+      "id": "park-goodman",
+      "schematicId": "park-goodman",
+      "name": "Park & Goodman",
+      "lat": 43.150421,
+      "lon": -77.590057,
+      "lines": ["10", "41"],
+      "platformIds": ["2955", "2956", "5252", "5824"],
+      "departureRouteIds": ["10", "275", "276", "277", "289", "41"]
+    },
+    {
+      "id": "pittsford-village",
+      "schematicId": "pittsford-village",
+      "name": "Pittsford Village",
+      "lat": 43.091471,
+      "lon": -77.516761,
+      "lines": ["11"],
+      "platformIds": ["2717", "4847"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "pittsford-wegmans",
+      "schematicId": "pittsford-wegmans",
+      "name": "Pittsford Wegmans",
+      "lat": 43.106277,
+      "lon": -77.542108,
+      "lines": ["11"],
+      "platformIds": ["2700", "2701"],
+      "departureRouteIds": ["11", "807"]
+    },
+    {
+      "id": "ridge-goodman",
+      "schematicId": "ridge-goodman",
+      "name": "Ridge & Goodman",
+      "lat": 43.198921,
+      "lon": -77.577298,
+      "lines": ["40"],
+      "platformIds": ["3263", "5069"],
+      "departureRouteIds": ["40", "430", "5", "6"]
+    },
+    {
+      "id": "ridge-hudson",
+      "schematicId": "ridge-hudson",
+      "name": "Ridge & Hudson",
+      "lat": 43.196524,
+      "lon": -77.598511,
+      "lines": ["40"],
+      "platformIds": ["3269", "5808"],
+      "departureRouteIds": ["286", "366", "40", "443", "482", "761", "835"]
+    },
+    {
+      "id": "ridge-lake",
+      "schematicId": "ridge-lake",
+      "name": "Ridge & Lake",
+      "lat": 43.195155,
+      "lon": -77.629683,
+      "lines": ["40"],
+      "platformIds": ["3318", "3319"],
+      "departureRouteIds": ["22", "40"]
+    },
+    {
+      "id": "ridge-stone",
+      "schematicId": "ridge-stone",
+      "name": "Ridge & Stone",
+      "lat": 43.205012,
+      "lon": -77.666508,
+      "lines": ["40"],
+      "platformIds": ["3295", "3346"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "transit-center",
+      "schematicId": "transit-center",
+      "name": "RTS Transit Center",
+      "lat": 43.158185,
+      "lon": -77.608229,
+      "lines": ["10", "11", "16", "2", "21", "8"],
+      "platformIds": [
+        "5239",
+        "5291",
+        "5293",
+        "5294",
+        "5295",
+        "5296",
+        "5297",
+        "5298",
+        "5299",
+        "5300",
+        "5301",
+        "5303",
+        "5304",
+        "5305",
+        "5306",
+        "5307",
+        "5308",
+        "5309",
+        "5310",
+        "5311",
+        "5312",
+        "5313",
+        "5314",
+        "5315",
+        "5317",
+        "5338",
+        "5341"
+      ],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "2",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "807",
+        "9",
+        "91"
+      ]
+    },
+    {
+      "id": "1801",
+      "schematicId": "skyview",
+      "name": "Skyview",
+      "lat": 43.196796,
+      "lon": -77.569394,
+      "lines": ["40", "41"],
+      "platformIds": ["1801"],
+      "departureRouteIds": ["40", "41", "5", "6", "70"]
+    },
+    {
+      "id": "1393",
+      "schematicId": "st-john-fisher",
+      "name": "St. John Fisher",
+      "lat": 43.112196,
+      "lon": -77.50809,
+      "lines": ["11"],
+      "platformIds": ["1393"],
+      "departureRouteIds": ["11", "91"]
+    },
+    {
+      "id": "strong-hospital",
+      "schematicId": "strong-hospital",
+      "name": "Strong Hospital",
+      "lat": 43.123766,
+      "lon": -77.627198,
+      "lines": ["16"],
+      "platformIds": ["1279", "728"],
+      "departureRouteIds": ["15", "16", "17", "275", "276", "277", "753", "97"]
+    },
+    {
+      "id": "titus-seneca",
+      "schematicId": "titus-seneca",
+      "name": "Titus & Seneca",
+      "lat": 43.209739,
+      "lon": -77.608717,
+      "lines": ["2"],
+      "platformIds": ["3509", "3834"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "winton-university",
+      "schematicId": "winton-university",
+      "name": "Winton & University",
+      "lat": 43.146089,
+      "lon": -77.555151,
+      "lines": ["10"],
+      "platformIds": ["4127", "4162"],
+      "departureRouteIds": ["10", "368", "436", "447", "487", "765", "839"]
+    }
+  ]
+}

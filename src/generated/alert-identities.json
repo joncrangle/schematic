@@ -6083,6 +6083,14 @@
       },
       "tripBuckets": 16
     },
+    "rts-monroe": {
+      "sourceHash": "2aa7e1f52cf17908018f385ac2b916cc753177ae72ba5273ff42b3273c3cae13",
+      "generation": "dc9e71cdbe29b950ffc5e8feffaffaee387f6eb25503a1f0cf9671f5c9a684c9",
+      "scope": {
+        "hash": "28b462e253316116b82c281aecfd4b381607a58e977f830cbf54a20b120c66eb",
+        "bytes": 31103
+      }
+    },
     "ruraltransit-thurston": {
       "sourceHash": "67939be31ff8c0e4f4b9b427f2aa1fe763a4b2ec3343c795951f950da97c61b9",
       "generation": "f4facc97c860324fa7e27b7eb804de76e43bf7f02e18966a649ea2eaef9e74d6",
