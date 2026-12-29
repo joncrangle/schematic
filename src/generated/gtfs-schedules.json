@@ -10149,6 +10149,93 @@
         ]
       }
     },
+    "vango": {
+      "sourceHash": "1f7648ee0446d8cdf7f6ed7af1cb9e384407c72ece9e1a7b88027d746b1a2c1c",
+      "serviceDates": {
+        "from": "20251231",
+        "to": "20300301"
+      },
+      "packs": [
+        {
+          "hash": "4ebf966328df8f33070cd06a7faa77c722784fa5f541c1d068ee94bb64bba62e",
+          "bytes": 49674
+        }
+      ],
+      "routes": {
+        "0cd5f4ca-0b97-4005-801c-31721236509b": [
+          0
+        ],
+        "36028a02-ff15-4277-a46d-b708f3c30cdd": [
+          0
+        ],
+        "3fd0171d-ade4-4efd-8c6c-533f1c8cac7d": [
+          0
+        ],
+        "419e2381-daef-43eb-b9a7-0475e78c9694": [
+          0
+        ],
+        "42b12a61-8741-4b7a-a635-f6bd5cbdeae7": [
+          0
+        ],
+        "4820a2bf-f3e3-43b3-a411-fad47acba1a8": [
+          0
+        ],
+        "62fb9479-9385-4b55-a097-7d10c0b6e924": [
+          0
+        ],
+        "69ba4677-62d2-4542-b9ab-6dec908ef150": [
+          0
+        ],
+        "6caeaf76-de05-4463-9f9f-0120bdb886a0": [
+          0
+        ],
+        "769701ab-3334-4e25-82fd-917b4e3e4ddb": [
+          0
+        ],
+        "7df5fba5-ef20-4030-94c3-c55200513b4a": [
+          0
+        ],
+        "82197712-97f8-48c3-8d3f-3a4fbee31292": [
+          0
+        ],
+        "83136759-07d7-4c19-a242-ffa8c2da9edf": [
+          0
+        ],
+        "87ebeb95-296b-4eff-9de7-350d4e597586": [
+          0
+        ],
+        "ba11f5b7-a408-4b0a-92c3-3cf296d4cf6c": [
+          0
+        ],
+        "bf4760f9-56ed-4d13-b82a-5eff49cf092a": [
+          0
+        ],
+        "bffdb7f8-f318-46ef-a584-8de267f0a665": [
+          0
+        ],
+        "cb1f6df1-5456-4584-90c3-5d37bc1c068f": [
+          0
+        ],
+        "d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4": [
+          0
+        ],
+        "e98cb42e-ebf6-4587-84b9-9c1eff4e172c": [
+          0
+        ],
+        "eb06ac2e-70c4-4648-835c-cebe0674368c": [
+          0
+        ],
+        "eb147cd9-eeef-4aa3-b2d5-8b48de4dee9c": [
+          0
+        ],
+        "f3ca2013-8e14-49b0-b630-2f64080df237": [
+          0
+        ],
+        "fe95e0a6-edf6-4e6a-9f3e-e88f215cf941": [
+          0
+        ]
+      }
+    },
     "wave-transit": {
       "sourceHash": "dae9f59ab672231924f03777e4afc3b13e0973106f9ea4cdd157e9651e9494f6",
       "serviceDates": {

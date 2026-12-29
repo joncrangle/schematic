@@ -1,0 +1,1192 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1150,
+  "lines": [
+    {
+      "id": "0cd5f4ca-0b97-4005-801c-31721236509b",
+      "name": "301 Connector 1",
+      "color": "#FC0303",
+      "points": [
+        {
+          "x": 700,
+          "y": 820
+        },
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 840,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "69ba4677-62d2-4542-b9ab-6dec908ef150",
+      "name": "Indian Head",
+      "color": "#00B8A9",
+      "points": [
+        {
+          "x": 840,
+          "y": 420
+        },
+        {
+          "x": 260,
+          "y": 420
+        },
+        {
+          "x": 120,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "bffdb7f8-f318-46ef-a584-8de267f0a665",
+      "name": "Bryans Road",
+      "color": "#FF6FB5",
+      "points": [
+        {
+          "x": 700,
+          "y": 820
+        },
+        {
+          "x": 400,
+          "y": 820
+        },
+        {
+          "x": 260,
+          "y": 680
+        },
+        {
+          "x": 260,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "36028a02-ff15-4277-a46d-b708f3c30cdd",
+      "name": "Newburg",
+      "color": "#B708F7",
+      "points": [
+        {
+          "x": 700,
+          "y": 820
+        },
+        {
+          "x": 520,
+          "y": 820
+        },
+        {
+          "x": 520,
+          "y": 920
+        },
+        {
+          "x": 640,
+          "y": 1040
+        },
+        {
+          "x": 760,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "87ebeb95-296b-4eff-9de7-350d4e597586",
+      "name": "Charlotte Hall",
+      "color": "#F2CA02",
+      "points": [
+        {
+          "x": 840,
+          "y": 420
+        },
+        {
+          "x": 900,
+          "y": 480
+        },
+        {
+          "x": 900,
+          "y": 560
+        },
+        {
+          "x": 1180,
+          "y": 560
+        },
+        {
+          "x": 1340,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "f3ca2013-8e14-49b0-b630-2f64080df237",
+      "name": "Brandywine",
+      "color": "#FB0404",
+      "points": [
+        {
+          "x": 840,
+          "y": 420
+        },
+        {
+          "x": 1080,
+          "y": 180
+        },
+        {
+          "x": 1080,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "fe95e0a6-edf6-4e6a-9f3e-e88f215cf941",
+      "name": "Business B",
+      "color": "#0871D4",
+      "points": [
+        {
+          "x": 840,
+          "y": 420
+        },
+        {
+          "x": 840,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "42b12a61-8741-4b7a-a635-f6bd5cbdeae7",
+      "name": "301 Connector 2",
+      "color": "#FC0303",
+      "points": [
+        {
+          "x": 716,
+          "y": 820
+        },
+        {
+          "x": 716,
+          "y": 566
+        },
+        {
+          "x": 856,
+          "y": 426
+        }
+      ]
+    },
+    {
+      "id": "4820a2bf-f3e3-43b3-a411-fad47acba1a8",
+      "name": "La Plata",
+      "color": "#FB0404",
+      "points": [
+        {
+          "x": 700,
+          "y": 820
+        },
+        {
+          "x": 900,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "7df5fba5-ef20-4030-94c3-c55200513b4a",
+      "name": "Nanjemoy",
+      "color": "#A56A03",
+      "points": [
+        {
+          "x": 700,
+          "y": 820
+        },
+        {
+          "x": 700,
+          "y": 1080
+        },
+        {
+          "x": 300,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4",
+      "name": "St. Charles A",
+      "color": "#03A016",
+      "points": [
+        {
+          "x": 840,
+          "y": 420
+        },
+        {
+          "x": 900,
+          "y": 420
+        },
+        {
+          "x": 980,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "e98cb42e-ebf6-4587-84b9-9c1eff4e172c",
+      "name": "St. Charles B",
+      "color": "#03A016",
+      "points": [
+        {
+          "x": 840,
+          "y": 420
+        },
+        {
+          "x": 760,
+          "y": 340
+        },
+        {
+          "x": 580,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "3fd0171d-ade4-4efd-8c6c-533f1c8cac7d",
+      "name": "St. Charles C",
+      "color": "#E9ED02",
+      "points": [
+        {
+          "x": 840,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 280
+        },
+        {
+          "x": 580,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "83136759-07d7-4c19-a242-ffa8c2da9edf",
+      "name": "St. Charles D",
+      "color": "#E9ED02",
+      "points": [
+        {
+          "x": 840,
+          "y": 420
+        },
+        {
+          "x": 840,
+          "y": 500
+        },
+        {
+          "x": 900,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "eb06ac2e-70c4-4648-835c-cebe0674368c",
+      "name": "Business A",
+      "color": "#037AC4",
+      "points": [
+        {
+          "x": 840,
+          "y": 420
+        },
+        {
+          "x": 1240,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "cb1f6df1-5456-4584-90c3-5d37bc1c068f",
+      "name": "Pinefield",
+      "color": "#A9A7A7",
+      "points": [
+        {
+          "x": 840,
+          "y": 420
+        },
+        {
+          "x": 900,
+          "y": 420
+        },
+        {
+          "x": 1020,
+          "y": 300
+        },
+        {
+          "x": 1240,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "eb147cd9-eeef-4aa3-b2d5-8b48de4dee9c",
+      "name": "Berry Road",
+      "color": "#616161",
+      "points": [
+        {
+          "x": 840,
+          "y": 420
+        },
+        {
+          "x": 620,
+          "y": 200
+        },
+        {
+          "x": 500,
+          "y": 200
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "waldorf-park-ride",
+      "name": "301 Park & Ride",
+      "x": 840,
+      "y": 420,
+      "lines": [
+        "0cd5f4ca-0b97-4005-801c-31721236509b",
+        "69ba4677-62d2-4542-b9ab-6dec908ef150",
+        "87ebeb95-296b-4eff-9de7-350d4e597586",
+        "f3ca2013-8e14-49b0-b630-2f64080df237",
+        "fe95e0a6-edf6-4e6a-9f3e-e88f215cf941",
+        "42b12a61-8741-4b7a-a635-f6bd5cbdeae7",
+        "d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4",
+        "e98cb42e-ebf6-4587-84b9-9c1eff4e172c",
+        "3fd0171d-ade4-4efd-8c6c-533f1c8cac7d",
+        "83136759-07d7-4c19-a242-ffa8c2da9edf",
+        "eb06ac2e-70c4-4648-835c-cebe0674368c",
+        "cb1f6df1-5456-4584-90c3-5d37bc1c068f",
+        "eb147cd9-eeef-4aa3-b2d5-8b48de4dee9c"
+      ],
+      "label": {
+        "x": 868,
+        "y": 426,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "la-plata-park-ride",
+      "name": "La Plata Park & Ride",
+      "x": 700,
+      "y": 820,
+      "lines": [
+        "0cd5f4ca-0b97-4005-801c-31721236509b",
+        "bffdb7f8-f318-46ef-a584-8de267f0a665",
+        "36028a02-ff15-4277-a46d-b708f3c30cdd",
+        "42b12a61-8741-4b7a-a635-f6bd5cbdeae7",
+        "4820a2bf-f3e3-43b3-a411-fad47acba1a8",
+        "7df5fba5-ef20-4030-94c3-c55200513b4a"
+      ],
+      "label": {
+        "x": 728,
+        "y": 826,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "health-department",
+      "name": "Health Department",
+      "x": 700,
+      "y": 620,
+      "lines": ["0cd5f4ca-0b97-4005-801c-31721236509b", "42b12a61-8741-4b7a-a635-f6bd5cbdeae7"],
+      "label": {
+        "x": 672,
+        "y": 626,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "college-of-southern-maryland",
+      "name": "College of Southern Maryland",
+      "x": 520,
+      "y": 820,
+      "lines": ["bffdb7f8-f318-46ef-a584-8de267f0a665", "36028a02-ff15-4277-a46d-b708f3c30cdd"],
+      "label": {
+        "x": 520,
+        "y": 788,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bryans-road",
+      "name": "Bryans Road Shopping Center",
+      "x": 260,
+      "y": 420,
+      "lines": ["69ba4677-62d2-4542-b9ab-6dec908ef150", "bffdb7f8-f318-46ef-a584-8de267f0a665"],
+      "label": {
+        "x": 260,
+        "y": 388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "indian-head",
+      "name": "Indian Head",
+      "x": 120,
+      "y": 560,
+      "lines": ["69ba4677-62d2-4542-b9ab-6dec908ef150"],
+      "label": {
+        "x": 120,
+        "y": 606,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "newburg",
+      "name": "Newburg",
+      "x": 760,
+      "y": 1040,
+      "lines": ["36028a02-ff15-4277-a46d-b708f3c30cdd"],
+      "label": {
+        "x": 788,
+        "y": 1046,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "billingsley-st-martins",
+      "name": "Billingsley & St Martin's",
+      "x": 900,
+      "y": 560,
+      "lines": ["87ebeb95-296b-4eff-9de7-350d4e597586", "83136759-07d7-4c19-a242-ffa8c2da9edf"],
+      "label": {
+        "x": 900,
+        "y": 606,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "charlotte-hall",
+      "name": "Charlotte Hall",
+      "x": 1340,
+      "y": 720,
+      "lines": ["87ebeb95-296b-4eff-9de7-350d4e597586"],
+      "label": {
+        "x": 1340,
+        "y": 766,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pinefield",
+      "name": "Pinefield",
+      "x": 1080,
+      "y": 180,
+      "lines": ["f3ca2013-8e14-49b0-b630-2f64080df237"],
+      "label": {
+        "x": 1108,
+        "y": 186,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brandywine",
+      "name": "Brandywine Crossing",
+      "x": 1080,
+      "y": 80,
+      "lines": ["f3ca2013-8e14-49b0-b630-2f64080df237"],
+      "label": {
+        "x": 1108,
+        "y": 86,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "towne-center-mall",
+      "name": "St Charles Towne Center",
+      "x": 840,
+      "y": 300,
+      "lines": ["fe95e0a6-edf6-4e6a-9f3e-e88f215cf941"],
+      "label": {
+        "x": 812,
+        "y": 306,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-waldorf",
+      "name": "Walmart Waldorf",
+      "x": 840,
+      "y": 160,
+      "lines": ["fe95e0a6-edf6-4e6a-9f3e-e88f215cf941"],
+      "label": {
+        "x": 812,
+        "y": 166,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "la-plata-courthouse",
+      "name": "La Plata Courthouse",
+      "x": 900,
+      "y": 820,
+      "lines": ["4820a2bf-f3e3-43b3-a411-fad47acba1a8"],
+      "label": {
+        "x": 928,
+        "y": 826,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nanjemoy",
+      "name": "Rt 6 & Ironsides Road",
+      "x": 300,
+      "y": 1080,
+      "lines": ["7df5fba5-ef20-4030-94c3-c55200513b4a"],
+      "label": {
+        "x": 272,
+        "y": 1086,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "st-charles-dartmouth",
+      "name": "St Charles Pkwy & Dartmouth Road",
+      "x": 1240,
+      "y": 500,
+      "lines": ["d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4"],
+      "label": {
+        "x": 1268,
+        "y": 506,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lancaster-circle",
+      "name": "Lancaster Circle",
+      "x": 580,
+      "y": 340,
+      "lines": ["e98cb42e-ebf6-4587-84b9-9c1eff4e172c"],
+      "label": {
+        "x": 552,
+        "y": 346,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dorchester-circle",
+      "name": "Dorchester Circle",
+      "x": 580,
+      "y": 280,
+      "lines": ["3fd0171d-ade4-4efd-8c6c-533f1c8cac7d"],
+      "label": {
+        "x": 552,
+        "y": 286,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "piney-church",
+      "name": "Piney Church Road",
+      "x": 900,
+      "y": 700,
+      "lines": ["83136759-07d7-4c19-a242-ffa8c2da9edf"],
+      "label": {
+        "x": 928,
+        "y": 706,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mattawoman-beantown",
+      "name": "Mattawoman-Beantown Road",
+      "x": 1240,
+      "y": 420,
+      "lines": ["eb06ac2e-70c4-4648-835c-cebe0674368c"],
+      "label": {
+        "x": 1268,
+        "y": 426,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pinefield-road",
+      "name": "Pinefield Road",
+      "x": 1240,
+      "y": 300,
+      "lines": ["cb1f6df1-5456-4584-90c3-5d37bc1c068f"],
+      "label": {
+        "x": 1268,
+        "y": 306,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mill-hill-road",
+      "name": "Mill Hill Road",
+      "x": 500,
+      "y": 200,
+      "lines": ["eb147cd9-eeef-4aa3-b2d5-8b48de4dee9c"],
+      "label": {
+        "x": 472,
+        "y": 206,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "0cd5f4ca-0b97-4005-801c-31721236509b": [
+      "la-plata-park-ride",
+      "health-department",
+      "waldorf-park-ride"
+    ],
+    "69ba4677-62d2-4542-b9ab-6dec908ef150": ["waldorf-park-ride", "bryans-road", "indian-head"],
+    "bffdb7f8-f318-46ef-a584-8de267f0a665": [
+      "la-plata-park-ride",
+      "college-of-southern-maryland",
+      "bryans-road"
+    ],
+    "36028a02-ff15-4277-a46d-b708f3c30cdd": [
+      "la-plata-park-ride",
+      "college-of-southern-maryland",
+      "newburg"
+    ],
+    "87ebeb95-296b-4eff-9de7-350d4e597586": [
+      "waldorf-park-ride",
+      "billingsley-st-martins",
+      "charlotte-hall"
+    ],
+    "f3ca2013-8e14-49b0-b630-2f64080df237": ["waldorf-park-ride", "pinefield", "brandywine"],
+    "fe95e0a6-edf6-4e6a-9f3e-e88f215cf941": [
+      "waldorf-park-ride",
+      "towne-center-mall",
+      "walmart-waldorf"
+    ],
+    "42b12a61-8741-4b7a-a635-f6bd5cbdeae7": [
+      "la-plata-park-ride",
+      "health-department",
+      "waldorf-park-ride"
+    ],
+    "4820a2bf-f3e3-43b3-a411-fad47acba1a8": ["la-plata-park-ride", "la-plata-courthouse"],
+    "7df5fba5-ef20-4030-94c3-c55200513b4a": ["la-plata-park-ride", "nanjemoy"],
+    "d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4": ["waldorf-park-ride", "st-charles-dartmouth"],
+    "e98cb42e-ebf6-4587-84b9-9c1eff4e172c": ["waldorf-park-ride", "lancaster-circle"],
+    "3fd0171d-ade4-4efd-8c6c-533f1c8cac7d": ["waldorf-park-ride", "dorchester-circle"],
+    "83136759-07d7-4c19-a242-ffa8c2da9edf": [
+      "waldorf-park-ride",
+      "billingsley-st-martins",
+      "piney-church"
+    ],
+    "eb06ac2e-70c4-4648-835c-cebe0674368c": ["waldorf-park-ride", "mattawoman-beantown"],
+    "cb1f6df1-5456-4584-90c3-5d37bc1c068f": ["waldorf-park-ride", "pinefield-road"],
+    "eb147cd9-eeef-4aa3-b2d5-8b48de4dee9c": ["waldorf-park-ride", "mill-hill-road"]
+  },
+  "stationAliases": {
+    "id:2ecd6c8c-8fb4-4872-99ab-aaf461ca8faa": "waldorf-park-ride",
+    "id:301 Park and Ride (End)": "waldorf-park-ride",
+    "id:7d9ac3da-237b-408a-80df-355e92118237": "la-plata-park-ride",
+    "id:1c6c71d7-844c-4e73-a79c-3d2d42598881": "health-department",
+    "id:3f990b72-48a3-4892-b674-c4188f47fab0": "health-department",
+    "id:15b883d8-c5d7-4b25-83df-6b871dfeabaf": "college-of-southern-maryland",
+    "id:60710de9-5566-41ff-a9cf-fa5b4b4b7232": "bryans-road",
+    "id:f04453d2-e2b8-41b7-b017-52a2b653b9d6": "bryans-road",
+    "id:a26a8def-5e8e-41a2-afd6-150221841259": "indian-head",
+    "id:e8c8080a-8341-479d-8043-d52fea45d55d": "newburg",
+    "id:9668d766-60f5-4d6d-9474-361c3932fdb4": "billingsley-st-martins",
+    "id:8393a4c3-5892-4b5a-a5e2-0f229130d382": "charlotte-hall",
+    "id:49d68790-4d60-4b8b-8356-ce4495c870cd": "pinefield",
+    "id:2e1987dd-ef42-4607-9a2f-14e4c49c169a": "brandywine",
+    "id:f5586d91-b199-4339-9d90-763efdf18b4c": "towne-center-mall",
+    "id:63891492-8002-4e46-97f0-aca836764701": "towne-center-mall",
+    "id:23f631c0-66e2-4f33-935c-f517825e74cd": "walmart-waldorf",
+    "id:12fbe33e-d7e4-42d6-8fa2-04f5b7e2881e": "la-plata-courthouse",
+    "id:760ee8af-e288-4732-b8ba-0b0f7aa45676": "nanjemoy",
+    "id:9e65742c-9041-4739-b462-ca02b94b7f70": "st-charles-dartmouth",
+    "id:aa1d113b-416d-4821-93ba-1eae676b0ff0": "lancaster-circle",
+    "id:815275a4-8451-46ce-a114-ded1ce5adf1b": "dorchester-circle",
+    "id:10858cc0-c154-4ddf-9bff-2759b2c0c17d": "piney-church",
+    "id:81e7c958-8027-4e7a-8261-7af8ee6b0a25": "mattawoman-beantown",
+    "id:bc489564-f1b6-4488-b317-06c3f1b9e985": "pinefield-road",
+    "id:d5ee69aa-7a49-4f5b-9eb7-c8940419af15": "mill-hill-road"
+  },
+  "badges": [
+    {
+      "line": "0cd5f4ca-0b97-4005-801c-31721236509b",
+      "num": "301-1",
+      "x": 745,
+      "y": 690,
+      "color": "#FC0303",
+      "textColor": "#000000"
+    },
+    {
+      "line": "69ba4677-62d2-4542-b9ab-6dec908ef150",
+      "num": "IH",
+      "x": 500,
+      "y": 385,
+      "color": "#00B8A9",
+      "textColor": "#000000"
+    },
+    {
+      "line": "bffdb7f8-f318-46ef-a584-8de267f0a665",
+      "num": "BRd",
+      "x": 295,
+      "y": 590,
+      "color": "#FF6FB5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "36028a02-ff15-4277-a46d-b708f3c30cdd",
+      "num": "NB",
+      "x": 485,
+      "y": 900,
+      "color": "#B708F7",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "87ebeb95-296b-4eff-9de7-350d4e597586",
+      "num": "CH",
+      "x": 1080,
+      "y": 595,
+      "color": "#F2CA02",
+      "textColor": "#000000"
+    },
+    {
+      "line": "f3ca2013-8e14-49b0-b630-2f64080df237",
+      "num": "Brdy",
+      "x": 990,
+      "y": 330,
+      "color": "#FB0404",
+      "textColor": "#000000"
+    },
+    {
+      "line": "fe95e0a6-edf6-4e6a-9f3e-e88f215cf941",
+      "num": "BusB",
+      "x": 805,
+      "y": 230,
+      "color": "#0871D4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "42b12a61-8741-4b7a-a635-f6bd5cbdeae7",
+      "num": "301-2",
+      "x": 800,
+      "y": 510,
+      "color": "#FC0303",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4820a2bf-f3e3-43b3-a411-fad47acba1a8",
+      "num": "LaP",
+      "x": 830,
+      "y": 795,
+      "color": "#FB0404",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7df5fba5-ef20-4030-94c3-c55200513b4a",
+      "num": "Nanj",
+      "x": 470,
+      "y": 1055,
+      "color": "#A56A03",
+      "textColor": "#000000"
+    },
+    {
+      "line": "d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4",
+      "num": "StA",
+      "x": 1100,
+      "y": 475,
+      "color": "#03A016",
+      "textColor": "#000000"
+    },
+    {
+      "line": "e98cb42e-ebf6-4587-84b9-9c1eff4e172c",
+      "num": "StB",
+      "x": 650,
+      "y": 320,
+      "color": "#03A016",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3fd0171d-ade4-4efd-8c6c-533f1c8cac7d",
+      "num": "StC",
+      "x": 640,
+      "y": 258,
+      "color": "#E9ED02",
+      "textColor": "#000000"
+    },
+    {
+      "line": "83136759-07d7-4c19-a242-ffa8c2da9edf",
+      "num": "StD",
+      "x": 935,
+      "y": 645,
+      "color": "#E9ED02",
+      "textColor": "#000000"
+    },
+    {
+      "line": "eb06ac2e-70c4-4648-835c-cebe0674368c",
+      "num": "BusA",
+      "x": 1140,
+      "y": 398,
+      "color": "#037AC4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "cb1f6df1-5456-4584-90c3-5d37bc1c068f",
+      "num": "Pine",
+      "x": 1140,
+      "y": 278,
+      "color": "#A9A7A7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "eb147cd9-eeef-4aa3-b2d5-8b48de4dee9c",
+      "num": "Berry",
+      "x": 560,
+      "y": 178,
+      "color": "#616161",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "cornerInsertions": [],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1480,
+      "minY": 20,
+      "maxY": 1120
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -77.1989,
+    "refLonEast": -76.7721,
+    "refXWest": 2,
+    "refXEast": 1356,
+    "refLatNorth": 38.6716,
+    "refLatSouth": 38.4085,
+    "refYNorth": 190,
+    "refYSouth": 1208
+  },
+  "stationIndex": [
+    {
+      "id": "waldorf-park-ride",
+      "schematicId": "waldorf-park-ride",
+      "name": "301 Park & Ride",
+      "lat": 38.613373,
+      "lon": -76.92514,
+      "lines": [
+        "0cd5f4ca-0b97-4005-801c-31721236509b",
+        "3fd0171d-ade4-4efd-8c6c-533f1c8cac7d",
+        "42b12a61-8741-4b7a-a635-f6bd5cbdeae7",
+        "69ba4677-62d2-4542-b9ab-6dec908ef150",
+        "83136759-07d7-4c19-a242-ffa8c2da9edf",
+        "87ebeb95-296b-4eff-9de7-350d4e597586",
+        "cb1f6df1-5456-4584-90c3-5d37bc1c068f",
+        "d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4",
+        "e98cb42e-ebf6-4587-84b9-9c1eff4e172c",
+        "eb06ac2e-70c4-4648-835c-cebe0674368c",
+        "eb147cd9-eeef-4aa3-b2d5-8b48de4dee9c",
+        "f3ca2013-8e14-49b0-b630-2f64080df237",
+        "fe95e0a6-edf6-4e6a-9f3e-e88f215cf941"
+      ],
+      "platformIds": ["2ecd6c8c-8fb4-4872-99ab-aaf461ca8faa", "301 Park and Ride (End)"],
+      "departureRouteIds": [
+        "0cd5f4ca-0b97-4005-801c-31721236509b",
+        "3fd0171d-ade4-4efd-8c6c-533f1c8cac7d",
+        "419e2381-daef-43eb-b9a7-0475e78c9694",
+        "42b12a61-8741-4b7a-a635-f6bd5cbdeae7",
+        "62fb9479-9385-4b55-a097-7d10c0b6e924",
+        "69ba4677-62d2-4542-b9ab-6dec908ef150",
+        "769701ab-3334-4e25-82fd-917b4e3e4ddb",
+        "82197712-97f8-48c3-8d3f-3a4fbee31292",
+        "83136759-07d7-4c19-a242-ffa8c2da9edf",
+        "87ebeb95-296b-4eff-9de7-350d4e597586",
+        "ba11f5b7-a408-4b0a-92c3-3cf296d4cf6c",
+        "cb1f6df1-5456-4584-90c3-5d37bc1c068f",
+        "d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4",
+        "e98cb42e-ebf6-4587-84b9-9c1eff4e172c",
+        "eb06ac2e-70c4-4648-835c-cebe0674368c",
+        "eb147cd9-eeef-4aa3-b2d5-8b48de4dee9c",
+        "f3ca2013-8e14-49b0-b630-2f64080df237",
+        "fe95e0a6-edf6-4e6a-9f3e-e88f215cf941"
+      ]
+    },
+    {
+      "id": "9668d766-60f5-4d6d-9474-361c3932fdb4",
+      "schematicId": "billingsley-st-martins",
+      "name": "Billingsley & St Martin's",
+      "lat": 38.583544723374,
+      "lon": -76.9140871018524,
+      "lines": ["83136759-07d7-4c19-a242-ffa8c2da9edf", "87ebeb95-296b-4eff-9de7-350d4e597586"],
+      "platformIds": ["9668d766-60f5-4d6d-9474-361c3932fdb4"],
+      "departureRouteIds": [
+        "83136759-07d7-4c19-a242-ffa8c2da9edf",
+        "87ebeb95-296b-4eff-9de7-350d4e597586",
+        "d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4"
+      ]
+    },
+    {
+      "id": "2e1987dd-ef42-4607-9a2f-14e4c49c169a",
+      "schematicId": "brandywine",
+      "name": "Brandywine Crossing",
+      "lat": 38.6716343612281,
+      "lon": -76.8726469077007,
+      "lines": ["f3ca2013-8e14-49b0-b630-2f64080df237"],
+      "platformIds": ["2e1987dd-ef42-4607-9a2f-14e4c49c169a"],
+      "departureRouteIds": ["f3ca2013-8e14-49b0-b630-2f64080df237"]
+    },
+    {
+      "id": "bryans-road",
+      "schematicId": "bryans-road",
+      "name": "Bryans Road Shopping Center",
+      "lat": 38.6280116679201,
+      "lon": -77.0747394745845,
+      "lines": ["69ba4677-62d2-4542-b9ab-6dec908ef150", "bffdb7f8-f318-46ef-a584-8de267f0a665"],
+      "platformIds": [
+        "60710de9-5566-41ff-a9cf-fa5b4b4b7232",
+        "f04453d2-e2b8-41b7-b017-52a2b653b9d6"
+      ],
+      "departureRouteIds": [
+        "69ba4677-62d2-4542-b9ab-6dec908ef150",
+        "bffdb7f8-f318-46ef-a584-8de267f0a665"
+      ]
+    },
+    {
+      "id": "8393a4c3-5892-4b5a-a5e2-0f229130d382",
+      "schematicId": "charlotte-hall",
+      "name": "Charlotte Hall",
+      "lat": 38.499682898218,
+      "lon": -76.7720783558197,
+      "lines": ["87ebeb95-296b-4eff-9de7-350d4e597586"],
+      "platformIds": ["8393a4c3-5892-4b5a-a5e2-0f229130d382"],
+      "departureRouteIds": ["87ebeb95-296b-4eff-9de7-350d4e597586"]
+    },
+    {
+      "id": "15b883d8-c5d7-4b25-83df-6b871dfeabaf",
+      "schematicId": "college-of-southern-maryland",
+      "name": "College of Southern Maryland",
+      "lat": 38.560767,
+      "lon": -77.009617,
+      "lines": ["36028a02-ff15-4277-a46d-b708f3c30cdd", "bffdb7f8-f318-46ef-a584-8de267f0a665"],
+      "platformIds": ["15b883d8-c5d7-4b25-83df-6b871dfeabaf"],
+      "departureRouteIds": [
+        "0cd5f4ca-0b97-4005-801c-31721236509b",
+        "36028a02-ff15-4277-a46d-b708f3c30cdd",
+        "ba11f5b7-a408-4b0a-92c3-3cf296d4cf6c",
+        "bffdb7f8-f318-46ef-a584-8de267f0a665"
+      ]
+    },
+    {
+      "id": "815275a4-8451-46ce-a114-ded1ce5adf1b",
+      "schematicId": "dorchester-circle",
+      "name": "Dorchester Circle",
+      "lat": 38.614747,
+      "lon": -76.946287,
+      "lines": ["3fd0171d-ade4-4efd-8c6c-533f1c8cac7d"],
+      "platformIds": ["815275a4-8451-46ce-a114-ded1ce5adf1b"],
+      "departureRouteIds": ["3fd0171d-ade4-4efd-8c6c-533f1c8cac7d"]
+    },
+    {
+      "id": "health-department",
+      "schematicId": "health-department",
+      "name": "Health Department",
+      "lat": 38.58868,
+      "lon": -76.945431,
+      "lines": ["0cd5f4ca-0b97-4005-801c-31721236509b", "42b12a61-8741-4b7a-a635-f6bd5cbdeae7"],
+      "platformIds": [
+        "1c6c71d7-844c-4e73-a79c-3d2d42598881",
+        "3f990b72-48a3-4892-b674-c4188f47fab0"
+      ],
+      "departureRouteIds": [
+        "0cd5f4ca-0b97-4005-801c-31721236509b",
+        "42b12a61-8741-4b7a-a635-f6bd5cbdeae7",
+        "769701ab-3334-4e25-82fd-917b4e3e4ddb",
+        "ba11f5b7-a408-4b0a-92c3-3cf296d4cf6c"
+      ]
+    },
+    {
+      "id": "a26a8def-5e8e-41a2-afd6-150221841259",
+      "schematicId": "indian-head",
+      "name": "Indian Head",
+      "lat": 38.6023461,
+      "lon": -77.1336363,
+      "lines": ["69ba4677-62d2-4542-b9ab-6dec908ef150"],
+      "platformIds": ["a26a8def-5e8e-41a2-afd6-150221841259"],
+      "departureRouteIds": ["69ba4677-62d2-4542-b9ab-6dec908ef150"]
+    },
+    {
+      "id": "12fbe33e-d7e4-42d6-8fa2-04f5b7e2881e",
+      "schematicId": "la-plata-courthouse",
+      "name": "La Plata Courthouse",
+      "lat": 38.5323219331501,
+      "lon": -76.9792162175774,
+      "lines": ["4820a2bf-f3e3-43b3-a411-fad47acba1a8"],
+      "platformIds": ["12fbe33e-d7e4-42d6-8fa2-04f5b7e2881e"],
+      "departureRouteIds": ["6caeaf76-de05-4463-9f9f-0120bdb886a0"]
+    },
+    {
+      "id": "7d9ac3da-237b-408a-80df-355e92118237",
+      "schematicId": "la-plata-park-ride",
+      "name": "La Plata Park & Ride",
+      "lat": 38.5499732543693,
+      "lon": -76.9779213010866,
+      "lines": [
+        "0cd5f4ca-0b97-4005-801c-31721236509b",
+        "36028a02-ff15-4277-a46d-b708f3c30cdd",
+        "42b12a61-8741-4b7a-a635-f6bd5cbdeae7",
+        "4820a2bf-f3e3-43b3-a411-fad47acba1a8",
+        "7df5fba5-ef20-4030-94c3-c55200513b4a",
+        "bffdb7f8-f318-46ef-a584-8de267f0a665"
+      ],
+      "platformIds": ["7d9ac3da-237b-408a-80df-355e92118237"],
+      "departureRouteIds": [
+        "0cd5f4ca-0b97-4005-801c-31721236509b",
+        "36028a02-ff15-4277-a46d-b708f3c30cdd",
+        "42b12a61-8741-4b7a-a635-f6bd5cbdeae7",
+        "4820a2bf-f3e3-43b3-a411-fad47acba1a8",
+        "6caeaf76-de05-4463-9f9f-0120bdb886a0",
+        "769701ab-3334-4e25-82fd-917b4e3e4ddb",
+        "7df5fba5-ef20-4030-94c3-c55200513b4a",
+        "ba11f5b7-a408-4b0a-92c3-3cf296d4cf6c",
+        "bf4760f9-56ed-4d13-b82a-5eff49cf092a",
+        "bffdb7f8-f318-46ef-a584-8de267f0a665"
+      ]
+    },
+    {
+      "id": "aa1d113b-416d-4821-93ba-1eae676b0ff0",
+      "schematicId": "lancaster-circle",
+      "name": "Lancaster Circle",
+      "lat": 38.620647,
+      "lon": -76.939497,
+      "lines": ["e98cb42e-ebf6-4587-84b9-9c1eff4e172c"],
+      "platformIds": ["aa1d113b-416d-4821-93ba-1eae676b0ff0"],
+      "departureRouteIds": ["e98cb42e-ebf6-4587-84b9-9c1eff4e172c"]
+    },
+    {
+      "id": "81e7c958-8027-4e7a-8261-7af8ee6b0a25",
+      "schematicId": "mattawoman-beantown",
+      "name": "Mattawoman-Beantown Road",
+      "lat": 38.640501,
+      "lon": -76.873203,
+      "lines": ["eb06ac2e-70c4-4648-835c-cebe0674368c"],
+      "platformIds": ["81e7c958-8027-4e7a-8261-7af8ee6b0a25"],
+      "departureRouteIds": ["eb06ac2e-70c4-4648-835c-cebe0674368c"]
+    },
+    {
+      "id": "d5ee69aa-7a49-4f5b-9eb7-c8940419af15",
+      "schematicId": "mill-hill-road",
+      "name": "Mill Hill Road",
+      "lat": 38.637995,
+      "lon": -76.985912,
+      "lines": ["eb147cd9-eeef-4aa3-b2d5-8b48de4dee9c"],
+      "platformIds": ["d5ee69aa-7a49-4f5b-9eb7-c8940419af15"],
+      "departureRouteIds": ["eb147cd9-eeef-4aa3-b2d5-8b48de4dee9c"]
+    },
+    {
+      "id": "e8c8080a-8341-479d-8043-d52fea45d55d",
+      "schematicId": "newburg",
+      "name": "Newburg",
+      "lat": 38.408534,
+      "lon": -76.953568,
+      "lines": ["36028a02-ff15-4277-a46d-b708f3c30cdd"],
+      "platformIds": ["e8c8080a-8341-479d-8043-d52fea45d55d"],
+      "departureRouteIds": ["36028a02-ff15-4277-a46d-b708f3c30cdd"]
+    },
+    {
+      "id": "49d68790-4d60-4b8b-8356-ce4495c870cd",
+      "schematicId": "pinefield",
+      "name": "Pinefield",
+      "lat": 38.6552252585669,
+      "lon": -76.87600471223,
+      "lines": ["f3ca2013-8e14-49b0-b630-2f64080df237"],
+      "platformIds": ["49d68790-4d60-4b8b-8356-ce4495c870cd"],
+      "departureRouteIds": ["f3ca2013-8e14-49b0-b630-2f64080df237"]
+    },
+    {
+      "id": "bc489564-f1b6-4488-b317-06c3f1b9e985",
+      "schematicId": "pinefield-road",
+      "name": "Pinefield Road",
+      "lat": 38.6515005653371,
+      "lon": -76.8719117668648,
+      "lines": ["cb1f6df1-5456-4584-90c3-5d37bc1c068f"],
+      "platformIds": ["bc489564-f1b6-4488-b317-06c3f1b9e985"],
+      "departureRouteIds": ["cb1f6df1-5456-4584-90c3-5d37bc1c068f"]
+    },
+    {
+      "id": "10858cc0-c154-4ddf-9bff-2759b2c0c17d",
+      "schematicId": "piney-church",
+      "name": "Piney Church Road",
+      "lat": 38.5707426835246,
+      "lon": -76.9080572838279,
+      "lines": ["83136759-07d7-4c19-a242-ffa8c2da9edf"],
+      "platformIds": ["10858cc0-c154-4ddf-9bff-2759b2c0c17d"],
+      "departureRouteIds": ["83136759-07d7-4c19-a242-ffa8c2da9edf"]
+    },
+    {
+      "id": "760ee8af-e288-4732-b8ba-0b0f7aa45676",
+      "schematicId": "nanjemoy",
+      "name": "Rt 6 & Ironsides Road",
+      "lat": 38.440487,
+      "lon": -77.198927,
+      "lines": ["7df5fba5-ef20-4030-94c3-c55200513b4a"],
+      "platformIds": ["760ee8af-e288-4732-b8ba-0b0f7aa45676"],
+      "departureRouteIds": [
+        "7df5fba5-ef20-4030-94c3-c55200513b4a",
+        "bf4760f9-56ed-4d13-b82a-5eff49cf092a"
+      ]
+    },
+    {
+      "id": "9e65742c-9041-4739-b462-ca02b94b7f70",
+      "schematicId": "st-charles-dartmouth",
+      "name": "St Charles Pkwy & Dartmouth Road",
+      "lat": 38.599467,
+      "lon": -76.909567,
+      "lines": ["d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4"],
+      "platformIds": ["9e65742c-9041-4739-b462-ca02b94b7f70"],
+      "departureRouteIds": ["d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4"]
+    },
+    {
+      "id": "towne-center-mall",
+      "schematicId": "towne-center-mall",
+      "name": "St Charles Towne Center",
+      "lat": 38.617473787982,
+      "lon": -76.9246356403366,
+      "lines": ["fe95e0a6-edf6-4e6a-9f3e-e88f215cf941"],
+      "platformIds": [
+        "63891492-8002-4e46-97f0-aca836764701",
+        "f5586d91-b199-4339-9d90-763efdf18b4c"
+      ],
+      "departureRouteIds": [
+        "3fd0171d-ade4-4efd-8c6c-533f1c8cac7d",
+        "42b12a61-8741-4b7a-a635-f6bd5cbdeae7",
+        "769701ab-3334-4e25-82fd-917b4e3e4ddb",
+        "e98cb42e-ebf6-4587-84b9-9c1eff4e172c",
+        "fe95e0a6-edf6-4e6a-9f3e-e88f215cf941"
+      ]
+    },
+    {
+      "id": "23f631c0-66e2-4f33-935c-f517825e74cd",
+      "schematicId": "walmart-waldorf",
+      "name": "Walmart Waldorf",
+      "lat": 38.639108,
+      "lon": -76.895677,
+      "lines": ["fe95e0a6-edf6-4e6a-9f3e-e88f215cf941"],
+      "platformIds": ["23f631c0-66e2-4f33-935c-f517825e74cd"],
+      "departureRouteIds": ["fe95e0a6-edf6-4e6a-9f3e-e88f215cf941"]
+    }
+  ]
+}

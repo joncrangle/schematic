@@ -1,0 +1,251 @@
+{
+  "id": "vango",
+  "name": "VanGO",
+  "shortName": "VanGO",
+  "serviceArea": "Charles County, Maryland",
+  "brandColor": "#0B4F8A",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "md"
+  },
+  "bounds": [
+    {
+      "minLat": 38.362,
+      "maxLat": 38.676,
+      "minLon": -77.225,
+      "maxLon": -76.768
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Charles County VanGO, data via TripShot",
+    "url": "https://www.charlescountymd.gov/services/transportation/vango-public-transportation",
+    "license": "Published by Charles County VanGO through TripShot's keyless feeds. No explicit terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Waldorf",
+      "lat": 38.6134,
+      "lon": -76.9251
+    },
+    {
+      "name": "La Plata",
+      "lat": 38.55,
+      "lon": -76.9779
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "0cd5f4ca-0b97-4005-801c-31721236509b",
+    "69ba4677-62d2-4542-b9ab-6dec908ef150",
+    "bffdb7f8-f318-46ef-a584-8de267f0a665",
+    "36028a02-ff15-4277-a46d-b708f3c30cdd",
+    "87ebeb95-296b-4eff-9de7-350d4e597586"
+  ],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "VanGO GTFS",
+        "url": "https://charlescounty.tripshot.com/v1/gtfs/feed/VanGO",
+        "cacheFileName": "vango-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0B4F8A",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://charlescounty.tripshot.com/v1/gtfs/realtime/feed/VanGO?types=VehiclePosition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://charlescounty.tripshot.com/v1/gtfs/realtime/feed/VanGO?types=TripUpdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30,
+        "scheduleOnlyPredictions": "drop"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://charlescounty.tripshot.com/v1/gtfs/realtime/feed/VanGO?types=Alert",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "json",
+      "parser": "tripshot-rider-notices",
+      "url": "https://charlescounty.tripshot.com/u/riderNotices",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": [
+      "0cd5f4ca-0b97-4005-801c-31721236509b",
+      "69ba4677-62d2-4542-b9ab-6dec908ef150",
+      "bffdb7f8-f318-46ef-a584-8de267f0a665",
+      "36028a02-ff15-4277-a46d-b708f3c30cdd",
+      "87ebeb95-296b-4eff-9de7-350d4e597586",
+      "f3ca2013-8e14-49b0-b630-2f64080df237",
+      "fe95e0a6-edf6-4e6a-9f3e-e88f215cf941",
+      "42b12a61-8741-4b7a-a635-f6bd5cbdeae7",
+      "4820a2bf-f3e3-43b3-a411-fad47acba1a8",
+      "7df5fba5-ef20-4030-94c3-c55200513b4a",
+      "d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4",
+      "e98cb42e-ebf6-4587-84b9-9c1eff4e172c",
+      "3fd0171d-ade4-4efd-8c6c-533f1c8cac7d",
+      "83136759-07d7-4c19-a242-ffa8c2da9edf",
+      "eb06ac2e-70c4-4648-835c-cebe0674368c",
+      "cb1f6df1-5456-4584-90c3-5d37bc1c068f",
+      "eb147cd9-eeef-4aa3-b2d5-8b48de4dee9c"
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (?:bus |transit )?service\\b",
+            "\\b(?:service|services|buses|routes?) (?:is|are|has been|have been|will be) (?:currently |temporarily )?(?:suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bnot (?:be )?(?:operating|running)\\b",
+            "\\bwill not (?:run|operate|provide (?:bus )?service)\\b(?! via)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textIncludes": ["detour", "reroute"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textPatterns": [
+            "\\b(?:clos(?:ed|ures?|ing)|relocat\\w*|reduced|delay(?:s|ed)?|cancell?ed|cancellations?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "routeLineMap": {
+      "0cd5f4ca-0b97-4005-801c-31721236509b": "0cd5f4ca-0b97-4005-801c-31721236509b",
+      "36028a02-ff15-4277-a46d-b708f3c30cdd": "36028a02-ff15-4277-a46d-b708f3c30cdd",
+      "3fd0171d-ade4-4efd-8c6c-533f1c8cac7d": "3fd0171d-ade4-4efd-8c6c-533f1c8cac7d",
+      "419e2381-daef-43eb-b9a7-0475e78c9694": "e98cb42e-ebf6-4587-84b9-9c1eff4e172c",
+      "42b12a61-8741-4b7a-a635-f6bd5cbdeae7": "42b12a61-8741-4b7a-a635-f6bd5cbdeae7",
+      "4820a2bf-f3e3-43b3-a411-fad47acba1a8": "4820a2bf-f3e3-43b3-a411-fad47acba1a8",
+      "62fb9479-9385-4b55-a097-7d10c0b6e924": "3fd0171d-ade4-4efd-8c6c-533f1c8cac7d",
+      "69ba4677-62d2-4542-b9ab-6dec908ef150": "69ba4677-62d2-4542-b9ab-6dec908ef150",
+      "6caeaf76-de05-4463-9f9f-0120bdb886a0": "4820a2bf-f3e3-43b3-a411-fad47acba1a8",
+      "769701ab-3334-4e25-82fd-917b4e3e4ddb": "0cd5f4ca-0b97-4005-801c-31721236509b",
+      "7df5fba5-ef20-4030-94c3-c55200513b4a": "7df5fba5-ef20-4030-94c3-c55200513b4a",
+      "82197712-97f8-48c3-8d3f-3a4fbee31292": "d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4",
+      "83136759-07d7-4c19-a242-ffa8c2da9edf": "83136759-07d7-4c19-a242-ffa8c2da9edf",
+      "87ebeb95-296b-4eff-9de7-350d4e597586": "87ebeb95-296b-4eff-9de7-350d4e597586",
+      "ba11f5b7-a408-4b0a-92c3-3cf296d4cf6c": "42b12a61-8741-4b7a-a635-f6bd5cbdeae7",
+      "bf4760f9-56ed-4d13-b82a-5eff49cf092a": "7df5fba5-ef20-4030-94c3-c55200513b4a",
+      "bffdb7f8-f318-46ef-a584-8de267f0a665": "bffdb7f8-f318-46ef-a584-8de267f0a665",
+      "cb1f6df1-5456-4584-90c3-5d37bc1c068f": "cb1f6df1-5456-4584-90c3-5d37bc1c068f",
+      "d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4": "d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4",
+      "e98cb42e-ebf6-4587-84b9-9c1eff4e172c": "e98cb42e-ebf6-4587-84b9-9c1eff4e172c",
+      "eb06ac2e-70c4-4648-835c-cebe0674368c": "eb06ac2e-70c4-4648-835c-cebe0674368c",
+      "eb147cd9-eeef-4aa3-b2d5-8b48de4dee9c": "eb147cd9-eeef-4aa3-b2d5-8b48de4dee9c",
+      "f3ca2013-8e14-49b0-b630-2f64080df237": "f3ca2013-8e14-49b0-b630-2f64080df237",
+      "fe95e0a6-edf6-4e6a-9f3e-e88f215cf941": "fe95e0a6-edf6-4e6a-9f3e-e88f215cf941"
+    },
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "No Service: New Years Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day",
+        "url": "https://charlescountymd.gov/services/transportation/vango-public-transportation/vango-schedules-and-maps-2493"
+      },
+      {
+        "date": "2027-05-31",
+        "text": "No Service: New Years Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day",
+        "url": "https://charlescountymd.gov/services/transportation/vango-public-transportation/vango-schedules-and-maps-2493"
+      },
+      {
+        "date": "2027-07-04",
+        "text": "No Service: New Years Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day",
+        "url": "https://charlescountymd.gov/services/transportation/vango-public-transportation/vango-schedules-and-maps-2493"
+      },
+      {
+        "date": "2027-09-06",
+        "text": "No Service: New Years Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day",
+        "url": "https://charlescountymd.gov/services/transportation/vango-public-transportation/vango-schedules-and-maps-2493"
+      },
+      {
+        "date": "2027-11-25",
+        "text": "No Service: New Years Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day",
+        "url": "https://charlescountymd.gov/services/transportation/vango-public-transportation/vango-schedules-and-maps-2493"
+      },
+      {
+        "date": "2027-12-25",
+        "text": "No Service: New Years Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day",
+        "url": "https://charlescountymd.gov/services/transportation/vango-public-transportation/vango-schedules-and-maps-2493"
+      }
+    ]
+  },
+  "routeShortNames": {
+    "0cd5f4ca-0b97-4005-801c-31721236509b": "301-1",
+    "69ba4677-62d2-4542-b9ab-6dec908ef150": "IH",
+    "bffdb7f8-f318-46ef-a584-8de267f0a665": "BRd",
+    "36028a02-ff15-4277-a46d-b708f3c30cdd": "NB",
+    "87ebeb95-296b-4eff-9de7-350d4e597586": "CH",
+    "f3ca2013-8e14-49b0-b630-2f64080df237": "Brdy",
+    "fe95e0a6-edf6-4e6a-9f3e-e88f215cf941": "BusB",
+    "42b12a61-8741-4b7a-a635-f6bd5cbdeae7": "301-2",
+    "4820a2bf-f3e3-43b3-a411-fad47acba1a8": "LaP",
+    "7df5fba5-ef20-4030-94c3-c55200513b4a": "Nanj",
+    "d6c8ad68-0f8f-47f7-868b-9b6c43a5d5a4": "StA",
+    "e98cb42e-ebf6-4587-84b9-9c1eff4e172c": "StB",
+    "3fd0171d-ade4-4efd-8c6c-533f1c8cac7d": "StC",
+    "83136759-07d7-4c19-a242-ffa8c2da9edf": "StD",
+    "eb06ac2e-70c4-4648-835c-cebe0674368c": "BusA",
+    "cb1f6df1-5456-4584-90c3-5d37bc1c068f": "Pine",
+    "eb147cd9-eeef-4aa3-b2d5-8b48de4dee9c": "Berry"
+  }
+}
