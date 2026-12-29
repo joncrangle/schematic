@@ -2,6 +2,434 @@
 
 Schematic uses calendar versions (`vYYYY.M.N`). See [releasing](docs/releasing.md).
 
+## v2026.12.4
+
+### New agencies
+
+- Burbank Bus
+- Simi Valley Transit
+- Gold Coast Transit District
+- Stanford Marguerite
+- Waco Transit
+- Pittsburgh Regional Transit
+- DeKalb Public Transit
+- Suffolk Transit
+- Bettendorf Transit
+- Greenville Area Transit (GREAT)
+- Dutchess County Public Transit
+- Pueblo Transit
+- Clemson Area Transit
+- ColumBUS Transit
+- Greater Cleveland RTA
+- Cedar Rapids Transit
+- New Orleans RTA
+- City of Loveland Transit (COLT)
+- The Jule
+- Lower Anthracite Transit System
+- King County Metro
+- Anchorage People Mover
+- Coast RTA
+- MARC Train
+- Asheville ART
+- Kingsport Area Transit Service
+- Metro Transit
+- Yakima Transit
+- SunRail
+- Valley Metro Rio Grande Valley
+- MARTA Rail
+- CARTA in Chattanooga
+- Lewiston Transit and Asotin County PTBA
+- Grant County People Mover
+- Lake Charles Transit
+- NY Waterway
+- Grand Valley Transit
+- Fond du Lac Area Transit
+- Butler Transit Authority
+- Olean Area Transit System
+- Pierce Transit
+- Detroit DDOT
+- Murfreesboro Transit
+- Sun Metro
+- Citibus
+- Jump Around Carson
+- GOJO
+- San Joaquin RTD
+- Ben Franklin Transit
+- TheRide
+- RIPTA
+- OCTA
+- Gold Country Stage
+- RTC Southern Nevada
+- City of Fairfax CUE Bus
+- CTtransit
+- HART
+- Green Mountain Transit
+- PVTA
+- Glacier Valley Transit
+- Akron METRO
+- Imperial Valley Transit
+- FallsRide
+- River Valley Transit
+- SunTran
+- Mountain Rides
+- Somerset County Transportation
+- Fort Wayne Citilink
+- Albany Transit and Linn-Benton Loop
+- Turlock Transit
+- Hoboken HOP
+- City of Tracy TRACER
+- MARTA Bus
+- Eastern Sierra Transit Authority
+- Ketchikan The Bus
+- Tri-Valley Transit
+- Cottonwood Area Transit
+- Nashua Transit System
+- Montgomery County Ride On
+- StarTran
+- Lewis County Transit
+- Pocono Pony
+- The Bus (Marble Valley)
+- NICE Bus
+- Southeast Area Transit District
+- CU Transit
+- Lextran
+- Irvine CONNECT
+- Valley Metro
+- GoCary
+- Santa Barbara MTD
+- WMATA Metrorail
+- Greenlink
+- San Francisco Bay Ferry
+- Centro
+- AC Transit
+- WMATA Metrobus
+- Oswego County Public Transit
+- Roosevelt Island Red Bus
+- Broward County Transit
+- MBTA
+- SEPTA
+- Chicago Transit Authority
+- Lowell Regional Transit Authority
+- Towson Loop
+- TheBus
+- Brockton Area Transit
+- San Francisco Muni
+- Long Beach Transit
+- Sun Tran Tucson
+- Western Reserve Transit Authority
+- Community Connector in Bangor
+- Town and Country Transit
+- Golden Gate Transit
+- The Wave Transit System
+- San Diego MTS
+- Sound Transit rail
+- JTRAN
+- Marin Transit
+- Santa Clara VTA
+- GATRA
+- Rochester Public Transit
+- Metrolink
+- Washington State Ferries
+- LA Metro Rail
+- Link Transit (Burlington, NC)
+- Madison Metro Transit
+- South Clackamas Transportation District
+- SPOT Bus
+- EZRide
+- Arcadia Transit
+- Interurban Trolley
+- Downtown Connection
+- ECAT
+- Wichita Transit
+- Lawton Area Transit System
+- Paducah Area Transit System
+- Greater Lafayette CityBus
+- Ride Gwinnett
+- MATBUS
+- GLTC
+- Pee Dee RTA
+- Memphis MATA
+- Riverside Transit Agency
+- Ellensburg Central Transit
+- DART First State
+- Corpus Christi RTA
+- Franklin Transit
+- Ocala SunTran
+- West Orange Jitney
+- Downey LINK
+- Atomic City Transit
+- St. Lucie ART
+- Tahoe Transportation District
+- ABQ RIDE
+- Miami-Dade Transit
+- Chemung County C-TRAN
+- MDOT MTA
+- LAVTA Wheels
+- VIA Metropolitan Transit
+- Capital Transit
+- Gunnison Valley RTA
+- MOOver
+- Rural Community Transportation
+- MVgo
+- Jacksonville Transit (North Carolina)
+- Mason City Transit
+- NCTD
+- Big Blue Bus
+- Rides Mass Transit District
+- Connect Douglas
+- Kanawha Valley Regional Transportation Authority
+- Mendocino Transit Authority
+- WestCAT
+- COAST
+- City of Galesburg Transit
+- Kings Area Regional Transit
+- Calvert County Public Transportation
+- Dunn County Transit
+- StarMetro
+- Tri Delta Transit
+- Lexpress
+- JAX Mass Transit
+- Fayette Area Coordinated Transportation
+- UCHRA
+- Northeast Oregon Public Transit
+- Schuylkill Transportation System
+- Harris County Transit
+- Franklin Regional Transit Authority
+- Metra (Chicago)
+
+### Features
+
+- **realtime:** Read a Passio stop one route at a time when a feed asks
+- **alerts:** Show Metrorail elevator and escalator outages at their stations
+- **i18n:** Add Spanish to the app
+- **alerts:** Show subway elevator and escalator outages at their stations
+- **alerts:** Show BART elevator outages at their stations
+- **schedules:** Check live trips against the stored timetable each day
+- **alerts:** Read and show operators' own Spanish notices
+- **alerts:** Show LIRR and Metro-North elevator outages at their stations
+- **boards:** Show timetable times for RTC, Lévis and Metrobus
+- **notifications:** Time a closure's all-clear by stored service days
+- **realtime:** Read ETA SPOT rider service departures
+- **alerts:** Read cached service message lists
+- **alerts:** Read closed holidays beside a mistyped weekday and in bracketed lists
+- **alerts:** Read ETA SPOT rider announcements
+- **realtime:** Read OpenTripPlanner stop departures
+- **realtime:** Read boards that need their public page's token
+- **realtime:** Read departure boards that give a clock time without a date
+- **realtime:** Read departure boards that give epoch seconds
+- **realtime:** Read BusTime text boards
+- **alerts:** Read OpenTripPlanner subway alerts
+- **realtime:** Keep timetable calls on a departure board that is the only source
+- **realtime:** Read TripSpark InfoWeb trip planners
+- **realtime:** Read BusTime service bulletins and prediction-only installations
+- **alerts:** Time and scope notice blocks by their labelled lines
+- **realtime:** Read NextBus predictions on station cards
+- **topology:** Keep one stop when a feed publishes it twice
+- **realtime:** Read station boards asked for by name that list through trains
+- **alerts:** Read a publisher's systemwide route marker as network-wide
+- **stations:** Let a mode's boards read one feed kind
+- **alerts:** Read alerts ranked by a severity score
+- **realtime:** Read batched boards that answer with a status code
+- **stations:** Mark timetable times a board lists among live ones
+- **realtime:** Read stop pages that list tracked buses without trips
+- **alerts:** Read the routes a notice lists after its own label
+- **realtime:** Name a finished trip's lone call by its block's next trip
+- **core:** List extra runs under their own trip ID
+- **septa:** Show elevator outages at SEPTA stations
+- **i18n:** Translate the scheduled-time and new state strings into Spanish
+- **san-diego-mts:** Show coming departures at terminals as scheduled
+- **realtime:** Mark origin estimates that repeat the timetable, and share alert lists
+- **go:** List UP Express's coming trains from their vehicle blocks
+- **realtime:** Dash a waiting train's later times too
+- **gtfs:** Keep route IDs stable when a publisher versions them
+- **realtime:** Read eTransit rider JSON and service alerts
+- **gtfs:** Build topology from TripSpark MyRide rider sites
+- **realtime:** Read GTFS-RT feeds from a WebSocket
+- **realtime:** Read CoachTracker stop boards
+- **realtime:** Join Swiftly stops to the timetable by stop code
+- **septa:** Show Regional Rail trains on the map
+- **alerts:** Read an alert list wrapped in a status answer
+- **gtfs:** Store stops under their public code
+- **realtime:** Keep the times of trips Swiftly doesn't track
+- **alerts:** Let an alert rule name the routes its wording is about
+- **realtime:** Match Swiftly stops whose code differs from the timetable's
+- **alerts:** Map the stops of a feed that numbers them its own way
+- **seeder:** Let vehicle-only services name the stops they call at
+- **realtime:** Send a header key under the Bearer scheme
+- **realtime:** List trips a feed doesn't name at their timetable times
+- **freshness:** Show the source's last update as a date and time where its terms ask
+
+### Fixes
+
+- **realtime:** Read destinations whose ampersand is escaped twice
+- **alerts:** Stop reading three holiday notices as closures on the day before
+- **realtime:** Keep a Passio board current when one bus stops reporting
+- **realtime:** Warn when a Passio board lists only silent buses
+- **alerts:** Read closed offices, early finishes and repeated losses beside a closed day
+- Record BATA's New Year's Day closure
+- **alerts:** Read a shutdown as whole when the transit center is also closed
+- **alerts:** Read more plain wordings of a whole-service shutdown
+- **nearby:** Label a route notice by what it says instead of Delay
+- **nearby:** Keep one agency's delayed departures off the whole list
+- **alerts:** Stop reading a denial of more service as a shutdown
+- **nearby:** Name each direction by its own departures and order same-named rows
+- **alerts:** Rate a translated notice alike in every language
+- **schedules:** Apply morning republications and repair a lagging D1
+- **realtime:** Read an empty trip or vehicle reply as a failed read
+- **nearby:** Show each departure under the place its live sign names
+- **alerts:** Show elevator and escalator notices as accessibility for every agency
+- **alerts:** Count only the notices the filters show in the Alerts badge
+- Keep three Canadian feed keys in secrets
+- **boards:** Say departures are unavailable when the timetable lacks most live trips
+- **gtfs:** Name the secret to check when a host refuses a feed key
+- Read Boulder HOP departures from Passio stop boards
+- **alerts:** Keep an outage list's last good read across data centres
+- **nearby:** Keep the panel open when a direction has no departures
+- Number CARTA's live directions the way its schedule does
+- **alerts:** Read a stop of one mode as severe on that mode's routes
+- **go:** List Union's coming trains from GO's own departure board
+- **nearby:** Name an agency that didn't load and keep its last cards
+- **boards:** Show tracked buses the operator calls delayed
+- **alerts:** Keep a numbered stop's closure at that stop
+- **notifications:** Name the agency in every push
+- **boards:** Keep a delayed bus's label and destination readable
+- **ttc:** List buses waiting to start their next trip
+- **boards:** Draw times the operator hasn't predicted as scheduled
+- **ttc:** Keep train times unmarked through a momentary empty feed
+- **boards:** List every bus of a trip that several run at once
+- **rtc:** Stop marking a station stale for a stop with no buses left
+- **nice:** Say when NICE has no live times for a stop
+- **sherbrooke:** Stop asking for boards at stops where buses only arrive
+- Record the holidays LADOT and DeKalb routes don't run
+- **alerts:** Read a closure on "Christmas" as December 25
+- Push the holidays nine agencies have closed
+- **passio:** Keep a quiet bus on its stop boards as delayed
+- **ttc:** Skip bus bays when asking for Line 5 and 6 trains
+- **go:** Keep a train on the card until the station board lets it go
+- **fort-saskatchewan:** Select routes by ID so route 600 is kept
+- **alerts:** Stop part-of-agency notices reading as network shutdowns
+- **harrisonburg:** Push the Christmas Day closure
+- **stations:** Name board badges by the feed's short name
+- **alerts:** Record stated Christmas Day closures
+- **stlevis:** Close the Saturday taxibuses on Christmas Day
+- **stations:** Show route names, not feed IDs, in favourites and alert chips
+- **alerts:** Record stated Boxing Day closures
+- **alerts:** Push recorded closures at agencies with no alert source
+- **amtrak:** Name routes by long name instead of feed ID
+- **alerts:** Record stated New Year closures
+- **alerts:** Record stated Christmas closures for three Ontario agencies
+- **alerts:** Record stated Christmas closures missing from timetables
+- **alerts:** Record four more stated New Year closures
+- **alerts:** End a closed day once it passes when a feed states no start
+- **alerts:** Read Fresno's notices through the alert relay
+- **alerts:** Record Codiac's December 25 and 26 closures
+- **alerts:** Record the Hoboken Hop's other posted closures
+- Record the lines that don't run around New Year's
+- **alerts:** Record four agencies' Christmas Day and New Year closures
+- **notifications:** Keep a language change from repeating a push
+- **alerts:** Rate missed trips, moved stops and a French métro stop as they read
+- **alerts:** Read a closure whose resumption names the usual schedule
+- Name routes whose feeds give no short name
+- **alerts:** Name routes in push text by their short name (hold until Dec 26)
+- **alerts:** Tell riders of folded routes when a whole mode stops
+- **alerts:** Scope East Kootenay and Linn Shuttle closures to their routes
+- **realtime:** Keep TransLoc departures when one row is unreadable
+- **realtime:** Keep a TripSpark board's readable departures
+- Rate Pittsburgh elevator and new-shelter notices by what they say
+- **realtime:** Keep buses at an ETA SPOT hub when their run ends there
+- **alerts:** Read holidays listed under a declared heading
+- **alerts:** Read all service suspended on listed dates
+- **alerts:** Close the second day of an early close and a closure
+- **alerts:** Read closed days given as numbers
+- **alerts:** Read an agency's other names when all its service stops
+- **alerts:** Keep service open when only shared offices close
+- **realtime:** Ask a TripSpark site by stop id when its feed has no stop codes
+- **alerts:** Give a loss without a day the day the sentence before it closes
+- Close the Marguerite AE-F line on December 24 and 31
+- **realtime:** Match a zero-padded TripSpark route number to its static route
+- **realtime:** Keep the destinations and last buses on BusTime text boards
+- **alerts:** Read a TripSpark board that sends no upcoming list
+- **departures:** Match Connexionz signs shortened past their via stops
+- **interchanges:** Connect Olean, Grand Junction and Rio Grande Valley hubs
+- **alerts:** Read open-ended and upcoming-less TripSpark boards
+- **surface:** Read a bare route noun as an unsigned loop
+- Stop marking Detroit DDOT timetable calls as live
+- **interchanges:** Connect Detroit and Jonesboro bus hubs
+- **realtime:** Seed SWIV networks with large topologies
+- **alerts:** End Citilink's old notices and read both trackers' banner
+- Read the Mountain Rides rider alert banner
+- **mountain-rides:** Read a page without its banner as no notice
+- **ride-on:** Read a delays page without notices as quiet
+- **greenlink:** State the Martin Luther King, Jr. Day closure
+- **interchanges:** Connect the new agencies to their neighbours
+- **tri-valley-transit:** Wait longer for the rider alerts page
+- **interchanges:** Connect Centro and the Bay Ferry, and read two agencies' settings
+- **alerts:** Stop repeating a notice that is itself a link
+- **realtime:** Match a stop whose code is its own ID
+- **mbta:** Read alerts every minute
+- Read a Brockton Area Transit shutdown as a suspension
+- Ask Bangor's boards for ten stops at a time
+- **alerts:** Read a closed day behind a "please be aware" salutation
+- Credit Madison Metro Transit beside its live times
+- **chooser:** Show where each network runs
+- Point the Los Angeles hub override at its new ID
+- **alerts:** List JTRAN and Rochester notices once
+- **interchanges:** Refuse a compile that drops a committed connection
+- Name Sioux City's undrawn routes on boards
+- **interchanges:** Let Bethel connect without a pin
+- **oswego-county:** Record the New Year's Day closure
+- **interchanges:** Match station names that differ only in punctuation
+- **map:** Mark only the stop when a notice closes nothing else
+- **alerts:** Read "all routes will be closed" as a closure of the whole network
+- Link Corpus Christi RTA to FlixBus at Staples Street
+- **alerts:** Close only the stated day for French notices and for "today"
+- **alerts:** Stop bilingual closures and partial French losses from suspending the whole network
+- **alerts:** Push a French loss of an unknown line to every follower
+- **alerts:** Hold a dated suspension to its own days
+- **alerts:** Read service not provided on a day, and holidays named without a date
+- **alerts:** Read service resuming the day after a closure
+- **alerts:** Read a dated resumption and a closure that names nobody
+- **alerts:** Rate a read closure severe on its day alone in every agency
+- **alerts:** Rate a closed day's notice on what else it loses
+- **alerts:** Push Codiac's closed days once each, in both languages
+- **alerts:** Read the days a French notice says service won't be provided
+- **alerts:** Don't read a closed office or lobby as a loss of service
+- **alerts:** Read closures worded like Franklin Transit's
+- **map:** Draw tracked trains between their real stations
+- **alerts:** Record New Year's Day closures for six agencies
+- **departures:** Hide timetable repeats at Ocala SunTran and WRTA
+- **departures:** Drop arrivals at the end of a renumbered detour trip
+- **alerts:** End a closed range that names no year on its last day
+- **interchanges:** Keep pinned stops and connections in a full compile
+- **alerts:** Read an unchanged page again by the current time
+- **gtfs:** Download an archive again when it arrives cut short
+- **realtime:** Place live vehicles by their timetable direction
+- **alerts:** Title recorded closures in the rider's language
+- Read ST Express with a key and Kitsap from its own host
+- **feeds:** Keep visitor tokens out of shared poll copies
+- **passio:** Keep timed calls that carry a notice on stop boards
+- **realtime:** Mark Peak timetable times and claim direction only where a stop decides it
+- **alerts:** Stop one service's notice reading as a Maryland-wide shutdown
+- **realtime:** Let an ETA SPOT feed drop estimates far from their timetable time
+- **realtime:** Place vehicles whose trip IDs carry a timetable version suffix
+- **realtime:** Read a cancellation notice that also gives the train's times
+- **seeding:** Split rows of long trip IDs before D1 refuses the statement
+- **alerts:** Stop rating five plain notices as suspensions today
+- **schedules:** Keep the committed timetable when a feed is cut to its last day
+- **alerts:** Read Caltrain's extra service notice without its headline
+
+### Performance
+
+- **stations:** Find trip facts without unpacking a route's every trip
+- **realtime:** Read the trip feed once for all of an agency's modes
+- **realtime:** Decode timestamps without BigInt
+- **stations:** Find vehicle blocks without unpacking a day's every trip
+- **realtime:** Decode a Swiftly route directory once per answer
+- **realtime:** Read every NextBus route at a stop in one request
+- **realtime:** Decode live feeds and trip times with less work
+- **nearby:** Load departures when the rider presses the button
+- **alerts:** Reuse a decoded feed when only its clock changed
+
 ## v2026.12.3
 
 ### New agencies
