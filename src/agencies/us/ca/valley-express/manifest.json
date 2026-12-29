@@ -98,6 +98,8 @@
       },
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["3638", "3639", "4251", "4252", "6466"],
         "url": "https://govcbus.com/gtfs-rt/tripupdates",
         "format": "protobuf",
         "tripDirectionSource": "static",
@@ -240,6 +242,38 @@
           "severity": "degraded",
           "serviceChange": "detour"
         }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Valley Express Bus and Dial-A-Ride do not operate on: New Year’s Day Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.valleyexpressbus.org/wp-content/uploads/2024/07/1004_02_Bus-Book-AUGUST-Updates_Eng_FINAL.pdf"
+      },
+      {
+        "date": "2027-05-31",
+        "text": "Valley Express Bus and Dial-A-Ride do not operate on: New Year’s Day Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.valleyexpressbus.org/wp-content/uploads/2024/07/1004_02_Bus-Book-AUGUST-Updates_Eng_FINAL.pdf"
+      },
+      {
+        "date": "2027-07-04",
+        "text": "Valley Express Bus and Dial-A-Ride do not operate on: New Year’s Day Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.valleyexpressbus.org/wp-content/uploads/2024/07/1004_02_Bus-Book-AUGUST-Updates_Eng_FINAL.pdf"
+      },
+      {
+        "date": "2027-09-06",
+        "text": "Valley Express Bus and Dial-A-Ride do not operate on: New Year’s Day Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.valleyexpressbus.org/wp-content/uploads/2024/07/1004_02_Bus-Book-AUGUST-Updates_Eng_FINAL.pdf"
+      },
+      {
+        "date": "2027-11-25",
+        "text": "Valley Express Bus and Dial-A-Ride do not operate on: New Year’s Day Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.valleyexpressbus.org/wp-content/uploads/2024/07/1004_02_Bus-Book-AUGUST-Updates_Eng_FINAL.pdf"
+      },
+      {
+        "date": "2027-12-25",
+        "text": "Valley Express Bus and Dial-A-Ride do not operate on: New Year’s Day Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.valleyexpressbus.org/wp-content/uploads/2024/07/1004_02_Bus-Book-AUGUST-Updates_Eng_FINAL.pdf"
       }
     ]
   }
