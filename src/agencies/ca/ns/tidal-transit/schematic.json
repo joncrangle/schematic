@@ -3,9 +3,9 @@
   "viewBoxHeight": 1200,
   "lines": [
     {
-      "id": "TL-34",
+      "id": "4",
       "name": "Route 4",
-      "color": "#FD00F3",
+      "color": "#AA00AA",
       "points": [
         {
           "x": 180,
@@ -38,9 +38,9 @@
       ]
     },
     {
-      "id": "TL-32",
+      "id": "3",
       "name": "Route 3",
-      "color": "#FAFF07",
+      "color": "#AAAA00",
       "points": [
         {
           "x": 540,
@@ -73,9 +73,9 @@
       ]
     },
     {
-      "id": "TL-30",
+      "id": "2",
       "name": "Route 2",
-      "color": "#26FF03",
+      "color": "#40FF00",
       "points": [
         {
           "x": 680,
@@ -108,9 +108,9 @@
       ]
     },
     {
-      "id": "TL-33",
+      "id": "1-1 G",
       "name": "Route 1 via Grand Pré",
-      "color": "#00C2FF",
+      "color": "#009595",
       "points": [
         {
           "x": 1000,
@@ -151,7 +151,7 @@
       ]
     },
     {
-      "id": "TL-47",
+      "id": "1-2 G",
       "name": "Route 1 via Port Williams",
       "color": "#303484",
       "points": [
@@ -200,7 +200,7 @@
       "name": "Weymouth",
       "x": 180,
       "y": 1020,
-      "lines": ["TL-34"],
+      "lines": ["4"],
       "label": {
         "x": 180,
         "y": 986,
@@ -212,7 +212,7 @@
       "name": "Digby Superstore",
       "x": 360,
       "y": 840,
-      "lines": ["TL-34"],
+      "lines": ["4"],
       "label": {
         "x": 328,
         "y": 840,
@@ -224,7 +224,7 @@
       "name": "Sunset Tides Transfer",
       "x": 540,
       "y": 660,
-      "lines": ["TL-34", "TL-32"],
+      "lines": ["4", "3"],
       "label": {
         "x": 508,
         "y": 660,
@@ -236,7 +236,7 @@
       "name": "Annapolis Royal",
       "x": 680,
       "y": 520,
-      "lines": ["TL-32"],
+      "lines": ["3"],
       "label": {
         "x": 648,
         "y": 520,
@@ -248,7 +248,7 @@
       "name": "Bridgetown",
       "x": 680,
       "y": 340,
-      "lines": ["TL-32", "TL-30"],
+      "lines": ["3", "2"],
       "label": {
         "x": 648,
         "y": 340,
@@ -260,7 +260,7 @@
       "name": "Middleton",
       "x": 840,
       "y": 340,
-      "lines": ["TL-30"],
+      "lines": ["2"],
       "label": {
         "x": 840,
         "y": 306,
@@ -272,7 +272,7 @@
       "name": "Greenwood Mall",
       "x": 1000,
       "y": 400,
-      "lines": ["TL-30", "TL-33", "TL-47"],
+      "lines": ["2", "1-1 G", "1-2 G"],
       "label": {
         "x": 1030,
         "y": 362,
@@ -284,7 +284,7 @@
       "name": "Berwick",
       "x": 1250,
       "y": 400,
-      "lines": ["TL-33", "TL-47"],
+      "lines": ["1-1 G", "1-2 G"],
       "label": {
         "x": 1250,
         "y": 366,
@@ -296,7 +296,7 @@
       "name": "Kentville",
       "x": 1500,
       "y": 400,
-      "lines": ["TL-33", "TL-47"],
+      "lines": ["1-1 G", "1-2 G"],
       "label": {
         "x": 1500,
         "y": 366,
@@ -308,7 +308,7 @@
       "name": "Wolfville",
       "x": 1800,
       "y": 400,
-      "lines": ["TL-33", "TL-47"],
+      "lines": ["1-1 G", "1-2 G"],
       "label": {
         "x": 1800,
         "y": 366,
@@ -320,7 +320,7 @@
       "name": "Grand Pré",
       "x": 2000,
       "y": 400,
-      "lines": ["TL-33"],
+      "lines": ["1-1 G"],
       "label": {
         "x": 2000,
         "y": 366,
@@ -332,7 +332,7 @@
       "name": "Port Williams",
       "x": 1680,
       "y": 220,
-      "lines": ["TL-47"],
+      "lines": ["1-2 G"],
       "label": {
         "x": 1680,
         "y": 186,
@@ -341,66 +341,67 @@
     }
   ],
   "sequences": {
-    "TL-34": ["weymouth", "digby", "cornwallis"],
-    "TL-32": ["cornwallis", "annapolis-royal", "bridgetown"],
-    "TL-30": ["bridgetown", "middleton", "greenwood"],
-    "TL-33": ["greenwood", "berwick", "kentville", "wolfville", "grand-pre"],
-    "TL-47": ["greenwood", "berwick", "kentville", "port-williams", "wolfville"]
+    "4": ["weymouth", "digby", "cornwallis"],
+    "3": ["cornwallis", "annapolis-royal", "bridgetown"],
+    "2": ["bridgetown", "middleton", "greenwood"],
+    "1-1 G": ["greenwood", "berwick", "kentville", "wolfville", "grand-pre"],
+    "1-2 G": ["greenwood", "berwick", "kentville", "port-williams", "wolfville"]
   },
   "stationAliases": {
+    "St. George Street at Grange Street": "annapolis-royal",
+    "Berwick Bell Aliant Building Westbound": "berwick",
+    "Berwick Bell Aliant Building Eastbound": "berwick",
+    "Berwick Foodland Eastbound": "berwick",
     "Post Office St Bridgetown": "bridgetown",
+    "Digby Superstore Northbound": "digby",
+    "Digby Superstore Westbound": "digby",
+    "Digby Superstore Eastbound": "digby",
+    "Just Us Coffee": "grand-pre",
     "Greenwood Mall": "greenwood",
     "Greenwood Mall Front": "greenwood",
     "Kentville Justice Centre": "kentville",
-    "Wolfville Town Centre": "wolfville",
-    "Just Us Coffee": "grand-pre",
-    "Community Hub Annapolis Royal Northbound": "annapolis-royal",
-    "Community Hub Annapolis Royal Southbound": "annapolis-royal",
-    "Weymouth Foodland": "weymouth",
-    "Digby Superstore": "digby",
-    "Digby Superstore out of town": "digby",
-    "Tim Hortons Middleton": "middleton",
-    "Foodland Berwick Eastbound": "berwick",
+    "Middleton Tim Hortons": "middleton",
+    "Port Williams Lions Club Eastbound": "port-williams",
+    "Port Williams Lions Club Westbound": "port-williams",
     "Sunset Tides Station": "cornwallis",
-    "Sunset Tides Transfer Station": "cornwallis",
-    "Port Williams Community Center": "port-williams",
-    "Greenwood Mall - Back": "greenwood"
+    "Weymouth Foodland": "weymouth",
+    "Wolfville Town Centre": "wolfville"
   },
   "badges": [
     {
-      "line": "TL-34",
+      "line": "4",
       "num": "4",
       "x": 298,
       "y": 860,
-      "color": "#FD00F3",
-      "textColor": "#000000"
+      "color": "#AA00AA",
+      "textColor": "#FFFFFF"
     },
     {
-      "line": "TL-32",
+      "line": "3",
       "num": "3",
       "x": 648,
       "y": 430,
-      "color": "#FAFF07",
+      "color": "#AAAA00",
       "textColor": "#000000"
     },
     {
-      "line": "TL-30",
+      "line": "2",
       "num": "2",
       "x": 790,
       "y": 308,
-      "color": "#26FF03",
+      "color": "#40FF00",
       "textColor": "#000000"
     },
     {
-      "line": "TL-33",
+      "line": "1-1 G",
       "num": "1G",
       "x": 1930,
       "y": 368,
-      "color": "#00C2FF",
-      "textColor": "#000000"
+      "color": "#009595",
+      "textColor": "#FFFFFF"
     },
     {
-      "line": "TL-47",
+      "line": "1-2 G",
       "num": "1P",
       "x": 1744,
       "y": 242,
@@ -435,29 +436,29 @@
       "name": "Annapolis Royal",
       "lat": 44.740435,
       "lon": -65.508355,
-      "lines": ["TL-32"],
-      "platformIds": ["TL-6803", "TL-6846", "TL-6853"],
-      "departureRouteIds": ["TL-32"]
+      "lines": ["3"],
+      "platformIds": ["470", "503"],
+      "departureRouteIds": ["3"]
     },
     {
       "id": "berwick",
       "schematicId": "berwick",
       "name": "Berwick",
-      "lat": 45.0450673394,
-      "lon": -64.7359385544,
-      "lines": ["TL-33", "TL-47"],
-      "platformIds": ["TL-11728", "TL-11737", "TL-6908", "TL-6912"],
-      "departureRouteIds": ["TL-33", "TL-47"]
+      "lat": 45.045014,
+      "lon": -64.735919,
+      "lines": ["1-1 G", "1-2 G"],
+      "platformIds": ["178", "241", "630"],
+      "departureRouteIds": ["1-1 G", "1-1 W", "1-2 G", "1-2 W"]
     },
     {
       "id": "bridgetown",
       "schematicId": "bridgetown",
       "name": "Bridgetown",
-      "lat": 44.840841,
-      "lon": -65.290323,
-      "lines": ["TL-30", "TL-32"],
-      "platformIds": ["TL-6388", "TL-6826"],
-      "departureRouteIds": ["TL-30", "TL-32"]
+      "lat": 44.840891,
+      "lon": -65.290279,
+      "lines": ["2", "3"],
+      "platformIds": ["397"],
+      "departureRouteIds": ["2", "3"]
     },
     {
       "id": "digby",
@@ -465,9 +466,9 @@
       "name": "Digby Superstore",
       "lat": 44.599726,
       "lon": -65.772843,
-      "lines": ["TL-34"],
-      "platformIds": ["TL-7288", "TL-9413", "TL-9416"],
-      "departureRouteIds": ["TL-34"]
+      "lines": ["4"],
+      "platformIds": ["529", "541", "578"],
+      "departureRouteIds": ["4"]
     },
     {
       "id": "TL-9752",
@@ -475,9 +476,9 @@
       "name": "Grand Pré",
       "lat": 45.10514,
       "lon": -64.2937,
-      "lines": ["TL-33"],
-      "platformIds": ["TL-9752"],
-      "departureRouteIds": ["TL-33"]
+      "lines": ["1-1 G"],
+      "platformIds": ["49"],
+      "departureRouteIds": ["1-1 G", "1-1 W"]
     },
     {
       "id": "greenwood",
@@ -485,17 +486,9 @@
       "name": "Greenwood Mall",
       "lat": 44.968891,
       "lon": -64.926411,
-      "lines": ["TL-30", "TL-33", "TL-47"],
-      "platformIds": [
-        "TL-11424",
-        "TL-11425",
-        "TL-6535",
-        "TL-6538",
-        "TL-6541",
-        "TL-6874",
-        "TL-6875"
-      ],
-      "departureRouteIds": ["TL-30", "TL-33", "TL-47"]
+      "lines": ["1-1 G", "1-2 G", "2"],
+      "platformIds": ["210", "212"],
+      "departureRouteIds": ["1-1 G", "1-1 W", "1-2 G", "1-2 W", "2"]
     },
     {
       "id": "kentville",
@@ -503,39 +496,39 @@
       "name": "Kentville",
       "lat": 45.079251,
       "lon": -64.494352,
-      "lines": ["TL-33", "TL-47"],
-      "platformIds": ["TL-11494", "TL-11495", "TL-6956", "TL-6957"],
-      "departureRouteIds": ["TL-33", "TL-47"]
+      "lines": ["1-1 G", "1-2 G"],
+      "platformIds": ["114"],
+      "departureRouteIds": ["1-1 G", "1-1 W", "1-2 G", "1-2 W"]
     },
     {
       "id": "TL-6645",
       "schematicId": "middleton",
       "name": "Middleton",
-      "lat": 44.9413458841,
-      "lon": -65.0708687962,
-      "lines": ["TL-30"],
-      "platformIds": ["TL-6645"],
-      "departureRouteIds": ["TL-30"]
+      "lat": 44.941323,
+      "lon": -65.070893,
+      "lines": ["2"],
+      "platformIds": ["378"],
+      "departureRouteIds": ["2"]
     },
     {
       "id": "port-williams",
       "schematicId": "port-williams",
       "name": "Port Williams",
-      "lat": 45.0986312073,
-      "lon": -64.4107693558,
-      "lines": ["TL-47"],
-      "platformIds": ["TL-11746", "TL-11747"],
-      "departureRouteIds": ["TL-47"]
+      "lat": 45.098617182119206,
+      "lon": -64.41090466225167,
+      "lines": ["1-2 G"],
+      "platformIds": ["324", "83"],
+      "departureRouteIds": ["1-2 G", "1-2 W"]
     },
     {
       "id": "cornwallis",
       "schematicId": "cornwallis",
       "name": "Sunset Tides Transfer",
-      "lat": 44.6519078305,
-      "lon": -65.6336502351,
-      "lines": ["TL-32", "TL-34"],
-      "platformIds": ["TL-6779", "TL-9224"],
-      "departureRouteIds": ["TL-32", "TL-34"]
+      "lat": 44.651935,
+      "lon": -65.633499,
+      "lines": ["3", "4"],
+      "platformIds": ["585"],
+      "departureRouteIds": ["3", "4"]
     },
     {
       "id": "TL-9401",
@@ -543,9 +536,9 @@
       "name": "Weymouth",
       "lat": 44.404557,
       "lon": -65.999714,
-      "lines": ["TL-34"],
-      "platformIds": ["TL-9401"],
-      "departureRouteIds": ["TL-34"]
+      "lines": ["4"],
+      "platformIds": ["553", "554"],
+      "departureRouteIds": ["4"]
     },
     {
       "id": "wolfville",
@@ -553,9 +546,9 @@
       "name": "Wolfville",
       "lat": 45.091402,
       "lon": -64.362175,
-      "lines": ["TL-33", "TL-47"],
-      "platformIds": ["TL-11583", "TL-7045"],
-      "departureRouteIds": ["TL-33", "TL-47"]
+      "lines": ["1-1 G", "1-2 G"],
+      "platformIds": ["338"],
+      "departureRouteIds": ["1-1 G", "1-1 W", "1-2 G", "1-2 W"]
     }
   ]
 }
