@@ -1,0 +1,218 @@
+{
+  "id": "go-como",
+  "name": "Go COMO",
+  "shortName": "Go COMO",
+  "serviceArea": "Columbia, Missouri",
+  "brandColor": "#B5121B",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mo"
+  },
+  "bounds": [
+    {
+      "minLat": 38.9071,
+      "maxLat": 38.9712,
+      "minLon": -92.3728,
+      "maxLon": -92.2784
+    },
+    {
+      "minLat": 38.967,
+      "maxLat": 39.0009,
+      "minLon": -92.3297,
+      "maxLon": -92.2616
+    },
+    {
+      "minLat": 38.9509,
+      "maxLat": 38.9711,
+      "minLon": -92.3877,
+      "maxLon": -92.3694
+    },
+    {
+      "minLat": 38.9551,
+      "maxLat": 38.968,
+      "minLon": -92.2808,
+      "maxLon": -92.2492
+    },
+    {
+      "minLat": 38.8974,
+      "maxLat": 38.9129,
+      "minLon": -92.3378,
+      "maxLon": -92.3259
+    },
+    {
+      "minLat": 38.9977,
+      "maxLat": 39.0056,
+      "minLon": -92.3248,
+      "maxLon": -92.3097
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Wabash Station",
+      "lat": 38.953,
+      "lon": -92.326
+    },
+    {
+      "name": "MU Student Center",
+      "lat": 38.942,
+      "lon": -92.326
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Go COMO (City of Columbia), data via ETA Transit Systems",
+    "url": "https://gocomotransit.etaspot.net/",
+    "license": "Published by ETA Transit Systems for Go COMO. No explicit open-data licence or reuse terms were found; attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/gocomotransit.etaspot.net/position_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/gocomotransit.etaspot.net/trip_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "predictionTimeSource": "static-with-delay",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "etaspot_boards",
+        "url": "https://gocomotransit.etaspot.net/service.php",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/Chicago",
+        "routeMap": {
+          "594": "1S",
+          "566": "2W",
+          "607": "3W",
+          "613": "4N",
+          "567": "5E",
+          "568": "6E",
+          "614": "T 1",
+          "615": "T2",
+          "616": "T3",
+          "618": "H1"
+        },
+        "routeAbbreviations": {
+          "1S": "1S",
+          "2W": "2W",
+          "3W": "3W",
+          "4N": "4N",
+          "5E": "5E",
+          "6E": "6E",
+          "T 1": "T 1",
+          "T2": "T2",
+          "T3": "T3",
+          "H1": "H1"
+        },
+        "stopIdAliases": "static-id"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/etatransit.gtfs/gocomotransit.etaspot.net/alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120,
+      "coverage": "partial"
+    }
+  ],
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "Go COMO GTFS",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/gocomotransit.etaspot.net/gtfs.zip",
+        "cacheFileName": "go-como-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#B5121B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "popularSurfaceRoutes": ["2W", "5E", "3W", "4N", "1S", "6E", "H1"],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": ["1S", "2W", "3W", "4N", "5E", "6E", "H1"],
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\bwill not operate new year['’]s day, jan\\. 1, but will run with normal weekday service on new year['’]s eve and normal saturday service jan\\. 2\\."
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:service|services|buses|routes?) (?:is|are) (?:currently |temporarily )?(?:suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (?:bus )?service (?:today|until further notice)\\b",
+            "\\b(?:not (?:be )?(?:running|operating)|will not (?:run|operate)) (?:today|tonight|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Go COMO will not operate New Year's Day, Jan. 1, but will run with normal weekday service on New Year's Eve and normal Saturday service Jan. 2.",
+        "url": "https://gocomotransit.etaspot.net/"
+      }
+    ]
+  }
+}
