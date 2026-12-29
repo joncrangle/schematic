@@ -1,4 +1,5 @@
 import type { SourceAgencyScope } from "~/domain/surface/boarding";
+import { claimsRoute } from "~/domain/surface/seededRouteIds";
 
 export interface AlertSelector {
   readonly agencyId?: string;
@@ -22,7 +23,12 @@ export function admitsAlertSelector(scope: SourceAgencyScope, selector: AlertSel
   if (routeId) {
     // The exclude list holds raw feed ids, so it cannot judge a canonical trip route.
     if (!selector.routeFromTrip && scope.excludedRouteIds?.has(routeId)) return false;
-    if (!included || selector.routeFromTrip) return scope.routeIds.has(routeId);
+    if (selector.routeFromTrip) return scope.routeIds.has(routeId);
+    if (!included)
+      return (
+        scope.routeIds.has(routeId) ||
+        claimsRoute(scope.routeIdClaims, routeId, (route) => scope.routeIds.has(route))
+      );
     return included.has(routeId);
   }
   if (stopId) return scope.stopIds.has(stopId);

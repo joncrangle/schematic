@@ -116,6 +116,7 @@ export interface GenericStationsSourceOptions extends RouteNameSource {
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly restrictToSeededTrips?: boolean;
+  readonly routeIdClaims?: import("~/domain/surface/seededRouteIds").RouteIdClaims;
   readonly getRoutesForTrips?: TripRouteLookup;
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly getBlockRuns?: import("~/domain/surface/boarding").BlockRunLookup;
@@ -1145,7 +1146,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                                     : undefined,
                                   withdrawn,
                                   arrivals: opts.restrictToSeededTrips
-                                    ? selectSeededTrips(arrivals, tripRoutes)
+                                    ? selectSeededTrips(arrivals, tripRoutes, opts.routeIdClaims)
                                     : arrivals,
                                   unplacedStopIds: predictionOptions.unplacedStopIds,
                                   feed: tripFeed,

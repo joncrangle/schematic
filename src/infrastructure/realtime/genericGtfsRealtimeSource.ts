@@ -73,6 +73,7 @@ export interface GenericGtfsRealtimeSourceOptions {
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly restrictToSeededTrips?: boolean;
+  readonly routeIdClaims?: import("~/domain/surface/seededRouteIds").RouteIdClaims;
   /** Other operators publish in the same feed, so a route-less vehicle's owner is unknown. */
   readonly feedSharedWithOtherAgencies?: boolean;
   readonly getRoutesForTrips?: TripRouteLookup;
@@ -446,12 +447,20 @@ export function createGenericGtfsRealtimeSource(
                         ? {
                             ...decoded,
                             vehiclePositions: [
-                              ...selectSeededTrips(decoded.vehiclePositions, tripRoutes),
+                              ...selectSeededTrips(
+                                decoded.vehiclePositions,
+                                tripRoutes,
+                                opts.routeIdClaims,
+                              ),
                               ...(opts.feedSharedWithOtherAgencies
                                 ? []
                                 : decoded.vehiclePositions.filter((vehicle) => !vehicle.routeId)),
                             ],
-                            tripUpdates: selectSeededTrips(decoded.tripUpdates, tripRoutes),
+                            tripUpdates: selectSeededTrips(
+                              decoded.tripUpdates,
+                              tripRoutes,
+                              opts.routeIdClaims,
+                            ),
                           }
                         : decoded,
                     ),
