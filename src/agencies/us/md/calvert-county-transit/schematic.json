@@ -1,0 +1,1080 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1340,
+  "lines": [
+    {
+      "id": "Orange",
+      "name": "Dunkirk",
+      "color": "#FF7D00",
+      "points": [
+        {
+          "x": 440,
+          "y": 80
+        },
+        {
+          "x": 440,
+          "y": 160
+        },
+        {
+          "x": 440,
+          "y": 240
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 640,
+          "y": 320
+        },
+        {
+          "x": 700,
+          "y": 260
+        },
+        {
+          "x": 700,
+          "y": 240
+        },
+        {
+          "x": 700,
+          "y": 160
+        },
+        {
+          "x": 620,
+          "y": 80
+        },
+        {
+          "x": 440,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "Pink",
+      "name": "North",
+      "color": "#FF66B3",
+      "points": [
+        {
+          "x": 840,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 580,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 240
+        },
+        {
+          "x": 880,
+          "y": 160
+        },
+        {
+          "x": 1000,
+          "y": 160
+        },
+        {
+          "x": 1000,
+          "y": 320
+        },
+        {
+          "x": 1000,
+          "y": 480
+        },
+        {
+          "x": 880,
+          "y": 600
+        },
+        {
+          "x": 840,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "White",
+      "name": "Prince Frederick Shuttle I",
+      "color": "#7A7F87",
+      "points": [
+        {
+          "x": 940,
+          "y": 720
+        },
+        {
+          "x": 840,
+          "y": 620
+        },
+        {
+          "x": 780,
+          "y": 540
+        },
+        {
+          "x": 780,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 400
+        },
+        {
+          "x": 580,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 660
+        },
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 940,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "Green",
+      "name": "Prince Frederick Shuttle II",
+      "color": "#17AC32",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 580,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 780,
+          "y": 480
+        },
+        {
+          "x": 840,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 660
+        },
+        {
+          "x": 600,
+          "y": 660
+        },
+        {
+          "x": 480,
+          "y": 660
+        },
+        {
+          "x": 540,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "Purple",
+      "name": "Charlotte Hall",
+      "color": "#9D44B5",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 540,
+          "y": 660
+        },
+        {
+          "x": 480,
+          "y": 660
+        },
+        {
+          "x": 180,
+          "y": 660
+        },
+        {
+          "x": 120,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "Yellow",
+      "name": "Mid-County",
+      "color": "#E6CF00",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 860,
+          "y": 700
+        },
+        {
+          "x": 980,
+          "y": 820
+        },
+        {
+          "x": 860,
+          "y": 940
+        },
+        {
+          "x": 700,
+          "y": 940
+        },
+        {
+          "x": 700,
+          "y": 1060
+        },
+        {
+          "x": 600,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "Blue",
+      "name": "South",
+      "color": "#008ED2",
+      "points": [
+        {
+          "x": 840,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 580,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 660
+        },
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 700,
+          "y": 840
+        },
+        {
+          "x": 700,
+          "y": 940
+        },
+        {
+          "x": 700,
+          "y": 1060
+        },
+        {
+          "x": 600,
+          "y": 1140
+        },
+        {
+          "x": 500,
+          "y": 1240
+        },
+        {
+          "x": 720,
+          "y": 1240
+        },
+        {
+          "x": 840,
+          "y": 1120
+        },
+        {
+          "x": 840,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "id": "Gold",
+      "name": "Lusby Shuttle",
+      "color": "#D7A200",
+      "points": [
+        {
+          "x": 840,
+          "y": 1060
+        },
+        {
+          "x": 1000,
+          "y": 1060
+        },
+        {
+          "x": 1000,
+          "y": 1140
+        },
+        {
+          "x": 1000,
+          "y": 1240
+        },
+        {
+          "x": 880,
+          "y": 1240
+        },
+        {
+          "x": 700,
+          "y": 1060
+        },
+        {
+          "x": 600,
+          "y": 1140
+        },
+        {
+          "x": 700,
+          "y": 1060
+        },
+        {
+          "x": 840,
+          "y": 1060
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "dunkirk-park",
+      "name": "Dunkirk Park",
+      "x": 440,
+      "y": 80,
+      "lines": ["Orange"],
+      "label": {
+        "x": 416,
+        "y": 86,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dunkirk-market",
+      "name": "Dunkirk Market Place",
+      "x": 620,
+      "y": 80,
+      "lines": ["Orange"],
+      "label": {
+        "x": 644,
+        "y": 86,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "huntingtown",
+      "name": "Huntingtown Rd. at 4-Way Stop",
+      "x": 440,
+      "y": 240,
+      "lines": ["Orange"],
+      "label": {
+        "x": 416,
+        "y": 246,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sunderland",
+      "name": "Sunderland Park and Ride",
+      "x": 700,
+      "y": 240,
+      "lines": ["Orange", "Pink"],
+      "label": {
+        "x": 724,
+        "y": 262,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-beach",
+      "name": "4th Street and Dayton Ave.",
+      "x": 1000,
+      "y": 160,
+      "lines": ["Pink"],
+      "label": {
+        "x": 1000,
+        "y": 128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "breezy-point",
+      "name": "Breezy Point Store",
+      "x": 1000,
+      "y": 320,
+      "lines": ["Pink"],
+      "label": {
+        "x": 976,
+        "y": 326,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "health-center",
+      "name": "Calvert Health Center",
+      "x": 700,
+      "y": 420,
+      "lines": ["Blue", "Green", "Pink", "White"],
+      "label": {
+        "x": 700,
+        "y": 390,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "market-square",
+      "name": "Market Square",
+      "x": 580,
+      "y": 480,
+      "lines": ["Blue", "Green", "Pink", "White"],
+      "label": {
+        "x": 556,
+        "y": 486,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fox-run",
+      "name": "Fox Run Center",
+      "x": 780,
+      "y": 480,
+      "lines": ["Blue", "Green", "Pink", "White"],
+      "label": {
+        "x": 804,
+        "y": 476,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pines",
+      "name": "Calvert Pines Senior Center",
+      "x": 700,
+      "y": 600,
+      "lines": ["Blue", "Green", "Pink", "Purple", "White", "Yellow"],
+      "label": {
+        "x": 678,
+        "y": 578,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "courthouse",
+      "name": "Courthouse",
+      "x": 840,
+      "y": 600,
+      "lines": ["Blue", "Green", "Pink", "White"],
+      "label": {
+        "x": 866,
+        "y": 594,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 600,
+      "y": 660,
+      "lines": ["Blue", "Green", "Pink", "White"],
+      "label": {
+        "x": 590,
+        "y": 700,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "csm",
+      "name": "College of Southern Maryland",
+      "x": 480,
+      "y": 660,
+      "lines": ["Green", "Purple"],
+      "label": {
+        "x": 470,
+        "y": 634,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "old-field",
+      "name": "Old Field Lane",
+      "x": 940,
+      "y": 720,
+      "lines": ["Green", "White"],
+      "label": {
+        "x": 940,
+        "y": 754,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "charlotte-hall",
+      "name": "Charlotte Hall Food Lion",
+      "x": 180,
+      "y": 660,
+      "lines": ["Purple"],
+      "label": {
+        "x": 180,
+        "y": 628,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "veterans-home",
+      "name": "Charlotte Hall Veterans Home",
+      "x": 120,
+      "y": 720,
+      "lines": ["Purple"],
+      "label": {
+        "x": 70,
+        "y": 756,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "broomes-island",
+      "name": "Broomes Island Rd. and Oyster House",
+      "x": 980,
+      "y": 820,
+      "lines": ["Yellow"],
+      "label": {
+        "x": 956,
+        "y": 826,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "st-leonard",
+      "name": "St. Leonard",
+      "x": 700,
+      "y": 840,
+      "lines": ["Blue"],
+      "label": {
+        "x": 676,
+        "y": 846,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "white-sands",
+      "name": "White Sands Dr.",
+      "x": 700,
+      "y": 940,
+      "lines": ["Blue", "Yellow"],
+      "label": {
+        "x": 676,
+        "y": 946,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lusby-giant",
+      "name": "Lusby Hills Shopping Center",
+      "x": 700,
+      "y": 1060,
+      "lines": ["Blue", "Gold", "Yellow"],
+      "label": {
+        "x": 676,
+        "y": 1052,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "southern-pines",
+      "name": "Southern Pines Community Center",
+      "x": 840,
+      "y": 1060,
+      "lines": ["Blue", "Gold"],
+      "label": {
+        "x": 840,
+        "y": 1030,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "little-cove",
+      "name": "Little Cove Point Rd.",
+      "x": 1000,
+      "y": 1060,
+      "lines": ["Gold"],
+      "label": {
+        "x": 1024,
+        "y": 1066,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clubhouse",
+      "name": "Clubhouse Dr. and Catalina Dr.",
+      "x": 1000,
+      "y": 1240,
+      "lines": ["Gold"],
+      "label": {
+        "x": 1000,
+        "y": 1276,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "holiday-inn",
+      "name": "Holiday Inn (Solomons)",
+      "x": 600,
+      "y": 1140,
+      "lines": ["Blue", "Gold", "Yellow"],
+      "label": {
+        "x": 576,
+        "y": 1146,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "thomas-johnson",
+      "name": "Thomas Johnson Rd. (Solomons)",
+      "x": 500,
+      "y": 1240,
+      "lines": ["Blue"],
+      "label": {
+        "x": 500,
+        "y": 1276,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "Orange": ["dunkirk-park", "dunkirk-market", "sunderland", "huntingtown"],
+    "Pink": [
+      "courthouse",
+      "walmart",
+      "pines",
+      "market-square",
+      "fox-run",
+      "health-center",
+      "sunderland",
+      "north-beach",
+      "breezy-point"
+    ],
+    "White": [
+      "old-field",
+      "courthouse",
+      "fox-run",
+      "health-center",
+      "market-square",
+      "pines",
+      "walmart"
+    ],
+    "Green": [
+      "pines",
+      "market-square",
+      "health-center",
+      "fox-run",
+      "courthouse",
+      "old-field",
+      "walmart",
+      "csm"
+    ],
+    "Purple": ["pines", "csm", "veterans-home", "charlotte-hall"],
+    "Yellow": ["pines", "broomes-island", "white-sands", "holiday-inn", "lusby-giant"],
+    "Blue": [
+      "courthouse",
+      "fox-run",
+      "health-center",
+      "market-square",
+      "pines",
+      "walmart",
+      "st-leonard",
+      "white-sands",
+      "holiday-inn",
+      "thomas-johnson",
+      "southern-pines",
+      "lusby-giant"
+    ],
+    "Gold": ["southern-pines", "little-cove", "clubhouse", "holiday-inn", "lusby-giant"]
+  },
+  "stationAliases": {
+    "Dunkirk Market Place at Walmart": "dunkirk-market",
+    "Dunkirk Market Place at Giant": "dunkirk-market",
+    "Route 2 Across from Sunderland Park and Ride": "sunderland",
+    "Calvert Health Center Front Entrance": "health-center",
+    "CalvertHealth Emergency Department": "health-center",
+    "Market Square Shopping Center at Library": "market-square",
+    "Fox Run Center at Cato, Big Lots and Five Below": "fox-run",
+    "Fox Run Center at Five Below and Big Lots": "fox-run",
+    "Fox Run Center at Cato": "fox-run",
+    "Courthouse S": "courthouse",
+    "St. Leonard Rd. and Calvert Beach Rd.": "st-leonard",
+    "Saint Leonard Rd. and Calvert Beach Rd.": "st-leonard",
+    "SB Route 4 and White Sands Dr.": "white-sands",
+    "NB Route 4 and White Sands Dr.": "white-sands",
+    "Lusby Hills Shopping Center at Giant": "lusby-giant",
+    "Thomas Johnson Rd & Solomon Island Rd S": "thomas-johnson"
+  },
+  "badges": [
+    {
+      "line": "Orange",
+      "num": "Orange",
+      "x": 560,
+      "y": 100,
+      "color": "#FF7D00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Pink",
+      "num": "Pink",
+      "x": 920,
+      "y": 240,
+      "color": "#FF66B3",
+      "textColor": "#000000"
+    },
+    {
+      "line": "White",
+      "num": "White",
+      "x": 820,
+      "y": 690,
+      "color": "#7A7F87",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Green",
+      "num": "Green",
+      "x": 770,
+      "y": 630,
+      "color": "#17AC32",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Purple",
+      "num": "Purple",
+      "x": 300,
+      "y": 660,
+      "color": "#9D44B5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Yellow",
+      "num": "Yellow",
+      "x": 920,
+      "y": 880,
+      "color": "#E6CF00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Blue",
+      "num": "Blue",
+      "x": 660,
+      "y": 780,
+      "color": "#008ED2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Gold",
+      "num": "Gold",
+      "x": 940,
+      "y": 1150,
+      "color": "#D7A200",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1180,
+      "minY": 40,
+      "maxY": 1300
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -76.773,
+    "refLonEast": -76.411,
+    "refXWest": 180,
+    "refXEast": 1000,
+    "refLatNorth": 38.726,
+    "refLatSouth": 38.332,
+    "refYNorth": 80,
+    "refYSouth": 1240
+  },
+  "stationIndex": [
+    {
+      "id": "213481",
+      "schematicId": "north-beach",
+      "name": "4th Street and Dayton Ave.",
+      "lat": 38.706517201,
+      "lon": -76.534284542,
+      "lines": ["Pink"],
+      "platformIds": ["213481"],
+      "departureRouteIds": ["8656"]
+    },
+    {
+      "id": "209379",
+      "schematicId": "breezy-point",
+      "name": "Breezy Point Store",
+      "lat": 38.626356,
+      "lon": -76.534011,
+      "lines": ["Pink"],
+      "platformIds": ["209379"],
+      "departureRouteIds": ["8656"]
+    },
+    {
+      "id": "209410",
+      "schematicId": "broomes-island",
+      "name": "Broomes Island Rd. and Oyster House",
+      "lat": 38.412859,
+      "lon": -76.545286,
+      "lines": ["Yellow"],
+      "platformIds": ["209410"],
+      "departureRouteIds": ["8658"]
+    },
+    {
+      "id": "health-center",
+      "schematicId": "health-center",
+      "name": "Calvert Health Center",
+      "lat": 38.559275,
+      "lon": -76.596585,
+      "lines": ["Blue", "Green", "Pink", "White"],
+      "platformIds": ["209335", "219637"],
+      "departureRouteIds": ["8653", "8654", "8656", "8657"]
+    },
+    {
+      "id": "209321",
+      "schematicId": "pines",
+      "name": "Calvert Pines Senior Center",
+      "lat": 38.544361,
+      "lon": -76.595167,
+      "lines": ["Blue", "Green", "Pink", "Purple", "White", "Yellow"],
+      "platformIds": ["209321"],
+      "departureRouteIds": ["8653", "8654", "8655", "8656", "8657", "8658", "8660"]
+    },
+    {
+      "id": "209452",
+      "schematicId": "charlotte-hall",
+      "name": "Charlotte Hall Food Lion",
+      "lat": 38.50017889,
+      "lon": -76.77325622,
+      "lines": ["Purple"],
+      "platformIds": ["209452"],
+      "departureRouteIds": ["8660"]
+    },
+    {
+      "id": "209457",
+      "schematicId": "veterans-home",
+      "name": "Charlotte Hall Veterans Home",
+      "lat": 38.476845569,
+      "lon": -76.781027912,
+      "lines": ["Purple"],
+      "platformIds": ["209457"],
+      "departureRouteIds": ["8660"]
+    },
+    {
+      "id": "209445",
+      "schematicId": "clubhouse",
+      "name": "Clubhouse Dr. and Catalina Dr.",
+      "lat": 38.34324,
+      "lon": -76.41822,
+      "lines": ["Gold"],
+      "platformIds": ["209445"],
+      "departureRouteIds": ["8659"]
+    },
+    {
+      "id": "209324",
+      "schematicId": "csm",
+      "name": "College of Southern Maryland",
+      "lat": 38.535251,
+      "lon": -76.607439,
+      "lines": ["Green", "Purple"],
+      "platformIds": ["209324"],
+      "departureRouteIds": ["8653", "8654", "8660"]
+    },
+    {
+      "id": "courthouse",
+      "schematicId": "courthouse",
+      "name": "Courthouse",
+      "lat": 38.538802,
+      "lon": -76.582589,
+      "lines": ["Blue", "Green", "Pink", "White"],
+      "platformIds": ["209330", "209344"],
+      "departureRouteIds": ["8653", "8654", "8656", "8657"]
+    },
+    {
+      "id": "dunkirk-market",
+      "schematicId": "dunkirk-market",
+      "name": "Dunkirk Market Place",
+      "lat": 38.722526,
+      "lon": -76.657551,
+      "lines": ["Orange"],
+      "platformIds": ["209356", "209357"],
+      "departureRouteIds": ["8655"]
+    },
+    {
+      "id": "209359",
+      "schematicId": "dunkirk-park",
+      "name": "Dunkirk Park",
+      "lat": 38.725993,
+      "lon": -76.66199,
+      "lines": ["Orange"],
+      "platformIds": ["209359"],
+      "departureRouteIds": ["8655"]
+    },
+    {
+      "id": "fox-run",
+      "schematicId": "fox-run",
+      "name": "Fox Run Center",
+      "lat": 38.554338,
+      "lon": -76.593893,
+      "lines": ["Blue", "Green", "Pink", "White"],
+      "platformIds": ["209334", "209341", "209342"],
+      "departureRouteIds": ["8653", "8654", "8656", "8657"]
+    },
+    {
+      "id": "209391",
+      "schematicId": "holiday-inn",
+      "name": "Holiday Inn (Solomons)",
+      "lat": 38.337113942,
+      "lon": -76.464341934,
+      "lines": ["Blue", "Gold", "Yellow"],
+      "platformIds": ["209391"],
+      "departureRouteIds": ["8657", "8658", "8659"]
+    },
+    {
+      "id": "209365",
+      "schematicId": "huntingtown",
+      "name": "Huntingtown Rd. at 4-Way Stop",
+      "lat": 38.625494,
+      "lon": -76.633572,
+      "lines": ["Orange"],
+      "platformIds": ["209365"],
+      "departureRouteIds": ["8655"]
+    },
+    {
+      "id": "209434",
+      "schematicId": "little-cove",
+      "name": "Little Cove Point Rd.",
+      "lat": 38.380338,
+      "lon": -76.410518,
+      "lines": ["Gold"],
+      "platformIds": ["209434"],
+      "departureRouteIds": ["8659"]
+    },
+    {
+      "id": "209448",
+      "schematicId": "lusby-giant",
+      "name": "Lusby Hills Shopping Center",
+      "lat": 38.374222593,
+      "lon": -76.441891656,
+      "lines": ["Blue", "Gold", "Yellow"],
+      "platformIds": ["209448"],
+      "departureRouteIds": ["8659"]
+    },
+    {
+      "id": "market-square",
+      "schematicId": "market-square",
+      "name": "Market Square",
+      "lat": 38.556237,
+      "lon": -76.598994,
+      "lines": ["Blue", "Green", "Pink", "White"],
+      "platformIds": ["209337", "209340"],
+      "departureRouteIds": ["8653", "8654", "8656", "8657"]
+    },
+    {
+      "id": "209328",
+      "schematicId": "old-field",
+      "name": "Old Field Lane",
+      "lat": 38.535954724,
+      "lon": -76.581163696,
+      "lines": ["Green", "White"],
+      "platformIds": ["209328"],
+      "departureRouteIds": ["8653", "8654"]
+    },
+    {
+      "id": "209395",
+      "schematicId": "southern-pines",
+      "name": "Southern Pines Community Center",
+      "lat": 38.380554948,
+      "lon": -76.437242252,
+      "lines": ["Blue", "Gold"],
+      "platformIds": ["209395"],
+      "departureRouteIds": ["8657", "8658", "8659"]
+    },
+    {
+      "id": "st-leonard",
+      "schematicId": "st-leonard",
+      "name": "St. Leonard",
+      "lat": 38.473593,
+      "lon": -76.506319,
+      "lines": ["Blue"],
+      "platformIds": ["209387", "209397"],
+      "departureRouteIds": ["8657"]
+    },
+    {
+      "id": "sunderland",
+      "schematicId": "sunderland",
+      "name": "Sunderland Park and Ride",
+      "lat": 38.664517,
+      "lon": -76.604327,
+      "lines": ["Orange", "Pink"],
+      "platformIds": ["209348", "213455"],
+      "departureRouteIds": ["8655", "8656"]
+    },
+    {
+      "id": "209386",
+      "schematicId": "thomas-johnson",
+      "name": "Thomas Johnson Rd. (Solomons)",
+      "lat": 38.33155115,
+      "lon": -76.465399339,
+      "lines": ["Blue"],
+      "platformIds": ["209386"],
+      "departureRouteIds": ["8657"]
+    },
+    {
+      "id": "209323",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 38.541079,
+      "lon": -76.59087,
+      "lines": ["Blue", "Green", "Pink", "White"],
+      "platformIds": ["209323"],
+      "departureRouteIds": ["8653", "8654", "8656", "8657"]
+    },
+    {
+      "id": "white-sands",
+      "schematicId": "white-sands",
+      "name": "White Sands Dr.",
+      "lat": 38.427203,
+      "lon": -76.463952,
+      "lines": ["Blue", "Yellow"],
+      "platformIds": ["209384", "209396"],
+      "departureRouteIds": ["8657", "8658"]
+    }
+  ]
+}

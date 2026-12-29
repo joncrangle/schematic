@@ -1,5 +1,45 @@
 const WALL_CLOCK = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})$/;
 
+const QUARTER_HOUR = 900_000;
+const MAX_OFFSETS = 4_096;
+
+interface Zone {
+  readonly formatter: Intl.DateTimeFormat;
+  readonly offsets: Map<number, number>;
+}
+const zones = new Map<string, Zone>();
+
+/** Building and running a formatter is slow, and an offset only changes on a quarter hour. */
+function zoneOffset(timeZone: string, epoch: number): number {
+  let zone = zones.get(timeZone);
+  if (!zone) {
+    const formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      hourCycle: "h23",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+    zone = { formatter, offsets: new Map() };
+    zones.set(timeZone, zone);
+  }
+  const start = Math.floor(epoch / QUARTER_HOUR) * QUARTER_HOUR;
+  let offset = zone.offsets.get(start);
+  if (offset === undefined) {
+    const parts = Object.fromEntries(
+      zone.formatter.formatToParts(start).map(({ type, value }) => [type, Number(value)]),
+    );
+    const { year, month, day, hour, minute, second } = parts;
+    offset = Date.UTC(year, month - 1, day, hour, minute, second) - start;
+    if (zone.offsets.size >= MAX_OFFSETS) zone.offsets.clear();
+    zone.offsets.set(start, offset);
+  }
+  return offset;
+}
+
 /** Resolves an offset-free local `YYYY-MM-DD HH:MM:SS` in an IANA zone, including DST. */
 export function parseWallClock(value: string, timeZone: string, near?: number): number {
   const match = WALL_CLOCK.exec(value);
@@ -8,22 +48,7 @@ export function parseWallClock(value: string, timeZone: string, near?: number): 
   const target = Date.UTC(year, month - 1, day, hour, minute, second);
   if (new Date(target).toISOString().slice(0, 19).replace("T", " ") !== value)
     throw new Error(`Invalid local time: ${value}`);
-  const formatter = new Intl.DateTimeFormat("en-US", {
-    timeZone,
-    hourCycle: "h23",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  });
-  const asUtc = (epoch: number) => {
-    const parts = Object.fromEntries(
-      formatter.formatToParts(epoch).map(({ type, value: part }) => [type, Number(part)]),
-    );
-    return Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
-  };
+  const asUtc = (epoch: number) => epoch + zoneOffset(timeZone, epoch);
   let candidate = target;
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const next = target - (asUtc(candidate) - candidate);

@@ -1,4 +1,26 @@
+import viaMetropolitanTransitManifestRaw from "./us/tx/via-metropolitan-transit/manifest.json";
+import viaMetropolitanTransitSchematicRaw from "./us/tx/via-metropolitan-transit/schematic.json";
+import lavtaWheelsManifestRaw from "./us/ca/lavta-wheels/manifest.json";
+import lavtaWheelsSchematicRaw from "./us/ca/lavta-wheels/schematic.json";
+import abqRideManifestRaw from "./us/nm/abq-ride/manifest.json";
+import abqRideSchematicRaw from "./us/nm/abq-ride/schematic.json";
+import miamiDadeTransitManifestRaw from "./us/fl/miami-dade-transit/manifest.json";
+import miamiDadeTransitSchematicRaw from "./us/fl/miami-dade-transit/schematic.json";
+import mtaMarylandCommuterBusManifestRaw from "./us/md/mta-maryland-commuter-bus/manifest.json";
+import mtaMarylandCommuterBusSchematicRaw from "./us/md/mta-maryland-commuter-bus/schematic.json";
+import mtaMarylandMetroManifestRaw from "./us/md/mta-maryland-metro/manifest.json";
+import mtaMarylandMetroSchematicRaw from "./us/md/mta-maryland-metro/schematic.json";
+import mtaMarylandLightRailManifestRaw from "./us/md/mta-maryland-light-rail/manifest.json";
+import mtaMarylandLightRailSchematicRaw from "./us/md/mta-maryland-light-rail/schematic.json";
+import mtaMarylandManifestRaw from "./us/md/mta-maryland/manifest.json";
+import mtaMarylandSchematicRaw from "./us/md/mta-maryland/schematic.json";
+import capitalTransitJuneauManifestRaw from "./us/ak/capital-transit-juneau/manifest.json";
+import capitalTransitJuneauSchematicRaw from "./us/ak/capital-transit-juneau/schematic.json";
+import dartFirstStateManifestRaw from "./us/de/dart-first-state/manifest.json";
+import dartFirstStateSchematicRaw from "./us/de/dart-first-state/schematic.json";
 import mckinneyAvenueStreetcarManifestRaw from "./us/tx/mckinney-avenue-streetcar/manifest.json";
+import riversideTransitManifestRaw from "./us/ca/riverside-transit/manifest.json";
+import riversideTransitSchematicRaw from "./us/ca/riverside-transit/schematic.json";
 import mckinneyAvenueStreetcarSchematicRaw from "./us/tx/mckinney-avenue-streetcar/schematic.json";
 import appalcartManifestRaw from "./us/nc/appalcart/manifest.json";
 import appalcartSchematicRaw from "./us/nc/appalcart/schematic.json";
@@ -14,6 +36,10 @@ import kingsportAreaTransitManifestRaw from "./us/tn/kingsport-area-transit/mani
 import kingsportAreaTransitSchematicRaw from "./us/tn/kingsport-area-transit/schematic.json";
 import elPasoEtaManifestRaw from "./us/tx/el-paso-eta/manifest.json";
 import elPasoEtaSchematicRaw from "./us/tx/el-paso-eta/schematic.json";
+import septaManifestRaw from "./us/pa/septa/manifest.json";
+import septaSchematicRaw from "./us/pa/septa/schematic.json";
+import septaRegionalRailManifestRaw from "./us/pa/septa-regional-rail/manifest.json";
+import septaRegionalRailSchematicRaw from "./us/pa/septa-regional-rail/schematic.json";
 import pittsburghRegionalTransitManifestRaw from "./us/pa/pittsburgh-regional-transit/manifest.json";
 import pittsburghRegionalTransitSchematicRaw from "./us/pa/pittsburgh-regional-transit/schematic.json";
 import metroStlManifestRaw from "./us/mo/metro-stl/manifest.json";
@@ -36,6 +62,8 @@ import pathManifestRaw from "./us/nj/path/manifest.json";
 import pathSchematicRaw from "./us/nj/path/schematic.json";
 import ucatManifestRaw from "./us/ny/ucat/manifest.json";
 import ucatSchematicRaw from "./us/ny/ucat/schematic.json";
+import downtownConnectionManifestRaw from "./us/ny/downtown-connection/manifest.json";
+import downtownConnectionSchematicRaw from "./us/ny/downtown-connection/schematic.json";
 import dutchessCountyTransitManifestRaw from "./us/ny/dutchess-county-transit/manifest.json";
 import dutchessCountyTransitSchematicRaw from "./us/ny/dutchess-county-transit/schematic.json";
 import metroNorthManifestRaw from "./us/ny/metro-north/manifest.json";
@@ -76,6 +104,10 @@ import emtaManifestRaw from "./us/pa/emta/manifest.json";
 import emtaSchematicRaw from "./us/pa/emta/schematic.json";
 import suffolkCountyTransitManifestRaw from "./us/ny/suffolk-county-transit/manifest.json";
 import suffolkCountyTransitSchematicRaw from "./us/ny/suffolk-county-transit/schematic.json";
+import ctaManifestRaw from "./us/il/cta/manifest.json";
+import ctaSchematicRaw from "./us/il/cta/schematic.json";
+import metraManifestRaw from "./us/il/metra/manifest.json";
+import metraSchematicRaw from "./us/il/metra/schematic.json";
 import madisonCountyTransitManifestRaw from "./us/il/madison-county-transit/manifest.json";
 import madisonCountyTransitSchematicRaw from "./us/il/madison-county-transit/schematic.json";
 import heleOnManifestRaw from "./us/hi/hele-on/manifest.json";
@@ -96,8 +128,12 @@ import montebelloBusLinesManifestRaw from "./us/ca/montebello-bus-lines/manifest
 import montebelloBusLinesSchematicRaw from "./us/ca/montebello-bus-lines/schematic.json";
 import norwalkTransitSystemCaManifestRaw from "./us/ca/norwalk-transit-system-ca/manifest.json";
 import norwalkTransitSystemCaSchematicRaw from "./us/ca/norwalk-transit-system-ca/schematic.json";
+import downeyLinkManifestRaw from "./us/ca/downey-link/manifest.json";
+import downeyLinkSchematicRaw from "./us/ca/downey-link/schematic.json";
 import kauaiBusManifestRaw from "./us/hi/kauai-bus/manifest.json";
 import kauaiBusSchematicRaw from "./us/hi/kauai-bus/schematic.json";
+import theBusOahuManifestRaw from "./us/hi/thebus-oahu/manifest.json";
+import theBusOahuSchematicRaw from "./us/hi/thebus-oahu/schematic.json";
 import tcatManifestRaw from "./us/ny/tcat/manifest.json";
 import tcatSchematicRaw from "./us/ny/tcat/schematic.json";
 import dartDesMoinesManifestRaw from "./us/ia/dart-des-moines/manifest.json";
@@ -108,12 +144,16 @@ import altoonaAmtranManifestRaw from "./us/pa/altoona-amtran/manifest.json";
 import altoonaAmtranSchematicRaw from "./us/pa/altoona-amtran/schematic.json";
 import bloomingtonTransitManifestRaw from "./us/in/bloomington-transit/manifest.json";
 import bloomingtonTransitSchematicRaw from "./us/in/bloomington-transit/schematic.json";
+import greaterLafayetteCitybusManifestRaw from "./us/in/greater-lafayette-citybus/manifest.json";
+import greaterLafayetteCitybusSchematicRaw from "./us/in/greater-lafayette-citybus/schematic.json";
 import indygoManifestRaw from "./us/in/indygo/manifest.json";
 import indygoSchematicRaw from "./us/in/indygo/schematic.json";
 import valleyMetroRoanokeManifestRaw from "./us/va/valley-metro-roanoke/manifest.json";
 import valleyMetroRoanokeSchematicRaw from "./us/va/valley-metro-roanoke/schematic.json";
 import suffolkTransitManifestRaw from "./us/va/suffolk-transit/manifest.json";
 import suffolkTransitSchematicRaw from "./us/va/suffolk-transit/schematic.json";
+import gltcLynchburgManifestRaw from "./us/va/gltc-lynchburg/manifest.json";
+import gltcLynchburgSchematicRaw from "./us/va/gltc-lynchburg/schematic.json";
 import charlottesvilleAreaTransitManifestRaw from "./us/va/charlottesville-area-transit/manifest.json";
 import charlottesvilleAreaTransitSchematicRaw from "./us/va/charlottesville-area-transit/schematic.json";
 import gotriangleManifestRaw from "./us/nc/gotriangle/manifest.json";
@@ -134,6 +174,12 @@ import spaceCoastAreaTransitManifestRaw from "./us/fl/space-coast-area-transit/m
 import spaceCoastAreaTransitSchematicRaw from "./us/fl/space-coast-area-transit/schematic.json";
 import tracerManifestRaw from "./us/ca/tracer/manifest.json";
 import tracerSchematicRaw from "./us/ca/tracer/schematic.json";
+import riocManifestRaw from "./us/ny/rioc/manifest.json";
+import riocSchematicRaw from "./us/ny/rioc/schematic.json";
+import towsonLoopManifestRaw from "./us/md/towson-loop/manifest.json";
+import towsonLoopSchematicRaw from "./us/md/towson-loop/schematic.json";
+import mvgoManifestRaw from "./us/ca/mvgo/manifest.json";
+import mvgoSchematicRaw from "./us/ca/mvgo/schematic.json";
 import votranManifestRaw from "./us/fl/votran/manifest.json";
 import votranSchematicRaw from "./us/fl/votran/schematic.json";
 import citrusConnectionManifestRaw from "./us/fl/citrus-connection/manifest.json";
@@ -144,8 +190,12 @@ import cartaManifestRaw from "./us/sc/carta/manifest.json";
 import cartaSchematicRaw from "./us/sc/carta/schematic.json";
 import catbusManifestRaw from "./us/sc/catbus/manifest.json";
 import catbusSchematicRaw from "./us/sc/catbus/schematic.json";
+import peeDeeRtaManifestRaw from "./us/sc/pee-dee-rta/manifest.json";
+import peeDeeRtaSchematicRaw from "./us/sc/pee-dee-rta/schematic.json";
 import jumpAroundCarsonManifestRaw from "./us/nv/jump-around-carson/manifest.json";
 import jumpAroundCarsonSchematicRaw from "./us/nv/jump-around-carson/schematic.json";
+import tahoeTransportationManifestRaw from "./us/nv/tahoe-transportation/manifest.json";
+import tahoeTransportationSchematicRaw from "./us/nv/tahoe-transportation/schematic.json";
 import mountainRidesManifestRaw from "./us/id/mountain-rides/manifest.json";
 import mountainRidesSchematicRaw from "./us/id/mountain-rides/schematic.json";
 import fairfaxCueManifestRaw from "./us/va/fairfax-cue/manifest.json";
@@ -174,8 +224,12 @@ import gopascoManifestRaw from "./us/fl/gopasco/manifest.json";
 import gopascoSchematicRaw from "./us/fl/gopasco/schematic.json";
 import hernandoCountyThebusManifestRaw from "./us/fl/hernando-county-thebus/manifest.json";
 import hernandoCountyThebusSchematicRaw from "./us/fl/hernando-county-thebus/schematic.json";
+import browardCountyTransitManifestRaw from "./us/fl/broward-county-transit/manifest.json";
+import browardCountyTransitSchematicRaw from "./us/fl/broward-county-transit/schematic.json";
 import palmTranManifestRaw from "./us/fl/palm-tran/manifest.json";
 import palmTranSchematicRaw from "./us/fl/palm-tran/schematic.json";
+import stLucieArtManifestRaw from "./us/fl/st-lucie-art/manifest.json";
+import stLucieArtSchematicRaw from "./us/fl/st-lucie-art/schematic.json";
 import foothillTransitManifestRaw from "./us/ca/foothill-transit/manifest.json";
 import foothillTransitSchematicRaw from "./us/ca/foothill-transit/schematic.json";
 import victorValleyTransitManifestRaw from "./us/ca/victor-valley-transit/manifest.json";
@@ -184,6 +238,10 @@ import ladotManifestRaw from "./us/ca/ladot/manifest.json";
 import ladotSchematicRaw from "./us/ca/ladot/schematic.json";
 import clovisTransitManifestRaw from "./us/ca/clovis-transit/manifest.json";
 import clovisTransitSchematicRaw from "./us/ca/clovis-transit/schematic.json";
+import kingsAreaRuralTransitManifestRaw from "./us/ca/kings-area-rural-transit/manifest.json";
+import kingsAreaRuralTransitSchematicRaw from "./us/ca/kings-area-rural-transit/schematic.json";
+import triDeltaTransitManifestRaw from "./us/ca/tri-delta-transit/manifest.json";
+import triDeltaTransitSchematicRaw from "./us/ca/tri-delta-transit/schematic.json";
 import sloRtaManifestRaw from "./us/ca/slo-rta/manifest.json";
 import sloRtaSchematicRaw from "./us/ca/slo-rta/schematic.json";
 import soltransManifestRaw from "./us/ca/soltrans/manifest.json";
@@ -236,6 +294,8 @@ import brandonManifestRaw from "./ca/mb/brandon/manifest.json";
 import brandonSchematicRaw from "./ca/mb/brandon/schematic.json";
 import lethbridgeManifestRaw from "./ca/ab/lethbridge/manifest.json";
 import lethbridgeSchematicRaw from "./ca/ab/lethbridge/schematic.json";
+import masonCityTransitManifestRaw from "./us/ia/mason-city-transit/manifest.json";
+import masonCityTransitSchematicRaw from "./us/ia/mason-city-transit/schematic.json";
 import theJuleManifestRaw from "./us/ia/the-jule/manifest.json";
 import theJuleSchematicRaw from "./us/ia/the-jule/schematic.json";
 import puebloTransitManifestRaw from "./us/co/pueblo-transit/manifest.json";
@@ -535,6 +595,8 @@ import eauClaireTransitManifestRaw from "./us/wi/eau-claire-transit/manifest.jso
 import eauClaireTransitSchematicRaw from "./us/wi/eau-claire-transit/schematic.json";
 import metraColumbusManifestRaw from "./us/ga/metra-columbus/manifest.json";
 import metraColumbusSchematicRaw from "./us/ga/metra-columbus/schematic.json";
+import rideGwinnettManifestRaw from "./us/ga/ride-gwinnett/manifest.json";
+import rideGwinnettSchematicRaw from "./us/ga/ride-gwinnett/schematic.json";
 import cobblincManifestRaw from "./us/ga/cobblinc/manifest.json";
 import cobblincSchematicRaw from "./us/ga/cobblinc/schematic.json";
 import wilsonvilleSmartManifestRaw from "./us/or/wilsonville-smart/manifest.json";
@@ -605,6 +667,8 @@ import winstonSalemTransitManifestRaw from "./us/nc/winston-salem-transit/manife
 import winstonSalemTransitSchematicRaw from "./us/nc/winston-salem-transit/schematic.json";
 import wegoManifestRaw from "./us/tn/wego/manifest.json";
 import wegoSchematicRaw from "./us/tn/wego/schematic.json";
+import bigBlueBusManifestRaw from "./us/ca/big-blue-bus/manifest.json";
+import bigBlueBusSchematicRaw from "./us/ca/big-blue-bus/schematic.json";
 import culverCitybusManifestRaw from "./us/ca/culver-citybus/manifest.json";
 import culverCitybusSchematicRaw from "./us/ca/culver-citybus/schematic.json";
 import calabasasTransitManifestRaw from "./us/ca/calabasas-transit/manifest.json";
@@ -617,12 +681,16 @@ import rosevilleTransitManifestRaw from "./us/ca/roseville-transit/manifest.json
 import rosevilleTransitSchematicRaw from "./us/ca/roseville-transit/schematic.json";
 import butteBLineManifestRaw from "./us/ca/butte-b-line/manifest.json";
 import butteBLineSchematicRaw from "./us/ca/butte-b-line/schematic.json";
+import westcatManifestRaw from "./us/ca/westcat/manifest.json";
+import westcatSchematicRaw from "./us/ca/westcat/schematic.json";
 import westHollywoodCitylineManifestRaw from "./us/ca/west-hollywood-cityline/manifest.json";
 import westHollywoodCitylineSchematicRaw from "./us/ca/west-hollywood-cityline/schematic.json";
 import uclaBruinbusManifestRaw from "./us/ca/ucla-bruinbus/manifest.json";
 import uclaBruinbusSchematicRaw from "./us/ca/ucla-bruinbus/schematic.json";
 import akronMetroManifestRaw from "./us/oh/akron-metro/manifest.json";
 import akronMetroSchematicRaw from "./us/oh/akron-metro/schematic.json";
+import laMetroRailManifestRaw from "./us/ca/la-metro-rail/manifest.json";
+import laMetroRailSchematicRaw from "./us/ca/la-metro-rail/schematic.json";
 import octaManifestRaw from "./us/ca/octa/manifest.json";
 import octaSchematicRaw from "./us/ca/octa/schematic.json";
 import rtcWashoeManifestRaw from "./us/nv/rtc-washoe/manifest.json";
@@ -633,12 +701,20 @@ import cttransitManifestRaw from "./us/ct/cttransit/manifest.json";
 import cttransitSchematicRaw from "./us/ct/cttransit/schematic.json";
 import hartManifestRaw from "./us/fl/hart/manifest.json";
 import hartSchematicRaw from "./us/fl/hart/schematic.json";
+import mbtaManifestRaw from "./us/ma/mbta/manifest.json";
+import mbtaSchematicRaw from "./us/ma/mbta/schematic.json";
 import pvtaManifestRaw from "./us/ma/pvta/manifest.json";
 import pvtaSchematicRaw from "./us/ma/pvta/schematic.json";
 import torranceTransitManifestRaw from "./us/ca/torrance-transit/manifest.json";
 import torranceTransitSchematicRaw from "./us/ca/torrance-transit/schematic.json";
 import metrolinkTulsaManifestRaw from "./us/ok/metrolink-tulsa/manifest.json";
 import metrolinkTulsaSchematicRaw from "./us/ok/metrolink-tulsa/schematic.json";
+import wichitaTransitManifestRaw from "./us/ks/wichita-transit/manifest.json";
+import wichitaTransitSchematicRaw from "./us/ks/wichita-transit/schematic.json";
+import memphisMataManifestRaw from "./us/tn/memphis-mata/manifest.json";
+import memphisMataSchematicRaw from "./us/tn/memphis-mata/schematic.json";
+import corpusChristiRtaManifestRaw from "./us/tx/corpus-christi-rta/manifest.json";
+import corpusChristiRtaSchematicRaw from "./us/tx/corpus-christi-rta/schematic.json";
 import intercityTransitManifestRaw from "./us/wa/intercity-transit/manifest.json";
 import intercityTransitSchematicRaw from "./us/wa/intercity-transit/schematic.json";
 import seattleStreetcarManifestRaw from "./us/wa/seattle-streetcar/manifest.json";
@@ -653,8 +729,12 @@ import sunMetroManifestRaw from "./us/tx/sun-metro/manifest.json";
 import sunMetroSchematicRaw from "./us/tx/sun-metro/schematic.json";
 import riptaManifestRaw from "./us/ri/ripta/manifest.json";
 import riptaSchematicRaw from "./us/ri/ripta/schematic.json";
+import washingtonStateFerriesManifestRaw from "./us/wa/washington-state-ferries/manifest.json";
+import washingtonStateFerriesSchematicRaw from "./us/wa/washington-state-ferries/schematic.json";
 import yakimaTransitManifestRaw from "./us/wa/yakima-transit/manifest.json";
 import yakimaTransitSchematicRaw from "./us/wa/yakima-transit/schematic.json";
+import soundTransitRailManifestRaw from "./us/wa/sound-transit-rail/manifest.json";
+import soundTransitRailSchematicRaw from "./us/wa/sound-transit-rail/schematic.json";
 import stExpressManifestRaw from "./us/wa/st-express/manifest.json";
 import stExpressSchematicRaw from "./us/wa/st-express/schematic.json";
 import communityTransitManifestRaw from "./us/wa/community-transit/manifest.json";
@@ -667,6 +747,18 @@ import dashAlexandriaManifestRaw from "./us/va/dash-alexandria/manifest.json";
 import dashAlexandriaSchematicRaw from "./us/va/dash-alexandria/schematic.json";
 import vreManifestRaw from "./us/va/vre/manifest.json";
 import vreSchematicRaw from "./us/va/vre/schematic.json";
+import sanDiegoMtsManifestRaw from "./us/ca/san-diego-mts/manifest.json";
+import sanDiegoMtsSchematicRaw from "./us/ca/san-diego-mts/schematic.json";
+import sfMuniManifestRaw from "./us/ca/sf-muni/manifest.json";
+import sfMuniSchematicRaw from "./us/ca/sf-muni/schematic.json";
+import goldenGateTransitManifestRaw from "./us/ca/golden-gate-transit/manifest.json";
+import goldenGateTransitSchematicRaw from "./us/ca/golden-gate-transit/schematic.json";
+import marinTransitManifestRaw from "./us/ca/marin-transit/manifest.json";
+import marinTransitSchematicRaw from "./us/ca/marin-transit/schematic.json";
+import metrolinkManifestRaw from "./us/ca/metrolink/manifest.json";
+import metrolinkSchematicRaw from "./us/ca/metrolink/schematic.json";
+import santaClaraVtaManifestRaw from "./us/ca/santa-clara-vta/manifest.json";
+import santaClaraVtaSchematicRaw from "./us/ca/santa-clara-vta/schematic.json";
 import bartManifestRaw from "./us/ca/bart/manifest.json";
 import bartSchematicRaw from "./us/ca/bart/schematic.json";
 import champaignUrbanaMtdManifestRaw from "./us/il/champaign-urbana-mtd/manifest.json";
@@ -675,6 +767,8 @@ import dekalbPublicTransitManifestRaw from "./us/il/dekalb-public-transit/manife
 import dekalbPublicTransitSchematicRaw from "./us/il/dekalb-public-transit/schematic.json";
 import danvilleMassTransitManifestRaw from "./us/il/danville-mass-transit/manifest.json";
 import danvilleMassTransitSchematicRaw from "./us/il/danville-mass-transit/schematic.json";
+import acTransitManifestRaw from "./us/ca/ac-transit/manifest.json";
+import acTransitSchematicRaw from "./us/ca/ac-transit/schematic.json";
 import sfBayFerryManifestRaw from "./us/ca/sf-bay-ferry/manifest.json";
 import sfBayFerrySchematicRaw from "./us/ca/sf-bay-ferry/schematic.json";
 import samtransManifestRaw from "./us/ca/samtrans/manifest.json";
@@ -745,6 +839,8 @@ import reddingAreaBusAuthorityManifestRaw from "./us/ca/redding-area-bus-authori
 import reddingAreaBusAuthoritySchematicRaw from "./us/ca/redding-area-bus-authority/schematic.json";
 import goldCountryStageManifestRaw from "./us/ca/gold-country-stage/manifest.json";
 import goldCountryStageSchematicRaw from "./us/ca/gold-country-stage/schematic.json";
+import mendocinoTransitManifestRaw from "./us/ca/mendocino-transit/manifest.json";
+import mendocinoTransitSchematicRaw from "./us/ca/mendocino-transit/schematic.json";
 import maderaCountyConnectionManifestRaw from "./us/ca/madera-county-connection/manifest.json";
 import maderaCountyConnectionSchematicRaw from "./us/ca/madera-county-connection/schematic.json";
 import imperialValleyTransitManifestRaw from "./us/ca/imperial-valley-transit/manifest.json";
@@ -807,6 +903,8 @@ import philomathConnectionManifestRaw from "./us/or/philomath-connection/manifes
 import philomathConnectionSchematicRaw from "./us/or/philomath-connection/schematic.json";
 import grantCountyPeopleMoverManifestRaw from "./us/or/grant-county-people-mover/manifest.json";
 import grantCountyPeopleMoverSchematicRaw from "./us/or/grant-county-people-mover/schematic.json";
+import neoTransitManifestRaw from "./us/or/neo-transit/manifest.json";
+import neoTransitSchematicRaw from "./us/or/neo-transit/schematic.json";
 import lincolnCountyTransitManifestRaw from "./us/or/lincoln-county-transit/manifest.json";
 import lincolnCountyTransitSchematicRaw from "./us/or/lincoln-county-transit/schematic.json";
 import ketchikanTheBusManifestRaw from "./us/ak/ketchikan-the-bus/manifest.json";
@@ -839,6 +937,8 @@ import lasCrucesRoadrunnerManifestRaw from "./us/nm/las-cruces-roadrunner/manife
 import lasCrucesRoadrunnerSchematicRaw from "./us/nm/las-cruces-roadrunner/schematic.json";
 import ncrtdManifestRaw from "./us/nm/ncrtd/manifest.json";
 import ncrtdSchematicRaw from "./us/nm/ncrtd/schematic.json";
+import atomicCityTransitManifestRaw from "./us/nm/atomic-city-transit/manifest.json";
+import atomicCityTransitSchematicRaw from "./us/nm/atomic-city-transit/schematic.json";
 import beaverCountyTransitManifestRaw from "./us/pa/beaver-county-transit/manifest.json";
 import beaverCountyTransitSchematicRaw from "./us/pa/beaver-county-transit/schematic.json";
 import scrtdManifestRaw from "./us/nm/scrtd/manifest.json";
@@ -867,6 +967,8 @@ import anneArundelTransitManifestRaw from "./us/md/anne-arundel-transit/manifest
 import anneArundelTransitSchematicRaw from "./us/md/anne-arundel-transit/schematic.json";
 import shoreTransitManifestRaw from "./us/md/shore-transit/manifest.json";
 import shoreTransitSchematicRaw from "./us/md/shore-transit/schematic.json";
+import wmataBusManifestRaw from "./us/dc/wmata-bus/manifest.json";
+import wmataBusSchematicRaw from "./us/dc/wmata-bus/schematic.json";
 import wmataRailManifestRaw from "./us/dc/wmata-rail/manifest.json";
 import wmataRailSchematicRaw from "./us/dc/wmata-rail/schematic.json";
 import rideOnManifestRaw from "./us/md/ride-on/manifest.json";
@@ -881,6 +983,8 @@ import humboldtTransitManifestRaw from "./us/ca/humboldt-transit/manifest.json";
 import humboldtTransitSchematicRaw from "./us/ca/humboldt-transit/schematic.json";
 import santaCruzMetroManifestRaw from "./us/ca/santa-cruz-metro/manifest.json";
 import santaCruzMetroSchematicRaw from "./us/ca/santa-cruz-metro/schematic.json";
+import nctdManifestRaw from "./us/ca/nctd/manifest.json";
+import nctdSchematicRaw from "./us/ca/nctd/schematic.json";
 import montereySalinasManifestRaw from "./us/ca/monterey-salinas-transit/manifest.json";
 import montereySalinasSchematicRaw from "./us/ca/monterey-salinas-transit/schematic.json";
 import santaRosaCityBusManifestRaw from "./us/ca/santa-rosa-citybus/manifest.json";
@@ -889,6 +993,8 @@ import sunLineManifestRaw from "./us/ca/sunline-transit/manifest.json";
 import sunLineSchematicRaw from "./us/ca/sunline-transit/schematic.json";
 import kingCountyMetroManifestRaw from "./us/wa/king-county-metro/manifest.json";
 import kingCountyMetroSchematicRaw from "./us/wa/king-county-metro/schematic.json";
+import ellensburgCentralTransitManifestRaw from "./us/wa/ellensburg-central-transit/manifest.json";
+import ellensburgCentralTransitSchematicRaw from "./us/wa/ellensburg-central-transit/schematic.json";
 import kitsapTransitManifestRaw from "./us/wa/kitsap-transit/manifest.json";
 import kitsapTransitSchematicRaw from "./us/wa/kitsap-transit/schematic.json";
 import everettTransitManifestRaw from "./us/wa/everett-transit/manifest.json";
@@ -943,6 +1049,8 @@ import wausauMetroRideManifestRaw from "./us/wi/wausau-metro-ride/manifest.json"
 import wausauMetroRideSchematicRaw from "./us/wi/wausau-metro-ride/schematic.json";
 import centralTransportationManifestRaw from "./us/wi/central-transportation/manifest.json";
 import centralTransportationSchematicRaw from "./us/wi/central-transportation/schematic.json";
+import madisonMetroManifestRaw from "./us/wi/madison-metro-transit/manifest.json";
+import madisonMetroSchematicRaw from "./us/wi/madison-metro-transit/schematic.json";
 import muskegonAreaTransitManifestRaw from "./us/mi/muskegon-area-transit/manifest.json";
 import muskegonAreaTransitSchematicRaw from "./us/mi/muskegon-area-transit/schematic.json";
 import macombGoWestManifestRaw from "./us/il/macomb-go-west/manifest.json";
@@ -969,6 +1077,8 @@ import tawcManifestRaw from "./us/pa/tawc/manifest.json";
 import tawcSchematicRaw from "./us/pa/tawc/schematic.json";
 import irvineConnectManifestRaw from "./us/ca/irvine-connect/manifest.json";
 import irvineConnectSchematicRaw from "./us/ca/irvine-connect/schematic.json";
+import arcadiaTransitManifestRaw from "./us/ca/arcadia-transit/manifest.json";
+import arcadiaTransitSchematicRaw from "./us/ca/arcadia-transit/schematic.json";
 import alhambraCommunityTransitManifestRaw from "./us/ca/alhambra-community-transit/manifest.json";
 import alhambraCommunityTransitSchematicRaw from "./us/ca/alhambra-community-transit/schematic.json";
 import lakewayTransitManifestRaw from "./us/tn/lakeway-transit/manifest.json";
@@ -977,6 +1087,8 @@ import newRiverTransitManifestRaw from "./us/wv/new-river-transit/manifest.json"
 import newRiverTransitSchematicRaw from "./us/wv/new-river-transit/schematic.json";
 import bisManTransitManifestRaw from "./us/nd/bis-man-transit/manifest.json";
 import bisManTransitSchematicRaw from "./us/nd/bis-man-transit/schematic.json";
+import matbusManifestRaw from "./us/nd/matbus/manifest.json";
+import matbusSchematicRaw from "./us/nd/matbus/schematic.json";
 import iuCampusBusManifestRaw from "./us/in/iu-campus-bus/manifest.json";
 import iuCampusBusSchematicRaw from "./us/in/iu-campus-bus/schematic.json";
 import watertownCitibusManifestRaw from "./us/ny/watertown-citibus/manifest.json";
@@ -1003,6 +1115,8 @@ import butlerTransitAuthorityManifestRaw from "./us/pa/butler-transit-authority/
 import butlerTransitAuthoritySchematicRaw from "./us/pa/butler-transit-authority/schematic.json";
 import oleanAreaTransitSystemManifestRaw from "./us/ny/olean-area-transit-system/manifest.json";
 import oleanAreaTransitSystemSchematicRaw from "./us/ny/olean-area-transit-system/schematic.json";
+import oswegoCountyPublicTransitManifestRaw from "./us/ny/oswego-county-public-transit/manifest.json";
+import oswegoCountyPublicTransitSchematicRaw from "./us/ny/oswego-county-public-transit/schematic.json";
 import detroitDdotManifestRaw from "./us/mi/detroit-ddot/manifest.json";
 import detroitDdotSchematicRaw from "./us/mi/detroit-ddot/schematic.json";
 import citibusManifestRaw from "./us/tx/citibus/manifest.json";
@@ -1011,6 +1125,38 @@ import sanJoaquinRtdManifestRaw from "./us/ca/san-joaquin-rtd/manifest.json";
 import sanJoaquinRtdSchematicRaw from "./us/ca/san-joaquin-rtd/schematic.json";
 import theRideManifestRaw from "./us/mi/theride/manifest.json";
 import theRideSchematicRaw from "./us/mi/theride/schematic.json";
+import lrtaManifestRaw from "./us/ma/lrta/manifest.json";
+import lrtaSchematicRaw from "./us/ma/lrta/schematic.json";
+import communityConnectorManifestRaw from "./us/me/community-connector/manifest.json";
+import communityConnectorSchematicRaw from "./us/me/community-connector/schematic.json";
+import jtranManifestRaw from "./us/ms/jtran/manifest.json";
+import jtranSchematicRaw from "./us/ms/jtran/schematic.json";
+import lawtonTransitManifestRaw from "./us/ok/lawton-transit/manifest.json";
+import lawtonTransitSchematicRaw from "./us/ok/lawton-transit/schematic.json";
+import paducahTransitManifestRaw from "./us/ky/paducah-transit/manifest.json";
+import paducahTransitSchematicRaw from "./us/ky/paducah-transit/schematic.json";
+import southClackamasManifestRaw from "./us/or/south-clackamas/manifest.json";
+import southClackamasSchematicRaw from "./us/or/south-clackamas/schematic.json";
+import ecatManifestRaw from "./us/fl/ecat/manifest.json";
+import ecatSchematicRaw from "./us/fl/ecat/schematic.json";
+import siouxCityTransitManifestRaw from "./us/ia/sioux-city-transit/manifest.json";
+import siouxCityTransitSchematicRaw from "./us/ia/sioux-city-transit/schematic.json";
+import spotBusManifestRaw from "./us/id/spot-bus/manifest.json";
+import spotBusSchematicRaw from "./us/id/spot-bus/schematic.json";
+import coastManifestRaw from "./us/nh/coast/manifest.json";
+import coastSchematicRaw from "./us/nh/coast/schematic.json";
+import lexpressManifestRaw from "./us/ma/lexpress/manifest.json";
+import lexpressSchematicRaw from "./us/ma/lexpress/schematic.json";
+import uchraManifestRaw from "./us/tn/uchra/manifest.json";
+import uchraSchematicRaw from "./us/tn/uchra/schematic.json";
+import ezrideManifestRaw from "./us/ma/ezride/manifest.json";
+import ezrideSchematicRaw from "./us/ma/ezride/schematic.json";
+import jasperTransitManifestRaw from "./ca/ab/jasper-transit/manifest.json";
+import jasperTransitSchematicRaw from "./ca/ab/jasper-transit/schematic.json";
+import gatraManifestRaw from "./us/ma/gatra/manifest.json";
+import gatraSchematicRaw from "./us/ma/gatra/schematic.json";
+import rochesterPublicTransitManifestRaw from "./us/mn/rochester-public-transit/manifest.json";
+import rochesterPublicTransitSchematicRaw from "./us/mn/rochester-public-transit/schematic.json";
 import worcesterWrtaManifestRaw from "./us/ma/worcester-wrta/manifest.json";
 import worcesterWrtaSchematicRaw from "./us/ma/worcester-wrta/schematic.json";
 import suntranManifestRaw from "./us/ut/suntran/manifest.json";
@@ -1019,6 +1165,62 @@ import citilinkFortWayneManifestRaw from "./us/in/citilink-fort-wayne/manifest.j
 import citilinkFortWayneSchematicRaw from "./us/in/citilink-fort-wayne/schematic.json";
 import centroManifestRaw from "./us/ny/centro/manifest.json";
 import centroSchematicRaw from "./us/ny/centro/schematic.json";
+import brocktonBatManifestRaw from "./us/ma/brockton-bat/manifest.json";
+import brocktonBatSchematicRaw from "./us/ma/brockton-bat/schematic.json";
+import ridesMtdManifestRaw from "./us/il/rides-mtd/manifest.json";
+import ridesMtdSchematicRaw from "./us/il/rides-mtd/schematic.json";
+import galesburgTransitManifestRaw from "./us/il/galesburg-transit/manifest.json";
+import galesburgTransitSchematicRaw from "./us/il/galesburg-transit/schematic.json";
+import calvertCountyTransitManifestRaw from "./us/md/calvert-county-transit/manifest.json";
+import calvertCountyTransitSchematicRaw from "./us/md/calvert-county-transit/schematic.json";
+import dunnCountyTransitManifestRaw from "./us/wi/dunn-county-transit/manifest.json";
+import dunnCountyTransitSchematicRaw from "./us/wi/dunn-county-transit/schematic.json";
+import frtaManifestRaw from "./us/ma/frta/manifest.json";
+import frtaSchematicRaw from "./us/ma/frta/schematic.json";
+import longBeachTransitManifestRaw from "./us/ca/long-beach-transit/manifest.json";
+import longBeachTransitSchematicRaw from "./us/ca/long-beach-transit/schematic.json";
+import suntranTucsonManifestRaw from "./us/az/suntran-tucson/manifest.json";
+import suntranTucsonSchematicRaw from "./us/az/suntran-tucson/schematic.json";
+import youngstownWrtaManifestRaw from "./us/oh/youngstown-wrta/manifest.json";
+import youngstownWrtaSchematicRaw from "./us/oh/youngstown-wrta/schematic.json";
+import townAndCountryTransitManifestRaw from "./us/pa/town-and-country-transit/manifest.json";
+import townAndCountryTransitSchematicRaw from "./us/pa/town-and-country-transit/schematic.json";
+import interurbanTrolleyManifestRaw from "./us/in/interurban-trolley/manifest.json";
+import interurbanTrolleySchematicRaw from "./us/in/interurban-trolley/schematic.json";
+import linkTransitBurlingtonManifestRaw from "./us/nc/link-transit-burlington/manifest.json";
+import linkTransitBurlingtonSchematicRaw from "./us/nc/link-transit-burlington/schematic.json";
+import theWaveMobileManifestRaw from "./us/al/the-wave-mobile/manifest.json";
+import theWaveMobileSchematicRaw from "./us/al/the-wave-mobile/schematic.json";
+import franklinTransitManifestRaw from "./us/tn/franklin-transit/manifest.json";
+import franklinTransitSchematicRaw from "./us/tn/franklin-transit/schematic.json";
+import ocalaSuntranManifestRaw from "./us/fl/ocala-suntran/manifest.json";
+import ocalaSuntranSchematicRaw from "./us/fl/ocala-suntran/schematic.json";
+import westOrangeJitneyManifestRaw from "./us/nj/west-orange-jitney/manifest.json";
+import westOrangeJitneySchematicRaw from "./us/nj/west-orange-jitney/schematic.json";
+import chemungCountyCtranManifestRaw from "./us/ny/chemung-county-ctran/manifest.json";
+import chemungCountyCtranSchematicRaw from "./us/ny/chemung-county-ctran/schematic.json";
+import gunnisonValleyRtaManifestRaw from "./us/co/gunnison-valley-rta/manifest.json";
+import gunnisonValleyRtaSchematicRaw from "./us/co/gunnison-valley-rta/schematic.json";
+import mooverManifestRaw from "./us/vt/moover/manifest.json";
+import mooverSchematicRaw from "./us/vt/moover/schematic.json";
+import ruralCommunityTransportationManifestRaw from "./us/vt/rural-community-transportation/manifest.json";
+import ruralCommunityTransportationSchematicRaw from "./us/vt/rural-community-transportation/schematic.json";
+import jacksonvilleTransitNcManifestRaw from "./us/nc/jacksonville-transit-nc/manifest.json";
+import jacksonvilleTransitNcSchematicRaw from "./us/nc/jacksonville-transit-nc/schematic.json";
+import connectDouglasManifestRaw from "./us/ga/connect-douglas/manifest.json";
+import connectDouglasSchematicRaw from "./us/ga/connect-douglas/schematic.json";
+import kanawhaValleyRtaManifestRaw from "./us/wv/kanawha-valley-rta/manifest.json";
+import kanawhaValleyRtaSchematicRaw from "./us/wv/kanawha-valley-rta/schematic.json";
+import starmetroManifestRaw from "./us/fl/starmetro/manifest.json";
+import starmetroSchematicRaw from "./us/fl/starmetro/schematic.json";
+import jaxMassTransitManifestRaw from "./us/il/jax-mass-transit/manifest.json";
+import jaxMassTransitSchematicRaw from "./us/il/jax-mass-transit/schematic.json";
+import fayetteAreaTransitManifestRaw from "./us/pa/fayette-area-coordinated-transportation/manifest.json";
+import fayetteAreaTransitSchematicRaw from "./us/pa/fayette-area-coordinated-transportation/schematic.json";
+import schuylkillTransitManifestRaw from "./us/pa/schuylkill-transportation-system/manifest.json";
+import schuylkillTransitSchematicRaw from "./us/pa/schuylkill-transportation-system/schematic.json";
+import harrisCountyTransitManifestRaw from "./us/tx/harris-county-transit/manifest.json";
+import harrisCountyTransitSchematicRaw from "./us/tx/harris-county-transit/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1068,6 +1270,7 @@ function lazyDefinition(manifestRaw: unknown, schematicRaw: unknown): AgencyDefi
 export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(pathManifestRaw, pathSchematicRaw),
   lazyDefinition(ucatManifestRaw, ucatSchematicRaw),
+  lazyDefinition(downtownConnectionManifestRaw, downtownConnectionSchematicRaw),
   lazyDefinition(dutchessCountyTransitManifestRaw, dutchessCountyTransitSchematicRaw),
   lazyDefinition(metroNorthManifestRaw, metroNorthSchematicRaw),
   lazyDefinition(niceManifestRaw, niceSchematicRaw),
@@ -1215,7 +1418,9 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(cometManifestRaw, cometSchematicRaw),
   lazyDefinition(palmettoBreezeManifestRaw, palmettoBreezeSchematicRaw),
   lazyDefinition(catbusManifestRaw, catbusSchematicRaw),
+  lazyDefinition(peeDeeRtaManifestRaw, peeDeeRtaSchematicRaw),
   lazyDefinition(jumpAroundCarsonManifestRaw, jumpAroundCarsonSchematicRaw),
+  lazyDefinition(tahoeTransportationManifestRaw, tahoeTransportationSchematicRaw),
   lazyDefinition(mountainRidesManifestRaw, mountainRidesSchematicRaw),
   lazyDefinition(fairfaxCueManifestRaw, fairfaxCueSchematicRaw),
   lazyDefinition(glacierValleyTransitManifestRaw, glacierValleyTransitSchematicRaw),
@@ -1233,6 +1438,8 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(redRoseTransitManifestRaw, redRoseTransitSchematicRaw),
   lazyDefinition(metroStlManifestRaw, metroStlSchematicRaw),
   lazyDefinition(pittsburghRegionalTransitManifestRaw, pittsburghRegionalTransitSchematicRaw),
+  lazyDefinition(septaManifestRaw, septaSchematicRaw),
+  lazyDefinition(septaRegionalRailManifestRaw, septaRegionalRailSchematicRaw),
   lazyDefinition(tarcManifestRaw, tarcSchematicRaw),
   lazyDefinition(lextranManifestRaw, lextranSchematicRaw),
   lazyDefinition(grtcManifestRaw, grtcSchematicRaw),
@@ -1241,7 +1448,10 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(mapleGroveTransitManifestRaw, mapleGroveTransitSchematicRaw),
   lazyDefinition(sunrailManifestRaw, sunrailSchematicRaw),
   lazyDefinition(triRailManifestRaw, triRailSchematicRaw),
+  lazyDefinition(browardCountyTransitManifestRaw, browardCountyTransitSchematicRaw),
   lazyDefinition(palmTranManifestRaw, palmTranSchematicRaw),
+  lazyDefinition(stLucieArtManifestRaw, stLucieArtSchematicRaw),
+  lazyDefinition(rideGwinnettManifestRaw, rideGwinnettSchematicRaw),
   lazyDefinition(cobblincManifestRaw, cobblincSchematicRaw),
   lazyDefinition(metraColumbusManifestRaw, metraColumbusSchematicRaw),
   lazyDefinition(capeGirardeauTransitManifestRaw, capeGirardeauTransitSchematicRaw),
@@ -1254,6 +1464,8 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(santaBarbaraMtdManifestRaw, santaBarbaraMtdSchematicRaw),
   lazyDefinition(greenlinkManifestRaw, greenlinkSchematicRaw),
   lazyDefinition(clovisTransitManifestRaw, clovisTransitSchematicRaw),
+  lazyDefinition(kingsAreaRuralTransitManifestRaw, kingsAreaRuralTransitSchematicRaw),
+  lazyDefinition(triDeltaTransitManifestRaw, triDeltaTransitSchematicRaw),
   lazyDefinition(ladotManifestRaw, ladotSchematicRaw),
   lazyDefinition(foothillTransitManifestRaw, foothillTransitSchematicRaw),
   lazyDefinition(victorValleyTransitManifestRaw, victorValleyTransitSchematicRaw),
@@ -1291,8 +1503,10 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(frederickTransitManifestRaw, frederickTransitSchematicRaw),
   lazyDefinition(winstonSalemTransitManifestRaw, winstonSalemTransitSchematicRaw),
   lazyDefinition(wegoManifestRaw, wegoSchematicRaw),
+  lazyDefinition(bigBlueBusManifestRaw, bigBlueBusSchematicRaw),
   lazyDefinition(culverCitybusManifestRaw, culverCitybusSchematicRaw),
   lazyDefinition(calabasasTransitManifestRaw, calabasasTransitSchematicRaw),
+  lazyDefinition(westcatManifestRaw, westcatSchematicRaw),
   lazyDefinition(westHollywoodCitylineManifestRaw, westHollywoodCitylineSchematicRaw),
   lazyDefinition(santaMariaRegionalTransitManifestRaw, santaMariaRegionalTransitSchematicRaw),
   lazyDefinition(rosevilleTransitManifestRaw, rosevilleTransitSchematicRaw),
@@ -1300,22 +1514,31 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(rutgersNbManifestRaw, rutgersNbSchematicRaw),
   lazyDefinition(uclaBruinbusManifestRaw, uclaBruinbusSchematicRaw),
   lazyDefinition(akronMetroManifestRaw, akronMetroSchematicRaw),
+  lazyDefinition(laMetroRailManifestRaw, laMetroRailSchematicRaw),
   lazyDefinition(octaManifestRaw, octaSchematicRaw),
   lazyDefinition(rtcSouthernNevadaManifestRaw, rtcSouthernNevadaSchematicRaw),
   lazyDefinition(rtcWashoeManifestRaw, rtcWashoeSchematicRaw),
   lazyDefinition(cttransitManifestRaw, cttransitSchematicRaw),
   lazyDefinition(hartManifestRaw, hartSchematicRaw),
+  lazyDefinition(mbtaManifestRaw, mbtaSchematicRaw),
   lazyDefinition(pvtaManifestRaw, pvtaSchematicRaw),
   lazyDefinition(torranceTransitManifestRaw, torranceTransitSchematicRaw),
   lazyDefinition(fairfaxConnectorManifestRaw, fairfaxConnectorSchematicRaw),
   lazyDefinition(arlingtonTransitManifestRaw, arlingtonTransitSchematicRaw),
   lazyDefinition(dashAlexandriaManifestRaw, dashAlexandriaSchematicRaw),
   lazyDefinition(vreManifestRaw, vreSchematicRaw),
+  lazyDefinition(acTransitManifestRaw, acTransitSchematicRaw),
   lazyDefinition(sfBayFerryManifestRaw, sfBayFerrySchematicRaw),
   lazyDefinition(samtransManifestRaw, samtransSchematicRaw),
   lazyDefinition(champaignUrbanaMtdManifestRaw, champaignUrbanaMtdSchematicRaw),
   lazyDefinition(danvilleMassTransitManifestRaw, danvilleMassTransitSchematicRaw),
   lazyDefinition(dekalbPublicTransitManifestRaw, dekalbPublicTransitSchematicRaw),
+  lazyDefinition(sanDiegoMtsManifestRaw, sanDiegoMtsSchematicRaw),
+  lazyDefinition(sfMuniManifestRaw, sfMuniSchematicRaw),
+  lazyDefinition(goldenGateTransitManifestRaw, goldenGateTransitSchematicRaw),
+  lazyDefinition(marinTransitManifestRaw, marinTransitSchematicRaw),
+  lazyDefinition(metrolinkManifestRaw, metrolinkSchematicRaw),
+  lazyDefinition(santaClaraVtaManifestRaw, santaClaraVtaSchematicRaw),
   lazyDefinition(bartManifestRaw, bartSchematicRaw),
   lazyDefinition(caltrainManifestRaw, caltrainSchematicRaw),
   lazyDefinition(smartManifestRaw, smartSchematicRaw),
@@ -1351,6 +1574,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(fresnoAreaExpressManifestRaw, fresnoAreaExpressSchematicRaw),
   lazyDefinition(reddingAreaBusAuthorityManifestRaw, reddingAreaBusAuthoritySchematicRaw),
   lazyDefinition(goldCountryStageManifestRaw, goldCountryStageSchematicRaw),
+  lazyDefinition(mendocinoTransitManifestRaw, mendocinoTransitSchematicRaw),
   lazyDefinition(imperialValleyTransitManifestRaw, imperialValleyTransitSchematicRaw),
   lazyDefinition(turlockTransitManifestRaw, turlockTransitSchematicRaw),
   lazyDefinition(easternSierraTransitManifestRaw, easternSierraTransitSchematicRaw),
@@ -1376,6 +1600,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(rftaManifestRaw, rftaSchematicRaw),
   lazyDefinition(philomathConnectionManifestRaw, philomathConnectionSchematicRaw),
   lazyDefinition(grantCountyPeopleMoverManifestRaw, grantCountyPeopleMoverSchematicRaw),
+  lazyDefinition(neoTransitManifestRaw, neoTransitSchematicRaw),
   lazyDefinition(yamhillCountyTransitManifestRaw, yamhillCountyTransitSchematicRaw),
   lazyDefinition(bentonAreaTransitManifestRaw, bentonAreaTransitSchematicRaw),
   lazyDefinition(linnShuttleManifestRaw, linnShuttleSchematicRaw),
@@ -1401,20 +1626,27 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(anneArundelTransitManifestRaw, anneArundelTransitSchematicRaw),
   lazyDefinition(shoreTransitManifestRaw, shoreTransitSchematicRaw),
   lazyDefinition(rideOnManifestRaw, rideOnSchematicRaw),
+  lazyDefinition(wmataBusManifestRaw, wmataBusSchematicRaw),
   lazyDefinition(wmataRailManifestRaw, wmataRailSchematicRaw),
   lazyDefinition(rtaCentralMarylandManifestRaw, rtaCentralMarylandSchematicRaw),
   lazyDefinition(lasCrucesRoadrunnerManifestRaw, lasCrucesRoadrunnerSchematicRaw),
   lazyDefinition(parkCityTransitManifestRaw, parkCityTransitSchematicRaw),
   lazyDefinition(pierceCountyFerryManifestRaw, pierceCountyFerrySchematicRaw),
+  lazyDefinition(soundTransitRailManifestRaw, soundTransitRailSchematicRaw),
   lazyDefinition(stExpressManifestRaw, stExpressSchematicRaw),
   lazyDefinition(communityTransitManifestRaw, communityTransitSchematicRaw),
   lazyDefinition(spokaneTransitManifestRaw, spokaneTransitSchematicRaw),
   lazyDefinition(valleyTransitWallaWallaManifestRaw, valleyTransitWallaWallaSchematicRaw),
   lazyDefinition(pierceTransitManifestRaw, pierceTransitSchematicRaw),
   lazyDefinition(sunMetroManifestRaw, sunMetroSchematicRaw),
+  lazyDefinition(viaMetropolitanTransitManifestRaw, viaMetropolitanTransitSchematicRaw),
   lazyDefinition(riptaManifestRaw, riptaSchematicRaw),
+  lazyDefinition(washingtonStateFerriesManifestRaw, washingtonStateFerriesSchematicRaw),
   lazyDefinition(yakimaTransitManifestRaw, yakimaTransitSchematicRaw),
   lazyDefinition(metrolinkTulsaManifestRaw, metrolinkTulsaSchematicRaw),
+  lazyDefinition(wichitaTransitManifestRaw, wichitaTransitSchematicRaw),
+  lazyDefinition(memphisMataManifestRaw, memphisMataSchematicRaw),
+  lazyDefinition(corpusChristiRtaManifestRaw, corpusChristiRtaSchematicRaw),
   lazyDefinition(intercityTransitManifestRaw, intercityTransitSchematicRaw),
   lazyDefinition(seattleStreetcarManifestRaw, seattleStreetcarSchematicRaw),
   lazyDefinition(ozarkRegionalTransitManifestRaw, ozarkRegionalTransitSchematicRaw),
@@ -1423,8 +1655,10 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(humboldtTransitManifestRaw, humboldtTransitSchematicRaw),
   lazyDefinition(santaCruzMetroManifestRaw, santaCruzMetroSchematicRaw),
   lazyDefinition(montereySalinasManifestRaw, montereySalinasSchematicRaw),
+  lazyDefinition(nctdManifestRaw, nctdSchematicRaw),
   lazyDefinition(santaRosaCityBusManifestRaw, santaRosaCityBusSchematicRaw),
   lazyDefinition(kingCountyMetroManifestRaw, kingCountyMetroSchematicRaw),
+  lazyDefinition(ellensburgCentralTransitManifestRaw, ellensburgCentralTransitSchematicRaw),
   lazyDefinition(kitsapTransitManifestRaw, kitsapTransitSchematicRaw),
   lazyDefinition(everettTransitManifestRaw, everettTransitSchematicRaw),
   lazyDefinition(linkWenatcheeManifestRaw, linkWenatcheeSchematicRaw),
@@ -1458,11 +1692,14 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(islandTransitManifestRaw, islandTransitSchematicRaw),
   lazyDefinition(montebelloBusLinesManifestRaw, montebelloBusLinesSchematicRaw),
   lazyDefinition(norwalkTransitSystemCaManifestRaw, norwalkTransitSystemCaSchematicRaw),
+  lazyDefinition(downeyLinkManifestRaw, downeyLinkSchematicRaw),
   lazyDefinition(kauaiBusManifestRaw, kauaiBusSchematicRaw),
+  lazyDefinition(theBusOahuManifestRaw, theBusOahuSchematicRaw),
   lazyDefinition(tcatManifestRaw, tcatSchematicRaw),
   lazyDefinition(indygoManifestRaw, indygoSchematicRaw),
   lazyDefinition(valleyMetroRoanokeManifestRaw, valleyMetroRoanokeSchematicRaw),
   lazyDefinition(suffolkTransitManifestRaw, suffolkTransitSchematicRaw),
+  lazyDefinition(gltcLynchburgManifestRaw, gltcLynchburgSchematicRaw),
   lazyDefinition(charlottesvilleAreaTransitManifestRaw, charlottesvilleAreaTransitSchematicRaw),
   lazyDefinition(metroTransitMinneapolisManifestRaw, metroTransitMinneapolisSchematicRaw),
   lazyDefinition(mvtaManifestRaw, mvtaSchematicRaw),
@@ -1473,6 +1710,9 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(gotriangleManifestRaw, gotriangleSchematicRaw),
   lazyDefinition(spaceCoastAreaTransitManifestRaw, spaceCoastAreaTransitSchematicRaw),
   lazyDefinition(tracerManifestRaw, tracerSchematicRaw),
+  lazyDefinition(riocManifestRaw, riocSchematicRaw),
+  lazyDefinition(towsonLoopManifestRaw, towsonLoopSchematicRaw),
+  lazyDefinition(mvgoManifestRaw, mvgoSchematicRaw),
   lazyDefinition(votranManifestRaw, votranSchematicRaw),
   lazyDefinition(citrusConnectionManifestRaw, citrusConnectionSchematicRaw),
   lazyDefinition(cdtaManifestRaw, cdtaSchematicRaw),
@@ -1499,6 +1739,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(broomeCountyTransitManifestRaw, broomeCountyTransitSchematicRaw),
   lazyDefinition(nyWaterwayManifestRaw, nyWaterwaySchematicRaw),
   lazyDefinition(ncrtdManifestRaw, ncrtdSchematicRaw),
+  lazyDefinition(atomicCityTransitManifestRaw, atomicCityTransitSchematicRaw),
   lazyDefinition(scrtdManifestRaw, scrtdSchematicRaw),
   lazyDefinition(hernandoCountyThebusManifestRaw, hernandoCountyThebusSchematicRaw),
   lazyDefinition(yubaSutterTransitManifestRaw, yubaSutterTransitSchematicRaw),
@@ -1508,9 +1749,11 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(transfortManifestRaw, transfortSchematicRaw),
   lazyDefinition(lovelandTransitManifestRaw, lovelandTransitSchematicRaw),
   lazyDefinition(bloomingtonTransitManifestRaw, bloomingtonTransitSchematicRaw),
+  lazyDefinition(greaterLafayetteCitybusManifestRaw, greaterLafayetteCitybusSchematicRaw),
   lazyDefinition(valleyRegionalTransitManifestRaw, valleyRegionalTransitSchematicRaw),
   lazyDefinition(wausauMetroRideManifestRaw, wausauMetroRideSchematicRaw),
   lazyDefinition(centralTransportationManifestRaw, centralTransportationSchematicRaw),
+  lazyDefinition(madisonMetroManifestRaw, madisonMetroSchematicRaw),
   lazyDefinition(muskegonAreaTransitManifestRaw, muskegonAreaTransitSchematicRaw),
   lazyDefinition(siouxAreaMetroManifestRaw, siouxAreaMetroSchematicRaw),
   lazyDefinition(beaverCountyTransitManifestRaw, beaverCountyTransitSchematicRaw),
@@ -1525,11 +1768,13 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(route130ConnectionManifestRaw, route130ConnectionSchematicRaw),
   lazyDefinition(montclairShuttlesManifestRaw, montclairShuttlesSchematicRaw),
   lazyDefinition(tawcManifestRaw, tawcSchematicRaw),
+  lazyDefinition(arcadiaTransitManifestRaw, arcadiaTransitSchematicRaw),
   lazyDefinition(alhambraCommunityTransitManifestRaw, alhambraCommunityTransitSchematicRaw),
   lazyDefinition(irvineConnectManifestRaw, irvineConnectSchematicRaw),
   lazyDefinition(lakewayTransitManifestRaw, lakewayTransitSchematicRaw),
   lazyDefinition(newRiverTransitManifestRaw, newRiverTransitSchematicRaw),
   lazyDefinition(bisManTransitManifestRaw, bisManTransitSchematicRaw),
+  lazyDefinition(matbusManifestRaw, matbusSchematicRaw),
   lazyDefinition(iuCampusBusManifestRaw, iuCampusBusSchematicRaw),
   lazyDefinition(watertownCitibusManifestRaw, watertownCitibusSchematicRaw),
   lazyDefinition(baywayManifestRaw, baywaySchematicRaw),
@@ -1555,6 +1800,22 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(sanJoaquinRtdManifestRaw, sanJoaquinRtdSchematicRaw),
   lazyDefinition(benFranklinTransitManifestRaw, benFranklinTransitSchematicRaw),
   lazyDefinition(theRideManifestRaw, theRideSchematicRaw),
+  lazyDefinition(lrtaManifestRaw, lrtaSchematicRaw),
+  lazyDefinition(communityConnectorManifestRaw, communityConnectorSchematicRaw),
+  lazyDefinition(jtranManifestRaw, jtranSchematicRaw),
+  lazyDefinition(coastManifestRaw, coastSchematicRaw),
+  lazyDefinition(lexpressManifestRaw, lexpressSchematicRaw),
+  lazyDefinition(uchraManifestRaw, uchraSchematicRaw),
+  lazyDefinition(ezrideManifestRaw, ezrideSchematicRaw),
+  lazyDefinition(gatraManifestRaw, gatraSchematicRaw),
+  lazyDefinition(jasperTransitManifestRaw, jasperTransitSchematicRaw),
+  lazyDefinition(spotBusManifestRaw, spotBusSchematicRaw),
+  lazyDefinition(lawtonTransitManifestRaw, lawtonTransitSchematicRaw),
+  lazyDefinition(paducahTransitManifestRaw, paducahTransitSchematicRaw),
+  lazyDefinition(southClackamasManifestRaw, southClackamasSchematicRaw),
+  lazyDefinition(ecatManifestRaw, ecatSchematicRaw),
+  lazyDefinition(siouxCityTransitManifestRaw, siouxCityTransitSchematicRaw),
+  lazyDefinition(rochesterPublicTransitManifestRaw, rochesterPublicTransitSchematicRaw),
   lazyDefinition(worcesterWrtaManifestRaw, worcesterWrtaSchematicRaw),
   lazyDefinition(suntranManifestRaw, suntranSchematicRaw),
   lazyDefinition(citilinkFortWayneManifestRaw, citilinkFortWayneSchematicRaw),
@@ -1562,4 +1823,46 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(omahaMetroManifestRaw, omahaMetroSchematicRaw),
   lazyDefinition(cuTransitManifestRaw, cuTransitSchematicRaw),
   lazyDefinition(centroManifestRaw, centroSchematicRaw),
+  lazyDefinition(oswegoCountyPublicTransitManifestRaw, oswegoCountyPublicTransitSchematicRaw),
+  lazyDefinition(ctaManifestRaw, ctaSchematicRaw),
+  lazyDefinition(metraManifestRaw, metraSchematicRaw),
+  lazyDefinition(brocktonBatManifestRaw, brocktonBatSchematicRaw),
+  lazyDefinition(ridesMtdManifestRaw, ridesMtdSchematicRaw),
+  lazyDefinition(galesburgTransitManifestRaw, galesburgTransitSchematicRaw),
+  lazyDefinition(calvertCountyTransitManifestRaw, calvertCountyTransitSchematicRaw),
+  lazyDefinition(dunnCountyTransitManifestRaw, dunnCountyTransitSchematicRaw),
+  lazyDefinition(frtaManifestRaw, frtaSchematicRaw),
+  lazyDefinition(longBeachTransitManifestRaw, longBeachTransitSchematicRaw),
+  lazyDefinition(suntranTucsonManifestRaw, suntranTucsonSchematicRaw),
+  lazyDefinition(youngstownWrtaManifestRaw, youngstownWrtaSchematicRaw),
+  lazyDefinition(townAndCountryTransitManifestRaw, townAndCountryTransitSchematicRaw),
+  lazyDefinition(theWaveMobileManifestRaw, theWaveMobileSchematicRaw),
+  lazyDefinition(linkTransitBurlingtonManifestRaw, linkTransitBurlingtonSchematicRaw),
+  lazyDefinition(interurbanTrolleyManifestRaw, interurbanTrolleySchematicRaw),
+  lazyDefinition(riversideTransitManifestRaw, riversideTransitSchematicRaw),
+  lazyDefinition(dartFirstStateManifestRaw, dartFirstStateSchematicRaw),
+  lazyDefinition(franklinTransitManifestRaw, franklinTransitSchematicRaw),
+  lazyDefinition(ocalaSuntranManifestRaw, ocalaSuntranSchematicRaw),
+  lazyDefinition(westOrangeJitneyManifestRaw, westOrangeJitneySchematicRaw),
+  lazyDefinition(abqRideManifestRaw, abqRideSchematicRaw),
+  lazyDefinition(miamiDadeTransitManifestRaw, miamiDadeTransitSchematicRaw),
+  lazyDefinition(chemungCountyCtranManifestRaw, chemungCountyCtranSchematicRaw),
+  lazyDefinition(lavtaWheelsManifestRaw, lavtaWheelsSchematicRaw),
+  lazyDefinition(mtaMarylandManifestRaw, mtaMarylandSchematicRaw),
+  lazyDefinition(mtaMarylandLightRailManifestRaw, mtaMarylandLightRailSchematicRaw),
+  lazyDefinition(mtaMarylandMetroManifestRaw, mtaMarylandMetroSchematicRaw),
+  lazyDefinition(mtaMarylandCommuterBusManifestRaw, mtaMarylandCommuterBusSchematicRaw),
+  lazyDefinition(capitalTransitJuneauManifestRaw, capitalTransitJuneauSchematicRaw),
+  lazyDefinition(gunnisonValleyRtaManifestRaw, gunnisonValleyRtaSchematicRaw),
+  lazyDefinition(mooverManifestRaw, mooverSchematicRaw),
+  lazyDefinition(ruralCommunityTransportationManifestRaw, ruralCommunityTransportationSchematicRaw),
+  lazyDefinition(jacksonvilleTransitNcManifestRaw, jacksonvilleTransitNcSchematicRaw),
+  lazyDefinition(masonCityTransitManifestRaw, masonCityTransitSchematicRaw),
+  lazyDefinition(connectDouglasManifestRaw, connectDouglasSchematicRaw),
+  lazyDefinition(kanawhaValleyRtaManifestRaw, kanawhaValleyRtaSchematicRaw),
+  lazyDefinition(starmetroManifestRaw, starmetroSchematicRaw),
+  lazyDefinition(jaxMassTransitManifestRaw, jaxMassTransitSchematicRaw),
+  lazyDefinition(fayetteAreaTransitManifestRaw, fayetteAreaTransitSchematicRaw),
+  lazyDefinition(schuylkillTransitManifestRaw, schuylkillTransitSchematicRaw),
+  lazyDefinition(harrisCountyTransitManifestRaw, harrisCountyTransitSchematicRaw),
 ];

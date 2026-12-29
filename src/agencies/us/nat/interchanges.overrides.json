@@ -30,9 +30,148 @@
     "metro-stl",
     "santa-maria-regional-transit",
     "citrus-connection",
-    "somerset-county-transportation"
+    "somerset-county-transportation",
+    "mbta",
+    "gltc-lynchburg"
   ],
   "hubs": [
+    {
+      "id": "amtrak-frta-pvta-northampton",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Northampton", "feedStopIds": ["NHT"] },
+        { "agencyId": "frta", "stationId": "northampton", "stationName": "Northampton" },
+        {
+          "agencyId": "pvta",
+          "stationId": "northampton",
+          "stationName": "Northampton",
+          "feedStopIds": ["249", "251", "254", "259", "6260"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-ellensburg-central-transit-i90west",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Ellensburg Bus Stop",
+          "feedStopIds": ["cf557f29-c816-49d3-84b6-0b64d8a58387"]
+        },
+        {
+          "agencyId": "ellensburg-central-transit",
+          "stationId": "i-90-west-interchange",
+          "stationName": "I-90 West Interchange"
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-pee-dee-rta-florencetagasstation",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Florence (TA Gas Station)",
+          "feedStopIds": ["affbde25-3c66-4198-ba0d-57b13fea4cae"]
+        },
+        {
+          "agencyId": "pee-dee-rta",
+          "stationId": "w-lucas-ta",
+          "stationName": "W Lucas St (T/A)"
+        }
+      ]
+    },
+    {
+      "id": "amtrak-flixbus-us-gltc-lynchburg-kemperstreet",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "Lynchburg",
+          "feedStopIds": ["LYH"]
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Lynchburg Transit Center",
+          "feedStopIds": ["631ed69e-5a61-4b60-8348-51c326304e96"]
+        },
+        {
+          "agencyId": "gltc-lynchburg",
+          "stationId": "kemper-street",
+          "stationName": "Kemper Street Station"
+        }
+      ]
+    },
+    {
+      "id": "amtrak-big-blue-bus-flixbus-us-foothill-transit-la-metro-rail-ladot-metrolink-santa-clarita-transit-torrance-transit-losangeles",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationId": "los-angeles", "stationName": "Los Angeles" },
+        {
+          "agencyId": "big-blue-bus",
+          "stationName": "ALAMEDA SB & LOS ANGELES NS (Union Station)",
+          "feedStopIds": ["2106"]
+        },
+        {
+          "agencyId": "big-blue-bus",
+          "stationName": "ALAMEDA NB & LOS ANGELES FS (Union Station)",
+          "feedStopIds": ["2443"]
+        }
+      ],
+      "badgeOffsets": { "foothill-transit": { "dx": 0, "dy": -92, "layout": "vertical" } }
+    },
+    {
+      "id": "amtrak-burbank-bus-metrolink-santa-clarita-transit-burbank",
+      "badgeOffsets": { "burbank-bus": { "dx": -80, "dy": 0 } }
+    },
+    {
+      "id": "amtrak-metrolink-vctc-intercity-camarilloamtrak",
+      "badgeOffsets": { "metrolink": { "dx": 0, "dy": 28 } }
+    },
+    {
+      "id": "amtrak-metrolink-valley-express-vctc-intercity-moorparkamtrak",
+      "badgeOffsets": {
+        "valley-express": { "dx": 0, "dy": 68, "layout": "vertical" },
+        "metrolink": { "dx": 0, "dy": -68, "layout": "vertical" }
+      }
+    },
+    {
+      "id": "amtrak-metrolink-simi-valley-transit-vctc-intercity-simivalleyamtrak",
+      "badgeOffsets": { "metrolink": { "dx": 0, "dy": 68, "layout": "vertical" } }
+    },
+    {
+      "id": "amtrak-ladot-metrolink-santa-clarita-transit-simi-valley-transit-chatsworth",
+      "badgeOffsets": { "metrolink": { "dx": 0, "dy": -50 } }
+    },
+    {
+      "id": "amtrak-burbank-bus-metrolink-burbankamtrak",
+      "badgeOffsets": { "metrolink": { "dx": 0, "dy": 28 } }
+    },
+    {
+      "id": "amtrak-flixbus-us-metrolink-mountain-transit-victor-valley-transit-sanbernardino",
+      "badgeOffsets": { "metrolink": { "dx": 0, "dy": -70, "layout": "vertical" } }
+    },
+    {
+      "id": "flixbus-us-metrolink-mountain-transit-riverside-transit-sunline-transit-victor-valley-transit-sanbernardinodowntown",
+      "badgeOffsets": { "metrolink": { "dx": 0, "dy": 90, "layout": "vertical" } }
+    },
+    {
+      "id": "amtrak-mbta-haverhill",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Haverhill Amtrak", "feedStopIds": ["HHL"] },
+        { "agencyId": "mbta", "stationId": "haverhill", "stationName": "Haverhill" }
+      ]
+    },
+    {
+      "id": "flixbus-us-mbta-coolidge-corner-bus",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Brookline",
+          "feedStopIds": ["9b6c1745-3ecb-11ea-8017-02437075395e"]
+        },
+        {
+          "agencyId": "mbta",
+          "stationName": "Harvard St @ Beacon St",
+          "feedStopIds": ["1308"]
+        }
+      ]
+    },
     {
       "id": "flixbus-us-valley-metro-44th-washington",
       "endpoints": [
@@ -316,6 +455,11 @@
           "agencyId": "st-express",
           "stationName": "Everett Station",
           "stationId": "everett-station"
+        },
+        {
+          "agencyId": "sound-transit-rail",
+          "stationId": "everett",
+          "stationName": "Everett Station"
         }
       ]
     },
@@ -364,7 +508,42 @@
           "stationId": "king-st",
           "stationName": "King St-Old Town Station"
         },
-        { "agencyId": "vre", "stationId": "alexandria", "stationName": "Alexandria" }
+        { "agencyId": "vre", "stationId": "alexandria", "stationName": "Alexandria" },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "King St+Sunset Dr",
+          "feedStopIds": ["4000040"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "Dulany St+Duke St",
+          "feedStopIds": ["4000481", "4001019"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "King St-Old Town+Bay A",
+          "feedStopIds": ["4001118"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "King Street-Old Town+Bay B",
+          "feedStopIds": ["4001119"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "King Street-Old Town+Bay C",
+          "feedStopIds": ["4001120"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "King St-Old Town+Bay J",
+          "feedStopIds": ["4001126"]
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "King St-Old Town+Bay K",
+          "feedStopIds": ["4001127"]
+        }
       ]
     },
     {
@@ -1052,6 +1231,11 @@
           "stationId": "salesforce-transit-center",
           "stationName": "Salesforce Transit Center",
           "feedStopIds": ["331059", "331100", "331601", "331615", "331616"]
+        },
+        {
+          "agencyId": "golden-gate-transit",
+          "stationId": "salesforce-transit-center",
+          "stationName": "Salesforce Transit Center"
         }
       ]
     },
@@ -1127,6 +1311,11 @@
           "agencyId": "king-county-metro",
           "stationName": "4th Ave S & S Jackson St",
           "feedStopIds": ["390", "619", "620", "844", "1471", "1530"]
+        },
+        {
+          "agencyId": "sound-transit-rail",
+          "stationId": "king-street",
+          "stationName": "King Street Station"
         }
       ]
     },
@@ -1146,6 +1335,16 @@
             "pierce:1920",
             "pierce:195"
           ]
+        },
+        {
+          "agencyId": "sound-transit-rail",
+          "stationId": "tacoma-dome",
+          "stationName": "Tacoma Dome Station"
+        },
+        {
+          "agencyId": "pierce-transit",
+          "stationId": "tacoma-dome",
+          "stationName": "Tacoma Dome Station"
         }
       ]
     },
@@ -1259,6 +1458,11 @@
           "agencyId": "king-county-metro",
           "stationId": "tukwila-station",
           "stationName": "Tukwila Station"
+        },
+        {
+          "agencyId": "sound-transit-rail",
+          "stationId": "tukwila",
+          "stationName": "Tukwila Sounder Station"
         }
       ]
     },
@@ -1348,9 +1552,249 @@
         },
         { "agencyId": "omaha-metro", "stationId": "16th-jackson", "stationName": "16th & Jackson" }
       ]
+    },
+    {
+      "id": "amtrak-flixbus-us-septa-regional-rail-wilmington",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationId": "wilmington",
+          "stationName": "Wilmington"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Wilmington Bus Station",
+          "feedStopIds": ["1024805c-c3f8-466d-9d9a-41b4e3c8a0c6"]
+        },
+        {
+          "agencyId": "septa-regional-rail",
+          "stationId": "wilmington-de",
+          "stationName": "Wilmington, DE"
+        }
+      ],
+      "badgeOffsets": { "septa-regional-rail": { "dx": 0, "dy": 28 } }
+    },
+    {
+      "id": "amtrak-cecil-transit-flixbus-us-septa-regional-rail-newark-de",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "Newark Amtrak",
+          "feedStopIds": ["NRK"]
+        },
+        {
+          "agencyId": "cecil-transit",
+          "stationId": "newark-de-rail",
+          "stationName": "Newark DE Rail Station"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Newark (University of Delaware)",
+          "feedStopIds": ["b30651d0-fd2d-453c-9f2a-33b81ae7ca73"]
+        },
+        {
+          "agencyId": "septa-regional-rail",
+          "stationId": "newark-de",
+          "stationName": "Newark, DE"
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-septa-septa-regional-rail-philadelphia",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationId": "philadelphia",
+          "stationName": "Philadelphia"
+        },
+        {
+          "agencyId": "septa",
+          "stationName": "11th St & Market St - FS",
+          "feedStopIds": ["1184"]
+        },
+        {
+          "agencyId": "septa-regional-rail",
+          "stationId": "jefferson",
+          "stationName": "Jefferson"
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-septa-king-of-prussia-gulph",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "King of Prussia Park & Ride (Gulph Rd)",
+          "feedStopIds": ["5b6f1c87-d6fb-448a-a57f-3e7f28b44a63"]
+        },
+        {
+          "agencyId": "septa",
+          "stationName": "DeKalb Pk & Kings Cir - MBNS",
+          "feedStopIds": ["14969"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-septa-king-of-prussia-road",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "King of Prussia Park & Ride (King of Prussia Rd)",
+          "feedStopIds": ["e4fec99a-a91b-4285-a0aa-e1145a281fdc"]
+        },
+        {
+          "agencyId": "septa",
+          "stationName": "South Gulph Rd & Bill Smith Blvd - FS",
+          "feedStopIds": ["31598"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-septa-malvern",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Malvern",
+          "feedStopIds": ["4a71452b-9fed-4e98-a84a-9f4d1dcff9c3"]
+        },
+        {
+          "agencyId": "septa",
+          "stationName": "Matthews Rd & Morehall Rd - MBNS",
+          "feedStopIds": ["29187"]
+        }
+      ]
+    },
+    {
+      "id": "amtrak-san-diego-mts-santa-fe-depot",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationId": "san-diego", "stationName": "San Diego" },
+        {
+          "agencyId": "san-diego-mts",
+          "stationId": "santa-fe-depot",
+          "stationName": "Santa Fe Depot"
+        },
+        {
+          "agencyId": "san-diego-mts",
+          "stationId": "america-plaza",
+          "stationName": "America Plaza",
+          "feedStopIds": [
+            "10086",
+            "10454",
+            "10828",
+            "10833",
+            "10836",
+            "75082",
+            "75083",
+            "75084",
+            "75085",
+            "75109",
+            "99025",
+            "99026",
+            "99791"
+          ]
+        },
+        {
+          "agencyId": "nctd",
+          "stationId": "santa-fe-depot",
+          "stationName": "Santa Fe Depot"
+        }
+      ]
+    },
+    {
+      "id": "amtrak-flixbus-us-marc-vre-wmata-bus-wmata-rail-washington",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "Washington",
+          "stationId": "washington"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Washington",
+          "stationId": "washington"
+        },
+        {
+          "agencyId": "marc",
+          "stationName": "Washington Union Station",
+          "stationId": "union-station"
+        },
+        {
+          "agencyId": "vre",
+          "stationName": "Union Station",
+          "stationId": "union-station"
+        },
+        {
+          "agencyId": "wmata-bus",
+          "stationName": "Union Station",
+          "stationId": "union-station",
+          "feedStopIds": [
+            "1000990",
+            "1001022",
+            "1001033",
+            "1001065",
+            "1001070",
+            "1001079",
+            "1001115",
+            "1001120",
+            "1001135",
+            "1003323",
+            "1003742",
+            "1003743",
+            "1003744",
+            "1003851",
+            "1003868",
+            "1003869"
+          ]
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationName": "Union Station",
+          "stationId": "union-station"
+        }
+      ]
     }
   ],
   "exclusions": [
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Brookline",
+        "feedStopIds": ["9b6c1745-3ecb-11ea-8017-02437075395e"]
+      },
+      "right": {
+        "agencyId": "mbta",
+        "stationId": "coolidge-corner",
+        "stationName": "Coolidge Corner"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Robert B Kennedy Bus Transfer Center (Lowell, MA)",
+        "feedStopIds": ["9b6afeb0-3ecb-11ea-8017-02437075395e"]
+      },
+      "right": { "agencyId": "mbta", "stationId": "lowell", "stationName": "Lowell" }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Brookline",
+        "feedStopIds": ["9b6c1745-3ecb-11ea-8017-02437075395e"]
+      },
+      "right": { "agencyId": "mbta", "stationId": "summit-avenue", "stationName": "Summit Avenue" }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Brookline",
+        "feedStopIds": ["9b6c1745-3ecb-11ea-8017-02437075395e"]
+      },
+      "right": {
+        "agencyId": "mbta",
+        "stationId": "saint-paul-street",
+        "stationName": "Saint Paul Street"
+      }
+    },
     {
       "left": { "agencyId": "flixbus-us", "stationId": "phoenix", "stationName": "Phoenix" },
       "right": {
@@ -1493,6 +1937,18 @@
         "stationId": "pier-50",
         "stationName": "Seattle Pier 50"
       },
+      "right": {
+        "agencyId": "sound-transit-rail",
+        "stationId": "king-street",
+        "stationName": "King Street Station"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "kitsap-transit",
+        "stationId": "pier-50",
+        "stationName": "Seattle Pier 50"
+      },
       "right": { "agencyId": "amtrak", "stationId": "seattle", "stationName": "Seattle" }
     },
     {
@@ -1536,6 +1992,74 @@
         "agencyId": "kitsap-transit",
         "stationId": "pier-50",
         "stationName": "Seattle Pier 50"
+      },
+      "right": {
+        "agencyId": "seattle-streetcar",
+        "stationId": "5th-jackson",
+        "stationName": "5th & Jackson"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "washington-state-ferries",
+        "stationId": "seattle",
+        "stationName": "Seattle"
+      },
+      "right": {
+        "agencyId": "sound-transit-rail",
+        "stationId": "king-street",
+        "stationName": "King Street Station"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "washington-state-ferries",
+        "stationId": "seattle",
+        "stationName": "Seattle"
+      },
+      "right": { "agencyId": "amtrak", "stationId": "seattle", "stationName": "Seattle" }
+    },
+    {
+      "left": {
+        "agencyId": "washington-state-ferries",
+        "stationId": "seattle",
+        "stationName": "Seattle"
+      },
+      "right": {
+        "agencyId": "flixbus-us",
+        "stationName": "Seattle Train Station",
+        "feedStopIds": ["a0f3080b-e7df-4c9e-b904-abded54d55f2"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "washington-state-ferries",
+        "stationId": "seattle",
+        "stationName": "Seattle"
+      },
+      "right": {
+        "agencyId": "st-express",
+        "stationId": "jackson-4th",
+        "stationName": "4th Ave S & S Jackson St"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "washington-state-ferries",
+        "stationId": "seattle",
+        "stationName": "Seattle"
+      },
+      "right": {
+        "agencyId": "king-county-metro",
+        "stationName": "4th Ave S & S Jackson St",
+        "feedStopIds": ["619", "620"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "washington-state-ferries",
+        "stationId": "seattle",
+        "stationName": "Seattle"
       },
       "right": {
         "agencyId": "seattle-streetcar",
@@ -2154,6 +2678,409 @@
         "agencyId": "harford-transit-link",
         "stationName": "McDonald's (Havre de Grace)",
         "stationId": "mcdonalds-havre-de-grace"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "2nd St & Ferry St (SE Corner): BUS188"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "2nd St & Columbia St (NW Corner): BUS287"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "Columbia St & 2nd St (NE Corner): BUS287NE"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "2nd St & Columbia St (SE Corner): BUS185"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "CityBus Center",
+        "stationId": "citybus-center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "Columbia St & 4th St (NE Corner): BUS248"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "Columbia St & 4th St (NE Corner): 6044"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "Fowler House Apts on Ferry St: BUS549N"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "Fowler Apartments on Ferry St: BUS549S"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "2nd St & Alabama St (NW Corner): BUS172W"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": ["LAF"]
+      },
+      "right": {
+        "agencyId": "greater-lafayette-citybus",
+        "stationName": "South St & 4th St (SW Corner): BUS265"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "5th St N & 4th Ave N (Corner SE)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "4th Ave N & 5th St N (Corner SW)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "4th Ave N & Broadway N (Corner NE)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "Broadway N & 4th Ave N (Corner NW)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "5th St N & 3rd Ave N (Corner NW)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "Broadway N & 6th Ave N (Corner SE)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "Ground Transportation Center",
+        "stationId": "ground-transportation-center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "Shelter 224 (Saint Mary's Cathedral)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Fargo",
+        "stationId": "fargo"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "5th St N & 2nd Ave N (Corner NW)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Fargo (Loaf N Jug)"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "12th Ave N & University Dr N (Corner NE)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Fargo (Loaf N Jug)"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "12th Ave N & 11th St N (Corner SW)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Fargo (Loaf N Jug)"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "12th Ave N & 11th St N (Corner NE)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Fargo (Loaf N Jug)"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "University Dr N & 11th Ave N (Corner NW)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Fargo (Loaf N Jug)"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "NDSU Transit Hub",
+        "stationId": "ndsu-transit-hub"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Fargo (Loaf N Jug)"
+      },
+      "right": {
+        "agencyId": "matbus",
+        "stationName": "Shelter 282 (Roosevelt Park)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Florence Amtrak Station"
+      },
+      "right": {
+        "agencyId": "pee-dee-rta",
+        "stationName": "McLeod ER"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Florence Amtrak Station"
+      },
+      "right": {
+        "agencyId": "pee-dee-rta",
+        "stationName": "E. Cheves St McLeod 3"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Dillon Amtrak Station"
+      },
+      "right": {
+        "agencyId": "pee-dee-rta",
+        "stationName": "N Second Ave - E Main St"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Dillon Amtrak Station"
+      },
+      "right": {
+        "agencyId": "pee-dee-rta",
+        "stationName": "N Second Ave - E Washington St"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Dillon Amtrak Station"
+      },
+      "right": {
+        "agencyId": "pee-dee-rta",
+        "stationName": "Dillon County Offices"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Dillon Amtrak Station"
+      },
+      "right": {
+        "agencyId": "pee-dee-rta",
+        "stationName": "E Calhoun St - N Second Ave"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Ellensburg (Central Washington University)",
+        "feedStopIds": ["391b1cec-9fd3-45f3-84bf-10dff9d8e408"]
+      },
+      "right": {
+        "agencyId": "ellensburg-central-transit",
+        "stationId": "university-9th",
+        "stationName": "University & 9th"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Ellensburg (Central Washington University)",
+        "feedStopIds": ["391b1cec-9fd3-45f3-84bf-10dff9d8e408"]
+      },
+      "right": {
+        "agencyId": "ellensburg-central-transit",
+        "stationId": "surc",
+        "stationName": "SURC (11th & Maple)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Ellensburg (Fred Meyer Fuel Center)",
+        "feedStopIds": ["520d5619-6313-4644-ba3d-5bcc80267deb"]
+      },
+      "right": {
+        "agencyId": "ellensburg-central-transit",
+        "stationId": "manitoba-pearl",
+        "stationName": "Manitoba & Pearl"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Ellensburg (Fred Meyer Fuel Center)",
+        "feedStopIds": ["520d5619-6313-4644-ba3d-5bcc80267deb"]
+      },
+      "right": {
+        "agencyId": "ellensburg-central-transit",
+        "stationId": "fred-meyer",
+        "stationName": "Fred Meyer (Water & Capitol)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Fort Pierce (Love's)",
+        "feedStopIds": ["afa31db2-033d-4498-858c-c708a7b51c89"]
+      },
+      "right": {
+        "agencyId": "st-lucie-art",
+        "stationName": "Okeechobee & Peters",
+        "stationId": "okeechobee-peters"
       }
     }
   ],

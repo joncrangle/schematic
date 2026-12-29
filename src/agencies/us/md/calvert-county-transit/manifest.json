@@ -1,0 +1,202 @@
+{
+  "id": "calvert-county-transit",
+  "name": "Calvert County Public Transportation",
+  "shortName": "Calvert Transit",
+  "serviceArea": "Calvert County, Maryland, and Charlotte Hall",
+  "brandColor": "#008ED2",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "md"
+  },
+  "bounds": [
+    {
+      "minLat": 38.31,
+      "maxLat": 38.74,
+      "minLon": -76.79,
+      "maxLon": -76.4
+    }
+  ],
+  "focus": {
+    "lat": 38.544,
+    "lon": -76.595
+  },
+  "cityPresets": [
+    {
+      "name": "Prince Frederick",
+      "lat": 38.54,
+      "lon": -76.589
+    },
+    {
+      "name": "Dunkirk",
+      "lat": 38.723,
+      "lon": -76.66
+    },
+    {
+      "name": "North Beach",
+      "lat": 38.707,
+      "lon": -76.534
+    },
+    {
+      "name": "Lusby",
+      "lat": 38.374,
+      "lon": -76.44
+    },
+    {
+      "name": "Solomons",
+      "lat": 38.332,
+      "lon": -76.465
+    },
+    {
+      "name": "Charlotte Hall",
+      "lat": 38.5,
+      "lon": -76.773
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Calvert County Public Transportation, via Passio Technologies",
+    "url": "https://www.calvertcountymd.gov/130/Public-Transportation",
+    "license": "Published for Calvert County through Passio GO. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Calvert County GTFS (Passio)",
+        "url": "https://passio3.com/calvertmd/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "calvert-county-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#008ED2",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/calvertmd/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "format": "json",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "userId": "7135",
+        "timeZone": "America/New_York",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/calvertmd/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["Blue", "Gold", "Green", "Orange", "Pink", "Purple", "White", "Yellow"],
+    "routeLineMap": {
+      "8657": "Blue",
+      "8659": "Gold",
+      "8654": "Green",
+      "8655": "Orange",
+      "8656": "Pink",
+      "8660": "Purple",
+      "8653": "White",
+      "8658": "Yellow"
+    },
+    "datedSentencesTimezone": "America/New_York",
+    "routeNames": {
+      "Blue": ["Blue Route", "South Route"],
+      "Gold": ["Gold Route", "Lusby Shuttle"],
+      "Green": ["Green Route", "Shuttle 2", "Shuttle II"],
+      "Orange": ["Orange Route", "Dunkirk Route"],
+      "Pink": ["Pink Route", "North Route"],
+      "Purple": ["Purple Route", "Charlotte Hall Route"],
+      "White": ["White Route", "Shuttle 1", "Shuttle I"],
+      "Yellow": ["Yellow Route", "Mid-County"]
+    },
+    "rules": [
+      {
+        "priority": 605,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (?:(?:prince frederick |lusby )?shuttle (?:\\d+|i{1,2})|\\w+ (?:route|shuttle)) service\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)(?![\\s\\S]*\\bno service\\b(?! (?:will operate )?on (?:thanksgiving|christmas|new year['’]?s)))[\\s\\S]*"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?|shuttles?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (\\w+ )?(bus |shuttle )?service\\b",
+            "\\bwill not (be )?(run(ning)?|operat(e|ing))\\b(?! (via|on (\\w+ ){0,3}(street|st|avenue|ave|road|rd|drive|dr)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|reduced (holiday )?(schedule|service)|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

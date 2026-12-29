@@ -304,6 +304,28 @@ station names in the copy resolve through `stopNames`. Responsive copies of the
 same paragraph are deduplicated. Unmapped notices and unrecognized empty boards
 fail the source. Equipment outages remain station-scoped.
 
+## eTransit service alerts
+
+The `etransit-service-alerts` JSON parser reads the `GetActiveServiceAlerts`
+document behind an eTransit rider tracker. Declare
+`timestampMode: "agency-local-wall-clock"`: the periods carry no offset, and a
+period that ends at midnight lasts through that day. Effects and severities
+follow GTFS-RT's numbering, and an unknown effect reads `UNKNOWN_EFFECT`. The
+cause is the category, and the more-info link ends the description. The
+document has no ids, so Core derives one from the notice content.
+
+Entities name only the tracker's route setting id. `routeIds` maps each to a
+static route id, or to `null` for a route outside the feed (the tracker also
+serves other operators). Take the pairs from one capture of the trip-update and
+vehicle documents, where each row states both ids. A notice whose every
+entity is `null` is not about this feed and is dropped. An id the map lacks, or
+an entity naming no route, covers the whole operator, so a new route never goes
+unseen. A successful empty list is a quiet board; anything else fails the
+source. The alert daemon's `etransit-service-alerts` parser reads the same
+document with the same `routeIds` map, which must match the manifest's, and
+forwards it intact for Core to decode. Both implementations run the cases in
+`tests/fixtures/vendor-json/contract.json`.
+
 ## CMS collapsible notices
 
 The `cms-collapsible-notices` JSON parser reads a CMS page document whose
@@ -912,6 +934,9 @@ states with the same wording and start, a matching end, and every listed route.
 The surviving copy keeps its structured effect and scope. Any difference keeps
 both, as does a copy that names only trips, is less severe, or is equally severe
 with another kind, so a page can back up a machine feed without hiding impact.
+A page notice with no time, routes or stops is dropped only while a copy with the
+same words is in force. It always stays when severe, and a copy bound to some
+routes or stops replaces it only when it is plain information.
 The surviving copy remembers the dropped ID, so push recovery still sees that
 notice as published.
 
@@ -941,13 +966,15 @@ Reads any page backed by a JSON list of notices, from field names the manifest d
 
 Prefer it to a new parser for one operator's JSON. A field is a name or a dotted path.
 Leave out `items` when the response is itself the list.
+A source without `script` or `request` is asked for JSON, since some APIs send a browser XML.
 
 - **`script`** is the ID of the page's script element that holds the JSON. Without it, the
   response is the JSON.
 - **`request`** reads a WordPress page that loads its list by POST: `variable` is the page
   variable holding `ajaxUrl` and `nonce`, and `action` is the request it makes. The token is
   the one every visitor gets. It is read afresh on every poll, sent only to the page's own
-  origin and never stored or logged. Don't use this for a page that needs a cookie or session.
+  origin and never stored or logged. Leave out `pollIntervalSeconds`, since a shared copy is
+  kept without the token. Don't use this for a page that needs a cookie or session.
 - **`routes`** lists each notice's route labels, with an optional `label` and `direction`
   field for labels that are objects. Every label must be a name in `routeNames`, or the
   notice covers the network. On a list that several operators share, `operator` keeps the
@@ -1184,6 +1211,9 @@ as in `.description > ul > li`, go deeper.
   leaving out a `Date:` line. They split at `&`, commas and `and`, and drop `#` and anything
   in parentheses. Every part must be a name in `routeNames`, or the notice stays systemwide.
   It needs `labelledDates`.
+- **`routeLabel`** gives the words that start the line listing a notice's routes, such as
+  `"Route(s)"` for `Route(s) 4, 7.` The line splits like a `routeLine` one. A missing line or
+  an unknown name makes the notice systemwide, with the category `notice-blocks-unrouted`.
 - **`fragment: true`** reads a bare HTML fragment, such as a Drupal `site_alert`
   response. Its leading `<!-- start | served | end -->` comment, in Unix seconds, sets the
   period.
@@ -1434,6 +1464,16 @@ word such as "last", "all" or "line", and any other sentence in the notice still
 Pair it with a rule rating that wording a degraded detour, so a skipped stop never reads
 as normal. Wording that states a loss beside them still raises.
 `titleIncludes` reads the whole headline.
+
+A rule's `result.routeIds` lists the static routes its wording is about, such as
+a line the operator names only in prose. The notice then reaches those routes
+instead of the whole network. It applies only when that rule sets the rating and
+the notice selects no route, trip or stop. A notice keeps its own reach when it
+also says the whole network has stopped, when a merged copy doesn't match the
+rule, or when the other rules already rate it severe and this one is `raisesOnly`.
+Only one rule sets the rating, so give wording about several lines its own
+higher-priority rule that lists them all, and don't let a line's rule match a
+notice that also stops something else.
 
 `textPatterns` lists regular expressions read against the same lowercased text.
 Any one matching satisfies it. Use it where wording is defined by its structure,
@@ -1703,7 +1743,9 @@ These run after decoding, for direct and daemon sources alike:
   "Christmas Day (Fri Dec 25): no service except 991." adds a severe part for every line in
   `lineIds` but 991, and never one for the network. The route left running must be one of
   `lineIds`, and no other sentence may name the day. A greeting such as "Attn All FAT
-  Passengers:" is passed over, unless it is to a route's or another agency's riders.
+  Passengers:" or "Dear Riders, please be aware that" is passed over, unless it is to a route's
+  or another agency's riders. So is a "Holiday Schedule: Christmas Day" line right above a
+  "Dear" salutation.
 
   A stated loss may list up to eight days or ranges, each written in words or as "12/24/2026",
   with its weekday and with its holiday before or after it. "FAT will be closed 12/24/2026 -
@@ -1886,16 +1928,57 @@ These run after decoding, for direct and daemon sources alike:
   are suspended Christmas Day" close each listed day. An exception, a time or a
   range leaves the sentence unread.
 
+  So do "FT will suspend fixed-route bus and FT Lift paratransit service on Thursday, November 26,
+  2026", "We are suspending service on" and "Service will be suspended on", with or without a press
+  release's place, a holiday as the reason or the day put first. Paratransit alone, a route, stop or
+  time of day, "may suspend", "from" and "until further notice" leave the notice's rating alone.
+
+  "Service will not be provided on November 26" reads the same way, as do "offered", "available" and
+  "operated" and "No service will be provided on". "Regular service" stays unread there, and so does
+  any such sentence beside another schedule without a day, such as "A Sunday schedule will operate",
+  since buses may run.
+
+  A holiday the calendar fixes by rule needs no date, as in "No service on Thanksgiving Day". It is
+  the first within 45 days of the notice being published or updated, or else the nearest one.
+  Thanksgiving needs the manifest's country. "Thanksgiving weekend", an hour or a route leaves the
+  sentence unread.
+
+  After a closure that was read, "Regular service resumes the day after Thanksgiving", "the following
+  day" or "the next business day" casts no doubt on it and never moves its end. The holiday must be
+  one of the closed days. A route, limited service or "may resume" still leaves the notice in doubt.
+  A later date does the same, with or without its hour, as in "Service resumes December 28 at 5 a.m."
+  The days before it aren't stated closed, so they rate normal.
+
+  "Closed December 25", "CLOSED: December 25" and "Closed on Christmas Day" name nobody. They close
+  the agency only when its title is a holiday or service label or the agency's name, every other
+  sentence is a greeting, a resumption or another such closure, and the feed selects no route or
+  stop. Any other word, such as a street or a place, leaves the notice unread. "Closed 12/25" reads
+  the same, month first in the US. It stays unread where both numbers are also the agency's lines, or
+  where the day could come first.
+
   A day may head its own suspension, as in "Monday, January 18th - FT service will
   be suspended in honor of Martin Luther King Jr.'s birthday". The weekday must
   match the date, and only a holiday may follow as the reason. A title naming
   just a holiday and the stop, as in "MLK Day: Service suspended", casts no doubt
   when that holiday is one of the days the text closes.
 
+  An office, lobby or customer service that closes beside a day that was read is no loss of service,
+  with or without the date. One that closes alone keeps the notice's rating.
+
+  A whole-network closure that was read is severe on its day in every agency, whatever the manifest's
+  rules say. On every other day the notice is rated on what it still loses that day without the
+  sentences that closed days, however long the page keeps it. So "Routes 119 and 181 will not
+  operate on December 24. No service December 25." is severe for the routes on December 24, and for
+  the network on December 25. A loss with no date of its own, "until further notice", weather or a
+  strike keeps the notice's rating on every day, and so does any closed day left in doubt. A shorter
+  or reduced service rates `degraded` until its last day has passed, and a dated loss rates at least
+  that on its own day. Riders still see the whole
+  notice.
+
   A notice whose every stated closed day was read carries
-  `sourceFields.closedDaysRead: true`. When
-  its own wording rates as a suspension on every day, match that field in a rule
-  together with the notice's wording to rate it `delay` and `degraded`. If the
+  `sourceFields.closedDaysRead: true`. A rule that matches that field wins on the other days. It is
+  only needed for a notice whose other loss has no date that reads.
+  Match the notice's wording in the same rule to rate it `delay` and `degraded`. If the
   wording changes so that a day can't be read, the rule stops matching and the
   notice is a suspension again. Exclude any second loss in the rule's pattern.
 
@@ -1906,10 +1989,10 @@ These run after decoding, for direct and daemon sources alike:
   An early finish must give its day, or a time right after a sentence that does, as in "FT will be
   ending service early on December 24. All services will be done by 6 pm." Service ending with no
   day or hour, and any sign of weather, a strike or an emergency, keep the notice's rating.
-  The first closed day keeps the notice's title, so a push already sent that day isn't repeated.
-  A notice under another operator's name closes nothing. A date that `titleDateTimezone` or
-  `noServiceDateTimezone` reads comes first, and a `closedDaysRead` rule replaces the default
-  rating. With `datedSentencesTimezone` set, any matching manifest rule does.
+  The first closed day keeps the notice's title, so a push already sent that day isn't repeated. When
+  the notice also dates another loss, which may have pushed under that title, the day takes its own.
+  A notice under another operator's name closes nothing. Its closed days come before a date that
+  `titleDateTimezone` or `noServiceDateTimezone` reads.
 
   Every agency also gets a guard on its network-wide, line, route and trip notices, whether or not
   their closed days were read. Stop and segment closures never get it. One that would rate severe
@@ -1928,7 +2011,8 @@ These run after decoding, for direct and daemon sources alike:
 - **`statedClosures`** for full-day closures of the whole agency that the
   operator states, with a definite date or named holiday, on a page production
   can't read or in wording the reader can't parse. Each entry has a `date` (`YYYY-MM-DD`), the operator's exact
-  `text` and the page's `url`. It shows as upcoming, then as a severe closure on
+  `text` and the page's `url`. Core titles it with the date in the rider's language and leaves
+  `text` as published. It shows as upcoming, then as a severe closure on
   its local day, even when every source fails or the agency has none, in which case
   the app still says live alerts are unavailable. Boards drop that service day's
   timetable calls, but never one with a live estimate. It only adds to the alerts: the
@@ -2114,8 +2198,16 @@ scope rather than extracting a route number from arbitrary prose.
 
 GTFS-RT alert sources may declare `ignoredStopIds` for a documented route-wide
 marker such as `all`. The marker is removed from stop scope while any published
-route, trip, or other stop selectors remain. `idNamespace` applies the static
+route, trip, or other stop selectors remain. `networkRouteIds` lists made-up route
+IDs that stand for the whole system, such as `SYS`, so a notice naming one reaches
+every rider. `idNamespace` applies the static
 feed's namespace to JSON and protobuf alert identities equally.
+
+A feed that numbers stops its own way declares `stopIdMap`, from every stop ID it publishes to
+the timetable's. List them all, because the same number can be another stop in the timetable.
+A stop left out widens the notice to its route, or to every rider when it has none. That last
+kind carries `sourceFields.unlistedStop`: rate it `degraded` in a manifest rule, or a closed stop
+reads as a network-wide suspension. Don't use `ignoredStopIds` for real stops.
 
 ## TransLoc messages
 
@@ -2288,7 +2380,8 @@ contract fixtures.
 The `gtfs-alert-list` JSON parser reads a bare array of alerts that borrow
 GTFS-RT's camelCase names but not its JSON mapping: `headerText` and
 `descriptionText` are plain strings, and `activePeriods`, or a single `activePeriod`,
-holds ISO times ending in `Z` or whole epoch seconds. Use `gtfs-rt` with
+holds ISO times ending in `Z` or whole epoch seconds. The array may also arrive as
+`data` beside `status: "success"`; any other object fails. Use `gtfs-rt` with
 `format: "json"` when the document has a feed header. It keeps each `informedEntities` route and stop pair. A route selector beside
 stops keeps the notice route-wide, and a selector naming neither covers the
 operator. Trip selectors are not read. Each period is its own alert, and an
@@ -2310,6 +2403,11 @@ time are withdrawn. Other fields never reach the snapshot, because such lists ca
 name the staff who wrote a notice. The daemon has the same parser and forwards
 the original document, staff fields included, so read a public source directly
 where you can.
+
+On a list that several of our agencies share, `routeIdPattern` holds this one's route IDs, such as
+`^8\d\d$` for LA Metro's trains. A notice naming only other routes is left out, and other routes
+are dropped from the rest. A selector without a route stays. Use a pattern wide enough for a route
+the operator may add, because a route it misses is never shown.
 
 ## Flagged service alerts
 
@@ -2467,6 +2565,22 @@ the whole agency won't run on a later day needs `datedSentencesTimezone` or a st
 A row that can't be read leaves the read partial. A bulletin is identified by its name alone, so an
 edit keeps the same incident; a name listed twice also takes its routes. The daemon has the same
 parser.
+
+## Scored service alerts
+
+The `scored-service-alerts` JSON parser reads the Chicago Transit Authority's keyless alerts API.
+Set `timestampMode: "agency-local-wall-clock"`, since its times carry no offset. An alert keeps its
+impact wording as the `category` source field, and its score becomes one of the publisher's bands
+in `severity`: `informational` (1 to 19), `planned`, `minor`, `significant` or `major` (80 to 99).
+Declare rules on those two fields.
+
+- Routes and stations become targets. A systemwide entry, or one that can't be read, is
+  network-wide. An alert about an elevator or escalator keeps only its station.
+- A bound with no clock covers its whole day, and an alert marked open-ended has no end.
+- Error code 25 is a quiet board. Any other code fails, as does a board with no readable alert. A row,
+  score or date that can't be read leaves the read partial.
+
+The daemon has the same parser.
 
 ## BusTime text bulletins
 

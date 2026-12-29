@@ -31,6 +31,8 @@ const SevereCopiesSchema = Schema.Array(
     wholeRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
     /** A trip-only copy with a trip on no known route: it holds every all-clear. */
     unresolvedTrips: Schema.optional(Schema.Literal(true)),
+    /** A copy about a line the agency doesn't list: it holds every all-clear too. */
+    hasUnknownLines: Schema.optional(Schema.Literal(true)),
     raisedFrom: Schema.optional(SeveritySchema),
   }),
 );

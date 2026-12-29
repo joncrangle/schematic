@@ -256,6 +256,15 @@ function decodeAlertText(bytes: Uint8Array): string {
   return new TextDecoder().decode(bytes);
 }
 
+function parseAlertJson(bytes: Uint8Array): unknown {
+  try {
+    return JSON.parse(decodeAlertText(bytes));
+  } catch {
+    // The engine's message quotes the document, which can name the staff who wrote a notice.
+    throw new Error("Alert feed is not valid JSON");
+  }
+}
+
 function decodeGhdPage(
   ctx: Pick<AlertFeedContext, "agencyId" | "now" | "timeZone" | "hostingTarget">,
   html: string,
@@ -275,16 +284,6 @@ function decodeGhdPage(
     catch: (cause) =>
       alertError(ctx, source, "GHD advisory feed failed normalized-feed validation", cause),
   });
-}
-
-/**
- * Refreshes a conditionally reused feed's header timestamp. A 304 proves the
- * board is unchanged, so the cached alerts decode as-is; only the observation
- * timestamp moves to the reuse instant, keeping downstream freshness honest
- * without re-running a single parser.
- */
-function refreshReusedFeed(feed: DecodedFeed, reusedAt: number): DecodedFeed {
-  return { ...feed, header: { ...feed.header, timestamp: reusedAt } };
 }
 
 /**
@@ -437,6 +436,7 @@ const gtfsRtAdapter = (
     devProxyPrefix: source.devProxyPrefix,
     validateCached: isDecodedFeed,
     format: source.format ?? "protobuf",
+    isClockFree: source.format !== "json",
     // The proxy marks an incomplete or unreachable upstream via Warning on
     // both 200 and 304. Use this response's state so recovery clears stale data.
     onResponse: (feed, response) => {
@@ -539,6 +539,8 @@ const gtfsRtAdapter = (
                     ignoredStopIds: source.ignoredStopIds?.map((id) =>
                       source.format === "json" ? id : namespaceFeedId(id, source.idNamespace),
                     ),
+                    stopIdMap: source.stopIdMap,
+                    networkRouteIds: source.networkRouteIds,
                   },
                 ),
               ),
@@ -574,9 +576,6 @@ function applyJsonResponse(document: JsonAlertDocument, response: Response): Jso
   const feed = applyResponseFreshness(document.feed, response);
   return { ...document, feed: document.incomplete ? { ...feed, partial: true } : feed };
 }
-function reuseJsonResponse(document: JsonAlertDocument, now: number): JsonAlertDocument {
-  return { ...document, feed: refreshReusedFeed(document.feed, now) };
-}
 
 /** Seeded route IDs, or undefined so a caller widens notices rather than dropping them. */
 function staticRouteIds(ctx: AlertFeedContext) {
@@ -610,7 +609,6 @@ const jsonAdapter = (
       format: "json",
       validateCached: isJsonAlertDocument,
       onResponse: applyJsonResponse,
-      onNotModified: reuseJsonResponse,
       decode: (bytes) =>
         Effect.try((): JsonAlertDocument => {
           const feed = Schema.decodeUnknownSync(DecodedFeedSchema)(
@@ -759,7 +757,6 @@ const jsonAdapter = (
       format: "json",
       validateCached: isJsonAlertDocument,
       onResponse: applyJsonResponse,
-      onNotModified: reuseJsonResponse,
       decode: (bytes) =>
         Effect.gen(function* () {
           const payload: unknown = yield* Effect.try(() => JSON.parse(decodeAlertText(bytes)));
@@ -792,7 +789,6 @@ const jsonAdapter = (
       format: "json",
       validateCached: isJsonAlertDocument,
       onResponse: applyJsonResponse,
-      onNotModified: reuseJsonResponse,
       decode: (bytes) =>
         Effect.gen(function* () {
           const notices = yield* Effect.try(() =>
@@ -821,7 +817,6 @@ const jsonAdapter = (
       format: "json",
       validateCached: isJsonAlertDocument,
       onResponse: applyJsonResponse,
-      onNotModified: reuseJsonResponse,
       decode: (bytes) =>
         Effect.gen(function* () {
           const payload: unknown = yield* Effect.try(() => JSON.parse(decodeAlertText(bytes)));
@@ -847,7 +842,7 @@ const jsonAdapter = (
   const decodeAlerts = (alerts: unknown, now: number) =>
     decodeGenericJsonAlertFeed(alerts, now, {
       timestampMode:
-        source.parser === "eum-search-advisories"
+        source.parser === "eum-search-advisories" || source.parser === "etransit-service-alerts"
           ? "agency-local-wall-clock"
           : source.timestampMode,
       timeZone: ctx.timeZone,
@@ -872,7 +867,6 @@ const jsonAdapter = (
       observedAt = polledObservedAt(response);
       return applyJsonResponse(document, response);
     },
-    onNotModified: reuseJsonResponse,
     retriesRefusals: source.retriesRefusals,
     ...(source.parser === "equipment-outages" && ctx.keepFailedPages
       ? {
@@ -889,10 +883,12 @@ const jsonAdapter = (
       Effect.try({
         try: () =>
           normalizeVendorJsonAlerts(
-            JSON.parse(decodeAlertText(bytes)),
+            parseAlertJson(bytes),
             source.parser,
             source.stopNames,
             source.equipmentList,
+            source.routeIdPattern,
+            source.routeIds,
           ),
         catch: (cause) =>
           alertError(
@@ -962,7 +958,6 @@ const rssAdapter = (
     timeoutMs: source.type === "rss" ? source.requestTimeoutMs : undefined,
     validateCached: isDecodedFeed,
     attempts: slowFeedAttempts(ctx.hostingTarget),
-    onNotModified: refreshReusedFeed,
     onResponse: applyResponseFreshness,
     decode: (bytes) =>
       Effect.try({
@@ -1079,6 +1074,7 @@ function webAlertHeaders(
   locale: UiLocale,
   agencyLocale: string,
   runtimeUserAgent?: boolean | "named",
+  isJson?: boolean,
 ): Readonly<Record<string, string>> {
   const languages = localeFallbacks(locale, agencyLocale).filter(Boolean);
   const qualityStep = Math.min(0.1, 0.9 / Math.max(1, languages.length - 1));
@@ -1088,7 +1084,10 @@ function webAlertHeaders(
     )
     .join(",");
   const content = {
-    Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    // An API that negotiates answers a browser's list with XML.
+    Accept: isJson
+      ? "application/json,*/*;q=0.8"
+      : "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": acceptLanguage,
   };
   // A client that does not claim to be a browser sends no navigation metadata either.
@@ -1384,6 +1383,10 @@ const webAdapter = (
         ctx.locale ?? DEFAULT_UI_LOCALE,
         ctx.agencyLocale ?? DEFAULT_UI_LOCALE,
         runtimeUserAgent,
+        source.type === "web" &&
+          source.noticeList !== undefined &&
+          !source.noticeList.script &&
+          !source.noticeList.request,
       ),
       runtimeUserAgent: runtimeUserAgent === true,
       // An unchanged index still leads to another page once the month turns.
@@ -1393,10 +1396,6 @@ const webAdapter = (
       validateCached: isDecodedPage,
       onReadFailure,
       attempts,
-      onNotModified: (cached, reusedAt) => ({
-        feed: refreshReusedFeed(cached.feed, reusedAt),
-        pageUrls: cached.pageUrls,
-      }),
       decode: (bytes) => {
         if (source.type === "web" && source.parser === "heading-service-notices") {
           return Effect.try({
@@ -1761,10 +1760,6 @@ const webAdapter = (
             validateCached: isDecodedPage,
             onReadFailure,
             attempts,
-            onNotModified: (cached, reusedAt) => ({
-              feed: refreshReusedFeed(cached.feed, reusedAt),
-              pageUrls: cached.pageUrls,
-            }),
             decode: (bytes) =>
               source.type === "web" && source.parser === "notice-blocks"
                 ? decodeNoticeBlocksPage(ctx, source, pageUrl, decodeAlertText(bytes), false)

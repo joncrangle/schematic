@@ -1,0 +1,113 @@
+{
+  "id": "capital-transit-juneau",
+  "name": "Capital Transit",
+  "shortName": "Capital Transit",
+  "serviceArea": "Juneau, Alaska",
+  "brandColor": "#5C8E46",
+  "locale": "en-US",
+  "timezone": "America/Juneau",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ak"
+  },
+  "bounds": [
+    {
+      "minLat": 58.25,
+      "maxLat": 58.43,
+      "minLon": -134.68,
+      "maxLon": -134.36
+    }
+  ],
+  "focus": {
+    "lat": 58.3019,
+    "lon": -134.4197
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transit Center",
+      "lat": 58.2998,
+      "lon": -134.4087
+    },
+    {
+      "name": "Valley Transit Center",
+      "lat": 58.3727,
+      "lon": -134.5907
+    },
+    {
+      "name": "Auke Bay",
+      "lat": 58.3851,
+      "lon": -134.644
+    },
+    {
+      "name": "Douglas",
+      "lat": 58.2766,
+      "lon": -134.3954
+    }
+  ],
+  "popularSurfaceRoutes": ["3318", "3317", "3315", "3326", "77217", "67984", "3323"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City and Borough of Juneau, Capital Transit; Trillium Solutions, Inc.; live data via Swiftly",
+    "url": "https://juneaucapitaltransit.org/",
+    "license": "No explicit licence or reuse terms were found for the Capital Transit GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Capital Transit GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/cityandboroughofjuneau-ak-us/cityandboroughofjuneau-ak-us.zip",
+        "cacheFileName": "capital-transit-juneau-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#5C8E46",
+    "defaultTextColor": "#FFFFFF",
+    "sourceAgencyIds": ["474"]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/juneau",
+        "format": "json",
+        "originEstimates": "timetable",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "rss",
+      "url": "https://juneaucapitaltransit.org/feed/",
+      "coverage": "partial",
+      "language": "en",
+      "requestTimeoutMs": 6000,
+      "maxAgeMinutes": 129600
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Capital Transit does not provide any services on the following holidays: New Year’s Day, Independence Day, Thanksgiving Day, Christmas Day",
+        "url": "https://juneaucapitaltransit.org/holiday-schedule/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Capital Transit does not provide any services on the following holidays: New Year’s Day, Independence Day, Thanksgiving Day, Christmas Day",
+        "url": "https://juneaucapitaltransit.org/holiday-schedule/"
+      }
+    ]
+  }
+}

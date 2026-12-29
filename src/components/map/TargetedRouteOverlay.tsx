@@ -5,8 +5,13 @@ import {
   followsDrawnLine,
   SURFACE_MODE_COLORS,
 } from "~/domain/surface/types";
-import { buildRouteSvgPathD, type GeometryPort, type SnapAttribution } from "~/core/map";
-import { keyListById } from "~/lib/keyedList";
+import {
+  buildRouteSvgPathD,
+  type GeometryPort,
+  type LinePlacement,
+  type SnapAttribution,
+} from "~/core/map";
+import { keyListById, type KeyedList } from "~/lib/keyedList";
 import type { Point, StationInfo } from "~/core/map";
 import type { SchematicStationIndexEntry } from "~/agencies/types";
 import { resolveSchematicStationIdFromFeedId } from "~/domain/stationAlerts";
@@ -37,6 +42,13 @@ export interface TargetedRouteOverlayProps {
   readonly selectedVehicleId?: string | null;
   readonly onSelectStop?: (stop: SurfaceStop, point: Point) => void;
   readonly selectedStopId?: string | null;
+}
+
+interface PositionedVehicle {
+  readonly vehicle: LiveVehiclePosition;
+  readonly point: Point;
+  readonly bearing: number;
+  readonly placement: LinePlacement | undefined;
 }
 
 /**
@@ -91,25 +103,32 @@ export function TargetedRouteOverlay(props: TargetedRouteOverlayProps) {
 
   const pathD = createMemo(() => buildRouteSvgPathD(routePoints()));
 
-  // Filter vehicles for active direction and place them at their geographic
-  // positions. Keyed by vehicleId so marker nodes survive per-tick payload
-  // replacement; positions/bearings re-read reactively inside each node.
-  const positionedVehicles = createMemo(() => {
-    const d = data();
-    if (!d?.vehicles) {
-      return keyListById(
-        [] as { vehicle: LiveVehiclePosition; point: Point; bearing: number }[],
-        (entry) => entry.vehicle.vehicleId,
-      );
-    }
+  // Filter vehicles for active direction. Track-bound vehicles sit between the
+  // stations they are between; any other keeps its geographic position. Keyed by
+  // vehicleId so marker nodes survive per-tick payload replacement;
+  // positions/bearings re-read reactively inside each node.
+  const positionedVehicles = createMemo<KeyedList<PositionedVehicle>>((previous) => {
+    const lineId = drawnLineId();
     return keyListById(
-      d.vehicles
+      (data()?.vehicles ?? [])
         .filter((v) => v.directionId === activeDirectionId())
-        .map((v) => ({
-          vehicle: v,
-          point: props.geometry.projectGeoToMapPoint(v.latitude, v.longitude, attribution()),
-          bearing: v.bearing ?? 0,
-        })),
+        .map((v) => {
+          const placement = lineId
+            ? props.geometry.placeVehicleOnLine(
+                lineId,
+                v,
+                previous?.byId.get(v.vehicleId)?.placement,
+              )
+            : undefined;
+          return {
+            vehicle: v,
+            placement,
+            point:
+              placement?.point ??
+              props.geometry.projectGeoToMapPoint(v.latitude, v.longitude, attribution()),
+            bearing: v.bearing ?? 0,
+          };
+        }),
       (entry) => entry.vehicle.vehicleId,
     );
   });

@@ -20,19 +20,42 @@ import {
 import { projectServiceDays, type FirstDeparture } from "./serviceDays";
 import { logger } from "~/infrastructure/logging/logger";
 import { gtfsRouteScope, gtfsTopologyRouteId } from "./routeScope";
+import { lookupTripFacts } from "./tripLookup";
 
 /**
  * The most trip ids one route_direction_trips row may carry.
  *
  * D1 rejects a single statement over roughly 100KB with SQLITE_TOOBIG, and a
  * row's size is the length of its JSON array. Real trip ids are about sixteen
- * characters, so 2,000 ids is roughly 34KB, which leaves comfortable headroom
- * under the limit even for an unusually long id. A group holding more trips than
- * this is spread over several rows rather than failing to seed.
+ * characters, so 2,000 ids is roughly 34KB. `MAX_PART_BYTES` covers feeds with far
+ * longer ones. A group holding more trips than this is spread over several rows
+ * rather than failing to seed.
  */
 export const TRIP_IDS_PER_PART = 2_000;
 /** Block entries are about three times a bare trip id, and D1 caps one statement near 100KB. */
 const TRIP_BLOCKS_PER_PART = 800;
+/** Long ids can pass D1's statement limit well before a part holds its most entries. */
+const MAX_PART_BYTES = 90_000;
+
+/** The JSON array of each row that `entries` are spread over, in order. */
+function jsonParts(entries: readonly unknown[], maxEntries: number): string[] {
+  const parts: string[][] = [];
+  let bytes = 0;
+  for (const entry of entries) {
+    const json = JSON.stringify(entry);
+    // SQL doubles each single quote, and JSON puts a comma or bracket beside the entry.
+    const size = Buffer.byteLength(json) + json.split("'").length;
+    const last = parts.at(-1);
+    if (last && last.length < maxEntries && bytes + size < MAX_PART_BYTES) {
+      last.push(json);
+      bytes += size;
+    } else {
+      parts.push([json]);
+      bytes = size;
+    }
+  }
+  return parts.map((part) => `[${part.join(",")}]`);
+}
 
 export type GtfsRow = Record<string, string | number | null>;
 export type GtfsTopology = Readonly<Record<string, readonly GtfsRow[]>>;
@@ -87,6 +110,8 @@ export async function hashGtfsArchives(
         ...(config.ignoreFeedRouteColors ? { ignoreFeedRouteColors: true } : {}),
         ...(config.useParentStationNames ? { useParentStationNames: true } : {}),
         ...(config.tripBlocks ? { tripBlocks: true } : {}),
+        ...(config.tripBlockNext ? { tripBlockNext: true } : {}),
+        ...(config.tripBlockRouteIds ? { tripBlockRouteIds: config.tripBlockRouteIds } : {}),
         ...(config.excludedRouteIds?.length
           ? { excludedRouteIds: [...new Set(config.excludedRouteIds)].sort() }
           : {}),
@@ -206,36 +231,49 @@ async function projectTripBlocks(
 ): Promise<GtfsRow[]> {
   const groups = new Map<
     string,
-    { routeId: string; serviceId: string; calendar: string; trips: [string, string, number][] }
+    { routeId: string; serviceId: string; calendar: string; trips: unknown[][] }
   >();
   for (const [source, archive] of sources.entries()) {
     const scoped = (id: string) => JSON.stringify([source, id]);
     const serviceKey = (id: string) => `${source}:${id}`;
     const calendars = await readServiceCalendars(archive, serviceKey);
-    const starts = new Map<string, { sequence: number; seconds: number | undefined }>();
+    const starts = new Map<
+      string,
+      { sequence: number; seconds: number | undefined; stopId: string }
+    >();
+    const ends = new Map<string, { sequence: number; stopId: string }>();
     await processArchiveCsv(
       archive,
       "stop_times.txt",
-      ["trip_id", "stop_sequence", "departure_time"],
+      ["trip_id", "stop_sequence", "departure_time", "stop_id"],
       (get) => {
         const tripKey = scoped(get("trip_id"));
         if (!trips.has(tripKey)) return;
         const sequence = Number.parseInt(get("stop_sequence"), 10);
         const first = starts.get(tripKey);
         if (!first || sequence < first.sequence)
-          starts.set(tripKey, { sequence, seconds: gtfsSeconds(get("departure_time")) });
+          starts.set(tripKey, {
+            sequence,
+            seconds: gtfsSeconds(get("departure_time")),
+            stopId: get("stop_id"),
+          });
+        if (config.tripBlockNext && sequence > (ends.get(tripKey)?.sequence ?? -Infinity))
+          ends.set(tripKey, { sequence, stopId: get("stop_id") });
       },
     );
+    const blocks = new Map<string, { start: number; entry: unknown[]; run: unknown[] }[]>();
     await processArchiveCsv(archive, "trips.txt", ["trip_id", "service_id"], (get) => {
       const tripId = get("trip_id"),
         tripKey = scoped(tripId),
         routeId = trips.get(tripKey),
         group = groupFor(tripKey),
         blockId = get("block_id"),
-        start = starts.get(tripKey)?.seconds,
+        first = starts.get(tripKey),
+        start = first?.seconds,
         serviceId = serviceKey(get("service_id")),
         calendar = calendars[serviceId];
       if (!routeId || !group || !blockId || start === undefined || !calendar) return;
+      if (config.tripBlockRouteIds && !config.tripBlockRouteIds.includes(routeId)) return;
       const key = JSON.stringify([routeId, serviceId]);
       const row = groups.get(key) ?? {
         routeId,
@@ -243,21 +281,36 @@ async function projectTripBlocks(
         calendar: JSON.stringify(calendar),
         trips: [],
       };
-      row.trips.push([`${blockId}|${start}`, tripId, group.directionId]);
+      const entry: unknown[] = [`${blockId}|${start}`, tripId, group.directionId];
+      row.trips.push(entry);
       groups.set(key, row);
+      if (!config.tripBlockNext) return;
+      const { stopId } = first!;
+      entry.push(stopId, ends.get(tripKey)!.stopId);
+      const block = JSON.stringify([serviceId, blockId]);
+      const runs = blocks.get(block) ?? [];
+      runs.push({ start, entry, run: [tripId, routeId, group.directionId, start, stopId] });
+      blocks.set(block, runs);
     });
+    for (const runs of blocks.values()) {
+      runs.sort((a, b) => a.start - b.start);
+      for (const [index, { entry }] of runs.entries()) {
+        const next = runs[index + 1];
+        if (next) entry.push(next.run);
+      }
+    }
   }
   const rows: GtfsRow[] = [];
   for (const group of groups.values()) {
-    const entries = group.trips.sort(([, a], [, b]) => a.localeCompare(b));
-    for (let offset = 0, part = 0; offset < entries.length; offset += TRIP_BLOCKS_PER_PART, part++)
+    const entries = group.trips.sort(([, a], [, b]) => String(a).localeCompare(String(b)));
+    for (const [part, trips] of jsonParts(entries, TRIP_BLOCKS_PER_PART).entries())
       rows.push({
         agency_id: config.id,
         route_id: group.routeId,
         service_id: group.serviceId,
         part,
         calendar: group.calendar,
-        trips: JSON.stringify(entries.slice(offset, offset + TRIP_BLOCKS_PER_PART)),
+        trips,
       });
   }
   return rows;
@@ -468,11 +521,17 @@ export async function projectGtfsTopology(
     trip_ids: Set<string>;
   };
   const directionGroups = new Map<string, DirectionGroupRow>();
-  for (const [scopedTripKey, key] of tripGroupKeyByTrip) {
+  for (const { tripKey, tripId, fact: key } of lookupTripFacts(
+    tripGroupKeyByTrip,
+    config.feedIdentities,
+    {
+      agencyId: config.id,
+      kind: "direction",
+    },
+  )) {
     const group = resolved.get(key);
     if (!group) continue;
-    const [, tripId] = JSON.parse(scopedTripKey) as [number, string];
-    const routeId = trips.get(scopedTripKey);
+    const routeId = trips.get(tripKey);
     if (!routeId) continue;
     const rowKey = JSON.stringify([routeId, group.directionId]);
     const row = directionGroups.get(rowKey) ?? {
@@ -496,13 +555,13 @@ export async function projectGtfsTopology(
     // Sorted so an unchanged feed produces an unchanged row, which is what lets
     // the seeder skip the write entirely.
     const tripIds = [...row.trip_ids].sort();
-    for (let offset = 0, part = 0; offset < tripIds.length; offset += TRIP_IDS_PER_PART, part++) {
+    for (const [part, trip_ids] of jsonParts(tripIds, TRIP_IDS_PER_PART).entries()) {
       directionTrips.push({
         agency_id: row.agency_id,
         route_id: row.route_id,
         direction_id: row.direction_id,
         part,
-        trip_ids: JSON.stringify(tripIds.slice(offset, offset + TRIP_IDS_PER_PART)),
+        trip_ids,
       });
     }
   }
@@ -550,6 +609,9 @@ export async function projectGtfsTopology(
       },
     );
   }
+  for (const route of config.vehicleOnlyRoutes ?? [])
+    for (const stopId of route.stopIds ?? [])
+      membership.set(stopId, (membership.get(stopId) ?? new Set<string>()).add(route.id));
   // Terminality belongs to a trip, including short turns and branches that
   // share a shape. Group identical terminal facts so D1 never writes one row
   // per trip. Keys and sorted chunks stay stable across unchanged reseeds.
@@ -557,10 +619,16 @@ export async function projectGtfsTopology(
     string,
     { routeId: string; directionId: number; stopId: string; sequence: number; tripId: string }
   >();
-  for (const [tripKey, terminal] of terminalByTrip) {
+  for (const { tripKey, tripId, fact: terminal } of lookupTripFacts(
+    terminalByTrip,
+    config.feedIdentities,
+    {
+      agencyId: config.id,
+      kind: "final stop",
+    },
+  )) {
     const group = resolved.get(tripGroupKeyByTrip.get(tripKey) ?? "");
     if (!group) continue;
-    const tripId = (JSON.parse(tripKey) as [number, string])[1];
     // Later archives replace child facts for the same route/trip identity.
     terminalFacts.set(JSON.stringify([group.routeId, tripId]), {
       routeId: group.routeId,
@@ -587,7 +655,7 @@ export async function projectGtfsTopology(
   const tripTerminals: GtfsRow[] = [];
   for (const group of terminalGroups.values()) {
     const ids = [...group.tripIds].sort();
-    for (let offset = 0, part = 0; offset < ids.length; offset += TRIP_IDS_PER_PART, part++) {
+    for (const [part, trip_ids] of jsonParts(ids, TRIP_IDS_PER_PART).entries()) {
       tripTerminals.push({
         agency_id: config.id,
         route_id: group.routeId,
@@ -595,16 +663,22 @@ export async function projectGtfsTopology(
         terminal_stop_id: group.stopId,
         terminal_stop_sequence: group.sequence,
         part,
-        trip_ids: JSON.stringify(ids.slice(offset, offset + TRIP_IDS_PER_PART)),
+        trip_ids,
       });
     }
   }
   // Trips sharing a headsign travel together in one row, as terminals do.
   const headsignFacts = new Map<string, { routeId: string; headsign: string; tripId: string }>();
-  for (const [tripKey, headsign] of headsignByTrip) {
+  for (const { tripKey, tripId, fact: headsign } of lookupTripFacts(
+    headsignByTrip,
+    config.feedIdentities,
+    {
+      agencyId: config.id,
+      kind: "headsign",
+    },
+  )) {
     const group = resolved.get(tripGroupKeyByTrip.get(tripKey) ?? "");
     if (!group) continue;
-    const tripId = (JSON.parse(tripKey) as [number, string])[1];
     headsignFacts.set(JSON.stringify([group.routeId, tripId]), {
       routeId: group.routeId,
       headsign,
@@ -624,13 +698,13 @@ export async function projectGtfsTopology(
   const tripHeadsigns: GtfsRow[] = [];
   for (const group of headsignGroups.values()) {
     const ids = group.tripIds.sort();
-    for (let offset = 0, part = 0; offset < ids.length; offset += TRIP_IDS_PER_PART, part++) {
+    for (const [part, trip_ids] of jsonParts(ids, TRIP_IDS_PER_PART).entries()) {
       tripHeadsigns.push({
         agency_id: config.id,
         route_id: group.routeId,
         headsign: group.headsign,
         part,
-        trip_ids: JSON.stringify(ids.slice(offset, offset + TRIP_IDS_PER_PART)),
+        trip_ids,
       });
     }
   }
@@ -666,7 +740,7 @@ export async function projectGtfsTopology(
   const stops = new Map<string, GtfsRow>();
   for (const [source, archive] of sources.entries()) {
     const rewritten = Boolean(config.feedIdentities?.[source]?.stopIdRewrite);
-    const seenInArchive = new Set<string>();
+    const seenInArchive = new Map<string, string>();
     const stationNames = new Map<string, string>();
     if (config.useParentStationNames)
       await processArchiveCsv(archive, "stops.txt", ["stop_id", "stop_name"], (get) => {
@@ -682,8 +756,14 @@ export async function projectGtfsTopology(
         const locationType = get("location_type") ? Number.parseInt(get("location_type"), 10) : 0;
         if (Number.isFinite(locationType) && locationType !== 0) return;
         if (rewritten) {
-          if (seenInArchive.has(id)) throw new Error(`GTFS stop ids collide after rewrite: ${id}`);
-          seenInArchive.add(id);
+          // Rows with one public code and name are one stop published twice; the later row counts.
+          const published =
+            get("stop_code") && JSON.stringify([get("stop_code"), get("stop_name")]);
+          const seen = seenInArchive.get(id);
+          if (seen !== undefined && (!published || seen !== published))
+            throw new Error(`GTFS stop ids collide after rewrite: ${id}`);
+          seenInArchive.set(id, published);
+          if (seen !== undefined) stops.delete(id);
         }
         if (stops.has(id)) return;
         const lat = Number.parseFloat(get("stop_lat")),
@@ -709,6 +789,11 @@ export async function projectGtfsTopology(
     );
   }
   if (!stops.size) throw new GtfsArchiveError({ reason: "GTFS has no active stops" });
+  // A listed stop the archive dropped would silently take its departures with it.
+  for (const route of config.vehicleOnlyRoutes ?? [])
+    for (const stopId of route.stopIds ?? [])
+      if (!stops.has(stopId))
+        throw new GtfsArchiveError({ reason: `Missing stop ${stopId} of service ${route.id}` });
   const shapes = new Map<string, GtfsRow>();
   for (const shape of canonical) {
     const raw = points.get(shape.shapeKey);

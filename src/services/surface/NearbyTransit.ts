@@ -27,7 +27,11 @@ import { isServed, type SurfaceStop } from "~/domain/surface/types";
 import { SurfaceDataStore, type RouteTripFacts } from "~/infrastructure/storage/SurfaceDataStore";
 import { clampProximityRadius, WALKING_METERS_PER_MINUTE } from "~/domain/proximity";
 import { getAgencyById } from "~/agencies";
-import type { AgencySnapshot, RouteIdNormalization } from "~/agencies/types";
+import {
+  normalizeStationServices,
+  type AgencySnapshot,
+  type RouteIdNormalization,
+} from "~/agencies/types";
 import { resolveContentLocale, type UiLocale } from "~/domain/locale";
 import {
   buildDirectionLabels,
@@ -199,6 +203,26 @@ const fetchWithLastGood = <T extends RealtimeCacheItem>(
     ),
   );
 
+const arrivalsByStop = new WeakMap<
+  RealtimeSnapshot,
+  Map<string | undefined, ArrivalPrediction[]>
+>();
+
+/** A stop's arrivals in feed order, grouped once because a panel asks for every nearby stop. */
+function arrivalsAt(snapshot: RealtimeSnapshot, stopId: string): readonly ArrivalPrediction[] {
+  let byStop = arrivalsByStop.get(snapshot);
+  if (!byStop) {
+    byStop = new Map();
+    for (const arrival of snapshot.arrivals) {
+      const atStop = byStop.get(arrival.stopId);
+      if (atStop) atStop.push(arrival);
+      else byStop.set(arrival.stopId, [arrival]);
+    }
+    arrivalsByStop.set(snapshot, byStop);
+  }
+  return byStop.get(stopId) ?? [];
+}
+
 /** @internal Public seam for composing and testing the realtime repository. */
 export function createRealtimeCacheLayer(
   initialState: Partial<SurfaceTransitState> = {},
@@ -320,10 +344,8 @@ export function createRealtimeCacheLayer(
                 () => input.snapshot ?? fetchSnapshot(input.agencyId),
                 `${input.agencyId}:${input.routeId}:${input.stopId}`,
                 (snapshot) =>
-                  snapshot.arrivals.filter(
-                    (prediction) =>
-                      routeIdsMatch(prediction.routeId, input.routeId) &&
-                      prediction.stopId === input.stopId,
+                  arrivalsAt(snapshot, input.stopId).filter((prediction) =>
+                    routeIdsMatch(prediction.routeId, input.routeId),
                   ),
                 lastGoodArrivalsRef,
                 degradedRef,
@@ -925,6 +947,13 @@ export const NearbyTransitLive = Layer.effect(
             const storedRouteType = Option.isSome(routeRow) ? routeRow.value.routeType : undefined;
             const knownRouteType = storedRouteType ?? inferredRouteType;
             if (knownRouteType === "subway") return null;
+            // Its stations list there instead, with sailings a route card can't explain.
+            if (
+              normalizeStationServices(provider?.manifest.stationService).some(
+                (service) => service.nearbyCards && service.routeType === knownRouteType,
+              )
+            )
+              return null;
             if (
               provider?.manifest.modes &&
               !provider.manifest.modes.includes(knownRouteType as never)
@@ -1213,21 +1242,29 @@ export const NearbyTransitLive = Layer.effect(
                         directionId,
                     ),
                   );
-                const headsign =
-                  inferredHeadsign ??
-                  liveConfig?.headsign ??
-                  liveConfig?.label ??
-                  inferRouteHeadsign(directionId, routeType, directionAxis, invertNorthSouth);
+                const directionUnknown =
+                  directionPredictions.length > 0 &&
+                  directionPredictions.every((p) => p.directionUnknown);
+                const headsign = directionUnknown
+                  ? ""
+                  : (inferredHeadsign ??
+                    liveConfig?.headsign ??
+                    liveConfig?.label ??
+                    inferRouteHeadsign(directionId, routeType, directionAxis, invertNorthSouth));
                 const fallbackDirection = getRouteDirectionsForRoute(
                   routeType,
                   routeId,
                   provider?.manifest.routeInterpretation,
                 ).find((direction) => direction.directionId === directionId);
-                const label = liveConfig?.label ?? fallbackDirection?.label ?? "";
-                const generatedLabel = liveConfig
-                  ? liveConfig.generatedLabel
-                  : fallbackDirection?.generatedLabel;
-                const destination = liveConfig?.destination ?? "";
+                const label = directionUnknown
+                  ? ""
+                  : (liveConfig?.label ?? fallbackDirection?.label ?? "");
+                const generatedLabel = directionUnknown
+                  ? undefined
+                  : liveConfig
+                    ? liveConfig.generatedLabel
+                    : fallbackDirection?.generatedLabel;
+                const destination = directionUnknown ? "" : (liveConfig?.destination ?? "");
                 const destinations = destinationArrivals(shown, destination, shortName);
                 const existing = directionMap.get(directionId);
 

@@ -26,7 +26,12 @@ export interface PredictionIdentityOptions {
   readonly vehicleStopSequences?: ReadonlyMap<string, number | undefined>;
   readonly stopLocations?: ReadonlyMap<
     string,
-    { readonly name: string; readonly lat: number; readonly lon: number }
+    {
+      readonly name: string;
+      readonly lat: number;
+      readonly lon: number;
+      readonly lines?: readonly string[];
+    }
   >;
   readonly routeInterpretation?: import("~/agencies/types").RouteInterpretationConfig;
   readonly tripDirectionExtension?: import("~/agencies/types").TripDirectionExtension;
@@ -36,6 +41,8 @@ export interface PredictionIdentityOptions {
   readonly unplacedStopIds?: ReadonlySet<string>;
   /** Static trip by feed trip ID, present only for a feed declaring `tripJoin`. */
   readonly staticTripIds?: ReadonlyMap<string, string>;
+  /** Updates run to the trip's end, and `staticTripIds` holds only lone calls that are departures. */
+  readonly loneCallJoin?: { readonly timeZone: string };
   readonly scheduledStops?: ReadonlyMap<string, ScheduledStopTime>;
   /** Present only for a feed that drops unproven trips absent from this set. */
   readonly trackedTripIds?: ReadonlySet<string>;
@@ -73,7 +80,10 @@ export function statesDelay(stop: ReturnType<typeof readLiveStopUpdate>): boolea
 }
 /** Marks a joined feed's trip with its static counterpart, or with null when none fits. */
 export function staticTripField(tripId: string, options: PredictionIdentityOptions) {
-  return options.staticTripIds ? { staticTripId: options.staticTripIds.get(tripId) ?? null } : {};
+  const staticTripId = options.staticTripIds?.get(tripId);
+  // A joined lone call leaves its stop, even where a loop also ends there.
+  if (options.loneCallJoin) return staticTripId ? { staticTripId, departureConfirmed: true } : {};
+  return options.staticTripIds ? { staticTripId: staticTripId ?? null } : {};
 }
 export function canonicalFeedStopId(value: string, options: PredictionIdentityOptions): string {
   const id = namespaceFeedId(value, options.idNamespace);
@@ -266,6 +276,18 @@ export function placeUnlistedTrip(
   );
   return matches.length === 1 ? matches[0] : undefined;
 }
+/** Index of the last of several listed calls. A lone one may be only the next stop: -1. */
+export function lastListedIndex(stopUpdates: readonly { readonly relationship: string }[]): number {
+  let listed = 0;
+  let last = -1;
+  for (const [index, { relationship }] of stopUpdates.entries()) {
+    if (relationship === "SKIPPED") continue;
+    listed += 1;
+    last = index;
+  }
+  return listed > 1 ? last : -1;
+}
+
 /** Judged over the whole update, so no board loses a call of a kept trip and skips the next bus. */
 export function isScheduleOnlyTrip(
   stops: readonly ReturnType<typeof readLiveStopUpdate>[],
@@ -470,7 +492,8 @@ export function readStopAliases(
           ? ids.filter((id) => id.startsWith(options.idNamespace + ":"))
           : ids;
         const alias = namespaceFeedId(code, options.idNamespace);
-        if (candidates.length === 1 && !scope.stopIds.has(alias))
+        // A code that is another stop's ID could mean either, but one that is its own can't.
+        if (candidates.length === 1 && (candidates[0] === alias || !scope.stopIds.has(alias)))
           stopAliases.set(alias, candidates[0]);
       }
     }
@@ -576,6 +599,7 @@ export function prepareScheduledPredictions(
     );
     const identity = {
       completeTripUpdates: options.completeTripUpdates,
+      loneCallJoin: options.loneCallJoin,
       stopSequenceZero: options.stopSequenceZero,
       skippedOriginIsPlaceholder: options.skippedOriginIsPlaceholder,
       noDataIsDelayed: options.noDataIsDelayed,

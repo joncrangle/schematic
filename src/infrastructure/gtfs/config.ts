@@ -26,6 +26,30 @@ export interface GtfsProjectionConfig {
   readonly vehicleOnlyRoutes?: StaticTopologySource["vehicleOnlyRoutes"];
   /** Index trips by block and first departure for a realtime feed that joins on them. */
   readonly tripBlocks?: boolean;
+  /** Also file each block entry's first stop, for a feed that joins lone calls to it. */
+  readonly tripBlockNext?: boolean;
+  /** The only routes whose blocks are filed, when no feed needs the rest. */
+  readonly tripBlockRouteIds?: readonly string[];
+}
+
+const readsEveryBlock = (feed: RealtimeFeedConfig): boolean =>
+  feed.kind === "etaspot" ||
+  feed.kind === "etaspot_boards" ||
+  (feed.kind === "bustime" && "tripJoin" in feed) ||
+  (feed.kind === "trip_updates" && feed.loneCallJoin !== undefined);
+
+function projectedNextBlocks(
+  feeds: readonly RealtimeFeedConfig[],
+): Pick<GtfsProjectionConfig, "tripBlocks" | "tripBlockNext" | "tripBlockRouteIds"> {
+  const routeIds = feeds.flatMap((feed) =>
+    feed.kind === "trip_updates" ? (feed.nextBlockDepartures?.routeIds ?? []) : [],
+  );
+  if (!routeIds.length) return {};
+  return {
+    tripBlocks: true,
+    tripBlockNext: true,
+    ...(feeds.some(readsEveryBlock) ? {} : { tripBlockRouteIds: [...new Set(routeIds)].sort() }),
+  };
 }
 
 /** Shared projection policy for runtime refreshes and manual seeds. */
@@ -59,7 +83,13 @@ export function deriveGtfsProjectionConfig(
     ...(topology.excludedRouteIds?.length ? { excludedRouteIds: topology.excludedRouteIds } : {}),
     ...(manifest.routeShortNames ? { routeShortNames: manifest.routeShortNames } : {}),
     ...(topology.feeds?.some(
-      (feed) => feed.idNamespace || feed.stripIdPrefixPattern || feed.stopIdRewrite,
+      (feed) =>
+        feed.idNamespace ||
+        feed.stripIdPrefixPattern ||
+        feed.stopIdRewrite ||
+        feed.stopIdField ||
+        feed.stripTripIdSuffixPattern ||
+        feed.stripRouteIdSuffixPattern,
     )
       ? {
           feedIdentities: topology.feeds.map((feed) => ({
@@ -68,6 +98,13 @@ export function deriveGtfsProjectionConfig(
               ? { stripIdPrefixPattern: feed.stripIdPrefixPattern }
               : {}),
             ...(feed.stopIdRewrite ? { stopIdRewrite: feed.stopIdRewrite } : {}),
+            ...(feed.stopIdField ? { stopIdField: feed.stopIdField } : {}),
+            ...(feed.stripTripIdSuffixPattern
+              ? { stripTripIdSuffixPattern: feed.stripTripIdSuffixPattern }
+              : {}),
+            ...(feed.stripRouteIdSuffixPattern
+              ? { stripRouteIdSuffixPattern: feed.stripRouteIdSuffixPattern }
+              : {}),
           })),
         }
       : {}),
@@ -80,14 +117,11 @@ export function deriveGtfsProjectionConfig(
     defaultTextColor: topology.defaultTextColor || "#FFFFFF",
     ...(topology.ignoreFeedRouteColors ? { ignoreFeedRouteColors: true } : {}),
     ...(topology.useParentStationNames ? { useParentStationNames: true } : {}),
-    ...(realtimeFeeds.some(
-      (feed) =>
-        feed.kind === "etaspot" ||
-        feed.kind === "etaspot_boards" ||
-        (feed.kind === "bustime" && "tripJoin" in feed),
-    )
-      ? { tripBlocks: true }
+    ...(realtimeFeeds.some(readsEveryBlock) ? { tripBlocks: true } : {}),
+    ...(realtimeFeeds.some((feed) => feed.kind === "trip_updates" && feed.loneCallJoin)
+      ? { tripBlocks: true, tripBlockNext: true }
       : {}),
+    ...projectedNextBlocks(realtimeFeeds),
   } satisfies GtfsProjectionConfig;
 }
 

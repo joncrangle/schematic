@@ -1,0 +1,1846 @@
+{
+  "viewBoxWidth": 1640,
+  "viewBoxHeight": 1560,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 US 1",
+      "color": "#E31D4C",
+      "points": [
+        {
+          "x": 1240,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 1460
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 North Fort Pierce",
+      "color": "#BE5CE0",
+      "points": [
+        {
+          "x": 1240,
+          "y": 500
+        },
+        {
+          "x": 780,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 760,
+          "y": 260
+        },
+        {
+          "x": 1080,
+          "y": 260
+        },
+        {
+          "x": 1240,
+          "y": 420
+        },
+        {
+          "x": 1000,
+          "y": 420
+        },
+        {
+          "x": 1080,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 South Fort Pierce",
+      "color": "#E06816",
+      "points": [
+        {
+          "x": 1240,
+          "y": 500
+        },
+        {
+          "x": 1180,
+          "y": 560
+        },
+        {
+          "x": 660,
+          "y": 560
+        },
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 1140,
+          "y": 700
+        },
+        {
+          "x": 1180,
+          "y": 660
+        },
+        {
+          "x": 1180,
+          "y": 560
+        },
+        {
+          "x": 1240,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Port St. Lucie East",
+      "color": "#2CB63E",
+      "points": [
+        {
+          "x": 960,
+          "y": 1260
+        },
+        {
+          "x": 1000,
+          "y": 1300
+        },
+        {
+          "x": 1240,
+          "y": 1300
+        },
+        {
+          "x": 1240,
+          "y": 1380
+        },
+        {
+          "x": 1480,
+          "y": 1380
+        },
+        {
+          "x": 1480,
+          "y": 1260
+        },
+        {
+          "x": 1440,
+          "y": 1220
+        },
+        {
+          "x": 1320,
+          "y": 1220
+        },
+        {
+          "x": 1240,
+          "y": 1300
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 Prima Vista and St. Lucie West",
+      "color": "#395DF5",
+      "points": [
+        {
+          "x": 960,
+          "y": 1260
+        },
+        {
+          "x": 960,
+          "y": 1160
+        },
+        {
+          "x": 1040,
+          "y": 1160
+        },
+        {
+          "x": 1100,
+          "y": 1100
+        },
+        {
+          "x": 1100,
+          "y": 1060
+        },
+        {
+          "x": 1240,
+          "y": 1060
+        },
+        {
+          "x": 240,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Port St. Lucie, Gatlin Blvd and Fort Pierce",
+      "color": "#3AE2E0",
+      "points": [
+        {
+          "x": 1240,
+          "y": 500
+        },
+        {
+          "x": 960,
+          "y": 500
+        },
+        {
+          "x": 960,
+          "y": 1300
+        },
+        {
+          "x": 900,
+          "y": 1360
+        },
+        {
+          "x": 100,
+          "y": 1360
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "7 Lakewood Park and Vero",
+      "color": "#3D00C1",
+      "points": [
+        {
+          "x": 1240,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 100
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "avenue-d",
+      "name": "Avenue D & N 8th St",
+      "x": 1240,
+      "y": 500,
+      "lines": ["1", "2", "3", "5", "7"],
+      "terminal": true,
+      "label": {
+        "x": 1262,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "avenue-d-16th",
+      "name": "Avenue D & 16th St",
+      "x": 1100,
+      "y": 500,
+      "lines": ["2"],
+      "label": {
+        "x": 1100,
+        "y": 524,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "avenue-d-24th",
+      "name": "Avenue D & 24th St",
+      "x": 960,
+      "y": 500,
+      "lines": ["2", "5"],
+      "label": {
+        "x": 960,
+        "y": 476,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "avenue-d-31st",
+      "name": "Avenue D & N 31st St",
+      "x": 840,
+      "y": 500,
+      "lines": ["2"],
+      "label": {
+        "x": 840,
+        "y": 524,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "avenue-q-39th",
+      "name": "Avenue Q & 39th St",
+      "x": 700,
+      "y": 390,
+      "lines": ["2"],
+      "label": {
+        "x": 722,
+        "y": 390,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "juanita-47th",
+      "name": "Juanita Ave & 47th St",
+      "x": 760,
+      "y": 260,
+      "lines": ["2"],
+      "label": {
+        "x": 760,
+        "y": 236,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "st-lucie-33rd",
+      "name": "St Lucie Blvd & 33rd St",
+      "x": 920,
+      "y": 260,
+      "lines": ["2"],
+      "label": {
+        "x": 920,
+        "y": 236,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "juanita-21st",
+      "name": "Juanita Ave & 21st St",
+      "x": 1120,
+      "y": 300,
+      "lines": ["2"],
+      "label": {
+        "x": 1098,
+        "y": 300,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "a1a-north-us1",
+      "name": "Hwy A1A & North US 1",
+      "x": 1240,
+      "y": 420,
+      "lines": ["2", "7"],
+      "label": {
+        "x": 1262,
+        "y": 420,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "avenue-q-27th",
+      "name": "Avenue Q & N 27th St",
+      "x": 1100,
+      "y": 420,
+      "lines": ["2"],
+      "label": {
+        "x": 1100,
+        "y": 396,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "avenue-i-29th",
+      "name": "Avenue I & N 29th St",
+      "x": 1040,
+      "y": 460,
+      "lines": ["2"],
+      "label": {
+        "x": 1062,
+        "y": 460,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-lucie-north-us1",
+      "name": "St Lucie Blvd & North US 1",
+      "x": 1240,
+      "y": 340,
+      "lines": ["7"],
+      "label": {
+        "x": 1262,
+        "y": 340,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "indrio",
+      "name": "Kings Hwy & Indrio Crossing",
+      "x": 1240,
+      "y": 260,
+      "lines": ["7"],
+      "label": {
+        "x": 1262,
+        "y": 260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "emerson",
+      "name": "Emerson Ave & Hibiscus Rd",
+      "x": 1240,
+      "y": 180,
+      "lines": ["7"],
+      "label": {
+        "x": 1262,
+        "y": 180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oslo-road",
+      "name": "Oslo Rd & 15th Ave SW",
+      "x": 1240,
+      "y": 100,
+      "lines": ["7"],
+      "terminal": true,
+      "label": {
+        "x": 1240,
+        "y": 76,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "orange-15th",
+      "name": "Orange Ave & N 15th St",
+      "x": 1060,
+      "y": 560,
+      "lines": ["3"],
+      "label": {
+        "x": 1060,
+        "y": 584,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "orange-26th",
+      "name": "Orange Ave & N 26th St",
+      "x": 840,
+      "y": 560,
+      "lines": ["3"],
+      "label": {
+        "x": 840,
+        "y": 584,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "orange-32nd",
+      "name": "Orange Ave & S 32nd St",
+      "x": 720,
+      "y": 560,
+      "lines": ["3"],
+      "label": {
+        "x": 702,
+        "y": 544,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "okeechobee-33rd",
+      "name": "Okeechobee Rd & S 33rd St",
+      "x": 600,
+      "y": 630,
+      "lines": ["3"],
+      "label": {
+        "x": 622,
+        "y": 630,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "okeechobee-mcneil",
+      "name": "Okeechobee Rd & McNeil Rd",
+      "x": 600,
+      "y": 700,
+      "lines": ["3"],
+      "label": {
+        "x": 578,
+        "y": 700,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "okeechobee-peters",
+      "name": "Okeechobee Rd & Peters Rd",
+      "x": 600,
+      "y": 800,
+      "lines": ["3"],
+      "label": {
+        "x": 600,
+        "y": 824,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "virginia-30th",
+      "name": "Virginia Ave & 30th St",
+      "x": 960,
+      "y": 700,
+      "lines": ["3", "5"],
+      "label": {
+        "x": 942,
+        "y": 684,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "okeechobee-kaufman",
+      "name": "Okeechobee Rd & Kaufman Ave",
+      "x": 1060,
+      "y": 700,
+      "lines": ["3"],
+      "label": {
+        "x": 1060,
+        "y": 676,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "delaware-15th",
+      "name": "Delaware Ave & S 15th St",
+      "x": 1180,
+      "y": 630,
+      "lines": ["3"],
+      "label": {
+        "x": 1158,
+        "y": 630,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "25th-delaware",
+      "name": "25th St & Delaware Ave",
+      "x": 960,
+      "y": 620,
+      "lines": ["5"],
+      "label": {
+        "x": 938,
+        "y": 620,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "25th-edwards",
+      "name": "25th St & Edwards Rd",
+      "x": 960,
+      "y": 790,
+      "lines": ["5"],
+      "label": {
+        "x": 982,
+        "y": 790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "25th-midway",
+      "name": "25th St & W Midway Rd",
+      "x": 960,
+      "y": 880,
+      "lines": ["5"],
+      "label": {
+        "x": 982,
+        "y": 880,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-james",
+      "name": "St James Dr & St James Blvd",
+      "x": 960,
+      "y": 970,
+      "lines": ["5"],
+      "label": {
+        "x": 982,
+        "y": 970,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "airoso-prima-vista",
+      "name": "Airoso & Prima Vista",
+      "x": 960,
+      "y": 1060,
+      "lines": ["6", "5"],
+      "label": {
+        "x": 978,
+        "y": 1080,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "airoso-crosstown",
+      "name": "Airoso Blvd & Crosstown Pkwy",
+      "x": 960,
+      "y": 1160,
+      "lines": ["6", "5"],
+      "label": {
+        "x": 938,
+        "y": 1160,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "deacon-belvedere",
+      "name": "SE Deacon Ave & Belvedere St",
+      "x": 960,
+      "y": 1260,
+      "lines": ["4", "6", "5"],
+      "terminal": true,
+      "label": {
+        "x": 938,
+        "y": 1260,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bayshore",
+      "name": "PSL Blvd & Bayshore Blvd",
+      "x": 820,
+      "y": 1360,
+      "lines": ["5"],
+      "label": {
+        "x": 820,
+        "y": 1336,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cameo",
+      "name": "PSL Blvd & Cameo Blvd",
+      "x": 700,
+      "y": 1360,
+      "lines": ["5"],
+      "label": {
+        "x": 700,
+        "y": 1384,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gatlin-savona",
+      "name": "Gatlin Blvd & Savona Blvd",
+      "x": 580,
+      "y": 1360,
+      "lines": ["5"],
+      "label": {
+        "x": 580,
+        "y": 1336,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gatlin-walmart",
+      "name": "Gatlin Blvd & Walmart",
+      "x": 460,
+      "y": 1360,
+      "lines": ["5"],
+      "label": {
+        "x": 460,
+        "y": 1384,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gatlin-fondura",
+      "name": "Gatlin Blvd & Fondura Rd",
+      "x": 340,
+      "y": 1360,
+      "lines": ["5"],
+      "label": {
+        "x": 340,
+        "y": 1336,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gatlin-brescia",
+      "name": "Gatlin Blvd & Brescia St",
+      "x": 220,
+      "y": 1360,
+      "lines": ["5"],
+      "label": {
+        "x": 220,
+        "y": 1384,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tradition",
+      "name": "Tradition",
+      "x": 100,
+      "y": 1360,
+      "lines": ["5"],
+      "terminal": true,
+      "label": {
+        "x": 100,
+        "y": 1336,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ohio-us1",
+      "name": "Ohio Ave & US 1",
+      "x": 1240,
+      "y": 600,
+      "lines": ["1"],
+      "label": {
+        "x": 1262,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "edwards-us1",
+      "name": "Edwards Rd & US 1",
+      "x": 1240,
+      "y": 700,
+      "lines": ["1"],
+      "label": {
+        "x": 1262,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "midway-us1",
+      "name": "Midway Rd & US 1",
+      "x": 1240,
+      "y": 880,
+      "lines": ["1"],
+      "label": {
+        "x": 1262,
+        "y": 880,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kitterman-us1",
+      "name": "Kitterman Rd & US 1",
+      "x": 1240,
+      "y": 970,
+      "lines": ["1"],
+      "label": {
+        "x": 1262,
+        "y": 970,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "prima-vista-us1",
+      "name": "Prima Vista Blvd & US 1",
+      "x": 1240,
+      "y": 1060,
+      "lines": ["1", "6"],
+      "label": {
+        "x": 1262,
+        "y": 1060,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "spanish-lakes",
+      "name": "Spanish Lakes & US 1",
+      "x": 1240,
+      "y": 1140,
+      "lines": ["1"],
+      "label": {
+        "x": 1262,
+        "y": 1140,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "huffman-us1",
+      "name": "Huffman Rd & US 1",
+      "x": 1240,
+      "y": 1220,
+      "lines": ["1"],
+      "label": {
+        "x": 1218,
+        "y": 1220,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "transfer-1-4",
+      "name": "Transfer Point, Routes 1 & 4",
+      "x": 1240,
+      "y": 1300,
+      "lines": ["1", "4"],
+      "label": {
+        "x": 1262,
+        "y": 1300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-us1",
+      "name": "Walmart & US 1",
+      "x": 1240,
+      "y": 1380,
+      "lines": ["1", "4"],
+      "label": {
+        "x": 1218,
+        "y": 1380,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "treasure-coast-mall",
+      "name": "Treasure Coast Mall",
+      "x": 1240,
+      "y": 1460,
+      "lines": ["1"],
+      "terminal": true,
+      "label": {
+        "x": 1240,
+        "y": 1484,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "psl-midport",
+      "name": "PSL Blvd & Midport Rd",
+      "x": 1050,
+      "y": 1300,
+      "lines": ["4"],
+      "label": {
+        "x": 1050,
+        "y": 1324,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "psl-delano",
+      "name": "PSL Blvd & Delano Rd",
+      "x": 1150,
+      "y": 1300,
+      "lines": ["4"],
+      "label": {
+        "x": 1150,
+        "y": 1276,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lennard-melaleuca",
+      "name": "Lennard Rd & Melaleuca",
+      "x": 1360,
+      "y": 1380,
+      "lines": ["4"],
+      "label": {
+        "x": 1360,
+        "y": 1356,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lennard-avalon",
+      "name": "Lennard Rd & Avalon Ave",
+      "x": 1480,
+      "y": 1380,
+      "lines": ["4"],
+      "terminal": true,
+      "label": {
+        "x": 1480,
+        "y": 1404,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "village-green",
+      "name": "Village Green Dr",
+      "x": 1480,
+      "y": 1290,
+      "lines": ["4"],
+      "label": {
+        "x": 1502,
+        "y": 1290,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "civic-center",
+      "name": "Civic Center & Walton Rd",
+      "x": 1380,
+      "y": 1220,
+      "lines": ["4"],
+      "label": {
+        "x": 1380,
+        "y": 1196,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "floresta",
+      "name": "Prima Vista & Floresta",
+      "x": 1100,
+      "y": 1060,
+      "lines": ["6"],
+      "label": {
+        "x": 1100,
+        "y": 1036,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dorchester",
+      "name": "Prima Vista Blvd & Dorchester",
+      "x": 840,
+      "y": 1060,
+      "lines": ["6"],
+      "label": {
+        "x": 840,
+        "y": 1036,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "peach",
+      "name": "Prima Vista Blvd & Peach St",
+      "x": 720,
+      "y": 1060,
+      "lines": ["6"],
+      "label": {
+        "x": 720,
+        "y": 1084,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cashmere",
+      "name": "St Lucie West & Cashmere",
+      "x": 600,
+      "y": 1060,
+      "lines": ["6"],
+      "label": {
+        "x": 600,
+        "y": 1036,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bethany",
+      "name": "St Lucie West & Bethany Dr",
+      "x": 480,
+      "y": 1060,
+      "lines": ["6"],
+      "label": {
+        "x": 480,
+        "y": 1084,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "st-lucie-west-walmart",
+      "name": "St Lucie West Walmart",
+      "x": 360,
+      "y": 1060,
+      "lines": ["6"],
+      "label": {
+        "x": 360,
+        "y": 1036,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-peacock",
+      "name": "University Blvd & Peacock",
+      "x": 240,
+      "y": 1060,
+      "lines": ["6"],
+      "terminal": true,
+      "label": {
+        "x": 240,
+        "y": 1084,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": [
+      "avenue-d",
+      "ohio-us1",
+      "edwards-us1",
+      "midway-us1",
+      "kitterman-us1",
+      "prima-vista-us1",
+      "spanish-lakes",
+      "huffman-us1",
+      "transfer-1-4",
+      "walmart-us1",
+      "treasure-coast-mall"
+    ],
+    "2": [
+      "avenue-d",
+      "avenue-d-16th",
+      "avenue-d-24th",
+      "avenue-d-31st",
+      "avenue-q-39th",
+      "juanita-47th",
+      "st-lucie-33rd",
+      "juanita-21st",
+      "a1a-north-us1",
+      "avenue-q-27th",
+      "avenue-i-29th"
+    ],
+    "3": [
+      "avenue-d",
+      "orange-15th",
+      "orange-26th",
+      "orange-32nd",
+      "okeechobee-33rd",
+      "okeechobee-mcneil",
+      "okeechobee-peters",
+      "virginia-30th",
+      "okeechobee-kaufman",
+      "delaware-15th"
+    ],
+    "4": [
+      "deacon-belvedere",
+      "psl-midport",
+      "psl-delano",
+      "transfer-1-4",
+      "walmart-us1",
+      "lennard-melaleuca",
+      "lennard-avalon",
+      "village-green",
+      "civic-center"
+    ],
+    "6": [
+      "deacon-belvedere",
+      "airoso-crosstown",
+      "floresta",
+      "prima-vista-us1",
+      "airoso-prima-vista",
+      "dorchester",
+      "peach",
+      "cashmere",
+      "bethany",
+      "st-lucie-west-walmart",
+      "university-peacock"
+    ],
+    "5": [
+      "avenue-d",
+      "avenue-d-24th",
+      "25th-delaware",
+      "virginia-30th",
+      "25th-edwards",
+      "25th-midway",
+      "st-james",
+      "airoso-prima-vista",
+      "airoso-crosstown",
+      "deacon-belvedere",
+      "bayshore",
+      "cameo",
+      "gatlin-savona",
+      "gatlin-walmart",
+      "gatlin-fondura",
+      "gatlin-brescia",
+      "tradition"
+    ],
+    "7": ["avenue-d", "a1a-north-us1", "st-lucie-north-us1", "indrio", "emerson", "oslo-road"]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1208,
+      "y": 980,
+      "color": "#E31D4C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 668,
+      "y": 370,
+      "color": "#BE5CE0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 568,
+      "y": 750,
+      "color": "#E06816",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 1360,
+      "y": 1412,
+      "color": "#2CB63E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1000,
+      "y": 1128,
+      "color": "#395DF5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 928,
+      "y": 900,
+      "color": "#3AE2E0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 1208,
+      "y": 300,
+      "color": "#3D00C1",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1640,
+      "minY": 0,
+      "maxY": 1560
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.43335,
+    "refLonEast": -80.27371,
+    "refXWest": 372,
+    "refXEast": 1491,
+    "refLatNorth": 27.58787,
+    "refLatSouth": 27.24023,
+    "refYNorth": -73,
+    "refYSouth": 1461
+  },
+  "stationAliases": {
+    "code:274": "avenue-d",
+    "code:293": "avenue-d-16th",
+    "code:110": "avenue-d-24th",
+    "code:198": "avenue-d-31st",
+    "code:270": "avenue-q-39th",
+    "code:166": "juanita-47th",
+    "code:268": "st-lucie-33rd",
+    "code:273": "st-lucie-33rd",
+    "code:184": "juanita-21st",
+    "code:264": "juanita-21st",
+    "code:220": "a1a-north-us1",
+    "code:195": "avenue-q-27th",
+    "code:209": "avenue-i-29th",
+    "code:104": "st-lucie-north-us1",
+    "code:275": "st-lucie-north-us1",
+    "code:280": "indrio",
+    "code:180": "emerson",
+    "code:137": "oslo-road",
+    "code:116": "orange-15th",
+    "code:126": "orange-26th",
+    "code:239": "orange-32nd",
+    "code:294": "okeechobee-33rd",
+    "code:240": "okeechobee-mcneil",
+    "code:225": "okeechobee-mcneil",
+    "code:285": "okeechobee-peters",
+    "code:132": "virginia-30th",
+    "code:206": "okeechobee-kaufman",
+    "code:160": "delaware-15th",
+    "code:109": "25th-delaware",
+    "code:243": "25th-delaware",
+    "code:217": "25th-edwards",
+    "code:152": "25th-edwards",
+    "code:259": "25th-midway",
+    "code:215": "25th-midway",
+    "code:158": "st-james",
+    "code:131": "st-james",
+    "code:101": "airoso-prima-vista",
+    "code:262": "airoso-prima-vista",
+    "code:196": "airoso-prima-vista",
+    "code:112": "airoso-crosstown",
+    "code:228": "airoso-crosstown",
+    "code:186": "airoso-crosstown",
+    "code:249": "deacon-belvedere",
+    "code:223": "bayshore",
+    "code:178": "bayshore",
+    "code:159": "cameo",
+    "code:187": "cameo",
+    "code:188": "gatlin-savona",
+    "code:191": "gatlin-savona",
+    "code:146": "gatlin-walmart",
+    "code:114": "gatlin-walmart",
+    "code:250": "gatlin-fondura",
+    "code:296": "gatlin-fondura",
+    "code:192": "gatlin-brescia",
+    "code:148": "tradition",
+    "code:138": "ohio-us1",
+    "code:247": "ohio-us1",
+    "code:295": "edwards-us1",
+    "code:252": "edwards-us1",
+    "code:298": "midway-us1",
+    "code:169": "midway-us1",
+    "code:276": "kitterman-us1",
+    "code:278": "kitterman-us1",
+    "code:107": "prima-vista-us1",
+    "code:260": "prima-vista-us1",
+    "code:200": "spanish-lakes",
+    "code:201": "spanish-lakes",
+    "code:256": "huffman-us1",
+    "code:288": "huffman-us1",
+    "code:267": "transfer-1-4",
+    "code:125": "walmart-us1",
+    "code:233": "walmart-us1",
+    "code:154": "treasure-coast-mall",
+    "code:122": "psl-midport",
+    "code:241": "psl-midport",
+    "code:300": "psl-delano",
+    "code:111": "psl-delano",
+    "code:199": "lennard-melaleuca",
+    "code:124": "lennard-avalon",
+    "code:204": "village-green",
+    "code:287": "village-green",
+    "code:151": "civic-center",
+    "code:272": "floresta",
+    "code:299": "floresta",
+    "code:181": "dorchester",
+    "code:103": "dorchester",
+    "code:227": "peach",
+    "code:263": "peach",
+    "code:245": "cashmere",
+    "code:168": "cashmere",
+    "code:128": "bethany",
+    "code:230": "bethany",
+    "code:119": "st-lucie-west-walmart",
+    "code:120": "university-peacock"
+  },
+  "stationIndex": [
+    {
+      "id": "25th-delaware",
+      "schematicId": "25th-delaware",
+      "name": "25th St & Delaware Ave",
+      "lat": 27.444997807213,
+      "lon": -80.3500033040531,
+      "lines": ["5"],
+      "platformIds": ["109", "243"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "25th-edwards",
+      "schematicId": "25th-edwards",
+      "name": "25th St & Edwards Rd",
+      "lat": 27.4117508439631,
+      "lon": -80.3497849664836,
+      "lines": ["5"],
+      "platformIds": ["152", "217"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "25th-midway",
+      "schematicId": "25th-midway",
+      "name": "25th St & W Midway Rd",
+      "lat": 27.3748424277296,
+      "lon": -80.3502101907642,
+      "lines": ["5"],
+      "platformIds": ["215", "259"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "airoso-prima-vista",
+      "schematicId": "airoso-prima-vista",
+      "name": "Airoso & Prima Vista",
+      "lat": 27.3182940113856,
+      "lon": -80.3497271796638,
+      "lines": ["5", "6"],
+      "platformIds": ["101", "196", "262"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "airoso-crosstown",
+      "schematicId": "airoso-crosstown",
+      "name": "Airoso Blvd & Crosstown Pkwy",
+      "lat": 27.2962684060414,
+      "lon": -80.3497864722628,
+      "lines": ["5", "6"],
+      "platformIds": ["112", "186", "228"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "293",
+      "schematicId": "avenue-d-16th",
+      "name": "Avenue D & 16th St",
+      "lat": 27.4529400799099,
+      "lon": -80.3403996265275,
+      "lines": ["2"],
+      "platformIds": ["293"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "110",
+      "schematicId": "avenue-d-24th",
+      "name": "Avenue D & 24th St",
+      "lat": 27.4530707122459,
+      "lon": -80.3487566097733,
+      "lines": ["2", "5"],
+      "platformIds": ["110"],
+      "departureRouteIds": ["2", "5"]
+    },
+    {
+      "id": "198",
+      "schematicId": "avenue-d-31st",
+      "name": "Avenue D & N 31st St",
+      "lat": 27.4530605999995,
+      "lon": -80.3558439759689,
+      "lines": ["2"],
+      "platformIds": ["198"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "274",
+      "schematicId": "avenue-d",
+      "name": "Avenue D & N 8th St",
+      "lat": 27.4520688203398,
+      "lon": -80.3302851895546,
+      "lines": ["1", "2", "3", "5", "7"],
+      "platformIds": ["274"],
+      "departureRouteIds": ["1", "2", "3", "5", "7"]
+    },
+    {
+      "id": "209",
+      "schematicId": "avenue-i-29th",
+      "name": "Avenue I & N 29th St",
+      "lat": 27.4585643367816,
+      "lon": -80.3539623294295,
+      "lines": ["2"],
+      "platformIds": ["209"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "270",
+      "schematicId": "avenue-q-39th",
+      "name": "Avenue Q & 39th St",
+      "lat": 27.4656307909684,
+      "lon": -80.3640550980729,
+      "lines": ["2"],
+      "platformIds": ["270"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "195",
+      "schematicId": "avenue-q-27th",
+      "name": "Avenue Q & N 27th St",
+      "lat": 27.4657304750565,
+      "lon": -80.3518921831062,
+      "lines": ["2"],
+      "platformIds": ["195"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "151",
+      "schematicId": "civic-center",
+      "name": "Civic Center & Walton Rd",
+      "lat": 27.29876447708,
+      "lon": -80.2992141145567,
+      "lines": ["4"],
+      "platformIds": ["151"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "160",
+      "schematicId": "delaware-15th",
+      "name": "Delaware Ave & S 15th St",
+      "lat": 27.443378269074,
+      "lon": -80.3394965453019,
+      "lines": ["3"],
+      "platformIds": ["160"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "edwards-us1",
+      "schematicId": "edwards-us1",
+      "name": "Edwards Rd & US 1",
+      "lat": 27.4097199374333,
+      "lon": -80.3262256517863,
+      "lines": ["1"],
+      "platformIds": ["252", "295"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "180",
+      "schematicId": "emerson",
+      "name": "Emerson Ave & Hibiscus Rd",
+      "lat": 27.5414284608405,
+      "lon": -80.4146467883639,
+      "lines": ["7"],
+      "platformIds": ["180"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "192",
+      "schematicId": "gatlin-brescia",
+      "name": "Gatlin Blvd & Brescia St",
+      "lat": 27.2638343475746,
+      "lon": -80.4153402453754,
+      "lines": ["5"],
+      "platformIds": ["192"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "gatlin-fondura",
+      "schematicId": "gatlin-fondura",
+      "name": "Gatlin Blvd & Fondura Rd",
+      "lat": 27.2644058049583,
+      "lon": -80.4095103846676,
+      "lines": ["5"],
+      "platformIds": ["250", "296"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "gatlin-savona",
+      "schematicId": "gatlin-savona",
+      "name": "Gatlin Blvd & Savona Blvd",
+      "lat": 27.2621845949838,
+      "lon": -80.3877609586833,
+      "lines": ["5"],
+      "platformIds": ["188", "191"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "gatlin-walmart",
+      "schematicId": "gatlin-walmart",
+      "name": "Gatlin Blvd & Walmart",
+      "lat": 27.2649257850551,
+      "lon": -80.4030282807377,
+      "lines": ["5"],
+      "platformIds": ["114", "146"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "huffman-us1",
+      "schematicId": "huffman-us1",
+      "name": "Huffman Rd & US 1",
+      "lat": 27.3085131695878,
+      "lon": -80.3098565302197,
+      "lines": ["1"],
+      "platformIds": ["256", "288"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "220",
+      "schematicId": "a1a-north-us1",
+      "name": "Hwy A1A & North US 1",
+      "lat": 27.4707738379289,
+      "lon": -80.3345249618824,
+      "lines": ["2", "7"],
+      "platformIds": ["220"],
+      "departureRouteIds": ["2", "7"]
+    },
+    {
+      "id": "juanita-21st",
+      "schematicId": "juanita-21st",
+      "name": "Juanita Ave & 21st St",
+      "lat": 27.4739324021331,
+      "lon": -80.3454791609686,
+      "lines": ["2"],
+      "platformIds": ["184", "264"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "166",
+      "schematicId": "juanita-47th",
+      "name": "Juanita Ave & 47th St",
+      "lat": 27.4730721333845,
+      "lon": -80.3724841060685,
+      "lines": ["2"],
+      "platformIds": ["166"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "280",
+      "schematicId": "indrio",
+      "name": "Kings Hwy & Indrio Crossing",
+      "lat": 27.5214732998572,
+      "lon": -80.3982015570983,
+      "lines": ["7"],
+      "platformIds": ["280"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "kitterman-us1",
+      "schematicId": "kitterman-us1",
+      "name": "Kitterman Rd & US 1",
+      "lat": 27.342571729747,
+      "lon": -80.3256821155282,
+      "lines": ["1"],
+      "platformIds": ["276", "278"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "124",
+      "schematicId": "lennard-avalon",
+      "name": "Lennard Rd & Avalon Ave",
+      "lat": 27.2925596039888,
+      "lon": -80.2845628505548,
+      "lines": ["4"],
+      "platformIds": ["124"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "199",
+      "schematicId": "lennard-melaleuca",
+      "name": "Lennard Rd & Melaleuca",
+      "lat": 27.2761760691123,
+      "lon": -80.2847075009576,
+      "lines": ["4"],
+      "platformIds": ["199"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "midway-us1",
+      "schematicId": "midway-us1",
+      "name": "Midway Rd & US 1",
+      "lat": 27.371834331998,
+      "lon": -80.3262210052588,
+      "lines": ["1"],
+      "platformIds": ["169", "298"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "ohio-us1",
+      "schematicId": "ohio-us1",
+      "name": "Ohio Ave & US 1",
+      "lat": 27.4330302077501,
+      "lon": -80.3259458442811,
+      "lines": ["1"],
+      "platformIds": ["138", "247"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "206",
+      "schematicId": "okeechobee-kaufman",
+      "name": "Okeechobee Rd & Kaufman Ave",
+      "lat": 27.4387031087781,
+      "lon": -80.3470408343587,
+      "lines": ["3"],
+      "platformIds": ["206"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "okeechobee-mcneil",
+      "schematicId": "okeechobee-mcneil",
+      "name": "Okeechobee Rd & McNeil Rd",
+      "lat": 27.4199113398693,
+      "lon": -80.376040599736,
+      "lines": ["3"],
+      "platformIds": ["225", "240"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "285",
+      "schematicId": "okeechobee-peters",
+      "name": "Okeechobee Rd & Peters Rd",
+      "lat": 27.4151996963353,
+      "lon": -80.3947696217556,
+      "lines": ["3"],
+      "platformIds": ["285"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "294",
+      "schematicId": "okeechobee-33rd",
+      "name": "Okeechobee Rd & S 33rd St",
+      "lat": 27.431189288812,
+      "lon": -80.3586629983126,
+      "lines": ["3"],
+      "platformIds": ["294"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "116",
+      "schematicId": "orange-15th",
+      "name": "Orange Ave & N 15th St",
+      "lat": 27.4472903812478,
+      "lon": -80.3392218767587,
+      "lines": ["3"],
+      "platformIds": ["116"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "126",
+      "schematicId": "orange-26th",
+      "name": "Orange Ave & N 26th St",
+      "lat": 27.4476007211751,
+      "lon": -80.3511797658647,
+      "lines": ["3"],
+      "platformIds": ["126"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "239",
+      "schematicId": "orange-32nd",
+      "name": "Orange Ave & S 32nd St",
+      "lat": 27.4472550817981,
+      "lon": -80.3571307430803,
+      "lines": ["3"],
+      "platformIds": ["239"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "137",
+      "schematicId": "oslo-road",
+      "name": "Oslo Rd & 15th Ave SW",
+      "lat": 27.587866,
+      "lon": -80.40198,
+      "lines": ["7"],
+      "platformIds": ["137"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "floresta",
+      "schematicId": "floresta",
+      "name": "Prima Vista & Floresta",
+      "lat": 27.319756194822,
+      "lon": -80.3395923584782,
+      "lines": ["6"],
+      "platformIds": ["272", "299"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "dorchester",
+      "schematicId": "dorchester",
+      "name": "Prima Vista Blvd & Dorchester",
+      "lat": 27.317861485144,
+      "lon": -80.3595591010633,
+      "lines": ["6"],
+      "platformIds": ["103", "181"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "peach",
+      "schematicId": "peach",
+      "name": "Prima Vista Blvd & Peach St",
+      "lat": 27.3177039414324,
+      "lon": -80.3693930295149,
+      "lines": ["6"],
+      "platformIds": ["227", "263"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "prima-vista-us1",
+      "schematicId": "prima-vista-us1",
+      "name": "Prima Vista Blvd & US 1",
+      "lat": 27.3272876261976,
+      "lon": -80.3203724850111,
+      "lines": ["1", "6"],
+      "platformIds": ["107", "260"],
+      "departureRouteIds": ["1", "6"]
+    },
+    {
+      "id": "bayshore",
+      "schematicId": "bayshore",
+      "name": "PSL Blvd & Bayshore Blvd",
+      "lat": 27.2744358888178,
+      "lon": -80.3540584660714,
+      "lines": ["5"],
+      "platformIds": ["178", "223"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "cameo",
+      "schematicId": "cameo",
+      "name": "PSL Blvd & Cameo Blvd",
+      "lat": 27.2713603695911,
+      "lon": -80.3624589255026,
+      "lines": ["5"],
+      "platformIds": ["159", "187"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "psl-delano",
+      "schematicId": "psl-delano",
+      "name": "PSL Blvd & Delano Rd",
+      "lat": 27.2710023022262,
+      "lon": -80.2928937912981,
+      "lines": ["4"],
+      "platformIds": ["111", "300"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "psl-midport",
+      "schematicId": "psl-midport",
+      "name": "PSL Blvd & Midport Rd",
+      "lat": 27.2713685979456,
+      "lon": -80.3146376384692,
+      "lines": ["4"],
+      "platformIds": ["122", "241"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "249",
+      "schematicId": "deacon-belvedere",
+      "name": "SE Deacon Ave & Belvedere St",
+      "lat": 27.2759305468759,
+      "lon": -80.3403971656889,
+      "lines": ["4", "5", "6"],
+      "platformIds": ["249"],
+      "departureRouteIds": ["4", "5", "6"]
+    },
+    {
+      "id": "spanish-lakes",
+      "schematicId": "spanish-lakes",
+      "name": "Spanish Lakes & US 1",
+      "lat": 27.32025744968,
+      "lon": -80.3167584758301,
+      "lines": ["1"],
+      "platformIds": ["200", "201"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "st-james",
+      "schematicId": "st-james",
+      "name": "St James Dr & St James Blvd",
+      "lat": 27.3564041432693,
+      "lon": -80.3572185620408,
+      "lines": ["5"],
+      "platformIds": ["131", "158"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "st-lucie-33rd",
+      "schematicId": "st-lucie-33rd",
+      "name": "St Lucie Blvd & 33rd St",
+      "lat": 27.4840558911995,
+      "lon": -80.3583674369213,
+      "lines": ["2"],
+      "platformIds": ["268", "273"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "st-lucie-north-us1",
+      "schematicId": "st-lucie-north-us1",
+      "name": "St Lucie Blvd & North US 1",
+      "lat": 27.4839209744246,
+      "lon": -80.3409432677787,
+      "lines": ["7"],
+      "platformIds": ["104", "275"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "bethany",
+      "schematicId": "bethany",
+      "name": "St Lucie West & Bethany Dr",
+      "lat": 27.3160265794433,
+      "lon": -80.3864214583195,
+      "lines": ["6"],
+      "platformIds": ["128", "230"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "cashmere",
+      "schematicId": "cashmere",
+      "name": "St Lucie West & Cashmere",
+      "lat": 27.3175488003408,
+      "lon": -80.382214124507,
+      "lines": ["6"],
+      "platformIds": ["168", "245"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "119",
+      "schematicId": "st-lucie-west-walmart",
+      "name": "St Lucie West Walmart",
+      "lat": 27.3146358444466,
+      "lon": -80.4031931546099,
+      "lines": ["6"],
+      "platformIds": ["119"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "148",
+      "schematicId": "tradition",
+      "name": "Tradition",
+      "lat": 27.2642933765091,
+      "lon": -80.4333518791234,
+      "lines": ["5"],
+      "platformIds": ["148"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "267",
+      "schematicId": "transfer-1-4",
+      "name": "Transfer Point, Routes 1 & 4",
+      "lat": 27.286552267562,
+      "lon": -80.2986482776299,
+      "lines": ["1", "4"],
+      "platformIds": ["267"],
+      "departureRouteIds": ["1", "4"]
+    },
+    {
+      "id": "154",
+      "schematicId": "treasure-coast-mall",
+      "name": "Treasure Coast Mall",
+      "lat": 27.240230554081,
+      "lon": -80.2737105360371,
+      "lines": ["1"],
+      "platformIds": ["154"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "120",
+      "schematicId": "university-peacock",
+      "name": "University Blvd & Peacock",
+      "lat": 27.322018569216,
+      "lon": -80.4041672253976,
+      "lines": ["6"],
+      "platformIds": ["120"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "village-green",
+      "schematicId": "village-green",
+      "name": "Village Green Dr",
+      "lat": 27.292578997622,
+      "lon": -80.2969344340343,
+      "lines": ["4"],
+      "platformIds": ["204", "287"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "132",
+      "schematicId": "virginia-30th",
+      "name": "Virginia Ave & 30th St",
+      "lat": 27.4243285556426,
+      "lon": -80.3557362017316,
+      "lines": ["3", "5"],
+      "platformIds": ["132"],
+      "departureRouteIds": ["3", "5"]
+    },
+    {
+      "id": "walmart-us1",
+      "schematicId": "walmart-us1",
+      "name": "Walmart & US 1",
+      "lat": 27.2663627295745,
+      "lon": -80.2872742045848,
+      "lines": ["1", "4"],
+      "platformIds": ["125", "233"],
+      "departureRouteIds": ["1", "4"]
+    }
+  ]
+}

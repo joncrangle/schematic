@@ -5,12 +5,14 @@ import {
   liveStopPrediction,
   placeholderOriginPrediction,
   isScheduleOnlyTrip,
+  lastListedIndex,
   canonicalFeedStopId,
   type PredictionIdentityOptions,
   staticTripField,
   timetabledField,
 } from "./scheduledPredictions";
 import { completeTripPattern } from "./completeTripPattern";
+import { keepCurrentLegs } from "./currentLeg";
 import { namespaceFeedId } from "../gtfs/feedIdentity";
 import { cancelledTripIds } from "./gtfsTripDescriptor";
 import type { TripRoute } from "~/domain/surface/boarding";
@@ -120,7 +122,7 @@ export interface GtfsRealtimeDecodeOptions extends PredictionIdentityOptions {
   readonly routeInterpretation?: RouteInterpretationConfig;
   /** Feed-declared vehicle fields that must not be surfaced as telemetry. */
   readonly unreliableVehicleFields?: readonly RealtimeVehicleField[];
-  /** Collapse vehicles that report the same non-empty trip into one fix. */
+  /** Which of a vehicle's duplicate fixes to keep. */
   readonly duplicateVehicleFixes?: DuplicateVehicleFixes;
   /** Optional route allowlist for proximity queries. */
   readonly routeIds?: ReadonlySet<string>;
@@ -212,7 +214,11 @@ function decodeSync(buffer: Uint8Array, options: GtfsRealtimeDecodeOptions = {})
     vehiclePositions:
       options.duplicateVehicleFixes === "collapse-by-trip"
         ? collapseDuplicateVehicleFixes(decodedFixes)
-        : vehiclePositions,
+        : options.duplicateVehicleFixes === "current-leg"
+          ? selectCurrentLegs(decodedFixes, options).filter(
+              ({ routeId }) => !isAnotherRoute(routeId, entityOptions),
+            )
+          : vehiclePositions,
     alerts,
     ...(sourceScopeIncomplete ? { sourceScopeIncomplete } : {}),
     ...(droppedEntities > 0 ? { droppedEntities } : {}),
@@ -252,6 +258,8 @@ function keepReadableRows(feed: DecodedFeed): DecodedFeed {
 interface DecodedFix {
   readonly vehicle: LiveVehiclePosition;
   readonly stamped: boolean;
+  /** The feed places the vehicle at a numbered call of this trip. */
+  readonly atStop: boolean;
 }
 
 /** True when `candidate` should replace `kept` as the one fix of a trip. */
@@ -281,6 +289,16 @@ function collapseDuplicateVehicleFixes(fixes: readonly DecodedFix[]): LiveVehicl
   return collapseByKey(fixes, (fix) => fix.vehicle.tripId, isPreferredFix).map(
     (fix) => fix.vehicle,
   );
+}
+
+/** Unreadable fixes stay for `keepReadableRows` to count, and can't displace a readable one. */
+function selectCurrentLegs(
+  fixes: readonly DecodedFix[],
+  { stopLocations }: GtfsRealtimeDecodeOptions,
+): LiveVehiclePosition[] {
+  const readable = fixes.filter(({ vehicle }) => isVehicle(vehicle));
+  const unreadable = fixes.filter(({ vehicle }) => !isVehicle(vehicle));
+  return [...keepCurrentLegs(readable, stopLocations), ...unreadable].map(({ vehicle }) => vehicle);
 }
 
 function decodeFeedHeader(reader: ProtobufReader): DecodedFeedHeader {
@@ -339,7 +357,16 @@ function decodeFeedEntity(
   const trips = updates.map((update) => decodeTripUpdate(update, entityId, tripUpdates, options));
   const entityTrip = options.vehicleTripSource && trips.length === 1 ? trips[0] : undefined;
   for (const position of positions) {
-    const fix = decodeVehiclePosition(position, entityId, feedTimestamp, options, entityTrip);
+    const fix = decodeVehiclePosition(
+      position,
+      entityId,
+      feedTimestamp,
+      // The current leg shows only beside the others, so those of other routes are read too.
+      options.duplicateVehicleFixes === "current-leg"
+        ? { ...options, matchesRequestedRoute: undefined }
+        : options,
+      entityTrip,
+    );
     if (fix) {
       vehiclePositions.push(fix.vehicle);
       decodedFixes.push(fix);
@@ -419,6 +446,7 @@ function decodeTripUpdate(
   const complete = completeTripPattern(stopUpdates, normalizedRouteId, options);
   const resolvedDirectionId = directionId ?? complete?.directionId ?? 0;
 
+  const lastIndex = lastListedIndex(stopUpdates);
   const isShown =
     tripDescriptor !== undefined && !isScheduleOnlyTrip(stopUpdates, tripDescriptor, options);
   for (const [index, su] of stopUpdates.entries()) {
@@ -442,6 +470,7 @@ function decodeTripUpdate(
         vehicleId: normalizedVehicleId,
         stopSequence: su.stopSequence || (complete ? index + 1 : 0),
         ...(complete ? { isTerminalCall: index === stopUpdates.length - 1 } : {}),
+        ...(index === lastIndex ? { isLastListedCall: true as const } : {}),
         scheduleRelationship: su.relationship ?? "SCHEDULED",
         ...prediction,
         ...timetabledField(prediction, options),
@@ -461,6 +490,15 @@ function decodeTripUpdate(
   };
 }
 
+/** Only another known route's vehicle may be skipped; an unplaceable one must survive. */
+function isAnotherRoute(routeId: string | undefined, options: EntityDecodeOptions): boolean {
+  return (
+    !!routeId &&
+    options.matchesRequestedRoute?.(routeId) === false &&
+    (options.matchesKnownRoute?.(routeId) ?? true)
+  );
+}
+
 function decodeVehiclePosition(
   reader: ProtobufReader,
   entityId: string,
@@ -471,13 +509,7 @@ function decodeVehiclePosition(
   if (options.matchesRequestedRoute) {
     const statedRouteId =
       findRouteId(reader, options.tripRoutes, options.idNamespace) ?? entityTrip?.routeId;
-    // Only another known route's vehicle may be skipped; an unplaceable one must survive.
-    if (
-      statedRouteId &&
-      !options.matchesRequestedRoute(statedRouteId) &&
-      (options.matchesKnownRoute?.(statedRouteId) ?? true)
-    )
-      return null;
+    if (isAnotherRoute(statedRouteId, options)) return null;
   }
 
   let vehicleId = entityId;
@@ -566,6 +598,9 @@ function decodeVehiclePosition(
   if (bearing !== undefined && !(bearing >= 0 && bearing <= 360)) bearing = undefined;
   if (speed !== undefined && !(speed >= 0 && Number.isFinite(speed))) speed = undefined;
   if (!Number.isSafeInteger(currentStopSequence)) currentStopSequence = undefined;
+  const atStop = (currentStopSequence ?? 0) > 0;
+  if (options.unreliableVehicleFields?.includes("current_stop_sequence"))
+    currentStopSequence = undefined;
 
   const normalizedVehicleId = vehicleId.trim();
   const normalizedRouteId = routeId.trim();
@@ -592,7 +627,7 @@ function decodeVehiclePosition(
     occupancyStatus,
     timestamp,
   };
-  return { vehicle, stamped };
+  return { vehicle, stamped, atStop };
 }
 
 /**
@@ -780,7 +815,8 @@ function decodeAlert(
         ...translationEvidence("title", translated.translations, options.sourceLanguage),
       );
       const headerText = translated.text ? stripHtml(translated.text) || undefined : undefined;
-      if (headerText) {
+      // Some feeds head every notice "Message", which tells a rider nothing.
+      if (headerText && headerText.toLowerCase() !== "message") {
         title = headerText;
         hasHeaderText = true;
       }

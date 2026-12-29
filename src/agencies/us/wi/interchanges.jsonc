@@ -159,6 +159,101 @@
     ]
   },
   {
+    "id": "dunn-county-transit-flixbus-us-uwstoutlibrary",
+    "endpoints": [
+      {
+        "agencyId": "dunn-county-transit",
+        "stationName": "UW Stout Library",
+        "stationId": "stout-library"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Menomonie, WI",
+        "feedStopIds": [
+          "cf2cab6d-c52a-40b3-8b35-c8ce4ca84c21"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kenosha-area-transit-metra-metro",
+    "endpoints": [
+      {
+        "agencyId": "kenosha-area-transit",
+        "stationName": "Metro Station",
+        "stationId": "metro-station",
+        "feedStopIds": [
+          "8726874",
+          "8726875",
+          "8726951",
+          "9169122",
+          "9169123",
+          "9169124",
+          "9169127",
+          "9169128",
+          "9184104",
+          "9184105",
+          "9184106",
+          "9184108",
+          "9184109",
+          "9270243"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Kenosha",
+        "stationId": "kenosha"
+      }
+    ],
+    "badgeOffsets": {
+      "kenosha-area-transit": {
+        "dx": -59,
+        "dy": 36,
+        "layout": "vertical"
+      },
+      "metra": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "madison-metro-transit-flixbus-us-dutch-mill",
+    "endpoints": [
+      {
+        "agencyId": "madison-metro-transit",
+        "stationName": "Dutch Mill at Park And Ride",
+        "feedStopIds": [
+          "896"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Madison (Dutch Mill Park & Ride)",
+        "feedStopIds": [
+          "c378ea15-a7b8-4941-8e8e-a46b20756b31"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "madison-metro-transit-flixbus-us-madison-campus",
+    "endpoints": [
+      {
+        "agencyId": "madison-metro-transit",
+        "stationName": "East Campus",
+        "stationId": "east-campus"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Madison (Madison Campus WI)",
+        "feedStopIds": [
+          "b4e1867f-f967-4064-9ec2-487d026d73f6"
+        ]
+      }
+    ]
+  },
+  {
     "id": "ryde-racine-amtrak-sturtevant",
     "endpoints": [
       {

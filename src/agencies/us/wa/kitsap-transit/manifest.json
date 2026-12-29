@@ -129,7 +129,7 @@
     }
   ],
   "attribution": {
-    "name": "Kitsap Transit, KTTracker and SimplifyTransit; static GTFS hosted by Sound Transit OneBusAway",
+    "name": "Kitsap Transit, KTTracker and SimplifyTransit",
     "url": "https://www.kitsaptransit.com/",
     "license": "Schedule, live and advisory data published by Kitsap Transit. No explicit open-data licence or reuse terms were found.",
     "licenseIsStatement": true
@@ -139,7 +139,7 @@
     "feeds": [
       {
         "name": "Kitsap Transit GTFS",
-        "url": "https://gtfs.sound.obaweb.org/prod/20_gtfs.zip",
+        "url": "https://pride.kitsaptransit.com/gtfs/google_transit.zip",
         "cacheFileName": "kitsap-transit-gtfs.zip"
       }
     ],

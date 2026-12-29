@@ -8,6 +8,12 @@ import { recordRouteIds } from "./lib/route-id-claims";
 import { recordRouteNames } from "./lib/route-name-catalog";
 import { minAlertTripBuckets } from "./lib/alert-identity-artifacts";
 import { readSeedFeedHash } from "./lib/gtfs-seeder-core";
+import {
+  agencyInventory,
+  describeInterchangeLoss,
+  findInterchangeLosses,
+  type InterchangeLoss,
+} from "./lib/interchange-losses";
 /**
  * Unified multi-agency GTFS seeder CLI with mini-TUI.
  *
@@ -61,6 +67,7 @@ import {
 import {
   InterchangeDatasetSchema,
   type InterchangeDataset,
+  type InterchangeHub,
   type InterchangeOverrides,
 } from "../src/domain/map/Interchange";
 import {
@@ -557,6 +564,13 @@ export interface RegionalInterchanges {
   readonly completeRegions: readonly InterchangeRegion[];
   readonly hubsByRegion: ReadonlyMap<string, InterchangeDataset>;
   readonly placementReport: InterchangeLayoutReport;
+  /** Committed connections of the complete regions that this compile no longer has. */
+  readonly losses: readonly InterchangeLoss[];
+  /** Committed hubs of the complete regions against any others, as the same compile sees them. */
+  readonly findLosses: (
+    previous: readonly InterchangeHub[],
+    next: readonly InterchangeHub[],
+  ) => readonly InterchangeLoss[];
 }
 
 const warnSkippedRegion = (region: InterchangeRegion, missing: readonly string[]) =>
@@ -668,7 +682,24 @@ export function compileRegionalInterchanges(input: {
     if (!owner) throw new Error(`[seed:interchanges] Unknown first-endpoint agency in ${hub.id}`);
     hubsByRegion.set(owner, [...(hubsByRegion.get(owner) ?? []), hub]);
   }
-  return { completeRegions, hubsByRegion, placementReport };
+  const inventory = new Map(
+    interchangeConfigs.map((config) => [
+      config.id,
+      agencyInventory(tablesByAgency.get(config.id) ?? [], schematics.get(config.id)),
+    ]),
+  );
+  const authored = {
+    exclusions: regions.flatMap((region) => region.overrides.exclusions),
+    isolated: regions.flatMap((region) => region.overrides.isolated ?? []),
+    removed: regions.flatMap((region) => region.overrides.removed ?? []),
+  };
+  const findLosses: RegionalInterchanges["findLosses"] = (before, after) =>
+    findInterchangeLosses(before, after, inventory, authored);
+  const losses = findLosses(
+    completeRegions.flatMap((region) => region.previous),
+    compiled,
+  );
+  return { completeRegions, hubsByRegion, placementReport, losses, findLosses };
 }
 
 function compileStaticInterchanges(
@@ -692,11 +723,15 @@ function compileStaticInterchanges(
         : [];
     }),
   );
-  const { completeRegions, hubsByRegion, placementReport } = compileRegionalInterchanges({
+  const { completeRegions, hubsByRegion, placementReport, losses } = compileRegionalInterchanges({
     regions,
     tablesByAgency,
     configs,
   });
+  if (losses.length)
+    throw new Error(
+      `[seed:interchanges] ${losses.length} committed connections would be lost, so nothing was written. Pin each one that is real in interchanges.overrides.json, or list it under "removed" with a reason:\n${losses.map((loss) => `  ${describeInterchangeLoss(loss)}`).join("\n")}`,
+    );
   const selected = new Set(selectedAgencyIds);
   const touchesSelection = (hubs: InterchangeDataset) =>
     hubs.some((hub) => hub.endpoints.some((endpoint) => selected.has(endpoint.agencyId)));
@@ -889,14 +924,16 @@ export async function compileStaticStationIndex(
   const feedRouteIds: string[] = [];
   const selectsRoute = gtfsRouteSelection(config);
   for (const [index, buffer] of zipBuffers.entries()) {
-    const archive = readGtfsArchive(buffer, config.feedIdentities?.[index]);
+    const identity = config.feedIdentities?.[index];
+    const archive = readGtfsArchive(buffer, identity);
+    const archiveRows: GtfsStopRow[] = [];
     await processArchiveCsv(
       archive,
       "stops.txt",
       ["stop_id", "stop_name", "stop_lat", "stop_lon"],
       (get) => {
         const locationType = get("location_type");
-        rows.push({
+        archiveRows.push({
           stopId: get("stop_id"),
           stopCode: get("stop_code") || undefined,
           stopName: get("stop_name"),
@@ -906,6 +943,12 @@ export async function compileStaticStationIndex(
           parentStation: get("parent_station") || null,
         });
       },
+    );
+    // The topology projection has checked that rows a rewrite joins are one stop.
+    rows.push(
+      ...(identity?.stopIdRewrite
+        ? new Map(archiveRows.map((row) => [row.stopId, row])).values()
+        : archiveRows),
     );
     await processArchiveCsv(archive, "routes.txt", ["route_id"], (get) => {
       if (!selectsRoute(get)) return;
@@ -938,9 +981,12 @@ export async function compileStaticStationIndex(
     (feed) =>
       feed.kind === "tsimobile" || feed.kind === "train_map" || feed.kind === "station_timetables",
   );
+  const ferryFeed = provider.realtime?.feeds.find(
+    (feed) => feed.kind === "ferry_sailing_boards" || feed.kind === "ferry_vessel_sailings",
+  );
   if (
     Object.keys(provider.schematic?.departureStopAliases ?? {}).length > 0 &&
-    (networkFeed || provider.realtime?.feeds.some((feed) => feed.kind === "ferry_sailing_boards"))
+    (networkFeed || ferryFeed)
   )
     throw new Error(
       `[seed:${config.id}] departureStopAliases is not supported with a network document or ferry boards, which rebuild the station list`,
@@ -1044,8 +1090,10 @@ export async function compileStaticStationIndex(
       });
     }
   }
-  const ferryFeed = provider.realtime?.feeds.find((feed) => feed.kind === "ferry_sailing_boards");
-  if (ferryFeed?.kind === "ferry_sailing_boards") {
+  if (
+    ferryFeed?.kind === "ferry_sailing_boards" ||
+    ferryFeed?.kind === "ferry_vessel_sailings"
+  ) {
     // Boards are per terminal, so each declared terminal is one station with
     // its berths as platforms; undrawn terminals keep feed identity only.
     const drawnByPlatform = new Map(

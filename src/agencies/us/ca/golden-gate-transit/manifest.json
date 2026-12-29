@@ -1,0 +1,326 @@
+{
+  "id": "golden-gate-transit",
+  "name": "Golden Gate Transit",
+  "shortName": "Golden Gate",
+  "serviceArea": "Marin and Sonoma Counties and San Francisco, California",
+  "brandColor": "#3366FF",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.83,
+      "maxLat": 37.94,
+      "minLon": -122.56,
+      "maxLon": -122.47
+    },
+    {
+      "minLat": 37.77,
+      "maxLat": 37.835,
+      "minLon": -122.5,
+      "maxLon": -122.385
+    },
+    {
+      "minLat": 37.886,
+      "maxLat": 37.98,
+      "minLon": -122.5,
+      "maxLon": -122.28
+    },
+    {
+      "minLat": 37.77,
+      "maxLat": 38.48,
+      "minLon": -122.79,
+      "maxLon": -122.42
+    }
+  ],
+  "focus": {
+    "lat": 37.9713,
+    "lon": -122.5228
+  },
+  "cityPresets": [
+    {
+      "name": "San Rafael Transit Center",
+      "lat": 37.97087,
+      "lon": -122.522385
+    },
+    {
+      "name": "Sausalito: Bridgeway & Bay",
+      "lat": 37.856736,
+      "lon": -122.480067
+    },
+    {
+      "name": "Marin City Hub",
+      "lat": 37.872293,
+      "lon": -122.511594
+    },
+    {
+      "name": "San Anselmo Hub",
+      "lat": 37.976546,
+      "lon": -122.562841
+    },
+    {
+      "name": "Novato: Redwood & Grant",
+      "lat": 38.106571,
+      "lon": -122.570611
+    }
+  ],
+  "popularSurfaceRoutes": ["101", "120", "580", "132", "114", "154", "172"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Golden Gate Transit",
+    "url": "https://www.goldengate.org/bus/",
+    "license": "Data from public feeds published by the Golden Gate Bridge, Highway and Transportation District. No separate open-data licence was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "Golden Gate Transit GTFS",
+        "url": "https://realtime.goldengate.org/gtfsstatic/GTFSTransitData.zip",
+        "cacheFileName": "golden-gate-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#3366FF",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://realtime.goldengate.org/gtfsrealtime/VehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://realtime.goldengate.org/gtfsrealtime/TripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.goldengate.org/bus/riding-the-bus/customer-service/service-alerts/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".alert-item",
+        "titleRoutes": true
+      },
+      "routeNames": {
+        "101": ["101"],
+        "114": ["114"],
+        "120": ["120"],
+        "132": ["132"],
+        "154": ["154"],
+        "172": ["172"],
+        "172X": ["172X"],
+        "580": ["580"],
+        "580X": ["580X"],
+        "704": ["704"]
+      },
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["101", "114", "120", "132", "154", "172", "580"],
+    "routeLineMap": {
+      "172X": "172"
+    },
+    "closureNames": ["GGTransit"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "HOLIDAY SERVICE (Weekend Schedules) NO Service on commute routes 114, 132, 154, 172, 172X, 580X",
+        "url": "https://www.goldengate.org/assets/1/6/holiday_2026.pdf",
+        "routeIds": ["114", "132", "154", "172", "172X", "580X"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "HOLIDAY SERVICE (Weekend Schedules) NO Service on commute routes 114, 132, 154, 172, 172X, 580X",
+        "url": "https://www.goldengate.org/assets/1/6/holiday_2026.pdf",
+        "routeIds": ["114", "132", "154", "172", "172X", "580X"]
+      }
+    ],
+    "rules": [
+      {
+        "priority": 660,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "textPatterns": ["\\bbe prepared for service impacts due to king tides\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 640,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\broutes? [0-9]+X?\\b(?:(?!\\btrips?\\b)[^.]){0,60}\\b(is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|not (running|operating|in service))\\b",
+            "\\bno (bus )?service (today|until further notice|on routes?)\\b",
+            "\\broutes? [0-9]+X?\\b[^.]{0,60}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 615,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bdetours?\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moved|relocated|closed)\\b",
+            "\\bmoved to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 617,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "textPatterns": ["\\b(farside|nearside)\\b[^.]{0,60}\\bmoved to\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 614,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "textPatterns": [
+            "\\bdetours?\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moved|relocated|closed)\\b",
+            "\\bmoved to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*|cancel\\w*|suspend\\w*|suspension)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|impacts?)\\b",
+            "\\breduced (holiday )?(schedule|service)\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moving|moved|(not|be) (be )?serv\\w+)\\b",
+            "\\bmoved to\\b",
+            "\\bno (bus |ferry )?service\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating|in service)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 609,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*|cancel\\w*|suspend\\w*|suspension)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|impacts?)\\b",
+            "\\breduced (holiday )?(schedule|service)\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moving|moved|(not|be) (be )?serv\\w+)\\b",
+            "\\bmoved to\\b",
+            "\\bno (bus |ferry )?service\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating|in service)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 604,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}

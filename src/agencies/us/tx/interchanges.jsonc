@@ -72,6 +72,23 @@
     ]
   },
   {
+    "id": "corpus-christi-rta-flixbus-us-staplesstreet",
+    "endpoints": [
+      {
+        "agencyId": "corpus-christi-rta",
+        "stationName": "Staples Street Station",
+        "stationId": "staples-street"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Corpus Christi Bus Station",
+        "feedStopIds": [
+          "b0c37485-e6b5-45d1-81a7-f3d1d6575dfa"
+        ]
+      }
+    ]
+  },
+  {
     "id": "el-paso-eta-scrtd-franklinsts2ndst",
     "endpoints": [
       {

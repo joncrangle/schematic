@@ -1,0 +1,1411 @@
+{
+  "viewBoxWidth": 1900,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "Rt. 3",
+      "name": "Black",
+      "color": "#000000",
+      "points": [
+        {
+          "x": 1180,
+          "y": 640
+        },
+        {
+          "x": 1192,
+          "y": 628
+        },
+        {
+          "x": 1192,
+          "y": 435
+        },
+        {
+          "x": 1085,
+          "y": 328
+        },
+        {
+          "x": 1000,
+          "y": 328
+        },
+        {
+          "x": 940,
+          "y": 268
+        },
+        {
+          "x": 940,
+          "y": 200
+        },
+        {
+          "x": 880,
+          "y": 140
+        },
+        {
+          "x": 240,
+          "y": 140
+        },
+        {
+          "x": 160,
+          "y": 220
+        },
+        {
+          "x": 160,
+          "y": 308
+        },
+        {
+          "x": 180,
+          "y": 328
+        },
+        {
+          "x": 820,
+          "y": 328
+        },
+        {
+          "x": 820,
+          "y": 700
+        },
+        {
+          "x": 840,
+          "y": 720
+        },
+        {
+          "x": 1100,
+          "y": 720
+        },
+        {
+          "x": 1180,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "Rt. 1",
+      "name": "Red",
+      "color": "#DC143C",
+      "points": [
+        {
+          "x": 1180,
+          "y": 640
+        },
+        {
+          "x": 1180,
+          "y": 440
+        },
+        {
+          "x": 1080,
+          "y": 340
+        },
+        {
+          "x": 960,
+          "y": 340
+        },
+        {
+          "x": 880,
+          "y": 260
+        },
+        {
+          "x": 600,
+          "y": 260
+        },
+        {
+          "x": 520,
+          "y": 340
+        },
+        {
+          "x": 320,
+          "y": 340
+        },
+        {
+          "x": 280,
+          "y": 380
+        },
+        {
+          "x": 280,
+          "y": 580
+        },
+        {
+          "x": 340,
+          "y": 640
+        },
+        {
+          "x": 1180,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "Rt. 2",
+      "name": "Blue",
+      "color": "#2464A2",
+      "points": [
+        {
+          "x": 1180,
+          "y": 640
+        },
+        {
+          "x": 1168,
+          "y": 628
+        },
+        {
+          "x": 1168,
+          "y": 445
+        },
+        {
+          "x": 1075,
+          "y": 352
+        },
+        {
+          "x": 325,
+          "y": 352
+        },
+        {
+          "x": 292,
+          "y": 385
+        },
+        {
+          "x": 292,
+          "y": 575
+        },
+        {
+          "x": 345,
+          "y": 628
+        },
+        {
+          "x": 1168,
+          "y": 628
+        },
+        {
+          "x": 1180,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "Rt. 4",
+      "name": "Brown",
+      "color": "#7C3713",
+      "points": [
+        {
+          "x": 1180,
+          "y": 640
+        },
+        {
+          "x": 1144,
+          "y": 604
+        },
+        {
+          "x": 1144,
+          "y": 520
+        },
+        {
+          "x": 1124,
+          "y": 500
+        },
+        {
+          "x": 860,
+          "y": 500
+        },
+        {
+          "x": 808,
+          "y": 448
+        },
+        {
+          "x": 808,
+          "y": 240
+        },
+        {
+          "x": 788,
+          "y": 220
+        },
+        {
+          "x": 740,
+          "y": 220
+        },
+        {
+          "x": 720,
+          "y": 240
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 808,
+          "y": 528
+        },
+        {
+          "x": 808,
+          "y": 816
+        },
+        {
+          "x": 828,
+          "y": 836
+        },
+        {
+          "x": 1000,
+          "y": 836
+        },
+        {
+          "x": 1040,
+          "y": 876
+        },
+        {
+          "x": 1040,
+          "y": 1020
+        },
+        {
+          "x": 1080,
+          "y": 1060
+        },
+        {
+          "x": 1160,
+          "y": 1060
+        },
+        {
+          "x": 1180,
+          "y": 1040
+        },
+        {
+          "x": 1180,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "Rt. 5",
+      "name": "Purple",
+      "color": "#663398",
+      "points": [
+        {
+          "x": 1180,
+          "y": 640
+        },
+        {
+          "x": 1168,
+          "y": 652
+        },
+        {
+          "x": 1168,
+          "y": 760
+        },
+        {
+          "x": 1128,
+          "y": 800
+        },
+        {
+          "x": 836,
+          "y": 800
+        },
+        {
+          "x": 796,
+          "y": 760
+        },
+        {
+          "x": 796,
+          "y": 672
+        },
+        {
+          "x": 776,
+          "y": 652
+        },
+        {
+          "x": 280,
+          "y": 652
+        },
+        {
+          "x": 240,
+          "y": 692
+        },
+        {
+          "x": 240,
+          "y": 832
+        },
+        {
+          "x": 280,
+          "y": 872
+        },
+        {
+          "x": 1130,
+          "y": 872
+        },
+        {
+          "x": 1168,
+          "y": 834
+        },
+        {
+          "x": 1168,
+          "y": 652
+        },
+        {
+          "x": 1180,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "Rt. 8",
+      "name": "Yellow",
+      "color": "#B59814",
+      "points": [
+        {
+          "x": 1180,
+          "y": 640
+        },
+        {
+          "x": 1560,
+          "y": 640
+        },
+        {
+          "x": 1600,
+          "y": 680
+        },
+        {
+          "x": 1600,
+          "y": 840
+        },
+        {
+          "x": 1640,
+          "y": 880
+        },
+        {
+          "x": 1680,
+          "y": 880
+        },
+        {
+          "x": 1720,
+          "y": 840
+        },
+        {
+          "x": 1720,
+          "y": 560
+        },
+        {
+          "x": 1680,
+          "y": 520
+        },
+        {
+          "x": 1640,
+          "y": 520
+        },
+        {
+          "x": 1560,
+          "y": 600
+        },
+        {
+          "x": 1560,
+          "y": 640
+        },
+        {
+          "x": 1180,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "RT6/7",
+      "name": "Grorange",
+      "color": "#DB916A",
+      "points": [
+        {
+          "x": 1180,
+          "y": 640
+        },
+        {
+          "x": 1216,
+          "y": 676
+        },
+        {
+          "x": 1216,
+          "y": 1080
+        },
+        {
+          "x": 1176,
+          "y": 1120
+        },
+        {
+          "x": 292,
+          "y": 1120
+        },
+        {
+          "x": 252,
+          "y": 1080
+        },
+        {
+          "x": 252,
+          "y": 713
+        },
+        {
+          "x": 285,
+          "y": 680
+        },
+        {
+          "x": 852,
+          "y": 680
+        },
+        {
+          "x": 880,
+          "y": 652
+        },
+        {
+          "x": 1168,
+          "y": 652
+        },
+        {
+          "x": 1180,
+          "y": 640
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transfer-center",
+      "name": "Transfer Center",
+      "x": 1180,
+      "y": 640,
+      "lines": ["Rt. 1", "Rt. 2", "Rt. 3", "Rt. 4", "Rt. 5", "Rt. 8", "RT6/7"],
+      "label": {
+        "x": 1206,
+        "y": 614,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "7th-ferris",
+      "name": "7th & Ferris",
+      "x": 1180,
+      "y": 490,
+      "lines": ["Rt. 1", "Rt. 2", "Rt. 3"],
+      "label": {
+        "x": 1216,
+        "y": 496,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lawton-high",
+      "name": "Lawton High School",
+      "x": 1050,
+      "y": 340,
+      "lines": ["Rt. 1", "Rt. 2", "Rt. 3"],
+      "label": {
+        "x": 1050,
+        "y": 300,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "44th-cache",
+      "name": "44th & Cache",
+      "x": 450,
+      "y": 340,
+      "lines": ["Rt. 1", "Rt. 2", "Rt. 3"],
+      "label": {
+        "x": 450,
+        "y": 300,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "67th-cache",
+      "name": "67th & Cache",
+      "x": 350,
+      "y": 340,
+      "lines": ["Rt. 1", "Rt. 2", "Rt. 3"],
+      "label": {
+        "x": 350,
+        "y": 392,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "82nd-cache",
+      "name": "82nd & Cache",
+      "x": 160,
+      "y": 260,
+      "lines": ["Rt. 3"],
+      "label": {
+        "x": 188,
+        "y": 266,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "new-walmart",
+      "name": "New Walmart",
+      "x": 400,
+      "y": 140,
+      "lines": ["Rt. 3"],
+      "label": {
+        "x": 400,
+        "y": 106,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sheridan-smith",
+      "name": "Sheridan & Smith",
+      "x": 760,
+      "y": 140,
+      "lines": ["Rt. 3"],
+      "label": {
+        "x": 760,
+        "y": 106,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "38th-lincoln",
+      "name": "38th & Lincoln",
+      "x": 620,
+      "y": 260,
+      "lines": ["Rt. 1"],
+      "label": {
+        "x": 620,
+        "y": 226,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sheridan-shops",
+      "name": "Sheridan Shops",
+      "x": 808,
+      "y": 260,
+      "lines": ["Rt. 1", "Rt. 4"],
+      "label": {
+        "x": 832,
+        "y": 238,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-sheridan",
+      "name": "Walmart on Sheridan",
+      "x": 814,
+      "y": 410,
+      "lines": ["Rt. 3", "Rt. 4"],
+      "label": {
+        "x": 842,
+        "y": 416,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "life-readiness",
+      "name": "Life Readiness Center",
+      "x": 720,
+      "y": 410,
+      "lines": ["Rt. 4"],
+      "label": {
+        "x": 692,
+        "y": 416,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "17th-ferris",
+      "name": "17th & Ferris",
+      "x": 980,
+      "y": 500,
+      "lines": ["Rt. 4"],
+      "label": {
+        "x": 980,
+        "y": 544,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eisenhower",
+      "name": "Eisenhower Schools",
+      "x": 440,
+      "y": 640,
+      "lines": ["Rt. 1", "Rt. 2", "Rt. 5"],
+      "label": {
+        "x": 440,
+        "y": 600,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sheridan-gore",
+      "name": "Sheridan & Gore",
+      "x": 700,
+      "y": 640,
+      "lines": ["Rt. 1", "Rt. 2", "Rt. 5"],
+      "label": {
+        "x": 700,
+        "y": 600,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "38th-gore",
+      "name": "38th & Gore",
+      "x": 580,
+      "y": 680,
+      "lines": ["RT6/7"],
+      "label": {
+        "x": 580,
+        "y": 724,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "17th-gore",
+      "name": "17th & Gore",
+      "x": 960,
+      "y": 640,
+      "lines": ["Rt. 1", "Rt. 2", "RT6/7"],
+      "label": {
+        "x": 960,
+        "y": 600,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "11th-f",
+      "name": "11th & F Ave",
+      "x": 980,
+      "y": 720,
+      "lines": ["Rt. 3"],
+      "label": {
+        "x": 980,
+        "y": 696,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sheridan-d",
+      "name": "Sheridan & D",
+      "x": 802,
+      "y": 745,
+      "lines": ["Rt. 4", "Rt. 5"],
+      "label": {
+        "x": 774,
+        "y": 751,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "health-dept",
+      "name": "Health Dept",
+      "x": 940,
+      "y": 800,
+      "lines": ["Rt. 5"],
+      "label": {
+        "x": 940,
+        "y": 772,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "southwestern-medical",
+      "name": "Southwestern Medical",
+      "x": 400,
+      "y": 872,
+      "lines": ["Rt. 5"],
+      "label": {
+        "x": 400,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "great-plains-tech",
+      "name": "Great Plains Tech Center",
+      "x": 620,
+      "y": 872,
+      "lines": ["Rt. 5"],
+      "label": {
+        "x": 620,
+        "y": 916,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "67th-lee",
+      "name": "67th & Lee",
+      "x": 246,
+      "y": 790,
+      "lines": ["Rt. 5", "RT6/7"],
+      "label": {
+        "x": 274,
+        "y": 796,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "11th-lee",
+      "name": "11th & Lee",
+      "x": 1040,
+      "y": 920,
+      "lines": ["Rt. 4"],
+      "label": {
+        "x": 1012,
+        "y": 926,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "11th-douglas",
+      "name": "11th & Douglas",
+      "x": 1040,
+      "y": 1000,
+      "lines": ["Rt. 4"],
+      "label": {
+        "x": 1012,
+        "y": 1006,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lats-office",
+      "name": "LATS Office",
+      "x": 1110,
+      "y": 1060,
+      "lines": ["Rt. 4"],
+      "label": {
+        "x": 1110,
+        "y": 1026,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "community-health-lee",
+      "name": "Community Health on Lee",
+      "x": 1180,
+      "y": 940,
+      "lines": ["Rt. 4"],
+      "label": {
+        "x": 1242,
+        "y": 946,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sheridan-bishop",
+      "name": "Sheridan & Bishop",
+      "x": 760,
+      "y": 1120,
+      "lines": ["RT6/7"],
+      "label": {
+        "x": 760,
+        "y": 1086,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bricktown",
+      "name": "Bricktown",
+      "x": 1300,
+      "y": 640,
+      "lines": ["Rt. 8"],
+      "label": {
+        "x": 1300,
+        "y": 684,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "apache-casino",
+      "name": "Ft Sill Apache Casino",
+      "x": 1430,
+      "y": 640,
+      "lines": ["Rt. 8"],
+      "label": {
+        "x": 1430,
+        "y": 606,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "macarthur-senior",
+      "name": "MacArthur Senior High",
+      "x": 1560,
+      "y": 640,
+      "lines": ["Rt. 8"],
+      "label": {
+        "x": 1540,
+        "y": 684,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "macarthur-middle",
+      "name": "MacArthur Middle",
+      "x": 1660,
+      "y": 520,
+      "lines": ["Rt. 8"],
+      "label": {
+        "x": 1660,
+        "y": 486,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fullbright-45th",
+      "name": "45th & Fullbright",
+      "x": 1600,
+      "y": 800,
+      "lines": ["Rt. 8"],
+      "label": {
+        "x": 1572,
+        "y": 806,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ford-rd",
+      "name": "SE Ford Rd",
+      "x": 1720,
+      "y": 700,
+      "lines": ["Rt. 8"],
+      "label": {
+        "x": 1746,
+        "y": 706,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "Rt. 1": [
+      "transfer-center",
+      "7th-ferris",
+      "lawton-high",
+      "sheridan-shops",
+      "38th-lincoln",
+      "44th-cache",
+      "67th-cache",
+      "eisenhower",
+      "sheridan-gore",
+      "17th-gore"
+    ],
+    "Rt. 2": [
+      "transfer-center",
+      "17th-gore",
+      "sheridan-gore",
+      "eisenhower",
+      "67th-cache",
+      "44th-cache",
+      "lawton-high",
+      "7th-ferris"
+    ],
+    "Rt. 3": [
+      "transfer-center",
+      "7th-ferris",
+      "lawton-high",
+      "sheridan-smith",
+      "new-walmart",
+      "82nd-cache",
+      "67th-cache",
+      "44th-cache",
+      "walmart-sheridan",
+      "11th-f"
+    ],
+    "Rt. 4": [
+      "transfer-center",
+      "17th-ferris",
+      "walmart-sheridan",
+      "sheridan-shops",
+      "life-readiness",
+      "sheridan-d",
+      "11th-lee",
+      "11th-douglas",
+      "lats-office",
+      "community-health-lee"
+    ],
+    "Rt. 5": [
+      "transfer-center",
+      "health-dept",
+      "sheridan-d",
+      "sheridan-gore",
+      "eisenhower",
+      "67th-lee",
+      "southwestern-medical",
+      "great-plains-tech"
+    ],
+    "Rt. 8": [
+      "transfer-center",
+      "bricktown",
+      "apache-casino",
+      "macarthur-senior",
+      "fullbright-45th",
+      "ford-rd",
+      "macarthur-middle"
+    ],
+    "RT6/7": ["transfer-center", "sheridan-bishop", "67th-lee", "38th-gore", "17th-gore"]
+  },
+  "badges": [
+    {
+      "line": "Rt. 1",
+      "num": "1",
+      "x": 560,
+      "y": 268,
+      "color": "#DC143C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Rt. 2",
+      "num": "2",
+      "x": 640,
+      "y": 386,
+      "color": "#2464A2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Rt. 3",
+      "num": "3",
+      "x": 580,
+      "y": 108,
+      "color": "#000000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Rt. 4",
+      "num": "4",
+      "x": 1074,
+      "y": 960,
+      "color": "#7C3713",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Rt. 5",
+      "num": "5",
+      "x": 500,
+      "y": 906,
+      "color": "#663398",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Rt. 8",
+      "num": "8",
+      "x": 1754,
+      "y": 620,
+      "color": "#B59814",
+      "textColor": "#000000"
+    },
+    {
+      "line": "RT6/7",
+      "num": "6/7",
+      "x": 480,
+      "y": 1086,
+      "color": "#DB916A",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1900,
+      "minY": 0,
+      "maxY": 1200
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -98.4921,
+    "refLonEast": -98.3368,
+    "refXWest": 160,
+    "refXEast": 1560,
+    "refLatNorth": 34.6326,
+    "refLatSouth": 34.5799,
+    "refYNorth": 140,
+    "refYSouth": 1120
+  },
+  "stationAliases": {
+    "code:1": "transfer-center",
+    "code:2": "7th-ferris",
+    "code:24": "7th-ferris",
+    "code:3": "lawton-high",
+    "code:LHSCW": "lawton-high",
+    "code:207": "44th-cache",
+    "code:41": "44th-cache",
+    "code:31": "44th-cache",
+    "code:94": "67th-cache",
+    "code:6": "67th-cache",
+    "code:98": "67th-cache",
+    "code:20": "67th-cache",
+    "code:209": "82nd-cache",
+    "code:95": "new-walmart",
+    "code:201": "sheridan-smith",
+    "code:43": "38th-lincoln",
+    "code:29": "38th-lincoln",
+    "code:217": "sheridan-shops",
+    "code:106": "walmart-sheridan",
+    "code:74": "walmart-sheridan",
+    "code:28": "life-readiness",
+    "code:26": "17th-ferris",
+    "code:206": "eisenhower",
+    "code:203": "eisenhower",
+    "code:199": "eisenhower",
+    "code:73": "sheridan-gore",
+    "code:90": "sheridan-gore",
+    "code:62": "sheridan-gore",
+    "code:224": "38th-gore",
+    "code:102": "17th-gore",
+    "code:89": "17th-gore",
+    "code:37": "11th-f",
+    "code:238": "sheridan-d",
+    "code:35": "health-dept",
+    "code:8": "southwestern-medical",
+    "code:9": "great-plains-tech",
+    "code:219": "67th-lee",
+    "code:223": "67th-lee",
+    "code:14": "11th-lee",
+    "code:13": "11th-lee",
+    "code:213": "11th-douglas",
+    "code:109": "lats-office",
+    "code:68": "lats-office",
+    "code:215": "community-health-lee",
+    "code:228": "sheridan-bishop",
+    "code:198": "bricktown",
+    "code:78": "apache-casino",
+    "code:80": "macarthur-senior",
+    "code:85": "macarthur-senior",
+    "code:84": "macarthur-middle",
+    "code:82": "fullbright-45th",
+    "code:111": "ford-rd"
+  },
+  "stationIndex": [
+    {
+      "id": "213",
+      "schematicId": "11th-douglas",
+      "name": "11th & Douglas",
+      "lat": 34.5870974880171,
+      "lon": -98.404646584671,
+      "lines": ["Rt. 4"],
+      "platformIds": ["213"],
+      "departureRouteIds": ["Rt. 4"]
+    },
+    {
+      "id": "37",
+      "schematicId": "11th-f",
+      "name": "11th & F Ave",
+      "lat": 34.6017668975499,
+      "lon": -98.4042914705639,
+      "lines": ["Rt. 3"],
+      "platformIds": ["37"],
+      "departureRouteIds": ["Rt. 3"]
+    },
+    {
+      "id": "11th-lee",
+      "schematicId": "11th-lee",
+      "name": "11th & Lee",
+      "lat": 34.5942790957516,
+      "lon": -98.404387912021,
+      "lines": ["Rt. 4"],
+      "platformIds": ["13", "14"],
+      "departureRouteIds": ["Rt. 4"]
+    },
+    {
+      "id": "26",
+      "schematicId": "17th-ferris",
+      "name": "17th & Ferris",
+      "lat": 34.6160424343274,
+      "lon": -98.4134356604704,
+      "lines": ["Rt. 4"],
+      "platformIds": ["26"],
+      "departureRouteIds": ["Rt. 4"]
+    },
+    {
+      "id": "17th-gore",
+      "schematicId": "17th-gore",
+      "name": "17th & Gore",
+      "lat": 34.6087717475765,
+      "lon": -98.413699324844,
+      "lines": ["RT6/7", "Rt. 1", "Rt. 2"],
+      "platformIds": ["102", "89"],
+      "departureRouteIds": ["RT6/7", "Rt. 1", "Rt. 2"]
+    },
+    {
+      "id": "224",
+      "schematicId": "38th-gore",
+      "name": "38th & Gore",
+      "lat": 34.6087932185838,
+      "lon": -98.4399807712729,
+      "lines": ["RT6/7"],
+      "platformIds": ["224"],
+      "departureRouteIds": ["RT6/7"]
+    },
+    {
+      "id": "38th-lincoln",
+      "schematicId": "38th-lincoln",
+      "name": "38th & Lincoln",
+      "lat": 34.632019399307,
+      "lon": -98.4397511751739,
+      "lines": ["Rt. 1"],
+      "platformIds": ["29", "43"],
+      "departureRouteIds": ["Rt. 1"]
+    },
+    {
+      "id": "44th-cache",
+      "schematicId": "44th-cache",
+      "name": "44th & Cache",
+      "lat": 34.6233700781806,
+      "lon": -98.4486196405295,
+      "lines": ["Rt. 1", "Rt. 2", "Rt. 3"],
+      "platformIds": ["207", "31", "41"],
+      "departureRouteIds": ["Rt. 1", "Rt. 2", "Rt. 3"]
+    },
+    {
+      "id": "82",
+      "schematicId": "fullbright-45th",
+      "name": "45th & Fullbright",
+      "lat": 34.5887546081497,
+      "lon": -98.3344248400721,
+      "lines": ["Rt. 8"],
+      "platformIds": ["82"],
+      "departureRouteIds": ["Rt. 8"]
+    },
+    {
+      "id": "67th-cache",
+      "schematicId": "67th-cache",
+      "name": "67th & Cache",
+      "lat": 34.6221228286792,
+      "lon": -98.4747463134868,
+      "lines": ["Rt. 1", "Rt. 2", "Rt. 3"],
+      "platformIds": ["20", "6", "94", "98"],
+      "departureRouteIds": ["Rt. 1", "Rt. 2", "Rt. 3"]
+    },
+    {
+      "id": "67th-lee",
+      "schematicId": "67th-lee",
+      "name": "67th & Lee",
+      "lat": 34.5943734149254,
+      "lon": -98.4744299902513,
+      "lines": ["RT6/7", "Rt. 5"],
+      "platformIds": ["219", "223"],
+      "departureRouteIds": ["RT6/7", "Rt. 5"]
+    },
+    {
+      "id": "7th-ferris",
+      "schematicId": "7th-ferris",
+      "name": "7th & Ferris",
+      "lat": 34.6160750139197,
+      "lon": -98.3981913360778,
+      "lines": ["Rt. 1", "Rt. 2", "Rt. 3"],
+      "platformIds": ["2", "24"],
+      "departureRouteIds": ["Rt. 1", "Rt. 2", "Rt. 3"]
+    },
+    {
+      "id": "209",
+      "schematicId": "82nd-cache",
+      "name": "82nd & Cache",
+      "lat": 34.6234367009804,
+      "lon": -98.4921246781643,
+      "lines": ["Rt. 3"],
+      "platformIds": ["209"],
+      "departureRouteIds": ["Rt. 3"]
+    },
+    {
+      "id": "198",
+      "schematicId": "bricktown",
+      "name": "Bricktown",
+      "lat": 34.6091748122341,
+      "lon": -98.3892740562498,
+      "lines": ["Rt. 8"],
+      "platformIds": ["198"],
+      "departureRouteIds": ["Rt. 8"]
+    },
+    {
+      "id": "215",
+      "schematicId": "community-health-lee",
+      "name": "Community Health on Lee",
+      "lat": 34.5942510155156,
+      "lon": -98.3963748793764,
+      "lines": ["Rt. 4"],
+      "platformIds": ["215"],
+      "departureRouteIds": ["Rt. 4"]
+    },
+    {
+      "id": "eisenhower",
+      "schematicId": "eisenhower",
+      "name": "Eisenhower Schools",
+      "lat": 34.6090496035299,
+      "lon": -98.4624538015169,
+      "lines": ["Rt. 1", "Rt. 2", "Rt. 5"],
+      "platformIds": ["199", "203", "206"],
+      "departureRouteIds": ["Rt. 1", "Rt. 2", "Rt. 5"]
+    },
+    {
+      "id": "78",
+      "schematicId": "apache-casino",
+      "name": "Ft Sill Apache Casino",
+      "lat": 34.6086492155942,
+      "lon": -98.3606799495565,
+      "lines": ["Rt. 8"],
+      "platformIds": ["78"],
+      "departureRouteIds": ["Rt. 8"]
+    },
+    {
+      "id": "9",
+      "schematicId": "great-plains-tech",
+      "name": "Great Plains Tech Center",
+      "lat": 34.5943858387756,
+      "lon": -98.4515867128871,
+      "lines": ["Rt. 5"],
+      "platformIds": ["9"],
+      "departureRouteIds": ["Rt. 5"]
+    },
+    {
+      "id": "35",
+      "schematicId": "health-dept",
+      "name": "Health Dept",
+      "lat": 34.5974080309511,
+      "lon": -98.4221514129506,
+      "lines": ["Rt. 5"],
+      "platformIds": ["35"],
+      "departureRouteIds": ["Rt. 5"]
+    },
+    {
+      "id": "lats-office",
+      "schematicId": "lats-office",
+      "name": "LATS Office",
+      "lat": 34.5800556045371,
+      "lon": -98.3968171428444,
+      "lines": ["Rt. 4"],
+      "platformIds": ["109", "68"],
+      "departureRouteIds": ["Rt. 4"]
+    },
+    {
+      "id": "lawton-high",
+      "schematicId": "lawton-high",
+      "name": "Lawton High School",
+      "lat": 34.6182707305454,
+      "lon": -98.404650670728,
+      "lines": ["Rt. 1", "Rt. 2", "Rt. 3"],
+      "platformIds": ["3", "LHSCW"],
+      "departureRouteIds": ["Rt. 1", "Rt. 2", "Rt. 3"]
+    },
+    {
+      "id": "28",
+      "schematicId": "life-readiness",
+      "name": "Life Readiness Center",
+      "lat": 34.6162633728867,
+      "lon": -98.4273300722224,
+      "lines": ["Rt. 4"],
+      "platformIds": ["28"],
+      "departureRouteIds": ["Rt. 4"]
+    },
+    {
+      "id": "84",
+      "schematicId": "macarthur-middle",
+      "name": "MacArthur Middle",
+      "lat": 34.6143103362252,
+      "lon": -98.3347619263592,
+      "lines": ["Rt. 8"],
+      "platformIds": ["84"],
+      "departureRouteIds": ["Rt. 8"]
+    },
+    {
+      "id": "macarthur-senior",
+      "schematicId": "macarthur-senior",
+      "name": "MacArthur Senior High",
+      "lat": 34.6086931590585,
+      "lon": -98.336824586198,
+      "lines": ["Rt. 8"],
+      "platformIds": ["80", "85"],
+      "departureRouteIds": ["Rt. 8"]
+    },
+    {
+      "id": "95",
+      "schematicId": "new-walmart",
+      "name": "New Walmart",
+      "lat": 34.6310628197966,
+      "lon": -98.4711806733992,
+      "lines": ["Rt. 3"],
+      "platformIds": ["95"],
+      "departureRouteIds": ["Rt. 3"]
+    },
+    {
+      "id": "111",
+      "schematicId": "ford-rd",
+      "name": "SE Ford Rd",
+      "lat": 34.6004785563612,
+      "lon": -98.334772613121,
+      "lines": ["Rt. 8"],
+      "platformIds": ["111"],
+      "departureRouteIds": ["Rt. 8"]
+    },
+    {
+      "id": "228",
+      "schematicId": "sheridan-bishop",
+      "name": "Sheridan & Bishop",
+      "lat": 34.5799138561155,
+      "lon": -98.4221796179401,
+      "lines": ["RT6/7"],
+      "platformIds": ["228"],
+      "departureRouteIds": ["RT6/7"]
+    },
+    {
+      "id": "238",
+      "schematicId": "sheridan-d",
+      "name": "Sheridan & D",
+      "lat": 34.6041404392855,
+      "lon": -98.4221487818624,
+      "lines": ["Rt. 4", "Rt. 5"],
+      "platformIds": ["238"],
+      "departureRouteIds": ["Rt. 4", "Rt. 5"]
+    },
+    {
+      "id": "sheridan-gore",
+      "schematicId": "sheridan-gore",
+      "name": "Sheridan & Gore",
+      "lat": 34.6088465239138,
+      "lon": -98.422847781538,
+      "lines": ["Rt. 1", "Rt. 2", "Rt. 5"],
+      "platformIds": ["62", "73", "90"],
+      "departureRouteIds": ["Rt. 1", "Rt. 2", "Rt. 5"]
+    },
+    {
+      "id": "201",
+      "schematicId": "sheridan-smith",
+      "name": "Sheridan & Smith",
+      "lat": 34.6325823879521,
+      "lon": -98.4221849563438,
+      "lines": ["Rt. 3"],
+      "platformIds": ["201"],
+      "departureRouteIds": ["Rt. 3"]
+    },
+    {
+      "id": "217",
+      "schematicId": "sheridan-shops",
+      "name": "Sheridan Shops",
+      "lat": 34.6283303850381,
+      "lon": -98.4222066072857,
+      "lines": ["Rt. 1", "Rt. 4"],
+      "platformIds": ["217"],
+      "departureRouteIds": ["Rt. 1", "Rt. 4"]
+    },
+    {
+      "id": "8",
+      "schematicId": "southwestern-medical",
+      "name": "Southwestern Medical",
+      "lat": 34.5943810150848,
+      "lon": -98.4619544535841,
+      "lines": ["Rt. 5"],
+      "platformIds": ["8"],
+      "departureRouteIds": ["Rt. 5"]
+    },
+    {
+      "id": "1",
+      "schematicId": "transfer-center",
+      "name": "Transfer Center",
+      "lat": 34.6063902028644,
+      "lon": -98.3946607412924,
+      "lines": ["RT6/7", "Rt. 1", "Rt. 2", "Rt. 3", "Rt. 4", "Rt. 5", "Rt. 8"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["RT6/7", "Rt. 1", "Rt. 2", "Rt. 3", "Rt. 4", "Rt. 5", "Rt. 8"]
+    },
+    {
+      "id": "walmart-sheridan",
+      "schematicId": "walmart-sheridan",
+      "name": "Walmart on Sheridan",
+      "lat": 34.6189323881393,
+      "lon": -98.4224055280445,
+      "lines": ["Rt. 3", "Rt. 4"],
+      "platformIds": ["106", "74"],
+      "departureRouteIds": ["Rt. 3", "Rt. 4"]
+    }
+  ]
+}

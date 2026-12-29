@@ -4,6 +4,157 @@
 
 [
   {
+    "id": "green-mountain-transit-rural-community-transportation-foodcitycityhall",
+    "endpoints": [
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "Fairfield St at Church St",
+        "feedStopIds": [
+          "4262630"
+        ]
+      },
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "Food City & City Hall",
+        "stationId": "food-city"
+      }
+    ]
+  },
+  {
+    "id": "green-mountain-transit-rural-community-transportation-stalbansparkride",
+    "endpoints": [
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "St. Albans Park & Ride",
+        "stationId": "st-albans",
+        "feedStopIds": [
+          "4255696",
+          "4256770",
+          "4256771"
+        ]
+      },
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "NW Medical Center",
+        "stationId": "nw-medical",
+        "feedStopIds": [
+          "4259094",
+          "4259095"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "rural-community-transportation": {
+        "dx": 49.65,
+        "dy": 0
+      },
+      "green-mountain-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "green-mountain-transit-rural-community-transportation-tri-valley-transit-montpeliertransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "Montpelier Transit Center",
+        "stationId": "montpelier"
+      },
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "Montpelier Transit Center",
+        "stationId": "montpelier"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Montpelier Transit Center",
+        "stationId": "montpelier",
+        "feedStopIds": [
+          "4260942",
+          "4260966",
+          "4261122",
+          "4261273",
+          "4261280",
+          "4261565"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "tri-valley-transit": {
+        "dx": -56,
+        "dy": 28,
+        "layout": "vertical"
+      },
+      "green-mountain-transit": {
+        "dx": 50,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "rural-community-transportation": {
+        "dx": -50,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "green-mountain-transit-rural-community-transportation-tri-valley-transit-waterburystateoffice",
+    "endpoints": [
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "Waterbury State Complex",
+        "feedStopIds": [
+          "2387294",
+          "4251952",
+          "811192"
+        ]
+      },
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "Waterbury State Office",
+        "stationId": "waterbury"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Waterbury",
+        "stationId": "waterbury",
+        "feedStopIds": [
+          "4261284",
+          "4261903"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "rural-community-transportation": {
+        "dx": -49.65,
+        "dy": 0
+      },
+      "tri-valley-transit": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "green-mountain-transit-rural-community-transportation-waterburyparkride",
+    "endpoints": [
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "Waterbury Park & Ride",
+        "stationId": "waterbury"
+      },
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "Waterbury Park and Ride",
+        "feedStopIds": [
+          "769351"
+        ]
+      }
+    ]
+  },
+  {
     "id": "green-mountain-transit-tri-valley-transit-shelburne-11f77c59e7f9",
     "endpoints": [
       {
@@ -109,20 +260,88 @@
     ]
   },
   {
-    "id": "green-mountain-transit-tri-valley-transit-waterbury",
+    "id": "marble-valley-regional-transit-moover-jacksongore",
     "endpoints": [
       {
-        "agencyId": "green-mountain-transit",
-        "stationName": "Waterbury State Complex",
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Jackson Gore",
+        "stationId": "jackson"
+      },
+      {
+        "agencyId": "moover",
+        "stationName": "Jackson Gore",
         "feedStopIds": [
-          "2387294",
-          "4251952"
+          "771648"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marble-valley-regional-transit-moover-manchester",
+    "endpoints": [
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Manchester",
+        "stationId": "manchester"
+      },
+      {
+        "agencyId": "moover",
+        "stationName": "Manchester Town Offices",
+        "feedStopIds": [
+          "3449324"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marble-valley-regional-transit-moover-okemo",
+    "endpoints": [
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Okemo",
+        "stationId": "okemo"
+      },
+      {
+        "agencyId": "moover",
+        "stationName": "Okemo",
+        "stationId": "okemo"
+      }
+    ],
+    "badgeOffsets": {
+      "marble-valley-regional-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "moover": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "marble-valley-regional-transit-moover-vermont-translines-manchester",
+    "endpoints": [
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Chittenden Bank Manchester",
+        "feedStopIds": [
+          "769847",
+          "769899"
         ]
       },
       {
-        "agencyId": "tri-valley-transit",
-        "stationName": "Waterbury",
-        "stationId": "waterbury"
+        "agencyId": "moover",
+        "stationName": "Walgreens",
+        "feedStopIds": [
+          "3449323",
+          "3449921",
+          "4249212"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Manchester",
+        "stationId": "manchester"
       }
     ]
   },
@@ -232,6 +451,120 @@
         "stationName": "Salisbury Maple Street",
         "feedStopIds": [
           "771350"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "moover-tri-valley-transit-hanoverdhmc-b33c760294a5",
+    "endpoints": [
+      {
+        "agencyId": "moover",
+        "stationName": "DHMC East Entrance",
+        "feedStopIds": [
+          "771578"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Hanover / DHMC",
+        "stationId": "hanover"
+      }
+    ]
+  },
+  {
+    "id": "moover-tri-valley-transit-hanoverdhmc-c78aa743c027",
+    "endpoints": [
+      {
+        "agencyId": "moover",
+        "stationName": "Webster Hall",
+        "feedStopIds": [
+          "771564"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Hanover / DHMC",
+        "stationId": "hanover"
+      }
+    ]
+  },
+  {
+    "id": "rural-community-transportation-tri-valley-transit-eastmontpelier",
+    "endpoints": [
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "E. Montpelier - WEC Lot",
+        "feedStopIds": [
+          "769636"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "East Montpelier",
+        "stationId": "east-montpelier"
+      }
+    ]
+  },
+  {
+    "id": "rural-community-transportation-tri-valley-transit-marshfield",
+    "endpoints": [
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "Marshfield Old Schoolhouse Common",
+        "feedStopIds": [
+          "769639"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Marshfield",
+        "stationId": "marshfield"
+      }
+    ]
+  },
+  {
+    "id": "rural-community-transportation-tri-valley-transit-plainfieldparkride",
+    "endpoints": [
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "Plainfield Park & Ride",
+        "stationId": "plainfield"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Plainfield",
+        "stationId": "plainfield",
+        "feedStopIds": [
+          "4260863",
+          "4260867"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "rural-community-transportation": {
+        "dx": -49.65,
+        "dy": -28
+      },
+      "tri-valley-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "rural-community-transportation-tri-valley-transit-walmartwoodsvillenh",
+    "endpoints": [
+      {
+        "agencyId": "rural-community-transportation",
+        "stationName": "Walmart Woodsville NH",
+        "stationId": "woodsville"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Walmart - Woodsville",
+        "feedStopIds": [
+          "4160262"
         ]
       }
     ]

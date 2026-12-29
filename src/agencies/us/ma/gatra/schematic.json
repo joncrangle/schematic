@@ -1,0 +1,591 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "Medway T Shuttle",
+      "name": "MT Medway T Shuttle",
+      "color": "#4598CC",
+      "points": [
+        {
+          "x": 120,
+          "y": 160
+        },
+        {
+          "x": 280,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "14 North Attleborough/Plainville",
+      "color": "#7DBD42",
+      "points": [
+        {
+          "x": 240,
+          "y": 300
+        },
+        {
+          "x": 240,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "10 Attleboro/N. Attleborough",
+      "color": "#592E84",
+      "points": [
+        {
+          "x": 240,
+          "y": 400
+        },
+        {
+          "x": 360,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "18 Taunton/Norton/Attleboro",
+      "color": "#EF4B5E",
+      "points": [
+        {
+          "x": 360,
+          "y": 520
+        },
+        {
+          "x": 440,
+          "y": 600
+        },
+        {
+          "x": 680,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 Whittenton",
+      "color": "#00A950",
+      "points": [
+        {
+          "x": 720,
+          "y": 560
+        },
+        {
+          "x": 640,
+          "y": 480
+        },
+        {
+          "x": 640,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8 County St./Target",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 720,
+          "y": 560
+        },
+        {
+          "x": 800,
+          "y": 640
+        },
+        {
+          "x": 800,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "Link 4",
+      "name": "L4 Cranberry Plaza To West Wareham",
+      "color": "#001EBD",
+      "points": [
+        {
+          "x": 940,
+          "y": 640
+        },
+        {
+          "x": 940,
+          "y": 720
+        },
+        {
+          "x": 1020,
+          "y": 800
+        },
+        {
+          "x": 1120,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "Mayflower Link",
+      "name": "ML Mayflower Link",
+      "color": "#EA5F25",
+      "points": [
+        {
+          "x": 1200,
+          "y": 520
+        },
+        {
+          "x": 1200,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "Freedom Link",
+      "name": "FL Freedom Link",
+      "color": "#005BFA",
+      "points": [
+        {
+          "x": 1200,
+          "y": 520
+        },
+        {
+          "x": 1060,
+          "y": 380
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "medway",
+      "name": "Medway School",
+      "x": 120,
+      "y": 160,
+      "lines": ["Medway T Shuttle"],
+      "label": {
+        "x": 120,
+        "y": 128,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "norfolk",
+      "name": "Norfolk Commuter Rail",
+      "x": 280,
+      "y": 160,
+      "lines": ["Medway T Shuttle"],
+      "label": {
+        "x": 306,
+        "y": 164,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "plainville",
+      "name": "Plainville",
+      "x": 240,
+      "y": 300,
+      "lines": ["14"],
+      "label": {
+        "x": 240,
+        "y": 268,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-hub",
+      "name": "North Hub",
+      "x": 240,
+      "y": 400,
+      "lines": ["14", "10"],
+      "label": {
+        "x": 214,
+        "y": 404,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "attleboro",
+      "name": "Attleboro Transit Center",
+      "x": 360,
+      "y": 520,
+      "lines": ["10", "18"],
+      "label": {
+        "x": 334,
+        "y": 540,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "taunton",
+      "name": "Taunton Terminal",
+      "x": 720,
+      "y": 560,
+      "lines": ["18", "6", "8"],
+      "label": {
+        "x": 748,
+        "y": 564,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "myles-standish",
+      "name": "Myles Standish",
+      "x": 640,
+      "y": 400,
+      "lines": ["6"],
+      "label": {
+        "x": 640,
+        "y": 368,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "east-taunton",
+      "name": "East Taunton Commuter Rail",
+      "x": 800,
+      "y": 700,
+      "lines": ["8"],
+      "label": {
+        "x": 800,
+        "y": 736,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "middleborough",
+      "name": "Middleborough Commuter Rail",
+      "x": 940,
+      "y": 640,
+      "lines": ["Link 4"],
+      "label": {
+        "x": 940,
+        "y": 608,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cranberry-plaza",
+      "name": "Cranberry Plaza",
+      "x": 1120,
+      "y": 800,
+      "lines": ["Link 4"],
+      "label": {
+        "x": 1120,
+        "y": 836,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "plymouth",
+      "name": "Plymouth Center",
+      "x": 1200,
+      "y": 520,
+      "lines": ["Mayflower Link", "Freedom Link"],
+      "label": {
+        "x": 1226,
+        "y": 524,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kingston",
+      "name": "Kingston Train Station",
+      "x": 1060,
+      "y": 380,
+      "lines": ["Freedom Link"],
+      "label": {
+        "x": 1060,
+        "y": 348,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "clements-market",
+      "name": "Clement's Market, Cedarville",
+      "x": 1200,
+      "y": 720,
+      "lines": ["Mayflower Link"],
+      "label": {
+        "x": 1200,
+        "y": 756,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "Medway T Shuttle": ["medway", "norfolk"],
+    "14": ["plainville", "north-hub"],
+    "10": ["north-hub", "attleboro"],
+    "18": ["attleboro", "taunton"],
+    "6": ["taunton", "myles-standish"],
+    "8": ["taunton", "east-taunton"],
+    "Link 4": ["middleborough", "cranberry-plaza"],
+    "Mayflower Link": ["plymouth", "clements-market"],
+    "Freedom Link": ["kingston", "plymouth"]
+  },
+  "stationAliases": {
+    "id:1_816079": "medway",
+    "id:1_816077": "norfolk",
+    "id:1_4148000": "plainville",
+    "id:1_2577987": "north-hub",
+    "id:1_816028": "attleboro",
+    "id:1_816156": "taunton",
+    "id:1_816175": "myles-standish",
+    "id:1_2574341": "myles-standish",
+    "id:1_816056": "east-taunton",
+    "id:1_816080": "middleborough",
+    "id:1_816087": "cranberry-plaza",
+    "id:1_816118": "plymouth",
+    "id:1_1274": "kingston",
+    "id:1_816106": "clements-market"
+  },
+  "badges": [
+    {
+      "line": "Medway T Shuttle",
+      "num": "MT",
+      "x": 200,
+      "y": 192,
+      "color": "#4598CC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 272,
+      "y": 350,
+      "color": "#7DBD42",
+      "textColor": "#000000"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 330,
+      "y": 450,
+      "color": "#592E84",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "18",
+      "num": "18",
+      "x": 560,
+      "y": 568,
+      "color": "#EF4B5E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 672,
+      "y": 450,
+      "color": "#00A950",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 830,
+      "y": 660,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Link 4",
+      "num": "L4",
+      "x": 972,
+      "y": 690,
+      "color": "#001EBD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Mayflower Link",
+      "num": "ML",
+      "x": 1232,
+      "y": 620,
+      "color": "#EA5F25",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Freedom Link",
+      "num": "FL",
+      "x": 1160,
+      "y": 430,
+      "color": "#005BFA",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1380,
+      "minY": 80,
+      "maxY": 880
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -71.41,
+    "refLonEast": -70.55,
+    "refXWest": 120,
+    "refXEast": 1200,
+    "refLatNorth": 42.15,
+    "refLatSouth": 41.74,
+    "refYNorth": 160,
+    "refYSouth": 800
+  },
+  "stationIndex": [
+    {
+      "id": "1_816028",
+      "schematicId": "attleboro",
+      "name": "Attleboro Transit Center",
+      "lat": 41.9414752,
+      "lon": -71.2851571,
+      "lines": ["10", "18"],
+      "platformIds": ["0_816028"],
+      "departureRouteIds": ["10", "12", "15", "16", "18"]
+    },
+    {
+      "id": "1_816106",
+      "schematicId": "clements-market",
+      "name": "Clement's Market, Cedarville",
+      "lat": 41.9156449,
+      "lon": -70.5566952,
+      "lines": ["Mayflower Link"],
+      "platformIds": ["0_816106"],
+      "departureRouteIds": ["Manomet/Cedarville Link", "Mayflower Link"]
+    },
+    {
+      "id": "1_816087",
+      "schematicId": "cranberry-plaza",
+      "name": "Cranberry Plaza",
+      "lat": 41.758105,
+      "lon": -70.664333,
+      "lines": ["Link 4"],
+      "platformIds": ["0_816087"],
+      "departureRouteIds": [
+        "Link 1",
+        "Link 2",
+        "Link 4",
+        "Wareham Plymouth Connection",
+        "Wareham-New Bedford Connection"
+      ]
+    },
+    {
+      "id": "1_816056",
+      "schematicId": "east-taunton",
+      "name": "East Taunton Commuter Rail",
+      "lat": 41.8681478,
+      "lon": -71.0609684,
+      "lines": ["8"],
+      "platformIds": ["0_816056"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "1_1274",
+      "schematicId": "kingston",
+      "name": "Kingston Train Station",
+      "lat": 41.9777352,
+      "lon": -70.7216077,
+      "lines": ["Freedom Link"],
+      "platformIds": ["0_816120"],
+      "departureRouteIds": ["Freedom Link", "Liberty Link", "SAIL"]
+    },
+    {
+      "id": "1_816079",
+      "schematicId": "medway",
+      "name": "Medway School",
+      "lat": 42.1459583,
+      "lon": -71.4065493,
+      "lines": ["Medway T Shuttle"],
+      "platformIds": ["0_816079"],
+      "departureRouteIds": ["Medway T Shuttle"]
+    },
+    {
+      "id": "1_816080",
+      "schematicId": "middleborough",
+      "name": "Middleborough Commuter Rail",
+      "lat": 41.8864496,
+      "lon": -70.9226219,
+      "lines": ["Link 4"],
+      "platformIds": ["0_816080"],
+      "departureRouteIds": ["Downtown Middleborough Shuttle", "Link 4"]
+    },
+    {
+      "id": "myles-standish",
+      "schematicId": "myles-standish",
+      "name": "Myles Standish",
+      "lat": 41.9605226,
+      "lon": -71.1267159,
+      "lines": ["6"],
+      "platformIds": ["0_2574341", "0_2574342", "0_816175"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "1_816077",
+      "schematicId": "norfolk",
+      "name": "Norfolk Commuter Rail",
+      "lat": 42.1204033,
+      "lon": -71.3255794,
+      "lines": ["Medway T Shuttle"],
+      "platformIds": ["0_816077"],
+      "departureRouteIds": ["Medway T Shuttle"]
+    },
+    {
+      "id": "1_2577987",
+      "schematicId": "north-hub",
+      "name": "North Hub",
+      "lat": 41.9796809,
+      "lon": -71.3325016,
+      "lines": ["10", "14"],
+      "platformIds": ["0_2577987"],
+      "departureRouteIds": ["10", "11", "14"]
+    },
+    {
+      "id": "1_4148000",
+      "schematicId": "plainville",
+      "name": "Plainville",
+      "lat": 42.0346816,
+      "lon": -71.311377,
+      "lines": ["14"],
+      "platformIds": ["0_4148000"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "1_816118",
+      "schematicId": "plymouth",
+      "name": "Plymouth Center",
+      "lat": 41.9597139,
+      "lon": -70.6684908,
+      "lines": ["Freedom Link", "Mayflower Link"],
+      "platformIds": ["0_816118"],
+      "departureRouteIds": ["Freedom Link", "Liberty Link", "Mayflower Link"]
+    },
+    {
+      "id": "1_816156",
+      "schematicId": "taunton",
+      "name": "Taunton Terminal",
+      "lat": 41.9010943,
+      "lon": -71.1009473,
+      "lines": ["18", "6", "8"],
+      "platformIds": ["0_816156"],
+      "departureRouteIds": ["18", "2", "4", "6", "7", "8"]
+    }
+  ]
+}

@@ -1048,8 +1048,14 @@ function canonicalStationIdentity(
   }
   if (ownMatches.length === 1) return { ...ownMatches[0]!, owned: true };
 
-  const regionalMatches = canonicalStationMatches(regionalStations, name);
-  if (new Set(regionalMatches.map((station) => station.name)).size > 1) {
+  const looseMatches = canonicalStationMatches(regionalStations, name);
+  // A ferry terminal and the rail station beside it can differ only by "Station".
+  const exactMatches = looseMatches.filter((station) => station.name === name);
+  // Agencies punctuate one place differently, as in "Aviation / Imperial" and "Aviation/Imperial".
+  const sameWords = looseMatches.filter((station) => nameWords(station.name) === nameWords(name));
+  const regionalMatches =
+    [exactMatches, sameWords, looseMatches].find((found) => found.length > 0) ?? [];
+  if (new Set(regionalMatches.map((station) => nameWords(station.name))).size > 1) {
     throw ambiguousStationName(name, regionalMatches);
   }
   return regionalMatches[0] ? { ...regionalMatches[0], owned: false } : undefined;
@@ -1086,6 +1092,12 @@ function canonicalStationForGroup(
   }
   return unique[0];
 }
+
+const nameWords = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
 
 function canonicalStationMatches(
   stations: readonly CanonicalStationIdentity[],

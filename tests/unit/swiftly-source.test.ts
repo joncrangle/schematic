@@ -28,12 +28,17 @@ const prediction = { time: now / 1000 + 120, vehicleId: "12", tripId: "t1", depa
 function setup(
   rows: readonly unknown[] = [prediction],
   otherStops: readonly { id: string; code?: number }[] = [],
+  feedOptions: {
+    readonly originEstimates?: "timetable" | "timetable-trip";
+    readonly untrackedTrips?: "timetable";
+  } = {},
 ) {
   const feed: RealtimeFeedConfig = {
     kind: "swiftly",
     url: `https://vendor.example/real-time/${crypto.randomUUID()}`,
     format: "json",
     pollIntervalSeconds: 10,
+    ...feedOptions,
   };
   const fetch = vi.fn<typeof globalThis.fetch>(async (input) => {
     const url = String(input);
@@ -64,6 +69,7 @@ function setup(
               {
                 routeId: "r1",
                 stopId: "s1",
+                stopCode: 123,
                 destinations: [{ directionId: "0", headsign: "Airport", predictions: rows }],
               },
             ],
@@ -106,6 +112,47 @@ describe("Swiftly JSON through Core ports", () => {
       arrivals: [{ directionId: 1, headsign: "Airport" }],
       vehicles: [{ directionId: 1 }],
     });
+  });
+  it("knows a stop by its code when the schedule's stop ids are the vendor's codes", async () => {
+    const { options } = setup();
+    const feeds = options.feeds.map((feed) => ({ ...feed, stopIdSource: "code" as const }));
+    const [route] = topology.routes;
+    const result = await Effect.runPromise(
+      createGenericGtfsRealtimeSource({ ...options, feeds }).fetchRealtime({
+        ...topology,
+        routes: [{ ...route!, stops: [{ ...route!.stops[0]!, id: "123" }] }],
+      }),
+    );
+    expect(result.arrivals).toMatchObject([{ routeId: "r1", stopId: "123", isRealtime: true }]);
+  });
+  it("knows a stop whose code differs from the schedule's by its override", async () => {
+    const { options } = setup();
+    const feeds = options.feeds.map((feed) => ({
+      ...feed,
+      stopIdSource: "code" as const,
+      stopIdOverrides: { s1: "900" },
+    }));
+    const [route] = topology.routes;
+    const result = await Effect.runPromise(
+      createGenericGtfsRealtimeSource({ ...options, feeds }).fetchRealtime({
+        ...topology,
+        routes: [{ ...route!, stops: [{ ...route!.stops[0]!, id: "900" }] }],
+      }),
+    );
+    expect(result.arrivals).toMatchObject([{ routeId: "r1", stopId: "900", isRealtime: true }]);
+  });
+  it("knows a versioned route by the schedule's plain id", async () => {
+    const { options, fetch } = setup();
+    const vendor = fetch.getMockImplementation()!;
+    fetch.mockImplementation(async (input) => {
+      const body = await (await vendor(input)).text();
+      return new Response(body.replaceAll('"r1"', '"r1-13207"'));
+    });
+    const feeds = options.feeds.map((feed) => ({ ...feed, stripRouteIdSuffixPattern: "-\\d{5}$" }));
+    const result = await Effect.runPromise(
+      createGenericGtfsRealtimeSource({ ...options, feeds }).fetchRealtime(topology),
+    );
+    expect(result).toMatchObject({ arrivals: [{ routeId: "r1" }], vehicles: [{ routeId: "r1" }] });
   });
   it("reads every stop of a hub in one request, and each alone once one is refused", async () => {
     const { source, fetch } = setup([prediction], [{ id: "s2" }, { id: "s3" }]);
@@ -167,6 +214,29 @@ describe("Swiftly JSON through Core ports", () => {
     ]);
     expect((await Effect.runPromise(source.fetchRealtime(topology))).arrivals).toEqual([]);
   });
+  it("keeps a trip nobody tracks as a timetable time when the feed asks for it", async () => {
+    const { source } = setup(
+      [
+        { ...prediction, scheduleBased: true, vehicleId: "t1_schedBasedVehicle" },
+        { ...prediction, scheduleBased: true, atEndOfTrip: true, departure: undefined },
+        { ...prediction, tripId: "t2", time: now / 1000 + 121.5 },
+      ],
+      [],
+      { untrackedTrips: "timetable" },
+    );
+    const { arrivals } = await Effect.runPromise(source.fetchRealtime(topology));
+    expect(
+      arrivals.map(({ tripId, vehicleId, isRealtime, isTimetabled }) => [
+        tripId,
+        vehicleId,
+        isRealtime,
+        isTimetabled,
+      ]),
+    ).toEqual([
+      ["t1", undefined, false, true],
+      ["t2", "12", true, undefined],
+    ]);
+  });
   it("rejects malformed successful responses rather than claiming an empty fleet", async () => {
     const { source, fetch } = setup();
     fetch.mockResolvedValue(Response.json({ success: true, data: {} }));
@@ -194,6 +264,65 @@ describe("Swiftly JSON through Core ports", () => {
     const cards = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
     expect(cards[0].arrivals.flatMap((arrival) => arrival.times)).toContain(prediction.time * 1000);
   });
+
+  it.each([
+    { originEstimates: "timetable", dashed: ["waiting"] },
+    { originEstimates: "timetable-trip", dashed: ["waiting", "waiting later"] },
+  ] as const)(
+    "dashes $dashed under $originEstimates and hides nothing",
+    async ({ originEstimates, dashed }) => {
+      const minute = Math.ceil(now / 60_000) * 60 + 120;
+      const { options, fetch } = setup([], [{ id: "s2" }], { originEstimates });
+      const vendor = fetch.getMockImplementation()!;
+      const stop = (stopId: string, predictions: readonly unknown[]) => ({
+        routeId: "r1",
+        stopId,
+        destinations: [{ directionId: "0", headsign: "Airport", predictions }],
+      });
+      fetch.mockImplementation(async (input) => {
+        const asked = new URL(String(input)).searchParams.get("stop")?.split(",");
+        if (!asked) return vendor(input);
+        const rows = {
+          "123": stop("s1", [
+            { time: minute, vehicleId: "1", tripId: "waiting", departure: true },
+            { time: minute + 61, vehicleId: "2", tripId: "held", departure: true },
+          ]),
+          s2: stop("s2", [
+            { time: minute + 90, vehicleId: "1", tripId: "waiting" },
+            { time: minute + 180, vehicleId: "2", tripId: "held" },
+            { time: minute + 240, vehicleId: "3", tripId: "under way" },
+          ]),
+        };
+        return Response.json({
+          success: true,
+          data: { predictionsData: asked.map((name) => rows[name as keyof typeof rows]) },
+        });
+      });
+      const station = (id: string) => ({
+        id,
+        name: id,
+        lat: 45,
+        lon: -63,
+        lines: ["r1"],
+        platformIds: [id],
+        departureRouteIds: ["r1"],
+      });
+      const source = createGenericStationsSource({
+        ...options,
+        routeType: "bus",
+        stations: [station("s1"), station("s2")],
+      });
+      const read = async (id: string) =>
+        (await Effect.runPromise(source.fetchByIds({ stationIds: [id] })))[0].arrivals[0];
+      const [origin, later] = [await read("s1"), await read("s2")];
+      expect(origin.times).toEqual([minute * 1000, (minute + 61) * 1000]);
+      expect(origin.timetabledTimes).toEqual([minute * 1000]);
+      expect(later.times).toEqual([90, 180, 240].map((after) => (minute + after) * 1000));
+      expect(later.timetabledTimes ?? []).toEqual(
+        dashed.some((name) => name === "waiting later") ? [(minute + 90) * 1000] : [],
+      );
+    },
+  );
 
   it("respects a subrequest budget of 0", async () => {
     const maxSubrequests = 0;

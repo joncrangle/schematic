@@ -203,6 +203,7 @@ function HomeContent(props: HomeProps) {
     accessibility: t("Accessibility"),
     systemwide: t("Systemwide"),
     certainTrips: t("Certain trips"),
+    certainRoutes: t("Certain routes"),
     affectedStops: t("Affected stops"),
     stopClosure: t("Stop closure"),
     serviceAlert: t("Service alert"),
@@ -345,7 +346,7 @@ function HomeContent(props: HomeProps) {
           >
             <div class="hidden h-8.5 w-8.5 shrink-0 min-[430px]:block" aria-hidden="true" />
 
-            <div class="pointer-events-auto flex h-8.5 min-w-0 items-center gap-1.5 rounded-full border border-border bg-card/90 px-2.5 text-[11px] min-[430px]:gap-2.5 min-[430px]:px-3.5 shadow-lg backdrop-blur-md">
+            <div class="pointer-events-auto relative flex h-8.5 min-w-0 items-center gap-1.5 rounded-full border border-border bg-card/90 px-2.5 text-[11px] min-[430px]:gap-2.5 min-[430px]:px-3.5 shadow-lg backdrop-blur-md">
               <button
                 type="button"
                 onClick={() => setIsCoverageOpen(true)}
@@ -457,9 +458,9 @@ function HomeContent(props: HomeProps) {
                   role="img"
                   aria-label={t("Live status: {{state}}, {{time}}", {
                     state: t(freshness().state),
-                    time: freshness().shortText,
+                    time: freshness().updateTimeText ?? freshness().shortText,
                   })}
-                  title={freshness().shortText}
+                  title={freshness().updateTimeText ?? freshness().shortText}
                 >
                   <span aria-hidden="true" class="relative flex h-2 w-2 shrink-0">
                     <Show when={freshness().state !== "unavailable"}>
@@ -489,9 +490,14 @@ function HomeContent(props: HomeProps) {
                   </span>
                   <span
                     aria-hidden="true"
-                    class="min-w-14 max-w-32 text-center tabular-nums max-[374px]:hidden"
+                    class={cn(
+                      "min-w-14 text-center tabular-nums",
+                      freshness().updateTimeText
+                        ? "max-w-48 leading-tight max-sm:absolute max-sm:top-full max-sm:left-0 max-sm:mt-1 max-sm:max-w-none max-sm:rounded-full max-sm:bg-card/90 max-sm:px-2.5 max-sm:py-1 max-sm:whitespace-nowrap"
+                        : "max-w-32 max-[374px]:hidden",
+                    )}
                   >
-                    {freshness().shortText}
+                    {freshness().updateTimeText ?? freshness().shortText}
                   </span>
                 </div>
               </Show>

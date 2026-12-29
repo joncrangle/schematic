@@ -1,4 +1,10 @@
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
+import {
+  type FrenchDates,
+  isPlainFrenchTitle,
+  mayCloseInFrench,
+  readFrenchClosure,
+} from "./frenchWording";
 import { PLACEHOLDER_ALERT_TITLE } from "./placeholderTitle";
 import { isSpanish } from "./riderWording";
 
@@ -68,9 +74,16 @@ function compile() {
     DAYS[SPANISH_DAYS.indexOf(name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase())]!;
   const monthName = (name: string) =>
     MONTHS[SPANISH_MONTHS.findIndex((full) => full.startsWith(name.slice(0, 3).toLowerCase()))]!;
+  const date = `(?:(${day}),? )?(\\d{1,2}|primero)(?:ro|o|°|º)? (?:de )?(${month})(?:(?: del?|,)? (20\\d\\d))?`;
+  const named = ([name, on, of, year]: readonly (string | undefined)[]) =>
+    `${name ? `${dayName(name)}, ` : ""}${monthName(of!)} ${/^p/iu.test(on!) ? 1 : on}${year ? `, ${year}` : ""}`;
   type Replacement = string | ((whole: string, ...groups: (string | undefined)[]) => string);
   const entries: readonly (readonly [string, Replacement])[] = [
     // Days
+    [
+      `(?:del|desde el) ${date} (?:al|hasta el) ${date}`,
+      (_, ...parts) => `from ${named(parts.slice(0, 4))} through ${named(parts.slice(4))}`,
+    ],
     [
       `(?:el |del )?(?:(${day}),? )?(?:el )?(\\d{1,2}|primero)(?:ro|o|°|º)? (?:al|a) (\\d{1,2}) de (${month})(?:(?: del?|,)? (20\\d\\d))?`,
       (_, _name, first, last, of, year) =>
@@ -181,7 +194,15 @@ function compile() {
     ["avisos? de servicio", "service notice"],
     ["avisos?(?: importantes?)?|alertas?", "notice"],
     ["todo el servicio|todos los servicios", "all service"],
-    ["todas las rutas", "all routes"],
+    ["todas (?:las|nuestras) rutas de (?:autobus|autobuses|buses)", "all bus routes"],
+    ["todas (?:las|nuestras) lineas de (?:autobus|autobuses|buses)", "all bus lines"],
+    // An agency's own name is masked, so this can't be a part such as an express line.
+    [
+      "todas (?:las|nuestras) (rutas|lineas) (?:de )?([\ue000-\uf8ff])",
+      (_, of, name) => `all ${name} ${/^r/iu.test(of!) ? "routes" : "lines"}`,
+    ],
+    ["todas (?:las|nuestras) rutas", "all routes"],
+    ["todas (?:las|nuestras) lineas", "all lines"],
     ["todos los (?:autobuses|buses)", "all buses"],
     [
       `(?:(?:el|los) )?servicios? de (${mode})(?: publico)?(?: y(?: de)? (${mode}))?`,
@@ -282,15 +303,97 @@ function inEnglish(
   );
 }
 
-/** A notice worded only in Spanish, restated for the readers, or undefined for any other. */
+/** Common words that show a sentence after a Spanish one goes on in Spanish. */
+const SPANISH_FILLER =
+  /(?<![\p{L}\d])(?:el|la|los|las|de|del|feliz|felices|gracias|y)(?![\p{L}\d])/iu;
+
+/**
+ * Splits a text that says a thing in English and then in Spanish, or the other way round.
+ * Undefined unless each language is one unbroken run, so nothing is read out of its order.
+ */
+export function spanishHalf(
+  text: string,
+): { readonly spanish: string; readonly rest: string } | undefined {
+  if (!SPANISH_WORD.test(text) || !OTHER_LANGUAGE.test(text)) return undefined;
+  const parts = text.split(/\s*[\r\n]+\s*|\s+[/|]\s+|(?<=[.!?])\s+/u).filter(Boolean);
+  const marks: boolean[] = [];
+  for (const part of parts)
+    marks.push(
+      !OTHER_LANGUAGE.test(part) &&
+        (SPANISH_WORD.test(part) || (marks.at(-1) === true && SPANISH_FILLER.test(part))),
+    );
+  const changes = marks.filter((mark, index) => index > 0 && mark !== marks[index - 1]).length;
+  if (changes !== 1) return undefined;
+  const joined = (isSpanishPart: boolean) =>
+    parts.filter((_, index) => marks[index] === isSpanishPart).join("\n");
+  return { spanish: joined(true), rest: joined(false) };
+}
+
+interface FrenchClosure {
+  readonly title: string;
+  readonly description: string | undefined;
+  readonly days: readonly number[];
+}
+
+/** A French notice that says plainly which days nothing runs, or undefined for any other. */
+function frenchClosure(
+  { title, description }: Pick<GenericAlert, "title" | "description">,
+  names: readonly string[],
+  dates: FrenchDates,
+): FrenchClosure | undefined {
+  if (!mayCloseInFrench(`${title}\n${description ?? ""}`)) return undefined;
+  const isLabel =
+    title === PLACEHOLDER_ALERT_TITLE ||
+    isPlainFrenchTitle(names.reduce((rest, name) => rest.replaceAll(name, " "), title));
+  const none = { english: "", days: [] };
+  const heading = isLabel ? none : readFrenchClosure(title, dates);
+  const body = description ? readFrenchClosure(description, dates) : none;
+  if (!heading || !body) return undefined;
+  const days = [...new Set([...heading.days, ...body.days])];
+  if (days.length === 0) return undefined;
+  return {
+    title: heading.english || "Holiday notice",
+    description: description && (body.english || heading.english),
+    days,
+  };
+}
+
+/** Stands in for "aujourd'hui" where the feed doesn't say which day that is. */
+const UNDATED_TODAY = Date.UTC(9999, 0, 1);
+const undatedToday = (text: string | undefined) => text?.replaceAll("on January 1, 9999", "today");
+
+/** {@link frenchClosure}, which keeps "today" as it is where the day isn't known. */
+function restatedFrench(
+  alert: GenericAlert,
+  names: readonly string[],
+  posted: number | undefined,
+): Pick<FrenchClosure, "title" | "description"> | undefined {
+  const near = alert.startsAt || alert.updatedAt;
+  if (posted !== undefined) return frenchClosure(alert, names, { near, posted });
+  const closure = frenchClosure(alert, names, { near, posted: UNDATED_TODAY });
+  return (
+    closure && {
+      title: undatedToday(closure.title)!,
+      description: undatedToday(closure.description),
+    }
+  );
+}
+
+/**
+ * A notice worded only in Spanish, or a French one that says which days nothing runs, restated for
+ * the readers. Undefined for any other. Give the day it was posted only where the feed states it.
+ */
 export function restatedInEnglish(
   alert: GenericAlert,
   names: readonly string[],
+  posted?: number,
 ): GenericAlert | undefined {
-  const description = inEnglish(alert.description, names);
+  const french = restatedFrench(alert, names, posted);
+  const description = french ? french.description : inEnglish(alert.description, names);
   // A short title, such as "Aviso", is known as Spanish by its description.
-  const title =
-    alert.title === PLACEHOLDER_ALERT_TITLE
+  const title = french
+    ? french.title
+    : alert.title === PLACEHOLDER_ALERT_TITLE
       ? undefined
       : inEnglish(alert.title, names, description !== undefined);
   if (title === undefined && description === undefined) return undefined;

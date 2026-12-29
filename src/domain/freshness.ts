@@ -5,6 +5,8 @@ export interface FreshnessInfo {
   readonly ageSeconds: number;
   readonly formattedText: string;
   readonly shortText: string;
+  /** The source's last update as a date and time, for agencies that must show it. */
+  readonly updateTimeText?: string;
 }
 
 export interface FreshnessPresentation {

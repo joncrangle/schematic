@@ -4,6 +4,182 @@
 
 [
   {
+    "id": "abq-ride-amtrak-alvaradotransportationcenter",
+    "endpoints": [
+      {
+        "agencyId": "abq-ride",
+        "stationName": "Alvarado Transportation Center",
+        "stationId": "alvarado",
+        "feedStopIds": [
+          "3483",
+          "4441",
+          "4701",
+          "4833",
+          "4835",
+          "4837",
+          "4839",
+          "4841",
+          "4843",
+          "4845",
+          "4847",
+          "6448",
+          "6450",
+          "6930",
+          "6932",
+          "70419001",
+          "704230971",
+          "704230972",
+          "704230977",
+          "704231061",
+          "704231180"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Albuquerque",
+        "stationId": "albuquerque"
+      }
+    ],
+    "badgeOffsets": {
+      "abq-ride": {
+        "dx": -67.2,
+        "dy": 28
+      },
+      "amtrak": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "atomic-city-transit-ncrtd-airport",
+    "endpoints": [
+      {
+        "agencyId": "atomic-city-transit",
+        "stationName": "Airport",
+        "stationId": "airport"
+      },
+      {
+        "agencyId": "ncrtd",
+        "stationName": "East Drive & Airport Road",
+        "feedStopIds": [
+          "273",
+          "274"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atomic-city-transit-ncrtd-canyondiamond",
+    "endpoints": [
+      {
+        "agencyId": "atomic-city-transit",
+        "stationName": "Canyon & Diamond",
+        "stationId": "canyon-diamond"
+      },
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Los Alamos County High School",
+        "feedStopIds": [
+          "349"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atomic-city-transit-ncrtd-central15th",
+    "endpoints": [
+      {
+        "agencyId": "atomic-city-transit",
+        "stationName": "Central & 15th",
+        "stationId": "central-15th"
+      },
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Los Alamos Municipal Building",
+        "feedStopIds": [
+          "350"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atomic-city-transit-ncrtd-diamondtrinity",
+    "endpoints": [
+      {
+        "agencyId": "atomic-city-transit",
+        "stationName": "Diamond & Trinity",
+        "stationId": "diamond-trinity"
+      },
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Diamond Drive & Trinity Drive",
+        "feedStopIds": [
+          "275"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atomic-city-transit-ncrtd-transitcenter",
+    "endpoints": [
+      {
+        "agencyId": "atomic-city-transit",
+        "stationName": "Transit Center",
+        "stationId": "transit-center"
+      },
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Los Alamos Atomic City Transit Hub",
+        "feedStopIds": [
+          "172"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atomic-city-transit-ncrtd-trinitydproad",
+    "endpoints": [
+      {
+        "agencyId": "atomic-city-transit",
+        "stationName": "Trinity & DP Road",
+        "stationId": "dp-road"
+      },
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Trinity Drive & 7th Street",
+        "feedStopIds": [
+          "278"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atomic-city-transit-ncrtd-trinityoppenheimer",
+    "endpoints": [
+      {
+        "agencyId": "atomic-city-transit",
+        "stationName": "Mesa Public Library",
+        "stationId": "mesa-library",
+        "feedStopIds": [
+          "105",
+          "106",
+          "107",
+          "119",
+          "120",
+          "555"
+        ]
+      },
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Mesa Public Library",
+        "feedStopIds": [
+          "351"
+        ]
+      }
+    ]
+  },
+  {
     "id": "las-cruces-roadrunner-scrtd-callejitasdacc",
     "endpoints": [
       {

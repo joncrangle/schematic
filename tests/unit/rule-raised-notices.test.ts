@@ -31,6 +31,12 @@ afterEach(() => vi.restoreAllMocks());
 
 const rules: readonly AlertInterpretationRule[] = [
   {
+    priority: 210,
+    raisesOnly: true,
+    match: { textIncludes: ["harbor line is suspended"] },
+    result: { kind: "suspension", severity: "severe", routeIds: ["50"] },
+  },
+  {
     priority: 200,
     raisesOnly: true,
     match: { textIncludes: ["out of service", "paused", "suspended"] },
@@ -195,6 +201,27 @@ describe("rule-raised notification delivery", () => {
     const { sent } = await replay([[stopNotice], [stopNotice, suspension]]);
 
     expect(sent.map(bodies)).toEqual([["One stop is out of service."], ["Route 50 is suspended."]]);
+  });
+
+  it("pushes and clears a notice its rule places only for riders of those routes", async () => {
+    const harbor = notice("harbor", "DETOUR", "The Harbor Line is suspended.", {
+      title: "Service notice",
+      routeIds: undefined,
+    });
+    const other = rider("other", {
+      favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId: "60" }],
+    });
+    const { sent } = await replay([[harbor], [{ ...harbor, updatedAt: NOW + 1 }], [], []], {
+      riders: [rider("rider"), other],
+    });
+
+    expect(sent.map((read) => read.map((push) => push.split(":")[0]))).toEqual([
+      ["rider"],
+      [],
+      ["rider"],
+      [],
+    ]);
+    expect(allClears(sent)).toEqual([0, 0, 1, 0]);
   });
 
   it("sends every rider's other pushes before any raised one", async () => {

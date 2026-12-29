@@ -2527,6 +2527,45 @@ describe("a detoured trip listed twice", () => {
 
     expect(rows).toEqual([{ label: "Northbound", generatedLabel: "northbound", minutes: [12] }]);
   });
+
+  // The timetable's final call is number 62. Dropped stops leave this trip's at 60.
+  it.each<[string, [string, number, number][], true | undefined, number[]]>([
+    [
+      "drops a renumbered final call",
+      [
+        ["far-kerb", 59, 9],
+        ["main-kerb", 60, 12],
+      ],
+      true,
+      [],
+    ],
+    [
+      "keeps a call the trip goes on from",
+      [
+        ["main-kerb", 60, 12],
+        ["far-kerb", 61, 15],
+      ],
+      true,
+      [12],
+    ],
+    ["keeps a lone call", [["main-kerb", 60, 12]], true, [12]],
+    [
+      "keeps a stop the trip may pass twice",
+      [
+        ["far-kerb", 59, 9],
+        ["main-kerb", 60, 12],
+      ],
+      undefined,
+      [12],
+    ],
+  ])("%s", async (_case, calls, isOnlyCallThere, minutes) => {
+    const end = { stopId: "main-kerb", stopSequence: 62, headsign: "Northbound", isOnlyCallThere };
+    const rows = await townRows([townTrip(tripDescriptor("north"), calls, "one")], {
+      ...options,
+      getTripTerminals: () => Effect.succeed(new Map([["north", end]])),
+    });
+    expect(rows.flatMap((row) => row.minutes)).toEqual(minutes);
+  });
 });
 
 describe("a tracked bus the operator calls delayed", () => {

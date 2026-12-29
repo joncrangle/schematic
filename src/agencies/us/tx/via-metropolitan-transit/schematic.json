@@ -1,0 +1,1708 @@
+{
+  "viewBoxWidth": 1700,
+  "viewBoxHeight": 1460,
+  "lines": [
+    {
+      "id": "100",
+      "name": "Primo Fredericksburg Road",
+      "color": "#CB2128",
+      "points": [
+        {
+          "x": 340,
+          "y": 340
+        },
+        {
+          "x": 480,
+          "y": 340
+        },
+        {
+          "x": 800,
+          "y": 660
+        },
+        {
+          "x": 800,
+          "y": 880
+        },
+        {
+          "x": 1090,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "102",
+      "name": "Primo Military",
+      "color": "#7B3F98",
+      "points": [
+        {
+          "x": 200,
+          "y": 1000
+        },
+        {
+          "x": 420,
+          "y": 1220
+        },
+        {
+          "x": 1120,
+          "y": 1220
+        },
+        {
+          "x": 1200,
+          "y": 1300
+        }
+      ]
+    },
+    {
+      "id": "103",
+      "name": "Primo Zarzamora",
+      "color": "#C75B12",
+      "points": [
+        {
+          "x": 700,
+          "y": 1330
+        },
+        {
+          "x": 700,
+          "y": 570
+        },
+        {
+          "x": 550,
+          "y": 420
+        },
+        {
+          "x": 615,
+          "y": 355
+        }
+      ]
+    },
+    {
+      "id": "552",
+      "name": "Loop 410 / W. W. White Skip",
+      "color": "#2D5DA2",
+      "points": [
+        {
+          "x": 200,
+          "y": 1000
+        },
+        {
+          "x": 200,
+          "y": 600
+        },
+        {
+          "x": 380,
+          "y": 420
+        },
+        {
+          "x": 560,
+          "y": 420
+        },
+        {
+          "x": 660,
+          "y": 320
+        },
+        {
+          "x": 1480,
+          "y": 320
+        },
+        {
+          "x": 1480,
+          "y": 1140
+        },
+        {
+          "x": 1320,
+          "y": 1300
+        },
+        {
+          "x": 1200,
+          "y": 1300
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "San Pedro Skip",
+      "color": "#00857C",
+      "points": [
+        {
+          "x": 920,
+          "y": 320
+        },
+        {
+          "x": 920,
+          "y": 800
+        },
+        {
+          "x": 880,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Naco / Broadway Skip",
+      "color": "#B5177E",
+      "points": [
+        {
+          "x": 1360,
+          "y": 140
+        },
+        {
+          "x": 1060,
+          "y": 440
+        },
+        {
+          "x": 1060,
+          "y": 720
+        },
+        {
+          "x": 980,
+          "y": 800
+        },
+        {
+          "x": 880,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "New Braunfels Frequent",
+      "color": "#2E7D32",
+      "points": [
+        {
+          "x": 800,
+          "y": 880
+        },
+        {
+          "x": 814,
+          "y": 866
+        },
+        {
+          "x": 814,
+          "y": 720
+        },
+        {
+          "x": 1120,
+          "y": 720
+        },
+        {
+          "x": 1200,
+          "y": 800
+        },
+        {
+          "x": 1200,
+          "y": 1300
+        }
+      ]
+    },
+    {
+      "id": "76",
+      "name": "West Commerce Skip",
+      "color": "#8A5A00",
+      "points": [
+        {
+          "x": 800,
+          "y": 880
+        },
+        {
+          "x": 360,
+          "y": 880
+        },
+        {
+          "x": 240,
+          "y": 1000
+        },
+        {
+          "x": 200,
+          "y": 1000
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "medical-center-tc",
+      "name": "Medical Center TC",
+      "x": 340,
+      "y": 340,
+      "lines": ["100"],
+      "label": {
+        "x": 312,
+        "y": 340,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university-hospital",
+      "name": "University Hospital",
+      "x": 450,
+      "y": 340,
+      "lines": ["100"],
+      "label": {
+        "x": 450,
+        "y": 310,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "crossroads-station",
+      "name": "Crossroads Station",
+      "x": 560,
+      "y": 420,
+      "lines": ["100", "103", "552"],
+      "label": {
+        "x": 550,
+        "y": 458,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "crossroads-park-and-ride",
+      "name": "Crossroads P&R",
+      "x": 620,
+      "y": 360,
+      "lines": ["103", "552"],
+      "label": {
+        "x": 648,
+        "y": 374,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "de-chantle",
+      "name": "De Chantle",
+      "x": 630,
+      "y": 490,
+      "lines": ["100", "103"],
+      "label": {
+        "x": 604,
+        "y": 504,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mary-louise",
+      "name": "Mary Louise",
+      "x": 700,
+      "y": 560,
+      "lines": ["100", "103"],
+      "label": {
+        "x": 730,
+        "y": 552,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "huisache",
+      "name": "Huisache",
+      "x": 775,
+      "y": 635,
+      "lines": ["100"],
+      "label": {
+        "x": 803,
+        "y": 627,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "centro-plaza",
+      "name": "Centro Plaza",
+      "x": 800,
+      "y": 880,
+      "lines": ["100", "3", "10", "20", "76"],
+      "label": {
+        "x": 800,
+        "y": 922,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "commerce-st-marys",
+      "name": "Commerce & St. Mary's",
+      "x": 950,
+      "y": 880,
+      "lines": ["100"],
+      "label": {
+        "x": 950,
+        "y": 914,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ellis-alley",
+      "name": "Ellis Alley P&R",
+      "x": 1090,
+      "y": 880,
+      "lines": ["100"],
+      "label": {
+        "x": 1090,
+        "y": 914,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kel-lac-tc",
+      "name": "Kel-Lac TC",
+      "x": 200,
+      "y": 1000,
+      "lines": ["102", "552", "76"],
+      "label": {
+        "x": 170,
+        "y": 1000,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "military-five-palms",
+      "name": "SW Military & Five Palms",
+      "x": 290,
+      "y": 1090,
+      "lines": ["102"],
+      "label": {
+        "x": 264,
+        "y": 1100,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "military-somerset",
+      "name": "SW Military & Somerset",
+      "x": 540,
+      "y": 1220,
+      "lines": ["102"],
+      "label": {
+        "x": 540,
+        "y": 1254,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "military-zarzamora",
+      "name": "SW Military & Zarzamora",
+      "x": 700,
+      "y": 1220,
+      "lines": ["102", "103"],
+      "label": {
+        "x": 728,
+        "y": 1196,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "military-flores",
+      "name": "SW Military & S Flores",
+      "x": 900,
+      "y": 1220,
+      "lines": ["102"],
+      "label": {
+        "x": 900,
+        "y": 1254,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "military-roosevelt",
+      "name": "SE Military & Roosevelt",
+      "x": 1050,
+      "y": 1220,
+      "lines": ["102"],
+      "label": {
+        "x": 1050,
+        "y": 1190,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "brooks-tc",
+      "name": "Brooks TC",
+      "x": 1200,
+      "y": 1300,
+      "lines": ["102", "20", "552"],
+      "label": {
+        "x": 1200,
+        "y": 1340,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "madla-tc",
+      "name": "Madla TC",
+      "x": 700,
+      "y": 1330,
+      "lines": ["103"],
+      "label": {
+        "x": 728,
+        "y": 1330,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "zarzamora-southcross",
+      "name": "Zarzamora & Southcross",
+      "x": 700,
+      "y": 1110,
+      "lines": ["103"],
+      "label": {
+        "x": 728,
+        "y": 1110,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "zarzamora-frio-city",
+      "name": "Zarzamora & Frio City",
+      "x": 700,
+      "y": 1000,
+      "lines": ["103"],
+      "label": {
+        "x": 728,
+        "y": 1000,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "zarzamora-commerce",
+      "name": "Zarzamora & Commerce",
+      "x": 700,
+      "y": 880,
+      "lines": ["103", "76"],
+      "label": {
+        "x": 680,
+        "y": 856,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "zarzamora-culebra",
+      "name": "Zarzamora & Culebra",
+      "x": 700,
+      "y": 730,
+      "lines": ["103"],
+      "label": {
+        "x": 672,
+        "y": 730,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "commerce-mcmullen",
+      "name": "Commerce & Gen McMullen",
+      "x": 560,
+      "y": 880,
+      "lines": ["76"],
+      "label": {
+        "x": 560,
+        "y": 914,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "old-90-36th",
+      "name": "Old Hwy 90 & 36th",
+      "x": 420,
+      "y": 880,
+      "lines": ["76"],
+      "label": {
+        "x": 420,
+        "y": 850,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "loop-410-sh-151",
+      "name": "Loop 410 & SH 151",
+      "x": 200,
+      "y": 800,
+      "lines": ["552"],
+      "label": {
+        "x": 172,
+        "y": 800,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ingram-tc",
+      "name": "Ingram TC",
+      "x": 200,
+      "y": 620,
+      "lines": ["552"],
+      "label": {
+        "x": 172,
+        "y": 620,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "loop-410-bandera",
+      "name": "Loop 410 & Bandera",
+      "x": 300,
+      "y": 500,
+      "lines": ["552"],
+      "label": {
+        "x": 274,
+        "y": 490,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-star-tc",
+      "name": "North Star TC",
+      "x": 920,
+      "y": 320,
+      "lines": ["552", "3"],
+      "label": {
+        "x": 920,
+        "y": 286,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "loop-410-nacogdoches",
+      "name": "Loop 410 & Nacogdoches",
+      "x": 1180,
+      "y": 320,
+      "lines": ["552", "10"],
+      "label": {
+        "x": 1206,
+        "y": 352,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "randolph-tc",
+      "name": "Randolph TC",
+      "x": 1480,
+      "y": 320,
+      "lines": ["552"],
+      "label": {
+        "x": 1480,
+        "y": 288,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "white-houston",
+      "name": "W.W. White & E Houston",
+      "x": 1480,
+      "y": 800,
+      "lines": ["552"],
+      "label": {
+        "x": 1452,
+        "y": 800,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "white-rigsby",
+      "name": "W.W. White & Rigsby",
+      "x": 1480,
+      "y": 960,
+      "lines": ["552"],
+      "label": {
+        "x": 1452,
+        "y": 960,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "military-goliad",
+      "name": "SE Military & Goliad",
+      "x": 1400,
+      "y": 1220,
+      "lines": ["552"],
+      "label": {
+        "x": 1372,
+        "y": 1210,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-pedro-audubon",
+      "name": "San Pedro & Audubon",
+      "x": 920,
+      "y": 480,
+      "lines": ["3"],
+      "label": {
+        "x": 892,
+        "y": 480,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-pedro-woodlawn",
+      "name": "San Pedro & Woodlawn",
+      "x": 920,
+      "y": 600,
+      "lines": ["3"],
+      "label": {
+        "x": 892,
+        "y": 600,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-pedro-ashby",
+      "name": "San Pedro & Ashby",
+      "x": 920,
+      "y": 720,
+      "lines": ["3", "20"],
+      "label": {
+        "x": 942,
+        "y": 694,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pecan-navarro",
+      "name": "Pecan & Navarro",
+      "x": 920,
+      "y": 800,
+      "lines": ["3", "10"],
+      "label": {
+        "x": 950,
+        "y": 826,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "naco-pass",
+      "name": "Naco Pass",
+      "x": 1360,
+      "y": 140,
+      "lines": ["10"],
+      "label": {
+        "x": 1388,
+        "y": 140,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nacogdoches-wurzbach",
+      "name": "Nacogdoches & Wurzbach Pkwy",
+      "x": 1270,
+      "y": 230,
+      "lines": ["10"],
+      "label": {
+        "x": 1298,
+        "y": 240,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broadway-perry",
+      "name": "Broadway & Perry Ct",
+      "x": 1060,
+      "y": 500,
+      "lines": ["10"],
+      "label": {
+        "x": 1088,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broadway-mulberry",
+      "name": "Broadway & Mulberry",
+      "x": 1060,
+      "y": 610,
+      "lines": ["10"],
+      "label": {
+        "x": 1088,
+        "y": 610,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broadway-josephine",
+      "name": "Broadway & Josephine",
+      "x": 1060,
+      "y": 720,
+      "lines": ["10", "20"],
+      "label": {
+        "x": 1082,
+        "y": 694,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "new-braunfels-houston",
+      "name": "New Braunfels & Houston",
+      "x": 1200,
+      "y": 880,
+      "lines": ["20"],
+      "label": {
+        "x": 1228,
+        "y": 880,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "new-braunfels-rigsby",
+      "name": "New Braunfels & Rigsby",
+      "x": 1200,
+      "y": 1010,
+      "lines": ["20"],
+      "label": {
+        "x": 1228,
+        "y": 1010,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "new-braunfels-avondale",
+      "name": "New Braunfels & Avondale",
+      "x": 1200,
+      "y": 1140,
+      "lines": ["20"],
+      "label": {
+        "x": 1228,
+        "y": 1140,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "100": [
+      "medical-center-tc",
+      "university-hospital",
+      "crossroads-station",
+      "de-chantle",
+      "mary-louise",
+      "huisache",
+      "centro-plaza",
+      "commerce-st-marys",
+      "ellis-alley"
+    ],
+    "102": [
+      "kel-lac-tc",
+      "military-five-palms",
+      "military-somerset",
+      "military-zarzamora",
+      "military-flores",
+      "military-roosevelt",
+      "brooks-tc"
+    ],
+    "103": [
+      "madla-tc",
+      "military-zarzamora",
+      "zarzamora-southcross",
+      "zarzamora-frio-city",
+      "zarzamora-commerce",
+      "zarzamora-culebra",
+      "mary-louise",
+      "de-chantle",
+      "crossroads-station",
+      "crossroads-park-and-ride"
+    ],
+    "552": [
+      "kel-lac-tc",
+      "loop-410-sh-151",
+      "ingram-tc",
+      "loop-410-bandera",
+      "crossroads-station",
+      "crossroads-park-and-ride",
+      "north-star-tc",
+      "loop-410-nacogdoches",
+      "randolph-tc",
+      "white-houston",
+      "white-rigsby",
+      "military-goliad",
+      "brooks-tc"
+    ],
+    "3": [
+      "north-star-tc",
+      "san-pedro-audubon",
+      "san-pedro-woodlawn",
+      "san-pedro-ashby",
+      "pecan-navarro",
+      "centro-plaza"
+    ],
+    "10": [
+      "naco-pass",
+      "nacogdoches-wurzbach",
+      "loop-410-nacogdoches",
+      "broadway-perry",
+      "broadway-mulberry",
+      "broadway-josephine",
+      "pecan-navarro",
+      "centro-plaza"
+    ],
+    "20": [
+      "centro-plaza",
+      "san-pedro-ashby",
+      "broadway-josephine",
+      "new-braunfels-houston",
+      "new-braunfels-rigsby",
+      "new-braunfels-avondale",
+      "brooks-tc"
+    ],
+    "76": ["centro-plaza", "zarzamora-commerce", "commerce-mcmullen", "old-90-36th", "kel-lac-tc"]
+  },
+  "stationAliases": {
+    "id:20057": "medical-center-tc",
+    "id:20027": "medical-center-tc",
+    "id:20056": "medical-center-tc",
+    "id:20097": "medical-center-tc",
+    "id:20087": "medical-center-tc",
+    "id:20016": "medical-center-tc",
+    "id:20046": "medical-center-tc",
+    "id:20037": "medical-center-tc",
+    "id:20017": "medical-center-tc",
+    "id:10809": "university-hospital",
+    "id:10803": "university-hospital",
+    "id:10509": "crossroads-station",
+    "id:10503": "crossroads-station",
+    "id:42329": "crossroads-station",
+    "id:31853": "crossroads-station",
+    "id:42219": "crossroads-station",
+    "id:32169": "crossroads-park-and-ride",
+    "id:32163": "crossroads-park-and-ride",
+    "id:32246": "crossroads-park-and-ride",
+    "id:32156": "crossroads-park-and-ride",
+    "id:32257": "crossroads-park-and-ride",
+    "id:32266": "crossroads-park-and-ride",
+    "id:32253": "crossroads-park-and-ride",
+    "id:32256": "crossroads-park-and-ride",
+    "id:32166": "crossroads-park-and-ride",
+    "id:32167": "crossroads-park-and-ride",
+    "id:32179": "crossroads-park-and-ride",
+    "id:10409": "de-chantle",
+    "id:10403": "de-chantle",
+    "id:10209": "mary-louise",
+    "id:10203": "mary-louise",
+    "id:10109": "huisache",
+    "id:10103": "huisache",
+    "id:61636": "centro-plaza",
+    "id:61637": "centro-plaza",
+    "id:60019": "centro-plaza",
+    "id:60017": "centro-plaza",
+    "id:60029": "centro-plaza",
+    "id:60013": "centro-plaza",
+    "id:60027": "centro-plaza",
+    "id:89869": "commerce-st-marys",
+    "id:89963": "commerce-st-marys",
+    "id:93296": "ellis-alley",
+    "id:93286": "ellis-alley",
+    "id:46566": "kel-lac-tc",
+    "id:46557": "kel-lac-tc",
+    "id:46489": "kel-lac-tc",
+    "id:46473": "kel-lac-tc",
+    "id:46463": "kel-lac-tc",
+    "id:46456": "kel-lac-tc",
+    "id:46457": "kel-lac-tc",
+    "id:46569": "kel-lac-tc",
+    "id:92887": "military-five-palms",
+    "id:92776": "military-five-palms",
+    "id:42973": "military-somerset",
+    "id:42889": "military-somerset",
+    "id:56183": "military-zarzamora",
+    "id:56189": "military-zarzamora",
+    "id:56186": "military-zarzamora",
+    "id:56187": "military-zarzamora",
+    "id:59173": "military-flores",
+    "id:49989": "military-flores",
+    "id:53363": "military-roosevelt",
+    "id:53369": "military-roosevelt",
+    "id:30019": "brooks-tc",
+    "id:30043": "brooks-tc",
+    "id:30049": "brooks-tc",
+    "id:30053": "brooks-tc",
+    "id:11126": "madla-tc",
+    "id:11137": "madla-tc",
+    "id:11346": "madla-tc",
+    "id:11356": "madla-tc",
+    "id:11397": "madla-tc",
+    "id:11327": "madla-tc",
+    "id:20306": "zarzamora-southcross",
+    "id:20307": "zarzamora-southcross",
+    "id:21006": "zarzamora-frio-city",
+    "id:21007": "zarzamora-frio-city",
+    "id:21806": "zarzamora-commerce",
+    "id:21807": "zarzamora-commerce",
+    "id:88289": "zarzamora-commerce",
+    "id:88483": "zarzamora-commerce",
+    "id:22206": "zarzamora-culebra",
+    "id:22207": "zarzamora-culebra",
+    "id:71639": "commerce-mcmullen",
+    "id:71673": "commerce-mcmullen",
+    "id:85439": "old-90-36th",
+    "id:85433": "old-90-36th",
+    "id:72196": "loop-410-sh-151",
+    "id:73197": "loop-410-sh-151",
+    "id:98547": "ingram-tc",
+    "id:98029": "ingram-tc",
+    "id:98016": "ingram-tc",
+    "id:98013": "ingram-tc",
+    "id:98023": "ingram-tc",
+    "id:98033": "ingram-tc",
+    "id:98517": "ingram-tc",
+    "id:56653": "loop-410-bandera",
+    "id:56729": "loop-410-bandera",
+    "id:10049": "north-star-tc",
+    "id:10043": "north-star-tc",
+    "id:10029": "north-star-tc",
+    "id:10019": "north-star-tc",
+    "id:10023": "north-star-tc",
+    "id:10013": "north-star-tc",
+    "id:10033": "north-star-tc",
+    "id:10039": "north-star-tc",
+    "id:10059": "north-star-tc",
+    "id:10053": "north-star-tc",
+    "id:71773": "loop-410-nacogdoches",
+    "id:71599": "loop-410-nacogdoches",
+    "id:82127": "loop-410-nacogdoches",
+    "id:72746": "loop-410-nacogdoches",
+    "id:59789": "randolph-tc",
+    "id:59883": "randolph-tc",
+    "id:59889": "randolph-tc",
+    "id:59793": "randolph-tc",
+    "id:59799": "randolph-tc",
+    "id:59899": "randolph-tc",
+    "id:86967": "white-houston",
+    "id:96186": "white-houston",
+    "id:56497": "white-rigsby",
+    "id:56396": "white-rigsby",
+    "id:58939": "military-goliad",
+    "id:68153": "military-goliad",
+    "id:67947": "san-pedro-audubon",
+    "id:67946": "san-pedro-audubon",
+    "id:27947": "san-pedro-woodlawn",
+    "id:27946": "san-pedro-woodlawn",
+    "id:37747": "san-pedro-ashby",
+    "id:37746": "san-pedro-ashby",
+    "id:37773": "san-pedro-ashby",
+    "id:37759": "san-pedro-ashby",
+    "id:79977": "pecan-navarro",
+    "id:79877": "pecan-navarro",
+    "id:71926": "pecan-navarro",
+    "id:71839": "pecan-navarro",
+    "id:81226": "pecan-navarro",
+    "id:71826": "pecan-navarro",
+    "id:79973": "pecan-navarro",
+    "id:71823": "pecan-navarro",
+    "id:71833": "pecan-navarro",
+    "id:95319": "naco-pass",
+    "id:95423": "naco-pass",
+    "id:94487": "naco-pass",
+    "id:95316": "naco-pass",
+    "id:21787": "nacogdoches-wurzbach",
+    "id:21786": "nacogdoches-wurzbach",
+    "id:88887": "broadway-perry",
+    "id:88846": "broadway-perry",
+    "id:26627": "broadway-mulberry",
+    "id:26626": "broadway-mulberry",
+    "id:44797": "broadway-josephine",
+    "id:44796": "broadway-josephine",
+    "id:44683": "broadway-josephine",
+    "id:44679": "broadway-josephine",
+    "id:89727": "new-braunfels-houston",
+    "id:89726": "new-braunfels-houston",
+    "id:59327": "new-braunfels-rigsby",
+    "id:59326": "new-braunfels-rigsby",
+    "id:29127": "new-braunfels-avondale",
+    "id:29126": "new-braunfels-avondale"
+  },
+  "badges": [
+    {
+      "line": "100",
+      "num": "100",
+      "x": 870,
+      "y": 850,
+      "color": "#CB2128",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "102",
+      "num": "102",
+      "x": 620,
+      "y": 1188,
+      "color": "#7B3F98",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "103",
+      "num": "103",
+      "x": 730,
+      "y": 810,
+      "color": "#C75B12",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "552",
+      "num": "552",
+      "x": 168,
+      "y": 710,
+      "color": "#2D5DA2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 950,
+      "y": 540,
+      "color": "#00857C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 1291,
+      "y": 161,
+      "color": "#B5177E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 1168,
+      "y": 1070,
+      "color": "#2E7D32",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "76",
+      "num": "76",
+      "x": 326,
+      "y": 966,
+      "color": "#8A5A00",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1700,
+      "minY": 0,
+      "maxY": 1460
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -98.632147,
+    "refLonEast": -98.392531,
+    "refXWest": 200,
+    "refXEast": 1480,
+    "refLatNorth": 29.5516,
+    "refLatSouth": 29.346398,
+    "refYNorth": 140,
+    "refYSouth": 1300
+  },
+  "stationIndex": [
+    {
+      "id": "broadway-josephine",
+      "schematicId": "broadway-josephine",
+      "name": "Broadway & Josephine",
+      "lat": 29.444702,
+      "lon": -98.477062,
+      "lines": ["10", "20"],
+      "platformIds": ["44679", "44683", "44796", "44797"],
+      "departureRouteIds": ["10", "14", "20", "214", "9"]
+    },
+    {
+      "id": "broadway-mulberry",
+      "schematicId": "broadway-mulberry",
+      "name": "Broadway & Mulberry",
+      "lat": 29.454222,
+      "lon": -98.47156,
+      "lines": ["10"],
+      "platformIds": ["26626", "26627"],
+      "departureRouteIds": ["10", "14", "214", "9"]
+    },
+    {
+      "id": "broadway-perry",
+      "schematicId": "broadway-perry",
+      "name": "Broadway & Perry Ct",
+      "lat": 29.467493,
+      "lon": -98.463619,
+      "lines": ["10"],
+      "platformIds": ["88846", "88887"],
+      "departureRouteIds": ["10", "14", "9"]
+    },
+    {
+      "id": "brooks-tc",
+      "schematicId": "brooks-tc",
+      "name": "Brooks TC",
+      "lat": 29.346226,
+      "lon": -98.446591,
+      "lines": ["102", "20", "552"],
+      "platformIds": ["30019", "30043", "30049", "30053"],
+      "departureRouteIds": ["102", "20", "242", "32", "34", "36", "552", "92"]
+    },
+    {
+      "id": "centro-plaza",
+      "schematicId": "centro-plaza",
+      "name": "Centro Plaza",
+      "lat": 29.427764,
+      "lon": -98.503994,
+      "lines": ["10", "100", "20", "3", "76"],
+      "platformIds": ["60013", "60017", "60019", "60027", "60029", "61636", "61637"],
+      "departureRouteIds": [
+        "10",
+        "100",
+        "14",
+        "17",
+        "20",
+        "24",
+        "25",
+        "26",
+        "268",
+        "275",
+        "276",
+        "289",
+        "3",
+        "44",
+        "46",
+        "62",
+        "66",
+        "68",
+        "75",
+        "76",
+        "89",
+        "92",
+        "93"
+      ]
+    },
+    {
+      "id": "commerce-mcmullen",
+      "schematicId": "commerce-mcmullen",
+      "name": "Commerce & Gen McMullen",
+      "lat": 29.430698,
+      "lon": -98.553208,
+      "lines": ["76"],
+      "platformIds": ["71639", "71673"],
+      "departureRouteIds": ["275", "276", "75", "76"]
+    },
+    {
+      "id": "commerce-st-marys",
+      "schematicId": "commerce-st-marys",
+      "name": "Commerce & St. Mary's",
+      "lat": 29.424563,
+      "lon": -98.491289,
+      "lines": ["100"],
+      "platformIds": ["89869", "89963"],
+      "departureRouteIds": ["100", "17", "276", "64", "93"]
+    },
+    {
+      "id": "crossroads-park-and-ride",
+      "schematicId": "crossroads-park-and-ride",
+      "name": "Crossroads P&R",
+      "lat": 29.493815,
+      "lon": -98.548544,
+      "lines": ["103", "552"],
+      "platformIds": [
+        "32156",
+        "32163",
+        "32166",
+        "32167",
+        "32169",
+        "32179",
+        "32246",
+        "32253",
+        "32256",
+        "32257",
+        "32266"
+      ],
+      "departureRouteIds": ["103", "505", "509", "524", "552", "92", "93", "95"]
+    },
+    {
+      "id": "crossroads-station",
+      "schematicId": "crossroads-station",
+      "name": "Crossroads Station",
+      "lat": 29.488762,
+      "lon": -98.550347,
+      "lines": ["100", "103", "552"],
+      "platformIds": ["10503", "10509", "31853", "42219", "42329"],
+      "departureRouteIds": ["100", "103", "509", "524", "552", "92", "95"]
+    },
+    {
+      "id": "de-chantle",
+      "schematicId": "de-chantle",
+      "name": "De Chantle",
+      "lat": 29.479938,
+      "lon": -98.541664,
+      "lines": ["100", "103"],
+      "platformIds": ["10403", "10409"],
+      "departureRouteIds": ["100", "103"]
+    },
+    {
+      "id": "ellis-alley",
+      "schematicId": "ellis-alley",
+      "name": "Ellis Alley P&R",
+      "lat": 29.423515,
+      "lon": -98.479719,
+      "lines": ["100"],
+      "platformIds": ["93286", "93296"],
+      "departureRouteIds": ["100", "25"]
+    },
+    {
+      "id": "huisache",
+      "schematicId": "huisache",
+      "name": "Huisache",
+      "lat": 29.455757,
+      "lon": -98.5176,
+      "lines": ["100"],
+      "platformIds": ["10103", "10109"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "ingram-tc",
+      "schematicId": "ingram-tc",
+      "name": "Ingram TC",
+      "lat": 29.46499,
+      "lon": -98.625667,
+      "lines": ["552"],
+      "platformIds": ["98013", "98016", "98023", "98029", "98033", "98517", "98547"],
+      "departureRouteIds": [
+        "282",
+        "534",
+        "552",
+        "607",
+        "609",
+        "610",
+        "612",
+        "618",
+        "620",
+        "82",
+        "89",
+        "90"
+      ]
+    },
+    {
+      "id": "kel-lac-tc",
+      "schematicId": "kel-lac-tc",
+      "name": "Kel-Lac TC",
+      "lat": 29.402563,
+      "lon": -98.632384,
+      "lines": ["102", "552", "76"],
+      "platformIds": ["46456", "46457", "46463", "46473", "46489", "46557", "46566", "46569"],
+      "departureRouteIds": [
+        "102",
+        "276",
+        "552",
+        "609",
+        "611",
+        "612",
+        "615",
+        "616",
+        "618",
+        "619",
+        "64",
+        "76"
+      ]
+    },
+    {
+      "id": "loop-410-bandera",
+      "schematicId": "loop-410-bandera",
+      "name": "Loop 410 & Bandera",
+      "lat": 29.48196,
+      "lon": -98.601071,
+      "lines": ["552"],
+      "platformIds": ["56653", "56729"],
+      "departureRouteIds": ["552", "607"]
+    },
+    {
+      "id": "loop-410-nacogdoches",
+      "schematicId": "loop-410-nacogdoches",
+      "name": "Loop 410 & Nacogdoches",
+      "lat": 29.51641,
+      "lon": -98.454566,
+      "lines": ["10", "552"],
+      "platformIds": ["71599", "71773", "72746", "82127"],
+      "departureRouteIds": ["10", "552"]
+    },
+    {
+      "id": "loop-410-sh-151",
+      "schematicId": "loop-410-sh-151",
+      "name": "Loop 410 & SH 151",
+      "lat": 29.439025,
+      "lon": -98.640997,
+      "lines": ["552"],
+      "platformIds": ["72196", "73197"],
+      "departureRouteIds": ["552", "612", "64"]
+    },
+    {
+      "id": "madla-tc",
+      "schematicId": "madla-tc",
+      "name": "Madla TC",
+      "lat": 29.350417,
+      "lon": -98.532515,
+      "lines": ["103"],
+      "platformIds": ["11126", "11137", "11327", "11346", "11356", "11397"],
+      "departureRouteIds": ["103", "46", "51", "515", "524"]
+    },
+    {
+      "id": "mary-louise",
+      "schematicId": "mary-louise",
+      "name": "Mary Louise",
+      "lat": 29.464821,
+      "lon": -98.526346,
+      "lines": ["100", "103"],
+      "platformIds": ["10203", "10209"],
+      "departureRouteIds": ["100", "103", "95", "96", "97"]
+    },
+    {
+      "id": "medical-center-tc",
+      "schematicId": "medical-center-tc",
+      "name": "Medical Center TC",
+      "lat": 29.507781,
+      "lon": -98.58962,
+      "lines": ["100"],
+      "platformIds": [
+        "20016",
+        "20017",
+        "20027",
+        "20037",
+        "20046",
+        "20056",
+        "20057",
+        "20087",
+        "20097"
+      ],
+      "departureRouteIds": [
+        "100",
+        "501",
+        "503",
+        "522",
+        "534",
+        "602",
+        "603",
+        "604",
+        "607",
+        "609",
+        "92",
+        "95"
+      ]
+    },
+    {
+      "id": "naco-pass",
+      "schematicId": "naco-pass",
+      "name": "Naco Pass",
+      "lat": 29.551331,
+      "lon": -98.411012,
+      "lines": ["10"],
+      "platformIds": ["94487", "95316", "95319", "95423"],
+      "departureRouteIds": ["10", "14", "502", "9"]
+    },
+    {
+      "id": "nacogdoches-wurzbach",
+      "schematicId": "nacogdoches-wurzbach",
+      "name": "Nacogdoches & Wurzbach Pkwy",
+      "lat": 29.539727,
+      "lon": -98.422211,
+      "lines": ["10"],
+      "platformIds": ["21786", "21787"],
+      "departureRouteIds": ["10", "9"]
+    },
+    {
+      "id": "new-braunfels-avondale",
+      "schematicId": "new-braunfels-avondale",
+      "name": "New Braunfels & Avondale",
+      "lat": 29.370517,
+      "lon": -98.461181,
+      "lines": ["20"],
+      "platformIds": ["29126", "29127"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "new-braunfels-houston",
+      "schematicId": "new-braunfels-houston",
+      "name": "New Braunfels & Houston",
+      "lat": 29.424812,
+      "lon": -98.460983,
+      "lines": ["20"],
+      "platformIds": ["89726", "89727"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "new-braunfels-rigsby",
+      "schematicId": "new-braunfels-rigsby",
+      "name": "New Braunfels & Rigsby",
+      "lat": 29.39834,
+      "lon": -98.461222,
+      "lines": ["20"],
+      "platformIds": ["59326", "59327"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "north-star-tc",
+      "schematicId": "north-star-tc",
+      "name": "North Star TC",
+      "lat": 29.51961,
+      "lon": -98.498377,
+      "lines": ["3", "552"],
+      "platformIds": [
+        "10013",
+        "10019",
+        "10023",
+        "10029",
+        "10033",
+        "10039",
+        "10043",
+        "10049",
+        "10053",
+        "10059"
+      ],
+      "departureRouteIds": ["204", "3", "4", "5", "502", "534", "552", "647", "648", "649"]
+    },
+    {
+      "id": "old-90-36th",
+      "schematicId": "old-90-36th",
+      "name": "Old Hwy 90 & 36th",
+      "lat": 29.426693,
+      "lon": -98.572802,
+      "lines": ["76"],
+      "platformIds": ["85433", "85439"],
+      "departureRouteIds": ["276", "76"]
+    },
+    {
+      "id": "pecan-navarro",
+      "schematicId": "pecan-navarro",
+      "name": "Pecan & Navarro",
+      "lat": 29.428572,
+      "lon": -98.489876,
+      "lines": ["10", "3"],
+      "platformIds": [
+        "71823",
+        "71826",
+        "71833",
+        "71839",
+        "71926",
+        "79877",
+        "79973",
+        "79977",
+        "81226"
+      ],
+      "departureRouteIds": [
+        "10",
+        "14",
+        "2",
+        "204",
+        "21",
+        "214",
+        "22",
+        "222",
+        "225",
+        "230",
+        "232",
+        "24",
+        "242",
+        "25",
+        "275",
+        "28",
+        "282",
+        "288",
+        "289",
+        "3",
+        "30",
+        "32",
+        "34",
+        "36",
+        "4",
+        "42",
+        "43",
+        "5",
+        "51",
+        "67",
+        "7",
+        "77",
+        "79",
+        "8",
+        "82",
+        "88",
+        "9",
+        "90",
+        "95",
+        "96",
+        "97"
+      ]
+    },
+    {
+      "id": "randolph-tc",
+      "schematicId": "randolph-tc",
+      "name": "Randolph TC",
+      "lat": 29.524383,
+      "lon": -98.391679,
+      "lines": ["552"],
+      "platformIds": ["59789", "59793", "59799", "59883", "59889", "59899"],
+      "departureRouteIds": ["17", "214", "502", "505", "509", "552", "632", "8"]
+    },
+    {
+      "id": "san-pedro-ashby",
+      "schematicId": "san-pedro-ashby",
+      "name": "San Pedro & Ashby",
+      "lat": 29.448823,
+      "lon": -98.499271,
+      "lines": ["20", "3"],
+      "platformIds": ["37746", "37747", "37759", "37773"],
+      "departureRouteIds": ["20", "204", "3", "4"]
+    },
+    {
+      "id": "san-pedro-audubon",
+      "schematicId": "san-pedro-audubon",
+      "name": "San Pedro & Audubon",
+      "lat": 29.476214,
+      "lon": -98.499203,
+      "lines": ["3"],
+      "platformIds": ["67946", "67947"],
+      "departureRouteIds": ["204", "3", "4"]
+    },
+    {
+      "id": "san-pedro-woodlawn",
+      "schematicId": "san-pedro-woodlawn",
+      "name": "San Pedro & Woodlawn",
+      "lat": 29.452811,
+      "lon": -98.499283,
+      "lines": ["3"],
+      "platformIds": ["27946", "27947"],
+      "departureRouteIds": ["204", "3", "4"]
+    },
+    {
+      "id": "military-goliad",
+      "schematicId": "military-goliad",
+      "name": "SE Military & Goliad",
+      "lat": 29.351944,
+      "lon": -98.432603,
+      "lines": ["552"],
+      "platformIds": ["58939", "68153"],
+      "departureRouteIds": ["32", "552"]
+    },
+    {
+      "id": "military-roosevelt",
+      "schematicId": "military-roosevelt",
+      "name": "SE Military & Roosevelt",
+      "lat": 29.355119,
+      "lon": -98.480522,
+      "lines": ["102"],
+      "platformIds": ["53363", "53369"],
+      "departureRouteIds": ["102", "242"]
+    },
+    {
+      "id": "military-five-palms",
+      "schematicId": "military-five-palms",
+      "name": "SW Military & Five Palms",
+      "lat": 29.377984,
+      "lon": -98.61455,
+      "lines": ["102"],
+      "platformIds": ["92776", "92887"],
+      "departureRouteIds": ["102"]
+    },
+    {
+      "id": "military-flores",
+      "schematicId": "military-flores",
+      "name": "SW Military & S Flores",
+      "lat": 29.356852,
+      "lon": -98.491735,
+      "lines": ["102"],
+      "platformIds": ["49989", "59173"],
+      "departureRouteIds": ["102"]
+    },
+    {
+      "id": "military-somerset",
+      "schematicId": "military-somerset",
+      "name": "SW Military & Somerset",
+      "lat": 29.357503,
+      "lon": -98.549901,
+      "lines": ["102"],
+      "platformIds": ["42889", "42973"],
+      "departureRouteIds": ["102", "515", "524", "619"]
+    },
+    {
+      "id": "military-zarzamora",
+      "schematicId": "military-zarzamora",
+      "name": "SW Military & Zarzamora",
+      "lat": 29.356524,
+      "lon": -98.533559,
+      "lines": ["102", "103"],
+      "platformIds": ["56183", "56186", "56187", "56189"],
+      "departureRouteIds": ["102", "103", "515", "524"]
+    },
+    {
+      "id": "university-hospital",
+      "schematicId": "university-hospital",
+      "name": "University Hospital",
+      "lat": 29.509383,
+      "lon": -98.576766,
+      "lines": ["100"],
+      "platformIds": ["10803", "10809"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "white-houston",
+      "schematicId": "white-houston",
+      "name": "W.W. White & E Houston",
+      "lat": 29.424486,
+      "lon": -98.405595,
+      "lines": ["552"],
+      "platformIds": ["86967", "96186"],
+      "departureRouteIds": ["552"]
+    },
+    {
+      "id": "white-rigsby",
+      "schematicId": "white-rigsby",
+      "name": "W.W. White & Rigsby",
+      "lat": 29.396936,
+      "lon": -98.404477,
+      "lines": ["552"],
+      "platformIds": ["56396", "56497"],
+      "departureRouteIds": ["552"]
+    },
+    {
+      "id": "zarzamora-commerce",
+      "schematicId": "zarzamora-commerce",
+      "name": "Zarzamora & Commerce",
+      "lat": 29.42798,
+      "lon": -98.52688,
+      "lines": ["103", "76"],
+      "platformIds": ["21806", "21807", "88289", "88483"],
+      "departureRouteIds": ["103", "275", "276", "75", "76"]
+    },
+    {
+      "id": "zarzamora-culebra",
+      "schematicId": "zarzamora-culebra",
+      "name": "Zarzamora & Culebra",
+      "lat": 29.44477,
+      "lon": -98.52487,
+      "lines": ["103"],
+      "platformIds": ["22206", "22207", "49547"],
+      "departureRouteIds": ["103"]
+    },
+    {
+      "id": "zarzamora-frio-city",
+      "schematicId": "zarzamora-frio-city",
+      "name": "Zarzamora & Frio City",
+      "lat": 29.39786,
+      "lon": -98.53075,
+      "lines": ["103"],
+      "platformIds": ["21006", "21007"],
+      "departureRouteIds": ["103"]
+    },
+    {
+      "id": "zarzamora-southcross",
+      "schematicId": "zarzamora-southcross",
+      "name": "Zarzamora & Southcross",
+      "lat": 29.36846,
+      "lon": -98.5339,
+      "lines": ["103"],
+      "platformIds": ["20306", "20307"],
+      "departureRouteIds": ["103"]
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import { fetchHubupArrivals } from "./hubup/hubupSource";
 import { createZenbusStationsSource } from "./zenbus/zenbusSource";
 import { fetchArrivalPages } from "./arrivalPages";
 import { fetchRouteStopEtas } from "./routeStopEtas";
+import { fetchCoachTrackerArrivals } from "./coachTracker/coachTrackerSource";
 import { fetchInfoWebArrivals } from "./infoweb/infowebSource";
 import { fetchTripSparkArrivals, TRIPSPARK_QUICK_AFTER_MS } from "./tripspark/tripsparkSource";
 import { fetchBusTimeArrivals } from "./bustime/bustimeSource";
@@ -83,6 +84,7 @@ import { createTsimobileStationsSource } from "./tsimobile/tsimobileSource";
 import { createTrainMapStationsSource } from "./trainMap/trainMapSource";
 import { createStationTimetablesStationsSource } from "./stationTimetables/stationTimetablesSource";
 import { createFerrySailingStationsSource } from "./ferrySailings/ferrySailingSource";
+import { createVesselSailingsStationsSource } from "./ferrySailings/vesselSailingsSource";
 import { decodeStationTripUpdates, readStationCallStatus } from "./stationTripDecoder";
 import {
   awaitsDeparture,
@@ -96,9 +98,12 @@ import {
   trackedVehicleIds,
   keepsSkippedOrigin,
   trackedFixMaxAgeMs,
+  trackedTripIds,
   vehicleStopSequences,
 } from "./trackedTrips";
 import { feedTripIds } from "./gtfsTripDescriptor";
+import { nextBlockDepartures } from "./nextBlockDepartures";
+import { cancelledTrainNumbers, untrackedTripCalls } from "./untrackedTrips";
 import { SAME_VISIT_MS, timetabledCopies } from "./timetabledCopies";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
 import type { SharedStationReads, StationRead } from "~/domain/surface/sharedStationReads";
@@ -112,6 +117,7 @@ export interface GenericStationsSourceOptions extends RouteNameSource {
   readonly restrictToSeededTrips?: boolean;
   readonly getRoutesForTrips?: TripRouteLookup;
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
+  readonly getBlockRuns?: import("~/domain/surface/boarding").BlockRunLookup;
   readonly getTripTerminals?: TripTerminalLookup;
   readonly getDirectionsForTrips?: TripDirectionLookup;
   readonly warmTripFacts?: import("~/domain/surface/boarding").TripFactsWarmer;
@@ -120,6 +126,8 @@ export interface GenericStationsSourceOptions extends RouteNameSource {
   /** Names the end of an added trip when no station covers that stop. */
   readonly getStopNames?: import("~/domain/surface/boarding").StopNameLookup;
   readonly getRouteTerminals?: import("~/domain/surface/boarding").RouteTerminalLookup;
+  /** Set when one agency builds a source per mode, so they read the trip feed once. */
+  readonly sharedArrivals?: SharedStationArrivals;
   /** Reaches every data centre, for feeds declaring `sharedLastGood`. */
   readonly sharedReads?: SharedStationReads;
   readonly agencyId: string;
@@ -201,6 +209,39 @@ const MOMENTARY_EMPTY_RETRY_MS = 1_000;
 const READ_AT_HEADER = "x-schematic-read-at";
 
 type StationArrivals = ReadonlyMap<string, readonly ArrivalPrediction[]>;
+type StationTripFeed = Extract<
+  RealtimeFeedConfig,
+  { kind: "station_trip_updates" | "trip_updates" }
+>;
+type StationArrivalsResult = {
+  readonly byStop: StationArrivals;
+  readonly stale: boolean;
+  /** Stops whose list may lack a call the feed didn't place. */
+  readonly unplacedStopIds?: ReadonlySet<string>;
+  /** Whether a partial read allows an earlier read's call to stay. */
+  readonly retains?: (prediction: ArrivalPrediction) => boolean;
+  /** A partial read that is a whole board itself, so an earlier one isn't added to it. */
+  readonly replaces?: boolean;
+  /** Stops a partial read answered in full, so nothing from an earlier read is added there. */
+  readonly readStopIds?: ReadonlySet<string>;
+  /** The only feeds a partial read lacks, so stations none of them covers stay current. */
+  readonly unreadFeeds?: readonly StationTripFeed[];
+  readonly namedTripIds?: KeptArrivals["namedTripIds"];
+  readonly withdrawn?: KeptArrivals["withdrawn"];
+};
+type StationArrivalsState = {
+  readonly byStop: StationArrivals;
+  readonly namedTripIds?: KeptArrivals["namedTripIds"];
+  readonly withdrawn?: KeptArrivals["withdrawn"];
+  readonly unplacedStopIds?: ReadonlySet<string>;
+  readonly generatedAt: number;
+  readonly stale?: boolean;
+  readonly unreadFeeds?: StationArrivalsResult["unreadFeeds"];
+};
+/** One trip-feed read for every mode of an agency, since only the grouping after it differs. */
+export interface SharedStationArrivals {
+  cache?: ReturnType<typeof createSwrFeedCache<StationArrivalsState>>;
+}
 
 function feedsCover(
   feeds: readonly Parameters<typeof feedMatchesScope>[0][],
@@ -519,9 +560,12 @@ async function readEdgeCachedArrivals(
 /** A complete read as the caches hold it. */
 interface KeptArrivals {
   readonly byStop: StationArrivals;
-  /** Every trip the feed names, cancelled ones included, where a board adds to the feed. */
+  /** Every trip the feed names, cancelled ones included, where a board or the timetable adds to it. */
   readonly namedTripIds?: ReadonlySet<string>;
-  /** Of those, the trips and calls the feed says will not run, as `decodeStationTripUpdates` keys them. */
+  /**
+   * The trips and calls the feed says will not run, as `decodeStationTripUpdates` keys them, and
+   * the trains an alert's wording cancels, as `trainKey` does.
+   */
   readonly withdrawn?: ReadonlySet<string>;
 }
 
@@ -658,6 +702,13 @@ function resolveStationDirection(
 const STATION_DEPARTURES_STOP_PLACEHOLDER = "{stopId}";
 const STATION_DEPARTURES_TIMEOUT_MS = 8_000;
 
+/** The time zone of a feed whose boards also list the block's next timetabled departures. */
+function nextDeparturesZone(feed: RealtimeFeedConfig): string | undefined {
+  if (feed.kind !== "trip_updates") return undefined;
+  if (feed.nextBlockDepartures) return feed.nextBlockDepartures.timeZone;
+  return feed.loneCallJoin?.listsNextDepartures ? feed.loneCallJoin.timeZone : undefined;
+}
+
 function trimmedString(value: unknown): string | undefined {
   if (typeof value !== "string" && typeof value !== "number") return undefined;
   const result = String(value).trim();
@@ -743,11 +794,16 @@ function decodeStationDeparturesJson(
 export function createGenericStationsSource(options: GenericStationsSourceOptions): StationsSource {
   const opts = withPublishedRouteIds(options);
   const networkFeed = resolveNetworkDocumentFeed(opts.feeds);
-  if (networkFeed?.kind === "ferry_sailing_boards") {
+  if (
+    networkFeed?.kind === "ferry_sailing_boards" ||
+    networkFeed?.kind === "ferry_vessel_sailings"
+  ) {
     if (opts.routeType !== undefined && opts.routeType !== "ferry") {
       throw new Error("ferry sailing boards require ferry station service");
     }
-    return createFerrySailingStationsSource({ ...opts, feed: networkFeed });
+    return networkFeed.kind === "ferry_sailing_boards"
+      ? createFerrySailingStationsSource({ ...opts, feed: networkFeed })
+      : createVesselSailingsStationsSource({ ...opts, feed: networkFeed });
   }
   if (networkFeed?.kind === "zenbus")
     return createZenbusStationsSource({ ...opts, feed: networkFeed });
@@ -786,6 +842,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const hubup = opts.feeds.find((feed) => feed.kind === "hubup");
   const tripspark = opts.feeds.find((feed) => feed.kind === "tripspark");
   const infoweb = opts.feeds.find((feed) => feed.kind === "infoweb");
+  const coachTracker = opts.feeds.find((feed) => feed.kind === "coachtracker_boards");
   const arrivalPages = opts.feeds.find((feed) => feed.kind === "arrival_pages");
   const routeStopEtas = opts.feeds.find((feed) => feed.kind === "route_stop_etas");
   const bustime = opts.feeds.find((feed) => feed.kind === "bustime");
@@ -813,10 +870,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     (feed): feed is Extract<RealtimeFeedConfig, { kind: "tmix_anyride" }> =>
       feed.kind === "tmix_anyride",
   );
-  const tripFeeds: readonly Extract<
-    RealtimeFeedConfig,
-    { kind: "station_trip_updates" | "trip_updates" }
-  >[] =
+  const tripFeeds: readonly StationTripFeed[] =
     stationTripFeeds.length > 0
       ? stationTripFeeds
       : opts.feeds.filter(
@@ -828,6 +882,12 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     tripFeeds.length === 0 && stationDepartureFeeds.length === 0
       ? opts.feeds.find((feed) => feed.kind === "nextbus")
       : undefined;
+  const timetableFeed = tripFeeds.find(
+    (feed) => feed.kind === "trip_updates" && feed.untrackedTrips !== undefined,
+  );
+  const trainNotices =
+    timetableFeed?.kind === "trip_updates" ? timetableFeed.cancelledTrainNotices : undefined;
+  const keepsTripNames = boardsAddTrips || timetableFeed !== undefined;
   const declaredPlatformIds = new Set(
     opts.stations.flatMap((station) => [
       station.id,
@@ -846,32 +906,6 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         ),
       ])
     : undefined;
-
-  type StationArrivalsResult = {
-    readonly byStop: StationArrivals;
-    readonly stale: boolean;
-    /** Stops whose list may lack a call the feed didn't place. */
-    readonly unplacedStopIds?: ReadonlySet<string>;
-    /** Whether a partial read allows an earlier read's call to stay. */
-    readonly retains?: (prediction: ArrivalPrediction) => boolean;
-    /** A partial read that is a whole board itself, so an earlier one isn't added to it. */
-    readonly replaces?: boolean;
-    /** Stops a partial read answered in full, so nothing from an earlier read is added there. */
-    readonly readStopIds?: ReadonlySet<string>;
-    /** The only feeds a partial read lacks, so stations none of them covers stay current. */
-    readonly unreadFeeds?: readonly (typeof tripFeeds)[number][];
-    readonly namedTripIds?: KeptArrivals["namedTripIds"];
-    readonly withdrawn?: KeptArrivals["withdrawn"];
-  };
-  type StationArrivalsState = {
-    readonly byStop: StationArrivals;
-    readonly namedTripIds?: KeptArrivals["namedTripIds"];
-    readonly withdrawn?: KeptArrivals["withdrawn"];
-    readonly unplacedStopIds?: ReadonlySet<string>;
-    readonly generatedAt: number;
-    readonly stale?: boolean;
-    readonly unreadFeeds?: StationArrivalsResult["unreadFeeds"];
-  };
 
   const sharedReads = tripFeeds.some(
     (feed) =>
@@ -914,6 +948,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         swiftly !== undefined ||
         tripspark !== undefined ||
         infoweb !== undefined ||
+        coachTracker !== undefined ||
         arrivalPages !== undefined ||
         routeStopEtas !== undefined ||
         bustime !== undefined ||
@@ -980,162 +1015,184 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         now,
       ),
     );
-    const [{ usable, firstError }, cancelledTripIds, vehicleRead] = yield* Effect.all(
-      [
-        fetchDecodedFeeds(
-          tripFeeds
-            .filter((feed) => feedMatchesScope(feed, { stopIds: relevantStopIds }))
-            .map((tripFeed) => ({
-              url: tripFeed.url,
-              auth: tripFeed.auth,
-              devProxyPrefix: tripFeed.devProxyPrefix,
-              format: tripFeed.format,
-              accept: tripFeed.accept,
-              decode: (body: Uint8Array) =>
-                Effect.flatMap(gtfsRealtimeBytes(tripFeed, body), (bytes) =>
-                  resolveFeedTrips(bytes, tripFeed, { ...opts, now }).pipe(
-                    // A feed with no decodable entities throws; keep that a typed
-                    // feed failure rather than a defect that aborts every feed.
-                    Effect.bind("trackedTripIds", () =>
-                      dropsScheduleOnlyPredictions(tripFeed)
-                        ? trackedTrips.pipe(Effect.map((read) => read.tripIds))
-                        : Effect.succeed(undefined),
-                    ),
-                    Effect.bind("trackedVehicles", () =>
-                      dropsScheduleOnlyPredictions(tripFeed)
-                        ? trackedTrips.pipe(
-                            Effect.map((read) =>
-                              trackedVehicleIds(
-                                read.vehicles,
-                                now(),
-                                trackedFixMaxAgeMs(tripFeeds),
-                              ),
-                            ),
-                          )
-                        : Effect.succeed(undefined),
-                    ),
-                    Effect.bind("vehicleSequences", () =>
-                      keepsSkippedOrigin(tripFeed)
-                        ? trackedTrips.pipe(
-                            Effect.map((read) =>
-                              vehicleStopSequences(
-                                read.vehicles,
-                                now(),
-                                trackedFixMaxAgeMs(tripFeeds),
-                              ),
-                            ),
-                          )
-                        : Effect.succeed(undefined),
-                    ),
-                    Effect.flatMap(
-                      ({
-                        tripRoutes,
-                        staticTripIds,
-                        trackedTripIds,
-                        trackedVehicles,
-                        vehicleSequences,
-                      }) =>
-                        prepareScheduledPredictions(bytes, {
-                          ...tripFeed,
-                          trackedTripIds,
-                          trackedVehicleIds: trackedVehicles,
-                          vehicleStopSequences: vehicleSequences,
-                          readAt: now(),
-                          stopLocations: tripFeed.completeTripUpdates
-                            ? new Map(
-                                opts.stations.flatMap((station) =>
-                                  cardStopIds(station).map((id) => [id, station] as const),
+    const [{ usable, firstError }, cancelledTripIds, vehicleRead, cancelledTrains] =
+      yield* Effect.all(
+        [
+          fetchDecodedFeeds(
+            tripFeeds
+              .filter((feed) => feedMatchesScope(feed, { stopIds: relevantStopIds }))
+              .map((tripFeed) => ({
+                url: tripFeed.url,
+                auth: tripFeed.auth,
+                devProxyPrefix: tripFeed.devProxyPrefix,
+                format: tripFeed.format,
+                accept: tripFeed.accept,
+                decode: (body: Uint8Array) =>
+                  Effect.flatMap(gtfsRealtimeBytes(tripFeed, body), (bytes) =>
+                    resolveFeedTrips(bytes, tripFeed, {
+                      ...opts,
+                      now,
+                      stopIds: relevantStopIds,
+                    }).pipe(
+                      // A feed with no decodable entities throws; keep that a typed
+                      // feed failure rather than a defect that aborts every feed.
+                      Effect.bind("trackedTripIds", () =>
+                        dropsScheduleOnlyPredictions(tripFeed)
+                          ? trackedTrips.pipe(Effect.map((read) => read.tripIds))
+                          : Effect.succeed(undefined),
+                      ),
+                      Effect.bind("trackedVehicles", () =>
+                        dropsScheduleOnlyPredictions(tripFeed)
+                          ? trackedTrips.pipe(
+                              Effect.map((read) =>
+                                trackedVehicleIds(
+                                  read.vehicles,
+                                  now(),
+                                  trackedFixMaxAgeMs(tripFeeds),
                                 ),
-                              )
-                            : undefined,
-                          routeInterpretation: opts.routeInterpretation,
+                              ),
+                            )
+                          : Effect.succeed(undefined),
+                      ),
+                      Effect.bind("vehicleSequences", () =>
+                        keepsSkippedOrigin(tripFeed)
+                          ? trackedTrips.pipe(
+                              Effect.map((read) =>
+                                vehicleStopSequences(
+                                  read.vehicles,
+                                  now(),
+                                  trackedFixMaxAgeMs(tripFeeds),
+                                ),
+                              ),
+                            )
+                          : Effect.succeed(undefined),
+                      ),
+                      Effect.flatMap(
+                        ({
                           tripRoutes,
                           staticTripIds,
-                          getScheduledStopTimes: opts.getScheduledStopTimes,
-                          getSourceAgencyScope: opts.getSourceAgencyScope,
-                          stopIds: relevantStopIds,
-                          ...(joinsStops(tripFeed) ? { routeIds: joinRouteIds } : {}),
-                        }).pipe(
-                          Effect.flatMap((predictionOptions) =>
-                            Effect.try(() => {
-                              const unroutedTripIds = new Set<string>();
-                              const withdrawn = new Set<string>();
-                              const arrivals = decodeStationTripUpdates(
-                                bytes,
-                                relevantStopIds,
-                                tripRoutes,
-                                predictionOptions,
-                                (tripId) => unroutedTripIds.add(tripId),
-                                boardsAddTrips ? (key) => withdrawn.add(key) : undefined,
-                              );
-                              return {
-                                // A shared feed's other trips belong to other agencies.
-                                unroutedTripIds: opts.restrictToSeededTrips
-                                  ? undefined
-                                  : unroutedTripIds,
-                                cutShort: isCutShort(bytes),
-                                namedTripIds: boardsAddTrips ? feedTripIds(bytes) : undefined,
-                                withdrawn,
-                                arrivals: opts.restrictToSeededTrips
-                                  ? selectSeededTrips(arrivals, tripRoutes)
-                                  : arrivals,
-                                unplacedStopIds: predictionOptions.unplacedStopIds,
-                                feed: tripFeed,
-                                graceMs: departureGraceMs(tripFeed),
-                                // Deferred: only a partial read needs a second walk of the feed.
-                                callStatus: () =>
-                                  readStationCallStatus(bytes, tripRoutes, predictionOptions),
-                              };
-                            }),
+                          trackedTripIds,
+                          trackedVehicles,
+                          vehicleSequences,
+                        }) =>
+                          prepareScheduledPredictions(bytes, {
+                            ...tripFeed,
+                            trackedTripIds,
+                            trackedVehicleIds: trackedVehicles,
+                            vehicleStopSequences: vehicleSequences,
+                            readAt: now(),
+                            stopLocations: tripFeed.completeTripUpdates
+                              ? new Map(
+                                  opts.stations.flatMap((station) =>
+                                    cardStopIds(station).map((id) => [id, station] as const),
+                                  ),
+                                )
+                              : undefined,
+                            routeInterpretation: opts.routeInterpretation,
+                            tripRoutes,
+                            staticTripIds,
+                            getScheduledStopTimes: opts.getScheduledStopTimes,
+                            getSourceAgencyScope: opts.getSourceAgencyScope,
+                            stopIds: relevantStopIds,
+                            ...(joinsStops(tripFeed) ? { routeIds: joinRouteIds } : {}),
+                          }).pipe(
+                            Effect.flatMap((predictionOptions) =>
+                              Effect.try(() => {
+                                const unroutedTripIds = new Set<string>();
+                                const withdrawn = new Set<string>();
+                                const arrivals = decodeStationTripUpdates(
+                                  bytes,
+                                  relevantStopIds,
+                                  tripRoutes,
+                                  predictionOptions,
+                                  (tripId) => unroutedTripIds.add(tripId),
+                                  boardsAddTrips ? (key) => withdrawn.add(key) : undefined,
+                                );
+                                return {
+                                  // A shared feed's other trips belong to other agencies.
+                                  unroutedTripIds: opts.restrictToSeededTrips
+                                    ? undefined
+                                    : unroutedTripIds,
+                                  cutShort: isCutShort(bytes),
+                                  listedTripIds: nextDeparturesZone(tripFeed)
+                                    ? new Set([
+                                        ...feedTripIds(bytes),
+                                        ...(staticTripIds?.values() ?? []),
+                                      ])
+                                    : undefined,
+                                  namedTripIds: keepsTripNames ? feedTripIds(bytes) : undefined,
+                                  withdrawn,
+                                  arrivals: opts.restrictToSeededTrips
+                                    ? selectSeededTrips(arrivals, tripRoutes)
+                                    : arrivals,
+                                  unplacedStopIds: predictionOptions.unplacedStopIds,
+                                  feed: tripFeed,
+                                  graceMs: departureGraceMs(tripFeed),
+                                  // Deferred: only a partial read needs a second walk of the feed.
+                                  callStatus: () =>
+                                    readStationCallStatus(bytes, tripRoutes, predictionOptions),
+                                };
+                              }),
+                            ),
                           ),
-                        ),
+                      ),
                     ),
                   ),
-                ),
-              isCutShort: (decoded: { readonly cutShort: boolean }) => decoded.cutShort,
-              mapError: (cause: unknown) =>
-                cause instanceof TransportFailure
-                  ? new StationsError({
-                      agencyId: opts.agencyId,
-                      message: "Station trip feed unavailable",
-                      cause,
-                    })
-                  : new StationsError({
-                      agencyId: opts.agencyId,
-                      message: cause instanceof Error ? cause.message : String(cause),
-                      cause,
-                    }),
-            })),
-          {
-            fetch: opts.fetch,
-            getSecret: opts.getSecret,
-            devProxyOrigin: opts.devProxyOrigin,
-            // The TTC subway host intermittently resets Worker-originated
-            // connections. A short bounded retry avoids turning one transport
-            // blip into a panel-wide Last known state.
-            attempts: STATION_FEED_FETCH_ATTEMPTS,
-            retryDelayMs: STATION_FEED_RETRY_DELAY_MS,
-            timeoutMs: 8_000,
-          },
-        ),
-        // Read alongside the trip feed, so cancellations add no round trip.
-        fetchCancelledTripIds(
-          cancelledTripsSources(tripFeeds),
-          { fetch: opts.fetch, getSecret: opts.getSecret, devProxyOrigin: opts.devProxyOrigin },
-          opts.now ?? (() => Date.now()),
-        ),
-        // Started here so the vehicle read overlaps the trip read that waits on it.
-        tripFeeds.some(
-          (feed) =>
-            dropsScheduleOnlyPredictions(feed) ||
-            departureGraceMs(feed) !== undefined ||
-            keepsSkippedOrigin(feed),
-        )
-          ? trackedTrips
-          : Effect.succeed(undefined),
-      ],
-      { concurrency: 3 },
-    );
+                isCutShort: (decoded: { readonly cutShort: boolean }) => decoded.cutShort,
+                mapError: (cause: unknown) =>
+                  cause instanceof TransportFailure
+                    ? new StationsError({
+                        agencyId: opts.agencyId,
+                        message: "Station trip feed unavailable",
+                        cause,
+                      })
+                    : new StationsError({
+                        agencyId: opts.agencyId,
+                        message: cause instanceof Error ? cause.message : String(cause),
+                        cause,
+                      }),
+              })),
+            {
+              fetch: opts.fetch,
+              getSecret: opts.getSecret,
+              devProxyOrigin: opts.devProxyOrigin,
+              // The TTC subway host intermittently resets Worker-originated
+              // connections. A short bounded retry avoids turning one transport
+              // blip into a panel-wide Last known state.
+              attempts: STATION_FEED_FETCH_ATTEMPTS,
+              retryDelayMs: STATION_FEED_RETRY_DELAY_MS,
+              timeoutMs: 8_000,
+            },
+          ),
+          // Read alongside the trip feed, so cancellations add no round trip.
+          fetchCancelledTripIds(
+            cancelledTripsSources(tripFeeds),
+            { fetch: opts.fetch, getSecret: opts.getSecret, devProxyOrigin: opts.devProxyOrigin },
+            opts.now ?? (() => Date.now()),
+          ),
+          // Started here so the vehicle read overlaps the trip read that waits on it.
+          tripFeeds.some(
+            (feed) =>
+              dropsScheduleOnlyPredictions(feed) ||
+              departureGraceMs(feed) !== undefined ||
+              keepsSkippedOrigin(feed) ||
+              nextDeparturesZone(feed) !== undefined,
+          )
+            ? trackedTrips
+            : Effect.succeed(undefined),
+          timetableFeed && trainNotices
+            ? cancelledTrainNumbers(
+                { ...timetableFeed, url: trainNotices.url },
+                {
+                  fetch: opts.fetch,
+                  getSecret: opts.getSecret,
+                  devProxyOrigin: opts.devProxyOrigin,
+                },
+              )
+            : Effect.succeed(undefined),
+        ],
+        { concurrency: 4 },
+      );
     if (usable.length === 0) {
       return yield* Effect.fail(
         firstError ??
@@ -1159,6 +1216,49 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         byStop.set(prediction.stopId, values);
       }
     }
+    for (const { feed, arrivals, listedTripIds, cutShort } of usable) {
+      const timeZone = nextDeparturesZone(feed);
+      // Trips past a cut could be listed twice, once from each source.
+      if (!timeZone || !listedTripIds || !opts.getBlockRuns || cutShort) continue;
+      const tracked = trackedTripIds(
+        vehicleRead?.vehicles ?? [],
+        now(),
+        trackedFixMaxAgeMs(tripFeeds),
+      );
+      const blockRouteIds =
+        feed.kind === "trip_updates" ? feed.nextBlockDepartures?.routeIds : undefined;
+      const departures = yield* nextBlockDepartures({
+        // A trolley can drop its position while its trip still names it and predicts its calls.
+        running: new Map(
+          [
+            ...(vehicleRead?.vehicles ?? []).filter(({ tripId }) => tripId && tracked.has(tripId)),
+            ...arrivals.filter(({ vehicleId }) => vehicleId),
+          ].flatMap(({ tripId, routeId }) =>
+            tripId && routeId && (!blockRouteIds || blockRouteIds.includes(routeId))
+              ? [[tripId, routeId] as const]
+              : [],
+          ),
+        ),
+        listed: listedTripIds,
+        lookup: opts.getBlockRuns,
+        timeZone,
+        stopIds: declaredPlatformIds,
+        now: now(),
+      }).pipe(
+        // The board keeps the feed's own departures.
+        Effect.catchCause((cause) =>
+          Effect.sync(() => {
+            logger.warn(`${opts.agencyId} next block departures could not be read`, {
+              agencyId: opts.agencyId,
+              cause: String(cause),
+            });
+            return [];
+          }),
+        ),
+      );
+      for (const departure of dropCancelledTrips(departures, cancelledTripIds))
+        byStop.set(departure.stopId!, [...(byStop.get(departure.stopId!) ?? []), departure]);
+    }
     // Without positions a held call falls back to its grace window, so only dropping needs them.
     const vehiclesFailed =
       vehicleRead?.failed === true && tripFeeds.some(dropsScheduleOnlyPredictions);
@@ -1173,7 +1273,10 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       logger.warn(`${opts.agencyId} live trips are mostly missing from the stored timetable`, {
         agencyId: opts.agencyId,
       });
-    const partial = firstError !== undefined || vehiclesFailed || cutShort || unrouted;
+    // Unread notices could cancel a train the board lists from the timetable.
+    const noticesFailed = cancelledTrains?.failed === true;
+    const partial =
+      firstError !== undefined || vehiclesFailed || cutShort || unrouted || noticesFailed;
     const unreadFeeds = tripFeeds.filter(
       (tripFeed) => !usable.some((read) => read.feed === tripFeed && !read.cutShort),
     );
@@ -1192,11 +1295,15 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         );
       };
     }
-    const namedTripIds = boardsAddTrips
+    const namedTripIds = keepsTripNames
       ? new Set(usable.flatMap((read) => [...(read.namedTripIds ?? [])]))
       : undefined;
-    const withdrawn = boardsAddTrips
-      ? new Set([...cancelledTripIds, ...usable.flatMap((read) => [...read.withdrawn])])
+    const withdrawn = keepsTripNames
+      ? new Set([
+          ...cancelledTripIds,
+          ...usable.flatMap((read) => [...read.withdrawn]),
+          ...(cancelledTrains?.trains ?? []),
+        ])
       : undefined;
     if (!partial) {
       const read = {
@@ -1225,7 +1332,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       retains,
       namedTripIds,
       withdrawn,
-      unreadFeeds: vehiclesFailed || unrouted ? undefined : unreadFeeds,
+      unreadFeeds: vehiclesFailed || unrouted || noticesFailed ? undefined : unreadFeeds,
     } satisfies StationArrivalsResult;
   });
 
@@ -1272,33 +1379,37 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     if (!kept) return arrivalsCache.peek().byStop;
     return withoutDepartureHolds(kept.byStop);
   };
-  arrivalsCache = createSwrFeedCache<StationArrivalsState>({
-    label: `${opts.agencyId} station trip updates`,
-    ttlMs: STATION_FEED_CACHE_TTL_MS,
-    initialState: { byStop: new Map(), generatedAt: 0 },
-    expiryPolicy: "join-refresh",
-    onRefreshFailure: "throw",
-    failureTtlMs: STATION_FEED_FAILURE_TTL_MS,
-    refresh: async () => {
-      const refreshed = await Effect.runPromise(refreshArrivals);
-      const previous = refreshed.stale ? await lastGoodArrivals() : new Map();
-      const retained = refreshed.retains
-        ? filterStationArrivals(previous, refreshed.retains)
-        : previous;
-      return {
-        // Partial results are useful now, but a missing feed must not erase its last-good trips.
-        byStop: refreshed.stale
-          ? mergeStationArrivals(retained, refreshed.byStop)
-          : refreshed.byStop,
-        unplacedStopIds: refreshed.unplacedStopIds,
-        namedTripIds: refreshed.namedTripIds,
-        withdrawn: refreshed.withdrawn,
-        generatedAt: Date.now(),
-        stale: refreshed.stale,
-        unreadFeeds: refreshed.unreadFeeds,
-      };
-    },
-  });
+  arrivalsCache =
+    opts.sharedArrivals?.cache ??
+    createSwrFeedCache<StationArrivalsState>({
+      label: `${opts.agencyId} station trip updates`,
+      ttlMs: STATION_FEED_CACHE_TTL_MS,
+      initialState: { byStop: new Map(), generatedAt: 0 },
+      expiryPolicy: "join-refresh",
+      onRefreshFailure: "throw",
+      failureTtlMs: STATION_FEED_FAILURE_TTL_MS,
+      refresh: async () => {
+        const refreshed = await Effect.runPromise(refreshArrivals);
+        const previous = refreshed.stale ? await lastGoodArrivals() : new Map();
+        const retained = refreshed.retains
+          ? filterStationArrivals(previous, refreshed.retains)
+          : previous;
+        return {
+          // Partial results are useful now, but a missing feed must not erase its last-good trips.
+          byStop: refreshed.stale
+            ? mergeStationArrivals(retained, refreshed.byStop)
+            : refreshed.byStop,
+          unplacedStopIds: refreshed.unplacedStopIds,
+          namedTripIds: refreshed.namedTripIds,
+          withdrawn: refreshed.withdrawn,
+          generatedAt: Date.now(),
+          stale: refreshed.stale,
+          unreadFeeds: refreshed.unreadFeeds,
+        };
+      },
+    });
+
+  if (opts.sharedArrivals) opts.sharedArrivals.cache = arrivalsCache;
 
   const getArrivals = Effect.tryPromise({
     try: () => arrivalsCache.get(),
@@ -1331,13 +1442,22 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     feed: Extract<RealtimeFeedConfig, { kind: "station_departures" }>,
     station: SchematicStationIndexEntry,
   ): readonly string[] => {
-    const { departurePlatformIds, skippedStopIds } = feed;
+    const { departurePlatformIds, skippedStopIds, requestStopIdPattern } = feed;
     const stopIds = station.platformIds.filter((id) => !skippedStopIds?.includes(id));
-    if (!departurePlatformIds) return stopIds;
+    // A rail feed has no ID for the bus bays of a shared station.
+    const known = (wanted: readonly string[]) => {
+      if (!requestStopIdPattern) return wanted;
+      const pattern = new RegExp(requestStopIdPattern, "u");
+      const matching = wanted.filter((id) => pattern.test(id));
+      return matching.length > 0 ? matching : wanted;
+    };
+    if (!departurePlatformIds) return known(stopIds);
     const listed = stopIds.filter((id) => departurePlatformIds.includes(id));
-    if (listed.length > 0 || feed.addsToTripFeed) return listed;
+    if (listed.length > 0 || feed.addsToTripFeed) return known(listed);
     // The end of a line with no listed platform had its platform renumbered, so ask everywhere.
-    return feed.lineIds?.some((id) => lineEndingAt(station, id, opts.lineSequences)) ? stopIds : [];
+    return feed.lineIds?.some((id) => lineEndingAt(station, id, opts.lineSequences))
+      ? known(stopIds)
+      : [];
   };
 
   const feedsForStation = (
@@ -1426,7 +1546,14 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           return { stopId, predictions: added.predictions };
         }
         if (feed.responseMapping && feed.method !== "POST")
-          return { stopId, predictions: await fetchMappedStationDepartures(opts, feed, stopId) };
+          return {
+            stopId,
+            predictions: await fetchMappedStationDepartures(opts, feed, stopId, (id) =>
+              opts.stations
+                .filter((entry) => entry.platformIds.includes(id))
+                .flatMap(departureLines),
+            ),
+          };
         const templateUrl = feed.url;
         const requestUrl = templateUrl.replaceAll(
           STATION_DEPARTURES_STOP_PLACEHOLDER,
@@ -1585,6 +1712,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         !connexionzBoards &&
         !tripspark &&
         !infoweb &&
+        !coachTracker &&
         !arrivalPages &&
         !routeStopEtas) ||
       station.platformIds.length === 0
@@ -1626,6 +1754,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             connexionzBoards ||
             tripspark ||
             infoweb ||
+            coachTracker ||
             arrivalPages ||
             routeStopEtas
           ) {
@@ -1670,66 +1799,70 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                             })
                           : infoweb
                             ? fetchInfoWebArrivals(infoweb, arrivalOptions)
-                            : arrivalPages
-                              ? fetchArrivalPages(arrivalPages, arrivalOptions)
-                              : bustime
-                                ? fetchBusTimeArrivals(bustime, arrivalOptions)
-                                : connexionz
-                                  ? fetchConnexionzArrivals(connexionz, arrivalOptions)
-                                  : connexionzBoards
-                                    ? fetchConnexionzBoardCalls(connexionzBoards, {
-                                        ...arrivalOptions,
-                                        stopIds: new Set(cardStopIds(station)),
-                                        listed: [
-                                          ...(await Effect.runPromise(getArrivals)).byStop.values(),
-                                        ].flat(),
-                                      })
-                                    : transloc
-                                      ? fetchTranslocArrivals(transloc, arrivalOptions)
-                                      : downtowner
-                                        ? fetchDowntownerArrivals(downtowner, {
-                                            ...arrivalOptions,
-                                            stopIds: new Set(cardStopIds(station)),
-                                          })
-                                        : etaspot
-                                          ? fetchEtaSpotArrivals(etaspot, {
+                            : coachTracker
+                              ? fetchCoachTrackerArrivals(coachTracker, arrivalOptions)
+                              : arrivalPages
+                                ? fetchArrivalPages(arrivalPages, arrivalOptions)
+                                : bustime
+                                  ? fetchBusTimeArrivals(bustime, arrivalOptions)
+                                  : connexionz
+                                    ? fetchConnexionzArrivals(connexionz, arrivalOptions)
+                                    : connexionzBoards
+                                      ? fetchConnexionzBoardCalls(connexionzBoards, {
+                                          ...arrivalOptions,
+                                          stopIds: new Set(cardStopIds(station)),
+                                          listed: [
+                                            ...(
+                                              await Effect.runPromise(getArrivals)
+                                            ).byStop.values(),
+                                          ].flat(),
+                                        })
+                                      : transloc
+                                        ? fetchTranslocArrivals(transloc, arrivalOptions)
+                                        : downtowner
+                                          ? fetchDowntownerArrivals(downtowner, {
                                               ...arrivalOptions,
                                               stopIds: new Set(cardStopIds(station)),
                                             })
-                                          : etaspotBoards
-                                            ? fetchEtaSpotBoardCalls(etaspotBoards, {
+                                          : etaspot
+                                            ? fetchEtaSpotArrivals(etaspot, {
                                                 ...arrivalOptions,
                                                 stopIds: new Set(cardStopIds(station)),
-                                                requestStopIds: new Set(
-                                                  opts.stations.flatMap(cardStopIds),
-                                                ),
-                                                listed: [
-                                                  ...(
-                                                    await Effect.runPromise(getArrivals)
-                                                  ).byStop.values(),
-                                                ].flat(),
                                               })
-                                            : nextbus
-                                              ? fetchNextBusStationArrivals(nextbus, {
+                                            : etaspotBoards
+                                              ? fetchEtaSpotBoardCalls(etaspotBoards, {
                                                   ...arrivalOptions,
                                                   stopIds: new Set(cardStopIds(station)),
+                                                  requestStopIds: new Set(
+                                                    opts.stations.flatMap(cardStopIds),
+                                                  ),
+                                                  listed: [
+                                                    ...(
+                                                      await Effect.runPromise(getArrivals)
+                                                    ).byStop.values(),
+                                                  ].flat(),
                                                 })
-                                              : openTripPlanner
-                                                ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                                              : nextbus
+                                                ? fetchNextBusStationArrivals(nextbus, {
                                                     ...arrivalOptions,
                                                     stopIds: new Set(cardStopIds(station)),
                                                   })
-                                                : swiv
-                                                  ? fetchSwivArrivals(swiv, arrivalOptions)
-                                                  : routeStopEtas
-                                                    ? fetchRouteStopEtas(
-                                                        routeStopEtas,
-                                                        arrivalOptions,
-                                                      )
-                                                    : fetchSwiftlyArrivals(
-                                                        swiftly!,
-                                                        arrivalOptions,
-                                                      ));
+                                                : openTripPlanner
+                                                  ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                                                      ...arrivalOptions,
+                                                      stopIds: new Set(cardStopIds(station)),
+                                                    })
+                                                  : swiv
+                                                    ? fetchSwivArrivals(swiv, arrivalOptions)
+                                                    : routeStopEtas
+                                                      ? fetchRouteStopEtas(
+                                                          routeStopEtas,
+                                                          arrivalOptions,
+                                                        )
+                                                      : fetchSwiftlyArrivals(
+                                                          swiftly!,
+                                                          arrivalOptions,
+                                                        ));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];
@@ -2148,6 +2281,36 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             byStop.set(stopId, values);
           }
         }
+      }
+      // Without a current list of trips, a cancelled one could pass for scheduled, so none is added.
+      const callsAt = opts.getScheduledStopTimes?.callsAt;
+      if (timetableFeed && callsAt && tripArrivals.namedTripIds) {
+        const timetabled = yield* untrackedTripCalls({
+          named: tripArrivals.namedTripIds,
+          withdrawn: tripArrivals.withdrawn,
+          tripNumberPattern: trainNotices?.tripNumberPattern,
+          callsAt,
+          routeIds: [
+            ...new Set(stations.flatMap((entry) => entry.departureRouteIds ?? entry.lines)),
+          ],
+          stopIds: new Set(stations.flatMap(cardStopIds)),
+          now: now(),
+        }).pipe(
+          // The board keeps the feed's own departures, marked as incomplete.
+          Effect.catchCause((cause) =>
+            Effect.sync(() => {
+              logger.warn(`${opts.agencyId} timetable for untracked trips could not be read`, {
+                agencyId: opts.agencyId,
+                cause: String(cause),
+              });
+              for (const station of stations) staleStationIds.add(station.id);
+              return [];
+            }),
+          ),
+        );
+        for (const call of timetabled)
+          if (keepPrediction(call.routeId) && !opts.isClosedDayCall?.(call))
+            byStop.set(call.stopId, [...(byStop.get(call.stopId) ?? []), call]);
       }
       const terminalsByRoute = new Map<string, ReadonlyMap<string, TripTerminal>>();
       const directionsByRoute = new Map<string, ReadonlyMap<string, number>>();

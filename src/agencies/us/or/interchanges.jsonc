@@ -608,7 +608,7 @@
     }
   },
   {
-    "id": "canby-area-transit-wilsonville-smart-canbytransitcenter",
+    "id": "canby-area-transit-south-clackamas-wilsonville-smart-canbytransitcenter",
     "endpoints": [
       {
         "agencyId": "canby-area-transit",
@@ -623,6 +623,11 @@
         ]
       },
       {
+        "agencyId": "south-clackamas",
+        "stationName": "Canby Transit Center",
+        "stationId": "canby-tc"
+      },
+      {
         "agencyId": "wilsonville-smart",
         "stationName": "Canby Transit Center",
         "stationId": "canby-transit-center",
@@ -635,8 +640,14 @@
     ],
     "badgeOffsets": {
       "canby-area-transit": {
-        "dx": -59.35,
-        "dy": -28
+        "dx": -59,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "south-clackamas": {
+        "dx": -57,
+        "dy": 0,
+        "layout": "vertical"
       },
       "wilsonville-smart": {
         "dx": 0,
@@ -1003,6 +1014,43 @@
         "dx": 0,
         "dy": 36,
         "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "clackamas-connects-south-clackamas-cccoregoncitycampus",
+    "endpoints": [
+      {
+        "agencyId": "clackamas-connects",
+        "stationName": "CCC Oregon City Campus",
+        "stationId": "oregon-city-campus",
+        "feedStopIds": [
+          "126482",
+          "198588",
+          "225632",
+          "225633"
+        ]
+      },
+      {
+        "agencyId": "south-clackamas",
+        "stationName": "CCC",
+        "stationId": "ccc",
+        "feedStopIds": [
+          "156235",
+          "156236",
+          "156237",
+          "156238"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "clackamas-connects": {
+        "dx": -55.5,
+        "dy": -28
+      },
+      "south-clackamas": {
+        "dx": 0,
+        "dy": -28
       }
     }
   },

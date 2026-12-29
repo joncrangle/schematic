@@ -13,6 +13,8 @@ export interface TripTerminal {
   readonly routeShortName?: string;
   /** First and last stops of the direction's canonical pattern, which show whether it loops. */
   readonly patternEnds?: readonly [first: string, last: string];
+  /** The trip ends with its direction's canonical pattern, which calls at that stop only then. */
+  readonly isOnlyCallThere?: true;
 }
 
 export type TripTerminalLookup = (
@@ -51,6 +53,8 @@ export interface TripRoute {
 }
 export type TripRouteLookup = (
   tripIds: readonly string[],
+  /** Answer from the bundled trip index alone, for a refinement not worth a D1 read. */
+  options?: { readonly indexedOnly?: boolean },
 ) => Effect.Effect<ReadonlyMap<string, TripRoute>, unknown>;
 
 /** The static trip to read a prediction's facts from; a joined feed's own ID may name another trip. */
@@ -89,6 +93,25 @@ export interface BlockTrip {
 export type BlockTripLookup = (
   requests: readonly BlockTripRequest[],
 ) => Effect.Effect<ReadonlyMap<string, BlockTrip>, unknown>;
+/** One trip of a vehicle block, with where and when it first departs. */
+export interface BlockRun {
+  readonly tripId: string;
+  readonly routeId: string;
+  readonly directionId: number;
+  /** Seconds after the service day's start, as `stop_times.txt` counts them. */
+  readonly startSeconds: number;
+  readonly firstStopId: string;
+}
+/** A trip and the one its vehicle runs next, if any. */
+export interface BlockRunPair {
+  readonly own: BlockRun;
+  readonly lastStopId: string;
+  readonly next?: BlockRun;
+}
+/** Keyed by trip ID. Each request names the trip's static route, which keeps the read indexed. */
+export type BlockRunLookup = (
+  routeByTrip: ReadonlyMap<string, string>,
+) => Effect.Effect<ReadonlyMap<string, BlockRunPair>, unknown>;
 export function blockTripKey(request: BlockTripRequest): string {
   return JSON.stringify([
     request.routeId,
@@ -117,7 +140,9 @@ export function isTerminatingPrediction(
   // A loop may call at its terminal before its final lap. Feeds without
   // sequences still identify the terminal call by stop id.
   const hasNoSequence = prediction.stopSequence <= 0 && prediction.statedZeroSequence !== true;
-  return hasNoSequence || prediction.stopSequence >= terminal.stopSequence;
+  if (hasNoSequence || prediction.stopSequence >= terminal.stopSequence) return true;
+  // A detour that drops stops renumbers the rest, so the final call's number falls short.
+  return terminal.isOnlyCallThere === true && prediction.isLastListedCall === true;
 }
 
 /**

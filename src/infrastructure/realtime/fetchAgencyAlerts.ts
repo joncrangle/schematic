@@ -30,8 +30,9 @@ import {
 } from "~/domain/interpretSnapshot";
 import { omitRepublishedNotices } from "./republishedNotices";
 import { withSharedReading } from "~/domain/alerts/riderWording";
-import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
-import { restatedInEnglish } from "~/domain/alerts/spanishWording";
+import { DEFAULT_UI_LOCALE, normalizeLocale, type UiLocale } from "~/domain/locale";
+import { noticePartialLoss } from "~/domain/alerts/frenchPartialLoss";
+import { readableNotice, withStatedStarts } from "~/domain/alerts/postedDay";
 import { runModes, stoppedModes } from "~/domain/alerts/wholeServiceStop";
 import { isAlertSourceActive } from "./alertSourceActivity";
 import { selectAlertSourcesForLocale } from "./alertSourceSelection";
@@ -55,6 +56,7 @@ import {
 import { detectHostingTarget, type HostingTarget } from "~/infrastructure/env/hostingTarget";
 import type { TripRouteLookup } from "~/domain/surface/boarding";
 import type { RequestScopedEffectCache } from "~/domain/requestScopedEffectCache";
+import { AlertIdentityUnavailable } from "~/infrastructure/alerts/staticAlertIdentities";
 import { TMIX_MAX_SUBREQUESTS } from "./tmix/tmixRealtimeSource";
 import { logger } from "~/infrastructure/logging/logger";
 
@@ -115,8 +117,9 @@ export interface FetchAgencyAlertsOptions {
  * and ports the combined feed through the canonical alert interpreter.
  */
 export function fetchAgencyAlerts(
-  options: FetchAgencyAlertsOptions,
+  given: FetchAgencyAlertsOptions,
 ): Effect.Effect<AgencySnapshot, AlertFetchError> {
+  const { options, lookupFailed } = watchLookups(given);
   const hostingTarget = options.hostingTarget ?? detectHostingTarget();
   const agencyLocale = options.manifest?.locale ?? DEFAULT_UI_LOCALE;
   const locale = normalizeLocale(options.locale, normalizeLocale(agencyLocale));
@@ -166,7 +169,7 @@ export function fetchAgencyAlerts(
   }
 
   return Effect.gen(function* () {
-    const ctx = alertFeedContext(options, hostingTarget);
+    const ctx = alertFeedContext(options, hostingTarget, lookupFailed);
     const anyRideStopBudgets = allocateAnyRideStopBudgets(activeSources);
     const results = yield* Effect.all(
       activeSources.map((source, index) =>
@@ -176,6 +179,7 @@ export function fetchAgencyAlerts(
             ? ctx
             : { ...ctx, anyRideStopBudget: anyRideStopBudgets[index] },
         ).pipe(
+          Effect.map((feed) => (source.type === "gtfs-rt" ? feed : withStatedStarts(feed))),
           Effect.map((feed) => ({
             status: "fulfilled" as const,
             value: markSourceCoverage(
@@ -208,6 +212,19 @@ export function fetchAgencyAlerts(
     const successful = results.flatMap((result) =>
       result.status === "fulfilled" ? [result.value] : [],
     );
+    // Push evaluation always interprets afresh.
+    const reading = options.keepFailedPages
+      ? yield* Effect.promise(() => readingIdentity(options, results))
+      : undefined;
+    const known = reading && readings.get(options.sources)?.get(locale);
+    if (known && known.identity === reading) {
+      const { timestamp } = combineAlertFeeds(successful).header;
+      return {
+        ...known.snapshot,
+        generatedAt: options.now(),
+        sourceUpdatedAt: known.snapshot.sourceUpdatedAt === undefined ? undefined : timestamp,
+      };
+    }
     // An outage list says nothing of service, so alone it leaves the last snapshot in place.
     const isUnread = results.every(
       (result) => result.status === "rejected" || listsOutages(result.source),
@@ -235,6 +252,7 @@ export function fetchAgencyAlerts(
     const impactOf = (alert: (typeof originals)[number]) =>
       alertImpact(alert, {
         agencyId: options.agencyId,
+        now,
         manifest: options.manifest,
         stationIndex: options.stationIndex,
       });
@@ -246,6 +264,7 @@ export function fetchAgencyAlerts(
         result.value.alerts,
         originals,
         impactOf,
+        now,
         options.manifest?.alertInterpretation?.openEndedEndTimestamp,
         (notice, copy) => replacedIds.set(copy, [...(replacedIds.get(copy) ?? []), notice.id]),
       );
@@ -443,21 +462,23 @@ export function fetchAgencyAlerts(
         .getSourceAgencyScope()
         .pipe(Effect.catch(() => Effect.succeed(undefined)));
     }
-    const names = [options.manifest?.name, options.manifest?.shortName].filter(
-      (own) => own !== undefined,
-    );
+    const isDeclared = options.manifest?.alertInterpretation?.datedSentencesTimezone !== undefined;
     const stopsBuses =
       runModes(options.manifest?.modes).length > 1 &&
       combined.alerts.some((alert) =>
         stoppedModes(
-          restatedInEnglish(alert, names) ?? alert,
+          readableNotice(alert, options.manifest, isDeclared).read,
           options.timeZone,
           options.manifest,
           now,
         ).includes("bus"),
       );
+    // A French notice may lose only a line, which goes by a name its page has no ID for.
+    const losesLines = combined.alerts.some(
+      (alert) => (noticePartialLoss(alert)?.lines.length ?? 0) > 0,
+    );
     const seededRoutes =
-      stopsBuses && options.getRouteNames
+      (stopsBuses || losesLines) && options.getRouteNames
         ? yield* options
             .getRouteNames()
             .pipe(Effect.catch(() => Effect.succeed(new Map<string, string>())))
@@ -470,7 +491,8 @@ export function fetchAgencyAlerts(
         now,
         timeZone: options.timeZone,
         knownStopIds: staticScope?.stopIds,
-        knownRouteIds: seededRoutes && new Set(seededRoutes.keys()),
+        knownRouteIds: stopsBuses && seededRoutes ? new Set(seededRoutes.keys()) : undefined,
+        seededRouteNames: seededRoutes,
         manifest: options.manifest,
         locale,
         stationIndex: options.stationIndex,
@@ -508,7 +530,7 @@ export function fetchAgencyAlerts(
         agencyId: options.agencyId,
         outages: unplaced.map(({ title }) => title),
       });
-    return yield* validateAgencySnapshot(
+    const validated = yield* validateAgencySnapshot(
       options,
       !readFailed && snapshot.freshness === "stale"
         ? {
@@ -522,7 +544,73 @@ export function fetchAgencyAlerts(
           ? { ...snapshot, emptyBoard: true }
           : { ...snapshot, keptOnly },
     );
+    if (reading && !isUnread && !lookupFailed()) {
+      const byLocale = readings.get(options.sources) ?? new Map<UiLocale, Reading>();
+      readings.set(
+        options.sources,
+        byLocale.set(locale, { identity: reading, snapshot: validated }),
+      );
+    }
+    return validated;
   });
+}
+
+interface Reading {
+  readonly identity: string;
+  readonly snapshot: AgencySnapshot;
+}
+/** Each agency's last interpretation per locale, for riders polling an unchanged board. */
+const readings = new WeakMap<readonly AlertSource[], Map<UiLocale, Reading>>();
+
+/**
+ * Names what an interpretation depends on: the notices, the minute, and which of the times they
+ * state have passed within it, so none starts or ends late.
+ */
+async function readingIdentity(
+  { now: clock, identityGeneration, sourceTypes }: FetchAgencyAlertsOptions,
+  results: readonly { readonly status: string; readonly value?: DecodedFeed }[],
+): Promise<string> {
+  const now = clock();
+  const minute = Math.floor(now / 60_000);
+  // Only whether a feed states a time matters. The time itself moves with every read, as does an
+  // undated notice's start, which is taken from it. One still ahead may be a start or end to pass.
+  const notices = JSON.stringify(
+    results.map(({ value }) => {
+      if (!value) return undefined;
+      const { timestamp } = value.header;
+      const text = JSON.stringify({ ...value, header: timestamp > 0 });
+      return timestamp <= now && Math.floor(timestamp / 60_000) === minute
+        ? text.replaceAll(String(timestamp), "read")
+        : text;
+    }),
+  );
+  const passed = [...notices.matchAll(/(?<!\d)\d{13}(?!\d)/gu)].filter(
+    ([time]) => Math.floor(Number(time) / 60_000) === minute && Number(time) <= now,
+  );
+  const text = JSON.stringify([minute, passed.length, identityGeneration, sourceTypes, notices]);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return String.fromCharCode(...new Uint8Array(digest));
+}
+
+/** The same options, noting whether a lookup failed that another attempt could answer. */
+function watchLookups(options: FetchAgencyAlertsOptions) {
+  let failed = false;
+  const watched = <A, E>(lookup: Effect.Effect<A, E>) =>
+    Effect.tapError(lookup, (reason) =>
+      Effect.sync(() => {
+        failed ||= !(reason instanceof AlertIdentityUnavailable && reason.isAbsent);
+      }),
+    );
+  const { getRoutesForTrips, getSourceAgencyScope, getRouteNames } = options;
+  return {
+    lookupFailed: () => failed,
+    options: {
+      ...options,
+      getRoutesForTrips: getRoutesForTrips && ((ids) => watched(getRoutesForTrips(ids))),
+      getSourceAgencyScope: getSourceAgencyScope && (() => watched(getSourceAgencyScope())),
+      getRouteNames: getRouteNames && (() => watched(getRouteNames())),
+    } satisfies FetchAgencyAlertsOptions,
+  };
 }
 
 /** The manifest alone decides this, whatever the upstream document claims. */
@@ -766,6 +854,7 @@ function canonicalSourceLanguage(language: string | undefined): string | undefin
 function alertFeedContext(
   options: FetchAgencyAlertsOptions,
   hostingTarget: HostingTarget,
+  lookupFailed: () => boolean,
 ): AlertFeedContext {
   const conditionalStore = resolveConditionalStore(options, hostingTarget);
   return {
@@ -803,7 +892,6 @@ function alertFeedContext(
     fetchDecoded: (request) => {
       // `attempts` is adapter transport policy, not kernel input: resolve it
       // into the kernel option and keep the request itself kernel-shaped.
-      // `onNotModified` stays on the request; the kernel owns reuse.
       const {
         attempts,
         retriesRefusals,
@@ -858,7 +946,7 @@ function alertFeedContext(
           retryDelayMs: DEFAULT_FETCH_RETRY_DELAY_MS,
           ...(timeoutMs !== undefined ? { timeoutMs } : {}),
           ...(options.hostLimiter !== undefined ? { hostLimiter: options.hostLimiter } : {}),
-          ...(store !== undefined ? { conditionalStore: store } : {}),
+          ...(store !== undefined ? { conditionalStore: store, lookupFailed } : {}),
         },
       );
     },

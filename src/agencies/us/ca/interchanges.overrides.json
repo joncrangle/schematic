@@ -1,18 +1,92 @@
 {
   "hubs": [
     {
-      "id": "sf-bay-ferry-soltrans-ferrybuilding",
+      "id": "metrolink-santa-clarita-transit-vistacanyon",
+      "badgeOffsets": { "santa-clarita-transit": { "dx": 0, "dy": -28 } }
+    },
+    {
+      "id": "alhambra-community-transit-foothill-transit-metrolink-montebello-bus-lines-monterey-park-spirit-bus-calstatelametrolink",
+      "badgeOffsets": { "metrolink": { "dx": 0, "dy": -68, "layout": "vertical" } }
+    },
+    {
+      "id": "santa-clara-vta-stanford-marguerite-elcaminoshowers",
+      "badgeOffsets": { "santa-clara-vta": { "dx": 0, "dy": 64 } }
+    },
+    {
+      "id": "santa-clara-vta-santa-cruz-metro-sanjosestatesantaclara6th",
+      "badgeOffsets": { "santa-clara-vta": { "dx": 0, "dy": 64 } }
+    },
+    {
+      "id": "santa-clara-vta-stanford-marguerite-elcaminocalifornia",
+      "badgeOffsets": { "stanford-marguerite": { "dx": -30, "dy": -36 } }
+    },
+    {
+      "id": "golden-gate-transit-marin-transit-eblithedaleavetowerdr",
+      "badgeOffsets": { "golden-gate-transit": { "dx": -30, "dy": -62 } }
+    },
+    {
+      "id": "golden-gate-transit-marin-transit-paradisedrpad",
+      "badgeOffsets": { "golden-gate-transit": { "dx": -80, "dy": -24 } }
+    },
+    {
+      "id": "golden-gate-transit-marin-transit-luckydrpad",
+      "badgeOffsets": { "golden-gate-transit": { "dx": -88, "dy": 30 } }
+    },
+    {
+      "id": "marin-transit-smart-civiccentersmart",
+      "badgeOffsets": { "marin-transit": { "dx": 0, "dy": -62 } }
+    },
+    {
+      "id": "golden-gate-transit-marin-transit-4thstcst",
+      "badgeOffsets": {
+        "golden-gate-transit": { "dx": -20, "dy": 66 },
+        "marin-transit": { "dx": 0, "dy": -62 }
+      }
+    },
+    {
+      "id": "golden-gate-transit-marin-transit-sananselmohub",
+      "badgeOffsets": { "marin-transit": { "dx": 0, "dy": -62 } }
+    },
+    {
+      "id": "golden-gate-transit-marin-transit-manzanitaparkride",
+      "badgeOffsets": {
+        "golden-gate-transit": { "dx": -80, "dy": -65 },
+        "marin-transit": { "dx": -75, "dy": 46 }
+      }
+    },
+    {
+      "id": "ac-transit-bart-hayward",
+      "endpoints": [
+        { "agencyId": "ac-transit", "stationId": "hayward-bart", "stationName": "Hayward BART" },
+        { "agencyId": "bart", "stationId": "hayward", "stationName": "Hayward" }
+      ]
+    },
+    {
+      "id": "ac-transit-bart-downtown-berkeley",
+      "endpoints": [
+        {
+          "agencyId": "ac-transit",
+          "stationId": "downtown-berkeley",
+          "stationName": "Downtown Berkeley"
+        },
+        { "agencyId": "bart", "stationId": "downtown-berkeley", "stationName": "Downtown Berkeley" }
+      ]
+    },
+    {
+      "id": "sf-bay-ferry-sf-muni-soltrans-ferrybuilding",
       "endpoints": [
         {
           "agencyId": "sf-bay-ferry",
           "stationId": "downtown-sf",
           "stationName": "Downtown San Francisco"
         },
+        { "agencyId": "sf-muni", "stationId": "ferry-building", "stationName": "Ferry Building" },
         {
           "agencyId": "soltrans",
           "stationId": "sf-ferry-building",
           "stationName": "SF Ferry Building"
-        }
+        },
+        { "agencyId": "presidio-go", "stationId": "embarcadero", "stationName": "Embarcadero BART" }
       ]
     },
     {
@@ -24,6 +98,126 @@
           "stationName": "Downtown San Francisco"
         },
         { "agencyId": "bart", "stationId": "embarcadero", "stationName": "Embarcadero" }
+      ]
+    },
+    {
+      "id": "bart-presidio-go-sf-muni-embarcadero",
+      "endpoints": [
+        { "agencyId": "bart", "stationId": "embarcadero", "stationName": "Embarcadero" },
+        {
+          "agencyId": "presidio-go",
+          "stationId": "embarcadero",
+          "stationName": "Embarcadero BART"
+        },
+        { "agencyId": "sf-muni", "stationId": "embarcadero", "stationName": "Embarcadero Station" }
+      ]
+    },
+    {
+      "id": "bart-sf-muni-montgomery",
+      "endpoints": [
+        {
+          "agencyId": "bart",
+          "stationId": "montgomery-street",
+          "stationName": "Montgomery Street"
+        },
+        { "agencyId": "sf-muni", "stationId": "montgomery", "stationName": "Montgomery Station" }
+      ]
+    },
+    {
+      "id": "bart-sf-muni-powell",
+      "endpoints": [
+        { "agencyId": "bart", "stationId": "powell-street", "stationName": "Powell Street" },
+        { "agencyId": "sf-muni", "stationId": "powell", "stationName": "Powell Station" }
+      ]
+    },
+    {
+      "id": "golden-gate-transit-sf-muni-northpointsthydest",
+      "badgeOffsets": { "golden-gate-transit": { "dx": 0, "dy": -62 } }
+    },
+    {
+      "id": "golden-gate-transit-sf-muni-northpointststocktonst",
+      "badgeOffsets": { "golden-gate-transit": { "dx": 0, "dy": -62 } }
+    },
+    {
+      "id": "golden-gate-transit-marin-transit-smart-sanrafaeltransitcenter",
+      "badgeOffsets": {
+        "marin-transit": { "dx": 112, "dy": 92 },
+        "golden-gate-transit": { "dx": -72, "dy": -62 }
+      }
+    },
+    {
+      "id": "golden-gate-transit-sf-muni-missionst4thst",
+      "endpoints": [
+        {
+          "agencyId": "golden-gate-transit",
+          "stationId": "mission-4th",
+          "stationName": "Mission St & 4th St"
+        },
+        { "agencyId": "sf-muni", "stationName": "Mission St & 4th St / Moscone Center" }
+      ]
+    },
+    {
+      "id": "golden-gate-transit-sf-muni-missionst2ndst",
+      "endpoints": [
+        {
+          "agencyId": "golden-gate-transit",
+          "stationId": "mission-2nd",
+          "stationName": "Mission St & 2nd St"
+        },
+        { "agencyId": "sf-muni", "stationName": "Mission St & 2nd St" }
+      ]
+    },
+    {
+      "id": "golden-gate-transit-sf-muni-batterystbroadway",
+      "endpoints": [
+        {
+          "agencyId": "golden-gate-transit",
+          "stationId": "battery-broadway",
+          "stationName": "Battery St & Broadway"
+        },
+        { "agencyId": "sf-muni", "stationName": "Pacific Ave & Sansome St" }
+      ]
+    },
+    {
+      "id": "golden-gate-transit-sf-muni-yerbabuena",
+      "endpoints": [
+        {
+          "agencyId": "golden-gate-transit",
+          "stationId": "folsom-4th",
+          "stationName": "4th St & Folsom St"
+        },
+        { "agencyId": "sf-muni", "stationId": "yerba-buena", "stationName": "Yerba Buena/Moscone" }
+      ]
+    },
+    {
+      "id": "golden-gate-transit-sonoma-county-transit-rohnertparkexpypad",
+      "endpoints": [
+        {
+          "agencyId": "golden-gate-transit",
+          "stationId": "rohnert-park",
+          "stationName": "Rohnert Park Expy Bus Pad"
+        },
+        { "agencyId": "sonoma-county-transit", "stationName": "RP Expressway & Hwy 101" }
+      ]
+    },
+    {
+      "id": "bart-sf-muni-civiccenter",
+      "endpoints": [
+        {
+          "agencyId": "golden-gate-transit",
+          "stationId": "civic-center",
+          "stationName": "Civic Center (Grove St)"
+        },
+        {
+          "agencyId": "bart",
+          "stationId": "civic-center-un-plaza",
+          "stationName": "Civic Center / UN Plaza"
+        },
+        {
+          "agencyId": "sf-muni",
+          "stationId": "civic-center",
+          "stationName": "Civic Center Station"
+        }
       ]
     },
     {
@@ -226,10 +420,7 @@
     {
       "id": "caltrain-samtrans-paloalto",
       "badgeOffsets": {
-        "caltrain": {
-          "dx": 80,
-          "dy": 0
-        }
+        "caltrain": { "dx": 165, "dy": 0 }
       }
     },
     {
@@ -257,6 +448,26 @@
       ]
     },
     {
+      "id": "big-blue-bus-long-beach-transit-uclamedicalcenter",
+      "endpoints": [
+        {
+          "agencyId": "big-blue-bus",
+          "stationId": "ucla-medical-center",
+          "stationName": "UCLA Medical Center"
+        },
+        {
+          "agencyId": "long-beach-transit",
+          "stationName": "Medical Plaza W",
+          "feedStopIds": ["5252"]
+        },
+        {
+          "agencyId": "long-beach-transit",
+          "stationName": "Medical Plaza E",
+          "feedStopIds": ["5255"]
+        }
+      ]
+    },
+    {
       "id": "culver-citybus-ucla-bruinbus-gateway-plaza",
       "endpoints": [
         {
@@ -269,6 +480,26 @@
           "agencyId": "ucla-bruinbus",
           "stationId": "gateway-plaza",
           "stationName": "Gateway Plaza"
+        },
+        {
+          "agencyId": "big-blue-bus",
+          "stationId": "ucla-gateway-plaza",
+          "stationName": "UCLA Gateway Plaza"
+        },
+        {
+          "agencyId": "long-beach-transit",
+          "stationName": "UCLA Gateway Plaza",
+          "feedStopIds": ["5250"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Gayley Ave & Strathmore Pl (Southbound)",
+          "feedStopIds": ["432141"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Gayley Ave & Strathmore Dr (Southbound)",
+          "feedStopIds": ["485199"]
         }
       ]
     },
@@ -281,9 +512,24 @@
           "feedStopIds": ["711", "713"]
         },
         {
+          "agencyId": "culver-citybus",
+          "stationName": "Westwood Blvd/Weyburn Ave",
+          "feedStopIds": ["613", "617"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Westwood Blvd & Weyburn Ave (Northbound)",
+          "feedStopIds": ["485182", "485201"]
+        },
+        {
+          "agencyId": "santa-clarita-transit",
+          "stationName": "Westwood Blvd & Weyburn Ave",
+          "feedStopIds": ["29", "32"]
+        },
+        {
           "agencyId": "ucla-bruinbus",
-          "stationId": "westwood-kinross",
-          "stationName": "Westwood/Kinross"
+          "stationName": "Westwood/Kinross",
+          "stationId": "westwood-kinross"
         }
       ]
     },
@@ -358,9 +604,283 @@
         },
         { "agencyId": "ladot", "stationName": "Beaudry Ave & 3rd St", "stationId": "beaudry" }
       ]
+    },
+    {
+      "id": "culver-citybus-ladot-culvercity",
+      "endpoints": [
+        { "agencyId": "la-metro-rail", "stationId": "culver-city", "stationName": "Culver City" },
+        {
+          "agencyId": "culver-citybus",
+          "stationId": "culver-city-station",
+          "stationName": "Culver City Station"
+        },
+        {
+          "agencyId": "big-blue-bus",
+          "stationId": "culver-city-station",
+          "stationName": "Culver City Station"
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Washington Blvd & Higuera St (Northbound)",
+          "feedStopIds": ["486071"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Washington Blvd & Robertson Blvd (Southbound)",
+          "feedStopIds": ["486081"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Washington Blvd & National Blvd (Northbound)",
+          "feedStopIds": ["486072"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Washington Blvd & National Blvd (Southbound)",
+          "feedStopIds": ["486080"]
+        }
+      ]
+    },
+    {
+      "id": "foothill-transit-ladot-montebello-bus-lines-santa-clarita-transit-torrance-transit-grandave1stst",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "civic-center-grand-park",
+          "stationName": "Civic Center / Grand Park"
+        },
+        { "agencyId": "ladot", "stationId": "music-center", "stationName": "Grand Ave & 1st St" }
+      ]
+    },
+    {
+      "id": "foothill-transit-ladot-montebello-bus-lines-santa-clarita-transit-cityhall",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "historic-broadway",
+          "stationName": "Historic Broadway"
+        },
+        { "agencyId": "ladot", "stationId": "civic-center", "stationName": "City Hall" }
+      ]
+    },
+    {
+      "id": "foothill-transit-ladot-santa-clarita-transit-grandave1stst",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "grand-ave-arts-bunker-hill",
+          "stationName": "Grand Ave Arts / Bunker Hill"
+        },
+        { "agencyId": "ladot", "stationId": "music-center", "stationName": "Grand Ave & 1st St" }
+      ]
+    },
+    {
+      "id": "foothill-transit-ladot-pasadena-transit-raymondavewalnutst",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "memorial-park",
+          "stationName": "Memorial Park"
+        },
+        {
+          "agencyId": "pasadena-transit",
+          "stationId": "memorial-park",
+          "stationName": "Memorial Park Station"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-rail-pasadena-transit-delmar",
+      "endpoints": [
+        { "agencyId": "la-metro-rail", "stationId": "del-mar", "stationName": "Del Mar" },
+        { "agencyId": "pasadena-transit", "stationId": "del-mar", "stationName": "Del Mar Station" }
+      ]
+    },
+    {
+      "id": "foothill-transit-ladot-santa-clarita-transit-torrance-transit-7thstmetrocenter",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "7th-street-metro-center",
+          "stationName": "7th Street / Metro Center"
+        },
+        { "agencyId": "ladot", "stationId": "seventh-metro", "stationName": "7th St/Metro Center" },
+        {
+          "agencyId": "big-blue-bus",
+          "stationName": "WILSHIRE EB & HOPE NS (7th St/Metro Center Station)",
+          "feedStopIds": ["2634"]
+        },
+        {
+          "agencyId": "big-blue-bus",
+          "stationName": "FIGUEROA NB  & 7TH NS (METRO CENTER STATION)",
+          "feedStopIds": ["3097"]
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "pershing-square",
+          "stationName": "Pershing Square"
+        },
+        { "agencyId": "ladot", "stationId": "central-library", "stationName": "Central Library" },
+        { "agencyId": "foothill-transit", "stationName": "Olive St and 5th St E" }
+      ]
+    },
+    {
+      "id": "ladot-montebello-bus-lines-littletokyo",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "little-tokyo-arts-district",
+          "stationName": "Little Tokyo / Arts District"
+        },
+        { "agencyId": "ladot", "stationId": "little-tokyo", "stationName": "Little Tokyo" }
+      ]
+    },
+    {
+      "id": "ladot-pasadena-transit-highlandpark",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "highland-park",
+          "stationName": "Highland Park"
+        },
+        {
+          "agencyId": "pasadena-transit",
+          "stationId": "highland-park",
+          "stationName": "Highland Park"
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-ladot-long-beach-transit-torrance-transit-downtownlongbeach",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "downtown-long-beach",
+          "stationName": "Downtown Long Beach"
+        },
+        {
+          "agencyId": "long-beach-transit",
+          "stationId": "downtown-long-beach",
+          "stationName": "Downtown Long Beach"
+        }
+      ]
+    },
+    {
+      "id": "la-metro-rail-long-beach-transit-torrance-transit-pacificave",
+      "endpoints": [
+        { "agencyId": "la-metro-rail", "stationId": "pacific-ave", "stationName": "Pacific Ave" },
+        { "agencyId": "long-beach-transit", "stationName": "Pacific & 5th NE" },
+        { "agencyId": "torrance-transit", "stationName": "Pacific Av at 5th St" }
+      ]
+    },
+    {
+      "id": "la-metro-rail-ladot-montebello-bus-lines-sanpedrostreet",
+      "endpoints": [
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "san-pedro-street",
+          "stationName": "San Pedro Street"
+        },
+        { "agencyId": "ladot", "stationName": "Griffith & Washington Blvd." },
+        { "agencyId": "montebello-bus-lines", "stationName": "Washington/San Pedro" }
+      ]
+    },
+    {
+      "id": "la-metro-rail-long-beach-transit-1ststreet",
+      "endpoints": [
+        { "agencyId": "la-metro-rail", "stationId": "1st-street", "stationName": "1st Street" },
+        {
+          "agencyId": "long-beach-transit",
+          "stationId": "downtown-long-beach",
+          "stationName": "Downtown Long Beach"
+        }
+      ]
+    },
+    {
+      "id": "long-beach-transit-norwalk-transit-system-ca-octa-loscerritoscenter",
+      "endpoints": [
+        {
+          "agencyId": "long-beach-transit",
+          "stationName": "Los Cerritos Center",
+          "stationId": "cerritos-center"
+        },
+        {
+          "agencyId": "norwalk-transit-system-ca",
+          "stationName": "Los Cerritos Center",
+          "stationId": "cerritos"
+        },
+        {
+          "agencyId": "octa",
+          "stationName": "183RD-LOS CERRITOS CENTER (FARSIDE)",
+          "feedStopIds": ["1032"]
+        },
+        {
+          "agencyId": "octa",
+          "stationName": "183RD-LOS CERRITOS CENTER (NEARSIDE)",
+          "feedStopIds": ["1031"]
+        }
+      ]
+    },
+    {
+      "id": "samtrans-sf-muni-marketst3rdst",
+      "endpoints": [
+        {
+          "agencyId": "samtrans",
+          "stationName": "Mission St & 3rd St",
+          "feedStopIds": ["331070", "331071"]
+        },
+        { "agencyId": "sf-muni", "stationName": "Market St & 3rd St", "feedStopIds": ["15640"] }
+      ]
+    },
+    {
+      "id": "downey-link-la-metro-rail-long-beach-transit-lakewoodblvd",
+      "endpoints": [
+        {
+          "agencyId": "downey-link",
+          "stationId": "foster-lakewood",
+          "stationName": "Foster & Lakewood (C Line)"
+        },
+        {
+          "agencyId": "la-metro-rail",
+          "stationId": "lakewood-blvd",
+          "stationName": "Lakewood Blvd"
+        },
+        {
+          "agencyId": "long-beach-transit",
+          "stationName": "Lakewood Blvd Station - East",
+          "feedStopIds": ["2299"]
+        }
+      ]
     }
   ],
   "exclusions": [
+    {
+      "left": {
+        "agencyId": "santa-clara-vta",
+        "stationName": "San Antonio at Miller",
+        "feedStopIds": ["692"]
+      },
+      "right": {
+        "agencyId": "stanford-marguerite",
+        "stationName": "On California Street @ Pacchetti Way",
+        "feedStopIds": ["223"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "golden-gate-transit",
+        "stationName": "Almonte Blvd & Rosemont Ave"
+      },
+      "right": {
+        "agencyId": "marin-transit",
+        "stationId": "tam-junction",
+        "stationName": "Tam Junction"
+      }
+    },
     {
       "left": {
         "agencyId": "petaluma-transit",
@@ -435,9 +955,134 @@
         "stationName": "San Francisco",
         "feedStopIds": ["46589f71-1e02-4832-9261-cd7904ace0e7"]
       }
+    },
+    {
+      "left": {
+        "agencyId": "la-metro-rail",
+        "stationId": "civic-center-grand-park",
+        "stationName": "Civic Center / Grand Park"
+      },
+      "right": { "agencyId": "montebello-bus-lines", "stationName": "Olive/G. K. Way" }
+    },
+    {
+      "left": {
+        "agencyId": "la-metro-rail",
+        "stationId": "little-tokyo-arts-district",
+        "stationName": "Little Tokyo / Arts District"
+      },
+      "right": { "agencyId": "montebello-bus-lines", "stationName": "3rd/San Pedro" }
+    },
+    {
+      "left": {
+        "agencyId": "la-metro-rail",
+        "stationId": "jefferson-usc",
+        "stationName": "Jefferson / USC"
+      },
+      "right": { "agencyId": "torrance-transit", "stationName": "Harbor Transitway at 37th St/USC" }
+    },
+    {
+      "left": {
+        "agencyId": "downey-link",
+        "stationId": "lakewood-telegraph",
+        "stationName": "Lakewood & Telegraph"
+      },
+      "right": {
+        "agencyId": "montebello-bus-lines",
+        "stationId": "telegraph-and-arrington",
+        "stationName": "Telegraph & Arrington"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "downey-link",
+        "stationId": "unsworth",
+        "stationName": "Cedartree & Lindsey"
+      },
+      "right": {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Telegraph/Serapis",
+        "feedStopIds": ["6048"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "downey-link",
+        "stationId": "unsworth",
+        "stationName": "Cedartree & Lindsey"
+      },
+      "right": {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Serapis/Telegraph",
+        "feedStopIds": ["6003"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "downey-link",
+        "stationName": "Telegraph & Serapis",
+        "feedStopIds": ["55"]
+      },
+      "right": {
+        "agencyId": "montebello-bus-lines",
+        "stationId": "telegraph-and-arrington",
+        "stationName": "Telegraph & Arrington"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "downey-link",
+        "stationId": "unsworth",
+        "stationName": "Cedartree & Lindsey"
+      },
+      "right": {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Passons/Telegraph",
+        "feedStopIds": ["6005", "6046"]
+      }
     }
   ],
   "isolated": [
+    { "agencyId": "golden-gate-transit", "stationName": "Mission St & 1st St" },
+    { "agencyId": "golden-gate-transit", "stationName": "Fremont St btwn Folsom St & Howard St" },
+    { "agencyId": "golden-gate-transit", "stationName": "Folsom St & 2nd St" },
+    { "agencyId": "golden-gate-transit", "stationName": "Howard St & 2nd St" },
+    {
+      "agencyId": "golden-gate-transit",
+      "stationId": "mission-4th",
+      "stationName": "Mission St & 4th St"
+    },
+    { "agencyId": "golden-gate-transit", "stationName": "Mission St & 3rd St" },
+    {
+      "agencyId": "golden-gate-transit",
+      "stationId": "mission-2nd",
+      "stationName": "Mission St & 2nd St"
+    },
+    {
+      "agencyId": "golden-gate-transit",
+      "stationId": "battery-broadway",
+      "stationName": "Battery St & Broadway"
+    },
+    {
+      "agencyId": "golden-gate-transit",
+      "stationId": "folsom-4th",
+      "stationName": "4th St & Folsom St"
+    },
+    {
+      "agencyId": "golden-gate-transit",
+      "stationId": "civic-center",
+      "stationName": "Civic Center (Grove St)"
+    },
+    {
+      "agencyId": "golden-gate-transit",
+      "stationId": "rohnert-park",
+      "stationName": "Rohnert Park Expy Bus Pad"
+    },
+    {
+      "agencyId": "mvgo",
+      "stationName": "San Antonio & California (NB)",
+      "feedStopIds": ["61266"]
+    },
+    { "agencyId": "mvgo", "stationId": "san-antonio", "stationName": "San Antonio at Miller" },
     { "agencyId": "smart", "stationId": "santa-rosa-north", "stationName": "Santa Rosa North" },
     {
       "agencyId": "santa-rosa-citybus",
@@ -466,6 +1111,59 @@
       "agencyId": "ucla-bruinbus",
       "stationName": "Wilshire Center",
       "stationId": "wilshire-center"
-    }
+    },
+    { "agencyId": "sf-muni", "stationName": "Embarcadero Station", "stationId": "embarcadero" },
+    { "agencyId": "sf-muni", "stationName": "Ferry Building", "stationId": "ferry-building" },
+    { "agencyId": "sf-muni", "stationName": "Montgomery Station", "stationId": "montgomery" },
+    { "agencyId": "sf-muni", "stationName": "Powell Station", "stationId": "powell" },
+    { "agencyId": "sf-muni", "stationName": "Civic Center Station", "stationId": "civic-center" },
+    { "agencyId": "presidio-go", "stationName": "Embarcadero BART", "stationId": "embarcadero" },
+    { "agencyId": "sf-muni", "stationName": "Van Ness Station", "stationId": "van-ness" },
+    { "agencyId": "la-metro-rail", "stationId": "culver-city", "stationName": "Culver City" },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "civic-center-grand-park",
+      "stationName": "Civic Center / Grand Park"
+    },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "historic-broadway",
+      "stationName": "Historic Broadway"
+    },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "grand-ave-arts-bunker-hill",
+      "stationName": "Grand Ave Arts / Bunker Hill"
+    },
+    { "agencyId": "la-metro-rail", "stationId": "memorial-park", "stationName": "Memorial Park" },
+    { "agencyId": "la-metro-rail", "stationId": "del-mar", "stationName": "Del Mar" },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "7th-street-metro-center",
+      "stationName": "7th Street / Metro Center"
+    },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "pershing-square",
+      "stationName": "Pershing Square"
+    },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "little-tokyo-arts-district",
+      "stationName": "Little Tokyo / Arts District"
+    },
+    { "agencyId": "la-metro-rail", "stationId": "highland-park", "stationName": "Highland Park" },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "downtown-long-beach",
+      "stationName": "Downtown Long Beach"
+    },
+    { "agencyId": "la-metro-rail", "stationId": "pacific-ave", "stationName": "Pacific Ave" },
+    {
+      "agencyId": "la-metro-rail",
+      "stationId": "san-pedro-street",
+      "stationName": "San Pedro Street"
+    },
+    { "agencyId": "la-metro-rail", "stationId": "1st-street", "stationName": "1st Street" }
   ]
 }

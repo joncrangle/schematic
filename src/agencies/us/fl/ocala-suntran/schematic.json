@@ -1,0 +1,701 @@
+{
+  "viewBoxWidth": 1204,
+  "viewBoxHeight": 804,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 Green",
+      "color": "#008759",
+      "points": [
+        {
+          "x": 440,
+          "y": 400
+        },
+        {
+          "x": 560,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 320
+        },
+        {
+          "x": 720,
+          "y": 320
+        },
+        {
+          "x": 720,
+          "y": 240
+        },
+        {
+          "x": 760,
+          "y": 200
+        },
+        {
+          "x": 920,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 Blue",
+      "color": "#0082C5",
+      "points": [
+        {
+          "x": 440,
+          "y": 400
+        },
+        {
+          "x": 560,
+          "y": 520
+        },
+        {
+          "x": 760,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 480
+        },
+        {
+          "x": 920,
+          "y": 360
+        },
+        {
+          "x": 920,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Purple",
+      "color": "#944599",
+      "points": [
+        {
+          "x": 440,
+          "y": 400
+        },
+        {
+          "x": 360,
+          "y": 400
+        },
+        {
+          "x": 360,
+          "y": 360
+        },
+        {
+          "x": 280,
+          "y": 280
+        },
+        {
+          "x": 160,
+          "y": 400
+        },
+        {
+          "x": 160,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Orange",
+      "color": "#F29242",
+      "points": [
+        {
+          "x": 440,
+          "y": 400
+        },
+        {
+          "x": 440,
+          "y": 440
+        },
+        {
+          "x": 360,
+          "y": 520
+        },
+        {
+          "x": 240,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Red",
+      "color": "#EE2E4E",
+      "points": [
+        {
+          "x": 800,
+          "y": 480
+        },
+        {
+          "x": 920,
+          "y": 480
+        },
+        {
+          "x": 920,
+          "y": 600
+        },
+        {
+          "x": 920,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 Yellow",
+      "color": "#C79500",
+      "points": [
+        {
+          "x": 440,
+          "y": 400
+        },
+        {
+          "x": 440,
+          "y": 200
+        },
+        {
+          "x": 520,
+          "y": 120
+        },
+        {
+          "x": 640,
+          "y": 120
+        },
+        {
+          "x": 840,
+          "y": 120
+        },
+        {
+          "x": 920,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "7 Silver",
+      "color": "#6E6E6E",
+      "points": [
+        {
+          "x": 440,
+          "y": 400
+        },
+        {
+          "x": 360,
+          "y": 320
+        },
+        {
+          "x": 320,
+          "y": 320
+        },
+        {
+          "x": 280,
+          "y": 280
+        },
+        {
+          "x": 160,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8 Trolley",
+      "color": "#7C6EAF",
+      "points": [
+        {
+          "x": 440,
+          "y": 400
+        },
+        {
+          "x": 560,
+          "y": 400
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transfer-station",
+      "name": "Downtown Transfer Station",
+      "x": 440,
+      "y": 400,
+      "lines": ["1", "2", "3", "4", "6", "7", "8"],
+      "label": {
+        "x": 398,
+        "y": 454,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ne-25th",
+      "name": "NE 25th Ave & 7th St",
+      "x": 640,
+      "y": 320,
+      "lines": ["1"],
+      "label": {
+        "x": 614,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ne-36th",
+      "name": "NE 36th Ave & 35th St",
+      "x": 760,
+      "y": 200,
+      "lines": ["1"],
+      "label": {
+        "x": 734,
+        "y": 205,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-silver-springs",
+      "name": "Walmart Silver Springs",
+      "x": 920,
+      "y": 200,
+      "lines": ["1", "2", "6"],
+      "label": {
+        "x": 954,
+        "y": 205,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pearl-britain",
+      "name": "Pearl Britain Plaza",
+      "x": 640,
+      "y": 120,
+      "lines": ["6"],
+      "label": {
+        "x": 640,
+        "y": 90,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ne-28th",
+      "name": "NE 28th St & 1st Ave",
+      "x": 440,
+      "y": 200,
+      "lines": ["6"],
+      "label": {
+        "x": 414,
+        "y": 205,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "health-department",
+      "name": "Health Department",
+      "x": 800,
+      "y": 480,
+      "lines": ["2", "5"],
+      "label": {
+        "x": 770,
+        "y": 485,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "se-17th",
+      "name": "SE 17th & 11th Ave",
+      "x": 560,
+      "y": 520,
+      "lines": ["2"],
+      "label": {
+        "x": 534,
+        "y": 525,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-shores",
+      "name": "Walmart SS Shores",
+      "x": 920,
+      "y": 600,
+      "lines": ["5"],
+      "label": {
+        "x": 946,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oak-road",
+      "name": "Oak Rd & Oak Ct",
+      "x": 920,
+      "y": 720,
+      "lines": ["5"],
+      "label": {
+        "x": 946,
+        "y": 725,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nw-17th-20th",
+      "name": "NW 17th Pl & 20th Ave",
+      "x": 280,
+      "y": 280,
+      "lines": ["3", "7"],
+      "label": {
+        "x": 250,
+        "y": 285,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nw-35th",
+      "name": "3380 NW 35th Ave",
+      "x": 160,
+      "y": 160,
+      "lines": ["7"],
+      "label": {
+        "x": 186,
+        "y": 165,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cfcc-south",
+      "name": "CFCC South",
+      "x": 160,
+      "y": 520,
+      "lines": ["3"],
+      "label": {
+        "x": 186,
+        "y": 525,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sw-10th",
+      "name": "SW 10th St & 16th Ave",
+      "x": 360,
+      "y": 520,
+      "lines": ["4"],
+      "label": {
+        "x": 380,
+        "y": 552,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sw-32nd",
+      "name": "SW 32nd & Texas Roadhouse",
+      "x": 240,
+      "y": 640,
+      "lines": ["4"],
+      "label": {
+        "x": 266,
+        "y": 645,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "se-broadway",
+      "name": "SE Broadway & Osceola",
+      "x": 560,
+      "y": 400,
+      "lines": ["8"],
+      "label": {
+        "x": 586,
+        "y": 405,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["transfer-station", "ne-25th", "ne-36th", "walmart-silver-springs"],
+    "2": ["transfer-station", "se-17th", "health-department", "walmart-silver-springs"],
+    "3": ["transfer-station", "nw-17th-20th", "cfcc-south"],
+    "4": ["transfer-station", "sw-10th", "sw-32nd"],
+    "5": ["health-department", "walmart-shores", "oak-road"],
+    "6": ["transfer-station", "ne-28th", "pearl-britain", "walmart-silver-springs"],
+    "7": ["transfer-station", "nw-17th-20th", "nw-35th"],
+    "8": ["transfer-station", "se-broadway"]
+  },
+  "stationAliases": {
+    "id:10000": "transfer-station",
+    "id:10130": "ne-25th",
+    "id:10230": "ne-36th",
+    "id:10250": "ne-36th",
+    "id:10330": "walmart-silver-springs",
+    "id:60190": "pearl-britain",
+    "id:60090": "ne-28th",
+    "id:20190": "health-department",
+    "id:20080": "se-17th",
+    "id:50060": "walmart-shores",
+    "id:50140": "oak-road",
+    "id:30100": "nw-17th-20th",
+    "id:70070": "nw-35th",
+    "id:30270": "cfcc-south",
+    "id:40130": "sw-10th",
+    "id:40300": "sw-32nd",
+    "id:10003": "se-broadway"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 500,
+      "y": 368,
+      "color": "#008759",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 477,
+      "y": 483,
+      "color": "#0082C5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 328,
+      "y": 380,
+      "color": "#944599",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 435,
+      "y": 491,
+      "color": "#F29242",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 860,
+      "y": 512,
+      "color": "#EE2E4E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 408,
+      "y": 300,
+      "color": "#C79500",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 340,
+      "y": 288,
+      "color": "#6E6E6E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 518,
+      "y": 432,
+      "color": "#7C6EAF",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 47,
+      "maxX": 1164,
+      "minY": 47,
+      "maxY": 764
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -82.1793,
+    "refLonEast": -81.99477,
+    "refXWest": 247,
+    "refXEast": 1112,
+    "refLatNorth": 29.22438,
+    "refLatSouth": 29.09174,
+    "refYNorth": 200,
+    "refYSouth": 813
+  },
+  "stationIndex": [
+    {
+      "id": "70070",
+      "schematicId": "nw-35th",
+      "name": "3380 NW 35th Ave",
+      "lat": 29.224382,
+      "lon": -82.179303,
+      "lines": ["7"],
+      "platformIds": ["70070"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "30270",
+      "schematicId": "cfcc-south",
+      "name": "CFCC South",
+      "lat": 29.164821,
+      "lon": -82.173452,
+      "lines": ["3"],
+      "platformIds": ["30270"],
+      "departureRouteIds": ["3", "4"]
+    },
+    {
+      "id": "10000",
+      "schematicId": "transfer-station",
+      "name": "Downtown Transfer Station",
+      "lat": 29.192575,
+      "lon": -82.135312,
+      "lines": ["1", "2", "3", "4", "6", "7", "8"],
+      "platformIds": ["10000"],
+      "departureRouteIds": ["1", "2", "3", "4", "6", "7"]
+    },
+    {
+      "id": "20190",
+      "schematicId": "health-department",
+      "name": "Health Department",
+      "lat": 29.168983,
+      "lon": -82.091782,
+      "lines": ["2", "5"],
+      "platformIds": ["20190"],
+      "departureRouteIds": ["2", "5"]
+    },
+    {
+      "id": "10130",
+      "schematicId": "ne-25th",
+      "name": "NE 25th Ave & 7th St",
+      "lat": 29.193169,
+      "lon": -82.103197,
+      "lines": ["1"],
+      "platformIds": ["10130"],
+      "departureRouteIds": ["1", "6"]
+    },
+    {
+      "id": "60090",
+      "schematicId": "ne-28th",
+      "name": "NE 28th St & 1st Ave",
+      "lat": 29.215273,
+      "lon": -82.135538,
+      "lines": ["6"],
+      "platformIds": ["60090"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "ne-36th",
+      "schematicId": "ne-36th",
+      "name": "NE 36th Ave & 35th St",
+      "lat": 29.222896,
+      "lon": -82.085938,
+      "lines": ["1"],
+      "platformIds": ["10230", "10250"],
+      "departureRouteIds": ["1", "6"]
+    },
+    {
+      "id": "30100",
+      "schematicId": "nw-17th-20th",
+      "name": "NW 17th Pl & 20th Ave",
+      "lat": 29.20445,
+      "lon": -82.158798,
+      "lines": ["3", "7"],
+      "platformIds": ["30100"],
+      "departureRouteIds": ["3", "7"]
+    },
+    {
+      "id": "50140",
+      "schematicId": "oak-road",
+      "name": "Oak Rd & Oak Ct",
+      "lat": 29.091737,
+      "lon": -81.994771,
+      "lines": ["5"],
+      "platformIds": ["50140"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "60190",
+      "schematicId": "pearl-britain",
+      "name": "Pearl Britain Plaza",
+      "lat": 29.222909,
+      "lon": -82.102283,
+      "lines": ["6"],
+      "platformIds": ["60190"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "20080",
+      "schematicId": "se-17th",
+      "name": "SE 17th & 11th Ave",
+      "lat": 29.171521,
+      "lon": -82.124983,
+      "lines": ["2"],
+      "platformIds": ["20080"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "10003",
+      "schematicId": "se-broadway",
+      "name": "SE Broadway & Osceola",
+      "lat": 29.186177,
+      "lon": -82.135197,
+      "lines": ["8"],
+      "platformIds": ["10003"],
+      "departureRouteIds": ["8", "9"]
+    },
+    {
+      "id": "40130",
+      "schematicId": "sw-10th",
+      "name": "SW 10th St & 16th Ave",
+      "lat": 29.179052,
+      "lon": -82.15108,
+      "lines": ["4"],
+      "platformIds": ["40130"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "40300",
+      "schematicId": "sw-32nd",
+      "name": "SW 32nd & Texas Roadhouse",
+      "lat": 29.158027,
+      "lon": -82.175094,
+      "lines": ["4"],
+      "platformIds": ["40300"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "10330",
+      "schematicId": "walmart-silver-springs",
+      "name": "Walmart Silver Springs",
+      "lat": 29.209925,
+      "lon": -82.063551,
+      "lines": ["1", "2", "6"],
+      "platformIds": ["10330"],
+      "departureRouteIds": ["1", "2", "6"]
+    },
+    {
+      "id": "50060",
+      "schematicId": "walmart-shores",
+      "name": "Walmart SS Shores",
+      "lat": 29.118165,
+      "lon": -82.024031,
+      "lines": ["5"],
+      "platformIds": ["50060"],
+      "departureRouteIds": ["5"]
+    }
+  ]
+}

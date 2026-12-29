@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/solid-query";
 import * as Schema from "effect/Schema";
 import type { AgencySnapshot } from "~/agencies/types";
 import { AgencySnapshotSchema } from "~/agencies/types";
+import { getAgencyById } from "~/agencies/browserRegistry";
 import { fromWireSnapshot } from "~/domain/snapshotWire";
 import { calculateFreshness, worseFreshness, type FreshnessInfo } from "~/domain/freshness";
 import { DEFAULT_UI_LOCALE, type UiLocale } from "~/domain/locale";
@@ -151,8 +152,8 @@ export function useAgencySnapshot(
         shortText: i18n.t("Unavailable"),
         ageSeconds: 0,
       };
-    // generatedAt is the local successful-receipt clock. sourceUpdatedAt is
-    // retained for diagnostics and must not age a healthy quiet feed into
+    // generatedAt is the local successful-receipt clock. sourceUpdatedAt
+    // must not age a healthy quiet feed into
     // stale solely because the operator has not changed its payload.
     const aged = calculateFreshness(now(), snap.generatedAt, false, {
       justNow: i18n.t("Updated just now"),
@@ -176,6 +177,21 @@ export function useAgencySnapshot(
   const freshnessState = createMemo(() => freshnessData().state);
   const formattedText = createMemo(() => freshnessData().formattedText);
   const shortText = createMemo(() => freshnessData().shortText);
+  const updateTimeText = createMemo(() => {
+    const snap = currentSnapshot();
+    const manifest = snap && getAgencyById(snap.agencyId)?.manifest;
+    if (!manifest?.attribution.showsUpdateTime || snap?.sourceUpdatedAt === undefined)
+      return undefined;
+    return i18n.t("Updated {{dateTime}}", {
+      dateTime: i18n.formatDate(snap.sourceUpdatedAt, {
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        timeZone: manifest.timezone,
+      }),
+    });
+  });
   const freshnessInfo: FreshnessInfo = {
     get state() {
       return freshnessState();
@@ -185,6 +201,9 @@ export function useAgencySnapshot(
     },
     get shortText() {
       return shortText();
+    },
+    get updateTimeText() {
+      return updateTimeText();
     },
     get ageSeconds() {
       return freshnessData().ageSeconds;

@@ -394,6 +394,47 @@ describe("a holiday notice posted days ahead", () => {
   });
 });
 
+it("closes each of two bracketed holidays joined by or, and no day between them", () => {
+  const service = "The Fictional Trolley fixed route in Northfield and Southfield";
+  const holidays: GenericAlert = {
+    id: "trolley",
+    title: "No Fictional Trolley Service on Christmas Day or New Year\u2019s Day",
+    description: `${service} will not operate on Friday, December 25, 2026 (Christmas Day), or Friday, January 1, 2027 (New Year s Day). Regular service resumes the day after each holiday, on Saturday, December 26, 2026, and Saturday, January 2, 2027.`,
+    effect: "UNKNOWN_EFFECT",
+    agencyWide: true,
+    startsAt: at("2026-12-22T17:00:00Z"),
+    endsAt: at("2027-01-03T17:00:00Z"),
+    updatedAt: at("2026-12-22T17:00:00Z"),
+  };
+  const severeOn = (day: string) => {
+    const now = at(`${day}T17:00:00Z`);
+    return interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: now },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [holidays],
+      },
+      {
+        agencyId: "fictional",
+        now,
+        manifest: {
+          name: "Fictional Trolley",
+          timezone: "America/New_York",
+          alertInterpretation: { closureNames: [service] },
+        },
+      },
+    ).alerts.some(({ lifecycle, severity }) => lifecycle === "active" && severity === "severe");
+  };
+
+  expect(["2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"].map(severeOn)).toEqual([
+    false,
+    true,
+    false,
+    true,
+  ]);
+});
+
 describe("a full closure stated in a notice that can't be split", () => {
   const mixed =
     "Happy Holidays from Fictional Transit! We are closed only on December 25th and January 1, 2027. December 24 and 31 we run until 7pm and we will not have Nightline Bus Service. See www.example.com for holiday hours of bus service. Be safe and thank you for riding Fictional Transit!";
@@ -918,8 +959,7 @@ describe("pushes for a split notice", () => {
         const sent = await pushes(week, alert, config);
 
         expect(sent.map(([active]) => active)).toEqual([0, 1, 0, 0, 0, 1, 0, 0]);
-        // The notice is severe again after the first, so nothing reads as clear while it does.
-        expect(sent.map(([, cleared]) => cleared)).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
+        expect(sent.map(([, cleared]) => cleared)).toEqual([0, 0, 0, 1, 0, 0, 0, 1]);
       },
     );
 
@@ -931,6 +971,83 @@ describe("pushes for a split notice", () => {
         expect(sent.map(([active]) => active)).toEqual([1, 0, 0, 0, 1, 0, 0]);
       },
     );
+  });
+});
+
+describe("a loss on a stated day, under a manifest rule for its words", () => {
+  const ratings = (description: string) =>
+    ["2026-11-20", "2026-11-26", "2026-11-27", "2027-02-20"].map((day) => {
+      const now = at(`${day}T18:00:00Z`);
+      return interpretSnapshot(
+        {
+          header: { version: "2.0", timestamp: now },
+          tripUpdates: [],
+          vehiclePositions: [],
+          alerts: [
+            {
+              ...notice,
+              title: "Holiday service",
+              description,
+              effect: "UNKNOWN_EFFECT",
+              startsAt: 0,
+              endsAt: undefined,
+              updatedAt: now,
+            },
+          ],
+        },
+        {
+          agencyId: "fictional",
+          now,
+          manifest: {
+            name: "Fictional Transit",
+            modes: ["bus"],
+            jurisdiction: { country: "us" },
+            alertInterpretation: {
+              ...dated,
+              rules: [
+                {
+                  match: {
+                    textPatterns: ["\\bsuspend|\\bnot be provided|\\bno service|\\bclosed"],
+                  },
+                  result: { kind: "suspension", severity: "severe" },
+                },
+              ],
+            },
+          },
+        },
+      ).alerts.map(({ lifecycle, severity }) => `${lifecycle} ${severity}`);
+    });
+
+  it.each([
+    "Fictional Transit will suspend bus service on Thursday, November 26, 2026.",
+    "Service will be suspended on Thursday, November 26, 2026.",
+    "Service will not be provided on Thursday, November 26, 2026.",
+    "No service on Thanksgiving Day.",
+    "No service on November 26, 2026. Regular service resumes the next business day.",
+    "No service on November 26, 2026. Regular service will resume Monday, November 30, at 5 a.m.",
+    "Closed November 26, 2026.",
+  ])("is severe on that day alone, however long the page keeps it: %s", (description) => {
+    expect(ratings(description)).toEqual([
+      ["active normal", "upcoming normal"],
+      ["active normal", "active severe"],
+      ["active normal", "expired severe"],
+      ["active normal"],
+    ]);
+  });
+
+  it.each([
+    "Fictional Transit will suspend bus service on Route 5 on November 26, 2026.",
+    "Fictional Transit will suspend bus service from November 26, 2026.",
+    "Fictional Transit will suspend bus service on November 26, 2026 until further notice.",
+    "Fictional Transit may suspend bus service on November 26, 2026.",
+    "Service will not be provided from November 26, 2026.",
+    "No service on Route 5 on Thanksgiving Day.",
+    "No service on Route 5 on November 26, 2026. Service resumes the next day.",
+    "No service on Route 5 on November 26, 2026. Service resumes November 30, 2026.",
+    "Elm Plaza is closed. Closed November 26, 2026.",
+    "Fictional Transit will suspend bus service on November 26, 2026. Route 5 is suspended.",
+  ])("keeps the rule's rating for %s", (description) => {
+    expect(ratings(description)).toEqual(Array(4).fill(["active severe"]));
   });
 });
 
@@ -1066,6 +1183,15 @@ describe("an agency that declares no dating", () => {
       [[], day, []],
     ],
     [
+      "a heading and a salutation before the closed day",
+      {
+        title: "Service Alert: Christmas Day",
+        description:
+          "Holiday Schedule: Christmas Day\nDear Riders, please be aware that we will not operate on December 25, 2026 (Christmas Day).",
+      },
+      [[], day, []],
+    ],
+    [
       "an early finish the day before a day that is closed twice over",
       {
         title: "Christmas Eve and Christmas Day Schedule",
@@ -1086,12 +1212,12 @@ describe("an agency that declares no dating", () => {
     [
       "an early finish on a day it doesn't name",
       { description: `${closed.description} All services will be done by 6:00 pm.` },
-      [whole, whole, whole],
+      [whole, [...whole, ...day], whole],
     ],
     [
       "snow that ends service the day before",
       { description: `${closed.description} Snow will end service early on December 24, 2026.` },
-      [whole, whole, whole],
+      [whole, [...whole, ...day], whole],
     ],
     [
       "a feed period of the closed day alone",
@@ -1172,8 +1298,41 @@ describe("a network-wide notice about days still ahead", () => {
         "2026-12-25": "severe",
         "2026-12-26": "degraded",
         "2027-01-01": "severe",
-        "2027-01-02": "degraded",
+        "2027-01-02": "normal",
       },
+    ],
+    [
+      "cancelled routes the day before a closed day",
+      {
+        description:
+          "Routes 119 and 181 will not run on December 24, 2026. No service on December 25, 2026.",
+      },
+      {
+        "2026-12-22": "normal",
+        "2026-12-24": "severe",
+        "2026-12-25": "severe",
+        "2026-12-28": "normal",
+      },
+    ],
+    [
+      "a cancelled trip the day before a closed day",
+      {
+        description:
+          "Christmas Eve Schedule - December 24, 2026\nNote: the 2:30 p.m. departure will NOT operate.\nNo Service on Christmas Day, December 25, 2026",
+      },
+      {
+        "2026-12-22": "normal",
+        "2026-12-24": "degraded",
+        "2026-12-25": "severe",
+        "2026-12-28": "normal",
+      },
+    ],
+    [
+      "a route suspended until further notice beside a closed day",
+      {
+        description: "No service on December 25, 2026. Route 5 is suspended until further notice.",
+      },
+      { "2026-12-22": "severe", "2026-12-25": "severe", "2026-12-28": "severe" },
     ],
     [
       "one route on a day",
@@ -1231,6 +1390,18 @@ describe("a network-wide notice about days still ahead", () => {
     expect(before).not.toBe("severe");
     expect(christmas).toBe("severe");
     expect(after).not.toBe("severe");
+  });
+
+  it.each([
+    ["No service from Thursday, December 24 to Saturday, January 2.", "normal"],
+    ["From December 24 until January 2, service will be suspended.", "normal"],
+    ["No habrá servicio del 24 de diciembre al 2 de enero.", "normal"],
+    // Its weekday is wrong, so its days are in doubt.
+    ["No service from Monday, December 24 to Saturday, January 2.", "severe"],
+  ])("ends a closed range that names no year after its last day: %s", (description, after) => {
+    const days = ["2026-12-28", "2027-01-02", "2027-01-05"];
+    const title = "Holiday service";
+    expect(ratedOn(days, { title, description })).toEqual(["severe", "severe", after]);
   });
 
   it("turns severe at midnight in the agency's own zone", () => {

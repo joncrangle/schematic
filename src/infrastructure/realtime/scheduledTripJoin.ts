@@ -1,15 +1,18 @@
 import * as Effect from "effect/Effect";
-import type { TripRoute, TripRouteLookup } from "~/domain/surface/boarding";
+import type { RealtimeFeedConfig, TripDirectionExtension } from "~/agencies/types";
+import type { BlockRunLookup, TripRoute, TripRouteLookup } from "~/domain/surface/boarding";
 import type { ScheduledStopLookup, ScheduledTrip } from "~/domain/surface/scheduledStopTimes";
 import type { ProtobufReader } from "./ProtobufReader";
 import { walkFeedMessage } from "./feedMessageWalk";
-import { decodeTripDescriptor, resolveTripRoutes } from "./gtfsTripDescriptor";
+import { idSuffixStripper } from "../gtfs/feedIdentity";
+import { decodeTripDescriptor, feedTripIds, resolveTripRoutes } from "./gtfsTripDescriptor";
 import {
   readLiveStopUpdate,
   readStopAliases,
   type PredictionIdentityOptions,
   type SchedulePreparationOptions,
 } from "./scheduledPredictions";
+import { joinLoneCalls } from "./loneCallJoin";
 import { logger } from "~/infrastructure/logging/logger";
 
 /** How far ahead of or behind its timetable a bus may run and still be named by it. */
@@ -198,13 +201,53 @@ export interface FeedTripIdentities {
   readonly staticTripIds?: ReadonlyMap<string, string>;
 }
 
+/** Looks trips up under their static IDs and answers under the feed's own. */
+function lookupByStaticId(
+  lookup: TripRouteLookup,
+  staticId: (tripId: string) => string,
+): TripRouteLookup {
+  return (tripIds, options) =>
+    lookup([...new Set(tripIds.map(staticId))], options).pipe(
+      Effect.map(
+        (routes) =>
+          new Map(
+            tripIds.flatMap((id) => {
+              const route = routes.get(staticId(id));
+              return route ? [[id, route] as const] : [];
+            }),
+          ),
+      ),
+    );
+}
+
+/**
+ * Whether a feed's vehicles take their direction from the timetable. A declared direction
+ * extension is the feed's own word, and a vehicle that borrows its entity's trip states an ID
+ * the timetable lacks. Boards join their arrivals to the timetable themselves.
+ */
+export function takesTimetableDirections(feed: {
+  readonly kind?: RealtimeFeedConfig["kind"];
+  readonly tripDirectionExtension?: TripDirectionExtension;
+  readonly vehicleTripSource?: "entity-trip-update";
+}): boolean {
+  return (
+    feed.kind === "vehicle_positions" && !feed.tripDirectionExtension && !feed.vehicleTripSource
+  );
+}
+
 /** The static routes, directions and, for a feed declaring `tripJoin`, trips behind a feed's IDs. */
 export function resolveFeedTrips(
   bytes: Uint8Array,
   feed: Pick<SchedulePreparationOptions, "idNamespace" | "stopIdAliases" | "stopIdOverrides"> & {
+    readonly kind?: RealtimeFeedConfig["kind"];
     readonly tripDirectionSource?: "static";
+    readonly tripDirectionExtension?: TripDirectionExtension;
+    readonly vehicleTripSource?: "entity-trip-update";
     readonly routeIdSource?: "trip";
     readonly tripJoin?: "stops-and-time";
+    readonly loneCallJoin?: { readonly timeZone: string };
+    readonly stripTripIdSuffixPattern?: string;
+    readonly duplicateTripIdSuffixPattern?: string;
   },
   context: {
     readonly agencyId: string;
@@ -214,16 +257,86 @@ export function resolveFeedTrips(
     readonly getScheduledStopTimes?: ScheduledStopLookup;
     readonly getSourceAgencyScope?: SchedulePreparationOptions["getSourceAgencyScope"];
     readonly routeIds?: ReadonlySet<string>;
+    readonly routeLineMap?: Readonly<Record<string, string>>;
+    readonly getBlockRuns?: BlockRunLookup;
+    /** The only stops this read needs, when it needs no others. */
+    readonly stopIds?: ReadonlySet<string>;
   },
 ): Effect.Effect<FeedTripIdentities, unknown> {
-  if (!feed.tripJoin)
+  const { stripTripIdSuffixPattern, duplicateTripIdSuffixPattern } = feed;
+  if (stripTripIdSuffixPattern)
+    return Effect.try(() => {
+      const withoutSuffix = idSuffixStripper(stripTripIdSuffixPattern);
+      return {
+        withoutSuffix,
+        staticTripIds: new Map(
+          feedTripIds(bytes, feed.idNamespace).map((id) => [id, withoutSuffix(id)] as const),
+        ),
+      };
+    }).pipe(
+      Effect.flatMap(({ withoutSuffix, staticTripIds }) =>
+        // Vehicles need the direction too: the index files trips without the suffix.
+        takesTimetableDirections(feed) && context.getRoutesForTrips
+          ? resolveTripRoutes(
+              bytes,
+              lookupByStaticId(context.getRoutesForTrips, withoutSuffix),
+              undefined,
+              feed.idNamespace,
+              undefined,
+              context,
+            ).pipe(Effect.map((tripRoutes) => ({ staticTripIds, tripRoutes })))
+          : Effect.succeed({ staticTripIds }),
+      ),
+    );
+  if (!feed.tripJoin) {
+    const staticId = duplicateTripIdSuffixPattern
+      ? idSuffixStripper(duplicateTripIdSuffixPattern)
+      : undefined;
     return resolveTripRoutes(
       bytes,
-      context.getRoutesForTrips,
+      staticId && context.getRoutesForTrips
+        ? lookupByStaticId(context.getRoutesForTrips, staticId)
+        : context.getRoutesForTrips,
       context.restrictToSeededTrips ? "static" : feed.tripDirectionSource,
       feed.idNamespace,
       feed.routeIdSource,
-    ).pipe(Effect.map((tripRoutes) => ({ tripRoutes })));
+      takesTimetableDirections(feed) ? context : undefined,
+    ).pipe(
+      Effect.flatMap((tripRoutes): Effect.Effect<FeedTripIdentities, unknown> => {
+        const { getBlockRuns, agencyId, stopIds } = context;
+        if (!feed.loneCallJoin || !getBlockRuns) return Effect.succeed({ tripRoutes });
+        return joinLoneCalls(
+          bytes,
+          feed.loneCallJoin.timeZone,
+          tripRoutes,
+          getBlockRuns,
+          stopIds,
+        ).pipe(
+          // The call stays listed under the finished trip rather than failing the board.
+          Effect.catchCause((cause) =>
+            Effect.sync(() => {
+              logger.warn(`${agencyId} vehicle blocks could not be read`, {
+                agencyId,
+                cause: String(cause),
+              });
+              return { tripRoutes };
+            }),
+          ),
+        );
+      }),
+      Effect.flatMap((identities) =>
+        staticId
+          ? Effect.try(() => ({
+              ...identities,
+              staticTripIds: new Map([
+                ...feedTripIds(bytes, feed.idNamespace).map((id) => [id, staticId(id)] as const),
+                ...(identities.staticTripIds ?? []),
+              ]),
+            }))
+          : Effect.succeed(identities),
+      ),
+    );
+  }
   return Effect.gen(function* () {
     const stopAliases = yield* readStopAliases({ ...feed, ...context });
     const live = yield* Effect.try(() =>

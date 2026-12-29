@@ -200,6 +200,8 @@ it.each([
   ["Out Bound", { label: "Outbound", generatedLabel: "outbound" }],
   ["Regular Loop", { label: "Loop", isLoop: true }],
   ["Full Route", { label: "Loop", isLoop: true }],
+  ["Non-Peak", { label: "Loop", isLoop: true }],
+  ["CCW", { label: "Counterclockwise" }],
   ["to/from Fairview & Mill Stn.", { label: "Loop", isLoop: true }],
   ["South / Sud", { label: "Southbound", generatedLabel: "southbound" }],
   ["Mill Stn.", { label: "→ Mill Stn." }],

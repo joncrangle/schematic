@@ -14,10 +14,18 @@ import { alertEffectName } from "./rules";
 /** One dated sentence of a notice, with the whole notice kept for riders. */
 export type DatedPart = GenericAlert & {
   readonly noticeText?: string;
-  /** Added beside its unchanged notice, for a day the notice says has no service at all. */
+  /** A day the notice says has no service at all. */
   readonly statedClosure?: true;
-  /** Every loss it states is a closed day read with certainty, which has a part of its own. */
-  readonly onlyClosedDays?: true;
+  /**
+   * What a notice still loses today beside its closed days, each of which was read with certainty
+   * and has a part of its own. Empty when it loses nothing else.
+   */
+  readonly lossLeft?: string;
+  /**
+   * Beside its closed days, the notice says that service is reduced or shorter today or later, or
+   * loses a route or trip today.
+   */
+  readonly changeLeft?: boolean;
 };
 
 /** The only holidays whose name alone states a date, as month index and day. */
@@ -62,7 +70,7 @@ function compile() {
   const numeric = (n: number) =>
     String.raw`(?<numericHoliday${n}>${FIXED_HOLIDAY})(?:,? (?<numericWeekday${n}>${WEEKDAY}))?(?:,? | ?\( ?)(?<numericMonth${n}>\d{1,2})/(?<numericDay${n}>\d{1,2})/(?<numericYear${n}>\d{4}|\d{2})(?: ?\))?`;
   const day = (n: number) =>
-    String.raw`(?:(?:(?<holiday${n}>${HOLIDAY})(?:,? | ?\( ?))?${date(n)}(?: ?\))?|${numeric(n)}|(?<named${n}>${FIXED_HOLIDAY}))`;
+    String.raw`(?:(?:(?<holiday${n}>${HOLIDAY})(?:,? | ?\( ?))?${date(n)}(?: ?\))?(?: \((?<after${n}>${FIXED_HOLIDAY})\))?|${numeric(n)}|(?<named${n}>${FIXED_HOLIDAY}))`;
   const when = String.raw`(?:on )?${day(1)}(?:,? (?:and|&) (?:on )?${day(2)})?`;
   const why = String.raw`(?:,? (?:for|in observance of|in recognition of|in honou?r of) (?:the )?${HOLIDAY}(?: holiday)?)?`;
   // A word that bounds or widens a date in the subject leaves the sentence unread.
@@ -90,7 +98,7 @@ function compile() {
     new GatedPattern([needs, statesDay], `^(?<core>${core}),? ${eitherDay(joins)}${reason}$`, "iu"),
   ];
   // Long enough for an agency named together with another.
-  const named = subject.replace("]+ )", "]+,? )").replace("{1,6}", "{1,8}");
+  const named = subject.replace("]+ )", "]+,? )").replace("{1,6}", "{1,9}");
   const lostService = String.raw`(?:(?:there (?:will be|is|are) )?no (?:[\p{L}&'-]+,? ){0,6}services?(?: (?:at all|in operation|will (?:operate|run)))?|${named}will not (?:(?:be )?(?:operate|run|operating|running)|(?:operate|provide) (?:(?:bus|transit|public) )?service))`;
   const closedAgency = String.raw`(?:we(?: are|'re| will be) (?:only )?closed(?: only)?|${named}(?:(?:will be|is|are) )?closed)`;
   const spanishDay = (n: number) =>
@@ -153,7 +161,7 @@ function compile() {
       "iu",
     ),
     title: new RegExp(
-      String.raw`^(?:(?:${HOLIDAY}|new year|holidays?|services?|schedules?|hours|changes?|impacts|alert|20\d{2}|transit|bus|and|&|for|the|on|notice|update|reminder|${date(1)})(?:[ ,:\u2013\u2014-]+|$))+$`,
+      String.raw`^(?:(?:${HOLIDAY}|new year|holidays?|services?|schedules?|hours|changes?|impacts|takes(?: a)?|honou?rs?|4th|alert|20\d{2}|transit|bus|and|&|for|the|on|notice|update|reminder|${date(1)})(?:[ ,:!\u2013\u2014-]+|$))+$`,
       "iu",
     ),
   };
@@ -248,17 +256,21 @@ function readDay(groups: Groups, n: number, notice: Publication): number | undef
   if (!calendar) return undefined;
   const day = new Date(calendar.startsAt);
   if (!fitsWeekday(groups[`weekday${n}`], calendar.startsAt)) return undefined;
-  const holiday = fixedHoliday(groups[`holiday${n}`] ?? "");
-  if (holiday && (holiday[0] !== day.getUTCMonth() || holiday[1] !== day.getUTCDate()))
-    return undefined;
+  // A holiday named before or after the date has to fall on it.
+  const misnamed = [groups[`holiday${n}`], groups[`after${n}`]].some((name) => {
+    const holiday = fixedHoliday(name ?? "");
+    return holiday && (holiday[0] !== day.getUTCMonth() || holiday[1] !== day.getUTCDate());
+  });
+  if (misnamed) return undefined;
   return calendar.startsAt;
 }
 
 /** How long a notice without a start may already have been up. */
 export const PAGE_AGE = 30 * DAY;
 
-/** Decoders give a notice that states no start the time it was read. */
-const hasPublishedStart = ({ startsAt, updatedAt }: GenericAlert) => startsAt !== updatedAt;
+/** Decoders give a notice that states no start the time it was read, or none. */
+export const hasPublishedStart = ({ startsAt, updatedAt }: GenericAlert) =>
+  Boolean(startsAt) && startsAt !== updatedAt;
 
 /** The local days, as UTC midnights, a notice came into force and was last updated. */
 export interface Publication {
@@ -382,6 +394,10 @@ let joinedYear: RegExp | undefined;
 /** Spells out dates that operators run together. */
 export const withPlainDates = (text: string): string =>
   text
+    // "New Year s Day", from a feed that drops the apostrophe
+    .replace(/\b(new year) s\b/giu, "$1's")
+    // "resumes the day after each holiday, on December 26", where "each" would read as every day
+    .replace(/(\bresumes?) the day after each holiday, (?=on )/giu, "$1 ")
     // "December 25,2026"
     .replace(
       (joinedYear ??= new RegExp(String.raw`\b(${MONTH}\.? \d{1,2}),(?=20\d{2}\b)`, "giu")),

@@ -7,6 +7,12 @@ import {
   type SnapAttribution,
 } from "~/domain/map/MapGeometry";
 import { createMapCamera } from "~/domain/map/MapCamera";
+import {
+  placeOnLine,
+  type LinePlacement,
+  type LineStretch,
+  type PlacedVehicle,
+} from "~/domain/map/linePlacement";
 import type {
   AgencyAlert,
   AgencyAlertTarget,
@@ -46,6 +52,7 @@ export {
 } from "~/domain/map/MapGeometry";
 export type { SnapAttribution, StylisedStationGeometry } from "~/domain/map/MapGeometry";
 export { clamp } from "~/domain/map/MapCamera";
+export type { LinePlacement } from "~/domain/map/linePlacement";
 
 export type StatusSegmentKind = "severe" | "delay" | "rsz" | "upcoming";
 
@@ -196,6 +203,7 @@ export interface MapSchematic {
     readonly schematicId?: SchematicStationId;
     readonly lat: number;
     readonly lon: number;
+    readonly platformIds?: readonly string[];
     readonly departureRouteIds?: readonly string[];
   }[];
 }
@@ -213,6 +221,7 @@ export interface MapAlert {
   readonly copyStationScopes?: AgencyAlert["copyStationScopes"];
   readonly equipmentOutages?: AgencyAlert["equipmentOutages"];
   readonly wholeRouteIds?: AgencyAlert["wholeRouteIds"];
+  readonly onlyClosesStop?: AgencyAlert["onlyClosesStop"];
   readonly affectedStations?: readonly AgencyStationReference[];
   readonly fromStation?: AgencyStationReference;
   readonly toStation?: AgencyStationReference;
@@ -302,6 +311,15 @@ export interface GeometryPort {
    * line and the correction is bounded, snaps the result onto that line.
    */
   readonly projectGeoToMapPoint: (lat: number, lon: number, attribution?: SnapAttribution) => Point;
+  /**
+   * Draws a vehicle between the two stations of its line it is really between. `previous` keeps
+   * it from jumping between branches. Undefined when it is not near a drawn line.
+   */
+  readonly placeVehicleOnLine: (
+    lineId: string,
+    vehicle: PlacedVehicle,
+    previous?: LinePlacement,
+  ) => LinePlacement | undefined;
   /**
    * The drawn line's own points at the scale the schematic draws them, or
    * `undefined` when no line by that name is drawn. The corridor to show and
@@ -426,7 +444,7 @@ export function buildMapModel(
   const stationLinesById = new Map(
     schematic.stations.map((station) => [station.id, station.lines] as const),
   );
-  const geometry = createMapGeometry({
+  const projection = createMapGeometry({
     projection: schematic.geoProjection,
     viewport: {
       viewBoxWidth: schematic.viewBoxWidth,
@@ -590,6 +608,35 @@ export function buildMapModel(
         laneReach.get(lineId) ?? 0,
       ) ?? cornerInsertion(lineId, subSequence)
     );
+  };
+  const geoStations = new Map(
+    (schematic.stationIndex ?? []).flatMap((entry) =>
+      entry.schematicId ? [[entry.schematicId, entry] as const] : [],
+    ),
+  );
+  // Built on a line's first tracked vehicle: most lines are never tracked.
+  const stretchesByLine = new Map<string, readonly LineStretch[]>();
+  const stretchesFor = (lineId: string): readonly LineStretch[] => {
+    const known = stretchesByLine.get(lineId);
+    if (known) return known;
+    const stretches = new Map<string, LineStretch>();
+    for (const sequence of sequencesFor(lineId))
+      for (const [index, toId] of sequence.entries()) {
+        const fromId = sequence[index - 1];
+        const from = fromId && geoStations.get(fromId);
+        const to = geoStations.get(toId);
+        if (!from || !to) continue;
+        const drawn = spanFor(lineId, [fromId, toId]);
+        if (drawn.length > 1) stretches.set(JSON.stringify([fromId, toId]), { from, to, drawn });
+      }
+    const built = [...stretches.values()];
+    stretchesByLine.set(lineId, built);
+    return built;
+  };
+  const geometry: GeometryPort = {
+    ...projection,
+    placeVehicleOnLine: (lineId, vehicle, previous) =>
+      placeOnLine(stretchesFor(lineId), vehicle, previous?.stretch),
   };
   return {
     stationIndex: schematic.stationIndex,
@@ -1071,8 +1118,16 @@ export function deriveMapProjection(
     const toStation = alert.toStation;
     const fromId = fromStation?.stationId;
     const toId = toStation?.stationId;
+    // The line stands in for a closed stop that the map doesn't draw.
+    const marksOnlyStop =
+      alert.onlyClosesStop === true &&
+      alert.targets?.every(
+        ({ station }) => station?.stationId && topology.stationsById.has(station.stationId),
+      ) === true;
     const hasStationScope =
-      Boolean(fromStation || toStation) || (alert.affectedStations?.length ?? 0) > 0;
+      Boolean(fromStation || toStation) ||
+      (alert.affectedStations?.length ?? 0) > 0 ||
+      marksOnlyStop;
     const kind: StatusSegmentKind =
       alert.severity === "severe" ? "severe" : alert.kind === "slow-service" ? "rsz" : "delay";
     // A span naming no route marks the lines it runs along, on every way through them.

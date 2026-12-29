@@ -19,8 +19,10 @@ import { normalizeSimplifyTransitAlerts } from "./simplifyTransitAlerts";
 import { normalizeTripshotRiderNotices } from "./tripshotRiderNotices";
 import { normalizeDowntownerAnnouncements } from "./downtowner/downtownerAnnouncements";
 import { normalizeEtaSpotAnnouncements } from "./etaspot/etaspotAnnouncements";
+import { normalizeScoredServiceAlerts } from "./scoredServiceAlerts";
 import { normalizeServiceMessageList } from "./serviceMessageList";
 import { normalizeOpenTripPlannerAlerts } from "./openTripPlannerAlerts";
+import { normalizeEtransitServiceAlerts } from "./etransitServiceAlerts";
 import * as Schema from "effect/Schema";
 import type { EquipmentList, JsonAlertParser } from "~/agencies/types";
 
@@ -128,6 +130,8 @@ export function normalizeVendorJsonAlerts(
   parser: JsonAlertParser,
   stopNames?: Readonly<Record<string, readonly string[]>>,
   equipmentList?: EquipmentList,
+  routeIdPattern?: string,
+  routeIds?: Readonly<Record<string, string | null>>,
 ): {
   alerts: unknown;
   partial: boolean;
@@ -216,15 +220,18 @@ export function normalizeVendorJsonAlerts(
   }
   if (parser === "rendered-advisory-board") return normalizeRenderedAdvisoryBoard(payload);
   if (parser === "hubup-service-alerts") return normalizeHubupAlerts(payload);
-  if (parser === "gtfs-alert-list") return normalizeGtfsAlertList(payload);
+  if (parser === "gtfs-alert-list") return normalizeGtfsAlertList(payload, routeIdPattern);
   if (parser === "equipment-outages") return normalizeEquipmentOutages(payload, equipmentList);
   if (parser === "flagged-service-alerts") return normalizeFlaggedServiceAlerts(payload);
   if (parser === "simplify-transit-alerts") return normalizeSimplifyTransitAlerts(payload);
+  if (parser === "etransit-service-alerts")
+    return normalizeEtransitServiceAlerts(payload, routeIds);
   if (parser === "tripshot-rider-notices") return normalizeTripshotRiderNotices(payload);
   if (parser === "etaspot-announcements") return normalizeEtaSpotAnnouncements(payload);
   if (parser === "downtowner-announcements") return normalizeDowntownerAnnouncements(payload);
   if (parser === "peak-transit-notices") return normalizePeakTransitNotices(payload);
   if (parser === "bustime-service-bulletins") return normalizeBusTimeServiceBulletins(payload);
+  if (parser === "scored-service-alerts") return normalizeScoredServiceAlerts(payload);
   if (parser === "service-message-list") return normalizeServiceMessageList(payload);
   if (parser === "opentripplanner-subway-alerts")
     return normalizeOpenTripPlannerAlerts(payload, "subway");

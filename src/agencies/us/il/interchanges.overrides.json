@@ -1,6 +1,80 @@
 {
   "exclusions": [],
-  "hubs": [],
+  "hubs": [
+    {
+      "id": "cta-metra-ogilvie",
+      "endpoints": [
+        {
+          "agencyId": "cta",
+          "stationId": "clinton-green-pink",
+          "stationName": "Clinton (Green/Pink)",
+          "feedStopIds": ["30221", "30222"]
+        },
+        {
+          "agencyId": "metra",
+          "stationId": "ogilvie",
+          "stationName": "Ogilvie Transportation Center"
+        }
+      ]
+    },
+    {
+      "id": "cta-metra-lasalle-street",
+      "endpoints": [
+        {
+          "agencyId": "cta",
+          "stationId": "lasalle-van-buren",
+          "stationName": "LaSalle/Van Buren",
+          "feedStopIds": ["30030", "30031", "30261", "30262"]
+        },
+        {
+          "agencyId": "metra",
+          "stationId": "lasalle-street",
+          "stationName": "LaSalle Street"
+        }
+      ]
+    },
+    {
+      "id": "cta-metra-western-bnsf",
+      "endpoints": [
+        {
+          "agencyId": "cta",
+          "stationName": "18th Street & Western",
+          "feedStopIds": ["14531", "15091", "6755", "6756", "6822", "6823", "8249", "8364"]
+        },
+        {
+          "agencyId": "metra",
+          "stationId": "western-ave-bnsf",
+          "stationName": "Western Ave (BNSF)"
+        }
+      ]
+    },
+    {
+      "id": "cta-metra-western-milwaukee-ncs",
+      "endpoints": [
+        {
+          "agencyId": "cta",
+          "stationName": "Western & Hubbard",
+          "feedStopIds": [
+            "15338",
+            "15340",
+            "15344",
+            "18299",
+            "18645",
+            "18691",
+            "8228",
+            "8383",
+            "8384",
+            "8385"
+          ]
+        },
+        {
+          "agencyId": "metra",
+          "stationId": "western-ave-milwaukee-ncs",
+          "stationName": "Western Ave (Milwaukee/NCS)"
+        }
+      ]
+    }
+  ],
   "isolated": [
     {
       "agencyId": "danville-mass-transit",

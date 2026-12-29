@@ -1,0 +1,159 @@
+{
+  "id": "mason-city-transit",
+  "name": "Mason City Transit",
+  "shortName": "Mason City Transit",
+  "serviceArea": "Mason City",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ia"
+  },
+  "bounds": [
+    {
+      "minLat": 43.1298,
+      "maxLat": 43.1695,
+      "minLon": -93.2679,
+      "maxLon": -93.1308
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Central Park",
+      "lat": 43.152563,
+      "lon": -93.201672
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Mason City Transit (City of Mason City), via Peak Transit; schedule data by Trillium",
+    "url": "https://masoncitytransit.rider.peaktransit.com/",
+    "license": "No explicit reuse licence or refusal was found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Mason City Transit GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/masoncity-ia-us/masoncity-ia-us.zip",
+        "cacheFileName": "mason-city-transit-gtfs.zip"
+      }
+    ],
+    "routeIdField": "short_name"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "peak_transit",
+        "format": "json",
+        "url": "https://api.peaktransit.com/v5/index.php?app_id=_RIDER",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "key",
+          "secretName": "FEED_PEAK_TRANSIT_KEY"
+        },
+        "operatorId": 196,
+        "pollIntervalSeconds": 30,
+        "routes": {
+          "12944": "Blue",
+          "12945": "Green",
+          "12946": "Orange",
+          "12947": "Red",
+          "12948": "Purple"
+        },
+        "stops": {
+          "151542": "2430139",
+          "151543": "2430128",
+          "151544": "2430129",
+          "151545": "2430131",
+          "151546": "2430132",
+          "151547": "2430133",
+          "151548": "2430134",
+          "151549": "2430178",
+          "151551": "2430136",
+          "151552": "2430137",
+          "151554": "2430167",
+          "151555": "2430140",
+          "151556": "2430201",
+          "151557": "2430193",
+          "151558": "2430145",
+          "151559": "2430146",
+          "151560": "2430147",
+          "151561": "2430149",
+          "151562": "2430150",
+          "151563": "2574504",
+          "151564": "2430152",
+          "151565": "2430153",
+          "151566": "2574506",
+          "151567": "2430212",
+          "151568": "2430156",
+          "151569": "2430217",
+          "151570": "2430158",
+          "151571": "2430159",
+          "151572": "2558974",
+          "151573": "2430161",
+          "151574": "2430162",
+          "151575": "2430163",
+          "151576": "2430164",
+          "151577": "2430230",
+          "151578": "2430166",
+          "151579": "2430231",
+          "151580": "2430233",
+          "151581": "2430169",
+          "151582": "2430170",
+          "151583": "2430171",
+          "151584": "2430191",
+          "151612": "2430173"
+        },
+        "stopDirections": {
+          "12944": {
+            "151543": 1,
+            "151546": 1,
+            "151548": 0,
+            "151549": 0,
+            "151551": 0,
+            "151552": 0
+          }
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://api.peaktransit.com/v5/index.php?app_id=_RIDER&controller=Fcm_notifications&action=since&agency_id=196&topic=alerts&error=null&created=0",
+      "parser": "peak-transit-notices",
+      "auth": {
+        "type": "query_param",
+        "parameterName": "key",
+        "secretName": "FEED_PEAK_TRANSIT_KEY"
+      },
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "json",
+      "url": "https://api.peaktransit.com/v5/index.php?app_id=_RIDER&controller=Agency&action=bannerDetails&agencyID=196",
+      "parser": "peak-transit-notices",
+      "auth": {
+        "type": "query_param",
+        "parameterName": "key",
+        "secretName": "FEED_PEAK_TRANSIT_KEY"
+      },
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["Blue", "Green", "Orange", "Red", "Purple"]
+  },
+  "popularSurfaceRoutes": ["Blue", "Green", "Orange", "Red", "Purple"]
+}

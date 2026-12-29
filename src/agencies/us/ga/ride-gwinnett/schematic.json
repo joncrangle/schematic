@@ -1,0 +1,926 @@
+{
+  "viewBoxWidth": 1520,
+  "viewBoxHeight": 1340,
+  "lines": [
+    {
+      "id": "10",
+      "name": "Route 10A – Sugarloaf Mills / Doraville via Satellite",
+      "color": "#5A3F99",
+      "points": [
+        {
+          "x": 160,
+          "y": 840
+        },
+        {
+          "x": 160,
+          "y": 680
+        },
+        {
+          "x": 320,
+          "y": 520
+        },
+        {
+          "x": 480,
+          "y": 520
+        },
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 740,
+          "y": 440
+        },
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 820,
+          "y": 440
+        },
+        {
+          "x": 920,
+          "y": 340
+        },
+        {
+          "x": 1000,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "Route 10B – Sugarloaf Mills / Doraville via Remington",
+      "color": "#008B44",
+      "points": [
+        {
+          "x": 160,
+          "y": 840
+        },
+        {
+          "x": 480,
+          "y": 520
+        },
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 1000,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Route 20 – Beaver Ruin / Doraville",
+      "color": "#00BCF2",
+      "points": [
+        {
+          "x": 160,
+          "y": 840
+        },
+        {
+          "x": 280,
+          "y": 840
+        },
+        {
+          "x": 400,
+          "y": 720
+        },
+        {
+          "x": 480,
+          "y": 800
+        },
+        {
+          "x": 580,
+          "y": 800
+        },
+        {
+          "x": 580,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "name": "Route 35 – Peachtree Parkway / Doraville",
+      "color": "#F15822",
+      "points": [
+        {
+          "x": 160,
+          "y": 840
+        },
+        {
+          "x": 280,
+          "y": 840
+        },
+        {
+          "x": 400,
+          "y": 720
+        },
+        {
+          "x": 400,
+          "y": 500
+        },
+        {
+          "x": 280,
+          "y": 380
+        },
+        {
+          "x": 280,
+          "y": 300
+        },
+        {
+          "x": 340,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Route 30 – Lilburn / Gwinnett Transit Center",
+      "color": "#FFEF00",
+      "points": [
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 760,
+          "y": 580
+        },
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 760,
+          "y": 860
+        },
+        {
+          "x": 700,
+          "y": 920
+        },
+        {
+          "x": 580,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "Route 25 – Gwinnett Transit Center / Stone Mountain",
+      "color": "#006098",
+      "points": [
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 820,
+          "y": 800
+        },
+        {
+          "x": 760,
+          "y": 860
+        },
+        {
+          "x": 860,
+          "y": 960
+        },
+        {
+          "x": 940,
+          "y": 960
+        },
+        {
+          "x": 940,
+          "y": 1080
+        },
+        {
+          "x": 860,
+          "y": 1160
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "Route 40 – Lawrenceville / Gwinnett Transit Center",
+      "color": "#AB0634",
+      "points": [
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 940,
+          "y": 520
+        },
+        {
+          "x": 1000,
+          "y": 460
+        },
+        {
+          "x": 1000,
+          "y": 340
+        },
+        {
+          "x": 1180,
+          "y": 520
+        },
+        {
+          "x": 1180,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "500",
+      "name": "Route 50 – Sugarloaf Mills / Buford",
+      "color": "#D15E14",
+      "points": [
+        {
+          "x": 1000,
+          "y": 340
+        },
+        {
+          "x": 1000,
+          "y": 260
+        },
+        {
+          "x": 1060,
+          "y": 200
+        },
+        {
+          "x": 1160,
+          "y": 100
+        },
+        {
+          "x": 1240,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "name": "Route 70 – Snellville / Indian Creek",
+      "color": "#66C9BA",
+      "points": [
+        {
+          "x": 1180,
+          "y": 1000
+        },
+        {
+          "x": 1100,
+          "y": 1080
+        },
+        {
+          "x": 940,
+          "y": 1080
+        },
+        {
+          "x": 540,
+          "y": 1080
+        },
+        {
+          "x": 400,
+          "y": 1220
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "doraville",
+      "name": "Doraville MARTA",
+      "x": 160,
+      "y": 840,
+      "lines": ["10", "50", "20", "35"],
+      "label": {
+        "x": 160,
+        "y": 880,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "brook-hollow-norcross",
+      "name": "Brook Hollow",
+      "x": 400,
+      "y": 720,
+      "lines": ["20", "35"],
+      "label": {
+        "x": 427,
+        "y": 720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "holcomb-peachtree-corners",
+      "name": "Holcomb Bridge Rd",
+      "x": 280,
+      "y": 380,
+      "lines": ["35"],
+      "label": {
+        "x": 253,
+        "y": 380,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "peachtree-forum",
+      "name": "The Forum",
+      "x": 340,
+      "y": 240,
+      "lines": ["35"],
+      "label": {
+        "x": 340,
+        "y": 210,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "buford-hwy-beaver-ruin",
+      "name": "Buford Hwy–Beaver Ruin",
+      "x": 480,
+      "y": 520,
+      "lines": ["10", "50"],
+      "label": {
+        "x": 505,
+        "y": 544,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beaver-ruin-price",
+      "name": "Beaver Ruin–Price Pl",
+      "x": 580,
+      "y": 700,
+      "lines": ["20"],
+      "label": {
+        "x": 580,
+        "y": 670,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "live-oak-jimmy-carter",
+      "name": "Live Oak–Jimmy Carter",
+      "x": 580,
+      "y": 800,
+      "lines": ["20", "30"],
+      "label": {
+        "x": 555,
+        "y": 824,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "steve-reynolds-beaver-ruin",
+      "name": "Steve Reynolds Blvd",
+      "x": 760,
+      "y": 640,
+      "lines": ["30"],
+      "label": {
+        "x": 733,
+        "y": 640,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lilburn-indian-trail",
+      "name": "Indian Trail, Lilburn",
+      "x": 760,
+      "y": 860,
+      "lines": ["25", "30"],
+      "label": {
+        "x": 787,
+        "y": 860,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gwinnett-transit-center",
+      "name": "Gwinnett Transit Center",
+      "x": 820,
+      "y": 520,
+      "lines": ["10", "50", "25", "30", "40"],
+      "label": {
+        "x": 845,
+        "y": 544,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sugarloaf-mills",
+      "name": "Sugarloaf Mills",
+      "x": 1000,
+      "y": 340,
+      "lines": ["10", "50", "40", "500"],
+      "label": {
+        "x": 1027,
+        "y": 340,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "suwanee-lawrenceville-rd",
+      "name": "Lawrenceville-Suwanee Rd",
+      "x": 1060,
+      "y": 200,
+      "lines": ["500"],
+      "label": {
+        "x": 1033,
+        "y": 200,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "buford-mall",
+      "name": "Buford Mall Plaza",
+      "x": 1160,
+      "y": 100,
+      "lines": ["500"],
+      "label": {
+        "x": 1133,
+        "y": 100,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "old-peachtree-publix",
+      "name": "Old Peachtree Rd",
+      "x": 1240,
+      "y": 180,
+      "lines": ["500"],
+      "label": {
+        "x": 1240,
+        "y": 220,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gwinnett-justice-center",
+      "name": "Justice & Admin Center",
+      "x": 1180,
+      "y": 520,
+      "lines": ["40"],
+      "label": {
+        "x": 1207,
+        "y": 520,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sugarloaf-five-forks",
+      "name": "Sugarloaf–Five Forks",
+      "x": 1180,
+      "y": 640,
+      "lines": ["40"],
+      "label": {
+        "x": 1207,
+        "y": 640,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "killian-hill-five-forks",
+      "name": "Killian Hill–Five Forks",
+      "x": 940,
+      "y": 960,
+      "lines": ["25"],
+      "label": {
+        "x": 967,
+        "y": 960,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-park-place",
+      "name": "West Park Place Blvd",
+      "x": 940,
+      "y": 1080,
+      "lines": ["25", "70"],
+      "label": {
+        "x": 965,
+        "y": 1104,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stonebridge-crossing",
+      "name": "Stonebridge Crossing",
+      "x": 860,
+      "y": 1160,
+      "lines": ["25"],
+      "label": {
+        "x": 860,
+        "y": 1200,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "snellville-wisteria",
+      "name": "Snellville, Wisteria Dr",
+      "x": 1180,
+      "y": 1000,
+      "lines": ["70"],
+      "label": {
+        "x": 1207,
+        "y": 1000,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "indian-creek",
+      "name": "Indian Creek MARTA",
+      "x": 400,
+      "y": 1220,
+      "lines": ["70"],
+      "label": {
+        "x": 373,
+        "y": 1220,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "10": ["doraville", "buford-hwy-beaver-ruin", "gwinnett-transit-center", "sugarloaf-mills"],
+    "50": ["doraville", "buford-hwy-beaver-ruin", "gwinnett-transit-center", "sugarloaf-mills"],
+    "20": ["doraville", "brook-hollow-norcross", "live-oak-jimmy-carter", "beaver-ruin-price"],
+    "35": ["doraville", "brook-hollow-norcross", "holcomb-peachtree-corners", "peachtree-forum"],
+    "30": [
+      "gwinnett-transit-center",
+      "steve-reynolds-beaver-ruin",
+      "lilburn-indian-trail",
+      "live-oak-jimmy-carter"
+    ],
+    "25": [
+      "gwinnett-transit-center",
+      "lilburn-indian-trail",
+      "killian-hill-five-forks",
+      "west-park-place",
+      "stonebridge-crossing"
+    ],
+    "40": [
+      "gwinnett-transit-center",
+      "sugarloaf-mills",
+      "gwinnett-justice-center",
+      "sugarloaf-five-forks"
+    ],
+    "500": ["sugarloaf-mills", "suwanee-lawrenceville-rd", "buford-mall", "old-peachtree-publix"],
+    "70": ["snellville-wisteria", "west-park-place", "indian-creek"]
+  },
+  "stationAliases": {
+    "id:1061": "doraville",
+    "id:2063": "brook-hollow-norcross",
+    "id:2084": "brook-hollow-norcross",
+    "id:3528": "holcomb-peachtree-corners",
+    "id:3582": "holcomb-peachtree-corners",
+    "id:3500": "peachtree-forum",
+    "id:1036": "buford-hwy-beaver-ruin",
+    "id:1090": "buford-hwy-beaver-ruin",
+    "id:1168": "buford-hwy-beaver-ruin",
+    "id:2000": "beaver-ruin-price",
+    "id:2050": "live-oak-jimmy-carter",
+    "id:2100": "live-oak-jimmy-carter",
+    "id:3063": "live-oak-jimmy-carter",
+    "id:3018": "steve-reynolds-beaver-ruin",
+    "id:3108": "steve-reynolds-beaver-ruin",
+    "id:3036": "lilburn-indian-trail",
+    "id:2523": "lilburn-indian-trail",
+    "id:2500": "gwinnett-transit-center",
+    "id:1000": "sugarloaf-mills",
+    "id:5038": "suwanee-lawrenceville-rd",
+    "id:5021": "suwanee-lawrenceville-rd",
+    "id:5047": "buford-mall",
+    "id:5000": "old-peachtree-publix",
+    "id:4048": "gwinnett-justice-center",
+    "id:4092": "gwinnett-justice-center",
+    "id:4070": "sugarloaf-five-forks",
+    "id:2574": "killian-hill-five-forks",
+    "id:2533": "killian-hill-five-forks",
+    "id:2548": "west-park-place",
+    "id:2560": "west-park-place",
+    "id:2553": "stonebridge-crossing",
+    "id:7000": "snellville-wisteria",
+    "id:7017": "indian-creek"
+  },
+  "badges": [
+    {
+      "line": "10",
+      "num": "10A",
+      "x": 620,
+      "y": 408,
+      "color": "#5A3F99",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "50",
+      "num": "10B",
+      "x": 650,
+      "y": 487,
+      "color": "#008B44",
+      "textColor": "#000000"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 613,
+      "y": 760,
+      "color": "#00BCF2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "35",
+      "num": "35",
+      "x": 433,
+      "y": 650,
+      "color": "#F15822",
+      "textColor": "#000000"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 727,
+      "y": 770,
+      "color": "#FFEF00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "25",
+      "num": "25",
+      "x": 853,
+      "y": 700,
+      "color": "#006098",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 1147,
+      "y": 440,
+      "color": "#AB0634",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "500",
+      "num": "50",
+      "x": 967,
+      "y": 290,
+      "color": "#D15E14",
+      "textColor": "#000000"
+    },
+    {
+      "line": "70",
+      "num": "70",
+      "x": 720,
+      "y": 1113,
+      "color": "#66C9BA",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 39,
+      "maxX": 1481,
+      "minY": 38,
+      "maxY": 1278
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -84.27971,
+    "refLonEast": -83.9951,
+    "refXWest": 160,
+    "refXEast": 1180,
+    "refLatNorth": 34.0945,
+    "refLatSouth": 33.7698,
+    "refYNorth": 100,
+    "refYSouth": 1220
+  },
+  "stationIndex": [
+    {
+      "id": "2000",
+      "schematicId": "beaver-ruin-price",
+      "name": "Beaver Ruin–Price Pl",
+      "lat": 33.94104,
+      "lon": -84.204012,
+      "lines": ["20"],
+      "platformIds": ["2000"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "brook-hollow-norcross",
+      "schematicId": "brook-hollow-norcross",
+      "name": "Brook Hollow",
+      "lat": 33.920797,
+      "lon": -84.214794,
+      "lines": ["20", "35"],
+      "platformIds": ["2063", "2084"],
+      "departureRouteIds": ["20", "35"]
+    },
+    {
+      "id": "buford-hwy-beaver-ruin",
+      "schematicId": "buford-hwy-beaver-ruin",
+      "name": "Buford Hwy–Beaver Ruin",
+      "lat": 33.944569,
+      "lon": -84.204422,
+      "lines": ["10", "50"],
+      "platformIds": ["1036", "1090", "1168"],
+      "departureRouteIds": ["10", "20", "50"]
+    },
+    {
+      "id": "5047",
+      "schematicId": "buford-mall",
+      "name": "Buford Mall Plaza",
+      "lat": 34.094463,
+      "lon": -84.011023,
+      "lines": ["500"],
+      "platformIds": ["5047"],
+      "departureRouteIds": ["500"]
+    },
+    {
+      "id": "1061",
+      "schematicId": "doraville",
+      "name": "Doraville MARTA",
+      "lat": 33.90314,
+      "lon": -84.27971,
+      "lines": ["10", "20", "35", "50"],
+      "platformIds": ["1061"],
+      "departureRouteIds": ["10", "20", "35", "50"]
+    },
+    {
+      "id": "2500",
+      "schematicId": "gwinnett-transit-center",
+      "name": "Gwinnett Transit Center",
+      "lat": 33.963169,
+      "lon": -84.131208,
+      "lines": ["10", "25", "30", "40", "50"],
+      "platformIds": ["2500"],
+      "departureRouteIds": ["10", "25", "30", "40", "50"]
+    },
+    {
+      "id": "holcomb-peachtree-corners",
+      "schematicId": "holcomb-peachtree-corners",
+      "name": "Holcomb Bridge Rd",
+      "lat": 33.958374,
+      "lon": -84.247764,
+      "lines": ["35"],
+      "platformIds": ["3528", "3582"],
+      "departureRouteIds": ["35"]
+    },
+    {
+      "id": "7017",
+      "schematicId": "indian-creek",
+      "name": "Indian Creek MARTA",
+      "lat": 33.769789,
+      "lon": -84.229669,
+      "lines": ["70"],
+      "platformIds": ["7017"],
+      "departureRouteIds": ["70"]
+    },
+    {
+      "id": "lilburn-indian-trail",
+      "schematicId": "lilburn-indian-trail",
+      "name": "Indian Trail, Lilburn",
+      "lat": 33.89485,
+      "lon": -84.1403,
+      "lines": ["25", "30"],
+      "platformIds": ["2523", "3036"],
+      "departureRouteIds": ["25", "30"]
+    },
+    {
+      "id": "gwinnett-justice-center",
+      "schematicId": "gwinnett-justice-center",
+      "name": "Justice & Admin Center",
+      "lat": 33.950637,
+      "lon": -83.995067,
+      "lines": ["40"],
+      "platformIds": ["4048", "4092"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "killian-hill-five-forks",
+      "schematicId": "killian-hill-five-forks",
+      "name": "Killian Hill–Five Forks",
+      "lat": 33.868454,
+      "lon": -84.094689,
+      "lines": ["25"],
+      "platformIds": ["2533", "2574"],
+      "departureRouteIds": ["25"]
+    },
+    {
+      "id": "suwanee-lawrenceville-rd",
+      "schematicId": "suwanee-lawrenceville-rd",
+      "name": "Lawrenceville-Suwanee Rd",
+      "lat": 34.041168,
+      "lon": -84.053721,
+      "lines": ["500"],
+      "platformIds": ["5021", "5038"],
+      "departureRouteIds": ["500"]
+    },
+    {
+      "id": "live-oak-jimmy-carter",
+      "schematicId": "live-oak-jimmy-carter",
+      "name": "Live Oak–Jimmy Carter",
+      "lat": 33.907341,
+      "lon": -84.204821,
+      "lines": ["20", "30"],
+      "platformIds": ["2050", "2100", "3063"],
+      "departureRouteIds": ["20", "30"]
+    },
+    {
+      "id": "5000",
+      "schematicId": "old-peachtree-publix",
+      "name": "Old Peachtree Rd",
+      "lat": 34.035467,
+      "lon": -83.989705,
+      "lines": ["500"],
+      "platformIds": ["5000"],
+      "departureRouteIds": ["500"]
+    },
+    {
+      "id": "7000",
+      "schematicId": "snellville-wisteria",
+      "name": "Snellville, Wisteria Dr",
+      "lat": 33.855787,
+      "lon": -84.012009,
+      "lines": ["70"],
+      "platformIds": ["7000"],
+      "departureRouteIds": ["70"]
+    },
+    {
+      "id": "steve-reynolds-beaver-ruin",
+      "schematicId": "steve-reynolds-beaver-ruin",
+      "name": "Steve Reynolds Blvd",
+      "lat": 33.92999,
+      "lon": -84.1471,
+      "lines": ["30"],
+      "platformIds": ["3018", "3108"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "2553",
+      "schematicId": "stonebridge-crossing",
+      "name": "Stonebridge Crossing",
+      "lat": 33.823702,
+      "lon": -84.118615,
+      "lines": ["25"],
+      "platformIds": ["2553"],
+      "departureRouteIds": ["25"]
+    },
+    {
+      "id": "1000",
+      "schematicId": "sugarloaf-mills",
+      "name": "Sugarloaf Mills",
+      "lat": 33.982845,
+      "lon": -84.084811,
+      "lines": ["10", "40", "50", "500"],
+      "platformIds": ["1000"],
+      "departureRouteIds": ["10", "40", "50", "500"]
+    },
+    {
+      "id": "4070",
+      "schematicId": "sugarloaf-five-forks",
+      "name": "Sugarloaf–Five Forks",
+      "lat": 33.922553,
+      "lon": -84.016912,
+      "lines": ["40"],
+      "platformIds": ["4070"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "3500",
+      "schematicId": "peachtree-forum",
+      "name": "The Forum",
+      "lat": 33.976678,
+      "lon": -84.218486,
+      "lines": ["35"],
+      "platformIds": ["3500"],
+      "departureRouteIds": ["35"]
+    },
+    {
+      "id": "west-park-place",
+      "schematicId": "west-park-place",
+      "name": "West Park Place Blvd",
+      "lat": 33.82119,
+      "lon": -84.12112,
+      "lines": ["25", "70"],
+      "platformIds": ["2548", "2560"],
+      "departureRouteIds": ["25", "70"]
+    }
+  ]
+}

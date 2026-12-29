@@ -50,6 +50,7 @@ jobs:
         # D1 is read here for applied feed hashes and interchange peers, never written.
         env:
           FEED_FLIXBUS_API_KEY: ${{ secrets.FEED_FLIXBUS_API_KEY }}
+          FEED_AC_TRANSIT_API_KEY: ${{ secrets.FEED_AC_TRANSIT_API_KEY }}
           FEED_WMATA_API_KEY: ${{ secrets.FEED_WMATA_API_KEY }}
           FEED_RMWB_API_KEY: ${{ secrets.FEED_RMWB_API_KEY }}
           FEED_RIDE_CK_API_TOKEN: ${{ secrets.FEED_RIDE_CK_API_TOKEN }}

@@ -175,6 +175,16 @@ export const StationServiceConfigSchema = Schema.Struct({
    * in for a departure while the line lists none.
    */
   turnaroundLineIds: Schema.optional(Schema.NonEmptyArray(Schema.String)),
+  /**
+   * The one feed kind this mode's boards read, where the agency's other arrival feeds would answer
+   * wrongly or cost more. Those still serve routes and Nearby.
+   */
+  boardFeed: Schema.optional(Schema.Literal("station_departures")),
+  /**
+   * Nearby and Saved list this mode's stations instead of its routes, for boards that say
+   * what a route card can't, such as a cancelled sailing.
+   */
+  nearbyCards: Schema.optional(Schema.Literal(true)),
 });
 export type StationServiceConfig = Schema.Schema.Type<typeof StationServiceConfigSchema>;
 
@@ -251,6 +261,8 @@ export const FeedAuthSchema = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("header"),
     headerName: NonBlankStringSchema,
+    /** Sent before the secret, for a stored key without it. Absent sends the secret as it is. */
+    scheme: Schema.optional(Schema.Literal("Bearer")),
     secretName: Schema.optional(NonBlankStringSchema),
   }),
   Schema.Struct({
@@ -315,6 +327,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("tripspark"),
   /** Per-stop boards of a TripSpark (Trapeze) InfoWeb trip planner, joined to published schedules. */
   Schema.Literal("infoweb"),
+  /** Per-stop boards of a CoachTracker rider site, joined to published schedules. */
+  Schema.Literal("coachtracker_boards"),
   /** One HTML arrivals page per stop, joined to published schedules. */
   Schema.Literal("arrival_pages"),
   /** Live countdowns asked for one route at one stop, joined to published schedules. */
@@ -322,6 +336,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("fleet_integrations"),
   /** Per-terminal ferry sailing boards keyed by operator terminal codes. */
   Schema.Literal("ferry_sailing_boards"),
+  /** A ferry timetable, its cancellations and the live fleet, joined by terminal and time. */
+  Schema.Literal("ferry_vessel_sailings"),
 ]);
 export type RealtimeFeedKind = Schema.Schema.Type<typeof RealtimeFeedKindSchema>;
 
@@ -329,11 +345,16 @@ export type RealtimeFeedKind = Schema.Schema.Type<typeof RealtimeFeedKindSchema>
 export const RealtimeVehicleFieldSchema = Schema.Union([
   Schema.Literal("speed"),
   Schema.Literal("occupancy_status"),
+  /** For a feed that doesn't count from the first stop of the vehicle's own route. */
+  Schema.Literal("current_stop_sequence"),
 ]);
 export type RealtimeVehicleField = Schema.Schema.Type<typeof RealtimeVehicleFieldSchema>;
 
-/** How a vehicle feed's duplicate fixes of one trip are reduced to one. */
-export const DuplicateVehicleFixesSchema = Schema.Literal("collapse-by-trip");
+/**
+ * How a feed's duplicate vehicle fixes are reduced. `collapse-by-trip` keeps one fix per trip.
+ * `current-leg` drops a through vehicle's listing on a line it is not running now.
+ */
+export const DuplicateVehicleFixesSchema = Schema.Literals(["collapse-by-trip", "current-leg"]);
 export type DuplicateVehicleFixes = Schema.Schema.Type<typeof DuplicateVehicleFixesSchema>;
 
 /**
@@ -393,6 +414,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("tripshot-rider-notices"),
   Schema.Literal("service-message-list"),
   Schema.Literal("bustime-service-bulletins"),
+  Schema.Literal("scored-service-alerts"),
   Schema.Literal("peak-transit-notices"),
   Schema.Literal("etaspot-announcements"),
   Schema.Literal("downtowner-announcements"),
@@ -402,6 +424,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("simplify-transit-alerts"),
   Schema.Literal("gtfs-alert-list"),
   Schema.Literal("flagged-service-alerts"),
+  Schema.Literal("etransit-service-alerts"),
   Schema.Literal("eum-search-advisories"),
   Schema.Literal("rendered-advisory-board"),
   Schema.Literal("attribute-advisories"),
@@ -447,6 +470,8 @@ export type WebAlertParser = Schema.Schema.Type<typeof WebAlertParserSchema>;
 const AlertWireFormatSchema = Schema.Union([Schema.Literal("protobuf"), Schema.Literal("json")]);
 
 const JsonKeysSchema = Schema.Literal("pascal-case");
+/** Trip and vehicle feeds also read eTransit rider JSON, which is not GTFS-RT JSON at all. */
+const FeedJsonKeysSchema = Schema.Union([JsonKeysSchema, Schema.Literal("etransit")]);
 
 /** Timestamp semantics for non-standard JSON alert feeds. */
 export const JsonAlertTimestampModeSchema = Schema.Union([
@@ -456,6 +481,18 @@ export const JsonAlertTimestampModeSchema = Schema.Union([
 export type JsonAlertTimestampMode = Schema.Schema.Type<typeof JsonAlertTimestampModeSchema>;
 
 const RssMaxAgeMinutesSchema = Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 525_600 }));
+/** Anchored at both ends, so a pattern for `801` never takes `1801`. */
+const RouteIdPatternSchema = Schema.String.check(
+  Schema.makeFilter((pattern) => {
+    try {
+      new RegExp(pattern, "u");
+    } catch {
+      return "must be a valid regular expression";
+    }
+    return /^\^.+\$$/.test(pattern) ? undefined : "must start with ^ and end with $";
+  }),
+);
+
 const IncidentIdentityPatternSchema = Schema.String.check(
   Schema.makeFilter((pattern) => {
     if (pattern.length > 256) {
@@ -628,6 +665,8 @@ const NoticeBlocksSchema = Schema.Struct({
   labelledDates: Schema.optional(Schema.Literal(true)),
   /** Reads route names, resolved through `routeNames`, from the lines above `Start Date:`. */
   routeLine: Schema.optional(Schema.Literal(true)),
+  /** Starts the line that lists a notice's routes, resolved through `routeNames`. */
+  routeLabel: Schema.optional(NonBlankStringSchema),
   /** The response is a bare fragment, led by a `start | served | end` comment. */
   fragment: Schema.optional(Schema.Literal(true)),
   /** Moves notices published longer ago to the `notice-blocks-archive` category. */
@@ -767,6 +806,10 @@ export const AlertSourceSchema = Schema.Union([
     type: Schema.Literal("gtfs-rt"),
     idNamespace: Schema.optional(FeedNamespaceSchema),
     ignoredStopIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+    /** Every stop ID the feed publishes → the timetable's, for a feed that numbers stops its own way. */
+    stopIdMap: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+    /** Route IDs, as published, that stand for the whole network. A notice naming one is network-wide. */
+    networkRouteIds: Schema.optional(NonEmptyStringArraySchema),
     stopIdAliases: Schema.optional(Schema.Literal("static-code")),
     url: HttpUrlSchema,
     descriptionField: Schema.optional(
@@ -831,12 +874,18 @@ export const AlertSourceSchema = Schema.Union([
     systemRouteIds: Schema.optional(NonEmptyStringArraySchema),
     /** InfoWeb stops whose boards together list every line, for a planner with no notice list. */
     boardStopIds: Schema.optional(NonEmptyStringArraySchema),
+    /** Vendor route setting id to static route id, or null for a route outside the feed. */
+    routeIds: Schema.optional(
+      Schema.Record(NonBlankStringSchema, Schema.NullOr(NonBlankStringSchema)),
+    ),
     /** Station aliases read from notice headlines, keyed by feed stop ID. */
     stopNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
     sessionTokenArgument: Schema.optional(
       Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 8 })),
     ),
     excludedNewsIds: Schema.optional(NonEmptyStringArraySchema),
+    /** This agency's route IDs in a list several agencies share. A notice only about others is left out. */
+    routeIdPattern: Schema.optional(RouteIdPatternSchema),
     /** Standing location notices represented by static topology, not live disruptions. */
     excludedDescriptionPrefixes: Schema.optional(NonEmptyStringArraySchema),
     /** Drop stop-list summaries only when detailed notices cover their scope and period. */
@@ -874,6 +923,9 @@ export const AlertSourceSchema = Schema.Union([
         source.parser !== "tripspark-advisories"
       )
         return { path: ["parser"], issue: "TripSpark options require tripspark-advisories" };
+      if (source.routeIdPattern !== undefined && source.parser !== "gtfs-alert-list") {
+        return { path: ["routeIdPattern"], issue: "requires gtfs-alert-list" };
+      }
       if (
         (source.excludedDescriptionPrefixes || source.redundantSummaryPrefixes) &&
         source.parser !== "i3-service-status"
@@ -970,7 +1022,10 @@ export const AlertSourceSchema = Schema.Union([
      * own name, for one that also refuses an empty name.
      */
     runtimeUserAgent: Schema.optional(Schema.Union([Schema.Boolean, Schema.Literal("named")])),
-    /** Drop notices another source publishes with the same wording, period and routes. */
+    /**
+     * Drop notices another source publishes with the same wording, period and routes. One that
+     * gives no period or routes needs a copy in force now, and always stays when severe.
+     */
     omitRepublishedNotices: Schema.optional(Schema.Boolean),
     /** Operator-published route names used by heading-led and service announcement boards. */
     routeNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
@@ -1054,12 +1109,23 @@ export const AlertSourceSchema = Schema.Union([
         return { path: ["timeZone"], issue: "is only valid for notice-blocks and notice-list" };
       if (isDeclared && source.coverage !== "partial")
         return { path: ["coverage"], issue: `must be partial for ${source.parser}` };
+      // The shared copy of a page is kept without the token this request needs.
+      if (source.noticeList?.request && source.pollIntervalSeconds !== undefined)
+        return { path: ["noticeList", "request"], issue: "can't use pollIntervalSeconds" };
       if (source.noticeList?.routes !== undefined && source.routeNames === undefined)
         return { path: ["noticeList", "routes"], issue: "requires routeNames" };
       if (source.noticeBlocks?.routes !== undefined && source.routeNames === undefined)
         return { path: ["noticeBlocks", "routes"], issue: "requires routeNames" };
       if (source.noticeBlocks?.titleRoutes && source.routeNames === undefined)
         return { path: ["noticeBlocks", "titleRoutes"], issue: "requires routeNames" };
+      if (source.noticeBlocks?.routeLabel) {
+        const { routes, titleRoutes, routeLine } = source.noticeBlocks;
+        if (source.routeNames === undefined || routes || titleRoutes || routeLine)
+          return {
+            path: ["noticeBlocks", "routeLabel"],
+            issue: "requires routeNames, without routes, titleRoutes or routeLine",
+          };
+      }
       if (source.noticeBlocks?.routeLine) {
         const { labelledDates, routes, titleRoutes } = source.noticeBlocks;
         if (source.routeNames === undefined || !labelledDates || routes || titleRoutes)
@@ -1149,6 +1215,18 @@ const realtimeFeedCommonFields = {
   devProxyPrefix: Schema.optional(NonBlankStringSchema),
 };
 
+const IdSuffixPatternSchema = NonBlankStringSchema.check(
+  Schema.makeFilter((value) => {
+    try {
+      return value.endsWith("$") && !new RegExp(value, "u").test("")
+        ? undefined
+        : "must match a nonempty trailing suffix";
+    } catch {
+      return "must be a valid regular expression ending in $";
+    }
+  }),
+);
+
 const IdPrefixPatternSchema = NonBlankStringSchema.check(
   Schema.makeFilter((value) => {
     try {
@@ -1184,9 +1262,26 @@ const StopIdOverridesSchema = Schema.Record(NonBlankStringSchema, NonBlankString
   }),
 );
 
+/** A publisher that pushes GTFS-RT frames over a WebSocket instead of serving a file. */
+export const SocketFeedSchema = Schema.Struct({
+  /** Sent as JSON once the socket opens. */
+  subscribe: Schema.Record(
+    NonBlankStringSchema,
+    Schema.Union([Schema.String, Schema.Finite, Schema.Boolean, Schema.Array(Schema.String)]),
+  ),
+  /** Ends the vehicle ID of each entry that only copies the timetable. Those are left out. */
+  timetableCopySuffix: Schema.optional(NonBlankStringSchema),
+});
+export type SocketFeed = Schema.Schema.Type<typeof SocketFeedSchema>;
+
+const socketFeedField = {
+  /** Read `url` as a WebSocket. Every feed on that URL shares one connection. */
+  socket: Schema.optional(SocketFeedSchema),
+};
+
 const gtfsRtFeedFields = {
-  /** JSON published with PascalCase keys; declare with `format: "json"`. */
-  jsonKeys: Schema.optional(JsonKeysSchema),
+  /** JSON published with PascalCase keys or as eTransit rider documents; declare with `format: "json"`. */
+  jsonKeys: Schema.optional(FeedJsonKeysSchema),
   completeTripUpdates: Schema.optional(Schema.Literal(true)),
   /** A published `stop_sequence` of 0 is the trip's first call, not a missing value. */
   stopSequenceZero: Schema.optional(Schema.Literal("published")),
@@ -1212,11 +1307,21 @@ const gtfsRtFeedFields = {
   idNamespace: Schema.optional(FeedNamespaceSchema),
   /** Explicit media type for a GTFS-RT feed's Accept request header. */
   accept: Schema.optional(FeedAcceptSchema),
-  /** Resolve trip directions from static membership when vendor descriptors are unreliable. */
+  /**
+   * Resolve every trip's direction from the timetable, reading D1 for trips the bundled index
+   * lacks. Vehicles take a known trip's direction without it.
+   */
   tripDirectionSource: Schema.optional(Schema.Literal("static")),
   /** Take each route from the static trip, for a feed whose `route_id` comes from another export. */
   routeIdSource: Schema.optional(Schema.Literal("trip")),
-  /** Collapse duplicate upstream vehicle fixes that report the same trip. Opt-in. */
+  /**
+   * For a feed that lists an extra run, or its cancellation, under the scheduled trip's ID and
+   * gives its own ID, the same one plus this suffix, only in `trip_properties`. Core lists each
+   * run under its own ID and finds its static facts without the suffix. Opt-in, declared on
+   * both feeds.
+   */
+  duplicateTripIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
+  /** Reduce one vehicle's duplicate fixes. Opt-in. */
   duplicateVehicleFixes: Schema.optional(DuplicateVehicleFixesSchema),
   /**
    * GTFS-RT alerts feed whose active `NO_SERVICE` alerts name cancelled trips in
@@ -1342,6 +1447,38 @@ const ferrySailingBoardsFeedSchema = Schema.Struct({
   }),
 );
 
+const ferryVesselSailingsFeedSchema = Schema.Struct({
+  ...realtimeFeedCommonFields,
+  ...unsupportedAcceptField,
+  kind: Schema.Literal("ferry_vessel_sailings"),
+  format: Schema.Literal("json"),
+  timeZone: TimeZoneSchema,
+  /** Curated operator terminal ID → GTFS stop ID. */
+  terminals: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+  /** Curated operator routes, the terminals each serves, and what its boats call it. */
+  routes: Schema.Array(
+    Schema.Struct({
+      id: NonBlankStringSchema,
+      name: NonBlankStringSchema,
+      terminals: Schema.Array(NonBlankStringSchema).check(Schema.isMinLength(2)),
+      vesselRoutes: Schema.Array(NonBlankStringSchema),
+    }),
+  ).check(Schema.isMinLength(1)),
+  /** Seed-generated route, direction and headsign per terminal pair. */
+  legs: FerrySailingLegIndexSchema,
+  /** Seed-generated rider-facing terminal names. */
+  terminalNames: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+}).check(
+  Schema.makeFilter((feed) => {
+    if (!feed.url.includes("{document}"))
+      return { path: ["url"], issue: "must include the {document} placeholder" };
+    const unknown = feed.routes
+      .flatMap((route) => route.terminals)
+      .find((terminal) => feed.terminals[terminal] === undefined);
+    return unknown ? { path: ["routes"], issue: `terminal ${unknown} is not declared` } : undefined;
+  }),
+);
+
 /** Field paths are dot-separated object keys; arrays are selected explicitly. */
 export const StationDeparturesResponseMappingSchema = Schema.Struct({
   networkStations: Schema.optional(
@@ -1378,6 +1515,26 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   realtimePresenceField: Schema.optional(NonBlankStringSchema),
   /** A call is live only when this field holds something; the others stay as timetable calls. */
   realtimeMarkerField: Schema.optional(NonBlankStringSchema),
+  /**
+   * A delay in words, for a board whose `timeField` leaves the delay out: "On Time" or "5 min".
+   * A call at `cancelledMinutes` is cancelled.
+   */
+  delayStatus: Schema.optional(
+    Schema.Struct({
+      field: NonBlankStringSchema,
+      cancelledMinutes: Schema.optional(PositiveFiniteNumberSchema),
+    }),
+  ),
+  /**
+   * Fields read after `routeIdField`, in order, when its route doesn't serve the stop. For a board
+   * that names a through train by the line it came from. Requires `routeAliases`.
+   */
+  routeFallbackFields: Schema.optional(NonEmptyStringArraySchema),
+  /**
+   * The answer is one object with a single, changing key that holds a list of groups, each an
+   * object of departure lists. Every departure is read as one flat list.
+   */
+  keyedGroups: Schema.optional(Schema.Literal(true)),
   /** Marker values that name no tracked vehicle; a call holding one is a timetable call too. */
   untrackedPattern: Schema.optional(IncidentIdentityPatternSchema),
   routesPath: NonBlankStringSchema,
@@ -1395,6 +1552,10 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   offRouteField: Schema.optional(NonBlankStringSchema),
   stopClosedField: Schema.optional(NonBlankStringSchema),
   terminalField: Schema.optional(NonBlankStringSchema),
+  /** `terminalField` words that say the trip ends here, for a publisher with no flag. */
+  terminalPattern: Schema.optional(IncidentIdentityPatternSchema),
+  /** The row's own station name: a trip signed for it ends here. */
+  terminalStationField: Schema.optional(NonBlankStringSchema),
   /** The field and value of an answer that says nothing leaves soon and so has no `routesPath`. */
   emptyAnswer: Schema.optional(
     Schema.Struct({ field: NonBlankStringSchema, value: NonBlankStringSchema }),
@@ -1424,6 +1585,8 @@ const stationDeparturesFeedSchema = Schema.Struct({
   bodyTemplate: Schema.optional(Schema.Record(NonBlankStringSchema, Schema.String)),
   dateTimezone: Schema.optional(TimeZoneSchema),
   requestStopIdPattern: Schema.optional(IncidentIdentityPatternSchema),
+  /** Static stop ID to the station name the publisher asks for, in place of the ID in `{stopId}`. */
+  requestStopNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   /**
    * Terminal platforms that a line's trips leave from, the only ones this feed asks about. While
    * one lists trips, the bulk feed's calls for that line at the station stay off the card. The end
@@ -1473,7 +1636,8 @@ const stationDeparturesFeedSchema = Schema.Struct({
   ),
   /**
    * One request asks for several stops, comma-separated in `{stopId}`, and one flat list answers.
-   * A stop the answer doesn't name was not read, so its last board stays up as stale.
+   * A stop the answer doesn't name was not read, so its last board stays up as stale. A publisher
+   * that lists no stops states instead, in `completeWhen`, that it answered for every stop.
    */
   stopBatch: Schema.optional(
     Schema.Struct({
@@ -1481,9 +1645,23 @@ const stationDeparturesFeedSchema = Schema.Struct({
       /** The field of each departure that names its stop. */
       stopField: NonBlankStringSchema,
       /** The list of stops the publisher answered for, and the field that names each. */
-      answeredPath: NonBlankStringSchema,
-      answeredField: NonBlankStringSchema,
-    }),
+      answeredPath: Schema.optional(NonBlankStringSchema),
+      answeredField: Schema.optional(NonBlankStringSchema),
+      /** The value that a complete answer holds, such as an error code of "0". */
+      completeWhen: Schema.optional(
+        Schema.Struct({ path: NonBlankStringSchema, value: NonBlankStringSchema }),
+      ),
+    }).check(
+      Schema.makeFilter((batch) =>
+        batch.completeWhen
+          ? batch.answeredPath || batch.answeredField
+            ? { path: ["completeWhen"], issue: "replaces answeredPath and answeredField" }
+            : undefined
+          : batch.answeredPath && batch.answeredField
+            ? undefined
+            : { path: ["answeredPath"], issue: "needs answeredField, or completeWhen instead" },
+      ),
+    ),
   ),
   responseMapping: Schema.optional(StationDeparturesResponseMappingSchema),
   requestsPerMinute: Schema.optional(
@@ -1507,6 +1685,24 @@ const stationDeparturesFeedSchema = Schema.Struct({
       return { path: ["pageToken", "url"], issue: "must share the feed's origin" };
     if (feed.pageToken && !feed.responseMapping)
       return { path: ["pageToken"], issue: "requires responseMapping" };
+    if (feed.requestStopNames && (feed.requestStopIdPattern || !feed.responseMapping))
+      return {
+        path: ["requestStopNames"],
+        issue: "requires responseMapping, without requestStopIdPattern",
+      };
+    if (feed.responseMapping?.routeFallbackFields && !feed.responseMapping.routeAliases)
+      return {
+        path: ["responseMapping", "routeFallbackFields"],
+        issue: "requires routeAliases",
+      };
+    if (
+      feed.responseMapping?.keyedGroups &&
+      (feed.responseMapping.routesPath !== "$" || feed.responseMapping.departuresField !== "$")
+    )
+      return {
+        path: ["responseMapping", "keyedGroups"],
+        issue: "requires routesPath and departuresField to be $",
+      };
     const { timeFormat, timeZone, dateField } = feed.responseMapping ?? {};
     if (
       feed.addsToTripFeed &&
@@ -1527,6 +1723,10 @@ const stationDeparturesFeedSchema = Schema.Struct({
         path: ["responseMapping", "untrackedPattern"],
         issue: "requires realtimeMarkerField",
       };
+    if (feed.responseMapping?.terminalPattern && !feed.responseMapping.terminalField)
+      return { path: ["responseMapping", "terminalPattern"], issue: "requires terminalField" };
+    if (feed.responseMapping?.terminalStationField && !feed.responseMapping.headsignField)
+      return { path: ["responseMapping", "terminalStationField"], issue: "requires headsignField" };
     if (dateField !== undefined && timeFormat !== "clock-12h")
       return { path: ["responseMapping", "dateField"], issue: "is for clock-12h times only" };
     if (timeFormat === "clock-12h" && !timeZone)
@@ -1558,6 +1758,11 @@ const etaspotFields = {
   stopIdAliases: Schema.optional(Schema.Literals(["static-code", "static-id"])),
   /** ETA SPOT stop number to static stop_id, where the declared join misses or is wrong. */
   stopIdOverrides: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+  /**
+   * Drops estimates further than this from their row's timetable time, early or late. For a tenant
+   * whose parked buses stay logged on and read as minutes away from a trip hours off.
+   */
+  maxScheduleOffsetMinutes: Schema.optional(Schema.Int.check(Schema.isGreaterThan(0))),
 };
 
 export const RealtimeFeedConfigSchema = Schema.Union([
@@ -1611,6 +1816,16 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     routes: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
     /** Peak stop ID to static stop ID. */
     stops: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /**
+     * For a route that runs two ways: Peak route ID to the direction at each Peak stop the
+     * timetable serves one way only. The route's other stops get no direction.
+     */
+    stopDirections: Schema.optional(
+      Schema.Record(
+        NonBlankStringSchema,
+        Schema.Record(NonBlankStringSchema, Schema.Literals([0, 1])),
+      ),
+    ),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
@@ -1618,8 +1833,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     kind: Schema.Literal("cadavl_swiv"),
     format: Schema.Literal("json"),
     timeZone: TimeZoneSchema,
-    /** Seed-generated: static stop_id to SWIV `idPointArret`. */
-    stopMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** Seed-generated: static stop_id to SWIV `idPointArret`, or to each of them. */
+    stopMap: Schema.Record(
+      NonBlankStringSchema,
+      Schema.Union([NonBlankStringSchema, Schema.NonEmptyArray(NonBlankStringSchema)]),
+    ),
     /** Seed-generated: SWIV `idLigne` to static route_id. */
     lineMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
     /** SWIV `mnemo` to static route_id, for a line that neither id nor short name joins. */
@@ -1706,10 +1924,29 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
+    kind: Schema.Literal("coachtracker_boards"),
+    format: Schema.Literal("json"),
+    /** Tracker route ID to static route ID. Other routes on a board are left out. */
+    routeMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** Static stop ID to tracker stop. Only listed stops have a board. */
+    stops: Schema.Record(
+      NonBlankStringSchema,
+      Schema.Struct({
+        id: NonBlankStringSchema,
+        /** Tracker routes that use this stop, where one tracker stop covers both directions. */
+        routes: Schema.optional(Schema.Array(NonBlankStringSchema)),
+      }),
+    ),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
     kind: Schema.Literal("arrival_pages"),
     format: Schema.Literal("html"),
     /** Zone of the page's times. */
     timeZone: TimeZoneSchema,
+    /** `bus-listing` for pages that list tracked buses without naming their trips. */
+    layout: Schema.optional(Schema.Literal("bus-listing")),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
@@ -1870,10 +2107,25 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...unsupportedAcceptField,
     kind: Schema.Literal("swiftly"),
     format: Schema.Literal("json"),
+    /**
+     * The vendor repeats the timetable as its estimate wherever a trip waits to depart, so those
+     * calls are marked as timetable times. `timetable-trip` also marks the trip's later stops, for
+     * a feed that keeps projecting them from the timetable until it sees the vehicle leave.
+     */
+    originEstimates: Schema.optional(Schema.Literals(["timetable", "timetable-trip"])),
+    /** Keeps the calls of trips no vehicle is tracked on, marked as timetable times. */
+    untrackedTrips: Schema.optional(Schema.Literal("timetable")),
+    /** The static feed's pattern of the same name, for live route ids that carry the version too. */
+    stripRouteIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
+    /** The schedule's stop ids are the vendor's stop codes, not its stop ids. */
+    stopIdSource: Schema.optional(Schema.Literal("code")),
+    /** Vendor stop id → the schedule's stop id, for a stop whose code differs between the two. */
+    stopIdOverrides: Schema.optional(StopIdOverridesSchema),
     /** The feed numbers every route's directions the opposite way to the schedule. */
     directionsReversed: Schema.optional(Schema.Literal(true)),
   }),
   ferrySailingBoardsFeedSchema,
+  ferryVesselSailingsFeedSchema,
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
@@ -1912,12 +2164,35 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...gtfsRtFeedFields,
+    ...socketFeedField,
     kind: Schema.Literal("vehicle_positions"),
-  }),
+    /**
+     * The trip feed's `stripTripIdSuffixPattern`, so vehicles find their timetable direction.
+     * Opt-in.
+     */
+    stripTripIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
+  }).check(
+    Schema.makeFilter((feed) =>
+      feed.stripTripIdSuffixPattern &&
+      (feed.tripDirectionSource ||
+        feed.routeIdSource ||
+        feed.duplicateTripIdSuffixPattern ||
+        feed.tripDirectionExtension ||
+        feed.vehicleTripSource)
+        ? {
+            path: ["stripTripIdSuffixPattern"],
+            issue: "can't be combined with another source of a vehicle's trip or direction",
+          }
+        : undefined,
+    ),
+  ),
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...gtfsRtFeedFields,
+    ...socketFeedField,
     kind: Schema.Literal("trip_updates"),
+    /** For a feed too large to arrive within the default 2 seconds. Riders wait this long. Opt-in. */
+    ...requestTimeoutField,
     /**
      * For an operator that refuses some of Cloudflare's data centres: a refused board lists
      * the last complete read any other one made, marked stale. Opt-in.
@@ -2005,11 +2280,58 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     tripJoin: Schema.optional(Schema.Literal("stops-and-time")),
     /**
+     * For a feed whose trip IDs are the static ones apart from a suffix that changes with the
+     * calendar: finds each trip's static facts without it. Opt-in, declared on both feeds.
+     */
+    stripTripIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
+    /**
      * For a feed whose trip IDs and stop sequences are the static ones but whose stop IDs come
      * from another export: places a call by its trip's published stop at that sequence. A call
      * it can't place is left out and marks the boards it may belong to partial. Opt-in.
      */
     stopJoin: Schema.optional(Schema.Literal("trip-sequence")),
+    /**
+     * For a feed that lists each trip to its end, but reports a vehicle between trips as one
+     * lone call under the trip it finished: names that call by the trip its block starts there.
+     * Opt-in; reseed after declaring it.
+     */
+    loneCallJoin: Schema.optional(
+      Schema.Struct({
+        by: Schema.Literal("block"),
+        timeZone: TimeZoneSchema,
+        /**
+         * Station boards also list the block's next departures while the vehicle is still on an
+         * earlier trip, marked as timetable times. Needs a `vehicle_positions` feed.
+         */
+        listsNextDepartures: Schema.optional(Schema.Literal(true)),
+      }),
+    ),
+    /**
+     * Station boards list a block's next departures as `loneCallJoin.listsNextDepartures` does, for
+     * a feed that keeps each call under its own trip, so none is renamed. The seed files the blocks
+     * of these routes alone. Opt-in; reseed after declaring it.
+     */
+    nextBlockDepartures: Schema.optional(
+      Schema.Struct({
+        timeZone: TimeZoneSchema,
+        routeIds: Schema.Array(NonBlankStringSchema).check(Schema.isMinLength(1)),
+      }),
+    ),
+    /**
+     * For a feed that lists a trip only once it is about to run, where no update means on schedule:
+     * station boards also list the timetabled calls of trips the feed doesn't name, marked as
+     * timetable times. Needs the timetable's trip IDs. Opt-in; reseed after declaring it.
+     */
+    untrackedTrips: Schema.optional(Schema.Literal("timetable")),
+    /**
+     * With `untrackedTrips`, for an operator that cancels trains only in an alert's wording: a
+     * train a current alert plainly says will not run gets no timetable row. `url` is the GTFS-RT
+     * alerts feed, read with this feed's auth. `tripNumberPattern` captures the train's number in
+     * a trip ID.
+     */
+    cancelledTrainNotices: Schema.optional(
+      Schema.Struct({ url: HttpUrlSchema, tripNumberPattern: IncidentIdentityPatternSchema }),
+    ),
     /**
      * With `drop`, a trip outside the published schedule dates needs a tracked vehicle, a
      * stated delay or a feed-published offset. It hides unproven live trips too. Opt-in.
@@ -2026,6 +2348,58 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     Schema.makeFilter((feed) => {
       if (feed.stopJoin && (feed.tripJoin || feed.stopIdAliases))
         return { path: ["stopJoin"], issue: "can't be combined with tripJoin or stopIdAliases" };
+      if (
+        feed.loneCallJoin &&
+        (feed.tripJoin ||
+          feed.stopJoin ||
+          feed.stripTripIdSuffixPattern ||
+          feed.completeTripUpdates ||
+          feed.idNamespace)
+      )
+        return {
+          path: ["loneCallJoin"],
+          issue: "can't be combined with another join, completeTripUpdates or idNamespace",
+        };
+      if (
+        feed.nextBlockDepartures &&
+        (feed.loneCallJoin ||
+          feed.tripJoin ||
+          feed.stripTripIdSuffixPattern ||
+          feed.duplicateTripIdSuffixPattern ||
+          feed.idNamespace)
+      )
+        return {
+          path: ["nextBlockDepartures"],
+          issue: "requires the feed's trip IDs to be the timetable's, without loneCallJoin",
+        };
+      if (
+        feed.untrackedTrips &&
+        (feed.nextBlockDepartures ||
+          feed.loneCallJoin ||
+          feed.tripJoin ||
+          feed.stripTripIdSuffixPattern ||
+          feed.duplicateTripIdSuffixPattern ||
+          feed.idNamespace)
+      )
+        return {
+          path: ["untrackedTrips"],
+          issue: "requires the feed's trip IDs to be the timetable's, without block departures",
+        };
+      if (feed.cancelledTrainNotices && !feed.untrackedTrips)
+        return { path: ["cancelledTrainNotices"], issue: "requires untrackedTrips" };
+      if (
+        feed.stripTripIdSuffixPattern &&
+        (feed.tripJoin || feed.stopJoin || feed.tripDirectionSource || feed.routeIdSource)
+      )
+        return {
+          path: ["stripTripIdSuffixPattern"],
+          issue: "can't be combined with tripJoin, stopJoin, tripDirectionSource or routeIdSource",
+        };
+      if (feed.duplicateTripIdSuffixPattern && (feed.tripJoin || feed.stripTripIdSuffixPattern))
+        return {
+          path: ["duplicateTripIdSuffixPattern"],
+          issue: "can't be combined with tripJoin or stripTripIdSuffixPattern",
+        };
       if (
         feed.unstartedTrips &&
         feed.scheduleOnlyPredictions !== "drop" &&
@@ -2103,6 +2477,15 @@ export const StaticGtfsFeedSchema = Schema.Struct({
   stopIdRewrite: Schema.optional(
     Schema.Struct({ pattern: IdPrefixPatternSchema, replacement: NonBlankStringSchema }),
   ),
+  /** Stores each stop under its public `stop_code`, for a live source that names stops by it. */
+  stopIdField: Schema.optional(Schema.Literal("stop_code")),
+  /** Files direction, final stop and headsign without this suffix. Declare it on the trip feed too. */
+  stripTripIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
+  /**
+   * Drops the version a publisher adds to every route id at each service change, so stored, saved
+   * and alert route ids stay the same. Declare it on the Swiftly feed too.
+   */
+  stripRouteIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
   name: Schema.optional(NonBlankStringSchema),
   url: HttpUrlSchema,
   cacheFileName: Schema.optional(NonBlankStringSchema),
@@ -2124,6 +2507,14 @@ export const StaticGtfsFeedSchema = Schema.Struct({
   ),
   passio: Schema.optional(
     Schema.Struct({ userId: NonBlankStringSchema, timeZone: TimeZoneSchema }),
+  ),
+  /** Builds the archive from a MyRide rider site's route map, for an operator with no GTFS. */
+  tripspark: Schema.optional(
+    Schema.Struct({
+      timeZone: TimeZoneSchema,
+      /** As on the site's `tripspark` realtime feed. */
+      sessionTokenArgument: Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 8 })),
+    }),
   ),
   stationTimetables: Schema.optional(
     Schema.Struct({
@@ -2147,6 +2538,7 @@ export const StaticGtfsFeedSchema = Schema.Struct({
       feed.requestProfile ||
       feed.zenbus ||
       feed.passio ||
+      feed.tripspark ||
       feed.samsaraStations)
       ? {
           path: ["auth"],
@@ -2166,6 +2558,8 @@ export const StaticTopologySourceSchema = Schema.Struct({
         id: NonBlankStringSchema,
         shortName: NonBlankStringSchema,
         longName: NonBlankStringSchema,
+        /** Timetable stops the service calls at, so boards there keep its departures. */
+        stopIds: Schema.optional(NonEmptyStringArraySchema),
       }),
     ),
   ),
@@ -2379,6 +2773,11 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
     kind: AlertKindSchema,
     severity: SeveritySchema,
     serviceChange: Schema.optional(AlertServiceChangeSchema),
+    /**
+     * The only routes this wording is about. Used when the notice selects no route, trip or stop
+     * and nothing it says reaches the whole network.
+     */
+    routeIds: Schema.optional(NonEmptyStringArraySchema),
   }),
 }).check(
   Schema.makeFilter((rule) => {
@@ -2521,6 +2920,8 @@ export const AttributionSchema = Schema.Struct({
   licenseIsStatement: Schema.optional(Schema.Boolean),
   /** Shown on station cards, Nearby and the route map, where the source requires it. */
   liveCredit: Schema.optional(LiveCreditSchema),
+  /** Show the date and time of the source's last update, where its terms ask for both. */
+  showsUpdateTime: Schema.optional(Schema.Literal(true)),
   translations: Schema.optional(Schema.Record(LocaleSchema, AttributionTranslationSchema)),
 });
 export type Attribution = Schema.Schema.Type<typeof AttributionSchema>;
@@ -3107,6 +3508,7 @@ export type Schematic = Schema.Schema.Type<typeof SchematicSchema>;
 /** Normalized realtime arrival produced by Core's feed adapters. */
 export const GenericArrivalPredictionSchema = Schema.Struct({
   isTerminalCall: Schema.optional(Schema.Boolean),
+  isLastListedCall: Schema.optional(Schema.Literal(true)),
   tripId: NonBlankStringSchema,
   staticTripId: Schema.optional(Schema.NullOr(NonBlankStringSchema)),
   routeId: NonBlankStringSchema,
@@ -3336,6 +3738,8 @@ export const GenericAlertSchema = Schema.Struct({
   partialSourceOnly: Schema.optional(Schema.Literal(true)),
   /** The publisher runs only `routeIds`, so wording never adds a route; Core owns it. */
   routesFixed: Schema.optional(Schema.Literal(true)),
+  /** Its start is when it was posted, though it equals the last change; Core owns it. */
+  startStated: Schema.optional(Schema.Literal(true)),
   /** IDs of the notices merged into this one, which are therefore still published; Core owns it. */
   mergedAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   /** Published IDs of the per-stop copies this notice's own stable ID stands for; Core owns it. */
@@ -3460,6 +3864,8 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   copyStationScopes: Schema.optional(CopyStationScopesSchema),
   /** Routes the notice reaches whole although stops bound it; wired like copy scopes. */
   wholeRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+  /** Set when one closed or moved stop is all it states, so its routes still run; wired likewise. */
+  onlyClosesStop: Schema.optional(Schema.Literal(true)),
   affectedStations: Schema.optional(Schema.Array(AgencyStationReferenceSchema)),
   fromStation: Schema.optional(AgencyStationReferenceSchema),
   toStation: Schema.optional(AgencyStationReferenceSchema),
@@ -3486,6 +3892,8 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   mergedAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   /** A trips-only alert with a trip on no known route; the snapshot wire drops it. */
   unresolvedTrips: Schema.optional(Schema.Literal(true)),
+  /** Some lines it says lose service match none the agency has; the snapshot wire drops it. */
+  hasUnknownLines: Schema.optional(Schema.Literal(true)),
 });
 
 /** AgencyAlert is a closed contract: removed station fields must fail, not strip. */
@@ -3535,6 +3943,7 @@ export type SevereAlertCopy = Pick<
   | "copyStationScopes"
   | "wholeRouteIds"
   | "unresolvedTrips"
+  | "hasUnknownLines"
   | "raisedFrom"
 >;
 export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
@@ -3566,7 +3975,7 @@ export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
 export function snapshotSchema(alert: typeof AgencyAlertSchema) {
   return Schema.Struct({
     agencyId: NonBlankStringSchema,
-    /** Epoch milliseconds reported by the upstream feed header, for diagnostics only. */
+    /** Epoch milliseconds reported by the upstream feed header. It never sets freshness. */
     sourceUpdatedAt: Schema.optional(NonNegativeFiniteNumberSchema),
     generatedAt: NonNegativeFiniteNumberSchema,
     freshness: FreshnessStateSchema,
@@ -3605,6 +4014,8 @@ export function snapshotSchema(alert: typeof AgencyAlertSchema) {
         }),
       ),
     ),
+    /** Wire form of the alerts that only close a stop, in a key that older pages ignore. */
+    stopClosureAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   }).check(
     Schema.makeFilter((snapshot) =>
       duplicateIssue(
@@ -3652,6 +4063,7 @@ export interface TopologySourceContext {
 export interface RealtimeSourceContext {
   readonly getNetworkStopIds?: import("~/domain/surface/boarding").NetworkStopLookup;
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
+  readonly getBlockRuns?: import("~/domain/surface/boarding").BlockRunLookup;
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly getRoutesForTrips?: TripRouteLookup;
@@ -3672,6 +4084,7 @@ export interface StationsSourceContext {
   readonly getStopNames?: import("~/domain/surface/boarding").StopNameLookup;
   readonly getRouteNames?: import("~/domain/surface/boarding").RouteNameLookup;
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
+  readonly getBlockRuns?: import("~/domain/surface/boarding").BlockRunLookup;
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly getRoutesForTrips?: TripRouteLookup;
@@ -3712,6 +4125,11 @@ export interface AgencyProvider {
   readonly realtime?: {
     readonly feeds: readonly RealtimeFeedConfig[];
   };
+  /** Reads `realtime.feeds` that a plain GET can't, such as sockets. Undefined = a GET will do. */
+  readonly feedFetch?: (
+    fetch: typeof globalThis.fetch,
+    ctx: { readonly now?: () => number; readonly devProxyOrigin?: string },
+  ) => typeof globalThis.fetch;
   readonly alerts?: readonly AlertSource[];
   /**
    * Alert-centric snapshot port: Core fetches and interprets

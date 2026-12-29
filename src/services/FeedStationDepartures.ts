@@ -109,7 +109,7 @@ export function fetchFeedStationDepartures(
             },
           ],
           feeds: provider.realtime?.feeds ?? [],
-          fetch: dependencies.fetch,
+          fetch: provider.feedFetch?.(dependencies.fetch, dependencies) ?? dependencies.fetch,
           now: dependencies.now,
           getSecret: dependencies.getSecret,
           devProxyOrigin: dependencies.devProxyOrigin,
@@ -141,6 +141,7 @@ export function fetchFeedStationDepartures(
               feed.kind === "etaspot" ||
               feed.kind === "etaspot_boards" ||
               feed.kind === "infoweb" ||
+              feed.kind === "coachtracker_boards" ||
               feed.kind === "arrival_pages" ||
               feed.kind === "route_stop_etas" ||
               dropsScheduleOnlyPredictions(feed),

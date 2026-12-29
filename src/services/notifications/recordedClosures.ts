@@ -7,6 +7,7 @@ import {
 } from "~/domain/alerts/manifestClosures";
 import { readsPartly } from "~/domain/alerts/listedOutages";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
+import type { UiLocale } from "~/domain/locale";
 
 /** Whether an agency's closed days push by their date: it records some, or reads a partial source. */
 const pushesClosedDays = (manifest: AgencyManifest, sources: readonly AlertSource[] = []) =>
@@ -21,6 +22,8 @@ export function recordedClosureSnapshot(
   snapshot: AgencySnapshot | undefined,
   now: number,
   sources?: readonly AlertSource[],
+  /** The riders' language, for when nothing was read; the agency's own by default. */
+  locale?: UiLocale,
 ): AgencySnapshot | undefined {
   if (!pushesClosedDays(manifest, sources)) return snapshot;
   if (snapshot && (snapshot.freshness === "live" || snapshot.partialRead)) return snapshot;
@@ -33,7 +36,7 @@ export function recordedClosureSnapshot(
         vehiclePositions: [],
         alerts: [],
       },
-      { agencyId: manifest.id, now, manifest, feedIsStale: true },
+      { agencyId: manifest.id, now, manifest, locale, feedIsStale: true },
     );
   const recorded = manifest.alertInterpretation?.statedClosures ?? [];
   const isRecorded = (value: string) => recorded.some(({ date }) => value.startsWith(date));

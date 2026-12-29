@@ -1,10 +1,10 @@
 import { createMemo, For, Show } from "solid-js";
 import { cn } from "~/lib/utils";
-import { hasDepartures } from "~/domain/surface/types";
 import { DirectionArrivalsRow, TimetabledTimesNote } from "./DirectionArrivalsRow";
 import { presentDirectionLabel } from "~/components/route/directionPresentation";
 import { LineBadgeCircle } from "./LineBadgeCircle";
 import { useStationDepartures } from "~/hooks/useStationDepartures";
+import { isListedArrivalGroup } from "~/domain/surface/types";
 import type { StationDepartureGroup } from "~/services/StationsClient";
 import { useI18n } from "~/i18n/I18nContext";
 
@@ -61,7 +61,7 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
               .filter((group) => group.lineIds.length > 0)
           : response;
       if (data) {
-        const hasKnownArrivals = data.some((group) => group.arrivals.some(hasDepartures));
+        const hasKnownArrivals = data.some((group) => group.arrivals.some(isListedArrivalGroup));
         // An empty cached result is not useful last-known data. While it is
         // being refreshed, keep the pending message up instead of claiming
         // there are no active departures before this request settles.
@@ -75,12 +75,12 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
   });
 
   const hasKnownArrivals = () =>
-    groups()?.some((group) => group.arrivals.some(hasDepartures)) ?? false;
+    groups()?.some((group) => group.arrivals.some(isListedArrivalGroup)) ?? false;
   const isStale = () => groups()?.some((group) => group.arrivalsStale === true) ?? false;
   const livePredictionsOnly = () => groups()?.some((group) => group.livePredictionsOnly) ?? false;
   // A heading with nothing under it only buries the sections that have departures.
   const listedGroups = createMemo(
-    () => groups()?.filter((group) => group.arrivals.some(hasDepartures)) ?? [],
+    () => groups()?.filter((group) => group.arrivals.some(isListedArrivalGroup)) ?? [],
   );
 
   return (
@@ -157,6 +157,7 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
                         )}
                         times={row.times}
                         timetabledTimes={row.timetabledTimes}
+                        sailing={row.sailing}
                         hasDelayed={row.hasDelayed}
                         lineId={
                           showGroupHeader() &&

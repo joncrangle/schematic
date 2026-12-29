@@ -1,11 +1,14 @@
 import { createFeedPollingFetch } from "~/infrastructure/realtime/feedPolling";
+import type { DeclaredSocketFeed } from "~/infrastructure/realtime/socketFeedFetch";
 import {
   parseAgencyManifestConfig,
+  type RealtimeFeedConfig,
   normalizeStationServices,
   SchematicSchema,
   type AgencyProvider,
   type Schematic,
   type StationRouteType,
+  type StationServiceConfig,
   type StationsSourceContext,
   type TopologySourceContext,
 } from "./types";
@@ -53,6 +56,8 @@ export function createLazySource<T>(load: () => Promise<T>): () => Promise<T> {
 
 /** Services whose stations list in Nearby and Saved; other modes rely on route cards there. */
 const STATION_CARD_ROUTE_TYPES: readonly StationRouteType[] = ["rail", "streetcar", "subway"];
+const listsStationsNearby = (service: StationServiceConfig): boolean =>
+  service.nearbyCards === true || STATION_CARD_ROUTE_TYPES.includes(service.routeType);
 
 /** Every reader of `routeLineMap` then knows the timetable's raw route IDs too. */
 function withRouteIds(
@@ -77,6 +82,37 @@ function withRouteIds(
   return routeLineMap
     ? { ...manifest, alertInterpretation: { ...alertInterpretation, routeLineMap } }
     : manifest;
+}
+
+/** The declared sockets, each with every kind its URL carries. */
+function declaredSocketFeeds(
+  agencyId: string,
+  feeds: readonly RealtimeFeedConfig[],
+): readonly DeclaredSocketFeed[] {
+  const gtfsRt = feeds.filter(
+    (feed) => feed.kind === "trip_updates" || feed.kind === "vehicle_positions",
+  );
+  const byUrl = new Map<string, DeclaredSocketFeed>();
+  for (const { url, socket } of gtfsRt) {
+    if (!socket || byUrl.has(url)) continue;
+    const sharing = gtfsRt.filter((feed) => feed.url === url);
+    const isShareable = sharing.every(
+      (feed) =>
+        feed.format === "protobuf" &&
+        !feed.auth &&
+        !feed.accept &&
+        !feed.devProxyPrefix &&
+        feed.pollIntervalSeconds !== undefined &&
+        feed.pollIntervalSeconds === sharing[0]!.pollIntervalSeconds &&
+        JSON.stringify(feed.socket) === JSON.stringify(socket),
+    );
+    if (!isShareable)
+      throw new Error(
+        `Agency "${agencyId}": feeds on one socket need the same socket and pollIntervalSeconds, protobuf, and no auth, accept or devProxyPrefix`,
+      );
+    byUrl.set(url, { url, socket, kinds: sharing.map((feed) => feed.kind) });
+  }
+  return [...byUrl.values()];
 }
 
 /**
@@ -115,6 +151,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
         feed.kind !== "connexionz_boards" &&
         feed.kind !== "tripspark" &&
         feed.kind !== "infoweb" &&
+        feed.kind !== "coachtracker_boards" &&
         feed.kind !== "arrival_pages" &&
         feed.kind !== "route_stop_etas" &&
         feed.kind !== "zenbus" &&
@@ -131,13 +168,19 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
         : source,
     ),
   ];
+  const socketFeeds = declaredSocketFeeds(manifest.id, realtimeFeeds);
+  const socketFetch = (fetch: typeof globalThis.fetch): typeof globalThis.fetch =>
+    (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const { createSocketFeedFetch } = await import("~/infrastructure/realtime/socketFeedFetch");
+      return createSocketFeedFetch(socketFeeds, fetch)(input, init);
+    }) as typeof globalThis.fetch;
   const pollingFetch = (
     ctx: { readonly now?: () => number; readonly devProxyOrigin?: string },
     fetch: typeof globalThis.fetch,
     edgeCache?: Cache | null,
   ) =>
     createFeedPollingFetch(pollingFeeds, {
-      fetch,
+      fetch: socketFeeds.length > 0 ? socketFetch(fetch) : fetch,
       now: ctx.now,
       devProxyOrigin: ctx.devProxyOrigin,
       edgeCache,
@@ -224,6 +267,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
     manifest,
     staticTopology,
     realtime: { feeds: realtimeFeeds },
+    ...(socketFeeds.length > 0 ? { feedFetch: (fetch, ctx) => pollingFetch(ctx, fetch) } : {}),
     alerts,
     schematic,
     snapshot: {
@@ -303,7 +347,9 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
             createGenericGtfsRealtimeSource({
               agencyId: manifest.id,
               stopLocations: realtimeFeeds.some(
-                (feed) => "completeTripUpdates" in feed && feed.completeTripUpdates,
+                (feed) =>
+                  ("completeTripUpdates" in feed && feed.completeTripUpdates) ||
+                  ("duplicateVehicleFixes" in feed && feed.duplicateVehicleFixes === "current-leg"),
               )
                 ? new Map(
                     (schematic?.stationIndex ?? []).flatMap((station) =>
@@ -319,6 +365,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
               getRoutesForTrips: ctx.getRoutesForTrips,
               getTripTerminals: ctx.getTripTerminals,
               getTripsByBlockStart: ctx.getTripsByBlockStart,
+              getBlockRuns: ctx.getBlockRuns,
               getScheduledStopTimes: ctx.getScheduledStopTimes,
               getSourceAgencyScope: ctx.getSourceAgencyScope,
               getNetworkStopIds: ctx.getNetworkStopIds,
@@ -353,13 +400,16 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
           createStationsSource: (ctx: StationsSourceContext): StationsSource => {
             const getSources = createLazySource(() =>
               import("~/infrastructure/realtime/genericStationsSource").then(
-                ({ createGenericStationsSource }) =>
-                  stationServices.map((service) =>
+                ({ createGenericStationsSource }) => {
+                  const sharedArrivals = {};
+                  return stationServices.map((service) =>
                     createGenericStationsSource({
                       agencyId: manifest.id,
+                      sharedArrivals,
                       restrictToSeededTrips,
                       getRoutesForTrips: ctx.getRoutesForTrips,
                       getTripsByBlockStart: ctx.getTripsByBlockStart,
+                      getBlockRuns: ctx.getBlockRuns,
                       getScheduledStopTimes: ctx.getScheduledStopTimes,
                       getSourceAgencyScope: ctx.getSourceAgencyScope,
                       getTripTerminals: ctx.getTripTerminals,
@@ -373,7 +423,9 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       warmTripFacts: ctx.warmTripFacts,
                       staticRouteIdField: staticTopology.routeIdField,
                       stations: schematic?.stationIndex ?? [],
-                      feeds: realtimeFeeds,
+                      feeds: service.boardFeed
+                        ? realtimeFeeds.filter(({ kind }) => kind === service.boardFeed)
+                        : realtimeFeeds,
                       fetch: pollingFetch(ctx, ctx.fetch ?? globalThis.fetch),
                       now: ctx.now,
                       directionLiterals: manifest.directionLiterals,
@@ -391,16 +443,18 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       // Multi-mode agencies partition departures by mode so a
                       // rail panel never renders bus departures with rail
                       // labels (and vice versa). Single-service agencies keep
-                      // the unfiltered behaviour they already had.
+                      // the unfiltered behaviour they already had, unless their
+                      // board feed knows nothing of the other mode's lines.
                       predictionFilter:
-                        stationServices.length > 1
+                        stationServices.length > 1 || service.boardFeed
                           ? (routeId: string) =>
                               inferRouteType(routeId, manifest.routeInterpretation) ===
                               service.routeType
                           : undefined,
                       isClosedDayCall,
                     }),
-                  ),
+                  );
+                },
               ),
             );
 
@@ -474,9 +528,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                   getSources().then((sources) =>
                     Effect.all(
                       sources
-                        .filter((_, index) =>
-                          STATION_CARD_ROUTE_TYPES.includes(stationServices[index]!.routeType),
-                        )
+                        .filter((_, index) => listsStationsNearby(stationServices[index]!))
                         .map((source) => source.fetchNearby(query)),
                     ).pipe(Effect.map(mergeCards)),
                   ),
@@ -486,9 +538,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                   getSources().then((sources) =>
                     Effect.all(
                       sources
-                        .filter((_, index) =>
-                          STATION_CARD_ROUTE_TYPES.includes(stationServices[index]!.routeType),
-                        )
+                        .filter((_, index) => listsStationsNearby(stationServices[index]!))
                         .map((source) => source.fetchSaved(query)),
                     ).pipe(Effect.map(mergeCards)),
                   ),

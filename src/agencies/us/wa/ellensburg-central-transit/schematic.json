@@ -1,0 +1,1551 @@
+{
+  "viewBoxWidth": 1680,
+  "viewBoxHeight": 1680,
+  "lines": [
+    {
+      "id": "12A",
+      "name": "Route 12A – Airport (Verge) and Umptanum",
+      "color": "#94D500",
+      "points": [
+        {
+          "x": 960,
+          "y": 1560
+        },
+        {
+          "x": 960,
+          "y": 1300
+        },
+        {
+          "x": 860,
+          "y": 1300
+        },
+        {
+          "x": 800,
+          "y": 1300
+        },
+        {
+          "x": 760,
+          "y": 1260
+        },
+        {
+          "x": 760,
+          "y": 1200
+        },
+        {
+          "x": 760,
+          "y": 1100
+        },
+        {
+          "x": 820,
+          "y": 1040
+        },
+        {
+          "x": 960,
+          "y": 1040
+        },
+        {
+          "x": 960,
+          "y": 940
+        },
+        {
+          "x": 1060,
+          "y": 940
+        },
+        {
+          "x": 1240,
+          "y": 760
+        },
+        {
+          "x": 1300,
+          "y": 700
+        },
+        {
+          "x": 1300,
+          "y": 640
+        },
+        {
+          "x": 1300,
+          "y": 520
+        },
+        {
+          "x": 1480,
+          "y": 520
+        },
+        {
+          "x": 1300,
+          "y": 520
+        },
+        {
+          "x": 1300,
+          "y": 400
+        },
+        {
+          "x": 1080,
+          "y": 400
+        },
+        {
+          "x": 960,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "12B",
+      "name": "Route 12B – Airport (Verge) and Umptanum",
+      "color": "#94D500",
+      "points": [
+        {
+          "x": 960,
+          "y": 1560
+        },
+        {
+          "x": 960,
+          "y": 1300
+        },
+        {
+          "x": 860,
+          "y": 1300
+        },
+        {
+          "x": 800,
+          "y": 1300
+        },
+        {
+          "x": 760,
+          "y": 1260
+        },
+        {
+          "x": 760,
+          "y": 1200
+        },
+        {
+          "x": 760,
+          "y": 1100
+        },
+        {
+          "x": 820,
+          "y": 1040
+        },
+        {
+          "x": 960,
+          "y": 1040
+        },
+        {
+          "x": 960,
+          "y": 940
+        },
+        {
+          "x": 1060,
+          "y": 940
+        },
+        {
+          "x": 1240,
+          "y": 760
+        },
+        {
+          "x": 1300,
+          "y": 700
+        },
+        {
+          "x": 1300,
+          "y": 640
+        },
+        {
+          "x": 1300,
+          "y": 520
+        },
+        {
+          "x": 1480,
+          "y": 520
+        },
+        {
+          "x": 1300,
+          "y": 520
+        },
+        {
+          "x": 1300,
+          "y": 400
+        },
+        {
+          "x": 1080,
+          "y": 400
+        },
+        {
+          "x": 960,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Route 13 – Bowers Field and KVH",
+      "color": "#FFE900",
+      "points": [
+        {
+          "x": 960,
+          "y": 140
+        },
+        {
+          "x": 960,
+          "y": 280
+        },
+        {
+          "x": 960,
+          "y": 400
+        },
+        {
+          "x": 960,
+          "y": 620
+        },
+        {
+          "x": 960,
+          "y": 940
+        },
+        {
+          "x": 960,
+          "y": 1040
+        },
+        {
+          "x": 820,
+          "y": 1040
+        },
+        {
+          "x": 760,
+          "y": 1100
+        },
+        {
+          "x": 760,
+          "y": 1200
+        },
+        {
+          "x": 760,
+          "y": 1360
+        },
+        {
+          "x": 820,
+          "y": 1420
+        },
+        {
+          "x": 1240,
+          "y": 1420
+        },
+        {
+          "x": 1240,
+          "y": 1300
+        },
+        {
+          "x": 960,
+          "y": 1300
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Route 14 – Airport and Ellensburg High School",
+      "color": "#00B2E2",
+      "points": [
+        {
+          "x": 800,
+          "y": 220
+        },
+        {
+          "x": 720,
+          "y": 220
+        },
+        {
+          "x": 680,
+          "y": 260
+        },
+        {
+          "x": 680,
+          "y": 400
+        },
+        {
+          "x": 960,
+          "y": 400
+        },
+        {
+          "x": 960,
+          "y": 940
+        },
+        {
+          "x": 960,
+          "y": 1040
+        },
+        {
+          "x": 820,
+          "y": 1040
+        },
+        {
+          "x": 760,
+          "y": 1100
+        },
+        {
+          "x": 760,
+          "y": 1200
+        },
+        {
+          "x": 760,
+          "y": 1360
+        },
+        {
+          "x": 820,
+          "y": 1420
+        },
+        {
+          "x": 1380,
+          "y": 1420
+        },
+        {
+          "x": 1440,
+          "y": 1360
+        },
+        {
+          "x": 1440,
+          "y": 1200
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Route 15 – Dolarway",
+      "color": "#FF8F12",
+      "points": [
+        {
+          "x": 160,
+          "y": 700
+        },
+        {
+          "x": 400,
+          "y": 940
+        },
+        {
+          "x": 760,
+          "y": 940
+        },
+        {
+          "x": 860,
+          "y": 1040
+        },
+        {
+          "x": 960,
+          "y": 1040
+        },
+        {
+          "x": 960,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Route 16 – University Way",
+      "color": "#221060",
+      "points": [
+        {
+          "x": 160,
+          "y": 700
+        },
+        {
+          "x": 480,
+          "y": 700
+        },
+        {
+          "x": 560,
+          "y": 700
+        },
+        {
+          "x": 640,
+          "y": 620
+        },
+        {
+          "x": 800,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 620
+        },
+        {
+          "x": 960,
+          "y": 680
+        },
+        {
+          "x": 960,
+          "y": 940
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "ruby-4th",
+      "name": "Downtown (Ruby & 4th)",
+      "x": 960,
+      "y": 940,
+      "lines": ["12A", "12B", "13", "14", "15", "16"],
+      "label": {
+        "x": 985,
+        "y": 964,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "3rd-ruby",
+      "name": "Library (3rd & Ruby)",
+      "x": 960,
+      "y": 1040,
+      "lines": ["12A", "12B", "13", "14", "15"],
+      "label": {
+        "x": 987,
+        "y": 1040,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "water-2nd",
+      "name": "Water & 2nd",
+      "x": 760,
+      "y": 1100,
+      "lines": ["12A", "12B", "13", "14"],
+      "label": {
+        "x": 733,
+        "y": 1100,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fred-meyer",
+      "name": "Fred Meyer (Water & Capitol)",
+      "x": 760,
+      "y": 1200,
+      "lines": ["12A", "12B", "13", "14"],
+      "label": {
+        "x": 733,
+        "y": 1200,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "manitoba-pearl",
+      "name": "Manitoba & Pearl",
+      "x": 860,
+      "y": 1300,
+      "lines": ["12A", "12B"],
+      "label": {
+        "x": 860,
+        "y": 1340,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ruby-manitoba",
+      "name": "Ruby & Manitoba (AAC)",
+      "x": 960,
+      "y": 1300,
+      "lines": ["12A", "12B", "13"],
+      "label": {
+        "x": 960,
+        "y": 1270,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ruby-umptanum",
+      "name": "Ruby & Umptanum",
+      "x": 960,
+      "y": 1560,
+      "lines": ["12A", "12B"],
+      "label": {
+        "x": 987,
+        "y": 1560,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "super-1",
+      "name": "Super 1",
+      "x": 860,
+      "y": 1420,
+      "lines": ["13", "14"],
+      "label": {
+        "x": 860,
+        "y": 1460,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bi-mart",
+      "name": "Bi-Mart",
+      "x": 1060,
+      "y": 1420,
+      "lines": ["13", "14"],
+      "label": {
+        "x": 1060,
+        "y": 1460,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mountain-view-chestnut",
+      "name": "Mountain View & Chestnut",
+      "x": 1240,
+      "y": 1420,
+      "lines": ["13", "14"],
+      "label": {
+        "x": 1240,
+        "y": 1460,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kvh",
+      "name": "KVH (Chestnut & Seattle)",
+      "x": 1240,
+      "y": 1300,
+      "lines": ["13"],
+      "label": {
+        "x": 1240,
+        "y": 1270,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mountain-view-maple",
+      "name": "Mountain View & Maple",
+      "x": 1380,
+      "y": 1420,
+      "lines": ["14"],
+      "label": {
+        "x": 1405,
+        "y": 1444,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ellensburg-high-school",
+      "name": "Ellensburg High School",
+      "x": 1440,
+      "y": 1200,
+      "lines": ["14"],
+      "label": {
+        "x": 1440,
+        "y": 1170,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "courthouse",
+      "name": "Courthouse (5th & Water)",
+      "x": 760,
+      "y": 940,
+      "lines": ["15"],
+      "label": {
+        "x": 760,
+        "y": 910,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "5th-kittitas",
+      "name": "5th & Kittitas",
+      "x": 640,
+      "y": 940,
+      "lines": ["15"],
+      "label": {
+        "x": 640,
+        "y": 980,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "3rd-wenas",
+      "name": "3rd & Wenas (Depot)",
+      "x": 520,
+      "y": 940,
+      "lines": ["15"],
+      "label": {
+        "x": 520,
+        "y": 910,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rotary-park",
+      "name": "Rotary Park",
+      "x": 400,
+      "y": 940,
+      "lines": ["15"],
+      "label": {
+        "x": 400,
+        "y": 980,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dolarway-prospect",
+      "name": "Dolarway & Prospect",
+      "x": 320,
+      "y": 860,
+      "lines": ["15"],
+      "label": {
+        "x": 347,
+        "y": 860,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dolarway-dialysis",
+      "name": "Dolarway (Dialysis)",
+      "x": 240,
+      "y": 780,
+      "lines": ["15"],
+      "label": {
+        "x": 267,
+        "y": 780,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "i-90-west-interchange",
+      "name": "I-90 West Interchange",
+      "x": 160,
+      "y": 700,
+      "lines": ["15", "16"],
+      "label": {
+        "x": 160,
+        "y": 670,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university-way-dshs",
+      "name": "University Way (DSHS)",
+      "x": 480,
+      "y": 700,
+      "lines": ["16"],
+      "label": {
+        "x": 480,
+        "y": 740,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cora-15th",
+      "name": "Cora & 15th",
+      "x": 640,
+      "y": 620,
+      "lines": ["16"],
+      "label": {
+        "x": 640,
+        "y": 590,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "14th-b",
+      "name": "14th & B St",
+      "x": 800,
+      "y": 620,
+      "lines": ["16"],
+      "label": {
+        "x": 800,
+        "y": 590,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sprague-7th",
+      "name": "Sprague & 7th",
+      "x": 960,
+      "y": 840,
+      "lines": ["13", "14", "16"],
+      "label": {
+        "x": 933,
+        "y": 840,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wildcat-11th",
+      "name": "Wildcat Way & 11th",
+      "x": 960,
+      "y": 740,
+      "lines": ["13", "14", "16"],
+      "label": {
+        "x": 933,
+        "y": 740,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brooks-library",
+      "name": "Brooks Library",
+      "x": 960,
+      "y": 620,
+      "lines": ["13", "14"],
+      "label": {
+        "x": 987,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walnut-18th",
+      "name": "Walnut & 18th",
+      "x": 960,
+      "y": 520,
+      "lines": ["13", "14"],
+      "label": {
+        "x": 933,
+        "y": 520,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walnut-helena",
+      "name": "Walnut & Helena",
+      "x": 960,
+      "y": 400,
+      "lines": ["13", "14"],
+      "label": {
+        "x": 985,
+        "y": 424,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "helena-brooksfield",
+      "name": "Helena & Brooksfield",
+      "x": 840,
+      "y": 400,
+      "lines": ["14"],
+      "label": {
+        "x": 840,
+        "y": 440,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "water-helena",
+      "name": "Water & Helena",
+      "x": 680,
+      "y": 400,
+      "lines": ["14"],
+      "label": {
+        "x": 653,
+        "y": 400,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "water-26th",
+      "name": "Water & 26th",
+      "x": 680,
+      "y": 300,
+      "lines": ["14"],
+      "label": {
+        "x": 653,
+        "y": 300,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bender-ellington",
+      "name": "Bender & Ellington",
+      "x": 800,
+      "y": 220,
+      "lines": ["14"],
+      "label": {
+        "x": 800,
+        "y": 190,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "verge",
+      "name": "Verge (Airport & Greenfield)",
+      "x": 960,
+      "y": 280,
+      "lines": ["12A", "12B", "13"],
+      "label": {
+        "x": 987,
+        "y": 280,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "beech-elmview",
+      "name": "Bowers Field (Beech & Elmview)",
+      "x": 960,
+      "y": 140,
+      "lines": ["13"],
+      "label": {
+        "x": 987,
+        "y": 140,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "chestnut-6th",
+      "name": "Chestnut & 6th",
+      "x": 1120,
+      "y": 880,
+      "lines": ["12A", "12B"],
+      "label": {
+        "x": 1147,
+        "y": 880,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university-9th",
+      "name": "University & 9th",
+      "x": 1180,
+      "y": 820,
+      "lines": ["12A", "12B"],
+      "label": {
+        "x": 1207,
+        "y": 820,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "surc",
+      "name": "SURC (11th & Maple)",
+      "x": 1240,
+      "y": 760,
+      "lines": ["12A", "12B"],
+      "label": {
+        "x": 1267,
+        "y": 760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alder-14th",
+      "name": "Alder & 14th",
+      "x": 1300,
+      "y": 640,
+      "lines": ["12A", "12B"],
+      "label": {
+        "x": 1327,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alder-18th",
+      "name": "Alder & 18th",
+      "x": 1300,
+      "y": 520,
+      "lines": ["12A", "12B"],
+      "label": {
+        "x": 1273,
+        "y": 520,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brooklane-village",
+      "name": "Brooklane Village",
+      "x": 1480,
+      "y": 520,
+      "lines": ["12A", "12B"],
+      "label": {
+        "x": 1480,
+        "y": 560,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "alder-helena",
+      "name": "Alder & Helena",
+      "x": 1300,
+      "y": 400,
+      "lines": ["12A", "12B"],
+      "label": {
+        "x": 1327,
+        "y": 400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "helena-airport",
+      "name": "Helena & Airport",
+      "x": 1180,
+      "y": 400,
+      "lines": ["12A", "12B"],
+      "label": {
+        "x": 1180,
+        "y": 370,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "12A": [
+      "ruby-umptanum",
+      "ruby-manitoba",
+      "manitoba-pearl",
+      "fred-meyer",
+      "water-2nd",
+      "3rd-ruby",
+      "ruby-4th",
+      "chestnut-6th",
+      "university-9th",
+      "surc",
+      "alder-14th",
+      "alder-18th",
+      "brooklane-village",
+      "alder-helena",
+      "helena-airport",
+      "verge"
+    ],
+    "12B": [
+      "ruby-umptanum",
+      "ruby-manitoba",
+      "manitoba-pearl",
+      "fred-meyer",
+      "water-2nd",
+      "3rd-ruby",
+      "ruby-4th",
+      "chestnut-6th",
+      "university-9th",
+      "surc",
+      "alder-14th",
+      "alder-18th",
+      "brooklane-village",
+      "alder-helena",
+      "helena-airport",
+      "verge"
+    ],
+    "13": [
+      "beech-elmview",
+      "verge",
+      "walnut-helena",
+      "walnut-18th",
+      "brooks-library",
+      "wildcat-11th",
+      "sprague-7th",
+      "ruby-4th",
+      "3rd-ruby",
+      "water-2nd",
+      "fred-meyer",
+      "super-1",
+      "bi-mart",
+      "mountain-view-chestnut",
+      "kvh",
+      "ruby-manitoba"
+    ],
+    "14": [
+      "bender-ellington",
+      "water-26th",
+      "water-helena",
+      "helena-brooksfield",
+      "walnut-helena",
+      "walnut-18th",
+      "brooks-library",
+      "wildcat-11th",
+      "sprague-7th",
+      "ruby-4th",
+      "3rd-ruby",
+      "water-2nd",
+      "fred-meyer",
+      "super-1",
+      "bi-mart",
+      "mountain-view-chestnut",
+      "mountain-view-maple",
+      "ellensburg-high-school"
+    ],
+    "15": [
+      "i-90-west-interchange",
+      "dolarway-dialysis",
+      "dolarway-prospect",
+      "rotary-park",
+      "3rd-wenas",
+      "5th-kittitas",
+      "courthouse",
+      "3rd-ruby",
+      "ruby-4th"
+    ],
+    "16": [
+      "i-90-west-interchange",
+      "university-way-dshs",
+      "cora-15th",
+      "14th-b",
+      "wildcat-11th",
+      "sprague-7th",
+      "ruby-4th"
+    ]
+  },
+  "stationAliases": {
+    "id:4249255": "ruby-4th",
+    "id:4249256": "ruby-4th",
+    "id:4257177": "ruby-4th",
+    "id:4249304": "3rd-ruby",
+    "id:4249305": "3rd-ruby",
+    "id:4249239": "water-2nd",
+    "id:4249240": "water-2nd",
+    "id:4249238": "fred-meyer",
+    "id:4249237": "fred-meyer",
+    "id:4249264": "manitoba-pearl",
+    "id:4249254": "ruby-manitoba",
+    "id:4249263": "ruby-manitoba",
+    "id:4249253": "ruby-umptanum",
+    "id:4249271": "super-1",
+    "id:4249272": "super-1",
+    "id:4249258": "bi-mart",
+    "id:4249257": "bi-mart",
+    "id:4249260": "mountain-view-chestnut",
+    "id:4249259": "mountain-view-chestnut",
+    "id:4249265": "kvh",
+    "id:4249266": "kvh",
+    "id:4249262": "mountain-view-maple",
+    "id:4249261": "mountain-view-maple",
+    "id:4249286": "ellensburg-high-school",
+    "id:4249231": "courthouse",
+    "id:4249303": "5th-kittitas",
+    "id:4249302": "5th-kittitas",
+    "id:4249268": "3rd-wenas",
+    "id:4255698": "rotary-park",
+    "id:4249274": "dolarway-prospect",
+    "id:4249278": "dolarway-dialysis",
+    "id:4249267": "i-90-west-interchange",
+    "id:4249247": "university-way-dshs",
+    "id:4249248": "university-way-dshs",
+    "id:4249282": "cora-15th",
+    "id:4249280": "cora-15th",
+    "id:4249310": "14th-b",
+    "id:4249311": "14th-b",
+    "id:4249251": "sprague-7th",
+    "id:4249252": "sprague-7th",
+    "id:4249234": "wildcat-11th",
+    "id:4249233": "wildcat-11th",
+    "id:4249277": "brooks-library",
+    "id:4249276": "brooks-library",
+    "id:4249245": "walnut-18th",
+    "id:4249244": "walnut-18th",
+    "id:4249243": "walnut-helena",
+    "id:4249242": "walnut-helena",
+    "id:4249269": "helena-brooksfield",
+    "id:4249236": "water-helena",
+    "id:4249241": "water-26th",
+    "id:4249288": "bender-ellington",
+    "id:4249298": "verge",
+    "id:4249289": "beech-elmview",
+    "id:4249284": "chestnut-6th",
+    "id:4249283": "chestnut-6th",
+    "id:4249250": "university-9th",
+    "id:4249249": "university-9th",
+    "id:4249273": "surc",
+    "id:4249297": "alder-14th",
+    "id:4249296": "alder-14th",
+    "id:4249295": "alder-18th",
+    "id:4249294": "alder-18th",
+    "id:4249287": "brooklane-village",
+    "id:4249293": "alder-helena",
+    "id:4249292": "alder-helena",
+    "id:4249270": "helena-airport"
+  },
+  "badges": [
+    {
+      "line": "12A",
+      "num": "12A",
+      "x": 1390,
+      "y": 488,
+      "color": "#94D500",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12B",
+      "num": "12B",
+      "x": 928,
+      "y": 1460,
+      "color": "#94D500",
+      "textColor": "#000000"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 1000,
+      "y": 210,
+      "color": "#FFE900",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 760,
+      "y": 368,
+      "color": "#00B2E2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 259,
+      "y": 841,
+      "color": "#FF8F12",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 320,
+      "y": 668,
+      "color": "#221060",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 12,
+      "maxX": 1659,
+      "minY": 0,
+      "maxY": 1680
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -120.5863,
+    "refLonEast": -120.5229,
+    "refXWest": 160,
+    "refXEast": 1480,
+    "refLatNorth": 47.0272,
+    "refLatSouth": 46.9813,
+    "refYNorth": 140,
+    "refYSouth": 1560
+  },
+  "stationIndex": [
+    {
+      "id": "14th-b",
+      "schematicId": "14th-b",
+      "name": "14th & B St",
+      "lat": 47.00613242,
+      "lon": -120.54754148,
+      "lines": ["16"],
+      "platformIds": ["4249310", "4249311"],
+      "departureRouteIds": ["77226"]
+    },
+    {
+      "id": "4249268",
+      "schematicId": "3rd-wenas",
+      "name": "3rd & Wenas (Depot)",
+      "lat": 46.99409188,
+      "lon": -120.5550353,
+      "lines": ["15"],
+      "platformIds": ["4249268"],
+      "departureRouteIds": ["77227"]
+    },
+    {
+      "id": "5th-kittitas",
+      "schematicId": "5th-kittitas",
+      "name": "5th & Kittitas",
+      "lat": 46.99649887,
+      "lon": -120.55178239,
+      "lines": ["15"],
+      "platformIds": ["4249302", "4249303"],
+      "departureRouteIds": ["77227"]
+    },
+    {
+      "id": "alder-14th",
+      "schematicId": "alder-14th",
+      "name": "Alder & 14th",
+      "lat": 47.00537302,
+      "lon": -120.53194776,
+      "lines": ["12A", "12B"],
+      "platformIds": ["4249296", "4249297"],
+      "departureRouteIds": ["77230", "77257"]
+    },
+    {
+      "id": "alder-18th",
+      "schematicId": "alder-18th",
+      "name": "Alder & 18th",
+      "lat": 47.00993972,
+      "lon": -120.53188147,
+      "lines": ["12A", "12B"],
+      "platformIds": ["4249294", "4249295"],
+      "departureRouteIds": ["77230", "77257"]
+    },
+    {
+      "id": "alder-helena",
+      "schematicId": "alder-helena",
+      "name": "Alder & Helena",
+      "lat": 47.01358109,
+      "lon": -120.53188033,
+      "lines": ["12A", "12B"],
+      "platformIds": ["4249292", "4249293"],
+      "departureRouteIds": ["77230", "77257"]
+    },
+    {
+      "id": "4249288",
+      "schematicId": "bender-ellington",
+      "name": "Bender & Ellington",
+      "lat": 47.02114296,
+      "lon": -120.54794474,
+      "lines": ["14"],
+      "platformIds": ["4249288"],
+      "departureRouteIds": ["77228"]
+    },
+    {
+      "id": "bi-mart",
+      "schematicId": "bi-mart",
+      "name": "Bi-Mart",
+      "lat": 46.98468303,
+      "lon": -120.54059512,
+      "lines": ["13", "14"],
+      "platformIds": ["4249257", "4249258"],
+      "departureRouteIds": ["77228", "77229"]
+    },
+    {
+      "id": "4249289",
+      "schematicId": "beech-elmview",
+      "name": "Bowers Field (Beech & Elmview)",
+      "lat": 47.0271769,
+      "lon": -120.53658956,
+      "lines": ["13"],
+      "platformIds": ["4249289"],
+      "departureRouteIds": ["77229"]
+    },
+    {
+      "id": "4249287",
+      "schematicId": "brooklane-village",
+      "name": "Brooklane Village",
+      "lat": 47.01220399,
+      "lon": -120.52285648,
+      "lines": ["12A", "12B"],
+      "platformIds": ["4249287"],
+      "departureRouteIds": ["77230", "77257"]
+    },
+    {
+      "id": "brooks-library",
+      "schematicId": "brooks-library",
+      "name": "Brooks Library",
+      "lat": 47.00618271,
+      "lon": -120.54032873,
+      "lines": ["13", "14"],
+      "platformIds": ["4249276", "4249277"],
+      "departureRouteIds": ["77228", "77229"]
+    },
+    {
+      "id": "chestnut-6th",
+      "schematicId": "chestnut-6th",
+      "name": "Chestnut & 6th",
+      "lat": 46.99804605,
+      "lon": -120.53740788,
+      "lines": ["12A", "12B"],
+      "platformIds": ["4249283", "4249284"],
+      "departureRouteIds": ["77230", "77257"]
+    },
+    {
+      "id": "cora-15th",
+      "schematicId": "cora-15th",
+      "name": "Cora & 15th",
+      "lat": 47.0057856,
+      "lon": -120.55791584,
+      "lines": ["16"],
+      "platformIds": ["4249280", "4249282"],
+      "departureRouteIds": ["77226"]
+    },
+    {
+      "id": "4249231",
+      "schematicId": "courthouse",
+      "name": "Courthouse (5th & Water)",
+      "lat": 46.9965525,
+      "lon": -120.549779,
+      "lines": ["15"],
+      "platformIds": ["4249231"],
+      "departureRouteIds": ["77227"]
+    },
+    {
+      "id": "4249278",
+      "schematicId": "dolarway-dialysis",
+      "name": "Dolarway (Dialysis)",
+      "lat": 47.00213921,
+      "lon": -120.57913831,
+      "lines": ["15"],
+      "platformIds": ["4249278"],
+      "departureRouteIds": ["77227"]
+    },
+    {
+      "id": "4249274",
+      "schematicId": "dolarway-prospect",
+      "name": "Dolarway & Prospect",
+      "lat": 46.99951958,
+      "lon": -120.5651617,
+      "lines": ["15"],
+      "platformIds": ["4249274"],
+      "departureRouteIds": ["77227"]
+    },
+    {
+      "id": "ruby-4th",
+      "schematicId": "ruby-4th",
+      "name": "Downtown (Ruby & 4th)",
+      "lat": 46.99574877,
+      "lon": -120.5444084,
+      "lines": ["12A", "12B", "13", "14", "15", "16"],
+      "platformIds": ["4249255", "4249256", "4257177"],
+      "departureRouteIds": ["77226", "77227", "77228", "77229", "77230", "77257"]
+    },
+    {
+      "id": "4249286",
+      "schematicId": "ellensburg-high-school",
+      "name": "Ellensburg High School",
+      "lat": 46.99189031,
+      "lon": -120.52751089,
+      "lines": ["14"],
+      "platformIds": ["4249286"],
+      "departureRouteIds": ["77228"]
+    },
+    {
+      "id": "fred-meyer",
+      "schematicId": "fred-meyer",
+      "name": "Fred Meyer (Water & Capitol)",
+      "lat": 46.99148524,
+      "lon": -120.54964146,
+      "lines": ["12A", "12B", "13", "14"],
+      "platformIds": ["4249237", "4249238"],
+      "departureRouteIds": ["77228", "77229", "77230", "77257"]
+    },
+    {
+      "id": "4249270",
+      "schematicId": "helena-airport",
+      "name": "Helena & Airport",
+      "lat": 47.01406926,
+      "lon": -120.53853488,
+      "lines": ["12A", "12B"],
+      "platformIds": ["4249270"],
+      "departureRouteIds": ["77230", "77257"]
+    },
+    {
+      "id": "4249269",
+      "schematicId": "helena-brooksfield",
+      "name": "Helena & Brooksfield",
+      "lat": 47.01400074,
+      "lon": -120.54412547,
+      "lines": ["14"],
+      "platformIds": ["4249269"],
+      "departureRouteIds": ["77228"]
+    },
+    {
+      "id": "4249267",
+      "schematicId": "i-90-west-interchange",
+      "name": "I-90 West Interchange",
+      "lat": 47.00743309,
+      "lon": -120.58631353,
+      "lines": ["15", "16"],
+      "platformIds": ["4249267"],
+      "departureRouteIds": ["77226", "77227"]
+    },
+    {
+      "id": "kvh",
+      "schematicId": "kvh",
+      "name": "KVH (Chestnut & Seattle)",
+      "lat": 46.98760857,
+      "lon": -120.53666873,
+      "lines": ["13"],
+      "platformIds": ["4249265", "4249266"],
+      "departureRouteIds": ["77229"]
+    },
+    {
+      "id": "3rd-ruby",
+      "schematicId": "3rd-ruby",
+      "name": "Library (3rd & Ruby)",
+      "lat": 46.99457657,
+      "lon": -120.54482667,
+      "lines": ["12A", "12B", "13", "14", "15"],
+      "platformIds": ["4249304", "4249305"],
+      "departureRouteIds": ["77227", "77228", "77229", "77230", "77257"]
+    },
+    {
+      "id": "4249264",
+      "schematicId": "manitoba-pearl",
+      "name": "Manitoba & Pearl",
+      "lat": 46.98817519,
+      "lon": -120.54700854,
+      "lines": ["12A", "12B"],
+      "platformIds": ["4249264"],
+      "departureRouteIds": ["77230", "77257"]
+    },
+    {
+      "id": "mountain-view-chestnut",
+      "schematicId": "mountain-view-chestnut",
+      "name": "Mountain View & Chestnut",
+      "lat": 46.98380858,
+      "lon": -120.536158,
+      "lines": ["13", "14"],
+      "platformIds": ["4249259", "4249260"],
+      "departureRouteIds": ["77228", "77229"]
+    },
+    {
+      "id": "mountain-view-maple",
+      "schematicId": "mountain-view-maple",
+      "name": "Mountain View & Maple",
+      "lat": 46.98468665,
+      "lon": -120.53252106,
+      "lines": ["14"],
+      "platformIds": ["4249261", "4249262"],
+      "departureRouteIds": ["77228"]
+    },
+    {
+      "id": "4255698",
+      "schematicId": "rotary-park",
+      "name": "Rotary Park",
+      "lat": 46.9958912259509,
+      "lon": -120.56212541048251,
+      "lines": ["15"],
+      "platformIds": ["4255698"],
+      "departureRouteIds": ["77227"]
+    },
+    {
+      "id": "ruby-manitoba",
+      "schematicId": "ruby-manitoba",
+      "name": "Ruby & Manitoba (AAC)",
+      "lat": 46.98754463,
+      "lon": -120.54458751,
+      "lines": ["12A", "12B", "13"],
+      "platformIds": ["4249254", "4249263"],
+      "departureRouteIds": ["77229", "77230", "77257"]
+    },
+    {
+      "id": "4249253",
+      "schematicId": "ruby-umptanum",
+      "name": "Ruby & Umptanum",
+      "lat": 46.9812947,
+      "lon": -120.54462476,
+      "lines": ["12A", "12B"],
+      "platformIds": ["4249253"],
+      "departureRouteIds": ["77230", "77257"]
+    },
+    {
+      "id": "sprague-7th",
+      "schematicId": "sprague-7th",
+      "name": "Sprague & 7th",
+      "lat": 46.99888374,
+      "lon": -120.5432542,
+      "lines": ["13", "14", "16"],
+      "platformIds": ["4249251", "4249252"],
+      "departureRouteIds": ["77226", "77228", "77229"]
+    },
+    {
+      "id": "super-1",
+      "schematicId": "super-1",
+      "name": "Super 1",
+      "lat": 46.98443752,
+      "lon": -120.54525115,
+      "lines": ["13", "14"],
+      "platformIds": ["4249271", "4249272"],
+      "departureRouteIds": ["77228", "77229"]
+    },
+    {
+      "id": "4249273",
+      "schematicId": "surc",
+      "name": "SURC (11th & Maple)",
+      "lat": 47.00297039,
+      "lon": -120.53483689,
+      "lines": ["12A", "12B"],
+      "platformIds": ["4249273"],
+      "departureRouteIds": ["77230", "77257"]
+    },
+    {
+      "id": "university-9th",
+      "schematicId": "university-9th",
+      "name": "University & 9th",
+      "lat": 47.00132374,
+      "lon": -120.53504784,
+      "lines": ["12A", "12B"],
+      "platformIds": ["4249249", "4249250"],
+      "departureRouteIds": ["77230", "77257"]
+    },
+    {
+      "id": "university-way-dshs",
+      "schematicId": "university-way-dshs",
+      "name": "University Way (DSHS)",
+      "lat": 47.00419601,
+      "lon": -120.56450614,
+      "lines": ["16"],
+      "platformIds": ["4249247", "4249248"],
+      "departureRouteIds": ["77226"]
+    },
+    {
+      "id": "4249298",
+      "schematicId": "verge",
+      "name": "Verge (Airport & Greenfield)",
+      "lat": 47.0178747,
+      "lon": -120.53961908,
+      "lines": ["12A", "12B", "13"],
+      "platformIds": ["4249298"],
+      "departureRouteIds": ["77229", "77230", "77257"]
+    },
+    {
+      "id": "walnut-18th",
+      "schematicId": "walnut-18th",
+      "name": "Walnut & 18th",
+      "lat": 47.01083002,
+      "lon": -120.5398053,
+      "lines": ["13", "14"],
+      "platformIds": ["4249244", "4249245"],
+      "departureRouteIds": ["77228", "77229"]
+    },
+    {
+      "id": "walnut-helena",
+      "schematicId": "walnut-helena",
+      "name": "Walnut & Helena",
+      "lat": 47.01371062,
+      "lon": -120.53985715,
+      "lines": ["13", "14"],
+      "platformIds": ["4249242", "4249243"],
+      "departureRouteIds": ["77228", "77229"]
+    },
+    {
+      "id": "4249241",
+      "schematicId": "water-26th",
+      "name": "Water & 26th",
+      "lat": 47.02014187,
+      "lon": -120.5502118,
+      "lines": ["14"],
+      "platformIds": ["4249241"],
+      "departureRouteIds": ["77228"]
+    },
+    {
+      "id": "water-2nd",
+      "schematicId": "water-2nd",
+      "name": "Water & 2nd",
+      "lat": 46.9936924,
+      "lon": -120.55004349,
+      "lines": ["12A", "12B", "13", "14"],
+      "platformIds": ["4249239", "4249240"],
+      "departureRouteIds": ["77228", "77229", "77230", "77257"]
+    },
+    {
+      "id": "4249236",
+      "schematicId": "water-helena",
+      "name": "Water & Helena",
+      "lat": 47.01410847,
+      "lon": -120.55017509,
+      "lines": ["14"],
+      "platformIds": ["4249236"],
+      "departureRouteIds": ["77228"]
+    },
+    {
+      "id": "wildcat-11th",
+      "schematicId": "wildcat-11th",
+      "name": "Wildcat Way & 11th",
+      "lat": 47.00347358,
+      "lon": -120.54340766,
+      "lines": ["13", "14", "16"],
+      "platformIds": ["4249233", "4249234"],
+      "departureRouteIds": ["77226", "77228", "77229"]
+    }
+  ]
+}

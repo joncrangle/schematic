@@ -166,6 +166,11 @@ sharing a credit share its line.
 "liveCredit": { "text": "Data provided by example.org", "url": "https://example.org/" }
 ```
 
+`showsUpdateTime: true` on `attribution` is for terms that ask for the date and time the data
+was last updated. The header then shows them in place of the age, in the agency's time zone and
+the rider's language. The time is the one the alert feed states, so it stays put while a feed
+fails.
+
 ## Station service
 
 Every agency must serve live station departures. Declare
@@ -189,6 +194,11 @@ this requirement.
   departure.
 - `splitByLine: true` gives a station one card per line (as GO does). The
   default is one combined card.
+- `nearbyCards: true` lists the mode's stations in Nearby and Saved instead of its routes. Use it
+  when the station board says what a route card can't, such as a cancelled sailing.
+- `boardFeed: "station_departures"` makes the mode's cards read that feed alone. Use it
+  where the agency's bulk trip feed names wrong destinations for the mode, or costs far
+  more to read. A failed read then keeps the last board as stale instead of falling back.
 - An agency running more than one mode into the same station, as GRT does with
   ION light rail and its bus terminals, declares an array. It must be non-empty
   with unique route types. Don't use an array to give one mode two cards; that's

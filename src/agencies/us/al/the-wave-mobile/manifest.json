@@ -1,0 +1,154 @@
+{
+  "id": "the-wave-mobile",
+  "name": "The Wave Transit System (Second Line Transit)",
+  "shortName": "The Wave",
+  "serviceArea": "Mobile and Prichard, Alabama",
+  "brandColor": "#123292",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "al"
+  },
+  "bounds": [
+    {
+      "minLat": 30.581,
+      "maxLat": 30.747,
+      "minLon": -88.211,
+      "maxLon": -88.029
+    }
+  ],
+  "focus": {
+    "lat": 30.7018,
+    "lon": -88.0465
+  },
+  "cityPresets": [
+    {
+      "name": "GM&O Transit Center",
+      "lat": 30.7018,
+      "lon": -88.0465
+    },
+    {
+      "name": "Bel Air Mall",
+      "lat": 30.6708,
+      "lon": -88.1228
+    },
+    {
+      "name": "Prichard Hub",
+      "lat": 30.7335,
+      "lon": -88.0835
+    },
+    {
+      "name": "University of South Alabama",
+      "lat": 30.6928,
+      "lon": -88.1858
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "popularSurfaceRoutes": ["2606", "2609", "2601", "2602", "2603"],
+  "attribution": {
+    "name": "The Wave Transit System (Second Line Transit), via its public InfoPoint feed",
+    "url": "https://ridesecondline.com/home",
+    "license": "No explicit data licence or terms of reuse were found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "The Wave GTFS",
+        "url": "https://realtimemobile.availtec.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "the-wave-mobile-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#123292",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://realtimemobile.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://realtimemobile.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30,
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://realtimemobile.availtec.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "coverage": "partial",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "2601",
+      "2602",
+      "2603",
+      "2605",
+      "2606",
+      "2607",
+      "2608",
+      "2609",
+      "2604",
+      "2610",
+      "2611"
+    ],
+    "datedSentencesTimezone": "America/Chicago",
+    "rules": [
+      {
+        "priority": 220,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": ["\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|reopened)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "2601": "A",
+    "2602": "B",
+    "2603": "C",
+    "2604": "D",
+    "2605": "E",
+    "2606": "F",
+    "2607": "G",
+    "2608": "H",
+    "2609": "I",
+    "2610": "J",
+    "2611": "K"
+  }
+}

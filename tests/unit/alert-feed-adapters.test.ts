@@ -105,6 +105,66 @@ describe("alertFeedAdapters", () => {
     expect(own?.title).toBe("Message board closed");
   });
 
+  it("reads a notice on a made-up systemwide route as network-wide", async () => {
+    const url = "https://feeds.example.test/alerts";
+    const entity = (id: string, routeId: string) => ({
+      id,
+      alert: {
+        header_text: { translation: [{ text: "High winds", language: "en" }] },
+        informed_entity: [{ route_id: routeId }],
+      },
+    });
+    const body = JSON.stringify({
+      header: { gtfs_realtime_version: "2.0", timestamp: NOW / 1_000 },
+      entity: [entity("system", "ALL-ROUTES"), entity("route", "7")],
+    });
+
+    const { alerts } = await Effect.runPromise(
+      alertFeedAdapters["gtfs-rt"](
+        { type: "gtfs-rt", format: "json", url, networkRouteIds: ["ALL-ROUTES"] },
+        passThroughCtx({ [url]: body }),
+      ),
+    );
+
+    expect(alerts.map(({ routeIds }) => routeIds)).toEqual([[], ["7"]]);
+    expect(alerts[0]?.targets).toEqual([]);
+  });
+
+  it("moves a feed's own stop numbers to the timetable's, widening a notice for an unlisted one", async () => {
+    const url = "https://feeds.example.test/alerts";
+    const entity = (id: string, informed_entity: readonly object[]) => ({
+      id,
+      alert: { header_text: { translation: [{ text: "Stop closed" }] }, informed_entity },
+    });
+    const body = JSON.stringify({
+      header: { gtfs_realtime_version: "2.0", timestamp: NOW / 1_000 },
+      entity: [
+        entity("listed", [{ stop_id: "1000" }]),
+        entity("unlisted on a route", [{ route_id: "3", stop_id: "3151" }]),
+        entity("unlisted alone", [{ stop_id: "1000" }, { stop_id: "3151" }]),
+      ],
+    });
+
+    const { alerts } = await Effect.runPromise(
+      alertFeedAdapters["gtfs-rt"](
+        { type: "gtfs-rt", format: "json", url, stopIdMap: { "1000": "3151" } },
+        passThroughCtx({ [url]: body }),
+      ),
+    );
+
+    expect(
+      alerts.map(({ targets, affectedStations, sourceFields }) => ({
+        targets,
+        affectedStations,
+        unlistedStop: sourceFields?.unlistedStop,
+      })),
+    ).toEqual([
+      { targets: [{ stopId: "3151" }], affectedStations: ["3151"], unlistedStop: undefined },
+      { targets: [{ routeId: "3" }], affectedStations: [], unlistedStop: undefined },
+      { targets: [], affectedStations: [], unlistedStop: true },
+    ]);
+  });
+
   it("threads maxAgeMinutes into rss expiry", async () => {
     const publishedAt = "Sat, 29 Aug 2026 10:00:00 GMT";
     const ctx = passThroughCtx({
@@ -353,9 +413,6 @@ describe("alertFeedAdapters", () => {
     /**
      * Production wiring with an injectable store: the real kernel, the real
      * adapter decodes, and a scripted upstream answering 200+ETag then 304.
-     * A 304 carries no body, so any decode work on the second poll has nothing
-     * to decode and fails or empties the feed — success with identical alerts
-     * proves zero decode work happened.
      */
     function conditionalKernelCtx(
       fetchImpl: typeof globalThis.fetch,
@@ -408,9 +465,9 @@ describe("alertFeedAdapters", () => {
       return { fetch, secondSendsValidator: () => validator };
     }
 
-    it("reuses an unchanged web board without decoding any page", async () => {
+    it("starts an undated notice at the current read, though its board is unchanged", async () => {
       const fake = createFakeConditionalCache();
-      const nowRef = { now: NOW };
+      const nowRef = { now: NOW + 7 };
       const indexUrl = "https://news.example.test/serviceadvisories";
       const body = `
         <div class="blogItem"><div class="blogItem-contentContainer">
@@ -426,14 +483,14 @@ describe("alertFeedAdapters", () => {
       expect(first.alerts.map((alert) => alert.id)).toEqual([
         "https://news.example.test/news/route-1.aspx",
       ]);
-      expect(first.alerts[0]?.startsAt).toBe(NOW);
+      expect(first.alerts[0]?.startsAt).toBe(NOW + 7);
 
-      nowRef.now = NOW + 60_000;
+      nowRef.now = NOW + 60_007;
       const second = await Effect.runPromise(alertFeedAdapters.web(webSource(indexUrl), ctx));
 
       expect(secondSendsValidator()).toBe('"web-1"');
-      expect(second.alerts).toEqual(first.alerts);
-      expect(second.header.timestamp).toBe(NOW + 60_000);
+      expect(second.alerts).toMatchObject([{ id: first.alerts[0]?.id, startsAt: NOW + 60_007 }]);
+      expect(second.header.timestamp).toBe(NOW + 60_007);
     });
   });
 });

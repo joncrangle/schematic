@@ -8,7 +8,6 @@ import { Portal } from "@solidjs/web";
 import type { RouteEnlargeRequest } from "~/lib/routeTrackingLifecycle";
 import { NearbyPanel } from "./NearbyPanel";
 import { NearbyLoadingSkeleton } from "./NearbyLoadingSkeleton";
-import { preloadNearbyQueries } from "~/hooks/useNearbyQueries";
 import { useAppClock } from "~/lib/appClock";
 import { useI18n } from "~/i18n/I18nContext";
 import { formatClockCountdown } from "./nearbyHelpers";
@@ -82,6 +81,13 @@ export function NearbyFloatingPill(props: NearbyFloatingPillProps = {}) {
     };
   });
 
+  // A press starts the requests, and only the click after it opens the panel. A press that turns
+  // into a scroll leaves nothing behind but cached departures.
+  let loadNearby = () => {};
+  const handlePress = () => {
+    if (!isOpen()) loadNearby();
+  };
+
   const handlePillClick = () => {
     const wasOpen = isOpen();
     coordination.toggleNearby();
@@ -104,8 +110,12 @@ export function NearbyFloatingPill(props: NearbyFloatingPillProps = {}) {
         }}
         type="button"
         onClick={handlePillClick}
-        onPointerEnter={() => void preloadNearbyQueries()}
-        onFocus={() => void preloadNearbyQueries()}
+        onPointerDown={(event) => {
+          if (event.button === 0) handlePress();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") handlePress();
+        }}
         aria-label={t("Open nearby transit departures")}
         class={cn(
           "flex h-10.5 w-10.5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-card/90 text-lg shadow-xl backdrop-blur-sm transition-colors hover:bg-accent active:bg-accent",
@@ -209,6 +219,9 @@ export function NearbyFloatingPill(props: NearbyFloatingPillProps = {}) {
                   onSelectRouteDirection={coordination.selectRouteDirection}
                   onCaptureTargetedInvoker={coordination.captureTargetedInvoker}
                   onRegisterFirstActionable={coordination.registerFirstActionable}
+                  onRegisterLoad={(load) => {
+                    loadNearby = load;
+                  }}
                   onEnlargeRoute={(request) => {
                     props.onEnlargeRoute?.(request);
                   }}

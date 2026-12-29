@@ -1,0 +1,832 @@
+{
+  "viewBoxWidth": 1620,
+  "viewBoxHeight": 840,
+  "lines": [
+    {
+      "id": "200X",
+      "name": "Martinez / Pittsburg",
+      "color": "#C09600",
+      "points": [
+        {
+          "x": 120,
+          "y": 200
+        },
+        {
+          "x": 500,
+          "y": 200
+        },
+        {
+          "x": 540,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "201X",
+      "name": "Pittsburg-Bay Point BART / Concord BART",
+      "color": "#002580",
+      "points": [
+        {
+          "x": 340,
+          "y": 460
+        },
+        {
+          "x": 340,
+          "y": 140
+        },
+        {
+          "x": 400,
+          "y": 80
+        },
+        {
+          "x": 540,
+          "y": 80
+        },
+        {
+          "x": 540,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "360",
+      "name": "Los Medanos College / Antioch High School",
+      "color": "#785A33",
+      "points": [
+        {
+          "x": 920,
+          "y": 420
+        },
+        {
+          "x": 1020,
+          "y": 560
+        },
+        {
+          "x": 1080,
+          "y": 500
+        },
+        {
+          "x": 1080,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "362",
+      "name": "Oakley Schools",
+      "color": "#9E12C1",
+      "points": [
+        {
+          "x": 1400,
+          "y": 400
+        },
+        {
+          "x": 1400,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "370",
+      "name": "Pittsburg-Bay Point BART / Antioch BART",
+      "color": "#D6393C",
+      "points": [
+        {
+          "x": 540,
+          "y": 240
+        },
+        {
+          "x": 700,
+          "y": 240
+        },
+        {
+          "x": 760,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 920,
+          "y": 420
+        },
+        {
+          "x": 960,
+          "y": 420
+        },
+        {
+          "x": 1080,
+          "y": 300
+        },
+        {
+          "x": 1240,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "371",
+      "name": "Pittsburg-Bay Point BART / Antioch BART",
+      "color": "#3DADE4",
+      "points": [
+        {
+          "x": 540,
+          "y": 240
+        },
+        {
+          "x": 700,
+          "y": 240
+        },
+        {
+          "x": 760,
+          "y": 300
+        },
+        {
+          "x": 860,
+          "y": 200
+        },
+        {
+          "x": 1140,
+          "y": 200
+        },
+        {
+          "x": 1240,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "372",
+      "name": "Pittsburg-Bay Point BART/ Los Medanos College Pittsburg",
+      "color": "#0E8955",
+      "points": [
+        {
+          "x": 540,
+          "y": 240
+        },
+        {
+          "x": 620,
+          "y": 160
+        },
+        {
+          "x": 680,
+          "y": 100
+        },
+        {
+          "x": 760,
+          "y": 100
+        },
+        {
+          "x": 760,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 420
+        },
+        {
+          "x": 920,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "373",
+      "name": "Brentwood Park & Ride / Antioch BART",
+      "color": "#EC7200",
+      "points": [
+        {
+          "x": 1500,
+          "y": 560
+        },
+        {
+          "x": 1500,
+          "y": 240
+        },
+        {
+          "x": 1400,
+          "y": 140
+        },
+        {
+          "x": 1340,
+          "y": 200
+        },
+        {
+          "x": 1240,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "374",
+      "name": "Pittsburg-Bay Point BART / Bay Point",
+      "color": "#A03B00",
+      "points": [
+        {
+          "x": 540,
+          "y": 240
+        },
+        {
+          "x": 640,
+          "y": 180
+        },
+        {
+          "x": 640,
+          "y": 140
+        },
+        {
+          "x": 580,
+          "y": 80
+        },
+        {
+          "x": 540,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "375",
+      "name": "Antioch BART / Slatten Ranch Center",
+      "color": "#613FA6",
+      "points": [
+        {
+          "x": 1240,
+          "y": 300
+        },
+        {
+          "x": 1240,
+          "y": 440
+        },
+        {
+          "x": 1180,
+          "y": 500
+        },
+        {
+          "x": 1320,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "376",
+      "name": "Antioch BART / Kaiser Antioch Medical Center",
+      "color": "#A72051",
+      "points": [
+        {
+          "x": 1240,
+          "y": 300
+        },
+        {
+          "x": 1240,
+          "y": 440
+        },
+        {
+          "x": 1180,
+          "y": 500
+        },
+        {
+          "x": 1140,
+          "y": 540
+        },
+        {
+          "x": 1140,
+          "y": 720
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "martinez",
+      "name": "Martinez Amtrak",
+      "x": 120,
+      "y": 200,
+      "lines": ["200X"],
+      "label": {
+        "x": 120,
+        "y": 168,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "concord-bart",
+      "name": "Concord BART",
+      "x": 340,
+      "y": 460,
+      "lines": ["201X"],
+      "label": {
+        "x": 340,
+        "y": 500,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pittsburg-bay-point-bart",
+      "name": "Pittsburg / Bay Point BART",
+      "x": 540,
+      "y": 240,
+      "lines": ["200X", "201X", "370", "371", "372", "374"],
+      "label": {
+        "x": 522,
+        "y": 278,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bay-point",
+      "name": "Pacifica / Port Chicago",
+      "x": 540,
+      "y": 80,
+      "lines": ["201X", "374"],
+      "label": {
+        "x": 540,
+        "y": 50,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "old-town-pittsburg",
+      "name": "Black Diamond / 8th",
+      "x": 760,
+      "y": 100,
+      "lines": ["372"],
+      "label": {
+        "x": 788,
+        "y": 106,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "leland-harbor",
+      "name": "Leland / Harbor",
+      "x": 760,
+      "y": 300,
+      "lines": ["370", "371", "372"],
+      "label": {
+        "x": 732,
+        "y": 338,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "los-medanos",
+      "name": "Lakeview / Los Medanos",
+      "x": 920,
+      "y": 420,
+      "lines": ["360", "370", "372"],
+      "label": {
+        "x": 896,
+        "y": 472,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "james-donlon",
+      "name": "James Donlon / Silverado",
+      "x": 1020,
+      "y": 560,
+      "lines": ["360"],
+      "label": {
+        "x": 992,
+        "y": 566,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "l-street",
+      "name": "L St / W 18th St",
+      "x": 1080,
+      "y": 300,
+      "lines": ["360", "370"],
+      "label": {
+        "x": 1080,
+        "y": 272,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "antioch-bart",
+      "name": "Antioch BART",
+      "x": 1240,
+      "y": 300,
+      "lines": ["370", "371", "373", "375", "376"],
+      "label": {
+        "x": 1212,
+        "y": 338,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oakley",
+      "name": "Oakley Park & Ride",
+      "x": 1400,
+      "y": 140,
+      "lines": ["362", "373"],
+      "label": {
+        "x": 1400,
+        "y": 108,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "brentwood",
+      "name": "Brentwood Park & Ride",
+      "x": 1500,
+      "y": 560,
+      "lines": ["373"],
+      "label": {
+        "x": 1500,
+        "y": 600,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "adams-lane",
+      "name": "Blue Goose Park",
+      "x": 1400,
+      "y": 400,
+      "lines": ["362"],
+      "label": {
+        "x": 1372,
+        "y": 406,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lone-tree-davison",
+      "name": "Lone Tree / Davison",
+      "x": 1180,
+      "y": 500,
+      "lines": ["375", "376"],
+      "label": {
+        "x": 1208,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "slatten-ranch",
+      "name": "Slatten Ranch",
+      "x": 1320,
+      "y": 640,
+      "lines": ["375"],
+      "label": {
+        "x": 1320,
+        "y": 680,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sand-creek",
+      "name": "Sand Creek / Deer Valley",
+      "x": 1140,
+      "y": 720,
+      "lines": ["376"],
+      "label": {
+        "x": 1140,
+        "y": 760,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "200X": ["martinez", "pittsburg-bay-point-bart"],
+    "201X": ["concord-bart", "bay-point", "pittsburg-bay-point-bart"],
+    "360": ["los-medanos", "james-donlon", "l-street"],
+    "362": ["adams-lane", "oakley"],
+    "370": ["pittsburg-bay-point-bart", "leland-harbor", "los-medanos", "l-street", "antioch-bart"],
+    "371": ["pittsburg-bay-point-bart", "leland-harbor", "antioch-bart"],
+    "372": ["pittsburg-bay-point-bart", "old-town-pittsburg", "leland-harbor", "los-medanos"],
+    "373": ["brentwood", "oakley", "antioch-bart"],
+    "374": ["pittsburg-bay-point-bart", "bay-point"],
+    "375": ["antioch-bart", "lone-tree-davison", "slatten-ranch"],
+    "376": ["antioch-bart", "lone-tree-davison", "sand-creek"]
+  },
+  "stationAliases": {
+    "id:558": "martinez",
+    "id:734": "martinez",
+    "id:735": "martinez",
+    "id:491": "concord-bart",
+    "id:162": "pittsburg-bay-point-bart",
+    "id:625": "pittsburg-bay-point-bart",
+    "id:506": "bay-point",
+    "id:517": "bay-point",
+    "id:518": "bay-point",
+    "id:715": "bay-point",
+    "id:599": "old-town-pittsburg",
+    "id:600": "old-town-pittsburg",
+    "id:750": "old-town-pittsburg",
+    "id:751": "old-town-pittsburg",
+    "id:752": "old-town-pittsburg",
+    "id:771": "old-town-pittsburg",
+    "id:130": "leland-harbor",
+    "id:132": "leland-harbor",
+    "id:134": "leland-harbor",
+    "id:136": "leland-harbor",
+    "id:335": "leland-harbor",
+    "id:364": "leland-harbor",
+    "id:146": "los-medanos",
+    "id:198": "los-medanos",
+    "id:317": "james-donlon",
+    "id:318": "james-donlon",
+    "id:154": "l-street",
+    "id:155": "l-street",
+    "id:207": "l-street",
+    "id:208": "l-street",
+    "id:209": "l-street",
+    "id:269": "l-street",
+    "id:270": "l-street",
+    "id:271": "l-street",
+    "id:272": "l-street",
+    "id:722": "antioch-bart",
+    "id:761": "oakley",
+    "id:610": "brentwood",
+    "id:736": "adams-lane",
+    "id:62": "lone-tree-davison",
+    "id:64": "lone-tree-davison",
+    "id:225": "lone-tree-davison",
+    "id:226": "lone-tree-davison",
+    "id:447": "lone-tree-davison",
+    "id:448": "lone-tree-davison",
+    "id:450": "lone-tree-davison",
+    "id:635": "lone-tree-davison",
+    "id:636": "lone-tree-davison",
+    "id:638": "lone-tree-davison",
+    "id:769": "slatten-ranch",
+    "id:100": "sand-creek",
+    "id:101": "sand-creek"
+  },
+  "badges": [
+    {
+      "line": "200X",
+      "num": "200X",
+      "x": 300,
+      "y": 200,
+      "color": "#C09600",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "201X",
+      "num": "201X",
+      "x": 340,
+      "y": 260,
+      "color": "#002580",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "360",
+      "num": "360",
+      "x": 1080,
+      "y": 420,
+      "color": "#785A33",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "362",
+      "num": "362",
+      "x": 1400,
+      "y": 270,
+      "color": "#9E12C1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "370",
+      "num": "370",
+      "x": 1000,
+      "y": 380,
+      "color": "#D6393C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "371",
+      "num": "371",
+      "x": 940,
+      "y": 200,
+      "color": "#3DADE4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "372",
+      "num": "372",
+      "x": 800,
+      "y": 400,
+      "color": "#0E8955",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "373",
+      "num": "373",
+      "x": 1500,
+      "y": 380,
+      "color": "#EC7200",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "374",
+      "num": "374",
+      "x": 620,
+      "y": 120,
+      "color": "#A03B00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "375",
+      "num": "375",
+      "x": 1260,
+      "y": 580,
+      "color": "#613FA6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "376",
+      "num": "376",
+      "x": 1140,
+      "y": 620,
+      "color": "#A72051",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1600,
+      "minY": 40,
+      "maxY": 800
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.139,
+    "refLonEast": -121.699,
+    "refXWest": 120,
+    "refXEast": 1500,
+    "refLatNorth": 38.038,
+    "refLatSouth": 37.934,
+    "refYNorth": 80,
+    "refYSouth": 720
+  },
+  "stationIndex": [
+    {
+      "id": "722",
+      "schematicId": "antioch-bart",
+      "name": "Antioch BART",
+      "lat": 37.995572,
+      "lon": -121.778137,
+      "lines": ["370", "371", "373", "375", "376"],
+      "platformIds": ["722"],
+      "departureRouteIds": ["370", "371", "373", "375", "376"]
+    },
+    {
+      "id": "old-town-pittsburg",
+      "schematicId": "old-town-pittsburg",
+      "name": "Black Diamond / 8th",
+      "lat": 38.029909,
+      "lon": -121.88577,
+      "lines": ["372"],
+      "platformIds": ["599", "600", "750", "751", "752", "771"],
+      "departureRouteIds": ["372"]
+    },
+    {
+      "id": "736",
+      "schematicId": "adams-lane",
+      "name": "Blue Goose Park",
+      "lat": 37.949792,
+      "lon": -121.707492,
+      "lines": ["362"],
+      "platformIds": ["736"],
+      "departureRouteIds": ["362"]
+    },
+    {
+      "id": "610",
+      "schematicId": "brentwood",
+      "name": "Brentwood Park & Ride",
+      "lat": 37.933838,
+      "lon": -121.698755,
+      "lines": ["373"],
+      "platformIds": ["610"],
+      "departureRouteIds": ["373"]
+    },
+    {
+      "id": "491",
+      "schematicId": "concord-bart",
+      "name": "Concord BART",
+      "lat": 37.974766,
+      "lon": -122.029025,
+      "lines": ["201X"],
+      "platformIds": ["491"],
+      "departureRouteIds": ["201X"]
+    },
+    {
+      "id": "james-donlon",
+      "schematicId": "james-donlon",
+      "name": "James Donlon / Silverado",
+      "lat": 37.983256,
+      "lon": -121.831473,
+      "lines": ["360"],
+      "platformIds": ["317", "318"],
+      "departureRouteIds": ["360"]
+    },
+    {
+      "id": "l-street",
+      "schematicId": "l-street",
+      "name": "L St / W 18th St",
+      "lat": 38.004223,
+      "lon": -121.821432,
+      "lines": ["360", "370"],
+      "platformIds": ["154", "155", "207", "208", "209", "269", "270", "271", "272"],
+      "departureRouteIds": ["360", "370"]
+    },
+    {
+      "id": "los-medanos",
+      "schematicId": "los-medanos",
+      "name": "Lakeview / Los Medanos",
+      "lat": 38.007256,
+      "lon": -121.862094,
+      "lines": ["360", "370", "372"],
+      "platformIds": ["146", "198"],
+      "departureRouteIds": ["360", "370", "371", "372"]
+    },
+    {
+      "id": "leland-harbor",
+      "schematicId": "leland-harbor",
+      "name": "Leland / Harbor",
+      "lat": 38.012474,
+      "lon": -121.885707,
+      "lines": ["370", "371", "372"],
+      "platformIds": ["130", "132", "134", "136", "335", "364"],
+      "departureRouteIds": ["370", "371", "372"]
+    },
+    {
+      "id": "lone-tree-davison",
+      "schematicId": "lone-tree-davison",
+      "name": "Lone Tree / Davison",
+      "lat": 37.9846,
+      "lon": -121.80598,
+      "lines": ["375", "376"],
+      "platformIds": ["225", "226", "447", "448", "450", "62", "635", "636", "638", "64"],
+      "departureRouteIds": ["375", "376"]
+    },
+    {
+      "id": "martinez",
+      "schematicId": "martinez",
+      "name": "Martinez Amtrak",
+      "lat": 38.018487,
+      "lon": -122.139107,
+      "lines": ["200X"],
+      "platformIds": ["558", "734", "735"],
+      "departureRouteIds": ["200X"]
+    },
+    {
+      "id": "761",
+      "schematicId": "oakley",
+      "name": "Oakley Park & Ride",
+      "lat": 37.99265,
+      "lon": -121.698888,
+      "lines": ["362", "373"],
+      "platformIds": ["761"],
+      "departureRouteIds": ["362", "373"]
+    },
+    {
+      "id": "bay-point",
+      "schematicId": "bay-point",
+      "name": "Pacifica / Port Chicago",
+      "lat": 38.033933,
+      "lon": -121.974424,
+      "lines": ["201X", "374"],
+      "platformIds": ["506", "517", "518", "715"],
+      "departureRouteIds": ["201X", "374"]
+    },
+    {
+      "id": "pittsburg-bay-point-bart",
+      "schematicId": "pittsburg-bay-point-bart",
+      "name": "Pittsburg / Bay Point BART",
+      "lat": 38.015432,
+      "lon": -121.943492,
+      "lines": ["200X", "201X", "370", "371", "372", "374"],
+      "platformIds": ["162", "625"],
+      "departureRouteIds": ["200X", "201X", "370", "371", "372", "374"]
+    },
+    {
+      "id": "sand-creek",
+      "schematicId": "sand-creek",
+      "name": "Sand Creek / Deer Valley",
+      "lat": 37.951553,
+      "lon": -121.778018,
+      "lines": ["376"],
+      "platformIds": ["100", "101"],
+      "departureRouteIds": ["376"]
+    },
+    {
+      "id": "769",
+      "schematicId": "slatten-ranch",
+      "name": "Slatten Ranch",
+      "lat": 37.964532,
+      "lon": -121.736513,
+      "lines": ["375"],
+      "platformIds": ["769"],
+      "departureRouteIds": ["375"]
+    }
+  ]
+}

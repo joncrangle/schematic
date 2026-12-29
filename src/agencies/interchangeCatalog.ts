@@ -21,10 +21,13 @@ import maine from "./us/me/interchanges.jsonc";
 import ohio from "./us/oh/interchanges.jsonc";
 import virginia from "./us/va/interchanges.jsonc";
 import maryland from "./us/md/interchanges.jsonc";
+import districtOfColumbia from "./us/dc/interchanges.jsonc";
+import massachusetts from "./us/ma/interchanges.jsonc";
 import arkansas from "./us/ar/interchanges.jsonc";
 import alaska from "./us/ak/interchanges.jsonc";
 import colorado from "./us/co/interchanges.jsonc";
 import connecticut from "./us/ct/interchanges.jsonc";
+import delaware from "./us/de/interchanges.jsonc";
 import minnesota from "./us/mn/interchanges.jsonc";
 import northCarolina from "./us/nc/interchanges.jsonc";
 import georgia from "./us/ga/interchanges.jsonc";
@@ -32,6 +35,7 @@ import rhodeIsland from "./us/ri/interchanges.jsonc";
 import wyoming from "./us/wy/interchanges.jsonc";
 import montana from "./us/mt/interchanges.jsonc";
 import newJersey from "./us/nj/interchanges.jsonc";
+import newHampshire from "./us/nh/interchanges.jsonc";
 import newMexico from "./us/nm/interchanges.jsonc";
 import northDakota from "./us/nd/interchanges.jsonc";
 import texas from "./us/tx/interchanges.jsonc";
@@ -41,6 +45,7 @@ import vermont from "./us/vt/interchanges.jsonc";
 import missouri from "./us/mo/interchanges.jsonc";
 import arizona from "./us/az/interchanges.jsonc";
 import nevada from "./us/nv/interchanges.jsonc";
+import southCarolina from "./us/sc/interchanges.jsonc";
 
 /** Explicit generated artifacts only. Regions without hubs need no entry. */
 export const interchangeCatalog: readonly {
@@ -69,6 +74,8 @@ export const interchangeCatalog: readonly {
   { regionPath: "us/oh", hubs: ohio },
   { regionPath: "us/va", hubs: virginia },
   { regionPath: "us/md", hubs: maryland },
+  { regionPath: "us/dc", hubs: districtOfColumbia },
+  { regionPath: "us/ma", hubs: massachusetts },
   { regionPath: "us/ar", hubs: arkansas },
   { regionPath: "us/ak", hubs: alaska },
   { regionPath: "us/pa", hubs: pennsylvania },
@@ -76,17 +83,20 @@ export const interchangeCatalog: readonly {
   { regionPath: "us/az", hubs: arizona },
   { regionPath: "us/nv", hubs: nevada },
   { regionPath: "us/ct", hubs: connecticut },
+  { regionPath: "us/de", hubs: delaware },
   { regionPath: "us/mn", hubs: minnesota },
   { regionPath: "us/nc", hubs: northCarolina },
   { regionPath: "us/ga", hubs: georgia },
   { regionPath: "us/mt", hubs: montana },
   { regionPath: "us/nj", hubs: newJersey },
+  { regionPath: "us/nh", hubs: newHampshire },
   { regionPath: "us/nm", hubs: newMexico },
   { regionPath: "us/ri", hubs: rhodeIsland },
   { regionPath: "us/wy", hubs: wyoming },
   { regionPath: "us/nd", hubs: northDakota },
   { regionPath: "us/tx", hubs: texas },
   { regionPath: "us/mo", hubs: missouri },
+  { regionPath: "us/sc", hubs: southCarolina },
   { regionPath: "us/tn", hubs: tennessee },
   { regionPath: "us/vt", hubs: vermont },
 ];

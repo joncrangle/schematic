@@ -7,39 +7,43 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 
 ## Feed kinds
 
-| `kind`                 | Use                                                                                                                    |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `vehicle_positions`    | GTFS-RT vehicle positions                                                                                              |
-| `trip_updates`         | GTFS-RT trip predictions, the default source for station arrivals                                                      |
-| `station_trip_updates` | A mode-specific GTFS-RT trip feed; station arrivals prefer it over `trip_updates`                                      |
-| `station_departures`   | An agency JSON departures endpoint; see [JSON departure boards](#json-departure-boards)                                |
-| `nextbus`              | NextBus/UmoIQ, for vehicles and arrivals GTFS-RT lacks; alone, it also serves station cards                            |
-| `tmix_anyride`         | Consat/Tmix AnyRide; see [Tmix AnyRide](#tmix-anyride)                                                                 |
-| `fleet_integrations`   | Supplemental live vehicle positions; see [Fleet Integrations](#fleet-integrations)                                     |
-| `transloc`             | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                                                     |
-| `downtowner`           | Downtowner rider maps; see [Downtowner](#downtowner-rider-maps)                                                        |
-| `etaspot`              | ETA SPOT rider service, for tenants without its GTFS-Realtime export; see [ETA SPOT](#eta-spot-rider-service)          |
-| `etaspot_boards`       | ETA SPOT rider boards beside GTFS-RT; see [boards beside the export](#eta-spot-boards-beside-the-export)               |
-| `opentripplanner`      | OpenTripPlanner GraphQL stop departures; see [OpenTripPlanner](#opentripplanner)                                       |
-| `bustime`              | Clever Devices XML, JSON or text-page tracking; see [BusTime](#clever-devices-bustime)                                 |
-| `connexionz`           | Trapeze Connexionz stop countdowns and route positions; see [Connexionz](#connexionz)                                  |
-| `connexionz_boards`    | Connexionz stop countdowns beside GTFS-RT; see [boards beside GTFS-RT](#connexionz-boards-beside-gtfs-rt)              |
-| `infoweb`              | TripSpark (Trapeze) InfoWeb stop boards; see [InfoWeb planners](#tripspark-infoweb-planners)                           |
-| `arrival_pages`        | One HTML arrivals page per stop; see [arrival pages](#arrival-pages)                                                   |
-| `route_stop_etas`      | One JSON estimate per route and stop; see [route and stop estimates](#route-and-stop-estimates)                        |
-| `swiftly`              | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                                                    |
-| `tsimobile`            | Network-wide JSON train tracking; see [TSI mobile](#tsi-mobile)                                                        |
-| `train_map`            | Encrypted network-wide train map; see [train map](#train-map)                                                          |
-| `samsara_boards`       | Public shared-route ETAs and station-board vehicle observations; see [Samsara station boards](#samsara-station-boards) |
-| `station_timetables`   | Hub departure and arrival boards; see [station timetables](#station-timetables)                                        |
-| `ferry_sailing_boards` | Per-terminal JSON sailing boards; see [ferry sailing boards](#ferry-sailing-boards)                                    |
-| `passio_boards`        | PassioGo per-stop boards beside GTFS-RT vehicles; see [Passio stop boards](#passio-stop-boards)                        |
-| `cadavl_swiv`          | Cadavl SWIV rider JSON: one vehicle document and per-stop boards; see [Cadavl SWIV](#cadavl-swiv)                      |
-| `peak_transit`         | Peak Transit rider JSON: ETA pairs and vehicle positions; see [Peak Transit](#peak-transit-rider-json)                 |
+| `kind`                  | Use                                                                                                                    |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `vehicle_positions`     | GTFS-RT vehicle positions                                                                                              |
+| `trip_updates`          | GTFS-RT trip predictions, the default source for station arrivals                                                      |
+| `station_trip_updates`  | A mode-specific GTFS-RT trip feed; station arrivals prefer it over `trip_updates`                                      |
+| `station_departures`    | An agency JSON departures endpoint; see [JSON departure boards](#json-departure-boards)                                |
+| `nextbus`               | NextBus/UmoIQ, for vehicles and arrivals GTFS-RT lacks; alone, it also serves station cards                            |
+| `tmix_anyride`          | Consat/Tmix AnyRide; see [Tmix AnyRide](#tmix-anyride)                                                                 |
+| `fleet_integrations`    | Supplemental live vehicle positions; see [Fleet Integrations](#fleet-integrations)                                     |
+| `transloc`              | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                                                     |
+| `downtowner`            | Downtowner rider maps; see [Downtowner](#downtowner-rider-maps)                                                        |
+| `etaspot`               | ETA SPOT rider service, for tenants without its GTFS-Realtime export; see [ETA SPOT](#eta-spot-rider-service)          |
+| `etaspot_boards`        | ETA SPOT rider boards beside GTFS-RT; see [boards beside the export](#eta-spot-boards-beside-the-export)               |
+| `opentripplanner`       | OpenTripPlanner GraphQL stop departures; see [OpenTripPlanner](#opentripplanner)                                       |
+| `bustime`               | Clever Devices XML, JSON or text-page tracking; see [BusTime](#clever-devices-bustime)                                 |
+| `connexionz`            | Trapeze Connexionz stop countdowns and route positions; see [Connexionz](#connexionz)                                  |
+| `connexionz_boards`     | Connexionz stop countdowns beside GTFS-RT; see [boards beside GTFS-RT](#connexionz-boards-beside-gtfs-rt)              |
+| `infoweb`               | TripSpark (Trapeze) InfoWeb stop boards; see [InfoWeb planners](#tripspark-infoweb-planners)                           |
+| `coachtracker_boards`   | CoachTracker coach stop boards; see [CoachTracker boards](#coachtracker-boards)                                        |
+| `arrival_pages`         | One HTML arrivals page per stop; see [arrival pages](#arrival-pages)                                                   |
+| `route_stop_etas`       | One JSON estimate per route and stop; see [route and stop estimates](#route-and-stop-estimates)                        |
+| `swiftly`               | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                                                    |
+| `tsimobile`             | Network-wide JSON train tracking; see [TSI mobile](#tsi-mobile)                                                        |
+| `train_map`             | Encrypted network-wide train map; see [train map](#train-map)                                                          |
+| `samsara_boards`        | Public shared-route ETAs and station-board vehicle observations; see [Samsara station boards](#samsara-station-boards) |
+| `station_timetables`    | Hub departure and arrival boards; see [station timetables](#station-timetables)                                        |
+| `ferry_sailing_boards`  | Per-terminal JSON sailing boards; see [ferry sailing boards](#ferry-sailing-boards)                                    |
+| `ferry_vessel_sailings` | A ferry timetable, its cancellations and live boats; see [ferry vessel sailings](#ferry-vessel-sailings)               |
+| `passio_boards`         | PassioGo per-stop boards beside GTFS-RT vehicles; see [Passio stop boards](#passio-stop-boards)                        |
+| `cadavl_swiv`           | Cadavl SWIV rider JSON: one vehicle document and per-stop boards; see [Cadavl SWIV](#cadavl-swiv)                      |
+| `peak_transit`          | Peak Transit rider JSON: ETA pairs and vehicle positions; see [Peak Transit](#peak-transit-rider-json)                 |
 
 `pollIntervalSeconds` records the publisher's intended cadence. It never
 permits polling faster than the publisher allows. `unreliableVehicleFields`
-suppresses known-bad `speed` or `occupancy_status` values.
+suppresses known-bad `speed`, `occupancy_status` or `current_stop_sequence` values. Suppress the
+sequence where a trip doesn't count from its own line's first stop, such as a through train's second
+leg: the stop strip reads it as a place on the line. Core then uses the stop ID, or the position.
 
 Adding a new kind means adding a Core adapter. The schema rejects unknown kinds,
 and `networkDocumentFeed` assigns every known kind to a path. Wire vehicle and
@@ -55,6 +59,32 @@ fetches operator sources through `upstreamFetch`, which sends plain-HTTP IPv4
 GETs over a TCP socket on Workers. HTTPS on an IP address and IPv6 literals are
 not covered and will fail there. A feed that works self-hosted or in local dev
 has not proved this path; check it on a deployed Worker.
+
+## Socket feeds
+
+Some publishers, such as Ride Guide, push GTFS-RT frames over a WebSocket and
+serve no file. Give the `trip_updates` and `vehicle_positions` feeds the same
+`https://` address, `pollIntervalSeconds` and `socket`:
+
+```json
+"socket": {
+  "subscribe": { "organisationId": 1, "feedTypes": ["TRIP_UPDATES", "VEHICLE_POSITIONS"] },
+  "timetableCopySuffix": "_timetable"
+}
+```
+
+`subscribe` is sent as JSON once the socket opens. Each poll opens one
+connection for both feeds, takes the first frame of each kind and closes it.
+The read fails if a kind hasn't arrived within 4 seconds, so raise
+`requestTimeoutMs` on the `trip_updates` feed above that. A failed read shows
+live times as unavailable. A publisher may send nothing at all for a kind it
+doesn't know, so silence never means an empty network. A frame without entities
+counts only when the other kind has arrived with some.
+
+`timetableCopySuffix` drops trips and vehicles whose vehicle ID ends with it.
+Some publishers fill gaps with copies of the timetable, which must not show as
+live. Every connection names the client `Schematic/1.0`, because Bun and Workers
+name none and Ride Guide answers that with HTTP 403.
 
 ## PascalCase GTFS-RT JSON
 
@@ -72,6 +102,31 @@ fails the source. An absent effect reads as `UNKNOWN_EFFECT`, and an effect it
 cannot name fails the source. A period bound of 0 reads as unset, and selector
 directions are dropped, since a serialized default would hide one direction. The
 alert-feed daemon does not relay this form.
+
+## eTransit rider JSON
+
+An operator whose rider tracker runs on eTransit publishes trip updates and
+vehicle positions as plain JSON documents, not GTFS-RT. Declare `format: "json"`
+and `jsonKeys: "etransit"` on a `trip_updates` and a `vehicle_positions` feed.
+Core re-encodes each document as protobuf, so every rule below applies to it.
+Both documents mix every route the tracker serves, and their ids are the static
+feed's `gtfsTripId`, `gtfsRouteId` and `gtfsStopId`, which must match the
+seeded feed.
+
+- A document that is not `{ "success": true, "result": [...] }` fails the feed.
+  An unreadable row costs only itself and marks the read partial. An empty list
+  is a quiet feed.
+- Timestamps are UTC with no offset, but `depatureTime` (the vendor's spelling)
+  is a local clock time. Core learns the offset from the trip's own arrivals,
+  which state both. A trip's first call has only that departure, and a bus held
+  at a timepoint leaves after its arrival. A call with neither time shows no
+  departure, and a trip with no timed call is dropped.
+- The route and direction are the tracker's own, so a trip the static feed
+  lacks still shows. Vehicles without a trip or route stay in the feed.
+- Speed units are not published; declare `unreliableVehicleFields: ["speed"]`.
+- Seed the static feed that matches the tracker's board. While the tracker runs
+  a board the seeded feed lacks, trips are unknown to static, so departures
+  carry the tracker's direction but no headsign.
 
 ## GTFS-RT quirks
 
@@ -97,6 +152,74 @@ without a destination, as does every trip while the timetable is unavailable.
 The feed's ID still ties predictions to vehicles and cancellations, and
 `scheduleOnlyPredictions` still compares by it. Reseed after declaring it, because
 the seed publishes the timetable the join reads.
+
+**`loneCallJoin: { "by": "block", "timeZone": "America/Los_Angeles" }`** on a `trip_updates`
+feed that keeps a vehicle's finished trip listed until its next one starts, with that next
+departure as its only call. San Diego MTS does: 165 of 168 such calls were the first stop of the
+block's next trip, one or two hours after the listed trip's own time there. Core gives the call
+the next trip's route, direction and destination, and leaves a call before that trip's start as
+the arrival it is. Every other update must run to its trip's end, since Core takes the last of
+several calls as the arrival. The static feed needs `block_id`, and its trip IDs must match the
+live ones. Reseed after declaring it, because the seed files each trip's next one in
+`route_trip_blocks`. It can't be combined with `tripJoin` or `completeTripUpdates`.
+
+Such a feed lists a trip only once its vehicle is on it, so a terminal's board misses most
+coming departures. Add `"listsNextDepartures": true` to list them on station boards from the
+timetable, dashed rather than live: up to two trips ahead and 60 minutes, for a vehicle with a
+current fix or one the feed names on a trip it predicts. A trip the feed lists or cancels is
+left to the feed. At 09:41 PST on 2026-12-24 San Diego MTS listed 37 of 438 departures due
+within the hour; the blocks added 352. Most of the 49 others had a vehicle the feed didn't name
+yet; 13 were trolleys. It needs a `vehicle_positions` feed. Nearby's route cards
+don't use it.
+
+**`nextBlockDepartures: { "timeZone": "America/Toronto", "routeIds": ["UP"] }`** on a
+`trip_updates` feed lists the same departures where every call already belongs to the trip that
+names it. Use it instead of `loneCallJoin`, which would read a train that arrives after its next
+trip was due to leave as that trip's departure. The feed's trip IDs must be the timetable's, and
+its route IDs the seeded ones. The seed files the blocks of `routeIds` alone, so reseed after
+declaring it. GO Transit uses it for UP Express, whose trains turn round in 4 to 11 minutes. In
+eleven samples on 2026-12-24 the feed named at most one of the four trains leaving Union in the
+next hour, and the blocks supplied the rest in ten. A trip already due out and not yet named by
+the feed isn't listed.
+
+**`untrackedTrips: "timetable"`** on a `trip_updates` feed that lists a trip only once it is
+about to run, from an operator who says no update means on schedule. Without it a terminal's board
+misses most coming departures. Station boards then also list, dashed rather than live, the
+timetabled calls in the next three hours of trips the feed doesn't name, on the days their calendar
+runs. A trip the feed names or cancels is left to the feed, and a row goes three minutes after its
+time. While the trip feed can't be read the card is stale and gains no rows. The feed's trip IDs
+must be the timetable's. Reseed after declaring it, because the seed publishes the timetable it
+reads. Nearby's route cards don't use it. [Swiftly](#swiftly) has the setting too, for calls the
+vendor lists itself.
+
+Check how the operator cancels trips before declaring it, or a cancelled one shows as scheduled. For
+one that only says so in an alert's wording, add `cancelledTrainNotices: { "url",
+"tripNumberPattern" }`: the GTFS-RT alerts feed, read with the trip feed's auth, and a pattern
+capturing the train number in a trip ID. A train then gets no timetable row while an alert naming
+its one line opens a sentence such as "SWS Train #804 will not operate". Wording such as "will not
+operate between" or "will not operate tomorrow" removes nothing, and neither does a delay. A live
+prediction is never removed. If the notices can't be read the rows stay and the card is stale.
+
+**`requestTimeoutMs`** (up to 10,000) on a `trip_updates` feed too large to arrive within
+the default 2 seconds. Without it, stops in Nearby report no live departures whenever
+the feed is slow. Station boards already wait 8 seconds.
+
+**`stripTripIdSuffixPattern`** on a `trip_updates` feed whose trip IDs match the
+static ones apart from a suffix that changes with the calendar, such as `_M\d+$`.
+Core looks up each trip's destination without the suffix. Declare the same pattern on the
+[static feed](topology.md#multiple-feeds-and-versioned-identifiers) and reseed. It
+can't be combined with the other trip and stop joins, and the feed must state
+`route_id` and `direction_id` itself. Declare it on the `vehicle_positions` feed
+too when its trip IDs carry the suffix, so each vehicle takes its direction from
+the timetable rather than its heading.
+
+**`duplicateTripIdSuffixPattern`** for a feed that lists an extra run under the
+scheduled trip's ID and gives the run's own ID, the same one plus a suffix such as
+`\.\d+$`, only in `trip_properties`. Without it a cancelled extra run hides the
+scheduled train, because both carry one ID. Core lists each run, and each cancellation,
+under its own ID and finds its destination without the suffix. Declare it on both the
+`trip_updates` and `vehicle_positions` feeds so predictions and vehicles still match. It
+can't be combined with `tripJoin` or `stripTripIdSuffixPattern`.
 
 **`stopJoin: "trip-sequence"`** on a `trip_updates` feed whose trip IDs and stop
 sequences are the static ones but whose stop IDs come from another export. Core
@@ -142,12 +265,22 @@ single trip update in that entity, keeping the physical vehicle ID and timestamp
 Explicit vehicle route identities remain unchanged. Verify the relationship
 against a live capture before enabling this.
 
-**`tripDirectionSource: "static"`** for feeds with unreliable trip directions.
-Core joins ordinary and modified trip IDs to seeded trips before tracking and
-arrival filtering. Known static directions win; unknown trips keep their
-descriptor values. Declare it on both feeds when they omit `route_id` too:
-otherwise Core joins only modified trips, so ordinary predictions and fixes have
-no route, and station cards stay empty while the feed is live.
+**Vehicle directions** need no setting. A vehicle takes its trip's timetable
+direction whenever the bundled trip index knows the trip, because many feeds omit
+`direction_id` or number it their own way. Other vehicles keep the feed's
+direction, as does a feed with a `tripDirectionExtension` or `vehicleTripSource`. An indexed trip on
+another route than the vehicle's is ignored, after `routeLineMap` has named both
+routes. The whole lookup is ignored when such trips outnumber the agreeing ones,
+because the feed is numbering another timetable's trips. This never reads D1, which
+counts every trip in an agency's rows as read.
+
+**`tripDirectionSource: "static"`** joins every trip, not only vehicles, before
+tracking and arrival filtering. It also applies the timetable over that extension,
+reads D1 for trips the index lacks, and fails the feed when the lookup does.
+Known static directions win; unknown trips keep their descriptor values. Declare
+it on both feeds when they omit `route_id`: otherwise Core joins only modified
+trips, so ordinary predictions and fixes have no route, and station cards stay
+empty while the feed is live.
 
 **`routeIdSource: "trip"`** for a feed whose `route_id` values belong to no
 published timetable while its trip IDs do. Core takes every route from the
@@ -219,6 +352,14 @@ preferring the freshest (its own timestamp beats an inherited header one), then
 the lowest vehicle ID, compared numerically when both are integers. It never
 merges by vehicle ID or position. Fixes without a trip stay as published. The
 collapse runs per feed, so duplicates across two feeds survive.
+
+**`duplicateVehicleFixes: "current-leg"`** for a feed that lists a through vehicle once for each
+line it serves, under one vehicle ID with the same position and timestamp. SEPTA Regional Rail does:
+a train from Paoli to Fox Chase is on both lines from end to end. Core keeps the listing with a
+nonzero `current_stop_sequence`. When none has one, it measures to each line's nearest mapped station
+and keeps the nearest line and any within 3 km of it, so a vehicle on shared track shows on every
+line it is listed for. If every line is over 8 km away the position is wrong and all listings stay.
+A vehicle always keeps at least one.
 
 **`scheduleOnlyPredictions: "drop"`** on the `trip_updates` feed, for a feed
 that predicts every scheduled trip, tracked or not, by repeating the timetable.
@@ -511,7 +652,7 @@ stands in for a trip it lacks.
 GO Transit needs this. Every train at Union starts or ends there, and in samples on 2026-12-24
 the feed named nearly all of them 13 minutes or less before they left, and one 38 minutes before.
 `Stop/NextService` listed every start in the next hour at Union and nine other stops. It has no
-UP Express trains.
+UP Express trains, which `nextBlockDepartures` adds.
 
 For POST, declare `method: "POST"` and a `bodyTemplate` object whose string
 values substitute `{stopId}` and `{date}`. `dateTimezone` picks the local date
@@ -522,6 +663,11 @@ For nested absolute-time responses, declare `responseMapping` with `routesPath`,
 Optional fields: `directionField` (0/1 or compass words), `headsignField`,
 `tripIdField`, `realtimeField`, `cancelledField`, `offRouteField`,
 `stopClosedField`, and `terminalField`.
+
+A true `terminalField` drops the row. Where the board only words it, as in "Midway (Arrival)",
+add `terminalPattern` with one capture group to match that field. `terminalStationField` names the row's own station, and a
+trip signed for it ends there too. Both keep the row as an arrival, which a subway card
+lists only while the line has no departure to show.
 
 For offset-free timestamps, set `timeZone` on the mapping. `scheduledTimeField`
 computes delay from the published schedule. `headsignField` and `directionField`
@@ -539,6 +685,21 @@ closest calls of one route, direction and destination. A call with no `timeField
 `scheduledTimeField` time and is never live. `cancelledField` also drops the words `canceled`,
 `cancelled` and `skipped`.
 
+Some boards need more than paths:
+
+- `requestStopNames`, on the feed, maps each static stop ID to the station name the publisher asks
+  for in `{stopId}`. A stop missing from it counts as unread. Stops given the same name share a
+  board.
+- `keyedGroups: true` reads an answer whose one key changes, such as a title with the time, and
+  holds a list of direction groups. Set `routesPath` and `departuresField` to `$`.
+- `delayStatus` adds a delay given in words (`On Time`, `5 min`) to `timeField`. A call at
+  `cancelledMinutes` is excluded, for a publisher that writes a cancellation as `999 min`.
+- `routeFallbackFields` lists the fields to try, in order, when the route in `routeIdField` doesn't
+  serve the stop. A through train is often listed under the line it came from, so its destination
+  names the right one. All the values go in `routeAliases`. When none of them serves the stop, the
+  train goes on a line that does, because the board proves it calls there. On a shared board, a
+  train whose route serves only the other stop is listed there instead.
+
 Where one request can name several stops, declare `stopBatch`. `{stopId}` then takes up to
 `maxStops` comma-separated IDs, so a hub costs one request. The answer must be one flat list:
 set `departuresField: "$"`, name each row's stop in `stopField`, and point `answeredPath` and
@@ -546,8 +707,13 @@ set `departuresField: "$"`, name each row's stop in `stopField`, and point `answ
 list counts as unread: its last board stays up as stale. An answer with no list at all is a
 refusal, which one unknown stop can cause. Core splits the request to find that stop, shows the
 rest, and leaves it out for an hour. The station stays stale meanwhile, so reseed or exclude
-stops the publisher doesn't know. Put `{stopId}` in the path; the edge cache only recognizes path
+stops the publisher doesn't know. A publisher that lists no stops needs `completeWhen` in place
+of those two fields: a `path` and the `value` a complete answer holds there. Every stop then counts
+as read, and one without rows is quiet. Any other value fails the read. Put `{stopId}` in the path; the edge cache only recognizes path
 placeholders.
+
+A `vehicle_positions` feed can stand beside GET boards with a `responseMapping`, without a trip
+feed. Core reads it only while a rider tracks a route, so a board never waits for it.
 
 `timeFormat` accepts `epoch-seconds` and `epoch-milliseconds`.
 
@@ -590,9 +756,10 @@ the calls [`noDataTimes`](#gtfs-rt-quirks) names. The
 declaration is the only place for the upstream URL and agency query parameters.
 
 With no GTFS-RT or `station_departures` feed, station cards read it too, one
-prediction request per route and stop. When the static feed has its own IDs,
+prediction request per stop. When the static feed has its own IDs,
 `routeMap` (route tag to route ID) and `stopMap` (stop tag to stop ID) translate
-them; with `stopMap`, stops are asked for by tag.
+them. With `stopMap`, stops are asked for by tag, which costs one request per route
+and stop.
 
 ## Tmix AnyRide
 
@@ -843,6 +1010,35 @@ scheduled time plus the operator's non-routine status text, never an invented
 prediction. An unrecognized board, undeclared terminal, or schema change fails
 the read, and a failed read reuses the last good board as stale.
 
+## Ferry vessel sailings
+
+`ferry_vessel_sailings` reads the Washington State Ferries API, which publishes where each boat
+is but no predicted departures. It must be the only realtime feed.
+
+- The URL contains `{document}`, and the access code goes in `auth`.
+- Declare a curated `terminals` map from each terminal ID to its GTFS stop ID.
+- Declare every entry in `routes`: the API's route ID, its name and terminals, and in
+  `vesselRoutes` what its boats' `OpRouteAbbrev` calls it.
+- The seed command generates `legs` and `terminalNames`, as it does for sailing boards.
+
+The boats are read every `pollIntervalSeconds`. The timetable and the cancellations are read every
+five minutes, only for routes at the requested terminals. A boat is matched to its sailing by
+terminal and scheduled time, or by the vessel the timetable assigns.
+
+| What the boats show                                              | What the card shows                            |
+| ---------------------------------------------------------------- | ---------------------------------------------- |
+| Left the dock on this sailing, or its boat is on a later one     | Nothing                                        |
+| Nothing out of the ordinary                                      | The scheduled time, dashed                     |
+| Past its time, boat still at the dock                            | `at-dock`                                      |
+| Its boat is on its way here and arrives after the scheduled time | `boat-late`, with the boat's estimated arrival |
+| Past its time, boat still on an earlier trip                     | `boat-away`                                    |
+| Past its time, no boat accounts for it                           | `unconfirmed`, for 30 minutes                  |
+| Cancelled by the operator                                        | `cancelled`, until 30 minutes past its time    |
+
+A boat's estimated arrival is the only live time shown, as the earliest its next sailing can leave.
+No turnaround is added to it. The API's timetable drops a cancelled sailing without a word, so
+cancelled sailings come from its time adjustments. When those can't be read, the card is stale.
+
 ## The `accept` override
 
 `accept` changes the request media type for GTFS-RT vehicle, trip, station trip,
@@ -879,6 +1075,16 @@ Declare feed auth with `FeedAuthSchema`:
 "auth": { "type": "header", "headerName": "X-API-Key", "secretName": "FEED_METROLINX_API_KEY" }
 ```
 
+A header sends the secret as stored. Add `"scheme": "Bearer"` when the operator wants
+`Authorization: Bearer <key>` and the stored key has no such prefix.
+
+Every GTFS-RT feed and alert request names a browser in its `User-Agent`, as Core's default, and
+sends no other browser header. The page-load profile stays limited to
+[static downloads](topology.md#static-topology-options). Metra's gateway refuses other clients
+with a 403 before it reads the key. The licence holder approved sending that `User-Agent` to its
+licensed, keyed feeds, so check Metra before changing that default. If a feed answers with a bot challenge, stop there: don't add browser
+headers or work around it.
+
 Providers stay environment-free (ADR-0007). `createAgencyRuntime` injects
 `ctx.getSecret(secretName)`, and `applyFeedAuth` adds the header or query
 parameter. Set the value in Cloudflare Workers secrets or `.env`. A 401 or 403
@@ -911,9 +1117,24 @@ documents share authenticated polling across the surface and station ports at
 intervals of at least ten seconds. The adapter owns this polling, so the
 provider factory does not wrap it a second time.
 
+When the static feed declares `stripRouteIdSuffixPattern`, declare the same pattern here. Directory,
+prediction and vehicle route IDs are then read without the version.
+
 Compare the order of each directory direction's stops with the schedule's. When a
 feed numbers every route the opposite way, set `directionsReversed: true`, or the
 stop strip shows the buses of the other direction.
+
+Where the schedule's stop ids are the vendor's stop codes rather than its stop
+ids, set `stopIdSource: "code"`. Vehicles then carry no next stop, because the
+vendor states no code for it.
+
+Where the vendor's stop ids are the schedule's `stop_code` values, leave `stopIdSource` out and set
+[`stopIdField: "stop_code"`](topology.md#multiple-feeds-and-versioned-identifiers) on the static
+feed. Vehicles keep their next stop.
+
+Where the vendor gives a few stops another code than the schedule does, map each vendor stop id to
+the schedule's stop id in `stopIdOverrides`. Otherwise those stops never show a bus. Declare one only
+where the two stops share a place and the same routes and directions. It comes before `stopIdSource`.
 
 Surface reads use at most 40 subrequests, including vehicles and the route
 directory, with four concurrent prediction requests. Truncated or failed
@@ -926,6 +1147,22 @@ Only vehicle-derived predictions are live. `scheduleBased: true` rows and
 An explicit `departure: true` preserves boarding at a loop's origin even when
 that platform also ends the trip. Estimated times stay as published. Vehicle
 fixes older than five minutes are omitted.
+
+Where the vendor can lose a whole line's tracking while it runs, set `untrackedTrips: "timetable"`.
+The excluded schedule-based calls are then kept and dashed as scheduled, so the line's stations are
+never empty. First check that the vendor lists only trips that `stop_times.txt` runs that day. NCTD's
+SPRINTER needs it.
+
+Some tenants give the timetable back as the estimate wherever a trip waits to depart. Declare
+`originEstimates: "timetable"` once those times (`departure: true`) match `stop_times.txt` and
+every trip starts on a whole minute. Station cards then show a whole-minute origin time dashed, as
+scheduled. An origin time with seconds in it is the vendor's own delay and stays live.
+
+Use `"timetable-trip"` where the later stops of a waiting trip are wrong too. They are dashed until
+the origin time turns live or goes. Core asks for each direction's first stop in the same request, so
+a trip that starts partway along the route stays live. Nothing is hidden. LA Metro's trains need it:
+on 2026-12-24, five of seven northbound A Line trains left Downtown Long Beach 8 to 11 minutes early
+while the feed still timed them by the timetable at the next station.
 
 ## Fleet Integrations
 
@@ -950,6 +1187,9 @@ stop prediction.
 When the publisher has no static stop or shape feed for these services, declare
 them in `staticTopology.vehicleOnlyRoutes`. The seed and weekly refresh retain
 their catalog entries alongside GTFS routes without inventing geometry or stops.
+A service whose predictions do arrive, at stops the GTFS already lists, names them
+in `stopIds` so those stops keep its departures. The seed fails if a listed stop
+is missing.
 The route view frames the declared service area so moving vehicles stay in view,
 and explicitly states that stop predictions are unavailable. Failed reads show
 unavailable status, or last-known positions marked stale after a previous success. Services with real stop predictions should use
@@ -1074,6 +1314,11 @@ operator's routes are missing from it, declare `routeAbbreviations`, from the
 vendor's `abbr` to the static route_id. Core then looks up any running route that
 `routeMap` doesn't number, for one more hourly request.
 
+A bus left logged on while parked can read as minutes away from a trip hours
+off. Declare `maxScheduleOffsetMinutes` to drop estimates further than that from
+their row's timetable time, early or late. The bus stays on the map. Set the limit in
+hours, not minutes: a bus running later than it disappears from the boards.
+
 Some tenants answer `Invalid Token!!` without the key their rider page sends.
 Declare it as `query_param` auth and keep it in a deployment secret.
 
@@ -1157,6 +1402,39 @@ shows its timetable only. No fleet positions are published.
 
 For its notices, see [InfoWeb notices](alert-sources.md#infoweb-notices).
 
+## CoachTracker boards
+
+Declare `kind: "coachtracker_boards"` for an intercity operator whose "CoachTracker" page calls
+`public-departures-by-stop-v1`. `url` is the `API_URL` in the page's `/configs/global.js`, which also
+holds the public page key. Keep that key in a secret and out of the repository:
+
+```json
+{
+  "kind": "coachtracker_boards",
+  "format": "json",
+  "url": "https://tracker.example.org/api",
+  "auth": { "type": "query_param", "parameterName": "api_key", "secretName": "FEED_EXAMPLE_KEY" },
+  "routeMap": { "801": "MAIN", "802": "MAIN" },
+  "stops": {
+    "Depot": { "id": "1196" },
+    "MarketSB": { "id": "1208", "routes": ["801"] },
+    "MarketNB": { "id": "1208", "routes": ["802"] }
+  },
+  "pollIntervalSeconds": 60
+}
+```
+
+A read costs one request per stop, at most 14. `routeMap` turns the tracker's booking routes into
+static routes, and a route it doesn't list is left out. Give a stop its `routes` only where one
+tracker stop covers two static stops, so a coach is listed on its own side of the road.
+
+A row is live only when its `estimated_departure_time_unix` is still ahead and none of its tracking
+flags says that the trip is cancelled, curtailed, untracked, past the stop or skipping it.
+`live_departure_time_unix` is when the coach left. Other rows are left to the timetable. Live rows
+join published calls as [InfoWeb](#tripspark-infoweb-planners) rows do. A wrong key and an unknown
+stop answer HTTP 200 with an error code, which fails the read. The tracker names no vehicles, so no
+fleet positions are published.
+
 ## Arrival pages
 
 Declare `kind: "arrival_pages"` for a rider site that serves one HTML page of arrivals per stop, with
@@ -1179,6 +1457,21 @@ published calls as [InfoWeb](#tripspark-infoweb-planners) rows do, and need a cu
 the same reason. Times are whole minutes, so a bus still listed stays due for one more poll interval. A page must name the stop it was asked for, but an unknown stop and a quiet one both
 say "No current prediction", so check that `stop_id`s still match after a static release. No fleet
 positions are published.
+
+### Bus listings
+
+Add `"layout": "bus-listing"` for a page that lists upcoming buses by number and names no trip, asked
+for as `?s=<stop_id>`. Each row's link states the route's `route_short_name` in `r`.
+
+- `Bus 310 · 11:55 AM`, `arriving in 3 minutes`, `Arriving` and `Departing` are live. A
+  `scheduled` or `scheduled (no GPS signal)` row has no bus, so it is the timetable's and never live.
+  `Departed` is dropped. Any other wording marks the read partial.
+- Minutes count from the page's own `last update` clock. A page over five minutes old fails.
+- Rows are never joined to a trip. Each shows the sign the page gives it.
+- The timetable is read only to drop a bus that ends here, and only when every published call it could
+  be is a last call with that sign. Without the timetable, every bus stays and the read is partial.
+- The page lists the next 25 rows at a stop, timetable rows included, so at a busy hub a tracked bus
+  further ahead isn't listed yet.
 
 ## Route and stop estimates
 
@@ -1394,7 +1687,8 @@ skip trip updates and their cancellation source.
 
 A GET `station_departures` URL can substitute `{date}` as `yyyyMMdd` in
 `dateTimezone`. `requestStopIdPattern` extracts the request ID from the first
-capture group while keeping the seeded stop ID on returned predictions.
+capture group while keeping the seeded stop ID on returned predictions. Where it matches some of a
+station's platforms, only those are asked for, so a rail board leaves out the station's bus bays.
 Set `emptyBoardIsError` where an empty root array can mean an unknown stop as well as a quiet
 one. A station whose boards are all empty then counts as a failed read. When another of its stops
 lists buses, the empty ones are taken as quiet and logged, so a renumbered stop can be found.
@@ -1488,8 +1782,14 @@ static feed. An unmapped route or stop with a coming estimate makes the board pa
 
 `eta` states two times for each route and stop and names no trip. It goes on restating the timetable
 for a route whose buses have stopped reporting, so an estimate is marked live only while a bus on its
-route has reported within three minutes. A route whose `LastETACalc` is over five minutes old gives
+route has reported within eight minutes; a parked bus reports every five. A route whose `LastETACalc` is over five minutes old gives
 no estimates.
+
+Peak states no direction. For a route that runs two ways, `stopDirections` gives the static
+`direction_id` at each Peak stop the timetable serves one way only, keyed by Peak route then stop.
+The direction stays marked inferred. The route's unlisted stops get no direction, and nearby cards
+name no destination there. A vehicle on such a route takes its direction from its position and heading
+against the route's drawn shapes, or its static stops where a shape is missing.
 
 ## Passio stop boards
 

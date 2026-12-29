@@ -3,8 +3,10 @@ import * as Schema from "effect/Schema";
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import { RealtimeError, type RealtimeSource } from "~/domain/surface/realtimeSource";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
+import { idSuffixStripper } from "~/infrastructure/gtfs/feedIdentity";
 import { fetchDecodedFeeds, TransportFailure } from "../fetchDecodedFeeds";
 import { createFeedPollingFetch } from "../feedPolling";
+import { polledObservedAt } from "../polledResponse";
 
 export type SwiftlyFeed = Extract<RealtimeFeedConfig, { kind: "swiftly" }>;
 /** Every agency shares one rider key, so a request asks for as many stops as it can. */
@@ -18,6 +20,7 @@ interface Options {
   readonly now?: () => number;
 }
 const id = Schema.String;
+const stopCode = Schema.optional(Schema.NullOr(Schema.Union([Schema.String, Schema.Number])));
 const direction = Schema.Literals(["0", "1"]);
 const predictionSchema = Schema.Struct({
   time: Schema.Number,
@@ -32,6 +35,7 @@ const predictionsSchema = Schema.Struct({
     Schema.Struct({
       routeId: id,
       stopId: id,
+      stopCode,
       destinations: Schema.Array(
         Schema.Struct({
           directionId: direction,
@@ -70,7 +74,7 @@ const routesSchema = Schema.Struct({
           stops: Schema.Array(
             Schema.Struct({
               id,
-              code: Schema.optional(Schema.NullOr(Schema.Union([Schema.String, Schema.Number]))),
+              code: stopCode,
             }),
           ),
         }),
@@ -80,6 +84,9 @@ const routesSchema = Schema.Struct({
 });
 const envelope = Schema.Struct({ success: Schema.Literal(true), data: Schema.Unknown });
 
+/** Decoded route directories, which cost more to read again than the predictions they serve. */
+const directories = new Map<string, { readonly observedAt: number; readonly value: unknown }>();
+
 /** Share authenticated wire polls across station and surface consumers. */
 async function poll<T>(
   feed: SwiftlyFeed,
@@ -87,7 +94,13 @@ async function poll<T>(
   schema: Schema.Codec<T, unknown, never, never>,
   options: Options,
   ttlMs = Math.max(10, feed.pollIntervalSeconds ?? 10) * 1000,
+  decoded?: Map<string, { readonly observedAt: number; readonly value: unknown }>,
 ): Promise<T> {
+  const pollingFetch = createFeedPollingFetch(
+    [{ ...feed, url, pollIntervalSeconds: ttlMs / 1000 }],
+    { fetch: options.fetch, devProxyOrigin: options.devProxyOrigin },
+  );
+  let observedAt: number | undefined;
   const result = await Effect.runPromise(
     fetchDecodedFeeds(
       [
@@ -97,20 +110,26 @@ async function poll<T>(
           format: "json",
           devProxyPrefix: feed.devProxyPrefix,
           decode: (bytes) =>
-            Effect.try(() =>
-              Schema.decodeUnknownSync(schema)(
+            Effect.try(() => {
+              const held = decoded?.get(url);
+              // The same answer from the publisher, so it decodes to the same value.
+              if (held && held.observedAt === observedAt) return held.value as T;
+              const value = Schema.decodeUnknownSync(schema)(
                 Schema.decodeUnknownSync(envelope)(JSON.parse(new TextDecoder().decode(bytes)))
                   .data,
-              ),
-            ),
+              );
+              if (observedAt !== undefined) decoded?.set(url, { observedAt, value });
+              return value;
+            }),
           mapError: (cause) => cause,
         },
       ],
       {
-        fetch: createFeedPollingFetch([{ ...feed, url, pollIntervalSeconds: ttlMs / 1000 }], {
-          fetch: options.fetch,
-          devProxyOrigin: options.devProxyOrigin,
-        }),
+        fetch: async (...request) => {
+          const response = await pollingFetch(...request);
+          observedAt = polledObservedAt(response);
+          return response;
+        },
         getSecret: options.getSecret,
         devProxyOrigin: options.devProxyOrigin,
         attempts: 1,
@@ -120,6 +139,30 @@ async function poll<T>(
   );
   if (!result.usable.length) throw result.firstError;
   return result.usable[0];
+}
+
+/** Swiftly takes a stop id or code, and some agencies publish no codes. */
+function askedName(stop: { readonly id: string; readonly code?: unknown }): string {
+  return String(stop.code ?? stop.id);
+}
+
+/** Timetabled departures fall on whole minutes, while a held vehicle's estimate carries seconds. */
+function isTimetableDeparture(p: Schema.Schema.Type<typeof predictionSchema>): boolean {
+  return p.departure === true && p.scheduleBased !== true && p.time % 60 === 0;
+}
+
+/** The schedule's id for a route the feed states. */
+function scheduledRouteId(feed: SwiftlyFeed): (routeId: string) => string {
+  return feed.stripRouteIdSuffixPattern
+    ? idSuffixStripper(feed.stripRouteIdSuffixPattern)
+    : (routeId) => routeId;
+}
+
+/** The schedule's id for a stop the feed states. */
+function scheduledStopId(feed: SwiftlyFeed, stop: { id: string; code?: unknown }): string {
+  return (
+    feed.stopIdOverrides?.[stop.id] ?? (feed.stopIdSource === "code" ? askedName(stop) : stop.id)
+  );
 }
 
 /** The schedule's number for a direction the feed states. */
@@ -147,32 +190,44 @@ export async function fetchSwiftlyArrivals(
     routesSchema,
     options,
     3600_000,
+    directories,
   );
+  const canonicalRoute = scheduledRouteId(feed);
   const routesByStop = new Map<string, Set<string>>();
-  // Swiftly takes a stop id or code here, and some agencies publish no codes.
   const askedAs = new Set<string>();
+  // Where each asked direction starts, read only to learn which of its trips still wait there.
+  const origins = new Set<string>();
   const listed = new Map(
     directory.routes.flatMap(({ directions }) =>
-      directions.flatMap((entry) => entry.stops.map((stop) => [stop.id, stop] as const)),
+      directions.flatMap((entry) =>
+        entry.stops.map((stop) => [scheduledStopId(feed, stop), stop] as const),
+      ),
     ),
   );
   const ask = (routeId: string, stop: { readonly id: string; readonly code?: unknown }) => {
     const wanted = options.stopIdsByRoute?.get(routeId) ?? options.stopIds;
-    if (!wanted.has(stop.id)) return;
-    const routes = routesByStop.get(stop.id) ?? new Set();
-    routesByStop.set(stop.id, routes.add(routeId));
-    askedAs.add(String(stop.code ?? stop.id));
+    const stopId = scheduledStopId(feed, stop);
+    if (!wanted.has(stopId)) return false;
+    const routes = routesByStop.get(stopId) ?? new Set();
+    routesByStop.set(stopId, routes.add(routeId));
+    askedAs.add(askedName(stop));
+    return true;
   };
   for (const route of directory.routes) {
-    if (options.routeIds?.size && !options.routeIds.has(route.id)) continue;
-    for (const { stops } of route.directions) for (const stop of stops) ask(route.id, stop);
+    const routeId = canonicalRoute(route.id);
+    if (options.routeIds?.size && !options.routeIds.has(routeId)) continue;
+    for (const { stops } of route.directions) {
+      const asked = stops.filter((stop) => ask(routeId, stop));
+      if (feed.originEstimates === "timetable-trip" && asked.length > 0)
+        origins.add(askedName(stops[0]));
+    }
   }
   // The directory keeps one of two routes that share a name, but predictions carry both. A stop
   // it lists for no route is left out, because the vendor refuses a request that names one.
-  const listedRoutes = new Set(directory.routes.map(({ id }) => id));
+  const listedRoutes = new Set(directory.routes.map(({ id }) => canonicalRoute(id)));
   for (const routeId of options.routeIds ?? [])
     if (!listedRoutes.has(routeId)) for (const stop of listed.values()) ask(routeId, stop);
-  const stops = [...askedAs].sort();
+  const stops = [...new Set([...[...askedAs].sort(), ...[...origins].sort()])];
   const batches = Array.from({ length: Math.ceil(stops.length / STOPS_PER_REQUEST) }, (_, index) =>
     stops.slice(index * STOPS_PER_REQUEST, (index + 1) * STOPS_PER_REQUEST),
   );
@@ -186,28 +241,36 @@ export async function fetchSwiftlyArrivals(
       try {
         const data = await poll(feed, url.toString(), predictionsSchema, options);
         const arrivals: ArrivalPrediction[] = [];
-        for (const { routeId, stopId, destinations } of data.predictionsData) {
+        const waitingTrips: string[] = [];
+        for (const { destinations, ...stated } of data.predictionsData) {
+          const routeId = canonicalRoute(stated.routeId);
+          const stopId = scheduledStopId(feed, { id: stated.stopId, code: stated.stopCode });
+          if (feed.originEstimates === "timetable-trip")
+            for (const { predictions } of destinations)
+              for (const p of predictions) if (isTimetableDeparture(p)) waitingTrips.push(p.tripId);
           if (!routesByStop.get(stopId)?.has(routeId)) continue;
           for (const { directionId, headsign, predictions } of destinations)
             for (const p of predictions) {
-              if (
-                p.scheduleBased === true ||
-                p.vehicleId.endsWith("_schedBasedVehicle") ||
-                (p.atEndOfTrip === true && p.departure !== true)
-              )
-                continue;
+              const isUntracked =
+                p.scheduleBased === true || p.vehicleId.endsWith("_schedBasedVehicle");
+              if (isUntracked && feed.untrackedTrips !== "timetable") continue;
+              if (p.atEndOfTrip === true && p.departure !== true) continue;
               if (!Number.isFinite(p.time) || p.time * 1000 < now) continue;
+              const isTimetabled =
+                isUntracked || (feed.originEstimates !== undefined && isTimetableDeparture(p));
               arrivals.push({
                 tripId: p.tripId,
                 routeId,
                 stopId,
-                vehicleId: p.vehicleId,
+                // The vendor makes one up for a trip it doesn't track.
+                ...(isUntracked ? {} : { vehicleId: p.vehicleId }),
                 directionId: scheduledDirection(feed, directionId),
                 stopSequence: 0,
                 predictedTime: p.time * 1000,
                 delaySeconds: 0,
                 scheduleRelationship: "SCHEDULED",
-                isRealtime: true,
+                isRealtime: !isTimetabled,
+                ...(isTimetabled ? { isTimetabled } : {}),
                 departureConfirmed: p.departure === true,
                 headsign,
                 directionAuthoritative: true,
@@ -215,9 +278,9 @@ export async function fetchSwiftlyArrivals(
               });
             }
         }
-        return { batch, arrivals };
+        return { batch, arrivals, waitingTrips };
       } catch (cause) {
-        return { batch, arrivals: [] as ArrivalPrediction[], cause };
+        return { batch, arrivals: [] as ArrivalPrediction[], waitingTrips: [] as string[], cause };
       }
     });
   const readAll = (asked: readonly (readonly string[])[]) => {
@@ -237,13 +300,19 @@ export async function fetchSwiftlyArrivals(
   ];
   if (first.length && results.every((result) => result.cause !== undefined))
     throw (results[0] ?? first[0]).cause;
-  const answered = results.reduce(
-    (sum, { batch, cause }) => sum + (cause === undefined ? batch.length : 0),
-    0,
+  const answered = new Set(
+    results.flatMap(({ batch, cause }) => (cause === undefined ? batch : [])),
   );
+  const waitingTrips = new Set(results.flatMap((result) => result.waitingTrips));
   return {
-    arrivals: results.flatMap((result) => result.arrivals),
-    partial: answered < stops.length,
+    arrivals: results
+      .flatMap((result) => result.arrivals)
+      .map((arrival) =>
+        waitingTrips.has(arrival.tripId)
+          ? { ...arrival, isRealtime: false, isTimetabled: true }
+          : arrival,
+      ),
+    partial: [...askedAs].some((stop) => !answered.has(stop)),
   };
 }
 
@@ -281,6 +350,7 @@ export function createSwiftlyRealtimeSource(
           if (positions.status === "rejected" && predictions.status === "rejected")
             throw positions.reason;
           const now = (options.now ?? Date.now)();
+          const canonicalRoute = scheduledRouteId(options.feed);
           const vehicles: LiveVehiclePosition[] =
             positions.status === "fulfilled"
               ? positions.value.vehicles
@@ -294,7 +364,7 @@ export function createSwiftlyRealtimeSource(
                   )
                   .map((v) => ({
                     vehicleId: v.id,
-                    routeId: v.routeId ?? "",
+                    routeId: canonicalRoute(v.routeId ?? ""),
                     tripId: v.tripId,
                     directionId: v.directionId
                       ? scheduledDirection(options.feed, v.directionId)
@@ -303,7 +373,11 @@ export function createSwiftlyRealtimeSource(
                     longitude: v.loc.lon,
                     timestamp: v.loc.time * 1000,
                     bearing: v.loc.heading,
-                    stopId: v.nextStopId,
+                    // Vehicles state no stop code to join on.
+                    stopId:
+                      options.feed.stopIdSource === "code" || !v.nextStopId
+                        ? undefined
+                        : scheduledStopId(options.feed, { id: v.nextStopId }),
                   }))
               : [];
           return {

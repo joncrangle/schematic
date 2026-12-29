@@ -1690,6 +1690,637 @@
     ]
   },
   {
+    "id": "centro-oswego-county-public-transit-cayugacommunitycollege",
+    "endpoints": [
+      {
+        "agencyId": "centro",
+        "stationName": "Cayuga Community College-Fulton",
+        "feedStopIds": [
+          "9673"
+        ]
+      },
+      {
+        "agencyId": "oswego-county-public-transit",
+        "stationName": "Cayuga Community College",
+        "stationId": "cayuga-college"
+      }
+    ]
+  },
+  {
+    "id": "centro-oswego-county-public-transit-centralsquareurgentcare",
+    "endpoints": [
+      {
+        "agencyId": "centro",
+        "stationName": "State Hwy 49 mid-block stop",
+        "feedStopIds": [
+          "10311"
+        ]
+      },
+      {
+        "agencyId": "oswego-county-public-transit",
+        "stationName": "Central Square Urgent Care",
+        "stationId": "central-square-urgent-care"
+      }
+    ]
+  },
+  {
+    "id": "centro-oswego-county-public-transit-fultontowpathtowers",
+    "endpoints": [
+      {
+        "agencyId": "centro",
+        "stationName": "Towpath Towers - Fulton",
+        "feedStopIds": [
+          "15540",
+          "3426",
+          "3437",
+          "3449",
+          "9671"
+        ]
+      },
+      {
+        "agencyId": "oswego-county-public-transit",
+        "stationName": "Fulton Towpath Towers",
+        "stationId": "fulton"
+      }
+    ]
+  },
+  {
+    "id": "centro-oswego-county-public-transit-mexico",
+    "endpoints": [
+      {
+        "agencyId": "centro",
+        "stationName": "Department Social Services Mexico",
+        "feedStopIds": [
+          "15550",
+          "15840",
+          "15842",
+          "9766",
+          "9767",
+          "9769"
+        ]
+      },
+      {
+        "agencyId": "oswego-county-public-transit",
+        "stationName": "Mexico",
+        "stationId": "mexico"
+      }
+    ]
+  },
+  {
+    "id": "centro-oswego-county-public-transit-newhaven",
+    "endpoints": [
+      {
+        "agencyId": "centro",
+        "stationName": "Hwy 104 & Rte 104B",
+        "feedStopIds": [
+          "15853",
+          "15854",
+          "15855",
+          "9753",
+          "9755"
+        ]
+      },
+      {
+        "agencyId": "oswego-county-public-transit",
+        "stationName": "New Haven",
+        "stationId": "new-haven"
+      }
+    ]
+  },
+  {
+    "id": "centro-oswego-county-public-transit-oswego",
+    "endpoints": [
+      {
+        "agencyId": "centro",
+        "stationName": "E Bridge St & E 4th St",
+        "feedStopIds": [
+          "15517",
+          "15883",
+          "15885",
+          "15888",
+          "15919",
+          "15920",
+          "15921",
+          "18253",
+          "18541",
+          "3600",
+          "9695",
+          "9696",
+          "9697",
+          "9698",
+          "9726",
+          "9727"
+        ]
+      },
+      {
+        "agencyId": "oswego-county-public-transit",
+        "stationName": "Oswego",
+        "stationId": "oswego"
+      }
+    ]
+  },
+  {
+    "id": "centro-oswego-county-public-transit-waterworkslanding",
+    "endpoints": [
+      {
+        "agencyId": "centro",
+        "stationName": "Route 11 & County Highway 12",
+        "feedStopIds": [
+          "9646",
+          "9655"
+        ]
+      },
+      {
+        "agencyId": "oswego-county-public-transit",
+        "stationName": "Waterworks Landing",
+        "stationId": "waterworks-landing"
+      }
+    ]
+  },
+  {
+    "id": "chemung-county-ctran-flixbus-us-corningtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "chemung-county-ctran",
+        "stationName": "Corning Transit Center",
+        "stationId": "corning-transit-center"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Corning",
+        "feedStopIds": [
+          "ac9055ea-84fb-4a65-9f19-7ae17bd6b6df"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chemung-county-ctran-flixbus-us-tcat-senecastreet",
+    "endpoints": [
+      {
+        "agencyId": "chemung-county-ctran",
+        "stationName": "Seneca Street Station",
+        "stationId": "ithaca-downtown",
+        "feedStopIds": [
+          "152244",
+          "152250"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ithaca",
+        "feedStopIds": [
+          "9b6aadb6-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "tcat",
+        "stationName": "Ithaca Commons",
+        "stationId": "ithaca-commons",
+        "feedStopIds": [
+          "100",
+          "101",
+          "107",
+          "108",
+          "165",
+          "171",
+          "172"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "tcat": {
+        "dx": -67.2,
+        "dy": -28
+      },
+      "chemung-county-ctran": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "chemung-county-ctran-flixbus-us-transitcenter",
+    "endpoints": [
+      {
+        "agencyId": "chemung-county-ctran",
+        "stationName": "Transit Center",
+        "stationId": "transit-center"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Elmira",
+        "feedStopIds": [
+          "fc648764-2edb-44e3-8cdb-9de393f2e98c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chemung-county-ctran-tcat-easthillplaza",
+    "endpoints": [
+      {
+        "agencyId": "chemung-county-ctran",
+        "stationName": "East Hill Plaza",
+        "feedStopIds": [
+          "152245"
+        ]
+      },
+      {
+        "agencyId": "tcat",
+        "stationName": "East Hill Plaza",
+        "stationId": "east-hill-plaza",
+        "feedStopIds": [
+          "1767",
+          "1768",
+          "1769",
+          "1770",
+          "1771",
+          "1772",
+          "1774"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chemung-county-ctran-tcat-statlerhall",
+    "endpoints": [
+      {
+        "agencyId": "chemung-county-ctran",
+        "stationName": "Cornell Statler Hall",
+        "stationId": "cornell-statler",
+        "feedStopIds": [
+          "152246",
+          "152247"
+        ]
+      },
+      {
+        "agencyId": "tcat",
+        "stationName": "Statler Hall",
+        "stationId": "statler-hall",
+        "feedStopIds": [
+          "1530",
+          "1531",
+          "1533",
+          "1534",
+          "1535",
+          "1540",
+          "1541",
+          "1542",
+          "1543",
+          "1549"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "tcat": {
+        "dx": -63.2,
+        "dy": 0
+      },
+      "chemung-county-ctran": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "chemung-county-ctran-tcat-vetschool",
+    "endpoints": [
+      {
+        "agencyId": "chemung-county-ctran",
+        "stationName": "Cornell Vet Tower",
+        "stationId": "cornell-vet"
+      },
+      {
+        "agencyId": "tcat",
+        "stationName": "Vet School",
+        "feedStopIds": [
+          "1555"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "downtown-connection-mta-bus-gatewayplaza",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "Gateway Plaza",
+        "stationId": "gateway-plaza"
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "SOUTH END AV/GATEWAY PLAZA",
+        "feedStopIds": [
+          "405124"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "downtown-connection-mta-bus-mta-subway-batteryplthirdpl",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "Battery Pl & Third Pl",
+        "stationId": "battery-third-pl",
+        "feedStopIds": [
+          "208867",
+          "208868",
+          "208869",
+          "208995",
+          "208999",
+          "209000"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "BATTERY PL/3 PL",
+        "feedStopIds": [
+          "404979",
+          "404986"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Rector St",
+        "feedStopIds": [
+          "139N",
+          "139S",
+          "R26N",
+          "R26S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "downtown-connection-mta-bus-mta-subway-fultonst",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "Fulton St",
+        "stationId": "fulton-st",
+        "feedStopIds": [
+          "208859",
+          "208886"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "PEARL ST/FULTON ST",
+        "feedStopIds": [
+          "403590",
+          "404850"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Fulton St",
+        "stationId": "fulton-center"
+      }
+    ],
+    "badgeOffsets": {
+      "mta-subway": {
+        "dx": 113.25,
+        "dy": -28
+      },
+      "downtown-connection": {
+        "dx": -76.6,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "downtown-connection-mta-bus-mta-subway-gatewayplaza",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "Gateway Plaza",
+        "stationId": "gateway-plaza"
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "SOUTH END AV/ALBANY ST",
+        "feedStopIds": [
+          "403399",
+          "803108"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Chambers St / West Broadway",
+        "stationId": "chambers-broadway",
+        "feedStopIds": [
+          "137N",
+          "137S"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mta-subway": {
+        "dx": -111.25,
+        "dy": -28
+      },
+      "downtown-connection": {
+        "dx": 76.6,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "downtown-connection-mta-bus-mta-subway-ny-waterway-wallst",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "Wall St",
+        "stationId": "wall-st",
+        "feedStopIds": [
+          "208860",
+          "208861",
+          "208883",
+          "208884",
+          "208885"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "WATER ST/OLD SLIP",
+        "feedStopIds": [
+          "401665"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Wall St",
+        "feedStopIds": [
+          "230N",
+          "230S"
+        ]
+      },
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Pier 11 / Wall St.",
+        "stationId": "pier-11"
+      }
+    ],
+    "badgeOffsets": {
+      "ny-waterway": {
+        "dx": -117,
+        "dy": 44,
+        "layout": "vertical"
+      },
+      "downtown-connection": {
+        "dx": -69.45,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "downtown-connection-mta-bus-mta-subway-statewhitehall",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "State & Whitehall",
+        "stationId": "state-whitehall",
+        "feedStopIds": [
+          "208862",
+          "208863",
+          "208864",
+          "208865",
+          "208882",
+          "208990",
+          "217669"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "South Ferry Term / South Ferry Term",
+        "stationId": "m15-sbs-south-ferry-term-south-ferry-term",
+        "feedStopIds": [
+          "405382"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "South Ferry",
+        "stationId": "south-ferry",
+        "feedStopIds": [
+          "142N",
+          "142S",
+          "R27N",
+          "R27S"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "downtown-connection": {
+        "dx": -77,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "mta-bus": {
+        "dx": 0,
+        "dy": 28
+      },
+      "mta-subway": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "downtown-connection-mta-bus-northendave-a673be5ddce3",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "North End Ave",
+        "stationId": "vesey-north-end"
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "NORTH END AV/WARREN ST",
+        "feedStopIds": [
+          "405062"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "downtown-connection-mta-bus-northendave-f78d5a8088bb",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "North End Ave",
+        "stationId": "vesey-north-end"
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "NORTH END AV/WARREN ST",
+        "feedStopIds": [
+          "405056"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "downtown-connection-mta-bus-ny-waterway-northendave",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "North End Ave",
+        "stationId": "vesey-north-end",
+        "feedStopIds": [
+          "208871",
+          "208872",
+          "208874",
+          "208879",
+          "208880"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "murray st/north end av",
+        "feedStopIds": [
+          "405053",
+          "405063",
+          "905149"
+        ]
+      },
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Brookfield Place",
+        "stationId": "brookfield-place"
+      }
+    ],
+    "badgeOffsets": {
+      "ny-waterway": {
+        "dx": 117.25,
+        "dy": -28
+      },
+      "downtown-connection": {
+        "dx": -69.45,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "downtown-connection-mta-bus-peckslip",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "Peck Slip",
+        "stationId": "peck-slip"
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "fdr/beekman st",
+        "feedStopIds": [
+          "901110"
+        ]
+      }
+    ]
+  },
+  {
     "id": "dutchess-county-transit-metro-north-beacontrain",
     "endpoints": [
       {
@@ -2324,7 +2955,13 @@
         "stationName": "SANFORD AV/162 ST",
         "feedStopIds": [
           "500861",
-          "500923",
+          "500923"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "NORTHERN BLVD/STATION RD",
+        "feedStopIds": [
           "501076"
         ]
       },
@@ -2381,10 +3018,16 @@
         "agencyId": "mta-bus",
         "stationName": "CENTRAL AV/VIRGINIA ST",
         "feedStopIds": [
-          "552456",
-          "552457",
           "552704",
           "552705"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "BAYVIEW AV /DOUGHTY BLVD",
+        "feedStopIds": [
+          "552456",
+          "552457"
         ]
       },
       {
@@ -2468,9 +3111,15 @@
         "agencyId": "mta-bus",
         "stationName": "JAMAICA AV/SPRINGFIELD BLVD",
         "feedStopIds": [
-          "500298",
           "501957",
           "503058"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "AMBOY LN/JAMAICA AV",
+        "feedStopIds": [
+          "500298"
         ]
       },
       {
@@ -3357,7 +4006,7 @@
       },
       {
         "agencyId": "nice",
-        "stationName": "Valley Stream Sta",
+        "stationName": "*Left on S Franklin Av*",
         "feedStopIds": [
           "229",
           "490",
@@ -9567,24 +10216,6 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-fultonst-c494baedd390",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "PEARL ST/FULTON ST",
-        "feedStopIds": [
-          "403590",
-          "404850"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Fulton St",
-        "stationId": "fulton-center"
-      }
-    ]
-  },
-  {
     "id": "mta-bus-mta-subway-gatesav",
     "endpoints": [
       {
@@ -11031,7 +11662,13 @@
         "agencyId": "mta-bus",
         "stationName": "MOTT AV /CENTRAL AV",
         "feedStopIds": [
-          "552445",
+          "552445"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MOTT AV/BEACH 22 ST",
+        "feedStopIds": [
           "553449"
         ]
       },
@@ -11114,11 +11751,17 @@
         "stationName": "Merrick Blvd / Archer Av",
         "stationId": "q44-sbs-merrick-blvd-archer-av",
         "feedStopIds": [
-          "501320",
           "503964",
-          "503984",
           "504529",
           "804061"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "HILLSIDE AV/168 PL",
+        "feedStopIds": [
+          "501320",
+          "503984"
         ]
       },
       {
@@ -11859,6 +12502,21 @@
           "B06N",
           "B06S"
         ]
+      },
+      {
+        "agencyId": "rioc",
+        "stationName": "Subway Station",
+        "stationId": "subway",
+        "feedStopIds": [
+          "2436150",
+          "2436162",
+          "2436288",
+          "2436291",
+          "2436292",
+          "2729440",
+          "2729441",
+          "2729445"
+        ]
       }
     ]
   },
@@ -11984,40 +12642,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "mta-bus-mta-subway-southferrytermsouthferryterm",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "South Ferry Term / South Ferry Term",
-        "stationId": "m15-sbs-south-ferry-term-south-ferry-term",
-        "feedStopIds": [
-          "405382"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "South Ferry",
-        "stationId": "south-ferry",
-        "feedStopIds": [
-          "142N",
-          "142S",
-          "R27N",
-          "R27S"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "mta-bus": {
-        "dx": 0,
-        "dy": 28
-      },
-      "mta-subway": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
   },
   {
     "id": "mta-bus-mta-subway-springst-412a7b529614",
@@ -12657,7 +13281,7 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-wallst-c502b4701639",
+    "id": "mta-bus-mta-subway-wallst",
     "endpoints": [
       {
         "agencyId": "mta-bus",
@@ -13063,19 +13687,88 @@
     ]
   },
   {
-    "id": "mta-bus-ny-waterway-pier11wallst",
+    "id": "mta-bus-rioc-40riverrdmanhattanpark",
     "endpoints": [
       {
         "agencyId": "mta-bus",
-        "stationName": "WATER ST/OLD SLIP",
+        "stationName": "MAIN ST/POST OFFICE",
         "feedStopIds": [
-          "401665"
+          "450146"
         ]
       },
       {
-        "agencyId": "ny-waterway",
-        "stationName": "Pier 11 / Wall St.",
-        "stationId": "pier-11"
+        "agencyId": "rioc",
+        "stationName": "40 River Rd (Manhattan Park)",
+        "stationId": "manhattan-park"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-rioc-543and546mainst-06c864d1ede1",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MAIN ST/CHAPEL 543 MAIN ST",
+        "feedStopIds": [
+          "450147"
+        ]
+      },
+      {
+        "agencyId": "rioc",
+        "stationName": "543 and 546 Main St",
+        "stationId": "main-546"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-rioc-543and546mainst-f0984a8a4e6a",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MAIN ST/546 MAIN ST",
+        "feedStopIds": [
+          "450069"
+        ]
+      },
+      {
+        "agencyId": "rioc",
+        "stationName": "543 and 546 Main St",
+        "stationId": "main-546"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-rioc-octagonandcolerhospital",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MAIN ST/EAST RD",
+        "feedStopIds": [
+          "450150",
+          "450154"
+        ]
+      },
+      {
+        "agencyId": "rioc",
+        "stationName": "Octagon and Coler Hospital",
+        "stationId": "octagon"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-rioc-rooseveltislandtram",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "ROOSEVELT ISLAND/ROOSEVELT ISLAND TRAM",
+        "feedStopIds": [
+          "981047"
+        ]
+      },
+      {
+        "agencyId": "rioc",
+        "stationName": "Tramway Plaza",
+        "stationId": "tramway"
       }
     ]
   },

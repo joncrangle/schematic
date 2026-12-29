@@ -87,6 +87,55 @@ function mappedField(value: unknown, path: string | undefined): unknown {
       value,
     );
 }
+/** Flattens `{ [changing key]: [{ [direction]: [departure] }] }`; anything else is unreadable. */
+function keyedGroupRows(body: unknown): readonly unknown[] {
+  const answers = typeof body === "object" && body !== null ? Object.values(body) : [];
+  if (answers.length !== 1 || !Array.isArray(answers[0]))
+    throw new Error("Invalid keyed departure groups");
+  return answers[0].flatMap((group: unknown) =>
+    Object.values(typeof group === "object" && group !== null ? group : { group }).flatMap(
+      (rows: unknown) => {
+        if (!Array.isArray(rows)) throw new Error("Invalid keyed departure group");
+        return rows as unknown[];
+      },
+    ),
+  );
+}
+/** Minutes late in "On Time" or "5 min". Other words give no delay, so the call stays as timed. */
+function statusDelayMinutes(value: unknown): number | undefined {
+  const status = String(value).trim();
+  if (/^on[ -]?time$/i.test(status)) return 0;
+  const minutes = /^(-?\d+) ?min(?:ute)?s?$/i.exec(status)?.[1];
+  return minutes === undefined ? undefined : Number(minutes);
+}
+/** The routes that serve a stop, and those of the other stops that share its board. */
+interface BoardRoutes {
+  readonly served: readonly string[];
+  readonly shared: readonly string[];
+}
+
+/**
+ * The route of a row: the first of its fields whose route serves the stop. The board proves the
+ * train calls there, so one named only by other lines goes on a line that serves the stop. Null
+ * when the board is shared and the train belongs to the other stop, whose card lists it.
+ */
+function mappedRouteId(
+  row: unknown,
+  { routeIdField, routeFallbackFields = [], routeAliases }: StationDeparturesResponseMapping,
+  routes: BoardRoutes | undefined,
+): string | null | undefined {
+  const named = [routeIdField, ...routeFallbackFields].flatMap((field) => {
+    const raw = trimmedString(mappedField(row, field));
+    const routeId = routeAliases && raw ? routeAliases[raw] : raw;
+    return routeId ? [routeId] : [];
+  });
+  if (!routeFallbackFields.length) return named[0];
+  const oneOf = (ids: readonly string[] | undefined) =>
+    named.find((routeId) => ids?.some((id) => routeIdsMatch(routeId, id)));
+  const own = oneOf(routes?.served);
+  if (own) return own;
+  return oneOf(routes?.shared) ? null : (routes?.served[0] ?? named[0]);
+}
 
 /**
  * Single place that decides both the direction index and whether the operator
@@ -123,6 +172,7 @@ export function decodeMappedStationDepartures(
   mapping: StationDeparturesResponseMapping,
   lineIds: readonly string[] | undefined,
   now = Date.now(),
+  boardRoutes?: BoardRoutes,
 ): readonly ArrivalPrediction[] {
   if (mapping.networkStations) {
     const network = mapping.networkStations;
@@ -159,13 +209,13 @@ export function decodeMappedStationDepartures(
   const { emptyAnswer } = mapping;
   if (emptyAnswer && trimmedString(mappedField(body, emptyAnswer.field)) === emptyAnswer.value)
     return [];
-  const routes = mappedField(body, mapping.routesPath);
+  const routes = mapping.keyedGroups ? keyedGroupRows(body) : mappedField(body, mapping.routesPath);
   if (!Array.isArray(routes)) throw new Error("Station departures routes were not an array");
   const arrivals: ArrivalPrediction[] = [];
   const epochUnitMs = EPOCH_UNIT_MS[mapping.timeFormat ?? ""];
   for (const [routeIndex, route] of routes.entries()) {
-    const rawRoute = trimmedString(mappedField(route, mapping.routeIdField));
-    const routeId = mapping.routeAliases && rawRoute ? mapping.routeAliases[rawRoute] : rawRoute;
+    const routeId = mappedRouteId(route, mapping, boardRoutes);
+    if (routeId === null) continue;
     const departures =
       mapping.departuresField === "$" ? [route] : mappedField(route, mapping.departuresField);
     if (!routeId || !Array.isArray(departures)) throw new Error("Invalid station departures route");
@@ -173,7 +223,7 @@ export function decodeMappedStationDepartures(
     if (
       mappedFlag(mappedField(route, mapping.stopClosedField)) ||
       mappedFlag(mappedField(body, mapping.stopClosedField)) ||
-      mappedFlag(mappedField(route, mapping.terminalField))
+      (!mapping.terminalPattern && mappedFlag(mappedField(route, mapping.terminalField)))
     )
       continue;
     const direction =
@@ -186,13 +236,18 @@ export function decodeMappedStationDepartures(
         isCancelled(mappedField(departure, mapping.cancelledField)) ||
         mappedFlag(mappedField(departure, mapping.offRouteField)) ||
         mappedFlag(mappedField(departure, mapping.stopClosedField)) ||
-        mappedFlag(mappedField(departure, mapping.terminalField))
+        (!mapping.terminalPattern && mappedFlag(mappedField(departure, mapping.terminalField)))
       )
         continue;
       if (
         mapping.realtimePresenceField &&
         trimmedString(mappedField(departure, mapping.realtimePresenceField)) === undefined
       )
+        continue;
+      const statusMinutes = mapping.delayStatus
+        ? statusDelayMinutes(mappedField(departure, mapping.delayStatus.field))
+        : undefined;
+      if (statusMinutes !== undefined && statusMinutes === mapping.delayStatus?.cancelledMinutes)
         continue;
       const departureDirection = mappedField(departure, mapping.directionField) ?? direction;
       const aliasedDirection =
@@ -246,7 +301,7 @@ export function decodeMappedStationDepartures(
       if (scheduled !== undefined && !Number.isFinite(scheduled))
         throw new Error("Invalid scheduled departure timestamp");
       const isUnpredicted = rawTime == null && scheduled !== undefined;
-      const predictedTime = isUnpredicted
+      const publishedTime = isUnpredicted
         ? scheduled
         : mapping.timeFormat === "countdown-seconds"
           ? typeof time === "number" &&
@@ -273,14 +328,23 @@ export function decodeMappedStationDepartures(
                     mapping.timeFormat === "local-time" ? now : undefined,
                   )
                 : NaN;
+      const predictedTime = publishedTime + (statusMinutes ?? 0) * 60_000;
       if (!Number.isFinite(predictedTime))
         throw new Error("Invalid absolute station departure timestamp");
-      const scheduledTime = scheduled ?? predictedTime;
+      const scheduledTime = scheduled ?? publishedTime;
       const sign = trimmedString(mappedField(departure, mapping.headsignField)) ?? headsign;
       const departureHeadsign =
         sign && mapping.headsignPattern
           ? (new RegExp(mapping.headsignPattern, "u").exec(sign)?.[1] ?? sign)
           : sign;
+      const endsHere =
+        (mapping.terminalPattern !== undefined &&
+          new RegExp(mapping.terminalPattern, "u").test(
+            trimmedString(mappedField(departure, mapping.terminalField)) ?? "",
+          )) ||
+        (departureHeadsign !== undefined &&
+          departureHeadsign ===
+            trimmedString(mappedField(departure, mapping.terminalStationField)));
       arrivals.push({
         tripId:
           trimmedString(mappedField(departure, mapping.tripIdField)) ??
@@ -308,6 +372,7 @@ export function decodeMappedStationDepartures(
         ...(isTimetabled ? { isTimetabled } : {}),
         rawEntityId: `station-${stopId}-${routeIndex}-${index}|${rawDirection ?? directionId}`,
         ...(departureHeadsign ? { headsign: departureHeadsign } : {}),
+        ...(endsHere ? { isTerminalCall: true } : {}),
       });
     }
   }
@@ -378,11 +443,28 @@ async function withPageToken<Value>(
 }
 
 function requestedStopId(feed: MappedFeed, stopId: string): string {
-  const id = feed.requestStopIdPattern
-    ? new RegExp(feed.requestStopIdPattern, "u").exec(stopId)?.[1]
-    : stopId;
+  const id = feed.requestStopNames
+    ? feed.requestStopNames[stopId]
+    : feed.requestStopIdPattern
+      ? new RegExp(feed.requestStopIdPattern, "u").exec(stopId)?.[1]
+      : stopId;
   if (!id) throw new Error("Stop does not match request identity pattern");
   return id;
+}
+
+function boardRoutes(
+  feed: MappedFeed,
+  stopId: string,
+  routesAt: (stopId: string) => readonly string[],
+): BoardRoutes | undefined {
+  if (!feed.responseMapping?.routeFallbackFields) return undefined;
+  const names = feed.requestStopNames ?? {};
+  return {
+    served: routesAt(stopId),
+    shared: Object.keys(names)
+      .filter((id) => id !== stopId && names[id] === names[stopId])
+      .flatMap(routesAt),
+  };
 }
 
 /** A board that reads the same for a stop with no buses left and for one the publisher dropped. */
@@ -397,6 +479,7 @@ export async function fetchMappedStationDepartures(
   opts: Options,
   feed: MappedFeed,
   stopId: string,
+  routesAt: (stopId: string) => readonly string[] = () => [],
 ): Promise<readonly ArrivalPrediction[]> {
   return decodeMappedStationDepartures(
     await readDocument(opts, feed, [requestedStopId(feed, stopId)]),
@@ -404,6 +487,7 @@ export async function fetchMappedStationDepartures(
     feed.responseMapping!,
     feed.lineIds,
     (opts.now ?? Date.now)(),
+    boardRoutes(feed, stopId, routesAt),
   );
 }
 
@@ -520,11 +604,18 @@ export async function fetchMappedStopDepartures(
         feed,
         stops.map((stop) => requestedIds.get(stop)!),
       );
-      const answers = mappedField(body, batch.answeredPath);
-      if (!Array.isArray(answers)) throw new RefusedStops("Departure answer names no stops");
-      const answered = new Set(
-        answers.map((answer) => trimmedString(mappedField(answer, batch.answeredField))),
-      );
+      const { completeWhen } = batch;
+      const answers = completeWhen ? undefined : mappedField(body, batch.answeredPath);
+      if (
+        completeWhen &&
+        trimmedString(mappedField(body, completeWhen.path)) !== completeWhen.value
+      )
+        throw new Error("Departure answer is not complete");
+      if (!completeWhen && !Array.isArray(answers))
+        throw new RefusedStops("Departure answer names no stops");
+      const answered = Array.isArray(answers)
+        ? new Set(answers.map((answer) => trimmedString(mappedField(answer, batch.answeredField))))
+        : undefined;
       // A publisher with nothing due at any stop may leave the list out.
       const rows = mappedField(body, feed.responseMapping!.routesPath) ?? [];
       if (!Array.isArray(rows)) throw new Error("Station departures were not an array");
@@ -538,7 +629,8 @@ export async function fetchMappedStopDepartures(
       for (const stop of stops) {
         const id = requestedIds.get(stop)!;
         try {
-          if (!answered.has(id)) throw new Error("Departure answer leaves out this stop");
+          if (answered && !answered.has(id))
+            throw new Error("Departure answer leaves out this stop");
           settled.set(stop, {
             status: "fulfilled",
             value: decodeMappedStationDepartures(
@@ -701,6 +793,10 @@ export function createMappedDeparturesSource(
               requested.set(stop.id, routes);
             }
           }
+          const routesAt = (stopId: string) =>
+            topology.routes
+              .filter((route) => route.stops.some((stop) => stop.id === stopId))
+              .map((route) => route.routeId);
           const jobs = [...requested].flatMap(([stopId, routeIds]) =>
             feeds
               .filter(
@@ -727,7 +823,7 @@ export function createMappedDeparturesSource(
           ];
           const readJob = async ({ stopId, feed }: (typeof jobs)[number]) => {
             const batch = batches.get(feed);
-            if (!batch) return fetchMappedStationDepartures(opts, feed, stopId);
+            if (!batch) return fetchMappedStationDepartures(opts, feed, stopId, routesAt);
             const result = (await batch).get(stopId)!;
             if (result.status === "rejected") throw result.reason;
             return result.value;

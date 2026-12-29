@@ -1,6 +1,7 @@
-import { acceptPolledResponse, rejectPolledResponse } from "./polledResponse";
+import { acceptPolledResponse, polledObservedAt, rejectPolledResponse } from "./polledResponse";
 import type { CacheMutationReservation, ReservableCache } from "~/infrastructure/http/InvocationIo";
 import type { HostConcurrencyLimiter } from "~/infrastructure/http/hostConcurrency";
+import { ProtobufReader } from "./ProtobufReader";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import type { FeedAccept, FeedAuth } from "~/agencies/types";
@@ -8,6 +9,7 @@ import {
   applyDevFeedProxy,
   applyFeedAuthRequest,
   applyFeedFormat,
+  redactFeedCause,
   redactFeedUrl,
   type FeedFormat,
 } from "./feedAuth";
@@ -18,6 +20,8 @@ export const DEFAULT_FETCH_TIMEOUT_MS = 2_000;
 export const MAX_FETCH_ATTEMPTS = 3;
 export const MAX_FETCH_RETRY_DELAY_MS = 2_000;
 export const DEFAULT_MAX_FEED_RESPONSE_BYTES = 8 * 1024 * 1024;
+/** Larger pages are not kept, so they are fetched in full every time. */
+const MAX_KEPT_PAGE_BYTES = 2 * 1024 * 1024;
 
 /** Exponential backoff with downward jitter and a hard maximum delay. */
 export function retryDelayForAttempt(
@@ -87,11 +91,167 @@ interface CachedConditionalEntry {
   readonly failedAt?: number;
   /** The page has since loaded without decoding, so this value may be gone from it. */
   readonly superseded?: true;
+  /** Identity of the body this was decoded from; absent when a lookup it needed had failed. */
+  readonly body?: string;
+  /** The page this was decoded from, to decode again when the server says it is unchanged. */
+  readonly page?: string;
+  /** Until when that would give the same value; absent when a lookup it needed had failed. */
+  readonly reading?: Reading;
+}
+
+/** When a page was decoded, and until when decoding it again changes nothing but that time. */
+interface Reading {
+  /** Another build may read the page differently. */
+  readonly build: number | "";
+  readonly from: number;
+  readonly to: number;
+  readonly until: number;
+}
+
+declare const __SCHEMATIC_APP_BUILD_GENERATION__: unknown;
+const buildGeneration =
+  typeof __SCHEMATIC_APP_BUILD_GENERATION__ === "number" ? __SCHEMATIC_APP_BUILD_GENERATION__ : "";
+
+/** Where a GTFS-realtime body states its own time, which moves while its entities do not. */
+function headerClock(body: Uint8Array) {
+  let clock: { readonly start: number; readonly end: number; readonly at: number } | undefined;
+  try {
+    const reader = new ProtobufReader(body);
+    const [field, wire] = reader.readTag() ?? [];
+    if (field !== 1 || wire !== 2) return undefined;
+    const header = reader.readSubReader();
+    while (header.hasMore()) {
+      const start = header.getOffset();
+      const [field, wire] = header.readTag()!;
+      if (field === 3 && wire === 0) {
+        const seconds = header.readVarint();
+        if (seconds > 0) clock = { start, end: header.getOffset(), at: seconds * 1_000 };
+      } else header.skip(wire!);
+    }
+  } catch {
+    return undefined;
+  }
+  return clock;
+}
+
+/**
+ * GTFS-realtime bodies with one identity decode alike but for the times a notice takes from the
+ * header. A new quarter hour, by the clock or by the header, keeps those recent and on the right
+ * day, since every time zone's midnight starts one. A body without a header time takes the clock's
+ * instead, so it has no identity.
+ */
+async function bodyIdentity(body: Uint8Array, now: number): Promise<string | undefined> {
+  const clock = headerClock(body);
+  if (!clock) return undefined;
+  const timeless = body.slice().fill(0, clock.start, clock.end);
+  const digest = await crypto.subtle.digest("SHA-256", timeless as Uint8Array<ArrayBuffer>);
+  const hash = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0"));
+  return `${identityPeriod(now)}${Math.floor(clock.at / 900_000)}:${hash.join("")}`;
+}
+
+/** The part of a body's identity that says when its value may still be reused. */
+function identityPeriod(now: number): string {
+  return `${buildGeneration}:${Math.floor(now / 900_000)}:`;
+}
+
+/** Times in a decoded value's JSON, where they stand alone, unlike digits in a text. */
+const DECODED_TIME = /(?<=[:,[])\d{13}(?=[,}\]])/g;
+
+/**
+ * A page's value can change when a time it states passes, and at each quarter hour, as every
+ * midnight and age limit falls on one. The parser drops only times already past, so the value still
+ * holds the ones to come. A whole second during the reading may be a stated time, so nothing is kept.
+ */
+function readingOf(decoded: unknown, from: number, to: number): Reading {
+  const quarterHour = (Math.floor(from / 900_000) + 1) * 900_000;
+  const ahead = (JSON.stringify(decoded).match(DECODED_TIME) ?? [])
+    .map(Number)
+    .filter((time) => time > to);
+  const hasWholeSecond = Math.floor(to / 1_000) * 1_000 >= from;
+  return {
+    build: buildGeneration,
+    from,
+    to,
+    until: hasWholeSecond ? from : Math.min(quarterHour, ...ahead),
+  };
+}
+
+/** A kept value as if decoded now, which only moves the times its parser took from the clock. */
+function asReadNow(decoded: unknown, { from, to }: Reading, now: number): unknown {
+  const text = JSON.stringify(decoded).replace(DECODED_TIME, (time) =>
+    Number(time) >= from && Number(time) <= to ? String(now) : time,
+  );
+  return JSON.parse(text);
+}
+
+function readReading(value: unknown): Reading | undefined {
+  const { build, from, to, until } = (value ?? {}) as Partial<Record<keyof Reading, unknown>>;
+  return build === buildGeneration &&
+    typeof from === "number" &&
+    typeof to === "number" &&
+    typeof until === "number"
+    ? { build: buildGeneration, from, to, until }
+    : undefined;
+}
+
+/**
+ * A visitor's nonce or anti-forgery token with a value, by its field name or in either tag order.
+ * Every run has a limit, so no page can make the search slow.
+ */
+const VISITOR_TOKEN = (() => {
+  const name =
+    "(?:nonce|csrf|xsrf|verification_?token|authenticity_token|theme_token)[\\w.-]{0,32}";
+  const quote = "(?:[\"'\\\\]|&#?\\w{1,8};){0,8}";
+  const value = "[\\w+/=-]{6}";
+  return new RegExp(
+    `${name}${quote}(?:\\s*[:=]|[^<>]{0,200}\\s(?:content|value)=)\\s*${quote}${value}` +
+      `|\\s(?:content|value)=["']?${value}[^<>]{0,400}(?:name|id)=["'][^"'<>]{0,64}${name}`,
+    "i",
+  );
+})();
+
+/** A token and the rest of its value, which the search leaves out. */
+const WHOLE_VISITOR_TOKEN = new RegExp(`(?:${VISITOR_TOKEN.source})([\\w+/=.:|~%-]*)`, "gi");
+const IN_LINK = /(?:[?&]|&amp;|&#0?38;)[\w.-]{0,32}$/;
+
+/**
+ * An HTML page with its visitors' tokens blanked, for decoders that read only its notices. Digits
+ * keep any JSON around a token valid, and a link stays as sent because a notice may include it.
+ */
+export function withoutVisitorTokens(page: Uint8Array): Uint8Array {
+  const text = new TextDecoder("utf-8", { ignoreBOM: true }).decode(page);
+  const blank = (value: string) => "1".repeat(value.length);
+  const blanked = text.replace(WHOLE_VISITOR_TOKEN, (match: string, rest: string, at: number) => {
+    if (IN_LINK.test(text.slice(Math.max(0, at - 40), at))) return match;
+    if (/^\s/.test(match)) return match.replace(/(?<==["']?)[\w+/=.:|~%-]+/, blank);
+    const start = match.length - rest.length - 6;
+    return match.slice(0, start) + blank(match.slice(start));
+  });
+  return blanked === text ? page : new TextEncoder().encode(blanked);
+}
+
+/** A page's text, unless it is too large, holds a token or would not turn back into its bytes. */
+function pageText(bytes: Uint8Array): string | undefined {
+  if (bytes.byteLength > MAX_KEPT_PAGE_BYTES) return undefined;
+  try {
+    const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+    return VISITOR_TOKEN.test(text) ? undefined : text;
+  } catch {
+    return undefined;
+  }
+}
+
+/** A kept value under the time its repeated body states. */
+function restamped(entry: CachedConditionalEntry, body: Uint8Array): CachedConditionalEntry {
+  const clock = headerClock(body);
+  const decoded = entry.decoded as { readonly header?: object };
+  if (!clock || !decoded.header) return entry;
+  return { ...entry, decoded: { ...decoded, header: { ...decoded.header, timestamp: clock.at } } };
 }
 
 const CONDITIONAL_CACHE_TTL_SECONDS = 86_400;
 
-/** Namespaced opaque keys keep credentials and raw upstream responses out of this cache. */
+/** Opaque keys keep credentials out of this cache. A page is kept as sent unless it holds a token. */
 export async function conditionalCacheKey(
   requestUrl: string,
   headers: Headers,
@@ -113,7 +273,8 @@ export async function conditionalCacheKey(
 function readConditionalEnvelope(value: unknown): CachedConditionalEntry | undefined {
   if (typeof value !== "object" || value === null) return undefined;
   const record = value as Record<string, unknown>;
-  const { etag, lastModified, decoded, observedAt, failedAt, superseded } = record;
+  const { etag, lastModified, decoded, observedAt, failedAt, superseded, body, page, reading } =
+    record;
   if (decoded === undefined) return undefined;
   if (etag !== undefined && typeof etag !== "string") return undefined;
   if (lastModified !== undefined && typeof lastModified !== "string") return undefined;
@@ -127,6 +288,9 @@ function readConditionalEnvelope(value: unknown): CachedConditionalEntry | undef
     observedAt,
     failedAt,
     superseded: superseded === true ? true : undefined,
+    body: typeof body === "string" ? body : undefined,
+    page: typeof page === "string" ? page : undefined,
+    reading: readReading(reading),
   };
 }
 
@@ -157,6 +321,7 @@ async function storeConditionalEntry(
   failedAt?: number,
   reservation?: CacheMutationReservation,
   superseded?: true,
+  source?: Pick<CachedConditionalEntry, "body" | "page" | "reading">,
 ): Promise<void> {
   try {
     const body = JSON.stringify({
@@ -166,6 +331,9 @@ async function storeConditionalEntry(
       observedAt,
       failedAt,
       superseded,
+      body: source?.body,
+      page: source?.page,
+      reading: source?.reading,
     });
     const put = reservation?.put ?? store.cache.put.bind(store.cache);
     await put(
@@ -202,19 +370,18 @@ export interface DecodedFeedRequest<T, E> {
   readonly cacheIdentity?: string;
   /** The page only leads to the data, so an unchanged page proves nothing about it. */
   readonly alwaysFetch?: boolean | undefined;
+  /**
+   * The body is GTFS-realtime protobuf whose decoder takes no other time than the header's, so a
+   * repeated body reuses its value. Any other parser may read the clock, so a page the server says
+   * is unchanged is decoded again once time may change its value, and a page sent in full every time.
+   */
+  readonly isClockFree?: boolean | undefined;
   /** Rejects incompatible cached values before conditional reuse. */
   readonly validateCached?: (value: unknown) => value is T;
   /** Applies current response metadata after decoding or conditional reuse. Must be pure and total. */
   readonly onResponse?: (value: T, response: Response) => T;
   /** Maps transport AND decode failures onto the caller's error tag. */
   readonly mapError: (cause: unknown) => E;
-  /**
-   * Refreshes a conditionally reused value. Runs only on a `304 Not
-   * Modified` cache hit, in place of `decode`, so it must stay total and
-   * cheap: timestamp refreshes, never parsing. Absent returns the cached
-   * value unchanged.
-   */
-  readonly onNotModified?: ((cached: T, reusedAt: number) => T) | undefined;
   /** Offers the last good value, at most a day old, when nothing loads; undefined fails as usual. */
   readonly onReadFailure?: ((cached: T) => T | undefined) | undefined;
   /** Also offers it when what loads can't be read, for a list whose silence proves nothing. */
@@ -256,6 +423,8 @@ export interface FetchDecodedFeedsOptions {
    * remain available to cadence readers. Absent keeps unconditional fetches.
    */
   readonly conditionalStore?: ConditionalGetStore | undefined;
+  /** Whether a lookup some decoding needed has failed, so an equal body may yet decode better. */
+  readonly lookupFailed?: () => boolean;
   /** Reuse a recent observation without HTTP; a miss or failed observation fetches normally. */
   readonly maxCacheAgeMs?: number;
 }
@@ -433,7 +602,7 @@ export function fetchDecodedFeeds<T, E>(
                 lastError = timedOut
                   ? new TransportFailure({
                       message: `Timed out after ${timeoutMs}ms fetching ${redactFeedUrl(requestUrl, auth)}`,
-                      cause,
+                      cause: redactFeedCause(cause, auth),
                       timedOut: true,
                     })
                   : cause;
@@ -479,7 +648,7 @@ export function fetchDecodedFeeds<T, E>(
           ? lastError
           : new TransportFailure({
               message: `Failed fetching ${redactFeedUrl(sourceUrl, auth)}`,
-              cause: lastError,
+              cause: redactFeedCause(lastError, auth),
             });
       },
       catch: (cause) =>
@@ -565,7 +734,14 @@ export function fetchDecodedFeeds<T, E>(
                 }
               }
               const requestHeaders = new Headers(headers);
-              const canRevalidate = feed.alwaysFetch !== true;
+              const mayRevalidate = feed.alwaysFetch !== true;
+              // "Not modified" only helps when the kept value, or the page behind it, still serves.
+              const canRevalidate =
+                mayRevalidate &&
+                activeStore !== undefined &&
+                (feed.isClockFree
+                  ? entry?.body?.startsWith(identityPeriod(activeStore.now())) === true
+                  : entry?.page !== undefined);
               if (canRevalidate && entry?.etag !== undefined)
                 requestHeaders.set("If-None-Match", entry.etag);
               if (canRevalidate && entry?.lastModified !== undefined)
@@ -600,14 +776,55 @@ export function fetchDecodedFeeds<T, E>(
                 onOkResponse: (response) => {
                   receivedResponse = response;
                   observedAt = activeStore?.now();
+                  // A 304 may leave its validators out; those it answered still hold.
+                  const answered = response.status === 304 ? entry : undefined;
                   seenValidators = {
-                    etag: response.headers?.get("ETag") ?? null,
-                    lastModified: response.headers?.get("Last-Modified") ?? null,
+                    etag: response.headers?.get("ETag") ?? answered?.etag ?? null,
+                    lastModified:
+                      response.headers?.get("Last-Modified") ?? answered?.lastModified ?? null,
                   };
                 },
               }).pipe(
-                Effect.flatMap((outcome) => {
+                Effect.flatMap((outcome) =>
+                  Effect.promise(async () => {
+                    if (activeStore === undefined || !mayRevalidate) return { outcome };
+                    if (!feed.isClockFree) {
+                      if (isNotModified(outcome)) {
+                        const now = activeStore.now();
+                        const { page, reading } = entry ?? {};
+                        if (entry && reading && now >= reading.to && now < reading.until)
+                          return {
+                            outcome,
+                            page,
+                            reading: { ...reading, from: now, to: now },
+                            reused: { ...entry, decoded: asReadNow(entry.decoded, reading, now) },
+                          };
+                        return page === undefined
+                          ? { outcome }
+                          : { outcome: new TextEncoder().encode(page), page };
+                      }
+                      // A shared poll drops validators, so its pages are always sent in full.
+                      const canRepeat =
+                        (seenValidators?.etag || seenValidators?.lastModified) &&
+                        (!receivedResponse || polledObservedAt(receivedResponse) === undefined);
+                      return { outcome, page: canRepeat ? pageText(outcome) : undefined };
+                    }
+                    if (isNotModified(outcome))
+                      return { outcome, body: entry?.body, reused: entry };
+                    const body = await bodyIdentity(outcome, activeStore.now());
+                    if (!body || entry?.body !== body) return { outcome, body };
+                    // An equal body says what a 304 would have.
+                    await acceptPolledResponse(receivedResponse);
+                    return {
+                      outcome: NOT_MODIFIED_RESULT,
+                      body,
+                      reused: restamped(entry, outcome),
+                    };
+                  }),
+                ),
+                Effect.flatMap(({ outcome, body, page, reading, reused }) => {
                   if (!isNotModified(outcome)) {
+                    const from = activeStore?.now() ?? 0;
                     return feed.decode(outcome).pipe(
                       Effect.flatMap(applyResponse),
                       Effect.tap((decoded) =>
@@ -633,6 +850,17 @@ export function fetchDecodedFeeds<T, E>(
                                 observedAt ?? activeStore.now(),
                                 undefined,
                                 reservation,
+                                undefined,
+                                options.lookupFailed?.()
+                                  ? { page }
+                                  : {
+                                      body,
+                                      page,
+                                      reading:
+                                        page === undefined
+                                          ? undefined
+                                          : readingOf(decoded, from, activeStore.now()),
+                                    },
                               ),
                             )
                           : Effect.void,
@@ -642,7 +870,7 @@ export function fetchDecodedFeeds<T, E>(
                   // A 304 is only honored with a cached value in hand (see
                   // fetchBytes), so the entry is defined here; the guard keeps the
                   // invariant explicit instead of trusting it.
-                  if (entry === undefined) {
+                  if (reused === undefined) {
                     return Effect.fail(
                       new TransportFailure({
                         status: 304,
@@ -650,30 +878,25 @@ export function fetchDecodedFeeds<T, E>(
                       }),
                     );
                   }
-                  // The entry exists only when a store served the lookup, so the
-                  // clock is defined here; the fallback keeps the expression total.
-                  const reusedAt = activeStore?.now() ?? Date.now();
-                  return Effect.try({
-                    try: () =>
-                      feed.onNotModified?.(entry.decoded as T, reusedAt) ?? (entry.decoded as T),
-                    catch: (cause) => cause,
-                  }).pipe(
-                    Effect.flatMap(applyResponse),
+                  // Its kept reading still answers the next poll, and writing a large page costs a lot.
+                  const isKept =
+                    reading !== undefined &&
+                    entry?.failedAt === undefined &&
+                    entry?.superseded === undefined;
+                  return applyResponse(reused.decoded as T).pipe(
                     Effect.tap((refreshed) =>
-                      activeStore !== undefined && cached !== undefined
+                      activeStore !== undefined && cached !== undefined && !isKept
                         ? Effect.promise(() =>
                             storeConditionalEntry(
                               activeStore,
                               cached.key,
-                              {
-                                etag: seenValidators?.etag ?? entry.etag ?? null,
-                                lastModified:
-                                  seenValidators?.lastModified ?? entry.lastModified ?? null,
-                              },
+                              seenValidators ?? { etag: null, lastModified: null },
                               refreshed,
                               observedAt ?? activeStore.now(),
                               undefined,
                               reservation,
+                              undefined,
+                              { body, page, reading },
                             ),
                           )
                         : Effect.void,
@@ -692,6 +915,7 @@ export function fetchDecodedFeeds<T, E>(
                           activeStore.now(),
                           reservation,
                           feed.keepWhenUnreadable || failedToLoad(cause) ? entry.superseded : true,
+                          entry,
                         ),
                       )
                     : Effect.void,

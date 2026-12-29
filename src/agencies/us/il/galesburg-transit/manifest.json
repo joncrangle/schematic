@@ -1,0 +1,184 @@
+{
+  "id": "galesburg-transit",
+  "name": "City of Galesburg Transit",
+  "shortName": "Galesburg Transit",
+  "serviceArea": "Galesburg, Illinois",
+  "brandColor": "#0000FF",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "il"
+  },
+  "bounds": [
+    {
+      "minLat": 40.92,
+      "maxLat": 41.0,
+      "minLon": -90.42,
+      "maxLon": -90.32
+    }
+  ],
+  "focus": {
+    "lat": 40.948,
+    "lon": -90.368
+  },
+  "cityPresets": [
+    {
+      "name": "Galesburg",
+      "lat": 40.948,
+      "lon": -90.368
+    }
+  ],
+  "routeShortNames": {
+    "8852": "Blue",
+    "8853": "Green",
+    "8854": "Red",
+    "8855": "Gold"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Galesburg, via Passio Technologies",
+    "url": "https://www.ci.galesburg.il.us/government/departments/community_development/public_transportation/fixed_route_bus_service.php",
+    "license": "Published for the City of Galesburg through Passio GO. No explicit open-data licence or terms of reuse for the transit data were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "City of Galesburg GTFS (Passio)",
+        "url": "https://passio3.com/galesburg/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "galesburg-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0000FF",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/galesburg/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "format": "json",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "userId": "6268",
+        "timeZone": "America/Chicago",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/galesburg/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["Blue", "Gold", "Green", "Red"],
+    "routeLineMap": {
+      "7782": "Blue",
+      "8852": "Blue",
+      "7783": "Green",
+      "8853": "Green",
+      "7784": "Red",
+      "8854": "Red",
+      "7785": "Gold",
+      "8855": "Gold"
+    },
+    "datedSentencesTimezone": "America/Chicago",
+    "routeNames": {
+      "Blue": ["Blue Route", "Blue East", "No Blue"],
+      "Gold": ["Gold Route", "Gold Express", "No Gold"],
+      "Green": ["Green Route", "Green Central", "No Green"],
+      "Red": ["Red Route", "Red West", "No Red"]
+    },
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Observed Holidays (No Service) New Year's Day",
+        "url": "https://www.ci.galesburg.il.us/government/departments/community_development/public_transportation/fixed_route_bus_service.php"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 605,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": ["\\bno (?:blue|gold|green|red)\\b(?! (?:detours?|delays?|changes?)\\b)"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)(?![\\s\\S]*\\bno service\\b(?! (?:will operate )?on (?:thanksgiving|christmas|new year['’]?s)))[\\s\\S]*"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?|shuttles?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (\\w+ )?(bus |shuttle )?service\\b",
+            "\\bwill not (be )?(run(ning)?|operat(e|ing))\\b(?! (via|on (\\w+ ){0,3}(street|st|avenue|ave|road|rd|drive|dr)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|reduced (holiday )?(schedule|service)|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

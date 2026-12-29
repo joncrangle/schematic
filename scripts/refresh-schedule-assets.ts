@@ -347,11 +347,12 @@ export async function refreshScheduleAssets(
             ? await projectGtfsTopology(buffers, config)
             : undefined;
         let schedules;
+        let last: string | undefined;
         if (readsSchedules(config.id)) {
           const compiled = await compileGtfsSchedules(buffers, config.feedIdentities, config);
           const services = [...compiled.values()].flatMap((route) => Object.values(route.services));
-          if (!publishedServiceDates(services))
-            throw new GtfsArchiveError({ reason: "feed publishes no service dates" });
+          last = publishedServiceDates(services)?.to;
+          if (!last) throw new GtfsArchiveError({ reason: "feed publishes no service dates" });
           const current = pruneEndedService(compiled, now);
           const routeAliases = await compileRouteAliases(
             buffers,
@@ -361,8 +362,17 @@ export async function refreshScheduleAssets(
           );
           schedules = { compiled: current, routeAliases };
         }
-        const last = schedules ? undefined : await lastServiceDate(buffers, config);
-        parsed = { sourceHash, topology, schedules, last };
+        last ??= await lastServiceDate(buffers, config);
+        // Some publishers export a single day by mistake, which would drop every later trip.
+        const committed =
+          before.schedules.agencies[config.id]?.serviceDates.to ??
+          options.stationData?.lastServiceDate?.(config.id);
+        const tomorrow = new Date(now + 86_400_000).toISOString().slice(0, 10).replaceAll("-", "");
+        if (last && committed && last <= tomorrow && last < committed)
+          throw new GtfsArchiveError({
+            reason: `feed ends ${last}, before the committed calendar`,
+          });
+        parsed = { sourceHash, topology, schedules, last: schedules ? undefined : last };
       } catch (error) {
         const why = `unusable feed: ${reason(error)}`;
         if (findFeedSourceError(error)) holdBackPublisher(provider, why);

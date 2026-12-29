@@ -4,6 +4,1881 @@
 
 [
   {
+    "id": "cta-flixbus-us-95thdanryan",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "95th/Dan Ryan",
+        "stationId": "95th-dan-ryan"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Chicago (95th / Dan Ryan)",
+        "feedStopIds": [
+          "9d240d92-7ef7-4d4f-8eff-1b9d8538b283"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cta-flixbus-us-clintonblue",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Clinton (Blue)",
+        "stationId": "clinton-blue",
+        "feedStopIds": [
+          "13155",
+          "14210",
+          "17995",
+          "18661",
+          "30084",
+          "30085",
+          "6363",
+          "6365"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Chicago",
+        "stationId": "chicago"
+      }
+    ],
+    "badgeOffsets": {
+      "flixbus-us": {
+        "dx": -55.65,
+        "dy": 0
+      },
+      "cta": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "cta-flixbus-us-cumberland",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Cumberland",
+        "stationId": "cumberland"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Chicago (Cumberland Farms)",
+        "feedStopIds": [
+          "bba6abff-baf8-4bdb-a3ec-9d93b4139dd6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-103rdstbeverlyhills",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "103rd Street & Walden",
+        "feedStopIds": [
+          "12144",
+          "12145",
+          "12146",
+          "12186",
+          "12187",
+          "12188",
+          "17261"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "103rd St. - Beverly Hills",
+        "stationId": "103rd-st-beverly-hills"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-103rdstrosemoor",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Cottage Grove & 103rd Street",
+        "feedStopIds": [
+          "12221",
+          "12223",
+          "12281",
+          "12282",
+          "12283",
+          "15033",
+          "17119",
+          "2828",
+          "2829",
+          "2830",
+          "2968",
+          "2970"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "103rd St. (Rosemoor)",
+        "stationId": "103rd-st-rosemoor"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-103rdstwashingtonhts",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Vincennes & 104th Street",
+        "feedStopIds": [
+          "12150",
+          "12152",
+          "12153",
+          "12180",
+          "12181",
+          "12182",
+          "12352",
+          "12353",
+          "12414",
+          "12415",
+          "17031",
+          "6138",
+          "6140",
+          "6413",
+          "6577"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "103rd St.-Washington Hts.",
+        "stationId": "103rd-st-washington-hts"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-107thst",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Cottage Grove & 107th Street",
+        "feedStopIds": [
+          "14553",
+          "2832",
+          "2833",
+          "2834",
+          "2964",
+          "2966"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "107th St.",
+        "stationId": "107th-st"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-111thstmorganpark",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Monterey & Hale",
+        "feedStopIds": [
+          "12361",
+          "12362",
+          "12363",
+          "12364",
+          "12404",
+          "12405",
+          "15504"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "111th St. - Morgan Park",
+        "stationId": "111th-st-morgan-park"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-111thstpullman",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Cottage Grove & 111th Street",
+        "feedStopIds": [
+          "14051",
+          "14052",
+          "14544",
+          "17676",
+          "17727",
+          "17891",
+          "2836",
+          "2837",
+          "2838",
+          "2893",
+          "2895",
+          "2896",
+          "2901",
+          "2962"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "111th St. (Pullman)",
+        "stationId": "111th-st-pullman"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-119thst",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "119th Street & Vincennes",
+        "feedStopIds": [
+          "12433",
+          "12440",
+          "17094"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "119th St.",
+        "stationId": "119th-st"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-27thst",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "2800 S King Drive",
+        "feedStopIds": [
+          "2180"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "27th St.",
+        "stationId": "27th-st"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-47thstkenwood",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Lake Park & 47th Street Terminal",
+        "feedStopIds": [
+          "15915",
+          "5033",
+          "5034",
+          "5039",
+          "5040",
+          "7138",
+          "7140",
+          "7172",
+          "7174"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "47th St. (Kenwood)",
+        "stationId": "47th-st-kenwood"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-51st53rdsthydepark",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Lake Park & 53rd Street",
+        "feedStopIds": [
+          "1520",
+          "1521",
+          "1522",
+          "1524",
+          "1647",
+          "1648",
+          "1650",
+          "1651",
+          "1652",
+          "17646",
+          "7133",
+          "7134",
+          "7135",
+          "7176",
+          "7178"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "51st/53rd St. (Hyde Park)",
+        "stationId": "51st-53rd-st-hyde-park"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-55th56th57thst",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Lake Park & 56th Street",
+        "feedStopIds": [
+          "10562",
+          "10563",
+          "10567",
+          "10568",
+          "1515",
+          "1517",
+          "1654",
+          "1655",
+          "1656",
+          "7130",
+          "7131",
+          "7132",
+          "7179",
+          "7180",
+          "7181"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "55th - 56th - 57th St.",
+        "stationId": "55th-56th-57th-st"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-59thstuofchicago",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Stony Island & 59th Street",
+        "feedStopIds": [
+          "13022",
+          "1512",
+          "1513",
+          "1514",
+          "1658",
+          "1659",
+          "18845"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "59th St. (U. of Chicago)",
+        "stationId": "59th-st-u-of-chicago"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-63rdst",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "63rd Street & Dorchester",
+        "feedStopIds": [
+          "14820",
+          "16111",
+          "3206",
+          "3209",
+          "3210",
+          "3450",
+          "3451",
+          "3452"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "63rd St.",
+        "stationId": "63rd-st"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-75thstgrandcrossing",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "75th Street & South Chicago",
+        "feedStopIds": [
+          "10870",
+          "10872",
+          "10943",
+          "10944",
+          "10945",
+          "15161",
+          "7230",
+          "7231",
+          "7232",
+          "7397",
+          "7398",
+          "7399"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "75th St. (Grand Crossing)",
+        "stationId": "75th-st-grand-crossing"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-79thstchatham",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "79th Street & Greenwood",
+        "feedStopIds": [
+          "2626",
+          "2627",
+          "2628",
+          "2787",
+          "2788",
+          "2789"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "79th St. (Chatham)",
+        "stationId": "79th-st-chatham"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-83rdst",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "83rd Street & Commercial",
+        "feedStopIds": [
+          "17545",
+          "7014",
+          "7015",
+          "7016",
+          "7017",
+          "7018",
+          "7064",
+          "7065",
+          "7066",
+          "7067",
+          "7068"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "83rd St.",
+        "stationId": "83rd-st"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-87thst",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "87th Street & Baltimore",
+        "feedStopIds": [
+          "18850",
+          "7011",
+          "7012",
+          "7070",
+          "9444",
+          "9445",
+          "9446",
+          "9454"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "87th St.",
+        "stationId": "87th-st"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-87thstwoodruff",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "87th Street & Dobson",
+        "feedStopIds": [
+          "16048",
+          "9420",
+          "9421",
+          "9422",
+          "9423",
+          "9475",
+          "9476"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "87th St. (Woodruff)",
+        "stationId": "87th-st-woodruff"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-91stst",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Cottage Grove & 91st Street",
+        "feedStopIds": [
+          "15252",
+          "2465",
+          "2466",
+          "2467",
+          "2593",
+          "2595"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "91st St.",
+        "stationId": "91st-st"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-95thstbeverlyhills",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "95th Street & Wood",
+        "feedStopIds": [
+          "17078",
+          "3471",
+          "3473",
+          "3474",
+          "3492",
+          "3493",
+          "3494"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "95th St. - Beverly Hills",
+        "stationId": "95th-st-beverly-hills"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-95thstlongwood",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Vincennes & 95th Street",
+        "feedStopIds": [
+          "3462",
+          "3463",
+          "3464",
+          "3465",
+          "3501",
+          "3502",
+          "3503",
+          "6419",
+          "6420",
+          "6569",
+          "6570"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "95th St.-Longwood",
+        "stationId": "95th-st-longwood"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-brainerd",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Ashland & 89th Street",
+        "feedStopIds": [
+          "6124",
+          "6153"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Brainerd",
+        "stationId": "brainerd"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-brynmawr",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "71st Street & Jeffery",
+        "feedStopIds": [
+          "10804",
+          "10805",
+          "10807",
+          "10824",
+          "10826",
+          "15162",
+          "17564",
+          "17968",
+          "5212",
+          "5214",
+          "5306",
+          "5307",
+          "5308"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Bryn Mawr",
+        "stationId": "bryn-mawr"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-centralst",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Central Street & Broadway/Poplar",
+        "feedStopIds": [
+          "12637",
+          "12642",
+          "14378",
+          "14379",
+          "14689",
+          "17511",
+          "18839",
+          "18841"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Central St.",
+        "stationId": "central-st"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-cheltenham79thst",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "79th Street & Exchange (Metra Station)",
+        "feedStopIds": [
+          "17347",
+          "17355",
+          "2603",
+          "2604",
+          "2811",
+          "2813",
+          "7023",
+          "7060"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Cheltenham (79th St.)",
+        "stationId": "cheltenham-79th-st"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-cicero",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Cicero & 28th Street",
+        "feedStopIds": [
+          "10339",
+          "10408"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Cicero",
+        "stationId": "cicero"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-clybourn",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Ashland & Cortland",
+        "feedStopIds": [
+          "18832",
+          "4068",
+          "4070",
+          "4071",
+          "4096",
+          "4098",
+          "6015",
+          "6016",
+          "6259",
+          "6260"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Clybourn",
+        "stationId": "clybourn"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-davis",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Davis",
+        "stationId": "davis",
+        "feedStopIds": [
+          "12675",
+          "12680",
+          "12686",
+          "12687",
+          "12708",
+          "14405",
+          "14408",
+          "14409",
+          "14693",
+          "14756",
+          "30010",
+          "30011"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Evanston (Davis St.)",
+        "stationId": "evanston-davis-st"
+      }
+    ],
+    "badgeOffsets": {
+      "cta": {
+        "dx": -57.35,
+        "dy": 0
+      },
+      "metra": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "cta-metra-edgebrook",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Lehigh & Devon",
+        "feedStopIds": [
+          "11427",
+          "11642",
+          "11643",
+          "11644",
+          "11645",
+          "11676",
+          "11677",
+          "11679"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Edgebrook",
+        "stationId": "edgebrook"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-edisonpark",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Northwest Hwy & Oliphant",
+        "feedStopIds": [
+          "9908",
+          "9910",
+          "9925",
+          "9927"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Edison Park",
+        "stationId": "edison-park"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-forestglen",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Foster & Leclaire",
+        "feedStopIds": [
+          "18439",
+          "4753"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Forest Glen",
+        "stationId": "forest-glen"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-galewood",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Narragansett & McLean",
+        "feedStopIds": [
+          "11706",
+          "11707",
+          "11708",
+          "11741",
+          "11742",
+          "11744"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Galewood",
+        "stationId": "galewood"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-gladstonepark",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Northwest Hwy & Austin",
+        "feedStopIds": [
+          "9886",
+          "9887",
+          "9889",
+          "9946",
+          "9948",
+          "9949"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Gladstone Park",
+        "stationId": "gladstone-park"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-grandcicero",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Cicero & Grand",
+        "feedStopIds": [
+          "10224",
+          "10225",
+          "10226",
+          "10227",
+          "10310",
+          "10311",
+          "14641",
+          "15222",
+          "4030",
+          "4031",
+          "4134",
+          "4135",
+          "691",
+          "692",
+          "693",
+          "820",
+          "821",
+          "822"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Grand/Cicero",
+        "stationId": "grand-cicero"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-grayland",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Milwaukee & Kenneth",
+        "feedStopIds": [
+          "12505",
+          "12593",
+          "15773",
+          "18708",
+          "5445",
+          "5446",
+          "5447",
+          "5448",
+          "5577",
+          "5578",
+          "5579",
+          "5580"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Grayland",
+        "stationId": "grayland"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-gresham",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "87th Street & Halsted",
+        "feedStopIds": [
+          "14506",
+          "14507",
+          "14817",
+          "15789",
+          "3669",
+          "3670",
+          "3671",
+          "3688",
+          "3690",
+          "9399",
+          "9401",
+          "9496",
+          "9498"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Gresham",
+        "stationId": "gresham"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-halstedstreet",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Halsted & 16th Street",
+        "feedStopIds": [
+          "17904",
+          "4615",
+          "5804",
+          "5806",
+          "5924",
+          "5926",
+          "6771",
+          "6772",
+          "6805",
+          "6806",
+          "6807"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Halsted Street",
+        "stationId": "halsted-street"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-hansonpark",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Central & Armitage",
+        "feedStopIds": [
+          "11550",
+          "11600",
+          "15464",
+          "15465",
+          "16032",
+          "16033",
+          "16083",
+          "683",
+          "829",
+          "830"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Hanson Park",
+        "stationId": "hanson-park"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-harlemlake",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Harlem/Lake",
+        "stationId": "harlem-lake",
+        "feedStopIds": [
+          "14226",
+          "15784",
+          "16063",
+          "30003",
+          "30004"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Oak Park",
+        "stationId": "oak-park"
+      }
+    ],
+    "badgeOffsets": {
+      "cta": {
+        "dx": -57.35,
+        "dy": 0
+      },
+      "metra": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "cta-metra-healy",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Fullerton & Pulaski",
+        "feedStopIds": [
+          "1256",
+          "1257",
+          "1258",
+          "1314",
+          "1315",
+          "1316",
+          "14624",
+          "17465",
+          "9008",
+          "9010",
+          "9116",
+          "9118"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Healy",
+        "stationId": "healy"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-irvingparkblue",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Irving Park (Blue)",
+        "stationId": "irving-park-blue",
+        "feedStopIds": [
+          "10493",
+          "14548",
+          "15535",
+          "17318",
+          "17327",
+          "30107",
+          "30108",
+          "5636",
+          "5637",
+          "5638",
+          "5710",
+          "5711",
+          "5712",
+          "8994",
+          "8995",
+          "9131",
+          "9132"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Irving Park",
+        "stationId": "irving-park"
+      }
+    ],
+    "badgeOffsets": {
+      "cta": {
+        "dx": 57.35,
+        "dy": -28
+      },
+      "metra": {
+        "dx": 49.65,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "cta-metra-jeffersonpark",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Jefferson Park",
+        "stationId": "jefferson-park",
+        "feedStopIds": [
+          "14101",
+          "14102",
+          "14103",
+          "14104",
+          "14105",
+          "14106",
+          "14107",
+          "14108",
+          "14109",
+          "14110",
+          "17037",
+          "17038",
+          "30247",
+          "30248",
+          "3725",
+          "4746",
+          "4844",
+          "9798",
+          "9799",
+          "9880",
+          "9881"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Jefferson Park",
+        "stationId": "jefferson-park"
+      }
+    ],
+    "badgeOffsets": {
+      "cta": {
+        "dx": 57.35,
+        "dy": -28
+      },
+      "metra": {
+        "dx": 49.65,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "cta-metra-kedzie",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Kedzie & Carroll",
+        "feedStopIds": [
+          "14600",
+          "15989",
+          "3028",
+          "3030",
+          "3170"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Kedzie",
+        "stationId": "kedzie"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-kensington",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "115th Street Metra Station",
+        "feedStopIds": [
+          "14049",
+          "15107",
+          "18241",
+          "2840",
+          "2841",
+          "2842",
+          "2843",
+          "2955"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Kensington",
+        "stationId": "kensington"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-lasalle-street",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "LaSalle/Van Buren",
+        "stationId": "lasalle-van-buren",
+        "feedStopIds": [
+          "30030",
+          "30031",
+          "30261",
+          "30262"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "LaSalle Street",
+        "stationId": "lasalle-street"
+      }
+    ],
+    "badgeOffsets": {
+      "cta": {
+        "dx": 0,
+        "dy": -44
+      },
+      "metra": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "cta-metra-main",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Main",
+        "stationId": "main",
+        "feedStopIds": [
+          "12703",
+          "14314",
+          "30052",
+          "30053"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Main St.",
+        "stationId": "main-st"
+      }
+    ],
+    "badgeOffsets": {
+      "cta": {
+        "dx": -57.35,
+        "dy": 0
+      },
+      "metra": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "cta-metra-mccormickplace",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "McCormick Place",
+        "feedStopIds": [
+          "14559",
+          "2192"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "McCormick Place",
+        "stationId": "mccormick-place"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-montclare",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Grand & Sayre",
+        "feedStopIds": [
+          "668",
+          "669",
+          "670",
+          "844"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Mont Clare",
+        "stationId": "mont-clare"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-montroseblue",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Montrose (Blue)",
+        "stationId": "montrose-blue",
+        "feedStopIds": [
+          "10411",
+          "10490",
+          "11325",
+          "11326",
+          "11401",
+          "11402",
+          "30259",
+          "30260"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Mayfair",
+        "stationId": "mayfair"
+      }
+    ],
+    "badgeOffsets": {
+      "cta": {
+        "dx": 57.35,
+        "dy": -28
+      },
+      "metra": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "cta-metra-museumcampus11thst",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "1100 S Columbus (Pedestrian Underpass)",
+        "feedStopIds": [
+          "14483",
+          "15362",
+          "1580",
+          "1581",
+          "1582",
+          "1589",
+          "1590",
+          "4872"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Museum Campus/11th St.",
+        "stationId": "museum-campus-11th-st"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-norwoodpark",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Northwest Hwy & Raven",
+        "feedStopIds": [
+          "9897",
+          "9898",
+          "9899",
+          "9936",
+          "9937",
+          "9938"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Norwood Park",
+        "stationId": "norwood-park"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-ogilvie",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Clinton (Green/Pink)",
+        "stationId": "clinton-green-pink",
+        "feedStopIds": [
+          "30221",
+          "30222"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Ogilvie Transportation Center",
+        "stationId": "ogilvie"
+      }
+    ],
+    "badgeOffsets": {
+      "metra": {
+        "dx": 0,
+        "dy": 36
+      },
+      "cta": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
+    "id": "cta-metra-ogilvietransportationcenter",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Madison & Clinton",
+        "feedStopIds": [
+          "18125",
+          "442",
+          "443",
+          "455",
+          "456",
+          "5006",
+          "5023",
+          "5024",
+          "5516",
+          "6579"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Ogilvie Transportation Center",
+        "stationId": "ogilvie"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-parkridge",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Summit & Prospect",
+        "feedStopIds": [
+          "9916",
+          "9917",
+          "9918",
+          "9919",
+          "9920"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Park Ridge",
+        "stationId": "park-ridge"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-petersonridge",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Peterson & Ravenswood",
+        "feedStopIds": [
+          "11460",
+          "11461",
+          "11462",
+          "11479",
+          "11480",
+          "11481"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Peterson/Ridge",
+        "stationId": "peterson-ridge"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-ravenswood",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Lawrence & Ravenswood",
+        "feedStopIds": [
+          "17603",
+          "17606",
+          "18712",
+          "3762",
+          "3764",
+          "3787",
+          "3788"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Ravenswood",
+        "stationId": "ravenswood"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-rogerspark",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Lunt & Ravenswood",
+        "feedStopIds": [
+          "12053",
+          "12054",
+          "12055",
+          "12057",
+          "12064",
+          "12065",
+          "12066",
+          "12067",
+          "14785",
+          "17219",
+          "1784",
+          "1785",
+          "1786",
+          "1963"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Rogers Park",
+        "stationId": "rogers-park"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-southchicago93rd",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "92nd Street & Baltimore",
+        "feedStopIds": [
+          "11953",
+          "12000",
+          "12002",
+          "15237",
+          "18686",
+          "18687",
+          "7005",
+          "7077",
+          "7376"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "South Chicago (93rd)",
+        "stationId": "south-chicago-93rd"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-southshore",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Yates & Exchange",
+        "feedStopIds": [
+          "10812",
+          "10813",
+          "10816",
+          "10817",
+          "10818",
+          "10819",
+          "10821",
+          "15759",
+          "7030",
+          "7031",
+          "7032",
+          "7033",
+          "7050",
+          "7051",
+          "7052",
+          "7053"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "South Shore",
+        "stationId": "south-shore"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-sox35th",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Sox-35th",
+        "stationId": "sox-35th",
+        "feedStopIds": [
+          "18238",
+          "2399",
+          "30036",
+          "30037",
+          "6480",
+          "6504",
+          "7636",
+          "7638",
+          "7680",
+          "7681"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "35th St. - Lou Jones",
+        "stationId": "35th-st-lou-jones"
+      }
+    ],
+    "badgeOffsets": {
+      "cta": {
+        "dx": 57.35,
+        "dy": 0
+      },
+      "metra": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "cta-metra-statest",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Michigan & 121st Street",
+        "feedStopIds": [
+          "7554",
+          "7555",
+          "7556",
+          "7596",
+          "7597",
+          "7598"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "State St.",
+        "stationId": "state-st"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-stonyisland",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "71st Street & Stony Island",
+        "feedStopIds": [
+          "10799",
+          "10801",
+          "10802",
+          "10828",
+          "10831",
+          "10832",
+          "10833",
+          "14819",
+          "7124",
+          "7126",
+          "7185",
+          "7186",
+          "7187"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Stony Island",
+        "stationId": "stony-island"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-vanburenst",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Michigan & Van Buren",
+        "feedStopIds": [
+          "1110",
+          "1111",
+          "14485",
+          "1586",
+          "4725",
+          "72",
+          "73",
+          "74",
+          "75",
+          "76"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Van Buren St.",
+        "stationId": "van-buren-st"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-washingtonwabash",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Washington/Wabash",
+        "stationId": "washington-wabash",
+        "feedStopIds": [
+          "1105",
+          "1106",
+          "1119",
+          "14482",
+          "2188",
+          "30383",
+          "30384",
+          "450"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Millennium Station",
+        "stationId": "millennium"
+      }
+    ],
+    "badgeOffsets": {
+      "cta": {
+        "dx": -63.35,
+        "dy": 0
+      },
+      "metra": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "cta-metra-western-bnsf",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "18th Street & Western",
+        "feedStopIds": [
+          "6755",
+          "6823"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Western Ave (BNSF)",
+        "stationId": "western-ave-bnsf"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-western-milwaukee-ncs",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "Western & Hubbard",
+        "feedStopIds": [
+          "15344",
+          "8384"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Western Ave (Milwaukee/NCS)",
+        "stationId": "western-ave-milwaukee-ncs"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-westpullman",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "12100 S Halsted",
+        "feedStopIds": [
+          "17640",
+          "17643",
+          "5980",
+          "5981",
+          "5984",
+          "5985"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "West Pullman",
+        "stationId": "west-pullman"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-windsorpark",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "75th Street & Exchange",
+        "feedStopIds": [
+          "10855",
+          "10960",
+          "10962",
+          "10963",
+          "14478",
+          "14479",
+          "14526",
+          "14884",
+          "14893",
+          "18229",
+          "18230",
+          "18231",
+          "7026",
+          "7027",
+          "7056"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Windsor Park",
+        "stationId": "windsor-park"
+      }
+    ]
+  },
+  {
+    "id": "cta-metra-wrightwood",
+    "endpoints": [
+      {
+        "agencyId": "cta",
+        "stationName": "79th Street & Columbus (Southwest Hwy.)",
+        "feedStopIds": [
+          "10021",
+          "10022",
+          "10023",
+          "15521",
+          "2678",
+          "2679",
+          "2680",
+          "2681",
+          "2682",
+          "2734",
+          "2736",
+          "2737",
+          "2738",
+          "9998",
+          "9999"
+        ]
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Wrightwood",
+        "stationId": "wrightwood"
+      }
+    ]
+  },
+  {
     "id": "danville-mass-transit-flixbus-us-transferzone",
     "endpoints": [
       {
@@ -36,6 +1911,31 @@
         ]
       }
     ]
+  },
+  {
+    "id": "dekalb-public-transit-metra-elburnmetra",
+    "endpoints": [
+      {
+        "agencyId": "dekalb-public-transit",
+        "stationName": "Elburn Metra",
+        "stationId": "elburn-metra"
+      },
+      {
+        "agencyId": "metra",
+        "stationName": "Elburn",
+        "stationId": "elburn"
+      }
+    ],
+    "badgeOffsets": {
+      "dekalb-public-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "metra": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "madison-county-transit-metro-stl-8thpine",

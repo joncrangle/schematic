@@ -38,11 +38,12 @@ export const anyRunsOn =
     return days.length === 0 || days.includes(undefined) ? undefined : false;
   };
 
-/** A closed day as riders read it, without its year. */
-export function closedDayName(date: string, locale: UiLocale): string {
+/** A closed day as riders read it, without its year unless asked for. */
+export function closedDayName(date: string, locale: UiLocale, year?: "numeric"): string {
   const named = new Date(date).toLocaleDateString(locale, {
     month: "long",
     day: "numeric",
+    year,
     timeZone: "UTC",
   });
   return locale === "fr-CA" ? named.replace(/^1(?= )/, "1er") : named;

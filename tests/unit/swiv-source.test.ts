@@ -121,6 +121,21 @@ describe("SWIV fetches", () => {
     expect(urls.map((url) => url.split("/").at(-1))).toEqual(["101", "103"]);
   });
 
+  it("reads each board of a stop SWIV splits in two, listing a shared call once", async () => {
+    const { fetch } = serve((url) =>
+      json(board([row(at(14, 12)), ...(url.endsWith("/104") ? [row(at(14, 20))] : [])])),
+    );
+    const result = await fetchSwivArrivals(
+      {
+        ...feed,
+        url: "https://swiv-split.example.test/restWS",
+        stopMap: { "stop-a": ["101", "104"] },
+      },
+      { fetch, now: () => now, stopIds: new Set(["stop-a"]) },
+    );
+    expect(result.arrivals.map((a) => a.predictedTime - now)).toEqual([12 * 60_000, 20 * 60_000]);
+  });
+
   it("marks the read partial when every stop has no seeded board", async () => {
     const stopIds = ["stop-new"];
 
@@ -259,6 +274,31 @@ describe("SWIV seed index", () => {
       ["7A", "7A"],
     ]),
   };
+
+  it("joins a stop code several stops share to the one served, keeping every SWIV stop", () => {
+    const pointArret = [
+      { idPointArret: 1, stopCode: "21", mnemoPointArret: "0:21" },
+      { idPointArret: 2, stopCode: "21", mnemoPointArret: "21" },
+      { idPointArret: 3, stopCode: "42", mnemoPointArret: "49" },
+      { idPointArret: 4, stopCode: "99", mnemoPointArret: "99" },
+    ];
+    const ids = {
+      stopsByCode: new Map([
+        ["21", ["0:21", "0:0:21"]],
+        ["42", ["0:49", "0:42"]],
+        ["99", ["0:99", "0:0:99"]],
+      ]),
+      stopIds: new Set<string>(),
+      calledStopIds: new Set(["0:21", "0:49", "0:42"]),
+      routes: new Map([["R1", "1"]]),
+    };
+    const body = { topo: [{ ligne: [{ idLigne: 7, mnemo: "1" }], pointArret }] };
+
+    expect(buildSwivIndexFromTopology(body, ids).stopMap).toEqual({
+      "0:21": ["1", "2"],
+      "0:49": "3",
+    });
+  });
 
   it("joins a feed with no stop codes by stop id, and lines by short name or alias", () => {
     expect(

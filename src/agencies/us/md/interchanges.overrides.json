@@ -1,0 +1,464 @@
+{
+  "hubs": [
+    {
+      "id": "ride-on-wmata-bus-wmata-rail-twinbrook",
+      "endpoints": [
+        {
+          "agencyId": "ride-on",
+          "stationId": "twinbrook",
+          "stationName": "Twinbrook Station",
+          "feedStopIds": [
+            "102",
+            "124",
+            "15408",
+            "3214",
+            "3216",
+            "3218",
+            "3220",
+            "4820",
+            "5554",
+            "5556",
+            "5594",
+            "6528",
+            "6578",
+            "6580",
+            "6582",
+            "6586",
+            "6588",
+            "7736",
+            "7738",
+            "8424",
+            "964"
+          ]
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationId": "twinbrook",
+          "stationName": "Twinbrook"
+        }
+      ]
+    },
+    {
+      "id": "rabbittransit-towson-loop-towsontowncenter",
+      "endpoints": [
+        {
+          "agencyId": "rabbittransit",
+          "stationName": "Fairmount Rd. at Dulaney Valley Rd.",
+          "feedStopIds": ["1028"]
+        },
+        {
+          "agencyId": "towson-loop",
+          "stationName": "Towson Town Center",
+          "stationId": "town-center"
+        }
+      ]
+    },
+    {
+      "id": "rabbittransit-towson-loop-yorkrdatpennsylvaniaave-855e7a593161",
+      "endpoints": [
+        {
+          "agencyId": "rabbittransit",
+          "stationName": "111 Chesapeake Ave.",
+          "feedStopIds": ["244"]
+        },
+        {
+          "agencyId": "towson-loop",
+          "stationName": "York Rd at Pennsylvania Ave",
+          "stationId": "penn-york"
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "left": {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationId": "charles-center",
+        "stationName": "Charles Center"
+      },
+      "right": {
+        "agencyId": "mta-maryland-light-rail",
+        "stationId": "baltimore-arena",
+        "stationName": "Baltimore Arena"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationId": "charles-center",
+        "stationName": "Charles Center"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "city-hall",
+        "stationName": "City Hall"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationId": "charles-center",
+        "stationName": "Charles Center"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "lombard-charles",
+        "stationName": "Lombard St & Charles St"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationId": "hopkins",
+        "stationName": "Johns Hopkins Hospital"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "fayette-broadway",
+        "stationName": "Fayette St & Broadway"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-metro",
+        "stationId": "johns-hopkins",
+        "stationName": "Johns Hopkins"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "fayette-broadway",
+        "stationName": "Fayette St & Broadway"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-metro",
+        "stationId": "charles-center",
+        "stationName": "Charles Center"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "city-hall",
+        "stationName": "City Hall"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-metro",
+        "stationId": "charles-center",
+        "stationName": "Charles Center"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "lombard-charles",
+        "stationName": "Lombard St & Charles St"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-metro",
+        "stationId": "lexington-market",
+        "stationName": "Lexington Market"
+      },
+      "right": {
+        "agencyId": "mta-maryland-light-rail",
+        "stationId": "baltimore-arena",
+        "stationName": "Baltimore Arena"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-metro",
+        "stationId": "lexington-market",
+        "stationName": "Lexington Market"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "um-medical-center",
+        "stationName": "UM Medical Center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-metro",
+        "stationId": "penn-north",
+        "stationName": "Penn North"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "north-fulton",
+        "stationName": "North Ave & Fulton Ave"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "marc",
+        "stationId": "camden-station",
+        "stationName": "Baltimore Camden Station"
+      },
+      "right": {
+        "agencyId": "mta-maryland-light-rail",
+        "stationId": "convention-center",
+        "stationName": "Convention Center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-light-rail",
+        "stationId": "convention-center",
+        "stationName": "Convention Center"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "um-medical-center",
+        "stationName": "UM Medical Center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-light-rail",
+        "stationId": "cultural-center",
+        "stationName": "Cultural Center / State Center"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "penn-station",
+        "stationName": "Penn Station"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-light-rail",
+        "stationId": "lexington-market",
+        "stationName": "Lexington Market"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "charles-center",
+        "stationName": "Charles Center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-light-rail",
+        "stationId": "mt-royal-mica",
+        "stationName": "Mt. Royal / MICA"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "penn-station",
+        "stationName": "Penn Station"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-light-rail",
+        "stationId": "penn-station",
+        "stationName": "Penn Station"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "north-st-paul",
+        "stationName": "North Ave & St Paul St"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-light-rail",
+        "stationId": "baltimore-arena",
+        "stationName": "Baltimore Arena"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "charles-center",
+        "stationName": "Charles Center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-light-rail",
+        "stationId": "baltimore-arena",
+        "stationName": "Baltimore Arena"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "lombard-charles",
+        "stationName": "Lombard St & Charles St"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-light-rail",
+        "stationId": "baltimore-arena",
+        "stationName": "Baltimore Arena"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "um-medical-center",
+        "stationName": "UM Medical Center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-metro",
+        "stationId": "lexington-market",
+        "stationName": "Lexington Market"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "charles-center",
+        "stationName": "Charles Center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-metro",
+        "stationId": "lexington-market",
+        "stationName": "Lexington Market"
+      },
+      "right": {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationId": "charles-center",
+        "stationName": "Charles Center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-metro",
+        "stationId": "lexington-market",
+        "stationName": "Lexington Market"
+      },
+      "right": {
+        "agencyId": "mta-maryland",
+        "stationId": "lombard-charles",
+        "stationName": "Lombard St & Charles St"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-light-rail",
+        "stationId": "baltimore-arena",
+        "stationName": "Baltimore Arena"
+      },
+      "right": {
+        "agencyId": "mta-maryland-metro",
+        "stationId": "charles-center",
+        "stationName": "Charles Center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-light-rail",
+        "stationId": "lexington-market",
+        "stationName": "Lexington Market"
+      },
+      "right": {
+        "agencyId": "mta-maryland-metro",
+        "stationId": "charles-center",
+        "stationName": "Charles Center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland-light-rail",
+        "stationId": "lexington-market",
+        "stationName": "Lexington Market"
+      },
+      "right": {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationId": "charles-center",
+        "stationName": "Charles Center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland",
+        "stationName": "Baltimore Arena",
+        "feedStopIds": ["14132", "14133", "14134"]
+      },
+      "right": {
+        "agencyId": "mta-maryland-light-rail",
+        "stationId": "lexington-market",
+        "stationName": "Lexington Market"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland",
+        "stationName": "Baltimore Arena",
+        "feedStopIds": ["14132", "14133", "14134"]
+      },
+      "right": {
+        "agencyId": "mta-maryland-metro",
+        "stationId": "lexington-market",
+        "stationName": "Lexington Market"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland",
+        "stationName": "Baltimore Arena",
+        "feedStopIds": ["14132", "14133", "14134"]
+      },
+      "right": {
+        "agencyId": "mta-maryland-metro",
+        "stationId": "charles-center",
+        "stationName": "Charles Center"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mta-maryland",
+        "stationName": "Baltimore Arena",
+        "feedStopIds": ["14132", "14133", "14134"]
+      },
+      "right": {
+        "agencyId": "mta-maryland-commuter-bus",
+        "stationId": "charles-center",
+        "stationName": "Charles Center"
+      }
+    }
+  ],
+  "isolated": [
+    {
+      "agencyId": "mta-maryland-commuter-bus",
+      "stationId": "k-14th",
+      "stationName": "K St & 14th St NW"
+    },
+    {
+      "agencyId": "mta-maryland-commuter-bus",
+      "stationId": "k-18th",
+      "stationName": "K St & 18th St NW"
+    },
+    {
+      "agencyId": "mta-maryland-commuter-bus",
+      "stationId": "penn-10th",
+      "stationName": "Pennsylvania Ave & 10th St NW"
+    },
+    {
+      "agencyId": "mta-maryland-commuter-bus",
+      "stationId": "virginia-ave",
+      "stationName": "Virginia Ave NW"
+    },
+    {
+      "agencyId": "mta-maryland-commuter-bus",
+      "stationId": "north-capitol",
+      "stationName": "N Capitol St & H St"
+    },
+    {
+      "agencyId": "mta-maryland-commuter-bus",
+      "stationId": "lenfant",
+      "stationName": "L'Enfant Plaza"
+    },
+    {
+      "agencyId": "mta-maryland-commuter-bus",
+      "stationName": "18TH ST & MASSACHUSETTS AVE NW nb",
+      "feedStopIds": ["11899"]
+    },
+    {
+      "agencyId": "mta-maryland-commuter-bus",
+      "stationName": "SUITLAND FEDERAL CTR at GATE 7",
+      "feedStopIds": ["11550"]
+    }
+  ]
+}

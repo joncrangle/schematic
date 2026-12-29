@@ -1,0 +1,202 @@
+{
+  "id": "corpus-christi-rta",
+  "name": "Corpus Christi Regional Transportation Authority",
+  "shortName": "CCRTA",
+  "serviceArea": "Corpus Christi, Robstown and Port Aransas, Texas",
+  "brandColor": "#30409A",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tx"
+  },
+  "bounds": [
+    {
+      "minLat": 27.595,
+      "maxLat": 27.92,
+      "minLon": -97.695,
+      "maxLon": -97.045
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Staples Street Station",
+      "lat": 27.79555,
+      "lon": -97.40245
+    }
+  ],
+  "popularSurfaceRoutes": ["29", "23", "27", "19", "5", "17", "32", "6"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Corpus Christi Regional Transportation Authority (CCRTA, The B)",
+    "url": "https://www.ccrta.org/knowledge/gtfs-feed",
+    "license": "CC BY 4.0"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "CCRTA GTFS",
+        "url": "https://gtfs.ccrta.cadavl.com/CCRTA/GTFS/GTFS_CCRTA.zip",
+        "cacheFileName": "corpus-christi-rta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#30409A",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfsrt.ccrta.cadavl.com/ProfilGtfsRt2_0RSProducer-CCRTA/VehiclePosition.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfsrt.ccrta.cadavl.com/ProfilGtfsRt2_0RSProducer-CCRTA/TripUpdate.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfsrt.ccrta.cadavl.com/ProfilGtfsRt2_0RSProducer-CCRTA/Alert.pb",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": [
+      "3",
+      "4",
+      "32",
+      "54",
+      "12",
+      "5",
+      "6",
+      "95",
+      "60",
+      "83",
+      "21",
+      "65",
+      "76",
+      "78",
+      "29",
+      "90",
+      "93",
+      "50",
+      "94",
+      "51",
+      "34",
+      "35",
+      "15",
+      "16",
+      "17",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "37",
+      "19"
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?! (via|on) )"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b",
+            "\\bdivert(s|ed|ing)?\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

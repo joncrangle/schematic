@@ -1,0 +1,728 @@
+{
+  "viewBoxWidth": 1401,
+  "viewBoxHeight": 910,
+  "lines": [
+    {
+      "id": "2601",
+      "name": "A Providence / GM&O",
+      "color": "#96C45C",
+      "points": [
+        {
+          "x": 1130,
+          "y": 330
+        },
+        {
+          "x": 1130,
+          "y": 450
+        },
+        {
+          "x": 940,
+          "y": 450
+        },
+        {
+          "x": 820,
+          "y": 450
+        },
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 760,
+          "y": 580
+        },
+        {
+          "x": 630,
+          "y": 580
+        },
+        {
+          "x": 280,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "2602",
+      "name": "B Bel Air / GM&O",
+      "color": "#1D6B3A",
+      "points": [
+        {
+          "x": 1130,
+          "y": 330
+        },
+        {
+          "x": 1130,
+          "y": 450
+        },
+        {
+          "x": 940,
+          "y": 450
+        },
+        {
+          "x": 760,
+          "y": 450
+        },
+        {
+          "x": 630,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "2603",
+      "name": "C University of South Alabama / GM&O",
+      "color": "#F08B20",
+      "points": [
+        {
+          "x": 1130,
+          "y": 330
+        },
+        {
+          "x": 930,
+          "y": 330
+        },
+        {
+          "x": 760,
+          "y": 330
+        },
+        {
+          "x": 330,
+          "y": 330
+        }
+      ]
+    },
+    {
+      "id": "2605",
+      "name": "E Prichard Hub / GM&O",
+      "color": "#920526",
+      "points": [
+        {
+          "x": 1130,
+          "y": 330
+        },
+        {
+          "x": 1020,
+          "y": 220
+        },
+        {
+          "x": 880,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "2606",
+      "name": "F Prichard Hub / Bel Air",
+      "color": "#00BAF6",
+      "points": [
+        {
+          "x": 880,
+          "y": 80
+        },
+        {
+          "x": 760,
+          "y": 200
+        },
+        {
+          "x": 760,
+          "y": 330
+        },
+        {
+          "x": 760,
+          "y": 450
+        },
+        {
+          "x": 630,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "2607",
+      "name": "G Bel Air / Tillman\u2019s Corner",
+      "color": "#FF44AF",
+      "points": [
+        {
+          "x": 630,
+          "y": 580
+        },
+        {
+          "x": 630,
+          "y": 720
+        },
+        {
+          "x": 580,
+          "y": 770
+        },
+        {
+          "x": 530,
+          "y": 820
+        },
+        {
+          "x": 430,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "2608",
+      "name": "H University of South Alabama / Bel Air",
+      "color": "#8B357E",
+      "points": [
+        {
+          "x": 330,
+          "y": 330
+        },
+        {
+          "x": 330,
+          "y": 660
+        },
+        {
+          "x": 480,
+          "y": 660
+        },
+        {
+          "x": 550,
+          "y": 660
+        },
+        {
+          "x": 630,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "2609",
+      "name": "I Airbus / GM&O",
+      "color": "#123292",
+      "points": [
+        {
+          "x": 1130,
+          "y": 330
+        },
+        {
+          "x": 1070,
+          "y": 390
+        },
+        {
+          "x": 1070,
+          "y": 580
+        },
+        {
+          "x": 1070,
+          "y": 700
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "gmo",
+      "name": "GM&O Transit Center",
+      "x": 1130,
+      "y": 330,
+      "lines": ["2601", "2602", "2603", "2605", "2609"],
+      "label": {
+        "x": 1152,
+        "y": 310,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "water-government",
+      "name": "Water & Government",
+      "x": 1130,
+      "y": 450,
+      "lines": ["2601", "2602"],
+      "label": {
+        "x": 1158,
+        "y": 455,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "govt-george",
+      "name": "Government & George",
+      "x": 940,
+      "y": 450,
+      "lines": ["2601", "2602"],
+      "label": {
+        "x": 940,
+        "y": 420,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bel-air",
+      "name": "Bel Air Mall",
+      "x": 630,
+      "y": 580,
+      "lines": ["2601", "2602", "2606", "2607", "2608"],
+      "label": {
+        "x": 608,
+        "y": 560,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "providence",
+      "name": "Providence Hospital",
+      "x": 280,
+      "y": 580,
+      "lines": ["2601"],
+      "label": {
+        "x": 252,
+        "y": 585,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mobile-infirmary",
+      "name": "Mobile Infirmary",
+      "x": 930,
+      "y": 330,
+      "lines": ["2603"],
+      "label": {
+        "x": 930,
+        "y": 372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "springhill-page",
+      "name": "Springhill & Page",
+      "x": 760,
+      "y": 330,
+      "lines": ["2603", "2606"],
+      "label": {
+        "x": 738,
+        "y": 310,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "usa",
+      "name": "University of South Alabama",
+      "x": 330,
+      "y": 330,
+      "lines": ["2603", "2608"],
+      "label": {
+        "x": 330,
+        "y": 300,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "prichard-hub",
+      "name": "Prichard Hub",
+      "x": 880,
+      "y": 80,
+      "lines": ["2605", "2606"],
+      "label": {
+        "x": 852,
+        "y": 85,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mlk-hickory",
+      "name": "MLK Jr. & Hickory",
+      "x": 1020,
+      "y": 220,
+      "lines": ["2605"],
+      "label": {
+        "x": 1048,
+        "y": 225,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stanton",
+      "name": "Stanton Road",
+      "x": 760,
+      "y": 200,
+      "lines": ["2606"],
+      "label": {
+        "x": 732,
+        "y": 205,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tillman",
+      "name": "Walmart, Tillman\u2019s Corner",
+      "x": 430,
+      "y": 820,
+      "lines": ["2607"],
+      "label": {
+        "x": 430,
+        "y": 862,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "highway-90",
+      "name": "Highway 90",
+      "x": 580,
+      "y": 770,
+      "lines": ["2607"],
+      "label": {
+        "x": 608,
+        "y": 775,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "airbus",
+      "name": "Airbus",
+      "x": 1070,
+      "y": 700,
+      "lines": ["2609"],
+      "label": {
+        "x": 1042,
+        "y": 705,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "broad-kentucky",
+      "name": "Broad & Kentucky",
+      "x": 1070,
+      "y": 580,
+      "lines": ["2609"],
+      "label": {
+        "x": 1098,
+        "y": 585,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cottage-hill",
+      "name": "Hillcrest & Cottage Hill",
+      "x": 330,
+      "y": 660,
+      "lines": ["2608"],
+      "label": {
+        "x": 330,
+        "y": 702,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "azalea",
+      "name": "Azalea Road",
+      "x": 480,
+      "y": 660,
+      "lines": ["2608"],
+      "label": {
+        "x": 480,
+        "y": 702,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "2601": ["gmo", "water-government", "govt-george", "bel-air", "providence"],
+    "2602": ["gmo", "water-government", "govt-george", "bel-air"],
+    "2603": ["gmo", "mobile-infirmary", "springhill-page", "usa"],
+    "2605": ["gmo", "mlk-hickory", "prichard-hub"],
+    "2606": ["prichard-hub", "stanton", "springhill-page", "bel-air"],
+    "2607": ["bel-air", "highway-90", "tillman"],
+    "2608": ["usa", "cottage-hill", "azalea", "bel-air"],
+    "2609": ["gmo", "broad-kentucky", "airbus"]
+  },
+  "badges": [
+    {
+      "line": "2601",
+      "num": "A",
+      "x": 395,
+      "y": 548,
+      "color": "#96C45C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2602",
+      "num": "B",
+      "x": 880,
+      "y": 482,
+      "color": "#1D6B3A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2603",
+      "num": "C",
+      "x": 510,
+      "y": 298,
+      "color": "#F08B20",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2605",
+      "num": "E",
+      "x": 988,
+      "y": 140,
+      "color": "#920526",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2606",
+      "num": "F",
+      "x": 728,
+      "y": 140,
+      "color": "#00BAF6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2607",
+      "num": "G",
+      "x": 662,
+      "y": 650,
+      "color": "#FF44AF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2608",
+      "num": "H",
+      "x": 295,
+      "y": 430,
+      "color": "#8B357E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2609",
+      "num": "I",
+      "x": 1038,
+      "y": 640,
+      "color": "#123292",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 13,
+      "maxX": 1401,
+      "minY": 35,
+      "maxY": 910
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -88.1858,
+    "refLonEast": -88.0465,
+    "refXWest": 330,
+    "refXEast": 1130,
+    "refLatNorth": 30.7335,
+    "refLatSouth": 30.6421,
+    "refYNorth": 80,
+    "refYSouth": 700
+  },
+  "stationIndex": [
+    {
+      "id": "2296",
+      "schematicId": "airbus",
+      "name": "Airbus",
+      "lat": 30.6420931645157,
+      "lon": -88.0677728420046,
+      "lines": ["2609"],
+      "platformIds": ["2296"],
+      "departureRouteIds": ["2609"]
+    },
+    {
+      "id": "azalea",
+      "schematicId": "azalea",
+      "name": "Azalea Road",
+      "lat": 30.653607,
+      "lon": -88.139991,
+      "lines": ["2608"],
+      "platformIds": ["1918", "1973"],
+      "departureRouteIds": ["2608"]
+    },
+    {
+      "id": "1041",
+      "schematicId": "bel-air",
+      "name": "Bel Air Mall",
+      "lat": 30.6708,
+      "lon": -88.122824,
+      "lines": ["2601", "2602", "2606", "2607", "2608"],
+      "platformIds": ["1041"],
+      "departureRouteIds": ["2601", "2602", "2606", "2607", "2608"]
+    },
+    {
+      "id": "broad-kentucky",
+      "schematicId": "broad-kentucky",
+      "name": "Broad & Kentucky",
+      "lat": 30.667246,
+      "lon": -88.055785,
+      "lines": ["2609"],
+      "platformIds": ["1412", "1525"],
+      "departureRouteIds": ["2609"]
+    },
+    {
+      "id": "1000",
+      "schematicId": "gmo",
+      "name": "GM&O Transit Center",
+      "lat": 30.701821,
+      "lon": -88.046453,
+      "lines": ["2601", "2602", "2603", "2605", "2609"],
+      "platformIds": ["1000"],
+      "departureRouteIds": ["2601", "2602", "2603", "2604", "2605", "2609", "2610", "2611"]
+    },
+    {
+      "id": "govt-george",
+      "schematicId": "govt-george",
+      "name": "Government & George",
+      "lat": 30.684655,
+      "lon": -88.059421,
+      "lines": ["2601", "2602"],
+      "platformIds": ["1015", "1106"],
+      "departureRouteIds": ["2601", "2602", "2610"]
+    },
+    {
+      "id": "highway-90",
+      "schematicId": "highway-90",
+      "name": "Highway 90",
+      "lat": 30.628745,
+      "lon": -88.149045,
+      "lines": ["2607"],
+      "platformIds": ["1717", "1741"],
+      "departureRouteIds": ["2607"]
+    },
+    {
+      "id": "1962",
+      "schematicId": "cottage-hill",
+      "name": "Hillcrest & Cottage Hill",
+      "lat": 30.640113,
+      "lon": -88.189303,
+      "lines": ["2608"],
+      "platformIds": ["1962"],
+      "departureRouteIds": ["2608"]
+    },
+    {
+      "id": "mlk-hickory",
+      "schematicId": "mlk-hickory",
+      "name": "MLK Jr. & Hickory",
+      "lat": 30.699225,
+      "lon": -88.063043,
+      "lines": ["2605"],
+      "platformIds": ["1254", "1325"],
+      "departureRouteIds": ["2605"]
+    },
+    {
+      "id": "mobile-infirmary",
+      "schematicId": "mobile-infirmary",
+      "name": "Mobile Infirmary",
+      "lat": 30.693094,
+      "lon": -88.081238,
+      "lines": ["2603"],
+      "platformIds": ["1144", "1145", "1146"],
+      "departureRouteIds": ["2603"]
+    },
+    {
+      "id": "1272",
+      "schematicId": "prichard-hub",
+      "name": "Prichard Hub",
+      "lat": 30.733470423966,
+      "lon": -88.0834617553231,
+      "lines": ["2605", "2606"],
+      "platformIds": ["1272"],
+      "departureRouteIds": ["2605", "2606"]
+    },
+    {
+      "id": "1063",
+      "schematicId": "providence",
+      "name": "Providence Hospital",
+      "lat": 30.680937,
+      "lon": -88.201419,
+      "lines": ["2601"],
+      "platformIds": ["1063"],
+      "departureRouteIds": ["2601"]
+    },
+    {
+      "id": "springhill-page",
+      "schematicId": "springhill-page",
+      "name": "Springhill & Page",
+      "lat": 30.699245,
+      "lon": -88.109791,
+      "lines": ["2603", "2606"],
+      "platformIds": ["1158", "1216", "1217", "1541", "1610"],
+      "departureRouteIds": ["2603", "2606"]
+    },
+    {
+      "id": "stanton",
+      "schematicId": "stanton",
+      "name": "Stanton Road",
+      "lat": 30.70106,
+      "lon": -88.094131,
+      "lines": ["2606"],
+      "platformIds": ["1547", "1601"],
+      "departureRouteIds": ["2606"]
+    },
+    {
+      "id": "1193",
+      "schematicId": "usa",
+      "name": "University of South Alabama",
+      "lat": 30.692776,
+      "lon": -88.185813,
+      "lines": ["2603", "2608"],
+      "platformIds": ["1193"],
+      "departureRouteIds": ["2603", "2604", "2608"]
+    },
+    {
+      "id": "1730",
+      "schematicId": "tillman",
+      "name": "Walmart, Tillman’s Corner",
+      "lat": 30.595299,
+      "lon": -88.162766,
+      "lines": ["2607"],
+      "platformIds": ["1730"],
+      "departureRouteIds": ["2607"]
+    },
+    {
+      "id": "1004",
+      "schematicId": "water-government",
+      "name": "Water & Government",
+      "lat": 30.690847,
+      "lon": -88.039175,
+      "lines": ["2601", "2602"],
+      "platformIds": ["1004"],
+      "departureRouteIds": ["2601", "2602", "2611"]
+    }
+  ],
+  "stationAliases": {
+    "id:1000": "gmo",
+    "id:1004": "water-government",
+    "id:1015": "govt-george",
+    "id:1106": "govt-george",
+    "id:1041": "bel-air",
+    "id:1063": "providence",
+    "id:1145": "mobile-infirmary",
+    "id:1146": "mobile-infirmary",
+    "id:1144": "mobile-infirmary",
+    "id:1216": "springhill-page",
+    "id:1158": "springhill-page",
+    "id:1217": "springhill-page",
+    "id:1541": "springhill-page",
+    "id:1610": "springhill-page",
+    "id:1193": "usa",
+    "id:1272": "prichard-hub",
+    "id:1254": "mlk-hickory",
+    "id:1325": "mlk-hickory",
+    "id:1547": "stanton",
+    "id:1601": "stanton",
+    "id:1730": "tillman",
+    "id:1741": "highway-90",
+    "id:1717": "highway-90",
+    "id:2296": "airbus",
+    "id:1525": "broad-kentucky",
+    "id:1412": "broad-kentucky",
+    "id:1962": "cottage-hill",
+    "id:1918": "azalea",
+    "id:1973": "azalea"
+  }
+}

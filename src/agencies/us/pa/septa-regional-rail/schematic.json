@@ -1,0 +1,4502 @@
+{
+  "viewBoxWidth": 3600,
+  "viewBoxHeight": 3400,
+  "lines": [
+    {
+      "id": "AIR",
+      "name": "Airport Line",
+      "color": "#4F758B",
+      "points": [
+        {
+          "x": 1960,
+          "y": 2880
+        },
+        {
+          "x": 1960,
+          "y": 2320
+        },
+        {
+          "x": 2232,
+          "y": 2320
+        },
+        {
+          "x": 2280,
+          "y": 2272
+        },
+        {
+          "x": 2280,
+          "y": 2224
+        }
+      ]
+    },
+    {
+      "id": "CHE",
+      "name": "Chestnut Hill East Line",
+      "color": "#4F758B",
+      "points": [
+        {
+          "x": 1960,
+          "y": 2320
+        },
+        {
+          "x": 2232,
+          "y": 2320
+        },
+        {
+          "x": 2280,
+          "y": 2272
+        },
+        {
+          "x": 2280,
+          "y": 2224
+        },
+        {
+          "x": 2280,
+          "y": 1816
+        },
+        {
+          "x": 2152,
+          "y": 1688
+        },
+        {
+          "x": 2152,
+          "y": 1224
+        }
+      ]
+    },
+    {
+      "id": "CHW",
+      "name": "Chestnut Hill West Line",
+      "color": "#4F758B",
+      "points": [
+        {
+          "x": 1960,
+          "y": 1292
+        },
+        {
+          "x": 1960,
+          "y": 2320
+        },
+        {
+          "x": 2232,
+          "y": 2320
+        },
+        {
+          "x": 2280,
+          "y": 2272
+        },
+        {
+          "x": 2280,
+          "y": 2224
+        }
+      ]
+    },
+    {
+      "id": "CYN",
+      "name": "Cynwyd Line",
+      "color": "#4F758B",
+      "points": [
+        {
+          "x": 1736,
+          "y": 2032
+        },
+        {
+          "x": 1960,
+          "y": 2256
+        },
+        {
+          "x": 1960,
+          "y": 2320
+        },
+        {
+          "x": 2072,
+          "y": 2320
+        }
+      ]
+    },
+    {
+      "id": "FOX",
+      "name": "Fox Chase Line",
+      "color": "#4F758B",
+      "points": [
+        {
+          "x": 1960,
+          "y": 2320
+        },
+        {
+          "x": 2232,
+          "y": 2320
+        },
+        {
+          "x": 2280,
+          "y": 2272
+        },
+        {
+          "x": 2280,
+          "y": 2224
+        },
+        {
+          "x": 2280,
+          "y": 1808
+        },
+        {
+          "x": 2632,
+          "y": 1456
+        }
+      ]
+    },
+    {
+      "id": "LAN",
+      "name": "Lansdale/Doylestown Line",
+      "color": "#4F758B",
+      "points": [
+        {
+          "x": 1960,
+          "y": 2320
+        },
+        {
+          "x": 2232,
+          "y": 2320
+        },
+        {
+          "x": 2280,
+          "y": 2272
+        },
+        {
+          "x": 2280,
+          "y": 2224
+        },
+        {
+          "x": 2280,
+          "y": 1240
+        },
+        {
+          "x": 1688,
+          "y": 648
+        },
+        {
+          "x": 1688,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "MED",
+      "name": "Media/Wawa Line",
+      "color": "#4F758B",
+      "points": [
+        {
+          "x": 816,
+          "y": 2496
+        },
+        {
+          "x": 1896,
+          "y": 2496
+        },
+        {
+          "x": 1960,
+          "y": 2432
+        },
+        {
+          "x": 1960,
+          "y": 2320
+        },
+        {
+          "x": 2232,
+          "y": 2320
+        },
+        {
+          "x": 2280,
+          "y": 2272
+        },
+        {
+          "x": 2280,
+          "y": 2224
+        }
+      ]
+    },
+    {
+      "id": "NOR",
+      "name": "Manayunk/Norristown Line",
+      "color": "#4F758B",
+      "points": [
+        {
+          "x": 1960,
+          "y": 2400
+        },
+        {
+          "x": 1960,
+          "y": 2320
+        },
+        {
+          "x": 2232,
+          "y": 2320
+        },
+        {
+          "x": 2280,
+          "y": 2272
+        },
+        {
+          "x": 2280,
+          "y": 2112
+        },
+        {
+          "x": 2200,
+          "y": 2032
+        },
+        {
+          "x": 1848,
+          "y": 2032
+        },
+        {
+          "x": 1208,
+          "y": 1392
+        }
+      ]
+    },
+    {
+      "id": "PAO",
+      "name": "Paoli/Thorndale Line",
+      "color": "#4F758B",
+      "points": [
+        {
+          "x": 352,
+          "y": 2320
+        },
+        {
+          "x": 2232,
+          "y": 2320
+        },
+        {
+          "x": 2280,
+          "y": 2272
+        },
+        {
+          "x": 2280,
+          "y": 2224
+        }
+      ]
+    },
+    {
+      "id": "TRE",
+      "name": "Trenton Line",
+      "color": "#4F758B",
+      "points": [
+        {
+          "x": 3132,
+          "y": 1244
+        },
+        {
+          "x": 2440,
+          "y": 1936
+        },
+        {
+          "x": 2008,
+          "y": 1936
+        },
+        {
+          "x": 1960,
+          "y": 1984
+        },
+        {
+          "x": 1960,
+          "y": 2320
+        },
+        {
+          "x": 2232,
+          "y": 2320
+        },
+        {
+          "x": 2280,
+          "y": 2272
+        },
+        {
+          "x": 2280,
+          "y": 2224
+        }
+      ]
+    },
+    {
+      "id": "WAR",
+      "name": "Warminster Line",
+      "color": "#4F758B",
+      "points": [
+        {
+          "x": 1960,
+          "y": 2320
+        },
+        {
+          "x": 2232,
+          "y": 2320
+        },
+        {
+          "x": 2280,
+          "y": 2272
+        },
+        {
+          "x": 2280,
+          "y": 2224
+        },
+        {
+          "x": 2280,
+          "y": 852
+        }
+      ]
+    },
+    {
+      "id": "WIL",
+      "name": "Wilmington/Newark Line",
+      "color": "#4F758B",
+      "points": [
+        {
+          "x": 720,
+          "y": 3296
+        },
+        {
+          "x": 1176,
+          "y": 3296
+        },
+        {
+          "x": 1960,
+          "y": 2512
+        },
+        {
+          "x": 1960,
+          "y": 2320
+        },
+        {
+          "x": 2232,
+          "y": 2320
+        },
+        {
+          "x": 2280,
+          "y": 2272
+        },
+        {
+          "x": 2280,
+          "y": 2224
+        }
+      ]
+    },
+    {
+      "id": "WTR",
+      "name": "West Trenton Line",
+      "color": "#4F758B",
+      "points": [
+        {
+          "x": 1960,
+          "y": 2320
+        },
+        {
+          "x": 2232,
+          "y": 2320
+        },
+        {
+          "x": 2280,
+          "y": 2272
+        },
+        {
+          "x": 2280,
+          "y": 2224
+        },
+        {
+          "x": 2280,
+          "y": 1392
+        },
+        {
+          "x": 2552,
+          "y": 1120
+        },
+        {
+          "x": 3408,
+          "y": 1120
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "gray-30th-street",
+      "name": "Gray 30th Street",
+      "x": 1960,
+      "y": 2320,
+      "lines": [
+        "AIR",
+        "CHE",
+        "CHW",
+        "CYN",
+        "FOX",
+        "LAN",
+        "MED",
+        "NOR",
+        "PAO",
+        "TRE",
+        "WAR",
+        "WIL",
+        "WTR"
+      ],
+      "label": {
+        "x": 1982,
+        "y": 2344,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "suburban",
+      "name": "Suburban",
+      "x": 2072,
+      "y": 2320,
+      "lines": [
+        "AIR",
+        "CHE",
+        "CHW",
+        "CYN",
+        "FOX",
+        "LAN",
+        "MED",
+        "NOR",
+        "PAO",
+        "TRE",
+        "WAR",
+        "WIL",
+        "WTR"
+      ],
+      "terminal": true,
+      "label": {
+        "x": 2072,
+        "y": 2292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jefferson",
+      "name": "Jefferson",
+      "x": 2184,
+      "y": 2320,
+      "lines": ["AIR", "CHE", "CHW", "FOX", "LAN", "MED", "NOR", "PAO", "TRE", "WAR", "WIL", "WTR"],
+      "label": {
+        "x": 2184,
+        "y": 2292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "temple-university",
+      "name": "Temple University",
+      "x": 2280,
+      "y": 2224,
+      "lines": ["AIR", "CHE", "CHW", "FOX", "LAN", "MED", "NOR", "PAO", "TRE", "WAR", "WIL", "WTR"],
+      "terminal": true,
+      "label": {
+        "x": 2306,
+        "y": 2224,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-broad",
+      "name": "North Broad",
+      "x": 2280,
+      "y": 2144,
+      "lines": ["LAN", "NOR"],
+      "label": {
+        "x": 2306,
+        "y": 2144,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wayne-junction",
+      "name": "Wayne Junction",
+      "x": 2280,
+      "y": 1840,
+      "lines": ["CHE", "FOX", "LAN", "WAR"],
+      "label": {
+        "x": 2306,
+        "y": 1840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fern-rock-tc",
+      "name": "Fern Rock TC",
+      "x": 2280,
+      "y": 1624,
+      "lines": ["LAN", "WAR", "WTR"],
+      "label": {
+        "x": 2306,
+        "y": 1624,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "melrose-park",
+      "name": "Melrose Park",
+      "x": 2280,
+      "y": 1552,
+      "lines": ["WAR", "WTR"],
+      "label": {
+        "x": 2306,
+        "y": 1552,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elkins-park",
+      "name": "Elkins Park",
+      "x": 2280,
+      "y": 1484,
+      "lines": ["WAR", "WTR"],
+      "label": {
+        "x": 2306,
+        "y": 1484,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jenkintown-wyncote",
+      "name": "Jenkintown-Wyncote",
+      "x": 2280,
+      "y": 1416,
+      "lines": ["LAN", "WAR", "WTR"],
+      "label": {
+        "x": 2306,
+        "y": 1416,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "glenside",
+      "name": "Glenside",
+      "x": 2280,
+      "y": 1264,
+      "lines": ["LAN", "WAR"],
+      "terminal": true,
+      "label": {
+        "x": 2306,
+        "y": 1264,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "penn-medicine",
+      "name": "Penn Medicine",
+      "x": 1960,
+      "y": 2400,
+      "lines": ["AIR", "MED", "NOR", "WIL"],
+      "label": {
+        "x": 1986,
+        "y": 2400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ardsley",
+      "name": "Ardsley",
+      "x": 2280,
+      "y": 1192,
+      "lines": ["WAR"],
+      "label": {
+        "x": 2306,
+        "y": 1192,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "roslyn",
+      "name": "Roslyn",
+      "x": 2280,
+      "y": 1124,
+      "lines": ["WAR"],
+      "label": {
+        "x": 2306,
+        "y": 1124,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crestmont",
+      "name": "Crestmont",
+      "x": 2280,
+      "y": 1056,
+      "lines": ["WAR"],
+      "label": {
+        "x": 2306,
+        "y": 1056,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "willow-grove",
+      "name": "Willow Grove",
+      "x": 2280,
+      "y": 988,
+      "lines": ["WAR"],
+      "label": {
+        "x": 2306,
+        "y": 988,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hatboro",
+      "name": "Hatboro",
+      "x": 2280,
+      "y": 920,
+      "lines": ["WAR"],
+      "label": {
+        "x": 2306,
+        "y": 920,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "warminster",
+      "name": "Warminster",
+      "x": 2280,
+      "y": 852,
+      "lines": ["WAR"],
+      "terminal": true,
+      "label": {
+        "x": 2306,
+        "y": 852,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-hills",
+      "name": "North Hills",
+      "x": 2200,
+      "y": 1160,
+      "lines": ["LAN"],
+      "label": {
+        "x": 2174,
+        "y": 1160,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oreland",
+      "name": "Oreland",
+      "x": 2136,
+      "y": 1096,
+      "lines": ["LAN"],
+      "label": {
+        "x": 2110,
+        "y": 1096,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fort-washington",
+      "name": "Fort Washington",
+      "x": 2072,
+      "y": 1032,
+      "lines": ["LAN"],
+      "label": {
+        "x": 2046,
+        "y": 1032,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ambler",
+      "name": "Ambler",
+      "x": 2008,
+      "y": 968,
+      "lines": ["LAN"],
+      "label": {
+        "x": 1982,
+        "y": 968,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "penllyn",
+      "name": "Penllyn",
+      "x": 1944,
+      "y": 904,
+      "lines": ["LAN"],
+      "label": {
+        "x": 1918,
+        "y": 904,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gwynedd-valley",
+      "name": "Gwynedd Valley",
+      "x": 1880,
+      "y": 840,
+      "lines": ["LAN"],
+      "label": {
+        "x": 1854,
+        "y": 840,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-wales",
+      "name": "North Wales",
+      "x": 1816,
+      "y": 776,
+      "lines": ["LAN"],
+      "label": {
+        "x": 1790,
+        "y": 776,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pennbrook",
+      "name": "Pennbrook",
+      "x": 1752,
+      "y": 712,
+      "lines": ["LAN"],
+      "label": {
+        "x": 1726,
+        "y": 712,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lansdale",
+      "name": "Lansdale",
+      "x": 1688,
+      "y": 648,
+      "lines": ["LAN"],
+      "terminal": true,
+      "label": {
+        "x": 1662,
+        "y": 648,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "9th-st-lansdale",
+      "name": "9th St Lansdale",
+      "x": 1688,
+      "y": 576,
+      "lines": ["LAN"],
+      "label": {
+        "x": 1714,
+        "y": 576,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fortuna",
+      "name": "Fortuna",
+      "x": 1688,
+      "y": 508,
+      "lines": ["LAN"],
+      "label": {
+        "x": 1714,
+        "y": 508,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "colmar",
+      "name": "Colmar",
+      "x": 1688,
+      "y": 440,
+      "lines": ["LAN"],
+      "label": {
+        "x": 1714,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "link-belt",
+      "name": "Link Belt",
+      "x": 1688,
+      "y": 372,
+      "lines": ["LAN"],
+      "label": {
+        "x": 1714,
+        "y": 372,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chalfont",
+      "name": "Chalfont",
+      "x": 1688,
+      "y": 304,
+      "lines": ["LAN"],
+      "label": {
+        "x": 1714,
+        "y": 304,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "new-britain",
+      "name": "New Britain",
+      "x": 1688,
+      "y": 236,
+      "lines": ["LAN"],
+      "label": {
+        "x": 1714,
+        "y": 236,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "delaware-valley-university",
+      "name": "Delaware Valley University",
+      "x": 1688,
+      "y": 168,
+      "lines": ["LAN"],
+      "label": {
+        "x": 1714,
+        "y": 168,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "doylestown",
+      "name": "Doylestown",
+      "x": 1688,
+      "y": 100,
+      "lines": ["LAN"],
+      "terminal": true,
+      "label": {
+        "x": 1714,
+        "y": 100,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "noble",
+      "name": "Noble",
+      "x": 2352,
+      "y": 1320,
+      "lines": ["WTR"],
+      "label": {
+        "x": 2378,
+        "y": 1320,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rydal",
+      "name": "Rydal",
+      "x": 2420,
+      "y": 1252,
+      "lines": ["WTR"],
+      "label": {
+        "x": 2446,
+        "y": 1252,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meadowbrook",
+      "name": "Meadowbrook",
+      "x": 2488,
+      "y": 1184,
+      "lines": ["WTR"],
+      "label": {
+        "x": 2514,
+        "y": 1184,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bethayres",
+      "name": "Bethayres",
+      "x": 2616,
+      "y": 1120,
+      "lines": ["WTR"],
+      "label": {
+        "x": 2616,
+        "y": 1092,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "philmont",
+      "name": "Philmont",
+      "x": 2704,
+      "y": 1120,
+      "lines": ["WTR"],
+      "label": {
+        "x": 2704,
+        "y": 1150,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "forest-hills",
+      "name": "Forest Hills",
+      "x": 2792,
+      "y": 1120,
+      "lines": ["WTR"],
+      "label": {
+        "x": 2792,
+        "y": 1092,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "somerton",
+      "name": "Somerton",
+      "x": 2880,
+      "y": 1120,
+      "lines": ["WTR"],
+      "label": {
+        "x": 2880,
+        "y": 1150,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "trevose",
+      "name": "Trevose",
+      "x": 2968,
+      "y": 1120,
+      "lines": ["WTR"],
+      "label": {
+        "x": 2968,
+        "y": 1092,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "neshaminy-falls",
+      "name": "Neshaminy Falls",
+      "x": 3056,
+      "y": 1120,
+      "lines": ["WTR"],
+      "label": {
+        "x": 3056,
+        "y": 1150,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "langhorne",
+      "name": "Langhorne",
+      "x": 3144,
+      "y": 1120,
+      "lines": ["WTR"],
+      "label": {
+        "x": 3144,
+        "y": 1092,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "woodbourne",
+      "name": "Woodbourne",
+      "x": 3232,
+      "y": 1120,
+      "lines": ["WTR"],
+      "label": {
+        "x": 3232,
+        "y": 1150,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "yardley",
+      "name": "Yardley",
+      "x": 3320,
+      "y": 1120,
+      "lines": ["WTR"],
+      "label": {
+        "x": 3320,
+        "y": 1092,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-trenton",
+      "name": "West Trenton",
+      "x": 3408,
+      "y": 1120,
+      "lines": ["WTR"],
+      "terminal": true,
+      "label": {
+        "x": 3408,
+        "y": 1150,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "olney",
+      "name": "Olney",
+      "x": 2360,
+      "y": 1728,
+      "lines": ["FOX"],
+      "label": {
+        "x": 2386,
+        "y": 1728,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lawndale",
+      "name": "Lawndale",
+      "x": 2428,
+      "y": 1660,
+      "lines": ["FOX"],
+      "label": {
+        "x": 2454,
+        "y": 1660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cheltenham",
+      "name": "Cheltenham",
+      "x": 2496,
+      "y": 1592,
+      "lines": ["FOX"],
+      "label": {
+        "x": 2522,
+        "y": 1592,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ryers",
+      "name": "Ryers",
+      "x": 2564,
+      "y": 1524,
+      "lines": ["FOX"],
+      "label": {
+        "x": 2590,
+        "y": 1524,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fox-chase",
+      "name": "Fox Chase",
+      "x": 2632,
+      "y": 1456,
+      "lines": ["FOX"],
+      "terminal": true,
+      "label": {
+        "x": 2658,
+        "y": 1456,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wister",
+      "name": "Wister",
+      "x": 2216,
+      "y": 1752,
+      "lines": ["CHE"],
+      "label": {
+        "x": 2190,
+        "y": 1752,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "germantown",
+      "name": "Germantown",
+      "x": 2152,
+      "y": 1672,
+      "lines": ["CHE"],
+      "label": {
+        "x": 2126,
+        "y": 1672,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "washington-lane",
+      "name": "Washington Lane",
+      "x": 2152,
+      "y": 1608,
+      "lines": ["CHE"],
+      "label": {
+        "x": 2126,
+        "y": 1608,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "stenton",
+      "name": "Stenton",
+      "x": 2152,
+      "y": 1544,
+      "lines": ["CHE"],
+      "label": {
+        "x": 2126,
+        "y": 1544,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sedgwick",
+      "name": "Sedgwick",
+      "x": 2152,
+      "y": 1480,
+      "lines": ["CHE"],
+      "label": {
+        "x": 2126,
+        "y": 1480,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mount-airy",
+      "name": "Mount Airy",
+      "x": 2152,
+      "y": 1416,
+      "lines": ["CHE"],
+      "label": {
+        "x": 2126,
+        "y": 1416,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wyndmoor",
+      "name": "Wyndmoor",
+      "x": 2152,
+      "y": 1352,
+      "lines": ["CHE"],
+      "label": {
+        "x": 2126,
+        "y": 1352,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gravers",
+      "name": "Gravers",
+      "x": 2152,
+      "y": 1288,
+      "lines": ["CHE"],
+      "label": {
+        "x": 2126,
+        "y": 1288,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "chestnut-hill-east",
+      "name": "Chestnut Hill East",
+      "x": 2152,
+      "y": 1224,
+      "lines": ["CHE"],
+      "terminal": true,
+      "label": {
+        "x": 2126,
+        "y": 1224,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-philadelphia-septa",
+      "name": "North Philadelphia SEPTA",
+      "x": 1960,
+      "y": 1904,
+      "lines": ["CHW"],
+      "label": {
+        "x": 1934,
+        "y": 1904,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "queen-lane",
+      "name": "Queen Lane",
+      "x": 1960,
+      "y": 1836,
+      "lines": ["CHW"],
+      "label": {
+        "x": 1934,
+        "y": 1836,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "chelten-avenue",
+      "name": "Chelten Avenue",
+      "x": 1960,
+      "y": 1768,
+      "lines": ["CHW"],
+      "label": {
+        "x": 1934,
+        "y": 1768,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tulpehocken",
+      "name": "Tulpehocken",
+      "x": 1960,
+      "y": 1700,
+      "lines": ["CHW"],
+      "label": {
+        "x": 1934,
+        "y": 1700,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "upsal",
+      "name": "Upsal",
+      "x": 1960,
+      "y": 1632,
+      "lines": ["CHW"],
+      "label": {
+        "x": 1934,
+        "y": 1632,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "carpenter",
+      "name": "Carpenter",
+      "x": 1960,
+      "y": 1564,
+      "lines": ["CHW"],
+      "label": {
+        "x": 1934,
+        "y": 1564,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "richard-allen-lane",
+      "name": "Richard Allen Lane",
+      "x": 1960,
+      "y": 1496,
+      "lines": ["CHW"],
+      "label": {
+        "x": 1934,
+        "y": 1496,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "st-martins",
+      "name": "St. Martins",
+      "x": 1960,
+      "y": 1428,
+      "lines": ["CHW"],
+      "label": {
+        "x": 1934,
+        "y": 1428,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "highland",
+      "name": "Highland",
+      "x": 1960,
+      "y": 1360,
+      "lines": ["CHW"],
+      "label": {
+        "x": 1934,
+        "y": 1360,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "chestnut-hill-west",
+      "name": "Chestnut Hill West",
+      "x": 1960,
+      "y": 1292,
+      "lines": ["CHW"],
+      "terminal": true,
+      "label": {
+        "x": 1934,
+        "y": 1292,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-philadelphia-amtrak",
+      "name": "North Philadelphia Amtrak",
+      "x": 2104,
+      "y": 1936,
+      "lines": ["TRE"],
+      "label": {
+        "x": 2104,
+        "y": 1966,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bridesburg",
+      "name": "Bridesburg",
+      "x": 2520,
+      "y": 1856,
+      "lines": ["TRE"],
+      "label": {
+        "x": 2546,
+        "y": 1856,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tacony",
+      "name": "Tacony",
+      "x": 2588,
+      "y": 1788,
+      "lines": ["TRE"],
+      "label": {
+        "x": 2614,
+        "y": 1788,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "holmesburg-junction",
+      "name": "Holmesburg Junction",
+      "x": 2656,
+      "y": 1720,
+      "lines": ["TRE"],
+      "label": {
+        "x": 2682,
+        "y": 1720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "torresdale",
+      "name": "Torresdale",
+      "x": 2724,
+      "y": 1652,
+      "lines": ["TRE"],
+      "label": {
+        "x": 2750,
+        "y": 1652,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cornwells-heights",
+      "name": "Cornwells Heights",
+      "x": 2792,
+      "y": 1584,
+      "lines": ["TRE"],
+      "label": {
+        "x": 2818,
+        "y": 1584,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eddington",
+      "name": "Eddington",
+      "x": 2860,
+      "y": 1516,
+      "lines": ["TRE"],
+      "label": {
+        "x": 2886,
+        "y": 1516,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "croydon",
+      "name": "Croydon",
+      "x": 2928,
+      "y": 1448,
+      "lines": ["TRE"],
+      "label": {
+        "x": 2954,
+        "y": 1448,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bristol",
+      "name": "Bristol",
+      "x": 2996,
+      "y": 1380,
+      "lines": ["TRE"],
+      "label": {
+        "x": 3022,
+        "y": 1380,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "levittown",
+      "name": "Levittown",
+      "x": 3064,
+      "y": 1312,
+      "lines": ["TRE"],
+      "label": {
+        "x": 3090,
+        "y": 1312,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "trenton-tc",
+      "name": "Trenton TC",
+      "x": 3132,
+      "y": 1244,
+      "lines": ["TRE"],
+      "terminal": true,
+      "label": {
+        "x": 3158,
+        "y": 1244,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "allegheny",
+      "name": "Allegheny",
+      "x": 1880,
+      "y": 2032,
+      "lines": ["NOR"],
+      "label": {
+        "x": 1880,
+        "y": 2004,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "east-falls",
+      "name": "East Falls",
+      "x": 1784,
+      "y": 1968,
+      "lines": ["NOR"],
+      "label": {
+        "x": 1758,
+        "y": 1968,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wissahickon",
+      "name": "Wissahickon",
+      "x": 1720,
+      "y": 1904,
+      "lines": ["NOR"],
+      "label": {
+        "x": 1694,
+        "y": 1904,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "manayunk",
+      "name": "Manayunk",
+      "x": 1656,
+      "y": 1840,
+      "lines": ["NOR"],
+      "label": {
+        "x": 1630,
+        "y": 1840,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ivy-ridge",
+      "name": "Ivy Ridge",
+      "x": 1592,
+      "y": 1776,
+      "lines": ["NOR"],
+      "label": {
+        "x": 1566,
+        "y": 1776,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "miquon",
+      "name": "Miquon",
+      "x": 1528,
+      "y": 1712,
+      "lines": ["NOR"],
+      "label": {
+        "x": 1502,
+        "y": 1712,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "spring-mill",
+      "name": "Spring Mill",
+      "x": 1464,
+      "y": 1648,
+      "lines": ["NOR"],
+      "label": {
+        "x": 1438,
+        "y": 1648,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "conshohocken",
+      "name": "Conshohocken",
+      "x": 1400,
+      "y": 1584,
+      "lines": ["NOR"],
+      "label": {
+        "x": 1374,
+        "y": 1584,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "norristown-tc",
+      "name": "Norristown TC",
+      "x": 1336,
+      "y": 1520,
+      "lines": ["NOR"],
+      "label": {
+        "x": 1310,
+        "y": 1520,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "main-st",
+      "name": "Main St",
+      "x": 1272,
+      "y": 1456,
+      "lines": ["NOR"],
+      "label": {
+        "x": 1246,
+        "y": 1456,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "norristown-elm-street",
+      "name": "Norristown Elm Street",
+      "x": 1208,
+      "y": 1392,
+      "lines": ["NOR"],
+      "terminal": true,
+      "label": {
+        "x": 1182,
+        "y": 1392,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wynnefield-avenue",
+      "name": "Wynnefield Avenue",
+      "x": 1864,
+      "y": 2160,
+      "lines": ["CYN"],
+      "label": {
+        "x": 1838,
+        "y": 2160,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bala",
+      "name": "Bala",
+      "x": 1800,
+      "y": 2096,
+      "lines": ["CYN"],
+      "label": {
+        "x": 1774,
+        "y": 2096,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cynwyd",
+      "name": "Cynwyd",
+      "x": 1736,
+      "y": 2032,
+      "lines": ["CYN"],
+      "terminal": true,
+      "label": {
+        "x": 1710,
+        "y": 2032,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "overbrook",
+      "name": "Overbrook",
+      "x": 1864,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 1864,
+        "y": 2292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "merion",
+      "name": "Merion",
+      "x": 1792,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 1792,
+        "y": 2350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "narberth",
+      "name": "Narberth",
+      "x": 1720,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 1720,
+        "y": 2292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wynnewood",
+      "name": "Wynnewood",
+      "x": 1648,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 1648,
+        "y": 2350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ardmore",
+      "name": "Ardmore",
+      "x": 1576,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 1576,
+        "y": 2292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "haverford",
+      "name": "Haverford",
+      "x": 1504,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 1504,
+        "y": 2350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bryn-mawr",
+      "name": "Bryn Mawr",
+      "x": 1432,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 1432,
+        "y": 2292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rosemont",
+      "name": "Rosemont",
+      "x": 1360,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 1360,
+        "y": 2350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "villanova",
+      "name": "Villanova",
+      "x": 1288,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 1288,
+        "y": 2292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "radnor",
+      "name": "Radnor",
+      "x": 1216,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 1216,
+        "y": 2350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "st-davids",
+      "name": "St. Davids",
+      "x": 1144,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 1144,
+        "y": 2292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wayne",
+      "name": "Wayne",
+      "x": 1072,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 1072,
+        "y": 2350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "strafford",
+      "name": "Strafford",
+      "x": 1000,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 1000,
+        "y": 2292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "devon",
+      "name": "Devon",
+      "x": 928,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 928,
+        "y": 2350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "berwyn",
+      "name": "Berwyn",
+      "x": 856,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 856,
+        "y": 2292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "daylesford",
+      "name": "Daylesford",
+      "x": 784,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 784,
+        "y": 2350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "paoli",
+      "name": "Paoli",
+      "x": 712,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 712,
+        "y": 2292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "malvern",
+      "name": "Malvern",
+      "x": 640,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 640,
+        "y": 2350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "exton",
+      "name": "Exton",
+      "x": 568,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 568,
+        "y": 2292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "whitford",
+      "name": "Whitford",
+      "x": 496,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 496,
+        "y": 2350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downingtown",
+      "name": "Downingtown",
+      "x": 424,
+      "y": 2320,
+      "lines": ["PAO"],
+      "label": {
+        "x": 424,
+        "y": 2292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "thorndale",
+      "name": "Thorndale",
+      "x": 352,
+      "y": 2320,
+      "lines": ["PAO"],
+      "terminal": true,
+      "label": {
+        "x": 352,
+        "y": 2350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "49th-st",
+      "name": "49th St",
+      "x": 1824,
+      "y": 2496,
+      "lines": ["MED"],
+      "label": {
+        "x": 1824,
+        "y": 2526,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "angora",
+      "name": "Angora",
+      "x": 1752,
+      "y": 2496,
+      "lines": ["MED"],
+      "label": {
+        "x": 1752,
+        "y": 2468,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fernwood-yeadon",
+      "name": "Fernwood-Yeadon",
+      "x": 1680,
+      "y": 2496,
+      "lines": ["MED"],
+      "label": {
+        "x": 1680,
+        "y": 2526,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lansdowne",
+      "name": "Lansdowne",
+      "x": 1608,
+      "y": 2496,
+      "lines": ["MED"],
+      "label": {
+        "x": 1608,
+        "y": 2468,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gladstone",
+      "name": "Gladstone",
+      "x": 1536,
+      "y": 2496,
+      "lines": ["MED"],
+      "label": {
+        "x": 1536,
+        "y": 2526,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clifton-aldan",
+      "name": "Clifton-Aldan",
+      "x": 1464,
+      "y": 2496,
+      "lines": ["MED"],
+      "label": {
+        "x": 1464,
+        "y": 2468,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "primos",
+      "name": "Primos",
+      "x": 1392,
+      "y": 2496,
+      "lines": ["MED"],
+      "label": {
+        "x": 1392,
+        "y": 2526,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "secane",
+      "name": "Secane",
+      "x": 1320,
+      "y": 2496,
+      "lines": ["MED"],
+      "label": {
+        "x": 1320,
+        "y": 2468,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "morton",
+      "name": "Morton",
+      "x": 1248,
+      "y": 2496,
+      "lines": ["MED"],
+      "label": {
+        "x": 1248,
+        "y": 2526,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "swarthmore",
+      "name": "Swarthmore",
+      "x": 1176,
+      "y": 2496,
+      "lines": ["MED"],
+      "label": {
+        "x": 1176,
+        "y": 2468,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wallingford",
+      "name": "Wallingford",
+      "x": 1104,
+      "y": 2496,
+      "lines": ["MED"],
+      "label": {
+        "x": 1104,
+        "y": 2526,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "moylan-rose-valley",
+      "name": "Moylan-Rose Valley",
+      "x": 1032,
+      "y": 2496,
+      "lines": ["MED"],
+      "label": {
+        "x": 1032,
+        "y": 2468,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "media",
+      "name": "Media",
+      "x": 960,
+      "y": 2496,
+      "lines": ["MED"],
+      "label": {
+        "x": 960,
+        "y": 2526,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "elwyn",
+      "name": "Elwyn",
+      "x": 888,
+      "y": 2496,
+      "lines": ["MED"],
+      "label": {
+        "x": 888,
+        "y": 2468,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wawa",
+      "name": "Wawa",
+      "x": 816,
+      "y": 2496,
+      "lines": ["MED"],
+      "terminal": true,
+      "label": {
+        "x": 816,
+        "y": 2526,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "darby",
+      "name": "Darby",
+      "x": 1880,
+      "y": 2592,
+      "lines": ["WIL"],
+      "label": {
+        "x": 1906,
+        "y": 2592,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "curtis-park",
+      "name": "Curtis Park",
+      "x": 1816,
+      "y": 2656,
+      "lines": ["WIL"],
+      "label": {
+        "x": 1842,
+        "y": 2656,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sharon-hill",
+      "name": "Sharon Hill",
+      "x": 1752,
+      "y": 2720,
+      "lines": ["WIL"],
+      "label": {
+        "x": 1778,
+        "y": 2720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "folcroft",
+      "name": "Folcroft",
+      "x": 1688,
+      "y": 2784,
+      "lines": ["WIL"],
+      "label": {
+        "x": 1714,
+        "y": 2784,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "glenolden",
+      "name": "Glenolden",
+      "x": 1624,
+      "y": 2848,
+      "lines": ["WIL"],
+      "label": {
+        "x": 1650,
+        "y": 2848,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "norwood",
+      "name": "Norwood",
+      "x": 1560,
+      "y": 2912,
+      "lines": ["WIL"],
+      "label": {
+        "x": 1586,
+        "y": 2912,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "prospect-park",
+      "name": "Prospect Park",
+      "x": 1496,
+      "y": 2976,
+      "lines": ["WIL"],
+      "label": {
+        "x": 1522,
+        "y": 2976,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ridley-park",
+      "name": "Ridley Park",
+      "x": 1432,
+      "y": 3040,
+      "lines": ["WIL"],
+      "label": {
+        "x": 1458,
+        "y": 3040,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crum-lynne",
+      "name": "Crum Lynne",
+      "x": 1368,
+      "y": 3104,
+      "lines": ["WIL"],
+      "label": {
+        "x": 1394,
+        "y": 3104,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eddystone",
+      "name": "Eddystone",
+      "x": 1304,
+      "y": 3168,
+      "lines": ["WIL"],
+      "label": {
+        "x": 1330,
+        "y": 3168,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chester-tc",
+      "name": "Chester TC",
+      "x": 1240,
+      "y": 3232,
+      "lines": ["WIL"],
+      "label": {
+        "x": 1266,
+        "y": 3232,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "highland-avenue",
+      "name": "Highland Avenue",
+      "x": 1160,
+      "y": 3296,
+      "lines": ["WIL"],
+      "label": {
+        "x": 1160,
+        "y": 3326,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marcus-hook",
+      "name": "Marcus Hook",
+      "x": 1072,
+      "y": 3296,
+      "lines": ["WIL"],
+      "label": {
+        "x": 1072,
+        "y": 3268,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "claymont-tc",
+      "name": "Claymont TC",
+      "x": 984,
+      "y": 3296,
+      "lines": ["WIL"],
+      "label": {
+        "x": 984,
+        "y": 3326,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilmington-de",
+      "name": "Wilmington, DE",
+      "x": 896,
+      "y": 3296,
+      "lines": ["WIL"],
+      "label": {
+        "x": 896,
+        "y": 3268,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "churchmans-crossing",
+      "name": "Churchmans Crossing",
+      "x": 808,
+      "y": 3296,
+      "lines": ["WIL"],
+      "label": {
+        "x": 808,
+        "y": 3326,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "newark-de",
+      "name": "Newark, DE",
+      "x": 720,
+      "y": 3296,
+      "lines": ["WIL"],
+      "terminal": true,
+      "label": {
+        "x": 720,
+        "y": 3268,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eastwick",
+      "name": "Eastwick",
+      "x": 1960,
+      "y": 2608,
+      "lines": ["AIR"],
+      "label": {
+        "x": 1986,
+        "y": 2608,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "terminal-a",
+      "name": "Terminal A",
+      "x": 1960,
+      "y": 2676,
+      "lines": ["AIR"],
+      "label": {
+        "x": 1986,
+        "y": 2676,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "terminal-b",
+      "name": "Terminal B",
+      "x": 1960,
+      "y": 2744,
+      "lines": ["AIR"],
+      "label": {
+        "x": 1986,
+        "y": 2744,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "terminals-c-d",
+      "name": "Terminals C & D",
+      "x": 1960,
+      "y": 2812,
+      "lines": ["AIR"],
+      "label": {
+        "x": 1986,
+        "y": 2812,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "terminals-e-f",
+      "name": "Terminals E & F",
+      "x": 1960,
+      "y": 2880,
+      "lines": ["AIR"],
+      "terminal": true,
+      "label": {
+        "x": 1986,
+        "y": 2880,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "AIR": [
+      "terminals-e-f",
+      "terminals-c-d",
+      "terminal-b",
+      "terminal-a",
+      "eastwick",
+      "penn-medicine",
+      "gray-30th-street",
+      "suburban",
+      "jefferson",
+      "temple-university"
+    ],
+    "CHE": [
+      "gray-30th-street",
+      "suburban",
+      "jefferson",
+      "temple-university",
+      "wayne-junction",
+      "wister",
+      "germantown",
+      "washington-lane",
+      "stenton",
+      "sedgwick",
+      "mount-airy",
+      "wyndmoor",
+      "gravers",
+      "chestnut-hill-east"
+    ],
+    "CHW": [
+      "chestnut-hill-west",
+      "highland",
+      "st-martins",
+      "richard-allen-lane",
+      "carpenter",
+      "upsal",
+      "tulpehocken",
+      "chelten-avenue",
+      "queen-lane",
+      "north-philadelphia-septa",
+      "gray-30th-street",
+      "suburban",
+      "jefferson",
+      "temple-university"
+    ],
+    "CYN": ["cynwyd", "bala", "wynnefield-avenue", "gray-30th-street", "suburban"],
+    "FOX": [
+      "gray-30th-street",
+      "suburban",
+      "jefferson",
+      "temple-university",
+      "wayne-junction",
+      "olney",
+      "lawndale",
+      "cheltenham",
+      "ryers",
+      "fox-chase"
+    ],
+    "LAN": [
+      "gray-30th-street",
+      "suburban",
+      "jefferson",
+      "temple-university",
+      "north-broad",
+      "wayne-junction",
+      "fern-rock-tc",
+      "jenkintown-wyncote",
+      "glenside",
+      "north-hills",
+      "oreland",
+      "fort-washington",
+      "ambler",
+      "penllyn",
+      "gwynedd-valley",
+      "north-wales",
+      "pennbrook",
+      "lansdale",
+      "9th-st-lansdale",
+      "fortuna",
+      "colmar",
+      "link-belt",
+      "chalfont",
+      "new-britain",
+      "delaware-valley-university",
+      "doylestown"
+    ],
+    "MED": [
+      "wawa",
+      "elwyn",
+      "media",
+      "moylan-rose-valley",
+      "wallingford",
+      "swarthmore",
+      "morton",
+      "secane",
+      "primos",
+      "clifton-aldan",
+      "gladstone",
+      "lansdowne",
+      "fernwood-yeadon",
+      "angora",
+      "49th-st",
+      "penn-medicine",
+      "gray-30th-street",
+      "suburban",
+      "jefferson",
+      "temple-university"
+    ],
+    "NOR": [
+      "penn-medicine",
+      "gray-30th-street",
+      "suburban",
+      "jefferson",
+      "temple-university",
+      "north-broad",
+      "allegheny",
+      "east-falls",
+      "wissahickon",
+      "manayunk",
+      "ivy-ridge",
+      "miquon",
+      "spring-mill",
+      "conshohocken",
+      "norristown-tc",
+      "main-st",
+      "norristown-elm-street"
+    ],
+    "PAO": [
+      "thorndale",
+      "downingtown",
+      "whitford",
+      "exton",
+      "malvern",
+      "paoli",
+      "daylesford",
+      "berwyn",
+      "devon",
+      "strafford",
+      "wayne",
+      "st-davids",
+      "radnor",
+      "villanova",
+      "rosemont",
+      "bryn-mawr",
+      "haverford",
+      "ardmore",
+      "wynnewood",
+      "narberth",
+      "merion",
+      "overbrook",
+      "gray-30th-street",
+      "suburban",
+      "jefferson",
+      "temple-university"
+    ],
+    "TRE": [
+      "trenton-tc",
+      "levittown",
+      "bristol",
+      "croydon",
+      "eddington",
+      "cornwells-heights",
+      "torresdale",
+      "holmesburg-junction",
+      "tacony",
+      "bridesburg",
+      "north-philadelphia-amtrak",
+      "gray-30th-street",
+      "suburban",
+      "jefferson",
+      "temple-university"
+    ],
+    "WAR": [
+      "gray-30th-street",
+      "suburban",
+      "jefferson",
+      "temple-university",
+      "wayne-junction",
+      "fern-rock-tc",
+      "melrose-park",
+      "elkins-park",
+      "jenkintown-wyncote",
+      "glenside",
+      "ardsley",
+      "roslyn",
+      "crestmont",
+      "willow-grove",
+      "hatboro",
+      "warminster"
+    ],
+    "WIL": [
+      "newark-de",
+      "churchmans-crossing",
+      "wilmington-de",
+      "claymont-tc",
+      "marcus-hook",
+      "highland-avenue",
+      "chester-tc",
+      "eddystone",
+      "crum-lynne",
+      "ridley-park",
+      "prospect-park",
+      "norwood",
+      "glenolden",
+      "folcroft",
+      "sharon-hill",
+      "curtis-park",
+      "darby",
+      "penn-medicine",
+      "gray-30th-street",
+      "suburban",
+      "jefferson",
+      "temple-university"
+    ],
+    "WTR": [
+      "gray-30th-street",
+      "suburban",
+      "jefferson",
+      "temple-university",
+      "fern-rock-tc",
+      "melrose-park",
+      "elkins-park",
+      "jenkintown-wyncote",
+      "noble",
+      "rydal",
+      "meadowbrook",
+      "bethayres",
+      "philmont",
+      "forest-hills",
+      "somerton",
+      "trevose",
+      "neshaminy-falls",
+      "langhorne",
+      "woodbourne",
+      "yardley",
+      "west-trenton"
+    ]
+  },
+  "stationAliases": {
+    "id:90004": "gray-30th-street",
+    "id:90005": "suburban",
+    "id:90006": "jefferson",
+    "id:90007": "temple-university",
+    "id:90008": "north-broad",
+    "id:90009": "wayne-junction",
+    "id:90407": "fern-rock-tc",
+    "id:90408": "melrose-park",
+    "id:90409": "elkins-park",
+    "id:90410": "jenkintown-wyncote",
+    "id:90411": "glenside",
+    "id:90406": "penn-medicine",
+    "id:90412": "ardsley",
+    "id:90413": "roslyn",
+    "id:90414": "crestmont",
+    "id:90415": "willow-grove",
+    "id:90416": "hatboro",
+    "id:90417": "warminster",
+    "id:90523": "north-hills",
+    "id:90524": "oreland",
+    "id:90525": "fort-washington",
+    "id:90526": "ambler",
+    "id:90527": "penllyn",
+    "id:90528": "gwynedd-valley",
+    "id:90529": "north-wales",
+    "id:90530": "pennbrook",
+    "id:90531": "lansdale",
+    "id:90539": "9th-st-lansdale",
+    "id:90532": "fortuna",
+    "id:90533": "colmar",
+    "id:90534": "link-belt",
+    "id:90535": "chalfont",
+    "id:90536": "new-britain",
+    "id:90537": "delaware-valley-university",
+    "id:90538": "doylestown",
+    "id:90315": "noble",
+    "id:90316": "rydal",
+    "id:90317": "meadowbrook",
+    "id:90318": "bethayres",
+    "id:90319": "philmont",
+    "id:90320": "forest-hills",
+    "id:90321": "somerton",
+    "id:90322": "trevose",
+    "id:90323": "neshaminy-falls",
+    "id:90324": "langhorne",
+    "id:90325": "woodbourne",
+    "id:90326": "yardley",
+    "id:90327": "west-trenton",
+    "id:90811": "olney",
+    "id:90812": "lawndale",
+    "id:90813": "cheltenham",
+    "id:90814": "ryers",
+    "id:90815": "fox-chase",
+    "id:90712": "wister",
+    "id:90713": "germantown",
+    "id:90714": "washington-lane",
+    "id:90715": "stenton",
+    "id:90716": "sedgwick",
+    "id:90717": "mount-airy",
+    "id:90718": "wyndmoor",
+    "id:90719": "gravers",
+    "id:90720": "chestnut-hill-east",
+    "id:90810": "north-philadelphia-septa",
+    "id:90809": "queen-lane",
+    "id:90808": "chelten-avenue",
+    "id:90807": "tulpehocken",
+    "id:90806": "upsal",
+    "id:90805": "carpenter",
+    "id:90804": "richard-allen-lane",
+    "id:90803": "st-martins",
+    "id:90802": "highland",
+    "id:90801": "chestnut-hill-west",
+    "id:90711": "north-philadelphia-amtrak",
+    "id:90710": "bridesburg",
+    "id:90709": "tacony",
+    "id:90708": "holmesburg-junction",
+    "id:90707": "torresdale",
+    "id:90706": "cornwells-heights",
+    "id:90705": "eddington",
+    "id:90704": "croydon",
+    "id:90703": "bristol",
+    "id:90702": "levittown",
+    "id:90701": "trenton-tc",
+    "id:90218": "allegheny",
+    "id:90219": "east-falls",
+    "id:90220": "wissahickon",
+    "id:90221": "manayunk",
+    "id:90222": "ivy-ridge",
+    "id:90223": "miquon",
+    "id:90224": "spring-mill",
+    "id:90225": "conshohocken",
+    "id:90226": "norristown-tc",
+    "id:90227": "main-st",
+    "id:90228": "norristown-elm-street",
+    "id:90003": "wynnefield-avenue",
+    "id:90002": "bala",
+    "id:90001": "cynwyd",
+    "id:90522": "overbrook",
+    "id:90521": "merion",
+    "id:90520": "narberth",
+    "id:90519": "wynnewood",
+    "id:90518": "ardmore",
+    "id:90517": "haverford",
+    "id:90516": "bryn-mawr",
+    "id:90515": "rosemont",
+    "id:90514": "villanova",
+    "id:90513": "radnor",
+    "id:90512": "st-davids",
+    "id:90511": "wayne",
+    "id:90510": "strafford",
+    "id:90509": "devon",
+    "id:90508": "berwyn",
+    "id:90507": "daylesford",
+    "id:90506": "paoli",
+    "id:90505": "malvern",
+    "id:90504": "exton",
+    "id:90503": "whitford",
+    "id:90502": "downingtown",
+    "id:90501": "thorndale",
+    "id:90314": "49th-st",
+    "id:90313": "angora",
+    "id:90312": "fernwood-yeadon",
+    "id:90311": "lansdowne",
+    "id:90310": "gladstone",
+    "id:90309": "clifton-aldan",
+    "id:90308": "primos",
+    "id:90307": "secane",
+    "id:90306": "morton",
+    "id:90305": "swarthmore",
+    "id:90304": "wallingford",
+    "id:90303": "moylan-rose-valley",
+    "id:90302": "media",
+    "id:90301": "elwyn",
+    "id:90300": "wawa",
+    "id:90217": "darby",
+    "id:90216": "curtis-park",
+    "id:90215": "sharon-hill",
+    "id:90214": "folcroft",
+    "id:90213": "glenolden",
+    "id:90212": "norwood",
+    "id:90211": "prospect-park",
+    "id:90210": "ridley-park",
+    "id:90209": "crum-lynne",
+    "id:90208": "eddystone",
+    "id:90207": "chester-tc",
+    "id:90206": "highland-avenue",
+    "id:90205": "marcus-hook",
+    "id:90204": "claymont-tc",
+    "id:90203": "wilmington-de",
+    "id:90202": "churchmans-crossing",
+    "id:90201": "newark-de",
+    "id:90405": "eastwick",
+    "id:90404": "terminal-a",
+    "id:90403": "terminal-b",
+    "id:90402": "terminals-c-d",
+    "id:90401": "terminals-e-f"
+  },
+  "badges": [
+    {
+      "line": "AIR",
+      "num": "AIR",
+      "x": 1926,
+      "y": 2712,
+      "color": "#4F758B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "CHE",
+      "num": "CHE",
+      "x": 2186,
+      "y": 1444,
+      "color": "#4F758B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "CHW",
+      "num": "CHW",
+      "x": 1994,
+      "y": 1528,
+      "color": "#4F758B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "CYN",
+      "num": "CYN",
+      "x": 1856,
+      "y": 2088,
+      "color": "#4F758B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "FOX",
+      "num": "FOX",
+      "x": 2440,
+      "y": 1584,
+      "color": "#4F758B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "LAN",
+      "num": "LAN",
+      "x": 2016,
+      "y": 912,
+      "color": "#4F758B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "MED",
+      "num": "MED",
+      "x": 1320,
+      "y": 2530,
+      "color": "#4F758B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "NOR",
+      "num": "NOR",
+      "x": 1472,
+      "y": 1592,
+      "color": "#4F758B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "PAO",
+      "num": "PAO",
+      "x": 1000,
+      "y": 2354,
+      "color": "#4F758B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TRE",
+      "num": "TRE",
+      "x": 2808,
+      "y": 1504,
+      "color": "#4F758B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "WAR",
+      "num": "WAR",
+      "x": 2246,
+      "y": 952,
+      "color": "#4F758B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "WIL",
+      "num": "WIL",
+      "x": 1472,
+      "y": 2936,
+      "color": "#4F758B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "WTR",
+      "num": "WTR",
+      "x": 2792,
+      "y": 1154,
+      "color": "#4F758B",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 192,
+      "maxX": 3568,
+      "minY": 10,
+      "maxY": 3386
+    },
+    "minZoom": 0.25,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -75.7549,
+    "refLonEast": -74.7539,
+    "refXWest": 352,
+    "refXEast": 3408,
+    "refLatNorth": 40.3061,
+    "refLatSouth": 39.6696,
+    "refYNorth": 100,
+    "refYSouth": 3296
+  },
+  "stationIndex": [
+    {
+      "id": "90314",
+      "schematicId": "49th-st",
+      "name": "49th St",
+      "lat": 39.94361,
+      "lon": -75.21667,
+      "lines": ["MED"],
+      "platformIds": ["90314"],
+      "departureRouteIds": ["MED"]
+    },
+    {
+      "id": "90539",
+      "schematicId": "9th-st-lansdale",
+      "name": "9th St Lansdale",
+      "lat": 40.25,
+      "lon": -75.27917,
+      "lines": ["LAN"],
+      "platformIds": ["90539"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90218",
+      "schematicId": "allegheny",
+      "name": "Allegheny",
+      "lat": 40.00361,
+      "lon": -75.16472,
+      "lines": ["NOR"],
+      "platformIds": ["90218"],
+      "departureRouteIds": ["NOR"]
+    },
+    {
+      "id": "90526",
+      "schematicId": "ambler",
+      "name": "Ambler",
+      "lat": 40.15361,
+      "lon": -75.22472,
+      "lines": ["LAN"],
+      "platformIds": ["90526"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90313",
+      "schematicId": "angora",
+      "name": "Angora",
+      "lat": 39.94472,
+      "lon": -75.23861,
+      "lines": ["MED"],
+      "platformIds": ["90313"],
+      "departureRouteIds": ["MED"]
+    },
+    {
+      "id": "90518",
+      "schematicId": "ardmore",
+      "name": "Ardmore",
+      "lat": 40.00828,
+      "lon": -75.2904,
+      "lines": ["PAO"],
+      "platformIds": ["90518"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90412",
+      "schematicId": "ardsley",
+      "name": "Ardsley",
+      "lat": 40.11417,
+      "lon": -75.15305,
+      "lines": ["WAR"],
+      "platformIds": ["90412"],
+      "departureRouteIds": ["WAR"]
+    },
+    {
+      "id": "90002",
+      "schematicId": "bala",
+      "name": "Bala",
+      "lat": 40.00111,
+      "lon": -75.22778,
+      "lines": ["CYN"],
+      "platformIds": ["90002"],
+      "departureRouteIds": ["CYN"]
+    },
+    {
+      "id": "90508",
+      "schematicId": "berwyn",
+      "name": "Berwyn",
+      "lat": 40.04805,
+      "lon": -75.44222,
+      "lines": ["PAO"],
+      "platformIds": ["90508"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90318",
+      "schematicId": "bethayres",
+      "name": "Bethayres",
+      "lat": 40.11666,
+      "lon": -75.06834,
+      "lines": ["WTR"],
+      "platformIds": ["90318"],
+      "departureRouteIds": ["WTR"]
+    },
+    {
+      "id": "90710",
+      "schematicId": "bridesburg",
+      "name": "Bridesburg",
+      "lat": 40.01056,
+      "lon": -75.06973,
+      "lines": ["TRE"],
+      "platformIds": ["90710"],
+      "departureRouteIds": ["TRE"]
+    },
+    {
+      "id": "90703",
+      "schematicId": "bristol",
+      "name": "Bristol",
+      "lat": 40.10472,
+      "lon": -74.85472,
+      "lines": ["TRE"],
+      "platformIds": ["90703"],
+      "departureRouteIds": ["TRE"]
+    },
+    {
+      "id": "90516",
+      "schematicId": "bryn-mawr",
+      "name": "Bryn Mawr",
+      "lat": 40.02195,
+      "lon": -75.31639,
+      "lines": ["PAO"],
+      "platformIds": ["90516"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90805",
+      "schematicId": "carpenter",
+      "name": "Carpenter",
+      "lat": 40.05111,
+      "lon": -75.19139,
+      "lines": ["CHW"],
+      "platformIds": ["90805"],
+      "departureRouteIds": ["CHW"]
+    },
+    {
+      "id": "90535",
+      "schematicId": "chalfont",
+      "name": "Chalfont",
+      "lat": 40.28778,
+      "lon": -75.20972,
+      "lines": ["LAN"],
+      "platformIds": ["90535"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90808",
+      "schematicId": "chelten-avenue",
+      "name": "Chelten Avenue",
+      "lat": 40.03,
+      "lon": -75.18083,
+      "lines": ["CHW"],
+      "platformIds": ["90808"],
+      "departureRouteIds": ["CHW"]
+    },
+    {
+      "id": "90813",
+      "schematicId": "cheltenham",
+      "name": "Cheltenham",
+      "lat": 40.05806,
+      "lon": -75.09278,
+      "lines": ["FOX"],
+      "platformIds": ["90813"],
+      "departureRouteIds": ["FOX"]
+    },
+    {
+      "id": "90207",
+      "schematicId": "chester-tc",
+      "name": "Chester TC",
+      "lat": 39.84972,
+      "lon": -75.36,
+      "lines": ["WIL"],
+      "platformIds": ["90207"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90720",
+      "schematicId": "chestnut-hill-east",
+      "name": "Chestnut Hill East",
+      "lat": 40.08111,
+      "lon": -75.20722,
+      "lines": ["CHE"],
+      "platformIds": ["90720"],
+      "departureRouteIds": ["CHE"]
+    },
+    {
+      "id": "90801",
+      "schematicId": "chestnut-hill-west",
+      "name": "Chestnut Hill West",
+      "lat": 40.07639,
+      "lon": -75.20834,
+      "lines": ["CHW"],
+      "platformIds": ["90801"],
+      "departureRouteIds": ["CHW"]
+    },
+    {
+      "id": "90202",
+      "schematicId": "churchmans-crossing",
+      "name": "Churchmans Crossing",
+      "lat": 39.695,
+      "lon": -75.6725,
+      "lines": ["WIL"],
+      "platformIds": ["90202"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90204",
+      "schematicId": "claymont-tc",
+      "name": "Claymont TC",
+      "lat": 39.804167,
+      "lon": -75.446111,
+      "lines": ["WIL"],
+      "platformIds": ["90204"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90309",
+      "schematicId": "clifton-aldan",
+      "name": "Clifton-Aldan",
+      "lat": 39.92667,
+      "lon": -75.29028,
+      "lines": ["MED"],
+      "platformIds": ["90309"],
+      "departureRouteIds": ["MED"]
+    },
+    {
+      "id": "90533",
+      "schematicId": "colmar",
+      "name": "Colmar",
+      "lat": 40.26833,
+      "lon": -75.25445,
+      "lines": ["LAN"],
+      "platformIds": ["90533"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90225",
+      "schematicId": "conshohocken",
+      "name": "Conshohocken",
+      "lat": 40.07328,
+      "lon": -75.310944,
+      "lines": ["NOR"],
+      "platformIds": ["90225"],
+      "departureRouteIds": ["NOR"]
+    },
+    {
+      "id": "90706",
+      "schematicId": "cornwells-heights",
+      "name": "Cornwells Heights",
+      "lat": 40.0709,
+      "lon": -74.95432,
+      "lines": ["TRE"],
+      "platformIds": ["90706"],
+      "departureRouteIds": ["TRE"]
+    },
+    {
+      "id": "90414",
+      "schematicId": "crestmont",
+      "name": "Crestmont",
+      "lat": 40.13334,
+      "lon": -75.11861,
+      "lines": ["WAR"],
+      "platformIds": ["90414"],
+      "departureRouteIds": ["WAR"]
+    },
+    {
+      "id": "90704",
+      "schematicId": "croydon",
+      "name": "Croydon",
+      "lat": 40.09361,
+      "lon": -74.90667,
+      "lines": ["TRE"],
+      "platformIds": ["90704"],
+      "departureRouteIds": ["TRE"]
+    },
+    {
+      "id": "90209",
+      "schematicId": "crum-lynne",
+      "name": "Crum Lynne",
+      "lat": 39.87194,
+      "lon": -75.33111,
+      "lines": ["WIL"],
+      "platformIds": ["90209"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90216",
+      "schematicId": "curtis-park",
+      "name": "Curtis Park",
+      "lat": 39.90805,
+      "lon": -75.265,
+      "lines": ["WIL"],
+      "platformIds": ["90216"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90001",
+      "schematicId": "cynwyd",
+      "name": "Cynwyd",
+      "lat": 40.00667,
+      "lon": -75.23167,
+      "lines": ["CYN"],
+      "platformIds": ["90001"],
+      "departureRouteIds": ["CYN"]
+    },
+    {
+      "id": "90217",
+      "schematicId": "darby",
+      "name": "Darby",
+      "lat": 39.91306,
+      "lon": -75.25445,
+      "lines": ["WIL"],
+      "platformIds": ["90217"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90507",
+      "schematicId": "daylesford",
+      "name": "Daylesford",
+      "lat": 40.04306,
+      "lon": -75.46056,
+      "lines": ["PAO"],
+      "platformIds": ["90507"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90537",
+      "schematicId": "delaware-valley-university",
+      "name": "Delaware Valley University",
+      "lat": 40.29722,
+      "lon": -75.16167,
+      "lines": ["LAN"],
+      "platformIds": ["90537"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90509",
+      "schematicId": "devon",
+      "name": "Devon",
+      "lat": 40.04722,
+      "lon": -75.42278,
+      "lines": ["PAO"],
+      "platformIds": ["90509"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90502",
+      "schematicId": "downingtown",
+      "name": "Downingtown",
+      "lat": 40.00219,
+      "lon": -75.71078,
+      "lines": ["PAO"],
+      "platformIds": ["90502"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90538",
+      "schematicId": "doylestown",
+      "name": "Doylestown",
+      "lat": 40.30639,
+      "lon": -75.13028,
+      "lines": ["LAN"],
+      "platformIds": ["90538"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90219",
+      "schematicId": "east-falls",
+      "name": "East Falls",
+      "lat": 40.01139,
+      "lon": -75.19195,
+      "lines": ["NOR"],
+      "platformIds": ["90219"],
+      "departureRouteIds": ["NOR"]
+    },
+    {
+      "id": "90405",
+      "schematicId": "eastwick",
+      "name": "Eastwick",
+      "lat": 39.89278,
+      "lon": -75.24389,
+      "lines": ["AIR"],
+      "platformIds": ["90405"],
+      "departureRouteIds": ["AIR"]
+    },
+    {
+      "id": "90705",
+      "schematicId": "eddington",
+      "name": "Eddington",
+      "lat": 40.08306,
+      "lon": -74.93361,
+      "lines": ["TRE"],
+      "platformIds": ["90705"],
+      "departureRouteIds": ["TRE"]
+    },
+    {
+      "id": "90208",
+      "schematicId": "eddystone",
+      "name": "Eddystone",
+      "lat": 39.85722,
+      "lon": -75.34222,
+      "lines": ["WIL"],
+      "platformIds": ["90208"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90409",
+      "schematicId": "elkins-park",
+      "name": "Elkins Park",
+      "lat": 40.07139,
+      "lon": -75.12778,
+      "lines": ["WAR", "WTR"],
+      "platformIds": ["90409"],
+      "departureRouteIds": ["LAN", "WAR", "WTR"]
+    },
+    {
+      "id": "90301",
+      "schematicId": "elwyn",
+      "name": "Elwyn",
+      "lat": 39.9075,
+      "lon": -75.41167,
+      "lines": ["MED"],
+      "platformIds": ["90301"],
+      "departureRouteIds": ["MED"]
+    },
+    {
+      "id": "90504",
+      "schematicId": "exton",
+      "name": "Exton",
+      "lat": 40.01929,
+      "lon": -75.62171,
+      "lines": ["PAO"],
+      "platformIds": ["90504"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90407",
+      "schematicId": "fern-rock-tc",
+      "name": "Fern Rock TC",
+      "lat": 40.04055,
+      "lon": -75.13472,
+      "lines": ["LAN", "WAR", "WTR"],
+      "platformIds": ["90407"],
+      "departureRouteIds": ["LAN", "WAR", "WTR"]
+    },
+    {
+      "id": "90312",
+      "schematicId": "fernwood-yeadon",
+      "name": "Fernwood-Yeadon",
+      "lat": 39.93972,
+      "lon": -75.25584,
+      "lines": ["MED"],
+      "platformIds": ["90312"],
+      "departureRouteIds": ["MED"]
+    },
+    {
+      "id": "90214",
+      "schematicId": "folcroft",
+      "name": "Folcroft",
+      "lat": 39.90055,
+      "lon": -75.27972,
+      "lines": ["WIL"],
+      "platformIds": ["90214"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90320",
+      "schematicId": "forest-hills",
+      "name": "Forest Hills",
+      "lat": 40.12778,
+      "lon": -75.02055,
+      "lines": ["WTR"],
+      "platformIds": ["90320"],
+      "departureRouteIds": ["WTR"]
+    },
+    {
+      "id": "90525",
+      "schematicId": "fort-washington",
+      "name": "Fort Washington",
+      "lat": 40.13583,
+      "lon": -75.21222,
+      "lines": ["LAN"],
+      "platformIds": ["90525"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90532",
+      "schematicId": "fortuna",
+      "name": "Fortuna",
+      "lat": 40.25945,
+      "lon": -75.26611,
+      "lines": ["LAN"],
+      "platformIds": ["90532"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90815",
+      "schematicId": "fox-chase",
+      "name": "Fox Chase",
+      "lat": 40.07639,
+      "lon": -75.08334,
+      "lines": ["FOX"],
+      "platformIds": ["90815"],
+      "departureRouteIds": ["FOX"]
+    },
+    {
+      "id": "90713",
+      "schematicId": "germantown",
+      "name": "Germantown",
+      "lat": 40.0375,
+      "lon": -75.17167,
+      "lines": ["CHE"],
+      "platformIds": ["90713"],
+      "departureRouteIds": ["CHE"]
+    },
+    {
+      "id": "90310",
+      "schematicId": "gladstone",
+      "name": "Gladstone",
+      "lat": 39.93278,
+      "lon": -75.28222,
+      "lines": ["MED"],
+      "platformIds": ["90310"],
+      "departureRouteIds": ["MED"]
+    },
+    {
+      "id": "90213",
+      "schematicId": "glenolden",
+      "name": "Glenolden",
+      "lat": 39.89639,
+      "lon": -75.29,
+      "lines": ["WIL"],
+      "platformIds": ["90213"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90411",
+      "schematicId": "glenside",
+      "name": "Glenside",
+      "lat": 40.10139,
+      "lon": -75.15361,
+      "lines": ["LAN", "WAR"],
+      "platformIds": ["90411"],
+      "departureRouteIds": ["LAN", "WAR"]
+    },
+    {
+      "id": "90719",
+      "schematicId": "gravers",
+      "name": "Gravers",
+      "lat": 40.0775,
+      "lon": -75.20167,
+      "lines": ["CHE"],
+      "platformIds": ["90719"],
+      "departureRouteIds": ["CHE"]
+    },
+    {
+      "id": "90004",
+      "schematicId": "gray-30th-street",
+      "name": "Gray 30th Street",
+      "lat": 39.95667,
+      "lon": -75.18166,
+      "lines": [
+        "AIR",
+        "CHE",
+        "CHW",
+        "CYN",
+        "FOX",
+        "LAN",
+        "MED",
+        "NOR",
+        "PAO",
+        "TRE",
+        "WAR",
+        "WIL",
+        "WTR"
+      ],
+      "platformIds": ["90004"],
+      "departureRouteIds": [
+        "AIR",
+        "CHE",
+        "CHW",
+        "CYN",
+        "FOX",
+        "LAN",
+        "MED",
+        "NOR",
+        "PAO",
+        "TRE",
+        "WAR",
+        "WIL",
+        "WTR"
+      ]
+    },
+    {
+      "id": "90528",
+      "schematicId": "gwynedd-valley",
+      "name": "Gwynedd Valley",
+      "lat": 40.18472,
+      "lon": -75.25694,
+      "lines": ["LAN"],
+      "platformIds": ["90528"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90416",
+      "schematicId": "hatboro",
+      "name": "Hatboro",
+      "lat": 40.17611,
+      "lon": -75.1025,
+      "lines": ["WAR"],
+      "platformIds": ["90416"],
+      "departureRouteIds": ["WAR"]
+    },
+    {
+      "id": "90517",
+      "schematicId": "haverford",
+      "name": "Haverford",
+      "lat": 40.01389,
+      "lon": -75.29972,
+      "lines": ["PAO"],
+      "platformIds": ["90517"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90802",
+      "schematicId": "highland",
+      "name": "Highland",
+      "lat": 40.07056,
+      "lon": -75.21111,
+      "lines": ["CHW"],
+      "platformIds": ["90802"],
+      "departureRouteIds": ["CHW"]
+    },
+    {
+      "id": "90206",
+      "schematicId": "highland-avenue",
+      "name": "Highland Avenue",
+      "lat": 39.83361,
+      "lon": -75.39333,
+      "lines": ["WIL"],
+      "platformIds": ["90206"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90708",
+      "schematicId": "holmesburg-junction",
+      "name": "Holmesburg Junction",
+      "lat": 40.03278,
+      "lon": -75.02361,
+      "lines": ["TRE"],
+      "platformIds": ["90708"],
+      "departureRouteIds": ["TRE"]
+    },
+    {
+      "id": "90222",
+      "schematicId": "ivy-ridge",
+      "name": "Ivy Ridge",
+      "lat": 40.03417,
+      "lon": -75.23556,
+      "lines": ["NOR"],
+      "platformIds": ["90222"],
+      "departureRouteIds": ["NOR"]
+    },
+    {
+      "id": "90006",
+      "schematicId": "jefferson",
+      "name": "Jefferson",
+      "lat": 39.9525,
+      "lon": -75.15806,
+      "lines": ["AIR", "CHE", "CHW", "FOX", "LAN", "MED", "NOR", "PAO", "TRE", "WAR", "WIL", "WTR"],
+      "platformIds": ["90006"],
+      "departureRouteIds": [
+        "AIR",
+        "CHE",
+        "CHW",
+        "FOX",
+        "LAN",
+        "MED",
+        "NOR",
+        "PAO",
+        "TRE",
+        "WAR",
+        "WIL",
+        "WTR"
+      ]
+    },
+    {
+      "id": "90410",
+      "schematicId": "jenkintown-wyncote",
+      "name": "Jenkintown-Wyncote",
+      "lat": 40.09278,
+      "lon": -75.1375,
+      "lines": ["LAN", "WAR", "WTR"],
+      "platformIds": ["90410"],
+      "departureRouteIds": ["LAN", "WAR", "WTR"]
+    },
+    {
+      "id": "90324",
+      "schematicId": "langhorne",
+      "name": "Langhorne",
+      "lat": 40.16083,
+      "lon": -74.9125,
+      "lines": ["WTR"],
+      "platformIds": ["90324"],
+      "departureRouteIds": ["WTR"]
+    },
+    {
+      "id": "90531",
+      "schematicId": "lansdale",
+      "name": "Lansdale",
+      "lat": 40.24278,
+      "lon": -75.285,
+      "lines": ["LAN"],
+      "platformIds": ["90531"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90311",
+      "schematicId": "lansdowne",
+      "name": "Lansdowne",
+      "lat": 39.9375,
+      "lon": -75.27084,
+      "lines": ["MED"],
+      "platformIds": ["90311"],
+      "departureRouteIds": ["MED"]
+    },
+    {
+      "id": "90812",
+      "schematicId": "lawndale",
+      "name": "Lawndale",
+      "lat": 40.05139,
+      "lon": -75.10306,
+      "lines": ["FOX"],
+      "platformIds": ["90812"],
+      "departureRouteIds": ["FOX"]
+    },
+    {
+      "id": "90702",
+      "schematicId": "levittown",
+      "name": "Levittown",
+      "lat": 40.14028,
+      "lon": -74.81695,
+      "lines": ["TRE"],
+      "platformIds": ["90702"],
+      "departureRouteIds": ["TRE"]
+    },
+    {
+      "id": "90534",
+      "schematicId": "link-belt",
+      "name": "Link Belt",
+      "lat": 40.27389,
+      "lon": -75.24667,
+      "lines": ["LAN"],
+      "platformIds": ["90534"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90227",
+      "schematicId": "main-st",
+      "name": "Main St",
+      "lat": 40.11722,
+      "lon": -75.34861,
+      "lines": ["NOR"],
+      "platformIds": ["90227"],
+      "departureRouteIds": ["NOR"]
+    },
+    {
+      "id": "90505",
+      "schematicId": "malvern",
+      "name": "Malvern",
+      "lat": 40.03639,
+      "lon": -75.51556,
+      "lines": ["PAO"],
+      "platformIds": ["90505"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90221",
+      "schematicId": "manayunk",
+      "name": "Manayunk",
+      "lat": 40.02694,
+      "lon": -75.225,
+      "lines": ["NOR"],
+      "platformIds": ["90221"],
+      "departureRouteIds": ["NOR"]
+    },
+    {
+      "id": "90205",
+      "schematicId": "marcus-hook",
+      "name": "Marcus Hook",
+      "lat": 39.82167,
+      "lon": -75.41944,
+      "lines": ["WIL"],
+      "platformIds": ["90205"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90317",
+      "schematicId": "meadowbrook",
+      "name": "Meadowbrook",
+      "lat": 40.11139,
+      "lon": -75.0925,
+      "lines": ["WTR"],
+      "platformIds": ["90317"],
+      "departureRouteIds": ["WTR"]
+    },
+    {
+      "id": "90302",
+      "schematicId": "media",
+      "name": "Media",
+      "lat": 39.91444,
+      "lon": -75.395,
+      "lines": ["MED"],
+      "platformIds": ["90302"],
+      "departureRouteIds": ["MED"]
+    },
+    {
+      "id": "90408",
+      "schematicId": "melrose-park",
+      "name": "Melrose Park",
+      "lat": 40.05944,
+      "lon": -75.12917,
+      "lines": ["WAR", "WTR"],
+      "platformIds": ["90408"],
+      "departureRouteIds": ["LAN", "WAR", "WTR"]
+    },
+    {
+      "id": "90521",
+      "schematicId": "merion",
+      "name": "Merion",
+      "lat": 39.99861,
+      "lon": -75.25139,
+      "lines": ["PAO"],
+      "platformIds": ["90521"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90223",
+      "schematicId": "miquon",
+      "name": "Miquon",
+      "lat": 40.05861,
+      "lon": -75.26639,
+      "lines": ["NOR"],
+      "platformIds": ["90223"],
+      "departureRouteIds": ["NOR"]
+    },
+    {
+      "id": "90306",
+      "schematicId": "morton",
+      "name": "Morton",
+      "lat": 39.90778,
+      "lon": -75.32889,
+      "lines": ["MED"],
+      "platformIds": ["90306"],
+      "departureRouteIds": ["MED"]
+    },
+    {
+      "id": "90717",
+      "schematicId": "mount-airy",
+      "name": "Mount Airy",
+      "lat": 40.06528,
+      "lon": -75.19083,
+      "lines": ["CHE"],
+      "platformIds": ["90717"],
+      "departureRouteIds": ["CHE"]
+    },
+    {
+      "id": "90303",
+      "schematicId": "moylan-rose-valley",
+      "name": "Moylan-Rose Valley",
+      "lat": 39.90611,
+      "lon": -75.38861,
+      "lines": ["MED"],
+      "platformIds": ["90303"],
+      "departureRouteIds": ["MED"]
+    },
+    {
+      "id": "90520",
+      "schematicId": "narberth",
+      "name": "Narberth",
+      "lat": 40.00472,
+      "lon": -75.26139,
+      "lines": ["PAO"],
+      "platformIds": ["90520"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90323",
+      "schematicId": "neshaminy-falls",
+      "name": "Neshaminy Falls",
+      "lat": 40.14695,
+      "lon": -74.96167,
+      "lines": ["WTR"],
+      "platformIds": ["90323"],
+      "departureRouteIds": ["WTR"]
+    },
+    {
+      "id": "90536",
+      "schematicId": "new-britain",
+      "name": "New Britain",
+      "lat": 40.2975,
+      "lon": -75.17973,
+      "lines": ["LAN"],
+      "platformIds": ["90536"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90201",
+      "schematicId": "newark-de",
+      "name": "Newark, DE",
+      "lat": 39.66969,
+      "lon": -75.75351,
+      "lines": ["WIL"],
+      "platformIds": ["90201"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90315",
+      "schematicId": "noble",
+      "name": "Noble",
+      "lat": 40.10444,
+      "lon": -75.12417,
+      "lines": ["WTR"],
+      "platformIds": ["90315"],
+      "departureRouteIds": ["WTR"]
+    },
+    {
+      "id": "90228",
+      "schematicId": "norristown-elm-street",
+      "name": "Norristown Elm Street",
+      "lat": 40.12083,
+      "lon": -75.345,
+      "lines": ["NOR"],
+      "platformIds": ["90228"],
+      "departureRouteIds": ["NOR"]
+    },
+    {
+      "id": "90226",
+      "schematicId": "norristown-tc",
+      "name": "Norristown TC",
+      "lat": 40.11278,
+      "lon": -75.34417,
+      "lines": ["NOR"],
+      "platformIds": ["90226"],
+      "departureRouteIds": ["NOR"]
+    },
+    {
+      "id": "90008",
+      "schematicId": "north-broad",
+      "name": "North Broad",
+      "lat": 39.99222,
+      "lon": -75.15389,
+      "lines": ["LAN", "NOR"],
+      "platformIds": ["90008"],
+      "departureRouteIds": ["LAN", "NOR"]
+    },
+    {
+      "id": "90523",
+      "schematicId": "north-hills",
+      "name": "North Hills",
+      "lat": 40.11195,
+      "lon": -75.16944,
+      "lines": ["LAN"],
+      "platformIds": ["90523"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90711",
+      "schematicId": "north-philadelphia-amtrak",
+      "name": "North Philadelphia Amtrak",
+      "lat": 39.99678,
+      "lon": -75.15511,
+      "lines": ["TRE"],
+      "platformIds": ["90711"],
+      "departureRouteIds": ["TRE"]
+    },
+    {
+      "id": "90810",
+      "schematicId": "north-philadelphia-septa",
+      "name": "North Philadelphia SEPTA",
+      "lat": 39.99778,
+      "lon": -75.15639,
+      "lines": ["CHW"],
+      "platformIds": ["90810"],
+      "departureRouteIds": ["CHW"]
+    },
+    {
+      "id": "90529",
+      "schematicId": "north-wales",
+      "name": "North Wales",
+      "lat": 40.21417,
+      "lon": -75.27722,
+      "lines": ["LAN"],
+      "platformIds": ["90529"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90212",
+      "schematicId": "norwood",
+      "name": "Norwood",
+      "lat": 39.89167,
+      "lon": -75.30167,
+      "lines": ["WIL"],
+      "platformIds": ["90212"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90811",
+      "schematicId": "olney",
+      "name": "Olney",
+      "lat": 40.03333,
+      "lon": -75.12278,
+      "lines": ["FOX"],
+      "platformIds": ["90811"],
+      "departureRouteIds": ["FOX"]
+    },
+    {
+      "id": "90524",
+      "schematicId": "oreland",
+      "name": "Oreland",
+      "lat": 40.11833,
+      "lon": -75.18389,
+      "lines": ["LAN"],
+      "platformIds": ["90524"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90522",
+      "schematicId": "overbrook",
+      "name": "Overbrook",
+      "lat": 39.98944,
+      "lon": -75.24944,
+      "lines": ["PAO"],
+      "platformIds": ["90522"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90506",
+      "schematicId": "paoli",
+      "name": "Paoli",
+      "lat": 40.04276,
+      "lon": -75.48376,
+      "lines": ["PAO"],
+      "platformIds": ["90506"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90527",
+      "schematicId": "penllyn",
+      "name": "Penllyn",
+      "lat": 40.17,
+      "lon": -75.24416,
+      "lines": ["LAN"],
+      "platformIds": ["90527"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90406",
+      "schematicId": "penn-medicine",
+      "name": "Penn Medicine",
+      "lat": 39.94806,
+      "lon": -75.19028,
+      "lines": ["AIR", "MED", "NOR", "WIL"],
+      "platformIds": ["90406"],
+      "departureRouteIds": ["AIR", "LAN", "MED", "NOR", "WIL", "WTR"]
+    },
+    {
+      "id": "90530",
+      "schematicId": "pennbrook",
+      "name": "Pennbrook",
+      "lat": 40.23028,
+      "lon": -75.28167,
+      "lines": ["LAN"],
+      "platformIds": ["90530"],
+      "departureRouteIds": ["LAN"]
+    },
+    {
+      "id": "90319",
+      "schematicId": "philmont",
+      "name": "Philmont",
+      "lat": 40.12194,
+      "lon": -75.04361,
+      "lines": ["WTR"],
+      "platformIds": ["90319"],
+      "departureRouteIds": ["WTR"]
+    },
+    {
+      "id": "90308",
+      "schematicId": "primos",
+      "name": "Primos",
+      "lat": 39.92167,
+      "lon": -75.29833,
+      "lines": ["MED"],
+      "platformIds": ["90308"],
+      "departureRouteIds": ["MED"]
+    },
+    {
+      "id": "90211",
+      "schematicId": "prospect-park",
+      "name": "Prospect Park",
+      "lat": 39.88833,
+      "lon": -75.30889,
+      "lines": ["WIL"],
+      "platformIds": ["90211"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90809",
+      "schematicId": "queen-lane",
+      "name": "Queen Lane",
+      "lat": 40.02333,
+      "lon": -75.17805,
+      "lines": ["CHW"],
+      "platformIds": ["90809"],
+      "departureRouteIds": ["CHW"]
+    },
+    {
+      "id": "90513",
+      "schematicId": "radnor",
+      "name": "Radnor",
+      "lat": 40.04472,
+      "lon": -75.35889,
+      "lines": ["PAO"],
+      "platformIds": ["90513"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90804",
+      "schematicId": "richard-allen-lane",
+      "name": "Richard Allen Lane",
+      "lat": 40.0575,
+      "lon": -75.19473,
+      "lines": ["CHW"],
+      "platformIds": ["90804"],
+      "departureRouteIds": ["CHW"]
+    },
+    {
+      "id": "90210",
+      "schematicId": "ridley-park",
+      "name": "Ridley Park",
+      "lat": 39.88055,
+      "lon": -75.32222,
+      "lines": ["WIL"],
+      "platformIds": ["90210"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90515",
+      "schematicId": "rosemont",
+      "name": "Rosemont",
+      "lat": 40.02778,
+      "lon": -75.32667,
+      "lines": ["PAO"],
+      "platformIds": ["90515"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90413",
+      "schematicId": "roslyn",
+      "name": "Roslyn",
+      "lat": 40.12083,
+      "lon": -75.13416,
+      "lines": ["WAR"],
+      "platformIds": ["90413"],
+      "departureRouteIds": ["WAR"]
+    },
+    {
+      "id": "90316",
+      "schematicId": "rydal",
+      "name": "Rydal",
+      "lat": 40.1075,
+      "lon": -75.11056,
+      "lines": ["WTR"],
+      "platformIds": ["90316"],
+      "departureRouteIds": ["WTR"]
+    },
+    {
+      "id": "90814",
+      "schematicId": "ryers",
+      "name": "Ryers",
+      "lat": 40.06417,
+      "lon": -75.08639,
+      "lines": ["FOX"],
+      "platformIds": ["90814"],
+      "departureRouteIds": ["FOX"]
+    },
+    {
+      "id": "90307",
+      "schematicId": "secane",
+      "name": "Secane",
+      "lat": 39.91583,
+      "lon": -75.30972,
+      "lines": ["MED"],
+      "platformIds": ["90307"],
+      "departureRouteIds": ["MED"]
+    },
+    {
+      "id": "90716",
+      "schematicId": "sedgwick",
+      "name": "Sedgwick",
+      "lat": 40.06278,
+      "lon": -75.18528,
+      "lines": ["CHE"],
+      "platformIds": ["90716"],
+      "departureRouteIds": ["CHE"]
+    },
+    {
+      "id": "90215",
+      "schematicId": "sharon-hill",
+      "name": "Sharon Hill",
+      "lat": 39.90445,
+      "lon": -75.27084,
+      "lines": ["WIL"],
+      "platformIds": ["90215"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90321",
+      "schematicId": "somerton",
+      "name": "Somerton",
+      "lat": 40.13055,
+      "lon": -75.01195,
+      "lines": ["WTR"],
+      "platformIds": ["90321"],
+      "departureRouteIds": ["WTR"]
+    },
+    {
+      "id": "90224",
+      "schematicId": "spring-mill",
+      "name": "Spring Mill",
+      "lat": 40.07417,
+      "lon": -75.28611,
+      "lines": ["NOR"],
+      "platformIds": ["90224"],
+      "departureRouteIds": ["NOR"]
+    },
+    {
+      "id": "90512",
+      "schematicId": "st-davids",
+      "name": "St. Davids",
+      "lat": 40.04389,
+      "lon": -75.3725,
+      "lines": ["PAO"],
+      "platformIds": ["90512"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90803",
+      "schematicId": "st-martins",
+      "name": "St. Martins",
+      "lat": 40.06583,
+      "lon": -75.20444,
+      "lines": ["CHW"],
+      "platformIds": ["90803"],
+      "departureRouteIds": ["CHW"]
+    },
+    {
+      "id": "90715",
+      "schematicId": "stenton",
+      "name": "Stenton",
+      "lat": 40.06055,
+      "lon": -75.17861,
+      "lines": ["CHE"],
+      "platformIds": ["90715"],
+      "departureRouteIds": ["CHE"]
+    },
+    {
+      "id": "90510",
+      "schematicId": "strafford",
+      "name": "Strafford",
+      "lat": 40.04945,
+      "lon": -75.40305,
+      "lines": ["PAO"],
+      "platformIds": ["90510"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90005",
+      "schematicId": "suburban",
+      "name": "Suburban",
+      "lat": 39.95389,
+      "lon": -75.16778,
+      "lines": [
+        "AIR",
+        "CHE",
+        "CHW",
+        "CYN",
+        "FOX",
+        "LAN",
+        "MED",
+        "NOR",
+        "PAO",
+        "TRE",
+        "WAR",
+        "WIL",
+        "WTR"
+      ],
+      "platformIds": ["90005"],
+      "departureRouteIds": [
+        "AIR",
+        "CHE",
+        "CHW",
+        "CYN",
+        "FOX",
+        "LAN",
+        "MED",
+        "NOR",
+        "PAO",
+        "TRE",
+        "WAR",
+        "WIL",
+        "WTR"
+      ]
+    },
+    {
+      "id": "90305",
+      "schematicId": "swarthmore",
+      "name": "Swarthmore",
+      "lat": 39.90222,
+      "lon": -75.35083,
+      "lines": ["MED"],
+      "platformIds": ["90305"],
+      "departureRouteIds": ["MED"]
+    },
+    {
+      "id": "90709",
+      "schematicId": "tacony",
+      "name": "Tacony",
+      "lat": 40.02333,
+      "lon": -75.03889,
+      "lines": ["TRE"],
+      "platformIds": ["90709"],
+      "departureRouteIds": ["TRE"]
+    },
+    {
+      "id": "90007",
+      "schematicId": "temple-university",
+      "name": "Temple University",
+      "lat": 39.98139,
+      "lon": -75.14944,
+      "lines": ["AIR", "CHE", "CHW", "FOX", "LAN", "MED", "NOR", "PAO", "TRE", "WAR", "WIL", "WTR"],
+      "platformIds": ["90007"],
+      "departureRouteIds": [
+        "AIR",
+        "CHE",
+        "CHW",
+        "FOX",
+        "LAN",
+        "MED",
+        "NOR",
+        "PAO",
+        "TRE",
+        "WAR",
+        "WIL",
+        "WTR"
+      ]
+    },
+    {
+      "id": "90404",
+      "schematicId": "terminal-a",
+      "name": "Terminal A",
+      "lat": 39.87611,
+      "lon": -75.24528,
+      "lines": ["AIR"],
+      "platformIds": ["90404"],
+      "departureRouteIds": ["AIR"]
+    },
+    {
+      "id": "90403",
+      "schematicId": "terminal-b",
+      "name": "Terminal B",
+      "lat": 39.87722,
+      "lon": -75.24139,
+      "lines": ["AIR"],
+      "platformIds": ["90403"],
+      "departureRouteIds": ["AIR"]
+    },
+    {
+      "id": "90402",
+      "schematicId": "terminals-c-d",
+      "name": "Terminals C & D",
+      "lat": 39.87806,
+      "lon": -75.24,
+      "lines": ["AIR"],
+      "platformIds": ["90402"],
+      "departureRouteIds": ["AIR"]
+    },
+    {
+      "id": "90401",
+      "schematicId": "terminals-e-f",
+      "name": "Terminals E & F",
+      "lat": 39.87944,
+      "lon": -75.23972,
+      "lines": ["AIR"],
+      "platformIds": ["90401"],
+      "departureRouteIds": ["AIR"]
+    },
+    {
+      "id": "90501",
+      "schematicId": "thorndale",
+      "name": "Thorndale",
+      "lat": 39.99278,
+      "lon": -75.76361,
+      "lines": ["PAO"],
+      "platformIds": ["90501"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90707",
+      "schematicId": "torresdale",
+      "name": "Torresdale",
+      "lat": 40.05444,
+      "lon": -74.98444,
+      "lines": ["TRE"],
+      "platformIds": ["90707"],
+      "departureRouteIds": ["TRE"]
+    },
+    {
+      "id": "90701",
+      "schematicId": "trenton-tc",
+      "name": "Trenton TC",
+      "lat": 40.21851,
+      "lon": -74.75393,
+      "lines": ["TRE"],
+      "platformIds": ["90701"],
+      "departureRouteIds": ["TRE"]
+    },
+    {
+      "id": "90322",
+      "schematicId": "trevose",
+      "name": "Trevose",
+      "lat": 40.14028,
+      "lon": -74.9825,
+      "lines": ["WTR"],
+      "platformIds": ["90322"],
+      "departureRouteIds": ["WTR"]
+    },
+    {
+      "id": "90807",
+      "schematicId": "tulpehocken",
+      "name": "Tulpehocken",
+      "lat": 40.03528,
+      "lon": -75.18694,
+      "lines": ["CHW"],
+      "platformIds": ["90807"],
+      "departureRouteIds": ["CHW"]
+    },
+    {
+      "id": "90806",
+      "schematicId": "upsal",
+      "name": "Upsal",
+      "lat": 40.0425,
+      "lon": -75.19,
+      "lines": ["CHW"],
+      "platformIds": ["90806"],
+      "departureRouteIds": ["CHW"]
+    },
+    {
+      "id": "90514",
+      "schematicId": "villanova",
+      "name": "Villanova",
+      "lat": 40.03833,
+      "lon": -75.34167,
+      "lines": ["PAO"],
+      "platformIds": ["90514"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90304",
+      "schematicId": "wallingford",
+      "name": "Wallingford",
+      "lat": 39.90361,
+      "lon": -75.37194,
+      "lines": ["MED"],
+      "platformIds": ["90304"],
+      "departureRouteIds": ["MED"]
+    },
+    {
+      "id": "90417",
+      "schematicId": "warminster",
+      "name": "Warminster",
+      "lat": 40.19528,
+      "lon": -75.08916,
+      "lines": ["WAR"],
+      "platformIds": ["90417"],
+      "departureRouteIds": ["WAR"]
+    },
+    {
+      "id": "90714",
+      "schematicId": "washington-lane",
+      "name": "Washington Lane",
+      "lat": 40.05083,
+      "lon": -75.17139,
+      "lines": ["CHE"],
+      "platformIds": ["90714"],
+      "departureRouteIds": ["CHE"]
+    },
+    {
+      "id": "90300",
+      "schematicId": "wawa",
+      "name": "Wawa",
+      "lat": 39.90068,
+      "lon": -75.45856,
+      "lines": ["MED"],
+      "platformIds": ["90300"],
+      "departureRouteIds": ["MED"]
+    },
+    {
+      "id": "90511",
+      "schematicId": "wayne",
+      "name": "Wayne",
+      "lat": 40.04583,
+      "lon": -75.38667,
+      "lines": ["PAO"],
+      "platformIds": ["90511"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90009",
+      "schematicId": "wayne-junction",
+      "name": "Wayne Junction",
+      "lat": 40.02222,
+      "lon": -75.16,
+      "lines": ["CHE", "FOX", "LAN", "WAR"],
+      "platformIds": ["90009"],
+      "departureRouteIds": ["CHE", "FOX", "LAN", "WAR"]
+    },
+    {
+      "id": "90327",
+      "schematicId": "west-trenton",
+      "name": "West Trenton",
+      "lat": 40.25778,
+      "lon": -74.81528,
+      "lines": ["WTR"],
+      "platformIds": ["90327"],
+      "departureRouteIds": ["WTR"]
+    },
+    {
+      "id": "90503",
+      "schematicId": "whitford",
+      "name": "Whitford",
+      "lat": 40.01472,
+      "lon": -75.63805,
+      "lines": ["PAO"],
+      "platformIds": ["90503"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90415",
+      "schematicId": "willow-grove",
+      "name": "Willow Grove",
+      "lat": 40.14389,
+      "lon": -75.11417,
+      "lines": ["WAR"],
+      "platformIds": ["90415"],
+      "departureRouteIds": ["WAR"]
+    },
+    {
+      "id": "90203",
+      "schematicId": "wilmington-de",
+      "name": "Wilmington, DE",
+      "lat": 39.73726,
+      "lon": -75.55109,
+      "lines": ["WIL"],
+      "platformIds": ["90203"],
+      "departureRouteIds": ["WIL"]
+    },
+    {
+      "id": "90220",
+      "schematicId": "wissahickon",
+      "name": "Wissahickon",
+      "lat": 40.01667,
+      "lon": -75.21028,
+      "lines": ["NOR"],
+      "platformIds": ["90220"],
+      "departureRouteIds": ["NOR"]
+    },
+    {
+      "id": "90712",
+      "schematicId": "wister",
+      "name": "Wister",
+      "lat": 40.03611,
+      "lon": -75.16111,
+      "lines": ["CHE"],
+      "platformIds": ["90712"],
+      "departureRouteIds": ["CHE"]
+    },
+    {
+      "id": "90325",
+      "schematicId": "woodbourne",
+      "name": "Woodbourne",
+      "lat": 40.1925,
+      "lon": -74.88917,
+      "lines": ["WTR"],
+      "platformIds": ["90325"],
+      "departureRouteIds": ["WTR"]
+    },
+    {
+      "id": "90718",
+      "schematicId": "wyndmoor",
+      "name": "Wyndmoor",
+      "lat": 40.07333,
+      "lon": -75.19666,
+      "lines": ["CHE"],
+      "platformIds": ["90718"],
+      "departureRouteIds": ["CHE"]
+    },
+    {
+      "id": "90003",
+      "schematicId": "wynnefield-avenue",
+      "name": "Wynnefield Avenue",
+      "lat": 39.99,
+      "lon": -75.22556,
+      "lines": ["CYN"],
+      "platformIds": ["90003"],
+      "departureRouteIds": ["CYN"]
+    },
+    {
+      "id": "90519",
+      "schematicId": "wynnewood",
+      "name": "Wynnewood",
+      "lat": 40.00278,
+      "lon": -75.2725,
+      "lines": ["PAO"],
+      "platformIds": ["90519"],
+      "departureRouteIds": ["PAO"]
+    },
+    {
+      "id": "90326",
+      "schematicId": "yardley",
+      "name": "Yardley",
+      "lat": 40.23528,
+      "lon": -74.83056,
+      "lines": ["WTR"],
+      "platformIds": ["90326"],
+      "departureRouteIds": ["WTR"]
+    }
+  ]
+}

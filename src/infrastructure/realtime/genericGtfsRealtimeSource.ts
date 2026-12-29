@@ -7,6 +7,7 @@ import { createHubupRealtimeSource } from "./hubup/hubupSource";
 import { createZenbusRealtimeSource } from "./zenbus/zenbusSource";
 import { createArrivalPagesRealtimeSource } from "./arrivalPages";
 import { createRouteStopEtasRealtimeSource } from "./routeStopEtas";
+import { createCoachTrackerRealtimeSource } from "./coachTracker/coachTrackerSource";
 import { createInfoWebRealtimeSource } from "./infoweb/infowebSource";
 import { createTripSparkRealtimeSource } from "./tripspark/tripsparkSource";
 import { createBusTimeRealtimeSource } from "./bustime/bustimeSource";
@@ -60,6 +61,7 @@ import { createTsimobileRealtimeSource } from "./tsimobile/tsimobileSource";
 import { createTrainMapRealtimeSource } from "./trainMap/trainMapSource";
 import { createStationTimetablesRealtimeSource } from "./stationTimetables/stationTimetablesSource";
 import { createFerrySailingRealtimeSource } from "./ferrySailings/ferrySailingSource";
+import { createVesselSailingsRealtimeSource } from "./ferrySailings/vesselSailingsSource";
 import { resolveNetworkDocumentFeed } from "~/domain/realtimeFeedRouting";
 import { logger } from "~/infrastructure/logging/logger";
 
@@ -75,6 +77,7 @@ export interface GenericGtfsRealtimeSourceOptions {
   readonly getRoutesForTrips?: TripRouteLookup;
   readonly getTripTerminals?: import("~/domain/surface/boarding").TripTerminalLookup;
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
+  readonly getBlockRuns?: import("~/domain/surface/boarding").BlockRunLookup;
   readonly agencyId: string;
   readonly feeds: readonly RealtimeFeedConfig[];
   readonly fetch: typeof fetch;
@@ -232,6 +235,8 @@ export function createGenericGtfsRealtimeSource(
     return createTripSparkRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "infoweb")
     return createInfoWebRealtimeSource({ ...opts, feed: networkFeed });
+  if (networkFeed?.kind === "coachtracker_boards")
+    return createCoachTrackerRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "arrival_pages")
     return createArrivalPagesRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "route_stop_etas")
@@ -258,6 +263,8 @@ export function createGenericGtfsRealtimeSource(
     return createStationTimetablesRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "ferry_sailing_boards")
     return createFerrySailingRealtimeSource({ ...opts, feed: networkFeed });
+  if (networkFeed?.kind === "ferry_vessel_sailings")
+    return createVesselSailingsRealtimeSource({ ...opts, feed: networkFeed });
   const swiftly = opts.feeds.find((feed) => feed.kind === "swiftly");
   if (swiftly) return createSwiftlyRealtimeSource({ ...opts, feed: swiftly });
   const mappedFeeds = opts.feeds.filter(
@@ -266,8 +273,19 @@ export function createGenericGtfsRealtimeSource(
       feed.responseMapping !== undefined &&
       feed.method !== "POST",
   );
-  if (mappedFeeds.length && mappedFeeds.length === opts.feeds.length)
-    return createMappedDeparturesSource(opts, mappedFeeds);
+  if (mappedFeeds.length) {
+    const vehicleOnlyFeeds = opts.feeds.filter((feed) => feed.kind === "vehicle_positions");
+    if (mappedFeeds.length + vehicleOnlyFeeds.length === opts.feeds.length) {
+      const boards = createMappedDeparturesSource(opts, mappedFeeds);
+      if (!vehicleOnlyFeeds.length) return boards;
+      const vehicles = createGenericGtfsRealtimeSource({ ...opts, feeds: vehicleOnlyFeeds });
+      // Route tracking alone needs vehicles, so a board never waits for them.
+      return {
+        fetchRealtime: (topology, options) =>
+          (options?.vehiclesOnly ? vehicles : boards).fetchRealtime(topology, options),
+      };
+    }
+  }
   const agencyId = opts.agencyId;
   const now = opts.now ?? (() => Date.now());
 
@@ -362,6 +380,7 @@ export function createGenericGtfsRealtimeSource(
           ...opts,
           now,
           routeIds: expandRouteFilter(options?.routeIds, opts.routeLineMap),
+          stopIds: options?.stopIds,
         }).pipe(
           Effect.bind("tracked", () =>
             trackedTrips && dropsScheduleOnlyPredictions(feed)
@@ -469,12 +488,18 @@ export function createGenericGtfsRealtimeSource(
     getSecret: opts.getSecret,
     devProxyOrigin: opts.devProxyOrigin,
   };
+  const tripTimeouts = tripFeeds.flatMap((feed) => feed.requestTimeoutMs ?? []);
+  const tripKernelOptions = {
+    ...kernelOptions,
+    ...(tripTimeouts.length > 0 ? { timeoutMs: Math.max(...tripTimeouts) } : {}),
+  };
 
   return {
     fetchRealtime: (topology: StaticSnapshot, options) =>
       Effect.gen(function* () {
         if (
-          (vehicleFeeds.length === 0 || tripFeeds.length === 0) &&
+          tripFeeds.length === 0 &&
+          (vehicleFeeds.length === 0 || !options?.vehiclesOnly) &&
           nextBusFeeds.length === 0 &&
           tmixFeeds.length === 0 &&
           boardFeeds.length === 0
@@ -540,7 +565,7 @@ export function createGenericGtfsRealtimeSource(
                     }),
                 )
                 .map((feed) => decodeFeed(feed, "trip", options, trackedTrips, vehicleSequences)),
-              kernelOptions,
+              tripKernelOptions,
             ),
             // Read alongside the trip feed, so cancellations add no round trip.
             fetchCancelledTripIds(
@@ -699,7 +724,10 @@ export function createGenericGtfsRealtimeSource(
           nextBusSnapshot?.arrivalsAvailable === true ||
           tmixSnapshot?.arrivalsAvailable === true;
 
-        if (needsVehicles && !vehiclesAvailable) {
+        // An agency that declares only trip updates has no positions to miss.
+        const declaresVehicles =
+          vehicleFeeds.length > 0 || nextBusFeeds.length > 0 || tmixFeeds.length > 0;
+        if (needsVehicles && declaresVehicles && !vehiclesAvailable) {
           return yield* Effect.fail(
             vehicleError ??
               nextBusFailure ??

@@ -1,14 +1,16 @@
 import type { AgencyAlert, AgencySnapshot } from "~/agencies/types";
 
 /**
- * Merged source IDs, severe copies, unresolved trips, rule raises, fixed routes, whole modes, closed
- * days and wording in other languages only steer pushes, so they never leave the server.
+ * Merged source IDs, severe copies, unresolved trips, unknown lines, rule raises, fixed routes, whole
+ * modes, closed days, shared wording and wording in other languages only steer pushes, so they never
+ * leave the server.
  */
 export function toClientAlert({
   mergedAlertIds: _ids,
   copyIds: _copyIds,
   severeCopies: _copies,
   unresolvedTrips: _trips,
+  hasUnknownLines: _unknownLines,
   raisedFrom: _raised,
   routesFixed: _fixed,
   wholeModes: _wholeModes,
@@ -31,13 +33,18 @@ export function toWireSnapshot(snapshot: AgencySnapshot): AgencySnapshot {
   const wholeRouteIds = snapshot.alerts.flatMap(({ id, wholeRouteIds: routeIds }) =>
     routeIds ? [{ alertId: id, routeIds }] : [],
   );
-  const hasSideKeys = copyStationScopes.length > 0 || wholeRouteIds.length > 0;
+  const stopClosureAlertIds = snapshot.alerts.flatMap(({ id, onlyClosesStop }) =>
+    onlyClosesStop ? [id] : [],
+  );
+  const hasSideKeys =
+    copyStationScopes.length > 0 || wholeRouteIds.length > 0 || stopClosureAlertIds.length > 0;
   const hasServerFields = snapshot.alerts.some(
     (alert) =>
       alert.mergedAlertIds ||
       alert.copyIds ||
       alert.severeCopies ||
       alert.unresolvedTrips ||
+      alert.hasUnknownLines ||
       alert.raisedFrom ||
       alert.routesFixed ||
       alert.wholeModes ||
@@ -49,10 +56,12 @@ export function toWireSnapshot(snapshot: AgencySnapshot): AgencySnapshot {
   return {
     ...snapshot,
     alerts: snapshot.alerts.map(
-      ({ copyStationScopes: _scopes, wholeRouteIds: _routes, ...alert }) => toClientAlert(alert),
+      ({ copyStationScopes: _scopes, wholeRouteIds: _routes, onlyClosesStop: _stop, ...alert }) =>
+        toClientAlert(alert),
     ),
     ...(copyStationScopes.length > 0 ? { copyStationScopes } : {}),
     ...(wholeRouteIds.length > 0 ? { wholeRouteIds } : {}),
+    ...(stopClosureAlertIds.length > 0 ? { stopClosureAlertIds } : {}),
   };
 }
 
@@ -68,9 +77,10 @@ function valuesByAlert<Value>(
 export function fromWireSnapshot({
   copyStationScopes,
   wholeRouteIds,
+  stopClosureAlertIds,
   ...snapshot
 }: AgencySnapshot): AgencySnapshot {
-  if (!copyStationScopes && !wholeRouteIds) return snapshot;
+  if (!copyStationScopes && !wholeRouteIds && !stopClosureAlertIds) return snapshot;
   const scopesByAlert = valuesByAlert(
     (copyStationScopes ?? []).map(({ alertId, scopes }) => ({ alertId, values: scopes })),
   );
@@ -82,11 +92,13 @@ export function fromWireSnapshot({
     alerts: snapshot.alerts.map((alert) => {
       const scopes = scopesByAlert.get(alert.id);
       const routeIds = routesByAlert.get(alert.id);
-      return scopes || routeIds
+      const onlyClosesStop = stopClosureAlertIds?.includes(alert.id);
+      return scopes || routeIds || onlyClosesStop
         ? {
             ...alert,
             ...(scopes ? { copyStationScopes: scopes } : {}),
             ...(routeIds ? { wholeRouteIds: routeIds } : {}),
+            ...(onlyClosesStop ? { onlyClosesStop: true as const } : {}),
           }
         : alert;
     }),

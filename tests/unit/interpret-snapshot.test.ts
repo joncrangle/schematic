@@ -22,6 +22,7 @@ import {
   getStationOverallStatus,
   stationRoutes,
 } from "~/domain/stationAlerts";
+import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { surfaceAlertLabel } from "~/domain/surface/surfaceAlerts";
 import { decodeGtfsRealtimeSync } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { encodeAlertEntity, encodeFeed } from "../helpers/gtfs-rt-binary";
@@ -97,6 +98,17 @@ function interpretFixtureAlert(
     schematic: railSchematic,
   });
 }
+
+it("doesn't title a notice with a headline that only says Message", () => {
+  const titled = (headline: string) =>
+    decodeGtfsRealtimeSync(
+      encodeFeed(NOW / 1000, [
+        encodeAlertEntity({ id: "a", selectors: [{ routeId: "19" }], effect: 8, headline }),
+      ]),
+    ).alerts[0]?.title;
+  expect(titled("Message")).toBe(PLACEHOLDER_ALERT_TITLE);
+  expect(titled("Message to Route 19 riders")).toBe("Message to Route 19 riders");
+});
 
 describe("a detour onto temporary stops", () => {
   const detour = (affectedStations: string[], overrides: Partial<GenericAlert> = {}) => ({

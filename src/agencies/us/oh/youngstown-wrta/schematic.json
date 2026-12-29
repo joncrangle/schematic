@@ -1,0 +1,770 @@
+{
+  "viewBoxWidth": 1180,
+  "viewBoxHeight": 1140,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#4E5B6F",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 380
+        },
+        {
+          "x": 600,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#D81E05",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 780,
+          "y": 600
+        },
+        {
+          "x": 920,
+          "y": 600
+        },
+        {
+          "x": 1040,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#6B3333",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 860,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#459653",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 420,
+          "y": 420
+        },
+        {
+          "x": 220,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Route 9",
+      "color": "#007A99",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 440,
+          "y": 600
+        },
+        {
+          "x": 300,
+          "y": 600
+        },
+        {
+          "x": 140,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Route 7",
+      "color": "#007DEA",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 420,
+          "y": 780
+        },
+        {
+          "x": 420,
+          "y": 920
+        },
+        {
+          "x": 560,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Route 8",
+      "color": "#7030A0",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 560,
+          "y": 780
+        },
+        {
+          "x": 560,
+          "y": 920
+        },
+        {
+          "x": 560,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#9A8F00",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 660
+        },
+        {
+          "x": 660,
+          "y": 840
+        },
+        {
+          "x": 660,
+          "y": 960
+        },
+        {
+          "x": 560,
+          "y": 1060
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "federal-station",
+      "name": "Federal Station",
+      "x": 600,
+      "y": 600,
+      "lines": ["1", "2", "3", "4", "9", "7", "8", "5"],
+      "label": {
+        "x": 624,
+        "y": 576,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "liberty-plaza",
+      "name": "Liberty Plaza",
+      "x": 600,
+      "y": 160,
+      "lines": ["1"],
+      "label": {
+        "x": 626,
+        "y": 165,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "elm-thornton",
+      "name": "Elm St & Thornton Ave",
+      "x": 600,
+      "y": 380,
+      "lines": ["1"],
+      "label": {
+        "x": 626,
+        "y": 385,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oak-hine",
+      "name": "Oak St & Hine St",
+      "x": 780,
+      "y": 600,
+      "lines": ["2"],
+      "label": {
+        "x": 780,
+        "y": 572,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mccartney-rutledge",
+      "name": "McCartney Rd & Rutledge Dr",
+      "x": 920,
+      "y": 600,
+      "lines": ["2"],
+      "label": {
+        "x": 920,
+        "y": 572,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tenney-struthers-liberty",
+      "name": "Tenney Ave & Struthers-Liberty Rd",
+      "x": 1040,
+      "y": 600,
+      "lines": ["2"],
+      "label": {
+        "x": 1040,
+        "y": 640,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wilson-center",
+      "name": "Wilson Ave & Center St",
+      "x": 760,
+      "y": 760,
+      "lines": ["3"],
+      "label": {
+        "x": 786,
+        "y": 765,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lincoln-knolls",
+      "name": "Lincoln Knolls Plaza",
+      "x": 860,
+      "y": 860,
+      "lines": ["3"],
+      "label": {
+        "x": 886,
+        "y": 865,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "steel-manhattan",
+      "name": "Steel St & Manhattan Ave",
+      "x": 420,
+      "y": 420,
+      "lines": ["4"],
+      "label": {
+        "x": 446,
+        "y": 425,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mahoning-plaza",
+      "name": "Mahoning Plaza",
+      "x": 220,
+      "y": 420,
+      "lines": ["4"],
+      "label": {
+        "x": 220,
+        "y": 392,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mahoning-eleanor",
+      "name": "Mahoning Ave & Eleanor Ave",
+      "x": 440,
+      "y": 600,
+      "lines": ["9"],
+      "label": {
+        "x": 440,
+        "y": 572,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mahoning-wickliffe",
+      "name": "Mahoning Ave & Wickliffe Circle",
+      "x": 300,
+      "y": 600,
+      "lines": ["9"],
+      "label": {
+        "x": 300,
+        "y": 640,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "austintown-walmart",
+      "name": "Austintown Walmart",
+      "x": 140,
+      "y": 600,
+      "lines": ["9"],
+      "label": {
+        "x": 140,
+        "y": 640,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "south-lucius",
+      "name": "South Ave & Lucius Ave",
+      "x": 660,
+      "y": 840,
+      "lines": ["5"],
+      "label": {
+        "x": 686,
+        "y": 845,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "market-florida",
+      "name": "Market St & Florida Ave",
+      "x": 560,
+      "y": 780,
+      "lines": ["8"],
+      "label": {
+        "x": 534,
+        "y": 785,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beeghly",
+      "name": "Akron Children's Beeghly",
+      "x": 560,
+      "y": 920,
+      "lines": ["8"],
+      "label": {
+        "x": 586,
+        "y": 925,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southern-park",
+      "name": "Southern Park Mall",
+      "x": 560,
+      "y": 1060,
+      "lines": ["7", "8", "5"],
+      "label": {
+        "x": 560,
+        "y": 1100,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "glenwood-ravenwood",
+      "name": "Glenwood Ave & Ravenwood Ave",
+      "x": 420,
+      "y": 780,
+      "lines": ["7"],
+      "label": {
+        "x": 394,
+        "y": 785,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "glenwood-cadillac",
+      "name": "Glenwood Ave & Cadillac Dr",
+      "x": 420,
+      "y": 920,
+      "lines": ["7"],
+      "label": {
+        "x": 394,
+        "y": 925,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["federal-station", "elm-thornton", "liberty-plaza"],
+    "2": ["federal-station", "oak-hine", "mccartney-rutledge", "tenney-struthers-liberty"],
+    "3": ["federal-station", "wilson-center", "lincoln-knolls"],
+    "4": ["federal-station", "steel-manhattan", "mahoning-plaza"],
+    "9": ["federal-station", "mahoning-eleanor", "mahoning-wickliffe", "austintown-walmart"],
+    "7": ["federal-station", "glenwood-ravenwood", "glenwood-cadillac", "southern-park"],
+    "8": ["federal-station", "market-florida", "beeghly", "southern-park"],
+    "5": ["federal-station", "south-lucius", "southern-park"]
+  },
+  "stationAliases": {
+    "id:540": "federal-station",
+    "id:555": "federal-station",
+    "id:556": "federal-station",
+    "id:709": "liberty-plaza",
+    "id:382": "elm-thornton",
+    "id:4022": "elm-thornton",
+    "id:3022": "oak-hine",
+    "id:3023": "oak-hine",
+    "id:1244": "mccartney-rutledge",
+    "id:1245": "mccartney-rutledge",
+    "id:4048": "mccartney-rutledge",
+    "id:4050": "mccartney-rutledge",
+    "id:1": "tenney-struthers-liberty",
+    "id:1249": "wilson-center",
+    "id:142": "wilson-center",
+    "id:31": "lincoln-knolls",
+    "id:867": "steel-manhattan",
+    "id:879": "steel-manhattan",
+    "id:997": "mahoning-plaza",
+    "id:999": "mahoning-plaza",
+    "id:1203": "mahoning-eleanor",
+    "id:873": "mahoning-eleanor",
+    "id:878": "mahoning-eleanor",
+    "id:1041": "mahoning-wickliffe",
+    "id:1043": "mahoning-wickliffe",
+    "id:1089": "austintown-walmart",
+    "id:400": "south-lucius",
+    "id:410": "south-lucius",
+    "id:3116": "market-florida",
+    "id:3127": "market-florida",
+    "id:1125": "beeghly",
+    "id:1197": "beeghly",
+    "id:650": "southern-park",
+    "id:4088": "glenwood-ravenwood",
+    "id:816": "glenwood-ravenwood",
+    "id:3102": "glenwood-cadillac",
+    "id:4097": "glenwood-cadillac"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 566,
+      "y": 260,
+      "color": "#4E5B6F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 850,
+      "y": 634,
+      "color": "#D81E05",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 844,
+      "y": 810,
+      "color": "#6B3333",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 320,
+      "y": 386,
+      "color": "#459653",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 210,
+      "y": 566,
+      "color": "#007A99",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 456,
+      "y": 976,
+      "color": "#007DEA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 526,
+      "y": 720,
+      "color": "#7030A0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 694,
+      "y": 760,
+      "color": "#9A8F00",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1180,
+      "minY": 0,
+      "maxY": 1140
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.7763,
+    "refLonEast": -80.5773,
+    "refXWest": 140,
+    "refXEast": 1040,
+    "refLatNorth": 41.1482,
+    "refLatSouth": 41.0198,
+    "refYNorth": 160,
+    "refYSouth": 1060
+  },
+  "stationIndex": [
+    {
+      "id": "beeghly",
+      "schematicId": "beeghly",
+      "name": "Akron Children's Beeghly",
+      "lat": 41.0326213989,
+      "lon": -80.6626126184,
+      "lines": ["8"],
+      "platformIds": ["1125", "1197"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "1089",
+      "schematicId": "austintown-walmart",
+      "name": "Austintown Walmart",
+      "lat": 41.0995024969,
+      "lon": -80.7762963426,
+      "lines": ["9"],
+      "platformIds": ["1089"],
+      "departureRouteIds": ["27", "9"]
+    },
+    {
+      "id": "elm-thornton",
+      "schematicId": "elm-thornton",
+      "name": "Elm St & Thornton Ave",
+      "lat": 41.1199496611,
+      "lon": -80.6452917436,
+      "lines": ["1"],
+      "platformIds": ["382", "4022"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "federal-station",
+      "schematicId": "federal-station",
+      "name": "Federal Station",
+      "lat": 41.1045097224,
+      "lon": -80.6539088664,
+      "lines": ["1", "2", "3", "4", "5", "7", "8", "9"],
+      "platformIds": ["540", "555", "556"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "25",
+        "27",
+        "28",
+        "3",
+        "4",
+        "5",
+        "56",
+        "57",
+        "6",
+        "7",
+        "8",
+        "80",
+        "9"
+      ]
+    },
+    {
+      "id": "glenwood-cadillac",
+      "schematicId": "glenwood-cadillac",
+      "name": "Glenwood Ave & Cadillac Dr",
+      "lat": 41.0368774153,
+      "lon": -80.6722391715,
+      "lines": ["7"],
+      "platformIds": ["3102", "4097"],
+      "departureRouteIds": ["25", "7"]
+    },
+    {
+      "id": "glenwood-ravenwood",
+      "schematicId": "glenwood-ravenwood",
+      "name": "Glenwood Ave & Ravenwood Ave",
+      "lat": 41.0644742917,
+      "lon": -80.6753240087,
+      "lines": ["7"],
+      "platformIds": ["4088", "816"],
+      "departureRouteIds": ["25", "7"]
+    },
+    {
+      "id": "709",
+      "schematicId": "liberty-plaza",
+      "name": "Liberty Plaza",
+      "lat": 41.1481707947,
+      "lon": -80.6625224877,
+      "lines": ["1"],
+      "platformIds": ["709"],
+      "departureRouteIds": ["1", "10", "14", "6"]
+    },
+    {
+      "id": "31",
+      "schematicId": "lincoln-knolls",
+      "name": "Lincoln Knolls Plaza",
+      "lat": 41.091328289,
+      "lon": -80.5888571481,
+      "lines": ["3"],
+      "platformIds": ["31"],
+      "departureRouteIds": ["12", "2", "3"]
+    },
+    {
+      "id": "mahoning-eleanor",
+      "schematicId": "mahoning-eleanor",
+      "name": "Mahoning Ave & Eleanor Ave",
+      "lat": 41.1020105558,
+      "lon": -80.6832648393,
+      "lines": ["9"],
+      "platformIds": ["1203", "873", "878"],
+      "departureRouteIds": ["11", "27", "4", "9"]
+    },
+    {
+      "id": "mahoning-wickliffe",
+      "schematicId": "mahoning-wickliffe",
+      "name": "Mahoning Ave & Wickliffe Circle",
+      "lat": 41.1026588665,
+      "lon": -80.7228968662,
+      "lines": ["9"],
+      "platformIds": ["1041", "1043"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "mahoning-plaza",
+      "schematicId": "mahoning-plaza",
+      "name": "Mahoning Plaza",
+      "lat": 41.1031938764,
+      "lon": -80.7083126736,
+      "lines": ["4"],
+      "platformIds": ["997", "999"],
+      "departureRouteIds": ["27", "4", "9"]
+    },
+    {
+      "id": "market-florida",
+      "schematicId": "market-florida",
+      "name": "Market St & Florida Ave",
+      "lat": 41.070227861,
+      "lon": -80.6586006433,
+      "lines": ["8"],
+      "platformIds": ["3116", "3127"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "mccartney-rutledge",
+      "schematicId": "mccartney-rutledge",
+      "name": "McCartney Rd & Rutledge Dr",
+      "lat": 41.090218667,
+      "lon": -80.598999454,
+      "lines": ["2"],
+      "platformIds": ["1244", "1245", "4048", "4050"],
+      "departureRouteIds": ["12", "2", "3"]
+    },
+    {
+      "id": "oak-hine",
+      "schematicId": "oak-hine",
+      "name": "Oak St & Hine St",
+      "lat": 41.1007561789,
+      "lon": -80.6368085226,
+      "lines": ["2"],
+      "platformIds": ["3022", "3023"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "south-lucius",
+      "schematicId": "south-lucius",
+      "name": "South Ave & Lucius Ave",
+      "lat": 41.0661325771,
+      "lon": -80.6460609448,
+      "lines": ["5"],
+      "platformIds": ["400", "410"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "650",
+      "schematicId": "southern-park",
+      "name": "Southern Park Mall",
+      "lat": 41.019803564,
+      "lon": -80.6614564724,
+      "lines": ["5", "7", "8"],
+      "platformIds": ["650"],
+      "departureRouteIds": ["25", "26", "5", "7", "8"]
+    },
+    {
+      "id": "steel-manhattan",
+      "schematicId": "steel-manhattan",
+      "name": "Steel St & Manhattan Ave",
+      "lat": 41.108265214,
+      "lon": -80.6827499914,
+      "lines": ["4"],
+      "platformIds": ["867", "879"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "1",
+      "schematicId": "tenney-struthers-liberty",
+      "name": "Tenney Ave & Struthers-Liberty Rd",
+      "lat": 41.0754636155,
+      "lon": -80.5772519325,
+      "lines": ["2"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "wilson-center",
+      "schematicId": "wilson-center",
+      "name": "Wilson Ave & Center St",
+      "lat": 41.0840408235,
+      "lon": -80.6181219755,
+      "lines": ["3"],
+      "platformIds": ["1249", "142"],
+      "departureRouteIds": ["3"]
+    }
+  ]
+}

@@ -1,0 +1,1315 @@
+{
+  "viewBoxWidth": 2660,
+  "viewBoxHeight": 1280,
+  "lines": [
+    {
+      "id": "10R",
+      "name": "10R – Pleasanton / Livermore via Stanley",
+      "color": "#EF4123",
+      "points": [
+        {
+          "x": 900,
+          "y": 460
+        },
+        {
+          "x": 960,
+          "y": 520
+        },
+        {
+          "x": 1080,
+          "y": 520
+        },
+        {
+          "x": 1140,
+          "y": 580
+        },
+        {
+          "x": 1140,
+          "y": 1020
+        },
+        {
+          "x": 1200,
+          "y": 1080
+        },
+        {
+          "x": 1620,
+          "y": 1080
+        },
+        {
+          "x": 2000,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "30R",
+      "name": "30R – Dublin / Livermore via College",
+      "color": "#00AB4E",
+      "points": [
+        {
+          "x": 540,
+          "y": 460
+        },
+        {
+          "x": 620,
+          "y": 380
+        },
+        {
+          "x": 820,
+          "y": 380
+        },
+        {
+          "x": 900,
+          "y": 460
+        },
+        {
+          "x": 980,
+          "y": 380
+        },
+        {
+          "x": 1780,
+          "y": 380
+        },
+        {
+          "x": 2000,
+          "y": 600
+        },
+        {
+          "x": 2000,
+          "y": 700
+        },
+        {
+          "x": 2080,
+          "y": 780
+        },
+        {
+          "x": 2360,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "14 – Pleasanton / Livermore via Outlets",
+      "color": "#B5343E",
+      "points": [
+        {
+          "x": 900,
+          "y": 460
+        },
+        {
+          "x": 900,
+          "y": 620
+        },
+        {
+          "x": 980,
+          "y": 700
+        },
+        {
+          "x": 2000,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "15 – Springtown",
+      "color": "#36A2A7",
+      "points": [
+        {
+          "x": 2000,
+          "y": 700
+        },
+        {
+          "x": 2200,
+          "y": 500
+        },
+        {
+          "x": 2200,
+          "y": 380
+        },
+        {
+          "x": 2300,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 – Stoneridge",
+      "color": "#397791",
+      "points": [
+        {
+          "x": 900,
+          "y": 460
+        },
+        {
+          "x": 900,
+          "y": 620
+        },
+        {
+          "x": 840,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 680
+        },
+        {
+          "x": 540,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 – Central Dublin",
+      "color": "#7B00D4",
+      "points": [
+        {
+          "x": 540,
+          "y": 460
+        },
+        {
+          "x": 540,
+          "y": 220
+        },
+        {
+          "x": 620,
+          "y": 140
+        },
+        {
+          "x": 820,
+          "y": 140
+        },
+        {
+          "x": 900,
+          "y": 220
+        },
+        {
+          "x": 900,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8 – Hopyard",
+      "color": "#DC81A7",
+      "points": [
+        {
+          "x": 900,
+          "y": 460
+        },
+        {
+          "x": 820,
+          "y": 540
+        },
+        {
+          "x": 820,
+          "y": 900
+        },
+        {
+          "x": 1080,
+          "y": 1160
+        },
+        {
+          "x": 1300,
+          "y": 1160
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "1 – Gleason / Hacienda",
+      "color": "#BEB3D8",
+      "points": [
+        {
+          "x": 900,
+          "y": 460
+        },
+        {
+          "x": 980,
+          "y": 380
+        },
+        {
+          "x": 1100,
+          "y": 380
+        },
+        {
+          "x": 1100,
+          "y": 140
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "west-dublin-bart",
+      "name": "West Dublin/Pleasanton BART",
+      "x": 540,
+      "y": 460,
+      "lines": ["30R", "4"],
+      "label": {
+        "x": 513,
+        "y": 460,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dublin-pleasanton-bart",
+      "name": "Dublin/Pleasanton BART",
+      "x": 900,
+      "y": 460,
+      "lines": ["30R", "10R", "14", "3", "4", "1", "8"],
+      "label": {
+        "x": 927,
+        "y": 460,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stoneridge-mall",
+      "name": "Stoneridge Mall",
+      "x": 540,
+      "y": 620,
+      "lines": ["3"],
+      "label": {
+        "x": 513,
+        "y": 620,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stoneridge-franklin",
+      "name": "Stoneridge Dr & Franklin Dr",
+      "x": 640,
+      "y": 680,
+      "lines": ["3"],
+      "label": {
+        "x": 640,
+        "y": 720,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stoneridge-willow",
+      "name": "Stoneridge & Willow",
+      "x": 900,
+      "y": 620,
+      "lines": ["3", "14"],
+      "label": {
+        "x": 927,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dublin-clark",
+      "name": "Dublin Blvd & Clark Ave",
+      "x": 720,
+      "y": 380,
+      "lines": ["30R"],
+      "label": {
+        "x": 720,
+        "y": 420,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "village-dublin-high",
+      "name": "Village Pkwy & Dublin High School",
+      "x": 540,
+      "y": 280,
+      "lines": ["4"],
+      "label": {
+        "x": 513,
+        "y": 280,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "alcosta-stagecoach",
+      "name": "Alcosta Blvd & Stagecoach Rd",
+      "x": 720,
+      "y": 140,
+      "lines": ["4"],
+      "label": {
+        "x": 720,
+        "y": 110,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dougherty-sierra",
+      "name": "Dougherty Rd & Sierra Ln",
+      "x": 900,
+      "y": 300,
+      "lines": ["4"],
+      "label": {
+        "x": 873,
+        "y": 300,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dublin-hacienda",
+      "name": "Dublin Blvd & Hacienda Dr",
+      "x": 1100,
+      "y": 380,
+      "lines": ["30R", "1"],
+      "label": {
+        "x": 1100,
+        "y": 420,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hacienda-gleason",
+      "name": "Gleason Dr & Hacienda Dr",
+      "x": 1100,
+      "y": 240,
+      "lines": ["1"],
+      "label": {
+        "x": 1127,
+        "y": 240,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "santa-rita-jail",
+      "name": "Santa Rita Jail",
+      "x": 1100,
+      "y": 140,
+      "lines": ["1"],
+      "label": {
+        "x": 1100,
+        "y": 110,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dublin-glynnis-rose",
+      "name": "Dublin Blvd & Glynnis Rose Dr",
+      "x": 1280,
+      "y": 380,
+      "lines": ["30R"],
+      "label": {
+        "x": 1280,
+        "y": 350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dublin-lockhart",
+      "name": "Dublin Blvd & Lockhart St",
+      "x": 1440,
+      "y": 380,
+      "lines": ["30R"],
+      "label": {
+        "x": 1440,
+        "y": 420,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "n-canyons-independence",
+      "name": "N Canyons Pkwy & Independence Dr",
+      "x": 1640,
+      "y": 380,
+      "lines": ["30R"],
+      "label": {
+        "x": 1640,
+        "y": 350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "las-positas-college",
+      "name": "Las Positas College",
+      "x": 1780,
+      "y": 380,
+      "lines": ["30R"],
+      "label": {
+        "x": 1807,
+        "y": 380,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "portola-rincon",
+      "name": "Portola Ave & Rincon Ave",
+      "x": 1910,
+      "y": 510,
+      "lines": ["30R"],
+      "label": {
+        "x": 1883,
+        "y": 510,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "livermore-transit-center",
+      "name": "Livermore Transit Center",
+      "x": 2000,
+      "y": 700,
+      "lines": ["10R", "14", "15", "30R"],
+      "label": {
+        "x": 2027,
+        "y": 700,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "east-estates",
+      "name": "East Ave & Estates St",
+      "x": 2160,
+      "y": 780,
+      "lines": ["30R"],
+      "label": {
+        "x": 2160,
+        "y": 820,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "east-vasco",
+      "name": "East Ave & S Vasco Rd",
+      "x": 2360,
+      "y": 780,
+      "lines": ["30R"],
+      "label": {
+        "x": 2387,
+        "y": 780,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "santa-rita-stoneridge",
+      "name": "Santa Rita & Stoneridge",
+      "x": 1140,
+      "y": 700,
+      "lines": ["10R", "14"],
+      "label": {
+        "x": 1115,
+        "y": 724,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "santa-rita-valley",
+      "name": "Santa Rita Rd & Valley Ave",
+      "x": 1140,
+      "y": 820,
+      "lines": ["10R"],
+      "label": {
+        "x": 1167,
+        "y": 820,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-vervais",
+      "name": "Main St & Vervais Ave",
+      "x": 1140,
+      "y": 920,
+      "lines": ["10R"],
+      "label": {
+        "x": 1167,
+        "y": 920,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pleasanton-ace",
+      "name": "Pleasanton ACE",
+      "x": 1140,
+      "y": 1020,
+      "lines": ["10R"],
+      "label": {
+        "x": 1167,
+        "y": 1020,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stanley-shadow-cliffs",
+      "name": "Stanley Blvd & Shadow Cliffs",
+      "x": 1460,
+      "y": 1080,
+      "lines": ["10R"],
+      "label": {
+        "x": 1460,
+        "y": 1120,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stanley-murrieta",
+      "name": "E Stanley Blvd & Murrieta Blvd",
+      "x": 1800,
+      "y": 900,
+      "lines": ["10R"],
+      "label": {
+        "x": 1827,
+        "y": 900,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stoneridge-nielsen",
+      "name": "Stoneridge Dr & Nielsen Park",
+      "x": 1340,
+      "y": 700,
+      "lines": ["14"],
+      "label": {
+        "x": 1340,
+        "y": 740,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "livermore-outlets",
+      "name": "San Francisco Premium Outlets",
+      "x": 1520,
+      "y": 700,
+      "lines": ["14"],
+      "label": {
+        "x": 1520,
+        "y": 670,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jack-london-murrieta",
+      "name": "Jack London Blvd & Murrieta Blvd",
+      "x": 1700,
+      "y": 700,
+      "lines": ["14"],
+      "label": {
+        "x": 1700,
+        "y": 740,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fourth-p",
+      "name": "Fourth St & South P St",
+      "x": 1860,
+      "y": 700,
+      "lines": ["14"],
+      "label": {
+        "x": 1860,
+        "y": 670,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hopyard-inglewood",
+      "name": "Hopyard Rd & Inglewood Dr",
+      "x": 820,
+      "y": 800,
+      "lines": ["8"],
+      "label": {
+        "x": 793,
+        "y": 800,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "valley-via-de-los-cerros",
+      "name": "Valley Ave & Via De Los Cerros",
+      "x": 820,
+      "y": 900,
+      "lines": ["8"],
+      "label": {
+        "x": 793,
+        "y": 900,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "valley-case",
+      "name": "Valley Ave & Case Ave",
+      "x": 1000,
+      "y": 1080,
+      "lines": ["8"],
+      "label": {
+        "x": 973,
+        "y": 1080,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "vineyard-kottinger",
+      "name": "Kottinger Dr & Salvador Ct",
+      "x": 1300,
+      "y": 1160,
+      "lines": ["8"],
+      "label": {
+        "x": 1327,
+        "y": 1160,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "n-livermore-las-positas",
+      "name": "N Livermore Ave & Las Positas Rd",
+      "x": 2090,
+      "y": 610,
+      "lines": ["15"],
+      "label": {
+        "x": 2117,
+        "y": 610,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "first-southfront",
+      "name": "First St & Southfront Rd",
+      "x": 2200,
+      "y": 500,
+      "lines": ["15"],
+      "label": {
+        "x": 2227,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "springtown-rhododendron",
+      "name": "Springtown Blvd & Rhododendron Dr",
+      "x": 2200,
+      "y": 380,
+      "lines": ["15"],
+      "label": {
+        "x": 2227,
+        "y": 380,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "scenic-ridgestone",
+      "name": "Scenic Ave & Ridgestone Rd",
+      "x": 2300,
+      "y": 280,
+      "lines": ["15"],
+      "label": {
+        "x": 2300,
+        "y": 250,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "10R": [
+      "dublin-pleasanton-bart",
+      "santa-rita-stoneridge",
+      "santa-rita-valley",
+      "main-vervais",
+      "pleasanton-ace",
+      "stanley-shadow-cliffs",
+      "stanley-murrieta",
+      "livermore-transit-center"
+    ],
+    "30R": [
+      "west-dublin-bart",
+      "dublin-clark",
+      "dublin-pleasanton-bart",
+      "dublin-hacienda",
+      "dublin-glynnis-rose",
+      "dublin-lockhart",
+      "n-canyons-independence",
+      "las-positas-college",
+      "portola-rincon",
+      "livermore-transit-center",
+      "east-estates",
+      "east-vasco"
+    ],
+    "14": [
+      "dublin-pleasanton-bart",
+      "stoneridge-willow",
+      "santa-rita-stoneridge",
+      "stoneridge-nielsen",
+      "livermore-outlets",
+      "jack-london-murrieta",
+      "fourth-p",
+      "livermore-transit-center"
+    ],
+    "15": [
+      "livermore-transit-center",
+      "n-livermore-las-positas",
+      "first-southfront",
+      "springtown-rhododendron",
+      "scenic-ridgestone"
+    ],
+    "3": ["dublin-pleasanton-bart", "stoneridge-willow", "stoneridge-franklin", "stoneridge-mall"],
+    "4": [
+      "west-dublin-bart",
+      "village-dublin-high",
+      "alcosta-stagecoach",
+      "dougherty-sierra",
+      "dublin-pleasanton-bart"
+    ],
+    "8": [
+      "dublin-pleasanton-bart",
+      "hopyard-inglewood",
+      "valley-via-de-los-cerros",
+      "valley-case",
+      "vineyard-kottinger"
+    ],
+    "1": ["dublin-pleasanton-bart", "dublin-hacienda", "hacienda-gleason", "santa-rita-jail"]
+  },
+  "stationAliases": {
+    "id:882906": "west-dublin-bart",
+    "id:882846": "dublin-pleasanton-bart",
+    "id:880095": "dublin-pleasanton-bart",
+    "id:881763": "stoneridge-mall",
+    "id:882798": "stoneridge-franklin",
+    "id:881903": "stoneridge-willow",
+    "id:882961": "stoneridge-willow",
+    "id:881911": "stoneridge-willow",
+    "id:881904": "stoneridge-willow",
+    "id:883027": "stoneridge-willow",
+    "id:881741": "dublin-clark",
+    "id:882712": "dublin-clark",
+    "id:881715": "village-dublin-high",
+    "id:881663": "village-dublin-high",
+    "id:881673": "alcosta-stagecoach",
+    "id:881705": "alcosta-stagecoach",
+    "id:881690": "dougherty-sierra",
+    "id:881689": "dougherty-sierra",
+    "id:882876": "dublin-hacienda",
+    "id:882143": "dublin-hacienda",
+    "id:881748": "dublin-hacienda",
+    "id:881758": "dublin-hacienda",
+    "id:881753": "hacienda-gleason",
+    "id:881754": "hacienda-gleason",
+    "id:881752": "santa-rita-jail",
+    "id:880103": "dublin-glynnis-rose",
+    "id:881761": "dublin-glynnis-rose",
+    "id:882873": "dublin-lockhart",
+    "id:882874": "dublin-lockhart",
+    "id:881462": "n-canyons-independence",
+    "id:881466": "n-canyons-independence",
+    "id:881464": "las-positas-college",
+    "id:882978": "portola-rincon",
+    "id:882977": "portola-rincon",
+    "id:882880": "livermore-transit-center",
+    "id:882847": "livermore-transit-center",
+    "id:882878": "livermore-transit-center",
+    "id:881612": "east-estates",
+    "id:881629": "east-estates",
+    "id:881620": "east-vasco",
+    "id:881837": "santa-rita-stoneridge",
+    "id:881838": "santa-rita-stoneridge",
+    "id:881813": "santa-rita-stoneridge",
+    "id:882331": "santa-rita-stoneridge",
+    "id:882424": "santa-rita-stoneridge",
+    "id:881835": "santa-rita-valley",
+    "id:881819": "main-vervais",
+    "id:881831": "main-vervais",
+    "id:882273": "pleasanton-ace",
+    "id:882322": "pleasanton-ace",
+    "id:881825": "stanley-shadow-cliffs",
+    "id:881826": "stanley-shadow-cliffs",
+    "id:881558": "stanley-murrieta",
+    "id:882838": "stanley-murrieta",
+    "id:882391": "stoneridge-nielsen",
+    "id:882934": "livermore-outlets",
+    "id:882808": "jack-london-murrieta",
+    "id:882421": "jack-london-murrieta",
+    "id:881586": "fourth-p",
+    "id:881568": "fourth-p",
+    "id:881846": "hopyard-inglewood",
+    "id:881858": "valley-via-de-los-cerros",
+    "id:881872": "valley-via-de-los-cerros",
+    "id:883124": "valley-case",
+    "id:883114": "valley-case",
+    "id:881883": "vineyard-kottinger",
+    "id:881884": "vineyard-kottinger",
+    "id:881550": "n-livermore-las-positas",
+    "id:881528": "n-livermore-las-positas",
+    "id:881496": "first-southfront",
+    "id:881547": "first-southfront",
+    "id:881501": "springtown-rhododendron",
+    "id:881957": "scenic-ridgestone"
+  },
+  "badges": [
+    {
+      "line": "10R",
+      "num": "10R",
+      "x": 1020,
+      "y": 550,
+      "color": "#EF4123",
+      "textColor": "#000000"
+    },
+    {
+      "line": "30R",
+      "num": "30R",
+      "x": 2220,
+      "y": 750,
+      "color": "#00AB4E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 1278,
+      "y": 670,
+      "color": "#B5343E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 2230,
+      "y": 440,
+      "color": "#36A2A7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 591,
+      "y": 629,
+      "color": "#397791",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 601,
+      "y": 201,
+      "color": "#7B00D4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 971,
+      "y": 1009,
+      "color": "#DC81A7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1130,
+      "y": 200,
+      "color": "#BEB3D8",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 136,
+      "maxX": 2641,
+      "minY": 48,
+      "maxY": 1218
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -121.9272,
+    "refLonEast": -121.718,
+    "refXWest": 540,
+    "refXEast": 2360,
+    "refLatNorth": 37.733,
+    "refLatSouth": 37.658,
+    "refYNorth": 140,
+    "refYSouth": 1160
+  },
+  "stationIndex": [
+    {
+      "id": "alcosta-stagecoach",
+      "schematicId": "alcosta-stagecoach",
+      "name": "Alcosta Blvd & Stagecoach Rd",
+      "lat": 37.732527,
+      "lon": -121.924632,
+      "lines": ["4"],
+      "platformIds": ["881673", "881705"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "dougherty-sierra",
+      "schematicId": "dougherty-sierra",
+      "name": "Dougherty Rd & Sierra Ln",
+      "lat": 37.70689,
+      "lon": -121.910485,
+      "lines": ["4"],
+      "platformIds": ["881689", "881690"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "dublin-clark",
+      "schematicId": "dublin-clark",
+      "name": "Dublin Blvd & Clark Ave",
+      "lat": 37.705427,
+      "lon": -121.920948,
+      "lines": ["30R"],
+      "platformIds": ["881741", "882712"],
+      "departureRouteIds": ["30R"]
+    },
+    {
+      "id": "dublin-glynnis-rose",
+      "schematicId": "dublin-glynnis-rose",
+      "name": "Dublin Blvd & Glynnis Rose Dr",
+      "lat": 37.705802,
+      "lon": -121.875028,
+      "lines": ["30R"],
+      "platformIds": ["880103", "881761"],
+      "departureRouteIds": ["30R"]
+    },
+    {
+      "id": "dublin-hacienda",
+      "schematicId": "dublin-hacienda",
+      "name": "Dublin Blvd & Hacienda Dr",
+      "lat": 37.706938,
+      "lon": -121.887823,
+      "lines": ["1", "30R"],
+      "platformIds": ["881748", "881758", "882143", "882876"],
+      "departureRouteIds": ["1", "30R"]
+    },
+    {
+      "id": "dublin-lockhart",
+      "schematicId": "dublin-lockhart",
+      "name": "Dublin Blvd & Lockhart St",
+      "lat": 37.704405,
+      "lon": -121.859141,
+      "lines": ["30R"],
+      "platformIds": ["882873", "882874"],
+      "departureRouteIds": ["30R"]
+    },
+    {
+      "id": "dublin-pleasanton-bart",
+      "schematicId": "dublin-pleasanton-bart",
+      "name": "Dublin/Pleasanton BART",
+      "lat": 37.701623,
+      "lon": -121.89803,
+      "lines": ["1", "10R", "14", "3", "30R", "4", "8"],
+      "platformIds": ["880095", "882844", "882846"],
+      "departureRouteIds": ["1", "10R", "14", "2", "20X", "3", "30R", "4", "54", "580X", "70X", "8"]
+    },
+    {
+      "id": "stanley-murrieta",
+      "schematicId": "stanley-murrieta",
+      "name": "E Stanley Blvd & Murrieta Blvd",
+      "lat": 37.678045,
+      "lon": -121.786643,
+      "lines": ["10R"],
+      "platformIds": ["881558", "882838"],
+      "departureRouteIds": ["10R", "18", "580X"]
+    },
+    {
+      "id": "east-estates",
+      "schematicId": "east-estates",
+      "name": "East Ave & Estates St",
+      "lat": 37.679832,
+      "lon": -121.750671,
+      "lines": ["30R"],
+      "platformIds": ["881612", "881629"],
+      "departureRouteIds": ["30R"]
+    },
+    {
+      "id": "881620",
+      "schematicId": "east-vasco",
+      "name": "East Ave & S Vasco Rd",
+      "lat": 37.67928,
+      "lon": -121.717745,
+      "lines": ["30R"],
+      "platformIds": ["881620"],
+      "departureRouteIds": ["20X", "30R"]
+    },
+    {
+      "id": "first-southfront",
+      "schematicId": "first-southfront",
+      "name": "First St & Southfront Rd",
+      "lat": 37.699242,
+      "lon": -121.741945,
+      "lines": ["15"],
+      "platformIds": ["881496", "881547"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "fourth-p",
+      "schematicId": "fourth-p",
+      "name": "Fourth St & South P St",
+      "lat": 37.677515,
+      "lon": -121.774561,
+      "lines": ["14"],
+      "platformIds": ["881568", "881586"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "hacienda-gleason",
+      "schematicId": "hacienda-gleason",
+      "name": "Gleason Dr & Hacienda Dr",
+      "lat": 37.713853,
+      "lon": -121.892538,
+      "lines": ["1"],
+      "platformIds": ["881753", "881754"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "881846",
+      "schematicId": "hopyard-inglewood",
+      "name": "Hopyard Rd & Inglewood Dr",
+      "lat": 37.687174,
+      "lon": -121.903935,
+      "lines": ["8"],
+      "platformIds": ["881846"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "jack-london-murrieta",
+      "schematicId": "jack-london-murrieta",
+      "name": "Jack London Blvd & Murrieta Blvd",
+      "lat": 37.688925,
+      "lon": -121.793199,
+      "lines": ["14"],
+      "platformIds": ["882421", "882808"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "vineyard-kottinger",
+      "schematicId": "vineyard-kottinger",
+      "name": "Kottinger Dr & Salvador Ct",
+      "lat": 37.65834,
+      "lon": -121.860408,
+      "lines": ["8"],
+      "platformIds": ["881883", "881884"],
+      "departureRouteIds": ["606", "8"]
+    },
+    {
+      "id": "881464",
+      "schematicId": "las-positas-college",
+      "name": "Las Positas College",
+      "lat": 37.710408,
+      "lon": -121.799793,
+      "lines": ["30R"],
+      "platformIds": ["881464"],
+      "departureRouteIds": ["30R"]
+    },
+    {
+      "id": "livermore-transit-center",
+      "schematicId": "livermore-transit-center",
+      "name": "Livermore Transit Center",
+      "lat": 37.685146,
+      "lon": -121.766573,
+      "lines": ["10R", "14", "15", "30R"],
+      "platformIds": ["882847", "882878", "882880"],
+      "departureRouteIds": ["10R", "11", "14", "15", "18", "20X", "30R", "580X"]
+    },
+    {
+      "id": "main-vervais",
+      "schematicId": "main-vervais",
+      "name": "Main St & Vervais Ave",
+      "lat": 37.665697,
+      "lon": -121.873829,
+      "lines": ["10R"],
+      "platformIds": ["881819", "881831"],
+      "departureRouteIds": ["10R"]
+    },
+    {
+      "id": "n-canyons-independence",
+      "schematicId": "n-canyons-independence",
+      "name": "N Canyons Pkwy & Independence Dr",
+      "lat": 37.704169,
+      "lon": -121.811221,
+      "lines": ["30R"],
+      "platformIds": ["881462", "881466"],
+      "departureRouteIds": ["30R", "580X"]
+    },
+    {
+      "id": "n-livermore-las-positas",
+      "schematicId": "n-livermore-las-positas",
+      "name": "N Livermore Ave & Las Positas Rd",
+      "lat": 37.697103,
+      "lon": -121.773212,
+      "lines": ["15"],
+      "platformIds": ["881528", "881550"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "pleasanton-ace",
+      "schematicId": "pleasanton-ace",
+      "name": "Pleasanton ACE",
+      "lat": 37.658846,
+      "lon": -121.882602,
+      "lines": ["10R"],
+      "platformIds": ["882273", "882322"],
+      "departureRouteIds": ["10R", "53", "54"]
+    },
+    {
+      "id": "portola-rincon",
+      "schematicId": "portola-rincon",
+      "name": "Portola Ave & Rincon Ave",
+      "lat": 37.695269,
+      "lon": -121.783334,
+      "lines": ["30R"],
+      "platformIds": ["882977", "882978"],
+      "departureRouteIds": ["30R"]
+    },
+    {
+      "id": "882934",
+      "schematicId": "livermore-outlets",
+      "name": "San Francisco Premium Outlets",
+      "lat": 37.697524,
+      "lon": -121.845678,
+      "lines": ["14"],
+      "platformIds": ["882934"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "santa-rita-stoneridge",
+      "schematicId": "santa-rita-stoneridge",
+      "name": "Santa Rita & Stoneridge",
+      "lat": 37.686844,
+      "lon": -121.877657,
+      "lines": ["10R", "14"],
+      "platformIds": ["881813", "881837", "881838", "882331", "882424"],
+      "departureRouteIds": ["10R", "14", "605", "608"]
+    },
+    {
+      "id": "881752",
+      "schematicId": "santa-rita-jail",
+      "name": "Santa Rita Jail",
+      "lat": 37.716084,
+      "lon": -121.888143,
+      "lines": ["1"],
+      "platformIds": ["881752"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "881835",
+      "schematicId": "santa-rita-valley",
+      "name": "Santa Rita Rd & Valley Ave",
+      "lat": 37.677566,
+      "lon": -121.874007,
+      "lines": ["10R"],
+      "platformIds": ["881835"],
+      "departureRouteIds": ["10R", "605", "608"]
+    },
+    {
+      "id": "881957",
+      "schematicId": "scenic-ridgestone",
+      "name": "Scenic Ave & Ridgestone Rd",
+      "lat": 37.717084,
+      "lon": -121.721425,
+      "lines": ["15"],
+      "platformIds": ["881957"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "881501",
+      "schematicId": "springtown-rhododendron",
+      "name": "Springtown Blvd & Rhododendron Dr",
+      "lat": 37.716079,
+      "lon": -121.747881,
+      "lines": ["15"],
+      "platformIds": ["881501"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "stanley-shadow-cliffs",
+      "schematicId": "stanley-shadow-cliffs",
+      "name": "Stanley Blvd & Shadow Cliffs",
+      "lat": 37.671817,
+      "lon": -121.84433,
+      "lines": ["10R"],
+      "platformIds": ["881825", "881826"],
+      "departureRouteIds": ["10R"]
+    },
+    {
+      "id": "stoneridge-willow",
+      "schematicId": "stoneridge-willow",
+      "name": "Stoneridge & Willow",
+      "lat": 37.691301,
+      "lon": -121.900772,
+      "lines": ["14", "3"],
+      "platformIds": ["881903", "881904", "881911", "882961", "883027"],
+      "departureRouteIds": ["14", "3", "54", "604", "610", "70X"]
+    },
+    {
+      "id": "882798",
+      "schematicId": "stoneridge-franklin",
+      "name": "Stoneridge Dr & Franklin Dr",
+      "lat": 37.690786,
+      "lon": -121.910157,
+      "lines": ["3"],
+      "platformIds": ["882798"],
+      "departureRouteIds": ["3", "604", "70X"]
+    },
+    {
+      "id": "882391",
+      "schematicId": "stoneridge-nielsen",
+      "name": "Stoneridge Dr & Nielsen Park",
+      "lat": 37.688415,
+      "lon": -121.872192,
+      "lines": ["14"],
+      "platformIds": ["882391"],
+      "departureRouteIds": ["14", "605", "608"]
+    },
+    {
+      "id": "881763",
+      "schematicId": "stoneridge-mall",
+      "name": "Stoneridge Mall",
+      "lat": 37.696365,
+      "lon": -121.930346,
+      "lines": ["3"],
+      "platformIds": ["881763"],
+      "departureRouteIds": ["3", "53", "70X"]
+    },
+    {
+      "id": "valley-case",
+      "schematicId": "valley-case",
+      "name": "Valley Ave & Case Ave",
+      "lat": 37.65051,
+      "lon": -121.885336,
+      "lines": ["8"],
+      "platformIds": ["883114", "883124"],
+      "departureRouteIds": ["602", "8"]
+    },
+    {
+      "id": "valley-via-de-los-cerros",
+      "schematicId": "valley-via-de-los-cerros",
+      "name": "Valley Ave & Via De Los Cerros",
+      "lat": 37.670353,
+      "lon": -121.899016,
+      "lines": ["8"],
+      "platformIds": ["881858", "881872"],
+      "departureRouteIds": ["54", "602", "607", "8"]
+    },
+    {
+      "id": "village-dublin-high",
+      "schematicId": "village-dublin-high",
+      "name": "Village Pkwy & Dublin High School",
+      "lat": 37.718988,
+      "lon": -121.9265,
+      "lines": ["4"],
+      "platformIds": ["881663", "881715"],
+      "departureRouteIds": ["4", "502", "503"]
+    },
+    {
+      "id": "882906",
+      "schematicId": "west-dublin-bart",
+      "name": "West Dublin/Pleasanton BART",
+      "lat": 37.70071,
+      "lon": -121.927179,
+      "lines": ["30R", "4"],
+      "platformIds": ["882906"],
+      "departureRouteIds": ["30R", "4"]
+    }
+  ]
+}

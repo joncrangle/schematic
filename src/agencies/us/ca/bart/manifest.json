@@ -132,6 +132,17 @@
     },
     "rules": [
       {
+        "priority": 515,
+        "match": {
+          "sourceField": "advisoryBoard",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?!.*\\b(?:cancel\\w*|no|not|suspen\\w*|clos\\w*|stopp\\w*|bypass\\w*|single)\\b)(?:bart\\.gov alert )+(?:bart is recovering from an earlier problem\\. there is an? \\d+-minute delay (?:on|at|in|between) [^.]{3,160}\\. ?)+(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 510,
         "match": {
           "sourceField": "advisoryBoard",

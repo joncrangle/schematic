@@ -1,0 +1,471 @@
+{
+  "viewBoxWidth": 1000,
+  "viewBoxHeight": 1140,
+  "lines": [
+    {
+      "id": "Blue",
+      "name": "Blue Route",
+      "color": "#1AB6F1",
+      "points": [
+        {
+          "x": 340,
+          "y": 520
+        },
+        {
+          "x": 200,
+          "y": 520
+        },
+        {
+          "x": 200,
+          "y": 780
+        },
+        {
+          "x": 380,
+          "y": 780
+        },
+        {
+          "x": 380,
+          "y": 860
+        },
+        {
+          "x": 500,
+          "y": 860
+        },
+        {
+          "x": 500,
+          "y": 220
+        },
+        {
+          "x": 300,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "Green",
+      "name": "Green Route",
+      "color": "#4E9A2E",
+      "points": [
+        {
+          "x": 860,
+          "y": 220
+        },
+        {
+          "x": 760,
+          "y": 220
+        },
+        {
+          "x": 700,
+          "y": 280
+        },
+        {
+          "x": 640,
+          "y": 220
+        },
+        {
+          "x": 500,
+          "y": 220
+        },
+        {
+          "x": 500,
+          "y": 720
+        },
+        {
+          "x": 260,
+          "y": 720
+        },
+        {
+          "x": 200,
+          "y": 780
+        },
+        {
+          "x": 200,
+          "y": 940
+        },
+        {
+          "x": 80,
+          "y": 1060
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "fairgrounds",
+      "name": "Fairgrounds",
+      "x": 300,
+      "y": 220,
+      "lines": ["Blue"],
+      "terminal": true,
+      "label": {
+        "x": 300,
+        "y": 186,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 500,
+      "y": 220,
+      "lines": ["Blue", "Green"],
+      "label": {
+        "x": 500,
+        "y": 184,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ponderay-city-hall",
+      "name": "Ponderay City Hall",
+      "x": 700,
+      "y": 280,
+      "lines": ["Green"],
+      "label": {
+        "x": 700,
+        "y": 316,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kootenai-elementary",
+      "name": "Kootenai Elementary",
+      "x": 860,
+      "y": 220,
+      "lines": ["Green"],
+      "terminal": true,
+      "label": {
+        "x": 860,
+        "y": 186,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bonner-mall",
+      "name": "Bonner Mall",
+      "x": 500,
+      "y": 380,
+      "lines": ["Blue", "Green"],
+      "label": {
+        "x": 528,
+        "y": 386,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "larch-fifth",
+      "name": "Larch & Fifth",
+      "x": 500,
+      "y": 520,
+      "lines": ["Blue", "Green"],
+      "label": {
+        "x": 528,
+        "y": 526,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hospital",
+      "name": "Hospital",
+      "x": 500,
+      "y": 620,
+      "lines": ["Blue", "Green"],
+      "label": {
+        "x": 528,
+        "y": 626,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "third-oak",
+      "name": "Third & Oak",
+      "x": 500,
+      "y": 720,
+      "lines": ["Blue", "Green"],
+      "label": {
+        "x": 528,
+        "y": 726,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "michigan-fourth",
+      "name": "Michigan & Fourth",
+      "x": 500,
+      "y": 860,
+      "lines": ["Blue"],
+      "label": {
+        "x": 528,
+        "y": 866,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "x": 200,
+      "y": 780,
+      "lines": ["Blue", "Green"],
+      "label": {
+        "x": 172,
+        "y": 786,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "high-school",
+      "name": "High School",
+      "x": 200,
+      "y": 940,
+      "lines": ["Green"],
+      "label": {
+        "x": 228,
+        "y": 946,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dover",
+      "name": "Dover",
+      "x": 80,
+      "y": 1060,
+      "lines": ["Green"],
+      "terminal": true,
+      "label": {
+        "x": 108,
+        "y": 1066,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "super1",
+      "name": "Super 1",
+      "x": 340,
+      "y": 520,
+      "lines": ["Blue"],
+      "terminal": true,
+      "label": {
+        "x": 340,
+        "y": 486,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "Blue": [
+      "super1",
+      "library",
+      "michigan-fourth",
+      "third-oak",
+      "hospital",
+      "larch-fifth",
+      "bonner-mall",
+      "walmart",
+      "fairgrounds"
+    ],
+    "Green": [
+      "kootenai-elementary",
+      "ponderay-city-hall",
+      "walmart",
+      "bonner-mall",
+      "larch-fifth",
+      "hospital",
+      "third-oak",
+      "library",
+      "high-school",
+      "dover"
+    ]
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 960,
+      "minY": 140,
+      "maxY": 1100
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -116.6063,
+    "refLonEast": -116.5174,
+    "refXWest": 80,
+    "refXEast": 860,
+    "refLatNorth": 48.3102,
+    "refLatSouth": 48.2514,
+    "refYNorth": 220,
+    "refYSouth": 1060
+  },
+  "badges": [
+    {
+      "line": "Blue",
+      "num": "Blue",
+      "x": 240,
+      "y": 490,
+      "color": "#1AB6F1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Green",
+      "num": "Green",
+      "x": 165,
+      "y": 880,
+      "color": "#4E9A2E",
+      "textColor": "#000000"
+    }
+  ],
+  "stationAliases": {
+    "id:187886": "fairgrounds",
+    "id:187884": "walmart",
+    "id:187888": "walmart",
+    "id:187916": "ponderay-city-hall",
+    "id:187887": "kootenai-elementary",
+    "id:187890": "bonner-mall",
+    "id:187882": "bonner-mall",
+    "id:187891": "larch-fifth",
+    "id:187881": "larch-fifth",
+    "id:187880": "hospital",
+    "id:187892": "hospital",
+    "id:187879": "third-oak",
+    "id:187893": "third-oak",
+    "id:187878": "michigan-fourth",
+    "id:187872": "library",
+    "id:187900": "library",
+    "id:187919": "high-school",
+    "id:187920": "high-school",
+    "id:187918": "dover",
+    "id:187905": "super1"
+  },
+  "stationIndex": [
+    {
+      "id": "bonner-mall",
+      "schematicId": "bonner-mall",
+      "name": "Bonner Mall",
+      "lat": 48.3011518,
+      "lon": -116.5443522,
+      "lines": ["Blue", "Green"],
+      "platformIds": ["187882", "187890"],
+      "departureRouteIds": ["7402", "7403"]
+    },
+    {
+      "id": "187918",
+      "schematicId": "dover",
+      "name": "Dover",
+      "lat": 48.251414,
+      "lon": -116.6063034,
+      "lines": ["Green"],
+      "platformIds": ["187918"],
+      "departureRouteIds": ["7403"]
+    },
+    {
+      "id": "187886",
+      "schematicId": "fairgrounds",
+      "name": "Fairgrounds",
+      "lat": 48.3100012,
+      "lon": -116.5573863,
+      "lines": ["Blue"],
+      "platformIds": ["187886"],
+      "departureRouteIds": ["7402"]
+    },
+    {
+      "id": "high-school",
+      "schematicId": "high-school",
+      "name": "High School",
+      "lat": 48.2685217,
+      "lon": -116.5681247,
+      "lines": ["Green"],
+      "platformIds": ["187919", "187920"],
+      "departureRouteIds": ["7403"]
+    },
+    {
+      "id": "hospital",
+      "schematicId": "hospital",
+      "name": "Hospital",
+      "lat": 48.2775941,
+      "lon": -116.5504439,
+      "lines": ["Blue", "Green"],
+      "platformIds": ["187880", "187892"],
+      "departureRouteIds": ["7402", "7403"]
+    },
+    {
+      "id": "187887",
+      "schematicId": "kootenai-elementary",
+      "name": "Kootenai Elementary",
+      "lat": 48.310204,
+      "lon": -116.517387,
+      "lines": ["Green"],
+      "platformIds": ["187887"],
+      "departureRouteIds": ["7403"]
+    },
+    {
+      "id": "larch-fifth",
+      "schematicId": "larch-fifth",
+      "name": "Larch & Fifth",
+      "lat": 48.280288,
+      "lon": -116.5523646,
+      "lines": ["Blue", "Green"],
+      "platformIds": ["187881", "187891"],
+      "departureRouteIds": ["7402", "7403"]
+    },
+    {
+      "id": "library",
+      "schematicId": "library",
+      "name": "Library",
+      "lat": 48.2755262,
+      "lon": -116.5680736,
+      "lines": ["Blue", "Green"],
+      "platformIds": ["187872", "187900"],
+      "departureRouteIds": ["7402", "7403"]
+    },
+    {
+      "id": "michigan-fourth",
+      "schematicId": "michigan-fourth",
+      "name": "Michigan & Fourth",
+      "lat": 48.2694474,
+      "lon": -116.5517576,
+      "lines": ["Blue"],
+      "platformIds": ["187878", "187894"],
+      "departureRouteIds": ["7402"]
+    },
+    {
+      "id": "187916",
+      "schematicId": "ponderay-city-hall",
+      "name": "Ponderay City Hall",
+      "lat": 48.3044475,
+      "lon": -116.5325375,
+      "lines": ["Green"],
+      "platformIds": ["187916"],
+      "departureRouteIds": ["7403"]
+    },
+    {
+      "id": "187905",
+      "schematicId": "super1",
+      "name": "Super 1",
+      "lat": 48.2814093,
+      "lon": -116.5553149,
+      "lines": ["Blue"],
+      "platformIds": ["187905"],
+      "departureRouteIds": ["7402"]
+    },
+    {
+      "id": "third-oak",
+      "schematicId": "third-oak",
+      "name": "Third & Oak",
+      "lat": 48.2754702,
+      "lon": -116.5502116,
+      "lines": ["Blue", "Green"],
+      "platformIds": ["187879", "187893"],
+      "departureRouteIds": ["7402", "7403"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 48.3092114,
+      "lon": -116.5423463,
+      "lines": ["Blue", "Green"],
+      "platformIds": ["187884", "187888"],
+      "departureRouteIds": ["7402", "7403"]
+    }
+  ]
+}

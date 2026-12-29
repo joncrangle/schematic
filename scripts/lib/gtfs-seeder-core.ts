@@ -21,7 +21,12 @@ import {
 } from "~/infrastructure/storage/surfaceStore/seedSync";
 import { deriveGtfsProjectionConfig } from "~/infrastructure/gtfs/config";
 import type { GtfsTopology } from "~/infrastructure/gtfs/staticTopology";
-import { assertGtfsArchiveSize, readGtfsArchiveResponse } from "~/infrastructure/gtfs/archive";
+import {
+  assertGtfsArchiveSize,
+  downloadGtfsArchive,
+  GtfsArchiveError,
+  readGtfsArchiveResponse,
+} from "~/infrastructure/gtfs/archive";
 import { buildStationTimetableArchive } from "~/infrastructure/gtfs/stationTimetableArchive";
 import { getFeedSecret } from "~/infrastructure/env/ServerEnv";
 import {
@@ -82,6 +87,7 @@ export interface GtfsFeedSource {
   readonly requestProfile?: StaticGtfsFeed["requestProfile"];
   readonly zenbus?: StaticGtfsFeed["zenbus"];
   readonly passio?: StaticGtfsFeed["passio"];
+  readonly tripspark?: StaticGtfsFeed["tripspark"];
   readonly samsaraStations?: StaticGtfsFeed["samsaraStations"];
   readonly stationTimetables?: StaticGtfsFeed["stationTimetables"];
   readonly auth?: StaticGtfsFeed["auth"];
@@ -141,6 +147,7 @@ export function deriveAgencySeedConfig(provider: AgencyProvider): AgencySeedConf
     ...(feed.requestProfile ? { requestProfile: feed.requestProfile } : {}),
     ...(feed.zenbus ? { zenbus: feed.zenbus } : {}),
     ...(feed.passio ? { passio: feed.passio } : {}),
+    ...(feed.tripspark ? { tripspark: feed.tripspark } : {}),
     ...(feed.samsaraStations ? { samsaraStations: feed.samsaraStations } : {}),
     ...(feed.stationTimetables ? { stationTimetables: feed.stationTimetables } : {}),
     ...(feed.auth ? { auth: feed.auth } : {}),
@@ -318,8 +325,8 @@ function describeFailure(error: unknown): string {
 
 /**
  * One feed's download failed and the operator may just be down. Callers skip the
- * feed on this and carry on. The archive size guards still throw plain errors,
- * since a malformed body is a real defect.
+ * feed on this and carry on. A download that never opens counts too, so a broken
+ * archive cannot replace the last good one.
  */
 export class FeedFetchError extends Error {
   readonly agencyId: string;
@@ -388,6 +395,17 @@ export async function fetchFeedArchive(
   if (feed.passio) {
     const { buildPassioArchive } = await import("../../src/infrastructure/gtfs/passioArchive");
     const bytes = await buildPassioArchive({ feed: { ...feed, passio: feed.passio }, fetch });
+    const buffer = Buffer.from(bytes);
+    assertGtfsArchiveSize(buffer.length);
+    writeFileSync(localCachePath, buffer);
+    return buffer;
+  }
+  if (feed.tripspark) {
+    const { buildTripSparkArchive } = await import("../../src/infrastructure/gtfs/tripsparkArchive");
+    const bytes = await buildTripSparkArchive({
+      feed: { ...feed, tripspark: feed.tripspark },
+      fetch,
+    });
     const buffer = Buffer.from(bytes);
     assertGtfsArchiveSize(buffer.length);
     writeFileSync(localCachePath, buffer);
@@ -515,27 +533,30 @@ export async function fetchFeedArchive(
   }
 
   // Always try the latest archive first. A failure here is the operator being
-  // down, so it falls back to cache or skips the feed; a body that breaks the
-  // size guard is a different failure and keeps throwing.
-  let res: Response;
+  // down, or sending an archive that won't open, so it falls back to cache or
+  // skips the feed.
+  let download: Awaited<ReturnType<typeof downloadGtfsArchive>>;
   try {
-    res = await fetchStaticGtfs(feed.url, {
-      profile: feed.requestProfile,
-      accept: "*/*",
-      auth: feed.auth,
-      getSecret: getFeedSecret,
-    });
+    download = await downloadGtfsArchive(() =>
+      fetchStaticGtfs(feed.url, {
+        profile: feed.requestProfile,
+        accept: "*/*",
+        auth: feed.auth,
+        getSecret: getFeedSecret,
+      }),
+    );
   } catch (err) {
     return cachedArchiveOrSkip(
       agencyId,
       feed,
       localCachePath,
-      err instanceof GtfsDownloadError
+      err instanceof GtfsDownloadError || err instanceof GtfsArchiveError
         ? err.reason
         : `network request failed (${describeFailure(err)})`,
     );
   }
-  if (!res.ok) {
+  const { response: res, bytes } = download;
+  if (!bytes) {
     return cachedArchiveOrSkip(
       agencyId,
       feed,
@@ -544,7 +565,7 @@ export async function fetchFeedArchive(
     );
   }
 
-  const buffer = Buffer.from(await readGtfsArchiveResponse(res));
+  const buffer = Buffer.from(bytes);
   const etag = res.headers.get("etag") ?? undefined;
   const lastModified = res.headers.get("last-modified") ?? undefined;
 

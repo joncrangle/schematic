@@ -264,6 +264,41 @@ describe("transient upstream failures", () => {
     expect((await query(badIsolate)).usable).toEqual(["predictions"]);
   });
 
+  it("keeps visitors' tokens out of the copy other isolates read", async () => {
+    const page = (nonce: string, csrf: string) =>
+      `<script>var site = {"nonce":"${nonce}","stops":[12]};</script>` +
+      `<input value="${csrf}" type="hidden" name="csrf_token">` +
+      '<p>Route 1 detour <a href="/map?id=4&amp;_wpnonce=0a1b2c3d4e">map</a></p>';
+    const sent = page("5f6a7b8c9d", "Zm9vYmFy/cXV4.c2ln");
+    const session = "https://polling.example.test/trips/session";
+    const edge = createFakeConditionalCache();
+    const isolate = (fetch: typeof globalThis.fetch) =>
+      createFeedPollingFetch(feeds, {
+        fetch,
+        now: () => 0,
+        memory: new Map(),
+        edgeCache: edge.cache,
+      });
+    const read = (fetch: typeof globalThis.fetch, url: string) =>
+      Effect.runPromise(
+        fetchDecodedFeeds([{ url, decode: readText, mapError: (cause) => cause }], { fetch }),
+      );
+    const first = isolate(async (input) => {
+      const headers = new Headers({ "Content-Type": "text/html; charset=utf-8" });
+      if (input === session) headers.set("Set-Cookie", "session=1");
+      return new Response(sent, { headers });
+    });
+    const second = isolate(async () => new Response("down", { status: 521 }));
+    for (const url of [feeds[0].url, session])
+      expect((await read(first, url)).usable).toEqual([sent]);
+
+    expect((await read(second, feeds[0].url)).usable).toEqual([
+      page("1111111111", "111111111111111111"),
+    ]);
+    // Workers would refuse this reply, and a blanked token would break the session.
+    expect((await read(second, session)).usable).toEqual([]);
+  });
+
   it("holds an upstream rate limit for the interval", async () => {
     const upstream = vi.fn(async () => new Response("limited", { status: 429 }));
     const fetch = createFeedPollingFetch(feeds, {

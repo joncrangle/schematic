@@ -1,12 +1,13 @@
 import {
   blockTripKey,
+  type BlockRunPair,
   type BlockTrip,
   type BlockTripRequest,
   type RouteTerminal,
   type TripTerminal,
   type TripRoute,
 } from "~/domain/surface/boarding";
-import { serviceRunsOn, type ServiceCalendar } from "../../gtfs/schedules/artifacts";
+import { dateId, serviceRunsOn, type ServiceCalendar } from "../../gtfs/schedules/artifacts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import type { D1DatabaseBinding } from "../RuntimeBindings";
@@ -29,6 +30,15 @@ import {
   type SqliteStopRow,
 } from "../surfaceRowMappers";
 import { ensureSurfaceSchema } from "./schema";
+
+/** `serviceRunsOn` for one date, as a condition on a block row's `calendar`. */
+const RUNS_ON_SQL = `CASE json_extract(r.calendar, ?) WHEN 1 THEN 1 WHEN 2 THEN 0
+  ELSE json_extract(r.calendar, '$.start') <= ? AND json_extract(r.calendar, '$.end') >= ?
+    AND substr(json_extract(r.calendar, '$.days'), ?, 1) = '1' END`;
+const runsOnParams = (date: Date): readonly (string | number)[] => {
+  const id = dateId(date);
+  return [`$.exceptions."${id}"`, id, id, ((date.getUTCDay() + 6) % 7) + 1];
+};
 
 /**
  * Surface store shared D1 read path.
@@ -75,6 +85,21 @@ const PATTERN_ENDS = [
 const ROUTE_SHORT_NAME = `(SELECT q.short_name FROM routes q
     WHERE q.agency_id = ends.agency_id AND q.id = ends.route_id) AS route_short_name`;
 
+/** Ends in `ends` that a direction's canonical pattern reaches as its last call and at no other. */
+const ONLY_CALLS = `only_calls AS MATERIALIZED (
+    SELECT e.route_id, e.direction_id, e.terminal_stop_id, e.terminal_stop_sequence
+    FROM (SELECT DISTINCT agency_id, route_id, direction_id, terminal_stop_id,
+        terminal_stop_sequence FROM ends) e
+    WHERE e.terminal_stop_sequence = (SELECT rs.stop_sequence FROM route_stops rs
+        WHERE rs.agency_id = e.agency_id AND rs.route_id = e.route_id
+          AND rs.direction_id = e.direction_id
+        ORDER BY rs.stop_sequence DESC LIMIT 1)
+      -- The unary + reads one stop's calls instead of the whole pattern's.
+      AND (SELECT COUNT(*) = 1 AND MAX(rs.stop_sequence) = e.terminal_stop_sequence
+        FROM route_stops rs
+        WHERE rs.agency_id = e.agency_id AND rs.stop_id = e.terminal_stop_id
+          AND +rs.route_id = e.route_id AND +rs.direction_id = e.direction_id))`;
+
 /** Above this many trips, unpacking each stored ID list once is quicker than searching it per trip. */
 const MAX_SEARCHED_TRIPS = 100;
 
@@ -104,6 +129,19 @@ function wantedTrips(tripIdsByRoute: ReadonlyMap<string, readonly string[]>) {
   };
 }
 
+/** Higher than `MAX_SEARCHED_TRIPS` because one day's blocks are much shorter lists. */
+const MAX_SEARCHED_BLOCK_TRIPS = 500;
+
+const JSON_TEXT = String.raw`"(?:[^"\\]|\\.)*"`;
+/** A stored block entry from its trip ID on. A stop or route of the same name doesn't fit. */
+const STORED_RUN = new RegExp(
+  `^${JSON_TEXT},[01],${JSON_TEXT},${JSON_TEXT}(?:,\\[${JSON_TEXT},${JSON_TEXT},[01],\\d+,${JSON_TEXT}\\])?(?=\\])`,
+);
+function storedRun(text: string): readonly unknown[] | undefined {
+  const run = STORED_RUN.exec(text)?.[0];
+  return run === undefined ? undefined : (JSON.parse(`[${run}]`) as unknown[]);
+}
+
 interface TripTerminalRow {
   readonly trip_id: string;
   readonly direction_id: number | string;
@@ -113,6 +151,7 @@ interface TripTerminalRow {
   readonly route_short_name: string | null;
   readonly pattern_first_stop_id: string | null;
   readonly pattern_last_stop_id: string | null;
+  readonly is_only_call?: number;
 }
 
 function mapRowToTripTerminal(row: TripTerminalRow): TripTerminal {
@@ -125,6 +164,7 @@ function mapRowToTripTerminal(row: TripTerminalRow): TripTerminal {
     ...(row.pattern_first_stop_id && row.pattern_last_stop_id
       ? { patternEnds: [row.pattern_first_stop_id, row.pattern_last_stop_id] as const }
       : {}),
+    ...(row.is_only_call ? { isOnlyCallThere: true as const } : {}),
   };
 }
 
@@ -350,6 +390,87 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
       return trips;
     });
 
+  const readBlockRuns = (routeByTrip: ReadonlyMap<string, string>) =>
+    Effect.tryPromise(async () => {
+      const found = new Map<string, BlockRunPair>();
+      if (routeByTrip.size === 0) return found;
+      await ensureSurfaceSchema(db);
+      const addRun = (routeId: string, startSeconds: number, run: readonly unknown[]) => {
+        const [tripId, directionId, firstStopId, lastStopId, next] = run as [
+          string,
+          number,
+          string?,
+          string?,
+          [string, string, number, number, string]?,
+        ];
+        if (!firstStopId || !lastStopId) return;
+        found.set(tripId, {
+          lastStopId,
+          own: { tripId, routeId, directionId, startSeconds, firstStopId },
+          ...(next && {
+            next: {
+              tripId: next[0],
+              routeId: next[1],
+              directionId: next[2],
+              startSeconds: next[3],
+              firstStopId: next[4],
+            },
+          }),
+        });
+      };
+      const secondsOf = (blockStart: string) =>
+        Number(blockStart.slice(blockStart.lastIndexOf("|") + 1));
+      if (routeByTrip.size <= MAX_SEARCHED_BLOCK_TRIPS) {
+        // A route filed by date holds months of trips, so only services running about now are read.
+        const dates = [-1, 0, 1].map((days) => new Date(Date.now() + days * 86_400_000));
+        const searched = await db
+          .prepare(`WITH ${WANTED_TRIPS},
+          runs AS MATERIALIZED (SELECT route_id, trips FROM route_trip_blocks r
+            WHERE r.agency_id = ? AND r.route_id IN (SELECT route_id FROM wanted)
+              AND (${dates.map(() => RUNS_ON_SQL).join(" OR ")})),
+          hits AS (SELECT w.route_id, w.trip_id, r.trips,
+              instr(r.trips, '",' || w.stored || ',') AS at
+            FROM wanted w CROSS JOIN runs r WHERE r.route_id = w.route_id AND at > 0)
+          SELECT route_id, trip_id, substr(trips, max(1, at - 12), min(12, at - 1)) AS block_start,
+            substr(trips, at + 2, 1000) AS run FROM hits`)
+          .bind(
+            JSON.stringify(
+              [...routeByTrip].map(([tripId, routeId]) => [
+                routeId,
+                tripId,
+                JSON.stringify(tripId),
+              ]),
+            ),
+            agencyId,
+            ...dates.flatMap(runsOnParams),
+          )
+          .all<{ route_id: string; trip_id: string; block_start: string; run: string }>();
+        for (const row of searched.results ?? []) {
+          const run = storedRun(row.run);
+          if (run?.[0] === row.trip_id) addRun(row.route_id, secondsOf(row.block_start), run);
+        }
+      }
+      // A trip can run on a day its calendar leaves out.
+      const missing = [...routeByTrip].filter(([tripId]) => !found.has(tripId));
+      if (missing.length === 0) return found;
+      const result = await db
+        .prepare(`SELECT r.route_id, j.value AS run
+        FROM route_trip_blocks r, json_each(r.trips) j
+        WHERE r.agency_id = ? AND r.route_id IN (SELECT value FROM json_each(?))
+          AND json_extract(j.value, '$[1]') IN (SELECT value FROM json_each(?))`)
+        .bind(
+          agencyId,
+          JSON.stringify([...new Set(missing.map(([, routeId]) => routeId))]),
+          JSON.stringify(missing.map(([tripId]) => tripId)),
+        )
+        .all<{ route_id: string; run: string }>();
+      for (const row of result.results ?? []) {
+        const [blockStart, ...run] = JSON.parse(row.run) as [string, ...unknown[]];
+        addRun(row.route_id, secondsOf(blockStart), run);
+      }
+      return found;
+    });
+
   /** The end of each trip, by route. */
   const readTerminals = async (tripIdsByRoute: ReadonlyMap<string, readonly string[]>) => {
     const { wanted, tripRows } = wantedTrips(tripIdsByRoute);
@@ -357,9 +478,12 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
     const result = await db
       .prepare(`WITH ${WANTED_TRIPS},
       ends AS (${tripRows("route_trip_terminals", "r.agency_id, r.direction_id, r.terminal_stop_id, r.terminal_stop_sequence")}),
-      signs AS (${tripRows("route_trip_headsigns", "r.headsign")})
+      signs AS (${tripRows("route_trip_headsigns", "r.headsign")}),
+      ${ONLY_CALLS}
       SELECT ends.route_id, ends.trip_id, ends.direction_id, ends.terminal_stop_id,
-        ends.terminal_stop_sequence, signs.headsign, ${ROUTE_SHORT_NAME}, ${PATTERN_ENDS}
+        ends.terminal_stop_sequence, signs.headsign, ${ROUTE_SHORT_NAME}, ${PATTERN_ENDS},
+        (ends.route_id, ends.direction_id, ends.terminal_stop_id, ends.terminal_stop_sequence)
+          IN (SELECT * FROM only_calls) AS is_only_call
       FROM ends LEFT JOIN signs
         ON signs.route_id = ends.route_id AND signs.trip_id = ends.trip_id`)
       .bind(wanted, agencyId, agencyId)
@@ -688,6 +812,7 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
     readNearbyCandidates,
     readRouteDirectionIds,
     readTripsByBlockStart,
+    readBlockRuns,
     readTripTerminals,
     readDirectionsForTrips,
     readRoutesForTrips,

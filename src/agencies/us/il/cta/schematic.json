@@ -1,0 +1,4189 @@
+{
+  "viewBoxWidth": 2720,
+  "viewBoxHeight": 4480,
+  "lines": [
+    {
+      "id": "Brn",
+      "name": "Brown Line",
+      "color": "#62361B",
+      "points": [
+        {
+          "x": 840,
+          "y": 1180
+        },
+        {
+          "x": 1360,
+          "y": 1180
+        },
+        {
+          "x": 1400,
+          "y": 1220
+        },
+        {
+          "x": 1400,
+          "y": 1700
+        },
+        {
+          "x": 1440,
+          "y": 1740
+        },
+        {
+          "x": 1660,
+          "y": 1740
+        },
+        {
+          "x": 1700,
+          "y": 1780
+        },
+        {
+          "x": 1700,
+          "y": 2980
+        },
+        {
+          "x": 2260,
+          "y": 2980
+        },
+        {
+          "x": 2260,
+          "y": 2460
+        },
+        {
+          "x": 1700,
+          "y": 2460
+        }
+      ]
+    },
+    {
+      "id": "P",
+      "name": "Purple Line",
+      "color": "#522398",
+      "points": [
+        {
+          "x": 1710,
+          "y": 160
+        },
+        {
+          "x": 1710,
+          "y": 2470
+        },
+        {
+          "x": 2250,
+          "y": 2470
+        },
+        {
+          "x": 2250,
+          "y": 2970
+        },
+        {
+          "x": 1710,
+          "y": 2970
+        },
+        {
+          "x": 1710,
+          "y": 2470
+        }
+      ]
+    },
+    {
+      "id": "Red",
+      "name": "Red Line",
+      "color": "#C60C30",
+      "points": [
+        {
+          "x": 1720,
+          "y": 752
+        },
+        {
+          "x": 1720,
+          "y": 2020
+        },
+        {
+          "x": 2100,
+          "y": 2400
+        },
+        {
+          "x": 2100,
+          "y": 4360
+        }
+      ]
+    },
+    {
+      "id": "Blue",
+      "name": "Blue Line",
+      "color": "#00A1DE",
+      "points": [
+        {
+          "x": 315,
+          "y": 1288
+        },
+        {
+          "x": 760,
+          "y": 1288
+        },
+        {
+          "x": 1860,
+          "y": 2388
+        },
+        {
+          "x": 1860,
+          "y": 3040
+        },
+        {
+          "x": 1820,
+          "y": 3080
+        },
+        {
+          "x": 510,
+          "y": 3080
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "name": "Green Line",
+      "color": "#009B3A",
+      "points": [
+        {
+          "x": 300,
+          "y": 2480
+        },
+        {
+          "x": 2240,
+          "y": 2480
+        },
+        {
+          "x": 2240,
+          "y": 3060
+        },
+        {
+          "x": 2110,
+          "y": 3190
+        },
+        {
+          "x": 2110,
+          "y": 3230
+        },
+        {
+          "x": 2230,
+          "y": 3350
+        },
+        {
+          "x": 2230,
+          "y": 3920
+        },
+        {
+          "x": 2270,
+          "y": 3960
+        },
+        {
+          "x": 2480,
+          "y": 3960
+        },
+        {
+          "x": 2270,
+          "y": 3960
+        },
+        {
+          "x": 2230,
+          "y": 3920
+        },
+        {
+          "x": 2190,
+          "y": 3960
+        },
+        {
+          "x": 1860,
+          "y": 3960
+        }
+      ]
+    },
+    {
+      "id": "Org",
+      "name": "Orange Line",
+      "color": "#F9461C",
+      "points": [
+        {
+          "x": 1500,
+          "y": 3838
+        },
+        {
+          "x": 2090,
+          "y": 3248
+        },
+        {
+          "x": 2090,
+          "y": 3168
+        },
+        {
+          "x": 2220,
+          "y": 3038
+        },
+        {
+          "x": 2220,
+          "y": 2940
+        },
+        {
+          "x": 1740,
+          "y": 2940
+        },
+        {
+          "x": 1740,
+          "y": 2500
+        },
+        {
+          "x": 2220,
+          "y": 2500
+        },
+        {
+          "x": 2220,
+          "y": 2940
+        }
+      ]
+    },
+    {
+      "id": "Pink",
+      "name": "Pink Line",
+      "color": "#E27EA6",
+      "points": [
+        {
+          "x": 490,
+          "y": 3340
+        },
+        {
+          "x": 1280,
+          "y": 3340
+        },
+        {
+          "x": 1320,
+          "y": 3300
+        },
+        {
+          "x": 1320,
+          "y": 2530
+        },
+        {
+          "x": 1360,
+          "y": 2490
+        },
+        {
+          "x": 2230,
+          "y": 2490
+        },
+        {
+          "x": 2230,
+          "y": 2950
+        },
+        {
+          "x": 1730,
+          "y": 2950
+        },
+        {
+          "x": 1730,
+          "y": 2490
+        }
+      ]
+    },
+    {
+      "id": "Y",
+      "name": "Yellow Line",
+      "color": "#F9E300",
+      "points": [
+        {
+          "x": 1710,
+          "y": 752
+        },
+        {
+          "x": 1590,
+          "y": 752
+        },
+        {
+          "x": 1410,
+          "y": 572
+        },
+        {
+          "x": 1410,
+          "y": 480
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "linden",
+      "name": "Linden",
+      "x": 1710,
+      "y": 160,
+      "lines": ["P"],
+      "terminal": true,
+      "label": {
+        "x": 1734,
+        "y": 160,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "central-purple",
+      "name": "Central (Purple)",
+      "x": 1710,
+      "y": 234,
+      "lines": ["P"],
+      "label": {
+        "x": 1734,
+        "y": 234,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "noyes",
+      "name": "Noyes",
+      "x": 1710,
+      "y": 308,
+      "lines": ["P"],
+      "label": {
+        "x": 1734,
+        "y": 308,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "foster",
+      "name": "Foster",
+      "x": 1710,
+      "y": 382,
+      "lines": ["P"],
+      "label": {
+        "x": 1734,
+        "y": 382,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "davis",
+      "name": "Davis",
+      "x": 1710,
+      "y": 456,
+      "lines": ["P"],
+      "label": {
+        "x": 1734,
+        "y": 456,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "dempster",
+      "name": "Dempster",
+      "x": 1710,
+      "y": 530,
+      "lines": ["P"],
+      "label": {
+        "x": 1734,
+        "y": 530,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "main",
+      "name": "Main",
+      "x": 1710,
+      "y": 604,
+      "lines": ["P"],
+      "label": {
+        "x": 1734,
+        "y": 604,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "south-boulevard",
+      "name": "South Boulevard",
+      "x": 1710,
+      "y": 678,
+      "lines": ["P"],
+      "label": {
+        "x": 1734,
+        "y": 678,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "howard",
+      "name": "Howard",
+      "x": 1710,
+      "y": 752,
+      "lines": ["Red", "P", "Y"],
+      "terminal": true,
+      "label": {
+        "x": 1734,
+        "y": 752,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "oakton-skokie",
+      "name": "Oakton-Skokie",
+      "x": 1490,
+      "y": 652,
+      "lines": ["Y"],
+      "label": {
+        "x": 1466,
+        "y": 652,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "dempster-skokie",
+      "name": "Dempster-Skokie",
+      "x": 1410,
+      "y": 480,
+      "lines": ["Y"],
+      "terminal": true,
+      "label": {
+        "x": 1386,
+        "y": 480,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "jarvis",
+      "name": "Jarvis",
+      "x": 1720,
+      "y": 832,
+      "lines": ["Red"],
+      "label": {
+        "x": 1744,
+        "y": 832,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "morse",
+      "name": "Morse",
+      "x": 1720,
+      "y": 911,
+      "lines": ["Red"],
+      "label": {
+        "x": 1744,
+        "y": 911,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "loyola",
+      "name": "Loyola",
+      "x": 1720,
+      "y": 990,
+      "lines": ["Red"],
+      "label": {
+        "x": 1744,
+        "y": 990,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "granville",
+      "name": "Granville",
+      "x": 1720,
+      "y": 1069,
+      "lines": ["Red"],
+      "label": {
+        "x": 1744,
+        "y": 1069,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "thorndale",
+      "name": "Thorndale",
+      "x": 1720,
+      "y": 1148,
+      "lines": ["Red"],
+      "label": {
+        "x": 1744,
+        "y": 1148,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "bryn-mawr",
+      "name": "Bryn Mawr",
+      "x": 1720,
+      "y": 1227,
+      "lines": ["Red"],
+      "label": {
+        "x": 1744,
+        "y": 1227,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "berwyn",
+      "name": "Berwyn",
+      "x": 1720,
+      "y": 1306,
+      "lines": ["Red"],
+      "label": {
+        "x": 1744,
+        "y": 1306,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "argyle",
+      "name": "Argyle",
+      "x": 1720,
+      "y": 1385,
+      "lines": ["Red"],
+      "label": {
+        "x": 1744,
+        "y": 1385,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "lawrence",
+      "name": "Lawrence",
+      "x": 1720,
+      "y": 1464,
+      "lines": ["Red"],
+      "label": {
+        "x": 1744,
+        "y": 1464,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "wilson",
+      "name": "Wilson",
+      "x": 1715,
+      "y": 1543,
+      "lines": ["Red", "P"],
+      "label": {
+        "x": 1739,
+        "y": 1543,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "sheridan",
+      "name": "Sheridan",
+      "x": 1720,
+      "y": 1622,
+      "lines": ["Red"],
+      "label": {
+        "x": 1744,
+        "y": 1622,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "addison-red",
+      "name": "Addison (Red)",
+      "x": 1720,
+      "y": 1701,
+      "lines": ["Red"],
+      "label": {
+        "x": 1744,
+        "y": 1701,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "belmont-red-brown-purple",
+      "name": "Belmont (Red/Brown/Purple)",
+      "x": 1710,
+      "y": 1780,
+      "lines": ["Red", "Brn", "P"],
+      "label": {
+        "x": 1734,
+        "y": 1780,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "wellington",
+      "name": "Wellington",
+      "x": 1705,
+      "y": 1860,
+      "lines": ["Brn", "P"],
+      "label": {
+        "x": 1681,
+        "y": 1860,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "diversey",
+      "name": "Diversey",
+      "x": 1705,
+      "y": 1940,
+      "lines": ["Brn", "P"],
+      "label": {
+        "x": 1681,
+        "y": 1940,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "fullerton",
+      "name": "Fullerton",
+      "x": 1710,
+      "y": 2020,
+      "lines": ["Red", "Brn", "P"],
+      "label": {
+        "x": 1686,
+        "y": 2020,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "armitage",
+      "name": "Armitage",
+      "x": 1705,
+      "y": 2100,
+      "lines": ["Brn", "P"],
+      "label": {
+        "x": 1681,
+        "y": 2100,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "sedgwick",
+      "name": "Sedgwick",
+      "x": 1705,
+      "y": 2180,
+      "lines": ["Brn", "P"],
+      "label": {
+        "x": 1729,
+        "y": 2180,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "chicago-brown-purple",
+      "name": "Chicago (Brown/Purple)",
+      "x": 1705,
+      "y": 2300,
+      "lines": ["Brn", "P"],
+      "label": {
+        "x": 1681,
+        "y": 2300,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "merchandise-mart",
+      "name": "Merchandise Mart",
+      "x": 1705,
+      "y": 2385,
+      "lines": ["Brn", "P"],
+      "label": {
+        "x": 1681,
+        "y": 2385,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "southport",
+      "name": "Southport",
+      "x": 1580,
+      "y": 1740,
+      "lines": ["Brn"],
+      "label": {
+        "x": 1580,
+        "y": 1772,
+        "anchor": "middle"
+      },
+      "accessible": true
+    },
+    {
+      "id": "paulina",
+      "name": "Paulina",
+      "x": 1470,
+      "y": 1740,
+      "lines": ["Brn"],
+      "label": {
+        "x": 1470,
+        "y": 1772,
+        "anchor": "middle"
+      },
+      "accessible": true
+    },
+    {
+      "id": "addison-brown",
+      "name": "Addison (Brown)",
+      "x": 1400,
+      "y": 1610,
+      "lines": ["Brn"],
+      "label": {
+        "x": 1376,
+        "y": 1610,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "irving-park-brown",
+      "name": "Irving Park (Brown)",
+      "x": 1400,
+      "y": 1480,
+      "lines": ["Brn"],
+      "label": {
+        "x": 1376,
+        "y": 1480,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "montrose-brown",
+      "name": "Montrose (Brown)",
+      "x": 1400,
+      "y": 1350,
+      "lines": ["Brn"],
+      "label": {
+        "x": 1376,
+        "y": 1350,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "damen-brown",
+      "name": "Damen (Brown)",
+      "x": 1300,
+      "y": 1180,
+      "lines": ["Brn"],
+      "label": {
+        "x": 1306,
+        "y": 1156,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "western-brown",
+      "name": "Western (Brown)",
+      "x": 1208,
+      "y": 1180,
+      "lines": ["Brn"],
+      "label": {
+        "x": 1214,
+        "y": 1156,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "rockwell",
+      "name": "Rockwell",
+      "x": 1116,
+      "y": 1180,
+      "lines": ["Brn"],
+      "label": {
+        "x": 1122,
+        "y": 1156,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "francisco",
+      "name": "Francisco",
+      "x": 1024,
+      "y": 1180,
+      "lines": ["Brn"],
+      "label": {
+        "x": 1030,
+        "y": 1156,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "kedzie-brown",
+      "name": "Kedzie (Brown)",
+      "x": 932,
+      "y": 1180,
+      "lines": ["Brn"],
+      "label": {
+        "x": 938,
+        "y": 1156,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "kimball",
+      "name": "Kimball",
+      "x": 840,
+      "y": 1180,
+      "lines": ["Brn"],
+      "terminal": true,
+      "label": {
+        "x": 846,
+        "y": 1156,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "north-clybourn",
+      "name": "North/Clybourn",
+      "x": 1810,
+      "y": 2110,
+      "lines": ["Red"],
+      "label": {
+        "x": 1834,
+        "y": 2110,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "clark-division",
+      "name": "Clark/Division",
+      "x": 1895,
+      "y": 2195,
+      "lines": ["Red"],
+      "label": {
+        "x": 1919,
+        "y": 2195,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "chicago-red",
+      "name": "Chicago (Red)",
+      "x": 1980,
+      "y": 2280,
+      "lines": ["Red"],
+      "label": {
+        "x": 2004,
+        "y": 2280,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "grand-red",
+      "name": "Grand (Red)",
+      "x": 2065,
+      "y": 2365,
+      "lines": ["Red"],
+      "label": {
+        "x": 2089,
+        "y": 2365,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "lake",
+      "name": "Lake",
+      "x": 2100,
+      "y": 2570,
+      "lines": ["Red"],
+      "label": {
+        "x": 2076,
+        "y": 2570,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "monroe-red",
+      "name": "Monroe (Red)",
+      "x": 2100,
+      "y": 2700,
+      "lines": ["Red"],
+      "label": {
+        "x": 2076,
+        "y": 2700,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "jackson-red",
+      "name": "Jackson (Red)",
+      "x": 2100,
+      "y": 2870,
+      "lines": ["Red"],
+      "label": {
+        "x": 2076,
+        "y": 2870,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "harrison",
+      "name": "Harrison",
+      "x": 2100,
+      "y": 3070,
+      "lines": ["Red"],
+      "label": {
+        "x": 2076,
+        "y": 3070,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "roosevelt",
+      "name": "Roosevelt",
+      "x": 2100,
+      "y": 3210,
+      "lines": ["Red", "G", "Org"],
+      "label": {
+        "x": 2076,
+        "y": 3210,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "cermak-chinatown",
+      "name": "Cermak-Chinatown",
+      "x": 2100,
+      "y": 3430,
+      "lines": ["Red"],
+      "label": {
+        "x": 2076,
+        "y": 3430,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "sox-35th",
+      "name": "Sox-35th",
+      "x": 2100,
+      "y": 3520,
+      "lines": ["Red"],
+      "label": {
+        "x": 2076,
+        "y": 3520,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "47th-red",
+      "name": "47th (Red)",
+      "x": 2100,
+      "y": 3700,
+      "lines": ["Red"],
+      "label": {
+        "x": 2076,
+        "y": 3700,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "garfield-red",
+      "name": "Garfield (Red)",
+      "x": 2100,
+      "y": 3860,
+      "lines": ["Red"],
+      "label": {
+        "x": 2076,
+        "y": 3860,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "63rd",
+      "name": "63rd",
+      "x": 2100,
+      "y": 4040,
+      "lines": ["Red"],
+      "label": {
+        "x": 2076,
+        "y": 4040,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "69th",
+      "name": "69th",
+      "x": 2100,
+      "y": 4120,
+      "lines": ["Red"],
+      "label": {
+        "x": 2076,
+        "y": 4120,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "79th",
+      "name": "79th",
+      "x": 2100,
+      "y": 4200,
+      "lines": ["Red"],
+      "label": {
+        "x": 2076,
+        "y": 4200,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "87th",
+      "name": "87th",
+      "x": 2100,
+      "y": 4280,
+      "lines": ["Red"],
+      "label": {
+        "x": 2076,
+        "y": 4280,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "95th-dan-ryan",
+      "name": "95th/Dan Ryan",
+      "x": 2100,
+      "y": 4360,
+      "lines": ["Red"],
+      "terminal": true,
+      "label": {
+        "x": 2076,
+        "y": 4360,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "clark-lake",
+      "name": "Clark/Lake",
+      "x": 1860,
+      "y": 2480,
+      "lines": ["Blue", "Brn", "P", "G", "Pink", "Org"],
+      "label": {
+        "x": 1884,
+        "y": 2432,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "washington-wabash",
+      "name": "Washington/Wabash",
+      "x": 2240,
+      "y": 2620,
+      "lines": ["Brn", "P", "G", "Pink", "Org"],
+      "label": {
+        "x": 2286,
+        "y": 2620,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "adams-wabash",
+      "name": "Adams/Wabash",
+      "x": 2240,
+      "y": 2820,
+      "lines": ["Brn", "P", "G", "Pink", "Org"],
+      "label": {
+        "x": 2286,
+        "y": 2820,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "harold-washington-library",
+      "name": "Harold Washington Library",
+      "x": 1980,
+      "y": 2960,
+      "lines": ["Brn", "P", "Pink", "Org"],
+      "label": {
+        "x": 1980,
+        "y": 3012,
+        "anchor": "middle"
+      },
+      "accessible": true
+    },
+    {
+      "id": "lasalle-van-buren",
+      "name": "LaSalle/Van Buren",
+      "x": 1790,
+      "y": 2960,
+      "lines": ["Brn", "P", "Pink", "Org"],
+      "label": {
+        "x": 1770,
+        "y": 3012,
+        "anchor": "middle"
+      },
+      "accessible": false
+    },
+    {
+      "id": "quincy",
+      "name": "Quincy",
+      "x": 1720,
+      "y": 2800,
+      "lines": ["Brn", "P", "Pink", "Org"],
+      "label": {
+        "x": 1674,
+        "y": 2800,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "washington-wells",
+      "name": "Washington/Wells",
+      "x": 1720,
+      "y": 2640,
+      "lines": ["Brn", "P", "Pink", "Org"],
+      "label": {
+        "x": 1674,
+        "y": 2640,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "grand-blue",
+      "name": "Grand (Blue)",
+      "x": 1600,
+      "y": 2128,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1576,
+        "y": 2128,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "chicago-blue",
+      "name": "Chicago (Blue)",
+      "x": 1530,
+      "y": 2058,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1506,
+        "y": 2058,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "division",
+      "name": "Division",
+      "x": 1460,
+      "y": 1988,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1436,
+        "y": 1988,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "damen-blue",
+      "name": "Damen (Blue)",
+      "x": 1390,
+      "y": 1918,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1366,
+        "y": 1918,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "western-ohare",
+      "name": "Western (O'Hare Branch)",
+      "x": 1320,
+      "y": 1848,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1296,
+        "y": 1848,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "california-blue",
+      "name": "California (Blue)",
+      "x": 1250,
+      "y": 1778,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1226,
+        "y": 1778,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "logan-square",
+      "name": "Logan Square",
+      "x": 1180,
+      "y": 1708,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1156,
+        "y": 1708,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "belmont-blue",
+      "name": "Belmont (Blue)",
+      "x": 1110,
+      "y": 1638,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1086,
+        "y": 1638,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "addison-blue",
+      "name": "Addison (Blue)",
+      "x": 1040,
+      "y": 1568,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1016,
+        "y": 1568,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "irving-park-blue",
+      "name": "Irving Park (Blue)",
+      "x": 970,
+      "y": 1498,
+      "lines": ["Blue"],
+      "label": {
+        "x": 946,
+        "y": 1498,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "montrose-blue",
+      "name": "Montrose (Blue)",
+      "x": 900,
+      "y": 1428,
+      "lines": ["Blue"],
+      "label": {
+        "x": 876,
+        "y": 1428,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "jefferson-park",
+      "name": "Jefferson Park",
+      "x": 830,
+      "y": 1358,
+      "lines": ["Blue"],
+      "label": {
+        "x": 806,
+        "y": 1358,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "harlem-ohare",
+      "name": "Harlem (O'Hare Branch)",
+      "x": 660,
+      "y": 1288,
+      "lines": ["Blue"],
+      "label": {
+        "x": 666,
+        "y": 1264,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "cumberland",
+      "name": "Cumberland",
+      "x": 545,
+      "y": 1288,
+      "lines": ["Blue"],
+      "label": {
+        "x": 551,
+        "y": 1264,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "rosemont",
+      "name": "Rosemont",
+      "x": 430,
+      "y": 1288,
+      "lines": ["Blue"],
+      "label": {
+        "x": 436,
+        "y": 1264,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "ohare",
+      "name": "O'Hare",
+      "x": 315,
+      "y": 1288,
+      "lines": ["Blue"],
+      "terminal": true,
+      "label": {
+        "x": 321,
+        "y": 1264,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "washington-blue",
+      "name": "Washington",
+      "x": 1860,
+      "y": 2600,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1884,
+        "y": 2600,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "monroe-blue",
+      "name": "Monroe (Blue)",
+      "x": 1860,
+      "y": 2720,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1884,
+        "y": 2720,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "jackson-blue",
+      "name": "Jackson (Blue)",
+      "x": 1860,
+      "y": 2840,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1884,
+        "y": 2840,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "lasalle-blue",
+      "name": "LaSalle",
+      "x": 1740,
+      "y": 3080,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1734,
+        "y": 3104,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "clinton-blue",
+      "name": "Clinton (Blue)",
+      "x": 1630,
+      "y": 3080,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1624,
+        "y": 3104,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "uic-halsted",
+      "name": "UIC-Halsted",
+      "x": 1520,
+      "y": 3080,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1514,
+        "y": 3104,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "racine",
+      "name": "Racine",
+      "x": 1410,
+      "y": 3080,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1404,
+        "y": 3104,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "illinois-medical-district",
+      "name": "Illinois Medical District",
+      "x": 1230,
+      "y": 3080,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1224,
+        "y": 3104,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "western-forest-park",
+      "name": "Western (Forest Park Branch)",
+      "x": 1140,
+      "y": 3080,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1134,
+        "y": 3104,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "kedzie-homan",
+      "name": "Kedzie-Homan",
+      "x": 1050,
+      "y": 3080,
+      "lines": ["Blue"],
+      "label": {
+        "x": 1044,
+        "y": 3104,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "pulaski-blue",
+      "name": "Pulaski (Blue)",
+      "x": 960,
+      "y": 3080,
+      "lines": ["Blue"],
+      "label": {
+        "x": 954,
+        "y": 3104,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "cicero-blue",
+      "name": "Cicero (Blue)",
+      "x": 870,
+      "y": 3080,
+      "lines": ["Blue"],
+      "label": {
+        "x": 864,
+        "y": 3104,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "austin-blue",
+      "name": "Austin (Blue)",
+      "x": 780,
+      "y": 3080,
+      "lines": ["Blue"],
+      "label": {
+        "x": 774,
+        "y": 3104,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "oak-park-blue",
+      "name": "Oak Park (Blue)",
+      "x": 690,
+      "y": 3080,
+      "lines": ["Blue"],
+      "label": {
+        "x": 684,
+        "y": 3104,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "harlem-forest-park",
+      "name": "Harlem (Forest Park Branch)",
+      "x": 600,
+      "y": 3080,
+      "lines": ["Blue"],
+      "label": {
+        "x": 594,
+        "y": 3104,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": false
+    },
+    {
+      "id": "forest-park",
+      "name": "Forest Park",
+      "x": 510,
+      "y": 3080,
+      "lines": ["Blue"],
+      "terminal": true,
+      "label": {
+        "x": 504,
+        "y": 3104,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "clinton-green-pink",
+      "name": "Clinton (Green/Pink)",
+      "x": 1580,
+      "y": 2485,
+      "lines": ["G", "Pink"],
+      "label": {
+        "x": 1574,
+        "y": 2509,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "morgan",
+      "name": "Morgan",
+      "x": 1485,
+      "y": 2485,
+      "lines": ["G", "Pink"],
+      "label": {
+        "x": 1491,
+        "y": 2461,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "ashland-green-pink",
+      "name": "Ashland (Green/Pink)",
+      "x": 1390,
+      "y": 2485,
+      "lines": ["G", "Pink"],
+      "label": {
+        "x": 1396,
+        "y": 2461,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "damen-green",
+      "name": "Damen (Green)",
+      "x": 1290,
+      "y": 2480,
+      "lines": ["G"],
+      "label": {
+        "x": 1296,
+        "y": 2456,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "california-green",
+      "name": "California (Green)",
+      "x": 1200,
+      "y": 2480,
+      "lines": ["G"],
+      "label": {
+        "x": 1206,
+        "y": 2456,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "kedzie-green",
+      "name": "Kedzie (Green)",
+      "x": 1110,
+      "y": 2480,
+      "lines": ["G"],
+      "label": {
+        "x": 1116,
+        "y": 2456,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "conservatory-central-park-drive",
+      "name": "Conservatory-Central Park Drive",
+      "x": 1020,
+      "y": 2480,
+      "lines": ["G"],
+      "label": {
+        "x": 1026,
+        "y": 2456,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "pulaski-green",
+      "name": "Pulaski (Green)",
+      "x": 930,
+      "y": 2480,
+      "lines": ["G"],
+      "label": {
+        "x": 936,
+        "y": 2456,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "cicero-green",
+      "name": "Cicero (Green)",
+      "x": 840,
+      "y": 2480,
+      "lines": ["G"],
+      "label": {
+        "x": 846,
+        "y": 2456,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "laramie",
+      "name": "Laramie",
+      "x": 750,
+      "y": 2480,
+      "lines": ["G"],
+      "label": {
+        "x": 756,
+        "y": 2456,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "central-green",
+      "name": "Central (Green)",
+      "x": 660,
+      "y": 2480,
+      "lines": ["G"],
+      "label": {
+        "x": 666,
+        "y": 2456,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "austin-green",
+      "name": "Austin (Green)",
+      "x": 570,
+      "y": 2480,
+      "lines": ["G"],
+      "label": {
+        "x": 576,
+        "y": 2456,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "ridgeland",
+      "name": "Ridgeland",
+      "x": 480,
+      "y": 2480,
+      "lines": ["G"],
+      "label": {
+        "x": 486,
+        "y": 2456,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "oak-park-green",
+      "name": "Oak Park (Green)",
+      "x": 390,
+      "y": 2480,
+      "lines": ["G"],
+      "label": {
+        "x": 396,
+        "y": 2456,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": false
+    },
+    {
+      "id": "harlem-lake",
+      "name": "Harlem/Lake",
+      "x": 300,
+      "y": 2480,
+      "lines": ["G"],
+      "terminal": true,
+      "label": {
+        "x": 306,
+        "y": 2456,
+        "rot": -45,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "polk",
+      "name": "Polk",
+      "x": 1320,
+      "y": 3160,
+      "lines": ["Pink"],
+      "label": {
+        "x": 1344,
+        "y": 3160,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "18th",
+      "name": "18th",
+      "x": 1320,
+      "y": 3250,
+      "lines": ["Pink"],
+      "label": {
+        "x": 1344,
+        "y": 3250,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "damen-pink",
+      "name": "Damen (Pink)",
+      "x": 1210,
+      "y": 3340,
+      "lines": ["Pink"],
+      "label": {
+        "x": 1204,
+        "y": 3364,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "western-pink",
+      "name": "Western (Pink)",
+      "x": 1120,
+      "y": 3340,
+      "lines": ["Pink"],
+      "label": {
+        "x": 1114,
+        "y": 3364,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "california-pink",
+      "name": "California (Pink)",
+      "x": 1030,
+      "y": 3340,
+      "lines": ["Pink"],
+      "label": {
+        "x": 1024,
+        "y": 3364,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "kedzie-pink",
+      "name": "Kedzie (Pink)",
+      "x": 940,
+      "y": 3340,
+      "lines": ["Pink"],
+      "label": {
+        "x": 934,
+        "y": 3364,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "central-park",
+      "name": "Central Park",
+      "x": 850,
+      "y": 3340,
+      "lines": ["Pink"],
+      "label": {
+        "x": 844,
+        "y": 3364,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "pulaski-pink",
+      "name": "Pulaski (Pink)",
+      "x": 760,
+      "y": 3340,
+      "lines": ["Pink"],
+      "label": {
+        "x": 754,
+        "y": 3364,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "kostner",
+      "name": "Kostner",
+      "x": 670,
+      "y": 3340,
+      "lines": ["Pink"],
+      "label": {
+        "x": 664,
+        "y": 3364,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "cicero-pink",
+      "name": "Cicero (Pink)",
+      "x": 580,
+      "y": 3340,
+      "lines": ["Pink"],
+      "label": {
+        "x": 574,
+        "y": 3364,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "54th-cermak",
+      "name": "54th/Cermak",
+      "x": 490,
+      "y": 3340,
+      "lines": ["Pink"],
+      "terminal": true,
+      "label": {
+        "x": 484,
+        "y": 3364,
+        "rot": -45,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "halsted-orange",
+      "name": "Halsted (Orange)",
+      "x": 1980,
+      "y": 3358,
+      "lines": ["Org"],
+      "label": {
+        "x": 1956,
+        "y": 3358,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "ashland-orange",
+      "name": "Ashland (Orange)",
+      "x": 1900,
+      "y": 3438,
+      "lines": ["Org"],
+      "label": {
+        "x": 1876,
+        "y": 3438,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "35th-archer",
+      "name": "35th/Archer",
+      "x": 1820,
+      "y": 3518,
+      "lines": ["Org"],
+      "label": {
+        "x": 1796,
+        "y": 3518,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "western-orange",
+      "name": "Western (Orange)",
+      "x": 1740,
+      "y": 3598,
+      "lines": ["Org"],
+      "label": {
+        "x": 1716,
+        "y": 3598,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "kedzie-orange",
+      "name": "Kedzie (Orange)",
+      "x": 1660,
+      "y": 3678,
+      "lines": ["Org"],
+      "label": {
+        "x": 1636,
+        "y": 3678,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "pulaski-orange",
+      "name": "Pulaski (Orange)",
+      "x": 1580,
+      "y": 3758,
+      "lines": ["Org"],
+      "label": {
+        "x": 1556,
+        "y": 3758,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "midway",
+      "name": "Midway",
+      "x": 1500,
+      "y": 3838,
+      "lines": ["Org"],
+      "terminal": true,
+      "label": {
+        "x": 1476,
+        "y": 3838,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "cermak-mccormick-place",
+      "name": "Cermak-McCormick Place",
+      "x": 2230,
+      "y": 3400,
+      "lines": ["G"],
+      "label": {
+        "x": 2254,
+        "y": 3400,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "35th-bronzeville-iit",
+      "name": "35th-Bronzeville-IIT",
+      "x": 2230,
+      "y": 3476,
+      "lines": ["G"],
+      "label": {
+        "x": 2254,
+        "y": 3476,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "indiana",
+      "name": "Indiana",
+      "x": 2230,
+      "y": 3552,
+      "lines": ["G"],
+      "label": {
+        "x": 2254,
+        "y": 3552,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "43rd",
+      "name": "43rd",
+      "x": 2230,
+      "y": 3628,
+      "lines": ["G"],
+      "label": {
+        "x": 2254,
+        "y": 3628,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "47th-green",
+      "name": "47th (Green)",
+      "x": 2230,
+      "y": 3704,
+      "lines": ["G"],
+      "label": {
+        "x": 2254,
+        "y": 3704,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "51st",
+      "name": "51st",
+      "x": 2230,
+      "y": 3780,
+      "lines": ["G"],
+      "label": {
+        "x": 2254,
+        "y": 3780,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "garfield-green",
+      "name": "Garfield (Green)",
+      "x": 2230,
+      "y": 3856,
+      "lines": ["G"],
+      "label": {
+        "x": 2254,
+        "y": 3856,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "king-drive",
+      "name": "King Drive",
+      "x": 2350,
+      "y": 3960,
+      "lines": ["G"],
+      "label": {
+        "x": 2350,
+        "y": 3928,
+        "anchor": "middle"
+      },
+      "accessible": true
+    },
+    {
+      "id": "cottage-grove",
+      "name": "Cottage Grove",
+      "x": 2480,
+      "y": 3960,
+      "lines": ["G"],
+      "terminal": true,
+      "label": {
+        "x": 2480,
+        "y": 3928,
+        "anchor": "middle"
+      },
+      "accessible": true
+    },
+    {
+      "id": "halsted-green",
+      "name": "Halsted (Green)",
+      "x": 1990,
+      "y": 3960,
+      "lines": ["G"],
+      "label": {
+        "x": 1990,
+        "y": 3928,
+        "anchor": "middle"
+      },
+      "accessible": true
+    },
+    {
+      "id": "ashland-63rd",
+      "name": "Ashland/63rd",
+      "x": 1860,
+      "y": 3960,
+      "lines": ["G"],
+      "terminal": true,
+      "label": {
+        "x": 1860,
+        "y": 3928,
+        "anchor": "middle"
+      },
+      "accessible": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "Red",
+      "num": "Red",
+      "x": 2134,
+      "y": 3300,
+      "color": "#C60C30",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Red",
+      "num": "Red",
+      "x": 1752,
+      "y": 1736,
+      "color": "#C60C30",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Blue",
+      "num": "Blue",
+      "x": 560,
+      "y": 1322,
+      "color": "#00A1DE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Blue",
+      "num": "Blue",
+      "x": 1470,
+      "y": 3046,
+      "color": "#00A1DE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Brn",
+      "num": "Brown",
+      "x": 1432,
+      "y": 1545,
+      "color": "#62361B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "G",
+      "num": "Green",
+      "x": 345,
+      "y": 2514,
+      "color": "#009B3A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "G",
+      "num": "Green",
+      "x": 2264,
+      "y": 3895,
+      "color": "#009B3A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Org",
+      "num": "Orange",
+      "x": 1688,
+      "y": 3692,
+      "color": "#F9461C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "P",
+      "num": "Purple",
+      "x": 1678,
+      "y": 197,
+      "color": "#522398",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Pink",
+      "num": "Pink",
+      "x": 1354,
+      "y": 2800,
+      "color": "#E27EA6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Y",
+      "num": "Yellow",
+      "x": 1444,
+      "y": 540,
+      "color": "#F9E300",
+      "textColor": "#000000"
+    }
+  ],
+  "sequences": {
+    "Red": [
+      "howard",
+      "jarvis",
+      "morse",
+      "loyola",
+      "granville",
+      "thorndale",
+      "bryn-mawr",
+      "berwyn",
+      "argyle",
+      "lawrence",
+      "wilson",
+      "sheridan",
+      "addison-red",
+      "belmont-red-brown-purple",
+      "fullerton",
+      "north-clybourn",
+      "clark-division",
+      "chicago-red",
+      "grand-red",
+      "lake",
+      "monroe-red",
+      "jackson-red",
+      "harrison",
+      "roosevelt",
+      "cermak-chinatown",
+      "sox-35th",
+      "47th-red",
+      "garfield-red",
+      "63rd",
+      "69th",
+      "79th",
+      "87th",
+      "95th-dan-ryan"
+    ],
+    "Blue": [
+      "ohare",
+      "rosemont",
+      "cumberland",
+      "harlem-ohare",
+      "jefferson-park",
+      "montrose-blue",
+      "irving-park-blue",
+      "addison-blue",
+      "belmont-blue",
+      "logan-square",
+      "california-blue",
+      "western-ohare",
+      "damen-blue",
+      "division",
+      "chicago-blue",
+      "grand-blue",
+      "clark-lake",
+      "washington-blue",
+      "monroe-blue",
+      "jackson-blue",
+      "lasalle-blue",
+      "clinton-blue",
+      "uic-halsted",
+      "racine",
+      "illinois-medical-district",
+      "western-forest-park",
+      "kedzie-homan",
+      "pulaski-blue",
+      "cicero-blue",
+      "austin-blue",
+      "oak-park-blue",
+      "harlem-forest-park",
+      "forest-park"
+    ],
+    "Brn": [
+      "kimball",
+      "kedzie-brown",
+      "francisco",
+      "rockwell",
+      "western-brown",
+      "damen-brown",
+      "montrose-brown",
+      "irving-park-brown",
+      "addison-brown",
+      "paulina",
+      "southport",
+      "belmont-red-brown-purple",
+      "wellington",
+      "diversey",
+      "fullerton",
+      "armitage",
+      "sedgwick",
+      "chicago-brown-purple",
+      "merchandise-mart",
+      "washington-wells",
+      "quincy",
+      "lasalle-van-buren",
+      "harold-washington-library",
+      "adams-wabash",
+      "washington-wabash",
+      "clark-lake"
+    ],
+    "P": [
+      "linden",
+      "central-purple",
+      "noyes",
+      "foster",
+      "davis",
+      "dempster",
+      "main",
+      "south-boulevard",
+      "howard",
+      "wilson",
+      "belmont-red-brown-purple",
+      "wellington",
+      "diversey",
+      "fullerton",
+      "armitage",
+      "sedgwick",
+      "chicago-brown-purple",
+      "merchandise-mart",
+      "clark-lake",
+      "washington-wabash",
+      "adams-wabash",
+      "harold-washington-library",
+      "lasalle-van-buren",
+      "quincy",
+      "washington-wells"
+    ],
+    "G": [
+      "harlem-lake",
+      "oak-park-green",
+      "ridgeland",
+      "austin-green",
+      "central-green",
+      "laramie",
+      "cicero-green",
+      "pulaski-green",
+      "conservatory-central-park-drive",
+      "kedzie-green",
+      "california-green",
+      "damen-green",
+      "ashland-green-pink",
+      "morgan",
+      "clinton-green-pink",
+      "clark-lake",
+      "washington-wabash",
+      "adams-wabash",
+      "roosevelt",
+      "cermak-mccormick-place",
+      "35th-bronzeville-iit",
+      "indiana",
+      "43rd",
+      "47th-green",
+      "51st",
+      "garfield-green",
+      "king-drive",
+      "cottage-grove"
+    ],
+    "Org": [
+      "midway",
+      "pulaski-orange",
+      "kedzie-orange",
+      "western-orange",
+      "35th-archer",
+      "ashland-orange",
+      "halsted-orange",
+      "roosevelt",
+      "harold-washington-library",
+      "lasalle-van-buren",
+      "quincy",
+      "washington-wells",
+      "clark-lake",
+      "washington-wabash",
+      "adams-wabash"
+    ],
+    "Pink": [
+      "54th-cermak",
+      "cicero-pink",
+      "kostner",
+      "pulaski-pink",
+      "central-park",
+      "kedzie-pink",
+      "california-pink",
+      "western-pink",
+      "damen-pink",
+      "18th",
+      "polk",
+      "ashland-green-pink",
+      "morgan",
+      "clinton-green-pink",
+      "clark-lake",
+      "washington-wabash",
+      "adams-wabash",
+      "harold-washington-library",
+      "lasalle-van-buren",
+      "quincy",
+      "washington-wells"
+    ],
+    "Y": ["howard", "oakton-skokie", "dempster-skokie"]
+  },
+  "branchSequences": {
+    "G": [
+      [
+        "harlem-lake",
+        "oak-park-green",
+        "ridgeland",
+        "austin-green",
+        "central-green",
+        "laramie",
+        "cicero-green",
+        "pulaski-green",
+        "conservatory-central-park-drive",
+        "kedzie-green",
+        "california-green",
+        "damen-green",
+        "ashland-green-pink",
+        "morgan",
+        "clinton-green-pink",
+        "clark-lake",
+        "washington-wabash",
+        "adams-wabash",
+        "roosevelt",
+        "cermak-mccormick-place",
+        "35th-bronzeville-iit",
+        "indiana",
+        "43rd",
+        "47th-green",
+        "51st",
+        "garfield-green",
+        "halsted-green",
+        "ashland-63rd"
+      ]
+    ]
+  },
+  "stationAliases": {
+    "id:41050": "linden",
+    "id:41250": "central-purple",
+    "id:40400": "noyes",
+    "id:40520": "foster",
+    "id:40050": "davis",
+    "id:40690": "dempster",
+    "id:40270": "main",
+    "id:40840": "south-boulevard",
+    "id:40900": "howard",
+    "id:41680": "oakton-skokie",
+    "id:40140": "dempster-skokie",
+    "id:41190": "jarvis",
+    "id:40100": "morse",
+    "id:41300": "loyola",
+    "id:40760": "granville",
+    "id:40880": "thorndale",
+    "id:41380": "bryn-mawr",
+    "id:40340": "berwyn",
+    "id:41200": "argyle",
+    "id:40770": "lawrence",
+    "id:40540": "wilson",
+    "id:40080": "sheridan",
+    "id:41420": "addison-red",
+    "id:41320": "belmont-red-brown-purple",
+    "id:41210": "wellington",
+    "id:40530": "diversey",
+    "id:41220": "fullerton",
+    "id:40660": "armitage",
+    "id:40800": "sedgwick",
+    "id:40710": "chicago-brown-purple",
+    "id:40460": "merchandise-mart",
+    "id:40360": "southport",
+    "id:41310": "paulina",
+    "id:41440": "addison-brown",
+    "id:41460": "irving-park-brown",
+    "id:41500": "montrose-brown",
+    "id:40090": "damen-brown",
+    "id:41480": "western-brown",
+    "id:41010": "rockwell",
+    "id:40870": "francisco",
+    "id:41180": "kedzie-brown",
+    "id:41290": "kimball",
+    "id:40650": "north-clybourn",
+    "id:40630": "clark-division",
+    "id:41450": "chicago-red",
+    "id:40330": "grand-red",
+    "id:41660": "lake",
+    "id:41090": "monroe-red",
+    "id:40560": "jackson-red",
+    "id:41490": "harrison",
+    "id:41400": "roosevelt",
+    "id:41000": "cermak-chinatown",
+    "id:40190": "sox-35th",
+    "id:41230": "47th-red",
+    "id:41170": "garfield-red",
+    "id:40910": "63rd",
+    "id:40990": "69th",
+    "id:40240": "79th",
+    "id:41430": "87th",
+    "id:40450": "95th-dan-ryan",
+    "id:40380": "clark-lake",
+    "id:41700": "washington-wabash",
+    "id:40680": "adams-wabash",
+    "id:40850": "harold-washington-library",
+    "id:40160": "lasalle-van-buren",
+    "id:40040": "quincy",
+    "id:40730": "washington-wells",
+    "id:40490": "grand-blue",
+    "id:41410": "chicago-blue",
+    "id:40320": "division",
+    "id:40590": "damen-blue",
+    "id:40670": "western-ohare",
+    "id:40570": "california-blue",
+    "id:41020": "logan-square",
+    "id:40060": "belmont-blue",
+    "id:41240": "addison-blue",
+    "id:40550": "irving-park-blue",
+    "id:41330": "montrose-blue",
+    "id:41280": "jefferson-park",
+    "id:40750": "harlem-ohare",
+    "id:40230": "cumberland",
+    "id:40820": "rosemont",
+    "id:40890": "ohare",
+    "id:40370": "washington-blue",
+    "id:40790": "monroe-blue",
+    "id:40070": "jackson-blue",
+    "id:41340": "lasalle-blue",
+    "id:40430": "clinton-blue",
+    "id:40350": "uic-halsted",
+    "id:40470": "racine",
+    "id:40810": "illinois-medical-district",
+    "id:40220": "western-forest-park",
+    "id:40250": "kedzie-homan",
+    "id:40920": "pulaski-blue",
+    "id:40970": "cicero-blue",
+    "id:40010": "austin-blue",
+    "id:40180": "oak-park-blue",
+    "id:40980": "harlem-forest-park",
+    "id:40390": "forest-park",
+    "id:41160": "clinton-green-pink",
+    "id:41510": "morgan",
+    "id:40170": "ashland-green-pink",
+    "id:41710": "damen-green",
+    "id:41360": "california-green",
+    "id:41070": "kedzie-green",
+    "id:41670": "conservatory-central-park-drive",
+    "id:40030": "pulaski-green",
+    "id:40480": "cicero-green",
+    "id:40700": "laramie",
+    "id:40280": "central-green",
+    "id:41260": "austin-green",
+    "id:40610": "ridgeland",
+    "id:41350": "oak-park-green",
+    "id:40020": "harlem-lake",
+    "id:41030": "polk",
+    "id:40830": "18th",
+    "id:40210": "damen-pink",
+    "id:40740": "western-pink",
+    "id:40440": "california-pink",
+    "id:41040": "kedzie-pink",
+    "id:40780": "central-park",
+    "id:40150": "pulaski-pink",
+    "id:40600": "kostner",
+    "id:40420": "cicero-pink",
+    "id:40580": "54th-cermak",
+    "id:41130": "halsted-orange",
+    "id:41060": "ashland-orange",
+    "id:40120": "35th-archer",
+    "id:40310": "western-orange",
+    "id:41150": "kedzie-orange",
+    "id:40960": "pulaski-orange",
+    "id:40930": "midway",
+    "id:41690": "cermak-mccormick-place",
+    "id:41120": "35th-bronzeville-iit",
+    "id:40300": "indiana",
+    "id:41270": "43rd",
+    "id:41080": "47th-green",
+    "id:40130": "51st",
+    "id:40510": "garfield-green",
+    "id:41140": "king-drive",
+    "id:40720": "cottage-grove",
+    "id:40940": "halsted-green",
+    "id:40290": "ashland-63rd"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 120,
+      "maxX": 2640,
+      "minY": 80,
+      "maxY": 4440
+    },
+    "minZoom": 0.2,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -87.80317,
+    "refLonEast": -87.62603,
+    "refXWest": 300,
+    "refXEast": 2240,
+    "refLatNorth": 42.07315,
+    "refLatSouth": 41.72238,
+    "refYNorth": 160,
+    "refYSouth": 4360
+  },
+  "stationIndex": [
+    {
+      "id": "40830",
+      "schematicId": "18th",
+      "name": "18th",
+      "lat": 41.857908,
+      "lon": -87.669147,
+      "lines": ["Pink"],
+      "platformIds": ["30161", "30162"],
+      "departureRouteIds": ["Pink"]
+    },
+    {
+      "id": "41120",
+      "schematicId": "35th-bronzeville-iit",
+      "name": "35th-Bronzeville-IIT",
+      "lat": 41.831677,
+      "lon": -87.625826,
+      "lines": ["G"],
+      "platformIds": ["30213", "30214"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "40120",
+      "schematicId": "35th-archer",
+      "name": "35th/Archer",
+      "lat": 41.829353,
+      "lon": -87.680622,
+      "lines": ["Org"],
+      "platformIds": ["30022", "30023"],
+      "departureRouteIds": ["Org"]
+    },
+    {
+      "id": "41270",
+      "schematicId": "43rd",
+      "name": "43rd",
+      "lat": 41.816462,
+      "lon": -87.619021,
+      "lines": ["G"],
+      "platformIds": ["30245", "30246"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "41080",
+      "schematicId": "47th-green",
+      "name": "47th (Green)",
+      "lat": 41.809209,
+      "lon": -87.618826,
+      "lines": ["G"],
+      "platformIds": ["30209", "30210"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "41230",
+      "schematicId": "47th-red",
+      "name": "47th (Red)",
+      "lat": 41.810318,
+      "lon": -87.63094,
+      "lines": ["Red"],
+      "platformIds": ["30237", "30238"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40130",
+      "schematicId": "51st",
+      "name": "51st",
+      "lat": 41.80209,
+      "lon": -87.618487,
+      "lines": ["G"],
+      "platformIds": ["30024", "30025"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "40580",
+      "schematicId": "54th-cermak",
+      "name": "54th/Cermak",
+      "lat": 41.85177331,
+      "lon": -87.75669201,
+      "lines": ["Pink"],
+      "platformIds": ["30113", "30114"],
+      "departureRouteIds": ["Pink"]
+    },
+    {
+      "id": "40910",
+      "schematicId": "63rd",
+      "name": "63rd",
+      "lat": 41.780536,
+      "lon": -87.630952,
+      "lines": ["Red"],
+      "platformIds": ["30177", "30178"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40990",
+      "schematicId": "69th",
+      "name": "69th",
+      "lat": 41.768367,
+      "lon": -87.625724,
+      "lines": ["Red"],
+      "platformIds": ["30191", "30192"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40240",
+      "schematicId": "79th",
+      "name": "79th",
+      "lat": 41.750419,
+      "lon": -87.625112,
+      "lines": ["Red"],
+      "platformIds": ["30046", "30047"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "41430",
+      "schematicId": "87th",
+      "name": "87th",
+      "lat": 41.735372,
+      "lon": -87.624717,
+      "lines": ["Red"],
+      "platformIds": ["30275", "30276"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40450",
+      "schematicId": "95th-dan-ryan",
+      "name": "95th/Dan Ryan",
+      "lat": 41.722377,
+      "lon": -87.624342,
+      "lines": ["Red"],
+      "platformIds": [
+        "14001",
+        "14003",
+        "14004",
+        "14006",
+        "14007",
+        "14008",
+        "14010",
+        "14011",
+        "30088",
+        "30089"
+      ],
+      "departureRouteIds": [
+        "100",
+        "103",
+        "106",
+        "108",
+        "111",
+        "112",
+        "119",
+        "29",
+        "34",
+        "4",
+        "95",
+        "N5",
+        "Red"
+      ]
+    },
+    {
+      "id": "40680",
+      "schematicId": "adams-wabash",
+      "name": "Adams/Wabash",
+      "lat": 41.879507,
+      "lon": -87.626037,
+      "lines": ["Brn", "G", "Org", "P", "Pink"],
+      "platformIds": ["30131", "30132"],
+      "departureRouteIds": ["Brn", "G", "Org", "P", "Pink"]
+    },
+    {
+      "id": "41240",
+      "schematicId": "addison-blue",
+      "name": "Addison (Blue)",
+      "lat": 41.9466037164,
+      "lon": -87.7184584172,
+      "lines": ["Blue"],
+      "platformIds": ["30239", "30240"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "41440",
+      "schematicId": "addison-brown",
+      "name": "Addison (Brown)",
+      "lat": 41.947028,
+      "lon": -87.674642,
+      "lines": ["Brn"],
+      "platformIds": ["30277", "30278"],
+      "departureRouteIds": ["Brn"]
+    },
+    {
+      "id": "41420",
+      "schematicId": "addison-red",
+      "name": "Addison (Red)",
+      "lat": 41.947316173,
+      "lon": -87.6536241013,
+      "lines": ["Red"],
+      "platformIds": ["30273", "30274"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "41200",
+      "schematicId": "argyle",
+      "name": "Argyle",
+      "lat": 41.9733220506,
+      "lon": -87.6585279483,
+      "lines": ["Red"],
+      "platformIds": ["30229", "30230"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40660",
+      "schematicId": "armitage",
+      "name": "Armitage",
+      "lat": 41.918217,
+      "lon": -87.652644,
+      "lines": ["Brn", "P"],
+      "platformIds": ["30127", "30128"],
+      "departureRouteIds": ["Brn", "P"]
+    },
+    {
+      "id": "40170",
+      "schematicId": "ashland-green-pink",
+      "name": "Ashland (Green/Pink)",
+      "lat": 41.885269,
+      "lon": -87.666969,
+      "lines": ["G", "Pink"],
+      "platformIds": ["30032", "30033"],
+      "departureRouteIds": ["G", "Pink"]
+    },
+    {
+      "id": "41060",
+      "schematicId": "ashland-orange",
+      "name": "Ashland (Orange)",
+      "lat": 41.839234,
+      "lon": -87.665317,
+      "lines": ["Org"],
+      "platformIds": ["30205", "30206"],
+      "departureRouteIds": ["Org"]
+    },
+    {
+      "id": "40290",
+      "schematicId": "ashland-63rd",
+      "name": "Ashland/63rd",
+      "lat": 41.77886,
+      "lon": -87.663766,
+      "lines": ["G"],
+      "platformIds": ["30056", "30057"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "40010",
+      "schematicId": "austin-blue",
+      "name": "Austin (Blue)",
+      "lat": 41.870851,
+      "lon": -87.776812,
+      "lines": ["Blue"],
+      "platformIds": ["30001", "30002"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "41260",
+      "schematicId": "austin-green",
+      "name": "Austin (Green)",
+      "lat": 41.887293,
+      "lon": -87.774135,
+      "lines": ["G"],
+      "platformIds": ["30243", "30244"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "40060",
+      "schematicId": "belmont-blue",
+      "name": "Belmont (Blue)",
+      "lat": 41.9391107041,
+      "lon": -87.71225212,
+      "lines": ["Blue"],
+      "platformIds": ["30012", "30013"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "41320",
+      "schematicId": "belmont-red-brown-purple",
+      "name": "Belmont (Red/Brown/Purple)",
+      "lat": 41.939751,
+      "lon": -87.65338,
+      "lines": ["Brn", "P", "Red"],
+      "platformIds": ["30255", "30256", "30257", "30258"],
+      "departureRouteIds": ["Brn", "P", "Red"]
+    },
+    {
+      "id": "40340",
+      "schematicId": "berwyn",
+      "name": "Berwyn",
+      "lat": 41.977984,
+      "lon": -87.658668,
+      "lines": ["Red"],
+      "platformIds": ["30066", "30067"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "41380",
+      "schematicId": "bryn-mawr",
+      "name": "Bryn Mawr",
+      "lat": 41.983504,
+      "lon": -87.65884,
+      "lines": ["Red"],
+      "platformIds": ["30267", "30268"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40570",
+      "schematicId": "california-blue",
+      "name": "California (Blue)",
+      "lat": 41.9221583097,
+      "lon": -87.6972439537,
+      "lines": ["Blue"],
+      "platformIds": ["30111", "30112"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "41360",
+      "schematicId": "california-green",
+      "name": "California (Green)",
+      "lat": 41.88422,
+      "lon": -87.696234,
+      "lines": ["G"],
+      "platformIds": ["30265", "30266"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "40440",
+      "schematicId": "california-pink",
+      "name": "California (Pink)",
+      "lat": 41.854109,
+      "lon": -87.694774,
+      "lines": ["Pink"],
+      "platformIds": ["30086", "30087"],
+      "departureRouteIds": ["Pink"]
+    },
+    {
+      "id": "40280",
+      "schematicId": "central-green",
+      "name": "Central (Green)",
+      "lat": 41.887389,
+      "lon": -87.76565,
+      "lines": ["G"],
+      "platformIds": ["30054", "30055"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "41250",
+      "schematicId": "central-purple",
+      "name": "Central (Purple)",
+      "lat": 42.063987,
+      "lon": -87.685617,
+      "lines": ["P"],
+      "platformIds": ["30241", "30242"],
+      "departureRouteIds": ["P"]
+    },
+    {
+      "id": "40780",
+      "schematicId": "central-park",
+      "name": "Central Park",
+      "lat": 41.853839,
+      "lon": -87.714842,
+      "lines": ["Pink"],
+      "platformIds": ["30151", "30152"],
+      "departureRouteIds": ["Pink"]
+    },
+    {
+      "id": "41000",
+      "schematicId": "cermak-chinatown",
+      "name": "Cermak-Chinatown",
+      "lat": 41.853206,
+      "lon": -87.630968,
+      "lines": ["Red"],
+      "platformIds": ["30193", "30194"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "41690",
+      "schematicId": "cermak-mccormick-place",
+      "name": "Cermak-McCormick Place",
+      "lat": 41.853115,
+      "lon": -87.626402,
+      "lines": ["G"],
+      "platformIds": ["30381", "30382"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "41410",
+      "schematicId": "chicago-blue",
+      "name": "Chicago (Blue)",
+      "lat": 41.896075,
+      "lon": -87.655214,
+      "lines": ["Blue"],
+      "platformIds": ["30271", "30272"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40710",
+      "schematicId": "chicago-brown-purple",
+      "name": "Chicago (Brown/Purple)",
+      "lat": 41.89681,
+      "lon": -87.635924,
+      "lines": ["Brn", "P"],
+      "platformIds": ["30137", "30138"],
+      "departureRouteIds": ["Brn", "P"]
+    },
+    {
+      "id": "41450",
+      "schematicId": "chicago-red",
+      "name": "Chicago (Red)",
+      "lat": 41.896671,
+      "lon": -87.628176,
+      "lines": ["Red"],
+      "platformIds": ["30279", "30280"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40970",
+      "schematicId": "cicero-blue",
+      "name": "Cicero (Blue)",
+      "lat": 41.871574,
+      "lon": -87.745154,
+      "lines": ["Blue"],
+      "platformIds": ["30187", "30188"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40480",
+      "schematicId": "cicero-green",
+      "name": "Cicero (Green)",
+      "lat": 41.886519,
+      "lon": -87.744698,
+      "lines": ["G"],
+      "platformIds": ["30009", "30094"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "40420",
+      "schematicId": "cicero-pink",
+      "name": "Cicero (Pink)",
+      "lat": 41.85182,
+      "lon": -87.745336,
+      "lines": ["Pink"],
+      "platformIds": ["30082", "30083"],
+      "departureRouteIds": ["Pink"]
+    },
+    {
+      "id": "40630",
+      "schematicId": "clark-division",
+      "name": "Clark/Division",
+      "lat": 41.90392,
+      "lon": -87.631412,
+      "lines": ["Red"],
+      "platformIds": ["30121", "30122"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40380",
+      "schematicId": "clark-lake",
+      "name": "Clark/Lake",
+      "lat": 41.885737,
+      "lon": -87.630886,
+      "lines": ["Blue", "Brn", "G", "Org", "P", "Pink"],
+      "platformIds": ["30074", "30075", "30374", "30375"],
+      "departureRouteIds": ["Blue", "Brn", "G", "Org", "P", "Pink"]
+    },
+    {
+      "id": "40430",
+      "schematicId": "clinton-blue",
+      "name": "Clinton (Blue)",
+      "lat": 41.875539,
+      "lon": -87.640984,
+      "lines": ["Blue"],
+      "platformIds": ["30084", "30085"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "41160",
+      "schematicId": "clinton-green-pink",
+      "name": "Clinton (Green/Pink)",
+      "lat": 41.885678,
+      "lon": -87.641782,
+      "lines": ["G", "Pink"],
+      "platformIds": ["30221", "30222"],
+      "departureRouteIds": ["G", "Pink"]
+    },
+    {
+      "id": "41670",
+      "schematicId": "conservatory-central-park-drive",
+      "name": "Conservatory-Central Park Drive",
+      "lat": 41.884904,
+      "lon": -87.716523,
+      "lines": ["G"],
+      "platformIds": ["30291", "30292"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "40720",
+      "schematicId": "cottage-grove",
+      "name": "Cottage Grove",
+      "lat": 41.780309,
+      "lon": -87.605857,
+      "lines": ["G"],
+      "platformIds": ["30139", "30140"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "40230",
+      "schematicId": "cumberland",
+      "name": "Cumberland",
+      "lat": 41.984246,
+      "lon": -87.838028,
+      "lines": ["Blue"],
+      "platformIds": ["30044", "30045"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40590",
+      "schematicId": "damen-blue",
+      "name": "Damen (Blue)",
+      "lat": 41.9098452343,
+      "lon": -87.6775400139,
+      "lines": ["Blue"],
+      "platformIds": ["30115", "30116"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40090",
+      "schematicId": "damen-brown",
+      "name": "Damen (Brown)",
+      "lat": 41.966286,
+      "lon": -87.678639,
+      "lines": ["Brn"],
+      "platformIds": ["30018", "30019"],
+      "departureRouteIds": ["Brn"]
+    },
+    {
+      "id": "41710",
+      "schematicId": "damen-green",
+      "name": "Damen (Green)",
+      "lat": 41.88497405,
+      "lon": -87.67689149,
+      "lines": ["G"],
+      "platformIds": ["30387", "30388"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "40210",
+      "schematicId": "damen-pink",
+      "name": "Damen (Pink)",
+      "lat": 41.854517,
+      "lon": -87.675975,
+      "lines": ["Pink"],
+      "platformIds": ["30040", "30041"],
+      "departureRouteIds": ["Pink"]
+    },
+    {
+      "id": "40050",
+      "schematicId": "davis",
+      "name": "Davis",
+      "lat": 42.04771,
+      "lon": -87.683543,
+      "lines": ["P"],
+      "platformIds": ["30010", "30011"],
+      "departureRouteIds": ["P"]
+    },
+    {
+      "id": "40690",
+      "schematicId": "dempster",
+      "name": "Dempster",
+      "lat": 42.041655,
+      "lon": -87.681602,
+      "lines": ["P"],
+      "platformIds": ["30133", "30134"],
+      "departureRouteIds": ["P"]
+    },
+    {
+      "id": "40140",
+      "schematicId": "dempster-skokie",
+      "name": "Dempster-Skokie",
+      "lat": 42.038951,
+      "lon": -87.751919,
+      "lines": ["Y"],
+      "platformIds": ["30026", "30027"],
+      "departureRouteIds": ["Y"]
+    },
+    {
+      "id": "40530",
+      "schematicId": "diversey",
+      "name": "Diversey",
+      "lat": 41.932732,
+      "lon": -87.653131,
+      "lines": ["Brn", "P"],
+      "platformIds": ["30103", "30104"],
+      "departureRouteIds": ["Brn", "P"]
+    },
+    {
+      "id": "40320",
+      "schematicId": "division",
+      "name": "Division",
+      "lat": 41.903355,
+      "lon": -87.666496,
+      "lines": ["Blue"],
+      "platformIds": ["30062", "30063"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40390",
+      "schematicId": "forest-park",
+      "name": "Forest Park",
+      "lat": 41.874257,
+      "lon": -87.817318,
+      "lines": ["Blue"],
+      "platformIds": ["30076", "30077"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40520",
+      "schematicId": "foster",
+      "name": "Foster",
+      "lat": 42.05416,
+      "lon": -87.68356,
+      "lines": ["P"],
+      "platformIds": ["30101", "30102"],
+      "departureRouteIds": ["P"]
+    },
+    {
+      "id": "40870",
+      "schematicId": "francisco",
+      "name": "Francisco",
+      "lat": 41.966046,
+      "lon": -87.701644,
+      "lines": ["Brn"],
+      "platformIds": ["30167", "30168"],
+      "departureRouteIds": ["Brn"]
+    },
+    {
+      "id": "41220",
+      "schematicId": "fullerton",
+      "name": "Fullerton",
+      "lat": 41.9253003719,
+      "lon": -87.6528684398,
+      "lines": ["Brn", "P", "Red"],
+      "platformIds": ["30233", "30234", "30235", "30236"],
+      "departureRouteIds": ["Brn", "P", "Red"]
+    },
+    {
+      "id": "40510",
+      "schematicId": "garfield-green",
+      "name": "Garfield (Green)",
+      "lat": 41.795172,
+      "lon": -87.618327,
+      "lines": ["G"],
+      "platformIds": ["30099", "30100"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "41170",
+      "schematicId": "garfield-red",
+      "name": "Garfield (Red)",
+      "lat": 41.79542,
+      "lon": -87.631157,
+      "lines": ["Red"],
+      "platformIds": ["30223", "30224"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40490",
+      "schematicId": "grand-blue",
+      "name": "Grand (Blue)",
+      "lat": 41.891189,
+      "lon": -87.647578,
+      "lines": ["Blue"],
+      "platformIds": ["30095", "30096"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40330",
+      "schematicId": "grand-red",
+      "name": "Grand (Red)",
+      "lat": 41.891665,
+      "lon": -87.628021,
+      "lines": ["Red"],
+      "platformIds": ["30064", "30065"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40760",
+      "schematicId": "granville",
+      "name": "Granville",
+      "lat": 41.9944830093,
+      "lon": -87.6591866269,
+      "lines": ["Red"],
+      "platformIds": ["30147", "30148"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40940",
+      "schematicId": "halsted-green",
+      "name": "Halsted (Green)",
+      "lat": 41.778943,
+      "lon": -87.644244,
+      "lines": ["G"],
+      "platformIds": ["30183", "30184"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "41130",
+      "schematicId": "halsted-orange",
+      "name": "Halsted (Orange)",
+      "lat": 41.84678,
+      "lon": -87.648088,
+      "lines": ["Org"],
+      "platformIds": ["30215", "30216"],
+      "departureRouteIds": ["Org"]
+    },
+    {
+      "id": "40980",
+      "schematicId": "harlem-forest-park",
+      "name": "Harlem (Forest Park Branch)",
+      "lat": 41.87349,
+      "lon": -87.806961,
+      "lines": ["Blue"],
+      "platformIds": ["30189", "30190"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40750",
+      "schematicId": "harlem-ohare",
+      "name": "Harlem (O'Hare Branch)",
+      "lat": 41.98227,
+      "lon": -87.8089,
+      "lines": ["Blue"],
+      "platformIds": ["30145", "30146"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40020",
+      "schematicId": "harlem-lake",
+      "name": "Harlem/Lake",
+      "lat": 41.886848,
+      "lon": -87.803176,
+      "lines": ["G"],
+      "platformIds": ["30003", "30004"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "40850",
+      "schematicId": "harold-washington-library",
+      "name": "Harold Washington Library",
+      "lat": 41.876862,
+      "lon": -87.628196,
+      "lines": ["Brn", "Org", "P", "Pink"],
+      "platformIds": ["30165", "30166"],
+      "departureRouteIds": ["Brn", "Org", "P", "Pink"]
+    },
+    {
+      "id": "41490",
+      "schematicId": "harrison",
+      "name": "Harrison",
+      "lat": 41.874039,
+      "lon": -87.627479,
+      "lines": ["Red"],
+      "platformIds": ["30285", "30286"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40900",
+      "schematicId": "howard",
+      "name": "Howard",
+      "lat": 42.019063,
+      "lon": -87.672892,
+      "lines": ["P", "Red", "Y"],
+      "platformIds": ["30173", "30174", "30175", "30176"],
+      "departureRouteIds": ["P", "Red", "Y"]
+    },
+    {
+      "id": "40810",
+      "schematicId": "illinois-medical-district",
+      "name": "Illinois Medical District",
+      "lat": 41.875706,
+      "lon": -87.673932,
+      "lines": ["Blue"],
+      "platformIds": ["30157", "30158"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40300",
+      "schematicId": "indiana",
+      "name": "Indiana",
+      "lat": 41.821732,
+      "lon": -87.621371,
+      "lines": ["G"],
+      "platformIds": ["30058", "30059"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "40550",
+      "schematicId": "irving-park-blue",
+      "name": "Irving Park (Blue)",
+      "lat": 41.952925,
+      "lon": -87.729229,
+      "lines": ["Blue"],
+      "platformIds": ["30107", "30108"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "41460",
+      "schematicId": "irving-park-brown",
+      "name": "Irving Park (Brown)",
+      "lat": 41.954521,
+      "lon": -87.674868,
+      "lines": ["Brn"],
+      "platformIds": ["30281", "30282"],
+      "departureRouteIds": ["Brn"]
+    },
+    {
+      "id": "40070",
+      "schematicId": "jackson-blue",
+      "name": "Jackson (Blue)",
+      "lat": 41.878183,
+      "lon": -87.629296,
+      "lines": ["Blue"],
+      "platformIds": ["30014", "30015"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40560",
+      "schematicId": "jackson-red",
+      "name": "Jackson (Red)",
+      "lat": 41.878153,
+      "lon": -87.627596,
+      "lines": ["Red"],
+      "platformIds": ["30109", "30110"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "41190",
+      "schematicId": "jarvis",
+      "name": "Jarvis",
+      "lat": 42.0160204165,
+      "lon": -87.6692571266,
+      "lines": ["Red"],
+      "platformIds": ["30227", "30228"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "41280",
+      "schematicId": "jefferson-park",
+      "name": "Jefferson Park",
+      "lat": 41.9702338623,
+      "lon": -87.7615940115,
+      "lines": ["Blue"],
+      "platformIds": [
+        "14101",
+        "14102",
+        "14103",
+        "14104",
+        "14105",
+        "14106",
+        "14107",
+        "14108",
+        "14109",
+        "14110",
+        "17037",
+        "17038",
+        "30247",
+        "30248"
+      ],
+      "departureRouteIds": ["56", "68", "81", "81W", "85", "85A", "88", "91", "92", "Blue"]
+    },
+    {
+      "id": "41180",
+      "schematicId": "kedzie-brown",
+      "name": "Kedzie (Brown)",
+      "lat": 41.965996,
+      "lon": -87.708821,
+      "lines": ["Brn"],
+      "platformIds": ["30225", "30226"],
+      "departureRouteIds": ["Brn"]
+    },
+    {
+      "id": "41070",
+      "schematicId": "kedzie-green",
+      "name": "Kedzie (Green)",
+      "lat": 41.884321,
+      "lon": -87.706155,
+      "lines": ["G"],
+      "platformIds": ["30207", "30208"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "41150",
+      "schematicId": "kedzie-orange",
+      "name": "Kedzie (Orange)",
+      "lat": 41.804236,
+      "lon": -87.704406,
+      "lines": ["Org"],
+      "platformIds": ["30219", "30220"],
+      "departureRouteIds": ["Org"]
+    },
+    {
+      "id": "41040",
+      "schematicId": "kedzie-pink",
+      "name": "Kedzie (Pink)",
+      "lat": 41.853964,
+      "lon": -87.705408,
+      "lines": ["Pink"],
+      "platformIds": ["30201", "30202"],
+      "departureRouteIds": ["Pink"]
+    },
+    {
+      "id": "40250",
+      "schematicId": "kedzie-homan",
+      "name": "Kedzie-Homan",
+      "lat": 41.874341,
+      "lon": -87.70604,
+      "lines": ["Blue"],
+      "platformIds": ["30048", "30049"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "41290",
+      "schematicId": "kimball",
+      "name": "Kimball",
+      "lat": 41.967901,
+      "lon": -87.713065,
+      "lines": ["Brn"],
+      "platformIds": ["30249", "30250"],
+      "departureRouteIds": ["Brn"]
+    },
+    {
+      "id": "41140",
+      "schematicId": "king-drive",
+      "name": "King Drive",
+      "lat": 41.78013,
+      "lon": -87.615546,
+      "lines": ["G"],
+      "platformIds": ["30217", "30218"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "40600",
+      "schematicId": "kostner",
+      "name": "Kostner",
+      "lat": 41.853751,
+      "lon": -87.733258,
+      "lines": ["Pink"],
+      "platformIds": ["30117", "30118"],
+      "departureRouteIds": ["Pink"]
+    },
+    {
+      "id": "41660",
+      "schematicId": "lake",
+      "name": "Lake",
+      "lat": 41.884809,
+      "lon": -87.627813,
+      "lines": ["Red"],
+      "platformIds": ["30289", "30290"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40700",
+      "schematicId": "laramie",
+      "name": "Laramie",
+      "lat": 41.887163,
+      "lon": -87.754986,
+      "lines": ["G"],
+      "platformIds": ["30135", "30136"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "41340",
+      "schematicId": "lasalle-blue",
+      "name": "LaSalle",
+      "lat": 41.875568,
+      "lon": -87.631722,
+      "lines": ["Blue"],
+      "platformIds": ["30261", "30262"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40160",
+      "schematicId": "lasalle-van-buren",
+      "name": "LaSalle/Van Buren",
+      "lat": 41.8768,
+      "lon": -87.631739,
+      "lines": ["Brn", "Org", "P", "Pink"],
+      "platformIds": ["30030", "30031"],
+      "departureRouteIds": ["Brn", "Org", "P", "Pink"]
+    },
+    {
+      "id": "40770",
+      "schematicId": "lawrence",
+      "name": "Lawrence",
+      "lat": 41.9689762882,
+      "lon": -87.6584869372,
+      "lines": ["Red"],
+      "platformIds": ["30149", "30150"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "41050",
+      "schematicId": "linden",
+      "name": "Linden",
+      "lat": 42.073153,
+      "lon": -87.69073,
+      "lines": ["P"],
+      "platformIds": ["30203", "30204"],
+      "departureRouteIds": ["P"]
+    },
+    {
+      "id": "41020",
+      "schematicId": "logan-square",
+      "name": "Logan Square",
+      "lat": 41.9295342259,
+      "lon": -87.7076881549,
+      "lines": ["Blue"],
+      "platformIds": ["30197", "30198"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "41300",
+      "schematicId": "loyola",
+      "name": "Loyola",
+      "lat": 42.001073,
+      "lon": -87.661061,
+      "lines": ["Red"],
+      "platformIds": ["30251", "30252"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40270",
+      "schematicId": "main",
+      "name": "Main",
+      "lat": 42.033456,
+      "lon": -87.679538,
+      "lines": ["P"],
+      "platformIds": ["30052", "30053"],
+      "departureRouteIds": ["P"]
+    },
+    {
+      "id": "40460",
+      "schematicId": "merchandise-mart",
+      "name": "Merchandise Mart",
+      "lat": 41.888969,
+      "lon": -87.633924,
+      "lines": ["Brn", "P"],
+      "platformIds": ["30090", "30091"],
+      "departureRouteIds": ["Brn", "P"]
+    },
+    {
+      "id": "40930",
+      "schematicId": "midway",
+      "name": "Midway",
+      "lat": 41.78661,
+      "lon": -87.737875,
+      "lines": ["Org"],
+      "platformIds": ["30181", "30182"],
+      "departureRouteIds": ["Org"]
+    },
+    {
+      "id": "40790",
+      "schematicId": "monroe-blue",
+      "name": "Monroe (Blue)",
+      "lat": 41.880703,
+      "lon": -87.629378,
+      "lines": ["Blue"],
+      "platformIds": ["30153", "30154"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "41090",
+      "schematicId": "monroe-red",
+      "name": "Monroe (Red)",
+      "lat": 41.880745,
+      "lon": -87.627696,
+      "lines": ["Red"],
+      "platformIds": ["30211", "30212"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "41330",
+      "schematicId": "montrose-blue",
+      "name": "Montrose (Blue)",
+      "lat": 41.9609010454,
+      "lon": -87.7429034362,
+      "lines": ["Blue"],
+      "platformIds": ["30259", "30260"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "41500",
+      "schematicId": "montrose-brown",
+      "name": "Montrose (Brown)",
+      "lat": 41.961756,
+      "lon": -87.675047,
+      "lines": ["Brn"],
+      "platformIds": ["30287", "30288"],
+      "departureRouteIds": ["Brn"]
+    },
+    {
+      "id": "41510",
+      "schematicId": "morgan",
+      "name": "Morgan",
+      "lat": 41.88557676,
+      "lon": -87.65212993,
+      "lines": ["G", "Pink"],
+      "platformIds": ["30295", "30296"],
+      "departureRouteIds": ["G", "Pink"]
+    },
+    {
+      "id": "40100",
+      "schematicId": "morse",
+      "name": "Morse",
+      "lat": 42.008362,
+      "lon": -87.665909,
+      "lines": ["Red"],
+      "platformIds": ["30020", "30021"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40650",
+      "schematicId": "north-clybourn",
+      "name": "North/Clybourn",
+      "lat": 41.910655,
+      "lon": -87.649177,
+      "lines": ["Red"],
+      "platformIds": ["30125", "30126"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40400",
+      "schematicId": "noyes",
+      "name": "Noyes",
+      "lat": 42.058282,
+      "lon": -87.683337,
+      "lines": ["P"],
+      "platformIds": ["30078", "30079"],
+      "departureRouteIds": ["P"]
+    },
+    {
+      "id": "40890",
+      "schematicId": "ohare",
+      "name": "O'Hare",
+      "lat": 41.97766526,
+      "lon": -87.90422307,
+      "lines": ["Blue"],
+      "platformIds": ["30171", "30172"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40180",
+      "schematicId": "oak-park-blue",
+      "name": "Oak Park (Blue)",
+      "lat": 41.872108,
+      "lon": -87.791602,
+      "lines": ["Blue"],
+      "platformIds": ["30034", "30035"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "41350",
+      "schematicId": "oak-park-green",
+      "name": "Oak Park (Green)",
+      "lat": 41.886988,
+      "lon": -87.793783,
+      "lines": ["G"],
+      "platformIds": ["30263", "30264"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "41680",
+      "schematicId": "oakton-skokie",
+      "name": "Oakton-Skokie",
+      "lat": 42.02624348,
+      "lon": -87.74722084,
+      "lines": ["Y"],
+      "platformIds": ["30297", "30298"],
+      "departureRouteIds": ["Y"]
+    },
+    {
+      "id": "41310",
+      "schematicId": "paulina",
+      "name": "Paulina",
+      "lat": 41.943623,
+      "lon": -87.670907,
+      "lines": ["Brn"],
+      "platformIds": ["30253", "30254"],
+      "departureRouteIds": ["Brn"]
+    },
+    {
+      "id": "41030",
+      "schematicId": "polk",
+      "name": "Polk",
+      "lat": 41.871551,
+      "lon": -87.66953,
+      "lines": ["Pink"],
+      "platformIds": ["30199", "30200"],
+      "departureRouteIds": ["Pink"]
+    },
+    {
+      "id": "40920",
+      "schematicId": "pulaski-blue",
+      "name": "Pulaski (Blue)",
+      "lat": 41.873797,
+      "lon": -87.725663,
+      "lines": ["Blue"],
+      "platformIds": ["30179", "30180"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40030",
+      "schematicId": "pulaski-green",
+      "name": "Pulaski (Green)",
+      "lat": 41.885412,
+      "lon": -87.725404,
+      "lines": ["G"],
+      "platformIds": ["30005", "30006"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "40960",
+      "schematicId": "pulaski-orange",
+      "name": "Pulaski (Orange)",
+      "lat": 41.799756,
+      "lon": -87.724493,
+      "lines": ["Org"],
+      "platformIds": ["30185", "30186"],
+      "departureRouteIds": ["Org"]
+    },
+    {
+      "id": "40150",
+      "schematicId": "pulaski-pink",
+      "name": "Pulaski (Pink)",
+      "lat": 41.853732,
+      "lon": -87.724311,
+      "lines": ["Pink"],
+      "platformIds": ["30028", "30029"],
+      "departureRouteIds": ["Pink"]
+    },
+    {
+      "id": "40040",
+      "schematicId": "quincy",
+      "name": "Quincy",
+      "lat": 41.878723,
+      "lon": -87.63374,
+      "lines": ["Brn", "Org", "P", "Pink"],
+      "platformIds": ["30007", "30008"],
+      "departureRouteIds": ["Brn", "Org", "P", "Pink"]
+    },
+    {
+      "id": "40470",
+      "schematicId": "racine",
+      "name": "Racine",
+      "lat": 41.87592,
+      "lon": -87.659458,
+      "lines": ["Blue"],
+      "platformIds": ["30092", "30093"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40610",
+      "schematicId": "ridgeland",
+      "name": "Ridgeland",
+      "lat": 41.887159,
+      "lon": -87.783661,
+      "lines": ["G"],
+      "platformIds": ["30119", "30120"],
+      "departureRouteIds": ["G"]
+    },
+    {
+      "id": "41010",
+      "schematicId": "rockwell",
+      "name": "Rockwell",
+      "lat": 41.966115,
+      "lon": -87.6941,
+      "lines": ["Brn"],
+      "platformIds": ["30195", "30196"],
+      "departureRouteIds": ["Brn"]
+    },
+    {
+      "id": "41400",
+      "schematicId": "roosevelt",
+      "name": "Roosevelt",
+      "lat": 41.8673785311,
+      "lon": -87.6270314058,
+      "lines": ["G", "Org", "Red"],
+      "platformIds": ["30080", "30081", "30269", "30270"],
+      "departureRouteIds": ["G", "Org", "Red"]
+    },
+    {
+      "id": "40820",
+      "schematicId": "rosemont",
+      "name": "Rosemont",
+      "lat": 41.983507,
+      "lon": -87.859388,
+      "lines": ["Blue"],
+      "platformIds": ["30159", "30160"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40800",
+      "schematicId": "sedgwick",
+      "name": "Sedgwick",
+      "lat": 41.910409,
+      "lon": -87.639302,
+      "lines": ["Brn", "P"],
+      "platformIds": ["30155", "30156"],
+      "departureRouteIds": ["Brn", "P"]
+    },
+    {
+      "id": "40080",
+      "schematicId": "sheridan",
+      "name": "Sheridan",
+      "lat": 41.9539048386,
+      "lon": -87.6546614127,
+      "lines": ["Red"],
+      "platformIds": ["30016", "30017"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40840",
+      "schematicId": "south-boulevard",
+      "name": "South Boulevard",
+      "lat": 42.027612,
+      "lon": -87.678329,
+      "lines": ["P"],
+      "platformIds": ["30163", "30164"],
+      "departureRouteIds": ["P"]
+    },
+    {
+      "id": "40360",
+      "schematicId": "southport",
+      "name": "Southport",
+      "lat": 41.943744,
+      "lon": -87.663619,
+      "lines": ["Brn"],
+      "platformIds": ["30070", "30071"],
+      "departureRouteIds": ["Brn"]
+    },
+    {
+      "id": "40190",
+      "schematicId": "sox-35th",
+      "name": "Sox-35th",
+      "lat": 41.831191,
+      "lon": -87.630636,
+      "lines": ["Red"],
+      "platformIds": ["30036", "30037"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40880",
+      "schematicId": "thorndale",
+      "name": "Thorndale",
+      "lat": 41.9900990857,
+      "lon": -87.6590684978,
+      "lines": ["Red"],
+      "platformIds": ["30169", "30170"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "40350",
+      "schematicId": "uic-halsted",
+      "name": "UIC-Halsted",
+      "lat": 41.875474,
+      "lon": -87.649707,
+      "lines": ["Blue"],
+      "platformIds": ["30068", "30069"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40370",
+      "schematicId": "washington-blue",
+      "name": "Washington",
+      "lat": 41.883164,
+      "lon": -87.62944,
+      "lines": ["Blue"],
+      "platformIds": ["30072", "30073"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "41700",
+      "schematicId": "washington-wabash",
+      "name": "Washington/Wabash",
+      "lat": 41.88322,
+      "lon": -87.626189,
+      "lines": ["Brn", "G", "Org", "P", "Pink"],
+      "platformIds": ["30383", "30384"],
+      "departureRouteIds": ["Brn", "G", "Org", "P", "Pink"]
+    },
+    {
+      "id": "40730",
+      "schematicId": "washington-wells",
+      "name": "Washington/Wells",
+      "lat": 41.882695,
+      "lon": -87.63378,
+      "lines": ["Brn", "Org", "P", "Pink"],
+      "platformIds": ["30141", "30142"],
+      "departureRouteIds": ["Brn", "Org", "P", "Pink"]
+    },
+    {
+      "id": "41210",
+      "schematicId": "wellington",
+      "name": "Wellington",
+      "lat": 41.936033,
+      "lon": -87.653266,
+      "lines": ["Brn", "P"],
+      "platformIds": ["30231", "30232"],
+      "departureRouteIds": ["Brn", "P"]
+    },
+    {
+      "id": "41480",
+      "schematicId": "western-brown",
+      "name": "Western (Brown)",
+      "lat": 41.966163,
+      "lon": -87.688502,
+      "lines": ["Brn"],
+      "platformIds": ["30283", "30284"],
+      "departureRouteIds": ["Brn"]
+    },
+    {
+      "id": "40220",
+      "schematicId": "western-forest-park",
+      "name": "Western (Forest Park Branch)",
+      "lat": 41.875478,
+      "lon": -87.688436,
+      "lines": ["Blue"],
+      "platformIds": ["30042", "30043"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40670",
+      "schematicId": "western-ohare",
+      "name": "Western (O'Hare Branch)",
+      "lat": 41.916157,
+      "lon": -87.687364,
+      "lines": ["Blue"],
+      "platformIds": ["30129", "30130"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "40310",
+      "schematicId": "western-orange",
+      "name": "Western (Orange)",
+      "lat": 41.804546,
+      "lon": -87.684019,
+      "lines": ["Org"],
+      "platformIds": ["30060", "30061"],
+      "departureRouteIds": ["Org"]
+    },
+    {
+      "id": "40740",
+      "schematicId": "western-pink",
+      "name": "Western (Pink)",
+      "lat": 41.854225,
+      "lon": -87.685129,
+      "lines": ["Pink"],
+      "platformIds": ["30143", "30144"],
+      "departureRouteIds": ["Pink"]
+    },
+    {
+      "id": "40540",
+      "schematicId": "wilson",
+      "name": "Wilson",
+      "lat": 41.965481568,
+      "lon": -87.6579258145,
+      "lines": ["P", "Red"],
+      "platformIds": ["30105", "30106", "30385", "30386"],
+      "departureRouteIds": ["P", "Red"]
+    }
+  ]
+}

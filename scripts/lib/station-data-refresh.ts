@@ -53,6 +53,7 @@ import {
   type AgencySeedConfig,
   type SeedTableRows,
 } from "./gtfs-seeder-core";
+import { describeInterchangeLoss, keepLostHubs } from "./interchange-losses";
 import {
   assertNotCollapsed,
   compileManifestIndexes,
@@ -237,7 +238,12 @@ const readsStationBoards = (provider: AgencyProvider) =>
 /** Archives built here from vendor documents, whose bytes can change without their network. */
 const buildsArchive = (provider: AgencyProvider) =>
   (provider.staticTopology.feeds ?? []).some(
-    (feed) => feed.stationTimetables || feed.zenbus || feed.passio || feed.samsaraStations,
+    (feed) =>
+      feed.stationTimetables ||
+      feed.zenbus ||
+      feed.passio ||
+      feed.tripspark ||
+      feed.samsaraStations,
   );
 
 /** The nightly run starts at 04:00 UTC, so a feed dated later may have missed it. */
@@ -530,15 +536,34 @@ export async function updateAgencyInterchanges(input: {
       );
       return [];
     }
+    const committed = new Map(regions.map((region) => [region.path, region.previous]));
+    let merged = new Map(
+      involved.map((region) => [
+        region.path,
+        mergeInterchangeChanges(
+          region.previous,
+          old.hubsByRegion.get(region.path) ?? [],
+          next.hubsByRegion.get(region.path) ?? [],
+        ),
+      ]),
+    );
+    const losses = next.findLosses(
+      involved.flatMap((region) => region.previous),
+      [...new Map([...committed, ...merged]).values()].flat(),
+    );
+    // A scheduled run has nobody to ask, so it keeps what was committed and says so.
+    if (losses.length) {
+      for (const loss of losses)
+        log.warn(
+          `[station-data:${agencyId}] Kept a committed connection the new data drops: ${describeInterchangeLoss(loss)}`,
+        );
+      merged = new Map(keepLostHubs(merged, committed, losses));
+    }
     const written: string[] = [];
     for (const region of involved) {
-      const merged = mergeInterchangeChanges(
-        region.previous,
-        old.hubsByRegion.get(region.path) ?? [],
-        next.hubsByRegion.get(region.path) ?? [],
-      );
-      if (same(merged, region.previous)) continue;
-      writeFileSync(region.artifactPath, formatInterchangeArtifact(merged));
+      const hubs = merged.get(region.path)!;
+      if (same(hubs, region.previous)) continue;
+      writeFileSync(region.artifactPath, formatInterchangeArtifact(hubs));
       log.log(`[station-data:${agencyId}] Updated interchanges in ${region.path}`);
       written.push(region.path);
     }

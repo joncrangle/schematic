@@ -97,6 +97,17 @@ export function redactFeedUrl(url: string, auth?: FeedAuth): string {
   }
 }
 
+/** Copies a network error without the request URL some runtimes attach to it, credential included. */
+export function redactFeedCause(cause: unknown, auth?: FeedAuth): unknown {
+  if (!(cause instanceof Error) || (auth?.type !== "query_param" && auth?.type !== "custom"))
+    return cause;
+  const copy = new Error(
+    cause.message.replace(/https?:\/\/[^\s"']+/g, (url) => redactFeedUrl(url, auth)),
+  );
+  copy.name = cause.name;
+  return "code" in cause ? Object.assign(copy, { code: cause.code }) : copy;
+}
+
 /**
  * Pure helper applying declared FeedAuth transport rules (header or query_param)
  * to a feed URL and RequestInit using injected secret resolution.
@@ -123,7 +134,7 @@ export function applyFeedAuth(
   if (auth.type === "header") {
     if (secretValue) {
       const headers = new Headers(init.headers);
-      headers.set(auth.headerName, secretValue);
+      headers.set(auth.headerName, auth.scheme ? `${auth.scheme} ${secretValue}` : secretValue);
       init.headers = headers;
     }
     return { url, init };

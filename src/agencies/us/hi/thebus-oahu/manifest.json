@@ -1,0 +1,674 @@
+{
+  "id": "thebus-oahu",
+  "name": "TheBus",
+  "shortName": "TheBus",
+  "serviceArea": "Honolulu and Oʻahu, Hawaii",
+  "brandColor": "#0072CE",
+  "locale": "en-US",
+  "timezone": "Pacific/Honolulu",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "hi"
+  },
+  "bounds": [
+    {
+      "minLat": 21.25,
+      "maxLat": 21.36,
+      "minLon": -157.96,
+      "maxLon": -157.65
+    },
+    {
+      "minLat": 21.285,
+      "maxLat": 21.43,
+      "minLon": -158.14,
+      "maxLon": -157.875
+    },
+    {
+      "minLat": 21.32,
+      "maxLat": 21.49,
+      "minLon": -158.235,
+      "maxLon": -158.09
+    },
+    {
+      "minLat": 21.42,
+      "maxLat": 21.52,
+      "minLon": -158.07,
+      "maxLon": -157.965
+    },
+    {
+      "minLat": 21.32,
+      "maxLat": 21.56,
+      "minLon": -157.9,
+      "maxLon": -157.68
+    },
+    {
+      "minLat": 21.54,
+      "maxLat": 21.71,
+      "minLon": -157.965,
+      "maxLon": -157.83
+    },
+    {
+      "minLat": 21.5,
+      "maxLat": 21.71,
+      "minLon": -158.15,
+      "maxLon": -157.94
+    }
+  ],
+  "focus": {
+    "lat": 21.3051,
+    "lon": -157.8582
+  },
+  "cityPresets": [
+    {
+      "name": "Ala Moana Center",
+      "lat": 21.29331,
+      "lon": -157.845661
+    },
+    {
+      "name": "Downtown Honolulu",
+      "lat": 21.305103,
+      "lon": -157.858239
+    },
+    {
+      "name": "Waikīkī",
+      "lat": 21.277465,
+      "lon": -157.824278
+    },
+    {
+      "name": "Kalihi Transit Center",
+      "lat": 21.334465,
+      "lon": -157.887741
+    },
+    {
+      "name": "Kapolei Transit Center",
+      "lat": 21.331844,
+      "lon": -158.082475
+    },
+    {
+      "name": "Kāneʻohe",
+      "lat": 21.419143,
+      "lon": -157.803698
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "1",
+    "2",
+    "W LINE",
+    "A LINE",
+    "40",
+    "C",
+    "13",
+    "42",
+    "3",
+    "52",
+    "60",
+    "8"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "TheBus, Oahu Transit Services and City and County of Honolulu",
+    "url": "https://www.thebus.org/",
+    "license": "Schedules and arrival times: Oahu Transit Services, Inc. and the City and County of Honolulu, all rights reserved. No open-data licence was found; attribution is best effort. Unofficial, and not endorsed by either.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "sourceAgencyIds": ["TheBus"],
+    "feeds": [
+      {
+        "name": "TheBus GTFS",
+        "url": "https://www.thebus.org/transitdata/production/google_transit.zip",
+        "cacheFileName": "thebus-oahu-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0072CE",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "arrival_pages",
+        "format": "html",
+        "layout": "bus-listing",
+        "url": "https://hea.thebus.org/nextbus.asp",
+        "timeZone": "Pacific/Honolulu",
+        "pollIntervalSeconds": 60
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.thebus.org/Updates/ServiceDisruption.asp",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": ".card-body > p",
+        "labelledDates": true,
+        "routeLabel": "Route(s)"
+      },
+      "routeNames": {
+        "1": ["1"],
+        "2": ["2"],
+        "3": ["3"],
+        "4": ["4"],
+        "5": ["5"],
+        "6": ["6"],
+        "7": ["7"],
+        "8": ["8"],
+        "10": ["10"],
+        "14": ["14"],
+        "32": ["32"],
+        "40": ["40"],
+        "41": ["41"],
+        "42": ["42"],
+        "43": ["43"],
+        "44": ["44"],
+        "53": ["53"],
+        "54": ["54"],
+        "65": ["65"],
+        "C": ["C"],
+        "80": ["80"],
+        "81": ["81"],
+        "82": ["82"],
+        "83": ["83"],
+        "84": ["84"],
+        "85": ["85"],
+        "88": ["88"],
+        "89": ["89"],
+        "90": ["90"],
+        "91": ["91"],
+        "92": ["92"],
+        "93": ["93"],
+        "96": ["96"],
+        "97": ["97"],
+        "98": ["98"],
+        "84A": ["84A"],
+        "88A": ["88A"],
+        "98A": ["98A"],
+        "W1": ["W1"],
+        "W2": ["W2"],
+        "W3": ["W3"],
+        "401": ["401"],
+        "402": ["402"],
+        "403": ["403"],
+        "411": ["411"],
+        "413": ["413"],
+        "415": ["415"],
+        "433": ["433"],
+        "1L": ["1L"],
+        "23": ["23"],
+        "234": ["234"],
+        "E": ["E"],
+        "414": ["414"],
+        "501": ["501"],
+        "503": ["503"],
+        "504": ["504"],
+        "94": ["94"],
+        "PH1": ["PH1"],
+        "PH2": ["PH2"],
+        "PH3": ["PH3"],
+        "PH4": ["PH4"],
+        "PH6": ["PH6"],
+        "13": ["13"],
+        "52": ["52"],
+        "51": ["51"],
+        "416": ["416"],
+        "99": ["99"],
+        "PH7": ["PH7"],
+        "87": ["87"],
+        "60": ["60"],
+        "69": ["69"],
+        "86": ["86"],
+        "61": ["61"],
+        "66": ["66"],
+        "67": ["67"],
+        "651": ["651"],
+        "671": ["671"],
+        "672": ["672"],
+        "673": ["673"],
+        "674": ["674"],
+        "301": ["301"],
+        "302": ["302"],
+        "122": ["122"],
+        "511": ["511"],
+        "512": ["512"],
+        "521": ["521"],
+        "95": ["95"],
+        "123": ["123"],
+        "102": ["102"],
+        "2L": ["2L"],
+        "306": ["306"],
+        "91A": ["91A"],
+        "96A": ["96A"],
+        "46": ["46"],
+        "461": ["461"],
+        "531": ["531"],
+        "532": ["532"],
+        "533": ["533"],
+        "535": ["535"],
+        "541": ["541"],
+        "542": ["542"],
+        "544": ["544"],
+        "545": ["545"],
+        "551": ["551"],
+        "552": ["552"],
+        "PH8": ["PH8"],
+        "151": ["151"],
+        "444": ["444"],
+        "200": ["200"],
+        "307": ["307"],
+        "47": ["47"],
+        "421": ["421"],
+        "331": ["331"],
+        "317": ["317"],
+        "A LINE": ["A LINE", "A"],
+        "U LINE": ["U LINE", "U"],
+        "W LINE": ["W LINE", "W"]
+      }
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.thebus.org/RiderAlerts_Listing.asp",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": "[id^=\"rideralerts\"] > ul > li",
+        "labelledDates": true,
+        "titleRoutes": true
+      },
+      "routeNames": {
+        "1": ["1"],
+        "2": ["2"],
+        "3": ["3"],
+        "4": ["4"],
+        "5": ["5"],
+        "6": ["6"],
+        "7": ["7"],
+        "8": ["8"],
+        "10": ["10"],
+        "14": ["14"],
+        "32": ["32"],
+        "40": ["40"],
+        "41": ["41"],
+        "42": ["42"],
+        "43": ["43"],
+        "44": ["44"],
+        "53": ["53"],
+        "54": ["54"],
+        "65": ["65"],
+        "C": ["C"],
+        "80": ["80"],
+        "81": ["81"],
+        "82": ["82"],
+        "83": ["83"],
+        "84": ["84"],
+        "85": ["85"],
+        "88": ["88"],
+        "89": ["89"],
+        "90": ["90"],
+        "91": ["91"],
+        "92": ["92"],
+        "93": ["93"],
+        "96": ["96"],
+        "97": ["97"],
+        "98": ["98"],
+        "84A": ["84A"],
+        "88A": ["88A"],
+        "98A": ["98A"],
+        "W1": ["W1"],
+        "W2": ["W2"],
+        "W3": ["W3"],
+        "401": ["401"],
+        "402": ["402"],
+        "403": ["403"],
+        "411": ["411"],
+        "413": ["413"],
+        "415": ["415"],
+        "433": ["433"],
+        "1L": ["1L"],
+        "23": ["23"],
+        "234": ["234"],
+        "E": ["E"],
+        "414": ["414"],
+        "501": ["501"],
+        "503": ["503"],
+        "504": ["504"],
+        "94": ["94"],
+        "PH1": ["PH1"],
+        "PH2": ["PH2"],
+        "PH3": ["PH3"],
+        "PH4": ["PH4"],
+        "PH6": ["PH6"],
+        "13": ["13"],
+        "52": ["52"],
+        "51": ["51"],
+        "416": ["416"],
+        "99": ["99"],
+        "PH7": ["PH7"],
+        "87": ["87"],
+        "60": ["60"],
+        "69": ["69"],
+        "86": ["86"],
+        "61": ["61"],
+        "66": ["66"],
+        "67": ["67"],
+        "651": ["651"],
+        "671": ["671"],
+        "672": ["672"],
+        "673": ["673"],
+        "674": ["674"],
+        "301": ["301"],
+        "302": ["302"],
+        "122": ["122"],
+        "511": ["511"],
+        "512": ["512"],
+        "521": ["521"],
+        "95": ["95"],
+        "123": ["123"],
+        "102": ["102"],
+        "2L": ["2L"],
+        "306": ["306"],
+        "91A": ["91A"],
+        "96A": ["96A"],
+        "46": ["46"],
+        "461": ["461"],
+        "531": ["531"],
+        "532": ["532"],
+        "533": ["533"],
+        "535": ["535"],
+        "541": ["541"],
+        "542": ["542"],
+        "544": ["544"],
+        "545": ["545"],
+        "551": ["551"],
+        "552": ["552"],
+        "PH8": ["PH8"],
+        "151": ["151"],
+        "444": ["444"],
+        "200": ["200"],
+        "307": ["307"],
+        "47": ["47"],
+        "421": ["421"],
+        "331": ["331"],
+        "317": ["317"],
+        "A LINE": ["A LINE", "A"],
+        "U LINE": ["U LINE", "U"],
+        "W LINE": ["W LINE", "W"]
+      }
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.thebus.org/Updates/ServiceChange.asp",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 3600,
+      "noticeBlocks": {
+        "block": "[id^=\"feature\"] > ul > li",
+        "labelledDates": true,
+        "titleRoutes": true
+      },
+      "routeNames": {
+        "1": ["1"],
+        "2": ["2"],
+        "3": ["3"],
+        "4": ["4"],
+        "5": ["5"],
+        "6": ["6"],
+        "7": ["7"],
+        "8": ["8"],
+        "10": ["10"],
+        "14": ["14"],
+        "32": ["32"],
+        "40": ["40"],
+        "41": ["41"],
+        "42": ["42"],
+        "43": ["43"],
+        "44": ["44"],
+        "53": ["53"],
+        "54": ["54"],
+        "65": ["65"],
+        "C": ["C"],
+        "80": ["80"],
+        "81": ["81"],
+        "82": ["82"],
+        "83": ["83"],
+        "84": ["84"],
+        "85": ["85"],
+        "88": ["88"],
+        "89": ["89"],
+        "90": ["90"],
+        "91": ["91"],
+        "92": ["92"],
+        "93": ["93"],
+        "96": ["96"],
+        "97": ["97"],
+        "98": ["98"],
+        "84A": ["84A"],
+        "88A": ["88A"],
+        "98A": ["98A"],
+        "W1": ["W1"],
+        "W2": ["W2"],
+        "W3": ["W3"],
+        "401": ["401"],
+        "402": ["402"],
+        "403": ["403"],
+        "411": ["411"],
+        "413": ["413"],
+        "415": ["415"],
+        "433": ["433"],
+        "1L": ["1L"],
+        "23": ["23"],
+        "234": ["234"],
+        "E": ["E"],
+        "414": ["414"],
+        "501": ["501"],
+        "503": ["503"],
+        "504": ["504"],
+        "94": ["94"],
+        "PH1": ["PH1"],
+        "PH2": ["PH2"],
+        "PH3": ["PH3"],
+        "PH4": ["PH4"],
+        "PH6": ["PH6"],
+        "13": ["13"],
+        "52": ["52"],
+        "51": ["51"],
+        "416": ["416"],
+        "99": ["99"],
+        "PH7": ["PH7"],
+        "87": ["87"],
+        "60": ["60"],
+        "69": ["69"],
+        "86": ["86"],
+        "61": ["61"],
+        "66": ["66"],
+        "67": ["67"],
+        "651": ["651"],
+        "671": ["671"],
+        "672": ["672"],
+        "673": ["673"],
+        "674": ["674"],
+        "301": ["301"],
+        "302": ["302"],
+        "122": ["122"],
+        "511": ["511"],
+        "512": ["512"],
+        "521": ["521"],
+        "95": ["95"],
+        "123": ["123"],
+        "102": ["102"],
+        "2L": ["2L"],
+        "306": ["306"],
+        "91A": ["91A"],
+        "96A": ["96A"],
+        "46": ["46"],
+        "461": ["461"],
+        "531": ["531"],
+        "532": ["532"],
+        "533": ["533"],
+        "535": ["535"],
+        "541": ["541"],
+        "542": ["542"],
+        "544": ["544"],
+        "545": ["545"],
+        "551": ["551"],
+        "552": ["552"],
+        "PH8": ["PH8"],
+        "151": ["151"],
+        "444": ["444"],
+        "200": ["200"],
+        "307": ["307"],
+        "47": ["47"],
+        "421": ["421"],
+        "331": ["331"],
+        "317": ["317"],
+        "A LINE": ["A LINE", "A"],
+        "U LINE": ["U LINE", "U"],
+        "W LINE": ["W LINE", "W"]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["A LINE", "W LINE", "1", "2", "C", "40", "52", "60"],
+    "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "wholeServiceStopTimezone": "Pacific/Honolulu"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "Pacific/Honolulu"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 600,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(all (bus )?service|routes? \\w+( line)?( service)?|bus service|all trips) (is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\broutes? \\w+( line)? will not (run|operate)\\b",
+            "\\bno (bus )?service (today|tonight|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        },
+        "raisesOnly": true
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "outdatedTimezone": "Pacific/Honolulu"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(clos(ed|ures?|ing)|no (\\w+ ){0,3}service|detour\\w*|re-?rout\\w*|water main|cancel\\w*|suspen\\w*|delay\\w*|reduced|will not|construction|relocat\\w*)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "outdatedTimezone": "Pacific/Honolulu"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "textPatterns": [
+            "\\b(clos(ed|ures?|ing)|no (\\w+ ){0,3}service|detour\\w*|re-?rout\\w*|water main|cancel\\w*|suspen\\w*|delay\\w*|reduced|will not|construction|relocat\\w*)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}

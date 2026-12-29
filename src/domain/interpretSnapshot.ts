@@ -17,6 +17,8 @@ import type {
   SchematicStationId,
   SchematicStationIndexEntry,
 } from "~/agencies/types";
+import { frenchPartialLoss, namedLines } from "~/domain/alerts/frenchPartialLoss";
+import { frenchRouteLossDays } from "~/domain/alerts/frenchWording";
 import { reconcilePublishedRestorations } from "~/domain/alerts/publishedRestorations";
 import {
   publishedImpactPeriod,
@@ -32,17 +34,18 @@ import {
   statedClosedDate,
   statesClosure,
 } from "~/domain/alerts/manifestClosures";
-import { datedNotices, defaultDatedNotices } from "~/domain/alerts/statedClosures";
+import { datedNotices, defaultDatedNotices, leftLongAfter } from "~/domain/alerts/statedClosures";
+import { besideOfficeClosures } from "~/domain/alerts/officeClosures";
 import { noticeClosedDay } from "~/domain/alerts/noticeClosedDay";
 import { isEquipmentNotice } from "~/domain/alerts/equipmentNotice";
-import { isPartId } from "~/domain/alerts/datedSentences";
+import { dayPeriod, isPartId } from "~/domain/alerts/datedSentences";
 import {
   isListedOutage,
   listedOutageAlert,
   withListedOutages,
 } from "~/domain/alerts/listedOutages";
+import { readableNotice } from "~/domain/alerts/postedDay";
 import { riderWordingRestorer } from "~/domain/alerts/riderWording";
-import { restatedInEnglish } from "~/domain/alerts/spanishWording";
 import {
   runModes,
   statesWholeServiceStop,
@@ -51,7 +54,7 @@ import {
 } from "~/domain/alerts/wholeServiceStop";
 import { routesOfModes } from "~/domain/alerts/modeRoutes";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
-import { besideLaterLosses } from "~/domain/alerts/laterLosses";
+import { besideLaterLosses, mayBeInForce } from "~/domain/alerts/laterLosses";
 import { isOutdatedNotice } from "~/domain/alerts/outdatedNotice";
 import { partialImpactOf, plainImpactOf } from "~/domain/alerts/plainImpact";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
@@ -68,7 +71,7 @@ import { ROUTE_LOSS_TRIP_COUNT } from "~/domain/alerts/routeLossTrips";
 import { stableAlertFallbackId } from "~/domain/alerts/stableAlertId";
 import type { DecodedFeed, GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { SEVERITY_COLORS, SEVERITY_RANK, SeverityLadder, type Severity } from "~/domain/severity";
-import type { UiLocale } from "~/domain/locale";
+import { resolveContentLocale, type UiLocale } from "~/domain/locale";
 import {
   composeAlertLanguageData,
   alertEffectName as effectName,
@@ -87,7 +90,7 @@ import {
 } from "~/domain/stationAlerts";
 import { normalizeRouteIdList } from "~/domain/routeId";
 import { alertRunLines, alertTargetRoutes } from "~/domain/alerts/runLines";
-import { riderStationName, type RouteNaming } from "~/domain/riderNames";
+import { riderStationName, type RouteNaming, canonicalAlertRouteId } from "~/domain/riderNames";
 import { segmentEndScopes, segmentSpan, type SegmentSpan } from "~/domain/alerts/segmentSpan";
 import { createPatternCache } from "~/domain/surface/surfaceAlerts";
 import { isNetworkDisruption, isSevereNetworkDisruption } from "~/domain/networkAlerts";
@@ -137,6 +140,8 @@ export interface InterpretSnapshotOptions {
   readonly knownStopIds?: ReadonlySet<string>;
   /** Every route the static feed lists; a stop of all buses narrows to them only when this is known. */
   readonly knownRouteIds?: ReadonlySet<string>;
+  /** Names seeded routes go by, which only tell the line a French partial loss is about. */
+  readonly seededRouteNames?: ReadonlyMap<string, string>;
 }
 
 export interface LineStatus {
@@ -158,6 +163,8 @@ interface AlertClassification {
   readonly kind: AlertKind;
   readonly severity: Severity;
   readonly serviceChange?: AlertServiceChange;
+  /** The only routes the rule behind this reading is about. */
+  readonly routeIds?: readonly string[];
   /** The kind enough unplaced trips would have had if severe; it still holds all-clears. */
   readonly unplacedLoss?: AlertKind;
 }
@@ -393,31 +400,11 @@ function sourceValuesEqual(actual: AlertSourceValue, expected: AlertSourceValue)
   return actual === expected;
 }
 
-/**
- * Whether a notice of nothing but closed days takes the shared rating on its other days. Where a
- * manifest declares how to date notices, its own rules still rate them.
- */
-function ratesClosedDays(
-  alert: PreparedAlert,
-  options: InterpretSnapshotOptions,
-  rules: readonly AlertInterpretationRule[],
-): boolean {
-  if (!alert.onlyClosedDays) return false;
-  if (rules.some(({ match }) => match.sourceField === "closedDaysRead")) return false;
-  return (
-    !interpretationConfig(options).datedSentencesTimezone || !winningRule(alert, rules, options)
-  );
-}
-
 /** A delay would hold back the all-clear for a closed day, so only a changed service is one. */
-const closedDaysRating = ({ title, description }: GenericAlert): AlertClassification =>
-  /\b(?:reduced|limited|modified|early|end(?:s|ing)? (?:service )?at|until \d|not? [^.;]*\bafter (?:\d[\d:]*(?: ?[ap]\.?m)?|noon)|(?:saturday|sunday|weekend) (?:service|schedule|level))\b/iu.test(
-    `${title}\n${description ?? ""}`,
-  )
-    ? { kind: "delay", severity: "degraded" }
-    : { kind: "information", severity: "normal" };
+const closedDaysRating = (isChanged: boolean | undefined): AlertClassification =>
+  isChanged ? { kind: "delay", severity: "degraded" } : { kind: "information", severity: "normal" };
 
-function classifyAlert(
+function classifyWhole(
   alert: PreparedAlert,
   options: InterpretSnapshotOptions,
   baselineRules: readonly AlertInterpretationRule[],
@@ -430,13 +417,9 @@ function classifyAlert(
   const isLost =
     plainImpact === "partial" &&
     partialImpactOf(alert, options.manifest, options.schematic)?.isLost === true;
-  const reading: AlertClassification =
-    isLost || (interpretationConfig(options).minimumSeverity === "severe" && !plainImpact)
-      ? { ...evidence, kind: "suspension", severity: "severe" }
-      : evidence;
-  return reading.severity === "severe" && ratesClosedDays(alert, options, rules)
-    ? closedDaysRating(alert)
-    : reading;
+  return isLost || (interpretationConfig(options).minimumSeverity === "severe" && !plainImpact)
+    ? { ...evidence, kind: "suspension", severity: "severe" }
+    : evidence;
 }
 
 const ACCESSIBILITY: AlertClassification = { kind: "accessibility", severity: "normal" };
@@ -555,7 +538,7 @@ function withoutDenials(source: GenericAlert): GenericAlert {
 
 /** What an alert's rules, effect and wording state, apart from the platforms it selects. */
 function classifyStatement(
-  source: GenericAlert,
+  source: PreparedAlert,
   baselineRules: readonly AlertInterpretationRule[],
   rules: readonly AlertInterpretationRule[],
   structured: AlertClassification | undefined,
@@ -592,6 +575,9 @@ function classifyStatement(
   if (highPriorityBaselineRule && (!structured || !clearsAlert)) {
     return highPriorityBaselineRule.result;
   }
+  // "Pas de service sur la ligne 5" is no phrase of the rules, which can't tell what it is limited to.
+  if (source.isPartLost && !highPriorityBaselineRule)
+    return { kind: "suspension", severity: "severe" };
 
   if (structured) return structured;
 
@@ -604,6 +590,63 @@ function classifyStatement(
   return { kind: "information", severity: "normal" };
 }
 
+const currentTime = ({ now }: InterpretSnapshotOptions): number =>
+  typeof now === "function" ? now() : (now ?? Date.now());
+
+/** Read only for a notice that would rate severe, as an old one is read a second time. */
+function leftToday(
+  alert: PreparedAlert,
+  options: InterpretSnapshotOptions,
+): Pick<PreparedAlert, "lossLeft" | "changeLeft"> {
+  const { manifest = {} } = options;
+  const timeZone = interpretationConfig(options).datedSentencesTimezone ?? manifest.timezone;
+  if (alert.lossLeft !== undefined || !timeZone) return alert;
+  return leftLongAfter(alert, timeZone, manifest, currentTime(options)) ?? {};
+}
+
+/**
+ * A closed office stops no service, so a notice rated severe takes the rating of what else it says.
+ * The feed's own effect for a loss always stands.
+ */
+function classifyAlert(
+  alert: PreparedAlert,
+  options: InterpretSnapshotOptions,
+  baselineRules: readonly AlertInterpretationRule[],
+  rules: readonly AlertInterpretationRule[],
+): AlertClassification {
+  const reading = classifyLosses(alert, options, baselineRules, rules);
+  if (reading.severity !== "severe" || alert.statedClosure) return reading;
+  if (structuredEffect(alert.effect)?.severity === "severe") return reading;
+  const beside = besideOfficeClosures(alert);
+  if (beside === undefined) return reading;
+  if (!beside) return { kind: "information", severity: "normal" };
+  const rest = { ...alert, title: beside, description: undefined, sourceTranslations: undefined };
+  return classifyLosses(rest, options, baselineRules, rules);
+}
+
+/**
+ * A notice's closed days have parts of their own, so one rated severe takes the rating of what else
+ * it loses today. Only a manifest's rule for closed days that were read says more.
+ */
+function classifyLosses(
+  alert: PreparedAlert,
+  options: InterpretSnapshotOptions,
+  baselineRules: readonly AlertInterpretationRule[],
+  rules: readonly AlertInterpretationRule[],
+): AlertClassification {
+  const reading = classifyWhole(alert, options, baselineRules, rules);
+  if (reading.severity !== "severe" || alert.statedClosure) return reading;
+  const { lossLeft, changeLeft } = leftToday(alert, options);
+  // Weather, a strike or an open end may cost more than any rule says.
+  if (lossLeft === undefined || mayBeInForce(lossLeft)) return reading;
+  if (winningRule(alert, rules, options)?.match.sourceField === "closedDaysRead") return reading;
+  const calm = closedDaysRating(changeLeft);
+  if (!lossLeft) return calm;
+  const rest = { ...alert, title: lossLeft, description: undefined, sourceTranslations: undefined };
+  const own = classifyWhole(rest, options, baselineRules, rules);
+  return isWorse(own, calm) ? own : calm;
+}
+
 function isWorse(reading: AlertClassification, than: AlertClassification): boolean {
   return SEVERITY_RANK[reading.severity] > SEVERITY_RANK[than.severity];
 }
@@ -614,7 +657,7 @@ function withReading(
   reading: AlertClassification,
 ): AlertClassification {
   const kind = [current.kind, reading.kind].includes("accessibility") ? current.kind : reading.kind;
-  return { ...current, ...reading, kind };
+  return { ...current, ...reading, routeIds: reading.routeIds, kind };
 }
 
 /** The alert's own classification, worsened by any raising effect that reads worse. */
@@ -947,8 +990,9 @@ type PreparedAlert = GenericAlert & {
   readonly noticeText?: string;
   /** A day its notice says has no service at all, which no agency rule may rate lower. */
   readonly statedClosure?: true;
-  /** Every loss it states is a closed day that has a part of its own, so other days rate lower. */
-  readonly onlyClosedDays?: true;
+  /** What it still loses today beside closed days that have parts of their own. */
+  readonly lossLeft?: string;
+  readonly changeLeft?: boolean;
   readonly mergedWording?: readonly AlertWording[];
   /** A merged copy forbade stop scope; kept apart so deduplication still reads each source mark. */
   readonly stopScopeDenied?: boolean;
@@ -962,6 +1006,12 @@ type PreparedAlert = GenericAlert & {
   readonly untargetedCopies?: readonly GenericAlert[];
   /** Every record behind a merge, since the merged text drops what some of them state. */
   readonly sourceCopies?: readonly GenericAlert[];
+  /** Its French words lose service only on some lines or at some stops, whichever they are. */
+  readonly partialLoss?: "route" | "station";
+  /** Those lines or stops are the ones the notice is about, so its riders have no service. */
+  readonly isPartLost?: boolean;
+  /** Some of those lines aren't known, so any rider may be affected. */
+  readonly hasUnknownLines?: true;
 };
 
 type TextTest = (text: string | undefined, pattern: AlertStopClosurePattern) => boolean;
@@ -1063,12 +1113,35 @@ function statesNetworkLoss(alert: PreparedAlert): boolean {
     );
 }
 
+/** A route or line named by its number. */
+const ROUTE_LABEL =
+  /\b(?:routes?|lines?|lignes?|circuits?) (?:(?:\d+[a-z]?|and|et|&)(?:[\s,/&-]+|$))+/gu;
+
+/**
+ * Whether every copy only closes, moves or skips a stop. Once those words are taken out,
+ * any other mention of service may be a wider loss.
+ */
+function statesOnlyStopChange(alert: PreparedAlert): boolean {
+  if (statesNetworkLoss(alert) || statesRouteLoss(alert)) return false;
+  const { badgeWording, networkLossPatterns } = ALERT_LANGUAGE_DATA;
+  const sentences = statedTexts(alert).flatMap(sentencesOf);
+  return (
+    sentences.some((sentence) => badgeWording.some((words) => words.otherChange.test(sentence))) &&
+    sentences.every((sentence) => {
+      const rest = badgeWording
+        .reduce((left, words) => left.replace(words.otherChange, " "), sentence)
+        .replace(ROUTE_LABEL, " ");
+      return !networkLossPatterns.some(({ routeSubject }) => routeSubject.test(rest));
+    })
+  );
+}
+
 function alertScope(
   alert: PreparedAlert,
   affectedLineIds: readonly string[] | undefined,
   isStation: StationNameTest,
 ): AlertScope {
-  if (alert.agencyWide) return "network";
+  if (alert.agencyWide && !alert.partialLoss) return "network";
   // Stops qualify a trip restriction; they never broaden it to station service.
   if (alert.tripScoped) return "trip";
   if (alert.stopScoped) return "station";
@@ -1084,12 +1157,12 @@ function alertScope(
 }
 
 function routeWideScope(
-  alert: GenericAlert,
+  alert: PreparedAlert,
   affectedLineIds: readonly string[] | undefined,
 ): AlertScope {
   if ((affectedLineIds?.length ?? 0) > 0) return "line";
   if ((alert.routeIds?.length ?? 0) > 0) return "route";
-  return "network";
+  return alert.partialLoss ?? "network";
 }
 
 /** Station names read from one "between A and B" clause. */
@@ -1204,23 +1277,26 @@ function withoutTextRoutes(alert: PreparedAlert): PreparedAlert {
   };
 }
 
-/**
- * Gives a notice the stations and lines its own words limit it to. An advisory board's notice
- * arrives without any, and only a reading of every sentence shows that nothing reaches further.
- */
-function withStatedPlaces(alert: PreparedAlert, options: InterpretSnapshotOptions): PreparedAlert {
-  if (
+/** Whether a notice already has a reach of its own, the whole agency's included. */
+function selectsPlace(alert: PreparedAlert): boolean {
+  return Boolean(
     alert.agencyWide ||
     alert.tripScoped ||
-    alert.sourceCopies?.length ||
     alert.lineId ||
     alert.routeIds?.length ||
     alert.targets?.length ||
     alert.affectedStations?.length ||
     alert.fromStationId ||
-    alert.toStationId
-  )
-    return alert;
+    alert.toStationId,
+  );
+}
+
+/**
+ * Gives a notice the stations and lines its own words limit it to. An advisory board's notice
+ * arrives without any, and only a reading of every sentence shows that nothing reaches further.
+ */
+function withStatedPlaces(alert: PreparedAlert, options: InterpretSnapshotOptions): PreparedAlert {
+  if (selectsPlace(alert) || alert.sourceCopies?.length) return alert;
   const rules = applicableRules(alert, interpretationRules(options));
   if (winningRule(alert, rules, options)?.match.plainImpact !== "partial") return alert;
   const places = partialImpactOf(alert, options.manifest, options.schematic);
@@ -1248,6 +1324,80 @@ function withStatedPlaces(alert: PreparedAlert, options: InterpretSnapshotOption
   };
 }
 
+/** Limits a notice to the lines or stops its French words lose, which its feed may not name. */
+function withFrenchPartialLoss(
+  alert: PreparedAlert,
+  config: AlertInterpretationConfig,
+  options: InterpretSnapshotOptions,
+): PreparedAlert {
+  if (alert.tripScoped || alert.statedClosure) return alert;
+  const copies = alert.sourceTranslations ?? [];
+  const wording = wordingOf(alert);
+  const loss = frenchPartialLoss(
+    [
+      ...wording.map(({ title }) => title),
+      ...copies.flatMap(({ field, text }) => (field === "title" ? [text] : [])),
+    ].filter((title) => !isPlaceholderTitle(title, false)),
+    [
+      ...wording.flatMap(({ description }) => description ?? []),
+      ...copies.flatMap(({ field, text }) => (field === "description" ? [text] : [])),
+    ],
+  );
+  if (!loss || statesNetworkLoss(alert)) return alert;
+  const { ids: named, hasUnknown } = namedLines(loss.lines, {
+    lines: options.schematic?.lines,
+    routeNames: config.routeNames,
+    seeded: options.seededRouteNames,
+    routeIds: (options.stationIndex ?? []).flatMap(({ lines, departureRouteIds = [] }) => [
+      ...lines,
+      ...departureRouteIds,
+    ]),
+    canonical: (id) => canonicalAlertRouteId(id, { alertInterpretation: config }),
+  });
+  const selected = [
+    ...(alert.routeIds ?? []),
+    ...(alert.lineId ? [alert.lineId] : []),
+    ...(alert.targets ?? []).flatMap(({ routeId }) => routeId ?? []),
+  ];
+  const isPlaced =
+    selected.length > 0 ||
+    alert.affectedStations?.length ||
+    alert.fromStationId ||
+    alert.toStationId ||
+    alert.targets?.length;
+  return {
+    ...alert,
+    partialLoss: loss.scope,
+    // A notice for one line may only mention that another has no service.
+    isPartLost:
+      selected.length === 0 || named.length === 0 || named.some((id) => selected.includes(id)),
+    ...(!isPlaced && named.length > 0 ? { routeIds: named } : {}),
+    ...(!isPlaced && (hasUnknown || loss.hasArea) ? { hasUnknownLines: true as const } : {}),
+  };
+}
+
+/** The days a French notice says its lines are lost, where the feed gives neither days nor effect. */
+function frenchLossDays(alert: PreparedAlert, options: InterpretSnapshotOptions) {
+  const timeZone = options.timeZone ?? options.manifest?.timezone;
+  const effect = effectName(alert.effect);
+  if (alert.partialLoss !== "route" || !timeZone || alert.statedClosure) return undefined;
+  if (alert.impactPeriods?.length || alert.raisingEffects?.length || alert.sourceCopies?.length)
+    return undefined;
+  if (effect && effect !== "UNKNOWN_EFFECT") return undefined;
+  const { title, description, sourceTranslations = [] } = alert;
+  // A copy in another language may say more.
+  if (sourceTranslations.some(({ text }) => text !== title && text !== description))
+    return undefined;
+  const days = frenchRouteLossDays(alert, alert.startsAt || alert.updatedAt);
+  const periods = [...(days ?? [])]
+    .sort((a, b) => a - b)
+    .map((day) => dayPeriod(alert, day, timeZone));
+  // A day outside the feed's own times leaves those in charge.
+  return periods.length > 0 && periods.every((period) => period !== undefined)
+    ? periods
+    : undefined;
+}
+
 function toAgencyAlert(
   alert: PreparedAlert,
   now: number,
@@ -1257,7 +1407,7 @@ function toAgencyAlert(
   keptOpen?: Set<string>,
 ): AgencyAlert {
   const config = interpretationConfig(options);
-  alert = withStatedPlaces(alert, options);
+  alert = withFrenchPartialLoss(withStatedPlaces(alert, options), config, options);
   // Agency interpretation at the Core seam: raw decoder route ids are
   // normalized through the manifest rule. Explicit feed values are retained
   // only when the agency has opted into line attribution below.
@@ -1295,13 +1445,14 @@ function toAgencyAlert(
     (config.noServiceDateTimezone && !alert.statedClosure
       ? statedNoServiceDay(alert, config.noServiceDateTimezone)
       : undefined);
-  const impactDays = impactPeriod && (titlePeriod?.days ?? [impactPeriod]);
+  const lostDays = impactPeriod ? undefined : frenchLossDays(alert, options);
+  const impactDays = impactPeriod ? (titlePeriod?.days ?? [impactPeriod]) : lostDays;
   const normalizedAlert: PreparedAlert = {
     ...alert,
-    ...(impactPeriod
+    ...(impactDays
       ? {
-          startsAt: impactPeriod.startsAt,
-          endsAt: impactPeriod.endsAt,
+          startsAt: (impactPeriod ?? impactDays[0]!).startsAt,
+          endsAt: (impactPeriod ?? impactDays.at(-1)!).endsAt,
           activePeriods: impactDays,
           impactPeriods: impactDays,
         }
@@ -1468,13 +1619,25 @@ function toAgencyAlert(
       : rateWith(allRules);
   // A notice that names only trips has its own additive kind of push, so no raise reaches it.
   const isRaised = raisedRating?.interpretation.severity === "severe" && scope !== "trip";
+  const rated = isRaised ? raisedRating : stated;
+  const ruleReadings = [rated.shownReading, ...rated.copies.map(({ reading }) => reading)];
+  // A copy its rule doesn't match, or wording about everything, reaches further than the routes.
+  const ruleRouteIds =
+    (scope === "network" || scope === "segment") &&
+    ruleReadings.every((reading) => reading.routeIds) &&
+    !selectsPlace({ ...alert, routeIds }) &&
+    !alert.tripIds?.length &&
+    !statesNetworkLoss(normalizedAlert)
+      ? ruleReadings.flatMap((reading) => reading.routeIds ?? [])
+      : undefined;
   // A plain statement that everything, or a whole mode, has stopped today is severe in any
   // agency's words, on whatever the notice selects.
   const isSevere = isRaised || stated.interpretation.severity === "severe";
   // One already severe is read only where the stop of some modes could narrow it.
+  const modeCount = runModes(options.manifest?.modes).length;
   const stopped =
-    !isSevere || (scope === "network" && runModes(options.manifest?.modes).length > 1)
-      ? statedStop(normalizedAlert, scope, options, now, allRules)
+    !isSevere || (scope === "network" && (ruleRouteIds || modeCount > 1))
+      ? statedStop(normalizedAlert, scope, options, now)
       : [];
   const stopsEverything =
     !isSevere && stopped.length > 0 && !isLaterLoss(normalizedAlert, allRules);
@@ -1497,8 +1660,8 @@ function toAgencyAlert(
     scope === "network" &&
     interpretation.severity === "severe" &&
     stopped.length > 0 &&
-    stopped.length < runModes(options.manifest?.modes).length &&
-    !losesMoreThanModes(normalizedAlert, options, now, allRules)
+    stopped.length < modeCount &&
+    (ruleRouteIds || !losesMoreThanModes(normalizedAlert, options, now, allRules))
       ? routesOfModes(stopped, {
           manifest: options.manifest,
           drawnLineIds: options.schematic?.lines?.map((line) => line.id) ?? [],
@@ -1506,6 +1669,10 @@ function toAgencyAlert(
           knownRouteIds: options.knownRouteIds,
         })
       : undefined;
+  if (ruleRouteIds && (stopped.length === 0 || stoppedRoutes)) {
+    const placed = [...new Set([...ruleRouteIds, ...(stoppedRoutes?.routeIds ?? [])])];
+    return toAgencyAlert({ ...alert, routeIds: placed }, now, options, stationCandidates, keptOpen);
+  }
   const readings = new Map<GenericAlert, AgencyAlert>();
   const readAlone = (copy: GenericAlert) => {
     let reading = readings.get(copy);
@@ -1672,6 +1839,10 @@ function toAgencyAlert(
     mergedAlertIds: normalizedAlert.mergedAlertIds,
     ...(normalizedAlert.copyIds && { copyIds: normalizedAlert.copyIds }),
     unresolvedTrips: scope === "trip" ? normalizedAlert.unresolvedTrips : undefined,
+    // A merged copy's own lines may be unknown beside another copy's known ones.
+    ...((normalizedAlert.hasUnknownLines || severeCopies?.some((copy) => copy.hasUnknownLines)) && {
+      hasUnknownLines: true as const,
+    }),
   };
   const wording = (copy: GenericAlert) =>
     normalizedAlertText(`${copy.title}\n${copy.description ?? ""}`);
@@ -1758,8 +1929,22 @@ function toAgencyAlert(
           { ...interpreted, kind: shownReading.unplacedLoss, severity: "severe" },
         ])
       : undefined;
+  const pairedStations = new Set(
+    interpreted.targets?.map(({ routeId, station }) => routeId && station?.stationId),
+  );
+  // Several stops of one line may be a suspended stretch.
+  const onlyClosesStop =
+    interpreted.scope === "station" &&
+    interpreted.kind === "suspension" &&
+    pairedStations.size === 1 &&
+    !pairedStations.has(undefined) &&
+    wholeRouteIds.length === 0 &&
+    !copyStationScopes &&
+    !severeCopies?.some((copy) => copy.scope !== "station") &&
+    statesOnlyStopChange(normalizedAlert);
   return {
     ...interpreted,
+    ...(onlyClosesStop ? { onlyClosesStop } : {}),
     ...(unplacedLoss ? { severeCopies: unplacedLoss } : {}),
     ...(copyStationScopes ? { copyStationScopes } : {}),
     ...(wholeRouteIds.length > 0 ? { wholeRouteIds } : {}),
@@ -1772,7 +1957,6 @@ function statedStop(
   scope: AlertScope,
   options: InterpretSnapshotOptions,
   now: number,
-  rules: readonly AlertInterpretationRule[],
 ): readonly RunMode[] {
   const { manifest } = options;
   if (scope === "trip" || !manifest?.timezone) return [];
@@ -1782,7 +1966,7 @@ function statedStop(
   // Some platforms of a station are less than the service there.
   const isLess =
     stopped.length > 0 &&
-    (ratesClosedDays(alert, options, rules) ||
+    (leftToday(alert, options).lossLeft === "" ||
       (isStation && partiallyClosedStations(alert.affectedStations, options.stationIndex)));
   return isLess ? [] : stopped;
 }
@@ -1802,7 +1986,7 @@ function losesMoreThanModes(
     effect: undefined,
   });
   const rest = [alert.title, ...splitSentences(alert.description ?? "")].filter(
-    (text) => text && statedStop(alone(text), "network", options, now, rules).length === 0,
+    (text) => text && statedStop(alone(text), "network", options, now).length === 0,
   );
   if (rest.length === 0) return false;
   return (
@@ -1813,7 +1997,7 @@ function losesMoreThanModes(
           loss.test(text.replace(exempt, " ")),
         ),
       ) ||
-    classifyAlert(alone(rest.join("\n")), options, ALERT_LANGUAGE_DATA.baselineRules, rules)
+    classifyWhole(alone(rest.join("\n")), options, ALERT_LANGUAGE_DATA.baselineRules, rules)
       .severity === "severe"
   );
 }
@@ -1868,6 +2052,7 @@ function severeCopyEvidence(readings: readonly AgencyAlert[]): AgencyAlert["seve
       copyStationScopes: reading.copyStationScopes,
       wholeRouteIds: reading.wholeRouteIds,
       unresolvedTrips: reading.unresolvedTrips,
+      hasUnknownLines: reading.hasUnknownLines,
       raisedFrom: reading.raisedFrom,
     }));
   const unique = new Map(evidence.map((copy) => [JSON.stringify(copy), copy]));
@@ -2101,19 +2286,18 @@ export function interpretSnapshot(
   feed: DecodedFeed,
   options: InterpretSnapshotOptions,
 ): AgencySnapshot {
-  const { name, shortName } = options.manifest ?? {};
-  const names = [name, shortName].filter((own) => own !== undefined);
+  const isDeclared = interpretationConfig(options).datedSentencesTimezone !== undefined;
   const restated = new Set<GenericAlert>();
   const alerts = feed.alerts.map((alert) => {
-    const read = restatedInEnglish(alert, names);
-    if (read) restated.add(read);
-    return read ?? alert;
+    const { read, isRestated } = readableNotice(alert, options.manifest, isDeclared);
+    if (isRestated) restated.add(read);
+    return read;
   });
   // Copies that read alike fold into the first, which keeps the operator's English.
   const read =
     restated.size > 0
       ? { ...feed, alerts: [...alerts.filter((alert) => !restated.has(alert)), ...restated] }
-      : feed;
+      : { ...feed, alerts };
   const snapshot = interpretReading(read, options);
   const restored = riderWordingRestorer(alerts, restated, readableAlertTitle);
   if (!restored) return snapshot;
@@ -2142,7 +2326,7 @@ function withoutRepeatedDays(
 }
 
 function interpretReading(feed: DecodedFeed, options: InterpretSnapshotOptions): AgencySnapshot {
-  const now = typeof options.now === "function" ? options.now() : (options.now ?? Date.now());
+  const now = currentTime(options);
   const outages = feed.alerts
     .filter(isListedOutage)
     .map((alert) => listedOutageAlert(alert, now, stationResolutionOptions(options)));
@@ -2210,19 +2394,26 @@ function interpretReading(feed: DecodedFeed, options: InterpretSnapshotOptions):
     closureTimeZone,
     options,
   );
+  const alerts = withListedOutages(
+    interpretationConfig(options).reconcilePublishedRestorations
+      ? reconcilePublishedRestorations(interpretedAlerts, now, keptOpen)
+      : interpretedAlerts,
+    outages,
+    now,
+    stationResolutionOptions(options),
+  );
+  const locale = resolveContentLocale(options.locale, options.manifest?.locale);
+  const closureTitles = new Map(closures.map(({ alert, titleIn }) => [alert.id, titleIn(locale)]));
   return {
     agencyId: options.agencyId,
     sourceUpdatedAt: feed.header.timestamp,
     generatedAt: now,
     freshness: freshnessFromReceipt(feed.header.timestamp, options.feedIsStale),
-    alerts: withListedOutages(
-      interpretationConfig(options).reconcilePublishedRestorations
-        ? reconcilePublishedRestorations(interpretedAlerts, now, keptOpen)
-        : interpretedAlerts,
-      outages,
-      now,
-      stationResolutionOptions(options),
-    ),
+    // Only once every rule has read the English title, so no language changes a reading.
+    alerts: alerts.map((alert) => {
+      const title = closureTitles.get(alert.id);
+      return title ? { ...alert, title } : alert;
+    }),
   };
 }
 
@@ -2240,20 +2431,15 @@ function withClosedDays(
   const timeZone = options.manifest?.timezone;
   if (!timeZone) return [alert];
   const [notice, ...parts] = defaultDatedNotices(alert, timeZone, options.manifest, now);
-  if (parts.length === 0) return [alert];
-  // A declared setting that dates the notice needs no default.
-  if (
-    (config.titleDateTimezone && publishedImpactPeriod(alert, config.titleDateTimezone)) ||
-    (config.noServiceDateTimezone && statedNoServiceDay(alert, config.noServiceDateTimezone))
-  )
-    return [alert];
+  const isRead = notice!.lossLeft !== undefined;
+  if (parts.length === 0 && !isRead) return [alert];
   const isWithinDays = periodsForAlert(alert).every(
     ({ startsAt, endsAt }) =>
       startsAt !== undefined &&
       endsAt !== undefined &&
       parts.some((part) => startsAt >= part.startsAt && endsAt <= part.endsAt!),
   );
-  if (notice!.onlyClosedDays && !isWithinDays) return [notice!, ...parts];
+  if (isRead && !isWithinDays) return [notice!, ...parts];
   // The notice stays as it is, so a part adds only a day it doesn't already close.
   const prepared = prepareAlertEvidence(alert, config, stationCandidates, options);
   const midday = ({ startsAt, endsAt }: GenericAlert) => (startsAt + endsAt!) / 2;
@@ -2864,7 +3050,8 @@ function mergeDecodedAlerts(
     routesFixed: first.routesFixed && second.routesFixed,
     mergedAlertIds: mergedAlertIds(first, second),
     copyIds: mergedCopyIds(first, second),
-    onlyClosedDays: first.onlyClosedDays && second.onlyClosedDays,
+    lossLeft: first.lossLeft === second.lossLeft ? first.lossLeft : undefined,
+    changeLeft: first.changeLeft || second.changeLeft,
   };
 }
 

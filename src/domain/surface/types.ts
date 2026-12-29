@@ -212,6 +212,8 @@ export interface RouteStopAssociation {
 export interface ArrivalPrediction {
   /** The final call in a feed explicitly declared to publish complete trips. */
   readonly isTerminalCall?: boolean;
+  /** The last of several calls its trip update lists, which may stop short of the trip's end. */
+  readonly isLastListedCall?: true;
   /**
    * The trip ends here, but the bus may go on and the source doesn't say where. It stays
    * on the board without a destination, since a hidden bus is worse than an unnamed one.
@@ -299,6 +301,8 @@ export interface ArrivalPrediction {
   readonly directionInferred?: boolean;
   /** An operator-stated direction must not be replaced by schematic endpoint geometry. */
   readonly directionAuthoritative?: boolean;
+  /** Nothing says which way this call runs, so `directionId` only files it and names no place. */
+  readonly directionUnknown?: true;
 }
 
 /**
@@ -493,6 +497,20 @@ export interface NearbyRouteArrival {
   readonly routeTextColor?: string;
 }
 
+/**
+ * What a ferry board knows beyond the timetable. `at-dock`: past its time, boat still loading.
+ * `boat-late`: its boat arrives after the scheduled time. `boat-away`: past its time and its
+ * boat is still on an earlier trip. `unconfirmed`: past its time and no boat accounts for it.
+ */
+export type SailingState = "at-dock" | "boat-late" | "boat-away" | "unconfirmed" | "cancelled";
+
+export interface SailingStatus {
+  readonly state: SailingState;
+  /** Row label without the status that `label` spells out in English. */
+  readonly destination: string;
+  readonly scheduledTimes: readonly number[];
+}
+
 /** Whether a row has anything to show, a delayed vehicle without a time included. */
 export function hasDepartures(row: {
   readonly times: readonly number[];
@@ -523,6 +541,13 @@ export interface NearbyStationArrivalGroup {
   readonly lineId?: string;
   /** These buses' public number, when several numbers share the drawn line. */
   readonly routeNumber?: string;
+  /** Set on a ferry row that isn't routine. A cancelled one has no `times`. */
+  readonly sailing?: SailingStatus;
+}
+
+/** True for a row a card must show, including a cancelled sailing, which has no time to count to. */
+export function isListedArrivalGroup(group: NearbyStationArrivalGroup): boolean {
+  return hasDepartures(group) || group.sailing !== undefined;
 }
 
 /**

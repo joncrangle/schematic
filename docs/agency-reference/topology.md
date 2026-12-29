@@ -306,21 +306,40 @@ only stop IDs and parent stations at ingest, so an operator renumbering such as
 `0:1005` for `1-1005` keeps the stored IDs, station index and interchanges stable
 without a full reseed. It runs after prefix stripping and namespacing, replaces
 the first match only, and never touches `stop_code`. A seed fails when two
-platforms rewrite to one ID, and a parent station that rewrites to its own
+platforms rewrite to one ID, unless both rows have the same `stop_code` and name: the operator then
+published one stop twice, the seed keeps one stop at the later row's position, and it lists the
+routes of both. Broward's timetable adds `_Merged_2` to IDs its trip feed states without it. A parent station that rewrites to its own
 platform's ID is stored as no parent. Realtime stop IDs are not rewritten, so
-use it only for agencies without trip-updates feeds, or pair it with
-`stopIdOverrides`. RTC has no trip-updates feed, so its station-departure
+use it only for agencies without trip-updates feeds, to reach the IDs a trip-updates feed
+already states, or paired with `stopIdOverrides`. RTC has no trip-updates feed, so its station-departure
 requests accept either ID form through `requestStopIdPattern`
 ([local-time and stop-code boards](realtime-feeds.md#local-time-and-stop-code-boards)).
 Declare `stopIdRewrite` for a feed's changed stop-ID format rather than reseeding
 under new IDs. `routeDirectionIds` supplies explicit direction IDs
 for raw routes when the static feed has direction-specific routes but omits
-`direction_id` from trips. `additionalRouteTypes` admits published extended GTFS
+`direction_id` from trips. `stripTripIdSuffixPattern`
+(such as `_M\d+$`) files each trip's direction, final stop and headsign without that suffix,
+so a live trip carrying another suffix finds them. Trips that differ only by it stay
+separate in the timetable, with their own service days and times. A fact they disagree on
+is left out. Declare it on the [trip feed](realtime-feeds.md#gtfs-rt-quirks) too.
+`stripRouteIdSuffixPattern` (such as `-\d{5}$`) is for a publisher that adds a version to every
+route ID and changes it with each service change, as in `18-13207`. Every file is then read
+as route `18`, so the station index, saved routes and alerts stay valid, and a service change rewrites only
+what changed. Two versions of a line in one feed become one route, so check that the plain IDs are
+distinct. Declare it on the [Swiftly feed](realtime-feeds.md#swiftly) too when its route IDs carry the version. Prefer it to
+`routeIdField: "short_name"` when some routes have no short name.
+`additionalRouteTypes` admits published extended GTFS
 route types alongside the agency's declared modes.
+
+`stopIdField: "stop_code"` stores each stop under its public `stop_code` instead of its `stop_id`,
+in every file of that feed. Use it when the live source names stops only by the code, so
+departures, next stops and alerts join without a map. A stop without a code keeps its `stop_id`.
+The seed fails when two stops share a code. `stationAliases`, interchange `feedStopIds` and other
+settings that name a stop then use the code too.
 
 ## Static schedule assets
 
-A trip feed that declares `predictionTimeSource: "static-with-delay"` or
+A trip feed that declares `predictionTimeSource: "static-with-delay"`, `untrackedTrips: "timetable"` or
 [`scheduleOnlyPredictions: "drop"`](realtime-feeds.md#gtfs-rt-quirks) reads the
 timetable at request time. Manual SQLite seeding then publishes
 `src/generated/gtfs-schedules.json` and immutable assets under
@@ -405,6 +424,22 @@ Manual seeding and weekly refresh include these entries in `routes`, with no
 fabricated stop, shape, trip or terminal rows. The declaration participates in
 the seed hash, and a collision with a GTFS route fails the seed. This does not
 admit a separate static-only agency or present timetable times as live arrivals.
+
+## Source-native TripSpark MyRide sites
+
+For an operator with a MyRide rider site and no GTFS, declare
+`tripspark: { timeZone, sessionTokenArgument }` on a static feed whose `url` is
+the site's origin. `sessionTokenArgument` is the one its `tripspark` realtime
+feed uses. Core reads the site's route map in three requests and builds a
+topology-only archive with no service calendar, so it never shows a timetable as
+a departure.
+
+A route's ID is its public number and a stop's ID is its public code. The site's
+own keys change whenever its timetable is published, so never store them. Each
+pattern becomes one trip. A circuit has no headsign; another pattern is signed
+with the site's destination or its last stop. A pattern the site lists but does
+not draw fails the seed. A detour drawn on the map is not read; the site lists it
+as a service interruption, which `tripspark-advisories` reports.
 
 ## Source-native Samsara stations
 
