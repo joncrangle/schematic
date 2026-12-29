@@ -9524,6 +9524,100 @@
     ]
   },
   {
+    "id": "flixbus-us-green-mountain-express-marble-valley-regional-transit-moover-vermont-translines-manchester",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Manchester Bus Stop",
+        "feedStopIds": [
+          "c47f0747-d9fc-45b3-a9fa-2c074af6dfd1"
+        ]
+      },
+      {
+        "agencyId": "green-mountain-express",
+        "stationName": "Adams Park",
+        "stationId": "adams-park",
+        "feedStopIds": [
+          "2456216",
+          "770822"
+        ]
+      },
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Chittenden Bank Manchester",
+        "feedStopIds": [
+          "769847"
+        ]
+      },
+      {
+        "agencyId": "moover",
+        "stationName": "Walgreens",
+        "feedStopIds": [
+          "3449921"
+        ]
+      },
+      {
+        "agencyId": "moover",
+        "stationName": "Behind Northshire Bookstore",
+        "feedStopIds": [
+          "3449323"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Manchester",
+        "stationId": "manchester"
+      }
+    ],
+    "badgeOffsets": {
+      "green-mountain-express": {
+        "dx": 0,
+        "dy": -28
+      },
+      "vermont-translines": {
+        "dx": -49.65,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-green-mountain-express-vermont-translines-walloomsacapartments",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Bennington (Green Mountain Express)",
+        "feedStopIds": [
+          "4680f777-94e2-4209-be5d-78208d64d53e"
+        ]
+      },
+      {
+        "agencyId": "green-mountain-express",
+        "stationName": "Bus Terminal",
+        "stationId": "bus-terminal",
+        "feedStopIds": [
+          "4146978",
+          "770794",
+          "770817"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Bennington",
+        "stationId": "bennington"
+      }
+    ],
+    "badgeOffsets": {
+      "green-mountain-express": {
+        "dx": -82.6,
+        "dy": -28
+      },
+      "vermont-translines": {
+        "dx": -49.65,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "flixbus-us-green-mountain-transit-tri-valley-transit-montpeliertransitcenter",
     "endpoints": [
       {
@@ -10728,31 +10822,6 @@
         "layout": "vertical"
       }
     }
-  },
-  {
-    "id": "flixbus-us-marble-valley-regional-transit-vermont-translines-manchester",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Manchester Bus Stop",
-        "feedStopIds": [
-          "c47f0747-d9fc-45b3-a9fa-2c074af6dfd1"
-        ]
-      },
-      {
-        "agencyId": "marble-valley-regional-transit",
-        "stationName": "Chittenden Bank Manchester",
-        "feedStopIds": [
-          "769847",
-          "769899"
-        ]
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Manchester",
-        "stationId": "manchester"
-      }
-    ]
   },
   {
     "id": "flixbus-us-marble-valley-regional-transit-vermont-translines-wallingford",
@@ -13621,23 +13690,6 @@
           "8746557",
           "8760224"
         ]
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-vermont-translines-bennington",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Bennington (Green Mountain Express)",
-        "feedStopIds": [
-          "4680f777-94e2-4209-be5d-78208d64d53e"
-        ]
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Bennington",
-        "stationId": "bennington"
       }
     ]
   },

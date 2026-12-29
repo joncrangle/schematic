@@ -37,6 +37,43 @@
   ],
   "hubs": [
     {
+      "id": "flixbus-us-green-mountain-express-marble-valley-regional-transit-moover-vermont-translines-manchester",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Manchester Bus Stop",
+          "feedStopIds": ["c47f0747-d9fc-45b3-a9fa-2c074af6dfd1"]
+        },
+        {
+          "agencyId": "green-mountain-express",
+          "stationId": "adams-park",
+          "stationName": "Adams Park",
+          "feedStopIds": ["2456216", "770822"]
+        },
+        {
+          "agencyId": "marble-valley-regional-transit",
+          "stationName": "Chittenden Bank Manchester",
+          "feedStopIds": ["769847", "769899"]
+        },
+        {
+          "agencyId": "moover",
+          "stationName": "Walgreens",
+          "feedStopIds": ["3449921", "4249212"]
+        },
+        {
+          "agencyId": "moover",
+          "stationName": "Behind Northshire Bookstore",
+          "feedStopIds": ["3449323"]
+        },
+        {
+          "agencyId": "vermont-translines",
+          "stationId": "manchester",
+          "stationName": "Manchester"
+        }
+      ],
+      "badgeOffsets": { "green-mountain-express": { "dx": 0, "dy": -28 } }
+    },
+    {
       "id": "flixbus-us-neo-transit-neotransithub",
       "endpoints": [
         {

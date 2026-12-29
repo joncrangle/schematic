@@ -4,6 +4,98 @@
 
 [
   {
+    "id": "green-mountain-express-marble-valley-regional-transit-equinox",
+    "endpoints": [
+      {
+        "agencyId": "green-mountain-express",
+        "stationName": "Equinox",
+        "stationId": "equinox"
+      },
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Manchester Village Post Office",
+        "feedStopIds": [
+          "769890"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "green-mountain-express-marble-valley-regional-transit-moover-adamspark",
+    "endpoints": [
+      {
+        "agencyId": "green-mountain-express",
+        "stationName": "Adams Park",
+        "stationId": "adams-park"
+      },
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Chittenden Bank Manchester",
+        "feedStopIds": [
+          "769847",
+          "769899"
+        ]
+      },
+      {
+        "agencyId": "moover",
+        "stationName": "Walgreens",
+        "feedStopIds": [
+          "3449921",
+          "4249212"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "green-mountain-express-marble-valley-regional-transit-moover-manchestertownoffice",
+    "endpoints": [
+      {
+        "agencyId": "green-mountain-express",
+        "stationName": "Manchester Town Office",
+        "stationId": "manchester-town-office"
+      },
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Manchester",
+        "stationId": "manchester"
+      },
+      {
+        "agencyId": "moover",
+        "stationName": "Manchester Town Offices",
+        "feedStopIds": [
+          "3449324"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "green-mountain-express": {
+        "dx": 0,
+        "dy": 28
+      },
+      "marble-valley-regional-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "green-mountain-express-marble-valley-regional-transit-shawsmanchester",
+    "endpoints": [
+      {
+        "agencyId": "green-mountain-express",
+        "stationName": "Shaw's Manchester",
+        "stationId": "shaws-manchester"
+      },
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Shaws Supermarket",
+        "feedStopIds": [
+          "769931"
+        ]
+      }
+    ]
+  },
+  {
     "id": "green-mountain-transit-rural-community-transportation-foodcitycityhall",
     "endpoints": [
       {
@@ -277,23 +369,6 @@
     ]
   },
   {
-    "id": "marble-valley-regional-transit-moover-manchester",
-    "endpoints": [
-      {
-        "agencyId": "marble-valley-regional-transit",
-        "stationName": "Manchester",
-        "stationId": "manchester"
-      },
-      {
-        "agencyId": "moover",
-        "stationName": "Manchester Town Offices",
-        "feedStopIds": [
-          "3449324"
-        ]
-      }
-    ]
-  },
-  {
     "id": "marble-valley-regional-transit-moover-okemo",
     "endpoints": [
       {
@@ -317,33 +392,6 @@
         "dy": 28
       }
     }
-  },
-  {
-    "id": "marble-valley-regional-transit-moover-vermont-translines-manchester",
-    "endpoints": [
-      {
-        "agencyId": "marble-valley-regional-transit",
-        "stationName": "Chittenden Bank Manchester",
-        "feedStopIds": [
-          "769847",
-          "769899"
-        ]
-      },
-      {
-        "agencyId": "moover",
-        "stationName": "Walgreens",
-        "feedStopIds": [
-          "3449323",
-          "3449921",
-          "4249212"
-        ]
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Manchester",
-        "stationId": "manchester"
-      }
-    ]
   },
   {
     "id": "marble-valley-regional-transit-tri-valley-transit-brandon",

@@ -1,0 +1,104 @@
+{
+  "id": "green-mountain-express",
+  "name": "Green Mountain Express",
+  "shortName": "GMX",
+  "serviceArea": "Bennington County, Vermont",
+  "brandColor": "#2A854C",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "vt"
+  },
+  "bounds": [
+    {
+      "minLat": 42.85,
+      "maxLat": 42.96,
+      "minLon": -73.26,
+      "maxLon": -73.17
+    },
+    {
+      "minLat": 42.69,
+      "maxLat": 42.85,
+      "minLon": -73.25,
+      "maxLon": -73.19
+    },
+    {
+      "minLat": 42.96,
+      "maxLat": 43.15,
+      "minLon": -73.22,
+      "maxLon": -73.14
+    }
+  ],
+  "focus": {
+    "lat": 42.879,
+    "lon": -73.1931
+  },
+  "cityPresets": [
+    {
+      "name": "Bus Terminal (215 Pleasant St)",
+      "lat": 42.879,
+      "lon": -73.1931
+    },
+    {
+      "name": "Aldi/CVS",
+      "lat": 42.8952,
+      "lon": -73.2016
+    },
+    {
+      "name": "North Bennington Train Station",
+      "lat": 42.9322,
+      "lon": -73.2422
+    }
+  ],
+  "popularSurfaceRoutes": ["1408", "1407", "1410", "1411", "1443", "1409"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Green Mountain Community Network (Green Mountain Express); Trillium Solutions, Inc.; Swiftly",
+    "url": "https://greenmountainexpress.com/",
+    "license": "No explicit data licence or reuse terms were found. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Green Mountain Express GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/greenmtncn-vt-us/greenmtncn-vt-us.zip",
+        "cacheFileName": "green-mountain-express-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#2A854C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "1407": "Blue",
+    "1408": "Red",
+    "1409": "Green",
+    "1410": "Orange",
+    "1411": "Brown",
+    "1443": "Purple"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/bennington-gmcn",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable",
+        "untrackedTrips": "timetable"
+      }
+    ]
+  }
+}
