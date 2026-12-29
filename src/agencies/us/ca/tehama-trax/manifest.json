@@ -82,6 +82,7 @@
         "kind": "swiftly",
         "url": "https://api.goswift.ly/real-time/trax-tehama-county",
         "format": "json",
+        "untrackedTrips": "timetable-unnamed",
         "pollIntervalSeconds": 10,
         "auth": {
           "type": "header",

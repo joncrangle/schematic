@@ -139,6 +139,7 @@
           "secretName": "FEED_RIDE_CK_API_TOKEN"
         },
         "format": "protobuf",
+        "untrackedTrips": "timetable",
         "pollIntervalSeconds": 60,
         "tripDirectionSource": "static"
       }

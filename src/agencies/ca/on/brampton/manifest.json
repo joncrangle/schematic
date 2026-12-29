@@ -149,6 +149,7 @@
         "kind": "trip_updates",
         "url": "https://gtfs-rt-merge.prod.bt-cadavl.com/BramptonTransit/GTFS/merged_TripUpdate.pb",
         "format": "protobuf",
+        "untrackedTrips": "timetable",
         "pollIntervalSeconds": 12
       }
     ]

@@ -73,6 +73,7 @@
         "format": "protobuf",
         "tripDirectionSource": "static",
         "stopSequenceZero": "published",
+        "untrackedTrips": "timetable",
         "pollIntervalSeconds": 30
       }
     ]
