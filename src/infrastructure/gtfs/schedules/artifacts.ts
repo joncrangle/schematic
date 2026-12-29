@@ -94,7 +94,7 @@ export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
     feed.kind === "etaspot" ||
     feed.kind === "etaspot_boards" ||
     feed.kind === "connexionz_boards" ||
-    ((feed.kind === "downtowner" || feed.kind === "transloc") &&
+    ((feed.kind === "downtowner" || feed.kind === "transloc" || feed.kind === "swiftly") &&
       feed.liveWithinMinutes !== undefined) ||
     (feed.kind === "trip_updates" &&
       (feed.predictionTimeSource === "static-with-delay" ||

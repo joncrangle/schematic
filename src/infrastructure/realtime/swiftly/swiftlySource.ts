@@ -2,6 +2,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import { RealtimeError, type RealtimeSource } from "~/domain/surface/realtimeSource";
+import type { ScheduledCall, ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
 import { idSuffixStripper } from "~/infrastructure/gtfs/feedIdentity";
 import { fetchDecodedFeeds, TransportFailure } from "../fetchDecodedFeeds";
@@ -20,6 +21,7 @@ interface Options {
   readonly getSecret?: (name: string) => string | undefined;
   readonly devProxyOrigin?: string;
   readonly now?: () => number;
+  readonly getScheduledStopTimes?: ScheduledStopLookup;
 }
 const id = Schema.String;
 const stopCode = Schema.optional(Schema.NullOr(Schema.Union([Schema.String, Schema.Number])));
@@ -175,6 +177,53 @@ function scheduledDirection(feed: SwiftlyFeed, stated: "0" | "1"): number {
 function endpoint(feed: SwiftlyFeed, path: string): string {
   return `${feed.url.replace(/\/+$/, "")}/${path}`;
 }
+/**
+ * Gives each estimate past the feed's `liveWithinMinutes` its own trip's timetable time. A trip with
+ * no call still to come keeps its estimate. Neither is live.
+ */
+async function withTimetablePastLimit(
+  { liveWithinMinutes }: SwiftlyFeed,
+  options: Options,
+  arrivals: ArrivalPrediction[],
+  now: number,
+): Promise<{ arrivals: ArrivalPrediction[]; partial: boolean }> {
+  if (liveWithinMinutes === undefined) return { arrivals, partial: false };
+  const limit = now + liveWithinMinutes * 60_000;
+  const isFar = (row: ArrivalPrediction) => row.isRealtime && row.predictedTime > limit;
+  const far = arrivals.filter(isFar);
+  if (far.length === 0) return { arrivals, partial: false };
+  const lookup = options.getScheduledStopTimes?.callsAt;
+  let partial = lookup === undefined;
+  const calls = new Map<string, ScheduledCall[]>();
+  const keyOf = ({ tripId, stopId }: { readonly tripId: string; readonly stopId?: string }) =>
+    JSON.stringify([tripId, stopId]);
+  if (lookup)
+    try {
+      const routeIds = [...new Set(far.map((row) => row.routeId))];
+      for (const call of await Effect.runPromise(
+        lookup(routeIds, new Set(far.map((row) => row.stopId!))),
+      ))
+        if (call.time > now) calls.set(keyOf(call), [...(calls.get(keyOf(call)) ?? []), call]);
+    } catch {
+      partial = true;
+    }
+  return {
+    arrivals: arrivals.map((row) => {
+      if (!isFar(row)) return row;
+      // A loop can call twice at one stop.
+      const gap = ({ time }: ScheduledCall) => Math.abs(time - row.predictedTime);
+      const [call] = [...(calls.get(keyOf(row)) ?? [])].sort((a, b) => gap(a) - gap(b));
+      return {
+        ...row,
+        predictedTime: call?.time ?? row.predictedTime,
+        isRealtime: false,
+        isTimetabled: true,
+      };
+    }),
+    partial,
+  };
+}
+
 export async function fetchSwiftlyArrivals(
   feed: SwiftlyFeed,
   options: Options & {
@@ -309,15 +358,21 @@ export async function fetchSwiftlyArrivals(
     results.flatMap(({ batch, cause }) => (cause === undefined ? batch : [])),
   );
   const waitingTrips = new Set(results.flatMap((result) => result.waitingTrips));
-  return {
-    arrivals: results
+  const limited = await withTimetablePastLimit(
+    feed,
+    options,
+    results
       .flatMap((result) => result.arrivals)
       .map((arrival) =>
         waitingTrips.has(arrival.tripId)
           ? { ...arrival, isRealtime: false, isTimetabled: true }
           : arrival,
       ),
-    partial: [...askedAs].some((stop) => !answered.has(stop)),
+    now,
+  );
+  return {
+    arrivals: limited.arrivals,
+    partial: limited.partial || [...askedAs].some((stop) => !answered.has(stop)),
   };
 }
 

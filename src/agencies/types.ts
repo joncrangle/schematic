@@ -2137,6 +2137,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     originEstimates: Schema.optional(Schema.Literals(["timetable", "timetable-trip"])),
     /** Keeps the calls of trips no vehicle is tracked on, marked as timetable times. */
     untrackedTrips: Schema.optional(Schema.Literal("timetable")),
+    /** Past this, a trip's own timetable time is listed: for a feed whose far estimates run early. */
+    liveWithinMinutes: Schema.optional(Schema.Int.check(Schema.isGreaterThan(0))),
     /** The static feed's pattern of the same name, for live route ids that carry the version too. */
     stripRouteIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
     /** The schedule's stop ids are the vendor's stop codes, not its stop ids. */
