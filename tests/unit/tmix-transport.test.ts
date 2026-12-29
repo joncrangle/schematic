@@ -394,6 +394,24 @@ describe("Tmix AnyRide stations source (StationsSource.fetchByIds)", () => {
     expect(cards[0]?.arrivals.flatMap((row) => row.lineId)).toContain("8");
   });
 
+  it("asks for a stop by the ID the vendor gives it", async () => {
+    const { fetch, calls } = routeFetch(
+      () => new Response(tmixFixture("calls.empty.json"), { status: 200 }),
+    );
+    const source = createGenericStationsSource({
+      agencyId: "milton",
+      stations: [station],
+      feeds: [{ ...miltonFeed, stopAreaOverrides: { MI2203: "901" } }],
+      fetch,
+      routeType: "bus",
+    });
+    await Effect.runPromise(source.fetchByIds({ stationIds: ["MI2203"] }));
+
+    expect(calls.map((call) => JSON.parse(String(call.init?.body)).query)).toEqual([
+      expect.objectContaining({ fromStopAreaQuery: "901" }),
+    ]);
+  });
+
   it("keeps the station card live (not stale) on an honest empty board", async () => {
     const { fetch } = routeFetch(
       () => new Response(tmixFixture("calls.empty.json"), { status: 200 }),

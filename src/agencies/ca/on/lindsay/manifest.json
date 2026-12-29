@@ -88,7 +88,19 @@
           "data": "metrolinx_klakes",
           "display": "consat"
         },
-        "duplicateVehicleFixes": "collapse-by-fix"
+        "duplicateVehicleFixes": "collapse-by-fix",
+        "stopAreaOverrides": {
+          "101": "901",
+          "176": "618",
+          "272": "501",
+          "273": "500",
+          "313": "510",
+          "371": "511",
+          "372": "512",
+          "373": "513",
+          "374": "514",
+          "375": "515"
+        }
       }
     ]
   },

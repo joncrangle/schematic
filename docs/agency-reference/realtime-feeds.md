@@ -846,6 +846,10 @@ Optional tenant settings:
   occurrences. Missing, conflicting, or ambiguous matches fail the seed. Review
   and commit the map, and reseed when either side changes stop identities. An
   unmapped stop fails rather than showing an empty board.
+- **`stopAreaOverrides`** when most IDs match and only a few differ. It maps a
+  GTFS stop ID to its AnyRide stop-area ID, and other stops keep their own. A
+  stop the vendor doesn't know by that ID answers with an empty board, not an
+  error, so compare every stop with `GetStopAreas`.
 - **`anyride-messages` alerts.** AnyRide has no messages endpoint, so an
   `alerts` entry with `type: "anyride-messages"` reads the `messages` array of
   `GetCalls` at representative stops: `stops: [{ stopId, routeIds }]`, at least
