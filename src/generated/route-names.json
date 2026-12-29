@@ -1574,6 +1574,10 @@
       "3-MER": "3",
       "4-MER": "4"
     },
+    "miami-beach-trolley": {
+      "33422": "A",
+      "67978": "B"
+    },
     "miami-dade-transit": {
       "14456": "MMO",
       "14457": "MMI",
