@@ -15,6 +15,7 @@ import {
 import * as Schema from "effect/Schema";
 import { withSeededRouteIds, type RouteIdClaims } from "~/domain/surface/seededRouteIds";
 import * as Effect from "effect/Effect";
+import type { SourceAgencyScopeLookup } from "~/domain/surface/boarding";
 import { manifestFallbackBounds } from "~/domain/location/EffectiveAgency";
 import { closedDayCallTest } from "~/domain/surface/closedDays";
 import type { RealtimeSource } from "~/domain/surface/realtimeSource";
@@ -264,6 +265,11 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
     ),
   );
 
+  const { routeIdClaims } = config;
+  // Alert selectors name raw IDs, which the seeded route list doesn't hold.
+  const scopeWithClaims = (lookup: SourceAgencyScopeLookup | undefined) =>
+    lookup && (() => Effect.map(lookup(), (scope) => ({ ...scope, routeIdClaims })));
+
   const isClosedDayCall = closedDayCallTest(
     manifest.alertInterpretation?.statedClosures,
     manifest.timezone,
@@ -296,7 +302,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
             getSecret: ctx.getSecret,
             devProxyOrigin: ctx.devProxyOrigin,
             getRoutesForTrips: ctx.getRoutesForTrips,
-            getSourceAgencyScope: ctx.getSourceAgencyScope,
+            getSourceAgencyScope: scopeWithClaims(ctx.getSourceAgencyScope),
             identityGeneration: ctx.identityGeneration,
             getRouteNames: ctx.getRouteNames,
             sourceAgencyIds: staticTopology.sourceAgencyIds,
@@ -370,6 +376,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                 staticTopology.vehicleOnlyRoutes?.map((route) => route.id),
               ),
               restrictToSeededTrips,
+              routeIdClaims,
               feedSharedWithOtherAgencies: staticTopology.sourceAgencyIds !== undefined,
               getRoutesForTrips: ctx.getRoutesForTrips,
               getTripTerminals: ctx.getTripTerminals,
@@ -418,6 +425,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       agencyId: manifest.id,
                       sharedArrivals,
                       restrictToSeededTrips,
+                      routeIdClaims,
                       getRoutesForTrips: ctx.getRoutesForTrips,
                       getTripsByBlockStart: ctx.getTripsByBlockStart,
                       getBlockRuns: ctx.getBlockRuns,

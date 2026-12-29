@@ -1,9 +1,18 @@
+import { Effect } from "effect";
 import { describe, expect, it } from "vitest";
 import { withSeededRouteIds } from "~/domain/surface/seededRouteIds";
 import { createAgencyProvider } from "~/agencies/createAgencyProvider";
 import { translateRawRouteId } from "~/domain/surface/routeIds";
 import manifest from "~/agencies/ca/on/burlington/manifest.json";
 import { mergeRouteIdClaims } from "../../scripts/lib/route-id-claims";
+import {
+  concatBuffers,
+  encodeAlertEntity,
+  encodeFeed,
+  encodeMessage,
+  encodeString,
+  encodeVarintField,
+} from "../helpers/gtfs-rt-binary";
 
 const december = mergeRouteIdClaims({}, [["371", "1"]], "2027-01-09", "2026-12-01");
 const january = mergeRouteIdClaims(december, [["391", "1"]], "2027-03-06", "2026-12-23");
@@ -41,5 +50,65 @@ describe("raw route IDs across a timetable changeover", () => {
     expect(translateRawRouteId("991", provider.manifest.alertInterpretation?.routeLineMap)).toBe(
       "1",
     );
+  });
+
+  it("keeps a shared feed's trips and alerts that name a raw ID", async () => {
+    const provider = createAgencyProvider({
+      manifest: {
+        ...manifest,
+        staticTopology: { ...manifest.staticTopology, sourceAgencyIds: ["BT"] },
+      },
+      routeIdClaims: { "991": { "1": "2027-01-09" } },
+    });
+    const now = Date.parse("2026-12-29T12:00:00Z");
+    const update = encodeMessage(
+      2,
+      concatBuffers(
+        encodeString(1, "u"),
+        encodeMessage(
+          3,
+          concatBuffers(
+            encodeMessage(1, concatBuffers(encodeString(1, "t"), encodeString(5, "991"))),
+            encodeMessage(
+              2,
+              concatBuffers(
+                encodeMessage(3, encodeVarintField(2, Date.parse("2026-12-29T12:10:00Z") / 1000)),
+                encodeString(4, "stop"),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    const alert = encodeAlertEntity({
+      id: "a",
+      selectors: [{ routeId: "991" }],
+      effect: 4,
+      headline: "Detour",
+    });
+    const ctx = {
+      fetch: (async (url: string) =>
+        new Response(
+          Uint8Array.from(
+            encodeFeed(now / 1000, /Alerts/.test(url) ? [alert] : /Trip/.test(url) ? [update] : []),
+          ),
+        )) as typeof fetch,
+      now: () => now,
+      getRoutesForTrips: () => Effect.succeed(new Map([["t", { routeId: "1", directionId: 0 }]])),
+      getSourceAgencyScope: () =>
+        Effect.succeed({ routeIds: new Set(["1"]), stopIds: new Set<string>() }),
+    };
+
+    const board = await Effect.runPromise(
+      provider.createRealtimeSource!(ctx).fetchRealtime({
+        agencyId: "burlington",
+        generatedAt: 0,
+        routes: [],
+      }),
+    );
+    const snapshot = await provider.snapshot!.get(ctx);
+
+    expect(board.arrivals.map(({ routeId }) => routeId)).toEqual(["1"]);
+    expect(snapshot.alerts.map(({ affectedLineIds }) => affectedLineIds)).toEqual([["1"]]);
   });
 });
