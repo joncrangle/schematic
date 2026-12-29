@@ -62,6 +62,7 @@
       },
       {
         "kind": "trip_updates",
+        "timetableDuringOutage": true,
         "url": "https://gis4u.fresno.gov/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb",
         "format": "protobuf",
         "tripDirectionSource": "static",
