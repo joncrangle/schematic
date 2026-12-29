@@ -86,6 +86,28 @@ describe("TransLoc realtime", () => {
   });
 });
 
+it("lists the timetable's call in place of an estimate past the feed's limit", async () => {
+  const { fetchTranslocArrivals } =
+    await import("~/infrastructure/realtime/transloc/translocSource");
+  const call = { tripId: "t1", routeId: "TL-7", stopId: "TL-12", stopSequence: 1 };
+  const { arrivals } = await fetchTranslocArrivals(
+    { ...feed, url: `${feed.url}/limit`, liveWithinMinutes: 5 },
+    {
+      agencyId: "sample",
+      now: () => now,
+      getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
+        callsAt: () =>
+          Effect.succeed([{ ...call, time: now + 900_000, first: false, boardable: true }]),
+      }),
+      fetch: (async () =>
+        Response.json([
+          { ...board[0], Times: [{ EstimateTime: `/Date(${now + 600_000})/`, VehicleId: 4 }] },
+        ])) as typeof fetch,
+    },
+  );
+  expect(arrivals).toMatchObject([{ predictedTime: now + 900_000, isRealtime: false }]);
+});
+
 it("serves live platform departures through the station port and marks failed refreshes stale", async () => {
   const { vi } = await import("vitest");
   vi.useFakeTimers();

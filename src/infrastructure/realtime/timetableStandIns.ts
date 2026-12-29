@@ -1,4 +1,5 @@
-import type { ScheduledCall } from "~/domain/surface/scheduledStopTimes";
+import * as Effect from "effect/Effect";
+import type { ScheduledCall, ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
 import type { ArrivalPrediction } from "~/domain/surface/types";
 
 /** A live estimate and a call of its stop and route this close are one bus. */
@@ -62,11 +63,12 @@ export function withTimetableStandIns(
     const next = [...free]
       .filter((call) => call.time > now && call.time <= now + HORIZON_MS)
       .slice(0, NEXT_CALLS);
-    const { headsign, runsWholeLine } = estimates[0]!;
+    const { headsign, runsWholeLine, endsWithRoute } = estimates[0]!;
     for (const call of next)
       listed.push({
         ...timetabledCallRow(call),
         ...(headsign ? { headsign } : {}),
+        ...(endsWithRoute ? { endsWithRoute } : {}),
         // A source that signs by route names no static trip, so these rows mustn't either, or the
         // card splits them from its live rows under the trip's own sign.
         ...(runsWholeLine
@@ -85,4 +87,29 @@ export function withTimetableStandIns(
     }
   }
   return listed;
+}
+
+/** Swaps estimates past a feed's `liveWithinMinutes` for the timetable's times. */
+export async function listedDepartures(
+  { liveWithinMinutes }: { readonly liveWithinMinutes?: number },
+  lookup: ScheduledStopLookup["callsAt"],
+  arrivals: readonly ArrivalPrediction[],
+  now: number,
+) {
+  if (liveWithinMinutes === undefined) return { arrivals, partial: false };
+  const limit = now + liveWithinMinutes * 60_000;
+  const live = arrivals.filter((row) => row.predictedTime <= limit);
+  const far = arrivals.filter((row) => row.predictedTime > limit);
+  if (far.length === 0) return { arrivals, partial: false };
+  let partial = lookup === undefined;
+  const calls = lookup
+    ? await Effect.runPromise(
+        lookup([...new Set(far.map((row) => row.routeId))], new Set(far.map((row) => row.stopId!))),
+      ).catch(() => {
+        partial = true;
+        return [];
+      })
+    : [];
+  // With no calls, each far bus keeps its own estimate, dashed.
+  return { arrivals: withTimetableStandIns(live, far, calls, now), partial };
 }

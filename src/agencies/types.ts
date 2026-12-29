@@ -2053,6 +2053,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     format: Schema.Literal("json"),
     idPrefix: Schema.optional(Schema.String),
     routeIds: NonEmptyStringArraySchema,
+    /** Past this, the timetable's times are listed: for a site whose far estimates run early. */
+    liveWithinMinutes: Schema.optional(Schema.Int.check(Schema.isGreaterThan(0))),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,

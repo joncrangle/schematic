@@ -1236,6 +1236,10 @@ its GTFS often leaves off the return to the first stop, so the last listed stop 
 not a destination. A line drawn as a ring reads "Loop"; one drawn out and back stays
 unlabelled. Draw a route closed only when its shape is a real circuit.
 
+Set `liveWithinMinutes` where the far estimates are off by much more than the timetable, as when they
+ignore a scheduled layover. Past it, a stop lists the timetable's next calls for the route, dashed, in
+place of the estimates. A bus with no call to stand for it keeps its estimate, also dashed.
+
 ## Downtowner rider maps
 
 Declare `kind: "downtowner"`, `format: "json"` and the site's root URL. The site's

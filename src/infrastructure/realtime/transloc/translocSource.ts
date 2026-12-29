@@ -1,6 +1,7 @@
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type { RealtimeFeedConfig } from "~/agencies/types";
+import type { ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
 import {
   RealtimeError,
   type RealtimeFetchOptions,
@@ -10,6 +11,7 @@ import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/ty
 import { fetchDecodedFeeds } from "../fetchDecodedFeeds";
 import { createFeedPollingFetch } from "../feedPolling";
 import { readBearing, readRows } from "../vendorRows";
+import { listedDepartures } from "../timetableStandIns";
 
 type Feed = Extract<RealtimeFeedConfig, { kind: "transloc" }>;
 interface Options {
@@ -18,6 +20,7 @@ interface Options {
   readonly now?: () => number;
   readonly getSecret?: (name: string) => string | undefined;
   readonly devProxyOrigin?: string;
+  readonly getScheduledStopTimes?: ScheduledStopLookup;
 }
 const decodeStopRow = Schema.decodeUnknownSync(
   Schema.Struct({
@@ -163,7 +166,13 @@ export async function fetchTranslocArrivals(
       isRealtime: true,
     });
   }
-  return { arrivals, partial };
+  const listed = await listedDepartures(
+    feed,
+    options.getScheduledStopTimes?.callsAt,
+    arrivals,
+    now,
+  );
+  return { arrivals: [...listed.arrivals], partial: partial || listed.partial };
 }
 async function vehicles(feed: Feed, options: Options, filter?: RealtimeFetchOptions) {
   const { data, observedAt } = await poll(
