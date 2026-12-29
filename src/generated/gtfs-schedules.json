@@ -12542,6 +12542,30 @@
         ]
       }
     },
+    "tuolumne-county-transit": {
+      "sourceHash": "71c77e5f79b346dcbe9cf1a16cf4d3e36805b33f5987d744102e624171dbf550",
+      "serviceDates": {
+        "from": "20260717",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "039c04e509533cb99348fb2924af72e01fa1f7739c5149571c17e004529d3658",
+          "bytes": 4567
+        }
+      ],
+      "routes": {
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ]
+      }
+    },
     "turlock-transit": {
       "sourceHash": "47d2c97388c5eb9af522c13f236cc76990efef4f0d3cafade0948cf865eeaed0",
       "serviceDates": {

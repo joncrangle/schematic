@@ -1,0 +1,150 @@
+{
+  "id": "tuolumne-county-transit",
+  "name": "Tuolumne County Transit",
+  "shortName": "TCT",
+  "serviceArea": "Tuolumne County, California",
+  "brandColor": "#7A1F2B",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.94,
+      "maxLat": 38.0,
+      "minLon": -120.44,
+      "maxLon": -120.3
+    },
+    {
+      "minLat": 38.0,
+      "maxLat": 38.045,
+      "minLon": -120.42,
+      "maxLon": -120.36
+    },
+    {
+      "minLat": 37.985,
+      "maxLat": 38.1,
+      "minLon": -120.3,
+      "maxLon": -120.17
+    }
+  ],
+  "focus": {
+    "lat": 37.972,
+    "lon": -120.366
+  },
+  "cityPresets": [
+    {
+      "name": "Crossroads Shopping Center",
+      "lat": 37.9721,
+      "lon": -120.3659
+    },
+    {
+      "name": "Columbia College",
+      "lat": 38.03,
+      "lon": -120.389
+    },
+    {
+      "name": "Twain Harte",
+      "lat": 38.0401,
+      "lon": -120.2248
+    },
+    {
+      "name": "Jamestown",
+      "lat": 37.955,
+      "lon": -120.4223
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Tuolumne County Transit Agency; Swiftly",
+    "url": "https://www.tuolumnecountytransit.com/",
+    "license": "No explicit data licence was found. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Tuolumne County Transit GTFS",
+        "url": "https://gtfs.remix.com/tuolumne_ca_us.zip",
+        "cacheFileName": "tuolumne-county-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#7A1F2B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/tuolumne-county-transit",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "untrackedTrips": "timetable-unnamed",
+        "originEstimates": "timetable"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "rss",
+      "url": "https://www.tuolumnecountytransit.com/blog-feed.xml",
+      "maxAgeMinutes": 86400,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "5"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": ["\\bno (?:bus )?service\\b", "\\bservice (?:is )?suspended\\b"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 520,
+        "match": {
+          "textPatterns": [
+            "\\b(?:detour\\w*|delay\\w*|closed|closure\\w*|moved|cancel\\w*)\\b",
+            "\\btemporary bus stop\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": ["."]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}
