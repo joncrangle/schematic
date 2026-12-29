@@ -114,6 +114,15 @@
     "lineIds": ["14603"],
     "rules": [
       {
+        "priority": 640,
+        "match": {
+          "textPatterns": [
+            "^current rider alerts new year['’]?s schedule [\\u200b ]*smart trains and shuttles will operate on the following schedule: new year['’]?s eve: thursday, december 31, 2026 \\| weekend schedule new year['’]?s day: friday, january 1, 2027 \\| no service \\(customer service closed\\) other transit agencies operate on their own schedules and may have modified or reduced service on holidays\\. please visit their websites to confirm your connections\\. to view smart['’]?s observed holidays, please visit \\S+(?: [a-z-]+)?$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 630,
         "match": {
           "sourceField": "closedDaysRead",
