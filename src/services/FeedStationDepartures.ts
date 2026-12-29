@@ -3,6 +3,7 @@ import * as Option from "effect/Option";
 import type { AgencyProvider } from "~/agencies";
 import { normalizeStationServices } from "~/agencies/types";
 import { closedDayCallTest } from "~/domain/surface/closedDays";
+import { boardLineId } from "~/domain/surface/routeIds";
 import { StationsError } from "~/domain/surface/stationsSource";
 import { createSharedStationReads } from "~/services/sharedStationReads";
 import { memoizedStopNames, selectStationTripLookups } from "~/services/stationTripLookups";
@@ -85,18 +86,27 @@ export function fetchFeedStationDepartures(
       provider.manifest.timezone,
       provider.manifest.alertInterpretation?.routeLineMap,
     );
+    const routeLineMap = provider.manifest.alertInterpretation?.routeLineMap;
+    const drawn = new Map(provider.schematic?.lines.map((line) => [line.id, line]));
+    const declaredIds = new Set([
+      ...drawn.keys(),
+      ...(provider.manifest.alertInterpretation?.lineIds ?? []),
+      ...Object.keys(provider.manifest.routeShortNames ?? {}),
+    ]);
     const cards = yield* Effect.all(
       routeTypes.map((routeType) => {
         const modeRoutes = routes.filter((route) => route.routeType === routeType);
-        const lineIdFor = (routeId: string) => {
-          const stripped = routeId.slice(routeId.lastIndexOf("-") + 1);
-          return (
-            provider.manifest.alertInterpretation?.routeLineMap?.[routeId] ??
-            provider.manifest.alertInterpretation?.routeLineMap?.[stripped] ??
-            stripped
-          );
-        };
-        const lines = modeRoutes.map((route) => lineIdFor(route.id));
+        const filed = modeRoutes.map((route) => ({
+          id: boardLineId(route, routeLineMap, declaredIds),
+          name: route.longName,
+          color: route.color,
+        }));
+        // Differently named routes on one line, such as two directions, leave it the drawn name.
+        const boardLines = filed.map((line) =>
+          filed.some(({ id, name }) => id === line.id && name !== line.name)
+            ? { ...line, name: drawn.get(line.id)?.name ?? line.name }
+            : line,
+        );
         const source = createGenericStationsSource({
           agencyId: input.agencyId,
           stations: [
@@ -105,7 +115,7 @@ export function fetchFeedStationDepartures(
               name: input.stationName,
               lat: stops[0]!.lat,
               lon: stops[0]!.lon,
-              lines,
+              lines: boardLines.map((line) => line.id),
               platformIds: stops.map((stop) => stop.id),
             },
           ],
@@ -119,11 +129,7 @@ export function fetchFeedStationDepartures(
           livePredictions: normalizeStationServices(provider.manifest.stationService).find(
             (service) => service.routeType === routeType,
           )?.livePredictions,
-          lineMetadata: modeRoutes.map((route) => ({
-            id: lineIdFor(route.id),
-            name: route.longName,
-            color: route.color,
-          })),
+          lineMetadata: boardLines,
           directionLiterals: provider.manifest.directionLiterals,
           routeInterpretation: provider.manifest.routeInterpretation,
           routeLineMap: provider.manifest.alertInterpretation?.routeLineMap,

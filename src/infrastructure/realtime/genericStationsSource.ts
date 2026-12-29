@@ -2046,7 +2046,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   );
   const normalizeRouteId = (routeId?: string): string | undefined => {
     if (!routeId) return undefined;
-    const stripped = canonicalDepartureRouteIds.has(routeId)
+    const stripped = wholeRouteIds.has(routeId)
       ? routeId
       : routeId.slice(routeId.lastIndexOf("-") + 1).trim();
     const canonical = opts.routeLineMap?.[routeId] ?? opts.routeLineMap?.[stripped] ?? stripped;
@@ -2057,6 +2057,10 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   };
   const canonicalDepartureRouteIds = new Set(
     opts.stations.flatMap((station) => station.departureRouteIds ?? []),
+  );
+  // IDs a card lists are whole, dashes and all.
+  const wholeRouteIds = new Set(
+    opts.stations.flatMap(({ lines, departureRouteIds = [] }) => [...lines, ...departureRouteIds]),
   );
   const isKnownRoute = knownRouteTest(opts.stations, opts.routeLineMap);
   const stationByStop = new Map<string, SchematicStationIndexEntry>();

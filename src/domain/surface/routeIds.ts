@@ -34,6 +34,25 @@ export function routeIdsMatch(left: string | undefined, right: string | undefine
   );
 }
 
+/**
+ * The line a shared-hub board files one of an agency's own routes under. A dash
+ * suffix stands for the route only where the agency's data vouches for it, as in
+ * `date-LW`; `1-CAM` and UUIDs otherwise stay whole.
+ */
+export function boardLineId(
+  route: { readonly id: string; readonly shortName: string },
+  routeLineMap: Readonly<Record<string, string>> | undefined,
+  declaredIds: ReadonlySet<string>,
+): string {
+  const { id, shortName } = route;
+  if (routeLineMap?.[id]) return routeLineMap[id];
+  if (declaredIds.has(id)) return id;
+  const suffix = id.slice(id.lastIndexOf("-") + 1);
+  const mapped = routeLineMap?.[suffix];
+  if (mapped) return mapped;
+  return suffix === shortName || declaredIds.has(suffix) ? suffix : id;
+}
+
 /** `routeIdsMatch` against a whole route list, in constant time per lookup. */
 export function routeIdMatcher(routeIds: Iterable<string>): (routeId: string) => boolean {
   const suffixOf = (value: string) => value.slice(value.lastIndexOf("-") + 1);
