@@ -200,3 +200,24 @@ it("drops a stop the new feed removes from a hub, even where a peer is missing f
     expect(artifact(first)).toBe(formatInterchangeArtifact([hub("a")]));
   }
 });
+
+it("drops a hub left with one agency's places, but nothing for a feed without stops", async () => {
+  const place = (agencyId: string, stop: string) => ({
+    agencyId,
+    stationName: stop,
+    feedStopIds: [stop],
+  });
+  const hub = {
+    id: "northfield",
+    endpoints: [place("alpha", "gone"), place("delta", "bay"), place("delta", "kerb")],
+  };
+  const refreshed = async (tables: readonly SeedTableRows[]) => {
+    const first = region("ca/first", [hub]);
+    // Delta is missing from D1, so the hub is otherwise kept as committed.
+    await update([first], { alpha: station("Northfield", 50, "gone") }, tables);
+    return agenciesOf(first);
+  };
+
+  expect(await refreshed(station("Northfield", 50, "new"))).toEqual([]);
+  expect(await refreshed([])).toEqual([["alpha", "delta", "delta"]]);
+});

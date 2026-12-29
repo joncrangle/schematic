@@ -468,7 +468,7 @@ function regionAgencies(region: InterchangeRegion, configs: readonly AgencySeedC
 
 /**
  * Drops from every hub the stops an agency no longer has. A place left without stops stays only
- * if the map draws it, and a hub left with one place goes.
+ * if the map draws it, and a hub left with one agency goes.
  */
 function dropRemovedStops(
   hubs: InterchangeDataset,
@@ -491,7 +491,8 @@ function dropRemovedStops(
       if (kept.length) return [{ ...endpoint, feedStopIds: kept }];
       return endpoint.stationId ? [place] : [];
     });
-    return endpoints.length < 2 ? [] : [{ ...hub, endpoints }];
+    const agencies = new Set(endpoints.map((endpoint) => endpoint.agencyId));
+    return agencies.size < 2 ? [] : [{ ...hub, endpoints }];
   });
 }
 
@@ -599,11 +600,15 @@ export async function updateAgencyInterchanges(input: {
     const written: string[] = [];
     for (const region of involved) {
       // A hub kept as committed can still list stops this feed removes.
-      const hubs = dropRemovedStops(merged.get(region.path)!, agencyId, stopIds, (hub, gone) =>
-        log.warn(
-          `[station-data:${agencyId}] Dropped stops the new feed no longer has from hub ${hub.id}: ${gone.join(", ")}`,
-        ),
-      );
+      const kept = merged.get(region.path)!;
+      // Without stations the feed says nothing about which stops are gone.
+      const hubs = hasStationTables(input.tables)
+        ? dropRemovedStops(kept, agencyId, stopIds, (hub, gone) =>
+            log.warn(
+              `[station-data:${agencyId}] Dropped stops the new feed no longer has from hub ${hub.id}: ${gone.join(", ")}`,
+            ),
+          )
+        : kept;
       if (same(hubs, region.previous)) continue;
       writeFileSync(region.artifactPath, formatInterchangeArtifact(hubs));
       log.log(`[station-data:${agencyId}] Updated interchanges in ${region.path}`);
