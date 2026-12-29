@@ -1251,6 +1251,8 @@ import richlandCountyTransitManifestRaw from "./us/oh/richland-county-transit/ma
 import richlandCountyTransitSchematicRaw from "./us/oh/richland-county-transit/schematic.json";
 import golineManifestRaw from "./us/fl/goline/manifest.json";
 import golineSchematicRaw from "./us/fl/goline/schematic.json";
+import gobgManifestRaw from "./us/ky/gobg/manifest.json";
+import gobgSchematicRaw from "./us/ky/gobg/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1910,4 +1912,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(butlerCountyRtaManifestRaw, butlerCountyRtaSchematicRaw),
   lazyDefinition(richlandCountyTransitManifestRaw, richlandCountyTransitSchematicRaw),
   lazyDefinition(golineManifestRaw, golineSchematicRaw),
+  lazyDefinition(gobgManifestRaw, gobgSchematicRaw),
 ];
