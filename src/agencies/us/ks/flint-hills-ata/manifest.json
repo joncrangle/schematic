@@ -1,0 +1,109 @@
+{
+  "id": "flint-hills-ata",
+  "name": "Flint Hills Area Transportation Agency",
+  "shortName": "ATA Bus",
+  "serviceArea": "Manhattan and Junction City, Kansas",
+  "brandColor": "#592C82",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ks"
+  },
+  "bounds": [
+    {
+      "minLat": 39.13,
+      "maxLat": 39.222,
+      "minLon": -96.68,
+      "maxLon": -96.54
+    },
+    {
+      "minLat": 38.985,
+      "maxLat": 39.13,
+      "minLon": -96.885,
+      "maxLon": -96.69
+    }
+  ],
+  "focus": {
+    "lat": 39.1876,
+    "lon": -96.5834
+  },
+  "cityPresets": [
+    {
+      "name": "K-State Union",
+      "lat": 39.1876,
+      "lon": -96.5834
+    },
+    {
+      "name": "Aggieville",
+      "lat": 39.1836,
+      "lon": -96.5763
+    },
+    {
+      "name": "Downtown Manhattan",
+      "lat": 39.1793,
+      "lon": -96.5611
+    },
+    {
+      "name": "Dillons Junction City",
+      "lat": 39.0288,
+      "lon": -96.8394
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "4", "5", "EW", "K18", "JC_Blue", "JC_Red", "WildcatLoop"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Flint Hills Area Transportation Agency (ATA Bus); Swiftly",
+    "url": "https://www.fhata.org/data",
+    "license": "No explicit data licence was found; the agency publishes its GTFS for download. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Flint Hills ATA GTFS",
+        "url": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/5197/FH_ATA_GTFS.zip",
+        "cacheFileName": "flint-hills-ata-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#592C82",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "EW": "E/W",
+    "K18": "K18",
+    "WildcatLoop": "Wildcat"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/flint-hills-ata",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable",
+        "untrackedTrips": "timetable"
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Holiday Hours Services are NOT offered on these days. New Year's Day 01/01/2027 (Friday)",
+        "url": "https://www.fhata.org/hours"
+      }
+    ]
+  }
+}
