@@ -86,8 +86,8 @@ function fitsABus(
 
 /**
  * Reads one route's answer. A route with several buses lists each one's time at a stop; otherwise
- * the single time stands. A time is live only where the route's soonest one fits a reporting bus,
- * and only up to ten minutes out.
+ * the single time stands. A time is live only where the soonest one stated for its bus, or for the
+ * route where no bus is named, fits where that bus reports, and only up to ten minutes out.
  */
 export function decodeBusWhereRoute(
   route: Route,
@@ -116,6 +116,25 @@ export function decodeBusWhereRoute(
   const perDevice = document.other_routes_stop_eta;
   const trusted = fitsABus(route, document.stop_eta ?? {}, vehicles);
   const only = own.size === 1 ? [...own][0] : undefined;
+  // A document can list buses working other routes, each frozen at times of its own.
+  const eachBus = new Map<number, Record<string, number | string | null>>();
+  if (perDevice && !Array.isArray(perDevice))
+    for (const [id, entries] of Object.entries(
+      perDevice as Exclude<typeof perDevice, readonly unknown[]>,
+    ))
+      for (const { eta, device_id } of entries)
+        if (own.has(device_id)) eachBus.set(device_id, { ...eachBus.get(device_id), [id]: eta });
+  const trustedBuses = new Set(
+    [...eachBus]
+      .filter(([bus, etas]) =>
+        fitsABus(
+          route,
+          etas,
+          vehicles.filter((vehicle) => vehicle.vehicleId === String(bus)),
+        ),
+      )
+      .map(([bus]) => bus),
+  );
   let partial = false;
   const arrivals = Object.entries(document.stop_eta ?? {}).flatMap(([id, soonest]): Arrival[] => {
     const stopId = route.stops[id]?.stopId;
@@ -152,7 +171,8 @@ export function decodeBusWhereRoute(
           predictedTime,
           delaySeconds: 0,
           scheduleRelationship: "SCHEDULED",
-          isRealtime: trusted && predictedTime - now <= LIVE_WITHIN_MS,
+          isRealtime:
+            (key ? trustedBuses.has(key) : trusted) && predictedTime - now <= LIVE_WITHIN_MS,
           ...(bus ? { vehicleId: String(bus) } : {}),
         },
       ];

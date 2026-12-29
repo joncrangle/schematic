@@ -92,6 +92,29 @@ describe("BusWhere", () => {
     expect(result.partial).toBe(true);
   });
 
+  it("judges each listed bus by its own soonest time", () => {
+    const { arrivals } = decodeBusWhereRoute(
+      route,
+      {
+        // Bus 8 works another route: it has been "due" at the second stop all morning.
+        devices: [device(7, 10), device(8, 10, 37.1)],
+        stop_eta: { "1": 60 },
+        other_routes_stop_eta: {
+          "1": [
+            { eta: 60, device_id: 7 },
+            { eta: 200, device_id: 8 },
+          ],
+          "2": [{ eta: 0, device_id: 8 }],
+        },
+      },
+      now,
+    );
+    expect(arrivals.map((a) => [a.vehicleId, a.isRealtime])).toEqual([
+      ["7", true],
+      ["8", false],
+    ]);
+  });
+
   it.each([
     { name: "a bus near enough", seconds: 60, lat: 37.01, age: 10, live: true },
     { name: "a bus too far to make it", seconds: 60, lat: 37.02, age: 10, live: false },

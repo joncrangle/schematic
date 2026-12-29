@@ -2014,8 +2014,11 @@ the slugs with the route list when an operator changes routes. An unmapped stop 
 partial. Vehicle positions are shown only while the bus has reported within three minutes.
 
 Nothing says when a time was calculated, and BusWhere can repeat old times while its buses move on.
-So a route's times are listed as live only when its soonest one fits a bus: one that reported within
-three minutes is within 250 m of that stop, plus 20 m for each second stated. Live times go no
+So a time is listed as live only when the soonest one stated fits a bus: one that reported within
+three minutes is within 250 m of that stop, plus 20 m for each second stated. Where the document
+states times bus by bus, each bus is judged by its own soonest time, since a document can list buses
+working other routes, frozen at times of their own. Otherwise the route's soonest time stands for
+all of them. Live times go no
 further than ten minutes ahead. Everything else gives way to the timetable's times, as
 [`withTimetableStandIns`](../../src/infrastructure/realtime/timetableStandIns.ts) lists them: a bus
 with no call to stand for it keeps its estimate, dashed. `lat` and `lon` are the stop's place in
