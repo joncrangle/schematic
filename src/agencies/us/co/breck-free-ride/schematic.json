@@ -683,8 +683,8 @@
       "id": "8097774",
       "schematicId": "golf-course",
       "name": "Golf Course",
-      "lat": 39.524681240629214,
-      "lon": -106.03382463558196,
+      "lat": 39.524681,
+      "lon": -106.033825,
       "lines": ["GREEN"],
       "platformIds": ["8097774"],
       "departureRouteIds": ["5900"]
