@@ -1013,12 +1013,29 @@ pub fn decode(
             Some(selector) => matching(block, selector),
             None => find(block, is_title),
         };
+        let body: Vec<String> = blocks
+            .body
+            .iter()
+            .flat_map(|selector| matching(block, selector))
+            .map(|entry| strip_html(&entry.html()))
+            .collect();
+        let body_lines: Vec<&str> = body
+            .iter()
+            .flat_map(|text| text.split('\n'))
+            .filter(|line| !line.is_empty() && !TOGGLE.is_match(line))
+            .collect();
+        // Beside route labels, the block's own first line may only be a label.
+        let first_line = blocks
+            .routes
+            .as_ref()
+            .and_then(|_| body_lines.first())
+            .or_else(|| lines.first());
         // An image-only notice still lists, pointing the rider at the page.
         let title = headings
             .into_iter()
             .map(plain)
             .find(|heading| !heading.is_empty())
-            .or_else(|| lines.first().map(|line| short_title(line)))
+            .or_else(|| first_line.map(|line| short_title(line)))
             .unwrap_or_else(|| "Notice".to_owned());
         let labelled = blocks
             .routes
@@ -1036,17 +1053,6 @@ pub fn decode(
                     linked
                 }
             })
-            .collect();
-        let body: Vec<String> = blocks
-            .body
-            .iter()
-            .flat_map(|selector| matching(block, selector))
-            .map(|entry| strip_html(&entry.html()))
-            .collect();
-        let body_lines: Vec<&str> = body
-            .iter()
-            .flat_map(|text| text.split('\n'))
-            .filter(|line| !line.is_empty() && !TOGGLE.is_match(line))
             .collect();
         let wording = if body_lines.is_empty() {
             &lines

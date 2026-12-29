@@ -44,6 +44,37 @@ describe("fetchStaticGtfs", () => {
     expect(response.ok).toBe(false);
   });
 
+  describe("with a page that links the archive", () => {
+    const link = (href: string) => `<p>Get the <a href="${href}" target="_blank">schedule</a></p>`;
+    const download = (page: string) => {
+      const fetch = vi.fn(async (requested: string) =>
+        requested === url ? new Response(page) : new Response(`PK ${requested}`),
+      );
+      const response = fetchStaticGtfs(url, {
+        accept: "*/*",
+        archiveLink: "feed.zip",
+        fetch: fetch as unknown as typeof globalThis.fetch,
+      });
+      return { fetch, response };
+    };
+
+    it("follows the one link that ends as declared", async () => {
+      const page = link("/files/map.pdf") + link("/files/a1.zip?v=2&amp;name=feed.zip").repeat(2);
+      const response = await download(page).response;
+      expect(await response.text()).toBe("PK https://example.test/files/a1.zip?v=2&name=feed.zip");
+    });
+
+    it.each([
+      ["no such link", link("/files/map.pdf")],
+      ["two archives", link("/a/feed.zip") + link("/b/feed.zip")],
+      ["an archive on another site", link("https://elsewhere.test/feed.zip")],
+    ])("fails on a page with %s", async (_, page) => {
+      const { fetch, response } = download(page);
+      await expect(response).rejects.toThrow("GTFS download failed: page links");
+      expect(fetch).toHaveBeenCalledOnce();
+    });
+  });
+
   it("sends a declared key as a header without following redirects, and never asks without it", async () => {
     const auth = { type: "header", headerName: "api_key", secretName: "FEED_TEST_KEY" } as const;
     const fetch = vi.fn(async () => new Response(null, { status: 302 }));

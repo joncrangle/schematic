@@ -601,8 +601,15 @@ export function decodeNoticeBlocks(
     const heading = find(block, isTitle ?? ((node) => /^h[1-6]$/.test(node.tagName)))
       .map(plain)
       .find(Boolean);
+    const bodyLines = isBody
+      ? find(block, isBody)
+          .flatMap((entry) => plainText(entry).split("\n"))
+          .filter((line) => line && !TOGGLE.test(line))
+      : [];
+    // Beside route labels, the block's own first line may only be a label.
+    const firstLine = (isRoute && bodyLines[0]) || lines[0];
     // An image-only notice still lists, pointing the rider at the page.
-    const title = heading ?? (lines[0] ? shortTitle(lines[0]) : "Notice");
+    const title = heading ?? (firstLine ? shortTitle(firstLine) : "Notice");
     const labelled = isRoute ? find(block, isRoute) : [];
     const isLink = (node: Element) => node.tagName === "a";
     // A container of route links holds one label per link.
@@ -618,11 +625,6 @@ export function decodeNoticeBlocks(
         ? [`[${anchor === block || label === title || !label ? "Details" : label}](${link})`]
         : [];
     });
-    const bodyLines = isBody
-      ? find(block, isBody)
-          .flatMap((entry) => plainText(entry).split("\n"))
-          .filter((line) => line && !TOGGLE.test(line))
-      : [];
     const wording = bodyLines.length ? bodyLines : lines;
     const listed = isListed ? linePeriod(lines[0] ?? "", timeZone) : undefined;
     const times: Period =

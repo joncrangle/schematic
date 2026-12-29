@@ -253,6 +253,22 @@ export async function requestStaticGtfs(
   }
 }
 
+/** The one address on the page's own site that ends as declared, so a second or moved link fails. */
+async function linkedArchive(page: Response, pageUrl: string, ending: string): Promise<string> {
+  const links = new Set(
+    [...(await page.text()).matchAll(/\shref\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)]
+      .map((match) => (match[1] ?? match[2]!).replaceAll("&amp;", "&").trim())
+      .filter((href) => href.endsWith(ending) && URL.canParse(href, pageUrl))
+      .map((href) => new URL(href, pageUrl))
+      .filter((link) => link.origin === new URL(pageUrl).origin)
+      .map((link) => link.href),
+  );
+  const [link] = links;
+  if (!link || links.size > 1)
+    throw new GtfsDownloadError({ reason: `page links ${links.size} archives` });
+  return link;
+}
+
 /**
  * Downloads a published static GTFS archive; callers check `response.ok`. The
  * `browser-navigation` profile goes through curl under Bun, because bot detection
@@ -264,6 +280,8 @@ export async function fetchStaticGtfs(
     readonly profile?: StaticGtfsRequestProfile;
     /** `Accept` for a download without a profile. */
     readonly accept: string;
+    /** `url` is a page, and this is how the address it links the archive at ends. */
+    readonly archiveLink?: string;
     readonly auth?: FeedAuth;
     readonly getSecret?: (name: string) => string | undefined;
     readonly signal?: AbortSignal;
@@ -274,6 +292,12 @@ export async function fetchStaticGtfs(
 ): Promise<Response> {
   const fetchImpl = options.fetch ?? globalThis.fetch;
   const init = options.signal ? { signal: options.signal } : {};
+  if (options.archiveLink !== undefined) {
+    const page = await fetchImpl(url, { ...init, headers: { Accept: "text/html" } });
+    if (!page.ok) return page;
+    const link = await linkedArchive(page, url, options.archiveLink);
+    return fetchImpl(link, { ...init, headers: { Accept: options.accept } });
+  }
   if (options.profile !== "browser-navigation") {
     const response = await requestStaticGtfs(url, {
       ...init,

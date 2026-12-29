@@ -15,6 +15,24 @@
   },
   "cases": [
     {
+      "name": "titles a row without a heading by its wording, not by the route label it opens with",
+      "noticeBlocks": { "block": ".item", "routes": ".route", "body": ".issue" },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><main><div class=\"item\"><div class=\"route\"><p>All</p></div><div class=\"issue\"><p>Storm alert<br> Expect delays.</p></div></div><div class=\"item\"><div class=\"route\"><p>4</p></div><div class=\"issue\"><p>Detour on Elm St</p></div></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#storm-alert",
+          "title": "Storm alert",
+          "description": "Expect delays.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#detour-on-elm-st",
+          "title": "Detour on Elm St",
+          "description": "[Details](https://example.test/notices)",
+          "routeIds": ["R4"]
+        }
+      ]
+    },
+    {
       "name": "does not repeat a notice that is itself a link as the wording of its link",
       "noticeBlocks": {
         "block": "[href^=\"/notices/\"]",

@@ -11,6 +11,8 @@ import { polledObservedAt } from "../polledResponse";
 export type SwiftlyFeed = Extract<RealtimeFeedConfig, { kind: "swiftly" }>;
 /** Every agency shares one rider key, so a request asks for as many stops as it can. */
 const STOPS_PER_REQUEST = 50;
+/** How far past its time a tracked vehicle still listed is due now, not a leftover row. */
+const DUE_NOW_MS = 60_000;
 
 interface Options {
   readonly agencyId: string;
@@ -232,6 +234,8 @@ export async function fetchSwiftlyArrivals(
     stops.slice(index * STOPS_PER_REQUEST, (index + 1) * STOPS_PER_REQUEST),
   );
   const now = (options.now ?? Date.now)();
+  // Ahead of the clock until the next poll, or a board would drop a vehicle still at the stop.
+  const dueNow = now + Math.max(10, feed.pollIntervalSeconds ?? 10) * 1000;
   let budget = Math.max(0, Math.min(38, (options.maxSubrequests ?? 39) - 1));
   const read = (batch: readonly string[]) =>
     Effect.promise(async () => {
@@ -255,7 +259,8 @@ export async function fetchSwiftlyArrivals(
                 p.scheduleBased === true || p.vehicleId.endsWith("_schedBasedVehicle");
               if (isUntracked && feed.untrackedTrips !== "timetable") continue;
               if (p.atEndOfTrip === true && p.departure !== true) continue;
-              if (!Number.isFinite(p.time) || p.time * 1000 < now) continue;
+              const overdueMs = now - p.time * 1000;
+              if (!Number.isFinite(p.time) || overdueMs > (isUntracked ? 0 : DUE_NOW_MS)) continue;
               const isTimetabled =
                 isUntracked || (feed.originEstimates !== undefined && isTimetableDeparture(p));
               arrivals.push({
@@ -266,7 +271,7 @@ export async function fetchSwiftlyArrivals(
                 ...(isUntracked ? {} : { vehicleId: p.vehicleId }),
                 directionId: scheduledDirection(feed, directionId),
                 stopSequence: 0,
-                predictedTime: p.time * 1000,
+                predictedTime: overdueMs > 0 ? dueNow : p.time * 1000,
                 delaySeconds: 0,
                 scheduleRelationship: "SCHEDULED",
                 isRealtime: !isTimetabled,
