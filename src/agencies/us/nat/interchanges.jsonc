@@ -982,6 +982,25 @@
     ]
   },
   {
+    "id": "amtrak-chatham-area-transit-savannah",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Savannah",
+        "feedStopIds": [
+          "SAV"
+        ]
+      },
+      {
+        "agencyId": "chatham-area-transit",
+        "stationName": "AMTRAK STATION",
+        "feedStopIds": [
+          "607"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-citrus-connection-lakelandamtrak",
     "endpoints": [
       {
