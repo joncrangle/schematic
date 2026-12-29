@@ -2580,6 +2580,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     profile: Schema.optional(AnyRideProfileSchema),
     /** Seed-generated GTFS stop ID → AnyRide external stop-area query. Presence opts into generation. */
     stopAreaMap: Schema.optional(Schema.Record(Schema.String, NonBlankStringSchema)),
+    /** GTFS stop ID → AnyRide external stop-area ID, for the few stops whose IDs differ. */
+    stopAreaOverrides: Schema.optional(Schema.Record(Schema.String, NonBlankStringSchema)),
     /** Collapse one physical bus reported through several calls. Opt-in. */
     duplicateVehicleFixes: Schema.optional(TmixDuplicateVehicleFixesSchema),
   }).check(
