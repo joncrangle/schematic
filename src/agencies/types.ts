@@ -2156,8 +2156,13 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      * a feed that keeps projecting them from the timetable until it sees the vehicle leave.
      */
     originEstimates: Schema.optional(Schema.Literals(["timetable", "timetable-trip"])),
-    /** Keeps the calls of trips no vehicle is tracked on, marked as timetable times. */
-    untrackedTrips: Schema.optional(Schema.Literal("timetable")),
+    /**
+     * Keeps the calls of trips no vehicle is tracked on, marked as timetable times.
+     * `timetable-unnamed` also lists the timetable's calls of trips the vendor names nowhere, for a
+     * vendor that at times sends no untracked trips. Needs the timetable's trip IDs. Reseed after
+     * declaring it.
+     */
+    untrackedTrips: Schema.optional(Schema.Literals(["timetable", "timetable-unnamed"])),
     /** Past this, a trip's own timetable time is listed: for a feed whose far estimates run early. */
     liveWithinMinutes: Schema.optional(Schema.Int.check(Schema.isGreaterThan(0))),
     /** The static feed's pattern of the same name, for live route ids that carry the version too. */
