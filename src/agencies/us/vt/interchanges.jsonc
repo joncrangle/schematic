@@ -96,23 +96,6 @@
     ]
   },
   {
-    "id": "green-mountain-transit-rural-community-transportation-foodcitycityhall",
-    "endpoints": [
-      {
-        "agencyId": "green-mountain-transit",
-        "stationName": "Fairfield St at Church St",
-        "feedStopIds": [
-          "4262630"
-        ]
-      },
-      {
-        "agencyId": "rural-community-transportation",
-        "stationName": "Food City & City Hall",
-        "stationId": "food-city"
-      }
-    ]
-  },
-  {
     "id": "green-mountain-transit-rural-community-transportation-stalbansparkride",
     "endpoints": [
       {
@@ -147,51 +130,6 @@
     }
   },
   {
-    "id": "green-mountain-transit-rural-community-transportation-tri-valley-transit-montpeliertransitcenter",
-    "endpoints": [
-      {
-        "agencyId": "green-mountain-transit",
-        "stationName": "Montpelier Transit Center",
-        "stationId": "montpelier"
-      },
-      {
-        "agencyId": "rural-community-transportation",
-        "stationName": "Montpelier Transit Center",
-        "stationId": "montpelier"
-      },
-      {
-        "agencyId": "tri-valley-transit",
-        "stationName": "Montpelier Transit Center",
-        "stationId": "montpelier",
-        "feedStopIds": [
-          "4260942",
-          "4260966",
-          "4261122",
-          "4261273",
-          "4261280",
-          "4261565"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "tri-valley-transit": {
-        "dx": -56,
-        "dy": 28,
-        "layout": "vertical"
-      },
-      "green-mountain-transit": {
-        "dx": 50,
-        "dy": -36,
-        "layout": "vertical"
-      },
-      "rural-community-transportation": {
-        "dx": -50,
-        "dy": -36,
-        "layout": "vertical"
-      }
-    }
-  },
-  {
     "id": "green-mountain-transit-rural-community-transportation-tri-valley-transit-waterburystateoffice",
     "endpoints": [
       {
@@ -199,8 +137,7 @@
         "stationName": "Waterbury State Complex",
         "feedStopIds": [
           "2387294",
-          "4251952",
-          "811192"
+          "4251952"
         ]
       },
       {
@@ -211,11 +148,7 @@
       {
         "agencyId": "tri-valley-transit",
         "stationName": "Waterbury",
-        "stationId": "waterbury",
-        "feedStopIds": [
-          "4261284",
-          "4261903"
-        ]
+        "stationId": "waterbury"
       }
     ],
     "badgeOffsets": {
@@ -504,30 +437,13 @@
     ]
   },
   {
-    "id": "moover-tri-valley-transit-hanoverdhmc-b33c760294a5",
+    "id": "moover-tri-valley-transit-hanoverdhmc",
     "endpoints": [
       {
         "agencyId": "moover",
         "stationName": "DHMC East Entrance",
         "feedStopIds": [
           "771578"
-        ]
-      },
-      {
-        "agencyId": "tri-valley-transit",
-        "stationName": "Hanover / DHMC",
-        "stationId": "hanover"
-      }
-    ]
-  },
-  {
-    "id": "moover-tri-valley-transit-hanoverdhmc-c78aa743c027",
-    "endpoints": [
-      {
-        "agencyId": "moover",
-        "stationName": "Webster Hall",
-        "feedStopIds": [
-          "771564"
         ]
       },
       {

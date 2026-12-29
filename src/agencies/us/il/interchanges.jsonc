@@ -1938,6 +1938,61 @@
     }
   },
   {
+    "id": "jax-mass-transit-rides-mtd-aspencourt",
+    "endpoints": [
+      {
+        "agencyId": "jax-mass-transit",
+        "stationName": "Aspen Court",
+        "stationId": "aspen-court"
+      },
+      {
+        "agencyId": "rides-mtd",
+        "stationName": "Field Apartments",
+        "feedStopIds": [
+          "186982"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jax-mass-transit-rides-mtd-salukiapartments",
+    "endpoints": [
+      {
+        "agencyId": "jax-mass-transit",
+        "stationName": "Saluki Apartments",
+        "stationId": "saluki-apartments",
+        "feedStopIds": [
+          "178852",
+          "178891"
+        ]
+      },
+      {
+        "agencyId": "rides-mtd",
+        "stationName": "Saluki Apartments",
+        "feedStopIds": [
+          "186981"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jax-mass-transit-rides-mtd-studentcenter",
+    "endpoints": [
+      {
+        "agencyId": "jax-mass-transit",
+        "stationName": "Student Center",
+        "stationId": "student-center"
+      },
+      {
+        "agencyId": "rides-mtd",
+        "stationName": "Student Center (East Side)",
+        "feedStopIds": [
+          "186979"
+        ]
+      }
+    ]
+  },
+  {
     "id": "madison-county-transit-metro-stl-8thpine",
     "endpoints": [
       {

@@ -2747,5 +2747,20 @@
         "feedStopIds": ["11103"]
       }
     }
+  ],
+  "removed": [
+    {
+      "left": {
+        "agencyId": "miway",
+        "stationName": "Finch Ave At Westmore Dr",
+        "feedStopIds": ["9131"]
+      },
+      "right": {
+        "agencyId": "ttc",
+        "stationId": "westmore",
+        "stationName": "Westmore"
+      },
+      "reason": "The timetable now uses 9131 for Finch Ave at Damascus Dr, about 235 m east; the Westmore Dr stop stays."
+    }
   ]
 }
