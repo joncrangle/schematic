@@ -3306,6 +3306,30 @@
         "stationName": "Okeechobee & Peters",
         "stationId": "okeechobee-peters"
       }
+    },
+    {
+      "left": { "agencyId": "flixbus-us", "stationId": "chicago", "stationName": "Chicago" },
+      "right": {
+        "agencyId": "pace",
+        "stationName": "Harrison St & Halsted St (Drop Off Only)",
+        "feedStopIds": ["755e0002"]
+      }
+    },
+    {
+      "left": { "agencyId": "flixbus-us", "stationId": "chicago", "stationName": "Chicago" },
+      "right": {
+        "agencyId": "pace",
+        "stationName": "Harrison St & Halsted St (Pick Up Only)",
+        "feedStopIds": ["755w0002"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Chicago (Cumberland Farms)",
+        "feedStopIds": ["bba6abff-baf8-4bdb-a3ec-9d93b4139dd6"]
+      },
+      "right": { "agencyId": "pace", "stationId": "cumberland", "stationName": "Cumberland CTA" }
     }
   ],
   "isolated": [
