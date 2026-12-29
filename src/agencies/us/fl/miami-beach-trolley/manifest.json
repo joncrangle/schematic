@@ -1,0 +1,141 @@
+{
+  "id": "miami-beach-trolley",
+  "name": "Miami Beach Trolley",
+  "shortName": "Miami Beach",
+  "serviceArea": "Miami Beach, Florida",
+  "brandColor": "#7F3F97",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 25.85351,
+      "maxLat": 25.876,
+      "minLon": -80.147,
+      "maxLon": -80.117
+    },
+    {
+      "minLat": 25.8511,
+      "maxLat": 25.8535,
+      "minLon": -80.147,
+      "maxLon": -80.12351
+    },
+    {
+      "minLat": 25.81241,
+      "maxLat": 25.85109,
+      "minLon": -80.147,
+      "maxLon": -80.117
+    },
+    {
+      "minLat": 25.81,
+      "maxLat": 25.8124,
+      "minLon": -80.147,
+      "maxLon": -80.12441
+    },
+    {
+      "minLat": 25.79331,
+      "maxLat": 25.80999,
+      "minLon": -80.147,
+      "maxLon": -80.117
+    },
+    {
+      "minLat": 25.7909,
+      "maxLat": 25.7933,
+      "minLon": -80.147,
+      "maxLon": -80.13091
+    },
+    {
+      "minLat": 25.789,
+      "maxLat": 25.796,
+      "minLon": -80.19,
+      "maxLon": -80.14701
+    },
+    {
+      "minLat": 25.766,
+      "maxLat": 25.79089,
+      "minLon": -80.147,
+      "maxLon": -80.117
+    }
+  ],
+  "focus": {
+    "lat": 25.7908,
+    "lon": -80.1316
+  },
+  "cityPresets": [
+    {
+      "name": "Lincoln Road & Washington Avenue",
+      "lat": 25.7908,
+      "lon": -80.1316
+    },
+    {
+      "name": "41st Street & Meridian Avenue",
+      "lat": 25.814,
+      "lon": -80.1333
+    },
+    {
+      "name": "Collins Avenue & 85th Street",
+      "lat": 25.8703,
+      "lon": -80.1213
+    },
+    {
+      "name": "South Pointe Drive",
+      "lat": 25.7684,
+      "lon": -80.1356
+    }
+  ],
+  "popularSurfaceRoutes": ["33419", "33422", "67978", "33418", "33417"],
+  "modes": ["bus", "ferry"],
+  "stationService": [
+    {
+      "routeType": "bus"
+    },
+    {
+      "routeType": "ferry"
+    }
+  ],
+  "attribution": {
+    "name": "City of Miami Beach; Trillium Solutions, Inc.; Swiftly",
+    "url": "https://www.miamibeachfl.gov/city-hall/transportation/trolley/",
+    "license": "No explicit data licence or reuse terms were found. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "City of Miami Beach GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/miamibeach-fl-us/miamibeach-fl-us.zip",
+        "cacheFileName": "miami-beach-trolley-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#7F3F97",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "33419": "Collins",
+    "33417": "North",
+    "33418": "Middle",
+    "77666": "Water Taxi"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/city-of-miami-beach",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable"
+      }
+    ]
+  }
+}
