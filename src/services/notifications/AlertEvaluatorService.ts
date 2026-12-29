@@ -25,11 +25,11 @@ import {
   recordedClosureIdentity,
 } from "~/domain/alerts/manifestClosures";
 import { alertNamedRoutes, alertRunLines } from "~/domain/alerts/runLines";
-import { STATION_SPAN_CONNECTORS } from "~/domain/alerts/rules";
 import {
   alertDisplayStationReferences,
   alertStationKey,
   alertNamedStationReferences,
+  namesStationInWords,
   closedStationCard,
   equipmentTitleClosures,
   routeWideRoutes,
@@ -100,7 +100,7 @@ import {
   RAISED_INCIDENT_SUFFIX,
 } from "~/domain/notifications/raisedIncident";
 import type { RouteRunsOn, ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
-import { createPatternCache, matchAlertsForSubscribedRoute } from "~/domain/surface/surfaceAlerts";
+import { matchAlertsForSubscribedRoute } from "~/domain/surface/surfaceAlerts";
 import { logger } from "~/infrastructure/logging/logger";
 
 const DELIVERY_CLAIM_LEASE_MS = 30_000;
@@ -575,24 +575,6 @@ function makeDeliveryClaim(input: {
   };
 }
 
-// Prose without structured station evidence must explicitly name a station.
-// A bare name can identify a road, neighbourhood, or surface stop instead.
-// The shared cache escapes names and bounds memory across subscriptions.
-const stationPattern = createPatternCache((key) => {
-  const namedStation = /(?:^|\s)stations?$/i.test(key)
-    ? key
-    : `(?:${key}\\s+stations?|station\\s+${key})`;
-  // "Between A and B stations" explicitly qualifies both endpoints.
-  const spans = STATION_SPAN_CONNECTORS.map(
-    ({ between, separator }) =>
-      `${between}\\s+${key}\\s+${separator}\\s+[\\p{L}\\p{N}][\\p{L}\\p{N} '’().-]*?\\s+stations?`,
-  );
-  return new RegExp(
-    `(^|[^\\p{L}\\p{N}])(?:${[namedStation, ...spans].join("|")})(?![\\p{L}\\p{N}])`,
-    "iu",
-  );
-});
-
 /**
  * Checks if an alert matches a user's subscription preferences.
  */
@@ -644,18 +626,12 @@ export function doesAlertMatchSubscription(
   // 2. Match station references or explicit station mentions in prose.
   if (sub.favouriteStations.length > 0) {
     const stationReferences = alertNamedStationReferences(alert);
-    // Fully resolved station identities are authoritative. Only unresolved or
-    // absent references need prose recovery, such as a JSON header prefix.
-    const hasCanonicalStationTargets =
-      stationReferences.length > 0 && stationReferences.every((station) => station.stationId);
     for (const favourite of sub.favouriteStations) {
       if (favourite.agencyId !== agencyId) continue;
-      if (stationReferences.some((station) => station.stationName === favourite.stationName)) {
-        return namedMatch(favourite);
-      }
-      if (hasCanonicalStationTargets) continue;
-      const regex = stationPattern(favourite.stationName);
-      if (regex.test(alert.title) || (alert.description && regex.test(alert.description))) {
+      if (
+        stationReferences.some((station) => station.stationName === favourite.stationName) ||
+        namesStationInWords(alert, favourite.stationName)
+      ) {
         return namedMatch(favourite);
       }
     }

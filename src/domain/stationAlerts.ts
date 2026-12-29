@@ -6,11 +6,12 @@ import type {
   SchematicStationId,
   SchematicStationIndexEntry,
 } from "~/agencies/types";
+import { STATION_SPAN_CONNECTORS } from "~/domain/alerts/rules";
 import { alertNamedRoutes, alertTargetRoutes } from "~/domain/alerts/runLines";
 import { isSevereNetworkDisruption } from "~/domain/networkAlerts";
 import { canonicalAlertRouteId, type RouteNaming } from "~/domain/riderNames";
 import { SEVERITY_RANK } from "~/domain/severity";
-import { classifySurfaceAlert } from "~/domain/surface/surfaceAlerts";
+import { classifySurfaceAlert, createPatternCache } from "~/domain/surface/surfaceAlerts";
 
 export type { EquipmentOutage };
 
@@ -176,6 +177,52 @@ export function alertNamedStationReferences(
     ...(alert.affectedStations ?? []),
     ...(alert.targets ?? []).flatMap((target) => (target.station ? [target.station] : [])),
   ];
+}
+
+// Prose without structured station evidence must explicitly name a station.
+// A bare name can identify a road, neighbourhood, or surface stop instead.
+// The shared cache escapes names and bounds memory across subscriptions.
+const stationPattern = createPatternCache((key) => {
+  const namedStation = /(?:^|\s)stations?$/i.test(key)
+    ? key
+    : `(?:${key}\\s+stations?|station\\s+${key})`;
+  // "Between A and B stations" explicitly qualifies both endpoints.
+  const spans = STATION_SPAN_CONNECTORS.map(
+    ({ between, separator }) =>
+      `${between}\\s+${key}\\s+${separator}\\s+[\\p{L}\\p{N}][\\p{L}\\p{N} '’().-]*?\\s+stations?`,
+  );
+  return new RegExp(
+    `(^|[^\\p{L}\\p{N}])(?:${[namedStation, ...spans].join("|")})(?![\\p{L}\\p{N}])`,
+    "iu",
+  );
+});
+
+/**
+ * Whether a notice's words name a station that its references leave out. Fully resolved station
+ * identities are authoritative; only absent or unresolved ones need prose recovery, such as a
+ * JSON header prefix.
+ */
+export function namesStationInWords(
+  alert: Pick<
+    AgencyAlert,
+    "title" | "description" | "affectedStations" | "fromStation" | "toStation" | "targets"
+  >,
+  stationName: string,
+): boolean {
+  const references = alertNamedStationReferences(alert);
+  if (references.length > 0 && references.every((station) => station.stationId)) return false;
+  const pattern = stationPattern(stationName);
+  return pattern.test(alert.title) || pattern.test(alert.description ?? "");
+}
+
+/** Whether a suspension's followers are pushed it by its words alone, whichever routes it names. */
+function isPushedByWords(alert: AgencyAlert, stationName: string): boolean {
+  return (
+    alert.severity === "severe" &&
+    alert.kind !== "accessibility" &&
+    // Every language's copy reads alike, as its pushes do.
+    namesStationInWords(alert.sharedText ? { ...alert, ...alert.sharedText } : alert, stationName)
+  );
 }
 
 export function alertStationReferences(
@@ -379,6 +426,7 @@ export function isStationInAlertSpan(
   // Degraded network notices stay off station cards: they describe no particular station.
   if (isSevereNetworkDisruption(alert)) return true;
   if (routes && servesAny(routes, routeWideRoutes(alert))) return true;
+  if (isPushedByWords(alert, stationName)) return true;
   const key = alertStationKey(stationName);
   const references = alertDisplayStationReferences(alert);
   const stationMatches = references.some((station) =>
@@ -598,6 +646,7 @@ export function getStationOverallStatus(
   const relevantAlerts = stationAlerts.filter((alert) => {
     if (alert.kind === "accessibility") return false;
     if (!stationId || isSevereNetworkDisruption(alert) || reachesByRoute(alert)) return true;
+    if (isPushedByWords(alert, stationName ?? "")) return true;
     const hasExplicitStationTarget = alert.targets?.some((target) => target.station?.stationId);
     return (
       !hasExplicitStationTarget || alertStationRouteImpact(alert, stationId, stationName).matched
