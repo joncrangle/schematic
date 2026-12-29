@@ -1,0 +1,110 @@
+{
+  "id": "tillamook-county-transportation",
+  "name": "Tillamook County Transportation District",
+  "shortName": "The Wave",
+  "serviceArea": "Tillamook County, Oregon",
+  "brandColor": "#DC004C",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 45.19,
+      "maxLat": 45.73,
+      "minLon": -123.99,
+      "maxLon": -123.78
+    },
+    {
+      "minLat": 45.02,
+      "maxLat": 45.19,
+      "minLon": -123.99,
+      "maxLon": -123.945
+    },
+    {
+      "minLat": 45.58,
+      "maxLat": 45.6,
+      "minLon": -123.565,
+      "maxLon": -123.5
+    }
+  ],
+  "focus": {
+    "lat": 45.4569,
+    "lon": -123.8423
+  },
+  "cityPresets": [
+    {
+      "name": "Tillamook Transit Center",
+      "lat": 45.4569,
+      "lon": -123.8423
+    },
+    {
+      "name": "Pacific City",
+      "lat": 45.202,
+      "lon": -123.9624
+    },
+    {
+      "name": "Rockaway Beach",
+      "lat": 45.6098,
+      "lon": -123.9441
+    },
+    {
+      "name": "Manzanita",
+      "lat": 45.7186,
+      "lon": -123.9331
+    }
+  ],
+  "popularSurfaceRoutes": ["135", "131", "132", "133", "134", "19658"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Tillamook County Transportation District (NW Connector); Trillium Solutions, Inc.; Swiftly",
+    "url": "https://nwconnector.org/data-and-apps/",
+    "license": "No explicit licence was found. \"You can download GTFS data for the NW Connector services (and GTFS-rt data for Tillamook Transportation District)\". Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Tillamook County Transportation District GTFS",
+        "url": "https://oregon-gtfs.trilliumtransit.com/gtfs_data/tillamookcounty-or-us/tillamookcounty-or-us.zip",
+        "cacheFileName": "tillamook-county-transportation-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#DC004C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/tillamook",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable",
+        "untrackedTrips": "timetable"
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Closed Christmas Day 12/25/26 and New Years Day 1/1/2027",
+        "url": "https://nwconnector.org/holidays-tctd/"
+      }
+    ]
+  }
+}
