@@ -332,7 +332,7 @@
   "attribution": {
     "name": "Miami-Dade County Department of Transportation and Public Works; Swiftly",
     "url": "https://www.miamidade.gov/transit/",
-    "license": "Data: Miami-Dade County Department of Transportation and Public Works. The county's pages could not be read automatically, so its data terms are unconfirmed. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "license": "Data: Miami-Dade County Department of Transportation and Public Works. The county's pages could not be read automatically, so its data terms are unconfirmed. Live estimates and alerts are provided by Swiftly. Attribution is best effort.",
     "licenseIsStatement": true
   },
   "staticTopology": {
@@ -377,5 +377,110 @@
         "originEstimates": "timetable"
       }
     ]
-  }
+  },
+  "alertInterpretation": {
+    "lineIds": [
+      "31612",
+      "14456",
+      "14457",
+      "14458",
+      "31382",
+      "31384",
+      "31385",
+      "31386",
+      "31398",
+      "31401",
+      "31403",
+      "31414",
+      "31415",
+      "31417",
+      "31420",
+      "31432",
+      "31451",
+      "31452"
+    ],
+    "routeLineMap": {
+      "31099": "31381",
+      "31100": "31382",
+      "31103": "31385",
+      "31133": "31415",
+      "31136": "31418",
+      "31138": "31420",
+      "31152": "31434",
+      "31158": "31440",
+      "31171": "31453",
+      "31172": "31454"
+    },
+    "rules": [
+      {
+        "priority": 640,
+        "match": {
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "\\bservices? suspended\\b",
+            "\\bno (bus |rail |train |transit )?service\\b(?! (?:to|at|on|along)\\b)",
+            "\\b(service|metrorail|metromover|trains|buses|routes?)\\b[^.]{0,40}\\b(is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|shut down)\\b",
+            "\\b(service|metrorail|metromover|trains|buses|routes?)\\b[^.]{0,40}\\b(will not|won['’]t|is not|are not) (be )?(run|running|operate|operating)\\b(?! (?:to|at|on|along|via)\\b)",
+            "\\b(metrorail|metromover|loop)( service)? (is|are|has been|will be) (currently |temporarily )?(out of service|closed|down)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 615,
+        "match": {
+          "textPatterns": ["\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "textPatterns": [
+            "\\bsingle[- ]track",
+            "\\bfull loop\\b",
+            "\\btechnical (difficult|issue|problem)",
+            "\\bdisabled (train|bus|vehicle|mover)\\b",
+            "\\b(delay(s|ed)?|bus bridge|shuttle buses|disruption|disrupted|limited service|reduced service)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://api.goswift.ly/real-time/miami/gtfs-rt-alerts/v2",
+      "format": "protobuf",
+      "coverage": "partial",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "language": "en",
+      "pollIntervalSeconds": 120,
+      "auth": {
+        "type": "header",
+        "headerName": "Authorization",
+        "secretName": "FEED_SWIFTLY_API_KEY"
+      }
+    }
+  ]
 }
