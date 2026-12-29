@@ -63,6 +63,7 @@
         "kind": "trip_updates",
         "url": "https://GTFS-RT.suntran.com/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb",
         "format": "protobuf",
+        "untrackedTrips": "timetable",
         "pollIntervalSeconds": 30
       }
     ]

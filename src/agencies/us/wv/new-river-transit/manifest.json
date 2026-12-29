@@ -93,6 +93,7 @@
         "url": "https://passio3.com/beckley/passioTransit/gtfs/realtime/tripUpdates",
         "format": "protobuf",
         "tripDirectionSource": "static",
+        "untrackedTrips": "timetable",
         "pollIntervalSeconds": 30
       }
     ]
