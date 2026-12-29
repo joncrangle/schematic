@@ -1,0 +1,660 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "8074",
+      "name": "Eden",
+      "color": "#1B7F3B",
+      "points": [
+        {
+          "x": 900,
+          "y": 250
+        },
+        {
+          "x": 1150,
+          "y": 250
+        },
+        {
+          "x": 1040,
+          "y": 140
+        },
+        {
+          "x": 860,
+          "y": 140
+        },
+        {
+          "x": 750,
+          "y": 250
+        },
+        {
+          "x": 900,
+          "y": 250
+        }
+      ]
+    },
+    {
+      "id": "8079",
+      "name": "Eden Connector",
+      "color": "#7A3E9D",
+      "points": [
+        {
+          "x": 900,
+          "y": 250
+        },
+        {
+          "x": 900,
+          "y": 650
+        }
+      ]
+    },
+    {
+      "id": "8077",
+      "name": "Western Rockingham",
+      "color": "#B5541A",
+      "points": [
+        {
+          "x": 350,
+          "y": 200
+        },
+        {
+          "x": 350,
+          "y": 450
+        },
+        {
+          "x": 210,
+          "y": 450
+        },
+        {
+          "x": 320,
+          "y": 560
+        },
+        {
+          "x": 350,
+          "y": 530
+        },
+        {
+          "x": 350,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "8080",
+      "name": "W Rockingham Connector",
+      "color": "#1F5FA8",
+      "points": [
+        {
+          "x": 350,
+          "y": 450
+        },
+        {
+          "x": 520,
+          "y": 450
+        },
+        {
+          "x": 640,
+          "y": 450
+        },
+        {
+          "x": 640,
+          "y": 550
+        },
+        {
+          "x": 450,
+          "y": 550
+        },
+        {
+          "x": 350,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "8078",
+      "name": "Reidsville Connector",
+      "color": "#00796B",
+      "points": [
+        {
+          "x": 900,
+          "y": 650
+        },
+        {
+          "x": 720,
+          "y": 650
+        },
+        {
+          "x": 520,
+          "y": 450
+        },
+        {
+          "x": 640,
+          "y": 450
+        },
+        {
+          "x": 640,
+          "y": 550
+        },
+        {
+          "x": 740,
+          "y": 650
+        },
+        {
+          "x": 900,
+          "y": 650
+        }
+      ]
+    },
+    {
+      "id": "8076",
+      "name": "Reidsville",
+      "color": "#A8201A",
+      "points": [
+        {
+          "x": 900,
+          "y": 780
+        },
+        {
+          "x": 900,
+          "y": 650
+        },
+        {
+          "x": 780,
+          "y": 770
+        },
+        {
+          "x": 780,
+          "y": 900
+        },
+        {
+          "x": 1020,
+          "y": 900
+        },
+        {
+          "x": 1020,
+          "y": 780
+        },
+        {
+          "x": 900,
+          "y": 780
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "walmart-eden",
+      "name": "Walmart, Eden",
+      "x": 900,
+      "y": 250,
+      "lines": ["8074", "8079"],
+      "label": {
+        "x": 916,
+        "y": 284,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brownstone",
+      "name": "Brownstone Commons",
+      "x": 1150,
+      "y": 250,
+      "lines": ["8074"],
+      "label": {
+        "x": 1174,
+        "y": 255,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aiken-road",
+      "name": "Aiken Road",
+      "x": 1040,
+      "y": 140,
+      "lines": ["8074"],
+      "label": {
+        "x": 1040,
+        "y": 112,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "church-street",
+      "name": "Church Street Station",
+      "x": 860,
+      "y": 140,
+      "lines": ["8074"],
+      "label": {
+        "x": 860,
+        "y": 112,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "leaksville",
+      "name": "Downtown Leaksville",
+      "x": 750,
+      "y": 250,
+      "lines": ["8074"],
+      "label": {
+        "x": 726,
+        "y": 255,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-reidsville",
+      "name": "Walmart, Reidsville",
+      "x": 900,
+      "y": 650,
+      "lines": ["8079", "8078", "8076"],
+      "label": {
+        "x": 924,
+        "y": 655,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "city-hall",
+      "name": "Reidsville City Hall",
+      "x": 900,
+      "y": 780,
+      "lines": ["8076"],
+      "label": {
+        "x": 916,
+        "y": 814,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lowes-foods",
+      "name": "Lowes Foods",
+      "x": 780,
+      "y": 900,
+      "lines": ["8076"],
+      "label": {
+        "x": 780,
+        "y": 940,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pennrose-mall",
+      "name": "Pennrose Mall",
+      "x": 1020,
+      "y": 900,
+      "lines": ["8076"],
+      "label": {
+        "x": 1020,
+        "y": 940,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "annie-penn",
+      "name": "Annie Penn Hospital",
+      "x": 1020,
+      "y": 780,
+      "lines": ["8076"],
+      "label": {
+        "x": 1044,
+        "y": 785,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "governmental-center",
+      "name": "Governmental Center",
+      "x": 520,
+      "y": 450,
+      "lines": ["8080", "8078"],
+      "label": {
+        "x": 520,
+        "y": 400,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rcc",
+      "name": "Rockingham Community College",
+      "x": 640,
+      "y": 450,
+      "lines": ["8080", "8078"],
+      "label": {
+        "x": 664,
+        "y": 432,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "justice-center",
+      "name": "Justice Center",
+      "x": 640,
+      "y": 550,
+      "lines": ["8080", "8078"],
+      "label": {
+        "x": 628,
+        "y": 584,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-mayodan",
+      "name": "Walmart, Mayodan",
+      "x": 350,
+      "y": 450,
+      "lines": ["8077", "8080"],
+      "label": {
+        "x": 374,
+        "y": 432,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stoneville",
+      "name": "Adkins Glenn, Stoneville",
+      "x": 350,
+      "y": 200,
+      "lines": ["8077"],
+      "label": {
+        "x": 350,
+        "y": 172,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mountain-villa",
+      "name": "Mountain Villa Apartments",
+      "x": 210,
+      "y": 450,
+      "lines": ["8077"],
+      "label": {
+        "x": 210,
+        "y": 422,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downtown-madison",
+      "name": "Downtown Madison",
+      "x": 320,
+      "y": 560,
+      "lines": ["8077"],
+      "label": {
+        "x": 320,
+        "y": 600,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "8074": ["walmart-eden", "brownstone", "aiken-road", "church-street", "leaksville"],
+    "8079": ["walmart-eden", "walmart-reidsville"],
+    "8077": ["stoneville", "walmart-mayodan", "mountain-villa", "downtown-madison"],
+    "8080": ["walmart-mayodan", "governmental-center", "rcc", "justice-center"],
+    "8078": ["walmart-reidsville", "governmental-center", "rcc", "justice-center"],
+    "8076": ["city-hall", "walmart-reidsville", "lowes-foods", "pennrose-mall", "annie-penn"]
+  },
+  "badges": [
+    {
+      "line": "8074",
+      "num": "Eden",
+      "x": 1150,
+      "y": 160,
+      "color": "#1B7F3B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8079",
+      "num": "EC",
+      "x": 935,
+      "y": 420,
+      "color": "#7A3E9D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8077",
+      "num": "West",
+      "x": 385,
+      "y": 310,
+      "color": "#B5541A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8080",
+      "num": "WC",
+      "x": 500,
+      "y": 585,
+      "color": "#1F5FA8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8078",
+      "num": "RC",
+      "x": 730,
+      "y": 685,
+      "color": "#00796B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8076",
+      "num": "Reid",
+      "x": 745,
+      "y": 830,
+      "color": "#A8201A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 0,
+      "maxY": 1040
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -79.9817,
+    "refLonEast": -79.662,
+    "refXWest": 210,
+    "refXEast": 1020,
+    "refLatNorth": 36.526,
+    "refLatSouth": 36.3393,
+    "refYNorth": 140,
+    "refYSouth": 900
+  },
+  "stationIndex": [
+    {
+      "id": "198697",
+      "schematicId": "stoneville",
+      "name": "Adkins Glenn, Stoneville",
+      "lat": 36.470174531,
+      "lon": -79.906987186,
+      "lines": ["8077"],
+      "platformIds": ["198697"],
+      "departureRouteIds": ["8077"]
+    },
+    {
+      "id": "198720",
+      "schematicId": "aiken-road",
+      "name": "Aiken Road",
+      "lat": 36.526031106,
+      "lon": -79.737123905,
+      "lines": ["8074"],
+      "platformIds": ["198720"],
+      "departureRouteIds": ["8074"]
+    },
+    {
+      "id": "198692",
+      "schematicId": "annie-penn",
+      "name": "Annie Penn Hospital",
+      "lat": 36.352508912,
+      "lon": -79.667404423,
+      "lines": ["8076"],
+      "platformIds": ["198692"],
+      "departureRouteIds": ["8076"]
+    },
+    {
+      "id": "198717",
+      "schematicId": "brownstone",
+      "name": "Brownstone Commons",
+      "lat": 36.509370675,
+      "lon": -79.703461665,
+      "lines": ["8074"],
+      "platformIds": ["198717"],
+      "departureRouteIds": ["8074"]
+    },
+    {
+      "id": "198723",
+      "schematicId": "church-street",
+      "name": "Church Street Station",
+      "lat": 36.506063082,
+      "lon": -79.769053654,
+      "lines": ["8074"],
+      "platformIds": ["198723"],
+      "departureRouteIds": ["8074"]
+    },
+    {
+      "id": "198728",
+      "schematicId": "leaksville",
+      "name": "Downtown Leaksville",
+      "lat": 36.490075792,
+      "lon": -79.764518635,
+      "lines": ["8074"],
+      "platformIds": ["198728"],
+      "departureRouteIds": ["8074"]
+    },
+    {
+      "id": "198710",
+      "schematicId": "downtown-madison",
+      "name": "Downtown Madison",
+      "lat": 36.387338739,
+      "lon": -79.95947583,
+      "lines": ["8077"],
+      "platformIds": ["198710"],
+      "departureRouteIds": ["8077"]
+    },
+    {
+      "id": "198713",
+      "schematicId": "governmental-center",
+      "name": "Governmental Center",
+      "lat": 36.391193993,
+      "lon": -79.751341591,
+      "lines": ["8078", "8080"],
+      "platformIds": ["198713"],
+      "departureRouteIds": ["8078", "8080"]
+    },
+    {
+      "id": "198716",
+      "schematicId": "justice-center",
+      "name": "Justice Center",
+      "lat": 36.386492609,
+      "lon": -79.747255592,
+      "lines": ["8078", "8080"],
+      "platformIds": ["198716"],
+      "departureRouteIds": ["8078", "8080"]
+    },
+    {
+      "id": "198686",
+      "schematicId": "lowes-foods",
+      "name": "Lowes Foods",
+      "lat": 36.339281593,
+      "lon": -79.693421623,
+      "lines": ["8076"],
+      "platformIds": ["198686"],
+      "departureRouteIds": ["8076"]
+    },
+    {
+      "id": "198704",
+      "schematicId": "mountain-villa",
+      "name": "Mountain Villa Apartments",
+      "lat": 36.41843571,
+      "lon": -79.981665734,
+      "lines": ["8077"],
+      "platformIds": ["198704"],
+      "departureRouteIds": ["8077"]
+    },
+    {
+      "id": "198690",
+      "schematicId": "pennrose-mall",
+      "name": "Pennrose Mall",
+      "lat": 36.340889581,
+      "lon": -79.662043211,
+      "lines": ["8076"],
+      "platformIds": ["198690"],
+      "departureRouteIds": ["8076"]
+    },
+    {
+      "id": "198674",
+      "schematicId": "city-hall",
+      "name": "Reidsville City Hall",
+      "lat": 36.361651274,
+      "lon": -79.664920328,
+      "lines": ["8076"],
+      "platformIds": ["198674"],
+      "departureRouteIds": ["8076"]
+    },
+    {
+      "id": "198715",
+      "schematicId": "rcc",
+      "name": "Rockingham Community College",
+      "lat": 36.388141109,
+      "lon": -79.756681537,
+      "lines": ["8078", "8080"],
+      "platformIds": ["198715"],
+      "departureRouteIds": ["8078", "8080"]
+    },
+    {
+      "id": "198712",
+      "schematicId": "walmart-eden",
+      "name": "Walmart, Eden",
+      "lat": 36.488155914,
+      "lon": -79.734797616,
+      "lines": ["8074", "8079"],
+      "platformIds": ["198712"],
+      "departureRouteIds": ["8074", "8079"]
+    },
+    {
+      "id": "198701",
+      "schematicId": "walmart-mayodan",
+      "name": "Walmart, Mayodan",
+      "lat": 36.419456339,
+      "lon": -79.935850529,
+      "lines": ["8077", "8080"],
+      "platformIds": ["198701"],
+      "departureRouteIds": ["8077", "8080"]
+    },
+    {
+      "id": "198679",
+      "schematicId": "walmart-reidsville",
+      "name": "Walmart, Reidsville",
+      "lat": 36.384266795,
+      "lon": -79.667004416,
+      "lines": ["8076", "8078", "8079"],
+      "platformIds": ["198679"],
+      "departureRouteIds": ["8076", "8078", "8079"]
+    }
+  ],
+  "stationAliases": {
+    "id:198697": "stoneville",
+    "id:198720": "aiken-road",
+    "id:198692": "annie-penn",
+    "id:198717": "brownstone",
+    "id:198723": "church-street",
+    "id:198674": "city-hall",
+    "id:198710": "downtown-madison",
+    "id:198713": "governmental-center",
+    "id:198716": "justice-center",
+    "id:198686": "lowes-foods",
+    "id:198704": "mountain-villa",
+    "id:198690": "pennrose-mall",
+    "id:198715": "rcc",
+    "id:198712": "walmart-eden",
+    "id:198701": "walmart-mayodan",
+    "id:198679": "walmart-reidsville",
+    "id:198728": "leaksville"
+  }
+}
