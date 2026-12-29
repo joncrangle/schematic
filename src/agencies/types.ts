@@ -2000,6 +2000,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...unsupportedAcceptField,
     ...stopBoardFields,
     kind: Schema.Literal("webwatch"),
+    /** The tracker's number for each static stop ID, where those numbers aren't the stop codes. */
+    stopIds: Schema.optional(Schema.Record(NonBlankStringSchema, Schema.Int)),
     format: Schema.Literal("json"),
     /** Zone of the tracker's clock times. */
     timeZone: TimeZoneSchema,

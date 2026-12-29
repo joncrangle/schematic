@@ -179,9 +179,11 @@ export async function fetchWebWatchArrivals(
   if (!routes.length) throw new Error("Tracker lists no routes");
   const trackerRoutes = new Map(routes.map(({ id, abbr }) => [abbr, id]));
   const trackerStops = new Map(
-    [...(stopsByCode ?? [])].flatMap(([code, ids]) =>
-      /^\d+$/u.test(code) ? ids.map((id) => [id, Number(code)] as const) : [],
-    ),
+    feed.stopIds
+      ? Object.entries(feed.stopIds)
+      : [...(stopsByCode ?? [])].flatMap(([code, ids]) =>
+          /^\d+$/u.test(code) ? ids.map((id) => [id, Number(code)] as const) : [],
+        ),
   );
   const byPair = new Map<string, Pair>();
   let partial = false;
