@@ -1270,6 +1270,17 @@
       },
       "tripBuckets": 1
     },
+    "citylink-lewiston-auburn": {
+      "sourceHash": "81f67d1cd53fd039c4c977453891651adf6953539d5abd621f0bd4cf05b3dde0",
+      "generation": "e1e409f42864be29a5cb817a8f3db20b0518fbb93890b97d8fdceae7dbde1b36",
+      "trips": {
+        "0": {
+          "hash": "7ca6f5509eaf713c3dcb9becff33e015f4393de4a2bcb3b08af5c63601e9709f",
+          "bytes": 1525
+        }
+      },
+      "tripBuckets": 1
+    },
     "citylink-north": {
       "sourceHash": "df233dbec757b273724807f111e0ba35d017028bc0c6ee5797205da5b84bb4c1",
       "generation": "72b8bdf506eebdfe24eff9eb69190527ad5352b33ae1d76e96f3f2ab5a0b8e37",
