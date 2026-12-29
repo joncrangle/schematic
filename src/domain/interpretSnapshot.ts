@@ -17,6 +17,7 @@ import type {
   SchematicStationId,
   SchematicStationIndexEntry,
 } from "~/agencies/types";
+import { withoutOtherNumbers } from "~/domain/alerts/otherNumbers";
 import { frenchPartialLoss, namedLines } from "~/domain/alerts/frenchPartialLoss";
 import { frenchRouteLossDays } from "~/domain/alerts/frenchWording";
 import { reconcilePublishedRestorations } from "~/domain/alerts/publishedRestorations";
@@ -906,7 +907,8 @@ function routesNamedIn(
     String.raw` ${MONTH} \d{1,2}(?: (?:and|to|through) \d{1,2})*(?= )`,
     "gu",
   );
-  const text = ` ${nameTokens(`${alert.title} ${alert.description ?? ""}`)} `.replace(dates, " ");
+  const words = withoutOtherNumbers(`${alert.title}\n${alert.description ?? ""}`);
+  const text = ` ${nameTokens(words)} `.replace(dates, " ");
   return Object.entries(routeNames)
     .filter(([, names]) => names.some((name) => text.includes(` ${nameTokens(name)} `)))
     .map(([id]) => id);
