@@ -20,6 +20,7 @@ import {
   readsPartly,
 } from "~/domain/alerts/listedOutages";
 import { stableAlertFallbackId } from "~/domain/alerts/stableAlertId";
+import { foldRouteCopies } from "~/domain/alerts/routeCopies";
 import { foldTripStopCopies } from "~/domain/alerts/tripStopCopies";
 import { normalizedNoticeText } from "~/domain/alerts/noticeText";
 import {
@@ -102,8 +103,8 @@ export interface FetchAgencyAlertsOptions {
   /** Shares per-host request slots with other agencies polled in the same cycle. */
   readonly hostLimiter?: HostConcurrencyLimiter;
   /**
-   * Show an unreadable page's last good notices, and the outage lists no push needs. Only for
-   * riders: push evaluation never sets it.
+   * Show an unreadable page's last good notices, the outage lists no push needs, and a notice
+   * repeated per route once. Only for riders: push evaluation never sets it.
    */
   readonly keepFailedPages?: boolean;
   /** Reaches every data centre, for sources declaring `sharedLastGood`. */
@@ -484,7 +485,7 @@ export function fetchAgencyAlerts(
             .getRouteNames()
             .pipe(Effect.catch(() => Effect.succeed(new Map<string, string>())))
         : undefined;
-    const interpreted = interpretSnapshot(
+    const published = interpretSnapshot(
       // Without a read there is no receipt time, which would hide the alerts as unavailable.
       isUnread ? { ...combined, header: { ...combined.header, timestamp: now } } : combined,
       {
@@ -509,6 +510,13 @@ export function fetchAgencyAlerts(
         feedIsStale: isUnread || readFailed || readIncomplete,
       },
     );
+    const isRepeatedPerRoute = activeSources.some(
+      (source) => source.type === "gtfs-rt" && source.repeatsPerRoute,
+    );
+    const interpreted =
+      options.keepFailedPages && isRepeatedPerRoute
+        ? { ...published, alerts: foldRouteCopies(published.alerts) }
+        : published;
     const outageIds = new Set(combined.alerts.filter(isListedOutage).map(({ id }) => id));
     const snapshot = isUnread ? { ...interpreted, sourceUpdatedAt: undefined } : interpreted;
     const keptOnly =
