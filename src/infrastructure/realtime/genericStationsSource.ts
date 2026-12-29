@@ -887,9 +887,15 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const timetableFeed = tripFeeds.find(
     (feed) => feed.kind === "trip_updates" && feed.untrackedTrips !== undefined,
   );
+  const timetableRouteIds = new Set(
+    tripFeeds.flatMap((feed) =>
+      feed.kind === "trip_updates" ? (feed.timetableRouteIds ?? []) : [],
+    ),
+  );
   const trainNotices =
     timetableFeed?.kind === "trip_updates" ? timetableFeed.cancelledTrainNotices : undefined;
-  const keepsTripNames = boardsAddTrips || timetableFeed !== undefined;
+  const keepsTripNames =
+    boardsAddTrips || timetableFeed !== undefined || timetableRouteIds.size > 0;
   const declaredPlatformIds = new Set(
     opts.stations.flatMap((station) => [
       station.id,
@@ -1103,14 +1109,25 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                               Effect.try(() => {
                                 const unroutedTripIds = new Set<string>();
                                 const withdrawn = new Set<string>();
-                                const arrivals = decodeStationTripUpdates(
+                                const decoded = decodeStationTripUpdates(
                                   bytes,
                                   relevantStopIds,
                                   tripRoutes,
                                   predictionOptions,
                                   (tripId) => unroutedTripIds.add(tripId),
-                                  boardsAddTrips ? (key) => withdrawn.add(key) : undefined,
+                                  boardsAddTrips || timetableRouteIds.size > 0
+                                    ? (key) => withdrawn.add(key)
+                                    : undefined,
                                 );
+                                const unnamed = new Set<string>();
+                                // A timetable-only route's trips count as unnamed, so the
+                                // timetable lists them.
+                                const arrivals = decoded.filter((call) => {
+                                  if (!timetableRouteIds.has(staticRouteId(call.routeId)))
+                                    return true;
+                                  unnamed.add(call.tripId);
+                                  return false;
+                                });
                                 return {
                                   // A shared feed's other trips belong to other agencies.
                                   unroutedTripIds: opts.restrictToSeededTrips
@@ -1123,7 +1140,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                                         ...(staticTripIds?.values() ?? []),
                                       ])
                                     : undefined,
-                                  namedTripIds: keepsTripNames ? feedTripIds(bytes) : undefined,
+                                  namedTripIds: keepsTripNames
+                                    ? feedTripIds(bytes).filter((id) => !unnamed.has(id))
+                                    : undefined,
                                   withdrawn,
                                   arrivals: opts.restrictToSeededTrips
                                     ? selectSeededTrips(arrivals, tripRoutes)
@@ -2294,7 +2313,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       }
       // Without a current list of trips, a cancelled one could pass for scheduled, so none is added.
       const callsAt = opts.getScheduledStopTimes?.callsAt;
-      if (timetableFeed && callsAt && tripArrivals.namedTripIds) {
+      if ((timetableFeed || timetableRouteIds.size > 0) && callsAt && tripArrivals.namedTripIds) {
         const timetabled = yield* untrackedTripCalls({
           named: tripArrivals.namedTripIds,
           withdrawn: tripArrivals.withdrawn,
@@ -2302,7 +2321,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           callsAt,
           routeIds: [
             ...new Set(stations.flatMap((entry) => entry.departureRouteIds ?? entry.lines)),
-          ],
+          ].filter((id) => timetableFeed !== undefined || timetableRouteIds.has(id)),
           stopIds: new Set(stations.flatMap(cardStopIds)),
           now: now(),
         }).pipe(
