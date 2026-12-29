@@ -183,6 +183,13 @@ eleven samples on 2026-12-24 the feed named at most one of the four trains leavi
 next hour, and the blocks supplied the rest in ten. A trip already due out and not yet named by
 the feed isn't listed.
 
+**`timetableRouteIds`** on a `trip_updates` feed names routes whose estimates are too far off to
+call live, such as a streetcar listed half an hour late until it is about to arrive. Their updates
+are not read: station boards list their timetabled calls in the next three hours, dashed rather than
+live, and a trip the feed cancels stays off where the board reads cancellations. Route cards list no
+times for them. Vehicles still show. The feed's trip IDs must be the timetable's. Reseed after
+declaring it.
+
 **`untrackedTrips: "timetable"`** on a `trip_updates` feed that lists a trip only once it is
 about to run, from an operator who says no update means on schedule. Without it a terminal's board
 misses most coming departures. Station boards then also list, dashed rather than live, the
