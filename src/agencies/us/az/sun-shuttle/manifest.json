@@ -1,0 +1,405 @@
+{
+  "id": "sun-shuttle",
+  "name": "Sun Shuttle",
+  "shortName": "Sun Shuttle",
+  "serviceArea": "Pima County, Arizona",
+  "brandColor": "#C1272D",
+  "locale": "en-US",
+  "timezone": "America/Phoenix",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "az"
+  },
+  "bounds": [
+    {
+      "minLat": 32.082,
+      "maxLat": 32.198,
+      "minLon": -110.847,
+      "maxLon": -110.766
+    },
+    {
+      "minLat": 32.085,
+      "maxLat": 32.228,
+      "minLon": -111.037,
+      "maxLon": -110.953
+    },
+    {
+      "minLat": 32.283,
+      "maxLat": 32.448,
+      "minLon": -111.078,
+      "maxLon": -110.933
+    },
+    {
+      "minLat": 32.142,
+      "maxLat": 32.189,
+      "minLon": -111.151,
+      "maxLon": -111.055
+    },
+    {
+      "minLat": 31.894,
+      "maxLat": 31.918,
+      "minLon": -111.001,
+      "maxLon": -110.976
+    },
+    {
+      "minLat": 32.443,
+      "maxLat": 32.46,
+      "minLon": -111.223,
+      "maxLon": -111.202
+    },
+    {
+      "minLat": 32.37,
+      "maxLat": 32.382,
+      "minLon": -111.107,
+      "maxLon": -111.095
+    },
+    {
+      "minLat": 31.951,
+      "maxLat": 31.965,
+      "minLon": -110.989,
+      "maxLon": -110.968
+    },
+    {
+      "minLat": 31.998,
+      "maxLat": 32.01,
+      "minLon": -110.994,
+      "maxLon": -110.982
+    },
+    {
+      "minLat": 31.862,
+      "maxLat": 31.874,
+      "minLon": -111.001,
+      "maxLon": -110.989
+    },
+    {
+      "minLat": 32.478,
+      "maxLat": 32.49,
+      "minLon": -110.928,
+      "maxLon": -110.916
+    },
+    {
+      "minLat": 32.071,
+      "maxLat": 32.089,
+      "minLon": -111.319,
+      "maxLon": -111.292
+    },
+    {
+      "minLat": 31.906,
+      "maxLat": 31.957,
+      "minLon": -111.944,
+      "maxLon": -111.856
+    },
+    {
+      "minLat": 32.021,
+      "maxLat": 32.04,
+      "minLon": -111.583,
+      "maxLon": -111.542
+    },
+    {
+      "minLat": 32.008,
+      "maxLat": 32.02,
+      "minLon": -112.003,
+      "maxLon": -111.991
+    },
+    {
+      "minLat": 32.057,
+      "maxLat": 32.069,
+      "minLon": -111.391,
+      "maxLon": -111.379
+    },
+    {
+      "minLat": 31.922,
+      "maxLat": 31.934,
+      "minLon": -111.799,
+      "maxLon": -111.787
+    },
+    {
+      "minLat": 32.366,
+      "maxLat": 32.389,
+      "minLon": -112.878,
+      "maxLon": -112.86
+    },
+    {
+      "minLat": 32.238,
+      "maxLat": 32.271,
+      "minLon": -112.745,
+      "maxLon": -112.72
+    },
+    {
+      "minLat": 32.009,
+      "maxLat": 32.021,
+      "minLon": -111.641,
+      "maxLon": -111.629
+    },
+    {
+      "minLat": 32.07,
+      "maxLat": 32.082,
+      "minLon": -111.35,
+      "maxLon": -111.338
+    },
+    {
+      "minLat": 32.153,
+      "maxLat": 32.178,
+      "minLon": -112.159,
+      "maxLon": -112.105
+    },
+    {
+      "minLat": 32.185,
+      "maxLat": 32.197,
+      "minLon": -112.426,
+      "maxLon": -112.414
+    },
+    {
+      "minLat": 32.034,
+      "maxLat": 32.046,
+      "minLon": -111.489,
+      "maxLon": -111.477
+    },
+    {
+      "minLat": 32.179,
+      "maxLat": 32.191,
+      "minLon": -112.374,
+      "maxLon": -112.362
+    },
+    {
+      "minLat": 32.216,
+      "maxLat": 32.228,
+      "minLon": -112.693,
+      "maxLon": -112.681
+    },
+    {
+      "minLat": 32.2,
+      "maxLat": 32.212,
+      "minLon": -112.578,
+      "maxLon": -112.566
+    },
+    {
+      "minLat": 32.105,
+      "maxLat": 32.129,
+      "minLon": -111.232,
+      "maxLon": -111.194
+    },
+    {
+      "minLat": 31.988,
+      "maxLat": 32.0,
+      "minLon": -111.71,
+      "maxLon": -111.698
+    },
+    {
+      "minLat": 32.09,
+      "maxLat": 32.102,
+      "minLon": -111.272,
+      "maxLon": -111.26
+    },
+    {
+      "minLat": 32.351,
+      "maxLat": 32.363,
+      "minLon": -112.834,
+      "maxLon": -112.822
+    },
+    {
+      "minLat": 32.207,
+      "maxLat": 32.219,
+      "minLon": -112.638,
+      "maxLon": -112.626
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Sun Shuttle (Regional Transportation Authority of Pima County), data via TripShot",
+    "url": "https://rtamobility.com/",
+    "license": "Published by the Regional Transportation Authority of Pima County through TripShot's keyless feeds. No explicit terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Laos Transit Center",
+      "lat": 32.1619,
+      "lon": -110.9714
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "e13bc326-1bdf-4a74-8b35-f6f8472fb861",
+    "9f478042-abbe-4dca-b549-8caf57471816",
+    "79fdd2ed-efb0-46f2-b2ef-946eadc1de33",
+    "93097f14-00e2-40bd-9342-31af9927052c",
+    "1187eaad-537b-4869-a6ce-8e150d434570"
+  ],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Sun Shuttle GTFS",
+        "url": "https://sunshuttle.tripshot.com/v1/gtfs.zip?regionId=CA558DDC-D7F2-4B48-9CAC-DEEA1134F820",
+        "cacheFileName": "sun-shuttle-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#C1272D",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://sunshuttle.tripshot.com/v1/gtfs/realtime/vehiclePosition/CA558DDC-D7F2-4B48-9CAC-DEEA1134F820",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://sunshuttle.tripshot.com/v1/gtfs/realtime/tripUpdate/CA558DDC-D7F2-4B48-9CAC-DEEA1134F820",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://sunshuttle.tripshot.com/v1/gtfs/realtime/serviceAlert/CA558DDC-D7F2-4B48-9CAC-DEEA1134F820",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "json",
+      "parser": "tripshot-rider-notices",
+      "url": "https://sunshuttle.tripshot.com/u/riderNotices",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Sun Shuttle: No service, except ADA Dial-a-Ride from 9 a.m. \u2013 6 p.m.",
+        "url": "https://www.suntran.com/routes-services/holiday-schedules/"
+      },
+      {
+        "date": "2027-05-31",
+        "text": "Sun Shuttle: No service, only ADA Dial-a-Ride services from 9 a.m. \u2013 6 p.m.",
+        "url": "https://www.suntran.com/routes-services/holiday-schedules/"
+      },
+      {
+        "date": "2027-07-05",
+        "text": "Sun Shuttle: No Service; only Sun Shuttle ADA Dial-a-Ride service from 9 a.m. to 6 p.m.",
+        "url": "https://www.suntran.com/routes-services/holiday-schedules/"
+      },
+      {
+        "date": "2027-09-06",
+        "text": "Sun Shuttle: No Service; only ADA Dial-a-Ride service from 9 a.m. to 6 p.m.",
+        "url": "https://www.suntran.com/routes-services/holiday-schedules/"
+      },
+      {
+        "date": "2027-11-25",
+        "text": "Sun Shuttle: No service; ADA Dial-a-Ride service only from 9 a.m. to 6 p.m.",
+        "url": "https://www.suntran.com/routes-services/holiday-schedules/"
+      },
+      {
+        "date": "2027-12-25",
+        "text": "Sun Shuttle: No Service, except ADA Dial-a-Ride from 9 a.m. \u2013 6 p.m.",
+        "url": "https://www.suntran.com/routes-services/holiday-schedules/"
+      }
+    ],
+    "routeLineMap": {
+      "e9ff9692-c27e-4888-a11c-1b5d2b1dafa9": "e9ff9692-c27e-4888-a11c-1b5d2b1dafa9",
+      "2fb287b9-643a-4091-85fa-0831d647201d": "e9ff9692-c27e-4888-a11c-1b5d2b1dafa9",
+      "93097f14-00e2-40bd-9342-31af9927052c": "93097f14-00e2-40bd-9342-31af9927052c",
+      "af99310c-bba4-4c82-a9ac-7e2835ec3071": "93097f14-00e2-40bd-9342-31af9927052c",
+      "79fdd2ed-efb0-46f2-b2ef-946eadc1de33": "79fdd2ed-efb0-46f2-b2ef-946eadc1de33",
+      "baad0653-25e3-44b9-99a4-3efc0a191276": "baad0653-25e3-44b9-99a4-3efc0a191276",
+      "7e8a2011-e658-44b7-af40-4afd5d35b5e5": "baad0653-25e3-44b9-99a4-3efc0a191276",
+      "95e51d91-7926-40c7-b8e8-f5e5f3b4a81f": "95e51d91-7926-40c7-b8e8-f5e5f3b4a81f",
+      "f9ec2368-5f14-4166-9927-606a2cd8a8bc": "95e51d91-7926-40c7-b8e8-f5e5f3b4a81f",
+      "caca3ed3-96a2-43be-8b58-3b2f9a287fe0": "79fdd2ed-efb0-46f2-b2ef-946eadc1de33",
+      "f08fd374-cf79-41b9-a1a0-6d9e440f59dc": "e13bc326-1bdf-4a74-8b35-f6f8472fb861",
+      "9f478042-abbe-4dca-b549-8caf57471816": "9f478042-abbe-4dca-b549-8caf57471816",
+      "1187eaad-537b-4869-a6ce-8e150d434570": "1187eaad-537b-4869-a6ce-8e150d434570",
+      "21418782-6673-4350-b0d6-801ed0dbaca2": "1187eaad-537b-4869-a6ce-8e150d434570",
+      "4f6f877f-dbc4-4151-b094-2d215ab14689": "9f478042-abbe-4dca-b549-8caf57471816",
+      "e13bc326-1bdf-4a74-8b35-f6f8472fb861": "e13bc326-1bdf-4a74-8b35-f6f8472fb861"
+    },
+    "datedSentencesTimezone": "America/Phoenix",
+    "lineIds": [
+      "e13bc326-1bdf-4a74-8b35-f6f8472fb861",
+      "9f478042-abbe-4dca-b549-8caf57471816",
+      "79fdd2ed-efb0-46f2-b2ef-946eadc1de33",
+      "93097f14-00e2-40bd-9342-31af9927052c",
+      "1187eaad-537b-4869-a6ce-8e150d434570",
+      "baad0653-25e3-44b9-99a4-3efc0a191276",
+      "95e51d91-7926-40c7-b8e8-f5e5f3b4a81f",
+      "e9ff9692-c27e-4888-a11c-1b5d2b1dafa9"
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (?:bus |transit )?service\\b",
+            "\\b(?:service|services|buses|routes?) (?:is|are|has been|have been|will be) (?:currently |temporarily )?(?:suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bnot (?:be )?(?:operating|running)\\b",
+            "\\bwill not (?:run|operate|provide (?:bus )?service)\\b(?! via)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textIncludes": ["detour", "reroute"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textPatterns": [
+            "\\b(?:clos(?:ed|ures?|ing)|relocat\\w*|reduced|delay(?:s|ed)?|cancell?ed|cancellations?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "e13bc326-1bdf-4a74-8b35-f6f8472fb861": "401",
+    "9f478042-abbe-4dca-b549-8caf57471816": "412",
+    "79fdd2ed-efb0-46f2-b2ef-946eadc1de33": "413",
+    "93097f14-00e2-40bd-9342-31af9927052c": "421X",
+    "1187eaad-537b-4869-a6ce-8e150d434570": "430",
+    "baad0653-25e3-44b9-99a4-3efc0a191276": "440",
+    "95e51d91-7926-40c7-b8e8-f5e5f3b4a81f": "450",
+    "e9ff9692-c27e-4888-a11c-1b5d2b1dafa9": "486"
+  }
+}

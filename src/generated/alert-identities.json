@@ -7427,6 +7427,17 @@
         "bytes": 31230
       }
     },
+    "sun-shuttle": {
+      "sourceHash": "3e5157700b0e140a5b30321185a3c45b46ab5b13bc7526a8014f448fb9e7b015",
+      "generation": "c8eefd5ac5313f76f3326bf9e6d8409b7796ba8a4e4056e91e5871e4eead1e0b",
+      "trips": {
+        "0": {
+          "hash": "47b12ab805f589fcf06fce314982bdfe84c672e54ae8b339efb4c05e65d9d9db",
+          "bytes": 7333
+        }
+      },
+      "tripBuckets": 1
+    },
     "sunline-transit": {
       "sourceHash": "57027553c1119cf67556412f6e7499f2016025f596ccc999b01b5236b52a728b",
       "generation": "f2c52f2acb7f0b2a7073b0a4074d54d8a25f77450ea666d7edb487582c055b11",

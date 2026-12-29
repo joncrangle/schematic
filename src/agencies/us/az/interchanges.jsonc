@@ -19,5 +19,267 @@
         ]
       }
     ]
+  },
+  {
+    "id": "sun-shuttle-suntran-tucson-ajo6thav",
+    "endpoints": [
+      {
+        "agencyId": "sun-shuttle",
+        "stationName": "6th Av/Veterans (SW)",
+        "feedStopIds": [
+          "70bb87b8-6865-4d28-9ee5-665f5439f875"
+        ]
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "Ajo & 6th Av",
+        "stationId": "ajo-6th"
+      }
+    ]
+  },
+  {
+    "id": "sun-shuttle-suntran-tucson-catalina",
+    "endpoints": [
+      {
+        "agencyId": "sun-shuttle",
+        "stationName": "Catalina",
+        "stationId": "catalina"
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "SS/Hawser St/Oracle (SE)",
+        "feedStopIds": [
+          "15964"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sun-shuttle-suntran-tucson-golflinksparkride",
+    "endpoints": [
+      {
+        "agencyId": "sun-shuttle",
+        "stationName": "Golf Links Park & Ride",
+        "stationId": "golf-links"
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "Golf Links/Park & Ride (Inside)",
+        "feedStopIds": [
+          "11776",
+          "11777",
+          "11813",
+          "11814",
+          "14417",
+          "16479",
+          "48"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sun-shuttle-suntran-tucson-greenvalley",
+    "endpoints": [
+      {
+        "agencyId": "sun-shuttle",
+        "stationName": "Green Valley",
+        "stationId": "green-valley"
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "SS/La Canada Dr/Trader Ln (NE)",
+        "feedStopIds": [
+          "16309"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sun-shuttle-suntran-tucson-inalacholla",
+    "endpoints": [
+      {
+        "agencyId": "sun-shuttle",
+        "stationName": "Ina & La Cholla",
+        "stationId": "ina-la-cholla"
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "Ina/La Cholla (NW)",
+        "feedStopIds": [
+          "12209",
+          "14613",
+          "271",
+          "283"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sun-shuttle-suntran-tucson-maranahealthcenter",
+    "endpoints": [
+      {
+        "agencyId": "sun-shuttle",
+        "stationName": "Marana Health Center",
+        "stationId": "marana-health-center"
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "SS/Marana Main/Health Center (NW)",
+        "feedStopIds": [
+          "16008"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sun-shuttle-suntran-tucson-sanxavier",
+    "endpoints": [
+      {
+        "agencyId": "sun-shuttle",
+        "stationName": "San Xavier",
+        "stationId": "san-xavier"
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "SS/San Xavier/Little Nogales (SW)",
+        "feedStopIds": [
+          "16084"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sun-shuttle-suntran-tucson-tohonochul",
+    "endpoints": [
+      {
+        "agencyId": "sun-shuttle",
+        "stationName": "Tohono Chul",
+        "stationId": "tohono-chul"
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "SS/Tohono Chul Gardens (Inside)",
+        "feedStopIds": [
+          "11352",
+          "11497",
+          "16380"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sun-shuttle-suntran-tucson-tohonotransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "sun-shuttle",
+        "stationName": "Tohono Transit Center",
+        "stationId": "tohono-transit-center"
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "Tohono Transit Center",
+        "stationId": "tohono",
+        "feedStopIds": [
+          "11549",
+          "13098",
+          "14235",
+          "14236",
+          "14237",
+          "14240",
+          "14241",
+          "14754",
+          "14756",
+          "16013"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "suntran-tucson": {
+        "dx": 0,
+        "dy": -36
+      },
+      "sun-shuttle": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "sun-shuttle-suntran-tucson-tucsonestates",
+    "endpoints": [
+      {
+        "agencyId": "sun-shuttle",
+        "stationName": "Tucson Estates",
+        "stationId": "tucson-estates"
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "SS/Bopp Rd/Shiela Ave (NE)",
+        "feedStopIds": [
+          "16384",
+          "16387"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sun-shuttle-suntran-tucson-twinpeaksoutletmall",
+    "endpoints": [
+      {
+        "agencyId": "sun-shuttle",
+        "stationName": "Twin Peaks Outlet Mall",
+        "stationId": "twin-peaks"
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "SS/Twin Peaks/Outlet Mall (Inside)",
+        "feedStopIds": [
+          "16284",
+          "16446",
+          "16447"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sun-shuttle-suntran-tucson-uatechpark",
+    "endpoints": [
+      {
+        "agencyId": "sun-shuttle",
+        "stationName": "UA Tech Park",
+        "stationId": "tech-park"
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "UA Technology Park",
+        "feedStopIds": [
+          "14846"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sun-shuttle-suntran-tucson-valley-metro-ajo",
+    "endpoints": [
+      {
+        "agencyId": "sun-shuttle",
+        "stationName": "Ajo",
+        "stationId": "ajo"
+      },
+      {
+        "agencyId": "suntran-tucson",
+        "stationName": "SS/2nd Av/5th St (SE)",
+        "feedStopIds": [
+          "16097"
+        ]
+      },
+      {
+        "agencyId": "valley-metro",
+        "stationName": "2nd Av & 5th St",
+        "feedStopIds": [
+          "9730"
+        ]
+      }
+    ]
   }
 ]
