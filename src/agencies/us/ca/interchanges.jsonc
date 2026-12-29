@@ -1852,6 +1852,142 @@
     ]
   },
   {
+    "id": "banning-connect-beaumont-transit-casinomorongo",
+    "endpoints": [
+      {
+        "agencyId": "banning-connect",
+        "stationName": "Casino Morongo",
+        "stationId": "casino-morongo"
+      },
+      {
+        "agencyId": "beaumont-transit",
+        "stationName": "Casino Morongo",
+        "feedStopIds": [
+          "760909"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "banning-connect-beaumont-transit-riverside-transit-sunline-transit-walmart",
+    "endpoints": [
+      {
+        "agencyId": "banning-connect",
+        "stationName": "Walmart",
+        "stationId": "walmart"
+      },
+      {
+        "agencyId": "beaumont-transit",
+        "stationName": "Walmart",
+        "stationId": "walmart",
+        "feedStopIds": [
+          "11677",
+          "11679",
+          "4258965",
+          "4258966"
+        ]
+      },
+      {
+        "agencyId": "riverside-transit",
+        "stationName": "2nd St. 1540 at Walmart",
+        "feedStopIds": [
+          "1829",
+          "1830"
+        ]
+      },
+      {
+        "agencyId": "sunline-transit",
+        "stationName": "Beaumont",
+        "stationId": "beaumont"
+      }
+    ],
+    "badgeOffsets": {
+      "beaumont-transit": {
+        "dx": 0,
+        "dy": 44
+      },
+      "banning-connect": {
+        "dx": 102,
+        "dy": -28,
+        "layout": "vertical"
+      },
+      "sunline-transit": {
+        "dx": -100,
+        "dy": 28,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "banning-connect-beaumont-transit-sangorgoniohospital",
+    "endpoints": [
+      {
+        "agencyId": "banning-connect",
+        "stationName": "San Gorgonio Hospital",
+        "stationId": "san-gorgonio-hospital",
+        "feedStopIds": [
+          "15896",
+          "4259591"
+        ]
+      },
+      {
+        "agencyId": "beaumont-transit",
+        "stationName": "Highland Springs & 8th",
+        "stationId": "highland-springs-8th",
+        "feedStopIds": [
+          "11656",
+          "11680",
+          "4258967",
+          "769977"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "banning-connect": {
+        "dx": -101.7,
+        "dy": -28
+      },
+      "beaumont-transit": {
+        "dx": 97.85,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "banning-connect-beaumont-transit-sunlakesvillage",
+    "endpoints": [
+      {
+        "agencyId": "banning-connect",
+        "stationName": "Sun Lakes Village",
+        "stationId": "sun-lakes"
+      },
+      {
+        "agencyId": "beaumont-transit",
+        "stationName": "Highland Springs and 2nd Street (Game Stop)",
+        "feedStopIds": [
+          "11698"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "banning-connect-flixbus-us-ramsey4th",
+    "endpoints": [
+      {
+        "agencyId": "banning-connect",
+        "stationName": "Ramsey & 4th",
+        "stationId": "ramsey-4th"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Banning Bus Stop",
+        "feedStopIds": [
+          "b914ef1d-507d-4831-bc1e-0c763ae71c84"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bart-lavta-wheels-walnutcreek",
     "endpoints": [
       {
@@ -3121,45 +3257,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "beaumont-transit-riverside-transit-sunline-transit-walmart",
-    "endpoints": [
-      {
-        "agencyId": "beaumont-transit",
-        "stationName": "Walmart",
-        "stationId": "walmart",
-        "feedStopIds": [
-          "11677",
-          "11679",
-          "4258965",
-          "4258966"
-        ]
-      },
-      {
-        "agencyId": "riverside-transit",
-        "stationName": "2nd St. 1540 at Walmart",
-        "feedStopIds": [
-          "1829",
-          "1830"
-        ]
-      },
-      {
-        "agencyId": "sunline-transit",
-        "stationName": "Beaumont",
-        "stationId": "beaumont"
-      }
-    ],
-    "badgeOffsets": {
-      "beaumont-transit": {
-        "dx": 0,
-        "dy": 44
-      },
-      "sunline-transit": {
-        "dx": 99.7,
-        "dy": -28
-      }
-    }
   },
   {
     "id": "big-blue-bus-culver-citybus-bristolcentinela",
