@@ -35,6 +35,7 @@ export function alertIdentityNeeds(
           feed.kind === "coachtracker_boards" ||
           feed.kind === "arrival_pages" ||
           feed.kind === "rt_predictions" ||
+          feed.kind === "webwatch" ||
           ((feed.kind === "vehicle_positions" ||
             feed.kind === "trip_updates" ||
             feed.kind === "etaspot" ||

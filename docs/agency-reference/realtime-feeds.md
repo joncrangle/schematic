@@ -39,6 +39,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `cadavl_swiv`           | Cadavl SWIV rider JSON: one vehicle document and per-stop boards; see [Cadavl SWIV](#cadavl-swiv)                      |
 | `peak_transit`          | Peak Transit rider JSON: ETA pairs and vehicle positions; see [Peak Transit](#peak-transit-rider-json)                 |
 | `rt_predictions`        | RTPredictions JSON: one board per stop, and vehicles; see [RTPredictions](#rtpredictions-boards)                       |
+| `webwatch`              | Stop times by route, direction and stop; see [WebWatch trackers](#webwatch-trackers)                                   |
 
 `pollIntervalSeconds` records the publisher's intended cadence. It never
 permits polling faster than the publisher allows. `unreliableVehicleFields`
@@ -632,13 +633,14 @@ every feed with `pollIntervalSeconds`, so always declare it. Per-stop JSON board
 a silent host the same way. AnyRide stop calls don't yet.
 
 Two opt-in settings suit a stop board whose server often stalls. They work on `connexionz`, `infoweb`,
-`coachtracker_boards`, `arrival_pages`, `route_stop_etas` and `rt_predictions`:
+`coachtracker_boards`, `arrival_pages`, `route_stop_etas`, `rt_predictions` and `webwatch`:
 
 - **`timetableDuringOutage: true`** lists the timetable while a stop's live read fails or is partial.
   Its next three hours of calls show dashed, never as live, and the board is marked stale. Live times
   already read stay for up to three minutes, never past their own time, and take the place of their
   own calls. A call stays up to ten minutes past its time, since a late bus can't be seen. A trip the
-  board had called canceled is listed too, because a failed read can't say so.
+  board had called canceled is listed too, because a failed read can't say so. Only `webwatch` remembers
+  the cancellations of its last read.
 - **`requestTimeoutMs`** replaces the 7.5-second limit on each request. Set it from measured answers,
   because a slower one is lost and the source is then left alone for 30 seconds.
 
@@ -1600,6 +1602,42 @@ it is dropped, but each of those calls explains one bus only. Any further live t
 be a very late departure. When some do, or they go to different places, the bus names each destination it may have, such as
 `Depot or Mall`. Otherwise it takes the nearest trip. An answer must name the stop it was asked for. No fleet
 positions are published.
+
+## WebWatch trackers
+
+Declare `kind: "webwatch"` for a Trapeze TransitMaster WebWatch site, whose pages end in `.aspx` under a
+path such as `/TMWebWatch/`:
+
+```json
+{
+  "kind": "webwatch",
+  "format": "json",
+  "url": "https://tracker.example.org/TMWebWatch/",
+  "timeZone": "America/Chicago",
+  "directionIds": { "1": 0, "2": 0, "3": 1, "4": 1 },
+  "pollIntervalSeconds": 30
+}
+```
+
+Core reads the route list from `MultiRoute.aspx/getRouteInfo` once an hour and stop times from
+`GoogleMap.aspx/getStopTimes`. The tracker's route abbreviations must be static route IDs, and its stop
+IDs must be static stop codes. `directionIds` maps each direction the tracker numbers, such as 2 for
+North, to the static `direction_id`. `Arrivals.aspx/getDirections` lists a route's own.
+
+One request asks for up to 30 pairs of a route and a stop, each in every direction. The tracker fails
+once an answer passes about 100 KB. A read sends at most six such requests, and one that leaves pairs
+out is partial. The tracker lists the next three buses in a direction.
+
+A row without a predicted time is the timetable's own and is left to it, as is a canceled one. Other
+rows take the published call at their scheduled time, or up to 15 minutes later where the bus waits,
+since the tracker states the arrival and the timetable the departure. A bus that no call explains stays
+on the board without a destination, and removes no timetable time. A route the timetable has but the tracker doesn't list has no live
+times. Core reads no positions from this kind.
+
+The tracker lists no times at a route's first stop, so a terminal's board stays empty while it works. Set
+`untrackedTrips: "timetable"` to list the calls it says nothing of in the next three hours, dashed rather
+than live. A call leaves at its time where the tracker answered for the stop, and a canceled trip gets
+none. Reseed after declaring it.
 
 ## Clever Devices BusTime
 

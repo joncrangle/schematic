@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import * as Effect from "effect/Effect";
 import type { ScheduledCall, ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
 import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
-import { outageDepartures, timetabledCallRow } from "~/infrastructure/realtime/timetableStandIns";
+import { unlistedCalls, timetabledCallRow } from "~/infrastructure/realtime/timetableStandIns";
 import { makeStationSchematic } from "../helpers/agency-fixtures";
 
 const START = Date.parse("2027-01-11T10:00:00-07:00");
@@ -103,8 +103,11 @@ it("lets a late bus stand for its own trip, not the one behind it", () => {
     boardable: true,
   });
   const late = { ...timetabledCallRow(call("late", 13)), isRealtime: true };
-  const listed = outageDepartures([late], [call("late", 2), call("next", 14)], START);
-  expect(listed.map(({ tripId }) => tripId)).toEqual(["next"]);
+  const calls = [call("late", 2), call("next", 14)];
+  expect(unlistedCalls([late], calls, START).map(({ tripId }) => tripId)).toEqual(["next"]);
+  // A bus known to be no published trip hides neither.
+  const extra = { ...late, tripId: "extra", isOnwardTripUnknown: true };
+  expect(unlistedCalls([extra], calls, START)).toHaveLength(2);
 });
 
 it("stops waiting for a stalled board at the feed's own limit", async () => {
