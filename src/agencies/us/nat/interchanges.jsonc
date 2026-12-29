@@ -1193,7 +1193,7 @@
     ]
   },
   {
-    "id": "amtrak-cta-flixbus-us-metra-chicago",
+    "id": "amtrak-cta-flixbus-us-metra-pace-chicago",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -1229,6 +1229,13 @@
         "agencyId": "metra",
         "stationName": "Chicago Union Station",
         "stationId": "union-station"
+      },
+      {
+        "agencyId": "pace",
+        "stationName": "Union Station (Jackson/Clinton)",
+        "feedStopIds": [
+          "755e0001"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -6817,7 +6824,7 @@
     }
   },
   {
-    "id": "amtrak-metra-glenviewamtrak",
+    "id": "amtrak-metra-pace-glenviewamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -6830,11 +6837,30 @@
         "agencyId": "metra",
         "stationName": "Glenview",
         "stationId": "glenview"
+      },
+      {
+        "agencyId": "pace",
+        "stationName": "Lehigh/Glenview Metra Station",
+        "feedStopIds": [
+          "210n0170",
+          "210n0175",
+          "210n0185",
+          "210s0200",
+          "210s0205",
+          "421w0410",
+          "423n0370",
+          "423n0375",
+          "423n0380",
+          "423s0580",
+          "423s0585",
+          "423s0590",
+          "423s0595"
+        ]
       }
     ]
   },
   {
-    "id": "amtrak-metra-homewood",
+    "id": "amtrak-metra-pace-homewood",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -6847,11 +6873,23 @@
         "agencyId": "metra",
         "stationName": "Homewood",
         "stationId": "homewood"
+      },
+      {
+        "agencyId": "pace",
+        "stationName": "Homewood Metra Station",
+        "feedStopIds": [
+          "352n0335",
+          "352n0345",
+          "352s0460",
+          "352s0470",
+          "352s0965",
+          "451n0290"
+        ]
       }
     ]
   },
   {
-    "id": "amtrak-metra-jolietgatewaycenter",
+    "id": "amtrak-metra-pace-jolietgatewaycenter",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -6864,11 +6902,36 @@
         "agencyId": "metra",
         "stationName": "Joliet",
         "stationId": "joliet"
+      },
+      {
+        "agencyId": "pace",
+        "stationName": "Jefferson St & Mayor Art Schultz Dr",
+        "feedStopIds": [
+          "506e0005",
+          "506e0010",
+          "506e0015",
+          "508w0098",
+          "508w0099",
+          "508w0101",
+          "508w0117",
+          "510e0001",
+          "510e0002",
+          "510e0003",
+          "510e0004",
+          "510e0005",
+          "510e0006",
+          "510e0007",
+          "510e0008",
+          "510e0009",
+          "510e0010",
+          "832e0300",
+          "834n0032"
+        ]
       }
     ]
   },
   {
-    "id": "amtrak-metra-lagrangeamtrak",
+    "id": "amtrak-metra-pace-lagrangeamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -6881,11 +6944,27 @@
         "agencyId": "metra",
         "stationName": "LaGrange Road",
         "stationId": "lagrange-road"
+      },
+      {
+        "agencyId": "pace",
+        "stationName": "La Grange/Burlington Ave.",
+        "feedStopIds": [
+          "302w0435",
+          "302w0440",
+          "302w0445",
+          "304e0275",
+          "304w0250",
+          "330n0185",
+          "330n0190",
+          "330s0180",
+          "330s0185",
+          "330s0190"
+        ]
       }
     ]
   },
   {
-    "id": "amtrak-metra-napervilleamtrak",
+    "id": "amtrak-metra-pace-napervilleamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -6898,6 +6977,15 @@
         "agencyId": "metra",
         "stationName": "Naperville",
         "stationId": "naperville"
+      },
+      {
+        "agencyId": "pace",
+        "stationName": "Naperville Station - Bus Stop A",
+        "feedStopIds": [
+          "530e0425",
+          "714n0015",
+          "714s0360"
+        ]
       }
     ]
   },
@@ -11297,7 +11385,7 @@
     }
   },
   {
-    "id": "flixbus-us-metra-route59",
+    "id": "flixbus-us-metra-pace-route59",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -11310,6 +11398,13 @@
         "agencyId": "metra",
         "stationName": "Route 59",
         "stationId": "route-59"
+      },
+      {
+        "agencyId": "pace",
+        "stationName": "Route 59 Metra Station (N)",
+        "feedStopIds": [
+          "559n0030"
+        ]
       }
     ]
   },

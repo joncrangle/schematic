@@ -5401,6 +5401,14 @@
       },
       "tripBuckets": 1
     },
+    "pace": {
+      "sourceHash": "84d99198db31856044c23617be3356fbcedee7181a071ccd66fcfa6164e305a5",
+      "generation": "212c76283381ef3e76ddfb404c9fc9aa8e0e4135f41a515f5cf7f65b63af37be",
+      "scope": {
+        "hash": "6617c9642bb47608d52b5f594bf7654f17f1a2e63aa658ddf4bff424b710f4a9",
+        "bytes": 285844
+      }
+    },
     "paducah-transit": {
       "sourceHash": "257edf91898298d7ec15f907e203f486b739e8de2bf27791544a3be6fc75c7b7",
       "generation": "6753b5363daf23f8170dbf4dcc0721f90f4dad9a14a0a4c0ced42d206f8faf60",
