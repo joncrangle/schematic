@@ -1558,17 +1558,18 @@ describe("transport-independent named route scope", () => {
   });
 
   it.each([
-    ["No service on December 25 and January 1.", undefined],
-    ["No service on January 1 and 2, 2027.", undefined],
-    ["1 will not run on January 2.", ["1"]],
-    ["No service after 2 PM.", undefined],
-  ])("does not read a date or a time as a route number: %s", (description, routes) => {
+    ["Holidays", "No service on December 25 and January 1.", undefined],
+    ["Holidays", "No service on January 1 and 2, 2027.", undefined],
+    ["Holidays", "No service January 1 to 2, or after 2 PM.", undefined],
+    ["Holidays", "1 will not run on January 2.", ["1"]],
+    ["Holiday service December 28", "8 is suspended. 7 is suspended", ["7", "8"]],
+  ])("does not read a date or a time as a route number: %s, %s", (title, description, routes) => {
     const { alerts } = interpretSnapshot(
-      feed([{ id: "holiday", title: "Holidays", description, startsAt: NOW, updatedAt: NOW }]),
+      feed([{ id: "holiday", title, description, startsAt: NOW, updatedAt: NOW }]),
       {
         agencyId: "fictional",
         now: NOW,
-        interpretation: { routeNames: { "1": ["1"], "2": ["2"] } },
+        interpretation: { routeNames: { "1": ["1"], "2": ["2"], "7": ["7"], "8": ["8"] } },
       },
     );
     expect(alerts[0]?.affectedRouteIds).toEqual(routes);
