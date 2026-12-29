@@ -1,0 +1,637 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1300,
+  "lines": [
+    {
+      "id": "BL",
+      "name": "Blue Line",
+      "color": "#4073FF",
+      "points": [
+        {
+          "x": 720,
+          "y": 260
+        },
+        {
+          "x": 960,
+          "y": 260
+        },
+        {
+          "x": 960,
+          "y": 300
+        },
+        {
+          "x": 760,
+          "y": 300
+        },
+        {
+          "x": 720,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "GL",
+      "name": "Gold Line",
+      "color": "#CC9B01",
+      "points": [
+        {
+          "x": 720,
+          "y": 260
+        },
+        {
+          "x": 720,
+          "y": 400
+        },
+        {
+          "x": 840,
+          "y": 400
+        },
+        {
+          "x": 900,
+          "y": 340
+        },
+        {
+          "x": 880,
+          "y": 320
+        },
+        {
+          "x": 780,
+          "y": 320
+        },
+        {
+          "x": 720,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "GRL",
+      "name": "Green Line",
+      "color": "#0C7215",
+      "points": [
+        {
+          "x": 720,
+          "y": 260
+        },
+        {
+          "x": 720,
+          "y": 100
+        },
+        {
+          "x": 660,
+          "y": 160
+        },
+        {
+          "x": 660,
+          "y": 200
+        },
+        {
+          "x": 720,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "RL",
+      "name": "Red Line",
+      "color": "#AD0301",
+      "points": [
+        {
+          "x": 720,
+          "y": 260
+        },
+        {
+          "x": 820,
+          "y": 160
+        },
+        {
+          "x": 960,
+          "y": 160
+        },
+        {
+          "x": 900,
+          "y": 220
+        },
+        {
+          "x": 760,
+          "y": 220
+        },
+        {
+          "x": 720,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "name": "R1 - Hamilton/Middletown Shuttle",
+      "color": "#D4DB12",
+      "points": [
+        {
+          "x": 720,
+          "y": 260
+        },
+        {
+          "x": 520,
+          "y": 460
+        },
+        {
+          "x": 520,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "R3 - Oxford-Forest Park Connector",
+      "color": "#1C8746",
+      "points": [
+        {
+          "x": 180,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 800
+        },
+        {
+          "x": 360,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "name": "R6 - Job Connector",
+      "color": "#B10085",
+      "points": [
+        {
+          "x": 534,
+          "y": 600
+        },
+        {
+          "x": 534,
+          "y": 800
+        },
+        {
+          "x": 694,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "CL",
+      "name": "CincyLink",
+      "color": "#0F52A8",
+      "points": [
+        {
+          "x": 1080,
+          "y": 400
+        },
+        {
+          "x": 1080,
+          "y": 640
+        },
+        {
+          "x": 1080,
+          "y": 860
+        },
+        {
+          "x": 1080,
+          "y": 1020
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "middletown-transit",
+      "name": "Middletown Transit Station",
+      "x": 720,
+      "y": 260,
+      "lines": ["BL", "GL", "GRL", "RL", "R1"],
+      "label": {
+        "x": 696,
+        "y": 265,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tytus-avenue",
+      "name": "Tytus Ave",
+      "x": 720,
+      "y": 100,
+      "lines": ["GRL"],
+      "label": {
+        "x": 720,
+        "y": 72,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "towne-boulevard",
+      "name": "Towne Blvd",
+      "x": 960,
+      "y": 160,
+      "lines": ["RL"],
+      "label": {
+        "x": 984,
+        "y": 165,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-middletown",
+      "name": "Walmart Middletown",
+      "x": 960,
+      "y": 260,
+      "lines": ["BL"],
+      "label": {
+        "x": 984,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "burbank-avenue",
+      "name": "Burbank Ave",
+      "x": 840,
+      "y": 400,
+      "lines": ["GL"],
+      "label": {
+        "x": 840,
+        "y": 440,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meijer-middletown",
+      "name": "Meijer Middletown",
+      "x": 1080,
+      "y": 400,
+      "lines": ["CL"],
+      "label": {
+        "x": 1080,
+        "y": 372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meijer-west-chester",
+      "name": "Meijer West Chester",
+      "x": 1080,
+      "y": 640,
+      "lines": ["CL"],
+      "label": {
+        "x": 1104,
+        "y": 645,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cincinnati-uptown",
+      "name": "Uptown Cincinnati",
+      "x": 1080,
+      "y": 860,
+      "lines": ["CL"],
+      "label": {
+        "x": 1104,
+        "y": 865,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "government-square",
+      "name": "Government Square",
+      "x": 1080,
+      "y": 1020,
+      "lines": ["CL"],
+      "label": {
+        "x": 1080,
+        "y": 1060,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hamilton-market",
+      "name": "Hamilton Market Street",
+      "x": 525,
+      "y": 600,
+      "lines": ["R1", "R3", "R6"],
+      "label": {
+        "x": 543,
+        "y": 580,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oxford-chestnut",
+      "name": "Oxford Chestnut Street",
+      "x": 180,
+      "y": 600,
+      "lines": ["R3"],
+      "label": {
+        "x": 180,
+        "y": 572,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fairfield-crossing",
+      "name": "Fairfield Crossing",
+      "x": 527,
+      "y": 800,
+      "lines": ["R3", "R6"],
+      "label": {
+        "x": 551,
+        "y": 805,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "forest-park",
+      "name": "Forest Park",
+      "x": 360,
+      "y": 960,
+      "lines": ["R3"],
+      "label": {
+        "x": 336,
+        "y": 965,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kemper-road",
+      "name": "Kemper Road",
+      "x": 694,
+      "y": 960,
+      "lines": ["R6"],
+      "label": {
+        "x": 718,
+        "y": 965,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "BL": ["middletown-transit", "walmart-middletown"],
+    "GL": ["middletown-transit", "burbank-avenue"],
+    "GRL": ["middletown-transit", "tytus-avenue"],
+    "RL": ["middletown-transit", "towne-boulevard"],
+    "R1": ["middletown-transit", "hamilton-market"],
+    "R3": ["oxford-chestnut", "hamilton-market", "fairfield-crossing", "forest-park"],
+    "R6": ["hamilton-market", "fairfield-crossing", "kemper-road"],
+    "CL": ["meijer-middletown", "meijer-west-chester", "cincinnati-uptown", "government-square"]
+  },
+  "stationAliases": {
+    "id:7235679": "middletown-transit",
+    "id:7237080": "tytus-avenue",
+    "id:7248741": "towne-boulevard",
+    "id:7235721": "walmart-middletown",
+    "id:7236410": "burbank-avenue",
+    "id:7235709": "meijer-middletown",
+    "id:8595103": "meijer-west-chester",
+    "id:9068314": "cincinnati-uptown",
+    "id:9067078": "cincinnati-uptown",
+    "id:8595106": "government-square",
+    "id:9067076": "government-square",
+    "id:7242193": "hamilton-market",
+    "id:11124860": "oxford-chestnut",
+    "id:10228005": "fairfield-crossing",
+    "id:9825084": "forest-park",
+    "id:8061287": "kemper-road"
+  },
+  "badges": [
+    {
+      "line": "BL",
+      "num": "BL",
+      "x": 860,
+      "y": 300,
+      "color": "#4073FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "GL",
+      "num": "GL",
+      "x": 720,
+      "y": 360,
+      "color": "#CC9B01",
+      "textColor": "#000000"
+    },
+    {
+      "line": "GRL",
+      "num": "GRL",
+      "x": 720,
+      "y": 180,
+      "color": "#0C7215",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "RL",
+      "num": "RL",
+      "x": 860,
+      "y": 160,
+      "color": "#AD0301",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "R1",
+      "num": "R1",
+      "x": 520,
+      "y": 520,
+      "color": "#D4DB12",
+      "textColor": "#000000"
+    },
+    {
+      "line": "R3",
+      "num": "R3",
+      "x": 350,
+      "y": 600,
+      "color": "#1C8746",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "R6",
+      "num": "R6",
+      "x": 640,
+      "y": 920,
+      "color": "#B10085",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "CL",
+      "num": "CL",
+      "x": 1080,
+      "y": 520,
+      "color": "#0F52A8",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "cornerInsertions": [],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1373,
+      "minY": 12,
+      "maxY": 1120
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -84.7436,
+    "refLonEast": -84.3274,
+    "refXWest": 266,
+    "refXEast": 993,
+    "refLatNorth": 39.5395,
+    "refLatSouth": 39.1021,
+    "refYNorth": 287,
+    "refYSouth": 1127
+  },
+  "stationIndex": [
+    {
+      "id": "7236410",
+      "schematicId": "burbank-avenue",
+      "name": "Burbank Ave",
+      "lat": 39.495427,
+      "lon": -84.375091,
+      "lines": ["GL"],
+      "platformIds": ["7236410"],
+      "departureRouteIds": ["GL"]
+    },
+    {
+      "id": "10228005",
+      "schematicId": "fairfield-crossing",
+      "name": "Fairfield Crossing",
+      "lat": 39.351029,
+      "lon": -84.544381,
+      "lines": ["R3", "R6"],
+      "platformIds": ["10228005"],
+      "departureRouteIds": ["R3", "R6"]
+    },
+    {
+      "id": "9825084",
+      "schematicId": "forest-park",
+      "name": "Forest Park",
+      "lat": 39.29364,
+      "lon": -84.522649,
+      "lines": ["R3"],
+      "platformIds": ["9825084"],
+      "departureRouteIds": ["R3"]
+    },
+    {
+      "id": "government-square",
+      "schematicId": "government-square",
+      "name": "Government Square",
+      "lat": 39.101556,
+      "lon": -84.511444,
+      "lines": ["CL"],
+      "platformIds": ["8595106", "9067076"],
+      "departureRouteIds": ["CL", "CLX"]
+    },
+    {
+      "id": "7242193",
+      "schematicId": "hamilton-market",
+      "name": "Hamilton Market Street",
+      "lat": 39.400342,
+      "lon": -84.560722,
+      "lines": ["R1", "R3", "R6"],
+      "platformIds": ["7242193"],
+      "departureRouteIds": ["R1", "R3", "R6"]
+    },
+    {
+      "id": "8061287",
+      "schematicId": "kemper-road",
+      "name": "Kemper Road",
+      "lat": 39.28733,
+      "lon": -84.461649,
+      "lines": ["R6"],
+      "platformIds": ["8061287"],
+      "departureRouteIds": ["R6"]
+    },
+    {
+      "id": "7235709",
+      "schematicId": "meijer-middletown",
+      "name": "Meijer Middletown",
+      "lat": 39.500618,
+      "lon": -84.33101,
+      "lines": ["CL"],
+      "platformIds": ["7235709"],
+      "departureRouteIds": ["BL", "CL", "CLX", "RL"]
+    },
+    {
+      "id": "8595103",
+      "schematicId": "meijer-west-chester",
+      "name": "Meijer West Chester",
+      "lat": 39.35741,
+      "lon": -84.378316,
+      "lines": ["CL"],
+      "platformIds": ["8595103"],
+      "departureRouteIds": ["CL", "CLX"]
+    },
+    {
+      "id": "7235679",
+      "schematicId": "middletown-transit",
+      "name": "Middletown Transit Station",
+      "lat": 39.515325,
+      "lon": -84.40343,
+      "lines": ["BL", "GL", "GRL", "R1", "RL"],
+      "platformIds": ["7235679"],
+      "departureRouteIds": ["BL", "GL", "GRL", "R1", "RL"]
+    },
+    {
+      "id": "11124860",
+      "schematicId": "oxford-chestnut",
+      "name": "Oxford Chestnut Street",
+      "lat": 39.499993,
+      "lon": -84.743632,
+      "lines": ["R3"],
+      "platformIds": ["11124860"],
+      "departureRouteIds": ["O3", "R3"]
+    },
+    {
+      "id": "7248741",
+      "schematicId": "towne-boulevard",
+      "name": "Towne Blvd",
+      "lat": 39.499931,
+      "lon": -84.328733,
+      "lines": ["RL"],
+      "platformIds": ["7248741"],
+      "departureRouteIds": ["BL", "RL"]
+    },
+    {
+      "id": "7237080",
+      "schematicId": "tytus-avenue",
+      "name": "Tytus Ave",
+      "lat": 39.53945,
+      "lon": -84.3605,
+      "lines": ["GRL"],
+      "platformIds": ["7237080"],
+      "departureRouteIds": ["GRL"]
+    },
+    {
+      "id": "cincinnati-uptown",
+      "schematicId": "cincinnati-uptown",
+      "name": "Uptown Cincinnati",
+      "lat": 39.135552,
+      "lon": -84.505517,
+      "lines": ["CL"],
+      "platformIds": ["9067078", "9068314"],
+      "departureRouteIds": ["CL"]
+    },
+    {
+      "id": "7235721",
+      "schematicId": "walmart-middletown",
+      "name": "Walmart Middletown",
+      "lat": 39.488322,
+      "lon": -84.32742,
+      "lines": ["BL"],
+      "platformIds": ["7235721"],
+      "departureRouteIds": ["BL"]
+    }
+  ]
+}

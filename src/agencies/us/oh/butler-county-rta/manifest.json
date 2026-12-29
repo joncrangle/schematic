@@ -1,0 +1,270 @@
+{
+  "id": "butler-county-rta",
+  "name": "Butler County Regional Transit Authority",
+  "shortName": "BCRTA",
+  "serviceArea": "Butler County, Ohio",
+  "brandColor": "#0F52A8",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "oh"
+  },
+  "bounds": [
+    {
+      "minLat": 39.4779,
+      "maxLat": 39.5425,
+      "minLon": -84.4229,
+      "maxLon": -84.3275
+    },
+    {
+      "minLat": 39.488,
+      "maxLat": 39.5311,
+      "minLon": -84.7705,
+      "maxLon": -84.7185
+    },
+    {
+      "minLat": 39.3293,
+      "maxLat": 39.407,
+      "minLon": -84.5724,
+      "maxLon": -84.5093
+    },
+    {
+      "minLat": 39.0945,
+      "maxLat": 39.1388,
+      "minLon": -84.5234,
+      "maxLon": -84.4977
+    },
+    {
+      "minLat": 39.2816,
+      "maxLat": 39.3276,
+      "minLon": -84.4682,
+      "maxLon": -84.4442
+    },
+    {
+      "minLat": 39.4836,
+      "maxLat": 39.5029,
+      "minLon": -84.3326,
+      "maxLon": -84.3122
+    },
+    {
+      "minLat": 39.4034,
+      "maxLat": 39.4348,
+      "minLon": -84.6011,
+      "maxLon": -84.5699
+    },
+    {
+      "minLat": 39.3285,
+      "maxLat": 39.3387,
+      "minLon": -84.5087,
+      "maxLon": -84.4616
+    },
+    {
+      "minLat": 39.4119,
+      "maxLat": 39.4305,
+      "minLon": -84.4823,
+      "maxLon": -84.4481
+    },
+    {
+      "minLat": 39.3874,
+      "maxLat": 39.4101,
+      "minLon": -84.5128,
+      "maxLon": -84.4903
+    },
+    {
+      "minLat": 39.4374,
+      "maxLat": 39.4845,
+      "minLon": -84.4338,
+      "maxLon": -84.417
+    },
+    {
+      "minLat": 39.2906,
+      "maxLat": 39.3215,
+      "minLon": -84.5268,
+      "maxLon": -84.5193
+    },
+    {
+      "minLat": 39.4462,
+      "maxLat": 39.4525,
+      "minLon": -84.689,
+      "maxLon": -84.683
+    },
+    {
+      "minLat": 39.4884,
+      "maxLat": 39.4946,
+      "minLon": -84.7225,
+      "maxLon": -84.7135
+    },
+    {
+      "minLat": 39.4756,
+      "maxLat": 39.4819,
+      "minLon": -84.3991,
+      "maxLon": -84.3919
+    },
+    {
+      "minLat": 39.5377,
+      "maxLat": 39.5437,
+      "minLon": -84.3603,
+      "maxLon": -84.3543
+    },
+    {
+      "minLat": 39.3544,
+      "maxLat": 39.3604,
+      "minLon": -84.3813,
+      "maxLon": -84.3753
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Middletown Transit Station",
+      "lat": 39.515,
+      "lon": -84.403
+    },
+    {
+      "name": "Hamilton Market Street Station",
+      "lat": 39.4,
+      "lon": -84.561
+    },
+    {
+      "name": "Oxford",
+      "lat": 39.5,
+      "lon": -84.744
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Butler County Regional Transit Authority",
+    "url": "https://www.butlercountyrta.com/gtfs-download/",
+    "license": "GTFS and GTFS-Realtime published by BCRTA through GMV Syncromatics. No explicit open-data licence or reuse terms were found; attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "BCRTA GTFS",
+        "url": "https://www.buztrakr.com/gtfs",
+        "cacheFileName": "butler-county-rta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0F52A8",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://www.buztrakr.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://www.buztrakr.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["R3", "R1", "CL", "R6", "BL", "GL", "GRL", "RL"],
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://www.buztrakr.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["BL", "GL", "GRL", "R1", "RL", "R3", "R6", "CL"],
+    "routeLineMap": {
+      "CLX": "CL"
+    },
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "textPatterns": [
+            "\\bwinter service for the o routes will begin[\\s\\S]*\\bo routes will operate monday thru friday\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textPatterns": [
+            "\\bwill not operate on 12/25/2026 and 1/1/2027\\. we will end service at 2:30pm\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:service|services|buses|routes?) (?:is|are) (?:currently |temporarily )?(?:suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (?:bus )?service (?:today|until further notice)\\b",
+            "\\b(?:not (?:be )?(?:running|operating)|will not (?:run|operate)) (?:today|tonight|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "BCRTA will not operate on 12/25/2026 and 1/1/2027.",
+        "url": "https://www.butlercountyrta.com/routes/route-alerts/"
+      }
+    ]
+  }
+}
