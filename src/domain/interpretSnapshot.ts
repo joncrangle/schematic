@@ -20,6 +20,7 @@ import type {
 import { harmlessSuspensionRemover } from "~/domain/alerts/endedLosses";
 import { withoutOtherNumbers } from "~/domain/alerts/otherNumbers";
 import { frenchPartialLoss, namedLines } from "~/domain/alerts/frenchPartialLoss";
+import { namedRouteLoss } from "~/domain/alerts/namedRouteLoss";
 import { frenchRouteLossDays } from "~/domain/alerts/frenchWording";
 import { reconcilePublishedRestorations } from "~/domain/alerts/publishedRestorations";
 import {
@@ -1534,8 +1535,8 @@ function withStatedPlaces(alert: PreparedAlert, options: InterpretSnapshotOption
   };
 }
 
-/** Limits a notice to the lines or stops its French words lose, which its feed may not name. */
-function withFrenchPartialLoss(
+/** Limits a notice to the lines or stops its words lose, which its feed may not name. */
+function withPartialLoss(
   alert: PreparedAlert,
   config: AlertInterpretationConfig,
   options: InterpretSnapshotOptions,
@@ -1543,7 +1544,7 @@ function withFrenchPartialLoss(
   if (alert.tripScoped || alert.statedClosure) return alert;
   const copies = alert.sourceTranslations ?? [];
   const wording = wordingOf(alert);
-  const loss = frenchPartialLoss(
+  const french = frenchPartialLoss(
     [
       ...wording.map(({ title }) => title),
       ...copies.flatMap(({ field, text }) => (field === "title" ? [text] : [])),
@@ -1553,17 +1554,6 @@ function withFrenchPartialLoss(
       ...copies.flatMap(({ field, text }) => (field === "description" ? [text] : [])),
     ],
   );
-  if (!loss || statesNetworkLoss(alert)) return alert;
-  const { ids: named, hasUnknown } = namedLines(loss.lines, {
-    lines: options.schematic?.lines,
-    routeNames: config.routeNames,
-    seeded: options.seededRouteNames,
-    routeIds: (options.stationIndex ?? []).flatMap(({ lines, departureRouteIds = [] }) => [
-      ...lines,
-      ...departureRouteIds,
-    ]),
-    canonical: (id) => canonicalAlertRouteId(id, { alertInterpretation: config }),
-  });
   const selected = [
     ...(alert.routeIds ?? []),
     ...(alert.lineId ? [alert.lineId] : []),
@@ -1575,12 +1565,50 @@ function withFrenchPartialLoss(
     alert.fromStationId ||
     alert.toStationId ||
     alert.targets?.length;
+  // A feed's own selection already bounds an English notice, and a merged copy may say more.
+  const english =
+    french || alert.sourceCopies?.length || isPlaced
+      ? undefined
+      : namedRouteLoss(
+          [
+            ...wording.flatMap(({ title, description = "" }) => [
+              isPlaceholderTitle(title, false) ? "" : title,
+              description,
+            ]),
+            ...copies.map(({ text }) => text),
+          ],
+          currentTime(options),
+          options.timeZone ?? options.manifest?.timezone,
+        );
+  const loss = french ?? english;
+  if (!loss || statesNetworkLoss(alert)) return alert;
+  // An agency may be named after its road, as in "Route 130".
+  const own = [options.manifest?.name, options.manifest?.shortName].map((name) =>
+    name?.toLowerCase(),
+  );
+  if (english?.lines.some((line) => own.includes(`route ${line}`))) return alert;
+  const { ids: named, hasUnknown } = namedLines(loss.lines, {
+    lines: options.schematic?.lines,
+    routeNames: config.routeNames,
+    seeded: options.seededRouteNames,
+    routeIds: (options.stationIndex ?? []).flatMap(({ lines, departureRouteIds = [] }) => [
+      ...lines,
+      ...departureRouteIds,
+    ]),
+    canonical: (id) => canonicalAlertRouteId(id, { alertInterpretation: config }),
+  });
+  if (english) {
+    if (english.isOver) alert = { ...alert, lossLeft: "", changeLeft: false };
+    // Every route it has is the whole network, and one it can't match may reach anyone.
+    if (hasUnknown || options.schematic?.lines?.every(({ id }) => named.includes(id))) return alert;
+  }
   return {
     ...alert,
     partialLoss: loss.scope,
     // A notice for one line may only mention that another has no service.
     isPartLost:
-      selected.length === 0 || named.length === 0 || named.some((id) => selected.includes(id)),
+      french !== undefined &&
+      (selected.length === 0 || named.length === 0 || named.some((id) => selected.includes(id))),
     ...(!isPlaced && named.length > 0 ? { routeIds: named } : {}),
     ...(!isPlaced && (hasUnknown || loss.hasArea) ? { hasUnknownLines: true as const } : {}),
   };
@@ -1617,7 +1645,7 @@ function toAgencyAlert(
   keptOpen?: Set<string>,
 ): AgencyAlert {
   const config = interpretationConfig(options);
-  alert = withFrenchPartialLoss(withStatedPlaces(alert, options), config, options);
+  alert = withPartialLoss(withStatedPlaces(alert, options), config, options);
   // Agency interpretation at the Core seam: raw decoder route ids are
   // normalized through the manifest rule. Explicit feed values are retained
   // only when the agency has opted into line attribution below.

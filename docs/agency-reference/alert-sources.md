@@ -1373,6 +1373,17 @@ severe on the days it states. There, wording without a date holds only on the da
 posted or until further notice. Service that runs that day, a stop for part of the day, or a
 closed office leaves the rating alone.
 
+In "Elm Transit will not operate January 1, but will run on January 2", the days it runs are never
+read as days it stops.
+
+A notice that selects no route or stop and words its every loss for listed routes, as in "Routes 20
+and 199: No service today", reaches those routes alone. Any other wording of a loss, a route that
+can't be matched to an ID, or a list of every drawn route keeps it network-wide. Where the notice carries one date of its own, such as `Tuesday, December 22, 2026` on a
+line, "today" means that day, and the notice is information once it has passed.
+
+A heading such as "NO SERVICE — ALL ROUTES" over lines such as "Jan. 1 — New Year's Day" closes the
+network on each of those days. If a line under it names another day in other words, none is read.
+
 Wording such as "no service changes" or "no service disruptions" never counts as "no service".
 
 `outdatedTimezone` matches a notice whose posting date and every day it names are more than 45 days
