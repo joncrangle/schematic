@@ -6695,6 +6695,17 @@
       },
       "tripBuckets": 1
     },
+    "skat-rockingham": {
+      "sourceHash": "0ce05b6ea768ce1feed40a21b2db648b93d49c33162ca4ef9c510df0007e8498",
+      "generation": "602964549bd1c3bd5d0ffc4769e06b17c7fa9beff8de76d3f9b02bc0286a9b65",
+      "trips": {
+        "0": {
+          "hash": "ea7677d12646d9348dc97c47de7a1e22df60e7b451564cc16a3750521e25d0ff",
+          "bytes": 593
+        }
+      },
+      "tripBuckets": 1
+    },
     "slo-rta": {
       "sourceHash": "ce01df5805b8ec21588fc20cd2c2f5ed647a066a28e107b76e00ec634d9ccc1e",
       "generation": "406c18c2dfbfaa7b8fcd6e50e56ffc17a4fe5b0576dbd0367e5f8b3b6cf548bb",
