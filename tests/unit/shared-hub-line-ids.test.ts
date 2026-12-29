@@ -4,39 +4,26 @@ import type { AgencyManifestConfig } from "~/agencies/types";
 import { buildDataStoreService } from "~/infrastructure/storage/memorySurfaceDataStore";
 import { fetchFeedStationDepartures } from "~/services/FeedStationDepartures";
 import { makeStationSchematic, makeTestProvider } from "../helpers/agency-fixtures";
-import {
-  concatBuffers,
-  encodeFeed,
-  encodeMessage,
-  encodeString,
-  encodeVarintField,
-} from "../helpers/gtfs-rt-binary";
+import { encodeFeed, encodeSubwayTripUpdateEntity } from "../helpers/gtfs-rt-binary";
 
 const NOW = 1_800_000_000_000;
 const STOP = "platform-hub";
 
 /** A partner's board at a shared stop, with one live bus on each of its routes. */
 function board(
-  routes: readonly { readonly id: string; readonly shortName: string }[],
+  routes: readonly { readonly id: string; readonly shortName: string; readonly name?: string }[],
   manifest: Partial<AgencyManifestConfig> = {},
 ) {
   const feed = encodeFeed(
     NOW / 1000,
     routes.map(({ id }, index) =>
-      encodeMessage(
-        3,
-        concatBuffers(
-          encodeMessage(1, concatBuffers(encodeString(1, `trip-${index}`), encodeString(5, id))),
-          encodeMessage(
-            2,
-            concatBuffers(
-              encodeVarintField(1, 1),
-              encodeMessage(3, encodeVarintField(2, NOW / 1000 + 60 * (index + 1))),
-              encodeString(4, STOP),
-            ),
-          ),
-        ),
-      ),
+      encodeSubwayTripUpdateEntity({
+        entityId: `trip-${index}`,
+        tripId: `trip-${index}`,
+        routeId: id,
+        stopId: STOP,
+        arrivalTimeSec: NOW / 1000 + 60 * (index + 1),
+      }),
     ),
   );
   return Effect.runPromise(
@@ -67,10 +54,10 @@ function board(
           ],
           shapes: [],
           routeStops: [],
-          routes: routes.map(({ id, shortName }) => ({
+          routes: routes.map(({ id, shortName, name = `${id} long` }) => ({
             id,
             shortName,
-            longName: `${id} long`,
+            longName: name,
             routeType: "bus" as const,
             color: "#123456",
             textColor: "#FFFFFF",
@@ -89,28 +76,43 @@ function board(
 
 describe("shared hub line IDs", () => {
   it("cuts a route ID at its dash only where the agency's data vouches for the rest", async () => {
-    const cards = await board([
-      { id: "1-CAM", shortName: "1" },
-      { id: "15-CAM", shortName: "15" },
-      { id: "04aa6cae-890b-633740a0d961", shortName: "C" },
-      { id: "20261222-LW", shortName: "LW" },
-    ]);
+    const cards = await board(
+      [
+        { id: "1-CAM", shortName: "1" },
+        { id: "15-CAM", shortName: "15" },
+        { id: "04aa6cae-890b-633740a0d961", shortName: "C" },
+        { id: "20261222-LW", shortName: "LW" },
+        // Riders call the line `Orange`, which the manifest says for another of its IDs.
+        { id: "Event-Orange", shortName: "Event-Orange" },
+      ],
+      { routeShortNames: { "Orange Line": "Orange" } },
+    );
     expect(cards.map((card) => card.lineIds).sort()).toEqual([
       ["04aa6cae-890b-633740a0d961"],
       ["1-CAM"],
       ["15-CAM"],
       ["LW"],
+      ["Orange"],
     ]);
   });
 
-  it("names a line that two directions share after the drawn line", async () => {
+  it("gives each name on a shared line its own card, holding only its route's departures", async () => {
     const cards = await board(
       [
-        { id: "southbound", shortName: "440" },
-        { id: "northbound", shortName: "440" },
+        { id: "acela", shortName: "", name: "Acela" },
+        { id: "regional", shortName: "", name: "Northeast Regional" },
       ],
-      { alertInterpretation: { routeLineMap: { southbound: "1", northbound: "1" }, rules: [] } },
+      { alertInterpretation: { routeLineMap: { acela: "NE", regional: "NE" }, rules: [] } },
     );
-    expect(cards.map(({ lineIds, lineName }) => [lineIds, lineName])).toEqual([[["1"], "Line 1"]]);
+    expect(
+      cards.map(({ lineIds, lineName, arrivals }) => [
+        lineIds,
+        lineName,
+        arrivals.flatMap((row) => row.times),
+      ]),
+    ).toEqual([
+      [["NE"], "Acela", [NOW + 60_000]],
+      [["NE"], "Northeast Regional", [NOW + 120_000]],
+    ]);
   });
 });

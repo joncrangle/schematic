@@ -3,7 +3,7 @@ import * as Option from "effect/Option";
 import type { AgencyProvider } from "~/agencies";
 import { normalizeStationServices } from "~/agencies/types";
 import { closedDayCallTest } from "~/domain/surface/closedDays";
-import { boardLineId } from "~/domain/surface/routeIds";
+import { boardLineId, namedRoutesByLine } from "~/domain/surface/routeIds";
 import { StationsError } from "~/domain/surface/stationsSource";
 import { createSharedStationReads } from "~/services/sharedStationReads";
 import { memoizedStopNames, selectStationTripLookups } from "~/services/stationTripLookups";
@@ -91,7 +91,8 @@ export function fetchFeedStationDepartures(
     const declaredIds = new Set([
       ...drawn.keys(),
       ...(provider.manifest.alertInterpretation?.lineIds ?? []),
-      ...Object.keys(provider.manifest.routeShortNames ?? {}),
+      // Both the IDs named and what riders call them, as VTA's `Orange`.
+      ...Object.entries(provider.manifest.routeShortNames ?? {}).flat(),
     ]);
     const cards = yield* Effect.all(
       routeTypes.map((routeType) => {
@@ -101,11 +102,16 @@ export function fetchFeedStationDepartures(
           name: route.longName,
           color: route.color,
         }));
-        // Differently named routes on one line, such as two directions, leave it the drawn name.
+        const namedRoutes = namedRoutesByLine(
+          modeRoutes.map((route, index) => ({
+            id: route.id,
+            line: filed[index]!.id,
+            name: route.longName,
+          })),
+        );
+        // A card holding none of a shared line's named routes takes the drawn name.
         const boardLines = filed.map((line) =>
-          filed.some(({ id, name }) => id === line.id && name !== line.name)
-            ? { ...line, name: drawn.get(line.id)?.name ?? line.name }
-            : line,
+          namedRoutes.has(line.id) ? { ...line, name: drawn.get(line.id)?.name ?? line.id } : line,
         );
         const source = createGenericStationsSource({
           agencyId: input.agencyId,
@@ -130,6 +136,7 @@ export function fetchFeedStationDepartures(
             (service) => service.routeType === routeType,
           )?.livePredictions,
           lineMetadata: boardLines,
+          namedRoutes,
           directionLiterals: provider.manifest.directionLiterals,
           routeInterpretation: provider.manifest.routeInterpretation,
           routeLineMap: provider.manifest.alertInterpretation?.routeLineMap,

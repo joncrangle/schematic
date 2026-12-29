@@ -95,3 +95,30 @@ export function translateRawRouteId(
   }
   return trimmed;
 }
+
+/**
+ * The routes of each line that several public names share, by route ID. Names
+ * differing only in case, accents or punctuation are one.
+ */
+export function namedRoutesByLine(
+  routes: readonly { readonly id: string; readonly line: string; readonly name: string }[],
+): ReadonlyMap<string, ReadonlyMap<string, string>> {
+  const fold = (name: string) =>
+    name
+      .normalize("NFKD")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, "");
+  return new Map(
+    [...new Set(routes.map((route) => route.line))].flatMap((line) => {
+      const spelled = new Map<string, string>();
+      const named = new Map<string, string>();
+      for (const route of routes) {
+        if (route.line !== line || !fold(route.name)) continue;
+        const name = spelled.get(fold(route.name)) ?? route.name;
+        spelled.set(fold(route.name), name);
+        named.set(route.id, name);
+      }
+      return spelled.size > 1 ? [[line, named] as const] : [];
+    }),
+  );
+}
