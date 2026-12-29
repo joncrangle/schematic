@@ -3,6 +3,7 @@ import type { RealtimeFeedConfig } from "~/agencies/types";
 import type { BlockTripLookup, SourceAgencyScopeLookup } from "~/domain/surface/boarding";
 import { createFeedPollingFetch } from "../feedPolling";
 import { fetchDecodedFeeds } from "../fetchDecodedFeeds";
+import { readTimeoutMs } from "../vendorDocument";
 
 interface PollOptions {
   readonly fetch: typeof fetch;
@@ -11,6 +12,8 @@ interface PollOptions {
   readonly devProxyOrigin?: string;
   /** Null skips the shared edge copy, whose two calls a read of many documents can't afford. */
   readonly edgeCache?: null;
+  /** How long a request may take, for a server that stalls or is slow. */
+  readonly requestTimeoutMs?: number;
 }
 
 export interface BusTimeOptions extends PollOptions {
@@ -29,7 +32,14 @@ export async function pollBusTime<T>(
   const now = options.now ?? Date.now;
   let observedAt = now();
   const pollingFetch = createFeedPollingFetch(
-    [{ ...feed, url, pollIntervalSeconds: feed.pollIntervalSeconds ?? 30 }],
+    [
+      {
+        ...feed,
+        url,
+        pollIntervalSeconds: feed.pollIntervalSeconds ?? 30,
+        timeoutMs: options.requestTimeoutMs,
+      },
+    ],
     {
       now,
       devProxyOrigin: options.devProxyOrigin,
@@ -69,7 +79,7 @@ export async function pollBusTime<T>(
         getSecret: options.getSecret,
         devProxyOrigin: options.devProxyOrigin,
         attempts: 1,
-        timeoutMs: 8000,
+        timeoutMs: readTimeoutMs(options),
       },
     ),
   );

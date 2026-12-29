@@ -105,6 +105,7 @@ import {
 import { feedTripIds } from "./gtfsTripDescriptor";
 import { nextBlockDepartures } from "./nextBlockDepartures";
 import { listedDepartureTimes } from "~/domain/surface/timetabledTimes";
+import { outageDepartures } from "./timetableStandIns";
 import { cancelledTrainNumbers, untrackedTripCalls } from "./untrackedTrips";
 import { SAME_VISIT_MS, timetabledCopies } from "./timetabledCopies";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
@@ -206,6 +207,8 @@ export const STATION_FEED_RETRY_DELAY_MS = 100;
 export const STATION_DEPARTURES_CONCURRENCY = 4;
 /** How long a complete read stays available to an isolate whose own read is refused. */
 const STATION_LAST_GOOD_TTL_MS = 5 * 60_000;
+/** How long a stop's live times outlast its failed reads where the timetable can replace them. */
+const OUTAGE_LAST_GOOD_MS = 3 * 60_000;
 /** How old a complete read may be to stand in, unmarked, for a feed that is empty for a moment. */
 const MOMENTARY_EMPTY_MAX_AGE_MS = 45_000;
 const MOMENTARY_EMPTY_RETRY_MS = 1_000;
@@ -240,6 +243,8 @@ type StationArrivalsState = {
   readonly generatedAt: number;
   readonly stale?: boolean;
   readonly unreadFeeds?: StationArrivalsResult["unreadFeeds"];
+  /** When the oldest calls held were read. */
+  readonly oldestReadAt?: number;
 };
 /** One trip-feed read for every mode of an agency, since only the grouping after it differs. */
 export interface SharedStationArrivals {
@@ -860,6 +865,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const etaspotBoards = opts.feeds.find((feed) => feed.kind === "etaspot_boards");
   const openTripPlanner = opts.feeds.find((feed) => feed.kind === "opentripplanner");
   const swiftly = opts.feeds.find((feed) => feed.kind === "swiftly");
+  const stopBoard =
+    connexionz ?? infoweb ?? coachTracker ?? arrivalPages ?? routeStopEtas ?? rtPredictions;
+  const listsOutageTimetable = stopBoard?.timetableDuringOutage === true;
   const now = opts.now ?? (() => Date.now());
   const stationTripFeeds = opts.feeds.filter(
     (feed): feed is Extract<RealtimeFeedConfig, { kind: "station_trip_updates" }> =>
@@ -1715,6 +1723,12 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     return { byStop, stale: failedRequests > 0 || partial, readStopIds };
   };
 
+  /** A board the timetable can stand in for keeps its live times only while they are recent. */
+  const lastGood = (state: StationArrivalsState): StationArrivalsState =>
+    listsOutageTimetable && Date.now() - (state.oldestReadAt ?? 0) >= OUTAGE_LAST_GOOD_MS
+      ? { ...state, byStop: new Map() }
+      : state;
+
   const getStationArrivals = (
     station: SchematicStationIndexEntry,
   ): Effect.Effect<StationArrivalsResult> => {
@@ -1763,7 +1777,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         onRefreshFailure: "throw",
         failureTtlMs: STATION_FEED_FAILURE_TTL_MS,
         refresh: async () => {
-          let previous = cache!.peek().byStop;
+          const last = lastGood(cache!.peek());
+          let previous = last.byStop;
           let refreshed: StationArrivalsResult;
           if (
             samsara ||
@@ -1792,6 +1807,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           ) {
             const arrivalOptions = {
               ...opts,
+              requestTimeoutMs: stopBoard?.requestTimeoutMs,
               stopIds: new Set(station.platformIds),
               routeIds: new Set(station.departureRouteIds),
             };
@@ -1968,14 +1984,14 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           for (const stopId of readStopIds ?? []) ownReads.add(stopId);
           if (readStopIds)
             previous = new Map([...previous].filter(([stopId]) => !readStopIds.has(stopId)));
+          const isMerged = refreshed.stale && !refreshed.replaces;
           return {
             // Keep the last complete platform predictions when this refresh lost a request.
-            byStop:
-              refreshed.stale && !refreshed.replaces
-                ? mergeStationArrivals(previous, refreshed.byStop)
-                : refreshed.byStop,
+            byStop: isMerged ? mergeStationArrivals(previous, refreshed.byStop) : refreshed.byStop,
             generatedAt: Date.now(),
             stale: refreshed.stale,
+            // Repeated partial reads must not renew the calls kept from a complete one.
+            oldestReadAt: isMerged && previous.size > 0 ? last.oldestReadAt : Date.now(),
           };
         },
       });
@@ -1991,7 +2007,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       ),
       Effect.catch(() =>
         Effect.succeed({
-          byStop: cache!.peek().byStop,
+          byStop: lastGood(cache!.peek()).byStop,
           stale: true,
         } satisfies StationArrivalsResult),
       ),
@@ -2349,6 +2365,29 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           ),
         );
         for (const call of timetabled)
+          if (keepPrediction(call.routeId) && !opts.isClosedDayCall?.(call))
+            byStop.set(call.stopId, [...(byStop.get(call.stopId) ?? []), call]);
+      }
+      const unreadStations = listsOutageTimetable
+        ? stations.filter((_, index) => stationResults[index]?.stale)
+        : [];
+      if (callsAt && unreadStations.length > 0) {
+        const calls = yield* callsAt(
+          [...new Set(unreadStations.flatMap((entry) => entry.departureRouteIds ?? entry.lines))],
+          new Set(unreadStations.flatMap(cardStopIds)),
+        ).pipe(
+          // The board keeps its last live times, and is already marked as incomplete.
+          Effect.catchCause((cause) =>
+            Effect.sync(() => {
+              logger.warn(`${opts.agencyId} timetable for unread stops could not be read`, {
+                agencyId: opts.agencyId,
+                cause: String(cause),
+              });
+              return [];
+            }),
+          ),
+        );
+        for (const call of outageDepartures([...byStop.values()].flat(), calls, now()))
           if (keepPrediction(call.routeId) && !opts.isClosedDayCall?.(call))
             byStop.set(call.stopId, [...(byStop.get(call.stopId) ?? []), call]);
       }
