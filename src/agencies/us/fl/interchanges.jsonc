@@ -370,27 +370,36 @@
     ]
   },
   {
-    "id": "broward-county-transit-miami-dade-transit-miamiavenuemetromover",
+    "id": "broward-county-transit-miami-dade-transit-miami-gardens-express-nw199thst1stave",
     "endpoints": [
       {
         "agencyId": "broward-county-transit",
-        "stationName": "Southwest 1st Street/South Miami Avenue",
+        "stationName": "US 441/Northwest 199th Street",
         "feedStopIds": [
-          "6009",
-          "6029"
+          "1317",
+          "3882",
+          "6073"
         ]
       },
       {
         "agencyId": "miami-dade-transit",
-        "stationName": "MIAMI AVENUE METROMOVER STATION",
+        "stationName": "NW 2 AV & NW 199 ST",
         "feedStopIds": [
-          "834"
+          "508",
+          "6104",
+          "6568",
+          "6569"
         ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 199th St & 1st Ave",
+        "stationId": "walgreens-199"
       }
     ]
   },
   {
-    "id": "broward-county-transit-miami-dade-transit-nw207statuniversity",
+    "id": "broward-county-transit-miami-dade-transit-miami-gardens-express-nw207statuniversity",
     "endpoints": [
       {
         "agencyId": "broward-county-transit",
@@ -413,18 +422,144 @@
           "6257",
           "6595"
         ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 27th Ave & 207th St",
+        "stationId": "nw27-207",
+        "feedStopIds": [
+          "4160960",
+          "4161037",
+          "4161067"
+        ]
       }
     ],
     "badgeOffsets": {
+      "miami-gardens-express": {
+        "dx": -79,
+        "dy": -48,
+        "layout": "vertical"
+      },
       "broward-county-transit": {
-        "dx": -76.6,
-        "dy": 0
+        "dx": -77,
+        "dy": -36,
+        "layout": "vertical"
       },
       "miami-dade-transit": {
         "dx": 0,
         "dy": -28
       }
     }
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-miami-gardens-express-nw2ndave191stst",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "US 441/Northwest 193rd Street",
+        "feedStopIds": [
+          "1319",
+          "1357",
+          "2434"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 2 AV & NW 193 ST",
+        "feedStopIds": [
+          "6101",
+          "6102",
+          "6116"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 2nd Ave & 191st St",
+        "stationId": "nw2-191"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-miami-gardens-express-us441nw215thst",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "US 441/Northwest 215th Street - (County Line Road)",
+        "feedStopIds": [
+          "1314",
+          "1362",
+          "2819",
+          "5448",
+          "5643"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 2 AVE @ NW 215TH ST",
+        "feedStopIds": [
+          "11567",
+          "1414",
+          "562",
+          "577",
+          "6624"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "US 441 & NW 215th St",
+        "stationId": "us441-215"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-miami-gardens-express-walmart",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "US 441/Northwest 179th Street",
+        "feedStopIds": [
+          "1344",
+          "1354"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 2 AV & NW 179 ST",
+        "feedStopIds": [
+          "6095",
+          "6096",
+          "6120",
+          "6121",
+          "6474",
+          "6475"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "Walmart",
+        "stationId": "walmart"
+      }
+    ]
+  },
+  {
+    "id": "broward-county-transit-miami-dade-transit-miamiavenuemetromover",
+    "endpoints": [
+      {
+        "agencyId": "broward-county-transit",
+        "stationName": "Southwest 1st Street/South Miami Avenue",
+        "feedStopIds": [
+          "6009",
+          "6029"
+        ]
+      },
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "MIAMI AVENUE METROMOVER STATION",
+        "feedStopIds": [
+          "834"
+        ]
+      }
+    ]
   },
   {
     "id": "broward-county-transit-miami-dade-transit-santaclara-201a3f3a60f0",
@@ -2243,6 +2378,553 @@
           "10098",
           "2707"
         ]
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-countylineshelter",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 215 ST & NW 27 AV",
+        "feedStopIds": [
+          "6619"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "County Line Shelter",
+        "stationId": "county-line"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-floridamemorialuniversity",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 42 AV & NW 157 ST",
+        "feedStopIds": [
+          "6332",
+          "6342",
+          "6343",
+          "6377"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "Florida Memorial University",
+        "stationId": "florida-memorial"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-hamletatwaldenpond",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 210 ST & # 20891(NW 9 CT)",
+        "feedStopIds": [
+          "6603",
+          "6604",
+          "6605"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "Hamlet at Walden Pond",
+        "stationId": "walden-pond"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-hardrockstadium",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "SUN LIFE STADIUM GATE 4@NW 199TH ST",
+        "feedStopIds": [
+          "10583"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "Hard Rock Stadium",
+        "stationId": "hard-rock-stadium"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-norlandseniorhigh",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 12 AV & NW 191 ST",
+        "feedStopIds": [
+          "6152",
+          "6157"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "Norland Senior High",
+        "stationId": "norland-high"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw12thave183rdst",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 12 AV & 183 ST",
+        "feedStopIds": [
+          "500",
+          "505",
+          "6149",
+          "6160",
+          "6502",
+          "6503",
+          "6504",
+          "6515",
+          "6516"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 12th Ave & 183rd St",
+        "stationId": "nw12-183"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw159thst27thave",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 159 St & 27 Ave",
+        "feedStopIds": [
+          "10600",
+          "151",
+          "154",
+          "6244",
+          "6245",
+          "6267",
+          "6268",
+          "6269"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 159th St & 27th Ave",
+        "stationId": "nw159-27"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw175thst39thave",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 175 ST & NW 39 AV",
+        "feedStopIds": [
+          "6431",
+          "6432",
+          "6467",
+          "6468",
+          "6469"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 175th St & 39th Ave",
+        "stationId": "nw175-39"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw183rdst37thave",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 183 ST @ NW 37 AV",
+        "feedStopIds": [
+          "1127",
+          "1142",
+          "6300",
+          "6324",
+          "6488",
+          "6529"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 183rd St & 37th Ave",
+        "stationId": "nw183-37"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw183stnw27av-2454463d15da",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 183 St & NW 27 Av",
+        "stationId": "nw-183-st-27-av",
+        "feedStopIds": [
+          "527",
+          "534",
+          "6491",
+          "6492",
+          "6525",
+          "6526"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 183rd St & 30th Ave",
+        "stationId": "nw183-30",
+        "feedStopIds": [
+          "4160987",
+          "4161016",
+          "4161071"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "miami-dade-transit": {
+        "dx": -76.6,
+        "dy": -28
+      },
+      "miami-gardens-express": {
+        "dx": 0,
+        "dy": 36
+      }
+    }
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw183stnw27av-c4d720e5c8f8",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 183 St & NW 27 Av",
+        "stationId": "nw-183-st-27-av"
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 183rd St & NW 27th Ave",
+        "feedStopIds": [
+          "4160962"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw183stnw27av-e618d819e359",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 183 St & NW 27 Av",
+        "stationId": "nw-183-st-27-av",
+        "feedStopIds": [
+          "10580",
+          "11426",
+          "212",
+          "527",
+          "534",
+          "6252",
+          "6492",
+          "6493",
+          "6524",
+          "6525"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "City Hall",
+        "stationId": "city-hall",
+        "feedStopIds": [
+          "4161044",
+          "4161052"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "miami-gardens-express": {
+        "dx": -82.6,
+        "dy": -28
+      },
+      "miami-dade-transit": {
+        "dx": 76.6,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw199thst7thave",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 199 ST & NW 7 AV",
+        "feedStopIds": [
+          "6129",
+          "6134",
+          "6565",
+          "6566",
+          "6571"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 199th St & 7th Ave",
+        "stationId": "nw199-7"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw211thst32ndave",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 211 ST & NW 32 AV",
+        "feedStopIds": [
+          "6282",
+          "6607",
+          "6608",
+          "6609",
+          "6610",
+          "6613"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 211th St & 32nd Ave",
+        "stationId": "nw211-32"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw27thave177thst",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 27 AV & NW 177 ST",
+        "feedStopIds": [
+          "1322",
+          "1323",
+          "499",
+          "506",
+          "6250",
+          "6263",
+          "6440",
+          "6459",
+          "6460"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 27th Ave & 177th St",
+        "stationId": "nw27-177"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw27thave199thst-05a1b7b48301",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 27 AV & 199 ST",
+        "feedStopIds": [
+          "606",
+          "6562",
+          "6573"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 27th Ave & 199th St",
+        "stationId": "nw27-199"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw27thave199thst-28e4221270bf",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 27 AV & 199 ST",
+        "feedStopIds": [
+          "611",
+          "6254",
+          "6258"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 27th Ave & 199th St",
+        "stationId": "nw27-199"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw27thave199thst-7b3f8b34ad4c",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "19870 NW 27TH AVE@IN FRONT OF CHASE BANK",
+        "feedStopIds": [
+          "10584"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 27th Ave & 199th St",
+        "stationId": "nw27-199"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw32ndave151stst",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 32 AV & NW 151 ST",
+        "feedStopIds": [
+          "6271",
+          "6293",
+          "6373",
+          "6374",
+          "9074"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 32nd Ave & 151st St",
+        "stationId": "nw32-151"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw37thave199thst",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 37 AV @ NW 199 ST",
+        "feedStopIds": [
+          "6306",
+          "6307",
+          "6318",
+          "6319",
+          "6557",
+          "6558",
+          "6577",
+          "6578",
+          "9984"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 37th Ave & 199th St",
+        "stationId": "nw37-199"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw42ndave191stst",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 42 AV & NW 191 ST",
+        "feedStopIds": [
+          "6335",
+          "6336"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 42nd Ave & 191st St",
+        "stationId": "nw42-191"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-nw54thave167thst",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 54th Ave & 167th St",
+        "feedStopIds": [
+          "10268",
+          "10591"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "NW 54th Ave & 167th St",
+        "stationId": "nw54-167"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-socialsecurityadministration",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 12 AV & NW 170 TE",
+        "feedStopIds": [
+          "11217",
+          "6143",
+          "6144",
+          "6164",
+          "6165",
+          "6166",
+          "6408",
+          "6409"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "Social Security Administration",
+        "stationId": "social-security"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-theparentacademy",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "NW 175 ST & NW 23 AV",
+        "feedStopIds": [
+          "6215",
+          "6226",
+          "6443",
+          "6444",
+          "6457",
+          "6458"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "The Parent Academy",
+        "stationId": "parent-academy"
+      }
+    ]
+  },
+  {
+    "id": "miami-dade-transit-miami-gardens-express-wellsfargonw27thave",
+    "endpoints": [
+      {
+        "agencyId": "miami-dade-transit",
+        "stationName": "19500 NW 27TH AVE@IN FRONT OF WELLS FARGO BANK",
+        "feedStopIds": [
+          "10585"
+        ]
+      },
+      {
+        "agencyId": "miami-gardens-express",
+        "stationName": "Wells Fargo NW 27th Ave",
+        "stationId": "nw27-191"
       }
     ]
   },
