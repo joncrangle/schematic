@@ -4,6 +4,15 @@
  */
 export type RouteIdClaims = Readonly<Record<string, Readonly<Record<string, string>>>>;
 
+/** Whether the timetables gave a raw ID to any of these routes. */
+export function claimsRoute(
+  claims: RouteIdClaims | undefined,
+  rawId: string,
+  isWanted: (route: string) => boolean,
+): boolean {
+  return Object.keys(claims?.[rawId] ?? {}).some(isWanted);
+}
+
 /**
  * Adds the raw IDs to the manifest's `routeLineMap`, which wins over them. An ID that
  * timetables give to different routes is left out, as is one that already names a route:

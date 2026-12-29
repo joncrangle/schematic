@@ -178,6 +178,8 @@ export interface SourceAgencyScope {
   readonly stopsByCode?: ReadonlyMap<string, readonly string[]>;
   readonly routeIds: ReadonlySet<string>;
   readonly stopIds: ReadonlySet<string>;
+  /** Raw route IDs a selector may use for routes filed here by short name. */
+  readonly routeIdClaims?: import("./seededRouteIds").RouteIdClaims;
 }
 export type SourceAgencyScopeLookup = () => Effect.Effect<
   Omit<SourceAgencyScope, "agencyIds" | "includedRouteIds" | "excludedRouteIds">,
