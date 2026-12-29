@@ -20,7 +20,7 @@
     "start": "bun scripts/start-server.ts",
     "preview": "vite preview",
     "deploy": "bun run deploy:check && bun run build && bun run check:worker-functions && bun run check:worker-startup && wrangler deploy --message \"$(bun scripts/deploy-message.ts)\"",
-    "deploy:check": "bun scripts/check-deploy-readiness.ts && bun run alerts:index:check && bun scripts/check-schedule-assets.ts",
+    "deploy:check": "bun scripts/check-deploy-readiness.ts && bun run alerts:index:check && bun scripts/check-schedule-assets.ts && bun scripts/check-hub-stops.ts --warn",
     "alerts:index": "bun scripts/generate-alert-identities.ts",
     "alerts:index:check": "bun scripts/generate-alert-identities.ts --check",
     "check:worker-functions": "bun scripts/check-built-server-functions.ts",

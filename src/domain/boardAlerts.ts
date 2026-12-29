@@ -21,6 +21,8 @@ export interface BoardEvidence {
   readonly naming?: RouteNaming;
   /** Every route at the board's feed stops; undefined while unknown. */
   readonly boardRouteIds: readonly string[] | undefined;
+  /** Some of those stops could not be read, so other routes may call there. */
+  readonly boardIncomplete?: boolean;
 }
 
 export interface BoardCard {
@@ -33,7 +35,7 @@ export interface BoardCard {
 /** Reads another agency's place at an interchange: its map stations and its other stops. */
 export function readBoardCard(
   { stationName, stationIds, feedStopIds }: BoardPlace,
-  { alerts, schematic, naming, boardRouteIds }: BoardEvidence,
+  { alerts, schematic, naming, boardRouteIds, boardIncomplete }: BoardEvidence,
 ): BoardCard {
   const index = schematic?.stationIndex ?? [];
   const stopEntries = index.filter((entry) =>
@@ -71,7 +73,7 @@ export function readBoardCard(
     isComplete:
       schematic !== undefined &&
       (feedStopIds.length === 0 ||
-        boardRouteIds !== undefined ||
+        (boardRouteIds !== undefined && !boardIncomplete) ||
         !alerts.some(isRouteWideDisruption)),
   };
 }

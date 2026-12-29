@@ -328,6 +328,10 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    under Billing → Billable Usage. A billing period that starts mid-month
    differs from the calendar month.
 
+7. `scripts/check-hub-stops.ts` names the interchange stops D1 lacks, reading
+   about two rows for each hub stop. Any, or a failed read, fails the job in its
+   final step.
+
 `.forgejo/workflows/station-data-refresh.yml` repeats this job hourly from
 07:00 to 11:00 UTC, in the same concurrency group, so a feed reaches riders near
 the start of its service day across the Americas rather than that evening. Each

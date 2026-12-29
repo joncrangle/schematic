@@ -178,6 +178,29 @@ jobs:
           if ! timeout 600 bun scripts/check-live-routes.ts; then
             echo "ROUTES_ALERT=true" >> "$GITHUB_ENV"
           fi
+      - name: Report hub stops D1 lacks
+        # After the D1 write, which adds the stops this run's hubs gained.
+        if: ${{ always() }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TOPOLOGY_WRANGLER_CONFIG: ${{ secrets.TOPOLOGY_WRANGLER_CONFIG }}
+          WRANGLER_SEND_METRICS: "false"
+          CI: "true"
+        run: |
+          set +x
+          if ! (
+            set -euo pipefail
+            . scripts/clean-cloudflare-secrets.sh
+            umask 077
+            config_dir="$(mktemp -d "$RUNNER_TEMP/hub-config.XXXXXX")"
+            trap 'rm -rf "$config_dir"' EXIT
+            printf '%s' "$TOPOLOGY_WRANGLER_CONFIG" > "$config_dir/wrangler.json"
+            unset TOPOLOGY_WRANGLER_CONFIG
+            timeout 300 bun scripts/check-hub-stops.ts --config="$config_dir/wrangler.json"
+          ); then
+            echo "HUBS_ALERT=true" >> "$GITHUB_ENV"
+          fi
       - name: Fail if a hold-back needs action
         if: ${{ env.HELD_BACK == 'true' }}
         run: |
@@ -192,6 +215,11 @@ jobs:
         if: ${{ always() && env.ROUTES_ALERT == 'true' }}
         run: |
           echo "A live feed names routes its agency doesn't know, or the check failed; see the route step." >&2
+          exit 1
+      - name: Fail if hubs list stops D1 lacks
+        if: ${{ always() && env.HUBS_ALERT == 'true' }}
+        run: |
+          echo "Interchange hubs list stops D1 lacks, or D1 could not be read; see the hub stop step." >&2
           exit 1
   report:
     name: Report the result on GitHub

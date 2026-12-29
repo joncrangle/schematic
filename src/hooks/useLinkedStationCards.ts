@@ -70,6 +70,7 @@ export function useLinkedStationCards(
           groups?.length && groups.every((group) => group.boardRouteIds)
             ? groups.flatMap((group) => group.boardRouteIds ?? [])
             : undefined,
+        boardIncomplete: groups?.some((group) => group.boardIncomplete),
       });
       const alerts = getUniqueServiceAlerts(card.alerts).filter(
         (alert) => !listed.has(`${station.agencyId}:${alert.id}`),
