@@ -196,12 +196,9 @@ export async function fetchDowntownerArrivals(
   };
 }
 
-/**
- * Swaps estimates past the feed's `liveWithinMinutes` for the timetable's times, or only dashes
- * them on a route in `dashedEstimateRouteIds`.
- */
+/** Swaps estimates past the feed's `liveWithinMinutes` for the timetable's times. */
 async function listedDepartures(
-  { liveWithinMinutes, dashedEstimateRouteIds }: Feed,
+  { liveWithinMinutes }: Feed,
   options: Options,
   arrivals: readonly ArrivalPrediction[],
   now: number,
@@ -209,14 +206,9 @@ async function listedDepartures(
   if (liveWithinMinutes === undefined) return { arrivals, partial: false };
   const limit = now + liveWithinMinutes * 60_000;
   const live = arrivals.filter((row) => row.predictedTime <= limit);
-  const beyond = arrivals.filter((row) => row.predictedTime > limit);
-  const keeps = (row: ArrivalPrediction) => dashedEstimateRouteIds?.includes(row.routeId) === true;
-  const kept = beyond
-    .filter(keeps)
-    .map((row) => ({ ...row, isRealtime: false, isTimetabled: true }));
-  const far = beyond.filter((row) => !keeps(row));
+  const far = arrivals.filter((row) => row.predictedTime > limit);
   const lookup = options.getScheduledStopTimes?.callsAt;
-  if (far.length === 0) return { arrivals: [...live, ...kept], partial: false };
+  if (far.length === 0) return { arrivals, partial: false };
   let partial = lookup === undefined;
   const calls = lookup
     ? await Effect.runPromise(
@@ -227,7 +219,7 @@ async function listedDepartures(
       })
     : [];
   // With no calls, each far bus keeps its own estimate, dashed.
-  return { arrivals: [...withTimetableStandIns(live, far, calls, now), ...kept], partial };
+  return { arrivals: withTimetableStandIns(live, far, calls, now), partial };
 }
 
 async function fetchVehicles(feed: Feed, options: Options, filter?: RealtimeFetchOptions) {
