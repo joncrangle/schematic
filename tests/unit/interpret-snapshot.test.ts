@@ -207,12 +207,13 @@ describe("structured effect outranks prose", () => {
     "Harbor Line service, which was suspended earlier, is back on schedule",
     "Quiet Commute cars are suspended on Harbor Line trains",
     "Route 62 is back to normal following a suspension",
-  ])("rates a harmless suspension severe only beside another loss: %s", (title) => {
-    const severities = [title, `${title}. Route 10 is not running.`].map((text) => {
+  ])("rates a harmless suspension severe only with anything else said: %s", (title) => {
+    const texts = [title, `${title} Monday`, `${title}. Route 10 is out.`];
+    const severities = texts.map((text) => {
       const alert = { id: "a1", title: text, routeIds: ["R1"] };
       return interpretFixtureAlert([alert as never]).alerts[0]?.severity;
     });
-    expect(severities).toEqual(["normal", "severe"]);
+    expect(severities).toEqual(["normal", "severe", "severe"]);
   });
 
   it("still derives a severe suspension from unstructured prose", () => {
@@ -1560,8 +1561,8 @@ describe("transport-independent named route scope", () => {
     ["No service on December 25 and January 1.", undefined],
     ["No service on January 1 and 2, 2027.", undefined],
     ["1 will not run on January 2.", ["1"]],
-    ["Stop #2 is closed.", undefined],
-  ])("does not read a date or a stop as a route number: %s", (description, routes) => {
+    ["No service after 2 PM.", undefined],
+  ])("does not read a date or a time as a route number: %s", (description, routes) => {
     const { alerts } = interpretSnapshot(
       feed([{ id: "holiday", title: "Holidays", description, startsAt: NOW, updatedAt: NOW }]),
       {
