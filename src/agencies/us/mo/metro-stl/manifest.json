@@ -155,6 +155,7 @@
       },
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
         "url": "https://www.metrostlouis.org/RealTimeData/StlRealTimeTrips.pb",
         "format": "protobuf",
         "pollIntervalSeconds": 30
