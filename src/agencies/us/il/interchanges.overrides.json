@@ -73,6 +73,96 @@
           "stationName": "Western Ave (Milwaukee/NCS)"
         }
       ]
+    },
+    {
+      "id": "cta-metra-95thstbeverlyhills",
+      "endpoints": [
+        {
+          "agencyId": "cta",
+          "stationName": "95th Street & Longwood",
+          "feedStopIds": ["3474", "3492", "3493"]
+        },
+        {
+          "agencyId": "metra",
+          "stationId": "95th-st-beverly-hills",
+          "stationName": "95th St. - Beverly Hills"
+        }
+      ]
+    },
+    {
+      "id": "cta-metra-95thstlongwood",
+      "endpoints": [
+        {
+          "agencyId": "cta",
+          "stationName": "95th Street & Racine",
+          "feedStopIds": ["3465", "3501"]
+        },
+        {
+          "agencyId": "metra",
+          "stationId": "95th-st-longwood",
+          "stationName": "95th St.-Longwood"
+        }
+      ]
+    },
+    {
+      "id": "cta-metra-95thstlongwood-2",
+      "endpoints": [
+        {
+          "agencyId": "cta",
+          "stationName": "Vincennes & 96th Street",
+          "feedStopIds": ["6419", "6570"]
+        },
+        {
+          "agencyId": "metra",
+          "stationId": "95th-st-longwood",
+          "stationName": "95th St.-Longwood"
+        }
+      ]
+    },
+    {
+      "id": "cta-metra-centralst",
+      "endpoints": [
+        {
+          "agencyId": "cta",
+          "stationName": "Central Street & Green Bay Rd",
+          "feedStopIds": ["18839"]
+        },
+        {
+          "agencyId": "metra",
+          "stationId": "central-st",
+          "stationName": "Central St."
+        }
+      ]
+    },
+    {
+      "id": "cta-metra-edgebrook",
+      "endpoints": [
+        {
+          "agencyId": "cta",
+          "stationName": "Caldwell & Algonquin",
+          "feedStopIds": ["11645"]
+        },
+        {
+          "agencyId": "metra",
+          "stationId": "edgebrook",
+          "stationName": "Edgebrook"
+        }
+      ]
+    },
+    {
+      "id": "cta-metra-edgebrook-2",
+      "endpoints": [
+        {
+          "agencyId": "cta",
+          "stationName": "Lehigh & Algonquin",
+          "feedStopIds": ["11676"]
+        },
+        {
+          "agencyId": "metra",
+          "stationId": "edgebrook",
+          "stationName": "Edgebrook"
+        }
+      ]
     }
   ],
   "isolated": [
