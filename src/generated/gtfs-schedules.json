@@ -3656,6 +3656,66 @@
         ]
       }
     },
+    "nmdot-park-and-ride": {
+      "sourceHash": "976fbcf1295872d06f9ed1dbecc8a8aed834ccbb2ef7a3f7bac035507af03568",
+      "serviceDates": {
+        "from": "20251031",
+        "to": "20500606"
+      },
+      "packs": [
+        {
+          "hash": "8794f0a0e4e6b31e09b45ca54e5cfcb0fc45378c7f72a1de6b28b140e987d427",
+          "bytes": 14905
+        }
+      ],
+      "routes": {
+        "TL-11": [
+          0
+        ],
+        "TL-12": [
+          0
+        ],
+        "TL-13": [
+          0
+        ],
+        "TL-14": [
+          0
+        ],
+        "TL-15": [
+          0
+        ],
+        "TL-16": [
+          0
+        ],
+        "TL-17": [
+          0
+        ],
+        "TL-2": [
+          0
+        ],
+        "TL-23": [
+          0
+        ],
+        "TL-3": [
+          0
+        ],
+        "TL-5": [
+          0
+        ],
+        "TL-6": [
+          0
+        ],
+        "TL-7": [
+          0
+        ],
+        "TL-8": [
+          0
+        ],
+        "TL-9": [
+          0
+        ]
+      }
+    },
     "norta": {
       "sourceHash": "f15aa85da47783a15322899bc91be76fb731348a4c1947255449dcbadbb1a69e",
       "serviceDates": {

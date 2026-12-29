@@ -1,0 +1,832 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1140,
+  "lines": [
+    {
+      "id": "TL-2",
+      "name": "Red Route",
+      "color": "#CC0000",
+      "points": [
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "TL-17",
+      "name": "Blue Route",
+      "color": "#3333FF",
+      "points": [
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 240
+        },
+        {
+          "x": 300,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "TL-3",
+      "name": "Green Route",
+      "color": "#00CC00",
+      "points": [
+        {
+          "x": 300,
+          "y": 240
+        },
+        {
+          "x": 360,
+          "y": 240
+        },
+        {
+          "x": 500,
+          "y": 100
+        },
+        {
+          "x": 700,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "TL-6",
+      "name": "Purple Route",
+      "color": "#4C0082",
+      "points": [
+        {
+          "x": 480,
+          "y": 700
+        },
+        {
+          "x": 480,
+          "y": 640
+        },
+        {
+          "x": 600,
+          "y": 520
+        },
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 360,
+          "y": 240
+        },
+        {
+          "x": 300,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "TL-5",
+      "name": "Orange Route",
+      "color": "#FF8000",
+      "points": [
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 860,
+          "y": 520
+        },
+        {
+          "x": 1000,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "TL-12",
+      "name": "Santa Fe Place Shuttle",
+      "color": "#99CC66",
+      "points": [
+        {
+          "x": 600,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 620
+        },
+        {
+          "x": 780,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "TL-7",
+      "name": "Yellow Route",
+      "color": "#C2A200",
+      "points": [
+        {
+          "x": 480,
+          "y": 880
+        },
+        {
+          "x": 480,
+          "y": 960
+        },
+        {
+          "x": 560,
+          "y": 1040
+        },
+        {
+          "x": 640,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "TL-8",
+      "name": "Pink Route",
+      "color": "#C0C0C0",
+      "points": [
+        {
+          "x": 480,
+          "y": 880
+        },
+        {
+          "x": 760,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "TL-9",
+      "name": "Purple Shuttle",
+      "color": "#CC99FF",
+      "points": [
+        {
+          "x": 600,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 760,
+          "y": 300
+        },
+        {
+          "x": 840,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "TL-11",
+      "name": "Rodeo Park Shuttle",
+      "color": "#FFCC00",
+      "points": [
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 900,
+          "y": 360
+        },
+        {
+          "x": 940,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "TL-14",
+      "name": "Anaya Complex Shuttle",
+      "color": "#A6A6A6",
+      "points": [
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 420
+        },
+        {
+          "x": 580,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "TL-13",
+      "name": "National Guard/Corrections Shuttle",
+      "color": "#00CCFF",
+      "points": [
+        {
+          "x": 600,
+          "y": 520
+        },
+        {
+          "x": 600,
+          "y": 660
+        },
+        {
+          "x": 660,
+          "y": 720
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "santa-fe-depot",
+      "name": "Santa Fe Depot",
+      "x": 840,
+      "y": 300,
+      "lines": ["TL-9"],
+      "label": {
+        "x": 868,
+        "y": 306,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rodeo-park",
+      "name": "Rodeo Park Drive East",
+      "x": 940,
+      "y": 400,
+      "lines": ["TL-11"],
+      "label": {
+        "x": 968,
+        "y": 406,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "anaya",
+      "name": "Anaya Complex",
+      "x": 580,
+      "y": 420,
+      "lines": ["TL-14"],
+      "label": {
+        "x": 580,
+        "y": 388,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "corrections",
+      "name": "Department of Corrections",
+      "x": 660,
+      "y": 720,
+      "lines": ["TL-13"],
+      "label": {
+        "x": 688,
+        "y": 726,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "south-capitol",
+      "name": "South Capitol Station",
+      "x": 700,
+      "y": 360,
+      "lines": ["TL-2", "TL-17", "TL-5", "TL-9", "TL-11", "TL-14"],
+      "label": {
+        "x": 728,
+        "y": 366,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pojoaque",
+      "name": "Pojoaque",
+      "x": 700,
+      "y": 240,
+      "lines": ["TL-2", "TL-17"],
+      "label": {
+        "x": 728,
+        "y": 246,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "espanola",
+      "name": "Espa\u00f1ola",
+      "x": 700,
+      "y": 100,
+      "lines": ["TL-2", "TL-3"],
+      "label": {
+        "x": 728,
+        "y": 106,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tech-area-3",
+      "name": "Tech Area 3",
+      "x": 360,
+      "y": 240,
+      "lines": ["TL-17", "TL-3", "TL-6"],
+      "label": {
+        "x": 360,
+        "y": 286,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mesa-library",
+      "name": "Mesa Public Library",
+      "x": 300,
+      "y": 240,
+      "lines": ["TL-17", "TL-3", "TL-6"],
+      "label": {
+        "x": 300,
+        "y": 208,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nm-599",
+      "name": "NM 599 Station",
+      "x": 600,
+      "y": 520,
+      "lines": ["TL-6", "TL-12", "TL-9", "TL-13"],
+      "label": {
+        "x": 572,
+        "y": 526,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "alvarado",
+      "name": "Alvarado Transportation Center",
+      "x": 480,
+      "y": 700,
+      "lines": ["TL-6"],
+      "label": {
+        "x": 452,
+        "y": 706,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "las-vegas",
+      "name": "Las Vegas",
+      "x": 1000,
+      "y": 520,
+      "lines": ["TL-5"],
+      "label": {
+        "x": 1000,
+        "y": 566,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "santa-fe-place",
+      "name": "Santa Fe Place",
+      "x": 780,
+      "y": 620,
+      "lines": ["TL-12"],
+      "label": {
+        "x": 808,
+        "y": 626,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "las-cruces",
+      "name": "Mesilla Valley Transit Center",
+      "x": 480,
+      "y": 880,
+      "lines": ["TL-7", "TL-8"],
+      "label": {
+        "x": 452,
+        "y": 886,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "el-paso",
+      "name": "Downtown El Paso",
+      "x": 640,
+      "y": 1040,
+      "lines": ["TL-7"],
+      "label": {
+        "x": 668,
+        "y": 1046,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "white-sands",
+      "name": "White Sands Missile Range",
+      "x": 760,
+      "y": 880,
+      "lines": ["TL-8"],
+      "label": {
+        "x": 788,
+        "y": 886,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "TL-2": ["south-capitol", "pojoaque", "espanola"],
+    "TL-17": ["south-capitol", "pojoaque", "tech-area-3", "mesa-library"],
+    "TL-3": ["mesa-library", "tech-area-3", "espanola"],
+    "TL-6": ["alvarado", "nm-599", "tech-area-3", "mesa-library"],
+    "TL-5": ["south-capitol", "las-vegas"],
+    "TL-12": ["nm-599", "santa-fe-place"],
+    "TL-7": ["las-cruces", "el-paso"],
+    "TL-8": ["las-cruces", "white-sands"],
+    "TL-9": ["nm-599", "south-capitol", "santa-fe-depot"],
+    "TL-11": ["south-capitol", "rodeo-park"],
+    "TL-14": ["south-capitol", "anaya"],
+    "TL-13": ["nm-599", "corrections"]
+  },
+  "stationAliases": {
+    "id:TL-168": "santa-fe-depot",
+    "id:TL-144": "rodeo-park",
+    "id:TL-172": "anaya",
+    "id:TL-181": "corrections",
+    "id:TL-193": "corrections",
+    "id:TL-86": "south-capitol",
+    "id:TL-96": "south-capitol",
+    "id:TL-102": "south-capitol",
+    "id:TL-137": "south-capitol",
+    "id:TL-167": "south-capitol",
+    "id:TL-169": "south-capitol",
+    "id:TL-204": "south-capitol",
+    "id:TL-222": "south-capitol",
+    "id:TL-224": "south-capitol",
+    "id:TL-242": "south-capitol",
+    "id:TL-307": "south-capitol",
+    "id:TL-98": "pojoaque",
+    "id:TL-106": "pojoaque",
+    "id:TL-207": "pojoaque",
+    "id:TL-218": "pojoaque",
+    "id:TL-227": "pojoaque",
+    "id:TL-238": "pojoaque",
+    "id:TL-303": "pojoaque",
+    "id:TL-311": "pojoaque",
+    "id:TL-97": "espanola",
+    "id:TL-112": "espanola",
+    "id:TL-302": "espanola",
+    "id:TL-81": "tech-area-3",
+    "id:TL-83": "tech-area-3",
+    "id:TL-111": "tech-area-3",
+    "id:TL-113": "tech-area-3",
+    "id:TL-208": "tech-area-3",
+    "id:TL-217": "tech-area-3",
+    "id:TL-228": "tech-area-3",
+    "id:TL-237": "tech-area-3",
+    "id:TL-82": "mesa-library",
+    "id:TL-109": "mesa-library",
+    "id:TL-212": "mesa-library",
+    "id:TL-232": "mesa-library",
+    "id:TL-80": "nm-599",
+    "id:TL-84": "nm-599",
+    "id:TL-152": "nm-599",
+    "id:TL-166": "nm-599",
+    "id:TL-179": "nm-599",
+    "id:TL-187": "nm-599",
+    "id:TL-223": "nm-599",
+    "id:TL-243": "nm-599",
+    "id:TL-76": "alvarado",
+    "id:TL-90": "las-vegas",
+    "id:TL-92": "las-vegas",
+    "id:TL-159": "santa-fe-place",
+    "id:TL-64": "las-cruces",
+    "id:TL-203": "las-cruces",
+    "id:TL-67": "el-paso",
+    "id:TL-196": "white-sands"
+  },
+  "badges": [
+    {
+      "line": "TL-2",
+      "num": "Red",
+      "x": 735,
+      "y": 170,
+      "color": "#CC0000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-17",
+      "num": "Blue",
+      "x": 520,
+      "y": 275,
+      "color": "#3333FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-3",
+      "num": "Green",
+      "x": 560,
+      "y": 70,
+      "color": "#00CC00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-6",
+      "num": "Purple",
+      "x": 445,
+      "y": 370,
+      "color": "#4C0082",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-5",
+      "num": "Orange",
+      "x": 810,
+      "y": 430,
+      "color": "#FF8000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-12",
+      "num": "SFP",
+      "x": 620,
+      "y": 590,
+      "color": "#99CC66",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-7",
+      "num": "Yellow",
+      "x": 445,
+      "y": 960,
+      "color": "#C2A200",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-8",
+      "num": "Pink",
+      "x": 620,
+      "y": 845,
+      "color": "#C0C0C0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-9",
+      "num": "PS",
+      "x": 800,
+      "y": 265,
+      "color": "#CC99FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-11",
+      "num": "RPk",
+      "x": 930,
+      "y": 325,
+      "color": "#FFCC00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-14",
+      "num": "Anaya",
+      "x": 625,
+      "y": 465,
+      "color": "#A6A6A6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-13",
+      "num": "NGC",
+      "x": 555,
+      "y": 640,
+      "color": "#00CCFF",
+      "textColor": "#000000"
+    }
+  ],
+  "cornerInsertions": [],
+  "viewport": {
+    "bounds": {
+      "minX": 140,
+      "maxX": 1140,
+      "minY": 40,
+      "maxY": 1100
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -106.7811,
+    "refLonEast": -105.2233,
+    "refXWest": 432,
+    "refXEast": 978,
+    "refLatNorth": 35.9908,
+    "refLatSouth": 31.7533,
+    "refYNorth": 355,
+    "refYSouth": 1031
+  },
+  "stationIndex": [
+    {
+      "id": "TL-76",
+      "schematicId": "alvarado",
+      "name": "Alvarado Transportation Center",
+      "lat": 35.08377,
+      "lon": -106.64802,
+      "lines": ["TL-6"],
+      "platformIds": ["TL-76"],
+      "departureRouteIds": ["TL-6"]
+    },
+    {
+      "id": "TL-172",
+      "schematicId": "anaya",
+      "name": "Anaya Complex",
+      "lat": 35.658277,
+      "lon": -105.983152,
+      "lines": ["TL-14"],
+      "platformIds": ["TL-172"],
+      "departureRouteIds": ["TL-14"]
+    },
+    {
+      "id": "corrections",
+      "schematicId": "corrections",
+      "name": "Department of Corrections",
+      "lat": 35.567594,
+      "lon": -106.055117,
+      "lines": ["TL-13"],
+      "platformIds": ["TL-181", "TL-193"],
+      "departureRouteIds": ["TL-13", "TL-15"]
+    },
+    {
+      "id": "TL-67",
+      "schematicId": "el-paso",
+      "name": "Downtown El Paso",
+      "lat": 31.75329,
+      "lon": -106.48785,
+      "lines": ["TL-7"],
+      "platformIds": ["TL-67"],
+      "departureRouteIds": ["TL-7"]
+    },
+    {
+      "id": "espanola",
+      "schematicId": "espanola",
+      "name": "Espa\u00f1ola",
+      "lat": 35.99084,
+      "lon": -106.07763,
+      "lines": ["TL-2", "TL-3"],
+      "platformIds": ["TL-112", "TL-302", "TL-97"],
+      "departureRouteIds": ["TL-2", "TL-23", "TL-3"]
+    },
+    {
+      "id": "las-vegas",
+      "schematicId": "las-vegas",
+      "name": "Las Vegas",
+      "lat": 35.5691,
+      "lon": -105.22326,
+      "lines": ["TL-5"],
+      "platformIds": ["TL-90", "TL-92"],
+      "departureRouteIds": ["TL-5"]
+    },
+    {
+      "id": "mesa-library",
+      "schematicId": "mesa-library",
+      "name": "Mesa Public Library",
+      "lat": 35.88188,
+      "lon": -106.30352,
+      "lines": ["TL-17", "TL-3", "TL-6"],
+      "platformIds": ["TL-109", "TL-212", "TL-232", "TL-82"],
+      "departureRouteIds": ["TL-16", "TL-17", "TL-3", "TL-6"]
+    },
+    {
+      "id": "las-cruces",
+      "schematicId": "las-cruces",
+      "name": "Mesilla Valley Transit Center",
+      "lat": 32.305451,
+      "lon": -106.781305,
+      "lines": ["TL-7", "TL-8"],
+      "platformIds": ["TL-203", "TL-64"],
+      "departureRouteIds": ["TL-7", "TL-8"]
+    },
+    {
+      "id": "nm-599",
+      "schematicId": "nm-599",
+      "name": "NM 599 Station",
+      "lat": 35.59203,
+      "lon": -106.05914,
+      "lines": ["TL-12", "TL-13", "TL-6", "TL-9"],
+      "platformIds": ["TL-152", "TL-166", "TL-179", "TL-187", "TL-223", "TL-243", "TL-80", "TL-84"],
+      "departureRouteIds": ["TL-12", "TL-13", "TL-15", "TL-16", "TL-17", "TL-6", "TL-9"]
+    },
+    {
+      "id": "pojoaque",
+      "schematicId": "pojoaque",
+      "name": "Pojoaque",
+      "lat": 35.89033,
+      "lon": -106.01882,
+      "lines": ["TL-17", "TL-2"],
+      "platformIds": [
+        "TL-106",
+        "TL-207",
+        "TL-218",
+        "TL-227",
+        "TL-238",
+        "TL-303",
+        "TL-311",
+        "TL-98"
+      ],
+      "departureRouteIds": ["TL-16", "TL-17", "TL-2", "TL-23"]
+    },
+    {
+      "id": "TL-144",
+      "schematicId": "rodeo-park",
+      "name": "Rodeo Park Drive East",
+      "lat": 35.63776,
+      "lon": -105.95887,
+      "lines": ["TL-11"],
+      "platformIds": ["TL-144"],
+      "departureRouteIds": ["TL-11"]
+    },
+    {
+      "id": "TL-168",
+      "schematicId": "santa-fe-depot",
+      "name": "Santa Fe Depot",
+      "lat": 35.684831,
+      "lon": -105.945838,
+      "lines": ["TL-9"],
+      "platformIds": ["TL-168"],
+      "departureRouteIds": ["TL-9"]
+    },
+    {
+      "id": "TL-159",
+      "schematicId": "santa-fe-place",
+      "name": "Santa Fe Place",
+      "lat": 35.63469,
+      "lon": -106.01307,
+      "lines": ["TL-12"],
+      "platformIds": ["TL-159"],
+      "departureRouteIds": ["TL-12"]
+    },
+    {
+      "id": "south-capitol",
+      "schematicId": "south-capitol",
+      "name": "South Capitol Station",
+      "lat": 35.67345,
+      "lon": -105.95747,
+      "lines": ["TL-11", "TL-14", "TL-17", "TL-2", "TL-5", "TL-9"],
+      "platformIds": [
+        "TL-102",
+        "TL-137",
+        "TL-167",
+        "TL-169",
+        "TL-204",
+        "TL-222",
+        "TL-224",
+        "TL-242",
+        "TL-307",
+        "TL-86",
+        "TL-96"
+      ],
+      "departureRouteIds": ["TL-11", "TL-14", "TL-16", "TL-17", "TL-2", "TL-23", "TL-5", "TL-9"]
+    },
+    {
+      "id": "tech-area-3",
+      "schematicId": "tech-area-3",
+      "name": "Tech Area 3",
+      "lat": 35.87688,
+      "lon": -106.31942,
+      "lines": ["TL-17", "TL-3", "TL-6"],
+      "platformIds": ["TL-111", "TL-113", "TL-208", "TL-217", "TL-228", "TL-237", "TL-81", "TL-83"],
+      "departureRouteIds": ["TL-16", "TL-17", "TL-3", "TL-6"]
+    },
+    {
+      "id": "TL-196",
+      "schematicId": "white-sands",
+      "name": "White Sands Missile Range",
+      "lat": 32.383165,
+      "lon": -106.480954,
+      "lines": ["TL-8"],
+      "platformIds": ["TL-196"],
+      "departureRouteIds": ["TL-8"]
+    }
+  ]
+}
