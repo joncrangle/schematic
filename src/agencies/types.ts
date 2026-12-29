@@ -333,6 +333,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("arrival_pages"),
   /** Live countdowns asked for one route at one stop, joined to published schedules. */
   Schema.Literal("route_stop_etas"),
+  /** RTPredictions JSON: one board per stop naming static trips, and a fleet document. */
+  Schema.Literal("rt_predictions"),
   Schema.Literal("fleet_integrations"),
   /** Per-terminal ferry sailing boards keyed by operator terminal codes. */
   Schema.Literal("ferry_sailing_boards"),
@@ -416,6 +418,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("bustime-service-bulletins"),
   Schema.Literal("scored-service-alerts"),
   Schema.Literal("peak-transit-notices"),
+  Schema.Literal("rt-service-alerts"),
   Schema.Literal("etaspot-announcements"),
   Schema.Literal("downtowner-announcements"),
   Schema.Literal("opentripplanner-subway-alerts"),
@@ -1954,6 +1957,16 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     kind: Schema.Literal("route_stop_etas"),
     format: Schema.Literal("json"),
     /** Zone of the service's clock times. */
+    timeZone: TimeZoneSchema,
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("rt_predictions"),
+    format: Schema.Literal("json"),
+    /** The key travels in the address, so the address must be encrypted. */
+    url: Schema.String.check(Schema.isPattern(/^https:\/\//)),
+    /** Zone of the API's offset-free times. */
     timeZone: TimeZoneSchema,
   }),
   Schema.Struct({

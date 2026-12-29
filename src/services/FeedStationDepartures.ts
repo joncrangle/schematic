@@ -145,6 +145,7 @@ export function fetchFeedStationDepartures(
               feed.kind === "coachtracker_boards" ||
               feed.kind === "arrival_pages" ||
               feed.kind === "route_stop_etas" ||
+              feed.kind === "rt_predictions" ||
               dropsScheduleOnlyPredictions(feed),
           )
             ? { getScheduledStopTimes: dependencies.getScheduledStopTimes }

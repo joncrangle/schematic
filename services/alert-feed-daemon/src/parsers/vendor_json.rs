@@ -363,6 +363,9 @@ pub fn normalize_routed(
     if parser == "opentripplanner-bus-alerts" {
         return super::opentripplanner_alerts::normalize(&payload, Mode::Bus);
     }
+    if parser == "rt-service-alerts" {
+        return super::rt_service_alerts::normalize(&payload);
+    }
     if parser == "peak-transit-notices" {
         return super::peak_transit_notices::normalize(&payload);
     }

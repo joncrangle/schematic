@@ -2615,6 +2615,20 @@ with the same query key as the realtime feed. The banner counts only while `bann
 Most notifications carry no display window. One without an end stays listed for 92 days after it was
 posted, which is how far back the rider page asks.
 
+## RTPredictions service alerts
+
+The `rt-service-alerts` JSON parser reads the `rtservicealerts` list beside an
+[RTPredictions](realtime-feeds.md#rtpredictions-boards) feed. Set
+`timestampMode: "agency-local-wall-clock"`, since its times are local without a zone. The year 1900
+means no date, and an end at midnight covers the day it names. `RouteId` and `StopId` give the
+scope, where zero or blank names nothing. A row without a title or with an unreadable date leaves
+the read partial, and a list with no readable row fails. The daemon has the same parser.
+
+One list can serve several sister systems. Their notices carry no route or stop, so they read as
+network-wide. The parser gives each unscoped notice the reason `unscoped`, so a rule can lower those
+that name a sister system: match `sourceField: "reason"`, `sourceValue: "unscoped"` and text naming
+it. Let any other unscoped notice keep its own rating.
+
 ## Service message lists
 
 The `service-message-list` JSON parser reads a bare array of messages with

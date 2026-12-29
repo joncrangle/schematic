@@ -27,7 +27,8 @@ export type NetworkDocumentFeed = Extract<
       | "infoweb"
       | "coachtracker_boards"
       | "arrival_pages"
-      | "route_stop_etas";
+      | "route_stop_etas"
+      | "rt_predictions";
   }
 >;
 
@@ -66,6 +67,7 @@ export function networkDocumentFeed(feed: RealtimeFeedConfig): NetworkDocumentFe
     case "coachtracker_boards":
     case "arrival_pages":
     case "route_stop_etas":
+    case "rt_predictions":
     case "ferry_sailing_boards":
     case "ferry_vessel_sailings":
       return feed;
