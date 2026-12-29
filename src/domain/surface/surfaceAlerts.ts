@@ -6,6 +6,7 @@ import {
 } from "~/domain/alerts/rules";
 import { unnamedSpanRoutes } from "~/domain/alerts/runLines";
 import { isNetworkDisruption } from "~/domain/networkAlerts";
+import { withoutOtherNumbers } from "~/domain/alerts/otherNumbers";
 import { normalizeRouteId } from "~/domain/routeId";
 import { translateRawRouteId } from "~/domain/surface/routeIds";
 import { SEVERITY_RANK } from "~/domain/severity";
@@ -444,20 +445,19 @@ function matchRouteAlerts(
       continue;
     }
 
-    if (routeIdNormalization?.caseSensitiveRouteIds?.includes(routeNum)) {
-      if (caseSensitiveWordPattern(routeNum).test(published)) matching.push(alert);
-      continue;
-    }
-
-    if (routeIdNormalization?.wholeWordRouteIds) {
-      if (namesRouteWord(published, routeNum, routeIdNormalization)) matching.push(alert);
-      continue;
-    }
-
-    const bays = bayNumberStarts(text);
-    if (Array.from(text.matchAll(routeToken)).some((match) => !bays.has(match.index))) {
-      matching.push(alert);
-    }
+    const isNamedIn = (words: string): boolean => {
+      if (routeIdNormalization?.caseSensitiveRouteIds?.includes(routeNum)) {
+        return caseSensitiveWordPattern(routeNum).test(words);
+      }
+      if (routeIdNormalization?.wholeWordRouteIds) {
+        return namesRouteWord(words, routeNum, routeIdNormalization);
+      }
+      const lowered = words.toLowerCase();
+      const bays = bayNumberStarts(lowered);
+      return Array.from(lowered.matchAll(routeToken)).some((match) => !bays.has(match.index));
+    };
+    // Most texts never mention the route, so only one that does is read for what its numbers are.
+    if (isNamedIn(published) && isNamedIn(withoutOtherNumbers(published))) matching.push(alert);
   }
 
   return matching;
