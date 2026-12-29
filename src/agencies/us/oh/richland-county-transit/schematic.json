@@ -1,0 +1,557 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "R1",
+      "name": "Route 1 - Park Avenue West",
+      "color": "#FE68FF",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 440,
+          "y": 560
+        },
+        {
+          "x": 240,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "R9",
+      "name": "Route 9 - West Fourth St",
+      "color": "#F79645",
+      "points": [
+        {
+          "x": 800,
+          "y": 554
+        },
+        {
+          "x": 660,
+          "y": 414
+        },
+        {
+          "x": 540,
+          "y": 294
+        },
+        {
+          "x": 460,
+          "y": 294
+        },
+        {
+          "x": 240,
+          "y": 294
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "name": "Route 5 - Springmill St./Bowman",
+      "color": "#01B051",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 800,
+          "y": 340
+        },
+        {
+          "x": 640,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "name": "Route 7 - Wayne St./Ashland Rd",
+      "color": "#7F65A2",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 1120,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "Route 3 - South Main/Southside",
+      "color": "#FFFF67",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 660
+        },
+        {
+          "x": 900,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "Route 2 - Lexington Avenue",
+      "color": "#986633",
+      "points": [
+        {
+          "x": 810,
+          "y": 560
+        },
+        {
+          "x": 690,
+          "y": 680
+        },
+        {
+          "x": 690,
+          "y": 800
+        },
+        {
+          "x": 550,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "name": "Route 8 - Glessner/Marion",
+      "color": "#5080BE",
+      "points": [
+        {
+          "x": 800,
+          "y": 572
+        },
+        {
+          "x": 640,
+          "y": 572
+        },
+        {
+          "x": 420,
+          "y": 792
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "name": "Route 16 - Circulator",
+      "color": "#C6D8F0",
+      "points": [
+        {
+          "x": 240,
+          "y": 560
+        },
+        {
+          "x": 240,
+          "y": 300
+        },
+        {
+          "x": 240,
+          "y": 160
+        },
+        {
+          "x": 160,
+          "y": 240
+        },
+        {
+          "x": 160,
+          "y": 480
+        },
+        {
+          "x": 240,
+          "y": 560
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 801,
+      "y": 561,
+      "lines": ["R1", "R9", "R5", "R7", "R3", "R2", "R8"],
+      "label": {
+        "x": 819,
+        "y": 591,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ontario-walmart",
+      "name": "Ontario Walmart",
+      "x": 240,
+      "y": 560,
+      "lines": ["R1", "R16"],
+      "label": {
+        "x": 216,
+        "y": 565,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "meijer",
+      "name": "Meijer",
+      "x": 240,
+      "y": 297,
+      "lines": ["R9", "R16"],
+      "label": {
+        "x": 216,
+        "y": 302,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ontario-towne-center",
+      "name": "Ontario Towne Center",
+      "x": 240,
+      "y": 160,
+      "lines": ["R16"],
+      "label": {
+        "x": 240,
+        "y": 132,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "park-home",
+      "name": "Park Ave & Home Rd",
+      "x": 440,
+      "y": 560,
+      "lines": ["R1"],
+      "label": {
+        "x": 440,
+        "y": 532,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-fourth-trimble",
+      "name": "W Fourth & Trimble",
+      "x": 460,
+      "y": 294,
+      "lines": ["R9"],
+      "label": {
+        "x": 460,
+        "y": 266,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "springmill-trimble",
+      "name": "Trimble & Springmill",
+      "x": 640,
+      "y": 180,
+      "lines": ["R5"],
+      "label": {
+        "x": 640,
+        "y": 152,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wayne-kroger",
+      "name": "Ashland Rd Kroger",
+      "x": 1120,
+      "y": 240,
+      "lines": ["R7"],
+      "label": {
+        "x": 1120,
+        "y": 212,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sterkel",
+      "name": "Lexington & Sterkel",
+      "x": 690,
+      "y": 800,
+      "lines": ["R2"],
+      "label": {
+        "x": 666,
+        "y": 805,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lexington-kroger",
+      "name": "Lexington Ave Kroger",
+      "x": 550,
+      "y": 940,
+      "lines": ["R2"],
+      "label": {
+        "x": 550,
+        "y": 980,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "straub-main",
+      "name": "Straub & Main",
+      "x": 900,
+      "y": 940,
+      "lines": ["R3"],
+      "label": {
+        "x": 900,
+        "y": 980,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "akron-childrens",
+      "name": "Akron Children's",
+      "x": 420,
+      "y": 792,
+      "lines": ["R8"],
+      "label": {
+        "x": 396,
+        "y": 797,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "R1": ["transit-center", "park-home", "ontario-walmart"],
+    "R9": ["transit-center", "west-fourth-trimble", "meijer"],
+    "R5": ["transit-center", "springmill-trimble"],
+    "R7": ["transit-center", "wayne-kroger"],
+    "R3": ["transit-center", "straub-main"],
+    "R2": ["transit-center", "sterkel", "lexington-kroger"],
+    "R8": ["transit-center", "akron-childrens"],
+    "R16": ["ontario-walmart", "meijer", "ontario-towne-center"]
+  },
+  "stationAliases": {
+    "id:8": "transit-center",
+    "id:6": "ontario-walmart",
+    "id:67": "meijer",
+    "id:68": "ontario-towne-center",
+    "id:155": "park-home",
+    "id:61": "west-fourth-trimble",
+    "id:35": "springmill-trimble",
+    "id:48": "wayne-kroger",
+    "id:110": "sterkel",
+    "id:25": "lexington-kroger",
+    "id:166": "straub-main",
+    "id:53": "akron-childrens"
+  },
+  "badges": [
+    {
+      "line": "R1",
+      "num": "R1",
+      "x": 340,
+      "y": 560,
+      "color": "#FE68FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "R9",
+      "num": "R9",
+      "x": 560,
+      "y": 330,
+      "color": "#F79645",
+      "textColor": "#000000"
+    },
+    {
+      "line": "R5",
+      "num": "R5",
+      "x": 800,
+      "y": 400,
+      "color": "#01B051",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "R7",
+      "num": "R7",
+      "x": 960,
+      "y": 400,
+      "color": "#7F65A2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "R3",
+      "num": "R3",
+      "x": 900,
+      "y": 800,
+      "color": "#FFFF67",
+      "textColor": "#000000"
+    },
+    {
+      "line": "R2",
+      "num": "R2",
+      "x": 680,
+      "y": 720,
+      "color": "#986633",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "R8",
+      "num": "R8",
+      "x": 520,
+      "y": 680,
+      "color": "#5080BE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "R16",
+      "num": "R16",
+      "x": 240,
+      "y": 420,
+      "color": "#C6D8F0",
+      "textColor": "#000000"
+    }
+  ],
+  "cornerInsertions": [],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1180,
+      "minY": 72,
+      "maxY": 1040
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -82.595,
+    "refLonEast": -82.4761,
+    "refXWest": 219,
+    "refXEast": 1101,
+    "refLatNorth": 40.7901,
+    "refLatSouth": 40.7102,
+    "refYNorth": 173,
+    "refYSouth": 1022
+  },
+  "stationIndex": [
+    {
+      "id": "53",
+      "schematicId": "akron-childrens",
+      "name": "Akron Children's",
+      "lat": 40.73356246948242,
+      "lon": -82.55066680908203,
+      "lines": ["R8"],
+      "platformIds": ["53"],
+      "departureRouteIds": ["R8"]
+    },
+    {
+      "id": "48",
+      "schematicId": "wayne-kroger",
+      "name": "Ashland Rd Kroger",
+      "lat": 40.77428436279297,
+      "lon": -82.47612762451172,
+      "lines": ["R7"],
+      "platformIds": ["48"],
+      "departureRouteIds": ["R7"]
+    },
+    {
+      "id": "110",
+      "schematicId": "sterkel",
+      "name": "Lexington & Sterkel",
+      "lat": 40.739742279052734,
+      "lon": -82.52798461914062,
+      "lines": ["R2"],
+      "platformIds": ["110"],
+      "departureRouteIds": ["R2"]
+    },
+    {
+      "id": "25",
+      "schematicId": "lexington-kroger",
+      "name": "Lexington Ave Kroger",
+      "lat": 40.71931076049805,
+      "lon": -82.54850769042969,
+      "lines": ["R2"],
+      "platformIds": ["25"],
+      "departureRouteIds": ["R2"]
+    },
+    {
+      "id": "67",
+      "schematicId": "meijer",
+      "name": "Meijer",
+      "lat": 40.79009246826172,
+      "lon": -82.59270477294922,
+      "lines": ["R16", "R9"],
+      "platformIds": ["67"],
+      "departureRouteIds": ["R16", "R9"]
+    },
+    {
+      "id": "68",
+      "schematicId": "ontario-towne-center",
+      "name": "Ontario Towne Center",
+      "lat": 40.78615951538086,
+      "lon": -82.59500885009766,
+      "lines": ["R16"],
+      "platformIds": ["68"],
+      "departureRouteIds": ["R16"]
+    },
+    {
+      "id": "6",
+      "schematicId": "ontario-walmart",
+      "name": "Ontario Walmart",
+      "lat": 40.76203536987305,
+      "lon": -82.5941162109375,
+      "lines": ["R1", "R16"],
+      "platformIds": ["6"],
+      "departureRouteIds": ["R1", "R16"]
+    },
+    {
+      "id": "155",
+      "schematicId": "park-home",
+      "name": "Park Ave & Home Rd",
+      "lat": 40.759395599365234,
+      "lon": -82.57089233398438,
+      "lines": ["R1"],
+      "platformIds": ["155"],
+      "departureRouteIds": ["R1"]
+    },
+    {
+      "id": "166",
+      "schematicId": "straub-main",
+      "name": "Straub & Main",
+      "lat": 40.71018600463867,
+      "lon": -82.5115737915039,
+      "lines": ["R3"],
+      "platformIds": ["166"],
+      "departureRouteIds": ["R3"]
+    },
+    {
+      "id": "8",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 40.75642776489258,
+      "lon": -82.51465606689453,
+      "lines": ["R1", "R2", "R3", "R5", "R7", "R8", "R9"],
+      "platformIds": ["8"],
+      "departureRouteIds": ["R1", "R15", "R2", "R3", "R5", "R7", "R8", "R9", "RT 17", "RT18"]
+    },
+    {
+      "id": "35",
+      "schematicId": "springmill-trimble",
+      "name": "Trimble & Springmill",
+      "lat": 40.78457260131836,
+      "lon": -82.55189514160156,
+      "lines": ["R5"],
+      "platformIds": ["35"],
+      "departureRouteIds": ["R5"]
+    },
+    {
+      "id": "61",
+      "schematicId": "west-fourth-trimble",
+      "name": "W Fourth & Trimble",
+      "lat": 40.76579284667969,
+      "lon": -82.55168914794922,
+      "lines": ["R9"],
+      "platformIds": ["61"],
+      "departureRouteIds": ["R9"]
+    }
+  ]
+}
