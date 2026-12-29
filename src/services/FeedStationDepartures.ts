@@ -24,7 +24,8 @@ export function fetchFeedStationDepartures(
     readonly provider: AgencyProvider;
     readonly store: SurfaceDataStoreService;
     /** Deployed trip index; trips it lacks, or all when it is absent, resolve in D1. */
-    readonly identities: Pick<AlertIdentityLookups, "hasTripIdentities" | "getRoutesForTrips">;
+    readonly identities: Pick<AlertIdentityLookups, "hasTripIdentities" | "getRoutesForTrips"> &
+      Partial<Pick<AlertIdentityLookups, "getSourceAgencyScope">>;
     readonly fetch: typeof fetch;
     readonly now?: () => number;
     readonly getSecret?: (name: string) => string | undefined;
@@ -150,10 +151,15 @@ export function fetchFeedStationDepartures(
               feed.kind === "arrival_pages" ||
               feed.kind === "route_stop_etas" ||
               feed.kind === "rt_predictions" ||
+              feed.kind === "webwatch" ||
               dropsScheduleOnlyPredictions(feed) ||
               (feed.kind === "trip_updates" && feed.timetableRouteIds !== undefined),
           )
             ? { getScheduledStopTimes: dependencies.getScheduledStopTimes }
+            : {}),
+          // This tracker numbers stops by their static codes.
+          ...(provider.realtime?.feeds.some((feed) => feed.kind === "webwatch")
+            ? { getSourceAgencyScope: dependencies.identities.getSourceAgencyScope }
             : {}),
         });
         return source.fetchByIds({ stationIds: [input.stationId] });
