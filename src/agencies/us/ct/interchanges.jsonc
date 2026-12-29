@@ -21,7 +21,7 @@
     ]
   },
   {
-    "id": "cttransit-hartransit-norwalk-transit-district-norwalk",
+    "id": "cttransit-greater-bridgeport-transit-hartransit-norwalk-transit-district-norwalk",
     "endpoints": [
       {
         "agencyId": "cttransit",
@@ -32,6 +32,16 @@
           "6898",
           "6906",
           "8958"
+        ]
+      },
+      {
+        "agencyId": "greater-bridgeport-transit",
+        "stationName": "Norwalk Wheels Hub",
+        "stationId": "norwalk-hub",
+        "feedStopIds": [
+          "2333626",
+          "2333627",
+          "2334114"
         ]
       },
       {
@@ -56,7 +66,12 @@
     "badgeOffsets": {
       "norwalk-transit-district": {
         "dx": 83,
-        "dy": -28,
+        "dy": -68,
+        "layout": "vertical"
+      },
+      "greater-bridgeport-transit": {
+        "dx": 0,
+        "dy": -48,
         "layout": "vertical"
       },
       "hartransit": {
@@ -64,6 +79,134 @@
         "dy": 28
       },
       "cttransit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "cttransit-greater-bridgeport-transit-metro-north-derbyshelton",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "Main St @ Derby Railroad Station",
+        "feedStopIds": [
+          "8693"
+        ]
+      },
+      {
+        "agencyId": "greater-bridgeport-transit",
+        "stationName": "Factory St. at Main St.",
+        "feedStopIds": [
+          "2334387",
+          "4262644"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Derby-Shelton",
+        "stationId": "derby-shelton"
+      }
+    ]
+  },
+  {
+    "id": "cttransit-greater-bridgeport-transit-metro-north-norwalk-transit-district-milford",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "N Broad St @ River St",
+        "feedStopIds": [
+          "5251"
+        ]
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "New Haven Ave @ Prospect St",
+        "feedStopIds": [
+          "5250"
+        ]
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "New Haven Ave @ Shipyard Ln",
+        "feedStopIds": [
+          "5253"
+        ]
+      },
+      {
+        "agencyId": "cttransit",
+        "stationName": "Broad St @ High St",
+        "feedStopIds": [
+          "9381"
+        ]
+      },
+      {
+        "agencyId": "greater-bridgeport-transit",
+        "stationName": "River St. at Milford Railroad Station",
+        "feedStopIds": [
+          "2333513",
+          "2333514"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Milford Station",
+        "feedStopIds": [
+          "145"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Milford Station",
+        "stationId": "milford",
+        "feedStopIds": [
+          "151",
+          "154",
+          "193",
+          "199"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cttransit-greater-bridgeport-transit-norwalk-transit-district-connecticutpostmall",
+    "endpoints": [
+      {
+        "agencyId": "cttransit",
+        "stationName": "East Town Rd @ opp Stop & Shop",
+        "feedStopIds": [
+          "5264",
+          "5878",
+          "5888",
+          "8620"
+        ]
+      },
+      {
+        "agencyId": "greater-bridgeport-transit",
+        "stationName": "Connecticut Post Mall",
+        "stationId": "post-mall",
+        "feedStopIds": [
+          "2333889",
+          "2334112",
+          "2334113"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Connecticut Post Mall",
+        "stationId": "conn-post",
+        "feedStopIds": [
+          "196",
+          "268"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "greater-bridgeport-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "norwalk-transit-district": {
         "dx": 0,
         "dy": -28
       }
@@ -141,23 +284,6 @@
         "feedStopIds": [
           "128"
         ]
-      }
-    ]
-  },
-  {
-    "id": "cttransit-metro-north-derbyshelton",
-    "endpoints": [
-      {
-        "agencyId": "cttransit",
-        "stationName": "Main St @ Derby Railroad Station",
-        "feedStopIds": [
-          "8693"
-        ]
-      },
-      {
-        "agencyId": "metro-north",
-        "stationName": "Derby-Shelton",
-        "stationId": "derby-shelton"
       }
     ]
   },
@@ -256,39 +382,6 @@
         "stationName": "Greenwich Station",
         "feedStopIds": [
           "212"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "cttransit-metro-north-norwalk-transit-district-milford",
-    "endpoints": [
-      {
-        "agencyId": "cttransit",
-        "stationName": "N Broad St @ River St",
-        "feedStopIds": [
-          "5250",
-          "5251",
-          "5253",
-          "9381"
-        ]
-      },
-      {
-        "agencyId": "metro-north",
-        "stationName": "Milford Station",
-        "feedStopIds": [
-          "145"
-        ]
-      },
-      {
-        "agencyId": "norwalk-transit-district",
-        "stationName": "Milford Station",
-        "stationId": "milford",
-        "feedStopIds": [
-          "151",
-          "154",
-          "193",
-          "199"
         ]
       }
     ]
@@ -489,26 +582,6 @@
         "agencyId": "norwalk-transit-district",
         "stationName": "Connecticut Avenue",
         "stationId": "conn-ave"
-      }
-    ]
-  },
-  {
-    "id": "cttransit-norwalk-transit-district-connecticutpostmall",
-    "endpoints": [
-      {
-        "agencyId": "cttransit",
-        "stationName": "CT Post Mall @ CT Post Mall Transit Hub",
-        "feedStopIds": [
-          "5264",
-          "5878",
-          "5888",
-          "8620"
-        ]
-      },
-      {
-        "agencyId": "norwalk-transit-district",
-        "stationName": "Connecticut Post Mall",
-        "stationId": "conn-post"
       }
     ]
   },
@@ -725,6 +798,181 @@
         "agencyId": "windham-region-transit",
         "stationName": "Windham Intermodal Center",
         "stationId": "wic"
+      }
+    ]
+  },
+  {
+    "id": "greater-bridgeport-transit-metro-north-fairfieldblackrock",
+    "endpoints": [
+      {
+        "agencyId": "greater-bridgeport-transit",
+        "stationName": "Kings Hwy. at Commerce Dr.",
+        "feedStopIds": [
+          "2334040",
+          "2334249",
+          "2334250",
+          "2334252",
+          "2334253"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Fairfield-Black Rock",
+        "feedStopIds": [
+          "188"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "greater-bridgeport-transit-metro-north-norwalk-transit-district-fairfield",
+    "endpoints": [
+      {
+        "agencyId": "greater-bridgeport-transit",
+        "stationName": "Post Rd. at Unquowa Rd.",
+        "feedStopIds": [
+          "2333852",
+          "2333853",
+          "2333867",
+          "2333870",
+          "2333875",
+          "2333881",
+          "2333888",
+          "2436143"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Fairfield Station",
+        "feedStopIds": [
+          "138"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Fairfield Station",
+        "stationId": "fairfield",
+        "feedStopIds": [
+          "142",
+          "162"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "greater-bridgeport-transit-metro-north-norwalk-transit-district-stratford",
+    "endpoints": [
+      {
+        "agencyId": "greater-bridgeport-transit",
+        "stationName": "Main St. at Opposite Broadbridge Ave.",
+        "feedStopIds": [
+          "2334352",
+          "2334363",
+          "2334372",
+          "2334419",
+          "2334445",
+          "2334452"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Stratford",
+        "stationId": "stratford"
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Stratford Station",
+        "stationId": "stratford"
+      }
+    ],
+    "badgeOffsets": {
+      "metro-north": {
+        "dx": -78.6,
+        "dy": -28
+      },
+      "norwalk-transit-district": {
+        "dx": -80.45,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "greater-bridgeport-transit-norwalk-transit-district-dockshoppingcenter",
+    "endpoints": [
+      {
+        "agencyId": "greater-bridgeport-transit",
+        "stationName": "Dock Shopping Center",
+        "stationId": "dock",
+        "feedStopIds": [
+          "2334067",
+          "2334086",
+          "2334106"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Dock Shopping Center",
+        "feedStopIds": [
+          "264"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "greater-bridgeport-transit-norwalk-transit-district-norwalkhighschool",
+    "endpoints": [
+      {
+        "agencyId": "greater-bridgeport-transit",
+        "stationName": "Westport Ave. at Strawberry Hill Ave.",
+        "feedStopIds": [
+          "2333651",
+          "2333659",
+          "2333660"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Norwalk High School",
+        "stationId": "high-school"
+      }
+    ]
+  },
+  {
+    "id": "greater-bridgeport-transit-norwalk-transit-district-saintstephensroad",
+    "endpoints": [
+      {
+        "agencyId": "greater-bridgeport-transit",
+        "stationName": "Saint Stephen's Road",
+        "stationId": "wordin"
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Fairfield & Albion",
+        "feedStopIds": [
+          "285"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "greater-bridgeport-transit-norwalk-transit-district-westport",
+    "endpoints": [
+      {
+        "agencyId": "greater-bridgeport-transit",
+        "stationName": "Post Rd. East at Opposite Main St.",
+        "feedStopIds": [
+          "2333489",
+          "2333490",
+          "2333491",
+          "2333492",
+          "2333495",
+          "2334736"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Westport",
+        "stationId": "westport"
       }
     ]
   },

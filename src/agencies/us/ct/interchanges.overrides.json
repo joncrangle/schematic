@@ -1,5 +1,38 @@
 {
-  "hubs": [],
+  "hubs": [
+    {
+      "id": "cttransit-greater-bridgeport-transit-metro-north-norwalk-transit-district-milford",
+      "endpoints": [
+        {
+          "agencyId": "cttransit",
+          "stationName": "N Broad St @ River St",
+          "feedStopIds": ["5251"]
+        },
+        {
+          "agencyId": "cttransit",
+          "stationName": "New Haven Ave @ Prospect St",
+          "feedStopIds": ["5250"]
+        },
+        {
+          "agencyId": "cttransit",
+          "stationName": "New Haven Ave @ Shipyard Ln",
+          "feedStopIds": ["5253"]
+        },
+        { "agencyId": "cttransit", "stationName": "Broad St @ High St", "feedStopIds": ["9381"] },
+        {
+          "agencyId": "greater-bridgeport-transit",
+          "stationName": "River St. at Milford Railroad Station",
+          "feedStopIds": ["2333513", "2333514"]
+        },
+        { "agencyId": "metro-north", "stationName": "Milford Station", "feedStopIds": ["145"] },
+        {
+          "agencyId": "norwalk-transit-district",
+          "stationId": "milford",
+          "stationName": "Milford Station"
+        }
+      ]
+    }
+  ],
   "exclusions": [
     {
       "left": {
