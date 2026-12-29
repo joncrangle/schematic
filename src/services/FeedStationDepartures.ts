@@ -141,7 +141,8 @@ export function fetchFeedStationDepartures(
               feed.kind === "etaspot" ||
               feed.kind === "etaspot_boards" ||
               feed.kind === "infoweb" ||
-              (feed.kind === "downtowner" && feed.liveWithinMinutes !== undefined) ||
+              ((feed.kind === "downtowner" || feed.kind === "transloc") &&
+                feed.liveWithinMinutes !== undefined) ||
               feed.kind === "coachtracker_boards" ||
               feed.kind === "arrival_pages" ||
               feed.kind === "route_stop_etas" ||
