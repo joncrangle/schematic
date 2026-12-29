@@ -45,11 +45,13 @@ export function withTimetableStandIns(
   const places = new Map<string, ArrivalPrediction[]>();
   for (const row of far) places.set(placeOf(row), [...(places.get(placeOf(row)) ?? []), row]);
   for (const [place, estimates] of places) {
-    const free = new Set(
+    // A feed can publish one call under two calendars, and a live row stands for only one copy.
+    const byMinute = new Map(
       calls
         .filter((call) => call.boardable && placeOf(call) === place)
-        .sort((a, b) => a.time - b.time),
+        .map((call) => [Math.floor(call.time / 60_000), call]),
     );
+    const free = new Set([...byMinute.values()].sort((a, b) => a.time - b.time));
     const tracked = new Set<string | undefined>();
     for (const row of live.filter((other) => placeOf(other) === place)) {
       tracked.add(row.vehicleId);
