@@ -2755,6 +2755,14 @@
       },
       "tripBuckets": 1
     },
+    "greater-bridgeport-transit": {
+      "sourceHash": "2b7a586021525667b7d74fc760378002cf5d10b494e22100a7f71e401a52e018",
+      "generation": "449d0eaa0cfc315f345900fe74cb20e963f3a19c8d12fb8aad2e9dbda48450a3",
+      "scope": {
+        "hash": "ccab91aa932b8729c933f7092665b0ec038aae4f5de8d0017571578ed19b99da",
+        "bytes": 21953
+      }
+    },
     "greater-lafayette-citybus": {
       "sourceHash": "b9cf5cc347e770f91fd8d8de6a13c6c6b80a4d3b177f3c1ff79c8c62cff650fe",
       "generation": "d1e3b26a5763bfe5415ea79ba4f769da3233afcc324a387e95effa075751342e",
